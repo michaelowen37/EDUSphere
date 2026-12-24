@@ -17289,21 +17289,42 @@ function COUNTING_MODULES() { return [
     tagline: 'Putting together, taking apart',
     requires: ['one-more-one-less'],
     lesson: {
-      // Full standard (pass JW): joining, taking away, and counting on to find how many more you need, which a question asks
-      // and the old lesson never showed.
-      paragraphs: ['When two groups join, there are more than before. Count them all together to find how many.', 'Three birds sit on a fence, and two more land. Count them all, one, two, three, four, five. Three and two more make five.', 'When some go away, there are fewer. Count only what is left. Five birds sit there, and two fly away. One, two, three. Three birds are left.', 'To find how many more you need, count on. You have three birds and want five. Say three, then count on, four, five. That is two more.'],
-      keyIdea: 'Joining makes more. Taking away leaves fewer. Count to find how many.',
-      example: { kind: 'dots', count: 5, caption: 'Three and two more make five.' },
+      // Rebuilt in pass QQ (engineer KC5, from KRB's section 5). Pre-K 4's Adding to and Taking away join and take away to five by counting
+      // every one, with no sign. This lesson steps up from there: to ten, with a quicker way (say the number you know, the bigger one
+      // first, and count on), a guess before counting (more or fewer?), and the story written as a number sentence with a plus or a minus.
+      // Each question kind is modeled on a line in its own words, and every picture draws the change itself (qq5Parse, below, and QQ5Sum in
+      // src/ui.jsx: cars, birds and ducks that come or go, and dots with some crossed out).
+      paragraphs: [
+        'Joining puts two groups together, so there are more. Leo has four toy cars, and Mia rolls three more over. Count them all, or use a quicker way. Say four, then count on, five, six, seven.',
+        'When you count on, start with the bigger group. For two dots and five dots, say five, then six, seven.',
+        'Taking away leaves fewer. Seven birds sit on the fence, and two fly away. Count the birds that stay, and there are five. With no birds to see, draw seven dots, cross out two, and count the dots with no cross.',
+        'A number sentence tells the story with numbers. Four plus three equals seven. The plus sign says the groups join. Seven minus two equals five. The minus sign says some went away.',
+        'Before you count, think. Did some come, or did some go? Then you know if there will be more or fewer.',
+      ],
+      keyIdea: 'Joining makes more. Taking away leaves fewer. Start with the bigger group and count on.',
+      example: { kind: 'parts', a: 4, b: 3, caption: 'Four green dots and three yellow dots. Say four, then count on, five, six, seven.' },
       script: [
-        { say: 'Three birds sit on a fence. Two more birds land. Count them all. One, two, three, four, five.', show: { kind: 'dots', count: 5 } },
-        { say: 'Joining puts groups together, so there are more. Three and two more make five.', show: { kind: 'dots', count: 5 } },
-        { say: 'Now two birds fly away. Count only the birds that are left. One, two, three.', show: { kind: 'dots', count: 3 } },
-        { say: 'Taking away leaves fewer. Five take away two leaves three.', show: { kind: 'dots', count: 3 } },
-        { say: 'You have three birds, and you want five. Say three, then count on. Four, five. You need two more.', show: { kind: 'dots', count: 3 } },
+        { say: 'Leo has four toy cars on the rug. Mia rolls three more cars over. The two groups join.', show: { kind: 'sum', show: 'k.car4.in3' } },
+        { say: 'How many cars are on the rug now? Count every one. One, two, three, four, five, six, seven. Seven cars.', show: { kind: 'sum', show: 'k.car7' } },
+        { say: 'Here is a quicker way. You know Leo had four cars on the rug, so say four. Then count on the three new ones. Five, six, seven.', show: { kind: 'sum', show: 'k.car4.in3' } },
+        { say: 'Dots can stand for the cars. Four are green, and three are yellow. How many dots in all? Seven.', show: { kind: 'parts', a: 4, b: 3 } },
+        { say: 'Two green dots and five yellow dots. Start with the bigger group. Say five, then count on. Six, seven.', show: { kind: 'parts', a: 2, b: 5 } },
+        { say: 'Numbers can tell the story too. Four plus three equals seven. The plus sign says the groups join.', show: { kind: 'letters', text: '4 + 3 = 7' } },
+        { say: 'Joining makes more. Seven is more than four.', show: { kind: 'pair', a: { kind: 'dots', count: 4 }, b: { kind: 'dots', count: 7 } } },
+        { say: 'Sometimes a group gets smaller. Seven birds sit on the fence, and two birds fly away. That is taking away.', show: { kind: 'sum', show: 'k.bird7.out2' } },
+        { say: 'How many birds are on the fence now? Two of the seven flew away, so count the birds that stayed. One, two, three, four, five. Five birds.', show: { kind: 'sum', show: 'k.bird7.out2' } },
+        { say: 'No birds to see? Draw seven dots and cross out two. How many dots are left? Count the dots with no cross. Five.', show: { kind: 'sum', show: 'k.dot7.out2' } },
+        { say: 'Numbers tell this story too. Seven minus two equals five. The minus sign says some went away.', show: { kind: 'letters', text: '7 − 2 = 5' } },
+        { say: 'Taking away leaves fewer. Five is fewer than seven.', show: { kind: 'pair', a: { kind: 'dots', count: 7 }, b: { kind: 'dots', count: 5 } } },
+        { say: 'Think before you count. Six ducks swim in the pond, and two ducks swim over to them. Are there more ducks in the pond now, or fewer? More!', show: { kind: 'sum', show: 'k.duck6.in2' } },
+        { say: 'This time six ducks swim in the pond, and two ducks leave the pond. Are there more ducks in the pond now, or fewer? Fewer!', show: { kind: 'sum', show: 'k.duck6.out2' } },
+        { say: 'Which number sentence tells this picture? Five green dots join three yellow dots, so look for plus. Five plus three equals eight.', show: { kind: 'parts', a: 5, b: 3 } },
+        { say: 'Which number sentence tells this one? Six dots, and one is crossed out, so look for minus. Six minus one equals five.', show: { kind: 'sum', show: 'k.dot6.out1' } },
+        { say: 'Your turn, with a grown-up. Hold up four fingers. Your grown-up holds up three more. Say four, then count on together.', show: { kind: 'fingers', count: 4 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.3A (model the action of joining to represent addition and the action of separating to represent subtraction), K.3B (solve word problems using objects and drawings to find sums up to 10 and differences within 10) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches counting all, counting what is left and counting on, in spoken words with pictures, and leaves out number sentences) and Common Core K.OA.A.1, K.OA.A.2 and K.OA.A.5 in part (fluently add and subtract within 5; this lesson teaches adding and subtracting small groups by counting, and leaves out knowing the answers quickly).'],
-    generators: ['km-join-story', 'km-take-story', 'km-join-pic', 'km-take-pic', 'km-how-many-more'],
+    sources: ['Aligned with Texas TEKS K.3A (model the action of joining to represent addition and the action of separating to represent subtraction), K.3B (solve word problems using objects and drawings to find sums up to 10 and differences within 10) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches counting on, crossing out and number sentences, and leaves out the child explaining a strategy in words of their own) and Common Core K.OA.A.1, K.OA.A.2 and K.OA.A.5 in part (fluently add and subtract within 5; this lesson teaches ways to add and subtract by counting, and leaves out knowing the answers quickly).'],
+    generators: ['kj-join-pic', 'kj-take-pic', 'kj-join-story', 'kj-take-story', 'kj-more-or-fewer', 'kj-sentence'],
   },
   {
     id: 'comparing-numbers',
@@ -17605,21 +17626,30 @@ function COUNTING_MODULES() { return [
     tagline: 'Pairs that make ten',
     requires: ['joining-and-taking-away'],
     lesson: {
-      // Full standard (pass JX): the ten frame explained (two rows of five), every partner pair said, taking away from ten and
-      // checking a pair, which its questions ask; cited to TEKS K.2I (compose and decompose numbers up to 10).
-      paragraphs: ['A ten frame has ten spaces in two rows of five. When every space is full, there are ten, and the empty spaces show how many more make ten.', 'Two numbers that join to make ten are partners. Seven and three are partners, and so are four and six. Every number up to nine has a partner, from one and nine to five and five.', 'Partners work backward too. Take six away from ten and four is left, because six and four make ten. To check a pair, count them together and see if you land on ten.'],
+      // Full standard for ten (pass JX): the ten frame explained (two rows of five), every partner pair said, taking away from ten and checking
+      // a pair, which its questions ask. Since pass QQ (engineer KC5, from KRB's section 13) the five pairs have three lines, each with its own
+      // frames, where one line named them all over one frame of five; ten and zero are said; a line shows a partner found with no frame, on
+      // fingers; and each question kind is modeled in its own words. The pairs for the numbers under ten are Every way to make a number's (ways-to-make-k, engineer KC6).
+      paragraphs: ['A ten frame has ten spaces in two rows of five. When every space is full, there are ten, and the empty spaces show how many more make ten.', 'Two numbers that join to make ten are partners. Seven and three are partners, and so are four and six. Every number up to nine has a partner, from one and nine to five and five. Ten has one too, and it is zero, since a full frame needs no more.', 'Partners work backward too. Take six away from ten and four is left, because six and four make ten. To check a pair, count the two numbers together and see if you land on ten.'],
       keyIdea: 'Two numbers that make ten are partners. Count the empty spaces to find the partner.',
       example: { kind: 'tenframe', filled: 7, caption: 'Seven full and three empty. Seven and three make ten.' },
       script: [
         { say: 'This is a ten frame. It has ten spaces, in two rows of five. When every space is full, there are ten.', show: { kind: 'tenframe', filled: 10 } },
         { say: 'Here, seven spaces are full and three are empty. Seven and three make ten, so they are partners.', show: { kind: 'tenframe', filled: 7 } },
-        { say: 'To find how many more make ten, count the empty spaces. Eight are full and two are empty, so eight needs two more.', show: { kind: 'tenframe', filled: 8 } },
-        { say: 'Every number up to nine has a partner. One and nine, two and eight, three and seven, four and six, and five and five.', show: { kind: 'tenframe', filled: 5 } },
-        { say: 'Partners work backward too. Start with ten and take six away, and its partner, four, is left.', show: { kind: 'tenframe', filled: 4 } },
-        { say: 'To check two numbers, count them together. Six and four make ten, but six and five make eleven, one too many.', show: { kind: 'tenframe', filled: 6 } },
+        { say: 'How many empty spaces are in this frame? Eight are full, so count the rest. One, two. Eight needs two more to make ten.', show: { kind: 'tenframe', filled: 8 } },
+        { say: 'One and nine are partners. Two and eight are partners.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 1 }, b: { kind: 'tenframe', filled: 2 } } },
+        { say: 'Three and seven are partners. Four and six are partners.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 3 }, b: { kind: 'tenframe', filled: 4 } } },
+        { say: 'Five has a partner just like itself. Five and five make ten.', show: { kind: 'tenframe', filled: 5 } },
+        { say: 'Ten and zero are partners too. A full frame needs no more.', show: { kind: 'tenframe', filled: 10 } },
+        { say: 'The frame shows six. Which pair makes ten? Six and four. Four more fill the empty spaces.', show: { kind: 'tenframe', filled: 6 } },
+        { say: 'No frame? Use your fingers. Which number goes with nine to make ten? Nine fingers are up, and one is down. One.', show: { kind: 'fingers', count: 9 } },
+        { say: 'Partners work backward too. Ten dots fill a frame, and six dots go away. How many dots are left? Four, the partner of six.', show: { kind: 'tenframe', filled: 4 } },
+        { say: 'Do six and four make ten? Yes. Together they fill the frame.', show: { kind: 'tenframe', filled: 6 } },
+        { say: 'Do six and five make ten? No. Six and five make eleven, one too many.', show: { kind: 'tenframe', filled: 6 } },
+        { say: 'Your turn, with a grown-up. Hold up seven fingers. Your grown-up tells you how many more make ten. Then trade places.', show: { kind: 'fingers', count: 7 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2I (compose and decompose numbers up to 10 with objects and pictures) and Common Core K.OA.A.3 and K.OA.A.4 (pairs that make a number, and the number that makes 10).'],
+    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches the pairs that make ten, and leaves out the pairs for the numbers under ten) and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way; this lesson teaches the pairs that make ten, and leaves out the pairs for the numbers under ten) and K.OA.A.4 (for any number from 1 to 9, find the number that makes 10 when added to the given number).'],
     generators: ['kn-partner', 'kn-frame', 'kn-two-ways', 'kn-take-from-ten', 'kn-is-ten'],
   },
   {
@@ -47424,6 +47454,134 @@ Object.assign(GENERATORS, {
   'p4-add-now': (rng) => om3AddNow(rng), 'p4-add-which': (rng) => om3AddWhich(rng), 'p4-add-yesno': (rng) => om3YesNo(rng, 'in'), 'p4-add-story': (rng) => om3StoryQ(rng, 'in'), 'p4-add-make': (rng) => om3Make(rng, 'in'),
   'p4-take-left': (rng) => om3TakeLeft(rng), 'p4-take-which': (rng) => om3TakeWhich(rng), 'p4-take-yesno': (rng) => om3YesNo(rng, 'out'), 'p4-take-story': (rng) => om3StoryQ(rng, 'out'), 'p4-take-make': (rng) => om3Make(rng, 'out'),
 });
+// Joining and taking away (kindergarten; pass QQ, engineer KC5, from KRB's section 5; TEKS K.3A and K.3B, and K.3C in part). In plain
+// terms: a group, and then some come or some go, with six to ten in the bigger group and one to five that come or go. Pre-K 4's Adding to
+// and Taking away, just above, stay within five and use no sign; here the numbers go to ten, a child counts on from the bigger group, and
+// a number sentence with a plus or a minus tells the story. Everything below is worked out from a story's own two numbers.
+// The things a story is about: birds on a fence of two rails, ducks in a pond, and toy cars on a rug that Leo has and Mia adds to or takes
+// from. at is the place as a question says it; first tells the group there at first; in and out tell the change with a number to count
+// (one, then many); comes and goes tell it with no word more, for the question that asks whether there are more or fewer, two ways each.
+export const QQ5_THINGS = {
+  bird: { one: 'bird', many: 'birds', place: 'fence', at: 'on the fence', first: ['One bird sits on the fence.', (n) => `${n} birds sit on the fence.`],
+    in: ['One more bird lands.', (n) => `${n} more birds land.`], out: ['One bird flies away.', (n) => `${n} birds fly away.`],
+    comes: [(n) => `${n} birds land beside them.`, (n) => `${n} birds hop up beside them.`], goes: [(n) => `${n} birds fly away.`, (n) => `${n} birds hop down to the grass.`] },
+  duck: { one: 'duck', many: 'ducks', place: 'pond', at: 'in the pond', first: ['One duck swims in the pond.', (n) => `${n} ducks swim in the pond.`],
+    in: ['One more duck swims over.', (n) => `${n} more ducks swim over.`], out: ['One duck swims away.', (n) => `${n} ducks swim away.`],
+    comes: [(n) => `${n} ducks swim over to them.`, (n) => `${n} ducks hop in with them.`], goes: [(n) => `${n} ducks swim away.`, (n) => `${n} ducks leave the pond.`] },
+  car: { one: 'car', many: 'cars', place: 'rug', at: 'on the rug', first: ['Leo has one toy car on the rug.', (n) => `Leo has ${n.toLowerCase()} toy cars on the rug.`],
+    in: ['Mia rolls one more car over.', (n) => `Mia rolls ${n.toLowerCase()} more cars over.`], out: ['Mia takes one car away.', (n) => `Mia takes ${n.toLowerCase()} cars away.`],
+    comes: [(n) => `Mia rolls ${n.toLowerCase()} cars over to them.`, (n) => `Mia parks ${n.toLowerCase()} cars beside them.`], goes: [(n) => `Mia takes ${n.toLowerCase()} cars away.`, (n) => `Mia puts ${n.toLowerCase()} cars in the toy box.`] },
+};
+// The number words by value, zero to nineteen, since a wrong pair for ten can add to more than ten (nine and nine make eighteen).
+export const QQ5_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const qq5Cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const qq5Word = (n) => qq5Cap(QQ5_NUM[n]);
+// The numbers said one by one from one number to another ("five, six, seven"), for counting all and counting on.
+const qq5Run = (from, to) => QQ5_NUM.slice(from, to + 1).join(', ');
+// A story picture's token (kind sum, as pre-K 4's, with k. in front, so pre-K 4's reader and drawing never meet it) read back to its
+// numbers, or null: k.bird7.out2 is seven birds on the fence at first and two flying away; k.duck4.in3 is four ducks and three more coming;
+// k.car7 is seven cars and nothing moving; k.dot7.out2 is seven dots with the last two crossed out. there is how many the picture draws in
+// the place, and end how many there are when the story is over. Up to ten in all, and at least one is always left.
+export const qq5Parse = (tok) => { const m = /^k\.(bird|duck|car|dot)(10|[1-9])(?:\.(in|out)([1-5]))?$/.exec(String(tok == null ? '' : tok)); if (!m) return null;
+  const first = Number(m[2]); const move = m[3] || null; const k = move ? Number(m[4]) : 0;
+  if (move === 'in' && (first + k > 10 || m[1] === 'dot')) return null; if (move === 'out' && k >= first) return null;
+  return { t: m[1], first, move, k, there: move === 'out' ? first - k : first, end: move === 'out' ? first - k : first + k }; };
+const qq5Tok = (t, first, move = null, k = 0) => (move ? `k.${t}${first}.${move}${k}` : `k.${t}${first}`);
+// A story picture said as a screen reader says it, by what is drawn: "five birds on the fence and two going away", "seven dots, two of them
+// crossed out". It never says how many there are at the end when more come, which is what a question asks.
+export const qq5Said = (tok) => { const s = qq5Parse(tok); if (!s) return null;
+  if (s.t === 'dot') return `${QQ5_NUM[s.first]} ${s.first === 1 ? 'dot' : 'dots'}${s.move ? `, ${QQ5_NUM[s.k]} of them crossed out` : ''}`;
+  const T = QQ5_THINGS[s.t]; return `${QQ5_NUM[s.there]} ${s.there === 1 ? T.one : T.many} ${T.at}${s.move ? ` and ${QQ5_NUM[s.k]} ${s.move === 'in' ? 'more coming' : 'going away'}` : ''}`; };
+// The things a picture shows, for the scripts test's rule that a line names every picture it shows: the birds and the fence, or the dots.
+export const qq5Nouns = (v) => { const s = v && v.kind === 'sum' ? qq5Parse(v.show) : null; return !s ? [] : s.t === 'dot' ? ['dot'] : [QQ5_THINGS[s.t].one, QQ5_THINGS[s.t].place]; };
+// A number sentence as a button prints it (4 + 3 = 7, 7 − 2 = 5), and as the voice says it when the button is tapped ("four plus three
+// equals seven"), since a device's voice may read the signs its own way or leave the minus out. Any other choice is said as it is.
+const qq5Sentence = (a, sign, b) => `${a} ${sign} ${b} = ${sign === '+' ? a + b : a - b}`;
+export const qq5Aloud = (c) => { const m = /^(\d{1,2}) ([+\u2212]) (\d{1,2}) = (\d{1,2})$/.exec(String(c)); if (!m) return c; const w = [m[1], m[3], m[4]].map((n) => QQ5_NUM[Number(n)]);
+  return w.every(Boolean) ? `${w[0]} ${m[2] === '+' ? 'plus' : 'minus'} ${w[1]} equals ${w[2]}` : c; };
+// Every pair of numbers a story of joining uses (a at first and b that come, six to ten in all) and every pair a story of taking away uses
+// (a at first, six to ten, and b that go), one to five coming or going: twenty-five of each.
+const QQ5_INS = (() => { const out = []; for (let t = 6; t <= 10; t += 1) for (let b = 1; b <= 5; b += 1) if (t - b >= 1) out.push([t - b, b]); return out; })();
+const QQ5_OUTS = (() => { const out = []; for (let a = 6; a <= 10; a += 1) for (let b = 1; b <= 5; b += 1) out.push([a, b]); return out; })();
+// The echo rule's key (aboutWords): the two parts of the whole, smaller first, so four and three, three and four, and seven take away three
+// are one fact, and no question's explanation answers another question of the round while a different fact can be found.
+const qq5Key = (x, y) => [`qq5 ${Math.min(x, y)} and ${Math.max(x, y)}`];
+// Four numbers to choose from, the answer n among them. must lists wrong numbers a child who makes a known mistake would tap (one of the two
+// groups, the group at first, the ones that went), taken first; the rest are within three of the answer, up to cap. hs says how many of the
+// wrong numbers may be bigger than the answer, one picked at random where it can be, so the answer's place in order tells nothing.
+const qq5Offer = (rng, n, must, hs, cap) => { const near = shuffle(rng, [1, 2, 3]); const ask = must.filter((v) => v !== n);
+  const up = [...ask.filter((v) => v > n), ...near.map((d) => n + d).filter((v) => v <= cap && !ask.includes(v))];
+  const down = [...ask.filter((v) => v < n), ...near.map((d) => n - d).filter((v) => v >= 1 && !ask.includes(v))];
+  const h = pick(rng, hs.filter((x) => up.length >= x && down.length >= 3 - x));
+  return shuffle(rng, [n, ...up.slice(0, h), ...down.slice(0, 3 - h)].map(String)); };
+// The advice for a total that is too small: count on, from the bigger group when one is bigger.
+const qq5From = (a, b) => (a === b ? 'Start with one group' : 'Start with the bigger group');
+// How a total is explained: say the bigger group's number, then count on.
+const qq5On = (a, b) => { const big = Math.max(a, b); return `Say ${QQ5_NUM[big]}, then count on, ${qq5Run(big + 1, a + b)}.`; };
+// How many dots in all? Two groups of dots, green and yellow, drawn together; the wrong numbers always hold one of the two groups.
+function qq5JoinPic(rng) { const [a, b] = pick(rng, QQ5_INS); const n = a + b; const dots = (x) => (x === 1 ? 'dot' : 'dots');
+  const choices = qq5Offer(rng, n, [pick(rng, [a, b])], [0, 1, 2], 12);
+  const why = (c) => (c === a ? `is only the green ${dots(a)}. Count the yellow ${dots(b)} too.` : c === b ? `is only the yellow ${dots(b)}. Count the green ${dots(a)} too.`
+    : c < n ? `is too few. ${qq5From(a, b)}, then count on.` : 'is too many. Touch each dot once as you count.');
+  return { type: 'choice', story: null, prompt: 'How many dots in all?', choices, answer: String(n), aboutWords: qq5Key(a, b),
+    explain: `${qq5Word(n)}. ${qq5On(a, b)} ${qq5Word(a)} plus ${QQ5_NUM[b]} equals ${QQ5_NUM[n]}.`, visual: { kind: 'parts', a, b }, explainVisual: null,
+    whyNot: p3WhyNot(choices, String(n), (c) => ({ name: qq5Word(Number(c)), why: why(Number(c)) })), alsoRight: [] }; }
+// How many dots are left? A group of dots with some crossed out; the wrong numbers always hold the whole group, and the crossed ones when
+// there is room.
+function qq5TakePic(rng) { const [a, b] = pick(rng, QQ5_OUTS); const n = a - b;
+  const choices = qq5Offer(rng, n, [a, b], [1, 2, 3], a + 1);
+  const why = (c) => (c === a ? 'is how many dots there were before any were crossed out.' : c === b ? 'is how many are crossed out. Count the dots with no cross.'
+    : c < n ? 'is too few. Touch each dot with no cross as you count.' : 'is too many. Count only the dots with no cross.');
+  return { type: 'choice', story: null, prompt: 'How many dots are left?', choices, answer: String(n), aboutWords: qq5Key(n, b),
+    explain: `${qq5Word(n)}. ${n === 1 ? 'Only one dot has no cross.' : `Count the dots with no cross, ${qq5Run(1, n)}.`} ${qq5Word(a)} minus ${QQ5_NUM[b]} equals ${QQ5_NUM[n]}.`, visual: { kind: 'sum', show: qq5Tok('dot', a, 'out', b) }, explainVisual: null,
+    whyNot: p3WhyNot(choices, String(n), (c) => ({ name: qq5Word(Number(c)), why: why(Number(c)) })), alsoRight: [] }; }
+// How many birds are on the fence now? A story told and drawn, where some come (joining) or some go (taking away). Both ask the very same
+// question, so only the story and the arrow tell a child whether to count on or to count the ones that stayed.
+const qq5Told = (rng, forms, n) => (n === 1 ? forms[0] : forms[1](qq5Word(n)));
+function qq5Story(rng, move) { const t = pick(rng, Object.keys(QQ5_THINGS)); const T = QQ5_THINGS[t]; const [a, b] = pick(rng, move === 'in' ? QQ5_INS : QQ5_OUTS); const n = move === 'in' ? a + b : a - b;
+  const choices = move === 'in' ? qq5Offer(rng, n, [pick(rng, [a, b])], [0, 1, 2], 12) : qq5Offer(rng, n, [a, b], [1, 2, 3], a + 1);
+  const why = move === 'in'
+    ? (c) => (c === a ? `is how many ${T.many} were ${T.at} at first. More came.` : c === b ? `is only the ${b === 1 ? T.one : T.many} that came. Count on from the bigger group.`
+      : c < n ? `is too few. ${qq5From(a, b)}, then count on.` : `is too many. Touch each ${T.one} once as you count.`)
+    : (c) => (c === a ? `is how many ${T.many} were ${T.at} before any went away.` : c === b ? `is how many went away. Count the ${T.many} that stayed.`
+      : c < n ? `is too few. Touch each ${T.one} that stayed as you count.` : `is too many. Count only the ${T.many} that stayed.`);
+  return { type: 'choice', story: `${qq5Told(rng, T.first, a)} ${qq5Told(rng, T[move], b)}`, prompt: `How many ${T.many} are ${T.at} now?`, choices, answer: String(n), aboutWords: qq5Key(move === 'in' ? a : n, b),
+    explain: move === 'in' ? `${qq5Word(n)}. ${qq5On(a, b)} ${qq5Word(a)} plus ${QQ5_NUM[b]} equals ${QQ5_NUM[n]}.`
+      : `${qq5Word(n)}. ${n === 1 ? `Only one ${T.one} stayed.` : `Count the ${T.many} that stayed, ${qq5Run(1, n)}.`} ${qq5Word(a)} minus ${QQ5_NUM[b]} equals ${QQ5_NUM[n]}.`,
+    visual: { kind: 'sum', show: qq5Tok(t, a, move, b) }, explainVisual: null,
+    whyNot: p3WhyNot(choices, String(n), (c) => ({ name: qq5Word(Number(c)), why: why(Number(c)) })), alsoRight: [] }; }
+// Are there more birds on the fence now, or fewer? A story, with the group at first drawn and the change only told, so a child thinks which
+// way it goes before counting. Half the stories come and half go, each told two ways, and no story says the word more.
+function qq5Think(rng) { const t = pick(rng, Object.keys(QQ5_THINGS)); const T = QQ5_THINGS[t]; const a = randInt(rng, 5, 8); const b = randInt(rng, 2, 4); const more = rng() < 0.5;
+  const answer = more ? 'More' : 'Fewer'; const wrong = more ? 'Fewer' : 'More';
+  return { type: 'choice', story: `${qq5Told(rng, T.first, a)} ${pick(rng, more ? T.comes : T.goes)(qq5Word(b))}`, prompt: `Are there more ${T.many} ${T.at} now, or fewer?`, choices: shuffle(rng, ['More', 'Fewer']), answer,
+    aboutWords: [`qq5 think ${t} ${more ? 'in' : 'out'}`], explain: more ? 'More. Some came, and joining makes more.' : 'Fewer. Some went away, and taking away leaves fewer.',
+    visual: { kind: 'sum', show: qq5Tok(t, a) }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: more ? `would mean some ${T.many} went away. Listen to the story again. These came.` : `would mean some ${T.many} came. Listen to the story again. These went away.` } }, alsoRight: [] }; }
+// Which number sentence tells this picture? Two groups of dots that join, or dots with some crossed out, and three true sentences: its own,
+// one with the other sign, and one with a number changed, whose sign is the picture's half the time and the other half the time, so the
+// sign that shows twice tells nothing. No wrong sentence can be read off the picture another way: never the two groups the other way
+// round, never the whole take away one group beside a picture of joining, and never the ones left and the crossed ones added.
+const QQ5_JOINED = QQ5_INS.filter(([a, b]) => a !== b);
+const QQ5_CROSSED = QQ5_OUTS.filter(([a, b]) => a + b <= 10);
+function qq5Which(rng) { const join = rng() < 0.5; const same = rng() < 0.5; const name = 'That number sentence'; const wrongs = [];
+  const [a, b] = pick(rng, join ? QQ5_JOINED : QQ5_CROSSED); const n = join ? a + b : a - b; const big = Math.max(a, b); const small = Math.min(a, b);
+  const answer = qq5Sentence(a, join ? '+' : '\u2212', b);
+  if (join) { const other = 'tells of some going away. Here the groups join.'; wrongs.push([qq5Sentence(big, '\u2212', small), other]);
+    if (same) { const [x, y] = pick(rng, [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]].filter(([p, q]) => p >= 1 && q >= 1 && p + q <= 10)); wrongs.push([qq5Sentence(x, '+', y), `counts the ${x !== a ? 'green' : 'yellow'} dots wrong. Count each color again.`]); }
+    else { const [x, y] = pick(rng, [[big + 1, small], [big - 1, small], [big, small + 1], [big, small - 1]].filter(([p, q]) => q >= 1 && p > q && p !== n)); wrongs.push([qq5Sentence(x, '\u2212', y), other]); } }
+  else { const other = 'tells of groups that join. Here some dots are crossed out.'; wrongs.push([qq5Sentence(a, '+', b), other]);
+    if (same) { const [x, y] = pick(rng, [[n, b], [a, b + 1], [a, b - 1]].filter(([p, q]) => q >= 1 && p > q && q !== n)); wrongs.push([qq5Sentence(x, '\u2212', y), x !== a ? 'starts with only the dots that are left. Count every dot first.' : 'takes away the wrong number. Count the dots with a cross.']); }
+    else { const [x, y] = pick(rng, [[a, b + 1], [a, b - 1]].filter(([, q]) => q >= 1)); wrongs.push([qq5Sentence(x, '+', y), other]); } }
+  const said = qq5Cap(qq5Aloud(answer));
+  return { type: 'choice', story: null, prompt: 'Which number sentence tells this picture?', choices: shuffle(rng, [answer, ...wrongs.map(([c]) => c)]), answer, aboutWords: qq5Key(join ? a : n, b),
+    explain: join ? `${said}. The green dots and the yellow dots join, so the sign is plus.` : `${said}. Some dots are crossed out, so the sign is minus.`,
+    visual: join ? { kind: 'parts', a, b } : { kind: 'sum', show: qq5Tok('dot', a, 'out', b) }, explainVisual: null,
+    whyNot: Object.fromEntries(wrongs.map(([c, why]) => [c, { name, why }])), alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'kj-join-pic': (rng) => qq5JoinPic(rng), 'kj-take-pic': (rng) => qq5TakePic(rng), 'kj-join-story': (rng) => qq5Story(rng, 'in'), 'kj-take-story': (rng) => qq5Story(rng, 'out'),
+  'kj-more-or-fewer': (rng) => qq5Think(rng), 'kj-sentence': (rng) => qq5Which(rng),
+});
 // Balls, blocks, cans and cones (pre-K 3) (pass OM, engineer E4; PK3 V.B.2 in part, the lead's brief, engineer E4's words). In plain
 // terms: eight real things a young child holds, two for each solid shape (OM4_THINGS), and what each shape does and has (OM4_SOLIDS): a
 // sphere rolls every way, is round all over and does not stack; a cube stacks, has flat sides and corners and does not roll; a cylinder
@@ -55192,36 +55350,49 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Making ten. A ten-frame with some spaces filled; the empty spaces are the partner.
+// Making ten. A ten-frame with some spaces filled; the empty spaces are the partner. Full standard for ten since pass JX; since pass QQ
+// (engineer KC5, from KRB's section 13) every wrong tap has a reason worked out from its own numbers, a partner is also found with no frame
+// to look at, and the wrong pairs no longer give the answer away. Number words and sums come from QQ5_NUM (Joining and taking away's).
+// The echo rule's key: the pair that makes ten, smaller first, so three and seven, and ten take away three, are one fact.
+const qq5TenKey = (n) => [`qq5 ten ${Math.min(n, 10 - n)} and ${Math.max(n, 10 - n)}`];
+// Four numbers to choose from, one to nine: the partner of n, n itself (the number a child just heard, or counted as full; five is its own
+// partner), and two or three others. skip is a number whose reason would have to say the answer, left out.
+const qq5TenOffer = (rng, n, skip = 0) => { const right = 10 - n; const others = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => v !== right && v !== n && v !== skip));
+  return shuffle(rng, [...new Set([right, n, ...others])].slice(0, 4).map(String)); };
 Object.assign(GENERATORS, {
-  // Full standard (pass JX): every explanation says why, the empty spaces fill the frame to ten; one goes away, not go.
-  'kn-partner': (rng) => {
-    const n = randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `How many more does ${n} need to make 10?`, choices: shuffle(rng, distinctCounts(rng, 4, 9, 10 - n).map(String)), answer: String(10 - n),
-      explain: `The frame has ${n} full and ${10 - n} empty. Filling the empty spaces makes ten, so ${n} needs ${10 - n} more.`, visual: { kind: 'tenframe', filled: n }, explainVisual: null };
-  },
-  'kn-frame': (rng) => {
-    const n = randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: 'How many empty spaces are in this frame?', choices: shuffle(rng, distinctCounts(rng, 4, 9, 10 - n).map(String)), answer: String(10 - n),
-      explain: `A ten frame has ten spaces, and ${n} ${n === 1 ? 'is' : 'are'} full. ${n} and ${10 - n} make 10, so ${10 - n} ${10 - n === 1 ? 'is' : 'are'} empty.`, visual: { kind: 'tenframe', filled: n }, explainVisual: null };
-  },
-  'kn-two-ways': (rng) => {
-    const a = randInt(rng, 1, 9); const b = 10 - a;
-    const right = `${a} and ${b}`;
-    const wrongs = [`${a} and ${b + 1 <= 9 ? b + 1 : b - 1}`, `${a + 1 <= 9 ? a + 1 : a - 1} and ${b}`];
-    return { type: 'choice', story: `The frame shows ${a}.`, prompt: 'Which pair makes 10?', choices: [...new Set(shuffle(rng, [right, ...wrongs]))], answer: right,
-      explain: `The frame shows ${a}, and its ${b} empty ${b === 1 ? 'space fills' : 'spaces fill'} it to ten, so ${a} and ${b} make 10.`, visual: { kind: 'tenframe', filled: a }, explainVisual: null };
-  },
-  'kn-take-from-ten': (rng) => {
-    const n = randInt(rng, 1, 9);
-    return { type: 'choice', story: `Ten, then ${n} ${n === 1 ? 'goes' : 'go'} away.`, prompt: 'How many are left?', choices: shuffle(rng, distinctCounts(rng, 4, 9, 10 - n).map(String)), answer: String(10 - n),
-      explain: `${n} and ${10 - n} are partners that make 10, so taking ${n} away from 10 leaves ${10 - n}.`, visual: { kind: 'tenframe', filled: 10 }, explainVisual: { kind: 'dots', count: 10 - n } };
-  },
-  'kn-is-ten': (rng) => {
-    const a = randInt(rng, 1, 9); const yes = randInt(rng, 0, 1) === 1; const b = yes ? 10 - a : Math.max(1, Math.min(9, 10 - a + (randInt(rng, 0, 1) ? 1 : -1)));
-    return { type: 'choice', story: `${a} and ${b}.`, prompt: 'Do they make 10?', choices: ['Yes', 'No'], answer: a + b === 10 ? 'Yes' : 'No',
-      explain: a + b === 10 ? `${a} and ${b} make 10, so they are partners for ten.` : `${a} and ${b} make ${a + b}, not 10, so they are not partners for ten.`, visual: { kind: 'tenframe', filled: a }, explainVisual: null };
-  },
+  // Which number goes with seven to make ten? No picture, a step toward knowing the pairs; until pass QQ it drew the frame kn-frame draws.
+  // A wrong number's reason adds it to the one asked about, and is never offered where that sum is the answer itself.
+  'kn-partner': (rng) => { const n = randInt(rng, 1, 9); const right = 10 - n; const choices = qq5TenOffer(rng, n, right - n);
+    return { type: 'choice', story: null, prompt: `Which number goes with ${QQ5_NUM[n]} to make ten?`, choices, answer: String(right), aboutWords: qq5TenKey(n),
+      explain: `${qq5Word(right)}. ${qq5Word(n)} and ${QQ5_NUM[right]} are partners. Together they make ten.`, visual: null, explainVisual: { kind: 'tenframe', filled: n },
+      whyNot: p3WhyNot(choices, String(right), (c) => ({ name: qq5Word(Number(c)), why: `and ${QQ5_NUM[n]} make ${QQ5_NUM[Number(c) + n]}, not ten.` })), alsoRight: [] }; },
+  // How many empty spaces are in this frame? The full ones are what a child who counts the dots taps.
+  'kn-frame': (rng) => { const n = randInt(rng, 1, 9); const right = 10 - n; const choices = qq5TenOffer(rng, n);
+    const why = (c) => (c === n ? 'is how many are full. Count the empty spaces.' : c < right ? 'is too few. Touch each empty space as you count.' : 'is too many. Touch each empty space once as you count.');
+    return { type: 'choice', story: null, prompt: 'How many empty spaces are in this frame?', choices, answer: String(right), aboutWords: qq5TenKey(n),
+      explain: `${qq5Word(right)}. A ten frame has ten spaces, and ${QQ5_NUM[n]} ${n === 1 ? 'is' : 'are'} full, so ${QQ5_NUM[right]} ${right === 1 ? 'is' : 'are'} empty.`, visual: { kind: 'tenframe', filled: n }, explainVisual: null,
+      whyNot: p3WhyNot(choices, String(right), (c) => ({ name: qq5Word(Number(c)), why: why(Number(c)) })), alsoRight: [] }; },
+  // Which pair makes ten? The frame shows the first number of the right pair and of one wrong pair (one more or one fewer beside it); the
+  // other wrong pair shares no number with the right one, and adds to eight, nine, eleven or twelve. So neither the number the frame
+  // shows nor the pair that looks like both others gives the answer (until pass QQ the right pair shared a number with each wrong one).
+  'kn-two-ways': (rng) => { const a = randInt(rng, 1, 9); const b = 10 - a; const near = pick(rng, [b - 1, b + 1].filter((v) => v >= 1 && v <= 9));
+    const nine = [1, 2, 3, 4, 5, 6, 7, 8, 9]; const [x, y] = pick(rng, nine.flatMap((p) => nine.map((q) => [p, q])).filter(([p, q]) => [8, 9, 11, 12].includes(p + q) && ![p, q].some((v) => v === a || v === b)));
+    const pair = ([p, q]) => `${p} and ${q}`; const wrongs = [[a, near], [x, y]]; const right = pair([a, b]);
+    return { type: 'choice', story: `The frame shows ${QQ5_NUM[a]}.`, prompt: 'Which pair makes ten?', choices: shuffle(rng, [right, ...wrongs.map(pair)]), answer: right, aboutWords: qq5TenKey(a),
+      explain: `${qq5Word(a)} and ${QQ5_NUM[b]}. The frame shows ${QQ5_NUM[a]}, and ${QQ5_NUM[b]} more ${b === 1 ? 'fills the empty space' : 'fill the empty spaces'} to make ten.`, visual: { kind: 'tenframe', filled: a }, explainVisual: null,
+      whyNot: Object.fromEntries(wrongs.map(([p, q]) => [pair([p, q]), { name: 'That pair', why: p + q > 10 ? 'makes too many. They do not all fit in the frame.' : 'makes too few. Some of the frame stays empty.' }])), alsoRight: [] }; },
+  // How many dots are left? Ten dots fill the frame, and some go away: the partner again, found backward.
+  'kn-take-from-ten': (rng) => { const n = randInt(rng, 1, 9); const right = 10 - n; const choices = qq5TenOffer(rng, n);
+    const why = (c) => (c === n ? 'is how many went away. Think of its partner.' : `is too ${c < right ? 'few' : 'many'}. Think of the number that goes with ${QQ5_NUM[n]} to make ten.`);
+    return { type: 'choice', story: `Ten dots fill the frame. Then ${QQ5_NUM[n]} ${n === 1 ? 'dot goes' : 'dots go'} away.`, prompt: 'How many dots are left?', choices, answer: String(right), aboutWords: qq5TenKey(n),
+      explain: `${qq5Word(right)}. ${qq5Word(n)} and ${QQ5_NUM[right]} are partners that make ten, so ten take away ${QQ5_NUM[n]} leaves ${QQ5_NUM[right]}.`, visual: { kind: 'tenframe', filled: 10 }, explainVisual: { kind: 'dots', count: right },
+      whyNot: p3WhyNot(choices, String(right), (c) => ({ name: qq5Word(Number(c)), why: why(Number(c)) })), alsoRight: [] }; },
+  // Do six and four make ten? Yes half the time; a No is one more or one fewer than ten. Ten and zero are asked too.
+  'kn-is-ten': (rng) => { const yes = rng() < 0.5; const a = randInt(rng, 1, 10); const b = yes ? 10 - a : pick(rng, [9 - a, 11 - a].filter((v) => v >= 0 && v <= 9)); const sum = a + b; const both = `${qq5Word(a)} and ${QQ5_NUM[b]}`;
+    const off = `${both} make ${QQ5_NUM[sum]}, ${sum > 10 ? 'one too many' : 'one short of ten'}.`;
+    return { type: 'choice', story: null, prompt: `Do ${QQ5_NUM[a]} and ${QQ5_NUM[b]} make ten?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: yes ? qq5TenKey(a) : [`qq5 ten not ${Math.min(a, b)} and ${Math.max(a, b)}`],
+      explain: yes ? `Yes. ${both} are partners that make ten.` : `No. ${off}`, visual: { kind: 'tenframe', filled: a }, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean they miss ten. ${b === 0 ? 'Look at the frame. Every space is full.' : 'Count the empty spaces in the frame, and check.'}` } } : { Yes: { name: 'Yes', why: `would mean they fill the frame. ${off}` } }, alsoRight: [] }; },
 });
 
 // Reading a written number (pass QQ, engineer KC2, TEKS K.2B's read and represent). In plain terms: every other counting bank puts its
@@ -55594,32 +55765,7 @@ Object.assign(GENERATORS, {
       visual: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: n }, b: { kind: 'things', name: 'block', count: k } }, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => (c === 'One more' ? { name: 'One more', why: `goes on to the next number. ${capFirst(countWords(k))} does not come after ${countWords(n)}.` } : { name: 'One less', why: `goes back to the number before. ${capFirst(countWords(k))} does not come before ${countWords(n)}.` })) };
   },
-  'km-join-story': (rng) => {
-    const a = randInt(rng, 1, 5); const b = randInt(rng, 1, 10 - a); const thing = kidThing(rng);
-    return { type: 'choice', story: `${countWords(a)[0].toUpperCase() + countWords(a).slice(1)} ${a === 1 ? (ONE_OF[thing] || thing) : thing}. Then ${b} more.`, prompt: 'How many are there now?', choices: shuffle(rng, distinctCounts(rng, 4, 10, a + b).map(String)), answer: String(a + b),
-      explain: `Joining puts the groups together, so count them all, ${countUp(a + b)}. ${a} and ${b} more make ${a + b}.`, visual: { kind: 'dots', count: a }, explainVisual: { kind: 'dots', count: a + b } };
-  },
-  'km-take-story': (rng) => {
-    const a = randInt(rng, 3, 10); const b = randInt(rng, 1, a - 1); const thing = kidThing(rng);
-    return { type: 'choice', story: `${countWords(a)[0].toUpperCase() + countWords(a).slice(1)} ${a === 1 ? (ONE_OF[thing] || thing) : thing}. Then ${b} ${b === 1 ? 'goes' : 'go'} away.`, prompt: 'How many are left?', choices: shuffle(rng, distinctCounts(rng, 4, 10, a - b).map(String)), answer: String(a - b),
-      explain: `Taking away leaves fewer, so count only what is left, ${countUp(a - b)}. ${a} take away ${b} leaves ${a - b}.`, visual: { kind: 'dots', count: a }, explainVisual: { kind: 'dots', count: a - b } };
-  },
-  'km-join-pic': (rng) => {
-    const a = randInt(rng, 1, 5); const b = randInt(rng, 1, 10 - a);
-    return { type: 'choice', story: `${a} and ${b} more.`, prompt: 'Tap the group that shows them all together.', choices: shuffle(rng, distinctCounts(rng, 3, 10, a + b).map((c) => `dots:${c}`)), answer: `dots:${a + b}`,
-      explain: `Put ${a} and ${b} together and count them all, and you get ${a + b}. This group has ${a + b} dots.`, visual: { kind: 'dots', count: a }, explainVisual: null };
-  },
-  'km-take-pic': (rng) => {
-    const a = randInt(rng, 3, 10); const b = randInt(rng, 1, a - 1);
-    return { type: 'choice', story: `${a}, then ${b} ${b === 1 ? 'goes' : 'go'} away.`, prompt: 'Tap the group that shows what is left.', choices: shuffle(rng, distinctCounts(rng, 3, 10, a - b).map((c) => `dots:${c}`)), answer: `dots:${a - b}`,
-      explain: `Start with ${a} and take ${b} away. Count what is left, and there ${a - b === 1 ? 'is' : 'are'} ${a - b}.`, visual: { kind: 'dots', count: a }, explainVisual: null };
-  },
-  'km-how-many-more': (rng) => {
-    const total = randInt(rng, 3, 10); const have = randInt(rng, 1, total - 1); const thing = kidThing(rng); const need = total - have;
-    return { type: 'choice', story: `You have ${have} ${thing}. You want ${total}.`, prompt: 'How many more do you need?', choices: shuffle(rng, distinctCounts(rng, 4, 10, need).map(String)), answer: String(need),
-      // Counting on, said the way the lesson says it (pass JW): one more is the next number; more than one is counted out.
-      explain: need === 1 ? `${capFirst(countWords(total))} comes right after ${countWords(have)} when you count, so you need just 1 more.` : `Say ${countWords(have)}, then count on, ${countFrom(have, total)}. You counted ${countWords(need)} more numbers to reach ${countWords(total)}, so you need ${need} more.`, visual: { kind: 'dots', count: have }, explainVisual: { kind: 'dots', count: total } };
-  },
+
   // The banks of Which is bigger? (km-bigger to km-made-right) stand in a block of their own since pass QQ (QQ3, just below).
 });
 

@@ -561,6 +561,8 @@ function Item({ spec, size = 80, tile = false }) {
 // other picture graph draws as before. A screen reader hears how many each row holds, as it does for a group of dots.
 // Since pass QQ (test fixer U2) a graph its question marks short, over answers two lines long, draws a little smaller on a short phone (k, SHORT_PICTURES):
 // Picture graphs' What does this graph tell us? put Check answer 9 pixels under a 375 by 667 phone's fold.
+// Since pass QQ (the screen read) every cell also shrinks to the width there is, its picture with it: a row of six ran out of its card on both
+// sides of a 320 pixel wide phone.
 function PictoGraph({ rows, fit = false, match = false, k = 1 }) {
   const max = Math.max(1, ...rows.map((r) => r.count)); const s = Math.min(1, k);
   if (fit) {
@@ -575,9 +577,9 @@ function PictoGraph({ rows, fit = false, match = false, k = 1 }) {
     );
   }
   return (
-    <div style={{ display: 'grid', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, max-content)', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
       {rows.map((r, i) => <div key={i} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-        {Array.from({ length: max }, (_, c) => <div key={c} style={{ width: Math.round(46 * s), height: Math.round(46 * s), borderRadius: 9, border: `2px ${c < r.count ? 'solid' : 'dashed'} ${C.line}`, background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: c < r.count ? 1 : 0.45 }}>{c < r.count ? <IconPic name={r.icon} size={Math.round(38 * s)} /> : null}</div>)}
+        {Array.from({ length: max }, (_, c) => <div key={c} style={{ width: Math.round(46 * s) + 4, padding: Math.round(4 * s), minWidth: 0, aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 9, border: `2px ${c < r.count ? 'solid' : 'dashed'} ${C.line}`, background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: c < r.count ? 1 : 0.45 }}>{c < r.count ? <span className="edu-fit"><IconPic name={r.icon} size={Math.round(38 * s)} /></span> : null}</div>)}
       </div>)}
     </div>
   );

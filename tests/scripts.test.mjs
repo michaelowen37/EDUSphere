@@ -2374,5 +2374,34 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     const now = unreadable(ui); const broken = unreadable(put('/^(?:needs:/.test(String(c))')); const open = unreadable(put('/^tool|tryit):/.test(String(c))')); const near = unreadable(put('/^(?:needs|weather):/.test(String(c))'));
     ok('src/ui.jsx, turned to plain JavaScript as the build turns it, is read whole by node (pass OO, the fix round: a pattern a join left open, /^(?:needs:/, planted in the answer grid\'s line, and /^tool|tryit):/, never opened, each told; the same line with a closed pattern passes)',
       now === null && at === 1 && /Invalid regular expression/.test(broken || '') && /Invalid regular expression/.test(open || '') && near === null, JSON.stringify({ now, at, broken, open, near })); } finally { rmSync(dir, { recursive: true, force: true }); } }
+// A painting never takes away a thing its line needs (pass OO, round one's fixes, fixer FC2; readers RB1's S3 and ROS2's M1). In plain terms:
+// once a lesson line's painting is in, the app shows it alone and the line's own drawing is gone. The first painting of Two flags and a
+// promise was on the line that says "One is the United States flag, and one is the Texas flag", and its row says no flag shows anywhere, so
+// the day it was painted both flags would have left the line that names them. For every pre-K line with a painting and a drawing, each drawn
+// thing the line names must be in the painting too, by one of the thing's own words in the row's scene or its check; a part of the row that
+// says no such thing, or that a thing is out of the picture or out of view, holds nothing. A row that paints the thing in other words is in
+// PAINTED_OTHERWISE with those words, which the row must still have; an older fault waits by name in PAINTING_WAITS until its lesson's review,
+// and a name no line needs fails, so the list only falls. Not read: a friend drawn as an animal, a face and a drawn person, since the
+// painting shows the people themselves and tells their looks, not their names. Every painting it reads is of pre-K; older grades' lines
+// draw one small picture beside a paragraph, and their paintings were chosen to stand for it.
+const PAINTED_OTHERWISE = { 'now-next-later waking up': 'sitting up in his bed and stretching', 'match-the-shapes the rectangle': 'a wooden door', 'match-the-shapes the circle': 'a round clock', 'which-is-heavier the bag of books': 'one cloth bag full of books',
+  'what-the-earth-gives-us the wet sand': 'a castle of damp sand', 'what-people-need meal': 'one plate of rice, beans and orange squash', 'what-people-need clothes': 'one small purple coat on a hook', 'what-people-need house': 'sitting at a kitchen table',
+  'find-it-on-a-map the map': 'a simple drawing of a room from above', 'our-class-votes the bear book': 'one with a brown bear on its cover', 'our-class-votes the truck book': 'one with a red truck on its cover' };
+// Reading a picture graph's painting shows the graph before its pictures go on, and Things we buy, help we pay for's shows no haircut.
+const PAINTING_WAITS = ['reading-a-picture-graph the dog', 'reading-a-picture-graph the pig', 'things-we-buy haircut'];
+{ const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8').split('\n'); const preK = L.COURSES.filter((c) => ['PK3', 'PK4'].includes(c.grade)).flatMap((c) => c.modules);
+  const isGone = (t) => /^(?:and |with |but )?(?:no|nothing|nobody|never)\b|\b(?:out of (?:the picture|view)|anywhere|nowhere)\b/.test(t.trim());
+  const paints = (alt, row) => [...alt.split(', '), ...row.replace(alt, '').split(';').filter((t) => !isGone(t.replace(/^ *\(check: /, ''))).flatMap((t) => t.split(', '))].filter((t) => !isGone(t)).join(', ').toLowerCase();
+  // The things of one line that its painting does not hold, by the judge every line is read by (unnamedPictures).
+  const takenBy = (line, alt, row) => { const un = (say) => unnamedPictures({ say, show: line.show }).filter((x) => !['pic', 'face', 'faces', 'folk'].includes(x.kind)).map((x) => x.what); const never = new Set(un(line.say)); return [...new Set(un(`It shows ${paints(alt, row)}`))].filter((x) => !never.has(x)); };
+  const used = new Set(); const bad = []; let read = 0; const rowOf = (serial) => (LEDGER.find((l) => l.startsWith(`| ${serial} |`)) || '').split(' | ')[2] || '';
+  for (const m of preK) for (const p of m.lesson.pictures || []) { const line = (m.lesson.script || [])[p.step || 0]; if (!line || !line.show) continue; read += 1; for (const w of takenBy(line, p.alt, rowOf(p.serial))) { const k = `${m.id} ${w}`; const otherwise = Object.hasOwn(PAINTED_OTHERWISE, k) && p.alt.toLowerCase().includes(PAINTED_OTHERWISE[k]); if (otherwise || PAINTING_WAITS.includes(k)) used.add(k); else bad.push(`${k} (${p.serial})`); } }
+  const idle = [...Object.keys(PAINTED_OTHERWISE), ...PAINTING_WAITS].filter((k) => !used.has(k));
+  const flags = L.getModule('our-flags-and-our-promise'); const P293 = flags.lesson.pictures[0]; const mapPic = L.getModule('find-it-on-a-map').lesson.pictures[0]; const sand = L.getModule('what-the-earth-gives-us').lesson; const same = (a, b) => [...a].sort().join() === [...b].sort().join();
+  const plants = [takenBy(flags.lesson.script[0], P293.alt, rowOf('P293')).length === 2,   // both flags, from the line P293 first stood on
+    same(takenBy({ say: 'Abena looks at a map. A photo shows the room the way we see it.', show: { kind: 'place', show: 'photo.shelf.sink.door.rug.table-map.shelf.sink.door.rug.table' } }, `${mapPic.alt}, a map`, ''), ['the photo']), takenBy(sand.script[0], sand.pictures[0].alt, rowOf('P277')).includes('the wet sand'),
+    takenBy({ say: 'We hear a story.', show: { kind: 'place', show: 'school.books' } }, 'A girl on a rug', '(check: no books anywhere; one rug)').length === 0, takenBy({ say: 'We look at books.', show: { kind: 'place', show: 'school.books' } }, 'A girl on a rug', '(check: no books anywhere; one rug)').length === 1,
+    takenBy({ say: 'We look at books.', show: { kind: 'place', show: 'school.books' } }, 'A girl beside a shelf of books', '(check: no toys anywhere; one rug)').length === 0];
+  ok(`a painting never takes away a thing its line names and draws (pass OO: ${read} pre-K lines with a painting and a drawing read, ${Object.keys(PAINTED_OTHERWISE).length} things painted in other words, ${PAINTING_WAITS.length} waiting by name; the flags' painting on their first line, the map's photo, the wet sand and a row that says no books, planted, caught)`, bad.length === 0 && idle.length === 0 && read > 150 && plants.every(Boolean), JSON.stringify({ bad, idle, read, plants })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

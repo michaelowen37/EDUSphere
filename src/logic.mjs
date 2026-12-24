@@ -17475,16 +17475,16 @@ function COUNTING_MODULES() { return [
       // Real things beside their shapes (pass JW): each line shows a drawn pair now, and its painting replaces the pair once it comes.
       pictures: [{ serial: 'P18', alt: 'A round clock beside a circle', step: 14 }, { serial: 'P19', alt: 'A door beside a rectangle', step: 15 }, { serial: 'P20', alt: 'A square window beside a square', step: 16 }],
       script: [
-        { say: 'This is a circle. It is round, with no sides and no corners.', show: { kind: 'shape', name: 'circle' } },
-        { say: 'This is a triangle. Count its sides. One, two, three. A triangle has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
-        { say: 'This is a rectangle. It has four sides and four corners, and every corner is a square corner, like the corner of a book. This one has two long sides and two short sides.', show: { kind: 'shape', name: 'rectangle' } },
-        { say: 'This is a square. It has four sides and four square corners too, and all four sides are the same length.', show: { kind: 'shape', name: 'square' } },
+        { say: 'This is a circle. How do we know? It is round with no corners. It has no sides to count, either.', show: { kind: 'shape', name: 'circle' } },
+        { say: 'This is a triangle. How do we know? Count its sides. One, two, three. It has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
+        { say: 'This is a rectangle. How do we know? It has four sides and four square corners, each one like the corner of a book. It has two long sides and two short sides.', show: { kind: 'shape', name: 'rectangle' } },
+        { say: 'This is a square. How do we know? It has square corners and four sides the same length. All four are alike, not two long and two short.', show: { kind: 'shape', name: 'square' } },
         { say: 'Look at the square. Is this shape a rectangle? Yes. It has four sides and four square corners, so a square is a special rectangle, with all its sides the same. A long rectangle is not a square, because two of its sides are longer.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'A triangle can be tall and thin, or upside down. Count the sides. One, two, three. Each one has three sides and three corners, so it is still a triangle.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle', variant: 'thin' }, b: { kind: 'shape', name: 'triangle', variant: 'turned' } } },
         { say: 'What shape is this? It is a square, turned on its corner. It still has four square corners, and all four sides are the same length.', show: { kind: 'shape', name: 'square', variant: 'turned' } },
         { say: 'A rectangle can stand up tall or lie down long, and it can be big or small. Turned or not, a shape keeps its name.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle', variant: 'tall' }, b: { kind: 'shape', name: 'rectangle', size: 'small' } } },
         { say: 'Here is a rhombus, leaning over. Is this shape a rectangle? No. It has four sides, but it leans, so its corners are not square corners.', show: { kind: 'shape', name: 'rhombus', variant: 'leaning' } },
-        { say: 'How many corners does this shape have? Touch each one and count. One, two, three. This triangle has three corners, and a circle has zero.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle', variant: 'wide' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'How many corners does this shape have? Touch each one and count. One, two, three. This triangle has three corners. A circle has none to touch, so its count is zero.', show: { kind: 'shape', name: 'triangle', variant: 'wide' } },
         { say: 'How many sides does this shape have? One, two, three, four. This rectangle has four sides, and it has four corners to match.', show: { kind: 'shape', name: 'rectangle', variant: 'tall' } },
         { say: 'A corner has a second name. Grown-ups call it a vertex. Each corner of this triangle is a vertex, and a circle has no vertex at all.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle' }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'Two of these are the same shape. Which one is different? The square is different. It has four corners, and both triangles have three.', show: { kind: 'row', items: [{ kind: 'item', shape: 'triangle', colour: 'green' }, { kind: 'item', shape: 'square', colour: 'green' }, { kind: 'item', shape: 'triangle~thin', colour: 'green' }] } },
@@ -17492,7 +17492,7 @@ function COUNTING_MODULES() { return [
         { say: 'Look around you for shapes. This round clock is a circle, with no corners at all.', show: { kind: 'pair', a: { kind: 'clock', hour: 3, minute: 0 }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'This door is a rectangle, with two long sides and two short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'door' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'This window is a square, with all four sides the same length.', show: { kind: 'pair', a: { kind: 'icon', name: 'window' }, b: { kind: 'shape', name: 'square' } } },
-        { say: 'Now you try with a grown-up. Find a rectangle near you, and touch each corner as you count. Then find a circle, and look for a corner.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'Now you try with a grown-up. Find a rectangle near you, a shape with square corners, and touch each corner as you count. Then find a circle, a shape with no corners.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle' }, b: { kind: 'shape', name: 'circle' } } },
       ],
     },
     sources: ['Aligned with Texas TEKS K.6A (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles), K.6D (identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably) and K.6E in part (classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size; this lesson teaches sorting two-dimensional shapes, thin, turned, tall, small and leaning ones among them, by their sides and corners, and leaves out three-dimensional figures, which Solid shapes sorts) and Common Core K.G.A.2 and K.G.B.4 in part (analyze and compare two- and three-dimensional shapes, describing their similarities and differences; this lesson teaches comparing flat shapes by their sides and corners, and leaves out solid shapes).'],
@@ -17603,7 +17603,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'longer-and-heavier',
-    order: 19,
+    order: 17,
     title: 'Longer and taller',
     tagline: 'Length, height, and a fair start',
     requires: ['comparing-numbers'],
@@ -17640,7 +17640,7 @@ function COUNTING_MODULES() { return [
     // short tub), and which way of finding out fits which question. The things, their weights and what each container holds are the pre-K
     // lessons' own (OK1_THINGS and OJ1_POTS), so no weight or amount is written here.
     id: 'heavier-and-holds-more',
-    order: 20,
+    order: 18,
     title: 'Heavier and holds more',
     tagline: 'Weight, and how much a thing holds',
     requires: ['longer-and-heavier'],
@@ -17674,7 +17674,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'sorting',
-    order: 17,
+    order: 19,
     title: 'Sorting',
     tagline: 'Same things, new rule, new groups',
     requires: ['shapes'],
@@ -17887,7 +17887,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'picture-graphs-k',
-    order: 18,
+    order: 20,
     title: 'Picture graphs',
     tagline: 'Show what you counted, then see which has more',
     requires: ['sorting'],
@@ -55428,12 +55428,12 @@ const pickShape = (rng) => SHAPES[randInt(rng, 0, SHAPES.length - 1)];
 // has a reason read from the two tables below. QQ7_LOOKS lists the looks the screen can draw, and never a look no line speaks of.
 const QQ7_LOOKS = { circle: ['plain', 'small'], triangle: ['plain', 'thin', 'wide', 'turned', 'small'], square: ['plain', 'turned', 'small'], rectangle: ['plain', 'tall', 'thin'], rhombus: ['leaning'] };
 const QQ7_FLAT = Object.keys(QQ7_LOOKS).filter((x) => x !== 'rhombus');
-// Each shape's sides (and corners, always as many), what it has, for the explanations (told) and for a reason (has), and what two alike share (both).
+// Each shape's sides (and corners, always as many), and what it has, for the explanations (told) and for a reason (has).
 const QQ7_FACTS = {
-  circle: { n: 0, told: 'is round, with no sides and no corners', has: 'is round, with no corners', both: 'are round' },
-  triangle: { n: 3, told: 'has three sides and three corners', has: 'has three corners', both: 'have three corners' },
-  square: { n: 4, told: 'has four square corners, and all four sides are the same length', has: 'has four sides the same length', both: 'have four sides the same length' },
-  rectangle: { n: 4, told: 'has four square corners, two long sides and two short', has: 'has four corners', both: 'have two long sides and two short' },
+  circle: { n: 0, told: 'is round, with no sides and no corners', has: 'is round, with no corners' },
+  triangle: { n: 3, told: 'has three sides and three corners', has: 'has three corners' },
+  square: { n: 4, told: 'has four square corners, and all four sides are the same length', has: 'has four corners' },
+  rectangle: { n: 4, told: 'has four square corners, two long sides and two short', has: 'has four corners' },
 };
 const qq7Count = (n) => (n === 0 ? 'none' : NUMBER_NAMES[n]);
 const qq7Tile = (name, look) => `shape:${name}${look && look !== 'plain' ? `~${look}` : ''}`;
@@ -55459,15 +55459,42 @@ function qq7CountQ(rng, what) {
 }
 // Is this shape a rectangle? A square? A triangle? Each row is [the name asked, the shape drawn, its weight, what the shape has or lacks].
 // Yes and No weigh the same for each name asked, so the question's words never tell the answer; a square is asked as a rectangle, where the
-// answer is Yes, and a long rectangle as a square, where it is No; a leaning rhombus is never asked by its own name.
+// answer is Yes, and a long rectangle as a square, where it is No. A leaning rhombus is never asked by its own name, and since pass QQ's fix
+// round (fixer FQ3) it comes once in twenty, since its answer is always No, and never as a square, which is pre-K 4's own question.
 const QQ7_IS_IT = [
   ['rectangle', 'square', 2, true, 'it has four sides and four square corners'], ['rectangle', 'rectangle', 2, true, 'it has four sides and four square corners'],
-  ['rectangle', 'rhombus', 2, false, 'its corners are not square corners'], ['rectangle', 'triangle', 2, false, 'it has three corners, not four'],
-  ['square', 'square', 3, true, 'it has four square corners and four matching sides'],
-  ['square', 'rectangle', 2, false, 'two of its sides are longer'], ['square', 'rhombus', 1, false, 'its corners are not square corners'],
+  ['rectangle', 'rhombus', 1, false, 'its corners are not square corners'], ['rectangle', 'triangle', 3, false, 'it has three corners, not four'],
+  ['square', 'square', 3, true, 'it has four square corners and four sides the same length'], ['square', 'rectangle', 3, false, 'two of its sides are longer'],
   ['triangle', 'triangle', 3, true, 'it has three sides and three corners'],
   ['triangle', 'square', 2, false, 'it has four corners, not three'], ['triangle', 'rectangle', 1, false, 'it has four corners, not three'],
 ];
+// How we know a shape's name (pass QQ's fix round, fixer FQ3: pre-K 4 asks the name, so kindergarten says it and asks for the proof). In
+// plain terms: each row is a fact a child could give, the shapes it is true of, the words a reason calls it by, and what a shape with that fact
+// would be. A fact true of the shape shown is never offered as a wrong one, so a square is never set against the rectangle's fact.
+const QQ7_KNOW = {
+  circle: { fact: 'It is round with no corners', fits: ['circle'], name: 'No corners', then: 'would make a circle. Touch each corner of this shape.' },
+  triangle: { fact: 'It has three sides and three corners', fits: ['triangle'], name: 'Three corners', then: 'would make a triangle. Count the corners of this shape.' },
+  square: { fact: 'It has square corners and four sides the same length', fits: ['square'], name: 'A square', then: 'has all its sides the same length. Two of these sides are longer.' },
+  rectangle: { fact: 'It has four sides and four square corners', fits: ['rectangle', 'square'], name: 'A rectangle', then: '' },
+  long: { fact: 'It has two long sides and two short sides', fits: ['rectangle'], name: 'Two long sides', then: 'would make a long rectangle. No side of this shape is longer than another.' },
+};
+// Why the fact w is not how we know the shape shown: against a triangle or a circle, a four-cornered shape's fact is told by its corners.
+const qq7KnowWhy = (w, shown) => (['square', 'rectangle'].includes(w) && shown === 'triangle' ? 'would need one more corner. Count the corners of this shape.'
+  : ['square', 'rectangle'].includes(w) && shown === 'circle' ? 'would need straight sides. This shape is one long curve.' : QQ7_KNOW[w].then);
+// What a tap can ask for (the same round): a shape told by one thing about it and never by its name. Each row is the words, the shapes that
+// fit them, and the shapes that may stand beside one that fits; a shape in must always stands there, since it is the one a quick look takes.
+const QQ7_ASK = [
+  { words: 'no corners', fits: ['circle'], beside: ['triangle', 'square', 'rectangle', 'rhombus'], must: null },
+  { words: 'three corners', fits: ['triangle'], beside: ['circle', 'square', 'rectangle', 'rhombus'], must: null },
+  { words: 'square corners', fits: ['square', 'rectangle'], beside: ['circle', 'triangle'], must: 'rhombus' },
+  { words: 'all four sides the same length', fits: ['square'], beside: ['circle', 'triangle'], must: 'rectangle' },
+  { words: 'two long sides and two short sides', fits: ['rectangle'], beside: ['circle', 'triangle', 'rhombus'], must: 'square' },
+];
+// Why the shape w does not have what the words ask for, by the thing asked and by what w has.
+const qq7AskWhy = (w, words) => { const n = w === 'rhombus' ? 4 : QQ7_FACTS[w].n;
+  if (words === 'square corners') return w === 'circle' ? 'is round, with no corners at all.' : w === 'triangle' ? 'has three corners, and none is a square corner.' : 'leans, so its corners are not square corners.';
+  if (/corners/.test(words)) return n ? `has ${countWords(n)} corners. Touch each one and count.` : 'is round, with no corners to touch.';
+  return w === 'circle' ? 'is round, with no straight sides.' : w === 'triangle' ? 'has three sides, not four.' : w === 'rectangle' ? 'has two sides longer than the other two.' : 'has four sides the same length.'; };
 // Riddles: a shape told only by its sides and corners. The square's says nothing of square corners, so no word of it names the answer.
 const QQ7_RIDDLES = {
   circle: ['I am round, with no sides and no corners.', 'Go around me with your finger, and you never touch a corner.'],
@@ -55476,31 +55503,34 @@ const QQ7_RIDDLES = {
   rectangle: ['I have four corners, two long sides and two short sides.'],
 };
 Object.assign(GENERATORS, {
-  // What shape is this? A shape in any look, and three names. A square is never asked against the word rectangle, which is true of it too.
+  // This is a triangle. How do we know? (QQ7_KNOW, above). A shape in any look with its name said, and three facts, one of them true of it. A
+  // square always meets the long rectangle's fact, two long sides and two short.
   'ks-name': (rng) => {
-    const name = pick(rng, QQ7_FLAT); const choices = shuffle(rng, [name, ...qq7Others(rng, name, 2, name === 'square' ? 'rectangle' : null)]);
-    return { type: 'choice', story: null, prompt: 'What shape is this?', choices, answer: name, aboutWords: [`qq7 known ${name}`],
-      explain: `It ${QQ7_FACTS[name].told}, so it is a ${name}.`, visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
-      whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7Why(w, name, 'this shape') })), alsoRight: [] };
+    const name = pick(rng, QQ7_FLAT); const no = shuffle(rng, Object.keys(QQ7_KNOW).filter((k) => k !== 'long' && !QQ7_KNOW[k].fits.includes(name))); const wrong = (name === 'square' ? ['long', ...no] : no).slice(0, 2);
+    const answer = QQ7_KNOW[name].fact; const choices = shuffle(rng, [answer, ...wrong.map((k) => QQ7_KNOW[k].fact)]);
+    return { type: 'choice', story: `This is a ${name}.`, prompt: 'How do we know?', choices, answer, aboutWords: [`qq7 known ${name}`],
+      explain: `${answer}, so it is a ${name}.`, visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
+      whyNot: Object.fromEntries(wrong.map((k) => [QQ7_KNOW[k].fact, { name: QQ7_KNOW[k].name, why: qq7KnowWhy(k, name) }])), alsoRight: [] };
   },
-  // Tap the square. Three shapes in any look; half the time a leaning rhombus stands beside a square or a rectangle, four sides and no square corner.
+  // Tap the shape with square corners (QQ7_ASK, above). Three shapes in any look, one of which has what the words say.
   'ks-tap': (rng) => {
-    const name = pick(rng, QQ7_FLAT); const others = qq7Others(rng, name, 2, name === 'rectangle' ? 'square' : null);
-    if (QQ7_FACTS[name].n === 4 && rng() < 0.5) others[1] = 'rhombus';
+    const ask = pick(rng, QQ7_ASK); const name = pick(rng, ask.fits); const others = [...(ask.must ? [ask.must] : []), ...shuffle(rng, ask.beside)].slice(0, 2);
     const answer = qq7Tile(name, qq7Look(rng, name)); const tiles = others.map((x) => [qq7Tile(x, qq7Look(rng, x)), x]); const choices = shuffle(rng, [answer, ...tiles.map(([t]) => t)]);
-    return { type: 'choice', story: null, prompt: `Tap the ${name}.`, choices, answer, aboutWords: [`qq7 known ${name}`],
+    return { type: 'choice', story: null, prompt: `Tap the shape with ${ask.words}.`, choices, answer, aboutWords: [`qq7 known ${name}`],
       explain: `This is the ${name}. It ${QQ7_FACTS[name].told}.`, visual: null, explainVisual: null,
-      whyNot: Object.fromEntries(tiles.map(([t, w]) => [t, { name: `The ${w}`, why: qq7Why(w, name, `a ${name}`) }])), alsoRight: [] };
+      whyNot: Object.fromEntries(tiles.map(([t, w]) => [t, { name: `The ${w}`, why: qq7AskWhy(w, ask.words) }])), alsoRight: [] };
   },
   'ks-corners': (rng) => qq7CountQ(rng, 'corners'),
   'ks-sides': (rng) => qq7CountQ(rng, 'sides'),
-  // Which one is different? Two tiles are one shape in two different looks, so a child who matches pictures finds no pair and must count.
+  // Which one is different? Two tiles are one shape in two different looks, so a child who matches pictures finds no pair and must count. A
+  // reason says only what the tapped tile has and sends the child to the other two, so it is heard at once (twoLooks, read by
+  // whyNotNamesOpenWrong): held back as a twin's, it was never heard on a first wrong tap (pass QQ's fix round, RQ3's S2).
   'ks-odd-one-out': (rng) => {
     const name = pick(rng, QQ7_FLAT); const [odd] = qq7Others(rng, name, 1, name === 'rectangle' ? 'square' : name === 'square' ? 'rectangle' : null); const [l1, l2] = shuffle(rng, QQ7_LOOKS[name]);
     const choices = shuffle(rng, [qq7Tile(odd, qq7Look(rng, odd)), qq7Tile(name, l1), qq7Tile(name, l2)]); const answer = choices.find((c) => c.startsWith(`shape:${odd}`));
     return { type: 'choice', story: 'Two of these are the same shape.', prompt: 'Which one is different?', choices, answer, aboutWords: [`qq7 odd ${[name, odd].sort().join(' ')}`],
-      explain: `The ${odd} is different. It ${QQ7_FACTS[odd].told}. The other two are both ${name}s.`, visual: null, explainVisual: null,
-      whyNot: p3WhyNot(choices, answer, () => ({ name: `That ${name}`, why: `has a match here, and both ${QQ7_FACTS[name].both}.` })), alsoRight: [] };
+      explain: `The ${odd} is different. It ${QQ7_FACTS[odd].told}. The other two are both ${name}s.`, visual: null, explainVisual: null, twoLooks: true,
+      whyNot: p3WhyNot(choices, answer, () => ({ name: 'This one', why: name === 'circle' ? 'is round, with no corners. Look for corners on the other two.' : `has ${countWords(QQ7_FACTS[name].n)} corners. Count the corners of the other two.` })), alsoRight: [] };
   },
   // Is this shape a rectangle? (QQ7_IS_IT, above). In place of ks-special-rectangle, whose two questions never changed (pass QQ).
   'ks-is-it': (rng) => {
@@ -61945,8 +61975,10 @@ export function whyNotNamesOpenWrong(q, picked, open) {
   // no twin of another look of its thing (pass NC, found applying the third read: Write to tell's three drawings were read as twins, so
   // no first wrong tap there heard its reason).
   const ownLook = (c) => { const raw = String(c).split('#')[0]; const d = /^icon:drawing~([a-z]+)$/.exec(raw); return !!((d && DRAWING_NAMES[d[1]]) || LOOK_NAMES[raw.replace(/^icon:/, '')]); };
+  // A question whose two alike tiles are one shape in two looks (twoLooks, kindergarten's Which one is different?, pass QQ's fix round) writes its
+  // reasons for that: each says what the tapped tile has and nothing of a match, so no reason there rules the other tile out.
   const twinOf = (c) => (ownLook(c) ? String(c).split('#')[0] : String(c).split(/[#~]/)[0]);
-  return (open || []).map(String).filter((c) => c !== String(q.answer)).some((c) => { if (twinOf(c) === twinOf(picked)) return true; const name = pictureName(c); return !!name && name !== answerName && names(said, name) && (!names(asked, name) || said.includes(' just like ' + name + ' ')); });
+  return (open || []).map(String).filter((c) => c !== String(q.answer)).some((c) => { if (!q.twoLooks && twinOf(c) === twinOf(picked)) return true; const name = pictureName(c); return !!name && name !== answerName && names(said, name) && (!names(asked, name) || said.includes(' just like ' + name + ' ')); });
 }
 // ruledOut: the choices already tapped wrong in this question, the one just tapped included; the screen dims them.
 // A trace has no choice to rule out, so a wrong one hears an invitation to trace again (round two's screen check, pass MM).

@@ -248,15 +248,15 @@ const tapInk = () => page.evaluate(() => {
     const sc = await page.evaluate(() => window.__eduTest.screen);
     // A read-aloud lesson can run several spoken lines (since pass JP every lesson speaks all of its teaching), so step
     // through them with Next until the Start practice star appears.
-    if (sc === 'lesson') { for (let n = 0; n < 12 && !(await page.getByLabel('Start practice').count()); n++) { const next = page.getByLabel('Next'); if (!(await next.count())) break; await next.first().click(); await page.waitForTimeout(150); }
+    if (sc === 'lesson') { for (let n = 0; n < 24 && !(await page.getByLabel('Start practice').count()); n++) { const next = page.getByLabel('Next'); if (!(await next.count())) break; await next.first().click(); await page.waitForTimeout(150); }
       const start = page.getByLabel('Start practice'); if (await start.count()) { await start.first().click(); await page.waitForTimeout(500); } }
     if ((await page.evaluate(() => window.__eduTest.screen)) === 'practice') break;
     await page.evaluate(() => window.__eduTest.goTo('overview')); await page.waitForTimeout(200);
   }
   const q0 = await page.evaluate(() => (window.__eduTest && window.__eduTest.question) || null);
   if (q0 && q0.choices && q0.type !== 'number') {
-    const wrong = q0.choices.find((c) => c !== q0.answer); const m = /^dots:(\d+)$/.exec(wrong || '');
-    const el = m ? page.locator(`button:has(svg[aria-label="${m[1]} dots"])`).first() : page.getByRole('button', { name: wrong, exact: true }).first();
+    const wrong = q0.choices.find((c) => c !== q0.answer); const m = /^(?:dots|tray|tenframe):/.test(wrong || '');
+    const el = m ? page.locator(`button[data-choice="${wrong}"]`).first() : page.getByRole('button', { name: wrong, exact: true }).first();
     await el.click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(200);
     const again = page.getByRole('button', { name: 'Try again' }); if (await again.count()) { await again.click(); await page.waitForTimeout(200); }
     const look = await el.evaluate((node) => { const cs = getComputedStyle(node); return { opacity: Number(cs.opacity), color: cs.color, bg: cs.backgroundColor }; });

@@ -1767,8 +1767,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // test's PREK_DERIVE replaced its derivation; a module id is global for the same reason (pass GL). Every generator key in src/logic.mjs
 // and every derivation key in tests/logic.test.mjs's PREK_DERIVE is read from the source, and a key written twice fails; the near miss
 // is the source with Say it to fit's yes or no written again. Since round one's code check an id written with a factory call
-// ('pm-same-animals': themedSame(...)) is read too, every id the source builds from a name (pl-hear-, pl-lines-, k5-, k10-, wr-) keeps
-// to that name's pattern and no written id takes one, and the near misses add a second themedSame id, a written k5- id and a
+// ('pm-same-animals': themedSame(...)) is read too, every id the source builds from a name (pl-hear-, pl-lines-, wr-, and until pass QQ k5- and k10-) keeps
+// to that name's pattern and no written id takes one, and the near misses add a second themedSame id, a written wr- id and a
 // derivation written twice.
 { const src = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8'); const rules = readFileSync(new URL('./logic.test.mjs', import.meta.url), 'utf8');
   const twice = (keys) => { const seen = new Map(); for (const k of keys) seen.set(k, (seen.get(k) || 0) + 1); return [...seen].filter(([, n]) => n > 1).map(([k]) => k); };
@@ -1778,7 +1778,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // and since pass NL the small letters banks, built by one factory for each lesson (smallLetterBanks: p4-sml- for Small letters, p4-kpuy- for
   // Almost the same, p4-eirt- for More small letters), each factory's tag written once, since a second call with one tag would replace the
   // first's banks with no error, as a key written twice would.
-  const BUILT = /^(?:pl-(?:hear|lines)-|k(?:5|10)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)/;
+  const BUILT = /^(?:pl-(?:hear|lines)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)/;
   const factoryTags = (t) => [...t.matchAll(/\b(?:shapeBanks|smallLetterBanks)\([A-Z][A-Z0-9_]*, '([a-z0-9-]+)'\)/g)].map((m) => m[1]);
   const deriveBlock = rules.slice(rules.indexOf('const PREK_DERIVE = {'), rules.indexOf('\n};', rules.indexOf('const PREK_DERIVE = {')));
   // Since pass NF (round one's code read) a derivation key is read wherever it stands on a line, as a generator key is: PREK_DERIVE writes
@@ -1787,7 +1787,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const gens = genKeys(src); const genTwice = twice([...gens, ...factoryTags(src)]); const deriveTwice = twice(deriveKeys);
   const built = Object.keys(L.GENERATORS).filter((k) => !gens.includes(k)); const builtOk = built.every((k) => BUILT.test(k)) && !gens.some((k) => BUILT.test(k));
   const plant = twice(genKeys(src + "\n  'p4-fit-yesno': (rng) => null,\n")).includes('p4-fit-yesno') && twice(genKeys(src + "\n  'pm-same-animals': themedSame(MATCH_THEMES.animals),\n")).includes('pm-same-animals')
-    && genKeys("\n  'k5-more': (rng) => null,\n").some((k) => BUILT.test(k)) && twice([...deriveKeys, 'p4-they-yesno']).includes('p4-they-yesno')
+    && genKeys("\n  'wr-more': (rng) => null,\n").some((k) => BUILT.test(k)) && twice([...deriveKeys, 'p4-they-yesno']).includes('p4-they-yesno')
     && twice(genKeys(src + "\n  'p4-fit-yesno': rng => null,\n")).includes('p4-fit-yesno') && twice(genKeys(src + "\n  'zz-one': (rng) => null, 'p4-fit-yesno': (rng) => null,\n")).includes('p4-fit-yesno')
     && twice(deriveKeysOf(deriveBlock.replace("'p4-hiw-yesno': (q) => nfSaysIt(q),", "'p4-hiw-yesno': (q) => nfSaysIt(q), 'p4-hiw-pic': (q) => null,"))).includes('p4-hiw-pic')
     && factoryTags(src).length === 5 && twice(factoryTags(src + "\n  ...smallLetterBanks(KPUY4, 'p4-sml'),\n")).includes('p4-sml');

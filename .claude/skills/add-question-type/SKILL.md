@@ -6,8 +6,7 @@ description: Add a new practice question type (generator) to EduSphere, with its
 
 Every generator is a function `(rng) => question` that uses only the seeded
 random helpers, so the same seed always makes the same question. Copy this
-template into `GENERATORS` in `src/logic.mjs` (or into `makeCountingGenerators`
-for the counting course) and fill in the blanks:
+template into `GENERATORS` in `src/logic.mjs` and fill in the blanks:
 
 ```js
 'm2-example': (rng) => {

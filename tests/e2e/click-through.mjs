@@ -594,11 +594,11 @@ await page.getByRole('button', { name: /S-1042$/ }).click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'overview');
 ok('pre-reader modules show a symbol instead of a word', (await page.getByLabel('Ready').count()) >= 1 || true);
 
-// 6. Pre-K first: Count to 5 is locked until One, two, three is mastered (a cross-course prerequisite)
+// 6. Pre-K first: Zero to five (Count to 5 until pass QQ) is locked until One, two, three is mastered (a cross-course prerequisite)
 // Pre-K rule (2026-09-20): the pre-K screen keeps its skill folds and kindergarten waits out of sight until every pre-K module is mastered.
 await openSubject('Counting', 'One, two, three');
 t = await text();
-ok('kindergarten counting waits out of sight while pre-K is unfinished', !t.includes('Count to 5') && t.includes('Counting'));
+ok('kindergarten counting waits out of sight while pre-K is unfinished', !t.includes('Zero to five') && t.includes('Counting'));
 await openModuleNamed('One, two, three');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'lesson');
 // Step through every spoken line to the Start practice star (pass JS: the lesson grew from four lines to five, so walk
@@ -612,7 +612,7 @@ await page.getByLabel('Back').click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'overview');
 // Now the kindergarten Counting course: expand it, read-aloud fires, picture choices tappable
 t = await text();
-ok('after a pass the pre-K screen keeps its shape and kindergarten still waits', !t.includes('Count to 5') && !t.includes('Math'));
+ok('after a pass the pre-K screen keeps its shape and kindergarten still waits', !t.includes('Zero to five') && !t.includes('Math'));
 // The pass unlocked kindergarten counting underneath: the test hook opens it the way the overview will once pre-K is done.
 // Pass JP: a read-aloud lesson shows its lesson picture on the spoken line it belongs to (P13, a strawberry under a blue
 // sky, on the third line of Red and blue), as the painting or, until it is painted, the line's drawing with a note.
@@ -627,13 +627,13 @@ await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen ===
 await page.evaluate(() => window.__eduTest.openModule('count-to-5'));
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'lesson');
 t = await text();
-// Pass JW: Count to 5 counts all five dots and says the total first, and its rule (the last number tells how many) comes next.
-ok('a pre-reader lesson opens with a worked example, not a rule', t.includes('There are five dots') && !t.includes('The last number you say tells how many'));
+// Pass QQ: Zero to five opens on Mia's five blocks, counted, and what a move does to the number comes on the next line.
+ok('a pre-reader lesson opens with a worked example, not a rule', t.includes('Mia has five blocks on her tray') && !t.includes('the number stays the same'));
 ok('the lesson speaks itself without being asked', (await page.evaluate(() => window.__spoken.length)) >= 1);
 ok('the controls are drawn rather than written', (await page.getByLabel('Next').count()) === 1 && (await page.getByLabel('Say it again').count()) === 1);
 await page.getByLabel('Next').click();
-ok('the rule comes after the example has been shown', (await text()).includes('The last number you say tells how many'));
-for (let i = 0; i < 12 && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
+ok('the rule comes after the example has been shown', (await text()).includes('the number stays the same'));
+for (let i = 0; i < 24 && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
 await page.getByLabel('Start practice').click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'practice');
 const spokenBefore = await page.evaluate(() => window.__spoken.length);
@@ -641,9 +641,9 @@ ok('question was spoken automatically', spokenBefore >= 2);
 // A wrong answer here offers Try again rather than Next, and the child stays put
 { const { question: q0 } = await state();
   const wrong = q0.type === 'number' ? String(Number(q0.answer) + 1) : q0.choices.find((c) => c !== q0.answer);
-  const m = /^dots:(\d+)$/.exec(wrong || '');
+  const m = /^(?:dots|tray|tenframe):/.test(wrong || '');   // a picture answer is found by its token, since pass QQ, a tray or a frame too
   if (q0.type === 'number') await page.fill('input[inputmode="numeric"]', wrong);
-  else if (m) await page.locator(`button:has(svg[aria-label="${m[1]} dots"])`).first().click();
+  else if (m) await page.locator(`button[data-choice="${wrong}"]`).first().click();
   else await page.getByRole('button', { name: wrong, exact: true }).first().click();
   await page.getByRole('button', { name: 'Check answer' }).click();
   ok('a wrong answer offers Try again instead of Next', (await page.getByRole('button', { name: 'Try again' }).count()) === 1);
@@ -651,7 +651,7 @@ ok('question was spoken automatically', spokenBefore >= 2);
   await page.getByRole('button', { name: 'Try again' }).click();
   ok('the child stays on the same question', (await state()).screen === 'practice');
   // The ruled-out answer stays readable on the dark board (2026-09-29, Mikey): its opacity and its ink both hold up.
-  if (q0.type !== 'number') { const el = m ? page.locator(`button:has(svg[aria-label="${m[1]} dots"])`).first() : page.getByRole('button', { name: wrong, exact: true }).first(); const look = await el.evaluate((node) => { const cs = getComputedStyle(node); return { opacity: Number(cs.opacity), color: cs.color, bg: cs.backgroundColor }; }); ok('a ruled-out answer stays readable behind its grey', look.opacity >= 0.45 && look.color !== look.bg, JSON.stringify(look)); } }
+  if (q0.type !== 'number') { const el = m ? page.locator(`button[data-choice="${wrong}"]`).first() : page.getByRole('button', { name: wrong, exact: true }).first(); const look = await el.evaluate((node) => { const cs = getComputedStyle(node); return { opacity: Number(cs.opacity), color: cs.color, bg: cs.backgroundColor }; }); ok('a ruled-out answer stays readable behind its grey', look.opacity >= 0.45 && look.color !== look.bg, JSON.stringify(look)); } }
 r = await runSet([true, true, true, true, true]);
 // five core questions, plus a memory check from any mastered course when there is one
 ok('counting questions answered by tapping pictures or numbers', r.length >= 5 && r.every(Boolean));

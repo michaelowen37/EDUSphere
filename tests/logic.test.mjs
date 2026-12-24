@@ -11005,7 +11005,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'm1-picture') { if (q.answer !== `${q.visual.shaded}/${q.visual.parts}`) problems.push('picture answer does not match drawing'); }
     if (genId === 'm1-top-or-bottom') { const n = Number(text.match(/into (\d+) equal/)[1]); const m = Number(text.match(/eat (\d+)/)[1]); const want = /top number/.test(q.prompt) ? m : n; if (Number(q.answer) !== want) problems.push('top/bottom wrong'); }
     if (q.visual && q.visual.kind === 'letters') { if (typeof q.visual.text !== 'string' || !q.visual.text.trim()) problems.push('letters visual empty'); if (q.visual.highlight !== undefined && (typeof q.visual.highlight !== 'string' || !q.visual.highlight)) problems.push('letters highlight is not a string, so it lights nothing'); }
-    else if (q.visual && q.visual.kind === 'dots') { if (!(Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10)) problems.push('dots out of range'); }
+    // Since pass QQ (engineer KC1) a tray may be empty, which shows zero: only a group on a tray (tray), its dots as many as its count.
+    else if (q.visual && q.visual.kind === 'dots') { if (!(Number.isInteger(q.visual.count) && (q.visual.count >= 1 || (q.visual.tray && q.visual.count === 0 && Array.isArray(q.visual.at) && !q.visual.at.length)) && q.visual.count <= 10 && (!q.visual.tray || q.visual.at.length === q.visual.count))) problems.push('dots out of range'); }
     // A group of two parts (pass OE, engineer E4): each part at least one dot, the whole at most ten.
     else if (q.visual && q.visual.kind === 'parts') { if (!(Number.isInteger(q.visual.a) && Number.isInteger(q.visual.b) && q.visual.a >= 1 && q.visual.b >= 1 && q.visual.a + q.visual.b <= 10)) problems.push('parts out of range'); }
     else if (q.visual && q.visual.kind === 'shape') { /* checked below */ }
@@ -11062,7 +11063,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // A quick look (pass OE, engineer E2): a group under a cover (OE2_GlanceCover), one to six dots or things at places inside its box, the dots
     // as many as their count, or a counting row of one to three shapes.
     else if (q.visual && q.visual.kind === 'glance') { const g = q.visual.show || {}; const at = Array.isArray(g.at) ? g.at : []; const inBox = Array.isArray(g.box) && at.length >= 1 && at.length <= 6 && at.every((p) => Array.isArray(p) && p[0] >= 0 && p[1] >= 0 && p[0] <= g.box[0] - 1 && p[1] <= g.box[1] - 1);
-      if (!((g.kind === 'dots' && inBox && g.count === at.length) || (g.kind === 'spots' && inBox && typeof g.thing === 'string' && g.thing) || (g.kind === 'pattern' && g.counting && Array.isArray(g.items) && g.items.length >= 1 && g.items.length <= 3))) problems.push('quick look out of range'); }
+      if (!((g.kind === 'dots' && inBox && g.count === at.length) || (g.kind === 'spots' && inBox && typeof g.thing === 'string' && g.thing) || (g.kind === 'tenframe' && Number.isInteger(g.filled) && g.filled >= 5 && g.filled <= 10) || (g.kind === 'pattern' && g.counting && Array.isArray(g.items) && g.items.length >= 1 && g.items.length <= 3))) problems.push('quick look out of range'); }
     // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, one hand to five and two hands from six to ten, and a group
     // of one to ten blocks, plain, big or little, as OE3Fingers and OE3Things in src/ui.jsx draw them.
     else if (q.visual && q.visual.kind === 'fingers') { if (!(Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10)) problems.push('fingers out of range'); }
@@ -11156,12 +11157,10 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (q.visual && q.visual.kind === 'pair' && [q.visual.a, q.visual.b].some((h) => h && h.kind === 'face' && !['happy', 'sad', 'mad', 'scared', 'worried', 'embarrassed'].includes(h.feeling))) problems.push('a pair shows a face the screen cannot draw');
     // Independent checks for the counting questions (a 'dots:N' choice is a picture of N things)
     const dotCount = (c) => Number((/^dots:(\d+)$/.exec(c) || [])[1]);
-    if (/^k(5|10)-how-many$/.test(genId) && String(q.visual.count) !== q.answer) problems.push('how-many answer does not match the picture');
-    if (/^k(5|10)-tap-group$/.test(genId) && dotCount(q.answer) !== Number(q.prompt.match(/with (\d+)/)[1])) problems.push('tap-group answer does not match the prompt');
-    if (/^k(5|10)-more$/.test(genId) && dotCount(q.answer) !== Math.max(...q.choices.map(dotCount))) problems.push('more picked the smaller group');
-    if (/^k(5|10)-fewer$/.test(genId) && dotCount(q.answer) !== Math.min(...q.choices.map(dotCount))) problems.push('fewer picked the bigger group');
-    if (/^k(5|10)-after$/.test(genId) && Number(q.answer) !== Number(q.prompt.match(/after (\d+)/)[1]) + 1) problems.push('after is not n+1');
-    if (/^k(5|10)-same$/.test(genId) && dotCount(q.answer) !== q.visual.count) problems.push('same does not match the picture');
+    // Kindergarten's Zero to five and Six to ten (pass QQ): the dots drawn are counted here, place by place, and the number asked for is read
+    // from the question's own words; the block qq1t below reads the rest (counting on and back, the blocks, every reason).
+    if (/^(?:z5-how-many|z5-quick-look|k10-how-many|k10-quick-frame)$/.test(genId)) { const v = q.visual.kind === 'glance' ? q.visual.show : q.visual; if (String(v.kind === 'tenframe' ? v.filled : v.at.length) !== q.answer) problems.push('how-many answer does not match the picture'); }
+    if (/^(?:z5|k10)-tap-group$/.test(genId)) { const want = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].indexOf((/tray with (\w+) dots?\.$/.exec(q.prompt) || [])[1]); if (want < 0 || L.qq1TrayOf(q.answer).at.length !== want) problems.push('tap-group answer does not match the prompt'); }
     const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     if (genId === 'r-tap-letter' && q.answer !== q.prompt.match(/letter ([A-Z])/)[1]) problems.push('tap-letter answer mismatch');
     if (genId === 'r-after' && q.answer !== AZ[AZ.indexOf(q.prompt.match(/after ([A-Z])/)[1]) + 1]) problems.push('after is not the next letter');
@@ -20361,7 +20360,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('nothing is deleted by a reset', [...events, L.makeModuleResetEvent('count-to-5', 't')].length === 3);
   // The prerequisite graph
   ok('the second module in a course needs the first', JSON.stringify(L.prerequisitesOf('count-to-10')) === '["count-to-5"]');
-  ok('the first module in a course needs nothing, unless it names something', L.prerequisitesOf('colours').length === 0 && JSON.stringify(L.prerequisitesOf('count-to-5')) === '["count-to-3"]');
+  ok('the first module in a course needs nothing, unless it names something', L.prerequisitesOf('colours').length === 0 && JSON.stringify(L.prerequisitesOf('count-to-5')) === '["count-to-thirty"]');   // since pass QQ kindergarten's counting starts from pre-K 4's Count to thirty
   ok('the graph has no missing links and no loops', L.checkPrerequisiteGraph().length === 0);
   ok('a non-linear course does not chain its modules', L.prerequisitesOf('count-to-3').length === 0 && JSON.stringify(L.prerequisitesOf('patterns')) === '["same-and-different"]');
   // A student placed at grade 3 without grade 2 is not locked out of grade 3 reading
@@ -20612,11 +20611,11 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('each attempt is narrated with its score', story.includes('3 out of 5') && story.includes('4 out of 5'));
   ok('a suspiciously quick final round is called out against their usual pace', story.includes('noticeably quicker than the 9.5 seconds'));
   ok('a quick round triggers a promise to re-check later', story.includes('introduced again at a later time'));
-  ok('the story ends with the confidence score', /confidence score in count to 5 currently stands at \d out of 5/.test(story));
+  ok('the story ends with the confidence score', /confidence score in zero to five currently stands at \d out of 5/.test(story));
   ok('no em dashes in the story', !story.includes('\u2014'));
   ok('an untouched module says so plainly', L.moduleStory('Sam', [], 'count-to-10').includes('has not opened'));
   ok('a read-only module says nothing counts yet', L.moduleStory('Sam', [{ type: 'lesson_viewed', at: 't', moduleId: 'count-to-10' }], 'count-to-10').includes('has not practiced it yet'));
-  ok('encouragement names what was mastered and what is next', L.encouragementFor(ev, 'count-to-5', true) === 'You have mastered **count to 5!** Way to go!\nNext up is **count to 10.**');
+  ok('encouragement names what was mastered and what is next', L.encouragementFor(ev, 'count-to-5', true) === 'You have mastered **zero to five!** Way to go!\nNext up is **six to ten.**');
   const wholeCourse = ['count-to-5', 'count-to-10', 'tracing-numbers', 'one-more-one-less', 'tracing-shapes', 'joining-and-taking-away', 'comparing-numbers', 'shapes', 'counting-by-tens', 'longer-and-heavier', 'sorting', 'solids', 'making-ten', 'more-and-fewer-10', 'coins-k', 'picture-graphs-k'].map((id, i) => att(id, `t${i}`, 5, 9000));
   ok('finishing a course points at the next course', L.encouragementFor(wholeCourse, 'making-ten', true).includes('Next we will learn about'));
   ok('a miss is met with encouragement, not a score', !L.encouragementFor(ev, 'count-to-5', false).includes('out of'));
@@ -20680,7 +20679,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('a module with no prerequisite never routes back', L.loopBackTarget([att('colours', 't1', 1), att('colours', 't2', 1)], 'colours') === null);
   const loop = L.makeLoopBackEvent('count-to-10', 'count-to-5', '2026-09-03T11:00:00.000Z');
   ok('a loop back is recorded as an event, never a deletion', loop.type === 'looped_back' && loop.moduleId === 'count-to-10' && loop.toModuleId === 'count-to-5');
-  ok('the module story tells the educator about the loop back', L.moduleStory('Sam', [...twoMiss, loop], 'count-to-10').includes('Sam was sent back to count to 5'));
+  ok('the module story tells the educator about the loop back', L.moduleStory('Sam', [...twoMiss, loop], 'count-to-10').includes('Sam was sent back to zero to five'));
   ok('a loop back event does not disturb mastery counts', L.deriveProgress([...twoMiss, loop]).masteredIds.includes('count-to-5'));
 })(); }
 
@@ -20742,10 +20741,10 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // One failed round, nothing else: the row says so instead of "nothing to flag" (Mikey's test student, 2026-09-14).
   const oneMiss = { id: 's_4', label: 'S-4', events: [att('count-to-5', '2026-09-09T10:00:00.000Z', 2, 6000)] };
   const missRow = L.classView([oneMiss], '2026-09-10T12:00:00.000Z')[0];
-  ok('one missed round is named, with its score, and what a second miss would bring', missRow.reasons.some((r) => r.includes('S-4 failed the last round of **Count to 5** (2 of 5 right, 1 attempt)') && r.includes('second miss')));
+  ok('one missed round is named, with its score, and what a second miss would bring', missRow.reasons.some((r) => r.includes('S-4 failed the last round of **Zero to five** (2 of 5 right, 1 attempt)') && r.includes('second miss')));
   ok('a class row names the stage the student is working in, without disturbing its attention band', rows.every((r) => typeof r.stage === 'string') && rows.every((r) => ['needs help now', 'keep an eye on', 'on track'].includes(r.band)));
   ok('the next module is named, not stringified', rows.every((r) => !r.nextNamed.includes('[object')) && rows.some((r) => r.nextNamed.length > 0));   // nextNamed since pass NR, where it was nextTitle
-  ok('every class row carries the practice line the report summary shows', missRow.practice === 'Practice so far: 1 round, 0 passed.\nTried but not passed yet: **Count to 5** (best score 2 out of 5, 1 attempt).' && rows.find((r) => r.label === 'S-3').practice === '');
+  ok('every class row carries the practice line the report summary shows', missRow.practice === 'Practice so far: 1 round, 0 passed.\nTried but not passed yet: **Zero to five** (best score 2 out of 5, 1 attempt).' && rows.find((r) => r.label === 'S-3').practice === '');
   const quickEvents = [L.makeCoursesEnabledEvent(['history-8'], '2026-09-09T09:00:00.000Z'), L.makeQuickCheckEvent('founding-documents', Array.from({ length: 5 }, (_, i) => ({ correct: i < 2, timeMs: 9000 })), '2026-09-09T10:00:00.000Z')];
   const quickRow = L.classView([{ id: 's_5', label: 'S-5', events: quickEvents }], '2026-09-10T12:00:00.000Z')[0];
   ok('a missed quick check shows on the class view practice line as a try to skip', quickRow.practice.includes('**The Founding Documents** (quick check 2 out of 5)') && quickRow.missedQuickChecks === 1 && missRow.missedQuickChecks === 0);
@@ -20761,7 +20760,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('a module skipped by quick check is placed and carries the passed check, so paper can tell it from mastery', (() => { const m = L.buildReport('S-5', passedQuick).modules.find((x) => x.id === 'early-republic'); return m.placed && !m.mastered && m.quickCheck && m.quickCheck.passed; })());
   ok('the stuck reason reads "best 1 of 5", never "best 1 of 5 of 5"', !rows[0].reasons.some((r) => /of \d+ of \d+/.test(r)) && rows[0].reasons.some((r) => r.includes('best score 2 out of 5')));
   const missSummary = L.summaryParagraph(L.buildReport('S-4', [L.makeCoursesEnabledEvent(['counting-k'], '2026-09-09T09:00:00.000Z'), ...oneMiss.events]));
-  ok('the report summary names practice so far and what was tried but not passed', missSummary.includes('Practice so far: 1 round, 0 passed.') && missSummary.includes('Tried but not passed yet: Count to 5 (best attempt 2 out of 5, 1 try).'));
+  ok('the report summary names practice so far and what was tried but not passed', missSummary.includes('Practice so far: 1 round, 0 passed.') && missSummary.includes('Tried but not passed yet: Zero to five (best attempt 2 out of 5, 1 try).'));
   const missParts = L.summaryParts(L.buildReport('S-4', [L.makeCoursesEnabledEvent(['counting-k'], '2026-09-09T09:00:00.000Z'), ...oneMiss.events]));
   ok('the summary parts hand the screen each tried module as a link, and keep it out of the prose', missParts.tried.length === 1 && missParts.tried[0].id === 'count-to-5' && missParts.tried[0].detail === 'best attempt 2 out of 5, 1 try' && missParts.tried[0].subject === 'Math' && !missParts.rest.includes('Tried but not passed') && missParts.rest.includes('Practice so far: 1 round, 0 passed.'));
   ok('a student doing fine is on track and the reason says how quick they were', rows.find((r) => r.label === 'S-2').band === 'on track' && /on track/.test(rows.find((r) => r.label === 'S-2').reasons.join(' ')));
@@ -37461,12 +37460,113 @@ const PP6T_OUTCOMES = { a3: 'engages in pretend play by imitating actions, roles
   ok(`Look it up together holds its rules (pass PP, engineer PB3): ${pp6tSay(r)}`, r.ok, r.detail);
 })(); }
 { await (async () => {
+  // Pass QQ (engineer KC1): Zero to five and Six to ten, kindergarten Counting's first two lessons, rebuilt. In plain terms: this block works out
+  // every answer again by itself, from the places the dots are drawn at and the words a child hears, and never from the lessons' own tables:
+  // a number word is read by its place in the list below, a tray by how many places its picture names, a frame by its number, a counting by
+  // the numbers heard, and what happened to Mia's blocks by the words that take blocks off, put them on and put them back. It reads every
+  // wrong tap's reason the same way, that each line says a question kind's words with its answer after them, that the pictures and the
+  // numbers beside them agree, that a round's cards share no number and no step, and what a child who guesses by one habit would score.
+  // Each reading is shown a mistake planted in a real question and must catch it.
+  const qq1tW = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; const qq1tN = (w) => qq1tW.indexOf(String(w).toLowerCase());
+  const qq1tIds = ['count-to-5', 'count-to-10']; const qq1tMods = qq1tIds.map((id) => L.getModule(id)); const qq1tBanks = qq1tMods.flatMap((m) => m.generators); const SEEDS = 2400;
+  const qq1tAsk = (g) => Array.from({ length: SEEDS }, (_, i) => L.generateQuestion(g, i + 1));
+  const qs = Object.fromEntries(qq1tBanks.map((g) => [g, qq1tAsk(g)]));
+  // Places: inside their box, no two dots nearer than a dot and its gap, so none touches another; and how many.
+  const qq1tPlaced = (v) => { const at = v.at || []; const [c, r] = v.box || [0, 0]; if (!at.every(([x, y]) => x >= 0 && y >= 0 && x <= c - 1 && y <= r - 1)) return null; return at.every(([x, y], i) => at.every(([a, b], j) => i === j || Math.hypot(x - a, y - b) >= 0.999)) ? at.length : null; };
+  const qq1tDrawn = (c) => { const s = String(c); if (/^\d+$/.test(s)) return Number(s); if (/^tenframe:/.test(s)) return Number(s.slice(9)); const t = L.qq1TrayOf(s); return t && Number(s.split(/[:-]/)[1]) === qq1tPlaced(t) ? qq1tPlaced(t) : null; };
+  const qq1tSeen = (v) => (!v ? null : v.kind === 'glance' ? qq1tSeen(v.show) : v.kind === 'tenframe' ? v.filled : v.kind === 'letters' ? Number(v.text) : (v.kind === 'dots' || v.kind === 'spots') && (v.count === undefined || v.count === v.at.length) ? qq1tPlaced(v) : null);
+  // What happened to the blocks, read from the words: off, away and left take them; on the tray, another and back bring them.
+  const qq1tMoves = (words) => { const t = words.toLowerCase(); let d = 0; let m; if ((m = /takes (one|two) (?:off|away)/.exec(t))) d -= qq1tN(m[1]); if (/puts it back/.test(t)) d += 1; if (/puts them both back/.test(t)) d += 2; if ((m = /puts (one|two) more blocks? on/.exec(t))) d += qq1tN(m[1]); if (/adds another block/.test(t)) d += 1; return d; };
+  const qq1tHeard = (q) => String(q.story).replace(/^[^.]*\. /, '').replace(/\.$/, '').split(', ').map(qq1tN);
+  // The answer, worked out again; a choice that does not equal it must not be the answer, and exactly one choice may.
+  const qq1tTruth = (g, q) => { const kind = g.replace(/^(?:z5|k10)-/, '');
+    if (['how-many', 'quick-look', 'quick-frame', 'show-number'].includes(kind)) return qq1tSeen(q.visual);
+    if (kind === 'tap-group') return qq1tN(/tray with (\w+) dots?\.$/.exec(q.prompt)[1]);
+    if (kind === 'five-and') return qq1tSeen(q.visual) - 5;
+    if (kind === 'after' || kind === 'count-back') { const h = qq1tHeard(q); const step = kind === 'after' ? 1 : -1; return h.length >= 2 && h.every((x, i) => x >= 0 && (!i || x === h[i - 1] + step)) ? h[h.length - 1] + step : null; }
+    if (kind === 'still') { const n = qq1tN(/^Mia has (\w+) blocks/.exec(q.story)[1]); const d = qq1tMoves(q.story.replace(/^[^.]*\. /, '')); return qq1tSeen(q.visual) === n + d && qq1tN(/still (\w+) blocks\?$/.exec(q.prompt)[1]) === n ? (d === 0 ? 'Yes' : 'No') : null; }
+    return null; };
+  const qq1tRight = (g, q) => { const t = qq1tTruth(g, q); if (t === null || Number.isNaN(t)) return 'no answer can be worked out'; const val = (c) => (/^(?:Yes|No)$/.test(c) ? c : qq1tDrawn(c)); const hits = q.choices.filter((c) => val(c) === t);
+    return hits.length === 1 && hits[0] === q.answer ? new Set(q.choices.map(val)).size === q.choices.length ? null : 'two choices alike' : `answer ${q.answer}, worked out ${t}`; };
+  // Each reason: there, eighteen words or fewer, never the answer's number, and true of the choice tapped and what is shown.
+  const qq1tReason = (g, q, c) => { const e = q.whyNot && q.whyNot[c]; if (!e) return 'no reason'; const s = L.whyNotSentence(e); if (s.split(/\s+/).length > 18) return `long: ${s}`;
+    const yn = /^(?:Yes|No)$/.test(c); const n = yn ? null : qq1tTruth(g, q); const x = yn ? null : qq1tDrawn(c); const said = s.toLowerCase().split(/[^a-z0-9]+/); const asked = `${q.story || ''} ${q.prompt}`.toLowerCase().split(/[^a-z0-9]+/);
+    if (!yn && n !== 1 && (said.includes(qq1tW[n]) || said.includes(String(n))) && !asked.includes(qq1tW[n])) return `names the answer: ${s}`;
+    const heard = /-(?:after|count-back)$/.test(g) ? qq1tHeard(q) : [];
+    const CLAIMS = [[/(?:is too many|too many dots|more dots than you saw)/, () => x > n], [/(?:is not enough|too few|fewer dots than you saw)/, () => x < n], [/only the top row|only a full top row/, () => x === 5 && n > 5], [/was just said/, () => x === heard[heard.length - 1]], [/was said already/, () => heard.slice(0, -1).includes(x)],
+      [/comes a little later/, () => !heard.includes(x) && (g.endsWith('after') ? x > n : x < n)], [/would need something on the tray/, () => n === 0 && x > 0], [/means none, and this tray has some/, () => x === 0 && n > 0], [/has no dots at all/, () => x === 0 && n > 0], [/has something on it/, () => n === 0 && x > 0],
+      [/is all of the dots/, () => x === n + 5], [/^The (?:empty tray|tray with \w+ dots?) shows (\w+), and this number is not (\w+)\.$/, (m) => qq1tN(m[1]) === x && m[1] === m[2] && x !== n], [/has five and (\w+) more\. That is (\w+), not this number/, (m) => 5 + qq1tN(m[1]) === x && qq1tN(m[2]) === x && x !== n],
+      [/would mean the number changed, but (.+)\.$/, (m) => q.answer === 'Yes' && /nothing came and nothing left|one left and one came back|two left and two came back/.test(m[1]) && /back/.test(q.story) === /back/.test(m[1])], [/would mean the number stayed the same, but (one|two)(?: more)? (came|left)\.$/, (m) => q.answer === 'No' && qq1tMoves(q.story) === qq1tN(m[1]) * (m[2] === 'came' ? 1 : -1)]];
+    const hit = CLAIMS.map(([re, ok1]) => [re.exec(s), ok1]).filter(([m]) => m); if (!hit.length) return `says nothing this reads: ${s}`; if (!hit.every(([m, ok1]) => ok1(m))) return `not true: ${s}`;
+    // Named by what was tapped: a number by its word, a tray and a frame by how many dots.
+    const name = yn ? c : /^\d+$/.test(c) ? qq1tW[x][0].toUpperCase() + qq1tW[x].slice(1) : /^tenframe/.test(c) ? `The frame with ${qq1tW[x]} dots` : x === 0 ? 'The empty tray' : `The tray with ${qq1tW[x]} ${x === 1 ? 'dot' : 'dots'}`; return e.name === name ? null : `named ${e.name}`; };
+  // The words after a right answer say the answer, by its word.
+  const qq1tExplain = (g, q) => { const t = qq1tTruth(g, q); const words = String(q.explain).toLowerCase().split(/[^a-z]+/); return words.includes(typeof t === 'number' ? qq1tW[t] : t.toLowerCase()) ? null : `explanation leaves out ${t}: ${q.explain}`; };
+  const faults = (g, q) => [qq1tRight(g, q), qq1tExplain(g, q), ...q.choices.filter((c) => c !== q.answer).map((c) => qq1tReason(g, q, c))].filter(Boolean);
+  const bad = qq1tBanks.flatMap((g) => qs[g].flatMap((q) => faults(g, q).map((f) => `${g}: ${f}`)));
+  // Planted, each in a real question: a wrong answer, a dot too many, a counting that skips, a happening said the other way, and a reason
+  // missing, false, too long or naming the answer.
+  const q0 = (g, test = () => true) => qs[g].find(test); const wrongOf = (q) => q.choices.find((c) => c !== q.answer); const why = (q, text) => ({ ...q, whyNot: { ...q.whyNot, [wrongOf(q)]: { ...q.whyNot[wrongOf(q)], why: text } } });
+  const plants = { answer: ['z5-how-many', (q) => ({ ...q, answer: wrongOf(q) })], dot: ['z5-how-many', (q) => ({ ...q, visual: { ...q.visual, at: [...q.visual.at, [1.05, 1.02]], count: q.visual.count + 1 } })], skip: ['k10-after', (q) => ({ ...q, story: 'Count with me. Four, six.' })], turned: ['k10-count-back', (q) => ({ ...q, story: 'Count back with me. Seven, eight, nine.' })],
+    happened: ['z5-still', (q) => ({ ...q, story: q.story.replace(/\. .*$/, '. She takes one off.') }), (q) => q.answer === 'Yes'], tray: ['k10-tap-group', (q) => ({ ...q, prompt: 'Tap the tray with three dots.' })], frame: ['k10-show-number', (q) => ({ ...q, visual: { kind: 'letters', text: '4' } })], below: ['k10-five-and', (q) => ({ ...q, visual: { kind: 'tenframe', filled: 5 } })],
+    none: ['z5-quick-look', (q) => ({ ...q, whyNot: {} })], untrue: ['z5-quick-look', (q) => why(q, Number(wrongOf(q)) > Number(q.answer) ? 'is fewer dots than you saw. Tap the eye, and look again.' : 'is more dots than you saw. Tap the eye, and look again.')], long: ['z5-how-many', (q) => why(q, `${q.whyNot[wrongOf(q)].why} Then count every one of them again, slowly, from the start.`)], names: ['k10-how-many', (q) => why(q, `is too many, and it is ${qq1tW[Number(q.answer)]}.`)] };
+  const missed = Object.entries(plants).filter(([, [g, make, test]]) => faults(g, make(q0(g, test))).length === 0).map(([k]) => k);
+  ok(`Zero to five's and Six to ten's answers and reasons hold (pass QQ, engineer KC1): ${qq1tBanks.length} banks, ${SEEDS} questions each, every answer worked out again from what is drawn and heard, every wrong tap's reason eighteen words or fewer, true and never naming the answer; ${Object.keys(plants).length} mistakes planted, each caught`, bad.length === 0 && missed.length === 0, JSON.stringify({ bad: [...new Set(bad)].slice(0, 8), n: bad.length, missed }));
+
+  // The lines. Each kind's question stands on a line in its bank's words with its answer the next sentence; every number a bank answers with
+  // is said by its word; a number printed beside a group is that group's count; and a line's dots are the last number the line says of them.
+  const KINDS = { 'z5-how-many': 'How many dots are on the tray? Zero!', 'z5-show-number': 'Look at this number. Which tray shows it? The tray with three dots!', 'z5-tap-group': 'Tap the tray with four dots.', 'z5-quick-look': 'How many dots did you see? Five!', 'z5-count-back': 'What number comes next? Two!', 'z5-still': 'Are there still five blocks? Yes!',
+    'k10-how-many': 'How many dots are there? Eight!', 'k10-show-number': 'Look at this number. Which frame shows it? The frame with eight dots!', 'k10-five-and': 'How many more dots are in the bottom row? Four!', 'k10-quick-frame': 'How many dots did you see? Seven!', 'k10-tap-group': 'Tap the tray with eight dots.', 'k10-after': 'What number comes next? Nine!', 'k10-count-back': 'What number comes next? Seven!' };
+  const lineFaults = (m, script) => { const out = []; const text = script.map((l) => l.say).join(' '); const plain = (t) => t.toLowerCase().replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g, 'N').replace(/N dot\b/g, 'N dots');
+    for (const g of m.generators) { if (!text.includes(KINDS[g])) out.push(`${g} is not asked with its answer`); const asked = plain(KINDS[g]); if (!qs[g].every((q) => asked.startsWith(plain(q.prompt)))) out.push(`${g} is asked in other words`);
+      for (const n of new Set(qs[g].map((q) => qq1tTruth(g, q)))) if (typeof n === 'number' && !new RegExp(`\\b${qq1tW[n]}\\b`, 'i').test(text)) out.push(`${g}: ${qq1tW[n]} is never said`); }
+    if (m.generators.includes('z5-still') && !text.includes('Are there still five blocks? No!')) out.push('No is not said');
+    script.forEach((l, i) => { const v = l.show; if (!v) { out.push(`line ${i + 1} has no picture`); return; } if (v.kind === 'pair') { const a = qq1tSeen(v.a); const b = qq1tSeen(v.b); if (a !== b || !new RegExp(`\\b${qq1tW[a]}\\b`, 'i').test(l.say)) out.push(`line ${i + 1} shows ${a} beside ${b}`); }
+      else if (v.kind === 'dots' || v.kind === 'spots') { const n = qq1tSeen(v); if (n === null || !(new RegExp(`\\b${qq1tW[n]}\\b`, 'i').test(l.say) || (i && qq1tSeen(script[i + 1] && script[i + 1].show) === n))) out.push(`line ${i + 1}'s group`); }
+      else if (v.kind === 'numberline') { const said = l.say.toLowerCase().match(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)!/); if (!said || qq1tN(said[0].slice(0, -1)) !== v.mark) out.push(`line ${i + 1}'s number line`); } });
+    if (script.length < 10 || script.length > 18) out.push(`${script.length} lines`); if (!/^Now you try!.*\bgrown-up\b/.test(script[script.length - 1].say)) out.push('no turn at the end'); return out; };
+  const lineBad = qq1tMods.flatMap((m) => lineFaults(m, m.lesson.script).map((f) => `${m.id}: ${f}`)); const [five, ten] = qq1tMods.map((m) => m.lesson.script);
+  const linePlants = [lineFaults(qq1tMods[0], five.filter((l) => !/Zero!/.test(l.say) && !/zero!/.test(l.say))), lineFaults(qq1tMods[0], five.map((l) => (l.show.kind === 'pair' && l.show.b.text === '4' ? { ...l, show: { ...l.show, b: { kind: 'letters', text: '5' } } } : l))), lineFaults(qq1tMods[1], ten.map((l) => (l.show.mark === 7 ? { ...l, show: { ...l.show, mark: 8 } } : l))), lineFaults(qq1tMods[1], ten.slice(0, -1)), lineFaults(qq1tMods[0], five.map((l) => ({ ...l, say: l.say.replace('Which tray shows it?', 'Which one is it?') })))].map((x) => x.length > 0);
+  ok(`Zero to five's and Six to ten's lines ask every kind of question in its bank's words, its answer after it, say every number a bank answers with, and draw what they say (pass QQ, engineer KC1; ${five.length} and ${ten.length} lines; five lines broken, each caught)`, lineBad.length === 0 && linePlants.every(Boolean), JSON.stringify({ lineBad: lineBad.slice(0, 8), linePlants }));
+
+  // The trays: every place in its box with room between the dots, as many places as the count, no two layouts of a count alike, and six to ten
+  // reaching both sides of the box, so width never tells how many; a dot moved onto another, planted, caught.
+  const groups = [...Object.entries(L.QQ1_SMALL).flatMap(([n, ls]) => ls.map((x) => [Number(n), x.at, [3, 3]])), ...Object.entries(L.QQ1_BIG).flatMap(([n, ls]) => ls.map((at) => [Number(n), at, [6, 3]]))];
+  const trayBad = groups.filter(([n, at, box]) => qq1tPlaced({ at, box }) !== n || (box[0] === 6 && !(Math.min(...at.map((p) => p[0])) === 0 && Math.max(...at.map((p) => p[0])) === 5))); const alike = groups.length - new Set(groups.map(([n, at]) => `${n} ${JSON.stringify([...at].sort())}`)).size;
+  // A layout's words count what they name: One on top, two in the middle and one below make four.
+  const partsBad = Object.entries(L.QQ1_SMALL).flatMap(([n, ls]) => ls.filter((x) => { const m = /^(.*?) makes? (\w+)\.$/.exec(x.parts); return m && !(qq1tN(m[2]) === Number(n) && (/each corner/.test(m[1]) ? Number(n) === 4 : m[1].toLowerCase().split(/[^a-z]+/).map(qq1tN).filter((k) => k > 0).reduce((a, b) => a + b, 0) === Number(n))); }));
+  ok(`the trays' ${groups.length} layouts hold as many dots as they say, none touching another (pass QQ, engineer KC1)`, trayBad.length === 0 && alike === 0 && partsBad.length === 0 && qq1tPlaced({ at: [[0, 0], [0.5, 0]], box: [3, 3] }) === null, JSON.stringify({ trayBad: trayBad.slice(0, 3), alike, partsBad }));
+
+  // A child with one habit and nothing else: the first, the middle or the last place, the smallest, the middle or the biggest number, the
+  // number last heard, and in the blocks' kind Yes every time, or No whenever a number of blocks is moved. None passes a bank at four of five.
+  // TO MEASURE in phase two: each bound stands a little above the share its bank gives.
+  const share = (g, f) => { const xs = qs[g]; return xs.filter((q) => f(q) === q.answer).length / xs.length; }; const by = (q) => [...q.choices].sort((a, b) => qq1tDrawn(a) - qq1tDrawn(b)); const three = qq1tBanks.filter((g) => g !== 'z5-still');
+  const HABITS = { first: (q) => q.choices[0], second: (q) => q.choices[1], third: (q) => q.choices[2], smallest: (q) => by(q)[0], middle: (q) => by(q)[1], biggest: (q) => by(q)[2] };
+  const habit = three.flatMap((g) => Object.entries(HABITS).map(([k, f]) => [`${g} ${k}`, share(g, f)])); const over = habit.filter(([k, v]) => v > (/(?:first|second|third)$/.test(k) ? 0.4 : 0.62));
+  const still = { yes: share('z5-still', () => 'Yes'), number: share('z5-still', (q) => (/\b(?:one|two|another)\b/.test(q.story.replace(/^[^.]*\. /, '')) ? 'No' : 'Yes')), one: share('z5-still', (q) => (/\bone\b/.test(q.story.replace(/^[^.]*\. /, '')) ? 'No' : 'Yes')), line: share('z5-still', (q) => (/line/.test(q.story) ? 'Yes' : 'No')) };
+  console.log(`  qq1t habits: ${habit.sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(', ')}; still ${JSON.stringify(still)}`);
+  ok('no habit passes a bank of Zero to five or Six to ten: not a place, not the smallest, middle or biggest number, not Yes every time and not No at the sound of a number (pass QQ, engineer KC1)', over.length === 0 && still.yes > 0.44 && still.yes < 0.56 && Math.max(still.number, still.one, still.line) < 0.75, JSON.stringify({ over, still }));
+
+  // A round: full length, no question twice, no two cards about one number or one step; and enough different questions that a triple dose of
+  // fifteen never repeats one.
+  const pools = qq1tMods.map((m) => new Set(m.generators.flatMap((g) => qs[g].map((q) => L.questionKey(q)))).size); const rounds = qq1tIds.flatMap((id) => Array.from({ length: 300 }, (_, s) => [id, L.buildAttempt(id, s + 1, []).core]));
+  const shares = (core) => core.some((a, i) => core.some((b, j) => j > i && (L.questionKey(a) === L.questionKey(b) || (a.aboutWords || []).some((w) => (b.aboutWords || []).includes(w)))));
+  const roundBad = rounds.filter(([id, core]) => core.length !== L.moduleRules(id).questions || shares(core)); const plantRound = shares([qs['k10-after'].find((q) => q.answer === '9'), qs['k10-count-back'].find((q) => q.answer === '8')]);
+  ok(`a round of Zero to five or Six to ten is full, and no card in it is about another's number or step (pass QQ, engineer KC1; ${rounds.length} rounds; ${pools.join(' and ')} different questions; after eight beside before nine, planted, caught)`, roundBad.length === 0 && plantRound && Math.min(...pools) >= 45, JSON.stringify({ n: roundBad.length, first: roundBad.slice(0, 2).map(([id, c]) => [id, c.map((q) => q.aboutWords)]), pools, plantRound }));
+
+  // The citations: the words each code is quoted by are the standard's own, letter for letter, in the published text the app keeps.
+  const tea = readFileSync(new URL('../docs/standards/tea-teks-math-k-5-7-8-2012.txt', import.meta.url), 'utf8'); const own = (code) => (new RegExp(`^${code.replace('.', '\\.')}\\t(.*?)(?:;|\\.|; and)$`, 'm').exec(tea) || [])[1] || '';
+  const cited = (src) => [...src.matchAll(/\b(K\.2[A-I])(?: in part)? \(([^;)]+)/g)].map((m) => [m[1], m[2]]); const quoteBad = (src) => cited(src).filter(([c, words]) => words !== own(c).replace(/;(?: and)?$/, ''));
+  const citeBad = qq1tMods.flatMap((m) => quoteBad(m.sources[0]).map(([c]) => `${m.id} ${c}`)); const codes = qq1tMods.map((m) => cited(m.sources[0]).map(([c]) => c).join(' '));
+  ok(`Zero to five and Six to ten quote the Texas standards adopted 2012 word for word (pass QQ, engineer KC1; ${codes.join(' and ')})`, citeBad.length === 0 && codes[0] === 'K.2A K.2B K.2C K.2D' && codes[1] === 'K.2A K.2B K.2C' && quoteBad(qq1tMods[0].sources[0].replace('regardless of their arrangement', 'in any arrangement')).length === 1, JSON.stringify({ citeBad, codes }));
+})(); }
+{ await (async () => {
   // No bank id is written twice (pass PP, fixer FB; the reader RB1 found p3-music-which and p3-music-yesno given to two lessons by two engineers).
   // In plain terms: every bank of questions has a name, and the banks are added to one table block by block all through logic.mjs. Where two
   // blocks use one name, the later one takes the earlier one's place without a word, and a lesson asks another lesson's questions. The running
   // app cannot show it, since only one of the two is left, so this reads the source: every quoted name before a bank's function, in the table
   // itself and in each block that adds to it. Names that a maker builds from a prefix (MADE) are not written out, so they are not read here.
-  const MADE = /^(?:k5|k10|pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy)-/;
+  const MADE = /^(?:pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy)-/;
   const BANK = /(?:^\s*|[{,]\s*)(['"])([a-z0-9][a-z0-9-]*)\1\s*:\s*(?=\(\s*\w*\s*\)\s*=>|\w+\s*=>|function\b|[A-Za-z_]\w*(?:\([^()]*\))?\s*(?:,|$|\}))/g;
   const read = (text) => { const at = new Map(); let inside = false; text.split('\n').forEach((line, i) => { if (/^(?:export const GENERATORS = |Object\.assign\(GENERATORS, )\{/.test(line)) inside = true;
     if (inside) for (const m of line.replace(/^\s*\/\/.*/, '').matchAll(BANK)) at.set(m[2], [...(at.get(m[2]) || []), i + 1]); if (/^\}\)?;/.test(line) || /^Object\.assign.*\}\);\s*$/.test(line)) inside = false; }); return at; };

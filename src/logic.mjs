@@ -13504,7 +13504,7 @@ function PREK_MODULES() { return [
         // How a thing was made, seen in the thing itself.
         { say: 'Look closely, and we can see how each one is made! Painting with a brush makes wide brush lines, like the lines on this flower of wet paint. Gluing torn paper makes bumpy edges, like the edges of this house of torn paper.', show: { kind: 'made', show: 'flower.paint+house.paper' } },
         { say: 'Drawing with a crayon makes thin lines, and this sun has thin lines, so it is made with a crayon. Pressing soft clay makes thumb marks, and this boat has thumb marks, so it is made with soft clay.', show: { kind: 'made', show: 'sun.crayon+boat.clay' } },
-        { say: 'How did Umar make this flower? Gluing torn paper! We see bumpy edges. Did Umar use torn paper? Yes! Did Umar use soft clay? No, we see none of the thumb marks here.', show: { kind: 'made', show: 'flower.paper' } },
+        { say: 'Look at this flower. How did Umar make this? Gluing torn paper! We see bumpy edges. Did Umar use torn paper? Yes! Did Umar use soft clay? No, we see none of the thumb marks here.', show: { kind: 'made', show: 'flower.paper' } },
         { say: 'Listen. Umar pressed soft clay with his hands. Which one did Umar make? This house has thumb marks, so it is made with soft clay, and that is the one! The other one has wide brush lines, so his friend made it with wet paint.', show: { kind: 'made', show: 'house.clay+house.paint' } },
         // One idea in many ways, another idea in the same way.
         { say: 'Umar and his friend had one idea, a house, and they made it two ways. Do both show the same idea? Yes, both show a house! Are both made the same way? No, one is made with soft clay, and one is made with wet paint. Both ways are right.', show: { kind: 'made', show: 'house.clay+house.paint' } },
@@ -49366,12 +49366,13 @@ function pp2How(rng) { const [w, ...rest] = shuffle(rng, PP2_WAY_LIST).slice(0, 
   return see ? pp2Ask(rng, { prompt: 'How did Umar make this?', show: `${i}.${w}`, answer: pp2T(`do.${w}`), key: `pp2 how see ${w}`, across, explain: `${W.doing}. We see ${W.sign}.`, wrong: rest.map((x) => [pp2T(`do.${x}`), PP2_WAYS[x].doing, `makes ${PP2_WAYS[x].sign}, and we see none here.`]) })
     : pp2Ask(rng, { story: `Listen. Umar ${W.did}.`, prompt: 'Which one did Umar make?', answer: pp2T(`${i}.${w}`), key: `pp2 how hear ${w}`, across, explain: `This ${i} has ${W.sign}, so it is made with ${W.by}.`, wrong: rest.map((x) => [pp2T(`${i}.${x}`), `This ${i}`, `has ${PP2_WAYS[x].sign}, so it is made with ${PP2_WAYS[x].by}.`]) }); }
 // Which one is the same idea, made another way? Which one is another idea, made the same way? One picture above; below, one of each and one
-// that is another idea made another way. Keyed by the picture and the way asked.
+// that is another idea made another way. The three tiles are always three ideas in three ways, so none of them stands out before the picture
+// above is looked at. Keyed by the picture and the way asked.
 const pp2Both = (a, b) => `both ${[a, b].sort().join(' ')}`;
 const pp2OneIs = (i, w, j, x) => (i === j ? `Both show a ${i}. One is made with ${PP2_WAYS[w].by}, and one is made with ${PP2_WAYS[x].by}.` : `Both are made with ${PP2_WAYS[w].by}. One is a ${i}, and one is a ${j}.`);
-function pp2Idea(rng) { const [i, j, j2] = shuffle(rng, PP2_IDEAS); const [w, x, x2] = shuffle(rng, PP2_WAY_LIST); const same = rng() < 0.5; const [n, y] = [pick(rng, [j, j2]), pick(rng, [x, x2])]; const at = `${i}.${w}`; const sameIdea = `${i}.${x}`; const sameWay = `${j}.${w}`;
+function pp2Idea(rng) { const [i, j, j2] = shuffle(rng, PP2_IDEAS); const [w, x, x2] = shuffle(rng, PP2_WAY_LIST); const same = rng() < 0.5; const at = `${i}.${w}`; const sameIdea = `${i}.${x}`; const sameWay = `${j}.${w}`;
   return pp2Ask(rng, { prompt: same ? 'Which one is the same idea, made another way?' : 'Which one is another idea, made the same way?', show: at, answer: pp2T(same ? sameIdea : sameWay), key: `pp2 idea ${at} ${same}`, across: acrossBanks('idea', ['yesno'], [pp2Both(at, same ? sameIdea : sameWay)]), explain: same ? pp2OneIs(i, w, i, x) : pp2OneIs(i, w, j, w),
-    wrong: [same ? [pp2T(sameWay), `This ${j}`, 'is another idea.'] : [pp2T(sameIdea), `This ${i}`, 'is the same idea again.'], [pp2T(`${n}.${y}`), `This ${n}`, same ? 'is another idea.' : `is another idea, but it is made with ${PP2_WAYS[y].by}.`]] }); }
+    wrong: [same ? [pp2T(sameWay), `This ${j}`, 'is another idea.'] : [pp2T(sameIdea), `This ${i}`, 'is the same idea again.'], [pp2T(`${j2}.${x2}`), `This ${j2}`, same ? 'is another idea.' : `is another idea, but it is made with ${PP2_WAYS[x2].by}.`]] }); }
 // Umar rode in a boat with Grandpa, so he made a boat with torn paper. Which one did Umar make? Two ideas by two ways, so the idea alone and
 // the way alone each leave two. Keyed by the idea and the way.
 const PP2_SPARK = { boat: 'Umar rode in a boat with Grandpa', sun: 'Umar felt warm in the sun', house: 'Umar thought about his home', flower: 'Umar smelled a flower' };

@@ -179,6 +179,9 @@ const PICTURE_NAMES = {
   // move by where the hands go, a job's move and what happened by their own words, a row in order by its three moves and a mixed row by the two
   // that are the wrong way round (pp8Heard); that what the line says of it is so, the rules test's truth judge reads (pp8tLesson).
   doit: { every: true, unnamed: (h, said) => L.pp8Tokens(h).filter((t) => !L.pp8Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp8Name(t)) },
+  // A food, a body feeling something, moving or resting, a heart or a lunch (pass PP, engineer PC3: Food that helps me grow and Good food and moving
+  // every day): a line names every picture it shows by its words (pp9Heard); that what the line says of it is so, the rules test reads (pp9tLesson).
+  fuel: { every: true, unnamed: (h, said) => L.pp9Tokens(h).filter((t) => !L.pp9Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp9Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
   // the thing beside it; that the picture shows what the line says of it, the rules test's truth judge reads (op2tLesson).

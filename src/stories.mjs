@@ -14862,6 +14862,10 @@ export const COLOR_PAGES = {
   // own thing, the cup and the plant, the ball and the coat.
   'move-in-order': ['D430', 'A small girl with two low bunches of hair and her mom with a round topknot, both with their arms straight up high, and an arrow from them to the same girl and her mom touching their toes, drawn as an outline to color'],
   'one-move-then-the-next': ['D431', 'A cup of water tipped over a flower pot with one big flower in it, a soft ball beside the pot and a coat with a hood hanging on a hook above them, drawn as an outline to color'],
+  // Food that helps me grow's and Good food and moving every day's coloring pages (pass PP, engineer PC3): foods the first lesson names and a glass
+  // of water, and a lunch of many kinds with a ball to play with. No people, and no plate cut in parts.
+  'food-that-helps-me-grow': ['D432', 'A big peeled banana beside a round orange with one leaf, and a bowl of rice beside a tall glass of water, drawn as an outline to color'],
+  'good-food-and-moving': ['D433', 'A lunch tray with a slice of bread, an egg, a piece of broccoli and a bowl of yogurt on it, and a big ball with three stripes beside the tray, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

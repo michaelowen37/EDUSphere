@@ -286,8 +286,9 @@ for (const mod of L.MODULES) {
     }
     // A row (pass MA) holds two or three things drawn at one scale: ui.jsx draws only the first three, so a fourth would vanish
     // without a word, and only a sign-in animal, a shape or an icon has the size the row scales by; since pass NK a shape item too (Any
-    // size, any turn's and Rectangles' shapes), which the row draws at its own size, big or little (itemScale).
-    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && ['pic', 'shape', 'icon', 'item'].includes(h.kind)))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
+    // size, any turn's and Rectangles' shapes), which the row draws at its own size, big or little (itemScale); since pass PP one scribble of a child's (made:round.b), drawn as wide as
+    // the icons beside it (My picture tells sets it by the thing it looks like and the thing she says it is).
+    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && (['pic', 'shape', 'icon', 'item'].includes(h.kind) || (h.kind === 'made' && /^[a-z]+\.[brgp]$/.test(h.show)))))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
     // A counted row (pass MA): one to five shapes with no missing piece, and beside dots in a pair, the dots' own cell of 34. This
     // and the row check run before the instruction skip too, since the size trap's second line ("Count each group...") shows
     // counted rows (the code check's second read, pass MG: six little circles there passed every test).
@@ -2427,7 +2428,10 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // draw one small picture beside a paragraph, and their paintings were chosen to stand for it.
 const PAINTED_OTHERWISE = { 'now-next-later waking up': 'sitting up in his bed and stretching', 'match-the-shapes the rectangle': 'a wooden door', 'match-the-shapes the circle': 'a round clock', 'which-is-heavier the bag of books': 'one cloth bag full of books',
   'what-the-earth-gives-us the wet sand': 'a castle of damp sand', 'what-people-need meal': 'one plate of rice, beans and orange squash', 'what-people-need clothes': 'one small purple coat on a hook', 'what-people-need house': 'sitting at a kitchen table',
-  'find-it-on-a-map the map': 'a simple drawing of a room from above', 'our-class-votes the bear book': 'one with a brown bear on its cover', 'our-class-votes the truck book': 'one with a red truck on its cover' };
+  'find-it-on-a-map the map': 'a simple drawing of a room from above', 'our-class-votes the bear book': 'one with a brown bear on its cover', 'our-class-votes the truck book': 'one with a red truck on its cover',
+  // Pass PP: a painting tells its people by their looks, so a line that names what Petra, Dad, Winslow, Orla, Danika, Jorah or Linnea does is held by the doing.
+  'move-to-the-music Petra standing still': 'standing still on a living room rug', 'how-the-music-moves Winslow keeping still': 'standing still on a classroom rug', 'how-the-music-moves Orla keeping still': 'sitting still in a purple wheelchair',
+  'move-in-order Danika putting her arms up high': 'with both arms straight up high', 'ask-about-the-art maker': 'holding a paintbrush and standing at an easel', 'ask-about-the-art looker': 'standing beside him and looking at the painting' };
 // Reading a picture graph's painting shows the graph before its pictures go on. (Things we buy, help we pay for's showed a barber chair and no
 // haircut until round two's fixes; a barber ready to give a haircut stands beside the chair now.)
 const PAINTING_WAITS = ['reading-a-picture-graph the dog', 'reading-a-picture-graph the pig'];

@@ -52659,7 +52659,7 @@ function pp6Real3(rng) { const [t, u] = shuffle(rng, PP6_THINGS); const r = PP6_
 // Which picture shows Zofia pretending to be a baker? Three pictures of her, each doing what one worker does. And who is Zofia pretending to be?
 // What she does told in words, and three workers at work. Keyed by the worker, and one round tells of a worker once while it can.
 export const PP6_JOBS = { baker: { act: 'actbaker', does: 'mixing in a bowl', like: 'A baker mixes in a bowl.', story: 'Zofia mixes and mixes in a big bowl.', work: 'mixes in a bowl, and this game has no bowl.' },
-  driver: { act: 'actdriver', does: 'turning a plate', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and Zofia is not turning anything.' },
+  driver: { act: 'actdriver', does: 'turning a plate', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and this game has no wheel.' },
   gardener: { act: 'actgardener', does: 'tipping a can over a plant', like: 'A gardener waters plants.', story: 'Zofia tips a little can over a plant.', work: 'waters plants, and this game has no plant.' },
   firefighter: { act: 'actfire', does: 'pointing a long tube', like: 'A firefighter sprays water from a long hose.', story: 'Zofia points a long paper tube and says, whoosh!', work: 'sprays water on a fire, and Zofia is not spraying.' } };
 const PP6_WORKERS = Object.keys(PP6_JOBS);
@@ -52674,9 +52674,9 @@ function pp6Who3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j
 // and look: until test fixer T2 only the playing stood above, and the words alone told every answer. Is this really a boat is asked half the
 // time, so a real boat is Yes as often as No. Keyed by the game.
 function pp6YesNo3(rng) { const t = pick(rng, PP6_THINGS); const r = PP6_GAMES[t]; const T = PP6_NAME[t]; const R = PP6_NAME[r]; const ask = pick(rng, ['role', 'role', 'thing', 'pretend']); const play = rng() < 0.5; const yes = (ask === 'role') !== play;
-  const real = `It is a real ${R}, and nobody is pretending here.`; const [explain, why] = { role: play ? [`It is really a ${T}, and the ${R} is just pretend.`, `would mean it is a real ${R}, and it ${PP6_FEAT[r][1]}.`] : [`A real ${R} ${PP6_FEAT[r][0]}.`, `would mean the ${R} is just pretend, and this one ${PP6_FEAT[r][0]}.`],
-    thing: play ? [`It is really a ${T}.`, `would mean there is no ${T} here, and we can see one.`] : [real, `would mean there is a ${T} here, and this is a real ${R}.`],
-    pretend: play ? [`In the game, the ${T} is a ${R}.`, `would mean we play something else, and in this game the ${T} is a ${R}.`] : [real, `would mean somebody is pretending, and this is a real ${R}.`] }[ask];
+  const real = `It is a real ${R}, and nobody is pretending here.`; const [explain, why] = { role: play ? [`It is really a ${T}, and the ${R} is just pretend.`, `would mean it is a real ${R}, but it ${PP6_FEAT[r][1]}.`] : [`A real ${R} ${PP6_FEAT[r][0]}.`, `would mean the ${R} is just pretend, but this one ${PP6_FEAT[r][0]}.`],
+    thing: play ? [`It is really a ${T}.`, `would mean there is no ${T} here, but we can see one.`] : [real, `would mean there is a ${T} here, but this is a real ${R}.`],
+    pretend: play ? [`In the game, the ${T} is a ${R}.`, `would mean we play something else, but in this game the ${T} is a ${R}.`] : [real, `would mean somebody is pretending, but this is a real ${R}.`] }[ask];
   return pp6Ask(rng, { prompt: ask === 'pretend' ? `Do we pretend this is a ${R}?` : `Is this really a ${ask === 'role' ? R : T}?`, show: play ? `play${t}` : r, yes, key: `pp6 yesno ${t}`, across: acrossBanks('yesno', ['what', 'real'], [`game ${t}`]), explain: `${yes ? 'Yes' : 'No'}. ${explain}`, why }); }
 
 // Act out our own story (pre-K 4). The three parts of a story, and what each picture says as a part.
@@ -52776,7 +52776,7 @@ function pp6YesNo4b(rng) { if (rng() < 0.4) { const both = rng() < 0.5; const t 
     return pp6Ask(rng, { prompt: askBoth ? 'Is Birgit with her grown-up?' : 'Is Birgit by herself?', show: t, yes, key: 'pp6 yesno with', across: {}, explain: `${yes ? 'Yes' : 'No'}. ${pp6Cap(seen)}.`, why: `would mean she is ${(yes ? !askBoth : askBoth) ? 'with her grown-up' : 'by herself'}, but ${seen}.` }); }
   const a = pick(rng, PP6_ANIMALS); const own = pick(rng, ['eat', 'place']); const ask = pick(rng, ['eat', 'place']); const yes = own === ask; const P = PP6_PAGES[a];
   return pp6Ask(rng, { prompt: `Does this page tell ${P[ask][1]}?`, show: P[own][0], yes, key: `pp6 yesno ${a}`, across: acrossBanks('yesno', ['page'], [`page ${P[own][0]}`], [`page ${P.eat[0]}`, `page ${P.place[0]}`]),
-    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean the answer ${yes ? 'is not' : 'is'} here, and we see ${P[own][2].split(', and ')[0]}.` }); }
+    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean the answer ${yes ? 'is not' : 'is'} here, but we see ${P[own][2].split(', and ')[0]}.` }); }
 Object.assign(GENERATORS, {
   'p3-pretend-what': (rng) => pp6What3(rng), 'p3-pretend-real': (rng) => pp6Real3(rng), 'p3-pretend-do': (rng) => pp6Do3(rng), 'p3-pretend-who': (rng) => pp6Who3(rng), 'p3-pretend-yesno': (rng) => pp6YesNo3(rng),
   'p4-ourstory-part': (rng) => pp6Part4(rng), 'p4-ourstory-need': (rng) => pp6Miss4(rng), 'p4-ourstory-act': (rng) => pp6Act4(rng), 'p4-ourstory-feel': (rng) => pp6Feel4(rng), 'p4-ourstory-yesno': (rng) => pp6YesNo4(rng),

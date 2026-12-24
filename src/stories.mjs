@@ -3124,7 +3124,7 @@ STORIES['count-to-10'] = {
 };
 STORIES['tracing-numbers'] = {
   about: 'a number two that came out as a snake, until Lena started at the dot',
-  more: [{ serial: 'S243', after: 0, alt: 'A wobbly snake shape where a 2 should be' }, { serial: 'S1499', after: 1, alt: 'The girl starting to trace in the middle of a big number two, unsure' }, { serial: 'S1500', after: 4, alt: 'A finger tracing a three, across the top, in to the middle and around the bottom' }, { serial: 'S1501', after: 5, alt: 'A row of big numbers, each with its own green starting dot, the girl tracing them proudly' }],
+  more: [{ serial: 'S243', after: 0, alt: 'A wobbly snake shape where a 2 should be' }, { serial: 'S1499', after: 1, alt: 'The girl starting to trace in the middle of a big number two, unsure' }, { serial: 'S1500', after: 4, alt: 'A finger tracing a three, curving around to the middle and around again to the bottom' }, { serial: 'S1501', after: 5, alt: 'A row of big numbers, each with its own green starting dot, the girl tracing them proudly' }],
   title: 'Start at the dot', art: 'S242', cast: [],
   alt: 'A small girl tracing a big number 2 on paper, a green dot at the top of the curve',
   words: [
@@ -3132,7 +3132,7 @@ STORIES['tracing-numbers'] = {
     'Where did a two even start? Lena had no idea, so she kept starting in the middle.',
     'Her teacher put a green dot near the top. Start here, she said, then curve round, and then go down.',
     'Lena put her finger on the dot. Round, down, along the bottom, and stop. A two, every time!',
-    'Then she put her finger on the dot of a three. Across the top, in to the middle, and around the bottom. After that came a five, across, down and around its belly.',
+    'Then she put her finger on the dot of a three. Around to the middle, and around again to the bottom. After that came a five, down, around its belly, and then a flat hat across the top.',
     'Every number had its own dot, and once she knew where to start, the rest followed.',
     'Start at the dot. Follow the arrow. That draws the number.',
   ],
@@ -3154,17 +3154,17 @@ STORIES['one-more-one-less'] = {
 };
 STORIES['joining-and-taking-away'] = {
   about: 'cars in a toy garage, some driving in and one driving out',
-  more: [{ serial: 'S249', after: 0, alt: 'Two cars parked in the little garage' }, { serial: 'S1505', after: 1, alt: 'The garage jumbled with cars' }, { serial: 'S1506', after: 4, alt: 'A finger touching each car, counting' }, { serial: 'S1507', after: 5, alt: 'One car driving out of the garage' }],
+  more: [{ serial: 'S249', after: 0, alt: 'Three cars parked in the little garage' }, { serial: 'S1505', after: 1, alt: 'The garage jumbled with cars' }, { serial: 'S1506', after: 4, alt: 'A finger touching each car, counting' }, { serial: 'S1507', after: 5, alt: 'Cars driving out of the garage and across the rug' }],
   title: 'Cars in the garage', art: 'S248', cast: [],
-  alt: 'A small girl playing with a toy garage, two cars inside and three rolling in',
+  alt: 'A small girl playing with a toy garage, three cars inside and two rolling in',
   words: [
-    'Two cars sat in the toy garage, a red one and a green one. Then Ana rolled three more in. Vroom.',
+    'Three cars sat in the toy garage, a red one, a green one and a blue one. Then Ana rolled two more in. Vroom.',
     'Were there more cars now, or fewer? More, said Ana, but she could not tell how many, because the cars were all jumbled.',
-    'So she counted, with one finger on each car. One, two, three, four, five. Joining had made five cars.',
+    'Then Ana remembered that three cars had been there at the start. So she said three, and she counted on for the two new cars. Four, five! Joining had made five cars.',
     'Then one car drove away, out the door and across the rug.',
     'Taking away leaves fewer. Ana counted again, one, two, three, four, and there were four cars now.',
-    'She rolled two more in, and joining made six. Then she drove three out, and taking away left three. The garage was busy all morning.',
-    'Joining makes more. Taking away leaves fewer. Count to find out how many.',
+    'She rolled two more in, and joining made six. Then she drove three out, and taking away left three. Six minus three equals three, said Ana. The garage was busy all morning.',
+    'Joining makes more. Taking away leaves fewer. Say the bigger number, and then count on.',
   ],
 };
 STORIES['comparing-numbers'] = {
@@ -3191,25 +3191,25 @@ STORIES['shapes'] = {
     'Rosa knew the clock was a circle and the window was a square. But why? They were both just shapes to her.',
     'Her dad asked her to find the corners. On the clock her finger went round, and round, and never found one.',
     'On the window her finger stopped at a corner, and then at another one. It stopped four times, so a square has four corners and four sides.',
-    'A square has four corners, and a circle has none. That is how you tell them apart.',
-    'Rosa looked around the room. Her book had four corners, with two long sides and two short ones, so it was a rectangle. Her ball had none, and her paper hat had three!',
+    'Four for a square, said Rosa. None for a circle! Then she looked at the sides of the window, and all four were the same length.',
+    'Her book had four corners too. But it had two long sides and two short ones, so it was a rectangle and not a square. Her ball had no corners, and her paper hat had three!',
     'Three corners and three sides make a triangle. Rosa found shapes all day long.',
     'Count the sides and the corners. A triangle has three sides and three corners.',
   ],
 };
 STORIES['tracing-shapes'] = {
-  about: 'a square that Kai could not close, until he went all the way around',
-  more: [{ serial: 'S258', after: 0, alt: 'A square with one side missing, like a cup' }, { serial: 'S1514', after: 2, alt: 'A finger at the dot, going across' }, { serial: 'S1515', after: 3, alt: 'Down, then back across, then up' }, { serial: 'S1516', after: 5, alt: 'A closed square, the finger back at the dot' }],
-  title: 'All the way around', art: 'S257', cast: [],
-  alt: 'A small boy tracing a square on paper, his finger nearly back at the starting dot',
+  about: 'a pen for paper sheep with one side left open, and the paper wolf that walked right in',
+  more: [{ serial: 'S258', after: 0, alt: 'The boy drawing fast with his crayon, his paper sheep waiting beside the paper' }, { serial: 'S1514', after: 1, alt: 'A paper wolf walking in through the open side of the pen, among the paper sheep, the boy\'s cousin holding it' }, { serial: 'S1515', after: 3, alt: 'The boy\'s crayon going up the last side of the pen, all the way back to the dot' }, { serial: 'S1516', after: 4, alt: 'The paper wolf outside the closed square, the paper sheep safe inside, the boy and his cousin laughing' }],
+  title: 'A pen for the sheep', art: 'S257', cast: [],
+  alt: 'A small boy at a table with paper sheep he has cut out, drawing on a big sheet of paper with a crayon',
   words: [
-    'Kai traced a square. Across, down, back across, and then he stopped. His square had a gap, so it looked like a cup.',
-    'A square with a gap is not a square, but Kai did not know what was missing.',
-    'Start at the dot, said his teacher. Across, down, back across, and up. Go all the way around, back to the dot.',
-    'Kai tried it. Across, down, back across, and up! His finger came back to the dot, and the gap was gone.',
-    'A square has four sides. He traced it again, and again, with no gaps.',
-    'Then he traced a triangle, three sides all the way around. After that came a circle, round and back to the dot.',
-    'Start at the dot and go all the way around.',
+    'Kai cut out some paper sheep, and they needed a pen. So he drew one fast with his crayon. Across, down, back across, and done!',
+    'He set his sheep inside. Then his cousin walked a paper wolf up to the pen, right through the open side and in among the sheep.',
+    'Hey! said Kai, and he looked hard at his pen. It has a gap, he said. I forgot the last side!',
+    'So he put his crayon where the line had stopped. Up he went, all the way back to the dot where he had started. Now the pen was closed.',
+    'The wolf walked around and around the square, and it could not find a way in.',
+    'Then his cousin asked for a pen for the wolf, please, a triangle this time. Kai went down the side, across the bottom, and back up to the dot.',
+    'Every shape ends back at the dot where it started. When the line comes all the way back, the shape is closed.',
   ],
 };
 STORIES['counting-by-tens'] = {
@@ -3228,18 +3228,18 @@ STORIES['counting-by-tens'] = {
   ],
 };
 STORIES['longer-and-heavier'] = {
-  about: 'a long stick and a heavy rock at the creek, and which was which',
-  more: [{ serial: 'S264', after: 0, alt: 'The stick and the rock side by side on the bank' }, { serial: 'S265', after: 2, alt: 'The long stick lying across a narrow creek from bank to bank, the boy and his grandpa kneeling on the grass beside it' }, { serial: 'S1520', after: 3, alt: 'The boy trying to lift the rock with both hands on the grass, his grandpa watching beside him' }, { serial: 'S1522', after: 5, alt: 'The boy sitting on the rock on the grass, holding the stick up like a flag, his grandpa smiling beside him' }],
+  about: 'two sticks at the creek, a leaf boat stuck on a rock, and a start that was not fair',
+  more: [{ serial: 'S264', after: 1, alt: 'Two sticks on the creek bank, one up on the grass and one lower down by the water, the boy pointing at the low one, his grandpa beside him' }, { serial: 'S265', after: 3, alt: 'The two sticks side by side on the grass, both starting at the same place, one reaching farther, the boy kneeling beside them and his grandpa watching' }, { serial: 'S1520', after: 4, alt: 'The boy reaching out over the creek with the long stick toward the leaf boat, his grandpa kneeling behind him and holding him around the middle' }, { serial: 'S1522', after: 5, alt: 'The leaf boat sailing away down the creek, the boy waving the long stick over his head like a flag, his grandpa smiling beside him' }],
   title: 'The stick and the rock', art: 'S263', cast: [],
-  alt: 'A small boy and his grandpa beside a narrow, shallow creek, the boy holding a long stick, a big rock on the grass at his feet',
+  alt: 'A small boy and his grandpa sitting on the grass beside a narrow, shallow creek, a leaf boat stuck against a rock in the water',
   words: [
-    'Omar and his grandpa sat by the creek, where Omar had found a stick and a rock. He wanted to know which one was bigger. The stick was longer, but the rock was fatter, so Omar could not decide.',
-    'Bigger, it turned out, was two different things.',
-    'The stick was long. When Grandpa helped him lay it down, it reached all the way across the creek. Longer reaches farther.',
-    'The rock was heavy. He tried to lift it, and he needed both hands and a big grunt. Heavier is harder to lift.',
-    'The stick was easy to lift with one hand, but it was long. The rock was short, but it was heavy.',
-    'So Omar sat on the rock and held the stick up like a flag. The longer one and the heavier one, and both of them his.',
-    'Longer reaches farther. Heavier is harder to lift.',
+    'Omar and his grandpa sat by the creek, and Omar\'s leaf boat was stuck on a rock out in the water. Two sticks lay on the bank. Omar wanted the longer one, to push his boat free.',
+    'One stick lay up on the grass, and one lay lower down, by the water. The low one reaches farther, said Omar, so it is longer.',
+    'Is that a fair start? asked Grandpa. Omar looked at the other ends. The low stick started a big step ahead. No fair! he said.',
+    'So he slid it back until both sticks started at the same place. Then he looked at where they ended, and the stick from the grass reached farther. This one is longer! said Omar.',
+    'Grandpa held on to Omar, and Omar held on to the longer stick. Omar reached out over the water and gave the leaf boat one little push.',
+    'Off it sailed! It went around the rock and away down the creek, and Omar waved the long stick over his head like a flag.',
+    'Start both things at the same place, and then look at where they end. Longer reaches farther.',
   ],
 };
 STORIES['sorting'] = {
@@ -3253,8 +3253,8 @@ STORIES['sorting'] = {
     'Her mom said to sort first, putting the ones that are alike together, and to match after that.',
     'Red socks went here, blue socks went there, and white socks went in the middle. Alike with alike, in three piles.',
     'Then she counted each pile, six red, four blue and two white. Now matching was easy, red with red.',
-    'Three red pairs, two blue pairs and one white pair made six rolled-up balls in a row. The mountain was gone.',
-    'Put things that are alike together. Then count each group.',
+    'Three red pairs, two blue pairs and one white pair made six rolled-up balls, and the mountain was gone. Then Isla sorted the balls a new way, by size, with big socks for Mom and little socks for her. The same socks made new groups!',
+    'Put things that are alike together, and count each group. A new rule makes new groups.',
   ],
 };
 STORIES['solids'] = {
@@ -3288,18 +3288,18 @@ STORIES['making-ten'] = {
   ],
 };
 STORIES['more-and-fewer-10'] = {
-  about: 'two buckets of shells at the beach, and which one had more',
-  more: [{ serial: 'S276', after: 0, alt: 'A big bucket and a small bucket side by side' }, { serial: 'S277', after: 2, alt: 'A big bucket tipped out on the blanket, a heap of sand and six shells in a row beside it' }, { serial: 'S1533', after: 3, alt: 'A small empty bucket and eight shells in a row beside it' }, { serial: 'S1534', after: 4, alt: 'The boy holding up the small bucket with his mouth open in surprise, his sister grinning' }],
+  about: 'two buckets of shells at the beach, matched one with one, and the shells left over',
+  more: [{ serial: 'S276', after: 0, alt: 'A big bucket and a small bucket side by side' }, { serial: 'S277', after: 2, alt: 'Two rows of shells side by side on the blanket, each of the boy\'s shells beside one of his sister\'s' }, { serial: 'S1533', after: 4, alt: 'The last two shells of the sister\'s row with no shell beside them, the boy pointing at them, his mom beside him' }, { serial: 'S1534', after: 5, alt: 'The boy setting a shell beside the last shell with no partner, his mom kneeling beside him on the blanket' }],
   title: 'Two buckets', art: 'S275', cast: [],
   alt: 'A small boy and his sister on a beach blanket beside their mom, a big bucket and a small bucket in front of them, the water far behind',
   words: [
     'Kofi and his sister carried two buckets of shells up to Mom\'s blanket on the beach. The big bucket has more, said Kofi, because it is big. His sister said no.',
-    'Does a bigger bucket always mean more shells? asked Mom. So Kofi had to check.',
-    'He tipped the big bucket out, and most of it was sand. He lined the shells up and counted them. Six shells, said Kofi.',
-    'Then he tipped the small bucket out and made another row. There was no sand in it at all, and Kofi counted. Eight shells!',
-    'Eight comes after six when you count, said his sister. So the small bucket had more shells, and the big bucket had fewer!',
-    'Kofi dug through the sand with both hands and found one more shell. Seven! It was still fewer, and his sister laughed until Kofi laughed too.',
-    'When two groups look close, count each one. The bigger number has more.',
+    'Do not guess, said Mom, but match them, one with one.',
+    'So they tipped out both buckets. Kofi laid his shells in a row on the blanket, and his sister set one of hers beside each of his.',
+    'Kofi\'s row ran out first, and his sister still had shells with no partner. So I have more, she said.',
+    'How many more? asked Mom. Kofi started to count his sister\'s whole row, and then he stopped. I only have to count the ones left over, he said. One, two! You have two more.',
+    'So Kofi and Mom walked down to the wet sand, and he found two more shells. He set them beside the two with no partner. Now every shell had a partner, and none were left over. We are equal! said Kofi.',
+    'Match them, one with one, and count only the ones left over. The group with some left over has more.',
   ],
 };
 STORIES['letter-names'] = {
@@ -3577,14 +3577,14 @@ STORIES['comparing-to-100'] = {
 };
 STORIES['writing-numbers'] = {
   about: 'a five that kept coming out backward, until Lena found its dot',
-  more: [{ serial: 'S333', after: 0, alt: 'A five that looks like an S' }, { serial: 'S1637', after: 2, alt: 'A finger on the dot at the top' }, { serial: 'S1638', after: 3, alt: 'Across the top, down and around the belly, the five taking shape' }, { serial: 'S1639', after: 5, alt: 'A row of numbers each with its own dot' }],
+  more: [{ serial: 'S333', after: 0, alt: 'A five that looks like an S' }, { serial: 'S1637', after: 2, alt: 'A finger on the dot at the top' }, { serial: 'S1638', after: 3, alt: 'Down and around the belly, then the flat hat across the top, the five taking shape' }, { serial: 'S1639', after: 5, alt: 'A row of numbers each with its own dot' }],
   title: 'The five', art: 'S332', cast: [],
   alt: 'A small girl frowning at her wobbly five on lined paper while her little brother wiggles his arm like a snake',
   words: [
     'Lena wrote a five, and it looked like an S. She wrote it again and got an S with a hat. Her brother said it was a snake.',
     'A five has a place to start. Lena kept starting in the wrong spot, in the middle or at the bottom.',
-    'Her teacher drew a dot at the top. Start here, she said. Across the top, then down, then around the belly.',
-    'Lena tried it, across, down and around the belly. A five, and not a snake! A real five stood up straight on the page.',
+    'Her teacher drew a dot at the top. Start here, she said. Down a little way, then around the belly. The hat goes on last.',
+    'Lena tried it, down, around the belly, and then the flat hat across the top. It was a five and not a snake, and it stood up straight on the page!',
     'Every number had its own dot. A two started at the top and curved. A seven started at the top and went across, then down.',
     'Lena wrote a row of fives and then a row of sevens, all from their dots. No snakes.',
     'Every number starts at its dot. Follow the arrow.',
@@ -11863,6 +11863,140 @@ STORIES['safe-all-over-school'] = {
   ],
 };
 // End of pass PP (writer FS).
+// Pass QQ (writer WQ): one story for each of kindergarten Counting's five new lessons. Each is told in the older kindergarten
+// stories' form, seven short paragraphs that end on the lesson's own words, with five pictures and a voice for every speaker.
+// In each the child finds the idea, a grown-up is near, and no picture is asked to paint a number the story's count turns on.
+// Pots on the porch (eleven-to-twenty): a pile too big to keep track of, a tray that holds ten, and counting on from ten.
+// The child finds the idea herself and does the counting; no picture is asked to show fourteen. Gwen is a one-off of this story.
+STORIES['eleven-to-twenty'] = {
+  about: 'a porch covered in little flower pots, a girl who keeps losing her place, and a tray that holds ten',
+  more: [{ serial: 'S4788', after: 1, alt: 'The girl with one finger in the air, frowning at the pots spread around her, her dad kneeling beside her' }, { serial: 'S4789', after: 2, alt: 'The girl setting a pot into a carrying tray with two rows of holes, the tray nearly full, her dad beside her' }, { serial: 'S4790', after: 4, alt: 'The girl with one hand flat on the full tray of pots, her other hand touching a loose pot beside it' }, { serial: 'S4791', after: 5, alt: 'The girl pointing at a seed packet in her dad\'s hand, the full tray of pots beside them' }],
+  title: 'Pots on the porch', art: 'S4787', cast: [],
+  alt: 'A girl and her dad on a porch with little clay flower pots spread all around them, the girl looking at the pots',
+  words: [
+    'Gwen and her dad were going to plant sunflowers, one seed in each little pot. Gwen spread the pots all over the porch. How many do we have? she asked.',
+    'Gwen started to count. One, two, three, four, five, six, seven. Then she stopped. Which pots had she counted? She started again, and she lost her place again.',
+    'Then Gwen saw the carrying tray. It had two rows of five holes, and each hole held one pot. She set the pots in, one by one. One, two, three, four, five, six, seven, eight, nine, ten!',
+    'The tray was full, and some loose pots still sat on the porch. A full tray is ten, said Gwen, so I do not have to count it again.',
+    'Gwen patted the tray and said ten, and then she touched each loose pot. Eleven, twelve, thirteen, fourteen! Ten and four make fourteen, she said.',
+    'Dad wrote the number on the seed packet, a one and then a four. Gwen pointed at the one. That one is my full tray, she said.',
+    'Make a ten first, and then count on. A full ten is always ten, so do not count it again.',
+  ],
+  audio: [
+    '[warmly] Gwen and her dad were going to plant sunflowers, one seed in each little pot. [calmly] Gwen spread the pots all over the porch. [in a bright, quick voice, curious] How many do we have? she asked.',
+    '[calmly] Gwen started to count. [in a bright, quick voice, counting] One, two, three, four, five, six, seven. [puzzled] Then she stopped. Which pots had she counted? She started again, and she lost her place again.',
+    '[pause] [curious] Then Gwen saw the carrying tray. It had two rows of five holes, and each hole held one pot. [calmly] She set the pots in, one by one. [in a bright, quick voice, counting slowly] One, two, three, four, five, six, seven, eight, nine, ten!',
+    '[calmly] The tray was full, and some loose pots still sat on the porch. [in a bright, quick voice, sure of herself] A full tray is ten, said Gwen, so I do not have to count it again.',
+    '[calmly] Gwen patted the tray and said ten, and then she touched each loose pot. [in a bright, quick voice, counting] Eleven, twelve, thirteen, fourteen! [in a bright, quick voice, proud] Ten and four make fourteen, she said.',
+    '[warmly] Dad wrote the number on the seed packet, a one and then a four. [calmly] Gwen pointed at the one. [in a bright, quick voice, proud] That one is my full tray, she said.',
+    '[slowly, warmly] Make a ten first, and then count on. A full ten is always ten, so do not count it again.',
+  ],
+};
+// Before I get to zero (to-twenty-and-back): a count back from twenty that skips a number, and the boy who knows which one,
+// because fourteen is ten and four and one fewer is ten and three. Darius is a one-off of this story.
+STORIES['to-twenty-and-back'] = {
+  about: 'a rug covered in blocks, a count back from twenty, and the number that got skipped',
+  more: [{ serial: 'S4793', after: 1, alt: 'The boy scooping up blocks with both hands beside the toy box, his mom counting on her fingers' }, { serial: 'S4794', after: 2, alt: 'The boy holding one block up in the air with his mouth open, his mom looking surprised' }, { serial: 'S4795', after: 4, alt: 'The boy dropping blocks into the box, his mom laughing beside him' }, { serial: 'S4796', after: 5, alt: 'The boy with both arms up beside the full box, the rug clear, his mom clapping' }],
+  title: 'Before I get to zero', art: 'S4792', cast: [],
+  alt: 'A boy on a rug covered with wooden blocks, an empty toy box beside him, his mom in the doorway',
+  words: [
+    'Blocks covered the whole rug, and supper was nearly ready. Can you put them all in the box before I get to zero? asked Mom. She started at twenty.',
+    'Twenty, nineteen, eighteen, counted Mom. Darius scooped up blocks with both hands. Seventeen, sixteen, fifteen, fourteen, twelve, she went on.',
+    'Stop! said Darius, and he held one block up in the air. You skipped a number, and I know which one!',
+    'Fourteen is ten and four, he said, so take one away, and ten and three are left. Thirteen comes next, and then twelve!',
+    'Mom laughed. Then you had better do the counting, she said. So Darius did. Thirteen, twelve, eleven, ten, and the blocks flew into the box.',
+    'Nine, eight, seven, six, five, four, three, two, one, he counted. He dropped in the very last block. Zero! he shouted, and the rug was clear.',
+    'Each number back is one fewer. Past ten, the ten stays where it is.',
+  ],
+  audio: [
+    '[calmly] Blocks covered the whole rug, and supper was nearly ready. [in a warm, teasing voice] Can you put them all in the box before I get to zero? asked Mom. [calmly] She started at twenty.',
+    '[in a warm, teasing voice, counting] Twenty, nineteen, eighteen, counted Mom. [calmly] Darius scooped up blocks with both hands. [in a warm, teasing voice, counting on] Seventeen, sixteen, fifteen, fourteen, twelve, she went on.',
+    '[pause] [in a small, sure voice, loudly] Stop! said Darius, and he held one block up in the air. [in a small, sure voice, delighted] You skipped a number, and I know which one!',
+    '[in a small, sure voice, thoughtful] Fourteen is ten and four, he said, so take one away, and ten and three are left. Thirteen comes next, and then twelve!',
+    '[warmly] Mom laughed. [in a warm, teasing voice] Then you had better do the counting, she said. [calmly] So Darius did. [in a small, sure voice, counting] Thirteen, twelve, eleven, ten, and the blocks flew into the box.',
+    '[in a small, sure voice, counting] Nine, eight, seven, six, five, four, three, two, one, he counted. [calmly] He dropped in the very last block. [in a small, sure voice, joyful] Zero! he shouted, and the rug was clear.',
+    '[slowly, warmly] Each number back is one fewer. Past ten, the ten stays where it is.',
+  ],
+};
+// Rolls for the long table (ways-to-make-k): seven rolls on two plates, ways tried in no order and lost track of, and the way
+// that misses none, one roll moved at a time. Moving keeps seven; a roll eaten does not. Alba is a one-off of this story.
+STORIES['ways-to-make-k'] = {
+  about: 'seven rolls, two plates, a girl who cannot tell which ways she has tried, and one roll moved at a time',
+  more: [{ serial: 'S4798', after: 1, alt: 'The girl holding one roll over a plate and looking from one plate to the other, puzzled' }, { serial: 'S4799', after: 3, alt: 'The girl carrying one roll from the plate at one end of the table toward the plate at the other, her grandma watching' }, { serial: 'S4800', after: 4, alt: 'The girl with both hands up, proud, a plate of rolls at each end of the table, her grandma smiling' }, { serial: 'S4801', after: 5, alt: 'Her little brother with a roll in his hand and his cheeks full, the girl laughing, their grandma right behind him' }],
+  title: 'Rolls for the long table', art: 'S4797', cast: [],
+  alt: 'A girl at a long table with an empty plate at each end, her grandma setting down a basket of warm rolls',
+  words: [
+    'Grandma baked seven rolls for supper, and the long table needed two plates of them, one at each end. Alba got to choose how many went on each plate.',
+    'Alba tried five rolls and two. Next came three and four, and then six and one. Had she tried five and two already? She could not remember, and she could not tell if any way was left.',
+    'Go in order, said Grandma, and move just one roll at a time.',
+    'So Alba started with six and one. She moved one roll across, and that made five and two. One more made four and three. Still seven! she said. No roll came, and no roll went away.',
+    'She kept going, one roll at a time, to three and four, two and five, one and six. That is every way, said Alba, and I missed none!',
+    'Alba chose four and three. Then her little brother reached up, took a roll and ate it, and that was a whole new number.',
+    'Move one at a time, and the number in all stays the same. Go in order, and you find every way.',
+  ],
+  audio: [
+    '[warmly] Grandma baked seven rolls for supper, and the long table needed two plates of them, one at each end. [calmly] Alba got to choose how many went on each plate.',
+    '[calmly] Alba tried five rolls and two. Next came three and four, and then six and one. [puzzled] Had she tried five and two already? She could not remember, and she could not tell if any way was left.',
+    '[pause] [in a soft, slow voice] Go in order, said Grandma, and move just one roll at a time.',
+    '[calmly] So Alba started with six and one. She moved one roll across, and that made five and two. One more made four and three. [in a light, happy voice, surprised] Still seven! she said. No roll came, and no roll went away.',
+    '[calmly] She kept going, one roll at a time, to three and four, two and five, one and six. [in a light, happy voice, proud] That is every way, said Alba, and I missed none!',
+    '[calmly] Alba chose four and three. [playful] Then her little brother reached up, took a roll and ate it, and that was a whole new number.',
+    '[slowly, warmly] Move one at a time, and the number in all stays the same. Go in order, and you find every way.',
+  ],
+};
+// Ready or not (count-to-100): a seeker who must count to one hundred and stops at twenty-nine, and the tens he already
+// knows, which tell him what comes after every nine. His aunt is on the porch the whole time. Malachi is a one-off of this story.
+STORIES['count-to-100'] = {
+  about: 'a game of hide and seek, a count that stops at twenty-nine, and the tens that carry it to one hundred',
+  more: [{ serial: 'S4803', after: 1, alt: 'The boy at the tree with his hands down, stopped, his mouth twisted to one side, his aunt on the porch behind him' }, { serial: 'S4804', after: 2, alt: 'His aunt looking up from her porch chair with one finger raised, the boy turned toward her from the tree' }, { serial: 'S4805', after: 4, alt: 'The boy counting at the tree with a big grin, one small shoe sticking out from behind a garden shed, his aunt on the porch' }, { serial: 'S4806', after: 5, alt: 'The boy running from the tree toward the shed, his aunt laughing on the porch' }],
+  title: 'Ready or not', art: 'S4802', cast: [],
+  alt: 'A boy with his face pressed against a big tree in a backyard, his hands over his eyes, his aunt in a chair on the porch behind him',
+  words: [
+    'It was Malachi\'s turn to seek. He pressed his face to the big tree in his aunt\'s yard, and his cousins ran to hide. Count to one hundred! they called.',
+    'Malachi counted fast, and he got all the way to twenty-seven, twenty-eight, twenty-nine. Then he stopped. Twenty-ten? That did not sound right, and he did not know what came next.',
+    'His aunt looked up from her porch chair. After a nine comes a new ten, she said. You know your tens.',
+    'Malachi did know his tens. Ten, twenty, thirty, he said, so thirty comes after twenty! He said thirty, and then the little count started again, thirty-one, thirty-two, thirty-three.',
+    'At thirty-nine he did not stop at all. Forty! At forty-nine he shouted fifty, and a giggle came from behind the shed.',
+    'Ninety-eight, ninety-nine, one hundred! Ready or not, here I come! called Malachi. He spun away from the tree, and he already knew where to look first.',
+    'Every ten starts the same little count again. After a nine, say the next ten.',
+  ],
+  audio: [
+    '[warmly] It was Malachi\'s turn to seek. [calmly] He pressed his face to the big tree in his aunt\'s yard, and his cousins ran to hide. [in high, far-off voices] Count to one hundred! they called.',
+    '[calmly] Malachi counted fast, and he got all the way to [in a clear, bouncy voice, counting] twenty-seven, twenty-eight, twenty-nine. [calmly] Then he stopped. [in a clear, bouncy voice, puzzled] Twenty-ten? That did not sound right, and he did not know what came next.',
+    '[pause] [calmly] His aunt looked up from her porch chair. [in a low, easy voice] After a nine comes a new ten, she said. You know your tens.',
+    '[calmly] Malachi did know his tens. [in a clear, bouncy voice, thoughtful] Ten, twenty, thirty, he said, so thirty comes after twenty! [calmly] He said thirty, and then the little count started again, [in a clear, bouncy voice, counting] thirty-one, thirty-two, thirty-three.',
+    '[calmly] At thirty-nine he did not stop at all. [in a clear, bouncy voice, sure of himself] Forty! [calmly] At forty-nine he shouted fifty, and a giggle came from behind the shed.',
+    '[in a clear, bouncy voice, joyful] Ninety-eight, ninety-nine, one hundred! Ready or not, here I come! called Malachi. [calmly] He spun away from the tree, and he already knew where to look first.',
+    '[slowly, warmly] Every ten starts the same little count again. After a nine, say the next ten.',
+  ],
+};
+// The tall jug (heavier-and-holds-more): a boy sure that the taller jug holds more, a pour that does not spill, and a full
+// pot too heavy for one. Pre-K's stories already weigh a rock on a balance, so this one pours. Anselm is a one-off of this story.
+STORIES['heavier-and-holds-more'] = {
+  about: 'drooping tomato plants, a tall jug and a short wide pot, and the pour that showed which one holds more',
+  more: [{ serial: 'S4808', after: 1, alt: 'The boy hugging the tall blue jug and standing up as tall as he can, his grandpa smiling with the short wide pot in his hands' }, { serial: 'S4809', after: 2, alt: 'The boy at a garden tap pouring water from the tall jug into the wide pot, his grandpa steadying the pot' }, { serial: 'S4810', after: 4, alt: 'The boy holding the empty jug and looking into the pot with wide eyes, the water only a little past the middle, his grandpa beside him' }, { serial: 'S4811', after: 5, alt: 'The boy and his grandpa carrying the full pot between them, one handle each, toward the tomato plants' }],
+  title: 'The tall jug', art: 'S4807', cast: [],
+  alt: 'A boy and his grandpa in a backyard beside drooping tomato plants, a tall blue jug and a short wide pot on the grass between them',
+  words: [
+    'The tomato plants were drooping, and the tap was far away across the yard. Anselm wanted to carry the most water in one trip. He picked the tall blue jug, and Grandpa took the short wide pot.',
+    'Mine holds more, said Anselm, because it is taller. Grandpa smiled. Let us find out, he said.',
+    'At the tap, Anselm filled his jug right to the top. Then he poured it all into the pot, slowly, and he waited for the water to spill over.',
+    'It did not spill. The water came up only a little past the middle, and there was still room in the pot.',
+    'Anselm looked from the jug to the pot. My jug is taller, he said, but your pot has more room inside. Your pot holds more!',
+    'So they filled the pot to the top, and it was heavy. Grandpa took one handle and Anselm took the other, and they carried it across the yard together. The tomato plants got a long drink.',
+    'Taller does not always hold more. Pouring tells which holds more.',
+  ],
+  audio: [
+    '[calmly] The tomato plants were drooping, and the tap was far away across the yard. Anselm wanted to carry the most water in one trip. [warmly] He picked the tall blue jug, and Grandpa took the short wide pot.',
+    '[in a quick, bright voice, sure of himself] Mine holds more, said Anselm, because it is taller. [warmly] Grandpa smiled. [in a slow, gravelly voice] Let us find out, he said.',
+    '[calmly] At the tap, Anselm filled his jug right to the top. [water pouring] Then he poured it all into the pot, slowly, and he waited for the water to spill over.',
+    '[pause] [surprised] It did not spill. [slowly] The water came up only a little past the middle, and there was still room in the pot.',
+    '[calmly] Anselm looked from the jug to the pot. [in a quick, bright voice, amazed] My jug is taller, he said, but your pot has more room inside. Your pot holds more!',
+    '[calmly] So they filled the pot to the top, and it was heavy. [warmly] Grandpa took one handle and Anselm took the other, and they carried it across the yard together. The tomato plants got a long drink.',
+    '[slowly, warmly] Taller does not always hold more. Pouring tells which holds more.',
+  ],
+};
+// End of pass QQ (writer WQ).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -15300,7 +15434,7 @@ export const COLOR_PAGES = {
   'shapes': ['D92', 'A bedroom full of shapes: a round clock with a plain face, a square window, a rectangle bed with a striped blanket, a round rug and a triangle pennant on the wall'],
   'tracing-shapes': ['D93', 'A child at a table tracing a big square and a big circle on paper with a fat crayon, a crayon box, a cup and a window behind'],
   'counting-by-tens': ['D94', 'Two children on a classroom rug holding up both hands with all fingers spread while their teacher counts by tens, shelves and a window behind'],
-  'longer-and-heavier': ['D95', 'A creek bank with a long stick and a short stick on the grass, a big heavy rock beside a tiny pebble, a frog on a log, trees and clouds'],
+  'longer-and-heavier': ['D95', 'A creek bank with a long stick and a short stick side by side on the grass, a leaf boat beside a big rock in the shallow water, a frog on a log, trees and clouds'],
   'sorting': ['D96', 'A child on a bedroom floor sorting socks into three piles, striped, dotted and plain, a laundry basket and a bed with a checked blanket behind'],
   'solids': ['D97', 'A child in a playroom pointing at a ball, a block, a can and a party hat lined up on a low shelf, a striped rug and a window behind'],
   'making-ten': ['D98', 'A child at a classroom table holding up both open hands, fingers spread, beside a cup of counting bears and a ten-frame mat'],
@@ -15941,18 +16075,18 @@ STORIES["trace-straight-letters"].audio = ["[slowly, tracing] Down, then across.
 // Counting (kindergarten), pass JJ: audio tags for its fourteen stories.
 STORIES["count-to-5"].audio = ["[gentle pond sounds] Every morning a mother duck swam across the pond. [ducklings peeping] Behind her came her ducklings, in a wobbly yellow line.", "One morning the line felt short, but she could not tell why. [worried] Something was wrong.", "She looked back, but looking was no help. [playful] Ducklings wiggle, and swap places, and splash.", "So she counted them, one bump of her beak for each duckling. [slowly, counting] One bump, two bumps, three bumps, four.", "The last number was four, but there should have been five. Four is not five. [alarmed] One duckling was missing!", "She turned back, and there in the reeds was the fifth, chasing a bug. [a duckling peeping] Peep! She bumped that one too, [relieved] and that made five.", "[slowly, warmly] Count one at a time. The last number you say is how many."];
 STORIES["count-to-10"].audio = ["[cheerful, playground sounds] Sam wanted to know how many steps went up the big slide. It was tall, and it was the best slide in the park. His dad stood at the bottom to watch.", "Sam climbed and counted. [slowly, counting] One, two, three, four. [a bird chirping] Then a blue bird flew by, and he stopped to watch it.", "When he looked back down, he had lost his place. [puzzled] Was he on five, or six? He did not know.", "[frustrated] He tried to start again from the middle, but that did not work. The numbers came out wrong.", "So he went back to the bottom and put his finger on the first step. [slowly, counting] One, then two, slowly, one step at a time.", "Five, six, seven, higher and higher, then eight, nine, ten. [triumphant] The top! Ten steps, and then, [a whoosh down a slide] whoosh, down the slide.", "[slowly, warmly] Count one at a time. The last number is how many."];
-STORIES["tracing-numbers"].audio = ["[warm, playful] Lena tried to draw a two, and it came out like a snake. She tried again and got a snake with a hat. [a boy laughing] Her brother laughed.", "[puzzled] Where did a two even start? Lena had no idea, so she kept starting in the middle.", "Her teacher put a green dot near the top. [gently] Start here, she said, then curve round, and then go down.", "Lena put her finger on the dot. Round, down, along the bottom, and stop. [delighted] A two, every time!", "Then she put her finger on the dot of a three. Across the top, in to the middle, and around the bottom. [proudly] After that came a five, across, down and around its belly.", "[warmly] Every number had its own dot, and once she knew where to start, the rest followed.", "[slowly, warmly] Start at the dot. Follow the arrow. That draws the number."];
+STORIES["tracing-numbers"].audio = ["[warm, playful] Lena tried to draw a two, and it came out like a snake. She tried again and got a snake with a hat. [a boy laughing] Her brother laughed.", "[puzzled] Where did a two even start? Lena had no idea, so she kept starting in the middle.", "Her teacher put a green dot near the top. [gently] Start here, she said, then curve round, and then go down.", "Lena put her finger on the dot. Round, down, along the bottom, and stop. [delighted] A two, every time!", "Then she put her finger on the dot of a three. Around to the middle, and around again to the bottom. [proudly] After that came a five, down, around its belly, and then a flat hat across the top.", "[warmly] Every number had its own dot, and once she knew where to start, the rest followed.", "[slowly, warmly] Start at the dot. Follow the arrow. That draws the number."];
 STORIES["one-more-one-less"].audio = ["[warm, playful] Four chocolate cookies sat on the plate. Mom put one more on, and Diego said that now there were lots.", "Mom asked how many, and Diego was not sure. He did not want to count them all again, [laughing] because cookies do not wait.", "One more than four is just the next number, said Mom. So Diego counted up, [slowly, counting] four, five, and there were five cookies!", "Then his sister came in and ate one. [a cookie crunching] Crunch. One less than five is the number before, so there were four.", "[proud] Diego kept track without counting. One more is the next number, and one less is the number before.", "[munching] Then he ate one himself, and four became three. Mom put two more on, and three became four, then five. He had it now.", "[slowly, warmly] One more is the next number. One less is the number before."];
-STORIES["joining-and-taking-away"].audio = ["Two cars sat in the toy garage, a red one and a green one. Then Ana rolled three more in. [toy cars rolling] Vroom.", "[puzzled] Were there more cars now, or fewer? More, said Ana, but she could not tell how many, because the cars were all jumbled.", "So she counted, with one finger on each car. [slowly, counting] One, two, three, four, five. Joining had made five cars.", "[a toy car rolling away] Then one car drove away, out the door and across the rug.", "Taking away leaves fewer. Ana counted again, [slowly, counting] one, two, three, four, and there were four cars now.", "She rolled two more in, and joining made six. Then she drove three out, and taking away left three. [happy] The garage was busy all morning.", "[slowly, warmly] Joining makes more. Taking away leaves fewer. Count to find out how many."];
+STORIES["joining-and-taking-away"].audio = ["Three cars sat in the toy garage, a red one, a green one and a blue one. Then Ana rolled two more in. [toy cars rolling] Vroom.", "[puzzled] Were there more cars now, or fewer? More, said Ana, but she could not tell how many, because the cars were all jumbled.", "Then Ana remembered that three cars had been there at the start. So she said three, and she counted on for the two new cars. [slowly, counting] Four, five! Joining had made five cars.", "[a toy car rolling away] Then one car drove away, out the door and across the rug.", "Taking away leaves fewer. Ana counted again, [slowly, counting] one, two, three, four, and there were four cars now.", "She rolled two more in, and joining made six. Then she drove three out, and taking away left three. [proud] Six minus three equals three, said Ana. [happy] The garage was busy all morning.", "[slowly, warmly] Joining makes more. Taking away leaves fewer. Say the bigger number, and then count on."];
 STORIES["comparing-numbers"].audio = ["[playful] Leo had six blocks and his friend Max had four. Max said four was bigger, and Leo said six was.", "[two children arguing playfully, getting louder] They both said it louder, and then louder still. But being loud did not help, because neither of them could show it.", "[blocks clacking] So they made pairs, one of Leo's blocks beside each of Max's. [surprised] Max ran out of blocks first, and two of Leo's had no partner.", "Then Leo counted up, [slowly, counting] one, two, three, four, and there was Max's pile. Five, six, and there was his.", "[thoughtful] Six comes later than four when you count, and later means bigger. So six is bigger than four.", "Max nodded. [happy] Then they put all the blocks together and counted ten. That was enough for one very tall tower.", "[slowly, warmly] The number you say later when counting is the bigger one."];
-STORIES["shapes"].audio = ["[curious] Rosa knew the clock was a circle and the window was a square. But why? They were both just shapes to her.", "Her dad asked her to find the corners. On the clock her finger went round, and round, [puzzled] and never found one.", "On the window her finger stopped at a corner, and then at another one. [slowly, counting] It stopped four times, so a square has four corners and four sides.", "[thoughtful] A square has four corners, and a circle has none. That is how you tell them apart.", "Rosa looked around the room. Her book had four corners, with two long sides and two short ones, so it was a rectangle. Her ball had none, [delighted] and her paper hat had three!", "[happy] Three corners and three sides make a triangle. Rosa found shapes all day long.", "[slowly, warmly] Count the sides and the corners. A triangle has three sides and three corners."];
-STORIES["tracing-shapes"].audio = ["Kai traced a square. [slowly, tracing] Across, down, back across, and then he stopped. [puzzled] His square had a gap, so it looked like a cup.", "[thoughtful] A square with a gap is not a square, but Kai did not know what was missing.", "[gently] Start at the dot, said his teacher. Across, down, back across, and up. Go all the way around, back to the dot.", "Kai tried it. Across, down, back across, and up! His finger came back to the dot, [delighted] and the gap was gone.", "[proud] A square has four sides. He traced it again, and again, with no gaps.", "[happy] Then he traced a triangle, three sides all the way around. After that came a circle, round and back to the dot.", "[slowly, warmly] Start at the dot and go all the way around."];
+STORIES["shapes"].audio = ["[curious] Rosa knew the clock was a circle and the window was a square. But why? They were both just shapes to her.", "Her dad asked her to find the corners. On the clock her finger went round, and round, [puzzled] and never found one.", "On the window her finger stopped at a corner, and then at another one. [slowly, counting] It stopped four times, so a square has four corners and four sides.", "[thoughtful] Four for a square, said Rosa. None for a circle! Then she looked at the sides of the window, and all four were the same length.", "Her book had four corners too. But it had two long sides and two short ones, so it was a rectangle and not a square. Her ball had no corners, [delighted] and her paper hat had three!", "[happy] Three corners and three sides make a triangle. Rosa found shapes all day long.", "[slowly, warmly] Count the sides and the corners. A triangle has three sides and three corners."];
+STORIES["tracing-shapes"].audio = ["[playful] Kai cut out some paper sheep, and they needed a pen. So he drew one fast with his crayon. [quickly, tracing] Across, down, back across, and done!", "He set his sheep inside. [playful] Then his cousin walked a paper wolf up to the pen, right through the open side and in among the sheep.", "[surprised] Hey! said Kai, and he looked hard at his pen. [puzzled] It has a gap, he said. I forgot the last side!", "So he put his crayon where the line had stopped. [slowly, tracing] Up he went, all the way back to the dot where he had started. [proud] Now the pen was closed.", "[amused] The wolf walked around and around the square, and it could not find a way in.", "[happy] Then his cousin asked for a pen for the wolf, please, a triangle this time. [slowly, tracing] Kai went down the side, across the bottom, and back up to the dot.", "[slowly, warmly] Every shape ends back at the dot where it started. When the line comes all the way back, the shape is closed."];
 STORIES["counting-by-tens"].audio = ["Mia wanted to count all the fingers in the room, so she started with one. [slowly, counting] One, two, three. [tired] By the third friend she was tired, and lost.", "There were too many fingers to count one by one. [warmly] Stand in a row, said her teacher, and hold up ten fingers each.", "Ten. Mia looked at one friend and saw ten fingers. She looked at the next friend, and that was ten more. [excited] Twenty!", "So she counted by tens, [rhythmic, counting] ten, twenty, thirty, forty, fifty, and every friend was one jump.", "[building excitement] Sixty, seventy, eighty, ninety, one hundred! Ten friends made one hundred fingers.", "It took a minute instead of the whole morning. [giggles] Then Mia counted them all once more, just because it was so fast.", "[slowly, warmly] Count by tens. Ten, twenty, thirty, all the way to one hundred."];
-STORIES["longer-and-heavier"].audio = ["[a creek babbling] Omar and his grandpa sat by the creek, where Omar had found a stick and a rock. He wanted to know which one was bigger. The stick was longer, but the rock was fatter, so Omar could not decide.", "[thoughtful] Bigger, it turned out, was two different things.", "The stick was long. When Grandpa helped him lay it down, it reached all the way across the creek. [slowly] Longer reaches farther.", "The rock was heavy. He tried to lift it, [straining] and he needed both hands and a big grunt. [slowly] Heavier is harder to lift.", "[thoughtful] The stick was easy to lift with one hand, but it was long. The rock was short, but it was heavy.", "[proud] So Omar sat on the rock and held the stick up like a flag. The longer one and the heavier one, and both of them his.", "[slowly, warmly] Longer reaches farther. Heavier is harder to lift."];
-STORIES["sorting"].audio = ["[playful] Isla had a mountain of clean socks to pair up. She grabbed two, a red one and a blue one, and that was no good. Two more were blue and white, and that was no good either.", "Every pair she grabbed was wrong, and the pile did not get any smaller. [a big sigh] Isla flopped back on the bed.", "[gently] Her mom said to sort first, putting the ones that are alike together, and to match after that.", "[brisk, cheerful] Red socks went here, blue socks went there, and white socks went in the middle. Alike with alike, in three piles.", "Then she counted each pile, [slowly, counting] six red, four blue and two white. Now matching was easy, red with red.", "Three red pairs, two blue pairs and one white pair made six rolled-up balls in a row. [triumphant] The mountain was gone.", "[slowly, warmly] Put things that are alike together. Then count each group."];
+STORIES["longer-and-heavier"].audio = ["[a creek babbling] Omar and his grandpa sat by the creek, and Omar's leaf boat was stuck on a rock out in the water. Two sticks lay on the bank. [eager] Omar wanted the longer one, to push his boat free.", "One stick lay up on the grass, and one lay lower down, by the water. [confident] The low one reaches farther, said Omar, so it is longer.", "[gently] Is that a fair start? asked Grandpa. Omar looked at the other ends. The low stick started a big step ahead. [surprised] No fair! he said.", "So he slid it back until both sticks started at the same place. [slowly] Then he looked at where they ended, and the stick from the grass reached farther. [delighted] This one is longer! said Omar.", "[carefully] Grandpa held on to Omar, and Omar held on to the longer stick. Omar reached out over the water and gave the leaf boat one little push.", "[happy] Off it sailed! It went around the rock and away down the creek, [proud] and Omar waved the long stick over his head like a flag.", "[slowly, warmly] Start both things at the same place, and then look at where they end. Longer reaches farther."];
+STORIES["sorting"].audio = ["[playful] Isla had a mountain of clean socks to pair up. She grabbed two, a red one and a blue one, and that was no good. Two more were blue and white, and that was no good either.", "Every pair she grabbed was wrong, and the pile did not get any smaller. [a big sigh] Isla flopped back on the bed.", "[gently] Her mom said to sort first, putting the ones that are alike together, and to match after that.", "[brisk, cheerful] Red socks went here, blue socks went there, and white socks went in the middle. Alike with alike, in three piles.", "Then she counted each pile, [slowly, counting] six red, four blue and two white. Now matching was easy, red with red.", "Three red pairs, two blue pairs and one white pair made six rolled-up balls, [triumphant] and the mountain was gone. Then Isla sorted the balls a new way, by size, with big socks for Mom and little socks for her. [delighted] The same socks made new groups!", "[slowly, warmly] Put things that are alike together, and count each group. A new rule makes new groups."];
 STORIES["solids"].audio = ["Mateo tried to stack a ball on top of a block, [a ball rolling away] and it rolled off. He tried again, and it rolled off again, even farther this time.", "[curious] Some shapes stack and some do not, and Mateo wanted to know which was which.", "[thoughtful] A ball rolls because it is a sphere, round all over. A block stacks because it is a cube, with flat sides all around.", "[a can rolling, then set upright] A can rolls when it lies on its side, but stand it up and it stacks. That shape is a cylinder, and it can do both.", "A party hat comes to a point at the top. That is a cone, and it sat on top of the tower [pleased] like a little roof.", "Cube, cube, cylinder, cone made a tower. [a ball rolling around] The ball rolled around the bottom, because a sphere rolls right off a flat top.", "[slowly, warmly] Solid shapes are things you can hold, like a sphere, a cube, a cylinder and a cone."];
 STORIES["making-ten"].audio = ["[warm] Hana had ten fingers, and her teacher said to fold three down. How many were still up? [impatient] Hana did not want to count, because counting was slow.", "[thoughtful] She looked at her hands. Three fingers were down and the rest were up, but how many was the rest?", "She counted them just once. [slowly] Seven. Three and seven together made ten, [delighted] so they were partners!", "[gently] Fold two down, said the teacher, and Hana did. Eight were up, so two and eight were partners too.", "[rhythmic, playful] Fold five down and five stay up. Five and five. Fold one down and nine stay up. One and nine.", "Every number had a partner, and Hana went through them all. After that she did not have to count anymore, [proud] because her hands knew.", "[slowly, warmly] Every number up to nine has a partner that makes ten."];
-STORIES["more-and-fewer-10"].audio = ["[waves on a beach] Kofi and his sister carried two buckets of shells up to Mom's blanket on the beach. The big bucket has more, said Kofi, because it is big. His sister said no.", "[thoughtful] Does a bigger bucket always mean more shells? asked Mom. So Kofi had to check.", "[shells clattering] He tipped the big bucket out, and most of it was sand. He lined the shells up and counted them. [slowly] Six shells, said Kofi.", "Then he tipped the small bucket out and made another row. [slowly] There was no sand in it at all, and Kofi counted. Eight shells!", "Eight comes after six when you count, said his sister. [amused] So the small bucket had more shells, and the big bucket had fewer!", "Kofi dug through the sand with both hands and found one more shell. [surprised, laughing] Seven! It was still fewer, and his sister laughed until Kofi laughed too.", "[slowly, warmly] When two groups look close, count each one. The bigger number has more."];
+STORIES["more-and-fewer-10"].audio = ["[waves on a beach] Kofi and his sister carried two buckets of shells up to Mom's blanket on the beach. The big bucket has more, said Kofi, because it is big. His sister said no.", "[gently] Do not guess, said Mom, but match them, one with one.", "[shells clattering] So they tipped out both buckets. Kofi laid his shells in a row on the blanket, and his sister set one of hers beside each of his.", "Kofi's row ran out first, and his sister still had shells with no partner. [happy] So I have more, she said.", "[curious] How many more? asked Mom. Kofi started to count his sister's whole row, and then he stopped. [thoughtful] I only have to count the ones left over, he said. [slowly, counting] One, two! You have two more.", "So Kofi and Mom walked down to the wet sand, and he found two more shells. He set them beside the two with no partner. Now every shell had a partner, and none were left over. [delighted] We are equal! said Kofi.", "[slowly, warmly] Match them, one with one, and count only the ones left over. The group with some left over has more."];
 // Letters (kindergarten), pass JK: audio tags for its fourteen stories.
 STORIES["letter-names"].audio = ["Ben knew lots of letters, but he did not know what came next. [slowly] A, B, C, D, and then he stopped. [stuck] His mouth stayed open and nothing came out.", "[a bus rumbling] His sister leaned over the bus seat and told him to sing it. Ben said he could not sing letters. [amused] But the bus ride was long, so he tried.", "[singing the alphabet song] A, B, C, D, E, F, G. The tune pulled the next letter out, and he did not have to think.", "[singing] H, I, J, K, and still going. L, M, N, O, P. The letters lined up like the bus seats.", "[singing, building] Q, R, S, then T, U, V, then W, X, Y and Z! He got all the way to the end, [clapping] and his sister clapped.", "The next day he sang it for the whole bus. Then he sang it backward, just to see, [laughing] and that was much harder.", "[slowly, warmly] Letters have names and an order. The order never changes, so you can tell what comes next."];
 STORIES["big-and-small-letters"].audio = ["[curious] Mia had two cards. One said G and one said g, and they did not look alike at all. One was tall, [playful] and one had a tail like a monkey.", "She was sure they were two different letters, because two cards meant two letters. [gently] Her teacher shook her head.", "Her teacher pointed at the big G and asked its name, and Mia said gee. Then her teacher pointed at the small g, and Mia said gee again.", "[delighted] Same name, so the same letter, just in different clothes. One was dressed up tall, and one was dressed down small.", "Mia tried more cards. Big B and small b were both called bee. Big D and small d were both called dee, and every pair had one name.", "She lined them up with the big letters on top and the small ones underneath. [proud] Twenty-six pairs and fifty-two cards made one alphabet.", "[slowly, warmly] Big and small are the same letter. One is dressed up. One is not."];
@@ -16026,7 +16160,7 @@ STORIES["adding-to-20"].audio = ["Leo had marbles in both pockets, eight in one 
 STORIES["subtracting-to-20"].audio = ["[birds chirping on a wire] Fifteen small brown birds sat on the wire, and Ana counted them twice to be sure. Fifteen.", "[wings flapping away] Then six flew away at once, flap, flap, off over the roof. [curious] How many were left?", "[a little frustrated] Ana started to count all over again, but the birds kept hopping and moving. Counting from one was slow.", "Grandpa said to count back. You had fifteen and six flew away, [slowly, counting back] so fourteen, thirteen, twelve, eleven, ten, nine. Six steps back.", "[pleased] Nine! Nine birds were left on the wire. Ana counted them the slow way to check, and it was nine, the same answer.", "Then two more flew off, so nine became eight, then seven. Seven birds. [a flurry of wings] Then all of them left at once, [amused] and that was zero.", "[slowly, warmly] Take away by counting back. One step for each one gone."];
 STORIES["tens-and-ones"].audio = ["[sticks clattering] Sam had a pile of craft sticks, flat and smooth, and his teacher asked how many. He started counting one at a time, but the pile did not seem to get any smaller.", "Then she handed him rubber bands. Ten sticks and one band made a bundle, so Sam counted ten [a rubber band snapping] and snapped a band on.", "[steady] He made three bundles, and four sticks were left over, not enough for another bundle.", "Three tens and four ones. Three, four. [delighted] Thirty-four! He read the number right off the bundles.", "[confident] His friend had five bundles and two loose, fifty-two. Sam could read it without counting a single stick.", "[thoughtful] Tens come in bundles and ones are the loose ones. Every number is some bundles and some loose sticks.", "[slowly, warmly] Tens come in bundles. The ones are the loose ones."];
 STORIES["comparing-to-100"].audio = ["[buttons rattling in jars] This jar had 62 buttons and that jar had 48. Rosa wanted the bigger one for her sewing. The jars looked the same size, and the numbers looked close.", "[thoughtful] She did not want to count a hundred buttons twice, so there had to be a faster way.", "[warm, wise] Grandma said to look at the tens first. Rosa made stacks of ten, and this jar had six stacks and two loose. Sixty-two.", "That jar had four stacks and eight loose, forty-eight. [slowly, comparing] Six tens against four tens, and six is more.", "Six tens is more than four tens, so the ones do not even matter. [sure] Sixty-two is bigger than forty-eight.", "[pleased] Rosa took the big jar and sewed six buttons on her coat. That left fifty-six, which was still more than forty-eight.", "[slowly, warmly] Look at the tens first. If the tens match, the ones decide."];
-STORIES["writing-numbers"].audio = ["Lena wrote a five, and it looked like an S. She wrote it again and got an S with a hat. [teasing] Her brother said it was a snake.", "[frustrated] A five has a place to start. Lena kept starting in the wrong spot, in the middle or at the bottom.", "Her teacher drew a dot at the top. [gently] Start here, she said. Across the top, then down, then around the belly.", "Lena tried it, [slowly, tracing] across, down and around the belly. [delighted] A five, and not a snake! A real five stood up straight on the page.", "[thoughtful] Every number had its own dot. A two started at the top and curved. A seven started at the top and went across, then down.", "Lena wrote a row of fives and then a row of sevens, all from their dots. [proud] No snakes.", "[slowly, warmly] Every number starts at its dot. Follow the arrow."];
+STORIES["writing-numbers"].audio = ["Lena wrote a five, and it looked like an S. She wrote it again and got an S with a hat. [teasing] Her brother said it was a snake.", "[frustrated] A five has a place to start. Lena kept starting in the wrong spot, in the middle or at the bottom.", "Her teacher drew a dot at the top. [gently] Start here, she said. Down a little way, then around the belly. The hat goes on last.", "Lena tried it, [slowly, tracing] down, around the belly, and then the flat hat across the top. [delighted] It was a five and not a snake, and it stood up straight on the page!", "[thoughtful] Every number had its own dot. A two started at the top and curved. A seven started at the top and went across, then down.", "Lena wrote a row of fives and then a row of sevens, all from their dots. [proud] No snakes.", "[slowly, warmly] Every number starts at its dot. Follow the arrow."];
 STORIES["sun-moon-patterns"].audio = ["[birds at dawn] Rosa woke early and saw the sun come up over the fence. The next day it came up over the fence again, and the next. [curious] Was it always the same fence?", "[determined] She decided to check, every morning for a week. She made a chart with a sun for each day.", "[steady] Every morning it rose in the east, over the fence. Every evening it set in the west, behind the far hill. Not once did it change.", "[softly, night crickets] Then she watched the moon. One night it was a thin curve. A few nights later it was half, and a week after that it was round and full.", "[slow, wondering] The moon changed shape a little each night, round, then thin, then round again. It was slow, but it was the same every month.", "[proud] Rosa showed her chart to the class. The sun in the east, the sun in the west, and the moon getting round. Patterns that repeat.", "[slowly, warmly] The sun and moon follow patterns that repeat."];
 STORIES["water-changes"].audio = ["Leo left an ice cube on the step. It was hard, cold and slippery, but when he came back it was a puddle. [puzzled] Where did the ice go?", "[gently amused] Nowhere, said Mom. It is right there. The sun warmed it, and heat melts ice into water.", "[a freezer door opening and closing] Leo scooped the puddle into a tray and put the tray in the freezer. It was cold in there, very cold.", "[amazed] In the morning it was hard again, an ice cube, the same water frozen back.", "[thoughtful] Cold makes ice, and heat melts it back, round and round. The water never left. It just changed.", "[playful] Leo tried a snowball next. Warm hands melted it into water, and the freezer froze it into ice again. He did it three times.", "[slowly, warmly] Cold makes ice. Heat melts it back to water."];
 STORIES["animal-needs"].audio = ["[a puppy whining] The puppy whined, and Ana did not know why. It had a collar, a name and a squeaky toy, and it still whined.", "[gently] A puppy needs more than a name, said Dad. Think about what you need every day.", "[eager] Food! Ana filled the bowl, [crunching] and the puppy ate, crunch, crunch, and then it whined again. [eager] Water! Ana filled the dish, and the puppy lapped and lapped.", "It was still tired, so Ana made it a soft bed in the corner. A blanket, a pillow, a home. [softly] The puppy curled up there and slept.", "[relieved] Fed, watered and rested, the puppy stopped whining. It had what it needed.", "[warm] Every morning after that, Ana checked three things, the bowl, the dish and the bed. Food, water and a home. The puppy grew big and happy.", "[slowly, warmly] Animals need food, water and a home."];

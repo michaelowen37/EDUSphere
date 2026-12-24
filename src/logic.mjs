@@ -8042,6 +8042,59 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (begins to recognize familiar places within their school environment.), in part, since the lesson names five places a school has, the playground, the block area, the book corner, the sink and the cubbies, says what is in each and what we do there, shows each in two schools, and asks the child which place is which, which place her teacher asks Umi to go to, where Umi goes for what she needs, what we do in a place and where we do it, where she went first and where she is now, and yes or no about a place, with a turn of the child\'s own to walk around a place the child knows with a grown-up, while recognizing the places of the child\'s own school, by walking through it, is the child\'s own, which the app cannot see (EARMARKS E12).'],
     generators: ['p3-school-which', 'p3-school-go', 'p3-school-do', 'p3-school-told', 'p3-school-yesno'],
   },
+  // Move to the music (pass PP, engineer PB2, PK3 VIII.B.2 in part). In plain terms: the music is the leader. We listen first, and then we
+  // move the way the music goes, fast with fast music, slowly with slow music, and we stand still when it stops. Petra and her dad play it
+  // as a game, match the music, so a mix-up is only the game's, and the lines say there are lots of ways to move and that any part of the
+  // body will do. The music is a drum, a guitar or a piano, named by how fast it goes and never by a song. A picture of music shows its
+  // notes, six close together, two far apart or none, one for each boom the lines say; a picture of somebody moving shows quick little
+  // lines, one long curvy line, or none. No question asks whether the child can do it. Petra, a new name in the early years, and her dad are
+  // in the painting, P304, on the first line. Line 17, the turn, shows no picture; every other line shows what it names (PP5Dance, ui.jsx).
+  {
+    id: 'move-to-the-music',
+    skill: 'Music',
+    order: 64,
+    requiresWhy: 'Move to the music says what fast music, slow music and no music are, and shows a way to move with each, in its own lines, so it needs no lesson first.',
+    title: 'Move to the music',
+    tagline: 'Fast, slow, freeze!',
+    lesson: {
+      paragraphs: ['Music can be fast, and music can be slow. We listen first, and then we move.',
+        'When the music is fast, we move fast. When the music is slow, we move slowly, and when the music stops, we stand still.',
+        'There are lots of ways to move! We can move our feet, our arms or our hands.'],
+      keyIdea: 'Fast music, move fast. Slow music, move slowly. When the music stops, stand still.',
+      example: { kind: 'pair', full: true, a: { kind: 'dance', show: 'fast.drum' }, b: { kind: 'dance', show: 'petra.feet.fast' }, caption: 'The drum plays fast music, so Petra moves her feet fast.' },
+      // P304 paints Petra and her dad dancing at home, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the
+      // line's drawing of the two of them standing still shows.
+      pictures: [{ serial: 'P304', alt: 'A small girl with strawberry-blond hair in one loose braid over her shoulder and fair skin in a magenta t-shirt and gray leggings, dancing on a living room rug with both arms up in the air and one foot off the floor, her dad dancing right beside her and clapping his hands, a man with reddish-brown hair in a short low ponytail, a short beard and fair skin in a green-and-white striped sweater, both barefoot and laughing, a small round speaker on a low shelf behind them', step: 0 }],
+      script: [
+        { say: 'Petra and her dad play a game with music. It is called match the music! First, they stand still and listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
+        // Fast, slow and stopped, heard and seen: one note for each boom.
+        { say: 'This drum plays fast music. Boom, boom, boom, boom, boom, boom! Look at the notes. Fast music has lots of notes, close together.', show: { kind: 'dance', show: 'fast.drum' } },
+        { say: 'Now the drum plays slow music. Boom. Boom. Look at the notes again. Slow music has just two notes, far apart.', show: { kind: 'dance', show: 'slow.drum' } },
+        { say: 'Shh! Now the drum stops. Did the music stop? Yes, because there are no notes at all.', show: { kind: 'dance', show: 'stop.drum' } },
+        // What a body does with each, and the lines that show it.
+        { say: 'When the music is fast, Petra moves her feet fast. Step, step, step, step! Look for the quick little lines. They mean she moves fast.', show: { kind: 'dance', show: 'petra.feet.fast' } },
+        { say: 'When the music is slow, Petra moves her feet slowly. Step. Step. Look for one long curvy line. It means she moves slowly.', show: { kind: 'dance', show: 'petra.feet.slow' } },
+        { say: 'When the music stops, Petra stands still, like a statue! Is Petra standing still? Yes, because we see no lines at all.', show: { kind: 'dance', show: 'petra.still' } },
+        { say: 'There are lots of ways to move! Dad waves his arms fast, and Petra claps her hands fast. They both match the fast music.', show: { kind: 'dance', show: 'dad.arms.fast+petra.hands.fast' } },
+        // The move kind, with slow music and with music that stops, and then the other way round.
+        { say: 'Listen. The guitar plays slow music. Which picture matches the music? The one where Dad waves his arms slowly, because the music is slow!', show: { kind: 'dance', show: 'slow.guitar+dad.arms.slow' } },
+        { say: 'Listen. The piano stops. Which picture matches the music? The one where Petra stands still, because the music stopped!', show: { kind: 'dance', show: 'stop.piano+petra.still' } },
+        { say: 'Dad claps his hands slowly. Which music matches Dad? The slow music on the piano, because it has just two notes, far apart!', show: { kind: 'dance', show: 'dad.hands.slow+slow.piano' } },
+        // The told kind, both ways.
+        { say: 'Listen. First, the drum plays fast music. Then it stops. What did Dad do first? He moved his feet fast! What does Dad do now? He stands still, because the drum is quiet.', show: { kind: 'dance', show: 'dad.feet.fast+dad.still' } },
+        // The find kind, for music and for moving.
+        { say: 'Which picture shows fast music? The piano, because it has lots of notes, close together! Which picture shows no music? The guitar, because it has no notes at all.', show: { kind: 'dance', show: 'fast.piano+stop.guitar' } },
+        { say: 'Which picture shows someone moving slowly? Petra, because she waves her arms slowly! Which picture shows someone standing still? Dad, because we see no lines at all.', show: { kind: 'dance', show: 'petra.arms.slow+dad.still' } },
+        // The yes or no kind: a mix-up, which is only the game's, and a match.
+        { say: 'Oh, silly Dad! The drum plays fast music, and he waves his arms slowly. Does Dad match the music? No! Is this a mix-up? Yes, and they both laugh.', show: { kind: 'dance', show: 'fast.drum+dad.arms.slow' } },
+        { say: 'Is the music slow? Yes, because the guitar has just two notes! Is Petra moving slowly? Yes, because she claps her hands slowly. Does Petra match the music? Yes! Is this a mix-up? No!', show: { kind: 'dance', show: 'slow.guitar+petra.hands.slow' } },
+        { say: 'Now you try, with your grown-up right beside you. Play a song you both like, and move any part of you that you like. Try it fast, try it slowly, and freeze when your grown-up stops the music!', show: null },
+        { say: 'Petra steps fast with fast music, and she steps slowly with slow music. When the music stops, she stands still. Listen, and the music tells you!', show: { kind: 'dance', show: 'petra.feet.fast+petra.feet.slow+petra.still' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.B.2 (responds to different musical styles through movement and play.), in part, since the lesson shows fast music, slow music and music that stops, on a drum, a guitar and a piano, plays a game of matching each one with feet, arms and hands, and asks the child which picture matches the music, which music matches a person, what a person did first and does now, which picture shows a music or a way to move, and yes or no, with a turn of the child\'s own to dance and freeze with a grown-up, while the child\'s own moving and playing, and styles of music past fast and slow, wait (EARMARKS E12).'],
+    generators: ['p3-music-move', 'p3-music-which', 'p3-music-told', 'p3-music-find', 'p3-music-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -13411,6 +13464,58 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.3 (engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.), in part, since the lesson says what a vote is, that each friend gets one vote, that the one with more votes wins, that everyone goes with it and that the other one can have a turn another day, over a class\'s votes on a book, a game and a snack, and asks the child which one won, how many votes each one got, what the class does after, which vote is fair, and yes or no, with a turn of the child\'s own to hold a vote with a grown-up, while the voting itself is a group\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-vote-won', 'p4-vote-count', 'p4-vote-after', 'p4-vote-fair', 'p4-vote-yesno'],
+  },
+  // How the music moves (pass PP, engineer PB2, PK4 VIII.B.2 in part). In plain terms: music gives clues, and a body can answer them. Smooth
+  // music slides along with no stops, bouncy music hops, marching music goes left, right, left, right, and sleepy music is slow and soft, as
+  // kindergarten's Beat and sound says a lullaby is. Two friends answer the same music in two ways, both of them right: Winslow with his feet, his
+  // arms and a scarf, and Orla with her arms, in her wheelchair. Every question asks which one is like the music, by the very words the
+  // lines say of it, never which dance is right, and smooth and sleepy, both calm, never stand side by side. A music is named by how it
+  // sounds, never by a song, a people or a holiday. Winslow and Orla, two new names in the early years, are in the painting, P305, with a
+  // grown-up near, on the first line. Line 17, the turn, shows no picture; every other line shows what it names (PP5Dance in src/ui.jsx).
+  {
+    id: 'how-the-music-moves',
+    skill: 'Music',
+    order: 73,
+    requiresWhy: 'How the music moves says what smooth, bouncy, marching and sleepy music do, and shows two friends moving like each, in its own lines, so it needs no lesson first.',
+    title: 'How the music moves',
+    tagline: 'Smooth, bouncy, marching or sleepy?',
+    lesson: {
+      paragraphs: ['Music gives us clues. We listen for the clues, and then we move.',
+        'Smooth music slides along with no stops, and bouncy music hops up and down.',
+        'Marching music goes left, right, left, right. Sleepy music is slow and soft.',
+        'Two friends can move like the same music in different ways. There is no one right way to dance.'],
+      keyIdea: 'Listen for the clues in the music, and then move in your own way.',
+      example: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy', caption: 'The music is bouncy, so Winslow hops up and down, and Orla\'s arms hop up and down, too.' },
+      // P305 paints Winslow and Orla dancing at school with a grown-up near, on the first line, which names them (docs/ART-REQUESTS.md). Until
+      // it is painted, the line's drawing of the two friends keeping still shows.
+      pictures: [{ serial: 'P305', alt: 'A small boy with black hair in a tall puffy high-top and deep brown skin in a marigold long-sleeved shirt, dancing on a classroom rug and swinging a long sky-blue scarf through the air, a small girl with light-brown hair in a chin-length bob with straight bangs and tan skin in a plum top right beside him, dancing in a purple wheelchair with both arms spread wide, both laughing, their teacher clapping her hands right behind them, a woman with curly gray hair and brown skin in a teal dress', step: 0 }],
+      script: [
+        { say: 'Winslow and his friend Orla keep still, and they listen. Music gives us clues! The clues can help us move.', show: { kind: 'dance', show: 'winslow.still+orla.still' } },
+        // The four musics and what each one does.
+        { say: 'This is smooth music. It slides along with no stops. It is like one long line.', show: { kind: 'dance', show: 'smooth' } },
+        { say: 'This is bouncy music! It hops up and down. It has a little stop after every hop.', show: { kind: 'dance', show: 'bouncy' } },
+        { say: 'This is marching music. It goes left, right, left, right. It is strong and steady.', show: { kind: 'dance', show: 'march' } },
+        { say: 'This is sleepy music, with a little moon. It is slow and soft. It is good for bedtime. Is this bouncy music? No, because it is slow and soft!', show: { kind: 'dance', show: 'sleepy' } },
+        { say: 'Listen. Our music hops up and down. Which picture shows our music? The bouncy music, because it hops up and down! Marching music goes left, right, left, right.', show: { kind: 'dance', show: 'bouncy+march' } },
+        // Two friends, one music, two ways.
+        { say: 'Now the music is smooth. Winslow has a long scarf, and he slides along with no stops. Orla dances in her wheelchair, and her arms slide along with no stops.', show: { kind: 'dance', show: 'winslow.smooth+orla.smooth' } },
+        { say: 'Now the music is bouncy! Winslow hops up and down on both feet, and Orla\'s arms hop up and down. Both friends move like the same music, each in a different way.', show: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy' } },
+        { say: 'Next comes marching music. Winslow goes left, right, left, right, with his feet and his arms at the same time. Orla\'s arms go left, right, left, right.', show: { kind: 'dance', show: 'winslow.march+orla.march' } },
+        { say: 'Last comes sleepy music. Winslow is slow and soft, and Orla\'s arms are slow and soft. They rest their heads on their hands.', show: { kind: 'dance', show: 'winslow.sleepy+orla.sleepy' } },
+        // Things that move like each music.
+        { say: 'Things can move like music, too! The scarf and the bird slide along with no stops, like smooth music. The feather and the snail are slow and soft, like sleepy music.', show: { kind: 'dance', show: 'scarf+bird+feather+snail' } },
+        { say: 'The ball and the frog hop up and down, like bouncy music. The boots and the drumsticks go left, right, left, right, like marching music.', show: { kind: 'dance', show: 'ball+frog+boots+sticks' } },
+        // Each kind of question, asked and answered once.
+        { say: 'Listen. Our music is slow and soft. What moves like our music? The feather, because it is slow and soft! The ball hops up and down.', show: { kind: 'dance', show: 'feather+ball' } },
+        { say: 'Listen. Our music is bouncy. Which picture shows Winslow moving like our music? The one where he hops up and down! In the other picture he is slow and soft, like sleepy music.', show: { kind: 'dance', show: 'winslow.bouncy+winslow.sleepy' } },
+        { say: 'Listen. The same music plays for both friends. Winslow goes left, right, left, right. Which picture shows Orla moving like the same music? The one where her arms go left, right, left, right!', show: { kind: 'dance', show: 'winslow.march+orla.march' } },
+        { say: 'Does Winslow move like bouncy music? Yes, because he hops up and down! Do both friends move like the same music? No! Do the friends move like different music? Yes, because Orla\'s arms slide along with no stops. Each friend hears a different song!', show: { kind: 'dance', show: 'winslow.bouncy+orla.smooth' } },
+        { say: 'Now you try, with your grown-up right beside you. Play two songs, a quick one and a slow one, and listen for the clues. Move like the music, with any part of you that you like, and see how your grown-up moves!', show: null },
+        { say: 'Winslow and Orla hear the same smooth music, and they move in different ways. There is no one right way to dance. Listen for the clues, and then move in your own way!', show: { kind: 'dance', show: 'winslow.smooth+orla.smooth' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.B.2 (responds to different musical styles through coordinated movement and play.), in part, since the lesson says what smooth, bouncy, marching and sleepy music do, shows two friends moving like each one, one with his feet, his arms and a scarf and one with her arms in her wheelchair, and asks the child which picture shows a music, what moves like it, which picture shows a friend moving like it, which shows the other friend moving like the same music, and yes or no, with a turn of the child\'s own to move to two songs with a grown-up, while the child\'s own coordinated moving and playing to real music, which the app cannot see, waits (EARMARKS E13).'],
+    generators: ['p4-moves-tune', 'p4-moves-thing', 'p4-moves-dancer', 'p4-moves-both', 'p4-moves-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -49116,6 +49221,158 @@ Object.assign(GENERATORS, {
   'p4-flag-which': (rng) => op4Which(rng), 'p4-flag-look': (rng) => op4Look(rng), 'p4-pledge-now': (rng) => op4Now(rng), 'p4-pledge-hand': (rng) => op4Hand(rng), 'p4-flag-yesno': (rng) => op4YesNo(rng, op4Pick(rng, OP4_YN_FLAG), OP4_FLAG_OTHERS),
   'p4-vote-won': (rng) => op4Won(rng), 'p4-vote-count': (rng) => op4Count(rng), 'p4-vote-after': (rng) => op4After(rng), 'p4-vote-fair': (rng) => op4Fair(rng), 'p4-vote-yesno': (rng) => op4YesNo(rng, op4VoteSet(rng), OP4_VOTE_OTHERS),
 });
+// ---- Music and moving (pass PP, engineer PB2: Move to the music, pre-K 3, and How the music moves, pre-K 4; TEA's 2027 recommendations,
+// VIII.B.2; the lead's brief, engineer PB2's words). In plain terms: pre-K 3's music is fast, slow or stopped, and Petra and her dad play a
+// game, match the music: fast music, move fast; slow music, move slowly; no music, stand still. Pre-K 4's music gives clues, it slides along,
+// hops, goes left and right or is slow and soft, and Winslow, with a scarf, and Orla, who dances with her arms in her wheelchair, both
+// answer the same music, each in a way of their own. No question says a dance is right or wrong: each asks which picture is like the music,
+// by what the lesson said the music does. A music is named by how it sounds, never by a song, a people or a holiday. Every picture is a list
+// of pieces laid out here, the screen (PP5Dance in src/ui.jsx) only drawing what the list says. A token names a picture (dance:fast.drum):
+//   fast.drum slow.drum stop.drum, and guitar and piano       an instrument over its notes: six close together, two far apart, or none
+//   petra.feet.fast petra.arms.slow petra.hands.fast petra.still, and dad       somebody moving feet, arms or hands, or standing still
+//   smooth bouncy march sleepy                                pre-K 4's four musics, each drawn as the line it makes
+//   winslow.smooth orla.march, and the rest, winslow.still orla.still       a friend moving like a music, or still and listening
+//   scarf bird, ball frog, boots sticks, feather snail        two things that move like each music, in the order smooth, bouncy, march, sleepy
+// A lesson line, or a question, can set two to four side by side (dance:fast.drum+petra.feet.fast).
+// Speed never stands on color: fast shows short quick lines, slow one long curvy line, and still no line at all, each said on a line.
+export const PP5_SPEEDS = ['fast', 'slow', 'stop']; export const PP5_TOOLS = ['drum', 'guitar', 'piano']; export const PP5_PARTS = ['feet', 'arms', 'hands'];
+const PP5_WHO3 = { petra: { name: 'Petra', he: 'she', her: 'her' }, dad: { name: 'Dad', he: 'he', her: 'his' } };
+const PP5_WHO4 = { winslow: 'Winslow', orla: 'Orla' };
+const pp5Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// Pre-K 4's four musics: whether each is calm or lively, its name, what it does (the clue a question gives), the same said of a friend and
+// of two arms, a second clue, and the two things that move like it. Smooth and sleepy music are both calm, and a floating scarf could go
+// with either, so no question ever sets one beside the other.
+export const PP5_MUSIC = {
+  smooth: { calm: true, name: 'smooth music', is: 'smooth', does: 'slides along with no stops', arms: 'slide along with no stops', more: 'is like one long line', things: ['scarf', 'bird'] },
+  bouncy: { calm: false, name: 'bouncy music', is: 'bouncy', does: 'hops up and down', arms: 'hop up and down', more: 'has a little stop after every hop', things: ['ball', 'frog'] },
+  march: { calm: false, name: 'marching music', is: 'marching music', does: 'goes left, right, left, right', arms: 'go left, right, left, right', more: 'is strong and steady', things: ['boots', 'sticks'] },
+  sleepy: { calm: true, name: 'sleepy music', is: 'sleepy', does: 'is slow and soft', arms: 'are slow and soft', more: 'is good for bedtime', things: ['feather', 'snail'] },
+};
+const PP5_THING = { scarf: ['a scarf floating', 'The scarf'], bird: ['a bird gliding', 'The bird'], ball: ['a ball bouncing', 'The ball'], frog: ['a frog jumping', 'The frog'], boots: ['two boots stepping', 'The boots'], sticks: ['two drumsticks tapping', 'The drumsticks'], feather: ['a feather falling', 'The feather'], snail: ['a snail creeping', 'The snail'] };
+// The marks a mover wears, laid out in the cell: short quick lines beside the part that moves fast, and one long curvy line for a slow or a
+// smooth move, over the head, or along the floor for feet.
+const PP5_TOP = 'M12 10 Q21.5 3 31 10 T50 10 T69 10 T88 10'; const PP5_LOW = 'M14 96 Q23 91 32 96 T50 96 T68 96 T86 96';
+const PP5_QUICK = { petra: { feet: 84, arms: 36, hands: 58 }, dad: { feet: 84, arms: 24, hands: 53 } };
+const PP5_MOVES3 = { 'feet.fast': { legs: 'run', arms: 'down' }, 'feet.slow': { legs: 'stride', arms: 'down' }, 'arms.fast': { legs: 'stand', arms: 'high' }, 'arms.slow': { legs: 'stand', arms: 'wide' }, 'hands.fast': { legs: 'stand', arms: 'clap' }, 'hands.slow': { legs: 'stand', arms: 'open' } };
+const pp5Body3 = (who, move) => ({ what: 'mover', who, at: [50, who === 'dad' ? 92 : 90], s: who === 'dad' ? 1 : 0.8, legs: 'stand', arms: 'down', eyes: 'open', ...move });
+const pp5Marks3 = (who, part, speed) => (speed === 'fast' ? [-1, 1].map((dir) => ({ what: 'quick', at: [50 + dir * (part === 'hands' ? 25 : 28), PP5_QUICK[who][part]], dir })) : [{ what: 'long', d: part === 'feet' ? PP5_LOW : PP5_TOP }]);
+// How each of pre-K 4's friends moves like each music: Winslow with his feet, his arms and a scarf, Orla with her arms, in her chair.
+const PP5_MOVES4 = {
+  smooth: { arms: 'wide', scarf: 'M61 52 Q69 42 77 51 T93 50', marks: [{ what: 'long', d: PP5_TOP }] },
+  bouncy: { arms: 'pop', legs: 'hop', up: 10, scarf: 'M52 38 L62 24 L71 33 L82 18', marks: [{ what: 'arc', at: [24, 96], w: 18, h: 9 }, { what: 'arc', at: [52, 96], w: 18, h: 9 }], armMarks: [{ what: 'arc', at: [26, 42], w: 14, h: 12 }, { what: 'arc', at: [74, 42], w: 14, h: 12 }] },
+  march: { arms: 'swing', legs: 'march', scarf: 'M54 72 Q58 79 55 88', marks: [{ what: 'swing', at: [16, 58], dir: -1 }, { what: 'swing', at: [80, 58], dir: 1 }] },
+  sleepy: { arms: 'rest', eyes: 'shut', scarf: 'M29 57 Q24 68 28 82', marks: [{ what: 'sway', at: [16, 50], dir: -1 }, { what: 'sway', at: [82, 50], dir: 1 }] },
+  still: { arms: 'down', marks: [] },
+};
+const pp5Friend = (who, how) => { const { scarf, marks, armMarks, up = 0, legs = 'stand', arms, eyes = 'open' } = PP5_MOVES4[how]; const chair = who === 'orla';
+  return [{ what: 'mover', who, at: [chair ? 50 : 38, 92 - (chair ? 0 : up)], s: 0.8, legs: chair ? 'chair' : legs, arms, eyes }, ...(chair || !scarf ? [] : [{ what: 'scarf', d: scarf }]), ...(chair && armMarks ? armMarks : marks)]; };
+// A music of pre-K 4's, drawn as the line it makes: one long wave; four hops with a landing after each; four big notes that lean left, right,
+// left, right; and a low, soft line under a moon.
+const PP5_LINES = {
+  smooth: [{ what: 'flow', d: 'M8 62 Q22 34 36 60 T64 60 T92 56', w: 6 }, { what: 'note', at: [22, 32], s: 0.9 }, { what: 'note', at: [52, 44], s: 0.9 }, { what: 'note', at: [80, 32], s: 0.9 }],
+  bouncy: [...[18, 39, 61, 82].map((x) => ({ what: 'arc', at: [x, 78], w: 17, h: 26 })), ...[18, 39, 61, 82].map((x) => ({ what: 'note', at: [x, 38], s: 0.8 }))],
+  march: [...[18, 39, 61, 82].map((x, i) => ({ what: 'note', at: [x, 62], s: 1.5, lean: i % 2 ? 22 : -22 })), { what: 'rail', y: 82 }],
+  sleepy: [{ what: 'moon', at: [74, 28] }, { what: 'flow', d: 'M12 76 Q22 70 31 76 T50 76 T69 76 T88 76', w: 3.4 }, { what: 'note', at: [28, 60], s: 0.7 }, { what: 'note', at: [54, 62], s: 0.7 }],
+};
+// One picture read from its token, or null for one the screen does not draw: what it is about (is), and its pieces in a square cell.
+const PP5_NOTES = { fast: [12.5, 27.5, 42.5, 57.5, 72.5, 87.5], slow: [26, 74], stop: [] };
+const pp5One = (t) => { const [a, b, c, d] = String(t).split('.'); if (d !== undefined) return null; const cell = (is, back, pieces) => ({ w: 100, h: 100, token: t, is, back, pieces });
+  if (PP5_SPEEDS.includes(a)) return PP5_TOOLS.includes(b) && c === undefined ? cell({ music: a, tool: b }, 'plain', [{ what: b, at: [50, 34] }, { what: 'rail', y: 88 }, ...PP5_NOTES[a].map((x) => ({ what: 'note', at: [x, 78], s: 0.9 }))]) : null;
+  if (pp5Is(PP5_WHO3, a)) { if (b === 'still' && c === undefined) return cell({ who: a, speed: 'stop', part: 'still' }, 'room', [pp5Body3(a, {})]); return PP5_PARTS.includes(b) && ['fast', 'slow'].includes(c) ? cell({ who: a, speed: c, part: b }, 'room', [pp5Body3(a, PP5_MOVES3[`${b}.${c}`]), ...pp5Marks3(a, b, c)]) : null; }
+  if (pp5Is(PP5_WHO4, a)) return c === undefined && typeof b === 'string' && pp5Is(PP5_MOVES4, b) ? cell({ who: a, how: b }, 'room', pp5Friend(a, b)) : null;
+  if (b !== undefined) return null; if (pp5Is(PP5_MUSIC, a)) return cell({ tune: a }, 'plain', PP5_LINES[a]);
+  return pp5Is(PP5_THING, a) ? cell({ thing: a }, 'plain', [{ what: 'thing', of: a, at: [50, 50] }]) : null; };
+// A token laid out: one square cell, or two to four side by side.
+export const pp5Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp5One); return parts.length > 4 || cells.some((c) => !c) ? null : { w: 100 * cells.length, h: 100, cells: cells.map((c, i) => ({ ...c, x: 100 * i })) }; };
+export const pp5Of = (c) => { const m = /^dance:([a-z.+]+)$/.exec(String(c)); return m && pp5Scene(m[1]) ? m[1] : null; };
+export const pp5Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp5Of(`dance:${v.show}`) : null; return s ? s.split('+') : []; };
+// A picture said in the lessons' own words (describeChoice, and a screen reader), and the words a lesson line must say to name it (the
+// scripts test's rule that a line names every picture it shows), one pattern a word.
+const PP5_SAID3 = { feet: (w) => `moving ${w.her} feet`, arms: (w) => `waving ${w.her} arms`, hands: (w) => `clapping ${w.her} hands` };
+const PP5_SAID4 = { smooth: 'gliding along', bouncy: 'going up and down', march: 'going left and right', sleepy: 'resting', still: 'keeping still' };
+const pp5Name = (t) => { const s = pp5One(t).is; if (s.music) return s.music === 'stop' ? `a ${s.tool} with no notes` : `a ${s.tool} with ${s.music === 'fast' ? 'lots of notes' : 'just two notes'}`; if (s.speed) { const w = PP5_WHO3[s.who]; return s.speed === 'stop' ? `${w.name} standing still` : `${w.name} ${PP5_SAID3[s.part](w)} ${s.speed === 'fast' ? 'fast' : 'slowly'}`; }
+  if (s.how) return `${s.who === 'orla' && s.how !== 'still' ? 'Orla\'s arms' : PP5_WHO4[s.who]} ${PP5_SAID4[s.how]}`; return s.tune ? PP5_MUSIC[s.tune].name : PP5_THING[s.thing][0]; };
+export const pp5Said = (c) => { const tok = pp5Of(c); if (!tok) return null; const xs = tok.split('+').map(pp5Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+const PP5_HEARD = { stop: 'stops?|stopped|still|no notes|no music', fast: 'fast', slow: 'slow', feet: 'feet|steps?', arms: 'arms', hands: 'claps?|hands', smooth: 'smooth|slides?|floats?', bouncy: 'bouncy|hops?', march: 'left', sleepy: 'sleepy|slow', still: 'still', scarf: 'scarf', bird: 'bird', ball: 'ball', frog: 'frog', boots: 'boots', sticks: 'drumsticks', feather: 'feather', snail: 'snail' };
+export const pp5Heard = (t) => { const s = (pp5One(t) || { is: {} }).is; if (s.music) return [s.tool, PP5_HEARD[s.music]]; if (s.speed) return [PP5_WHO3[s.who].name, PP5_HEARD[s.speed], ...(s.part === 'still' ? [] : [PP5_HEARD[s.part]])]; if (s.how) return [PP5_WHO4[s.who], PP5_HEARD[s.how]]; return [PP5_HEARD[s.tune || s.thing]].filter(Boolean); };
+
+// The banks. Every reason after a wrong tap says what the tapped picture does and what the music in this question does, in the lesson's own
+// words. Each yes or no is asked two ways over two pictures, so every question and every picture is Yes half the time, and it steps aside for
+// a set that shows no picture another bank of the round has answered with (acrossBanks).
+const pp5T = (t) => `dance:${t}`; const pp5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const pp5Ask = (rng, o) => ({ type: 'choice', story: o.story ? `Listen. ${o.story}` : null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [pp5T(o.answer), ...o.wrong.map(([t]) => pp5T(t))]) : yesNo(rng), answer: o.yes === undefined ? pp5T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'dance', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, name, why]) => [pp5T(t), { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const pp5Shows = (me, tokens) => acrossBanks(me, ['yesno'], tokens.map((t) => `shows ${t}`));
+// A yes or no set: question a is Yes over the picture yes and No over the picture no, question b the other way round; why holds each wrong
+// word's reason, the one after a wrong No first.
+const pp5YesNo = (rng, r, others) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no;
+  return pp5Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `pp5 yesno ${first ? r.a : r.b} ${show}`, across: acrossBanks('yesno', others, [...new Set([r.yes, r.no].flatMap((t) => t.split('+')))].map((t) => `shows ${t}`)), explain: `${yes ? 'Yes' : 'No'}. ${onYes ? r.sayYes : r.sayNo}`, why: (first ? r.whyA : r.whyB)[yes ? 0 : 1] }); };
+// Pre-K 3. What the music does, and what somebody who matches it does.
+const PP5_PLAYS = { fast: 'plays fast music', slow: 'plays slow music', stop: 'stops' };
+const PP5_MOVES = { fast: 'moves fast', slow: 'moves slowly', stop: 'stands still' };
+const PP5_IS = { fast: 'the music is fast', slow: 'the music is slow', stop: 'the music stopped' };
+const PP5_LOOKS = { fast: 'has lots of notes, close together', slow: 'has just two notes, far apart', stop: 'has no notes at all' };
+const pp5Mover = (who, part, speed) => (speed === 'stop' ? `${who}.still` : `${who}.${part}.${speed}`); const pp5Who = (rng) => pick(rng, Object.keys(PP5_WHO3));
+// Listen. The drum plays fast music. Which picture matches the music? Three pictures of one person moving one part, fast, slowly and not at
+// all, so only the speed tells. Keyed by what the music does.
+function pp5Move(rng) { const s = pick(rng, PP5_SPEEDS); const tool = pick(rng, PP5_TOOLS); const who = pp5Who(rng); const part = pick(rng, PP5_PARTS); const N = PP5_WHO3[who].name; const a = pp5Mover(who, part, s);
+  return pp5Ask(rng, { story: `The ${tool} ${PP5_PLAYS[s]}.`, prompt: 'Which picture matches the music?', answer: a, key: `pp5 move ${s} ${who} ${part}`, across: pp5Shows('move', [a]), explain: `The ${tool} ${PP5_PLAYS[s]}, so ${N} ${PP5_MOVES[s]}.`,
+    wrong: PP5_SPEEDS.filter((x) => x !== s).map((x) => [pp5Mover(who, part, x), N, `${PP5_MOVES[x]} here, but the ${tool} ${s === 'stop' ? 'stopped' : PP5_PLAYS[s]}.`]) }); }
+// Which music matches Petra? The other way round: somebody moves, and the child finds the music, by its notes. One instrument on all three.
+function pp5Which(rng) { const s = pick(rng, PP5_SPEEDS); const tool = pick(rng, PP5_TOOLS); const who = pp5Who(rng); const a = pp5Mover(who, pick(rng, PP5_PARTS), s); const N = PP5_WHO3[who].name;
+  return pp5Ask(rng, { prompt: `Which music matches ${N}?`, show: a, answer: `${s}.${tool}`, key: `pp5 which ${s} ${who}`, across: pp5Shows('which', [a, `${s}.${tool}`]), explain: `${N} ${PP5_MOVES[s]}, and ${s === 'stop' ? 'there are no notes, so the music stopped' : `this music ${PP5_LOOKS[s]}, so it is ${s}`}.`,
+    wrong: PP5_SPEEDS.filter((x) => x !== s).map((x) => [`${x}.${tool}`, 'This one', `${PP5_LOOKS[x]}, but ${N} ${PP5_MOVES[s]}.`]) }); }
+// Listen. First, the drum plays fast music. Then it stops. What does Petra do now? What did Petra do first? Two things happen, and each is
+// asked for half the time, so the last thing heard is not always the answer. A story never opens with a drum that plays nothing.
+const PP5_TOLD = [['fast', 'slow'], ['slow', 'fast'], ['fast', 'stop'], ['slow', 'stop']];
+function pp5Told(rng) { const [one, two] = pick(rng, PP5_TOLD); const now = rng() < 0.5; const s = now ? two : one; const o = now ? one : two; const x = PP5_SPEEDS.find((y) => y !== one && y !== two); const tool = pick(rng, PP5_TOOLS); const who = pp5Who(rng); const part = pick(rng, PP5_PARTS); const N = PP5_WHO3[who].name; const a = pp5Mover(who, part, s);
+  return pp5Ask(rng, { story: `First, the ${tool} ${PP5_PLAYS[one]}. Then it ${PP5_PLAYS[two]}.`, prompt: now ? `What does ${N} do now?` : `What did ${N} do first?`, answer: a, key: `pp5 told ${one} ${two} ${now ? 'now' : 'first'}`, across: pp5Shows('told', [a]),
+    explain: now ? `Now the ${tool} ${s === 'stop' ? 'is quiet' : PP5_PLAYS[s]}, so ${N} ${PP5_MOVES[s]}.` : `The ${s} music came first, so ${N} moved ${s === 'fast' ? 'fast' : 'slowly'} first.`,
+    wrong: [[pp5Mover(who, part, o), N, `${PP5_MOVES[o]} here, but ${now ? `the ${o} music came first` : o === 'stop' ? `the ${tool} stopped after that` : `the ${o} music came after that`}.`], [pp5Mover(who, part, x), N, `${PP5_MOVES[x]} here, but the ${tool} ${x === 'stop' ? 'never stopped' : `played no ${x} music`}.`]] }); }
+// Which picture shows fast music? Which picture shows someone moving slowly? Three instruments, or three people moving three parts, so no
+// drum always plays fast and no foot always moves fast: only the notes and the lines tell. Keyed by what is asked for.
+const PP5_FIND = { music: { fast: 'fast music', slow: 'slow music', stop: 'no music' }, moves: { fast: 'someone moving fast', slow: 'someone moving slowly', stop: 'someone standing still' } };
+function pp5Find(rng) { const s = pick(rng, PP5_SPEEDS); const music = rng() < 0.5; const tools = shuffle(rng, PP5_TOOLS); const parts = shuffle(rng, PP5_PARTS); const tok = Object.fromEntries(PP5_SPEEDS.map((x, i) => [x, music ? `${x}.${tools[i]}` : pp5Mover(pp5Who(rng), parts[i], x)])); const N = (x) => PP5_WHO3[tok[x].split('.')[0]].name;
+  return pp5Ask(rng, { prompt: `Which picture shows ${PP5_FIND[music ? 'music' : 'moves'][s]}?`, answer: tok[s], key: `pp5 find ${s} ${music ? 'music' : 'moves'}`, across: pp5Shows('find', [tok[s]]), explain: music ? `This one ${PP5_LOOKS[s]}.` : `${N(s)} ${PP5_MOVES[s]}.`,
+    wrong: PP5_SPEEDS.filter((x) => x !== s).map((x) => (music ? [tok[x], 'This one', `${PP5_LOOKS[x]}.`] : [tok[x], N(x), `${PP5_MOVES[x]} in this picture.`])) }); }
+// Yes or no: does somebody match the music, or is it a mix-up; is the music fast, slow or stopped; does somebody move fast, slowly or not.
+const PP5_ASK = { music: { fast: ['Is the music fast?', 'the music is fast', 'the music is not fast', 'we see lots of notes'], slow: ['Is the music slow?', 'the music is slow', 'the music is not slow', 'we see just two notes'], stop: ['Did the music stop?', 'the music stopped', 'the music did not stop', 'we see no notes'] },
+  moves: { fast: ['moving fast', 'we see quick little lines'], slow: ['moving slowly', 'we see one long curvy line'], stop: ['standing still', 'we see no lines at all'] } };
+function pp5Set3(rng) { const [s, t] = shuffle(rng, PP5_SPEEDS); const who = pp5Who(rng); const W = PP5_WHO3[who]; const part = pick(rng, PP5_PARTS); const tool = pick(rng, PP5_TOOLS); const k = rng(); const mk = (A, B) => ({ whyA: [`would mean ${A[2]}, but ${A[3]}.`, `would mean ${A[1]}, but ${B[3]}.`], whyB: [`would mean ${B[2]}, but ${B[3]}.`, `would mean ${B[1]}, but ${A[3]}.`] });
+  if (k < 0.5) { const good = `${PP5_MOVES[s]} with ${s === 'stop' ? 'no music' : `the ${s} music`}`; const mixed = (n) => `${PP5_IS[s]}, and ${n} ${PP5_MOVES[t]}`;
+    return { a: `Does ${W.name} match the music?`, b: 'Is this a mix-up?', yes: `${s}.${tool}+${pp5Mover(who, part, s)}`, no: `${s}.${tool}+${pp5Mover(who, part, t)}`, sayYes: `${W.name} ${good}.`, sayNo: `${pp5Cap(mixed(W.name))}.`, whyA: [`would mean ${W.name} does not match, but ${W.he} ${good}.`, `would mean ${W.name} matches, but ${mixed(W.he)}.`], whyB: [`would mean this is not a mix-up, but ${mixed(W.name)}.`, `would mean this is a mix-up, but ${W.name} ${good}.`] }; }
+  if (k < 0.75) { const A = PP5_ASK.music[s]; const B = PP5_ASK.music[t]; return { a: A[0], b: B[0], yes: `${s}.${tool}`, no: `${t}.${tool}`, sayYes: `This music ${PP5_LOOKS[s]}.`, sayNo: `This music ${PP5_LOOKS[t]}.`, ...mk(A, B) }; }
+  const of = (x) => [`Is ${W.name} ${PP5_ASK.moves[x][0]}?`, `${W.name} is ${PP5_ASK.moves[x][0]}`, `${W.name} is not ${PP5_ASK.moves[x][0]}`, PP5_ASK.moves[x][1]]; const A = of(s); const B = of(t);
+  return { a: A[0], b: B[0], yes: pp5Mover(who, part, s), no: pp5Mover(who, part, t), sayYes: `${W.name} ${PP5_MOVES[s]}.`, sayNo: `${W.name} ${PP5_MOVES[t]}.`, ...mk(A, B) }; }
+// Pre-K 4. Three musics stand together in every question: one calm one (smooth or sleepy), bouncy and marching, each asked for a third of the
+// times, so the three tiles alone never tell.
+const pp5Three = (rng) => shuffle(rng, [pick(rng, ['smooth', 'sleepy']), 'bouncy', 'march']);
+const PP5_DO = { winslow: (m) => `Winslow ${PP5_MUSIC[m].does}`, orla: (m) => `Orla's arms ${PP5_MUSIC[m].arms}` };
+// Listen. Our music hops up and down. Which picture shows our music? A clue is heard, and the child finds the line it makes. Keyed by the clue.
+function pp5Tune(rng) { const ms = pp5Three(rng); const m = ms[0]; const clue = pick(rng, ['does', 'more']); const M = PP5_MUSIC[m];
+  return pp5Ask(rng, { story: `Our music ${M[clue]}.`, prompt: 'Which picture shows our music?', answer: m, key: `pp5 tune ${m} ${clue}`, across: pp5Shows('tune', [m]), explain: `This is ${M.name}. It ${M[clue]}.`,
+    wrong: ms.slice(1).map((x) => [x, pp5Cap(PP5_MUSIC[x].name), `${PP5_MUSIC[x][clue]}, but our music ${M[clue]}.`]) }); }
+// Listen. Our music slides along with no stops. What moves like our music? A scarf, a ball or a pair of boots. Keyed by the thing.
+function pp5Thing(rng) { const ms = pp5Three(rng); const [t, ...rest] = ms.map((m) => pick(rng, PP5_MUSIC[m].things)); const M = PP5_MUSIC[ms[0]]; const does = (x, m) => PP5_MUSIC[m][/^(?:boots|sticks)$/.test(x) ? 'arms' : 'does'];
+  return pp5Ask(rng, { story: `Our music ${M.does}.`, prompt: 'What moves like our music?', answer: t, key: `pp5 thing ${t}`, across: pp5Shows('thing', [t]), explain: `${PP5_THING[t][1]} ${does(t, ms[0])}, just like our music.`, wrong: rest.map((x, i) => [x, PP5_THING[x][1], `${does(x, ms[i + 1])}, but our music ${M.does}.`]) }); }
+// Listen. Our music is bouncy. Which picture shows Winslow moving like our music? One friend in three pictures. Keyed by the friend and the music.
+function pp5Dancer(rng) { const ms = pp5Three(rng); const m = ms[0]; const who = pick(rng, Object.keys(PP5_WHO4)); const M = PP5_MUSIC[m]; const [name, tail] = who === 'orla' ? ['Orla\'s arms', 'arms'] : ['Winslow', 'does'];
+  return pp5Ask(rng, { story: `Our music is ${M.is}.`, prompt: `Which picture shows ${PP5_WHO4[who]} moving like our music?`, answer: `${who}.${m}`, key: `pp5 dancer ${who} ${m}`, across: pp5Shows('dancer', [`${who}.${m}`]), explain: `${PP5_DO[who](m)}, just like ${M.name}.`, wrong: ms.slice(1).map((x) => [`${who}.${x}`, name, `${PP5_MUSIC[x][tail]} here, but our music is ${M.is}.`]) }); }
+// Listen. The same music plays for both friends. One friend is shown moving, and the child finds the other friend answering that music with a
+// body that moves in another way: feet and a scarf, or arms. Keyed by the friend shown and the music.
+function pp5Both(rng) { const ms = pp5Three(rng); const m = ms[0]; const [one, two] = shuffle(rng, Object.keys(PP5_WHO4)); const tail = two === 'orla' ? 'arms' : 'does'; const name = two === 'orla' ? 'Orla\'s arms' : 'Winslow'; const too = `${two === 'orla' ? 'Orla\'s arms' : 'Winslow'} ${m === 'sleepy' ? (two === 'orla' ? 'are' : 'is') : (two === 'orla' ? 'do' : 'does')} too`;
+  return pp5Ask(rng, { story: 'The same music plays for both friends.', prompt: `Which picture shows ${PP5_WHO4[two]} moving like the same music?`, show: `${one}.${m}`, answer: `${two}.${m}`, key: `pp5 both ${one} ${m}`, across: pp5Shows('both', [`${one}.${m}`, `${two}.${m}`]), explain: `${PP5_DO[one](m)}, and ${too}.`, wrong: ms.slice(1).map((x) => [`${two}.${x}`, name, `${PP5_MUSIC[x][tail]} here, but ${PP5_DO[one](m)}.`]) }); }
+// Yes or no: which music this is, by its line; which music a friend moves like; and whether both friends move like the same music.
+function pp5Set4(rng) { const [x, y] = pp5Three(rng); const X = PP5_MUSIC[x]; const Y = PP5_MUSIC[y]; const k = rng(); const mk = (A, B) => ({ whyA: [`would mean ${A[1]}, but ${A[2]}.`, `would mean ${A[0]}, but ${B[2]}.`], whyB: [`would mean ${B[1]}, but ${B[2]}.`, `would mean ${B[0]}, but ${A[2]}.`] });
+  if (k < 0.3) { const of = (M) => [`this is ${M.name}`, `this is not ${M.name}`, `it ${M.does}`]; return { a: `Is this ${X.name}?`, b: `Is this ${Y.name}?`, yes: x, no: y, sayYes: `This is ${X.name}, and it ${X.does}.`, sayNo: `This is ${Y.name}, and it ${Y.does}.`, ...mk(of(X), of(Y)) }; }
+  if (k < 0.6) { const who = pick(rng, Object.keys(PP5_WHO4)); const N = PP5_WHO4[who]; const of = (m, M) => [`${N} moves like ${M.name}`, `${N} does not move like ${M.name}`, who === 'orla' ? `her arms ${M.arms}` : `he ${M.does}`]; return { a: `Does ${N} move like ${X.name}?`, b: `Does ${N} move like ${Y.name}?`, yes: `${who}.${x}`, no: `${who}.${y}`, sayYes: `${PP5_DO[who](x)}, just like ${X.name}.`, sayNo: `${PP5_DO[who](y)}, just like ${Y.name}.`, ...mk(of(x, X), of(y, Y)) }; }
+  const same = `both friends ${X.arms}`; const only = `Winslow ${X.does}, and Orla's arms ${Y.arms}`;
+  return { a: 'Do both friends move like the same music?', b: 'Do the friends move like different music?', yes: `winslow.${x}+orla.${x}`, no: `winslow.${x}+orla.${y}`, sayYes: `${pp5Cap(same)}.`, sayNo: `${only}.`, whyA: [`would mean they move like different music, but ${same}.`, `would mean they move like the same music, but only Winslow ${X.does}.`], whyB: [`would mean they move like the same music, but only Winslow ${X.does}.`, `would mean they move like different music, but ${same}.`] }; }
+Object.assign(GENERATORS, {
+  'p3-music-move': (rng) => pp5Move(rng), 'p3-music-which': (rng) => pp5Which(rng), 'p3-music-told': (rng) => pp5Told(rng), 'p3-music-find': (rng) => pp5Find(rng), 'p3-music-yesno': (rng) => pp5YesNo(rng, pp5Set3(rng), ['move', 'which', 'told', 'find']),
+  'p4-moves-tune': (rng) => pp5Tune(rng), 'p4-moves-thing': (rng) => pp5Thing(rng), 'p4-moves-dancer': (rng) => pp5Dancer(rng), 'p4-moves-both': (rng) => pp5Both(rng), 'p4-moves-yesno': (rng) => pp5YesNo(rng, pp5Set4(rng), ['tune', 'thing', 'dancer', 'both']),
+});
 // ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;
 // TEA's 2027 recommendations, VI.E.1; the lead's brief, engineer EB3's words). In plain terms: a block, a box, paper, play dough and a
 // blanket can each do something of their own (stack up tall, bend, change shape when we press), and so each one makes different things; and
@@ -55555,6 +55812,9 @@ export function describeChoice(choice, q = null) {
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;
+  // Since pass PP (engineer PB2): dance:fast.drum, a picture of the music and moving lessons (Move to the music, How the music moves), said
+  // as its lines say it (pp5Said): a drum with lots of notes, Petra moving her feet fast, a ball bouncing.
+  const danceSaid = pp5Said(raw); if (danceSaid) return danceSaid;
   // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
   // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;

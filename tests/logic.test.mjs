@@ -37055,7 +37055,8 @@ const PP6T_OUTCOMES = { a3: 'engages in pretend play by imitating actions, roles
 { await (async () => {
   // Look it up together (pre-K 4, first-steps-pk), its ways and its children (pass PP, engineer PB3). The animal child hears only which animal is
   // asked about; the no steps child knows the pages and the ways to find out and guesses what to do next; the look it up child looks every
-  // question up, even one whose answer is right here, and guesses at the pages. Each bound is this engineer's guess, TO MEASURE in phase two.
+  // question up, even one whose answer is right here, and guesses at the pages. Each bound is this engineer's guess, TO MEASURE in phase two (the
+  // no steps child's went from 62 to 72 when What does Birgit do now? came down to two pictures: by hand it reads 67).
   const isYn = (q) => q.choices.includes('Yes'); const bare = pp6tBare; const g = (q) => q.genId.replace(/^p4-lookup-/, ''); const animal = (q) => (/\b(otter|robin|bee)\b/.exec(`${q.story || ''} ${q.prompt}`) || [])[1]; const pages = (q) => g(q) === 'page' || (isYn(q) && /^Does this page/.test(q.prompt));
   const r = await pp6tLesson({ mod: 'look-it-up-together', yn: 'p4-lookup-yesno', names: ['Birgit'], paint: 'P308', page: 'D427', pin: ['first-steps-pk', 75], skill: 'Finding out', planCodes: ['PK4.X.A.2', 'ELOF.P-SCI.4'], code: 'X.A.2', teksFile: 'tea-pk4-2027-recommended.txt', earmark: 'E13', outcome: PP6T_OUTCOMES.x4,
     elofFile: 'elof-preschool-math-sci-se.txt', elof: ['P-SCI 4', '48-60', 'asks a question, gathers information, and makes predictions', 'Asks more complex questions. Uses other sources besides adults to gather information, such as books or other experts. Uses background knowledge and experiences to make predictions.'],
@@ -37069,7 +37070,7 @@ const PP6T_OUTCOMES = { a3: 'engages in pretend play by imitating actions, roles
       return [{ ...p, explain: 'This page shows a robin with a worm, and robins eat worms.' }, { ...h, explain: 'The answer is not in this room, so we look it up with a grown-up.' }, { ...nx, explain: 'First of all, she asks a grown-up.' }, { ...s, explain: 'The page looks right, so they look at it and read it together.' }, pp6tWhy(y, 'would mean she is with her grown-up, but Grandpa sits right beside her.')]; },
     state: (q) => (g(q) === 'page' ? [`page ${bare(q.answer)}`] : g(q) === 'how' ? [] : /^(?:next|stop)$/.test(g(q)) ? [`step ${bare(q.answer)}`] : pages(q) ? [`page ${q.visual.show}`] : []),
     minClaims: 300, echoBound: 0.4, toldBound: 0.4, children: { 'first button': [0.12, (q) => q.choices[0]], yes: [0.12, (q) => (isYn(q) ? 'Yes' : null)],
-      animal: [0.86, (q) => (!pages(q) ? q.answer : isYn(q) ? null : q.choices.filter((c) => pp6tAnimal(bare(c)) === animal(q))), (q) => (pages(q) ? q.answer : null)], 'no steps': [0.62, (q) => (/^(?:next|stop)$/.test(g(q)) ? null : q.answer), (q) => (g(q) === 'next' ? q.answer : null)], 'look it up': [0.45, (q) => (g(q) === 'how' ? 'stage:read' : /^(?:next|stop)$/.test(g(q)) ? q.answer : null), (q) => (pages(q) || g(q) === 'how' ? q.answer : null)] } });
+      animal: [0.86, (q) => (!pages(q) ? q.answer : isYn(q) ? null : q.choices.filter((c) => pp6tAnimal(bare(c)) === animal(q))), (q) => (pages(q) ? q.answer : null)], 'no steps': [0.72, (q) => (/^(?:next|stop)$/.test(g(q)) ? null : q.answer), (q) => (g(q) === 'next' ? q.answer : null)], 'look it up': [0.45, (q) => (g(q) === 'how' ? 'stage:read' : /^(?:next|stop)$/.test(g(q)) ? q.answer : null), (q) => (pages(q) || g(q) === 'how' ? q.answer : null)] } });
   ok(`Look it up together holds its rules (pass PP, engineer PB3): ${pp6tSay(r)}`, r.ok, r.detail);
 })(); }
 { await (async () => {

@@ -35348,7 +35348,7 @@ const PP10T_LINE = {
   'She spits it out, and going to bed comes later!': 'spit bed',
   'Yusra blows her nose, and her hands look clean.': '',
   'The hands with germs, since germs are too small to see!': 'germhands',
-  'She washes them with soap and water, and then the germs are gone.': 'cleanhands',
+  'She washes them with soap and water, and the germs are gone from her washed hands.': 'cleanhands',
   'Yusra eats her breakfast, and she did not brush yet.': '',
   'The teeth with food on them, all those bits from her breakfast!': 'foodteeth',
   'Yes, with water and a lot of rubbing!': 'soap',
@@ -35599,7 +35599,7 @@ const PP11T_WHY = [
   ['hallbump', 'Bumping somebody', /^happens when he runs, and he does not run$/, (x) => !/\bruns\b/.test(x.S)], ['busnear', 'Being too close to the bus', /^needs a bus, and no bus is here$/, (x) => !/\bbus\b/.test(x.S)], ['cough', 'Coughing', /^happens with food in his mouth, and he is not eating$/, (x) => !/food|lunch/.test(x.S)], ['late', 'Being late', /^happens in a fire drill, and no alarm rings$/, (x) => !/alarm/.test(x.S)],
   ['stops', 'Leaving his blocks', /^is done, since he left them$/, (x) => /leaves his blocks/.test(x.S)], ['stops', 'Leaving his blocks', /^is done, since he is in line$/, (x) => x.r === 'out'], ['stops', 'Leaving his blocks', /^is done, since he went out the door$/, (x) => x.r === 'outside'], ['lines', 'Getting in line', /^is done, since he is in line$/, (x) => x.r === 'out'], ['lines', 'Getting in line', /^is done, since he went out the door$/, (x) => x.r === 'outside'], ['out', 'Walking out', /^is done, since he went out the door$/, (x) => x.r === 'outside'],
   ...[['lines', 'Getting in line'], ['out', 'Walking out'], ['outside', 'Staying outside with his class']].map(([t, n]) => [t, n, /^comes later, since he is building with blocks$/, (x) => x.r === 'stops']), ...[['out', 'Walking out'], ['outside', 'Staying outside with his class']].map(([t, n]) => [t, n, /^comes later, since he is not in line yet$/, (x) => x.r === 'lines']), ['outside', 'Staying outside with his class', /^comes later, since he is not outside yet$/, (x) => x.r === 'out'],
-  ['rail', 'Holding the rail', /^is for stairs or a ramp, and there are none here$/, (x) => !/stairs|ramp/.test(x.S)], ['around', 'Walking around it', /^is for a wet floor, and no floor is wet here$/, (x) => !/floor|spill/.test(x.S)], ['gymback', 'Staying back', /^is for balls in the gym, and no balls are here$/, (x) => !/ball/.test(x.S)],
+  ['rail', 'Holding the rail', /^is for stairs or a ramp, and this place has no stairs and no ramp$/, (x) => !/stairs|ramp/.test(x.S)], ['around', 'Walking around it', /^is for a wet floor, and no floor is wet here$/, (x) => !/floor|spill/.test(x.S)], ['gymback', 'Staying back', /^is for balls in the gym, and no balls are here$/, (x) => !/ball/.test(x.S)],
 ];
 // What Yes, or No, would mean, for each yes or no.
 const pp11tMeans = (P, c) => { const y = c === 'Yes'; let m; if ((m = /^(?:Is it safe to (slide|walk by|get off) now|Does she have to (wait|stay back|hold on and wait))\?$/.exec(P))) { const i = { slide: 0, wait: 0, 'walk by': 1, 'stay back': 1, 'get off': 2, 'hold on and wait': 2 }[m[1] || m[2]]; return [['the bottom is clear', 'a friend is at the bottom'], ['the swing stopped', 'the swing is moving'], ['her swing stopped', 'her swing is moving']][i][!!m[1] === y ? 0 : 1]; }
@@ -35645,7 +35645,7 @@ const PP11T_LINE = {
   'Then he finds the rule, and he holds the rail!': 'rail',
   // The lines and the answers said in longer sentences for a listening child (test fixer T3 of pass PP, the flow read's choppy lines).
   'Look, the swing stopped, and nobody is on it!': 'stopped',
-  'Now Ximena walks right by, and nothing bumps her.': 'by',
+  'Now Ximena walks by, and nothing bumps her.': 'by',
   'By the big ball, right out in the open!': 'seeball',
   'Dad looks for Ximena all around.': '',
   'Behind the little house, since nobody can see through a house!': 'hidhouse',
@@ -37577,7 +37577,8 @@ const PP6T_OUTCOMES = { a3: 'engages in pretend play by imitating actions, roles
   // blocks use one name, the later one takes the earlier one's place without a word, and a lesson asks another lesson's questions. The running
   // app cannot show it, since only one of the two is left, so this reads the source: every quoted name before a bank's function, in the table
   // itself and in each block that adds to it. Names that a maker builds from a prefix (MADE) are not written out, so they are not read here.
-  const MADE = /^(?:k5|k10|pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy)-/;
+  // wr- joined them with test fixer T4: the writing ladder's banks, made one a lesson from its lesson's own id, and no id is given twice.
+  const MADE = /^(?:wr|k5|k10|pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy)-/;
   const BANK = /(?:^\s*|[{,]\s*)(['"])([a-z0-9][a-z0-9-]*)\1\s*:\s*(?=\(\s*\w*\s*\)\s*=>|\w+\s*=>|function\b|[A-Za-z_]\w*(?:\([^()]*\))?\s*(?:,|$|\}))/g;
   const read = (text) => { const at = new Map(); let inside = false; text.split('\n').forEach((line, i) => { if (/^(?:export const GENERATORS = |Object\.assign\(GENERATORS, )\{/.test(line)) inside = true;
     if (inside) for (const m of line.replace(/^\s*\/\/.*/, '').matchAll(BANK)) at.set(m[2], [...(at.get(m[2]) || []), i + 1]); if (/^\}\)?;/.test(line) || /^Object\.assign.*\}\);\s*$/.test(line)) inside = false; }); return at; };

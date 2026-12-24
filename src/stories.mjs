@@ -10256,36 +10256,37 @@ STORIES['what-living-things-need'] = {
 // Pass OO (writer WB1). The last tub (rocks-soil-sand-water): a girl's grandpa sets a row of tubs on the back step, and she
 // closes her eyes to find out what her hands can tell her, as the lesson's Cyrus does. Hard and all one piece is a rock, soft
 // and crumbly is soil, tiny dry grains are sand, and what drips from her fingers is water, each in the lesson's own words. The
-// last tub is the puzzle: wet, but it does not drip, and soft, but not crumbly. She works it out herself, by asking whether
+// last tub holds the puzzle: wet, but it does not drip, and soft, but not crumbly (what she feels is hard, soft or wet, never the
+// tub, since round one's story read, its S1). She works it out herself, by asking whether
 // Grandpa poured water on the soil, and opens her eyes on dark brown mud, the lesson's own line (water and soil make mud); the
 // first picture keeps the last tub under a cloth, so that no picture shows the mud before she finds it. The
 // narrator never names the mud before she does. Cares: the rock is bigger than her hand, nothing goes near her mouth, the sand
 // stays in its tub, Grandpa is right beside her at the water, and hands are washed after. Dulcie is a one-off of this story.
 STORIES['rocks-soil-sand-water'] = {
-  about: 'a row of tubs on the back step, a girl with her eyes closed, and one last tub that is wet and does not drip',
+  about: 'a row of tubs on the back step, a girl with her eyes closed, and something in the last tub that is wet and does not drip',
   more: [{ serial: 'S4568', after: 1, alt: 'The girl with her eyes closed and both hands on a big gray rock in the first tub, her grandpa watching beside her' }, { serial: 'S4569', after: 3, alt: 'The girl laughing with her eyes closed and holding her wet hands up over the tub of water, drops falling from her fingers, her grandpa right beside her' }, { serial: 'S4570', after: 5, alt: 'The girl frowning with her eyes closed, one hand down inside the last tub, the tub seen from the side so that what is inside it stays hidden, her grandpa smiling beside her' }, { serial: 'S4571', after: 6, alt: 'The girl with her eyes wide open, holding up one hand covered in dark brown mud over the last tub, full of mud, her grandpa laughing beside her' }],
   title: 'The last tub', art: 'S4567', cast: [],
   alt: 'A small girl standing on a back step with her eyes closed and her hands held out, her grandpa crouching beside her, and a row of five tubs on the step in front of them, the last tub under a blue cloth',
   words: [
     'Grandpa set a row of tubs on the back step. Close your eyes, Dulcie, he said. What can your hands tell you?',
-    'Dulcie shut her eyes and reached into the first tub. It was hard, and it was all one piece. A rock! she said.',
-    'The next tub felt soft, and it broke into crumbs when she squeezed it. Soil! said Dulcie. Then her fingers found lots of tiny, dry grains. Sand!',
+    'Dulcie shut her eyes and reached into the first tub. Something felt hard, and it was all one piece. A rock! she said.',
+    'The next thing was soft, and it broke into crumbs when she squeezed it. Soil! said Dulcie. Then her fingers found lots of tiny, dry grains. Sand! she said.',
     'Next, something cool dripped from her fingers, and Dulcie laughed. Water! she said. Grandpa stayed right beside her.',
-    'But the last tub was a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.',
+    'But the last tub held a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.',
     'Dulcie frowned. It is wet, but it is not water, she said. It is soft, but it is not crumbly like soil.',
     'Is it both? Grandpa, did you pour water on the soil? she asked. Then she opened her eyes, and there was dark brown mud!',
-    'Water and soil make mud! said Dulcie, and they went to wash their muddy hands.',
+    'Water and soil make mud! said Dulcie, and they went to wash their hands.',
     'A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet. Water and soil make mud.',
   ],
   audio: [
     '[warmly] Grandpa set a row of tubs on the back step. [in a slow, friendly voice, playful] Close your eyes, Dulcie, he said. What can your hands tell you?',
-    '[calmly] Dulcie shut her eyes and reached into the first tub. It was hard, and it was all one piece. [in a light, quick voice, sure of herself] A rock! she said.',
-    '[calmly] The next tub felt soft, and it broke into crumbs when she squeezed it. [in a light, quick voice, cheerful] Soil! said Dulcie. [calmly] Then her fingers found lots of tiny, dry grains. [in a light, quick voice, delighted] Sand!',
+    '[calmly] Dulcie shut her eyes and reached into the first tub. Something felt hard, and it was all one piece. [in a light, quick voice, sure of herself] A rock! she said.',
+    '[calmly] The next thing was soft, and it broke into crumbs when she squeezed it. [in a light, quick voice, cheerful] Soil! said Dulcie. [calmly] Then her fingers found lots of tiny, dry grains. [in a light, quick voice, delighted] Sand! she said.',
     '[calmly] Next, something cool dripped from her fingers, and Dulcie laughed. [in a light, quick voice, joyful] Water! she said. [warmly] Grandpa stayed right beside her.',
-    '[pause] [slowly] But the last tub was a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.',
+    '[pause] [slowly] But the last tub held a puzzle. It was wet, but it did not drip. It was soft and thick, and it stuck to her hand.',
     '[calmly] Dulcie frowned. [in a light, quick voice, puzzled] It is wet, but it is not water, she said. It is soft, but it is not crumbly like soil.',
     '[in a light, quick voice, thoughtful] Is it both? [in a light, quick voice, eager] Grandpa, did you pour water on the soil? she asked. [surprised] Then she opened her eyes, and there was dark brown mud!',
-    '[in a light, quick voice, delighted] Water and soil make mud! said Dulcie, and they went to wash their muddy hands.',
+    '[in a light, quick voice, delighted] Water and soil make mud! said Dulcie, and they went to wash their hands.',
     '[slowly, warmly] A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet. Water and soil make mud.',
   ],
 };
@@ -10293,41 +10294,43 @@ STORIES['rocks-soil-sand-water'] = {
 // sandbox. Dry sand slides back down, since it is loose; wet sand sticks together and makes a little wall; rain in the night
 // washes it away, as the lesson says rain can when sand stands outside; and she is the one who asks what stays strong in the
 // rain and finds the rocks by the fence, wet and as hard as ever. She tests her rock wall herself, with water from the watering
-// can, and says the finding: wet sand is for castles, and rock is for walls. What each one is like tells what it is good for,
+// can, and says the finding: wet sand is for sandcastles, and rock is for walls (sandcastles since round one's story read, its C1,
+// as the lesson's question now packs a castle in a pail). What each one is like tells what it is good for,
 // and every property is the lesson's own (loose dry sand, wet sand that sticks together, rock that is hard and strong and stays
 // hard in the rain). Worked out before it stood: a hand-high wall of patted wet sand slumps to a low bump in a night of rain,
 // and water poured over a row of rocks runs off and moves none. It is not the lesson's own scene (a class's castle at school)
 // nor Rain or sun? Cares: each rock is bigger than her hand, sand stays low in the sandbox, her mom is beside her each time the
-// watering can is tipped, and nothing is tasted. Hester is a one-off of this story.
+// watering can is tipped, and nothing is tasted. Eudora is a one-off of this story.
 STORIES['what-the-earth-gives-us'] = {
   about: 'a toy turtle in a sandbox, a wall of dry sand that slides down, a wall of wet sand that the rain washes away, and the rocks by the fence',
   more: [{ serial: 'S4573', after: 1, alt: 'The girl patting a little wall of dark, wet sand around the toy turtle, her mom beside her holding the watering can' }, { serial: 'S4574', after: 2, alt: 'The girl in her rain boots looking down at a low, wet bump of sand where her wall was, the toy turtle beside it, her mom standing next to her on the wet grass' }, { serial: 'S4575', after: 4, alt: 'The girl crouching by the fence with one hand on a smooth gray rock bigger than her hand, a few more wet gray rocks beside it, her mom standing behind her' }, { serial: 'S4576', after: 5, alt: 'The girl pouring water from the watering can over a low wall of gray rocks set in a ring around the toy turtle, the water running off the rocks, her mom kneeling beside her' }],
   title: 'A wall for the turtle', art: 'S4572', cast: [],
   alt: 'A small girl kneeling in a backyard sandbox beside a green toy turtle, a line of dry sand sliding flat in front of her, her mom sitting on the edge of the sandbox',
   words: [
-    'Hester wanted a wall around her toy turtle. She scooped dry sand into a line in the sandbox, but the grains slid back down.',
+    'Eudora wanted a wall around her toy turtle. She scooped dry sand into a line in the sandbox, but the grains slid back down.',
     'Dry sand is too loose, she said. So Mom helped her tip the watering can, and they wet the sand. Now it stuck together, and she patted it into a little wall.',
-    'That night, rain drummed on the roof. In the morning, Hester ran out with Mom to look. Her wall was gone! Only a low, wet bump of sand was left.',
-    'The rain washed it away, said Hester. What stays strong in the rain? she asked, and she looked all around the yard.',
+    'That night, rain drummed on the roof. In the morning, Eudora ran out with Mom to look. Her wall was gone! Only a low, wet bump of sand was left.',
+    'The rain washed it away, said Eudora. What stays strong in the rain? she asked, and she looked all around the yard.',
     'By the fence lay some smooth gray rocks, each one bigger than her hand. They were wet from the rain, and they were as hard as ever.',
-    'Rocks! said Hester. She set them in a row around her turtle. Then she poured water over them to test her wall, and it did not move.',
-    'Wet sand is for castles, said Hester, and rock is for walls. The turtle sat snug inside.',
+    'Rocks! said Eudora. She set them in a row around her turtle. Then she poured water over them to test her wall, and it did not move.',
+    'Wet sand is for sandcastles, said Eudora, and rock is for walls. The turtle sat snug inside.',
     'Rock is hard and strong, so we build walls with it. It stays hard, even in the rain.',
   ],
   audio: [
-    '[warmly] Hester wanted a wall around her toy turtle. [calmly] She scooped dry sand into a line in the sandbox, but the grains slid back down.',
+    '[warmly] Eudora wanted a wall around her toy turtle. [calmly] She scooped dry sand into a line in the sandbox, but the grains slid back down.',
     '[in a clear, steady voice, thoughtful] Dry sand is too loose, she said. [calmly] So Mom helped her tip the watering can, and they wet the sand. [cheerful] Now it stuck together, and she patted it into a little wall.',
-    '[slowly] That night, rain drummed on the roof. [calmly] In the morning, Hester ran out with Mom to look. [surprised] Her wall was gone! Only a low, wet bump of sand was left.',
-    '[in a clear, steady voice, upset] The rain washed it away, said Hester. [pause] [in a clear, steady voice, thoughtful] What stays strong in the rain? she asked, and she looked all around the yard.',
+    '[slowly] That night, rain drummed on the roof. [calmly] In the morning, Eudora ran out with Mom to look. [surprised] Her wall was gone! Only a low, wet bump of sand was left.',
+    '[in a clear, steady voice, upset] The rain washed it away, said Eudora. [pause] [in a clear, steady voice, thoughtful] What stays strong in the rain? she asked, and she looked all around the yard.',
     '[calmly] By the fence lay some smooth gray rocks, each one bigger than her hand. [slowly] They were wet from the rain, and they were as hard as ever.',
-    '[in a clear, steady voice, delighted] Rocks! said Hester. [calmly] She set them in a row around her turtle. Then she poured water over them to test her wall, [surprised] and it did not move.',
-    '[in a clear, steady voice, sure of herself] Wet sand is for castles, said Hester, and rock is for walls. [warmly] The turtle sat snug inside.',
+    '[in a clear, steady voice, delighted] Rocks! said Eudora. [calmly] She set them in a row around her turtle. Then she poured water over them to test her wall, [surprised] and it did not move.',
+    '[in a clear, steady voice, sure of herself] Wet sand is for sandcastles, said Eudora, and rock is for walls. [warmly] The turtle sat snug inside.',
     '[slowly, warmly] Rock is hard and strong, so we build walls with it. It stays hard, even in the rain.',
   ],
 };
 // Pass OO (writer WB1). Poor little nest (care-for-the-outdoors): a boy in the park sees a little nest on a low branch with
 // nobody in it, and he wants to care for it by taking it home to his shelf. His uncle says only the lesson's care (we look first,
-// and we do not touch). The boy looks, a bird flies in with a twig and tucks it into the nest, and he is the one who says it:
+// and we do not touch). The two step back to watch (round one's story read, its C2: a bird does not land with people right under
+// its nest), a bird flies in with a twig and tucks it into the nest, and he is the one who says it:
 // the nest is not alone, it is the bird's home, and it belongs in its tree. He still wants to help, so he asks before he
 // touches a paper cup the wind dropped on the grass, hears that it is only paper, and puts it in the trash can with his
 // uncle; they wash their hands. The turn is the lesson's: caring is sometimes leaving a thing where it belongs. It is not the
@@ -10336,16 +10339,16 @@ STORIES['what-the-earth-gives-us'] = {
 // cup is picked up, after asking, and hands are washed. Calder is a one-off of this story.
 STORIES['care-for-the-outdoors'] = {
   about: 'a little nest on a low branch with nobody in it, a boy who wants to take it home to keep it safe, and a bird with a twig in its beak',
-  more: [{ serial: 'S4578', after: 2, alt: 'The boy standing still under the low branch with his hands down at his sides, looking up at the little nest, his uncle beside him with one hand on his shoulder' }, { serial: 'S4579', after: 3, alt: 'A small brown bird sitting in the little nest on the low branch and tucking a twig into it with its beak, the boy watching from below with his mouth open, his uncle beside him' }, { serial: 'S4580', after: 5, alt: 'The boy pointing down at a paper cup lying on the grass under the tree and looking up at his uncle, the bird in its nest on the branch above them' }, { serial: 'S4581', after: 6, alt: 'The boy dropping the paper cup into the open top of a green trash can beside the park path, his uncle right beside him, the tree with the nest behind them' }],
+  more: [{ serial: 'S4578', after: 2, alt: 'The boy standing still a few steps back from the tree with his hands down at his sides, looking up at the little nest on its low branch, his uncle beside him with one hand on his shoulder' }, { serial: 'S4579', after: 3, alt: 'A small brown bird sitting in the little nest on the low branch and tucking a twig into it with its beak, the boy watching from a few steps back with his mouth open, his uncle beside him' }, { serial: 'S4580', after: 5, alt: 'The boy pointing down at a paper cup lying on the grass at his feet and looking up at his uncle, the tree with the bird in its nest a few steps behind them' }, { serial: 'S4581', after: 6, alt: 'The boy dropping the paper cup into the open top of a green trash can beside the park path, his uncle right beside him, the tree with the nest behind them' }],
   title: 'Poor little nest', art: 'S4577', cast: [],
   alt: 'A small boy in a park pointing up at a little round nest of twigs on a low branch of a tree, nobody in the nest, his uncle standing beside him',
   words: [
     'At the park, Calder saw a little nest on a low branch. It was round and made of twigs, and nobody was in it.',
     'Poor little nest! said Calder. It is all alone. I will take it home and keep it safe.',
-    'He stretched up on his toes. Wait, said his uncle. We look first, and we do not touch. So Calder put his hands down and looked.',
+    'He stretched up on his toes. Wait, said his uncle. We look first, and we do not touch. So Calder put his hands down, and they stepped back to watch.',
     'Soon a bird with a twig in its beak flew to the branch. It hopped into the nest and tucked the twig in.',
     'Calder\'s mouth fell open. The nest is not alone, he whispered. It is the bird\'s home, and it belongs right here in its tree!',
-    'Calder still wanted to help. Under the tree, the wind had dropped a paper cup on the grass. May I pick that up? he asked.',
+    'Calder still wanted to help. The wind had dropped a paper cup on the grass. May I pick that up? he asked.',
     'It is only paper, said his uncle, so yes, with me. The cup went into the trash can, and they washed their hands.',
     'I left your home alone, Calder told the bird, and I cleaned your yard!',
     'We put trash in the trash can, and we leave the nest in its tree. That is caring for the outdoors!',
@@ -10353,10 +10356,10 @@ STORIES['care-for-the-outdoors'] = {
   audio: [
     '[warmly] At the park, Calder saw a little nest on a low branch. [calmly] It was round and made of twigs, and nobody was in it.',
     '[in a soft, husky voice, worried] Poor little nest! said Calder. It is all alone. [in a soft, husky voice, eager] I will take it home and keep it safe.',
-    '[calmly] He stretched up on his toes. [in a deep, easy voice, gently] Wait, said his uncle. We look first, and we do not touch. [calmly] So Calder put his hands down and looked.',
+    '[calmly] He stretched up on his toes. [in a deep, easy voice, gently] Wait, said his uncle. We look first, and we do not touch. [calmly] So Calder put his hands down, and they stepped back to watch.',
     '[pause] [surprised] Soon a bird with a twig in its beak flew to the branch. [slowly] It hopped into the nest and tucked the twig in.',
     '[calmly] Calder\'s mouth fell open. [in a soft, husky voice, amazed] The nest is not alone, he whispered. It is the bird\'s home, and it belongs right here in its tree!',
-    '[warmly] Calder still wanted to help. [calmly] Under the tree, the wind had dropped a paper cup on the grass. [in a soft, husky voice, hopeful] May I pick that up? he asked.',
+    '[warmly] Calder still wanted to help. [calmly] The wind had dropped a paper cup on the grass. [in a soft, husky voice, hopeful] May I pick that up? he asked.',
     '[in a deep, easy voice, kindly] It is only paper, said his uncle, so yes, with me. [cheerful] The cup went into the trash can, and they washed their hands.',
     '[in a soft, husky voice, joyful] I left your home alone, Calder told the bird, and I cleaned your yard!',
     '[slowly, warmly] We put trash in the trash can, and we leave the nest in its tree. That is caring for the outdoors!',
@@ -10391,7 +10394,7 @@ STORIES['use-it-again'] = {
     '[warmly] Amos had a favorite sock, the one with green stripes. [calmly] One morning he pulled and pulled, and it would not go past his toes.',
     '[in a low, cheerful voice, gently] It is too small now, said Dad. You grew! [calmly] Amos hugged the sock. [in a bright, bubbly voice, upset] But I am not done with it, he said.',
     '[slowly] He turned it over and over. It could not be a sock for his foot anymore. [pause] [surprised] Then he poked his hand inside, and it fit just right!',
-    '[calmly] His fingers wiggled, and the sock opened its mouth. [in a bright, bubbly voice, playful] Hello! said Amos in a squeaky voice. [in a bright, bubbly voice, delighted] Dad, it is a puppet!',
+    '[calmly] His fingers wiggled, and the sock opened its mouth. [in a bright, bubbly voice, squeaky and playful] Hello! said Amos in a squeaky voice. [in a bright, bubbly voice, delighted] Dad, it is a puppet!',
     '[warmly] Dad helped him draw two round eyes with a marker. [calmly] Now the puppet needed a place to sing.',
     '[thoughtful] Amos looked at the empty box from his new shoes. [calmly] He stood it on its side, and the puppet popped up behind it. [in a bright, bubbly voice, joyful] This box is his stage! he said.',
     '[calmly] Only the box\'s crinkly paper was left. Dad checked their town\'s list, and clean paper was on it. [cheerful] So into the recycling bin it went.',
@@ -10476,31 +10479,32 @@ STORIES['find-a-way-to-fix-it'] = {
 // out of red paper, and he says thin paper is just right for a flag; tape holds it on top. Every fact is a line of the lesson (a crayon
 // draws the plan; a wall made of paper is thin, so it bends over, and a box is strong; a box is too thick for child scissors, so a
 // grown-up cuts it; child scissors cut paper, with a grown-up right beside; paper is thin and easy to cut, so it makes a good
-// flag; tape holds things together; something went wrong, so we ask why and try another way). It is not the lesson's own scene (a
+// flag; tape holds things together; something went wrong, so we ask why and try another way), and the moral is the lesson's last
+// spoken line as it stands since round one's fixes (it was the key idea's sentence, which no spoken line says now). It is not the lesson's own scene (a
 // house for a teddy bear at school, a wet box, a boat). Cares: the child scissors are used only on paper with his grandma right
-// beside him, she cuts the box herself, and no hammer, nail or hot glue is anywhere. Perry is a one-off of this story.
+// beside him, she cuts the box herself, and no hammer, nail or hot glue is anywhere. Lowell is a one-off of this story.
 STORIES['tools-to-build-with'] = {
   about: 'a toy horse who needs a barn, a paper wall that flops, a box too thick for child scissors, and a red flag that is just the right job for them',
   more: [{ serial: 'S4593', after: 1, alt: 'A sheet of paper bent over on top of the toy horse on the table, the boy looking at it with his eyebrows up, his grandma sitting right beside him' }, { serial: 'S4594', after: 2, alt: 'The boy knocking on the side of a cardboard box with his knuckles, the bent sheet of paper lying on the table, his grandma watching beside him' }, { serial: 'S4595', after: 4, alt: 'The boy cutting a small flag out of red paper with child scissors, his grandma sitting right beside him with one hand near his, the cardboard box with a door cut in it on the table' }, { serial: 'S4596', after: 5, alt: 'The toy horse standing in the doorway of the cardboard box barn, a small red paper flag taped on top of the box, the boy and his grandma smiling at it' }],
   title: 'The floppy barn', art: 'S4592', cast: [],
   alt: 'A small boy at a kitchen table drawing a barn with an orange crayon on a sheet of paper, a toy horse standing beside the paper, his grandma sitting right beside him',
   words: [
-    'Perry\'s toy horse needed a barn. So Perry took his crayon and drew a plan, a barn with a door and a little flag on top.',
+    'Lowell\'s toy horse needed a barn. So Lowell took his crayon and drew a plan, a barn with a door and a little flag on top.',
     'He stood a sheet of paper up for the first wall, and he let go. Flop! The wall bent over, right on top of the horse.',
-    'Why did it fall? asked Perry. He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. Paper is too thin for a wall, he said, but this is strong!',
-    'The box stood up well, but it had no door. Can my scissors cut one? asked Perry. A box is too thick for child scissors, said Grandma, so a grown-up cuts it. She cut the door.',
-    'The flag was a job for Perry. With Grandma right beside him, he cut a flag out of red paper, snip, snip. Thin paper is just right for a flag! he said. A piece of tape held it on top.',
+    'Why did it flop? asked Lowell. He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. Paper is too thin for a wall, he said, but this is strong!',
+    'The box stood up well, but it had no door. Can my scissors cut one? asked Lowell. A box is too thick for child scissors, said Grandma, so a grown-up cuts it. She cut the door.',
+    'The flag was a job for Lowell. With Grandma right beside him, he cut a flag out of red paper, snip, snip. Thin paper is just right for a flag! he said. A piece of tape held it on top.',
     'Clip, clop! In through the door went the horse.',
-    'We pick the tool that fits the job, and the material that fits the job.',
+    'We pick what fits the job! When something goes wrong, we ask why, and we try another way.',
   ],
   audio: [
-    '[warmly] Perry\'s toy horse needed a barn. [calmly] So Perry took his crayon and drew a plan, a barn with a door and a little flag on top.',
+    '[warmly] Lowell\'s toy horse needed a barn. [calmly] So Lowell took his crayon and drew a plan, a barn with a door and a little flag on top.',
     '[calmly] He stood a sheet of paper up for the first wall, and he let go. [playful] Flop! [surprised] The wall bent over, right on top of the horse.',
-    '[pause] [in a bright, breathy voice, puzzled] Why did it fall? asked Perry. [calmly] He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. [in a bright, breathy voice, delighted] Paper is too thin for a wall, he said, but this is strong!',
-    '[calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Perry. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. [calmly] She cut the door.',
-    '[warmly] The flag was a job for Perry. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [in a bright, breathy voice, proudly] Thin paper is just right for a flag! he said. [calmly] A piece of tape held it on top.',
+    '[pause] [in a bright, breathy voice, puzzled] Why did it flop? asked Lowell. [calmly] He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. [in a bright, breathy voice, delighted] Paper is too thin for a wall, he said, but this is strong!',
+    '[calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Lowell. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. [calmly] She cut the door.',
+    '[warmly] The flag was a job for Lowell. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [in a bright, breathy voice, proudly] Thin paper is just right for a flag! he said. [calmly] A piece of tape held it on top.',
     '[playful] Clip, clop! In through the door went the horse.',
-    '[slowly, warmly] We pick the tool that fits the job, and the material that fits the job.',
+    '[slowly, warmly] We pick what fits the job! When something goes wrong, we ask why, and we try another way.',
   ],
 };
 // Pass OO (writer WB2). The bridge that sagged (plan-build-test): a boy lays a blue scarf on the floor for a river, and his yellow toy
@@ -10512,27 +10516,27 @@ STORIES['tools-to-build-with'] = {
 // under the truck; a folded strip is hard to bend, so it holds; change one thing and test again), and the moral is its line, when
 // the bridge does not hold, that is not bad, it tells us what to change (round one's fixes; it said a test that does not work). It is not the lesson's own scene (Kenji and Zola at school, the far
 // blocks and the ball). Cares: the bridge is low, on the floor; his dad cuts the cardboard; the test that fails is news, and the
-// child finds the change with his own finger; his dad never says what to change. Tobias is a one-off of this story.
+// child finds the change with his own finger; his dad never says what to change. Jerome is a one-off of this story.
 STORIES['plan-build-test'] = {
   about: 'a blue scarf for a river, a yellow toy truck, a bridge that sags in the middle, and what the test told the boy who built it',
   more: [{ serial: 'S4603', after: 1, alt: 'The boy holding up a crayon drawing of two blocks with a bridge on top, his dad beside him holding a flat strip of thin cardboard, the two blocks and the blue scarf on the floor' }, { serial: 'S4604', after: 2, alt: 'A flat strip of cardboard lying across the two blocks over the blue scarf and sagging down in the middle under the yellow toy truck, the boy looking at it with a worried face, his dad sitting close beside him' }, { serial: 'S4605', after: 4, alt: 'The boy pinching the two long sides of the cardboard strip up with his fingers, his dad helping to press one fold, the yellow toy truck waiting on a block' }, { serial: 'S4606', after: 5, alt: 'The yellow toy truck on the middle of a bridge with its two long sides folded up, the bridge straight across the two blocks over the blue scarf, the boy with both arms up, his dad clapping beside him' }],
   title: 'The bridge that sagged', art: 'S4602', cast: [],
   alt: 'A small boy sitting on a living room floor beside a long blue scarf laid out like a river, a yellow toy truck in his hand and a big wooden block on each side of the scarf, his dad sitting on the floor beside him',
   words: [
-    'Tobias laid a blue scarf on the floor for a river. His yellow toy truck had to get across, and that was a problem.',
-    'First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. Next Tobias built the bridge, just like his drawing.',
+    'Jerome laid a blue scarf on the floor for a river. His yellow toy truck had to get across, and that was a problem.',
+    'First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. Next Jerome built the bridge, just like his drawing.',
     'Then came the test. He set the truck on the bridge, and the flat strip sagged down in the middle. The truck sat in the dip.',
-    'I built it wrong, said Tobias, and his chin wobbled. Did you? asked Dad. What did your test tell you?',
-    'Tobias poked the strip, and it bent under one finger. It is too bendy, he said. He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
+    'I built it wrong, said Jerome, and his chin wobbled. Did you? asked Dad. What did your test tell you?',
+    'Jerome poked the strip, and it bent under one finger. It is too bendy, he said. He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
     'He had changed one thing, so he tested again. He rolled the truck over the river to the other side, and the bridge held.',
     'When the bridge does not hold, that is not bad. It tells us what to change.',
   ],
   audio: [
-    '[warmly] Tobias laid a blue scarf on the floor for a river. [calmly] His yellow toy truck had to get across, and that was a problem.',
-    '[calmly] First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. [cheerful] Next Tobias built the bridge, just like his drawing.',
+    '[warmly] Jerome laid a blue scarf on the floor for a river. [calmly] His yellow toy truck had to get across, and that was a problem.',
+    '[calmly] First he made a plan. He drew two blocks with a bridge on top, and Dad cut him a strip of thin cardboard. [cheerful] Next Jerome built the bridge, just like his drawing.',
     '[slowly] Then came the test. [calmly] He set the truck on the bridge, and the flat strip sagged down in the middle. [disappointed] The truck sat in the dip.',
-    '[in a quiet, husky voice, sadly] I built it wrong, said Tobias, [gently] and his chin wobbled. [in a slow, easy voice, curious] Did you? asked Dad. What did your test tell you?',
-    '[pause] [calmly] Tobias poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
+    '[in a quiet, husky voice, sadly] I built it wrong, said Jerome, [gently] and his chin wobbled. [in a slow, easy voice, curious] Did you? asked Dad. What did your test tell you?',
+    '[pause] [calmly] Jerome poked the strip, and it bent under one finger. [in a quiet, husky voice, thoughtful] It is too bendy, he said. [surprised] He pinched its long sides up and poked it again. Now it was hard to bend! Dad helped him press the folds.',
     '[calmly] He had changed one thing, so he tested again. [delighted] He rolled the truck over the river to the other side, and the bridge held.',
     '[slowly, warmly] When the bridge does not hold, that is not bad. It tells us what to change.',
   ],
@@ -14800,8 +14804,8 @@ export const COLOR_PAGES = {
   // People I know's, Things my family does' and How families celebrate's coloring pages (pass OO, engineer EC1): no letters or numerals, and no
   // religion's or holiday's own thing.
   'people-i-know': ['D403', 'A smiling grandpa with a beard holding hands with a small girl with two puffs of hair, both inside one big picture frame, drawn as an outline to color'],
-  'things-my-family-does': ['D404', 'A big round cake with two flowers on top, a guitar standing on one side of it and two maracas on the other, drawn as an outline to color'],
-  'alike-and-different-families': ['D405', 'A big diamond kite with a tail beside a round paper lantern hanging from a stick, with a teapot under them, drawn as an outline to color'],
+  'things-my-family-does': ['D404', 'A big round cake of two layers with only two flowers on top, a guitar standing upright on one side of it and two maracas with their handles crossed on the other, drawn as an outline to color'],
+  'alike-and-different-families': ['D405', 'A big diamond kite with a tail of three bows beside a round paper lantern with a tassel hanging from a stick, with a closed teapot under them, drawn as an outline to color'],
   'at-the-store': ['D406', 'A little bakery with a striped awning, one big loaf of bread and one round cake in its window, one paper bag on the step by the door, drawn as an outline to color'],
   'what-people-need': ['D407', 'A big glass of water, a plate with a bowl of soup and a slice of bread, a coat with a big zipper and a little house with a chimney, drawn as an outline to color'],
   'things-we-buy': ['D408', 'A city bus at a bus stop, a bench beside it with a paper bag of bread and a pair of shoes on the seat, drawn as an outline to color'],
@@ -14811,7 +14815,7 @@ export const COLOR_PAGES = {
   'find-it-on-a-map': ['D411', 'A classroom seen from above, a round rug with stripes on one side and a table with four chairs on the other, and a shelf of books along the wall, drawn as an outline to color'],
   // Two flags and a promise's and Our class votes' coloring pages (pass OO, engineer EC4): the Texas flag, one star, one tall band and two
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
-  'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band and one big star beside the pole and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
+  'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
 };
 

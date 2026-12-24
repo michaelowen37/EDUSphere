@@ -625,9 +625,10 @@ for (const [, cs, id] of LONG_ENTRIES) {
     // Since round three's alignment read, the rows whose background holds the street, the creek or the beach. Since pass NZ without
     // S1256, the girl at the parade, whose mom stands behind her on the sidewalk in its prompt (EARMARKS A189), and since round one's
     // picture read without S239, whose dad watches from the foot of the ladder, and S1699, singing to her doll at home, 55 in all.
-    'S374', 'S375', 'S408', 'S1534', 'S1602', 'S1680', 'S1686', 'S1687', 'S1719', 'CS392', 'CS395', 'CS563', 'CS564',
+    'S374', 'S375', 'S408', 'S1602', 'S1680', 'S1686', 'S1687', 'S1719', 'CS392', 'CS395', 'CS563', 'CS564',
     // Since pass PP without the eighteen rows that story fixer KFS gave a grown-up or took away from the water (S222, S263, S275, S314,
     // S1520, S1522, S1576, S1593, S2784, S3245, S3659, S3699, S3701, S3702, S3774, CS391, CS394 and CS396; the story read KRS, its G7).
+    // Since pass QQ without S1534, whose mom kneels beside him (writer WQ's Two buckets, told anew).
     // Since pass MV, the rows with a swing (round one's story and picture check).
     'S3071', 'S3694', 'D129', 'D182', 'D205', 'D224'];
   const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
@@ -643,7 +644,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
   // Its near misses: S3910 as round one found it, and as it is now, with his mom on the bench.
   const nearMiss = (t) => RISK.test(t) && CHILD.test(t) && !ADULT.test(t);
   const proven = nearMiss('A small girl cheering on the grass, well to one side of the slide, while a small boy zooms down a tall playground slide, cheerful and neat.') && !nearMiss('A small girl cheering on the grass while a small boy zooms down a tall playground slide, a woman watching from a park bench nearby.')
-    && hits.includes('S1534') && !hits.includes('P124');   // the beach only in its background (S1520, the creek, until pass PP gave it a grandpa), and the police officer a grown-up
+    && hits.includes('S1602') && !hits.includes('P124');   // the town street only in its background (S1520, the creek, until pass PP gave it a grandpa, and S1534, the beach, until pass QQ gave it a mom), and the police officer a grown-up
   ok(`a young child near a height, water or a road has a grown-up nearby in every early-years picture row, or its reason is read (${rows} rows read; ${Object.keys(HEIGHT_READ).length} pre-K reasons; ${WAITING_K2.length} of kindergarten to grade 2 waiting)`, rows >= 1400 && proven && unread.length === 0 && stale.length === 0, `unread: ${unread.join(', ')}; listed but no longer hit: ${stale.join(', ')}`); }
 
 // A baby or a toddler has a grown-up near in every early-years picture (pass MS, round three's alignment read, the lesson brief's

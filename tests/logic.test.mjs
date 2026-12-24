@@ -4287,7 +4287,7 @@ const pp11tStep = (S) => { if (/sits at the bottom/.test(S)) return /A friend (?
 // The pictures above: what she wants, whether the way is clear, and the two things she can do.
 const PP11T_LOOK = { clear: ['slide', true], busy: ['slide', false], stopped: ['walk by', true], moving: ['walk by', false], ridestop: ['get off', true], ridemove: ['get off', false] };
 const PP11T_DOES = { slide: ['slides', 'waits'], 'walk by': ['by', 'back'], 'get off': ['getoff', 'hold'] };
-const pp11tWants = (S) => { const m = /Ximena wants to (slide|walk by|get off)/.exec(S); return m ? m[1] : null; };
+const pp11tWants = (S) => { const m = /(?:Ximena|Look at Ximena's swing\. She) wants to (slide|walk by|get off)/.exec(S); return m ? m[1] : null; };
 // What a way of doing it leads to.
 const pp11tCould = (S) => { if (/stands up on the slide/.test(S)) return 'fall'; if (/sits(?: down, feet first,)? and (?:slides down, and )?/.test(S) && /the bottom is clear/.test(S)) return 'land'; if (/sits and slides down/.test(S) && /friend is at the bottom/.test(S)) return 'bump'; if (/up close to a moving swing/.test(S)) return 'swingbump'; if (/far back from a moving swing/.test(S)) return 'swingpass'; if (/gets off (?:her|a moving) swing/.test(S)) return /moving/.test(S) ? 'swingfall' : /it stopped/.test(S) ? 'getoff' : null; return null; };
 const PP11T_SEEN = { seesand: true, seeball: true, hidbush: false, hidhouse: false };
@@ -12410,7 +12410,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // missed p3-ideas-fits and p3-learn-count), a letter the question names counting as its word (Is this the letter B?) and a plural as
 // its one (repeats, repeat); a reason that names nothing of its question is planted and caught.
 { await (async () => { const STOP = new Set(['would', 'mean', 'they', 'that', 'this', 'with', 'your', 'then', 'there', 'does', 'have', 'what', 'when', 'were']);
-  const words = (s) => (String(s).match(/\b[A-Z]\b|[A-Za-z']{4,}/g) || []).map((w) => (w.length === 1 ? w : w.toLowerCase())).filter((w) => !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/s$/, '') : w));
+  // Since pass PP a word with a hyphen is one word, so mix-up, whose halves are each too short to count, names its question.
+  const words = (s) => (String(s).match(/\b[A-Z]\b|[A-Za-z']+-[A-Za-z']+|[A-Za-z']{4,}/g) || []).map((w) => (w.length === 1 ? w : w.toLowerCase())).filter((w) => !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/s$/, '') : w));
   // A capital letter alone is a question's word only where the question names it as a letter ("Is this the letter B?"), so the pronoun
   // I never makes a reason fit (round two's code read: "would mean I got it wrong, but I did not." passed beside a question with I).
   const asked = (prompt) => new Set([...words(prompt).filter((w) => w.length > 1), ...[...String(prompt).matchAll(/\bletter ([A-Z])\b/g)].map((m) => m[1])]);
@@ -12421,7 +12422,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     for (const e of Object.values(q.whyNot || {})) if (!fits(q, e)) off.push(`${g}: "${q.prompt}" ${e.name} ${e.why}`); }
   const planted = !fits({ prompt: 'Are glad and happy opposites?' }, { why: 'would mean they do, but they do not.' }) && fits({ prompt: 'Is this the letter B?' }, { why: 'means it is B, but it has two round bumps.' })
     && !fits({ prompt: 'Do I say it right?' }, { why: 'would mean I got it wrong, but I did not.' });
-  // Its floor is the code's count of yes or no banks (186 since pass OO, the joined tree's count: the twenty-nine new lessons' one each, and the
+  // Its floor is the code's count of yes or no banks (211 since pass PP, the joined tree's count, its twenty-five new lessons' one each; 186 since pass OO, the joined tree's count: the twenty-nine new lessons' one each, and the
   // predicted right bank of Guess, then try, p4-guess-right, joined the 156 of pass ON; 156 since pass ON's merge of its two engineers' four, engineer M1; 154 since pass ON, engineer E1's copy: E1's p3-push-yesno and p4-move-yesno joined
   // the 152 of pass OM; 154 since pass ON, engineer E2's copy: E2's p3-wx-yesno and p4-wx-yesno joined
   // the 152 of pass OM; 152 since pass OM, engineer E6's copy: E6's p3-sky-yesno and p4-sky-yesno joined
@@ -12430,7 +12431,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
   // copy; 147 since pass OM, engineer E3's copy: E3's p4-add-yesno and p4-take-yesno joined
   // the 145 of E2's copy; 145 since pass OM, engineer E2's copy: E1's p3-day-yesno and p4-day-yesno and E2's p3-graph-yesno and
   // p4-graph-yesno joined the 141 of pass OK).
-  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 186 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | '));
+  ok(`a yes-or-no reason in every pre-K bank that asks yes or no names a word of its own question (pass MQ; since pass MX all ${banks.length} found by their choices; a reason naming nothing planted and caught, and one fitting only by the pronoun I)`, banks.length >= 211 && off.length === 0 && planted, [...new Set(off)].slice(0, 3).join(' | '));
   // A reason never says only "but it does" (pass OO, the fix round: the engineers' brief has said so since pass ON, and no test read for it, so
   // 41 of Babies grow up's and How living things change's 137 yes or no questions turned the question round and gave no reason). A reason is
   // empty when all it says after its last "but" is a word that stands for the thing (it, they, she) and is, does, can or

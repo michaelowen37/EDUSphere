@@ -8399,13 +8399,13 @@ function PREK3_MODULES() { return [
         { say: 'Eshe is up in the air. What does she do next? She lands on both feet, and she bends her knees again. Is her landing soft? Yes, her knees are bent, so her landing is soft!', show: { kind: 'active', show: 'jump.land' } },
         { say: 'Bump! Is her landing soft this time? No, her legs are straight, so her landing is hard. Bent knees make a soft landing.', show: { kind: 'active', show: 'jump.stiff' } },
         // Running: look, run, slow down, and what happens with each.
-        { say: 'Eshe wants to run to the tree. What does she do first? She looks to see if the way is clear. The way is clear. What does she do next? She runs, one foot and then the other! Eshe runs fast to the tree. What does she do next? She slows down, and she stops.', show: { kind: 'active', show: 'run.look+run.go+run.stop' } },
+        { say: 'Eshe wants to run to the tree. First she looks to see if the way is clear. Then she runs, one foot and then the other! Eshe runs fast to the tree. What does she do next? She slows down, and she stops.', show: { kind: 'active', show: 'run.look+run.go+run.stop' } },
         { say: 'Listen. Rafe slows down before the tree. What happens? He stops at the tree. Eshe does not slow down before the tree. What happens? She goes past the tree!', show: { kind: 'active', show: 'tree.stop.r+tree.past' } },
         { say: 'Listen. Rafe looks where he is going, and he sees the ball. What happens? He stops in time! Eshe looks back, and she does not see the ball. What happens? She bumps the ball!', show: { kind: 'active', show: 'ball.stop.r+ball.bump' } },
         { say: 'Is Eshe looking back? Yes, her eyes look back, so she cannot see the way. Is Rafe looking where he is going? Yes, his eyes look ahead, so he can see the way!', show: { kind: 'active', show: 'way.back+way.ahead.r' } },
         // Climbing, with a grown-up close.
         { say: 'A grown-up stands close when Eshe climbs. Eshe wants to climb the ladder. What does she do first? She holds on with two hands. Eshe holds on with two hands. What does she do next? She climbs up, and she keeps holding on.', show: { kind: 'active', show: 'climb.hold+climb.top' } },
-        { say: 'Eshe is up on the ladder. What does she do next? She climbs back down, and she gets a high five!', show: { kind: 'active', show: 'climb.done' } },
+        { say: 'Eshe is up on the ladder. What does she do next? She holds on, and she climbs back down. Then she gets a high five!', show: { kind: 'active', show: 'climb.done' } },
         // Pedaling, with a helmet on.
         { say: 'Eshe wants to ride. Her helmet is not on yet. What does she do first? She puts on her helmet. Eshe\'s helmet is on. What does she do next? She rides, and her feet push the pedals round and round!', show: { kind: 'active', show: 'ride.helmet+ride.go' } },
         { say: 'Listen. Eshe\'s feet push the pedals. What happens? The trike goes! Listen. Eshe\'s feet stop pushing. What happens? The trike stops.', show: { kind: 'active', show: 'ride.go+ride.stop' } },
@@ -8428,7 +8428,8 @@ function PREK3_MODULES() { return [
   // grown-up says and taps things in order, and Copy the pattern copies a row of things; here a child copies a body. Five moves, each the
   // same on both sides of the body, so nobody has to tell left from right, and an arrow goes from the first move to the next one. A mix-up is
   // only the game's, met kindly, and the turn asks each child to move the way that child's own body likes to move. Danika, a new name in the
-  // early years, plays with her mom (P311, on the first line). Line 17, the turn, shows no picture; every other line shows what it names,
+  // early years, plays with her mom (P311, on the first line). No Head Start goal is
+  // cited, since the ones for moving, P-PMP 1 and 2, are the child's own movement, which the app cannot see. Line 17, the turn, shows no picture; every other line shows what it names,
   // drawn by PP8Doit in src/ui.jsx.
   {
     id: 'move-in-order',
@@ -8524,7 +8525,7 @@ function PREK3_MODULES() { return [
         { say: 'Which picture shows a body moving a lot? The one where Kiran dances! Moving helps a body get strong. Which picture shows a body resting? The one where his friend sleeps, because a body grows while it sleeps!', show: { kind: 'fuel', show: 'kiran.dance+pal.sleep' } },
         { say: 'Bodies move in lots of ways. His friend throws a ball from her wheelchair, and Kiran throws a ball, too. Then Kiran rests with a book.', show: { kind: 'fuel', show: 'pal.ball+kiran.ball+kiran.book' } },
         // The before kind.
-        { say: 'Listen. Kiran drank a glass of water. How did his body feel before? The one with the dry mouth, because he was thirsty! The big yawn is for a sleepy body.', show: { kind: 'fuel', show: 'kiran.thirsty+kiran.sleepy' } },
+        { say: 'Listen. Kiran ate his rice. How did his body feel before? The one with the rumbly tummy, because he was hungry! Listen. Kiran drank a glass of water. How did his body feel before? The one with the dry mouth, because he was thirsty!', show: { kind: 'fuel', show: 'kiran.hungry+kiran.thirsty' } },
         // The yes or no kind, its three ways.
         { say: 'Does Kiran feel sleepy? Yes, because he yawns a big yawn! Does Kiran feel hungry? No, because his tummy does not rumble.', show: { kind: 'fuel', show: 'kiran.sleepy' } },
         { say: 'Is this a vegetable? Yes, because broccoli is a vegetable! Is this a fruit? No! Is this a grain? No!', show: { kind: 'fuel', show: 'broccoli' } },
@@ -8543,7 +8544,7 @@ function PREK3_MODULES() { return [
   // toothpaste as big as a pea, a grown-up helping and the toothpaste spit out. Hand washing before a snack, step by step, is Rules at school's.
   // The facts are the CDC's (Coughing and Sneezing; About Handwashing), the ADA's (MouthHealthy, ages 3 to 6) and the AAP's (a grown-up helps
   // brush until 7 or 8), and agree with kindergarten's Washing hands and Brushing teeth. The pretend glass
-  // shows no germs on washed hands, and the words say soap and water wash germs away, no more than the sources do. Every answer is
+  // shows clean hands, and the words say soap and water wash germs away, no more than the sources do. Every answer is
   // read from the PP10 block (PP10_SNEEZES, PP10_TOOLS, PP10_NEXT, PP10_LOOK), never written per question, and each way its banks ask is modeled on
   // a line with the answer next. The child's own washing and brushing, which the app cannot see, waits (EARMARKS E12), and the turn asks for it
   // with a grown-up. Yusra and her grandpa, a name no early-years course has, are in the painting, P316, on the first line. Line 17, the turn,
@@ -8567,7 +8568,7 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Yusra and her grandpa are at the sink. They have a toothbrush, soap and a tissue! What is each one for?', show: { kind: 'handy', show: 'row.brush.soap.tissue' } },
         { say: 'Germs are tiny, too small to see. Some germs can make us sick. Here is a pretend magic glass that shows them. Look, these hands have germs!', show: { kind: 'handy', show: 'germhands' } },
-        { say: 'Rub, rub, rub! Soap and water wash the germs away. Now look at the washed hands. The magic glass shows no germs.', show: { kind: 'handy', show: 'row.wash.cleanhands' } },
+        { say: 'Rub, rub, rub! Soap and water wash the germs away. Now look at the washed hands. The magic glass shows clean hands!', show: { kind: 'handy', show: 'row.wash.cleanhands' } },
         { say: 'Ah-choo! A sneeze in the air sends germs all around the room, and nothing catches them. A sneeze into our hands puts germs on our hands, and hands touch toys and people!', show: { kind: 'handy', show: 'row.air.palms' } },
         { say: 'So we sneeze into a tissue, and the tissue catches the germs. No tissue? We sneeze into an elbow, right on the sleeve! An elbow does not touch toys or food.', show: { kind: 'handy', show: 'row.intissue.elbow' } },
         // The sneeze kind, its three ways.
@@ -14465,12 +14466,14 @@ function PREK_MODULES() { return [
   // Keep your balance (pass PP, engineer PC1; TEA's 2027 recommendations, PK4 IX.A.1, in part; the lead's brief, engineer PC1's words). In
   // plain terms: balance is not tipping over, and what touches the ground decides a lot of it. What touches the ground is the base. A wide
   // base is hard to tip over and a small one tips easily, true of a child on one foot and of a block on its end, a stool and a bike alike, so
-  // a child can test it with a block and a little push. Arms out, eyes on one spot and slow steps help too. A hop is on one foot and a jump
+  // a child can test it with a block and a little push. Arms out, eyes on one spot and slow steps can help too, said as can, since no
+  // study of young children on a line was found for slow steps (round one). A hop is on one foot and a jump
   // on two, said here as this game's rule, since a frog hops its own way and older lessons say so; the chalk path reads one box as a hop and
   // two boxes as a jump. It is the step after Very First Steps' Run, jump, climb and pedal, where knees bend and eyes look first. Nobody
   // stands on anything high: the line is chalk on the ground. Viggo and Ottilie, two new names in the early years, play the same games,
   // Ottilie with a leg brace, which the lines never point out, and no question asks what a child can do. P310, on the first line, paints
-  // both. Line 17, the turn, shows no picture; every other line shows what it names, drawn by PP7Active in src/ui.jsx.
+  // both. No Head Start goal is
+  // cited, since the ones for moving, P-PMP 1 and 2, are the child's own movement, which the app cannot see. Line 17, the turn, shows no picture; every other line shows what it names, drawn by PP7Active in src/ui.jsx.
   {
     id: 'balance-and-hop',
     skill: 'My body',
@@ -14481,7 +14484,7 @@ function PREK_MODULES() { return [
     lesson: {
       paragraphs: ['To balance is to stay up and not tip over. What touches the ground is called the base.',
         'A wide base is harder to tip over, and a small base tips over more easily. That is true for a person, a block, a stool and a bike.',
-        'Three things help us balance on a small base. Hold your arms out, keep your eyes on one spot, and go slowly.',
+        'Three things can help us balance on a small base. Hold your arms out, keep your eyes on one spot, and go slowly.',
         'In this game, a hop is on just one foot, and a jump is on two feet.'],
       keyIdea: 'A wide base is harder to tip over. On a small base, hold your arms out, keep your eyes on one spot, and go slowly.',
       example: { kind: 'active', show: 'bal.wide', caption: 'Viggo\'s feet are wide apart, so his base is wide.' },
@@ -14497,7 +14500,7 @@ function PREK_MODULES() { return [
         { say: 'Ottilie tries all three. Her feet are wide apart, and that is the easiest. Then her feet are close together, so that way is harder. Two feet are on the ground, so it is still easier than just one foot!', show: { kind: 'active', show: 'bal.wide.o+bal.two.o+bal.one.o' } },
         { say: 'Arms can help! Viggo\'s arms are down, so that way is harder. Now his arms are out, so that way is easier.', show: { kind: 'active', show: 'bal.one+bal.out' } },
         { say: 'Eyes can help too! Viggo\'s eyes are on one spot, the star, so that way is easier. Now his eyes look all around, so that way is harder.', show: { kind: 'active', show: 'bal.spot+bal.around' } },
-        { say: 'Walk on the chalk line! Viggo takes slow steps, so that way is easier. Now he takes fast steps, so that way is harder.', show: { kind: 'active', show: 'bal.slow+bal.fast' } },
+        { say: 'Walk on the chalk line! Slow steps can help. Viggo takes slow steps, and he stays on the line. Now he takes fast steps, and that way is harder.', show: { kind: 'active', show: 'bal.slow+bal.fast' } },
         // Things have a base too: a little push, both ways of asking.
         { say: 'Things have a base too! Viggo gives each one a little push. Which one tips over more easily? The block standing up tall, because it has a small base! Which one is harder to tip over? The block lying down, because it has a wide base.', show: { kind: 'active', show: 'tip.block.small+tip.block.wide' } },
         { say: 'The stool with its legs wide apart has a wide base. The stool with its legs close together has a small base. The thin tower has a small base too, so it tips over more easily.', show: { kind: 'active', show: 'tip.stool.wide+tip.stool.small+tip.tower.small' } },
@@ -14505,14 +14508,14 @@ function PREK_MODULES() { return [
         // A hop and a jump, and the prints and the path they make.
         { say: 'This is a hop! In this game, a hop is on just one foot. Viggo goes up on one foot, and he lands on the same foot. Is this a hop? Yes, just one foot does the work!', show: { kind: 'active', show: 'go.hop' } },
         { say: 'Is this a hop? No, two feet do the work, so this is a jump! Ottilie goes up on two feet, and she lands on two feet.', show: { kind: 'active', show: 'go.jump.o' } },
-        { say: 'Listen. Viggo hops. Which footprints does he make? One footprint! Listen. Viggo jumps. Which footprints does he make? Two footprints close together! When his feet are wide apart, he makes two footprints wide apart.', show: { kind: 'active', show: 'print.one+print.two+print.wide' } },
+        { say: 'Listen. Viggo hops. Which footprints does he make? One footprint! Listen. Viggo jumps. Which footprints does he make? Two footprints, because a jump is on two feet! When his feet are close together, the footprints are close together. When his feet are wide apart, the footprints are wide apart.', show: { kind: 'active', show: 'print.one+print.two+print.wide' } },
         { say: 'Viggo is on the chalk path. One box means hop, and two boxes mean jump. What does he do next? He hops, because the next part has just one box!', show: { kind: 'active', show: 'path.1212.2' } },
         { say: 'Are Viggo\'s arms out? Yes, his arms are out! Are Viggo\'s eyes looking all around? No, his eyes are on the star, and that is one spot!', show: { kind: 'active', show: 'bal.out+bal.spot' } },
         { say: 'Now you try, with your grown-up right beside you. Stand a block up tall and give it a little push. Then lay it down and push it again. Which one tips over? Now play statue! Stand, sit or lean, hold a hand if you like, and balance any way your own body likes to move.', show: null },
-        { say: 'A wide base is harder to tip over. Arms out, eyes on one spot, and slow steps all help us balance!', show: { kind: 'active', show: 'bal.wide+bal.out+bal.spot' } },
+        { say: 'A wide base is harder to tip over. Arms out, eyes on one spot, and slow steps can all help us balance!', show: { kind: 'active', show: 'bal.wide+bal.out+bal.spot' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.A.1 (demonstrates coordination and balance while running, jumping, hopping, climbing, and pedaling.), in part, since the lesson teaches what balance is, that a wide base is harder to tip over than a small one, for a body and for a block, a stool, a tower, a trike and a bike, that arms out, eyes on one spot and slow steps help, and that a hop is on one foot and a jump on two, and asks the child which way is easier or harder to balance, which thing tips over more easily, which footprints a move makes, what comes next on a chalk path, and yes or no about a base, arms, eyes and a hop, with a turn of the child\'s own to push a block and play statue with a grown-up, while balance in running, climbing and pedaling waits, and the child\'s own coordination and balance in all five is the child\'s own, which the app cannot see (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.A.1 (demonstrates coordination and balance while running, jumping, hopping, climbing, and pedaling.), in part, since the lesson teaches what balance is, that a wide base is harder to tip over than a small one, for a body and for a block, a stool, a tower, a trike and a bike, that arms out, eyes on one spot and slow steps can help, and that a hop is on one foot and a jump on two, and asks the child which way is easier or harder to balance, which thing tips over more easily, which footprints a move makes, what comes next on a chalk path, and yes or no about a base, arms, eyes and a hop, with a turn of the child\'s own to push a block and play statue with a grown-up, while balance in running, climbing and pedaling waits, and the child\'s own coordination and balance in all five is the child\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-balance-easier', 'p4-balance-tip', 'p4-balance-print', 'p4-balance-path', 'p4-balance-yesno'],
   },
   // One move, then the next (pass PP, engineer PC2; TEA's 2027 recommendations, PK4 IX.A.2, in part; the lead's brief, engineer PC2's words).
@@ -14522,7 +14525,8 @@ function PREK_MODULES() { return [
   // built, and Three steps follows a grown-up's words; here the order comes from the job itself. Every miss is one a child can see (a ball by
   // his feet, a coat upside down, water on the floor), each has just one move behind it, and none is called bad. The coat's first move is how
   // the coat is held, since a coat with its zipper left shut could still go on over a head. Nothing here turns on left or right: the lines say
-  // his arms, and never which one. Tobias, a new name in the early years, throws to his dad (P312, on the first line). Line 17, the turn, shows
+  // his arms, and never which one. Tobias, a new name in the early years, throws to his dad (P312, on the first line). No Head Start goal is
+  // cited, since the ones for moving, P-PMP 1 and 2, are the child's own movement, which the app cannot see. Line 17, the turn, shows
   // no picture; every other line shows what it names, drawn by PP8Doit in src/ui.jsx.
   {
     id: 'one-move-then-the-next',
@@ -14548,7 +14552,7 @@ function PREK_MODULES() { return [
         { say: 'Listen. Tobias takes a step, and he lets go of the ball, but he does not swing his arm. What happens? The ball drops down by his feet!', show: { kind: 'doit', show: 'throw.no.swing' } },
         { say: 'Look at two more tries. Tobias does not take a step, so the ball goes only a little way. In the other one, he does not let go of the ball, so the ball stays in his hand!', show: { kind: 'doit', show: 'throw.no.step+throw.no.go' } },
         // The coat.
-        { say: 'Now Tobias wants to go outside, so he needs his coat. First, he puts the hood on top. Next, he puts his arms in, and last, he zips up the coat.', show: { kind: 'doit', show: 'row.coat.123' } },
+        { say: 'Now Tobias wants to go outside, so he needs his coat. First, he puts the hood on top, so the coat is the right way up. Next, he puts his arms in, and last, he zips up the coat.', show: { kind: 'doit', show: 'row.coat.123' } },
         { say: 'Oh, what a funny coat! He does not put the hood on top, so the coat is upside down. Here he does not put his arms in, so the sleeves hang empty. When he does not zip up the coat, the coat flaps in the wind.', show: { kind: 'doit', show: 'coat.no.top+coat.no.arms+coat.no.zip' } },
         // The missed kind, in its bank's own words.
         { say: 'Look at the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
@@ -14612,7 +14616,7 @@ function PREK_MODULES() { return [
         { say: 'Which one\'s big job is strong bones? The yogurt! Which one\'s big job is energy? The bread! Which one\'s big job is healing a scrape? The green beans, all soft and warm.', show: { kind: 'fuel', show: 'yogurt+bread+greenbeans' } },
         { say: 'Which one\'s big job is strong muscles? The egg! Which one\'s big job is helping when we are thirsty? The water! Listen. Jolie wants energy to run and play. Which one\'s big job helps with that? The rice!', show: { kind: 'fuel', show: 'egg+water+rice' } },
         // The lunch kind, both ways, and the add kind.
-        { say: 'Which lunch does just one big job? The one with bread and rice, because both of them give us energy. Which lunch does more big jobs? The one with rice, beans and a banana!', show: { kind: 'fuel', show: 'tray.bread.rice.bread.rice+tray.rice.beans.banana' } },
+        { say: 'Which lunch does just one big job? The one with bread and rice, because both of them give us energy. Which lunch does more big jobs? The one with rice and an egg, because rice gives us energy, and an egg builds strong muscles!', show: { kind: 'fuel', show: 'tray.bread.rice+tray.rice.egg' } },
         { say: 'Listen. Jolie\'s lunch has rice and an egg. Which one adds a new big job? The orange, because it helps a scrape heal! Bread gives us energy, but the rice does that job already.', show: { kind: 'fuel', show: 'tray.rice.egg+orange+bread' } },
         // What moving does for a heart, felt and seen: one beat drawn for each thump.
         { say: 'Jolie rests with a book, and her heart beats slowly. Thump. Thump. Look, just two beats, far apart. A heart beats all day and all night, even when we sleep.', show: { kind: 'fuel', show: 'jolie.book+heart.slow' } },
@@ -14651,7 +14655,7 @@ function PREK_MODULES() { return [
     tagline: 'What does the other hand do?',
     lesson: {
       paragraphs: ['Hands know many moves. A squeeze closes the whole hand. A pinch presses a thumb and one finger together. A twist turns round and round. A pull brings a thing our way.',
-        'A big job needs two hands, and each hand does a different job. One hand works, and the other hand holds.',
+        'A big job has two parts. One hand works, and the other hand holds. An arm or a helper\'s hand can hold, too.',
         'When no hand holds the jar, the whole jar turns with its lid. When no hand holds the paper, it bends.',
         'Little muscles move our hands. When we use them a little every day, they get stronger. Muscles need rest, too.'],
       keyIdea: 'One hand works, and the other hand holds. Hands get stronger when we use them a little every day.',
@@ -14663,7 +14667,7 @@ function PREK_MODULES() { return [
         { say: 'Marek and his grandma have a jar, a coat, some paper and play dough. There is so much to do! What will his hands do?', show: { kind: 'handy', show: 'row.jar.coat.sheet.dough' } },
         { say: 'This is a squeeze. The whole hand closes on the play dough, and squish! Look, it leaves finger dents. Squeeze a wet sponge, and the water runs out!', show: { kind: 'handy', show: 'row.squeeze.dent' } },
         { say: 'This is a pinch. A thumb and one finger press together, and snap, the big clothespin opens! Pinch play dough, and it gets a little beak.', show: { kind: 'handy', show: 'row.pinch.beak' } },
-        { say: 'This is a twist. The hand turns round and round, and the lid turns, too. Twist play dough, and it looks like a rope!', show: { kind: 'handy', show: 'row.twist.rope' } },
+        { say: 'This is a twist. The hand turns round and round, and the lid turns, too. Twist play dough, and it looks like a rope! Twist a wet cloth, and the water runs out.', show: { kind: 'handy', show: 'row.twist.rope' } },
         { say: 'This is a pull. The hand brings a thing its way, and zip, the zipper goes up! A pull takes a sock off, too. Pull play dough, and it gets long and thin in the middle.', show: { kind: 'handy', show: 'row.pull.long' } },
         // The move kind, its two ways.
         { say: 'Which picture shows a pinch? The thumb and one finger! Now look at the rope. Marek made this with play dough. Which move made it? The twist! Play dough looks like a rope after a twist.', show: { kind: 'handy', show: 'row.pinch.twist.rope' } },
@@ -14691,12 +14695,15 @@ function PREK_MODULES() { return [
   // Healthy every day (pass PP, engineer PC4; TEA's 2027 recommendations, PK4 IX.C.2, "independently follows personal health and hygiene routines
   // with occasional reminders.", in part, with Head Start's P-PMP 4 at 48 to 60 months, in part; the lead's brief, engineer PC4's words). In plain
   // terms: the thing that just happened, or the thing that comes next, tells a child what to do, so nobody has to say it. The bathroom, a
-  // sneeze and a dog come before washing hands; a snack comes after it; the morning and the pajamas mean brushing teeth; a book or blocks need
-  // no job first. It follows pre-K 3's Clean and healthy, which teaches the steps, and Remember the rules, whose one routine is washing after lunch. The times
+  // sneeze and a dog have a job after them, washing hands; a snack has that job before it; brushing teeth has its own times, the morning and the
+  // night; and a book or blocks need no job at all. It follows pre-K 3's Clean and healthy, which teaches the steps, and Remember the rules, whose one routine is washing after lunch. The times
   // to wash are the CDC's (About Handwashing: before eating, after the toilet, after a sneeze, after touching an animal) and the times to brush the ADA's
-  // (morning and night), and agree with kindergarten's Washing hands and Brushing teeth. Two true things are never made wrong: washing after a meal
-  // is a CDC time too, so no story ends a meal and calls washing wrong, and brushing after a snack is never asked. Every answer is read from the PP10 block (PP10_WHEN,
-  // PP10_CUES, PP10_ORDER, PP10_DONE), never written per question, and each way its banks ask is modeled on a line with the answer next. The child's
+  // (morning and night), and agree with kindergarten's Washing hands and Brushing teeth. Three true things are never made wrong (round one of
+  // pass PP): washing after a meal is a CDC time too, so no story ends a meal, line 4 says he can wash after breakfast, and each story that means
+  // brushing says his hands are washed; food stays on teeth after a snack, and many a child brushes in the bathroom, so neither picture stands beside
+  // the question of which one means brushing; and he can use the bathroom or pet the dog at once, so a question asks which one needs no job, never
+  // what he can do now. Every answer is read from the PP10 block (PP10_WHEN,
+  // PP10_CUES, PP10_ORDER, PP10_DONE, PP10_JOB_OR_NOT), never written per question, and each way its banks ask is modeled on a line with the answer next. The child's
   // own remembering, which the app cannot see, waits (EARMARKS E13), and the turn asks for it with a grown-up. Sanjay and his mom, a name no early-years course has, are
   // in the painting, P317, on the first line. Line 17, the turn, shows no picture; every other line shows what it names, drawn by PP10Handy
   // (kind handy) in src/ui.jsx.
@@ -14709,41 +14716,41 @@ function PREK_MODULES() { return [
     tagline: 'How do we know when?',
     lesson: {
       paragraphs: ['Nobody has to tell us when. The thing that just happened, or the thing that comes next, tells us what to do.',
-        'We wash our hands after the bathroom, after a sneeze, after we pet a dog, and before we eat.',
+        'We wash our hands after the bathroom, after a sneeze, after we pet a dog, and before we eat. After we eat, we can wash them again.',
         'We brush our teeth in the morning and at night. Pajamas can be our reminder!',
-        'We can read a book or build with blocks right away. Everyone forgets sometimes, and then a grown-up can remind us.'],
+        'A book or blocks need no job at all. Everyone forgets sometimes, and then a grown-up can remind us.'],
       keyIdea: 'What just happened, or what comes next, tells us when to wash our hands and when to brush our teeth.',
       example: { kind: 'handy', show: 'row.wash.snack', caption: 'A snack comes next, so it is time to wash our hands first.' },
       // P317 paints Sanjay and his mom at the kitchen sink before a snack, on the first line (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of the two jobs shows.
       pictures: [{ serial: 'P317', alt: 'A small boy with black hair in loose waves brushed to one side and deep brown skin in a tomato-red striped t-shirt, standing at a low kitchen sink and rubbing his soapy hands together under running water, his mom standing right beside him and holding a folded white towel, a woman with long black hair in a loose side braid and deep brown skin in a teal tunic, one plate with a cut sandwich on the counter near them, both smiling', step: 0 }],
       script: [
-        { say: 'Sanjay washes his hands and brushes his teeth every day. He wants to remember when, all by himself. How will he know?', show: { kind: 'handy', show: 'row.wash.brushing' } },
+        { say: 'Sanjay has healthy jobs to do every day. He washes his hands, and he brushes his teeth! He wants to remember when, all by himself. How will he know?', show: { kind: 'handy', show: 'row.wash.brushing' } },
         { say: 'Here is his secret. He stops and thinks, what did I just do, and what comes next? The bathroom can tell him, and a snack can tell him, too!', show: { kind: 'handy', show: 'row.toilet.snack' } },
         { say: 'Flush! After the bathroom, it is time to wash his hands. Germs are too small to see, and soap and water wash them away.', show: { kind: 'handy', show: 'row.toilet.wash' } },
-        { say: 'Yum, a snack comes next! Before he eats, it is time to wash his hands. Then the germs do not go from his hands to his food.', show: { kind: 'handy', show: 'row.wash.snack' } },
+        { say: 'Yum, a snack comes next! Before he eats, it is time to wash his hands. Then the germs do not go from his hands to his food. After breakfast, he can wash again!', show: { kind: 'handy', show: 'row.wash.snack' } },
         { say: 'Ah-choo! Sanjay sneezes and blows his nose. First the tissue goes in the trash. After that, it is time to wash his hands!', show: { kind: 'handy', show: 'row.intissue.trash.wash' } },
         { say: 'Sanjay pets a soft dog. Dogs are good friends, and germs can ride on their fur. After he pets the dog, it is time to wash his hands.', show: { kind: 'handy', show: 'row.dog.wash' } },
         { say: 'The sun is up. It is morning, so it is time to brush his teeth! At night he puts his pajamas on, and it is time to brush his teeth again for the night.', show: { kind: 'handy', show: 'row.morning.pajamas.brushing' } },
-        { say: 'Some things need no job first. Sanjay can read a book right away. He can build with blocks right away, too!', show: { kind: 'handy', show: 'row.book.blocks' } },
+        { say: 'Some things need no job at all. A book needs no job, and blocks need no job! Sanjay can read and build all he wants.', show: { kind: 'handy', show: 'row.book.blocks' } },
         // The job kind.
-        { say: 'Listen. Sanjay just used the bathroom. What is his job now? Washing his hands! Listen. Sanjay has breakfast on his teeth this morning. What is his job now? Brushing his teeth!', show: { kind: 'handy', show: 'row.toilet.foodteeth.wash.brushing' } },
+        { say: 'Listen. Sanjay just used the bathroom. What is his job now? Washing his hands! Listen. The sun is up. Sanjay got out of bed and washed his hands. What is his job now? Brushing his teeth!', show: { kind: 'handy', show: 'row.toilet.morning.wash.brushing' } },
         { say: 'Listen. Sanjay sneezes into a tissue. He still holds the used tissue. What is his job now? Putting the tissue in the trash! He washes his hands after that.', show: { kind: 'handy', show: 'row.intissue.wash.trash' } },
         // The cue kind, its three ways.
-        { say: 'Which picture tells Sanjay to wash his hands? The snack! Which picture tells Sanjay to brush his teeth? The pajamas! Which one can Sanjay do right away? The book!', show: { kind: 'handy', show: 'row.pajamas.book.snack' } },
+        { say: 'Which picture tells Sanjay to wash his hands? The dog! Which picture tells Sanjay to brush his teeth? The pajamas! Which one needs no job? The book!', show: { kind: 'handy', show: 'row.pajamas.book.dog' } },
         // The order kind, first and last.
         { say: 'Sanjay will do two things, eat a snack and wash his hands. Which one comes first? Washing his hands! It comes first, since germs on his hands can go on the food. Now he will do two things, wash his hands and use the bathroom. Which one comes last? Washing his hands! We wash after the bathroom.', show: { kind: 'handy', show: 'row.snack.wash.toilet' } },
         // The done kind, a job done and a job not done.
         { say: 'Listen. Sanjay used the bathroom, and he did not wash yet. Now he wants to play. What does he do now? He washes his hands! Listen. Sanjay used the bathroom, and he washed his hands with soap. Now he wants to play. What does he do now? He plays!', show: { kind: 'handy', show: 'row.play.wash' } },
         { say: 'Listen. It is night. Sanjay has his pajamas on, and his teeth are brushed. What does he do now? He goes to bed! If his teeth are not brushed yet, bed comes later.', show: { kind: 'handy', show: 'row.brushing.bed' } },
         // The yes or no kind, its two ways.
-        { say: 'Sanjay just petted a dog. Is it time to wash his hands? Yes! Is it time to brush his teeth? No! Now listen. Sanjay used the bathroom, and then he washed his hands. Does he wash his hands now? No! Are his hands all done? Yes!', show: { kind: 'handy', show: 'row.dog.toilet' } },
+        { say: 'Sanjay just petted a dog. Does he have a job now? Yes! Can he play now? No! He washes his hands first. Now listen. Sanjay used the bathroom, and then he washed his hands. Does he wash his hands now? No! Are his hands all done? Yes!', show: { kind: 'handy', show: 'row.dog.toilet' } },
         { say: 'Sanjay forgot one time, and his mom said, what comes next? Then he remembered! Everyone forgets sometimes. A little reminder helps, and he washes his hands.', show: { kind: 'handy', show: 'wash' } },
         { say: 'Now you try, with your grown-up right beside you. Is a snack or the bathroom next? What will you do? Tell your grown-up, and then do it together!', show: null },
         { say: 'What did I just do? What will I do next? The bathroom, a snack, a sneeze and our pajamas tell us when!', show: { kind: 'handy', show: 'row.toilet.snack.intissue.pajamas' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.2 (independently follows personal health and hygiene routines with occasional reminders.), in part, since the lesson teaches how to know when, with nobody saying so, by what just happened or what comes next, hands washed after the bathroom, after a sneeze or petting a dog and before eating, the used tissue in the trash first, and teeth brushed in the morning and at night, and that a book or blocks need no job first, and asks the child which job a moment calls for, which picture tells a child to wash or to brush, which of two things comes first or last, what to do when a job is done or not done yet, and yes or no about each, each told by a tap, with a turn of the child\'s own to say what comes next and do it with a grown-up, while how to brush and where a sneeze goes are Clean and healthy\'s at pre-K 3, washing after lunch is Remember the rules\', and the child\'s own following of the routines, which the app cannot see, and other routines, such as bathing and care of the hair, wait (EARMARKS E13), and Head Start ELOF Goal P-PMP 4 (demonstrates personal hygiene and self-care skills), whose 48 to 60 month progression reads "Begins to take more responsibility for personal hygiene and self-care skills. Sometimes completes them without adult prompting.", in part, since the lesson teaches the signs that let a child begin without prompting, while completing them, which is the child\'s own, and the other self-care skills, such as dressing, wait (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.2 (independently follows personal health and hygiene routines with occasional reminders.), in part, since the lesson teaches how to know when, with nobody saying so, by what just happened or what comes next, hands washed after the bathroom, after a sneeze or petting a dog and before eating, the used tissue in the trash first, and teeth brushed in the morning and at night, and that a book or blocks need no job at all, and asks the child which job a moment calls for, which picture tells a child to wash or to brush and which one needs no job, which of two things comes first or last, what to do when a job is done or not done yet, and yes or no about each, each told by a tap, with a turn of the child\'s own to say what comes next and do it with a grown-up, while how to brush and where a sneeze goes are Clean and healthy\'s at pre-K 3, washing after lunch is Remember the rules\', and the child\'s own following of the routines, which the app cannot see, and other routines, such as bathing and care of the hair, wait (EARMARKS E13), and Head Start ELOF Goal P-PMP 4 (demonstrates personal hygiene and self-care skills), whose 48 to 60 month progression reads "Begins to take more responsibility for personal hygiene and self-care skills. Sometimes completes them without adult prompting.", in part, since the lesson teaches the signs that let a child begin without prompting, while completing them, which is the child\'s own, and the other self-care skills, such as dressing, wait (EARMARKS E13).'],
     generators: ['p4-health-job', 'p4-health-cue', 'p4-health-order', 'p4-health-done', 'p4-health-yesno'],
   },
   // Safe all over school (pass PP, engineer PC5; TEA's 2027 recommendations, PK4 IX.C.1, "demonstrates safe behaviors by following school-wide and
@@ -51057,12 +51064,12 @@ export const PP9_FOOD = {
   water: { word: 'water', some: 'water', kind: 'water', job: 'thirst' },
 };
 const PP9_THINGS = ['ball', 'bed', 'muscle', 'bone', 'knee'];
-// What a body feels, the two ways a story tells it, what helps, and why (pre-K 3).
+// What a body feels, the two ways a story tells it, each with the words a reason says it by, what helps, and why (pre-K 3).
 export const PP9_FEEL = {
-  hungry: { told: ['Kiran\'s tummy rumbles.', 'Kiran\'s tummy feels empty.'], sign: 'his tummy rumbles', helps: 'helps an empty tummy', but: 'his tummy feels empty', say: 'Food helps an empty tummy.' },
-  thirsty: { told: ['Kiran\'s mouth feels dry.', 'Kiran is hot, and he is thirsty.'], sign: 'his mouth feels dry', helps: 'helps a dry mouth', but: 'his mouth feels dry', say: 'A drink helps a dry mouth.' },
-  wiggly: { told: ['Kiran\'s legs feel wiggly.', 'Kiran sat for a long, long time, and he feels wiggly.'], sign: 'his legs feel wiggly', helps: 'helps wiggly legs', but: 'his legs feel wiggly', say: 'Playing helps wiggly legs.' },
-  sleepy: { told: ['Kiran yawns a big yawn.', 'Kiran\'s eyes feel heavy.'], sign: 'he yawns a big yawn', helps: 'helps a tired body', but: 'his eyes feel heavy', say: 'Sleep helps a tired body.' },
+  hungry: { told: [['Kiran\'s tummy rumbles.', 'his tummy rumbles'], ['Kiran\'s tummy feels empty.', 'his tummy feels empty']], sign: 'his tummy rumbles', helps: 'helps an empty tummy', say: 'Food helps an empty tummy.' },
+  thirsty: { told: [['Kiran\'s mouth feels dry.', 'his mouth feels dry'], ['Kiran is hot, and he is thirsty.', 'he is thirsty']], sign: 'his mouth feels dry', helps: 'helps a dry mouth', say: 'A drink helps a dry mouth.' },
+  wiggly: { told: [['Kiran\'s legs feel wiggly.', 'his legs feel wiggly'], ['Kiran sat for a long, long time, and he feels wiggly.', 'he feels wiggly']], sign: 'his legs feel wiggly', helps: 'helps wiggly legs', say: 'Playing helps wiggly legs.' },
+  sleepy: { told: [['Kiran yawns a big yawn.', 'he yawns a big yawn'], ['Kiran\'s eyes feel heavy.', 'his eyes feel heavy']], sign: 'he yawns a big yawn', helps: 'helps a tired body', say: 'Sleep helps a tired body.' },
 };
 const PP9_FEELS = Object.keys(PP9_FEEL);
 // Moving a lot, or resting: what each does, said of one person now.
@@ -51137,11 +51144,11 @@ const pp9Does = (f) => PP9_JOB[PP9_FOOD[f].job][PP9_FOOD[f].many ? 'many' : 'one
 const PP9_MEAL = ['rice', 'beans', 'bread', 'egg', 'banana'];
 const pp9Helper = (rng, feel) => (feel === 'hungry' ? pick(rng, PP9_MEAL) : { thirsty: 'water', wiggly: 'ball', sleepy: 'bed' }[feel]);
 const pp9Helping = (t) => (pp9Is(PP9_FOOD, t) ? pp9The(t) : `The ${t}`);
-function pp9Now(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const F = PP9_FEEL[f]; const a = pp9Helper(rng, f);
-  return pp9Ask(rng, { story: pick(rng, F.told), prompt: 'What helps his body now?', answer: a, key: `pp9 now ${f}`, across: acrossBanks('now', ['before', 'yesno'], [`feels ${f}`]), explain: `${pp9Helping(a)}. ${F.say}`,
-    wrong: rest.map((x) => { const t = pp9Helper(rng, x); const helps = PP9_FEEL[x].helps; return [t, pp9Helping(t), `${t === 'beans' ? helps.replace(/^helps/, 'help') : helps}, but ${F.but}.`]; }) }); }
+function pp9Now(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const F = PP9_FEEL[f]; const a = pp9Helper(rng, f); const [told, but] = pick(rng, F.told);
+  return pp9Ask(rng, { story: told, prompt: 'What helps his body now?', answer: a, key: `pp9 now ${f}`, across: acrossBanks('now', ['before', 'yesno'], [`feels ${f}`]), explain: `${pp9Helping(a)}. ${F.say}`,
+    wrong: rest.map((x) => { const t = pp9Helper(rng, x); const helps = PP9_FEEL[x].helps; return [t, pp9Helping(t), `${t === 'beans' ? helps.replace(/^helps/, 'help') : helps}, but ${but}.`]; }) }); }
 // Listen. Kiran drank a glass of water. How did his body feel before? The same four, the other way round: from what he did to what his body said.
-const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['got up and danced', 'got up and threw a ball'], sleepy: ['went to bed', 'took a nap'] };
+const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['got up and danced', 'got up and threw a ball'], sleepy: ['went to bed', 'went to sleep'] };
 const PP9_WOULD = { hungry: 'food', thirsty: 'a drink', wiggly: 'to play', sleepy: 'his bed' };
 function pp9Before(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const did = pick(rng, PP9_DID[f]);
   return pp9Ask(rng, { story: `Kiran ${did}.`, prompt: 'How did his body feel before?', answer: `kiran.${f}`, key: `pp9 before ${f}`, across: acrossBanks('before', ['now', 'yesno'], [`feels ${f}`]), explain: `He was ${f}, so he ${did}.`,
@@ -51151,7 +51158,7 @@ function pp9Before(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 
 const PP9_KINDS = ['fruit', 'vegetable', 'grain']; const PP9_OF_KIND = { fruit: ['banana', 'orange'], vegetable: ['broccoli', 'greenbeans'], grain: ['bread', 'rice'] };
 const pp9Kinded = (f) => `${PP9_FOOD[f].many ? 'are' : 'is'} ${PP9_FOOD[f].many ? `${PP9_FOOD[f].kind}s` : pp9A(PP9_FOOD[f].kind)}`;
 function pp9Kind(rng) { const [k, ...rest] = shuffle(rng, PP9_KINDS); const a = pick(rng, PP9_OF_KIND[k]); const told = rng() < 0.5;
-  return pp9Ask(rng, { story: told ? `Kiran has ${pick(rng, ['an egg', 'some beans', 'some yogurt'])} for lunch, and he wants ${pp9A(k)}, too.` : null, prompt: told ? 'Which one can he pick?' : `Which one is ${pp9A(k)}?`, answer: a, key: `pp9 kind ${a}`, across: acrossBanks('kind', ['yesno'], [`is ${a}`]), explain: `${pp9The(a)} ${pp9Kinded(a)}.`,
+  return pp9Ask(rng, { story: told ? `Kiran has ${pick(rng, ['an egg', 'some milk', 'some yogurt'])} for lunch, and he wants ${pp9A(k)}, too.` : null, prompt: told ? 'Which one can he pick?' : `Which one is ${pp9A(k)}?`, answer: a, key: `pp9 kind ${a}`, across: acrossBanks('kind', ['yesno'], [`is ${a}`]), explain: `${pp9The(a)} ${pp9Kinded(a)}.`,
     wrong: rest.map((x) => { const t = pick(rng, PP9_OF_KIND[x]); return [t, pp9The(t), `${pp9Kinded(t)}, but ${told ? 'he wants' : 'we want'} ${pp9A(k)}.`]; }) }); }
 // Which picture shows a body moving a lot? Which picture shows a body resting? One picture of each, asked for half the times each. The two are
 // one person or two, so who it is never tells. Keyed by who and what is right.
@@ -51170,23 +51177,30 @@ function pp9Set3(rng) { const k = rng();
 // Pre-K 4. Which one's big job is strong bones? Five sets of three, each of the three asked for a third of the times, so three tiles never tell
 // which is asked. Milk and yogurt never stand beside eggs and beans, nor eggs and beans beside fruits and vegetables, since each of those pairs
 // truly shares a job (milk builds muscle, an egg helps a body heal). When energy is asked, the vegetable is a vegetable (a banana gives energy) and the egg an
-// egg (so do beans); when thirst is asked, the milk is yogurt, which nobody drinks for thirst, and the fruit a vegetable.
+// egg (so do beans); when thirst is asked, the milk is yogurt, which nobody drinks for thirst, and the fruit a vegetable. A scrape is told in a story
+// only when no water stands by, since a grown-up washes a scrape with water (round one).
 const PP9_SETS = [[['energy', 'muscles', 'thirst'], 8], [['energy', 'bones', 'heal'], 5], [['energy', 'bones', 'thirst'], 1], [['energy', 'heal', 'thirst'], 1], [['bones', 'heal', 'thirst'], 5]];
 const pp9SetOf = (rng) => { let x = rng() * 20; for (const [s, w] of PP9_SETS) { x -= w; if (x < 0) return s; } return PP9_SETS[0][0]; };
 const pp9Food = (rng, job, asked) => (job === 'heal' && ['energy', 'thirst'].includes(asked) ? pick(rng, ['broccoli', 'greenbeans']) : job === 'muscles' && asked === 'energy' ? 'egg' : job === 'bones' && asked === 'thirst' ? 'yogurt' : pick(rng, PP9_OF_JOB[job]));
-function pp9Job(rng) { const [j, ...rest] = shuffle(rng, pp9SetOf(rng)); const J = PP9_JOB[j]; const a = pp9Food(rng, j, j); const told = rng() < 0.5 ? pick(rng, J.told) : null;
+function pp9Job(rng) { const [j, ...rest] = shuffle(rng, pp9SetOf(rng)); const J = PP9_JOB[j]; const a = pp9Food(rng, j, j); const told = rng() < 0.5 && !(j === 'heal' && rest.includes('thirst')) ? pick(rng, J.told) : null;
   return pp9Ask(rng, { story: told ? told[0] : null, prompt: told ? 'Which one\'s big job helps with that?' : `Which one's big job is ${J.ask}?`, answer: a, key: `pp9 job ${j}`, across: acrossBanks('job', ['yesno', 'add'], [`job ${j}`]), explain: `${pp9The(a)} ${pp9Does(a)}. That is ${PP9_FOOD[a].many ? 'their' : 'its'} big job.`,
     wrong: rest.map((x) => { const t = pp9Food(rng, x, j); return [t, pp9The(t), `${pp9Does(t)}, but ${told ? told[1] : J.want}.`]; }) }); }
-// Which lunch does more big jobs? Which lunch does just one big job? A lunch of one kind (two foods, bread and rice, taking turns) beside a lunch of three or four
-// kinds, each with three or four foods, so how much is on a tray never tells. Keyed by the way asked and the one kind.
+// Which lunch does more big jobs? Which lunch does just one big job? Two lunches of one shape, a lunch of one kind and a lunch of more: the same
+// number of foods and the same foods said over again in both, so neither how much is on a tray nor a food seen twice tells which is which
+// (round one of pass PP; the one kind's lunch once always held a food twice, and the other never did). Most lunches hold two foods, once or taking turns;
+// fruits and vegetables, which are four, sometimes make three or four different ones, beside three or four kinds. Two kinds are only paired when
+// they share no job (PP9_TWO), and with a grain the muscle food is an egg and the scrape's food a vegetable, since beans and a banana give
+// energy too. Keyed by the way asked and the one kind.
 const PP9_MEALS = ['energy', 'muscles', 'bones', 'heal'];
-const pp9Same = (rng, j) => { const two = shuffle(rng, PP9_OF_JOB[j]).slice(0, 2); const n = pick(rng, [3, 4]); return { two, tray: `tray.${Array.from({ length: n }, (_, i) => two[i % 2]).join('.')}` }; };
-const pp9Mixed = (rng) => { const js = shuffle(rng, PP9_MEALS).slice(0, pick(rng, [3, 4])); return { js, tray: `tray.${js.map((j) => pick(rng, PP9_OF_JOB[j])).join('.')}` }; };
-const PP9_COUNT = { 3: 'three', 4: 'four' }; const pp9Jobs = (js) => `does ${PP9_COUNT[js.length]} big jobs, ${pp9List(js.map((j) => PP9_JOB[j].ask))}`;
+const PP9_SHAPES = [[0, 1], [0, 1, 0], [0, 1, 0, 1]]; const PP9_TWO = [['energy', 'muscles'], ['energy', 'bones'], ['energy', 'heal'], ['bones', 'heal']];
+const pp9Beside = (rng, js) => js.map((j) => (js.includes('energy') && j === 'muscles' ? 'egg' : js.includes('energy') && j === 'heal' ? pick(rng, PP9_OF_KIND.vegetable) : pick(rng, PP9_OF_JOB[j])));
+const pp9Lunches = (rng, j) => { const n = j === 'heal' && rng() < 0.5 ? pick(rng, [3, 4]) : 2; const shape = n === 2 ? pick(rng, PP9_SHAPES) : [0, 1, 2, 3].slice(0, n); const own = shuffle(rng, PP9_OF_JOB[j]).slice(0, n); const js = n === 2 ? shuffle(rng, pick(rng, PP9_TWO)) : shuffle(rng, PP9_MEALS).slice(0, n); const other = pp9Beside(rng, js);
+  return { own, js, same: `tray.${shape.map((i) => own[i]).join('.')}`, mixed: `tray.${shape.map((i) => other[i]).join('.')}` }; };
+const PP9_COUNT = { 2: 'two', 3: 'three', 4: 'four' }; const pp9Jobs = (js) => `does ${PP9_COUNT[js.length]} big jobs, ${pp9List(js.map((j) => PP9_JOB[j].ask))}`;
 const pp9Both = (two, j) => `the ${PP9_FOOD[two[0]].word} and the ${PP9_FOOD[two[1]].word} both ${PP9_JOB[j].many}`;
-function pp9Lunch(rng) { const j = pick(rng, PP9_MEALS); const S = pp9Same(rng, j); const M = pp9Mixed(rng); const more = rng() < 0.5; const one = `does just one big job, since all its foods ${PP9_JOB[j].many}`;
-  return pp9Ask(rng, { prompt: more ? 'Which lunch does more big jobs?' : 'Which lunch does just one big job?', answer: more ? M.tray : S.tray, key: `pp9 lunch ${more ? 'more' : 'one'} ${j}`, across: acrossBanks('lunch', ['yesno'], [`lunch ${j}`]), explain: `This lunch ${more ? pp9Jobs(M.js) : one}.`,
-    wrong: [more ? [S.tray, 'This lunch', `${one}.`] : [M.tray, 'This lunch', `${pp9Jobs(M.js)}.`]] }); }
+function pp9Lunch(rng) { const j = pick(rng, PP9_MEALS); const T = pp9Lunches(rng, j); const more = rng() < 0.5; const one = `does just one big job, since all its foods ${PP9_JOB[j].many}`;
+  return pp9Ask(rng, { prompt: more ? 'Which lunch does more big jobs?' : 'Which lunch does just one big job?', answer: more ? T.mixed : T.same, key: `pp9 lunch ${more ? 'more' : 'one'} ${j}`, across: acrossBanks('lunch', ['yesno'], [`lunch ${j}`]), explain: `This lunch ${more ? pp9Jobs(T.js) : one}.`,
+    wrong: [more ? [T.same, 'This lunch', `${one}.`] : [T.mixed, 'This lunch', `${pp9Jobs(T.js)}.`]] }); }
 // Listen. Jolie's lunch has rice and an egg. Which one adds a new big job? The tray above holds two kinds, and the tiles are another food of each of
 // those kinds and one food of a kind it lacks, none of them on the tray, so a child has to think of the jobs. When energy is the new job, a fruit or
 // the beans go on the tray and a vegetable or the egg on the tile, since a banana and beans give energy too. Keyed by the new job.
@@ -51205,8 +51219,8 @@ function pp9Heart(rng) { const who = pick(rng, ['jolie', 'pal']); const N = pp9H
 function pp9Set4(rng) { const k = rng();
   if (k < 0.4) { const [j, i] = shuffle(rng, PP9_MEALS); const [f, g] = shuffle(rng, PP9_OF_JOB[j]); const h = pick(rng, PP9_OF_JOB[i]); const both = pp9Both([f, g], j); const only = `the ${PP9_FOOD[f].word} ${pp9Does(f)}, and the ${PP9_FOOD[h].word} ${pp9Does(h)}`;
     return { a: 'Do these two have the same big job?', b: 'Do these two have different big jobs?', yes: `${f}+${g}`, no: `${f}+${h}`, facts: [`job ${j}`, `job ${i}`], sayYes: `${pp9Cap(both)}.`, sayNo: `${pp9Cap(only)}.`, ...pp9Whys(['their jobs are the same', 'their jobs are different', `both foods ${PP9_JOB[j].many}`], ['their jobs are different', 'their jobs are the same', `only the ${PP9_FOOD[f].word} ${pp9Does(f)}`]) }; }
-  if (k < 0.75) { const j = pick(rng, PP9_MEALS); const S = pp9Same(rng, j); const M = pp9Mixed(rng); const both = pp9Both(S.two, j);
-    return { a: 'Does this lunch do just one big job?', b: 'Does this lunch do more than one big job?', yes: S.tray, no: M.tray, facts: [`lunch ${j}`], sayYes: `${pp9Cap(both)}.`, sayNo: `This lunch ${pp9Jobs(M.js)}.`, ...pp9Whys(['it does just one job', 'it does more than one job', `all its foods ${PP9_JOB[j].many}`], ['it does more than one job', 'it does just one job', `it does ${PP9_COUNT[M.js.length]}`]) }; }
+  if (k < 0.75) { const j = pick(rng, PP9_MEALS); const T = pp9Lunches(rng, j); const both = T.own.length === 2 ? pp9Both(T.own, j) : `all its foods ${PP9_JOB[j].many}`;
+    return { a: 'Does this lunch do just one big job?', b: 'Does this lunch do more than one big job?', yes: T.same, no: T.mixed, facts: [`lunch ${j}`], sayYes: `${pp9Cap(both)}.`, sayNo: `This lunch ${pp9Jobs(T.js)}.`, ...pp9Whys(['it does just one job', 'it does more than one job', `all its foods ${PP9_JOB[j].many}`], ['it does more than one job', 'it does just one job', `it does ${PP9_COUNT[T.js.length]}`]) }; }
   return { a: 'Is this heart beating fast?', b: 'Is this heart beating slowly?', yes: 'heart.fast', no: 'heart.slow', facts: ['heart fast', 'heart slow'], sayYes: 'The beats are close together.', sayNo: 'The beats are far apart.', ...pp9Whys(['this heart beats fast', 'this heart does not beat fast', 'the beats are close together'], ['this heart beats slowly', 'this heart does not beat slowly', 'the beats are far apart']) }; }
 Object.assign(GENERATORS, {
   'p3-fuel-now': (rng) => pp9Now(rng), 'p3-fuel-before': (rng) => pp9Before(rng), 'p3-fuel-kind': (rng) => pp9Kind(rng), 'p3-fuel-move': (rng) => pp9Move(rng), 'p3-fuel-yesno': (rng) => pp9YesNo(rng, pp9Set3(rng), ['now', 'before', 'kind', 'move']),
@@ -51274,11 +51288,11 @@ function pp10Move(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_PAIRS); const M 
   return pp10Ask(rng, { story: made ? 'Marek made this with play dough.' : null, prompt: made ? 'Which move made it?' : `Which picture shows a ${m}?`, show: made ? M.mark : null, answer: m, key: `pp10 move ${m}`, explain: made ? `The ${m}. The play dough ${M.seen}.` : `The ${m}. ${M.say}`,
     wrong: [[x, made ? `${X.leaves}, and this ${M.seen}.` : X.is]] }); }
 // Marek wants to turn a doorknob. Which move does he need? Each want, and why each move that stands beside it does not do it; a move with
-// no reason here is never offered (a wet sponge can be twisted, and a door is pulled by its knob).
+// no reason here is never offered (a wet sponge can be twisted and a wet cloth squeezed, a door is pulled by its knob, and some lids pull off).
 export const PP10_NEEDS = {
   squeeze: [['make finger dents in play dough', 'The whole hand closes on the play dough.', { twist: 'makes play dough look like a rope.', pull: 'makes play dough long and thin in the middle.' }], ['make water run out of a wet sponge', 'The whole hand closes on the sponge.', { pull: 'brings the sponge his way, and the water stays in it.' }]],
   pinch: [['hold a leaf by its thin stem', 'A thumb and one finger press on the stem.', { twist: 'turns a thing round, and the stem does not turn.' }], ['open a big clothespin', 'A thumb and one finger press the clothespin.', { twist: 'turns a thing round, and a clothespin does not turn.' }]],
-  twist: [['turn a doorknob', 'The hand turns the doorknob round.', { squeeze: 'closes on the doorknob, and it does not turn.', pinch: 'is one thumb and one finger, and a doorknob is big.' }], ['take the lid off a jar', 'The hand turns the lid round and round.', { squeeze: 'closes on the lid, and the lid stays on.', pull: 'brings the jar his way, and the lid stays on.', pinch: 'is one thumb and one finger, and a jar lid is big.' }]],
+  twist: [['turn a doorknob', 'The hand turns the doorknob round.', { squeeze: 'closes on the doorknob, and it does not turn.', pinch: 'is one thumb and one finger, and a doorknob is big.' }], ['take the lid off a jar', 'The hand turns the lid round and round.', { squeeze: 'closes on the lid, and the lid stays on.', pinch: 'is one thumb and one finger, and a jar lid is big.' }], ['make water run out of a wet cloth', 'The hand turns the cloth round and round.', { pull: 'brings the cloth his way, and the water stays in it.' }]],
   pull: [['take his sock off', 'The hand brings the sock its way.', { squeeze: 'closes on the sock, and the sock stays on.', twist: 'turns the sock round, and the sock stays on.' }], ['close the zipper on his coat', 'The hand brings the zipper up.', { squeeze: 'closes on the zipper, and it does not go up.', twist: 'turns round and round, and the zipper does not go up.' }]],
 };
 function pp10Need(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_PAIRS); const [want, say, not] = pick(rng, PP10_NEEDS[m].filter((r) => r[2][x]));
@@ -51320,10 +51334,11 @@ const PP10_SNEEZE_NAME = { elbow: 'The sneeze into her elbow', intissue: 'The sn
 function pp10Sneeze(rng) { const [t, x] = pp10Pair(rng, [['elbow', 'palms'], ['elbow', 'air'], ['intissue', 'palms'], ['intissue', 'air']]); const S = PP10_SNEEZES[t];
   return pp10Ask(rng, { story: 'Yusra sneezes.', prompt: PP10_SNEEZE_ASK[S.ask], answer: t, key: `pp10 sneeze ${S.ask}`, explain: `${PP10_SNEEZE_NAME[t]}. ${S.say}`, wrong: [[x, PP10_SNEEZES[x].not[S.ask], PP10_SNEEZE_NAME[x]]] }); }
 // Which one cleans teeth? And: Yusra has a runny nose. Which one does she need? The same three things on every screen, each right a third of
-// the time. what is the thing's own work, for a reason about a tile that does not fit.
+// the time. what is the thing's own work, for a reason about a tile that does not fit. No story that needs soap names a nose or a sneeze, since a
+// tissue is a fair answer there (round one of pass PP).
 export const PP10_TOOLS = {
-  brush: { ask: 'Which one cleans teeth?', say: 'A toothbrush cleans teeth.', what: 'is for teeth', on: 'teeth', needs: [['has bits of breakfast on her teeth'], ['is going to bed, and her teeth are not clean yet']] },
-  soap: { ask: 'Which one washes germs off hands?', say: 'Soap and water wash germs off hands.', what: 'is for hands', on: 'hands', needs: [['blows her nose, and now her hands have germs'], ['is going to eat, and her hands have germs']] },
+  brush: { ask: 'Which one cleans teeth?', say: 'A toothbrush cleans teeth.', what: 'is for teeth', on: 'teeth', needs: [['has bits of food on her teeth'], ['is going to bed, and her teeth are not clean yet']] },
+  soap: { ask: 'Which one washes germs off hands?', say: 'Soap and water wash germs off hands.', what: 'is for hands', on: 'hands', needs: [['played with toys, and now her hands have germs'], ['is going to eat, and her hands have germs']] },
   tissue: { ask: 'Which one catches a sneeze?', say: 'A tissue catches a sneeze.', what: 'is for a nose', on: 'a sneeze', needs: [['has a runny nose', 'a runny nose', 'A tissue is for a runny nose.'], ['is going to sneeze']] },
 };
 function pp10Tool(rng) { const t = pick(rng, Object.keys(PP10_TOOLS)); const T = PP10_TOOLS[t]; const told = rng() < 0.5; const [want, on, say] = told ? pick(rng, T.needs) : [];
@@ -51359,16 +51374,19 @@ function pp10YesNoClean(rng) { const heads = rng() < 0.5;
   const done = rng() < 0.5; const yes = heads !== done; const own = done ? 'she brushed this morning and tonight' : 'she did not brush tonight yet';
   return pp10Ask(rng, { story: `It is night. Yusra brushed her teeth this morning, ${done ? 'and again tonight' : 'and not yet tonight'}.`, prompt: heads ? 'Does she brush her teeth now?' : 'Are her teeth all done for today?', show: 'night', yes, key: 'pp10 yesno night', explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}.`, why: `would mean ${(heads ? yes : !yes) ? 'she is all done' : 'she has to brush now'}, but ${own}.` }); }
 
-// Healthy every day (pre-K 4). The moments that tell Sanjay what to do: the job, the moment told, its card, what a yes or no's reason says of it,
-// and why the other two jobs do not fit it. The breakfast story puts the food on his teeth and the pajama story says his hands are washed,
-// so washing hands, a good thing after a meal and before bed, is never called wrong.
+// Healthy every day (pre-K 4). The moments that tell Sanjay what to do: the job, the moment told, its card, and why the other two jobs do not
+// fit it. No story ends a meal, and both stories that mean brushing say
+// his hands are washed, so washing hands, a good thing after a meal, on waking and before bed, is never called wrong (round one of pass PP; the
+// morning's story once put breakfast on his teeth). A story that says his teeth are brushed stands beside them, so a job that is done never tells
+// which is left. as is the fact two moments share, a meal and a snack, which both mean washing first.
 const PP10_NO_TISSUE = 'needs a used tissue, and he has no tissue.';
 export const PP10_WHEN = {
-  toilet: { job: 'wash', told: 'Sanjay just used the bathroom.', say: 'After the bathroom, he washes his hands.', but: 'after the bathroom he washes his hands', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
-  snack: { job: 'wash', told: 'Sanjay wants to eat a snack.', say: 'Before he eats, he washes his hands.', but: 'before he eats he washes his hands', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
-  dog: { job: 'wash', told: 'Sanjay just petted a dog.', say: 'After he pets a dog, he washes his hands.', but: 'after a dog he washes his hands', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
-  foodteeth: { job: 'brushing', told: 'Sanjay has breakfast on his teeth this morning.', say: 'In the morning, he brushes his teeth.', but: 'the food is on his teeth', not: { wash: 'is for his hands, and the food is on his teeth.', trash: PP10_NO_TISSUE } },
-  pajamas: { job: 'brushing', told: 'Sanjay washed his hands and put his pajamas on.', say: 'At night, he brushes his teeth.', but: 'his hands are washed, and pajamas mean teeth', not: { wash: 'is done, since his hands are washed.', trash: PP10_NO_TISSUE } },
+  toilet: { job: 'wash', told: 'Sanjay just used the bathroom.', say: 'After the bathroom, he washes his hands.', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
+  snack: { job: 'wash', told: 'Sanjay wants to eat a snack.', say: 'Before he eats, he washes his hands.', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
+  breakfast: { job: 'wash', as: 'snack', told: 'It is morning. Sanjay brushed his teeth, and now he wants his breakfast.', say: 'Before he eats, he washes his hands.', not: { brushing: 'is done, since his teeth are brushed.', trash: PP10_NO_TISSUE } },
+  dog: { job: 'wash', told: 'Sanjay just petted a dog.', say: 'After he pets a dog, he washes his hands.', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
+  morning: { job: 'brushing', told: 'The sun is up. Sanjay got out of bed and washed his hands.', say: 'In the morning, he brushes his teeth.', not: { wash: 'is done, since his hands are washed.', trash: PP10_NO_TISSUE } },
+  pajamas: { job: 'brushing', told: 'Sanjay washed his hands and put his pajamas on.', say: 'At night, he brushes his teeth.', not: { wash: 'is done, since his hands are washed.', trash: PP10_NO_TISSUE } },
   tissue: { job: 'trash', told: 'Sanjay sneezes into a tissue. He still holds the used tissue.', say: 'The used tissue goes in the trash first.', not: { wash: 'comes later, since he still holds the used tissue.', brushing: 'is for his teeth, and he holds a used tissue.' } },
   nose: { job: 'trash', told: 'Sanjay blows his nose. The used tissue is in his hand.', say: 'The used tissue goes in the trash first.', not: { wash: 'comes later, since he still holds the used tissue.', brushing: 'is for his teeth, and he holds a used tissue.' } },
 };
@@ -51376,13 +51394,14 @@ const PP10_JOB_NAME = { wash: 'Washing his hands', brushing: 'Brushing his teeth
 // Listen. Sanjay just used the bathroom. What is his job now? The same three jobs on every screen, the job picked first, so each is right a
 // third of the time. Keyed by the moment, a key the next bank shares, so a round asks about one moment once.
 function pp10Job(rng) { const job = pick(rng, Object.keys(PP10_JOB_NAME)); const k = pick(rng, Object.keys(PP10_WHEN).filter((x) => PP10_WHEN[x].job === job)); const W = PP10_WHEN[k];
-  return pp10Ask(rng, { story: `Listen. ${W.told}`, prompt: 'What is his job now?', answer: job, key: `pp10 when ${k}`, across: acrossBanks('job', ['yesno', 'order'], [`when ${k}`]), explain: W.say, wrong: Object.keys(W.not).map((x) => [x, W.not[x], PP10_JOB_NAME[x]]) }); }
-// Which picture tells Sanjay to wash his hands? Three moments, one that means washing, one that means brushing and one that needs no job
-// first, and each of the three is asked for, so every picture is right as often as the others. one is each picture's own word.
+  return pp10Ask(rng, { story: `Listen. ${W.told}`, prompt: 'What is his job now?', answer: job, key: `pp10 when ${W.as || k}`, across: acrossBanks('job', ['yesno', 'order'], [`when ${W.as || k}`]), explain: W.say, wrong: Object.keys(W.not).map((x) => [x, W.not[x], PP10_JOB_NAME[x]]) }); }
+// Which picture tells Sanjay to wash his hands? Three pictures, one with a job after it, one that means brushing and one that needs no job at
+// all, and each of the three is asked for, so every picture is right as often as the others. The snack and the bathroom are not among them:
+// after a snack food stays on teeth, and many a child brushes in the bathroom, so either is a fair answer when brushing is asked.
 export const PP10_CUES = {
-  wash: { ask: 'Which picture tells Sanjay to wash his hands?', of: { toilet: ['The bathroom', 'tells him to wash his hands after it.', 'After the bathroom, he washes his hands.'], snack: ['The snack', 'tells him to wash his hands before it.', 'Before he eats, he washes his hands.'], dog: ['The dog', 'tells him to wash his hands after it.', 'After he pets a dog, he washes his hands.'] } },
+  wash: { ask: 'Which picture tells Sanjay to wash his hands?', of: { intissue: ['The sneeze', 'tells him to wash his hands after it.', 'After a sneeze, he washes his hands.'], dog: ['The dog', 'tells him to wash his hands after it.', 'After he pets a dog, he washes his hands.'] } },
   brush: { ask: 'Which picture tells Sanjay to brush his teeth?', of: { pajamas: ['The pajamas', 'tell him to brush his teeth for the night.', 'At night, he brushes his teeth.'], morning: ['The morning', 'tells him to brush his teeth.', 'In the morning, he brushes his teeth.'] } },
-  free: { ask: 'Which one can Sanjay do right away?', of: { book: ['The book', 'is for right away, with no job first.', 'He can read a book with no job first.'], blocks: ['The blocks', 'are for right away, with no job first.', 'He can build with blocks with no job first.'] } },
+  none: { ask: 'Which one needs no job?', of: { book: ['The book', 'needs no job at all.', 'A book needs no job.'], blocks: ['The blocks', 'need no job at all.', 'Blocks need no job.'] } },
 };
 function pp10Cue(rng) { const kinds = shuffle(rng, Object.keys(PP10_CUES)); const [t, a, b] = kinds.map((k) => pick(rng, Object.keys(PP10_CUES[k].of))); const row = (k, x) => PP10_CUES[k].of[x];
   return pp10Ask(rng, { prompt: PP10_CUES[kinds[0]].ask, answer: t, key: `pp10 when ${t}`, across: acrossBanks('cue', ['yesno', 'order'], [`when ${t}`]), explain: `${row(kinds[0], t)[0]}. ${row(kinds[0], t)[2]}`, wrong: [[kinds[1], a], [kinds[2], b]].map(([k, x]) => [x, row(k, x)[1], row(k, x)[0]]) }); }
@@ -51408,12 +51427,16 @@ export const PP10_DONE = [
 const PP10_THEN = { play: ['Playing', 'He plays'], snack: ['Eating the snack', 'He eats his snack'], bed: ['Going to bed', 'He goes to bed'], wash: ['Washing his hands', 'He washes his hands'], brushing: ['Brushing his teeth', 'He brushes his teeth'] };
 function pp10Done(rng) { const i = Math.floor(rng() * PP10_DONE.length); const D = PP10_DONE[i]; const did = rng() < 0.5; const t = did ? D.then : D.job; const x = did ? D.job : D.then; const part = D.job === 'wash' ? ['his hands are washed', 'his hands are not washed yet'] : ['his teeth are brushed', 'his teeth are not brushed yet'];
   return pp10Ask(rng, { story: `Listen. ${D[did ? 'did' : 'not']}`, prompt: 'What does he do now?', answer: t, key: `pp10 done ${D.then} ${did ? 'did' : 'not'}`, across: acrossBanks('done', ['yesno'], [`done ${D.job}`]), explain: `${PP10_THEN[t][1]}, since ${part[did ? 0 : 1]}.`, wrong: [[x, did ? `is done, since ${part[0]}.` : `comes later, since ${part[1]}.`, PP10_THEN[x][0]]] }); }
-// Yes or no (pre-K 4, health), two kinds. A moment and a job, two moments a set, either one told and drawn and either job asked (six in ten);
-// and washing hands before the bathroom or after it, asked both ways (four in ten), where a child must hear which came last.
-export const PP10_WHEN_PAIRS = [['toilet', 'pajamas'], ['snack', 'foodteeth'], ['dog', 'pajamas'], ['toilet', 'foodteeth']];
+// Yes or no (pre-K 4, health), two kinds. Does he have a job now? Can he play now? A set of two, one that has a job after it and one that needs none,
+// either one told and drawn and either question asked (six in ten), so no No ever calls washing or brushing wrong (round one of pass PP; it once
+// asked whether it was time to wash with breakfast on his teeth, which is a time to wash). And washing hands before the bathroom or after it, asked both ways (four in ten), where a child must hear which came last.
+export const PP10_JOB_OR_NOT = {
+  toilet: { job: true, told: 'Sanjay just used the bathroom.', is: 'after the bathroom he washes his hands' }, dog: { job: true, told: 'Sanjay just petted a dog.', is: 'after a dog he washes his hands' }, intissue: { job: true, told: 'Sanjay just sneezed into a tissue.', is: 'after a sneeze he washes his hands' },
+  book: { job: false, told: 'Sanjay just read a book.', is: 'a book needs no job' }, blocks: { job: false, told: 'Sanjay just built with blocks.', is: 'blocks need no job' },
+};
 function pp10YesNoWhen(rng) { const heads = rng() < 0.5;
-  if (rng() < 0.6) { const pr = pick(rng, PP10_WHEN_PAIRS); const k = pick(rng, pr); const W = PP10_WHEN[k]; const job = heads ? W.job : PP10_WHEN[pr[0] === k ? pr[1] : pr[0]].job;
-    return pp10Ask(rng, { story: W.told, prompt: job === 'wash' ? 'Is it time to wash his hands?' : 'Is it time to brush his teeth?', show: k, yes: heads, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], pr.map((x) => `when ${x}`)), explain: `${heads ? 'Yes' : 'No'}. ${W.say}`, why: heads ? `would mean he has no job now, but ${W.job === 'wash' ? W.but : `${k === 'pajamas' ? 'at night' : 'in the morning'} he brushes his teeth`}.` : `would mean he ${job === 'wash' ? 'washes his hands' : 'brushes'} now, but ${W.but}.` }); }
+  if (rng() < 0.6) { const of = (job) => pick(rng, Object.keys(PP10_JOB_OR_NOT).filter((x) => PP10_JOB_OR_NOT[x].job === job)); const set = [of(true), of(false)]; const on = rng() < 0.5; const k = set[on ? 0 : 1]; const W = PP10_JOB_OR_NOT[k]; const yes = heads === on;
+    return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no job now' : 'has a job now') : yes ? 'has a job first' : 'can play now'}, but ${W.is}.` }); }
   const did = rng() < 0.5; const yes = heads !== did; const own = did ? 'he washed them after the bathroom' : 'he did not wash after the bathroom';
   return pp10Ask(rng, { story: did ? 'Sanjay used the bathroom. Then he washed his hands with soap.' : 'Sanjay washed his hands with soap. Then he used the bathroom.', prompt: heads ? 'Does he wash his hands now?' : 'Are his hands all done?', show: 'toilet', yes, key: 'pp10 yesno washed', across: acrossBanks('yesno', ['done'], ['done wash']), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own.replace('washed them', 'washed his hands'))}.`, why: `would mean his hands ${(heads ? yes : !yes) ? 'are all done' : 'need a wash'}, but ${own}.` }); }
 Object.assign(GENERATORS, {
@@ -52761,7 +52784,7 @@ const pp7One = (t) => { const p = /^path\.([12]{4})\.([1-3])$/.exec(t); if (p) r
 export const pp7Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp7One); if (parts.length > 3 || cells.some((c) => !c) || (parts.length > 1 && cells.some((c) => c.w !== 100))) return null; let x = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x }; x += c.w; return cell; }); return { w: x, h: 100, cells: out }; };
 export const pp7Of = (c) => { const m = /^active:([a-z0-9.+]+)$/.exec(String(c)); return m && pp7Scene(m[1]) ? m[1] : null; };
 // A picture said in the lessons' own words (describeChoice, a reason and a screen reader), N, he and his filled in for the child in it.
-const PP7_NAMED = { 'jump.bend': 'N bending HIS knees', 'jump.up': 'N up in the air', 'jump.land': 'N landing with HIS knees bent', 'jump.stiff': 'N landing with HIS legs straight', 'climb.hold': 'N holding on to the ladder', 'climb.top': 'N up on the ladder', 'climb.done': 'N getting a high five', 'run.look': 'N looking to see if the way is clear', 'run.go': 'N running', 'run.stop': 'N stopped by the tree',
+const PP7_NAMED = { 'jump.bend': 'N bending HIS knees', 'jump.up': 'N up in the air', 'jump.land': 'N landing with HIS knees bent', 'jump.stiff': 'N landing with HIS legs straight', 'climb.hold': 'N holding on, with HIS feet on the ground', 'climb.top': 'N up on the ladder', 'climb.done': 'N getting a high five', 'run.look': 'N looking to see if the way is clear', 'run.go': 'N running', 'run.stop': 'N stopped by the tree',
   'tree.stop': 'N stopped at the tree', 'tree.past': 'N past the tree', 'ball.stop': 'N stopped before the ball', 'ball.bump': 'N bumping the ball', 'way.ahead': 'N looking where HE is going', 'way.back': 'N looking back', 'ride.helmet': 'N putting on HIS helmet', 'ride.go': 'N riding the trike', 'ride.stop': 'N stopped, with HIS feet on the ground', 'help.knees': 'HIS knees', 'help.hands': 'HIS hands', 'help.eyes': 'HIS eyes', 'help.feet': 'HIS feet',
   'bal.wide': 'N with HIS feet wide apart', 'bal.two': 'N with HIS feet close together', 'bal.one': 'N on one foot with HIS arms down', 'bal.out': 'N on one foot with HIS arms out', 'bal.spot': 'N with HIS eyes on one spot', 'bal.around': 'N with HIS eyes looking all around', 'bal.slow': 'N taking slow steps on the line', 'bal.fast': 'N taking fast steps on the line', 'go.hop': 'N hopping on one foot', 'go.jump': 'N jumping on two feet',
   'print.one': 'one footprint', 'print.two': 'two footprints close together', 'print.wide': 'two footprints wide apart', 'tip.block.wide': 'the block lying down', 'tip.block.small': 'the block standing up tall', 'tip.stool.wide': 'the stool with its legs wide apart', 'tip.stool.small': 'the stool with its legs close together', 'tip.tower.wide': 'the wide tower', 'tip.tower.small': 'the thin tower', 'tip.cycle.wide': 'the trike', 'tip.cycle.small': 'the bike' };
@@ -52770,7 +52793,7 @@ export const pp7Name = (t) => { const p = /^path\.([12]{4})\.([1-3])$/.exec(Stri
 export const pp7Said = (c) => { const tok = pp7Of(c); if (!tok) return null; const xs = tok.split('+').map(pp7Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
 const PP7_HEARD = { 'jump.bend': ['knees'], 'jump.up': ['air'], 'jump.land': ['land'], 'jump.stiff': ['legs are straight'], 'climb.hold': ['holds? on'], 'climb.top': ['climb'], 'climb.done': ['high five'], 'run.look': ['looks'], 'run.go': ['run'], 'run.stop': ['stops'], 'tree.stop': ['stops'], 'tree.past': ['past'], 'ball.stop': ['stops', 'ball'], 'ball.bump': ['bumps', 'ball'], 'way.ahead': ['ahead'], 'way.back': ['back'], 'ride.helmet': ['helmet'], 'ride.go': ['rides|trike'], 'ride.stop': ['stops'], 'help.knees': ['knees'], 'help.hands': ['hands'], 'help.eyes': ['eyes'], 'help.feet': ['feet'],
-  'bal.wide': ['wide'], 'bal.two': ['together'], 'bal.one': ['one foot|arms are down'], 'bal.out': ['arms (?:are )?out'], 'bal.spot': ['one spot'], 'bal.around': ['all around'], 'bal.slow': ['slow'], 'bal.fast': ['fast'], 'go.hop': ['hop'], 'go.jump': ['jump'], 'print.one': ['one footprint'], 'print.two': ['two footprints close together'], 'print.wide': ['two footprints wide apart'], 'tip.block.wide': ['block lying down'], 'tip.block.small': ['block standing up'], 'tip.stool.wide': ['stool with its legs wide'], 'tip.stool.small': ['stool with its legs close'], 'tip.tower.wide': ['wide tower'], 'tip.tower.small': ['thin tower'], 'tip.cycle.wide': ['trike'], 'tip.cycle.small': ['bike'] };
+  'bal.wide': ['wide'], 'bal.two': ['together'], 'bal.one': ['one foot|arms are down'], 'bal.out': ['arms (?:are )?out'], 'bal.spot': ['one spot'], 'bal.around': ['all around'], 'bal.slow': ['slow'], 'bal.fast': ['fast'], 'go.hop': ['hop'], 'go.jump': ['jump'], 'print.one': ['one footprint'], 'print.two': ['footprints are close together'], 'print.wide': ['footprints are wide apart'], 'tip.block.wide': ['block lying down'], 'tip.block.small': ['block standing up'], 'tip.stool.wide': ['stool with its legs wide'], 'tip.stool.small': ['stool with its legs close'], 'tip.tower.wide': ['wide tower'], 'tip.tower.small': ['thin tower'], 'tip.cycle.wide': ['trike'], 'tip.cycle.small': ['bike'] };
 export const pp7Heard = (t) => { const k = String(t).replace(/\.[ro]$/, ''); return pp7Is(PP7_HEARD, k) ? PP7_HEARD[k] : ['chalk path']; };
 export const pp7Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp7Of(`active:${v.show}`) : null; return s ? s.split('+') : []; };
 
@@ -52793,7 +52816,7 @@ function pp7Help(rng) { const i = Math.floor(rng() * PP7_HELP.length); const [pa
 export const PP7_STEPS = {
   jump: [['jump.bend', 'Eshe wants to jump over the line.', 'She bends her knees, to get ready.', 'knees'], ['jump.up', 'Eshe bends her knees.', 'She jumps, and both feet go up in the air.', 'knees'], ['jump.land', 'Eshe is up in the air.', 'She lands on both feet, and she bends her knees again.', 'knees']],
   run: [['run.look', 'Eshe wants to run to the tree.', 'She looks to see if the way is clear.', 'eyes'], ['run.go', 'The way is clear.', 'She runs, one foot and then the other.', null], ['run.stop', 'Eshe runs fast to the tree.', 'She slows down, and she stops.', null]],
-  climb: [['climb.hold', 'Eshe wants to climb the ladder.', 'She holds on with two hands.', 'hands'], ['climb.top', 'Eshe holds on with two hands.', 'She climbs up, and she keeps holding on.', 'hands'], ['climb.done', 'Eshe is up on the ladder.', 'She climbs back down, and she gets a high five.', null]],
+  climb: [['climb.hold', 'Eshe wants to climb the ladder.', 'She holds on with two hands.', 'hands'], ['climb.top', 'Eshe holds on with two hands.', 'She climbs up, and she keeps holding on.', 'hands'], ['climb.done', 'Eshe is up on the ladder.', 'She holds on, and she climbs back down. Then she gets a high five.', null]],
   ride: [['ride.helmet', 'Eshe wants to ride. Her helmet is not on yet.', 'She puts on her helmet.', null], ['ride.go', 'Eshe\'s helmet is on.', 'She rides, and her feet push the pedals round and round.', 'feet'], ['ride.stop', 'Eshe is done riding.', 'She stops, and she puts her feet on the ground.', null]],
 };
 function pp7Next(rng) { const move = pick(rng, Object.keys(PP7_STEPS)); const k = Math.floor(rng() * 3); const S = PP7_STEPS[move]; const [t, story, explain, part] = S[k];
@@ -52811,10 +52834,10 @@ export const PP7_NOW = [...['eshe', 'rafe'].flatMap((who) => [
 { who: 'eshe', on: 'ride.stop', off: 'ride.go', told: 'N\'s feet stop pushing.', say: 'The trike stops.', why: 'shows the trike going, but HIS feet stop pushing.', pair: 'ride' }];
 function pp7Now(rng) { const r = pick(rng, PP7_NOW); const end = r.who === 'rafe' ? '.r' : '';
   return pp7Ask(rng, { story: pp7Fill(r.told, r.who), prompt: 'What happens?', answer: pp7T(`${r.on}${end}`), key: `pp7 now ${r.on} ${r.who}`, across: acrossBanks('now', ['yesno'], r.pair ? [r.pair] : []), explain: pp7Cap(pp7Fill(r.say, r.who)), wrong: [[pp7T(`${r.off}${end}`), 'This picture', pp7Fill(r.why, r.who)]] }); }
-// Which one is jumping? Asked by its name, or by what the body does (Listen. Two feet go up, and two feet land. Which one is it?). Three of
+// Which one is jumping? Asked by its name, or by what the body does (Listen. Both feet go up in the air, and then both feet land. Which one is it?). Three of
 // the four moves stand below, each right a third of the times it is shown. Keyed by the move and the way asked.
 export const PP7_MOVES = {
-  jump: { show: 'jump.up', ing: 'jumping', clue: 'Two feet go up, and two feet land.', has: 'has both feet up in the air', want: 'both feet up in the air', part: null },
+  jump: { show: 'jump.up', ing: 'jumping', clue: 'Both feet go up in the air, and then both feet land.', has: 'has both feet up in the air', want: 'both feet up in the air', part: null },
   run: { show: 'run.go', ing: 'running', clue: 'Feet go fast on the ground, one and then the other.', has: 'has one foot on the ground', want: 'feet that go fast', part: null },
   climb: { show: 'climb.top', ing: 'climbing', clue: 'Two hands hold on, and two feet step up, up, up.', has: 'has two hands on the ladder', want: 'hands that hold on', part: 'hands' },
   ride: { show: 'ride.go', ing: 'riding', clue: 'Two feet push, round and round.', has: 'has two feet on the pedals', want: 'feet that push', part: 'feet' },
@@ -52850,12 +52873,19 @@ function pp7Easier(rng) { const i = Math.floor(rng() * PP7_WAYS.length); const r
 const PP7_THINGS = ['block', 'stool', 'tower', 'cycle'];
 function pp7Tip(rng) { const of = pick(rng, PP7_THINGS); const small = rng() < 0.5; const [yes, no] = small ? ['small', 'wide'] : ['wide', 'small']; const says = { small: 'has a small base, so it tips over more easily', wide: 'has a wide base, so it is harder to tip over' };
   return pp7Ask(rng, { story: 'Viggo gives each one a little push.', prompt: small ? 'Which one tips over more easily?' : 'Which one is harder to tip over?', answer: pp7T(`tip.${of}.${yes}`), key: `pp7 tip ${of}`, explain: `${pp7Cap(pp7Name(`tip.${of}.${yes}`))} ${says[yes]}.`, wrong: [[pp7T(`tip.${of}.${no}`), pp7Cap(pp7Name(`tip.${of}.${no}`)), `${says[no]}.`]] }); }
-// Which footprints does he make? Told in words, two ways to each of the three prints, each print right a third of the time. Keyed by the
-// way told; a hop or a jump told here is not asked of the path in the same round.
-export const PP7_FEET = [['one', 'stands on one foot', 'One foot makes one footprint.', 'stand'], ['one', 'hops', 'A hop is on one foot, so it makes one footprint.', 'hop'], ['two', 'stands with HIS feet close together', 'Two feet make two footprints, close together.', 'stand'], ['two', 'jumps', 'A jump is on two feet, so it makes two footprints, close together.', 'jump'], ['wide', 'stands with HIS feet wide apart', 'Feet wide apart make two footprints wide apart.', 'stand'], ['wide', 'makes a wide base', 'A wide base makes two footprints wide apart.', 'stand']];
+// Which footprints does he make? Told in words, two kinds. How he stands (two in three), over all three prints, each right a third of the
+// time, since the words say where his feet are. And a hop or a jump (one in three), over two prints, the one footprint and one of the two
+// feet's prints, close together or wide apart by a coin toss: a jump may land either way, as the chalk path's two boxes do, so the two never
+// stand beside each other there (round one of pass PP; wide prints were once wrong for a jump). Both moves deal the same two tiles, so the
+// tiles never tell which was told. Keyed by the way told; a hop or a jump told here is not asked of the path in the same round.
+export const PP7_FEET = [['one', 'stands on one foot', 'One foot makes one footprint.'], ['two', 'stands with HIS feet close together', 'Two feet make two footprints, close together.'], ['wide', 'stands with HIS feet wide apart', 'Feet wide apart make two footprints wide apart.'], ['wide', 'makes a wide base', 'A wide base makes two footprints wide apart.']];
+export const PP7_LANDS = { hop: ['A hop is on one foot, so it makes one footprint.', 'HE does not land on two feet'], jump: ['A jump is on two feet, so it makes two footprints.', 'HE does not land on one foot'] };
 const PP7_PRINTS = { one: ['shows one footprint', 'HE is not on one foot'], two: ['shows two footprints close together', 'HE does not have two feet close together'], wide: ['shows two footprints wide apart', 'HIS feet are not wide apart'] };
-function pp7Print(rng) { const i = Math.floor(rng() * PP7_FEET.length); const [p, does, explain, rule] = PP7_FEET[i]; const who = rng() < 0.5 ? 'viggo' : 'ottilie'; const f = (s) => pp7Fill(s, who);
-  return pp7Ask(rng, { story: f(`N ${does}.`), prompt: f('Which footprints does HE make?'), answer: pp7T(`print.${p}`), key: `pp7 print ${i}`, across: acrossBanks('print', ['path'], rule === 'stand' ? [] : [`rule ${rule}`]), explain, wrong: Object.keys(PP7_PRINTS).filter((x) => x !== p).map((x) => [pp7T(`print.${x}`), 'This one', f(`${PP7_PRINTS[x][0]}, but ${PP7_PRINTS[x][1]}.`)]) }); }
+function pp7Print(rng) { const who = rng() < 0.5 ? 'viggo' : 'ottilie'; const f = (s) => pp7Fill(s, who); const wrong = (x, why) => [pp7T(`print.${x}`), 'This one', f(`${PP7_PRINTS[x][0]}, but ${why}.`)]; const prompt = f('Which footprints does HE make?');
+  if (rng() < 1 / 3) { const m = pick(rng, Object.keys(PP7_LANDS)); const both = pick(rng, ['two', 'wide']); const [p, x] = m === 'hop' ? ['one', both] : [both, 'one']; const [explain, why] = PP7_LANDS[m];
+    return pp7Ask(rng, { story: f(`N ${m}s.`), prompt, answer: pp7T(`print.${p}`), key: `pp7 print ${m}`, across: acrossBanks('print', ['path'], [`rule ${m}`]), explain, wrong: [wrong(x, why)] }); }
+  const p = pick(rng, Object.keys(PP7_PRINTS)); const [, does, explain] = pick(rng, PP7_FEET.filter((x) => x[0] === p));
+  return pp7Ask(rng, { story: f(`N ${does}.`), prompt, answer: pp7T(`print.${p}`), key: `pp7 print ${does}`, across: acrossBanks('print', ['path'], []), explain, wrong: Object.keys(PP7_PRINTS).filter((x) => x !== p).map((x) => wrong(x, PP7_PRINTS[x][1])) }); }
 // What does he do next? A chalk path of one box and two, its first parts done; one box next is a hop and two boxes next are a jump, each half
 // the time, and the part before the next one is as often the same as it is different, so the last footprint never tells. Keyed by the path.
 export const PP7_PATHS = { hop: [['2112', 2], ['1212', 2], ['1122', 1], ['2121', 3], ['2211', 3], ['1221', 3]], jump: [['1221', 2], ['2121', 2], ['2211', 1], ['1212', 3], ['1122', 3], ['2112', 3]] };
@@ -53049,17 +53079,19 @@ const pp8Tale = (j, miss) => { const says = [1, 2, 3].filter((n) => n !== miss).
 const pp8Result = (j, miss) => (miss ? `${j}.no.${pp8Move(j, miss).id}` : `${j}.done`);
 const pp8Misses = (me, j, miss) => acrossBanks(me, [me === 'oops' ? 'missed' : 'oops'], miss ? [`miss ${j} ${miss}`] : [`all ${j}`]);
 // Listen. Tobias takes a step, and he lets go of the ball, but he does not swing his arm. What happens? What comes of all three moves (0) or of
-// one missed, the four of a job equally often, with two of the job's other results below. Keyed by the job and the miss.
+// one missed, the four of a job equally often, with two of the job's other results below. With no water in the cup he never poured, so the
+// full cup is wrong for what it shows. Keyed by the job and the miss.
 function pp8Oops(rng) { const j = pick(rng, PP8_JOB_IDS); const [miss, ...rest] = shuffle(rng, [0, 1, 2, 3]).slice(0, 3);
   const what = miss ? pp8Move(j, miss).no : PP8_JOBS[j].done;
   return pp8Ask(rng, { story: `Listen. ${pp8Tale(j, miss)}`, prompt: 'What happens?', answer: pp8T(pp8Result(j, miss)), key: `pp8 oops ${j} ${miss}`, across: pp8Misses('oops', j, miss), explain: `${what}, because he ${miss ? `did not ${pp8Move(j, miss).base}` : 'did all three moves'}.`,
-    wrong: rest.map((x) => [pp8T(pp8Result(j, x)), 'This one', x ? `comes when he does not ${pp8Move(j, x).base}, but here he did.` : 'comes when he does all three moves, but here he missed one.']) }); }
+    wrong: rest.map((x) => [pp8T(pp8Result(j, x)), 'This one', j === 'plant' && miss === 1 && x === 3 ? 'shows water still in the cup, but here he did not fill the cup.' : x ? `comes when he does not ${pp8Move(j, x).base}, but here he did.` : 'comes when he does all three moves, but here he missed one.']) }); }
 // Which move did he miss? The picture shows what happened, and the job's three moves stand below, each right a third of the time. A move that
-// was done left something to see, and the reason after a wrong tap points at it. Keyed by the job and the miss.
+// was done left something to see, and the reason after a wrong tap points at it. In both pictures where the pour is a wrong tile the cup is
+// tipped and empty, so its reason says the cup was tipped, never that water was poured. Keyed by the job and the miss.
 const pp8Proof = (j, miss, n) => { const p = PP8_JOBS[j].proof[pp8Move(j, n).id]; return typeof p === 'string' ? p : p[miss]; };
 function pp8Missed(rng) { const j = pick(rng, PP8_JOB_IDS); const miss = 1 + Math.floor(rng() * 3); const M = pp8Move(j, miss); const it = { throw: 'the throw', coat: 'the coat', plant: 'the plant' }[j];
   return pp8Ask(rng, { story: `Look at ${it}.`, prompt: 'Which move did he miss?', show: pp8Result(j, miss), answer: pp8T(`${j}.${M.id}`), key: `pp8 missed ${j} ${miss}`, across: pp8Misses('missed', j, miss), explain: `He did not ${M.base}, so ${M.no.charAt(0).toLowerCase()}${M.no.slice(1)}.`,
-    wrong: [1, 2, 3].filter((n) => n !== miss).map((n) => [pp8T(`${j}.${pp8Move(j, n).id}`), pp8Cap(pp8Move(j, n).ing), `is done, because ${pp8Proof(j, miss, n)}.`]) }); }
+    wrong: [1, 2, 3].filter((n) => n !== miss).map((n) => [pp8T(`${j}.${pp8Move(j, n).id}`), j === 'plant' && n === 3 ? 'Tipping the cup' : pp8Cap(pp8Move(j, n).ing), `is done, because ${pp8Proof(j, miss, n)}.`]) }); }
 // Which row shows the moves in order? Which row is mixed up? One row of each job. Asked the first way one row is in order and two are not, and
 // asked the second way one is not and two are, so neither kind of row is right every time. A mixed row begins with the right move half the time,
 // so its first picture alone never tells. A throw's mixed rows always let go before the arm swings, since a step taken after the arm swings

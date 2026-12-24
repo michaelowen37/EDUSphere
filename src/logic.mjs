@@ -47656,15 +47656,15 @@ const OO9_COMMA = (ns) => (ns.length < 3 ? ns.join(' and ') : `${ns.slice(0, -1)
 const oo9Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // The things Wanda can try: each one's name, whether it is many (books are heavy), and what is true of it, which decides what it can fix.
 export const OO9_THINGS = {
-  tube: { name: 'long tube', long: true, w: 64, h: 13 },
-  broom: { name: 'long broom', long: true, w: 66, h: 22 },
-  block: { name: 'big block', flat: true, heavy: true, w: 42, h: 26 },
-  books: { name: 'books', many: true, flat: true, heavy: true, w: 42, h: 24 },
-  towel: { name: 'paper towel', soaks: true, w: 36, h: 28 },
-  sponge: { name: 'sponge', soaks: true, w: 36, h: 22 },
-  hand: { name: 'hand', w: 44, h: 26 },
-  little: { name: 'little block', w: 15, h: 14 },
-  sock: { name: 'sock', w: 30, h: 34 },
+  tube: { name: 'long tube', long: true, w: 68, h: 15 },
+  broom: { name: 'long broom', long: true, w: 68, h: 24 },
+  block: { name: 'big block', flat: true, heavy: true, w: 50, h: 38 },
+  books: { name: 'books', many: true, flat: true, heavy: true, w: 50, h: 34 },
+  towel: { name: 'paper towel', soaks: true, w: 44, h: 36 },
+  sponge: { name: 'sponge', soaks: true, w: 46, h: 30 },
+  hand: { name: 'hand', w: 50, h: 30 },
+  little: { name: 'little block', w: 23, h: 21 },
+  sock: { name: 'sock', w: 36, h: 41 },
 };
 // The problems. Each needs one thing of what fixes it (needs); good is every thing that can fix it, the first one shown working, and wrong
 // is every thing offered beside it, with why it does not fit. The words of its three pictures and of its two tries stand here once.
@@ -47694,7 +47694,7 @@ const OO9_STATES = ['trouble', 'first', 'fixed'];
 export const OO9_STRIP = 84;
 export const OO9_BRIDGES = {
   flat: { fold: false, gap: 56, right: 'block', change: 'fold' },
-  far: { fold: true, gap: 90, right: 'block', change: 'close' },
+  far: { fold: true, gap: 86, right: 'block', change: 'close' },
   round: { fold: true, gap: 56, right: 'ball', change: 'block' },
   good: { fold: true, gap: 56, right: 'block', change: null },
 };
@@ -47731,27 +47731,27 @@ const oo9Problem = (t, state) => { const room = [{ what: 'room' }, { what: 'floo
   return [{ what: 'room' }, { what: 'table', y: 46 }, ...(state === 'fixed' ? [{ what: 'cup', x: 38, y: 62, down: false }, { what: 'thing', t: 'towel', x: 96, y: 86, w: 44, h: 22, wet: true, flat: true }] : [{ what: 'puddle', x: 82, y: 74 }, { what: 'cup', x: 34, y: 66, down: true }]), ...(first ? [{ what: 'arm', x: 98, y: 76 }] : [])]; };
 // The bridge as a design is tested. The blocks stand on the floor; the strip lies on them, bends under the truck, or falls with one end
 // on the floor; the truck stands at the middle, or waits on the left block where there was nothing to cross.
-export const OO9_BLOCK = { w: 28, h: 30 };
-const oo9Bridge = (d, holds, truck = true) => { const B = OO9_BRIDGES[d]; const mid = OO9_W / 2; const top = OO9_FLOOR - OO9_BLOCK.h; const lx = mid - B.gap / 2; const rx = mid + B.gap / 2; const half = OO9_STRIP / 2;
+export const OO9_BLOCK = { w: 24, h: 30 };
+const oo9Bridge = (d, holds, truck = true) => { const B = OO9_BRIDGES[d]; const mid = OO9_W / 2 - 2; const top = OO9_FLOOR - OO9_BLOCK.h; const lx = mid - B.gap / 2; const rx = mid + B.gap / 2; const half = OO9_STRIP / 2;
   const span = holds && B.gap >= OO9_STRIP ? B.gap / 2 + 6 : half; const bends = !holds && B.right === 'block' && B.gap < OO9_STRIP; const falls = !holds && !bends;
   const run = Math.sqrt(OO9_STRIP ** 2 - OO9_BLOCK.h ** 2); const ends = falls ? [[lx - 6, top], [Math.round(lx - 6 + run), OO9_FLOOR - 1]] : [[mid - span, top], [mid + span, top]]; const dip = bends ? 20 : 0;
-  const ball = B.right === 'ball'; const tx = falls ? lx - OO9_BLOCK.w / 2 : mid;
+  const ball = B.right === 'ball'; const tx = falls ? lx - OO9_BLOCK.w / 2 + 2 : mid;
   return [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }, { what: 'cube', k: 'left', x: lx - OO9_BLOCK.w / 2, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' },
-    ball ? { what: 'ball', x: falls ? OO9_W - 16 : rx + 11, y: OO9_FLOOR, r: OO9_BLOCK.h / 2, rolls: falls } : { what: 'cube', k: 'right', x: rx + OO9_BLOCK.w / 2, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' },
+    ball ? { what: 'ball', x: falls ? OO9_W - 21 : rx + 11, y: OO9_FLOOR, r: OO9_BLOCK.h / 2, rolls: falls } : { what: 'cube', k: 'right', x: rx + OO9_BLOCK.w / 2, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' },
     { what: 'strip', a: ends[0], b: ends[1], dip, fold: B.fold, side: 'back' }, ...(truck ? [{ what: 'truck', x: tx, y: falls ? top - 2 : top + dip - 2 }] : []), ...(B.fold ? [{ what: 'strip', a: ends[0], b: ends[1], dip, fold: true, side: 'front' }] : [])]; };
 // The changes: the strip with its sides folding up, the blocks moving closer, a block in place of the ball, and paint on the strip.
 const oo9Change = (c) => { const room = [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }];
-  if (c === 'fold') return [{ what: 'room' }, { what: 'sheet', fold: true, x: 75, y: 70 }, { what: 'arrow', x0: 38, y0: 84, x1: 38, y1: 56 }, { what: 'arrow', x0: 112, y0: 84, x1: 112, y1: 56 }];
+  if (c === 'fold') return [{ what: 'room' }, { what: 'sheet', fold: true, x: 72, y: 60 }, { what: 'arrow', x0: 36, y0: 44, x1: 36, y1: 10, k: 1.3 }, { what: 'arrow', x0: 110, y0: 98, x1: 110, y1: 64, k: 1.3 }];
   if (c === 'paint') return [{ what: 'room' }, { what: 'sheet', paint: true, x: 75, y: 70 }, { what: 'brush', x: 88, y: 60 }];
-  if (c === 'close') return [...room, { what: 'cube', k: 'left', x: 46, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' }, { what: 'cube', k: 'right', x: 104, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' }, { what: 'arrow', x0: 12, y0: 48, x1: 52, y1: 48 }, { what: 'arrow', x0: 138, y0: 48, x1: 98, y1: 48 }];
-  return [...room, { what: 'ball', x: 28, y: OO9_FLOOR, r: 15 }, { what: 'arrow', x0: 50, y0: 78, x1: 84, y1: 78 }, { what: 'cube', k: 'right', x: 112, y: OO9_FLOOR, tilt: 0, w: 34, h: 34, c: 'blue' }]; };
+  if (c === 'close') return [...room, { what: 'cube', k: 'left', x: 45, y: OO9_FLOOR, tilt: 0, w: 34, h: 38, c: 'blue' }, { what: 'cube', k: 'right', x: 101, y: OO9_FLOOR, tilt: 0, w: 34, h: 38, c: 'blue' }, { what: 'arrow', x0: 10, y0: 26, x1: 62, y1: 26, k: 1.5 }, { what: 'arrow', x0: 140, y0: 26, x1: 88, y1: 26, k: 1.5 }];
+  return [...room, { what: 'ball', x: 31, y: OO9_FLOOR, r: 23 }, { what: 'arrow', x0: 58, y0: 70, x1: 88, y1: 70, k: 1.4 }, { what: 'cube', k: 'right', x: 112, y: OO9_FLOOR, tilt: 0, w: 44, h: 46, c: 'blue' }]; };
 const oo9Step = (s) => (s === 'plan' ? [{ what: 'room' }, { what: 'paper', x: 72, y: 90, w: 104, h: 74 }, { what: 'crayon', x: 116, y: 52 }] : s === 'build' ? [...oo9Bridge('good', true, false), { what: 'arm', x: 111, y: 59 }] : [...oo9Bridge('good', true, false), { what: 'truck', x: 73, y: 50 }, { what: 'arm', x: 88, y: 41 }]);
 export const oo9Scene = (token) => { const s = oo9Read(token); if (!s) return null; const whole = (pieces) => ({ w: OO9_W, h: OO9_H, pieces, facts: s, token });
   if (s.kind === 'problem') return whole(oo9Problem(s.t, s.state));
   if (s.kind === 'bridge') return whole(oo9Bridge(s.d, s.holds));
   if (s.kind === 'change') return whole(oo9Change(s.c));
   if (s.kind === 'step') return whole(oo9Step(s.s));
-  if (s.kind === 'need') return whole(oo9Bridge('good', true, false).filter((p) => p.what !== 'strip').concat([{ what: 'truck', x: 33, y: OO9_FLOOR - OO9_BLOCK.h }]));
+  if (s.kind === 'need') return whole(oo9Bridge('good', true, false).filter((p) => p.what !== 'strip').concat([{ what: 'truck', x: 37, y: OO9_FLOOR - OO9_BLOCK.h }]));
   if (s.kind === 'steps') return { w: 316, h: 73.3, facts: s, token, bare: true, pieces: OO9_STEP.map((k, i) => ({ what: 'panel', at: [2 + i * 106, 2], k: 2 / 3, pieces: oo9Step(k) })) };
   const at = (t, x, y) => ({ what: 'thing', t, x, y: y + OO9_THINGS[t].h / 2, w: OO9_THINGS[t].w, h: OO9_THINGS[t].h });
   if (s.kind === 'thing') return { w: 72, h: 46, facts: s, token, bare: true, pieces: [at(s.t, 36, 23)] };
@@ -48106,9 +48106,12 @@ export const OO4_LIVES = {
   hen: ['egg', 'chick', 'hen'], butterfly: ['leafegg', 'caterpillar', 'chrysalis', 'butterfly'], sunflower: ['seed', 'sprout', 'sunflower'],
   person: ['baby-b', 'child-b', 'grownup-b', 'elder-b'], cat: ['kitten', 'cat'], dog: ['puppy', 'dog'], duck: ['duckling', 'duck'], cow: ['calf', 'cow'], woman: ['baby', 'grownup'] };
 export const OO4_TOYS = ['toycar', 'ball', 'teddy'];
-// The size of each thing, out of the 100 of its box (its feet on the box's foot).
-export const OO4_SIZE = { kitten: 62, cat: 94, puppy: 64, dog: 98, duckling: 66, duck: 98, calf: 72, cow: 100, chick: 54, hen: 96, baby: 52, grownup: 98, 'baby-b': 52, 'child-b': 74, 'grownup-b': 98, 'elder-b': 98,
-  seed: 44, sprout: 62, sunflower: 98, egg: 50, leafegg: 78, caterpillar: 80, chrysalis: 82, butterfly: 96, toycar: 66, teddy: 72, ball: 52 };
+// The size of each thing, out of the 100 of its box, its feet on the box's foot in a row and its middle at the box's middle alone. The little
+// ones are drawn about a third bigger since pass OO's screen read, where a baby was 28 pixels tall on a phone's tile and a seed 16 wide; a
+// grown one is still at least 1.3 times its little one (a person, with a baby, a child and a grown-up in one row, at least 1.19 a step), and
+// each step of a life as big as the last or bigger.
+export const OO4_SIZE = { kitten: 72, cat: 96, puppy: 74, dog: 98, duckling: 75, duck: 98, calf: 75, cow: 98, chick: 72, hen: 96, baby: 70, grownup: 98, 'baby-b': 68, 'child-b': 82, 'grownup-b': 98, 'elder-b': 98,
+  seed: 62, sprout: 74, sunflower: 98, egg: 60, leafegg: 78, caterpillar: 80, chrysalis: 82, butterfly: 96, toycar: 72, teddy: 76, ball: 62 };
 const oo4Has = (a, t) => a.includes(t);
 export const oo4LifeOf = (s) => Object.keys(OO4_LIVES).find((k) => oo4Has(OO4_LIVES[k], s)) || null;
 // A token read: how it is laid out (one, row or then) and the things in it, or null for one the screen does not draw.
@@ -48312,11 +48315,22 @@ export const oo5Facts = (token) => { const s = oo5Read(token); if (!s) return nu
 // The pieces of a picture, in drawing order, each with its place. A scene is 140 wide and 100 high (a pet eating 124), a thing, a plant or an
 // animal alone 100 by 100, a row or a set
 // one cell of 100 a thing. The floor is at 84 in every one, so a thing never floats in one picture and stands in the next.
+// No tile tells its answer by its ground or its width (pass OO's screen read: the living things stood on a floor and the toys on plain
+// paper, and the pet that eats was a wide tile beside a square one, so a child was right with no idea of what lives or who is busy). A toy
+// of pre-K 3 always stands in the same room as the pets; and beside gives a question's answer tiles, so a rock, a block or a toy car next to
+// a living thing stands on the ground too, while next to the needs, which are plain, it is plain, and the tiles of one question are all as
+// wide as its widest.
 const OO5_FLOOR = 84;
+const OO5_STANDS = { ball: 53, toydog: 47, teddy: 50, toycar: 57, block: 50, rock: 58 };   // the middle of each, so its foot is on the floor
+const OO5_ROW_K = { 4: 0.92, 5: 0.84 };   // a row of four or five drawn a little smaller, with air between its things and inside its frame
 const oo5Cell = (t, x) => (t === 'gap' ? { what: 'gap', at: [x, 50] } : t === 'plant' ? { what: 'plant', at: [x, OO5_FLOOR], how: 'wet' } : OO5_WILD.includes(t) ? { what: 'who', who: t, pose: 'awake', at: [x, OO5_FLOOR] } : { what: t, at: [x, 50] });
-export const oo5Scene = (token) => { const s = oo5Read(token); if (!s) return null; const out = (w, back, pieces) => ({ w, h: 100, back, pieces, token });
+export const oo5Scene = (token, beside = null) => { const own = oo5Lay(token, beside); const all = own && beside ? beside.map((c) => oo5Lay(oo5Of(c), beside)).filter(Boolean) : []; const w = own ? Math.max(own.w, ...all.map((x) => x.w)) : 0;
+  return own && w > own.w ? { ...own, w, pieces: own.pieces.map((p) => ({ ...p, at: [p.at[0] + (w - own.w) / 2, p.at[1]] })) } : own; };
+// One picture laid out at its own width; beside is null for a lesson's or a question's own picture.
+function oo5Lay(token, beside) { const s = oo5Read(token); if (!s) return null; const out = (w, back, pieces) => ({ w, h: 100, back, pieces, token });
   const F = OO5_FLOOR;
-  if (s.kind === 'thing') return out(100, OO5_SHELTERS.includes(s.t) ? 'grass' : 'plain', [{ what: s.t, at: [50, 50] }]);
+  if (s.kind === 'thing') { const stands = OO5_TOYS.includes(s.t) || (OO5_NOT_LIVING.includes(s.t) && (beside || []).some((c) => ['plant', 'alone'].includes((oo5Read(oo5Of(c)) || {}).kind)));
+    return stands ? out(100, 'room', [{ what: s.t, at: [50, OO5_STANDS[s.t]] }]) : out(100, OO5_SHELTERS.includes(s.t) ? 'grass' : 'plain', [{ what: s.t, at: [50, 50] }]); }
   if (s.kind === 'plant') return s.how === 'pour' ? out(140, 'room', [{ what: 'plant', at: [52, F], how: 'wet' }, { what: 'can', at: [100, 34] }])
     : s.how === 'sun' ? out(140, 'grass', [{ what: 'sunlight', at: [112, 24], to: [58, 40] }, { what: 'plant', at: [52, F], how: 'wet' }]) : out(100, 'room', [{ what: 'plant', at: [50, F], how: s.how }]);
   if (s.kind === 'bowls') return out(140, 'room', [{ what: 'who', who: s.who, pose: s.how === 'sleepy' ? 'sleepy' : 'awake', at: [40, F - 8] }, { what: 'bowl', of: 'food', full: s.food, at: [92, F + 6] }, { what: 'bowl', of: 'water', full: s.water, at: [121, F + 6] }]);
@@ -48326,7 +48340,7 @@ export const oo5Scene = (token) => { const s = oo5Read(token); if (!s) return nu
     const pose = x === 'child' ? s.how : s.how === 'air' ? 'awake' : 'down'; const at = [s.how === 'air' && x !== 'child' ? 48 : 54, F];
     return out(140, x === 'dog' || x === 'child' ? 'room' : 'grass', [{ what: 'who', who: x, pose, at }, ...(s.how === 'air' ? [{ what: 'breath', at: x === 'child' ? [84, 46] : [100, F - (x === 'bird' ? 33 : 40)] }] : x === 'child' ? [] : s.how === 'drink' ? [x === 'dog' ? { what: 'bowl', of: 'water', full: true, at: [102, F + 4] } : { what: 'pool', at: [106, F + 6] }] : [x === 'dog' ? { what: 'bowl', of: 'food', full: true, at: [102, F + 4] } : { what: 'berries', at: [106, F + 2] }])]); }
   const cells = s.kind === 'row' ? [s.who, ...s.cells] : s.things;
-  return { ...out(cells.length * 100, 'plain', cells.map((t, i) => oo5Cell(t, i * 100 + 50))), cells: cells.length, row: s.kind === 'row' }; };
+  return { ...out(cells.length * 100, 'plain', cells.map((t, i) => oo5Cell(t, i * 100 + 50))), cells: cells.length, row: s.kind === 'row', k: OO5_ROW_K[cells.length] || 1 }; }
 // A tile or a picture said as its lines say it (describeChoice, and a screen reader).
 const OO5_NAMED = { jug: 'the water', scoop: 'the food', bed: 'the soft bed', wash: 'two hands washing with soap', water: 'the water', food: 'the food', air: 'the air', light: 'the light', nest: 'the nest', den: 'the den', doghouse: 'the doghouse', house: 'the house',
   rock: 'the rock', block: 'the block', ball: 'the ball', toycar: 'the toy car', toydog: 'the toy dog', teddy: 'the teddy bear', plant: 'the plant', gap: 'an empty space' };

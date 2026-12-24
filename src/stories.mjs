@@ -14854,6 +14854,10 @@ export const COLOR_PAGES = {
   'lets-pretend': ['D425', 'A big open cardboard box on a rug with a banana, a wooden spoon and a round plate on the floor beside it, drawn as an outline to color'],
   'act-out-our-story': ['D426', 'An elephant standing on a sandy beach while a hat with a wide brim blows away in the wind above it, two waves of the sea behind, drawn as an outline to color'],
   'look-it-up-together': ['D427', 'A big open book with an otter on one page and a fish on the other, and a tall flower in a pot beside the book, drawn as an outline to color'],
+  // Pass PP (engineer PC1): Run, jump, climb and pedal's jump, both feet up, with a ball and a trike; and Keep your balance's statue, arms
+  // out and eyes on a star, with a wide base and a small one beside it.
+  'run-jump-climb': ['D428', 'A child jumping over one line on the ground with both feet up in the air, and a round ball and a trike standing beside the child, drawn as an outline to color'],
+  'balance-and-hop': ['D429', 'A child standing on one foot with both arms held out to the sides, one star on the wall, and a wide block lying down beside a tall block standing up, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

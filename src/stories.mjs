@@ -11480,7 +11480,7 @@ STORIES['run-jump-climb'] = {
     'He stood as straight as a stick, and he jumped. Thump! His feet hit the ground hard, and the bump went right up to his teeth.',
     'Nando jumped back over with his legs straight again. Thump! That landing was hard too, and he rubbed his knees.',
     'His aunt sat close by on the back step. That was a big thump, she said. What could you try?',
-    'Nando looked down at his legs, which had been as stiff as two sticks. What if they were bendy?',
+    'Nando looked down at his legs, which had been as stiff as two sticks. What if they were bendy? he said.',
     'So he bent his knees, way down low, to get ready. Then he jumped, and both feet went up in the air!',
     'He landed on both feet, and this time he bent his knees again. No thump at all, and his landing was soft!',
     'Bendy knees! shouted Nando. I bend them before I jump, and I bend them again when I land!',
@@ -11492,7 +11492,7 @@ STORIES['run-jump-climb'] = {
     '[calmly] He stood as straight as a stick, and he jumped. [a heavy thump] Thump! [surprised] His feet hit the ground hard, and the bump went right up to his teeth.',
     '[calmly] Nando jumped back over with his legs straight again. Thump! [gently] That landing was hard too, and he rubbed his knees.',
     '[calmly] His aunt sat close by on the back step. [in a low, easy voice, kindly] That was a big thump, she said. What could you try?',
-    '[pause] [slowly] Nando looked down at his legs, which had been as stiff as two sticks. [curious] What if they were bendy?',
+    '[pause] [slowly] Nando looked down at his legs, which had been as stiff as two sticks. [in a big, bouncy voice, curious] What if they were bendy? he said.',
     '[calmly] So he bent his knees, way down low, to get ready. [cheerful] Then he jumped, and both feet went up in the air!',
     '[calmly] He landed on both feet, and this time he bent his knees again. [delighted] No thump at all, and his landing was soft!',
     '[in a big, bouncy voice, joyful] Bendy knees! shouted Nando. I bend them before I jump, and I bend them again when I land!',
@@ -11533,38 +11533,40 @@ STORIES['balance-and-hop'] = {
     '[slowly, warmly] What touches the ground is called the base. A wide base is harder to tip over.',
   ],
 };
-// Pass PP (writer WC). Grandma's good morning moves (move-in-order): watch first, to the very end, say the moves and
-// then do them in the same order, and a mix-up is all right, the lesson's idea in a new scene (the lesson's own child is
-// Danika, with her mom). Pilar finds out herself that her hands were too busy for her eyes, and it is her grandma who
-// mixes up the order at the end, met kindly. The moves are four of the lesson's five, each the same on both sides of the
-// body. Pilar is a one-off of this story.
+// Pass PP (writer WC; made anew by fixer FS2 in round one, from reader ROS2's S1). Grandma's special hello (move-in-order):
+// watch first, to the very end, say the moves and then do them in the same order, and a mix-up is all right, the lesson's
+// idea in a new scene (the lesson's own child is Danika, with her mom). The trouble is the order and not a hurry: Pilar
+// does both moves and still does not match, she and her grandma laugh, and she finds out herself, by watching to the very
+// end, that she did the hug first. The story it replaces, Grandma's good morning moves, told Quick feet, slow drum again
+// three lessons on in the same course (a grandma leads, a child goes as fast as she can, a busy part of the body is in the
+// way, then this time she only watched), and its second picture was the lesson's own painting with other people. The moves
+// are two of the lesson's five, each the same on both sides of the body. Hello, not secret: there are no secrets between a
+// grown-up and a small child. Pilar is a one-off of this story.
 STORIES['move-in-order'] = {
-  about: 'a grandma\'s two good morning moves, a girl in too much of a hurry to see the second one, and what her hands do while she watches',
-  more: [{ serial: 'S4743', after: 1, alt: 'The grandma with both arms up high and the girl throwing her arms up high too, as fast as she can' }, { serial: 'S4744', after: 3, alt: 'The girl flopped down on the kitchen rug with her chin in her hands, her grandma bending down beside her with a kind face' }, { serial: 'S4745', after: 4, alt: 'The girl standing with her hands tucked under her arms, watching her grandma closely' }, { serial: 'S4746', after: 6, alt: 'The girl giving herself a big, tight hug with a smile, her grandma clapping beside her' }],
-  title: 'Grandma\'s good morning moves', art: 'S4742', cast: [],
-  alt: 'A small girl looking up at her grandma, who stretches with her hands on her hips in a bright kitchen in the morning',
+  about: 'a grandma\'s hello made of two moves, a girl who does them both and still does not match, and what she sees when she watches to the very end',
+  more: [{ serial: 'S4743', after: 1, alt: 'The grandma giving herself a big hug and smiling at the girl, who smiles back with her hands together' }, { serial: 'S4744', after: 3, alt: 'The grandma hugging herself and the girl with both arms out wide, the two of them laughing' }, { serial: 'S4745', after: 4, alt: 'The girl standing still with her hands at her sides, watching her grandma, who holds both arms out wide' }, { serial: 'S4746', after: 6, alt: 'The girl and her grandma side by side, each giving herself a big hug, smiling at each other' }],
+  title: 'Grandma\'s special hello', art: 'S4742', cast: [],
+  alt: 'A small girl looking up at her grandma, who holds both arms out wide on a round rug in a bright kitchen',
   words: [
-    'Every morning, Grandma did her two good morning moves in the kitchen. Today Pilar wanted to do them right along with her.',
-    'Grandma put her arms up high. Pilar put her arms up high too, as fast as she could!',
-    'But Grandma had already done her next move, and Pilar had missed it. What came after arms up high? She did not know.',
-    'They tried again, and Pilar went even faster. She missed it again, and she flopped down on the rug.',
-    'Pilar looked at her busy hands. She tucked them under her arms to keep them still, and this time she only watched.',
-    'Grandma put her arms up high. Next she gave herself a big hug, and then she stopped.',
-    'Up, and then hug! said Pilar. She put her arms up high, and she hugged herself tight.',
-    'Now you go first, said Grandma. So Pilar touched her toes and put her hands on her head, and Grandma mixed them up.',
-    'That is all right, Grandma, said Pilar. Watch me one more time!',
+    'Grandma had a special hello, and today she showed it to Pilar. It had two moves, one after the other.',
+    'Grandma held her arms out wide, and then she gave herself a big hug. Hello, Pilar! she said.',
+    'Now we do it together, said Grandma. So Pilar gave herself a big hug, and then she held her arms out wide.',
+    'But Grandma was hugging while Pilar\'s arms were wide, and they both began to laugh. It was not the same, said Pilar. I did both moves!',
+    'Grandma did not say what was wrong. She did her hello again, and this time Pilar stood still and watched until the very end.',
+    'Wide, and then hug! said Pilar. I did the hug first!',
+    'So she held her arms out wide, and then she gave herself a big hug. Now the two of them moved together, wide and then hug.',
+    'That evening Dad came home from work. Watch first, Dad! said Pilar, and she showed him the special hello.',
     'First watch, and then do! We do the same moves in the same order.',
   ],
   audio: [
-    '[warmly] Every morning, Grandma did her two good morning moves in the kitchen. [calmly] Today Pilar wanted to do them right along with her.',
-    '[calmly] Grandma put her arms up high. [cheerful] Pilar put her arms up high too, as fast as she could!',
-    '[calmly] But Grandma had already done her next move, and Pilar had missed it. [puzzled] What came after arms up high? She did not know.',
-    '[calmly] They tried again, and Pilar went even faster. [gently] She missed it again, and she flopped down on the rug.',
-    '[pause] [slowly] Pilar looked at her busy hands. [calmly] She tucked them under her arms to keep them still, and this time she only watched.',
-    '[calmly] Grandma put her arms up high. [slowly] Next she gave herself a big hug, and then she stopped.',
-    '[in a small, sunny voice, delighted] Up, and then hug! said Pilar. [calmly] She put her arms up high, and she hugged herself tight.',
-    '[in a bright, crackly voice, cheerful] Now you go first, said Grandma. [calmly] So Pilar touched her toes and put her hands on her head, [playful] and Grandma mixed them up.',
-    '[in a small, sunny voice, kindly] That is all right, Grandma, said Pilar. Watch me one more time!',
+    '[warmly] Grandma had a special hello, and today she showed it to Pilar. [calmly] It had two moves, one after the other.',
+    '[calmly] Grandma held her arms out wide, and then she gave herself a big hug. [in a bright, crackly voice, cheerful] Hello, Pilar! she said.',
+    '[in a bright, crackly voice, cheerful] Now we do it together, said Grandma. [calmly] So Pilar gave herself a big hug, and then she held her arms out wide.',
+    '[playful] But Grandma was hugging while Pilar\'s arms were wide, and they both began to laugh. [in a small, sunny voice, puzzled] It was not the same, said Pilar. I did both moves!',
+    '[pause] [calmly] Grandma did not say what was wrong. [slowly] She did her hello again, and this time Pilar stood still and watched until the very end.',
+    '[in a small, sunny voice, delighted] Wide, and then hug! said Pilar. I did the hug first!',
+    '[calmly] So she held her arms out wide, and then she gave herself a big hug. [cheerful] Now the two of them moved together, wide and then hug.',
+    '[warmly] That evening Dad came home from work. [in a small, sunny voice, cheerful] Watch first, Dad! said Pilar, [calmly] and she showed him the special hello.',
     '[slowly, warmly] First watch, and then do! We do the same moves in the same order.',
   ],
 };
@@ -11580,26 +11582,26 @@ STORIES['one-move-then-the-next'] = {
   title: 'The star stamp', art: 'S4747', cast: [],
   alt: 'A small boy at a low table with a star stamp in his hand, a red ink pad and a sheet of white paper in front of him, his mom on the sofa',
   words: [
-    'Florian had a new star stamp, a red ink pad and a sheet of paper. He wanted a big red star for the door of his room.',
+    'Florian had a new star stamp, a red ink pad and some white paper. He wanted a big red star for the door of his room.',
     'He pressed the stamp hard on the paper, and he lifted it up. No star! The paper was as white as before.',
     'Florian pressed harder, with both hands. He lifted the stamp, and there was still no star.',
     'Mom looked over from the sofa. What does the paper tell you? she asked.',
-    'Florian looked at the white paper, and then he turned the stamp over. It was dry! I missed a move, he said, because the ink comes first.',
+    'Florian looked at the white paper, and then he turned the stamp over. It was dry! The ink comes first, he said, and I missed that move!',
     'So he pressed the stamp on the ink pad, and he pressed it on the paper. But his hand slid when he lifted it, and he got a long red smear.',
     'The smear tells me too, said Florian. I have to lift it straight up, and I have to go slowly.',
-    'Ink, press, and lift slowly. This time, a bright red star sat in the middle of the paper!',
+    'He took a clean sheet. Ink, press, and lift slowly. This time, a bright red star sat right in the middle!',
     'Florian and Mom taped the star to his door.',
     'One move gets the next one ready, so we do the moves in order.',
   ],
   audio: [
-    '[warmly] Florian had a new star stamp, a red ink pad and a sheet of paper. [calmly] He wanted a big red star for the door of his room.',
+    '[warmly] Florian had a new star stamp, a red ink pad and some white paper. [calmly] He wanted a big red star for the door of his room.',
     '[calmly] He pressed the stamp hard on the paper, and he lifted it up. [surprised] No star! The paper was as white as before.',
     '[calmly] Florian pressed harder, with both hands. [puzzled] He lifted the stamp, and there was still no star.',
     '[calmly] Mom looked over from the sofa. [in a soft, steady voice, curious] What does the paper tell you? she asked.',
-    '[pause] [slowly] Florian looked at the white paper, and then he turned the stamp over. [surprised] It was dry! [in a light, eager voice, thoughtful] I missed a move, he said, because the ink comes first.',
+    '[pause] [slowly] Florian looked at the white paper, and then he turned the stamp over. [surprised] It was dry! [in a light, eager voice, thoughtful] The ink comes first, he said, and I missed that move!',
     '[calmly] So he pressed the stamp on the ink pad, and he pressed it on the paper. [gently] But his hand slid when he lifted it, and he got a long red smear.',
     '[in a light, eager voice, thoughtful] The smear tells me too, said Florian. I have to lift it straight up, and I have to go slowly.',
-    '[slowly] Ink, press, and lift slowly. [delighted] This time, a bright red star sat in the middle of the paper!',
+    '[calmly] He took a clean sheet. [slowly] Ink, press, and lift slowly. [delighted] This time, a bright red star sat right in the middle!',
     '[warmly] Florian and Mom taped the star to his door.',
     '[slowly, warmly] One move gets the next one ready, so we do the moves in order.',
   ],
@@ -11607,11 +11609,12 @@ STORIES['one-move-then-the-next'] = {
 // Pass PP (writer WC). Rumble, rumble (food-that-helps-me-grow): a body tells what it needs with no words, a rumbly
 // tummy for food, wiggly legs for moving and a dry mouth for water, the lesson's idea in a new scene (the lesson's own
 // child is Kiran, with his grandma). Jacinta reads all three herself. That nothing is fun on an empty tummy is only what
-// happens to her, never said as a fact. Cares: rice and beans cooked soft and a drink of water, no food called good or
+// happens to her, never said as a fact. Cares: a scrambled egg, warm bread and a drink of water (until round one rice and
+// soft beans, the meal of the lesson's own painting, P313), no food called good or
 // bad, nothing on a choking list, and nothing said of anybody's size. Jacinta is a one-off of this story.
 STORIES['food-that-helps-me-grow'] = {
   about: 'a day when nothing is fun, a rumble that is not a truck, and a girl who works out what her body is telling her',
-  more: [{ serial: 'S4753', after: 1, alt: 'The girl standing at a low window and looking out, one hand on the glass, her dad behind her at the counter' }, { serial: 'S4754', after: 3, alt: 'The girl with both hands on her tummy, looking up at her dad with wide eyes' }, { serial: 'S4755', after: 4, alt: 'The girl eating rice and soft beans from a bowl with a spoon, her dad sitting beside her' }, { serial: 'S4756', after: 7, alt: 'The girl and her dad dancing in the kitchen with their arms up, both laughing' }],
+  more: [{ serial: 'S4753', after: 1, alt: 'The girl standing at a low window and looking out, one hand on the glass, her dad behind her at the counter' }, { serial: 'S4754', after: 3, alt: 'The girl with both hands on her tummy, looking up at her dad with wide eyes' }, { serial: 'S4755', after: 4, alt: 'The girl eating scrambled egg from a plate with a fork, one slice of bread on the plate, her dad sitting beside her' }, { serial: 'S4756', after: 7, alt: 'The girl and her dad dancing in the kitchen with their arms up, both laughing' }],
   title: 'Rumble, rumble', art: 'S4752', cast: [],
   alt: 'A small girl at a kitchen table pushing a big wooden puzzle away with both hands, her toy bear and some big blocks beside her, her dad at the counter',
   words: [
@@ -11619,7 +11622,7 @@ STORIES['food-that-helps-me-grow'] = {
     'Rumble, rumble. What was that? Jacinta looked out the window for a big truck, but the street was empty.',
     'Rumble, rumble! She put both hands on her tummy, and she felt it rumble under them.',
     'Dad, it is my tummy! she said. It feels empty, and it is telling me something. I am hungry!',
-    'So Dad warmed some rice and soft beans, and Jacinta ate them all up. Her tummy grew quiet, and the puzzle was fun again.',
+    'So Dad scrambled an egg and warmed some bread, and Jacinta ate it all up. Her tummy grew quiet, and the puzzle was fun again.',
     'After a long while, her legs began to feel wiggly. They kicked under the table, and they would not hold still.',
     'Jacinta laughed. Now my legs are telling me something, she said. They say, let\'s move!',
     'Dad put on some music, and the two of them danced all around the kitchen.',
@@ -11631,7 +11634,7 @@ STORIES['food-that-helps-me-grow'] = {
     '[a low tummy rumble] Rumble, rumble. [curious] What was that? [calmly] Jacinta looked out the window for a big truck, but the street was empty.',
     '[playful] Rumble, rumble! [calmly] She put both hands on her tummy, and she felt it rumble under them.',
     '[pause] [in a small, husky voice, surprised] Dad, it is my tummy! she said. It feels empty, and it is telling me something. [in a small, husky voice, sure of herself] I am hungry!',
-    '[calmly] So Dad warmed some rice and soft beans, and Jacinta ate them all up. [warmly] Her tummy grew quiet, and the puzzle was fun again.',
+    '[calmly] So Dad scrambled an egg and warmed some bread, and Jacinta ate it all up. [warmly] Her tummy grew quiet, and the puzzle was fun again.',
     '[calmly] After a long while, her legs began to feel wiggly. [playful] They kicked under the table, and they would not hold still.',
     '[calmly] Jacinta laughed. [in a small, husky voice, delighted] Now my legs are telling me something, she said. They say, let\'s move!',
     '[cheerful] Dad put on some music, and the two of them danced all around the kitchen.',
@@ -11644,33 +11647,34 @@ STORIES['food-that-helps-me-grow'] = {
 // in a new scene (the lesson's own child is Jolie, with her dad). Lazaro counts the jobs himself: bread and rice are one
 // job, and an orange, an egg and yogurt bring three more, so four. His grandma says the one fact about the heart, and
 // the lesson's own line ends the story. Cares: no food is called bad and the bread stays in the box, the orange is cut
-// up small by his grandma, no nut, his grandma beside him at the park, and water after play. Lazaro is a one-off of this
-// story.
+// up small by his grandma, no nut, his grandma beside him at the park, and water after play. Round one (reader ROS2's
+// S7): the box held bread, rice and more bread, so a child could hear the same food again as the fault, where the lesson's
+// one-job lunch is two foods of one job; and Lazaro now says the find himself. Lazaro is a one-off of this story.
 STORIES['good-food-and-moving'] = {
-  about: 'a lunch box of bread, rice and more bread, a scrape on a knee, and a heart that thumps after a run in the park',
+  about: 'a lunch box of bread and rice, a scrape on a knee, and a heart that thumps after a run in the park',
   more: [{ serial: 'S4758', after: 1, alt: 'His grandma bending to peek inside the lunch box, the boy holding its lid and looking up at her' }, { serial: 'S4759', after: 3, alt: 'The boy looking down at a small scrape on his knee and pointing at it with one finger, his grandma beside him' }, { serial: 'S4760', after: 4, alt: 'The boy setting a little tub of orange pieces into the lunch box beside an egg, a cup of yogurt, bread and rice, his grandma smiling' }, { serial: 'S4761', after: 7, alt: 'The boy standing on the grass in the park with one hand on his chest and his eyes wide, a ball at his feet, his grandma beside him' }],
   title: 'Lazaro\'s lunch box', art: 'S4757', cast: [],
-  alt: 'A small boy at a kitchen table putting a slice of bread into an open lunch box that has bread and rice in it, his grandma beside him',
+  alt: 'A small boy at a kitchen table putting a slice of bread into an open lunch box that has a tub of rice in it, his grandma beside him',
   words: [
-    'Lazaro was packing his own lunch for the park. He put in bread, then rice, and then more bread, and he shut the lid.',
+    'Lazaro was packing his own lunch for the park. He put in some bread and a tub of rice, and he shut the lid.',
     'Grandma peeked inside. That looks tasty, she said. What big jobs will your lunch do?',
-    'Bread gives me energy to run, said Lazaro, and rice gives me energy too. He stopped. That was one big job, over and over!',
+    'Bread gives me energy to run, said Lazaro, and rice gives me energy too. He stopped. That is one big job, not two! he said.',
     'He looked down at the scrape on his knee. My lunch has nothing to help my scrape heal, he said.',
-    'So he took out some bread, and he put in an orange that Grandma cut up small. Next came an egg for strong muscles and yogurt for strong bones.',
+    'So he made room for an orange, and Grandma cut it into small pieces for him. Next came an egg for strong muscles and yogurt for strong bones.',
     'Now my lunch does four big jobs! said Lazaro.',
-    'At the park they ate every bit. Then Lazaro kicked his ball across the grass, and he ran after it again and again.',
+    'At the park they ate their lunch. Then Lazaro kicked his ball across the grass, and he ran after it again and again.',
     'He stopped and put a hand on his chest. Thump, thump, thump! Grandma, my heart is beating so fast! he said.',
     'That helps it get strong, said Grandma. She handed him his water.',
     'Different foods do different jobs, so we eat many kinds. A heart is a muscle, and moving helps it get strong.',
   ],
   audio: [
-    '[warmly] Lazaro was packing his own lunch for the park. [calmly] He put in bread, then rice, and then more bread, and he shut the lid.',
+    '[warmly] Lazaro was packing his own lunch for the park. [calmly] He put in some bread and a tub of rice, and he shut the lid.',
     '[calmly] Grandma peeked inside. [in a warm, creaky voice, kindly] That looks tasty, she said. What big jobs will your lunch do?',
-    '[in a quick, proud voice, sure of himself] Bread gives me energy to run, said Lazaro, and rice gives me energy too. [pause] [calmly] He stopped. [surprised] That was one big job, over and over!',
+    '[in a quick, proud voice, sure of himself] Bread gives me energy to run, said Lazaro, and rice gives me energy too. [pause] [calmly] He stopped. [in a quick, proud voice, surprised] That is one big job, not two! he said.',
     '[calmly] He looked down at the scrape on his knee. [in a quick, proud voice, thoughtful] My lunch has nothing to help my scrape heal, he said.',
-    '[calmly] So he took out some bread, and he put in an orange that Grandma cut up small. Next came an egg for strong muscles and yogurt for strong bones.',
+    '[calmly] So he made room for an orange, and Grandma cut it into small pieces for him. Next came an egg for strong muscles and yogurt for strong bones.',
     '[in a quick, proud voice, delighted] Now my lunch does four big jobs! said Lazaro.',
-    '[warmly] At the park they ate every bit. [cheerful] Then Lazaro kicked his ball across the grass, and he ran after it again and again.',
+    '[warmly] At the park they ate their lunch. [cheerful] Then Lazaro kicked his ball across the grass, and he ran after it again and again.',
     '[calmly] He stopped and put a hand on his chest. Thump, thump, thump! [in a quick, proud voice, amazed] Grandma, my heart is beating so fast! he said.',
     '[in a warm, creaky voice, gently] That helps it get strong, said Grandma. [calmly] She handed him his water.',
     '[slowly, warmly] Different foods do different jobs, so we eat many kinds. A heart is a muscle, and moving helps it get strong.',
@@ -11712,20 +11716,21 @@ STORIES['clean-and-healthy'] = {
     '[slowly, warmly] Germs are too small to see. So we do every step, even when our hands look clean.',
   ],
 };
-// Pass PP (writer WC). The hand in her lap (strong-little-hands): one hand works and the other hand holds, since two
+// Pass PP (writer WC). The sun with a tail (strong-little-hands; until round one The hand in her lap, a title that gave
+// away what Ulrika finds, as its about line and its cover did): one hand works and the other hand holds, since two
 // hands do two different jobs, the lesson's idea in a new scene and then in the lesson's own jar (the lesson's own child
 // is Marek, with his grandma). Ulrika notices her resting hand herself, and nobody tells her. No hand is called right or
 // left, and none is called lazy. Cares: a fat crayon, a big paint jar with a wide lid, her grandpa beside her. Ulrika is
 // a one-off of this story.
 STORIES['strong-little-hands'] = {
-  about: 'a yellow sun whose paper keeps sliding away, a hand lying in a lap, and a paint jar that turns with its lid',
-  more: [{ serial: 'S4768', after: 1, alt: 'The girl frowning at her paper, where the yellow sun has a long yellow tail, her grandpa looking over his book' }, { serial: 'S4769', after: 3, alt: 'The girl looking down at her other hand, which lies open in her lap, the crayon still in her first hand' }, { serial: 'S4770', after: 5, alt: 'The girl holding the paper flat with one hand and coloring the sun with the other, smiling, her grandpa smiling too' }, { serial: 'S4771', after: 7, alt: 'The girl holding a big jar of blue paint still with one hand and lifting its wide lid off with the other, her grandpa clapping' }],
-  title: 'The hand in her lap', art: 'S4767', cast: [],
+  about: 'a yellow sun with a long yellow tail, a paper that will not stay, and a paint jar that turns with its lid',
+  more: [{ serial: 'S4768', after: 1, alt: 'The girl frowning at her paper, where the yellow sun has a long yellow tail, her grandpa looking over his book' }, { serial: 'S4769', after: 3, alt: 'The girl looking down at her other hand, which lies open in her lap, the crayon still in her first hand' }, { serial: 'S4770', after: 5, alt: 'The girl holding the paper flat with one hand and coloring the sun with the other, smiling, her grandpa smiling too' }, { serial: 'S4771', after: 7, alt: 'The girl holding a big jar of blue paint still with one hand and lifting its wide lid off with the other, her grandpa smiling wide' }],
+  title: 'The sun with a tail', art: 'S4767', cast: [],
   alt: 'A small girl coloring a big yellow sun on a sheet of paper at a table, the paper sliding away under her crayon, her grandpa reading a book beside her',
   words: [
     'Ulrika was coloring a big yellow sun for Grandpa, who sat reading beside her. Every time she pushed her crayon, the paper slid away across the table.',
     'She pulled it back, and she colored harder. Away it slid again, and her sun got a long yellow tail.',
-    'Hold still, paper! said Ulrika. But the paper did not listen.',
+    'Stay there, paper! said Ulrika. But the paper did not listen.',
     'Then Ulrika saw her other hand, which was lying in her lap. It was not doing one thing!',
     'You can help! she told it. She put that hand flat on the paper, and she colored with her crayon.',
     'The paper stayed right where it was. One hand worked, and the other hand held!',
@@ -11736,7 +11741,7 @@ STORIES['strong-little-hands'] = {
   audio: [
     '[warmly] Ulrika was coloring a big yellow sun for Grandpa, who sat reading beside her. [calmly] Every time she pushed her crayon, the paper slid away across the table.',
     '[calmly] She pulled it back, and she colored harder. [gently] Away it slid again, and her sun got a long yellow tail.',
-    '[in a high, firm voice, frustrated] Hold still, paper! said Ulrika. [calmly] But the paper did not listen.',
+    '[in a high, firm voice, frustrated] Stay there, paper! said Ulrika. [calmly] But the paper did not listen.',
     '[pause] [slowly] Then Ulrika saw her other hand, which was lying in her lap. [curious] It was not doing one thing!',
     '[in a high, firm voice, playful] You can help! she told it. [calmly] She put that hand flat on the paper, and she colored with her crayon.',
     '[calmly] The paper stayed right where it was. [delighted] One hand worked, and the other hand held!',
@@ -11748,7 +11753,8 @@ STORIES['strong-little-hands'] = {
 // Pass PP (writer WC). Before Grandma says it (healthy-every-day): what just happened, or what comes next, tells us when
 // to wash our hands and when to brush our teeth, so nobody has to say it, the lesson's idea in a new scene (the lesson's
 // own child is Sanjay, with his mom). Hamza guesses how his grandma knows, tries it, and it works three times: after he
-// pets a dog, before a sandwich, and in his pajamas. He brushes after breakfast in the morning, as the lesson does.
+// pets a dog, before a sandwich, and in his pajamas. He brushes in the morning, after breakfast, when his grandma calls
+// it (the lesson's own morning brush is told by the sun coming up, and Clean and healthy brushes after breakfast).
 // Forgetting once is met kindly. Cares: his grandma's own calm dog with his grandma beside him, and his grandma beside
 // him at each sink. Hamza is a one-off of this story.
 STORIES['healthy-every-day'] = {
@@ -11764,7 +11770,7 @@ STORIES['healthy-every-day'] = {
     'Later, Hamza petted Grandma\'s dog. What did I just do? he whispered. I petted a dog, so I wash my hands!',
     'Grandma opened her mouth to remind him, but he was already at the sink with the soap.',
     'At lunchtime he stopped beside the table. What comes next? he asked himself. A sandwich comes next, so I wash first!',
-    'That night Hamza put on his pajamas, and he marched off to find his toothbrush. Grandma had not said one word all afternoon.',
+    'That night Hamza put on his pajamas, and he marched off to find his toothbrush. Grandma had not reminded him one time since breakfast!',
     'What did I just do? What will I do next? That tells us when to wash our hands and when to brush our teeth!',
   ],
   audio: [
@@ -11775,7 +11781,7 @@ STORIES['healthy-every-day'] = {
     '[calmly] Later, Hamza petted Grandma\'s dog. [in a quick, quiet voice, whispering] What did I just do? he whispered. I petted a dog, so I wash my hands!',
     '[playful] Grandma opened her mouth to remind him, but he was already at the sink with the soap.',
     '[calmly] At lunchtime he stopped beside the table. [in a quick, quiet voice, thoughtful] What comes next? he asked himself. [in a quick, quiet voice, sure of himself] A sandwich comes next, so I wash first!',
-    '[warmly] That night Hamza put on his pajamas, and he marched off to find his toothbrush. [proud] Grandma had not said one word all afternoon.',
+    '[warmly] That night Hamza put on his pajamas, and he marched off to find his toothbrush. [proud] Grandma had not reminded him one time since breakfast!',
     '[slowly, warmly] What did I just do? What will I do next? That tells us when to wash our hands and when to brush our teeth!',
   ],
 };
@@ -13667,6 +13673,9 @@ STORIES['i-wonder'] = {
     'A finding question has an answer you can find. A wondering question you think about. And a stick can be a sword either way.',
   ],
 };
+// Pass PP (fixer FS2, round one): Miss Ruth no longer says that wanting is a wish, not a reason, words the lesson dropped
+// (wanting can be a reason for a choice of one's own); she says what the lesson now says, that when everyone is to go along,
+// because I want to is only a wish and does not tell the others why.
 STORIES['because-k'] = {
   about: 'a blue shirt that was not a reason, a wish that was not one either, and a class at the window',
   more: [{ serial: 'S3057', after: 1, alt: 'A class laughing with a boy in a blue shirt who is laughing too' }, { serial: 'S3058', after: 2, alt: 'A boy giving a real reason, the sun out the window, children ready to run' }, { serial: 'S3059', after: 3, alt: 'A girl saying because I want to, a teacher drawing a wish beside the word reason' }, { serial: 'S3060', after: 4, alt: 'A whole class at a window looking at a clear blue sky' }, { serial: 'S3061', after: 5, alt: 'A boy holding a card that says because, pointing out the window to look' }],
@@ -13676,7 +13685,7 @@ STORIES['because-k'] = {
     'Omar wanted to go outside, and he said so at circle time. Why should we go out, asked Miss Ruth. Because my shirt is blue, said Omar.',
     'Everyone laughed, and Omar laughed too, because his shirt really was blue. But that was not a reason, since it was not about going outside at all.',
     'Try again, said Miss Ruth. Omar thought. Because the sun is out, he said, and we can run. That is a reason, she said. It is about going outside, and it is true.',
-    'Then Lila said we should go out because she wanted to. Miss Ruth smiled and said that wanting is a wish, not a reason. A reason has to be about the thing.',
+    'Then Lila said we should all go out because she wanted to. Miss Ruth smiled and said that this was only a wish. It did not tell the others why they should go too. A reason has to be about the thing.',
     'Omar had one more reason, and he said it would not rain. How do you know, asked Miss Ruth. Omar did not know, so the whole class walked to the window and looked out at the day. The sky was clear and blue, like a shirt.',
     'A reason is what comes after because, and it has to be about the thing. When you do not know, go and look.',
   ],
@@ -13903,7 +13912,7 @@ STORIES['remember-it'] = {
   words: [
     'Mina could not remember her phone number. Ten numbers is a lot. Her dad said the brain holds only a few things at a time, so they made a goal. By Friday, she would know it.',
     'First, said Dad, look and listen. He turned off the TV. If your eyes are on the TV, the number does not go in.',
-    'Then he broke the number into three small pieces and said the first piece slowly. Mina said it out loud, because saying it puts it in deeper.',
+    'Then he broke the number into three small pieces and said the first piece slowly. Mina said it out loud, because saying it helps it stay.',
     'On Monday she learned the first piece. On Tuesday she said it again and learned the second. On Wednesday she added the third. A little every day, said Dad.',
     'On Thursday she forgot the middle piece, and Dad said that was normal. Forgetting just means say it again, so she said it three more times.',
     'On Friday Mina said all ten numbers to her grandma on the phone. Look and listen, say it again, a little every day. Her brain had kept it, and her goal was done.',
@@ -15742,7 +15751,7 @@ export const COLOR_PAGES = {
   // Pass PP (engineer PB1): Sing and shake's three things to play, big and easy to color; and Copy the beat's row, clap, clap, tap, a beat a
   // child can color and then play.
   'sing-and-shake': ['D421', 'A round shaker with a handle beside a wide drum with a zigzag band around it, and a bell with a long handle next to the drum, drawn as an outline to color'],
-  'copy-the-beat': ['D422', 'Two big hands clapping, then two big hands clapping again, and then one hand tapping a round drum, three pictures in a row, drawn as an outline to color'],
+  'copy-the-beat': ['D422', 'Two big hands clapping, then two big hands clapping again, then two open hands held apart, and then one hand tapping a round drum, four pictures in a row, drawn as an outline to color'],
   // Move to the music's and How the music moves' coloring pages (pass PP, engineer PB2): a drum, and three things from the second lesson that
   // move like its music. No people.
   'move-to-the-music': ['D423', 'A big round drum with zigzag strings around its side, two drumsticks crossed on top of it and one big music note on each side, drawn as an outline to color'],
@@ -15979,11 +15988,11 @@ STORIES["my-clear-voice"].audio = ["It was Theo's turn to tell. He held up his d
 STORIES["my-turn-and-kind-words"].audio = ["Ava wanted the red truck, but Ben had it. [a toy snatched, a child crying] Ava grabbed it, and Ben cried. Ava did not get the truck.", "Miss Ruiz sat with them and said, say it in words, Ava. Ava tried. [politely] I want a turn with the truck, please. Ben said, okay, when I am done.", "[a quiet circle] At circle time, one person talked at a time. Ava had an idea, so she put her hand up and waited. Two friends went first. Then it was Ava's turn, and everyone listened.", "A new boy came to class after lunch, and Ava walked over to him. [friendly] Hello, my name is Ava. The new boy said, my name is Sam. Now they knew each other.", "At the end of the day, Ben brought Ava the red truck. [grateful] Thank you, Ava said. [slowly, warmly] Asking in words had worked better than grabbing.", "[slowly, warmly] One person talks at a time, and everyone else listens. Say what you need in words."];
 // Four kindergarten electives, pass JM: audio tags for their sixteen stories.
 STORIES["my-brain-and-senses"].audio = ["[warm, a grandma telling a secret] Leo's grandma said his brain was the boss of him. It had five reporters, she said. They tell the boss the news.", "Leo tried them. His nose reported cookies in the oven. [a doorbell ringing] His ears reported the doorbell. His eyes reported his uncle at the door with a big box.", "[a puppy yipping] Inside the box was a puppy. Leo's skin felt its soft fur, and his tongue tasted a cookie at the same time. Five reporters, all at once, said Grandma, [delighted] and the boss was very happy.", "[a puppy whining softly] That night the puppy whined in the dark, and Leo saw a shape by the door. [whispering, a little scared] A monster, said his brain. [relieved] Grandma turned on the light, and it was the puppy's bed. The eyes reported a shape, she said. The brain guessed wrong.", "[yawning] Leo yawned. A tired brain guesses wrong more, said Grandma, and it gets grumpy too. A boy your age needs about ten to twelve hours of sleep. [softly] She tucked him in with the puppy nearby, and the boss went to sleep.", "[slowly, warmly] The senses tell, and the brain decides what the news means. In the dark, the brain can guess wrong. Sleep helps the boss get it right."];
-STORIES["remember-it"].audio = ["[frustrated] Mina could not remember her phone number. Ten numbers is a lot. Her dad said the brain holds only a few things at a time, so they made a goal. By Friday, she would know it.", "First, said Dad, look and listen. [a TV clicking off] He turned off the TV. If your eyes are on the TV, the number does not go in.", "[slowly, clearly] Then he broke the number into three small pieces and said the first piece slowly. Mina said it out loud, because saying it puts it in deeper.", "[steady, day by day] On Monday she learned the first piece. On Tuesday she said it again and learned the second. On Wednesday she added the third. A little every day, said Dad.", "[a little worried] On Thursday she forgot the middle piece, and Dad said that was normal. [reassuring] Forgetting just means say it again, so she said it three more times.", "[a phone ringing] On Friday Mina said all ten numbers to her grandma on the phone. Look and listen, say it again, a little every day. [proud] Her brain had kept it, and her goal was done.", "[slowly, warmly] A little every day helps. Forgetting just means say it again."];
+STORIES["remember-it"].audio = ["[frustrated] Mina could not remember her phone number. Ten numbers is a lot. Her dad said the brain holds only a few things at a time, so they made a goal. By Friday, she would know it.", "First, said Dad, look and listen. [a TV clicking off] He turned off the TV. If your eyes are on the TV, the number does not go in.", "[slowly, clearly] Then he broke the number into three small pieces and said the first piece slowly. Mina said it out loud, because saying it helps it stay.", "[steady, day by day] On Monday she learned the first piece. On Tuesday she said it again and learned the second. On Wednesday she added the third. A little every day, said Dad.", "[a little worried] On Thursday she forgot the middle piece, and Dad said that was normal. [reassuring] Forgetting just means say it again, so she said it three more times.", "[a phone ringing] On Friday Mina said all ten numbers to her grandma on the phone. Look and listen, say it again, a little every day. [proud] Her brain had kept it, and her goal was done.", "[slowly, warmly] A little every day helps. Forgetting just means say it again."];
 STORIES["my-feelings"].audio = ["Sam built a block tower as tall as his chest. [blocks crashing] His baby sister knocked it down. [upset] Sam felt hot all over and did not know what to do.", "His teacher, Miss Bell, had said every feeling has a name. Sam looked for the name and found it. [firmly] I am angry, he said out loud.", "Saying it made the feeling a little smaller. Then he did what Miss Bell had shown the class, [a slow breath in and out] breathing in slow and breathing out slow. Five times he did it, [calmer] and his hands stopped being tight.", "The feeling said the tower was ruined for good. [gently] But a feeling is not a fact. The blocks were fine. They were just on the floor.", "Sam told his dad about the hot feeling and the slow breaths. Dad said that was smart, not weak. Then they built the tower again, [a baby giggling] and this time the baby helped.", "[slowly, warmly] Every feeling has a name. Say the name, breathe slow, and then decide what to do."];
 STORIES["making-friends"].audio = ["[playground noise] Ana was new at school and did not know one name. [shy] At recess she stood by the fence and watched. Then she thought of what her mom had said.", "Say hello and your name, then ask what they like and ask to play. [brave] Ana walked up to a boy with a red ball and said her name. The boy, Kai, liked soccer, and asked if she wanted to play.", "They played all week. On Friday, another boy told Ana to skip the lunch line with him. That is mean to the kids waiting, [firm] so Ana said no. A good friend helps you be kind.", "On Monday Ana and Kai both wanted the ball, [two kids arguing] and they yelled. [calm] Then Ana used words. I felt sad when you grabbed the ball, and I want a turn. Kai listened. He gave her the ball.", "[warm] A girl named Rosa needed more time to find her words, and Kai waited for her every time. Everyone is different, said the teacher, and everyone gets respect. Kai, Ana decided, was a good friend.", "[slowly, warmly] Say hello and your name. Be kind, tell the truth, and take turns. When you fight, say what you feel and what you want."];
 STORIES["i-wonder"].audio = ["Noor found a stick at the park. [playful, a stick swishing] It was long and smooth and made a fine sword. [a big brother, sure of himself] Her brother Sami said a stick is not a toy. Toys come from a store.", "[curious] Noor asked him what he meant by toy. Sami thought hard and said a toy is a thing you play with. Noor held up the stick and said she was playing with it right now.", "[thoughtful] That is a wondering question, said their dad. Why the sky is blue is a finding question. You can look it up. What a toy is, you have to think about.", "Sami tried again. A toy is a thing you play with that came from a store, he said. [triumphant] But what about the box, said Noor. They played in a box all summer. Nobody bought it as a toy.", "[laughing] Sami laughed. But what about was a good test. Every time he said what a toy was, Noor found a hole. Long ago, their dad said, a man named Socrates asked questions all day. His student Plato wrote them down.", "[slowly, warmly] A finding question has an answer you can find. A wondering question you think about. And a stick can be a sword either way."];
-STORIES["because-k"].audio = ["Omar wanted to go outside, and he said so at circle time. Why should we go out, asked Miss Ruth. [proud, a little silly] Because my shirt is blue, said Omar.", "[a class laughing] Everyone laughed, and Omar laughed too, because his shirt really was blue. But that was not a reason, since it was not about going outside at all.", "Try again, said Miss Ruth. Omar thought. [brightly] Because the sun is out, he said, and we can run. That is a reason, she said. It is about going outside, and it is true.", "[gently] Then Lila said we should go out because she wanted to. Miss Ruth smiled and said that wanting is a wish, not a reason. A reason has to be about the thing.", "Omar had one more reason, and he said it would not rain. [curious] How do you know, asked Miss Ruth. Omar did not know, so the whole class walked to the window and looked out at the day. [delighted] The sky was clear and blue, like a shirt.", "[slowly, warmly] A reason is what comes after because, and it has to be about the thing. When you do not know, go and look."];
+STORIES["because-k"].audio = ["Omar wanted to go outside, and he said so at circle time. Why should we go out, asked Miss Ruth. [proud, a little silly] Because my shirt is blue, said Omar.", "[a class laughing] Everyone laughed, and Omar laughed too, because his shirt really was blue. But that was not a reason, since it was not about going outside at all.", "Try again, said Miss Ruth. Omar thought. [brightly] Because the sun is out, he said, and we can run. That is a reason, she said. It is about going outside, and it is true.", "[gently] Then Lila said we should all go out because she wanted to. Miss Ruth smiled and said that this was only a wish. It did not tell the others why they should go too. A reason has to be about the thing.", "Omar had one more reason, and he said it would not rain. [curious] How do you know, asked Miss Ruth. Omar did not know, so the whole class walked to the window and looked out at the day. [delighted] The sky was clear and blue, like a shirt.", "[slowly, warmly] A reason is what comes after because, and it has to be about the thing. When you do not know, go and look."];
 STORIES["my-turn-your-turn"].audio = ["[warm] The class had a talking stick painted with stars. Whoever held the stick could talk, and everyone else listened, with their brains on the words.", "The question that day was what pet to get. Ben held the stick and said a fish, because a fish is quiet. [blurting out] Ava said a rabbit before the stick got to her, [softly] and Ben looked sad.", "Miss Ruth asked Ava to say Ben's idea back first. You think we should get a fish, because a fish is quiet, said Ava. [pleased] Yes, said Ben, that is it. Then Ava got the stick and said a rabbit is soft to hold.", "[thoughtful] Ben did not agree, but he did not say Ava was silly. He said he did not agree, because a rabbit can be shy. Ava thought about that. It was a good reason.", "When the stick came around again, Ava said she had changed her mind. A fish was better for a class, she said, and nobody said she lost. [warmly] Miss Ruth said it was brave, and the class got a fish.", "[slowly, warmly] One voice at a time. Say it back before you answer. And if a friend has a better reason, you can change your mind."];
 STORIES["fair-shares"].audio = ["Mia and her cousin Leo had four cookies on one plate. [cheeky] Leo took three, [indignant] and Mia said that was not fair, because two each is fair.", "Their grandma agreed. Equal shares, she said, the same for everyone. Leo gave one cookie back. [munching slowly] Then he ate his two very slowly, to make them last.", "[a thump and an ouch] Later Leo fell off the swing and hurt his knee. Grandma had one ice pack, and she gave it to Leo. [gently] Mia did not say that was unfair. Leo needed it, and she did not. That is fair too, by need.", "[a swing creaking] On the swing they took turns. Every turn was the same size, ten pushes each. Would you like it if it were you? asked Grandma. That is the test.", "At snack time there was one little cake left. Grandma gave Mia a butter knife, kept her own hand close, and said the cutter picks last. [carefully] Mia cut the cake with great care into two even pieces. [playful] Leo picked first, and it did not matter which piece he took.", "[slowly, warmly] Equal shares are fair. More for the one who needs it is fair too. And when you cut the cake, the cutter picks last."];
 STORIES["wants-needs-and-choices"].audio = ["[a busy school fair] Rosa had one shiny coin for the school fair. She walked past the balloons, and then past the sparkly rings, and stopped.", "She wanted a balloon. She wanted a ring too. [torn] But the coin could buy only one thing.", "[gently] Her big brother Luis knelt down beside her. You have to choose, he said. When you pick one, you let the other go.", "Rosa held the coin for a long time. [decided] Then she chose the ring, because a balloon can pop and a ring can stay. She gave the coin to the man and slid the ring on her finger.", "At the gate she saw the balloons again, [wistful] and she felt a little sad. Luis said that was normal. Giving something up is part of choosing.", "[slowly, warmly] Needs come first, and wants wait. One coin, two wants. You pick one and let the other go."];

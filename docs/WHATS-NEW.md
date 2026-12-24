@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 24, 2026 (twenty-five new pre-K lessons on art, music, moving and staying healthy, and kindergarten made safer)
+
+- Twenty-five new pre-K lessons are here, eleven for three-year-olds and fourteen for four-year-olds. With them, every skill in the newest recommended Texas pre-K guidelines has a lesson. The first ones are about making things. Your child finds out what paint, clay and crayons do, tells what a picture is about, looks at a friend's art slowly and kindly, plays along with a drum and a shaker, copies a beat, and pretends that a box is a boat.
+- The rest are about a body that moves and grows. Children learn how a run and a jump start and end, how to keep their balance, what each kind of food does for them, when to wash their hands, and the rules that keep us safe on the playground and at school, each with its reason. No food is called bad, and no lesson asks whether a child can do a move, because bodies move in more than one way. Four-year-olds also meet the tools we learn with, and they look something up together with a grown-up.
+- We read every kindergarten lesson and story again and corrected the lines that were not quite true or not quite safe. For example, the fire lesson now says to get out first and call from outside, and the slide in the summer sun is hot enough to check before you ride. We will go on making kindergarten better, one course at a time.
+- Two flags and a promise now has the words of both pledges, the United States one and the Texas one. A child whose family says them can say them with a grown-up, and the lesson still says that some families choose not to. Each new lesson comes with its own short story, and twenty-five new Wonder questions ask things like whether you can spill pretend tea.
+
 ## December 24, 2026 (twenty-nine new pre-K lessons in science and social studies)
 
 - Twenty-nine new pre-K lessons are here, thirteen for three-year-olds and sixteen for four-year-olds. The first ones are about finding out. Your child learns what a magnifying glass, a balance scale and a measuring cup can tell us, meets a girl who asks what a snail eats, and finds out what happens to ice in a warm room. Four-year-olds learn to guess first and then try, and they learn that a wrong guess is fine, because now we know.

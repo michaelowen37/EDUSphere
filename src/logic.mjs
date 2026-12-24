@@ -8093,7 +8093,7 @@ function PREK3_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.B.2 (responds to different musical styles through movement and play.), in part, since the lesson shows fast music, slow music and music that stops, on a drum, a guitar and a piano, plays a game of matching each one with feet, arms and hands, and asks the child which picture matches the music, which music matches a person, what a person did first and does now, which picture shows a music or a way to move, and yes or no, with a turn of the child\'s own to dance and freeze with a grown-up, while the child\'s own moving and playing, and styles of music past fast and slow, wait (EARMARKS E12).'],
-    generators: ['p3-music-move', 'p3-music-which', 'p3-music-told', 'p3-music-find', 'p3-music-yesno'],
+    generators: ['p3-tempo-move', 'p3-tempo-which', 'p3-tempo-told', 'p3-tempo-find', 'p3-tempo-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -49370,7 +49370,7 @@ function pp5Set4(rng) { const [x, y] = pp5Three(rng); const X = PP5_MUSIC[x]; co
   const same = `both friends ${X.arms}`; const only = `Winslow ${X.does}, and Orla's arms ${Y.arms}`;
   return { a: 'Do both friends move like the same music?', b: 'Do the friends move like different music?', yes: `winslow.${x}+orla.${x}`, no: `winslow.${x}+orla.${y}`, sayYes: `${pp5Cap(same)}.`, sayNo: `${only}.`, whyA: [`would mean they move like different music, but ${same}.`, `would mean they move like the same music, but only Winslow ${X.does}.`], whyB: [`would mean they move like the same music, but only Winslow ${X.does}.`, `would mean they move like different music, but ${same}.`] }; }
 Object.assign(GENERATORS, {
-  'p3-music-move': (rng) => pp5Move(rng), 'p3-music-which': (rng) => pp5Which(rng), 'p3-music-told': (rng) => pp5Told(rng), 'p3-music-find': (rng) => pp5Find(rng), 'p3-music-yesno': (rng) => pp5YesNo(rng, pp5Set3(rng), ['move', 'which', 'told', 'find']),
+  'p3-tempo-move': (rng) => pp5Move(rng), 'p3-tempo-which': (rng) => pp5Which(rng), 'p3-tempo-told': (rng) => pp5Told(rng), 'p3-tempo-find': (rng) => pp5Find(rng), 'p3-tempo-yesno': (rng) => pp5YesNo(rng, pp5Set3(rng), ['move', 'which', 'told', 'find']),
   'p4-moves-tune': (rng) => pp5Tune(rng), 'p4-moves-thing': (rng) => pp5Thing(rng), 'p4-moves-dancer': (rng) => pp5Dancer(rng), 'p4-moves-both': (rng) => pp5Both(rng), 'p4-moves-yesno': (rng) => pp5YesNo(rng, pp5Set4(rng), ['tune', 'thing', 'dancer', 'both']),
 });
 // ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;

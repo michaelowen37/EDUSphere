@@ -55965,7 +55965,7 @@ Object.assign(GENERATORS, {
     const yes = randInt(rng, 0, 1) === 1; const n = randInt(rng, 1, 9); const d = yes ? n : pick(rng, qq2NearCounts(n)); const choices = ['Yes', 'No']; const answer = yes ? 'Yes' : 'No';
     return { type: 'choice', story: null, prompt: 'Does this number tell how many dots there are?', choices, answer,
       explain: yes ? `Yes. The number is ${countWords(n)}, and there ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}. They match.` : `No. The number is ${countWords(n)}, and there ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}. They do not match.`,
-      visual: { kind: 'pair', a: { kind: 'letters', text: String(n) }, b: { kind: 'dots', count: d } }, explainVisual: null,
+      visual: { kind: 'pair', a: { kind: 'letters', text: String(n), big: true }, b: { kind: 'dots', count: d } }, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => (c === 'Yes' ? { name: 'Yes', why: `would mean the two match. There ${d === 1 ? 'is' : 'are'} ${qq2Dots(d)}, and the number says ${countWords(n)}.` } : { name: 'No', why: `would mean the two do not match. Count the dots, and look at the number again.` })) };
   },
 });

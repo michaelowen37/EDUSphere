@@ -8203,7 +8203,7 @@ function PREK3_MODULES() { return [
         { say: 'Is this hand touching the art? Yes, this hand is on the paper. Is this hand pointing near the art? No.', show: { kind: 'friendart', show: 'touch-fish-cat' } },
         { say: 'Is this hand touching the art? No! There is a space between the finger and the paper. Is this hand pointing near the art? Yes, one finger points!', show: { kind: 'friendart', show: 'point-flower-kite' } },
         { say: 'Is there a kite in this picture? Yes! Is there a cat in this picture? No. This picture has a kite and a sun.', show: { kind: 'friendart', show: 'kite-sun' } },
-        { say: 'Now you try, with your grown-up. Find a picture that a friend or someone at home made. Look slowly from one side to the other, point near it, and say one thing you see.', show: null },
+        { say: 'Now you try, with your grown-up right beside you. Find a picture that a friend or someone at home made. Look slowly from one side to the other, point near it, and say one thing you see.', show: null },
         { say: 'Look slowly, point near the art, and say what you see. Our friends like it when we look at their art!', show: { kind: 'friendart', show: 'point-sun-boat' } },
       ],
     },
@@ -14179,7 +14179,7 @@ function PREK_MODULES() { return [
         { say: 'Which one is the artist? This friend, who made the art with a brush! In these pictures, the artist still holds the brush. Who knows how it was made? The artist does, because the artist made it, and the other friend just came to see it.', show: { kind: 'friendart', show: 'row.maker-bigcircle.looker-bigcircle' } },
         { say: 'Which one came to see the art? This friend, who has no brush. Who can ask, How did you make it? This friend can, because this friend did not make the art.', show: { kind: 'friendart', show: 'row.looker-widestripes.maker-widestripes' } },
         { say: 'Did this friend make the art? No, this friend has no brush. Did this friend come to see the art? Yes!', show: { kind: 'friendart', show: 'looker-zigzag' } },
-        { say: 'Now you try, with your grown-up. Find a picture that someone made, and say one kind thing that names what you see. Then ask the artist, How did you make it?', show: null },
+        { say: 'Now you try, with your grown-up right beside you. Find a picture that someone made, and say one kind thing that names what you see. Then ask the artist, How did you make it?', show: null },
         { say: 'First we look, and we name a thing we like, just as Linnea did. Then we ask the artist, because looking cannot show us everything!', show: { kind: 'friendart', show: 'row.looker-longline.maker-longline' } },
       ],
     },
@@ -14234,7 +14234,7 @@ function PREK_MODULES() { return [
         // The screen kind, each of its four ways of asking, and the yes or no kind.
         { say: 'Which one has a screen? The tablet. Which one needs a grown-up beside you? The tablet, because it has a screen! Which one has no screen? The crayon. Which one can Quill use by himself? The crayon!', show: { kind: 'learntool', show: 'row.tablet.crayon' } },
         { say: 'Does this tool need power? No, a ruler has no screen and no plug. Does this tool work with no power? Yes! Does this tool show how long a thing is? Yes, that is the job it does.', show: { kind: 'learntool', show: 'ruler' } },
-        { say: 'Now you try, with your grown-up. Find one tool with a screen and one tool with no screen. Think of a job, pick the tool that does it, and use it together.', show: null },
+        { say: 'Now you try, with your grown-up right beside you. Find one tool with a screen and one tool with no screen. Think of a job, pick the tool that does it, and use it together.', show: null },
         { say: 'Think of the job, and then pick the tool! People made the book, the ruler, the camera and the tablet to help us learn.', show: { kind: 'learntool', show: 'row.book.ruler.camera.tablet' } },
       ],
     },
@@ -14555,7 +14555,7 @@ function PREK_MODULES() { return [
         { say: 'Now Tobias wants to go outside, so he needs his coat. First, he puts the hood on top, so the coat is the right way up. Next, he puts his arms in, and last, he zips up the coat.', show: { kind: 'doit', show: 'row.coat.123' } },
         { say: 'Oh, what a funny coat! He does not put the hood on top, so the coat is upside down. Here he does not put his arms in, so the sleeves hang empty. When he does not zip up the coat, the coat flaps in the wind.', show: { kind: 'doit', show: 'coat.no.top+coat.no.arms+coat.no.zip' } },
         // The missed kind, in its bank's own words.
-        { say: 'Look at the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
+        { say: 'Look at Tobias and the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
         // The next kind, both ways.
         { say: 'Listen. Tobias puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
         { say: 'Listen. Tobias zips up the coat. What comes right before? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
@@ -50629,7 +50629,7 @@ function pp1Made(rng) { const k = pick(rng, Object.keys(PP1_MARKS)); const M = P
 // Cosima wants to cover her whole paper fast. Which one does she need? (pre-K 3) What she wants names what the material must do, never the material, and
 // never a thing two of them do: a painted handprint keeps a hand's shape as clay does, so the hole is a deep one she pokes and keeps (round
 // one, RA1). A row's third words, where it has them, are its own card.
-export const PP1_WANTS = [['spread', 'cover her whole paper fast'], ['drip', 'make long drips run down her paper'], ['ball', 'roll a round ball'], ['ball', 'make a long worm she can pick up', 'Clay rolls into a long worm in our hands.'], ['hole', 'poke a deep hole with her finger and keep it'], ['soft', 'squeeze something soft in her hands'], ['dry', 'make a line she can touch right away'], ['bumps', 'show the bumps of a leaf under her paper'], ['smear', 'smear a big cloud with her hands', 'Wet paint smears under her hands.'], ['hard', 'draw with something hard, like a stick']];
+export const PP1_WANTS = [['spread', 'cover her whole paper fast'], ['drip', 'make long drips run down her paper'], ['ball', 'roll a round ball'], ['ball', 'make a long worm she can pick up', 'Clay rolls into a long worm in our hands.'], ['hole', 'poke a deep hole with her finger and keep it'], ['soft', 'squeeze something soft in her hands'], ['dry', 'make a line she can touch right away'], ['bumps', 'show the bumps of a leaf under her paper'], ['smear', 'smear a big sun with her hands', 'Wet paint smears under her hands.'], ['hard', 'draw with something hard, like a stick']];
 function pp1Want(rng) { const m = pick(rng, PP1_MATS); const [f, want, say] = pick(rng, PP1_WANTS.filter(([x]) => PP1_FACTS[x].m === m)); const F = PP1_FACTS[f]; const L0 = pp1Tint(PP1_BY[m].indexOf(f) + 1);
   return pp1Ask(rng, { story: `Cosima wants to ${want}.`, prompt: 'Which one does she need?', answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('want', f), explain: `${pp1The(m)}. ${say || F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, F.not[x]]) }); }
 // Listen. Cosima paints a sun. She touches it right away, while it is wet. Which picture shows the sun now? (pre-K 3) Four things, two ends

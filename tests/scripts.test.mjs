@@ -661,8 +661,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // never a number written by hand: it said "the two" while the list held one, since pass MM gave Big letters' apple a line of its own.
   { const stale = START_WAITS.filter((x) => !startWaited.includes(x)); const one = START_WAITS.length === 1;
     ok('the ' + (one ? 'one start-with line that waits for its grade' : START_WAITS.length + ' start-with lines that wait for their grades') + ' (EARMARKS A27) ' + (one ? 'still waits, and comes' : 'still wait, and come') + ' off the list once fixed', stale.length === 0, `fixed ${stale.join('; ')}`); }
-  // Kindergarten's four wait for its sweep (EARMARKS A25); the list may only shrink, and a lesson fixed comes off it.
-  const WAITING = ['comparing-numbers: count past', 'sorting: count past', 'more-and-fewer-10: count past', 'picture-graphs-k: count on'];
+  // Kindergarten's two wait for its sweep (EARMARKS A25; four until pass QQ, when comparing-numbers and more-and-fewer-10 were rebuilt and
+  // no longer say it); the list may only shrink, and a lesson fixed comes off it.
+  const WAITING = ['sorting: count past', 'picture-graphs-k: count on'];
   const missing = [];
   for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) {
     let script = ''; try { script = L.readAloudScript(m).map((l) => (typeof l === 'string' ? l : l.say || l.text || '')).join(' ').toLowerCase(); } catch (e) { continue; }
@@ -671,7 +672,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     for (const p of heard) if (!script.includes(p)) missing.push(`${m.id}: ${p}`);
   }
   const fresh = missing.filter((x) => !WAITING.includes(x)); const stale = WAITING.filter((x) => !missing.includes(x));
-  ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script, but for the four kindergarten lessons that wait (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }
+  ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script, but for the two kindergarten lessons that wait (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }
 // Nothing in the app component's body reads a state declared lower down (pass MI, the late fixes: a ref set in the body above
 // moduleId's useState line crashed every story screen, and only where its && reached moduleId, so the smoke test, which draws the
 // first screen, never saw it; question-screens found it). Read here: the body's own lines (two spaces in), a state's first value,

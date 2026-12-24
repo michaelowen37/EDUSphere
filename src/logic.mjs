@@ -17312,22 +17312,39 @@ function COUNTING_MODULES() { return [
     tagline: 'Comparing numbers',
     requires: ['count-to-10'],
     lesson: {
-      // Full standard (pass JW): bigger and smaller from the counting order, more, fewer and the same, and how to make a group
-      // with more or fewer, all of which its questions ask.
-      paragraphs: ['A bigger number means more things. When you count, you say the smaller numbers first and the bigger numbers later.', 'Seven comes after four when you count, so seven is bigger than four, and four is smaller than seven. Seven dots are more than four dots, and four dots are fewer.', 'Two groups can have the same number, like five and five. Then neither group has more.', 'To make a group with more, add some. To make a group with fewer, take some away.'],
+      // Kindergarten's comparing lesson (rebuilt in pass QQ, engineer KC3): the number you say later when you count is the bigger one.
+      // In plain terms, line by line: bigger and smaller, more and fewer, from the counting order (its first three lines, kept from pass
+      // JW); two written numbers; all the numbers in order; a written number and the group that goes with it; the same number, which is
+      // equal; matching, for when you are not sure, since its story matches blocks (the next lesson teaches matching whole); making a group
+      // with more, with fewer and with the same number, and judging whether a group someone made is right, both ways; one group compared
+      // with a group the child only hears about; a number between two others; and the grown-up's turn. Every bank below is asked on a line
+      // in its own words first.
+      paragraphs: ['A bigger number means more things. When you count, you say the smaller numbers first and the bigger numbers later. Seven comes after four, so seven is bigger than four, and four is smaller than seven. That works for written numbers too.', 'Seven dots are more than four dots, and four dots are fewer than seven. When two groups have the same number, they are equal, and neither one has more.', 'To make a group with more, add some. To make a group with fewer, take some away. To make an equal group, put down just as many. Then count to check that the group is right.', 'A number can sit between two others. Five comes after four and before seven, so five is bigger than four and smaller than seven.'],
       keyIdea: 'The number you say later when you count is the bigger one.',
       example: { kind: 'pair', a: { kind: 'dots', count: 7 }, b: { kind: 'dots', count: 4 }, caption: 'Seven dots and four dots. Seven is bigger.' },
       script: [
         { say: 'Here are seven dots and four dots. Seven dots are more than four dots.', show: { kind: 'pair', a: { kind: 'dots', count: 7 }, b: { kind: 'dots', count: 4 } } },
         { say: 'When you count, you say four first and seven later. The number you say later is bigger, so seven is bigger than four.', show: { kind: 'pair', a: { kind: 'dots', count: 7 }, b: { kind: 'dots', count: 4 } } },
         { say: 'Four is smaller than seven, so four dots are fewer than seven dots.', show: { kind: 'pair', a: { kind: 'dots', count: 4 }, b: { kind: 'dots', count: 7 } } },
-        { say: 'Here are five dots and five dots. Both have five, so they have the same number.', show: { kind: 'pair', a: { kind: 'dots', count: 5 }, b: { kind: 'dots', count: 5 } } },
+        { say: 'Look at these two written numbers, seven and four. Seven comes later when you count, so seven is the bigger number, and four is the smaller number.', show: { kind: 'letters', text: '7    4' } },
+        { say: 'Here are the numbers in order. Zero, one, two, three, four, five, six, seven, eight, nine, ten. Four comes before seven, so four is smaller. Seven comes after four, so seven is bigger.', show: { kind: 'numberline', from: 0, to: 10, marks: [4, 7] } },
+        { say: 'Tap the group that goes with the bigger number, four or seven. Seven is bigger, so count the dots and find the group with seven.', show: { kind: 'pair', a: { kind: 'dots', count: 4 }, b: { kind: 'dots', count: 7 } } },
+        { say: 'Here are five dots and five dots. Both have five, so they have the same number. When two groups have the same number, they are equal.', show: { kind: 'pair', a: { kind: 'dots', count: 5 }, b: { kind: 'dots', count: 5 } } },
+        { say: 'Not sure which group has more? Match them, one with one. Three balls have no partner, so seven balls are more than four teddy bears.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'ball', count: 7 }, { icon: 'teddy', count: 4 }] } },
         { say: 'Here are three dots. Add some dots, and the new group has more. Five dots are more than three dots.', show: { kind: 'pair', a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 5 } } },
         { say: 'Take some dots away, and the new group has fewer. Two dots are fewer than three dots.', show: { kind: 'pair', a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 2 } } },
+        { say: 'To make an equal group, put down just as many. One, two, three. The new group has three dots too, so it is equal to three.', show: { kind: 'pair', a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 3 } } },
+        { say: 'Leo needs a group with more than five dots. Here is the group he made. Is his group right? No! It has four dots, and four is fewer than five.', show: { kind: 'dots', count: 4 } },
+        { say: 'He puts down three more, and now there are seven dots. Is his group right? Yes! Seven comes after five when you count, so it has more than five.', show: { kind: 'dots', count: 7 } },
+        { say: 'Now Leo needs a group equal to five. Count it. One, two, three, four, five. Is his group right? Yes! It has five dots.', show: { kind: 'dots', count: 5 } },
+        { say: 'Count this group. It has six dots. The other group has eight dots. Does this group have more dots, fewer dots, or the same number? Fewer! Six comes before eight.', show: { kind: 'dots', count: 6 } },
+        { say: 'Look at these two numbers. Which number is bigger, six or eight? Eight! You say it later. Which number is smaller, six or eight? Six! You say it first.', show: { kind: 'letters', text: '6    8' } },
+        { say: 'My number is bigger than four and smaller than seven. Which number is it? Three? No, three comes before four. Five? Yes! Five comes after four and before seven.', show: { kind: 'numberline', from: 0, to: 10, marks: [4, 7] } },
+        { say: 'Now make groups with a grown-up. You make a group of blocks, and your grown-up makes one too. Count them both. Which has more? Which has fewer? Or are they equal?', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 5 }, b: { kind: 'things', name: 'block', count: 3 } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2E in part (generate a set using concrete and pictorial models that represents a number that is more than, less than, and equal to a given number up to 20; this lesson teaches making a group with more by adding dots and one with fewer by taking some away, up to 10, and leaves out making a group with an equal number, and the numbers past 10), K.2G in part (compare sets of objects up to at least 20 in each set using comparative language; this lesson teaches more, fewer and the same number, with up to 10 dots in a group, and leaves out groups of 11 to 20) and K.2H in part (use comparative language to describe two numbers up to 20 presented as written numerals; this lesson teaches bigger and smaller, with two written numbers up to 10, and leaves out the numbers from 11 to 20) and Common Core K.CC.C.6 and K.CC.C.7.'],
-    generators: ['km-bigger', 'km-smaller', 'km-more-less-same', 'km-make-more', 'km-make-fewer'],
+    sources: ['Aligned with Texas TEKS K.2E in part (generate a set using concrete and pictorial models that represents a number that is more than, less than, and equal to a given number up to 20; this lesson teaches making a group with more by adding dots, one with fewer by taking some away and an equal one by putting down just as many, up to 10, and its questions ask whether a group is right for a given number; it leaves out the numbers from 11 to 20, and making the group is done with blocks and a grown-up, never in a question), K.2G in part (compare sets of objects up to at least 20 in each set using comparative language; this lesson teaches more, fewer, the same number and equal, with up to 10 dots in a group, and leaves out groups of 11 to 20) and K.2H in part (use comparative language to describe two numbers up to 20 presented as written numerals; this lesson teaches bigger and smaller, with two written numbers up to 10, and leaves out the numbers from 11 to 20) and Common Core K.CC.C.6 and K.CC.C.7.'],
+    generators: ['km-bigger', 'km-smaller', 'km-more-less-same', 'km-written', 'km-guess-number', 'km-made-right'],
   },
   {
     id: 'shapes',
@@ -17519,24 +17536,39 @@ function COUNTING_MODULES() { return [
   {
     id: 'more-and-fewer-10',
     order: 6,
-    title: 'More and fewer to ten',
-    tagline: 'Bigger groups',
+    title: 'Match and count',
+    tagline: 'Which has more, and how many more?',
     requires: ['comparing-numbers'],
     lesson: {
-      // Full standard (pass JX): when two groups look close, count each one or match them one to one; explanations give the
-      // counting reason. TEKS K.2G quoted from 19 TAC 111.2.
-      paragraphs: ['To find which of two groups has more, count each one, most of all when they look close. The group with the bigger number has more, and the other has fewer.', 'You can also match them one to one. Pair each dot with a dot from the other group, and the group with dots left over has more.'],
-      keyIdea: 'Count both groups. The bigger number has more, and the smaller number has fewer.',
-      example: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 6 }, caption: 'Eight dots and six dots. Eight is more.' },
+      // Kindergarten's matching lesson (rebuilt in pass QQ, engineer KC3): give each thing a partner from the other group, and the group with
+      // some left over has more. In plain terms, line by line: two ways to find which has more, matching and counting (the two ways K.CC.C.6
+      // names); how many more and how many fewer, which is how many have no partner; two groups that match whole, which are equal; the same
+      // with dots; and the look that fools a child, a few dots spread out beside more dots close together, shown both ways round so the
+      // look is never the answer. The lines of matched things draw each pair joined (match), and a question draws the two rows alone.
+      paragraphs: ['There are two good ways to find which of two groups has more. One way is to match them, one with one. The group with some left over has more, and the group that runs out first has fewer.', 'The things with no partner tell how many more. Eight balls and six bears leave two balls over, so there are two more balls than bears, and two fewer bears than balls. When none are left over, the two groups are equal.', 'The other way is to count each group. The number you say later is more. Spread-out dots take up more room, but that does not make them more, so count every time.'],
+      keyIdea: 'Match them, one with one, or count. The group with some left over has more.',
+      example: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }], caption: 'Eight balls and six teddy bears. Two balls have no partner, so there are two more balls.' },
       script: [
-        { say: 'Here are eight dots, and here are six dots.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 6 } } },
-        { say: 'When two groups look close, count each one. Eight comes after six when you count, so eight is more.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 6 } } },
-        { say: 'Six is fewer than eight, so this group has fewer.', show: { kind: 'pair', a: { kind: 'dots', count: 6 }, b: { kind: 'dots', count: 8 } } },
-        { say: 'You can also match them, one dot with one dot. Two dots have no partner, so the group of eight has two more.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 6 } } },
+        { say: 'Here are some balls and some teddy bears. Which has more? Do not guess. There are two good ways to find out.', show: { kind: 'picto', fit: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }] } },
+        { say: 'The first way is to match. Give each bear one ball, one with one. Every bear gets a ball for a partner.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }] } },
+        { say: 'Two balls are left over, with no partner. So there are more balls. There are two more balls than bears.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }] } },
+        { say: 'The bears ran out first, so there are fewer bears. There are two fewer bears than balls.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }] } },
+        { say: 'The other way is to count. There are eight balls and six bears. Eight comes after six when you count, so eight is more.', show: { kind: 'picto', fit: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }] } },
+        { say: 'How many balls have no partner? Do not count the whole row. Count only the balls left over. One, two.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'ball', count: 8 }, { icon: 'teddy', count: 6 }] } },
+        { say: 'Match the spoons and the cups. How many more spoons than cups are there? One spoon has no partner, so there is one more spoon than cups.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'spoon', count: 5 }, { icon: 'cup', count: 4 }] } },
+        { say: 'How many fewer cups than spoons are there? It is the same match. One spoon has no partner, so there is one fewer cup than spoons.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'spoon', count: 5 }, { icon: 'cup', count: 4 }] } },
+        { say: 'Here are some hats and some teddy bears. Are these two groups equal? Yes! Every hat has a partner, and none are left over, so they have the same number.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'hat', count: 5 }, { icon: 'teddy', count: 5 }] } },
+        { say: 'Match the birds and the trees. Do these two groups have the same number? No! One bird has no partner, so the two groups are not equal.', show: { kind: 'picto', fit: true, match: true, rows: [{ icon: 'bird', count: 6 }, { icon: 'tree', count: 5 }] } },
+        { say: 'Match dots too, one with one. The group of three runs out first, so it has fewer. The group of five has some left over, so it has more.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 5 }, b: { kind: 'dots', count: 3 } } },
+        { say: 'Which group has more dots? Count each group. Six dots, and nine dots. Nine comes after six, so the one with nine has more dots, and the one with six has fewer dots.', show: { kind: 'pair', a: { kind: 'dots', count: 6 }, b: { kind: 'dots', count: 9 } } },
+        { say: 'Watch out for a trick! Five dots are spread out, and seven dots are close together. The spread-out group takes up more room, but count the dots. Seven is more than five.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 5, at: [[0, 0.1], [7, 1.9], [3.5, 1], [6.8, 0], [0.3, 2]], box: [8, 3] }, b: { kind: 'dots', count: 7, at: [[2, 0.5], [3, 0.5], [4, 0.5], [5, 0.5], [2.5, 1.5], [3.5, 1.5], [4.5, 1.5]], box: [8, 3] } } },
+        { say: 'Sometimes the spread-out group really does have more. This time eight dots are spread out, and six are close together. So count each group every time.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 8, at: [[0, 0.1], [7, 1.9], [3.5, 1], [6.8, 0], [0.3, 2], [5.2, 1.7], [2, 0], [1.9, 1.9]], box: [8, 3] }, b: { kind: 'dots', count: 6, at: [[2.5, 0.5], [3.5, 0.5], [4.5, 0.5], [2.5, 1.5], [3.5, 1.5], [4.5, 1.5]], box: [8, 3] } } },
+        { say: 'Now set the table with a grown-up. Put one spoon with each cup. Is there a spoon or a cup with no partner? Say which has more, or say they are equal.', show: { kind: 'pair', a: { kind: 'icon', name: 'spoon' }, b: { kind: 'icon', name: 'cup' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2G (compare sets of objects up to at least 20 in each set using comparative language) and Common Core K.CC.C.6 (comparing two groups by matching and counting).'],
-    generators: ['k-tap-more-10', 'k-tap-fewer-10', 'k-tap-more-10', 'k-tap-fewer-10', 'k-tap-more-10'],
+    sources: ['Aligned with Texas TEKS K.2G in part (compare sets of objects up to at least 20 in each set using comparative language; this lesson teaches more, fewer, how many more, how many fewer, the same number and equal, with up to 10 in a group, and leaves out groups of 11 to 20) and Common Core K.CC.C.6 (identify whether the number of objects in one group is greater than, less than, or equal to the number of objects in another group, by matching and by counting).'],
+    // How many are left over and the spread-out look come twice in the deck, since a child who judges by looks alone gets the others right.
+    generators: ['k-tap-more-10', 'k-tap-fewer-10', 'k-left-over', 'k-spread', 'k-equal', 'k-left-over', 'k-spread'],
   },
   {
     id: 'coins-k',
@@ -30135,16 +30167,7 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt: 'Tap the hot one.', choices: shuffle(rng, [`icon:${hot}`, `icon:${cold}`]), answer: `icon:${hot}`,
       explain: `The ${hot} is hot${hot === 'fire' ? ', and it can burn' : ''}. The ${cold} is cold.`, visual: null, explainVisual: { kind: 'pair', a: { kind: 'icon', name: hot }, b: { kind: 'icon', name: cold } } };
   },
-  'k-tap-more-10': (rng) => {
-    const small = randInt(rng, 2, 6); const big = Math.min(10, small + randInt(rng, 1, 4));
-    return { type: 'choice', story: null, prompt: 'Tap the one with more dots.', choices: shuffle(rng, [`dots:${big}`, `dots:${small}`]), answer: `dots:${big}`,
-      explain: `${capFirst(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} dots, because you count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}.`, visual: null, explainVisual: { kind: 'pair', a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
-  },
-  'k-tap-fewer-10': (rng) => {
-    const small = randInt(rng, 2, 6); const big = Math.min(10, small + randInt(rng, 1, 4));
-    return { type: 'choice', story: null, prompt: 'Tap the one with fewer dots.', choices: shuffle(rng, [`dots:${big}`, `dots:${small}`]), answer: `dots:${small}`,
-      explain: `${capFirst(NUMBER_NAMES[small])} dots are fewer than ${NUMBER_NAMES[big]} dots, because ${NUMBER_NAMES[small]} comes before ${NUMBER_NAMES[big]} when you count.`, visual: null, explainVisual: { kind: 'pair', a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
-  },
+  // Kindergarten's k-tap-more-10 and k-tap-fewer-10 stand with the rest of their lesson's banks since pass QQ (QQ3, below).
   'p4-tap-bigger': (rng) => {
     // Any two of three sizes (pass LN), so bigger is a comparison and not always the giant one.
     const shape = pick(rng, ['square', 'circle', 'triangle']); const [a, b] = pick(rng, [['big', 'small'], ['big', 'medium'], ['medium', 'small']]);
@@ -30607,6 +30630,9 @@ Object.assign(GENERATORS, {
 // The groups that look like more (pass ML, A7): a long row of dots spread far apart, a bunch close together, big circles in a
 // frame of three and little circles spread out, the same drawings as the lesson's trap lines.
 export function lookVisual(token) {
+  // Kindergarten's two looks (pass QQ, engineer KC3: Match and count): a few dots spread out over the whole tile, or dots close together in
+  // the middle of it, each dot at its own place (qq3Places) in a box of one size, so both groups draw their dots alike.
+  const placed = /^look:dots-(\d)-(spread|bunch)$/.exec(String(token)); if (placed) return { ...qq3Placed(Number(placed[1]), placed[2]), size: 28, gap: 3 };
   const [, kind, count, look] = /^look:(dots|circles)-(\d)-(long|close|big|little)$/.exec(String(token)) || [];
   const n = Number(count);
   // Both rows of dots are drawn at 28 (size), the long row spread to 200 units and the close bunch 3 apart (152 at most), so a
@@ -55505,42 +55531,166 @@ Object.assign(GENERATORS, {
       // Counting on, said the way the lesson says it (pass JW): one more is the next number; more than one is counted out.
       explain: need === 1 ? `${capFirst(countWords(total))} comes right after ${countWords(have)} when you count, so you need just 1 more.` : `Say ${countWords(have)}, then count on, ${countFrom(have, total)}. You counted ${countWords(need)} more numbers to reach ${countWords(total)}, so you need ${need} more.`, visual: { kind: 'dots', count: have }, explainVisual: { kind: 'dots', count: total } };
   },
+  // The banks of Which is bigger? (km-bigger to km-made-right) stand in a block of their own since pass QQ (QQ3, just below).
+});
+
+// ---- QQ3: comparing and matching (pass QQ, engineer KC3) ----
+// The questions of kindergarten's Which is bigger? (comparing-numbers) and Match and count (more-and-fewer-10). In plain terms: every
+// answer is worked out from the two numbers a question draws, and so is the reason for every wrong tap, which says what is true of the
+// thing tapped and never names the answer. Each question carries a key for its two numbers (aboutWords), so a round asks about one pair
+// of numbers once while it can, since the first one's explanation would answer the second.
+// A number as a word that opens a sentence, a count of dots, and the key of two numbers, the smaller first.
+const qq3Cap = (n) => capFirst(NUMBER_NAMES[n]);
+const qq3Dots = (n) => `${NUMBER_NAMES[n]} ${kDotNoun(n)}`;
+const qq3Key = (a, b) => [`qq3 pair ${Math.min(a, b)}-${Math.max(a, b)}`];
+// Two numbers from low to ten, the smaller first: close ones more often than far ones, since close ones are the ones worth counting.
+const QQ3_GAPS = [1, 1, 2, 2, 3, 4, 5, 6];
+const qq3Pair = (rng, low = 1) => { const gap = pick(rng, QQ3_GAPS); const small = randInt(rng, low, 10 - gap); return [small, small + gap]; };
+// The numbers from zero to ten in order, with the question's own numbers marked, as the lesson draws them.
+const qq3Line = (...marks) => ({ kind: 'numberline', from: 0, to: 10, marks: [...new Set(marks)] });
+const qq3TwoGroups = (a, b, stack = false) => ({ kind: 'pair', ...(stack ? { stack: true } : {}), a: { kind: 'dots', count: a }, b: { kind: 'dots', count: b } });
+// Where each dot of a spread-out or a close-together group sits, in a box eight dots wide and three high. Spread out, the first dots reach
+// the box's far corners, so even two take up its whole width; close together, they stand in rows of three, or of four past six, in the
+// middle. A function, with its table inside, so nothing depends on where in this file it is first asked for.
+function qq3Places(n, how) {
+  if (how === 'spread') return [[0, 0.1], [7, 1.9], [3.5, 1], [6.8, 0], [0.3, 2], [5.2, 1.7], [2, 0], [1.9, 1.9], [4.9, 0.1]].slice(0, n);
+  const wide = n <= 6 ? 3 : 4; const rows = Math.ceil(n / wide);
+  return Array.from({ length: n }, (_, i) => { const row = Math.floor(i / wide); const inRow = Math.min(wide, n - row * wide); return [(8 - inRow) / 2 + (i % wide), (3 - rows) / 2 + row]; });
+}
+function qq3Placed(n, how) { return { kind: 'dots', count: n, at: qq3Places(n, how), box: [8, 3] }; }
+Object.assign(GENERATORS, {
+  // Which number is bigger, or smaller, of two written numbers the voice says too, in the buttons' order.
   'km-bigger': (rng) => {
-    const [a, b] = distinctCounts(rng, 2, 10, randInt(rng, 1, 10));
-    const big = Math.max(a, b); const small = Math.min(a, b);
-    return { type: 'choice', story: null, prompt: 'Which number is bigger?', choices: shuffle(rng, [String(a), String(b)]), answer: String(big),
-      explain: `When you count, you say ${countWords(small)} first and ${countWords(big)} later. The number you say later is bigger, so ${big} is bigger than ${small}.`, visual: null, explainVisual: { kind: 'dots', count: big } };
+    const [small, big] = qq3Pair(rng); const choices = shuffle(rng, [String(small), String(big)]); const [first, second] = choices.map(Number);
+    return { type: 'choice', story: null, prompt: `Which number is bigger, ${NUMBER_NAMES[first]} or ${NUMBER_NAMES[second]}?`, choices, answer: String(big), aboutWords: qq3Key(small, big),
+      whyNot: { [String(small)]: { name: qq3Cap(small), why: 'comes before the other number when you count, so it is smaller.' } },
+      explain: `When you count, you say ${NUMBER_NAMES[small]} first and ${NUMBER_NAMES[big]} later. The number you say later is bigger, so ${NUMBER_NAMES[big]} is bigger than ${NUMBER_NAMES[small]}.`, visual: null, explainVisual: qq3Line(small, big) };
   },
   'km-smaller': (rng) => {
-    const [a, b] = distinctCounts(rng, 2, 10, randInt(rng, 1, 10));
-    const big = Math.max(a, b); const small = Math.min(a, b);
-    return { type: 'choice', story: null, prompt: 'Which number is smaller?', choices: shuffle(rng, [String(a), String(b)]), answer: String(small),
-      explain: `When you count, you say ${countWords(small)} before ${countWords(big)}. The number you say first is smaller, so ${small} is smaller than ${big}.`, visual: null, explainVisual: { kind: 'dots', count: small } };
+    const [small, big] = qq3Pair(rng); const choices = shuffle(rng, [String(small), String(big)]); const [first, second] = choices.map(Number);
+    return { type: 'choice', story: null, prompt: `Which number is smaller, ${NUMBER_NAMES[first]} or ${NUMBER_NAMES[second]}?`, choices, answer: String(small), aboutWords: qq3Key(small, big),
+      whyNot: { [String(big)]: { name: qq3Cap(big), why: 'comes after the other number when you count, so it is bigger.' } },
+      explain: `When you count, you say ${NUMBER_NAMES[small]} first and ${NUMBER_NAMES[big]} later. The number you say first is smaller, so ${NUMBER_NAMES[small]} is smaller than ${NUMBER_NAMES[big]}.`, visual: null, explainVisual: qq3Line(small, big) };
   },
-  // Fewer, not less (pass JW): these are dots a child can count, and the lessons say fewer, as the pre-K lessons do.
+  // One group to count beside one only told about. More, fewer and the same come equally often, and the group shown is as likely to be big
+  // for any of the three, so neither the picture alone nor the words alone give the answer. Fewer, not less (pass JW): dots a child can count.
   'km-more-less-same': (rng) => {
-    const a = randInt(rng, 1, 10); const same = randInt(rng, 0, 2) === 0; const b = same ? a : distinctCounts(rng, 2, 10, a)[1];
-    const answer = a > b ? 'More' : a < b ? 'Fewer' : 'The same';
-    return { type: 'choice', story: `This group has ${a} dots. The other group has ${b}.`, prompt: 'Does this group have more dots, fewer dots, or the same number?', choices: ['More', 'Fewer', 'The same'], answer,
-      explain: answer === 'The same' ? `Both groups have ${countWords(a)}, so they have the same number.` : answer === 'More' ? `${capFirst(countWords(a))} comes after ${countWords(b)} when you count, so this group has more.` : `${capFirst(countWords(a))} comes before ${countWords(b)} when you count, so this group has fewer.`, visual: { kind: 'dots', count: a }, explainVisual: null };
+    const kind = pick(rng, ['More', 'Fewer', 'The same']); const a = randInt(rng, 3, 8); const step = randInt(rng, 1, 2); const b = kind === 'More' ? a - step : kind === 'Fewer' ? a + step : a;
+    const choices = ['More', 'Fewer', 'The same']; const has = `but it has ${NUMBER_NAMES[a]}.`;
+    const why = { More: `would mean this group has more than ${qq3Dots(b)}, ${has}`, Fewer: `would mean this group has fewer than ${qq3Dots(b)}, ${has}`, 'The same': `would mean this group has ${qq3Dots(b)} too, ${has}` };
+    return { type: 'choice', story: `Count this group. The other group has ${qq3Dots(b)}.`, prompt: 'Does this group have more dots, fewer dots, or the same number?', choices, answer: kind, aboutWords: qq3Key(a, b),
+      whyNot: p3WhyNot(choices, kind, (c) => ({ name: c, why: why[c] })),
+      explain: kind === 'The same' ? `This group has ${qq3Dots(a)}, and the other group has ${NUMBER_NAMES[b]} too. They have the same number, so they are equal.`
+        : `This group has ${qq3Dots(a)}. ${qq3Cap(a)} comes ${kind === 'More' ? 'after' : 'before'} ${NUMBER_NAMES[b]} when you count, so this group has ${kind === 'More' ? 'more' : 'fewer'}.`,
+      visual: { kind: 'dots', count: a }, explainVisual: qq3TwoGroups(a, b) };
   },
-  'km-make-more': (rng) => {
-    const n = randInt(rng, 1, 8);
-    const bigger = distinctCounts(rng, 3, 10, randInt(rng, n + 1, 10)).filter((c) => c !== n);
-    const right = bigger.find((c) => c > n);
-    const choices = shuffle(rng, [right, ...distinctCounts(rng, 3, n, n).slice(0, 2)].map((c) => `dots:${c}`));
-    return { type: 'choice', story: n === 1 ? 'Here is 1 dot.' : `Here are ${n} dots.`, prompt: 'Tap a group that has more dots than this one.', choices, answer: `dots:${right}`,
-      explain: `This group has ${right} dots. You count past ${countWords(n)} to get to ${countWords(right)}, so it has more.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+  // Two written numbers the voice does not say, and the group that goes with the bigger or the smaller one. The third group goes with
+  // neither number: half the time it lies past the answer (more dots than the bigger number, or fewer than the smaller one), so tapping
+  // the group with the most dots, or the fewest, is no way through.
+  'km-written': (rng) => {
+    const bigger = rng() < 0.5; const [small, big] = qq3Pair(rng); const right = bigger ? big : small; const other = bigger ? small : big;
+    const near = Array.from({ length: 10 }, (_, i) => i + 1).filter((n) => n !== small && n !== big && Math.min(Math.abs(n - small), Math.abs(n - big)) <= 3);
+    const past = near.filter((n) => (bigger ? n > big : n < small)); const rest = near.filter((n) => !past.includes(n));
+    const first = rng() < 0.5 ? past : rest; const extra = pick(rng, first.length ? first : first === past ? rest : past);
+    const choices = shuffle(rng, [right, other, extra].map((n) => `dots:${n}`)); const answer = `dots:${right}`;
+    return { type: 'choice', story: 'Look at these two written numbers.', prompt: `Tap the group that goes with the ${bigger ? 'bigger' : 'smaller'} number.`, choices, answer, aboutWords: qq3Key(small, big),
+      whyNot: p3WhyNot(choices, answer, (t) => { const n = p3DotCount(t);
+        return { name: 'This group', why: n === extra ? `has ${qq3Dots(n)}, and neither written number is ${NUMBER_NAMES[n]}.` : `has ${qq3Dots(n)}. ${qq3Cap(n)} comes ${bigger ? 'before' : 'after'} the other number when you count, so it is ${bigger ? 'smaller' : 'bigger'}.` }; }),
+      explain: `You say ${NUMBER_NAMES[small]} first and ${NUMBER_NAMES[big]} later when you count, so ${NUMBER_NAMES[right]} is the ${bigger ? 'bigger' : 'smaller'} number. This group has ${qq3Dots(right)}.`,
+      visual: { kind: 'letters', text: shuffle(rng, [small, big]).join('    ') }, explainVisual: qq3Line(small, big) };
   },
-  'km-make-fewer': (rng) => {
-    const n = randInt(rng, 3, 10);
-    const right = randInt(rng, 1, n - 1);
-    const others = distinctCounts(rng, 3, 10, randInt(rng, n, 10)).filter((c) => c >= n).slice(0, 2);
-    const choices = shuffle(rng, [right, ...others].map((c) => `dots:${c}`));
-    return { type: 'choice', story: `Here are ${n} dots.`, prompt: 'Tap a group that has fewer dots than this one.', choices, answer: `dots:${right}`,
-      explain: `This group has ${right} ${kDotNoun(right)}. You reach ${countWords(right)} before ${countWords(n)} when you count, so it has fewer.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+  // A number game: one number of the three is bigger than the first number told and smaller than the second. A third of the time both wrong
+  // ones are too small, a third both are too big and a third one is each, so the biggest, the smallest and the middle one are right equally
+  // often. A wrong one is never one of the two numbers told.
+  'km-guess-number': (rng) => {
+    const shape = pick(rng, ['small', 'big', 'both']); const wide = randInt(rng, 2, 3);
+    const low = randInt(rng, shape === 'small' ? 3 : shape === 'both' ? 2 : 1, (shape === 'big' ? 8 : shape === 'both' ? 9 : 10) - wide); const high = low + wide;
+    const right = randInt(rng, low + 1, high - 1);
+    const under = shuffle(rng, [1, 2, 3].map((d) => low - d).filter((n) => n >= 1)); const over = shuffle(rng, [1, 2, 3].map((d) => high + d).filter((n) => n <= 10));
+    const wrong = shape === 'small' ? under.slice(0, 2) : shape === 'big' ? over.slice(0, 2) : [under[0], over[0]];
+    const choices = shuffle(rng, [right, ...wrong].map(String)); const answer = String(right);
+    return { type: 'choice', story: `My number is bigger than ${NUMBER_NAMES[low]} and smaller than ${NUMBER_NAMES[high]}.`, prompt: 'Which number is it?', choices, answer, aboutWords: [`qq3 guess ${low}-${high}`],
+      whyNot: p3WhyNot(choices, answer, (c) => { const n = Number(c); return { name: qq3Cap(n), why: n < low ? `comes before ${NUMBER_NAMES[low]} when you count, so it is not bigger than ${NUMBER_NAMES[low]}.` : `comes after ${NUMBER_NAMES[high]} when you count, so it is not smaller than ${NUMBER_NAMES[high]}.` }; }),
+      explain: `${qq3Cap(right)} comes after ${NUMBER_NAMES[low]} and before ${NUMBER_NAMES[high]} when you count. So it is bigger than ${NUMBER_NAMES[low]} and smaller than ${NUMBER_NAMES[high]}.`,
+      visual: null, explainVisual: qq3Line(right, low, high) };
+  },
+  // Is the group Leo made right for what he needs (K.2E's more than, less than and equal to a given number)? Yes and No come equally often
+  // for each of the three asks, and a No comes both ways: too few and just the number itself for more, too many and just the number
+  // itself for fewer, one or two off either way for equal.
+  'km-made-right': (rng) => {
+    const ask = pick(rng, ['more', 'fewer', 'equal']); const yes = rng() < 0.5; const n = randInt(rng, 4, 8); const step = randInt(rng, 1, 2); const other = rng() < 0.5;
+    const m = ask === 'equal' ? (yes ? n : other ? n - step : n + step) : yes ? (ask === 'more' ? n - step : n + step) : other ? n : ask === 'more' ? n + step : n - step;
+    const need = ask === 'equal' ? `a group equal to ${NUMBER_NAMES[m]}` : `a group with ${ask} than ${qq3Dots(m)}`; const answer = yes ? 'Yes' : 'No';
+    const meant = ask === 'equal' ? qq3Dots(m) : `${ask} than ${qq3Dots(m)}`;
+    const order = `${qq3Cap(n)} comes ${n > m ? 'after' : 'before'} ${NUMBER_NAMES[m]} when you count`;
+    return { type: 'choice', story: `Leo needs ${need}. Here is the group he made.`, prompt: 'Is his group right?', choices: yesNo(rng), answer, aboutWords: qq3Key(n, m),
+      whyNot: yes ? { No: { name: 'No', why: `would mean this group does not have ${meant}, but it has ${NUMBER_NAMES[n]}.` } } : { Yes: { name: 'Yes', why: `would mean this group has ${meant}, but it has ${NUMBER_NAMES[n]}.` } },
+      explain: ask === 'equal' ? (yes ? `Yes. This group has ${qq3Dots(n)}, so it is equal to ${NUMBER_NAMES[m]}.` : `No. This group has ${qq3Dots(n)}. ${order}, so it is not equal to ${NUMBER_NAMES[m]}.`)
+        : yes ? `Yes. This group has ${qq3Dots(n)}. ${order}, so it has ${ask} than ${NUMBER_NAMES[m]}.`
+          : n === m ? `No. This group has ${qq3Dots(n)}. That is the same number, so it does not have ${ask}.` : `No. This group has ${qq3Dots(n)}. ${order}, so it has ${ask === 'more' ? 'fewer' : 'more'} than ${NUMBER_NAMES[m]}.`,
+      visual: { kind: 'dots', count: n }, explainVisual: qq3Line(m, n) };
+  },
+  // Match and count's banks. Two groups of dots, asked in the two words and in the two ways of matching: the group with some left over has
+  // more, and the group that runs out first has fewer.
+  'k-tap-more-10': (rng) => {
+    const [small, big] = qq3Pair(rng, 2); const match = rng() < 0.5; const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]); const left = big - small;
+    return { type: 'choice', story: match ? 'Match the dots, one with one.' : null, prompt: match ? 'Tap the group with some left over.' : 'Tap the one with more dots.', choices, answer: `dots:${big}`, aboutWords: qq3Key(small, big),
+      whyNot: { [`dots:${small}`]: { name: 'This group', why: match ? `has ${qq3Dots(small)}, and it runs out of dots first, so none are left over.` : `has ${qq3Dots(small)}. You say ${NUMBER_NAMES[small]} before the other number, so it has fewer.` } },
+      explain: match ? `When you match, ${qq3Dots(small)} of this group get a partner, and ${qq3Dots(left)} ${left === 1 ? 'is' : 'are'} left over. So this group has more.` : `${qq3Cap(big)} dots are more than ${qq3Dots(small)}, because ${NUMBER_NAMES[big]} comes after ${NUMBER_NAMES[small]} when you count.`,
+      visual: null, explainVisual: qq3TwoGroups(big, small, match) };
+  },
+  'k-tap-fewer-10': (rng) => {
+    const [small, big] = qq3Pair(rng, 2); const match = rng() < 0.5; const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]); const left = big - small;
+    return { type: 'choice', story: match ? 'Match the dots, one with one.' : null, prompt: match ? 'Tap the group that runs out first.' : 'Tap the one with fewer dots.', choices, answer: `dots:${small}`, aboutWords: qq3Key(small, big),
+      whyNot: { [`dots:${big}`]: { name: 'This group', why: match ? `has ${qq3Dots(big)}, and some of them are left over when the other group runs out.` : `has ${qq3Dots(big)}. You say ${NUMBER_NAMES[big]} after the other number, so it has more.` } },
+      explain: match ? `This group has ${qq3Dots(small)}. All of them get a partner, and ${qq3Dots(left)} in the other group ${left === 1 ? 'is' : 'are'} left over. So this group has fewer.` : `${qq3Cap(small)} dots are fewer than ${qq3Dots(big)}, because ${NUMBER_NAMES[small]} comes before ${NUMBER_NAMES[big]} when you count.`,
+      visual: null, explainVisual: qq3TwoGroups(small, big, match) };
+  },
+  // Two rows of things, and how many have no partner, asked three ways: with no partner, how many more, how many fewer. The wrong numbers
+  // are the whole longer row, the whole shorter row, and one too many or one too few, each half the time.
+  'k-left-over': (rng) => {
+    const [x, y] = qq3Things(rng); const short = rng() < 0.5; const all = [];
+    for (let left = 1; left <= 4; left += 1) for (let less = 2; less + left <= 8; less += 1) { const near = short ? left - 1 : left + 1; if (near >= 1 && new Set([left, less, less + left, near]).size === 4) all.push([left, less, near]); }
+    const [left, less, near] = pick(rng, all); const more = less + left; const flip = rng() < 0.5; const ask = pick(rng, ['partner', 'more', 'fewer']);
+    const choices = shuffle(rng, [left, less, more, near].map(String)); const rows = [{ icon: x.icon, count: more }, { icon: y.icon, count: less }]; const top = flip ? [y, x] : [x, y];
+    const is = left === 1 ? 'is' : 'are'; const lone = `${NUMBER_NAMES[left]} ${left === 1 ? x.one : x.many} ${left === 1 ? 'has' : 'have'} no partner`;
+    return { type: 'choice', story: `Here are some ${top[0].many} and some ${top[1].many}. Match them, one with one.`,
+      prompt: ask === 'partner' ? `How many ${x.many} have no partner?` : ask === 'more' ? `How many more ${x.many} than ${y.many} are there?` : `How many fewer ${y.many} than ${x.many} are there?`,
+      choices, answer: String(left), aboutWords: qq3Key(less, more),
+      whyNot: p3WhyNot(choices, String(left), (c) => { const n = Number(c);
+        return { name: qq3Cap(n), why: n === more ? `counts the whole row of ${x.many}. Count only the ${x.many} with no partner.` : n === less ? `counts the whole row of ${y.many}. Count only the ${x.many} with no partner.`
+          : n > left ? `is too many. Count only the ${x.many} with no partner.` : `is not enough. Count every ${x.one} with no partner.` }; }),
+      explain: `Every ${y.one} has a partner, and ${lone}. So there ${is} ${NUMBER_NAMES[left]} ${ask === 'fewer' ? `fewer ${left === 1 ? y.one : y.many} than ${x.many}` : `more ${left === 1 ? x.one : x.many} than ${y.many}`}.`,
+      visual: { kind: 'picto', fit: true, rows: flip ? [rows[1], rows[0]] : rows }, explainVisual: { kind: 'picto', fit: true, match: true, rows: flip ? [rows[1], rows[0]] : rows } };
+  },
+  // The look that fools a child: one group spread out, one close together. More and fewer are each asked half the time, and the spread-out
+  // group has more half the time, so the look never gives the answer.
+  'k-spread': (rng) => {
+    const wants = rng() < 0.5 ? 'more' : 'fewer'; const spreadMore = rng() < 0.5; const gap = randInt(rng, 1, 2); const small = randInt(rng, 4, 9 - gap); const big = small + gap;
+    const spread = `look:dots-${spreadMore ? big : small}-spread`; const bunch = `look:dots-${spreadMore ? small : big}-bunch`;
+    const choices = shuffle(rng, [spread, bunch]); const answer = (wants === 'more') === spreadMore ? spread : bunch; const tapped = answer === spread ? bunch : spread; const has = wants === 'more' ? small : big;
+    const why = wants === 'more' ? (tapped === spread ? `takes up more room, but it has only ${qq3Dots(has)}, so it has fewer.` : `has only ${qq3Dots(has)}, close together, so it has fewer.`)
+      : tapped === spread ? `has ${qq3Dots(has)}, spread out, so it has more.` : `takes up less room, but it has ${qq3Dots(has)}, so it has more.`;
+    return { type: 'choice', story: 'Count each group.', prompt: `Which group has ${wants} dots?`, choices, answer, aboutWords: qq3Key(small, big),
+      whyNot: { [tapped]: { name: 'This group', why } },
+      explain: `One group has ${qq3Dots(small)}, and the other has ${NUMBER_NAMES[big]}. ${wants === 'more' ? `${qq3Cap(big)} comes after ${NUMBER_NAMES[small]} when you count, so ${qq3Dots(big)} are more` : `${qq3Cap(small)} comes before ${NUMBER_NAMES[big]} when you count, so ${qq3Dots(small)} are fewer`}. How much room they take up does not matter.`,
+      visual: null, explainVisual: { kind: 'pair', stack: true, a: qq3Placed(spreadMore ? big : small, 'spread'), b: qq3Placed(spreadMore ? small : big, 'bunch') } };
+  },
+  // Two rows that match whole, or leave one or two things over: the same number, equal, or not. Yes and No come equally often.
+  'k-equal': (rng) => {
+    const [x, y] = qq3Things(rng); const yes = rng() < 0.5; const less = randInt(rng, 3, yes ? 8 : 6); const left = yes ? 0 : randInt(rng, 1, 2); const more = less + left; const flip = rng() < 0.5;
+    const rows = [{ icon: x.icon, count: more }, { icon: y.icon, count: less }]; const shown = flip ? [rows[1], rows[0]] : rows; const top = flip ? [y, x] : [x, y]; const same = rng() < 0.5;
+    const lone = `${NUMBER_NAMES[left]} ${left === 1 ? x.one : x.many} ${left === 1 ? 'has' : 'have'}`;
+    return { type: 'choice', story: `Here are some ${top[0].many} and some ${top[1].many}. Match them, one with one.`, prompt: same ? 'Do these two groups have the same number?' : 'Are these two groups equal?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: qq3Key(less, more),
+      whyNot: yes ? { No: { name: 'No', why: `would mean some are left over, but every ${x.one} has a partner.` } } : { Yes: { name: 'Yes', why: `would mean every ${x.one} has a partner, but ${lone} none.` } },
+      explain: yes ? `Yes. Every ${x.one} has a partner, and none are left over. The two groups have the same number, so they are equal.` : `No. ${capFirst(lone)} no partner, so there are more ${x.many} than ${y.many}. The two groups are not equal.`,
+      visual: { kind: 'picto', fit: true, rows: shown }, explainVisual: { kind: 'picto', fit: true, match: true, rows: shown } };
   },
 });
+// The things Match and count matches, two kinds a question, either one the longer row: each with its drawing, one of it and more than one.
+const QQ3_MATCHED = [['ball', 'teddy'], ['ball', 'dog'], ['spoon', 'cup'], ['hat', 'teddy'], ['bird', 'tree'], ['hat', 'dog']];
+const qq3Thing = (icon) => (icon === 'teddy' ? { icon, one: 'teddy bear', many: 'teddy bears' } : { icon, one: icon, many: `${icon}s` });
+const qq3Things = (rng) => shuffle(rng, pick(rng, QQ3_MATCHED)).map(qq3Thing);
 
 const capWord = (w) => w[0].toUpperCase() + w.slice(1);
 // Syllables. The count is given per word so it can be re-checked without a dictionary.
@@ -59241,6 +59391,8 @@ export function describeChoice(choice, q = null) {
   // The pieces of a shape (pass OF, engineer E1: Make a shape and Build a shape), named as their drawing says them (OF1_PIECES): the four
   // short sticks, all the same length; the rhombus made of four long sticks, leaning over.
   const stk = /^sticks:([a-z0-9-]+)$/.exec(raw); if (stk && OF1_PIECES[stk[1]]) return 'the ' + OF1_PIECES[stk[1]];
+  // A group spread out or close together (pass QQ, engineer KC3: Match and count), by its look and its count, as the group with 5 is.
+  const lookSaid = /^look:dots-(\d)-(spread|bunch)$/.exec(raw); if (lookSaid) return `the ${lookSaid[2] === 'spread' ? 'spread-out' : 'close-together'} group with ${lookSaid[1]}`;
   // Where a thing is (pass OH, engineer E1: In, on and under, Above, below, next to and between, and First, last, in front and behind),
   // said as its drawing shows it (oh1Said): a thing alone as the thing, and a picture of a place by what is where.
   const whr = /^where:([a-z.-]+)$/.exec(raw); if (whr && oh1Scene(whr[1])) return oh1Scene(whr[1]).type === 'lone' ? 'the ' + whr[1] : oh1Said(whr[1]);

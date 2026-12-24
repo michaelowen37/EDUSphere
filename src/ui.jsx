@@ -5325,7 +5325,7 @@ const pp10uiWindow = (night, x = 14, y = 12, s = 72) => <g {...PP10UI_INK}><rect
 const pp10uiTissue = (x, y, s = 1) => <path d="M-12 6 Q-16 -4 -7 -8 Q-4 -15 4 -10 Q14 -13 13 -3 Q18 5 8 9 Q0 14 -12 6 Z" transform={`translate(${x} ${y}) scale(${s})`} fill="#FFFFFF" {...PP10UI_INK} />;
 // The two jobs done with a hand on the working part and, in two, a hand that holds. held is false, or true for the second hand.
 const pp10uiWork = (job, held, arrow = false) => { const hold = (x, y) => (held ? <g data-pp10="holds">{pp10uiHand(job === 'paper' ? 'flat' : 'grip', x, y, 180, 0.8)}</g> : null);
-  if (job === 'jar') return <g>{pp10uiJar()}{pp10uiHand('grip', 50, 36, -90, 0.8)}{arrow ? pp10uiArrow('M24 60 Q50 76 74 61', 75, 60, -35) : null}{hold(31, 76)}</g>;
+  if (job === 'jar') return <g>{pp10uiJar()}{pp10uiHand('grip', 50, 36, -90, 0.8)}{arrow ? pp10uiArrow('M20 50 Q50 68 78 51', 79, 50, -35) : null}{hold(31, 76)}</g>;
   if (job === 'coat') return <g>{pp10uiCoat(0.5)}{pp10uiHand('pinch', 53, 50, 0, 0.8)}{arrow ? pp10uiArrow('M40 82 L40 58', 40, 57, -90) : null}</g>;
   if (job === 'paper') return <g>{pp10uiSheet(56)}{pp10uiScissors(64, 51)}{pp10uiHand('grip', 80, 51, 0, 0.5)}{hold(30, 72)}</g>;
   return <g>{pp10uiBowl()}{pp10uiHand('grip', 68, 27, -20, 0.75)}{hold(31, 74)}</g>; };
@@ -5361,7 +5361,7 @@ const pp10uiDraw = (t) => { const U = PP10UI; const k = PP10UI_INK; const ln = P
   if (t === 'tissue') return <g {...k}><path d="M34 56 Q26 30 40 26 Q46 8 58 22 Q74 20 66 38 Q70 48 64 56 Z" fill="#FFFFFF" /><rect x="12" y="52" width="76" height="38" rx="3" fill={U.blue} /><ellipse cx="50" cy="55" rx="22" ry="5" fill={U.night} /><path d="M36 55 Q34 42 42 36 M62 55 Q64 44 58 38" fill="none" stroke={U.silverDeep} strokeWidth="2" /></g>;
   if (t === 'air') return <g>{pp10uiHead(30, 40)}<ellipse cx="44" cy="51" rx="6" ry="7" fill={U.mouth} {...k} /><path d="M56 44 L68 38 M58 54 L72 54 M56 63 L68 70" {...ln} stroke={U.waterDeep} strokeWidth="3" />{pp10uiDrops([[76, 32], [80, 48], [78, 64], [90, 24], [92, 40], [90, 56], [90, 74], [66, 28], [70, 78]])}</g>;
   if (t === 'palms') return <g>{pp10uiHead(50, 36)}{pp10uiHand('grip', 38, 56, 125, 0.72)}{pp10uiHand('grip', 62, 56, 55, 0.72)}{pp10uiDrops([[40, 48], [50, 45], [60, 48], [46, 58], [55, 59]], 3.4)}</g>;
-  if (t === 'elbow') return <g>{pp10uiHead(46, 36)}<path d="M14 88 L50 56 L86 82" {...ln} stroke={OH1_INK} strokeWidth="25" /><path d="M14 88 L50 56 L86 82" {...ln} stroke={U.lav} strokeWidth="20" /><circle cx="88" cy="82" r="9" fill={OE3_HAND_YELLOW} {...k} /></g>;
+  if (t === 'elbow') return <g>{pp10uiHead(46, 36)}{pp10uiHand('grip', 88, 73, 207, 0.62)}<path d="M18 86 L45 55 L76 66" {...ln} stroke={OH1_INK} strokeWidth="25" /><path d="M18 86 L45 55 L76 66" {...ln} stroke={OE3_SLEEVE} strokeWidth="20" /><path d="M46 64 Q41 58 36 58 M50 63 Q50 56 47 51" fill="none" {...k} strokeWidth="2" />{pp10uiDrops([[38, 48], [49, 45], [58, 51]], 3.4)}</g>;
   if (t === 'intissue') return <g>{pp10uiHead(50, 36)}<path d="M26 50 Q30 38 40 42 Q50 34 60 42 Q72 38 74 50 Q78 64 66 70 Q50 78 34 70 Q22 64 26 50 Z" fill="#FFFFFF" {...k} /><path d="M38 50 Q44 56 40 64 M60 50 Q56 57 61 64" fill="none" stroke={U.silverDeep} strokeWidth="2" />{pp10uiHand('pinch', 62, 66, 35, 0.6)}</g>;
   // The steps, and what comes after them.
   if (t === 'wash') return <g><path d="M12 22 L12 10 L46 10 Q58 10 58 22 L58 28 L44 28 L44 22 Z" fill={U.silver} {...k} /><path d="M46 29 L56 29 L58 92 L42 92 Z" fill={U.water} stroke={U.waterDeep} strokeWidth="1.8" />{pp10uiHand('flat', 38, 60, 172, 0.85)}{pp10uiHand('flat', 64, 62, 8, 0.85)}<g {...k} strokeWidth="1.8" fill="#FFFFFF">{[[30, 46, 6], [43, 42, 5], [58, 44, 7], [72, 46, 5], [36, 78, 5], [66, 80, 6]].map(([x, y, r]) => <circle key={`${x}`} cx={x} cy={y} r={r} />)}</g></g>;
@@ -5427,7 +5427,7 @@ const PP11UI_POSE = {
 // A head and its hair: Ximena's short straight hair with bangs, Yosef's hair to his chin parted in the middle, two friends' short hair, Dad's
 // short hair and beard, and the teacher's round gray hair.
 const pp11uiHead = (who, mouth, st) => { const H = PP11UI.hair[who]; const short = 'M-8.8 -0.6 Q-10 -10.8 0 -10.8 Q10 -10.8 8.8 -0.6 Q5 -5.8 -1 -5.4 Q-6 -5 -8.8 -0.6 Z';
-  return <g data-pp11-head={who}>{who === 'teacher' ? <circle cx="0" cy="-3" r="12" fill={H} {...st} /> : null}<circle cx="0" cy="0" r="8.8" fill={OE3_HAND_YELLOW} {...st} />{who === 'dad' ? <path d="M-8 1.6 Q-7 9.6 0 9.6 Q7 9.6 8 1.6 Q4 4 0 3 Q-4 4 -8 1.6 Z" fill={H} {...st} /> : null}
+  return <g data-pp11-head={who}>{who === 'teacher' ? <circle cx="0" cy="-3" r="12" fill={H} {...st} /> : null}<circle cx="0" cy="0" r="8.8" fill={OE3_HAND_YELLOW} {...st} />{who === 'dad' ? <path d="M-8.6 1 Q-8.6 9.8 0 10 Q8.6 9.8 8.6 1 Q7 7.4 0.4 7.4 Q-6.4 7.4 -8.6 1 Z" fill={H} {...st} strokeWidth={st.strokeWidth * 0.7} /> : null}
     <path d={who === 'ximena' ? 'M-9.6 5 Q-12 -11 0 -11 Q12 -11 9.6 5 L6.6 5 L6.6 -3.2 L-6.6 -3.2 L-6.6 5 Z' : who === 'yosef' ? 'M-9.8 8 Q-12.4 -11 0 -11 Q12.4 -11 9.8 8 L6.2 8 Q8 -2.4 0 -6.8 Q-8 -2.4 -6.2 8 Z' : who === 'teacher' ? 'M-8.6 -1.4 Q-8 -9 0 -9 Q8 -9 8.6 -1.4 Q0 -7 -8.6 -1.4 Z' : short} fill={H} {...st} />
     <circle cx="-2.4" cy="0.2" r="1.3" fill={OH1_INK} /><circle cx="3.6" cy="0.2" r="1.3" fill={OH1_INK} />{mouth === 'o' ? <circle cx="0.8" cy="5" r="1.9" fill={PP11UI.red} {...st} /> : mouth === 'flat' ? <path d="M-1.8 4.8 L3.4 4.8" fill="none" {...st} /> : <path d="M-2.6 3.8 Q0.6 7 3.8 3.8" fill="none" {...st} />}</g>; };
 // A person at x and y, s times the size, turned by rot degrees, facing right or, with flip, left: the far limbs, the shirt, the near limbs, the head.
@@ -5470,12 +5470,12 @@ const pp11uiDraw = (t) => { const U = PP11UI; const k = PP11UI_INK; const Kid = 
   if (t === 'land') return out(<>{pp11uiSlide()}{Kid('ximena', 'cheer', 86, 90)}</>);
   if (t === 'away') return out(<><g transform="translate(-30 0)">{pp11uiSlide()}</g>{Kid('ximena', 'walk', 76, 90, { s: 0.78 })}{pp11uiArrow(58, 38, 92, 38)}</>);
   // The swing, and what Ximena does about it.
-  if (t === 'stopped') return out(pp11uiSwing(0)); if (t === 'moving') return out(<>{pp11uiSwing(24, 'friend')}{pp11uiSway(50, 70)}</>);
-  if (t === 'ridestop') return out(pp11uiSwing(0, 'ximena')); if (t === 'ridemove') return out(<>{pp11uiSwing(24, 'ximena')}{pp11uiSway(50, 70)}</>);
+  if (t === 'stopped') return out(pp11uiSwing(0)); if (t === 'moving') return out(<>{pp11uiSwing(24, 'friend')}{pp11uiSway(50, 78)}</>);
+  if (t === 'ridestop') return out(pp11uiSwing(0, 'ximena')); if (t === 'ridemove') return out(<>{pp11uiSwing(24, 'ximena')}{pp11uiSway(50, 78)}</>);
   if (t === 'back') return out(<>{pp7uiTube([[82, 8], [76, 90]], 4, U.wood, 2)}{pp7uiTube([[80, 10], [98, 10]], 4, U.wood, 2)}{Kid('ximena', 'stand', 18, 90, { s: 0.84 })}{pp11uiArrow(52, 70, 34, 70)}{pp11uiArrow(52, 70, 70, 70)}</>);
   // Walking by shows what she walks by: the whole swing, its seat hanging still (C11).
   if (t === 'by') return out(<><g transform="translate(-4 27) scale(0.7)">{pp11uiSwing(0)}</g>{Kid('ximena', 'walk', 78, 90, { s: 0.84 })}{pp11uiArrow(68, 40, 94, 40)}</>);
-  if (t === 'hold') return <g><path d="M20 4 L20 84 M80 4 L80 84" stroke={U.dark} strokeWidth="5" fill="none" /><rect x="10" y="82" width="80" height="10" rx="3" fill={U.blue} {...k} />{pp10uiHand('grip', 20, 44, 0, 0.78)}{pp10uiHand('grip', 80, 44, 180, 0.78, { flip: -1 })}</g>;
+  if (t === 'hold') return <g><path d="M20 4 L20 84 M80 4 L80 84" stroke={U.dark} strokeWidth="5" fill="none" /><rect x="10" y="82" width="80" height="10" rx="3" fill={U.blue} {...k} />{pp10uiHand('grip', 20, 42, 42, 0.82)}{pp10uiHand('grip', 80, 42, 138, 0.82, { flip: -1 })}</g>;
   if (t === 'getoff') return out(<>{pp11uiSwing(0, null, { x: 28, top: 2, long: 62, frame: false })}{Kid('ximena', 'stand', 62, 90, { s: 0.84 })}</>);
   if (t === 'swingbump') return out(<>{pp11uiSwing(24, 'friend', { x: 24, top: -2, long: 62, frame: false, mouth: 'o' })}{Kid('ximena', 'tip', 78, 90, { rot: 10, mouth: 'o' })}{pp11uiTouch(70, 56)}</>);
   if (t === 'swingpass') return out(<>{pp11uiSwing(12, 'friend', { x: 24, top: -2, long: 62, frame: false })}{pp11uiMark('M12 74 Q28 82 46 72')}{Kid('ximena', 'stand', 88, 90)}</>);

@@ -14866,6 +14866,11 @@ export const COLOR_PAGES = {
   // of water, and a lunch of many kinds with a ball to play with. No people, and no plate cut in parts.
   'food-that-helps-me-grow': ['D432', 'A big peeled banana beside a round orange with one leaf, and a bowl of rice beside a tall glass of water, drawn as an outline to color'],
   'good-food-and-moving': ['D433', 'A lunch tray with a slice of bread, an egg, a piece of broccoli and a bowl of yogurt on it, and a big ball with three stripes beside the tray, drawn as an outline to color'],
+  // Strong little hands', Clean and healthy's and Healthy every day's coloring pages (pass PP, engineer PC4): four big things for hands to work
+  // on, the three things that keep us clean, and a sink with the pajamas that say it is time to brush.
+  'strong-little-hands': ['D434', 'A big round jar with its wide lid lying beside it, a big lump of play dough, one big clothespin and one pair of child scissors with round tips, drawn as an outline to color'],
+  'clean-and-healthy': ['D435', 'A big toothbrush, a big box with one tissue coming out of the top, and a bar of soap with five round bubbles above it, drawn as an outline to color'],
+  'healthy-every-day': ['D436', 'A bathroom sink with water running from the tap, a bar of soap beside the sink, one toothbrush standing in a cup, and a pair of pajamas hanging on a hook, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

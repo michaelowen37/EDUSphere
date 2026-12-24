@@ -14,7 +14,8 @@ const text = (m) => { const ex = m.lesson.example || {}; return [...m.lesson.par
 // Since pass PP (engineer PC2) a person in a move, a move of a job, what happened or a row of moves (doit:mom.up, doit:row.throw.123) is one too.
 const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all']);
 // Since pass PP (engineer PC3) a food, a body or a lunch (fuel:rice) is a picture too.
-const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|civic|music|dance|active|doit|fuel|craft|making|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;
+// Since pass PP (engineer PC4) a hand and what it does, a step that keeps us clean or a moment of the day (handy:pinch) is a picture too.
+const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|civic|music|dance|active|doit|fuel|craft|making|handy|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;
 // Reading's decoding tasks (read this word, which has the sh sound) and vocabulary-from-context tasks teach in the question itself; they are not recall.
 const DECODING = new Set(['read-the-word', 'sh-ch-th', 'silent-e', 'read-the-sentence', 'what-happened', 'vowel-teams', 'two-syllable-words', 'word-meaning-from-context']);
 const rows = [];

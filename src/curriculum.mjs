@@ -613,10 +613,10 @@ const PREK_TAUGHT = [
       // lesson's sources say what waits.
       { framework: 'TEKS', code: 'PK3.I.B.1.c', text: 'Child begins to regulate own behavior with adult guidance and assistance.', moduleIds: ['rules-at-school'] },
       { framework: 'TEKS', code: 'PK3.IX.C.1', text: 'Child demonstrates safe behaviors by following classroom and playground rules with adult guidance.', moduleIds: ['rules-at-school'] },
-      { framework: 'TEKS', code: 'PK3.IX.C.2', text: 'Child follows personal health and hygiene routines with adult support.', moduleIds: ['rules-at-school'] },
+      { framework: 'TEKS', code: 'PK3.IX.C.2', text: 'Child follows personal health and hygiene routines with adult support.', moduleIds: ['rules-at-school', 'clean-and-healthy'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['rules-at-school'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['rules-at-school'] },
-      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['rules-at-school'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['rules-at-school', 'clean-and-healthy'] },
     ],
   },
   {
@@ -921,8 +921,11 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest', 'holds-more', 'which-is-heavier'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['above-below-between', 'first-and-last'] },
+      // Pass PP (engineer PC4): IX.B.1 in part, by Strong little hands (what each hand does in a job, and four moves; the child's own control and
+      // precision wait), and IX.C.2 at both ages by Clean and healthy and Healthy every day (EARMARKS E12 and E13 and the 2027 map's row IX).
+      { framework: 'TEKS', code: 'PK4.IX.B.1', text: 'Child demonstrates control, coordination, and increasing precision when using small muscles to complete tasks.', moduleIds: ['strong-little-hands'] },
       { framework: 'TEKS', code: 'PK4.IX.B.2', text: 'Child demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },
-      { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'strong-little-hands'] },
       { framework: 'TEKS', code: 'PK4.II.D.1', text: 'Child understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events.', moduleIds: ['colours', 'big-bigger-biggest', 'which-came-first', 'which-came-second', 'words-go-together', 'helpers-all-around', 'opposites-and-same', 'things-we-do'] },
       { framework: 'TEKS', code: 'PK4.VI.B.1', text: 'Child identifies and compares observable properties of objects such as color, shape, texture, and size.', moduleIds: ['colours', 'same-and-different', 'match-the-things', 'match-the-solids', 'bigger-and-smaller', 'big-bigger-biggest'] },
       { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
@@ -1101,11 +1104,11 @@ const PREK_TAUGHT = [
       // lesson's sources say what waits.
       { framework: 'TEKS', code: 'PK4.I.B.1.c', text: 'Child regulates own behavior with occasional reminders or assistance from adults.', moduleIds: ['remember-the-rules'] },
       { framework: 'TEKS', code: 'PK4.IX.C.1', text: 'Child demonstrates safe behaviors by following school-wide and classroom rules.', moduleIds: ['remember-the-rules'] },
-      { framework: 'TEKS', code: 'PK4.IX.C.2', text: 'Child independently follows personal health and hygiene routines with occasional reminders.', moduleIds: ['remember-the-rules'] },
+      { framework: 'TEKS', code: 'PK4.IX.C.2', text: 'Child independently follows personal health and hygiene routines with occasional reminders.', moduleIds: ['remember-the-rules', 'healthy-every-day'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.2', text: 'Follows classroom rules and routines with increasing independence.', moduleIds: ['remember-the-rules'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['remember-the-rules'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['remember-the-rules'] },
-      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['remember-the-rules'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['remember-the-rules', 'healthy-every-day'] },
     ],
   },
   {

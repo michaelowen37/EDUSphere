@@ -10968,7 +10968,7 @@ STORIES['our-class-votes'] = {
 // makes a dry line, clay is soft and keeps its shape), and the child is the one who picks the clay. Grandpa only says what
 // has just happened (wet paint smears) and wipes his fingers. Cares: his grandpa beside him, nothing near a mouth, the clay
 // one big lump. The pictures are set on a sunny back porch and not in a kitchen (pass PP, reader ROS: the lesson's painting,
-// P295, is a child at a kitchen table with the same three things, and it is seen just before this story). Albie is a
+// P295, is a child at a kitchen table with the same three things, and it is seen just before this story). Corbin is a
 // one-off of this story.
 STORIES['paint-clay-and-crayons'] = {
   about: 'a snake a grandpa can hold in his hand, and three things to make it with: wet paint, a crayon and a lump of clay',
@@ -10976,23 +10976,23 @@ STORIES['paint-clay-and-crayons'] = {
   title: 'A snake for Grandpa', art: 'S4662', cast: [],
   alt: 'A small boy at a porch table with a bowl of green paint, a crayon and a lump of clay, his grandpa sitting beside him',
   words: [
-    'Albie wanted to make a snake that Grandpa could hold in his hand. On the table sat wet paint, a crayon and a lump of clay.',
-    'First Albie swished the paint with a big brush. A long green snake spread out wide across his paper!',
+    'Corbin wanted to make a snake that Grandpa could hold in his hand. On the table sat wet paint, a crayon and a lump of clay.',
+    'First Corbin swished the paint with a big brush. A long green snake spread out wide across his paper!',
     'He tried to pick it up right away. Oh no! The snake smeared, and his fingers came up green.',
-    'Wet paint smears, said Grandpa, and he wiped Albie\'s fingers. So Albie picked up the crayon.',
-    'His crayon snake was a small, dry line. Albie touched it with one finger, and it did not smear. But it would not come up off the paper!',
-    'Albie looked at the lump of clay. He squeezed it, and it felt soft. So he rolled it in his hands, and he kept rolling until it grew long, long, long.',
+    'Wet paint smears, said Grandpa, and he wiped Corbin\'s fingers. So Corbin picked up the crayon.',
+    'His crayon snake was a small, dry line. Corbin touched it with one finger, and it did not smear. But it would not come up off the paper!',
+    'Corbin looked at the lump of clay. He squeezed it, and it felt soft. So he rolled it in his hands, and he kept rolling until it grew long, long, long.',
     'Then he picked his snake up with both hands, and he said, Hold out your hand, Grandpa!',
     'Grandpa held the clay snake, and it kept its shape. I can hold this one! he said.',
     'Paint spreads out wide, clay keeps the shape we press, and a crayon makes a dry line. We pick the one that does what we want!',
   ],
   audio: [
-    '[warmly] Albie wanted to make a snake that Grandpa could hold in his hand. [calmly] On the table sat wet paint, a crayon and a lump of clay.',
-    '[cheerful] First Albie swished the paint with a big brush. [delighted] A long green snake spread out wide across his paper!',
+    '[warmly] Corbin wanted to make a snake that Grandpa could hold in his hand. [calmly] On the table sat wet paint, a crayon and a lump of clay.',
+    '[cheerful] First Corbin swished the paint with a big brush. [delighted] A long green snake spread out wide across his paper!',
     '[calmly] He tried to pick it up right away. [gasps] Oh no! [surprised] The snake smeared, and his fingers came up green.',
-    '[in a low, kind voice, gently] Wet paint smears, said Grandpa, [calmly] and he wiped Albie\'s fingers. So Albie picked up the crayon.',
-    '[calmly] His crayon snake was a small, dry line. Albie touched it with one finger, and it did not smear. [puzzled] But it would not come up off the paper!',
-    '[pause] [slowly] Albie looked at the lump of clay. [calmly] He squeezed it, and it felt soft. [drawn out] So he rolled it in his hands, and he kept rolling until it grew long, long, long.',
+    '[in a low, kind voice, gently] Wet paint smears, said Grandpa, [calmly] and he wiped Corbin\'s fingers. So Corbin picked up the crayon.',
+    '[calmly] His crayon snake was a small, dry line. Corbin touched it with one finger, and it did not smear. [puzzled] But it would not come up off the paper!',
+    '[pause] [slowly] Corbin looked at the lump of clay. [calmly] He squeezed it, and it felt soft. [drawn out] So he rolled it in his hands, and he kept rolling until it grew long, long, long.',
     '[cheerful] Then he picked his snake up with both hands, and he said, Hold out your hand, Grandpa!',
     '[calmly] Grandpa held the clay snake, and it kept its shape. [in a low, kind voice, delighted] I can hold this one! he said.',
     '[slowly, warmly] Paint spreads out wide, clay keeps the shape we press, and a crayon makes a dry line. We pick the one that does what we want!',
@@ -11076,7 +11076,7 @@ STORIES['my-picture-tells'] = {
 // the lesson's own questions, how did you make it and why did you choose it, and each child tells: what it is, how it was made
 // (the lesson's own words for clay and for paint) and why. The girl is the one who looks at both moons and says it: the same
 // idea, made two ways, and both ways are right, the lesson's line. The moon is said only as a child says it (seen from her bed,
-// shining at night). Cares: their grandma with them, the clay one piece, nothing near a mouth. Jessamy is a one-off of this
+// shining at night). Cares: their grandma with them, the clay one piece, nothing near a mouth. Marguerite is a one-off of this
 // story, and her cousin has no name.
 STORIES['make-it-and-tell-it'] = {
   about: 'a moon pressed in soft clay, a moon painted with a brush, and a girl who is sure that only one of them is the moon',
@@ -11084,24 +11084,24 @@ STORIES['make-it-and-tell-it'] = {
   title: 'Two moons', art: 'S4677', cast: [],
   alt: 'A small girl pressing clay round and flat with her hands, her cousin beside her painting with a brush on blue paper',
   words: [
-    'Jessamy pressed soft clay with her hands until it was round and flat. Beside her, her cousin swished a brush of wet paint across his blue paper.',
-    'What did you make? asked Jessamy, and her cousin said that it was the moon.',
-    'Jessamy frowned. That is not the moon, she said, because I made the moon, and mine is clay!',
-    'Grandma came to look, and she did not pick one. She asked, How did you make it, Jessamy?',
-    'I pressed soft clay with my hands, and I made it round and flat, said Jessamy. And why did you choose the moon? asked Grandma. I saw it from my bed last night, said Jessamy.',
+    'Marguerite pressed soft clay with her hands until it was round and flat. Beside her, her cousin swished a brush of wet paint across his blue paper.',
+    'What did you make? asked Marguerite, and her cousin said that it was the moon.',
+    'Marguerite frowned. That is not the moon, she said, because I made the moon, and mine is clay!',
+    'Grandma came to look, and she did not pick one. She asked, How did you make it, Marguerite?',
+    'I pressed soft clay with my hands, and I made it round and flat, said Marguerite. And why did you choose the moon? asked Grandma. I saw it from my bed last night, said Marguerite.',
     'Then her cousin had his turn. I used a brush and wet paint, he said. I chose the moon because it shines at night.',
-    'Jessamy looked at his round, white moon for a long time. Then she looked at her own.',
+    'Marguerite looked at his round, white moon for a long time. Then she looked at her own.',
     'We had the same idea, she said, and we made it two ways! Both ways are right.',
     'Think of an idea, make it, and then tell what it is, how you made it and why you chose it.',
   ],
   audio: [
-    '[warmly] Jessamy pressed soft clay with her hands until it was round and flat. [calmly] Beside her, her cousin swished a brush of wet paint across his blue paper.',
-    '[curious] What did you make? asked Jessamy, and her cousin said that it was the moon.',
-    '[calmly] Jessamy frowned. [in a high, firm voice, upset] That is not the moon, she said, because I made the moon, and mine is clay!',
-    '[calmly] Grandma came to look, and she did not pick one. She asked, [in a soft, warm voice, gently] How did you make it, Jessamy?',
-    '[in a high, firm voice, proud] I pressed soft clay with my hands, and I made it round and flat, said Jessamy. [in a soft, warm voice, curious] And why did you choose the moon? asked Grandma. [in a high, firm voice, thoughtful] I saw it from my bed last night, said Jessamy.',
+    '[warmly] Marguerite pressed soft clay with her hands until it was round and flat. [calmly] Beside her, her cousin swished a brush of wet paint across his blue paper.',
+    '[curious] What did you make? asked Marguerite, and her cousin said that it was the moon.',
+    '[calmly] Marguerite frowned. [in a high, firm voice, upset] That is not the moon, she said, because I made the moon, and mine is clay!',
+    '[calmly] Grandma came to look, and she did not pick one. She asked, [in a soft, warm voice, gently] How did you make it, Marguerite?',
+    '[in a high, firm voice, proud] I pressed soft clay with my hands, and I made it round and flat, said Marguerite. [in a soft, warm voice, curious] And why did you choose the moon? asked Grandma. [in a high, firm voice, thoughtful] I saw it from my bed last night, said Marguerite.',
     '[calmly] Then her cousin had his turn. [in a quiet, steady voice, proud] I used a brush and wet paint, he said. I chose the moon because it shines at night.',
-    '[pause] [slowly] Jessamy looked at his round, white moon for a long time. Then she looked at her own.',
+    '[pause] [slowly] Marguerite looked at his round, white moon for a long time. Then she looked at her own.',
     '[in a high, firm voice, amazed] We had the same idea, she said, and we made it two ways! [in a high, firm voice, cheerful] Both ways are right.',
     '[slowly, warmly] Think of an idea, make it, and then tell what it is, how you made it and why you chose it.',
   ],
@@ -11150,7 +11150,7 @@ STORIES['look-at-our-art'] = {
 // words which name a thing show the artist you really looked. Then she wonders how he made each dot so round, and looking
 // cannot tell her, so she asks the artist the lesson's own question, How did you make it, said of the dots. He pressed them
 // with one finger. Nobody tells her to do either. Cares: at school, their teacher in every picture, the paint on a fingertip
-// and on paper only, his painting pointed near and never touched. Fumiko is a one-off of this story, and her friend has no
+// and on paper only, his painting pointed near and never touched. Setsuko is a one-off of this story, and her friend has no
 // name.
 STORIES['ask-about-the-art'] = {
   about: 'a painted blue fish, a friend who is tired of hearing I like it, and the question that looking alone cannot answer',
@@ -11158,25 +11158,25 @@ STORIES['ask-about-the-art'] = {
   title: 'You saw my dots!', art: 'S4687', cast: [],
   alt: 'A small boy holding up his painting of a big blue fish with little green dots along its back, a small girl looking at it',
   words: [
-    'Fumiko\'s friend held up his new painting. It was a big blue fish, and it had little green dots all along its back.',
-    'I like it, said Fumiko. Her friend gave a small shrug, and he said that everybody says that.',
-    'So Fumiko looked again, without hurrying.',
+    'Setsuko\'s friend held up his new painting. It was a big blue fish, and it had little green dots all along its back.',
+    'I like it, said Setsuko. Her friend gave a small shrug, and he said that everybody says that.',
+    'So Setsuko looked again, without hurrying.',
     'I like the little green dots on its back, she said. Her friend\'s whole face lit up, and he said, You saw my dots!',
-    'Fumiko leaned closer. Each dot was so round! She looked and looked, but looking could not tell her how he had done it.',
+    'Setsuko leaned closer. Each dot was so round! She looked and looked, but looking could not tell her how he had done it.',
     'So she asked him, How did you make the dots?',
     'With my finger! he said. I dipped it in the green paint, and I pressed it down, one dot at a time.',
-    'Their teacher set out fresh paper and the green paint. Fumiko dipped one finger, and she pressed a round dot of her own.',
+    'Their teacher set out fresh paper and the green paint. Setsuko dipped one finger, and she pressed a round dot of her own.',
     'First we look, and we name a thing we like. Then we ask the artist, because looking cannot show us everything!',
   ],
   audio: [
-    '[warmly] Fumiko\'s friend held up his new painting. [calmly] It was a big blue fish, and it had little green dots all along its back.',
-    '[in a clear, light voice, cheerful] I like it, said Fumiko. [gently] Her friend gave a small shrug, and he said that everybody says that.',
-    '[slowly] So Fumiko looked again, without hurrying.',
+    '[warmly] Setsuko\'s friend held up his new painting. [calmly] It was a big blue fish, and it had little green dots all along its back.',
+    '[in a clear, light voice, cheerful] I like it, said Setsuko. [gently] Her friend gave a small shrug, and he said that everybody says that.',
+    '[slowly] So Setsuko looked again, without hurrying.',
     '[in a clear, light voice, warmly] I like the little green dots on its back, she said. [calmly] Her friend\'s whole face lit up, and he said, [in a soft, husky voice, delighted] You saw my dots!',
-    '[pause] [calmly] Fumiko leaned closer. [amazed] Each dot was so round! [slowly] She looked and looked, but looking could not tell her how he had done it.',
+    '[pause] [calmly] Setsuko leaned closer. [amazed] Each dot was so round! [slowly] She looked and looked, but looking could not tell her how he had done it.',
     '[curious] So she asked him, How did you make the dots?',
     '[in a soft, husky voice, proud] With my finger! he said. I dipped it in the green paint, and I pressed it down, one dot at a time.',
-    '[calmly] Their teacher set out fresh paper and the green paint. [cheerful] Fumiko dipped one finger, and she pressed a round dot of her own.',
+    '[calmly] Their teacher set out fresh paper and the green paint. [cheerful] Setsuko dipped one finger, and she pressed a round dot of her own.',
     '[slowly, warmly] First we look, and we name a thing we like. Then we ask the artist, because looking cannot show us everything!',
   ],
 };
@@ -11220,7 +11220,7 @@ STORIES['tools-that-help-us-learn'] = {
 // End of pass PP (writer WA).
 // Pass PP (writer WB). The sleepy shaker (sing-and-shake): a shaker makes no music by itself, and a child who shakes,
 // taps and sings makes it, and stopping stops it, the lesson's idea in a new scene (the lesson's own children are Cosima
-// and Dimitri). Nilufar finds it out herself: her grandpa waits, turns a box over and holds up a hand, and never tells
+// and Stavros). Nilufar finds it out herself: her grandpa waits, turns a box over and holds up a hand, and never tells
 // her. Cares: indoors on a rug, her grandpa beside her, a shaker bigger than her hand, a plain empty box; no song is
 // named and no words of a song are given but la, la, la. Nilufar is a one-off of this story, and her grandpa has no
 // name.
@@ -11254,14 +11254,14 @@ STORIES['sing-and-shake'] = {
 };
 // Pass PP (writer WB; made anew by fixer FS, since fixer FB made the lesson anew round the wait). The music paper
 // (copy-the-beat): a row of pictures keeps a rhythm, one picture for each sound or each wait, read from the left, and a
-// copy keeps the wait in its place, the lesson's idea in a new scene (the lesson's own child is Xiomara). The count in the
+// copy keeps the wait in its place, the lesson's idea in a new scene (the lesson's own child is Graciela). The count in the
 // words is the count in the pictures: clap, clap, wait, tap, and four drawings, a hand, a hand, two open hands (the
 // lesson's own picture of a wait) and a drum. Waleed thinks of the paper himself, hears for himself that his first row
 // left the wait out, and he, not a grown-up, sets his dad right when Dad leaves it out too. Cares: a kitchen table, his
 // mom or his dad beside him, one fat crayon. Waleed is a one-off of this story.
 STORIES['copy-the-beat'] = {
   about: 'three sounds and one wait that a boy wants to keep until supper, a crayon, and the quiet part that is easy to leave out',
-  more: [{ serial: 'S4703', after: 2, alt: 'The boy with one finger on his chin, looking at the little drum and thinking, his mom waiting beside him' }, { serial: 'S4704', after: 5, alt: 'The boy pointing to the left end of a paper with four crayon drawings in a row, a hand, a hand, two open hands and a drum, his mom watching' }, { serial: 'S4705', after: 7, alt: 'The boy\'s dad holding the paper up to look at it and tapping the little drum, the boy giggling behind his hand' }, { serial: 'S4706', after: 8, alt: 'The boy, his mom and his dad all clapping together at the kitchen table, the paper and the little drum in front of them' }],
+  more: [{ serial: 'S4703', after: 2, alt: 'The boy with one finger on his chin, looking at the little drum and thinking how to keep his clapping for Dad, his mom waiting beside him' }, { serial: 'S4704', after: 5, alt: 'The boy pointing to the left end of a paper with four crayon drawings in a row, a hand, a hand, two open hands and a drum, his mom watching' }, { serial: 'S4705', after: 7, alt: 'The boy\'s dad holding the paper up to look at it and tapping the little drum, the boy giggling behind his hand' }, { serial: 'S4706', after: 8, alt: 'The boy, his mom and his dad all clapping together at the kitchen table, the paper and the little drum in front of them' }],
   title: 'The music paper', art: 'S4702', cast: [],
   alt: 'A small boy and his mom clapping their hands at a kitchen table, a little round drum between them',
   words: [
@@ -11396,37 +11396,37 @@ STORIES['lets-pretend'] = {
 };
 // Pass PP (writer WB). Guess my story (act-out-our-story): a story to act out needs who it is about, where it is and
 // what happens, shown with the face and the body and no words, the lesson's idea in a new scene (the lesson's own
-// children are Rohan and his class). Oksana finds each missing part herself, at her aunt's guesses and one question. Her
+// children are Vivek and his class). Ludmila finds each missing part herself, at her aunt's guesses and one question. Her
 // surprise and her sadness are acted, small, and named as acting by her aunt's guess. Cares: indoors on a clear rug, her
-// aunt on the sofa; no costume, no mask, no fight, and the bathtub is only acted. Oksana is a one-off of this story, and
+// aunt on the sofa; no costume, no mask, no fight, and the bathtub is only acted. Ludmila is a one-off of this story, and
 // her aunt has no name.
 STORIES['act-out-our-story'] = {
   about: 'a girl who hops without knowing who she is, and the who, the where and the what that her aunt can guess',
-  more: [{ serial: 'S4723', after: 2, alt: 'The girl standing still with one finger on her lips, looking up and thinking, her aunt waiting on the sofa' }, { serial: 'S4724', after: 3, alt: 'The girl walking like a bear, bent forward with her arms hanging round and heavy, her aunt pointing at her and smiling' }, { serial: 'S4725', after: 5, alt: 'The girl sitting on the rug with both hands flown open in front of her and her eyes and mouth wide, her aunt leaning forward' }, { serial: 'S4726', after: 6, alt: 'The girl sitting on the rug with her head hanging down and her mouth turned down, acting sad, her aunt watching with a soft smile' }],
+  more: [{ serial: 'S4723', after: 2, alt: 'The girl standing still with one finger on her lips, looking up and thinking hard about who she is, her aunt waiting on the sofa' }, { serial: 'S4724', after: 3, alt: 'The girl walking like a bear, bent forward with her arms hanging round and heavy, her aunt pointing at her and smiling' }, { serial: 'S4725', after: 5, alt: 'The girl sitting on the rug with both hands flown open in front of her and her eyes and mouth wide, her aunt leaning forward' }, { serial: 'S4726', after: 6, alt: 'The girl sitting on the rug with her head hanging down and her mouth turned down, acting sad, her aunt watching with a soft smile' }],
   title: 'Guess my story', art: 'S4722', cast: [],
   alt: 'A small girl hopping across a rug with her hands tucked up at her chest, her aunt leaning forward on the sofa to guess',
   words: [
-    'Guess my story! said Oksana, and she hopped across the rug. Her aunt watched from the sofa.',
-    'Are you a rabbit? asked her aunt. Are you a frog? No and no, said Oksana, and she stopped hopping.',
+    'Guess my story! said Ludmila, and she hopped across the rug. Her aunt watched from the sofa.',
+    'Are you a rabbit? asked her aunt. Are you a frog? No and no, said Ludmila, and she stopped hopping.',
     'I do not know who I am, she said. My story needs a who! She thought hard, and picked a bear.',
-    'So Oksana walked like a bear, slow and heavy. You are a bear! said her aunt. But where is this bear?',
-    'Oh, said Oksana, my story needs a where, too. And something has to happen! She made up the rest in her head.',
+    'So Ludmila walked like a bear, slow and heavy. You are a bear! said her aunt. But where is this bear?',
+    'Oh, said Ludmila, my story needs a where, too. And something has to happen! She made up the rest in her head.',
     'The bear stepped into something and sat down, and she scrubbed her arms. All at once her hands flew open, and her eyes and her mouth went wide.',
     'She looked all around her, and then her head hung down.',
     'I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!',
-    'Oksana clapped. You got my whole story, and the bear did not say one word!',
+    'Ludmila clapped. You got my whole story, and the bear did not say one word!',
     'Who is it about? Where is it? What happens? When you have all three, you have a story to act out!',
   ],
   audio: [
-    '[in a light, lively voice, excited] Guess my story! said Oksana, [calmly] and she hopped across the rug. Her aunt watched from the sofa.',
-    '[in a low, merry voice, curious] Are you a rabbit? asked her aunt. Are you a frog? [in a light, lively voice, amused] No and no, said Oksana, [calmly] and she stopped hopping.',
+    '[in a light, lively voice, excited] Guess my story! said Ludmila, [calmly] and she hopped across the rug. Her aunt watched from the sofa.',
+    '[in a low, merry voice, curious] Are you a rabbit? asked her aunt. Are you a frog? [in a light, lively voice, amused] No and no, said Ludmila, [calmly] and she stopped hopping.',
     '[pause] [in a light, lively voice, puzzled] I do not know who I am, she said. My story needs a who! [calmly] She thought hard, and picked a bear.',
-    '[slowly] So Oksana walked like a bear, slow and heavy. [in a low, merry voice, delighted] You are a bear! said her aunt. But where is this bear?',
-    '[in a light, lively voice, surprised] Oh, said Oksana, my story needs a where, too. And something has to happen! [calmly] She made up the rest in her head.',
+    '[slowly] So Ludmila walked like a bear, slow and heavy. [in a low, merry voice, delighted] You are a bear! said her aunt. But where is this bear?',
+    '[in a light, lively voice, surprised] Oh, said Ludmila, my story needs a where, too. And something has to happen! [calmly] She made up the rest in her head.',
     '[calmly] The bear stepped into something and sat down, and she scrubbed her arms. [surprised] All at once her hands flew open, and her eyes and her mouth went wide.',
     '[sadly] She looked all around her, and then her head hung down.',
     '[in a low, merry voice, excited] I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!',
-    '[calmly] Oksana clapped. [in a light, lively voice, delighted] You got my whole story, and the bear did not say one word!',
+    '[calmly] Ludmila clapped. [in a light, lively voice, delighted] You got my whole story, and the bear did not say one word!',
     '[slowly, warmly] Who is it about? Where is it? What happens? When you have all three, you have a story to act out!',
   ],
 };
@@ -11466,7 +11466,7 @@ STORIES['look-it-up-together'] = {
 };
 // End of pass PP (writer WB).
 // Pass PP (writer WC). Over the green snake (run-jump-climb): bend your knees to jump, and bend them again to land,
-// since bent knees make a soft landing, the lesson's idea in a new scene (the lesson's own children are Eshe and Rafe).
+// since bent knees make a soft landing, the lesson's idea in a new scene (the lesson's own children are Wanjiru and Harlan).
 // Nando works it out from his own stiff legs; his aunt asks one question and waits. Cares: flat grass, a dry hose lying
 // on the ground, his aunt on the back step close by in every picture; nobody climbs or rides here. Nando is a one-off of
 // this story, and his aunt has no name.
@@ -11535,7 +11535,7 @@ STORIES['balance-and-hop'] = {
 };
 // Pass PP (writer WC; made anew by fixer FS2 in round one, from reader ROS2's S1). Grandma's special hello (move-in-order):
 // watch first, to the very end, say the moves and then do them in the same order, and a mix-up is all right, the lesson's
-// idea in a new scene (the lesson's own child is Danika, with her mom). The trouble is the order and not a hurry: Pilar
+// idea in a new scene (the lesson's own child is Briony, with her mom). The trouble is the order and not a hurry: Pilar
 // does both moves and still does not match, she and her grandma laugh, and she finds out herself, by watching to the very
 // end, that she did the hug first. The story it replaces, Grandma's good morning moves, told Quick feet, slow drum again
 // three lessons on in the same course (a grandma leads, a child goes as fast as she can, a busy part of the body is in the
@@ -11571,7 +11571,7 @@ STORIES['move-in-order'] = {
   ],
 };
 // Pass PP (writer WC). The star stamp (one-move-then-the-next): each move gets the next one ready, what happened tells
-// which move was missed, and some moves are slow, the lesson's idea in a new job (the lesson's own child is Tobias, with
+// which move was missed, and some moves are slow, the lesson's idea in a new job (the lesson's own child is Horatio, with
 // a ball, a coat and a cup of water). The job here is a stamp: ink, press, and lift slowly. Florian reads the white
 // paper and the smear himself; his mom asks one question. Worked out before it stood: a dry stamp leaves no mark, and a
 // stamp that slides as it lifts leaves a smear. Cares: a chunky stamp bigger than his hand and a washable ink pad at a
@@ -11608,7 +11608,7 @@ STORIES['one-move-then-the-next'] = {
 };
 // Pass PP (writer WC). Rumble, rumble (food-that-helps-me-grow): a body tells what it needs with no words, a rumbly
 // tummy for food, wiggly legs for moving and a dry mouth for water, the lesson's idea in a new scene (the lesson's own
-// child is Kiran, with his grandma). Jacinta reads all three herself. That nothing is fun on an empty tummy is only what
+// child is Dhruv, with his grandma). Jacinta reads all three herself. That nothing is fun on an empty tummy is only what
 // happens to her, never said as a fact. Cares: a scrambled egg, warm bread and a drink of water (until round one rice and
 // soft beans, the meal of the lesson's own painting, P313), no food called good or
 // bad, nothing on a choking list, and nothing said of anybody's size. Jacinta is a one-off of this story.
@@ -11644,7 +11644,7 @@ STORIES['food-that-helps-me-grow'] = {
 };
 // Pass PP (writer WC). Lazaro's lunch box (good-food-and-moving): each kind of food has one big job, a lunch of many
 // kinds does more jobs than a lunch of one kind, and a heart that beats fast when we move gets strong, the lesson's idea
-// in a new scene (the lesson's own child is Jolie, with her dad). Lazaro counts the jobs himself: bread and rice are one
+// in a new scene (the lesson's own child is Colette, with her dad). Lazaro counts the jobs himself: bread and rice are one
 // job, and an orange, an egg and yogurt bring three more, so four. His grandma says the one fact about the heart, and
 // the lesson's own line ends the story. Cares: no food is called bad and the bread stays in the box, the orange is cut
 // up small by his grandma, no nut, his grandma beside him at the park, and water after play. Round one (reader ROS2's
@@ -11719,7 +11719,7 @@ STORIES['clean-and-healthy'] = {
 // Pass PP (writer WC). The sun with a tail (strong-little-hands; until round one The hand in her lap, a title that gave
 // away what Ulrika finds, as its about line and its cover did): one hand works and the other hand holds, since two
 // hands do two different jobs, the lesson's idea in a new scene and then in the lesson's own jar (the lesson's own child
-// is Marek, with his grandma). Ulrika notices her resting hand herself, and nobody tells her. No hand is called right or
+// is Ludvik, with his grandma). Ulrika notices her resting hand herself, and nobody tells her. No hand is called right or
 // left, and none is called lazy. Cares: a fat crayon, a big paint jar with a wide lid, her grandpa beside her. Ulrika is
 // a one-off of this story.
 STORIES['strong-little-hands'] = {
@@ -11813,7 +11813,7 @@ STORIES['playground-rules'] = {
   ],
   audio: [
     '[cheerful] Emrys kicked his big red ball at the playground. [calmly] It rolled, and it rolled, right past the swing.',
-    '[calmly] A big girl was on that swing, [slowly] and she went back and forth, up high and down low.',
+    '[calmly] A big girl was on that swing, and she went back and forth, up high and down low.',
     '[in a small, breathy voice, worried] My ball! cried Emrys, [calmly] and off he went after it. Grandma came along right beside him.',
     '[calmly] Then he saw a shadow on the ground. [surprised] Swish, swish! [calmly] The swing\'s shadow went back and forth across his way.',
     '[pause] [slowly] Emrys stopped, far back, and he looked at the swing. [in a small, breathy voice, surprised] It is still moving, he said, and the way is not clear!',
@@ -11841,7 +11841,7 @@ STORIES['safe-all-over-school'] = {
     'Calliope and Grandpa came to meet Grandma\'s train, and Calliope had never been to a train station before.',
     'I want to see it come! she said. She held Grandpa\'s hand, and they walked toward the tracks.',
     'Then her toes came to a long yellow line, but nobody had told her the rule for this place.',
-    'So Calliope stopped, and she asked herself, what could go wrong here?',
+    'So Calliope stopped. What could go wrong here? she asked herself.',
     'She remembered the bus line at school. A bus is big, she thought, and it comes close. A train is even bigger!',
     'Over the line, I could be too close to the train, she said. So I wait behind the line, and I hold your hand.',
     'Grandpa squeezed her hand. Whoosh! The train rushed in, and its wind tugged at her red coat.',
@@ -11850,10 +11850,10 @@ STORIES['safe-all-over-school'] = {
     'Every rule has a reason. In a new place, stop and think about what could go wrong. Then you can find the rule!',
   ],
   audio: [
-    '[warmly] Calliope and Grandpa came to meet Grandma\'s train, [calmly] and Calliope had never been to a train station before.',
+    '[warmly] Calliope and Grandpa came to meet Grandma\'s train, and Calliope had never been to a train station before.',
     '[in a high, clear voice, excited] I want to see it come! she said. [calmly] She held Grandpa\'s hand, and they walked toward the tracks.',
-    '[calmly] Then her toes came to a long yellow line, [curious] but nobody had told her the rule for this place.',
-    '[pause] [slowly] So Calliope stopped, and she asked herself, [in a high, clear voice, curious] what could go wrong here?',
+    '[calmly] Then her toes came to a long yellow line, but nobody had told her the rule for this place.',
+    '[pause] [slowly] So Calliope stopped. [in a high, clear voice, curious] What could go wrong here? she asked herself.',
     '[calmly] She remembered the bus line at school. [in a high, clear voice, thoughtful] A bus is big, she thought, and it comes close. [in a high, clear voice, amazed] A train is even bigger!',
     '[in a high, clear voice, thoughtful] Over the line, I could be too close to the train, she said. [in a high, clear voice, sure of herself] So I wait behind the line, and I hold your hand.',
     '[warmly] Grandpa squeezed her hand. [a train rushing past] Whoosh! [excited] The train rushed in, and its wind tugged at her red coat.',
@@ -15898,7 +15898,7 @@ export const COLOR_PAGES = {
   // move like its music. No people.
   'move-to-the-music': ['D423', 'A big round drum with zigzag strings around its side, two drumsticks crossed on top of it and one big music note on each side, drawn as an outline to color'],
   'how-the-music-moves': ['D424', 'A long scarf waving in the air above a big bouncing ball, and a pair of rain boots standing beside the ball, drawn as an outline to color'],
-  // Pass PP (engineer PB3): the things of the pretend games, Rohan's first story, and the page with the otter's answer.
+  // Pass PP (engineer PB3): the things of the pretend games, Vivek's first story, and the page with the otter's answer.
   'lets-pretend': ['D425', 'A big open cardboard box on a rug with a banana, a wooden spoon and a round plate on the floor beside it, drawn as an outline to color'],
   'act-out-our-story': ['D426', 'An elephant standing on a sandy beach while a hat with a wide brim blows away in the wind above it, two waves of the sea behind, drawn as an outline to color'],
   'look-it-up-together': ['D427', 'A big open book with an otter on one page and a fish on the other, and a tall flower in a pot beside the book, drawn as an outline to color'],
@@ -16205,7 +16205,7 @@ STORIES["families-and-traditions"].audio = ["Every winter, Mila's family hung li
 STORIES["tools-that-help"].audio = ["[thunder rumbling] The storm came at dinner, and then the lights went out. Owen's tablet went dark. The fridge stopped humming. [hushed] The whole house was quiet in a way he had never heard.", "Dad lit candles and set them on the table. Mom filled a cooler with ice and moved the milk and eggs into it to keep them cold.", "[hopeful] Can I call Grandma? asked Owen. Mom's phone was dead, and there was no way to charge it. Dad shook his head. Tonight is like long ago, he said.", "They played cards by candlelight. [water sloshing in a tub] Owen washed the dinner dishes in a tub of cold water. [sighs] It took a long time.", "[a refrigerator humming to life] In the morning the lights came back on. The fridge hummed, the tablet lit up, and the phone charged. Owen looked at each one in a new way. Every one did a job.", "People lived without these things for a long, long time, said Dad. They just did every job the slow way. Owen nodded, then he went outside to play. [playful] The tablet could wait.", "[slowly, warmly] A tool is anything people make to do a job better. Without our tools, many things would take much longer."];
 STORIES["health-helpers"].audio = ["Zoe's head itched all through dinner. [scratching] She scratched behind her ear, then the top, then the other ear. Mom put down her fork and looked closely.", "Lice, said Mom, tiny bugs living in your hair. [worried] Zoe's eyes filled up, and she asked if she was dirty. [gently] No, said Mom. Lice crawl onto clean heads too.", "Mom called the nurse at the clinic, who told her just what to do. A special shampoo, then a fine comb through every bit of hair, slow and careful. [humming a tune] It took a while, so they sang.", "Then Mom washed the pillowcase and the brush. Your hat is yours, she said, and your brush is yours. Lice walk from head to head, so heads stay apart, and nobody shares a hat.", "A week later the nurse checked again. [cheerful] All clear, she said, and Zoe grinned. The nurse knew all about lice because that was her job.", "At school Zoe told her friend Ben, who had lice once too. Nobody was dirty, and nobody was in trouble. [matter of fact] Just bugs, and bugs can be combed out.", "[slowly, warmly] Ask a parent, a teacher, a doctor or a nurse about your body. Having lice does not mean you are dirty."];
 STORIES["portions-and-allergies"].audio = ["Jamal had two cookies in his lunch, and Lila had none, so he held one out. [quietly] Lila shook her head and said she could not, because it might have peanuts.", "Peanuts can make me very sick, said Lila. My lips puff up and it gets hard to breathe. Jamal put the cookie back in the bag. [thoughtful] He had not known.", "Ms. Reyes said the rule to the class. Nobody shares food, and nobody trades snacks, so every friend stays safe. Then we wash our hands, so crumbs do not travel.", "[water running] After lunch Jamal washed with soap and sat on his own side. Keeping Lila safe was his job too, and an easy one.", "One day a crumb got on the table anyway, and a red spot came up on Lila's hand. [quick footsteps] Jamal ran to tell Ms. Reyes. [relieved] The nurse came, and Lila was fine.", "Lila does not want to be sick, said Ms. Reyes, so her allergy is not silly, and it is not a choice. Jamal nodded. He did not think it was silly at all.", "[slowly, warmly] We never share food at school, and we never trade snacks. If a friend swells or breathes hard, tell a grown-up right away."];
-STORIES["emergencies-and-helmets"].audio = ["Ruby and Grandpa were building a tower when Grandpa stood up too fast. [a thud] He slipped, fell hard and could not get up. [pained] My leg, he said, and his face went white.", "[tense] Ruby's heart banged. No other grown-up was home. Then the words from school came back to her. Tell a grown-up, and if no grown-up can help, call 911.", "She took Grandpa's phone and pressed 9, 1, 1. [calm, steady] A calm voice asked what was wrong. My name is Ruby, she said, and my grandpa fell and hurt his leg. Then she said the street and the house number.", "Stay on the phone, said the voice, and Ruby did. She held Grandpa's hand. [a siren far off, coming closer] Soon a siren came up the street, and two helpers knocked.", "They wrapped Grandpa's leg and lifted him onto a bed with wheels. One of them sat with Ruby until Mom came home. [warmly] You did everything right, she said.", "Grandpa came home with a cast and a story. Ruby wore her helmet every ride after that, strap snug.", "[slowly, warmly] When someone is badly hurt, tell a grown-up or call 911. Say your name, what happened and where you are, and stay on the phone."];
+STORIES["emergencies-and-helmets"].audio = ["Ruby and Grandpa were building a tower when Grandpa stood up too fast. [a thud] He slipped, fell hard and could not get up. [pained] My leg, he said, and his face went white.", "[tense] Ruby's heart banged. No other grown-up was home. Then the words from school came back to her. Tell a grown-up, and if no grown-up can help, call 911.", "She took Grandpa's phone and pressed 9, 1, 1. [calm, steady] A calm voice asked what was wrong. My name is Ruby, she said, and my grandpa fell and hurt his leg. Then she said the street and the house number.", "Stay on the phone, said the voice, and Ruby did. She held Grandpa's hand. [a siren far off, coming closer] Soon a siren came up the street, and two helpers knocked.", "They wrapped Grandpa's leg and lifted him onto a bed with wheels. One of them sat with Ruby until Mom came home. [warmly] You did everything right, she said.", "[warmly] Grandpa came home with a cast and a story. Ruby wore her helmet every ride after that, strap snug.", "[slowly, warmly] When someone is badly hurt, tell a grown-up or call 911. Say your name, what happened and where you are, and stay on the phone."];
 STORIES["my-space-and-my-no"].audio = ["Nadia's dad had a friend over, a big man. [booming, friendly] Come give me a hug, he said, arms wide. [small, unsure] Nadia did not want to. She hid behind the couch.", "Dad saw her face. [gently] She gets to choose, said Dad, and his friend put his arms down and waved instead. Nadia waved back. That felt right.", "That night Dad explained. Your body is yours, and the space around you is yours too, like a bubble. People ask before a hug, and you can say no, even to someone you know.", "At school a boy named Theo kept poking Nadia's arm. [firm] Stop, she said, in her strong voice. He poked again, so Nadia walked away and told her teacher.", "Telling was not tattling, said her teacher. Telling is how you get help. [proud] Nadia felt tall. Her no was strong, and her telling had worked.", "On the way home she told Dad. If anyone ever makes you feel wrong or scared, you tell me, he said. If I am not there, tell another grown-up, and keep telling until someone helps.", "[slowly, warmly] Your body is yours, and your space is yours. Say a strong no, walk away, and tell a trusted adult."];
 STORIES["about-bullying"].audio = ["Every morning at the bus stop, a big kid named Cole threw Isaac's hat in the bushes. [children laughing] The other kids laughed. [quietly] On Monday, Felix laughed too.", "[a bus rumbling] On the bus Felix felt bad in his stomach. Isaac sat alone, with leaves in his hair. Felix had not thrown the hat, but he had laughed, and laughing made it worse.", "That night he told his mom. You were a bystander, she said. A bystander sees it happen, and a bystander gets to choose. You can laugh, or you can help.", "On Tuesday, Cole reached for the hat. Felix stepped next to Isaac. [firm] Stop, he said, in a strong voice. Then he told the bus driver, who had a word with Cole.", "The hat stayed on Isaac's head after that, and Isaac saved Felix a seat. [thoughtful] Telling the driver was not tattling. Someone was being hurt, and Felix had gotten help.", "Felix still felt bad about Monday. [warmly] But Tuesday was better, and Wednesday better still. Now Isaac and Felix walked to the bus stop together, and nobody grabbed anything.", "[slowly, warmly] Bullying is being mean on purpose, over and over. A bystander can say stop, stand with the person, and get a grown-up."];
 STORIES["safe-play-and-my-address"].audio = ["[a busy crowd murmuring] The market was loud and full of legs. Gabi looked up from the apples, and Mom was gone. [worried] No Mom anywhere.", "Her heart went fast. She wanted to run and look, but Mom had said to stay still and find a helper. So she stood by the apples and looked for a name tag.", "A worker in a green apron came by, and her name tag said Rosa. Gabi tugged her apron and said she had lost her mom. [kindly] Rosa knelt down and asked if Gabi knew her address.", "Gabi did. [steady, clear] She said the number, then the street, then the town, the way she had practiced. Then she said Mom's phone number too, all the numbers in a row.", "Rosa called from the front desk. [quick footsteps] Two minutes later Mom came running, and the hug went on and on. Rosa gave Gabi a sticker for being brave.", "On the way home Mom made her say the address again, just to hear it. Gabi said it perfectly, and then asked for another sticker. [laughing] No, said Mom, laughing, but you can have ice cream.", "[slowly, warmly] Know your home address and a parent's phone number. Tell them only to a helper who is helping you."];

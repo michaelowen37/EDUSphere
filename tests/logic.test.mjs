@@ -12207,7 +12207,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 's11-angle-out') { const a = Number(q.story.match(/\d+/)[0]); if (Number(q.answer.match(/\d+/)[0]) !== a) problems.push('angle wrong'); }
     if (genId === 's11-series-resistance') { const [a, b] = q.story.match(/\d+/g).map(Number); if (Number(q.answer.match(/\d+/)[0]) !== a + b) problems.push('series resistance wrong'); }
     if (genId === 's12-layer-order') { const order = ['Crust', 'Mantle', 'Outer core', 'Inner core']; const i = order.findIndex((x) => q.prompt.toLowerCase().includes(`the ${x.toLowerCase()}?`)); if (i < 0 || q.answer !== order[i + 1]) problems.push('layer order wrong'); }
-    if (genId === 's12-redshift' && q.answer !== 'Galaxy B') problems.push('redshift wrong');
+    if (genId === 's12-redshift') { const [a, b] = (q.story.match(/\d+/g) || []).map(Number); if (a === b || q.answer !== `Galaxy ${a > b ? 'A' : 'B'}`) problems.push('redshift wrong'); }
     if (genId === 's9-chromosome-count') { const full = Number(q.story.match(/\d+/)[0]); const meiosis = /meiosis/.test(q.story); if (Number(q.answer) !== (meiosis ? full / 2 : full)) problems.push('chromosome count wrong'); }
     if (genId === 's9-codon-count') { const letters = Number(q.story.match(/\d+/)[0]); if (Number(q.answer) * 3 !== letters) problems.push('codon count wrong'); }
     if (genId === 's10-molar-mass') { const masses = { 'H₂O': 18, 'CO₂': 44, 'NaCl': 58.5, 'CH₄': 16, 'O₂': 32, 'NH₃': 17, 'MgO': 40 }; const f = q.story.split(',')[0]; if (Number(q.answer.match(/[\d.]+/)[0]) !== masses[f]) problems.push('molar mass wrong'); }
@@ -12244,7 +12244,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 's6-count-kinds') { const kinds = (q.story.match(/[A-Z]/g) || []).length; if (Number(q.answer) !== kinds) problems.push('count kinds wrong'); }
     if (genId === 's6-element-or-compound') { const kinds = (q.story.split(',')[0].match(/[A-Z]/g) || []).length; if ((kinds === 1 ? 'Element' : 'Compound') !== q.answer) problems.push('element or compound wrong'); }
     if (genId === 's3-next-season') { const seasons = ['spring', 'summer', 'fall', 'winter']; const i = seasons.findIndex((x) => q.story.includes(x)); if (q.answer !== seasons[(i + 1) % 4]) problems.push('next season wrong'); }
-    if (genId === 's6-warm-to-cool' && q.answer !== 'From the stone into the water') problems.push('heat direction wrong');
+    if (genId === 's6-warm-to-cool') { const [stone, water] = (q.story.match(/\d+/g) || []).map(Number); /* the scale is named, since water at 10 degrees Fahrenheit is ice (pass QQ) */ if ((q.story.match(/degrees Celsius/g) || []).length !== 2 || stone === water || q.answer !== (stone > water ? 'From the stone into the water' : 'From the water into the stone')) problems.push('heat direction wrong'); }
+    if (genId === 's2-magnet-pulls') { const steel = /paper clip|nail/.test(q.prompt); if (q.answer !== (steel ? 'Yes' : 'No')) problems.push('magnet wrong'); }
     // Grade 12 math, re-derived from the prompt
     if (genId === 'g12-shift-direction') { const k = Number(q.story.match(/\d+/)[0]); const dir = /f\(x\) \+/.test(q.story) ? 'Up' : /f\(x\) -/.test(q.story) ? 'Down' : /f\(x - /.test(q.story) ? 'Right' : 'Left'; if (q.answer !== `${dir} ${k}`) problems.push('shift direction wrong'); }
     if (genId === 'g12-shifted-point') { const [x, y] = q.story.match(/\((-?\d+), (-?\d+)\)/).slice(1).map(Number); const mm = q.story.match(/f\(x ([+-]) (\d+)\) ([+-]) (\d+)/); const nx = x + (mm[1] === '-' ? 1 : -1) * Number(mm[2]); const ny = y + (mm[3] === '+' ? 1 : -1) * Number(mm[4]); if (q.answer !== `(${nx}, ${ny})`) problems.push('shifted point wrong'); }
@@ -12684,7 +12685,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // with the reason the one answer is the lesson, or wait by name for their course's review (EARMARKS A31). Both lists only fall.
 { await (async () => { const inCourse = new Set(L.COURSES.flatMap((c) => c.modules.flatMap((m) => (L.MODULES.find((x) => x.id === m.id) || { generators: [] }).generators)));
   const SAME_KEPT = { 'p3-help-grownup': 'Very First Steps\' one answer for every hard moment is the lesson: get a grown-up' };
-  const SAME_WAITING = ['s1-living-needs', 's2-magnet-pulls', 'gc-same-mean', 's3-what-stops-it', 's6-warm-to-cool', 's6-remove-a-link', 's9-closer-relative', 's11-steady-speed', 's12-single-day', 's12-where-elements', 's12-redshift', 'c3-vote-winner', 'ml1-why-differ', 'r-count-letters'];
+  const SAME_WAITING = ['s1-living-needs', 'gc-same-mean', 's3-what-stops-it', 's6-remove-a-link', 's9-closer-relative', 's11-steady-speed', 's12-single-day', 's12-where-elements', 'c3-vote-winner', 'ml1-why-differ', 'r-count-letters'];
   const placed = []; const leaning = []; const same = []; let banks = 0;
   for (const g of Object.keys(L.GENERATORS)) { if (!inCourse.has(g)) continue;
     const at = new Map(); const keys = new Set(); const answers = new Set(); let n = 0; let most = 0;

@@ -10791,8 +10791,8 @@ function GRADE2_SCIENCE_MODULES() { return [
       example: { kind: 'icon', name: 'magnet', caption: 'A magnet.' },
       script: [
         { say: 'This is a magnet. It can pull.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'A magnet pulls a paper clip. A paper clip is metal.', show: { kind: 'icon', name: 'clip' } },
-        { say: 'A magnet pulls a nail. A nail is metal too.', show: { kind: 'icon', name: 'nail' } },
+        { say: 'A magnet pulls a paper clip. A paper clip is made of steel, a kind of metal.', show: { kind: 'icon', name: 'clip' } },
+        { say: 'A magnet pulls a nail. A nail is made of steel too.', show: { kind: 'icon', name: 'nail' } },
         { say: 'A magnet does not pull a rock.', show: { kind: 'icon', name: 'rock' } },
         { say: 'A magnet does not pull a flower.', show: { kind: 'icon', name: 'flower' } },
       ],
@@ -21012,10 +21012,10 @@ function GRADE6_SCIENCE_MODULES() { return [
       paragraphs: [
         "Everything is built from atoms. A substance made of only one kind of atom is an element. A substance made of two or more kinds of atom joined together is a compound.\n[[One kind of atom = element]]\n[[Two or more kinds joined = compound]]",
         "Let's look at some formulas. The letters name the kinds of atom, and the small numbers count them.\n[[O₂ is two oxygen atoms: one kind, so an element.]]\n[[H₂O is two hydrogens and one oxygen: two kinds, so a compound.]]\n[[NaCl, table salt, is sodium and chlorine: a compound.]]",
-        "A compound is not a mix. Salt is not sodium sitting next to chlorine; it is a new substance with its own properties. Sodium alone burns in water. Chlorine alone is a poison gas. Joined, they season your food.",
+        "A compound is not a mix. Salt is not sodium sitting next to chlorine; it is a new substance with its own properties. Sodium alone fizzes in water and can burst into flame. Chlorine alone is a poison gas. Joined, they season your food.",
       ],
       keyIdea: 'An element is one kind of atom. A compound is two or more kinds joined.\nRead the formula: the letters name the kinds, the small numbers count them.\nGold, oxygen, iron, helium, carbon, sodium, copper, neon, silver and zinc are elements; water, salt, sugar, rust, ammonia, methane, glucose, quartz, chalk and ethanol are compounds.',
-      example: { kind: 'molecule', formulaText: 'H₂O', caption: 'Two hydrogen atoms bonded to one oxygen atom: a compound, water.' , formula: 'H₂O', another: 'Letters and words. An element is a single letter, like H or O. A compound is a word spelled from letters, like H₂O. You cannot make a new letter, but you can spell endless words.'},
+      example: { kind: 'molecule', formulaText: 'H₂O', caption: 'Two hydrogen atoms bonded to one oxygen atom: a compound, water.' , formula: 'H₂O', another: 'Letters and words. An element is like a letter: H is one, O is one, and Na, though it is written with two letters, still names one kind of atom. A compound is like a word spelled from them, such as H₂O. You cannot make a new letter, but you can spell endless words.'},
     },
     sources: ['Aligned with NGSS MS-PS1-1 (develop models to describe the atomic composition of simple molecules).'],
     generators: ['s6-element-or-compound', 's6-count-kinds', 's6-element-or-compound', 's6-count-kinds', 's6-element-or-compound'],
@@ -21044,13 +21044,13 @@ function GRADE6_SCIENCE_MODULES() { return [
     tagline: 'Plates, quakes and mountains',
     lesson: {
       paragraphs: [
-        "The Earth's outer shell is cracked into huge pieces called plates, and the plates move, a few centimeters a year. Where they meet, things happen.\n[[Plates pushing together make mountains and volcanoes.]]\n[[Plates pulling apart make new sea floor and rift valleys.]]\n[[Plates sliding past each other make earthquakes.]]",
-        "Let's look at three famous places.\nThe Himalayas are two plates pushing together. India is still shoving into Asia, and the mountains still grow.\nThe middle of the Atlantic Ocean is two plates pulling apart, with new rock welling up between them.\nThe San Andreas Fault in California is two plates sliding past each other, sticking and then jerking loose. That jerk is an earthquake.",
+        "The Earth's outer shell is cracked into huge pieces called plates, and the plates move, a few centimeters a year. Where they meet, things happen.\n[[Plates pushing together crumple the land into mountains, and some of these edges have volcanoes.]]\n[[Plates pulling apart make new sea floor and rift valleys.]]\n[[Plates sliding past each other make earthquakes, with few mountains and no new sea floor.]]\nThe ground can shake at all three kinds of edge.",
+        "Let's look at three famous places.\nThe Himalayas are two plates pushing together. India is still shoving into Asia, and the mountains still grow. Both plates carry land there, so there are almost no volcanoes. Volcanoes rise where a plate of sea floor slides under another plate, as along the Andes.\nThe middle of the Atlantic Ocean is two plates pulling apart, with new rock welling up between them.\nThe San Andreas Fault in California is two plates sliding past each other, sticking and then jerking loose. That jerk is an earthquake.",
         "A map of earthquakes and volcanoes is a map of plate edges. The edges are where the action is, and the middles of plates are mostly quiet.",
         'Watch what the plates do at their edges: at some they push together, at some they pull apart, and at some they slide past each other.'
       ],
       keyIdea: 'The Earth\'s shell is plates that move.\nPushing together makes mountains, pulling apart makes new floor, sliding past makes earthquakes.',
-      example: { kind: 'plates', caption: 'Plates push together, pull apart, or slide past: mountains, rifts, earthquakes.' , formula: 'push, pull, slide', another: [{ text: "The Earth's crust is a cracked eggshell floating on hot rock. Where pieces push together, they crumple into mountains. Where they pull apart, the ground splits. Where they scrape past, the ground shakes.", visual: { kind: 'plates' } }, 'Push two rugs toward each other and they buckle: mountains. Pull them apart and the floor shows: a rift. Slide them past each other and they catch and jerk: an earthquake.']},
+      example: { kind: 'plates', caption: 'Plates push together, pull apart, or slide past: mountains, rifts, earthquakes.' , formula: 'push, pull, slide', another: [{ text: "The Earth's outer shell is like a cracked eggshell riding on hot rock that flows very slowly. Where pieces push together, they crumple into mountains. Where they pull apart, the ground splits. Where they scrape past, the ground shakes.", visual: { kind: 'plates' } }, 'Push two rugs toward each other and they buckle: mountains. Pull them apart and the floor shows: a rift. Slide them past each other and they catch and jerk: an earthquake.']},
     },
     sources: ['Aligned with NGSS MS-ESS2-2 (construct an explanation for how geoscience processes have changed Earth\'s surface).'],
     generators: ['s6-boundary-result', 's6-which-boundary', 's6-boundary-result', 's6-which-boundary', 's6-where-quakes'],
@@ -21081,12 +21081,12 @@ function GRADE6_SCIENCE_MODULES() { return [
     lesson: {
       paragraphs: [
         "Energy in an ecosystem flows in one direction, and living things have roles in the flow.\n[[Producers make food from sunlight: plants.]]\n[[Consumers eat other living things: animals.]]\n[[Decomposers break down what dies: fungi and bacteria.]]",
-        "Let's follow the energy through a meadow.\nGrass makes food from sunlight. Grass is a producer.\nA grasshopper eats the grass. It is a consumer.\nA bird eats the grasshopper. Another consumer, one step up.\nWhen the bird dies, fungi break it down and return its parts to the soil, where the grass uses them again.\n[[Sun, then grass, then grasshopper, then bird, then back to the soil.]]",
+        "Let's follow the energy through a meadow.\nGrass makes food from sunlight. Grass is a producer.\nA grasshopper eats the grass. It is a consumer.\nA bird eats the grasshopper. Another consumer, one step up.\nWhen the bird dies, fungi break it down and return its parts to the soil, where the grass uses them again.\n[[The energy goes from sun to grass to grasshopper to bird, and does not come back.]]\n[[What their bodies were made of goes back to the soil and is used again.]]",
         "Take out one link and the chain changes. Fewer grasshoppers means hungry birds. More birds means fewer grasshoppers and more grass. Everything in an ecosystem is holding something else up.",
         'A food chain in a meadow: grass, caterpillar, robin, fox. In the sea: algae, small fish, shark. In a field: clover, rabbit, fox.',
         'Take one link away and the next feels it. If the grass dies, the grasshoppers have nothing to eat and they go hungry; then the birds do.'
       ],
-      keyIdea: 'Producers make food, consumers eat, decomposers break things down.\nEnergy flows from the sun through the chain and back to the soil.',
+      keyIdea: 'Producers make food, consumers eat, decomposers break things down.\nEnergy flows one way, from the sun along the chain. What living things are made of goes back to the soil.',
       example: { kind: 'flow', steps: ['grass', 'grasshopper', 'bird'], caption: 'Energy passes along a food chain: grass to grasshopper to bird.' , formula: 'grass → grasshopper → bird', another: { text: 'Follow the energy. Grass makes food from sunlight. A grasshopper eats the grass. A bird eats the grasshopper. Take away the grass and the whole chain goes hungry.', visual: { kind: 'flow', steps: ['grass', 'grasshopper', 'bird'] } }},
     },
     sources: ['Aligned with NGSS MS-LS2-3 (develop a model to describe the cycling of matter and flow of energy among living and nonliving parts of an ecosystem).'],
@@ -21214,14 +21214,14 @@ function GRADE4_SCIENCE_MODULES() { return [
     tagline: 'Ramps, levers, pulleys and wheels',
     requires: ['adaptations'],
     lesson: {
-      paragraphs: ['A simple machine makes work easier without an engine. There are six: the inclined plane, the wedge, the screw, the lever, the wheel and axle, and the pulley.\nA ramp is an inclined plane. A seesaw is a lever. A flagpole rope runs on a pulley. A doorknob is a wheel and axle.', 'None of them gives you something for nothing. A ramp lets you push with less force, but over a longer distance. A long lever handle moves far to move the load a little.', 'Machines trade force for distance. The work stays the same.'],
-      keyIdea: 'A simple machine trades force for distance. The work is the same.',
+      paragraphs: ['A simple machine makes work easier without an engine. There are six: the inclined plane, the wedge, the screw, the lever, the wheel and axle, and the pulley.\nA ramp is an inclined plane. A seesaw is a lever. A flagpole rope runs on a pulley. A doorknob is a wheel and axle.', 'None of them gives you something for nothing. A ramp lets you push with less force, but over a longer distance. A long lever handle moves far to move the load a little. One pulley at the top of a flagpole makes no such trade: it turns your pull around, so you pull down and the flag goes up.', 'Most simple machines trade force for distance. The work stays the same.'],
+      keyIdea: 'Most simple machines trade force for distance. The work is the same.',
       example: { kind: 'flow', steps: ['less force', 'more distance', 'same work'], caption: 'A ramp: push with less force over a longer path. The work does not change.',
         another: ['Try lifting a box straight up onto a truck, then rolling it up a ramp. The ramp feels easier because the push is spread along the whole slope.',
           { text: 'A seesaw can balance a grown-up and a child when the grown-up sits near the middle and the child sits far out on the other end. The long arm trades distance for force: the child\'s end moves far, and the grown-up\'s end moves a little.', visual: { kind: 'seesaw' } },
-          'Every complicated machine is simple machines in a row: a bicycle is wheels, levers (the brakes) and a screw (the seat post).'] },
+          'Every complicated machine is simple machines in a row: a bicycle is wheels, levers (the brakes) and a screw (the bolt that holds the seat).'] },
     },
-    sources: ['Aligned with NGSS 4-PS3-4 (energy and simple machines).'],
+    sources: ['Near NGSS 4-PS3-4 in part (apply scientific ideas to design, test, and refine a device that converts energy from one form to another; this lesson teaches how a simple machine trades force for distance, and leaves out designing and testing a device and changing energy from one form to another; no NGSS standard names simple machines).'],
     generators: ['sc4-which-machine', 'sc4-machine-trade', 'sc4-which-machine', 'sc4-machine-trade', 'sc4-which-machine'],
   },
   {
@@ -21351,9 +21351,9 @@ function GRADE5_SCIENCE_MODULES() { return [
     tagline: 'A message left in rock',
     requires: ['forces-and-motion-5'],
     lesson: {
-      paragraphs: ['A fossil is a trace of a living thing kept in rock: a bone, a shell, a footprint pressed in long ago. Sedimentary rock holds most of them, because sediment buries things gently while lava and heat destroy them.\nRock layers pile up, so deeper is older: the oldest fossils are at the bottom. A shell fossil on a mountain means the rock was once under water. Ferns fossilized in a desert mean the climate was once wet. A fossil footprint can show how the animal moved.', 'Fossils are messages about a place: what lived there, how it moved, and what the weather was.', 'Deeper is older. Sea shells mean sea floor. Ferns mean wet.'],
+      paragraphs: ['A fossil is a trace of a living thing kept in rock: a bone, a shell, a footprint pressed in long ago. Sedimentary rock holds most of them, because sediment buries things gently while lava and heat destroy them.\nRock layers pile up, so deeper is older: the oldest fossils are at the bottom. A shell fossil on a mountain means the rock was once under water. Ferns fossilized in a desert mean the climate was once wet. A fossil footprint can show how the animal moved.', 'Fossils are messages about a place: what lived there, how it moved, and what the climate was like.', 'Deeper is older. Sea shells mean sea floor. Ferns mean wet.'],
       keyIdea: 'Fossils are traces kept in layered rock: deeper is older, and each one says what the place was like.',
-      example: { kind: 'stack', levels: ['newest layer', 'middle layer', 'oldest layer: a shell'], caption: 'Rock layers stack like laundry: the shell at the bottom went in first.', another: ['A fossil is a letter from a place to itself, mailed millions of years ago. The address is the layer; the news is what lived there.', { text: 'Reading a cliff top to bottom is reading forward in time backward: the top is yesterday\'s beach, the bottom is a sea nobody saw.', visual: { kind: 'flow', steps: ['top: newest', 'middle', 'bottom: oldest'] } }, 'Footprints are the liveliest fossils: no bones, but a stride, a direction, sometimes a hurry.'] },
+      example: { kind: 'stack', levels: ['newest layer', 'middle layer', 'oldest layer: a shell'], caption: 'Rock layers stack like laundry: the shell at the bottom went in first.', another: ['A fossil is a letter from a place to itself, mailed millions of years ago. The address is the layer; the news is what lived there.', { text: 'Reading a cliff from top to bottom is reading time backward: the top is yesterday\'s beach, the bottom is a sea nobody saw.', visual: { kind: 'flow', steps: ['top: newest', 'middle', 'bottom: oldest'] } }, 'Footprints are the liveliest fossils: no bones, but a stride, a direction, sometimes a hurry.'] },
     },
     sources: ['Aligned with NGSS 3-LS4-1.'],
     generators: ['sc5-fossils', 'sc5-fossils', 'sc5-fossils', 'sc5-fossils', 'sc5-fossils'],
@@ -21390,14 +21390,14 @@ function GRADE7_SCIENCE_MODULES() { return [
     requires: ['ecosystems'],
     lesson: {
       paragraphs: [
-        "Plants do not eat. They build their own food, using three things they take in and one thing they make.\n[[Sunlight + water + carbon dioxide gives sugar + oxygen]]\nThat is photosynthesis, and it happens in the chloroplasts, the green parts of the leaf.",
+        "Plants do not eat. They build their own food, using three things they take in, and they give off oxygen as they do.\n[[Sunlight + water + carbon dioxide gives sugar + oxygen]]\nThat is photosynthesis, and it happens in the chloroplasts, the tiny green parts inside the cells of a leaf.",
         "Let's follow the parts. Water comes up from the roots. Carbon dioxide comes in through tiny holes in the leaf. Sunlight lands on the chloroplasts. The plant uses the light\'s energy to join the water and carbon dioxide into sugar, and oxygen is left over. The plant keeps the sugar and lets the oxygen out.",
-        "Every breath you take is oxygen a plant let out. Every calorie you eat traces back to sugar a plant built from light. Photosynthesis is the start of nearly every food chain and the source of the air, which is why it is worth knowing the equation by heart.",
+        "The oxygen in every breath you take was let out by photosynthesis, about half of it made on land and half by tiny drifting life in the sea. Nearly every calorie you eat traces back to sugar built from light. Photosynthesis is the start of nearly every food chain and the source of the oxygen in the air, which is why it is worth knowing the equation by heart.",
         'In photosynthesis, carbon dioxide goes in, water goes in, and light goes in. Sugar and oxygen come out.',
         'Keep the traffic straight. Sunlight, water and carbon dioxide go in. Sugar is made, and oxygen comes out.'
       ],
       keyIdea: 'Sunlight, water and carbon dioxide in; sugar and oxygen out.\nIt happens in the chloroplasts, and it feeds nearly everything.',
-      example: { kind: 'leaf', caption: 'In: sunlight, water and carbon dioxide. Out: sugar and oxygen.' , formula: 'light + water + CO₂ → sugar + O₂', another: [{ text: 'Think of a leaf as a kitchen. The ingredients come in: water from the roots, carbon dioxide from the air. Sunlight is the stove. The meal is sugar, and oxygen is what comes out the window.', visual: { kind: 'leaf' } }, { text: 'Write it as a trade. In: light, water, carbon dioxide. Out: sugar, oxygen. The plant keeps the sugar and gives the oxygen away, which is the air you breathe.', visual: { kind: 'twoway', a: 'light, water, CO₂', b: 'sugar, O₂', top: 'in', bottom: 'out' } }, 'Three ins, two outs:\n• **In:** light, water, carbon dioxide.\n• **Out:** sugar and oxygen.\n\nIf any of the three ins is missing, the leaf stops.']},
+      example: { kind: 'leaf', caption: 'In: sunlight, water and carbon dioxide. Out: sugar and oxygen.' , formula: 'light + water + CO₂ → sugar + O₂', another: [{ text: 'Think of a leaf as a kitchen. The ingredients come in: water from the roots, carbon dioxide from the air. Sunlight is the stove. The meal is sugar, and oxygen is what comes out the window.', visual: { kind: 'leaf' } }, { text: 'Write it as a trade. In: light, water, carbon dioxide. Out: sugar, oxygen. The plant keeps the sugar and gives the oxygen away, and you breathe it.', visual: { kind: 'twoway', a: 'light, water, CO₂', b: 'sugar, O₂', top: 'in', bottom: 'out' } }, 'Three ins, two outs:\n• **In:** light, water, carbon dioxide.\n• **Out:** sugar and oxygen.\n\nIf any of the three ins is missing, the leaf stops.']},
     },
     sources: ['Aligned with NGSS MS-LS1-6 (construct an explanation for the role of photosynthesis in the cycling of matter and flow of energy).'],
     generators: ['s7-in-or-out', 's7-photo-missing', 's7-in-or-out', 's7-photo-missing', 's7-where-it-happens'],
@@ -21412,7 +21412,7 @@ function GRADE7_SCIENCE_MODULES() { return [
       paragraphs: [
         "Weather is air on the move, and the movement follows a few rules.\n[[Warm air rises. Cool air sinks.]]\n[[Air moves from high pressure to low pressure. That movement is wind.]]\n[[Where a warm air mass meets a cool one, that line is a front, and fronts bring change.]]",
         "Let's look at a cold front. A mass of cold air pushes under a mass of warm air, because cold air is denser. The warm air is shoved upward fast. Rising air cools, its water vapor condenses, and you get tall clouds, heavy rain, sometimes thunder. Then the cold air arrives and the sky clears and the temperature drops.",
-        "A warm front does the opposite, sliding gently over cold air, with hours of steady rain and then warmer weather. High pressure usually means clear skies, because the air is sinking. Low pressure means clouds, because the air is rising. A forecast is mostly reading which is coming.",
+        "A warm front does the opposite, sliding gently over cold air, with hours of steady rain and then warmer weather. High pressure usually means clear skies, because the air is sinking. Low pressure means clouds, because the air is rising. A forecast is mostly reading which kind of air is coming.",
       ],
       keyIdea: 'Warm air rises and cool air sinks; wind blows from high pressure to low.\nA front is where two air masses meet, and fronts bring the change.',
       example: { kind: 'flow', steps: ['high pressure', 'wind', 'low pressure'], caption: 'Air moves from high pressure to low. That movement is wind.' , formula: 'high to low', another: 'Air behaves like water on a slope. Heavy, cool air piles up as high pressure and slides toward light, warm air, low pressure. That slide is wind.'},
@@ -21447,14 +21447,14 @@ function GRADE7_SCIENCE_MODULES() { return [
     requires: ['inherited-and-learned'],
     lesson: {
       paragraphs: [
-        "A trait is a feature of a living thing: eye color, height, the shape of a leaf. Traits come from genes, and genes come from parents.\n[[Half your genes came from each parent.]]\nA gene can come in versions, and the versions you get shape the trait.",
+        "A trait is a feature of a living thing: eye color, height, the shape of a leaf. Traits come from genes, and genes come from parents.\n[[Half your genes came from each parent.]]\nA gene can come in versions, and the versions you get shape the trait. Food and care shape some traits too, such as height.",
         "Let's look at eye color in a simple form. One version says brown; one says blue. Get two browns, or one of each: brown eyes. Get two blues: blue eyes. The brown version wins when it is present, which is called dominant. The blue version shows only on its own, which is called recessive.\n[[Dominant shows with one copy. Recessive needs two.]]",
-        "That is why two brown-eyed parents can have a blue-eyed child. Each carried a hidden blue version and passed it on. Genes are shuffled every generation, which is why brothers and sisters differ.",
+        "Real eye color is less simple. Many genes shape it, so it does not always follow this rule, but two of them do most of the work.\nThe simple form shows why two brown-eyed parents can have a blue-eyed child. Each carried a hidden blue version and passed it on. Genes are shuffled every generation, which is why brothers and sisters differ.",
       ],
       keyIdea: 'Traits come from genes, half from each parent.\nA dominant version shows with one copy; a recessive version needs two.',
       example: { kind: 'punnett', caption: 'Two brown-eyed parents who each carry a blue version: three squares show brown, one shows blue.' , formula: 'dominant or recessive', another: { text: 'You carry two cards for each trait, one from each parent. A brown-eyes card beats a blue-eyes card, so you show brown even holding one blue. Two blue cards, and blue shows.', visual: { kind: 'punnett' } }},
     },
-    sources: ['Aligned with NGSS MS-LS3-2 (develop and use a model to describe why asexual reproduction results in offspring with identical genetic information and sexual reproduction results in offspring with genetic variation).'],
+    sources: ['Aligned with NGSS MS-LS3-2 in part (develop and use a model to describe why asexual reproduction results in offspring with identical genetic information and sexual reproduction results in offspring with genetic variation; this lesson teaches how two parents\' genes give their children different traits, and leaves out asexual reproduction).'],
     generators: ['s7-dominant-or-recessive', 's7-which-shows', 's7-dominant-or-recessive', 's7-which-shows', 's7-why-blue-child', 's7-genes-facts', 's7-genes-facts'],
   },
   {
@@ -21506,7 +21506,7 @@ function GRADE8_SCIENCE_MODULES() { return [
     lesson: {
       paragraphs: [
         "An atom has a tiny center and a cloud around it.\n[[Protons, positive, in the center.]]\n[[Neutrons, no charge, in the center with them.]]\n[[Electrons, negative, in the cloud outside.]]\nThe center is called the nucleus.",
-        "The number of protons decides what element it is. That number is the atomic number.\n[[1 proton: hydrogen. 6 protons: carbon. 8 protons: oxygen.]]\nChange the number of protons and you have a different element. Change the neutrons and it is the same element, a little heavier.",
+        "The number of protons decides what element it is. That number is the atomic number.\n[[1 proton: hydrogen. 6 protons: carbon. 8 protons: oxygen.]]\nChange the number of protons and you have a different element. Change the neutrons and it is the same element, a little heavier or lighter.",
         "Let's look at carbon. Six protons in the nucleus, usually six neutrons with them, and six electrons in the cloud, so the charges balance. Every carbon atom in every living thing has those six protons. That is what makes it carbon.",
         'Electrons live in the cloud outside the nucleus; protons and neutrons stay packed in the middle. Count the protons and you have the element: one is hydrogen, two is helium, six is carbon, seven is nitrogen, eight is oxygen, ten is neon.'
       ],
@@ -21586,7 +21586,7 @@ function GRADE8_SCIENCE_MODULES() { return [
       keyIdea: 'On a distance-time graph, flat is still, sloped is moving, steeper is faster.\nThe slope is the speed, and average speed is total distance over total time.',
       example: { kind: 'plot', fn: 'steeper', caption: 'On a distance-time graph the steeper line covers more distance in the same time: it is faster.' , formula: 'steeper is faster', another: { text: 'A distance-time graph is a diary of a walk. A flat line means you stopped. A gentle slope means strolling. A steep slope means running: more distance in the same minute.', visual: { kind: 'plot', fn: 'steeper' } }},
     },
-    sources: ['Aligned with NGSS MS-PS2-2 (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces on the object and the mass of the object).'],
+    sources: ['Aligned with NGSS MS-PS2-2 in part (plan an investigation to provide evidence that the change in an object\'s motion depends on the sum of the forces on the object and the mass of the object; this lesson teaches reading an object\'s motion from a distance-time graph, and leaves out the forces and the mass).'],
     generators: ['s8-read-slope', 's8-line-means', 's8-read-slope', 's8-line-means', 's8-average-speed'],
   },
   {
@@ -21598,7 +21598,7 @@ function GRADE8_SCIENCE_MODULES() { return [
     lesson: {
       paragraphs: [
         "Sediment settles in layers, and the layers pile up over time. Left undisturbed, the deepest layer is the oldest and the top layer is the newest.\n[[Deeper is older.]]",
-        "Let's read a cliff face. Five layers show. A shell fossil sits in the third layer from the top, and a leaf fossil in the fifth. The leaf is older than the shell, because it is deeper. If a layer of volcanic ash between them can be dated, both fossils now have an age range without anyone dating them directly.",
+        "Let's read a cliff face. Five layers show. A shell fossil sits in the third layer from the top, and a leaf fossil in the fifth. The leaf is older than the shell, because it is deeper. If a layer of volcanic ash between them can be dated, you know the leaf is older than that date and the shell is younger, without anyone dating either fossil.",
         "A fossil in a layer of sea floor tells you the land was once under water. A layer of coal tells you it was once a swamp. Tilted or folded layers tell you the ground moved after they formed. Every layer is a page, and the pile is a history book read from the bottom up.",
       ],
       keyIdea: 'Layers pile up over time, so deeper is older.\nFossils and the layers around them tell what a place was like and when.',
@@ -22070,7 +22070,7 @@ function GRADE12_SCIENCE_MODULES() { return [
     lesson: {
       paragraphs: [
         "Every rock is one of three kinds, and each kind can become the others.\n[[Igneous: cooled from melted rock. Granite, basalt.]]\n[[Sedimentary: pieces pressed together over time. Sandstone, limestone.]]\n[[Metamorphic: changed by heat and pressure without melting. Marble, slate.]]",
-        "Let's follow one rock. Lava cools into basalt: igneous. Wind and rain break it into grains that settle in a river bed and get pressed into sandstone: sedimentary. Deep burial heats and squeezes the sandstone into quartzite: metamorphic. Push it deeper still and it melts, cools, and is igneous again.",
+        "Let's follow one rock. Magma cools underground into granite: igneous. The land rises, and wind and rain break the granite into grains of sand that settle in a river bed and get pressed into sandstone: sedimentary. Deep burial heats and squeezes the sandstone into quartzite: metamorphic. Push it deeper still and it melts, cools, and is igneous again.",
         "To name a rock, ask how it formed. Crystals locked together from a melt: igneous. Layers or visible grains: sedimentary. Bands or crystals that were squeezed flat: metamorphic. The cycle has no start and no end, only the rock in your hand and where it has been.",
         'Three kinds of rock: igneous rock from cooled magma, sedimentary rock from pressed layers, and metamorphic rock from heat and squeezing.'
       ],
@@ -22108,7 +22108,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       paragraphs: [
         "A star is born, lives and ends, and its mass decides the ending.\n[[A cloud of gas collapses under gravity until its center is hot enough to fuse hydrogen into helium. That is a star.]]\n[[It shines for millions to billions of years while the hydrogen lasts.]]",
         "Let's look at the two endings.\nA star like the sun swells into a red giant, sheds its outer layers, and leaves a small hot white dwarf that slowly cools.\nA star many times heavier burns fast, swells into a supergiant, and explodes as a supernova, leaving a neutron star or, if heavy enough, a black hole.",
-        "Everything heavier than helium was made inside stars and scattered by those explosions. The iron in your blood and the calcium in your bones came out of a supernova before the sun existed. A star\'s ending is the beginning of planets.",
+        "Nearly everything heavier than helium was made by stars and scattered when they died, some by those explosions and some by the gentler shedding of stars like the sun. The iron in your blood and the calcium in your bones came out of exploding stars before the sun existed. A star\'s ending is the beginning of planets.",
       ],
       keyIdea: 'A star fuses hydrogen into helium while it lasts.\nA sun-like star ends as a white dwarf; a heavy star explodes and leaves a neutron star or a black hole.',
       example: { kind: 'flow', steps: ['cloud', 'star', 'red giant', 'white dwarf'], caption: 'A star like the sun: born from a cloud, steady for billions of years, swollen, then a fading ember. Mass decides the ending.' , formula: 'mass decides', another: 'A star is a campfire that lasts billions of years. It lights from a collapsing cloud, burns steadily, swells as the fuel runs low, then fades to an ember. The biggest fires end in an explosion instead.'},
@@ -22181,7 +22181,7 @@ function GRADE12_SCIENCE_MODULES() { return [
       paragraphs: [
         "A resource is renewable if it comes back on a human timescale, and nonrenewable if it does not.\n[[Renewable: sunlight, wind, flowing water, trees that are replanted.]]\n[[Nonrenewable: coal, oil, natural gas, metal ores. Made over millions of years; used in decades.]]",
         "Let's look at the line between them. A forest is renewable if it is cut slower than it regrows and nonrenewable if it is cut faster. Groundwater is the same: a well that draws less than the rain refills is fine forever; one that draws more is mining water. The label depends on the rate, not only the thing.",
-        "Fossil fuels are old sunlight, stored by plants that died before the dinosaurs. There is no making more in time to matter. Sunlight, wind and water arrive every day whether or not anyone uses them, which is why the world's power supply is slowly shifting toward them.",
+        "Fossil fuels are old sunlight, stored by living things that died millions of years ago: coal from swamp plants, oil and gas mostly from tiny life in the sea. There is no making more in time to matter. Sunlight, wind and water arrive every day whether or not anyone uses them, which is why the world's power supply is slowly shifting toward them.",
       ],
       keyIdea: 'Renewable comes back on a human timescale; nonrenewable does not.\nFor forests and water, the rate of use decides which side of the line they fall on.',
       example: { kind: 'growthbars', values: [100, 80, 60, 40], labels: ['now', '+10 yr', '+20 yr', '+30 yr'], caption: 'Used faster than it regrows, a resource shrinks year by year.' , formula: 'faster than it regrows', another: 'A forest cut slower than it grows lasts forever: renewable. Oil is a bank account with no deposits: every barrel burned is gone. Renewable means it comes back in a human lifetime.'},
@@ -22200,7 +22200,7 @@ function GRADE12_SCIENCE_MODULES() { return [
         "The universe is expanding, and three lines of evidence say it began about 13.8 billion years ago in an event called the Big Bang.\n[[Distant galaxies are all moving away from us, and the farther they are, the faster. Run that backward and everything was once together.]]\n[[A faint glow fills the whole sky in every direction, the cooled leftover heat of the early universe.]]\n[[The mix of hydrogen and helium in old stars matches what a hot early universe would have made.]]",
         "Let's look at the first one. Light from a galaxy rushing away is stretched to longer, redder wavelengths, the way a siren drops in pitch as it passes. Astronomers measure that redshift for thousands of galaxies, and the pattern is the same everywhere: farther means faster. That is what an expanding universe looks like from the inside.",
         "The Big Bang was not an explosion into empty space. It was space itself beginning to stretch, everywhere at once. There is no center to find, because every point is moving away from every other. That is the strangest part, and it is what the evidence shows.",
-        'Two pieces of evidence: receding galaxies, moving away faster the farther they are, and the leftover glow of the early universe, a faint warmth in every direction.'
+        'Two of the three, side by side: receding galaxies, moving away faster the farther they are, and the leftover glow of the early universe, the same faint glow in every direction.'
       ],
       keyIdea: 'Galaxies recede faster the farther they are; a faint glow fills the sky; the mix of elements matches.\nThree lines of evidence for a beginning about 13.8 billion years ago.',
       example: { kind: 'plot', fn: 'hubble', caption: 'The farther a galaxy is, the faster it moves away: everything was once together.' , formula: 'farther means faster', another: 'Raisins in rising bread dough. Every raisin sees every other raisin moving away, and the far ones move away fastest. Run the film backward and all the raisins were once together.'},
@@ -30131,15 +30131,16 @@ Object.assign(GENERATORS, {
       explain: wet === 'drop' ? 'A drop of water is wet.' : 'Rain is wet.', visual: null, explainVisual: null };
   },
   's2-magnet-pulls': (rng) => {
-    const t = pick(rng, [{ n: 'rock', pulls: false }, { n: 'flower', pulls: false }, { n: 'plant', pulls: false }, { n: 'ice', pulls: false }]);
-    return { type: 'choice', story: null, prompt: `Look at the ${t.n}. Does a magnet pull it?`, choices: yesNo(rng), answer: 'No',   // shuffled since pass MM; its answer is always No (the rules test's waiting list)
-      explain: `A magnet does not pull the ${t.n}. It pulls iron and steel.`, visual: { kind: 'icon', name: t.n }, explainVisual: null };
+    const t = pick(rng, [{ n: 'rock', pulls: false }, { n: 'flower', pulls: false }, { n: 'plant', pulls: false }, { n: 'ice', pulls: false }, { n: 'clip', say: 'paper clip', pulls: true }, { n: 'clip', say: 'paper clip', pulls: true }, { n: 'nail', pulls: true }, { n: 'nail', pulls: true }]);
+    // Half Yes since pass QQ: each steel thing is listed twice beside the four things a magnet leaves alone (it was always No).
+    return { type: 'choice', story: null, prompt: `Look at the ${t.say || t.n}. Does a magnet pull it?`, choices: yesNo(rng), answer: t.pulls ? 'Yes' : 'No',
+      explain: t.pulls ? `A magnet pulls the ${t.say || t.n}, because it is made of steel.` : `A magnet does not pull the ${t.n}. It pulls iron and steel.`, visual: { kind: 'icon', name: t.n }, explainVisual: null };
   },
   's2-tap-not-pulled': (rng) => {
     // Reworded 2026-09-23 (Mikey): the pair is a metal thing and a not-metal thing, never the magnet itself.
     const not = pick(rng, ['rock', 'flower']); const metal = pick(rng, ['clip', 'nail']);
     return { type: 'choice', story: null, prompt: 'Which object cannot be moved with a magnet?', choices: shuffle(rng, [`icon:${not}`, `icon:${metal}`]), answer: `icon:${not}`,
-      explain: `A magnet does not pull a ${not}. It pulls the ${metal === 'clip' ? 'paper clip' : 'nail'}, because that is metal.`, visual: null, explainVisual: null };
+      explain: `A magnet does not pull a ${not}. It pulls the ${metal === 'clip' ? 'paper clip' : 'nail'}, because that is made of steel.`, visual: null, explainVisual: null };
   },
   's2-tap-magnet': (rng) => {
     const other = pick(rng, ['rock', 'flower', 'fish']);
@@ -36317,7 +36318,7 @@ Object.assign(GENERATORS, {
   },
   // Grade 4 science: simple machines.
   'sc4-which-machine': (rng) => {
-    const M = [['a ramp up to a truck', 'inclined plane'], ['a seesaw', 'lever'], ['a flagpole rope', 'pulley'], ['a doorknob', 'wheel and axle'], ['an axe blade', 'wedge'], ['a jar lid', 'screw'], ['a wheelbarrow', 'lever'], ['a bike wheel', 'wheel and axle']];
+    const M = [['a ramp up to a truck', 'inclined plane'], ['a seesaw', 'lever'], ['a flagpole rope', 'pulley'], ['a doorknob', 'wheel and axle'], ['an axe blade', 'wedge'], ['a jar lid', 'screw'], ['the pair of handles on a wheelbarrow', 'lever'], ['a bike wheel', 'wheel and axle']];
     const [thing, kind] = pick(rng, M); const others = shuffle(rng, [...new Set(M.map((x) => x[1]))].filter((k) => k !== kind)).slice(0, 2);
     return { type: 'choice', story: null, prompt: `Which simple machine is ${thing}?`, choices: shuffle(rng, [kind, ...others]), answer: kind,
       explain: `${thing.charAt(0).toUpperCase() + thing.slice(1)} is ${kind === 'inclined plane' ? 'an' : 'a'} ${kind}.`, visual: null, explainVisual: null };
@@ -37663,7 +37664,11 @@ const TRANSFERS = [
 ];
 const TRANSFER_NAMES = ['Conduction', 'Convection', 'Radiation'];
 const BOUNDARIES = [
-  { move: 'push together', result: 'Mountains and volcanoes', place: 'The Himalayas' }, { move: 'pull apart', result: 'New sea floor and rift valleys', place: 'The middle of the Atlantic' }, { move: 'slide past each other', result: 'Earthquakes along a fault', place: 'The San Andreas Fault' },
+  // Every kind of edge can shake, and an edge that pulls apart has volcanoes too, so each result names what only its own move makes
+  // (pass QQ; until then a plain Earthquakes along a fault and Mountains and volcanoes were each true of a second move).
+  { move: 'push together', result: 'The land crumples into mountains', place: 'The Himalayas', be: 'are', makes: 'the land crumples into mountains' },
+  { move: 'pull apart', result: 'New sea floor and rift valleys', place: 'The middle of the Atlantic', be: 'is', makes: 'new sea floor and rift valleys form' },
+  { move: 'slide past each other', result: 'Earthquakes, with few mountains and no new sea floor', place: 'The San Andreas Fault', be: 'is', makes: 'they stick and then jerk loose in earthquakes' },
 ];
 // A part name in a sentence: "the cell wall", "a chloroplast"; the table names parts with or without their article.
 const withThe = (part) => (/^the /i.test(part) ? part.toLowerCase() : `the ${part.toLowerCase()}`);
@@ -37759,19 +37764,21 @@ Object.assign(GENERATORS, {
       explain: kind === 'Conduction' ? 'Conduction needs touch.' : kind === 'Convection' ? 'Convection needs a moving liquid or gas.' : 'Radiation crosses space as rays.', visual: null, explainVisual: null };
   },
   's6-warm-to-cool': (rng) => {
-    const a = randInt(rng, 60, 90); const b = randInt(rng, 10, 40);
-    return { type: 'choice', story: `A ${a}-degree stone is placed in ${b}-degree water.`, prompt: 'Which way does the heat move?', choices: shuffle(rng, ['From the stone into the water', 'From the water into the stone']), answer: 'From the stone into the water',   // shuffled since pass MM
-      explain: 'Heat always moves from warmer to cooler. The stone cools and the water warms until they match.', visual: null, explainVisual: null };
+    // The scale is said, since water at 10 degrees Fahrenheit is ice, and the stone is sometimes the cooler one (pass QQ).
+    const hot = randInt(rng, 60, 90); const cool = randInt(rng, 10, 40); const stoneHot = randInt(rng, 0, 1) === 1; const [a, b] = stoneHot ? [hot, cool] : [cool, hot];
+    const right = stoneHot ? 'From the stone into the water' : 'From the water into the stone';
+    return { type: 'choice', story: `A stone at ${a} degrees Celsius is placed in water at ${b} degrees Celsius.`, prompt: 'Which way does the heat move?', choices: shuffle(rng, ['From the stone into the water', 'From the water into the stone']), answer: right,   // shuffled since pass MM
+      explain: `Heat always moves from warmer to cooler. ${stoneHot ? 'The stone cools and the water warms' : 'The water cools and the stone warms'} until they match.`, visual: null, explainVisual: null };
   },
   's6-boundary-result': (rng) => {
     const b = pick(rng, BOUNDARIES);
     return { type: 'choice', story: `Two plates ${b.move}.`, prompt: 'What does this make?', choices: shuffle(rng, BOUNDARIES.map((x) => x.result)), answer: b.result,
-      explain: `Where plates ${b.move}, you get ${b.result.toLowerCase()}. ${b.place} is the famous example.`, visual: null, explainVisual: null };
+      explain: `Where plates ${b.move}, ${b.makes}. ${b.place} ${b.be} the famous example.`, visual: null, explainVisual: null };
   },
   's6-which-boundary': (rng) => {
     const b = pick(rng, BOUNDARIES);
     return { type: 'choice', story: `${b.place}.`, prompt: 'What are the plates doing there?', choices: shuffle(rng, BOUNDARIES.map((x) => `They ${x.move}`)), answer: `They ${b.move}`,
-      explain: `${b.place} is where two plates ${b.move}, which makes ${b.result.toLowerCase()}.`, visual: null, explainVisual: null };
+      explain: `${b.place} ${b.be} where two plates ${b.move}, and ${b.makes}.`, visual: null, explainVisual: null };
   },
   's6-where-quakes': (rng) => {
     // Grown into a small bank (pass HS), so a round never needs a repeat.
@@ -38043,14 +38050,14 @@ Object.assign(GENERATORS, {
   },
   's7-where-it-happens': (rng) => {
     return { type: 'choice', story: 'A leaf is making sugar from light.', prompt: 'Where in the cell does photosynthesis happen?', choices: shuffle(rng, ['In the chloroplasts', 'In the nucleus', 'In the cell wall']), answer: 'In the chloroplasts',
-      explain: 'The chloroplasts are the green parts that catch the light.', visual: null, explainVisual: null };
+      explain: 'The chloroplasts are the green parts of the cell that catch the light.', visual: null, explainVisual: null };
   },
   // Weather systems (2026-10-02, pass HX): a small fact bank so a round never needs a repeat.
   's7-weather-facts': (rng) => {
     const Q = [['Cool air does what?', ['sinks', 'rises', 'disappears', 'freezes'], 'sinks', 'Warm air rises.'],
       ['Why does cold air push under warm air?', ['cold air is denser', 'cold air is faster', 'warm air is heavier', 'wind pushes it'], 'cold air is denser', 'The warm air is shoved upward.'],
       ['Rising air cools, and its water vapor does what?', ['condenses', 'burns', 'freezes solid', 'vanishes'], 'condenses', 'That makes clouds and rain.'],
-      ['A forecast is mostly reading what?', ['which is coming', 'old newspapers', 'the stars', 'the ocean floor'], 'which is coming', 'High pressure or low, warm front or cold.']];
+      ['A forecast is mostly reading what?', ['which kind of air is coming', 'old newspapers', 'the stars', 'the ocean floor'], 'which kind of air is coming', 'High pressure or low, warm front or cold.']];
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -38439,7 +38446,7 @@ Object.assign(GENERATORS, {
   's12-where-elements': (rng) => {
     const el = pick(rng, ['iron', 'calcium', 'oxygen', 'carbon']);
     return { type: 'choice', story: `The ${el} in your body.`, prompt: 'Where was it made?', choices: shuffle(rng, ['Inside a star that died before the sun formed', 'Inside the Earth', 'Inside the sun']), answer: 'Inside a star that died before the sun formed',
-      explain: 'Everything heavier than helium was made inside stars and scattered by their endings.', visual: null, explainVisual: null };
+      explain: 'Nearly everything heavier than helium was made by stars and scattered when they died.', visual: null, explainVisual: null };
   },
   's12-cause-of': (rng) => {
     const c = pick(rng, IMPACTS); const others = shuffle(rng, IMPACTS.filter((x) => x !== c)).slice(0, 2).map((x) => x.cause);
@@ -38750,7 +38757,7 @@ Object.assign(GENERATORS, {
       explain: 'For forests and water, the rate of use decides which side of the line they fall on.', visual: null, explainVisual: null };
   },
   's12-old-sunlight': (rng) => {
-    return { type: 'choice', story: 'Coal, oil and natural gas.', prompt: 'Where did their energy originally come from?', choices: shuffle(rng, ['Sunlight, stored by plants that died long ago', 'The heat of the Earth\'s core', 'Volcanoes']), answer: 'Sunlight, stored by plants that died long ago',
+    return { type: 'choice', story: 'Coal, oil and natural gas.', prompt: 'Where did their energy originally come from?', choices: shuffle(rng, ['Sunlight, stored by living things that died long ago', 'The heat of the Earth\'s core', 'Volcanoes']), answer: 'Sunlight, stored by living things that died long ago',
       explain: 'Fossil fuels are old sunlight, and there is no making more in time to matter.', visual: null, explainVisual: null };
   },
   's12-big-bang-evidence': (rng) => {
@@ -38760,11 +38767,12 @@ Object.assign(GENERATORS, {
   },
   's12-redshift': (rng) => {
     const near = randInt(rng, 1, 5); const far = near * randInt(rng, 3, 8);
-    return { type: 'choice', story: `Galaxy A is ${near} units away. Galaxy B is ${far} units away.`, prompt: 'Which is moving away from us faster?', choices: shuffle(rng, ['Galaxy B', 'Galaxy A']), answer: 'Galaxy B',
+    const farIsA = randInt(rng, 0, 1) === 1;   // either galaxy can be the far one (pass QQ; until then it was always Galaxy B)
+    return { type: 'choice', story: `Galaxy A is ${farIsA ? far : near} units away. Galaxy B is ${farIsA ? near : far} units away.`, prompt: 'Which is moving away from us faster?', choices: shuffle(rng, ['Galaxy B', 'Galaxy A']), answer: farIsA ? 'Galaxy A' : 'Galaxy B',
       explain: 'Farther means faster. That is what an expanding universe looks like from the inside.', visual: null, explainVisual: null };
   },
   's12-no-center': (rng) => {
-    return { type: 'choice', story: 'Every galaxy is moving away from every other galaxy.', prompt: 'Where is the center of the expansion?', choices: shuffle(rng, ['There is no center; space itself is stretching everywhere', 'Where the Milky Way is', 'Where the first galaxy formed']), answer: 'There is no center; space itself is stretching everywhere',
+    return { type: 'choice', story: 'Galaxies far apart are all moving away from one another.', prompt: 'Where is the center of the expansion?', choices: shuffle(rng, ['There is no center; space itself is stretching everywhere', 'Where the Milky Way is', 'Where the first galaxy formed']), answer: 'There is no center; space itself is stretching everywhere',
       explain: 'The Big Bang was not an explosion into space. It was space beginning to stretch, everywhere at once.', visual: null, explainVisual: null };
   },
 });
@@ -38773,7 +38781,7 @@ Object.assign(GENERATORS, {
 // MIDDLE SCHOOL SCIENCE, second set.
 // ---------------------------------------------------------------------
 const FLOATERS = [{ thing: 'cork', d: 0.2 }, { thing: 'ice', d: 0.9 }, { thing: 'an apple', d: 0.8 }, { thing: 'a steel bolt', d: 8 }, { thing: 'a rock', d: 3 }, { thing: 'a coin', d: 9 }];
-const LAYER_CLUES = [{ layer: 'A layer full of sea shells', tells: 'The land was once under water' }, { layer: 'A layer of coal', tells: 'The place was once a swamp' }, { layer: 'Layers that are tilted and folded', tells: 'The ground moved after they formed' }, { layer: 'A layer of volcanic ash', tells: 'A volcano erupted nearby at that time' }];
+const LAYER_CLUES = [{ layer: 'A layer full of sea shells', tells: 'The land was once under water' }, { layer: 'A layer of coal', tells: 'The place was once a swamp' }, { layer: 'Layers that are tilted and folded', tells: 'The ground moved after they formed' }, { layer: 'A layer of volcanic ash', tells: 'A volcano erupted at that time' }];
 Object.assign(GENERATORS, {
   's6-density': (rng) => {
     const v = randInt(rng, 2, 10); const d = randInt(rng, 1, 5); const m = v * d;
@@ -38793,7 +38801,7 @@ Object.assign(GENERATORS, {
   // Genes and traits (2026-10-02, pass HX): a small fact bank so a round never needs a repeat.
   's7-genes-facts': (rng) => {
     const Q = [['Eye color, height and the shape of a leaf are each a what?', ['trait', 'gene pair', 'cell', 'organ'], 'trait', 'A feature of a living thing.'],
-      ['Traits come from what?', ['genes', 'food', 'weather', 'sleep'], 'genes', 'And genes come from parents.'],
+      ['Traits come from what?', ['genes', 'clothes', 'names', 'haircuts'], 'genes', 'And genes come from parents.'],
       ['Genes come from whom?', ['parents', 'friends', 'teachers', 'neighbors'], 'parents', 'Half from each.'],
       ['Which version wins when it is present?', ['dominant', 'recessive', 'hidden', 'blue'], 'dominant', 'Dominant shows with one copy.'],
       ['A dominant version shows with how many copies?', ['one copy', 'two copies', 'three copies', 'none'], 'one copy', 'Recessive needs two.']];
@@ -38808,7 +38816,7 @@ Object.assign(GENERATORS, {
   's7-which-shows': (rng) => {
     const combo = pick(rng, ['two brown versions', 'one brown and one blue version', 'two blue versions']);
     return { type: 'choice', story: `Brown is dominant and blue is recessive. A child has ${combo}.`, prompt: 'What eye color shows?', choices: ['Brown', 'Blue'], answer: combo === 'two blue versions' ? 'Blue' : 'Brown',
-      explain: combo === 'two blue versions' ? 'No brown version, so blue shows.' : 'One brown version is enough for brown to show.', visual: { kind: 'alleles', pair: combo === 'two brown versions' ? 'BB' : combo === 'two blue versions' ? 'bb' : 'Bb' }, explainVisual: null };
+      explain: combo === 'two blue versions' ? 'No brown version, so blue shows.' : combo === 'two brown versions' ? 'Both versions are brown, so brown shows.' : 'One brown version is enough for brown to show.', visual: { kind: 'alleles', pair: combo === 'two brown versions' ? 'BB' : combo === 'two blue versions' ? 'bb' : 'Bb' }, explainVisual: null };
   },
   's7-why-blue-child': (rng) => {
     return { type: 'choice', story: 'Two brown-eyed parents have a blue-eyed child.', prompt: 'How can this happen?', choices: shuffle(rng, ['Each parent carried a hidden blue version and passed it on', 'The child\'s eyes will turn brown later', 'One parent must have blue eyes']), answer: 'Each parent carried a hidden blue version and passed it on',
@@ -62297,7 +62305,7 @@ const SCIENCE_WHY = {
   's3-push-or-pull': { Push: 'A push moves something away from you, like kicking a ball down the field.', Pull: 'A pull brings something toward you, like a dog on a leash heading home.' },
   's6-float-or-sink': { Floats: 'It floats because it weighs less than the water it pushes aside. That is why a steel ship floats and a steel bolt sinks: the ship pushes aside far more water.', Sinks: 'It sinks because it weighs more than the water it pushes aside. Squeeze it into less space and it sinks faster.' },
   's7-dominant-or-recessive': { Dominant: 'A dominant trait shows up with just one copy of the gene, so it hides its partner, the way a loud voice covers a quiet one.', Recessive: 'A recessive trait shows only when both copies say the same thing. One copy stays hidden for a generation and can surprise the grandchildren.' },
-  's8-particle-charge': { Positive: 'Protons carry the positive charge and sit in the nucleus, which is why the nucleus is positive and pulls electrons in.', Negative: 'Electrons carry the negative charge and orbit outside, which is why they are the ones that jump between atoms and make electricity.', 'No charge': 'Neutrons have no charge and add weight to the nucleus without pushing anything away, which lets many protons crowd together.' },
+  's8-particle-charge': { Positive: 'Protons carry the positive charge and sit in the nucleus, which is why the nucleus is positive and pulls electrons in.', Negative: 'Electrons carry the negative charge and stay in the cloud outside, which is why they are the ones that jump between atoms and make electricity.', 'No charge': 'Neutrons have no charge and add weight to the nucleus without pushing anything away, which lets many protons crowd together.' },
   's9-mitosis-or-meiosis': { Mitosis: 'Mitosis makes two identical copies for growth and repair. Your skin is doing it right now.', Meiosis: 'Meiosis makes sex cells with half the chromosomes, so two halves can make a whole new person.' },
   's9-transcription-or-translation': { Transcription: 'Transcription copies a gene from DNA into RNA, like photocopying one page of a book you cannot take out of the library.', Translation: 'Translation reads the RNA copy and builds a protein from it, one amino acid per three letters.' },
   's9-reactant-or-product': { 'Goes in': 'Reactants go in: they are what you start with, written on the left of the arrow.', 'Comes out': 'Products come out: they are what is made, written on the right of the arrow.' },
@@ -62325,7 +62333,7 @@ const SCIENCE_WHY = {
   's7-where-it-happens': { 'In the chloroplasts': 'Chloroplasts are the green parts of a plant cell. They catch sunlight and turn water and carbon dioxide into sugar.' },
   's7-pressure-sky': { 'Clouds and rain, because the air is rising': 'In low pressure, air rises, cools, and its vapor condenses into cloud. Low means wet.', 'Clear skies, because the air is sinking': 'In high pressure, air sinks and warms, and warm air holds its vapor. High means dry.' },
   's7-air-rule': { 'Where two air masses meet': 'A front is the line where two air masses of different temperature meet. Weather happens at the meeting.', 'From high pressure to low pressure': 'Air flows from high pressure to low, like air rushing out of a balloon. That flow is wind.', Rises: 'Warm air is lighter than cold air, so it rises. Rising air is where clouds are made.' },
-  's7-which-shows': { Brown: 'Brown is dominant. One brown gene is enough to show, even with a blue gene hiding behind it.', Blue: 'Blue is recessive. It shows only when both genes are blue.' },
+  's7-which-shows': { Brown: 'Brown is dominant. It shows with one brown gene or with two.', Blue: 'Blue is recessive. It shows only when both genes are blue.' },
   's9-shows-trait': { Brown: 'Brown is dominant. One brown gene is enough to show, even with a blue gene hiding behind it.', Blue: 'Blue is recessive. It shows only when both genes are blue.' },
   's8-particle-where': { 'In the nucleus': 'Protons and neutrons are packed in the nucleus, the tiny heavy center of the atom.', 'In the cloud outside the nucleus': 'Electrons whirl in a cloud around the nucleus, so far out that the atom is mostly empty space.' },
   's8-line-means': { 'Steady speed': 'A straight sloped line on a distance graph means the same distance every second: steady speed.', 'Speeding up': 'A line that curves upward, steeper and steeper, means more distance each second: speeding up.', 'Not moving': 'A flat line means the distance is not changing. The object is standing still.' },
@@ -75886,11 +75894,11 @@ export const EXPERIMENTS = {
     { title: 'Friction race', tell: "Slide the same toy car down a book propped on a pillow, then across a wooden floor, then on the carpet, and measure how far it goes each time. It rolls farthest on the smooth surface. Rough surfaces grab and slow things down, and that grab is friction.", moduleId: 'forces-and-motion', ask: 'Which surface slows a toy car most?', do: 'The same ramp onto tile, carpet, a towel, sandpaper. Measure how far it rolls.', see: 'Rougher surfaces stop it sooner.' },
     { title: 'Life cycle jar', tell: "Scoop a few frog eggs from a pond into a jar of pond water and keep it somewhere cool. In a week, tadpoles. Then legs, then smaller tails, then tiny frogs ready to go back where they came from. You'll have watched a whole life cycle turn in one jar.", moduleId: 'life-cycles', ask: 'How does a caterpillar change?', do: 'A caterpillar kit, or watch a bean go seed to sprout to leaves to flower.', see: 'Stages, in order, every time.' },
     { title: 'Homemade rain gauge', tell: "Cut the top off a plastic bottle, flip it into the bottom like a funnel, mark centimeters up the side and leave it outside. After each rain, read the line. Now you know what the weather did while you were asleep.", moduleId: 'weather-and-seasons', ask: 'How much did it rain?', do: 'A clear bottle with centimeter marks, outside for a week.', see: 'Weather can be measured and compared.' },
-    { title: 'Lever lifting', tell: "Lay a ruler across a pencil and put a book on one end. Push down on the other end, then move the pencil closer to the book and push again. The closer the pencil sits to the book, the easier the lift. A lever trades a long push for a strong one.", moduleId: 'simple-machines', ask: 'Can a small push lift a big weight?', do: 'A ruler over a pencil; a book on one end, push the other. Move the pencil.', see: 'The farther the pencil from the load, the easier the lift.' },
+    { title: 'Lever lifting', tell: "Lay a ruler across a pencil and put a book on one end. Push down on the other end, then move the pencil closer to the book and push again. The closer the pencil sits to the book, the easier the lift. A lever trades a long push for a strong one.", moduleId: 'simple-machines', ask: 'Can a small push lift a big weight?', do: 'A ruler over a pencil; a book on one end, push the other. Move the pencil.', see: 'The closer the pencil to the load, the easier the lift.' },
     { title: 'Static electricity race', ask: 'Which material makes the most static?', do: 'A balloon rubbed on wool, cotton, hair; test on paper bits.', see: 'Some materials give up more charge.' },
     { title: 'Fossil casts', ask: 'How does a fossil form?', do: 'A shell pressed into clay, then filled with plaster.', see: 'A print, then a cast: the two kinds of fossil.' },
     { title: 'Plant parts', ask: 'What does each part do?', do: 'Pull up a weed; find root, stem, leaf, flower.', see: 'Root drinks, stem carries, leaf makes food, flower makes seeds.' },
-    { title: 'Sound tubes', tell: "Cut cardboard tubes to different lengths and hum into each one. The longer the tube, the lower the note. A longer column of air shakes more slowly, and slower shaking is a lower sound.", moduleId: 'sound', ask: 'Does length change pitch?', do: 'Blow across bottles with different water levels.', see: 'More air in the bottle, lower note.' },
+    { title: 'Sound tubes', tell: "Line up bottles with different amounts of water and blow across the top of each one. The more air in the bottle, the lower the note. A longer column of air shakes more slowly, and slower shaking is a lower sound.", moduleId: 'sound', ask: 'Does length change pitch?', do: 'Blow across bottles with different water levels.', see: 'More air in the bottle, lower note.' },
     { title: 'Which insulator?', ask: 'What keeps ice from melting?', do: 'Ice cubes wrapped in foil, paper, cloth, nothing. Time them.', see: 'Cloth and paper trap air and slow melting.' },
     { title: 'Puddle map', ask: 'Where does the puddle go?', do: 'Chalk around a puddle every hour on a sunny day.', see: 'It shrinks as water evaporates.' },
     { title: 'Simple pulley', tell: "Hang a spool on a rope over a door and tie a bucket to one end. Pull down, and the bucket goes up. You haven't made it lighter, but pulling down is a lot easier than lifting up, and that change of direction is what one pulley gives you.", moduleId: 'simple-machines', ask: 'Does a pulley make lifting easier?', do: 'A rope over a broom handle; lift a bag straight up, then with the rope.', see: 'Same weight, different direction, easier pull.' },
@@ -76133,7 +76141,7 @@ export const EXPERIMENTS = {
     { title: 'Plate boundary with foam', ask: 'What happens at each edge?', do: 'Foam slabs on honey; push, pull, slide.', see: 'Mountains, gaps, quakes.' },
     { title: 'Moon phase calendar', ask: 'Can you predict the next full moon?', do: 'Track the moon for a month; predict the next.', see: 'About 29.5 days, and you can be right.' },
     { title: 'Carbon footprint audit', ask: 'Where does your energy go?', do: 'Read a month of electricity and gas bills; list the biggest uses.', see: 'Heating and cooling usually top the list.' },
-    { title: "Rock identification", tell: "Lay out a handful of rocks with a nail, a dropper of vinegar and a hand lens. Scratch each with the nail, drop vinegar on it, look for grains or layers or crystals. Fizzing means limestone, layers mean sediment, interlocking crystals mean it cooled from melt. Three tests, and the rock tells you where it came from.", moduleId: 'rock-cycle', ask: "What kind of rock is this?", do: "A handful of rocks, a nail, vinegar, a hand lens.", see: "Fizz, scratch and grain tell igneous from sedimentary from metamorphic." },
+    { title: "Rock identification", tell: "Lay out a handful of rocks with a nail, a dropper of vinegar and a hand lens. Scratch each with the nail, drop vinegar on it, look for grains or layers or crystals. Fizzing means limestone or marble, layers mean sediment, interlocking crystals mean it cooled from melt. Three tests, and the rock tells you where it came from.", moduleId: 'rock-cycle', ask: "What kind of rock is this?", do: "A handful of rocks, a nail, vinegar, a hand lens.", see: "Fizz, scratch and grain tell igneous from sedimentary from metamorphic." },
     { title: "Ocean currents in a tank", tell: "Fill a clear tank with warm water and pour ice-cold salty water, dyed blue, slowly in at one end. The blue sinks straight to the bottom and creeps along it to the far end, under the warm water. That creeping is the deep ocean's conveyor belt, and the cold salty water sinking near the poles is what drives it around the globe.", moduleId: 'ocean-currents', ask: "Where does cold salty water go?", do: "A clear tank, cold dyed salt water poured at one end.", see: "It sinks and creeps along the bottom. That drives the deep ocean." },
     { title: "Half-life with coins", tell: "Tip a hundred pennies onto a table, remove every one showing heads, and count what's left. Shake and tip again, remove heads, count. Fifty, twenty-five, twelve, six. Each round is a half-life, and the pile decays the way a radioactive sample does: you can't say which penny will go, but you can say how many.", moduleId: 'half-life', ask: "How does decay count down?", do: "A hundred coins shaken and tipped out; remove the heads. Repeat.", see: "About half go each round. That is a half-life." },
     { title: "Albedo", tell: "Tape a thermometer under a black card and another under a white card and set both in the sun for fifteen minutes. The black one reads warmer, sometimes by ten degrees. Dark surfaces swallow light and turn it into heat; white ones bounce it away. That is why a dark roof heats a house and why melting sea ice makes the ocean warm faster.", moduleId: 'climate-and-weather', ask: "Does color change how much heat is absorbed?", do: "Black and white cards with thermometers under them in the sun.", see: "Black warms more. Dark surfaces absorb light." },

@@ -444,7 +444,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 {
   const T = await import('../tools/teks-plans.mjs'); const saved = T.savedExpectations(); const plans = CURRICULUM.filter((p) => !PREK(p) && p.grade !== 'C');
   const lines = new Map(L.MODULES.map((m) => [m.id, (m.sources || []).join(' ')])); const read = (change = {}, over = plans) => T.lineProblems(over, (id) => change[id] || lines.get(id) || '', L.COURSES, saved);
-  const BARE = ['a-day-on-the-farm-k', 'research-paper', 'personal-essay', 'letter-to-an-editor', 'informational-piece', 'opinion-essay-5', 'argument-with-evidence', 'compare-and-contrast', 'narrative-with-dialogue', 'literary-analysis',
+  const BARE = ['research-paper', 'personal-essay', 'letter-to-an-editor', 'informational-piece', 'opinion-essay-5', 'argument-with-evidence', 'compare-and-contrast', 'narrative-with-dialogue', 'literary-analysis',
     'sourced-argument', 'reflective-essay', 'summary-and-response', 'explanatory-essay', 'argument-with-a-counterclaim', 'analysis-paragraph', 'narrative-with-a-turn', 'synthesis-essay', 'op-ed', 'literary-argument', 'animals-on-a-farm',
     'what-agriculture-is', 'animals-and-food'];
   const now = read(); const bareNow = [...new Set(now.bare)]; const unlisted = bareNow.filter((id) => !BARE.includes(id)); const worded = BARE.filter((id) => !bareNow.includes(id));

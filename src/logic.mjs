@@ -15877,7 +15877,7 @@ function COUNTING_MODULES() { return [
     lesson: {
       // Full standard (pass JW): sides and corners explained; a square is a special rectangle, as TEKS K.6A has it (the old lesson
       // said a rectangle's two sides are longer, which leaves a square out); the example showed a square captioned A triangle.
-      paragraphs: ['Shapes are told apart by their sides and corners. A side is a straight edge, and a corner is where two sides meet.', 'A circle is round, with no sides and no corners. A triangle has three sides and three corners.', 'A rectangle has four sides and four corners, like a door. Its opposite sides match, and often two sides are long and two are short.', 'A square is a special rectangle. It has four sides and four corners too, and all four of its sides are the same length. A long rectangle is not a square.', 'A shape keeps its name when it turns or grows. A triangle upside down is still a triangle.'],
+      paragraphs: ['Shapes are told apart by their sides and corners. A side is a straight edge, and a corner is where two sides meet.', 'A circle is round, with no sides and no corners. A triangle has three sides and three corners.', 'A rectangle has four sides and four corners, like a door, and every corner is a square corner, like the corner of a book. Its opposite sides match, and often two sides are long and two are short.', 'A square is a special rectangle. It has four sides and four square corners too, and all four of its sides are the same length. A long rectangle is not a square.', 'A shape keeps its name when it turns or grows. A triangle upside down is still a triangle.'],
       keyIdea: 'Count the sides and corners to tell shapes apart. A square is a special rectangle with all four sides the same.',
       example: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' }, caption: 'A square and a long rectangle. A square is a special rectangle.' },
       // Real things beside their shapes (pass JW): each line shows a drawn pair now, and its painting replaces the pair once it comes.
@@ -15885,8 +15885,8 @@ function COUNTING_MODULES() { return [
       script: [
         { say: 'This is a circle. It is round, with no sides and no corners.', show: { kind: 'shape', name: 'circle' } },
         { say: 'This is a triangle. Count its sides. One, two, three. A triangle has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
-        { say: 'This is a rectangle. It has four sides and four corners. Two sides are long and two are short.', show: { kind: 'shape', name: 'rectangle' } },
-        { say: 'This is a square. It has four sides and four corners too, and all four sides are the same length.', show: { kind: 'shape', name: 'square' } },
+        { say: 'This is a rectangle. It has four sides and four corners, and every corner is a square corner, like the corner of a book. This one has two long sides and two short sides.', show: { kind: 'shape', name: 'rectangle' } },
+        { say: 'This is a square. It has four sides and four square corners too, and all four sides are the same length.', show: { kind: 'shape', name: 'square' } },
         { say: 'So a square is a special rectangle, with all its sides the same. A long rectangle is not a square.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'Look around you for shapes. This round clock is a circle, with no corners at all.', show: { kind: 'pair', a: { kind: 'clock', hour: 3, minute: 0 }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'This door is a rectangle, with two long sides and two short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'door' }, b: { kind: 'shape', name: 'rectangle' } } },
@@ -16081,7 +16081,7 @@ function COUNTING_MODULES() { return [
       // (a penny is copper colored with a smooth edge; a nickel is silver colored, thick and smooth edged, bigger than a
       // penny; a dime is the smallest, thin, with a reeded edge; a quarter is the biggest, reeded), with its value as extra
       // context, and the surprise that the smallest coin is not worth the least. Every fact checked against the U.S. Mint.
-      paragraphs: ['A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', 'A nickel is silver colored and thick, with a smooth edge, and it is bigger than a penny. A nickel is worth five cents. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', 'A quarter is the biggest of the four, silver colored, and its edge has ridges, the same as a dime. A quarter is worth twenty-five cents. Every coin has a face on the front. George Washington is on the quarter, and Abraham Lincoln is on the penny. They were presidents long ago.', 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime. The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.'],
+      paragraphs: ['A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', 'A nickel is silver colored and thick, with a smooth edge, and it is bigger than a penny. A nickel is worth five cents. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', 'A quarter is the biggest of the four, silver colored, and its edge has ridges, the same as a dime. A quarter is worth twenty-five cents. Most coins have a face on the front. Abraham Lincoln is on the penny, and George Washington is on most quarters. They were presidents long ago. Some new quarters show other faces.', 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime. The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.'],
       keyIdea: 'A penny is brown. The dime is the smallest coin, the quarter is the biggest, and the nickel is silver with a smooth edge, bigger than a penny.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'quarter' }, caption: 'A dime is the smallest coin. A quarter is the biggest.' },
       script: [
@@ -16091,12 +16091,12 @@ function COUNTING_MODULES() { return [
         { say: 'This is a dime. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Run your fingernail around it, and you can feel them.', show: { kind: 'icon', name: 'dime' } },
         { say: 'Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', show: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'nickel' } } },
         { say: 'This is a quarter. A quarter is the biggest of the four, silver colored, and its edge has ridges, the same as a dime. A quarter is worth twenty-five cents.', show: { kind: 'icon', name: 'quarter' } },
-        { say: 'Every coin has a face on the front. George Washington is on the quarter, and Abraham Lincoln is on the penny. They were presidents long ago.', show: { kind: 'pair', a: { kind: 'icon', name: 'quarter' }, b: { kind: 'icon', name: 'penny' } } },
+        { say: 'Most coins have a face on the front. Abraham Lincoln is on the penny, and George Washington is on most quarters. They were presidents long ago. Some new quarters show other faces.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'quarter' } } },
         { say: 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime. The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.', show: { kind: 'flow', steps: ['penny', 'nickel', 'dime', 'quarter'] } },
       ],
       pictures: [{ serial: 'P43', step: 0, alt: 'The four United States coins side by side, a penny, a nickel, a dime and a quarter' }],
     },
-    sources: ['Aligned with Texas TEKS K.4 (identify U.S. coins by name, including pennies, nickels, dimes, and quarters) and Common Core 2.MD.C.8 (solve word problems involving dollar bills, quarters, dimes, nickels, and pennies, using $ and ¢ symbols appropriately), which Common Core places in grade 2.'],
+    sources: ['Aligned with Texas TEKS K.4 (identify U.S. coins by name, including pennies, nickels, dimes, and quarters).'],
     generators: ['kc-name-coin', 'kc-tap-coin', 'kc-which-coin', 'kc-name-coin', 'kc-tap-coin'],
   },
   {
@@ -20922,7 +20922,7 @@ function KINDER_CIVICS_MODULES() { return [
     lesson: {
       // Full standard (pass JZ): each flag is shown as its line is spoken, the Texas flag is described, and the one star is why
       // Texas is the Lone Star State.
-      paragraphs: ['The United States flag is the flag of our country. It has 50 stars, one for each state, and 13 stripes.', 'The Texas flag is the flag of our state. It has one big white star on a blue stripe, with a white stripe and a red stripe beside it. Because of that one star, Texas is called the Lone Star State.', "Both flags are red, white and blue, and in Texas you often see them flying together, with the country's flag on top."],
+      paragraphs: ['The United States flag is the flag of our country. It has 50 stars, one for each state, and 13 stripes.', 'The Texas flag is the flag of our state. It has one big white star on a blue stripe, with a white stripe and a red stripe beside it. Because of that one star, Texas is called the Lone Star State.', "Both flags are red, white and blue, and in Texas you often see them flying together. On one pole, the country's flag flies on top. On two poles, they fly side by side at the same height."],
       keyIdea: 'Fifty stars for the country, one star for Texas. Texas is the Lone Star State.',
       example: { kind: 'flag', texas: true, caption: 'One star. That is the Texas flag.', formula: '1' },
       script: [
@@ -20946,17 +20946,17 @@ function KINDER_CIVICS_MODULES() { return [
       // Washington, Christopher Columbus, and José Antonio Navarro): one true, plain contribution for each, with the people
       // who already lived in the Americas said plainly beside Columbus. Facts checked against the Texas Historical Commission,
       // the Texas State Cemetery and Britannica (Navarro), and the usual sources for the rest.
-      paragraphs: ['Long ago, some people did big things that still shape where we live. Four of them are George Washington, Christopher Columbus, Stephen F. Austin and José Antonio Navarro. George Washington led the army that won our country\'s freedom, long ago. Then the people chose him to be the first president of the United States. His face is on the quarter and on the one dollar bill.', 'Christopher Columbus was a sailor from long before that. In 1492 he sailed west across the ocean from Spain with three ships and reached islands in the Americas. People already lived on those islands and all across the Americas. After Columbus, people from Europe came here too, and that changed life for everyone who lived here, in good ways and in hard ways.', 'Stephen F. Austin brought about three hundred families to Texas to build farms and towns, back when Texas was part of Mexico. People call him the Father of Texas, and the city of Austin, our capital, is named for him.', 'José Antonio Navarro was born in San Antonio. He signed the paper that made Texas its own country, and later he helped write the rules for Texas as a state. Navarro spoke up for Tejanos, Texans whose families came from Mexico, so that they could vote and own land like everyone else. Navarro County is named for him.'],
+      paragraphs: ['Long ago, some people did big things that still shape where we live. Four of them are George Washington, Christopher Columbus, Stephen F. Austin and José Antonio Navarro. George Washington led the army that won our country\'s freedom, long ago. Then the people chose him to be the first president of the United States. His face is on most quarters and on the one dollar bill.', 'Christopher Columbus was a sailor from long before that. In 1492 he sailed west across the ocean from Spain with three ships and reached islands in the Americas. People already lived on those islands and all across the Americas. After Columbus, people from Europe came here too, and that changed life for everyone who lived here, in good ways and in hard ways.', 'Stephen F. Austin brought about three hundred families to Texas to build farms and towns, back when Texas was part of Mexico. People call him the Father of Texas, and the city of Austin, our capital, is named for him.', 'José Antonio Navarro was born in San Antonio. He signed the paper that made Texas its own country, and later he helped write the rules for Texas as a state. Navarro spoke up for Tejanos, Texans with Mexican and Spanish roots, so that they could vote and own land like everyone else. Navarro County is named for him.'],
       keyIdea: 'George Washington was the first president. Christopher Columbus sailed to the Americas in 1492. Stephen F. Austin is the Father of Texas, and José Antonio Navarro signed for Texas and spoke up for Tejanos.',
       example: { kind: 'map', region: 'world', caption: 'Columbus sailed west across the ocean from Spain to the Americas. Washington, Austin and Navarro shaped the land on the other side.' },
       script: [
         { say: 'Long ago, some people did big things that still shape where we live. Four of them are George Washington, Christopher Columbus, Stephen F. Austin and José Antonio Navarro.', show: { kind: 'pair', a: { kind: 'icon', name: 'quarter' }, b: { kind: 'icon', name: 'globe' } } },
-        { say: 'George Washington led the army that won our country\'s freedom, long ago. Then the people chose him to be the first president of the United States. His face is on the quarter and on the one dollar bill.', show: { kind: 'flag', stars: true } },
+        { say: 'George Washington led the army that won our country\'s freedom, long ago. Then the people chose him to be the first president of the United States. His face is on most quarters and on the one dollar bill.', show: { kind: 'flag', stars: true } },
         { say: 'Christopher Columbus was a sailor from long before that. In 1492 he sailed west across the ocean from Spain with three ships and reached islands in the Americas.', show: { kind: 'map', region: 'world' } },
         { say: 'People already lived on those islands and all across the Americas. After Columbus, people from Europe came here too, and that changed life for everyone who lived here, in good ways and in hard ways.', show: { kind: 'map', region: 'world' } },
         { say: 'Stephen F. Austin brought about three hundred families to Texas to build farms and towns, back when Texas was part of Mexico. People call him the Father of Texas, and the city of Austin, our capital, is named for him.', show: { kind: 'flag', texas: true } },
         { say: 'José Antonio Navarro was born in San Antonio. He signed the paper that made Texas its own country, and later he helped write the rules for Texas as a state.', show: { kind: 'flag', texas: true } },
-        { say: 'Navarro spoke up for Tejanos, Texans whose families came from Mexico, so that they could vote and own land like everyone else. Navarro County is named for him.', show: { kind: 'flag', texas: true } },
+        { say: 'Navarro spoke up for Tejanos, Texans with Mexican and Spanish roots, so that they could vote and own land like everyone else. Navarro County is named for him.', show: { kind: 'flag', texas: true } },
         { say: 'Washington, Columbus, Austin and Navarro each helped shape our state and our nation. That is why we remember their names.', show: { kind: 'pair', a: { kind: 'flag', stars: true }, b: { kind: 'flag', texas: true } } },
       ],
       pictures: [{ serial: 'P46', step: 1, alt: 'George Washington in his blue and buff uniform, from his best known portrait' }, { serial: 'P47', step: 2, alt: 'Christopher Columbus\'s three wooden sailing ships on the ocean, land in sight' }, { serial: 'P45', step: 4, alt: 'Stephen F. Austin beside a log cabin and a field, settlers arriving in wagons' }, { serial: 'P48', step: 5, alt: 'José Antonio Navarro at a desk with a quill and papers, the paper that made Texas its own country' }],   // four paintings, one for each figure the standard names (pass KM)
@@ -21030,7 +21030,7 @@ function KINDER_CIVICS_MODULES() { return [
       // Earmark E3, pass KM (TEKS K.3C, identify and use geographic tools that aid in determining location, including maps
       // and globes, and K.14D, create and interpret visuals, including pictures and maps): what a map is, what its marks
       // stand for, how to follow one, what a globe is and why a flat map of the world cannot be exact, and drawing a map.
-      paragraphs: ['A map is a drawing of a place as if you looked down on it from above, like a bird. A map of a school shows the building, the office and the playground. On a map, little pictures and colors stand for real things. A blue line is a river. A green patch is a park. A small square can be a house.', 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side. The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', 'Texas is on the globe, and so is your town, but they are too small to see there. A map of Texas shows them bigger. You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.'],
+      paragraphs: ['A map is a drawing of a place as if you looked down on it from above, like a bird. A map of a school shows the building, the office and the playground. On a map, little pictures and colors stand for real things. A blue line is a river. A green patch is a park. A small square can be a house.', 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side. The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', 'Texas is on the globe, but it looks small there, and your town is too small to see at all. A map of Texas shows Texas big, with its towns. You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.'],
       keyIdea: 'A map is a drawing of a place from above. A globe is a round model of the whole Earth.',
       example: { kind: 'icon', name: 'globe', caption: 'A globe is a round model of the whole Earth. Blue is the water, and green and brown are the land.' },
       script: [
@@ -21039,7 +21039,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', show: { kind: 'icon', name: 'map' } },
         { say: 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side.', show: { kind: 'icon', name: 'globe' } },
         { say: 'The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', show: { kind: 'pair', a: { kind: 'icon', name: 'globe' }, b: { kind: 'icon', name: 'ball' } } },
-        { say: 'Texas is on the globe, and so is your town, but they are too small to see there. A map of Texas shows them bigger.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [78, 76, 'San Antonio']] } },
+        { say: 'Texas is on the globe, but it looks small there, and your town is too small to see at all. A map of Texas shows Texas big, with its towns.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [78, 76, 'San Antonio']] } },
         { say: 'You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.', show: { kind: 'icon', name: 'map' } },
         { say: 'A map is a drawing of a place from above. A globe is a round model of the whole Earth.', show: { kind: 'pair', a: { kind: 'icon', name: 'map' }, b: { kind: 'icon', name: 'globe' } } },
       ],
@@ -21061,7 +21061,7 @@ function KINDER_CIVICS_MODULES() { return [
       // around us; hot and snowy places; and how people by the sea, in the snow, in the desert and in the Texas Hill Country
       // build, dress, eat and play. Texas facts checked (the Hill Country and the Colorado River at Austin, the plains, the
       // coast, the Guadalupe Mountains in the far west, Texas limestone houses).
-      paragraphs: ['Every place has land and water of its own. Some land is flat, like the plains. Some land has hills, and some has mountains, which are so high that snow can sit on top. A river is water that moves along, a lake is still water with land all around it, and the sea, also called the ocean, is huge and salty.', 'The Earth gives every place resources, things people use. Soil for farms, trees for wood, rocks for building, and water to drink. Every place has weather too. Some places are hot most of the year, and some get snow every winter.', 'Where you live shapes how you live, so people build, dress, eat and play by where they live. By the sea, people fish, eat fish, swim and sail, and some houses stand on tall legs called stilts, so high water goes under them. In a snowy place, people wear thick coats, hats and boots, roofs are steep so the snow slides off, and children sled.', 'In a hot, dry desert, people wear light clothes and hats, houses have thick walls that stay cool, water is precious, and cactus grows where grass cannot. Here in Texas, Austin sits in the Hill Country, with hills, springs and the Colorado River running through, and many houses are built of the limestone rock from the hills. Texas has flat plains too, a long sea coast, and mountains far in the west.'],
+      paragraphs: ['Every place has land and water of its own. Some land is flat, like the plains. Some land has hills, and some has mountains, which are so high that snow can sit on top. A river is water that moves along, a lake is still water with land all around it, and the sea, also called the ocean, is huge and salty.', 'The Earth gives every place resources, things people use. Soil for farms, trees for wood, rocks for building, and water to drink. Every place has weather too. Some places are hot most of the year, and some get snow every winter.', 'Where you live shapes how you live, so people build, dress, eat and play by where they live. By the sea, people fish, eat fish, swim and sail, and some houses stand on tall legs called stilts, so high water goes under them. In a snowy place, people wear thick coats, hats and boots, roofs are steep so the snow slides off, and children sled.', 'In a hot, dry desert, people wear light clothes and hats, houses have thick walls that stay cool, water is precious, and a cactus grows well, because it keeps water inside its thick stem. Here in Texas, Austin sits at the edge of the Hill Country, with hills, springs and the Colorado River running through, and many houses are built of the limestone rock from the hills. Texas has flat plains too, a long sea coast, and mountains far in the west.'],
       keyIdea: 'Every place has its own land, water, resources and weather. Where people live shapes their houses, their clothes, their food and what they do.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'mountain' }, b: { kind: 'icon', name: 'river' }, caption: 'A mountain is high land. A river is water that moves along.' },
       script: [
@@ -21072,8 +21072,8 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Every place has weather too. Some places are hot most of the year, and some get snow every winter.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'snow' } } },
         { say: 'Where you live shapes how you live, so people build, dress, eat and play by where they live. By the sea, people fish, eat fish, swim and sail, and some houses stand on tall legs called stilts, so high water goes under them.', show: { kind: 'pair', a: { kind: 'icon', name: 'ocean' }, b: { kind: 'icon', name: 'fish' } } },
         { say: 'In a snowy place, people wear a thick coat, a hat and boots, roofs are steep so the snow slides off, and children sled.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'coat' } } },
-        { say: 'In a hot, dry desert, people wear light clothes and hats, houses have thick walls that stay cool, water is precious, and cactus grows where grass cannot.', show: { kind: 'icon', name: 'cactus' } },
-        { say: 'Here in Texas, Austin sits in the Hill Country, with hills, springs and the Colorado River running through, and many houses are built of limestone rock from the hills. Texas has flat plains too, a long sea coast, and mountains far in the west.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [120, 80, 'coast'], [14, 56, 'mountains']] } },
+        { say: 'In a hot, dry desert, people wear light clothes and hats, houses have thick walls that stay cool, water is precious, and a cactus grows well, because it keeps water inside its thick stem.', show: { kind: 'icon', name: 'cactus' } },
+        { say: 'Here in Texas, Austin sits at the edge of the Hill Country, with hills, springs and the Colorado River running through, and many houses are built of limestone rock from the hills. Texas has flat plains too, a long sea coast, and mountains far in the west.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [120, 80, 'coast'], [14, 56, 'mountains']] } },
         { say: 'Every place has its own land, water, resources and weather, and where people live shapes their houses, their clothes, their food and what they do.', show: { kind: 'flow', steps: ['land', 'water', 'weather', 'how we live'] } },
       ],
       pictures: [{ serial: 'P54', step: 0, alt: 'Flat plains, green hills and a snow-topped mountain in one landscape' }, { serial: 'P55', step: 5, alt: 'A house on stilts by the sea beside a snowy house with a steep roof' }],
@@ -22367,13 +22367,13 @@ function ECONK_MODULES() { return [
     tagline: 'Work earns money',
     requires: ['wants-needs-and-choices'],
     lesson: {
-      paragraphs: ['Money you get for doing a job is called income. A baker earns income baking bread, a bus driver earns income driving the bus, and you can earn income too, by walking a dog, raking leaves or washing a car. People pay for work they want done, and that is why a job earns income.', 'Money a grandmother gives you for your birthday is a gift. It is nice, but it is not income, because you did not work for it.', 'Every job needs skills. Being on time, following the steps, doing the job well, and being kind to people are skills. The more skills you have, the more jobs you can do, and skills grow with practice.', 'Work earns income. A gift is not income. Skills get you the job.'],
+      paragraphs: ['Money you get for doing a job is called income. A baker earns income baking bread, a bus driver earns income driving the bus, and you can earn income too, with a grown-up beside you, by walking a dog, raking leaves or washing a car. People pay for work they want done, and that is why a job earns income.', 'Money a grandmother gives you for your birthday is a gift. It is nice, but it is not income, because you did not work for it.', 'Every job needs skills. Being on time, following the steps, doing the job well, and being kind to people are skills. The more skills you have, the more jobs you can do, and skills grow with practice.', 'Work earns income. A gift is not income. Skills get you the job.'],
       // Full standard, pass KG: a spoken script; why a job earns income (people pay for work they want done, Standard 8 in a
       // child's words); the gift test said with its reason; skills grow with practice.
       script: [
         { say: 'Money you get for doing a job is called income.', show: { kind: 'letters', text: 'income' } },
         { say: 'A baker earns income baking bread, and a bus driver earns income driving the bus.', show: { kind: 'icon', name: 'bus' } },
-        { say: 'You can earn income too, by walking a dog, raking leaves or washing a car.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'You can earn income too, with a grown-up beside you, by walking a dog, raking leaves or washing a car.', show: { kind: 'icon', name: 'dog' } },
         { say: 'People pay for work they want done. That is why a job earns income.', show: null },
         { say: 'Money a grandmother gives you for your birthday is a gift. It is nice, but it is not income, because you did not work for it.', show: { kind: 'flow', steps: ['walked the dog, income', 'birthday card, gift'] } },
         { say: 'Every job needs skills. Being on time, following the steps, doing the job well, and being kind to people are skills.', show: null },
@@ -22445,7 +22445,7 @@ function ECONK_MODULES() { return [
           { text: 'A store is a market with a roof. A farm stand is a market with a table. A lemonade stand is a market with a pitcher.', visual: { kind: 'flow', steps: ['store', 'farm stand', 'lemonade stand'] } },
           'Not enough coins is not the end. It means save more, or choose something else.'] },
     },
-    sources: ['Aligned with TEKS Mathematics 1.9(B) (identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs) and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 3 (Specialization and Exchange), 4 (Markets) and 13 (Money).'],
+    sources: ['Aligned with the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 3 (Specialization and Exchange), 4 (Markets) and 13 (Money).'],
     generators: ['ek-trade', 'ek-trade', 'ek-trade', 'ek-trade', 'ek-trade'],
   },
 ]; }
@@ -22813,7 +22813,7 @@ function ARTSK_MODULES() { return [
     tagline: 'The steady beat, the rhythm on top, and how sounds differ',
     requires: ['what-a-picture-says'],
     lesson: {
-      paragraphs: ['Put a hand on your heart. That steady thump is a beat. Music has a steady beat too, and you can clap it, tap it or march to it, always the same.', 'Rhythm is different. Rhythm is the pattern of long and short sounds on top of the beat, like the words of a song. Clap your name. Some claps are quick and some are slow. That is rhythm. In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', 'Sounds can be fast or slow, loud or soft, high or low. A bird sings high, and a big drum sounds low. A lullaby is soft and slow, and a marching song is loud and steady. Between the sounds there is silence, and silence is part of music too.', 'The steady beat, the rhythm on top, fast and slow, loud and soft, high and low, and silence in between. Listen for each one.'],
+      paragraphs: ['Put a hand on your heart. That steady thump is a beat. Music has a steady beat too, and you can clap it, tap it or march to it, always the same.', 'Rhythm is different. Rhythm is the pattern of long and short sounds on top of the beat, like the words of a song. Clap your name. Some claps are quick and some are slow. That is rhythm. In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', 'Sounds can be fast or slow, loud or soft, high or low. A small bird sings high, and a big drum sounds low. A lullaby is soft and slow, and a marching song is loud and steady. Between the sounds there is silence, and silence is part of music too.', 'The steady beat, the rhythm on top, fast and slow, loud and soft, high and low, and silence in between. Listen for each one.'],
       // Full standard, pass KJ: a spoken script; rhythm said as the pattern of long and short sounds (the words of a song are
       // one example); the semicolons and colons are gone from the example; the bank grows from six questions to eleven.
       script: [
@@ -22823,7 +22823,7 @@ function ARTSK_MODULES() { return [
         { say: 'Clap your name. Some claps are quick and some are slow. That is rhythm.', show: null },
         // Pass MY: the beats a reading lesson claps in a word are its rhythm here (round one's lesson check).
         { say: 'In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', show: null },
-        { say: 'Sounds can be fast or slow, loud or soft, high or low. A bird sings high, and a big drum sounds low.', show: { kind: 'icon', name: 'bird' } },
+        { say: 'Sounds can be fast or slow, loud or soft, high or low. A small bird sings high, and a big drum sounds low.', show: { kind: 'icon', name: 'bird' } },
         { say: 'A lullaby is soft and slow, and a marching song is loud and steady.', show: null },
         { say: 'Between the sounds there is silence, and silence is part of music too.', show: null },
         { say: 'The steady beat, the rhythm on top, fast and slow, loud and soft, high and low, and silence in between. Listen for each one.', show: null },
@@ -22831,7 +22831,7 @@ function ARTSK_MODULES() { return [
       keyIdea: 'The steady beat is the same every time, and the rhythm is the pattern of long and short sounds on top. Sounds can be fast or slow, loud or soft, high or low.',
       example: { kind: 'flow', steps: ['beat, tap, tap, tap, tap', 'rhythm, clap your name'], caption: 'The beat stays steady, and the rhythm follows the words.',
         another: ['A clock ticks a steady beat. A song sung over the ticking has a rhythm. The tick never changes, and the song does.',
-          { text: 'Loud and soft are about how big a sound is. Fast and slow are about speed. High and low are about pitch. A bird is high and soft, and a truck is low and loud.', visual: { kind: 'flow', steps: ['a bird, high and soft', 'a drum, low and loud'] } },
+          { text: 'Loud and soft are about how big a sound is. Fast and slow are about speed. High and low are about pitch. A small bird is high, and a truck is low and loud.', visual: { kind: 'flow', steps: ['a small bird, high', 'a big drum, low'] } },
           'The quiet after the last note is part of the song. A good audience waits in it before clapping.'] },
     },
     sources: ['Aligned with TEKS Fine Arts 117.103(b)(1)(D) in part (identify same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches the words for a beat and a rhythm, high and low, loud and soft, and fast and slow, with sounds a child knows as examples, and leaves out hearing them in a musical performance), 117.103(b)(4)(B) in part (identify steady beat in musical performances; this lesson teaches what a steady beat is, and how it differs from a rhythm, and leaves out hearing it in a musical performance) and 117.103(b)(4)(C) in part (compare same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches the words for a beat and a rhythm, high and low, loud and soft, and fast and slow, with sounds a child knows as examples, and leaves out comparing them in a musical performance that is heard), and the National Core Arts Standards, MU:Re7.2.Ka (with guidance, demonstrate how a specific music concept (such as beat or melodic direction) is used in music) and MU:Re8.1.Ka (with guidance, demonstrate awareness of expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent).'],
@@ -22844,14 +22844,14 @@ function ARTSK_MODULES() { return [
     tagline: 'Five voices, three families, and how to listen',
     requires: ['beat-and-sound'],
     lesson: {
-      paragraphs: ['You have five voices. A singing voice. A speaking voice. A whispering voice. A calling voice, for across the yard. And an inner voice, the one you hear only inside your head. A grown-up\'s singing voice sounds lower and bigger than a child\'s.', 'Instruments come in families, and each family makes its sound a different way. String instruments, like a guitar or a violin, have strings you pluck or bow. Wind instruments, like a flute or a trumpet, sound when you blow. Flutes are woodwinds and trumpets are brass, and both are wind instruments. Percussion instruments, like a drum or a shaker, sound when you hit or shake them.', 'Every family has its own sound, and you can tell them apart with your eyes closed.', 'People sing songs and play music games everywhere, rhymes, folk songs and songs for holidays. When someone plays for you, be a good audience. Sit quietly, put your brain on the music, and clap at the end.'],
+      paragraphs: ['You have five voices. A singing voice. A speaking voice. A whispering voice. A calling voice, for across the yard. And an inner voice, the one you hear only inside your head. A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and often lower.', 'Instruments come in families, and each family makes its sound a different way. String instruments, like a guitar or a violin, have strings you pluck or bow. Wind instruments, like a flute or a trumpet, sound when you blow. Flutes are woodwinds and trumpets are brass, and both are wind instruments. Percussion instruments, like a drum or a shaker, sound when you hit or shake them.', 'Every family has its own sound, and you can tell them apart with your eyes closed.', 'People sing songs and play music games everywhere, rhymes, folk songs and songs for holidays. When someone plays for you, be a good audience. Sit quietly, put your brain on the music, and clap at the end.'],
       // Full standard, pass KJ: a spoken script; woodwinds and brass named inside the wind family, so the three families do not
       // have to be unlearned; a grown-up's voice is lower and bigger (timbre, 117.103(b)(1)(B)); the audience rule says what the
       // listening lesson says (your brain on the music); colons gone; the painting P10 sits on the families line.
       script: [
         { say: 'You have five voices. A singing voice, a speaking voice, and a whispering voice.', show: { kind: 'flow', steps: ['singing', 'speaking', 'whispering'] } },
         { say: 'A calling voice, for across the yard. And an inner voice, the one you hear only inside your head.', show: { kind: 'flow', steps: ['calling', 'inner'] } },
-        { say: 'A grown-up\'s singing voice sounds lower and bigger than a child\'s.', show: null },
+        { say: 'A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and often lower.', show: null },
         { say: 'Instruments come in families, and each family makes its sound a different way.', show: null },
         { say: 'String instruments, like a guitar or a violin, have strings you pluck or bow.', show: null },
         { say: 'Wind instruments, like a flute or a trumpet, sound when you blow. Flutes are woodwinds and trumpets are brass, and both are wind instruments.', show: null },
@@ -24466,16 +24466,16 @@ function BIZK_MODULES() { return [
     tagline: 'Borrowing and lending with care, and the people who make things and the people who buy them',
     requires: ['save-spend-share-k'],
     lesson: {
-      paragraphs: ['To borrow is to use something that belongs to someone else and give it back. When you borrow well, you give it back on time and in good shape. Losing it or breaking it is borrowing badly, and then people stop lending to you.', 'To lend is to let someone use your things. Before you lend, think about what could go well and what could go wrong. A friend may give it back late, or not at all, so lend what you can do without for a while.', 'People who make things are producers. People who buy and use things are consumers. To find what something costs to make, add up the cost of each part. A bookmark made from paper that costs two dollars and a ribbon that costs one dollar costs three dollars to make.'],
+      paragraphs: ['To borrow is to use something that belongs to someone else and give it back. When you borrow well, you give it back on time and in good shape. If you lose it or break it, tell the owner, say sorry, and help make it right. People lend again to someone who takes care.', 'To lend is to let someone use your things. Before you lend, think about what could go well and what could go wrong. A friend may give it back late, or not at all, so lend what you can do without for a while.', 'People who make things, or do work for others, are producers. People who buy and use things are consumers. To find what something costs to make, add up the cost of each part. A bookmark made from paper that costs two dollars and a ribbon that costs one dollar costs three dollars to make.'],
       // Full standard, pass KI: a spoken script; why borrowing well matters (people keep lending to you); a rule for lending
       // (lend what you can do without for a while); producers and consumers with the cost of a thing counted on screen.
       script: [
         { say: 'To borrow is to use something that belongs to someone else and give it back.', show: null },
         { say: 'When you borrow well, you give it back on time and in good shape.', show: { kind: 'flow', steps: ['borrow it', 'take care of it', 'give it back on time'] } },
-        { say: 'Losing it or breaking it is borrowing badly, and then people stop lending to you.', show: null },
+        { say: 'If you lose it or break it, tell the owner, say sorry, and help make it right. People lend again to someone who takes care.', show: null },
         { say: 'To lend is to let someone use your things. Before you lend, think about what could go well and what could go wrong.', show: null },
         { say: 'A friend may give it back late, or not at all, so lend what you can do without for a while.', show: null },
-        { say: 'People who make things are producers. People who buy and use things are consumers.', show: { kind: 'flow', steps: ['producers make', 'consumers buy and use'] } },
+        { say: 'People who make things, or do work for others, are producers. People who buy and use things are consumers.', show: { kind: 'flow', steps: ['producers make', 'consumers buy and use'] } },
         { say: 'To find what something costs to make, add up the cost of each part.', show: null },
         { say: 'A bookmark made from paper that costs two dollars and a ribbon that costs one dollar costs three dollars to make.', show: { kind: 'flow', steps: ['paper, two dollars', 'ribbon, one dollar', 'a bookmark, three dollars'] } },
       ],
@@ -24835,7 +24835,7 @@ function PHILK_MODULES() { return [
     tagline: 'A reason comes after because, and it has to be about the thing',
     requires: ['i-wonder'],
     lesson: {
-      paragraphs: ['A reason is what comes after because. We should go outside, because the sun is out. That is a reason, because it is about going outside, and it is true.', 'We should go outside, because my shirt is blue. That is not a reason. It is not about going outside at all. A reason has to be about the thing.', 'Because I want to is a wish, not a reason. Because I said so is an order, not a reason. A reason is about the thing, and it is true.', 'A great question is how do you know? Then you go and look. If you can see it or count it, you can point to it, and other people can check it too.'],
+      paragraphs: ['A reason is what comes after because. We should go outside, because the sun is out. That is a reason, because it is about going outside, and it is true.', 'We should go outside, because my shirt is blue. That is not a reason. It is not about going outside at all. A reason has to be about the thing.', 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why. Because I said so is an order, not a reason. A grown-up\'s order can keep you safe. Follow it, and ask for the reason after. A reason is about the thing, and it is true.', 'A great question is how do you know? Then you go and look. If you can see it or count it, you can point to it, and other people can check it too.'],
       // Full standard, pass KF: a spoken script; a reason is about the thing and true, said with its reason each time; how do you
       // know leads to looking, and what you can point to, other people can check.
       script: [
@@ -24843,7 +24843,8 @@ function PHILK_MODULES() { return [
         { say: 'That is a reason, because it is about going outside, and it is true. The sun is out.', show: { kind: 'icon', name: 'sun' } },
         { say: 'We should go outside, because my shirt is blue. That is not a reason, because it is not about going outside at all.', show: null },
         { say: 'A reason has to be about the thing.', show: null },
-        { say: 'Because I want to is a wish, not a reason. Because I said so is an order, not a reason.', show: { kind: 'letters', text: 'because' } },
+        { say: 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why.', show: { kind: 'letters', text: 'because' } },
+        { say: 'Because I said so is an order, not a reason. A grown-up\'s order can keep you safe. Follow it, and ask for the reason after.', show: null },
         { say: 'A reason is about the thing, and it is true.', show: null },
         { say: 'A great question is how do you know? Then you go and look.', show: null },
         { say: 'If you can see it or count it, you can point to it, and other people can check it too.', show: { kind: 'flow', steps: ['how do you know?', 'go and look', 'now we know'] } },
@@ -24854,7 +24855,7 @@ function PHILK_MODULES() { return [
           { text: 'How do you know is a kind question when you really want to find out. It is not a mean one.', visual: { kind: 'flow', steps: ['how do you know?', 'let us look', 'now we know'] } },
           'A reason another person can check is the best kind. Is the sun out? Look out the window.'] },
     },
-    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.1 (consider arguments and conclusions of self and others), and the Common Core State Standards for English Language Arts, W.K.1 (use a combination of drawing, dictating, and writing to compose opinion pieces in which they tell a reader the topic or the name of the book they are writing about and state an opinion or preference about the topic or book (e.g., My favorite book is...)).'],
+    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.1 (consider arguments and conclusions of self and others).'],
     generators: ['pk-because', 'pk-because', 'pk-because', 'pk-because', 'pk-because'],
   },
   {
@@ -24914,7 +24915,7 @@ function PHILK_MODULES() { return [
           { text: 'The cutter picks last is a very old trick. It still works, because the cutter wants every piece to be a good one.', visual: { kind: 'flow', steps: ['one cuts', 'others pick', 'the cutter takes the last'] } },
           'Would you like it if it were you is a question you can ask about any rule, at home or at school.'] },
     },
-    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.2 in part (construct well-reasoned arguments to explain phenomena, validate conjectures, or support positions; this lesson teaches equal shares, shares by need, and the reason an exception needs, and leaves out building an argument of one\'s own), and the Common Core State Standards for English Language Arts, W.K.1 (use a combination of drawing, dictating, and writing to compose opinion pieces in which they tell a reader the topic or the name of the book they are writing about and state an opinion or preference about the topic or book (e.g., My favorite book is...)).'],
+    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.2 in part (construct well-reasoned arguments to explain phenomena, validate conjectures, or support positions; this lesson teaches equal shares, shares by need, and the reason an exception needs, and leaves out building an argument of one\'s own).'],
     generators: ['pk-fair', 'pk-fair', 'pk-fair', 'pk-fair', 'pk-fair'],
   },
 ]; }
@@ -25111,7 +25112,7 @@ function SPEECHK_MODULES() { return [
     tagline: 'One talker at a time, a hand up for a turn, and words that are kind',
     requires: ['my-clear-voice'],
     lesson: {
-      paragraphs: ['In a group, one person talks at a time, and everyone else listens. If everyone talked at once, nobody could hear anybody. To ask for a turn, put your hand up and wait. Your turn will come, and that is fair.', 'Talking with one friend takes turns too. Your friend says something, you answer, and then you ask something back. I have a dog. What is your dog\'s name? Back and forth, the talk keeps going.', 'When you see someone, say hello or good morning, and when you go, say goodbye. To meet someone new, say hello and tell your name. Hello, my name is Ava.', 'Kind words help us play and work together. Say please and thank you, and say excuse me when you need to go past someone.', 'Say what you need or want in words. I need help with my zipper. I want a turn with the truck, please. It is okay to feel upset, and your words still tell people what you need, so they can help.'],
+      paragraphs: ['In a group, one person talks at a time, and everyone else listens. If everyone talked at once, nobody could hear anybody. To ask for a turn, put your hand up and wait. Your turn will come, and that is fair.', 'Talking with one friend takes turns too. Your friend says something, you answer, and then you ask something back. I have a dog. What is your dog\'s name? Back and forth, the talk keeps going.', 'When you see someone, say hello or good morning, and when you go, say goodbye. When a new child joins your class, say hello and tell your name. Hello, my name is Ava.', 'Kind words help us play and work together. Say please and thank you, and say excuse me when you need to go past someone.', 'Say what you need or want in words. I need help with my zipper. I want a turn with the truck, please. It is okay to feel upset, and your words still tell people what you need, so they can help.'],
       // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture). Kind words open doors
       // was an idiom a five-year-old may take literally, and words worked better than crying, with a waaa among the
       // answers, which treated crying as wrong; it is okay to feel upset, and words tell people what you need. Greetings
@@ -25123,7 +25124,7 @@ function SPEECHK_MODULES() { return [
         { say: 'Talking with a friend takes turns too. Your friend says something, and you answer.', show: null },
         { say: 'Then ask something back. I have a dog. What is your dog\'s name?', show: { kind: 'icon', name: 'dog' } },
         { say: 'When you see someone, say hello or good morning. When you go, say goodbye.', show: null },
-        { say: 'To meet someone new, say hello and tell your name. Hello, my name is Ava.', show: null },
+        { say: 'When a new child joins your class, say hello and tell your name. Hello, my name is Ava.', show: null },
         { say: 'Kind words help us play together. Say please, thank you, and excuse me when you need to go past someone.', show: null },
         { say: 'Say what you need in words. I need help with my zipper.', show: null },
         { say: 'It is okay to feel upset. Your words still tell people what you need, so they can help.', show: null },
@@ -25184,12 +25185,12 @@ function PSYK_MODULES() { return [
     tagline: 'Look, listen, say it again, and a little every day',
     requires: ['my-brain-and-senses'],
     lesson: {
-      paragraphs: ['To remember something, first look and listen. If your eyes and ears are on something else, it does not go in. Then say it again, out loud. Saying it again puts it in deeper.', 'Your brain can hold only a few things at a time, so break big things into small pieces. A phone number is ten numbers, and that is too many at once. Three small pieces are easy.', 'A little every day helps. Three numbers today and three tomorrow beats all of them at once. Then close your eyes and say it. If you can say it with your eyes closed, you have it.', 'Your brain forgets, and that is normal. Forgetting just means say it again. A goal is something you decide to do and then work at, a little every day. Knowing your phone number by Friday is a goal, and going to bed on time every night is a goal for your health.'],
+      paragraphs: ['To remember something, first look and listen. If your eyes and ears are on something else, it does not go in. Then say it again, out loud. Saying it again helps it stay.', 'Your brain can hold only a few things at a time, so break big things into small pieces. A phone number is ten numbers, and that is too many at once. Three small pieces are easy.', 'A little every day helps. Three numbers today and three tomorrow beats all of them at once. Then close your eyes and say it. If you can say it with your eyes closed, you have it.', 'Your brain forgets, and that is normal. Forgetting just means say it again. A goal is something you decide to do and then work at, a little every day. Knowing your phone number by Friday is a goal, and going to bed on time every night is a goal for your health.'],
       // Full standard, pass KE: a spoken script; saying it with your eyes closed (remembering it, not rereading it) is the test;
       // and the lesson now teaches what its citation claims, a goal and a health goal, which it never said before.
       script: [
         { say: 'To remember something, first look and listen. If your eyes and ears are on something else, it does not go in.', show: null },
-        { say: 'Then say it again, out loud. Saying it again puts it in deeper.', show: { kind: 'letters', text: 'say it again' } },
+        { say: 'Then say it again, out loud. Saying it again helps it stay.', show: { kind: 'letters', text: 'say it again' } },
         { say: 'Your brain can hold only a few things at a time. So break big things into small pieces.', show: null },
         { say: 'A phone number is ten numbers, and that is too many at once. Three small pieces are easy.', show: { kind: 'flow', steps: ['ten numbers', 'three pieces', 'easy'] } },
         { say: 'A little every day helps. Three numbers today and three tomorrow beats all of them at once.', show: null },
@@ -25214,24 +25215,24 @@ function PSYK_MODULES() { return [
     tagline: 'Every feeling has a name, and naming it helps',
     requires: ['remember-it'],
     lesson: {
-      paragraphs: ['Feelings come and go. Happy, sad, angry, scared, surprised, calm. Every feeling has a name, and every feeling is okay to have. Feelings are signals. Scared says be careful. Angry says that is not fair. Sad says I miss it.', 'Your body gives you clues about which feeling it is. Angry can feel hot, with tight hands. Scared can feel shaky, with a fast heart. Happy feels light and bouncy.', 'When a big feeling comes, say its name. I am angry. I am scared. Saying the name often makes the feeling a little smaller. Then calm your body. Breathe in slow while you count to four, and breathe out slow while you count to four. You can also count to ten, or hug someone you love.', 'A feeling is not a fact. You can feel scared and still be safe. Say the name, calm your body, and then decide what to do. Telling a grown-up you trust about a big feeling is smart, because they can help.'],
+      paragraphs: ['Feelings come and go. Happy, sad, angry, scared, surprised, calm. Every feeling has a name, and every feeling is okay to have. Feelings are signals. Scared says be careful. Angry says that is not fair. Sad says I miss it.', 'Your body gives you clues about which feeling it is. Angry can feel hot, with tight hands. Scared can feel shaky, with a fast heart. Happy feels light and bouncy.', 'When a big feeling comes, say its name. I am angry. I am scared. Saying the name can make the feeling a little smaller. Then calm your body. Breathe in slow while you count to four, and breathe out slow while you count to four. You can also count to ten, or ask someone you love for a hug.', 'A feeling is not a fact. You can feel scared and still be safe. Say the name, calm your body, and then decide what to do. Telling a grown-up you trust about a big feeling is smart, because they can help.'],
       // Full standard, pass KE: a spoken script; the six feelings get a painting (P28); the body's clues come before the names
       // (hot and tight, shaky with a fast heart), since 115.12(b)(3)(A) asks a child to identify their own feelings; naming a
-      // feeling "often makes it a little smaller" (affect labeling, Torre and Lieberman 2018); every feeling is okay to have.
+      // feeling "can make it a little smaller" (affect labeling, Torre and Lieberman 2018, mostly in adults); every feeling is okay to have.
       script: [
         { say: 'Feelings come and go. Happy, sad, angry, scared, surprised, and calm. Every feeling has a name.', show: null },
         { say: 'Every feeling is okay to have. Feelings are signals. Scared says be careful, angry says that is not fair, and sad says I miss it.', show: { kind: 'flow', steps: ['scared says be careful', 'angry says not fair', 'sad says I miss it'] } },
         { say: 'Your body gives you clues. Angry can feel hot, with tight hands. Scared can feel shaky, with a fast heart.', show: null },
         { say: 'When a big feeling comes, say its name. I am angry. I am scared.', show: { kind: 'letters', text: 'angry' } },
-        { say: 'Saying the name often makes the feeling a little smaller.', show: null },
+        { say: 'Saying the name can make the feeling a little smaller.', show: null },
         { say: 'Then calm your body. Breathe in slow while you count to four, and breathe out slow while you count to four.', show: { kind: 'flow', steps: ['in, two, three, four', 'out, two, three, four'] } },
-        { say: 'You can also count to ten, or hug someone you love.', show: null },
+        { say: 'You can also count to ten, or ask someone you love for a hug.', show: null },
         { say: 'A feeling is not a fact. You can feel scared and still be safe.', show: null },
         { say: 'Say the name, calm your body, and then decide what to do.', show: { kind: 'flow', steps: ['say its name', 'calm your body', 'then decide'] } },
         { say: 'Telling a grown-up you trust about a big feeling is smart, because they can help.', show: null },
       ],
       pictures: [{ serial: 'P28', step: 0, alt: 'Six children showing happy, sad, angry, scared, surprised and calm faces' }],
-      keyIdea: 'Every feeling has a name, and naming it often makes it smaller. Then breathe in slow and out slow, or count to ten. A feeling is not a fact, and a grown-up you trust can help.',
+      keyIdea: 'Every feeling has a name, and naming it can make it smaller. Then breathe in slow and out slow, or count to ten. A feeling is not a fact, and a grown-up you trust can help.',
       example: { kind: 'flow', steps: ['a big feeling', 'say its name', 'breathe slow', 'then decide'], caption: 'Name it, calm down, then choose.',
         another: ['A smoke alarm beeps for burnt toast too. Scared is like that. It is a good alarm that sometimes beeps at toast.',
           { text: 'Breathe in while you count to four. Breathe out while you count to four. Do it five times, and your body gets quiet.', visual: { kind: 'flow', steps: ['in, two, three, four', 'out, two, three, four', 'quiet'] } },
@@ -31412,7 +31413,7 @@ Object.assign(GENERATORS, {
       ['You feel a little sad about the thing you gave up. Is that normal?', ['yes, giving something up is part of choosing', 'no, never', 'only on Tuesdays'], 'yes, giving something up is part of choosing', 'It is normal. Giving something up is part of choosing, and the sad feeling passes.'],
       ['Which choice is a little of each?', ['one scoop and one cookie', 'three scoops', 'no ice cream and no cookie'], 'one scoop and one cookie', 'Sometimes you can choose a little of each, like one scoop of ice cream and one cookie, instead of two scoops.', 'You have money for two scoops of ice cream.'],
       ['Is a candy bar a need or a want?', ['a want', 'a need', 'a choice'], 'a want', 'A candy bar is a want. It is nice to have, but your body does not need it to live.'],
-      ['What do we call picking one thing and letting the other go?', ['a choice', 'a trade', 'a deposit'], 'a choice', 'That is a choice. You pick one, and you let the other go for now.']];
+      ['What do we call picking one thing and letting the other go?', ['a choice', 'a gift', 'a need'], 'a choice', 'That is a choice. You pick one, and you let the other go for now.']];
     const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -31425,7 +31426,7 @@ Object.assign(GENERATORS, {
       ['Which one is a skill for a job?', ['being on time', 'being sleepy', 'being tall'], 'being on time', 'Being on time, following the steps, doing the job well and being kind are skills.'],
       ['More skills let you do what?', ['more jobs', 'fewer jobs', 'no jobs'], 'more jobs', 'The more skills you have, the more jobs you can do.'],
       ['How do skills grow?', ['with practice', 'by sleeping', 'by wishing'], 'with practice', 'Skills grow with practice. Being on time is a skill you can practice every morning.'],
-      ['What are the five coins?', ['income', 'a gift', 'a need'], 'income', 'The coins are income, because Kofi worked for them. Walking the dog was a job the neighbor wanted done.', 'Kofi walks a neighbor\'s dog every day and gets five coins on Friday.'],
+      ['What are the five coins?', ['income', 'a gift', 'a need'], 'income', 'The coins are income, because Kofi worked for them. Walking the dog was a job the neighbor wanted done.', 'Kofi and his dad walk a neighbor\'s dog every day, and Kofi gets five coins on Friday.'],
       ['What are the two coins?', ['a gift', 'income', 'a price'], 'a gift', 'The coins are a gift. Kofi did not work for them, so they are not income.', 'An aunt gives Kofi two coins in a birthday card.'],
       ['Which is a way to earn income?', ['raking leaves', 'getting a birthday card', 'finding a coin'], 'raking leaves', 'Raking leaves is work someone wants done, so the money for it is income.']];
     const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
@@ -31675,7 +31676,7 @@ Object.assign(GENERATORS, {
   'pyk-brain': (rng) => {
     // Full standard, pass KE: every answer is spoken in the lesson, every explanation gives the reason, and a setup line
     // (the fifth item) carries the situation a question needs.
-    const Q = [['What is the boss of you?', ['your brain', 'your lunch', 'your shoe'], 'your brain', 'Your brain is the boss. It moves your legs, picks your words, and makes your dreams.'],
+    const Q = [['Which part of you picks your words and moves your legs?', ['your brain', 'your hair', 'your elbow'], 'your brain', 'Your brain is the boss. It moves your legs, picks your words, and makes your dreams.'],
       ['How many senses does your brain get its news from?', ['five', 'two', 'ten'], 'five', 'Five senses. Your eyes, ears, nose, tongue and skin send your brain the news.'],
       ['What do your ears do?', ['hear', 'see', 'taste'], 'hear', 'Your ears hear. They send the sounds to your brain, and your brain decides what they mean.'],
       ['What does your tongue do?', ['tastes', 'hears', 'smells'], 'tastes', 'Your tongue tastes. Your nose smells, and your skin feels.'],
@@ -31684,14 +31685,14 @@ Object.assign(GENERATORS, {
       ['In the dark, a coat on a hook can look like what?', ['a monster', 'a cake', 'a friend'], 'a monster', 'In the dark your brain can guess wrong, so the coat can look like a monster. Turn on the light, look again, and it is a coat.'],
       ['What can you do?', ['turn on the light and look again', 'hide under the bed all night', 'shout at it'], 'turn on the light and look again', 'Turn on the light and look again. With more light, your eyes send better news, and your brain can see what it really is.', 'In the dark, something by the door looks like a monster.'],
       ['About how many hours of sleep does a child your age need?', ['ten to twelve', 'two', 'twenty'], 'ten to twelve', 'About ten to twelve hours each night. A tired brain gets grumpy and forgets things.'],
-      ['What does sleep help your brain do?', ['remember what it learned', 'grow taller', 'smell better'], 'remember what it learned', 'Sleep helps your brain remember what it learned, and a rested brain is not grumpy.'],
+      ['What does sleep help your brain do?', ['remember what it learned', 'see in the dark', 'smell better'], 'remember what it learned', 'Sleep helps your brain remember what it learned, and a rested brain is not grumpy.'],
       ['What else is good for your brain every day?', ['moving and playing', 'staying very still', 'skipping sleep'], 'moving and playing', 'Moving and playing every day is good for your brain, and it helps you sleep at night.']];
     const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   'pyk-memory': (rng) => {
     const Q = [['To remember something, what do you do first?', ['look and listen', 'look at the TV', 'run around'], 'look and listen', 'Look and listen first. If your eyes and ears are on something else, it does not go in.'],
-      ['What puts a memory in deeper?', ['saying it again', 'forgetting it', 'whispering it once'], 'saying it again', 'Saying it again, out loud, puts it in deeper.'],
+      ['What helps a memory stay?', ['saying it again', 'forgetting it', 'looking away'], 'saying it again', 'Saying it again, out loud, helps it stay.'],
       ['How many things can your brain hold at a time?', ['only a few', 'a thousand', 'none'], 'only a few', 'Only a few things at a time. That is why we break big things into small pieces.'],
       ['How do you learn a phone number?', ['in three small pieces', 'all ten numbers at once', 'backwards'], 'in three small pieces', 'Ten numbers is too many at once. Three small pieces are easy to hold in your head.'],
       ['Three numbers today and three tomorrow beats what?', ['all of them at once', 'a nap', 'nothing'], 'all of them at once', 'A little every day beats all at once, because your brain keeps more that way.'],
@@ -31705,9 +31706,9 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   'pyk-feelings': (rng) => {
-    const Q = [['When a big feeling comes, what do you do first?', ['say its name', 'hide', 'shout'], 'say its name', 'Say its name first, like I am angry. Saying the name often makes the feeling a little smaller.'],
-      ['After you name a big feeling, what do you do?', ['breathe in slow and out slow', 'eat candy', 'jump on the couch'], 'breathe in slow and out slow', 'Calm your body. Breathe in slow and out slow, count to ten, or hug someone you love.'],
-      ['Scared says what?', ['be careful', 'eat lunch', 'run fast'], 'be careful', 'Scared is a signal. It says be careful.'],
+    const Q = [['When a big feeling comes, what do you do first?', ['say its name', 'throw something', 'hit someone'], 'say its name', 'Say its name first, like I am angry. Saying the name can make the feeling a little smaller.'],
+      ['After you name a big feeling, what do you do?', ['breathe in slow and out slow', 'eat candy', 'jump on the couch'], 'breathe in slow and out slow', 'Calm your body. Breathe in slow and out slow, count to ten, or ask someone you love for a hug.'],
+      ['Scared says what?', ['be careful', 'eat lunch', 'time to play'], 'be careful', 'Scared is a signal. It says be careful.'],
       ['Angry says what?', ['that is not fair', 'I am hungry', 'time for bed'], 'that is not fair', 'Angry is a signal too. It says that is not fair.'],
       ['Sad says what?', ['I miss it', 'be careful', 'let us play'], 'I miss it', 'Sad is a signal. It says I miss it, like when a friend moves away.'],
       ['Which feeling is this?', ['angry', 'calm', 'happy'], 'angry', 'Hot and tight are clues for angry. Say its name, and then calm your body.', 'Your face feels hot and your hands are tight.'],
@@ -31721,14 +31722,14 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   'pyk-friends': (rng) => {
-    const Q = [['To make a new friend, what do you say first?', ['hello and your name', 'nothing', 'go away'], 'hello and your name', 'Say hello and your name first. Then ask what they like, and ask to play.'],
-      ['After you say your name, what can you ask?', ['what they like', 'how old their shoes are', 'nothing at all'], 'what they like', 'Ask what they like, and then ask to play. That is how a new friend starts.'],
+    const Q = [['To make a new friend, what do you say first?', ['hello and your name', 'give me that', 'go away'], 'hello and your name', 'Say hello and your name first. Then ask what they like, and ask to play.'],
+      ['After you say your name, what can you ask?', ['what they like', 'how old their shoes are', 'why are you here'], 'what they like', 'Ask what they like, and then ask to play. That is how a new friend starts.'],
       ['A good friend helps you be what?', ['kind and brave', 'mean', 'loud'], 'kind and brave', 'A good friend helps you be kind and brave.'],
       ['What can you say?', ['no, that is mean to the kids waiting', 'okay, if you say so', 'let us push to the front'], 'no, that is mean to the kids waiting', 'You can say no and still be friends. Skipping the line is mean to the kids who are waiting.', 'A friend says, let us skip the lunch line.'],
       ['Which is a thing good friends do?', ['take turns', 'lie', 'grab'], 'take turns', 'Good friends take turns, tell the truth, and keep their promises. That is what makes people trust you.'],
       ['Good friends tell the truth and keep their what?', ['promises', 'toys', 'hats'], 'promises', 'Good friends keep their promises, and that makes people trust them.'],
       ['To fix a fight, what do you say?', ['what you feel and what you want', 'you are bad', 'nothing'], 'what you feel and what you want', 'Say what you feel and what you want. I felt sad when you took the ball, and I want a turn.'],
-      ['After you say what you feel, what do you do?', ['listen', 'shout', 'walk away'], 'listen', 'Listen, because your friend has feelings too. Then you both know what the other one wants.'],
+      ['After you say what you feel, what do you do?', ['listen', 'shout', 'grab the ball'], 'listen', 'Listen, because your friend has feelings too. Then you both know what the other one wants.'],
       ['If you hurt someone, what do you say?', ['sorry', 'nothing', 'it was not me'], 'sorry', 'If you hurt someone, say sorry. It helps fix the fight.'],
       ['How do you treat her?', ['with kindness and respect', 'with a frown', 'by leaving her out'], 'with kindness and respect', 'Everyone is different, and every friend is treated with kindness and respect. Some friends need more time, and that is fine.', 'Rosa learns words more slowly than the rest of the class.'],
       ['Everyone is different. How is everyone treated?', ['with kindness and respect', 'with a frown', 'with a push'], 'with kindness and respect', 'Everyone is treated with kindness and respect, because kind is the same for everyone.'],
@@ -31760,8 +31761,8 @@ Object.assign(GENERATORS, {
       ['Is this a reason?', ['no, it is not about going outside', 'yes', 'only on Tuesday'], 'no, it is not about going outside', 'A reason has to be about the thing. A blue shirt has nothing to do with going outside.', 'We should go outside, because my shirt is blue.'],
       ['Is this a reason?', ['yes, it is about the apple and it is true', 'no, it is silly', 'no, it is an order'], 'yes, it is about the apple and it is true', 'It is a reason. Being hungry is about wanting food, and it is true.', 'I want an apple, because I am hungry.'],
       ['Is this a reason?', ['no, Tuesday has nothing to do with apples', 'yes', 'only if it is sunny'], 'no, Tuesday has nothing to do with apples', 'It is silly, because Tuesday has nothing to do with apples. A reason has to be about the thing.', 'I want an apple, because it is Tuesday.'],
-      ['Because I want to is what?', ['a wish', 'a reason', 'a question'], 'a wish', 'Because I want to is a wish, not a reason, because wanting does not say anything about the thing.'],
-      ['Because I said so is what?', ['an order', 'a reason', 'a song'], 'an order', 'Because I said so is an order, not a reason, because it does not say anything about the thing.'],
+      ['You want everyone to go outside. You say, because I want to. What is that?', ['only a wish', 'a reason', 'a question'], 'only a wish', 'It is only a wish. It does not tell the others why they should go outside too.'],
+      ['Because I said so is what?', ['an order', 'a reason', 'a song'], 'an order', 'Because I said so is an order, not a reason. A grown-up\'s order can keep you safe, so follow it, and ask for the reason after.'],
       ['A reason has to be about the thing, and it has to be what?', ['true', 'loud', 'long'], 'true', 'A reason is about the thing, and it is true. If it is not true, it cannot hold the idea up.'],
       ['What is a great question when you are not sure?', ['how do you know?', 'is it lunch?', 'who is first?'], 'how do you know?', 'Ask how do you know? Then you go and look for yourself.'],
       ['You do not know if it will rain. What do you do?', ['go and look', 'guess and shout', 'say it will'], 'go and look', 'Go and look. If you can see it, you can point to it, and other people can check it too.'],
@@ -31771,7 +31772,7 @@ Object.assign(GENERATORS, {
   },
   'pk-turns': (rng) => {
     const Q = [['When we talk about a wondering question, how many voices at a time?', ['one', 'two', 'all'], 'one', 'One voice at a time, so everyone can hear each idea.'],
-      ['When it is not your turn, what do you do?', ['listen', 'shout', 'leave'], 'listen', 'When it is not your turn, you listen, and your brain thinks about the words.'],
+      ['When it is not your turn, what do you do?', ['listen', 'shout', 'talk anyway'], 'listen', 'When it is not your turn, you listen, and your brain thinks about the words.'],
       ['Whoever holds the talking stick does what?', ['talks', 'hides', 'runs'], 'talks', 'Whoever holds the stick talks, and everyone else listens. Then the stick moves on.'],
       ['To show you listened, what do you do?', ['say it back', 'say nothing', 'sing'], 'say it back', 'Say it back. You think the class pet should be a fish. If your friend says yes, that is it, you understood.'],
       ['You think an idea is wrong. What do you say?', ['I do not agree with that reason', 'you are silly', 'go away'], 'I do not agree with that reason', 'Say I do not agree with that reason. Talk about the idea, not the friend.'],
@@ -33138,7 +33139,7 @@ Object.assign(GENERATORS, {
     }
     const Q = [['To borrow is to do what?', ['use something and give it back', 'keep something forever', 'buy something'], 'use something and give it back', 'To borrow is to use something that belongs to someone else and give it back.'],
       ['How do you borrow well?', ['give it back on time', 'keep it forever', 'lose it'], 'give it back on time', 'Give it back on time, and in good shape. Then people keep lending to you.'],
-      ['You lose a friend\'s marker. What is that?', ['borrowing badly', 'borrowing well', 'lending'], 'borrowing badly', 'Losing it or breaking it is borrowing badly, and then people stop lending to you.'],
+      ['You lose a friend\'s marker. What do you do?', ['tell your friend and say sorry', 'hide it and say nothing', 'say it was not you'], 'tell your friend and say sorry', 'Tell your friend, say sorry, and help make it right. People lend again to someone who takes care.'],
       ['Letting someone use your things is to do what?', ['lend', 'spend', 'borrow'], 'lend', 'To lend is to let someone use your things. Think first about what could go well and what could go wrong.'],
       ['What do you think about before you lend?', ['what could go well and what could go wrong', 'how old your shoes are', 'nothing at all'], 'what could go well and what could go wrong', 'Before you lend, think about what could go well and what could go wrong. A friend may give it back late.'],
       ['People who make things are called what?', ['producers', 'consumers', 'bankers'], 'producers', 'People who make things are producers. A baker is a producer.'],
@@ -33698,8 +33699,6 @@ Object.assign(GENERATORS, {
   },
   'ak-picture': (rng) => {
     const Q = [['What a picture shows is called its what?', ['subject', 'pattern', 'beat'], 'subject', 'A cat, a house or a storm. What a picture shows is its subject.'],
-      ['Bright colors and curved lines can feel how?', ['happy', 'quiet', 'stormy'], 'happy', 'Bright colors and curved lines can feel happy, the way a sunny day does.'],
-      ['Dark colors and sharp zigzags can feel how?', ['stormy', 'sleepy', 'happy'], 'stormy', 'Dark colors and sharp zigzags can feel stormy, the way a dark sky with lightning does.'],
       ['Two people feel different things about one picture. Who is right?', ['both', 'the older one', 'nobody'], 'both', 'Two people can look at the same picture and feel different things. Both are right.'],
       ['Where can you find art besides a museum?', ['on a cup', 'only in a book', 'nowhere'], 'on a cup', 'Art can be on a cup, a quilt, a street sign, a birthday card or a wall.'],
       ['What are the two questions to ask a picture?', ['what does it show, how does it feel', 'how big, how old', 'who paid, who sold'], 'what does it show, how does it feel', 'Ask what it shows and how it makes you feel. Those two questions open any picture.'],
@@ -33714,8 +33713,8 @@ Object.assign(GENERATORS, {
     const Q = [['Tap, tap, tap, tap, always the same. What is this?', ['the steady beat', 'the rhythm', 'silence'], 'the steady beat', 'A steady beat is the same every time, like your heart while you sit still.'],
       ['Your heart goes thump, thump, thump at the same pace. What is that?', ['a steady beat', 'a rhythm', 'a lullaby'], 'a steady beat', 'A steady beat is the same every time. Music has one too, and you can clap it or march to it.'],
       ['The pattern of long and short sounds on top of the beat is called what?', ['rhythm', 'pitch', 'beat'], 'rhythm', 'Rhythm is the pattern of long and short sounds on top of the beat, like the words of a song. Clap your name, quick and slow.'],
-      ['How does a bird sing?', ['high', 'low', 'loud'], 'high', 'A bird sings high, and a big drum sounds low.'],
-      ['A big drum sounds how?', ['low', 'high', 'soft'], 'low', 'A big drum sounds low, and a bird sings high.'],
+      ['Is a small bird\'s song high or low?', ['high', 'low'], 'high', 'A small bird sings high, and a big drum sounds low.'],
+      ['Is a big drum\'s sound high or low?', ['low', 'high'], 'low', 'A big drum sounds low, and a small bird sings high.'],
       ['What is a lullaby like?', ['soft and slow', 'loud and fast', 'high and loud'], 'soft and slow', 'A lullaby is soft and slow, so a baby can fall asleep to it.'],
       ['Which is loud and steady?', ['a marching song', 'a lullaby', 'a whisper'], 'a marching song', 'A marching song is loud and steady, so you can march to its beat.'],
       ['Which pair is about speed?', ['fast and slow', 'loud and soft', 'high and low'], 'fast and slow', 'Fast and slow are about speed. Loud and soft are about how big a sound is, and high and low are about pitch.'],
@@ -33726,10 +33725,10 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   'ak-voices': (rng) => {
-    const Q = [['Which voice do you use to sing?', ['a singing voice', 'a whispering voice', 'an inner voice'], 'a singing voice', 'A singing voice is one of your five voices. Grown-ups have one too, lower and bigger than a child\'s.'],
+    const Q = [['Which voice do you use to sing?', ['a singing voice', 'a whispering voice', 'an inner voice'], 'a singing voice', 'A singing voice is one of your five voices. Grown-ups have one too, fuller and heavier than a child\'s.'],
       ['Which voice do you use across the yard?', ['a calling voice', 'an inner voice', 'a whispering voice'], 'a calling voice', 'A calling voice is for across the yard, loud enough to reach a friend far away.'],
       ['Which voice do you hear only inside your head?', ['an inner voice', 'a singing voice', 'a calling voice'], 'an inner voice', 'The inner voice is the one you hear only inside your head. Nobody else can hear it.'],
-      ['How does a grown-up\'s singing voice sound next to a child\'s?', ['lower and bigger', 'higher and smaller', 'just the same'], 'lower and bigger', 'A grown-up\'s singing voice sounds lower and bigger than a child\'s.'],
+      ['How does a grown-up\'s singing voice sound next to a child\'s?', ['fuller and heavier', 'lighter and brighter', 'just the same'], 'fuller and heavier', 'A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and often lower.'],
       ['A guitar belongs to which family?', ['string instruments', 'wind instruments', 'percussion instruments'], 'string instruments', 'String instruments, like a guitar or a violin, have strings you pluck or bow.'],
       ['A violin belongs to which family?', ['string instruments', 'wind instruments', 'percussion instruments'], 'string instruments', 'A violin has strings you bow, so it is a string instrument.'],
       ['A flute sounds when you do what?', ['blow', 'shake it', 'hit it'], 'blow', 'Wind instruments, like a flute or a trumpet, sound when you blow. A flute is a woodwind.'],
@@ -42589,7 +42588,9 @@ Object.assign(GENERATORS, {
 // said "learn your letters" until round two's read, letters being the lesson's mail word, beside "Who helps you learn at school?"), so Helpers all around's rounds, which deal both, never ask one job twice while they can.
 const CIV_HELPERS = [['Who puts out fires?', 'Firefighter', 'puts out fires'], ['Who helps you when you are sick?', 'Doctor', 'helps when sick'], ['Who helps you learn at school?', 'Teacher', 'helps you learn'], ['Who brings letters and packages to your home?', 'Mail carrier', 'brings the mail'], ['Who keeps people safe on the street?', 'Police officer', 'keeps the street safe']];
 const CIV_HELPER_NAMES = CIV_HELPERS.map((h) => h[1]);
-const CIV_RULE_WHYS = [['Why do we stop at a red light?', 'To let the other cars go'], ['Why do we wait our turn?', 'So it is fair for everyone'], ['Why do we walk in the hall?', 'So nobody bumps or falls']];
+// Each rule carries the wrong reasons it may offer (pass PP). Until then each question's wrong answers were the other rules' reasons, so
+// "So nobody bumps or falls" was marked wrong for a red light, where it is true. A wrong reason here can fit no part of its own rule.
+const CIV_RULE_WHYS = [['Why do we stop at a red light?', 'To let the other cars go', ['So the room stays clean', 'So everyone can hear']], ['Why do we wait our turn?', 'So it is fair for everyone', ['So the room stays clean', 'So our hands stay dry']], ['Why do we walk in the hall?', 'So nobody bumps or falls', ['To let the other cars go', 'So the crayons stay sharp']]];
 // Each good choice carries its own reason (pass JS), so the explanation says why it helps.
 const CIV_GOOD_CHOICES = [['A friend drops their crayons.', 'Help pick them up', 'Walk away', 'Helping pick them up is the good choice, because it helps your friend.'], ['Someone is talking.', 'Listen', 'Talk over them', 'Listening is the good choice, because it shows you care what they say.'], ['You finish your snack.', 'Throw away the wrapper', 'Leave it on the floor', 'Throwing away the wrapper is the good choice, because it keeps the room clean for everyone.']];
 // Why each wrong good-choice answer does not fit, and one more good choice (pass ML, More Info; true in kindergarten too). Since pass
@@ -43517,7 +43518,7 @@ Object.assign(GENERATORS, {
       ['What is flat land called?', ['Plains', 'Mountains', 'The sea'], 'Plains', 'Flat land is called the plains. Texas has flat plains.', null],
       ['Which is a resource the Earth gives a place?', ['Soil for farms', 'A toy', 'A song'], 'Soil for farms', 'The Earth gives every place resources, like soil for farms, trees for wood, rocks for building and water to drink.', null],
       ['What do trees give people?', ['Wood', 'Salt', 'Snow'], 'Wood', 'Trees are a resource. They give people wood.', null],
-      ['What river runs through Austin?', ['The Colorado River', 'The sea', 'A lake'], 'The Colorado River', 'Austin sits in the Hill Country, with the Colorado River running through it.', null],
+      ['What river runs through Austin?', ['The Colorado River', 'The sea', 'A lake'], 'The Colorado River', 'Austin sits at the edge of the Hill Country, with the Colorado River running through it.', null],
       ['Where does Texas have mountains?', ['Far in the west', 'In Austin', 'On the coast'], 'Far in the west', 'Texas has mountains far in the west, flat plains, and a long sea coast.', null],
       ['What are many Austin houses built of?', ['Limestone rock from the hills', 'Snow', 'Sand'], 'Limestone rock from the hills', 'Many houses in Austin are built of limestone rock from the hills of the Hill Country.', null]];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
@@ -43529,7 +43530,7 @@ Object.assign(GENERATORS, {
       ['Tap the lake.', 'lake', 'river', 'The lake is still water with land all around it. The river moves along.'],
       ['Tap the sea.', 'ocean', 'lake', 'The sea is huge and salty, with waves. The lake is small, with land all around.'],
       ['Tap the water that moves along.', 'river', 'lake', 'A river is water that moves along. A lake is still.'],
-      ['Tap the plant that grows in a hot, dry desert.', 'cactus', 'tree', 'Cactus grows in the desert, where grass cannot. A tree needs more water.'],
+      ['Tap the plant that keeps water inside its thick stem.', 'cactus', 'tree', 'A cactus keeps water inside its thick stem, so it grows well in a hot, dry desert.'],
       ['Tap what people wear in a snowy place.', 'coat', 'cactus', 'In a snowy place people wear a thick coat, with a hat and boots. A cactus is a plant that grows in a hot, dry desert.'],
       ['Tap the high land.', 'mountain', 'river', 'A mountain is high land. A river is water that moves along.']];
     const [prompt, yes, no, explain] = pick(rng, Q);
@@ -43541,7 +43542,7 @@ Object.assign(GENERATORS, {
       ['Why are roofs steep in a snowy place?', ['So the snow slides off', 'To look tall', 'To catch rain'], 'So the snow slides off', 'In a snowy place, roofs are steep so the snow slides off.', null],
       ['What do people wear in a snowy place?', ['A thick coat, a hat and boots', 'Light clothes and sandals', 'A swimsuit'], 'A thick coat, a hat and boots', 'In a snowy place, people wear a thick coat, a hat and boots.', null],
       ['Why do desert houses have thick walls?', ['The thick walls stay cool', 'To keep the snow out', 'To hold fish'], 'The thick walls stay cool', 'In a hot, dry desert, houses have thick walls that stay cool.', null],
-      ['What is precious in a desert?', ['Water', 'Sand', 'Sun'], 'Water', 'In a hot, dry desert, water is precious, and cactus grows where grass cannot.', null],
+      ['What is precious in a desert?', ['Water', 'Sand', 'Sun'], 'Water', 'In a hot, dry desert very little rain falls, so water is precious.', null],
       ['What do children do for fun there?', ['Sled', 'Swim in the sea', 'Pick cactus'], 'Sled', 'In a snowy place, children sled.', 'A family lives where snow falls every winter.'],
       ['What do people eat a lot of there?', ['Fish', 'Snow', 'Cactus'], 'Fish', 'By the sea, people fish and eat fish.', 'A family lives in a town by the sea.'],
       ['What shapes how people build, dress, eat and play?', ['Where they live', 'The day of the week', 'Their shoes'], 'Where they live', 'Where you live shapes how you live, from the house to the clothes to the food.', null]];
@@ -43565,7 +43566,7 @@ Object.assign(GENERATORS, {
       ['Which one is a tradition?', ['A song at bedtime every night', 'A sneeze', 'A rainy day'], 'A song at bedtime every night', 'A song at bedtime every night is a tradition, something a family does again and again.', null],
       ['Who do traditions connect us to?', ['Our family and the people who came before us', 'Strangers', 'Nobody'], 'Our family and the people who came before us', 'Traditions connect us to our family and to the people who came before us.', null],
       ['Is this a tradition?', ['Yes, they do it the same way again and again', 'No, it only happened once'], 'Yes, they do it the same way again and again', 'Pancakes every Sunday is something the family does the same way again and again, so it is a tradition.', 'Every Sunday morning a family makes pancakes together.'],
-      ['What should you do when you see a tradition that is new to you?', ['Ask about it, and share one of yours', 'Laugh at it', 'Walk away'], 'Ask about it, and share one of yours', 'When you see a tradition that is new to you, ask about it, and share one of yours.', null]];
+      ['What should you do when you see a tradition that is new to you?', ['Ask about it, and share one of yours', 'Laugh at it', 'Say it is silly'], 'Ask about it, and share one of yours', 'When you see a tradition that is new to you, ask about it, and share one of yours.', null]];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -43631,7 +43632,7 @@ Object.assign(GENERATORS, {
       ['Who sailed west across the ocean from Spain in 1492?', 'Christopher Columbus', 'Christopher Columbus sailed west from Spain in 1492 with three ships and reached islands in the Americas.'],
       ['Who signed the paper that made Texas its own country and spoke up for Tejanos?', 'José Antonio Navarro', 'José Antonio Navarro signed the paper that made Texas its own country, and he spoke up for Tejanos so they could vote and own land.'],
       ['Our capital city, Austin, is named for whom?', 'Stephen F. Austin', 'The city of Austin, our capital, is named for Stephen F. Austin, the Father of Texas.'],
-      ['Whose face is on the quarter and the one dollar bill?', 'George Washington', 'George Washington\'s face is on the quarter and on the one dollar bill, because he was the first president.'],
+      ['Whose face is on most quarters and on the one dollar bill?', 'George Washington', 'George Washington\'s face is on most quarters and on the one dollar bill, because he was the first president.'],
       ['Who was born in San Antonio and has a county named for him?', 'José Antonio Navarro', 'José Antonio Navarro was born in San Antonio, and Navarro County is named for him.'],
       ['Who led the army that won our country\'s freedom?', 'George Washington', 'George Washington led the army that won our country\'s freedom, long ago.']];
     const [prompt, answer, explain] = pick(rng, Q);
@@ -43641,10 +43642,10 @@ Object.assign(GENERATORS, {
     const Q = [['How many ships did Christopher Columbus sail with in 1492?', ['Three', 'One', 'Ten'], 'Three', 'Columbus sailed west from Spain in 1492 with three ships.'],
       ['Who lived in the Americas before Columbus came?', ['People already lived there', 'Nobody at all', 'Only fish'], 'People already lived there', 'People already lived on those islands and all across the Americas before Columbus came.'],
       ['What did Stephen Austin bring to Texas?', ['About three hundred families', 'A big ship', 'A flag'], 'About three hundred families', 'Stephen F. Austin brought about three hundred families to Texas to build farms and towns.'],
-      ['Who are Tejanos?', ['Texans whose families came from Mexico', 'People who live on ships', 'Presidents'], 'Texans whose families came from Mexico', 'Tejanos are Texans whose families came from Mexico. Navarro spoke up for them.'],
+      ['Who are Tejanos?', ['Texans with Mexican and Spanish roots', 'People who live on ships', 'Presidents'], 'Texans with Mexican and Spanish roots', 'Tejanos are Texans with Mexican and Spanish roots. Navarro spoke up for them.'],
       ['What is named for José Antonio Navarro?', ['Navarro County', 'The moon', 'The quarter'], 'Navarro County', 'Navarro County is named for José Antonio Navarro.'],
       ['Where was José Antonio Navarro born?', ['San Antonio', 'Spain', 'On a ship'], 'San Antonio', 'José Antonio Navarro was born in San Antonio, Texas.'],
-      ['Texas was part of which country when Stephen Austin brought families here?', ['Mexico', 'Spain', 'France'], 'Mexico', 'Back then Texas was part of Mexico. Austin brought families to build farms and towns there.'],
+      ['Texas was part of which country when Stephen Austin brought families here?', ['Mexico', 'England', 'France'], 'Mexico', 'Back then Texas was part of Mexico. Austin brought families to build farms and towns there.'],
       ['What did the people choose George Washington to be?', ['The first president', 'A sailor', 'A king'], 'The first president', 'After the war, the people chose George Washington to be the first president of the United States.']];
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
@@ -43702,7 +43703,7 @@ Object.assign(GENERATORS, {
       ['Is the library near the front door or far from it?', ['Near', 'Far'], 'Near', 'The library is right beside the front door, so it is near.', 'The library is right beside the front door.'],
       ['Is the playground near the front door or far from it?', ['Far', 'Near'], 'Far', 'The playground is at the back, a long way from the front door, so it is far.', 'The playground is at the back, a long way from the front door.'],
       ['Which hand is on your left side?', ['Your left hand', 'Your right hand'], 'Your left hand', 'Your left hand is on your left side, and your right hand is on your right side.', null],
-      ['How do you tell someone where a thing is?', ['Pick a thing they know and say where yours is from it', 'Point at the sky', 'Say its color'], 'Pick a thing they know and say where yours is from it', 'Pick a thing they know and say where yours is from it, like the lunch room is near the gym.', null]];
+      ['Which one tells where the ball is?', ['The ball is under the bench', 'The ball is red', 'The ball is mine'], 'The ball is under the bench', 'Pick a thing they know and say where yours is from it, like the ball is under the bench. Red tells its color, not where it is.', null]];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -43730,7 +43731,7 @@ Object.assign(GENERATORS, {
     const [prompt, yes, no, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
   },
-  'ck-why-rule': (rng) => { const c = pick(rng, CIV_RULE_WHYS); const others = CIV_RULE_WHYS.filter((x) => x !== c).map((x) => x[1]);
+  'ck-why-rule': (rng) => { const c = pick(rng, CIV_RULE_WHYS); const others = c[2];
     return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, [c[1], ...others]), answer: c[1], explain: `We ${c[0].replace(/^Why do we /, '').replace(/\?$/, '')} ${c[1].charAt(0).toLowerCase() + c[1].slice(1)}.`, visual: null, explainVisual: null }; },
   // The job a question asks is also the job its explanation tells (saysFirstOf and asksFirstOf, the round's one-way key, read both ways
   // here since the helper scene question carries the same job), so a later question that asks it again is drawn again (pass NZ).
@@ -51386,7 +51387,7 @@ const SHAPES = [
   { name: 'rectangle', sides: 4, corners: 4 },
 ];
 // What each shape has, in the lesson's words, for the explanations.
-const SHAPE_HAS = { circle: 'is round, with no sides and no corners', triangle: 'has three sides and three corners', square: 'has four sides, all the same length', rectangle: 'has four sides, two long and two short' };
+const SHAPE_HAS = { circle: 'is round, with no sides and no corners', triangle: 'has three sides and three corners', square: 'has four sides, all the same length', rectangle: 'has four sides and four square corners' };
 const pickShape = (rng) => SHAPES[randInt(rng, 0, SHAPES.length - 1)];
 // The other shapes for a question, leaving out the one whose name would also be true (avoid): a square is a rectangle too.
 const otherShapes = (rng, not, n, avoid = null) => shuffle(rng, SHAPES.filter((x) => x.name !== not.name && x.name !== avoid)).slice(0, n);
@@ -51412,7 +51413,7 @@ Object.assign(GENERATORS, {
     const sh = pickShape(rng); const other = otherShapes(rng, sh, 1, sh.name === 'rectangle' ? 'square' : null)[0];
     const choices = shuffle(rng, [`shape:${other.name}`, `shape:${sh.name}`, `shape:${sh.name}`].map((c, i) => `${c}#${i}`));
     return { type: 'choice', story: `Two are the same shape.`, prompt: 'Tap the one that is different.', choices, answer: choices.find((c) => c.startsWith(`shape:${other.name}`)),
-      explain: `Two of them are ${sh.name}s. The ${other.name} ${SHAPE_HAS[other.name]}, so it is the different one.`, visual: null, explainVisual: null };
+      explain: `Two of them are ${sh.name}s. The ${other.name} ${SHAPE_HAS[other.name]}${other.name === 'rectangle' ? ', two long sides and two short' : ''}, so it is the different one.`, visual: null, explainVisual: null };
   },
   'ks-corners': (rng) => {
     const sh = pickShape(rng);
@@ -51552,7 +51553,7 @@ Object.assign(GENERATORS, {
 // Longer, shorter, heavier. A choice 'bar:7' is a line seven units long.
 const HEAVY_PAIRS = [['a feather', 'a rock', 'a rock'], ['a leaf', 'a book', 'a book'], ['a balloon', 'a bucket of water', 'a bucket of water'], ['a sock', 'a chair', 'a chair'], ['a crayon', 'a car', 'a car'], ['a paper cup', 'a brick', 'a brick']];
 // Holds more (pass JX): capacity, which TEKS K.7A names beside length and weight. Each pair is [smaller, bigger].
-const HOLD_PAIRS = [['a cup', 'a bucket'], ['a spoon', 'a bowl'], ['a sink', 'a bathtub'], ['a glass', 'a pitcher'], ['a teacup', 'a teapot'], ['a lunch box', 'a backpack']];
+const HOLD_PAIRS = [['a cup', 'a bucket'], ['a spoon', 'a bowl'], ['a sink', 'a bathtub'], ['a glass', 'a pitcher'], ['a teacup', 'a teapot'], ['a pocket', 'a backpack']];
 Object.assign(GENERATORS, {
   // Full standard (pass JX): each explanation gives the reason, and lines and towers are compared from the same start.
   'kl-longer': (rng) => {
@@ -51640,7 +51641,7 @@ Object.assign(GENERATORS, {
       ['Which is worth more, a dime or a nickel?', ['The dime', 'The nickel'], 'The dime', 'A dime is worth ten cents and a nickel five, so the dime is worth more, even though it is smaller.', null],
       ['Which coin is this?', ['A dime', 'A quarter', 'A penny'], 'A dime', 'A small, thin, silver coin with ridges around its edge is a dime.', 'You find a small, thin, silver coin with ridges all around its edge.'],
       ['Which coin is this?', ['A penny', 'A nickel', 'A dime'], 'A penny', 'A brown coin with a smooth edge is a penny.', 'You find a brown coin, and its edge is smooth.'],
-      ['Who is on the quarter?', ['George Washington', 'A dog', 'A dime'], 'George Washington', 'George Washington is on the quarter. He was a president long ago.', null],
+      ['Who is on the penny?', ['Abraham Lincoln', 'George Washington'], 'Abraham Lincoln', 'Abraham Lincoln is on the penny. George Washington is on most quarters.', null],
       ['Which coin has ridges around its edge like a dime?', ['The quarter', 'The penny', 'The nickel'], 'The quarter', 'The quarter has ridges around its edge like a dime. The penny and the nickel are smooth.', null]];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };

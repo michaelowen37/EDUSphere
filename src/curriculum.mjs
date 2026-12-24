@@ -1389,7 +1389,6 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'K.MD.A.2', text: 'Directly compare two objects with a measurable attribute in common.', moduleIds: ['longer-and-heavier'] },
       { framework: 'CCSS', code: 'K.MD.B.3', text: 'Classify objects into given categories; count the numbers of objects in each category and sort by count.', moduleIds: ['sorting'] },
       { framework: 'CCSS', code: '1.MD.C.4', text: 'Organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another.', moduleIds: ['picture-graphs-k'] },   // Common Core places graphs in grade 1 (pass KL)
-      { framework: 'CCSS', code: '2.MD.C.8', text: 'Solve word problems involving dollar bills, quarters, dimes, nickels, and pennies, using $ and ¢ symbols appropriately.', moduleIds: ['coins-k'] },   // Common Core places coins in grade 2 (pass KL)
       { framework: 'CCSS', code: 'K.G.A.2', text: 'Correctly name shapes regardless of their orientations or overall size.', moduleIds: ['shapes', 'tracing-shapes'] },
       { framework: 'CCSS', code: 'K.G.A.3', text: 'Identify shapes as two-dimensional or three-dimensional.', moduleIds: ['solids'] },
       { framework: 'CCSS', code: 'K.G.B.4', text: 'Analyze and compare two- and three-dimensional shapes, describing their similarities and differences.', moduleIds: ['shapes'] },
@@ -4624,7 +4623,7 @@ export const CURRICULUM = [
   },
   {
     grade: 'K', subject: 'Philosophy', status: 'ready',
-    source: 'Texas has no philosophy standard, so the Texas column carries the Texas College and Career Readiness Standards, Cross-Disciplinary Standards (2009), Key Cognitive Skills, for the philosophy course of the K to 2 band; the national column carries the Common Core State Standards for English Language Arts, kindergarten, for conversation and opinion.',
+    source: 'Texas has no philosophy standard, so the Texas column carries the Texas College and Career Readiness Standards, Cross-Disciplinary Standards (2009), Key Cognitive Skills, for the philosophy course of the K to 2 band; the national column carries the Common Core State Standards for English Language Arts, kindergarten, for conversation.',
     standards: [
       { framework: 'TEKS', code: 'CCRS I.A.1', text: 'Engage in scholarly inquiry and dialogue.', moduleIds: ['i-wonder'] },
       { framework: 'TEKS', code: 'CCRS I.A.2', text: 'Accept constructive criticism and revise personal views when valid evidence warrants.', moduleIds: ['my-turn-your-turn'] },
@@ -4632,7 +4631,6 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'CCRS I.B.2', text: 'Construct well-reasoned arguments to explain phenomena, validate conjectures, or support positions.', moduleIds: ['fair-shares'] },
       { framework: 'TEKS', code: 'CCRS I.E.2', text: 'Work collaboratively.', moduleIds: ['my-turn-your-turn'] },
       { framework: 'CCSS', code: 'SL.K.3', text: 'Ask and answer questions in order to seek help, get information, or clarify something that is not understood.', moduleIds: ['i-wonder'] },
-      { framework: 'CCSS', code: 'W.K.1', text: 'Use a combination of drawing, dictating, and writing to compose opinion pieces in which they tell a reader the topic or the name of the book they are writing about and state an opinion or preference about the topic or book (e.g., My favorite book is...).', moduleIds: ['because-k', 'fair-shares'] },
       { framework: 'CCSS', code: 'SL.K.1', text: 'Participate in collaborative conversations with diverse partners about kindergarten topics and texts with peers and adults in small and larger groups.', moduleIds: ['my-turn-your-turn'] },
       { framework: 'CCSS', code: 'SL.K.6', text: 'Speak audibly and express thoughts, feelings, and ideas clearly.', moduleIds: ['my-turn-your-turn'] },
     ],
@@ -4645,7 +4643,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'Math K.9(A)', text: 'Identify ways to earn income.', moduleIds: ['earning-income'] },
       { framework: 'TEKS', code: 'Math K.9(B)', text: 'Differentiate between money received as income and money received as gifts.', moduleIds: ['earning-income'] },
       { framework: 'TEKS', code: 'Math K.9(C)', text: 'List simple skills required for jobs.', moduleIds: ['earning-income'] },
-      { framework: 'TEKS', code: 'Math 1.9(B)', text: 'Identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs.', moduleIds: ['spending-and-saving', 'trading-and-markets'] },
+      { framework: 'TEKS', code: 'Math 1.9(B)', text: 'Identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs.', moduleIds: ['spending-and-saving'] },
       { framework: 'TEKS', code: 'Math 1.9(C)', text: 'Distinguish between spending and saving.', moduleIds: ['spending-and-saving'] },
       { framework: 'TEKS', code: 'Math 1.9(D)', text: 'Consider charitable giving.', moduleIds: ['spending-and-saving'] },
       { framework: 'TEKS', code: 'Math 2.11(A)', text: 'Calculate how money saved can accumulate into a larger amount over time.', moduleIds: ['spending-and-saving'] },

@@ -133,6 +133,11 @@ const PICTURE_NAMES = {
   // Pass OM (engineer E6): the sun, the moon, a cloud (with rain for a rain cloud) and the stars, and a day or night sky (Look up at the
   // sky and Sun, moon, clouds and stars): a line names every thing its picture shows, each by its own word (om6Heard, om6Nouns).
   sky: { every: true, unnamed: (h, said) => L.om6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.om6Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Pass ON (engineer E1): a ball, a blue ball, a box, a wagon and a toy car, and the hand, the foot or the wall with them (Push and pull and
+  // Start, stop and turn): a line names every thing its picture shows, each by its own word (on1Heard, on1Nouns).
+  move: { every: true, unnamed: (h, said) => L.on1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on1Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // The weather (pass ON, engineer E2): a line showing a day's weather, a season or a thing names it (rain or rainy, fall, the umbrella).
+  weather: { every: true, unnamed: (h, said) => L.on2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on2Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.
@@ -1208,7 +1213,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // educator to an adopted outcome of another meaning.
 { const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const { frameworkName } = await import('../src/curriculum.mjs');
   const named = frameworkName('TEKS', 'PK3') === 'Texas Prekindergarten Guidelines, 2027 recommendations, not yet adopted by TEA' && frameworkName('CCSS', 'PK4') === 'Head Start Early Learning Outcomes Framework' && frameworkName('TEKS', 'K') === 'Texas Essential Knowledge and Skills' && frameworkName('CCSS', '5') === 'Common Core State Standards';
-  ok("the transcript names a pre-K course's frameworks as the guidelines and Head Start's framework, and a grade's as TEKS or the Common Core", named && /<strong>Standards satisfied<\/strong> \(\{frameworkName\(frameworkForState\(stateCode \|\| 'CA'\), c\.grade\)\}\)/.test(ui)); }
+  ok("the transcript names a pre-K course's frameworks as the guidelines and Head Start's framework, and a grade's as TEKS or the Common Core", named && /<strong>Standards taught<\/strong> \(\{frameworkName\(frameworkForState\(stateCode \|\| 'CA'\), c\.grade\)\}\)/.test(ui)); }
 // A game head holds still through a board (round three of pass MR, the alignment read: Build the Fund's "Fund minus loan", the loan
 // game's "Interest paid", Split the Search's "Looks so far" and Teach the Robot's "Lessons" changed with every tap outside HeadRoom,
 // so on a narrow phone the head could wrap mid-round and drop the board, the fault HeadRoom was made for). Every value written in a
@@ -1964,7 +1969,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // SHOULD CONSIDER 7: the countdown line itself, run on a clock: a touch at T read 2.5 seconds late by the tick, and mid-minute with the
   // tick a second behind.
   const lineOf = (src) => (/^ {2}const logoutIn = .*$/m.exec(src) || [''])[0];
-  const countdown = (line, nowMs, tickMs, touchMs) => vm.runInNewContext(`${line}; logoutIn`, { onEducatorScreen: true, tourStep: -1, EDUCATOR_IDLE_MS: 60000, lastActive: touchMs, now: tickMs, Date: { now: () => nowMs }, Math });
+  const countdown = (line, nowMs, tickMs, touchMs) => vm.runInNewContext(`${line}; logoutIn`, { onEducatorScreen: true, tourStep: -1, EDUCATOR_IDLE_MS: 60000, lastActive: touchMs, now: tickMs, Date: { now: () => nowMs }, Math, educatorQuietFor: L.educatorQuietFor, printTimes: { current: { openedAt: null, closedAt: null } } });   // the quiet is counted by logic since pass ON, with no print open here
   const T = 1700000000000;
   const chipHolds = (src) => { const line = lineOf(src); return !!line && countdown(line, T + 5, T - 2500, T) === 60 && countdown(line, T + 30500, T + 29000, T) === 30 && countdown(line, T + 59999, T + 59000, T) === 1 && countdown(line, T + 60000, T + 60000, T) === 0; };
   // SHOULD CONSIDER 4 and MUST FIX 2: each place's wrap.
@@ -1985,8 +1990,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     "Who Needs Help's summary line without WholeNames": swap(ui, '<WholeNames text={line} names={classRows.map((r) => r.label)} />', '{line}'),
     "WholeNames' span without nowrap (near miss)": swap(ui, "<span key={i} data-whole-name=\"\" style={{ whiteSpace: 'nowrap' }}>{part}</span>", '<span key={i} data-whole-name="">{part}</span>'),
     '"Practice reviews:" as a plain line between rules': swap(ui, "        else if (headingAlone(part)) inner = <p data-note-heading=\"\" style={{ ...heading, margin: 0 }}>{part.replace(/:$/, '')}</p>;\n", ''),
-    "the chip's old count, from the tick": swap(ui, '(EDUCATOR_IDLE_MS - (Date.now() - lastActive)) / 1000)', '(EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)'),
-    "the chip's tick count capped at 60 (near miss)": swap(ui, 'Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (Date.now() - lastActive)) / 1000))', 'Math.min(60, Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)))'),
+    "the chip's old count, from the tick": swap(ui, '(EDUCATOR_IDLE_MS - educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt)) / 1000)', '(EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)'),
+    "the chip's tick count capped at 60 (near miss)": swap(ui, 'Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt)) / 1000))', 'Math.min(60, Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (now - lastActive)) / 1000)))'),
     ...Object.fromEntries(Object.entries(WRAPS).map(([name, w]) => [`${name} without its wrap`, swap(ui, w, w.replace(/, textWrap: '(?:balance|pretty)'| style=\{\{ textWrap: 'balance' \}\}/, ''))])),
   };
   const now = holds(ui);

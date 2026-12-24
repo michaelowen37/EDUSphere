@@ -1,0 +1,276 @@
+# Source: Texas Essential Knowledge and Skills for Science, high school: Biology, Chemistry and Physics (19 TAC §§112.42, 112.43 and 112.45, Adopted 2020) and Earth Systems Science (§112.49, Adopted 2021)
+# URL: https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-112-42; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-112-43; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-112-45; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-112-49
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), as published in the Texas Administrative Code, Title 19, Part 2, and printed by Cornell Law School's Legal Information Institute
+# Edition: Biology, Chemistry and Physics Adopted 2020, Earth Systems Science Adopted 2021 (each section's title); in classrooms from 2024-2025. The course the grade 12 plan names "Earth and Space Science" is §112.49 Earth Systems Science, its successor (the 2009 Earth and Space Science, §112.36, is repealed); codes here use the plans' short course names (Bio., Chem., Phys., ESS.)
+# Read: 2026-12-22
+# Notes: (1) How it was read: each section's page was downloaded whole by a script (curl through the session's proxy) from Cornell's Legal Information Institute, which prints the Texas Administrative Code as the Texas Secretary of State publishes it, and parsed by its own markup (each paragraph is a block with its designator, (b) or (c), (1), (A), (i)), never through a summarizing reader; no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A lettered student expectation with numbered parts is printed whole on its own line, its parts' designators kept as printed, and each part again on a line of its own, its code ending in the part's numeral (K.2A.i). A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters (ELAR K.4), its words after "The student is expected to" are also a code line under its number alone. (3) Checked a second way: every line was found again, in order, in the page's text read by a plain strip of its markup; and three sections (110.5, 110.24, 112.5) were downloaded again and matched the first download byte for byte. (4) No working copy of these sections was kept, so the second reading is note (3)'s alone. (5) Corrected to TEA's PDF in pass ON's fix round: ESS.3A "andtheories" (TEA: "and theories"). As printed: ESS.11G's "El Niño" keeps its accent. (6) Held to TEA's own text (pass ON's fix round, December 22, 2026, after the accuracy read A1 found the mirror's joined words in three plan rows): every line here, the strand headings' too, was found word for word, spaced as printed, in the section's text in the Texas Education Agency's own chapter PDF (ch112c.pdf, https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/), read by pdftotext and tools/teks-pdf-check.mjs (curly quotes read as straight), and every stretch of each section's knowledge and skills in the PDF is in some line here; the lines that differed were corrected to TEA's words, as note (5) says. tests/coverage.test.mjs holds every word here to the words TEA prints (docs/standards/tea-teks-pdf-words.txt) and this file to its digest.
+# Section: 19 Tex. Admin. Code § 112.42 - Biology (One Credit), Adopted 2020 (Adopted by Texas Register, Volume 46, Number 17, April 23, 2021, TexReg 2729, eff. 4/28/2021)
+# Section: 19 Tex. Admin. Code § 112.43 - Chemistry (One Credit), Adopted 2020 (Adopted by Texas Register, Volume 46, Number 17, April 23, 2021, TexReg 2729, eff. 4/28/2021)
+# Section: 19 Tex. Admin. Code § 112.45 - Physics (One Credit), Adopted 2020 (Adopted by Texas Register, Volume 46, Number 17, April 23, 2021, TexReg 2729, eff. 4/28/2021)
+# Section: 19 Tex. Admin. Code § 112.49 - Earth Systems Science, Adopted 2021 (One Credit) (Adopted by Texas Register, Volume 46, Number 48, November 26, 2021, TexReg 8044, eff. 11/30/2021)
+## § 112.42 - Biology (One Credit), Adopted 2020
+## Bio.1 Scientific and engineering practices. The student, for at least 40% of instructional time, asks questions, identifies problems, and plans and safely conducts classroom, laboratory, and field investigations to answer questions, explain phenomena, or design solutions using appropriate tools and models. The student is expected to:
+Bio.1A	ask questions and define problems based on observations or information from text, phenomena, models, or investigations;
+Bio.1B	apply scientific practices to plan and conduct descriptive, comparative, and experimental investigations and use engineering practices to design solutions to problems;
+Bio.1C	use appropriate safety equipment and practices during laboratory, classroom, and field investigations as outlined in Texas Education Agency-approved safety standards;
+Bio.1D	use appropriate tools such as microscopes, slides, Petri dishes, laboratory glassware, metric rulers, digital balances, pipets, filter paper, micropipettes, gel electrophoresis and polymerase chain reaction (PCR) apparatuses, microcentrifuges, water baths, incubators, thermometers, hot plates, data collection probes, test tube holders, lab notebooks or journals, hand lenses, and models, diagrams, or samples of biological specimens or structures;
+Bio.1E	collect quantitative data using the International System of Units (SI) and qualitative data as evidence;
+Bio.1F	organize quantitative and qualitative data using scatter plots, line graphs, bar graphs, charts, data tables, digital tools, diagrams, scientific drawings, and student-prepared models;
+Bio.1G	develop and use models to represent phenomena, systems, processes, or solutions to engineering problems; and
+Bio.1H	distinguish among scientific hypotheses, theories, and laws.
+## Bio.2 Scientific and engineering practices. The student analyzes and interprets data to derive meaning, identify features and patterns, and discover relationships or correlations to develop evidence-based arguments or evaluate designs. The student is expected to:
+Bio.2A	identify advantages and limitations of models such as their size, scale, properties, and materials;
+Bio.2B	analyze data by identifying significant statistical features, patterns, sources of error, and limitations;
+Bio.2C	use mathematical calculations to assess quantitative relationships in data; and
+Bio.2D	evaluate experimental and engineering designs.
+## Bio.3 Scientific and engineering practices. The student develops evidence-based explanations and communicates findings, conclusions, and proposed solutions. The student is expected to:
+Bio.3A	develop explanations and propose solutions supported by data and models and consistent with scientific ideas, principles, and theories;
+Bio.3B	communicate explanations and solutions individually and collaboratively in a variety of settings and formats; and
+Bio.3C	engage respectfully in scientific argumentation using applied scientific explanations and empirical evidence.
+## Bio.4 Scientific and engineering practices. The student knows the contributions of scientists and recognizes the importance of scientific research and innovation on society. The student is expected to:
+Bio.4A	analyze, evaluate, and critique scientific explanations and solutions by using empirical evidence, logical reasoning, and experimental and observational testing, so as to encourage critical thinking by the student;
+Bio.4B	relate the impact of past and current research on scientific thought and society, including research methodology, cost-benefit analysis, and contributions of diverse scientists as related to the content; and
+Bio.4C	research and explore resources such as museums, libraries, professional organizations, private companies, online platforms, and mentors employed in a science, technology, engineering, and mathematics (STEM) field in order to investigate STEM careers.
+## Bio.5 Science concepts--biological structures, functions, and processes. The student knows that biological structures at multiple levels of organization perform specific functions and processes that affect life. The student is expected to:
+Bio.5A	relate the functions of different types of biomolecules, including carbohydrates, lipids, proteins, and nucleic acids, to the structure and function of a cell;
+Bio.5B	compare and contrast prokaryotic and eukaryotic cells, including their complexity, and compare and contrast scientific explanations for cellular complexity;
+Bio.5C	investigate homeostasis through the cellular transport of molecules; and
+Bio.5D	compare the structures of viruses to cells and explain how viruses spread and cause disease.
+## Bio.6 Science concepts--biological structures, functions, and processes. The student knows how an organism grows and the importance of cell differentiation. The student is expected to:
+Bio.6A	explain the importance of the cell cycle to the growth of organisms, including an overview of the stages of the cell cycle and deoxyribonucleic acid (DNA) replication models;
+Bio.6B	explain the process of cell specialization through cell differentiation, including the role of environmental factors; and
+Bio.6C	relate disruptions of the cell cycle to how they lead to the development of diseases such as cancer.
+## Bio.7 Science concepts--mechanisms of genetics. The student knows the role of nucleic acids in gene expression. The student is expected to:
+Bio.7A	identify components of DNA, explain how the nucleotide sequence specifies some traits of an organism, and examine scientific explanations for the origin of DNA;
+Bio.7B	describe the significance of gene expression and explain the process of protein synthesis using models of DNA and ribonucleic acid (RNA);
+Bio.7C	identify and illustrate changes in DNA and evaluate the significance of these changes; and
+Bio.7D	discuss the importance of molecular technologies such as polymerase chain reaction (PCR), gel electrophoresis, and genetic engineering that are applicable in current research and engineering practices.
+## Bio.8 Science concepts--mechanisms of genetics. The student knows the role of nucleic acids and the principles of inheritance and variation of traits in Mendelian and non-Mendelian genetics. The student is expected to:
+Bio.8A	analyze the significance of chromosome reduction, independent assortment, and crossing-over during meiosis in increasing diversity in populations of organisms that reproduce sexually; and
+Bio.8B	predict possible outcomes of various genetic combinations using monohybrid and dihybrid crosses, including non-Mendelian traits of incomplete dominance, codominance, sex-linked traits, and multiple alleles.
+## Bio.9 Science concepts--biological evolution. The student knows evolutionary theory is a scientific explanation for the unity and diversity of life that has multiple lines of evidence. The student is expected to:
+Bio.9A	analyze and evaluate how evidence of common ancestry among groups is provided by the fossil record, biogeography, and homologies, including anatomical, molecular, and developmental; and
+Bio.9B	examine scientific explanations for varying rates of change such as gradualism, abrupt appearance, and stasis in the fossil record.
+## Bio.10 Science concepts--biological evolution. The student knows evolutionary theory is a scientific explanation for the unity and diversity of life that has multiple mechanisms. The student is expected to:
+Bio.10A	analyze and evaluate how natural selection produces change in populations and not in individuals;
+Bio.10B	analyze and evaluate how the elements of natural selection, including inherited variation, the potential of a population to produce more offspring than can survive, and a finite supply of environmental resources, result in differential reproductive success;
+Bio.10C	analyze and evaluate how natural selection may lead to speciation; and
+Bio.10D	analyze evolutionary mechanisms other than natural selection, including genetic drift, gene flow, mutation, and genetic recombination, and their effect on the gene pool of a population.
+## Bio.11 Science concepts--biological structures, functions, and processes. The student knows the significance of matter cycling, energy flow, and enzymes in living organisms. The student is expected to:
+Bio.11A	explain how matter is conserved and energy is transferred during photosynthesis and cellular respiration using models, including the chemical equations for these processes; and
+Bio.11B	investigate and explain the role of enzymes in facilitating cellular processes.
+## Bio.12 Science concepts--biological structures, functions, and processes. The student knows that multicellular organisms are composed of multiple systems that interact to perform complex functions. The student is expected to:
+Bio.12A	analyze the interactions that occur among systems that perform the functions of regulation, nutrient absorption, reproduction, and defense from injury or illness in animals; and
+Bio.12B	explain how the interactions that occur among systems that perform functions of transport, reproduction, and response in plants are facilitated by their structures.
+## Bio.13 Science concepts--interdependence within environmental systems. The student knows that interactions at various levels of organization occur within an ecosystem to maintain stability. The student is expected to:
+Bio.13A	investigate and evaluate how ecological relationships, including predation, parasitism, commensalism, mutualism, and competition, influence ecosystem stability;
+Bio.13B	analyze how ecosystem stability is affected by disruptions to the cycling of matter and flow of energy through trophic levels using models;
+Bio.13C	explain the significance of the carbon and nitrogen cycles to ecosystem stability and analyze the consequences of disrupting these cycles; and
+Bio.13D	explain how environmental change, including change due to human activity, affects biodiversity and analyze how changes in biodiversity impact ecosystem stability.
+## § 112.43 - Chemistry (One Credit), Adopted 2020
+## Chem.1 Scientific and engineering practices. The student, for at least 40% of instructional time, asks questions, identifies problems, and plans and safely conducts classroom, laboratory, and field investigations to answer questions, explain phenomena, or design solutions using appropriate tools and models. The student is expected to:
+Chem.1A	ask questions and define problems based on observations or information from text, phenomena, models, or investigations;
+Chem.1B	apply scientific practices to plan and conduct descriptive, comparative, and experimental investigations and use engineering practices to design solutions to problems;
+Chem.1C	use appropriate safety equipment and practices during laboratory, classroom, and field investigations as outlined in Texas Education Agency-approved safety standards;
+Chem.1D	use appropriate tools such as Safety Data Sheets (SDS), scientific or graphing calculators, computers and probes, electronic balances, an adequate supply of consumable chemicals, and sufficient scientific glassware such as beakers, Erlenmeyer flasks, pipettes, graduated cylinders, volumetric flasks, and burettes;
+Chem.1E	collect quantitative data using the International System of Units (SI) and qualitative data as evidence;
+Chem.1F	organize quantitative and qualitative data using oral or written lab reports, labeled drawings, particle diagrams, charts, tables, graphs, journals, summaries, or technology-based reports;
+Chem.1G	develop and use models to represent phenomena, systems, processes, or solutions to engineering problems; and
+Chem.1H	distinguish between scientific hypotheses, theories, and laws.
+## Chem.2 Scientific and engineering practices. The student analyzes and interprets data to derive meaning, identify features and patterns, and discover relationships or correlations to develop evidence-based arguments or evaluate designs. The student is expected to:
+Chem.2A	identify advantages and limitations of models such as their size, scale, properties, and materials;
+Chem.2B	analyze data by identifying significant statistical features, patterns, sources of error, and limitations;
+Chem.2C	use mathematical calculations to assess quantitative relationships in data; and
+Chem.2D	evaluate experimental and engineering designs.
+## Chem.3 Scientific and engineering practices. The student develops evidence-based explanations and communicates findings, conclusions, and proposed solutions. The student is expected to:
+Chem.3A	develop explanations and propose solutions supported by data and models and consistent with scientific ideas, principles, and theories;
+Chem.3B	communicate explanations and solutions individually and collaboratively in a variety of settings and formats; and
+Chem.3C	engage respectfully in scientific argumentation using applied scientific explanations and empirical evidence.
+## Chem.4 Scientific and engineering practices. The student knows the contributions of scientists and recognizes the importance of scientific research and innovation on society. The student is expected to:
+Chem.4A	analyze, evaluate, and critique scientific explanations and solutions by using empirical evidence, logical reasoning, and experimental and observational testing, so as to encourage critical thinking by the student;
+Chem.4B	relate the impact of past and current research on scientific thought and society, including research methodology, cost-benefit analysis, and contributions of diverse scientists as related to the content; and
+Chem.4C	research and explore resources such as museums, libraries, professional organizations, private companies, online platforms, and mentors employed in a science, technology, engineering, and mathematics (STEM) field in order to investigate STEM careers.
+## Chem.5 Science concepts. The student understands the development of the Periodic Table and applies its predictive power. The student is expected to:
+Chem.5A	explain the development of the Periodic Table over time using evidence such as chemical and physical properties;
+Chem.5B	predict the properties of elements in chemical families, including alkali metals, alkaline earth metals, halogens, noble gases, and transition metals, based on valence electrons patterns using the Periodic Table; and
+Chem.5C	analyze and interpret elemental data, including atomic radius, atomic mass, electronegativity, ionization energy, and reactivity to identify periodic trends.
+## Chem.6 Science concepts. The student understands the development of atomic theory and applies it to real-world phenomena. The student is expected to:
+Chem.6A	construct models using Dalton's Postulates, Thomson's discovery of electron properties, Rutherford's nuclear atom, Bohr's nuclear atom, and Heisenberg's Uncertainty Principle to show the development of modern atomic theory over time;
+Chem.6B	describe the structure of atoms and ions, including the masses, electrical charges, and locations of protons and neutrons in the nucleus and electrons in the electron cloud;
+Chem.6C	investigate the mathematical relationship between energy, frequency, and wavelength of light using the electromagnetic spectrum and relate it to the quantization of energy in the emission spectrum;
+Chem.6D	calculate average atomic mass of an element using isotopic composition; and
+Chem.6E	construct models to express the arrangement of electrons in atoms of representative elements using electron configurations and Lewis dot structures.
+## Chem.7 Science concepts. The student knows how atoms form ionic, covalent, and metallic bonds. The student is expected to:
+Chem.7A	construct an argument to support how periodic trends such as electronegativity can predict bonding between elements;
+Chem.7B	name and write the chemical formulas for ionic and covalent compounds using International Union of Pure and Applied Chemistry (IUPAC) nomenclature rules;
+Chem.7C	classify and draw electron dot structures for molecules with linear, bent, trigonal planar, trigonal pyramidal, and tetrahedral molecular geometries as explained by Valence Shell Electron Pair Repulsion (VSEPR) theory; and
+Chem.7D	analyze the properties of ionic, covalent, and metallic substances in terms of intramolecular and intermolecular forces.
+## Chem.8 Science concepts. The student understands how matter is accounted for in chemical substances. The student is expected to:
+Chem.8A	define mole and apply the concept of molar mass to convert between moles and grams;
+Chem.8B	calculate the number of atoms or molecules in a sample of material using Avogadro's number;
+Chem.8C	calculate percent composition of compounds; and
+Chem.8D	differentiate between empirical and molecular formulas.
+## Chem.9 Science concepts. The student understands how matter is accounted for in chemical reactions. The student is expected to:
+Chem.9A	interpret, write, and balance chemical equations, including synthesis, decomposition, single replacement, double replacement, and combustion reactions using the law of conservation of mass;
+Chem.9B	differentiate among acid-base reactions, precipitation reactions, and oxidation-reduction reactions;
+Chem.9C	perform stoichiometric calculations, including determination of mass relationships, gas volume relationships, and percent yield; and
+Chem.9D	describe the concept of limiting reactants in a balanced chemical equation.
+## Chem.10 Science concepts. The student understands the principles of the kinetic molecular theory and ideal gas behavior. The student is expected to:
+Chem.10A	describe the postulates of the kinetic molecular theory;
+Chem.10B	describe and calculate the relationships among volume, pressure, number of moles, and temperature for an ideal gas; and
+Chem.10C	define and apply Dalton's law of partial pressure.
+## Chem.11 Science concepts. The student understands and can apply the factors that influence the behavior of solutions. The student is expected to:
+Chem.11A	describe the unique role of water in solutions in terms of polarity;
+Chem.11B	distinguish among types of solutions, including electrolytes and nonelectrolytes and unsaturated, saturated, and supersaturated solutions;
+Chem.11C	investigate how solid and gas solubilities are influenced by temperature using solubility curves and how rates of dissolution are influenced by temperature, agitation, and surface area;
+Chem.11D	investigate the general rules regarding solubility and predict the solubility of the products of a double replacement reaction;
+Chem.11E	calculate the concentration of solutions in units of molarity; and
+Chem.11F	calculate the dilutions of solutions using molarity.
+## Chem.12 Science concepts. The student understands and applies various rules regarding acids and bases. The student is expected to:
+Chem.12A	name and write the chemical formulas for acids and bases using IUPAC nomenclature rules;
+Chem.12B	define acids and bases and distinguish between Arrhenius and Bronsted-Lowry definitions;
+Chem.12C	differentiate between strong and weak acids and bases;
+Chem.12D	predict products in acid-base reactions that form water; and
+Chem.12E	define pH and calculate the pH of a solution using the hydrogen ion concentration.
+## Chem.13 Science concepts. The student understands the energy changes that occur in chemical reactions. The student is expected to:
+Chem.13A	explain everyday examples that illustrate the four laws of thermodynamics;
+Chem.13B	investigate the process of heat transfer using calorimetry;
+Chem.13C	classify processes as exothermic or endothermic and represent energy changes that occur in chemical reactions using thermochemical equations or graphical analysis; and
+Chem.13D	perform calculations involving heat, mass, temperature change, and specific heat.
+## Chem.14 Science concepts. The student understands the basic processes of nuclear chemistry. The student is expected to:
+Chem.14A	describe the characteristics of alpha, beta, and gamma radioactive decay processes in terms of balanced nuclear equations;
+Chem.14B	compare fission and fusion reactions; and
+Chem.14C	give examples of applications of nuclear phenomena such as nuclear stability, radiation therapy, diagnostic imaging, solar cells, and nuclear power.
+## § 112.45 - Physics (One Credit), Adopted 2020
+## Phys.1 Scientific and engineering practices. The student, for at least 40% of instructional time, asks questions, identifies problems, and plans and safely conducts classroom, laboratory, and field investigations to answer questions, explain phenomena, or design solutions using appropriate tools and models. The student is expected to:
+Phys.1A	ask questions and define problems based on observations or information from text, phenomena, models, or investigations;
+Phys.1B	apply scientific practices to plan and conduct descriptive, comparative, and experimental investigations, and use engineering practices to design solutions to problems;
+Phys.1C	use appropriate safety equipment and practices during laboratory, classroom, and field investigations as outlined in Texas Education Agency-approved safety standards;
+Phys.1D	use appropriate tools such as balances, ballistic carts or equivalent, batteries, computers, constant velocity cars, convex lenses, copper wire, discharge tubes with power supply (H, He, Ne, Ar), data acquisition probes and software, dynamics and force demonstration equipment, electrostatic generators, electrostatic kits, friction blocks, graph paper, graphing technology, hand-held visual spectroscopes, inclined planes, iron filings, lab masses, laser pointers, magnets, magnetic compasses, metric rulers, motion detectors, multimeters (current, voltage, resistance), optics bench, optics kit, photogates, plane mirrors, prisms, protractors, pulleys, resistors, rope or string, scientific calculators, stopwatches, springs, spring scales, switches, tuning forks, wave generators, or other equipment and materials that will produce the same results;
+Phys.1E	collect quantitative data using the International System of Units (SI) and qualitative data as evidence;
+Phys.1F	organize quantitative and qualitative data using bar charts, line graphs, scatter plots, data tables, labeled diagrams, and conceptual mathematical relationships;
+Phys.1G	develop and use models to represent phenomena, systems, processes, or solutions to engineering problems; and
+Phys.1H	distinguish among scientific hypotheses, theories, and laws.
+## Phys.2 Scientific and engineering practices. The student analyzes and interprets data to derive meaning, identify features and patterns, and discover relationships or correlations to develop evidence-based arguments or evaluate designs. The student is expected to:
+Phys.2A	identify advantages and limitations of models such as their size, scale, properties, and materials;
+Phys.2B	analyze data by identifying significant statistical features, patterns, sources of error, and limitations;
+Phys.2C	use mathematical calculations to assess quantitative relationships in data; and
+Phys.2D	evaluate experimental and engineering designs.
+## Phys.3 Scientific and engineering practices. The student develops evidence-based explanations and communicates findings, conclusions, and proposed solutions. The student is expected to:
+Phys.3A	develop explanations and propose solutions supported by data and models and consistent with scientific ideas, principles, and theories;
+Phys.3B	communicate explanations and solutions individually and collaboratively in a variety of settings and formats; and
+Phys.3C	engage respectfully in scientific argumentation using applied scientific explanations and empirical evidence.
+## Phys.4 Scientific and engineering practices. The student knows the contributions of scientists and recognizes the importance of scientific research and innovation on society. The student is expected to:
+Phys.4A	analyze, evaluate, and critique scientific explanations and solutions by using empirical evidence, logical reasoning, and experimental and observational testing, so as to encourage critical thinking by the student;
+Phys.4B	relate the impact of past and current research on scientific thought and society, including research methodology, cost-benefit analysis, and contributions of diverse scientists as related to the content; and
+Phys.4C	research and explore resources such as museums, libraries, professional organizations, private companies, online platforms, and mentors employed in a science, technology, engineering, and mathematics (STEM) field in order to investigate STEM careers.
+## Phys.5 Science concepts. The student knows and applies the laws governing motion in a variety of situations. The student is expected to:
+Phys.5A	analyze different types of motion by generating and interpreting position versus time, velocity versus time, and acceleration versus time using hand graphing and real-time technology such as motion detectors, photogates, or digital applications;
+Phys.5B	define scalar and vector quantities related to one- and two-dimensional motion and combine vectors using both graphical vector addition and the Pythagorean theorem;
+Phys.5C	describe and analyze motion in one dimension using equations with the concepts of distance, displacement, speed, velocity, frames of reference, and acceleration;
+Phys.5D	describe and analyze acceleration in uniform circular and horizontal projectile motion in two dimensions using equations;
+Phys.5E	explain and apply the concepts of equilibrium and inertia as represented by Newton's first law of motion using relevant real-world examples such as rockets, satellites, and automobile safety devices;
+Phys.5F	calculate the effect of forces on objects, including tension, friction, normal, gravity, centripetal, and applied forces, using free body diagrams and the relationship between force and acceleration as represented by Newton's second law of motion;
+Phys.5G	illustrate and analyze the simultaneous forces between two objects as represented in Newton's third law of motion using free body diagrams and in an experimental design scenario; and
+Phys.5H	describe and calculate, using scientific notation, how the magnitude of force between two objects depends on their masses and the distance between their centers, and predict the effects on objects in linear and orbiting systems using Newton's law of universal gravitation.
+## Phys.6 Science concepts. The student knows the nature of forces in the physical world. The student is expected to:
+Phys.6A	use scientific notation and predict how the magnitude of the electric force between two objects depends on their charges and the distance between their centers using Coulomb's law;
+Phys.6B	identify and describe examples of electric and magnetic forces and fields in everyday life such as generators, motors, and transformers;
+Phys.6C	investigate and describe conservation of charge during the processes of induction, conduction, and polarization using different materials such as electroscopes, balloons, rods, fur, silk, and Van de Graaf generators;
+Phys.6D	analyze, design, and construct series and parallel circuits using schematics and materials such as switches, wires, resistors, lightbulbs, batteries, voltmeters, and ammeters; and
+Phys.6E	calculate current through, potential difference across, resistance of, and power used by electric circuit elements connected in both series and parallel circuits using Ohm's law.
+## Phys.7 Science concepts. The student knows that changes occur within a physical system and applies the laws of conservation of energy and momentum. The student is expected to:
+Phys.7A	calculate and explain work and power in one dimension and identify when work is and is not being done by or on a system;
+Phys.7B	investigate and calculate mechanical, kinetic, and potential energy of a system;
+Phys.7C	apply the concept of conservation of energy using the work-energy theorem, energy diagrams, and energy transformation equations, including transformations between kinetic, potential, and thermal energy;
+Phys.7D	calculate and describe the impulse and momentum of objects in physical systems such as automobile safety features, athletics, and rockets; and
+Phys.7E	analyze the conservation of momentum qualitatively in inelastic and elastic collisions in one dimension using models, diagrams, and simulations.
+## Phys.8 Science concepts. The student knows the characteristics and behavior of waves. The student is expected to:
+Phys.8A	examine and describe simple harmonic motion such as masses on springs and pendulums and wave energy propagation in various types of media such as surface waves on a body of water and pulses in ropes;
+Phys.8B	compare the characteristics of transverse and longitudinal waves, including electromagnetic and sound waves;
+Phys.8C	investigate and analyze characteristics of waves, including velocity, frequency, amplitude, and wavelength, and calculate using the relationships between wave speed, frequency, and wavelength;
+Phys.8D	investigate behaviors of waves, including reflection, refraction, diffraction, interference, standing wave, the Doppler effect and polarization and superposition; and
+Phys.8E	compare the different applications of the electromagnetic spectrum, including radio telescopes, microwaves, and x-rays;
+Phys.8F	investigate the emission spectra produced by various atoms and explain the relationship to the electromagnetic spectrum; and
+Phys.8G	describe and predict image formation as a consequence of reflection from a plane mirror and refraction through a thin convex lens.
+## Phys.9 Science concepts. The student knows examples of quantum phenomena and their applications. The student is expected to:
+Phys.9A	describe the photoelectric effect and emission spectra produced by various atoms and how both are explained by the photon model for light;
+Phys.9B	investigate Malus's Law and describe examples of applications of wave polarization, including 3-D movie glasses and LCD computer screens;
+Phys.9C	compare and explain how superposition of quantum states is related to the wave-particle duality nature of light; and
+Phys.9D	give examples of applications of quantum phenomena, including the Heisenberg uncertainty principle, quantum computing, and cybersecurity.
+## § 112.49 - Earth Systems Science, Adopted 2021 (One Credit)
+## ESS.1 Scientific and engineering practices. The student, for at least 40% of instructional time, asks questions, identifies problems, and plans and safely conducts classroom, laboratory, and field investigations to explain phenomena or design solutions using appropriate tools and models. The student is expected to:
+ESS.1A	ask questions and define problems based on observations or information from text, phenomena, models, or investigations;
+ESS.1B	apply scientific practices to plan and conduct descriptive, comparative, and experimental investigations and use engineering practices to design solutions to problems;
+ESS.1C	use appropriate safety equipment and practices during laboratory, classroom, and field investigations as outlined in Texas Education Agency-approved safety standards;
+ESS.1D	use appropriate tools such as a drawing compass, magnetic compass, bar magnets, topographical and geological maps, satellite imagery and other remote sensing data, Geographic Information Systems (GIS), Global Positioning System (GPS), hand lenses, and fossil and rock sample kits;
+ESS.1E	collect quantitative data using the International System of Units (SI) and qualitative data as evidence;
+ESS.1F	organize quantitative and qualitative data using scatter plots, line graphs, bar graphs, charts, data tables, digital tools, diagrams, scientific drawings, and student-prepared models;
+ESS.1G	develop and use models to represent phenomena, systems, processes, or solutions to engineering problems; and
+ESS.1H	distinguish between scientific hypotheses, theories, and laws.
+## ESS.2 Scientific and engineering practices. The student analyzes and interprets data to derive meaning, identify features and patterns, and discover relationships or correlations to develop evidence-based arguments or evaluate designs. The student is expected to:
+ESS.2A	identify advantages and limitations of models such as their size, scale, properties, and materials;
+ESS.2B	analyze data by identifying significant statistical features, patterns, sources of error, and limitations;
+ESS.2C	use mathematical calculations to assess quantitative relationships in data; and
+ESS.2D	evaluate experimental and engineering designs.
+## ESS.3 Scientific and engineering practices. The student develops evidence-based explanations and communicates findings, conclusions, and proposed solutions. The student is expected to:
+ESS.3A	develop explanations and propose solutions supported by data and models consistent with scientific ideas, principles, and theories;
+ESS.3B	communicate explanations and solutions individually and collaboratively in a variety of settings and formats; and
+ESS.3C	engage respectfully in scientific argumentation using applied scientific explanations and empirical evidence.
+## ESS.4 Scientific and engineering practices. The student knows the contributions of scientists and recognizes the importance of scientific research and innovation on society. The student is expected to:
+ESS.4A	analyze, evaluate, and critique scientific explanations and solutions by using empirical evidence, logical reasoning, and experimental and observational testing, so as to encourage critical thinking by the student;
+ESS.4B	relate the impact of past and current research on scientific thought and society, including research methodology, cost-benefit analysis, and contributions of diverse scientists as related to the content; and
+ESS.4C	research and explore resources such as museums, planetariums, observatories, libraries, professional organizations, private companies, online platforms, and mentors employed in a science, technology, engineering, and mathematics (STEM) field in order to investigate STEM careers.
+## ESS.5 Science concepts. The student understands the formation of the Earth and how objects in the solar system affect Earth's systems. The student is expected to:
+ESS.5A	analyze how gravitational condensation of solar nebular gas and dust can lead to the accretion of planetesimals and protoplanets;
+ESS.5B	identify comets, asteroids, meteoroids, and planets in the solar system and describe how they affect the Earth and Earth's systems; and
+ESS.5C	explore the historical and current hypotheses for the origin of the Moon, including the collision of Earth with a Mars-sized planetesimal.
+## ESS.6 Science concepts. The student knows the evidence for the formation and composition of Earth's atmosphere, hydrosphere, biosphere, and geosphere. The student is expected to:
+ESS.6A	describe how impact accretion, gravitational compression, radioactive decay, and cooling differentiated proto-Earth into layers;
+ESS.6B	evaluate the roles of volcanic outgassing and water-bearing comets in developing Earth's atmosphere and hydrosphere;
+ESS.6C	evaluate the evidence for changes to the chemical composition of Earth's atmosphere prior to the introduction of oxygen;
+ESS.6D	evaluate scientific hypotheses for the origin of life through abiotic chemical processes; and
+ESS.6E	describe how the production of oxygen by photosynthesis affected the development of the atmosphere, hydrosphere, geosphere, and biosphere.
+## ESS.7 Science concepts. The student knows that rocks and fossils provide evidence for geologic chronology, biological evolution, and environmental changes. The student is expected to:
+ESS.7A	describe the development of multiple radiometric dating methods and analyze their precision, reliability, and limitations in calculating the ages of igneous rocks from Earth, the Moon, and meteorites;
+ESS.7B	apply relative dating methods, principles of stratigraphy, and index fossils to determine the chronological order of rock layers;
+ESS.7C	construct a model of the geological time scale using relative and absolute dating methods to represent Earth's approximate 4.6-billion-year history;
+ESS.7D	explain how sedimentation, fossilization, and speciation affect the degree of completeness of the fossil record;
+ESS.7E	describe how evidence of biozones and faunal succession in rock layers reveal information about the environment at the time those rocks were deposited and the dynamic nature of the Earth; and
+ESS.7F	analyze data from rock and fossil succession to evaluate the evidence for and significance of mass extinctions, major climatic changes, and tectonic events.
+## ESS.8 Science concepts. The student knows how the Earth's interior dynamics and energy flow drive geological processes on Earth's surface. The student is expected to:
+ESS.8A	evaluate heat transfer through Earth's systems by convection and conduction and include its role in plate tectonics and volcanism;
+ESS.8B	develop a model of the physical, mechanical, and chemical composition of Earth's layers using evidence from Earth's magnetic field, the composition of meteorites, and seismic waves;
+ESS.8C	investigate how new conceptual interpretations of data and innovative geophysical technologies led to the current theory of plate tectonics;
+ESS.8D	describe how heat and rock composition affect density within Earth's interior and how density influences the development and motion of Earth's tectonic plates;
+ESS.8E	explain how plate tectonics accounts for geologic processes, including sea floor spreading and subduction, and features, including ocean ridges, rift valleys, earthquakes, volcanoes, mountain ranges, hot spots, and hydrothermal vents;
+ESS.8F	calculate the motion history of tectonic plates using equations relating rate, time, and distance to predict future motions, locations, and resulting geologic features;
+ESS.8G	distinguish the location, type, and relative motion of convergent, divergent, and transform plate boundaries using evidence from the distribution of earthquakes and volcanoes; and
+ESS.8H	evaluate the role of plate tectonics with respect to long-term global changes in Earth's subsystems such as continental buildup, glaciation, sea level fluctuations, mass extinctions, and climate change.
+## ESS.9 Science concepts. The student knows that the lithosphere continuously changes as a result of dynamic and complex interactions among Earth's systems. The student is expected to:
+ESS.9A	interpret Earth surface features using a variety of methods such as satellite imagery, aerial photography, and topographic and geologic maps using appropriate technologies;
+ESS.9B	investigate and model how surface water and ground water change the lithosphere through chemical and physical weathering and how they serve as valuable natural resources;
+ESS.9C	model the processes of mass wasting, erosion, and deposition by water, wind, ice, glaciation, gravity, and volcanism in constantly reshaping Earth's surface; and
+ESS.9D	evaluate how weather and human activity affect the location, quality, and supply of available freshwater resources.
+## ESS.10 Science concepts. The student knows how the physical and chemical properties of the ocean affect its structure and flow of energy. The student is expected to:
+ESS.10A	describe how the composition and structure of the oceans leads to thermohaline circulation and its periodicity;
+ESS.10B	model and explain how changes to the composition, structure, and circulation of deep oceans affect thermohaline circulation using data on energy flow, ocean basin structure, and changes in polar ice caps and glaciers; and
+ESS.10C	analyze how global surface ocean circulation is the result of wind, tides, the Coriolis effect, water density differences, and the shape of the ocean basins.
+## ESS.11 Science concepts. The student knows that dynamic and complex interactions among Earth's systems produce climate and weather. The student is expected to:
+ESS.11A	analyze how energy transfer through Milankovitch cycles, albedo, and differences in atmospheric and surface absorption are mechanisms of climate;
+ESS.11B	describe how Earth's atmosphere is chemically and thermally stratified and how solar radiation interacts with the layers to cause the ozone layer, the jet stream, Hadley and Ferrel cells, and other atmospheric phenomena;
+ESS.11C	model how greenhouse gases trap thermal energy near Earth's surface;
+ESS.11D	evaluate how the combination of multiple feedback loops alter global climate;
+ESS.11E	investigate and analyze evidence for climate changes over Earth's history using paleoclimate data, historical records, and measured greenhouse gas levels;
+ESS.11F	explain how the transfer of thermal energy among the hydrosphere, lithosphere, and atmosphere influences weather; and
+ESS.11G	describe how changing surface-ocean conditions, including El Niño-Southern Oscillation, affect global weather and climate patterns.
+## ESS.12 Science concepts. The student understands how Earth's systems affect and are affected by human activities, including resource use and management. The student is expected to:
+ESS.12A	evaluate the impact on humans of natural changes in Earth's systems such as earthquakes, tsunamis, and volcanic eruptions;
+ESS.12B	analyze the impact on humans of naturally occurring extreme weather events such as flooding, hurricanes, tornadoes, and thunderstorms;
+ESS.12C	analyze the natural and anthropogenic factors that affect the severity and frequency of extreme weather events and the hazards associated with these events;
+ESS.12D	analyze recent global ocean temperature data to predict the consequences of changing ocean temperature on evaporation, sea level, algal growth, coral bleaching, and biodiversity;
+ESS.12E	predict how human use of Texas's naturally occurring resources such as fossil fuels, minerals, soil, solar energy, and wind energy directly and indirectly changes the cycling of matter and energy through Earth's systems; and
+ESS.12F	explain the cycling of carbon through different forms among Earth's systems and how biological processes have caused major changes to the carbon cycle in those systems over Earth's history.
+## ESS.13 Science concepts. The student explores global policies and careers related to the life cycles of Earth's resources. The student is expected to:
+ESS.13A	analyze the policies related to resources from discovery to disposal, including economics, health, technological advances, resource type, concentration and location, waste disposal and recycling, mitigation efforts, and environmental impacts; and
+ESS.13B	explore global and Texas-based careers that involve the exploration, extraction, production, use, disposal, regulation, and protection of Earth's resources.

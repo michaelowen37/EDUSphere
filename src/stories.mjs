@@ -9747,6 +9747,156 @@ STORIES['sun-moon-clouds-stars'] = {
   ],
 };
 // End of pass OM (writer WB).
+// Pass ON (writer W). Four pre-K short stories, each with five picture rows, for pass ON's four science lessons.
+// Wait for me, wagon! (push-and-pull): a girl is taking her bear for a ride in a little red wagon across the living room rug. She
+// tells the wagon to go, and it stays where it is, since nobody pushes or pulls it. She goes behind it and pushes, and it rolls
+// away from her and leaves her behind, twice, which she says herself: when I push you, you go away from me. Then she goes around to
+// the front of the wagon (round one's fix: the words bring her round, since going to the other side is the whole difference), takes
+// the long handle and pulls, and the wagon comes toward her and rolls along behind her. Worked out before it stood: a wagon pushed
+// from behind and a wagon pulled by its handle both roll front first, so it faces the way it moves in every picture; what changes
+// is where the child is, behind it as it leaves her or ahead of it as it comes to her. It is not First Steps' toy parade (who is
+// first and last) nor a hiding game with a wagon (Bear hides). Safety: a toy wagon on a rug indoors, her mom in the room in every
+// scene, nobody rides in the wagon but a teddy bear, she pulls it walking forward, and nobody pushes or pulls a friend. Posy is a
+// one-off of this story.
+STORIES['push-and-pull'] = {
+  about: 'a ride for a teddy bear, a little red wagon that rolls away from the girl who pushes it, and the long handle at its front',
+  more: [{ serial: 'S4498', after: 1, alt: 'The girl pointing across the rug with one arm, the little red wagon standing still beside her with the teddy bear in it, her mom watching from the sofa' }, { serial: 'S4499', after: 2, alt: 'The little red wagon rolling away from the girl across the rug, her two hands still held out behind it, the teddy bear riding in it, her mom watching from the sofa' }, { serial: 'S4500', after: 4, alt: 'The girl holding the long handle of the little red wagon in one hand and pulling, the wagon rolling toward her with the teddy bear in it, her mom smiling on the sofa' }, { serial: 'S4501', after: 5, alt: 'The girl walking past the window with the handle in her hand, the little red wagon rolling along right behind her with the teddy bear in it, her mom waving from the sofa' }],
+  title: 'Wait for me, wagon!', art: 'S4497', cast: [],
+  alt: 'A small girl setting her teddy bear in a little red wagon on a living room rug, her mom watching from the sofa',
+  words: [
+    'Posy was taking her bear for a ride. Bear sat in the little red wagon, and Mom watched from the sofa.',
+    'Let\'s go, wagon! said Posy. But the wagon stayed right where it was. It will not go by itself! she said.',
+    'So Posy went behind the wagon and gave it a push. Away it rolled! It rolled all the way across the rug, and it left Posy behind.',
+    'Wait for me, wagon! said Posy. She caught up and pushed again, and away it rolled again. When I push you, you go away from me! she said.',
+    'Then Posy went around to the front of the wagon, where its long handle lay on the rug. She took the handle in her hand and pulled, and the wagon came toward her.',
+    'A pull brings you to me! said Posy. She walked to the window and back, and the wagon rolled along right behind her. Bear had a lovely ride, and Mom waved as they went by.',
+    'A push moves a thing away from you. A pull brings it toward you.',
+  ],
+  audio: [
+    '[warmly] Posy was taking her bear for a ride. [calmly] Bear sat in the little red wagon, and Mom watched from the sofa.',
+    '[in a light, chirpy voice, cheerful] Let\'s go, wagon! said Posy. [calmly] But the wagon stayed right where it was. [in a light, chirpy voice, puzzled] It will not go by itself! she said.',
+    '[calmly] So Posy went behind the wagon and gave it a push. [surprised] Away it rolled! It rolled all the way across the rug, and it left Posy behind.',
+    '[in a light, chirpy voice, calling out] Wait for me, wagon! said Posy. [calmly] She caught up and pushed again, and away it rolled again. [in a light, chirpy voice, thoughtful] When I push you, you go away from me! she said.',
+    '[pause] [thoughtful] Then Posy went around to the front of the wagon, where its long handle lay on the rug. [slowly] She took the handle in her hand and pulled, and the wagon came toward her.',
+    '[in a light, chirpy voice, delighted] A pull brings you to me! said Posy. [calmly] She walked to the window and back, and the wagon rolled along right behind her. [warmly] Bear had a lovely ride, and Mom waved as they went by.',
+    '[slowly, warmly] A push moves a thing away from you. A pull brings it toward you.',
+  ],
+};
+// Go to bed, ball! (start-stop-turn): it is bedtime for the toys, and the ball's bed is a little blue mat at the end of the hall,
+// right by the wall. A boy sits at the other end beside his grandma and gives the ball a hard push: it starts to roll, goes far,
+// hits the wall and bounces back, and he stops it with both hands. He thinks it needs a bigger push, and the harder push only
+// brings it back past him, and his grandma, who caught it, hands it back (round one's fix). Then he says the turn himself: a hard
+// push sends it far, too far, so it hits the wall and back it comes. He gives it a gentle push, which sends it only a little way,
+// to the middle of the hall, so he walks up and gives it one more, and it rolls onto the mat and stays. Worked out before it stood:
+// a ball rolled hard at a wall comes back, and faster in is farther back; a gentle push from the far end of a hall stops short of
+// the mat, so the story has him give a second one from where it stopped. The lesson says nothing of what a thing that bumps another
+// does next, and neither does the story, whose only bump is a wall. It is not Not a ball (a party game of catch and a lost ball).
+// Safety: a big soft ball rolled along the floor indoors, never thrown and never at anyone, his grandma beside him in every scene,
+// and a hall with no stairs. Anders is a one-off of this story.
+STORIES['start-stop-turn'] = {
+  about: 'bedtime for the toys, a ball that keeps bouncing back from the wall beside its bed, and a push that is not hard at all',
+  more: [{ serial: 'S4503', after: 2, alt: 'The big yellow ball rolling back from the wall toward the boy, the boy holding both hands open on the floor to stop it, his grandma beside him' }, { serial: 'S4504', after: 3, alt: 'The big yellow ball rolling past the boy, away from the wall, the boy twisting around to watch it go, his grandma holding out both hands to catch it' }, { serial: 'S4505', after: 5, alt: 'The big yellow ball stopped in the middle of the hall, halfway between the boy and the little blue mat, the boy on his knees pointing at it, his grandma beside him' }, { serial: 'S4506', after: 6, alt: 'The big yellow ball resting on the little blue mat by the wall, the boy kneeling beside it with one finger on his lips, his grandma kneeling beside him and smiling' }],
+  title: 'Go to bed, ball!', art: 'S4502', cast: [],
+  alt: 'A small boy sitting on the floor at one end of a hall with a big yellow ball between his hands, his grandma sitting beside him, a little blue mat by the wall at the far end',
+  words: [
+    'It was bedtime for the toys. The ball\'s bed was a little blue mat at the end of the hall, right by the wall.',
+    'Anders sat down at the other end, and Grandma sat beside him. Go to bed, ball! he said, and he gave it a hard push.',
+    'The ball started to roll, fast and far down the hall. Bump! It hit the wall and bounced back, and Anders stopped it with both hands.',
+    'You need a bigger push! said Anders, and he pushed as hard as he could. Bump! This time it rolled right back past him, and Grandma caught it.',
+    'Grandma handed the ball back, and Anders sat and thought. A hard push sends you far, he said. Too far! You hit the wall, and back you come.',
+    'So he gave the ball a gentle push. It rolled only a little way and stopped in the middle of the hall.',
+    'Anders walked up and gave it one more gentle push. The ball rolled slowly onto the blue mat and stayed. Good night, ball, whispered Anders, and Grandma whispered it too.',
+    'A hard push sends a thing far, and a gentle push sends it only a little way.',
+  ],
+  audio: [
+    '[warmly] It was bedtime for the toys. [calmly] The ball\'s bed was a little blue mat at the end of the hall, right by the wall.',
+    '[calmly] Anders sat down at the other end, and Grandma sat beside him. [in a clear, steady voice, firmly] Go to bed, ball! he said, [calmly] and he gave it a hard push.',
+    '[calmly] The ball started to roll, fast and far down the hall. [surprised] Bump! [calmly] It hit the wall and bounced back, and Anders stopped it with both hands.',
+    '[in a clear, steady voice, firmly] You need a bigger push! said Anders, [calmly] and he pushed as hard as he could. [surprised] Bump! [playful] This time it rolled right back past him, and Grandma caught it.',
+    '[pause] [thoughtful] Grandma handed the ball back, and Anders sat and thought. [in a clear, steady voice, thoughtful] A hard push sends you far, he said. Too far! You hit the wall, and back you come.',
+    '[calmly] So he gave the ball a gentle push. [slowly] It rolled only a little way and stopped in the middle of the hall.',
+    '[calmly] Anders walked up and gave it one more gentle push. [slowly] The ball rolled slowly onto the blue mat and stayed. [in a clear, steady voice, whispering] Good night, ball, whispered Anders, [softly] and Grandma whispered it too.',
+    '[slowly, warmly] A hard push sends a thing far, and a gentle push sends it only a little way.',
+  ],
+};
+// Pass ON (writer W). Waiting for the wind (what-is-the-weather; Fly, kite! until round one's fixes, when one title in each course
+// stopped giving an order to a thing): a boy takes the yellow kite he has to the park with his dad on a sunny day with no wind, and
+// the kite only hangs. His dad says the lesson's fact (a general fact is a grown-up's): a kite needs wind to fly. Gray clouds cover
+// the sky, rain falls, and they walk home under the big umbrella. At the window the boy says the day over, sunny, then cloudy, now
+// rainy, and sees for himself that the weather keeps changing, so he keeps watching; the rain stops, the leaves on the tree shake,
+// and he is the one who reads them: he cannot see the wind, but he can see it blow the leaves, so it is windy now, and he uses his
+// dad's fact himself: so my kite can fly. They go back, and the kite flies. Every weather has the look its lesson gives it and the
+// thing its lesson gives it (the umbrella in the rain, the kite in the wind), in the lesson's own order of a day (sunny, cloudy,
+// rainy, then windy once the rain stops). It is not Tell me about your kite (a red kite on the playground and a question that goes
+// unanswered) nor Why the umbrella? (a story's clues read). Safety: his dad is beside him in every scene, the rain has no thunder
+// or lightning, they walk on the park path, the kite flies over open grass far from trees, wires and roads with his dad holding the
+// string too, and the sun is out of every picture. No line says whose yard or coat, and Emil is a one-off of this story.
+STORIES['what-is-the-weather'] = {
+  about: 'a yellow kite that only hangs on a sunny day, a walk home under the big umbrella, and the leaves that begin to shake outside the window',
+  more: [{ serial: 'S4508', after: 1, alt: 'The boy holding the yellow kite up high in both hands, the kite hanging still with its tail straight down, his dad kneeling beside him and pointing at the still leaves of a tree' }, { serial: 'S4509', after: 2, alt: 'The dad holding the big umbrella over himself and the boy as they walk along the park path, rain falling from gray clouds, the boy hugging his yellow kite' }, { serial: 'S4510', after: 4, alt: 'The boy sitting on a chair at a window with the yellow kite on his lap, leaning close to the glass to watch a tree whose leaves blow to one side, the rain stopped, his dad standing behind him' }, { serial: 'S4511', after: 6, alt: 'The yellow kite flying high above the grass of the park, its long tail streaming out in the wind, the boy and his dad holding the string together' }],
+  title: 'Waiting for the wind', art: 'S4507', cast: [],
+  alt: 'A small boy hugging a yellow kite with a long tail as he walks into a sunny park, his dad walking beside him',
+  words: [
+    'Emil had a yellow kite with a long tail, and Papa took him to the park to fly it. The sun was shining in a blue sky.',
+    'Fly, kite! said Emil, and he held it up high. But the kite only hung there. A kite needs wind to fly, said Papa, and today not one leaf is moving.',
+    'Then gray clouds came and covered the sky. Plip, plop! Rain began to fall, so Papa opened the big umbrella he had brought, and they walked home under it.',
+    'Emil sat at the window with his kite on his lap. First it was sunny, he said. Then it was cloudy, and now it is rainy. The weather keeps changing!',
+    'So he kept watching. Soon the rain stopped, and the leaves on the tree began to shake and flap.',
+    'I cannot see the wind, said Emil, but I can see it blow the leaves. The weather changed again, Papa! It is windy now, so my kite can fly!',
+    'Back to the park they went. Emil held the kite up, and whoosh! The wind lifted it high above the grass, and Papa helped him hold the string.',
+    'The weather can change in one day.',
+  ],
+  audio: [
+    '[warmly] Emil had a yellow kite with a long tail, and Papa took him to the park to fly it. [calmly] The sun was shining in a blue sky.',
+    '[in a bright, eager voice, cheerful] Fly, kite! said Emil, [calmly] and he held it up high. [disappointed] But the kite only hung there. [in a deep, easy voice, kindly] A kite needs wind to fly, said Papa, and today not one leaf is moving.',
+    '[slowly] Then gray clouds came and covered the sky. [playful] Plip, plop! [calmly] Rain began to fall, so Papa opened the big umbrella he had brought, and they walked home under it.',
+    '[calmly] Emil sat at the window with his kite on his lap. [in a bright, eager voice, thoughtful] First it was sunny, he said. Then it was cloudy, and now it is rainy. The weather keeps changing!',
+    '[pause] [thoughtful] So he kept watching. [slowly] Soon the rain stopped, and the leaves on the tree began to shake and flap.',
+    '[in a bright, eager voice, delighted] I cannot see the wind, said Emil, but I can see it blow the leaves. The weather changed again, Papa! It is windy now, so my kite can fly!',
+    '[cheerful] Back to the park they went. [surprised] Emil held the kite up, and whoosh! [warmly] The wind lifted it high above the grass, and Papa helped him hold the string.',
+    '[slowly, warmly] The weather can change in one day.',
+  ],
+};
+// Pass ON (writer W). Mirabel's tree (day-night-seasons; Come back, leaves! until round one's fixes): a girl's favorite tree in the
+// park is losing its orange and red leaves in fall. She tries to put one back on a branch, and it flutters down, and she asks her
+// grandpa if her tree is broken. He says the lesson's facts for where they live (a general fact is a grown-up's, and here keeps it
+// to their place, since seasons are not the same everywhere): no, it is fall, winter comes next, and the tree will be bare, which
+// leaves her holding her red leaf tight. The sun goes down and comes up again, and under the tree the next morning she makes the
+// turn herself: day and night take turns, and the day comes back again and again, so do the leaves come back too? Not these, but
+// new leaves will come (round one's fix: a fallen leaf never goes back on, and the lesson says new leaves), the seasons take turns
+// here too, and she waits through a bare winter to the new leaves of spring and names it a pattern, the lesson's own word and First
+// Steps' Patterns' before it. It is neither the paper tree whose leaves slide in glue (The slippery leaf) nor the bucket of leaves
+// that carries a number (A bucket of leaves). Safety: her grandpa is beside her in every scene, she reaches a low branch on her
+// tiptoes and never climbs, no picture shows a road, the sun is out of every picture, and no line says snow or whose coat. Mirabel
+// is a one-off of this story.
+STORIES['day-night-seasons'] = {
+  about: 'a favorite tree whose orange and red leaves will not go back on, a sun that comes up again in the morning, and tiny new leaves',
+  more: [{ serial: 'S4513', after: 1, alt: 'The girl on her tiptoes holding a red leaf up to a low branch of the big tree, her grandpa watching beside her' }, { serial: 'S4514', after: 4, alt: 'The girl standing under the big tree in the bright morning, pointing up at the blue sky with her red leaf in her other hand, her grandpa beside her' }, { serial: 'S4515', after: 6, alt: 'The big tree standing bare in winter, with no leaves on its branches, the girl and her grandpa standing under it in the cold' }, { serial: 'S4516', after: 7, alt: 'Tiny new green leaves on every branch of the big tree in spring, the girl pointing up at them with a big smile, her grandpa smiling beside her' }],
+  title: 'Mirabel\'s tree', art: 'S4512', cast: [],
+  alt: 'A small girl looking up at a big tree in a park on a fall day, orange and red leaves falling around her, her grandpa standing beside her',
+  words: [
+    'The big tree in the park was Mirabel\'s favorite. One cool fall day, its leaves had turned orange and red, and they were falling.',
+    'Come back, leaves! said Mirabel. She held one up to a low branch, but it fluttered down. Is my tree broken, Grandpa? she asked.',
+    'No, said Grandpa, it is fall. Winter comes here next, and the tree will be bare, with no leaves. Mirabel held her red leaf tight all the way home.',
+    'The sun went down, and the night came. In the morning the sun came up again, and they walked back to the park.',
+    'Mirabel stopped under the tree. Day and night take turns, she said, and the day comes back again and again. Grandpa, do the leaves come back too?',
+    'Not these, said Grandpa, but new leaves will come. The seasons take turns here too. Spring, summer, fall and winter come, and then spring comes again.',
+    'So Mirabel waited. Winter came with cold days, and the tree stood bare.',
+    'Then one spring day, tiny new leaves sat on every branch. Spring came back! said Mirabel. It is a pattern!',
+    'Day and night take turns, and the seasons come in order, again and again.',
+  ],
+  audio: [
+    '[warmly] The big tree in the park was Mirabel\'s favorite. [calmly] One cool fall day, its leaves had turned orange and red, and they were falling.',
+    '[in a soft, wondering voice, calling out] Come back, leaves! said Mirabel. [calmly] She held one up to a low branch, but it fluttered down. [in a soft, wondering voice, worried] Is my tree broken, Grandpa? she asked.',
+    '[in a slow, gentle voice, kindly] No, said Grandpa, it is fall. Winter comes here next, and the tree will be bare, with no leaves. [calmly] Mirabel held her red leaf tight all the way home.',
+    '[slowly] The sun went down, and the night came. [warmly] In the morning the sun came up again, and they walked back to the park.',
+    '[pause] [calmly] Mirabel stopped under the tree. [in a soft, wondering voice, thoughtful] Day and night take turns, she said, and the day comes back again and again. [in a soft, wondering voice, hopeful] Grandpa, do the leaves come back too?',
+    '[in a slow, gentle voice, warmly] Not these, said Grandpa, but new leaves will come. The seasons take turns here too. Spring, summer, fall and winter come, and then spring comes again.',
+    '[calmly] So Mirabel waited. [slowly] Winter came with cold days, and the tree stood bare.',
+    '[warmly] Then one spring day, tiny new leaves sat on every branch. [in a soft, wondering voice, delighted] Spring came back! said Mirabel. It is a pattern!',
+    '[slowly, warmly] Day and night take turns, and the seasons come in order, again and again.',
+  ],
+};
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -13555,6 +13705,12 @@ export const COLOR_PAGES = {
   // small and nothing to eat, no star in front of the moon, and nothing carries a letter or a numeral.
   'look-up-at-the-sky': ['D379', 'A big round sun with short straight rays in the top corner of a bright day sky, two puffy clouds floating beside it and a little grassy hill with one round tree below them, drawn as an outline to color'],
   'sun-moon-clouds-stars': ['D380', 'A night sky over a little house with a pointed roof, a thin curve of the moon high on one side, five big stars spread out across the sky, well away from the moon, and one puffy cloud, drawn as an outline to color'],
+  // Pass ON (engineer E1), Push and pull and Start, stop and turn: pre-K 3's wagon, ball and box on a rug, and pre-K 4's ball rolling across
+  // the grass toward a little brick wall, a toy car nearby. No people, nothing small, no rope or string, no road, and no letter or numeral.
+  'push-and-pull': ['D381', 'A little wagon with a long handle, a big ball and a cardboard box sitting together on a rug, drawn as an outline to color'],
+  'start-stop-turn': ['D382', 'A big ball rolling across the grass toward a little brick wall, three short lines behind it to show it rolling, and a toy car on the grass nearby, drawn as an outline to color'],
+  'what-is-the-weather': ['D383', 'A little house with a pointed roof beside a round tree, two puffy clouds with big raindrops falling from them, and an open umbrella resting tipped on its side on the grass beside a puddle, drawn as an outline to color'],
+  'day-night-seasons': ['D384', 'A big tree in fall with four big leaves falling from it, a little pile of leaves on the grass under it, a bench beside it and one puffy cloud above, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

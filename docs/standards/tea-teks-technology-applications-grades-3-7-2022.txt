@@ -1,0 +1,193 @@
+# Source: Texas Essential Knowledge and Skills for Technology Applications, Grades 3, 5, 6 and 7 (19 TAC §§126.8, 126.10, 126.17 and 126.18)
+# URL: https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-126-8; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-126-10; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-126-17; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-126-18
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), as published in the Texas Administrative Code, Title 19, Part 2, and printed by Cornell Law School's Legal Information Institute
+# Edition: Adopted 2022 (each section's title); in classrooms from 2024-2025
+# Read: 2026-12-22
+# Notes: (1) How it was read: each section's page was downloaded whole by a script (curl through the session's proxy) from Cornell's Legal Information Institute, which prints the Texas Administrative Code as the Texas Secretary of State publishes it, and parsed by its own markup (each paragraph is a block with its designator, (b) or (c), (1), (A), (i)), never through a summarizing reader; no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A lettered student expectation with numbered parts is printed whole on its own line, its parts' designators kept as printed, and each part again on a line of its own, its code ending in the part's numeral (K.2A.i). A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters (ELAR K.4), its words after "The student is expected to" are also a code line under its number alone. (3) Checked a second way: every line was found again, in order, in the page's text read by a plain strip of its markup; and three sections (110.5, 110.24, 112.5) were downloaded again and matched the first download byte for byte. (4) Codes are written as the Technology plans write them, the section number and its paragraph designators; in these sections the knowledge and skills are subsection (c) ((a) is implementation and (b) the introduction), so the codes here read 126.8(c)(4)(A) where the plans have written 126.8(b)(4)(A). No working copy of these sections was kept, so the second reading is note (3)'s alone. (6) Held to TEA's own text (pass ON's fix round, December 22, 2026, after the accuracy read A1 found the mirror's joined words in three plan rows): every line here, the strand headings' too, was found word for word, spaced as printed, in the section's text in the Texas Education Agency's own chapter PDF (ch126a.pdf and ch126b.pdf, https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/), read by pdftotext and tools/teks-pdf-check.mjs (curly quotes read as straight), and every stretch of each section's knowledge and skills in the PDF is in some line here; no line here differed. tests/coverage.test.mjs holds every word here to the words TEA prints (docs/standards/tea-teks-pdf-words.txt) and this file to its digest.
+# Section: 19 Tex. Admin. Code § 126.8 - Technology Applications, Grade 3, Adopted 2022 (Adopted by Texas Register, Volume 47, Number 30, July 29, 2022, TexReg 4521, eff. 8/7/2022)
+# Section: 19 Tex. Admin. Code § 126.10 - Technology Applications, Grade 5, Adopted 2022 (Adopted by Texas Register, Volume 47, Number 30, July 29, 2022, TexReg 4521, eff. 8/7/2022)
+# Section: 19 Tex. Admin. Code § 126.17 - Technology Applications, Grade 6, Adopted 2022 (Adopted by Texas Register, Volume 47, Number 30, July 29, 2022, TexReg 4521, eff. 8/7/2022)
+# Section: 19 Tex. Admin. Code § 126.18 - Technology Applications, Grade 7, Adopted 2022 (Adopted by Texas Register, Volume 47, Number 30, July 29, 2022, TexReg 4521, eff. 8/7/2022)
+## § 126.8 - Technology Applications, Grade 3, Adopted 2022
+## 126.8(c)(1) Computational thinking--foundations. The student explores the core concepts of computational thinking, a set of problem-solving processes that involve decomposition, pattern recognition, abstraction, and algorithms. The student is expected to:
+126.8(c)(1)(A)	decompose story problems into smaller, manageable subproblems and identify a solution to the problems;
+126.8(c)(1)(B)	identify simple and complex patterns in story problems;
+126.8(c)(1)(C)	develop a plan collaboratively and document a plan that outlines specific steps taken to complete a project; and
+126.8(c)(1)(D)	debug simple algorithms (set of procedures) by identifying and removing errors.
+## 126.8(c)(2) Computational thinking--applications. The student applies the fundamentals of computer science. The student is expected to:
+126.8(c)(2)(A)	use variables within a program to store data; and
+126.8(c)(2)(B)	use a design process to create programs that include sequences, loops, and conditionals to express ideas or address a problem.
+## 126.8(c)(3) Creativity and innovation--innovative design process. The student takes an active role in learning by using a design process to solve authentic problems for a local or global audience, using a variety of technologies. The student is expected to:
+126.8(c)(3)(A)	explain the importance of and demonstrate personal skills and behaviors, including metacognition, effective communication, following directions, and mental agility, needed to implement the design process successfully; and
+126.8(c)(3)(B)	apply an appropriate design process using components such as peer and teacher feedback to create new and useful solutions to authentic problems.
+## 126.8(c)(4) Creativity and innovation--emerging technologies. The student demonstrates an understanding that technology is dynamic and impacts different communities. The student is expected to define emerging technologies.
+126.8(c)(4)	define emerging technologies.
+## 126.8(c)(5) Data literacy, management, and representation--collect data. The student uses digital strategies to collect and identify data. The student is expected to:
+126.8(c)(5)(A)	identify and collect numerical data such as the price of goods or temperature; and
+126.8(c)(5)(B)	use various search strategies with adult assistance.
+## 126.8(c)(6) Data literacy, management, and representation--organize, manage, and analyze data. The student uses data to answer questions. The student is expected to analyze data in graphs to identify and discuss trends and inferences.
+126.8(c)(6)	analyze data in graphs to identify and discuss trends and inferences.
+## 126.8(c)(7) Data literacy, management, and representation--communicate and publish results. The student communicates data through the use of digital tools to inform an audience. The student is expected to use digital tools to communicate and publish results to inform an intended audience.
+126.8(c)(7)	use digital tools to communicate and publish results to inform an intended audience.
+## 126.8(c)(8) Digital citizenship--social interactions. The student understands different styles of digital communication and that a student's actions online can have a long-term impact. The student is expected to:
+126.8(c)(8)(A)	define digital footprint;
+126.8(c)(8)(B)	define digital etiquette; and
+126.8(c)(8)(C)	define digital collaboration.
+## 126.8(c)(9) Digital citizenship--ethics and laws. The student recognizes and practices responsible, legal, and ethical behavior while using digital tools and resources. The student is expected to:
+126.8(c)(9)(A)	demonstrate adherence to local acceptable use policy (AUP) that reflects positive social behavior in the digital environment;
+126.8(c)(9)(B)	communicate the purpose of copyright law and identify appropriate and inappropriate uses of digital content and information; and
+126.8(c)(9)(C)	identify the required elements of citations for digital forms of media.
+## 126.8(c)(10) Digital citizenship--privacy, safety, and security. The student practices safe, legal, and ethical digital behaviors to become a socially responsible digital citizen. The student is expected to:
+126.8(c)(10)(A)	demonstrate account safety, including creating a strong password and logging off accounts and devices;
+126.8(c)(10)(B)	describe ways to employ safe practices such as protecting digital identity and avoid online dangers such as accessing unsafe websites or clicking on suspicious links; and
+126.8(c)(10)(C)	discuss cyberbullying and explain how to respond to cyberbullying.
+## 126.8(c)(11) Practical technology concepts--processes. The student engages with technology systems, concepts, and operations. The student is expected to:
+126.8(c)(11)(A)	compare and contrast applications such as word processor, spreadsheet, and presentation tools for relevance to an assigned task; and
+126.8(c)(11)(B)	perform software application functions such as inserting or deleting text, inserting images, and formatting page layout and margins.
+## 126.8(c)(12) Practical technology concepts--skills and tools. The student selects appropriate methods or techniques for an assigned task and identifies and solves simple hardware and software problems using common troubleshooting strategies. The student is expected to:
+126.8(c)(12)(A)	communicate an understanding of terminology related to operating systems and network systems such as internet, intranet, wireless network, short-range wireless technology, and learning management systems;
+126.8(c)(12)(B)	identify where and how to save files such as using appropriate naming conventions and effective file management strategies;
+126.8(c)(12)(C)	demonstrate proper touch keyboarding techniques with accuracy and ergonomic strategies such as correct hand and body positions;
+126.8(c)(12)(D)	identify and practice using keyboard or other input device shortcuts for actions such as copy, paste, undo, or closing windows; and
+126.8(c)(12)(E)	identify minor technical problems with hardware and software and solve the issues with assistance.
+## § 126.10 - Technology Applications, Grade 5, Adopted 2022
+## 126.10(c)(1) Computational thinking--foundations. The student explores the core concepts of computational thinking, a set of problem-solving processes that involve decomposition, pattern recognition, abstraction, and algorithms. The student is expected to:
+126.10(c)(1)(A)	decompose a real-world problem into smaller, manageable subproblems using graphic organizers such as learning maps, concept maps, or other representations of data;
+126.10(c)(1)(B)	identify patterns in real-world problems and make predictions based on the pattern;
+126.10(c)(1)(C)	design and create an outline collaboratively that documents a problem, possible solutions, and an expected timeline for the development of a coded solution; and
+126.10(c)(1)(D)	compare multiple algorithms for the same task and determine which algorithm is the most appropriate for that task.
+## 126.10(c)(2) Computational thinking--applications. The student applies the fundamentals of computer science. The student is expected to:
+126.10(c)(2)(A)	use variables within a program to store and modify data;
+126.10(c)(2)(B)	use a design process to create block-based programs that include sequences, loops, conditionals, and events to solve an everyday problem; and
+126.10(c)(2)(C)	analyze a code and how the code may be reused to develop new or improved programs.
+## 126.10(c)(3) Creativity and innovation--innovative design process. The student takes an active role in learning by using a design process to solve authentic problems for a local or global audience, using a variety of technologies. The student is expected to:
+126.10(c)(3)(A)	explain the importance of and demonstrate personal skills and behaviors, including persistence, effective communication, following directions, mental agility, metacognition, problem solving and questioning, that are needed to implement a design process successfully; and
+126.10(c)(3)(B)	apply an appropriate design process that includes components to generate multiple solutions for an authentic problem and develop original products.
+## 126.10(c)(4) Creativity and innovation--emerging technologies. The student demonstrates an understanding that technology is dynamic and impacts different communities. The student is expected to predict how emerging technologies may impact different communities.
+126.10(c)(4)	predict how emerging technologies may impact different communities.
+## 126.10(c)(5) Data literacy, management, and representation--collect data. The student uses digital strategies to collect and identify data. The student is expected to:
+126.10(c)(5)(A)	identify and collect quantitative and qualitative data with digital tools; and
+126.10(c)(5)(B)	identify keyword(s), Boolean operators, and limiters within provided search strategies.
+## 126.10(c)(6) Data literacy, management, and representation--organize, manage, and analyze data. The student uses data to answer questions. The student is expected to use digital tools to analyze and transform data and make inferences to answer questions.
+126.10(c)(6)	use digital tools to analyze and transform data and make inferences to answer questions.
+## 126.10(c)(7) Data literacy, management, and representation--communicate and publish results. The student communicates data through the use of digital tools to inform an audience. The student is expected to use digital tools to communicate and display data using appropriate visualization to inform an intended audience.
+126.10(c)(7)	use digital tools to communicate and display data using appropriate visualization to inform an intended audience.
+## 126.10(c)(8) Digital citizenship--social interactions. The student understands different styles of digital communication and that a student's actions online can have a long-term impact. The student is expected to:
+126.10(c)(8)(A)	identify the components of a digital footprint such as online activity, game use, or social media platforms;
+126.10(c)(8)(B)	describe appropriate digital etiquette for addressing different audiences such as peers, teachers, and other adults; and
+126.10(c)(8)(C)	apply appropriate digital etiquette for collaborating with different audiences such as peers, teachers, and other adults.
+## 126.10(c)(9) Digital citizenship--ethics and laws. The student recognizes and practices responsible, legal, and ethical behavior while using digital tools and resources. The student is expected to:
+126.10(c)(9)(A)	demonstrate adherence to local acceptable use policy (AUP) and explain the importance of responsible and ethical technology use;
+126.10(c)(9)(B)	describe the purpose of copyright law and the possible consequences for inappropriate use of digital content; and
+126.10(c)(9)(C)	create citations for digital forms of media with assistance.
+## 126.10(c)(10) Digital citizenship--privacy, safety, and security. The student practices safe, legal, and ethical digital behaviors to become a socially responsible digital citizen. The student is expected to:
+126.10(c)(10)(A)	discuss cybersecurity strategies such as using a secured internet connection to protect digital information;
+126.10(c)(10)(B)	discuss how data collection technology is used to track online navigation and identify strategies to maintain digital privacy and security; and
+126.10(c)(10)(C)	discuss and identify how interactions can escalate online and explain ways to stand up to cyberbullying, including advocating for self and others.
+## 126.10(c)(11) Practical technology concepts--processes. The student engages with technology systems, concepts, and operations. The student is expected to:
+126.10(c)(11)(A)	identify file types for text, graphics, and multimedia files; and
+126.10(c)(11)(B)	perform software application functions, including inserting or deleting text and images and formatting tools or options.
+## 126.10(c)(12) Practical technology concepts--skills and tools. The student selects appropriate methods or techniques for an assigned task and identifies and solves simple hardware and software problems using common troubleshooting strategies. The student is expected to:
+126.10(c)(12)(A)	describe and evaluate operating systems, learning management systems, virtual systems, and network systems such as internet, intranet, wireless network, and short-range wireless technology;
+126.10(c)(12)(B)	organize files using appropriate naming conventions and folder structures;
+126.10(c)(12)(C)	demonstrate proper touch keyboarding techniques with increasing speed and accuracy and ergonomic strategies such as correct hand and body positions;
+126.10(c)(12)(D)	demonstrate keyboard or other input device shortcuts with fluency; and
+126.10(c)(12)(E)	use help sources to research application features and solve software issues.
+## § 126.17 - Technology Applications, Grade 6, Adopted 2022
+## 126.17(c)(1) Computational thinking--foundations. The student explores the core concepts of computational thinking, a set of problem-solving processes that involve decomposition, pattern recognition, abstraction, and algorithms. The student is expected to:
+126.17(c)(1)(A)	decompose real-world problems into structured parts by using visual representation;
+126.17(c)(1)(B)	analyze the patterns and sequences found in visual representations such as learning maps, concept maps, or other representations of data;
+126.17(c)(1)(C)	define abstraction and distinguish between generalized information and specific information in the context of solving a problem or completing a task;
+126.17(c)(1)(D)	design a plan collaboratively using visual representation to document a problem, possible solutions, and an expected timeline for the development of a coded solution;
+126.17(c)(1)(E)	analyze different techniques used in debugging and apply them to an algorithm; and
+126.17(c)(1)(F)	analyze the benefits of using iteration (code and sequence repetition) in algorithms.
+## 126.17(c)(2) Computational thinking--applications. The student applies the fundamentals of computer science. The student is expected to:
+126.17(c)(2)(A)	define and label variables that relate to their programming or algorithm; and
+126.17(c)(2)(B)	use a design process to create block-based and text-based programs that include sequences, loops, conditionals, and events to solve an everyday problem.
+## 126.17(c)(3) Creativity and innovation--innovative design process. The student takes an active role in learning by using a design process and creative thinking to develop and evaluate solutions, considering a variety of local and global perspectives. The student is expected to:
+126.17(c)(3)(A)	resolve challenges in design processes independently using goal setting and personal character traits such as demonstrating courage and confidence;
+126.17(c)(3)(B)	discuss and implement a design process using digital tools to compare, contrast, and evaluate student-generated outcomes; and
+126.17(c)(3)(C)	identify how the design process is used in various industries.
+## 126.17(c)(4) Creativity and innovation--emerging technologies. The student demonstrates a thorough understanding of the role of technology throughout history and its impact on societies. The student is expected to:
+126.17(c)(4)(A)	discuss how changes in technology throughout history have impacted various areas of study;
+126.17(c)(4)(B)	discuss how global trends impact the development of technology; and
+126.17(c)(4)(C)	transfer current knowledge to the learning of newly encountered technologies.
+## 126.17(c)(5) Data literacy, management, and representation--collect data. The student uses advanced digital strategies to collect and represent data. The student is expected to:
+126.17(c)(5)(A)	demonstrate how data can be represented in Boolean expression; and
+126.17(c)(5)(B)	discuss and use advanced search strategies, including keywords, Boolean operators, and limiters.
+## 126.17(c)(6) Data literacy, management, and representation--organize, manage, and analyze data. The student uses digital tools to transform data, make inferences, and predictions. The student is expected to use digital tools to transform data in order to identify and discuss trends and make inferences.
+126.17(c)(6)	use digital tools to transform data in order to identify and discuss trends and make inferences.
+## 126.17(c)(7) Data literacy, management, and representation--communicate and publish results. The student creates digital products to communicate data to an audience for an intended purpose. The student is expected to use digital tools to communicate and display data from a product or process to inform an intended audience.
+126.17(c)(7)	use digital tools to communicate and display data from a product or process to inform an intended audience.
+## 126.17(c)(8) Digital citizenship--social interactions. The student understands different styles of digital communication and that a student's actions online can have a long-term impact. The student is expected to:
+126.17(c)(8)(A)	identify the impact of a digital footprint;
+126.17(c)(8)(B)	create formal and informal digital communications using appropriate digital etiquette; and
+126.17(c)(8)(C)	collaborate on digital platforms such as recording a video conference presentation using appropriate formal and informal digital etiquette.
+## 126.17(c)(9) Digital citizenship--ethics and laws. The student recognizes and practices responsible, legal, and ethical behavior while using digital tools and resources. The student is expected to:
+126.17(c)(9)(A)	adhere to local acceptable use policy (AUP) and practice safe, ethical, and positive online behaviors;
+126.17(c)(9)(B)	discuss and define intellectual property and associated terms, including copyright law, permission, fair use, creative commons, open source, and public domain;
+126.17(c)(9)(C)	create citations and cite sources for a variety of digital forms of intellectual property; and
+126.17(c)(9)(D)	describe how information can be exaggerated or misrepresented online.
+## 126.17(c)(10) Digital citizenship--privacy, safety, and security. The student practices safe, legal, and ethical digital behaviors to become a socially responsible digital citizen. The student is expected to:
+126.17(c)(10)(A)	identify real-world cybersecurity problems such as phishing, malware, password attacks, identity theft, and hacking; and
+126.17(c)(10)(B)	identify various methods of cyberbullying such as harassment, impersonation, and cyberstalking.
+## 126.17(c)(11) Practical technology concepts--processes. The student evaluates and selects appropriate methods or techniques for an independent project and identifies and solves common hardware and software problems using troubleshooting strategies. The student is expected to create and design files in various formats such as text, graphics, video, and audio files.
+126.17(c)(11)	create and design files in various formats such as text, graphics, video, and audio files.
+## 126.17(c)(12) Practical technology concepts--skills and tools. The student leverages technology systems, concepts, and operations to produce digital artifacts. The student is expected to:
+126.17(c)(12)(A)	apply appropriate technology terminology such as cloud applications, input, output, and basic programming;
+126.17(c)(12)(B)	identify effective file management strategies such as file naming conventions, local and remote locations, backup, hierarchy, folder structure, file conversion, tags, and emerging digital organizational strategies;
+126.17(c)(12)(C)	select and use the appropriate platform and tools to complete a specific task or project;
+126.17(c)(12)(D)	demonstrate improvement in speed and accuracy as measured by words per minute when applying correct keyboarding techniques;
+126.17(c)(12)(E)	select and use appropriate shortcuts within applications;
+126.17(c)(12)(F)	use help sources to research application features and solve software issues;
+126.17(c)(12)(G)	identify types of local and remote data storage such as cloud architecture or local server; and
+126.17(c)(12)(H)	use productivity tools found in spread sheet, word processing, and publication applications to create digital artifacts such as reports, graphs, and charts.
+## § 126.18 - Technology Applications, Grade 7, Adopted 2022
+## 126.18(c)(1) Computational thinking--foundations. The student explores the core concepts of computational thinking, a set of problem-solving processes that involve decomposition, pattern recognition, abstraction, and algorithms. The student is expected to:
+126.18(c)(1)(A)	decompose real-world problems into structured parts using flowcharts;
+126.18(c)(1)(B)	analyze the patterns and sequences found in flowcharts;
+126.18(c)(1)(C)	identify abstraction and analyze how an algorithm the student created can be generalized to solve additional problems;
+126.18(c)(1)(D)	design a plan collaboratively using flowcharts to document a problem, possible solutions, and an expected timeline for the development of a coded solution;
+126.18(c)(1)(E)	analyze different techniques used in debugging and apply them to an algorithm; and
+126.18(c)(1)(F)	analyze the benefits of using iteration (code and sequence repetition) in algorithms.
+## 126.18(c)(2) Computational thinking--applications. The student applies the fundamentals of computer science. The student is expected to:
+126.18(c)(2)(A)	manipulate and rename variables and describe different data types; and
+126.18(c)(2)(B)	use a software design process to create text-based programs with nested loops that address different subproblems within a real-world context.
+## 126.18(c)(3) Creativity and innovation--innovative design process. The student takes an active role in learning by using a design process and creative thinking to develop and evaluate solutions, considering a variety of local and global perspectives. The student is expected to:
+126.18(c)(3)(A)	resolve challenges in design processes independently using goal setting and personal character traits such as demonstrating responsibility and advocating for self appropriately;
+126.18(c)(3)(B)	discuss and implement a design process that includes planning and selecting digital tools to develop and refine a prototype or model through trial and error; and
+126.18(c)(3)(C)	identify how the design process is used in various industries.
+## 126.18(c)(4) Creativity and innovation--emerging technologies. The student demonstrates a thorough understanding of the role of technology throughout history and its impact on societies. The student is expected to:
+126.18(c)(4)(A)	explain how changes in technology throughout history have impacted various areas of study;
+126.18(c)(4)(B)	explain how global trends impact the development of technology; and
+126.18(c)(4)(C)	transfer current knowledge to the learning of newly encountered technologies.
+## 126.18(c)(5) Data literacy, management, and representation--collect data. The student uses advanced digital strategies to collect and represent data. The student is expected to:
+126.18(c)(5)(A)	demonstrate how data can be represented in a binary number systems; and
+126.18(c)(5)(B)	evaluate advanced search strategies, including keywords, Boolean operators, and limiters.
+## 126.18(c)(6) Data literacy, management, and representation--organize, manage, and analyze data. The student uses digital tools to transform data, make inferences, and predictions. The student is expected to use digital tools in order to transform data to analyze trends and make inferences and predictions.
+126.18(c)(6)	use digital tools in order to transform data to analyze trends and make inferences and predictions.
+## 126.18(c)(7) Data literacy, management, and representation--communicate and publish results. The student creates digital products to communicate data to an audience for an intended purpose. The student is expected to use digital tools to communicate and display data from a product or process to inform or persuade an intended audience.
+126.18(c)(7)	use digital tools to communicate and display data from a product or process to inform or persuade an intended audience.
+## 126.18(c)(8) Digital citizenship--social interactions. The student understands different styles of digital communication and that a student's actions online can have a long-term impact. The student is expected to:
+126.18(c)(8)(A)	classify actions as having a positive or negative effect on a digital footprint;
+126.18(c)(8)(B)	create and revise formal and informal communications using a feedback process and appropriate digital etiquette; and
+126.18(c)(8)(C)	collaborate on digital platforms such as recording a video conference presentation using appropriate formal and informal digital etiquette.
+## 126.18(c)(9) Digital citizenship--ethics and laws. The student recognizes and practices responsible, legal, and ethical behavior while using digital tools and resources. The student is expected to:
+126.18(c)(9)(A)	adhere to local acceptable use policy (AUP) and practice and model safe, ethical, and positive online behaviors;
+126.18(c)(9)(B)	explain the importance of intellectual property laws, including the benefits of protection for content owners, and the consequences of violating these laws;
+126.18(c)(9)(C)	create citations and cite sources for a variety of digital forms of intellectual property; and
+126.18(c)(9)(D)	evaluate how various types of media, including social media, and technology can be used to exaggerate and misrepresent information.
+## 126.18(c)(10) Digital citizenship--privacy, safety, and security. The student practices safe, legal, and ethical digital behaviors to become a socially responsible digital citizen. The student is expected to:
+126.18(c)(10)(A)	describe and model ways to protect oneself from real-world cybersecurity attacks; and
+126.18(c)(10)(B)	analyze the negative impacts of cyberbullying on the victim and the bully.
+## 126.18(c)(11) Practical technology concepts--processes. The student evaluates and selects appropriate methods or techniques for an independent project and identifies and solves common hardware and software problems using troubleshooting strategies. The student is expected to choose a variety of digital tools to create, share, and communicate digital artifacts.
+126.18(c)(11)	choose a variety of digital tools to create, share, and communicate digital artifacts.
+## 126.18(c)(12) Practical technology concepts--skills and tools. The student leverages technology systems, concepts, and operations to produce digital artifacts. The student is expected to:
+126.18(c)(12)(A)	demonstrate proficiency in the appropriate use of technology terminology in projects through team collaboration and communication;
+126.18(c)(12)(B)	demonstrate effective file management strategies such as file naming conventions, local and remote locations, backup, hierarchy, folder structure, file conversion, tags, and emerging digital organizational strategies with assistance;
+126.18(c)(12)(C)	select and use appropriate platform and tools, including selecting and using software or hardware for a defined task;
+126.18(c)(12)(D)	demonstrate improvement in speed and accuracy as measured by words per minute when applying correct keyboarding techniques;
+126.18(c)(12)(E)	select and use appropriate shortcuts within applications;
+126.18(c)(12)(F)	research and test potential solutions to solve hardware and software problems;
+126.18(c)(12)(G)	use a variety of types of local and remote data storage to store or share data such as cloud architecture or local server; and
+126.18(c)(12)(H)	select and use productivity tools found in spread sheet, word processing, and publication applications to create digital artifacts such as reports, graphs, and charts with increasing complexity.

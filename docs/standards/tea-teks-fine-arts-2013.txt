@@ -1,0 +1,259 @@
+# Source: Texas Essential Knowledge and Skills for Fine Arts: Art, kindergarten, grade 3, grade 4, Middle School 1 and Level I (19 TAC §§117.102, 117.111, 117.114, 117.202 and 117.302), and Music, kindergarten, grade 1, grade 3, Middle School 1 and Music Studies (§§117.103, 117.106, 117.112, 117.208 and 117.314)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch117a.pdf; https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch117b.pdf; https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch117c.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted 2013 (each section's title); no newer edition adopted
+# Read: 2026-12-22
+# Notes: (1) How it was read: every section's knowledge and skills was read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A), (i); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Read a second way: the same sections were downloaded whole from Cornell Law School's Legal Information Institute (www.law.cornell.edu/regulations/texas/), parsed by its page's own markup, and compared line by line: every line agrees word for word but two (the accent of "solfège" in 117.208(c)(1)(B) and 117.314(c)(1)(B), dropped on the mirror). (4) tools/teks-pdf-check.mjs finds every line here in TEA's PDF and every stretch of each section's knowledge and skills in some line here. (5) Codes are written by section and paragraph, 117.111(b)(1)(A). The knowledge and skills are subsection (b) for kindergarten to grade 5 and (c) from middle school up.
+# Section: 19 Tex. Admin. Code § 117.102 - Art, Kindergarten, Adopted 2013 (The provisions of this §117.102 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.103 - Music, Kindergarten, Adopted 2013 (The provisions of this §117.103 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.106 - Music, Grade 1, Adopted 2013 (The provisions of this §117.106 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.111 - Art, Grade 3, Adopted 2013 (The provisions of this §117.111 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.112 - Music, Grade 3, Adopted 2013 (The provisions of this §117.112 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.114 - Art, Grade 4, Adopted 2013 (The provisions of this §117.114 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.202 - Art, Middle School 1, Adopted 2013 (The provisions of this §117.202 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.208 - Music, Middle School 1, Adopted 2013 (The provisions of this §117.208 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.302 - Art, Level I (One Credit), Adopted 2013 (The provisions of this §117.302 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.314 - Music Studies (One Credit), Adopted 2013 (The provisions of this §117.314 adopted to be effective July 28, 2013, 38 TexReg 4575; amended to be effective August 1, 2020, 45 TexReg 1709)
+## § 117.102 - Art, Kindergarten, Adopted 2013
+## 117.102(b)(1) Foundations: observation and perception. The student develops and expands visual literacy skills using critical thinking, imagination, and the senses to observe and explore the world by learning about, understanding, and applying the elements of art, principles of design, and expressive qualities. The student uses what the student sees, knows, and has experienced as sources for examining, understanding, and creating artworks. The student is expected to:
+117.102(b)(1)(A)	gather information from subjects in the environment using the senses; and
+117.102(b)(1)(B)	identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment.
+## 117.102(b)(2) Creative expression. The student communicates ideas through original artworks using a variety of media with appropriate skills. The student expresses thoughts and ideas creatively while challenging the imagination, fostering reflective thinking, and developing disciplined effort and progressive problem-solving skills. The student is expected to:
+117.102(b)(2)(A)	create artworks using a variety of lines, shapes, colors, textures, and forms;
+117.102(b)(2)(B)	arrange components intuitively to create artworks; and
+117.102(b)(2)(C)	use a variety of materials to develop manipulative skills while engaging in opportunities for exploration through drawing, painting, printmaking, constructing artworks, and sculpting, including modeled forms.
+## 117.102(b)(3) Historical and cultural relevance. The student demonstrates an understanding of art history and culture by analyzing artistic styles, historical periods, and a variety of cultures. The student develops global awareness and respect for the traditions and contributions of diverse cultures. The student is expected to:
+117.102(b)(3)(A)	identify simple subjects expressed in artworks;
+117.102(b)(3)(B)	share ideas about personal experiences such as family and friends and develop awareness and sensitivity to differing experiences and opinions through artwork;
+117.102(b)(3)(C)	identify the uses of art in everyday life; and
+117.102(b)(3)(D)	relate visual art concepts to other disciplines.
+## 117.102(b)(4) Critical evaluation and response. The student responds to and analyzes artworks of self and others, contributing to the development of lifelong skills of making informed judgments and reasoned evaluations. The student is expected to:
+117.102(b)(4)(A)	express ideas about personal artworks or portfolios;
+117.102(b)(4)(B)	express ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers; and
+117.102(b)(4)(C)	compile collections of artwork such as physical artwork, electronic images, sketchbooks, or portfolios for the purposes of self-evaluations or exhibitions.
+## § 117.103 - Music, Kindergarten, Adopted 2013
+## 117.103(b)(1) Foundations: music literacy. The student describes and analyzes musical sound. The student is expected to:
+117.103(b)(1)(A)	identify the differences between the five voices, including singing, speaking, inner, whispering, and calling voices;
+117.103(b)(1)(B)	identify the timbre of adult and child singing voices;
+117.103(b)(1)(C)	identify the timbre of instrument families;
+117.103(b)(1)(D)	identify same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; and
+117.103(b)(1)(E)	identify beat, rhythm, and simple two-tone or three-tone melodies using iconic representation.
+## 117.103(b)(2) Creative expression. The student performs a varied repertoire of developmentally appropriate music in informal or formal settings. The student is expected to:
+117.103(b)(2)(A)	sing or play classroom instruments independently or in groups;
+117.103(b)(2)(B)	sing songs or play classroom instruments from diverse cultures and styles independently or in groups;
+117.103(b)(2)(C)	move alone or with others to a varied repertoire of music using gross and fine locomotor and non-locomotor movement;
+117.103(b)(2)(D)	perform simple partwork, including beat versus rhythm; and
+117.103(b)(2)(E)	perform music using louder/softer and faster/slower.
+## 117.103(b)(3) Historical and cultural relevance. The student examines music in relation to history and cultures. The student is expected to:
+117.103(b)(3)(A)	sing songs and play musical games, including rhymes, folk music, and seasonal music; and
+117.103(b)(3)(B)	identify simple interdisciplinary concepts related to music.
+## 117.103(b)(4) Critical evaluation and response. The student listens to, responds to, and evaluates music and musical performances. The student is expected to:
+117.103(b)(4)(A)	identify and demonstrate appropriate audience behavior during live or recorded performances;
+117.103(b)(4)(B)	identify steady beat in musical performances; and
+117.103(b)(4)(C)	compare same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances.
+## § 117.106 - Music, Grade 1, Adopted 2013
+## 117.106(b)(1) Foundations: music literacy. The student describes and analyzes musical sound and reads, writes, and reproduces music notation. The student is expected to:
+117.106(b)(1)(A)	identify the known five voices and adult/children singing voices;
+117.106(b)(1)(B)	identify visually and aurally the instrument families;
+117.106(b)(1)(C)	use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano; and
+117.106(b)(1)(D)	identify and label repetition and contrast in simple songs such as ab, aaba, or abac patterns.
+## 117.106(b)(2) Foundations: music literacy. The student reads, writes, and reproduces music notation. Technology and other tools may be used to read, write, and reproduce musical examples. The student is expected to:
+117.106(b)(2)(A)	read, write, and reproduce rhythmic patterns, including quarter note/paired eighth notes and quarter; and
+117.106(b)(2)(B)	read, write, and reproduce melodic patterns, including three tones from the pentatonic scale.
+## 117.106(b)(3) Creative expression. The student performs a varied repertoire of developmentally appropriate music in informal or formal settings. The student is expected to:
+117.106(b)(3)(A)	sing tunefully or play classroom instruments, including rhythmic and melodic patterns, independently or in groups;
+117.106(b)(3)(B)	sing songs or play classroom instruments from diverse cultures and styles, independently or in groups;
+117.106(b)(3)(C)	move alone or with others to a varied repertoire of music using gross and fine locomotor and non-locomotor movement;
+117.106(b)(3)(D)	perform simple part work, including beat versus rhythm, rhythmic ostinato, and vocal exploration; and
+117.106(b)(3)(E)	perform music using tempo, including allegro/largo, and dynamics, including forte/piano.
+## 117.106(b)(4) Creative expression. The student creates and explores new musical ideas. The student is expected to:
+117.106(b)(4)(A)	create short, rhythmic patterns using known rhythms;
+117.106(b)(4)(B)	create short, melodic patterns using known pitches; and
+117.106(b)(4)(C)	explore new musical ideas using singing voice and classroom instruments.
+## 117.106(b)(5) Historical and cultural relevance. The student examines music in relation to history and cultures. The student is expected to:
+117.106(b)(5)(A)	sing songs and play musical games, including rhymes, patriotic events, folk music, and seasonal music;
+117.106(b)(5)(B)	identify steady beat in short musical excerpts from various periods or times in history and diverse cultures; and
+117.106(b)(5)(C)	identify simple interdisciplinary concepts relating to music.
+## 117.106(b)(6) Critical evaluation and response. The student listens to, responds to, and evaluates music and musical performances. The student is expected to:
+117.106(b)(6)(A)	identify and demonstrate appropriate audience behavior during live or recorded performances;
+117.106(b)(6)(B)	recognize known rhythmic and melodic elements in simple aural examples using known terminology;
+117.106(b)(6)(C)	distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; and
+117.106(b)(6)(D)	respond verbally or through movement to short musical examples.
+## § 117.111 - Art, Grade 3, Adopted 2013
+## 117.111(b)(1) Foundations: observation and perception. The student develops and expands visual literacy skills using critical thinking, imagination, and the senses to observe and explore the world by learning about, understanding, and applying the elements of art, principles of design, and expressive qualities. The student uses what the student sees, knows, and has experienced as sources for examining, understanding, and creating artworks. The student is expected to:
+117.111(b)(1)(A)	explore ideas from life experiences about self, peers, family, school, or community and from the imagination as sources for original works of art;
+117.111(b)(1)(B)	use appropriate vocabulary when discussing the elements of art, including line, shape, color, texture, form, space, and value, and the principles of design, including emphasis, repetition/pattern, movement/rhythm, contrast/variety, balance, proportion, and unity; and
+117.111(b)(1)(C)	discuss the elements of art as building blocks and the principles of design as organizers of works of art.
+## 117.111(b)(2) Creative expression. The student communicates ideas through original artworks using a variety of media with appropriate skills. The student expresses thoughts and ideas creatively while challenging the imagination, fostering reflective thinking, and developing disciplined effort and progressive problem solving skills. The student is expected to:
+117.111(b)(2)(A)	integrate ideas drawn from life experiences to create original works of art;
+117.111(b)(2)(B)	create compositions using the elements of art and principles of design; and
+117.111(b)(2)(C)	produce drawings; paintings; prints; sculpture, including modeled forms; and other art forms such as ceramics, fiber art, constructions, mixed media, installation art, digital art and media, and photographic imagery using a variety of materials.
+## 117.111(b)(3) Historical and cultural relevance. The student demonstrates an understanding of art history and culture by analyzing artistic styles, historical periods, and a variety of cultures. The student develops global awareness and respect for the traditions and contributions of diverse cultures. The student is expected to:
+117.111(b)(3)(A)	identify simple main ideas expressed in artworks from various times and places;
+117.111(b)(3)(B)	compare and contrast artworks created by historical and contemporary men and women, making connections to various cultures;
+117.111(b)(3)(C)	connect art to career opportunities for positions such as architects, animators, cartoonists, engineers, fashion designers, film makers, graphic artists, illustrators, interior designers, photographers, and web designers; and
+117.111(b)(3)(D)	investigate the connections of visual art concepts to other disciplines.
+## 117.111(b)(4) Critical evaluation and response. The student responds to and analyzes artworks of self and others, contributing to the development of lifelong skills of making informed judgments and reasoned evaluations. The student is expected to:
+117.111(b)(4)(A)	evaluate the elements of art, principles of design, or expressive qualities in artworks of self, peers, and historical and contemporary artists;
+117.111(b)(4)(B)	use methods such as oral response or artist statements to identify main ideas found in collections of artworks created by self, peers, and major historical or contemporary artists in real or virtual portfolios, galleries, or art museums; and
+117.111(b)(4)(C)	compile collections of personal artworks such as physical artworks, electronic images, sketchbooks, or portfolios for purposes of self assessment or exhibition.
+## § 117.112 - Music, Grade 3, Adopted 2013
+## 117.112(b)(1) Foundations: music literacy. The student describes and analyzes musical sound. The student is expected to:
+117.112(b)(1)(A)	categorize and explain a variety of musical sounds, including those of children and adult voices;
+117.112(b)(1)(B)	categorize and explain a variety of musical sounds, including those of woodwind, brass, string, percussion, and instruments from various cultures;
+117.112(b)(1)(C)	use known music symbols and terminology referring to rhythm; melody; timbre; form; tempo; and dynamics, including mezzo piano and mezzo forte, to identify musical sounds presented aurally; and
+117.112(b)(1)(D)	identify and label small and large musical forms such as abac, AB, and ABA presented aurally in simple songs and larger works.
+## 117.112(b)(2) Foundations: music literacy. The student reads, writes, and reproduces music notation using a system. Technology and other tools may be used to read, write, and reproduce musical examples. The student is expected to:
+117.112(b)(2)(A)	read, write, and reproduce rhythmic patterns using standard notation, including four sixteenth notes, whole notes, whole rests, and previously learned note values in 2/4 and 4/4 meters as appropriate;
+117.112(b)(2)(B)	read, write, and reproduce extended pentatonic melodic patterns using standard staff notation; and
+117.112(b)(2)(C)	identify new and previously learned music symbols and terms referring to tempo and dynamics, including mezzo piano and mezzo forte.
+## 117.112(b)(3) Creative expression. The student performs a varied repertoire of developmentally appropriate music in informal or formal settings. The student is expected to:
+117.112(b)(3)(A)	sing or play classroom instruments with accurate intonation and rhythm independently or in groups;
+117.112(b)(3)(B)	sing or play a varied repertoire of music such as American folk songs and folk songs representative of local cultures independently or in groups;
+117.112(b)(3)(C)	move alone or with others to a varied repertoire of music using gross motor, fine motor, locomotor, and non-locomotor skills and integrated movement such as hands and feet moving together;
+117.112(b)(3)(D)	perform simple part work, including rhythmic and melodic ostinati, derived from known repertoire; and
+117.112(b)(3)(E)	interpret through performance new and previously learned music symbols and terms referring to tempo and dynamics, including mezzo piano and mezzo forte.
+## 117.112(b)(4) Creative expression. The student creates and explores new musical ideas within specified guidelines. The student is expected to:
+117.112(b)(4)(A)	create rhythmic phrases through improvisation or composition;
+117.112(b)(4)(B)	create melodic phrases through improvisation or composition; and
+117.112(b)(4)(C)	create simple accompaniments through improvisation or composition.
+## 117.112(b)(5) Historical and cultural relevance. The student examines music in relation to history and cultures. The student is expected to:
+117.112(b)(5)(A)	perform a varied repertoire of songs, movement, and musical games representative of American and local cultures;
+117.112(b)(5)(B)	identify music from diverse genres, styles, periods, and cultures; and
+117.112(b)(5)(C)	identify the relationships between music and interdisciplinary concepts.
+## 117.112(b)(6) Critical evaluation and response. The student listens to, responds to, and evaluates music and musical performances. The student is expected to:
+117.112(b)(6)(A)	exhibit audience etiquette during live and recorded performances;
+117.112(b)(6)(B)	recognize known rhythmic and melodic elements in aural examples using appropriate vocabulary;
+117.112(b)(6)(C)	identify specific musical events in aural examples such as changes in timbre, form, tempo, or dynamics using appropriate vocabulary;
+117.112(b)(6)(D)	respond verbally and through movement to short musical examples; and
+117.112(b)(6)(E)	describe a variety of compositions and formal or informal musical performances using specific music vocabulary.
+## § 117.114 - Art, Grade 4, Adopted 2013
+## 117.114(b)(1) Foundations: observation and perception. The student develops and expands visual literacy skills using critical thinking, imagination, and the senses to observe and explore the world by learning about, understanding, and applying the elements of art, principles of design, and expressive qualities. The student uses what the student sees, knows, and has experienced as sources for examining, understanding, and creating artworks. The student is expected to:
+117.114(b)(1)(A)	explore and communicate ideas drawn from life experiences about self, peers, family, school, or community and from the imagination as sources for original works of art;
+117.114(b)(1)(B)	use appropriate vocabulary when discussing the elements of art, including line, shape, color, texture, form, space, and value, and the principles of design, including emphasis, repetition/pattern, movement/rhythm, contrast/variety, balance, proportion, and unity; and
+117.114(b)(1)(C)	discuss the elements of art as building blocks and the principles of design as organizers of works of art.
+## 117.114(b)(2) Creative expression. The student communicates ideas through original artworks using a variety of media with appropriate skills. The student expresses thoughts and ideas creatively while challenging the imagination, fostering reflective thinking, and developing disciplined effort and progressive problem-solving skills. The student is expected to:
+117.114(b)(2)(A)	integrate ideas drawn from life experiences to create original works of art;
+117.114(b)(2)(B)	create compositions using the elements of art and principles of design; and
+117.114(b)(2)(C)	produce drawings; paintings; prints; sculpture, including modeled forms; and other art forms such as ceramics, fiber art, constructions, mixed media, installation art, digital art and media, and photographic imagery using a variety of art media and materials.
+## 117.114(b)(3) Historical and cultural relevance. The student demonstrates an understanding of art history and culture by analyzing artistic styles, historical periods, and a variety of cultures. The student develops global awareness and respect for the traditions and contributions of diverse cultures. The student is expected to:
+117.114(b)(3)(A)	compare content in artworks for various purposes such as the role art plays in reflecting life, expressing emotions, telling stories, or documenting history and traditions;
+117.114(b)(3)(B)	compare purpose and content in artworks created by historical and contemporary men and women, making connections to various cultures;
+117.114(b)(3)(C)	connect art to career opportunities for positions such as architects, animators, cartoonists, engineers, fashion designers, film makers, graphic artists, illustrators, interior designers, photographers, and web designers; and
+117.114(b)(3)(D)	investigate connections of visual art concepts to other disciplines.
+## 117.114(b)(4) Critical evaluation and response. The student responds to and analyzes artworks of self and others, contributing to the development of lifelong skills of making informed judgments and reasoned evaluations. The student is expected to:
+117.114(b)(4)(A)	evaluate the elements of art, principles of design, intent, or expressive qualities in artworks of self, peers, and historical and contemporary artists;
+117.114(b)(4)(B)	use methods such as written or oral response or artist statements to identify emotions found in collections of artworks created by self, peers, and major historical or contemporary artists in real or virtual portfolios, galleries, or art museums; and
+117.114(b)(4)(C)	compile collections of personal artworks for purposes of self-assessment or exhibition such as physical artworks, electronic images, sketchbooks, or portfolios.
+## § 117.202 - Art, Middle School 1, Adopted 2013
+## 117.202(c)(1) Foundations: observation and perception. The student develops and expands visual literacy skills using critical thinking, imagination, and the senses to observe and explore the world by learning about, understanding, and applying the elements of art, principles of design, and expressive qualities. The student uses what the student sees, knows, and has experienced as sources for examining, understanding, and creating original artworks. The student is expected to:
+117.202(c)(1)(A)	identify and illustrate concepts from direct observation, original sources, personal experiences, and communities such as family, school, cultural, local, regional, national, and international;
+117.202(c)(1)(B)	understand and apply the elements of art, including line, shape, color, texture, form, space, and value, as the fundamentals of art in personal artworks using art vocabulary appropriately;
+117.202(c)(1)(C)	understand and apply the principles of design, including emphasis, repetition/pattern, movement/rhythm, contrast/variety, balance, proportion, and unity, in personal artworks using art vocabulary appropriately; and
+117.202(c)(1)(D)	discuss the expressive properties of artworks such as appropriation, meaning, narrative, message, and symbol using art vocabulary accurately.
+## 117.202(c)(2) Creative expression. The student communicates ideas through original artworks using a variety of media with appropriate skills. The student expresses thoughts and ideas creatively while challenging the imagination, fostering reflective thinking, and developing disciplined effort and progressive problem-solving skills. The student is expected to:
+117.202(c)(2)(A)	create original artworks based on direct observations, original sources, personal experiences, and the community;
+117.202(c)(2)(B)	apply the art-making process to solve problems and generate design solutions; and
+117.202(c)(2)(C)	produce artworks, including drawings, paintings, prints, sculptures/modeled forms, ceramics, fiber art, photographic imagery, and digital art and media, using a variety of materials.
+## 117.202(c)(3) Historical and cultural relevance. The student demonstrates an understanding of art history and culture by analyzing artistic styles, historical periods, and a variety of cultures. The student develops global awareness and respect for the traditions and contributions of diverse cultures. The student is expected to:
+117.202(c)(3)(A)	identify the influence of historical and political events in artworks;
+117.202(c)(3)(B)	identify examples of art that convey universal themes such as beliefs, cultural narrative, life cycles, the passage of time, identity, conflict, and cooperation;
+117.202(c)(3)(C)	explain the relationships that exist between societies and their art and architecture; and
+117.202(c)(3)(D)	explore career and avocational opportunities in art such as various design, museum, and fine arts fields.
+## 117.202(c)(4) Critical evaluation and response. The student responds to and analyzes artworks of self and others, contributing to the development of the lifelong skills of making informed judgments and reasoned evaluations. The student is expected to:
+117.202(c)(4)(A)	create written or oral responses to artwork using appropriate art vocabulary;
+117.202(c)(4)(B)	analyze original artworks using a method of critique such as describing the artwork, analyzing the way it is organized, interpreting the artist's intention, and evaluating the success of the artwork;
+117.202(c)(4)(C)	develop a portfolio;
+117.202(c)(4)(D)	investigate and explore original artworks in a variety of venues outside of the classroom such as museums, galleries, or community art; and
+117.202(c)(4)(E)	understand and demonstrate proper exhibition etiquette.
+## § 117.208 - Music, Middle School 1, Adopted 2013
+## 117.208(c)(1) Foundations: music literacy. The student describes and analyzes music and musical sound. The student explores fundamental skills appropriate for a developing young musician. The student is expected to:
+117.208(c)(1)(A)	experience and explore exemplary musical examples using technology and available live performances;
+117.208(c)(1)(B)	describe tonal and rhythmic musical elements using standard terminology such as instrumentation, voicing, intervals, solfège, absolute note names, rhythmic values, and counting systems;
+117.208(c)(1)(C)	describe musical elements of rhythm, including whole notes, half notes, quarter notes, paired and single eighth notes, sixteenth notes, corresponding rests, and meter, including 2/4, 3/4, and 4/4, using standard terminology;
+117.208(c)(1)(D)	identify musical forms presented aurally and through music notation such as binary, ternary, phrasic, rondo, and theme and variations; and
+117.208(c)(1)(E)	explore health and wellness concepts related to musical practice such as body mechanics, hearing protection, vocal health, hydration, and appropriate hygienic practice.
+## 117.208(c)(2) Foundations: music literacy. The student reads and writes music notation using an established system for rhythm and melody. The student is expected to:
+117.208(c)(2)(A)	identify music symbols and terms referring to notation, including repeat sign; dynamics, including crescendo, decrescendo, piano, and forte; tempi, including accelerando, ritardando, moderato, and allegro; and articulations, including staccato and legato;
+117.208(c)(2)(B)	notate meter, rhythm, pitch, and dynamics using standard symbols in a handwritten or computer-generated format;
+117.208(c)(2)(C)	create rhythmic phrases using known rhythms and melodic phrases using known pitches at an appropriate level of difficulty within an established system of notation;
+117.208(c)(2)(D)	read music notation using appropriate cognitive and kinesthetic responses such as inner hearing, silent fingering, shadow bowing, or Curwen hand signs; and
+117.208(c)(2)(E)	sight read unison and homophonic music using the appropriate clef in a minimum of two keys and three meters, including 2/4, 3/4, and 4/4.
+## 117.208(c)(3) Creative expression. The student demonstrates musical artistry by singing or playing an instrument, alone and in groups, performing a variety of unison, homophonic, and polyphonic repertoire. The student makes music at an appropriate level of difficulty and performs in a variety of genres from notation and by memory. The student is expected to:
+117.208(c)(3)(A)	demonstrate, alone and in groups, characteristic vocal or instrumental timbre;
+117.208(c)(3)(B)	perform music alone and in groups, demonstrating appropriate physical fundamental techniques such as hand position, bowing, embouchure, articulation, and posture;
+117.208(c)(3)(C)	perform independently and expressively, with accurate intonation and rhythm, developing fundamental skills and appropriate solo, small ensemble, and large ensemble performance techniques;
+117.208(c)(3)(D)	perform independently and expressively a varied repertoire of music representing various styles and cultures;
+117.208(c)(3)(E)	sight-read independently and expressively, with accurate intonation and rhythm, demonstrating fundamental skills and appropriate solo, small ensemble, and large ensemble performance techniques in known keys and rhythms;
+117.208(c)(3)(F)	interpret music symbols and terms referring to keys; clefs; dynamics, including crescendo, decrescendo, piano, and forte; tempi, including accelerando and ritardando; and articulations, including staccato and legato, appropriately when performing; and
+117.208(c)(3)(G)	create rhythmic phrases using known rhythms and melodic phrases using known pitches at an appropriate level of difficulty.
+## 117.208(c)(4) Historical and cultural relevance. The student relates music to history, culture, and the world. The student is expected to:
+117.208(c)(4)(A)	perform music representative of diverse cultures, including American and Texas heritage;
+117.208(c)(4)(B)	describe written and aurally presented music representative of diverse styles, periods, and cultures;
+117.208(c)(4)(C)	identify relationships of music concepts to other academic disciplines such as the relationship between music and mathematics, literature, history, and the sciences; and
+117.208(c)(4)(D)	describe music-related vocations and avocations.
+## 117.208(c)(5) Critical evaluation and response. The student listens to, responds to, and evaluates music and musical performance in both formal and informal settings. The student is expected to:
+117.208(c)(5)(A)	demonstrate appropriate concert and stage etiquette as an informed, actively involved listener and performer during live and recorded performances in a variety of settings;
+117.208(c)(5)(B)	identify criteria for listening to and evaluating musical performances;
+117.208(c)(5)(C)	describe processes and select the tools for self-evaluation and personal artistic improvement such as critical listening and individual and group performance recordings;
+117.208(c)(5)(D)	evaluate the quality and effectiveness of musical performances by comparing them to exemplary models; and
+117.208(c)(5)(E)	demonstrate appropriate cognitive and kinesthetic responses to music and musical performances.
+## § 117.302 - Art, Level I (One Credit), Adopted 2013
+## 117.302(c)(1) Foundations: observation and perception. The student develops and expands visual literacy skills using critical thinking, imagination, and the senses to observe and explore the world by learning about, understanding, and applying the elements of art, principles of design, and expressive qualities. The student uses what the student sees, knows, and has experienced as sources for examining, understanding, and creating original artwork. The student is expected to:
+117.302(c)(1)(A)	consider concepts and ideas from direct observation, original sources, experiences, and imagination for original artwork;
+117.302(c)(1)(B)	identify and understand the elements of art, including line, shape, color, texture, form, space, and value, as the fundamentals of art in personal artwork;
+117.302(c)(1)(C)	identify and understand the principles of design, including emphasis, repetition/pattern, movement/rhythm, contrast/variety, balance, proportion, and unity, in personal artwork; and
+117.302(c)(1)(D)	make judgments about the expressive properties such as content, meaning, message, and metaphor of artwork using art vocabulary accurately.
+## 117.302(c)(2) Creative expression. The student communicates ideas through original artwork using a variety of media with appropriate skills. The student expresses thoughts and ideas creatively while challenging the imagination, fostering reflective thinking, and developing disciplined effort and progressive problem-solving skills. The student is expected to:
+117.302(c)(2)(A)	use visual solutions to create original artwork by problem solving through direct observation, original sources, experiences, narrations, and imagination;
+117.302(c)(2)(B)	communicate a variety of applications for design solutions;
+117.302(c)(2)(C)	use an understanding of copyright and public domain to appropriate imagery constituting the main focal point of original artwork when working from images rather than direct observation or imagination;
+117.302(c)(2)(D)	create original artwork to communicate thoughts, feelings, ideas, or impressions;
+117.302(c)(2)(E)	collaborate to create original works of art; and
+117.302(c)(2)(F)	demonstrate effective use of art media and tools in drawing, painting, printmaking, sculpture, ceramics, fiber art, design, and digital art and media.
+## 117.302(c)(3) Historical and cultural relevance. The student demonstrates an understanding of art history and culture by analyzing artistic styles, historical periods, and a variety of cultures. The student develops global awareness and respect for the traditions and contributions of diverse cultures. The student is expected to:
+117.302(c)(3)(A)	compare and contrast historical and contemporary styles while identifying general themes and trends;
+117.302(c)(3)(B)	describe general characteristics in artwork from a variety of cultures, which might also include personal identity and heritage;
+117.302(c)(3)(C)	collaborate on community-based art projects; and
+117.302(c)(3)(D)	compare and contrast career and avocational opportunities in art.
+## 117.302(c)(4) Critical evaluation and response. The student responds to and analyzes the artworks of self and others, contributing to the development of the lifelong skills of making informed judgments and reasoned evaluations. The student is expected to:
+117.302(c)(4)(A)	interpret, evaluate, and justify artistic decisions in artwork by self, peers, and other artists such as that in museums, local galleries, art exhibits, and websites;
+117.302(c)(4)(B)	evaluate and analyze artwork using a verbal or written method of critique such as describing the artwork, analyzing the way it is organized, interpreting the artist's intention, and evaluating the success of the artwork;
+117.302(c)(4)(C)	construct a physical or electronic portfolio by evaluating and analyzing personal original artwork to provide evidence of learning; and
+117.302(c)(4)(D)	select and analyze original artwork, portfolios, and exhibitions to form precise conclusions about formal qualities, historical and cultural contexts, intentions, and meanings.
+## § 117.314 - Music Studies (One Credit), Adopted 2013
+## 117.314(c)(1) Foundations: music literacy. The student describes and analyzes music and musical sounds. The student develops organizational skills, engages in problem solving, and explores the properties and capabilities of various musical idioms. The student is expected to:
+117.314(c)(1)(A)	experience and explore exemplary musical examples using technology and available live performances;
+117.314(c)(1)(B)	identify and describe melodic and harmonic parts when listening to and performing music using a melodic reading system such as solfège, numbers, letter names, note names, or scale degrees;
+117.314(c)(1)(C)	define concepts of music notation, intervals, and chord structure using appropriate terminology;
+117.314(c)(1)(D)	define concepts of rhythm and meter using appropriate terminology and counting system;
+117.314(c)(1)(E)	explore elements of music such as rhythm, meter, melody, harmony, key, expression markings, texture, form, dynamics, and timbre through literature selected for performance; and
+117.314(c)(1)(F)	apply health and wellness concepts related to music practice such as body mechanics, hearing protection, vocal health, hydration, and appropriate hygienic practices.
+## 117.314(c)(2) Foundations: music literacy. The student reads and notates music using an appropriate notation system. The student is expected to:
+117.314(c)(2)(A)	read notation systems or manipulate sounds as appropriate to the course of study;
+117.314(c)(2)(B)	read and notate or record and produce music that incorporates rhythmic patterns in simple, compound, and asymmetric meters as appropriate;
+117.314(c)(2)(C)	interpret music symbols and expressive terms referring to concepts such as dynamics, tempo, and articulation as appropriate;
+117.314(c)(2)(D)	demonstrate cognitive skills, including observance of key signature and modalities, while studying or producing music at an appropriate level of difficulty; and
+117.314(c)(2)(E)	demonstrate music-making skills such as appropriate use of technology in recording, notating, editing, manipulating, arranging, Standard Motion Picture Time Encryption (SMPT), and emergent technologies.
+## 117.314(c)(3) Creative expression. The student, individually and in groups, makes music of an appropriate level of difficulty in a variety of genres from notation, recording, or by memory as appropriate. The student is expected to:
+117.314(c)(3)(A)	demonstrate, create, or apply characteristic sounds appropriate for the genre;
+117.314(c)(3)(B)	create, examine, or perform a repertoire of music representing a variety of styles, including those from diverse cultures;
+117.314(c)(3)(C)	demonstrate understanding of correct articulation and rhythmic accuracy;
+117.314(c)(3)(D)	demonstrate understanding of correct dynamics and phrasing;
+117.314(c)(3)(E)	demonstrate understanding of correct intonation; and
+117.314(c)(3)(F)	exhibit and explain appropriate performance techniques for formal and informal concerts or recording sessions.
+## 117.314(c)(4) Creative expression. The student creates original music within specified guidelines. The student is expected to:
+117.314(c)(4)(A)	create original musical phrases; and
+117.314(c)(4)(B)	notate or record original musical phrases.
+## 117.314(c)(5) Historical and cultural relevance. The student relates music to history, culture, and the world. The student is expected to:
+117.314(c)(5)(A)	compare and contrast music by genre, style, culture, and historical period;
+117.314(c)(5)(B)	identify music-related vocations and avocations;
+117.314(c)(5)(C)	identify and describe the uses of music in societies and cultures;
+117.314(c)(5)(D)	identify and explore the relationship between music and other academic disciplines;
+117.314(c)(5)(E)	identify and explore the impact of technologies, ethical issues, and economic factors on music, musicians, and performances; and
+117.314(c)(5)(F)	identify and explore tools for college and career preparation such as social media applications, repertoire lists, and audition and interview techniques.
+## 117.314(c)(6) Critical evaluation and response. The student listens to, responds to, and evaluates music and musical performance in formal and informal settings. The student is expected to:
+117.314(c)(6)(A)	practice informed concert etiquette as a performer and an audience member during live and recorded performances in a variety of settings;
+117.314(c)(6)(B)	design and apply criteria for making informed judgments regarding the quality and effectiveness of musical performances;
+117.314(c)(6)(C)	develop processes for self-evaluation and select tools for personal artistic improvement such as critical listening and individual and group performance recordings; and
+117.314(c)(6)(D)	evaluate musical performances by comparing them to exemplary models.

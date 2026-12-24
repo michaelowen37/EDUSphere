@@ -88,13 +88,15 @@ import { readFileSync, readdirSync, statSync, existsSync, mkdtempSync, mkdirSync
 import { join, basename } from 'node:path'; import { homedir, tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 
-// Anthropic's API prices in dollars per million tokens (platform.claude.com/docs/en/about-claude/pricing, read November 11, 2026):
+// Anthropic's API prices in dollars per million tokens (platform.claude.com/docs/en/about-claude/pricing, read November 11, 2026, and Opus 5.6's and Sonnet 5.6's rows on December 22, 2026, each priced as its 5.5 is):
 // base input, a cache write kept 5 minutes, one kept an hour, a cache read, and output. A model's id is matched by its start. Haiku 5.5
 // alone is priced by prompt length: "a request whose prompt is over 100,000 tokens pays higher prices", its prompt counting "all of its
 // input tokens, including cache reads and cache writes" (long, below); the others are priced alike at every length.
 export const PRICES = [
   { model: 'claude-fable-5-2', name: 'Fable 5.2', input: 8, write5m: 10, write1h: 16, read: 0.2, output: 40 },
+  { model: 'claude-opus-5-6', name: 'Opus 5.6', input: 4, write5m: 5, write1h: 8, read: 0.2, output: 20 },
   { model: 'claude-opus-5-5', name: 'Opus 5.5', input: 4, write5m: 5, write1h: 8, read: 0.2, output: 20 },
+  { model: 'claude-sonnet-5-6', name: 'Sonnet 5.6', input: 2, write5m: 2.5, write1h: 4, read: 0.1, output: 10 },
   { model: 'claude-sonnet-5-5', name: 'Sonnet 5.5', input: 2, write5m: 2.5, write1h: 4, read: 0.1, output: 10 },
   { model: 'claude-haiku-5-5', name: 'Haiku 5.5', input: 0.1, write5m: 0.125, write1h: 0.2, read: 0.01, output: 0.5,
     long: { over: 100000, input: 0.5, write5m: 0.625, write1h: 1, read: 0.05, output: 2.5 } },

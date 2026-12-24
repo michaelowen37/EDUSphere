@@ -185,8 +185,13 @@ month.
 
 ## Where the material comes from
 
-Every module maps to published standards, and that map is a test in the codebase
-that fails while any standard in a grade marked ready has no module. The frameworks:
+Every module maps to published standards, and that map is a test in the codebase that
+fails while any standard in a grade marked ready has no module. Since pass ON every
+content standard of the Texas sections that the kindergarten to grade 12 plans cite is
+listed, in the plan of its own subject or in the elective that teaches it: grade 1's
+money standards, for example, are in the Business and Economics plans. A standard that
+no lesson teaches yet shows as not yet covered. Most process standards, the ways of
+working that every lesson practices, are left off the list. The frameworks:
 
 - **Texas**: the Texas Essential Knowledge and Skills (TEKS) for kindergarten to 12,
   and the Texas Prekindergarten Guidelines for pre-K, quoted since pass MR as the 2027
@@ -288,7 +293,8 @@ the code held 781 lessons in 122 courses across fifteen subjects, from pre-K 3 t
 college, each lesson with its own story. Pre-K 3 to grade 1 are being built to the full
 published standard first and then painted and recorded, so young learners can test; each
 grade after that is deepened when its review comes. The map in `src/curriculum.mjs` is
-the work list, and docs/EARMARKS.md lists every standard still waiting for a lesson.
+the work list, and names every Texas standard of its courses that still waits for a lesson
+(node tools/teks-plans.mjs --waiting prints them); docs/EARMARKS.md holds the notes on them.
 
 Next: letter tracing with a finger, the spoken two-voice reflection for the youngest
 children, placement checks, a class-wide report ranking who needs help most, and

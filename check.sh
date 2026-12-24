@@ -128,6 +128,13 @@ step "6b/13 updating a folder from a delivered zip" /tmp/edu_up.txt && { node te
 step "7/13 build" && { ./build.sh || failed; }
 step "8/13 render smoke" /tmp/edu_s.txt && { npx tsx tests/render.smoke.test.mjs 2>&1 | grep -E "^(PASS|FAIL)" | tail -1 | tee /tmp/edu_s.txt; grep -q "^PASS" /tmp/edu_s.txt || failed; }
 step "9/13 syntax" /tmp/edu_x.txt && { tsc --noEmit --allowJs --jsx preserve --target es2022 --module esnext --moduleResolution bundler dist/edusphere-prototype.jsx 2>&1 | grep -v "Cannot find module 'react'" | tee /tmp/edu_x.txt; [ -s /tmp/edu_x.txt ] && failed; }
+# Every name the built file uses is one it declares (pass ON's final read): a rename had left the papers pop-up calling a helper that
+# lives on another screen, and the page crashed for an educator with two papers waiting while the syntax step passed. The same compiler
+# is asked to check names too, and only its two messages for a name it cannot find count; everything else it says of plain JavaScript is
+# left aside. The first line proves the check itself: a made file with one unknown name must be caught.
+step "9b/13 no name used that nothing declares" /tmp/edu_nm.txt && { names() { tsc --noEmit --allowJs --checkJs --jsx preserve --target es2022 --module esnext --moduleResolution bundler "$1" 2>&1 | grep -E "error TS(2304|2552):"; }
+  d=$(mktemp -d); echo 'const f = (n) => countLine(n); f(1);' > "$d/plant.js"; names "$d/plant.js" > /dev/null && planted=caught || planted=missed; rm -r "$d"; found=$(names dist/edusphere-prototype.jsx); [ -z "$found" ] || echo "$found"
+  echo "names: $([ -z "$found" ] && echo 'none unknown' || echo 'an unknown name above'), the planted one $planted" | tee /tmp/edu_nm.txt; [ -z "$found" ] && [ "$planted" = caught ] || failed; }
 # The click-through keeps its whole log in /tmp/edu_click_through.log, so a failure can be read in full (pass HC).
 # Its timeout was 720 seconds from pass KU (on a one-CPU sandbox the 308 checks took 539 seconds and the old 480 killed a passing
 # run at check 271; the timeout is there to catch a hang, not a slow machine). In pass MT the 354 checks took about eleven and a

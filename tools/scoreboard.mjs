@@ -67,6 +67,16 @@ function mapCell(cell) {
 // move; the self-test's made marks hold the reading.
 const markPasses = (text) => [...String(text).matchAll(/(?:^|Earlier: )([A-Z]{2})\b/g)].map((x) => x[1]);
 
+// ---------- Grade 1's gaps the plan cannot show ----------
+// Each of E8 to E11 waits for codes of one subject. Since pass ON the plan (src/curriculum.mjs) lists the codes no lesson teaches as rows
+// that wait, so the standards map and the coverage test show them. This names each earmark still waiting whose subject's grade 1 plan has
+// no waiting row at all: there the plan reads as complete and is not, as all four did until pass ON. It asks only whether a row waits,
+// never which codes, since an earmark can name an older edition's codes than its plan (E10's, social studies).
+const G1_SUBJECTS = { E8: ['Reading', 'Writing'], E9: ['Science'], E10: ['History'], E11: ['Music'] };
+function hiddenGaps(grade1, waitingBySubject) {
+  return grade1.filter((r) => r.waiting && !G1_SUBJECTS[r.id].some((s) => waitingBySubject[s] > 0)).map((r) => r.id);
+}
+
 // ---------- One tree's numbers ----------
 async function treeNumbers(root) {
   const earmarksText = readFileSync(join(root, 'docs/EARMARKS.md'), 'utf8');
@@ -113,9 +123,10 @@ async function treeNumbers(root) {
   const done = rows.filter((r) => isDone(r.status)).map((r) => r.id);
   // The plan's own count (src/curriculum.mjs's coverageReport, as tests/coverage.test.mjs prints it): a code counts as covered once
   // any lesson names it, in part included, so it runs ahead of the map's whole count; Head Start's goals sit under CCSS for pre-K.
-  const plan = {};
+  const plan = {}; const g1PlanWaiting = {};
   try {
     const C = await import(pathToFileURL(join(root, 'src/curriculum.mjs')).href);
+    for (const e of C.CURRICULUM.filter((x) => x.grade === '1')) g1PlanWaiting[e.subject] = (g1PlanWaiting[e.subject] || 0) + e.standards.filter((st) => st.framework === 'TEKS' && !st.moduleIds.length).length;
     for (const fw of ['TEKS', 'CCSS']) {
       for (const r of C.coverageReport(L.MODULES, fw).rows) {
         if (!BAND.includes(r.grade) || r.total === 0) continue;
@@ -124,7 +135,7 @@ async function treeNumbers(root) {
       }
     }
   } catch (e) { /* an older tree without coverageReport: the plan's line is left out */ }
-  return { prek, domains, grades, grade1, plan, earmarks: { total: rows.length, done, open: rows.length - done.length, ids: rows.map((r) => r.id) } };
+  return { prek, domains, grades, grade1, g1Hidden: hiddenGaps(grade1, g1PlanWaiting), plan, earmarks: { total: rows.length, done, open: rows.length - done.length, ids: rows.map((r) => r.id) } };
 }
 
 // ---------- The report ----------
@@ -148,9 +159,8 @@ function report(now, base) {
   out.push('Grade 1 earmarks: ' + now.grade1.map((r) => `${r.id} ${r.codes} codes ${r.waiting ? 'waiting' : 'done'}`).join(', '));
   const planKeys = Object.keys(now.plan);
   if (planKeys.length) out.push('The plan\'s count, any lesson naming a code (in part included; CCSS holds Head Start\'s goals for pre-K): ' + planKeys.map((k) => `${k.replace(/^1 /, 'G1 ')} ${now.plan[k].covered}/${now.plan[k].total}`).join(', '));
-  // The plan's grade 1 rows list only the codes a lesson teaches, so a full count there while E8 to E11 wait is not grade 1 finished.
-  const g1Plan = now.plan['1 TEKS'];
-  if (g1Plan && g1Plan.covered === g1Plan.total && g1Waiting > 0) out.push(`Note: the plan's grade 1 rows count ${g1Plan.covered}/${g1Plan.total}, but they leave out the ${g1Waiting} codes E8 to E11 still wait for, so tests/coverage.test.mjs cannot see grade 1's gaps.`);
+  // An earmark that waits while its subject's plan shows nothing waiting is said here, so a full count is never read as grade 1 finished.
+  if (now.g1Hidden.length) out.push(`Note: ${now.g1Hidden.join(', ')} still ${now.g1Hidden.length === 1 ? 'waits' : 'wait'} for lessons, but grade 1's plan has no waiting row in ${now.g1Hidden.flatMap((id) => G1_SUBJECTS[id]).join(', ')}, so the standards map and tests/coverage.test.mjs cannot show those gaps.`);
   out.push(`Earmarks: ${now.earmarks.done.length} done, ${now.earmarks.open} open, of ${now.earmarks.total}`);
   return out.join('\n');
 }
@@ -187,6 +197,22 @@ async function selfTest(here) {
     const mods = L.MODULES.filter((m) => (L.getCourse(m.courseId) || {}).grade === g); const courses = new Set(mods.map((m) => m.courseId)).size;
     ok(`grade ${g}'s ${now.grades[g].lessons} lessons in ${now.grades[g].courses} courses are MODULES' own count by each lesson's course`, mods.length > 0 && now.grades[g].lessons === mods.length && now.grades[g].courses === courses, { tool: now.grades[g], lessons: mods.length, courses });
   }
+  // Grade 1's hidden gaps, on made rows: a waiting earmark whose subject has a waiting row is seen; one whose subject has none, or no
+  // plan at all, is named; one that is done is not; and either of E8's two subjects is enough.
+  { const rows = [{ id: 'E8', waiting: true }, { id: 'E9', waiting: true }, { id: 'E10', waiting: true }, { id: 'E11', waiting: false }];
+    ok('an earmark that waits while its subject\'s grade 1 plan has no waiting row is named, and no other', same(hiddenGaps(rows, { Reading: 0, Writing: 2, Science: 0, Music: 0 }), ['E9', 'E10']) && same(hiddenGaps(rows, { Reading: 1, Science: 3, History: 1 }), []), hiddenGaps(rows, { Reading: 0, Writing: 2, Science: 0, Music: 0 })); }
+  // The same, through the plan and the report (pass ON's reads, B2's finding 10): the check above holds the rule on made counts, and this
+  // one holds how a tree's counts are made and that the note is printed. The made plan's grade 1 Reading has one Texas row with a lesson and
+  // one row of the other framework waiting, so E8 waits unseen; its grade 1 Science has no Texas row waiting while grade 2's has, so E9
+  // does too; its grade 1 History has one waiting, so E10 is seen; and E11 is done.
+  { const gap = mkdtempSync(join(tmpdir(), 'scoreboard gaps ')); const row = (framework, moduleIds) => ({ framework, code: 'made', text: 'Made.', moduleIds });
+    try { mkdirSync(join(gap, 'docs', 'standards'), { recursive: true }); mkdirSync(join(gap, 'src')); symlinkSync(join(here, 'src', 'logic.mjs'), join(gap, 'src', 'logic.mjs'));
+      const plans = [{ grade: '1', subject: 'Reading', standards: [row('TEKS', ['made']), row('CCSS', [])] }, { grade: '1', subject: 'Science', standards: [row('TEKS', ['made'])] }, { grade: '2', subject: 'Science', standards: [row('TEKS', [])] }, { grade: '1', subject: 'History', standards: [row('TEKS', [])] }];
+      writeFileSync(join(gap, 'src', 'curriculum.mjs'), `export const CURRICULUM = ${JSON.stringify(plans)};\nexport const coverageReport = () => ({ rows: [] });\n`);
+      writeFileSync(join(gap, 'docs', 'EARMARKS.md'), ['# Earmarks (made)', '', ...['E8', 'E9', 'E10'].map((id) => `| ${id} | made | made | 1.2A | Waits |`), '| E11 | made | made | 1.2A | Done |', ''].join('\n'));
+      const g = await treeNumbers(gap); const note = report(g, null).split('\n').filter((l) => l.startsWith('Note: ')); const mine = report(now, null).split('\n').some((l) => l.startsWith('Note: '));
+      ok('on a made tree, an earmark hidden by its grade 1 plan is found from that plan\'s own waiting Texas rows and said in the report\'s note, and this tree\'s report prints the note only when it has one', same(g.g1Hidden, ['E8', 'E9']) && note.length === 1 && note[0].startsWith('Note: E8, E9 still wait for lessons') && mine === (now.g1Hidden.length > 0), { hidden: g.g1Hidden, note });
+    } finally { rmSync(gap, { recursive: true, force: true }); } }
   // The made tree.
   const dir = mkdtempSync(join(tmpdir(), 'scoreboard selftest '));
   try {
@@ -238,4 +264,4 @@ if (process.argv[1] && process.argv[1].endsWith('scoreboard.mjs')) {
   }
 }
 
-export { treeNumbers, report, prekCodes, mapCell, isDone };
+export { treeNumbers, report, prekCodes, mapCell, isDone, hiddenGaps };

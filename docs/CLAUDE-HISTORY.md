@@ -948,3 +948,9 @@ CLAUDE.md's line in its reading order and its Commands line, changed in pass OL 
 Then `src/logic.mjs`, then `src/ui.jsx`, then the tests. Run the fast tests a change touches after it, and `./check.sh`, which takes about four hours, once a pass's first build is in and again at its end.
 - `./check.sh` — runs everything (rules tests, curriculum coverage, build, render smoke, syntax, the browser tests). Must end with `ALL CHECKS PASSED`. It takes about four hours (245 minutes in pass OF's run), so start it detached, as part two's Running check.sh line says, once a pass's first build is in and again at its end, run the fast tests a change touches after each change, and paste its last line.
 <!-- CLAUDE.md lines as pass OK left them, before pass OL changed them, word for word: end -->
+
+CLAUDE-PART-2.md's line Accuracy first, then new material (Mikey, 2026-10-04, pass JZ) changed in pass ON under Mikey's standing word of pass NG on CLAUDE.md, as the social studies plans and their lessons' sources lines moved to the TEKS Adopted 2026 (RULES-AUDIT section 5's row on a standard labeled by its newest adopted edition; EARMARKS L46), as pass OM left it, word for word:
+
+<!-- CLAUDE-PART-2.md line as pass OM left it, before pass ON changed it, word for word: begin -->
+- Accuracy first, then new material (Mikey, 2026-10-04, pass JZ): the review of what exists comes before any new course; standards no lesson teaches go in docs/EARMARKS.md, the one list since pass KD, and are built after each grade's review (RULES-AUDIT section 10; Mikey's answer to Q48), pre-K 3's and pre-K 4's together before kindergarten. Kindergarten to grade 8 social studies cite 19 TAC §§113.11 to 113.20, Adopted 2022, until they move to the 2026 TEKS, the newest edition (Q153 and Q154).
+<!-- CLAUDE-PART-2.md line as pass OM left it, before pass ON changed it, word for word: end -->

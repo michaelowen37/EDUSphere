@@ -289,6 +289,19 @@ function WholeNames({ text, names }) {
   const pattern = new RegExp(`(${list.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g');
   return <>{String(text).split(pattern).map((part, i) => (i % 2 ? <span key={i} data-whole-name="" style={{ whiteSpace: 'nowrap' }}>{part}</span> : <React.Fragment key={i}>{wholeHyphens(part)}</React.Fragment>))}</>;
 }
+// A standard's code as a page prints it (pass ON, the screen read): kept on one line with its "(in part)", since "113.26(d)(3)" had
+// ended one line and "(E)" begun the next. CodeList is a run of them with commas, as the transcript and the student report print a
+// finished lesson's codes; codes is logic's standardsTaught.
+function CodeWord({ code, part = false }) { return <span data-code="" style={{ whiteSpace: 'nowrap' }}>{code}{part ? ' (in part)' : ''}</span>; }
+function CodeList({ codes }) { return <>{codes.map((c, i) => <React.Fragment key={c.code}>{i ? ', ' : ''}<CodeWord code={c.code} part={c.part} /></React.Fragment>)}</>; }
+// "In part" held on one line wherever the map prints it (pass ON): a count had ended one line on "in" and begun the next with "part".
+function InPartHeld({ text }) { return <>{String(text).split(/(\bin part\b)/i).map((w, i) => (i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{w}</span> : w))}</>; }
+// A standard's own words as the map and the story book print them (pass ON): an equation stays on one line (logic's wholeEquations), and
+// so does a hyphenated word of 22 letters or fewer, since "y-intercept" had broken after its hyphen. A longer one may wrap.
+function StandardWords({ text }) { return <>{wholeEquations(text).split(/(\S+-\S+)/).map((w, i) => (i % 2 && w.length <= 22 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{w}</span> : w))}</>; }
+// The note on codes ahead of the classroom (curriculum's newerEditionNote) and the one on what in part means, as every page prints
+// them: a school year ("2030-2031") stays on one line, and the last line never holds one word alone.
+function CodesNote({ text, ...rest }) { return <span {...rest}>{lastTwoTogether(wholeHyphens(text), text)}</span>; }
 const linkBtn = themed(() => ({ background: 'none', border: 'none', color: C.green, fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', fontSize: 15, cursor: 'pointer', padding: '6px 0', textDecoration: 'underline' }));
 // Cards are solid, so stars show only in the open space between them and never behind text.
 const cardLink = themed(() => ({ ...linkBtn, marginRight: 12 }));
@@ -3485,6 +3498,172 @@ function OM6Sky({ show = '', size = 110, tile = false, paper = false }) {
     </svg>
   );
 }
+// Pushes and pulls (pass ON, engineer E1: Push and pull and Start, stop and turn), drawn by the app from on1Scene in logic.mjs, so every
+// thing, hand, foot and arrow is where that one rule puts it: a side view of a floor, the thing on it (a red ball, a blue ball, a cardboard
+// box, a red wagon with its handle at its front, a teal toy car facing the way it goes), a hand flat on the thing for a push or holding its
+// rope, handle or string for a pull, a foot for a kick, two hands in a rolling ball's way for a catch, a brick wall, a dashed mark where a
+// pushed thing began (round for a ball, square for a box), and a green arrow over a thing that moves, pointing the way it goes, with three short lines trailing behind it. The
+// hand is the feeling faces' yellow on a blue sleeve, as Show how many's hands are (OE3_HAND_YELLOW, OE3_SLEEVE), so no child's own skin
+// is the one drawn. The room behind them is pale in both themes, so everything in it is outlined in dark
+// ink (a light rim there lost the wagon's handle on a dark tile), and only the scene's frame, e, turns light on a dark answer tile.
+const ON1UI_INK = OH1_INK; const ON1UI_RIM = OH1_RIM;
+const ON1UI_FILL = { room: '#F3EDE1', floor: '#E2CFA6', ball: '#E4473B', stripe: '#FFFFFF', blue: '#3D7DD8', box: '#C9975A', tape: '#E9C98E', wagon: '#D9473B', wheel: '#3B3B3B', hub: '#C9CED3',
+  car: '#2F9E8F', glass: '#BFE3F7', rope: '#8B5A2B', arrow: '#2E8B57', trail: '#6B7280', brick: '#B5543C', mortar: '#E8D9C4', mark: '#8A7F6E', shoe: '#E4473B', sole: '#FFFFFF', pants: '#3E5C99' };
+// One piece drawn. A piece with a side faces it: a hand or a foot on the left of a thing has its arm or its leg running off to the left.
+const on1uiPieces = (sc, e, sw) => sc.pieces.map((p, i) => {
+  const F = ON1UI_FILL;
+  if (p.what === 'floor') return <g key={i} data-on1="floor"><rect x="0" y={p.y} width={p.w} height={sc.h - p.y} fill={F.floor} /><path d={`M0 ${p.y} L${p.w} ${p.y}`} stroke={e} strokeWidth={sw} /></g>;
+  if (p.what === 'thing') { const { t, x, y } = p; const flip = p.face === 'left' ? `translate(${2 * x} 0) scale(-1 1)` : undefined;
+    if (t === 'ball' || t === 'blue') return <g key={i} data-on1="thing" data-on1-thing={t}><circle cx={x} cy={y - 15} r="15" fill={F[t]} stroke={e} strokeWidth={sw} />
+      <path d={`M${x - 15} ${y - 15} Q${x} ${y - 7} ${x + 15} ${y - 15}`} fill="none" stroke={F.stripe} strokeWidth="2.6" opacity="0.85" /><circle cx={x - 6} cy={y - 22} r="3" fill="#FFFFFF" opacity="0.6" /></g>;
+    if (t === 'box') return <g key={i} data-on1="thing" data-on1-thing="box"><rect x={x - 18} y={y - 30} width="36" height="30" rx="1.5" fill={F.box} stroke={e} strokeWidth={sw} />
+      <path d={`M${x - 18} ${y - 24} L${x + 18} ${y - 24}`} stroke={e} strokeWidth={sw * 0.7} /><rect x={x - 4} y={y - 30} width="8" height="6" fill={F.tape} stroke={e} strokeWidth={sw * 0.6} /></g>;
+    if (t === 'wagon') { const pulled = sc.pieces.some((q) => q.what === 'handle');
+      return <g key={i} data-on1="thing" data-on1-thing="wagon" data-on1-face={p.face}><g transform={flip}>
+        {pulled ? null : <path d={`M${x + 23} ${y - 20} L${x + 33} ${y - 36}`} stroke={e} strokeWidth="3" strokeLinecap="round" />}
+        <path d={`M${x - 24} ${y - 28} L${x + 24} ${y - 28} L${x + 22} ${y - 10} L${x - 22} ${y - 10} Z`} fill={F.wagon} stroke={e} strokeWidth={sw} strokeLinejoin="round" />
+        <path d={`M${x - 20} ${y - 22} L${x + 20} ${y - 22}`} stroke="#FFFFFF" strokeWidth="1.8" opacity="0.7" />
+        {[-14, 14].map((dx) => <g key={dx}><circle cx={x + dx} cy={y - 7} r="7" fill={F.wheel} stroke={e} strokeWidth={sw * 0.8} /><circle cx={x + dx} cy={y - 7} r="2.4" fill={F.hub} /></g>)}</g></g>; }
+    return <g key={i} data-on1="thing" data-on1-thing="car" data-on1-face={p.face}><g transform={flip}>
+      <path d={`M${x - 24} ${y - 8} L${x - 24} ${y - 17} Q${x - 22} ${y - 19} ${x - 16} ${y - 19} L${x - 10} ${y - 26} L${x + 8} ${y - 26} L${x + 15} ${y - 19} Q${x + 24} ${y - 18} ${x + 24} ${y - 12} L${x + 24} ${y - 8} Z`} fill={F.car} stroke={e} strokeWidth={sw} strokeLinejoin="round" />
+      <path d={`M${x - 8} ${y - 24} L${x + 6} ${y - 24} L${x + 11} ${y - 19} L${x - 12} ${y - 19} Z`} fill={F.glass} stroke={e} strokeWidth={sw * 0.6} strokeLinejoin="round" />
+      <circle cx={x + 22} cy={y - 14} r="1.8" fill="#FFE680" />
+      {[-13, 13].map((dx) => <g key={dx}><circle cx={x + dx} cy={y - 6.5} r="6.5" fill={F.wheel} stroke={e} strokeWidth={sw * 0.8} /><circle cx={x + dx} cy={y - 6.5} r="2.2" fill={F.hub} /></g>)}</g></g>; }
+  // A hand flat on a thing (a push), seen from its back: three fingers up beside each other, the thumb behind, its front edge on the thing
+  // at x, and the sleeve running off the scene on its side. Two hands (a catch) stand one a little behind the other.
+  if (p.what === 'palm' || p.what === 'palms') { const g = p.side === 'left' ? -1 : 1; const edge = p.side === 'left' ? 0 : sc.w; const X = (d) => p.x + g * d; const ys = p.what === 'palms' ? [p.y - 9, p.y + 3] : [p.y];
+    return <g key={i} data-on1={p.what} data-on1-side={p.side}>{ys.map((y, j) => <g key={j}>
+      <path d={`M${edge} ${y - 1} L${X(12)} ${y - 1} L${X(12)} ${y + 9} L${edge} ${y + 9}`} fill={OE3_SLEEVE} stroke={e} strokeWidth={sw * 0.8} />
+      <path d={`M${X(12)} ${y + 3} L${X(18)} ${y - 6} Q${X(19)} ${y - 10} ${X(15.5)} ${y - 9} L${X(12)} ${y - 5} Z`} fill={OE3_HAND_YELLOW} stroke={e} strokeWidth={sw * 0.7} strokeLinejoin="round" />
+      <path d={`M${X(0)} ${y + 8} L${X(0)} ${y - 11} Q${X(0)} ${y - 14} ${X(2.4)} ${y - 14} Q${X(4.7)} ${y - 14} ${X(4.7)} ${y - 13} Q${X(4.7)} ${y - 16} ${X(7)} ${y - 16} Q${X(9.3)} ${y - 16} ${X(9.3)} ${y - 13} Q${X(9.3)} ${y - 14} ${X(11.6)} ${y - 14} Q${X(14)} ${y - 14} ${X(14)} ${y - 11} L${X(14)} ${y + 8} Q${X(14)} ${y + 11} ${X(11)} ${y + 11} L${X(3)} ${y + 11} Q${X(0)} ${y + 11} ${X(0)} ${y + 8} Z`} fill={OE3_HAND_YELLOW} stroke={e} strokeWidth={sw * 0.8} strokeLinejoin="round" />
+      <path d={`M${X(4.7)} ${y - 13} L${X(4.7)} ${y - 4} M${X(9.3)} ${y - 13} L${X(9.3)} ${y - 4}`} fill="none" stroke={e} strokeWidth={sw * 0.5} strokeLinecap="round" /></g>)}</g>; }
+  // A hand holding the end of a rope, a handle or a string (a pull), its sleeve running off the scene on its side.
+  if (p.what === 'fist') { const g = p.side === 'left' ? -1 : 1; const edge = p.side === 'left' ? 0 : sc.w;
+    return <g key={i} data-on1="fist" data-on1-side={p.side}><path d={`M${edge} ${p.y - 5} L${p.x + g * 6} ${p.y - 5} L${p.x + g * 6} ${p.y + 5} L${edge} ${p.y + 5}`} fill={OE3_SLEEVE} stroke={e} strokeWidth={sw * 0.8} />
+      <rect x={p.x - 7} y={p.y - 7} width="14" height="14" rx="5" fill={OE3_HAND_YELLOW} stroke={e} strokeWidth={sw * 0.8} /><path d={`M${p.x - 4} ${p.y - 2} L${p.x + 4} ${p.y - 2} M${p.x - 4} ${p.y + 2} L${p.x + 4} ${p.y + 2}`} stroke={e} strokeWidth={sw * 0.5} /></g>; }
+  if (p.what === 'rope' || p.what === 'string') { const [ax, ay] = p.from; const [bx, by] = p.to; const sag = p.what === 'rope' ? 6 : 3;
+    return <path key={i} data-on1={p.what} d={`M${ax} ${ay} Q${(ax + bx) / 2} ${Math.max(ay, by) + sag} ${bx} ${by}`} fill="none" stroke={F.rope} strokeWidth={p.what === 'rope' ? 2.8 : 2.2} strokeLinecap="round" />; }
+  if (p.what === 'handle') { const [ax, ay] = p.from; const [bx, by] = p.to; return <path key={i} data-on1="handle" d={`M${ax} ${ay} L${bx} ${by}`} stroke={e} strokeWidth="3" strokeLinecap="round" />; }
+  // A foot (a kick), its toe at x touching the ball, the leg going up and off the scene on its side.
+  if (p.what === 'foot') { const g = p.side === 'left' ? -1 : 1; const x = p.x; const y = p.y;
+    return <g key={i} data-on1="foot" data-on1-side={p.side}><path d={`M${x + g * 8} ${y - 14} L${x + g * 40} ${-2} L${x + g * 56} ${-2} L${x + g * 22} ${y - 14} Z`} fill={F.pants} stroke={e} strokeWidth={sw * 0.8} strokeLinejoin="round" />
+      <path d={`M${x} ${y - 4} Q${x} ${y - 12} ${x + g * 8} ${y - 14} L${x + g * 26} ${y - 16} Q${x + g * 30} ${y - 8} ${x + g * 30} ${y - 4} Z`} fill={F.shoe} stroke={e} strokeWidth={sw} strokeLinejoin="round" />
+      <path d={`M${x} ${y - 4} L${x + g * 30} ${y - 4} L${x + g * 30} ${y} L${x + g * 1} ${y} Z`} fill={F.sole} stroke={e} strokeWidth={sw * 0.8} strokeLinejoin="round" /></g>; }
+  if (p.what === 'arrow') { const g = p.dir === 'right' ? 1 : -1; const head = p.x1 - g * 9;
+    return <path key={i} data-on1="arrow" data-on1-dir={p.dir} d={`M${p.x0} ${p.y - 2.6} L${head} ${p.y - 2.6} L${head} ${p.y - 8} L${p.x1} ${p.y} L${head} ${p.y + 8} L${head} ${p.y + 2.6} L${p.x0} ${p.y + 2.6} Z`} fill={F.arrow} stroke={e} strokeWidth={sw * 0.8} strokeLinejoin="round" />; }
+  if (p.what === 'trail') { const g = p.dir === 'right' ? 1 : -1; return <g key={i} data-on1="trail">{[-7, 0, 7].map((dy) => <path key={dy} d={`M${p.x} ${p.y + dy} L${p.x - g * (dy ? 9 : 13)} ${p.y + dy}`} stroke={F.trail} strokeWidth="2" strokeLinecap="round" />)}</g>; }
+  if (p.what === 'wall') return <g key={i} data-on1="wall"><rect x={p.x} y="40" width={p.w} height={ON1_FLOOR - 40} fill={F.brick} stroke={e} strokeWidth={sw} />
+    {[54, 68, 82].map((y) => <path key={y} d={`M${p.x} ${y} L${p.x + p.w} ${y}`} stroke={F.mortar} strokeWidth="1.4" />)}
+    {[40, 54, 68, 82].map((y, j) => <path key={`v${y}`} d={`M${p.x + (j % 2 ? 8 : 16)} ${y} L${p.x + (j % 2 ? 8 : 16)} ${y + 14}`} stroke={F.mortar} strokeWidth="1.4" />)}</g>;
+  if (p.what === 'mark' && p.round) return <circle key={i} data-on1="mark" cx={p.x} cy={ON1_FLOOR - 15} r="15" fill="none" stroke={F.mark} strokeWidth={sw} strokeDasharray="4 3" />;
+  if (p.what === 'mark') return <rect key={i} data-on1="mark" x={p.x - p.w / 2} y={ON1_FLOOR - 30} width={p.w} height="30" rx="2" fill="none" stroke={F.mark} strokeWidth={sw} strokeDasharray="4 3" />;
+  return null; });
+// One scene (move:push.box.left on a line, move:go.ball.left on a tile), at size pixels wide; it fills its box with the room's wall and
+// floor, and wears a frame at least about two screen pixels wide at any size, so on a small tile in a More Info box its edge reads.
+function ON1Move({ show = '', size = 230, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? ON1UI_RIM : ON1UI_INK;
+  const sc = on1Of(`move:${show}`) ? on1Scene(show) : null; if (!sc) return null;
+  const sw = Math.max(1.2, (1.8 * sc.w) / Math.max(1, size)); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
+  return (
+    <svg viewBox={`0 ${ON1_TOP} ${sc.w} ${sc.h - ON1_TOP}`} width={size} height={Math.round((size * (sc.h - ON1_TOP)) / sc.w)} role="img" aria-label={describeChoice(`move:${show}`)} data-move={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <rect x="0" y="0" width={sc.w} height={sc.h} fill={ON1UI_FILL.room} />
+      {on1uiPieces(sc, ON1UI_INK, sw)}
+      <rect x={fw / 2} y={ON1_TOP + fw / 2} width={sc.w - fw} height={sc.h - ON1_TOP - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} />
+    </svg>
+  );
+}
+// The weather, the seasons and the things that go with them (pass ON, engineer E2: What is the weather? and Day, night and the seasons),
+// drawn by the app from on2Scene in logic.mjs, so every picture shows only what the lessons' tables say it shows. A day's weather is one
+// box: its sky (blue, gray, dark or pale), the ground (grass, snow or bare earth) and one tree that always stands in the same place, with
+// the sun, the clouds, the rain, the snow or the wind as that weather brings; a season is the same box with the tree as that season leaves
+// it. A sun hat, an umbrella, a kite and a warm coat stand alone in a smaller box. Every piece wears an edge in e (dark ink, or the light
+// rim on a dark tile), about two screen pixels wide at the size drawn, so it reads on the paper and on a tile in either theme (as OM6Sky's).
+const ON2UI_FILL = { blue: '#BFE3F7', gray: '#C9D1D8', dark: '#9AA6B3', pale: '#E3ECF2', paleblue: '#D3E8F4', grass: '#8CC56B', snow: '#F7FAFC', bare: '#B48A5E',
+  sun: '#F6C343', ray: '#E8A317', white: '#FFFFFF', grayCloud: '#B9C3CD', darkCloud: '#76828F', drop: '#4A90D9', puddle: '#7FB3E3', trunk: '#8A5A34',
+  leafGreen: '#4CAF6E', fullGreen: '#3E9A5B', blossom: '#F4A6C1', pink: '#EF8DB0', yellow: '#F2C94C', orange: '#E8863A', red: '#C94A3A', green: '#4CAF6E', wind: '#FFFFFF' };
+// A cloud's puffs around its middle (the sky's own shape, OM6UI_PUFFS), each drawn once with its outline and once without.
+const on2uiCloud = (key, x, y, k, fill, e, sw) => <g key={key} data-on2="cloud">
+  {OM6UI_PUFFS.map(([dx, dy, r], j) => <circle key={`o${j}`} cx={x + dx * k} cy={y + dy * k} r={r * k} fill={fill} stroke={e} strokeWidth={Math.max(2, 2 * sw)} />)}
+  {OM6UI_PUFFS.map(([dx, dy, r], j) => <circle key={`f${j}`} cx={x + dx * k} cy={y + dy * k} r={r * k} fill={fill} />)}</g>;
+// A leaf: a small pointed oval in its color, turned as it falls or blows.
+const on2uiLeaf = (key, x, y, fill, turn, e, sw) => <path key={key} data-on2="leaf" d={`M${x - 6} ${y} Q${x} ${y - 5} ${x + 6} ${y} Q${x} ${y + 5} ${x - 6} ${y} Z`} transform={`rotate(${turn} ${x} ${y})`} fill={fill} stroke={e} strokeWidth={Math.max(0.8, sw * 0.7)} strokeLinejoin="round" />;
+// The tree: a trunk standing on the ground at its place, and over it what the look says. Green and full have a round crown of leaves (full
+// a bigger one); blossom is green with little pink five-petal flowers on it; fall is orange with red and yellow leaves; bent is green and leaning with the
+// wind; bare has branches only; snowy has bare branches with snow along them.
+const on2uiTree = (key, p, e, sw) => { const [x, g] = p.at; const lean = p.bent ? 10 : 0; const top = g - 46;
+  const trunk = <path d={`M${x - 5} ${g} Q${x - 4 + lean / 3} ${g - 24} ${x - 3 + lean} ${top} L${x + 3 + lean} ${top} Q${x + 4 + lean / 3} ${g - 24} ${x + 5} ${g} Z`} fill={ON2UI_FILL.trunk} stroke={e} strokeWidth={sw} strokeLinejoin="round" />;
+  const branches = [[0, -40, -16, -58], [0, -34, 18, -54], [0, -24, -20, -38], [0, -20, 20, -32], [0, -44, 2, -64]];
+  if (p.look === 'bare' || p.look === 'snowy') return <g key={key} data-on2="tree" data-on2-look={p.look}>{trunk}
+    {branches.map(([x1, y1, x2, y2], j) => <path key={`b${j}`} d={`M${x + x1} ${g + y1} L${x + x2} ${g + y2}`} stroke={e} strokeWidth={4 + 2 * sw} strokeLinecap="round" />)}
+    {branches.map(([x1, y1, x2, y2], j) => <path key={`c${j}`} d={`M${x + x1} ${g + y1} L${x + x2} ${g + y2}`} stroke={ON2UI_FILL.trunk} strokeWidth={4} strokeLinecap="round" />)}
+    {p.look === 'snowy' ? branches.map(([x1, y1, x2, y2], j) => <path key={`s${j}`} data-on2="snow-on-branch" d={`M${x + (x1 + x2 * 2) / 3 - 5} ${g + (y1 + y2 * 2) / 3 - 2} q5 -6 10 0 Z`} fill={ON2UI_FILL.snow} stroke={e} strokeWidth={Math.max(0.8, sw * 0.7)} strokeLinejoin="round" />) : null}</g>;
+  const r = p.look === 'full' ? 30 : 26; const cx = x + lean; const cy = g - 56;
+  const crown = p.look === 'fall' ? ON2UI_FILL.orange : p.look === 'full' ? ON2UI_FILL.fullGreen : ON2UI_FILL.leafGreen;
+  const dots = p.look === 'blossom' ? [[-12, -8, 'blossom'], [10, -12, 'pink'], [-4, 8, 'pink'], [14, 6, 'blossom'], [-16, 8, 'pink'], [2, -18, 'blossom']]
+    : p.look === 'fall' ? [[-12, -8, 'red'], [10, -12, 'yellow'], [-4, 8, 'yellow'], [14, 6, 'red'], [-16, 8, 'red'], [2, -18, 'yellow']] : [];
+  return <g key={key} data-on2="tree" data-on2-look={p.look}>{trunk}
+    <ellipse cx={cx} cy={cy} rx={r} ry={r * 0.9} fill={crown} stroke={e} strokeWidth={sw} />
+    {/* Fall's red and yellow leaves are drawn as leaves, each its own way round, and spring's blossoms as little flowers of five petals round a
+        yellow middle: as round spots both read as fruit on the tree (spring's until pass ON's round one). */}
+    {dots.map(([dx, dy, f], j) => (p.look === 'fall' ? on2uiLeaf(`d${j}`, cx + dx, cy + dy, ON2UI_FILL[f], j * 55 - 60, e, Math.max(0.6, sw * 0.6))
+      : <g key={`d${j}`} data-on2="blossom">{[0, 1, 2, 3, 4].map((n) => { const a = ((n * 72 - 90) * Math.PI) / 180; return <circle key={n} cx={cx + dx + 3.6 * Math.cos(a)} cy={cy + dy + 3.6 * Math.sin(a)} r={2.7} fill={ON2UI_FILL[f]} stroke={e} strokeWidth={Math.max(0.5, sw * 0.4)} />; })}
+        <circle cx={cx + dx} cy={cy + dy} r={2} fill={ON2UI_FILL.yellow} /></g>))}</g>; };
+// The four things alone, each in a box 100 wide: a sun hat (a wide straw brim, a round top and a band), an umbrella, a kite on its tail
+// and a warm coat, the umbrella, the kite and the coat as the app's own icons draw them, with their outer edge in e.
+const on2uiItem = (key, what, e) => {
+  if (what === 'sunhat') return <g key={key} data-on2="sunhat"><ellipse cx="50" cy="62" rx="42" ry="13" fill="#F2D27A" stroke={e} strokeWidth="3" /><path d="M28 62 Q28 30 50 30 Q72 30 72 62 Z" fill="#F2D27A" stroke={e} strokeWidth="3" strokeLinejoin="round" /><path d="M29 54 Q50 60 71 54 L71.6 61 Q50 67 28.4 61 Z" fill="#C9573E" /></g>;
+  if (what === 'umbrella') return <g key={key} data-on2="umbrella"><path d="M50 50 L50 80 Q50 90 41 90 Q34 90 34 83" fill="none" stroke={e} strokeWidth="7" strokeLinecap="round" /><path d="M50 50 L50 80 Q50 90 41 90 Q34 90 34 83" fill="none" stroke="#8A5A34" strokeWidth="4" strokeLinecap="round" /><path d="M10 50 Q14 12 50 10 Q86 12 90 50 Q83 44 76 50 Q70 44 63 50 Q57 44 50 50 Q43 44 37 50 Q30 44 24 50 Q17 44 10 50 Z" fill="#C9573E" stroke={e} strokeWidth="3" strokeLinejoin="round" /><path d="M50 10 Q41 28 37 50 M50 10 Q59 28 63 50" fill="none" stroke={e} strokeWidth="2" /><path d="M50 4 L50 11" stroke={e} strokeWidth="4" strokeLinecap="round" /></g>;
+  if (what === 'kite') return <g key={key} data-on2="kite"><path d="M50 8 L22 38 L50 38 Z" fill="#D9473B" /><path d="M50 8 L78 38 L50 38 Z" fill="#F2C14E" /><path d="M22 38 L50 76 L50 38 Z" fill="#4A86C5" /><path d="M78 38 L50 76 L50 38 Z" fill="#4CAF6E" /><path d="M50 8 L78 38 L50 76 L22 38 Z" fill="none" stroke={e} strokeWidth="3.5" strokeLinejoin="round" /><path d="M50 8 L50 76 M22 38 L78 38" stroke={e} strokeWidth="2.5" /><path d="M50 76 Q40 84 48 90 Q56 96 46 98" fill="none" stroke={e} strokeWidth="2.5" strokeLinecap="round" /></g>;
+  if (what === 'coat') return <g key={key} data-on2="coat"><path d="M34 20 L50 14 L66 20 L80 28 L88 80 L76 82 L68 46 L68 92 L32 92 L32 46 L24 82 L12 80 L20 28 Z" fill="#4A6A86" stroke={e} strokeWidth="3" strokeLinejoin="round" /><path d="M50 14 L50 92" stroke={e} strokeWidth="3" /><path d="M40 18 L50 30 L60 18" fill="none" stroke="#F4F6F7" strokeWidth="4" strokeLinejoin="round" /><circle cx="56" cy="44" r="2.5" fill="#F4F6F7" /><circle cx="56" cy="60" r="2.5" fill="#F4F6F7" /><circle cx="56" cy="76" r="2.5" fill="#F4F6F7" /></g>;
+  return null; };
+// Every piece on2Scene lists, in its order, at the outline width sw (fw is the frame's width, so the sky sits inside it).
+const on2uiPieces = (sc, e, sw = 1, fw = 0) => sc.pieces.map((p, i) => {
+  if (p.what === 'backdrop') return <rect key={i} data-on2="backdrop" data-on2-sky={p.sky} x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx={fw ? 3 : 0} fill={ON2UI_FILL[p.sky]} />;
+  if (p.what === 'ground') return <path key={i} data-on2="ground" data-on2-ground={p.look} d={`M${fw / 2} ${p.at} Q${sc.w / 2} ${p.at - 5} ${sc.w - fw / 2} ${p.at} L${sc.w - fw / 2} ${sc.h - fw / 2} L${fw / 2} ${sc.h - fw / 2} Z`} fill={ON2UI_FILL[p.look]} stroke={e} strokeWidth={sw} strokeLinejoin="round" />;
+  if (p.what === 'sun') { const [x, y] = p.at; const rays = [0, 45, 90, 135, 180, 225, 270, 315]; const w = Math.max(1.6, p.r / 9);
+    const ray = (a) => { const r = (a * Math.PI) / 180; return `M${x + (p.r + 3) * Math.cos(r)} ${y + (p.r + 3) * Math.sin(r)} L${x + (p.r * 1.45 + 3) * Math.cos(r)} ${y + (p.r * 1.45 + 3) * Math.sin(r)}`; };
+    return <g key={i} data-on2="sun">{rays.map((a) => <path key={`e${a}`} d={ray(a)} stroke={e} strokeWidth={w + 2 * sw} strokeLinecap="round" />)}
+      {rays.map((a) => <path key={a} d={ray(a)} stroke={ON2UI_FILL.ray} strokeWidth={w} strokeLinecap="round" />)}
+      <circle cx={x} cy={y} r={p.r} fill={ON2UI_FILL.sun} stroke={e} strokeWidth={sw} /></g>; }
+  if (p.what === 'cloud') return on2uiCloud(i, p.at[0], p.at[1], p.k, p.tone === 'dark' ? ON2UI_FILL.darkCloud : p.tone === 'gray' ? ON2UI_FILL.grayCloud : ON2UI_FILL.white, e, sw);
+  if (p.what === 'wind') return <g key={i} data-on2="wind">{p.lines.map(([x, y, len], j) => { const d = `M${x} ${y} Q${x + len * 0.35} ${y - 6} ${x + len * 0.6} ${y} T${x + len} ${y - 2}`;
+    return <g key={j}><path d={d} fill="none" stroke={e} strokeWidth={3 + 2 * sw} strokeLinecap="round" /><path d={d} fill="none" stroke={ON2UI_FILL.wind} strokeWidth={3} strokeLinecap="round" /></g>; })}</g>;
+  // A kite flying in a windy sky, on its string down to the ground, in the four colors of the kite alone (the thing drawn above, with no
+  // string), so the two are one kite.
+  if (p.what === 'kite' && Array.isArray(p.string)) { const [x, y] = p.at; const [sx, sy] = p.string;
+    return <g key={i} data-on2="kite-flying"><path d={`M${x} ${y + 14} Q${(x + sx) / 2 + 10} ${(y + sy) / 2} ${sx} ${sy}`} fill="none" stroke={e} strokeWidth={Math.max(1, sw * 0.8)} />
+      {[[-10, -12, '#D9473B'], [10, -12, '#F2C14E'], [-10, 14, '#4A86C5'], [10, 14, '#4CAF6E']].map(([dx, dy, f]) => <path key={f} d={`M${x} ${y + dy} L${x + dx} ${y} L${x} ${y} Z`} fill={f} />)}
+      <path d={`M${x} ${y - 12} L${x + 10} ${y} L${x} ${y + 14} L${x - 10} ${y} Z`} fill="none" stroke={e} strokeWidth={sw} strokeLinejoin="round" />
+      <path d={`M${x} ${y - 12} L${x} ${y + 14} M${x - 10} ${y} L${x + 10} ${y}`} stroke={e} strokeWidth={Math.max(0.8, sw * 0.6)} /></g>; }
+  if (p.what === 'tree') return on2uiTree(i, p, e, sw);
+  if (p.what === 'puddle') return <ellipse key={i} data-on2="puddle" cx={p.at[0]} cy={p.at[1]} rx={p.rx} ry={p.ry} fill={ON2UI_FILL.puddle} stroke={e} strokeWidth={sw} />;
+  if (p.what === 'drop') { const [cx, cy] = p.at; return <path key={i} data-on2="drop" d={`M${cx} ${cy - 6} Q${cx + 4} ${cy} ${cx} ${cy + 3} Q${cx - 4} ${cy} ${cx} ${cy - 6} Z`} fill={ON2UI_FILL.drop} stroke={e} strokeWidth={Math.max(0.7, sw * 0.8)} />; }
+  // A snowflake is a white dot with a thin dark edge, as snow looks falling from far off (a cross inside it read as a button at a tile's size).
+  if (p.what === 'flake') { const [cx, cy] = p.at; const r = p.r;
+    return <g key={i} data-on2="flake"><circle cx={cx} cy={cy} r={r} fill={ON2UI_FILL.snow} stroke={e} strokeWidth={Math.max(0.7, sw * 0.7)} /></g>; }
+  if (p.what === 'flower') { const [x, y] = p.at; const f = ON2UI_FILL[p.color] || ON2UI_FILL.pink;
+    return <g key={i} data-on2="flower"><path d={`M${x} ${y} L${x} ${y - 10}`} stroke={e} strokeWidth={2 + 2 * sw} strokeLinecap="round" /><path d={`M${x} ${y} L${x} ${y - 10}`} stroke={ON2UI_FILL.green} strokeWidth={2} strokeLinecap="round" />
+      {[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x + 4 * Math.cos((a * Math.PI) / 180)} cy={y - 14 + 4 * Math.sin((a * Math.PI) / 180)} r={3.2} fill={f} stroke={e} strokeWidth={Math.max(0.6, sw * 0.5)} />)}
+      <circle cx={x} cy={y - 14} r={2.4} fill={ON2UI_FILL.yellow} /></g>; }
+  if (p.what === 'leaf') return on2uiLeaf(i, p.at[0], p.at[1], ON2UI_FILL[p.color] || ON2UI_FILL.green, p.turn, e, sw);
+  if (ON2_ITEMS.includes(p.what)) return on2uiItem(i, p.what, e);
+  return null; });
+// One picture (weather:rainy on a line, weather:umbrella on a tile), at size pixels wide. A scene fills its box and wears a frame at least
+// about two screen pixels wide at any size; a thing stands alone, its own edge in e. Since pass ON's merge (engineer M1) what is inside a
+// scene keeps dark outlines on a dark tile too, as a pushes and pulls scene does (ON1Move): the light ones broke winter's bare tree into
+// pieces against its pale sky; only the frame, which meets the dark tile, turns light.
+function ON2Weather({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK;
+  const sc = on2Of(`weather:${show}`) ? on2Scene(show) : null; if (!sc) return null;
+  const backdrop = sc.pieces.some((p) => p.what === 'backdrop'); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`weather:${show}`)} data-weather={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {backdrop ? <clipPath id={`on2clip-${show}-${size}`}><rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" /></clipPath> : null}
+      <g clipPath={backdrop ? `url(#on2clip-${show}-${size})` : undefined}>{on2uiPieces(sc, backdrop ? OH1_INK : e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0)}</g>
+      {backdrop ? <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
+    </svg>
+  );
+}
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
 // no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
@@ -3776,7 +3955,7 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // real since pass OM (engineer E4; after sum), day since pass OM (engineer E1; beside weigh, so the older runs the rules test reads stay whole), sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // real since pass OM (engineer E4; after sum), day since pass OM (engineer E1; beside weigh, so the older runs the rules test reads stay whole), sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
   // shade since pass OM (engineer E5; after real).
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
@@ -3866,8 +4045,9 @@ function shortPhone() {
 // (engineer E1) a thing of a day or a sky (day:), and since pass OM (engineer E2) a picture graph (graph:).
 // Since pass OM (engineer E4) a real thing shaped like a solid (real:) is one picture too.
 // Since pass OM (engineer E5) a toy, a shadow, a wall or a scene of light and shadows (shade:) is one picture too.
-// Since pass OM (engineer E6) the sun, the moon, a cloud, the stars or a day or night sky (sky:) is one picture too.
-const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|sticks|where):/;
+// Since pass OM (engineer E6) the sun, the moon, a cloud, the stars or a day or night sky (sky:) is one picture too, and since pass ON
+// (engineer E2) a day's weather, a season or a thing that goes with the weather (weather:).
+const ONE_PICTURE_CHOICE = /^(pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|sticks|where):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -3928,6 +4108,12 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // The sky (pass OM, engineer E6): the sun, the moon, a cloud or the stars alone at 130 (so a yes or no about one keeps Check answer above
   // a 375 by 667 phone's fold), a row of them at 300, and a whole day or night sky at 250 (OM6Sky).
   if (visual.kind === 'sky') return <div style={{ padding: '6px 0' }}><OM6Sky show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 300 : /^(?:day|night)/.test(visual.show || '') ? 250 : 130))} paper /></div>;
+  // Pushes and pulls (pass ON, engineer E1): a scene of a thing pushed, pulled, kicked, rolling, stopped or still at 200, and the row of things
+  // at 280 (ON1Move).
+  if (visual.kind === 'move') return <div style={{ padding: '6px 0' }}><ON1Move show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 280 : 200))} paper /></div>;
+  // The weather (pass ON, engineer E2): a day's weather or a season at 250, as a whole sky is; a sun hat, an umbrella, a kite or a coat alone
+  // at 130, as a lone sun or moon is (ON2Weather).
+  if (visual.kind === 'weather') return <div style={{ padding: '6px 0' }}><ON2Weather show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (on2Scene(visual.show || '') && on2Scene(visual.show || '').w === 200 ? 250 : 130))} paper /></div>;
   if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} pose={visual.pose || null} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   if (visual.kind === 'weigh') return <div style={{ padding: '6px 0' }}>{Array.isArray(visual.on) || Array.isArray(visual.scales) ? <OK1Scale on={visual.on || null} scales={visual.scales || null} size={at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150))} paper /> : <OK1Things show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 100)} paper />}</div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
@@ -4970,8 +5156,11 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // Since pass OM (the fix engineer, the screen read's A-M1 and A-S1) a picture graph (graph:, Our class graph's and Reading a picture
   // graph's) and a day's sky (day:morning1, day:afternoon2, Morning and afternoon's) do too: in the 64-pixel box a graph's squares drew
   // about 7 pixels beside a reason that counts every row, and a sky drew 53 pixels with a sun about 9; each is drawn as its tile draws it
-  // (choiceFace on paper: a graph at 190, a sky at 160 tall).
-  const wide = (c) => /^(look|print|row|sum|graph):|^shade:cast\.|^sky:(?:day|night)|^day:(?:morning|afternoon)\d/.test(String(c));
+  // (choiceFace on paper: a graph at 190, a sky at 160 tall). Since pass ON (engineer E2) a day's weather or a season (weather:rainy,
+  // weather:fall) does too, drawn at 200 as a day sky is.
+  // Since pass ON (engineer E1) a pushes and pulls picture (move:) does too, drawn as wide as its tile is on paper (150 or 230), since a
+  // scene with a hand and an arrow in a 64-pixel box draws the hand at about four pixels.
+  const wide = (c) => /^(look|print|row|sum|graph|move):|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^day:(?:morning|afternoon)\d/.test(String(c));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {
     const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -5189,6 +5378,31 @@ const PRINT_STYLES = () => `
   body.edu-classnotes-mode * { visibility: hidden; }
   body.edu-classnotes-mode .edu-class-notes, body.edu-classnotes-mode .edu-class-notes * { visibility: visible; }
   body.edu-classnotes-mode .edu-class-notes { position: absolute; left: 0; top: 0; width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; }
+  /* The standards map (pass ON). Its print is the count of every grade and subject and then, each on a page of its own, the grades that
+     are open; Print this grade prints one grade whole. Until pass ON it printed every row of every grade, 427 pages. The paper is
+     used to its width, the words are 11 pixels, a standard never parts from the line that says what teaches it, a heading never parts
+     from what it heads, and a subject's name, grade and count stand again at the top of every page its list runs to (a table's heading
+     does that, so the subject is laid out as one). */
+  .edu-map { page: edumap; max-width: none !important; min-height: 0 !important; zoom: 1 !important; padding: 0 !important; font-size: 11px; line-height: 1.35; }
+  @page edumap { margin: 0.5in; }
+  .edu-page:has(> .edu-map) { padding: 0 !important; min-height: 0 !important; }
+  .edu-map p { font-size: 11px !important; margin: 0 !important; }
+  .edu-map h1 { font-size: 18px !important; margin: 0 0 4px !important; }
+  .edu-map h2 { font-size: 15px !important; margin: 0 0 6px !important; break-after: avoid; }
+  .edu-map .edu-map-note { margin: 0 0 10px !important; }
+  .edu-map-sum { columns: 2; column-gap: 0.35in; }
+  .edu-map-sum > div { break-inside: avoid; padding: 0 0 7px; }
+  .edu-map-sum p { padding-left: 10px; text-indent: -10px; }
+  .edu-map-sum p:first-child { font-size: 12px !important; font-weight: 700; text-indent: 0; padding: 0; }
+  .edu-map-grade { break-before: page; margin: 0 !important; }
+  .edu-map-alone .edu-map-grade { break-before: auto; }
+  .edu-map .edu-map-plan { display: table !important; width: 100%; border: none !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; margin: 0 0 8px !important; }
+  .edu-map .edu-map-name { display: table-header-group !important; break-inside: avoid; break-after: avoid; font-weight: 700; }
+  .edu-map .edu-map-name > span { display: block; padding: 4px 0 2px; border-bottom: 1.5px solid #5C6355; }
+  .edu-map .edu-map-rows { display: table-row-group !important; }
+  .edu-map .edu-map-row, .edu-map .edu-map-source { display: block !important; padding: 3px 0 !important; break-inside: avoid; }
+  .edu-map .edu-map-source { break-after: avoid; }
+  .edu-map .edu-no-print { display: none !important; }
   /* Everything folded away on screen is opened for the printer, so a printed report is complete. */
   .edu-collapsible { display: block !important; }
   .edu-no-print { display: none !important; }
@@ -8164,13 +8378,13 @@ function EndInfo({ word, onClick, label, open }) {
 function HeadWithInfo({ children, onClick, label, open }) {
   return <p style={{ margin: '0 0 8px', fontSize: 15, fontWeight: 600, textAlign: 'center' }}><span style={{ position: 'relative', display: 'inline-block' }}>{children}<span style={{ position: 'absolute', left: '100%', top: '50%', transform: 'translateY(-50%)', marginLeft: 8, lineHeight: 0 }}><InfoButton onClick={onClick} label={label} open={open} /></span></span></p>;
 }
-function SegToggle({ options, value, onChange, ariaLabel, size = 'normal' }) {
+function SegToggle({ options, value, onChange, ariaLabel, size = 'normal', fit = false }) {   // fit: each part as wide as its own words need, for labels of unlike lengths
   return (
     <div role="group" aria-label={ariaLabel} className="edu-no-print" style={{ display: 'flex', justifyContent: 'center', margin: '0 0 14px' }}>
       <div style={{ display: 'flex', width: 'min(340px, 100%)', border: `2px solid ${C.green}`, borderRadius: 6, overflow: 'hidden' }}>
         {options.map(([key, label], i) => (
           <button key={key} type="button" onClick={() => onChange(key)} aria-pressed={value === key}
-            style={{ fontFamily: FONT, fontSize: size === 'big' ? 18 : size === 'small' ? 13 : 15, fontWeight: 600, flex: '1 1 0', padding: size === 'big' ? '15px 0' : '10px 0', cursor: 'pointer', border: 'none', borderLeft: i === 0 ? 'none' : `1px solid ${C.green}`, background: value === key ? C.green : C.surface, color: value === key ? C.onAccent : C.green }}>{label}</button>
+            style={{ fontFamily: FONT, fontSize: size === 'big' ? 18 : size === 'small' ? 13 : 15, fontWeight: 600, flex: fit ? '1 1 auto' : '1 1 0', padding: size === 'big' ? '15px 0' : fit ? '10px 6px' : '10px 0', cursor: 'pointer', border: 'none', borderLeft: i === 0 ? 'none' : `1px solid ${C.green}`, background: value === key ? C.green : C.surface, color: value === key ? C.onAccent : C.green }}>{label}</button>
         ))}
       </div>
     </div>
@@ -14294,6 +14508,15 @@ function EduSphereScreens() {
   const [openProgressGroups, setOpenProgressGroups] = useState([]);
   const [openMapGroups, setOpenMapGroups] = useState([]);           // the standards map's dropdowns, closed until opened
   const [openMapHeads, setOpenMapHeads] = useState([]);             // the standards map's grade (or subject) headings, closed until opened
+  const [mapShow, setMapShow] = useState({});                       // which rows an open subject shows: all, taught or waiting (MAP_SHOWS), by the subject's key
+  const [mapPrint, setMapPrint] = useState(null);                   // the one grade Print this grade is printing, { key }, or null for the whole map
+  // Printing one grade of the map: the tap sets mapPrint, the page is drawn for the printer (that grade whole, on paper only), and this
+  // opens the print. The next tap or key puts the page back to printing the whole map, so a phone that never says its print has closed
+  // is never left printing one grade.
+  useEffect(() => { if (!mapPrint || typeof window === 'undefined') return undefined;
+    const over = () => setMapPrint(null); window.addEventListener('pointerdown', over); window.addEventListener('keydown', over);
+    if (window.print) window.print();
+    return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); }; }, [mapPrint]);
   const mapOrder = 'grade';   // the standards map is grouped by grade only (pass JV, Mikey: one row of toggles, core or elective)
   const [classFilter, setClassFilter] = useState('all');            // who needs help: everyone, or only the flagged, or only missed quick checks
   const [noteSearch, setNoteSearch] = useState('');                  // who needs help: find students by what you wrote about them
@@ -14341,8 +14564,19 @@ function EduSphereScreens() {
   const [showRecTip, setShowRecTip] = useState(false);               // the i beside the recommendations line on the report
   const [showNoteTip, setShowNoteTip] = useState(false);             // what a note is for, under the note box
   const [editingNote, setEditingNote] = useState(null);              // the note being rewritten: { id, text }
+  const printTimes = useRef({ openedAt: null, closedAt: null });     // when a print opened and closed, so nobody is signed out for printing (pass ON)
   const [printing, setPrinting] = useState(false);                   // true while the report prints, so every course fold opens with its stories
-  useEffect(() => { if (typeof window === 'undefined' || !window.matchMedia) return undefined; const before = () => setPrinting(true); const after = () => setPrinting(false); window.addEventListener('beforeprint', before); window.addEventListener('afterprint', after); return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); }; }, []);
+  useEffect(() => { if (typeof window === 'undefined' || !window.matchMedia) return undefined; const before = () => { printTimes.current = { openedAt: Date.now(), closedAt: null }; setPrinting(true); }; const after = () => { printTimes.current = { openedAt: null, closedAt: Date.now() }; setPrinting(false); setPrintAsked(false); }; window.addEventListener('beforeprint', before); window.addEventListener('afterprint', after); return () => { window.removeEventListener('beforeprint', before); window.removeEventListener('afterprint', after); }; }, []);
+  // Print this report (pass ON): a print that a button asks for takes the page as it stands at that moment, before the change beforeprint
+  // asks for is drawn, so the report's button printed Progress by course as a heading with nothing under it. The button now opens every
+  // course first (printing) and asks for the print (printAsked), and this opens it once the page is drawn. As with the map's one grade
+  // above, the next tap or key puts the page back, for a phone that never says its print has closed.
+  const [printAsked, setPrintAsked] = useState(false);
+  const printReport = () => { setPrinting(true); setPrintAsked(true); };
+  useEffect(() => { if (!printAsked || typeof window === 'undefined') return undefined;
+    const over = () => { setPrintAsked(false); setPrinting(false); }; window.addEventListener('pointerdown', over); window.addEventListener('keydown', over);
+    if (window.print) window.print();
+    return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); }; }, [printAsked]);
   const returnTo = useRef(null);                                     // { screen, scrollY } to go back to after Change state or a PIN unlock
   const goBackTo = () => { const r = returnTo.current; returnTo.current = null; if (r) { pendingScroll.current = { screen: r.screen, y: r.scrollY }; setScreen(r.screen); } else setScreen('educator-pick'); };
   const pendingScroll = useRef(null);
@@ -15112,11 +15346,11 @@ function EduSphereScreens() {
   // The seconds left are read from the clock itself (pass NR, the screen read's SHOULD CONSIDER 7). `now` is the tick's time, and the
   // tick starts over at every touch (its effect reads lastActive), so it could lag a touch by up to a second and more, and the chip read
   // "Logging out in 61" to "63" while the educator was busy; `now` still ticks each second, which redraws the chip.
-  const logoutIn = onEducatorScreen && lastActive && tourStep < 0 ? Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - (Date.now() - lastActive)) / 1000)) : null;
+  const logoutIn = onEducatorScreen && lastActive && tourStep < 0 ? Math.max(0, Math.ceil((EDUCATOR_IDLE_MS - educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt)) / 1000)) : null;
   useEffect(() => {
     if (!onEducatorScreen) { setIdleWarning(false); return undefined; }
     setLastActive(Date.now());
-    const touch = () => { setLastActive(Date.now()); setIdleWarning(false); };
+    const touch = () => { printTimes.current = { openedAt: null, closedAt: null }; setLastActive(Date.now()); setIdleWarning(false); };   // a touch on the page means no print is over it
     let lastMove = 0;
     const move = () => { const now = Date.now(); if (now - lastMove > 1500) { lastMove = now; touch(); } };
     window.addEventListener('pointerdown', touch); window.addEventListener('keydown', touch);
@@ -15132,7 +15366,7 @@ function EduSphereScreens() {
     // screen. A warning shows ten seconds before; any tap or key resets the clock.
     const tick = setInterval(() => {
       if (tourStep >= 0) { setLastActive(Date.now()); return; }   // reading the tour is not idleness, and no one is signed out mid-card
-      const quiet = Date.now() - lastActive;
+      const quiet = educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt);   // a print open, or just closed, is not quiet (pass ON)
       setNow(Date.now());
       if (quiet >= EDUCATOR_IDLE_MS) { rememberHere(); setIdleWarning(false); setPinInput(''); setScreen('educator-pin'); }
       else if (quiet >= EDUCATOR_IDLE_MS - 10000) setIdleWarning(true);
@@ -16718,7 +16952,7 @@ function EduSphereScreens() {
     // A question may name its frame (dotFrame, since pass MX: the counting lessons draw six as one row), the same for every question
     // of its kind, so it never depends on the wrong answers.
     const dotFrame = q.type === 'choice' && Array.isArray(q.choices) && q.choices.length > 0 && q.choices.every((x) => /^dots:\d+$/.test(x)) ? (q.dotFrame || Math.min(5, Math.max(...q.choices.map((x) => Number(x.split(':')[1]))))) : 0;
-    const shownVisual = q.visual && dotFrame && q.visual.kind === 'pattern' && q.visual.size ? { ...q.visual, frame: dotFrame, snap: true } : q.visual;
+    const framedVisual = q.visual && dotFrame && q.visual.kind === 'pattern' && q.visual.size ? { ...q.visual, frame: dotFrame, snap: true } : q.visual;
     // How a choice is drawn, in its button and, smaller, in the More Info sheet (pass MH): one function, so the two never differ.
     // paper: drawn on a light paper box (More Info's), so a shape or a solid takes the paper's green, B, in both themes (round two's
     // code check, pass MO: the dark theme's mint read 1.6 to 1 there). Without it a choice sits on its answer tile, and its color
@@ -16750,9 +16984,27 @@ function EduSphereScreens() {
     // following. At the old 245 and ten pixels a side a 320 by 568 phone drew the place 99 wide in a tile of 123, the gray birds about 11
     // pixels each; now about 113, and 139 at 375 (127 before).
     const sumFour = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c)));
+    // Three whole scenes to pick from with no picture above them (pass ON, engineer M1: Push and pull's told bank, and the weather and season
+    // questions). In plain terms: three in one row drew each scene 76 pixels wide on a phone, a pushing hand about eight, small for a
+    // three-year-old to tell from a pulling one; so two stand above and the third under them, each 130 wide, and Check answer still ends
+    // above a 375 by 667 phone's fold. Under a picture of their own (scenesUnder: Start, stop and turn's start and change banks) the
+    // three stand so only on a phone tall enough for it, 720 pixels or more, with the picture above drawn at 150 for 200 (144, times SHORT_PICTURES, on a short one) and less room
+    // around each scene; a shorter phone and a screen 700 wide or more stand them in one row (scenesRow). In round two (C4's S4) the
+    // second row had pushed Next, after an answer, under the fold of every size read; one row on a laptop keeps each scene as big, and on
+    // a 375 by 667 phone each is about 89 wide with nearly no room around it, where the first row of three drew it about 75.
+    const threeMoves = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 3 && q.choices.every((c) => /^move:/.test(String(c)));
+    const scenesUnder = threeMoves && !!q.visual;
+    const scenesRow = scenesUnder && (shortPhone() || (typeof window !== 'undefined' && window.innerWidth >= 700));
+    const threeScenes = threeMoves ? !scenesRow : !!q && q.type === 'choice' && !q.visual && Array.isArray(q.choices) && q.choices.length === 3 && q.choices.every((c) => /^weather:/.test(String(c)));
+    const onPhone = typeof window !== 'undefined' && window.innerWidth < 700;
+    // The question's picture as shown: smaller on a phone where three scenes stand under it, so the button after an answer keeps above the fold.
+    const shownVisual = scenesUnder && onPhone ? { ...framedVisual, size: shortPhone() ? 144 : 150 } : framedVisual;
     // Since pass OM (engineer E6) a sky tile (sky:) draws by OM6Sky: the sun, the moon, a cloud or the stars at 84, a day or night sky at
     // 120 (200 in a More Info box).
-    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))} size={Math.round((holdPair && !paper ? 112 : 84) * k)} tile={!paper} paper={paper} /> : /^weigh:[a-z]+$/.test(c) ? <OK1Things show={[c.slice(6)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^day:[a-z0-9]+$/.test(c) ? <OM1Day show={[c.slice(4)]} size={paper && /^day:(?:morning|afternoon)\d/.test(c) ? 160 : Math.round((paper ? 80 : 110) * k)} tile={!paper} paper={paper} /> : /^real:[a-z]+$/.test(c) ? <OM4Thing show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^shade:[a-z.]+$/.test(c) ? <OM5Shade show={c.slice(6)} size={paper && /^shade:cast\./.test(c) ? 240 : Math.round((/^shade:cast\./.test(c) ? 150 : /^shade:onwall\./.test(c) ? 96 : 84) * k)} tile={!paper} paper={paper} /> : /^sky:[a-z.-]+$/.test(c) ? <OM6Sky show={c.slice(4)} size={paper && /^sky:(?:day|night)/.test(c) ? 200 : Math.round((/^sky:(?:day|night)/.test(c) ? 120 : 84) * k)} tile={!paper} paper={paper} /> : /^graph:[a-z0-9.]+$/.test(c) ? <OM2Graph show={c.slice(6)} size={paper ? 190 : Math.round(190 * k)} tile={!paper} paper={paper} /> : /^sum:[a-z0-9.]+$/.test(c) ? <OM3Sum show={c.slice(4)} size={paper ? 330 : sumFour ? 286 : Math.round(245 * k)} tile={!paper} paper={paper} /> : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? <OK1Scale scales={[c.slice(6)]} size={Math.round(90 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
+    // Since pass ON (engineer E1) a pushes and pulls tile (move:) draws by ON1Move, every scene one shape, at 130 (200 in a More Info box),
+    // or as wide as its tile's inside where three stand in one row on a phone. Since pass ON (engineer E2) a weather tile (weather:) draws by ON2Weather: a day's weather or a season
+    // at 120 (200 in a More Info box), as a day sky is, and a sun hat, an umbrella, a kite or a coat at 84, as a lone sun is.
+    const choiceFace = (c, k = 1, paper = false) => (/^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))} size={Math.round((holdPair && !paper ? 112 : 84) * k)} tile={!paper} paper={paper} /> : /^weigh:[a-z]+$/.test(c) ? <OK1Things show={[c.slice(6)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^day:[a-z0-9]+$/.test(c) ? <OM1Day show={[c.slice(4)]} size={paper && /^day:(?:morning|afternoon)\d/.test(c) ? 160 : Math.round((paper ? 80 : 110) * k)} tile={!paper} paper={paper} /> : /^real:[a-z]+$/.test(c) ? <OM4Thing show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^shade:[a-z.]+$/.test(c) ? <OM5Shade show={c.slice(6)} size={paper && /^shade:cast\./.test(c) ? 240 : Math.round((/^shade:cast\./.test(c) ? 150 : /^shade:onwall\./.test(c) ? 96 : 84) * k)} tile={!paper} paper={paper} /> : /^sky:[a-z.-]+$/.test(c) ? <OM6Sky show={c.slice(4)} size={paper && /^sky:(?:day|night)/.test(c) ? 200 : Math.round((/^sky:(?:day|night)/.test(c) ? 120 : 84) * k)} tile={!paper} paper={paper} /> : /^weather:[a-z-]+$/.test(c) ? <ON2Weather show={c.slice(8)} size={paper && on2Scene(c.slice(8)) && on2Scene(c.slice(8)).w === 200 ? 200 : Math.round((on2Scene(c.slice(8)) && on2Scene(c.slice(8)).w === 200 ? (threeScenes ? 130 : 120) : 84) * k)} tile={!paper} paper={paper} /> : /^move:[a-z.]+$/.test(c) ? <ON1Move show={c.slice(5)} size={paper ? 200 : Math.round(130 * k)} tile={!paper} paper={paper} /> : /^graph:[a-z0-9.]+$/.test(c) ? <OM2Graph show={c.slice(6)} size={paper ? 190 : Math.round(190 * k)} tile={!paper} paper={paper} /> : /^sum:[a-z0-9.]+$/.test(c) ? <OM3Sum show={c.slice(4)} size={paper ? 330 : sumFour ? 286 : Math.round(245 * k)} tile={!paper} paper={paper} /> : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? <OK1Scale scales={[c.slice(6)]} size={Math.round(90 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
     // More Info (pass MH): why each wrong choice does not fit, the one picked now first, in words that remember earlier rounds.
     const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
     const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;
@@ -16884,6 +17136,9 @@ function EduSphereScreens() {
             // (stacked, Whose shadow ended at 813 and the lamp's side at 665 in the dark theme).
             // Since pass OM (engineer E6) two or three sky tiles (the sun, the moon, a cloud, the stars, or a day or night sky) stand side by
             // side too, one row, for the same fold.
+            // Since pass ON (engineer E1) two or three pushes and pulls tiles (move:, a thing still or moving, a push, a pull, or a thing stopped
+            // far or close) stand side by side too, one row, for the same fold. Three pushes and pulls tiles, and three weather or season
+            // tiles, stand two and one (three pushes and pulls tiles under a picture stay in one row on a short phone and on a wide screen, scenesRow), the third centered under the two (threeScenes, above; its button's own style places it).
             // Since pass OM (the fix engineer, the screen reads' A-S2, A-S5, A-S6 and B-S4), four more, each reached only by this pass's tokens:
             // four story pictures of a place alone (sum:bird3, no mover; Adding to's and Taking away's make banks) two by two, where one to a
             // row put Check answer under a 320 by 568 phone's fold; two or three of a day's things or skies (day:) side by side, each drawn
@@ -16891,7 +17146,7 @@ function EduSphereScreens() {
             // animals (icon:) under a picture graph side by side, where Reading a picture graph's three put Check answer under a 1280 by 800
             // laptop's fold; and three real things (real:) side by side, where Balls, blocks, cans and cones' Which one has the same shape?
             // did the same on the laptop. No older bank deals a sum:, day: or real: tile, or icon: tiles under a graph.
-            <PrintGroupIf on={q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices)}><div style={{ display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length <= 3 && q.choices.every((c) => /^shade:(?:onwall|toy|cast)\./.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^sky:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c))) ? 'repeat(2, minmax(0, 1fr))' : q.choices.length <= 3 && q.choices.every((c) => /^day:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.visual && q.visual.kind === 'graph' && q.choices.every((c) => /^icon:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 3 && q.choices.every((c) => /^real:/.test(String(c))) ? 'repeat(3, minmax(0, 1fr))' : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) }}>
+            <PrintGroupIf on={q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices)}><div style={{ display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair || threeScenes ? 'repeat(2, minmax(0, 1fr))' : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length <= 3 && q.choices.every((c) => /^shade:(?:onwall|toy|cast)\./.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^sky:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^move:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^weather:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c))) ? 'repeat(2, minmax(0, 1fr))' : q.choices.length <= 3 && q.choices.every((c) => /^day:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.visual && q.visual.kind === 'graph' && q.choices.every((c) => /^icon:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 3 && q.choices.every((c) => /^real:/.test(String(c))) ? 'repeat(3, minmax(0, 1fr))' : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) }}>
               {q.choices.map((c) => {
                 const picked = given === c;
                 let bg = C.surface; let border = C.line;
@@ -16931,7 +17186,7 @@ function EduSphereScreens() {
                   // A word answer says itself for a child who cannot read; a picture answer never does, because naming it would
                   // hand over the answer, nor, since pass MC, a single letter (choiceSpeaks reads only the choice, never which one is right).
                   <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(c, q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
-                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null) }}>
+                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
                     {heard ? <HeardChoice text={heard} /> : cardNumber ? <span data-card-number={cardNumber} style={{ fontSize: 28, fontWeight: 700 }}>{cardNumber}</span> : face}
                     {standIn && <ReplaceNote pal={C} style={{ right: 8, bottom: 5 }} />}
                   </button>
@@ -17668,87 +17923,109 @@ function EduSphereScreens() {
   if (screen === 'standards-map') {
     const fw = frameworkForState(stateCode || 'CA');
     const plan = CURRICULUM.filter((entry) => entry.standards.some((st) => st.framework === fw));
+    // Grouped by grade: each grade a heading, one light-green dropdown per subject. Pass JV (Mikey): the by-subject view is gone, so the
+    // only toggle on the page is core or elective. The list grows by itself, because it is read from the plan.
+    const subjectOrder = sortSubjects(plan.map((entry) => entry.subject));
+    const anyElectives = plan.some(planIsElective);
+    const electives = mapOrder === 'grade' && mapKind === 'electives' && anyElectives;
+    const shown = mapOrder === 'grade' && anyElectives ? plan.filter((entry) => planIsElective(entry) === electives) : plan;
+    // Pre-K's plans (pass MS, Q76 (c)) are its frameworks' domains, kept in each framework's own order (order), the rest by subject.
+    const sorted = [...shown].sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || (a.order !== undefined && b.order !== undefined ? a.order - b.order : subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject)));
+    const groups = mapOrder === 'grade'
+      ? (electives
+        ? GRADES.filter((g) => sorted.some((e) => electiveBand(e.grade).key === g)).map((g) => ({ key: g, title: electiveBand(g).title, entries: sorted.filter((e) => electiveBand(e.grade).key === g) }))   // electives fold by band (pass GY)
+        : GRADES.filter((g) => sorted.some((e) => e.grade === g)).map((g) => ({ key: g, title: gradeLabel(g), entries: sorted.filter((e) => e.grade === g) })))
+      : subjectOrder.map((sub) => ({ key: sub, title: sub, entries: sorted.filter((e) => e.subject === sub) })).filter((group) => group.entries.length);
+    // Each group's count, its subjects' counts added up (logic's planForMap, addCounts and taughtCountWords): "68 of 162 standards have a
+    // lesson, 30 of them in part".
+    const countLine = (count) => <InPartHeld text={taughtCountWords(count)} />;
+    const countOf = (entries) => countLine(addCounts(entries.map((e) => planForMap(e, fw).count)));
+    // A grade whose plans list standards no lesson teaches yet says so beside its count (Mikey's answer to Q76: "mark pre-K as still being
+    // written until every one is taught"; the other grades since their plans list every standard), on the screen and the printout alike.
+    const writing = (entries) => entries.some((e) => e.status === 'planned' && planForMap(e, fw).count.taught < planForMap(e, fw).count.total);
+    const groupWords = (entries) => <>{countOf(entries)}{writing(entries) && <>. <span data-map-writing="" style={{ whiteSpace: 'nowrap' }}>Still being written</span></>}</>;
+    // Core and Electives each keep their own open rows (side, at the front of every key): until pass ON's round two they shared them, so
+    // opening Kindergarten under Core opened Kinder to Grade 2 under Electives too, and what is open is what prints.
+    const side = electives ? 'electives:' : 'core:';
+    const isOpen = (group) => openMapHeads.includes(side + group.key);
+    const planOpen = (group, entry) => isOpen(group) && openMapGroups.includes(side + planRowName(entry, group.entries).key);
+    // What a print holds (pass ON): the counts of every grade and subject on this side, then in full each subject that is open, a grade
+    // with one open on a page of its own (a grade opened with its subjects closed printed its counts a second time); or, from a grade's
+    // own print button, that grade alone and whole. onlyKey is that grade while it prints.
+    const onlyKey = mapPrint && groups.some((g) => side + g.key === mapPrint.key) ? mapPrint.key : null;
+    const tapFold = (set, key) => () => set((list) => (list.includes(key) ? list.filter((x) => x !== key) : [...list, key]));
+    const arrow = (open) => <span className="edu-no-print" aria-hidden="true" style={{ marginLeft: 'auto', fontSize: 14 }}>{open ? '▴' : '▾'}</span>;
     return (
-      <div style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className="edu-wrap" style={{ ...wrap }}>
-        <button type="button" onClick={() => setScreen('educator-pick')} style={{ ...linkBtn }}>Back to Classroom</button>
+      <div className="edu-page" style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className={`edu-wrap edu-map${onlyKey ? ' edu-map-alone' : ''}`} style={{ ...wrap }}>
+        <button type="button" className="edu-no-print" onClick={() => setScreen('educator-pick')} style={{ ...linkBtn }}>Back to Classroom</button>
         <h1 style={{ fontSize: 24, margin: '12px 0 4px', textAlign: 'center' }}>Standards map</h1>
-        <p style={{ color: C.muted, marginTop: 0, fontSize: 15, textAlign: 'center' }}>
-          {stateCode && fw !== 'CCSS' ? `Every module, matched to ${stateFor(stateCode).name}'s standards (${FRAMEWORKS[fw].name}; pre-K's to the ${frameworkName(fw, 'PK4')}).` : `Every module, matched to ${FRAMEWORKS.CCSS.name} (pre-K's to the ${frameworkName('CCSS', 'PK4')}).`}<br />Print this page for a coverage record.
+        <p style={{ color: C.muted, margin: '0 0 8px', fontSize: 15, textAlign: 'center', textWrap: 'balance' }}>
+          <CodesNote text={stateCode && fw !== 'CCSS' ? `${stateFor(stateCode).name}'s standards, grade by grade, and the lessons that teach them (${FRAMEWORKS[fw].name}; pre-K's are the ${frameworkName(fw, 'PK4')}).` : `Standards, grade by grade, and the lessons that teach them (${FRAMEWORKS.CCSS.name}; pre-K's are the ${frameworkName('CCSS', 'PK4')}).`} />
         </p>
-        {/* Grouped by grade: each grade a heading, one light-green dropdown per subject. Pass JV (Mikey): the by-subject view is
-            gone, so the only toggle on the page is core or elective. The list grows by itself, because it is read from the plan. */}
-        {(() => {
-          const subjectOrder = sortSubjects(plan.map((entry) => entry.subject));
-          // A plan is an elective when every module it names sits in an elective course.
-          const electiveEntry = (entry) => { const ids = [...new Set(entry.standards.flatMap((st) => st.moduleIds))]; return ids.length > 0 && ids.every((id) => { const m = getModule(id); const c = m && getCourse(m.courseId); return !!(c && c.elective); }); };
-          const anyElectives = plan.some(electiveEntry);
-          const shown = mapOrder === 'grade' && anyElectives ? plan.filter((entry) => (mapKind === 'electives' ? electiveEntry(entry) : !electiveEntry(entry))) : plan;
-          // Pre-K's plans (pass MS, Q76 (c)) are its frameworks' domains, kept in each framework's own order (order), the rest by subject.
-          const sorted = [...shown].sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || (a.order !== undefined && b.order !== undefined ? a.order - b.order : subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject)));
-          const groups = mapOrder === 'grade'
-            ? (mapKind === 'electives' && anyElectives
-              ? GRADES.filter((g) => sorted.some((e) => electiveBand(e.grade).key === g)).map((g) => ({ key: g, title: electiveBand(g).title, entries: sorted.filter((e) => electiveBand(e.grade).key === g) }))   // electives fold by band (pass GY)
-              : GRADES.filter((g) => sorted.some((e) => e.grade === g)).map((g) => ({ key: g, title: gradeLabel(g), entries: sorted.filter((e) => e.grade === g) })))
-            : subjectOrder.map((sub) => ({ key: sub, title: sub, entries: sorted.filter((e) => e.subject === sub) })).filter((group) => group.entries.length);
-          const kindToggle = mapOrder === 'grade' && anyElectives ? (
-            <SegToggle key="kind" options={[['core', 'Core'], ['electives', 'Electives']]} value={mapKind} onChange={setMapKind} ariaLabel="Core courses or electives" />
-          ) : null;
-          // Each grade (or subject) is one closed row with its own count, so the page reads as a short
-          // list; opening a row shows its subject dropdowns. Closed rows are still rendered for printing.
-          return [kindToggle, ...groups.map((group) => {
-            const headOpen = openMapHeads.includes(group.key);
-            const tally = group.entries.reduce((acc, entry) => { const rows = entry.standards.filter((st) => st.framework === fw); return { covered: acc.covered + rows.filter((st) => st.moduleIds.length).length, total: acc.total + rows.length }; }, { covered: 0, total: 0 });
-            return (
-            <div key={group.key} style={{ marginBottom: 12 }}>
-              <button type="button" onClick={() => setOpenMapHeads((list) => (list.includes(group.key) ? list.filter((x) => x !== group.key) : [...list, group.key]))} aria-expanded={headOpen}
-                style={{ fontFamily: FONT, width: '100%', background: headOpen ? C.green : C.surface, color: headOpen ? C.onAccent : C.green, border: `2px solid ${C.green}`, borderRadius: 12, padding: '12px 16px', cursor: 'pointer', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 10, rowGap: 2, marginBottom: headOpen ? 8 : 0 }}>
-                <span style={{ fontSize: 19, fontWeight: 700 }}>{group.title}</span>
-                {/* The fold arrows are the screen's: the map prints every fold open, so they stay off paper (round four's screen read, pass
-                    MS: 109 arrows printed, each saying closed beside a list that was printed open). */}
-                <span style={{ fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap', marginLeft: 'auto', textAlign: 'right' }}>{tally.covered} of {tally.total} covered<span className="edu-no-print"> {headOpen ? '▴' : '▾'}</span></span>
-                {/* A grade whose plans list outcomes no lesson teaches yet says so under its name (pass MS, Mikey's answer to Q76: "mark pre-K
-                    as still being written until every one is taught"), on the screen and the printout alike. */}
-                {group.entries.some((e) => e.status === 'planned' && e.standards.some((st) => st.framework === fw && !st.moduleIds.length)) && <span data-map-writing="" style={{ flexBasis: '100%', fontSize: 13, fontWeight: 600, opacity: 0.9, textAlign: 'left' }}>Still being written</span>}
+        {/* Balanced, so no width and no paper leaves one or two words alone on a line. What in part means, once a page, and where an educator reads which part: every lesson prints its source line at its foot. */}
+        <p className="edu-map-note" data-in-part-note="" style={{ color: C.muted, margin: '0 0 16px', fontSize: 14, textAlign: 'center', textWrap: 'balance' }}><CodesNote text={`${IN_PART_WORDS} The source line at the foot of the lesson says which part.`} /></p>
+        {/* From kindergarten up the Common Core side does not list every standard yet, and says so on the screen and on paper. */}
+        {plan.some((e) => planIsShort(e, fw)) && <p className="edu-map-note" data-short-list="" style={{ color: C.muted, margin: '0 0 16px', fontSize: 14, textAlign: 'center', textWrap: 'balance' }}><CodesNote text={SHORT_LIST_WORDS} /></p>}
+        {/* On paper only: which side of the switch below this print holds. */}
+        {anyElectives && <p className="edu-print-only edu-map-note" data-map-side="" style={{ textAlign: 'center' }}>{electives ? 'Electives' : 'Core courses'}</p>}
+        {mapOrder === 'grade' && anyElectives && <SegToggle options={[['core', 'Core'], ['electives', 'Electives']]} value={mapKind} onChange={setMapKind} ariaLabel="Core courses or electives" />}
+        {/* On paper only: every grade and subject with its count, so a print with nothing open is a page or two. */}
+        {!onlyKey && <div className="edu-print-only edu-map-sum" data-map-summary="">{groups.map((group) => (
+          <div key={group.key}><p>{group.title}: {groupWords(group.entries)}</p>{group.entries.map((entry) => { const { key, named, spoken } = planRowName(entry, group.entries); return <p key={key}>{electives ? spoken : named}: {countLine(planForMap(entry, fw).count)}</p>; })}</div>))}</div>}
+        {/* Each grade (or subject) is one closed row with its own count, so the page reads as a short list; opening a row shows its subject
+            dropdowns. What is closed is not drawn at all, which keeps the page quick to open with every standard of a state listed. */}
+        {groups.map((group) => {
+          const headOpen = isOpen(group); const alone = onlyKey === side + group.key; const onPaper = alone || (!onlyKey && group.entries.some((e) => planOpen(group, e)));
+          return (
+            <div key={group.key} className={onPaper ? 'edu-map-grade' : 'edu-no-print'} style={{ marginBottom: 12 }}>
+              <h2 className="edu-print-only">{group.title}: {groupWords(group.entries)}</h2>
+              <button type="button" className="edu-no-print" onClick={tapFold(setOpenMapHeads, side + group.key)} aria-expanded={headOpen}
+                style={{ fontFamily: FONT, width: '100%', background: headOpen ? C.green : C.surface, color: headOpen ? C.onAccent : C.green, border: `2px solid ${C.green}`, borderRadius: 12, padding: '12px 16px', cursor: 'pointer', display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 2, textAlign: 'left', marginBottom: headOpen ? 8 : 0 }}>
+                <span style={{ fontSize: 19, fontWeight: 700 }}>{group.title}</span>{arrow(headOpen)}
+                <span style={{ flexBasis: '100%', fontSize: 14, fontWeight: 600 }}>{groupWords(group.entries)}</span>
               </button>
-              <div className="edu-collapsible" style={{ display: headOpen ? 'block' : 'none' }}>
+              {(headOpen || alone) && <div className={headOpen ? undefined : 'edu-print-only'}>
+              {headOpen && <div className="edu-no-print" style={{ textAlign: 'right', margin: '0 4px 6px' }}><button type="button" aria-label={`${electives ? 'Print these grades' : 'Print this grade'}: ${group.title}`} onClick={() => setMapPrint({ key: side + group.key })} style={{ ...linkBtn }}>{electives ? 'Print these grades' : 'Print this grade'}</button></div>}
               {group.entries.map((entry) => {
                 // A grade can hold two plans of one subject, so such a row is keyed and named by its course too (round three's screen
                 // read, pass MS: each pair shared one key and one name, and a tap opened both); logic's planRowName decides it (round
                 // four's code read moved the rule there from this screen, where only the browser test read it). Under an electives band,
                 // which holds several grades, a row shows its grade too (round four's screen read: grade 4 Art read plain "Art" between
                 // grade 3's two Art rows).
-                const { key, named, bySubject, spoken } = planRowName(entry, group.entries);
-                const open = openMapGroups.includes(key);
-                const rows = entry.standards.filter((st) => st.framework === fw);
-                const covered = rows.filter((st) => st.moduleIds.length).length;
+                const { key: rowKey, named, bySubject, spoken } = planRowName(entry, group.entries); const key = side + rowKey;
+                const open = planOpen(group, entry);
+                const { rows, count } = planForMap(entry, fw);
+                const show = mapShow[key] || 'all';
                 return (
-                  <div key={key} style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 10 }}>
-                    <button type="button" onClick={() => setOpenMapGroups((list) => (list.includes(key) ? list.filter((x) => x !== key) : [...list, key]))} aria-expanded={open} aria-label={spoken}
-                      style={{ fontFamily: FONT, width: '100%', textAlign: 'left', background: C.greenSoft, border: 'none', padding: 16, cursor: 'pointer', color: C.ink, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 10, rowGap: 2 }}>
-                      <span style={{ fontSize: 17, fontWeight: 600 }}>{mapOrder !== 'grade' ? bySubject : mapKind === 'electives' && anyElectives ? spoken : named}</span>
-                      <span style={{ fontSize: 14, color: covered === rows.length ? C.green : entry.status === 'ready' ? C.clayInk : C.muted, whiteSpace: 'nowrap', marginLeft: 'auto', textAlign: 'right' }}>{covered} of {rows.length} covered<span className="edu-no-print"> {open ? '▴' : '▾'}</span></span>
+                  <div key={key} className={`edu-map-plan${open || alone ? '' : ' edu-no-print'}`} style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 10 }}>
+                    <div className="edu-print-only edu-map-name"><span>{spoken}: {countLine(count)}</span></div>
+                    <button type="button" className="edu-no-print" onClick={tapFold(setOpenMapGroups, key)} aria-expanded={open} aria-label={spoken}
+                      style={{ fontFamily: FONT, width: '100%', textAlign: 'left', background: C.greenSoft, border: 'none', padding: 16, cursor: 'pointer', color: C.ink, display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 10, rowGap: 2 }}>
+                      <span style={{ fontSize: 17, fontWeight: 600, flex: '1 1 0' }}>{mapOrder !== 'grade' ? bySubject : electives ? spoken : named}</span>{arrow(open)}
+                      <span style={{ flexBasis: '100%', fontSize: 14, color: count.taught === count.total && !count.short && !count.part ? C.green : C.muted }}>{countLine(count)}</span>
                     </button>
-                    {/* Rendered whether open or closed, and shown when printing, so a printed map is always complete. The body stays white. */}
-                    <div className="edu-collapsible" style={{ display: open ? 'block' : 'none', padding: '10px 16px 12px', background: C.surface }}>
-                      <p style={{ margin: '0 0 6px', fontSize: 13, color: C.muted }}>{entry.source}</p>
-                      {rows.map((st) => (
-                        <div key={st.code} style={{ padding: '8px 0', borderTop: `1px solid ${C.line}` }}>
-                          <p style={{ margin: 0, fontSize: 15 }}><strong>{st.code}</strong> {st.text}</p>
-                          <p style={{ margin: '4px 0 0', fontSize: 14, color: st.moduleIds.length ? C.green : C.clayInk }}>
-                            {st.moduleIds.length ? `Covered by: ${st.moduleIds.map((id) => (getModule(id) ? titleCase(getModule(id).title) : id)).join(', ')}` : 'Not yet covered'}
-                          </p>
+                    {(open || alone) && <div className={`edu-map-rows${open ? '' : ' edu-print-only'}`} style={{ padding: '10px 16px 12px', background: C.surface }}>
+                      <p className="edu-map-source" style={{ margin: '0 0 8px', fontSize: 13, color: C.muted }}>{entry.source}</p>
+                      {/* An open subject can run past a hundred standards, so it can be narrowed to those with a lesson or those without. The
+                          choice is this subject's own, and paper holds what the screen shows; Print this grade prints every one. */}
+                      {open && count.taught > 0 && count.taught < count.total && <SegToggle size="small" fit options={MAP_SHOWS} value={show} onChange={(v) => setMapShow((was) => ({ ...was, [key]: v }))} ariaLabel={`Which standards to show for ${spoken}`} />}
+                      {open && show !== 'all' && !alone && <p className="edu-print-only edu-map-source">Only the standards {show === 'taught' ? 'with a lesson' : 'not yet covered'} are listed here.</p>}
+                      {rows.filter((st) => alone || mapShows(show, st)).map((st) => (
+                        <div key={st.code} className={`edu-map-row${open && !mapShows(show, st) ? ' edu-print-only' : ''}`} style={{ padding: '8px 0', borderTop: `1px solid ${C.line}` }}>
+                          <p style={{ margin: 0, fontSize: 15 }}><strong><CodeWord code={st.code} /></strong> <StandardWords text={st.text} /></p>
+                          <p data-map-taught={!st.moduleIds.length ? 'none' : taughtInPart(st) ? 'part' : 'whole'} style={{ margin: '4px 0 0', fontSize: 14, color: st.moduleIds.length ? C.green : C.clayInk }}><InPartHeld text={taughtByWords(entry, st)} /></p>
                         </div>
                       ))}
-                    </div>
+                    </div>}
                   </div>
                 );
               })}
-              </div>
+              </div>}
             </div>
-          ); })];
-        })()}
+          ); })}
         <div className="edu-no-print" style={{ textAlign: 'center', marginTop: 8 }}>
           <Btn onClick={() => { if (typeof window !== 'undefined' && window.print) window.print(); }}>Print standards map</Btn>
+          <p style={{ margin: '8px 0 0', fontSize: 14, color: C.muted }}>This prints the count for every grade and subject on this list, and in full every subject you have open.</p>
         </div>
       </div></div>
     );
@@ -18133,14 +18410,14 @@ function EduSphereScreens() {
     const student = findStudent(roster, educatorRecord.name);
     const who = student ? student.label : educatorRecord.name;
     const tr = buildTranscript(who, educatorRecord.events);
-    // The standards a finished course covers, in the state's own framework, read from the curriculum plan.
-    const standardsSatisfied = (courseId) => {
-      const fw = frameworkForState(stateCode || 'CA');
-      const ids = (getCourse(courseId) || { modules: [] }).modules.map((m) => m.id);
-      return CURRICULUM.flatMap((entry) => entry.standards.filter((st) => st.framework === fw && st.moduleIds.some((id) => ids.includes(id))).map((st) => st.code));
-    };
-    // The codes one mastered module satisfies, in the state's framework, for the line under its title.
-    const codesForModule = (moduleId) => { const fw = frameworkForState(stateCode || 'CA'); return [...new Set(CURRICULUM.flatMap((entry) => entry.standards.filter((st) => st.framework === fw && st.moduleIds.includes(moduleId)).map((st) => st.code)))]; };
+    // The standards a finished course, or one mastered lesson, teaches, in the state's own framework, in code order, each marked where these
+    // lessons teach it in part (logic's standardsTaught reads the plans and the lessons' sources lines). Until pass ON the page called them
+    // satisfied, in part or not.
+    const codesFor = (moduleIds) => standardsTaught(CURRICULUM, frameworkForState(stateCode || 'CA'), moduleIds);
+    const courseCodes = (courseId) => codesFor((getCourse(courseId) || { modules: [] }).modules.map((m) => m.id));
+    const marksPart = [...tr.completed, ...tr.inProgress].some((c) => c.modules.some((m) => m.mastered && codesFor([m.id]).some((st) => st.part)));   // whether any code below is marked, so the page says what that means
+    // The lessons whose codes a course's card prints: the mastered ones, which are every one of them once the course is complete.
+    const editionNoteFor = (c) => newerEditionNote(frameworkForState(stateCode || 'CA'), c.modules.filter((m) => m.mastered).map((m) => m.id));
     const section = (title, list) => (
       <div style={{ marginBottom: 18 }}>
         {title && <h2 style={{ fontSize: 18, margin: '0 0 10px', textAlign: 'center' }}>{title}</h2>}
@@ -18157,14 +18434,14 @@ function EduSphereScreens() {
             <p style={{ margin: '4px 0 8px', fontSize: 14, color: C.muted }}>
               {c.startedAt ? `Started ${fmtDate(c.startedAt)}` : ''}{c.completedAt ? ` · completed ${fmtDate(c.completedAt)}` : ''}
             </p>
-            {c.completedAt && standardsSatisfied(c.id).length > 0 && (
-              <p style={{ margin: '0 0 8px', fontSize: 14, lineHeight: 1.6 }}><strong>Standards satisfied</strong> ({frameworkName(frameworkForState(stateCode || 'CA'), c.grade)}): {standardsSatisfied(c.id).join(', ')}</p>
+            {c.completedAt && courseCodes(c.id).length > 0 && (
+              <p style={{ margin: '0 0 8px', fontSize: 14, lineHeight: 1.6 }}><strong>Standards taught</strong> ({frameworkName(frameworkForState(stateCode || 'CA'), c.grade)}): <CodeList codes={courseCodes(c.id)} /></p>
             )}
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
               <tbody>
                 {c.modules.map((m) => (
                   <tr key={m.id} style={{ borderTop: `1px solid ${C.line}` }}>
-                    <td style={{ padding: '6px 0' }}>{titleCase(m.title)}{!m.mastered && m.attempts > 0 && m.bestScore && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>(best score {String(m.bestScore).replace(' of ', ' out of ')}; attempted {m.attempts === 1 ? 'once' : m.attempts === 2 ? 'twice' : `${m.attempts} times`})</span>}{m.mastered && codesForModule(m.id).length > 0 && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>Satisfies {codesForModule(m.id).join(', ')}</span>}</td>
+                    <td style={{ padding: '6px 0' }}>{titleCase(m.title)}{!m.mastered && m.attempts > 0 && m.bestScore && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>(best score {String(m.bestScore).replace(' of ', ' out of ')}; attempted {m.attempts === 1 ? 'once' : m.attempts === 2 ? 'twice' : `${m.attempts} times`})</span>}{m.mastered && codesFor([m.id]).length > 0 && <span style={{ display: 'block', fontSize: 12, color: C.muted }}>Teaches <CodeList codes={codesFor([m.id])} /></span>}</td>
                     <td style={{ padding: '6px 0 6px 12px', textAlign: 'right', color: C.muted }}>
                       {m.mastered ? `Mastered ${fmtDate(m.masteredAt)}` : m.passed && m.firstPassedAt ? `Passed once ${fmtDate(m.firstPassedAt)}` : m.placed ? (m.quickCheck && m.quickCheck.passed ? 'Skipped by quick check' : 'Placed past') : m.pendingWriting ? 'Needs your check' : m.attempts ? 'In progress' : 'Not started'}
                     </td>
@@ -18172,6 +18449,8 @@ function EduSphereScreens() {
                 ))}
               </tbody>
             </table>
+            {/* Where a code printed above is from an edition Texas classrooms have not started using, the card says so under its list. */}
+            {editionNoteFor(c) && <p style={{ margin: '10px 0 0', fontSize: 12, color: C.muted }}><CodesNote data-edition-note="" text={editionNoteFor(c)} /></p>}
           </div>
         ))}
       </div>
@@ -18185,10 +18464,12 @@ function EduSphereScreens() {
         <h1 style={{ fontSize: 24, margin: '10px 0 2px', textAlign: 'center' }}>Transcript</h1>
         <p style={{ margin: '0 0 18px', textAlign: 'center', color: C.muted, fontSize: 15 }}>{who} · issued {fmtDate(tr.generatedAt)}</p>
 
-        {/* One explanation at the top, so the headings below can stand on their own. */}
+        {/* One explanation at the top, so the headings below can stand on their own. What in part means is said under it, once, where a
+            code below is marked so. */}
         <div style={{ border: `1px solid ${C.line}`, borderRadius: 10, padding: 14, marginBottom: 18, background: C.surface }}>
           <p style={{ margin: 0, padding: `0 ${END_INFO_ROOM}px`, fontSize: 15, lineHeight: 1.6, textAlign: 'center' }}>Courses are considered complete once every associated module is mastered. Completions remain on this record indefinitely. Currently assigned courses can appear or disappear depending on whether or not they are actively <EndInfo word="assigned." onClick={() => setShowPlacedTip(!showPlacedTip)} label="About placed and skipped modules" open={showPlacedTip} /></p>
                   {showPlacedTip && <TipText><strong>Placed Past</strong> means that a student has cleared a module by demonstrating their knowledge in a placement test.<br /><br /><strong>Skipped by quick-check</strong> means a student has cleared a module without entering the lesson by correctly answering five test questions.<br /><br />Neither of the above situations lead to a mastered status (stars still need to be earned) and students will continue to be exposed to questions from these modules at random (routed back for review if necessary).</TipText>}
+          {marksPart && <p style={{ margin: '10px 0 0', fontSize: 14, lineHeight: 1.6, textAlign: 'center', color: C.muted }}><CodesNote data-in-part-note="" text={IN_PART_WORDS} /></p>}
         </div>
 
         {(() => {
@@ -19105,9 +19386,10 @@ function EduSphereScreens() {
     // The last pages: which of the state's standards each story serves, from the standards map (2026-09-24, Mikey), on as many
     // sheets as the list needs (pass MA). A story with no standard in the educator's framework is left out, and the page says so.
     const fw = frameworkForState(stateCode || 'CA');
-    const standardsFor = (moduleId) => CURRICULUM.flatMap((e) => e.standards).filter((st) => st.framework === fw && (st.moduleIds || []).includes(moduleId));
-    const standardRows = chapters.map(({ m, st }, i) => ({ i, m, list: standardsFor(m.id) })).filter((r) => r.list.length);
-    const standardSheets = standardsSheets(standardRows);   // as many sheets as the list needs (pass MA)
+    const standardRows = chapters.map(({ m }, i) => ({ i, m, list: standardsTaught(CURRICULUM, fw, [m.id]) })).filter((r) => r.list.length);
+    const editionNote = newerEditionNote(fw, standardRows.map((r) => r.m.id));   // said once, on the first of these sheets
+    const inPartNote = standardRows.some((r) => r.list.some((st) => st.part)) ? IN_PART_WORDS : '';   // and so is what in part means
+    const standardSheets = standardsSheets(standardRows, [editionNote, inPartNote].filter(Boolean).join(' '));   // as many sheets as the list needs (pass MA)
     const leftOut = standardRows.length < chapters.length;
     const pageTotal = 1 + groups.length + csParts.length + msParts.length + standardSheets.length;
     // Every painting loads before the printer sees the page (2026-09-24): pictures load lazily on screen, and a lazy one
@@ -19162,11 +19444,11 @@ function EduSphereScreens() {
             <div key={`std-${k}`} className="edu-book-group edu-book-standards">
               <div style={{ ...card, marginTop: 18 }}>
                 <p style={{ margin: '0 0 4px', fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{k === 0 ? 'What these stories teach' : 'What these stories teach, continued'}</p>
-                {k === 0 && <p style={{ margin: '0 0 12px', fontSize: 13, color: C.muted, textAlign: 'center' }}>{fw} standards served by each story{leftOut ? '. A story with none is left out.' : ''}</p>}
+                {k === 0 && <p style={{ margin: '0 0 12px', fontSize: 13, color: C.muted, textAlign: 'center' }}>{fw} standards served by each story{leftOut || editionNote || inPartNote ? '.' : ''}{leftOut ? ' A story with none is left out.' : ''}{inPartNote && <><br /><CodesNote data-in-part-note="" text={inPartNote} /></>}{editionNote && <><br /><CodesNote data-edition-note="" text={editionNote} /></>}</p>}
                 {sheet.rows.map((r) => (
                   <div key={r.m.id} style={{ marginBottom: 10 }}>
                     <p style={{ margin: 0, fontSize: 14, fontWeight: 600, textAlign: 'center' }}>Story {r.i + 1}. {titleCase(r.m.title)}</p>
-                    {r.list.map((st) => <p key={st.code} style={{ margin: '2px 0 0', fontSize: 13, color: C.muted, textAlign: 'center' }}><strong style={{ color: C.ink }}>{st.code}</strong> {st.text}</p>)}
+                    {r.list.map((st) => <p key={st.code} style={{ margin: '2px 0 0', fontSize: 13, color: C.muted, textAlign: 'center' }}><strong style={{ color: C.ink }}><CodeWord code={st.code} part={st.part} /></strong> <StandardWords text={st.text} /></p>)}
                   </div>
                 ))}
               </div>
@@ -19522,8 +19804,8 @@ function EduSphereScreens() {
 
   // ---------- One student's report: summary, what's assigned, course switches, progress, resets ----------
   if (screen === 'educator-report' && educatorRecord) {
-    // The codes a mastered module satisfies, in the state's framework, the same line the transcript prints.
-    const codesForModule = (moduleId) => { const fw = frameworkForState(stateCode || 'CA'); return [...new Set(CURRICULUM.flatMap((entry) => entry.standards.filter((st) => st.framework === fw && st.moduleIds.includes(moduleId)).map((st) => st.code)))]; };
+    // The codes a mastered lesson teaches, in the state's framework, the same line the transcript prints.
+    const codesFor = (moduleIds) => standardsTaught(CURRICULUM, frameworkForState(stateCode || 'CA'), moduleIds);
     const student = findStudent(roster, educatorRecord.name);
     const shownName = student ? student.label : educatorRecord.name;
     const rep = buildReport(shownName, educatorRecord.events);
@@ -19561,7 +19843,7 @@ function EduSphereScreens() {
             Since you last looked: {wholeHyphens(sinceLine(since))}.<br />({niceDateShort(reportOpenedFrom)})
           </p>
         ) : since ? <p style={{ margin: '0 0 14px', fontSize: 14, color: C.muted, textAlign: 'center' }}>Nothing new since you last looked.<br />({niceDateShort(reportOpenedFrom)})</p> : null}
-        <div className="edu-no-print" style={{ textAlign: 'center', margin: '0 0 12px' }}><Btn kind="secondary" onClick={() => { if (typeof window !== 'undefined' && window.print) window.print(); }}>Print this report</Btn></div>
+        <div className="edu-no-print" style={{ textAlign: 'center', margin: '0 0 12px' }}><Btn kind="secondary" onClick={printReport}>Print this report</Btn></div>
 
         {/* Teacher notes: written here, kept on the student's log, so they ride along in every backup. With no notes the
             card stays on screen for writing one but leaves the printed report (2026-09-26, Mikey). */}
@@ -19797,13 +20079,15 @@ function EduSphereScreens() {
           </div>
           {showProgressTip && <div style={{ padding: '0 16px' }}><TipText>Once you assign a course above, you can view or reset the student's progression within said course. See how they're doing or allow them to start fresh.</TipText></div>}
         </div>
+        {/* What in part means, once, where a code in the lists below is marked so. */}
+        {(openProgress || printing) && rep.modules.some((m) => m.mastered && enabled.includes(m.courseId) && codesFor([m.id]).some((st) => st.part)) && <p style={{ margin: '0 0 10px', fontSize: 13, color: C.muted, textAlign: 'center' }}><CodesNote data-in-part-note="" text={IN_PART_WORDS} /></p>}
         {(openProgress || printing) && assigned.map((course) => {
           const open = openSubjects.includes(course.id);
           const rows = rep.modules.filter((m) => m.courseId === course.id);
           const done = rows.filter((m) => m.mastered).length;
           return (
             // The courses that drop out of the fold wear the soft green so they read apart from the bar above them (2026-09-29, Mikey).
-            <div key={course.id} style={{ ...card, padding: 0, overflow: 'hidden', background: C.greenSoft }}>
+            <div key={course.id} data-progress-course="" style={{ ...card, padding: 0, overflow: 'hidden', background: C.greenSoft }}>
               <button type="button" onClick={() => toggleSubjectPanel(course.id)} aria-expanded={open}
                 style={{ fontFamily: FONT, width: '100%', textAlign: 'left', background: 'transparent', border: 'none', padding: 16, cursor: 'pointer', color: C.ink }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
@@ -19823,7 +20107,7 @@ function EduSphereScreens() {
                           <span style={{ fontSize: 16, fontWeight: 600 }}>{titleCase(m.title)}</span>
                           <Tag tone={m.mastered ? 'mastered' : m.attempts ? 'review' : 'locked'}>{state}</Tag>
                         </div>
-                        {m.mastered && codesForModule(m.id).length > 0 && <p style={{ margin: '4px 0 0', fontSize: 12, color: C.muted }}>Satisfies {codesForModule(m.id).join(', ')}</p>}
+                        {m.mastered && codesFor([m.id]).length > 0 && <p style={{ margin: '4px 0 0', fontSize: 12, color: C.muted }}>Teaches <CodeList codes={codesFor([m.id])} /></p>}
                         {!m.mastered && !m.passed && !m.attempts && statusNow(m.id) === 'locked' && (
                           <p style={{ margin: '6px 0 0', fontSize: 13 }}>Locked by its prerequisites. <button type="button" onClick={async () => { const next = { ...educatorRecord, events: [...educatorRecord.events, makeUnlockEvent(m.id, new Date().toISOString())] }; await saveRecord(next); setEducatorRecord(next); }} style={{ ...linkBtn, fontSize: 13, padding: 0 }}>Unlock it anyway</button></p>
                         )}
@@ -19844,6 +20128,8 @@ function EduSphereScreens() {
                       </div>
                     );
                   })}
+                  {/* As the transcript says it: codes above from an edition Texas classrooms have not started using are named so, once a course. */}
+                  {(() => { const note = newerEditionNote(frameworkForState(stateCode || 'CA'), rows.filter((m) => m.mastered).map((m) => m.id)); return note ? <p style={{ margin: '12px 0 0', fontSize: 12, color: C.muted }}><CodesNote data-edition-note="" text={note} /></p> : null; })()}
               </div>
             </div>
           );

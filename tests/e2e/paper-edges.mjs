@@ -76,7 +76,8 @@ const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape',
   'sum',   // since pass OM (engineer E3): Adding to's and Taking away's story pictures, ducks in a pond or birds on a branch, and the ones that come or go
   'real',   // since pass OM (engineer E4): Balls, blocks, cans and cones' real things shaped like the solids, one or a row of them
   'shade',   // since pass OM (engineer E5): Shadow play's and Where shadows fall's toys, shadows, walls, rooms with a lamp, the grass and the sky
-  'sky'];   // since pass OM (engineer E6): Look up at the sky's and Sun, moon, clouds and stars' sun, moon, clouds, stars and day and night skies
+  'sky', 'weather',   // weather since pass ON (engineer E2): What is the weather?'s and Day, night and the seasons' days, seasons and things; sky since pass OM (engineer E6): Look up at the sky's and Sun, moon, clouds and stars' sun, moon, clouds, stars and day and night skies
+  'move'];   // since pass ON (engineer E1): Push and pull's and Start, stop and turn's things, hands, feet, arrows and walls
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
 const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray'];
@@ -149,7 +150,11 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // 3,336 drawings of 38 kinds (fill and hold since pass OJ, weigh and scale since pass OK, and pass OM's own), 1,195 drawings in More
 // Info's boxes in 704 sheets; the diagrams (2,773 of 31 kinds), the guides (2,377), the palette (99) and the where pictures (220) read
 // as they were.
-const FLOORS = { drawings: 3336, kinds: 38, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 1195, sheets: 704, palette: 99, where: 220 };
+// Since pass ON (engineer M1, its run alone on the merged tree of the pass's four science lessons, December 22, 2026) 3,398 drawings of 40
+// kinds (move and weather are new) and 1,240 drawings in 734 of More Info's sheets; the rest as they were.
+// Since pass ON's round one (fix engineer FL, its run alone on its copy, December 23, 2026) 3,400 drawings and 733 of More Info's sheets
+// (734), since the round's changed questions in the four science lessons open one box fewer, with every kind still read; the rest as they were.
+const FLOORS = { drawings: 3400, kinds: 40, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 1240, sheets: 733, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];
@@ -187,7 +192,7 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // More Info's boxes (pass NF, EARMARKS A98): every drawing a choice draws there (the kinds a tile draws, writing aside), at the first choice
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
-const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale', 'day', 'graph', 'sum', 'real', 'shade', 'sky'];   // sky since pass OM (engineer E6: the sun, the moon, a cloud, the stars or a sky offered); shade since pass OM (engineer E5: a toy, a shadow or a scene of light offered); real since pass OM (engineer E4: a real thing shaped like a solid offered); sum since pass OM (engineer E3: a story picture offered); graph since pass OM (engineer E2: a picture graph offered); day since pass OM (a thing in a day, or the sky); sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
+const BOX_KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather'];   // move since pass ON (engineer E1: a thing pushed, pulled, rolling or still offered); weather since pass ON (engineer E2: a day's weather, a season or a thing offered); sky since pass OM (engineer E6: the sun, the moon, a cloud, the stars or a sky offered); shade since pass OM (engineer E5: a toy, a shadow or a scene of light offered); real since pass OM (engineer E4: a real thing shaped like a solid offered); sum since pass OM (engineer E3: a story picture offered); graph since pass OM (engineer E2: a picture graph offered); day since pass OM (a thing in a day, or the sky); sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {

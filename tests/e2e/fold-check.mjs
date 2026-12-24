@@ -96,7 +96,12 @@ const seedsOf = (g) => (/^p[34]-(?:turn|rect)-/.test(g) ? [...new Set([...Array.
 // 3,578 seconds) every floor is the count that run read, where passes OJ and OK had left pass OI's: 2,290 lines of 186 lessons, 847 banks
 // with 5,100 questions in each theme, the cue on 135 lines in the light theme and 143 in the dark, 177 lines with a painting, 234 spans
 // kept whole and 12,652 sentences lit (the four lessons of passes OJ and OK and pass OM's eleven).
-const FLOORS = { lines: 2290, banks: 847, cue: { light: 135, dark: 143 }, paintings: 177, whole: 234, lit: 12652 };
+// Since pass ON (engineer M1, its whole run alone on the merged tree of the pass's four science lessons, December 22, 2026) every floor is
+// the count that run read: 2,379 lines of 190 lessons, 867 banks with 5,220 questions in each theme, the cue on 137 lines in the light
+// theme and 145 in the dark, 181 lines with a painting and 13,230 sentences lit; the spans kept whole as they were.
+// Since pass ON's round two (fix engineer FY, its whole run alone, December 23, 2026): 2,382 lines, the cue on 138 in the light theme and 146
+// in the dark, and 13,266 sentences lit, the lines round one and round two gave the science lessons.
+const FLOORS = { lines: 2382, banks: 867, cue: { light: 138, dark: 146 }, paintings: 181, whole: 234, lit: 13266 };
 // EARMARKS A82 decided (pass NC, round one's screen check): at 320 by 568 no pre-K lesson line ends on one lone word (25 of the 69 lines
 // past six lines did, where a browser balances nothing), a line past six lines wrapping pretty (LessonWords in ui.jsx). A line that
 // must end alone is named here by lesson and line with the reason; a wait for a line that no longer ends alone fails.

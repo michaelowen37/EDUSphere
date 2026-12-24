@@ -1,0 +1,358 @@
+# Source: Texas Essential Knowledge and Skills for English Language Arts and Reading, English I to English IV (19 TAC Chapter 110, Subchapter C, §§110.36 to 110.39)
+# URL: https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-110-36; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-110-37; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-110-38; https://www.law.cornell.edu/regulations/texas/19-Tex-Admin-Code-SS-110-39
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), as published in the Texas Administrative Code, Title 19, Part 2, and printed by Cornell Law School's Legal Information Institute
+# Edition: Adopted 2017 (each section's title), as amended in 2019
+# Read: 2026-12-22
+# Notes: (1) How it was read: each section's page was downloaded whole by a script (curl through the session's proxy) from Cornell's Legal Information Institute, which prints the Texas Administrative Code as the Texas Secretary of State publishes it, and parsed by its own markup (each paragraph is a block with its designator, (b) or (c), (1), (A), (i)), never through a summarizing reader; no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A lettered student expectation with numbered parts is printed whole on its own line, its parts' designators kept as printed, and each part again on a line of its own, its code ending in the part's numeral (K.2A.i). A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters (ELAR K.4), its words after "The student is expected to" are also a code line under its number alone. (3) Checked a second way: every line was found again, in order, in the page's text read by a plain strip of its markup; and three sections (110.5, 110.24, 112.5) were downloaded again and matched the first download byte for byte. (4) No working copy of these sections was kept, so the second reading is note (3)'s alone. (5) Corrected to TEA's PDF in pass ON's fix round: the mirror broke the accented letters of E1.2C and E2.2C ("tête-à -tête", "dÃ©jÃ vu", "coup d'Ã©tat"; TEA prints "tête-à-tête", "déjà vu" and "coup d'état") and ended E2.8G ".; and" where TEA prints "fallacies." alone. Kept as TEA prints them: E1.5J, E1.8G and E2.5J end ".; and". (6) Held to TEA's own text (pass ON's fix round, December 22, 2026, after the accuracy read A1 found the mirror's joined words in three plan rows): every line here, the strand headings' too, was found word for word, spaced as printed, in the section's text in the Texas Education Agency's own chapter PDF (ch110c.pdf, https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/), read by pdftotext and tools/teks-pdf-check.mjs (curly quotes read as straight), and every stretch of each section's knowledge and skills in the PDF is in some line here; the lines that differed were corrected to TEA's words, as note (5) says. tests/coverage.test.mjs holds every word here to the words TEA prints (docs/standards/tea-teks-pdf-words.txt) and this file to its digest.
+# Section: 19 Tex. Admin. Code § 110.36 - English Language Arts and Reading, English I (One Credit), Adopted 2017 (Adopted by Texas Register, Volume 42, Number 44, November 3, 2017, TexReg 6148, eff. 11/12/2017; Amended by Texas Register, Volume 44, Number 30, July 26, 2019, TexReg 3844, eff. 8/1/2019)
+# Section: 19 Tex. Admin. Code § 110.37 - English Language Arts and Reading, English II (One Credit), Adopted 2017 (Adopted by Texas Register, Volume 42, Number 44, November 3, 2017, TexReg 6148, eff. 11/12/2017; Amended by Texas Register, Volume 44, Number 30, July 26, 2019, TexReg 3844, eff. 8/1/2019)
+# Section: 19 Tex. Admin. Code § 110.38 - English Language Arts and Reading, English III (One Credit), Adopted 2017 (Adopted by Texas Register, Volume 42, Number 44, November 3, 2017, TexReg 6148, eff. 11/12/2017; Amended by Texas Register, Volume 44, Number 30, July 26, 2019, TexReg 3844, eff. 8/1/2019)
+# Section: 19 Tex. Admin. Code § 110.39 - English Language Arts and Reading, English IV (One Credit), Adopted 2017 (Adopted by Texas Register, Volume 42, Number 44, November 3, 2017, TexReg 6148, eff. 11/12/2017; Amended by Texas Register, Volume 44, Number 30, July 26, 2019, TexReg 3844, eff. 8/1/2019)
+## § 110.36 - English Language Arts and Reading, English I (One Credit), Adopted 2017
+## E1.1 Developing and sustaining foundational language skills: listening, speaking, discussion, and thinking--oral language. The student develops oral language through listening, speaking, and discussion. The student is expected to:
+E1.1A	engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication to audiences and purposes;
+E1.1B	follow and give complex oral instructions to perform specific tasks, answer questions, or solve problems and complex processes;
+E1.1C	give a presentation using informal, formal, and technical language effectively to meet the needs of audience, purpose, and occasion, employing eye contact, speaking rate such as pauses for effect, volume, enunciation, purposeful gestures, and conventions of language to communicate ideas effectively; and
+E1.1D	participate collaboratively, building on the ideas of others, contributing relevant information, developing a plan for consensus building, and setting ground rules for decision making.
+## E1.2 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--vocabulary. The student uses newly acquired vocabulary expressively. The student is expected to:
+E1.2A	use print or digital resources such as glossaries or technical dictionaries to clarify and validate understanding of the precise and appropriate meaning of technical or discipline-based vocabulary;
+E1.2B	analyze context to distinguish between the denotative and connotative meanings of words; and
+E1.2C	determine the meaning of foreign words or phrases used frequently in English such as bona fide, caveat, carte blanche, tête-à-tête, bon appétit, and quid pro quo.
+## E1.3 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--self-sustained reading. The student reads grade-appropriate texts independently. The student is expected to self-select text and read independently for a sustained period of time.
+E1.3	self-select text and read independently for a sustained period of time.
+## E1.4 Comprehension skills: listening, speaking, reading, writing, and thinking using multiple texts. The student uses metacognitive skills to both develop and deepen comprehension of increasingly complex texts. The student is expected to:
+E1.4A	establish purpose for reading assigned and self-selected texts;
+E1.4B	generate questions about text before, during, and after reading to deepen understanding and gain information;
+E1.4C	make and correct or confirm predictions using text features, characteristics of genre, and structures;
+E1.4D	create mental images to deepen understanding;
+E1.4E	make connections to personal experiences, ideas in other texts, and society;
+E1.4F	make inferences and use evidence to support understanding;
+E1.4G	evaluate details read to determine key ideas;
+E1.4H	synthesize information from two texts to create new understanding; and
+E1.4I	monitor comprehension and make adjustments such as re-reading, using background knowledge, asking questions, and annotating when understanding breaks down.
+## E1.5 Response skills: listening, speaking, reading, writing, and thinking using multiple texts. The student responds to an increasingly challenging variety of sources that are read, heard, or viewed. The student is expected to:
+E1.5A	describe personal connections to a variety of sources, including self-selected texts;
+E1.5B	write responses that demonstrate understanding of texts, including comparing texts within and across genres;
+E1.5C	use text evidence and original commentary to support a comprehensive response;
+E1.5D	paraphrase and summarize texts in ways that maintain meaning and logical order;
+E1.5E	interact with sources in meaningful ways such as notetaking, annotating, freewriting, or illustrating;
+E1.5F	respond using acquired content and academic vocabulary as appropriate;
+E1.5G	discuss and write about the explicit or implicit meanings of text;
+E1.5H	respond orally or in writing with appropriate register, vocabulary, tone, and voice;
+E1.5I	reflect on and adjust responses when valid evidence warrants; and
+E1.5J	defend or challenge the authors' claims using relevant text evidence.; and
+## E1.6 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--literary elements. The student recognizes and analyzes literary elements within and across increasingly complex traditional, contemporary, classical, and diverse literary texts. The student is expected to:
+E1.6A	analyze how themes are developed through characterization and plot in a variety of literary texts;
+E1.6B	analyze how authors develop complex yet believable characters in works of fiction through a range of literary devices, including character foils;
+E1.6C	analyze non-linear plot development such as flashbacks, foreshadowing, subplots, and parallel plot structures and compare it to linear plot development; and
+E1.6D	analyze how the setting influences the theme.
+## E1.7 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student recognizes and analyzes genre-specific characteristics, structures, and purposes within and across increasingly complex traditional, contemporary, classical, and diverse texts. The student is expected to:
+E1.7A	read and respond to American, British, and world literature;
+E1.7B	analyze the structure, prosody, and graphic elements such as line length and word position in poems across a variety of poetic forms;
+E1.7C	analyze the function of dramatic conventions such as asides, soliloquies, dramatic irony, and satire;
+E1.7D	analyze characteristics and structural elements of informational texts such as: (i) clear thesis, relevant supporting evidence, pertinent examples, and conclusion; and (ii) multiple organizational patterns within a text to develop the thesis;
+E1.7D.i	clear thesis, relevant supporting evidence, pertinent examples, and conclusion; and
+E1.7D.ii	multiple organizational patterns within a text to develop the thesis;
+E1.7E	analyze characteristics and structural elements of argumentative texts such as: (i) clear arguable claim, appeals, and convincing conclusion; (ii) various types of evidence and treatment of counterarguments, including concessions and rebuttals; and (iii) identifiable audience or reader; and
+E1.7E.i	clear arguable claim, appeals, and convincing conclusion;
+E1.7E.ii	various types of evidence and treatment of counterarguments, including concessions and rebuttals; and
+E1.7E.iii	identifiable audience or reader; and
+E1.7F	analyze characteristics of multimodal and digital texts.
+## E1.8 Author's purpose and craft: listening, speaking, reading, writing, and thinking using multiple texts. The student uses critical inquiry to analyze the authors' choices and how they influence and communicate meaning within a variety of texts. The student analyzes and applies author's craft purposefully in order to develop his or her own products and performances. The student is expected to:
+E1.8A	analyze the author's purpose, audience, and message within a text;
+E1.8B	analyze use of text structure to achieve the author's purpose;
+E1.8C	evaluate the author's use of print and graphic features to achieve specific purposes;
+E1.8D	analyze how the author's use of language achieves specific purposes;
+E1.8E	analyze the use of literary devices such as irony and oxymoron to achieve specific purposes;
+E1.8F	analyze how the author's diction and syntax contribute to the mood, voice, and tone of a text; and
+E1.8G	explain the purpose of rhetorical devices such as understatement and overstatement and the effect of logical fallacies such as straw man and red herring arguments.; and
+## E1.9 Composition: listening, speaking, reading, writing, and thinking using multiple texts--writing process. The student uses the writing process recursively to compose multiple texts that are legible and use appropriate conventions. The student is expected to:
+E1.9A	plan a piece of writing appropriate for various purposes and audiences by generating ideas through a range of strategies such as brainstorming, journaling, reading, or discussing;
+E1.9B	develop drafts into a focused, structured, and coherent piece of writing in timed and open-ended situations by: (i) using an organizing structure appropriate to purpose, audience, topic, and context; and (ii) developing an engaging idea reflecting depth of thought with specific details, examples, and commentary;
+E1.9B.i	using an organizing structure appropriate to purpose, audience, topic, and context; and
+E1.9B.ii	developing an engaging idea reflecting depth of thought with specific details, examples, and commentary;
+E1.9C	revise drafts to improve clarity, development, organization, style, diction, and sentence effectiveness, including use of parallel constructions and placement of phrases and dependent clauses;
+E1.9D	edit drafts using standard English conventions, including: (i) a variety of complete, controlled sentences and avoidance of unintentional splices, run-ons, and fragments; (ii) consistent, appropriate use of verb tense and active and passive voice; (iii) pronoun-antecedent agreement; (iv) correct capitalization; (v) punctuation, including commas, semicolons, colons, and dashes to set off phrases and clauses as appropriate; and (vi) correct spelling; and
+E1.9D.i	a variety of complete, controlled sentences and avoidance of unintentional splices, run-ons, and fragments;
+E1.9D.ii	consistent, appropriate use of verb tense and active and passive voice;
+E1.9D.iii	pronoun-antecedent agreement;
+E1.9D.iv	correct capitalization;
+E1.9D.v	punctuation, including commas, semicolons, colons, and dashes to set off phrases and clauses as appropriate; and
+E1.9D.vi	correct spelling; and
+E1.9E	publish written work for appropriate audiences.
+## E1.10 Composition: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student uses genre characteristics and craft to compose multiple texts that are meaningful. The student is expected to:
+E1.10A	compose literary texts such as fiction and poetry using genre characteristics and craft;
+E1.10B	compose informational texts such as explanatory essays, reports, and personal essays using genre characteristics and craft;
+E1.10C	compose argumentative texts using genre characteristics and craft; and
+E1.10D	compose correspondence in a professional or friendly structure.
+## E1.11 Inquiry and research: listening, speaking, reading, writing, and thinking using multiple texts. The student engages in both short-term and sustained recursive inquiry processes for a variety of purposes. The student is expected to:
+E1.11A	develop questions for formal and informal inquiry;
+E1.11B	critique the research process at each step to implement changes as needs occur and are identified;
+E1.11C	develop and revise a plan;
+E1.11D	modify the major research question as necessary to refocus the research plan;
+E1.11E	locate relevant sources;
+E1.11F	synthesize information from a variety of sources;
+E1.11G	examine sources for: (i) credibility and bias, including omission; and (ii) faulty reasoning such as ad hominem, loaded language, and slippery slope;
+E1.11G.i	credibility and bias, including omission; and
+E1.11G.ii	faulty reasoning such as ad hominem, loaded language, and slippery slope;
+E1.11H	display academic citations, including for paraphrased and quoted text, and use source materials ethically to avoid plagiarism; and
+E1.11I	use an appropriate mode of delivery, whether written, oral, or multimodal, to present results.
+## § 110.37 - English Language Arts and Reading, English II (One Credit), Adopted 2017
+## E2.1 Developing and sustaining foundational language skills: listening, speaking, discussion, and thinking--oral language. The student develops oral language through listening, speaking, and discussion. The student is expected to:
+E2.1A	engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication to audiences and purposes;
+E2.1B	follow and give complex oral instructions to perform specific tasks, answer questions, or solve problems and complex processes;
+E2.1C	give a formal presentation that incorporates a clear thesis and a logical progression of valid evidence from reliable sources and that employs eye contact, speaking rate such as pauses for effect, volume, enunciation, purposeful gestures, and conventions of language to communicate ideas effectively; and
+E2.1D	participate collaboratively, building on the ideas of others, contributing relevant information, developing a plan for consensus building, and setting ground rules for decision making.
+## E2.2 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--vocabulary. The student uses newly acquired vocabulary expressively. The student is expected to:
+E2.2A	use print or digital resources such as glossaries or technical dictionaries to clarify and validate understanding of the precise and appropriate meaning of technical or discipline-based vocabulary;
+E2.2B	analyze context to distinguish among denotative, connotative, and figurative meanings of words; and
+E2.2C	determine the meaning of foreign words or phrases used frequently in English such as pas de deux, status quo, déjà vu, avant-garde, and coup d'état.
+## E2.3 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--self-sustained reading. The student reads grade-appropriate texts independently. The student is expected to self-select text and read independently for a sustained period of time.
+E2.3	self-select text and read independently for a sustained period of time.
+## E2.4 Comprehension skills: listening, speaking, reading, writing, and thinking using multiple texts. The student uses metacognitive skills to both develop and deepen comprehension of increasingly complex texts. The student is expected to:
+E2.4A	establish purpose for reading assigned and self-selected texts;
+E2.4B	generate questions about text before, during, and after reading to deepen understanding and gain information;
+E2.4C	make and correct or confirm predictions using text features, characteristics of genre, and structures;
+E2.4D	create mental images to deepen understanding;
+E2.4E	make connections to personal experiences, ideas in other texts, and society;
+E2.4F	make inferences and use evidence to support understanding;
+E2.4G	evaluate details read to determine key ideas;
+E2.4H	synthesize information from multiple texts to create new understanding; and
+E2.4I	monitor comprehension and make adjustments such as re-reading, using background knowledge, asking questions, and annotating when understanding breaks down.
+## E2.5 Response skills: listening, speaking, reading, writing, and thinking using multiple texts. The student responds to an increasingly challenging variety of sources that are read, heard, or viewed. The student is expected to:
+E2.5A	describe personal connections to a variety of sources, including self-selected texts;
+E2.5B	write responses that demonstrate understanding of texts, including comparing texts within and across genres;
+E2.5C	use text evidence and original commentary to support an interpretive response;
+E2.5D	paraphrase and summarize texts in ways that maintain meaning and logical order;
+E2.5E	interact with sources in meaningful ways such as notetaking, annotating, freewriting, or illustrating;
+E2.5F	respond using acquired content and academic vocabulary as appropriate;
+E2.5G	discuss and write about the explicit or implicit meanings of text;
+E2.5H	respond orally or in writing with appropriate register, vocabulary, tone, and voice;
+E2.5I	reflect on and adjust responses when valid evidence warrants; and
+E2.5J	defend or challenge the authors' claims using relevant text evidence.; and
+## E2.6 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--literary elements. The student recognizes and analyzes literary elements within and across increasingly complex traditional, contemporary, classical, and diverse literary texts. The student is expected to:
+E2.6A	analyze how themes are developed through characterization and plot, including comparing similar themes in a variety of literary texts representing different cultures;
+E2.6B	analyze how authors develop complex yet believable characters, including archetypes, through historical and cultural settings and events;
+E2.6C	analyze isolated scenes and their contribution to the success of the plot as a whole; and
+E2.6D	analyze how historical and cultural settings influence characterization, plot, and theme across texts.
+## E2.7 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student recognizes and analyzes genre-specific characteristics, structures, and purposes within and across increasingly complex traditional, contemporary, classical, and diverse texts. The student is expected to:
+E2.7A	read and analyze world literature across literary periods;
+E2.7B	analyze the effects of metrics; rhyme schemes; types of rhymes such as end, internal, slant, and eye; and other conventions in poems across a variety of poetic forms;
+E2.7C	analyze the function of dramatic conventions such as asides, soliloquies, dramatic irony, and satire;
+E2.7D	analyze characteristics and structural elements of informational texts such as: (i) clear thesis, relevant supporting evidence, pertinent examples, and conclusion; and (ii) the relationship between organizational design and thesis;
+E2.7D.i	clear thesis, relevant supporting evidence, pertinent examples, and conclusion; and
+E2.7D.ii	the relationship between organizational design and thesis;
+E2.7E	analyze characteristics and structural elements of argumentative texts such as: (i) clear arguable claim, appeals, and convincing conclusion; (ii) various types of evidence and treatment of counterarguments, including concessions and rebuttals; and (iii) identifiable audience or reader; and
+E2.7E.i	clear arguable claim, appeals, and convincing conclusion;
+E2.7E.ii	various types of evidence and treatment of counterarguments, including concessions and rebuttals; and
+E2.7E.iii	identifiable audience or reader; and
+E2.7F	analyze characteristics of multimodal and digital texts.
+## E2.8 Author's purpose and craft: listening, speaking, reading, writing, and thinking using multiple texts. The student uses critical inquiry to analyze the authors' choices and how they influence and communicate meaning within a variety of texts. The student analyzes and applies author's craft purposefully in order to develop his or her own products and performances. The student is expected to:
+E2.8A	analyze the author's purpose, audience, and message within a text;
+E2.8B	analyze use of text structure to achieve the author's purpose;
+E2.8C	evaluate the author's use of print and graphic features to achieve specific purposes;
+E2.8D	analyze how the author's use of language informs and shapes the perception of readers;
+E2.8E	analyze the use of literary devices such as irony, sarcasm, and motif to achieve specific purposes;
+E2.8F	analyze how the author's diction and syntax contribute to the mood, voice, and tone of a text; and
+E2.8G	analyze the purpose of rhetorical devices such as appeals, antithesis, parallelism, and shifts and the effects of logical fallacies.
+## E2.9 Composition: listening, speaking, reading, writing, and thinking using multiple texts--writing process. The student uses the writing process recursively to compose multiple texts that are legible and use appropriate conventions. The student is expected to:
+E2.9A	plan a piece of writing appropriate for various purposes and audiences by generating ideas through a range of strategies such as brainstorming, journaling, reading, or discussing;
+E2.9B	develop drafts into a focused, structured, and coherent piece of writing in timed and open-ended situations by: (i) using an organizing structure appropriate to purpose, audience, topic, and context; and (ii) developing an engaging idea reflecting depth of thought with specific details, examples, and commentary;
+E2.9B.i	using an organizing structure appropriate to purpose, audience, topic, and context; and
+E2.9B.ii	developing an engaging idea reflecting depth of thought with specific details, examples, and commentary;
+E2.9C	revise drafts to improve clarity, development, organization, style, diction, and sentence effectiveness, including use of parallel constructions and placement of phrases and dependent clauses;
+E2.9D	edit drafts using standard English conventions, including: (i) a variety of complete, controlled sentences and avoidance of unintentional splices, run-ons, and fragments; (ii) consistent, appropriate use of verb tense and active and passive voice; (iii) pronoun-antecedent agreement; (iv) correct capitalization; (v) punctuation, including commas, semicolons, colons, dashes, and parentheses to set off phrases and clauses as appropriate; and (vi) correct spelling; and
+E2.9D.i	a variety of complete, controlled sentences and avoidance of unintentional splices, run-ons, and fragments;
+E2.9D.ii	consistent, appropriate use of verb tense and active and passive voice;
+E2.9D.iii	pronoun-antecedent agreement;
+E2.9D.iv	correct capitalization;
+E2.9D.v	punctuation, including commas, semicolons, colons, dashes, and parentheses to set off phrases and clauses as appropriate; and
+E2.9D.vi	correct spelling; and
+E2.9E	publish written work for appropriate audiences.
+## E2.10 Composition: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student uses genre characteristics and craft to compose multiple texts that are meaningful. The student is expected to:
+E2.10A	compose literary texts such as fiction and poetry using genre characteristics and craft;
+E2.10B	compose informational texts such as explanatory essays, reports, and personal essays using genre characteristics and craft;
+E2.10C	compose argumentative texts using genre characteristics and craft; and
+E2.10D	compose correspondence in a professional or friendly structure.
+## E2.11 Inquiry and research: listening, speaking, reading, writing, and thinking using multiple texts. The student engages in both short-term and sustained recursive inquiry processes for a variety of purposes. The student is expected to:
+E2.11A	develop questions for formal and informal inquiry;
+E2.11B	critique the research process at each step to implement changes as needs occur and are identified;
+E2.11C	develop and revise a plan;
+E2.11D	modify the major research question as necessary to refocus the research plan;
+E2.11E	locate relevant sources;
+E2.11F	synthesize information from a variety of sources;
+E2.11G	examine sources for: (i) credibility and bias, including omission; and (ii) faulty reasoning such as incorrect premise, hasty generalizations, and either-or;
+E2.11G.i	credibility and bias, including omission; and
+E2.11G.ii	faulty reasoning such as incorrect premise, hasty generalizations, and either-or;
+E2.11H	display academic citations, including for paraphrased and quoted text, and use source materials ethically to avoid plagiarism; and
+E2.11I	use an appropriate mode of delivery, whether written, oral, or multimodal, to present results.
+## § 110.38 - English Language Arts and Reading, English III (One Credit), Adopted 2017
+## E3.1 Developing and sustaining foundational language skills: listening, speaking, discussion, and thinking--oral language. The student develops oral language through listening, speaking, and discussion. The student is expected to:
+E3.1A	engage in meaningful and respectful discourse when evaluating the clarity and coherence of a speaker's message and critiquing the impact of a speaker's use of diction and syntax;
+E3.1B	follow and give complex instructions, clarify meaning by asking pertinent questions, and respond appropriately;
+E3.1C	give a formal presentation that exhibits a logical structure, smooth transitions, accurate evidence, well-chosen details, and rhetorical devices and that employs eye contact, speaking rate such as pauses for effect, volume, enunciation, purposeful gestures, and conventions of language to communicate ideas effectively; and
+E3.1D	participate collaboratively, offering ideas or judgments that are purposeful in moving the team toward goals, asking relevant and insightful questions, tolerating a range of positions and ambiguity in decision making, and evaluating the work of the group based on agreed-upon criteria.
+## E3.2 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--vocabulary. The student uses newly acquired vocabulary expressively. The student is expected to:
+E3.2A	use print or digital resources to clarify and validate understanding of multiple meanings of advanced vocabulary;
+E3.2B	analyze context to draw conclusions about nuanced meanings such as in imagery; and
+E3.2C	determine the meaning of foreign words or phrases used frequently in English such as ad hoc, faux pas, non sequitur, and modus operandi.
+## E3.3 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--self-sustained reading. The student reads grade-appropriate texts independently. The student is expected to self-select text and read independently for a sustained period of time.
+E3.3	self-select text and read independently for a sustained period of time.
+## E3.4 Comprehension skills: listening, speaking, reading, writing, and thinking using multiple texts. The student uses metacognitive skills to both develop and deepen comprehension of increasingly complex texts. The student is expected to:
+E3.4A	establish purpose for reading assigned and self-selected texts;
+E3.4B	generate questions about text before, during, and after reading to deepen understanding and gain information;
+E3.4C	make and correct or confirm predictions using text features, characteristics of genre, and structures;
+E3.4D	create mental images to deepen understanding;
+E3.4E	make connections to personal experiences, ideas in other texts, and society;
+E3.4F	make inferences and use evidence to support understanding;
+E3.4G	evaluate details read to understand key ideas;
+E3.4H	synthesize information from a variety of text types to create new understanding; and
+E3.4I	monitor comprehension and make adjustments such as re-reading, using background knowledge, asking questions, annotating, and using outside sources when understanding breaks down.
+## E3.5 Response skills: listening, speaking, reading, writing, and thinking using multiple texts. The student responds to an increasingly challenging variety of sources that are read, heard, or viewed. The student is expected to:
+E3.5A	describe personal connections to a variety of sources, including self-selected texts;
+E3.5B	write responses that demonstrate analysis of texts, including comparing texts within and across genres;
+E3.5C	use text evidence and original commentary to support an analytic response;
+E3.5D	paraphrase and summarize texts in ways that maintain meaning and logical order;
+E3.5E	interact with sources in meaningful ways such as notetaking, annotating, freewriting, or illustrating;
+E3.5F	respond using acquired content and academic vocabulary as appropriate;
+E3.5G	discuss and write about the explicit and implicit meanings of text;
+E3.5H	respond orally or in writing with appropriate register and effective vocabulary, tone, and voice;
+E3.5I	reflect on and adjust responses when valid evidence warrants; and
+E3.5J	defend or challenge the authors' claims using relevant text evidence.
+## E3.6 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--literary elements. The student recognizes and analyzes literary elements within and across increasingly complex traditional, contemporary, classical, and diverse literary texts. The student is expected to:
+E3.6A	analyze relationships among thematic development, characterization, point of view, significance of setting, and plot in a variety of literary texts;
+E3.6B	analyze how characters' behaviors and underlying motivations contribute to moral dilemmas that influence the plot and theme;
+E3.6C	evaluate how different literary elements shape the author's portrayal of the plot; and
+E3.6D	analyze how the historical, social, and economic context of setting(s) influences the plot, characterization, and theme.
+## E3.7 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student recognizes and analyzes genre-specific characteristics, structures, and purposes within and across increasingly complex traditional, contemporary, classical, and diverse texts. The student is expected to:
+E3.7A	read and analyze American literature across literary periods;
+E3.7B	analyze relationships among characteristics of poetry, including stanzas, line breaks, speaker, and sound devices in poems across a variety of poetic forms;
+E3.7C	analyze how the relationships among dramatic elements advance the plot;
+E3.7D	analyze characteristics and structural elements of informational texts such as: (i) clear thesis, strong supporting evidence, pertinent examples, commentary, summary, and conclusion; and (ii) the relationship between organizational design and author's purpose;
+E3.7D.i	clear thesis, strong supporting evidence, pertinent examples, commentary, summary, and conclusion; and
+E3.7D.ii	the relationship between organizational design and author's purpose;
+E3.7E	analyze characteristics and structural elements of argumentative texts such as: (i) clear arguable thesis, appeals, structure of the argument, convincing conclusion, and call to action; (ii) various types of evidence and treatment of counterarguments, including concessions and rebuttals; and (iii) identifiable audience or reader; and
+E3.7E.i	clear arguable thesis, appeals, structure of the argument, convincing conclusion, and call to action;
+E3.7E.ii	various types of evidence and treatment of counterarguments, including concessions and rebuttals; and
+E3.7E.iii	identifiable audience or reader; and
+E3.7F	analyze the effectiveness of characteristics of multimodal and digital texts.
+## E3.8 Author's purpose and craft: listening, speaking, reading, writing, and thinking using multiple texts. The student uses critical inquiry to analyze the authors' choices and how they influence and communicate meaning within a variety of texts. The student analyzes and applies author's craft purposefully in order to develop his or her own products and performances. The student is expected to:
+E3.8A	analyze the author's purpose, audience, and message within a text;
+E3.8B	evaluate use of text structure to achieve the author's purpose;
+E3.8C	evaluate the author's use of print and graphic features to achieve specific purposes;
+E3.8D	evaluate how the author's use of language informs and shapes the perception of readers;
+E3.8E	evaluate the use of literary devices such as paradox, satire, and allegory to achieve specific purposes;
+E3.8F	evaluate how the author's diction and syntax contribute to the mood, voice, and tone of a text; and
+E3.8G	analyze the effects of rhetorical devices and logical fallacies on the way the text is read and understood.
+## E3.9 Composition: listening, speaking, reading, writing, and thinking using multiple texts--writing process. The student uses the writing process recursively to compose multiple texts that are legible and use appropriate conventions. The student is expected to:
+E3.9A	plan a piece of writing appropriate for various purposes and audiences by generating ideas through a range of strategies such as brainstorming, journaling, reading, or discussing;
+E3.9B	develop drafts into a focused, structured, and coherent piece of writing in timed and open-ended situations by: (i) using strategic organizational structures appropriate to purpose, audience, topic, and context; and (ii) developing an engaging idea reflecting depth of thought with effective use of rhetorical devices, details, examples, and commentary;
+E3.9B.i	using strategic organizational structures appropriate to purpose, audience, topic, and context; and
+E3.9B.ii	developing an engaging idea reflecting depth of thought with effective use of rhetorical devices, details, examples, and commentary;
+E3.9C	revise drafts to improve clarity, development, organization, style, diction, and sentence fluency, both within and between sentences;
+E3.9D	edit drafts to demonstrate a command of standard English conventions using a style guide as appropriate; and
+E3.9E	publish written work for appropriate audiences.
+## E3.10 Composition: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student uses genre characteristics and craft to compose multiple texts that are meaningful. The student is expected to:
+E3.10A	compose literary texts such as fiction and poetry using genre characteristics and craft;
+E3.10B	compose informational texts such as explanatory essays, reports, resumes, and personal essays using genre characteristics and craft;
+E3.10C	compose argumentative texts using genre characteristics and craft;
+E3.10D	compose correspondence in a professional or friendly structure;
+E3.10E	compose literary analysis using genre characteristics and craft; and
+E3.10F	compose rhetorical analysis using genre characteristics and craft.
+## E3.11 Inquiry and research: listening, speaking, reading, writing, and thinking using multiple texts. The student engages in both short-term and sustained recursive inquiry processes for a variety of purposes. The student is expected to:
+E3.11A	develop questions for formal and informal inquiry;
+E3.11B	critique the research process at each step to implement changes as needs occur and are identified;
+E3.11C	develop and revise a plan;
+E3.11D	modify the major research question as necessary to refocus the research plan;
+E3.11E	locate relevant sources;
+E3.11F	synthesize information from a variety of sources;
+E3.11G	examine sources for: (i) credibility, bias, and accuracy; and (ii) faulty reasoning such as post hoc-ad hoc, circular reasoning, red herring, and assumptions;
+E3.11G.i	credibility, bias, and accuracy; and
+E3.11G.ii	faulty reasoning such as post hoc-ad hoc, circular reasoning, red herring, and assumptions;
+E3.11H	display academic citations, including for paraphrased and quoted text, and use source materials ethically to avoid plagiarism; and
+E3.11I	use an appropriate mode of delivery, whether written, oral, or multimodal, to present results.
+## § 110.39 - English Language Arts and Reading, English IV (One Credit), Adopted 2017
+## E4.1 Developing and sustaining foundational language skills: listening, speaking, discussion, and thinking--oral language. The student develops oral language through listening, speaking, and discussion. The student is expected to:
+E4.1A	engage in meaningful and respectful discourse when evaluating the clarity and coherence of a speaker's message and critiquing the impact of a speaker's use of diction, syntax, and rhetorical strategies;
+E4.1B	follow and give complex instructions, clarify meaning by asking pertinent questions, and respond appropriately;
+E4.1C	formulate sound arguments and present using elements of classical speeches such as introduction, first and second transitions, body, conclusion, the art of persuasion, rhetorical devices, employing eye contact, speaking rate such as pauses for effect, volume, enunciation, purposeful gestures, and conventions of language to communicate ideas effectively; and
+E4.1D	participate collaboratively, offering ideas or judgments that are purposeful in moving the team toward goals, asking relevant and insightful questions, tolerating a range of positions and ambiguity in decision making, and evaluating the work of the group based on agreed-upon criteria.
+## E4.2 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--vocabulary. The student uses newly acquired vocabulary expressively. The student is expected to:
+E4.2A	use print or digital resources to clarify and validate understanding of multiple meanings of advanced vocabulary;
+E4.2B	analyze context to draw conclusions about nuanced meanings such as in imagery; and
+E4.2C	determine the meaning of foreign words or phrases used frequently in English such as ad nauseum, in loco parentis, laissez-faire, and caveat emptor.
+## E4.3 Developing and sustaining foundational language skills: listening, speaking, reading, writing, and thinking--self-sustained reading. The student reads grade-appropriate texts independently. The student is expected to self-select text and read independently for a sustained period of time.
+E4.3	self-select text and read independently for a sustained period of time.
+## E4.4 Comprehension skills: listening, speaking, reading, writing, and thinking using multiple texts. The student uses metacognitive skills to both develop and deepen comprehension of increasingly complex texts. The student is expected to:
+E4.4A	establish purpose for reading assigned and self-selected texts;
+E4.4B	generate questions about text before, during, and after reading to deepen understanding and gain information;
+E4.4C	make and correct or confirm predictions using text features, characteristics of genre, and structures;
+E4.4D	create mental images to deepen understanding;
+E4.4E	make connections to personal experiences, ideas in other texts, and society;
+E4.4F	make inferences and use evidence to support understanding;
+E4.4G	evaluate details read to analyze key ideas;
+E4.4H	synthesize information from a variety of text types to create new understanding; and
+E4.4I	monitor comprehension and make adjustments such as re-reading, using background knowledge, asking questions, annotating, and using outside sources when understanding breaks down.
+## E4.5 Response skills: listening, speaking, reading, writing, and thinking using multiple texts. The student responds to an increasingly challenging variety of sources that are read, heard, or viewed. The student is expected to:
+E4.5A	describe personal connections to a variety of sources, including self-selected texts;
+E4.5B	write responses that demonstrate analysis of texts, including comparing texts within and across genres;
+E4.5C	use text evidence and original commentary to support an evaluative response;
+E4.5D	paraphrase and summarize texts in ways that maintain meaning and logical order;
+E4.5E	interact with sources in meaningful ways such as notetaking, annotating, freewriting, or illustrating;
+E4.5F	respond using acquired content and academic vocabulary as appropriate;
+E4.5G	discuss and write about the explicit and implicit meanings of text;
+E4.5H	respond orally or in writing with appropriate register and purposeful vocabulary, tone, and voice;
+E4.5I	reflect on and adjust responses when valid evidence warrants; and
+E4.5J	defend or challenge the authors' claims using relevant text evidence.
+## E4.6 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--literary elements. The student recognizes and analyzes literary elements within and across increasingly complex traditional, contemporary, classical, and diverse literary texts. The student is expected to:
+E4.6A	analyze relationships among thematic development, characterization, point of view, significance of setting, and plot in a variety of literary texts;
+E4.6B	analyze how characters' behaviors and underlying motivations contribute to moral dilemmas that influence the plot and theme;
+E4.6C	critique and evaluate how complex plot structures such as subplots contribute to and advance the action; and
+E4.6D	evaluate how the historical, social, and economic context of setting(s) influences the plot, characterization, and theme.
+## E4.7 Multiple genres: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student recognizes and analyzes genre-specific characteristics, structures, and purposes within and across increasingly complex traditional, contemporary, classical, and diverse texts. The student is expected to:
+E4.7A	read and analyze British literature across literary periods;
+E4.7B	analyze the effects of sound, form, figurative language, graphics, and dramatic structure in poetry across literary time periods and cultures;
+E4.7C	analyze and evaluate how the relationships among the dramatic elements advance the plot;
+E4.7D	critique and evaluate characteristics and structural elements of informational texts such as: (i) clear thesis, effective supporting evidence, pertinent examples, commentary, summary, and conclusion; and (ii) the relationship between organizational design and author's purpose;
+E4.7D.i	clear thesis, effective supporting evidence, pertinent examples, commentary, summary, and conclusion; and
+E4.7D.ii	the relationship between organizational design and author's purpose;
+E4.7E	critique and evaluate characteristics and structural elements of argumentative texts such as: (i) clear arguable thesis, appeals, structure of the argument, convincing conclusion, and call to action; (ii) various types of evidence and treatment of counterarguments, including concessions and rebuttals; and (iii) identifiable audience or reader; and
+E4.7E.i	clear arguable thesis, appeals, structure of the argument, convincing conclusion, and call to action;
+E4.7E.ii	various types of evidence and treatment of counterarguments, including concessions and rebuttals; and
+E4.7E.iii	identifiable audience or reader; and
+E4.7F	critique and evaluate the effectiveness of characteristics of multimodal and digital texts.
+## E4.8 Author's purpose and craft: listening, speaking, reading, writing, and thinking using multiple texts. The student uses critical inquiry to analyze the authors' choices and how they influence and communicate meaning within a variety of texts. The student analyzes and applies author's craft purposefully in order to develop his or her own products and performances. The student is expected to:
+E4.8A	evaluate the author's purpose, audience, and message within a text;
+E4.8B	evaluate use of text structure to achieve the author's purpose;
+E4.8C	evaluate the author's use of print and graphic features to achieve specific purposes;
+E4.8D	critique and evaluate how the author's use of language informs and shapes the perception of readers;
+E4.8E	evaluate the use of literary devices such as paradox, satire, and allegory to achieve specific purposes;
+E4.8F	evaluate how the author's diction and syntax contribute to the effectiveness of a text; and
+E4.8G	analyze the effects of rhetorical devices and logical fallacies on the way the text is read and understood.
+## E4.9 Composition: listening, speaking, reading, writing, and thinking using multiple texts--writing process. The student uses the writing process recursively to compose multiple texts that are legible and use appropriate conventions. The student is expected to:
+E4.9A	plan a piece of writing appropriate for various purposes and audiences by generating ideas through a range of strategies such as brainstorming, journaling, reading, or discussing;
+E4.9B	develop drafts into a focused, structured, and coherent piece of writing in timed and open-ended situations by: (i) using strategic organizational structures appropriate to purpose, audience, topic, and context; and (ii) developing an engaging idea reflecting depth of thought with effective use of rhetorical devices, details, examples, and commentary;
+E4.9B.i	using strategic organizational structures appropriate to purpose, audience, topic, and context; and
+E4.9B.ii	developing an engaging idea reflecting depth of thought with effective use of rhetorical devices, details, examples, and commentary;
+E4.9C	revise drafts to improve clarity, development, organization, style, diction, and sentence fluency, both within and between sentences;
+E4.9D	edit drafts to demonstrate a command of standard English conventions using a style guide as appropriate; and
+E4.9E	publish written work for appropriate audiences.
+## E4.10 Composition: listening, speaking, reading, writing, and thinking using multiple texts--genres. The student uses genre characteristics and craft to compose multiple texts that are meaningful. The student is expected to:
+E4.10A	compose literary texts such as fiction and poetry using genre characteristics and craft;
+E4.10B	compose informational texts such as explanatory essays, reports, resumes, and personal essays using genre characteristics and craft;
+E4.10C	compose argumentative texts using genre characteristics and craft;
+E4.10D	compose correspondence in a professional or friendly structure;
+E4.10E	compose literary analysis using genre characteristics and craft; and
+E4.10F	compose rhetorical analysis using genre characteristics and craft.
+## E4.11 Inquiry and research: listening, speaking, reading, writing, and thinking using multiple texts. The student engages in both short-term and sustained recursive inquiry processes for a variety of purposes. The student is expected to:
+E4.11A	develop questions for formal and informal inquiry;
+E4.11B	critique the research process at each step to implement changes as needs occur and are identified;
+E4.11C	develop and revise a plan;
+E4.11D	modify the major research question as necessary to refocus the research plan;
+E4.11E	locate relevant sources;
+E4.11F	synthesize information from a variety of sources;
+E4.11G	examine sources for: (i) credibility, bias, and accuracy; and (ii) faulty reasoning such as straw man, false dilemma, faulty analogies, and non-sequitur;
+E4.11G.i	credibility, bias, and accuracy; and
+E4.11G.ii	faulty reasoning such as straw man, false dilemma, faulty analogies, and non-sequitur;
+E4.11H	display academic citations, including for paraphrased and quoted text, and use source materials ethically to avoid plagiarism; and
+E4.11I	use an appropriate mode of delivery, whether written, oral, or multimodal, to present results.

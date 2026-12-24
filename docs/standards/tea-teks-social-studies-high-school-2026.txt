@@ -1,0 +1,683 @@
+# Source: Texas Essential Knowledge and Skills for Social Studies, high school, Adopted 2026 (19 TAC Chapter 113, Subchapter C): United States History Studies (§113.24), United States Government (§113.25), World History Studies (§113.27), World Geography Studies (§113.28), Psychology (§113.32) and Applied Personal Financial Literacy (§113.26)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch113c.pdf (§§113.24 and 113.25); https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-adopted/26-11-113-27-28.pdf (§§113.27 and 113.28); https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-adopted/26-10-113.pdf (§113.32); https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-adopted/26-11-113-26.pdf (§113.26)
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), its own PDFs of the adopted rules
+# Edition: Adopted 2026, the newest adopted edition of each; in classrooms from 2033-2034, and §113.26 from 2028-2029. United States History Studies and United States Government took effect as rules on December 3, 2026, and stand in the chapter TEA posts as currently in effect (its December 2026 update), so they are not on its list of rules not yet effective; until this read the plans cited §113.41 (United States History Studies Since 1877) and §113.44, both Adopted 2022.
+# Read: 2026-12-22
+# Notes: (1) How it was read: each PDF was downloaded from TEA through the session's proxy and read by script three times by engines of their own: pdftotext in its layout mode (poppler), pdfplumber (pdfminer) and pypdf. The first two were parsed by the page's own designators, (b) or (c), (1), (A), (i), and gave the same paragraphs with the same words, every one; the third, read with its spaces ignored, holds every paragraph too. No word was typed by hand or passed through a summarizing reader. Running headers and footers are dropped, and a line that ends in a hyphen joins the next with no space, as in self- and government, each such join looked at. (2) A line is a code, a tab and the words as printed, its closing punctuation and its strand tag kept: the edition ends each expectation with the strands it belongs to, H (history), G/Civ (government and civics), Geo/C (geography and culture), E (economics) and S (social studies skills). A lettered expectation with numbered parts is printed whole on its own line, and each part again on a line of its own. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are a line under the statement's number alone. (3) The 2026 edition has no social studies skills strand among its knowledge and skills. It lists the skills in each section's introduction instead: a paragraph of skills instruction should include "where appropriate", and, for kindergarten to grade 8, three paragraphs worded as expectations (place, maps and basic economics in the study of history). They are kept here under their paragraph's own citation, 113.1(b)(8)(A), so none can be taken for a code of the knowledge and skills. (4) Slips kept as TEA prints them: GOVT.10B's strand tag "(G, Civ, S)"; 113.26(d)(9)(F) "exchange-traded funds (EFTs)", twice, for ETFs; and 113.26(d)(11)(I) "a product of service", for a product or service. A no-break hyphen or dash is written plainly, but WG's "Earth–Sun" keeps its dash.
+# Section: 19 TAC § 113.24 - United States History Studies (One Credit), Adopted 2026. The provisions of this section shall be implemented by school districts beginning with the 2033-2034 school year. Source: The provisions of this §113.24 adopted to be effective December 3, 2026, 51 TexReg 8262.
+# Section: 19 TAC § 113.25 - United States Government (One-Half Credit), Adopted 2026. The provisions of this section shall be implemented by school districts beginning with the 2033-2034 school year. Source: The provisions of this §113.25 adopted to be effective December 3, 2026, 51 TexReg 8262.
+# Section: 19 TAC § 113.27 - World History Studies (One Credit), Adopted 2026. The provisions of this section shall be implemented by school districts beginning with the 2033-2034 school year.
+# Section: 19 TAC § 113.28 - World Geography Studies (One Credit), Adopted 2026. The provisions of this section shall be implemented by school districts beginning with the 2033-2034 school year.
+# Section: 19 TAC § 113.32 - Psychology (One-Half Credit), Adopted 2026. The provisions of this section shall be implemented by school districts beginning with the 2033-2034 school year.
+# Section: 19 TAC § 113.26 - Applied Personal Financial Literacy (One-Half Credit), Adopted 2026. The provisions of this section shall be implemented by school districts beginning with the 2028-2029 school year.
+## § 113.24 - United States History Studies (One Credit), Adopted 2026
+## 113.24(c)(5) Social studies instruction should emphasize the acquisition of historical, geographic, economic, and civic knowledge while using social studies skills to strengthen understanding of significant people, places, events, ideas, and institutions. Where appropriate, skills should include:
+113.24(c)(5)(A)	formulate compelling and supporting questions to frame historical inquiry about significant events, individuals, and developments in United States history (H, S);
+113.24(c)(5)(B)	analyze primary and secondary sources by applying sourcing skills, including identifying the author's purpose, audience, historical situation, and point of view (H, S);
+113.24(c)(5)(C)	contextualize primary and secondary sources by explaining the broader historical circumstances in which they were created and how those circumstances shaped their content (H, S);
+113.24(c)(5)(D)	corroborate evidence across multiple primary and secondary sources to evaluate agreements, contradictions, and gaps in the historical record (H, S);
+113.24(c)(5)(E)	evaluate the credibility, reliability, and limitations of primary and secondary sources, including digital sources, using criteria such as corroboration, authorship, and historical context (H, S);
+113.24(c)(5)(F)	construct a written historical argument that states a defensible claim, supports it with evidence from multiple sources, and uses reasoning to connect evidence to the claim (H, G/Civ, S);
+113.24(c)(5)(G)	interpret maps, charts, graphs, political cartoons, photographs, and other visual sources to draw and support historical conclusions (H, Geo/C, S);
+113.24(c)(5)(H)	analyze cause-and-effect relationships among historical events, distinguishing between immediate causes and long-term contributing factors and evaluating the relative significance of each (H, S);
+113.24(c)(5)(I)	analyze change and continuity over time by identifying patterns, turning points, and long-term consequences in United States history (H, S);
+113.24(c)(5)(J)	apply chronological reasoning, including sequencing, periodization, and use of timelines, to understand the development of the United States over time (H, S); and
+113.24(c)(5)(K)	engage in civil discourse about social studies topics, including those with multiple perspectives (G/Civ, S).
+## US.1 Exploration. The student understands reasons for European exploration and colonization in America. The student is expected to
+US.1	describe motivations for European exploration, including political, economic, and religious (G/Civ, Geo/C, E).
+## US.2 Colonial Life and Government. The student understands English colonial life and government in North America. The student is expected to:
+US.2A	identify that religious freedom was a motivation for the founding of several English colonies, including Massachusetts, Rhode Island, Pennsylvania, and Maryland (Geo/C);
+US.2B	compare reasons for settlement and explain how geography influenced economic activities and labor systems in the New England, Middle, and Southern colonies (Geo/C, E, S);
+US.2C	explain the significance of early examples of representative government in the English colonies, including the Mayflower Compact, House of Burgesses, and Fundamental Orders of Connecticut (G/Civ); and
+US.2D	identify the significance of English legal traditions of common law and jury trial on colonial governments (G/Civ).
+## US.3 American Revolution. The student understands political, economic, and philosophical factors that contributed to the American Revolution. The student is expected to:
+US.3A	analyze how the French and Indian War resulted in changes to British policy that contributed to the American Revolution, including enforcement of the Navigation Acts, Proclamation Line of 1763, tax acts, and the end of salutary neglect (H, G/Civ, E, S);
+US.3B	explain American resistance to British policies following the French and Indian War, including the Boston Massacre and the Boston Tea Party (H, G/Civ, E);
+US.3C	explain the significance of the Declaration of Independence to the American cause, including the Preamble, the statement of natural rights, assertion of the purpose of government to protect individual rights, colonial grievances against Britain, remedies, and the assertion of independence (G/Civ);
+US.3D	identify intellectual influences, including the Bible, Greek and Roman thought, English common law, and the First Great Awakening, on the American Revolution and the new American government (G/Civ);
+US.3E	explain how Enlightenment ideas served as inspiration for the Declaration of Independence, including the role of John Locke, the Virginia Declaration of Rights, and Thomas Paine's Common Sense (G/Civ, S);
+US.3F	explain that slavery existed in many societies throughout history, including at the time of colonization, among some Indigenous peoples in America, in Africa, the Middle East, and Southeast Asia, and earlier, in ancient civilizations, and identify colonial opposition, including the Quakers, to the practice of slavery (H, G/Civ);
+US.3G	describe how key Revolutionary War events, including Lexington and Concord, Trenton, Saratoga, Valley Forge, and Yorktown, led to victory and the Treaty of Paris (1783) (H);
+US.3H	explain reasons for the American victory against British tyranny in the American Revolution, including the geographic advantage of fighting on their own land, foreign allied intervention, other British war obligations, the belief in Divine Providence, and rallying Americans around the idea of freedom (H, G/Civ, E);
+US.3I	identify the role of individual patriots during the Revolutionary Era, including George Washington, John Adams, and Thomas Jefferson (H); and
+US.3J	identify themes of patriotism in Phillis Wheatley's "His Excellency General Washington" (H, Geo/C).
+## US.4 American Revolution. The student understands the United States Constitution and reasons for its adoption. The student is expected to:
+US.4A	explain the limitations of the Articles of Confederation, including the significance of Shays' Rebellion, and the factors that led to the Constitutional Convention (G/Civ);
+US.4B	describe how the Northwest Ordinance (1787) prohibited slavery in the Northwest Territory and established a process for the creation of new states (H, G/Civ);
+US.4C	analyze how the Constitutional Convention established America as a constitutional republic, including the role of James Madison, The Great Compromise, rights of individuals and states, and the Three-fifths Compromise (G/Civ, S);
+US.4D	explain the debate between Federalists and Anti-Federalists over the ratification of the United States Constitution and the Bill of Rights (G/Civ); and
+US.4E	identify the key rights protected in the Bill of Rights and explain how these rights addressed grievances in the Declaration of Independence, including freedom of religion, speech, press, assembly, and petition; the right to keep and bear arms; protection from unreasonable searches and seizures; and the rights of due process and trial by jury (G/Civ).
+## US.5 New Nation. The student understands the key events in the first five presidencies of the New Nation. The student is expected to:
+US.5A	analyze the significance of the Election of 1800, including the peaceful transfer of power, as a key event that led to the establishment of a secure republican order (H, G/Civ);
+US.5B	describe key developments that strengthened the new nation, including Washington's Farewell Address, Marbury v. Madison, the Louisiana Purchase, the Barbary Wars, the Prohibition on the Importation of Slaves, the Missouri Compromise, and the Monroe Doctrine (H, G/Civ, Geo/C); and
+US.5C	explain the significance of the War of 1812 in confirming American independence, including recognition of American sovereignty and development of national identity (G/Civ).
+## US.6 National Expansion and Reform. The student understands national expansion and reform. The student is expected to:
+US.6A	identify examples of the value of civic virtue, voluntary associations, and local self-government described in Alexis de Tocqueville's Democracy in America, Volume 1, Part 3, Chapters 4 and 10 (H, G/Civ);
+US.6B	describe Jacksonian Democracy as a political movement that expanded voting rights by eliminating property requirements and emphasized the power of the common man (H, G/Civ);
+US.6C	explain the major constitutional debates of Andrew Jackson's presidency, including the Nullification Crisis, the Indian Removal Act, the elimination of the Second Bank of the United States, and the Trail of Tears (H, G/Civ, Geo/C);
+US.6D	explain the role of the Texas Revolution, the Battle of the Alamo, and the admission of Texas to the United States in the broader context of American westward expansion (H, G/Civ, Geo/C);
+US.6E	explain how the Mexican-American War resulted in sectional conflict over the expansion of slavery into new territories, including territory acquired through the Treaty of Guadalupe Hidalgo (H, Geo/C);
+US.6F	explain the religious influence of the Second Great Awakening on fueling major Antebellum reform movements, including temperance, early women's suffrage, and abolition (G/Civ);
+US.6G	describe the early women's suffrage movement, including the 1848 Seneca Falls Convention, and identify key leaders, including Susan B. Anthony and Elizabeth Cady Stanton (H, G/Civ);
+US.6H	identify notable figures of the abolitionist movement, including William Lloyd Garrison and Harriet Tubman (H, G/Civ); and
+US.6I	identify ideas of liberty in Frederick Douglass's speeches, including "The Meaning of July Fourth for the Negro" and "What the Black Man Wants" (H, G/Civ).
+## US.7 Sectionalism, Civil War, and Reconstruction. The student understands Antebellum economy, society, and culture. The student is expected to:
+US.7A	describe advancements of the early Industrial Revolution, including the steam engine, the Erie Canal, the telegraph, and the factory system in the north, which increased the northern demand for cotton (Geo/C, E); and
+US.7B	describe Southern slavery, including slave life on plantations and farms across the South, and explain the cotton gin and its effect on the economics of slavery and domestic slave trade (Geo/C, E).
+## US.8 Sectionalism, Civil War, and Reconstruction. The student understands how sectional differences led to the Civil War. The student is expected to:
+US.8A	compare the urban and industrial economy of the North to the rural and agricultural economy of the South (Geo/C, E, S);
+US.8B	explain the main causes of sectionalism leading to the Civil War, including the expansion of slavery, the Fugitive Slave Act in the Compromise of 1850, disagreements over states' rights, and tariffs (G/Civ, Geo/C, E, S);
+US.8C	identify key developments that strengthened sectional tensions over slavery, including Uncle Tom's Cabin, Kansas Nebraska Act, Dred Scott v. Sandford (1857), and John Brown's raid (H, G/Civ, Geo/C); and
+US.8D	evaluate how the argument of popular sovereignty fractured national politics regarding the expansion of slavery, including excerpts in the first Lincoln-Douglas debate (H, G/Civ).
+## US.9 Sectionalism, Civil War, and Reconstruction. The student understands the course of events of the Civil War. The student is expected to:
+US.9A	explain the toll of key Civil War battles on the nation, including Fort Sumter, Antietam, Gettysburg, Vicksburg, Sherman's March to the Sea, and the Battle of Appomattox Court House in Virginia, that resulted in General Lee's surrender to General Grant (H, G/Civ, Geo/C);
+US.9B	identify that border states permitted slavery but remained in the Union during the Civil War because of strong Unionist sentiment and the belief that slavery could be preserved without secession (H, G/Civ);
+US.9C	explain the advantages and disadvantages of both sides during the Civil War, including resources and military expertise (Geo/C, E);
+US.9D	explain how Ulysses S. Grant viewed service to the United States, including excerpts from Chapter I "Personal Memories of U. S. Grant" (H, G/Civ);
+US.9E	describe how both the Emancipation Proclamation and the Gettysburg Address reflect constitutional principles, including preservation of the Union, expansion of liberty, and that the government derives its authority from the people (H, G/Civ); and
+US.9F	identify Galveston as the location of the Juneteenth announcement (H, Geo/C).
+## US.10 Sectionalism, Civil War, and Reconstruction. The student understands the immediate effects of the Civil War during Reconstruction. The student is expected to:
+US.10A	describe the expansion of rights in the United States established by the 13th, 14th, and 15th Amendments (G/Civ);
+US.10B	analyze how Lincoln's assassination altered the plans for Reconstruction, including the Ten Percent Plan (H, S);
+US.10C	compare the Reconstruction plans of Johnson and Congress, including differences in how quickly Southern states should be readmitted and how the rights of formerly enslaved people should be protected (G/Civ, S);
+US.10D	describe the Southern reactions to Reconstruction, including Black Codes, the Ku Klux Klan, sharecropping, and the election of African American men to political office (Geo/C, E); and
+US.10E	explain how the end of Reconstruction and the failure to enforce the 14th and 15th Amendments contributed to the rise of Jim Crow segregation (G/Civ, S).
+## US.11 The Rise of Industrial America. The student understands the domestic issues from the rise of industrial America, the Gilded Age, and the Progressive Era. The student is expected to:
+US.11A	describe the role of the federal government in westward migration, including the Homestead Act, the Morrill Act, the Indian Wars, the Buffalo Soldiers, and the Dawes Act (H, G/Civ, Geo/C, E);
+US.11B	describe the end of the open range, including the introduction of barbed wire in Texas (H, Geo/C, E);
+US.11C	identify the role of key figures, including John D. Rockefeller, Andrew Carnegie, and Henry Ford, in the American free enterprise system that led to major economic and industrial growth from the late 19th to the early 20th centuries (H, E);
+US.11D	explain how economic opportunity and the promise of freedom attracted immigrants to the United States in the late 19th to the early 20th centuries and describe responses, including the melting pot ideal, the Hull House, and the Chinese Exclusion Act (H, G/Civ, Geo/C);
+US.11E	explain the economic factors and working conditions that contributed to the origins of labor unions, including child labor (G/Civ, Geo/C, E);
+US.11F	explain why farmers supported the Populist reform movement, including the formation of the Populist Party, as a response to political machines and monopolists (G/Civ, E);
+US.11G	describe the transition from laissez-faire policies to increased federal regulations begun during the Gilded Age, including the Interstate Commerce Act and the Sherman Anti-Trust Act (G/Civ, E, S); and
+US.11H	describe key advancements for African Americans after the Civil War, including community-building with Booker T. Washington, civic participation with the National Association for the Advancement of Colored People (NAACP), the expansion of economic opportunity through Black Wall Street, the entrepreneurial success of Madame C.J. Walker, and the Great Migration (G/Civ, E).
+## US.12 World War I. The student understands the Age of Expansion and World War I contributing to America becoming a world power. The student is expected to:
+US.12A	explain how the Monroe Doctrine influenced America's growing role in world affairs from the Civil War to 1914, including the Spanish-American War and the Panama Canal, and explain how concern over equal access to markets led to the annexation of Hawaii and the Open Door Policy (H, G/Civ, Geo/C, E);
+US.12B	explain the causes for America's involvement in World War I, including economic ties to allies, unrestricted submarine warfare, and the Zimmermann Telegram (H, G/Civ, E);
+US.12C	describe America's military contributions to World War I, including the American Expeditionary Force, Harlem Hellfighters, Meuse-Argonne Offensive, and Alvin York (H); and
+US.12D	explain the significance of the Treaty of Versailles, including its terms, and the conditions it created for future conflict (H, G/Civ).
+## US.13 Interwar Period. The student understands the Interwar Period. The student is expected to:
+US.13A	describe how American society changed in the Roaring Twenties, including prohibition, the 19th Amendment, the Harlem Renaissance, the emergence of consumer culture influenced by radio and movies, and the Tulsa Race Riots (H, G/Civ, Geo/C);
+US.13B	analyze how factors, including the stock market crash, bank failures, monetary policy, tariffs, and the Dust Bowl, contributed to the onset and severity of the Great Depression (H, E, S); and
+US.13C	analyze the extent to which responses to the Great Depression, including the New Deal programs, alleviated economic hardship without fully ending the Depression (G/Civ, E, S).
+## US.14 World War II. The student understands World War II. The student is expected to:
+US.14A	describe the rise of totalitarian regimes, including Hitler, Mussolini, Stalin, and Tojo, and contrast the limited rights of citizens in those regimes with rights of citizens in the United States (H, G/Civ);
+US.14B	identify the United Kingdom's policy of appeasement under Prime Minister Neville Chamberlain (H);
+US.14C	describe key events of early World War II in Europe, including Germany's expansion through the partition of Poland and the Western Campaign and Allied resistance through the Battle of Britain and the Battle of the Atlantic (H, Geo/C);
+US.14D	describe American debates over neutrality, including isolationism, the special relationship between Churchill and Roosevelt, Lend Lease, and embargo on Japan (H, G/Civ, E);
+US.14E	identify reasons for U.S. involvement in World War II, including Axis aggression and the attack on Pearl Harbor (H, Geo/C);
+US.14F	describe changes to the American homefront during World War II, including manufacturing, labor migrations, rationing, the Manhattan Project, the Women Airforce Service Pilots (WASP), Rosie the Riveter, the Bracero Program, and Japanese internment (H, Geo/C, E);
+US.14G	describe American heroes and the events they influenced in the war in Europe, including Eisenhower and D-Day, General George Patton and the Battle of the Bulge, and the Tuskegee Airmen and American bombing campaigns against the Axis (H, Geo/C);
+US.14H	define the Holocaust as the systemic, bureaucratic, and state-sponsored persecution and murder of six million Jews by the Nazi (National Socialist German Workers Party) regime and its collaborators (H, G/Civ);
+US.14I	describe the fall of the Nazis (National Socialist German Workers Party) and explain challenges confronting survivors of the Holocaust, including displacement, loss of family, and fear (H, Geo/C);
+US.14J	explain how the strategy of island hopping and victories, including the Battle of Midway, helped the United States advance toward Japan in the Pacific Theater (H, Geo/C);
+US.14K	identify the contributions of Chester Nimitz and the Navajo Code Talkers at the Battle of Iwo Jima (H, Geo/C); and
+US.14L	explain President Truman's decision to drop the atomic bomb, including the goals of bringing a rapid end to the war and reducing additional casualties as described in "Statement by the President Announcing the Use of the A-Bomb at Hiroshima" (H, G/Civ).
+## US.15 Post-War United States. The student understands post-war United States. The student is expected to:
+US.15A	describe America's post war prosperity due to the free enterprise system, including the baby boom, GI Bill, suburbs, and interstate highways from 1945 (H, G/Civ, Geo/C, E);
+US.15B	contrast communism and free enterprise, including property ownership, the role of government in the economy, and individual economic freedom (G/Civ, E, S);
+US.15C	describe the role of the Soviet Union in spreading communism through satellite states in Eastern Europe and proxy wars in Asia and Latin America (H, Geo/C);
+US.15D	explain how the United States used containment, including the Korean War, the Cuban Missile Crisis, the Vietnam War, and the Space Race, to limit the spread of communism during the Cold War (H, G/Civ, Geo/C);
+US.15E	explain domestic anticommunism movements, including the role of Billy Graham and the use of "under God, " as a way to highlight America's moral and spiritual foundations distinguishing the United States from atheistic communist governments (G/Civ);
+US.15F	explain key civil rights legislation and Supreme Court cases, including Sweatt v. Painter, Brown v. Board of Education, the Civil Rights Act of 1964, the Voting Rights Act of 1965, and Title IX (H, G/Civ);
+US.15G	explain how the 14th Amendment was used in Abington School District v. Schempp to apply 1st Amendment protections to public schools and school prayer (H, G/Civ);
+US.15H	identify the significance of key civil rights leaders, including Dr. Martin Luther King, Jr.; Thurgood Marshall; Texan Barbara Jordan; and Hector P. Garcia (H, G/Civ);
+US.15I	explain how biblical imagery and founding principles of equality and justice from the Declaration of Independence are articulated in King's "I Have a Dream" speech (H, G/Civ);
+US.15J	identify 1948 as the year the modern state of Israel was established in the ancestral homeland of the Jews and U.S. President Truman became the first world leader to formally recognize Israel (H, G/Civ);
+US.15K	explain the expansion of the federal government because of Lyndon B. Johnson's Great Society programs, the loss of trust in government because of Watergate, and the effect of the oil embargo on the American economy (G/Civ, Geo/C, E);
+US.15L	identify the negative effects of the counterculture movement of the 1960s through the 1970s, including changing attitudes toward marriage, changes in rates of divorce, and the difference between the rate of poverty in married households and divorced households (G/Civ, Geo/C, E);
+US.15M	identify Ronald Reagan's arguments for limited government, individual liberty, and free enterprise in "A Time for Choosing" (H, G/Civ);
+US.15N	describe how Reagan's leadership was exemplified through the release of the hostages in Iran, deregulation of the economy, and the fall of the Berlin Wall resulting in the end of the Cold War (H, G/Civ, Geo/C); and
+US.15O	describe arguments about the negative effects from the development of the modern welfare state that emerged from continued expansion of Great Society programs (H, G/Civ, E).
+## US.16 The Modern Era. The student understands how constitutional principles and foreign policy shaped the modern era. The student is expected to:
+US.16A	identify key changes in America's foreign relationships in the modern era, including the Gulf War and North American Free Trade Agreement (NAFTA) (H, G/Civ, Geo/C, E);
+US.16B	identify the significance of the September 11, 2001 terrorist attacks motivated by radical Islam, including the roles of George W. Bush, Colin Powell, and Condoleezza Rice; the launch of the Global War on Terror in Afghanistan and Iraq; and the decline of civil liberties due to the PATRIOT Act (H, G/Civ); and
+US.16C	identify the election of Barack Obama in 2008 as the first black president (H, G/Civ).
+## § 113.25 - United States Government (One-Half Credit), Adopted 2026
+## 113.25(c)(5) Social studies instruction should emphasize the acquisition of historical, geographic, economic, and civic knowledge while using social studies skills to strengthen understanding of significant people, places, events, ideas, and institutions. Where appropriate, skills should include:
+113.25(c)(5)(A)	explain governmental and democratic processes such as voting, due process, and caucuses using simulations and models (G/Civ, S);
+113.25(c)(5)(B)	analyze primary documents, including founding documents, Supreme Court decisions, and legislative texts, to identify constitutional principles, author's purpose, and historical context (H, G/Civ, S);
+113.25(c)(5)(C)	construct and defend an evidence-based argument supported with evidence and using reasoning to connect evidence to the claim (G/Civ, S);
+113.25(c)(5)(D)	engage in civil discourse about social studies topics, including those with multiple perspectives (G/Civ, S);
+113.25(c)(5)(E)	evaluate the reliability, bias, and perspective of sources related to government and civic issues (G/Civ, S); and
+113.25(c)(5)(F)	apply constitutional reasoning to analyze a public policy issue, identifying relevant constitutional principles, evaluating competing perspectives, and proposing and justifying a solution (G/Civ, S).
+## GOVT.1 Historical Roots of the Constitutional Republic. The student understands different forms of government and the importance of civic virtue in the American republic. The student is expected to:
+GOVT.1A	contrast the role of citizens in different forms of government, including a republic, democracy, oligarchy, monarchy, theocracy, and dictatorship, and explain Aristotle's distinction between governments that serve the common good and those that serve private interests in Book III of Politics (H, G/Civ);
+GOVT.1B	describe characteristics of civic virtue, including self-sacrifice, public service, civic responsibility, and placing the public good above self-interest (G/Civ);
+GOVT.1C	describe the role of religion in relation to America's core ideals, including civic virtue, limited government, rule of law, and preservation of liberty, and recite and explain John Adams's statement, "Our Constitution was made only for a moral and religious people. It is wholly inadequate to the government of any other." (H, G/Civ); and
+GOVT.1D	explain Washington's emphasis on civic virtue, national unity, and patriotism using excerpts from "Washington's Farewell Address (1796)" (H, G/Civ, S).
+## GOVT.2 Historical Roots of the Constitutional Republic. The student understands limited government. The student is expected to:
+GOVT.2A	explain Sir William Blackstone's view that human law should conform to the law of nature and God's revealed law found in the Hebrew Scriptures and New Testament (H, G/Civ);
+GOVT.2B	identify characteristics of limited government, including constitutional constraints, separation of powers, popular sovereignty, and checks and balances (G/Civ); and
+GOVT.2C	analyze Montesquieu's explanation of how the separation of powers preserves political liberty in excerpts from Chapter 6, Book XI, of "The Spirit of the Laws" (G/Civ).
+## GOVT.3 Historical Roots and Founding Documents of the Constitutional Republic. The student understands the Declaration of Independence. The student is expected to:
+GOVT.3A	explain Locke's justification for natural rights and private property using excerpts from Chapter V of the "Second Treatise of Civil Government" (H, G/Civ);
+GOVT.3B	read the Declaration of Independence and identify natural rights, including "the laws of nature and of nature's God," and explain the Declaration's assertion that these rights are "endowed by their Creator" (G/Civ);
+GOVT.3C	summarize the purpose of the Declaration of Independence as justification of separation from a tyrannical government (G/Civ, S); and
+GOVT.3D	analyze the cause-and-effect relationship between grievances listed in the Declaration of Independence and protections as restraints on government established in the United States Constitution and Bill of Rights (G/Civ, S).
+## GOVT.4 Historical Roots of the Constitutional Republic. The student understands that the preservation of liberty in a constitutional republic depends upon limited government and responsible self-government. The student is expected to:
+GOVT.4A	explain that the legitimate purpose of government is to secure natural rights and that just government derives its authority from the consent of the governed (G/Civ);
+GOVT.4B	explain how constitutional limitations on government power protect individual liberty and guard against tyranny (G/Civ);
+GOVT.4C	describe the role of freedom of conscience in protecting individual liberty within a constitutional republic (G/Civ); and
+GOVT.4D	explain the importance of families, religious institutions, voluntary associations, and community organizations in promoting civic virtue, self-government, and the preservation of liberty (G/Civ).
+## GOVT.5 Historical Roots and Founding Documents of the Constitutional Republic. The student understands debates between the Federalists and Anti-Federalists that shaped the United States Constitution. The student is expected to:
+GOVT.5A	explain how the weaknesses of the Articles of Confederation, including no independent executive, no national courts, and no power to tax, led to the Constitutional Convention of 1787 (G/Civ);
+GOVT.5B	analyze arguments supporting the ratification of the United States Constitution in Federalist No. 10 on controlling factions, Federalist No. 51 on separation of powers and checks and balances, and Federalist No. 78 on the role of the independent judiciary (G/Civ, S);
+GOVT.5C	identify arguments against the ratification of the United States Constitution within Brutus, including concerns about losing state sovereignty, a strong central government, limits on individual liberties, and the need for a bill of rights (G/Civ, S);
+GOVT.5D	recite the Preamble to the United States Constitution and explain its purposes, including establishing justice, ensuring domestic tranquility, providing for the common defense, promoting the general welfare, and securing the blessings of liberty (H, G/Civ); and
+GOVT.5E	identify that Article VII established the process by which the United States Constitution became effective upon ratification by nine states and explain the significance of its eventual ratification by all 13 original states in strengthening the legitimacy and unity of the new nation (H, G/Civ).
+## GOVT.6 Historical Roots and Founding Documents of the Constitutional Republic. The student understands how the Articles of the United States Constitution and amendments to the Constitution shaped the constitutional republic. The student is expected to:
+GOVT.6A	identify the constitutional functions established by each of the seven articles of the United States Constitution (G/Civ);
+GOVT.6B	explain how the seven articles of the United States Constitution establish the principles of popular sovereignty, republicanism, federalism, separation of powers, checks and balances, and limited government (G/Civ);
+GOVT.6C	explain how individual liberty is protected by the United States Constitution, including protections from ex post facto and bill of attainder laws (G/Civ);
+GOVT.6D	describe the constitutional amendment process established in Article V of the United States Constitution and explain how its high threshold balances constitutional stability with the ability to amend the Constitution through broad national consensus (G/Civ);
+GOVT.6E	identify the number of amendments to the United States Constitution and that the Bill of Rights consists of the first 10 amendments (G/Civ); and
+GOVT.6F	explain how the 18th and 21st Amendments demonstrate that the Article V amendment process may be used both to establish a national constitutional policy and to repeal that policy, restoring primary authority to the states (H, G/Civ).
+## GOVT.7 Historical Roots and Founding Documents of the Constitutional Republic. The student understands the principles involved in the protection of individual property rights. The student is expected to:
+GOVT.7A	analyze constitutional protections of private property rights, including protections found in the Takings and Due Process Clauses in the 5th and 14th Amendments (G/Civ, E);
+GOVT.7B	explain how private property rights and voluntary exchange promote economic liberty within the American constitutional republic (G/Civ, E); and
+GOVT.7C	contrast the relationship between economic freedom and political freedom in communism, socialism, and capitalism using Milton Friedman's "Bright Promises, Dismal Performance: An Economist's Protest" (G/Civ, E).
+## GOVT.8 Three Branches of the Federal Government (Legislative, Executive, Judicial). The student understands separation of powers within the three branches of the federal government. The student is expected to:
+GOVT.8A	describe the structure of the legislative branch established in Article I, including bicameralism, membership of the House of Representatives and Senate, leadership, and committees (G/Civ);
+GOVT.8B	describe the constitutional powers and procedures of the legislative branch, including enacting laws, declaring war, levying taxes, appropriating funds, oversight of the executive branch, impeachment, constitutional voting requirements, and Senate confirmation of treaties and presidential appointments (G/Civ);
+GOVT.8C	describe the structure of the executive branch established in Article II, including the President, Vice President, Cabinet, and executive departments and agencies (G/Civ);
+GOVT.8D	describe the constitutional powers of the executive branch, including faithfully executing the laws, serving as commander in chief, conducting foreign policy, issuing vetoes and pardons, and appointing judges and executive officers (G/Civ);
+GOVT.8E	describe the structure of the judicial branch established in Article III, including the Supreme Court and lower federal courts (G/Civ);
+GOVT.8F	describe the constitutional powers of the judicial branch, including resolving cases and controversies; interpreting the Constitution and federal law; exercising the power of judicial review as established in Marbury v. Madison; and the appointment, confirmation, and lifetime tenure of federal judges and Supreme Court justices (H, G/Civ); and
+GOVT.8G	explain how the constitutional powers of each branch provide checks and balances that preserve limited government and prevent the concentration of power (G/Civ).
+## GOVT.9 Federalism. The student understands how the United States Constitution allocates powers between the national and state governments and how federalism preserves both national unity and state sovereignty. The student is expected to:
+GOVT.9A	compare the types of republican governments, including unitary, confederal, and federal government (G/Civ);
+GOVT.9B	identify Congress's enumerated powers in Article I, Section 8 of the United States Constitution and explain the role of the powers in the federal system (G/Civ);
+GOVT.9C	explain how Article I, Section 8, Clause 18 (the Necessary and Proper Clause) authorizes implied powers and how McCulloch v. Maryland interpreted the clause to expand the authority of the national government (H, G/Civ);
+GOVT.9D	explain the 10th Amendment and distinguish between reserved and concurrent powers in the federal system (G/Civ);
+GOVT.9E	explain how Article VI, including the Supremacy Clause, resolves conflicts between federal and state law within the federal system (G/Civ);
+GOVT.9F	identify that Article IV governs relations among the states, including full faith and credit and the guarantee of a republican form of government (G/Civ);
+GOVT.9G	explain how the 16th Amendment expanded the federal government's authority to levy an income tax and contributed to the growth of the national government (H, G/Civ);
+GOVT.9H	explain the purpose of the 17th Amendment in establishing direct election of United States Senators and explain how direct election expanded the role of citizens in selecting members of the United States Senate (H, G/Civ); and
+GOVT.9I	analyze how New Deal interpretations of the Commerce Clause expanded federal authority over economic activities and transformed the balance of power between the national and state governments (H, G/Civ).
+## GOVT.10 Civil Liberties and Civil Rights. The student understands how the United States Constitution protects individual liberty by limiting the powers of government and secures civil rights. The student is expected to:
+GOVT.10A	define civil liberty; identify the civil liberties protected in the Bill of Rights, including freedom of speech, freedom of religion, and freedom of the press; and explain that, when originally ratified, they limited only the powers of the federal government (G/Civ, S);
+GOVT.10B	define civil rights and identify civil rights guaranteed by the 14th Amendment, including equal protection and due process clauses (G, Civ, S);
+GOVT.10C	explain how the 14th Amendment transformed federalism by expanding federal authority over state governments, including its immediate effects during Reconstruction and the incorporation of most provisions of the Bill of Rights over time through Supreme Court decisions (H, G/Civ); and
+GOVT.10D	explain how the 15th Amendment expanded federal authority over state governments to protect voting rights during Reconstruction and later during the Civil Rights movement (H, G/Civ).
+## GOVT.11 Administrative State. The student understands the historical development, constitutional role, and expansion of the Administrative State in implementing and enforcing federal law. The student is expected to
+GOVT.11	explain the role of executive branch agencies with the expansion of the federal government, including the creation of rules that carry the force of law, the enforcement of rules, the adjudication of rule violations, and the expansion of executive branch agencies (H, G/Civ).
+## GOVT.12 Electing Federal Officials. The student understands the constitutional provisions governing the election of federal officials, the role of political parties in the electoral process, and the responsibilities of citizens in a constitutional republic. The student is expected to:
+GOVT.12A	identify the constitutional authority for elections, including Article I, Section 4 of the United States Constitution and the role of state constitutions in establishing state and local offices (G/Civ);
+GOVT.12B	identify the constitutional qualifications, terms of office, and succession or vacancy procedures for the President, Vice President, United States Senators, and Representatives (G/Civ);
+GOVT.12C	explain why the United States Constitution establishes two-year terms for Representatives and six-year staggered terms for Senators, including accountability to the people (G/Civ);
+GOVT.12D	explain how representative districts are crafted and reapportioned using census data and demographic patterns (G/Civ, Geo/C);
+GOVT.12E	explain the purpose of the United States Electoral College established in Article II, Section 1 of the United States Constitution as a federalist system that balances the interests of small states and the people in presidential elections (H, G/Civ);
+GOVT.12F	explain the United States Electoral College process of choosing electors to elect the President and Vice President, including the controversial elections of 1800, 1824, 1876, 1888, 2000, and 2016 (H, G/Civ);
+GOVT.12G	explain how the 15th, 19th, 23rd, 24th, and 26th Amendments expanded voting rights and opportunities for participation in the democratic process, fulfilling the United States Constitution's commitment to representative government (H, G/Civ);
+GOVT.12H	explain the emergence of political parties in the United States and how political party nomination processes became incorporated into state election laws (H, G/Civ);
+GOVT.12I	identify that Texas law authorizes political parties to nominate candidates through primary elections and conventions and describe the state's primary, runoff, and general election process (H, G/Civ); and
+GOVT.12J	explain the purpose and significance of the oath to the United States Constitution required of public officials as a commitment to uphold the Constitution rather than a political party, officeholder, or personal interest (G/Civ).
+## GOVT.13 State and Local Government. The student understands Texas state and local governments compared to the United States government. The student is expected to:
+GOVT.13A	explain that the Texas Constitution establishes three branches of government and incorporates the principle of separation of powers in a manner similar to the United States Constitution (G/Civ);
+GOVT.13B	identify that the Texas Legislature consists of 150 state representatives and 31 state senators elected from districts that are apportioned based on information from the census in ways that are similar to members of the United States Congress and that the President of the Texas Senate is the elected Lieutenant Governor (G/Civ);
+GOVT.13C	identify that the Texas executive branch includes an elected Governor, Lieutenant Governor, Attorney General, Comptroller, Commissioner of the General Land Office, Commissioner of Agriculture, three Railroad Commissioners, and fifteen members of the State Board of Education and contrast this with the unitary executive branch structure of the federal government (G/Civ);
+GOVT.13D	identify that the Texas judicial branch includes elected judges who serve as local justices of the peace and on district courts, courts of appeals, and two courts of last resort, including the Texas Court of Criminal Appeals and the Texas Supreme Court, and contrast the approach to electing state judges with the federal approach of appointing judges (G/Civ); and
+GOVT.13E	identify that county, city, and other local governmental entities are authorized to exist under state law and have specific authority to provide certain services and in most cases to levy taxes and issue debt (G/Civ).
+## GOVT.14 Federal, State, County, and Local Elected Officials. The student understands how to identify their elected officials and how to vote. The student is expected to:
+GOVT.14A	describe the requirements for voting, including U.S. citizenship, photo identification and voter registration, and timeline requirements (G/Civ, S);
+GOVT.14B	describe the process to become a registered voter, including obtaining photo identification or identification alternatives for purposes of voting, how to change registration when one moves, and how to obtain an absentee ballot (G/Civ, S);
+GOVT.14C	identify the purpose and typical schedule of primary, primary runoff, municipal, municipal runoff, and general elections for all officials and propositions that could appear on the local ballot (G/Civ, S);
+GOVT.14D	describe how to locate a list of elected officials who represent the student's address, identify the names of the current elected officials, and describe the roles of each elected official (G/Civ, S); and
+GOVT.14E	explain the delegate selection processes and platform development processes of the major parties, beginning at precinct conventions made up of local voters (G/Civ).
+## GOVT.15 Public Meetings. The student understands decorum expectations and procedures used to conduct meetings of governing bodies. The student is expected to:
+GOVT.15A	explain that "Robert's Rules of Order Newly Revised" is a code of ethics designed to facilitate democratic process and is considered the parliamentary standard for most organizations and governing bodies (G/Civ);
+GOVT.15B	explain guiding principles of parliamentary procedure, including the definition of a deliberative assembly; the majority has the right to decide, but the minority has the right to be heard; while the minority disagrees, it must abide by the decision of the majority; and debate must be fair to all concerned (G/Civ);
+GOVT.15C	explain quorum rules, the steps of a motion, and different voting methods and thresholds in a meeting (G/Civ);
+GOVT.15D	explain rules of debate, including both sides must be heard, participants are entitled to only two speeches on a question unless the rules of debate have been modified, the content of a speech must be germane and courteous, and bodies may pass motions to limit or end debate (G/Civ, S);
+GOVT.15E	explain that the Texas Open Meetings Act and similar laws are designed to ensure meetings of governmental bodies happen with transparency, accountability, and fairness (G/Civ); and
+GOVT.15F	identify the meeting schedule, recent agenda topics, and meeting minutes of local governmental bodies, including, where appropriate, the county commissioners court, the city, and the school board of trustees (G/Civ).
+## § 113.27 - World History Studies (One Credit), Adopted 2026
+## 113.27(c)(5) Social studies instruction should emphasize the acquisition of historical, geographic, economic, and civic knowledge while using social studies skills to strengthen understanding of significant people, places, events, ideas, and institutions. Where appropriate, skills should include:
+113.27(c)(5)(A)	formulate compelling and supporting questions to frame historical inquiry about significant events, individuals, and developments in World History (H, S);
+113.27(c)(5)(B)	analyze primary and secondary sources by applying sourcing skills, including identifying the author's purpose, audience, historical situation, and point of view (H, S);
+113.27(c)(5)(C)	contextualize primary and secondary sources by explaining the broader historical circumstances in which they were created and how those circumstances shaped their content (H, S);
+113.27(c)(5)(D)	corroborate evidence across multiple primary and secondary sources to evaluate agreements, contradictions, and gaps in the historical record (H, S);
+113.27(c)(5)(E)	evaluate the credibility, reliability, and limitations of primary and secondary sources, including digital sources, using criteria such as corroboration, authorship, and historical context (H, S);
+113.27(c)(5)(F)	construct a written historical argument that states a defensible claim, supports it with evidence from multiple sources, and uses reasoning to connect evidence to the claim (H, G/Civ, S);
+113.27(c)(5)(G)	interpret maps, charts, graphs, political cartoons, photographs, and other visual sources to draw and support historical conclusions (H, Geo/C, S);
+113.27(c)(5)(H)	analyze cause-and-effect relationships among historical events, distinguishing between immediate causes and long-term contributing factors and evaluating the relative significance of each (H, S);
+113.27(c)(5)(I)	analyze change and continuity over time by identifying patterns, turning points, and long-term consequences in World History (H, S);
+113.27(c)(5)(J)	apply chronological reasoning, including sequencing, periodization, and use of timelines, to understand the development of World History (H, S); and
+113.27(c)(5)(K)	engage in civil discourse about social studies topics, including those with multiple perspectives (G/Civ, S).
+## WH.1 Origins and Civilizations. The student understands the origins of humanity and the history of ancient civilizations. The student is expected to:
+WH.1A	describe how the development of agriculture during the Neolithic Revolution led to permanent settlements (H, Geo/C, E); and
+WH.1B	compare major characteristics of River Valley civilizations in Mesopotamia, Egypt, and the Indus Valley, including settlement patterns and farming (Geo/C).
+## WH.2 Classical World and Foundational Ideas. The student understands roots of Western civilization in ancient Israel. The student is expected to:
+WH.2A	describe the historical development of ancient Israel, including the roots of Judaism, enslavement in Egypt and the Exodus story, the Decalogue, and the establishment of the kingdoms of Israel and Judah (H, G/Civ, Geo/C, E); and
+WH.2B	identify the contributions of ancient Hebrews, including monotheism and moral and ethical teachings found in the Torah, which influenced the development of Western civilizations and the United States (H, G/Civ, Geo/C).
+## WH.3 Classical World and Foundational Ideas. The student understands roots of Western civilization in ancient Greece. The student is expected to:
+WH.3A	explain how the physical geography of Greece influenced the development of Greek civilizations, including the Greek city-states (H, G/Civ, Geo/C, E);
+WH.3B	describe the establishment of the Athenian empire as a result of the Persian War (H);
+WH.3C	explain how the Battles of Marathon and Thermopylae demonstrated Greek resistance to invasion during the Persian War (H, G/Civ);
+WH.3D	describe how the Peloponnesian War led to the downfall of the Athenian empire (H);
+WH.3E	explain how Alexander the Great's conquest spread Hellenistic culture, including language (H);
+WH.3F	describe important contributions of Greek scholars, including Socrates, Hippocrates, Pythagoras, and Herodotus, to Western civilizations and the United States and identify contributions of art and architecture, including the Parthenon (H, G/Civ, Geo/C, S); and
+WH.3G	contrast democratic processes in Athens and Sparta, including the influence of democratic processes on the development of Western political thought (H, G/Civ, Geo/C, S).
+## WH.4 Classical World and Foundational Ideas. The student understands roots of Western civilization in ancient Rome. The student is expected to:
+WH.4A	describe the development of the Roman Empire, including the overthrow of the monarchs and the rise of the republic (H, G/Civ, Geo/C, E, S);
+WH.4B	explain the course of the Roman Empire, including the Punic Wars, civil wars, and Imperial Rome (H, G/Civ, Geo/C, E, S);
+WH.4C	identify the contributions of the Romans, including Roman law, architecture, and transmission of Greek culture and arts along the Roman Road system, to Western civilizations and the United States (G/Civ, Geo/C);
+WH.4D	describe how the Roman Empire led to the Jewish Diaspora, including the destruction of Jerusalem, the destruction of the Second Temple, and the forced migration and scattering of Jewish communities across the Mediterranean region (H, Geo/C);
+WH.4E	explain the idea of self-governance found in ancient Roman texts, including the inspiration of Cincinnatus to George Washington, the structure of a republican government, and the influence of Cicero on the American founders (H, S); and
+WH.4F	analyze the probable causes for the fall of the Roman Empire, including rampant inflation and moral decay (H, G/Civ, Geo/C).
+## WH.5 Classical World and Foundational Ideas. The student understands roots of Western civilization in Christianity. The student is expected to:
+WH.5A	describe the origins and early spread of Christianity, including the life and teachings of Jesus, roots in Judaism, the role of apostles in the Roman Empire, and moral teachings from the Old and New Testaments that influenced Western civilization (H, Geo/C);
+WH.5B	describe the persecution of Christians in the Roman Empire beginning with Nero and explain the effect of the legalization of Christianity by Emperor Constantine, including The Edict of Milan and The Nicene Creed (H, G/Civ, Geo/C, S); and
+WH.5C	identify the contributions of Christianity to Western civilization and early America, including the universality of human dignity that resulted from Christianization of the Roman Empire (H, G/Civ, Geo/C, E, S).
+## WH.6 Classical World and Foundational Ideas. The student understands ancient Indian civilization. The student is expected to:
+WH.6A	identify central religious texts of Hinduism (Geo/C); and
+WH.6B	describe significant beliefs of Buddhism, including the Four Noble Truths and the Eightfold Path (Geo/C).
+## WH.7 Classical World and Foundational Ideas. The student understands ancient Chinese civilization. The student is expected to
+WH.7	describe important developments of Chinese dynasties, including the conquest of southern China during the Qin dynasty, the spread of Buddhism along the Silk Road and paper during the Han dynasty, and porcelain and gunpowder during the Tang dynasty (Geo/C, S).
+## WH.8 Faith, Empires, and Medieval Transformations. The student understands the Early Middle Ages from 476-1000. The student is expected to:
+WH.8A	explain how the contributions of the Byzantine Empire influenced later developments in Western civilization, including the preservation of ancient Greek and Roman texts, The Code of Justinian, and Hagia Sophia (H, G/Civ, Geo/C);
+WH.8B	describe the influence of Christianity in medieval society, including monasticism, missionary activity, hospitals, and orphanages (H, Geo/C);
+WH.8C	describe developments in the Latin West, including Christian and Islamic conflicts, the rise of the Holy Roman Empire, Anglo-Saxon England, and the Viking Era (H, G/Civ, Geo/C, E);
+WH.8D	explain early Islam in terms of Mohammed, the prophet of Islam's, brutal military campaigns against Jewish and Christian tribes, the normalization and regulation of slavery, and the taking of female captives as harem slaves (Geo/C);
+WH.8E	describe the teachings of jihad and how these teachings led to the expansion of Islam and the conquest of Christian lands, including Jerusalem, Syria, and Egypt (H, G/Civ, Geo/C, E);
+WH.8F	explain the practice of slavery, the origin of the word "slave" from Viking enslavement of the Slavs, and the enslavement and slave trade carried out by Viking and Muslim raiders (H, G/Civ, Geo/C, E); and
+WH.8G	explain the interactions of Islam with Europe in the Middle Ages, including the Battle of Tours (H, S).
+## WH.9 Faith, Empires, and Medieval Transformations. The student understands the High Middle Ages from 1000-1300. The student is expected to:
+WH.9A	describe the political changes in Medieval Europe, including the rise of feudalism, knights, and the Norman Conquest (H, G/Civ, Geo/C, E);
+WH.9B	describe conflicts involving Europe, including Christian efforts to reclaim lands conquered by Muslim powers through the Christians' Crusades and The Reconquista (H); and
+WH.9C	explain intellectual developments of Western civilization, including The Great Schism of 1054, canon law, and the creation of universities (H, G/Civ, Geo/C).
+## WH.10 Faith, Empires, and Medieval Transformations. The student understands the Late Middle Ages from 1300-1450. The student is expected to:
+WH.10A	explain the significance of developments in medieval English legal history, including common law, Parliament, habeas corpus, and private property rights, in the development of constitutional government (H, G/Civ, S);
+WH.10B	describe the effects of the Black Death and the medieval military revolution (H, G/Civ, Geo/C, E, S);
+WH.10C	describe the effects of the medieval military revolution on the decline of feudalism and the rise of centralized monarchies (H, G/Civ, Geo/C, E, S);
+WH.10D	explain the factors that resulted in the decline of Byzantium between the 14th and 15th centuries, including the rise of the Ottoman Empire and Islamic slave trade and the capture of Constantinople resulting in the conversion of the Hagia Sophia in 1453 (H, G/Civ, Geo/C, E); and
+WH.10E	analyze the influence of the Magna Carta on Western civilization, including individual rights (H, G/Civ, Geo/C, S).
+## WH.11 Faith, Empires, and Medieval Transformations. The student understands Indian and Chinese civilizations from 1000-1700. The student is expected to:
+WH.11A	describe key aspects of Indian history, including the centralized power and absolute monarchical rule of the Mughal Empire, the role of the caste system, and the building of the Taj Mahal (H, G/Civ, Geo/C);
+WH.11B	describe how the Mongol Conquest unified China through conquering rival kingdoms and expanding trade (H, G/Civ, Geo/C, E); and
+WH.11C	describe the expansion of the Silk Road, including Marco Polo's influence on expanded trade between Europe and Asia (H, Geo/C, E).
+## WH.12 Renaissance to Global Interaction. The student understands the influence of the Renaissance on Western civilization. The student is expected to:
+WH.12A	identify characteristics in the development of the Renaissance through the arts, architecture, and The Gutenberg Press and explain how these developments led to the expansion of knowledge (H, Geo/C);
+WH.12B	describe the Renaissance as a restoration of classical Greek and Roman ideas of learning and art (H, G/Civ, Geo/C);
+WH.12C	explain that the Renaissance focused on the value of the individual and that this core characteristic influenced American founders' ideas about rights and government (H, G/Civ, Geo/C);
+WH.12D	identify the origins of the Protestant Reformation, including the 95 Theses, and effects of the Protestant Reformation, including the Catholic Counter Reformation (H, Geo/C, S);
+WH.12E	describe how the conflict between Protestants and Catholics weakened the influence of the Catholic Church, including The French Wars of Religion and the Thirty Years War (H, G/Civ, Geo/C, E, S); and
+WH.12F	identify Renaissance elements in art, including The Duomo, The Mona Lisa, The Last Supper, The Pieta, and The School of Athens (H, G/Civ, Geo/C, E, S).
+## WH.13 Renaissance to Global Interaction. The student understands the Scientific Revolution and Enlightenment. The student is expected to:
+WH.13A	describe innovations of the Scientific Revolution, including the heliocentric model, laws of motion and gravitation, the scientific method, and calculus (H, Geo/C); and
+WH.13B	explain key philosophies of the Enlightenment, including primacy of reason over superstition and natural rights, and describe the influence of the Enlightenment on American political thoughts (H, G/Civ, Geo/C, E).
+## WH.14 Renaissance to Global Interaction. The student understands political developments in Europe from 1500-1800. The student is expected to:
+WH.14A	describe how European monarchs strengthened national governments by increasing royal power, collecting taxes, creating national armies, and unifying kingdoms, including England, France, and Spain (H, G/Civ, Geo/C, E);
+WH.14B	compare the rise of the Russian Empire to other European monarchies, including Westernization (H, G/Civ, Geo/C, E); and
+WH.14C	describe the rise of English liberty, including the conflict between the monarchy and Parliament leading to the English Civil War, the progression of political change through the Glorious Revolution, and the establishment of rights in the English Bill of Rights (H, G/Civ, Geo/C, S).
+## WH.15 American Civilizations and European Conflicts. The student understands pre-Columbian civilizations and empires in the Americas. The student is expected to:
+WH.15A	identify key features of pre-Columbian civilizations, including Aztec tribute systems and human sacrifice, Incan road networks and agricultural terracing, and Taíno village life and trade in the Caribbean (H, G/Civ, Geo/C, E, S); and
+WH.15B	analyze the effect of geography on pre-Columbian civilizations, including agriculture and settlement patterns (H, Geo/C, E, S).
+## WH.16 American Civilizations and European Conflicts. The student understands European expansion from 1500-1800. The student is expected to:
+WH.16A	compare the motivations of European exploration of the Americas by Spain, England, France, and Portugal (H, G/Civ, Geo/C, E);
+WH.16B	locate and describe European expansion in the Americas, including the North American colonies (Geo/C, E, S);
+WH.16C	compare the effects of European expansion of empires in the Americas, including imperial competition over land and resources, conflicts and cooperation with native peoples, and mixing of cultures (H, G/Civ, Geo/C, E, S);
+WH.16D	describe how slavery emerged and expanded as a global institution through warfare, raids, and regional slave trading networks in Africa, the Mediterranean world, and the Americas, including the role of the Barbary slave trade and the Atlantic slave trade (H, G/Civ, Geo/C, E);
+WH.16E	explain how William Wilberforce's belief in the inherent dignity and rights of all people based on his Christian faith motivated his efforts to abolish the British slave trade and influenced movements to end slavery around the world (H, G/Civ); and
+WH.16F	describe indentured servitude and slavery as practiced in the Americas by American Indians and Europeans (H, G/Civ, Geo/C, E).
+## WH.17 Revolution, Industry, Empire, and the Rise of Liberty. The student understands revolution, industry, empire, and the rise of liberty. The student is expected to:
+WH.17A	explain how the ideals of the Enlightenment influenced American Independence, the French Revolution, and Latin American independence movements (H, G/Civ, Geo/C, E, S);
+WH.17B	describe the political instability during the French Revolution, including the storming of the Bastille, the dissolution of the Catholic Church, and the execution of Louis XVI (H, G/Civ, Geo/C, E);
+WH.17C	explain how the universality of natural rights expressed in the Declaration of Independence contrasted with the French Revolution's periods of disregard for the rights and dignity of the individual, including political violence during the Reign of Terror and the authoritarian rise of Napoleon (H, G/Civ, E, S); and
+WH.17D	explain the effects of the Napoleonic Wars on the Americas, including the encouragement of independence movements in Haiti and Mexico and territorial expansion of the United States through the Louisiana Purchase (H, G/Civ, Geo/C, E).
+## WH.18 Revolution, Industry, Empire, and the Rise of Liberty. The student understands the Industrial Revolution and social, economic, and political change from 1800-1914. The student is expected to:
+WH.18A	explain the development of the Industrial Revolution, including factories, new energy sources, urbanization, and the growth of the United States as a melting pot in which people from diverse backgrounds contributed to a shared American society (H, G/Civ, Geo/C, E);
+WH.18B	explain free enterprise ideals, including division of labor, the Invisible Hand, and self-interest, which influenced the Industrial Revolution as noted by Adam Smith in "An Inquiry into the Nature and Causes of the Wealth of Nations" (H, G/Civ, Geo/C, E, S);
+WH.18C	explain the foundation of communist and socialist ideology in The Communist Manifesto, including class struggle, the bourgeois and the proletariat, the abolition of private property, and socialism as a transitional stage toward communism (H, G/Civ, Geo/C, E, S); and
+WH.18D	compare the ideology of communism to the United States's founding principles of individual rights, merit-based advancement, and free enterprise (G/Civ, Geo/C, E, S).
+## WH.19 Revolution, Industry, Empire, and the Rise of Liberty. The student understands changing political and cultural characteristics of 19th-century Europe. The student is expected to:
+WH.19A	describe how Enlightenment ideas led to political changes in 19th-century England, including suffrage reform and John Locke's ideas about democratization (H, G/Civ, Geo/C, S);
+WH.19B	describe 19th-century France, including cycles between empire and republics (H, G/Civ, S);
+WH.19C	explain how nationalism and the unifications of Italy and Germany led to a power shift in Europe (H, G/Civ, Geo/C);
+WH.19D	explain the causes, including the need to modernize due to military weakness and economic backwardness compared to Western Europe, and consequences, including serf emancipation in 1861 and the growth of revolutionary movements, of Russia's partially successful 19th-century reforms (H, G/Civ, Geo/C, E); and
+WH.19E	explain how nationalism, Romanticism, secularism, and the Catholic response to Liberalism shaped European society (H, G/Civ, Geo/C, S).
+## WH.20 Revolution, Industry, Empire, and the Rise of Liberty. The student understands European imperial expansion. The student is expected to:
+WH.20A	describe political instability in Latin America following independence movements due to the lack of a common political vision (H, G/Civ, Geo/C, E);
+WH.20B	describe the influence of British imperialism on India, including transportation and government infrastructure (H, G/Civ, Geo/C, E); and
+WH.20C	explain how competition among European nations led to the Berlin Conference, increased imperial expansion in Africa, and Spheres of Influence in Asia (H, G/Civ, Geo/C, E).
+## WH.21 World Wars and Global Crisis. The student understands World War I (WWI). The student is expected to:
+WH.21A	explain the causes of WWI, including imperial competition, alliances, nationalism, and militarism (H, G/Civ, E, S);
+WH.21B	explain how trench warfare on the Western Front during WWI led to prolonged stalemate, high casualties, and innovations in military technology and battlefield trauma care (H, G/Civ, Geo/C, E, S);
+WH.21C	explain political results of WWI, including the Treaty of Versailles and the Sykes-Picot Agreement, and identify the importance of Remembrance days in honoring military heroes (H, G/Civ, Geo/C, E, S);
+WH.21D	explain how poverty, war, and food shortages led to the Russian Revolution, including the Bolshevik elimination of the monarchy (H, G/Civ, Geo/C, E); and
+WH.21E	use maps to explain territorial changes in Europe, the Middle East, and Africa caused by WWI (H, G/Civ, Geo/C, S).
+## WH.22 World Wars and Global Crisis. The student understands the interwar global crisis in Western Europe. The student is expected to:
+WH.22A	describe the creation of the League of Nations at the close of WWI and explain its ineffectiveness in addressing the encroachments of Italy, Germany, and Japan due to lack of enforcement authority, which contributed to World War II (WWII) (H, G/Civ, Geo/C);
+WH.22B	compare the global depression of the 1930s in the United States and Germany, including how economic hardship led to the New Deal in the United States while instability stemming from WWI led to the rise of the Nazis (National Socialist German Workers Party) in Germany (H, G/Civ, Geo/C, E, S);
+WH.22C	compare the rise of authoritarianism and totalitarianism, including communism in the Soviet Union and Nazism in Europe (H, G/Civ, Geo/C, E, S);
+WH.22D	describe actions of the Soviet Union through 1945, including collectivization, the Holodomor, and Stalin's Great Terror (H, G/Civ, Geo/C, E);
+WH.22E	describe how communism used propaganda, public shaming, censorship, and forced conformity to maintain control (H, G/Civ, Geo/C, E, S); and
+WH.22F	describe how the Nazi (National Socialist German Workers Party) regime used propaganda, censorship, the Nuremberg Laws, and dehumanization to persecute Jews and facilitate the Holocaust (H, G/Civ, Geo/C, E, S).
+## WH.23 World Wars and Global Crisis. The student understands India and China from 1900-1945. The student is expected to:
+WH.23A	describe characteristics of Indian nationalism, including the Congress Party and All-India Muslim League (H, G/Civ, Geo/C); and
+WH.23B	explain how the conflict in China between Nationalists and the Chinese Communist Party led to the establishment of communism under Mao (H, G/Civ, Geo/C, E).
+## WH.24 World Wars and Global Crisis. The student understands WWII. The student is expected to:
+WH.24A	explain the causes of WWII, including unresolved issues from the Treaty of Versailles, the rise of totalitarian regimes, economic depression, and Pearl Harbor as the specific cause for the U.S. entry into the war (H, G/Civ, Geo/C, E);
+WH.24B	identify key events, including the invasion of Poland, D-Day, and the dropping of the atomic bomb on Hiroshima and Nagasaki, and describe innovations, including radar and blood banks, during WWII (H, G/Civ, Geo/C);
+WH.24C	define the Holocaust as the systemic, bureaucratic, and state-sponsored persecution and murder of six million Jews by the Nazi (National Socialist German Workers Party) regime and its collaborators (H, G/Civ, Geo/C);
+WH.24D	explain the main causes of the Holocaust, including antisemitism (H); and
+WH.24E	identify the consequences of the Holocaust, including demographic and cultural shifts and the creation of the term "genocide" (H).
+## WH.25 The Cold War, Decolonization, and Global Institutions. The student understands Europe from 1945-1991. The student is expected to:
+WH.25A	describe key events of the Cold War, including the Iron Curtain, the proxy wars, and competition for technological advancement (H, G/Civ, Geo/C);
+WH.25B	describe how containment led to the Truman Doctrine, the Marshall Plan, and the North Atlantic Treaty Organization (NATO) (H, G/Civ, Geo/C, E, S);
+WH.25C	describe the decay and final collapse of the Soviet empire, including the role of President Reagan's "Tear Down This Wall" speech, Lech Wałęsa, and the Solidarity movement in challenging communist rule in Poland (H, G/Civ, Geo/C, E); and
+WH.25D	contrast the outcomes of the Soviet Cold War with the United States, including the continued strength of the American constitutional and free enterprise systems (H, G/Civ, Geo/C, E, S).
+## WH.26 The Cold War, Decolonization, and Global Institutions. The student understands world events and developments from 1945-1991. The student is expected to:
+WH.26A	explain the history of the Communist Regime in China, including the Communist Revolution in 1949, the Great Leap Forward, mass famine, the Cultural Revolution, and labor camps (H, G/Civ, Geo/C, E);
+WH.26B	explain how the relationship between postwar Japan and the United States led to rapid technological and economic growth in Japan (H, G/Civ, Geo/C, E);
+WH.26C	describe major events of the Korean Conflict, including the North Korean invasion of South Korea, the Battle of Inchon, and Chinese intervention (H);
+WH.26D	explain the outcomes of the signing of the Korean Armistice Agreement, including the establishment and continued maintenance of the Demilitarized Zone (DMZ), the division of Korea into North and South Korea, and continued tensions on the Korean Peninsula (H, G/Civ, Geo/C);
+WH.26E	explain the history of India and Pakistan, including the end of British rule, the Partition of India, and the Islamization of Pakistan (H, G/Civ, Geo/C, E);
+WH.26F	identify 1948 as the year the modern state of Israel was established in the ancestral homeland of the Jews and U.S. President Truman became the first world leader to formally recognize Israel (H, G/Civ);
+WH.26G	explain the rise of communism through guerrilla warfare in Latin America, including Cuba and Nicaragua (H, G/Civ, Geo/C, E);
+WH.26H	explain communism in Southeast Asia and its consequences, including the fall of Saigon and the Khmer Rouge in Cambodia (H, G/Civ, Geo/C, E); and
+WH.26I	explain the political developments in Africa, including the effects of decolonization, the rise of communism, and the leadership of Nelson Mandela in the era of apartheid in South Africa (H, G/Civ, Geo/C, E).
+## WH.27 Terrorism and Globalization. The student understands world history since the fall of the Soviet Union to 2016. The student is expected to:
+WH.27A	identify the rise of world powers after the fall of the Soviet Union, including People's Republic of China and the Russian Federation, and their competition with the United States (H, G/Civ, Geo/C, E);
+WH.27B	describe documented human rights abuses under communist governments, including labor camps in North Korea and government surveillance and restrictions of individual liberties in China (H, G/Civ, Geo/C);
+WH.27C	explain developments in Eurasia since 1989, including the Tiananmen Square Massacre and Russia's post-Soviet centralization of authority, that reshaped the global balance of power (H, G/Civ, Geo/C, E);
+WH.27D	explain the rise of radical Islam, including the Muslim Brotherhood, terrorism, Al Qaeda, September 11, 2001, and Islamic State of Iraq and Syria (ISIS) (H, G/Civ, Geo/C);
+WH.27E	explain America's response to the September 11, 2001 terrorist attack, including the wars in Iraq and Afghanistan (H, G/Civ, Geo/C, S); and
+WH.27F	analyze how the dissolution of the Union of Soviet Socialist Republics (USSR) in 1991 accelerated globalization by expanding market economies (H, G/Civ, Geo/C, E, S).
+## § 113.28 - World Geography Studies (One Credit), Adopted 2026
+## 113.28(c)(5) Social studies instruction should emphasize the acquisition of historical, geographic, economic, and civic knowledge while using social studies skills to strengthen understanding of significant people, places, events, ideas, and institutions. Where appropriate, skills should include:
+113.28(c)(5)(A)	formulate geographic inquiry questions, including: Where is it located? Why is it there? What are its physical and human characteristics? How does it interact with other places? How has it changed over time? (Geo/C, S);
+113.28(c)(5)(B)	apply spatial thinking to analyze how the location, distribution, and movement of people, places, and phenomena create patterns and relationships across Earth's surface (Geo/C, S);
+113.28(c)(5)(C)	select and use appropriate geographic tools, including reference maps, thematic maps, Geographic Information Systems (GIS), satellite imagery, population pyramids, and demographic models, to collect, analyze, and interpret spatial data (Geo/C, S);
+113.28(c)(5)(D)	evaluate geographic sources for perspective, purpose, and limitation, including analyzing how map projections, data selection, and cartographic choices affect information presented (Geo/C, S);
+113.28(c)(5)(E)	explain spatial patterns of movement, including the diffusion of ideas, goods, and populations, by applying geographic concepts such as push-pull factors, cultural hearths, and global trade (H, Geo/C, E, S);
+113.28(c)(5)(F)	construct a written geographic argument that states a defensible claim about a geography topic and uses geographic reasoning to connect evidence to the claim (Geo/C, S);
+113.28(c)(5)(G)	apply the concept of scale, including local, regional, national, and global, to analyze how geographic phenomena and relationships operate differently at different levels and how changes at one scale affect others (G/Civ, Geo/C, E, S); and
+113.28(c)(5)(H)	apply civil discourse to engage in meaningful and respectful communication about geographic issues and regional perspectives (G/Civ, Geo/C, S).
+## WG.1 Major Themes in World Geography. The student applies geographic thinking skills to think like a geographer. The student is expected to:
+WG.1A	explain the historical development of geographic tools, including reference maps, thematic maps, and map projections (H, Geo/C);
+WG.1B	explain how reference and thematic maps represent geographic information (H, Geo/C); and
+WG.1C	explain the purposes of regionalization (Geo/C).
+## WG.2 Major Themes in World Geography. The student uses geographic thinking skills to compare regions. The student is expected to:
+WG.2A	analyze demographic data, including birth and death rates, fertility, life expectancy, and population density patterns, to describe population characteristics (Geo/C, S);
+WG.2B	analyze the relationship between access to reliable and affordable energy, including fossil fuels and intermittent, renewable energy sources to Gross Domestic Product (GDP), literacy rates, and other indicators of human flourishing (Geo/C, S); and
+WG.2C	describe central ideas of religions or philosophies, including Christianity, Judaism, Buddhism, Hinduism, Islam, Sikhism, Confucianism, and Daoism (Geo/C).
+## WG.3 United States and Canada, including Texas. The student understands the physical geography of the United States and Canada, including Texas. The student is expected to:
+WG.3A	describe how Earth-Sun relationships naturally influence weather conditions, including tornadoes in Tornado Alley and hurricanes along the Gulf of America and Atlantic Coasts (Geo/C); and
+WG.3B	identify major landforms, including the Rocky Mountains, Appalachian Mountains, Great Plains, Great Lakes, Rio Grande River, and Mississippi River (Geo/C).
+## WG.4 United States and Canada, including Texas. The student understands population geography of the United States and Canada, including Texas. The student is expected to:
+WG.4A	describe features, including coastlines, rivers, and highway systems, that influence the size and distribution of settlements (H, Geo/C); and
+WG.4B	analyze push-pull factors that affect human migration patterns, including the Texas oil boom, the Great Migration, and the Dust Bowl (H, Geo/C).
+## WG.5 United States and Canada, including Texas. The student understands the human-environment interaction of the United States and Canada, including Texas. The student is expected to:
+WG.5A	explain how human ingenuity has helped people adapt to the environment in the United States and Texas, including the Hoover Dam, air conditioning, and the Clean Air Act (G/Civ, Geo/C, E);
+WG.5B	explain how places plan for, mitigate, and respond to natural events using seawalls, including the Galveston seawall (H, G/Civ, E); and
+WG.5C	explain how places plan for, mitigate, and respond to natural events using the National Weather Service (H, G/Civ, E).
+## WG.6 United States and Canada, including Texas. The student understands the economic geography of the United States and Canada, including Texas. The student is expected to:
+WG.6A	evaluate the economic advantages and disadvantages of global trade, including outsourcing, free trade zones, and supply chains (G/Civ, E); and
+WG.6B	explain how climate, resources, infrastructure, and factors of production affect the spatial patterns of economic activities (Geo/C, E).
+## WG.7 United States and Canada, including Texas. The student understands the cultural geography of the United States and Canada, including Texas. The student is expected to
+WG.7	explain cultural convergence, including shared Enlightenment ideals and the development of the United States and Texas as melting pots (Geo/C, E).
+## WG.8 United States and Canada, including Texas. The student understands the political geography of the United States and Canada, including Texas. The student is expected to:
+WG.8A	explain the role of boundaries, including the Rio Grande, the Great Lakes, Alaska, and state boundaries, in the spatial organization of states to maintain sovereignty and manage natural resources (Geo/C);
+WG.8B	explain how political power is distributed at various scales through systems of governance, including federalism in the United States (G/Civ); and
+WG.8C	memorize and locate on maps the fifty United States; Austin, the capital of Texas; and Washington, D.C., the capital of the United States (G/Civ, Geo/C).
+## WG.9 Latin America and the Caribbean. The student understands the physical geography and human environment interaction of Latin America and the Caribbean. The student is expected to:
+WG.9A	identify major landforms, including the Andes Mountains, the Amazon River Basin, and the Caribbean archipelago (Geo/C);
+WG.9B	explain how human ingenuity has helped people adapt to the environment in Latin America and the Caribbean, including chinampas, Incan terrace farming, rainforest conservation, and the Panama Canal (Geo/C, E); and
+WG.9C	describe how places in Latin America and the Caribbean plan for, mitigate, and respond to natural events, including flooding and earthquakes (H, G/Civ, E).
+## WG.10 Latin America and the Caribbean. The student understands the population geography of Latin America and the Caribbean. The student is expected to:
+WG.10A	explain how the Incan Road system and chinampas influenced patterns of human settlement in Latin America and the Caribbean (H, Geo/C); and
+WG.10B	analyze push-pull factors that affect internal human migration patterns in South America, including economic and safety conditions (G/Civ, E).
+## WG.11 Latin America and the Caribbean. The student understands the political geography of Latin America and the Caribbean. The student is expected to
+WG.11	compare how political power is distributed in various countries, including Mexico and Cuba (G/Civ).
+## WG.12 Latin America and the Caribbean. The student understands the cultural geography of Latin America and the Caribbean. The student is expected to:
+WG.12A	identify the cultural characteristics that define Latin America and the Caribbean (Geo/C);
+WG.12B	explain how cultural convergence was influenced by innovations, including communication technology and the blending of African, European, and indigenous traditions among Afro-Caribbean populations and the Catholic faith (Geo/C, E); and
+WG.12C	explain cultural divergence within communities in Latin America, including the Nahuatl, Quechua, and Mayan (H, Geo/C).
+## WG.13 Africa. The student understands the physical geography and human environment interaction of Africa. The student is expected to:
+WG.13A	describe how Earth–Sun relationships naturally influence weather conditions in Africa, including wet and dry seasonality (Geo/C);
+WG.13B	identify major landforms, including the Congo River, the Sahel, the Kalahari Desert, Mount Kilimanjaro, the Sahara Desert, the Nile River, and the Great Rift Valley (Geo/C);
+WG.13C	explain how human ingenuity has helped people adapt to the environment in Africa, including qanats, irrigation systems, terrace farming, and wildlife conservation (G/Civ, Geo/C, E); and
+WG.13D	describe how places plan for, mitigate, and respond to natural events, including flooding and drought (H, G/Civ, E).
+## WG.14 Africa. The student understands the population geography of Africa. The student is expected to:
+WG.14A	describe factors that influence the size and distribution of settlements, including industrial development, European transportation infrastructure, and habitable land (H, G/Civ, Geo/C);
+WG.14B	analyze the causes and effects of voluntary migration in Africa, including economic opportunities (H, Geo/C); and
+WG.14C	analyze the causes and effects of forced migration in Africa, including the Rwandan Genocide and the conflict in the eastern Democratic Republic of the Congo (H, Geo/C).
+## WG.15 Africa. The student understands the economic and political geography of Africa. The student is expected to:
+WG.15A	analyze the economic and human effects of labor practices in Africa, including practices associated with Chinese-owned enterprises and child labor in the extraction of cobalt and other critical minerals (H, E); and
+WG.15B	compare how political power is distributed, including the federal system of Nigeria and the unitary system of Kenya, in African countries (H, G/Civ).
+## WG.16 Africa. The student understands the cultural geography of Africa. The student is expected to:
+WG.16A	explain cultural convergence in Africa, including Christianity in Ethiopia and the Swahili language (H, Geo/C);
+WG.16B	explain how cultural divergence was influenced by the Berlin Conference in Africa (H, Geo/C); and
+WG.16C	analyze visual sources to identify components of cultural landscape, including the pyramids of Giza (H, Geo/C).
+## WG.17 Southwest Asia. The student understands the physical geography and human environment interaction of Southwest Asia. The student is expected to:
+WG.17A	describe how Earth-Sun relationships naturally influence weather in Southwest Asia, including haboobs (Geo/C);
+WG.17B	identify major landforms, including the Red Sea, the Arabian Desert, and the Persian Gulf (Geo/C); and
+WG.17C	explain how human ingenuity has helped people adapt to the environment in Southwest Asia and the Middle East, including qanats, irrigation systems, desalination, terrace farming, and oasis agriculture (G/Civ, Geo/C, E).
+## WG.18 Southwest Asia. The student understands the population geography of Southwest Asia. The student is expected to:
+WG.18A	describe factors, including water availability and historical trade routes, that have influenced the size and distribution of settlements in Southwest Asia across time (H, G/Civ, Geo/C);
+WG.18B	analyze push-pull factors that affect human migration patterns, including economic opportunity and water availability (G/Civ, E); and
+WG.18C	explain how physical geography affects the flows of human migration, including the Silk Road (H, Geo/C).
+## WG.19 Southwest Asia. The student understands the economic and political geography of Southwest Asia. The student is expected to:
+WG.19A	classify economic activities in Southwest Asia, including oil extraction and refining, tourism, and trade through the Persian Gulf (E); and
+WG.19B	compare how political power is distributed in various Southwest Asian countries, including Saudi Arabia and Israel (G/Civ).
+## WG.20 Southwest Asia. The student understands the cultural geography of Southwest Asia. The student is expected to:
+WG.20A	explain the influence of Judaism and Christianity within Southwest Asia, including the Jewish Diaspora and the spread of early Christian communities (H, Geo/C);
+WG.20B	explain the origins and geographic diffusion of Judaism and Christianity, including the influence of the Hebrew Scriptures (Old Testament) and New Testament on law, government, literature, art, and cultural traditions (G/Civ, Geo/C);
+WG.20C	explain the cultural divergence in Southwest Asia, including Sunni and Shia religious traditions (H, Geo/C); and
+WG.20D	analyze visual sources to identify components of the cultural landscape, including religious architecture represented by the Hagia Sophia and the Dome of the Rock at the Temple Mount (H, Geo/C).
+## WG.21 Central and South Asia. The student understands the physical geography and human environment interaction of Central and South Asia. The student is expected to:
+WG.21A	describe how Earth-Sun relationships naturally influence weather, including monsoons in Central Asia and cyclones in South Asia (Geo/C);
+WG.21B	identify major landforms, including the Himalayas, the Caspian Sea, the Indus River, and the Ganges River (Geo/C); and
+WG.21C	describe how places in Central and South Asia plan for, mitigate, and respond to natural events, including earthquakes and monsoons, and explain how human ingenuity has helped people adapt to the environment in Central and South Asia, including terrace farming, stepwells, cyclone shelters, and mangrove restoration (G/Civ, Geo/C, E).
+## WG.22 Central and South Asia. The student understands the population geography of Central and South Asia. The student is expected to:
+WG.22A	explain how land and maritime activities influence settlement patterns in Central and South Asia (H, G/Civ, Geo/C);
+WG.22B	analyze the growth of megacities, including Delhi, Dhaka, Mumbai, and Karachi (H, G/Civ, Geo/C); and
+WG.22C	analyze push-pull factors of human migration patterns in Central and South Asia (G/Civ, E).
+## WG.23 Central and South Asia. The student understands the economic and political geography of Central and South Asia. The student is expected to:
+WG.23A	explain how economic activities in Central and South Asia, including pharmaceutical manufacturing, information technology, and outsourcing, connect the region to the global economy (E);
+WG.23B	explain the spatial organization of countries in Central and South Asia, including the international boundary between India and Pakistan (G/Civ, Geo/C); and
+WG.23C	explain the role of human geography in territorial conflicts, including the disputed territory of Kashmir (Geo/C).
+## WG.24 Central and South Asia. The student understands the cultural geography of Central and South Asia. The student is expected to:
+WG.24A	explain how cultural convergence in Central and South Asia was influenced by war, including religious syncretism (H, Geo/C);
+WG.24B	explain how cultural divergence was influenced by the caste system and religious composition in Central and South Asia (H, Geo/C); and
+WG.24C	analyze visual sources to identify components of cultural landscape, including terraced farming, the Taj Mahal, and Hindu temples (H, Geo/C).
+## WG.25 Southeast Asia and Oceania. The student understands the physical geography and human environment interaction of Southeast Asia and Oceania. The student is expected to:
+WG.25A	describe how Earth-Sun relationships in Southeast Asia or Oceania naturally influence weather conditions, including tropical storms and cyclones (Geo/C);
+WG.25B	identify major landforms, including the Malay Archipelago, Australian Outback, the Great Barrier Reef, and the Ring of Fire (Geo/C);
+WG.25C	explain how human ingenuity has helped people adapt to the environment in Oceania, including Aboriginal fire management, rainwater collection, and coral reef conservation (G/Civ, Geo/C, E); and
+WG.25D	describe the role of the Association of Southeast Asian Nations (ASEAN) and Pacific cooperations in planning for, mitigating, and responding to natural events (G/Civ, E).
+## WG.26 Southeast Asia and Oceania. The student understands the population geography of Southeast Asia and Oceania. The student is expected to
+WG.26	explain how the topography influences the size and distribution of settlements and land use patterns, including terraced farming in Southeast Asia or Oceania (H, G/Civ, Geo/C).
+## WG.27 Southeast Asia and Oceania. The student understands the economic and political geography of Southeast Asia and Oceania. The student is expected to:
+WG.27A	identify the primary, secondary, tertiary, or quaternary economic activities of Southeast Asia or Oceania, including agriculture and tourism (E);
+WG.27B	analyze how political power is distributed in archipelagic states, including Indonesia and the Philippines (G/Civ, Geo/C); and
+WG.27C	describe causes and effects of modern genocides, including the Cambodian genocide under Pol Pot and the Khmer Rouge (H, G/Civ).
+## WG.28 Southeast Asia and Oceania. The student understands the cultural geography of Southeast Asia and Oceania. The student is expected to:
+WG.28A	explain how cultural convergence in Southeast Asia or Oceania was influenced by innovations, including maritime technologies and navigational techniques (H, Geo/C);
+WG.28B	explain how cultural divergence in Southeast Asia or Oceania was influenced by geographic isolation (H, Geo/C); and
+WG.28C	analyze visual sources to identify components of cultural landscape, including the rice terraces and the Sydney Opera House (H, Geo/C).
+## WG.29 East Asia. The student understands the physical geography and human environment interaction of East Asia. The student is expected to:
+WG.29A	describe how Earth-Sun relationships in East Asia naturally influence weather conditions, including typhoons (Geo/C); and
+WG.29B	identify major landforms, including the Gobi Desert, the Tibetan Plateau, the Korean Peninsula, the Japanese Archipelago, and Mount Fuji (Geo/C).
+## WG.30 East Asia. The student understands the population geography of East Asia. The student is expected to:
+WG.30A	describe human or physical features that influence the size and distribution of settlements in East Asia, including arable land and the high-speed rail (H, G/Civ, Geo/C);
+WG.30B	analyze push-pull factors that affect human migration patterns in East Asia, including oppression experienced by people living under communist regimes in North Korea and economic opportunity (H, G/Civ, E); and
+WG.30C	explain how China's one-child policy used government authority to restrict family size and to affect birth rates (G/Civ, Geo/C).
+## WG.31 East Asia. The student understands the economic and political geography of East Asia. The student is expected to:
+WG.31A	explain East Asia's role in the global economy, including automobile and technology manufacturing and global supply chains (E); and
+WG.31B	explain the role of physical and human geography in territorial conflicts, including the disputes over territorial claims in the South China Sea (G/Civ, Geo/C).
+## WG.32 East Asia. The student understands the cultural geography of East Asia. The student is expected to:
+WG.32A	explain how cultural convergence in East Asia was influenced by trade, including the core tenets of Confucianism and the Hanzi Writing System (H, Geo/C);
+WG.32B	explain how cultural divergence was influenced by differing political systems, including differences between China and Taiwan and differences between North and South Korea (H, G/Civ, Geo/C); and
+WG.32C	analyze visual sources to identify components of cultural landscape, including the Great Wall of China, the Forbidden City, and cityscapes (H, Geo/C).
+## WG.33 Russia and the Republics. The student understands the physical geography and human environment interaction of Russia and the republics. The student is expected to:
+WG.33A	identify major landforms or biomes, including the Siberian tundra, the Nomadic Steppe, Ural Mountains, Lake Baikal, West Siberian Plain, and the Volga River (Geo/C); and
+WG.33B	explain how human ingenuity has helped people adapt to the environment in Russia and the republics, including permafrost engineering, the Trans-Siberian Railroad, and Aral Sea restoration (H, Geo/C, E).
+## WG.34 Russia and the Republics. The student understands the population geography of Russia and the republics. The student is expected to:
+WG.34A	describe features that influence the size and distribution of settlements in Russia or the republics, including government policies and inhospitable climate (G/Civ, Geo/C);
+WG.34B	explain the effects of innovation on patterns of human settlement in Russia or the republics, including the Trans-Siberian Railroad and pylon construction in permafrost zones (H, Geo/C);
+WG.34C	analyze push-pull factors that affect human migration patterns, including economic stagnation and opportunities (G/Civ, E); and
+WG.34D	explain how international and internal boundaries shape the spatial organization of Russia and its republics through territorial and resource control (Geo/C).
+## WG.35 Russia and the Republics. The student understands the economic and political geography of Russia and the republics. The student is expected to
+WG.35	compare primary, secondary, tertiary, or quaternary economic activities, including military development and defense manufacturing, in Russia or the republics with those in the United States (H, G/Civ, E).
+## WG.36 Russia and the Republics. The student understands the cultural geography of Russia and the republics. The student is expected to:
+WG.36A	explain cultural convergence, including shared Soviet era experiences and Cold War history (H, Geo/C); and
+WG.36B	analyze visual sources to identify components of cultural landscape, including the Kremlin, Red Square, St. Basil's Cathedral, and Moscow City (H, Geo/C).
+## WG.37 Europe. The student understands the physical geography and human environment interaction of Europe. The student is expected to:
+WG.37A	identify major landforms, including the Alps, the Scottish Highlands, The Pyrenees, the Rhine River, The Danube River, Norwegian Fjords, and the Greek Archipelago (Geo/C);
+WG.37B	explain how human ingenuity has helped people adapt to the environment in Europe, including the polder system and river restoration (Geo/C, E); and
+WG.37C	explain the effects of reducing nuclear energy in Europe, including increased reliance on imported natural gas, higher energy costs, deindustrialization, and loss of manufacturing as manufacturing moves to countries with lower environmental and human rights standards (Geo/C, E).
+## WG.38 Europe. The student understands the population geography of Europe. The student is expected to:
+WG.38A	describe features, including industrial corridors and access to major rivers, that influence the size and distribution of settlements in Europe (G/Civ, Geo/C);
+WG.38B	explain the effects of innovation on connections between places, including the Channel Tunnel and high-speed rail networks (H, Geo/C); and
+WG.38C	analyze push-pull factors that affect human migration patterns in Europe, including the high cost of urban living and economic opportunities (G/Civ, E).
+## WG.39 Europe. The student understands the economic and political geography of Europe. The student is expected to
+WG.39	identify the primary, secondary, tertiary, or quaternary economic activities of Europe, including tourism and high-tech manufacturing (E).
+## WG.40 Europe. The student understands the cultural geography of Europe. The student is expected to:
+WG.40A	explain how cultural convergence was influenced by migration and trade, including Hellenistic culture and shared cultural traditions influenced by Christianity, the Hebrew Scriptures (Old Testament), and the New Testament (Geo/C, E);
+WG.40B	explain the cultural divergence in Europe, including linguistic sovereignty (H, Geo/C); and
+WG.40C	analyze visual sources of Europe to identify components of cultural landscape, including architecture, land use, signage, public art, monuments, and place names (Geo/C).
+## § 113.32 - Psychology (One-Half Credit), Adopted 2026
+## 113.32(c)(5) Social studies instruction should emphasize the acquisition of historical, geographic, economic, and civic knowledge while using social studies skills to strengthen understanding of significant people, places, events, ideas, and institutions. Where appropriate, skills should include:
+113.32(c)(5)(A)	construct and defend an evidence-based argument about a psychological concept backed by evidence and use reasoning to connect evidence to the claim (G/Civ, S);
+113.32(c)(5)(B)	engage in civil discourse about psychological topics, including those with multiple perspectives (G/Civ, Geo/C, S);
+113.32(c)(5)(C)	interpret psychological research and evaluate the extent to which research findings can be generalized across populations (S); and
+113.32(c)(5)(D)	analyze how cultural, historical, and social context influences the development and interpretation of psychological theories and research findings (H, Geo/C, S).
+## 113.32(d)(1) Origins of Psychology and Major Modern Psychological Theories. The student understands the origins of psychology and major psychological theories. The student is expected to:
+113.32(d)(1)(A)	identify and compare the concept of the soul in ancient Scriptures, including the Hebrew Bible, the Egyptian Book of the Dead, the Vedas, and the Buddhist Pali Canon (H, Geo/C, S);
+113.32(d)(1)(B)	identify the unique contributions of foundational psychology, including Ivan Pavlov, Wilhelm Wundt, Sigmund Freud, and William James, and their unique contributions (H);
+113.32(d)(1)(C)	identify the effects of the cognitive revolution in psychology (H, S); and
+113.32(d)(1)(D)	explain the computational theory of mind and criticisms of this theory (Geo/C, S).
+## 113.32(d)(2) Psychological Research. The student understands the methods and role of psychological research. The student is expected to:
+113.32(d)(2)(A)	describe basic methods of social scientific reasoning and compare the characteristics of qualitative and quantitative psychological research (S);
+113.32(d)(2)(B)	explain the difference between correlation and causation when interpreting psychological research (S);
+113.32(d)(2)(C)	identify standards of the American Psychological Association (APA) for ethical decision making in relation to the collection, storage, and use of psychological data (H, G/Civ, S);
+113.32(d)(2)(D)	interpret mean, median, and mode as measures of central tendency and range and standard deviation as dispersion to create and answer questions and demonstrate understanding of the information gathered (S);
+113.32(d)(2)(E)	explain how false positives, statistical error, publication bias, and confirmation bias contribute to the replication crisis and affect the reliability of research conclusions (S); and
+113.32(d)(2)(F)	identify major subfields of psychology and describe career opportunities related to psychology in a free enterprise system (G/Civ, Geo/C, E, S).
+## 113.32(d)(3) Biological Basis of Psychology. The student understands the biological basis of psychology. The student is expected to:
+113.32(d)(3)(A)	describe the structure and function of the central and peripheral nervous systems and explain how the nervous system influences behavior and psychological development (Geo/C, S);
+113.32(d)(3)(B)	describe the structure and function of the endocrine system and explain how the endocrine system influences behavior and psychological development (Geo/C, S);
+113.32(d)(3)(C)	describe empirical methods of evolutionary psychology by comparing the characteristics of qualitative and quantitative psychological research (H, S); and
+113.32(d)(3)(D)	analyze psychological mechanisms, including preferences, fear, cooperation, jealousy, and patriotism, as products of natural selection (Geo/C, S).
+## 113.32(d)(4) Philosophical Psychology. The student understands major ideas of philosophical psychology. The student is expected to:
+113.32(d)(4)(A)	compare Plato's and Aristotle's theories of the soul (H, G/Civ, Geo/C, S);
+113.32(d)(4)(B)	explain the concept of freedom of the will as it relates to liberty and American patriotism (H, G/Civ, Geo/C, S); and
+113.32(d)(4)(C)	analyze how the United States Declaration of Independence and "What to a Slave is the Fourth of July?" address liberty and patriotism in America (H, G/Civ, Geo/C, S).
+## 113.32(d)(5) The Five Senses, Perception, and Cognition. The student understands the role of the five senses, perception, and cognition in psychology. The student is expected to:
+113.32(d)(5)(A)	explain the processes of sensation and perception in relation to real world experiences (Geo/C, S);
+113.32(d)(5)(B)	explain cognition processes of memory, language development, and language acquisition (Geo/C, S); and
+113.32(d)(5)(C)	identify states and levels of consciousness, including wakefulness, sleep, and dreaming (S).
+## 113.32(d)(6) Development, Learning, and Intelligence. The student understands the role of development, learning, and intelligence in psychology. The student is expected to:
+113.32(d)(6)(A)	analyze the nature versus nurture debate (Geo/C, S);
+113.32(d)(6)(B)	summarize Jean Piaget's theory of cognitive development (H, S);
+113.32(d)(6)(C)	summarize Erik Erikson's stages of psychosocial development (H, Geo/C, S);
+113.32(d)(6)(D)	explain principles of operant and classical conditioning and the principles of social learning (S); and
+113.32(d)(6)(E)	define intelligence and evaluate its measurements, including qualitative and quantitative psychological research (Geo/C, S).
+## 113.32(d)(7) Personality, Motivation, and Emotion. The student understands the role of personality, motivation, and emotion in psychology. The student is expected to:
+113.32(d)(7)(A)	define the concept of personality (Geo/C, S);
+113.32(d)(7)(B)	compare the theories of personality, including psychodynamic, trait, humanistic, and sociocultural (Geo/C, S);
+113.32(d)(7)(C)	evaluate personality assessment tools based on evidence from qualitative and quantitative psychological research (Geo/C, S);
+113.32(d)(7)(D)	compare current theories of motivation, including Maslow's Hierarchy of Needs and Drive Reduction Theory (H, Geo/C, S); and
+113.32(d)(7)(E)	compare current theories of emotion, including James-Lange Theory and Two-Factor Theory (H, Geo/C, S).
+## 113.32(d)(8) Health, Wellness, and the Mind. The student understands the role of health and wellness of the mind. The student is expected to:
+113.32(d)(8)(A)	describe characteristics of common forms of mental illness, including anxiety disorders, depressive disorders, schizophrenia, and bipolar disorders (Geo/C, S);
+113.32(d)(8)(B)	describe common psychiatric treatments used for mental illness, including cognitive behavior therapy, behavioral therapy, psychodynamic therapy, and biomedical treatment (Geo/C, S); and
+113.32(d)(8)(C)	describe the impact of positive psychology on society, including building a sense of belonging through civic engagement in the United States (Geo/C, S).
+## § 113.26 - Applied Personal Financial Literacy (One-Half Credit), Adopted 2026
+## 113.26(d)(1) Fundamental Concepts of Economics Related to PFL. The student understands how foundational economic principles, ethical decision-making, and personal responsibility are essential to personal financial literacy. The student is expected to:
+113.26(d)(1)(A)	identify that individuals have personal responsibility, including financial integrity and accountability for their financial choices and the management of personal finances (E);
+113.26(d)(1)(B)	explain Thomas Sowell's principle that scarcity requires individuals to make trade-offs when allocating resources, including time and money (E, S);
+113.26(d)(1)(C)	explain how Adam Smith's concept of the invisible hand illustrates how free enterprise provides opportunities to earn income, own property, save and invest, and build wealth through voluntary exchange (E); and
+113.26(d)(1)(D)	contrast free enterprise with socialist and communist economic systems, including the concept of socialism as a transitional stage toward communism in Marxist theory, and explain how differences in economic freedom and individual financial decision-making affect private property, freedom of choice, voluntary exchange, and wealth building (G/Civ, E).
+## 113.26(d)(2) Careers, Postsecondary Education, and Earning Potential. The student applies personal interests, career pathways, labor-market conditions, and postsecondary education options to align career decisions with personal goals and financial plans. The student is expected to:
+113.26(d)(2)(A)	identify aptitudes, personal interests, skills, values, and personality traits that align potential career pathways, using labor-market data to analyze supply and demand, income potential employment trends, comparative advantage, and required skills, and identify industries and employers (E, S);
+113.26(d)(2)(B)	identify employment readiness practices, including résumé preparation, interviewing, and professional appearance, for a selected career pathway (E);
+113.26(d)(2)(C)	describe how education, skills, certifications, technical training, and work-based learning influence income opportunities in a free enterprise labor market (E);
+113.26(d)(2)(D)	compare postsecondary education and training pathways by calculating total costs and analyzing potential debt obligations, expected income, employment outlook, and financial trade-offs to determine potential return on investment (E, S);
+113.26(d)(2)(E)	complete a Free Application for Federal Student Aid (FAFSA), Texas Application for State Financial Aid (TAFSA), or financial aid opt-out form and identify when a student may independently complete and submit the forms (E, S);
+113.26(d)(2)(F)	identify the Montgomery Bill and Texas Hazlewood Act as programs that can help eligible veterans and their dependents pay for postsecondary education and training (G/Civ, E); and
+113.26(d)(2)(G)	explain how creative destruction shapes career opportunities and identify how artificial intelligence (AI) is changing the labor market (E).
+## 113.26(d)(3) Personal Financial Planning, Goal Setting, and Decision-Making. The student understands how to apply financial planning, goal setting, and wealth building across the timeline of life to achieve personal goals, financial independence, and a desired future. The student is expected to:
+113.26(d)(3)(A)	describe how completing education, obtaining full-time employment, and delaying marriage and children until adulthood can support financial stability and long-term wealth building (E);
+113.26(d)(3)(B)	explain how saving and investing, delayed gratification, spending decisions, trade-offs, and a growth mindset contribute to building wealth and achieving personal goals (E);
+113.26(d)(3)(C)	estimate the length of retirement using the Social Security actuarial life expectancy data and identify factors, including family longevity and financial needs, that may affect retirement planning (G/Civ, E, S);
+113.26(d)(3)(D)	describe how families can establish shared financial goals and teach children responsible practices related to earning, saving and investing, spending, and giving for wealth building and achieving personal goals (E, S); and
+113.26(d)(3)(E)	develop a one-, five-, and ten-year plan for a desired future and develop specific, measurable, attainable, realistic, and time-based (SMART) financial goals, including target amounts, timelines, and actions for building wealth, needed to achieve long-term financial independence goals (E, S).
+## 113.26(d)(4) Consumer Economics and Financial Decision-Making. The student understands how personal financial literacy practices, consumerism, impulse response, and external pressures affect personal financial decisions and demonstrates the ability to apply strategies for responsible, ethical, and informed financial decision-making in a digital age. The student is expected to:
+113.26(d)(4)(A)	distinguish between needs and wants and explain how marketing influences consumer perceptions of needs and wants (E, S);
+113.26(d)(4)(B)	explain how marketing strategies, including social media influencers, algorithms, fintech platforms, buy now pay later services, and traditional advertising, influence purchasing decisions (Geo/C, E);
+113.26(d)(4)(C)	analyze how repeated marketing exposure, including the seven-touch contact principle of marketing, affects purchasing decisions (Geo/C, E, S); and
+113.26(d)(4)(D)	analyze common financial fraud and identify-theft schemes, including phishing, impersonation for fraudulent investment opportunities, and payment-app fraud, and demonstrate strategies for protecting personal financial information and reporting suspected fraud (E, S).
+## 113.26(d)(5) Earning Income. The student understands how financial inputs, taxes, and income-earning pathways contribute to building wealth and achieving financial goals. The student is expected to:
+113.26(d)(5)(A)	compare traditional forms of employment and contract work, including income variability and sources, taxes, insurance, benefits, and risk (E, S);
+113.26(d)(5)(B)	explain how time is a trade-off in earning income, including paid work and unpaid time required for contract and independent work (E);
+113.26(d)(5)(C)	determine the total value of employment compensation, including wages, employer contributions to health insurance, retirement plans, paid leave, and other benefits, for a selected career pathway and explain how taxes and deductions affect take-home pay (E, S);
+113.26(d)(5)(D)	identify sources of earned income, including wages, salaries, tips, bonuses, commissions, and contract income (E);
+113.26(d)(5)(E)	describe how interest, dividends, royalties, and business income provide regular cash flow from investments (E); and
+113.26(d)(5)(F)	identify the purpose of federal tax documents, including Form W-2, Form W-4, and Forms 1040 and 1099, to determine how net and gross income affect personal financial planning for paying taxes (E, S).
+## 113.26(d)(6) Budgeting: Spending and Planning. The student understands how responsible spending, payment choices, and emergency savings provide a foundation for responsible financial decisions and effective household budgeting. The student is expected to:
+113.26(d)(6)(A)	distinguish between needs, including housing, utilities, food, transportation, insurance, and communication, and wants, including dining out, entertainment, vacations, subscriptions, and other nonessential purchases, when developing a budget (E, S);
+113.26(d)(6)(B)	explain the importance of living below one's means to avoid living paycheck-to-paycheck by controlling expenses, consistently allocating income toward an emergency fund, saving and investing, and debt repayment to reach long-term financial goals (E);
+113.26(d)(6)(C)	describe how budgeting supports saving and investing and increases the time available for compound growth and long-term wealth accumulation (E);
+113.26(d)(6)(D)	explain how the ease and convenience of digital payment methods contribute to spending leaks through frequent, small, or unplanned purchases that reduce the ability to save and build wealth (E);
+113.26(d)(6)(E)	identify the role of the Federal Deposit Insurance Corporation (FDIC) and National Credit Union Administration (NCUA) in protecting deposits at insured financial institutions but not against financial risk (G/Civ, E);
+113.26(d)(6)(F)	develop a timeline that prioritizes a basic emergency fund, paying off high-interest consumer debt, before building a fully funded three- to six-month financial safety net (E, S); and
+113.26(d)(6)(G)	describe the importance of keeping an emergency savings fund liquid and readily accessible by establishing simple savings or money market accounts and replacing funds after they are used (E).
+## 113.26(d)(7) Budgeting: Spending and Planning. The student understands how foundational budgeting principles apply to major household expenses and other financial outputs, economic conditions, financial protections, and personal values to support responsible household financial planning, budgeting, and long-term financial well-being. The student is expected to:
+113.26(d)(7)(A)	develop a plan that demonstrates financial responsibility and follows a budget that allocates net income among needs and wants, saving and investing, giving, and debt repayment based on financial goals and available resources (E);
+113.26(d)(7)(B)	explain the process of obtaining a rental property or mortgage, including lenders or landlords, applications, references, credit checks, contracts, and approval (E, S);
+113.26(d)(7)(C)	compare financial trade-offs of renting property versus owning a home, including down payments and deposits, interest, moving costs, maintenance, and the potential for home values to appreciate and build equity (E, S);
+113.26(d)(7)(D)	explain the importance of limiting housing costs to approximately 25% of net income to preserve the ability to save and invest and achieve financial goals (E);
+113.26(d)(7)(E)	compare total cost and financial trade-offs of purchasing or leasing a vehicle, public transportation, ridesharing, and other alternatives (E, S);
+113.26(d)(7)(F)	explain how financing a depreciating vehicle can limit the ability to save and invest and identify that vehicle-related expenses should be less than 15% of net income (E);
+113.26(d)(7)(G)	explain how inflation, progressive and regressive taxes, supply and demand, geographic location, and interest rates affect household budgets (G/Civ, Geo/C, E, S);
+113.26(d)(7)(H)	explain how household budgets are affected by taxation and spending decisions made by Congress and other levels of government and interest rate decisions made by the Federal Reserve (G/Civ, E);
+113.26(d)(7)(I)	describe the trade-offs in the monthly policy premiums and protection from significant financial loss for having health, auto, renters or homeowners, and life insurance, including the cost of the premiums versus the protection for individuals from significant financial loss and unexpected expenses (E, S);
+113.26(d)(7)(J)	identify the legal and financial consequences of not having insurance, including health, auto, renters, and mortgage insurance (G/Civ, E);
+113.26(d)(7)(K)	explain the importance of estate planning, including wills, beneficiaries, powers of attorney, and health directives, after age 18 to protect assets and direct decisions during incapacity or after death (G/Civ, E);
+113.26(d)(7)(L)	develop a purposeful giving plan that considers time, talents, and monetary donations based on personal values, including biblical principles of stewardship, generosity, and tithing (G/Civ, E, S); and
+113.26(d)(7)(M)	develop a sample monthly and annual household budget that allocates financial inputs and outputs, including net income, expenses, saving and investing, giving, and debt repayment, based on the 50-30-20 rule of budgeting (E, S).
+## 113.26(d)(8) Credit and Debt. The student understands how credit and debt can be used as financial tools and how debt decisions affect financial opportunities, personal responsibility, and long-term wealth building. The student is expected to:
+113.26(d)(8)(A)	describe how credit functions as a financial tool to access opportunities and leverage future income while creating liability and responsibility for repayment (E);
+113.26(d)(8)(B)	compare types of credit, including credit cards, fintech apps, and student loans, based on repayment terms, costs, and risks of default (E, S);
+113.26(d)(8)(C)	compare the trade-offs of acquiring debt to make a purchase versus paying with cash, including interest costs, opportunity cost, and the effect on future financial goals (E, S);
+113.26(d)(8)(D)	explain how annual percentage rates, interest rates, length of term, grace period, and fees affect the total cost of debt (E);
+113.26(d)(8)(E)	identify factors that affect creditworthiness over time, including debt-to-income ratio, payment history, and income (E);
+113.26(d)(8)(F)	analyze the components of a sample credit report and describe how to obtain a credit report and correct potential errors (E, S);
+113.26(d)(8)(G)	compare high-cost and predator lending practices with lower-cost debt options based on interest and other fees, repayment terms, and financial risk and identify why predatory credit should be avoided (E, S);
+113.26(d)(8)(H)	compare debt management strategies, including snowball and avalanche methods, to develop a plan to reduce debt and maintain strong credit (E, S); and
+113.26(d)(8)(I)	describe the financial consequences of debt, including default, collection actions, repossession, foreclosure, and bankruptcy, and identify how excessive debt can limit financial opportunities and long-term wealth creation (G/Civ, E).
+## 113.26(d)(9) Saving and Investing. The student understands how to begin saving and investing and the importance of personal responsibility in achieving phased financial goals, building financial security, and creating long-term wealth. The student is expected to:
+113.26(d)(9)(A)	explain how paying yourself first through consistent saving and investing practices before discretionary spending supports long-term financial goals and wealth building (E);
+113.26(d)(9)(B)	explain the difference between short-term saving and long-term investing to build wealth for retirement (E, S);
+113.26(d)(9)(C)	identify methods for beginning a savings and investment plan, including accounts at financial institutions, finance management companies, and fintech apps (E);
+113.26(d)(9)(D)	identify strategies for making consistent savings contributions, including automatic deposits and payroll deductions (E);
+113.26(d)(9)(E)	identify strategies for building long-term wealth, including saving and investing at least 20% of net income, maximizing employer match contributions, seeking financial guidance, and using tax-advantaged retirement accounts, that support long-term goal setting (E, S);
+113.26(d)(9)(F)	explain how stocks, bonds, mutual funds, exchange-traded funds (EFTs), and other financially traded instruments provide common ways to begin investing and how EFTs and mutual funds can reduce risk through diversification (E);
+113.26(d)(9)(G)	explain when to buy, hold, or sell financially traded instruments, including student-selected ETFs, mutual funds, stocks, and bonds, based on financial data, past performance, risk, and return (E, S);
+113.26(d)(9)(H)	identify tax-advantaged saving and investing strategies used to generate income in retirement, including traditional and Roth retirement plans and Health Savings Accounts (HSAs), and explain how tax-free growth maximizes long-term wealth accumulation (E);
+113.26(d)(9)(I)	explain how starting early, investing consistently, remaining invested through market fluctuation, compound growth, and the Rule of 72 contribute to long-term wealth accumulation (E, S); and
+113.26(d)(9)(J)	describe how age, time horizon, market conditions, and financial goals influence investment decisions and identify personal risk tolerance (E, S).
+## 113.26(d)(10) Advanced Saving and Investing. The student understands financial opportunities for asset diversification and long-term wealth building after establishing a foundation of early saving and investing. The student is expected to:
+113.26(d)(10)(A)	explain how over time as wealth accumulates individuals gain greater opportunities to diversify investments, increase potential returns, and build long-term wealth (E);
+113.26(d)(10)(B)	describe how spreading investments across different types of asset classes reduces risk, mitigates taxation, and supports long-term wealth building (E);
+113.26(d)(10)(C)	compare ways to manage investments, including self-directed investing, automated investment platforms, self-directed custodians, and financial professionals, based on types of fees and investor control (E, S);
+113.26(d)(10)(D)	identify factors when selecting investment services, including fiduciary duty, professional credentials, reputation, and performance history (E);
+113.26(d)(10)(E)	identify methods of investing in different types of real estate, including direct ownership and pooled real estate investments, based on initial investment, tax mitigation, income potential, and risk (E);
+113.26(d)(10)(F)	describe how individuals invest capital in businesses owned by others through private investment or partnerships and identify the potential risks and returns (E);
+113.26(d)(10)(G)	explain how withdrawal rates are used to estimate sustainable retirement investment-income and calculate the approximate portfolio needed to support a desired level of annual retirement income using manual or digital tools (E);
+113.26(d)(10)(H)	describe how eligible individuals can use the Social Security Administration website to estimate future retirement benefits from the federal Social Security program (G/Civ, E, S); and
+113.26(d)(10)(I)	develop a 10-year personal financial plan with annual benchmarks that integrate long-term financial independence goals, career, income, saving and investing, major purchases, and risk management strategies (E, S).
+## 113.26(d)(11) Entrepreneurship and Personal Financial Opportunity. The student understands that entrepreneurship in a free enterprise system rooted in individual initiative and economic liberty can provide opportunities for individuals to create value, assume risk, earn profit, build personal financial stability, and contribute to economic growth through responsible and ethical financial decision-making. The student is expected to:
+113.26(d)(11)(A)	identify how aptitudes, skills, and knowledge create opportunities for innovation through entrepreneurship by using supply and demand to recognize consumer needs and market opportunities for potential products or services (E);
+113.26(d)(11)(B)	explain how principles of personal financial responsibility are necessary to manage scarce resources, control expenses, plan for risk, and operate a successful business (E);
+113.26(d)(11)(C)	describe how entrepreneurs use individual initiative, innovation, private property, and factors of production to respond to supply and demand, solve market problems, create value, assume financial risk, earn profit, and build wealth in a free enterprise system (G/Civ, E);
+113.26(d)(11)(D)	identify that most businesses in Texas are small businesses operated by entrepreneurs and describe how entrepreneurs build wealth by creating jobs, owning private property, and contributing to community prosperity (G/Civ, E, S);
+113.26(d)(11)(E)	identify common federal tax forms used by businesses, including Form W-9 and Form 1099 (G/Civ, E);
+113.26(d)(11)(F)	identify the Limited Liability Company (LLC) as a common business structure for entrepreneurs because it provides limited personal liability, flexible management, and tax flexibility (G/Civ, E);
+113.26(d)(11)(G)	explain the importance of seeking the advice of a lawyer and accountant when making business decisions as an individual or entrepreneur (G/Civ, E);
+113.26(d)(11)(H)	explain how business ownership and multiple income streams through entrepreneurship support personal financial stability, build long-term wealth, and provide opportunities for charitable giving and investment in communities (E, S); and
+113.26(d)(11)(I)	develop a business plan that applies personal financial literacy concepts for a product of service that fills an identified consumer or market need, including goal setting and income projections, budgeting, responsible use of debt, saving and investing, and long-term wealth building (G/Civ, E, S).

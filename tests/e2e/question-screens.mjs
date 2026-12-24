@@ -120,6 +120,43 @@ const rowLook = () => page.evaluate(() => {
   await page.locator('button[data-choice]').first().click(); await page.waitForTimeout(200);
   const fold = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Check answer'); return b ? Math.round(b.getBoundingClientRect().bottom) : 9999; });
   ok('on a 375 by 667 phone Check answer sits above the fold', fold <= 667, fold);
+  // Three whole scenes stand two and one, big enough for a three-year-old to tell a pushing hand from a pulling
+  // one (pass ON, engineer M1): each scene at least 120 wide on a 390 by 844 phone and 100 on a 375 by 667 one, all one size, the third
+  // centered under the two, with Check answer above the fold. Start, stop and turn's three pictures under a picture of their own are read
+  // after these. The plant is the row of three they first stood in, put
+  // back on the last question read, never sooner, since the page keeps the same row for the next question.
+  const scenes = () => page.evaluate(() => { const g = [...document.querySelectorAll('button[data-choice]')].map((x) => x.getBoundingClientRect()); const s = [...document.querySelectorAll('button[data-choice] svg')].map((x) => Math.round(x.getBoundingClientRect().width));
+    const c = [...document.querySelectorAll('button')].find((x) => x.textContent.trim() === 'Check answer'); const mid = (r) => r.left + r.width / 2;
+    return { s, twoAndOne: g.length === 3 && Math.abs(g[0].top - g[1].top) < 2 && g[2].top >= g[0].bottom && Math.abs(mid(g[2]) - (g[0].left + g[1].right) / 2) < 2, check: c ? Math.round(c.getBoundingClientRect().bottom + window.scrollY) : 9999 }; });
+  const scenesRight = (x, least, h) => x.s.length === 3 && x.s.every((w) => w >= least) && Math.max(...x.s) - Math.min(...x.s) <= 1 && x.twoAndOne && x.check <= h;
+  const sceneLooks = []; let scenePlant = null;
+  for (const [w, h, least] of [[390, 844, 120], [375, 667, 100]]) { await page.setViewportSize({ width: w, height: h });
+    for (const [gen, mod] of [['p3-push-told', 'push-and-pull'], ['p3-wx-which', 'what-is-the-weather'], ['p4-wx-next', 'day-night-seasons'], ['p4-wx-season', 'day-night-seasons']]) {
+      await show(gen, 1, mod); const x = await scenes(); sceneLooks.push({ w, gen, ...x, right: scenesRight(x, least, h) });
+    } }
+  await page.evaluate(() => { const b3 = [...document.querySelectorAll('button[data-choice]')]; b3[0].parentElement.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))'; b3[2].style.gridColumn = 'auto'; b3[2].style.width = 'auto'; }); await page.waitForTimeout(100);
+  const rowOfThree = await scenes(); scenePlant = !scenesRight(rowOfThree, 100, 667) && rowOfThree.s.every((v) => v < 100);
+  ok('three scenes to pick from stand two and one, each at least 120 wide on a 390 by 844 phone and 100 on a 375 by 667 one, Check answer above the fold (pass ON; the old row of three, planted, read under 100 wide and was caught)', sceneLooks.length === 8 && sceneLooks.every((x) => x.right) && scenePlant === true, { off: sceneLooks.filter((x) => !x.right), scenePlant });
+  // Three scenes under a picture of their own (Start, stop and turn's start and change banks), read at rest, after a wrong tap and after
+  // a right one (pass ON's round two, C4's S4: round one read the page at rest only, and its second row of scenes had pushed the button
+  // after an answer, Next or See results, under the fold at every size). Two and one at 390 by 844, each at least 120 wide; one row at
+  // 375 by 667, each at least 80, and at 1280 by 800, each at least 120; Check answer, Try again and the button after a right answer all
+  // above the fold, in this theme, the taller one, over six seeds of each bank. The page's own margin is taken off, as the shipped page
+  // has none. The laptop is read first, so the row the plant above left in the page is drawn over. The plant is
+  // round one's layout put back on a short phone: a second row and the picture at its old size.
+  const underLooks = []; let underPlant = null; const margin = await page.evaluate(() => { const was = document.body.style.margin; document.body.style.margin = '0'; return was; });
+  const lowEdge = (names) => page.evaluate((k) => { const b = [...document.querySelectorAll('button')].find((x) => k.includes(x.textContent.trim())); return b ? Math.round(b.getBoundingClientRect().bottom + window.scrollY) : 9999; }, names);
+  const answerIt = async (c) => { await page.locator(`button[data-choice="${c}"]`).click(); await page.waitForTimeout(80); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(350); };
+  for (const [w, h, least, rows] of [[1280, 800, 120, 1], [390, 844, 120, 2], [375, 667, 80, 1]]) { await page.setViewportSize({ width: w, height: h });
+    for (const gen of ['p4-move-start', 'p4-move-change']) for (let seed = 1; seed <= 6; seed++) {
+      const q3 = await show(gen, seed, 'start-stop-turn'); const x = await scenes(); const tops = await page.evaluate(() => new Set([...document.querySelectorAll('button[data-choice]')].map((b) => Math.round(b.getBoundingClientRect().top))).size);
+      await answerIt(q3.choices.find((c) => c !== q3.answer)); const again = await lowEdge(['Try again']); await page.getByRole('button', { name: 'Try again' }).first().click(); await page.waitForTimeout(120);
+      await answerIt(q3.answer); const next = await lowEdge(['Next', 'Next question', 'See results']);
+      underLooks.push({ w, gen, seed, s: x.s, check: x.check, again, next, right: x.s.length === 3 && x.s.every((v) => v >= least) && tops === rows && (rows === 1 || x.twoAndOne) && x.check <= h && again <= h && next <= h });
+      if (w === 375 && gen === 'p4-move-change' && seed === 6) { await page.evaluate(() => { const b3 = [...document.querySelectorAll('button[data-choice]')]; b3[0].parentElement.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))'; b3[2].style.gridColumn = '1 / -1'; const p = document.querySelector('[data-question-picture] svg'); p.setAttribute('width', '164'); }); await page.waitForTimeout(100); underPlant = (await lowEdge(['Next', 'Next question', 'See results'])) > h; }
+    } }
+  await page.evaluate((m) => { document.body.style.margin = m; }, margin);
+  ok('three scenes under a picture of their own keep Check answer, Try again and the button after a right answer above the fold on a 390 by 844 phone, a 375 by 667 one and a 1280 by 800 laptop, two and one at least 120 wide on the taller phone and one row on the others, at least 80 and 120 (pass ON, round two; round one\'s second row, planted, pushed the button under and was caught)', underLooks.length === 36 && underLooks.every((x) => x.right) && underPlant === true, { off: underLooks.filter((x) => !x.right), underPlant });
   await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300);
   // A pattern's shapes are drawn in the color its answers are in (found in pass MH: the row was always green).
   const pq = await show('pp-what-next', 4);

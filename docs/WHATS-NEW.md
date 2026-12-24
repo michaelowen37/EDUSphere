@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 23, 2026 (four new pre-K science lessons, and a standards map that shows what is left)
+
+- Four new pre-K lessons are about science. In Push and pull, three-year-olds learn that a push moves a thing away from you and a pull brings it toward you, and in What is the weather? they look at sunny, cloudy, rainy, windy and snowy days and learn what is just right for the weather, like an umbrella for the rain. In Start, stop and turn, four-year-olds find out what makes a ball start, stop or come back, and in Day, night and the seasons they learn that day and night take turns and that spring, summer, fall and winter come in order.
+- Every one of those lessons ends with something to try for real with a grown-up, like rolling a ball to each other or looking out of a window to tell what the weather is today. Each lesson also comes with a short story, and four new Wonder questions ask things like whether you can push something without touching it.
+- The standards map now lists what we have not taught yet as well as what we have. For each subject and grade from kindergarten to grade 12, it shows Texas's content standards in the state's own words, and a standard with no lesson says "Not yet covered". No lesson was taken away. You can simply see what is still to come. Social studies follows the state's newest standards, most of them adopted in 2026, and the map says when Texas classrooms start using them.
+- The map also says which standards a lesson teaches in part, and the source line at the foot of the lesson says which part. We read every lesson again beside the states' own words, so some standards now say in part, and a few say "Not yet covered". You can show only what is taught or only what is not yet covered, and print one grade at a time. We also fixed the Print this report button, which now prints every course and lesson, even when that part of the page is folded.
+
 ## December 21, 2026 (eleven new pre-K lessons about time, graphs, adding, shapes, shadows and the sky)
 
 - Six new pre-K math lessons are here. Three-year-olds learn Now, next and later, and four-year-olds learn Morning and afternoon: morning comes before lunch, and afternoon comes after it. In Our class graph and Reading a picture graph, each friend gets one picture in the row of the animal they like best, and your child counts the pictures in each row to find which row has more, and at four, which row has the most. Four-year-olds also learn Adding to and Taking away with up to five ducks and birds, counting them all when more come and counting only the ones left when some go away.

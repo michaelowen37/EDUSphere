@@ -1,5 +1,7 @@
 # TEKS codes: verified
 
+Since pass ON (December 23, 2026) the codes are held by tests, not by this page. Every Texas standard outside pre-K that a plan names is kept word for word in docs/standards (its README says where each file came from), tools/teks-pdf-check.mjs reads those files against TEA's own PDFs, and tests/coverage.test.mjs fails on a row or a lesson's sources line that says anything else. Social studies names the TEKS Adopted 2026 (19 TAC §§113.1 to 113.6, 113.21 to 113.28 and 113.32), and high school Economics §113.31, Adopted 2022, the newest it has. What stands below is the record of the September 2026 reading of the 2022 text, kept as history: its section numbers and codes are no longer the ones the app cites.
+
 Every history standard now cites a knowledge-statement number checked against the Texas Education Agency's currently effective text (19 TAC Chapter 113, Subchapters A, B and C, August 2024 update, "Adopted 2022"), read on 2026-09-15:
 
 - Subchapter A, Elementary: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch113a.pdf (K, 1, 2, 3)

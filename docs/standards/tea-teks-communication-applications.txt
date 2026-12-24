@@ -1,0 +1,55 @@
+# Source: Texas Essential Knowledge and Skills for English Language Arts and Reading, Communication Applications (19 TAC §110.58)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch110c.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted to be effective September 1, 1998, amended August 22, 2011 (its Source line); no newer edition adopted
+# Read: 2026-12-22
+# Notes: (1) How it was read: every section's knowledge and skills was read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A), (i); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Read a second way: the same sections were downloaded whole from Cornell Law School's Legal Information Institute (www.law.cornell.edu/regulations/texas/), parsed by its page's own markup, and compared line by line: every line agrees word for word. (4) tools/teks-pdf-check.mjs finds every line here in TEA's PDF and every stretch of each section's knowledge and skills in some line here. (5) The knowledge and skills are subsection (b).
+# Section: 19 Tex. Admin. Code § 110.58 - Communication Applications (One-Half Credit) (The provisions of this §110.58 adopted to be effective September 1, 1998, 22 TexReg 7549; amended to be effective August 22, 2011, 35 TexReg 3261)
+## § 110.58 - Communication Applications (One-Half Credit)
+## 110.58(b)(1) Communication process. The student demonstrates knowledge of various communication processes in professional and social contexts. The student is expected to:
+110.58(b)(1)(A)	explain the importance of effective communication skills in professional and social contexts;
+110.58(b)(1)(B)	identify the components of the communication process and their functions;
+110.58(b)(1)(C)	identify standards for making appropriate communication choices for self, listener, occasion, and task;
+110.58(b)(1)(D)	identify the characteristics of oral language and analyze standards for using informal, standard, and technical language appropriately;
+110.58(b)(1)(E)	identify types of nonverbal communication and their effects;
+110.58(b)(1)(F)	recognize the importance of effective nonverbal strategies such as appearance, a firm handshake, direct eye contact, and appropriate use of space and distance;
+110.58(b)(1)(G)	identify the components of the listening process;
+110.58(b)(1)(H)	identify specific kinds of listening such as critical, deliberative, and empathic;
+110.58(b)(1)(I)	recognize the importance of gathering and using accurate and complete information as a basis for making communication decisions;
+110.58(b)(1)(J)	identify and analyze ethical and social responsibilities of communicators; and
+110.58(b)(1)(K)	recognize and analyze appropriate channels of communication in organizations.
+## 110.58(b)(2) Interpersonal. The student uses appropriate interpersonal communication strategies in professional and social contexts. The student is expected to:
+110.58(b)(2)(A)	identify types of professional and social relationships, their importance, and the purposes they serve;
+110.58(b)(2)(B)	employ appropriate verbal, nonverbal, and listening skills to enhance interpersonal relationships;
+110.58(b)(2)(C)	use communication management skills to develop appropriate assertiveness, tact, and courtesy;
+110.58(b)(2)(D)	use professional etiquette and protocol in situations such as making introductions, speaking on the telephone, and offering and receiving criticism;
+110.58(b)(2)(E)	send clear and appropriate requests, provide clear and accurate directions, ask appropriate and purposeful questions, and respond appropriately to the requests, directions, and questions of others;
+110.58(b)(2)(F)	participate appropriately in conversations;
+110.58(b)(2)(G)	communicate effectively in interviews;
+110.58(b)(2)(H)	identify and use appropriate strategies for dealing with differences, including gender, ethnicity, and age; and
+110.58(b)(2)(I)	analyze and evaluate the effectiveness of one's own and others' communication.
+## 110.58(b)(3) Group communication. The student communicates effectively in groups in professional and social contexts. The student is expected to:
+110.58(b)(3)(A)	identify kinds of groups, their importance, and the purposes they serve;
+110.58(b)(3)(B)	analyze group dynamics and processes for participating effectively in groups;
+110.58(b)(3)(C)	identify and analyze the roles of group members and their influence on group dynamics;
+110.58(b)(3)(D)	demonstrate understanding of group roles and their impact on group effectiveness;
+110.58(b)(3)(E)	use appropriate verbal, nonverbal, and listening skills to promote group effectiveness;
+110.58(b)(3)(F)	identify and analyze leadership styles;
+110.58(b)(3)(G)	use effective communication strategies in leadership roles;
+110.58(b)(3)(H)	use effective communication strategies for solving problems, managing conflicts, and building consensus in groups; and
+110.58(b)(3)(I)	analyze the participation and contributions of group members and evaluate group effectiveness.
+## 110.58(b)(4) Presentations. The student makes and evaluates formal and informal professional presentations. The student is expected to:
+110.58(b)(4)(A)	analyze the audience, occasion, and purpose when designing presentations;
+110.58(b)(4)(B)	determine specific topics and purposes for presentations;
+110.58(b)(4)(C)	research topics using primary and secondary sources, including electronic technology;
+110.58(b)(4)(D)	use effective strategies to organize and outline presentations;
+110.58(b)(4)(E)	use information effectively to support and clarify points in presentations;
+110.58(b)(4)(F)	prepare scripts or notes for presentations;
+110.58(b)(4)(G)	prepare and use visual or auditory aids, including technology, to enhance presentations;
+110.58(b)(4)(H)	use appropriate techniques to manage communication apprehension, build self-confidence, and gain command of the information;
+110.58(b)(4)(I)	use effective verbal and nonverbal strategies in presentations;
+110.58(b)(4)(J)	make group presentations to inform, persuade, or motivate an audience;
+110.58(b)(4)(K)	make individual presentations to inform, persuade, or motivate an audience;
+110.58(b)(4)(L)	participate in question-and-answer sessions following presentations;
+110.58(b)(4)(M)	apply critical-listening strategies to evaluate presentations; and
+110.58(b)(4)(N)	evaluate effectiveness of his/her own presentation.

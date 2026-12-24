@@ -37072,6 +37072,27 @@ const PP6T_OUTCOMES = { a3: 'engages in pretend play by imitating actions, roles
       animal: [0.86, (q) => (!pages(q) ? q.answer : isYn(q) ? null : q.choices.filter((c) => pp6tAnimal(bare(c)) === animal(q))), (q) => (pages(q) ? q.answer : null)], 'no steps': [0.62, (q) => (/^(?:next|stop)$/.test(g(q)) ? null : q.answer), (q) => (g(q) === 'next' ? q.answer : null)], 'look it up': [0.45, (q) => (g(q) === 'how' ? 'stage:read' : /^(?:next|stop)$/.test(g(q)) ? q.answer : null), (q) => (pages(q) || g(q) === 'how' ? q.answer : null)] } });
   ok(`Look it up together holds its rules (pass PP, engineer PB3): ${pp6tSay(r)}`, r.ok, r.detail);
 })(); }
+{ await (async () => {
+  // No bank id is written twice (pass PP, fixer FB; the reader RB1 found p3-music-which and p3-music-yesno given to two lessons by two engineers).
+  // In plain terms: every bank of questions has a name, and the banks are added to one table block by block all through logic.mjs. Where two
+  // blocks use one name, the later one takes the earlier one's place without a word, and a lesson asks another lesson's questions. The running
+  // app cannot show it, since only one of the two is left, so this reads the source: every quoted name before a bank's function, in the table
+  // itself and in each block that adds to it. Names that a maker builds from a prefix (MADE) are not written out, so they are not read here.
+  const MADE = /^(?:k5|k10|pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy)-/;
+  const BANK = /(?:^\s*|[{,]\s*)(['"])([a-z0-9][a-z0-9-]*)\1\s*:\s*(?=\(\s*\w*\s*\)\s*=>|\w+\s*=>|function\b|[A-Za-z_]\w*(?:\([^()]*\))?\s*(?:,|$|\}))/g;
+  const read = (text) => { const at = new Map(); let inside = false; text.split('\n').forEach((line, i) => { if (/^(?:export const GENERATORS = |Object\.assign\(GENERATORS, )\{/.test(line)) inside = true;
+    if (inside) for (const m of line.replace(/^\s*\/\/.*/, '').matchAll(BANK)) at.set(m[2], [...(at.get(m[2]) || []), i + 1]); if (/^\}\)?;/.test(line) || /^Object\.assign.*\}\);\s*$/.test(line)) inside = false; }); return at; };
+  const twice = (at) => [...at].filter(([, lines]) => lines.length > 1).map(([id, lines]) => `${id} (lines ${lines.join(' and ')})`);
+  const SRC = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8'); const at = read(SRC); const found = twice(at);
+  // The reader itself: a bank a lesson uses that it did not read, and no maker made, would be a block it is blind to.
+  const blind = [...new Set(L.COURSES.flatMap((c) => c.modules).flatMap((m) => m.generators || []))].filter((g) => !at.has(g) && !MADE.test(g));
+  // Planted: the pass's own mistake in a block at the end, on one line and on many, and one name given twice in one block; and two near misses,
+  // the name in a comment and the name as a value, which are not banks.
+  const again = (add) => twice(read(`${SRC}\n${add}\n`)).length;
+  const plants = [again("Object.assign(GENERATORS, { 'p3-music-which': (rng) => pp5Which(rng) });"), again("Object.assign(GENERATORS, {\n  'zz-new': (rng) => zz(rng), 'p3-music-which': (rng) => pp5Which(rng),\n});"), again("Object.assign(GENERATORS, {\n  'zz-new': (rng) => zz(rng),\n  'zz-new': (rng) => zz(rng),\n});")];
+  const nears = [again("Object.assign(GENERATORS, {\n  // 'p3-music-which': (rng) => pp5Which(rng),\n  'zz-new': (rng) => zz(rng),\n});"), again("const zz = { 'p3-music-which': (rng) => 1 };")];
+  ok(`no bank id is written twice in logic.mjs, where the later bank would quietly take the earlier one's place (pass PP): ${at.size} ids read`, at.size >= 2500 && !found.length && !blind.length && plants.every((n) => n === 1) && nears.every((n) => n === 0), JSON.stringify({ found: found.slice(0, 8), blind: blind.slice(0, 8), plants, nears }));
+})(); }
 // Ask a question and Ask about what you see hold their rules (pass OO, engineer EA2; oo2tLesson's two blocks below, in PREK_DERIVE's own
 // tables, OO2T_). In plain terms: a lesson about asking must never call a telling sentence a question, give an asking word the wrong
 // meaning or say a picture shows what it does not, so every explanation and every reason is read whole by a pattern of this test's own

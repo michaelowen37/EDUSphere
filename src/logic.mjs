@@ -17898,7 +17898,10 @@ function COUNTING_MODULES() { return [
       // one picture for each thing so the graph outlives the things, and the conclusions a five-year-old draws are more,
       // fewer, the same, how many in each row, how many in all, how many more, and the most and fewest of three rows. Since pass QQ
       // (engineer KC8) a line says one of them at a time, matching the rows and counting on among them, and the last is a turn with a grown-up.
-      paragraphs: ['After we sort things and count them, we can show the counts in a graph. A graph lets you see which group has more without counting again. First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square. The balls go in one row and the teddy bears in another, both rows starting at the same end, so you can see which row is longer. With one thing in each square, the row that reaches farther has more.', 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear. The graph stays even after the toys are put away.', 'A graph answers questions. How many balls? Three. Which has fewer? The bears, because two is fewer than three. There is one more ball than bears, because three is one more than two. How many toys in all? Three and two make five.', 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day. The sunny row is the longest, so sunny days were the most, and snowy days were the fewest.'],
+      // Its fix round (fixer FQ3, RQ3's S17 and S18) steps past pre-K 4's Reading a picture graph, which already reads a row's count and the row
+      // with the most: here a child turns a tray of shapes into its graph, doubts a graph that fools the eye, says how many fewer, adds three
+      // rows, and draws a conclusion that takes two facts. The graphs of shapes are the tray's own drawing (kind sorted, qq8GraphRead).
+      paragraphs: ['After we sort things and count them, we can show the counts in a graph. A graph lets you see which group has more without counting again. First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square. The balls go in one row and the teddy bears in another, both rows starting at the same end, so you can see which row is longer. With one thing in each square, the row that reaches farther has more.', 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear. The graph stays even after the toys are put away.', 'A graph answers questions. How many balls? Three. Which has fewer? The bears, because two is fewer than three. There is one fewer bear than balls, because one ball has no partner. How many toys in all? Three and two make five.', 'A graph can fool us. If one row starts farther along, or its pictures are bigger, that row looks longer than it is. We can trust a graph whose rows start at the same line, with every picture the same size.', 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day. The sunny row is the longest, so sunny days were the most, and snowy days were the fewest.'],
       keyIdea: 'A real-object graph puts one real thing in each same-size square, in rows. A picture graph draws one picture for each thing. With one thing in each same-size space, the longer row has more.',
       example: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }], caption: 'Three balls and two teddy bears. The ball row is longer, so there are more balls.' },
       script: [
@@ -17906,19 +17909,23 @@ function COUNTING_MODULES() { return [
         { say: 'First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'The balls go in one row and the teddy bears in another. Both rows start at the same end, so you can see which row is longer.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'With one thing in each square, the longer row has more, and the shorter row has fewer. The ball row reaches farther, so there are more balls. The teddy bear row stops sooner.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'A graph answers questions. How many balls are there? Count the ball row. One, two, three. How many teddy bears are there? One, two.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'How many more balls than teddy bears are there? Match them, one ball with one bear. One ball has no partner, so there is one more ball.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'How many fewer teddy bears than balls are there? Match them, one bear with one ball. One ball has no partner, so there is one fewer bear, and there is one more ball.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'How many toys are there in all? In all means both rows together. Start with the three balls, and count on for the bears. Four, five. That makes five toys in all.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
         { say: 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'When the real balls and bears are put away, the real-object graph is gone. The picture graph is still there.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'When the real balls and bears are put away, the real-object graph is gone. What kind of graph is still there? A picture graph, because it is drawn.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'Zara has a tray of circles and squares, and she wants a picture graph. How many pictures go in the circle row? Count the circles. One, two, three, four. The square row gets two.', show: { kind: 'sorted', show: 'bc.ys.bc.bc.ys.bc' } },
+        { say: 'Which graph shows Zara\'s circles and squares? The top one, with four circles and two squares. The bottom one has the numbers turned around.', show: { kind: 'pair', stack: true, a: { kind: 'sorted', show: 'graph.bc4.ys2', size: 180 }, b: { kind: 'sorted', show: 'graph.bc2.ys4', size: 180 } } },
+        { say: 'Look out! This square row starts farther along, so it only looks longer. Are there more circles or more squares? Count each row. More circles, because four is more than three.', show: { kind: 'sorted', show: 'graph.bc4.ys3o2' } },
+        { say: 'Which graph can we trust? The top one. Its circles and squares start at the same line, and they are all the same size. The bottom one has bigger squares, so its ends can fool us.', show: { kind: 'pair', stack: true, a: { kind: 'sorted', show: 'graph.bc4.ys3', size: 180 }, b: { kind: 'sorted', show: 'graph.bc4.ys3g', size: 180 } } },
         { say: 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
-        { say: 'The sunny row is the longest, so sunny days were the most. The snowy row is the shortest, so snowy days were the fewest.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
+        { say: 'How many days are there in all? Start with the four sunny days, and count on through the other two rows. Five, six, seven. That makes seven days in all.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
+        { say: 'What does this graph tell us? The sunny row is the longest, and the snowy row is the shortest. Sunny days were the most, and snowy days were the fewest.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
         { say: 'Your turn. Sort some toys with a grown-up, and line them up in rows that start at the same end. Then say which row has more, and how many there are in all.', show: { kind: 'picto', rows: [{ icon: 'block', count: 4 }, { icon: 'ball', count: 3 }] } },
       ],
       pictures: [{ serial: 'P44', step: 1, alt: 'Two rows of toys on a mat of same-size squares, one toy in each square, three balls in one row and two teddy bears in a shorter row, both rows starting at the same edge' }],
     },
-    sources: ['Aligned with Texas TEKS K.8B in part (use data to create real-object and picture graphs; this lesson teaches how a real-object graph and a picture graph are made, one thing or one picture for each, and leaves out making one) and K.8C (draw conclusions from real-object and picture graphs), and Common Core 1.MD.C.4 (organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another), which Common Core places in grade 1.'],
-    generators: ['kg-which-more', 'kg-how-many', 'kg-in-all', 'kg-most-three', 'kg-make-graph'],
+    sources: ['Aligned with Texas TEKS K.8B in part (use data to create real-object and picture graphs; this lesson teaches how a real-object graph and a picture graph are made, one thing or one picture for each, and choosing the graph that shows a tray of shapes, and leaves out the child making a graph of their own) and K.8C (draw conclusions from real-object and picture graphs), and Common Core 1.MD.C.4 (organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another), which Common Core places in grade 1.'],
+    generators: ['kg-show-graph', 'kg-which-more', 'kg-how-many', 'kg-in-all', 'kg-most-three', 'kg-make-graph'],
   },
 ]; }
 
@@ -56057,21 +56064,34 @@ const qq8Laid = (up) => (up ? 'tower' : 'ribbon');
 // shape's letter and, where sizes differ, g for a big one or l for a little one; a dot stands between two things and a plus between two trays.
 const QQ8_COLOR = { r: 'red', b: 'blue', y: 'yellow' }; const QQ8_SHAPE = { c: 'circle', s: 'square', t: 'triangle' }; const QQ8_SIZE = { g: 'big', l: 'little' };
 export const qq8SortRead = (token) => { const groups = String(token).split('+').map((g) => g.split('.'));
-  return groups.length <= 4 && groups.every((g) => g.length <= 6 && g.every((t) => /^[rby][cst][gl]?$/.test(t))) ? groups.map((g) => g.map((t) => ({ colour: QQ8_COLOR[t[0]], shape: QQ8_SHAPE[t[1]], size: t[2] ? QQ8_SIZE[t[2]] : null }))) : null; };
+  return groups.length <= 4 && groups.every((g) => g.length <= (groups.length === 1 ? 8 : 6) && g.every((t) => /^[rby][cst][gl]?$/.test(t))) ? groups.map((g) => g.map((t) => ({ colour: QQ8_COLOR[t[0]], shape: QQ8_SHAPE[t[1]], size: t[2] ? QQ8_SIZE[t[2]] : null }))) : null; };
+// A picture graph of sorted shapes (pass QQ's fix round, fixer FQ3; a tile is sorted:graph.bc4.ys3o2). In plain terms: after the word graph each
+// part is one row, a color's letter, a shape's letter and how many, one picture for each shape. o2 starts the row two squares along from the
+// line, and g draws the row's squares half as big again, the two ways a graph fools the eye. A row never runs past six squares.
+const QQ8_ACROSS = 6; const QQ8_BIG = 1.5;
+export const qq8GraphRead = (token) => { const m = /^graph\.(.+)$/.exec(String(token)); if (!m) return null;
+  const rows = m[1].split('.').map((r) => { const p = /^([rby])([cst])([1-6])(?:o([1-3]))?(g)?$/.exec(r); return p ? { colour: QQ8_COLOR[p[1]], shape: QQ8_SHAPE[p[2]], count: Number(p[3]), late: Number(p[4] || 0), big: !!p[5] } : null; });
+  return rows.length >= 2 && rows.length <= 3 && rows.every((r) => r && r.late + r.count * (r.big ? QQ8_BIG : 1) <= QQ8_ACROSS) ? rows : null; };
+// Where each square and each shape of a graph sits: every row against one dark line on the left, unless it starts late.
+const qq8GraphScene = (rows) => { const cell = 24; const pad = 6; const gap = 5; const boxes = []; const pieces = []; let y = pad;
+  for (const [k, r] of rows.entries()) { const s = cell * (r.big ? QQ8_BIG : 1); for (let i = 0; i < r.count; i += 1) { const x = pad + r.late * cell + i * s; boxes.push({ x, y, s }); pieces.push({ colour: r.colour, shape: r.shape, size: null, group: k, s: s - 5, x: x + 2.5, y: y + 2.5 }); } y += s + gap; }
+  const w = QQ8_ACROSS * cell + 2 * pad; const h = y - gap + pad; return { w, h, trays: [{ x: 0, w }], boxes, line: { x: pad, y1: pad - 3, y2: h - pad + 3 }, pieces }; };
 const qq8Tok = (x) => `${x.colour[0]}${x.shape[0]}${x.size ? (x.size === 'big' ? 'g' : 'l') : ''}`;
 const qq8Trays = (groups) => groups.map((g) => g.map(qq8Tok).join('.')).join('+');
 // Where every tray and every shape sits. All the trays of a picture are one size, so a tray's room never tells which holds more: one row for
 // one or two things a tray, two rows for more, and four across where nothing is sorted yet. A cell is 26 units, a big shape or a plain one fills
 // it, and a little one is about half as wide.
-export const qq8SortScene = (token) => { const groups = qq8SortRead(token); if (!groups) return null; const most = Math.max(...groups.map((g) => g.length));
+export const qq8SortScene = (token) => { const rows = qq8GraphRead(token); if (rows) return qq8GraphScene(rows); const groups = qq8SortRead(token); if (!groups) return null; const most = Math.max(...groups.map((g) => g.length));
   const cols = groups.length === 1 ? Math.min(most, 4) : most <= 2 ? most : most <= 4 ? 2 : 3; const rows = Math.ceil(most / cols); const cell = 26; const pad = 5; const gap = 8;
   const w = cols * cell + 2 * pad; const h = rows * cell + 2 * pad;
   return { w: groups.length * (w + gap) - gap, h, trays: groups.map((_, g) => ({ x: g * (w + gap), w })),
     pieces: groups.flatMap((g, k) => g.map((x, i) => { const s = x.size === 'little' ? 14 : cell; return { ...x, group: k, s, x: k * (w + gap) + pad + (i % cols) * cell + (cell - s) / 2, y: pad + Math.floor(i / cols) * cell + (cell - s) / 2 }; })) }; };
 // A picture of either kind, read from a tile's token (lay:h.6.6.0.0, sorted:rc.bs) or null.
-export const qq8Of = (c) => { const m = /^(lay|sorted):([a-z0-9.+]+)$/.exec(String(c)); return m && (m[1] === 'lay' ? qq8LayRead(m[2]) : qq8SortRead(m[2])) ? { kind: m[1], show: m[2] } : null; };
+export const qq8Of = (c) => { const m = /^(lay|sorted):([a-z0-9.+]+)$/.exec(String(c)); return m && (m[1] === 'lay' ? qq8LayRead(m[2]) : qq8GraphRead(m[2]) || qq8SortRead(m[2])) ? { kind: m[1], show: m[2] } : null; };
 // Said for a screen reader as a child sees it: where each ribbon starts and which reaches farther, or what is in each tray.
 export const qq8Said = (c) => { const v = qq8Of(c); if (!v) return null;
+  const graph = v.kind === 'sorted' ? qq8GraphRead(v.show) : null;
+  if (graph) return `a graph with ${graph.map((r) => `a row of ${r.count} ${r.big ? 'big ' : ''}${r.shape}${r.count === 1 ? '' : 's'}${r.late ? ' starting farther along' : ''}`).join(' and ')}`;
   if (v.kind === 'sorted') { const all = qq8SortRead(v.show); const told = (g) => g.map((x) => [x.size, x.colour, x.shape].filter(Boolean).join(' ')).join(', '); return all.length === 1 ? `the shapes ${told(all[0])}` : all.map((g, i) => `${i ? 'another' : 'one'} group with ${told(g)}`).join(', and '); }
   const { up, lens, offs } = qq8LayRead(v.show); const thing = qq8Laid(up); if (lens.length === 1) return `the blue ${thing}`;
   const ends = lens.map((n, i) => n + offs[i]); const far = ends[0] === ends[1] ? `both ending ${up ? 'at one height' : 'together'}` : `the ${QQ8_SIDES[ends[0] > ends[1] ? 0 : 1]} one reaching ${up ? 'higher' : 'farther'}`;
@@ -56080,7 +56100,7 @@ export const qq8Said = (c) => { const v = qq8Of(c); if (!v) return null;
 // What a lesson line must name of a picture (the scripts test's rule): the ribbon or the tower, a box where one stands, and each kind of
 // shape, one at a time.
 export const qq8Nouns = (v) => { if (!v) return []; if (v.kind === 'lay') { const p = qq8LayRead(v.show); return p ? [qq8Laid(p.up), ...(p.up && p.offs.some(Boolean) ? ['box'] : [])] : []; }
-  const g = v.kind === 'sorted' ? qq8SortRead(v.show) : null; return g ? [...new Set(g.flat().map((x) => x.shape))] : []; };
+  const g = v.kind === 'sorted' ? (qq8GraphRead(v.show) ? [qq8GraphRead(v.show)] : qq8SortRead(v.show)) : null; return g ? [...new Set(g.flat().map((x) => x.shape))] : []; };
 
 // Two ribbons or two towers: which is longer, which is shorter, or are they the same? One maker for the three banks that ask it, so an answer and
 // a reason are read from the picture's own numbers. The end a child sees is never the answer by itself: in Start apart and On a box the one that
@@ -56284,6 +56304,14 @@ const KG_SETS = [
   { what: 'pets', icons: ['dog', 'fish', 'bird'], names: { dog: ['dog', 'dogs'], fish: ['fish', 'fish'], bird: ['bird', 'birds'] } },
   { what: 'days', icons: ['sun', 'rain', 'snow'], names: { sun: ['sunny day', 'sunny days'], rain: ['rainy day', 'rainy days'], snow: ['snowy day', 'snowy days'] } },
 ];
+// Kindergarten's own two sets of rows (pass QQ's fix round, RQ3's C20): the things its lines draw. The pets stay with grade 1's data questions.
+const QQ8_SETS = KG_SETS.filter((s) => s.what !== 'pets');
+// The parts of Picture graphs' banks (the same round). A graph of shapes is one color a shape, its rows from the top as listed; a tray holds the
+// same shapes mixed up.
+const qq8Pics = (n, one, many = `${one}s`) => `${countWords(n)} ${n === 1 ? one : many}`;
+const qq8TwoRows = (rng) => { const [a, b] = shuffle(rng, QQ8_LOOKS.shape); const [ca, cb] = shuffle(rng, QQ8_LOOKS.colour); return [{ colour: ca, shape: a }, { colour: cb, shape: b }]; };
+const qq8Graph = (rows, counts, extra = ['', '']) => `graph.${rows.map((r, i) => `${qq8Tok(r)}${counts[i]}${extra[i]}`).join('.')}`;
+const qq8Mixed = (rng, rows, counts) => qq8Trays([shuffle(rng, rows.flatMap((r, i) => Array.from({ length: counts[i] }, () => r)))]);
 Object.assign(GENERATORS, {
   // ---------------------------------------------------------------------------------------------------------------
   // Kindergarten coins (kc, TEKS K.4) and picture graphs (kg, K.8B and K.8C), earmark E2 (pass KL). A coin question shows
@@ -56336,73 +56364,73 @@ Object.assign(GENERATORS, {
       explain: `A ${best} is worth ${qq2Cents(best).toLowerCase()} and a ${low} ${qq2Cents(low).toLowerCase()}, so the ${best} is worth more${QQ2_COIN[best].size < QQ2_COIN[low].size ? ', even though it is smaller' : ''}.`,
       whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but size does not tell what a coin is worth.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
   },
-  // Reasons for every wrong tap since pass QQ (engineer KC8), each worked out from the rows' own counts and said in the lesson's words.
-  'kg-which-more': (rng) => {
-    const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2); const [na, nb] = distinctCounts(rng, 2, 5, randInt(rng, 1, 5));
-    const fewer = randInt(rng, 0, 1) === 1; const big = na > nb ? a : b; const small = na > nb ? b : a; const nBig = Math.max(na, nb); const nSmall = Math.min(na, nb);
-    const want = fewer ? small : big; const other = fewer ? big : small;
-    return { type: 'choice', story: null, prompt: fewer ? 'Look at this graph. Which row has fewer?' : 'Look at this graph. Which row has more?', choices: shuffle(rng, [`icon:${a}`, `icon:${b}`]), answer: `icon:${want}`,
-      explain: fewer ? `The ${set.names[small][0]} row stops sooner. ${capFirst(countWords(nSmall))} is fewer than ${countWords(nBig)}, so that row has fewer.` : `The ${set.names[big][0]} row reaches farther. ${capFirst(countWords(nBig))} is more than ${countWords(nSmall)}, so that row has more.`,
-      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null, alsoRight: [],
-      whyNot: { [`icon:${other}`]: { name: `The ${set.names[other][0]} row`, why: `${fewer ? 'reaches farther' : 'stops sooner'}, and both rows start at the same end.` } } };
-  },
-  'kg-how-many': (rng) => {
-    const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2); const [na, nb] = distinctCounts(rng, 2, 6, randInt(rng, 1, 6));
-    const which = randInt(rng, 0, 1) === 1; const icon = which ? a : b; const n = which ? na : nb; const off = which ? b : a; const m = which ? nb : na;
-    // The other row's number is always a choice, so a child who counts the wrong row meets the reason for it.
-    const choices = shuffle(rng, [n, m, ...shuffle(rng, [1, 2, 3, 4, 5, 6, 7].filter((x) => x !== n && x !== m)).slice(0, 2)].map(String));
-    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.names[icon][1]} are there?`, choices, answer: String(n),
-      explain: n === 1 ? `There is just one ${set.names[icon][0]} in its row, so there is 1.` : `Count the ${set.names[icon][1]} in their row, ${countUp(n)}. The last number you say is ${countWords(n)}, so there are ${n}.`,
-      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null, alsoRight: [],
-      whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === m ? `is how many ${set.names[off][1]} there are. Count the ${set.names[icon][0]} row.` : Number(c) < n ? `is too few. Count every picture in the ${set.names[icon][0]} row.` : `is too many. Count each picture in the ${set.names[icon][0]} row just once.` })) };
-  },
-  'kg-in-all': (rng) => {
-    const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2);
-    const na = randInt(rng, 1, 5); const nb = Math.min(randInt(rng, 1, 5), 10 - na); const total = na + nb; const visual = { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] };
-    const more = randInt(rng, 0, 1) === 1 && na !== nb;
-    if (more) {
-      const big = na > nb ? a : b; const small = na > nb ? b : a; const diff = Math.abs(na - nb); const nBig = Math.max(na, nb); const nSmall = Math.min(na, nb); const choices = shuffle(rng, distinctCounts(rng, 4, 6, diff).map(String));
-      return { type: 'choice', story: null, prompt: `Look at this graph. How many more ${set.names[big][1]} than ${set.names[small][1]} are there?`, choices, answer: String(diff),
-        explain: `Match them, one ${set.names[big][0]} with one ${set.names[small][0]}. ${capFirst(countWords(diff))} ${diff === 1 ? set.names[big][0] + ' has' : set.names[big][1] + ' have'} no partner, so there ${diff === 1 ? 'is' : 'are'} ${diff} more.`,
-        visual, explainVisual: null, alsoRight: [],
-        whyNot: p3WhyNot(choices, String(diff), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === nBig ? `is all of the ${set.names[big][1]}. Count only the ones with no partner.` : Number(c) === nSmall ? `is how many ${set.names[small][1]} there are. Count the pictures with no partner.` : `is too ${Number(c) < diff ? 'few' : 'many'}. Match the rows, and count the pictures with no partner.` })) };
-    }
-    const choices = shuffle(rng, distinctCounts(rng, 4, 10, total).map(String));
-    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.what} are there in all?`, choices, answer: String(total),
-      explain: `${capFirst(countWords(na))} ${set.names[a][na === 1 ? 0 : 1]} and ${countWords(nb)} ${set.names[b][nb === 1 ? 0 : 1]} make ${countWords(total)} in all. Count on from ${countWords(na)}, ${countFrom(na, total)}.`,
-      visual, explainVisual: null, alsoRight: [],
-      whyNot: p3WhyNot(choices, String(total), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === na || Number(c) === nb ? `is only the ${set.names[Number(c) === na ? a : b][0]} row. In all means both rows together.` : Number(c) < total ? 'is too few. Count every picture in both rows.' : 'is too many. Count each picture in both rows just once.' })) };
-  },
-  'kg-most-three': (rng) => {
-    const set = pick(rng, KG_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 5, randInt(rng, 1, 5));
-    const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const fewest = randInt(rng, 0, 1) === 1;
-    const sorted = [...rows].sort((x, y) => y.count - x.count); const want = fewest ? sorted[2] : sorted[0]; const choices = shuffle(rng, rows.map((r) => `icon:${r.icon}`)); const answer = `icon:${want.icon}`;
-    return { type: 'choice', story: null, prompt: fewest ? 'Look at this graph. Which row has the fewest?' : 'Look at this graph. Which row has the most?', choices, answer,
-      explain: fewest ? `The ${set.names[want.icon][0]} row is the shortest, with ${countWords(want.count)}, so it has the fewest.` : `The ${set.names[want.icon][0]} row is the longest, with ${countWords(want.count)}, so it has the most.`,
-      visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
-      whyNot: p3WhyNot(choices, answer, (c) => ({ name: `The ${set.names[c.slice(5)][0]} row`, why: fewest ? 'is not the shortest one. Find the row that stops first.' : 'is not the longest one. Find the row that reaches farthest.' })) };
-  },
-  // How a graph is made and read (rewritten in pass QQ: the wrong answers had been a clock and "So they fall over", so a child passed without
-  // knowing what a graph is). Every row is a small story and every wrong answer a thing a child might do or say about a graph; half of the
-  // time it asks how many pictures a counted group needs.
+  // Picture graphs' six banks, rebuilt in pass QQ's fix round (fixer FQ3, RQ3's S17, S18, C19 and C20). In plain terms: pre-K 4 reads a graph,
+  // how many in a row and which row has the most, so kindergarten makes one from a tray of shapes, says which graph to trust, tells how many
+  // fewer, adds up two or three rows, and says what a graph tells in two facts. Every answer and every reason is worked out from the counts.
+  //
+  // Which graph shows these shapes? A tray over three graphs: its own, the two numbers turned around, and one row wrong by one.
+  'kg-show-graph': (rng) => { const rows = qq8TwoRows(rng); const [n, m] = distinctCounts(rng, 2, 4, randInt(rng, 1, 4)); const right = [n, m]; const at = randInt(rng, 0, 1);
+    const near = shuffle(rng, [right[at] - 1, right[at] + 1]).filter((x) => x >= 1 && x <= 5); const by = near.find((x) => x !== right[1 - at]) || near[0]; const off = right.map((x, i) => (i === at ? by : x));
+    const answer = `sorted:${qq8Graph(rows, right)}`; const swapped = `sorted:${qq8Graph(rows, [m, n])}`; const wrong = `sorted:${qq8Graph(rows, off)}`; const choices = shuffle(rng, [answer, swapped, wrong]); const row = rows[at].shape;
+    return { type: 'choice', story: 'Zara sorts these shapes to make a picture graph.', prompt: 'Which graph shows these shapes?', choices, answer, visual: { kind: 'sorted', show: qq8Mixed(rng, rows, right), size: 170 }, explainVisual: null, alsoRight: [],
+      explain: `There are ${qq8Pics(n, rows[0].shape)} and ${qq8Pics(m, rows[1].shape)}. This graph has one picture for each of them.`,
+      whyNot: { [swapped]: { name: 'This graph', why: `has the numbers turned around. Count the ${rows[0].shape}s in the tray first.` }, [wrong]: { name: 'This graph', why: `has one ${row} too ${by < right[at] ? 'few' : 'many'}. Count the ${row}s in the tray.` } } }; },
+  // A graph that fools the eye, asked two ways. Which graph can we trust? shows one pair of rows three times: from one line at one size, with a
+  // row starting late, and with a row of bigger squares. Are there more circles or more squares? shows one graph, two times in three one that
+  // fools: the row that looks longer never has more, so a child has to count.
+  'kg-which-more': (rng) => { const rows = qq8TwoRows(rng);
+    if (rng() < 0.5) { const [n, m] = distinctCounts(rng, 2, 4, randInt(rng, 2, 4)); const late = randInt(rng, 0, 1); const big = randInt(rng, 0, 1); const mark = (i, x) => [0, 1].map((k) => (k === i ? x : '')); const o = `o${randInt(rng, 1, 2)}`;
+      const answer = `sorted:${qq8Graph(rows, [n, m])}`; const apart = `sorted:${qq8Graph(rows, [n, m], mark(late, o))}`; const sizes = `sorted:${qq8Graph(rows, [n, m], mark(big, 'g'))}`;
+      return { type: 'choice', story: 'Zara wants to see which row has more.', prompt: 'Which graph can we trust?', choices: shuffle(rng, [answer, apart, sizes]), answer, visual: null, explainVisual: null, alsoRight: [],
+        explain: 'Both rows start at the same line, and every picture is the same size, so the longer row really has more.',
+        whyNot: { [apart]: { name: 'This graph', why: `has the ${rows[late].shape} row starting farther along, so the ends can fool us.` }, [sizes]: { name: 'This graph', why: `has bigger pictures in the ${rows[big].shape} row, so the ends can fool us.` } } }; }
+    const trick = pick(rng, ['', 'o', 'g']); const same = rng() < 0.3; const few = trick === 'g' && !same ? 3 : randInt(rng, 2, trick ? 3 : 4); const many = same ? few : few + 1; const looks = randInt(rng, 0, 1);   // looks: the row with fewer, which a trick makes look longer
+    const counts = [0, 1].map((i) => (i === looks ? few : many)); const extra = [0, 1].map((i) => (i !== looks || !trick ? '' : trick === 'g' ? 'g' : `o${randInt(rng, many - few + 1, 3)}`)); const call = (i) => `More ${rows[i].shape}s`; const answer = same ? QQ8_SAME : call(1 - looks); const choices = shuffle(rng, [call(0), call(1), QQ8_SAME]);
+    const why = (i) => (trick && i === looks ? `${trick === 'o' ? 'starts farther along' : 'has bigger pictures'}, so it only looks longer. Count its pictures.` : same ? (trick ? 'stops sooner, and it does not have more. Count both rows.' : 'stops right where the other row stops. Count both rows.') : 'stops sooner, so it has fewer pictures.');
+    return { type: 'choice', story: 'Look at where each row starts, and count.', prompt: `Are there more ${rows[0].shape}s or more ${rows[1].shape}s?`, choices, answer, visual: { kind: 'sorted', show: qq8Graph(rows, counts, extra) }, explainVisual: null, alsoRight: [],
+      explain: same ? `Both rows have ${countWords(few)} pictures, so they are the same.` : `There are ${qq8Pics(many, rows[1 - looks].shape)} and ${qq8Pics(few, rows[looks].shape)}, so there are more ${rows[1 - looks].shape}s.`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: 'The same', why: 'would mean each row has the same number of pictures. Count each row.' } : { name: `The ${rows[c === call(0) ? 0 : 1].shape} row`, why: why(c === call(0) ? 0 : 1) })) }; },
+  // How many fewer, or how many more, of two rows among three. The rows' own numbers stand among the choices, so a child who counts a row meets
+  // the reason for it. More is asked only of rows three or four apart, since pre-K 4 asks it of rows one and two apart.
+  'kg-how-many': (rng) => { const set = pick(rng, QQ8_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 6, randInt(rng, 1, 6)); const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const pairs = [[0, 1], [0, 2], [1, 2]].map((p) => p.map((i) => rows[i]).sort((x, y) => y.count - x.count)).filter(([x, y]) => x.count - y.count <= 4);
+    const [big, small] = pick(rng, pairs); const third = rows.find((r) => r !== big && r !== small); const diff = big.count - small.count; const more = diff >= 3 && rng() < 0.5; const many = (r) => set.names[r.icon][1];
+    const near = [...new Set([big.count, small.count, third.count, ...shuffle(rng, [1, 2, 3, 4, 5, 6])])].filter((x) => x !== diff).slice(0, 3); const choices = shuffle(rng, [diff, ...near].map(String));
+    return { type: 'choice', story: null, prompt: more ? `Look at this graph. How many more ${many(big)} than ${many(small)} are there?` : `Look at this graph. How many fewer ${many(small)} than ${many(big)} are there?`, choices, answer: String(diff), visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
+      explain: `Match them, one ${set.names[small.icon][0]} with one ${set.names[big.icon][0]}. ${capFirst(countWords(diff))} ${diff === 1 ? `${set.names[big.icon][0]} has` : `${many(big)} have`} no partner, so there ${diff === 1 ? 'is' : 'are'} ${countWords(diff)} ${more ? 'more' : 'fewer'}.`,
+      whyNot: p3WhyNot(choices, String(diff), (c) => { const n = Number(c); const own = [big, small, third].find((r) => r.count === n); return { name: capFirst(countWords(n)), why: own ? `is how many ${many(own)} there are. ${own === third ? 'Match the other two rows.' : 'Count only the ones with no partner.'}` : `is too ${n < diff ? 'few' : 'many'}. Match the two rows, and count the ones with no partner.` }; }) }; },
+  // How many in all, over two rows or three. One row alone, and two rows of three, stand among the choices.
+  'kg-in-all': (rng) => { const set = pick(rng, QQ8_SETS); const three = rng() < 0.6; const icons = shuffle(rng, [...set.icons]).slice(0, three ? 3 : 2); const counts = three ? [randInt(rng, 1, 4), randInt(rng, 1, 3), randInt(rng, 1, 3)] : [randInt(rng, 2, 5), randInt(rng, 2, 5)]; const rows = shuffle(rng, icons.map((icon, i) => ({ icon, count: counts[i] })));
+    const total = rows.reduce((t, r) => t + r.count, 0); const first = [...rows].sort((x, y) => y.count - x.count)[0]; const last = [...rows].sort((x, y) => x.count - y.count)[0]; const near = [...new Set([first.count, ...(three ? [total - last.count] : []), ...shuffle(rng, [total - 2, total - 1, total + 1, total + 2])])].filter((x) => x >= 1 && x !== total).slice(0, 3); const choices = shuffle(rng, [total, ...near].map(String));
+    const one = (r) => set.names[r.icon][0]; const why = (n) => { const alone = rows.find((r) => r.count === n); const left = three ? rows.find((r) => total - r.count === n) : null;
+      return alone ? `is only the ${one(alone)} row. In all means every row together.` : left ? `leaves out the ${one(left)} row. In all means every row together.` : n < total ? 'is too few. Count every picture in every row.' : 'is too many. Count each picture just once.'; };
+    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.what} are there in all?`, choices, answer: String(total), visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
+      explain: `Start with the ${one(first)} row, ${countWords(first.count)}. Count on through the other ${three ? 'two rows' : 'row'}, ${countFrom(first.count, total)}. That makes ${countWords(total)} in all.`,
+      whyNot: p3WhyNot(choices, String(total), (c) => ({ name: capFirst(countWords(Number(c))), why: why(Number(c)) })) }; },
+  // What does this graph tell us? Three sentences, each naming the most and the fewest, and only one right about both. The wrong two are any two
+  // of the five other ways to name two of the three rows, so no word they share tells the answer.
+  'kg-most-three': (rng) => { const set = pick(rng, QQ8_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 5, randInt(rng, 1, 5)); const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const [top, , low] = [...rows].sort((x, y) => y.count - x.count); const were = set.what === 'days' ? 'were' : 'are';
+    const tell = ([m, f]) => `${capFirst(set.names[m.icon][1])} ${were} the most, and ${set.names[f.icon][1]} ${were} the fewest`; const ways = rows.flatMap((m) => rows.filter((f) => f !== m).map((f) => [m, f])); const wrong = shuffle(rng, ways.filter(([m, f]) => m !== top || f !== low)).slice(0, 2); const answer = tell([top, low]); const choices = shuffle(rng, [answer, ...wrong.map(tell)]);
+    const why = ([m, f]) => (m !== top ? { name: `The ${set.names[m.icon][0]} row`, why: 'stops sooner than another row, so it is not the most.' } : { name: `The ${set.names[f.icon][0]} row`, why: 'reaches farther than another row, so it is not the fewest.' });
+    return { type: 'choice', story: null, prompt: 'What does this graph tell us?', choices, answer, visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
+      explain: `The ${set.names[top.icon][0]} row is the longest, with ${countWords(top.count)}, and the ${set.names[low.icon][0]} row is the shortest, with ${countWords(low.count)}.`, whyNot: Object.fromEntries(wrong.map((w) => [tell(w), why(w)])) }; },
+  // How a graph is made. Half show a tray of shapes and ask how many pictures one row needs, so the child finds the right shapes and counts them
+  // (until the fix round the story said the number, so a child tapped what was heard); half are small stories, real things three times and
+  // drawings three times, and every wrong answer is a thing a child might do or say about a graph.
   'kg-make-graph': (rng) => {
+    if (rng() < 0.5) { const rows = qq8TwoRows(rng); const [n, m] = distinctCounts(rng, 2, 4, randInt(rng, 1, 4)); const [a, b] = rows.map((r) => r.shape); const choices = shuffle(rng, [n, m, ...shuffle(rng, [1, 2, 3, 4, 5, 6].filter((x) => x !== n && x !== m)).slice(0, 2)].map(String));
+      return { type: 'choice', story: 'Zara sorts these shapes to make a picture graph. Each shape gets one picture.', prompt: `How many pictures go in the ${a} row?`, choices, answer: String(n), visual: { kind: 'sorted', show: qq8Mixed(rng, rows, [n, m]) }, explainVisual: null, alsoRight: [],
+        explain: `Count the ${a}s in the tray, ${countUp(n)}. The ${a} row gets ${countWords(n)} ${n === 1 ? 'picture' : 'pictures'}, one for each.`,
+        whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === m ? `is how many ${b}s there are. Count the ${a}s.` : Number(c) < n ? `is too few. Count every ${a} in the tray.` : `is too many. Count each ${a} just once.` })) }; }
     const REAL = 'A real-object graph'; const DRAWN = 'A picture graph'; const KIND = 'What kind of graph is it?';
     const notDrawn = [DRAWN, DRAWN, 'is made of drawings, and these are the real things.']; const notReal = [REAL, REAL, 'is made of the real things, and these are drawings.'];
-    const Q = [['Zara lines up real apples and real pears in rows on a mat.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things, one thing in each square.'],
-      ['Zara puts her real toy cars in one row and her real toy trucks in another.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things in rows.'],
+    const Q = [['Zara lines up apples and pears in rows on a mat.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things, one thing in each square.'],
+      ['Zara parks her toy cars in one row on a mat and her toy trucks in another.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things in rows.'],
+      ['Zara sets three toy boats and two toy ducks on a mat, one in each square.', KIND, REAL, [notDrawn], 'A real-object graph puts one real thing in each square.'],
       ['Zara draws one apple for each apple, and one pear for each pear.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
       ['Zara draws a sun for each sunny day, and a cloud for each cloudy day.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
       ['Zara puts all the toys away, but one graph is still there.', KIND, DRAWN, [[REAL, REAL, 'is made of the toys, and the toys were put away.']], 'A picture graph is drawn, so it is still there after the toys are put away.'],
-      ['Both rows of a graph start at the same end.', 'Which row has more?', 'The longer row', [['The shorter row', 'The shorter row', 'stops sooner, so it has fewer things in it.'], ['The top row', 'The top row', 'can have more or fewer. Look at where each row stops.']], 'Each thing takes one square, so the longer row has more.'],
-      ['Both rows of a graph start at the same end.', 'Which row has fewer?', 'The shorter row', [['The longer row', 'The longer row', 'reaches farther, so it has more things in it.'], ['The top row', 'The top row', 'can have more or fewer. Look at where each row stops.']], 'Each thing takes one square, so the shorter row has fewer.'],
-      ['Zara starts both rows at the same end.', 'Why does she do that?', 'To see which row is longer', [['To make the top row win', 'The top row', 'does not always win. Any row can have more.'], ['To make both rows match', 'Making them match', 'is not the reason. They can have different numbers.']], 'Both rows start at the same end, so you can see which row is longer.'],
+      ['Zara starts both rows at the same end.', 'Why does she do that?', 'To see which row is longer', [['To make the top row win', 'The top row', 'does not always win. Any row can have more.'], ['To make both rows match', 'Starting together', 'does not make rows match. One can still be longer.']], 'Both rows start at the same end, so you can see which row is longer.'],
       ['Zara puts two apples in one square of her mat.', 'How can she fix it?', 'Put one in each square', [['Use one bigger square', 'One bigger square', 'makes the squares different sizes, and then the rows can fool us.'], ['Take both apples away', 'Taking both away', 'leaves those apples out of the graph.']], 'Each thing gets a square of its own, so the longer row really has more.']];
-    if (rng() < 0.5) {
-      const set = pick(rng, KG_SETS); const icon = pick(rng, set.icons); const n = randInt(rng, 2, 6); const [one, many] = set.names[icon]; const choices = shuffle(rng, distinctCounts(rng, 4, 6, n).map(String));
-      return { type: 'choice', story: `We counted ${n} ${many}, and a picture graph gets one picture for each ${one}.`, prompt: `How many ${one} pictures go in this graph?`, choices, answer: String(n),
-        explain: `One picture for each ${one}. ${capFirst(countWords(n))} ${many} need ${countWords(n)} pictures, so ${n} go in the graph.`, visual: null, explainVisual: null, alsoRight: [],
-        whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) < n ? `is too few. Some of the ${many} would have no picture.` : `is too many. There would be more pictures than ${many}.` })) };
-    }
     const [story, prompt, answer, wrong, explain] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [answer, ...wrong.map(([c]) => c)]), answer, explain, visual: null, explainVisual: null, alsoRight: [], whyNot: Object.fromEntries(wrong.map(([c, name, why]) => [c, { name, why }])) };
   },

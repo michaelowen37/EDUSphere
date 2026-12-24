@@ -8042,6 +8042,63 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (begins to recognize familiar places within their school environment.), in part, since the lesson names five places a school has, the playground, the block area, the book corner, the sink and the cubbies, says what is in each and what we do there, shows each in two schools, and asks the child which place is which, which place her teacher asks Umi to go to, where Umi goes for what she needs, what we do in a place and where we do it, where she went first and where she is now, and yes or no about a place, with a turn of the child\'s own to walk around a place the child knows with a grown-up, while recognizing the places of the child\'s own school, by walking through it, is the child\'s own, which the app cannot see (EARMARKS E12).'],
     generators: ['p3-school-which', 'p3-school-go', 'p3-school-do', 'p3-school-told', 'p3-school-yesno'],
   },
+  // Food that helps me grow (pass PP, engineer PC3; TEA's 2027 recommendations, PK3 IX.C.3, in part, with Head Start's P-PMP 5 at 36 to 48
+  // months, in part; the lead's brief, engineer PC3's words). In plain terms: a body says what it needs with no words at all, and a child can
+  // listen for it. A rumbly tummy wants food, a dry mouth wants water, wiggly legs want to move and heavy eyes want sleep, and all four help a
+  // body grow. Then food by its kinds: a fruit, a vegetable, a grain. No food is called good or bad, no family's food is a wrong answer, no
+  // body is called by its size, and a friend who uses a wheelchair moves and rests beside Kiran, each in a way of their own. Foods are chosen
+  // off the choking lists (the AAP's and the CDC's): beans and vegetables cooked soft, an orange a grown-up cuts small, no nut, and one line says that some
+  // foods make some children sick, so a grown-up helps us choose (kindergarten's How much to eat, and whose food, says it of allergies). Every
+  // answer is read from the PP9 block (PP9_FEEL, PP9_FOOD, PP9_ACT), never written per question. Kiran, a new name in the early years, and
+  // his grandma are in the painting, P313, on the first line. Line 17, the turn, shows no picture; every other line shows what it names,
+  // drawn by PP9Fuel (kind fuel) in src/ui.jsx.
+  {
+    id: 'food-that-helps-me-grow',
+    skill: 'My body',
+    order: 68,
+    requiresWhy: 'Food that helps me grow says what a hungry, a thirsty, a wiggly and a sleepy body feels, and names each food it asks about, in its own lines, so it needs no lesson first.',
+    title: 'Food that helps me grow',
+    tagline: 'Listen to your body',
+    lesson: {
+      paragraphs: ['Your body tells you what it needs, with no words at all. A tummy that rumbles is hungry, and a mouth that feels dry is thirsty.',
+        'Legs that feel wiggly want to move, and eyes that feel heavy want to sleep. Food, water, moving and sleep all help a body grow.',
+        'There are many kinds of food. Bananas and oranges are fruits, broccoli and green beans are vegetables, and bread and rice are grains.',
+        'Eggs, beans, fish, yogurt and milk help a body grow, too. Some foods can make some children sick, so a grown-up helps us choose.'],
+      keyIdea: 'Listen to your body. It tells you when it needs food, water, moving or sleep.',
+      example: { kind: 'fuel', show: 'kiran.hungry+rice', caption: 'Kiran\'s tummy rumbles, so the rice helps.' },
+      // P313 paints Kiran and his grandma at lunch, on the first line, which names them and the food (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the food shows.
+      pictures: [{ serial: 'P313', alt: 'A small boy with wavy black hair over his ears and brown skin in a lemon-yellow polo, sitting at a kitchen table and holding a spoon over a bowl of rice and soft beans, a peeled banana and a glass of water beside the bowl, his grandma sitting right beside him, a woman with gray hair in a low bun and brown skin in a fuchsia tunic, both smiling', step: 0 }],
+      script: [
+        { say: 'Kiran and his grandma sit down for lunch. Rice, soft beans and a banana! Food helps his body grow.', show: { kind: 'fuel', show: 'rice+beans+banana' } },
+        // The now kind: what a body feels, and what helps.
+        { say: 'Rumble, rumble! Kiran\'s tummy feels empty, and it rumbles. His body says, I am hungry! What helps his body now? The rice, because food helps an empty tummy.', show: { kind: 'fuel', show: 'kiran.hungry+rice' } },
+        { say: 'Kiran is hot, and his mouth feels dry. His body says, I am thirsty! What helps his body now? The water, because a drink helps a dry mouth.', show: { kind: 'fuel', show: 'kiran.thirsty+water' } },
+        { say: 'Kiran sat for a long, long time, and his legs feel wiggly. His body says, let\'s move! What helps his body now? The ball, because playing helps wiggly legs.', show: { kind: 'fuel', show: 'kiran.wiggly+ball' } },
+        { say: 'Kiran yawns a big yawn, and his eyes feel heavy. His body says, I am sleepy! What helps his body now? The bed, because sleep helps a tired body.', show: { kind: 'fuel', show: 'kiran.sleepy+bed' } },
+        // The kinds of food.
+        { say: 'A banana is a fruit, and an orange is a fruit, too. Broccoli and green beans are vegetables. Grandma cooks the vegetables until they are soft, and she cuts the orange into small pieces.', show: { kind: 'fuel', show: 'banana+orange+broccoli+greenbeans' } },
+        { say: 'Bread and rice are grains. Grains give Kiran energy, so he can run and play!', show: { kind: 'fuel', show: 'bread+rice' } },
+        { say: 'Eggs, beans, yogurt and milk help Kiran grow, too. Some friends drink soy milk. Some foods can make some children sick, so a grown-up helps us choose.', show: { kind: 'fuel', show: 'egg+beans+yogurt+milk' } },
+        // The kind kind, asked both ways.
+        { say: 'Which one is a fruit? The banana! Which one is a vegetable? The green beans! And which one is a grain? The bread, all soft and warm.', show: { kind: 'fuel', show: 'banana+greenbeans+bread' } },
+        { say: 'Listen. Kiran has an egg for lunch, and he wants a fruit, too. Which one can he pick? The orange, because it is a fruit!', show: { kind: 'fuel', show: 'egg+orange+rice' } },
+        // The move kind, both ways.
+        { say: 'Which picture shows a body moving a lot? The one where Kiran dances! Moving helps a body get strong. Which picture shows a body resting? The one where his friend sleeps, because a body grows while it sleeps!', show: { kind: 'fuel', show: 'kiran.dance+pal.sleep' } },
+        { say: 'Bodies move in lots of ways. His friend throws a ball from her wheelchair, and Kiran throws a ball, too. Then Kiran rests with a book.', show: { kind: 'fuel', show: 'pal.ball+kiran.ball+kiran.book' } },
+        // The before kind.
+        { say: 'Listen. Kiran drank a glass of water. How did his body feel before? The one with the dry mouth, because he was thirsty! The big yawn is for a sleepy body.', show: { kind: 'fuel', show: 'kiran.thirsty+kiran.sleepy' } },
+        // The yes or no kind, its three ways.
+        { say: 'Does Kiran feel sleepy? Yes, because he yawns a big yawn! Does Kiran feel hungry? No, because his tummy does not rumble.', show: { kind: 'fuel', show: 'kiran.sleepy' } },
+        { say: 'Is this a vegetable? Yes, because broccoli is a vegetable! Is this a fruit? No! Is this a grain? No!', show: { kind: 'fuel', show: 'broccoli' } },
+        { say: 'Look at his friend dance in her wheelchair! Is this body moving a lot? Yes, because her arms go way up high! Is this body resting? No!', show: { kind: 'fuel', show: 'pal.dance' } },
+        { say: 'Now you try, with your grown-up right beside you. Listen to your body. Is it hungry, thirsty, wiggly or sleepy? Tell your grown-up, and then choose something that helps!', show: null },
+        { say: 'Food, water, moving and sleep all help a body grow. Listen to your body, because it tells you what it needs!', show: { kind: 'fuel', show: 'rice+water+ball+bed' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.3 (identifies healthy food choices and physical activities that support well-being.), in part, since the lesson teaches how a body feels when it is hungry, thirsty, wiggly or sleepy and what helps each one, food, water, moving and sleep, names fruits, vegetables and grains, and shows bodies moving and resting, and asks the child what helps a body now, how it felt before, which one is a fruit, a vegetable or a grain, which picture shows a body moving a lot or resting, and yes or no, with a turn of the child\'s own to listen to a body and choose with a grown-up, while the child\'s own choosing of food at a meal and the child\'s own moving, which the app cannot see, wait (EARMARKS E12), and Head Start ELOF Goal P-PMP 5 (develops knowledge and skills that help promote nutritious food choices and eating habits), whose 36 to 48 month progression reads "Demonstrates a basic knowledge of the role of foods and nutrition in healthy development. Often requires adult guidance and supervision to make healthy eating choices.", in part, since the lesson teaches that food helps a body grow and that grains give it energy, while making the choices at a meal, with a grown-up\'s guidance, waits (EARMARKS E12).'],
+    generators: ['p3-fuel-now', 'p3-fuel-before', 'p3-fuel-kind', 'p3-fuel-move', 'p3-fuel-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -13411,6 +13468,64 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.3 (engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.), in part, since the lesson says what a vote is, that each friend gets one vote, that the one with more votes wins, that everyone goes with it and that the other one can have a turn another day, over a class\'s votes on a book, a game and a snack, and asks the child which one won, how many votes each one got, what the class does after, which vote is fair, and yes or no, with a turn of the child\'s own to hold a vote with a grown-up, while the voting itself is a group\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-vote-won', 'p4-vote-count', 'p4-vote-after', 'p4-vote-fair', 'p4-vote-yesno'],
+  },
+  // Good food and moving every day (pass PP, engineer PC3; TEA's 2027 recommendations, PK4 IX.C.3, in part, with Head Start's P-PMP 5 at 48 to
+  // 60 months, in part; the lead's brief, engineer PC3's words). In plain terms: each kind of food has one big job, energy for grains, strong
+  // muscles for eggs and beans, strong bones for milk and yogurt, and healing a scrape for fruits and vegetables, and water helps when we are
+  // thirsty, so a lunch of many kinds does more jobs than a lunch of one kind, however much is on it. And moving has a job too: a heart that
+  // beats fast when we move gets stronger, which a child can feel with a hand. Every food does more than one job, which line 2 says, so a
+  // question always asks for the big job, by the words the lines give it. No food is called good or bad beside another, no plate is cut in
+  // parts (the government's plate gave way to a new picture in January 2026, and kindergarten's My plate still says half a plate), nothing is
+  // said of anybody's size, no nut is named, and beans and vegetables are cooked soft. Every answer is read from the PP9 block (PP9_FOOD,
+  // PP9_JOB, PP9_ACT), never written per question. Jolie, a new name in the early years, and her dad are in the painting, P314, on the first
+  // line; her friend, who uses a wheelchair, moves and rests too. Line 17, the turn, shows no picture; every other line shows what it names
+  // (PP9Fuel, kind fuel, in src/ui.jsx).
+  {
+    id: 'good-food-and-moving',
+    skill: 'My body',
+    order: 78,
+    requiresWhy: 'Good food and moving every day says the big job of each kind of food, and what moving does for a heart, in its own lines, so it needs no lesson first.',
+    title: 'Good food and moving every day',
+    tagline: 'Many foods, many jobs, and a strong heart',
+    lesson: {
+      paragraphs: ['Every food does lots of jobs in your body, and each kind of food has one big job.',
+        'Bread and rice are grains, and their big job is energy. Eggs, beans and fish build strong muscles. Milk, soy milk and yogurt build strong bones. Fruits and vegetables help a scrape heal.',
+        'A lunch with many kinds of food does many jobs. A lunch with just one kind does just one big job. Some foods can make some children sick, so a grown-up helps us choose.',
+        'Moving helps too. When you move a lot, your heart beats fast, and that helps it get strong. When you rest, your heart slows down. A drink of water is good after you play.'],
+      keyIdea: 'Different foods do different jobs, so eat many kinds. Move every day, because moving makes your heart strong.',
+      example: { kind: 'fuel', show: 'tray.rice.egg.broccoli', caption: 'Rice, an egg and broccoli. This lunch does three big jobs.' },
+      // P314 paints Jolie and her dad making lunch, on the first line, which names them and the food (docs/ART-REQUESTS.md). Until it is painted, the
+      // line's drawing of the lunch shows.
+      pictures: [{ serial: 'P314', alt: 'A small girl with chestnut hair in two high pigtails and fair skin with freckles in a red-and-white striped dress, standing at a low kitchen table and putting soft green broccoli on a lunch tray that already has rice, a scrambled egg and a bowl of yogurt, her dad right beside her, a man with sandy hair parted on one side, square glasses and fair skin in a navy henley, holding a glass of water, both smiling', step: 0 }],
+      script: [
+        { say: 'Jolie and her dad make lunch. Rice, an egg, broccoli and yogurt! Each kind of food does a job inside her body.', show: { kind: 'fuel', show: 'tray.rice.egg.broccoli.yogurt' } },
+        // The five big jobs.
+        { say: 'Every food does lots of jobs, and each kind has one big job. Bread and rice are grains, and their big job is energy. Energy helps Jolie dance and play!', show: { kind: 'fuel', show: 'bread+rice+jolie.dance' } },
+        { say: 'Eggs and beans have a different big job, strong muscles. Fish does that job, too. Muscles help Jolie push, pull and lift.', show: { kind: 'fuel', show: 'egg+beans+muscle' } },
+        { say: 'Milk and yogurt have a big job, strong bones. Some friends drink soy milk, and it does that job, too. Bones are hard, and they hold us up.', show: { kind: 'fuel', show: 'milk+yogurt+bone' } },
+        { say: 'Fruits and vegetables have a big job, healing a scrape! When Jolie scrapes her knee, foods like broccoli, green beans and an orange help her body fix it.', show: { kind: 'fuel', show: 'broccoli+greenbeans+orange+knee' } },
+        { say: 'Water has a big job, helping when we are thirsty. Jolie throws a ball again and again, and then she drinks some water.', show: { kind: 'fuel', show: 'water+jolie.ball' } },
+        // The job kind, each job asked, and once with a story.
+        { say: 'Which one\'s big job is strong bones? The yogurt! Which one\'s big job is energy? The bread! Which one\'s big job is healing a scrape? The green beans, all soft and warm.', show: { kind: 'fuel', show: 'yogurt+bread+greenbeans' } },
+        { say: 'Which one\'s big job is strong muscles? The egg! Which one\'s big job is helping when we are thirsty? The water! Listen. Jolie wants energy to run and play. Which one\'s big job helps with that? The rice!', show: { kind: 'fuel', show: 'egg+water+rice' } },
+        // The lunch kind, both ways, and the add kind.
+        { say: 'Which lunch does just one big job? The one with bread and rice, because both of them give us energy. Which lunch does more big jobs? The one with rice, beans and a banana!', show: { kind: 'fuel', show: 'tray.bread.rice.bread.rice+tray.rice.beans.banana' } },
+        { say: 'Listen. Jolie\'s lunch has rice and an egg. Which one adds a new big job? The orange, because it helps a scrape heal! Bread gives us energy, but the rice does that job already.', show: { kind: 'fuel', show: 'tray.rice.egg+orange+bread' } },
+        // What moving does for a heart, felt and seen: one beat drawn for each thump.
+        { say: 'Jolie rests with a book, and her heart beats slowly. Thump. Thump. Look, just two beats, far apart. A heart beats all day and all night, even when we sleep.', show: { kind: 'fuel', show: 'jolie.book+heart.slow' } },
+        { say: 'Now Jolie dances, and her heart beats fast! Thump, thump, thump, thump, thump! Look at all the beats, close together. A heart is a muscle, and moving helps it get strong.', show: { kind: 'fuel', show: 'jolie.dance+heart.fast' } },
+        // The heart kind, its three ways.
+        { say: 'Listen. Jolie\'s friend throws a ball again and again. How does her heart beat now? Fast, because she moves a lot! It beats slowly when she rests.', show: { kind: 'fuel', show: 'heart.fast+heart.slow' } },
+        { say: 'Which one makes her heart beat faster? Throwing the ball, because she moves a lot in her wheelchair! Which one lets her heart slow down? Sleeping, because her body rests.', show: { kind: 'fuel', show: 'pal.ball+pal.sleep' } },
+        // The yes or no kind, its three ways.
+        { say: 'Do these two have the same big job? Yes, because bread and rice both give us energy! Do these two have different big jobs? No!', show: { kind: 'fuel', show: 'bread+rice' } },
+        { say: 'Does this lunch do just one big job? Yes, because milk and yogurt both build strong bones! Does this lunch do more than one big job? No! Is this heart beating fast? Yes, the beats are close together! Is this heart beating slowly? No!', show: { kind: 'fuel', show: 'tray.milk.yogurt.milk+heart.fast' } },
+        { say: 'Now you try, with your grown-up right beside you. Look at your next meal, and say the big job of each food. Then move any way your own body likes, put your hand on your chest, and feel your heart beat!', show: null },
+        { say: 'Bread, beans, an orange and milk! Different foods do different jobs, so Jolie eats many kinds. She dances and plays every day, because moving makes her heart strong.', show: { kind: 'fuel', show: 'tray.bread.beans.orange.milk+jolie.dance' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.3 (identifies and makes healthy food choices and physical activities that support well-being.), in part, since the lesson teaches the big job of each kind of food, energy, strong muscles, strong bones and healing a scrape, and of water, that a lunch of many kinds does more jobs than a lunch of one kind, and that a heart beats fast when a body moves and gets strong by it, and asks the child which one has a job, which lunch does more, which food adds a new job, how a heart beats after moving or resting, and yes or no, with a turn of the child\'s own to name the jobs at a meal and feel a heart beat with a grown-up, while the making of the choices, at a real meal and in the child\'s own moving, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-PMP 5 (develops knowledge and skills that help promote nutritious food choices and eating habits), whose 48 to 60 month progression reads "Demonstrates an increasing understanding of the ways in which foods and nutrition help the body grow and be healthy. Makes healthy eating choices both independently and with support.", in part, since the lesson teaches what different foods do for a body, while making the choices at a meal waits (EARMARKS E13).'],
+    generators: ['p4-fuel-job', 'p4-fuel-lunch', 'p4-fuel-add', 'p4-fuel-heart', 'p4-fuel-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -49116,6 +49231,188 @@ Object.assign(GENERATORS, {
   'p4-flag-which': (rng) => op4Which(rng), 'p4-flag-look': (rng) => op4Look(rng), 'p4-pledge-now': (rng) => op4Now(rng), 'p4-pledge-hand': (rng) => op4Hand(rng), 'p4-flag-yesno': (rng) => op4YesNo(rng, op4Pick(rng, OP4_YN_FLAG), OP4_FLAG_OTHERS),
   'p4-vote-won': (rng) => op4Won(rng), 'p4-vote-count': (rng) => op4Count(rng), 'p4-vote-after': (rng) => op4After(rng), 'p4-vote-fair': (rng) => op4Fair(rng), 'p4-vote-yesno': (rng) => op4YesNo(rng, op4VoteSet(rng), OP4_VOTE_OTHERS),
 });
+
+// ---- Food, moving and a body (pass PP, engineer PC3: Food that helps me grow, pre-K 3, and Good food and moving every day, pre-K 4; TEA's
+// 2027 recommendations, IX.C.3; the lead's brief, engineer PC3's words). In plain terms: pre-K 3 listens to a body (a rumbly tummy, a dry mouth,
+// wiggly legs, heavy eyes) and finds what helps it, food, water, a ball to play with or a bed, and names fruits, vegetables and grains. Pre-K 4 gives
+// each kind of food one big job and sees that many kinds do many jobs, and that a heart beats fast when a body moves. No question says a food
+// is good or bad, or asks what a child can do or likes to eat. Every picture is a list of pieces laid out here, the screen (PP9Fuel in
+// src/ui.jsx) only drawing what the list says. A token names a picture (fuel:banana):
+//   banana orange broccoli greenbeans bread rice egg beans milk yogurt water      one food, or a glass of water
+//   ball bed muscle bone knee                                 a thing that helps, or what a big job is for
+//   kiran.hungry kiran.thirsty kiran.wiggly kiran.sleepy      Kiran feeling something, each told by one sign of its own
+//   kiran.dance pal.ball jolie.book pal.sleep, and the rest   Kiran, Jolie or the friend who uses a wheelchair, moving or resting
+//   heart.fast heart.slow                                     a heart over its beats: five close together, or two far apart
+//   tray.rice.egg.broccoli                                    a lunch tray with two to four foods on it
+// A lesson line, or a question, can set two to four side by side (fuel:bread+rice).
+const pp9Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const pp9Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const pp9T = (t) => `fuel:${t}`;
+// Each food: its word, the word with a or some as a story says it, what a child calls its kind, the kind that shares one big job (fruits and vegetables
+// share theirs), and whether its word is a plural.
+export const PP9_FOOD = {
+  banana: { word: 'banana', some: 'a banana', kind: 'fruit', job: 'heal' }, orange: { word: 'orange', some: 'an orange', kind: 'fruit', job: 'heal' },
+  broccoli: { word: 'broccoli', some: 'broccoli', kind: 'vegetable', job: 'heal' }, greenbeans: { word: 'green beans', some: 'green beans', kind: 'vegetable', job: 'heal', many: true },
+  bread: { word: 'bread', some: 'bread', kind: 'grain', job: 'energy' }, rice: { word: 'rice', some: 'rice', kind: 'grain', job: 'energy' },
+  egg: { word: 'egg', some: 'an egg', kind: 'egg', job: 'muscles' }, beans: { word: 'beans', some: 'beans', kind: 'beans', job: 'muscles', many: true },
+  milk: { word: 'milk', some: 'milk', kind: 'milk', job: 'bones' }, yogurt: { word: 'yogurt', some: 'yogurt', kind: 'yogurt', job: 'bones' },
+  water: { word: 'water', some: 'water', kind: 'water', job: 'thirst' },
+};
+const PP9_THINGS = ['ball', 'bed', 'muscle', 'bone', 'knee'];
+// What a body feels, the two ways a story tells it, what helps, and why (pre-K 3).
+export const PP9_FEEL = {
+  hungry: { told: ['Kiran\'s tummy rumbles.', 'Kiran\'s tummy feels empty.'], sign: 'his tummy rumbles', helps: 'helps an empty tummy', but: 'his tummy feels empty', say: 'Food helps an empty tummy.' },
+  thirsty: { told: ['Kiran\'s mouth feels dry.', 'Kiran is hot, and he is thirsty.'], sign: 'his mouth feels dry', helps: 'helps a dry mouth', but: 'his mouth feels dry', say: 'A drink helps a dry mouth.' },
+  wiggly: { told: ['Kiran\'s legs feel wiggly.', 'Kiran sat for a long, long time, and he feels wiggly.'], sign: 'his legs feel wiggly', helps: 'helps wiggly legs', but: 'his legs feel wiggly', say: 'Playing helps wiggly legs.' },
+  sleepy: { told: ['Kiran yawns a big yawn.', 'Kiran\'s eyes feel heavy.'], sign: 'he yawns a big yawn', helps: 'helps a tired body', but: 'his eyes feel heavy', say: 'Sleep helps a tired body.' },
+};
+const PP9_FEELS = Object.keys(PP9_FEEL);
+// Moving a lot, or resting: what each does, said of one person now.
+export const PP9_ACT = {
+  dance: { moves: true, does: 'dances', again: 'dances and dances', ing: 'dancing' }, ball: { moves: true, does: 'throws a ball', again: 'throws a ball again and again', ing: 'throwing a ball' },
+  book: { moves: false, does: 'rests with a book', again: 'rests with a book', ing: 'with a book' }, sleep: { moves: false, does: 'sleeps in bed', again: 'sleeps in bed', ing: 'asleep in bed' },
+};
+const PP9_WHO = ['kiran', 'jolie', 'pal'];
+// The five big jobs: how a question names one, what one food or some foods do, the two ways a story tells of it, and the short words a lunch says it by.
+export const PP9_JOB = {
+  energy: { ask: 'energy', one: 'gives us energy', many: 'give us energy', want: 'we want energy', told: [['Jolie wants energy to run and play.', 'Jolie wants energy to play'], ['Jolie wants energy to dance.', 'Jolie wants energy to dance']] },
+  muscles: { ask: 'strong muscles', one: 'builds strong muscles', many: 'build strong muscles', want: 'we want strong muscles', told: [['Jolie\'s muscles are growing.', 'Jolie\'s muscles are growing'], ['Jolie wants strong muscles, so she can push and pull.', 'Jolie wants strong muscles']] },
+  bones: { ask: 'strong bones', one: 'builds strong bones', many: 'build strong bones', want: 'we want strong bones', told: [['Jolie\'s bones are growing.', 'Jolie\'s bones are growing'], ['Jolie wants strong bones to hold her up.', 'Jolie wants strong bones']] },
+  heal: { ask: 'healing a scrape', one: 'helps a scrape heal', many: 'help a scrape heal', want: 'we want to heal a scrape', told: [['Jolie scraped her knee.', 'Jolie scraped her knee'], ['Jolie scraped her elbow.', 'Jolie scraped her elbow']] },
+  thirst: { ask: 'helping when we are thirsty', one: 'helps when we are thirsty', many: 'help when we are thirsty', want: 'we are thirsty', told: [['Jolie is thirsty.', 'Jolie is thirsty'], ['Jolie\'s mouth feels dry.', 'Jolie\'s mouth feels dry']] },
+};
+const PP9_OF_JOB = { energy: ['bread', 'rice'], muscles: ['egg', 'beans'], bones: ['milk', 'yogurt'], heal: ['banana', 'orange', 'broccoli', 'greenbeans'], thirst: ['water'] };
+// One picture read from its token, or null for one the screen does not draw: what it is about (is), and its pieces in a square cell. A person
+// stands or sits with the feet at 0, 0; arms, legs, eyes and mouth name a pose the screen holds.
+const PP9_SPOTS = { 2: [[28, 50], [72, 50]], 3: [[28, 31], [72, 31], [50, 71]], 4: [[28, 30], [72, 30], [28, 71], [72, 71]] };
+const PP9_BEATS = { fast: [15, 32.5, 50, 67.5, 85], slow: [25, 75] };
+const PP9_POSE = {
+  hungry: [{ arms: 'tummy', mouth: 'flat' }, [{ what: 'rumble', at: [25, 64], dir: -1 }, { what: 'rumble', at: [75, 64], dir: 1 }]],
+  thirsty: [{ arms: 'cup', mouth: 'dry' }, [{ what: 'sun', at: [15, 15] }, { what: 'drop', at: [32, 28] }, { what: 'drop', at: [27, 43] }]],
+  wiggly: [{ seat: 'stool', legs: 'swing', arms: 'lap', mouth: 'smile' }, [{ what: 'wiggle', at: [19, 80] }, { what: 'wiggle', at: [81, 80] }]],
+  sleepy: [{ arms: 'stretch', eyes: 'shut', mouth: 'yawn' }, [{ what: 'moon', at: [83, 17] }]],
+  dance: [{ arms: 'up', legs: 'lift', mouth: 'smile' }, [{ what: 'swoop', at: [17, 48], dir: -1 }, { what: 'swoop', at: [83, 48], dir: 1 }]],
+  ball: [{ arms: 'up', legs: 'step', mouth: 'smile' }, [{ what: 'toss', at: [50, 11] }, { what: 'swoop', at: [17, 48], dir: -1 }, { what: 'swoop', at: [83, 48], dir: 1 }]],
+  book: [{ seat: 'stool', legs: 'hang', arms: 'book', eyes: 'down', mouth: 'smile' }, []],
+};
+const pp9Person = (who, how) => { const [pose, marks] = PP9_POSE[how]; return [{ what: 'person', who, at: [50, 93], s: 0.85, seat: null, legs: 'stand', eyes: 'open', ...pose, ...(who === 'pal' ? { seat: 'wheels', legs: 'hang' } : {}) }, ...marks]; };
+const pp9One = (t) => { const [a, ...rest] = String(t).split('.'); const b = rest[0]; const cell = (is, back, pieces) => ({ w: 100, h: 100, token: t, is, back, pieces });
+  if (a === 'tray') return pp9Is(PP9_SPOTS, String(rest.length)) && rest.every((x) => pp9Is(PP9_FOOD, x) && x !== 'water') ? cell({ tray: rest }, 'plain', [{ what: 'tray', at: [50, 50] }, ...rest.map((x, i) => ({ what: 'food', of: x, at: PP9_SPOTS[rest.length][i], s: 0.47 }))]) : null;
+  if (rest.length > 1) return null;
+  if (a === 'heart') return typeof b === 'string' && pp9Is(PP9_BEATS, b) ? cell({ heart: b }, 'plain', [{ what: 'heart', at: [50, 38] }, { what: 'beats', xs: PP9_BEATS[b] }]) : null;
+  if (PP9_WHO.includes(a)) { if (typeof b !== 'string') return null; if (pp9Is(PP9_FEEL, b)) return a === 'kiran' ? cell({ who: a, feel: b }, 'room', pp9Person(a, b)) : null; if (!pp9Is(PP9_ACT, b)) return null; return cell({ who: a, act: b }, 'room', b === 'sleep' ? [{ what: 'moon', at: [82, 20] }, { what: 'bed', at: [50, 62], who: a }] : pp9Person(a, b)); }
+  if (b !== undefined) return null; if (pp9Is(PP9_FOOD, a)) return cell({ food: a }, 'plain', [{ what: 'food', of: a, at: [50, 50], s: 1 }]);
+  return PP9_THINGS.includes(a) ? cell({ thing: a }, 'plain', [a === 'bed' ? { what: 'bed', at: [50, 52], who: null } : { what: 'thing', of: a, at: [50, 50] }]) : null; };
+// A token laid out: one square cell, or two to four side by side.
+export const pp9Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp9One); return parts.length > 4 || cells.some((c) => !c) ? null : { w: 100 * cells.length, h: 100, cells: cells.map((c, i) => ({ ...c, x: 100 * i })) }; };
+export const pp9Of = (c) => { const m = /^fuel:([a-z.+]+)$/.exec(String(c)); return m && pp9Scene(m[1]) ? m[1] : null; };
+export const pp9Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp9Of(`fuel:${v.show}`) : null; return s ? s.split('+') : []; };
+// A picture said in the lessons' own words (describeChoice, and a screen reader). A feeling is said by its sign, never by its name, so a tile
+// read aloud leaves the thinking to the child. Then the words a lesson line must say to name it (the scripts test), one pattern a word.
+const pp9List = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const PP9_SIGNED = { hungry: 'Kiran, with a rumbly tummy', thirsty: 'Kiran, with a dry mouth', wiggly: 'Kiran, with wiggly legs', sleepy: 'Kiran, with a big yawn' };
+const PP9_NAMED = { kiran: 'Kiran', jolie: 'Jolie', pal: 'a friend in a wheelchair' };
+const PP9_THING_SAID = { ball: 'the ball', bed: 'the bed', muscle: 'a strong muscle', bone: 'a strong bone', knee: 'a scraped knee' };
+export const pp9Name = (t) => { const s = pp9One(t).is; if (s.food) return `the ${PP9_FOOD[s.food].word}`; if (s.thing) return PP9_THING_SAID[s.thing]; if (s.tray) return `a lunch with ${pp9List(s.tray.map((x) => PP9_FOOD[x].some))}`;
+  if (s.heart) return s.heart === 'fast' ? 'a heart beating fast' : 'a heart beating slowly'; if (s.feel) return PP9_SIGNED[s.feel]; return `${s.who === 'pal' && s.act === 'sleep' ? 'a friend' : PP9_NAMED[s.who]} ${PP9_ACT[s.act].ing}`; };
+export const pp9Said = (c) => { const tok = pp9Of(c); return tok ? pp9List(tok.split('+').map(pp9Name)) : null; };
+const PP9_HEARD = { banana: 'bananas?', orange: 'oranges?', broccoli: 'broccoli', greenbeans: 'green beans', bread: 'bread', rice: 'rice|food', egg: 'eggs?', beans: 'beans', milk: 'milk', yogurt: 'yogurt', water: 'water', ball: 'ball|moving', bed: 'bed|sleep', muscle: 'muscles?', bone: 'bones?', knee: 'knee', hungry: 'hungry', thirsty: 'thirsty', wiggly: 'wiggly', sleepy: 'sleepy|yawns?', dance: 'dances?', book: 'book', sleep: 'sleeps?|sleeping', kiran: 'Kiran|he', jolie: 'Jolie', pal: 'friend|her' };
+export const pp9Heard = (t) => { const s = (pp9One(t) || { is: {} }).is; if (s.tray) return s.tray.map((x) => PP9_HEARD[x]); if (s.heart) return ['hearts?|beats?', s.heart === 'fast' ? 'fast' : 'slowly|slow']; if (s.who) return [PP9_HEARD[s.who], PP9_HEARD[s.feel || s.act]]; return [PP9_HEARD[s.food || s.thing]].filter(Boolean); };
+
+// The banks. Every reason after a wrong tap says what the tapped one is, does or feels, and what this question's body, job or story has instead,
+// in the lesson's own words. Each yes or no is asked two ways over two pictures, so every question and every picture is Yes half the time, and it
+// steps aside for a set another bank's card has told (acrossBanks).
+const pp9Ask = (rng, o) => ({ type: 'choice', story: o.story ? `Listen. ${o.story}` : null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [pp9T(o.answer), ...o.wrong.map(([t]) => pp9T(t))]) : yesNo(rng), answer: o.yes === undefined ? pp9T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'fuel', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, name, why]) => [pp9T(t), { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// A yes or no set: question a is Yes over the picture yes and No over the picture no, question b the other way round; why holds each wrong word's
+// reason, the one after a wrong No first. facts are what the two pictures tell, in the words the other banks key theirs by.
+const pp9YesNo = (rng, r, others) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no;
+  return pp9Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `pp9 yesno ${first ? r.a : r.b} ${show}`, across: acrossBanks('yesno', others, r.facts), explain: `${yes ? 'Yes' : 'No'}. ${onYes ? r.sayYes : r.sayNo}`, why: (first ? r.whyA : r.whyB)[yes ? 0 : 1] }); };
+// The two reasons of each question of a set: is, is not and the sign of each of its two facts.
+const pp9Whys = (A, B) => ({ whyA: [`would mean ${A[1]}, but ${A[2]}.`, `would mean ${A[0]}, but ${B[2]}.`], whyB: [`would mean ${B[1]}, but ${B[2]}.`, `would mean ${B[0]}, but ${A[2]}.`] });
+const pp9The = (f) => pp9Cap(`the ${PP9_FOOD[f].word}`); const pp9A = (k) => `a ${k}`;
+const pp9Does = (f) => PP9_JOB[PP9_FOOD[f].job][PP9_FOOD[f].many ? 'many' : 'one'];
+
+// Pre-K 3. Listen. Kiran's tummy rumbles. What helps his body now? One thing that helps, and two that help another feeling. The food is any of five, so no one food
+// is always the answer to a hungry tummy. Keyed by the feeling, which the before kind asks the other way round.
+const PP9_MEAL = ['rice', 'beans', 'bread', 'egg', 'banana'];
+const pp9Helper = (rng, feel) => (feel === 'hungry' ? pick(rng, PP9_MEAL) : { thirsty: 'water', wiggly: 'ball', sleepy: 'bed' }[feel]);
+const pp9Helping = (t) => (pp9Is(PP9_FOOD, t) ? pp9The(t) : `The ${t}`);
+function pp9Now(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const F = PP9_FEEL[f]; const a = pp9Helper(rng, f);
+  return pp9Ask(rng, { story: pick(rng, F.told), prompt: 'What helps his body now?', answer: a, key: `pp9 now ${f}`, across: acrossBanks('now', ['before', 'yesno'], [`feels ${f}`]), explain: `${pp9Helping(a)}. ${F.say}`,
+    wrong: rest.map((x) => { const t = pp9Helper(rng, x); const helps = PP9_FEEL[x].helps; return [t, pp9Helping(t), `${t === 'beans' ? helps.replace(/^helps/, 'help') : helps}, but ${F.but}.`]; }) }); }
+// Listen. Kiran drank a glass of water. How did his body feel before? The same four, the other way round: from what he did to what his body said.
+const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['got up and danced', 'got up and threw a ball'], sleepy: ['went to bed', 'took a nap'] };
+const PP9_WOULD = { hungry: 'food', thirsty: 'a drink', wiggly: 'to play', sleepy: 'his bed' };
+function pp9Before(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const did = pick(rng, PP9_DID[f]);
+  return pp9Ask(rng, { story: `Kiran ${did}.`, prompt: 'How did his body feel before?', answer: `kiran.${f}`, key: `pp9 before ${f}`, across: acrossBanks('before', ['now', 'yesno'], [`feels ${f}`]), explain: `He was ${f}, so he ${did}.`,
+    wrong: rest.map((x) => [`kiran.${x}`, 'Kiran', `feels ${x} here, so he wants ${PP9_WOULD[x]}, but he ${did}.`]) }); }
+// Which one is a fruit? Kiran has an egg for lunch, and he wants a vegetable, too: which one can he pick? A fruit, a vegetable and a grain stand
+// together every time, each asked for a third of the times. Keyed by the food that is right.
+const PP9_KINDS = ['fruit', 'vegetable', 'grain']; const PP9_OF_KIND = { fruit: ['banana', 'orange'], vegetable: ['broccoli', 'greenbeans'], grain: ['bread', 'rice'] };
+const pp9Kinded = (f) => `${PP9_FOOD[f].many ? 'are' : 'is'} ${PP9_FOOD[f].many ? `${PP9_FOOD[f].kind}s` : pp9A(PP9_FOOD[f].kind)}`;
+function pp9Kind(rng) { const [k, ...rest] = shuffle(rng, PP9_KINDS); const a = pick(rng, PP9_OF_KIND[k]); const told = rng() < 0.5;
+  return pp9Ask(rng, { story: told ? `Kiran has ${pick(rng, ['an egg', 'some beans', 'some yogurt'])} for lunch, and he wants ${pp9A(k)}, too.` : null, prompt: told ? 'Which one can he pick?' : `Which one is ${pp9A(k)}?`, answer: a, key: `pp9 kind ${a}`, across: acrossBanks('kind', ['yesno'], [`is ${a}`]), explain: `${pp9The(a)} ${pp9Kinded(a)}.`,
+    wrong: rest.map((x) => { const t = pick(rng, PP9_OF_KIND[x]); return [t, pp9The(t), `${pp9Kinded(t)}, but ${told ? 'he wants' : 'we want'} ${pp9A(k)}.`]; }) }); }
+// Which picture shows a body moving a lot? Which picture shows a body resting? One picture of each, asked for half the times each. The two are
+// one person or two, so who it is never tells. Keyed by who and what is right.
+const pp9Pals = { kiran: ['Kiran', 'he'], jolie: ['Jolie', 'she'], pal: ['His friend', 'she'] };
+function pp9Move(rng) { const moving = rng() < 0.5; const m = `${pick(rng, ['kiran', 'pal'])}.${pick(rng, ['dance', 'ball'])}`; const r = `${pick(rng, ['kiran', 'pal'])}.${pick(rng, ['book', 'sleep'])}`; const [a, b] = moving ? [m, r] : [r, m]; const said = (t) => { const [w, x] = t.split('.'); return [pp9Pals[w][0], PP9_ACT[x].does]; };
+  return pp9Ask(rng, { prompt: moving ? 'Which picture shows a body moving a lot?' : 'Which picture shows a body resting?', answer: a, key: `pp9 move ${a}`, across: acrossBanks('move', ['yesno'], [`shows ${a}`]), explain: `${said(a).join(' ')}, and ${moving ? 'that is moving a lot' : 'that is resting'}.`,
+    wrong: [[b, said(b)[0], `${said(b)[1]} here, so this body is ${moving ? 'resting' : 'moving a lot'}.`]] }); }
+// Yes or no: is this a fruit; does Kiran feel sleepy; is this body moving a lot.
+function pp9Set3(rng) { const k = rng();
+  if (k < 0.34) { const [x, y] = shuffle(rng, PP9_KINDS); const [f, g] = [pick(rng, PP9_OF_KIND[x]), pick(rng, PP9_OF_KIND[y])]; const of = (kind, food) => [`this is ${pp9A(kind)}`, `this is not ${pp9A(kind)}`, `the ${PP9_FOOD[food].word} ${pp9Kinded(food)}`];
+    return { a: `Is this ${pp9A(x)}?`, b: `Is this ${pp9A(y)}?`, yes: f, no: g, facts: [`is ${f}`, `is ${g}`], sayYes: `${pp9The(f)} ${pp9Kinded(f)}.`, sayNo: `${pp9The(g)} ${pp9Kinded(g)}.`, ...pp9Whys(of(x, f), of(y, g)) }; }
+  if (k < 0.67) { const [x, y] = shuffle(rng, PP9_FEELS); const of = (f) => [`Kiran feels ${f}`, `Kiran does not feel ${f}`, PP9_FEEL[f].sign]; return { a: `Does Kiran feel ${x}?`, b: `Does Kiran feel ${y}?`, yes: `kiran.${x}`, no: `kiran.${y}`, facts: [`feels ${x}`, `feels ${y}`], sayYes: `Kiran feels ${x}, because ${PP9_FEEL[x].sign}.`, sayNo: `Kiran feels ${y}, because ${PP9_FEEL[y].sign}.`, ...pp9Whys(of(x), of(y)) }; }
+  const who = pick(rng, ['kiran', 'pal']); const [m, r] = [pick(rng, ['dance', 'ball']), pick(rng, ['book', 'sleep'])]; const [N, he] = pp9Pals[who];
+  return { a: 'Is this body moving a lot?', b: 'Is this body resting?', yes: `${who}.${m}`, no: `${who}.${r}`, facts: [`shows ${who}.${m}`, `shows ${who}.${r}`], sayYes: `${N} ${PP9_ACT[m].does}, and that is moving a lot.`, sayNo: `${N} ${PP9_ACT[r].does}, and that is resting.`, ...pp9Whys(['this body moves a lot', 'this body does not move a lot', `${he} ${PP9_ACT[m].does}`], ['this body is resting', 'this body is not resting', `${he} ${PP9_ACT[r].does}`]) }; }
+
+// Pre-K 4. Which one's big job is strong bones? Five sets of three, each of the three asked for a third of the times, so three tiles never tell
+// which is asked. Milk and yogurt never stand beside eggs and beans, nor eggs and beans beside fruits and vegetables, since each of those pairs
+// truly shares a job (milk builds muscle, an egg helps a body heal). When energy is asked, the vegetable is a vegetable (a banana gives energy) and the egg an
+// egg (so do beans); when thirst is asked, the milk is yogurt, which nobody drinks for thirst, and the fruit a vegetable.
+const PP9_SETS = [[['energy', 'muscles', 'thirst'], 8], [['energy', 'bones', 'heal'], 5], [['energy', 'bones', 'thirst'], 1], [['energy', 'heal', 'thirst'], 1], [['bones', 'heal', 'thirst'], 5]];
+const pp9SetOf = (rng) => { let x = rng() * 20; for (const [s, w] of PP9_SETS) { x -= w; if (x < 0) return s; } return PP9_SETS[0][0]; };
+const pp9Food = (rng, job, asked) => (job === 'heal' && ['energy', 'thirst'].includes(asked) ? pick(rng, ['broccoli', 'greenbeans']) : job === 'muscles' && asked === 'energy' ? 'egg' : job === 'bones' && asked === 'thirst' ? 'yogurt' : pick(rng, PP9_OF_JOB[job]));
+function pp9Job(rng) { const [j, ...rest] = shuffle(rng, pp9SetOf(rng)); const J = PP9_JOB[j]; const a = pp9Food(rng, j, j); const told = rng() < 0.5 ? pick(rng, J.told) : null;
+  return pp9Ask(rng, { story: told ? told[0] : null, prompt: told ? 'Which one\'s big job helps with that?' : `Which one's big job is ${J.ask}?`, answer: a, key: `pp9 job ${j}`, across: acrossBanks('job', ['yesno', 'add'], [`job ${j}`]), explain: `${pp9The(a)} ${pp9Does(a)}. That is ${PP9_FOOD[a].many ? 'their' : 'its'} big job.`,
+    wrong: rest.map((x) => { const t = pp9Food(rng, x, j); return [t, pp9The(t), `${pp9Does(t)}, but ${told ? told[1] : J.want}.`]; }) }); }
+// Which lunch does more big jobs? Which lunch does just one big job? A lunch of one kind (two foods, bread and rice, taking turns) beside a lunch of three or four
+// kinds, each with three or four foods, so how much is on a tray never tells. Keyed by the way asked and the one kind.
+const PP9_MEALS = ['energy', 'muscles', 'bones', 'heal'];
+const pp9Same = (rng, j) => { const two = shuffle(rng, PP9_OF_JOB[j]).slice(0, 2); const n = pick(rng, [3, 4]); return { two, tray: `tray.${Array.from({ length: n }, (_, i) => two[i % 2]).join('.')}` }; };
+const pp9Mixed = (rng) => { const js = shuffle(rng, PP9_MEALS).slice(0, pick(rng, [3, 4])); return { js, tray: `tray.${js.map((j) => pick(rng, PP9_OF_JOB[j])).join('.')}` }; };
+const PP9_COUNT = { 3: 'three', 4: 'four' }; const pp9Jobs = (js) => `does ${PP9_COUNT[js.length]} big jobs, ${pp9List(js.map((j) => PP9_JOB[j].ask))}`;
+const pp9Both = (two, j) => `the ${PP9_FOOD[two[0]].word} and the ${PP9_FOOD[two[1]].word} both ${PP9_JOB[j].many}`;
+function pp9Lunch(rng) { const j = pick(rng, PP9_MEALS); const S = pp9Same(rng, j); const M = pp9Mixed(rng); const more = rng() < 0.5; const one = `does just one big job, since all its foods ${PP9_JOB[j].many}`;
+  return pp9Ask(rng, { prompt: more ? 'Which lunch does more big jobs?' : 'Which lunch does just one big job?', answer: more ? M.tray : S.tray, key: `pp9 lunch ${more ? 'more' : 'one'} ${j}`, across: acrossBanks('lunch', ['yesno'], [`lunch ${j}`]), explain: `This lunch ${more ? pp9Jobs(M.js) : one}.`,
+    wrong: [more ? [S.tray, 'This lunch', `${one}.`] : [M.tray, 'This lunch', `${pp9Jobs(M.js)}.`]] }); }
+// Listen. Jolie's lunch has rice and an egg. Which one adds a new big job? The tray above holds two kinds, and the tiles are another food of each of
+// those kinds and one food of a kind it lacks, none of them on the tray, so a child has to think of the jobs. When energy is the new job, a fruit or
+// the beans go on the tray and a vegetable or the egg on the tile, since a banana and beans give energy too. Keyed by the new job.
+function pp9Add(rng) { const [n, x, y] = shuffle(rng, PP9_MEALS); const has = [x, y].map((j) => (n !== 'energy' || j === 'bones' ? shuffle(rng, PP9_OF_JOB[j]).slice(0, 2) : j === 'heal' ? [pick(rng, PP9_OF_KIND.fruit), pick(rng, PP9_OF_KIND.vegetable)] : ['beans', 'egg'])); const a = pick(rng, PP9_OF_JOB[n]);
+  return pp9Ask(rng, { story: `Jolie's lunch has ${PP9_FOOD[has[0][0]].some} and ${PP9_FOOD[has[1][0]].some}.`, prompt: 'Which one adds a new big job?', show: `tray.${has[0][0]}.${has[1][0]}`, answer: a, key: `pp9 add ${n}`, across: acrossBanks('add', ['job', 'yesno'], [`job ${n}`]), explain: `${pp9The(a)} ${pp9Does(a)}, and that is a new big job.`,
+    wrong: has.map(([on, too]) => [too, pp9The(too), `${pp9Does(too)}, but the ${PP9_FOOD[on].word} ${PP9_FOOD[on].many ? 'do' : 'does'} that job already.`]) }); }
+// Listen. Jolie dances and dances. How does her heart beat now? Which one makes her heart beat faster? What moving and resting do to a heart, heard
+// and seen, both ways round. Keyed by the way and what she does.
+const pp9Her = { jolie: 'Jolie', pal: 'Jolie\'s friend' };
+function pp9Heart(rng) { const who = pick(rng, ['jolie', 'pal']); const N = pp9Her[who]; const m = pick(rng, ['dance', 'ball']); const r = pick(rng, ['book', 'sleep']); const fast = rng() < 0.5; const [a, b] = fast ? [m, r] : [r, m]; const say = (x) => `${N} ${PP9_ACT[x].again}`; const does = (x) => (PP9_ACT[x].moves ? 'her heart beats faster' : 'her heart slows down');
+  if (rng() < 0.5) return pp9Ask(rng, { story: `${say(a)}.`, prompt: 'How does her heart beat now?', answer: `heart.${fast ? 'fast' : 'slow'}`, key: `pp9 heart now ${a}`, across: acrossBanks('heart', ['yesno'], [`heart ${fast ? 'fast' : 'slow'}`]), explain: `${say(a)}, so her heart beats ${fast ? 'fast' : 'slowly'}.`,
+    wrong: [[`heart.${fast ? 'slow' : 'fast'}`, 'This heart', `beats ${fast ? 'slowly' : 'fast'}, but ${say(a)}.`]] });
+  return pp9Ask(rng, { prompt: fast ? 'Which one makes her heart beat faster?' : 'Which one lets her heart slow down?', answer: `${who}.${a}`, key: `pp9 heart which ${a}`, across: acrossBanks('heart', ['yesno'], [`shows ${who}.${a}`]), explain: `${say(a)}, so ${does(a)}.`,
+    wrong: [[`${who}.${b}`, N, `${PP9_ACT[b].does} here, so ${does(b)}.`]] }); }
+// Yes or no: do two foods share one big job; does a lunch do just one big job; is this heart beating fast.
+function pp9Set4(rng) { const k = rng();
+  if (k < 0.4) { const [j, i] = shuffle(rng, PP9_MEALS); const [f, g] = shuffle(rng, PP9_OF_JOB[j]); const h = pick(rng, PP9_OF_JOB[i]); const both = pp9Both([f, g], j); const only = `the ${PP9_FOOD[f].word} ${pp9Does(f)}, and the ${PP9_FOOD[h].word} ${pp9Does(h)}`;
+    return { a: 'Do these two have the same big job?', b: 'Do these two have different big jobs?', yes: `${f}+${g}`, no: `${f}+${h}`, facts: [`job ${j}`, `job ${i}`], sayYes: `${pp9Cap(both)}.`, sayNo: `${pp9Cap(only)}.`, ...pp9Whys(['their jobs are the same', 'their jobs are different', `both foods ${PP9_JOB[j].many}`], ['their jobs are different', 'their jobs are the same', `only the ${PP9_FOOD[f].word} ${pp9Does(f)}`]) }; }
+  if (k < 0.75) { const j = pick(rng, PP9_MEALS); const S = pp9Same(rng, j); const M = pp9Mixed(rng); const both = pp9Both(S.two, j);
+    return { a: 'Does this lunch do just one big job?', b: 'Does this lunch do more than one big job?', yes: S.tray, no: M.tray, facts: [`lunch ${j}`], sayYes: `${pp9Cap(both)}.`, sayNo: `This lunch ${pp9Jobs(M.js)}.`, ...pp9Whys(['it does just one job', 'it does more than one job', `all its foods ${PP9_JOB[j].many}`], ['it does more than one job', 'it does just one job', `it does ${PP9_COUNT[M.js.length]}`]) }; }
+  return { a: 'Is this heart beating fast?', b: 'Is this heart beating slowly?', yes: 'heart.fast', no: 'heart.slow', facts: ['heart fast', 'heart slow'], sayYes: 'The beats are close together.', sayNo: 'The beats are far apart.', ...pp9Whys(['this heart beats fast', 'this heart does not beat fast', 'the beats are close together'], ['this heart beats slowly', 'this heart does not beat slowly', 'the beats are far apart']) }; }
+Object.assign(GENERATORS, {
+  'p3-fuel-now': (rng) => pp9Now(rng), 'p3-fuel-before': (rng) => pp9Before(rng), 'p3-fuel-kind': (rng) => pp9Kind(rng), 'p3-fuel-move': (rng) => pp9Move(rng), 'p3-fuel-yesno': (rng) => pp9YesNo(rng, pp9Set3(rng), ['now', 'before', 'kind', 'move']),
+  'p4-fuel-job': (rng) => pp9Job(rng), 'p4-fuel-lunch': (rng) => pp9Lunch(rng), 'p4-fuel-add': (rng) => pp9Add(rng), 'p4-fuel-heart': (rng) => pp9Heart(rng), 'p4-fuel-yesno': (rng) => pp9YesNo(rng, pp9Set4(rng), ['job', 'lunch', 'add', 'heart']),
+});
 // ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;
 // TEA's 2027 recommendations, VI.E.1; the lead's brief, engineer EB3's words). In plain terms: a block, a box, paper, play dough and a
 // blanket can each do something of their own (stack up tall, bend, change shape when we press), and so each one makes different things; and
@@ -55555,6 +55852,8 @@ export function describeChoice(choice, q = null) {
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;
+  // A food, a body or a lunch (pass PP) is said in its lesson's own words, a feeling by its sign.
+  const fuelSaid = pp9Said(raw); if (fuelSaid) return fuelSaid;
   // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
   // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;

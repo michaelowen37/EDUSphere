@@ -17604,55 +17604,104 @@ function COUNTING_MODULES() { return [
   {
     id: 'longer-and-heavier',
     order: 19,
-    title: 'Longer and heavier',
-    tagline: 'Length, height, weight and how much it holds',
+    title: 'Longer and taller',
+    tagline: 'Length, height, and a fair start',
     requires: ['comparing-numbers'],
     lesson: {
-      // Full standard (pass JX): the spoken lesson never said same length or taller, which its questions ask, and spoke of
-      // heavy and light over two equal lines. TEKS K.7A names capacity beside length and weight, and nothing taught it. All
-      // four are taught now, with a fair start for length and height, and a feather and a rock, a cup and a bucket beside
-      // their words (drawn now, paintings P21 and P22 logged).
-      paragraphs: ['There is more than one way to be bigger, so we say which way we mean. Length is how long a thing is, height is how tall it stands, weight is how heavy it is, and capacity is how much it holds.', 'To compare length or height fairly, start both things at the same place, side by side or on the same floor. The longer one reaches farther, the taller one reaches higher, and two that end at the same place are the same.', 'A heavier thing is harder to lift, like a rock beside a feather. A thing that holds more has more room inside, like a bucket beside a cup. A long stick is not always heavy, and a heavy rock is not always long.'],
-      keyIdea: 'Say which way you compare. Longer reaches farther, taller reaches higher, heavier is harder to lift, and more room inside holds more.',
-      example: { kind: 'bars', lengths: [3, 7], caption: 'Both lines start at the same place. The bottom one reaches farther, so it is longer.' },
-      pictures: [{ serial: 'P21', alt: 'A feather in one hand and a rock in the other', step: 4 }, { serial: 'P22', alt: 'A small cup beside a big bucket of water', step: 5 }],
+      // Rebuilt in pass QQ (engineer KC8; the kindergarten read's findings). In plain terms: this lesson had taught four ways to be bigger in seven
+      // lines, so weight and capacity moved to a lesson of their own, Heavier and holds more, the next one, and this one keeps length and height. A
+      // child who has lined two things up in pre-K now meets two that do not start together: a ribbon that starts farther along, slid back to
+      // the line, and a tower on a box, the box taken away. The module id stays, so nobody's record is lost.
+      paragraphs: ['There is more than one way to be bigger, so we say which way we mean. Length is how long a thing is from end to end, and height is how tall it stands from the floor up. We can measure both. We do not measure a color.', 'To compare two lengths, start both things at the same line. The longer one reaches farther, the shorter one stops sooner, and two that end together are the same length. If one starts farther along, its end fools us, so slide it back to the line first.', 'To compare two heights, stand both things on the same floor. The taller one reaches higher. A box under a tower lifts it up, but it does not make the tower taller, so take the box away first.'],
+      keyIdea: 'Start both things at the same place, and then look at where they end. Longer reaches farther, and taller reaches higher.',
+      example: { kind: 'lay', show: 'h.4.8.0.0', caption: 'Both ribbons start at the same line. The orange ribbon reaches farther, so it is longer.' },
       script: [
-        { say: 'There is more than one way to be bigger. To see which line is longer, start both lines at the same place.', show: { kind: 'bars', lengths: [3, 7] } },
-        { say: 'The longer line reaches farther, and the shorter line stops sooner.', show: { kind: 'bars', lengths: [7, 3] } },
-        { say: 'These two lines start together and end together, so they are the same length.', show: { kind: 'bars', lengths: [5, 5] } },
-        { say: 'Taller means reaching higher. Stand two towers on the same floor, and the taller one reaches higher.', show: { kind: 'bars', lengths: [4, 8], vertical: true } },
-        { say: 'Heavier means harder to lift. A rock is heavier than a feather, so the hand holding the rock feels it pull down more.', show: { kind: 'pair', a: { kind: 'icon', name: 'feather' }, b: { kind: 'icon', name: 'rock' } } },
-        { say: 'Some things hold more than others. A bucket holds more water than a cup, because it has more room inside.', show: { kind: 'pair', a: { kind: 'icon', name: 'teacup' }, b: { kind: 'icon', name: 'bucket' } } },
-        { say: 'So say which way you compare. A long stick is not always heavy, and a heavy rock is not always long.', show: { kind: 'icon', name: 'rock' } },
+        { say: 'There is more than one way to be bigger, so we say which way we mean. One way is length. Length is how long a ribbon is, from end to end.', show: { kind: 'lay', show: 'h.7' } },
+        { say: 'Here are two ribbons, and both start at the same line. The orange ribbon reaches farther, so it is longer.', show: { kind: 'lay', show: 'h.4.8.0.0' } },
+        { say: 'Now the orange ribbon stops sooner than the blue ribbon, so the orange one is shorter.', show: { kind: 'lay', show: 'h.9.5.0.0' } },
+        { say: 'These two ribbons start together, and they end together. They are the same length.', show: { kind: 'lay', show: 'h.6.6.0.0' } },
+        { say: 'Look out! The orange ribbon starts farther along, so its end fools us. This is not a fair start.', show: { kind: 'lay', show: 'h.7.5.0.4' } },
+        { say: 'Slide the orange ribbon back to the line. Now the start is fair, and we can tell. The blue ribbon is longer.', show: { kind: 'lay', show: 'h.7.5.0.0' } },
+        { say: 'Another way to be bigger is height. Height is how tall a tower stands. Both towers stand on the floor, and the orange tower reaches higher, so it is taller.', show: { kind: 'lay', show: 'v.4.7.0.0' } },
+        { say: 'Now the blue tower stands on a box. The box lifts it up, so it reaches higher. Is it taller? No, because the box is not part of the tower.', show: { kind: 'lay', show: 'v.4.6.3.0' } },
+        { say: 'Take the box away, so both towers stand on the floor. The orange tower is taller, and the blue tower is shorter.', show: { kind: 'lay', show: 'v.4.6.0.0' } },
+        { say: 'How long is the ribbon? That asks about its length. How tall is the tower? That asks about its height. We can measure both of those.', show: { kind: 'pair', a: { kind: 'lay', show: 'h.7' }, b: { kind: 'lay', show: 'v.5' } } },
+        { say: 'What color is the ribbon? That is a good question too, but a color is not a size, so we do not measure it.', show: { kind: 'lay', show: 'h.6' } },
+        { say: 'Your turn. Find two ribbons or two strings with a grown-up. Start them at the same place, and say which one is longer and how you know.', show: { kind: 'lay', show: 'h.8.6.0.0' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.7A (give an example of a measurable attribute of a given object, including length, capacity, and weight) and K.7B (compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference), and Common Core K.MD.A.1 and K.MD.A.2.'],
-    generators: ['kl-longer', 'kl-shorter', 'kl-same-length', 'kl-heavier-words', 'kl-taller', 'kl-holds-more'],
+    sources: ['Aligned with Texas TEKS K.7A in part (give an example of a measurable attribute of a given object, including length, capacity, and weight; this lesson teaches length and height, and leaves capacity and weight to Heavier and holds more, and the child saying an example aloud to a grown-up beside the screen) and K.7B in part (compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference; this lesson compares two objects by length and by height, and leaves the child describing the difference aloud to a grown-up beside the screen), and Common Core K.MD.A.1 in part (describe measurable attributes of objects, such as length or weight; describe several measurable attributes of a single object; this lesson teaches length and height, and leaves out weight and several attributes of one object) and K.MD.A.2 (directly compare two objects with a measurable attribute in common, to see which object has "more of"/"less of" the attribute, and describe the difference).'],
+    generators: ['kl-lined-up', 'kl-start-apart', 'kl-on-a-box', 'kl-fair-start', 'kl-show-me', 'kl-find-out'],
+  },
+  {
+    // Weight and capacity on their own (pass QQ, engineer KC8: split from Longer and heavier, whose seven lines had held all four ways to be
+    // bigger). In plain terms: pre-K 4 asked which side of a balance is heavier and which container holds more, so kindergarten asks what comes next:
+    // two balances that put three things in order, both containers poured both ways, one pair compared two ways (the tall vase holds less than the
+    // short tub), and which way of finding out fits which question. The things, their weights and what each container holds are the pre-K
+    // lessons' own (OK1_THINGS and OJ1_POTS), so no weight or amount is written here.
+    id: 'heavier-and-holds-more',
+    order: 20,
+    title: 'Heavier and holds more',
+    tagline: 'Weight, and how much a thing holds',
+    requires: ['longer-and-heavier'],
+    lesson: {
+      paragraphs: ['Weight is how heavy a thing is. You cannot see it, so hold one thing in each hand, or ask a balance. The heavier side goes down, the lighter side goes up, and two things that weigh the same stay level. A bigger thing is not always a heavier thing.', 'Capacity is how much a thing holds. A thing that holds more has more room inside. To find out, fill one with water and pour it into the other. If there is still room, the second one holds more. If the water spills over, the second one holds less. If it fills right to the top and none spills, they hold the same.', 'One thing can be compared in many ways. A tall vase can hold less than a short tub, and a big beach ball can weigh less than a bucket of sand. So say which way you mean, and then choose how to find out.'],
+      keyIdea: 'A balance tells which is heavier. Pouring tells which holds more. Bigger is not always heavier, and taller does not always hold more.',
+      example: { kind: 'weigh', on: ['rock', 'feather'], caption: 'The side of the balance with the rock goes down, so the rock is heavier than the feather.' },
+      pictures: [{ serial: 'P21', alt: 'A feather in one hand and a rock in the other', step: 0 }, { serial: 'P22', alt: 'A small glass beside a big bucket of water', step: 8 }, { serial: 'P324', alt: 'A small girl with curly black hair in one high puff with a yellow band and warm brown skin in a sky-blue t-shirt, standing at a low classroom table and pouring water from a tall thin clear vase into a short wide clear tub, her teacher standing right beside her and steadying the tub with both hands, a man with short black hair, a trimmed black beard and deep brown skin in a maroon sweater vest over a white shirt, both looking at the water and smiling', step: 10 }],
+      script: [
+        { say: 'Weight is how heavy a thing is. You cannot see weight, but you can feel it. Hold a feather in one hand and a rock in the other, and the rock pulls your hand down more.', show: { kind: 'weigh', show: ['feather', 'rock'] } },
+        { say: 'A balance can show us too. The side with the rock goes down, so the rock is heavier. The side with the feather goes up, so the feather is lighter.', show: { kind: 'weigh', on: ['rock', 'feather'] } },
+        { say: 'When the two sides of a balance stay level, the two things weigh the same. The red block and the blue block weigh the same.', show: { kind: 'weigh', on: ['redblock', 'blueblock'] } },
+        { say: 'Bigger is not always heavier. The beach ball is bigger than the bucket of sand, but the balance shows that the bucket of sand is heavier.', show: { kind: 'weigh', on: ['beachball', 'sand'] } },
+        { say: 'The box is bigger than the brick too, but the brick goes down. So ask the balance, not your eyes.', show: { kind: 'weigh', on: ['box', 'brick'] } },
+        { say: 'Sometimes the bigger one is heavier. The sponge is bigger than the leaf, and the sponge goes down on the balance. The leaf goes up, so the leaf is lighter.', show: { kind: 'weigh', on: ['leaf', 'sponge'] } },
+        { say: 'Two balances can put three things in order. The brick is heavier than the can, and the can is heavier than the crayon. So the brick is the heaviest of the three.', show: { kind: 'weigh', scales: ['brick.can.left', 'can.crayon.left'] } },
+        { say: 'Which one is the lightest of the three? The crayon goes up beside the can, and the can goes up beside the brick. So the balance says the crayon is the lightest.', show: { kind: 'weigh', scales: ['brick.can.left', 'can.crayon.left'] } },
+        { say: 'Capacity is how much a thing holds. A bucket holds more water than a glass, because the bucket has more room inside.', show: { kind: 'hold', show: ['glass-full', 'bucket-full'] } },
+        { say: 'To find out which holds more, pour one into the other. Fill the jar, and pour it into the tub. There is still room in the tub, so the tub holds more.', show: { kind: 'hold', pour: ['jar', 'tub'] } },
+        { say: 'Taller does not always hold more. The vase is taller than the tub, but water from the vase leaves room in the tub. So the vase is taller, and the tub holds more.', show: { kind: 'hold', pour: ['vase', 'tub'] } },
+        { say: 'Now fill the tub, and pour it into the vase. The water spills over the top, so the vase has less room inside.', show: { kind: 'hold', pour: ['tub', 'vase'] } },
+        { say: 'Pour the glass into the bowl. The water fills the bowl right to the top, and none spills. They hold the same.', show: { kind: 'hold', pour: ['glass', 'bowl'] } },
+        { say: 'Now pour the pot into the bucket. There is still room in the bucket, so the bucket holds more, and the pot has less room inside.', show: { kind: 'hold', pour: ['pot', 'bucket'] } },
+        { say: 'One bucket has a height, a weight and a capacity. There are so many ways to be bigger! So always say which way you mean.', show: { kind: 'hold', show: ['bucket-empty'] } },
+        { say: 'Then choose how to find out about a bucket and a pot. Which is taller? Stand them side by side. Which is heavier? Put them on a balance. Which holds more? Fill one and pour.', show: { kind: 'hold', show: ['bucket-empty', 'pot-empty'] } },
+        { say: 'Your turn. Hold a rock in one hand and a crayon in the other, and tell a grown-up which is heavier. Then find two cups, and pour to see which holds more.', show: { kind: 'weigh', show: ['rock', 'crayon'] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.7A in part (give an example of a measurable attribute of a given object, including length, capacity, and weight; this lesson teaches capacity and weight, and leaves length to Longer and taller, and the child saying an example aloud to a grown-up beside the screen) and K.7B in part (compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference; this lesson compares two objects by weight and by capacity, and leaves the child describing the difference aloud to a grown-up beside the screen), and Common Core K.MD.A.1 (describe measurable attributes of objects, such as length or weight; describe several measurable attributes of a single object) and K.MD.A.2 (directly compare two objects with a measurable attribute in common, to see which object has "more of"/"less of" the attribute, and describe the difference).'],
+    generators: ['kw-balance', 'kw-three', 'kw-pour', 'kw-two-ways', 'kw-find-out', 'kw-how'],
   },
   {
     id: 'sorting',
     order: 17,
     title: 'Sorting',
-    tagline: 'Putting things in groups',
+    tagline: 'Same things, new rule, new groups',
     requires: ['shapes'],
     lesson: {
-      // Full standard (pass JX): the lesson showed dots while it talked about counting a group of squares, and never taught
-      // what does not belong or how many groups there are, which its questions ask. Sorting by color is shown too.
-      paragraphs: ['Sorting means putting things that are alike together. Each group has a rule, like every one is a circle, and anything that does not fit the rule does not belong there.', 'After sorting, count each group to see which has more. The group with the bigger number has more. To find how many groups there are, count the kinds of things.', 'We can sort by shape, by color or by size, so first decide the rule. Socks can be sorted by color, red with red and blue with blue.'],
-      keyIdea: 'Put things that are alike together, then count each group.',
-      example: { kind: 'pair', a: { kind: 'shape', name: 'circle' }, b: { kind: 'shape', name: 'square' }, caption: 'Circles go with circles, and squares go with squares.' },
+      // Rebuilt in pass QQ (engineer KC8; the kindergarten read's findings). In plain terms: every group had been one shape that looked just alike, so a
+      // child could answer by matching pictures, which pre-K does. Now the same four shapes are sorted by color and then by shape, so the
+      // rule is what makes a group; a thing is asked for that fits the rule and looks like nothing in the group; and the groups are counted and
+      // compared as they stand, drawn in trays (kind sorted, qq8SortScene).
+      paragraphs: ['Sorting means putting things that are alike together. First choose a rule. The same four shapes can be sorted by color, the red ones together and the blue ones together, or by shape, the circles together and the squares together. They are the same things with a new rule, so they make new groups.', 'A thing belongs in a group when it fits the rule. If the rule is red, a red triangle belongs even when nothing else there is a triangle. A thing that does not fit the rule does not belong.', 'After sorting, count each group to see which has more and which has fewer. To find how many groups there are, count the groups, not the things in them.'],
+      keyIdea: 'Choose a rule, put the things that fit it together, and say your rule. Then count each group.',
+      example: { kind: 'sorted', show: 'rc.rs+bc.bs', caption: 'These shapes are sorted by color. The red ones are together, and the blue ones are together.' },
       script: [
-        { say: 'Sorting means putting things that are alike together. Circles go with circles, and squares go with squares.', show: { kind: 'pair', a: { kind: 'shape', name: 'circle' }, b: { kind: 'shape', name: 'square' } } },
-        { say: 'Each group has a rule. In the triangle group, every one is a triangle, so a circle does not belong there.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle' }, b: { kind: 'shape', name: 'circle' } } },
-        { say: 'In the rectangle group, every one is a rectangle, so a circle does not belong there either.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle' }, b: { kind: 'shape', name: 'circle' } } },
-        { say: 'Then count each group. Here are four squares. One, two, three, four.', show: { kind: 'pattern', items: ['square', 'square', 'square', 'square'], colour: 'blue', counting: true } },
-        { say: 'Count the circles too. One, two, three, four, five. Five is more than four, so the circle group has more.', show: { kind: 'pattern', items: ['circle', 'circle', 'circle', 'circle', 'circle'], colour: 'red', counting: true } },
-        { say: 'To find how many groups there are, count the kinds. A circle, a square and a triangle make three groups.', show: { kind: 'pattern', items: ['circle', 'square', 'triangle'], colour: 'green' } },
-        { say: 'We can sort by color too. Red socks go with red socks, and blue socks go with blue socks.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'swatch', colour: 'blue' } } },
+        { say: 'Sorting means putting things that are alike together. Here are four shapes, a red circle, a blue square, a blue circle and a red square. How could we sort them?', show: { kind: 'sorted', show: 'rc.bs.bc.rs' } },
+        { say: 'We can sort by color. The red circle and the red square go together. The blue circle and the blue square go together.', show: { kind: 'sorted', show: 'rc.rs+bc.bs' } },
+        { say: 'We can sort the very same shapes by shape. Now the circles go together, and the squares go together.', show: { kind: 'sorted', show: 'rc.bc+rs.bs' } },
+        { say: 'They are the same circles and squares, but a new rule makes new groups. So say your rule. This time it is color.', show: { kind: 'sorted', show: 'bc.bs+rc.rs' } },
+        { say: 'We can sort by size too. The big circle and the big square go together. The little circle and the little square go together.', show: { kind: 'sorted', show: 'rcg.bsg+bcl.rsl' } },
+        { say: 'A thing belongs when it fits the rule. The rule for this group is red. A red circle, a red square and a red triangle all belong, because the shape does not matter.', show: { kind: 'sorted', show: 'rc.rs.rt' } },
+        { say: 'Which one does not belong? Three of these are circles, and one is a square. The square does not belong, even though its color is blue like one of the circles.', show: { kind: 'sorted', show: 'rc.bc.yc.bs' } },
+        { say: 'After we sort, we count each group. Four squares. One, two, three, four. Five circles. One, two, three, four, five.', show: { kind: 'sorted', show: 'bs.rs.bs.ys+rc.rc.bc.yc.rc' } },
+        { say: 'You say five after four, so five is more. The circle group has more, and the square group has fewer. If both counts stop at one number, they are the same.', show: { kind: 'sorted', show: 'bs.rs.bs.ys+rc.rc.bc.yc.rc' } },
+        { say: 'How many groups are there? Count the groups, not the things. The circles are one, the squares are two, and the triangles are three. That is three groups.', show: { kind: 'sorted', show: 'rc.bc+bs.ys+yt.rt' } },
+        { say: 'Your turn. Find some socks, blocks or toys with a grown-up. Sort them, say your rule, and then sort the same ones a new way, as we did with the circles and squares.', show: { kind: 'sorted', show: 'rc.bs.bc.rs' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.8A in part (collect, sort, and organize data into two or three categories; this lesson teaches sorting shapes and colors into groups by a rule and counting each group, and leaves out collecting the data) and Common Core K.MD.B.3 (classify objects into given categories; count the numbers of objects in each category and sort the categories by count).'],
-    generators: ['ko-belongs', 'ko-count-group', 'ko-which-group-more', 'ko-does-not-belong', 'ko-how-many-groups'],
+    sources: ['Aligned with Texas TEKS K.8A in part (collect, sort, and organize data into two or three categories; this lesson teaches sorting the same things into two or three groups by color, by shape and by size, and counting each group, and leaves out collecting the data) and Common Core K.MD.B.3 (classify objects into given categories; count the numbers of objects in each category and sort the categories by count).'],
+    generators: ['ko-rule', 'ko-show-rule', 'ko-belongs', 'ko-does-not-belong', 'ko-count-group', 'ko-which-group-more', 'ko-how-many-groups'],
   },
   {
     id: 'solids',
@@ -17846,18 +17895,24 @@ function COUNTING_MODULES() { return [
       // Earmark E2, pass KL (TEKS K.8B, use data to create real-object and picture graphs, and K.8C, draw conclusions from
       // real-object and picture graphs): a real-object graph lines the things up in rows from one edge, a picture graph draws
       // one picture for each thing so the graph outlives the things, and the conclusions a five-year-old draws are more,
-      // fewer, the same, how many in each row, how many in all, how many more, and the most and fewest of three rows.
+      // fewer, the same, how many in each row, how many in all, how many more, and the most and fewest of three rows. Since pass QQ
+      // (engineer KC8) a line says one of them at a time, matching the rows and counting on among them, and the last is a turn with a grown-up.
       paragraphs: ['After we sort things and count them, we can show the counts in a graph. A graph lets you see which group has more without counting again. First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square. The balls go in one row and the teddy bears in another, both rows starting at the same end, so you can see which row is longer. With one thing in each square, the row that reaches farther has more.', 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear. The graph stays even after the toys are put away.', 'A graph answers questions. How many balls? Three. Which has fewer? The bears, because two is fewer than three. There is one more ball than bears, because three is one more than two. How many toys in all? Three and two make five.', 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day. The sunny row is the longest, so sunny days were the most, and snowy days were the fewest.'],
       keyIdea: 'A real-object graph puts one real thing in each same-size square, in rows. A picture graph draws one picture for each thing. With one thing in each same-size space, the longer row has more.',
       example: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }], caption: 'Three balls and two teddy bears. The ball row is longer, so there are more balls.' },
       script: [
         { say: 'After we sort things and count them, we can show the counts in a graph. A graph lets you see which group has more without counting again.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square. The balls go in one row and the teddy bears in another, both rows starting at the same end, so you can see which row is longer.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'With one thing in each square, the row that reaches farther has more. The ball row is longer, so there are more balls. Count to see how many. One, two, three balls, and one, two teddy bears.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear. The graph stays even after the toys are put away.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'A graph answers questions. How many balls? Three. Which has fewer? The bears, because two is fewer than three. There is one more ball than bears, because three is one more than two. How many toys in all? Three and two make five.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
-        { say: 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day. The sunny row is the longest, so sunny days were the most, and snowy days were the fewest.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
-        { say: 'Sort, count, and make a graph. The graph shows you which has more, which has fewer, and how many in all.', show: { kind: 'flow', steps: ['sort', 'count', 'graph'] } },
+        { say: 'First, a real-object graph. Put the real things on a mat of same-size squares, one thing in each square.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'The balls go in one row and the teddy bears in another. Both rows start at the same end, so you can see which row is longer.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'With one thing in each square, the longer row has more, and the shorter row has fewer. The ball row reaches farther, so there are more balls. The teddy bear row stops sooner.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'A graph answers questions. How many balls are there? Count the ball row. One, two, three. How many teddy bears are there? One, two.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'How many more balls than teddy bears are there? Match them, one ball with one bear. One ball has no partner, so there is one more ball.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'How many toys are there in all? In all means both rows together. Start with the three balls, and count on for the bears. Four, five. That makes five toys in all.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'Now a picture graph. Draw one picture for each thing, all the same size, one for each ball and one for each bear.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'When the real balls and bears are put away, the real-object graph is gone. The picture graph is still there.', show: { kind: 'picto', rows: [{ icon: 'ball', count: 3 }, { icon: 'teddy', count: 2 }] } },
+        { say: 'A graph can have three rows. This week had four sunny days, two rainy days and one snowy day.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
+        { say: 'The sunny row is the longest, so sunny days were the most. The snowy row is the shortest, so snowy days were the fewest.', show: { kind: 'picto', rows: [{ icon: 'sun', count: 4 }, { icon: 'rain', count: 2 }, { icon: 'snow', count: 1 }] } },
+        { say: 'Your turn. Sort some toys with a grown-up, and line them up in rows that start at the same end. Then say which row has more, and how many there are in all.', show: { kind: 'picto', rows: [{ icon: 'block', count: 4 }, { icon: 'ball', count: 3 }] } },
       ],
       pictures: [{ serial: 'P44', step: 1, alt: 'Two rows of toys on a mat of same-size squares, one toy in each square, three balls in one row and two teddy bears in a shorter row, both rows starting at the same edge' }],
     },
@@ -55913,10 +55968,8 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Longer, shorter, heavier. A choice 'bar:7' is a line seven units long.
-const HEAVY_PAIRS = [['a feather', 'a rock', 'a rock'], ['a leaf', 'a book', 'a book'], ['a balloon', 'a bucket of water', 'a bucket of water'], ['a sock', 'a chair', 'a chair'], ['a crayon', 'a car', 'a car'], ['a paper cup', 'a brick', 'a brick']];
-// Holds more (pass JX): capacity, which TEKS K.7A names beside length and weight. Each pair is [smaller, bigger].
-const HOLD_PAIRS = [['a cup', 'a bucket'], ['a spoon', 'a bowl'], ['a sink', 'a bathtub'], ['a glass', 'a pitcher'], ['a teacup', 'a teapot'], ['a pocket', 'a backpack']];
+// Longer and taller at pre-K 4 (Big and small and Which is bigger?), which two pre-K lessons still use word for word; kindergarten's own banks for
+// length and height stand below (kl-lined-up and the rest, pass QQ). A choice 'bar:7' is a line seven units long.
 Object.assign(GENERATORS, {
   // Full standard (pass JX): each explanation gives the reason, and lines and towers are compared from the same start.
   'kl-longer': (rng) => {
@@ -55927,21 +55980,6 @@ Object.assign(GENERATORS, {
       whyNot: p3WhyNot(choices, answer, () => ({ name: 'The shorter line', why: 'does not reach as far, and both start at the same place.' })),
       alsoRight: ['When two crayons start at the same place, the one that reaches farther is longer.'] };
   },
-  'kl-shorter': (rng) => {
-    const [a, b] = distinctCounts(rng, 2, 9, randInt(rng, 2, 9));
-    return { type: 'choice', story: null, prompt: 'Which line is shorter?', choices: shuffle(rng, [`bar:${a}`, `bar:${b}`]), answer: `bar:${Math.min(a, b)}`,
-      explain: 'Both lines start at the same place, and this one stops sooner, so it is shorter.', visual: null, explainVisual: null };
-  },
-  'kl-same-length': (rng) => {
-    const n = randInt(rng, 2, 8); const other = distinctCounts(rng, 2, 9, n)[1];
-    return { type: 'choice', story: null, prompt: 'Which line is the same length as the top one?', choices: shuffle(rng, [`bar:${n}`, `bar:${other}`]), answer: `bar:${n}`,
-      explain: 'Both lines start at the same place and end at the same place, so they are the same length.', visual: { kind: 'bars', lengths: [n] }, explainVisual: null };
-  },
-  'kl-heavier-words': (rng) => {
-    const [light, heavy, answer] = HEAVY_PAIRS[randInt(rng, 0, HEAVY_PAIRS.length - 1)];
-    return { type: 'choice', story: `${capFirst(light)} and ${heavy}.`, prompt: 'Which is heavier?', choices: shuffle(rng, [light, heavy]), answer,
-      explain: `${capFirst(heavy)} is heavier than ${light}, so it would be much harder to lift.`, visual: null, explainVisual: null };
-  },
   'kl-taller': (rng) => {
     const [a, b] = distinctCounts(rng, 2, 9, randInt(rng, 2, 9)); const choices = shuffle(rng, [`tower:${a}`, `tower:${b}`]); const answer = `tower:${Math.max(a, b)}`;
     // The shorter tower does not reach as high from the same floor (pass MH), true in every lesson that uses this kind.
@@ -55950,18 +55988,209 @@ Object.assign(GENERATORS, {
       whyNot: p3WhyNot(choices, answer, () => ({ name: 'The shorter tower', why: 'does not reach as high, and both stand on the same floor.' })),
       alsoRight: ['When two friends stand back to back, the one whose head reaches higher is taller.'] };
   },
-  'kl-holds-more': (rng) => {
-    const [small, big] = HOLD_PAIRS[randInt(rng, 0, HOLD_PAIRS.length - 1)];
-    return { type: 'choice', story: `${capFirst(small)} and ${big}.`, prompt: 'Which holds more?', choices: shuffle(rng, [small, big]), answer: big,
-      explain: `${capFirst(big)} holds more than ${small}. It has more room inside, so it takes more to fill it.`, visual: null, explainVisual: null };
-  },
 });
 
-// Sorting into groups. Groups are shapes, because a child already knows those.
-// A square is a special rectangle (TEKS K.6A, pass JW), so no sorting question sets a square and a rectangle apart as
-// different groups: the square would belong in both (pass JX).
-const squareAndRectangle = (a, b) => (a === 'square' && b === 'rectangle') || (a === 'rectangle' && b === 'square');
-const SORT_SETS = [['circle', 'triangle'], ['circle', 'square'], ['circle', 'rectangle'], ['triangle', 'square'], ['triangle', 'rectangle'], ['circle', 'triangle', 'square'], ['circle', 'triangle', 'rectangle']];
+// Longer and taller, Heavier and holds more, and Sorting (kindergarten; pass QQ, engineer KC8). In plain terms: the two pictures these lessons
+// add, and the parts their banks share. Every answer and every reason below is worked out from the lengths, the weights, the amounts or
+// the shapes a picture is made of, never written per question, and the screen only draws what qq8LayRead and qq8SortScene hand it.
+//
+// Two ribbons or two towers (kind lay; a tile is lay:h.5.7.0.3). h is ribbons lying down, the blue one above the orange one, each so many units
+// long and each starting so many units along from the line; v is towers of blocks, the blue one on the left, each so many blocks tall and
+// each standing on the floor or on a box so many blocks high. h.7 and v.5 are one ribbon and one tower alone. Blue is always first, so a
+// ribbon is told by its place as well as its color.
+export const QQ8_UNITS = 12;
+export const qq8LayRead = (token) => { const m = /^([hv])\.([1-9])(?:\.([1-9])\.([0-4])\.([0-4]))?$/.exec(String(token)); if (!m) return null;
+  const lens = m[3] ? [Number(m[2]), Number(m[3])] : [Number(m[2])]; const offs = m[3] ? [Number(m[4]), Number(m[5])] : [0];
+  return lens.every((n, i) => n + offs[i] < QQ8_UNITS) ? { up: m[1] === 'v', lens, offs } : null; };
+const QQ8_SIDES = ['blue', 'orange'];
+const qq8Laid = (up) => (up ? 'tower' : 'ribbon');
+// A set of shapes, sorted into trays or not sorted yet (kind sorted; a tile is sorted:rc.rs+bc.bs). Each thing is its color's letter, its
+// shape's letter and, where sizes differ, g for a big one or l for a little one; a dot stands between two things and a plus between two trays.
+const QQ8_COLOR = { r: 'red', b: 'blue', y: 'yellow' }; const QQ8_SHAPE = { c: 'circle', s: 'square', t: 'triangle' }; const QQ8_SIZE = { g: 'big', l: 'little' };
+export const qq8SortRead = (token) => { const groups = String(token).split('+').map((g) => g.split('.'));
+  return groups.length <= 4 && groups.every((g) => g.length <= 6 && g.every((t) => /^[rby][cst][gl]?$/.test(t))) ? groups.map((g) => g.map((t) => ({ colour: QQ8_COLOR[t[0]], shape: QQ8_SHAPE[t[1]], size: t[2] ? QQ8_SIZE[t[2]] : null }))) : null; };
+const qq8Tok = (x) => `${x.colour[0]}${x.shape[0]}${x.size ? (x.size === 'big' ? 'g' : 'l') : ''}`;
+const qq8Trays = (groups) => groups.map((g) => g.map(qq8Tok).join('.')).join('+');
+// Where every tray and every shape sits. All the trays of a picture are one size, so a tray's room never tells which holds more: one row for
+// one or two things a tray, two rows for more, and four across where nothing is sorted yet. A cell is 26 units, a big shape or a plain one fills
+// it, and a little one is about half as wide.
+export const qq8SortScene = (token) => { const groups = qq8SortRead(token); if (!groups) return null; const most = Math.max(...groups.map((g) => g.length));
+  const cols = groups.length === 1 ? Math.min(most, 4) : most <= 2 ? most : most <= 4 ? 2 : 3; const rows = Math.ceil(most / cols); const cell = 26; const pad = 5; const gap = 8;
+  const w = cols * cell + 2 * pad; const h = rows * cell + 2 * pad;
+  return { w: groups.length * (w + gap) - gap, h, trays: groups.map((_, g) => ({ x: g * (w + gap), w })),
+    pieces: groups.flatMap((g, k) => g.map((x, i) => { const s = x.size === 'little' ? 14 : cell; return { ...x, group: k, s, x: k * (w + gap) + pad + (i % cols) * cell + (cell - s) / 2, y: pad + Math.floor(i / cols) * cell + (cell - s) / 2 }; })) }; };
+// A picture of either kind, read from a tile's token (lay:h.6.6.0.0, sorted:rc.bs) or null.
+export const qq8Of = (c) => { const m = /^(lay|sorted):([a-z0-9.+]+)$/.exec(String(c)); return m && (m[1] === 'lay' ? qq8LayRead(m[2]) : qq8SortRead(m[2])) ? { kind: m[1], show: m[2] } : null; };
+// Said for a screen reader as a child sees it: where each ribbon starts and which reaches farther, or what is in each tray.
+export const qq8Said = (c) => { const v = qq8Of(c); if (!v) return null;
+  if (v.kind === 'sorted') { const all = qq8SortRead(v.show); const told = (g) => g.map((x) => [x.size, x.colour, x.shape].filter(Boolean).join(' ')).join(', '); return all.length === 1 ? `the shapes ${told(all[0])}` : all.map((g, i) => `${i ? 'another' : 'one'} group with ${told(g)}`).join(', and '); }
+  const { up, lens, offs } = qq8LayRead(v.show); const thing = qq8Laid(up); if (lens.length === 1) return `the blue ${thing}`;
+  const ends = lens.map((n, i) => n + offs[i]); const far = ends[0] === ends[1] ? `both ending ${up ? 'at one height' : 'together'}` : `the ${QQ8_SIDES[ends[0] > ends[1] ? 0 : 1]} one reaching ${up ? 'higher' : 'farther'}`;
+  const late = offs.map((o, i) => (o ? `the ${QQ8_SIDES[i]} one ${up ? 'on a box' : 'starting farther along'}` : null)).filter(Boolean);
+  return `the blue ${thing} and the orange ${thing}, ${late.length ? late.join(', ') : up ? 'both on the floor' : 'both starting at the line'}, ${far}`; };
+// What a lesson line must name of a picture (the scripts test's rule): the ribbon or the tower, a box where one stands, and each kind of
+// shape, one at a time.
+export const qq8Nouns = (v) => { if (!v) return []; if (v.kind === 'lay') { const p = qq8LayRead(v.show); return p ? [qq8Laid(p.up), ...(p.up && p.offs.some(Boolean) ? ['box'] : [])] : []; }
+  const g = v.kind === 'sorted' ? qq8SortRead(v.show) : null; return g ? [...new Set(g.flat().map((x) => x.shape))] : []; };
+
+// Two ribbons or two towers: which is longer, which is shorter, or are they the same? One maker for the three banks that ask it, so an answer and
+// a reason are read from the picture's own numbers. The end a child sees is never the answer by itself: in Start apart and On a box the one that
+// reaches farther is right a third of the time, since a third are the same length and a third are longer without reaching farther.
+const QQ8_SAME = 'They are the same';
+function qq8LayAsk(rng, up, lens, offs) { const thing = qq8Laid(up); const less = rng() < 0.5; const word = up ? (less ? 'shorter' : 'taller') : less ? 'shorter' : 'longer'; const far = up ? 'higher' : 'farther'; const size = up ? 'height' : 'length';
+  const same = lens[0] === lens[1]; const best = same ? null : (lens[0] > lens[1]) !== less ? 0 : 1; const name = (i) => `The ${QQ8_SIDES[i]} ${thing}`; const answer = same ? QQ8_SAME : name(best); const late = offs[0] ? 0 : offs[1] ? 1 : null;
+  const fix = late === null ? (up ? 'Both towers stand on the floor.' : 'Both ribbons start at the line.') : up ? 'Take the box away.' : `Slide the ${QQ8_SIDES[late]} ribbon back to the line.`;
+  const why = (i) => (late === null ? (same ? `ends right where the other one ends, so it is not ${word}.` : less ? `reaches ${far}, so it is the ${up ? 'taller' : 'longer'} one.` : `${up ? 'does not reach as high' : 'stops sooner'}, so it is the shorter one.`)
+    : i === late ? (up ? 'stands on a box, and the box lifts it. Count only its own blocks.' : 'starts farther along, so its end cannot tell us. Slide it back first.')
+      : up ? 'stands on the floor. Take the box away from the other one, and look again.' : 'starts at the line. Slide the other one back to it, and look again.');
+  const whySame = late === null ? `would mean they end together, and one reaches ${far}.` : up ? 'would mean they end together with the box gone.' : 'would mean they end together after you slide one back.';
+  const choices = shuffle(rng, [name(0), name(1), QQ8_SAME]);
+  return { type: 'choice', story: null, prompt: `Which ${thing} is ${word}?`, choices, answer, visual: { kind: 'lay', show: `${up ? 'v' : 'h'}.${lens.join('.')}.${offs.join('.')}` }, explainVisual: null, alsoRight: [],
+    explain: `${fix} ${same ? `They end together, so they are the same ${size}.` : `${name(best)} ${less ? (up ? 'does not reach as high' : 'stops sooner') : `reaches ${far}`}, so it is ${word}.`}`,
+    whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: `The same ${size}`, why: whySame } : { name: c, why: why(c === name(0) ? 0 : 1) })) }; }
+// Two that start apart, dealt in three equal kinds: the same size; the late one the bigger, which also reaches farther; and the one at the
+// start the bigger, though the late one reaches farther.
+function qq8Apart(rng, up) { const late = randInt(rng, 0, 1); const kind = randInt(rng, 0, 2); const put = (a, b) => (late ? [b, a] : [a, b]);   // a is the late one
+  if (kind === 0) { const n = randInt(rng, up ? 2 : 3, up ? 6 : 7); return qq8LayAsk(rng, up, [n, n], put(randInt(rng, up ? 1 : 2, up ? 3 : 4), 0)); }
+  if (kind === 1) { const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n + randInt(rng, up ? 1 : 2, up ? 2 : 3), n), put(randInt(rng, up ? 1 : 2, 3), 0)); }
+  const more = up ? randInt(rng, 1, 2) : 2; const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n, n + more), put(more + randInt(rng, 1, up ? 1 : 2), 0)); }
+// What Omar wants to find out, by what he asks or does. why is each word's own reason: why a story about another word is not about this one.
+export const QQ8_FIND = {
+  long: { choice: 'How long', told: ['Omar starts two ribbons at the same line and looks at their ends.', 'Omar asks if this rope will reach across the whole room.', 'Omar wants a string that goes all the way around the drum.', 'Omar puts two socks heel to heel and looks at the toes.', 'Omar asks if this stick will reach from one side of the puddle to the other.'], say: 'Length is how long a thing is, from end to end.', why: 'is about reaching from end to end, and this story is not.' },
+  tall: { choice: 'How tall', told: ['Omar stands back to back with a friend to see whose head is higher.', 'Omar asks how high his block tower reaches.', 'Omar wants to know if he can walk under the table.', 'Omar marks the wall right over the top of his head.', 'Omar stands two plants on the floor and looks at their tops.'], say: 'Height is how tall a thing stands, from the floor up.', why: 'is about reaching up from the floor, and this story is not.' },
+  color: { choice: 'What color', told: ['Omar looks for the yellow cup, not the blue one.', 'Omar asks if the leaf is green or brown.', 'Omar wants a red crayon for his picture of a fire truck.', 'Omar puts his blue sock with the other blue sock.'], say: 'A color is how a thing looks. It is not a size, so we do not measure it.', why: 'does not tell a size, and Omar asks about a size here.' },
+};
+// A story and the words that could go with it: a choice is a few words, heard when it is tapped. key keeps two cards about one word apart.
+const qq8Told = (rng, table, prompt, key) => { const k = pick(rng, Object.keys(table)); const choices = shuffle(rng, Object.values(table).map((x) => x.choice));
+  return { type: 'choice', story: pick(rng, table[k].told), prompt, choices, answer: table[k].choice, explain: table[k].say, visual: null, explainVisual: null, alsoRight: [], aboutWords: [`${key} ${k}`],
+    whyNot: Object.fromEntries(Object.values(table).filter((x) => x !== table[k]).map((x) => [x.choice, { name: x.choice, why: x.why }])) }; };
+Object.assign(GENERATORS, {
+  // Longer and taller (pass QQ). Lined up: a fair start, and the question asks for the longer, the shorter, or neither, a quarter of them the same.
+  'kl-lined-up': (rng) => { const up = rng() < 0.4; const same = rng() < 0.28; const n = randInt(rng, 3, 8); const m = same ? n : pick(rng, [3, 4, 5, 6, 7, 8, 9].filter((x) => x !== n && Math.abs(x - n) <= 4)); return qq8LayAsk(rng, up, [n, m], [0, 0]); },
+  'kl-start-apart': (rng) => qq8Apart(rng, false),
+  'kl-on-a-box': (rng) => qq8Apart(rng, true),
+  // Towers stand in one row and ribbons one picture under another (sideBySide), so each is drawn as large as a phone allows.
+  // Which picture shows a fair start? The same two ribbons or towers three times, once lined up and once with each of them starting late.
+  'kl-fair-start': (rng) => { const up = rng() < 0.5; const a = randInt(rng, 3, 7); const b = pick(rng, [3, 4, 5, 6, 7].filter((x) => x !== a)); const o = randInt(rng, 2, up ? 3 : 4); const at = (x, y) => `lay:${up ? 'v' : 'h'}.${a}.${b}.${x}.${y}`; const answer = at(0, 0); const choices = shuffle(rng, [answer, at(0, o), at(o, 0)]);
+    return { type: 'choice', story: `Omar wants to know which ${qq8Laid(up)} is ${up ? 'taller' : 'longer'}.`, prompt: 'Which picture shows a fair start?', choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
+      explain: up ? 'Both towers stand on the floor, so their tops tell us which one is taller.' : 'Both ribbons start at the line, so their ends tell us which one is longer.',
+      whyNot: p3WhyNot(choices, answer, () => ({ name: 'This picture', why: up ? 'has one tower up on a box, so the tops fool us.' : 'has one ribbon starting farther along, so the ends fool us.' })) }; },
+  // One picture of each kind, blue longer, orange longer and the same, and any of the three is asked for.
+  'kl-show-me': (rng) => { const up = rng() < 0.4; const two = () => { const n = randInt(rng, 2, 6); return [n + randInt(rng, 2, 3), n]; }; const [big, small] = two(); const [big2, small2] = two(); const n = randInt(rng, 3, 8);
+    const at = { blue: [big, small], orange: [small2, big2], same: [n, n] }; const tok = (k) => `lay:${up ? 'v' : 'h'}.${at[k].join('.')}.0.0`; const want = pick(rng, ['blue', 'orange', 'same']); const word = up ? 'taller' : 'longer'; const far = up ? 'higher' : 'farther'; const thing = qq8Laid(up); const choices = shuffle(rng, Object.keys(at).map(tok)); const answer = tok(want);
+    const why = (k) => (k === 'same' ? `shows two ${thing}s that end together, so neither one is ${word}.` : want === 'same' ? `shows one ${thing} that reaches ${far}, so they do not match.` : `shows the ${want} ${thing} ${up ? 'not reaching as high' : 'stopping sooner'}, so it is not ${word}.`);
+    return { type: 'choice', story: null, prompt: want === 'same' ? `Which picture shows two ${thing}s of the same ${up ? 'height' : 'length'}?` : `Which picture shows a ${want} ${thing} that is ${word}?`, choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
+      explain: want === 'same' ? `The two ${thing}s end together, so they are the same ${up ? 'height' : 'length'}.` : `The ${want} ${thing} reaches ${far}, so it is ${word}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: why(Object.keys(at).find((k) => tok(k) === c)) })) }; },
+  'kl-find-out': (rng) => qq8Told(rng, QQ8_FIND, 'What does he want to find out?', 'qq8 find'),
+});
+
+// Heavier and holds more (pass QQ, engineer KC8). The pairs are new to a child who had pre-K 4's lesson (OK1_PAIRS4 holds none of them), and in
+// four of the ten whose sizes differ the bigger thing is the lighter one. Which side goes down is always read from the things' own weights.
+export const QQ8_PAIRS = [['beachball', 'can'], ['beachball', 'brick'], ['beachball', 'rock'], ['box', 'brick'], ['sponge', 'brick'], ['feather', 'can'], ['leaf', 'rock'], ['crayon', 'rock'], ['leaf', 'sponge'], ['crayon', 'can']];
+// Three things from the heaviest to the lightest, two balances telling all three.
+export const QQ8_THREES = [['brick', 'can', 'box'], ['rock', 'can', 'sponge'], ['brick', 'rock', 'crayon'], ['can', 'box', 'feather'], ['rock', 'box', 'leaf'], ['brick', 'box', 'sponge'], ['can', 'sponge', 'leaf'], ['rock', 'sponge', 'feather'], ['brick', 'sponge', 'crayon'], ['can', 'beachball', 'crayon'], ['rock', 'beachball', 'leaf']];
+const QQ8_WEIGH_SAME = 'They weigh the same'; const QQ8_HOLD_SAME = 'They hold the same';
+// Two ways to compare one pair: on a balance the bigger thing is the lighter one in the first three, and in the pours the taller one holds less in
+// the first three, so neither what is bigger nor what is taller answers the other question.
+export const QQ8_TWO_BALANCE = [['beachball', 'sand'], ['box', 'can'], ['box', 'rock'], ['crayon', 'brick'], ['leaf', 'can'], ['feather', 'box']];
+export const QQ8_TWO_POUR = [['glass', 'pot'], ['vase', 'tub'], ['jar', 'tub'], ['bowl', 'jar'], ['bowl', 'vase'], ['pot', 'bucket']];
+// What Leila does, and which question it answers; and what she wants to know, and which way will tell her.
+export const QQ8_WAY = {
+  heavy: { choice: 'How heavy', told: ['Leila puts a shoe on one side of a balance and a ball on the other.', 'Leila holds a book in each hand to feel which one pulls down more.', 'Leila lifts one bag and then the other to see which is harder to lift.', 'Leila puts an apple on a balance to see if that side goes down.'], say: 'Lifting and a balance both tell about weight, which is how heavy a thing is.', why: 'needs lifting or a balance, and there is none of that here.' },
+  tall: { choice: 'How tall', told: ['Leila stands two bottles side by side and looks at their tops.', 'Leila stands back to back with her brother.', 'Leila builds two towers on the floor to see which one reaches higher.', 'Leila stands a flower next to a chair to see which top is higher.'], say: 'Looking at the tops tells about height, which is how tall a thing stands.', why: 'needs looking at how high the tops reach, and Leila does not do that here.' },
+  holds: { choice: 'How much it holds', told: ['Leila fills a jar with water and pours it into a bowl.', 'Leila counts how many cups of sand fill the pail.', 'Leila packs blocks into a box until there is no more room.', 'Leila pours a full mug into a pan, and there is still room.'], say: 'Filling and pouring tell about capacity, which is how much a thing holds.', why: 'needs filling, and Leila does not fill anything here.' },
+};
+const QQ8_HOW = { heavy: { choice: 'Put them on a balance', ask: 'is heavier', name: 'A balance', say: 'A balance tells which is heavier. The heavier side goes down.', why: 'tells about weight, and Leila does not ask about weight.' }, tall: { choice: 'Stand them side by side', ask: 'is taller', name: 'Standing side by side', say: 'Side by side on the floor, the taller one reaches higher.', why: 'tells whose top is up higher, and Leila does not ask that.' }, holds: { choice: 'Fill one and pour', ask: 'holds more', name: 'Filling and pouring', say: 'Fill one and pour it into the other. If there is still room, the second one holds more.', why: 'tells about the room inside, and Leila does not ask about that.' } };
+const QQ8_HOW_PAIRS = [['pot', 'bucket'], ['cup', 'bowl'], ['vase', 'jar'], ['mug', 'bottle'], ['pail', 'pan'], ['teapot', 'pitcher']];
+const qq8The = (n) => `The ${n}`;
+Object.assign(GENERATORS, {
+  // One balance, asked for the heavier or the lighter, and one in five level.
+  'kw-balance': (rng) => { const level = rng() < 0.2; const [a, b] = shuffle(rng, pick(rng, level ? OK1_SAME4 : QQ8_PAIRS)); const less = rng() < 0.5; const tilt = ok1Tilt(a, b); const heavy = tilt === 'left' ? a : b; const light = heavy === a ? b : a; const word = less ? 'lighter' : 'heavier';
+    const answer = level ? QQ8_WEIGH_SAME : qq8The(ok1Name(less ? light : heavy)); const choices = shuffle(rng, [qq8The(ok1Name(a)), qq8The(ok1Name(b)), QQ8_WEIGH_SAME]);
+    return { type: 'choice', story: null, prompt: `Which is ${word}?`, choices, answer, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
+      explain: level ? 'The two sides stay level, so they weigh the same.' : `${answer} went ${less ? 'up' : 'down'} on the balance, so it is ${word}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_WEIGH_SAME ? { name: 'The same weight', why: 'would mean the two sides stay level, and one side went down.' } : level ? { name: c, why: `stays level with the other side, so it is not ${word}.` } : { name: c, why: less ? 'went down on the balance, so it is the heavier one.' : 'went up on the balance, so it is the lighter one.' })) }; },
+  // Two balances, three things. The one in the middle stands on both balances, down on one and up on the other, so a glance at one balance misses.
+  'kw-three': (rng) => { const three = pick(rng, QQ8_THREES); const least = rng() < 0.5; const want = least ? three[2] : three[0]; const scales = shuffle(rng, [[three[0], three[1]], [three[1], three[2]]].map((p) => shuffle(rng, p)).map(([a, b]) => `${a}.${b}.${ok1Tilt(a, b)}`)); const choices = shuffle(rng, three.map((t) => `weigh:${t}`)); const answer = `weigh:${want}`;
+    return { type: 'choice', story: 'Look at both balances.', prompt: `Which is the ${least ? 'lightest' : 'heaviest'} of the three?`, choices, answer, sideBySide: true, visual: { kind: 'weigh', scales }, explainVisual: null, alsoRight: [],
+      explain: least ? `The ${ok1Name(three[2])} goes up beside the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} goes up beside the ${ok1Name(three[0])}. So the ${ok1Name(three[2])} is the lightest.` : `The ${ok1Name(three[0])} is heavier than the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} is heavier than the ${ok1Name(three[2])}. So the ${ok1Name(three[0])} is the heaviest.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: qq8The(ok1Name(c.slice(6))), why: least ? 'goes down on one balance, so something is lighter than it.' : 'goes up on one balance, so something is heavier than it.' })) }; },
+  // One pour, either way round, asked by the room inside: more, less or the same. What the water did tells it, never which one is poured.
+  'kw-pour': (rng) => { const same = rng() < 0.3; const [a, b] = shuffle(rng, pick(rng, same ? OJ1_SAME : OJ1_PAIRS)); const less = rng() < 0.5; const after = oj1Pour(a, b); const more = after === 'spill' ? a : b; const other = more === a ? b : a; const word = less ? 'less' : 'more';
+    const answer = same ? QQ8_HOLD_SAME : qq8The(oj1Name(less ? other : more)); const choices = shuffle(rng, [qq8The(oj1Name(a)), qq8The(oj1Name(b)), QQ8_HOLD_SAME]);
+    const did = after === 'spill' ? 'and the water spilled over' : after === 'half' ? 'and there is still room' : 'and none spilled';
+    const why = (c) => { const poured = c === qq8The(oj1Name(a)); if (same) return poured ? `filled the other one right to the top, so it does not have ${word} room.` : `was filled right to the top, so it does not have ${word} room.`;
+      return after === 'half' ? (poured ? 'did not fill the other one, so it has less room inside.' : 'still has room after the pour, so it has more room inside.') : poured ? 'had water left over, so it has more room inside.' : 'was too full and spilled, so it has less room inside.'; };
+    return { type: 'choice', story: `The ${oj1Name(a)} was full. We poured it into the ${oj1Name(b)}.`, prompt: `Which one has ${word} room inside?`, choices, answer, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null, alsoRight: [],
+      explain: same ? 'The water filled it right to the top, and none spilled, so they hold the same.' : `We poured, ${did}, so ${answer.toLowerCase()} holds ${word}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_HOLD_SAME ? { name: 'Holding the same', why: 'would mean full to the top with none spilled. Look at the water.' } : { name: c, why: why(c) })) }; },
+  // One pair, two ways to be bigger: seven times in ten the pair is one of the first three, so the answer to one question is the wrong answer to the other.
+  'kw-two-ways': (rng) => { const first = rng() < 0.5; const pour = rng() < 0.5; const [a, b] = shuffle(rng, (pour ? QQ8_TWO_POUR : QQ8_TWO_BALANCE)[randInt(rng, 0, 2) + (rng() < 0.7 ? 0 : 3)]); const name = (t) => qq8The(pour ? oj1Name(t) : ok1Name(t));
+    const see = (t) => (pour ? OJ1_POTS[t].h : OK1_LITRES[t]); const know = (t) => (pour ? oj1Cap(t) : ok1G(t)); const read = first ? see : know; const [win, lose] = read(a) > read(b) ? [a, b] : [b, a]; const swapped = (first ? know : see)(lose) > (first ? know : see)(win);
+    const word = pour ? (first ? 'is taller' : 'holds more') : first ? 'is bigger' : 'is heavier'; const choices = shuffle(rng, [name(a), name(b)]); const answer = name(win);
+    const told = pour ? (first ? 'does not reach as high.' : 'has less room inside. Look at the water.') : first ? 'takes up less room.' : 'went up on the balance.'; const other = pour ? (first ? 'holds more, and that is another question. Look at the tops.' : 'is taller, and that is another question. Look at the water.') : first ? 'is heavier, and that is another question. Look at the sizes.' : 'is bigger, and that is another question. Look at the balance.';
+    return { type: 'choice', story: null, prompt: `Which one ${word}?`, choices, answer, visual: pour ? { kind: 'hold', pour: [a, b] } : { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
+      explain: `${answer} ${pour ? (first ? 'reaches higher, so it is taller.' : 'has more room inside, so it holds more.') : first ? 'takes up more room, so it is bigger.' : 'went down on the balance, so it is heavier.'}`,
+      whyNot: { [name(lose)]: { name: name(lose), why: swapped ? other : told } } }; },
+  'kw-find-out': (rng) => qq8Told(rng, QQ8_WAY, 'What does she find out?', 'qq8 way'),
+  // The same two things, asked three ways, so only the word (heavier, taller, holds more) tells which way to use.
+  'kw-how': (rng) => { const k = pick(rng, Object.keys(QQ8_HOW)); const [a, b] = shuffle(rng, pick(rng, QQ8_HOW_PAIRS)); const choices = shuffle(rng, Object.values(QQ8_HOW).map((x) => x.choice)); const answer = QQ8_HOW[k].choice;
+    return { type: 'choice', story: `Leila wants to know which ${QQ8_HOW[k].ask}, the ${a} or the ${b}.`, prompt: 'What should she do?', choices, answer, explain: QQ8_HOW[k].say, visual: null, explainVisual: null, alsoRight: [], aboutWords: [`qq8 way ${k}`],
+      whyNot: Object.fromEntries(Object.values(QQ8_HOW).filter((x) => x.choice !== answer).map((x) => [x.choice, { name: x.name, why: x.why }])) }; },
+});
+
+// Sorting (pass QQ, engineer KC8). Shapes in three colors and, in a few pictures, two sizes; a square and a rectangle are never set apart, since a
+// square is a rectangle too (TEKS K.6A), and red is never set against green. A rule is one of a thing's three looks.
+const QQ8_LOOKS = { colour: ['red', 'blue', 'yellow'], shape: ['circle', 'square', 'triangle'], size: ['big', 'little'] };
+const QQ8_RULES = { colour: { by: 'By color', name: 'Color', mixed: 'more than one color in it' }, shape: { by: 'By shape', name: 'Shape', mixed: 'more than one shape in it' }, size: { by: 'By size', name: 'Size', mixed: 'big ones and little ones in it' } };
+// What the groups have all alike, by the rule that made them.
+const qq8Alike = { colour: 'Every group has just one color in it', shape: 'Every group has just one shape in it', size: 'The big ones are in one group, and the little ones are in the other' };
+const qq8Item = (x) => `item:${x.shape}-${x.colour}`; const qq8Name = (x) => `The ${x.colour} ${x.shape}`;
+Object.assign(GENERATORS, {
+  // The rule that made these groups. In each group the other two looks are mixed on purpose, so only the rule itself holds all through it.
+  'ko-rule': (rng) => { const rule = pick(rng, Object.keys(QQ8_RULES)); const [o1, o2] = Object.keys(QQ8_LOOKS).filter((k) => k !== rule); const n = rule === 'size' || rng() < 0.6 ? 2 : 3; const values = shuffle(rng, QQ8_LOOKS[rule]).slice(0, n);
+    const groups = values.map((v) => { const xs = shuffle(rng, QQ8_LOOKS[o1]).slice(0, 2); const ys = shuffle(rng, QQ8_LOOKS[o2]).slice(0, 2); return [0, 1].map((i) => ({ [rule]: v, [o1]: xs[i], [o2]: ys[i] })); });
+    const choices = shuffle(rng, Object.values(QQ8_RULES).map((r) => r.by)); const answer = QQ8_RULES[rule].by;
+    return { type: 'choice', story: null, prompt: 'How are these shapes sorted?', choices, answer, visual: { kind: 'sorted', show: qq8Trays(groups) }, explainVisual: null, alsoRight: [], explain: `${qq8Alike[rule]}, so they are sorted ${answer.toLowerCase()}.`,
+      whyNot: Object.fromEntries(Object.keys(QQ8_RULES).filter((k) => k !== rule).map((k) => [QQ8_RULES[k].by, { name: QQ8_RULES[k].name, why: `is not the rule. A group has ${QQ8_RULES[k].mixed}.` }])) }; },
+  // The same four shapes sorted three ways, and one of the ways is asked for. The four are dealt so that each rule makes two pairs.
+  'ko-show-rule': (rng) => { const [c1, c2] = shuffle(rng, QQ8_LOOKS.colour); const [s1, s2] = shuffle(rng, QQ8_LOOKS.shape); const four = [[c1, s1, 'big'], [c1, s2, 'little'], [c2, s2, 'big'], [c2, s1, 'little']].map(([colour, shape, size]) => ({ colour, shape, size })); const rule = pick(rng, Object.keys(QQ8_RULES));
+    const tile = Object.fromEntries(Object.keys(QQ8_RULES).map((k) => [k, `sorted:${qq8Trays(shuffle(rng, [...new Set(four.map((x) => x[k]))]).map((v) => shuffle(rng, four.filter((x) => x[k] === v))))}`])); const choices = shuffle(rng, Object.values(tile)); const answer = tile[rule];
+    return { type: 'choice', story: 'The same four shapes are sorted three ways.', prompt: `Which picture shows them sorted ${QQ8_RULES[rule].by.toLowerCase()}?`, choices, answer, visual: null, explainVisual: null, alsoRight: [], explain: `${qq8Alike[rule]}, so they are sorted ${QQ8_RULES[rule].by.toLowerCase()}.`,
+      whyNot: p3WhyNot(choices, answer, () => ({ name: 'This picture', why: `has another rule. Each group has ${QQ8_RULES[rule].mixed}.` })) }; },
+  // A group and its rule. The one that belongs fits the rule and is like nothing in the group in its other look, and each wrong one is like
+  // something in the group in that other look, so matching pictures picks a wrong one and only the rule finds the answer.
+  'ko-belongs': (rng) => { const rule = pick(rng, ['colour', 'shape']); const other = rule === 'colour' ? 'shape' : 'colour'; const [v, w1, w2] = shuffle(rng, QQ8_LOOKS[rule]); const [x1, x2, x3] = shuffle(rng, QQ8_LOOKS[other]); const made = (r, x) => ({ [rule]: r, [other]: x });
+    const right = made(v, x3); const wrong = [made(w1, x1), made(w2, x2)]; const choices = shuffle(rng, [right, ...wrong].map(qq8Item));
+    return { type: 'choice', story: `This is the ${v} group.`, prompt: 'Which one belongs in it?', choices, answer: qq8Item(right), sideBySide: true, visual: { kind: 'sorted', show: qq8Trays([[made(v, x1), made(v, x2)]]) }, explainVisual: null, alsoRight: [],
+      explain: rule === 'colour' ? `${qq8Name(right)} is ${v}, so it fits the rule. Its shape does not matter.` : `${qq8Name(right)} is a ${v}, so it fits the rule. Its color does not matter.`,
+      whyNot: Object.fromEntries(wrong.map((x) => [qq8Item(x), { name: qq8Name(x), why: `has the wrong ${rule === 'colour' ? 'color' : 'shape'}. This group is only for ${rule === 'colour' ? `${v} ones` : `${v}s`}.` }])) }; },
+  // Three alike by one look and mixed by the other, and one that does not fit. It shares its other look with one of the three, so it never stands out twice.
+  'ko-does-not-belong': (rng) => { const rule = pick(rng, ['colour', 'shape']); const other = rule === 'colour' ? 'shape' : 'colour'; const [v, w] = shuffle(rng, QQ8_LOOKS[rule]); const three = QQ8_LOOKS[other].map((x) => ({ [rule]: v, [other]: x })); const odd = { [rule]: w, [other]: pick(rng, QQ8_LOOKS[other]) }; const choices = shuffle(rng, [...three, odd].map(qq8Item));
+    return { type: 'choice', story: 'Three of these go together.', prompt: 'Which one does not belong?', choices, answer: qq8Item(odd), sideBySide: true, visual: null, explainVisual: null, alsoRight: [],
+      explain: rule === 'colour' ? `The other three are ${v}, and this one is ${w}, so it does not belong.` : `The other three are ${v}s, and this one is a ${w}, so it does not belong.`,
+      whyNot: Object.fromEntries(three.map((x) => [qq8Item(x), { name: qq8Name(x), why: `is ${rule === 'colour' ? v : `a ${v}`}, and so are two of the others, so it belongs.` }])) }; },
+  // Count one of two groups. The other group's number is always a choice, so the child has to find the right tray first.
+  'ko-count-group': (rng) => { const [a, b] = shuffle(rng, QQ8_LOOKS.shape); const [n, m] = distinctCounts(rng, 2, 6, randInt(rng, 1, 6)); const many = (shape, k) => Array.from({ length: k }, () => ({ colour: pick(rng, QQ8_LOOKS.colour), shape }));
+    const choices = shuffle(rng, [n, m, ...shuffle(rng, [1, 2, 3, 4, 5, 6, 7].filter((x) => x !== n && x !== m)).slice(0, 2)].map(String)); const groups = shuffle(rng, [many(a, n), many(b, m)]);
+    return { type: 'choice', story: null, prompt: `How many are in the ${a} group?`, choices, answer: String(n), visual: { kind: 'sorted', show: qq8Trays(groups) }, explainVisual: null, alsoRight: [],
+      explain: n === 1 ? `There is just one ${a} in its group.` : `Count the ${a}s, one number for each. ${capFirst(countUp(n))}. There are ${countWords(n)}.`,
+      whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === m ? `is how many ${b}s there are. Count the ${a}s.` : Number(c) < n ? `is too few. Count every ${a} in the group.` : `is too many. Count each ${a} just once.` })) }; },
+  // Which group has more, or fewer, or do they match? One group is sometimes of big shapes and the other of little ones, so room never tells.
+  'ko-which-group-more': (rng) => { const [a, b] = shuffle(rng, QQ8_LOOKS.shape); const same = rng() < 0.25; const n = randInt(rng, 2, 6); const m = same ? n : pick(rng, [2, 3, 4, 5, 6].filter((x) => x !== n)); const sizes = rng() < 0.5 ? [null, null] : shuffle(rng, ['big', 'little']); const less = rng() < 0.5;
+    const many = (shape, k, size) => Array.from({ length: k }, () => ({ colour: pick(rng, QQ8_LOOKS.colour), shape, size })); const plural = (s) => `${capFirst(s)}s`; const win = (n > m) !== less ? a : b; const [big, small] = [Math.max(n, m), Math.min(n, m)]; const answer = same ? QQ8_SAME : plural(win); const choices = shuffle(rng, [plural(a), plural(b), QQ8_SAME]);
+    return { type: 'choice', story: 'Count each group.', prompt: less ? 'Which group has fewer?' : 'Which group has more?', choices, answer, visual: { kind: 'sorted', show: qq8Trays([many(a, n, sizes[0]), many(b, m, sizes[1])]) }, explainVisual: null, alsoRight: [],
+      explain: same ? `Both groups have ${countWords(n)}, so they are the same.` : less ? `You say ${countWords(small)} before ${countWords(big)}, so ${countWords(small)} is fewer. The ${win} group has fewer.` : `You say ${countWords(big)} after ${countWords(small)}, so ${countWords(big)} is more. The ${win} group has more.`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: 'The same', why: 'would mean both counts stop at one number, and they do not.' } : { name: `The ${c.toLowerCase()}`, why: same ? `stop at ${countWords(n)}, and the other group stops there too.` : less ? `go up to ${countWords(big)}, and you say ${countWords(big)} after ${countWords(small)}.` : `stop at ${countWords(small)}, and you say ${countWords(small)} before ${countWords(big)}.` })) }; },
+  // Count the groups, not the things. The number of things is always a choice.
+  'ko-how-many-groups': (rng) => { const n = randInt(rng, 2, 3); const rule = pick(rng, ['colour', 'shape']); const other = rule === 'colour' ? 'shape' : 'colour'; const values = shuffle(rng, QQ8_LOOKS[rule]).slice(0, n); const counts = values.map(() => randInt(rng, 1, 3)); if (counts.reduce((t, x) => t + x, 0) < 4) counts[0] = 3;
+    const all = counts.reduce((t, x) => t + x, 0); const groups = values.map((v, i) => Array.from({ length: counts[i] }, () => ({ [rule]: v, [other]: pick(rng, QQ8_LOOKS[other]) }))); const near = n === 2 ? 3 : 2; const choices = shuffle(rng, [n, near, all].map(String));
+    return { type: 'choice', story: `These shapes are sorted ${QQ8_RULES[rule].by.toLowerCase()}.`, prompt: 'How many groups are there?', choices, answer: String(n), visual: { kind: 'sorted', show: qq8Trays(groups) }, explainVisual: null, alsoRight: [],
+      explain: `Count the groups, not the things. ${capFirst(countUp(n))}. There are ${countWords(n)} groups.`,
+      whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === all ? 'counts all the things. Count the groups, not the things in them.' : Number(c) > n ? 'is too many. Touch each group one time as you count.' : 'is too few. Touch each group one time as you count.' })) }; },
+});
+
 // Picture graph rows (pass KL): three sets of things a kindergartner can sort, each icon with its singular and plural
 // name, so a graph question can be about toys, pets or the week's weather.
 // The four coins' facts (pass QQ, engineer KC2; each checked with the U.S. Mint in pass KL), the one table every coin question works from.
@@ -56000,7 +56229,6 @@ const KG_SETS = [
   { what: 'days', icons: ['sun', 'rain', 'snow'], names: { sun: ['sunny day', 'sunny days'], rain: ['rainy day', 'rainy days'], snow: ['snowy day', 'snowy days'] } },
 ];
 Object.assign(GENERATORS, {
-  // Full standard (pass JX): a group of squares is counted as squares (it showed dots), and every explanation gives its reason.
   // ---------------------------------------------------------------------------------------------------------------
   // Kindergarten coins (kc, TEKS K.4) and picture graphs (kg, K.8B and K.8C), earmark E2 (pass KL). A coin question shows
   // one coin or a pair; a graph question shows a picto visual, rows of pictures from one edge, and its answer is computed
@@ -56052,85 +56280,75 @@ Object.assign(GENERATORS, {
       explain: `A ${best} is worth ${qq2Cents(best).toLowerCase()} and a ${low} ${qq2Cents(low).toLowerCase()}, so the ${best} is worth more${QQ2_COIN[best].size < QQ2_COIN[low].size ? ', even though it is smaller' : ''}.`,
       whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but size does not tell what a coin is worth.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
   },
+  // Reasons for every wrong tap since pass QQ (engineer KC8), each worked out from the rows' own counts and said in the lesson's words.
   'kg-which-more': (rng) => {
     const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2); const [na, nb] = distinctCounts(rng, 2, 5, randInt(rng, 1, 5));
     const fewer = randInt(rng, 0, 1) === 1; const big = na > nb ? a : b; const small = na > nb ? b : a; const nBig = Math.max(na, nb); const nSmall = Math.min(na, nb);
-    const want = fewer ? small : big;
+    const want = fewer ? small : big; const other = fewer ? big : small;
     return { type: 'choice', story: null, prompt: fewer ? 'Look at this graph. Which row has fewer?' : 'Look at this graph. Which row has more?', choices: shuffle(rng, [`icon:${a}`, `icon:${b}`]), answer: `icon:${want}`,
-      explain: fewer ? `The ${set.names[small][1]} row stops sooner. ${capFirst(countWords(nSmall))} is fewer than ${countWords(nBig)}, so there are fewer ${set.names[small][1]}.` : `The ${set.names[big][1]} row reaches farther. ${capFirst(countWords(nBig))} is more than ${countWords(nSmall)}, so there are more ${set.names[big][1]}.`,
-      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null };
+      explain: fewer ? `The ${set.names[small][0]} row stops sooner. ${capFirst(countWords(nSmall))} is fewer than ${countWords(nBig)}, so that row has fewer.` : `The ${set.names[big][0]} row reaches farther. ${capFirst(countWords(nBig))} is more than ${countWords(nSmall)}, so that row has more.`,
+      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null, alsoRight: [],
+      whyNot: { [`icon:${other}`]: { name: `The ${set.names[other][0]} row`, why: `${fewer ? 'reaches farther' : 'stops sooner'}, and both rows start at the same end.` } } };
   },
   'kg-how-many': (rng) => {
     const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2); const [na, nb] = distinctCounts(rng, 2, 6, randInt(rng, 1, 6));
-    const which = randInt(rng, 0, 1) === 1; const icon = which ? a : b; const n = which ? na : nb;
-    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.names[icon][1]} are there?`, choices: shuffle(rng, distinctCounts(rng, 4, 6, n).map(String)), answer: String(n),
+    const which = randInt(rng, 0, 1) === 1; const icon = which ? a : b; const n = which ? na : nb; const off = which ? b : a; const m = which ? nb : na;
+    // The other row's number is always a choice, so a child who counts the wrong row meets the reason for it.
+    const choices = shuffle(rng, [n, m, ...shuffle(rng, [1, 2, 3, 4, 5, 6, 7].filter((x) => x !== n && x !== m)).slice(0, 2)].map(String));
+    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.names[icon][1]} are there?`, choices, answer: String(n),
       explain: n === 1 ? `There is just one ${set.names[icon][0]} in its row, so there is 1.` : `Count the ${set.names[icon][1]} in their row, ${countUp(n)}. The last number you say is ${countWords(n)}, so there are ${n}.`,
-      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null };
+      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null, alsoRight: [],
+      whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === m ? `is how many ${set.names[off][1]} there are. Count the ${set.names[icon][0]} row.` : Number(c) < n ? `is too few. Count every picture in the ${set.names[icon][0]} row.` : `is too many. Count each picture in the ${set.names[icon][0]} row just once.` })) };
   },
   'kg-in-all': (rng) => {
     const set = pick(rng, KG_SETS); const [a, b] = shuffle(rng, set.icons).slice(0, 2);
-    const na = randInt(rng, 1, 5); const nb = Math.min(randInt(rng, 1, 5), 10 - na); const total = na + nb;
+    const na = randInt(rng, 1, 5); const nb = Math.min(randInt(rng, 1, 5), 10 - na); const total = na + nb; const visual = { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] };
     const more = randInt(rng, 0, 1) === 1 && na !== nb;
     if (more) {
-      const big = na > nb ? a : b; const small = na > nb ? b : a; const diff = Math.abs(na - nb);
-      return { type: 'choice', story: null, prompt: `Look at this graph. How many more ${set.names[big][1]} than ${set.names[small][1]} are there?`, choices: shuffle(rng, distinctCounts(rng, 4, 6, diff).map(String)), answer: String(diff),
+      const big = na > nb ? a : b; const small = na > nb ? b : a; const diff = Math.abs(na - nb); const nBig = Math.max(na, nb); const nSmall = Math.min(na, nb); const choices = shuffle(rng, distinctCounts(rng, 4, 6, diff).map(String));
+      return { type: 'choice', story: null, prompt: `Look at this graph. How many more ${set.names[big][1]} than ${set.names[small][1]} are there?`, choices, answer: String(diff),
         explain: `Match them, one ${set.names[big][0]} with one ${set.names[small][0]}. ${capFirst(countWords(diff))} ${diff === 1 ? set.names[big][0] + ' has' : set.names[big][1] + ' have'} no partner, so there ${diff === 1 ? 'is' : 'are'} ${diff} more.`,
-        visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null };
+        visual, explainVisual: null, alsoRight: [],
+        whyNot: p3WhyNot(choices, String(diff), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === nBig ? `is all of the ${set.names[big][1]}. Count only the ones with no partner.` : Number(c) === nSmall ? `is how many ${set.names[small][1]} there are. Count the pictures with no partner.` : `is too ${Number(c) < diff ? 'few' : 'many'}. Match the rows, and count the pictures with no partner.` })) };
     }
-    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.what} are there in all?`, choices: shuffle(rng, distinctCounts(rng, 4, 10, total).map(String)), answer: String(total),
+    const choices = shuffle(rng, distinctCounts(rng, 4, 10, total).map(String));
+    return { type: 'choice', story: null, prompt: `Look at this graph. How many ${set.what} are there in all?`, choices, answer: String(total),
       explain: `${capFirst(countWords(na))} ${set.names[a][na === 1 ? 0 : 1]} and ${countWords(nb)} ${set.names[b][nb === 1 ? 0 : 1]} make ${countWords(total)} in all. Count on from ${countWords(na)}, ${countFrom(na, total)}.`,
-      visual: { kind: 'picto', rows: [{ icon: a, count: na }, { icon: b, count: nb }] }, explainVisual: null };
+      visual, explainVisual: null, alsoRight: [],
+      whyNot: p3WhyNot(choices, String(total), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === na || Number(c) === nb ? `is only the ${set.names[Number(c) === na ? a : b][0]} row. In all means both rows together.` : Number(c) < total ? 'is too few. Count every picture in both rows.' : 'is too many. Count each picture in both rows just once.' })) };
   },
   'kg-most-three': (rng) => {
     const set = pick(rng, KG_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 5, randInt(rng, 1, 5));
     const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const fewest = randInt(rng, 0, 1) === 1;
-    const sorted = [...rows].sort((x, y) => y.count - x.count); const want = fewest ? sorted[2] : sorted[0];
-    return { type: 'choice', story: null, prompt: fewest ? 'Look at this graph. Which row has the fewest?' : 'Look at this graph. Which row has the most?', choices: shuffle(rng, rows.map((r) => `icon:${r.icon}`)), answer: `icon:${want.icon}`,
-      explain: fewest ? `The ${set.names[want.icon][1]} row is the shortest, with ${countWords(want.count)}, so it has the fewest.` : `The ${set.names[want.icon][1]} row is the longest, with ${countWords(want.count)}, so it has the most.`,
-      visual: { kind: 'picto', rows }, explainVisual: null };
+    const sorted = [...rows].sort((x, y) => y.count - x.count); const want = fewest ? sorted[2] : sorted[0]; const choices = shuffle(rng, rows.map((r) => `icon:${r.icon}`)); const answer = `icon:${want.icon}`;
+    return { type: 'choice', story: null, prompt: fewest ? 'Look at this graph. Which row has the fewest?' : 'Look at this graph. Which row has the most?', choices, answer,
+      explain: fewest ? `The ${set.names[want.icon][0]} row is the shortest, with ${countWords(want.count)}, so it has the fewest.` : `The ${set.names[want.icon][0]} row is the longest, with ${countWords(want.count)}, so it has the most.`,
+      visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: `The ${set.names[c.slice(5)][0]} row`, why: fewest ? 'is not the shortest one. Find the row that stops first.' : 'is not the longest one. Find the row that reaches farthest.' })) };
   },
+  // How a graph is made and read (rewritten in pass QQ: the wrong answers had been a clock and "So they fall over", so a child passed without
+  // knowing what a graph is). Every row is a small story and every wrong answer a thing a child might do or say about a graph; half of the
+  // time it asks how many pictures a counted group needs.
   'kg-make-graph': (rng) => {
-    const Q = [[null, 'A graph made by lining up the real things in rows is called what?', ['A real-object graph', 'A picture graph', 'A clock'], 'A real-object graph', 'A real-object graph lines up the real things in rows, one thing in each same-size square, both rows starting at the same end.'],
-      [null, 'A graph with one picture for each thing is called what?', ['A picture graph', 'A real-object graph', 'A clock'], 'A picture graph', 'A picture graph draws one picture for each thing, so the graph stays even after the things are put away.'],
-      [null, 'In a graph, which row has more?', ['The row that reaches farther', 'The shorter row', 'The top row'], 'The row that reaches farther', 'In a graph each thing takes one same-size space, so when both rows start at the same end, the row that reaches farther has more.'],
-      [null, 'Why do both rows of a graph start at the same end?', ['So you can see which row is longer', 'To look pretty', 'So they fall over'], 'So you can see which row is longer', 'Both rows start at the same end, and each thing takes one same-size space, so the row that reaches farther really does have more.'],
-      [null, 'Why draw a picture graph after a real-object graph?', ['The graph stays after the things are put away', 'Pictures are bigger', 'You cannot count real things'], 'The graph stays after the things are put away', 'A picture graph draws one picture for each thing, and the graph stays even after the toys are put away.']];
-    const picked = pick(rng, Q);
-    if (picked[0] !== null || randInt(rng, 0, 1) === 1) {
-      const set = pick(rng, KG_SETS); const icon = pick(rng, set.icons); const n = randInt(rng, 2, 6);
-      return { type: 'choice', story: `We counted ${n} ${set.names[icon][1]}, and a picture graph gets one picture for each ${set.names[icon][0]}.`, prompt: `How many ${set.names[icon][0]} pictures go in this graph?`, choices: shuffle(rng, distinctCounts(rng, 4, 6, n).map(String)), answer: String(n),
-        explain: `One picture for each ${set.names[icon][0]}. ${capFirst(countWords(n))} ${set.names[icon][1]} need ${countWords(n)} pictures, so ${n} go in the graph.`, visual: null, explainVisual: null };
+    const REAL = 'A real-object graph'; const DRAWN = 'A picture graph'; const KIND = 'What kind of graph is it?';
+    const notDrawn = [DRAWN, DRAWN, 'is made of drawings, and these are the real things.']; const notReal = [REAL, REAL, 'is made of the real things, and these are drawings.'];
+    const Q = [['Zara lines up real apples and real pears in rows on a mat.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things, one thing in each square.'],
+      ['Zara puts her real toy cars in one row and her real toy trucks in another.', KIND, REAL, [notDrawn], 'A real-object graph lines up the real things in rows.'],
+      ['Zara draws one apple for each apple, and one pear for each pear.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
+      ['Zara draws a sun for each sunny day, and a cloud for each cloudy day.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
+      ['Zara puts all the toys away, but one graph is still there.', KIND, DRAWN, [[REAL, REAL, 'is made of the toys, and the toys were put away.']], 'A picture graph is drawn, so it is still there after the toys are put away.'],
+      ['Both rows of a graph start at the same end.', 'Which row has more?', 'The longer row', [['The shorter row', 'The shorter row', 'stops sooner, so it has fewer things in it.'], ['The top row', 'The top row', 'can have more or fewer. Look at where each row stops.']], 'Each thing takes one square, so the longer row has more.'],
+      ['Both rows of a graph start at the same end.', 'Which row has fewer?', 'The shorter row', [['The longer row', 'The longer row', 'reaches farther, so it has more things in it.'], ['The top row', 'The top row', 'can have more or fewer. Look at where each row stops.']], 'Each thing takes one square, so the shorter row has fewer.'],
+      ['Zara starts both rows at the same end.', 'Why does she do that?', 'To see which row is longer', [['To make the top row win', 'The top row', 'does not always win. Any row can have more.'], ['To make both rows match', 'Making them match', 'is not the reason. They can have different numbers.']], 'Both rows start at the same end, so you can see which row is longer.'],
+      ['Zara puts two apples in one square of her mat.', 'How can she fix it?', 'Put one in each square', [['Use one bigger square', 'One bigger square', 'makes the squares different sizes, and then the rows can fool us.'], ['Take both apples away', 'Taking both away', 'leaves those apples out of the graph.']], 'Each thing gets a square of its own, so the longer row really has more.']];
+    if (rng() < 0.5) {
+      const set = pick(rng, KG_SETS); const icon = pick(rng, set.icons); const n = randInt(rng, 2, 6); const [one, many] = set.names[icon]; const choices = shuffle(rng, distinctCounts(rng, 4, 6, n).map(String));
+      return { type: 'choice', story: `We counted ${n} ${many}, and a picture graph gets one picture for each ${one}.`, prompt: `How many ${one} pictures go in this graph?`, choices, answer: String(n),
+        explain: `One picture for each ${one}. ${capFirst(countWords(n))} ${many} need ${countWords(n)} pictures, so ${n} go in the graph.`, visual: null, explainVisual: null, alsoRight: [],
+        whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) < n ? `is too few. Some of the ${many} would have no picture.` : `is too many. There would be more pictures than ${many}.` })) };
     }
-    const [story, prompt, choices, answer, explain] = picked;
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ko-belongs': (rng) => {
-    const sh = pickShape(rng); const other = pick(rng, SHAPES.filter((x) => x.name !== sh.name && !squareAndRectangle(sh.name, x.name)));
-    return { type: 'choice', story: `This is the ${sh.name} group.`, prompt: 'Which one belongs in it?', choices: shuffle(rng, [`shape:${sh.name}`, `shape:${other.name}`]), answer: `shape:${sh.name}`,
-      explain: `This one is a ${sh.name}, so it belongs in the ${sh.name} group.`, visual: { kind: 'shape', name: sh.name }, explainVisual: null };
-  },
-  'ko-count-group': (rng) => {
-    const n = randInt(rng, 1, 6); const sh = pickShape(rng); const colour = pickColor(rng);
-    return { type: 'choice', story: `Here is the ${sh.name} group.`, prompt: 'How many are in it?', choices: shuffle(rng, distinctCounts(rng, 4, 8, n).map(String)), answer: String(n),
-      explain: n === 1 ? `There is just one ${sh.name} in the group, so there is 1.` : `Count the ${sh.name}s, one number for each. ${capFirst(countUp(n))}. The last number is ${countWords(n)}, so there are ${n}.`,
-      visual: { kind: 'pattern', items: Array.from({ length: n }, () => sh.name), colour, counting: true }, explainVisual: null };
-  },
-  'ko-which-group-more': (rng) => {
-    const [a, b] = distinctCounts(rng, 2, 8, randInt(rng, 1, 8));
-    const big = Math.max(a, b); const small = Math.min(a, b);
-    return { type: 'choice', story: `${a} ${a === 1 ? 'circle' : 'circles'} and ${b} ${b === 1 ? 'square' : 'squares'}.`, prompt: 'Which group has more?', choices: shuffle(rng, ['Circles', 'Squares']), answer: a > b ? 'Circles' : 'Squares',
-      explain: `${capFirst(countWords(big))} is more than ${countWords(small)}, because you count past ${countWords(small)} to get to ${countWords(big)}. So the ${a > b ? 'circles' : 'squares'} have more.`, visual: null, explainVisual: null };
-  },
-  'ko-does-not-belong': (rng) => {
-    const sh = pickShape(rng); const odd = pick(rng, SHAPES.filter((x) => x.name !== sh.name && !squareAndRectangle(sh.name, x.name)));
-    const choices = shuffle(rng, [`shape:${sh.name}#0`, `shape:${sh.name}#1`, `shape:${odd.name}#2`]);
-    return { type: 'choice', story: `This is the ${sh.name} group.`, prompt: 'Which one does not belong?', choices, answer: choices.find((c) => c.startsWith(`shape:${odd.name}`)),
-      explain: `This one is a ${odd.name}, not a ${sh.name}, so it does not belong in the ${sh.name} group.`, visual: null, explainVisual: null };
-  },
-  'ko-how-many-groups': (rng) => {
-    const names = shuffle(rng, pick(rng, SORT_SETS)); const n = names.length; const things = names.map((x) => 'a ' + x);
-    return { type: 'choice', story: `${capFirst(things.join(', '))}.`, prompt: 'How many groups are there?', choices: ['2', '3', '4'], answer: String(n),
-      explain: `There are ${n} kinds of shapes here, ${things.slice(0, -1).join(', ')} and ${things[n - 1]}. Each kind makes its own group, so there are ${n} groups.`, visual: null, explainVisual: null };
+    const [story, prompt, answer, wrong, explain] = pick(rng, Q);
+    return { type: 'choice', story, prompt, choices: shuffle(rng, [answer, ...wrong.map(([c]) => c)]), answer, explain, visual: null, explainVisual: null, alsoRight: [], whyNot: Object.fromEntries(wrong.map(([c, name, why]) => [c, { name, why }])) };
   },
 });
 
@@ -60358,6 +60576,8 @@ export function describeChoice(choice, q = null) {
   // A tray of dots, or an empty one, and a ten frame (pass QQ, engineer KC1: Zero to five and Six to ten), named by how many are drawn.
   const onTray = qq1TrayOf(raw); if (onTray) return onTray.count === 0 ? 'the empty tray' : `the tray with ${onTray.count} ${onTray.count === 1 ? 'dot' : 'dots'}`;
   const inFrame = /^tenframe:(\d+)$/.exec(raw); if (inFrame) return `the ten frame with ${inFrame[1]} dots`;
+  // Ribbons and towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting), said as a child sees them (qq8Said).
+  const laidSaid = qq8Said(raw); if (laidSaid) return laidSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

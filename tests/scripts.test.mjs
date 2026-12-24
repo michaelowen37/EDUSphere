@@ -21,7 +21,7 @@ const START_WAITS = ['letter-names 4']; const startWaited = [];   // Big letters
 // until its course's review names it or shows what the line says. The list may only shrink. Since round two's lesson read it holds
 // the lone icon too, and the lines that open with an instruction word (Two steps' and Three steps' cups, spoons and chair on "Listen
 // to both steps", Colours' coat on "Look at your clothes.").
-const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'sort-by-looks:ball', 'sort-by-looks:sock', 'kinds-of-rocks:flatrock', 'rocks-soil-and-water:drop', 'people-who-shaped-us:quarter', 'people-who-shaped-us:globe', 'land-water-and-weather:sun', 'land-water-and-weather:ocean', 'tools-that-help:fridge', 'tools-that-help:tablet', 'tools-that-help:ball', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball', 'longer-and-heavier:teacup'];
+const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'sort-by-looks:ball', 'sort-by-looks:sock', 'kinds-of-rocks:flatrock', 'rocks-soil-and-water:drop', 'people-who-shaped-us:quarter', 'people-who-shaped-us:globe', 'land-water-and-weather:sun', 'land-water-and-weather:ocean', 'tools-that-help:fridge', 'tools-that-help:tablet', 'tools-that-help:ball', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball'];
 const pairPictureWaited = new Set();
 // Sign-in animals older lessons show and never name (EARMARKS A159, pass NX; they wait on A185): until pass NX the check of a picture's name read icons and
 // art alone, so each of these passed. Each waits by module and name, as A49's drawn things do above, until its course's review names it,
@@ -207,6 +207,11 @@ const PICTURE_NAMES = {
   // A slide, a swing, a place in a school and what a child does there (pass PP, engineer PC5: Playground rules and Safe all over school), held the
   // same way (pp11Heard, pp11Nouns); that the picture shows what the line says of it, the rules test's truth judge reads (pp11tLesson).
   safely: { every: true, unnamed: (h, said) => L.pp11Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp11Heard(t)})\\b`, 'i').test(said)).map((t) => L.pp11Said(`safely:${t}`)) },
+  // Two ribbons or two towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting): a line names the ribbon or the
+  // tower, a box where one stands, and every kind of shape (qq8Nouns); that the picture shows what the line says of it, the rules test's truth
+  // judge reads (qq8tLines).
+  lay: { every: true, unnamed: (h, said) => L.qq8Nouns(h).filter((t) => !new RegExp(`\\b${t}(?:s|es)?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  sorted: { every: true, unnamed: (h, said) => L.qq8Nouns(h).filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // Places at school, land and water with their models, landmarks, and a classroom as a photo and as a map (pass OO, engineer EC3): a line
   // names every one its picture shows by its own word (op3Heard, op3Nouns), a map with a star or a ring naming what they mark; that the
   // picture shows what the line says of it, the rules test's truth judge reads (op3tLesson).
@@ -668,9 +673,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // never a number written by hand: it said "the two" while the list held one, since pass MM gave Big letters' apple a line of its own.
   { const stale = START_WAITS.filter((x) => !startWaited.includes(x)); const one = START_WAITS.length === 1;
     ok('the ' + (one ? 'one start-with line that waits for its grade' : START_WAITS.length + ' start-with lines that wait for their grades') + ' (EARMARKS A27) ' + (one ? 'still waits, and comes' : 'still wait, and come') + ' off the list once fixed', stale.length === 0, `fixed ${stale.join('; ')}`); }
-  // Kindergarten's two wait for its sweep (EARMARKS A25; four until pass QQ, when comparing-numbers and more-and-fewer-10 were rebuilt and
-  // no longer say it); the list may only shrink, and a lesson fixed comes off it.
-  const WAITING = ['sorting: count past', 'picture-graphs-k: count on'];
+  // Kindergarten's four waited for its sweep (EARMARKS A25) until pass QQ rebuilt them; the list stays empty.
+  const WAITING = [];
   const missing = [];
   for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) {
     let script = ''; try { script = L.readAloudScript(m).map((l) => (typeof l === 'string' ? l : l.say || l.text || '')).join(' ').toLowerCase(); } catch (e) { continue; }

@@ -49909,7 +49909,7 @@ function pp4SayOf(rng) { const set = pick(rng, PP4_SETS); const p = pick(rng, se
 // What comes first? What comes last? A row of three different sounds, so all three answers stand in it, each right a third of the time.
 function pp4Place(rng) { const p = pick(rng, PP4_ROWS.filter((x) => new Set(x).size === 3)); const i = rng() < 0.5 ? 0 : 2; const a = PP4_DO[p[i]];
   return pp4Ask(rng, { prompt: i ? 'What comes last?' : 'What comes first?', show: `row.${p}`, answer: pp4T(a), key: `pp4 place ${p} ${i}`, across: pp4Beat('place', p), explain: `The ${a}. It comes ${i ? 'last, at the end of the row' : 'first, on the left side'}.`,
-    wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [pp4T(PP4_DO[p[j]]), `The ${PP4_DO[p[j]]}`, `comes ${PP4_ORD[j]}, and this question asks about the ${PP4_ORD[i]} one.`]) }); }
+    wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [pp4T(PP4_DO[p[j]]), `The ${PP4_DO[p[j]]}`, `comes ${PP4_ORD[j]}, but we need the ${PP4_ORD[i]} one.`]) }); }
 // What does she play next? The teacher's row is whole above Xiomara's copy, one or two sounds done. The answer is picked first, then a row
 // and a place that have it, so each of the three is right a third of the time. Keyed by the row and the place.
 const PP4_NEXT = PP4_ROWS.flatMap((p) => [1, 2].map((n) => ({ p, n, a: p[n] })));

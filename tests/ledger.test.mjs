@@ -458,7 +458,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 5,101 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 5,011.
   // 5,126 since pass OO's wave C: writer WC2's five pre-K short stories brought 25 more (S4637 to S4661), five for each story, from
   // 5,101; writer WC1's six (S4607 to S4636) were not in that copy, and 5,156 since the merge brought them, 30 more.
-  const ALT_FLOOR = 5156;
+  // 5,191 since pass PP's writer WB: seven pre-K short stories brought 35 more (S4697 to S4731), five for each story, from 5,156;
+  // writer WA's stories are not in this copy, and the merge adds five for each of them.
+  const ALT_FLOOR = 5191;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -497,7 +499,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,699 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 1,609.
   // 1,724 since pass OO's wave C: writer WC2's five pre-K short stories (S4637 to S4661), from 1,699, and 1,754 since the merge brought writer WC1's six,
   // 30 more.
-  const NAME_FLOOR = 1754; const hits = []; let read = 0; let readMastery = 0;
+  // 1,789 since pass PP's writer WB: seven pre-K short stories (S4697 to S4731), 35 more, from 1,754, once their lessons, which stand in the engineers'
+  // copies, are merged (the read finds a story's grade by its lesson); the merge adds writer WA's as well.
+  const NAME_FLOOR = 1789; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

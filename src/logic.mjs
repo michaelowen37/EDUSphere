@@ -55127,13 +55127,13 @@ function qq8Apart(rng, up) { const late = randInt(rng, 0, 1); const kind = randI
   if (kind === 0) { const n = randInt(rng, up ? 2 : 3, up ? 6 : 7); return qq8LayAsk(rng, up, [n, n], put(randInt(rng, up ? 1 : 2, up ? 3 : 4), 0)); }
   if (kind === 1) { const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n + randInt(rng, up ? 1 : 2, up ? 2 : 3), n), put(randInt(rng, up ? 1 : 2, 3), 0)); }
   const more = up ? randInt(rng, 1, 2) : 2; const n = randInt(rng, 2, up ? 4 : 5); return qq8LayAsk(rng, up, put(n, n + more), put(more + randInt(rng, 1, up ? 1 : 2), 0)); }
-// What Omar wants to find out, by what he asks or does. how is each word's own reason: why a story about another word is not about this one.
+// What Omar wants to find out, by what he asks or does. why is each word's own reason: why a story about another word is not about this one.
 export const QQ8_FIND = {
   long: { choice: 'How long', told: ['Omar starts two ribbons at the same line and looks at their ends.', 'Omar asks if this rope will reach across the whole room.', 'Omar wants a string that goes all the way around the drum.', 'Omar puts two socks heel to heel and looks at the toes.', 'Omar asks if this stick will reach from one side of the puddle to the other.'], say: 'Length is how long a thing is, from end to end.', why: 'is about reaching from end to end, and this story is not.' },
   tall: { choice: 'How tall', told: ['Omar stands back to back with a friend to see whose head is higher.', 'Omar asks how high his block tower reaches.', 'Omar wants to know if he can walk under the table.', 'Omar marks the wall right over the top of his head.', 'Omar stands two plants on the floor and looks at their tops.'], say: 'Height is how tall a thing stands, from the floor up.', why: 'is about reaching up from the floor, and this story is not.' },
   color: { choice: 'What color', told: ['Omar looks for the yellow cup, not the blue one.', 'Omar asks if the leaf is green or brown.', 'Omar wants a red crayon for his picture of a fire truck.', 'Omar puts his blue sock with the other blue sock.'], say: 'A color is how a thing looks. It is not a size, so we do not measure it.', why: 'does not tell a size, and Omar asks about a size here.' },
 };
-// Two stories for one word: the ask is a story, and a choice is a word heard when it is tapped. key keeps two cards about one word apart.
+// A story and the words that could go with it: a choice is a few words, heard when it is tapped. key keeps two cards about one word apart.
 const qq8Told = (rng, table, prompt, key) => { const k = pick(rng, Object.keys(table)); const choices = shuffle(rng, Object.values(table).map((x) => x.choice));
   return { type: 'choice', story: pick(rng, table[k].told), prompt, choices, answer: table[k].choice, explain: table[k].say, visual: null, explainVisual: null, alsoRight: [], aboutWords: [`${key} ${k}`],
     whyNot: Object.fromEntries(Object.values(table).filter((x) => x !== table[k]).map((x) => [x.choice, { name: x.choice, why: x.why }])) }; };

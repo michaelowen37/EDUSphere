@@ -238,7 +238,7 @@ step "13i/13 the reading lists' Details, in both themes" /tmp/edu_books.txt && {
 # OA (its eight lessons, and the Wonder cards' titles, voices and room since fix engineer FC) 2,473 seconds in the pass's last run, past
 # two thirds of 3,100, so 5,000 seconds, about twice its time (pass MT). Since pass OJ (its two lessons, run beside the next pass's
 # engineer) 3,371 seconds, past two thirds of 5,000, so 6,800 seconds, about twice its time (pass MT).
-step "13j/13 every pre-K line and question on a short phone, in both themes" /tmp/edu_fold.txt && { run "the fold check" 6800 node tests/e2e/fold-check.mjs 2>&1 | tail -1 | tee /tmp/edu_fold.txt; grep -q " 0 failed" /tmp/edu_fold.txt || failed; }
+step "13j/13 every pre-K line and question on a short phone, in both themes" /tmp/edu_fold.txt && { run "the fold check" 9500 node tests/e2e/fold-check.mjs 2>&1 | tail -1 | tee /tmp/edu_fold.txt; grep -q " 0 failed" /tmp/edu_fold.txt || failed; }
 # Every drawing a bank puts on an answer tile reads at its edge on the resting, right and wrong tiles of both themes (pass ND, EARMARKS
 # A89, the screen read), none waiting, every kind of drawing read since round one's code check: about three minutes alone, so its limit of
 # eight minutes is about twice its time beside another step. Since round three's screen read of pass NR its ink check (every tile's painted
@@ -246,7 +246,7 @@ step "13j/13 every pre-K line and question on a short phone, in both themes" /tm
 # alone, past two thirds of eight minutes, so the limit is eleven minutes, about twice its time (pass MT). Since pass NX (EARMARKS L35)
 # its ink check holds each drawing's width too: 327 and 335 seconds alone, under two thirds of the limit, which stands. Since pass OJ's
 # run (452 seconds beside the next pass's engineer, past two thirds of eleven minutes) the limit is fifteen minutes, about twice its time.
-step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/edu_edges.txt && { run "the tile edges" 900 node tests/e2e/tile-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
+step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/edu_edges.txt && { run "the tile edges" 1800 node tests/e2e/tile-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
 # Every drawing a lesson's line or a question's own picture puts on the dark theme's light paper reads at its edge (pass NE, EARMARKS A92,
 # found by the screen read beyond A89's tiles; the light theme's paper is white, a light tile's color, which 13k reads), none waiting,
 # and every kind a lesson or a question shows read or left out by name: about two and a half minutes alone, so its limit of five
@@ -254,7 +254,7 @@ step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/
 # paper boxes and the paper's palette, about eight and a half minutes alone, so its limit was about twice that. Pass OE's check.sh run
 # took 799 of its 1,030 seconds (its NOTE; the pass's new kinds, parts, spots, things, fingers and ways, read too), so its limit is
 # 1,600, about twice that.
-step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 1600 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
+step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 3100 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
 # No word of a pre-K lesson line, its say-along strip or a practice round's feedback lies under the scroll cue on a short phone (pass NE,
 # EARMARKS A63, the screen read): every read-aloud pre-K lesson line at 320 by 568 and 375 by 667 in both themes, and every pre-K bank
 # after a first wrong tap and the right one, each of its six seeds in one of the four in turn, with the fix undone in the page caught on

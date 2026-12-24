@@ -69957,7 +69957,7 @@ export const WONDER = [
   // said by a voice, and no feeling is called the right one.
   {
     id: 'w-early-when-someone-looks',
-    theme: 'world',
+    theme: 'feelings',
     stage: 'early',
     courseIds: ['very-first-steps-pk3'],
     answerMode: 'pick',

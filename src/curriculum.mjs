@@ -1468,9 +1468,14 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'K.MD.A.2', text: 'Directly compare two objects with a measurable attribute in common.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
       { framework: 'CCSS', code: 'K.MD.B.3', text: 'Classify objects into given categories; count the numbers of objects in each category and sort by count.', moduleIds: ['sorting'] },
       { framework: 'CCSS', code: '1.MD.C.4', text: 'Organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another.', moduleIds: ['picture-graphs-k'] },   // Common Core places graphs in grade 1 (pass KL)
+      // Pass QQ's fix round (fixer FQ3, RQ3's C22): three rows the plan had left out. K.G.B.5 is Tracing shapes' in part (tracing a shape on its line;
+      // building shapes from components and drawing with no line to follow wait, EARMARKS E24). K.G.A.1 and K.G.B.6 have no lesson yet (E25, E26).
+      { framework: 'CCSS', code: 'K.G.A.1', text: 'Describe objects in the environment using names of shapes, and describe the relative positions of these objects using terms such as above, below, beside, in front of, behind, and next to.', moduleIds: [] },
       { framework: 'CCSS', code: 'K.G.A.2', text: 'Correctly name shapes regardless of their orientations or overall size.', moduleIds: ['shapes', 'tracing-shapes'] },
       { framework: 'CCSS', code: 'K.G.A.3', text: 'Identify shapes as two-dimensional or three-dimensional.', moduleIds: ['solids'] },
       { framework: 'CCSS', code: 'K.G.B.4', text: 'Analyze and compare two- and three-dimensional shapes, describing their similarities and differences.', moduleIds: ['shapes', 'solids'] },
+      { framework: 'CCSS', code: 'K.G.B.5', text: 'Model shapes in the world by building shapes from components (e.g., sticks and clay balls) and drawing shapes.', moduleIds: ['tracing-shapes'] },
+      { framework: 'CCSS', code: 'K.G.B.6', text: 'Compose simple shapes to form larger shapes.', moduleIds: [] },
     ],
   },
   {

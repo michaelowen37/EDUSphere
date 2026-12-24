@@ -51344,7 +51344,7 @@ function pp10Now(rng) { const k = pick(rng, Object.keys(PP10_HOLDS)); const held
 export const PP10_TWO = { jar: ['Ludvik twists the lid.', 'jarheld', 'jaralone', 'Will the whole jar turn?', 'turns'], paper: ['Ludvik cuts the paper.', 'paperheld', 'paperalone', 'Will the paper bend?', 'bends'], bowl: ['Ludvik stirs.', 'bowlheld', 'bowlalone', 'Will the bowl slide?', 'slides'] };
 function pp10YesNoHands(rng) { const heads = rng() < 0.5; const on = rng() < 0.5;
   if (rng() < 0.6) { const k = pick(rng, Object.keys(PP10_TWO)); const [story, held, alone, ask, does] = PP10_TWO[k]; const yes = heads === on; const own = on ? 'a hand holds it' : 'no hand holds it';
-    return pp10Ask(rng, { story, prompt: heads ? `Will the ${k} stay still?` : ask, show: on ? held : alone, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['now'], [`now ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}, so it ${on ? 'stays still' : does}.`, why: `would mean it ${(heads ? !yes : yes) ? 'stays still' : does}, but ${own}.` }); }
+    return pp10Ask(rng, { story, prompt: heads ? `Will the ${k} stay still?` : ask, show: on ? held : alone, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['now'], [`now ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}, so it ${on ? 'stays still' : does}.`, why: `would mean the ${k} ${(heads ? !yes : yes) ? 'stays still' : does}, but ${own}.` }); }
   const m = on ? pick(rng, ['squeeze', 'pinch', 'twist']) : 'rest'; const yes = heads === on; const own = on ? PP10_MOVES[m].say : 'The hands rest on the table.';
   return pp10Ask(rng, { story: 'Look at Ludvik\'s hands.', prompt: heads ? 'Does this use his hand muscles?' : 'Does this let his hands rest?', show: m, yes, key: `pp10 yesno ${on ? 'use' : 'rest'}`, explain: `${yes ? 'Yes' : 'No'}. ${own}`, why: `would mean his hands ${(heads ? yes : !yes) ? 'rest' : 'work'}, but ${own.charAt(0).toLowerCase()}${own.slice(1)}` }); }
 
@@ -51402,7 +51402,7 @@ function pp10YesNoClean(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const pr = pick(rng, PP10_TOOL_PAIRS); const t = pick(rng, pr); const ask = heads ? t : pr[0] === t ? pr[1] : pr[0]; const [q, does, not] = PP10_TOOL_YN[ask]; const own = `${PP10_ONE[t]} ${PP10_TOOLS[t].what}`;
     return pp10Ask(rng, { prompt: q, show: t, yes: heads, key: `pp10 yesno ${t}`, across: acrossBanks('yesno', ['tool'], [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: heads ? `Yes. ${PP10_TOOLS[t].say}` : `No. ${pp10Cap(own)}, not for ${PP10_TOOLS[ask].on}.`, why: heads ? `would mean this ${not}, but ${PP10_TOOLS[t].say.charAt(0).toLowerCase()}${PP10_TOOLS[t].say.slice(1)}` : `would mean this ${does}, but ${own}.` }); }
   const done = rng() < 0.5; const yes = heads !== done; const own = done ? 'she brushed this morning and tonight' : 'she did not brush tonight yet';
-  return pp10Ask(rng, { story: `It is night. Yusra brushed her teeth this morning, ${done ? 'and again tonight' : 'and not yet tonight'}.`, prompt: heads ? 'Does she brush her teeth now?' : 'Are her teeth all done for today?', show: 'night', yes, key: 'pp10 yesno night', explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}.`, why: `would mean ${(heads ? yes : !yes) ? 'she is all done' : 'she has to brush now'}, but ${own}.` }); }
+  return pp10Ask(rng, { story: `It is night. Yusra brushed her teeth this morning, ${done ? 'and again tonight' : 'and not yet tonight'}.`, prompt: heads ? 'Does she brush her teeth now?' : 'Are her teeth all done for today?', show: 'night', yes, key: 'pp10 yesno night', explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}.`, why: `would mean ${(heads ? yes : !yes) ? 'she is all done' : heads ? 'she has to brush now' : 'her teeth are not all done yet'}, but ${own}.` }); }
 
 // Healthy every day (pre-K 4). The moments that tell Sanjay what to do: the job, the moment told, its card, and why the other two jobs do not
 // fit it. No story ends a meal, and both stories that mean brushing say
@@ -51473,7 +51473,7 @@ export const PP10_JOB_OR_NOT = {
 };
 function pp10YesNoWhen(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const of = (job) => pick(rng, Object.keys(PP10_JOB_OR_NOT).filter((x) => PP10_JOB_OR_NOT[x].job === job)); const set = [of(true), of(false)]; const on = rng() < 0.5; const k = set[on ? 0 : 1]; const W = PP10_JOB_OR_NOT[k]; const yes = heads === on;
-    return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a healthy job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no healthy job now' : 'has a healthy job now') : yes ? 'has a healthy job first' : 'can play now'}, but ${W.is}.` }); }
+    return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a healthy job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no healthy job now' : 'has a healthy job now') : yes ? 'cannot play yet' : 'can play now'}, but ${W.is}.` }); }
   const did = rng() < 0.5; const yes = heads !== did; const own = did ? 'he washed them after the bathroom' : 'he did not wash after the bathroom';
   return pp10Ask(rng, { story: did ? 'Sanjay used the bathroom. Then he washed his hands with soap.' : 'Sanjay washed his hands with soap. Then he used the bathroom.', prompt: heads ? 'Does he wash his hands now?' : 'Are his hands all done?', show: 'toilet', yes, key: `pp10 yesno washed ${did ? 'after' : 'before'}`, across: acrossBanks('yesno', ['done', 'job'], ['done wash']), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own.replace('washed them', 'washed his hands'))}.`, why: `would mean his hands ${(heads ? yes : !yes) ? 'are all done' : 'need a wash'}, but ${own}.` }); }
 Object.assign(GENERATORS, {
@@ -51568,8 +51568,10 @@ function pp11See(rng) { const o = pick(rng, ['seesand', 'seeball']); const h = p
 // Yes or no (pre-K 3). The same three things to look at, clear or not, each asked both ways: is it safe to go, and does she have to wait? Said so, since a child can always choose to wait
 // (the second read's C9 and C19). So every picture
 // and every question is Yes half the time. It asks about a thing the look bank's card did not, and never the slide after a step told her to wait.
+// What the wrong word would mean, in the question's own words (Yes to Is it safe to slide now? would mean it is safe to slide).
+const pp11Would = (ask, said) => { const m = /^(Is it safe|Does she have) to (.+?)(?: now)?\?$/.exec(ask); return m[1] === 'Is it safe' ? `it is ${said ? '' : 'not '}safe to ${m[2]}${said ? '' : ' yet'}` : `she ${said ? 'has' : 'does not have'} to ${m[2]}`; };
 function pp11YesNoPlay(rng) { const k = pick(rng, Object.keys(PP11_LOOK)); const L3 = PP11_LOOK[k]; const go = rng() < 0.5; const can = rng() < 0.5; const [now, other] = go ? [L3.go, L3.stop] : [L3.stop, L3.go]; const yes = go === can;
-  return pp11Ask(rng, { story: L3.story, prompt: can ? L3.can : L3.does, show: now[0], yes, key: `pp11 yesno ${k}`, across: acrossBanks('yesno', ['look', 'step'], [`clear ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp11Up(now[1])}.`, why: `would mean ${other[1]}, but ${now[1]}.` }); }
+  return pp11Ask(rng, { story: L3.story, prompt: can ? L3.can : L3.does, show: now[0], yes, key: `pp11 yesno ${k}`, across: acrossBanks('yesno', ['look', 'step'], [`clear ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp11Up(now[1])}.`, why: `would mean ${pp11Would(can ? L3.can : L3.does, !yes)}, but ${now[1]}.` }); }
 
 // Safe all over school (pre-K 4). Four places, each with a safe way and a way that needs a reminder: the picture, its name, its card, and why it is not the
 // one asked for. Which way is safe? Which way needs a reminder? Both stand in the same place, and either is asked for, so matching a
@@ -52370,7 +52372,7 @@ export const PP3_LOOKS = [
 function pp3YesNo4(rng) {
   if (rng() < 0.6) { const row = pick(rng, PP3_LOOKS); const yes = rng() < 0.5; const [key, want, seen] = yes ? row.see : row.only;
     return pp3Ask(rng, { story: `Linnea wants to know ${want}.`, prompt: 'Can she find out just by looking?', show: pp3Art(pick(rng, row.arts)), yes, keys: [`pp3 looks ${key}`], explain: yes ? `Yes. She can see ${seen}.` : 'No. Only Ezekiel knows that, so she can ask him.',
-      why: yes ? `would mean looking cannot tell her, but she can see ${seen}.` : 'would mean the picture shows it, but only Ezekiel knows that.' }); }
+      why: yes ? `would mean looking cannot tell her, but she can see ${seen}.` : 'would mean she can see it just by looking, but only Ezekiel knows that.' }); }
   // The brush alone tells who is who in these drawings, as a line says, so every reason keeps to it.
   const a = pick(rng, PP3_EASELS); const who = pick(rng, ['maker', 'looker']); const ask = pick(rng, ['maker', 'looker']); const yes = who === ask;
   const why = who === 'maker' ? (yes ? 'would mean this friend did not make the art, but this friend has the brush.' : 'would mean this friend came to see the art, but this friend has the brush.')
@@ -52773,10 +52775,10 @@ function pp6Stop4(rng) { const go = pick(rng, ['tell', 'ask']); const w = rng() 
 // Yes or no (pre-K 4, looking up), two kinds: whether a grown-up is with Birgit, and which question a page answers. Either one drawn and either
 // one asked, so every picture and every question is Yes half the time. Keyed by the picture.
 function pp6YesNo4b(rng) { if (rng() < 0.4) { const both = rng() < 0.5; const t = both ? pick(rng, ['read', 'tablet']) : 'alone'; const askBoth = rng() < 0.5; const yes = both === askBoth; const seen = both ? 'Grandpa sits right beside her' : 'nobody is beside her';
-    return pp6Ask(rng, { prompt: askBoth ? 'Is Birgit with her grown-up?' : 'Is Birgit by herself?', show: t, yes, key: 'pp6 yesno with', across: {}, explain: `${yes ? 'Yes' : 'No'}. ${pp6Cap(seen)}.`, why: `would mean she is ${(yes ? !askBoth : askBoth) ? 'with her grown-up' : 'by herself'}, but ${seen}.` }); }
+    return pp6Ask(rng, { prompt: askBoth ? 'Is Birgit with her grown-up?' : 'Is Birgit by herself?', show: t, yes, key: 'pp6 yesno with', across: {}, explain: `${yes ? 'Yes' : 'No'}. ${pp6Cap(seen)}.`, why: `would mean Birgit is ${(yes ? !askBoth : askBoth) ? 'with her grown-up' : 'by herself'}, but ${seen}.` }); }
   const a = pick(rng, PP6_ANIMALS); const own = pick(rng, ['eat', 'place']); const ask = pick(rng, ['eat', 'place']); const yes = own === ask; const P = PP6_PAGES[a];
   return pp6Ask(rng, { prompt: `Does this page tell ${P[ask][1]}?`, show: P[own][0], yes, key: `pp6 yesno ${a}`, across: acrossBanks('yesno', ['page'], [`page ${P[own][0]}`], [`page ${P.eat[0]}`, `page ${P.place[0]}`]),
-    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean the answer ${yes ? 'is not' : 'is'} here, and we see ${P[own][2].split(', and ')[0]}.` }); }
+    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean this page ${yes ? 'does not tell us' : 'tells us'}, but we see ${P[own][2].split(', and ')[0]}.` }); }
 Object.assign(GENERATORS, {
   'p3-pretend-what': (rng) => pp6What3(rng), 'p3-pretend-real': (rng) => pp6Real3(rng), 'p3-pretend-do': (rng) => pp6Do3(rng), 'p3-pretend-who': (rng) => pp6Who3(rng), 'p3-pretend-yesno': (rng) => pp6YesNo3(rng),
   'p4-ourstory-part': (rng) => pp6Part4(rng), 'p4-ourstory-need': (rng) => pp6Miss4(rng), 'p4-ourstory-act': (rng) => pp6Act4(rng), 'p4-ourstory-feel': (rng) => pp6Feel4(rng), 'p4-ourstory-yesno': (rng) => pp6YesNo4(rng),
@@ -52805,8 +52807,8 @@ const pp7Roll = (push) => pp7Kid('harlan', [-2, 62], [-1, 44], [1, 30], push ? [
 const pp7Go = (who, x, more = {}) => (who === 'harlan' ? pp7Shift(pp7Roll(true), x, 0, more) : pp7Shift(pp7Run(who), x - 44, 0, more)); const pp7Halt = (who, x, more = {}) => pp7Shift(who === 'harlan' ? pp7Roll(false) : pp7Stand(who), x, 0, more);
 const pp7Quick = (x) => ({ what: 'quick', at: [x, 58] }); const pp7Tree = (x) => ({ what: 'tree', at: [x, 88] }); const pp7Ball = (x, rolls) => ({ what: 'ball', at: [x, 79], rolls }); const PP7_LINE = { what: 'line', at: [50, 88] };
 // The grown-up at the ladder, both hands out near the child or one hand up for a high five; the ladder; and the trike, its front at x + 66.
-const pp7Grown = (arms) => ({ ...pp7Kid('grown', [14, 58], [14, 36], [14, 20], arms, [[[12, 72], [11, 86]], [[17, 72], [18, 86]]]), what: 'grown' });
-const PP7_NEAR = pp7Grown([[[24, 42], [32, 46]], [[24, 48], [32, 52]]]); const pp7Ladder = (dx) => ({ what: 'ladder', at: [60 + dx, 88] }); const pp7Trike = (dx) => ({ what: 'trike', at: [dx, 0] });
+const pp7Grown = (arms) => ({ ...pp7Kid('grown', [18, 58], [18, 36], [18, 20], arms, [[[16, 72], [15, 86]], [[21, 72], [22, 86]]]), what: 'grown' });
+const PP7_NEAR = pp7Grown([[[26, 42], [33, 46]], [[26, 48], [33, 52]]]); const pp7Ladder = (dx) => ({ what: 'ladder', at: [60 + dx, 88] }); const pp7Trike = (dx) => ({ what: 'trike', at: [dx, 0] });
 const PP7_ON_TRIKE = pp7Kid('wanjiru', [44, 61], [46, 43], [48, 29], [[[50, 54], [55, 53]], [[54, 53], [58, 51]]], [[[56, 67], [64, 82]], [[58, 60], [67, 70]]], { helmet: true });
 // Front views, for balance: the arms down or out, the feet as they stand.
 const PP7_DOWN = [[[39, 50], [37, 60]], [[61, 50], [63, 60]]]; const PP7_OUT = [[[34, 43], [20, 40]], [[66, 43], [80, 40]]]; const PP7_ONE = [[[50, 73], [50, 86]], [[65, 65], [61, 77]]]; const PP7_TWO = [[[46, 73], [45, 86]], [[54, 73], [55, 86]]]; const PP7_WIDE = [[[39, 72], [28, 86]], [[61, 72], [72, 86]]];
@@ -52820,10 +52822,10 @@ const PP7_SCENES = {
   'jump.stiff': () => [PP7_LINE, { what: 'bump', at: [74, 86] }, pp7Kid('wanjiru', [74, 60], [74, 42], [75, 28], [[[66, 47], [60, 40]], [[83, 47], [89, 40]]], [[[72, 73], [71, 86]], [[77, 73], [77, 86]]], { mouth: 'o' })],
   'climb.hold': () => [PP7_NEAR, pp7Ladder(0), pp7Kid('wanjiru', [44, 60], [46, 42], [47, 28], [[[57, 50], [67, 52]], [[58, 40], [70, 40]]], [[[44, 73], [42, 86]], [[49, 73], [49, 86]]])],
   'climb.top': () => [PP7_NEAR, pp7Ladder(0), pp7Kid('wanjiru', [52, 50], [56, 32], [57, 18], [[[64, 38], [70, 40]], [[66, 29], [73, 28]]], [[[57, 62], [62, 75]], [[63, 54], [65, 63]]])],
-  'climb.done': () => [pp7Grown([[[10, 46], [10, 57]], [[24, 40], [34, 34]]]), pp7Ladder(14), { what: 'clap', at: [36, 34] }, pp7Kid('wanjiru', [55, 60], [55, 42], [54, 28], [[[60, 51], [59, 60]], [[46, 44], [38, 35]]], [[[56, 73], [57, 86]], [[52, 73], [50, 86]]], { face: -1 })],
-  'run.look': () => [pp7Tree(86), pp7Shift(pp7Stand('wanjiru'), 16, 0, { arms: [[[13, 51], [14, 60]], [[27, 41], [24, 25]]] }), pp7Sight([32, 27], [66, 30])],
-  'run.go': () => [pp7Tree(86), pp7Quick(20), pp7Go('wanjiru', 40)],
-  'run.stop': () => [pp7Tree(86), pp7Shift(pp7Stand('wanjiru'), 61, 0, { arms: [[[58, 51], [59, 60]], [[70, 51], [79, 51]]] })],
+  'climb.done': () => [pp7Grown([[[14, 46], [14, 57]], [[27, 40], [35, 34]]]), pp7Ladder(6), { what: 'clap', at: [36, 34] }, pp7Kid('wanjiru', [55, 60], [55, 42], [54, 28], [[[60, 51], [59, 60]], [[46, 44], [38, 35]]], [[[56, 73], [57, 86]], [[52, 73], [50, 86]]], { face: -1 })],
+  'run.look': () => [pp7Tree(82), pp7Shift(pp7Stand('wanjiru'), 20, 0, { arms: [[[17, 51], [18, 60]], [[31, 41], [28, 25]]] }), pp7Sight([36, 27], [64, 30])],
+  'run.go': () => [pp7Tree(82), pp7Quick(17), pp7Go('wanjiru', 37)],
+  'run.stop': () => [pp7Tree(82), pp7Shift(pp7Stand('wanjiru'), 52, 0, { arms: [[[49, 51], [50, 60]], [[63, 49], [74, 51]]] })],
   'tree.stop': (who) => [pp7Tree(48), pp7Halt(who, 21)],
   'tree.past': (who) => [pp7Tree(48), pp7Quick(57), pp7Go(who, who === 'harlan' ? 75 : 73)],
   'ball.stop': (who) => [pp7Ball(66, false), pp7Halt(who, who === 'harlan' ? 28 : 34)],
@@ -53049,7 +53051,7 @@ const PP8_SCENES = {
   'coat.top': { back: 'room', pieces: pp8Coat({ arms: false, shut: false, mark: 'top' }) }, 'coat.arms': { back: 'room', pieces: pp8Coat({ shut: false, mark: 'arms' }) }, 'coat.zip': { back: 'room', pieces: pp8Coat({ mark: 'zip' }) },
   'coat.done': { back: 'snow', pieces: pp8Coat({}) }, 'coat.no.top': { back: 'room', pieces: pp8Coat({ hood: 'bottom' }) }, 'coat.no.arms': { back: 'room', pieces: pp8Coat({ arms: false }) }, 'coat.no.zip': { back: 'snow', pieces: pp8Coat({ shut: false, wind: true }) },
   'plant.fill': { back: 'room', pieces: [{ what: 'tap', at: [68, 33] }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 57], tip: false, water: true }] },
-  'plant.walk': { back: 'room', pieces: [{ what: 'plant', at: [86, 90], perky: false }, pp8Body('horatio', 'steps'), { what: 'cup', at: [54, 54], tip: false, water: true }, { what: 'mark', of: 'steps', d: 'M14 97 L18 97 M23 97 L27 97 M32 97 L36 97 M41 97 L45 97' }] },
+  'plant.walk': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('horatio', 'steps'), { what: 'cup', at: [54, 54], tip: false, water: true }, { what: 'mark', of: 'steps', d: 'M14 97 L18 97 M23 97 L27 97 M32 97 L36 97 M41 97 L45 97' }] },
   'plant.pour': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: true }, { what: 'stream', from: [73, 57], to: [79, 71] }] },
   'plant.done': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: true }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: true }, { what: 'stream', from: [73, 57], to: [79, 71] }] },
   'plant.no.fill': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: false }] },

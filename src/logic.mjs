@@ -4922,11 +4922,11 @@ function LETTER_MODULES() { return [
     tagline: 'What each letter says',
     requires: ['big-and-small-letters'],
     lesson: {
-      paragraphs: ['Every letter has a name and a sound. M is the name, and mmm is the sound, like the start of moon. S says sss, like the start of sun.', 'T says tuh, P says puh, N says nnn, F says fff, B says buh and D says duh. Say a word slowly and listen for the first sound. That sound usually tells you the first letter.'],
+      paragraphs: ['Letters have names, and letters make sounds too. This letter\'s name is M. It says mmm, like the start of moon. S says sss, like the start of sun.', 'T says tuh, P says puh, N says nnn, F says fff, B says buh and D says duh. Say a word slowly and listen for the first sound. That sound usually tells you the first letter.'],
       keyIdea: 'Letters make sounds. The first sound of a word usually tells you its first letter.',
       example: { kind: 'letters', text: 'M   S', caption: 'M says mmm, like moon. S says sss, like sun.' },
       script: [
-        { say: 'Every letter has a name and a sound. M is the name, and mmm is the sound, like the start of moon.', show: { kind: 'letters', text: 'moon', highlight: 'm' } },
+        { say: 'Letters have names, and letters make sounds too. This letter\'s name is M. It says mmm, like the start of moon.', show: { kind: 'letters', text: 'moon', highlight: 'm' } },
         { say: 'S says sss, like the start of sun, and T says tuh, like the start of tap.', show: { kind: 'letters', text: 'sun tap', highlight: 'first' } },
         { say: 'P says puh, like pan, and N says nnn, like net.', show: { kind: 'letters', text: 'pan net', highlight: 'first' } },
         { say: 'F says fff, like fan. B says buh, like ball, and D says duh, like dog.', show: { kind: 'letters', text: 'fan ball dog', highlight: 'first' } },
@@ -4950,7 +4950,7 @@ function LETTER_MODULES() { return [
         { say: 'Say a picture\'s name slowly and listen to the first sound. Bear and bee both start with buh, so they start with B.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'bee' } } },
         { say: 'Cat starts with C, and fox starts with F.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'fox' } } },
         { say: 'Fish and frog both start with fff, so they start with F too.', show: { kind: 'pair', a: { kind: 'pic', name: 'fish' }, b: { kind: 'pic', name: 'frog' } } },
-        { say: 'Duck starts with D, and owl starts with O.', show: { kind: 'pair', a: { kind: 'pic', name: 'duck' }, b: { kind: 'pic', name: 'owl' } } },
+        { say: 'Duck starts with D. Say it slowly, and you hear duh at the start.', show: { kind: 'pic', name: 'duck' } },
         { say: 'Rabbit starts with R, and snail starts with S.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'snail' } } },
         { say: 'Turtle starts with T. Whale starts with W.', show: { kind: 'pair', a: { kind: 'pic', name: 'turtle' }, b: { kind: 'pic', name: 'whale' } } },
         { say: 'When you hear a letter, think of its sound. Then find the picture whose name starts with that sound.', show: null },
@@ -4988,8 +4988,8 @@ function LETTER_MODULES() { return [
     tagline: 'Words that sound alike',
     requires: ['letter-sounds'],
     lesson: {
-      paragraphs: ['Two words rhyme when they end with the same sound. Cat and hat rhyme, because both end with at. Only their starts are different, cuh in cat and huh in hat.', 'Words that end differently do not rhyme. Cat and dog do not rhyme, because cat ends with at and dog ends with og.', 'To check for a rhyme, say the words out loud and listen to the end of each one. Dog, log and fog all end with og, so all three rhyme with each other.'],
-      keyIdea: 'Rhyming words end with the same sound. Listen to the end of each word.',
+      paragraphs: ['Two words rhyme when they sound the same from their middle to their end. Cat and hat rhyme, because both end with at. Only their starts are different, cuh in cat and huh in hat.', 'Words that end differently do not rhyme. Cat and dog do not rhyme, because cat ends with at and dog ends with og.', 'To check for a rhyme, say the words out loud and listen to the end of each one. Dog, log and fog all end with og, so all three rhyme with each other.'],
+      keyIdea: 'Words rhyme when their last parts sound the same, like cat and hat. Listen to more than the very last sound.',
       example: { kind: 'letters', text: 'cat hat', highlight: 'at', caption: 'Cat and hat both end with at, so they rhyme.' },
       script: [
         { say: 'Cat. Hat. Listen to the ends. Both words end with at, so cat and hat rhyme.', show: { kind: 'letters', text: 'cat hat', highlight: 'at' } },
@@ -5011,11 +5011,11 @@ function LETTER_MODULES() { return [
     requires: ['letter-names'],
     needsTouch: true,
     lesson: {
-      paragraphs: ['Every letter is made of a few lines. A dot shows where each line starts, and an arrow shows which way it goes. Starting at the same dot every time teaches your hand the way, so the letter comes out right even when you write fast.', 'Some letters are only lines down and lines across. L, T, I, H, E and F are made that way. Lift your finger when one line ends, then start the next line at its own dot.', 'O and C go around instead. O comes all the way back to where it started, and C stops before it closes.'],
+      paragraphs: ['Letters are made of lines and curves. A dot shows where each line starts, and an arrow shows which way it goes. Starting at the same dot every time teaches your hand the way, so the letter comes out right even when you write fast.', 'Some letters are only lines down and lines across. L, T, I, H, E and F are made that way. Lift your finger when one line ends, then start the next line at its own dot.', 'O and C go around instead. O comes all the way back to where it started, and C stops before it closes.'],
       keyIdea: 'Start at the dot. Follow the arrow. Lift your finger between lines.',
       example: { kind: 'trace', text: 'L', caption: 'A line down, then a line across the bottom. That is L.' },
       script: [
-        { say: 'Every letter is made of a few lines. L is a line down, then a line across the bottom.', show: { kind: 'trace', text: 'L' } },
+        { say: 'Letters are made of lines and curves. L is a line down, then a line across the bottom.', show: { kind: 'trace', text: 'L' } },
         { say: 'T is a line down the middle, then a line across the top.', show: { kind: 'trace', text: 'T' } },
         { say: 'I is just one line, straight down.', show: { kind: 'trace', text: 'I' } },
         { say: 'H is two lines down, then a bridge across the middle.', show: { kind: 'trace', text: 'H' } },
@@ -5095,7 +5095,7 @@ function LETTER_MODULES() { return [
         { say: 'Rabbit. Rab, bit. That is two beats, so rabbit takes two claps.', show: { kind: 'letters', text: 'rab bit' } },
         { say: 'Banana. Ba, na, na. That is three beats, so banana takes three claps.', show: { kind: 'letters', text: 'ba na na' } },
         { say: 'Here is a trick. Put a hand under your chin and say monkey. Your chin drops twice, mon and key.', show: { kind: 'letters', text: 'mon key' } },
-        { say: 'Elephant has three claps, el, e and phant. Dog has just one, so elephant has more claps.', show: { kind: 'letters', text: 'el e phant' } },
+        { say: 'Elephant has three claps, el, uh and funt. Dog has just one, so elephant has more claps.', show: { kind: 'letters', text: 'el e phant' } },
         { say: 'Rabbit and pencil both have two claps, so they have the same number of claps.', show: { kind: 'letters', text: 'rabbit pencil' } },
         { say: 'Say the word slowly and clap once for each beat.', show: null },
       ],
@@ -5159,17 +5159,17 @@ function LETTER_MODULES() { return [
     tagline: 'Pictures tell you',
     requires: ['sounding-out'],
     lesson: {
-      paragraphs: ['Many words name something, and a picture can show what a word names. When you meet a new word, look at the picture for a clue. If the word says circle and the picture shows a round shape with no corners, the word and the picture match.', 'Some words name flat shapes. A square has four sides that are all the same length, a triangle has three sides and three corners, and a long rectangle has four sides, two long and two short.', 'Some words name solid things. A ball is round all over, a box has six flat sides like a block, a can has round ends and straight sides, and a cone is round at one end and comes to a point.', 'Number words tell how many. One, two, three, four, five and six each name a count, so three dots go with the word three.'],
+      paragraphs: ['Many words name something, and a picture can show what a word names. When you meet a new word, look at the picture for a clue. If the word says circle and the picture shows a round shape with no corners, the word and the picture match.', 'Some words name flat shapes. A square has four sides that are all the same length, a triangle has three sides and three corners, and a long rectangle has four sides, two long and two short.', 'Some words name solid things. A ball is round all over, a box has six flat sides like a block, a can has two flat ends and one curved side, and a cone is round at one end and comes to a point.', 'Number words tell how many. One, two, three, four, five and six each name a count, so three dots go with the word three.'],
       keyIdea: 'A picture can show what a word means. Check that the word and the picture name the same thing.',
       example: { kind: 'shape', name: 'circle', size: 'small', caption: 'Circle. The picture shows a circle.' },
       script: [
-        { say: 'This word says circle, and the picture shows a circle, round with no corners. The word and the picture match.', show: { kind: 'shape', name: 'circle' } },
+        { say: 'Circle. This picture shows a circle, round with no corners. The word and the picture match.', show: { kind: 'shape', name: 'circle' } },
         { say: 'A square has four sides that are all the same length.', show: { kind: 'shape', name: 'square' } },
         { say: 'A triangle has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
         { say: 'A long rectangle has four sides, two long and two short.', show: { kind: 'shape', name: 'rectangle' } },
         { say: 'Some words name solid things. A ball is round all over.', show: { kind: 'solid', name: 'sphere' } },
         { say: 'A box has six flat sides, like a block.', show: { kind: 'solid', name: 'cube' } },
-        { say: 'A can has round ends and straight sides.', show: { kind: 'solid', name: 'cylinder' } },
+        { say: 'A can has two flat ends and one curved side.', show: { kind: 'solid', name: 'cylinder' } },
         { say: 'A cone is round at one end and comes to a point, like an ice cream cone.', show: { kind: 'solid', name: 'cone' } },
         { say: 'Number words tell how many. Three dots go with the word three.', show: { kind: 'dots', count: 3 } },
         { say: 'Read the word, look at the picture, and check that they name the same thing.', show: null },
@@ -5255,15 +5255,15 @@ function LETTER_MODULES() { return [
     needsTouch: true,
     lesson: {
       // Earmark E6, pass KS (TEKS K.2E): the small letters that begin with a little circle, like small o, and add a line.
-      paragraphs: ['Four small letters start with a little circle, the same circle as small o, and then add a line on the right side. Small a is a little circle, then a short line down its right side. Small d is a little circle, then a tall line that reaches up high.', 'Small g is a little circle, then a line down past the bottom that curls to the left. Small q is a little circle, then a line down past the bottom with a little flick.', 'Circle first, the way small o goes, starting near the top and going around to the left. Lift your finger, then make the line.'],
+      paragraphs: ['Four small letters start with a little circle, like small o, and then add a line on the right side. This circle starts on its right side, where the line will go. Small a is a little circle, then a short line down its right side. Small d is a little circle, then a tall line that reaches up high.', 'Small g is a little circle, then a line down past the bottom that curls to the left. Small q is a little circle, then a line down past the bottom with a little flick.', 'Circle first. Start at the dot on the right side, go up and around to the left, and come back. Lift your finger, then make the line.'],
       keyIdea: 'A little circle first, like small o. Then a short line for a, a tall line for d, a curl below for g, and a line below with a flick for q.',
       example: { kind: 'trace', text: 'a', caption: 'A little circle, then a short line down the right side. That is small a.' },
       script: [
-        { say: 'Four small letters start with a little circle, the same circle as small o. Small a is a little circle, then a short line down its right side.', show: { kind: 'trace', text: 'a' } },
+        { say: 'Four small letters start with a little circle, like small o. This circle starts on its right side, where the line will go. Small a is a little circle, then a short line down its right side.', show: { kind: 'trace', text: 'a' } },
         { say: 'Small d is a little circle, then a tall line down its right side. The line reaches up high, like small l.', show: { kind: 'trace', text: 'd' } },
         { say: 'Small g is a little circle, then a line down past the bottom that curls to the left.', show: { kind: 'trace', text: 'g' } },
         { say: 'Small q is a little circle, then a line down past the bottom with a little flick.', show: { kind: 'trace', text: 'q' } },
-        { say: 'Circle first, starting near the top and going around to the left. Lift your finger, then make the line. Start at the dot and follow the arrow.', show: null },
+        { say: 'Circle first. Start at the dot on the right side, go up and around to the left, and come back. Lift your finger, then make the line. Follow the arrow.', show: null },
       ],
     },
     sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
@@ -5296,19 +5296,19 @@ function LETTER_MODULES() { return [
     id: 'tracing-small-curls',
     order: 17,
     title: 'Trace s, j and y',
-    tagline: 'The last small letters',
+    tagline: 'Three more small letters',
     requires: ['tracing-small-bumps'],
     needsTouch: true,
     lesson: {
-      // Earmark E6, pass KS (TEKS K.2E): the last three small letters, so every letter is traced both ways.
-      paragraphs: ['Small s curves around to the left, then around to the right, winding the way a snake does, the same as big S, only small. Small j is a line down past the bottom that curls to the left, then a dot on top, like small i with a tail.', 'Small y is a short slant down, then a long slant down past the bottom that crosses it. The long slant keeps going below the line, like the tail on g.', 'With these three, you can trace every letter, big and small. Start at the dot and follow the arrow.'],
-      keyIdea: 's winds like a snake, j is i with a curling tail, and y is a short slant crossed by a long slant that goes below the line.',
-      example: { kind: 'trace', text: 'y', caption: 'A short slant down, then a long slant that crosses it and goes below the line. That is small y.' },
+      // Earmark E6, pass KS (TEKS K.2E): three more small letters. Small h, k, m, r, w and z are traced in grade 1 until kindergarten has a lesson for them (pass PP).
+      paragraphs: ['Small s curves around to the left, then around to the right, winding the way a snake does, the same as big S, only small. Small j is a line down past the bottom that curls to the left, then a dot on top, like small i with a tail.', 'Small y is a short slant down, then a long slant that meets it and keeps going, down below the line, like the tail on g.', 'Now you can trace every big letter and twenty small ones. Six small letters are still to come. Start at the dot and follow the arrow.'],
+      keyIdea: 's winds like a snake, j is i with a curling tail, and y is a short slant, then a long slant that meets it and goes below the line.',
+      example: { kind: 'trace', text: 'y', caption: 'A short slant down, then a long slant that meets it and goes below the line. That is small y.' },
       script: [
         { say: 'Small s curves around to the left, then around to the right, winding the way a snake does, the same as big S, only small.', show: { kind: 'trace', text: 's' } },
         { say: 'Small j is a line down past the bottom that curls to the left, then a dot on top, like small i with a tail.', show: { kind: 'trace', text: 'j' } },
-        { say: 'Small y is a short slant down, then a long slant down past the bottom that crosses it. The long slant keeps going below the line.', show: { kind: 'trace', text: 'y' } },
-        { say: 'With these three, you can trace every letter, big and small. Start at the dot and follow the arrow.', show: null },
+        { say: 'Small y is a short slant down, then a long slant that meets it and keeps going, down below the line.', show: { kind: 'trace', text: 'y' } },
+        { say: 'Now you can trace every big letter and twenty small ones. Six small letters are still to come. Start at the dot and follow the arrow.', show: null },
       ],
     },
     sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
@@ -28629,9 +28629,11 @@ Object.assign(GENERATORS, {
       explain: `${word.charAt(0).toUpperCase() + word.slice(1)} ends with ${SAYS[letter]}, the sound ${letter} makes.`, visual: null, explainVisual: null };
   },
   'sk-first-sound': (rng) => {
-    const PICS = [['bear', 'B'], ['bee', 'B'], ['cat', 'C'], ['duck', 'D'], ['fox', 'F'], ['fish', 'F'], ['frog', 'F'], ['owl', 'O'], ['rabbit', 'R'], ['snail', 'S'], ['turtle', 'T'], ['whale', 'W']];
-    const [animal, letter] = pick(rng, PICS); const [other] = pick(rng, PICS.filter((x) => x[1] !== letter));
-    return { type: 'choice', story: null, prompt: `Tap the picture that starts with ${letter}.`, choices: shuffle(rng, [`pic:${animal}`, `pic:${other}`]), answer: `pic:${animal}`,
+    const PICS = [['bear', 'B'], ['bee', 'B'], ['cat', 'C'], ['duck', 'D'], ['fox', 'F'], ['fish', 'F'], ['frog', 'F'], ['rabbit', 'R'], ['snail', 'S'], ['turtle', 'T'], ['whale', 'W']];
+    // The question says each picture's name, in the buttons' order, since a child who calls the rabbit a bunny hears buh (pass PP).
+    // The owl is out: it does not start with the sound O makes in this course, the start of octopus.
+    const [animal, letter] = pick(rng, PICS); const [other] = pick(rng, PICS.filter((x) => x[1] !== letter)); const two = shuffle(rng, [animal, other]);
+    return { type: 'choice', story: null, prompt: `Tap the picture that starts with ${letter}. ${capFirst(two[0])}, or ${two[1]}?`, choices: two.map((x) => `pic:${x}`), answer: `pic:${animal}`,
       explain: `${animal.charAt(0).toUpperCase() + animal.slice(1)} starts with ${letter}.`, visual: null, explainVisual: { kind: 'pic', name: animal } };
   },
   'p3-animal-sound': (rng) => {
@@ -51830,7 +51832,7 @@ const SYLLABLE_WORDS = [
   ['rabbit', 2], ['apple', 2], ['window', 2], ['pencil', 2], ['monkey', 2], ['tiger', 2],
   ['banana', 3], ['elephant', 3], ['umbrella', 3], ['butterfly', 3],
 ];
-const SYL_SPLIT = { rabbit: 'rab bit', apple: 'ap ple', window: 'win dow', pencil: 'pen cil', monkey: 'mon key', tiger: 'ti ger', banana: 'ba na na', elephant: 'el e phant', umbrella: 'um brel la', butterfly: 'but ter fly' };
+const SYL_SPLIT = { rabbit: 'rab bit', apple: 'ap ple', window: 'win dow', pencil: 'pen cil', monkey: 'mon key', tiger: 'ti ger', banana: 'ba na na', elephant: 'el uh funt', umbrella: 'um brel la', butterfly: 'but ter fly' };
 // Claps said in words, and a word's beats said the way a teacher claps them: rab and bit, ba, na and na (pass JV).
 const CLAP_WORDS = ['zero', 'one', 'two', 'three'];
 function beatsOf(word) { const p = (SYL_SPLIT[word] || word).split(' '); return p.length < 2 ? p[0] : `${p.slice(0, -1).join(', ')} and ${p[p.length - 1]}`; }
@@ -51950,20 +51952,23 @@ const MEANING_ITEMS = [
   { word: 'ball', visual: { kind: 'solid', name: 'sphere' } }, { word: 'box', visual: { kind: 'solid', name: 'cube' } },
   { word: 'can', visual: { kind: 'solid', name: 'cylinder' } }, { word: 'cone', visual: { kind: 'solid', name: 'cone' } },
 ];
+// The wrong words and pictures beside a meaning word: its own kind only, a flat shape beside flat shapes and a solid beside solids
+// (pass PP: a circle beside a ball, or a square beside a box, let two answers be fair).
+const meaningOthers = (it) => MEANING_ITEMS.filter((x) => x.word !== it.word && x.visual.kind === it.visual.kind);
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six'];
 // What each meaning word looks like, so every explanation gives the reason the picture fits (pass JV).
-const MEANING_HOW = { circle: 'It is round, with no corners', square: 'It has four sides that are all the same length', triangle: 'It has three sides and three corners', rectangle: 'It has four sides, two long and two short', ball: 'It is round all over', box: 'It has six flat sides', can: 'It has round ends and straight sides', cone: 'It is round at one end and comes to a point' };
+const MEANING_HOW = { circle: 'It is round, with no corners', square: 'It has four sides that are all the same length', triangle: 'It has three sides and three corners', rectangle: 'It has four sides, two long and two short', ball: 'It is round all over', box: 'It has six flat sides', can: 'It has two flat ends and one curved side', cone: 'It is round at one end and comes to a point' };
 const NUMBER_NAMES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];   // by value, so five is at 5
 Object.assign(GENERATORS, {
   'rm-match-picture': (rng) => {
     const it = pick(rng, MEANING_ITEMS);
-    const others = shuffle(rng, MEANING_ITEMS.filter((x) => x.word !== it.word && !rectangleWordOnSquare(x.word, it.word))).slice(0, 2);
+    const others = shuffle(rng, meaningOthers(it).filter((x) => !rectangleWordOnSquare(x.word, it.word))).slice(0, 2);
     return { type: 'choice', story: null, prompt: 'Which word goes with the picture?', choices: shuffle(rng, [it.word, ...others.map((x) => x.word)]), answer: it.word,
       explain: `${MEANING_HOW[it.word]}, so the word is ${it.word}.`, visual: it.visual, explainVisual: null };
   },
   'rm-pick-word': (rng) => {
     const it = pick(rng, MEANING_ITEMS);
-    const others = shuffle(rng, MEANING_ITEMS.filter((x) => x.word !== it.word && !rectangleWordOnSquare(it.word, x.word))).slice(0, 2);
+    const others = shuffle(rng, meaningOthers(it).filter((x) => !rectangleWordOnSquare(it.word, x.word))).slice(0, 2);
     const key = (x) => `${x.visual.kind}:${x.visual.name}`;
     return { type: 'choice', story: `The word is ${it.word}.`, prompt: 'Tap the picture that matches.', choices: shuffle(rng, [it, ...others].map(key)), answer: key(it),
       explain: `This is ${aOrAn(it.word)} ${it.word}. ${MEANING_HOW[it.word]}.`, visual: null, explainVisual: null };
@@ -51971,7 +51976,7 @@ Object.assign(GENERATORS, {
   'rm-does-match': (rng) => {
     const it = pick(rng, MEANING_ITEMS); const yes = randInt(rng, 0, 1) === 1;
     // A drawn square matches the word rectangle (a square is a rectangle too), so it is never the picture that does not match.
-    const shown = yes ? it : pick(rng, MEANING_ITEMS.filter((x) => x.word !== it.word && !rectangleWordOnSquare(it.word, x.word)));
+    const shown = yes ? it : pick(rng, meaningOthers(it).filter((x) => !rectangleWordOnSquare(it.word, x.word)));
     return { type: 'choice', story: `The word says ${it.word}.`, prompt: 'Does the picture match?', choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
       explain: yes ? `The word says ${it.word}, and the picture shows ${aOrAn(it.word)} ${it.word}, so they match.` : `The word says ${it.word}, but the picture shows ${aOrAn(shown.word)} ${shown.word}, so they do not match.`, visual: shown.visual, explainVisual: null };
   },
@@ -52585,6 +52590,9 @@ const SOUND_WORDS = [
   { word: 'pig', letter: 'P', sound: 'puh' }, { word: 'pan', letter: 'P', sound: 'puh' },
   { word: 'nut', letter: 'N', sound: 'nnn' }, { word: 'net', letter: 'N', sound: 'nnn' },
 ];
+// The eight letters those words start with, in groups: two letters whose sounds are close share a group (mmm and nnn, tuh and duh,
+// puh and buh), and a question takes one letter from a group, so close sounds never stand together (pass PP).
+const SOUND_LETTER_GROUPS = [['M', 'N'], ['T', 'D'], ['P', 'B'], ['F'], ['S']];
 // Families of words that end the same way. Every word is one a child can say.
 // The ending a child listens for in a rhyme: the vowel and everything after it (cat gives at, up gives up). Pass JV.
 function rimeOf(word) { const w = String(word); const i = w.search(/[aeiou]/); return i < 0 ? w : w.slice(i); }
@@ -52600,6 +52608,8 @@ function otherLetters(rng, howMany, exclude) {
   while (out.length < howMany && guard++ < 100) { const L = ALPHABET[randInt(rng, 0, 25)]; if (L !== exclude && !out.includes(L)) out.push(L); }
   return out;
 }
+// Three wrong letters for a big and small match, never L beside I or I beside L: a big I and a small l look the same (pass PP).
+const lettersApart = (rng, letter) => otherLetters(rng, 4, letter).filter((x) => !(['I', 'L'].includes(letter) && ['I', 'L'].includes(x))).slice(0, 3);
 Object.assign(GENERATORS, {
   'r-tap-letter': (rng) => {
     const L = ALPHABET[randInt(rng, 0, 25)];
@@ -52633,7 +52643,10 @@ Object.assign(GENERATORS, {
   },
   'rs-letter-for-sound': (rng) => {
     const w = pick(rng, SOUND_WORDS);
-    return { type: 'choice', story: null, prompt: `Tap the letter that says ${w.sound}.`, choices: shuffle(rng, [w.letter, ...otherLetters(rng, 3, w.letter)]), answer: w.letter,
+    // The wrong letters come only from the eight this lesson teaches, one from a pair whose sounds are close, so no wrong letter can
+    // say the sound too (pass PP: C says sss in circle, and G says juh in giraffe).
+    const others = shuffle(rng, SOUND_LETTER_GROUPS.filter((g) => !g.includes(w.letter))).slice(0, 3).map((g) => pick(rng, g));
+    return { type: 'choice', story: null, prompt: `Tap the letter that says ${w.sound}.`, choices: shuffle(rng, [w.letter, ...others]), answer: w.letter,
       explain: `${w.letter} says ${w.sound}, like ${w.word}.`, visual: null, explainVisual: null };
   },
   'rs-pick-word': (rng) => {
@@ -52702,12 +52715,12 @@ Object.assign(GENERATORS, {
   },
   'r-match-small': (rng) => {
     const L = ALPHABET[randInt(rng, 0, 25)];
-    return { type: 'choice', story: `This is big ${L}.`, prompt: `Tap small ${L}.`, choices: shuffle(rng, [L.toLowerCase(), ...otherLetters(rng, 3, L).map((x) => x.toLowerCase())]), answer: L.toLowerCase(),
+    return { type: 'choice', story: `This is big ${L}.`, prompt: `Tap small ${L}.`, choices: shuffle(rng, [L.toLowerCase(), ...lettersApart(rng, L).map((x) => x.toLowerCase())]), answer: L.toLowerCase(),
       explain: `Big ${L} and small ${L.toLowerCase()} are the same letter.`, visual: { kind: 'letters', text: L }, explainVisual: null };
   },
   'r-match-big': (rng) => {
     const L = ALPHABET[randInt(rng, 0, 25)];
-    return { type: 'choice', story: `This is small ${L.toLowerCase()}.`, prompt: `Tap big ${L}.`, choices: shuffle(rng, [L, ...otherLetters(rng, 3, L)]), answer: L,
+    return { type: 'choice', story: `This is small ${L.toLowerCase()}.`, prompt: `Tap big ${L}.`, choices: shuffle(rng, [L, ...lettersApart(rng, L)]), answer: L,
       explain: `Small ${L.toLowerCase()} and big ${L} are the same letter.`, visual: { kind: 'letters', text: L.toLowerCase() }, explainVisual: null };
   },
 });

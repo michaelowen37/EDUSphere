@@ -525,6 +525,14 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'lesson:a-and-b acorn': 'a word that starts with A, said and shown as a word, never an acorn in a child\'s hand',
     'lesson:match-the-things balloon': 'a whole balloon on its string, drawn beside a ball to be told apart',
     'lesson:fix-our-writing seed': 'the class\'s steps to plant a seed with its teacher (lines 2, 3 and 5 and the paragraph, which say with our teacher), the seed put in a pot of soil and watered, never eaten or held alone, and the seed drawn alone only as the step\'s picture; seeds are on the choking list (pass OD, engineer E4)',
+    // Pass OO (engineer EA4): a seed as the first step of a plant's life, drawn by the app beside the plant it grows into; no line, picture
+    // row or coloring page puts one in a hand or a mouth, and neither turn asks for one.
+    'lesson:babies-grow-up seed': 'a seed said to be in the soil, where water makes it grow (lines 5 and 13 and the paragraph), and drawn alone by the app beside its sunflower; nobody holds one, no painting or coloring page shows one, and the turn with a grown-up asks for something that grows, a plant, a pet or you; seeds are on the choking list (pass OO, engineer EA4)',
+    // Pass OO (engineer EB1): What the Earth gives us grows carrots in soil, whole and underground, never pulled up, cut or eaten.
+    'lesson:what-the-earth-gives-us carrot': 'carrots growing whole in a garden\'s soil, as what soil is good for (lines 5 and 17 and the paragraph), drawn by the app under the ground; nobody holds, cuts or eats one; raw carrots are on the choking list (pass OO, engineer EB1)',
+    'what-the-earth-gives-us carrot': 'one whole carrot growing in a garden bed (coloring page D396), its leafy top above the soil, nobody near it and none pulled up; raw carrots are on the choking list (pass OO, engineer EB1)',
+    'lesson:how-living-things-change seed': 'a seed as the first step of a sunflower\'s life, with a sprout coming up from it (line 6 and the paragraph), drawn alone by the app; nobody holds one, no painting or coloring page shows one, and the turn with a grown-up asks for a living thing, a plant, a pet or you; seeds are on the choking list (pass OO, engineer EA4)',
+    'lesson:use-it-again apple': 'an apple core, what is left when an apple is eaten, named and drawn alone by the app as a thing that goes in the trash can and never in the recycling bin (line 14); nobody eats or holds one, and no painting or coloring page shows one (pass OO, engineer EB2)',
     'lesson:patterns bead': 'big beads on a string, said big since pass MM wherever the lesson shows beads or asks a child to string them (the paragraph, line 9 and its painting P117; line 7 names beads among the patterns around us and shows shapes), a pre-K classroom material',
     'lesson:draw-the-shapes button': 'a button named for its round shape, a thing to find and look at, never handled',
     // Pass OD (engineer C, EARMARKS A223): the AAP's foods, each scene read whole. No pre-K child eats one: an apple is held, counted,
@@ -540,6 +548,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'listen-and-point-pk3 apple': 'apple trees in a walled apple garden and apples fallen in the grass, never picked up or eaten, Mike lifting only his ball with Georgette kneeling beside him (the mastery story, CS640, CS641) (pass OD)',
     'red-and-blue apple': 'a ripe red apple painted whole beside a red toy fire truck for its color (P88), no child (pass OD)',
     'lesson:red-and-blue apple': 'many apples are red, a color fact; no apple is eaten (pass OD)',
+    'lesson:guess-then-try apple': 'a whole apple put in a tub of water to see if it floats, never bitten, cut or eaten, and the child\'s own turn uses a spoon, not an apple; the AAP lists raw fruit chunks (pass OO)',
+    'guess-then-try apple': 'one whole apple on the table beside the tub on a coloring page (D390), no child (pass OO)',
     'like-and-can-do apple': 'a whole apple on a plate beside a banana and a block tower, no child (D325); the AAP lists raw fruit chunks, and how a grown-up serves an apple is theirs (pass OD)',
     'lesson:like-and-can-do apple': 'Wesley\'s favorite fruit, named and never shown eaten, beside Gemma\'s banana (pass OD)',
     'act-it-out apple': 'a frog sitting beside a whole apple on a coloring page (D315), no child (pass OD)',

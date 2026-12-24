@@ -455,7 +455,10 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // the mastery stories' pictures dropping out of the read.
   // 4,991 since pass OM's eleven pre-K short stories brought 55 more (writer WA's six, S4442 to S4471, and writer WB's five, S4472 to
   // S4496): the floor moves with the count the code reads, five for each story.
-  const ALT_FLOOR = 5011;
+  // 5,101 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 5,011.
+  // 5,126 since pass OO's wave C: writer WC2's five pre-K short stories brought 25 more (S4637 to S4661), five for each story, from
+  // 5,101; writer WC1's six (S4607 to S4636) were not in that copy, and 5,156 since the merge brought them, 30 more.
+  const ALT_FLOOR = 5156;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -491,7 +494,10 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,484 no longer caught the mastery stories' pictures dropping out of the read.
   // 1,589 since pass OM's eleven pre-K short stories (writer WA's six, S4442 to S4471, and writer WB's five, S4472 to S4496): with
   // their 55 pictures the floor of 1,534 no longer caught the mastery stories' pictures dropping out of the read; it moves by five for each story.
-  const NAME_FLOOR = 1609; const hits = []; let read = 0; let readMastery = 0;
+  // 1,699 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 1,609.
+  // 1,724 since pass OO's wave C: writer WC2's five pre-K short stories (S4637 to S4661), from 1,699, and 1,754 since the merge brought writer WC1's six,
+  // 30 more.
+  const NAME_FLOOR = 1754; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }
@@ -911,11 +917,36 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
 // haircut and curious brown eyes", is painted in every pre-K course, so no other pre-K boy wears a buzz cut, a crew cut or a
 // shaved-short haircut. Its plant: A note for the fridge's boy given his first look, a red buzz cut, caught; Mike's own rows pass.
 { const { personReads } = await import('../tools/look-echoes.mjs');
-  const MIKE = /shaved-short haircut and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved)/;
+  // Since pass OO (round one's story read of wave B, its S3): hair cropped close is that cut in other words, and to the eye it was
+  // Mike's on Too small for a foot's boy, in Mike's own course, where this check read only buzz, crew and shaved. So the words a boy's
+  // close crop is written in are read too (cropped close, close-cropped, cropped short); the boy's first look is planted on his row
+  // and caught, and his new one, soft waves swept up and over to one side, passes. A grown-up's close crop is not read here: the
+  // look readings and the picture brief's read by eye hold the grown-ups.
+  // Since round two's story read (its S9): hair trimmed low is the same cut in yet other words, and The bridge that sagged's boy wore it
+  // through round one's fixes, in Mike's own course, unseen by the words above. So trimmed low, trimmed close and trimmed short are read
+  // too; his five rows' old words are planted on his first row and caught, and his new look, soft springy coils, passes.
+  const MIKE = /shaved-short haircut and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved|cropped close|close-cropped|cropped short|trimmed (?:low|close|short))/;
   const offenders = (text) => personReads(text).filter((x) => x.group === 'boy' && SHORT_CUT.test(x.words) && !MIKE.test(x.words)).map((x) => x.serial);
   const mikes = personReads(ledger).filter((x) => x.group === 'boy' && MIKE.test(x.words)).length; const now = offenders(ledger);
   const plant = offenders(ledger.split('A small boy with wavy red hair over his ears and round cheeks,').join('A small boy with a red buzz cut and round cheeks,')).includes('S4103');
-  ok(`no pre-K boy but Mike wears a buzz cut, a crew cut or a shaved-short haircut (${mikes} rows of Mike read; the fridge boy's buzz cut planted, caught)`, mikes >= 3 && now.length === 0 && plant, `${now.join(', ')}; plant ${plant}`); }
+  const WAVES = 'A small boy with black hair in soft waves swept up and over to one side and medium brown skin,';
+  const cropPlant = ledger.includes(WAVES) && offenders(ledger.split(WAVES).join('A small boy with black hair cropped close with a little swirl at the front and medium brown skin,')).includes('S4582');
+  const COILS = 'A small boy with black hair in soft springy coils and dark brown skin,';
+  const trimPlant = ledger.includes(COILS) && offenders(ledger.split(COILS).join('A small boy with black hair trimmed low with a sharp side part and dark brown skin,')).includes('S4602')
+    && ['trimmed close to his head', 'trimmed short all over'].every((cut) => offenders(ledger.split(COILS).join(`A small boy with black hair ${cut} and dark brown skin,`)).includes('S4602'));
+  ok(`no pre-K boy but Mike wears a buzz cut, a crew cut, a shaved-short haircut or hair cropped close or trimmed low (${mikes} rows of Mike read; the fridge boy's buzz cut and, since pass OO, the sock boy's close crop and the bridge boy's hair trimmed low, close and short planted, each caught)`, mikes >= 3 && now.length === 0 && plant && cropPlant && trimPlant, `${now.join(', ')}; plant ${plant}; crop plant ${cropPlant}; trim plant ${trimPlant}`); }
+// No picture row names a person by a title and a name (pass OO, round one's story read of wave B, its S8): a prompt goes to the
+// painter word for word, and a name in it ("his teacher, Ms. Selma, kneeling") is a word the painter may letter into the picture and
+// tells it nothing about how anyone looks, so a row says the teacher and writes the look. Two of pass OO's paintings named their
+// teachers (P267 and P279). Every row of the ledger is read for Ms., Mr., Mrs. or Miss before a name; both old phrases are planted
+// and caught, and a row that says only the teacher passes.
+{ const TITLED = /\b(?:Ms|Mr|Mrs|Miss)\.? [A-Z][a-z]+/;
+  const named = (text) => text.split('\n').filter((line) => /^\| [A-Z]+\d+ \|/.test(line) && TITLED.test(line)).map((line) => line.split('|')[1].trim());
+  const now = named(ledger);
+  const plants = [['his teacher kneeling right beside him and holding a clean cardboard box', 'his teacher, Ms. Selma, kneeling right beside him and holding a clean cardboard box', 'P279'],
+    ['her teacher beside her holding up a thermometer', 'her teacher, Ms. Fern, beside her holding up a thermometer', 'P267']];
+  const caught = plants.every(([clean, old, serial]) => ledger.includes(clean) && named(ledger.split(clean).join(old)).join() === serial);
+  ok('no picture row names a person by a title and a name, since a prompt writes a look and never a name (pass OO; P279\'s Ms. Selma and P267\'s Ms. Fern planted, each caught)', now.length === 0 && caught, `now: ${now.join(', ')}; plants caught ${caught}`); }
 // A look read against its own subject too (EARMARKS A97, pass NF; Claude's design): the checks above read a row against its own course
 // and the course one place before or after it in COURSES (coursesBefore), so pre-K 4's First Sounds and Letters met First Steps and never
 // pre-K 3's Listen and point, the reading course a child meets the year before, where In it goes' boy first wore S3963's short straight
@@ -1106,5 +1137,71 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     const check = row[2].split(';').map((c) => (new RegExp(`^\\s*the ${who}'s\\b`).test(c) && HAIRY.test(c) ? ` the ${who}'s${was}` : c)).join(';'); return offIn(serial, row[1], check).length > 0; }).map(([s]) => s);
   ok(`every check clause of pass OD's picture rows that says a person's hair names the hair its prompt gives that person, by color and style words (${odRows.length} rows, ${clauses} hair clauses read; ${offNow.length} not); the three rows as the merge left them (P229 in short locs, P230 in one high topknot, P231 short and red with bangs), planted, ${caught.length} of 3 caught`,
     odRows.length === 48 && clauses >= 15 && offNow.length === 0 && caught.length === 3, `off: ${offNow.join('; ')}; caught: ${caught.join(', ')}`); }
+// Pass OO (round one's story and picture read, its must fix 1; fixer FS): nobody is painted standing on the furniture by accident.
+// In plain terms: a picture row's prompt is one long list of phrases, and a painter reads each phrase onto the person named last.
+// Four rows of How living things change said "a small girl ..., standing at one tall net house, a tube of fine white mesh with a
+// clear front, standing on one low classroom shelf with her hands behind her back": the second "standing" was meant for the net
+// house, but by its place and by "with her hands" it puts the child up on the shelf, which is unsafe and is not the scene. So
+// every row of the picture ledger is read for a thing standing on a piece of furniture whose very next words are a person's own
+// (with her hands, with his arms, with one arm out), with no word such as beside or near between, which would put the stander
+// somewhere else. The fix says where the child stands ("on the classroom floor") and gives the
+// thing a clause of its own. The four old phrases are planted (caught); the four new ones and three other near misses pass.
+{ const ON_FURNITURE = /\bstanding on (?:one |a |an |the |his |her )?(?:(?!(?:beside|by|near|at|in|behind|under|before|next|and|of|to)\b)[a-z-]+ ){0,3}(?:shelf|table|counter|desk|windowsill|chair|stool|bench|sofa|couch|bed|dresser|cupboard|step stool) with (?:his|her|one arm|both arms|one hand|both hands)\b/;
+  const rows = ledger.split('\n').map((l) => /^\| ([A-Z]+\d+) \|/.exec(l) && [/^\| ([A-Z]+\d+) \|/.exec(l)[1], l]).filter(Boolean);
+  const upOn = rows.filter(([, l]) => ON_FURNITURE.test(l)).map(([serial]) => serial);
+  const old = ['standing at one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with her hands behind her back, her face close to the net, smiling',
+    'bending low at one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with her hands on her knees, looking in at a few stems',
+    'standing close to one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with her hands behind her back, her eyes wide',
+    'standing at one tall net house, a tube of fine white mesh with a clear front, standing on one low classroom shelf with one arm out, pointing at a butterfly'];
+  const near = ['standing on the classroom floor with her hands behind her back, her face close to one tall net house on one low classroom shelf, the net house a tube of fine white mesh with a clear front, smiling',
+    'standing on the classroom floor and bending low with her hands on her knees beside one tall net house on one low classroom shelf',
+    'standing on the classroom floor with her hands behind her back, close to one tall net house on one low classroom shelf',
+    'standing on the classroom floor beside one tall net house on one low classroom shelf, the net house a tube of fine white mesh with a clear front, one arm out, pointing at a butterfly',
+    'six big picture books standing on the shelf with their plain spines toward us', 'one glass vase standing on the table with three tulips in it', 'a small boy standing on the floor beside the sofa with his hands on his hips'];
+  ok(`no picture row stands a thing on a piece of furniture and then gives a person's pose, which paints the person up on it (${rows.length} rows read; ${upOn.length} do); How living things change's four prompts as round one read them, planted, each caught, and seven near misses pass`,
+    rows.length >= 5000 && upOn.length === 0 && old.every((t) => ON_FURNITURE.test(t)) && !near.some((t) => ON_FURNITURE.test(t)), upOn.join(', ')); }
+// Pass OO (round one's story reads of all three waves, ROS's S6, ROS2's S11 and ROS3's S10; fixer FS3): a check note never asks for a
+// person its prompt does not paint. In plain terms: each picture row has a prompt, which the painter is given, and a check note, which
+// the person checking the painting reads. Seven rows of wave C had a check that asked for somebody the prompt left out ("the mom behind
+// them, smiling" where the prompt said exactly two people at the table; "the nana's hands at the edge of the scene" where it said exactly
+// one boy; "the fruit seller only a pair of hands"), so a painting that did as it was told would have been turned down. So in every S and
+// P row that has a check note, each clause of the check that names a family member, a teacher, a helper or a seller (the mom, her grandpa, a teacher's) is read
+// against the prompt, which must name that person too, by the same word or as a woman or a man (a nana may be the prompt's grandma). A
+// clause that says somebody is not there (no, not, nobody, out of the picture, never, without) is left alone. The older rows that do it
+// wait by serial, a list that only falls. It reads people only: a thing a check asks for and a prompt leaves out (a pot of soup, a paper
+// bag) is still a reader's to find.
+{ const PEOPLE = { mom: 'woman', grandma: 'woman', grandmother: 'woman|grandma', nana: 'woman|grandma', aunt: 'woman', sister: '', dad: 'man', grandpa: 'man', grandfather: 'man|grandpa', uncle: 'man', brother: '', cousin: '', baby: '', teacher: 'woman|man', neighbor: 'woman|man', helper: '', seller: '' };
+  const UNPAINTED_WAITS = ['S1256', 'S3967', 'S4384'];
+  const NOT_THERE = /\bno\b|\bnot\b|\bnobody\b|\bnever\b|\bwithout\b|out of (?:the picture|view|sight)/;
+  const unpainted = (check, prompt) => check.split(';').map((c) => c.trim()).filter((c) => !NOT_THERE.test(c)).flatMap((c) => Object.keys(PEOPLE).filter((who) => new RegExp(`\\b(?:the|her|his|a|an) (?:[a-z]+ )?${who}(?:'s)?\\b`).test(c) && !new RegExp(`\\b(?:${who}${PEOPLE[who] ? '|' + PEOPLE[who] : ''})\\b`).test(prompt)).map((who) => `${who}: ${c.slice(0, 60)}`));
+  const rows = ledger.split('\n').map((l) => /^\| ([SP]\d+) \| [^|]* \| .*? \(check: (.*)\) \| ([^|]*) \|/.exec(l)).filter(Boolean).map((m) => [m[1], m[2], m[3]]);
+  const off = rows.filter(([, check, prompt]) => unpainted(check, prompt).length).map(([serial]) => serial); const fresh = off.filter((x) => !UNPAINTED_WAITS.includes(x)); const stale = UNPAINTED_WAITS.filter((x) => !off.includes(x));
+  // The plants: wave C's three clauses, each put back in its own row's check (caught), and near misses that pass: a person said not to
+  // be there, a nana whose prompt says grandma, and a person the prompt names.
+  const rowOf = (serial) => rows.find(([x]) => x === serial) || ['', '', '']; const withClause = (serial, clause) => unpainted(`${rowOf(serial)[1]}; ${clause}`, rowOf(serial)[2]).length;
+  const plants = [withClause('S4615', 'the mom behind them, smiling'), withClause('S4628', 'the nana\'s hands at the edge of the scene'), withClause('S4633', 'the fruit seller only a pair of hands at the edge of the stand')];
+  const nears = [withClause('S4628', 'no nana in this picture'), withClause('S4615', 'the mom out of the picture'), unpainted('his nana kneeling right beside him, smiling', 'his grandma, with white hair in a feathery crop'), withClause('S4615', 'the grandpa leaning in')];
+  ok(`no check note asks for a person its prompt does not paint but the ${UNPAINTED_WAITS.length} older rows that wait by serial, a list that only falls (${rows.length} story and painting rows read; wave C's three clauses planted, each caught; four near misses pass)`,
+    rows.length >= 1100 && fresh.length === 0 && stale.length === 0 && UNPAINTED_WAITS.length <= 3 && plants.every((n) => n === 1) && nears.every((n) => (Array.isArray(n) ? n.length : n) === 0), JSON.stringify({ fresh: fresh.map((x) => `${x} ${unpainted(rowOf(x)[1], rowOf(x)[2]).join(' / ')}`), stale, plants, nears })); }
+// Pass OO (round one's story reads, ROS2's S10 and ROS3's S9; fixer FS3): an unhappy face is never painted "cheerful and neat". In
+// plain terms: every prompt ends with a few words for the whole picture's feeling, and "cheerful" there fights a face the same prompt
+// asks to be sad, frowning or pink in the cheeks, so the painter smooths the feeling away. Such a beat ends "neat, colorful,
+// geometric, gentle and warm" (this file's mood rows above). Two rows came through in wave C and more in wave B, each found by a
+// reader, so every S and P prompt that still says "cheerful and" is read for an unhappy face's words. A puzzled or thinking face is not
+// read (eyebrows pinched, puzzled), since a puzzle is no sad beat. The older row that does it waits by serial.
+// Since round two's story read (its C7): a mouth turned down is an unhappy face too, and the check did not read those words, so
+// The bridge that sagged's worried boy (S4604) would have passed if painted cheerful. They are read now, with that row painted
+// cheerful as the plant; no row had the fault when the words were added.
+{ const UNHAPPY = /\b(?:sad|frown\w*|crying|tears|sobbing)\b|\beyebrows down\b|\bcheeks pink\b|\bchin wobbl\w*|\blip shak\w*|\bmouth turned down\b/;
+  const SAD_CHEERFUL_WAITS = ['S4433'];
+  const sadCheerful = (prompt) => /\bcheerful and\b/.test(prompt) && UNHAPPY.test(prompt);
+  const rows = ledger.split('\n').map((l) => /^\| ([SP]\d+) \| [^|]* \| .*? \(check: .*\) \| ([^|]*) \|/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]]);
+  const off = rows.filter(([, prompt]) => sadCheerful(prompt)).map(([serial]) => serial); const fresh = off.filter((x) => !SAD_CHEERFUL_WAITS.includes(x)); const stale = SAD_CHEERFUL_WAITS.filter((x) => !off.includes(x));
+  // The plants: wave C's two rows with the endings round one read (caught), and near misses that pass: the rows as they stand, and a
+  // puzzled face that stays cheerful.
+  const promptOf = (serial) => (rows.find(([x]) => x === serial) || ['', ''])[1]; const asRead = (serial, mood) => promptOf(serial).replace('neat, colorful, geometric, gentle and warm.', `cheerful and neat, colorful, geometric, ${mood}.`);
+  const plants = [asRead('S4618', 'puzzled and thoughtful'), asRead('S4659', 'thoughtful and gentle'), asRead('S4604', 'worried and thoughtful')]; const nears = [promptOf('S4618'), promptOf('S4659'), promptOf('S4653'), promptOf('S4604')];
+  ok(`no picture prompt asks for an unhappy face and ends "cheerful and neat" but the ${SAD_CHEERFUL_WAITS.length} older row that waits by serial, a list that only falls (${rows.length} story and painting rows read; wave C's two rows as round one read them and the sagging bridge's row painted cheerful planted, each caught; four near misses pass)`,
+    rows.length >= 1100 && fresh.length === 0 && stale.length === 0 && SAD_CHEERFUL_WAITS.length <= 1 && plants.length === 3 && UNHAPPY.test('his mouth turned down') && !sadCheerful(plants[2].replace('mouth turned down', 'mouth closed')) && plants.every((p) => p.includes('cheerful and neat') && sadCheerful(p)) && nears.every((p) => p.length > 100 && !sadCheerful(p)), JSON.stringify({ fresh, stale })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

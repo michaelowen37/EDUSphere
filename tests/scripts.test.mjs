@@ -136,8 +136,50 @@ const PICTURE_NAMES = {
   // Pass ON (engineer E1): a ball, a blue ball, a box, a wagon and a toy car, and the hand, the foot or the wall with them (Push and pull and
   // Start, stop and turn): a line names every thing its picture shows, each by its own word (on1Heard, on1Nouns).
   move: { every: true, unnamed: (h, said) => L.on1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on1Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // A try (pass OO, engineer EA3): the ball or the block on the ramp, the ice, the water, the freezer, the paper towel, the lid, the tub and
+  // each of its six things, every one shown named by its own word (oo3Heard, oo3Nouns; Try it and see and Guess, then try).
+  tryit: { every: true, unnamed: (h, said) => L.oo3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo3Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // The weather (pass ON, engineer E2): a line showing a day's weather, a season or a thing names it (rain or rainy, fall, the umbrella).
   weather: { every: true, unnamed: (h, said) => L.on2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on2Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // The science tools (pass OO, engineer EA1): a line showing a tool, what is in a cup, a ribbon or a thing looked at names it.
+  tool: { every: true, unnamed: (h, said) => L.oo1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo1Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // A thing seen closely (pass OO, engineer EA2): a line showing one names its subject (the puddle, the prints), by oo2SeenHeard.
+  seen: { every: true, unnamed: (h, said) => (new RegExp(`\\b(?:${L.oo2SeenHeard(h.show)})\\b`, 'i').test(said) ? [] : [`the ${h.show}`]) },
+  // Living things as they grow (pass OO, engineer EA4): a line names every living thing and toy its picture shows, each by its own word.
+  life: { every: true, unnamed: (h, said) => L.oo4Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo4Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Pets, plants, needs and shelters (pass OO, engineer EA5: Care for a living thing and What living things need): a line names every animal,
+  // plant, need, shelter and toy its picture shows, each by its own word (oo5Heard, oo5Nouns); what the line says of a bowl, the soil or a
+  // missing need, and that the picture shows it, the rules test's truth judge reads (oo5tLesson).
+  needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
+  // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1): a line names every one its picture shows.
+  earth: { every: true, unnamed: (h, said) => L.oo6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo6Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo6Name(t)) },
+  // Places outdoors, things and bins (pass OO, engineer EB2: Care for the outdoors and Use it again): a line names every picture it shows, by
+  // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
+  // test's truth judge reads (oo7tLesson).
+  care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
+  // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
+  // line says of it is so, the rules test's truth judge reads (op4tLesson).
+  civic: { every: true, unnamed: (h, said) => L.op4Tokens(h).filter((t) => !L.op4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.op4Name(t)) },
+  // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
+  // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
+  // the thing beside it; that the picture shows what the line says of it, the rules test's truth judge reads (op2tLesson).
+  shop: { every: true, unnamed: (h, said) => L.op2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op2Heard(t)})\\b`, 'i').test(said)) },
+  // Things to build with, tools and things built (pass OO, engineer EB3: What can we build with? and Tools to build with): a line names every
+  // one its picture shows, each by its own word (oo8Heard, oo8Nouns); that the picture shows what the line says of it, the rules test's
+  // truth judge reads (oo8tLesson).
+  craft: { every: true, unnamed: (h, said) => L.oo8Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo8Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo8Said(`craft:${t}`)) },
+  // Places at school, land and water with their models, landmarks, and a classroom as a photo and as a map (pass OO, engineer EC3): a line
+  // names every one its picture shows by its own word (op3Heard, op3Nouns), a map with a star or a ring naming what they mark; that the
+  // picture shows what the line says of it, the rules test's truth judge reads (op3tLesson).
+  place: { every: true, unnamed: (h, said) => L.op3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op3Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Problems, things to try, bridges, changes and steps (pass OO, engineer EB4: Find a way to fix it and Plan it, build it, test it): a line
+  // names every thing its picture is about by its own word (oo9Heard, oo9Nouns); that the picture shows what the line says of it, the rules
+  // test's truth judge reads (oo9tLesson).
+  fix: { every: true, unnamed: (h, said) => L.oo9Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo9Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // People, pictures of two people, and a family's food, music, clothes and days (pass OO, engineer EC1: People I know, Things my family
+  // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.
+  folk: { every: true, unnamed: (h, said) => L.op1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op1Heard(t)})\\b`, 'i').test(said)).map((t) => L.op1Said(`folk:${t}`)) },
 };
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.
@@ -965,8 +1007,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // never played there, and a lesson that plays it fails.
   const SLOT_LET_OFF = { 'animal-sounds': { 1: ['mouse'] } };
   // II.D.1 and II.D.2 standing alone, never inside III.D.1 (pass NP: Act it out and Tell it again cite III.D.1, retelling and
-  // re-enacting a story, and read as vocabulary lessons until the code was read).
-  const vocab = (m) => /(?<!I)II\.D\.[12]\b|P-LC [67]\b/.test([].concat(m.sources || []).join(' '));   // ELOF's vocabulary goals are P-LC 6 and 7 (round one's alignment read)
+  // re-enacting a story, and read as vocabulary lessons until the code was read), nor inside VII.D.1 and VII.D.2 (pass OO, engineer EC4: Two
+  // flags and a promise cites the flags and the pledges, and read as a vocabulary lesson by the V before its II).
+  const vocab = (m) => /(?<![IVX])II\.D\.[12]\b|P-LC [67]\b/.test([].concat(m.sources || []).join(' '));   // ELOF's vocabulary goals are P-LC 6 and 7 (round one's alignment read)
   const problems = (mods, { lessons = L.SAY_ALONG_LESSONS, waits = L.SAY_ALONG_WAITS, pieces = L.speechPieces, syllables = L.SAY_ALONG_SYLLABLES } = {}) => { const bad = []; const styles = new Set(); const used = new Set(); let n = 0; const lessonsWith = new Set(); let mikey = false;
     for (const m of mods) { const orders = new Map(); const heard = [0, 1, 2, 3, 4].map(() => new Set()); let games = 0;
       for (const [li, line] of (m.lesson.script || []).entries()) {
@@ -1022,6 +1065,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const graded = L.COURSES.flatMap((c) => c.modules.map((m) => ({ ...m, grade: c.grade })));
   const real = problems(graded);
   const stale = Object.keys(L.SAY_ALONG_SYLLABLES).filter((w) => !real.used.has(w));
+  // The guard's own plant (pass OO, engineer EC4): the words' own outcomes still read, at either age and with the grade's letters before them,
+  // and the flags', the pledges' and the retelling's never do, where the guard as it stood read VII.D.1 as II.D.1.
+  const cites = (t) => vocab({ sources: [t] }); const vocabRead = ['II.D.1 (x)', 'PK4 II.D.2 (x)', '(2027 recommendations) II.D.1', 'Goal P-LC 6'].every(cites) && !['VII.D.1 (x)', 'PK4 VII.D.2 (x)', 'III.D.1 (x)', 'XII.D.1 (x)', 'II.D.3 (x)'].some(cites) && /(?<!I)II\.D\.[12]\b/.test('VII.D.1 (x)');
   const waitsReal = L.SAY_ALONG_WAITS.filter((id) => !graded.some((m) => m.id === id && /^PK/.test(m.grade) && vocab(m)));
   const swap = (id, fn) => graded.map((m) => (m.id === id ? { ...m, lesson: { ...m.lesson, script: fn(m.lesson.script) } } : m));
   const edit = (id, from, to) => swap(id, (s) => s.map((l) => ({ ...l, say: l.say.replace(from, to) })));
@@ -1057,7 +1103,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     problems(graded, { pieces: (text, o) => L.speechPieces(text, Array.isArray(o && o.line) ? {} : o) }),   // a sentence read without its line (pass MR's way)
   ].map((p) => p.bad.length > 0);
   ok(`every say-along is Mikey's game, "Let's say it together!", five steps each called in his openings, the line's own words ending on its word, "Great job!" and the clear one, ending its line, each way in its own shape on the device voice, the same read a sentence at a time, Learning words' different his own version, and every pre-K vocabulary lesson plays it, none waiting (Q77 (a), Q81 (a); ${real.n} words in ${real.lessonsWith.length} lessons, ${real.styles.size} ways; ${plants.length} near misses caught)`,
-    real.bad.length === 0 && real.n >= 30 && real.styles.size === ways.length && L.SAY_ALONG_LESSONS.every((id) => real.lessonsWith.includes(id)) && stale.length === 0 && waitsReal.length === 0 && plants.every(Boolean), [...real.bad.slice(0, 6), `stale syllables ${stale}`, `waits not vocabulary lessons ${waitsReal}`, `plants ${plants}`, `lessons ${real.lessonsWith}`].join(' | '));
+    real.bad.length === 0 && real.n >= 30 && real.styles.size === ways.length && L.SAY_ALONG_LESSONS.every((id) => real.lessonsWith.includes(id)) && stale.length === 0 && waitsReal.length === 0 && vocabRead && plants.every(Boolean), [...real.bad.slice(0, 6), `stale syllables ${stale}`, `waits not vocabulary lessons ${waitsReal}`, `plants ${plants}`, `lessons ${real.lessonsWith}`].join(' | '));
   // The device voice's shapes come from logic's ways (SAY_ALONG_SHAPES, with the opener's), each keeps its own pace for a young
   // learner, and each sounds apart from the clear one (a rate a fifth apart, a pitch three tenths apart, or a softer volume); Mikey's
   // numbers: slowly three times as drawn out as pass MS's (its rate a third of 0.48), whispered slower than pass MS's whisper but
@@ -2311,5 +2357,52 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const missed = Object.keys(plants).filter((k) => !plants[k]);
   ok(`no top-level name is declared in two of the files build.sh joins into one, nor beside its own import line's names (the build trap, pass OM; read by the TypeScript compiler since the fix round): ${files.length} files from build.sh (${files.join(', ')}), ${topNames(importLine, 'import').length} import names; ${Object.keys(plants).length} plants, each caught, the real past mistake among them (which the first reader passed: ${oldMissed}); a name inside a function or as a key, quiet`,
     files.length >= 4 && found.length === 0 && unread.length === 0 && missed.length === 0 && quiet && oldMissed, JSON.stringify({ files, found, unread, missed, quiet, oldMissed, logicSecond })); }
+// src/ui.jsx is JavaScript a browser can read (pass OO, the fix round; reader RA2's MUST 1). In plain terms: joining two branches left
+// `/^(?:needs:/`, a pattern never closed, in the answer grid's line. TypeScript turns the file to plain calls and never looks inside a
+// pattern, and no fast test loads the screens, so every fast test passed on a page no browser could open. So the file is turned to plain
+// JavaScript as the build turns it, and node itself reads the result (node --check reads and runs nothing), in about two seconds. src/logic.mjs
+// and src/stories.mjs are loaded by this test's own imports and src/curriculum.mjs by the coverage test's, which would fail the same way,
+// so they are not read again here. Planted: that broken pattern put back in the answer grid's own line is told, and so is the other the
+// same join left, `/^tool|tryit):/`, closed and never opened; a near miss, the same line with one more kind in a pattern that is closed, passes.
+{ const { execSync, spawnSync } = await import('node:child_process'); const { createRequire } = await import('node:module'); const { mkdtempSync, rmSync, writeFileSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+  const ts = createRequire(import.meta.url)(`${execSync('npm root -g').toString().trim()}/typescript`); const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const dir = mkdtempSync(join(tmpdir(), 'edu-ui-read-')); let read = 0;
+  // Null where node can read the source, else the first line of what it says is wrong.
+  const unreadable = (jsx) => { const js = ts.transpileModule(jsx, { compilerOptions: { jsx: ts.JsxEmit.React, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext } }).outputText; read += 1; const f = join(dir, `ui-${read}.mjs`); writeFileSync(f, js);
+    const r = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' }); return r.status === 0 ? null : (/^\w*Error: .*$/m.exec(r.stderr) || [`exit ${r.status} ${String(r.error || r.stderr).slice(0, 200)}`])[0]; };
+  try { const GRID = '/^needs:/.test(String(c))'; const at = ui.split('\n').filter((l) => l.includes('gridTemplateColumns') && l.includes(GRID)).length; const put = (to) => ui.replace(GRID, () => to);
+    const now = unreadable(ui); const broken = unreadable(put('/^(?:needs:/.test(String(c))')); const open = unreadable(put('/^tool|tryit):/.test(String(c))')); const near = unreadable(put('/^(?:needs|weather):/.test(String(c))'));
+    ok('src/ui.jsx, turned to plain JavaScript as the build turns it, is read whole by node (pass OO, the fix round: a pattern a join left open, /^(?:needs:/, planted in the answer grid\'s line, and /^tool|tryit):/, never opened, each told; the same line with a closed pattern passes)',
+      now === null && at === 1 && /Invalid regular expression/.test(broken || '') && /Invalid regular expression/.test(open || '') && near === null, JSON.stringify({ now, at, broken, open, near })); } finally { rmSync(dir, { recursive: true, force: true }); } }
+// A painting never takes away a thing its line needs (pass OO, round one's fixes, fixer FC2; readers RB1's S3 and ROS2's M1). In plain terms:
+// once a lesson line's painting is in, the app shows it alone and the line's own drawing is gone. The first painting of Two flags and a
+// promise was on the line that says "One is the United States flag, and one is the Texas flag", and its row says no flag shows anywhere, so
+// the day it was painted both flags would have left the line that names them. For every pre-K line with a painting and a drawing, each drawn
+// thing the line names must be in the painting too, by one of the thing's own words in the row's scene or its check; a part of the row that
+// says no such thing, or that a thing is out of the picture or out of view, holds nothing. A row that paints the thing in other words is in
+// PAINTED_OTHERWISE with those words, which the row must still have; an older fault waits by name in PAINTING_WAITS until its lesson's review,
+// and a name no line needs fails, so the list only falls. Not read: a friend drawn as an animal, a face and a drawn person, since the
+// painting shows the people themselves and tells their looks, not their names. Every painting it reads is of pre-K; older grades' lines
+// draw one small picture beside a paragraph, and their paintings were chosen to stand for it.
+const PAINTED_OTHERWISE = { 'now-next-later waking up': 'sitting up in his bed and stretching', 'match-the-shapes the rectangle': 'a wooden door', 'match-the-shapes the circle': 'a round clock', 'which-is-heavier the bag of books': 'one cloth bag full of books',
+  'what-the-earth-gives-us the wet sand': 'a castle of damp sand', 'what-people-need meal': 'one plate of rice, beans and orange squash', 'what-people-need clothes': 'one small purple coat on a hook', 'what-people-need house': 'sitting at a kitchen table',
+  'find-it-on-a-map the map': 'a simple drawing of a room from above', 'our-class-votes the bear book': 'one with a brown bear on its cover', 'our-class-votes the truck book': 'one with a red truck on its cover' };
+// Reading a picture graph's painting shows the graph before its pictures go on. (Things we buy, help we pay for's showed a barber chair and no
+// haircut until round two's fixes; a barber ready to give a haircut stands beside the chair now.)
+const PAINTING_WAITS = ['reading-a-picture-graph the dog', 'reading-a-picture-graph the pig'];
+{ const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8').split('\n'); const preK = L.COURSES.filter((c) => ['PK3', 'PK4'].includes(c.grade)).flatMap((c) => c.modules);
+  const isGone = (t) => /^(?:and |with |but )?(?:no|nothing|nobody|never)\b|\b(?:out of (?:the picture|view)|anywhere|nowhere)\b/.test(t.trim());
+  const paints = (alt, row) => [...alt.split(', '), ...row.replace(alt, '').split(';').filter((t) => !isGone(t.replace(/^ *\(check: /, ''))).flatMap((t) => t.split(', '))].filter((t) => !isGone(t)).join(', ').toLowerCase();
+  // The things of one line that its painting does not hold, by the judge every line is read by (unnamedPictures).
+  const takenBy = (line, alt, row) => { const un = (say) => unnamedPictures({ say, show: line.show }).filter((x) => !['pic', 'face', 'faces', 'folk'].includes(x.kind)).map((x) => x.what); const never = new Set(un(line.say)); return [...new Set(un(`It shows ${paints(alt, row)}`))].filter((x) => !never.has(x)); };
+  const used = new Set(); const bad = []; let read = 0; const rowOf = (serial) => (LEDGER.find((l) => l.startsWith(`| ${serial} |`)) || '').split(' | ')[2] || '';
+  for (const m of preK) for (const p of m.lesson.pictures || []) { const line = (m.lesson.script || [])[p.step || 0]; if (!line || !line.show) continue; read += 1; for (const w of takenBy(line, p.alt, rowOf(p.serial))) { const k = `${m.id} ${w}`; const otherwise = Object.hasOwn(PAINTED_OTHERWISE, k) && p.alt.toLowerCase().includes(PAINTED_OTHERWISE[k]); if (otherwise || PAINTING_WAITS.includes(k)) used.add(k); else bad.push(`${k} (${p.serial})`); } }
+  const idle = [...Object.keys(PAINTED_OTHERWISE), ...PAINTING_WAITS].filter((k) => !used.has(k));
+  const flags = L.getModule('our-flags-and-our-promise'); const P293 = flags.lesson.pictures[0]; const mapPic = L.getModule('find-it-on-a-map').lesson.pictures[0]; const sand = L.getModule('what-the-earth-gives-us').lesson; const same = (a, b) => [...a].sort().join() === [...b].sort().join();
+  const plants = [takenBy(flags.lesson.script[0], P293.alt, rowOf('P293')).length === 2,   // both flags, from the line P293 first stood on
+    same(takenBy({ say: 'Abena looks at a map. A photo shows the room the way we see it.', show: { kind: 'place', show: 'photo.shelf.sink.door.rug.table-map.shelf.sink.door.rug.table' } }, `${mapPic.alt}, a map`, ''), ['the photo']), takenBy(sand.script[0], sand.pictures[0].alt, rowOf('P277')).includes('the wet sand'),
+    takenBy({ say: 'We hear a story.', show: { kind: 'place', show: 'school.books' } }, 'A girl on a rug', '(check: no books anywhere; one rug)').length === 0, takenBy({ say: 'We look at books.', show: { kind: 'place', show: 'school.books' } }, 'A girl on a rug', '(check: no books anywhere; one rug)').length === 1,
+    takenBy({ say: 'We look at books.', show: { kind: 'place', show: 'school.books' } }, 'A girl beside a shelf of books', '(check: no toys anywhere; one rug)').length === 0];
+  ok(`a painting never takes away a thing its line names and draws (pass OO: ${read} pre-K lines with a painting and a drawing read, ${Object.keys(PAINTED_OTHERWISE).length} things painted in other words, ${PAINTING_WAITS.length} waiting by name; the flags' painting on their first line, the map's photo, the wet sand and a row that says no books, planted, caught)`, bad.length === 0 && idle.length === 0 && read > 150 && plants.every(Boolean), JSON.stringify({ bad, idle, read, plants })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

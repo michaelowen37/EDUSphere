@@ -477,8 +477,8 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water', 'care-for-the-outdoors', 'what-can-we-build-with'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals', 'tools-help-us-look'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
       { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['our-class-graph'] },
@@ -581,6 +581,10 @@ const PREK_TAUGHT = [
       // Pass OM (engineer E5): Shadow play, a shadow as the dark shape behind a thing that blocks a flashlight's light, its shape the thing's,
       // moving when the thing moves and gone with no light, in part (the child's own exploring of light and shadows through play is the
       // child's own, which the turn asks for with a grown-up), and joins the P-SCI 1 row above.
+      // Pass OO (engineer EA1): Tools help us look, a magnifying glass making a small thing look bigger, a balance scale whose heavier side
+      // goes down and a measuring cup showing how much there is, each told by a tap, in part (the child's own exploring with real tools is the
+      // child's own, which the turn asks for with a grown-up; EARMARKS E12), and joins the P-SCI 3 rows of this plan.
+      { framework: 'TEKS', code: 'PK3.VI.A.1', text: 'Child explores simple scientific tools to learn about objects.', moduleIds: ['tools-help-us-look'] },
       // Pass ON (engineer E1): Push and pull, a push moving a thing away from the hand and a pull bringing it toward the hand, a kick a
       // push with the foot, and a thing nobody pushes or pulls staying still, in part (the child's own exploring of how things move is
       // the child's own, which the turn asks for with a grown-up), and joins the P-SCI 1 row above.
@@ -593,7 +597,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.I.B.3.b', text: 'Child remains focused on engaging, teacher-led group activities for short periods of time (up to 10 minutes)', moduleIds: ['one-thing-at-a-time'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.6', text: 'Maintains focus and sustains attention with minimal adult support.', moduleIds: ['one-thing-at-a-time'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.7', text: 'Persists in tasks.', moduleIds: ['try-again'] },
-      { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['try-again'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.9', text: 'Demonstrates flexibility in thinking and behavior.', moduleIds: ['try-again', 'find-a-way-to-fix-it'] },
       // Pass OB (engineer A): Clean-up time and Classroom helpers, PK3 I.B.1.b, I.B.1.a in part and I.C.2 in part, and Head Start's P-ATL 3,
       // P-ATL 2 in part and P-SE 11 in part with their 36 to 48 month progressions (EARMARKS E12 and the 2027 map's row I, whose planned
       // topics were classroom jobs and materials), each code read in docs/standards and held word for word (the lessons' sources say how).
@@ -602,7 +606,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.I.C.2', text: 'Child participates in roles and responsibilities as a member of the classroom community with adult assistance.', moduleIds: ['classroom-helpers'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.3', text: 'Appropriately handles and takes care of classroom materials.', moduleIds: ['clean-up-time'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.2', text: 'Follows classroom rules and routines with increasing independence.', moduleIds: ['clean-up-time', 'rules-at-school'] },
-      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['classroom-helpers'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['classroom-helpers', 'things-my-family-does'] },
       // Pass OB (engineer R): Rules at school, PK3 I.B.1.a in part and I.B.1.c whole (the rows of I.B.1.a and P-ATL 2 above, beside Clean-up time), IX.C.1 and IX.C.2 in part (its routine's hand
       // washing and its rules that keep us safe), and Head Start's P-ATL 2 and P-PMP 4 in part and P-ATL 4 and P-ATL 5 whole, by their
       // 36 to 48 month progressions (EARMARKS E12 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
@@ -661,9 +665,52 @@ const PREK_TAUGHT = [
       // light and night dark, and the weather changing in one day, each observed in a picture with support, in part (the seasons wait for
       // pre-K 4's Day, night and the seasons, and observing the real weather is the child's own, which the turn asks for with a grown-up;
       // EARMARKS E12); it joins the P-SCI 1 row above.
+      // Pass OO (engineer EA5): VI.C.3 at both ages, in part, by Care for a living thing (what a plant and a pet need from us, with a grown-up)
+      // and What living things need (water, food, air and shelter, and a plant's water, light and air).
+      { framework: 'TEKS', code: 'PK3.VI.C.3', text: 'Child explores caring for plants or animals with adult support.', moduleIds: ['care-for-a-living-thing'] },
+      // Pass OO (engineer EB1): VI.D.1 at both ages, in part, by Rocks, soil, sand and water (how each looks and feels, which pour, and what
+      // water does to each) and What the Earth gives us (what each is like and what that makes it good for).
+      { framework: 'TEKS', code: 'PK3.VI.D.1', text: 'Child explores earth materials such as rocks, soil, sand, and water through their senses.', moduleIds: ['rocks-soil-sand-water'] },
       { framework: 'TEKS', code: 'PK3.VI.D.3', text: 'Child observes changes in weather, day and night, and seasons with support.', moduleIds: ['what-is-the-weather'] },
+      // Pass OO (engineer EB2): Care for the outdoors, trash in the trash can, water off when we are done, dry flowers watered, and flowers and
+      // a nest left where they are, with a grown-up each time, in part (the child's own exploring of ways to care outdoors, which the turn
+      // asks for with a grown-up, waits; EARMARKS E12); it joins the P-SCI 1 row above.
+      { framework: 'TEKS', code: 'PK3.VI.D.4', text: 'Child explores ways to care for the environment with support.', moduleIds: ['care-for-the-outdoors'] },
+      // Pass OO (engineer EB3): What can we build with?, what a block, a box, paper, play dough and a blanket can each do and what is made of
+      // each, told by a tap, in part (the child's own building with real materials is the child's own, which the turn asks for with a
+      // grown-up, EARMARKS E12); it joins the P-SCI 1 row above.
+      { framework: 'TEKS', code: 'PK3.VI.E.1', text: 'Child explores a variety of materials to build or create.', moduleIds: ['what-can-we-build-with'] },
+      // Pass OO (engineer EB4): VI.E.2 at both ages, in part, by Find a way to fix it (a problem is something not working, and there is more than
+      // one way to fix it) and Plan it, build it, test it (one bridge planned, built and tested, one thing changed when the bridge does not hold).
+      { framework: 'TEKS', code: 'PK3.VI.E.2', text: 'Child recognizes problems and explores various solutions.', moduleIds: ['find-a-way-to-fix-it'] },
+      // Pass OO (engineer EA2): Ask a question, asking when we want to know, a sentence that asks and one that tells, and the asking words
+      // what, where and who, each told by a tap, in part (the child's own asking aloud, which the app cannot hear, is the child's own, which
+      // the turn asks for with a grown-up, EARMARKS E12), with Head Start's P-SCI 4 and P-ATL 11 at 36 to 48 months in part.
+      { framework: 'TEKS', code: 'PK3.VI.A.2', text: 'Child displays curiosity by asking questions.', moduleIds: ['i-wonder-pk3'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['i-wonder-pk3'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.11', text: 'Shows interest in and curiosity about the world around them.', moduleIds: ['i-wonder-pk3'] },
+      // Pass OO (engineer EA3): Try it and see, six simple investigations with a grown-up in three steps, wonder, try and look (a ball and a
+      // block on a ramp, ice in a warm room and in the freezer, a paper towel and a plastic lid on water), in part (the participating is
+      // the child's own, which the turn asks for with a grown-up; EARMARKS E12), with Head Start's P-SCI 5 in part.
+      { framework: 'TEKS', code: 'PK3.VI.A.3', text: 'Child participates in simple investigations with adult support.', moduleIds: ['try-it-and-see'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['try-it-and-see'] },
       { framework: 'TEKS', code: 'PK3.VI.C.1', text: 'Child explores the characteristics of living organisms.', moduleIds: ['animal-sounds'] },
+      // Pass OO (engineer EA4): Babies grow up, what a kitten, a puppy, a chick, a seed and a baby grow into and that a toy never grows, in
+      // part (exploring real living things as they grow is the child's own, which the turn asks for with a grown-up; EARMARKS E12); it joins
+      // the P-SCI 1 row above.
+      { framework: 'TEKS', code: 'PK3.VI.C.2', text: 'Child explores how living organisms change and grow.', moduleIds: ['babies-grow-up'] },
+      // Pass OO (engineer EC2): At the store, who the customer is, the three steps of buying and what each store sells, told by a tap, in part
+      // (choosing and paying at a real store or in play is the child's own, which the turn asks for with a grown-up, EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VII.B.2', text: 'Child explores the concepts of being a customer.', moduleIds: ['at-the-store'] },
       { framework: 'TEKS', code: 'PK3.VII.B.3', text: 'Child identifies family, school, and community helpers.', moduleIds: ['people-and-events'] },
+      // Pass OO (engineer EC1): People I know, five made people known by name, face and hair, and Things my family does, one made family's food, music
+      // and clothes on its three days, each in part (the child's own name, people and family are the child's own to tell; EARMARKS E12);
+      // the second joins the P-SE 11 row above.
+      { framework: 'TEKS', code: 'PK3.VII.A.1', text: 'Child recognizes self and familiar people by stating their own name, naming others, or identifying self and others in photos.', moduleIds: ['people-i-know'] },
+      { framework: 'TEKS', code: 'PK3.VII.A.2', text: 'Child recognizes characteristics of family traditions, cultural influences, and community celebrations, including food, music, and clothing.', moduleIds: ['things-my-family-does'] },
+      // Pass OO (engineer EC3): Places at school, five places a school has and what we do in each, in part (recognizing the places of the
+      // child's own school is the child's own, which the turn asks for with a grown-up; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VII.C.2', text: 'Child begins to recognize familiar places within their school environment.', moduleIds: ['places-at-school'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -843,10 +890,18 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.II.D.1', text: 'Child understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events.', moduleIds: ['colours', 'big-bigger-biggest', 'which-came-first', 'which-came-second', 'words-go-together', 'helpers-all-around', 'opposites-and-same', 'things-we-do'] },
       { framework: 'TEKS', code: 'PK4.VI.B.1', text: 'Child identifies and compares observable properties of objects such as color, shape, texture, and size.', moduleIds: ['colours', 'same-and-different', 'match-the-things', 'match-the-solids', 'bigger-and-smaller', 'big-bigger-biggest'] },
       { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
+      // Pass OO (engineer EA4): How living things change, the steps of a hen's, a butterfly's, a sunflower's and a person's life in order,
+      // and which young ones look like their grown-ups, in part (recognizing it in real living things is the child's own, which the turn asks
+      // for with a grown-up; EARMARKS E13); it joins Head Start's P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.C.2', text: 'Child recognizes the changes of living organisms over their lifespan.', moduleIds: ['how-living-things-change'] },
       // Pass OM (engineer E5): Where shadows fall, how the position of a light source or object affects shadows (a shadow on the side away
       // from a lamp, moving to the other side when the lamp moves, bigger on the wall close to a flashlight and smaller far from it, long
       // under a low sun and short under a high one), in part (describing is the child's own talk; the child taps what is described), and
       // joins the P-SCI 1 row below.
+      // Pass OO (engineer EA1): The right science tool, a magnifying glass, a ruler, a balance scale, a measuring cup and a thermometer, each
+      // with the question it answers, and what a ruler, a scale and a thermometer say read without a number, each told by a tap, in part (the
+      // child's own using of real tools is the child's own, which the turn asks for with a grown-up; EARMARKS E13), and joins the P-SCI 3 row.
+      { framework: 'TEKS', code: 'PK4.VI.A.1', text: 'Child uses simple scientific tools to learn about objects.', moduleIds: ['the-right-science-tool'] },
       // Pass ON (engineer E1): Start, stop and turn, a push, a pull or a kick making a still thing start to move the way it goes, hands
       // stopping a rolling ball and a kick sending it back, a collision starting the thing that is hit and a wall sending a ball back, and
       // a hard push sending a thing farther than a gentle one, in part (investigating is the child's own trying, which the turn asks for
@@ -861,12 +916,35 @@ const PREK_TAUGHT = [
       // Pass ON (engineer E2): Day, night and the seasons, day and night taking turns as a pattern, the four seasons in order and round
       // again, what each season often brings, and the weather changing in one day, each recognized by a tap, in part (the child's own
       // recognizing of the real days, nights, weather and seasons waits, EARMARKS E13); it joins the P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.C.3', text: 'Child recognizes how living organisms need water, food, air, and/or shelter to live and grow.', moduleIds: ['what-living-things-need'] },   // pass OO (engineer EA5), in part
+      { framework: 'TEKS', code: 'PK4.VI.D.1', text: 'Child recognizes properties of earth materials such as rocks, soil, sand, and water and their uses.', moduleIds: ['what-the-earth-gives-us'] },   // pass OO (engineer EB1), in part
       { framework: 'TEKS', code: 'PK4.VI.D.3', text: 'Child recognizes patterns and changes in weather, day and night, and seasons.', moduleIds: ['day-night-seasons'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier'] },
+      // Pass OO (engineer EB2): Use it again, three ways a class cares for the Earth, using less, using something again and recycling in the
+      // class's own bin, in part (the child's own taking part, which the turn asks for with a grown-up, waits; EARMARKS E13); it joins the
+      // P-SCI 3 row below, since the lesson sorts things into the recycling bin and the trash can.
+      { framework: 'TEKS', code: 'PK4.VI.D.4', text: 'Child participates in caring for the environment.', moduleIds: ['use-it-again'] },
+      // Pass OO (engineer EB3): Tools to build with, the tool and the material that fit a job, and what goes wrong when one does not, each
+      // chosen by a tap, in part (choosing and using real ones is the child's own, which the turn asks for with a grown-up, EARMARKS E13);
+      // it joins the P-SCI 1 row below.
+      { framework: 'TEKS', code: 'PK4.VI.E.1', text: 'Child selects and uses appropriate tools and materials to build or create.', moduleIds: ['tools-to-build-with'] },
+      { framework: 'TEKS', code: 'PK4.VI.E.2', text: 'Child plans, constructs, and tests simple structures to solve a problem.', moduleIds: ['plan-build-test'] },   // pass OO (engineer EB4), in part
+      // Pass OO (engineer EA2): Ask about what you see, looking closely, saying what is seen and choosing the question that goes with it, with
+      // what, where, who, why and how, each told by a tap, in part (the child's own asking from the child's own observations waits,
+      // EARMARKS E13), with Head Start's P-SCI 4 and P-ATL 11 at 48 to 60 months in part.
+      { framework: 'TEKS', code: 'PK4.VI.A.2', text: 'Child asks questions based on observations.', moduleIds: ['ask-about-what-you-see'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['ask-about-what-you-see'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.11', text: 'Shows interest in and curiosity about the world around them.', moduleIds: ['ask-about-what-you-see'] },
+      // Pass OO (engineer EA3): Guess, then try, a prediction as a guess made before we try, a simple investigation of what sinks and what
+      // floats, what happened compared with the prediction, and the order of the steps, in part (the child's own predicting and conducting
+      // wait, EARMARKS E13), with Head Start's P-SCI 4, 5 and 6 in part; it joins the P-SCI 6 row below.
+      { framework: 'TEKS', code: 'PK4.VI.A.3', text: 'Child makes predictions and conducts simple investigations with support.', moduleIds: ['guess-then-try'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['guess-then-try'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try', 'plan-build-test'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us', 'tools-to-build-with'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier', 'the-right-science-tool', 'use-it-again'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).
-      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.6', text: 'Analyzes results, draws conclusions, and communicates results.', moduleIds: ['reading-a-picture-graph', 'guess-then-try'] },
       // Since pass OB (engineer R) Remember the rules teaches PK4 I.B.1.a too, in part, beyond Taking turns' two routines (its sources say how).
       { framework: 'TEKS', code: 'PK4.I.B.1.a', text: 'Child follows classroom expectations (rules, routines and procedures) with occasional reminders.', moduleIds: ['taking-turns', 'remember-the-rules'] },
       { framework: 'TEKS', code: 'PK4.I.B.2.c', text: 'Child uses calming strategies to regulate emotions with decreasing adult assistance', moduleIds: ['taking-turns', 'feelings-show'] },
@@ -901,7 +979,21 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.II.B.2', text: 'Child engages in conversations in appropriate ways, demonstrating knowledge of verbal and nonverbal conversational rules.', moduleIds: ['play-together'] },
       { framework: 'CCSS', code: 'ELOF.P-LC.4', text: 'Understands, follows, and uses appropriate social and conversational rules.', moduleIds: ['play-together', 'say-it-to-fit'] },
       { framework: 'CCSS', code: 'ELOF.P-SE.2', text: 'Engages in prosocial and cooperative behavior with adults.', moduleIds: ['play-together'] },
+      // Pass OO (engineer EC2): What people need, the four needs, what each does for us and a toy that is not one, told by a tap, in part
+      // (naming the needs aloud in its own life is the child's own talk, EARMARKS E13); and Things we buy, help we pay for, goods, services and
+      // the person who uses or buys them, in part (pointing out the consumers around it is the child's own, EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VII.B.1', text: 'Child identifies basic human needs, including water, food, clothing, and shelter.', moduleIds: ['what-people-need'] },
+      { framework: 'TEKS', code: 'PK4.VII.B.2', text: 'Child identifies consumers as people who use or buy goods and services.', moduleIds: ['things-we-buy'] },
       { framework: 'TEKS', code: 'PK4.VII.B.3', text: 'Child identifies and discusses the roles and responsibilities of family, school, and community helpers as people who work together to make the community a safer place for everyone.', moduleIds: ['helpers-all-around'] },
+      // Pass OO (engineer EC3): Hills, rivers and parks, and Find it on a map, each in part (the child's own drawing, models and play, the
+      // places near the child's own home, and a map or a photo of a place the child knows wait for a grown-up; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VII.C.1', text: 'Child identifies, describes, and represents familiar places and geographic features in the environment such as landforms, bodies of water, and landmarks through drawings, creation of models, and play.', moduleIds: ['hills-rivers-and-parks'] },
+      { framework: 'TEKS', code: 'PK4.VII.C.2', text: 'Child explores and uses basic geography tools and resources such as maps, photographs, and classroom diagrams to locate or identify familiar places.', moduleIds: ['find-it-on-a-map'] },
+      // Pass OO (engineer EC4): Two flags and a promise and Our class votes, the citizenship outcomes read in
+      // docs/standards/tea-pk4-2027-recommended.txt and held word for word: VII.D.1 whole, VII.D.2 and VII.D.3 in part (the lessons' sources say how).
+      { framework: 'TEKS', code: 'PK4.VII.D.1', text: 'Child identifies the United States and Texas flag.', moduleIds: ['our-flags-and-our-promise'] },
+      { framework: 'TEKS', code: 'PK4.VII.D.2', text: 'Child recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.', moduleIds: ['our-flags-and-our-promise'] },
+      { framework: 'TEKS', code: 'PK4.VII.D.3', text: 'Child engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.', moduleIds: ['our-class-votes'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).
@@ -913,6 +1005,9 @@ const PREK_TAUGHT = [
       // Pass OA's fix round (fix engineer FA, round one's LO SC6): My space and your space teaches what is the same and what is different
       // about two pairs of children's personal characteristics, so it cites pre-K 4's VII.A.1 in part (its sources say what waits).
       { framework: 'TEKS', code: 'PK4.VII.A.1', text: 'Child identifies and describes similarities and differences between self, classmates, families, and others, including personal characteristics.', moduleIds: ['my-space-your-space'] },
+      // Pass OO (engineer EC1): How families celebrate, what two made families do the same and differently on a yearly family day, in part (the
+      // child's own family's, told, is the child's own; EARMARKS E13); it joins the P-SE 11 row below.
+      { framework: 'TEKS', code: 'PK4.VII.A.2', text: 'Child identifies similarities and differences in characteristics of family traditions cultural influences, and community celebrations, including food, music, and clothing.', moduleIds: ['alike-and-different-families'] },
       // Pass OA (engineer B): When it is hard and Stay with it, PK4 I.A.4, I.B.3.a and I.B.3.b, and Head Start's P-ATL 6, P-ATL 7 and P-ATL 9
       // with their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's row I), each held word for word to docs/standards.
       { framework: 'TEKS', code: 'PK4.I.A.4', text: 'Child shows initiative in trying new activities and demonstrates persistence when attempting to overcome obstacles or challenges.', moduleIds: ['when-it-is-hard'] },
@@ -925,7 +1020,7 @@ const PREK_TAUGHT = [
       // and P-ATL 3 with their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's row I), each held word for word to docs/standards.
       { framework: 'TEKS', code: 'PK4.I.C.2', text: 'Child participates in roles and responsibilities as a member of the classroom community.', moduleIds: ['our-classroom-jobs'] },
       { framework: 'TEKS', code: 'PK4.I.B.1.b', text: 'Child uses, cares for and returns classroom materials with increasing independence.', moduleIds: ['take-care-of-things'] },
-      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['our-classroom-jobs'] },
+      { framework: 'CCSS', code: 'ELOF.P-SE.11', text: 'Has sense of belonging to family, community, and other groups.', moduleIds: ['our-classroom-jobs', 'alike-and-different-families'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.3', text: 'Appropriately handles and takes care of classroom materials.', moduleIds: ['take-care-of-things'] },
       // Pass OB (engineer R): Remember the rules, PK4 I.B.1.c whole (and I.B.1.a in part, above), IX.C.1 and IX.C.2 in part (its rules that
       // keep everyone safe and its routine's hand washing), and Head Start's P-ATL 2 and P-PMP 4 in part and P-ATL 4 and P-ATL 5 whole, by

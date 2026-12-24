@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 24, 2026 (twenty-nine new pre-K lessons in science and social studies)
+
+- Twenty-nine new pre-K lessons are here, thirteen for three-year-olds and sixteen for four-year-olds. The first ones are about finding out. Your child learns what a magnifying glass, a balance scale and a measuring cup can tell us, meets a girl who asks what a snail eats, and finds out what happens to ice in a warm room. Four-year-olds learn to guess first and then try, and they learn that a wrong guess is fine, because now we know.
+- More science follows, about living things, our Earth and building. A kitten grows into a cat, a plant with dry soil needs water, and a grown-up is asked before we touch a pet. We find out what rock, soil, sand and water are like, put trash in the trash can and give an old box a new job. Then we build: which things make a good tower, what to try when something is not working, and how to test a little bridge and make it stronger.
+- The rest are about people and places. Three-year-olds meet a family and what they do again and again, buy bread at a store and learn the places at school. Four-year-olds learn what people need, find a teddy bear on a map, tell the United States flag from the Texas flag, and see how a class votes. Every family in these lessons is made up. The lessons name no religion or holiday, and they never ask your child about home, except in the part you do together.
+- Every lesson ends with something to try for real with a grown-up, like playing store at home or drawing a map of a room. No lesson asks a child to say a pledge, and one says that some families choose not to. Each lesson has its own short story, and twenty-nine new Wonder questions ask things like whether the tiny lines on a leaf were there before you looked.
+
 ## December 23, 2026 (four new pre-K science lessons, and a standards map that shows what is left)
 
 - Four new pre-K lessons are about science. In Push and pull, three-year-olds learn that a push moves a thing away from you and a pull brings it toward you, and in What is the weather? they look at sunny, cloudy, rainy, windy and snowy days and learn what is just right for the weather, like an umbrella for the rain. In Start, stop and turn, four-year-olds find out what makes a ball start, stop or come back, and in Day, night and the seasons they learn that day and night take turns and that spring, summer, fall and winter come in order.

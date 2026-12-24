@@ -4675,7 +4675,7 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 }
 // A pre-K screen is grouped by the skill being practised rather than by subject: a three-year-old
 // knows what colors are, not what mathematics is. Every other grade groups by subject as before.
-export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
+export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Pass OO: Finding out (VI.A's tools, inquiry and simple investigations) after Moving; Living things (VI.C's babies that grow up, lives in order, and what plants and animals need) after it; Our Earth (VI.D.1's rocks, soil, sand and water, and VI.D.4's caring for the environment) after Living things; Building (VI.E's materials, tools, problems and solutions) after Our Earth; My world (Domain VII's people, needs, stores, places, maps, flags and votes) after Building   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
 // The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
@@ -5988,7 +5988,7 @@ function PREK3_MODULES() { return [
         { say: 'A helper job is something you do for our class. Everyone gets a turn, and a grown-up helps. Our teacher helps!', show: { kind: 'icon', name: 'teacher' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community with adult assistance), in part, since the lesson teaches what a role in the classroom community is, a helper job you do for our class, four of them and what each does, the line leader, the door holder, the plant helper and the snack helper, the helper chart that shows whose job is whose, the jobs changing so everyone gets a turn, and a grown-up who helps, and prompts the child to tell a grown-up which job they would like, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches an emerging sense of connection to a community beyond the family, from its 36 to 48 month progression, "Communicates feeling a sense of belonging to family and an emerging sense of connections to other communities through words or other forms of expression, such as drawing a picture of their family or sharing a special object related to their cultural heritage.", our class, a group our teacher and all our friends belong to, while communicating a sense of belonging is the child\'s own, and belonging to family waits.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community with adult assistance), in part, since the lesson teaches what a role in the classroom community is, a helper job you do for our class, four of them and what each does, the line leader, the door holder, the plant helper and the snack helper, the helper chart that shows whose job is whose, the jobs changing so everyone gets a turn, and a grown-up who helps, and prompts the child to tell a grown-up which job they would like, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches an emerging sense of connection to a community beyond the family, from its 36 to 48 month progression, "Communicates feeling a sense of belonging to family and an emerging sense of connections to other communities through words or other forms of expression, such as drawing a picture of their family or sharing a special object related to their cultural heritage.", our class, a group our teacher and all our friends belong to, while communicating a sense of belonging is the child\'s own, and belonging to family is taught in Things my family does.'],
     generators: ['p3-helper-do', 'p3-helper-name', 'p3-helper-who', 'p3-helper-turn', 'p3-helper-yesno'],
   },
   {
@@ -7300,6 +7300,747 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (observes changes in weather, day and night, and seasons with support.), in part, since the lesson teaches the weather by what each kind looks like, a sunny day with the sun shining in a blue sky, a cloudy day with gray clouds all over the sky, a rainy day with rain falling from dark clouds, a windy day with the wind blowing the leaves and a kite flying, and a snowy day with snow falling on white ground, and the thing that goes with each, a sun hat, an umbrella, a kite and a warm coat, that day is light and night is dark, the night coming after the day and the day after the night, and that the weather can change in one day, and asks the child which picture shows a sunny, rainy, windy or snowy day, which thing is just right for a day\'s weather and which day is just right for a thing, which picture shows the weather now or this morning after a change heard, which picture shows the sky now after the sun went down or came up, and yes or no about the weather, the day or the night and a thing in a picture, the voice the support, with a turn of the child\'s own to look out of a window with a grown-up and tell what the weather is, while the seasons, which pre-K 4\'s Day, night and the seasons teaches, and the child\'s own observing of the real weather and its changes, which the app cannot see, wait (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes the weather, the day sky and the night sky by sight, while the other senses, the simple descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
     generators: ['p3-wx-which', 'p3-wx-wear', 'p3-wx-change', 'p3-wx-day', 'p3-wx-yesno'],
+  },
+  // Tools help us look (pass OO, engineer EA1; TEA's 2027 recommendations, PK3 VI.A.1, "explores simple scientific tools to learn about
+  // objects.", in part, with Head Start's P-SCI 3 at 36 to 48 months, in part; the lead's brief, engineer EA1's words). In plain terms: a
+  // tool helps us find something out, and a three-year-old meets three: a magnifying glass, which makes a small thing look bigger so we see
+  // it better (the thing never grows), a balance scale, whose heavier side goes down, as Heavy and light teaches of a balance, and a
+  // measuring cup, which shows how much there is. It comes after Heavy and light, whose balance it reads (requiresWhy), and adds the
+  // word heavier, for the heavy side of two. Every answer is read from the OO1 block's tables (OO1_TOOLS, OO1_SMALL, OO1_CUPS) and from
+  // Heavy and light's own grams (ok1Tilt), never written per question, and the lesson models each way its banks ask in the bank's own words
+  // with the answer next. Safety, on a line of its own: a grown-up holds the glass with us, we never look at the sun through it, and we
+  // never leave it in the sun, since it can gather sunlight into a spot hot enough to burn. No small thing a child under four could put
+  // in its mouth is shown or asked for (the AAP's choking list): a leaf, a feather and a ladybug are looked at. The child's own
+  // exploring with real tools is the child's own, so the turn asks for it, with a grown-up, and with a big leaf where there is no magnifying
+  // glass. Kamal, a new name read against every early-years name by its letters and its sound, finds things out with his grandpa in its
+  // painting, P266, on its first line. The turn shows no picture; every other line shows what it names, drawn by OO1Tool (kind tool) or
+  // Heavy and light's balance (kind weigh) in src/ui.jsx.
+  {
+    id: 'tools-help-us-look',
+    skill: 'Finding out',
+    order: 47,
+    requires: ['heavy-and-light'],
+    requiresWhy: 'Tools help us look comes after Heavy and light, because its balance scale is the balance that Heavy and light teaches, with the heavy side going down.',
+    title: 'Tools help us look',
+    tagline: 'Look closer, weigh and measure',
+    lesson: {
+      paragraphs: ['A tool helps us find something out. A magnifying glass makes a small thing look bigger, so we can see it better. The thing does not grow. It only looks bigger.',
+        'A balance scale shows which thing is heavier. The heavier side goes down, and the lighter side goes up.',
+        'A measuring cup shows how much there is. Pour in a lot of water, and it comes up high in the cup, but just a little stays down low.',
+        'Hold a magnifying glass with a grown-up, because glass can break. Never look at the sun through it, and never leave it in the sun.'],
+      keyIdea: 'A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
+      example: { kind: 'tool', show: 'over.leaf', caption: 'Through the magnifying glass, the leaf looks bigger.' },
+      // P266 paints Kamal looking at a big leaf through a magnifying glass his grandpa holds with him, a balance scale and a measuring cup on
+      // the table beside them, on the first line, which names the two of them and all three tools (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the three tools shows.
+      pictures: [{ serial: 'P266', alt: 'A small boy with straight dark-brown hair in a bowl cut and warm brown skin in a leaf-green sweater, sitting at a kitchen table and looking down at a big green leaf through a magnifying glass, his grandpa beside him with a hand on the handle too, a man with a bald head, a short gray beard and warm brown skin in a plum cardigan, a wooden balance scale and a clear measuring cup of water on the table, both smiling', step: 0 }],
+      script: [
+        { say: 'Kamal and his grandpa want to find things out! They have three tools: a magnifying glass, a balance scale and a measuring cup.', show: { kind: 'tool', show: 'row.glass.scale.cup' } },
+        { say: 'A tool helps us find something out. This is a magnifying glass. It has round glass and a handle, and it makes a small thing, like this leaf, look bigger, so we can see it better.', show: { kind: 'tool', show: 'over.leaf' } },
+        // The look kind, both ways, in its bank's own words, each with its answer next.
+        { say: 'Kamal looks at a leaf with just his eyes, and it looks small. Then he looks through his magnifying glass, and now the leaf looks big! The leaf did not grow. It only looks bigger, because he sees it up close.', show: { kind: 'pair', a: { kind: 'tool', show: 'eyes.leaf' }, b: { kind: 'tool', show: 'near.leaf' } } },
+        { say: 'Kamal looks at a ladybug through his magnifying glass. Which picture shows what he sees? The ladybug looking big!', show: { kind: 'pair', a: { kind: 'tool', show: 'eyes.ladybug' }, b: { kind: 'tool', show: 'near.ladybug' } } },
+        { say: 'Kamal looks at a feather with just his eyes. Which picture shows what he sees? The feather looking small, since he looks with no magnifying glass.', show: { kind: 'pair', a: { kind: 'tool', show: 'near.feather' }, b: { kind: 'tool', show: 'eyes.feather' } } },
+        // The balance scale, and its kind, both ways.
+        { say: 'This is a balance scale. It has a pan on each side, and it shows which thing is heavier. The heavier side goes down, and the lighter side goes up.', show: { kind: 'tool', show: 'scale' } },
+        { say: 'Look at the balance scale. Which one is heavier? The watermelon is heavier, because its side goes down! Which one is lighter? The beach ball. It is bigger, but its side goes up.', show: { kind: 'weigh', on: ['beachball', 'watermelon'] } },
+        { say: 'We cannot tell which present is heavier just by looking. But on the balance scale, the blue present goes down, so this time it is heavier. The red present goes up, so it is lighter.', show: { kind: 'weigh', on: ['redpresentb', 'bluepresenta'] } },
+        // The measuring cup, and its kind: a lot, a little and none.
+        { say: 'This is a measuring cup. It has lines on its side, and it shows how much there is. Just a little water stays down low. But Grandpa pours a lot of water into it, and the water comes up high!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.water.little' }, b: { kind: 'tool', show: 'cup.water.lots' } } },
+        { say: 'Listen. Grandpa pours just a little milk into the measuring cup. Which picture shows the cup now? The cup with a little milk, down low!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.milk.lots' }, b: { kind: 'tool', show: 'cup.milk.little' } } },
+        { say: 'Grandpa pours a lot of juice into the measuring cup, and it is full almost to the top! Then he pours all of the juice out of it. Now the juice is gone, and the empty cup has nothing in it.', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'cup.juice.lots' }, b: { kind: 'tool', show: 'cup.juice.none' } } },
+        // The cup read, the told kind's other half: a lot, a little or none, by how high it comes.
+        { say: 'Look at the measuring cup. How much milk is there? A lot, because the milk comes up high! When it stays down low, there is a little, and when the cup is empty, there is none.', show: { kind: 'tool', show: 'cup.milk.lots' } },
+        // The which kind, with things its bank asks about.
+        { say: 'Kamal wants to see a tiny ladybug better. Which tool helps him? The magnifying glass! It makes a small thing look bigger.', show: { kind: 'tool', show: 'over.ladybug' } },
+        { say: 'Kamal wants to know how much juice there is. Which tool helps him? The measuring cup! It shows how much there is, just a little.', show: { kind: 'tool', show: 'cup.juice.little' } },
+        // The yes or no kind: a tool's name and its job, a yes and a no of each.
+        { say: 'Is this a balance scale? No! It has round glass and a handle, so this is a magnifying glass. Does this tool make a small thing look bigger? Yes!', show: { kind: 'tool', show: 'glass' } },
+        { say: 'Is this a measuring cup? Yes! It has lines on its side. Does this tool show which thing is heavier? No! A measuring cup shows how much there is.', show: { kind: 'tool', show: 'cup' } },
+        { say: 'Hold a magnifying glass with a grown-up, because glass can break. Never look at the sun through it, and never leave it in the sun, where it can get things very hot!', show: { kind: 'tool', show: 'glass' } },
+        { say: 'Now you try, with your grown-up. Find a leaf, and look at it up close, through a magnifying glass if you have one. What do you see?', show: null },
+        { say: 'The magnifying glass makes a small thing look bigger, the balance scale shows which thing is heavier, and the measuring cup shows how much there is.', show: { kind: 'tool', show: 'row.glass.scale.cup' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.1 (explores simple scientific tools to learn about objects.), in part, since the lesson teaches that a tool helps us find something out, and three simple tools by what each is for, a magnifying glass, which makes a small thing look bigger so that we see it better, a balance scale, whose heavier side goes down, and a measuring cup, which shows how much there is, a lot, a little or none, and asks the child which tool helps when someone wants to see a tiny thing better, to know which of two things is heavier or to know how much there is, which picture shows a leaf, a ladybug or a feather as it looks through a magnifying glass and with just our eyes, which of two things is heavier or lighter on a balance scale, which picture shows the measuring cup after a lot or a little is poured in or all of it is poured out, how much is in a measuring cup shown, a lot, a little or none, and yes or no about a tool\'s name and what it does, with a turn of the child\'s own to look at a leaf up close with a grown-up, while the child\'s own exploring with real tools is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 36 to 48 month progression reads "Sorts objects into groups based on simple attributes, such as color. With support, uses measurement tools to quantify similarities and differences of observable phenomena, such as when a child scoops sand into two containers and, with adult assistance, determines which container holds more scoops.", in part, since the lesson teaches two measurement tools, a balance scale that compares the weights of two things and a measuring cup that shows a lot, a little or none, and has the child read them, the voice the support, while the child\'s own use of real tools and the counting of scoops wait, and its first sentence, sorting, is not this lesson\'s (EARMARKS E12).'],
+    generators: ['p3-tool-which', 'p3-tool-look', 'p3-tool-scale', 'p3-tool-told', 'p3-tool-yesno'],
+  },
+  // Ask a question (pass OO, engineer EA2; TEA's 2027 recommendations, PK3 VI.A.2, "displays curiosity by asking questions.", in part, with
+  // Head Start's P-SCI 4 and P-ATL 11 at 36 to 48 months, in part; the lead's brief, engineer EA2's words). In plain terms: when we want to
+  // know something, we can ask a question. A three-year-old learns that some sentences tell (The snail is slow) and some ask (Where is the
+  // snail going?), and three asking words, where for a place, who for a person and what for a thing. It agrees with pre-K 4's Questions about
+  // a story (who asks about someone, what about a thing, where about a place), and it never says a question's voice goes up, since a
+  // question that begins with one of these words often goes down at its end. Since round one's fixes (reader RA1) it is a small story of
+  // asking and finding out: Sefa asks her dad what the snail eats, where her ball is and who is at the door, and each question she asks out
+  // loud gets its answer, so a child hears that asking gets you something. Its id is i-wonder-pk3 and not i-wonder, since kindergarten's
+  // philosophy lesson I wonder has that id, and a lesson's id is its own in every course (pass GL). Every question and what it is about come
+  // from the OO2 tables (OO2_ASKS, OO2_ANSWERS), and the lesson models each way its banks ask in the bank's own words with the answer next.
+  // VI.A.2 is a child's own asking, which the app cannot hear, so that waits (EARMARKS E12) and the turn asks for it, with a grown-up. No
+  // line or reason calls a child's question silly. Sefa, a new name read against every early-years name by its letters and its sound, bends
+  // down with her dad to see a snail in its painting, P268, on its first line. The turn shows no picture; every other line shows what it
+  // names.
+  {
+    id: 'i-wonder-pk3',
+    skill: 'Finding out',
+    order: 48,
+    requiresWhy: 'Ask a question is the first lesson about asking, and it says every asking word and every question it uses in its own lines, so it needs no lesson first.',
+    title: 'Ask a question',
+    tagline: 'What, where and who',
+    lesson: {
+      paragraphs: ['When we want to know something, we can ask a question. The snail is slow. That tells what we see. Where is the snail going, and what does it eat? Those are questions, because we want to know.',
+        'Three words help us ask. The word where asks about a place, who asks about a person, and what asks about a thing.',
+        'When you want to know, ask a grown-up, and find out together. Every real question is a good one!'],
+      keyIdea: 'When we want to know something, we can ask a question. Where asks about a place, who asks about a person, and what asks about a thing.',
+      example: { kind: 'pic', name: 'snail', caption: 'Where is the snail going? That asks a question.' },
+      // P268 paints Sefa and her dad bending down to look at a snail on a garden path, on the first line, which names them and the snail
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the snail shows.
+      pictures: [{ serial: 'P268', alt: 'A small girl with thick black hair in one braided crown and warm brown skin in a sky-blue raincoat, squatting on a garden path with her hands on her knees and looking down at one brown snail, her dad kneeling right beside her and looking at the snail too, a man with shoulder-length black curls, a neat black beard and warm brown skin in a mustard-yellow sweater, both smiling', step: 0 }],
+      script: [
+        // Asking a grown-up, and finding out: the first question of the story, asked and answered.
+        { say: 'Sefa and her dad see a snail on the path. What does the snail eat? Sefa asks her dad, and he tells her that it eats leaves! She asked a question, and now she knows.', show: { kind: 'pic', name: 'snail' } },
+        // The which kind, both ways: its two sentences first, then each question the bank asks about them.
+        { say: 'Sefa says two things: the snail is slow, and where is the snail going? Which one asks a question? Where is the snail going? That asks, because we want to know. Which one tells? The snail is slow. That tells what we see, and it does not ask.', show: { kind: 'pic', name: 'snail' } },
+        { say: 'Where asks about a place. Where is the ball? Sefa asks her dad, and they look for it together. They find it by the house, and the house is a place!', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'house' } } },
+        { say: 'Who asks about a person. The door is shut, and someone is knocking, so who is at the door? Sefa asks, and her dad opens it. It is Grandma, and Grandma is a person!', show: { kind: 'pair', a: { kind: 'icon', name: 'door' }, b: { kind: 'icon', name: 'grandma' } } },
+        // The answer kind's own questions, each with the answer its bank gives.
+        { say: 'Who hugs Sefa? Grandma hugs her, so nice and tight! Who waves to Sefa? Grandpa waves to her from his big chair! Who reads to Sefa? The teacher reads to her at story time! Who looks in Sefa\'s ears? The doctor looks in them with a little light!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'grandma' }, { kind: 'icon', name: 'grandpa' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'teacher' }, { kind: 'icon', name: 'doctor' }] } } },
+        { say: 'Where do Sefa and her dad live? They live in the house, all year long. Where does Sefa sleep? She sleeps in the house too, in her own little bed. Where can Sefa and her dad hike? They can hike up the mountain, and a mountain is a place too!', show: { kind: 'row', items: [{ kind: 'icon', name: 'house' }, { kind: 'icon', name: 'mountain' }] } },
+        { say: 'What asks about a thing. What can Sefa kick? She can kick the ball, all the way across the yard! What can Dad read to Sefa? He can read the book to her at bedtime. What has pages? The book has pages, one after another! What can fly high in the wind? The kite can, on its long, long string, and each one is a thing!', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'kite' }] } },
+        // The answer kind: a question heard and the picture that answers it.
+        { say: 'Listen. Where does the fish live? Which picture answers the question? The lake, because the lake is a place, and the word where asks about a place!', show: { kind: 'pair', a: { kind: 'icon', name: 'fish' }, b: { kind: 'icon', name: 'lake' } } },
+        { say: 'The bird is little. Where does the bird sleep, and what does the bird eat? Sefa asks her dad, and he tells her. It sleeps in a tree, and it eats bugs!', show: { kind: 'icon', name: 'bird' } },
+        { say: 'The boat has a sail. Who is in the boat, and where is the boat going? Sefa asks, and she finds out. Grandpa is in the boat, and it is going across the lake!', show: { kind: 'icon', name: 'boat' } },
+        // The word kind.
+        { say: 'This house by the lake is yellow. Someone lives in the house, and Sefa wonders which person. Which word asks about a person? Who! Sefa can ask, who lives in the house? She asks her dad, and he says that the teacher does! What is in the house? The teacher has lots and lots of books in it!', show: { kind: 'icon', name: 'house' } },
+        { say: 'The box is brown. Something is in the box, and Sefa wonders which thing. Which word asks about a thing? What! Sefa can ask, what is in the box? Her dad opens it, and she sees a new kite! Who is the box for? It is for Sefa, and she can fly the kite!', show: { kind: 'icon', name: 'box' } },
+        // The say kind.
+        { say: 'Sefa wonders about the door, and she wants to know about a place. Which question can she ask? Where does this door go? Her dad opens it, and it goes to the yard!', show: { kind: 'icon', name: 'door' } },
+        // The yes or no kind, its two ways.
+        { say: 'Listen. The bird is little. Is this asking? No! It tells us that the bird is little, and it does not ask. Is this telling? Yes, because it tells us what we see!', show: { kind: 'icon', name: 'bird' } },
+        { say: 'Listen. Where is the boat going? Does this ask about a place? Yes! The word where asks about a place. Does this ask about a person? No!', show: { kind: 'icon', name: 'boat' } },
+        { say: 'Now you try, with your grown-up. Look at something near you, and ask a question about it. Start with what, where or who!', show: null },
+        { say: 'When we want to know about a snail, a bird or a boat, we can ask a grown-up, and find out together! Every real question is a good one.', show: { kind: 'row', items: [{ kind: 'pic', name: 'snail' }, { kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'boat' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.2 (displays curiosity by asking questions.), in part, since the lesson teaches that we can ask a question when we want to know something, which sentences ask and which tell, and the asking words what, where and who, for a thing, a place and a person, and asks the child which sentence asks or tells, which word asks about a thing, a place or a person, which picture answers a question, which question a girl who wants to know can ask, and yes or no about a sentence that asks or tells and about what a question asks, with a turn of the child\'s own to look at something near and ask a question with a grown-up, while the child\'s own asking of questions aloud, and the curiosity it shows, which the app cannot hear or see, wait (EARMARKS E12). Head Start ELOF Goal P-SCI 4 (asks a question, gathers information, and makes predictions), whose 36 to 48 month progression reads "Asks simple questions. Uses adults as primary resources to gather information about questions. With adult support and modeling, makes simple predictions, such as "I think that the golf ball will be heavier than the ping pong ball."", in part, since the lesson teaches what a simple question is and to ask a grown-up and find out together, as a girl asks her dad and finds out in its lines, while the child\'s own asking, gathering information and making predictions wait (EARMARKS E12). Head Start ELOF Goal P-ATL 11 (shows interest in and curiosity about the world around them), whose 36 to 48 month progression reads "Seeks out new information and explores new play and tasks with adult support.", in part, since the lesson teaches asking as a way to find something out about a snail, a ball, a bird, a box, a door, a boat and a house, while the child\'s own seeking and exploring wait (EARMARKS E12).'],
+    generators: ['p3-ask-which', 'p3-ask-word', 'p3-ask-answer', 'p3-ask-say', 'p3-ask-yesno'],
+  },
+  // Try it and see (pass OO, engineer EA3; TEA's 2027 recommendations, PK3 VI.A.3, "participates in simple investigations with adult
+  // support.", in part, with Head Start's P-SCI 5 at 36 to 48 months, in part; the lead's brief, engineer EA3's words). In plain terms: to
+  // find out what happens, we wonder, we try it, and we look, with a grown-up. Six small tries in three pairs, each pair turning out two
+  // ways: a round ball rolls down a little ramp, and a block with flat sides stays at the top (on a steep ramp a block can slide, so the
+  // lines say little and never that a block cannot move); ice melts in a warm room and is still ice in the freezer (as kindergarten's Hot
+  // and cold and grade 1's Water changes say); a paper towel soaks up water and a plastic lid does not. Every answer is read from the
+  // tables in the OO3 block (OO3_TRIES, OO3_WHY), never written per question, and the lesson models each way its banks ask in the bank's
+  // own words with the answer next. VI.A.3's participating is the child's own, which the app cannot see, so the turn asks for it, with a
+  // grown-up right beside. Safety: the ice is one big piece, and it is kept out of mouths, since a small piece can choke a young child;
+  // spilled water is wiped up. Eitan, a new name read against every early-years name by its letters and its sound, tries the ramp with his
+  // mom in its painting, P270, on its first line. Line 19, the turn, shows no picture; every other line shows what it names, drawn by
+  // OO3Try in src/ui.jsx.
+  {
+    id: 'try-it-and-see',
+    skill: 'Finding out',
+    order: 49,
+    requiresWhy: 'Try it and see is the first lesson about finding out, and it says every thing and every word its questions use in its own lines, so it needs no lesson first.',
+    title: 'Try it and see',
+    tagline: 'We wonder, we try it, and we look',
+    lesson: {
+      paragraphs: ['To find out what happens, we take three steps. We wonder, we try it, and we look at what happened.',
+        'A round ball rolls down a little ramp. A block with flat sides does not roll, so on this little ramp, it stays at the top.',
+        'Ice melts in a warm room, and it turns into water. In the cold freezer, it is still ice.',
+        'A paper towel soaks up water. A plastic lid does not, so the water is still there.',
+        'Try things with a grown-up right beside you. Keep the ice out of your mouth, and wipe up the water, so nobody slips.'],
+      keyIdea: 'To find out what happens, we wonder, we try it, and we look.',
+      example: { kind: 'tryit', show: 'ball.new', caption: 'Eitan tries the ball on the ramp, and it rolls down to the bottom.' },
+      // P270 paints Eitan about to let a big ball go at the top of a little ramp, his mom right beside him, on the first line, which names
+      // them, the ball and the ramp (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the ball on the ramp shows.
+      pictures: [{ serial: 'P270', alt: 'A small boy with sandy-blond hair to his chin, tucked behind his ears, and fair skin in a sky-blue t-shirt, kneeling on a rug and holding a big red ball at the top of a little wooden ramp, his mom kneeling right beside him, a woman with dark brown hair in a sleek bob to her jaw and fair skin in a mustard-yellow cardigan, both watching the ball and smiling', step: 0 }],
+      script: [
+        { say: 'Eitan plays with his mom. He is holding a ball in his hand, at the top of a little ramp. Will the ball roll down? He can try it and see!', show: { kind: 'tryit', show: 'ball.start' } },
+        { say: 'To find out what happens, we take three steps. First we wonder, and we ask what will happen. Next we try it. Last, we look, and we see what happened!', show: { kind: 'tryit', show: 'steps.three' } },
+        // The six tries, two by two, each asked in the after bank's words over its bank's two tiles, with the answer next (a wrong tile a
+        // child meets in a question is seen on a line first).
+        { say: 'Eitan puts the ball at the top of the ramp and lets go. Which picture shows what happened? The ball at the bottom of the ramp! The ball is round, so it rolls down.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.same' }, b: { kind: 'tryit', show: 'ball.new' } } },
+        { say: 'Eitan puts the block at the top of the ramp and lets go. Which picture shows what happened? The block at the top! The block has flat sides, so it does not roll down this little ramp.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.same' }, b: { kind: 'tryit', show: 'block.new' } } },
+        { say: 'Eitan and his mom put the ice in a warm room, and they wait. Which picture shows what happened? The water! The ice melts in the warm room, and now it is water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.same' }, b: { kind: 'tryit', show: 'warm.new' } } },
+        { say: 'Eitan and his mom put the ice in the freezer, and they wait. Which picture shows what happened? The ice, not water! The freezer is very cold, so it is still ice.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'cold.same' }, b: { kind: 'tryit', show: 'cold.new' } } },
+        { say: 'Eitan puts a paper towel on the water. Which picture shows what happened? The wet paper towel! The paper towel soaks up the water, so the water is gone.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'towel.same' }, b: { kind: 'tryit', show: 'towel.new' } } },
+        { say: 'Eitan puts a plastic lid on the water. Which picture shows what happened? The lid with the water still there! A plastic lid does not soak up water, so the water is still under the lid.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'lid.same' }, b: { kind: 'tryit', show: 'lid.new' } } },
+        // The yes or no kind, its six questions, over the picture its bank draws.
+        { say: 'Eitan puts the block at the top of the ramp and lets go. Does it roll down? No! Does it stay at the top? Yes!', show: { kind: 'tryit', show: 'block.start' } },
+        { say: 'Eitan and his mom put the ice in a warm room, and they wait. Does the ice melt? Yes! Is it still ice? No!', show: { kind: 'tryit', show: 'warm.start' } },
+        { say: 'Eitan puts a plastic lid on the water. Does it soak up the water? No! Is the water still there? Yes!', show: { kind: 'tryit', show: 'lid.start' } },
+        // The how kind, twice: the thing he wonders about, and the place.
+        { say: 'Eitan wonders if the block will roll down the ramp. What can he try, to find out? The block, at the top of the ramp! The ball is a try to see if the ball will roll.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.start' }, b: { kind: 'tryit', show: 'ball.start' } } },
+        { say: 'Eitan wonders if the ice will melt in the freezer. What can he try, to find out? He can put the ice in the freezer with his mom, and wait, and look!', show: { kind: 'tryit', show: 'cold.start' } },
+        // The before kind, both ways.
+        { say: 'Which picture shows the ice before it melts? The hand putting the ice in the warm room! Which picture shows the ice after it melts? The water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.start' }, b: { kind: 'tryit', show: 'warm.new' } } },
+        { say: 'Which picture shows the paper towel before it soaks up the water? The hand holding it over the water! Which picture shows the paper towel after it soaks up the water? The wet one.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'towel.start' }, b: { kind: 'tryit', show: 'towel.new' } } },
+        // The step kind, its three answers.
+        { say: 'Listen. Eitan asks, will a plastic lid soak up the water? Which step is it? Wonder, when we ask! Then he puts a plastic lid on the water. Which step is it? Try it, when we do it to find out!', show: { kind: 'tryit', show: 'lid.start' } },
+        { say: 'Listen. Now Eitan sees what happened to the ball on the ramp. Which step is it? Look, when we see what happened, after we try it!', show: { kind: 'tryit', show: 'ball.new' } },
+        { say: 'Try things with your grown-up. Keep the ice out of your mouth, and wipe up the water, so nobody slips.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.start' }, b: { kind: 'tryit', show: 'warm.new' } } },
+        { say: 'Now you try, with your grown-up right beside you. Put a little water on a tray, and lay a paper towel on it. What happens?', show: null },
+        { say: 'We wonder, we try it, and we look! The ball rolled down the ramp, and the ice melted into water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.new' }, b: { kind: 'tryit', show: 'warm.new' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.3 (participates in simple investigations with adult support.), in part, since the lesson teaches that to find out what happens we wonder, we try it and we look at what happened, with six simple investigations, a ball and a block with flat sides on a little ramp, ice in a warm room and in the freezer, and a paper towel and a plastic lid on water, and asks the child which picture shows what happened, which picture shows a thing before or after it changed, what a boy can try to find out what he wonders, which step he is on, and yes or no about what happened, the voice the support, with a turn of the child\'s own to lay a paper towel on a little water with a grown-up, while the participating itself, the child\'s own trying with a grown-up, is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 36 to 48 month progression reads "With adult support, engages in simple investigations and experiments, such as building a "bridge" out of classroom materials and seeing how many dolls it will hold before it collapses. Records data with teacher assistance, mostly using pictures and marks on a page.", in part, since the lesson takes the child through simple investigations and asks what each one showed, while the child\'s own engaging in one, which the turn asks for, and the recording of what happened wait (EARMARKS E12).'],
+    generators: ['p3-tryit-after', 'p3-tryit-before', 'p3-tryit-how', 'p3-tryit-step', 'p3-tryit-yesno'],
+  },
+  // Babies grow up (pass OO, engineer EA4, the 2027 recommendations' PK3 VI.C.2 in part with Head Start's P-SCI 1). In plain terms: a living
+  // thing starts small and grows bigger, and what it grows into goes with what it is, a kitten into a cat, a puppy into a dog, a calf
+  // into a cow, a chick into a hen, a duckling into a duck, a seed into a sunflower and a baby into a grown-up, while a toy car, a ball and a teddy bear stay the same size. Camila and her
+  // aunt, new one-off names no other early-years lesson uses, pet a kitten; every line says "a baby" and "every grown-up", never "you as a baby", so a child
+  // with no baby pictures is not left out. Each bank's kind is modeled on a line in its own words with the answer next, and every picture a
+  // bank deals is drawn on a line here. No line says an animal or a person dies, and the plant's seed is in the soil, never in a hand.
+  {
+    id: 'babies-grow-up',
+    skill: 'Living things',
+    order: 50,
+    requiresWhy: 'Babies grow up says and shows every living thing it asks about in its own lines, so it needs no lesson first.',
+    title: 'Babies grow up',
+    tagline: 'Kittens, chicks and seeds that grow',
+    lesson: {
+      paragraphs: ['Living things start small, and they grow bigger. A kitten is a baby cat, and it grows into a cat. The puppy grows into a dog, and the calf grows into a cow. This chick grows into a hen, and the duckling grows into a duck.',
+        'Plants are living things too. A seed in the soil gets water, and a little plant comes up. This seed grows into a tall sunflower.',
+        'People grow too. A baby grows, year after year, into a grown-up. Every grown-up was a baby once.',
+        'A toy car is not a living thing. It stays the same size, and so do a ball and a teddy bear.'],
+      keyIdea: 'Living things start small, and they grow bigger. A kitten grows into a cat, a seed grows into a plant, and a baby grows into a grown-up.',
+      example: { kind: 'life', show: 'then.kitten.cat', caption: 'The kitten grows into a cat.' },
+      // P272 paints Camila and her aunt on a rug with one small gray kitten, on the first line, which names them and the kitten
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the kitten shows.
+      pictures: [{ serial: 'P272', alt: 'A small girl with black hair in a wide soft halo and medium brown skin in a sage-green jumper dress, sitting on a living room rug and gently petting one small gray striped kitten with one flat hand, her aunt sitting right beside her, a woman with black hair in a big soft cloud of coils and deep brown skin in a marigold-yellow sweater, one hand resting beside the kitten, both smiling', step: 0 }],
+      script: [
+        { say: 'Camila and her aunt pet a little kitten. It is small now, but it will grow and grow!', show: { kind: 'life', show: 'kitten' } },
+        { say: 'Living things start small, and they grow bigger. A kitten is a baby cat. Day after day, the kitten grows a little more, and it grows into a cat!', show: { kind: 'life', show: 'then.kitten.cat' } },
+        { say: 'A puppy is a baby dog, and it grows into a dog. A calf is a baby cow. This calf eats and sleeps and plays, and it grows into a cow!', show: { kind: 'life', show: 'row.puppy.dog.calf.cow' } },
+        { say: 'What about birds? A chick is a baby chicken, and this chick grows into a hen. A duckling is a baby duck, and it grows into a duck.', show: { kind: 'life', show: 'row.chick.hen.duckling.duck' } },
+        { say: 'Plants are living things too. A seed in the soil gets water, and a little plant comes up. This seed grows up, up, up into a tall sunflower!', show: { kind: 'life', show: 'then.seed.sunflower' } },
+        { say: 'People grow too. A baby grows, year after year, into a grown-up.', show: { kind: 'life', show: 'then.baby.grownup' } },
+        { say: 'Look at this toy car. It is not a living thing, so it stays the same size. The ball and the teddy bear do not grow at all.', show: { kind: 'life', show: 'row.toycar.ball.teddy' } },
+        // The into kind and the from kind, each in its bank's own words with the answer next.
+        { say: 'What will the kitten grow into? The cat! And what will the puppy grow into? The dog!', show: { kind: 'life', show: 'row.kitten.cat.puppy.dog' } },
+        { say: 'Which one was the hen when it was little? The chick! And which one was the sunflower when it was little? The seed!', show: { kind: 'life', show: 'row.chick.hen.seed.sunflower' } },
+        { say: 'Camila\'s aunt was a baby once, long ago. Which one was the grown-up when she was little? The baby! Every grown-up was a baby once.', show: { kind: 'life', show: 'row.baby.grownup' } },
+        // The who kind, both ways, over two kinds of animal.
+        { say: 'Look at the puppy and the cat. Which one is the baby? The puppy, which is still little and has lots of growing to do! Which one is all grown up? The cat!', show: { kind: 'life', show: 'row.puppy.cat' } },
+        // The told kind, both ways.
+        { say: 'Listen. The kitten ate, and it slept, and it grew and grew. Which picture shows it now? The cat! Which picture shows it before it grew? The kitten!', show: { kind: 'life', show: 'row.kitten.cat' } },
+        { say: 'Listen. The seed was in the soil. Rain fell, the sun shone, and it grew and grew. Which picture shows it now? The sunflower, tall and bright in the garden!', show: { kind: 'life', show: 'row.seed.sunflower' } },
+        // The yes or no kind: what grows, what stays the same size, and what a little one grows into.
+        { say: 'Does the chick grow? Yes! Does the chick stay the same size? No! The chick is a living thing, and it grows bigger.', show: { kind: 'life', show: 'chick' } },
+        { say: 'Does the ball grow? No! Does the ball stay the same size? Yes! The ball is not a living thing.', show: { kind: 'life', show: 'ball' } },
+        { say: 'Will the puppy grow into a dog? Yes! Will the puppy grow into a hen? No! The puppy grows into a dog.', show: { kind: 'life', show: 'puppy' } },
+        { say: 'Now you try, with your grown-up. Look for something near you that grows, such as a plant, a pet or you!', show: null },
+        { say: 'Living things start small, and they grow bigger. The kitten grows into a cat!', show: { kind: 'life', show: 'then.kitten.cat' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.2 (explores how living organisms change and grow.), in part, since the lesson teaches that living things start small and grow bigger, and what seven of them grow into, a kitten into a cat, a puppy into a dog, a calf into a cow, a chick into a hen, a duckling into a duck, a seed into a sunflower and a baby into a grown-up, while a toy car, a ball and a teddy bear, which are not living things, stay the same size, and asks the child what a little one will grow into, which little one a grown one was, which of two is the baby and which is all grown up, which picture shows a living thing now or before it grew after a story heard, and yes or no about what grows, what stays the same size and what a little one will grow into, with a turn of the child\'s own to look for something that grows with a grown-up, while the child\'s own exploring of real living things as they change and grow, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes living things before and after they grow by sight, while the other senses, the simple descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-grow-into', 'p3-grow-from', 'p3-grow-who', 'p3-grow-told', 'p3-grow-yesno'],
+  },
+  // Care for a living thing (pass OO, engineer EA5; TEA's 2027 recommendations, PK3 VI.C.3, "explores caring for plants or animals with adult
+  // support.", in part, with Head Start's P-SCI 1 at 36 to 48 months, in part; the lead's brief, engineer EA5's words). In plain terms: a pet
+  // or a plant that lives with people needs our help, and a three-year-old learns what help: water for a plant whose soil is dry, food and
+  // clean water for a dog, a cat or a rabbit, a soft hand, a quiet place to sleep, and washing our hands after, with a grown-up each time. A
+  // toy needs no food and no water. It agrees with kindergarten's What a plant needs (a plant needs water, and its roots drink it up) and
+  // with Living or not living, and it leaves what is living, and the four needs with their names, to pre-K 4 (What living things need).
+  // Safety, each on a line a child hears: ask a grown-up before touching an animal, never touch one we do not know, never pet one while it
+  // eats or sleeps, and a grown-up picks a pet's food (no line names a food). No line asks for a pet or a yard: the dog is a neighbor's, the
+  // rabbit a class's, the plant stands on a windowsill. No animal is shown hungry or hurt: a need is an empty bowl or a dry pot. Every answer
+  // is read from the OO5 block (oo5Facts, OO5_NEED_ROWS, OO5_TOLD), never written per question, and the lesson models each way its banks ask
+  // with the answer next. The child's own caring, with a grown-up, which the app cannot see, waits (EARMARKS E12), and the turn asks for it.
+  // Laila and her big brother Nasir, new names read against every early-years name by letters and sound, water a plant with their mom in the
+  // painting, P274, on the first line. The turn, line 18, shows no picture; every other line shows what it names, drawn by OO5Needs (kind
+  // needs) in src/ui.jsx.
+  {
+    id: 'care-for-a-living-thing',
+    skill: 'Living things',
+    order: 51,
+    requiresWhy: 'Care for a living thing says what a plant and a pet need from us in its own lines, so it needs no lesson first.',
+    title: 'Care for a living thing',
+    tagline: 'Water, food, a soft hand and a quiet bed',
+    lesson: {
+      paragraphs: ['Plants and pets that live with people need our help. A grown-up helps us each time.',
+        'When a plant\'s soil is dry, the plant droops, because it needs water. Give it water, and soon it stands up tall.',
+        'A dog, a cat or a rabbit needs food and clean water, so an empty food bowl means it needs food, and an empty water bowl means it needs water. A grown-up picks the right food for a pet. When a pet is sleepy, it needs a soft bed in a quiet place.',
+        'Pet an animal with a soft, gentle hand, and ask a grown-up first. Never touch an animal you do not know, and never pet one while it eats or sleeps. Wash your hands after.',
+        'A toy is not like a real pet. A toy dog needs no food and no water.'],
+      keyIdea: 'Plants need water, and pets need food, water, a soft hand and a quiet bed. A grown-up helps us each time.',
+      example: { kind: 'needs', show: 'plant.pour', caption: 'A plant needs water, so we water it.' },
+      // P274 paints Laila watering the plant on the sill with Nasir and their mom, on the first line, which names all three (docs/ART-REQUESTS.md).
+      // Until it is painted, the line's drawing of the plant getting water shows.
+      pictures: [{ serial: 'P274', alt: 'A small girl with a dark brown pixie cut held by a yellow clip and olive skin in a turquoise t-shirt, holding a little green watering can in both hands and watering a leafy plant in a clay pot on a low windowsill, her big brother standing on her other side with one hand under the can, a boy about nine with thick wavy dark brown hair and olive skin in a mustard-yellow shirt, her mom kneeling right beside her, a woman with her dark hair under a rose-pink headscarf and olive skin in a navy-blue blouse, all three smiling', step: 0 }],
+      script: [
+        { say: 'Laila, her big brother Nasir and their mom water the plant. A plant that lives with us needs our help, and a grown-up helps us each time!', show: { kind: 'needs', show: 'plant.pour' } },
+        { say: 'When the soil is dry, the plant droops. What does the plant need now? The water! When it gets water, we wait, and soon the plant stands up tall.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'plant.dry' }, b: { kind: 'needs', show: 'plant.wet' } } },
+        { say: 'A neighbor\'s dog needs help too. We put the dog\'s food in the orange bowl, and clean water in the blue bowl.', show: { kind: 'needs', show: 'dog.full' } },
+        // The need kind, its three answers in its bank's own words, each with its answer next (the plant's is on line 2).
+        { say: 'Look, the orange food bowl is empty! What does the dog need now? The food! A grown-up picks the right food for a pet.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'dog.nofood' }, b: { kind: 'needs', show: 'scoop' } } },
+        { say: 'Look, the blue water bowl is empty! What does the cat need now? The water, clean and cool!', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'cat.nowater' }, b: { kind: 'needs', show: 'jug' } } },
+        { say: 'The class rabbit is sleepy, and both bowls are full. What does the rabbit need now? The soft bed, in a quiet place!', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'rabbit.sleepy' }, b: { kind: 'needs', show: 'bed' } } },
+        { say: 'Pet the dog with a soft, gentle hand. Ask a grown-up first, each time, and never touch an animal you do not know.', show: { kind: 'needs', show: 'dog.pet' } },
+        // The gentle kind, both ways, asleep and eating.
+        { say: 'Which cat can we pet, if a grown-up says yes? The cat that is awake! The other cat is asleep, so let it sleep.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'cat.awake' }, b: { kind: 'needs', show: 'cat.asleep' } } },
+        { say: 'Which dog do we leave alone now? The dog that is eating! We never pet a dog while it eats.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'dog.eating' }, b: { kind: 'needs', show: 'dog.awake' } } },
+        { say: 'After we help a plant or a pet, we wash our hands with soap.', show: { kind: 'needs', show: 'wash' } },
+        // The which kind, both ways, with each toy beside a living thing.
+        { say: 'Which one needs food or water? The dog! The toy dog is a toy with wheels, so it does not eat or drink.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'dog.awake' }, b: { kind: 'needs', show: 'toydog' } } },
+        { say: 'Which one needs no food and no water? The teddy bear! It is a toy, but the rabbit eats food, and it drinks water.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'rabbit.awake' }, b: { kind: 'needs', show: 'teddy' } } },
+        // The yes or no kind, its three ways.
+        { say: 'Does the dog need food now? No! The orange food bowl is full of food. Does the dog need water now? Yes! The blue water bowl is empty, with no water in it.', show: { kind: 'needs', show: 'dog.nowater' } },
+        { say: 'Does the plant need water now? No! Is the soil in the pot wet? Yes! The soil is dark and wet, so the plant stands up tall.', show: { kind: 'needs', show: 'plant.wet' } },
+        { say: 'Look at the cat. Does this need food or water? Yes! A cat needs food to eat and water to drink. Look at the ball. Does this need food or water? No, a ball needs no food and no water at all! Is this a toy to play with? Yes! A ball is a toy, so it does not eat or drink.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'cat.awake' }, b: { kind: 'needs', show: 'ball' } } },
+        // The told kind: what fills a bowl and what empties it, and a plant with no water.
+        { say: 'Listen. The rabbit eats all its food. Which picture shows the food bowl now? The empty bowl! The food is all gone, so the rabbit needs food again.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'rabbit.full' }, b: { kind: 'needs', show: 'rabbit.nofood' } } },
+        { say: 'Listen. Nobody waters the plant for many days. Which picture shows the plant now? The dry plant! It droops, and we can help it.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'plant.wet' }, b: { kind: 'needs', show: 'plant.dry' } } },
+        { say: 'Now you try, with your grown-up. Find a plant and feel its soil, to see if it is dry or wet. If it is dry, give it water. Then wash your hands!', show: null },
+        { say: 'We give a plant water, and we give a cat food, water and a quiet place to sleep. A grown-up helps us each time.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'plant.pour' }, b: { kind: 'needs', show: 'cat.full' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (explores caring for plants or animals with adult support.), in part, since the lesson teaches what a plant and a pet that live with people need from us, water for a plant whose soil is dry, food and clean water for a dog, a cat or a rabbit whose bowl is empty, a soft bed in a quiet place for a sleepy one, and a soft, gentle hand, with a grown-up each time, that we ask a grown-up first, never touch an animal we do not know, never pet one while it eats or sleeps, and wash our hands after, and that a toy needs no food and no water, and asks the child what a pet or a plant needs now, which pet we can pet and which we leave alone, which one needs food or water and which needs none, yes or no about a need, and which picture shows a bowl or a plant after a story heard, with a turn of the child\'s own to feel a plant\'s soil with a grown-up and water it when it is dry, while the child\'s own caring for a plant or an animal with a grown-up, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, a plant dry and wet and a pet beside a full or an empty bowl, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-care-need', 'p3-care-gentle', 'p3-care-which', 'p3-care-yesno', 'p3-care-told'],
+  },
+  // Rocks, soil, sand and water (pass OO, engineer EB1; VI.D.1 of the 2027 recommendations, the lead's outline, engineer EB1's words). In plain
+  // terms: four things a child meets outside, and what looking and touching tell about each: a rock is hard and stays in one piece, soil is
+  // brown and crumbly, sand is made of tiny grains, and water is wet and pours. Dry sand pours too, a little like water; water and soil make
+  // mud, and the sun dries it again. It names each one and leaves what each one is good for to pre-K 4 (What the Earth gives us) and kinds
+  // of rocks to kindergarten (Looking at rocks). Soil is called brown and crumbly, never dark, since a dark, wet soil is what Care for a
+  // living thing shows for soil that has water. Safety, each on a line a child hears: a rock as big as your hand, never a tiny one; nothing
+  // is tasted; sand stays low and is never thrown; a grown-up beside us near water; hands washed after. Every answer is read from the OO6
+  // block (oo6Facts, OO6_FEEL, OO6_TOLD), never written per question, and the lesson models each way its banks ask with the answer next. The
+  // child's own exploring of the real ones, which the app cannot see, waits (EARMARKS E12), and the turn asks for it. Cyrus, a new name read
+  // against every early-years name by letters and sound, holds a rock beside his dad in the painting, P276, on the first line. The turn
+  // shows no picture; every other line shows what it names, drawn by OO6Earth (kind earth) in src/ui.jsx.
+  {
+    id: 'rocks-soil-sand-water',
+    skill: 'Our Earth',
+    order: 52,
+    requiresWhy: 'Rocks, soil, sand and water names each one and says how it feels in its own lines, so it needs no lesson first.',
+    title: 'Rocks, soil, sand and water',
+    tagline: 'Hard, crumbly, grainy and wet',
+    lesson: {
+      paragraphs: ['Rocks, soil, sand and water all come from our Earth. We look, touch, listen and smell to find out about them, and we never taste them.',
+        'A rock feels hard, and it stays in one piece. Soil is often brown, and it breaks into crumbs. Sand is made of lots of tiny grains. Water is wet and clear.',
+        'Water pours from a pail, and it splashes all over when it lands. Dry sand pours too, a little like water. A rock does not pour.',
+        'Water and soil make mud. When the sun shines on something wet, it dries.',
+        'Pick a rock as big as your hand, never a tiny one. Keep sand down low, stay beside a grown-up near water, and wash your hands after.'],
+      keyIdea: 'A rock is hard, soil is crumbly, sand is made of tiny grains, and water is wet.',
+      example: { kind: 'earth', show: 'set.rock.soil.sand.water', caption: 'A rock, soil, sand and water all come from our Earth.' },
+      // P276 paints Cyrus holding a big rock at the edge of a pond with his dad, soil and sand in front of them, on the first line, which names all
+      // four (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four tubs shows.
+      pictures: [{ serial: 'P276', alt: 'A small boy with feathery ginger hair to his eyebrows and fair skin with freckles in a lemon-yellow t-shirt, crouching at the sandy edge of a calm, shallow pond and holding a smooth gray rock bigger than his hand in both hands, his dad crouching right beside him with an arm around his back, a man with wispy ginger hair, a trimmed beard and fair skin in a forest-green shirt, a patch of bare brown soil and a patch of pale sand on the ground in front of them and the clear water behind, both smiling', step: 0 }],
+      script: [
+        { say: 'Cyrus and his dad find four things outside: a rock, soil, sand and water. They all come from our Earth! We look, touch, listen and smell to find out about them, and we never taste them.', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
+        // The which kind, the dry ones and then the wet ones, each with its answer next.
+        { say: 'Which one is the soil? The brown one! Some people call it dirt, and this soil is dry. Which one is the sand? The pale one, and it is dry too!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'sand' } } },
+        // The touch kind, each way of asking.
+        { say: 'Which one feels hard? The rock! It stays the same when we squeeze it, and it is one gray piece. Pick a rock as big as your hand, never a tiny one.', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Which one feels crumbly? The soil! It is soft, and it breaks into crumbs when we squeeze it. The rock is hard, so it does not break into crumbs.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'soil' } } },
+        { say: 'Which one feels like tiny grains? The sand! It is made of lots of tiny grains, so it is soft and loose. Which one feels wet? The water! It is clear, and it runs and drips from our fingers.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
+        // The pour kind, both ways.
+        { say: 'Which one pours from a pail? The water! It pours out, and it splashes when it lands. Dry sand pours too, a little like water. A grown-up stays right beside us near water.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.water' }, b: { kind: 'earth', show: 'tip.sand' } } },
+        { say: 'Which one does not pour? The rock! It comes out of a pail in one piece. The sand pours out in a stream of tiny grains.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'tip.rock' }, b: { kind: 'earth', show: 'tip.sand' } } },
+        // The told kind: what water does, and what the sun does after it.
+        { say: 'Listen. Cyrus pours water on the soil. Which picture shows the soil now? The mud, dark brown and wet, because water and soil make mud!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'mud' } } },
+        { say: 'Listen. The sun shines on the wet sand all day. Which picture shows the sand now? The dry sand, because the warm sun dried it! Listen. The sun shines on the dry sand all day. Which picture shows the sand now? The dry sand, because it was dry already!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'sand' } } },
+        { say: 'Listen. Rain falls on the rock. Which picture shows the rock now? The wet rock, shiny now, and it is still hard! When more rain falls, the rock stays wet. When no rain falls for many days, the rock is dry again.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'rock' }, b: { kind: 'earth', show: 'wetrock' } } },
+        { say: 'Which one is the wet sand? The tan one, and wet sand sticks together! Which one is the mud? The dark brown one, and mud is muddy soil!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'mud' }, b: { kind: 'earth', show: 'wetsand' } } },
+        { say: 'Listen. Cyrus closes his eyes and touches one. It is dry, and he feels lots of tiny grains. What is he touching? The sand, all dry and loose in his hand, not hard like a rock!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'rock' } } },
+        // The yes or no kind, its three ways.
+        { say: 'Is this a rock? Yes! It is gray, and it is all one piece. Does this feel hard? Yes! Does this pour? No, a rock stays in one piece, even when we tip the pail.', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Is this sand? No! It is brown and dry, like the soil in a garden. Does this feel crumbly? Yes! Does this feel wet? No, this soil is dry, because no rain fell on it.', show: { kind: 'earth', show: 'soil' } },
+        { say: 'Is this water? Yes! It is clear, so we can see right through it. Does this pour? Yes! Does this stay in one piece? No, water pours, and it splashes all over.', show: { kind: 'earth', show: 'water' } },
+        { say: 'Now you try, with your grown-up. Find a rock bigger than your hand, some soil or some sand. How does it look, feel and smell? Then wash your hands!', show: null },
+        { say: 'Rocks are hard, soil is crumbly, sand is made of tiny grains, and water is wet. We keep sand down low and never throw it, so it stays out of our eyes.', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.1 (explores earth materials such as rocks, soil, sand, and water through their senses.), in part, since the lesson shows a rock, soil, sand and water and says how each one looks and feels, hard, crumbly, made of tiny grains or wet, which ones pour and which one stays in one piece, that water and soil make mud and that the sun dries what is wet, with its care, a rock as big as a hand and never a tiny one, nothing tasted, sand kept down low, a grown-up beside us near water and hands washed after, and asks the child which one is which, how one feels, which one pours, which picture shows one after the rain or the sun, changed or just as it was, and yes or no about each, with a turn of the child\'s own to look at, feel and smell one with a grown-up, while the child\'s own exploring of the real ones through the senses, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, four materials dry and wet and says what touch would tell, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-earth-which', 'p3-earth-touch', 'p3-earth-pour', 'p3-earth-wet', 'p3-earth-yesno'],
+  },
+  // Care for the outdoors (pass OO, engineer EB2; TEA's 2027 recommendations, PK3 VI.D.4, "explores ways to care for the environment with
+  // support.", in part, with Head Start's P-SCI 1 at 36 to 48 months, in part; the lead's brief, engineer EB2's words). In plain terms:
+  // caring for the outdoors is helping to keep it clean and safe, and a three-year-old learns how, with a grown-up each time: trash goes in
+  // the trash can, the water is turned off when we are done, dry flowers get water, and flowers and nests stay where they are. It agrees
+  // with Clean-up time (every thing has a place it goes) and with Care for a living thing (a dry plant needs water, and hands are washed
+  // after). Safety, each on a line a child hears: ask a grown-up before touching trash, pick up only paper and big clean things, never
+  // touch broken glass or a sharp tin can, tell a grown-up, and wash hands after. The wind drops the trash here, and no line scolds anyone, or
+  // says a family does wrong. Every answer is read from the OO7 block (OO7_CARING, OO7_BELONG, OO7_NEXT, OO7_TOLD), never written per
+  // question, and the lesson models each way its banks ask with the answer next. The child's own exploring outdoors with a grown-up, which
+  // the app cannot see, waits (EARMARKS E12), and the turn asks for it. Olive and her grandma, a new name read against every early-years
+  // name by letters and sound, put a paper in a park's trash can in the painting, P278, on the first line. The turn, line 17, shows no
+  // picture; every other line shows what it names, drawn by OO7Care (kind care) in src/ui.jsx.
+  {
+    id: 'care-for-the-outdoors',
+    skill: 'Our Earth',
+    order: 53,
+    requiresWhy: 'Care for the outdoors shows each way to help in its own lines, so it needs no lesson first.',
+    title: 'Care for the outdoors',
+    tagline: 'Trash in the can, water off, nests left alone',
+    lesson: {
+      paragraphs: ['Caring for the outdoors means helping to keep it clean and safe. A grown-up helps us each time.',
+        'Paper, a paper cup or a paper napkin is trash when we are done with it, and trash belongs in the trash can. Ask a grown-up before you touch trash. Never touch broken glass or a sharp tin can, and wash your hands after.',
+        'When we are done with the water, we turn it off, so no clean water is wasted. Dry flowers droop, and they need water.',
+        'Flowers in the park belong where they grow, and a nest belongs in its tree. We look, and we leave them there.'],
+      keyIdea: 'Trash goes in the trash can, the water goes off when we are done, and flowers and nests stay where they are.',
+      example: { kind: 'care', show: 'act.can', caption: 'The paper goes in the trash can.' },
+      // P278 paints Olive putting a paper in the park's trash can with her grandma right beside her, on the first line, which names all of it
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of a hand putting paper in a trash can shows.
+      pictures: [{ serial: 'P278', alt: 'A small girl with light brown hair in two low loops tied with blue ribbons and light brown skin in a marigold-yellow jacket, putting one crumpled piece of paper into the open top of a green trash can in a park, her grandma standing right beside her with one hand on her shoulder, a woman with gray hair in a chin-length bob and light brown skin in a raspberry-pink cardigan, both smiling', step: 0 }],
+      script: [
+        { say: 'Olive and her grandma are in the park, and the paper goes in the trash can. Is this caring for the outdoors? Yes! Caring means we help keep it clean and safe.', show: { kind: 'care', show: 'act.can' } },
+        // The which kind, both ways, over one pair.
+        { say: 'Which picture needs our help? The grass with paper on it, since nobody is helping here yet! Which picture shows caring for the outdoors? The paper going in the trash can, because someone is helping already!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'grass.paper' }, b: { kind: 'care', show: 'act.can' } } },
+        // The where kind, its four places, each with its answer next.
+        { say: 'When we are done with a paper cup or a paper napkin, it is trash. Where does the paper cup belong? In the trash can!', show: { kind: 'care', show: 'cup+napkin+can' } },
+        // Safety, and the yes or no kind on what is okay to pick up.
+        { say: 'Ask a grown-up before you touch trash. Is this okay to pick up with a grown-up? Yes! Paper is not sharp, and a paper cup is not sharp.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'paper' }, b: { kind: 'care', show: 'cup' } } },
+        { say: 'Is this too sharp to touch? Yes! Broken glass is sharp, and so is this sharp tin can. Never touch them, and tell a grown-up.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'glass' }, b: { kind: 'care', show: 'tin' } } },
+        // The next kind, its five acts (putting trash in the can is on line 1).
+        { say: 'Listen. Olive and Grandma put the trash in the trash can, and the grass is clean. What do they do next? Wash their hands with soap! We wash after we dig in the soil too, since trash and soil can make our hands dirty.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'grass.clean' }, b: { kind: 'care', show: 'act.wash' } } },
+        { say: 'Listen. Olive and Grandma are done washing their hands, and the water is still running. What do they do next? Turn the water off, so no clean water is wasted!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'tap.on' }, b: { kind: 'care', show: 'act.off' } } },
+        { say: 'Listen. No rain fell for many days, so the flowers are dry, and Olive and Grandma see them droop. What do they do next? Give the flowers water! When the flowers get water, they stand up tall.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'flower.dry' }, b: { kind: 'care', show: 'act.water' } } },
+        { say: 'Listen. Olive and Grandma find a nest in the tree. What do they do next? Look, and leave it there! That is caring too, because a nest is a home for a bird and its eggs.', show: { kind: 'care', show: 'nest+nest.tree+act.look' } },
+        { say: 'Is the nest where it belongs? No, because a hand takes it away from the tree! Did someone take the nest? Yes! Where does the nest belong? In the tree, and the squirrel runs up the tree too!', show: { kind: 'care', show: 'nest.hand+squirrel+tree' } },
+        { say: 'Pretty flowers and a little plant grow in the park garden, where everyone can look at them. Where do the flowers belong? In the garden! We do not pick them, and nobody digs them up.', show: { kind: 'care', show: 'flowers+plant+garden' } },
+        { say: 'Did someone pick a flower? Yes, and now it is on the ground. Are the flowers where they belong? No, not this one!', show: { kind: 'care', show: 'flower.picked' } },
+        { say: 'When we play outside, our toys go home with us again. Where does the ball belong? In the toy box, and so does the toy car!', show: { kind: 'care', show: 'ball+toycar+toybox' } },
+        // The yes or no kind on the grass and the water, and the told kind, each way.
+        { say: 'Listen. The wind blows a paper cup onto the grass. Is the grass clean? No, because a paper cup is on the grass where it does not belong! Is there trash on the grass? Yes! Does this need our help? Yes, so we put the paper cup in the trash can!', show: { kind: 'care', show: 'grass.cup' } },
+        { say: 'Listen. Olive turns the water off. Which picture shows the water now? This one, where not even a drop of water comes out! Is the water running? No! Is the water off? Yes, so no clean water is wasted!', show: { kind: 'care', show: 'tap.off' } },
+        { say: 'Listen. Olive gives the dry flowers water, and we wait. Which picture shows the flowers now? The tall ones! The flowers got water, so they stand up tall.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'flower.dry' }, b: { kind: 'care', show: 'flower.grow' } } },
+        { say: 'Now you try, with your grown-up. Go outside, or look out of a window. Find one way to help, like putting a paper in the trash can. Then wash your hands!', show: null },
+        { say: 'We put trash in the trash can, and we turn the water off. We leave the flowers growing and the nest in its tree. That is caring for the outdoors!', show: { kind: 'care', show: 'act.can+act.off+nest.tree' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.4 (explores ways to care for the environment with support.), in part, since the lesson teaches ways to care for the outdoors, with a grown-up each time, trash put in the trash can, the water turned off when we are done, dry flowers given water, and flowers and a nest left where they are, that paper and a paper cup are okay to pick up with a grown-up while broken glass and a sharp tin can are never touched, and that hands are washed after, and asks the child which picture shows caring and which needs our help, where a thing belongs, what to do next, yes or no about a place outdoors, and which picture shows it after a story heard, with a turn of the child\'s own to find one way to help with a grown-up, while the child\'s own exploring of ways to care for the outdoors with a grown-up, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, a place outdoors that needs our help and the same place cared for, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-out-which', 'p3-out-where', 'p3-out-next', 'p3-out-yesno', 'p3-out-told'],
+  },
+  // What can we build with? (pass OO, engineer EB3; TEA's 2027 recommendations, PK3 VI.E.1, "explores a variety of materials to build or
+  // create.", in part, with Head Start's P-SCI 1 at 36 to 48 months, in part; the lead's brief, engineer EB3's words). In plain terms: five
+  // things a three-year-old has at home or in class each do something of their own, and that is what we build with them. A block is hard and
+  // stacks up tall, a cardboard box is stiff and makes a house to sit in, paper is thin and bends and folds, play dough is soft and changes
+  // shape when we press it, and a blanket is soft and goes over two chairs for a tent. It leaves tools and jobs to pre-K 4 (Tools to build
+  // with), the names of the block's and the box's shapes to the shapes lessons, and planning first to kindergarten (Ask, plan, build). Safety,
+  // on the lines a child hears: play dough is for hands and never for mouths, the blanket goes over the chairs with a grown-up, and nothing
+  // drawn is small. Every answer is read from the OO8 block (OO8_MADE, OO8_SETS3, OO8_PAIRS3, OO8_NOW), never written per question, and each way
+  // its banks ask is modeled on a line with the answer next. Since round one's fixes (fixer FB2) one bank asks what happens to a tower, a wall
+  // or a tent made of a thing, since what a thing is like decides what it can do; it took the place of one that asked what a thing is made of
+  // the other way round. The child's own building, which the app cannot see, waits (EARMARKS E12), and the turn asks for it with a grown-up.
+  // Bronwyn and her uncle, a name no early-years course has, build in the painting, P280, on the first line (she was Zadie, the girl of Babies
+  // grow up's story, until the fixes). The turn, line 17, shows no picture; every other line shows what it names, drawn by OO8Craft (kind
+  // craft) in src/ui.jsx.
+  {
+    id: 'what-can-we-build-with',
+    skill: 'Building',
+    order: 54,
+    requiresWhy: 'What can we build with? says what blocks, boxes, paper, play dough and a blanket can do in its own lines, so it needs no lesson first.',
+    title: 'What can we build with?',
+    tagline: 'Blocks, boxes, paper, play dough and a blanket',
+    lesson: {
+      paragraphs: ['We can build with many things, and each one can do something different.',
+        'A wooden block is hard. It does not bend, and blocks stack up into a tall tower. A cardboard box is stiff, and it keeps its shape, so a big one makes a house to sit in.',
+        'Paper is thin. It bends and folds, so it makes a fan or a crown. Play dough is soft, and it changes shape when we press it, so it makes a snail or a bowl. Play dough is for hands, never for mouths.',
+        'A blanket is soft, and it bends. Put it over two chairs with a grown-up, and it makes a tent.',
+        'What a thing is like tells us what it can do. A tall tower of blocks stands up. A tall sheet of paper bends over, and a tall tower of play dough squishes down.'],
+      keyIdea: 'Blocks stack up tall, a box keeps its shape, paper bends and folds, play dough changes shape, and a blanket makes a tent.',
+      example: { kind: 'craft', show: 'row.block.tower', caption: 'Blocks are hard, so they stack up into a tower.' },
+      // P280 paints Bronwyn and her uncle with all five on the rug, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's
+      // drawing of the blocks', the boxes', the paper's and the blanket's shows.
+      pictures: [{ serial: 'P280', alt: 'A small girl with black hair rolled into two little side swirls and warm brown skin in a coral-pink jumper dress, kneeling on a living room rug and setting one big wooden block on top of a tower of three big wooden blocks, her uncle kneeling right beside her with one hand beside the tower, a man with black hair slicked back, a thick black beard and warm brown skin in an olive-green sweater, a big open cardboard box, two sheets of plain paper, a lump of purple play dough on a tray and a folded blue blanket on the rug near them, both smiling', step: 0 }],
+      script: [
+        { say: 'Bronwyn and her uncle build with a block, a box, paper and a blanket. They build with play dough too, down on the rug. What can each one do?', show: { kind: 'craft', show: 'row.block.box.paper.blanket' } },
+        { say: 'A wooden block is hard. It does not bend, and it keeps its shape. Blocks stack up into a tall tower, or go side by side in a long wall.', show: { kind: 'craft', show: 'row.block.tower.wall' } },
+        { say: 'A box is stiff, and it keeps its shape. One big box makes a little house to sit in. Boxes in a row make a long train for a teddy bear!', show: { kind: 'craft', show: 'row.box.house.train' } },
+        { say: 'Paper is thin, so it bends and folds. Fold it, and we make a fan. Bend it around a head, and we make a crown.', show: { kind: 'craft', show: 'row.paper.fan.crown' } },
+        { say: 'Play dough is soft. Press it with your fingers, and it changes shape! Roll it and press it, and it makes a snail or a bowl. Play dough is for hands, never for mouths.', show: { kind: 'craft', show: 'row.dough.snail.bowl' } },
+        { say: 'A blanket is big and soft, and it bends and folds. With a grown-up, it goes over two chairs and makes a tent. Fold it, and it makes a cozy bed.', show: { kind: 'craft', show: 'row.blanket.tent.bed' } },
+        // The made kind, two of its answers, each with its answer next.
+        { say: 'What is the tower made of? The blocks! They are stacked up tall, one on top of another. What is the fan made of? The paper! See, it folds back and forth, over and over.', show: { kind: 'craft', show: 'row.tower.block.fan.paper' } },
+        // The can kind, each of its three ways of asking.
+        { say: 'Which one bends? The paper! It is thin, so it bends and folds. Which one is good for a tall tower? The block! A block is hard, and blocks stack up tall.', show: { kind: 'craft', show: 'row.paperb.blockb' } },
+        { say: 'Which one changes shape when we press it? The play dough! It is soft, and fingers press into it. Which one stacks up tall? The box! A box is stiff, and it keeps its shape. Boxes stack up tall, like blocks.', show: { kind: 'craft', show: 'row.doughb.boxb.boxc.blockc' } },
+        // The now kind: what happens to a tower, a wall and a tent, each a question of its bank with its answer next.
+        { say: 'Listen. Bronwyn stands a sheet of paper up for a tall tower, and she lets go. Which picture shows the tower now? The tower bent over! Paper is thin, so a tall sheet of paper bends over. Play dough is soft and sticky, so it squishes down. A tall tower of blocks stands up.', show: { kind: 'craft', show: 'row.tallup.tallbent.tallsquish' } },
+        { say: 'Listen. Bronwyn makes a wall out of a blanket. Which picture shows the wall now? The wall bent over! The blanket is soft, and it flops over. A wall of blocks stands up.', show: { kind: 'craft', show: 'row.stands.bent' } },
+        // The need kind, then the tent made of the wrong thing.
+        { say: 'Bronwyn wants to make a tent over two chairs. Which one does she need? The blanket! It is big and soft, so it goes over both chairs. The paper and the play dough are too small to go over two chairs.', show: { kind: 'craft', show: 'row.blanketc.paperc.doughc' } },
+        { say: 'Listen. Bronwyn makes a tent out of paper. Which picture shows the tent now? The tent down on the floor! It fell down, because paper is too small to go over two chairs. A tent made of a blanket stays up.', show: { kind: 'craft', show: 'row.tentup.tentdown' } },
+        // The yes or no kind, its two ways.
+        { say: 'Does this bend? Yes! A blanket is soft, and it bends. Is this good for a tall tower? No! The blanket is soft, and it flops over.', show: { kind: 'craft', show: 'blanket' } },
+        { say: 'Does this change shape when we press it? Yes! Play dough is soft, and fingers press into it. Does this stack up tall? No! The play dough is soft, and it squishes down.', show: { kind: 'craft', show: 'dough' } },
+        { say: 'Is this made of boxes? Yes! We see its stiff cardboard boxes, one after another. Is this made of play dough? No! The train is made of boxes, all in a row.', show: { kind: 'craft', show: 'train' } },
+        { say: 'Now you try, with your grown-up. Find a box, some paper or a blanket. What can it do? Build something with it, and tell what it is made of!', show: null },
+        { say: 'Blocks make a tower, a box makes a house, paper makes a fan, and a blanket makes a tent. We pick the one that can do the job!', show: { kind: 'craft', show: 'row.tower.house.fan.tent' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.1 (explores a variety of materials to build or create.), in part, since the lesson teaches what five materials a child builds with can do, a block that is hard, does not bend and stacks up tall, a cardboard box that is stiff and keeps its shape, paper that is thin and bends and folds, play dough that changes shape when we press it, and a blanket that is soft and goes over two chairs, and two things made of each, and asks the child what a thing is made of, which one bends, which one is good for a tall tower, which one changes shape when we press it, which one Bronwyn needs for what she wants to make, which picture shows a tower, a wall or a tent made of a thing that fits or one that does not, and yes or no about what one can do and what a thing is made of, with a turn of the child\'s own to build something from a box, paper or a blanket with a grown-up, while the child\'s own exploring and building with real materials, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, what five materials are like and what is made of each, while touch and the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-craft-made', 'p3-craft-can', 'p3-craft-need', 'p3-craft-now', 'p3-craft-yesno'],
+  },
+  // Find a way to fix it (pass OO, engineer EB4; TEA's 2027 recommendations, PK3 VI.E.2, "recognizes problems and explores various
+  // solutions.", in part, with Head Start's P-ATL 9 at 36 to 48 months, in part; the lead's brief, engineer EB4's words). In plain terms: a
+  // problem is something that is not working, and there can be more than one way to fix it, so when one way does not work we try another.
+  // Four problems of a day at home, a ball far under the couch, a tower that fell down, a blanket that slid off two chairs and water spilled
+  // on a table, each met three ways: the problem, a first way that did not work and a second that worked. It agrees with Try again (big
+  // blocks at the bottom hold a tower, and "try another way") and with When it is hard, and a way that does not work is only a reason to
+  // try another. Every answer is read from the OO9 block (OO9_THINGS, OO9_PROBLEMS), never written per question, and the lesson models each
+  // way its banks ask in the bank's own words with the answer next. Safety: nothing is climbed, the books on the chairs are put there by
+  // mom, and the turn, line 17, asks for a grown-up right beside. Wanda, a name no early-years course has, is with her mom in the
+  // painting, P282, on the first line. Line 17 shows no picture; every other line shows what it names, drawn by OO9Fix in src/ui.jsx.
+  {
+    id: 'find-a-way-to-fix-it',
+    skill: 'Building',
+    order: 55,
+    requiresWhy: 'Find a way to fix it says what a problem is, and shows every problem and every way its questions use in its own lines, so it needs no lesson first.',
+    title: 'Find a way to fix it',
+    tagline: 'One way does not work, so try another',
+    lesson: {
+      paragraphs: ['A problem is something that is not working. The ball is far under the couch, and Wanda cannot reach it. That is a problem.',
+        'There can be more than one way to fix a problem. Her hand did not reach the ball. A long tube can reach it, and so can a long broom.',
+        'With a little block at the bottom, the tower tips over. A big block is big and flat, so it can hold the tower up.',
+        'The blanket slides off two chairs. Books are heavy, so they can hold it. When water spills, a paper towel or a sponge soaks it up.',
+        'When one way does not work, try another way, with a grown-up right beside you.'],
+      keyIdea: 'A problem is something that is not working. When one way does not work, try another way.',
+      example: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.first' }, b: { kind: 'fix', show: 'ball.fixed' }, caption: 'Her hand did not reach the ball, so Wanda tried another way, and the long tube reached it.' },
+      // P282 paints Wanda looking at the ball under the couch, her mom right beside her, on the first line, which names them, the ball and
+      // the couch (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the ball under the couch shows.
+      pictures: [{ serial: 'P282', alt: 'A small girl with golden-blond hair to her shoulders under a wide white headband and fair skin in a lilac t-shirt, lying on her tummy on a living room rug and looking at a big red ball far under a couch, her mom kneeling right beside her, a woman with golden-blond hair pinned up in a twist and fair skin in a teal sweater, both looking at the ball and smiling', step: 0 }],
+      script: [
+        { say: 'Wanda is playing with her mom. Oh no, the ball is far under the couch, and Wanda cannot reach it. That is a problem! A problem is something that is not working.', show: { kind: 'fix', show: 'ball.trouble' } },
+        // The yes or no kind over a first way, then the next kind and the worked kind, both ways each.
+        { say: 'First, Wanda tries her hand, and we see it in this picture. Her hand did not reach the ball, so the ball is still under the couch. Did this way work? No! Is there still a problem? Yes!', show: { kind: 'fix', show: 'ball.first' } },
+        { say: 'Wanda tries one way, and the ball is still under the couch. What did she try first? Her hand, but it did not reach the ball! What could she try next? The long tube! That is another way, and it is long, so it can reach the ball.', show: { kind: 'fix', show: 'row.hand.tube' } },
+        { say: 'Wanda tried two ways. Which way worked? The long tube reached the ball, and now the ball is out! Which way did not work? Her hand did not reach the ball.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.fixed' }, b: { kind: 'fix', show: 'ball.first' } } },
+        // The problem kind, both ways.
+        { say: 'Which picture shows a problem? The ball under the couch, where Wanda cannot reach it! Which picture shows the problem fixed? The ball out from under the couch, because the long tube reached it!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'ball.trouble' }, b: { kind: 'fix', show: 'ball.fixed' } } },
+        // The tower, the same shape again: the yes or no kind over the problem, a first way and another.
+        { say: 'Next, Wanda and her mom build a tower, but the tower fell down! Is there a problem here? Yes! Is the problem fixed? No, the tower is down on the floor.', show: { kind: 'fix', show: 'tower.trouble' } },
+        { say: 'Wanda tries the little block at the bottom, and the tower tips over again. What could she try next? The big block! It is big and flat, so it can hold the tower up. But a long tube is round, so the tower would tip over!', show: { kind: 'fix', show: 'row.little.block.tube' } },
+        { say: 'The little block at the bottom did not hold the tower up. But look! The big block at the bottom held the tower up, so now the tower is standing up.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'tower.first' }, b: { kind: 'fix', show: 'tower.fixed' } } },
+        { say: 'Now they make a tent with two chairs. Oh dear, the blanket slid off the chairs, and it is down on the floor. That is a problem!', show: { kind: 'fix', show: 'blanket.trouble' } },
+        { say: 'Wanda puts a sock on the blanket, and the blanket slides off again. The sock is light, so it did not hold the blanket.', show: { kind: 'fix', show: 'blanket.first' } },
+        // The which kind.
+        { say: 'Which one could fix it? The books! They are heavy, so they can hold the blanket. A sock, a tube, a paper towel and a sponge are light, so the blanket would slide off.', show: { kind: 'fix', show: 'row.books.sock.tube.towel.sponge' } },
+        { say: 'Mom puts the books on the chairs, and the books held the blanket. Is the problem fixed? Yes! The blanket stays up on the chairs.', show: { kind: 'fix', show: 'blanket.fixed' } },
+        { say: 'Uh-oh, the water spilled on the table! Wanda tries her hand first. Her hand did not soak up the water, so the water is still on the table.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'spill.trouble' }, b: { kind: 'fix', show: 'spill.first' } } },
+        { say: 'Next, Wanda tries a paper towel. It is soft, and it soaks up water. Did this way work? Yes! The paper towel soaked up the water, and the water is all gone.', show: { kind: 'fix', show: 'spill.fixed' } },
+        // More than one way: the second thing that could fix each problem.
+        { say: 'There can be more than one way to fix a problem! A long broom could reach the ball under the couch, and a sponge could soak up the water.', show: { kind: 'fix', show: 'row.broom.sponge' } },
+        { say: 'The books are big and flat, so they could hold the tower up. The big block is heavy, so it could hold the blanket. But the books and the big block are too short to reach the ball. Books are for reading, so we keep them away from water, because water hurts a book!', show: { kind: 'fix', show: 'row.books.block' } },
+        { say: 'Now you try, with your grown-up right beside you. Build a tower. If it falls down, what could you try next?', show: null },
+        { say: 'A problem is something that is not working. When one way does not work, try another way! The big block held the tower up, so the tower is standing up.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'tower.trouble' }, b: { kind: 'fix', show: 'tower.fixed' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (recognizes problems and explores various solutions.), in part, since the lesson teaches that a problem is something that is not working and that there can be more than one way to fix it, with four problems, a ball far under a couch, a tower that fell down, a blanket that slid off two chairs and water spilled on a table, a way that did not work and two ways that could for each, and asks the child which picture shows a problem and which shows it fixed, which thing could fix it, which way worked and which did not, what was tried first and what could be tried next, and yes or no about a problem and a way, with a turn of the child\'s own to build a tower and try another way if it falls, while the exploring itself, the child\'s own trying of ways to fix a problem of the child\'s own, is the child\'s own, which the app cannot see (EARMARKS E12), and Head Start ELOF Goal P-ATL 9 (demonstrates flexibility in thinking and behavior), whose 36 to 48 month progression reads "Demonstrates flexibility, or the ability to switch gears, in thinking and behavior when prompted by an adult, such as trying a new way to climb a structure when the first attempt does not work.", in part, since the lesson teaches trying another way when the first does not work and asks what could be tried next, while the switching itself is the child\'s own, which the app cannot see (EARMARKS E12).'],
+    generators: ['p3-fixit-problem', 'p3-fixit-which', 'p3-fixit-worked', 'p3-fixit-next', 'p3-fixit-yesno'],
+  },
+  // People I know (pass OO, engineer EC1; TEA's 2027 recommendations, PK3 VII.A.1, "recognizes self and familiar people by stating their own
+  // name, naming others, or identifying self and others in photos.", in part; the lead's brief, engineer EC1's words). In plain terms: Phoebe
+  // is a made child with a little brother, a mom, a grandpa and a teacher, each with a name, a face and hair of their own, and the lesson
+  // teaches that a person is the same person in other clothes and that a picture can show who someone is. The app never asks for the child's
+  // own name, family or photo and has nowhere to keep one: the turn, line 15, asks the child to say or sign a name, and to tell who is in a picture
+  // found or drawn, with a grown-up. Every answer is read
+  // from the OP1 block (OP1_PEOPLE, OP1_SIGN), never written per question, and each way its banks ask is modeled on a line with the answer
+  // next. Phoebe, Benito and Ms. Savita are new names read against every early-years name by their letters. The turn shows no picture; every
+  // other line shows whom it names, drawn by OP1Folk (kind folk) in src/ui.jsx.
+  {
+    id: 'people-i-know',
+    skill: 'My world',
+    order: 56,
+    requiresWhy: 'People I know says the name of everyone its questions ask about in its own lines, so it needs no lesson first.',
+    title: 'People I know',
+    tagline: 'A name, a face and who someone is',
+    lesson: {
+      paragraphs: ['Everyone has a name. Phoebe knows her own name, and she knows the names of the people in her family and at school.',
+        'We can know a person by their face and their hair. New clothes do not change who someone is.',
+        'A picture can show people we know. We can say who is in it, and who is not in it.'],
+      keyIdea: 'Everyone has a name. We know people by their faces and by their names, whatever they wear.',
+      example: { kind: 'folk', show: 'photo.phoebe.benito', caption: 'This picture shows Phoebe and her brother Benito.' },
+      // P284 paints Phoebe waving on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of her shows.
+      pictures: [{ serial: 'P284', alt: 'A small girl with black hair gathered into two round pompoms, one on each side of her head, and medium brown skin in a sunny yellow dress, standing on a living room rug and waving hello with one hand, smiling a big happy smile', step: 0 }],
+      script: [
+        { say: 'This is Phoebe! She has two puffs of hair. Phoebe waves, and she tells you her name. Hello, I am Phoebe!', show: { kind: 'folk', show: 'phoebe' } },
+        { say: 'Phoebe has a little brother. His name is Benito, and he has curly hair.', show: { kind: 'folk', show: 'row.phoebe.benito' } },
+        { say: 'This is Phoebe\'s mom. She is Benito\'s mom too, and she has her hair up in a bun. And this is their grandpa, and he has a white beard.', show: { kind: 'folk', show: 'row.mom.grandpa' } },
+        { say: 'Phoebe knows people at school too! This is her teacher. Her name is Ms. Savita, and she has a long braid.', show: { kind: 'folk', show: 'row.phoebe.teacher' } },
+        // The which kind, asked by a name and by who someone is.
+        { say: 'Which one is Benito? The boy with curly hair! Benito is Phoebe\'s little brother, so when we ask for her little brother, we mean him. Which one is Phoebe\'s little brother? Benito!', show: { kind: 'folk', show: 'row.phoebe.benito' } },
+        { say: 'Which one is Phoebe\'s mom? See her hair, up in a bun, so high on her head! Which one is Phoebe\'s grandpa? See his white beard!', show: { kind: 'folk', show: 'row.phoebe.grandpa.mom' } },
+        // The same person in other clothes, the two colors of each of the five.
+        { say: 'Phoebe was in yellow, and now she is in green. The clothes are different, and she is still Phoebe! See her two puffs of hair.', show: { kind: 'folk', show: 'row.phoebe.phoebeb' } },
+        { say: 'Which one is the same person? Look at the face and the hair, not at the clothes. Grandpa in blue and Grandpa in red are the same person!', show: { kind: 'folk', show: 'row.grandpa.grandpab' } },
+        { say: 'Mom is in green, and then she is in purple. Same mom! Benito is in red, and then he is in yellow. Same Benito!', show: { kind: 'folk', show: 'row.mom.momb.benito.benitob' } },
+        { say: 'Ms. Savita is in purple today, and tomorrow she is in blue. Is she still Ms. Savita? Yes! Look at her long braid, the same as before.', show: { kind: 'folk', show: 'row.teacher.teacherb' } },
+        // The photo kind and the missing kind.
+        { say: 'Look, a picture of two people! Which picture shows Phoebe and her brother Benito? This one!', show: { kind: 'folk', show: 'photo.phoebe.benito' } },
+        { say: 'This picture shows Phoebe\'s mom and grandpa. Who is not in this picture? Benito! He is not in it, and we do not see his curly hair.', show: { kind: 'folk', show: 'photo.mom.grandpa' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this Phoebe\'s teacher? No! This is Phoebe\'s mom, with her hair up in a bun. Is this Phoebe\'s mom? Yes!', show: { kind: 'folk', show: 'momb' } },
+        { say: 'Is Phoebe\'s teacher in this picture? Yes! She is here with Phoebe, side by side, and both of them smile. Is Phoebe\'s grandpa in this picture? No!', show: { kind: 'folk', show: 'photo.phoebe.teacher' } },
+        { say: 'Now you try, with your grown-up. Say or sign your own name, as big as you like! Then find a picture of people you know, or draw one, and tell who is in it.', show: null },
+        { say: 'Here are people Phoebe knows. Benito, Mom, Grandpa and Ms. Savita! Everyone has a name, and we know people by their faces and by their names. Who do you know?', show: { kind: 'folk', show: 'row.benito.mom.grandpa.teacher' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.1 (recognizes self and familiar people by stating their own name, naming others, or identifying self and others in photos.), in part, since the lesson teaches that everyone has a name and that we know a person by the face and the hair whatever they wear, with five people of one made child\'s world, Phoebe, her little brother Benito, her mom, her grandpa and her teacher, Ms. Savita, and asks the child which one is a person by name and by who they are, which one is the same person in other clothes, which picture shows two of them, who is not in a picture, and yes or no about who someone is and who is in a picture, with a turn to say or sign one\'s own name and to tell who is in a picture of people the child knows, found or drawn, with a grown-up, while stating the child\'s own name, naming the people the child knows and finding oneself and them in photos are the child\'s own, which the app never asks for, hears or keeps (EARMARKS E12). The Head Start ELOF names no preschool goal for naming familiar people.'],
+    generators: ['p3-folk-which', 'p3-folk-same', 'p3-folk-photo', 'p3-folk-missing', 'p3-folk-yesno'],
+  },
+  // Things my family does (pass OO, engineer EC1; TEA's 2027 recommendations, PK3 VII.A.2, "recognizes characteristics of family traditions,
+  // cultural influences, and community celebrations, including food, music, and clothing.", in part, with Head Start's P-SE 11 at 36 to 48
+  // months, in part; the lead's brief, engineer EC1's words). In plain terms: Gael's family does some things again and again, and each of its
+  // three days, Saturday supper, Grandma's birthday party and the town's parade, has a food, a music and something to wear. Everything is said of
+  // this one made family only: no religion, no holiday and no people is named, no family is called usual, and what two families do the same and
+  // differently is pre-K 4's (How families celebrate). Every answer is read from OP1_DAY, never written per question, and each way its banks
+  // ask is modeled on a line with the answer next. The turn, line 18, asks about the people who take care of the child, whoever they are, and
+  // shows no picture; every other line shows what it names, drawn by OP1Folk (kind folk) in src/ui.jsx.
+  {
+    id: 'things-my-family-does',
+    skill: 'My world',
+    order: 57,
+    requiresWhy: 'Things my family does says what each day has to eat, to play and to wear in its own lines, so it needs no lesson first.',
+    title: 'Things my family does',
+    tagline: 'Food, music and clothes for special days',
+    lesson: {
+      paragraphs: ['A family does some things again and again. What a family does again and again is called a tradition.',
+        'Every Saturday, Gael\'s family eats empanadas, and Dad wears an apron and plays the guitar. Every year, Grandma has a birthday party with a cake, maracas and a shirt with flowers.',
+        'A town does things again and again too. Every year, Gael\'s town has a parade, with a big soft pretzel, a drum and a tall hat.',
+        'Every family\'s day is a little different, and that is okay.'],
+      keyIdea: 'A family does some things again and again, with food, music and clothes. Every family\'s day is a little different, and that is okay.',
+      example: { kind: 'folk', show: 'row.cake.maracas.shirt', caption: 'Food, music and clothes for Grandma\'s party.' },
+      // P285 paints Gael with his grandma and his dad on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the three shows.
+      pictures: [{ serial: 'P285', alt: 'A small boy with brown hair in soft swoops over his forehead and light brown skin in a teal t-shirt, standing on a kitchen floor between his grandma and his dad and holding their hands, his grandma a woman with gray hair rolled up on top of her head, round glasses and light brown skin in an orange blouse, his dad a man with dark brown hair combed neatly to one side, a trim dark brown beard and light brown skin in a navy-blue shirt, all three smiling', step: 0 }],
+      script: [
+        { say: 'This is Gael. He lives with his grandma and his dad. They are Gael\'s family, and Gael belongs to his family!', show: { kind: 'folk', show: 'row.gael.grandma.dad' } },
+        { say: 'Every Saturday, Gael\'s family eats supper with music. They do it again and again. What a family does again and again is called a tradition.', show: { kind: 'folk', show: 'supper' } },
+        { say: 'On Saturday night they eat empanadas, warm dough with food inside. Dad wears an apron to cook. Then he plays the guitar!', show: { kind: 'folk', show: 'row.empanada.apron.guitar' } },
+        { say: 'Every year, Grandma has a birthday party. It comes again and again, with presents and a paper chain.', show: { kind: 'folk', show: 'party' } },
+        { say: 'At Grandma\'s party, Gael\'s family eats the cake. They play the maracas, shake, shake! They wear a shirt with flowers.', show: { kind: 'folk', show: 'row.cake.maracas.shirt' } },
+        { say: 'Every year, the town has a parade, and everyone in the town can come. Gael belongs to his town too!', show: { kind: 'folk', show: 'parade' } },
+        { say: 'At the parade, they eat a big soft pretzel. Dad plays the drum, boom, boom! He wears a tall hat.', show: { kind: 'folk', show: 'row.pretzel.drum.hat' } },
+        { say: 'Gael, his grandma and his dad love their days. Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.gael.grandma.dad' } },
+        // The sort kind: food, music and clothes.
+        { say: 'Which one do we eat? The pretzel! It is food, and we eat it. Which one do we play for music? The guitar, because it is for music and we play it!', show: { kind: 'folk', show: 'row.pretzel.guitar' } },
+        { say: 'Which one do we wear? The apron, because it is something we wear! The maracas are for music, and we play them.', show: { kind: 'folk', show: 'row.apron.maracas' } },
+        // The what kind and the day kind.
+        { say: 'What does Gael\'s family eat at Grandma\'s party? The cake! The empanadas are for Saturday night, and the pretzel is for the parade.', show: { kind: 'folk', show: 'row.cake.empanada.pretzel' } },
+        { say: 'What does Gael\'s family wear at the parade? The tall hat! The shirt with flowers is for Grandma\'s party.', show: { kind: 'folk', show: 'row.hat.shirt' } },
+        { say: 'Which day is this for? It is the drum, so the answer is the parade! What does Gael\'s family play at the parade? The drum.', show: { kind: 'folk', show: 'row.drum.parade' } },
+        // The with kind.
+        { say: 'Which one goes with these? The shirt with flowers goes with them, since the cake and the maracas are for Grandma\'s party too. All three are for Grandma\'s party!', show: { kind: 'folk', show: 'row.cake.maracas.shirt' } },
+        // The yes or no kind, its three ways.
+        { say: 'Does Gael\'s family have this on Saturday night? Yes! Dad plays it after supper, when the plates are empty. Does Gael\'s family have this at the parade? No! Do we play this? Yes! The guitar is for music, and we play it. Is this food? No!', show: { kind: 'folk', show: 'guitar' } },
+        { say: 'Listen. One time, a bird flew into Grandma\'s party. Does this happen again and again? No! It was only one time.', show: { kind: 'folk', show: 'party' } },
+        { say: 'One time, the lights went out at supper. One time, a wheel came off the parade wagon. It did not happen again!', show: { kind: 'folk', show: 'row.supper.parade' } },
+        { say: 'Now you try, with your grown-up. Tell about something you do again and again with the people who take care of you. What do you eat, play or wear?', show: null },
+        { say: 'Supper, a party and a parade! Gael\'s family does them again and again, with food, with music and with clothes.', show: { kind: 'folk', show: 'row.supper.party.parade' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.2 (recognizes characteristics of family traditions, cultural influences, and community celebrations, including food, music, and clothing.), in part, since the lesson teaches that what a family does again and again is a tradition, with the food, the music and the clothes of two days of one made family, Saturday supper and Grandma\'s birthday party, and of one community celebration, the town\'s parade, and asks the child which one we eat, play for music or wear, what the family eats, plays and wears on each day, which day a thing is for, which one goes with two others, and yes or no about each and about what comes again and again, with a turn to tell a grown-up about something one\'s own family does, while the child\'s own family\'s traditions and the cultures that shape them are the child\'s own to tell, which the app never asks for, hears or keeps, and no culture is named (EARMARKS E12), and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), whose 36 to 48 month progression reads "Communicates feeling a sense of belonging to family and an emerging sense of connections to other communities through words or other forms of expression, such as drawing a picture of their family or sharing a special object related to their cultural heritage.", in part, since the lesson teaches that Gael belongs to his family and to his town, while communicating a sense of belonging, in words, a picture or a special object, is the child\'s own.'],
+    generators: ['p3-fam-sort', 'p3-fam-have', 'p3-fam-day', 'p3-fam-with', 'p3-fam-yesno'],
+  },
+  // At the store (pass OO, engineer EC2; TEA's 2027 recommendations, PK3 VII.B.2, "explores the concepts of being a customer.", in part; the
+  // lead's brief, engineer EC2's words). In plain terms: a customer is a person who buys something, the store helper sells it, buying goes in
+  // three steps (we choose, we pay, we take it home), and each store sells its own things. It leaves the word consumer, services and work to
+  // pre-K 4 (Things we buy, help we pay for), and needing and wanting to pre-K 4 and kindergarten. No price is named and no family has more or
+  // less; a child stays close to its grown-up. Every answer is read from the OP2 block (OP2_STORES, OP2_STEPS, OP2_STORE_SETS), never written
+  // per question, and each way its banks ask is modeled on a line with the answer next. The child's own being a customer, which the app
+  // cannot see, waits (EARMARKS E12), and the turn asks for it in pretend. Etta and her dad, a new name read against every early-years name,
+  // buy bread in the painting, P287, on the first line. The turn, line 17, shows no picture; every other line shows what it names, drawn by
+  // OP2Shop (kind shop) in src/ui.jsx.
+  {
+    id: 'at-the-store',
+    skill: 'My world',
+    order: 58,
+    requiresWhy: 'At the store says who buys, who sells, the three steps and what each store sells in its own lines, so it needs no lesson first.',
+    title: 'At the store',
+    tagline: 'We choose it, we pay for it, and we take it home',
+    lesson: {
+      paragraphs: ['A customer is a person who buys something. The store helper sells it, and puts it in a bag, too.',
+        'Buying goes in three steps. First we choose something, next we pay for it, and last we take it home. Until we pay, it belongs to the store.',
+        'Each store sells its own things. The bakery sells bread and cake, and the shoe store sells shoes and boots. Go to a grocery store for milk and bananas, and to a bookstore for books!',
+        'At the store, we stay close to our grown-up.'],
+      keyIdea: 'A customer is a person who buys something. We choose it, we pay for it, and then we take it home.',
+      example: { kind: 'shop', show: 'row.choose-bread.pay-bread.home-bread', caption: 'First we choose the bread, next we pay for it, and last we take it home.' },
+      // P287 paints Etta and her dad buying bread from the store helper, on the first line, which names them, the bread and the bakery
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the bakery and the bread shows.
+      pictures: [{ serial: 'P287', alt: 'A small girl with light-brown hair combed smooth under a yellow daisy clip and fair skin with freckles in a grass-green corduroy dress, standing at a bakery counter and holding her dad\'s hand, her dad right beside her holding out one plain green bill with nothing printed on it to the store helper, a man with light-brown hair in a tall quiff, a trimmed light-brown beard and fair skin in a slate-blue denim shirt, the store helper behind the counter, a woman with steel-gray hair in a jaw-length wedge cut and deep brown skin in a white blouse and a plain tan apron, holding out one brown loaf of bread in a paper bag, shelves of plain loaves behind her, all three smiling', step: 0 }],
+      script: [
+        { say: 'Etta and her dad want some bread. They walk into the bakery, and it smells so good in there! What will they do at the store?', show: { kind: 'shop', show: 'row.bakery.bread' } },
+        { say: 'Here is the customer. A customer is a person who buys something! The customer has money, and pays for the bread.', show: { kind: 'shop', show: 'buyer-bread' } },
+        { say: 'Here is the store helper, with an apron on. The store helper sells the bread, and puts it in a bag.', show: { kind: 'shop', show: 'helper-bread' } },
+        // The who kind, each of its four ways of asking.
+        { say: 'Which one is the customer? The one with the money, who buys the shoes! Which one is the store helper? The one with the apron, who sells the shoes.', show: { kind: 'shop', show: 'row.buyer-shoes.helper-shoes' } },
+        { say: 'Who pays for the bananas? The customer does, since the customer has the money! Who sells the frog book? The store helper does, and the customer says thank you.', show: { kind: 'shop', show: 'row.buyer-bananas.helper-bananas.buyer-frogbook.helper-frogbook' } },
+        { say: 'Buying goes in three steps. First comes choosing, when a hand picks the bread off the shelf. Next, we pay for it. Last of all, we take it home!', show: { kind: 'shop', show: 'row.choose-bread.pay-bread.home-bread' } },
+        // The next kind, once they walk in, once they choose, and once they pay.
+        { say: 'Etta and her dad want shoes, so they walk into the store. What do they do next? They choose the shoes! They have nothing to pay for yet, so paying comes later, and taking them home comes last.', show: { kind: 'shop', show: 'row.choose-shoes.pay-shoes.home-shoes' } },
+        { say: 'Etta chose the bananas. What do they do next? They pay for them, and the store helper has the money. Until they pay, the bananas still belong to the store. After that, they take them home!', show: { kind: 'shop', show: 'row.choose-bananas.pay-bananas.home-bananas' } },
+        { say: 'Etta chose a frog book, and then her dad paid for it. What do they do next? They take the frog book home, because choosing and paying are already done, and now it is theirs!', show: { kind: 'shop', show: 'row.choose-frogbook.pay-frogbook.home-frogbook' } },
+        { say: 'Each store sells its own things. The bakery sells bread and cake. Yum!', show: { kind: 'shop', show: 'row.bakery.bread.cake' } },
+        { say: 'The shoe store sells shoes and boots. They all go on our feet!', show: { kind: 'shop', show: 'row.shoestore.shoes.boots' } },
+        { say: 'This little grocery store sells only food, like milk and bananas, and many more good things to eat.', show: { kind: 'shop', show: 'row.grocery.milk.bananas' } },
+        { say: 'The bookstore sells books. Look, here is a frog book, and here is a truck book!', show: { kind: 'shop', show: 'row.bookstore.frogbook.truckbook' } },
+        // The where kind and the sells kind, each with its answer next.
+        { say: 'Etta and her dad want boots. Which store do they go to? They go to the shoe store, of course! The bookstore sells books, and the bakery sells bread and cake.', show: { kind: 'shop', show: 'row.boots.shoestore.bookstore.bakery' } },
+        { say: 'What can we buy here? This is the grocery store, so we can buy milk! Does this store sell milk? Yes, we see it in the window. Does this store sell shoes? No, this grocery store sells only food, like milk and bananas!', show: { kind: 'shop', show: 'row.grocery.milk.bananas' } },
+        // The yes or no kind, its other two ways.
+        { say: 'Are they paying for the bread? Yes, the money goes to the store helper! Are they taking the bread home? No, not yet. Is this the customer, with the money? Yes!', show: { kind: 'shop', show: 'row.pay-bread.buyer-bread' } },
+        { say: 'Now you try, with your grown-up. Play store at home, and you be the customer! Choose something, pay with a paper bill you make together, and take it home.', show: null },
+        { say: 'Stay close to your grown-up at the store. The customer chooses the shoes, pays for them, and takes them home. What would you choose?', show: { kind: 'shop', show: 'row.choose-shoes.pay-shoes.home-shoes' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.2 (explores the concepts of being a customer.), in part, since the lesson teaches that a customer is a person who buys something and the store helper sells it and puts it in a bag, that buying goes in three steps, we choose, we pay and we take it home, that a thing belongs to the store until we pay, and what four stores sell, a bakery, a shoe store, a grocery store and a bookstore, and asks the child who the customer is, who the store helper is, who pays, who sells a thing, what they do next, which store they go to, what we can buy at a store, and yes or no about a person, a store and a step, with a turn of the child\'s own to play store with a grown-up, while the child\'s own exploring of being a customer, choosing and paying at a real store or in play, which the app cannot see, waits (EARMARKS E12).'],
+    generators: ['p3-shop-who', 'p3-shop-next', 'p3-shop-where', 'p3-shop-sells', 'p3-shop-yesno'],
+  },
+  // Places at school (pass OO, engineer EC3, PK3 VII.C.2 in part). In plain terms: a school has a playground, a block area, a book corner, a
+  // sink and cubbies, and a child knows each by what is there and by what we do there. The lines say "a school has", never "your school",
+  // since not every child goes to one, and the turn asks about any place the child knows. Umi, a new name in the early years, walks round
+  // with her teacher (P290, on the first line). Umi's needs send a child to a place (paint on her hands, a teddy bear with no house), and never the name of a
+  // thing in it, so a child must know what a place is for. The five places stand in one table, OP3_SCHOOL, and a second school's five, the same
+  // places turned round in other colors (.b), show that a place is known by what it has. Line 16, the turn, shows no picture; every other
+  // line shows what it names, drawn by OP3Place in src/ui.jsx. No child is alone on the slide: a grown-up stands right beside.
+  {
+    id: 'places-at-school',
+    skill: 'My world',
+    order: 59,
+    requiresWhy: 'Places at school names each place and shows every place and every thing we do there that its questions use in its own lines, so it needs no lesson first.',
+    title: 'Places at school',
+    tagline: 'Where do we go to wash our hands?',
+    lesson: {
+      paragraphs: ['A school has many places. The playground is outside, and it has a slide. In the block area there are big blocks, and the book corner has lots of books.',
+        'The sink has soap and water, so we wash our hands there. The cubbies have hooks for our coats.',
+        'We know a place by what is there and by what we do there. In another school the places look different, and we do the same things in them.'],
+      keyIdea: 'A school has many places. Each place has its own things, and we do something there.',
+      example: { kind: 'pair', full: true, a: { kind: 'place', show: 'school.sink' }, b: { kind: 'place', show: 'do.sink' }, caption: 'The sink has soap and water, and we wash our hands there.' },
+      // P290 paints Umi and her teacher on the playground, on the first line, which names them and the slide (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the playground shows.
+      pictures: [{ serial: 'P290', alt: 'A small girl with black hair coiled into one smooth side knot over her left ear and light tan skin in a red-and-white striped t-shirt, standing on the grass of a school playground and pointing at a low red slide with a sandbox at its end, her teacher standing right beside her with one hand on her shoulder, a man with silver-gray hair parted on one side, a gray mustache and light brown skin in a navy-blue vest, both looking at the slide and smiling', step: 0 }],
+      script: [
+        { say: 'Umi and her teacher walk around the school. A school has many places! This is the playground, and it is outside, with a slide. We slide on the playground, and we can run and play there, too.', show: { kind: 'place', show: 'school.playground' } },
+        { say: 'This is the block area. It has big blocks, so Umi could make something tall, like a tower, or she could build a house! We build with blocks in the block area.', show: { kind: 'place', show: 'school.blocks' } },
+        { say: 'This is the book corner. It has lots of books with pictures, and we can hear a story here. We look at books in the book corner.', show: { kind: 'place', show: 'school.books' } },
+        { say: 'This is the sink, and it has soap and water. We wash our hands at the sink. If Umi has paint on her hands or on her paintbrush, she can wash the paint off here!', show: { kind: 'place', show: 'school.sink' } },
+        { say: 'These are the cubbies! They have hooks for our coats, and we hang up our coats at the cubbies. Umi can keep her backpack or her mittens here, too, and the cubbies keep them safe all day.', show: { kind: 'place', show: 'school.cubbies' } },
+        // The which kind, by a name and by what her teacher asks.
+        { say: 'Look at these three places. Which one is the book corner? The one with lots of books is the book corner! Which one is the sink? The one with soap and water is the sink! Which ones are the cubbies? The ones with hooks for our coats are the cubbies!', show: { kind: 'place', show: 'school.sink-school.books-school.cubbies' } },
+        { say: 'Umi\'s teacher asks her to go to the cubbies. Which place is it? The cubbies are the place with hooks for our coats! Then her teacher asks her to go to the sink. Which place is it? The sink is the place with soap and water! Now her teacher asks her to go to the playground with him. Which place is it? The playground is the place with the slide!', show: { kind: 'place', show: 'school.cubbies-school.sink-school.playground' } },
+        // The do kind, both ways.
+        { say: 'Here is the sink again, with its soap and water. What do we do here? Washing our hands is what we do at the sink!', show: { kind: 'place', show: 'school.sink-do.sink' } },
+        { say: 'Building with blocks is fun! Where do we do this? We build with blocks in the block area. Going down the slide is fun, too, with a grown-up right beside us. Where do we do this? On the playground!', show: { kind: 'place', show: 'do.blocks-do.playground' } },
+        { say: 'Looking at a book is what we do in the book corner. Hanging up a coat is what we do at the cubbies, where the hooks for our coats are.', show: { kind: 'place', show: 'do.books-do.cubbies' } },
+        // The go kind: what Umi needs is said, and the line works out which place helps.
+        { say: 'Umi comes in from the cold, and now she is too warm. Where does she go? She goes to the cubbies, and she hangs up her coat! Now Umi wants to look at pictures. Where does she go? She goes to the book corner, because books have pictures! Next, Umi wants to run, so she and her teacher go outside to the playground.', show: { kind: 'place', show: 'school.cubbies-school.books-school.playground' } },
+        { say: 'Oh no, Umi\'s paintbrush is dirty! Where does she go? She goes to the sink, because water washes the paint off. Umi\'s teddy bear needs a house. Where does she go? She goes to the block area, and she builds a little house with blocks.', show: { kind: 'place', show: 'school.sink-school.blocks' } },
+        // The told kind, both ways.
+        { say: 'Listen. First, Umi goes to the cubbies. Then she goes to the block area. Where did she go first? She went to the cubbies first, to hang up her coat! Where is she now? She is in the block area now, with the big blocks.', show: { kind: 'place', show: 'school.cubbies-school.blocks' } },
+        // The yes or no kind, by a name and by what we do.
+        { say: 'Is this the sink? No, there is no soap and no water, so this is not the sink! Is this the block area? Yes, because it has lots of big blocks! Do we build with blocks here? Yes!', show: { kind: 'place', show: 'school.blocks' } },
+        { say: 'Are these the cubbies? Yes, they have hooks for our coats! Do we look at books here? No, we look at books in the book corner, and we hang up our coats here.', show: { kind: 'place', show: 'school.cubbies.b' } },
+        { say: 'Here is another school! It has a playground, a block area, a book corner, a sink and cubbies, too. They look a little different, but we do the same things there.', show: { kind: 'place', show: 'school.playground.b-school.blocks.b-school.books.b-school.sink.b-school.cubbies.b' } },
+        { say: 'Now you try, with your grown-up right beside you. Walk around a place you know, like your home, a park or a school. What do you do in each part?', show: null },
+        { say: 'A school has many places! We slide on the playground, and we build with blocks in the block area. We look at books in the book corner. At the sink we wash our hands, and at the cubbies we hang up our coats.', show: { kind: 'place', show: 'school.playground-school.blocks-school.books-school.sink-school.cubbies' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (begins to recognize familiar places within their school environment.), in part, since the lesson names five places a school has, the playground, the block area, the book corner, the sink and the cubbies, says what is in each and what we do there, shows each in two schools, and asks the child which place is which, which place her teacher asks Umi to go to, where Umi goes for what she needs, what we do in a place and where we do it, where she went first and where she is now, and yes or no about a place, with a turn of the child\'s own to walk around a place the child knows with a grown-up, while recognizing the places of the child\'s own school, by walking through it, is the child\'s own, which the app cannot see (EARMARKS E12).'],
+    generators: ['p3-school-which', 'p3-school-go', 'p3-school-do', 'p3-school-told', 'p3-school-yesno'],
   },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
@@ -10443,7 +11184,7 @@ function PREK_MODULES() { return [
         { say: 'A classroom job is a way to help our class. Friends count on you, so do your job, and everyone gets a turn.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community), in part, since the lesson teaches what the classroom community is, a group of people who belong together and help each other, to which everyone in the class belongs, its roles, five classroom jobs and what each does, the job chart and the jobs changing each week so everyone gets a turn, and what a responsibility is, a job others count on you to do, done even when nobody reminds you, with oops, I forgot! I will do it now when you forget, and friends who help each other with a job, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches belonging to a community, our class, a community our teacher and all our friends belong to, and prompts the child to tell a grown-up about a job they do at home, from its 48 to 60 month progression, "Has a sense of belonging to family and community and communicates details about these connections, such as sharing a story about a family gathering, both spontaneously and when prompted by an adult or other child.", while communicating such details, spontaneously and when prompted, is the child\'s own talk with a grown-up, which the app never hears or keeps, and a sense of belonging to family waits.'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.2 (participates in roles and responsibilities as a member of the classroom community), in part, since the lesson teaches what the classroom community is, a group of people who belong together and help each other, to which everyone in the class belongs, its roles, five classroom jobs and what each does, the job chart and the jobs changing each week so everyone gets a turn, and what a responsibility is, a job others count on you to do, done even when nobody reminds you, with oops, I forgot! I will do it now when you forget, and friends who help each other with a job, while taking a job in one\'s own classroom, day to day, is the classroom\'s, and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), in part, since the lesson teaches belonging to a community, our class, a community our teacher and all our friends belong to, and prompts the child to tell a grown-up about a job they do at home, from its 48 to 60 month progression, "Has a sense of belonging to family and community and communicates details about these connections, such as sharing a story about a family gathering, both spontaneously and when prompted by an adult or other child.", while communicating such details, spontaneously and when prompted, is the child\'s own talk with a grown-up, which the app never hears or keeps, and a sense of belonging to family is taught in How families celebrate.'],
     generators: ['p4-jobs-do', 'p4-jobs-name', 'p4-jobs-count', 'p4-jobs-oops', 'p4-jobs-yesno'],
   },
   // Pass OB (engineer A), pre-K 4's I.B.1.b of the 2027 recommendations, taught whole, and Head Start's P-ATL 3 for four-year-olds: a
@@ -11764,6 +12505,912 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.3 (recognizes patterns and changes in weather, day and night, and seasons.), in part, since the lesson teaches what a pattern is, something that comes again and again in the same order, and two of them, that day and night take turns, the day coming after the night when the sun comes up and the night after the day when the sun goes down, that in many places the year has four seasons in order, spring, summer, fall and winter, and then spring again, each with what it often brings, spring\'s warmer days, flowers and new leaves, summer\'s hot days and trees full of green leaves, fall\'s cooler days and leaves that turn orange and red and fall, and winter\'s cold days and bare trees, with snow in many places and hardly ever in some, and, beside the two patterns, that the weather can change in one day, and asks the child which season comes right after or right before a season and which comes next after two heard in order, which picture shows a season, which season it most likely is from what it brings, what comes after the night or the day and next after a run of days and nights heard, which picture shows the weather now or this morning after a change heard, and yes or no about a season coming right after another and about the season a picture shows, each recognized by a tap, with a turn of the child\'s own to look out of a window each day with a grown-up and tell what the weather is, never right at the sun, while the child\'s own recognizing of the real weather, days and nights and seasons and their changes, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the order of day and night and of the seasons and the changes in a day\'s weather by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
     generators: ['p4-wx-next', 'p4-wx-season', 'p4-wx-day', 'p4-wx-change', 'p4-wx-yesno'],
+  },
+  // The right science tool (pass OO, engineer EA1; TEA's 2027 recommendations, PK4 VI.A.1, "uses simple scientific tools to learn about
+  // objects.", in part, with Head Start's P-SCI 3 at 48 to 60 months, in part; the lead's brief, engineer EA1's words). In plain terms: a
+  // scientist asks a question first and then picks the tool that answers it, and a four-year-old meets five, each with the question it
+  // answers: a magnifying glass (what does it look like up close?), a ruler (how long is it?), a balance scale (which thing is heavier?), a
+  // measuring cup (how much is there?) and a thermometer (how hot or cold is it?). Pre-K 3's Tools help us look meets three of them; what is
+  // new here is choosing the tool by the question, going back from what someone found out to the tool that told it, and reading what a tool
+  // says without a number: the ribbon that goes farther along the ruler is longer, the side of the scale that goes down is heavier, and
+  // the red line goes up when it is hot and stays low when it is cold. It agrees with Which is heavier? (its own balance and its own grams,
+  // ok1Tilt; requiresWhy), with grade 1's ruler (one end of the thing at the start of the ruler) and with grade 3's thermometer (the liquid
+  // inside rises as it warms). Every answer is read from the OO1 block's tables (OO1_TOOLS, OO1_RIBBON_CM, OO1_HEAT), never written per
+  // question, and the lesson models each way its banks ask in the bank's own words with the answer next. Safety, on a line of its own:
+  // never look at the sun through a magnifying glass, never leave one in the sun, and a grown-up holds glass tools and goes near hot things.
+  // The child's own using of real tools is the child's own, so the turn asks for it with a grown-up, with two crayons along a ruler, or along
+  // a shoe where a home has none. Nina, a new name in the early years read against every other by its letters and its sound, finds things
+  // out with her teacher, Ms. Fern, in its painting, P267, on its first line. The turn shows no picture; every other line shows what it
+  // names, drawn by OO1Tool (kind tool) or Which is heavier?'s balance (kind weigh) in src/ui.jsx.
+  {
+    id: 'the-right-science-tool',
+    skill: 'Finding out',
+    order: 52,
+    requires: ['which-is-heavier'],
+    requiresWhy: 'The right science tool comes after Which is heavier?, because its balance scale is the balance that Which is heavier? teaches, with the heavier side going down.',
+    title: 'The right science tool',
+    tagline: 'Ask a question, then pick the tool',
+    lesson: {
+      paragraphs: ['Scientists use tools to find things out, and each tool answers its own question. First ask what you want to know, and then pick the tool.',
+        'A magnifying glass makes a small thing look bigger, so we see it up close. To find out how long a thing is, use a ruler. Put one end of the thing at the start of the ruler, and see how far along it goes.',
+        'On a balance scale, the heavier side goes down, so it shows which thing is heavier. A measuring cup shows how much there is.',
+        'How hot or cold is it? A thermometer shows us. The red line goes up when it is hot, and it stays down low when it is cold.',
+        'Use glass tools with a grown-up, and let a grown-up go near hot things. Never look at the sun through a magnifying glass, and never leave one in the sun.'],
+      keyIdea: 'Each tool answers its own question. Ask what you want to find out, and then pick the tool.',
+      example: { kind: 'tool', show: 'laid.pencil', caption: 'The ruler shows how long the pencil is.' },
+      // P267 paints Nina laying a pencil along a ruler at a classroom table, Ms. Fern beside her holding a thermometer, the magnifying glass, the
+      // balance scale and the measuring cup on the table, on the first line, which names them both and all five tools (docs/ART-REQUESTS.md).
+      // Until it is painted, the line's drawing of the five tools shows.
+      pictures: [{ serial: 'P267', alt: 'A girl of four with sleek black hair in one side braid tied with a yellow ribbon and light golden skin in a sky-blue overall dress, laying a long pencil along a wooden ruler on a classroom table, her teacher beside her holding up a thermometer with a red line, a woman with a smooth silver bob, green glasses and deep brown skin in a mustard cardigan, a magnifying glass, a wooden balance scale and a clear measuring cup on the table, both smiling', step: 0 }],
+      script: [
+        { say: 'Nina and her teacher, Ms. Fern, have five tools: a magnifying glass, a ruler, a balance scale, a measuring cup and a thermometer. Each tool answers its own question!', show: { kind: 'tool', show: 'row.glass.ruler.scale.cup.thermo' } },
+        { say: 'What does a ladybug look like up close? A magnifying glass has round glass and a handle, and it makes a small thing look bigger. Now Nina can see the ladybug\'s tiny legs!', show: { kind: 'tool', show: 'over.ladybug' } },
+        { say: 'How long is the pencil? A ruler is long and flat with lines along it, and it shows how long a thing is. Put one end of the pencil at the start of the ruler, and see how far along it goes.', show: { kind: 'tool', show: 'laid.pencil' } },
+        // The read kind: the ruler both ways, and the balance scale both ways.
+        { say: 'Here are three ribbons, rolled up: a red one, a blue one and a yellow one. We cannot tell which ribbon is longer just by looking! So we lay two of them along a ruler.', show: { kind: 'tool', show: 'rolls.red.blue.yellow' } },
+        { say: 'Look at the ruler. Which ribbon is longer? The blue ribbon, because it goes farther along the ruler! Which ribbon is shorter? The red ribbon, because it stops first.', show: { kind: 'tool', show: 'two.red-a.blue-c' } },
+        { say: 'Which thing is heavier? A balance scale has a pan on each side, and it shows us. Look at the balance scale. Which one is heavier? The rock is heavier, because its side goes down! Which one is lighter? The big sponge goes up, so it is lighter.', show: { kind: 'weigh', on: ['rock', 'sponge'] } },
+        { say: 'How much is there? A measuring cup has lines on its side, and it shows how much there is. Here is a lot of milk, up high, and here is just a little juice, down low.', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.milk.lots' }, b: { kind: 'tool', show: 'cup.juice.little' } } },
+        { say: 'How hot or cold is it? A thermometer has a red line in a thin tube, and it shows how hot or cold it is. In hot soup, the red line goes up high, but in cold snow, it stays down low. The soup is hotter, and the snow is colder.', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'heat.soup' }, b: { kind: 'tool', show: 'heat.snow' } } },
+        // The heat kind, both ways.
+        { say: 'Ms. Fern puts the thermometer in cold snow. Which picture shows the thermometer now? The one with the red line down low, since the snow is cold!', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'heat.summer' }, b: { kind: 'tool', show: 'heat.snow' } } },
+        { say: 'Look at the thermometer outside, on a hot summer day. Is it hot or cold there? Hot! The red line is up high. Now it is in a cold fridge. Is it hot or cold there? Cold! The red line is down low.', show: { kind: 'pair', full: true, a: { kind: 'tool', show: 'heat.summer' }, b: { kind: 'tool', show: 'heat.fridge' } } },
+        // The which kind: the same water, two questions, two tools.
+        { say: 'Nina wants to find out how much water there is. Which tool should she use? The measuring cup! Then she wants to find out how hot the water is. Which tool should she use now? The thermometer!', show: { kind: 'pair', a: { kind: 'tool', show: 'cup.water.lots' }, b: { kind: 'tool', show: 'thermo' } } },
+        // The told kind: from what she found out back to the tool.
+        { say: 'Listen. Nina found out that the red present is heavier than the blue present. Which tool did she use? The balance scale! We cannot tell which present is heavier just by looking, but the heavier one goes down.', show: { kind: 'weigh', on: ['redpresenta', 'bluepresentb'] } },
+        { say: 'Listen. The leaf looked bigger, and Nina saw its tiny lines. Which tool did she use? The magnifying glass, because it makes a small thing look bigger!', show: { kind: 'tool', show: 'over.leaf' } },
+        // The yes or no kind: a tool's name and its job, a yes and a no of each.
+        { say: 'Is this a ruler? No! It has a red line in a thin tube, so this is a thermometer. Does this tool show how hot or cold it is? Yes!', show: { kind: 'tool', show: 'thermo' } },
+        { say: 'Is this a ruler? Yes! It is long and flat with lines along it. Does this tool show how much there is? No! A ruler shows how long a thing is.', show: { kind: 'tool', show: 'ruler' } },
+        { say: 'Use glass tools with a grown-up, and let a grown-up go near hot soup. Never look at the sun through a magnifying glass, and never leave it in the sun. It can get things very hot!', show: { kind: 'tool', show: 'glass' } },
+        { say: 'Now you try, with your grown-up. Put two crayons side by side along a ruler, or along your shoe if you have no ruler. Which one is longer?', show: null },
+        { say: 'First ask what you want to find out. Then pick the tool: the magnifying glass, the ruler, the balance scale, the measuring cup or the thermometer!', show: { kind: 'tool', show: 'row.glass.ruler.scale.cup.thermo' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.1 (uses simple scientific tools to learn about objects.), in part, since the lesson teaches five simple tools, each with the question it answers, a magnifying glass, which makes a small thing look bigger, a ruler, which shows how long a thing is from its start, a balance scale, whose heavier side goes down, a measuring cup, which shows how much there is, and a thermometer, whose red line goes up when it is hot and stays low when it is cold, and asks the child which tool answers what someone wants to find out, which tool told what someone found out, which ribbon is longer or shorter along a ruler, which of two things is heavier or lighter on a balance scale, which picture shows the thermometer in a hot or a cold place, whether it is hot or cold by the red line, and yes or no about a tool\'s name and what it does, with a turn of the child\'s own to put two crayons along a ruler with a grown-up, while the child\'s own using of real tools to learn about real objects is the child\'s own, which the app cannot see, and reading a tool\'s numbers waits for the grades that teach it (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson teaches four measurement tools, a ruler, a balance scale, a measuring cup and a thermometer, and asks the child to read what a ruler, a scale and a thermometer say of the length, the weight and the heat of things, while the child\'s own use of real tools is the child\'s own, which the app cannot see, and its first sentence is not this lesson\'s: sorting objects by weight, sound or texture with increasing independence is the child\'s own (EARMARKS E13).'],
+    generators: ['p4-tool-which', 'p4-tool-read', 'p4-tool-heat', 'p4-tool-told', 'p4-tool-yesno'],
+  },
+  // Ask about what you see (pass OO, engineer EA2; TEA's 2027 recommendations, PK4 VI.A.2, "asks questions based on observations.", in part,
+  // with Head Start's P-SCI 4 and P-ATL 11 at 48 to 60 months, in part; the lead's brief, engineer EA2's words). In plain terms: look
+  // closely, say what you see, then ask a question about it. A four-year-old hears five asking words, what for a thing, where for a place,
+  // who for someone, a person or an animal (Questions about a story says the same), why for a reason and how for the way something
+  // happens. Twelve pictures come in pairs of one subject seen two ways, a big puddle and one that got small, a snail sliding along and one
+  // inside its shell, so a child must look at what is there, not only at which thing it is, to choose the question that goes with it.
+  // A question that goes with another picture is called just that, never silly: every real question is a good one. Each answer the lesson
+  // gives is true and simple: rain made the puddle; the sun warmed it and its water went up into the air; a snail's shell helps keep it
+  // safe; a caterpillar ate the leaf's holes; in fall the green in many leaves goes away and the yellow shows; a bird sits on its eggs and
+  // keeps them warm; tiny claws on its feet hold a spider on its web. One question is left open, where the spider went, since we do not
+  // always know, and looking again, a grown-up or a book can help (P-SCI 4's sources besides adults). It never says a question's voice
+  // goes up, since a question that begins with one of these words often goes down at its end. Every sentence is read from OO2_SIGHTS, and
+  // OO2Seen in src/ui.jsx draws each picture (kind seen). The child's own asking, which the app cannot hear, waits (EARMARKS E13), and the
+  // turn asks for it, with a grown-up. Quinn, a new name read against every early-years name by its letters and its sound, looks at a
+  // puddle with a grandma beside in its painting, P269, on its first line; the lines call Quinn by name, never he or she.
+  {
+    id: 'ask-about-what-you-see',
+    skill: 'Finding out',
+    order: 53,
+    requiresWhy: 'Ask about what you see says what each asking word asks about, and shows every picture its questions use, in its own lines, so it needs no lesson first.',
+    title: 'Ask about what you see',
+    tagline: 'Look closely, say it, then ask',
+    lesson: {
+      paragraphs: ['Look closely, and say what you see. Then ask a question about it. When a leaf has holes in it, we can ask, how did the leaf get holes? A caterpillar ate some of it!',
+        'Five asking words help us. What asks about a thing, and where asks about a place. Who asks about someone, a person or an animal. Why asks for a reason, and how asks about the way something happens.',
+        'Every real question is a good one. When we do not know the answer, we can look again, ask a grown-up or find a book.'],
+      keyIdea: 'Look closely, say what you see, and then ask a question about it, with what, where, who, why or how.',
+      example: { kind: 'seen', show: 'leaf-holes', caption: 'The leaf has holes in it. How did the leaf get holes?' },
+      // P269 paints Quinn and Quinn's grandma at the edge of a big puddle after the rain, on the first line, which names them and the puddle
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the big puddle shows.
+      pictures: [{ serial: 'P269', alt: 'A small child with chin-length wavy light brown hair tucked behind the ears and fair skin in a red-and-white striped shirt and green rain boots, standing at the edge of one big puddle on a park path and pointing down at it, a grandma standing right beside the child and holding the child\'s other hand, a woman with a silver ponytail and fair skin in a navy-blue poncho, both smiling', step: 0 }],
+      script: [
+        { say: 'Quinn and Quinn\'s grandma look closely after the rain. What do they see? The puddle is big!', show: { kind: 'seen', show: 'puddle-big' } },
+        { say: 'First, we say what we see, and then we ask a question about it. What made the big puddle? The word what asks about a thing, and the rain made it! What is at the bottom of the puddle?', show: { kind: 'seen', show: 'puddle-big' } },
+        { say: 'The next day, the sun was out, and the puddle got small. Where did the water go? The word where asks about a place. When the sun warmed the water, it went up into the air!', show: { kind: 'seen', show: 'puddle-small' } },
+        // The word kind, in its bank's own words, with its answer next.
+        { say: 'The leaf is yellow, and Quinn wants to know the reason. Which word asks for a reason? Why! Why did the leaf turn yellow? In fall, the green in many leaves goes away, and the yellow shows.', show: { kind: 'seen', show: 'leaf-yellow' } },
+        { say: 'The leaf has holes in it. How did the leaf get holes? The word how asks about the way something happens, and a hungry caterpillar ate some of the leaf! Where did the leaf come from? A tree!', show: { kind: 'seen', show: 'leaf-holes' } },
+        { say: 'There are paw prints in the sand. Who made the paw prints? The word who asks about someone, a person or an animal. A dog made them with its paws!', show: { kind: 'seen', show: 'prints-paw' } },
+        { say: 'Look, there are shoe prints in the sand, not paw prints! Who made the shoe prints, and where do the prints go? A person made them, walking along the sand in shoes!', show: { kind: 'seen', show: 'prints-shoe' } },
+        // The fits kind: a picture and its pair, and the question that goes with each.
+        { say: 'Look closely at the snail sliding along. Which question is about this picture? Where is the snail going? We see the snail sliding along, so we can ask about that.', show: { kind: 'seen', show: 'snail-out' } },
+        { say: 'Now the snail is inside its shell, and we cannot see its head. Why is the snail inside its shell? Its shell helps keep it safe. What does the snail eat? It eats leaves, and it eats many other plants too!', show: { kind: 'seen', show: 'snail-in' } },
+        // The about kind, two pictures side by side.
+        { say: 'Listen. What is the bird making? Which picture is this question about? The bird with a twig, because it is making a nest! The eggs in the nest go with a question about how they stay warm.', show: { kind: 'pair', full: true, a: { kind: 'seen', show: 'nest-twig' }, b: { kind: 'seen', show: 'nest-eggs' } } },
+        { say: 'There are eggs in the nest. How do the eggs stay warm? A grown bird sits on them and keeps them warm! What is the nest made of? It is made of twigs and grass, and the bird made it.', show: { kind: 'seen', show: 'nest-eggs' } },
+        // The tell kind, both ways.
+        { say: 'Which one tells what we see? The spider is in its web! That tells what we see, and it does not ask. Which one asks a question about what we see? What is the web made of? It is made of silk, thin and strong, from the spider\'s own body.', show: { kind: 'seen', show: 'web-spider' } },
+        { say: 'How does the spider stay on its web? It holds on with tiny claws on its feet.', show: { kind: 'seen', show: 'web-spider' } },
+        { say: 'Now the web is empty. Where did the spider go? We do not know yet, so we can look again, ask a grown-up or find a book.', show: { kind: 'seen', show: 'web-empty' } },
+        // The yes or no kind, its two ways.
+        { say: 'Listen. Where did the water go? Does this question go with this picture? No! That question asks about the puddle that got small, and we cannot see that here.', show: { kind: 'seen', show: 'puddle-big' } },
+        { say: 'Listen. Who made the paw prints? Is this asking a question? Yes, because it asks something we want to find out! Is this telling what we see? No!', show: { kind: 'seen', show: 'prints-paw' } },
+        { say: 'Now you try, with your grown-up. Look closely at something, say what you see, and ask a question about it!', show: null },
+        { say: 'Every real question is a good one! What can you ask about the empty web, and about the leaf with holes?', show: { kind: 'pair', full: true, a: { kind: 'seen', show: 'web-empty' }, b: { kind: 'seen', show: 'leaf-holes' } } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.2 (asks questions based on observations.), in part, since the lesson teaches to look closely, say what is seen and then ask a question about it, and the asking words what, where, who, why and how, for a thing, a place, someone, a reason and the way something happens, and asks the child which question goes with what a picture shows, which picture a question is about, which sentence tells what is seen and which asks about it, which word asks for a reason, a thing, a place, someone or the way something happens, and yes or no about a question that goes with a picture and a sentence that asks or tells, with a turn of the child\'s own to look closely at something, say it and ask about it with a grown-up, while the child\'s own asking of questions aloud, from the child\'s own observations, which the app cannot hear or see, waits (EARMARKS E13). Head Start ELOF Goal P-SCI 4 (asks a question, gathers information, and makes predictions), whose 48 to 60 month progression reads "Asks more complex questions. Uses other sources besides adults to gather information, such as books or other experts. Uses background knowledge and experiences to make predictions.", in part, since the lesson teaches questions with why and how, and to look again, ask a grown-up or find a book when we do not know, while the child\'s own asking, gathering information and making predictions wait (EARMARKS E13). Head Start ELOF Goal P-ATL 11 (shows interest in and curiosity about the world around them), whose 48 to 60 month progression reads "Seeks out new information and explores new play and tasks both independently and with adult support.", in part, since the lesson teaches looking closely and asking as a way to find something out about a puddle, a snail, a leaf, prints in the sand, a nest and a web, while the child\'s own seeking and exploring wait (EARMARKS E13).'],
+    generators: ['p4-ask-fits', 'p4-ask-about', 'p4-ask-tell', 'p4-ask-word', 'p4-ask-yesno'],
+  },
+  // Guess, then try (pass OO, engineer EA3; TEA's 2027 recommendations, PK4 VI.A.3, "makes predictions and conducts simple investigations
+  // with support.", in part, with Head Start's P-SCI 4, 5 and 6 at 48 to 60 months, each in part; the lead's brief, engineer EA3's words).
+  // In plain terms: a guess we make before we try is a prediction; then we try it, and we look at what happened, and a prediction can be
+  // wrong, which is fine, because then we know. Lucia tries six things in a tub of water, and three sink (a big rock, a metal spoon, a mug
+  // full of water) and three float (a wooden spoon, an apple, a toy boat), each checked with an authority named at the head of the OO3
+  // block. A mug is always full of water here, since an empty one set down gently can float. It says that big or small does not tell us (a big
+  // apple floats, a small metal spoon sinks), as grade 6's Density teaches by its numbers, and gives no reason of its own for floating.
+  // Nothing asks about a thing the lesson did not try. VI.A.3's own predicting and conducting is the child's, which the app cannot see, so
+  // the turn asks for it, with a grown-up. Water safety is on a line of its own: a grown-up is right there, close enough to touch the child
+  // (the American Academy of Pediatrics' touch supervision). Lucia tries with her teacher, Mr. Dov, two names no early-years course has, in
+  // the painting, P271, on its first line. Line 18, the turn, shows no picture; every other line shows what it names, drawn by OO3Try in
+  // src/ui.jsx.
+  {
+    id: 'guess-then-try',
+    skill: 'Finding out',
+    order: 54,
+    requiresWhy: 'Guess, then try says what floating, sinking and a prediction are, and every thing its questions use, in its own lines, so it needs no lesson first.',
+    title: 'Guess, then try',
+    tagline: 'A prediction, a try and a look',
+    lesson: {
+      paragraphs: ['A guess we make before we try is a prediction. First we guess, then we try, and then we look at what happened.',
+        'A thing that floats stays on top of the water. A thing that sinks goes down to the bottom.',
+        'The big rock, the metal spoon and the mug full of water sink. The wooden spoon, the apple and the toy boat float. Big or small does not tell us, so we have to try it and see.',
+        'A prediction can be wrong, and that is fine, because now we know.',
+        'Play with water only when a grown-up is right there, close enough to touch you.'],
+      keyIdea: 'A prediction is a guess we make before we try. Then we try it, and we look at what happened.',
+      example: { kind: 'tryit', show: 'apple.float', caption: 'Lucia guessed that the apple will sink, but it floats. Now she knows.' },
+      // P271 paints Lucia holding a toy boat over a tub of water on a table, her teacher, Mr. Dov, right beside her, on the first line,
+      // which names them, the tub and the toy boat (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the toy boat over the tub shows.
+      pictures: [{ serial: 'P271', alt: 'A small girl with long loose black hair and warm brown skin in a coral-orange shirt, standing at a low table and holding a toy boat over a big tub of water, her teacher standing right beside her, a man with wavy auburn hair, a short auburn beard and fair skin in a forest-green sweater, both looking at the toy boat and smiling', step: 0 }],
+      script: [
+        { say: 'Lucia and her teacher, Mr. Dov, have a big tub of water on a table. She is holding a toy boat in her hand, over the tub. Will it float, or will it sink?', show: { kind: 'tryit', show: 'boat.hold' } },
+        // What floating and sinking are, each in the after bank's words over its bank's two tiles, with the answer next (so is each thing
+        // below: a wrong tile a child meets in a question is seen on a line first).
+        { say: 'A thing that floats stays on top of the water. Lucia puts the toy boat in the tub, and she looks. Which picture shows what happened? The toy boat on top of the water. It floats!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'boat.float' }, b: { kind: 'tryit', show: 'boat.sunk' } } },
+        { say: 'A thing that sinks goes down to the bottom of the tub. Lucia puts the big rock in the tub, and she looks. Which picture shows what happened? The big rock at the bottom of the tub. It sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'rock.float' }, b: { kind: 'tryit', show: 'rock.sunk' } } },
+        { say: 'Now Lucia has an apple. Before she tries it, she guesses that the apple will sink. A guess we make before we try is a prediction!', show: { kind: 'tryit', show: 'apple.alone' } },
+        // The which kind, with what happened beside it (the after kind's question), then the right kind both ways.
+        { say: 'Listen. Lucia guesses that the apple will sink. Then she tries it, and it floats. Which picture shows her prediction? The apple at the bottom of the tub, because she guessed that it will sink! Which picture shows what happened? The apple on top of the water!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.sunk' }, b: { kind: 'tryit', show: 'apple.float' } } },
+        { say: 'Was her prediction right? No! She guessed that the apple will sink, and it floats. A prediction can be wrong, and that is fine, because now she knows.', show: { kind: 'tryit', show: 'apple.float' } },
+        { say: 'Lucia guesses that the metal spoon will sink. Then she tries it, and it sinks. Which picture shows what happened? The metal spoon at the bottom of the tub. Was her prediction right? Yes! It sinks, just as she guessed.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'metal.float' }, b: { kind: 'tryit', show: 'metal.sunk' } } },
+        { say: 'First we guess, and then we try. After we try, we look, and we see what happened. That is how we find out!', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Lucia puts the wooden spoon in the tub, and she looks. Which picture shows what happened? The wooden spoon on top of the water. The wooden spoon floats!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'wooden.float' }, b: { kind: 'tryit', show: 'wooden.sunk' } } },
+        { say: 'Lucia puts the mug full of water in the tub, and she looks. Which picture shows what happened? The mug full of water at the bottom of the tub. It sinks!', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'mug.float' }, b: { kind: 'tryit', show: 'mug.sunk' } } },
+        { say: 'The big apple floats, and the small metal spoon sinks! Big or small does not tell us, so we have to try it and see.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'apple.float' }, b: { kind: 'tryit', show: 'metal.sunk' } } },
+        // The sort kind, both ways.
+        { say: 'Which one floats? The wooden spoon! It floats on top of the water. The big rock and the metal spoon do not float.', show: { kind: 'tryit', show: 'row.rock.metal.wooden' } },
+        { say: 'Which one sinks? The mug full of water! It sinks to the bottom of the tub. The apple and the toy boat do not sink.', show: { kind: 'tryit', show: 'row.apple.mug.boat' } },
+        // The yes or no kind: a thing both ways, and the order of the steps both ways.
+        { say: 'Does a big rock float? No! Does a big rock sink? Yes, a big rock sinks to the bottom of the tub.', show: { kind: 'tryit', show: 'rock.alone' } },
+        { say: 'Do we guess first, and then try? Yes! A prediction comes before we try. Do we try first, and then guess? No, we guess first.', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Do we try before we see what happened? Yes! Do we see what happened before we try? No, we have to try it to see what happened.', show: { kind: 'tryit', show: 'steps.four' } },
+        { say: 'Play with a tub of water only when your grown-up is right there, close enough to touch you.', show: { kind: 'tryit', show: 'tub' } },
+        { say: 'Now you try, with your grown-up right there. Will a spoon float or sink in a bowl of water? Guess first. Then try it, and look!', show: null },
+        { say: 'We guess, we try, and we look! The wooden spoon, the apple and the toy boat float, and the big rock, the metal spoon and the mug full of water sink.', show: { kind: 'tryit', show: 'row.wooden.apple.boat.rock.metal.mug' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.A.3 (makes predictions and conducts simple investigations with support.), in part, since the lesson teaches that a guess made before we try is a prediction, that then we try it and look at what happened, and that a prediction can be wrong and that is fine, with a simple investigation of what sinks and what floats, a big rock, a metal spoon, a mug full of water, a wooden spoon, an apple and a toy boat in a tub of water, and asks the child which picture shows a girl\'s prediction and which shows what happened, whether her prediction was right, which thing floats or sinks, and yes or no about each thing and about the order of the steps, the voice the support, with a turn of the child\'s own to guess and then try a spoon in a bowl of water with a grown-up, while the child\'s own predictions and the conducting of an investigation are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goals P-SCI 4 (asks a question, gathers information, and makes predictions), whose 48 to 60 month progression reads "Asks more complex questions. Uses other sources besides adults to gather information, such as books or other experts. Uses background knowledge and experiences to make predictions.", in part, since the lesson teaches what a prediction is and asks which picture shows one, while the child\'s own questions, sources and predictions wait (EARMARKS E13), P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of an investigation in order and asks about their order, while the conducting, the telling of the steps and the recording wait (EARMARKS E13), and P-SCI 6 (analyzes results, draws conclusions, and communicates results), whose 48 to 60 month progression has "With adult support, compares results to initial prediction and generates new questions or designs.", in part, since the lesson compares what happened with a prediction and asks whether the prediction was right, while the new questions and the telling, which are the child\'s own talk, wait (EARMARKS E13).'],
+    generators: ['p4-guess-which', 'p4-guess-after', 'p4-guess-sort', 'p4-guess-right', 'p4-guess-yesno'],
+  },
+  // How living things change (pass OO, engineer EA4, the 2027 recommendations' PK4 VI.C.2 in part with Head Start's P-SCI 1). In plain terms: a
+  // living thing changes in order as it lives, an egg, a chick and a hen; a tiny egg, a caterpillar, a chrysalis and a butterfly; a seed, a
+  // sprout and a sunflower; a baby, a child, a grown-up and an older grown-up; and some look like their grown-ups from the start, as a kitten
+  // does, while a caterpillar changes a great deal. Silas and his grandpa, new one-off names no other early-years lesson uses, find a
+  // caterpillar on a leaf. A butterfly comes out of a chrysalis, never a cocoon; no line says every egg hatches, that a life goes round
+  // or that it ends (kindergarten's From seed to plant and grade 1's life cycles teach the circle). Every picture a bank deals is drawn on a line here.
+  {
+    id: 'how-living-things-change',
+    skill: 'Living things',
+    order: 55,
+    requiresWhy: 'How living things change says and shows each step of every life it asks about in its own lines, so it needs no lesson first.',
+    title: 'How living things change',
+    tagline: 'Egg, chick and hen, one after another',
+    lesson: {
+      paragraphs: ['Living things change as they live, and the changes come in order. A hen\'s life starts with an egg. The chick hatches, and it grows, and it becomes a hen. A hen never turns back into a chick.',
+        'A butterfly changes a great deal. First, a caterpillar hatches from a tiny egg. The caterpillar eats and grows, and it becomes a chrysalis. Then a butterfly comes out of the chrysalis.',
+        'A plant changes too. A sprout comes up from a seed, and this sprout grows into a tall sunflower.',
+        'People change too. A baby grows into a child, a child grows into a grown-up, and a grown-up gets older, year after year.',
+        'Some young animals look a lot like their grown-ups. A kitten looks a lot like a cat. Some look very different. A caterpillar looks very different from a butterfly.'],
+      keyIdea: 'Living things change as they live, and the changes come in order: an egg, then a chick, then a hen. Some change a little, and some change a great deal.',
+      example: { kind: 'life', show: 'then.egg.chick.hen', caption: 'First comes the egg, then the chick, then the hen.' },
+      // P273 paints Silas and his grandpa beside a leafy plant, looking at one caterpillar on a leaf, on the first line, which names them and
+      // the caterpillar (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the caterpillar shows.
+      pictures: [{ serial: 'P273', alt: 'A small boy with tousled light brown hair and light tan skin in a red-and-white striped t-shirt, crouching beside a leafy green plant in a garden and looking closely at one green and yellow caterpillar on a big leaf, his hands on his knees, his grandpa crouching right beside him and pointing at the caterpillar, a man with gray hair combed back, square glasses and light tan skin in a sky-blue sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Silas and his grandpa find a caterpillar on a leaf. It is young now, and it will change a great deal!', show: { kind: 'life', show: 'caterpillar' } },
+        { say: 'Living things change as they live, and the changes come in order. An egg, a chick, a hen!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+        { say: 'First, a chick hatches from the egg. Then the chick grows, day after day, and it becomes a hen. A hen never turns back into a chick!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+        { say: 'A butterfly changes a great deal. First comes a tiny egg on a leaf, and a caterpillar hatches from the tiny egg.', show: { kind: 'life', show: 'then.leafegg.caterpillar' } },
+        { say: 'This caterpillar eats and grows. Next, it becomes a chrysalis. Then a butterfly comes out of the chrysalis!', show: { kind: 'life', show: 'then.caterpillar.chrysalis.butterfly' } },
+        { say: 'A plant changes too. First comes a seed, and next, a sprout comes up from the seed. Then the sprout grows into a tall sunflower.', show: { kind: 'life', show: 'then.seed.sprout.sunflower' } },
+        { say: 'A person changes too. A baby grows into a child, and a child grows into a grown-up. Then the grown-up gets older, year after year. Silas\'s grandpa is an older grown-up now!', show: { kind: 'life', show: 'then.baby-b.child-b.grownup-b.elder-b' } },
+        { say: 'Some young animals look a lot like their grown-ups. A kitten looks a lot like a cat, only smaller, and a puppy looks a lot like a dog.', show: { kind: 'life', show: 'row.kitten.cat.puppy.dog' } },
+        { say: 'Some look very different. A caterpillar looks very different from a butterfly! And a seed looks very different from a sunflower.', show: { kind: 'life', show: 'row.caterpillar.butterfly.seed.sunflower' } },
+        // The next kind and the before kind, each in its bank's own words with the answer next.
+        { say: 'What comes right after the egg? The chick! And what comes right after the chick? The hen!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+        { say: 'And what comes right before the butterfly? The chrysalis! And what comes right before the chrysalis? The caterpillar!', show: { kind: 'life', show: 'then.caterpillar.chrysalis.butterfly' } },
+        // The first kind, both ways.
+        { say: 'Here are a sunflower and a sprout, side by side. These two are from one life. Which one comes first? The sprout, because it grows into the sunflower! Which one comes later? The sunflower!', show: { kind: 'life', show: 'row.sunflower.sprout' } },
+        // The young kind, both ways.
+        { say: 'Which picture shows the butterfly when it was young? The caterpillar! And which picture shows the puppy when it is all grown up? The dog!', show: { kind: 'life', show: 'row.caterpillar.butterfly.puppy.dog' } },
+        { say: 'Which picture shows the grown-up when he was young? The baby! Every grown-up was a baby once, long ago.', show: { kind: 'life', show: 'row.baby-b.grownup-b' } },
+        // The yes or no kind, both kinds of it.
+        { say: 'These two are from one life. Does the child come before the grown-up? Yes! Does the grown-up come before the child? No! The child comes first, and the grown-up comes later.', show: { kind: 'life', show: 'row.grownup-b.child-b' } },
+        { say: 'Does the kitten look a lot like a cat? Yes! Does the kitten look very different from a cat? No! It looks like one, only smaller.', show: { kind: 'life', show: 'row.kitten.cat' } },
+        { say: 'Now you try, with your grown-up. Look for a living thing, like a plant, a pet or you, and tell how it is changing.', show: null },
+        { say: 'Living things change in order, like an egg, a chick and a hen. And a hen never turns back into a chick!', show: { kind: 'life', show: 'then.egg.chick.hen' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.2 (recognizes the changes of living organisms over their lifespan.), in part, since the lesson teaches that a living thing changes in order as it lives, an egg, a chick and a hen, a tiny egg, a caterpillar, a chrysalis and a butterfly, a seed, a sprout and a sunflower, and a baby, a child, a grown-up and an older grown-up, and that some look a lot like their grown-ups from the start, a kitten and a puppy, while some look very different, a caterpillar and a seed, and asks the child what comes right after and right before a step, which of two from one life comes first or later, which picture shows a grown one when it was young or a young one when it is all grown up, and yes or no about which step comes before the other and whether a young one looks a lot like its grown-up, each recognized by a tap, with a turn of the child\'s own to look for a living thing with a grown-up and tell how it is changing, while the child\'s own recognizing of the changes of real living things over their lifespan, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the steps of a life in order by sight and how alike or different two of them look, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-life-next', 'p4-life-before', 'p4-life-first', 'p4-life-young', 'p4-life-yesno'],
+  },
+  // What living things need (pass OO, engineer EA5; TEA's 2027 recommendations, PK4 VI.C.3, "recognizes how living organisms need water, food,
+  // air, and/or shelter to live and grow.", in part, with Head Start's P-SCI 1 at 48 to 60 months, in part; the lead's brief, engineer EA5's
+  // words). In plain terms: a need is something a living thing must have to live and grow. Animals and people need water, food, air and
+  // shelter, a safe place to live, and a shelter fits who lives in it: a bird's nest, a bear's den, a dog's doghouse, a person's home. A plant
+  // needs water, light and air, and it makes its own food with light, so it does not eat (never counted here, since kindergarten's What a plant
+  // needs adds nutrients and space; grade 1's animal lesson has the same four needs). A rock, a block and a toy car are not living, so they need none of them. How to care for a pet
+  // or a plant is pre-K 3's lesson (Care for a living thing), and what makes a thing living at all is VI.C.1's, so neither is taught again
+  // here. True words only: many birds build a nest, not all; many bears, not all, sleep in a den in the winter; a home is a house, an apartment or another safe place to live, so no
+  // line says a home needs a yard; fish are left out, since they take their air from the water; and a row that lacks a need is an animal's or
+  // a plant's, never a child's. Every answer is read from the OO5 block (oo5NeedsOf, OO5_SHELTER, OO5_NOT_LIVING), never written per question,
+  // and the lesson models each way its banks ask with the answer next. The child's own recognizing of the needs of the real plants and animals
+  // around it, which the app cannot see, waits (EARMARKS E13), and the turn asks for it, looking and not touching. Thiago, a new name read
+  // against every early-years name by its letters and its sound, watches a bird drink in the park with his mom in the painting, P275, on the
+  // first line. The turn, line 19, shows no picture; every other line shows what it names, drawn by OO5Needs (kind needs) in src/ui.jsx.
+  {
+    id: 'what-living-things-need',
+    skill: 'Living things',
+    order: 56,
+    requiresWhy: 'What living things need names each need and shows it in its own lines, so it needs no lesson first.',
+    title: 'What living things need',
+    tagline: 'Water, food, air and shelter',
+    lesson: {
+      paragraphs: ['A need is something a living thing must have to live and grow.',
+        'Animals and people need water to drink, food to eat and air to breathe. They need shelter too. Shelter is a safe place to live.',
+        'Many birds build a nest, and a nest keeps the eggs and chicks safe. Many bears sleep in a den in the winter. A dog can rest in a doghouse. People live in homes, and a home can be a house, an apartment or another safe place to live.',
+        'A plant needs water, light and air. A plant does not eat. Its leaves use light to make the plant\'s own food.',
+        'A rock, a block and a toy car are not living, so they need no water, no food and no air. A block is fun to play with, but it is not a need.'],
+      keyIdea: 'Animals and people need water, food, air and shelter to live and grow. A plant needs water, light and air.',
+      example: { kind: 'needs', show: 'row.bird.water.food.air.nest', caption: 'A bird needs water, food, air and a nest for its shelter.' },
+      // P275 paints Thiago and his mom watching a bird drink at a stone birdbath in the park, on the first line, which names the bird and the
+      // water (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the bird drinking shows.
+      pictures: [{ serial: 'P275', alt: 'A small boy with short straight brown hair and golden-brown skin in a sky-blue striped t-shirt, crouching in a park with his hands on his knees and watching a little blue bird drink from a low stone birdbath a few steps away, his mom crouching right beside him with one hand on his back, a woman with long loose brown hair and golden-brown skin in a coral-red blouse, both smiling quietly', step: 0 }],
+      script: [
+        { say: 'Thiago and his mom stay very still and watch a bird in the park. What is the bird drinking? Water! A bird needs water.', show: { kind: 'needs', show: 'bird.drink' } },
+        { say: 'A need is something a living thing must have to live and grow. Animals and people have four needs. A child needs water, food, air and shelter, like a house.', show: { kind: 'needs', show: 'row.child.water.food.air.house' } },
+        // What each need is for (drinking is on line 1).
+        { say: 'What is the bear eating? Food! The child eats food too, with a spoon. Food helps animals and people live and grow.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'bear.eat' }, b: { kind: 'needs', show: 'child.eat' } } },
+        { say: 'What does the child breathe in? Air! We cannot see air, but we breathe it in all day and all night.', show: { kind: 'needs', show: 'child.air' } },
+        // The shelter kind, its three ways.
+        { say: 'Shelter is a safe place to live. What keeps the bird\'s eggs safe? The nest! Many birds build a nest for their eggs and chicks.', show: { kind: 'needs', show: 'bird.home' } },
+        { say: 'Which one is the bear\'s shelter? The den! Many bears sleep in a den in the winter. What keeps the dog safe and dry? The doghouse! It is just right for a dog to rest in.', show: { kind: 'pair', full: true, a: { kind: 'needs', show: 'den' }, b: { kind: 'needs', show: 'doghouse' } } },
+        { say: 'Whose shelter is this? A child\'s! People live in homes, and a home can be a house, an apartment or another safe place to live. It keeps people safe and dry, all year long.', show: { kind: 'needs', show: 'house' } },
+        // The give kind, what a need is, asked both ways.
+        { say: 'Some things are not needs. Which one does the dog need, to live and grow? The water! Which one can the dog live without? The block! A block is fun to play with, but it is not a need.', show: { kind: 'needs', show: 'set.dog.water.block' } },
+        { say: 'Plants are living things too. A plant needs water, light and air. What do the roots of the plant drink up? Water, from the soil! Its leaves take in air.', show: { kind: 'needs', show: 'row.plant.water.light.air' } },
+        { say: 'What does the sun give the plant? Light! It comes from the sun, and it shines on the leaves. What does the plant make for itself? Food! It uses the light to make its own food, so it does not need to eat.', show: { kind: 'needs', show: 'plant.sun' } },
+        // The three kind, its three ways over three things.
+        { say: 'Which one needs to eat food? The dog! Which one uses light to make its own food? The plant! Which one needs no water, no food and no air? The rock, since it is not living!', show: { kind: 'needs', show: 'set.dog.plant.rock' } },
+        { say: 'Which one drinks up water with its roots? The plant! Which one drinks with its mouth? The bird, since it has no roots! Which one is not living? The toy car, which needs no water at all!', show: { kind: 'needs', show: 'set.bird.plant.toycar' } },
+        // The missing kind, for an animal and for a plant, and the yes or no kind's row for a plant.
+        { say: 'Which need of the dog is missing? The doghouse! The dog has water, food and air in the row, so the empty space is for its shelter.', show: { kind: 'needs', show: 'row.dog.water.food.air.gap' } },
+        { say: 'Does the plant have water, light and air here? No! Which need of the plant is missing? The light! The plant has water and air, and it needs the light of the sun too.', show: { kind: 'needs', show: 'row.plant.water.gap.air' } },
+        // The yes or no kind, both questions under a shelter and under an animal, and the row for a bird and a bear.
+        { say: 'Is this a shelter? Yes! A den is a shelter for a bear. Does this need water and air? No! A den is not living, so it needs no water and no air.', show: { kind: 'needs', show: 'den' } },
+        { say: 'Does this need water and air? Yes! A bear needs water and air to live and grow. Is this a shelter? No! A bear is an animal, not a place to live.', show: { kind: 'needs', show: 'bear.awake' } },
+        { say: 'Does the bird have all four needs here? No! Is a need of the bird missing here? Yes! It has food, air and a nest, but the water is missing.', show: { kind: 'needs', show: 'row.bird.gap.food.air.nest' } },
+        { say: 'Does the bear have all four needs here? Yes! Water, food, air and shelter, a den, are all here.', show: { kind: 'needs', show: 'row.bear.water.food.air.den' } },
+        { say: 'Now you try, with your grown-up. Look for a bird, a bug or a plant, and look without touching. What does it need to live and grow?', show: null },
+        { say: 'Animals and people need water, food, air and shelter. Plants need water, light and air, and a plant makes its own food.', show: { kind: 'needs', show: 'plant.sun' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.C.3 (recognizes how living organisms need water, food, air, and/or shelter to live and grow.), in part, since the lesson teaches what a need is, something a living thing must have to live and grow, that animals and people need water to drink, food to eat, air to breathe and shelter, a safe place to live, such as a nest, a den, a doghouse or a home, that a plant needs water, light and air and makes its own food with light, and that a rock, a block and a toy car, which are not living, need none of them and are not needs, and asks the child which of two things an animal, a child or a plant needs to live and grow and which it can live without, what the sun gives a plant and what its roots drink up, which need is missing from a row, which one needs to eat food, which makes its own and which needs none, whose shelter one is and what keeps a dog, a bear or a child safe and dry and a bird\'s eggs safe, and yes or no about a need, a shelter and a full row, each recognized by a tap, with a turn of the child\'s own to look for a bird, a bug or a plant with a grown-up and tell what it needs, while the child\'s own recognizing of the needs of the real plants and animals around it, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, animals, a child and a plant meeting their needs, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-need-give', 'p4-need-missing', 'p4-need-three', 'p4-need-shelter', 'p4-need-yesno'],
+  },
+  // What the Earth gives us (pass OO, engineer EB1; VI.D.1 of the 2027 recommendations, the lead's outline, engineer EB1's words). In plain
+  // terms: what a material is like is what makes it good for something, so each property is taught with its use: rock is hard and strong, for a
+  // wall and a step; soil is crumbly and holds water for roots, for carrots and a flower; wet sand sticks together, for a castle, and deep, dry
+  // sand is soft, under a slide; water washes dirt away, and people and animals drink it, only when a grown-up tells us it is clean. And what went
+  // wrong is shown (round one's fixes): a wall of sand the rain washed away, a step of soil gone to mud, a pot the water ran out of, a
+  // slide that ends on rock and dirty hands, so a child reasons from what failed to what would do the job. It agrees with kindergarten's
+  // Using rocks, soil and water. True words only: some playgrounds have sand under the slide; water helps a carrot grow too, so growing never
+  // stands beside a use of water; and soil and sand never stand together where a question asks what one is like, since each has grains. Every
+  // answer is read from the OO6 block (OO6_USE, OO6_LIKE), never written per question, and the lesson models each way its banks ask with the
+  // answer next. The child's own recognizing of the real ones, which the app cannot see, waits (EARMARKS E13), and the turn asks for it.
+  // Adaeze, a new name read against every early-years name by letters and sound, builds a sandcastle with her class in the painting, P277, on
+  // the first line. The turn shows no picture; every other line shows what it names, drawn by OO6Earth (kind earth) in src/ui.jsx.
+  {
+    id: 'what-the-earth-gives-us',
+    skill: 'Our Earth',
+    order: 57,
+    requiresWhy: 'What the Earth gives us says what each one is like and what it is good for in its own lines, so it needs no lesson first.',
+    title: 'What the Earth gives us',
+    tagline: 'Rocks, soil, sand and water at work',
+    lesson: {
+      paragraphs: ['Rocks, soil, sand and water all come from our Earth, and each one is good for something because of what it is like.',
+        'Rock is hard and strong, so we build walls and steps with it. It stays hard, even in the rain.',
+        'Soil is crumbly, so roots can push through it, and it holds water for them. Carrots and flowers grow in soil.',
+        'Wet sand sticks together, so we can pack it in a pail and make a castle. Deep, dry sand is soft, so some playgrounds have it under the slide.',
+        'Water washes dirt away. People and animals drink water. Only clean water is for drinking, and a grown-up tells us which water is clean.'],
+      keyIdea: 'What something is like tells us what it is good for. Hard rock makes a strong wall, and crumbly soil grows a garden.',
+      example: { kind: 'earth', show: 'wall', caption: 'Rock is hard and strong, so we build walls with it.' },
+      // P277 paints Adaeze and her class building a castle of damp sand at school, a wall of rocks and a garden bed behind them, on the first
+      // line, which names the castle and the sand (docs/ART-REQUESTS.md). Until it is painted, the line's drawing shows.
+      pictures: [{ serial: 'P277', alt: 'A small girl with her black hair in tall threaded loops with a yellow band and deep brown skin in a coral-pink t-shirt, kneeling in a low school sandbox and patting a castle of damp sand with both hands, a boy with floppy dark brown hair and light tan skin in an olive-green t-shirt holding a green pail on its other side, their teacher kneeling right beside the girl, a woman with a gray bob, glasses and light skin in a purple cardigan, a low wall of gray rocks and a garden bed of brown soil with leafy carrot tops behind them, all three smiling', step: 0 }],
+      script: [
+        { say: 'Adaeze and her class make a castle at school, with a pail. Which one would we pack in a pail to make a castle? The wet sand! Wet sand sticks together, so the castle stands up.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'castle' } } },
+        { say: 'Rocks, soil, sand and water all come from our Earth. Each one is good for something, because of what it is like. Let\'s find out what each one gives us!', show: { kind: 'earth', show: 'set.rock.soil.sand.water' } },
+        // The use kind and the for kind, each material and both its uses, and, since round one's fixes, the wrong one at the job, drawn, so a
+        // child sees why it is wrong: a wall of sand in the rain, a step of soil gone to mud, a pot the water ran out of, a slide that ends
+        // on rock, and dirty hands rubbed with sand. These five are what the why kind asks from.
+        { say: 'Listen. This wall was sand, and the rain washed it away. Which one would work better? The rock! Rock is hard and strong, so we build walls with it. Which one would we build a strong wall with? The rock! A wall of rock stands up for years.', show: { kind: 'earth', show: 'fail.wall+rock+wall' } },
+        { say: 'Listen. This step was soil, and it turned to mud in the rain. Which one would we make a step with? The rock! Rock stays hard, even in the rain, so we can stand on it.', show: { kind: 'earth', show: 'fail.step+rock+step' } },
+        { say: 'Soil is soft and crumbly, so roots can push through it. Which one would we grow carrots in? The soil, all brown and soft for the roots! What do we use this for? Growing carrots!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'garden' } } },
+        { say: 'Listen. We want a flower to grow, but this pot was full of water, and it all ran out. Which one would we grow a flower in? The soil! It holds water for the roots, and the roots hold on to it. What do we use this for? Growing a flower!', show: { kind: 'earth', show: 'fail.pot+soil+pot' } },
+        { say: 'Listen. We want a soft, dry landing, but this slide ends on hard rock. Which one would we put under a slide, for a soft, dry landing? The sand! Deep, dry sand is loose, and it is made of tiny grains, so our feet sink into it.', show: { kind: 'earth', show: 'fail.slide+sand+landing' } },
+        { say: 'Listen. We rubbed these dirty hands with sand, and they are still dirty. Which one would work better? The water! Water runs, drips and splashes, and it takes the dirt off dirty hands. Which one would we wash our hands with? The water!', show: { kind: 'earth', show: 'fail.hands+water+wash' } },
+        { say: 'People and animals drink clean water, because our bodies need it. What is clean water good for? Having a drink! A grown-up tells us which water is clean. A muddy puddle has dirt in it, so we never drink from it.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'drink' }, b: { kind: 'earth', show: 'puddle' } } },
+        // The why kind's other half: what one is like, heard, and what it is good for.
+        { say: 'Listen. It is hard and strong. What is it good for? Building a wall that will stand up for years! Washing our hands needs something wet.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wall' }, b: { kind: 'earth', show: 'wash' } } },
+        { say: 'Listen. It is wet, and it sticks together. What is it good for? Making a sandcastle! Would we pack this in a pail to make a castle? Yes, because wet sand sticks together!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'wetsand' }, b: { kind: 'earth', show: 'castle' } } },
+        // The like kind, what one is like, with its answer next.
+        { say: 'Which one holds water for roots? The soil, and it turns to mud in the rain! Which one stays hard in the rain? The rock! It is one hard piece, wet or dry.', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'soil' }, b: { kind: 'earth', show: 'rock' } } },
+        { say: 'Which one sticks together when it is wet? The sand, but rain can wash it away when it stands outside! Which one washes dirt away? The water!', show: { kind: 'pair', full: true, a: { kind: 'earth', show: 'sand' }, b: { kind: 'earth', show: 'water' } } },
+        // The yes or no kind, its three ways.
+        { say: 'Would we make a step with this? Yes! Rock stays hard in the rain and in the sun, so nobody sinks into it. Does this wash dirt away? No, this rock is hard and dry, and water is what takes the dirt off. Would we ask a grown-up for a drink of this? No, nobody can drink a rock!', show: { kind: 'earth', show: 'rock' } },
+        { say: 'Is this clean water to drink? No, it has dirt in it, so we never drink from it! Is this a muddy puddle? Yes! Clean water in a glass is for drinking.', show: { kind: 'earth', show: 'puddle' } },
+        { say: 'Now you try, with your grown-up. Find a rock as big as your hand, some soil, some sand or some water. What is it like, and what is it good for? Then wash your hands!', show: null },
+        { say: 'Rock for a wall, soil for carrots, wet sand for a castle, and clean water to drink. Thank you, Earth!', show: { kind: 'earth', show: 'wall+garden+castle+drink' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.1 (recognizes properties of earth materials such as rocks, soil, sand, and water and their uses.), in part, since the lesson teaches what each one is like and what that makes it good for, rock, hard and strong, for a wall and a step, soil, crumbly and holding water for roots, for carrots and a flower, sand, which sticks together when it is wet and is soft when it is deep and dry, for a castle packed in a pail and a landing under a slide, and water, which washes dirt away and which people and animals drink when a grown-up tells us it is clean, for washing and drinking, and shows the wrong one at a job, a wall of sand washed away, a step of soil gone to mud, a pot the water ran out of and a slide that ends on rock, and asks the child which one we would use, which one would work better, what one is good for by what it is like, which one is like the words, what we use one for, and yes or no about a use, a property and clean water, each recognized by a tap, with a turn of the child\'s own to find one with a grown-up and tell what it is good for, while the child\'s own recognizing of the properties of the real ones in its hands, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, four materials and what each one does, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-earth-use', 'p4-earth-why', 'p4-earth-like', 'p4-earth-for', 'p4-earth-yesno'],
+  },
+  // Use it again (pass OO, engineer EB2; TEA's 2027 recommendations, PK4 VI.D.4, "participates in caring for the environment.", in part, with
+  // Head Start's P-SCI 3 at 48 to 60 months, in part; the lead's brief, engineer EB2's words). In plain terms: three ways a class cares for
+  // the Earth. Use less: the water and the light go off, one paper towel is enough, and both sides of a paper are drawn on. Use something
+  // again: a box becomes a garage, a plastic jar a crayon cup, a sock a puppet, a used paper a hat. Recycle: clean paper, cans and bottles go
+  // in the class's recycling bin, to be made into something new. True words only: every town has its own list, so the bins are always "our
+  // class's", the list is the class's own, and a grown-up says what goes in the bin where a child lives; food never goes in, and a napkin
+  // with food on it goes in the trash can. Safety: the jar is plastic, a grown-up rinses the cans, nobody uses anything sharp or broken, and
+  // hands are washed after. No line shames a home with no recycling bin or one that uses paper plates or a car. It agrees with Take care of
+  // our things (the picture on a bin shows what goes in it) and with grade 3's tiny farm (reusing an old jug). Every answer is read from the OO7
+  // block (OO7_WAYS, OO7_BIN, OO7_BECOME, OO7_SAVES), never written per question, and the lesson models each way its banks ask with the
+  // answer next. The child's own taking part in caring, which the app cannot see, waits (EARMARKS E13), and the turn asks for it. Rafa and
+  // his teacher, Ms. Selma, new names read against every early-years name by letters and sound, put paper in the class's recycling bin in the
+  // painting, P279, on the first line. The turn, line 17, shows no picture; every other line shows what it names, drawn by OO7Care (kind
+  // care) in src/ui.jsx.
+  {
+    id: 'use-it-again',
+    skill: 'Our Earth',
+    order: 58,
+    requiresWhy: 'Use it again teaches its three ways, one by one, in its own lines, so it needs no lesson first.',
+    title: 'Use it again',
+    tagline: 'Use less, use it again, recycle',
+    lesson: {
+      paragraphs: ['We can care for the Earth in three ways. We use less, we use something again, and we recycle.',
+        'To use less, turn the water off while you scrub, turn the light off when a room is empty, take just one paper towel, and draw on both sides of a paper.',
+        'To use something again, find a new job for it. A box can become a garage, a plastic jar can become a crayon cup, a sock can become a puppet, and a paper can become a hat.',
+        'To recycle is to put old things where they can be made into new things. Our class\'s recycling bin is for clean paper, cans and bottles. Food never goes in it. Each town has its own list, so ask a grown-up what goes in the bin where you live.'],
+      keyIdea: 'We care for the Earth when we use less, use something again, and recycle.',
+      example: { kind: 'care', show: 'again.box', caption: 'The box became a garage, so we use the box again.' },
+      // P279 paints Rafa putting paper in the class's blue recycling bin with Ms. Selma right beside him, on the first line, which names all of
+      // it (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of a hand putting paper in a recycling bin shows.
+      pictures: [{ serial: 'P279', alt: 'A boy of four with wavy black hair combed back off his forehead and warm tan skin in a cobalt-blue striped shirt, putting one clean sheet of paper into the open top of a plain blue recycling bin with nothing on its sides in a classroom, his teacher kneeling right beside him and holding a clean cardboard box, a woman with long straight copper-brown hair, round red glasses and deep brown skin in a leaf-green blouse, both smiling', step: 0 }],
+      script: [
+        { say: 'Rafa and his teacher, Ms. Selma, care for the Earth, and the paper goes in the recycling bin. There are three ways to care. We use less, we use something again, and we recycle!', show: { kind: 'care', show: 'rec.paper' } },
+        // The saves kind, its four pairs, less and more.
+        { say: 'First, we use less. The water is off while Rafa scrubs his hands with soap. Which picture uses less water? The one with the water off, since running water uses more!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'sink.off' }, b: { kind: 'care', show: 'sink.on' } } },
+        { say: 'Everyone goes out to play, so the room is empty. Which picture uses more power? The one with the light on! When the light is off, we save power.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'lamp.on' }, b: { kind: 'care', show: 'lamp.off' } } },
+        { say: 'Just one paper towel is enough for two wet hands. Which picture uses less paper? The one paper towel! A big pile of paper towels uses more paper.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'towel.one' }, b: { kind: 'care', show: 'towel.many' } } },
+        { say: 'Rafa draws on one side of his paper, and then he draws on the other side. Which picture uses more paper? The three papers! One paper with pictures on both sides uses less.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'draw.both' }, b: { kind: 'care', show: 'draw.three' } } },
+        // The become kind, its four pairs, both ways.
+        { say: 'Next, we use something again, the way Rafa\'s class used the box again. What did the box become? A garage, so we use the box again as a place to park toy cars!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'box' }, b: { kind: 'care', show: 'again.box' } } },
+        { say: 'The plastic jar is empty now, and Ms. Selma rinsed it clean. What did the jar become? A crayon cup, so the jar has a new job!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'jar' }, b: { kind: 'care', show: 'again.jar' } } },
+        { say: 'What was the puppet before? A sock! It was too small to wear, so Rafa drew a face on it.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'again.sock' }, b: { kind: 'care', show: 'sock' } } },
+        { say: 'What was the hat before? A paper! Rafa was done with his picture, so Ms. Selma helped him fold it. Now it is a different thing, a hat!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'again.hat' }, b: { kind: 'care', show: 'sheet' } } },
+        // The bin kind, both ways, by the class's own list.
+        { say: 'Last, we recycle. Old paper and old tin cans go in the recycling bin, so they can be made into something new. An old tin can becomes a new tin can!', show: { kind: 'care', show: 'rec.paper+rec.can' } },
+        { say: 'Our class\'s recycling bin is for clean paper, cans and bottles. Where does the bottle go in our class? In the recycling bin! Each town has its own list, so ask a grown-up about yours.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'bottle' }, b: { kind: 'care', show: 'recbin' } } },
+        { say: 'Where does the banana peel go in our class? In the trash can! A banana peel is food, and food never goes in the recycling bin.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'peel' }, b: { kind: 'care', show: 'can' } } },
+        { say: 'Which one goes in our class\'s recycling bin? The tin can! It is clean. Which one goes in our class\'s trash can? The dirty paper napkin, since it has food on it!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'metal' }, b: { kind: 'care', show: 'used' } } },
+        // The yes or no kind, its three ways, and the way kind with all three side by side.
+        { say: 'Does this go in our class\'s recycling bin? No! An apple core is food. Does this go in our class\'s trash can? Yes! Dirty paper napkins and food go there.', show: { kind: 'care', show: 'core' } },
+        { say: 'Are we saving water here? No, the water is running, and nobody is there. Do we need to turn the light off? Yes, because the light is on in an empty room, and that uses more power!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'sink.on' }, b: { kind: 'care', show: 'lamp.on' } } },
+        { say: 'Which picture shows using less? The one with the water off, so we use less water! Which picture shows using something again? The puppet, because it was a sock before we used it again! Which picture shows recycling? The bottle going in the recycling bin!', show: { kind: 'care', show: 'sink.off+again.sock+rec.bottle' } },
+        { say: 'Now you try, with your grown-up. Find an empty box, and tell what the box could become. Never use anything sharp or broken, and wash your hands after.', show: null },
+        { say: 'Is this recycling? No, because the box became a garage for toy cars! Is this using something again? Yes! We use less, we use something again, and we recycle.', show: { kind: 'care', show: 'again.box' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.D.4 (participates in caring for the environment.), in part, since the lesson teaches three ways a class cares for the Earth, using less, with the water and the light turned off, one paper towel and both sides of a paper, using something again, a box, a jar, a sock and a paper each given a new job, and recycling, clean paper, cans and bottles in the class\'s own recycling bin and food and dirty paper napkins in its trash can, and asks the child which picture shows each way, which bin a thing goes in, what a thing became and what it was before, which picture uses less or more, and yes or no about each, with a turn of the child\'s own to find an empty box with a grown-up and tell what it could become, while the child\'s own taking part in caring for the environment, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts objects into two groups, clean paper, cans and bottles for the recycling bin and food and dirty paper napkins for the trash can, while sorting them with increasing independence is the child\'s own, and using measurement tools is not this lesson\'s (EARMARKS E13).'],
+    generators: ['p4-again-way', 'p4-again-bin', 'p4-again-become', 'p4-again-saves', 'p4-again-yesno'],
+  },
+  // Tools to build with (pass OO, engineer EB3; TEA's 2027 recommendations, PK4 VI.E.1, "selects and uses appropriate tools and materials to
+  // build or create.", in part, with Head Start's P-SCI 1 at 48 to 60 months, in part; the lead's brief, engineer EB3's words). In plain
+  // terms: a tool goes with its job (child scissors cut paper, tape and glue hold things together, a crayon draws the plan, a ruler makes a
+  // straight line, a paintbrush paints), and so does a material (a box for a strong house, paper for a flag, cloth for a curtain, a plastic tub
+  // for a boat); and when something goes wrong, we look for why. It follows pre-K 3's What can we build with?, agrees with Ask about what
+  // you see's neighbor The right science tool (a tool helps us; a ruler is long and flat with lines along it), whose tools find something out
+  // where these make something, and leaves asking and planning as a rule of its own to kindergarten's Ask, plan, build. Safety, on the lines
+  // a child hears: child scissors, with a grown-up right beside, a grown-up cuts a thick box, and no hammer, nail or hot glue is named. Every
+  // answer is read from the OO8 block (OO8_SETS4, OO8_JOBS, OO8_NEEDS4, OO8_HELD), never written per question, and each way its banks ask is
+  // modeled with the answer next. The child's own choosing and using of real tools, which the app cannot see, waits (EARMARKS E13), and the
+  // turn asks for it with a grown-up. Ruben, his friend Tala and their teacher, new names read against every early-years name, plan a teddy
+  // bear's house in the painting, P281, on the first line. The turn, line 18, shows no picture; every other line shows what it names, drawn by
+  // OO8Craft (kind craft) in src/ui.jsx.
+  {
+    id: 'tools-to-build-with',
+    skill: 'Building',
+    order: 59,
+    requiresWhy: 'Tools to build with says what each tool and each material is for in its own lines, so it needs no lesson first.',
+    title: 'Tools to build with',
+    tagline: 'The right tool and the right material for the job',
+    lesson: {
+      paragraphs: ['A tool helps us do a job. Child scissors cut paper, with a grown-up right beside us. Tape and glue hold things together. A crayon draws the plan, a ruler helps us make a straight line, and a paintbrush paints a box.',
+        'What we build with is called a material. A box is strong, with flat walls, so it makes a good house. Paper is thin and easy to cut, so it makes a good flag. Cloth is soft, so it makes a good curtain. A plastic tub keeps water out, so it makes a good boat.',
+        'Sometimes something goes wrong. Glue does not hold on a wet box, so a roof slides off. A wall made of paper bends over. Then we ask why, and we try another way.'],
+      keyIdea: 'Pick the tool that fits the job, and the material that fits the job. When something goes wrong, ask why and try another way.',
+      example: { kind: 'craft', show: 'row.scissors.cut', caption: 'Child scissors cut paper, so we use them to cut out a flag.' },
+      // P281 paints Ruben drawing the plan, Tala with the box and their teacher beside them, on the first line (docs/ART-REQUESTS.md). Until
+      // it is painted, the line's drawing of the house shows.
+      pictures: [{ serial: 'P281', alt: 'A small boy with coffee-brown hair in a tousled side sweep and light olive skin in a mint-green polo shirt, sitting at a low classroom table and drawing a plan of a little house on a big sheet of paper with one orange crayon, his friend, a girl with black hair held back by two coral clips and medium brown skin in a lemon-yellow sweater, beside him holding a cardboard box with both hands, their teacher sitting right beside them, a woman with salt-and-pepper hair in a smooth French roll and dark brown skin in a rust-orange blouse, a roll of tape, a bottle of glue and a brown teddy bear on the table, all three smiling', step: 0 }],
+      script: [
+        { say: 'Ruben, his friend Tala and their teacher want to build a house for a teddy bear. What will they need? Tools, and materials!', show: { kind: 'craft', show: 'roofon' } },
+        { say: 'A tool helps us do a job. Child scissors are for cutting paper, with a grown-up right beside you. Snip, snip! They cut a little flag out of a sheet of paper.', show: { kind: 'craft', show: 'row.scissors.cut' } },
+        { say: 'Tape is for holding things together. It holds two boxes together! Glue is for holding things together too, and it sticks a paper star on a box.', show: { kind: 'craft', show: 'row.tape.joined.glue.stuck' } },
+        { say: 'A crayon is for drawing a plan of the house, before we build. A ruler is for making a straight line, like a line for the door.', show: { kind: 'craft', show: 'row.crayon.plan.ruler.straight' } },
+        { say: 'Swish, swish! A paintbrush is for painting a box. It paints the whole box red.', show: { kind: 'craft', show: 'row.brush.painted' } },
+        { say: 'What we build with is called a material. A box is stiff and strong, with flat walls, so it makes a good house. Paper is thin and easy to cut, so it makes a good flag.', show: { kind: 'craft', show: 'row.box.roofon.paper.flag' } },
+        { say: 'Cloth is soft, so it makes a good curtain for a window, or a blanket for the bear. A plastic tub is round and hard, and it keeps water out, so it makes a good boat.', show: { kind: 'craft', show: 'row.cloth.curtain.tub.boat' } },
+        // The tool kind, the does kind and the material kind, each a question of its bank with its answer next.
+        { say: 'Tala wants to cut out a paper flag. Which tool should she use? The scissors! The ruler is for making a straight line, not for this job.', show: { kind: 'craft', show: 'row.scissors.ruler' } },
+        { say: 'Which picture shows what this tool does? It is the paintbrush, so it is the red box! The straight line is a job for the ruler, not for the paintbrush.', show: { kind: 'craft', show: 'row.brush.painted.straight' } },
+        { say: 'Ruben wants to make a boat that keeps water out. Which material should he use? The plastic tub! A box, paper and cloth soak up water.', show: { kind: 'craft', show: 'row.tub.box.paper.cloth' } },
+        { say: 'A box is too thick for child scissors, so a grown-up cuts it. Cloth flops over, so it is too floppy for child scissors. Child scissors cut paper!', show: { kind: 'craft', show: 'row.box.cloth.scissors.paper' } },
+        // The held kind: what happens next, what went wrong, and which one was used, each both ways.
+        { say: 'Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? The roof on the ground! Glue does not hold on a wet box, so it slid off. Ruben glued a roof on a box, and it stayed on. Which box did he use? The dry box!', show: { kind: 'craft', show: 'row.wetbox.roofoff.drybox.roofon' } },
+        { say: 'Tala painted two walls green, one made of a box and one made of paper. The wall made of a box is strong, so it stood up. The wall made of paper is thin, so it bent over. With a ruler, Tala made a straight line. With no ruler, she made a line fast, and it came out wavy.', show: { kind: 'craft', show: 'row.stands.bent.straight.wavy' } },
+        { say: 'Ruben made a boat. It floated at first. Then something went wrong, and it sank down into the water. What did he use? The paper! Paper soaks up water, so a paper boat gets soggy and sinks. A plastic tub keeps water out, so its boat still floats, all day long.', show: { kind: 'craft', show: 'row.soggy.paper.tub.boat' } },
+        { say: 'In the rain, Tala put a plastic tub over the teddy bear, and the bear under it stayed dry. When she put a cloth over it, the bear got wet!', show: { kind: 'craft', show: 'row.tub.dryteddy.cloth.wetteddy' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this tool for holding things together? Yes! It is tape. Is this tool for painting a box? No! It is tape, and the paintbrush is for painting a box.', show: { kind: 'craft', show: 'row.tape.brush' } },
+        { say: 'Is this good for a soft curtain? Yes! Cloth is soft, so it makes a good curtain. Is this good for a boat that keeps water out? No! Cloth soaks up water, and a plastic tub keeps it out.', show: { kind: 'craft', show: 'cloth' } },
+        { say: 'Now you try, with your grown-up. Pick something to build, and draw a plan. Which tools and materials will you need? Build it together!', show: null },
+        { say: 'Child scissors cut out a paper flag, and a plastic tub makes a good boat. We pick what fits the job! When something goes wrong, we ask why, and we try another way.', show: { kind: 'craft', show: 'row.scissors.cut.tub.boat' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.1 (selects and uses appropriate tools and materials to build or create.), in part, since the lesson teaches the job of six tools, child scissors for cutting paper with a grown-up right beside, tape and glue for holding things together, a crayon for drawing a plan, a ruler for making a straight line and a paintbrush for painting a box, and what four materials are good for, a box for a strong house, paper for a flag, cloth for a soft curtain and a plastic tub for a boat, and what goes wrong when a material does not fit, glue on a wet box, a wall or a boat made of paper, and asks the child which tool a job needs, what a tool does, which material fits what someone wants to make, what happens next and what was used when it went wrong, and yes or no about a tool and a material, each chosen by a tap, with a turn of the child\'s own to plan and build something with a grown-up, while the child\'s own choosing and using of real tools and materials, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, materials and what happens to them, a roof on a dry box and a wet one, a wall and a boat of two materials, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-craft-tool', 'p4-craft-does', 'p4-craft-material', 'p4-craft-held', 'p4-craft-yesno'],
+  },
+  // Plan it, build it, test it (pass OO, engineer EB4; TEA's 2027 recommendations, PK4 VI.E.2, "plans, constructs, and tests simple
+  // structures to solve a problem.", in part, with Head Start's P-SCI 5 at 48 to 60 months, in part; the lead's brief, engineer EB4's
+  // words). In plain terms: to make something that fixes a problem, we plan it (we draw it first), we build it, and we test it, and when
+  // it does not hold we change one thing and test again. One structure all through, a bridge for a toy truck, a strip of thin
+  // cardboard over two blocks: flat, it sags; with its sides folded up, it holds; with the blocks too far apart it does not reach, and
+  // with a ball under one end it falls, since the ball rolls away. How each was checked is at the head of the OO9 block. A bridge that does
+  // not hold is news, never the child's failure (round one's fixes: a test that shows the strip sags has worked, so the lesson asks if the
+  // bridge held, never if the test worked), as kindergarten's Ask, plan, build says ("Change the plan and try again."). Every answer is
+  // read from the OO9 block (OO9_BRIDGES, OO9_TESTS, OO9_ORDER), never written per question, and the lesson models each way its banks ask
+  // with the answer next. Safety: the bridge is low, on the floor, a grown-up cuts the cardboard, and the turn asks for a grown-up right
+  // beside. Kenji and Zola, classmates with names no early-years course has, are in the painting, P283, on the first line. Line 17, the
+  // turn, shows no picture; every other line shows what it names, drawn by OO9Fix in src/ui.jsx.
+  {
+    id: 'plan-build-test',
+    skill: 'Building',
+    order: 60,
+    requiresWhy: 'Plan it, build it, test it says each step and shows every bridge its questions use in its own lines, so it needs no lesson first.',
+    title: 'Plan it, build it, test it',
+    tagline: 'A little bridge for a toy truck',
+    lesson: {
+      paragraphs: ['To make something that fixes a problem, we take three steps. First we plan, and we draw it. Next we build. Then we test it, to see if it works.',
+        'Kenji and Zola want a bridge for a toy truck, so they put a strip of thin cardboard over two blocks. The flat strip sags under the truck.',
+        'So they change one thing, and they test again. They fold the sides of the strip up. A folded strip is hard to bend, so it holds the truck.',
+        'If the blocks are too far apart, the strip does not reach both blocks. If a ball is under one end, the ball rolls away. A block is flat, so it does not roll.',
+        'When the bridge does not hold, that is not bad. It tells us what to change.'],
+      keyIdea: 'First we plan, next we build, and then we test. If the bridge does not hold, we change one thing and test again.',
+      example: { kind: 'fix', show: 'steps', caption: 'Plan the bridge, build the bridge, and test the bridge.' },
+      // P283 paints Kenji and Zola on the floor beside two blocks with a toy truck, on the first line, which names them, the blocks and the
+      // truck (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the two blocks and the truck shows.
+      pictures: [{ serial: 'P283', alt: 'A small boy with feathery black hair over the tops of his ears and light tan skin in a mustard-yellow t-shirt, sitting on a classroom rug and holding a toy truck, and a small girl with black hair in four puffy sections, each tied with a white ribbon, and deep brown skin in a sky-blue jumper dress, sitting right beside him, two big blue blocks standing a little way apart on the rug in front of them, both looking at the blocks and smiling', step: 0 }],
+      script: [
+        { say: 'Kenji and Zola have a toy truck and two blocks. Oh no! The truck cannot get across from one block to the other, and that is a problem. They want to make a bridge for the truck!', show: { kind: 'fix', show: 'need' } },
+        { say: 'To make a bridge, we take three steps. First we plan, next we build, and then we test!', show: { kind: 'fix', show: 'steps' } },
+        // The step kind and the next kind together, one step a line.
+        { say: 'What comes first? The plan! Listen. Zola draws the bridge on paper, with two blocks and a strip. Which step is it? Plan, which is when we draw it first, before we build.', show: { kind: 'fix', show: 'step.plan' } },
+        { say: 'Kenji and Zola drew a plan, so what comes next? Build! Kenji puts the strip on top of the two blocks. Which step is it? Build! We put the parts together. The strip is thin cardboard, and a grown-up cut it.', show: { kind: 'fix', show: 'step.build' } },
+        { say: 'Kenji and Zola built the bridge, so what comes next? Test! Zola puts the truck on the bridge, to see if it holds. Which step is it? Test! After we build, we try it, and we look at what happened.', show: { kind: 'fix', show: 'step.test' } },
+        // The three tests that do not work, each in the test kind's words over its two tiles, and the change that answers it.
+        { say: 'The strip is flat. Kenji and Zola test the bridge with the truck. Which picture shows what happened? The flat strip sags under the truck, and it bends down in the middle!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'flat.fails' }, b: { kind: 'fix', show: 'flat.holds' } } },
+        { say: 'Did the bridge hold the truck? No! Does the bridge need a change? Yes, because the flat strip sags under the truck. When the bridge does not hold, that is not bad. It tells us what to change!', show: { kind: 'fix', show: 'flat.fails' } },
+        { say: 'Kenji and Zola tested the bridge, and the flat strip sagged. What comes next? Change one thing, and then test again! Which change will help? Fold the sides of the strip up! Paint changes only the color, so the strip still sags.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.paint' } } },
+        { say: 'They changed one thing. What comes next? Test again, now that the sides of the strip are folded up! Which picture shows what happened? The folded strip holds the truck, because a folded strip is hard to bend.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'good.fails' }, b: { kind: 'fix', show: 'good.holds' } } },
+        { say: 'Did the bridge hold the truck? Yes! Does the bridge need a change? No, because the two blocks are close together and the bridge holds the truck.', show: { kind: 'fix', show: 'good.holds' } },
+        { say: 'Now the blocks are far apart. Kenji lays the strip across, to test the bridge. Which picture shows what happened? The strip does not reach both blocks, so it falls down.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'far.holds' }, b: { kind: 'fix', show: 'far.fails' } } },
+        { say: 'Which change will help? Move the blocks closer together, and then the strip can reach both blocks! A fold does not make the strip longer.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'to.fold' }, b: { kind: 'fix', show: 'to.close' } } },
+        { say: 'Next, a ball is under one end of the strip. Zola tests the bridge with the truck. Which picture shows what happened? The ball rolls away, so the strip falls down!', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'round.fails' }, b: { kind: 'fix', show: 'round.holds' } } },
+        { say: 'Which change will help? Use a block in place of the ball! A fold does not stop the ball, but a block is flat, so it does not roll. When there is no ball under the strip, a block in place of the ball does not help.', show: { kind: 'fix', show: 'to.block' } },
+        // The yes or no kind about the order of the steps, both ways round.
+        { say: 'Do we plan first, and then build? Yes! Do we build first, and then plan? No! The plan comes before we put the strip on the blocks.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.plan' }, b: { kind: 'fix', show: 'step.build' } } },
+        { say: 'Do we build before we test? Yes! Do we test before we build? No! We need a bridge before we can test it with the truck.', show: { kind: 'pair', full: true, a: { kind: 'fix', show: 'step.build' }, b: { kind: 'fix', show: 'step.test' } } },
+        { say: 'Now you try, with your grown-up right beside you. Put a strip of thin cardboard over two blocks on the floor, and test it with a toy truck. If it sags, what could you change?', show: null },
+        { say: 'Plan it, build it, test it! If the bridge does not hold, change one thing, and test again.', show: { kind: 'fix', show: 'steps' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VI.E.2 (plans, constructs, and tests simple structures to solve a problem.), in part, since the lesson teaches the three steps, plan, build and test, and that we change one thing and test again when the bridge does not hold, with one simple structure that solves a problem, a bridge of thin cardboard over two blocks for a toy truck, flat, folded, with its blocks too far apart and with a ball under one end, and asks the child which step a child is on, what comes first and next, which picture shows what happened in a test, which change will help, and yes or no about what a bridge did and the order of the steps, with a turn of the child\'s own to put a strip over two blocks and test it with a grown-up, while the planning, constructing and testing of a structure of the child\'s own are the child\'s own, which the app cannot see (EARMARKS E13), and Head Start ELOF Goal P-SCI 5 (plans and conducts investigations and experiments), whose 48 to 60 month progression reads "With increasing independence, engages in some parts of conducting complex investigations or experiments. Increasingly able to articulate the steps that need to be taken to conduct an investigation. Uses more complex ways to gather and record data, such as with adult support, makes a graph that shows children\'s favorite snacks.", in part, since the lesson teaches the steps of a test in order and asks about their order and about what each test showed, while the conducting, the telling of the steps and the recording wait (EARMARKS E13).'],
+    generators: ['p4-bridge-step', 'p4-bridge-next', 'p4-bridge-test', 'p4-bridge-change', 'p4-bridge-yesno'],
+  },
+  // How families celebrate (pass OO, engineer EC1; TEA's 2027 recommendations, PK4 VII.A.2, "identifies similarities and differences in
+  // characteristics of family traditions cultural influences, and community celebrations, including food, music, and clothing.", in part, its
+  // missing comma TEA's own, with Head Start's P-SE 11 at 48 to 60 months, in part; the lead's brief, engineer EC1's words). In plain terms:
+  // Jia's family and Amadou's family each have a family day once a year. The food, the music, the clothes and what each does with its town are
+  // different, and tea, flowers, a camera and a song are the same; and two different things can still be alike, since a flute and a kora are both
+  // for music (the alike bank, pass OO's lesson read). Each thing is said of that one made family only: no religion, no country and
+  // no holiday is named, and neither family is the usual one. It follows pre-K 3's Things my family does and leaves Families alike and
+  // different, with its reasons, to kindergarten. Every answer is read from OP1_ONLY and OP1_SHARED, never written per question, and each way
+  // its banks ask is modeled on a line with the answer next. The turn, line 18, shows no picture; every other line shows what it names, drawn
+  // by OP1Folk (kind folk) in src/ui.jsx.
+  {
+    id: 'alike-and-different-families',
+    skill: 'My world',
+    order: 61,
+    requiresWhy: 'How families celebrate says what each family has and what both have in its own lines, so it needs no lesson first.',
+    title: 'How families celebrate',
+    tagline: 'What is the same, and what is different',
+    lesson: {
+      paragraphs: ['Once a year, Jia\'s family and Amadou\'s family each have a big family day.',
+        'Some things are different. Jia\'s family eats dumplings, plays a flute, wears a red jacket and carries lanterns. Amadou\'s family eats rice and fish, plays a kora, wears a boubou and flies kites.',
+        'Some things are the same. Both families drink tea, pick flowers, bring a camera and sing a song.',
+        'Two different things can be alike, too. A flute and a kora are different, and both families make music.',
+        'Every family\'s day is a little different, and that is okay.'],
+      keyIdea: 'Two families can do some things the same and some things in different ways. Every family\'s day is a little different, and that is okay.',
+      example: { kind: 'folk', show: 'two.dumplings.rice', caption: 'Jia\'s family eats dumplings, and Amadou\'s family eats rice and fish.' },
+      // P286 paints Jia with her grandma and Amadou with his grandpa on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four shows.
+      pictures: [{ serial: 'P286', alt: 'A small girl with black hair cut level with her chin all the way around and light tan skin in a green sweater, standing beside her grandma, a woman with silver hair brushed back from her face, round glasses and light tan skin in a purple blouse, and a small boy with black hair in a big soft cloud of little rings and deep brown skin in a yellow shirt, standing beside his grandpa, a man with white hair only above his ears, a fluffy white beard and deep brown skin in a teal shirt, all four in a sunny town park and smiling', step: 0 }],
+      script: [
+        { say: 'This is Jia with her grandma. This is Amadou with his grandpa. Once a year, each family has a big family day!', show: { kind: 'folk', show: 'row.jiafam.amafam' } },
+        { say: 'What do they eat? Jia\'s family eats dumplings, soft dough with food inside. Amadou\'s family eats rice and fish, all from one big bowl.', show: { kind: 'folk', show: 'two.dumplings.rice' } },
+        { say: 'What do they play? Jia\'s family plays a flute, and they blow into it, toot, toot! Amadou\'s family plays a kora, and they pluck its strings, plink, plink!', show: { kind: 'folk', show: 'two.flute.kora' } },
+        { say: 'What do they wear? Jia\'s family wears a red jacket. Amadou\'s family wears a boubou, a long, wide robe.', show: { kind: 'folk', show: 'two.jacket.boubou' } },
+        { say: 'What do they do with the town? Jia\'s family carries lanterns at night, and Amadou\'s family flies kites in the wind. The whole town comes!', show: { kind: 'folk', show: 'two.lanterns.kites' } },
+        { say: 'Dumplings are different from rice and fish, and both are food, so we eat them. The flute is different from the kora, and both are for music, so we play them! Every family\'s day is a little different, and that is okay.', show: { kind: 'folk', show: 'row.dumplings.rice.flute.kora' } },
+        { say: 'But look, some things are the same! Both families drink tea. When we say both, we mean Jia\'s family and Amadou\'s family too.', show: { kind: 'folk', show: 'two.tea.tea' } },
+        { say: 'Both families pick flowers. Each family brings a camera and takes a picture. And both families sing a song, la, la, la!', show: { kind: 'folk', show: 'row.flowers.camera.song' } },
+        // The whose kind and the what kind.
+        { say: 'Which family has this? It is a kora, so the answer is Amadou\'s family! Jia\'s family plays a flute, and a flute is long and thin.', show: { kind: 'folk', show: 'row.kora.amafam.jiafam' } },
+        { say: 'What does Jia\'s family eat? The dumplings! The rice and fish are what Amadou\'s family eats.', show: { kind: 'folk', show: 'row.dumplings.rice' } },
+        { say: 'What does Amadou\'s family do with the town? The kites! Amadou\'s family flies them. The lanterns are what Jia\'s family carries.', show: { kind: 'folk', show: 'row.kites.lanterns' } },
+        // The both kind, its three ways.
+        { say: 'Which one do both families have? The tea! Which one does only Jia\'s family have? The red jacket! Of these two families, only Jia\'s family wears it on the family day.', show: { kind: 'folk', show: 'row.tea.jacket' } },
+        { say: 'Which one does only Amadou\'s family have? The boubou! Which one do both families have? The song, because both families sing a song!', show: { kind: 'folk', show: 'row.boubou.song' } },
+        // The alike kind, its two ways: two different things, and what is the same about them.
+        { say: 'These two are different, a red jacket and a boubou. What do we do with both of them? We wear them! Clothes are something we wear, so both families dress up, each in its own way.', show: { kind: 'folk', show: 'row.jacket.boubou' } },
+        { say: 'The flute is for music. Which one is the same kind of thing? The kora, because it is for music, like the flute! Both families make music on their big day.', show: { kind: 'folk', show: 'row.flute.kora' } },
+        // The yes or no kind, both answers of each question.
+        { say: 'Do both families have this? Yes! Both families pick flowers and put them on the table. Does only Jia\'s family have this? No!', show: { kind: 'folk', show: 'flowers' } },
+        { say: 'Does only Jia\'s family have this? Yes! On the family day, Jia\'s family carries lanterns, and Amadou\'s family does not. Do both families have this? No!', show: { kind: 'folk', show: 'lanterns' } },
+        { say: 'Now you try, with your grown-up. Tell about a day your family loves, or a day with people who take care of you. What do you eat, sing or wear?', show: null },
+        { say: 'Jia belongs to her family and her town, and so does Amadou! Some things they do are different, and some are the same.', show: { kind: 'folk', show: 'row.jiafam.amafam' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.A.2 (identifies similarities and differences in characteristics of family traditions cultural influences, and community celebrations, including food, music, and clothing.), in part, since the lesson teaches what is different and what is the same about the yearly family day of two made families, the food, the music and the clothes of each and what each does with the whole town, and four things both do, drink tea, pick flowers, bring a camera and sing a song, and asks the child which family has a thing, what a family eats, plays, wears or does with the town, which one both families or only one family has, what we do with two different things, one of each family, which other thing is the same kind of thing as one shown, so that a likeness is found under a difference, and yes or no about whose a thing is, with a turn to tell a grown-up about a day of one\'s own, while telling how the child\'s own family\'s traditions are like and unlike others\', and the cultures that shape them, is the child\'s own talk, which the app never asks for, hears or keeps, and no culture is named (EARMARKS E13), and Head Start ELOF Goal P-SE 11 (has sense of belonging to family, community, and other groups), whose 48 to 60 month progression reads "Has a sense of belonging to family and community and communicates details about these connections, such as sharing a story about a family gathering, both spontaneously and when prompted by an adult or other child.", in part, since the lesson teaches that Jia and Amadou each belong to a family and to a town and prompts the child to tell a grown-up about a day their own family loves, while communicating such details, spontaneously and when prompted, is the child\'s own talk with a grown-up.'],
+    generators: ['p4-fam-whose', 'p4-fam-what', 'p4-fam-both', 'p4-fam-alike', 'p4-fam-yesno'],
+  },
+  // What people need (pass OO, engineer EC2; TEA's 2027 recommendations, PK4 VII.B.1, "identifies basic human needs, including water, food,
+  // clothing, and shelter.", in part; the lead's brief, engineer EC2's words). In plain terms: a need is something we must have to live and
+  // grow; people need water when they are thirsty, food when they are hungry and to grow, clothing to stay warm or shaded, and shelter to be
+  // safe and dry; and a toy is fun and not a need. What living things need, before it, teaches animals' and plants' needs, so line 2 says how
+  // the two fit (people need what animals need, and clothing too) and this lesson names no animal of its own and no plant; choosing between needs and wants is kindergarten's Needs and wants. A home is a house, an apartment, a
+  // mobile home or another safe place, and a line says that anyone can need help to get what they need, and that a grown-up you trust can
+  // help. Every answer is read from the OP2 block (OP2_NEEDS, OP2_NOW, OP2_DOING4), never written per question, and each way its banks ask is
+  // modeled on a line with the answer next. The child's own naming of needs in talk waits (EARMARKS E13). Ilan and his dad, a new name read
+  // against every early-years name, are at home in the painting, P288, on the first line. The turn, line 16, shows no picture; every other
+  // line shows what it names, drawn by OP2Shop (kind shop) in src/ui.jsx.
+  {
+    id: 'what-people-need',
+    skill: 'My world',
+    order: 62,
+    requiresWhy: 'What people need says what a need is and names each of the four in its own lines, so it needs no lesson first.',
+    title: 'What people need',
+    tagline: 'Water, food, clothing and a safe place to live',
+    lesson: {
+      paragraphs: ['A need is something we must have to live and grow. People need water, food, clothing and shelter. We need air to breathe, too, and it is all around us.',
+        'We drink water when we are thirsty. Food helps when we are hungry, and it helps us grow, too. Clothing keeps us warm in the cold, and a sun hat gives us shade when the sun is hot.',
+        'Shelter is a safe, dry place to live. It can be a house, an apartment, a mobile home or another safe place.',
+        'A ball or a kite is fun, but we can live and grow without it, so it is not a need.',
+        'Sometimes people need help to get water, food, clothing or a safe place, and that can happen to anyone. You can tell a grown-up you trust.'],
+      keyIdea: 'A need is something we must have to live and grow. People need water, food, clothing and shelter.',
+      example: { kind: 'shop', show: 'row.glass.meal.clothes.house', caption: 'Water, food, clothing and shelter are things people need.' },
+      // P288 paints Ilan and his dad at their kitchen table with water and food, on the first line, which names them, the water, the food, the
+      // clothing and the home (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four needs shows.
+      pictures: [{ serial: 'P288', alt: 'A small boy with walnut-brown hair in a floppy center part and olive skin in a turquoise sweater, sitting at a kitchen table with one clear glass of water in both hands, his dad sitting right beside him with one arm around him, a man with walnut-brown hair in a swept-back wave, thin round glasses and olive skin in a burgundy sweater, one plate of rice, beans and orange squash in front of each of them, one small purple coat on a hook by the door, rain on the window behind them, both warm, dry and smiling', step: 0 }],
+      script: [
+        { say: 'Ilan and his dad have water to drink, food to eat, clothing to wear, and a house to live in. Everyone needs these things!', show: { kind: 'shop', show: 'row.glass.meal.clothes.house' } },
+        { say: 'A need is something we must have to live and grow. People need what animals need, and clothing too! Water helps when we are thirsty. Food helps us grow taller, clothing keeps us warm, and shelter keeps us safe. We need air to breathe, too.', show: { kind: 'shop', show: 'row.drinks.grows.warms.sleeps' } },
+        { say: 'We drink water every day, when we wake up and after we play. A water bottle holds water, and we can drink from a water fountain, too. Glug, glug!', show: { kind: 'shop', show: 'row.waterbottle.fountain' } },
+        { say: 'Bread, soup and bananas are food. At lunchtime, our tummy rumbles and feels empty. We are hungry, so we need something to eat!', show: { kind: 'shop', show: 'row.bread.soup.bananas' } },
+        { say: 'Clothing is what we wear. When a cold wind blows at the park, a coat and mittens keep us warm. A sun hat gives our face shade when the sun is hot.', show: { kind: 'shop', show: 'row.coat.mittens.sunhat' } },
+        { say: 'Shelter is a safe, dry place to live and sleep. People live here, in a house, an apartment, a mobile home, or another safe place.', show: { kind: 'shop', show: 'row.house.apartment.mobilehome' } },
+        // The kind kind and the why kind, each a question of its bank with its answer next.
+        { say: 'Which need is this? Mittens go on our hands, and we wear them. The need is clothing, like a shirt and pants!', show: { kind: 'shop', show: 'row.mittens.clothes' } },
+        { say: 'What does this do for us? It is a sun hat, so it gives us shade! This picture shows what a coat does. It keeps us warm when it is snowing, and we go outside to play.', show: { kind: 'shop', show: 'row.sunhat.shades.coat.warms' } },
+        // The now kind, two of its stories.
+        { say: 'Ilan ran and played, and now his mouth feels dry, so he wants something to drink. What does he need now? Water! He is thirsty.', show: { kind: 'shop', show: 'row.drinks.glass' } },
+        { say: 'Boom! Thunder rumbles, and a storm is coming. What does Ilan need now? He needs a house, where he can stay safe and dry. When he is sleepy, and it is time for bed, his home is a safe, dry place to sleep!', show: { kind: 'shop', show: 'row.sleeps.house' } },
+        { say: 'A ball and a kite are fun. So are a toy car and a puzzle! But we can live and grow without them, so a toy is not a need.', show: { kind: 'shop', show: 'row.ball.kite.toycar.puzzle' } },
+        // The not kind, both ways of asking.
+        { say: 'Which one is not a need? The kite, because it is just for fun! Which one helps when we are hungry? The food! Which one do we wear to keep warm? The coat!', show: { kind: 'shop', show: 'row.kite.meal.coat' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this a need? No, because we can live and grow without a ball! Is this just for fun? Yes!', show: { kind: 'shop', show: 'ball' } },
+        { say: 'Is this food? Yes, bananas are something good to eat! Is this clothing? No, because we never wear bananas on our heads!', show: { kind: 'shop', show: 'bananas' } },
+        { say: 'Sometimes people need help to get water, food, clothing or a safe home. That can happen to anyone! If you need something, tell a grown-up you trust.', show: { kind: 'shop', show: 'row.glass.meal.clothes.house' } },
+        { say: 'Now you try, with your grown-up. Find something you drink, something you eat and something you wear. Which need is each one?', show: null },
+        { say: 'Water, food, clothing and shelter are needs, because we must have them to live and grow. Which one did you use today?', show: { kind: 'shop', show: 'row.glass.meal.clothes.house' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.1 (identifies basic human needs, including water, food, clothing, and shelter.), in part, since the lesson teaches that a need is something we must have to live and grow, that people need water when they are thirsty, food when they are hungry and to grow, clothing to stay warm or shaded, shelter, a safe, dry place to live such as a house, an apartment or a mobile home, and air to breathe, and that a toy is fun and not a need, and asks the child which need a thing is, what Ilan needs now after a small story, what a thing does for us, which one is not a need, and yes or no about a need, a toy, water, food, clothing and a shelter, each identified by a tap, with a turn of the child\'s own to find something to drink, to eat and to wear with a grown-up, while the child\'s own naming of the needs aloud in its own life, which the app cannot see, waits (EARMARKS E13).'],
+    generators: ['p4-basic-kind', 'p4-basic-now', 'p4-basic-why', 'p4-basic-not', 'p4-basic-yesno'],
+  },
+  // Things we buy, help we pay for (pass OO, engineer EC2; TEA's 2027 recommendations, PK4 VII.B.2, "identifies consumers as people who use or
+  // buy goods and services.", in part; the lead's brief, engineer EC2's words). In plain terms: a good is a thing we buy and can hold (bread,
+  // shoes, bananas, a book), a service is work someone does for us (a haircut, a bus ride, a checkup, a bike fixed), and a consumer is a
+  // person who uses or buys them, so the mom who buys the shoes and the child who wears them are both consumers. It follows pre-K 3's At the
+  // store (customer, store helper) and leaves producers and prices to grade 1's Goods and services, whose id is why this one's is
+  // things-we-buy. No price is named. Every answer is read from the OP2 block (OP2_SERVICES, OP2_BOUGHT, OP2_HELP), never written per
+  // question, and each way its banks ask is modeled on a line with the answer next. The child's own pointing out of consumers around it waits
+  // (EARMARKS E13). Paz and Paz's mom, a new name in the early years, always said by name, ride the bus in the painting, P289, on the first
+  // line. The turn, line 17, shows no picture; every other line shows what it names, drawn by OP2Shop (kind shop) in src/ui.jsx.
+  {
+    id: 'things-we-buy',
+    skill: 'My world',
+    order: 63,
+    requiresWhy: 'Things we buy, help we pay for says what a good, a service and a consumer are in its own lines, so it needs no lesson first.',
+    title: 'Things we buy, help we pay for',
+    tagline: 'Goods, services and the people who use them',
+    lesson: {
+      paragraphs: ['A good is a thing we buy and can hold. Bread, shoes, bananas and a book are all goods!',
+        'Sometimes we pay for work someone does for us, and that is called a service. Haircuts, bus rides, checkups and fixing a bike are services.',
+        'A consumer is a person who uses or buys goods and services. When Paz\'s mom buys shoes and Paz wears them, they are both consumers. You are a consumer, too!'],
+      keyIdea: 'A good is a thing we can hold, and a service is work someone does for us. A person who uses or buys them is a consumer.',
+      example: { kind: 'shop', show: 'row.shoes.haircut', caption: 'Shoes are a good, since we can hold them. A haircut is a service, since someone does that work for us.' },
+      // P289 paints Paz and Paz's mom beside the bus with their bread, a barber ready to give a haircut in the shop window behind them, on the first line, which
+      // names them, the bread, the bus and the haircut (docs/ART-REQUESTS.md; until round one's story read, its S9, it painted a shoe box the
+      // line never names and no haircut, though it takes the haircut's drawing away once it is in). Until it is painted, the line's drawing of the three shows.
+      pictures: [{ serial: 'P289', alt: 'A small child with a glossy black shag cut and medium tan skin in a bright orange zip-up jacket, holding a paper bag with one loaf of bread in it, the child\'s mom holding the child\'s other hand, a woman with glossy black hair in a low side knot and medium tan skin in a cornflower-blue coat, both standing well back on a wide sidewalk beside a yellow city bus that has stopped, its door open, its only marks its windows, doors and wheels, behind them a plain shop window with a barber inside ready to give a haircut, a man with a round bald head and dark brown skin in a charcoal shirt and a white apron, holding a comb beside one big barber chair, the bus driver smiling from the driver\'s seat, a woman with auburn-brown hair tucked up under a navy cap and fair skin with freckles in a navy jacket, all four smiling', step: 0 }],
+      script: [
+        { say: 'Paz and Paz\'s mom have a busy day! They buy bread, they ride the bus, and Paz gets a haircut. They pay for all three.', show: { kind: 'shop', show: 'row.bread.busride.haircut' } },
+        { say: 'Some things we buy, we can hold in our hands and take home. Bread comes warm from the bakery, in a paper bag. Shoes, bananas and a frog book are goods, too! Each one is called a good.', show: { kind: 'shop', show: 'row.bread.shoes.bananas.frogbook' } },
+        { say: 'Sometimes we pay for work someone does for us. That is called a service! Someone cuts hair for a haircut, and someone drives the bus for a bus ride.', show: { kind: 'shop', show: 'row.haircut.busride' } },
+        { say: 'A checkup is a service. A doctor checks that we are well! Fixing a bike is a service, too, since someone does that work for us.', show: { kind: 'shop', show: 'row.checkup.bikefix' } },
+        // The which kind, each of its four ways of asking.
+        { say: 'Which one is a good? The shoes, because we can hold them and take them home! Which one is a service? The haircut, because someone cuts hair for us.', show: { kind: 'shop', show: 'row.shoes.haircut' } },
+        { say: 'Which one is a thing we can hold? The bananas! We can peel them for a snack. Which one is work someone does for us? The bus ride!', show: { kind: 'shop', show: 'row.bananas.busride' } },
+        { say: 'A consumer is a person who uses or buys goods and services. Paz\'s mom buys the new shoes, and Paz wears them on both feet. They are both consumers!', show: { kind: 'shop', show: 'row.buyer-shoes.shoes' } },
+        // The who kind, a service and a store.
+        { say: 'Which one is the consumer? It is the person who gets the haircut, in the big chair! Who does the work? The person who cuts the hair, snip, snip.', show: { kind: 'shop', show: 'row.user-haircut.worker-haircut' } },
+        { say: 'Paz wants a ride across town. This driver drives the bus, and that is work! Which consumer uses the bus? The person who rides it across town does.', show: { kind: 'shop', show: 'row.worker-busride.user-busride' } },
+        { say: 'Who is this checkup for? The person who gets the checkup, so this person is the consumer! The doctor gives the checkup, and listens to a heart. Thump, thump!', show: { kind: 'shop', show: 'row.user-checkup.worker-checkup' } },
+        { say: 'This consumer brings a bike to fix. This person fixes the bike, and now the wheel goes around again!', show: { kind: 'shop', show: 'row.user-bikefix.worker-bikefix' } },
+        { say: 'At a store, the customer is a consumer. This consumer buys the bread, and this consumer buys the shoes. Who does the work? The store helpers do, since they sell the bread and the shoes!', show: { kind: 'shop', show: 'row.buyer-bread.helper-bread.buyer-shoes.helper-shoes' } },
+        // The what kind and the from kind, each with its answer next.
+        { say: 'Listen to this story. Paz and Paz\'s mom paid for something, and now Paz\'s hair is shorter. What did they buy? They bought a haircut, because we can buy a service, too! They did not buy shoes, since nobody in this story got new shoes.', show: { kind: 'shop', show: 'row.haircut.shoes' } },
+        { say: 'The wheel on Paz\'s bike is bent. Who can help? The person who fixes bikes! The person who drives the bus does a different job.', show: { kind: 'shop', show: 'row.worker-bikefix.worker-busride' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this a good? Yes, we can hold a frog book, take it home, and read about a frog at bedtime! Is this a service? No!', show: { kind: 'shop', show: 'frogbook' } },
+        { say: 'Is this the consumer here? No, this person does the work here, and drives the bus! Is this person doing the work? Yes!', show: { kind: 'shop', show: 'worker-busride' } },
+        { say: 'Now you try, with your grown-up. Find a good at home that you can hold. Then think of a service, and tell who does that work!', show: null },
+        { say: 'You eat the bread, and you ride the bus. So you are a consumer, too! The driver and the doctor are consumers as well, when they buy bread or ride a bus. What good or service did you use today?', show: { kind: 'shop', show: 'row.bread.busride' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.B.2 (identifies consumers as people who use or buy goods and services.), in part, since the lesson teaches that a good is a thing we buy and can hold, such as bread, shoes, bananas or a book, that a service is work someone does for us, a haircut, a bus ride, a checkup or fixing a bike, and that a consumer is a person who uses or buys them, and asks the child which one is a good and which is a service, which person is the consumer and who does the work, what Paz and Paz\'s mom bought after a small story, who can help, who does a service\'s work and which consumer uses it, and yes or no about a good, a service, a consumer and a worker, each identified by a tap, with a turn of the child\'s own to find a good at home and think of a service with a grown-up, while the child\'s own pointing out of consumers around it, itself among them, which the app cannot see, waits (EARMARKS E13).'],
+    generators: ['p4-buy-which', 'p4-buy-who', 'p4-buy-what', 'p4-buy-from', 'p4-buy-yesno'],
+  },
+  // Hills, rivers and parks (pass OO, engineer EC3, PK4 VII.C.1 in part). In plain terms: two kinds of land (a hill and a mountain), three
+  // kinds of water (a river, a lake and the ocean) and a park, each told by one plain thing; a little model of each made of sand and blue
+  // paper; and a landmark, something easy to see that stays in one place. Kindergarten's Land, water and weather where we live is the next
+  // step up. Caspian, a new name in the early years, and his grandpa look out of a bus window (P291, on the first line), so nobody is near
+  // water, on a road or up high. Every place stands in one table, OP3_LAND, and every landmark in another, OP3_MARKS. Line 17, the turn,
+  // shows no picture; every other line shows what it names, drawn by OP3Place in src/ui.jsx.
+  {
+    id: 'hills-rivers-and-parks',
+    skill: 'My world',
+    order: 64,
+    requiresWhy: 'Hills, rivers and parks says what each one is and shows every place, every model and every landmark its questions use in its own lines, so it needs no lesson first.',
+    title: 'Hills, rivers and parks',
+    tagline: 'What can we see out of the window?',
+    lesson: {
+      paragraphs: ['A hill is land that goes up, but not very high. When land goes up very high, it is a mountain.',
+        'Water that runs along is a river. A lake is water with land all around it. The ocean is so big that we cannot see the other side, and it is salty.',
+        'In a park there is grass, and there are trees and a path.',
+        'A landmark is easy to see, and it stays in one place, like a water tower or a tall bridge. It helps us find a place again.',
+        'We can make a model of a place, with sand for the land, blue paper for the water and green paper for the grass.'],
+      keyIdea: 'Hills and mountains are land. Rivers, lakes and the ocean are water. A landmark is easy to see and stays in one place.',
+      example: { kind: 'pair', full: true, a: { kind: 'place', show: 'land.river' }, b: { kind: 'place', show: 'model.river' }, caption: 'A river is water that runs along, and long blue paper is a model of it.' },
+      // P291 paints Caspian and his grandpa looking out of the bus window at the hill, on the first line, which names them and the hill
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the hill shows.
+      pictures: [{ serial: 'P291', alt: 'A small boy with sandy-blond hair in soft ripples down to his ears and fair skin in a royal-blue hooded sweatshirt, sitting in a bus seat and looking out of a big closed window at one low round green hill, his grandpa sitting right beside him with an arm around his shoulders, a man with a bald head, a short white beard and fair skin in a moss-green sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Caspian and his grandpa ride on a bus, and they look out of the window. Caspian sees a hill! A hill is land that goes up, but not very high.', show: { kind: 'place', show: 'land.hill' } },
+        { say: 'Next, he sees a mountain. A mountain is land that goes up very high. A hill goes up just a little way, and a mountain goes up and up!', show: { kind: 'place', show: 'land.hill-land.mountain' } },
+        { say: 'Now Caspian sees a river. A river is water that runs along. It is long, and it runs along through the land.', show: { kind: 'place', show: 'land.river' } },
+        { say: 'This is a lake. A lake is water with land all around it. A lake has land on every side of it.', show: { kind: 'place', show: 'land.lake' } },
+        { say: 'This is the ocean! The ocean is so big that we cannot see the other side. It is very big water, and it is salty.', show: { kind: 'place', show: 'land.ocean' } },
+        { say: 'Here is a park, and over here, with a red bench, is another park! A park is a place with grass, trees and a path. People walk and play there.', show: { kind: 'place', show: 'land.park-land.park.b' } },
+        // The which kind, by a name, and the tell kind, by what is heard.
+        { say: 'Look at these three places with your grown-up. Which one is the river? The river is the one that runs along through the land! Which one is the mountain? The mountain is the one that goes up very high! Which one is the lake? The lake is the one with land all around it!', show: { kind: 'place', show: 'land.river-land.mountain-land.lake' } },
+        { say: 'Listen. This is land that goes up, but not very high. Which one is it? It is the hill, because a mountain goes up very high! Listen. This water is so big that we cannot see the other side. Which one is it? It is the ocean!', show: { kind: 'place', show: 'land.hill.b-land.ocean.b' } },
+        // The landmark kind, both ways, by the word and by what it does for us.
+        { say: 'A landmark is something that is easy to see and stays in one place. This tall water tower is a landmark! It helps us know where we are.', show: { kind: 'place', show: 'mark.tower' } },
+        { say: 'Which one is a landmark? The tall bridge is a landmark, because it is easy to see and it stays in one place! Which one is not a landmark? The bird is not a landmark, because it flies away.', show: { kind: 'place', show: 'mark.bridge-mark.bird' } },
+        { say: 'Caspian wants to find the park again. Which one helps him find it? The clock tower helps him, because it stays in one place! Which one does not help him find it? The car does not help him, because it drives away.', show: { kind: 'place', show: 'mark.clock-mark.car' } },
+        { say: 'Caspian wants to find the library! A cloud floats away, so it does not help him. What about the playground? A little flower is too small to see from far away, so it does not help him find it.', show: { kind: 'place', show: 'mark.cloud-mark.flower' } },
+        // The model kind, both ways.
+        { say: 'We can make a model of a place! A little pile of sand is a model of a hill, and a tall pile of sand is a model of a mountain. Long blue paper is a model of a river, round blue paper is a model of a lake, and big blue paper is a model of the ocean! Green paper with little trees would be a model of a park.', show: { kind: 'place', show: 'model.hill-model.mountain-model.river-model.lake-model.ocean-model.park' } },
+        { say: 'Look at the river. Which model shows this? The long blue paper shows it, because a river is long! Now look at the long blue paper. What does this model show? It shows a river that runs along through the land.', show: { kind: 'place', show: 'land.river.b-model.river' } },
+        // The yes or no kind: a name, what tells the river and the lake apart, and land or water.
+        { say: 'Is this a lake? Yes, this is another lake, and it looks a little different! Does this water have land all around it? Yes, there is land on every side of it. Does this water run along? No, a river runs along, but this is a lake.', show: { kind: 'place', show: 'land.lake.b' } },
+        { say: 'Look at the mountain. Is the mountain land? Yes, a mountain is land that goes up very high! Is the mountain water? No, it is not water, because a mountain is land. Is this a hill? No, a hill goes up just a little way.', show: { kind: 'place', show: 'land.mountain.b' } },
+        { say: 'Now you try, with your grown-up right beside you. Look out of a window together. Can you see a hill, water, a park or a landmark? Draw a picture of what you see!', show: null },
+        { say: 'Hills and mountains are land. Rivers, lakes and the ocean are water. A landmark, like the water tower, is easy to see, and it stays in one place!', show: { kind: 'place', show: 'land.hill-land.mountain-land.river-land.lake-land.ocean-mark.tower' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.1 (identifies, describes, and represents familiar places and geographic features in the environment such as landforms, bodies of water, and landmarks through drawings, creation of models, and play.), in part, since the lesson says what a hill, a mountain, a river, a lake, the ocean and a park are, how to tell each from the rest, that a landmark is easy to see and stays in one place, and how sand and colored paper make a model of each, and asks the child which place is which by its name and by what is said of it, which model shows a place and which place a model shows, which thing is a landmark and which helps us find a place again, and yes or no about land, water and each place, with a turn of the child\'s own to look out of a window with a grown-up and draw what they see, while the representing itself, the child\'s own drawing, the child\'s own model and the child\'s own play, and the places near the child\'s own home, are the child\'s own, which the app cannot see (EARMARKS E13).'],
+    generators: ['p4-land-which', 'p4-land-tell', 'p4-land-model', 'p4-land-mark', 'p4-land-yesno'],
+  },
+  // Find it on a map (pass OO, engineer EC3, PK4 VII.C.2 in part). In plain terms: a photo shows a room the way we see it, and a map shows the
+  // same room from above. The child learns what each thing looks like on the map, then finds a teddy on it by a star, tells which map shows
+  // a room in a photo, and says what is next to and between what. Every photo and every map is computed from one table of twelve rooms,
+  // OP3_ROOMS, so no map can disagree with its room. Abena, a new name in the early years, and her teacher look at the map together (P292,
+  // on the first line). Kindergarten's Maps and globes is the next step up. No line says left or right, which kindergarten teaches. Line 16,
+  // the turn, shows no picture; every other line shows what it names, drawn by OP3Place in src/ui.jsx.
+  {
+    id: 'find-it-on-a-map',
+    skill: 'My world',
+    order: 65,
+    requires: ['above-below-between'],
+    requiresWhy: 'Find it on a map says where the teddy is with next to and between, which Above, below, next to and between teaches first.',
+    title: 'Find it on a map',
+    tagline: 'Where is the teddy?',
+    lesson: {
+      paragraphs: ['A photo shows a room the way we see it. A map is a picture of a place from above, the way a bird would see it.',
+        'On the map, the rug is big and round, and the table has a chair on each side. The shelf is long and thin, with books in it. A sink has a little bowl for the water, and a door is an opening in the wall.',
+        'A star on the map can show us where something is, so we can find it.',
+        'The map and the photo of one room have the same things in the same places.'],
+      keyIdea: 'A map is a picture of a place from above. It shows us where things are.',
+      example: { kind: 'pair', full: true, a: { kind: 'place', show: 'photo.shelf.sink.door.rug.table' }, b: { kind: 'place', show: 'map.shelf.sink.door.rug.table' }, caption: 'The photo and the map show the same room, and the map shows it from above.' },
+      // P292 paints Abena and her teacher looking at a map of the classroom, on the first line, which names them and the map
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the map
+      // shows; the photo is on line 13, since a painting of the map would have hidden it here (round one's fixes).
+      pictures: [{ serial: 'P292', alt: 'A small girl with black hair rolled back smoothly from her face and tied at the back of her neck with a wide yellow bow and deep brown skin in a turquoise jumper dress, sitting at a low classroom table and looking at a big sheet of paper with a simple drawing of a room from above on it, one round red rug and one brown table and nothing else, her teacher sitting right beside her and holding one edge of the paper, a woman with silver hair wound into a low coil and deep brown skin in a plum-purple blouse, a round red rug on the floor behind them, both looking at the paper and smiling', step: 0 }],
+      script: [
+        { say: 'Abena and her teacher look at a map of the classroom. A map is a picture of a place from above, the way a bird would see it!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table' } },
+        // The thing kind, one line for each thing.
+        { say: 'What is this on the map? It is the rug! The rug is big and round on the map, with stripes.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.rug-thing.rug' } },
+        { say: 'What is this on the map? It is the table, because the table has a chair on each side on the map!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.table-thing.table' } },
+        { say: 'Look at this one, up by the wall. What is this on the map? It is the shelf, because the shelf is long and thin on the map, with books in it!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.shelf-thing.shelf' } },
+        { say: 'Here is one more. What is this on the map? It is the sink, because the sink has a little bowl for the water on the map!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.sink-thing.sink' } },
+        { say: 'Now find the last one. What is this on the map? It is the door, because the door is an opening in the wall on the map!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.ring.door-thing.door' } },
+        // The where kind and the find kind.
+        { say: 'Abena is looking for the class teddy on the map. The star shows the teddy. Where is the teddy? It is on the rug, because the star is on the rug!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.rug' } },
+        { say: 'The teddy is next to the sink. Which map shows where it is? It is the map with the star next to the sink! The other map has the star on the table, but the teddy is not there.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.sink-map.shelf.sink.door.rug.table.at.table' } },
+        { say: 'Look, the star shows the teddy on the map again! Where is the teddy? It is between the rug and the table, in the middle.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.between' } },
+        // The yes or no kind: the teddy, next to and between.
+        { say: 'Is the teddy next to the door? Yes, the star on the map is next to the door! Is the teddy on the rug? No, because there is no star on the rug.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.door' } },
+        { say: 'Now the teddy is in a new place on the map. Is the teddy next to the shelf? Yes! Is the teddy on the table? No, because the star is next to the shelf, and the table is far away.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table.at.shelf' } },
+        { say: 'Look at the map. Is the sink next to the shelf? Yes, because they are side by side on the map, and nothing is between them! Is the shelf next to the door? No, because the sink is between them. Is the sink between the shelf and the door? Yes, it is in the middle, with one on each side!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table' } },
+        // The room kind, both ways, with the ways a wrong one differs.
+        { say: 'Here is a photo of another room. A photo shows the room the way we see it! Which map shows this room? It is the first map, with the same things in the same places! The other map has the shelf and the door the other way round.', show: { kind: 'place', show: 'photo.door.sink.shelf.table.rug-map.door.sink.shelf.table.rug-map.shelf.sink.door.table.rug' } },
+        { say: 'Here is a map. Which photo shows this room? It is the first photo, with the same things in the same places! The other photo has the rug and the table the other way round.', show: { kind: 'place', show: 'map.door.sink.shelf.table.rug-photo.door.sink.shelf.table.rug-photo.door.sink.shelf.rug.table' } },
+        { say: 'The first map has the sink in the middle of the wall, and the other map does not. It has the door in the middle of the wall! They are maps of two rooms!', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table-map.shelf.door.sink.rug.table' } },
+        { say: 'Now you try, with your grown-up right beside you. Pick a room at home, and draw a map of it from above. Where is the door on your map?', show: null },
+        { say: 'A map is a picture of a place from above! We can find the rug, the table, the shelf, the sink and the door on it, and it shows us where things are.', show: { kind: 'place', show: 'map.shelf.sink.door.rug.table' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (explores and uses basic geography tools and resources such as maps, photographs, and classroom diagrams to locate or identify familiar places.), in part, since the lesson says what a map is, a picture of a place from above, shows a photograph and a map of the same classroom, says what each of five things looks like on the map, and asks the child what a thing on the map is, which map shows where the teddy is, where the teddy is by its star, which map shows the room in a photograph and which photograph shows the room on a map, and yes or no about what is next to and between what, with a turn of the child\'s own to draw a map of a room at home with a grown-up, while exploring a map, a photograph or a diagram of a place the child knows, and finding that place on it, is the child\'s own, which the app cannot see (EARMARKS E13).'],
+    generators: ['p4-map-thing', 'p4-map-find', 'p4-map-where', 'p4-map-room', 'p4-map-yesno'],
+  },
+  // Two flags and a promise (pass OO, engineer EC4, PK4 VII.D.1 and VII.D.2 of the 2027 recommendations; the lead's brief, engineer EC4's
+  // words). In plain terms: the United States flag has many stars and many stripes, the Texas flag has just one star, and both are red,
+  // white and blue; a pledge is a promise we say out loud, standing, facing the flag, with a hand over the heart; and a moment of silence is
+  // a quiet time to think. The lines model every way its banks ask with the answer next. A third flag, yellow with a frog, is the class's
+  // own, made for fun, so a flag is told by what is on it. Two rules hold here: some families choose not to say the pledges, and the
+  // lesson says so and never asks a child to say one (its turn looks for flags); and the pledges' own words, and what the flags stand for,
+  // are the next step up, kindergarten's Our two flags and Our pledges. The flags are drawn by the app to their laws, OP4Civic in
+  // src/ui.jsx, and so the painting, P293, shows Kerensa and her grown-up looking up and no flag at all. It stands on line 17, the turn, which
+  // has no drawing for it to hide.
+  {
+    id: 'our-flags-and-our-promise',
+    skill: 'My world',
+    order: 66,
+    requiresWhy: 'Two flags and a promise shows each flag, and says what a pledge and a quiet time are, in its own lines, so it needs no lesson first.',
+    title: 'Two flags and a promise',
+    tagline: 'Many stars, one star, and a pledge',
+    lesson: {
+      paragraphs: ['Texas is our state, and the United States is our whole country. The United States flag has many stars and many stripes. Look for just one star on the Texas flag. Both flags are red, white and blue, so look for the stars to tell which is which.',
+        'A pledge is a promise we say out loud. Many people stand up, face the flag and put a hand over their heart. Some families choose not to say the pledges, and that is their choice.',
+        'A moment of silence is a quiet time to think. Nobody talks.'],
+      keyIdea: 'Many stars, the United States flag. Just one star, the Texas flag. A pledge is a promise we say out loud.',
+      example: { kind: 'civic', show: 'us+tx', caption: 'Many stars, and just one star.' },
+      // P293 paints Kerensa and her grown-up looking up at something out of the picture, since each flag is drawn exactly by the app
+      // (docs/ART-REQUESTS.md). A painting takes the place of its line's drawing, so it stands on the turn, which looks for a flag and has no
+      // drawing. Until round one's fixes it stood on the first line, and would have hidden both flags once painted (reader ROS2).
+      pictures: [{ serial: 'P293', alt: 'A small girl with chestnut-brown hair in two low ponytails over her shoulders and warm tan skin in a raspberry-pink t-shirt, standing on a sidewalk on a sunny day and looking up with wide, happy eyes, one hand pointing up at something above the picture, out of view, her grown-up standing right beside her and looking up at it too, a woman with silver hair in a smooth French twist and deep brown skin in a turquoise blouse, both smiling', step: 16 }],
+      script: [
+        { say: 'Look up! Kerensa and her teacher look at two flags on the classroom wall. One is the United States flag, and one is the Texas flag.', show: { kind: 'civic', show: 'us+tx' } },
+        // The two flags by name, and whom each is for.
+        { say: 'Which one is the United States flag? The one with many stars and many stripes! Is this the Texas flag? No! Which flag is for our whole country? The United States flag, because the United States is our whole country.', show: { kind: 'civic', show: 'us' } },
+        { say: 'Which one is the Texas flag? The one with just one star, a big white star on blue! Is this the United States flag? No! Which flag is for our state? The Texas flag, because Texas is our state.', show: { kind: 'civic', show: 'tx' } },
+        // What is on each flag, near and far, and the round pieces.
+        { say: 'Which flag has many stars? The United States flag, because it has many little white stars on blue! Does this flag have just one star? No! Which flag has many stripes? The United States flag again, because its stripes go red, white, red, white.', show: { kind: 'civic', show: 'us.pole' } },
+        { say: 'Which flag has just one star? The Texas flag, with a big white star on blue! Does this flag have many stars? No! Which flag has just one white stripe? The Texas flag again, with one white stripe and one red stripe.', show: { kind: 'civic', show: 'tx.pole' } },
+        { say: 'Kerensa\'s class made a flag too, just for fun! Which one is the class flag? The one that is yellow, with a big green frog on it! Which flag did Kerensa\'s class make? The class flag!', show: { kind: 'civic', show: 'frog' } },
+        { say: 'Look, now the class flag is up on a pole. Which flag has a frog? The class flag! Which flag has no stars at all? The class flag again, because it has a frog, and no stars.', show: { kind: 'civic', show: 'frog.pole' } },
+        { say: 'Here is a little piece of a flag. Which flag is it from? The Texas flag, because this piece has one big star! The other piece has a frog, so it is from the class flag.', show: { kind: 'civic', show: 'bit.star+bit.frog' } },
+        { say: 'Here are two more little pieces. One piece has many stars, and one piece has many stripes. Which flag are they from? The United States flag!', show: { kind: 'civic', show: 'bit.stars+bit.stripes' } },
+        // The pledge: what it is, what Kerensa does, and that it is a choice.
+        { say: 'A pledge is a promise we say out loud. Listen. Kerensa says the pledge to the United States flag. Which picture shows Kerensa now? The one with many stars on the flag, because the other one is the Texas flag! Is Kerensa saying a pledge? Yes!', show: { kind: 'civic', show: 'say.us+say.tx' } },
+        { say: 'Is Kerensa standing up? Yes, because for a pledge, she stands up tall. Now is Kerensa sitting down? Yes, because she sits on a chair, with her hands in her lap.', show: { kind: 'civic', show: 'stand.up+stand.sit' } },
+        { say: 'Is Kerensa facing the flag? Yes, because for a pledge, she looks at the flag. Now is Kerensa facing the door? Yes, because she looks at the door.', show: { kind: 'civic', show: 'face.flag+face.door' } },
+        { say: 'Listen. Kerensa says a pledge to the flag. Where does her hand go? Over her heart! Some families choose not to say the pledges, and that is their choice.', show: { kind: 'civic', show: 'hand.heart' } },
+        // The quiet time, and the song and the raised hand beside it.
+        { say: 'Next comes a moment of silence. It is a quiet time to think, and nobody talks. Is this a quiet time? Yes! Kerensa shows her friends how to be quiet. Where does her hand go? One finger on her lips, and that means no talking!', show: { kind: 'civic', show: 'quiet+hand.lips' } },
+        { say: 'Now Kerensa wants a turn to talk about her dog. Where does her hand go? Up high, because that is how she asks for a turn to talk!', show: { kind: 'civic', show: 'hand.up' } },
+        { say: 'Listen. It is time to sing a song! Which picture shows Kerensa now? The one with music all around her, because Kerensa is singing out loud! Is Kerensa singing a song? Yes! The quiet time has no words at all.', show: { kind: 'civic', show: 'sing+quiet' } },
+        { say: 'Now you try, with your grown-up right beside you. Look for a flag when you go out, maybe on a pole by a school. Does it have many stars, or just one star? Which flag is it, the United States flag or the Texas flag?', show: null },
+        { say: 'Many stars, the United States flag. Just one star, the Texas flag! Both flags are red, white and blue, and a pledge is a promise we say out loud.', show: { kind: 'civic', show: 'us+tx' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.1 (identifies the United States and Texas flag.), since the lesson shows both flags drawn to their laws, names each one, says what is on each and whom each is for, and asks the child which one is the United States flag, which one is the Texas flag, which flag a little piece is from, and yes or no about each, and VII.D.2 (recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.), in part, since the lesson says what a pledge is, that Kerensa stands up, faces the flag and puts her hand over her heart for one, that some families choose not to say the pledges, and that a moment of silence is a quiet time to think with nobody talking, and asks which picture shows a pledge to each flag or the quiet time, where her hand goes, and yes or no, while the reciting of the pledges and the observing of a moment of silence are the child\'s own with a class, which the app does not ask for and cannot hear (EARMARKS E13).'],
+    generators: ['p4-flag-which', 'p4-flag-look', 'p4-pledge-now', 'p4-pledge-hand', 'p4-flag-yesno'],
+  },
+  // Our class votes (pass OO, engineer EC4, PK4 VII.D.3 of the 2027 recommendations; the lead's brief, engineer EC4's words). In plain
+  // terms: when friends want different things, a group can vote. Each friend gets one vote, we count the votes, the one with more votes
+  // wins, everyone goes with it, and the other one can have a turn another day. A vote is fair when each friend has just one: two votes
+  // for one friend, or a friend the class forgot, is not fair. The votes are dots, two to seven for each thing, ten at most and never a tie, counted
+  // out loud on the lines. Choosing a book, a game and a snack are the standard's own three; the snacks are crackers and fruit, nobody in a
+  // picture eats, and no person, party or office is ever voted on. It is the step before kindergarten's Voting in class. Lev, a name no
+  // early-years course has, and his teacher are in the painting, P294, on the first line. Line 16, the turn, shows no picture.
+  {
+    id: 'our-class-votes',
+    skill: 'My world',
+    order: 67,
+    requiresWhy: 'Our class votes says what a vote is, and counts every dot out loud in its own lines, so it needs no lesson first.',
+    title: 'Our class votes',
+    tagline: 'One friend, one vote',
+    lesson: {
+      paragraphs: ['When friends want different things, the group can vote. A vote is how each friend picks one.',
+        'Each friend gets just one vote. Then we count the votes, and the one with more votes wins.',
+        'Everyone goes with the one that won. The other one can have a turn another day.',
+        'It is not fair if one friend has two votes, or if the class forgets a friend.'],
+      keyIdea: 'Each friend gets one vote. The one with more votes wins, and the other one can have a turn another day.',
+      example: { kind: 'civic', show: 'bear5.truck3', caption: 'Five is more than three, so the bear book won.' },
+      // P294 paints Lev and his teacher with the two books, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted,
+      // the line's two books show.
+      pictures: [{ serial: 'P294', alt: 'A small boy with tufty ash-blond hair over the tops of his ears and fair skin in a sea-green t-shirt, sitting on a classroom rug and raising one hand up high, his teacher sitting right beside him and holding up two big closed picture books side by side, one with a brown bear on its cover and one with a red truck on its cover, a man with thick white hair combed to one side and light brown skin in a brick-red cardigan, both smiling', step: 0 }],
+      script: [
+        { say: 'Lev\'s teacher has two books, a bear book and a truck book. There is time for just one! Lev wants the truck book, and his friend wants the bear book. How can the class pick? They can vote!', show: { kind: 'civic', show: 'bear+truck' } },
+        { say: 'A vote is how each friend picks one. Which picture shows a fair vote? This one! One dot is one vote, and each friend has just one vote.', show: { kind: 'civic', show: 'fair' } },
+        // The dots counted, the one that won and the one with fewer.
+        { say: 'How many votes did the bear book get? Five! One, two, three, four, five. How many friends voted for the truck book? Three! One, two, three.', show: { kind: 'civic', show: 'bear5.truck3' } },
+        { say: 'Which book won the vote? The bear book, because five is more than three! Which book got fewer votes? The truck book, because three is fewer than five.', show: { kind: 'civic', show: 'bear5.truck3' } },
+        // What the class does after a vote, now and on another day.
+        { say: 'Listen. The bear book won the vote. Lev voted for the truck book. Which book does the class read now? The bear book! Everyone goes with the one that won.', show: { kind: 'civic', show: 'bear+truck' } },
+        { say: 'Now it is another day, and the bear book had a turn already. Which book can have a turn now? The truck book, because it did not win last time! There is a moon book too, but it was not in this vote, so it waits for a vote of its own.', show: { kind: 'civic', show: 'bear+truck+moon' } },
+        { say: 'Next, the class votes on a game to play. Did the hoop game win? Yes! Did the ball game win? No, because four is fewer than six.', show: { kind: 'civic', show: 'hoop6.ball4' } },
+        { say: 'Which game won the vote? The hoop game! Which game does the class play now? The hoop game, all together. The ball game can have a turn another day. There is a block game too, but it was not in this vote.', show: { kind: 'civic', show: 'hoop+ball+blocks' } },
+        { say: 'After that, the class votes on a snack to share together. Which snack won the vote? The bananas, because seven is more than three! Did the crackers get three votes? Yes! Did the crackers get seven votes? No!', show: { kind: 'civic', show: 'bananas7.crackers3' } },
+        { say: 'Which snack does the class have now? The bananas! The bananas won the vote, so the whole class has some. Lev voted for the crackers. That is all right, because the crackers can have a turn another day. The oranges were not in this vote, so they wait for a vote of their own.', show: { kind: 'civic', show: 'bananas+crackers+oranges' } },
+        { say: 'The next day, the class votes again. How many votes did the crackers get? Four! Which snack got fewer votes? The oranges, because two is fewer than four. So now the crackers have a turn!', show: { kind: 'civic', show: 'crackers4.oranges2' } },
+        // Fair and not fair.
+        { say: 'Is this vote fair? No! Does one friend have two votes? Yes, one friend has two votes, so it is not fair.', show: { kind: 'civic', show: 'two2' } },
+        { say: 'Which picture shows a friend with no vote? This one, because one friend has no vote! Is this vote fair? No! Did the class forget a friend? Yes, so the class asks that friend too.', show: { kind: 'civic', show: 'none3' } },
+        { say: 'Which picture shows one friend with two votes? This one! Two votes for one friend is not fair, even for a friend you like a lot.', show: { kind: 'civic', show: 'two1' } },
+        { say: 'Listen. Each friend gets just one vote. Which picture shows the vote? This one, because each friend has just one vote! Is this vote fair? Yes!', show: { kind: 'civic', show: 'fair' } },
+        { say: 'Now you try, with your grown-up right beside you. Pick two songs or two games. You vote, your grown-up votes, and one more friend or a teddy votes too. Count the votes, one at a time, and see which one won.', show: null },
+        { say: 'One friend, one vote! The one with more votes wins, and the other one can have a turn another day.', show: { kind: 'civic', show: 'fair' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.3 (engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.), in part, since the lesson says what a vote is, that each friend gets one vote, that the one with more votes wins, that everyone goes with it and that the other one can have a turn another day, over a class\'s votes on a book, a game and a snack, and asks the child which one won, how many votes each one got, what the class does after, which vote is fair, and yes or no, with a turn of the child\'s own to hold a vote with a grown-up, while the voting itself is a group\'s own, which the app cannot see (EARMARKS E13).'],
+    generators: ['p4-vote-won', 'p4-vote-count', 'p4-vote-after', 'p4-vote-fair', 'p4-vote-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -45383,6 +47030,2660 @@ Object.assign(GENERATORS, {
   'p3-wx-which': (rng) => on2Which(rng), 'p3-wx-wear': (rng) => on2Wear(rng), 'p3-wx-change': (rng) => on2Change(rng), 'p3-wx-day': (rng) => on2Day3(rng), 'p3-wx-yesno': (rng) => on2YesNo3(rng),
   'p4-wx-next': (rng) => on2NextSeason(rng), 'p4-wx-season': (rng) => on2Season(rng), 'p4-wx-day': (rng) => on2Day4(rng), 'p4-wx-change': (rng) => on2Change(rng), 'p4-wx-yesno': (rng) => on2YesNo4(rng),
 });
+// Tools help us look (pre-K 3) and The right science tool (pre-K 4): the tables, the pictures and the banks (pass OO, engineer EA1; TEA's
+// 2027 recommendations, PK3 and PK4 VI.A.1). In plain terms: a tool helps us find something out, and each tool answers a question of its
+// own. OO1_TOOLS is the one table of the tools: what each is called, what it does (does, as a line says it: a ruler shows how long a thing
+// is), what it tells after not (tells: not how long a thing is), the same in few words for a reason (brief), and the look it is known by (look). Everything a picture shows of a tool's
+// answer comes from a table of real numbers, never from the drawing: a ribbon's, a pencil's or a brush's length in centimeters
+// (OO1_LONG), how full a measuring cup is as a share of it (OO1_CUPS), and how hot or cold a place is in degrees Celsius (OO1_HEAT), so
+// the longer ribbon, the higher water and the higher red line are drawn from the numbers the answers are read from. A balance with things
+// on it is the balance of Heavy and light and Which is heavier? itself (kind weigh, OK1_THINGS' grams and ok1Tilt), so the heavy side
+// goes down here as it does there. No number is drawn on a ruler, a cup or a thermometer, since no pre-K lesson before these teaches a
+// child to read one: a child reads which goes farther, which is higher, and which side is down.
+export const OO1_TOOLS = {
+  glass: { name: 'magnifying glass', does: 'makes a small thing look bigger', can: 'make a small thing look bigger', tells: 'how a small thing looks up close', shows: 'shows a small thing up close', brief: 'makes things look bigger', look: 'it has round glass and a handle' },
+  scale: { name: 'balance scale', does: 'shows which thing is heavier', can: 'show which thing is heavier', tells: 'which thing is heavier', brief: 'shows which is heavier', look: 'it has a pan on each side' },
+  cup: { name: 'measuring cup', does: 'shows how much there is', can: 'show how much there is', tells: 'how much there is', brief: 'shows how much', look: 'it has lines on its side', notRuler: 'it is a cup, with lines on its side' },
+  ruler: { name: 'ruler', does: 'shows how long a thing is', can: 'show how long a thing is', tells: 'how long a thing is', brief: 'shows how long', look: 'it is long and flat with lines along it' },
+  thermo: { name: 'thermometer', does: 'shows how hot or cold it is', can: 'show how hot or cold it is', tells: 'how hot or cold it is', brief: 'shows hot or cold', look: 'it has a red line in a thin tube' },
+};
+export const OO1_THREE = ['glass', 'scale', 'cup'];
+export const OO1_FIVE = ['glass', 'ruler', 'scale', 'cup', 'thermo'];
+// The things a magnifying glass is held over, each a small thing safe to look at and not to eat (no berry, bead or seed a child under four
+// could put in its mouth, the AAP's choking list). A magnifying glass makes a thing look bigger and never makes it grow: the same drawing
+// is shown at one size to just our eyes (OO1_SIZES.eyes) and two and a half times as big through the glass (near), in one round frame.
+export const OO1_SMALL = { leaf: { name: 'leaf' }, ladybug: { name: 'ladybug' }, feather: { name: 'feather' } };
+export const OO1_SIZES = { eyes: 32, near: 80 };
+// The things laid on a ruler, each from the ruler's start, and how long each is in centimeters: a new pencil nineteen, a crayon nine,
+// and three ribbons of a short, a middle and a long length (a ribbon's color never says its length, OO1_RIBBONS).
+export const OO1_LONG = { pencil: { name: 'pencil', cm: 19 }, crayon: { name: 'crayon', cm: 9 } };
+export const OO1_RIBBON_CM = { a: 8, b: 14, c: 20 };
+export const OO1_COLORS = { red: 'red ribbon', blue: 'blue ribbon', yellow: 'yellow ribbon' };
+// What is in a measuring cup, and how full the cup is, as a share of the cup: a lot near the top, a little near the bottom, and none.
+export const OO1_DRINKS = { water: 'water', milk: 'milk', juice: 'juice' };
+export const OO1_CUPS = { lots: 0.86, little: 0.22, none: 0 };
+// Where the thermometer is, in degrees Celsius, typical and rounded: snow just under freezing, a kitchen fridge four, a hot
+// summer day thirty-six and hot soup fifty-five. Hot and cold are far apart here (thirty degrees or more), so
+// no picture asks a child about a warm middle. hot is read from the degrees (oo1Hot), never written.
+export const OO1_HEAT = {
+  snow: { c: -2, in: 'the snow', tale: 'Ms. Fern puts the thermometer in cold snow.' },
+  fridge: { c: 4, in: 'the fridge', tale: 'Ms. Fern puts the thermometer in a cold fridge.' }, summer: { c: 36, in: 'the summer day', tale: 'Ms. Fern puts the thermometer outside on a hot summer day.' },
+  soup: { c: 55, in: 'the soup', tale: 'Ms. Fern puts the thermometer in hot soup.' },
+};
+// The thermometer's tube runs from ten degrees below freezing to sixty above, and the red line fills the share its degrees reach.
+const OO1_TUBE = { low: -10, high: 60 };
+const oo1Own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+export const oo1Hot = (k) => (oo1Own(OO1_HEAT, k) ? OO1_HEAT[k].c >= 30 : null);
+export const oo1Rise = (k) => (oo1Own(OO1_HEAT, k) ? (OO1_HEAT[k].c - OO1_TUBE.low) / (OO1_TUBE.high - OO1_TUBE.low) : null);
+// A token read (tool:cup.milk.little on a tile, { kind: 'tool', show: 'cup.milk.little' } as a picture), or null for one nothing draws:
+//   row.glass.scale.cup         tools side by side
+//   ruler                       one tool by itself
+//   eyes.leaf, near.leaf        a small thing as just our eyes see it, and as it looks through a magnifying glass, in one round frame
+//   over.leaf                   the same leaf seen through a magnifying glass, the glass itself drawn round it (a lesson line)
+//   cup.water.lots              a measuring cup with a lot of water (lots, little or none)
+//   laid.pencil                 a pencil along a ruler, its end at the ruler's start
+//   two.red-a.blue-c            two ribbons along one ruler, the first above it and the second below, both from its start (a, b, c a length)
+//   rolls.red.blue.yellow       the three ribbons side by side, each rolled up
+//   roll.red                    a ribbon rolled up, which hides its length (an answer tile)
+//   heat.snow                   a thermometer in the snow, its red line as high as the snow's degrees reach
+const oo1Ribbon = (s) => { const m = /^(red|blue|yellow)-([abc])$/.exec(String(s)); return m ? { color: m[1], len: m[2], cm: OO1_RIBBON_CM[m[2]] } : null; };
+export const oo1Read = (token) => { const p = String(token).split('.'); const [kind, a, b] = p;
+  if (p.length === 1 && oo1Own(OO1_TOOLS, kind)) return { kind: 'one', t: kind };
+  if (kind === 'row' && p.length >= 3 && p.length <= 6 && p.slice(1).every((t) => oo1Own(OO1_TOOLS, t)) && new Set(p.slice(1)).size === p.length - 1) return { kind, ts: p.slice(1) };
+  if (p.length === 2 && ['eyes', 'near', 'over'].includes(kind) && oo1Own(OO1_SMALL, a)) return { kind, t: a };
+  if (p.length === 3 && kind === 'cup' && oo1Own(OO1_DRINKS, a) && oo1Own(OO1_CUPS, b)) return { kind, of: a, much: b };
+  if (p.length === 2 && kind === 'laid' && oo1Own(OO1_LONG, a)) return { kind, t: a };
+  if (p.length === 3 && kind === 'two') { const x = oo1Ribbon(a); const y = oo1Ribbon(b); return x && y && x.color !== y.color && x.len !== y.len ? { kind, on: [x, y] } : null; }
+  if (kind === 'rolls' && p.length === 4 && p.slice(1).every((x) => oo1Own(OO1_COLORS, x)) && new Set(p.slice(1)).size === 3) return { kind, colors: p.slice(1) };
+  if (p.length === 2 && kind === 'roll' && oo1Own(OO1_COLORS, a)) return { kind, color: a };
+  if (p.length === 2 && kind === 'heat' && oo1Own(OO1_HEAT, a)) return { kind, at: a };
+  return null; };
+// The scene of a token: its width and height and its pieces, each placed by the tables' numbers (the screen draws each by its what). A
+// ruler is twenty-four centimeters long at OO1_PER_CM units a centimeter, and a thing on it is as long as its own centimeters.
+export const OO1_PER_CM = 7;
+export const oo1Scene = (token) => { const s = oo1Read(token); if (!s) return null; const pieces = []; const S = { w: 110, h: 110, kind: s.kind, pieces, token };
+  const tool = (t, x) => pieces.push({ what: t, x, y: 0, ...(t === 'cup' ? { fill: null, level: 0 } : {}), ...(t === 'thermo' ? { rise: 0.5 } : {}), ...(t === 'glass' ? { seen: null } : {}), icon: true });
+  if (s.kind === 'one') { tool(s.t, 0); return S; }
+  if (s.kind === 'row') { s.ts.forEach((t, i) => tool(t, i * 110)); return { ...S, w: 110 * s.ts.length }; }
+  if (s.kind === 'eyes' || s.kind === 'near') { pieces.push({ what: 'view' }, { what: 'seen', t: s.t, size: OO1_SIZES[s.kind], x: 55, y: 55 }); return S; }
+  if (s.kind === 'over') { pieces.push({ what: 'glass', x: 0, y: 0, seen: s.t, size: 56, icon: false }); return S; }
+  if (s.kind === 'cup') { pieces.push({ what: 'cup', x: 0, y: 0, fill: s.of, level: OO1_CUPS[s.much], icon: false }); return S; }
+  if (s.kind === 'heat') { pieces.push({ what: 'thermo', x: 0, y: 0, rise: oo1Rise(s.at), icon: false }); return S; }
+  if (s.kind === 'roll') { pieces.push({ what: 'roll', color: s.color, x: 0 }); return S; }
+  if (s.kind === 'rolls') { s.colors.forEach((color, i) => pieces.push({ what: 'roll', color, x: 110 * i })); return { ...S, w: 330 }; }
+  const W = 24 * OO1_PER_CM + 24; const at = (what, y, more) => ({ what, x: 12, y, ...more });
+  if (s.kind === 'laid') { pieces.push(at('rule', 30, { len: 24 * OO1_PER_CM }), at('lay', 12, { t: s.t, len: OO1_LONG[s.t].cm * OO1_PER_CM })); return { ...S, w: W, h: 66 }; }
+  pieces.push(at('rule', 30, { len: 24 * OO1_PER_CM }), at('strip', 12, { color: s.on[0].color, len: s.on[0].cm * OO1_PER_CM }), at('strip', 66, { color: s.on[1].color, len: s.on[1].cm * OO1_PER_CM }));
+  return { ...S, w: W, h: 84 }; };
+// A picture said as its lines say it (describeChoice, and a screen reader).
+export const oo1Of = (c) => { const m = /^tool:([a-z.-]+)$/.exec(String(c)); return m && oo1Read(m[1]) ? m[1] : null; };
+export const oo1Name = (t) => (oo1Own(OO1_TOOLS, t) ? OO1_TOOLS[t].name : t);
+export const oo1Said = (c) => { const tok = oo1Of(c); if (!tok) return null; const s = oo1Read(tok);
+  if (s.kind === 'one') return `the ${oo1Name(s.t)}`;
+  if (s.kind === 'row') { const ns = s.ts.map((t) => `the ${oo1Name(t)}`); return `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`; }
+  if (s.kind === 'eyes') return `the ${s.t} looking small`;
+  if (s.kind === 'near') return `the ${s.t} looking big`;
+  if (s.kind === 'over') return `the ${s.t} seen through a magnifying glass`;
+  if (s.kind === 'cup') return s.much === 'none' ? 'the empty cup' : `the cup with ${s.much === 'lots' ? 'a lot of' : 'a little'} ${OO1_DRINKS[s.of]}`;
+  if (s.kind === 'laid') return `the ${OO1_LONG[s.t].name} along a ruler`;
+  if (s.kind === 'two') return `the ${OO1_COLORS[s.on[0].color]} and the ${OO1_COLORS[s.on[1].color]} along a ruler`;
+  if (s.kind === 'roll') return `the ${OO1_COLORS[s.color]}`;
+  if (s.kind === 'rolls') return `${s.colors.slice(0, 2).map((x) => `the ${OO1_COLORS[x]}`).join(', ')} and the ${OO1_COLORS[s.colors[2]]}`;
+  return `the thermometer with its red line ${oo1Hot(s.at) ? 'up high' : 'down low'}`; };
+// The words a lesson line names a picture's things by (the scripts test's rule that a line names every picture it shows).
+const OO1_HEARD = { glass: 'magnifying glass', scale: 'balance scale|scale', cup: '(?:measuring )?cup', ruler: 'ruler', thermo: 'thermometer', leaf: 'leaf', ladybug: 'ladybug', feather: 'feather',
+  pencil: 'pencil', crayon: 'crayon', red: 'red', blue: 'blue', yellow: 'yellow', water: 'water', milk: 'milk', juice: 'juice' };
+export const oo1Heard = (w) => (oo1Own(OO1_HEARD, w) ? OO1_HEARD[w] : null);
+export const oo1Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo1Read(v.show) : null; if (!s) return [];
+  if (s.kind === 'one') return [s.t]; if (s.kind === 'row') return s.ts; if (s.kind === 'over') return ['glass', s.t]; if (s.kind === 'eyes' || s.kind === 'near') return [s.t];
+  if (s.kind === 'cup') return ['cup', s.of]; if (s.kind === 'laid') return ['ruler', s.t]; if (s.kind === 'two') return ['ruler', s.on[0].color, s.on[1].color]; if (s.kind === 'roll') return [s.color]; if (s.kind === 'rolls') return s.colors; return ['thermo']; };
+// The banks. Every answer is read from the tables above, never written per question. A round deals one question from each bank, so each
+// question also names the tool it is about in words every bank uses (acrossBanks, above): the card after "The ruler shows how long a
+// thing is" answers "Does this tool show how long a thing is?", so a yes or no steps aside for a tool another bank has just told, and the
+// others for a tool the yes or no has told.
+const oo1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// Why a tapped tool does not fit: what it does show, and that this is not what was asked (never the tool that does).
+const oo1Not = (tapped, asked) => ({ name: `The ${oo1Name(tapped)}`, why: `${OO1_TOOLS[tapped].shows || OO1_TOOLS[tapped].does}, not ${OO1_TOOLS[asked].tells}.` });
+// Which tool helps him? (pre-K 3) Which tool should she use? (pre-K 4) What a child wants to find out, heard, and three tools to choose
+// from: all three at pre-K 3, and at pre-K 4 the right one with two of the other four. Each tool is the answer as often as the others.
+// Keyed by the thing it is about.
+const OO1_WANT3 = {
+  glass: ['a tiny ladybug', 'a tiny leaf', 'a tiny feather'].map((s) => ['Kamal wants to see', `${s} better`]),
+  scale: ['the watermelon or the beach ball', 'the big present or the little present', 'the red present or the blue present'].map((s) => ['Kamal wants to know which is heavier,', s]),
+  cup: ['water', 'milk', 'juice'].map((s) => ['Kamal wants to know how much', `${s} there is`]),
+};
+const OO1_WANT4 = {
+  glass: ['what a ladybug looks like up close', 'what a leaf looks like up close', 'what a ladybug\'s legs look like up close'],
+  ruler: ['how long her pencil is', 'how long her crayon is', 'how long her ribbon is'],
+  scale: ['which is heavier, the rock or the sponge', 'which is heavier, the sponge or the crayon', 'which present is heavier'],
+  cup: ['how much water there is', 'how much milk there is', 'how much juice there is'],
+  thermo: ['how cold the snow is', 'how hot the water is', 'how hot it is outside'],
+};
+// Which tool helps with what a child wants to find out: three tools at pre-K 3, five at pre-K 4, three shown.
+function oo1Which(rng, age) { const four = age === 4; const t = pick(rng, four ? OO1_FIVE : OO1_THREE); const row = pick(rng, (four ? OO1_WANT4 : OO1_WANT3)[t]); const others = shuffle(rng, (four ? OO1_FIVE : OO1_THREE).filter((x) => x !== t)).slice(0, 2);
+  return { type: 'choice', story: four ? `Nina wants to find out ${row}.` : `${row[0]} ${row[1]}.`, prompt: four ? 'Which tool should she use?' : 'Which tool helps him?', choices: shuffle(rng, [t, ...others].map((x) => `tool:${x}`)), answer: `tool:${t}`,
+    aboutWords: [`oo1 which ${four ? row : row[1]}`], ...acrossBanks('tool which', four ? ['tool yesno', 'tool told'] : ['tool yesno', 'tool look'], [t]),
+    explain: `The ${oo1Name(t)}. It ${OO1_TOOLS[t].does}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(others.map((x) => [`tool:${x}`, oo1Not(x, t)])), alsoRight: [] }; }
+// Which picture shows what he sees? (pre-K 3) The same small thing looking small, as with just his eyes, and looking big, as through his
+// magnifying glass, in one round frame each, asked for either half the time, so the bigger picture is right as often as the smaller.
+// Neither tile draws the glass, so only what a magnifying glass does tells. Asked what he sees through his magnifying glass, the card says
+// what the glass does, so a Which tool question later in the round asks for another tool (acrossBanks; in 158 of 1,000 rounds it had just
+// been told, round one's fixes); asked with just his eyes, no word of the card names the glass. Keyed by the thing.
+function oo1Look(rng) { const t = pick(rng, Object.keys(OO1_SMALL)); const near = rng() < 0.5; const answer = `tool:${near ? 'near' : 'eyes'}.${t}`; const other = `tool:${near ? 'eyes' : 'near'}.${t}`;
+  return { type: 'choice', story: near ? `Kamal looks at a ${t} through his magnifying glass.` : `Kamal looks at a ${t} with just his eyes.`, prompt: 'Which picture shows what he sees?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`oo1 look ${t}`], ...acrossBanks('tool look', [], near ? ['glass'] : []),
+    explain: near ? `The ${t} looking big. He sees it up close, through his magnifying glass.` : `The ${t} looking small. He looks with just his eyes.`, visual: null, explainVisual: null,
+    whyNot: { [other]: { name: `The ${t} looking ${near ? 'small' : 'big'}`, why: near ? 'is how it looks with just his eyes.' : 'is how it looks up close, not with just his eyes.' } }, alsoRight: [] }; }
+// Look at the balance scale. Which one is heavier? Which one is lighter? Seven times in ten two presents that look just alike, so only the
+// scale tells; at pre-K 3 else the watermelon beside the bigger beach ball, and at pre-K 4 else the rock beside the bigger sponge. Keyed by the pair.
+const OO1_PAIRS3 = [['watermelon', 'beachball']];
+const OO1_PAIRS4 = [['rock', 'sponge']];
+// Its two presents stand side by side on the screen (sideBySide), as the scale above them holds them.
+function oo1Scale(rng, age) { const [a, b] = shuffle(rng, rng() < 0.7 ? pick(rng, OK1_PRESENTS4) : pick(rng, age === 4 ? OO1_PAIRS4 : OO1_PAIRS3)); const [h, l] = ok1Tilt(a, b) === 'left' ? [a, b] : [b, a]; const up = rng() < 0.5; const ans = up ? h : l; const other = up ? l : h;
+  return { type: 'choice', story: 'Look at the balance scale.', prompt: up ? 'Which one is heavier?' : 'Which one is lighter?', choices: shuffle(rng, [`weigh:${a}`, `weigh:${b}`]), answer: `weigh:${ans}`, sideBySide: true, aboutWords: [`oo1 scale ${[a, b].map(ok1Look).sort().join(' ')}`],
+    explain: `The ${ok1Name(ans)}. Its side goes ${up ? 'down' : 'up'}, so it is ${up ? 'heavier' : 'lighter'}.`, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null,
+    whyNot: { [`weigh:${other}`]: { name: `The ${ok1Name(other)}`, why: up ? 'goes up on the scale, so it is lighter.' : 'goes down on the scale, so it is heavier.' } }, alsoRight: [] }; }
+// The measuring cup (pre-K 3), two ways half the time each. Which picture shows the cup now? Grandpa pours in a lot, or a little, or
+// pours it all out, heard, and the three cups to pick from. How much milk is there? One cup shown, and the words a lot, a little and none
+// to pick from: the child reads the cup itself (round one's fixes; until then every question went from words to a picture, which a child
+// who knew a lot, a little and none from before passed knowing no cup). Each answer a third of the time. Keyed by the way and the drink.
+const OO1_POURS = { lots: (d) => `Listen. Grandpa pours a lot of ${d} into the measuring cup.`, little: (d) => `Listen. Grandpa pours just a little ${d} into the measuring cup.`, none: (d) => `Listen. Grandpa pours all of the ${d} out of the measuring cup.` };
+const OO1_CUP_WHY = { lots: 'is full almost to the top.', little: 'has just a little in it, down low.', none: 'has nothing in it.' };
+const OO1_MUCH = { lots: ['A lot', (d) => `the ${d} comes up high`], little: ['A little', (d) => `the ${d} stays down low`], none: ['None', () => 'the cup is empty'] };
+function oo1Told3(rng) { const d = pick(rng, Object.keys(OO1_DRINKS)); const m = pick(rng, Object.keys(OO1_CUPS));
+  if (rng() < 0.5) { const [says, is] = OO1_MUCH[m]; const ws = Object.keys(OO1_CUPS).filter((x) => x !== m).map((x) => OO1_MUCH[x]);
+    return { type: 'choice', story: 'Look at the measuring cup.', prompt: `How much ${d} is there?`, choices: shuffle(rng, Object.values(OO1_MUCH).map((x) => x[0])), answer: says, aboutWords: [`oo1 cup ${d}`],
+      explain: `${says}. ${oo1Cap(is(d))}.`, visual: { kind: 'tool', show: `cup.${d}.${m}` }, explainVisual: null, whyNot: Object.fromEntries(ws.map(([w, no]) => [w, { name: w, why: `would mean ${no(d)}, but ${is(d)}.` }])), alsoRight: [] }; }
+  const tile = (x) => `tool:cup.${d}.${x}`; const rest = Object.keys(OO1_CUPS).filter((x) => x !== m);
+  return { type: 'choice', story: OO1_POURS[m](d), prompt: 'Which picture shows the cup now?', choices: shuffle(rng, [m, ...rest].map(tile)), answer: tile(m), aboutWords: [`oo1 pour ${d}`],
+    explain: m === 'lots' ? `The cup with a lot of ${d}. The ${d} comes up high.` : m === 'little' ? `The cup with a little ${d}. The ${d} stays down low.` : `The empty cup. All of the ${d} is gone.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(rest.map((x) => [tile(x), { name: oo1Cap(oo1Said(tile(x))), why: OO1_CUP_WHY[x] }])), alsoRight: [] }; }
+// Yes or no, under a picture of one tool, two kinds half the time each: its job (Does this tool show how much there is?) and its name (Is
+// this a measuring cup?). Its questions come in sets of two tools: either one drawn, and either
+// one asked about, each of the four as often, so every set's words and every set's pictures are Yes as often as No. The whole set steps
+// aside when another bank has told of either tool (asks), so what is left leans neither way, by its words or by its picture (the first
+// build stepped aside by the tool asked alone, and a child who only looked was right 69 times in 100 in a triple dose). A ruler has lines too,
+// so asked for a ruler over the cup, the reason says it is a cup (the cold read's S10). Keyed by the set.
+function oo1YesNo(rng, age) { const set = shuffle(rng, age === 4 ? OO1_FIVE : OO1_THREE).slice(0, 2); const job = rng() < 0.5; const t = pick(rng, set); const ask = pick(rng, set); const yes = t === ask; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO1_TOOLS[t]; const A = OO1_TOOLS[ask];
+  const why = job ? (yes ? `would mean this tool does not ${A.can}, but a ${T.name} does.` : `would mean it ${A.does}, but this one ${T.brief}.`) : (yes ? `would mean this is not a ${A.name}, but ${T.look}.` : `would mean this is a ${A.name}, but ${(ask === 'ruler' || ask === 'thermo') && T.notRuler ? T.notRuler : T.look}.`);
+  return { type: 'choice', story: null, prompt: job ? `Does this tool ${A.can}?` : `Is this a ${A.name}?`, choices: yesNo(rng), answer, aboutWords: [`oo1 yesno ${job ? 'job' : 'name'} ${[...set].sort().join(' ')}`], ...acrossBanks('tool yesno', age === 4 ? ['tool which', 'tool told'] : ['tool which'], [t], set),
+    explain: job ? `${answer}. A ${T.name} ${T.does}.` : `${answer}. This is a ${T.name}. ${oo1Cap(T.look)}.`, visual: { kind: 'tool', show: t }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
+// Which tool did she use? (pre-K 4) What Nina found out, heard, and three tools: the question turned round, from the answer back to the
+// tool. Two findings for each tool. Keyed by the finding.
+const OO1_FOUND4 = {
+  glass: ['The leaf looked bigger, and Nina saw its tiny lines.', 'The ladybug looked bigger, and Nina saw its tiny legs.'],
+  ruler: ['Nina found out that the pencil is longer than the crayon.', 'Nina found out that the red ribbon is shorter than the blue ribbon.'],
+  scale: ['Nina found out that the rock is heavier than the sponge.', 'Nina found out that the red present is heavier than the blue present.'],
+  cup: ['Nina found out that there is a lot of milk.', 'Nina found out that there is just a little juice.'],
+  thermo: ['Nina found out that the snow is colder than the milk.', 'Nina found out that the soup is hotter than the water.'],
+};
+// Which tool she used, told from what she found out (pre-K 4).
+function oo1Told4(rng) { const t = pick(rng, OO1_FIVE); const f = pick(rng, OO1_FOUND4[t]); const others = shuffle(rng, OO1_FIVE.filter((x) => x !== t)).slice(0, 2);
+  return { type: 'choice', story: `Listen. ${f}`, prompt: 'Which tool did she use?', choices: shuffle(rng, [t, ...others].map((x) => `tool:${x}`)), answer: `tool:${t}`, aboutWords: [`oo1 found ${f}`], ...acrossBanks('tool told', ['tool yesno', 'tool which'], [t]),
+    explain: `The ${oo1Name(t)}. It ${OO1_TOOLS[t].does}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(others.map((x) => [`tool:${x}`, oo1Not(x, t)])), alsoRight: [] }; }
+// What the tool says (pre-K 4): the ruler half the time and the balance scale half. Two ribbons of different colors lie along one ruler
+// from its start, any color the longer, above it or below it; the answer tiles are the ribbons rolled up, which hide how long each is, so
+// only the ruler tells. Keyed by the two colors.
+function oo1Reads(rng) { if (rng() < 0.5) return oo1Scale(rng, 4);
+  const [x, y] = shuffle(rng, Object.keys(OO1_COLORS)).slice(0, 2); const [p, q] = shuffle(rng, Object.keys(OO1_RIBBON_CM)).slice(0, 2); const long = OO1_RIBBON_CM[p] > OO1_RIBBON_CM[q] ? x : y; const short = long === x ? y : x; const more = rng() < 0.5; const ans = more ? long : short; const other = more ? short : long;
+  return { type: 'choice', story: 'Look at the ruler.', prompt: more ? 'Which ribbon is longer?' : 'Which ribbon is shorter?', choices: shuffle(rng, [`tool:roll.${x}`, `tool:roll.${y}`]), answer: `tool:roll.${ans}`, aboutWords: [`oo1 ruler ${[x, y].sort().join(' ')}`],
+    explain: more ? `The ${ans} ribbon. It goes farther along the ruler, so it is longer.` : `The ${ans} ribbon. It stops first along the ruler, so it is shorter.`, visual: { kind: 'tool', show: `two.${x}-${p}.${y}-${q}` }, explainVisual: null,
+    whyNot: { [`tool:roll.${other}`]: { name: `The ${other} ribbon`, why: more ? 'stops first along the ruler, so it is shorter.' : 'goes farther along the ruler, so it is longer.' } }, alsoRight: [] }; }
+// The thermometer (pre-K 4), two ways half the time each. A hot or a cold place heard: which picture shows the thermometer now, the red
+// line up high or down low? And the thermometer drawn: is it hot or cold there? Hot half the time each way. Keyed by the way and the place.
+function oo1Heat(rng) { const at = pick(rng, Object.keys(OO1_HEAT)); const hot = oo1Hot(at);
+  if (rng() < 0.5) { const o = pick(rng, Object.keys(OO1_HEAT).filter((k) => oo1Hot(k) !== hot)); const answer = `tool:heat.${at}`; const other = `tool:heat.${o}`;
+    return { type: 'choice', story: OO1_HEAT[at].tale, prompt: 'Which picture shows the thermometer now?', choices: shuffle(rng, [answer, other]), answer, aboutWords: [`oo1 heat put ${at}`],
+      explain: hot ? `The one with the red line up high, since ${OO1_HEAT[at].in} is hot.` : `The one with the red line down low, since ${OO1_HEAT[at].in} is cold.`, visual: null, explainVisual: null,
+      whyNot: { [other]: { name: `The red line ${hot ? 'down low' : 'up high'}`, why: `would mean it is ${hot ? 'cold' : 'hot'} there, but ${OO1_HEAT[at].in} is ${hot ? 'hot' : 'cold'}.` } }, alsoRight: [] }; }
+  const answer = hot ? 'Hot' : 'Cold'; const wrong = hot ? 'Cold' : 'Hot';
+  return { type: 'choice', story: 'Look at the thermometer.', prompt: 'Is it hot or cold there?', choices: shuffle(rng, ['Hot', 'Cold']), answer, aboutWords: ['oo1 heat read'], explain: hot ? 'Hot. The red line is up high.' : 'Cold. The red line is down low.', visual: { kind: 'tool', show: `heat.${at}` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: hot ? 'would mean the red line is down low, but it is up high.' : 'would mean the red line is up high, but it is down low.' } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-tool-which': (rng) => oo1Which(rng, 3), 'p3-tool-look': (rng) => oo1Look(rng), 'p3-tool-scale': (rng) => oo1Scale(rng, 3), 'p3-tool-yesno': (rng) => oo1YesNo(rng, 3), 'p3-tool-told': (rng) => oo1Told3(rng),
+  'p4-tool-which': (rng) => oo1Which(rng, 4), 'p4-tool-read': (rng) => oo1Reads(rng), 'p4-tool-heat': (rng) => oo1Heat(rng), 'p4-tool-told': (rng) => oo1Told4(rng), 'p4-tool-yesno': (rng) => oo1YesNo(rng, 4),
+});
+// ---------------------------------------------------------------------------------------------------------------------------------
+// Asking questions (pass OO, engineer EA2; TEA's 2027 recommendations, PK3 and PK4 VI.A.2). In plain terms: two lessons on wanting to know
+// something and asking. Pre-K 3's Ask a question tells a sentence that asks from one that tells and gives three asking words, what for a
+// thing, where for a place and who for a person. Pre-K 4's Ask about what you see looks at a picture closely, says what is seen, and
+// chooses the question that goes with it, with why for a reason and how for the way something happens as well. Every question, what it is
+// about and what is seen come from the two tables below (OO2_ASKS and OO2_SIGHTS), so a question, its answer and its reasons can never
+// disagree. No bank says a question's voice goes up: a question that begins with what, where, who, why or how often goes down at its
+// end, unlike the yes or no questions of My voice goes up and down, so each of these is said the usual way.
+// ---------------------------------------------------------------------------------------------------------------------------------
+const oo2Low = (s) => msSaid(s);   // a sentence said inside another: small first letter, no end mark
+const oo2Of = (o, k) => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+// The asking words: what each asks about, as both lessons say it, and (is) the thing a person, a place or a thing is called in a reason.
+export const OO2_WORDS3 = { what: { is: 'a thing', wonders: 'which thing' }, where: { is: 'a place', wonders: 'which place' }, who: { is: 'a person', wonders: 'which person' } };
+export const OO2_WORDS4 = { what: 'about a thing', where: 'about a place', who: 'about someone', why: 'for a reason', how: 'about the way something happens' };
+// Pre-K 3's six things to wonder about, each drawn by the app: what we see (tells), and two questions of two different asking words, each
+// with the fact behind it (fact, said before "and Sefa wonders which place"). Each asking word has four of the twelve questions.
+export const OO2_ASKS = {
+  snail: { pic: { kind: 'pic', name: 'snail' }, tells: 'The snail is slow.', asks: { where: ['Where is the snail going?', 'The snail is going to a place'], what: ['What does the snail eat?', 'The snail eats something'] } },
+  bird: { pic: { kind: 'icon', name: 'bird' }, tells: 'The bird is little.', asks: { where: ['Where does the bird sleep?', 'The bird sleeps in a place'], what: ['What does the bird eat?', 'The bird eats something'] } },
+  box: { pic: { kind: 'icon', name: 'box' }, tells: 'The box is brown.', asks: { what: ['What is in the box?', 'Something is in the box'], who: ['Who is the box for?', 'The box is for someone'] } },
+  door: { pic: { kind: 'icon', name: 'door' }, tells: 'The door is shut.', asks: { who: ['Who is at the door?', 'Someone is at the door'], where: ['Where does this door go?', 'The door goes to a place'] } },
+  boat: { pic: { kind: 'icon', name: 'boat' }, tells: 'The boat has a sail.', asks: { who: ['Who is in the boat?', 'Someone is in the boat'], where: ['Where is the boat going?', 'The boat is going to a place'] } },
+  house: { pic: { kind: 'icon', name: 'house' }, tells: 'The house is yellow.', asks: { who: ['Who lives in the house?', 'Someone lives in the house'], what: ['What is in the house?', 'Something is in the house'] } },
+};
+// Every question of the table above on a row of its own: its picture, its asking word, the question and the telling beside it.
+const OO2_ROWS3 = Object.entries(OO2_ASKS).flatMap(([t, r]) => Object.entries(r.asks).map(([w, [q, fact]]) => ({ t, w, q, fact })));
+// The pictures that can answer: people, places and things, each with the name a card says it by.
+export const OO2_TILES = { who: { grandma: 'Grandma', grandpa: 'Grandpa', teacher: 'The teacher', doctor: 'The doctor' }, where: { lake: 'The lake', house: 'The house', mountain: 'The mountain' }, what: { ball: 'The ball', book: 'The book', kite: 'The kite' } };
+// The questions a picture answers, four of each asking word, none of them a question of OO2_ASKS, so no other bank tells this one. Each
+// has the one answer the lesson's own lines give it (since round one's fixes), so a child who listened is never told another. The teacher is
+// the one who reads, since round two's screen read: she is the one person of the four drawn with an open book. Each picture is the answer as often
+// as the others of its kind: the bank picks the picture first and then one of its questions.
+export const OO2_ANSWERS = [
+  { w: 'who', q: 'Who waves to Sefa?', answer: 'grandpa' }, { w: 'who', q: 'Who hugs Sefa?', answer: 'grandma' }, { w: 'who', q: 'Who reads to Sefa?', answer: 'teacher' }, { w: 'who', q: 'Who looks in Sefa\'s ears?', answer: 'doctor' },
+  { w: 'where', q: 'Where does Sefa sleep?', answer: 'house' }, { w: 'where', q: 'Where does the fish live?', answer: 'lake' }, { w: 'where', q: 'Where do Sefa and her dad live?', answer: 'house' }, { w: 'where', q: 'Where can Sefa and her dad hike?', answer: 'mountain' },
+  { w: 'what', q: 'What has pages?', answer: 'book' }, { w: 'what', q: 'What can Sefa kick?', answer: 'ball' }, { w: 'what', q: 'What can Dad read to Sefa?', answer: 'book' }, { w: 'what', q: 'What can fly high in the wind?', answer: 'kite' },
+];
+// What each card tells the round, so no other bank asks it after (acrossBanks, above): a question by its thing and asking word, and a
+// telling sentence by its thing. A bank's own key (aboutWords) names its thing, or its question in the picture bank.
+const OO2_B3 = ['asks', 'word', 'say', 'yesno']; const OO2_B4 = ['fits', 'about', 'tell', 'word', 'yesno'];
+const oo2Across = (all, me, says, asks = says) => acrossBanks(me, all.filter((b) => b !== me), says, asks);
+const oo2Fact = (r) => `${r.w} ${r.t}`;
+// Which one asks a question? Which one tells? A thing's picture, with its telling sentence and one of its two questions, both heard.
+function oo2Asks3(rng) { const r = pick(rng, OO2_ROWS3); const tells = OO2_ASKS[r.t].tells; const ask = rng() < 0.5; const right = ask ? r.q : tells; const wrong = ask ? tells : r.q;
+  return { type: 'choice', story: `Sefa sees the ${r.t}.`, prompt: ask ? 'Which one asks a question?' : 'Which one tells?', choices: shuffle(rng, [right, wrong]), answer: right, heardChoices: true, aboutWords: [`oo2 asks ${r.t}`], ...oo2Across(OO2_B3, 'asks', [oo2Fact(r), `tells ${r.t}`]),
+    explain: ask ? `${r.q} That asks a question. The word ${r.w} asks about ${OO2_WORDS3[r.w].is}.` : `${tells} That tells what we see.`, visual: OO2_ASKS[r.t].pic, explainVisual: null,
+    whyNot: { [wrong]: { name: `Saying, ${oo2Low(wrong)}`, why: ask ? 'tells what we see, and it does not ask.' : 'asks a question, because we want to know.' } }, alsoRight: [] }; }
+// The snail is going to a place, and Sefa wonders which place. Which word asks about a place? The three asking words, said when tapped.
+function oo2Word3(rng) { const r = pick(rng, OO2_ROWS3); const answer = capFirst(r.w); const choices = shuffle(rng, ['What', 'Where', 'Who']); const W = OO2_WORDS3[r.w];
+  return { type: 'choice', story: `${r.fact}, and Sefa wonders ${W.wonders}.`, prompt: `Which word asks about ${W.is}?`, choices, answer, aboutWords: [`oo2 word ${r.t}`], ...oo2Across(OO2_B3, 'word', [oo2Fact(r)]),
+    explain: `${answer}. The word ${r.w} asks about ${W.is}. Sefa can ask, ${oo2Low(r.q)}?`, visual: OO2_ASKS[r.t].pic, explainVisual: null,
+    whyNot: Object.fromEntries(choices.filter((c) => c !== answer).map((c) => [c, { name: `The word ${c.toLowerCase()}`, why: `asks about ${OO2_WORDS3[c.toLowerCase()].is}, and Sefa wonders ${W.wonders}.` }])), alsoRight: [] }; }
+// Listen. Who is at the door? Which picture answers the question? A person, a place and a thing, one of each, so the asking word decides.
+// The three stand in one row on the screen (sideBySide).
+function oo2Answer3(rng) { const kind = pick(rng, Object.keys(OO2_TILES)); const of = Object.fromEntries(Object.keys(OO2_TILES).map((w) => [w, pick(rng, Object.keys(OO2_TILES[w]))])); const r = pick(rng, OO2_ANSWERS.filter((x) => x.answer === of[kind]));
+  const answer = `icon:${of[r.w]}`;
+  return { type: 'choice', story: `Listen. ${r.q}`, prompt: 'Which picture answers the question?', choices: shuffle(rng, Object.values(of).map((n) => `icon:${n}`)), answer, sideBySide: true, aboutWords: [`oo2 answer ${r.q}`],
+    explain: `${OO2_TILES[r.w][of[r.w]]}. The word ${r.w} asks about ${OO2_WORDS3[r.w].is}.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(Object.keys(of).filter((w) => w !== r.w).map((w) => [`icon:${of[w]}`, { name: OO2_TILES[w][of[w]], why: `is ${OO2_WORDS3[w].is}, and the word ${r.w} asks about ${OO2_WORDS3[r.w].is}.` }])), alsoRight: [] }; }
+// Sefa wonders about the snail. She wants to know about a place. Which question can she ask? The thing's two questions, both heard.
+function oo2Say3(rng) { const r = pick(rng, OO2_ROWS3); const other = OO2_ROWS3.find((x) => x.t === r.t && x.w !== r.w); const is = OO2_WORDS3[r.w].is;
+  return { type: 'choice', story: `Sefa wonders about the ${r.t}. She wants to know about ${is}.`, prompt: 'Which question can she ask?', choices: shuffle(rng, [r.q, other.q]), answer: r.q, heardChoices: true, aboutWords: [`oo2 say ${r.t}`], ...oo2Across(OO2_B3, 'say', [oo2Fact(r)]),
+    explain: `${r.q} The word ${r.w} asks about ${is}.`, visual: OO2_ASKS[r.t].pic, explainVisual: null,
+    whyNot: { [other.q]: { name: `Saying, ${oo2Low(other.q)}`, why: `asks about ${OO2_WORDS3[other.w].is}, and Sefa wants to know about ${is}.` } }, alsoRight: [] }; }
+// Yes or no, three questions a third of the time each, over a thing's picture and a sentence heard. Is this asking? Is this telling? A
+// question or a telling sentence, half the time each. Does this ask about a person (a place, a thing)? It was half of the bank until
+// round one's fixes, the hardest thing the lesson asks a three-year-old, a sentence about a sentence. Each of the twelve questions with its own and with one of
+// the two others (not), so every question is Yes as often as No and every asking word's meaning is named as often in a Yes as in a No.
+const OO2_NOT3 = { 'where snail': 'who', 'what snail': 'where', 'where bird': 'what', 'what bird': 'who', 'what box': 'where', 'who box': 'where', 'who door': 'what', 'where door': 'who', 'who boat': 'where', 'where boat': 'what', 'who house': 'what', 'what house': 'who' };
+export const oo2Not3 = (w, t) => oo2Of(OO2_NOT3, `${w} ${t}`);
+function oo2YesNo3(rng) { const r = pick(rng, OO2_ROWS3); const yes = rng() < 0.5; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const base = { type: 'choice', choices: yesNo(rng), answer, aboutWords: [`oo2 yesno ${r.t}`], visual: OO2_ASKS[r.t].pic, explainVisual: null, alsoRight: [] };
+  if (rng() < 2 / 3) { const isAsk = rng() < 0.5; const said = isAsk ? r.q : OO2_ASKS[r.t].tells; const saysAsk = isAsk === yes; const does = isAsk ? 'it asks, because we want to know' : `it tells us ${oo2Low(OO2_ASKS[r.t].tells)}`;
+    return { ...base, story: `Listen. ${said}`, prompt: saysAsk ? 'Is this asking?' : 'Is this telling?', ...oo2Across(OO2_B3, 'yesno', [isAsk ? oo2Fact(r) : `tells ${r.t}`]),
+      explain: `${answer}. ${capFirst(does)}.`, whyNot: { [wrong]: { name: wrong, why: `would mean this is ${yes ? 'not ' : ''}${saysAsk ? 'asking' : 'telling'}, but ${does}.` } } }; }
+  const about = yes ? r.w : oo2Not3(r.w, r.t); const is = OO2_WORDS3[r.w].is;
+  return { ...base, story: `Listen. ${r.q}`, prompt: `Does this ask about ${OO2_WORDS3[about].is}?`, ...oo2Across(OO2_B3, 'yesno', [oo2Fact(r)]),
+    explain: `${answer}. The word ${r.w} asks about ${is}.`, whyNot: { [wrong]: { name: wrong, why: `would mean this ${yes ? 'does not ask' : 'asks'} about ${OO2_WORDS3[about].is}, but the word ${r.w} asks about ${is}.` } } }; }
+// Pre-K 4's twelve pictures to look at closely, in pairs of one subject seen two ways (kind seen, OO2Seen in src/ui.jsx draws each): is,
+// what the picture is called (many: its words take go and them); off, what its question asks about, said without its pair's own words, for
+// the reason after a tap on it beside its pair (else the reason would name the answer, and the voice would leave it out); goes, the same question said inside a sentence; sees, what we see; asks, a question that goes with this picture and not
+// with its pair, since what it asks about is seen in this one alone; w, its asking word; wants, what Quinn wants to know, said in a
+// story without the asking word. What is true of each answer is on the lesson's own line: rain makes a puddle, the sun warms it and its
+// water goes up into the air, a snail's shell helps keep it safe, a caterpillar eats holes in a leaf, the green goes away from many leaves
+// in fall and the yellow shows, a dog leaves paw prints and a person in shoes leaves shoe prints, a bird builds a nest with twigs, a grown bird
+// sits on its eggs and keeps them warm, and a spider holds on to its web with tiny claws on its feet.
+export const OO2_SIGHTS = {
+  'puddle-big': { pair: 'puddle-small', is: 'the big puddle', off: 'the big puddle', goes: 'what made it', sees: 'The puddle is big.', w: 'what', asks: 'What made the big puddle?', wants: 'the thing that made it' },
+  'puddle-small': { pair: 'puddle-big', is: 'the puddle that got small', off: 'water that went away', goes: 'where the water went', sees: 'The puddle got small.', w: 'where', asks: 'Where did the water go?', wants: 'the place the water went' },
+  'snail-out': { pair: 'snail-in', is: 'the snail sliding along', off: 'going to a place', goes: 'where it is going', sees: 'The snail is sliding along.', w: 'where', asks: 'Where is the snail going?', wants: 'the place it is going' },
+  'snail-in': { pair: 'snail-out', is: 'the snail inside its shell', off: 'being inside a shell', goes: 'why it is inside', sees: 'The snail is inside its shell.', w: 'why', asks: 'Why is the snail inside its shell?', wants: 'the reason' },
+  'leaf-holes': { pair: 'leaf-yellow', is: 'the leaf with holes', off: 'holes', goes: 'how they got there', sees: 'The leaf has holes in it.', w: 'how', asks: 'How did the leaf get holes?', wants: 'the way that happened' },
+  'leaf-yellow': { pair: 'leaf-holes', is: 'the yellow leaf', off: 'turning yellow', goes: 'why it turned yellow', sees: 'The leaf is yellow.', w: 'why', asks: 'Why did the leaf turn yellow?', wants: 'the reason' },
+  'prints-paw': { pair: 'prints-shoe', is: 'the paw prints in the sand', off: 'paws', goes: 'the animal that made them', many: true, sees: 'There are paw prints in the sand.', w: 'who', asks: 'Who made the paw prints?', wants: 'the animal that made them' },
+  'prints-shoe': { pair: 'prints-paw', is: 'the shoe prints in the sand', off: 'shoes', goes: 'the person that made them', many: true, sees: 'There are shoe prints in the sand.', w: 'who', asks: 'Who made the shoe prints?', wants: 'the person that made them' },
+  'nest-twig': { pair: 'nest-eggs', is: 'the bird with a twig', off: 'a bird with a twig', goes: 'what it is making', sees: 'The bird has a twig.', w: 'what', asks: 'What is the bird making?', wants: 'the thing it is making' },
+  'nest-eggs': { pair: 'nest-twig', is: 'the eggs in the nest', off: 'eggs', goes: 'how they stay warm', many: true, sees: 'There are eggs in the nest.', w: 'how', asks: 'How do the eggs stay warm?', wants: 'the way they stay warm' },
+  'web-spider': { pair: 'web-empty', is: 'the spider in its web', off: 'staying on the web', goes: 'how it stays on the web', sees: 'The spider is in its web.', w: 'how', asks: 'How does the spider stay on its web?', wants: 'the way it stays there' },
+  'web-empty': { pair: 'web-spider', is: 'the empty web', off: 'going away', goes: 'where the spider went', sees: 'The web is empty.', w: 'where', asks: 'Where did the spider go?', wants: 'the place the spider went' },
+};
+// One more question about each subject, true of both its pictures, for the two kinds that only tell asking from telling: with it, a card
+// that says a sentence asks never says the question another bank of the round is about to ask with that picture.
+export const OO2_MORE = { puddle: 'What is at the bottom of the puddle?', snail: 'What does the snail eat?', leaf: 'Where did the leaf come from?', prints: 'Where do the prints go?', nest: 'What is the nest made of?', web: 'What is the web made of?' };
+const oo2Subject = (s) => s.split('-')[0];
+const OO2_SCENES = Object.keys(OO2_SIGHTS);
+// A picture's token (seen:leaf-holes) read back to its name, or null for one the screen cannot draw; and its words for a screen reader.
+export const oo2SeenOf = (c) => { const m = /^seen:([a-z-]+)$/.exec(String(c === null || c === undefined ? '' : c)); return m && oo2Of(OO2_SIGHTS, m[1]) ? m[1] : null; };
+export const oo2SeenSaid = (c) => { const k = oo2SeenOf(c); return k ? OO2_SIGHTS[k].is : null; };
+// The words a lesson line names one of these pictures by (the scripts test's rule that a line names every picture it shows).
+const OO2_HEARD = { puddle: 'puddle', snail: 'snail', leaf: 'leaf', prints: 'prints', nest: 'nest|eggs|bird', web: 'web' };
+export const oo2SeenHeard = (show) => (oo2SeenOf(`seen:${show}`) ? OO2_HEARD[oo2Subject(show)] : '(?!)');
+const oo2Them = (s) => (s.many ? 'them' : 'that');
+// Three pictures with s among them: s, its pair (the same subject seen the other way) and one of another subject. The pair is always
+// there, so a child who hears puddle and taps any puddle is right half the time and has to look closely for the rest (round one's fixes,
+// reader RA1: the pair was there two times in three, and that child was right two times in three and passed four rounds in five). The
+// price: a child who hears nothing and taps one of the two alike is right half the time too, and not a third.
+function oo2Three(rng, s) { const other = pick(rng, OO2_SCENES.filter((x) => x !== s && x !== OO2_SIGHTS[s].pair)); return shuffle(rng, [s, OO2_SIGHTS[s].pair, other]); }
+// Which question is about this picture? Three questions heard, one that asks about what this picture shows. It never says goes, a word
+// the snail's question (Where is the snail going?) would echo.
+function oo2Fits(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const three = oo2Three(rng, s);
+  return { type: 'choice', story: null, prompt: 'Which question is about this picture?', choices: three.map((x) => OO2_SIGHTS[x].asks), answer: S.asks, heardChoices: true, aboutWords: [`oo2 fits ${s}`], ...oo2Across(OO2_B4, 'fits', [s]),
+    explain: `${S.asks} We see ${S.is}, so we can ask about ${oo2Them(S)}.`, visual: { kind: 'seen', show: s, size: 200 }, explainVisual: null,
+    whyNot: Object.fromEntries(three.filter((x) => x !== s).map((x) => [OO2_SIGHTS[x].asks, { name: 'That question', why: x === S.pair ? `asks about ${OO2_SIGHTS[x].off}, and we cannot see that here.` : `asks about ${OO2_SIGHTS[x].is}, and we cannot see ${oo2Them(OO2_SIGHTS[x])} here.` }])), alsoRight: [] }; }
+// Listen. How did the leaf get holes? Which picture is this question about? Three pictures.
+function oo2About(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const three = oo2Three(rng, s);
+  return { type: 'choice', story: `Listen. ${S.asks}`, prompt: 'Which picture is this question about?', choices: three.map((x) => `seen:${x}`), answer: `seen:${s}`, aboutWords: [`oo2 about ${s}`], ...oo2Across(OO2_B4, 'about', [s]),
+    explain: `${capFirst(S.is)}. We can see ${oo2Them(S)}, so we can ask about ${oo2Them(S)}.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(three.filter((x) => x !== s).map((x) => { const X = OO2_SIGHTS[x]; return [`seen:${x}`, { name: capFirst(X.is), why: `${X.many ? 'go' : 'goes'} with a question about ${X.goes}.` }]; })), alsoRight: [] }; }
+// Which one tells what we see? Which one asks a question about it? What we see and a question about it, both heard.
+function oo2Tell(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const ask = rng() < 0.5; const more = OO2_MORE[oo2Subject(s)]; const right = ask ? more : S.sees; const wrong = ask ? S.sees : more;
+  return { type: 'choice', story: null, prompt: ask ? 'Which one asks a question about what we see?' : 'Which one tells what we see?', choices: shuffle(rng, [right, wrong]), answer: right, heardChoices: true, aboutWords: [`oo2 tell ${s}`], ...oo2Across(OO2_B4, 'tell', [`more ${oo2Subject(s)}`]),
+    explain: ask ? `${right} We want to find that out, so we ask.` : `${right} We can see that, so we tell it.`, visual: { kind: 'seen', show: s }, explainVisual: null,
+    whyNot: { [wrong]: { name: `Saying, ${oo2Low(wrong)}`, why: ask ? 'tells what we see, and it does not ask.' : 'asks a question, because we want to find out.' } }, alsoRight: [] }; }
+// The leaf is yellow. Quinn wants to know the reason. Which word asks for a reason? Three of the five asking words, each the answer as
+// often as the next, though the pictures hold more questions of one word than another. The picture is drawn a little small (size), so Check
+// answer stays above a short phone's fold under a story of two sentences (round two's screen read, its M3), and the prints in the sand a
+// little smaller again, since their story takes a third line.
+function oo2Word4(rng) { const w = pick(rng, Object.keys(OO2_WORDS4)); const s = pick(rng, OO2_SCENES.filter((x) => OO2_SIGHTS[x].w === w)); const S = OO2_SIGHTS[s]; const others = shuffle(rng, Object.keys(OO2_WORDS4).filter((x) => x !== w)).slice(0, 2);
+  return { type: 'choice', story: `${S.sees} Quinn wants to know ${S.wants}.`, prompt: `Which word asks ${OO2_WORDS4[w]}?`, choices: shuffle(rng, [w, ...others].map(capFirst)), answer: capFirst(w), aboutWords: [`oo2 word ${s}`], ...oo2Across(OO2_B4, 'word', [s]),
+    explain: `${capFirst(w)}. The word ${w} asks ${OO2_WORDS4[w]}. Quinn can ask, ${oo2Low(S.asks)}?`, visual: { kind: 'seen', show: s, size: /^prints-/.test(s) ? 136 : 180 }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [capFirst(x), { name: capFirst(x), why: `asks ${OO2_WORDS4[x]}, and Quinn wants to know ${S.wants}.` }])), alsoRight: [] }; }
+// Yes or no, two kinds half the time each. Does this question go with this picture? A picture with its own question or its pair's, half
+// the time each, so the picture alone and the question alone are each Yes half the time. Is this asking a question (telling what we
+// see)? A question about the picture or what we see, half the time each. A picture and its pair are one set, which steps aside together.
+function oo2YesNo4(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]; const P = OO2_SIGHTS[S.pair]; const yes = rng() < 0.5; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const base = { type: 'choice', choices: yesNo(rng), answer, aboutWords: [`oo2 yesno ${s}`], visual: { kind: 'seen', show: s }, explainVisual: null, alsoRight: [] };
+  if (rng() < 0.5) { const said = yes ? S : P;
+    return { ...base, story: `Listen. ${said.asks}`, prompt: 'Does this question go with this picture?', ...oo2Across(OO2_B4, 'yesno', yes ? [s] : [s, S.pair], [s, S.pair]),
+      explain: yes ? `Yes. We see ${S.is}, so we can ask about ${oo2Them(S)}.` : `No. That question asks about ${P.is}, and we cannot see ${oo2Them(P)} here.`,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean the question does not go, but this picture shows ${S.is}.` : `would mean the question goes here, but it asks about ${P.is}.` } } }; }
+  const isAsk = rng() < 0.5; const saysAsk = isAsk === yes; const does = isAsk ? 'it asks, so we can find out' : `it tells us ${oo2Low(S.sees)}`;
+  return { ...base, story: `Listen. ${isAsk ? OO2_MORE[oo2Subject(s)] : S.sees}`, prompt: saysAsk ? 'Is this asking a question?' : 'Is this telling what we see?', ...oo2Across(OO2_B4, 'yesno', [`more ${oo2Subject(s)}`]),
+    explain: `${answer}. ${capFirst(does)}.`, whyNot: { [wrong]: { name: wrong, why: `would mean this is ${yes ? 'not ' : ''}${saysAsk ? 'asking' : 'telling'}, but ${does}.` } } }; }
+Object.assign(GENERATORS, {
+  'p3-ask-which': (rng) => oo2Asks3(rng), 'p3-ask-word': (rng) => oo2Word3(rng), 'p3-ask-answer': (rng) => oo2Answer3(rng), 'p3-ask-say': (rng) => oo2Say3(rng), 'p3-ask-yesno': (rng) => oo2YesNo3(rng),
+  'p4-ask-fits': (rng) => oo2Fits(rng), 'p4-ask-about': (rng) => oo2About(rng), 'p4-ask-tell': (rng) => oo2Tell(rng), 'p4-ask-word': (rng) => oo2Word4(rng), 'p4-ask-yesno': (rng) => oo2YesNo4(rng),
+});
+// ---- Finding out (pass OO, engineer EA3): Try it and see (pre-K 3) and Guess, then try (pre-K 4), VI.A.3 of the 2027 recommendations.
+// In plain terms: a small investigation is something we do to find out what happens. Pre-K 3 has six tries, in three pairs that turn out
+// two ways, so no child can learn that something always happens: a ball rolls down a little ramp and a block with flat sides stays at the
+// top; a big piece of ice melts in a warm room and is still ice in the freezer; a paper towel soaks up water and a plastic lid does not.
+// Pre-K 4 has six things for a tub of water, three that sink and three that float. Every picture is laid out here (oo3Scene) and only
+// drawn by the screen (OO3Try in src/ui.jsx), and every answer is read from the two tables below, never written per question.
+// How each thing in the tub was checked, one authority a thing: a metal spoon sinks, being denser than water, wood floats, being less
+// dense, and a boat floats by its shape (University of Alaska Museum of the North, Sink or Float Activity); a rock sinks because it is
+// dense (Academy of Natural Sciences of Drexel University, Sink or Float); wooden things tend to float and metal ones to sink (National
+// Science Teaching Association, How do we cross bodies of water?); an apple floats, being about a quarter air (University of
+// Wisconsin-Madison Extension, Fun Apple Facts; the USDA's Natural Resources Conservation Service says the same); fired clay weighs more
+// than water, porcelain 2.1 to 2.6 grams a cubic centimeter and rough ceramics 1.2 to 1.9 (Holst Porzellan's density tables), so a mug
+// goes down once water fills it. An empty mug set down gently can float, as a boat does, so every line and every question says the mug is
+// full of water. A leaf was left out: a dry one floats and a soaked one sinks. No coin, marble, cork or button: nothing a mouth fits.
+// A token names a picture:
+//   ball.start, ball.same, ball.new    a try of pre-K 3: a hand setting it up, nothing changed, and what a change looks like
+//                                      (ball, block, warm, cold, towel, lid; each picture drawn for all six, true or not)
+//   rock.hold, rock.float, rock.sunk, rock.alone   a thing of pre-K 4 over the tub, on top of the water, at the bottom, and by itself
+//   tub                                the tub of water alone
+//   row.rock.metal.wooden              three to six of the things by themselves
+//   steps.three, steps.four            the three steps in order: wonder, try, look; or guess, try, look
+export const OO3_TRIES = {
+  ball: { kind: 'ramp', name: 'ball', turns: 'new', pair: 'block' },
+  block: { kind: 'ramp', name: 'block', turns: 'same', pair: 'ball' },
+  warm: { kind: 'ice', name: 'ice', turns: 'new', pair: 'cold' },
+  cold: { kind: 'ice', name: 'ice', turns: 'same', pair: 'warm' },
+  towel: { kind: 'water', name: 'paper towel', turns: 'new', pair: 'lid' },
+  lid: { kind: 'water', name: 'plastic lid', turns: 'same', pair: 'towel' },
+};
+// The things of the tub: what each does in the water, the size it is drawn, and how much of it is under when it floats (an apple is
+// mostly under the water, a boat mostly over it). The pair is a thing that does the other, told and asked together (acrossBanks).
+export const OO3_THINGS = {
+  rock: { name: 'big rock', a: 'a big rock', does: 'sinks', w: 46, h: 28, under: 0.6, pair: 'boat' },
+  metal: { name: 'metal spoon', a: 'a metal spoon', does: 'sinks', w: 58, h: 12, under: 0.6, pair: 'wooden' },
+  mug: { name: 'mug full of water', a: 'a mug full of water', does: 'sinks', w: 34, h: 28, under: 0.6, pair: 'apple' },
+  wooden: { name: 'wooden spoon', a: 'a wooden spoon', does: 'floats', w: 58, h: 12, under: 0.6, pair: 'metal' },
+  apple: { name: 'apple', a: 'an apple', does: 'floats', w: 28, h: 28, under: 0.64, pair: 'mug' },
+  boat: { name: 'toy boat', a: 'a toy boat', does: 'floats', w: 48, h: 34, under: 0.3, pair: 'rock' },
+};
+const OO3_TRY = Object.keys(OO3_TRIES);
+const OO3_THING = Object.keys(OO3_THINGS);
+const OO3_STATES = ['start', 'same', 'new'];
+const OO3_WATER_STATES = ['hold', 'float', 'sunk', 'alone'];
+// A token read: its kind and parts, or null for one the scenes do not draw.
+export const oo3Read = (token) => { const p = String(token).split('.');
+  if (p.length === 1) return p[0] === 'tub' ? { kind: 'tub' } : null;
+  if (p[0] === 'steps') return p.length === 2 && (p[1] === 'three' || p[1] === 'four') ? { kind: 'steps', of: p[1] } : null;
+  if (p[0] === 'row') return p.length >= 3 && p.length <= 7 && p.slice(1).every((t) => OO3_THING.includes(t)) && new Set(p.slice(1)).size === p.length - 1 ? { kind: 'row', ts: p.slice(1) } : null;
+  if (p.length !== 2) return null;
+  if (OO3_TRY.includes(p[0]) && OO3_STATES.includes(p[1])) return { kind: 'try', t: p[0], state: p[1] };
+  if (OO3_THING.includes(p[0]) && OO3_WATER_STATES.includes(p[1])) return { kind: 'thing', t: p[0], state: p[1] };
+  return null; };
+// The picture a tile names (tryit:ball.start gives ball.start), or null where no such picture is drawn.
+export const oo3Of = (c) => { const m = /^tryit:([a-z.]+)$/.exec(String(c)); return m && oo3Read(m[1]) ? m[1] : null; };
+// What a picture shows and whether it is what really happens, in the lessons' terms; every answer is read from here.
+export const oo3Facts = (token) => { const s = oo3Read(token); if (!s) return null;
+  if (s.kind === 'try') return { ...s, setup: s.state === 'start', changed: s.state === 'new', real: s.state === 'start' ? null : OO3_TRIES[s.t].turns === s.state };
+  if (s.kind === 'thing') { const inWater = s.state === 'float' || s.state === 'sunk'; return { ...s, inWater, real: inWater ? (OO3_THINGS[s.t].does === 'floats') === (s.state === 'float') : null }; }
+  return s; };
+export const oo3Turned = (t) => (OO3_TRY.includes(t) ? `${t}.${OO3_TRIES[t].turns}` : OO3_THING.includes(t) ? `${t}.${OO3_THINGS[t].does === 'floats' ? 'float' : 'sunk'}` : null);
+export const oo3NotTurned = (t) => (OO3_TRY.includes(t) ? `${t}.${OO3_TRIES[t].turns === 'new' ? 'same' : 'new'}` : OO3_THING.includes(t) ? `${t}.${OO3_THINGS[t].does === 'floats' ? 'sunk' : 'float'}` : null);
+// The places everything stands in, one set of numbers for every scene. Each scene is OO3_W wide and OO3_H high, so the tiles of a
+// question are one shape. The ramp's slope runs from its top to its foot, about ten degrees, gentle enough that a block a child tries at home
+// stays where it is put (round one's fixes; it was drawn at about twenty, where a smooth block can slide); the tub's water has one top and one bottom.
+export const OO3_W = 150;
+export const OO3_H = 104;
+export const OO3_AT = { floor: 92, ramp: { x0: 14, y0: 76, x1: 104, y1: 92 }, tub: { x0: 12, x1: 138, top: 44, water: 54, bottom: 96 }, over: 38, tray: { x0: 14, x1: 136, y0: 50, y1: 92 }, dish: { x: 75, y: 84, w: 74, h: 13 } };
+// Where a thing in the tub stands (its foot): at the bottom, on the water with its share of it under, or over the tub.
+export const oo3Foot = (t, state) => { const T = OO3_THINGS[t]; return Math.round(10 * (state === 'sunk' ? OO3_AT.tub.bottom : state === 'float' ? OO3_AT.tub.water + T.under * T.h : OO3_AT.over)) / 10; };
+const oo3Ball = (state) => { const R = OO3_AT.ramp; const k = (R.y1 - R.y0) / (R.x1 - R.x0); const tilt = Math.round(10 * Math.atan(k) * 180 / Math.PI) / 10; const x = 34; const on = R.y0 + k * (x - R.x0);
+  return state === 'new' ? { x: 124, y: OO3_AT.floor, tilt: 0 } : { x, y: Math.round(10 * on) / 10, tilt }; };
+const oo3Try = (t, state) => { const kind = OO3_TRIES[t].kind; const hand = state === 'start';
+  if (kind === 'ramp') { const at = oo3Ball(state); return [{ what: 'room' }, { what: 'floor', y: OO3_AT.floor }, { what: 'ramp', ...OO3_AT.ramp }, { what: t, ...at, w: 26, h: 26 }, ...(hand ? [{ what: 'fist', x: at.x + 4, y: at.y - 29, from: 'top' }] : [])]; }
+  if (kind === 'ice') { const D = OO3_AT.dish; return [{ what: t === 'warm' ? 'warmroom' : 'freezer' }, { what: 'dish', ...D, water: state === 'new' }, ...(state === 'new' ? [] : [{ what: 'ice', x: D.x, y: D.y - 5, w: 40, h: 32 }]), ...(hand ? [{ what: 'fist', x: D.x + D.w / 2 + 3, y: D.y - 8, from: 'right' }] : [])]; }
+  const T = OO3_AT.tray; const x = (T.x0 + T.x1) / 2; const wet = state !== 'new';
+  return [{ what: 'room' }, { what: 'floor', y: OO3_AT.floor }, { what: 'tray', ...T }, ...(wet ? [{ what: 'puddle', x, y: 72, rx: 46, ry: 14 }] : []), { what: t, x, y: hand ? 40 : 78, w: 44, h: hand ? 28 : 16, flat: !hand, wet: state === 'new' && t === 'towel' }, ...(hand ? [{ what: 'fist', x: x + 18, y: 20, from: 'right' }] : [])]; };
+// The tub of water, with a thing held over it, on top of the water or at the bottom, or with nothing in it.
+const oo3Tub = (t, state) => [{ what: 'room' }, { what: 'water', ...OO3_AT.tub }, ...(t ? [{ what: 'thing', t, x: 75, y: oo3Foot(t, state), w: OO3_THINGS[t].w, h: OO3_THINGS[t].h }] : []), { what: 'tub', ...OO3_AT.tub },
+  ...(state === 'hold' ? [{ what: 'fist', x: 75 + OO3_THINGS[t].w / 2 - 1, y: OO3_AT.over - Math.min(16, OO3_THINGS[t].h / 2), from: 'right' }] : [])];
+// The steps as three small pictures in a row, each a scene of its own at half size: a thought of the thing, the hand setting it up, and
+// an eye looking at what happened.
+const oo3Steps = (of) => { const t = of === 'three' ? 'ball' : 'apple'; const setup = of === 'three' ? 'start' : 'hold'; const one = (state) => (of === 'three' ? oo3Try(t, state) : oo3Tub(t, state));
+  const think = of === 'three' ? [{ what: 'room' }, { what: 'thought', inner: 'ball' }] : [{ what: 'room' }, { what: 'thought', inner: 'apple' }];
+  const look = [...one(of === 'three' ? 'new' : 'float'), { what: 'eye', x: 112, y: 20 }];
+  return [think, one(setup), look].map((pieces, i) => ({ what: 'panel', at: [2 + i * 106, 2], k: 2 / 3, pieces })); };
+export const oo3Scene = (token) => { const s = oo3Read(token); if (!s) return null; const facts = oo3Facts(token);
+  if (s.kind === 'try') return { w: OO3_W, h: OO3_H, pieces: oo3Try(s.t, s.state), facts, token };
+  if (s.kind === 'tub') return { w: OO3_W, h: OO3_H, pieces: oo3Tub(null, 'tub'), facts, token };
+  if (s.kind === 'steps') return { w: 316, h: 73.3, pieces: oo3Steps(s.of), facts, token, bare: true };
+  if (s.kind === 'row') { const across = s.ts.length > 4 ? Math.ceil(s.ts.length / 2) : s.ts.length; const down = Math.ceil(s.ts.length / across);
+    return { w: 72 * across, h: 46 * down, facts, token, bare: true, pieces: s.ts.map((t, i) => ({ what: 'thing', t, x: 36 + 72 * (i % across), y: 23 + 46 * Math.floor(i / across) + OO3_THINGS[t].h / 2, w: OO3_THINGS[t].w, h: OO3_THINGS[t].h })) }; }
+  if (s.state === 'alone') return { w: 72, h: 46, facts, token, bare: true, pieces: [{ what: 'thing', t: s.t, x: 36, y: 23 + OO3_THINGS[s.t].h / 2, w: OO3_THINGS[s.t].w, h: OO3_THINGS[s.t].h }] };
+  return { w: OO3_W, h: OO3_H, pieces: oo3Tub(s.t, s.state), facts, token }; };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader), and named at the head of a reason.
+const OO3_SHOWS = {
+  ball: { start: 'a hand holding the ball at the top of the ramp', same: 'the ball at the top of the ramp', new: 'the ball at the bottom of the ramp' },
+  block: { start: 'a hand holding the block at the top of the ramp', same: 'the block at the top of the ramp', new: 'the block at the bottom of the ramp' },
+  warm: { start: 'a hand putting the ice in the warm room', same: 'the ice in the warm room', new: 'the water in the warm room' },
+  cold: { start: 'a hand putting the ice in the freezer', same: 'the ice in the freezer', new: 'the water in the freezer' },
+  towel: { start: 'a hand holding the paper towel over the water', same: 'the paper towel with the water still there', new: 'the wet paper towel with the water gone' },
+  lid: { start: 'a hand holding the plastic lid over the water', same: 'the plastic lid with the water still there', new: 'the plastic lid with the water gone' },
+};
+// The same pictures named short at the head of a reason (a reason is read aloud, so its name and its words stay about eighteen words at
+// most), and each try named by the thing or the place it tries.
+const OO3_NAMED = {
+  ball: { start: 'The ball at the top', same: 'The ball at the top', new: 'The ball at the bottom', tried: 'The ball' }, block: { start: 'The block at the top', same: 'The block at the top', new: 'The block at the bottom', tried: 'The block' },
+  warm: { start: 'The ice', same: 'The ice', new: 'The water', tried: 'The warm room' }, cold: { start: 'The ice', same: 'The ice', new: 'The water', tried: 'The freezer' },
+  towel: { start: 'The paper towel over the water', same: 'The water still there', new: 'The wet paper towel', tried: 'The paper towel' }, lid: { start: 'The plastic lid over the water', same: 'The water still there', new: 'The water gone', tried: 'The plastic lid' },
+};
+const oo3Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const oo3Said = (c) => { const tok = oo3Of(c); const s = tok ? oo3Read(tok) : null; if (!s) return null;
+  if (s.kind === 'try') return OO3_SHOWS[s.t][s.state];
+  if (s.kind === 'tub') return 'the tub of water';
+  if (s.kind === 'steps') return s.of === 'three' ? 'three steps, wonder, try and look' : 'three steps, guess, try and look';
+  if (s.kind === 'row') { const ns = s.ts.map((t) => `the ${OO3_THINGS[t].name}`); return `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`; }
+  const n = `the ${OO3_THINGS[s.t].name}`; return s.state === 'alone' ? n : s.state === 'hold' ? `a hand holding ${n} over the tub` : s.state === 'float' ? `${n} on top of the water` : `${n} at the bottom of the tub`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO3_HEARD = { ball: 'balls?', block: 'blocks?', ramp: 'ramp', ice: 'ice', water: 'water', freezer: 'freezer', 'paper towel': '(?:paper )?towels?', lid: 'lids?', tub: 'tub', try: 'try|tries',
+  'big rock': 'rock', 'metal spoon': 'metal spoon', 'mug full of water': 'mug', 'wooden spoon': 'wooden spoon', apple: 'apple', 'toy boat': 'boat' };
+export const oo3Heard = (w) => (Object.prototype.hasOwnProperty.call(OO3_HEARD, w) ? OO3_HEARD[w] : null);
+export const oo3Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo3Read(v.show) : null; if (!s) return [];
+  if (s.kind === 'tub') return ['tub', 'water']; if (s.kind === 'steps') return ['try']; if (s.kind === 'row') return s.ts.map((t) => OO3_THINGS[t].name); if (s.kind === 'thing') return [OO3_THINGS[s.t].name];
+  const k = OO3_TRIES[s.t].kind; if (k === 'ramp') return [s.t, 'ramp']; if (k === 'ice') return [s.state === 'new' ? 'water' : 'ice', ...(s.t === 'cold' ? ['freezer'] : [])];
+  return [s.t === 'towel' ? 'paper towel' : 'lid', ...(s.state === 'new' ? [] : ['water'])]; };
+
+// The banks. Every reason after a wrong tap says what the tapped one shows or means, in the lesson's own words. Each try's words, once:
+// what is done, what is wondered, what happens and why (a sentence, and the same thing said after "but").
+export const OO3_DO = {
+  ball: 'Eitan puts the ball at the top of the ramp and lets go.', block: 'Eitan puts the block at the top of the ramp and lets go.',
+  warm: 'Eitan and his mom put the ice in a warm room, and they wait.', cold: 'Eitan and his mom put the ice in the freezer, and they wait.',
+  towel: 'Eitan puts a paper towel on the water.', lid: 'Eitan puts a plastic lid on the water.',
+};
+const OO3_WONDER = { ball: 'the ball will roll down the ramp', block: 'the block will roll down the ramp', warm: 'the ice will melt in a warm room', cold: 'the ice will melt in the freezer', towel: 'a paper towel will soak up the water', lid: 'a plastic lid will soak up the water' };
+const OO3_ASKS = { ball: 'will the ball roll down the ramp?', block: 'will the block roll down the ramp?', warm: 'will the ice melt in a warm room?', cold: 'will the ice melt in the freezer?', towel: 'will a paper towel soak up the water?', lid: 'will a plastic lid soak up the water?' };
+const OO3_SEES = { ball: 'the ball on the ramp', block: 'the block on the ramp', warm: 'the ice in the warm room', cold: 'the ice in the freezer', towel: 'the water under the paper towel', lid: 'the water under the plastic lid' };
+const OO3_WHY = {
+  ball: ['The ball is round, so it rolls down to the bottom.', 'it is round, so it rolls down'], block: ['The block has flat sides, so on this little ramp, it stays at the top.', 'flat sides do not roll'],
+  warm: ['The ice melts in the warm room, and now it is water.', 'ice melts in a warm room'], cold: ['The freezer is very cold, so it is still ice.', 'ice does not melt in the cold freezer'],
+  towel: ['The paper towel soaks up the water, so the water is gone.', 'a paper towel soaks up water'], lid: ['A plastic lid does not soak up water, so the water is still there.', 'a lid does not soak up water'],
+};
+// The yes or no questions of each kind of try: asked about the change and about no change, with what each would mean, said and denied.
+const OO3_YN = {
+  ramp: { new: ['Does it roll down?', (T) => `the ${T} rolls down`, (T) => `the ${T} does not roll down`], same: ['Does it stay at the top?', (T) => `the ${T} stays at the top`, (T) => `the ${T} does not stay at the top`] },
+  ice: { new: ['Does the ice melt?', () => 'the ice melts', () => 'the ice does not melt'], same: ['Is it still ice?', () => 'it is still ice', () => 'it is not still ice'] },
+  water: { new: ['Does it soak up the water?', () => 'it soaks up the water', () => 'it does not soak up the water'], same: ['Is the water still there?', () => 'the water is still there', () => 'the water is gone'] },
+};
+const oo3TrySet = (t) => [`try ${t}`, `try ${OO3_TRIES[t].pair}`];
+// Which picture shows what happened? The try is heard, its hand is shown above, and the two tiles are nothing changed and the change;
+// three of the six tries change and three do not. It steps aside with
+// its pair when another bank told either, so what is left is still half changed. Keyed by the try.
+function oo3After(rng) { const t = pick(rng, OO3_TRY); const a = `tryit:${oo3Turned(t)}`; const b = `tryit:${oo3NotTurned(t)}`; const changed = OO3_TRIES[t].turns === 'new';
+  const means = OO3_YN[OO3_TRIES[t].kind].new[1](OO3_TRIES[t].name);
+  return { type: 'choice', story: OO3_DO[t], prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after ${t}`], ...acrossBanks('after', ['yesno', 'before'], [`try ${t}`], oo3TrySet(t)),
+    explain: `${oo3Cap(OO3_SHOWS[t][OO3_TRIES[t].turns])}. ${OO3_WHY[t][0]}`, visual: { kind: 'tryit', show: `${t}.start` }, explainVisual: null,
+    whyNot: { [b]: { name: OO3_NAMED[t][changed ? 'same' : 'new'], why: changed ? `is before we try it, and ${OO3_WHY[t][1]}.` : `would mean ${means}, but ${OO3_WHY[t][1]}.` } }, alsoRight: [] }; }
+// Which picture shows the ice before it melts, or after? The three tries that change, each asked both ways. The question says
+// what the change is and asks only which picture is which, so it asks for nothing first. Keyed by the try.
+const OO3_CHANGED = OO3_TRY.filter((t) => OO3_TRIES[t].turns === 'new');
+const OO3_CHANGE = { ball: ['the ball', 'it rolls down the ramp'], warm: ['the ice', 'it melts'], towel: ['the paper towel', 'it soaks up the water'] };
+function oo3Before(rng) { const t = pick(rng, OO3_CHANGED); const when = rng() < 0.5 ? 'before' : 'after'; const other = when === 'before' ? 'after' : 'before'; const [T, does] = OO3_CHANGE[t];
+  const tile = { before: `tryit:${t}.start`, after: `tryit:${t}.new` }; const a = tile[when]; const b = tile[other];
+  return { type: 'choice', story: null, prompt: `Which picture shows ${T} ${when} ${does}?`, choices: shuffle(rng, [tile.before, tile.after]), answer: a, aboutWords: [`oo3 before ${t}`], ...acrossBanks('before', [], [`try ${t}`]),
+    explain: `${oo3Cap(oo3Said(a))}. ${when === 'before' ? 'We see it before we try it.' : 'We see it after we try it.'}`, visual: null, explainVisual: null,
+    whyNot: { [b]: { name: OO3_NAMED[t][when === 'before' ? 'new' : 'start'], why: `is ${other} ${does}, not ${when}.` } }, alsoRight: [] }; }
+// What can he do to find out? A question wondered, and three things to try: the try itself, its pair (the same ramp, room or water with
+// the other thing, or the same ice in the other place) and one of another kind. It says nothing of what happens. Keyed by the question.
+function oo3How(rng) { const t = pick(rng, OO3_TRY); const sib = OO3_TRIES[t].pair; const far = pick(rng, OO3_TRY.filter((x) => x !== t && x !== sib)); const tok = (x) => `tryit:${x}.start`;
+  const no = (x) => ({ name: OO3_NAMED[x].tried, why: `is a try to see if ${OO3_WONDER[x]}.` });
+  return { type: 'choice', story: `Eitan wonders if ${OO3_WONDER[t]}.`, prompt: 'What can he try, to find out?', choices: shuffle(rng, [tok(t), tok(sib), tok(far)]), answer: tok(t), aboutWords: [`oo3 how ${t}`],
+    explain: `${oo3Cap(OO3_SHOWS[t].start)}. Then he can look and see what happened.`, visual: null, explainVisual: null, whyNot: { [tok(sib)]: no(sib), [tok(far)]: no(far) }, alsoRight: [] }; }
+// Which step is it? Eitan asks, he puts the thing there, or he sees what happened. The words are the lesson's own; a look says only that
+// he sees what happened, never what, so it tells no other question's answer. Keyed by the step.
+const OO3_STEPS = ['Wonder', 'Try it', 'Look'];
+const OO3_STEP_SAYS = { Wonder: (t) => `Listen. Eitan asks, ${OO3_ASKS[t]}`, 'Try it': (t) => `Listen. ${OO3_DO[t]}`, Look: (t) => `Listen. Now Eitan sees what happened to ${OO3_SEES[t]}.` };
+const OO3_STEP_IS = { Wonder: 'First we wonder, and we ask what will happen.', 'Try it': 'We do it, to find out.', Look: 'We see what happened, after we try it.' };
+// A step's reason names no other step, or it would be held back from a first wrong tap while that step is the answer (whyNotNamesAnswer).
+const OO3_STEP_NOT = { Wonder: 'is when we ask what will happen.', 'Try it': 'is when we do it, to find out what happens.', Look: 'is when we see what happened.' };
+function oo3Step(rng) { const step = pick(rng, OO3_STEPS); const t = pick(rng, OO3_TRY);
+  return { type: 'choice', story: OO3_STEP_SAYS[step](t), prompt: 'Which step is it?', choices: shuffle(rng, OO3_STEPS), answer: step, aboutWords: [`oo3 step ${step}`],
+    explain: `${step}. ${OO3_STEP_IS[step]}`, visual: null, explainVisual: null, whyNot: Object.fromEntries(OO3_STEPS.filter((x) => x !== step).map((x) => [x, { name: x, why: OO3_STEP_NOT[x] }])), alsoRight: [] }; }
+// Yes or no about a try, asked about the change and about no change, so each question is Yes for one try of its pair and No for the
+// other, and each try is Yes one way and No the other. Keyed by the try.
+function oo3YesNo3(rng) { const t = pick(rng, OO3_TRY); const T = OO3_TRIES[t]; const about = rng() < 0.5 ? 'new' : 'same'; const Y = OO3_YN[T.kind][about]; const yes = T.turns === about; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: OO3_DO[t], prompt: Y[0], choices: yesNo(rng), answer, aboutWords: [`oo3 yesno ${t}`], ...acrossBanks('yesno', ['after', 'before'], [`try ${t}`], oo3TrySet(t)),
+    explain: `${answer}. ${OO3_WHY[t][0]}`, visual: { kind: 'tryit', show: `${t}.start` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${Y[yes ? 2 : 1](T.name)}, but ${OO3_WHY[t][1]}.` } }, alsoRight: [] }; }
+// Pre-K 4 (Guess, then try). The girl is Lucia. The word for what a thing does, and for what a guess says it will do.
+const OO3_WILL = { floats: 'float', sinks: 'sink' };
+const oo3OtherDo = (d) => (d === 'floats' ? 'sinks' : 'floats');
+const OO3_WHERE = { floats: 'on top of the water', sinks: 'to the bottom of the tub' };
+const oo3In = (t, d) => `tryit:${t}.${d === 'floats' ? 'float' : 'sunk'}`;
+const oo3ThingSet = (t) => [`does ${t}`, `does ${OO3_THINGS[t].pair}`];
+// Which picture shows her prediction? The guess and what happened are heard, and the two tiles are the thing on top of the water and at the
+// bottom. Her guess was right half the time, so a child never learns that a prediction is always the wrong picture, and a child who taps
+// what the thing does, never hearing the word prediction, is right half the time (round one's fixes, reader RA1: half of this bank asked
+// what happened, which the next bank asks, and that child was right three times in four). Its own story says what happened, so nothing
+// another bank tells can answer it, and it asks for nothing first; so does the right bank. Keyed by the thing.
+function oo3Which(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const right = rng() < 0.5; const guess = right ? T.does : oo3OtherDo(T.does); const a = oo3In(t, guess); const b = oo3In(t, oo3OtherDo(guess));
+  return { type: 'choice', story: `Listen. Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and it ${T.does}.`, prompt: 'Which picture shows her prediction?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 which ${t}`], ...acrossBanks('which', [], [`does ${t}`]),
+    explain: `${oo3Cap(oo3Said(a))}. A guess we make before we try is a prediction.`, visual: null, explainVisual: null,
+    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: right ? 'is not what she guessed.' : 'is what happened, after she tries it.' } }, alsoRight: [] }; }
+// Lucia puts the apple in the tub. Which picture shows what happened? The thing alone is the picture above. Keyed by the thing.
+function oo3After4(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const a = oo3In(t, T.does); const b = oo3In(t, oo3OtherDo(T.does));
+  return { type: 'choice', story: `Lucia puts the ${T.name} in the tub, and she looks.`, prompt: 'Which picture shows what happened?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo3 after4 ${t}`], ...acrossBanks('after', ['which', 'right', 'sort', 'yesno'], [`does ${t}`]),
+    explain: `${oo3Cap(oo3Said(a))}. The ${T.name} ${T.does}.`, visual: { kind: 'tryit', show: `${t}.alone` }, explainVisual: null,
+    whyNot: { [b]: { name: oo3Cap(oo3Said(b)), why: `would mean it ${oo3OtherDo(T.does)}, but it ${T.does}.` } }, alsoRight: [] }; }
+// Which one floats? Which one sinks? Three things by themselves, one that does and two that do not, each tried on a line of the lesson.
+// Keyed by the thing that is right.
+function oo3Sort(rng) { const does = rng() < 0.5 ? 'floats' : 'sinks'; const t = pick(rng, OO3_THING.filter((x) => OO3_THINGS[x].does === does)); const wrong = shuffle(rng, OO3_THING.filter((x) => OO3_THINGS[x].does !== does)).slice(0, 2); const tok = (x) => `tryit:${x}.alone`;
+  return { type: 'choice', story: null, prompt: `Which one ${does}?`, choices: shuffle(rng, [t, ...wrong].map(tok)), answer: tok(t), aboutWords: [`oo3 sort ${t}`], ...acrossBanks('sort', ['which', 'right', 'after', 'yesno'], [`does ${t}`]),
+    explain: `The ${OO3_THINGS[t].name}. It ${does} ${OO3_WHERE[does]}.`, visual: null, explainVisual: null,
+    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: `The ${OO3_THINGS[x].name}`, why: `${OO3_THINGS[x].does} ${OO3_WHERE[OO3_THINGS[x].does]}.` }])), alsoRight: [] }; }
+// Was her prediction right? A guess heard, and the picture of what happened above it; neither the guess nor the picture tells it alone.
+// Keyed by the thing.
+function oo3Right(rng) { const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const guess = rng() < 0.5 ? 'floats' : 'sinks'; const yes = guess === T.does; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: `Lucia guesses that the ${T.name} will ${OO3_WILL[guess]}. Then she tries it, and she looks.`, prompt: 'Was her prediction right?', choices: yesNo(rng), answer, aboutWords: [`oo3 right ${t}`], ...acrossBanks('right', [], [`does ${t}`]),
+    explain: yes ? `Yes. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}.` : `No. She guessed that it will ${OO3_WILL[guess]}, and it ${T.does}. That is fine, because now she knows.`, visual: { kind: 'tryit', show: oo3Turned(t) }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean her prediction was wrong, but it ${T.does}, just as she guessed.` : `would mean her prediction was right, but she guessed that it will ${OO3_WILL[guess]}, and it ${T.does}.` } }, alsoRight: [] }; }
+// Yes or no, two kinds: does a thing float, does it sink, for each of the six (two thirds of the time), and the order of the steps, asked
+// the right way round and turned round. The second pair is asked with before and never first, since the guess is what comes first (round
+// two's reader RDB, its S6). Keyed by the thing or by the pair of steps.
+const OO3_ORDER = [{ k: 'guess', q: 'Do we guess first, and then try?', yes: true }, { k: 'guess', q: 'Do we try first, and then guess?', yes: false },
+  { k: 'look', q: 'Do we try before we see what happened?', yes: true }, { k: 'look', q: 'Do we see what happened before we try?', yes: false }];
+const OO3_ORDER_SAY = { guess: 'We guess first, before we try.', look: 'We try it, and then we see what happened.' };
+const OO3_ORDER_WHY = { guess: ['would mean we do not guess first, but a prediction comes before we try.', 'would mean we try first, but a prediction comes before we try.'],
+  look: ['would mean we do not try before we see what happened, but we have to try first.', 'would mean we see what happened before we try, but we have to try to see it.'] };
+function oo3YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO3_ORDER); const answer = r.yes ? 'Yes' : 'No'; const wrong = r.yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: r.q, choices: yesNo(rng), answer, aboutWords: [`oo3 yesno order ${r.k}`], explain: `${answer}. ${OO3_ORDER_SAY[r.k]}`, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: OO3_ORDER_WHY[r.k][r.yes ? 0 : 1] } }, alsoRight: [] }; }
+  const t = pick(rng, OO3_THING); const T = OO3_THINGS[t]; const ask = rng() < 0.5 ? 'floats' : 'sinks'; const yes = ask === T.does; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: null, prompt: `Does ${T.a} ${OO3_WILL[ask]}?`, choices: yesNo(rng), answer, aboutWords: [`oo3 yesno ${t}`], ...acrossBanks('yesno', ['which', 'right', 'after', 'sort'], [`does ${t}`], oo3ThingSet(t)),
+    explain: `${answer}. ${oo3Cap(T.a)} ${T.does} ${OO3_WHERE[T.does]}.`, visual: { kind: 'tryit', show: `${t}.alone` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${T.a} does not ${OO3_WILL[ask]}, but it ${T.does}.` : `would mean ${T.a} ${ask}, but it ${T.does}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-tryit-after': (rng) => oo3After(rng), 'p3-tryit-before': (rng) => oo3Before(rng), 'p3-tryit-how': (rng) => oo3How(rng), 'p3-tryit-step': (rng) => oo3Step(rng), 'p3-tryit-yesno': (rng) => oo3YesNo3(rng),
+  'p4-guess-which': (rng) => oo3Which(rng), 'p4-guess-after': (rng) => oo3After4(rng), 'p4-guess-sort': (rng) => oo3Sort(rng), 'p4-guess-right': (rng) => oo3Right(rng), 'p4-guess-yesno': (rng) => oo3YesNo4(rng),
+});
+// ---- Building (pass OO, engineer EB4): Find a way to fix it (pre-K 3) and Plan it, build it, test it (pre-K 4), VI.E.2 of the 2027
+// recommendations. In plain terms: a problem is something that is not working, and there is more than one way to fix it. Pre-K 3 has four
+// problems of a day at home (a ball far under the couch, a tower that fell down, a blanket that slid off two chairs, water spilled on a
+// table); each is met three ways, the problem, a first try that does not work and a second that does. Pre-K 4 has one bridge, a strip of
+// thin cardboard over two blocks for a toy truck, planned, built and tested; three tests do not work, each for one reason, and one change
+// answers each. Every picture is laid out here (oo9Scene) and only drawn by the screen (OO9Fix in src/ui.jsx), and every answer is read
+// from the tables below, never written per question.
+// How each thing was checked. A flat sheet across a gap sags, and the same sheet folded is much harder to bend (Scientific American,
+// Paper Bridges; the Exploratorium's File Card Bridges, "A beam bridge relies on the stiffness of the building material."). The strip is
+// thin cardboard, as a cereal box is, never thick: a short strip of thick corrugated cardboard can hold a toy truck flat. Its
+// own numbers, for a strip 8 centimeters wide and 0.45 millimeters thick over a gap of 15 centimeters under a 100 gram truck: flat, it
+// bends about 4 centimeters (F L^3 / 48 E I, E about 3 gigapascals), and with its two sides folded up 2 centimeters, well under a
+// millimeter. A tower stands better on a wide block than on a narrow one (Science Buddies, Block Towers: "The block has a wide base
+// relative to its height, so it is very stable."). A paper towel soaks up water as Try it and see teaches it, and a sponge does too.
+// Moving the blocks closer would help a sagging strip as well, so it is never offered there as a wrong choice.
+// A token names a picture:
+//   ball.trouble, ball.first, ball.fixed   a problem of pre-K 3 (ball, tower, blanket, spill): as found, after the try that did not work,
+//                                          and fixed
+//   tube, broom, block, books, towel, sponge, hand, little, sock   a thing to try, by itself
+//   row.tube.broom                         two to six of the things
+//   need                                   pre-K 4's two blocks and the toy truck, with no bridge yet
+//   flat.fails, flat.holds                 a test of the bridge (flat, far, round, good): what it does, and what it would do if it did not
+//   to.fold, to.close, to.block, to.paint  a change to the bridge
+//   step.plan, step.build, step.test       a step, and steps, the three in a row
+const OO9_COMMA = (ns) => (ns.length < 3 ? ns.join(' and ') : `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`);
+const oo9Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// The things Wanda can try: each one's name, whether it is many (books are heavy), and what is true of it, which decides what it can fix.
+export const OO9_THINGS = {
+  tube: { name: 'long tube', long: true, w: 68, h: 15 },
+  broom: { name: 'long broom', long: true, w: 68, h: 24 },
+  block: { name: 'big block', flat: true, heavy: true, w: 50, h: 38 },
+  books: { name: 'books', many: true, flat: true, heavy: true, w: 50, h: 34 },
+  towel: { name: 'paper towel', soaks: true, w: 44, h: 36 },
+  sponge: { name: 'sponge', soaks: true, w: 46, h: 30 },
+  hand: { name: 'hand', w: 50, h: 30 },
+  little: { name: 'little block', w: 23, h: 21 },
+  sock: { name: 'sock', w: 36, h: 41 },
+};
+// The problems. Each needs one thing of what fixes it (needs); good is every thing that can fix it, the first one shown working, and wrong
+// is every thing offered beside it, with why it does not fit. The words of its three pictures and of its two tries stand here once.
+export const OO9_PROBLEMS = {
+  ball: { needs: 'long', first: 'hand', good: ['tube', 'broom'], fits: 'long, so it can reach the ball',
+    wrong: { books: 'are too short to reach the ball.', block: 'is too short to reach the ball.', sponge: 'is too short to reach the ball.' },
+    trouble: ['the ball under the couch', 'The ball is under the couch, and Wanda cannot reach it.', 'the ball is under the couch'], still: ['the ball is still under the couch', 'her hand, not reaching the ball'], again: 'Wanda tries one way, and the ball is still under the couch.',
+    fixed: ['the ball out from under the couch', 'The ball is out from under the couch.', 'the ball is out'], failed: ['Her hand', 'did not reach the ball'], worked: ['The long tube', 'reached the ball'] },
+  tower: { needs: 'flat', first: 'little', good: ['block', 'books'], fits: 'big and flat, so it can hold the tower up',
+    wrong: { tube: 'is round, so the tower would tip over.', towel: 'is soft, so the tower would tip over.', sponge: 'is soft, so the tower would tip over.' },
+    trouble: ['the tower down on the floor', 'The tower fell down.', 'the tower fell down'], still: ['the tower tips over', 'the tower tipping over, with the little block at the bottom'], again: 'Wanda tries one way, and the tower tips over again.',
+    fixed: ['the tower standing up', 'The tower is standing up.', 'the tower is standing up'], failed: ['The little block at the bottom', 'did not hold the tower up'], worked: ['The big block at the bottom', 'held the tower up'] },
+  blanket: { needs: 'heavy', first: 'sock', good: ['books', 'block'], fits: 'heavy, so it can hold the blanket',
+    wrong: { tube: 'is light, so the blanket would slide off.', towel: 'is light, so the blanket would slide off.', sponge: 'is light, so the blanket would slide off.' },
+    trouble: ['the blanket down on the floor', 'The blanket slid off the chairs.', 'the blanket is on the floor'], still: ['the blanket slides off', 'the blanket sliding off, with the sock on it'], again: 'Wanda tries one way, and the blanket slides off again.',
+    fixed: ['the blanket up on the chairs', 'The blanket stays up on the chairs.', 'the blanket stays up'], failed: ['The sock', 'did not hold the blanket'], worked: ['The books', 'held the blanket'] },
+  spill: { needs: 'soaks', first: 'hand', good: ['towel', 'sponge'], fits: 'soft, and it soaks up water',
+    wrong: { block: 'is not soft, and it does not soak up water.', books: 'are for reading, and water hurts a book.', broom: 'does not soak up water.' },
+    trouble: ['the water spilled on the table', 'The water spilled on the table.', 'the water is on the table'], still: ['the water is still on the table', 'her hand in the water on the table'], again: 'Wanda tries one way, and the water is still on the table.',
+    fixed: ['the table with no water on it', 'The water is all gone.', 'the water is all gone'], failed: ['Her hand', 'did not soak up the water'], worked: ['The paper towel', 'soaked up the water'] },
+};
+const OO9_PROBLEM = Object.keys(OO9_PROBLEMS);
+const OO9_STATES = ['trouble', 'first', 'fixed'];
+// The bridge, once: a strip of one length over two blocks of one height. A design is the one thing that differs: the strip flat or its
+// sides folded up, the gap close or far, a block or a ball under one end. holds is worked out from it, never written: a flat strip bends
+// under the truck, a strip shorter than the gap reaches one block only, and a ball rolls away.
+export const OO9_STRIP = 84;
+export const OO9_BRIDGES = {
+  flat: { fold: false, gap: 56, right: 'block', change: 'fold' },
+  far: { fold: true, gap: 86, right: 'block', change: 'close' },
+  round: { fold: true, gap: 56, right: 'ball', change: 'block' },
+  good: { fold: true, gap: 56, right: 'block', change: null },
+};
+export const oo9Holds = (d) => { const B = OO9_BRIDGES[d]; return B.fold && B.gap < OO9_STRIP && B.right === 'block'; };
+const OO9_DESIGN = Object.keys(OO9_BRIDGES);
+const OO9_BAD = OO9_DESIGN.filter((d) => !oo9Holds(d));
+const OO9_CHANGE = ['fold', 'close', 'block', 'paint'];
+const OO9_STEP = ['plan', 'build', 'test'];
+// A token read: its kind and parts, or null for one the scenes do not draw.
+export const oo9Read = (token) => { const p = String(token).split('.'); const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  if (p.length === 1) return own(OO9_THINGS, p[0]) ? { kind: 'thing', t: p[0] } : p[0] === 'need' || p[0] === 'steps' ? { kind: p[0] } : null;
+  if (p[0] === 'row') return p.length >= 3 && p.length <= 7 && p.slice(1).every((t) => own(OO9_THINGS, t)) && new Set(p.slice(1)).size === p.length - 1 ? { kind: 'row', ts: p.slice(1) } : null;
+  if (p.length !== 2) return null;
+  if (own(OO9_PROBLEMS, p[0]) && OO9_STATES.includes(p[1])) return { kind: 'problem', t: p[0], state: p[1] };
+  if (own(OO9_BRIDGES, p[0]) && (p[1] === 'fails' || p[1] === 'holds')) return { kind: 'bridge', d: p[0], holds: p[1] === 'holds' };
+  if (p[0] === 'to' && OO9_CHANGE.includes(p[1])) return { kind: 'change', c: p[1] };
+  if (p[0] === 'step' && OO9_STEP.includes(p[1])) return { kind: 'step', s: p[1] };
+  return null; };
+export const oo9Of = (c) => { const m = /^fix:([a-z.]+)$/.exec(String(c)); return m && oo9Read(m[1]) ? m[1] : null; };
+// The places everything stands in, one set of numbers for every scene, each OO9_W wide and OO9_H high, so a question's tiles are one shape.
+export const OO9_W = 150;
+export const OO9_H = 104;
+const OO9_FLOOR = 94;
+// The four problems, each picture's pieces from back to front. A thing's x is its middle and its y its foot.
+const oo9Problem = (t, state) => { const room = [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }]; const bad = state === 'trouble'; const first = state === 'first';
+  if (t === 'ball') return [...room, { what: 'couch', x0: 30, x1: 118, under: 70, y: OO9_FLOOR }, { what: 'ball', x: state === 'fixed' ? 15 : 62, y: OO9_FLOOR, r: 9 },
+    ...(first ? [{ what: 'arm', x: 98, y: 84 }] : []), ...(state === 'fixed' ? [{ what: 'thing', t: 'tube', x: 78, y: 90, w: 96, h: 11 }, { what: 'arm', x: 128, y: 84 }] : []), { what: 'legs', x0: 30, x1: 118, under: 70, y: OO9_FLOOR }];
+  if (t === 'tower') { const B = { big: { w: 44, h: 24, c: 'blue' }, mid: { w: 30, h: 20, c: 'gold' }, small: { w: 16, h: 15, c: 'red' } }; const one = (k, x, y, tilt = 0) => ({ what: 'cube', k, x, y, tilt, ...B[k] });
+    if (bad) return [...room, one('mid', 42, OO9_FLOOR, 0), one('big', 88, OO9_FLOOR, 0), one('small', 126, OO9_FLOOR, 0), { what: 'puff', x: 66, y: 58 }];
+    if (first) return [...room, one('small', 72, OO9_FLOOR, 7), one('mid', 77, 79, 13), one('big', 86, 59, 22), { what: 'puff', x: 120, y: 26 }];
+    return [...room, one('big', 75, OO9_FLOOR), one('mid', 75, OO9_FLOOR - B.big.h), one('small', 75, OO9_FLOOR - B.big.h - B.mid.h)]; }
+  if (t === 'blanket') return [...room, { what: 'chair', back: 48, seat: 18, top: 34, y: OO9_FLOOR }, { what: 'chair', back: 102, seat: 132, top: 34, y: OO9_FLOOR }, { what: 'blanket', how: bad ? 'floor' : first ? 'slides' : 'up' },
+    ...(first ? [{ what: 'thing', t: 'sock', x: 103, y: 42, w: 17, h: 19 }] : []), ...(state === 'fixed' ? [{ what: 'thing', t: 'books', x: 28, y: 61, w: 26, h: 14 }, { what: 'thing', t: 'books', x: 122, y: 61, w: 26, h: 14 }] : [])];
+  return [{ what: 'room' }, { what: 'table', y: 46 }, ...(state === 'fixed' ? [{ what: 'cup', x: 38, y: 62, down: false }, { what: 'thing', t: 'towel', x: 96, y: 86, w: 44, h: 22, wet: true, flat: true }] : [{ what: 'puddle', x: 82, y: 74 }, { what: 'cup', x: 34, y: 66, down: true }]), ...(first ? [{ what: 'arm', x: 98, y: 76 }] : [])]; };
+// The bridge as a design is tested. The blocks stand on the floor; the strip lies on them, bends under the truck, or falls with one end
+// on the floor; the truck stands at the middle, or waits on the left block where there was nothing to cross.
+export const OO9_BLOCK = { w: 24, h: 30 };
+const oo9Bridge = (d, holds, truck = true) => { const B = OO9_BRIDGES[d]; const mid = OO9_W / 2 - 2; const top = OO9_FLOOR - OO9_BLOCK.h; const lx = mid - B.gap / 2; const rx = mid + B.gap / 2; const half = OO9_STRIP / 2;
+  const span = holds && B.gap >= OO9_STRIP ? B.gap / 2 + 6 : half; const bends = !holds && B.right === 'block' && B.gap < OO9_STRIP; const falls = !holds && !bends;
+  const run = Math.sqrt(OO9_STRIP ** 2 - OO9_BLOCK.h ** 2); const ends = falls ? [[lx - 6, top], [Math.round(lx - 6 + run), OO9_FLOOR - 1]] : [[mid - span, top], [mid + span, top]]; const dip = bends ? 20 : 0;
+  const ball = B.right === 'ball'; const tx = falls ? lx - OO9_BLOCK.w / 2 + 2 : mid;
+  return [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }, { what: 'cube', k: 'left', x: lx - OO9_BLOCK.w / 2, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' },
+    ball ? { what: 'ball', x: falls ? OO9_W - 21 : rx + 11, y: OO9_FLOOR, r: OO9_BLOCK.h / 2, rolls: falls } : { what: 'cube', k: 'right', x: rx + OO9_BLOCK.w / 2, y: OO9_FLOOR, tilt: 0, ...OO9_BLOCK, c: 'blue' },
+    { what: 'strip', a: ends[0], b: ends[1], dip, fold: B.fold, side: 'back' }, ...(truck ? [{ what: 'truck', x: tx, y: falls ? top - 2 : top + dip - 2 }] : []), ...(B.fold ? [{ what: 'strip', a: ends[0], b: ends[1], dip, fold: true, side: 'front' }] : [])]; };
+// The changes: the strip with its sides folding up, the blocks moving closer, a block in place of the ball, and paint on the strip.
+const oo9Change = (c) => { const room = [{ what: 'room' }, { what: 'floor', y: OO9_FLOOR }];
+  if (c === 'fold') return [{ what: 'room' }, { what: 'sheet', fold: true, x: 72, y: 60 }, { what: 'arrow', x0: 36, y0: 44, x1: 36, y1: 10, k: 1.3 }, { what: 'arrow', x0: 110, y0: 98, x1: 110, y1: 64, k: 1.3 }];
+  if (c === 'paint') return [{ what: 'room' }, { what: 'sheet', paint: true, x: 75, y: 70 }, { what: 'brush', x: 88, y: 60 }];
+  if (c === 'close') return [...room, { what: 'cube', k: 'left', x: 45, y: OO9_FLOOR, tilt: 0, w: 34, h: 38, c: 'blue' }, { what: 'cube', k: 'right', x: 101, y: OO9_FLOOR, tilt: 0, w: 34, h: 38, c: 'blue' }, { what: 'arrow', x0: 10, y0: 26, x1: 62, y1: 26, k: 1.5 }, { what: 'arrow', x0: 140, y0: 26, x1: 88, y1: 26, k: 1.5 }];
+  return [...room, { what: 'ball', x: 31, y: OO9_FLOOR, r: 23 }, { what: 'arrow', x0: 58, y0: 70, x1: 88, y1: 70, k: 1.4 }, { what: 'cube', k: 'right', x: 112, y: OO9_FLOOR, tilt: 0, w: 44, h: 46, c: 'blue' }]; };
+const oo9Step = (s) => (s === 'plan' ? [{ what: 'room' }, { what: 'paper', x: 72, y: 90, w: 104, h: 74 }, { what: 'crayon', x: 116, y: 52 }] : s === 'build' ? [...oo9Bridge('good', true, false), { what: 'arm', x: 111, y: 59 }] : [...oo9Bridge('good', true, false), { what: 'truck', x: 73, y: 50 }, { what: 'arm', x: 88, y: 41 }]);
+export const oo9Scene = (token) => { const s = oo9Read(token); if (!s) return null; const whole = (pieces) => ({ w: OO9_W, h: OO9_H, pieces, facts: s, token });
+  if (s.kind === 'problem') return whole(oo9Problem(s.t, s.state));
+  if (s.kind === 'bridge') return whole(oo9Bridge(s.d, s.holds));
+  if (s.kind === 'change') return whole(oo9Change(s.c));
+  if (s.kind === 'step') return whole(oo9Step(s.s));
+  if (s.kind === 'need') return whole(oo9Bridge('good', true, false).filter((p) => p.what !== 'strip').concat([{ what: 'truck', x: 37, y: OO9_FLOOR - OO9_BLOCK.h }]));
+  if (s.kind === 'steps') return { w: 316, h: 73.3, facts: s, token, bare: true, pieces: OO9_STEP.map((k, i) => ({ what: 'panel', at: [2 + i * 106, 2], k: 2 / 3, pieces: oo9Step(k) })) };
+  const at = (t, x, y) => ({ what: 'thing', t, x, y: y + OO9_THINGS[t].h / 2, w: OO9_THINGS[t].w, h: OO9_THINGS[t].h });
+  if (s.kind === 'thing') return { w: 72, h: 46, facts: s, token, bare: true, pieces: [at(s.t, 36, 23)] };
+  const across = s.ts.length > 4 ? Math.ceil(s.ts.length / 2) : s.ts.length; return { w: 72 * across, h: 46 * Math.ceil(s.ts.length / across), facts: s, token, bare: true, pieces: s.ts.map((t, i) => at(t, 36 + 72 * (i % across), 23 + 46 * Math.floor(i / across))) }; };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader).
+const OO9_BRIDGE_SAID = { flat: { fails: 'the flat strip sagging under the truck', holds: 'the truck up on the flat strip' }, far: { fails: 'the strip fallen down between the blocks', holds: 'the truck up on the strip, with the blocks far apart' },
+  round: { fails: 'the ball rolling away and the strip fallen down', holds: 'the truck up on the strip, over the ball' }, good: { fails: 'the folded strip sagging under the truck', holds: 'the truck up on the folded strip' } };
+const OO9_CHANGE_SAID = { fold: 'the sides of the strip folded up', close: 'the blocks moving closer together', block: 'a block in place of the ball', paint: 'paint on the strip' };
+const OO9_STEP_SAID = { plan: 'the bridge drawn on paper', build: 'a hand putting the strip on the two blocks', test: 'a hand putting the truck on the bridge' };
+const oo9The = (t) => (t === 'hand' ? 'her hand' : `the ${OO9_THINGS[t].name}`);
+export const oo9Said = (c) => { const tok = oo9Of(c); const s = tok ? oo9Read(tok) : null; if (!s) return null;
+  if (s.kind === 'thing') return oo9The(s.t);
+  if (s.kind === 'row') return OO9_COMMA(s.ts.map(oo9The));
+  if (s.kind === 'problem') { const P = OO9_PROBLEMS[s.t]; return s.state === 'first' ? P.still[1] : s.state === 'trouble' ? P.trouble[0] : P.fixed[0]; }
+  if (s.kind === 'bridge') return OO9_BRIDGE_SAID[s.d][s.holds ? 'holds' : 'fails'];
+  if (s.kind === 'change') return OO9_CHANGE_SAID[s.c];
+  if (s.kind === 'step') return OO9_STEP_SAID[s.s];
+  return s.kind === 'need' ? 'two blocks with the toy truck on one of them' : 'three steps, plan, build and test'; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO9_HEARD = { 'long tube': 'tube', 'long broom': 'broom', 'big block': 'big block', books: 'books', 'paper towel': 'paper towel', sponge: 'sponge', hand: 'hand', 'little block': 'little block', sock: 'sock', ball: 'ball', tower: 'tower', blanket: 'blanket', water: 'water|table', strip: 'strip|bridge', blocks: 'blocks?', truck: 'truck', plan: 'plan|draws', fold: 'folds?', closer: 'closer', paint: 'paint' };
+export const oo9Heard = (w) => (Object.prototype.hasOwnProperty.call(OO9_HEARD, w) ? OO9_HEARD[w] : null);
+export const oo9Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo9Read(v.show) : null; if (!s) return [];
+  if (s.kind === 'thing') return [OO9_THINGS[s.t].name]; if (s.kind === 'row') return s.ts.map((t) => OO9_THINGS[t].name);
+  if (s.kind === 'problem') { const P = OO9_PROBLEMS[s.t]; return [s.t === 'spill' ? 'water' : s.t, ...(s.state === 'trouble' ? [] : [OO9_THINGS[s.state === 'first' ? P.first : P.good[0]].name])]; }
+  if (s.kind === 'bridge') return ['strip', ...(s.d === 'round' ? ['ball'] : [])]; if (s.kind === 'change') return [{ fold: 'fold', close: 'closer', block: 'ball', paint: 'paint' }[s.c]];
+  if (s.kind === 'step') return [s.s === 'plan' ? 'plan' : s.s === 'build' ? 'strip' : 'truck']; return s.kind === 'need' ? ['blocks', 'truck'] : ['plan']; };
+
+// The banks of Find a way to fix it. A question's shape, once; every reason after a wrong tap says why the tapped one does not fit.
+const oo9T = (t) => `fix:${t}`;
+const oo9Ask = (rng, { story = null, prompt, choices, answer, key, across = {}, explain, show = null, whyNot }) => ({ type: 'choice', story, prompt, choices: choices.includes('Yes') ? yesNo(rng) : shuffle(rng, choices), answer, aboutWords: [key], ...across, explain,
+  visual: show ? { kind: 'fix', show } : null, explainVisual: null, whyNot, alsoRight: [] });
+const oo9Is = (t) => (OO9_THINGS[t].many ? 'are' : 'is');
+// Which picture shows a problem? Which picture shows the problem fixed? The same thing not working and working, each asked half the time.
+// Keyed by the problem.
+function oo9Which(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const ask = rng() < 0.5; const a = oo9T(`${t}.trouble`); const b = oo9T(`${t}.fixed`);
+  return oo9Ask(rng, { prompt: ask ? 'Which picture shows a problem?' : 'Which picture shows the problem fixed?', choices: [a, b], answer: ask ? a : b, key: `oo9 problem ${t}`, across: acrossBanks('problem', ['yesno'], [`see ${t}`]),
+    explain: ask ? `${P.trouble[1]} That is a problem.` : `${P.fixed[1]} The problem is fixed.`,
+    whyNot: ask ? { [b]: { name: oo9Cap(P.fixed[0]), why: 'is not a problem now, because it is fixed.' } } : { [a]: { name: oo9Cap(P.trouble[0]), why: 'is the problem, and it is not fixed.' } } }); }
+// Which one could fix it? The problem is said and shown, and three things are offered, one that has what the problem needs and two that do
+// not. Two things can fix each problem, and never both are offered. It steps aside for the same thing for the same problem told by the
+// next bank. The ball and the spill are asked twice as often as the tower and the blanket, whose two ways are the same two things, so each
+// of the six things is right as often. Keyed by the problem.
+const OO9_FIXER = ['ball', 'ball', 'spill', 'spill', 'tower', 'blanket'];
+function oo9Fixer(rng) { const t = pick(rng, OO9_FIXER); const P = OO9_PROBLEMS[t]; const g = pick(rng, P.good); const wrong = shuffle(rng, Object.keys(P.wrong)).slice(0, 2);
+  return oo9Ask(rng, { story: P.trouble[1], prompt: 'Which one could fix it?', show: `${t}.trouble`, choices: [g, ...wrong].map(oo9T), answer: oo9T(g), key: `oo9 fixer ${t}`, across: acrossBanks('fixer', ['next'], [`${g} for ${t}`]),
+    explain: `${oo9Cap(oo9The(g))}. ${OO9_THINGS[g].many ? 'They are' : 'It is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.`, whyNot: Object.fromEntries(wrong.map((w) => [oo9T(w), { name: oo9Cap(oo9The(w)), why: P.wrong[w] }])) }); }
+// Which way worked? Which way did not work? Wanda's two tries at one problem, each asked half the time. Keyed by the problem.
+function oo9Worked(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const ask = rng() < 0.5; const a = oo9T(`${t}.fixed`); const b = oo9T(`${t}.first`); const [on, off] = [P.worked, P.failed];
+  return oo9Ask(rng, { story: 'Wanda tried two ways.', prompt: ask ? 'Which way worked?' : 'Which way did not work?', choices: [a, b], answer: ask ? a : b, key: `oo9 worked ${t}`, across: acrossBanks('worked', ['yesno'], [`way ${t}`]),
+    explain: ask ? `${on[0]} ${on[1]}. ${P.fixed[1]}` : `${off[0]} ${off[1]}. ${oo9Cap(P.still[0])}.`,
+    whyNot: ask ? { [b]: { name: off[0], why: `${off[1]}, so that way did not work.` } } : { [a]: { name: on[0], why: `${on[1]}, so that way worked.` } } }); }
+// What did she try first? What could she try next? One try is shown, and it did not work. First is the one the picture shows; next is
+// another way, never the same one again. The third thing is one that does not fit the problem or, where the first try is asked, another
+// problem's first try, so a hand, a little block or a sock is not always right there. The tower's first picture has the big
+// block in it, at the top, so the big block is never offered where the question is what the picture shows; a wrong thing there is one the picture does not show, and its
+// reason says so. The little block is the little one in its reason beside the big block, whose own word would hold the reason back (round
+// two's reader RDB, its S4). Keyed by the problem.
+function oo9Next(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const next = rng() < 0.5; const g = pick(rng, next ? P.good : P.good.filter((x) => !(t === 'tower' && x === 'block'))); const w = pick(rng, next ? Object.keys(P.wrong) : P.first === 'hand' ? ['little', 'sock'] : ['hand']); const f = P.first; const ans = next ? g : f; const name = (x) => oo9Cap(oo9The(x));
+  return oo9Ask(rng, { story: P.again, prompt: next ? 'What could she try next?' : 'What did she try first?', show: `${t}.first`, choices: [f, g, w].map(oo9T), answer: oo9T(ans), key: `oo9 next ${t}`, across: next ? acrossBanks('next', ['fixer'], [`${g} for ${t}`]) : {},
+    explain: next ? `${name(g)}. That is another way. ${OO9_THINGS[g].many ? 'They are' : 'It is'} ${OO9_THINGS[g].many ? P.fits.replace('it can', 'they can') : P.fits}.` : `${name(f)}. It ${P.failed[1]}, so she can try another way.`,
+    whyNot: next ? { [oo9T(f)]: { name: f === 'little' ? 'The little one' : name(f), why: `${P.failed[1]}, so she can try another way.` }, [oo9T(w)]: { name: name(w), why: P.wrong[w] } }
+      : { [oo9T(g)]: { name: name(g), why: `${oo9Is(g)} not in this picture.` }, [oo9T(w)]: { name: name(w), why: `${oo9Is(w)} not in this picture.` } } }); }
+// Yes or no about one picture, four questions in two pairs: a problem or a fixed one (Is there a problem here? Is the problem fixed?), and
+// a try that did not work or one that did (Did this way work? Is there still a problem?). Each question is Yes over one picture and No over
+// the other, and each picture is Yes one way and No the other. Keyed by the problem and its pair, and a pair steps aside whole for a question
+// that told the same picture (the problem bank for the first pair, the worked bank for the second), so what is left stays even.
+const OO9_YN = {
+  here: { q: 'Is there a problem here?', bad: 'trouble', yesBad: true, no: 'there is no problem', yes: 'there is a problem' }, fixed: { q: 'Is the problem fixed?', bad: 'trouble', yesBad: false, no: 'the problem is not fixed', yes: 'the problem is fixed' },
+  way: { q: 'Did this way work?', bad: 'first', yesBad: false, no: 'this way did not work', yes: 'this way did work' }, still: { q: 'Is there still a problem?', bad: 'first', yesBad: true, no: 'the problem is fixed', yes: 'there is still a problem' },
+};
+function oo9YesNo3(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const Y = OO9_YN[pick(rng, Object.keys(OO9_YN))]; const bad = rng() < 0.5; const yes = bad === Y.yesBad; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const tried = Y.bad === 'first';
+  const say = bad ? (tried ? `${P.failed[0]} ${P.failed[1]}.` : P.trouble[1]) : tried ? `${P.worked[0]} ${P.worked[1]}.` : P.fixed[1];
+  return oo9Ask(rng, { prompt: Y.q, show: `${t}.${bad ? Y.bad : 'fixed'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${tried ? 'way' : 'see'} ${t}`, across: acrossBanks('yesno', ['problem', 'worked'], [`${tried ? 'way' : 'see'} ${t}`]), explain: `${answer}. ${say}`,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${yes ? Y.no : Y.yes}, but ${!bad ? P.fixed[2] : tried ? P.still[0] : P.trouble[2]}.` } } }); }
+
+// The banks of Plan it, build it, test it. The children are Kenji and Zola. Each test's words, once: what is tested, what happens, and why
+// each change offered beside the right one does not help.
+const OO9_WHO = ['Kenji', 'Zola', 'Kenji and Zola'];
+export const OO9_TESTS = {
+  flat: { set: 'The strip is flat.', did: 'The flat strip sags under the truck.', but: 'a flat strip sags', no: { block: 'does not help, because there is no ball under the strip.', paint: 'changes only the color, and the strip still sags.' } },
+  far: { set: 'The blocks are far apart.', tries: 'the strip across, to test the bridge.', did: 'The strip does not reach both blocks, so it falls down.', but: 'the strip does not reach', no: { fold: 'does not make the strip longer.', block: 'does not help, because there is no ball under the strip.', paint: 'changes only the color, and the strip still does not reach.' } },
+  round: { set: 'A ball is under one end of the strip.', did: 'The ball rolls away, so the strip falls down.', but: 'the ball rolls away', no: { fold: 'does not stop the ball.', close: 'do not stop the ball.', paint: 'changes only the color, and the ball still rolls away.' } },
+  good: { set: 'The strip is folded, and the two blocks are close together.', did: 'The folded strip holds the truck.', but: 'the truck is up on the strip', no: {} },
+};
+const OO9_CHANGE_NAME = { fold: 'Fold the sides of the strip up', close: 'Move the blocks closer together', block: 'Use a block in place of the ball', paint: 'Paint the strip' };
+const OO9_CHANGE_WHY = { fold: 'A folded strip is hard to bend.', close: 'Then the strip can reach both blocks.', block: 'A block is flat, so it does not roll.' };
+// Which step is it? One thing a child does, heard, and the three steps by name. Keyed by the thing done.
+const OO9_STEP_NAME = { plan: 'Plan', build: 'Build', test: 'Test' };
+const OO9_STEP_DOES = { plan: ['draws the bridge on paper.', 'draws two blocks and a strip on paper.', 'draws the strip and the truck on paper.'], build: ['puts the strip on top of the two blocks.', 'puts two blocks on the floor for the bridge.', 'puts the strip from one block to the other.'], test: ['puts the truck on the bridge, to see if it holds.', 'puts the truck on the bridge, and looks.', 'puts the truck in the middle of the bridge.'] };
+const OO9_STEP_IS = { plan: 'We draw it first, before we build.', build: 'We put the parts together.', test: 'We try it, to see if it holds.' };
+// A step's reason names no other step, or it would be held back from a first wrong tap while that step is the answer (whyNotNamesAnswer).
+const OO9_STEP_NOT = { plan: 'is when we draw it on paper first.', build: 'is when we put the parts together.', test: 'is when we try it, to see if it holds.' };
+function oo9StepQ(rng) { const s = pick(rng, OO9_STEP); const who = pick(rng, OO9_WHO.slice(0, 2)); const n = randInt(rng, 0, 2); const does = OO9_STEP_DOES[s][n];
+  return oo9Ask(rng, { story: `Listen. ${who} ${does}`, prompt: 'Which step is it?', choices: OO9_STEP.map((x) => OO9_STEP_NAME[x]), answer: OO9_STEP_NAME[s], key: `oo9 step ${s} ${n}`, explain: `${OO9_STEP_NAME[s]}. ${OO9_STEP_IS[s]}`,
+    whyNot: Object.fromEntries(OO9_STEP.filter((x) => x !== s).map((x) => [OO9_STEP_NAME[x], { name: OO9_STEP_NAME[x], why: OO9_STEP_NOT[x] }])) }); }
+// What comes first? What comes next? The order of the steps, with a test that did not work and the change after it. Two pictures of steps;
+// a step that could fairly come there too (planning again after a test) is never the wrong one. Keyed by the place in the order.
+export const OO9_ORDER = [
+  { at: 'start', story: 'want to make a bridge.', prompt: 'What comes first?', a: 'plan', no: { build: 'is after the plan.', test: 'is after we build.', change: 'is for when the bridge does not hold.' }, tells: 'order plan' },
+  { at: 'planned', story: 'drew a plan.', prompt: 'What comes next?', a: 'build', no: { test: 'is after we build, so there is a bridge to test.', change: 'is for when the bridge does not hold.' }, tells: 'order plan' },
+  { at: 'built', story: 'built the bridge.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.', change: 'is for when the bridge does not hold.' }, tells: 'order test' },
+  { at: 'failed', story: 'tested the bridge, and the flat strip sagged.', prompt: 'What comes next?', a: 'change', no: { test: 'comes again after we change one thing.' }, tells: 'order change' },
+  { at: 'changed', story: 'changed one thing.', prompt: 'What comes next?', a: 'test', no: { plan: 'comes first, before we build.' }, tells: 'order again' },
+];
+const OO9_ORDER_TOK = { plan: 'step.plan', build: 'step.build', test: 'step.test', change: 'to.fold' };
+const OO9_ORDER_NAME = { plan: 'The plan', build: 'Build', test: 'Test', change: 'Change one thing' };
+const OO9_ORDER_SAY = { start: 'The plan. We draw it first, before we build.', planned: 'Build. After the plan, we build.', built: 'Test. After we build, we test.', failed: 'Change one thing. The test tells us what to change.', changed: 'Test again. After a change, we test again.' };
+function oo9NextQ(rng) { const r = pick(rng, OO9_ORDER); const who = pick(rng, OO9_WHO); const w = pick(rng, Object.keys(r.no)); const tok = (k) => oo9T(OO9_ORDER_TOK[k]);
+  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? r.story : r.story.replace('want to', 'wants to')}`, prompt: r.prompt, choices: [tok(r.a), tok(w)], answer: tok(r.a), key: `oo9 order ${r.at}`, across: acrossBanks('order', ['yesno'], [r.tells]), explain: OO9_ORDER_SAY[r.at], whyNot: { [tok(w)]: { name: r.at === 'failed' ? 'The test' : OO9_ORDER_NAME[w], why: r.no[w] } } }); }
+// Which picture shows what happened? How the bridge is made is heard, then the test. The bridge that holds is asked half the time, so a
+// child who always taps the truck up high, or always the fallen one, is right half the time. Over blocks too far apart the strip is laid across
+// and no truck is named, since there is no bridge to put it on. Keyed by the design.
+function oo9Test(rng) { const d = rng() < 0.5 ? 'good' : pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const h = oo9Holds(d); const a = oo9T(`${d}.${h ? 'holds' : 'fails'}`); const b = oo9T(`${d}.${h ? 'fails' : 'holds'}`); const many = who.includes(' and ');
+  return oo9Ask(rng, { story: T.tries ? `${T.set} ${who} ${many ? 'lay' : 'lays'} ${T.tries}` : `${T.set} ${who} ${many ? 'test' : 'tests'} the bridge with the truck.`, prompt: 'Which picture shows what happened?', choices: [a, b], answer: a, key: `oo9 test ${d}`, across: acrossBanks('test', ['change', 'yesno'], [`design ${d}`]), explain: T.did,
+    whyNot: { [b]: { name: h ? 'A strip that sags' : 'The truck up on the strip', why: h ? 'would mean it bends, but a folded strip is hard to bend.' : `would mean the bridge holds, but ${T.but}.` } } }); }
+// Which change will help? A test where the bridge did not hold, heard and shown, and three changes, one that answers what went wrong. Keyed by the design.
+function oo9ChangeQ(rng) { const d = pick(rng, OO9_BAD); const T = OO9_TESTS[d]; const who = pick(rng, OO9_WHO); const c = OO9_BRIDGES[d].change; const wrong = shuffle(rng, Object.keys(T.no)).slice(0, 2); const tok = (x) => oo9T(`to.${x}`);
+  return oo9Ask(rng, { story: `${who} ${who.includes(' and ') ? 'test' : 'tests'} the bridge. ${T.did}`, prompt: 'Which change will help?', show: `${d}.fails`, choices: [c, ...wrong].map(tok), answer: tok(c), key: `oo9 change ${d}`, across: acrossBanks('change', ['test'], [`design ${d}`]), explain: `${OO9_CHANGE_NAME[c]}. ${OO9_CHANGE_WHY[c]}`,
+    whyNot: Object.fromEntries(wrong.map((x) => [tok(x), { name: { fold: 'A fold', close: 'The blocks closer together', block: 'A block for the ball', paint: 'Paint' }[x], why: T.no[x] }])) }); }
+// Yes or no, two kinds. A test's picture (two thirds of the time): Did the bridge hold the truck? Does the bridge need a change? Each is Yes over one
+// kind of picture and No over the other. The bridge that holds is drawn a little more often than half, since it is one bridge and the ones
+// that do not work are three, so in a triple dose it is used up first; as dealt, each answer comes close to half the time. And the order of the steps, asked the right way round and turned round.
+// The second pair is asked with before and never first, since the plan is what comes first ("Do we build first, and then test?" can fairly
+// be No; round two's reader RDB, its S6).
+const OO9_STEP_YN = [{ k: 'plan', q: 'Do we plan first, and then build?', yes: true }, { k: 'plan', q: 'Do we build first, and then plan?', yes: false }, { k: 'test', q: 'Do we build before we test?', yes: true }, { k: 'test', q: 'Do we test before we build?', yes: false }];
+const OO9_STEP_YN_SAY = { plan: ['We plan first, before we build.', 'the plan comes before we build'], test: ['We build, and then we test.', 'we need a bridge to test'] };
+// A question about a test steps aside for a test already told, and for what a change question told: the picture of a bridge that does not
+// work tells it does not. A bridge that holds is told by no change, so it steps aside with one of the three by chance (twin), and what is
+// left is as even as before.
+function oo9YesNo4(rng) { if (rng() < 1 / 3) { const r = pick(rng, OO9_STEP_YN); const [say, but] = OO9_STEP_YN_SAY[r.k]; const wrong = r.yes ? 'No' : 'Yes';
+    return oo9Ask(rng, { prompt: r.q, choices: ['Yes', 'No'], answer: r.yes ? 'Yes' : 'No', key: `oo9 yesno order ${r.k}`, across: acrossBanks('yesno', ['order'], [`order ${r.k}`]), explain: `${r.yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: r.k === 'plan' ? (r.yes ? `would mean we do not plan first, but ${but}.` : `would mean we build first, but ${but}.`) : r.yes ? `would mean we do not build before we test, but ${but}.` : `would mean we test before we build, but ${but}.` } } }); }
+  const d = rng() < 0.61 ? 'good' : pick(rng, OO9_BAD); const h = oo9Holds(d); const twin = h ? pick(rng, OO9_BAD) : d; const held = rng() < 0.5; const yes = held === h; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes'; const T = OO9_TESTS[d]; const means = held ? ['the bridge did not hold the truck', 'the bridge did hold the truck'] : ['the bridge does not need a change', 'the bridge needs a change'];
+  return oo9Ask(rng, { prompt: held ? 'Did the bridge hold the truck?' : 'Does the bridge need a change?', show: `${d}.${h ? 'holds' : 'fails'}`, choices: ['Yes', 'No'], answer, key: `oo9 yesno ${d}`, across: { saysFirstOf: [`yesno: design ${d}`], asksFirstOf: [`test: design ${d}`, `change: design ${twin}`] }, explain: `${answer}. ${T.did}`,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${means[yes ? 0 : 1]}, but ${T.but}.` } } }); }
+Object.assign(GENERATORS, {
+  'p3-fixit-problem': (rng) => oo9Which(rng), 'p3-fixit-which': (rng) => oo9Fixer(rng), 'p3-fixit-worked': (rng) => oo9Worked(rng), 'p3-fixit-next': (rng) => oo9Next(rng), 'p3-fixit-yesno': (rng) => oo9YesNo3(rng),
+  'p4-bridge-step': (rng) => oo9StepQ(rng), 'p4-bridge-next': (rng) => oo9NextQ(rng), 'p4-bridge-test': (rng) => oo9Test(rng), 'p4-bridge-change': (rng) => oo9ChangeQ(rng), 'p4-bridge-yesno': (rng) => oo9YesNo4(rng),
+});
+// ---- Pass OO (engineer EC3): places and maps (Places at school, Hills, rivers and parks, Find it on a map). In plain terms: five places a
+// school has and what we do in each (OP3_SCHOOL); two kinds of land, three kinds of water and a park, each with the one thing that tells it
+// from the rest, and a little model of each (OP3_LAND); three landmarks and four things that cannot be one (OP3_MARKS); and twelve
+// classrooms, each one row of a single table (OP3_ROOMS: what stands along the wall, and which side the rug is on), drawn two ways from that
+// same row, as a photo and as a map, so a map and its room can never disagree. Every answer is read from these tables, never written per
+// question. Facts, each checked (National Geographic Education's Lake, Hill and Map pages, read December 23, 2026): a river is flowing water,
+// a lake is water with land all around it, the ocean is salty, a hill is land that rises, not as high as a mountain (no height is claimed,
+// since there is no official line between the two), and a map stands for what is where; kindergarten's Land, water and weather where we live
+// agrees. A landmark is easy to see and stays in one place (this lesson's own plain words). No picture shows
+// a child alone, near water, on a road or up high: only the slide's picture has a child in it, with a grown-up standing right beside.
+// Each place at school has two things a child may need it for (since round one's fixes, fixer FC2: reader RC2 found that a child could pass
+// Places at school by hearing coats and tapping the coats). want is a need that what we do there answers (paint on her hands, and we wash our
+// hands at the sink), and own is a second need of the same place, with what its card says (a dirty paintbrush goes to the sink too). Neither
+// says the name of the place or of a thing drawn in it.
+export const OP3_SCHOOL = {
+  playground: { name: 'the playground', has: 'it has a slide', want: 'Umi wants to play outside.', own: ['Umi wants to run.', 'She can run on the playground.'], we: 'slide', at: 'on the playground', doing: 'Going down the slide' },
+  blocks: { name: 'the block area', has: 'it has big blocks', want: 'Umi wants to make something tall.', own: ['Umi\'s teddy bear needs a house.', 'She can build one in the block area.'], we: 'build with blocks', at: 'in the block area', doing: 'Building with blocks' },
+  books: { name: 'the book corner', has: 'it has lots of books', want: 'Umi wants to look at pictures.', own: ['Umi wants to hear a story.', 'She can hear a story in the book corner.'], we: 'look at books', at: 'in the book corner', doing: 'Looking at a book' },
+  sink: { name: 'the sink', has: 'it has soap and water', want: 'Umi has paint on her hands.', own: ['Umi\'s paintbrush is dirty.', 'She can wash it at the sink.'], we: 'wash our hands', at: 'at the sink', doing: 'Washing our hands' },
+  cubbies: { name: 'the cubbies', has: 'they have hooks for our coats', want: 'Umi comes in from the cold, and now she is too warm.', own: ['Umi wants to keep her mittens safe.', 'She can keep them safe at the cubbies.'], we: 'hang up our coats', at: 'at the cubbies', doing: 'Hanging up a coat', many: true },
+};
+export const OP3_LAND = {
+  hill: { a: 'a hill', name: 'the hill', of: 'land', fact: 'is land that goes up, but not very high', clue: ['This is land that goes up, but not very high.', 'This is land that goes up just a little way.'], sign: 'it goes up just a little way', model: 'little pile of sand', because: 'a hill goes up, but not very high' },
+  mountain: { a: 'a mountain', name: 'the mountain', of: 'land', fact: 'is land that goes up very high', clue: ['This is land that goes up very high.', 'This is land that goes up and up, very high.'], sign: 'it goes up very high', model: 'tall pile of sand', because: 'a mountain goes up very high' },
+  river: { a: 'a river', name: 'the river', of: 'water', fact: 'is water that runs along', clue: ['This is water that runs along.', 'This is long water that runs along through the land.'], sign: 'it runs along', model: 'long blue paper', because: 'a river is long, and it runs along' },
+  lake: { a: 'a lake', name: 'the lake', of: 'water', fact: 'is water with land all around it', clue: ['This is water with land all around it.', 'This is water, and there is land on every side of it.'], sign: 'it has land all around it', model: 'round blue paper', because: 'a lake has land all around it' },
+  ocean: { a: 'the ocean', name: 'the ocean', of: 'water', fact: 'is so big that we cannot see the other side', clue: ['This water is so big that we cannot see the other side.', 'This is very big water, and it is salty.'], sign: 'we cannot see the other side', model: 'big blue paper', because: 'the ocean is very big' },
+  park: { a: 'a park', name: 'the park', of: null, fact: 'is a place with grass, trees and a path', clue: ['This is a place with grass, trees and a path.', 'This is a place with a path, where people walk and play.'], sign: 'it has grass, trees and a path', model: 'green paper with little trees', because: 'a park has grass and trees' },
+};
+export const OP3_MARKS = {
+  tower: { name: 'the water tower', yes: true }, bridge: { name: 'the tall bridge', yes: true }, clock: { name: 'the clock tower', yes: true },
+  bird: { name: 'the bird', yes: false, why: 'flies away' }, car: { name: 'the car', yes: false, why: 'drives away' }, cloud: { name: 'the cloud', yes: false, why: 'floats away' }, flower: { name: 'the little flower', yes: false, why: 'is too small to see from far away' },
+};
+// The classroom's five things, each with what its shape on the map looks like from above.
+export const OP3_THINGS = {
+  rug: { name: 'the rug', map: 'is big and round on the map, with stripes' }, table: { name: 'the table', map: 'has a chair on each side on the map' }, shelf: { name: 'the shelf', map: 'is long and thin on the map, with books in it' },
+  sink: { name: 'the sink', map: 'has a little bowl for the water on the map' }, door: { name: 'the door', map: 'is an opening in the wall on the map' },
+};
+const OP3_WALL = ['shelf', 'sink', 'door']; const OP3_FLOOR = ['rug', 'table'];
+// The one table of rooms: the three things along the wall in each order they can stand in, and the rug on one side or the other. A room's
+// name is its things in order, wall first, as shelf.sink.door.rug.table.
+export const OP3_ROOMS = OP3_WALL.flatMap((a) => OP3_WALL.filter((b) => b !== a).flatMap((b) => { const c = OP3_WALL.find((x) => x !== a && x !== b); return [[a, b, c, 'rug', 'table'], [a, b, c, 'table', 'rug']]; })).map((r) => r.join('.'));
+// The six places the class teddy can be, each with the words a line and a question say for it.
+export const OP3_SPOTS = { rug: 'on the rug', table: 'on the table', shelf: 'next to the shelf', sink: 'next to the sink', door: 'next to the door', between: 'between the rug and the table' };
+const op3Own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+// One picture read from its token: a place at school (school.sink, or school.sink.b, the same place in another school), what we do in one
+// (do.sink), a piece of land or water (land.lake, land.lake.b), its model (model.lake), a landmark or not (mark.bird), one thing of the
+// classroom (thing.rug), the room as a photo or a map (photo. or map. and the room's name), the map with the teddy's star (…at.between) or
+// with a ring around one thing (…ring.sink); or several of them, joined by dashes. Anything else is no picture.
+export const op3Read = (show) => { const all = String(show || '').split('-'); if (all.length > 1) { const of = all.map(op3Read); return all.length <= 6 && of.every((s) => s && s.kind !== 'several') ? { kind: 'several', of, tokens: all } : null; }
+  const p = String(show || '').split('.'); const [k, t] = p;
+  if (k === 'school' || k === 'land') { const own = op3Own(k === 'school' ? OP3_SCHOOL : OP3_LAND, t); return own && (p.length === 2 || (p.length === 3 && p[2] === 'b')) ? { kind: k, t, other: p.length === 3 } : null; }
+  if (k === 'do') return p.length === 2 && op3Own(OP3_SCHOOL, t) ? { kind: 'do', t } : null;
+  if (k === 'model') return p.length === 2 && op3Own(OP3_LAND, t) ? { kind: 'model', t } : null;
+  if (k === 'mark') return p.length === 2 && op3Own(OP3_MARKS, t) ? { kind: 'mark', t } : null;
+  if (k === 'thing') return p.length === 2 && op3Own(OP3_THINGS, t) ? { kind: 'thing', t } : null;
+  if (k !== 'photo' && k !== 'map') return null;
+  const room = p.slice(1, 6).join('.'); if (!OP3_ROOMS.includes(room)) return null; const base = { kind: k, room, wall: p.slice(1, 4), floor: p.slice(4, 6) };
+  if (p.length === 6) return base; if (k === 'photo' || p.length !== 8) return null;
+  if (p[6] === 'at' && op3Own(OP3_SPOTS, p[7])) return { ...base, star: p[7] }; return p[6] === 'ring' && op3Own(OP3_THINGS, p[7]) ? { ...base, ring: p[7] } : null; };
+export const op3Of = (c) => { const m = /^place:([a-z.-]+)$/.exec(String(c)); return m && op3Read(m[1]) ? m[1] : null; };
+// Where everything stands, one set of numbers for every scene, each OP3_W wide and OP3_H high, so a question's tiles are one shape.
+export const OP3_W = 150;
+export const OP3_H = 104;
+const OP3_WALL_X = [30, 75, 120]; const OP3_FLOOR_X = [38, 112]; const OP3_MAP_Y = { wall: 17, floor: 73 };
+// Where a thing, or the teddy's star, is on a map of a room. The star next to a thing at the wall stands just in front of it, and nearer to
+// it than to the rug or the table below; the shelf is thin, so its star stands higher. The star between the rug and the table stands halfway
+// from the rug's edge to the nearest chair's, since the table with its chairs is wider than the rug (since round one's fixes, reader RC2: it
+// lay over a chair).
+export const op3MapAt = (room, what) => { const [a, b, c, d, e] = room.split('.'); const w = [a, b, c].indexOf(what); const f = [d, e].indexOf(what); return w >= 0 ? { x: OP3_WALL_X[w], y: OP3_MAP_Y.wall } : f >= 0 ? { x: OP3_FLOOR_X[f], y: OP3_MAP_Y.floor } : { x: OP3_W / 2, y: OP3_MAP_Y.floor }; };
+export const op3StarAt = (room, spot) => { const p = op3MapAt(room, spot); return OP3_WALL.includes(spot) ? { x: p.x, y: p.y + (spot === 'shelf' ? 17 : 21) } : spot === 'between' ? { x: p.x + (op3MapAt(room, 'rug').x < p.x ? -1.5 : 1.5), y: p.y } : p; };
+// A scene's pieces from back to front. The same place in another school, and another hill or lake, is the scene turned round with other
+// colors (other). Several scenes stand in rows of three at most, each in a small frame of its own (a panel).
+export const op3Scene = (token) => { const s = op3Read(token); if (!s) return null; const whole = (pieces, more = {}) => ({ w: OP3_W, h: OP3_H, pieces, facts: s, token, ...more });
+  if (s.kind === 'several') { const n = s.of.length; const cols = n === 4 ? 2 : Math.min(3, n); const rows = Math.ceil(n / cols); return { w: cols * (OP3_W + 8) - 4, h: rows * (OP3_H + 8) - 4, bare: true, facts: s, token,
+    pieces: s.tokens.map((t, i) => { const last = Math.floor(i / cols) === rows - 1 ? cols * rows - n : 0; const sc = op3Scene(t); return { what: 'panel', at: [2 + (i % cols) * (OP3_W + 8) + (last * (OP3_W + 8)) / 2, 2 + Math.floor(i / cols) * (OP3_H + 8)], token: t, pieces: sc.pieces, other: !!sc.other }; }) }; }
+  if (s.kind === 'school') return whole(s.t === 'playground' ? [{ what: 'outdoors' }, { what: 'tree', x: 128, y: 62, r: 15 }, { what: 'sandbox', x: 118, y: 96 }, { what: 'slide' }]
+    : [{ what: 'room' }, { what: { blocks: 'blocks', books: 'books', sink: 'basin', cubbies: 'cubbies' }[s.t] }], { other: s.other });
+  if (s.kind === 'do') return whole(s.t === 'playground' ? [{ what: 'outdoors' }, { what: 'slide' }, { what: 'slider' }, { what: 'grownup' }] : [{ what: 'plain' }, { what: { blocks: 'building', books: 'reading', sink: 'washing', cubbies: 'hanging' }[s.t] }]);
+  if (s.kind === 'land') return whole(s.t === 'park' ? [{ what: 'outdoors' }, { what: 'tree', x: 28, y: 62, r: 17 }, { what: 'path' }, { what: 'bench', x: 112, y: 78 }, { what: 'tree', x: 124, y: 58, r: 13 }]
+    : [{ what: s.t === 'ocean' ? 'sky' : 'outdoors' }, { what: s.t }, ...(s.t === 'hill' ? [{ what: 'tree', x: 104, y: 56, r: 7 }] : [])], { other: s.other });
+  if (s.kind === 'model') return whole([{ what: 'plain' }, { what: 'tray' }, { what: 'model', t: s.t }]);
+  if (s.kind === 'mark') return whole([{ what: 'outdoors' }, { what: `m${s.t}` }]);
+  if (s.kind === 'thing') return whole([{ what: 'room' }, { what: 'thing', t: s.t, x: 75, y: 92, k: s.t === 'rug' || s.t === 'table' ? 1.9 : 1.6 }]);
+  if (s.kind === 'photo') return whole([{ what: 'room' }, ...s.wall.map((t, i) => ({ what: 'thing', t, x: OP3_WALL_X[i], y: 62, k: 1 })), ...s.floor.map((t, i) => ({ what: 'thing', t, x: OP3_FLOOR_X[i], y: 97, k: 1 }))]);
+  const things = [...s.wall, ...s.floor].map((t) => ({ what: 'flat', t, ...op3MapAt(s.room, t) }));
+  return whole([{ what: 'plan' }, ...things, ...(s.star ? [{ what: 'star', ...op3StarAt(s.room, s.star) }] : []), ...(s.ring ? [{ what: 'ring', ...op3MapAt(s.room, s.ring), rx: s.ring === 'rug' || s.ring === 'table' ? 31 : 25, ry: s.ring === 'rug' || s.ring === 'table' ? 25 : 15 }] : [])]); };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader). A map says what stands along its wall in order, and
+// never where its star is by the words of the answer: it says the thing the star is by, which is what a child sees.
+const op3List = (ns) => (ns.length < 3 ? ns.join(' and ') : `${ns.slice(0, -1).join(', ')} and ${ns[ns.length - 1]}`);
+const op3RoomSaid = (s) => `${op3List(s.wall.map((t) => OP3_THINGS[t].name))} along the wall, and ${op3List(s.floor.map((t) => OP3_THINGS[t].name))} on the floor`;
+const op3SaidOf = (s) => (s.kind === 'school' ? OP3_SCHOOL[s.t].name : s.kind === 'do' ? OP3_SCHOOL[s.t].doing.toLowerCase() : s.kind === 'land' ? OP3_LAND[s.t].name : s.kind === 'model' ? `the ${OP3_LAND[s.t].model}` : s.kind === 'mark' ? OP3_MARKS[s.t].name : s.kind === 'thing' ? OP3_THINGS[s.t].name
+  : s.kind === 'several' ? op3List(s.of.map(op3SaidOf)) : s.kind === 'photo' ? `the photo with ${op3RoomSaid(s)}` : s.star ? `the map with a star ${OP3_SPOTS[s.star]}` : s.ring ? `the map with a ring around one thing` : `the map with ${op3RoomSaid(s)}`);
+export const op3Said = (c) => { const tok = op3Of(c); return tok ? op3SaidOf(op3Read(tok)) : null; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OP3_HEARD = { playground: 'playground|slide', blocks: 'blocks?', books: 'books?', sink: 'sink', cubbies: 'cubb(?:y|ies)', 'do playground': 'slide', 'do blocks': 'build(?:ing)?', 'do books': 'look(?:ing)?', 'do sink': 'wash(?:ing)?', 'do cubbies': 'coats?', hill: 'hills?', mountain: 'mountains?', river: 'rivers?', lake: 'lakes?', ocean: 'ocean', park: 'parks?', 'model hill': 'little pile', 'model mountain': 'tall pile', 'model river': 'long blue', 'model lake': 'round blue', 'model ocean': 'big blue', 'model park': 'green paper', tower: 'water tower', bridge: 'bridge', clock: 'clock tower', bird: 'bird', car: 'car', cloud: 'cloud', flower: 'flower', rug: 'rug', table: 'table', shelf: 'shelf', door: 'door', photo: 'photo', map: 'maps?', star: 'star|teddy' };
+export const op3Heard = (w) => (op3Own(OP3_HEARD, w) ? OP3_HEARD[w] : null);
+const op3NounsOf = (s) => (s.kind === 'several' ? s.of.flatMap(op3NounsOf) : s.kind === 'do' || s.kind === 'model' ? [`${s.kind} ${s.t}`] : s.kind === 'photo' ? ['photo'] : s.kind === 'map' ? ['map', ...(s.star ? ['star', ...(s.star === 'between' ? OP3_FLOOR : [s.star])] : []), ...(s.ring ? [s.ring] : [])] : [s.t]);
+export const op3Nouns = (v) => { const s = v && typeof v.show === 'string' ? op3Read(v.show) : null; return s ? op3NounsOf(s) : []; };
+
+// The banks. A question's shape, once; every reason after a wrong tap says why the tapped one does not fit.
+const op3T = (t) => `place:${t}`; const op3Cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+const op3Ask = (rng, { story = null, prompt, choices, answer, key, across = {}, explain, show = null, whyNot }) => ({ type: 'choice', story, prompt, choices: choices.includes('Yes') ? yesNo(rng) : shuffle(rng, choices), answer, aboutWords: [key], ...across, explain,
+  visual: show ? { kind: 'place', show } : null, explainVisual: null, whyNot, alsoRight: [] });
+const op3Others = (rng, all, not, n) => shuffle(rng, all.filter((x) => !not.includes(x))).slice(0, n);
+const op3YesNo = (rng, { story = null, q, yes, show, key, across, say, means, but }) => { const wrong = yes ? 'No' : 'Yes'; return op3Ask(rng, { story, prompt: q, show, choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No', key, across, explain: `${yes ? 'Yes' : 'No'}. ${say}`, whyNot: { [wrong]: { name: wrong, why: `would mean ${means}, but ${but}.` } } }); };
+const OP3_PLACES = Object.keys(OP3_SCHOOL);
+// Places at school. What one bank's card tells, another does not ask: which place is which (is) between the which and the yes or no banks,
+// each of them asking for what the told bank said too, and what we do there (do) between the go, the do and the yes or no banks. The told
+// bank asks for nothing another said, since which place came first is in its own story, and so do the go bank's second needs, which a
+// longer round turns to first. Each question of a bank shows one school's places, this one or the other (.b), so a place is known by what it
+// has and not by one drawing.
+// Which one is it? By its name, asked straight out or in what Umi's teacher asks her to do. Keyed by the place.
+function op3Which(rng) { const t = pick(rng, OP3_PLACES); const P = OP3_SCHOOL[t]; const b = rng() < 0.5 ? '.b' : ''; const tok = (x) => op3T(`school.${x}${b}`); const wrong = op3Others(rng, OP3_PLACES, [t], 2);
+  const sent = rng() < 0.5;
+  return op3Ask(rng, { story: sent ? `Umi's teacher asks her to go to ${P.name}.` : null, prompt: sent ? 'Which place is it?' : `${P.many ? 'Which ones are' : 'Which one is'} ${P.name}?`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 which ${t}`, across: acrossBanks('which', ['told', 'yesno'], [`is ${t}`]), explain: `${op3Cap(P.name)}. ${op3Cap(P.has)}.`,
+    whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_SCHOOL[w].name), why: `${OP3_SCHOOL[w].many ? 'are' : 'is'} where we ${OP3_SCHOOL[w].we}.` }])) }); }
+// Where does she go? What Umi needs is heard, and never the place or a thing in it, so a child works out which place helps. Half the time it
+// is a need that what we do there answers, which another bank may have told (do); half the time the place's own second need (also), which no
+// other card tells, so a longer round turns to these before it turns to the told bank. A second need is worked out from its words, so a wrong
+// tap hears it again beside what the tapped place is for (since round two's fixes, reader RDC's C4). Keyed by the place and the need.
+function op3Go(rng) { const t = pick(rng, OP3_PLACES); const P = OP3_SCHOOL[t]; const also = rng() < 0.5; const [story, so] = also ? P.own : [P.want, `We ${P.we} ${P.at}.`]; const b = rng() < 0.5 ? '.b' : ''; const tok = (x) => op3T(`school.${x}${b}`); const wrong = op3Others(rng, OP3_PLACES, [t], 2); const but = also ? `, and ${P.own[0]}` : '.';
+  return op3Ask(rng, { story, prompt: 'Where does she go?', choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 go ${also ? 'also ' : ''}${t}`, across: also ? acrossBanks('go', [], [`also ${t}`]) : acrossBanks('go', ['do', 'yesno'], [`do ${t}`]), explain: `${op3Cap(P.name)}. ${so}`,
+    whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_SCHOOL[w].name), why: `${OP3_SCHOOL[w].many ? 'are' : 'is'} where we ${OP3_SCHOOL[w].we}${but}` }])) }); }
+// What do we do here? A place is shown, and three things children do. Where do we do this? The other way round. Keyed by the place.
+function op3Do(rng) { const t = pick(rng, OP3_PLACES); const P = OP3_SCHOOL[t]; const b = rng() < 0.5 ? '.b' : ''; const here = rng() < 0.5; const tok = (x) => op3T(here ? `do.${x}` : `school.${x}${b}`); const wrong = op3Others(rng, OP3_PLACES, [t], 2);
+  return op3Ask(rng, { prompt: here ? 'What do we do here?' : 'Where do we do this?', show: here ? `school.${t}${b}` : `do.${t}`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 do ${t}`, across: acrossBanks('do', ['go', 'yesno'], [`do ${t}`]), explain: `${here ? P.doing : op3Cap(P.name)}. We ${P.we} ${P.at}.`,
+    whyNot: Object.fromEntries(wrong.map((w) => [tok(w), here ? { name: OP3_SCHOOL[w].doing, why: `is what we do ${OP3_SCHOOL[w].at}.` } : { name: op3Cap(OP3_SCHOOL[w].name), why: `${OP3_SCHOOL[w].many ? 'are' : 'is'} where we ${OP3_SCHOOL[w].we}.` }])) }); }
+// Where is she now? Where did she go first? Two places heard in order, both on the tiles with a third she did not go to, each asked half
+// the time, so neither the first nor the last place heard is always right. Keyed by the place asked for.
+function op3Told(rng) { const [a, c] = op3Others(rng, OP3_PLACES, [], 2); const w = pick(rng, OP3_PLACES.filter((x) => x !== a && x !== c)); const now = rng() < 0.5; const t = now ? c : a; const o = now ? a : c; const tok = (x) => op3T(`school.${x}`); const is = (x) => (OP3_SCHOOL[x].many ? 'are' : 'is');
+  return op3Ask(rng, { story: `Listen. First, Umi goes to ${OP3_SCHOOL[a].name}. Then she goes to ${OP3_SCHOOL[c].name}.`, prompt: now ? 'Where is she now?' : 'Where did she go first?', choices: [a, c, w].map(tok), answer: tok(t), key: `op3 told ${[a, c].sort().join(' ')}`, across: acrossBanks('told', [], [`is ${t}`]),
+    explain: `${op3Cap(OP3_SCHOOL[t].name)}. ${now ? 'She is there now.' : 'She went there first.'}`, whyNot: { [tok(o)]: { name: op3Cap(OP3_SCHOOL[o].name), why: `${is(o)} where she ${now ? 'went first' : 'is now'}.` }, [tok(w)]: { name: op3Cap(OP3_SCHOOL[w].name), why: `${is(w)} not where she went.` } } }); }
+// Yes or no over one place. In plain terms: two places are taken together, one is shown and one is asked about, each half the time, so the
+// four questions of a pair are Yes as often as No by their words and by their picture, and the pair steps aside whole when a card has told
+// either place. Is this the sink? or Do we wash our hands here? Keyed by the pair and the way it asks. A reason says which place it speaks of
+// (since round one's fixes): the cubbies have hooks, where the question said here, and this place has a slide, where it named another place. A
+// wrong Yes about what we do here is told what we do here instead (since round two's fixes, reader RDC's S4): we slide on the playground.
+function op3YesNo3(rng) { const [a, b] = op3Others(rng, OP3_PLACES, [], 2); const shown = rng() < 0.5 ? a : b; const asked = rng() < 0.5 ? a : b; const is = rng() < 0.5; const yes = shown === asked; const S = OP3_SCHOOL[shown]; const A = OP3_SCHOOL[asked]; const th = (P) => (P.many ? 'these are' : 'this is'); const k = [a, b].sort().join(' '); const facts = [a, b].map((x) => `${is ? 'is' : 'do'} ${x}`); const look = rng() < 0.5 ? '.b' : '';
+  return op3YesNo(rng, { q: is ? `${A.many ? 'Are these' : 'Is this'} ${A.name}?` : `Do we ${A.we} here?`, yes, show: `school.${shown}${look}`, key: `op3 yesno ${is ? 'is' : 'do'} ${k}`, across: acrossBanks('yesno', is ? ['which', 'told'] : ['go', 'do'], facts), say: is ? `${op3Cap(th(S))} ${S.name}.` : `We ${S.we} ${S.at}.`,
+    means: is ? `${th(A)} ${yes ? 'not ' : ''}${A.name}` : `we ${yes ? 'do not ' : ''}${A.we} here`, but: !is && !yes ? `we ${S.we} ${S.at}` : is && yes ? S.has : `${!is ? S.name : S.many ? 'these' : 'this place'} ${S.has.replace(/^(?:it|they) /, '').replace('our coats', yes ? 'coats' : 'our coats')}` }); }
+
+// Hills, rivers and parks. The six places, each with a model; a card that names one steps the other banks around it.
+const OP3_LANDS = Object.keys(OP3_LAND);
+const op3LandWhy = (rng, wrong, tok) => Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_LAND[w].name), why: `${OP3_LAND[w].fact}.` }]));
+// Which one is the river? By its name. Which one is it? By what tells it from the rest, heard. Each keyed by the place.
+function op3LandWhich(rng, clue) { const t = pick(rng, OP3_LANDS); const P = OP3_LAND[t]; const b = rng() < 0.5 ? '.b' : ''; const tok = (x) => op3T(`land.${x}${b}`); const wrong = op3Others(rng, OP3_LANDS, [t], 2); const me = clue ? 'tell' : 'which';
+  return op3Ask(rng, { story: clue ? `Listen. ${pick(rng, P.clue)}` : null, prompt: clue ? 'Which one is it?' : `Which one is ${P.name}?`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 ${me} ${t}`, across: acrossBanks(me, ['which', 'tell', 'model', 'yesno'].filter((x) => x !== me), [`is ${t}`]),
+    explain: `${op3Cap(P.name)}. ${op3Cap(P.a)} ${P.fact}.`, whyNot: op3LandWhy(rng, wrong, tok) }); }
+// Which model shows this? A real place is shown and three models of sand and blue paper; and What does this model show? the other way
+// round. Neither names the place, so a child must see what the two share. Its card names
+// the place, so the other banks ask for what it said; it asks for nothing they said, since no other card shows a model. Keyed by the place.
+function op3Model(rng) { const t = pick(rng, OP3_LANDS); const P = OP3_LAND[t]; const b = rng() < 0.5 ? '.b' : ''; const real = rng() < 0.5; const tok = (x) => op3T(real ? `model.${x}` : `land.${x}${b}`); const wrong = op3Others(rng, OP3_LANDS, [t], 2);
+  return op3Ask(rng, { prompt: real ? 'Which model shows this?' : 'What does this model show?', show: real ? `land.${t}${b}` : `model.${t}`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 model ${t}`, across: acrossBanks('model', [], [`is ${t}`]),
+    explain: real ? `The ${P.model}. It shows ${P.a}, because ${P.because}.` : `${op3Cap(P.a)}. The ${P.model} shows it, because ${P.because}.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), real ? { name: `The ${OP3_LAND[w].model}`, why: `is a model of ${OP3_LAND[w].a}.` } : { name: op3Cap(OP3_LAND[w].name), why: `would be ${OP3_LAND[w].of === 'land' ? 'a ' : ''}${OP3_LAND[w].model}.` }])) }); }
+// A landmark is easy to see and stays in one place. One landmark and one thing that is not, asked both ways, so neither is always right.
+// Keyed by the answer. A mountain can be a landmark too, so no land or water is ever offered here as a thing that is not one.
+const OP3_FIND = ['the park', 'the library', 'the playground'];
+function op3Mark(rng) { const y = pick(rng, ['tower', 'bridge', 'clock']); const n = pick(rng, ['bird', 'car', 'cloud', 'flower']); const good = rng() < 0.5; const help = rng() < 0.5; const Y = OP3_MARKS[y]; const N = OP3_MARKS[n]; const tok = (x) => op3T(`mark.${x}`); const t = good ? y : n;
+  return op3Ask(rng, { story: help ? `Caspian wants to find ${pick(rng, OP3_FIND)} again.` : null, prompt: help ? (good ? 'Which one helps him find it?' : 'Which one does not help him find it?') : good ? 'Which one is a landmark?' : 'Which one is not a landmark?', choices: [y, n].map(tok), answer: tok(t), key: `op3 mark ${t}`,
+    explain: good ? `${op3Cap(Y.name)}. It is easy to see, and it stays in one place.` : `${op3Cap(N.name)}. It ${N.why}.`, whyNot: good ? { [tok(n)]: { name: op3Cap(N.name), why: `${N.why}, so it ${help ? 'does not help him' : 'is not a landmark'}.` } } : { [tok(y)]: { name: op3Cap(Y.name), why: `is easy to see and stays in one place, so it ${help ? 'helps him' : 'is a landmark'}.` } } }); }
+// Yes or no over one piece of land or water, in pairs as Places at school's are: a piece of land and a piece of water, the thing named (Is the
+// lake land? Is the lake water?), since a picture of a lake is mostly the land around it and this could mean the picture; two of one kind by
+// name; and the river and the lake by what tells them apart. A park stands beside the ocean alone (since round one's fixes): a hill can have
+// grass, trees and a path, a park can go up a little way, and a park can have a river or a lake in it, so no plain thing told those from a
+// park. Each pair comes as often as it does so the six places are each named about as often here, and none is left over for the other banks. Keyed by the pair and its way.
+const OP3_NEAR = [['hill', 'mountain'], ['hill', 'mountain'], ['hill', 'mountain'], ['lake', 'ocean'], ['river', 'ocean'], ['park', 'ocean'], ['park', 'ocean']]; const OP3_WET = { river: 'Does this water run along?', lake: 'Does this water have land all around it?' };
+function op3YesNo4(rng) { const way = pick(rng, ['of', 'name', 'name', 'name', 'name', 'sign']); const [a, b] = way === 'of' ? [pick(rng, ['hill', 'mountain']), pick(rng, ['river', 'lake', 'ocean'])] : way === 'sign' ? ['river', 'lake'] : pick(rng, OP3_NEAR); const shown = rng() < 0.5 ? a : b; const asked = rng() < 0.5 ? a : b; const yes = shown === asked; const S = OP3_LAND[shown]; const A = OP3_LAND[asked]; const no = yes ? 'not ' : '';
+  return op3YesNo(rng, { story: way === 'of' ? `Look at ${S.name}.` : null, q: way === 'of' ? `Is ${S.name} ${A.of}?` : way === 'sign' ? OP3_WET[asked] : `Is this ${A.a}?`, yes, show: `land.${shown}${rng() < 0.5 ? '.b' : ''}`, key: `op3 yesno ${way} ${a} ${b}`, across: acrossBanks('yesno', ['which', 'tell', 'model'], [`is ${a}`, `is ${b}`]), say: way === 'of' && shown === 'ocean' ? 'The ocean is water, very big water.' : `${op3Cap(S.a)} ${S.fact}.`,
+    means: way === 'of' ? `${S.name} is ${no}${A.of}` : way === 'sign' ? `this water does ${no}${asked === 'river' ? 'run along' : 'have land all around it'}` : `this is ${no}${A.a}`, but: way === 'of' ? `${S.a} is ${S.of}` : way === 'sign' && yes ? `this is ${S.a}` : shown === 'ocean' && asked === 'park' ? 'this is very big water' : S.sign }); }
+
+// Find it on a map. Six places for the teddy and five things; a card that has told where one is steps the others around it. What a
+// thing looks like on the map (thing) tells nobody where the star is, so that bank stands outside it.
+const OP3_SPOT = Object.keys(OP3_SPOTS); const OP3_THING = Object.keys(OP3_THINGS);
+const op3Ats = (me, ats) => acrossBanks(me, ['find', 'where', 'yesno'].filter((x) => x !== me), ats.map((x) => `at ${x}`));
+// What is this on the map? One shape has a ring around it, and three real things are offered. Keyed by the thing.
+function op3MapThing(rng) { const room = pick(rng, OP3_ROOMS); const t = pick(rng, OP3_THING); const wrong = op3Others(rng, OP3_THING, [t], 2); const tok = (x) => op3T(`thing.${x}`);
+  return op3Ask(rng, { prompt: 'What is this on the map?', show: `map.${room}.ring.${t}`, choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 thing ${t}`, explain: `${op3Cap(OP3_THINGS[t].name)}. It ${OP3_THINGS[t].map}.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: op3Cap(OP3_THINGS[w].name), why: `${OP3_THINGS[w].map}.` }])) }); }
+// Which map shows where it is? Where the teddy is, heard, and three maps of one room with the star in three places. Keyed by the place.
+function op3MapFind(rng) { const room = pick(rng, OP3_ROOMS); const t = pick(rng, OP3_SPOT); const wrong = op3Others(rng, OP3_SPOT, [t], 2); const tok = (x) => op3T(`map.${room}.at.${x}`);
+  return op3Ask(rng, { story: `The teddy is ${OP3_SPOTS[t]}.`, prompt: 'Which map shows where it is?', choices: [t, ...wrong].map(tok), answer: tok(t), key: `op3 find ${t}`, across: op3Ats('find', [t]), explain: `This map. The star is ${OP3_SPOTS[t]}.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: 'This map', why: `has the star ${OP3_SPOTS[w]}.` }])) }); }
+// Where is the teddy? The star is shown, and three places are said. Keyed by the place.
+function op3MapWhere(rng) { const room = pick(rng, OP3_ROOMS); const t = pick(rng, OP3_SPOT); const wrong = op3Others(rng, OP3_SPOT, [t], 2); const say = (x) => op3Cap(OP3_SPOTS[x]);
+  return op3Ask(rng, { story: 'The star shows the teddy.', prompt: 'Where is the teddy?', show: `map.${room}.at.${t}`, choices: [t, ...wrong].map(say), answer: say(t), key: `op3 where ${t}`, across: op3Ats('where', [t]), explain: `${say(t)}. The star is there.`, whyNot: Object.fromEntries(wrong.map((w) => [say(w), { name: say(w), why: 'is not right, because there is no star there.' }])) }); }
+// Which map shows this room? A photo and three maps; and Which photo shows this room? a map and three photos. The two wrong ones are any two
+// other rooms of the table. A reason says one thing that is not the same, never where the right one has it. Keyed by the room's wall.
+const op3RoomWhy = (R, W, is) => { const r = R.split('.'); const w = W.split('.'); const ends = [r[0], r[2]].map((x) => OP3_THINGS[x].name).join(' and ');
+  if (w[1] !== r[1]) return `has ${OP3_THINGS[w[1]].name} in the middle of the wall, and the ${is} does not.`; return w[0] !== r[0] ? `has ${ends} the other way round.` : 'has the rug and the table the other way round.'; };
+function op3MapRoom(rng) { const room = pick(rng, OP3_ROOMS); const wrong = op3Others(rng, OP3_ROOMS, [room], 2); const toMap = rng() < 0.5; const [is, of] = toMap ? ['photo', 'map'] : ['map', 'photo']; const tok = (x) => op3T(`${of}.${x}`);
+  return op3Ask(rng, { prompt: `Which ${of} shows this room?`, show: `${is}.${room}`, choices: [room, ...wrong].map(tok), answer: tok(room), key: `op3 room ${room}`, explain: `This ${of}. It has the same things in the same places.`, whyNot: Object.fromEntries(wrong.map((w) => [tok(w), { name: `This ${of}`, why: op3RoomWhy(room, w, is) }])) }); }
+// Yes or no. The teddy's place, in pairs as before (Is the teddy on the rug?); and where a thing stands along the wall: Is the sink next to
+// the door? (yes when nothing is between them) and Is the sink between the shelf and the door? Each asked over rooms where it is so and
+// where it is not, half and half.
+function op3YesNoMap(rng) { const way = pick(rng, ['at', 'at', 'next', 'mid']); const yes = rng() < 0.5; const N = (t) => OP3_THINGS[t].name;
+  if (way === 'at') { const [a, b] = op3Others(rng, OP3_SPOT, [], 2); const asked = yes ? a : b; return op3YesNo(rng, { q: `Is the teddy ${OP3_SPOTS[asked]}?`, yes, show: `map.${pick(rng, OP3_ROOMS)}.at.${a}`, key: `op3 yesno at ${[a, b].sort().join(' ')}`, across: op3Ats('yesno', [a, b]), say: `The star is ${OP3_SPOTS[a]}.`, means: `the teddy is ${yes ? 'not ' : ''}there`, but: yes ? 'the star shows it there' : `the star is ${OP3_SPOTS[a]}` }); }
+  const room = pick(rng, OP3_ROOMS); const [x, y, z] = room.split('.');
+  if (way === 'next') { const [a, b] = shuffle(rng, yes ? [y, pick(rng, [x, z])] : [x, z]); return op3YesNo(rng, { q: `Is ${N(a)} next to ${N(b)}?`, yes, show: `map.${room}`, key: `op3 yesno next ${[a, b].sort().join(' ')}`, across: {}, say: yes ? 'They are side by side.' : `${op3Cap(N(y))} is between them.`, means: yes ? 'they are not side by side' : `${N(a)} is side by side with ${N(b)}`, but: yes ? `nothing is between ${N(a)} and ${N(b)}` : `${N(y)} is between them` }); }
+  const m = yes ? y : pick(rng, [x, z]); const [a, b] = OP3_WALL.filter((t) => t !== m); return op3YesNo(rng, { q: `Is ${N(m)} between ${N(a)} and ${N(b)}?`, yes, show: `map.${room}`, key: `op3 yesno mid ${m}`, across: {}, say: `${op3Cap(N(y))} is in the middle.`, means: `${N(m)} is ${yes ? 'not ' : ''}in the middle`, but: yes ? 'it has one on each side' : `${N(y)} is in the middle` }); }
+Object.assign(GENERATORS, {
+  'p3-school-which': (rng) => op3Which(rng), 'p3-school-go': (rng) => op3Go(rng), 'p3-school-do': (rng) => op3Do(rng), 'p3-school-told': (rng) => op3Told(rng), 'p3-school-yesno': (rng) => op3YesNo3(rng),
+  'p4-land-which': (rng) => op3LandWhich(rng, false), 'p4-land-tell': (rng) => op3LandWhich(rng, true), 'p4-land-model': (rng) => op3Model(rng), 'p4-land-mark': (rng) => op3Mark(rng), 'p4-land-yesno': (rng) => op3YesNo4(rng),
+  'p4-map-thing': (rng) => op3MapThing(rng), 'p4-map-find': (rng) => op3MapFind(rng), 'p4-map-where': (rng) => op3MapWhere(rng), 'p4-map-room': (rng) => op3MapRoom(rng), 'p4-map-yesno': (rng) => op3YesNoMap(rng),
+});
+// ---- Pass OO (engineer EA4): how living things grow and change (PK3 and PK4 VI.C.2, Babies grow up and How living things change). In
+// plain terms: a living thing drawn at each step of its life, a kitten and then a cat, an egg, a chick and then a hen, and three toys that
+// never grow. Every answer is read from the tables below, never written per question: the steps of each life in their order (OO4_LIVES), the
+// little one and the grown one of each (OO4_GROWS), and what happens between two steps (OO4_STEP_SAY). Every picture is laid out here
+// (oo4Scene) from one table of sizes (OO4_SIZE), the screen only drawing what it lists, so a thing is the same size wherever it is met and
+// each step of a life is drawn as big as the last or bigger. A token names a picture:
+//   life:kitten                  one thing alone, in a box 100 wide
+//   life:row.puppy.cat           two to four things side by side, their feet on one line
+//   life:then.egg.chick.hen      a life in its order, a little arrow from each step to the next
+// Three facts the words keep to: a butterfly comes out of a chrysalis, never a cocoon (a moth's); no line says every egg hatches; and no
+// line says a life goes round or ends. The sunflower stands for the grown plant in both lessons, since the app's seed is a sunflower's.
+export const OO4_LIVES = {
+  hen: ['egg', 'chick', 'hen'], butterfly: ['leafegg', 'caterpillar', 'chrysalis', 'butterfly'], sunflower: ['seed', 'sprout', 'sunflower'],
+  person: ['baby-b', 'child-b', 'grownup-b', 'elder-b'], cat: ['kitten', 'cat'], dog: ['puppy', 'dog'], duck: ['duckling', 'duck'], cow: ['calf', 'cow'], woman: ['baby', 'grownup'] };
+export const OO4_TOYS = ['toycar', 'ball', 'teddy'];
+// The size of each thing, out of the 100 of its box, its feet on the box's foot in a row and its middle at the box's middle alone. The little
+// ones are drawn about a third bigger since pass OO's screen read, where a baby was 28 pixels tall on a phone's tile and a seed 16 wide; a
+// grown one is still at least 1.3 times its little one (a person, with a baby, a child and a grown-up in one row, at least 1.19 a step), and
+// each step of a life as big as the last or bigger.
+export const OO4_SIZE = { kitten: 72, cat: 96, puppy: 74, dog: 98, duckling: 75, duck: 98, calf: 75, cow: 98, chick: 72, hen: 96, baby: 70, grownup: 98, 'baby-b': 68, 'child-b': 82, 'grownup-b': 98, 'elder-b': 98,
+  seed: 62, sprout: 74, sunflower: 98, egg: 60, leafegg: 78, caterpillar: 80, chrysalis: 82, butterfly: 96, toycar: 72, teddy: 76, ball: 62 };
+const oo4Has = (a, t) => a.includes(t);
+export const oo4LifeOf = (s) => Object.keys(OO4_LIVES).find((k) => oo4Has(OO4_LIVES[k], s)) || null;
+// A token read: how it is laid out (one, row or then) and the things in it, or null for one the screen does not draw.
+export const oo4Read = (token) => { const parts = String(token).split('.'); const lay = oo4Has(['row', 'then'], parts[0]) ? parts.shift() : 'one';
+  const own = (s) => Object.prototype.hasOwnProperty.call(OO4_SIZE, s);
+  if (!parts.every(own) || (lay === 'one' ? parts.length !== 1 : parts.length < 2 || parts.length > 4)) return null;
+  return { lay, things: parts }; };
+export const oo4Of = (c) => { const m = /^life:([a-z.-]+)$/.exec(String(c)); return m && oo4Read(m[1]) ? m[1] : null; };
+// The box and what stands in it: each thing's middle, its foot and its size, and in a life in order the arrows between them.
+export const oo4Scene = (token) => { const r = oo4Read(token); if (!r) return null; const gap = r.lay === 'then' ? 26 : 8; const n = r.things.length;
+  return { w: n * 100 + (n - 1) * gap, h: 100, lay: r.lay, pieces: r.things.map((t, i) => ({ what: t, at: [50 + i * (100 + gap), 98], size: OO4_SIZE[t] })),
+    arrows: r.lay === 'then' ? r.things.slice(1).map((t, i) => [100 + i * (100 + gap) + 3, 54]) : [], token }; };
+// A thing's name as the lessons say it, with the and with a.
+export const OO4_NAME = { kitten: 'kitten', cat: 'cat', puppy: 'puppy', dog: 'dog', duckling: 'duckling', duck: 'duck', calf: 'calf', cow: 'cow', chick: 'chick', hen: 'hen', baby: 'baby', grownup: 'grown-up', 'baby-b': 'baby', 'child-b': 'child', 'grownup-b': 'grown-up', 'elder-b': 'older grown-up',
+  seed: 'seed', sprout: 'sprout', sunflower: 'sunflower', egg: 'egg', leafegg: 'tiny egg', caterpillar: 'caterpillar', chrysalis: 'chrysalis', butterfly: 'butterfly', toycar: 'toy car', teddy: 'teddy bear', ball: 'ball' };
+const oo4The = (t) => `the ${OO4_NAME[t]}`;
+const oo4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo4A = (t) => `${/^[aeiou]/.test(OO4_NAME[t]) ? 'an' : 'a'} ${OO4_NAME[t]}`;
+const oo4TheCap = (t) => oo4Cap(oo4The(t));
+// A tile or a picture said (describeChoice, and a screen reader).
+export const oo4Said = (c) => { const tok = oo4Of(c); if (!tok) return null; const r = oo4Read(tok); const one = (t) => (t === 'leafegg' ? 'the tiny egg on a leaf' : oo4The(t)); const all = r.things.map(one);
+  return r.lay === 'then' ? all.join(', then ') : all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+export const oo4Nouns = (v) => { const r = v && typeof v.show === 'string' ? oo4Read(v.show) : null; return r ? [...new Set(r.things.map((t) => OO4_NAME[t]))] : []; };
+export const oo4Heard = (w) => (Object.values(OO4_NAME).includes(w) ? (w === 'child' ? 'child|children' : w === 'calf' ? 'calf|calves' : w === 'chrysalis' ? 'chrysalis' : `${w.replace(/-/g, '[- ]')}s?`) : null);
+
+// The banks. Every reason after a wrong tap says why the tapped one does not fit, and never names the answer while two or more choices are
+// still open.
+// Babies grow up (pre-K 3): seven little ones, and what each grows into.
+export const OO4_GROWS = [['kitten', 'cat'], ['puppy', 'dog'], ['chick', 'hen'], ['duckling', 'duck'], ['calf', 'cow'], ['seed', 'sunflower'], ['baby', 'grownup']];
+const oo4Tile = (t) => `life:${t}`;
+const oo4GrowInto = (r) => `${oo4TheCap(r[0])} grows into ${oo4A(r[1])}.`;
+const oo4Two = (rng, rows, not) => shuffle(rng, rows.filter((x) => x !== not)).slice(0, 2);
+// What a tile of the person's life is called when the living thing asked about is no person: one of the people, never that the other is
+// not a baby or not grown up, since the lesson calls a kitten a baby cat and says a cat is all grown up (pass OO, the fix round).
+const OO4_PEOPLE = 'is one of the people';
+// What will the kitten grow into? The little one above, and three grown ones. Keyed by the life, a key the next
+// bank shares, so a round asks the two of two lives; the other banks keep keys of their own, since in a triple dose three banks would ask
+// nine times of seven lives, and the turns would all be handed on to the who bank.
+function oo4Into(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[1]);
+  return { type: 'choice', story: null, prompt: `What will ${oo4The(r[0])} grow into?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[1]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('into', ['yesno'], [`life ${r[0]}`]),
+    explain: `${oo4TheCap(r[1])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[1]), { name: oo4TheCap(x[1]), why: (x[0] === 'baby' ? OO4_PEOPLE : `was ${oo4A(x[0])} once`) + `, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
+// Which one was the cat when it was little? The grown one above, and three little ones.
+const oo4It = (t) => (t === 'grownup' ? 'she' : /-b$/.test(t) ? 'he' : 'it');
+function oo4From(rng) { const r = pick(rng, OO4_GROWS); const others = oo4Two(rng, OO4_GROWS, r); const a = oo4Tile(r[0]);
+  return { type: 'choice', story: null, prompt: `Which one was ${oo4The(r[1])} when ${oo4It(r[1])} was little?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[0]))]), answer: a, aboutWords: [`oo4 life ${r[0]}`], ...acrossBanks('from', ['yesno'], [`life ${r[0]}`]),
+    explain: `${oo4TheCap(r[0])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[1] }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[0]), { name: oo4TheCap(x[0]), why: (x[0] === 'baby' ? OO4_PEOPLE : `grows into ${oo4A(x[1])}`) + `, and this is ${oo4A(r[1])}.` }])), alsoRight: [] }; }
+// Which one is the baby? Which one is all grown up? A little one and a grown one, of one kind or of two, each asked half the time; the seed
+// is left out, since nobody calls a seed a baby. Keyed by the two and the way asked.
+const OO4_BABIES = OO4_GROWS.filter((r) => r[0] !== 'seed');
+function oo4Who(rng) { const l = pick(rng, OO4_BABIES)[0]; const g = pick(rng, OO4_BABIES)[1]; const baby = rng() < 0.5; const a = oo4Tile(baby ? l : g); const b = oo4Tile(baby ? g : l);
+  return { type: 'choice', story: null, prompt: baby ? 'Which one is the baby?' : 'Which one is all grown up?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo4 who ${baby ? l : g}`],
+    explain: baby ? (l === 'baby' ? 'The baby. The baby is little, and it will grow.' : `${oo4TheCap(l)}. ${oo4TheCap(l)} is still a baby, and it will grow.`) : `${oo4TheCap(g)}. ${oo4TheCap(g)} is all grown up. ${oo4Cap(oo4It(g))} was a baby once.`, visual: null, explainVisual: null,
+    whyNot: { [b]: baby ? { name: oo4TheCap(g), why: 'is all grown up.' } : { name: oo4TheCap(l), why: l === 'baby' ? 'is little, and it will grow.' : 'is still a baby, and it will grow.' } }, alsoRight: [] }; }
+// Listen. The kitten ate, and it slept, and it grew and grew. Which picture shows it now? (or before it grew) The little one, the grown one,
+// and one from another life, the stage asked for two times in three, so the two of one stage hold the answer two times in three and the
+// odd one out once. A part heard still helps, since of the three tiles two are of one life and two of one stage: a child who heard only
+// the question is right about 78 times in 100, one who heard only the story 51, and one who heard neither and weighs the tiles 63, where
+// chance is 33 (the lead's ruling, pass OO: three tiles stay, since both halves heard give it every time, and the rules test bounds each).
+export const OO4_TOLD = { ...Object.fromEntries(['kitten', 'puppy', 'chick', 'duckling', 'calf'].map((t) => [t, `The ${t} ate, and it slept, and it grew and grew.`])),
+  seed: 'The seed was in the soil. Rain fell, the sun shone, and it grew and grew.', baby: 'Long ago, Camila\'s aunt was a baby. She grew and grew.' };
+function oo4Told(rng) { const r = pick(rng, OO4_GROWS); const now = rng() < 0.5; const x = pick(rng, OO4_GROWS.filter((y) => y !== r)); const like = rng() < 2 / 3; const third = x[like === now ? 1 : 0]; const a = oo4Tile(now ? r[1] : r[0]); const b = oo4Tile(now ? r[0] : r[1]); const c = oo4Tile(third);
+  const it = r[0] === 'baby' ? 'her' : 'it'; const he = r[0] === 'baby' ? 'she' : 'it';
+  return { type: 'choice', story: `Listen. ${OO4_TOLD[r[0]]}`, prompt: now ? `Which picture shows ${it} now?` : `Which picture shows ${it} before ${he} grew?`, choices: shuffle(rng, [a, b, c]), answer: a, aboutWords: [`oo4 told ${r[0]}`], ...acrossBanks('told', ['yesno'], [`life ${r[0]}`]),
+    explain: `${oo4TheCap(now ? r[1] : r[0])}. ${oo4GrowInto(r)}`, visual: null, explainVisual: null,
+    whyNot: { [b]: { name: oo4TheCap(now ? r[0] : r[1]), why: now ? `shows ${it} before ${he} grew.` : `shows ${it} now, after ${he} grew.` }, [c]: { name: oo4TheCap(third), why: x[0] === 'baby' ? `${OO4_PEOPLE}, and this one is not.` : third === x[0] ? `grows into ${oo4A(x[1])}, and this one is not ${oo4A(x[0])}.` : `was ${oo4A(x[0])} once, and this one is not ${oo4A(x[0])}.` } }, alsoRight: [] }; }
+// Yes or no (pre-K 3), two kinds half the time each. Does the chick grow? Does the chick stay the same size? under a little living thing or
+// a toy, half the time each and each asked both ways, so each question and each picture is Yes half the time; a little one another bank
+// has told of steps aside. Will the kitten grow into a
+// dog? two lives drawn at random, one's little one shown and either's grown one asked, so each is Yes half the time; the two lives are one
+// set for acrossBanks (above), which steps aside whole when another bank has told of either. No animal and no seed is asked about with the
+// person's life beside it (pass OO, the fix round): the lesson says that a cat is all grown up, so Will the kitten grow into a grown-up?
+// would be fairly answered Yes. Will the baby grow into a cat? stays, and is No.
+function oo4YesNo3(rng) { const yn = yesNo(rng);
+  if (rng() < 0.5) { const alive = rng() < 0.5; const t = alive ? pick(rng, OO4_GROWS)[0] : pick(rng, OO4_TOYS); const grow = rng() < 0.5; const answer = alive === grow ? 'Yes' : 'No'; const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    const fact = alive ? 'is a living thing, and it grows bigger' : 'is not a living thing, and it stays the same size';
+    const would = grow ? (wrong === 'Yes' ? 'grows' : 'does not grow') : (wrong === 'Yes' ? 'stays the same size' : 'does not stay the same size');
+    return { type: 'choice', story: null, prompt: grow ? `Does ${oo4The(t)} grow?` : `Does ${oo4The(t)} stay the same size?`, choices: yn, answer, aboutWords: [`oo4 yesno grows ${t}`], ...(alive ? acrossBanks('yesno', ['into', 'from', 'told'], [`life ${t}`]) : {}),
+      explain: `${answer}. ${oo4TheCap(t)} ${fact}.`, visual: { kind: 'life', show: t }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${oo4The(t)} ${would}, but it ${grow ? (alive ? 'is a living thing, and it grows' : 'is not a living thing') : alive ? 'grows bigger' : 'does not grow'}.` } }, alsoRight: [] }; }
+  const r = pick(rng, OO4_GROWS); const two = [r, pick(rng, OO4_GROWS.filter((x) => x !== r && (r[0] === 'baby' || x[0] !== 'baby')))]; const ask = rng() < 0.5 ? two[0] : two[1]; const yes = ask === r; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story: null, prompt: `Will ${oo4The(r[0])} grow into ${oo4A(ask[1])}?`, choices: yn, answer, aboutWords: [`oo4 yesno into ${r[0]}`], ...acrossBanks('yesno', ['into', 'from', 'told'], [`life ${r[0]}`], two.map((x) => `life ${x[0]}`)),
+    explain: `${answer}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[0] }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(r[0])} does not grow into ${oo4A(ask[1])}, but every ${OO4_NAME[r[1]]} was ${oo4A(r[0])} once.` : `would mean ${oo4The(r[0])} grows into ${oo4A(ask[1])}, but it grows into ${oo4A(r[1])}.` } }, alsoRight: [] }; }
+
+// How living things change (pre-K 4): four lives in order, and the cat and the dog, which look like their grown-ups from the start.
+export const OO4_STEP_SAY = { 'egg.chick': 'A chick hatches from the egg.', 'chick.hen': 'The chick grows, and it becomes a hen.', 'leafegg.caterpillar': 'A caterpillar hatches from the tiny egg.', 'caterpillar.chrysalis': 'The caterpillar becomes a chrysalis.',
+  'chrysalis.butterfly': 'A butterfly comes out of the chrysalis.', 'seed.sprout': 'A sprout comes up from the seed.', 'sprout.sunflower': 'The sprout grows into a sunflower.', 'baby-b.child-b': 'The baby grows into a child.', 'child-b.grownup-b': 'The child grows into a grown-up.',
+  'grownup-b.elder-b': 'The grown-up gets older, year after year.' };
+const OO4_STEPS = Object.keys(OO4_STEP_SAY).map((k) => k.split('.'));
+const OO4_WHOSE = { hen: 'a hen\'s', sunflower: 'a sunflower\'s', person: 'a person\'s' };
+// What comes right after the egg? What comes right before the hen? The step asked about above, and three tiles: the answer, the other steps
+// of that life, and in a life of three steps one from another life. That one comes from the lives these banks ask, so no drawing is only
+// ever a wrong one, and a hen's life and a butterfly's, which both start with an egg, never share a screen. A step with one on
+// each side is asked twice as often as the first or the last, since a child who knows two steps stand side by side, and not which way before
+// and after go, is right every time about an end. Keyed by the two steps, and by the one shown, so no two banks show one picture in a round.
+function oo4Beside(rng, before) { const pool = OO4_STEPS.flatMap((st) => { const L = OO4_LIVES[oo4LifeOf(st[0])]; const both = before ? st[1] !== L[L.length - 1] : st[0] !== L[0]; return both ? [st, st] : [st]; }); const st = pick(rng, pool); const [x, ans] = before ? [st[1], st[0]] : st; const life = oo4LifeOf(x); const L = OO4_LIVES[life]; const at = (t) => L.indexOf(t);
+  const own = L.filter((t) => t !== x && t !== ans); const far = Object.keys(OO4_WHOSE).filter((k) => k !== life); const alien = own.length < 2 ? pick(rng, OO4_LIVES[pick(rng, far)]) : null; const others = alien ? [...own, alien] : own;
+  const why = (t) => (t === alien ? `is in ${OO4_WHOSE[oo4LifeOf(t)]} life, not in this one.` : before ? (at(t) > at(x) ? `comes after ${oo4The(x)}.` : `comes before ${oo4The(x)}, but not right before it.`) : at(t) < at(x) ? `comes before ${oo4The(x)}.` : `comes later, not right after ${oo4The(x)}.`);
+  return { type: 'choice', story: null, prompt: `What comes right ${before ? 'before' : 'after'} ${oo4The(x)}?`, choices: shuffle(rng, [ans, ...others].map(oo4Tile)), answer: oo4Tile(ans), aboutWords: [`oo4 step ${st.join('.')}`], ...acrossBanks(before ? 'before' : 'next', ['yesno', before ? 'next' : 'before', 'young'], [`step ${st.join('.')}`, `at ${x}`]),
+    explain: `${oo4TheCap(ans)}. ${OO4_STEP_SAY[st.join('.')]}`, visual: { kind: 'life', show: x }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((t) => [oo4Tile(t), { name: oo4TheCap(t), why: why(t) }])), alsoRight: [] }; }
+// Two steps of one life that come one before the other, for which one comes first and does the chick come before the hen. An egg and its hen,
+// a seed and its sunflower, and a tiny egg and its butterfly are left out, since a hen lays eggs, a sunflower makes seeds and a butterfly
+// lays eggs, so either could be said to come first.
+export const OO4_PAIRS = [...OO4_STEPS, ['leafegg', 'chrysalis'], ['caterpillar', 'butterfly'], ['baby-b', 'grownup-b'], ['kitten', 'cat'], ['puppy', 'dog']];
+// What is said first where two steps are set side by side, so neither is taken for the other's mother or grandpa.
+const OO4_ONE_LIFE = 'These two are from one life.';
+// Which one comes first? Which one comes later? Two steps of one life, each asked half the time. Keyed by the two.
+function oo4First(rng) { const [x, y] = pick(rng, OO4_PAIRS); const first = rng() < 0.5; const a = oo4Tile(first ? x : y); const b = oo4Tile(first ? y : x);
+  return { type: 'choice', story: OO4_ONE_LIFE, prompt: first ? 'Which one comes first?' : 'Which one comes later?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [`oo4 step ${x}.${y}`], ...acrossBanks('first', ['yesno'], [`step ${x}.${y}`]),
+    explain: first ? `${oo4TheCap(x)}. ${oo4TheCap(x)} comes first, and ${oo4The(y)} comes later.` : `${oo4TheCap(y)}. ${oo4TheCap(y)} comes later, after ${oo4The(x)}.`, visual: null, explainVisual: null,
+    whyNot: { [b]: first ? { name: oo4TheCap(y), why: `comes later, after ${oo4The(x)}.` } : { name: oo4TheCap(x), why: `comes first, before ${oo4The(y)}.` } }, alsoRight: [] }; }
+// Which picture shows the butterfly when it was young? Which picture shows the caterpillar when it is all grown up? Six lives, each asked
+// both ways, among the young (or the grown) of two others. Keyed by the life.
+export const OO4_YOUNG = [['chick', 'hen'], ['caterpillar', 'butterfly'], ['sprout', 'sunflower'], ['baby-b', 'grownup-b'], ['kitten', 'cat'], ['puppy', 'dog']];
+function oo4Young(rng) { const r = pick(rng, OO4_YOUNG); const others = oo4Two(rng, OO4_YOUNG, r); const young = rng() < 0.5; const [i, j] = young ? [0, 1] : [1, 0]; const a = oo4Tile(r[i]);
+  return { type: 'choice', story: null, prompt: young ? `Which picture shows ${oo4The(r[1])} when ${oo4It(r[1])} was young?` : `Which picture shows ${oo4The(r[0])} when ${oo4It(r[0])} is all grown up?`, choices: shuffle(rng, [a, ...others.map((x) => oo4Tile(x[i]))]), answer: a, aboutWords: [`oo4 young ${r[0]}`], ...acrossBanks('young', ['next', 'before'], [`at ${r[j]}`]),
+    explain: r[0] === 'caterpillar' ? `${oo4TheCap(r[i])}. The caterpillar becomes a chrysalis, and then a butterfly.` : `${oo4TheCap(r[i])}. ${oo4GrowInto(r)}`, visual: { kind: 'life', show: r[j] }, explainVisual: null,
+    whyNot: Object.fromEntries(others.map((x) => [oo4Tile(x[i]), { name: oo4TheCap(x[i]), why: young ? `${x[0] === 'caterpillar' ? 'becomes' : 'grows into'} ${oo4A(x[1])}, and this is ${oo4A(r[1])}.` : `was ${oo4A(x[0])} when ${oo4It(x[1])} was young, and this is ${oo4A(r[0])}.` }])), alsoRight: [] }; }
+// Yes or no (pre-K 4), two kinds half the time each. Does the chick come before the hen? the two steps drawn side by side, either one on the
+// left, and asked either way round, so each pair is Yes half the time, after These two are from one life. (pass OO, the fix round: with no
+// such word first, a mother hen comes before her chick and a grown-up before her baby, so Yes was a fair answer). Does the kitten look a lot like a cat? Does the caterpillar look very
+// different from a butterfly? two that look like their grown-ups and two that do not, each asked both ways.
+const OO4_LOOKS = [['kitten', 'cat', true], ['puppy', 'dog', true], ['caterpillar', 'butterfly', false], ['seed', 'sunflower', false]];
+function oo4YesNo4(rng) { const yn = yesNo(rng);
+  if (rng() < 0.5) { const p = pick(rng, OO4_PAIRS); const yes = rng() < 0.5; const [x, y] = yes ? p : [p[1], p[0]]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: OO4_ONE_LIFE, prompt: `Does ${oo4The(x)} come before ${oo4The(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno before ${p.join('.')}`], ...acrossBanks('yesno', ['next', 'before', 'first'], [`step ${p.join('.')}`]),
+      explain: `${answer}. ${oo4TheCap(p[0])} comes first, and ${oo4The(p[1])} comes later.`, visual: { kind: 'life', show: `row.${shuffle(rng, p).join('.')}` }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(x)} does not come before ${oo4The(y)}, but ${oo4The(x)} comes first.` : `would mean ${oo4The(x)} comes before ${oo4The(y)}, but it comes later.` } }, alsoRight: [] }; }
+  const [x, y, alike] = pick(rng, OO4_LOOKS); const like = rng() < 0.5; const yes = like === alike; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const fact = alike ? `${oo4The(x)} looks a lot like ${oo4A(y)}, only smaller` : `${oo4The(x)} looks very different from ${oo4A(y)}`;
+  // what the picture shows instead, its size left out where the wrong answer's own words are long, so the reason keeps to eighteen words
+  const shown = !alike ? 'it looks very different' : (like ? 'it looks like one' : 'it looks like one, only smaller');
+  const would = `${oo4The(x)} ${yes ? 'does not look' : 'looks'} ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}`;
+  return { type: 'choice', story: null, prompt: `Does ${oo4The(x)} look ${like ? 'a lot like' : 'very different from'} ${oo4A(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno looks ${x}`],
+    explain: `${answer}. ${oo4Cap(fact)}.`, visual: { kind: 'life', show: `row.${x}.${y}` }, explainVisual: null,
+    whyNot: { [wrong]: { name: wrong, why: `would mean ${would}, but ${shown}.` } }, alsoRight: [] }; }
+Object.assign(GENERATORS, {
+  'p3-grow-into': (rng) => oo4Into(rng), 'p3-grow-from': (rng) => oo4From(rng), 'p3-grow-who': (rng) => oo4Who(rng), 'p3-grow-told': (rng) => oo4Told(rng), 'p3-grow-yesno': (rng) => oo4YesNo3(rng),
+  'p4-life-next': (rng) => oo4Beside(rng, false), 'p4-life-before': (rng) => oo4Beside(rng, true), 'p4-life-first': (rng) => oo4First(rng), 'p4-life-young': (rng) => oo4Young(rng), 'p4-life-yesno': (rng) => oo4YesNo4(rng),
+});
+// ---- Caring for plants and animals, and what living things need (pass OO, engineer EA5: Care for a living thing, pre-K 3, and What living
+// things need, pre-K 4; TEA's 2027 recommendations, VI.C.3; the lead's brief, engineer EA5's words). In plain terms: a dog, a cat, a rabbit
+// and a potted plant that live with people and need their help, each drawn with what it has and what it lacks (a full or an empty bowl, wet
+// or dry soil); and a dog, a bird, a bear, a child and a plant with the needs they share, water, food, air and shelter, or water, light and
+// air. Every picture is laid out here (oo5Scene), the screen only drawing what it lists, and every answer is read from what a picture shows
+// (oo5Facts) and the tables below, never written per question. A token names a picture (needs:dog.nofood):
+//   plant.dry, plant.wet, plant.pour, plant.sun      the potted plant: drooping in dry soil, standing tall in wet soil, being watered, in the sun
+//   dog.full, dog.nofood, dog.nowater, dog.sleepy    a pet by its orange food bowl and its blue water bowl (both full when it is sleepy)
+//   dog.awake, dog.asleep, dog.eating, dog.pet       a pet alone: awake, asleep, eating from its bowl, or petted by a soft hand
+//   bird.drink, bear.eat, child.air, bird.home       an animal or a child meeting one need
+//   jug, scoop, bed, wash                            what we bring a pet or a plant, and washing our hands
+//   water, food, air, light                          the needs, one picture each, the same in every question
+//   nest, den, doghouse, house                       a shelter with nobody in it
+//   rock, block, ball, toycar, toydog, teddy         things that are not living
+//   row.dog.water.food.gap.doghouse                  a row: who it is, then the needs it has, a dashed empty space where one is missing
+//   set.bear.plant.rock, set.dog.water.block         three things side by side, a need among them where a line sets one beside a thing
+// No picture shows an animal or a child hungry, hurt or thin: a need is an empty bowl, a dry pot or an empty space in a row.
+export const OO5_PETS = ['dog', 'cat', 'rabbit'];
+export const OO5_WILD = ['dog', 'bird', 'bear', 'child'];
+const OO5_BOWLS = { full: { food: true, water: true }, nofood: { food: false, water: true }, nowater: { food: true, water: false }, sleepy: { food: true, water: true } };
+const OO5_ALONE = ['awake', 'asleep', 'eating', 'pet'];
+const OO5_MEETS = { drink: 'water', eat: 'food', air: 'air', home: 'shelter' };
+const OO5_PLANT = ['dry', 'wet', 'pour', 'sun'];
+const OO5_CARE = ['jug', 'scoop', 'bed', 'wash'];
+const OO5_NEEDS = ['water', 'food', 'air', 'light'];
+// Whose shelter each one is, and what no living thing's needs are met by: a toy and a rock need none of them.
+export const OO5_SHELTER = { bird: 'nest', bear: 'den', dog: 'doghouse', child: 'house' };
+export const OO5_TOYS = ['toydog', 'teddy', 'ball'];
+// The block stands where a ball stood for pre-K 4 (pass OO, the fix round): a play ball is pumped full of air, so a ball needs no air is
+// false as a child hears it. The ball stays one of pre-K 3's toys, of which only food and water are said.
+export const OO5_NOT_LIVING = ['rock', 'block', 'toycar'];
+const OO5_SHELTERS = Object.values(OO5_SHELTER);
+const OO5_THINGS = [...OO5_CARE, ...OO5_NEEDS, ...OO5_SHELTERS, 'rock', 'block', 'ball', 'toycar', 'toydog', 'teddy'];
+// The needs of each one in a row, in the order the row shows them: an animal's or a child's four, its own shelter last, and a plant's three.
+export const oo5NeedsOf = (x) => (x === 'plant' ? ['water', 'light', 'air'] : Object.keys(OO5_SHELTER).includes(x) ? ['water', 'food', 'air', OO5_SHELTER[x]] : null);
+// A token read, or null for one the screen does not draw (a name every object has, such as constructor, is no token).
+const oo5Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+export const oo5Read = (token) => { const s = String(token); if (OO5_THINGS.includes(s)) return { kind: 'thing', t: s };
+  const [who, ...rest] = s.split('.'); const how = rest.join('.');
+  if (who === 'plant' && OO5_PLANT.includes(how)) return { kind: 'plant', who, how };
+  if (OO5_PETS.includes(who) && oo5Has(OO5_BOWLS, how)) return { kind: 'bowls', who, how, ...OO5_BOWLS[how] };
+  if ((OO5_PETS.includes(who) || OO5_WILD.includes(who)) && how === 'awake') return { kind: 'alone', who, how };
+  if (OO5_PETS.includes(who) && OO5_ALONE.includes(how)) return { kind: 'alone', who, how };
+  if (OO5_WILD.includes(who) && oo5Has(OO5_MEETS, how)) return { kind: 'meets', who, how, need: OO5_MEETS[how] };
+  if (who === 'row') { const [x, ...cells] = rest; const all = oo5NeedsOf(x); if (!all || cells.length !== all.length || !cells.every((c, i) => c === all[i] || c === 'gap')) return null;
+    return { kind: 'row', who: x, cells, has: cells.filter((c) => c !== 'gap'), missing: all.filter((c, i) => cells[i] === 'gap') }; }
+  if (who === 'set' && rest.length === 3 && rest.every((x) => x === 'plant' || OO5_WILD.includes(x) || OO5_NEEDS.includes(x) || OO5_NOT_LIVING.includes(x))) return { kind: 'set', things: rest };
+  return null; };
+export const oo5Of = (c) => { const m = /^needs:([a-z.-]+)$/.exec(String(c)); return m && oo5Read(m[1]) ? m[1] : null; };
+// What a picture shows, in the lessons' words, which every bank and the rules test read.
+export const oo5Facts = (token) => { const s = oo5Read(token); if (!s) return null;
+  if (s.kind === 'plant') return { ...s, soil: s.how === 'dry' ? 'dry' : 'wet', tall: s.how !== 'dry', eats: false, needsAny: true, thirsty: s.how === 'dry' };
+  if (s.kind === 'bowls') return { ...s, asleep: false, sleepy: s.how === 'sleepy', wants: s.how === 'sleepy' ? 'bed' : !s.food ? 'scoop' : !s.water ? 'jug' : null, eats: true, needsAny: true };
+  if (s.kind === 'alone') return { ...s, petNow: s.how === 'awake' || s.how === 'pet', eats: true, needsAny: true };
+  if (s.kind === 'meets') return { ...s, eats: true, needsAny: true };
+  if (s.kind === 'thing') return { ...s, shelterOf: Object.keys(OO5_SHELTER).find((x) => OO5_SHELTER[x] === s.t) || null, eats: false, needsAny: false };
+  return s; };
+// The pieces of a picture, in drawing order, each with its place. A scene is 140 wide and 100 high (a pet eating 124), a thing, a plant or an
+// animal alone 100 by 100, a row or a set
+// one cell of 100 a thing. The floor is at 84 in every one, so a thing never floats in one picture and stands in the next.
+// No tile tells its answer by its ground or its width (pass OO's screen read: the living things stood on a floor and the toys on plain
+// paper, and the pet that eats was a wide tile beside a square one, so a child was right with no idea of what lives or who is busy). A toy
+// of pre-K 3 always stands in the same room as the pets; and beside gives a question's answer tiles, so a rock, a block or a toy car next to
+// a living thing stands on the ground too, while next to the needs, which are plain, it is plain, and the tiles of one question are all as
+// wide as its widest.
+const OO5_FLOOR = 84;
+const OO5_STANDS = { ball: 53, toydog: 47, teddy: 50, toycar: 57, block: 50, rock: 58 };   // the middle of each, so its foot is on the floor
+const OO5_ROW_K = { 4: 0.92, 5: 0.84 };   // a row of four or five drawn a little smaller, with air between its things and inside its frame
+const oo5Cell = (t, x) => (t === 'gap' ? { what: 'gap', at: [x, 50] } : t === 'plant' ? { what: 'plant', at: [x, OO5_FLOOR], how: 'wet' } : OO5_WILD.includes(t) ? { what: 'who', who: t, pose: 'awake', at: [x, OO5_FLOOR] } : { what: t, at: [x, 50] });
+export const oo5Scene = (token, beside = null) => { const own = oo5Lay(token, beside); const all = own && beside ? beside.map((c) => oo5Lay(oo5Of(c), beside)).filter(Boolean) : []; const w = own ? Math.max(own.w, ...all.map((x) => x.w)) : 0;
+  return own && w > own.w ? { ...own, w, pieces: own.pieces.map((p) => ({ ...p, at: [p.at[0] + (w - own.w) / 2, p.at[1]] })) } : own; };
+// One picture laid out at its own width; beside is null for a lesson's or a question's own picture.
+function oo5Lay(token, beside) { const s = oo5Read(token); if (!s) return null; const out = (w, back, pieces) => ({ w, h: 100, back, pieces, token });
+  const F = OO5_FLOOR;
+  if (s.kind === 'thing') { const stands = OO5_TOYS.includes(s.t) || (OO5_NOT_LIVING.includes(s.t) && (beside || []).some((c) => ['plant', 'alone'].includes((oo5Read(oo5Of(c)) || {}).kind)));
+    return stands ? out(100, 'room', [{ what: s.t, at: [50, OO5_STANDS[s.t]] }]) : out(100, OO5_SHELTERS.includes(s.t) ? 'grass' : 'plain', [{ what: s.t, at: [50, 50] }]); }
+  if (s.kind === 'plant') return s.how === 'pour' ? out(140, 'room', [{ what: 'plant', at: [52, F], how: 'wet' }, { what: 'can', at: [100, 34] }])
+    : s.how === 'sun' ? out(140, 'grass', [{ what: 'sunlight', at: [112, 24], to: [58, 40] }, { what: 'plant', at: [52, F], how: 'wet' }]) : out(100, 'room', [{ what: 'plant', at: [50, F], how: s.how }]);
+  if (s.kind === 'bowls') return out(140, 'room', [{ what: 'who', who: s.who, pose: s.how === 'sleepy' ? 'sleepy' : 'awake', at: [40, F - 8] }, { what: 'bowl', of: 'food', full: s.food, at: [92, F + 6] }, { what: 'bowl', of: 'water', full: s.water, at: [121, F + 6] }]);
+  if (s.kind === 'alone') return s.how === 'eating' ? out(124, 'room', [{ what: 'who', who: s.who, pose: 'down', at: [46, F] }, { what: 'bowl', of: 'food', full: true, at: [94, F + 4] }])
+    : s.how === 'pet' ? out(140, 'room', [{ what: 'who', who: s.who, pose: 'awake', at: [66, F] }, { what: 'hand', at: [58, 42] }]) : out(100, s.who === 'bear' || s.who === 'bird' ? 'grass' : 'room', [{ what: 'who', who: s.who, pose: s.how, at: [s.who === 'child' || s.who === 'bird' ? 50 : 46, F] }]);
+  if (s.kind === 'meets') { const x = s.who; if (s.how === 'home') return out(140, 'grass', [{ what: OO5_SHELTER[x], at: [70, 50], big: true, in: x }]);
+    const pose = x === 'child' ? s.how : s.how === 'air' ? 'awake' : 'down'; const at = [s.how === 'air' && x !== 'child' ? 48 : 54, F];
+    return out(140, x === 'dog' || x === 'child' ? 'room' : 'grass', [{ what: 'who', who: x, pose, at }, ...(s.how === 'air' ? [{ what: 'breath', at: x === 'child' ? [84, 46] : [100, F - (x === 'bird' ? 33 : 40)] }] : x === 'child' ? [] : s.how === 'drink' ? [x === 'dog' ? { what: 'bowl', of: 'water', full: true, at: [102, F + 4] } : { what: 'pool', at: [106, F + 6] }] : [x === 'dog' ? { what: 'bowl', of: 'food', full: true, at: [102, F + 4] } : { what: 'berries', at: [106, F + 2] }])]); }
+  const cells = s.kind === 'row' ? [s.who, ...s.cells] : s.things;
+  return { ...out(cells.length * 100, 'plain', cells.map((t, i) => oo5Cell(t, i * 100 + 50))), cells: cells.length, row: s.kind === 'row', k: OO5_ROW_K[cells.length] || 1 }; }
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader).
+const OO5_NAMED = { jug: 'the water', scoop: 'the food', bed: 'the soft bed', wash: 'two hands washing with soap', water: 'the water', food: 'the food', air: 'the air', light: 'the light', nest: 'the nest', den: 'the den', doghouse: 'the doghouse', house: 'the house',
+  rock: 'the rock', block: 'the block', ball: 'the ball', toycar: 'the toy car', toydog: 'the toy dog', teddy: 'the teddy bear', plant: 'the plant', gap: 'an empty space' };
+export const oo5Name = (t) => OO5_NAMED[t] || `the ${t}`;
+const oo5List = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+export const oo5Said = (c) => { const tok = oo5Of(c); if (!tok) return null; const s = oo5Read(tok); const T = s.who ? oo5Name(s.who) : null;
+  if (s.kind === 'thing') return oo5Name(s.t);
+  if (s.kind === 'plant') return { dry: 'the dry plant, drooping', wet: 'the plant, standing up tall in wet soil', pour: 'the plant getting water', sun: 'the plant in the light of the sun' }[s.how];
+  if (s.kind === 'bowls') return { full: `${T} with both bowls full`, nofood: `${T} with an empty food bowl`, nowater: `${T} with an empty water bowl`, sleepy: `${T}, sleepy, with both bowls full` }[s.how];
+  if (s.kind === 'alone') return { awake: s.who === 'child' ? T : `${T}, awake`, asleep: `${T}, asleep`, eating: `${T}, eating`, pet: `a soft hand petting ${T}` }[s.how];
+  if (s.kind === 'meets') return { drink: `${T} drinking water`, eat: `${T} eating food`, air: `${T} breathing in air`, home: s.who === 'child' ? 'the child at home, in a house' : `${T} in its ${OO5_SHELTER[s.who]}` }[s.how];
+  if (s.kind === 'row') return `${T}, with ${oo5List(s.cells.map(oo5Name))}`;
+  return oo5List(s.things.map(oo5Name)); };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO5_HEARD = { dog: 'dogs?', cat: 'cats?', rabbit: 'rabbits?', bird: 'birds?', bear: 'bears?', child: 'child|children', plant: 'plants?', jug: 'water', scoop: 'food', bed: 'bed', wash: 'wash', water: 'water', food: 'food', air: 'air', light: 'light',
+  nest: 'nest', den: 'den', doghouse: 'doghouse', house: 'house', rock: 'rocks?', block: 'blocks?', ball: 'balls?', toycar: 'toy cars?', toydog: 'toy dog', teddy: 'teddy bears?' };
+export const oo5Heard = (w) => OO5_HEARD[w] || null;
+export const oo5Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo5Read(v.show) : null; if (!s) return [];
+  if (s.kind === 'thing') return [s.t]; if (s.kind === 'plant') return s.how === 'sun' ? ['plant', 'light'] : s.how === 'pour' ? ['plant', 'water'] : ['plant'];
+  if (s.kind === 'meets') return [s.who, s.how === 'home' ? OO5_SHELTER[s.who] : s.need]; if (s.kind === 'row') return [s.who, ...s.has]; if (s.kind === 'set') return s.things; return [s.who]; };
+
+// The banks. Every reason after a wrong tap says what the tapped one shows or is for, in the lesson's own words, and never names the
+// answer while two or more choices are still open. The yes or no steps aside for a fact another bank has told, a whole balanced set at a
+// time, and the others for it (acrossBanks, above).
+const OO5_P3 = ['need', 'gentle', 'which', 'told']; const OO5_P4 = ['give', 'missing', 'three', 'shelter'];
+const oo5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo5T = (t) => `needs:${t}`;
+const oo5Yes = (yes, say) => `${yes ? 'Yes' : 'No'}. ${say}`;
+const oo5Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'needs', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// What does the dog need now? (pre-K 3) A pet by its two bowls, one empty or both full and the pet sleepy, or the plant in dry soil. The
+// water, the food and the soft bed, each right about a third of the time (the water, with one row more, a little lighter, since a longer
+// round never asks a row twice). Keyed by who and by what it needs.
+export const OO5_NEED_ROWS = [...OO5_PETS.map((x) => [`${x}.nowater`, 'jug', 0.9]), ['plant.dry', 'jug', 0.9], ...OO5_PETS.map((x) => [`${x}.nofood`, 'scoop', 4 / 3]), ...OO5_PETS.map((x) => [`${x}.sleepy`, 'bed', 4 / 3])].map(([show, ans, w]) => ({ show, ans, w }));
+const oo5Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+const OO5_NEED_SAY = { jug: 'The water bowl is empty.', scoop: 'The food bowl is empty.' };
+const oo5NeedSay = (who, t) => (who === 'plant' ? 'The soil is dry, and the plant droops.' : t === 'bed' ? `The ${who} is sleepy, and both bowls are full.` : OO5_NEED_SAY[t]);
+const oo5NeedWhy = (t, who) => (who === 'plant' ? { scoop: 'is for a pet. A plant does not eat.', bed: 'is for a pet. A plant does not sleep in a bed.' }[t]
+  : { jug: 'is for the water bowl, and the water bowl is full.', scoop: 'is for the food bowl, and the food bowl is full.', bed: `is for a sleepy pet, and the ${who} is awake.` }[t]);
+function oo5Need(rng) { const r = oo5Weighed(rng, OO5_NEED_ROWS); const who = r.show.split('.')[0];
+  return oo5Ask(rng, { prompt: `What does the ${who} need now?`, show: r.show, answer: oo5T(r.ans), key: `oo5 need ${who} ${r.ans}`, across: acrossBanks('need', ['yesno'], [`shows ${r.show}`]),
+    explain: `${oo5Cap(oo5Name(r.ans))}. ${oo5NeedSay(who, r.ans)}`,
+    wrong: ['jug', 'scoop', 'bed'].filter((t) => t !== r.ans).map((t) => [oo5T(t), oo5Cap(oo5Name(t)), oo5NeedWhy(t, who)]) }); }
+// Which cat can we pet, if a grown-up says yes? Which cat do we leave alone now? (pre-K 3) The same pet awake, and asleep or eating; each
+// asked half the time, so neither picture is right more often. Keyed by the way asked and the pet.
+function oo5Gentle(rng) { const who = pick(rng, OO5_PETS); const busy = pick(rng, ['asleep', 'eating']); const pet = rng() < 0.5; const a = `${who}.${pet ? 'awake' : busy}`; const b = `${who}.${pet ? busy : 'awake'}`;
+  const sayBusy = busy === 'asleep' ? `The ${who} is asleep, so let it sleep.` : `The ${who} is eating, so let it eat.`;
+  return oo5Ask(rng, { prompt: pet ? `Which ${who} can we pet, if a grown-up says yes?` : `Which ${who} do we leave alone now?`, answer: oo5T(a), key: `oo5 gentle ${pet ? 'pet' : 'leave'} ${who}`, across: {},
+    explain: pet ? `The ${who} is awake. Pet it with a soft hand.` : sayBusy,
+    wrong: [pet ? [oo5T(b), `The ${who}`, busy === 'asleep' ? 'is asleep, so let it sleep.' : 'is eating, and we never pet it while it eats.'] : [oo5T(b), `The ${who}`, 'is awake, so we can pet it with a soft hand, if a grown-up says yes.']] }); }
+// Which one needs food or water? Which one needs no food and no water? (pre-K 3) A pet or the plant beside a toy, each asked half the time.
+// Keyed by the way asked and the right one.
+const OO5_LIVE3 = [...OO5_PETS.map((x) => `${x}.awake`), 'plant.wet'];
+const oo5LiveSay = (tok) => (tok === 'plant.wet' ? 'A plant needs water.' : `A ${tok.split('.')[0]} needs food and water.`);
+function oo5Which(rng) { const live = pick(rng, OO5_LIVE3); const toy = pick(rng, OO5_TOYS); const yes = rng() < 0.5; const L = oo5Cap(oo5Name(live.split('.')[0])); const T = oo5Cap(oo5Name(toy));
+  return oo5Ask(rng, { prompt: yes ? 'Which one needs food or water?' : 'Which one needs no food and no water?', answer: oo5T(yes ? live : toy), key: `oo5 which ${yes ? live : toy}`, across: acrossBanks('which', ['yesno'], [`shows ${yes ? live : toy}`]),
+    explain: yes ? `${L}. ${oo5LiveSay(live)}` : `${T}. It is a toy, so it does not eat or drink.`,
+    wrong: [yes ? [oo5T(toy), T, 'is a toy, so it does not eat or drink.'] : [oo5T(live), L, live === 'plant.wet' ? 'needs water to stand up tall.' : 'eats food, and it drinks water.']] }); }
+// Yes or no (pre-K 3), three kinds a third of the time each: does the plant need water now, or is its soil wet, under a dry or a wet plant;
+// does the pet need food (water) now, under one empty bowl, the food bowl or the water bowl; and does this need food or water, or is this a
+// toy, under a pet awake or a toy (never the plant in wet soil: the lesson says that it needs no water now, so No would be a fair answer to
+// does this need food or water; pass OO, the fix round). Two questions and two pictures each time, either asked and either drawn, so every picture and every
+// question is Yes half the time, and a child who only looks, or only listens, is right half the time.
+function oo5YesNo3(rng) { const k = Math.floor(rng() * 3); const yn = (o) => oo5Ask(rng, { ...o, across: acrossBanks('yesno', OO5_P3, [`shows ${o.show}`], o.set.map((t) => `shows ${t}`)) });
+  if (k === 0) { const show = pick(rng, ['plant.dry', 'plant.wet']); const dry = show === 'plant.dry'; const need = rng() < 0.5; const yes = need === dry;
+    return yn({ prompt: need ? 'Does the plant need water now?' : 'Is the soil in the pot wet?', show, yes, key: `oo5 yesno plant ${need ? 'need' : 'soil'} ${show}`, set: ['plant.dry', 'plant.wet'], explain: `${yes ? 'Yes' : 'No'}. ${dry ? 'The soil is dry, and the plant droops.' : 'The soil is wet, and the plant stands up tall.'}`,
+      why: need ? (yes ? 'would mean the plant has water, but its soil is dry.' : 'would mean the plant is dry, but its soil is wet.') : yes ? 'would mean the soil is dry, but it is wet, and the plant stands up tall.' : 'would mean the soil is wet, but it is dry, and the plant droops.' }); }
+  if (k === 1) { const who = pick(rng, OO5_PETS); const ask = pick(rng, ['food', 'water']); const gone = pick(rng, ['food', 'water']); const yes = ask === gone; const show = `${who}.no${gone}`;
+    return yn({ prompt: `Does the ${who} need ${ask} now?`, show, yes, key: `oo5 yesno ${who} ${ask}`, set: [`${who}.nofood`, `${who}.nowater`], explain: yes ? `Yes. The ${ask} bowl is empty.` : `No. The ${ask} bowl is full.`,
+      why: yes ? `would mean the ${who} has ${ask}, but the ${ask} bowl is empty.` : `would mean the ${who} has no ${ask}, but the ${ask} bowl is full.` }); }
+  const live = `${pick(rng, OO5_PETS)}.awake`; const toy = pick(rng, OO5_TOYS); const need = rng() < 0.5; const show = rng() < 0.5 ? live : toy; const alive = show === live; const yes = need === alive; const name = oo5Name(show.split('.')[0]).slice(4);
+  return yn({ prompt: need ? 'Does this need food or water?' : 'Is this a toy to play with?', show, yes, key: `oo5 yesno ${need ? 'this' : 'toy'} ${show}`, set: [live, toy], explain: oo5Yes(yes, alive ? oo5LiveSay(show) : `A ${name} is a toy, so it does not eat or drink.`),
+    why: need ? (yes ? `would mean it needs no food and no water, but a ${name} needs both.` : `would mean it needs food or water, but a ${name} is a toy.`) : yes ? 'would mean this is no toy to play with, but it does not eat or drink.' : `would mean this is a toy to play with, but a ${name} needs food and water.` }); }
+// Listen. The dog eats all its food. Which picture shows the food bowl now? (pre-K 3) What care does, and what comes round again: a bowl
+// filled or emptied, a plant watered or not, the picture after what is heard beside the one before it. Every story has its way back, so each
+// picture is right as often as it is shown. Keyed by who, what and which way.
+export const OO5_TOLD = [
+  { who: 'plant', story: 'Listen. Laila and her mom water the plant and wait.', ask: 'the plant', now: 'plant.wet', was: 'plant.dry', say: 'The plant got water, so it stands up tall.', other: 'The dry plant', why: 'droops, but this plant got water.', w: 2 },
+  { who: 'plant', story: 'Listen. Nobody waters the plant for many days.', ask: 'the plant', now: 'plant.dry', was: 'plant.wet', say: 'With no water, the soil gets dry, and the plant droops.', other: 'The tall plant', why: 'has wet soil, but this plant got no water.', w: 2 },
+  ...OO5_PETS.flatMap((who) => [
+    { who, story: `Listen. Laila's mom puts food in the ${who}'s bowl.`, ask: 'the food bowl', now: `${who}.full`, was: `${who}.nofood`, say: 'The food bowl is full now.', why: 'has an empty food bowl, but Mom put food in it.' },
+    { who, story: `Listen. The ${who} eats all its food.`, ask: 'the food bowl', now: `${who}.nofood`, was: `${who}.full`, say: 'The food is all gone, so the food bowl is empty.', why: `has food in the bowl, but this ${who} ate it all.` },
+    { who, story: `Listen. Nasir puts clean water in the ${who}'s bowl.`, ask: 'the water bowl', now: `${who}.full`, was: `${who}.nowater`, say: 'The water bowl is full now.', why: 'has an empty water bowl, but Nasir put clean water in it.' },
+    { who, story: `Listen. The ${who} drinks all its water.`, ask: 'the water bowl', now: `${who}.nowater`, was: `${who}.full`, say: 'The water is all gone, so the water bowl is empty.', why: `has water in the bowl, but this ${who} drank it all.` }]),
+];
+function oo5Told(rng) { const r = oo5Weighed(rng, OO5_TOLD);
+  return oo5Ask(rng, { story: r.story, prompt: `Which picture shows ${r.ask} now?`, answer: oo5T(r.now), key: `oo5 told ${r.who} ${r.ask} ${r.now}`, across: acrossBanks('told', ['yesno'], [`shows ${r.now}`]),
+    explain: r.say, wrong: [[oo5T(r.was), r.other || 'This picture', r.why]] }); }
+// Which one does the dog need, to live and grow? Which one can the dog live without? (pre-K 4) What a need is, asked both ways: one who
+// lives, and two tiles, a need of its and a thing that is no need, a rock, a block or a toy car; either is asked half the time, so no tile
+// and no picture is right more often, and a child must hear which way is asked. Two tiles and never three, since the one unlike the other
+// two would give the answer to a child who heard nothing. Shelter is left out here, since a dog without a doghouse lives. Two rows more
+// ask what the sun gives the plant and what its roots drink up, over the light and the water. Keyed by who and the way asked. (Until pass
+// OO's fix round this bank asked what a picture showed an animal doing, eating or drinking, which the picture alone answered 9 times in 10.)
+export const OO5_GIVE_WHO = ['dog', 'bird', 'bear', 'child', 'plant'];
+const OO5_SHELTER_SAY = { nest: 'A nest is a shelter for a bird and its eggs.', den: 'A den is a shelter for a bear.', doghouse: 'A doghouse is a shelter for a dog.', house: 'A house is a shelter for people.' };
+const OO5_SUN_ASK = { light: ['What does the sun give the plant?', 'A plant makes its own food with light.', 'comes from the sun, and it shines on the leaves.'], water: ['What do the roots of the plant drink up?', 'The roots drink up water from the soil.', 'comes up from the soil, and the roots drink it.'] };
+function oo5Give(rng) { const at = Math.floor(rng() * (OO5_GIVE_WHO.length + 1)); const who = OO5_GIVE_WHO[at] || 'plant'; const N = (t) => oo5Cap(oo5Name(t));
+  if (at === OO5_GIVE_WHO.length) { const need = pick(rng, ['light', 'water']); const other = need === 'light' ? 'water' : 'light'; const [prompt, say] = OO5_SUN_ASK[need];
+    return oo5Ask(rng, { prompt, show: 'plant.sun', answer: oo5T(need), key: `oo5 give sun ${need}`, across: {}, explain: `${N(need)}. ${say}`, wrong: [[oo5T(other), N(other), OO5_SUN_ASK[other][2]]] }); }
+  const need = pick(rng, oo5NeedsOf(who).filter((t) => !OO5_SHELTERS.includes(t))); const thing = pick(rng, OO5_NOT_LIVING); const needs = rng() < 0.5; const no = `is not a need, and a ${who} can live without it.`;
+  return oo5Ask(rng, { prompt: needs ? `Which one does the ${who} need, to live and grow?` : `Which one can the ${who} live without?`, show: who === 'plant' ? 'plant.wet' : `${who}.awake`, answer: oo5T(needs ? need : thing), key: `oo5 give ${who} ${needs ? 'need' : 'without'}`, across: acrossBanks('give', ['yesno'], [`living ${who}`]),
+    explain: needs ? `${N(need)}. A ${who} needs ${need} to live and grow.` : `${N(thing)}. ${N(thing)} ${no}`,
+    wrong: [needs ? [oo5T(thing), N(thing), no] : [oo5T(need), N(need), `is a need, and a ${who} must have it to live and grow.`]] }); }
+// Which need of the dog is missing? (pre-K 4) A row of what it has, with a dashed empty space for one need. The tiles are the need that is
+// missing and two others: two the row has already, or, three times in ten, one of those and one thing that is no need of its (a block for an
+// animal, food from outside for a plant, which makes its own), so no tile wins by being on the screen (with the thing there every time, the
+// water was right 43.5 times in 100 whenever a child chose it). Keyed by who and what is missing.
+export const OO5_MISSING_ROWS = ['dog', 'bird', 'bear', 'plant'].flatMap((who) => oo5NeedsOf(who).map((need) => ({ who, need, w: who === 'plant' ? 4 / 3 : 1 })));
+export const oo5Row = (who, gone) => `row.${who}.${oo5NeedsOf(who).map((t) => (t === gone ? 'gap' : t)).join('.')}`;
+function oo5Missing(rng) { const r = oo5Weighed(rng, OO5_MISSING_ROWS); const has = shuffle(rng, oo5NeedsOf(r.who).filter((t) => t !== r.need)); const not = r.who === 'plant' ? 'food' : 'block';
+  const foil = (t) => [oo5T(t), oo5Cap(oo5Name(t)), 'is in the row, so it is not missing.'];
+  return oo5Ask(rng, { prompt: `Which need of the ${r.who} is missing?`, show: oo5Row(r.who, r.need), answer: oo5T(r.need), key: `oo5 missing ${r.who} ${r.need}`, across: acrossBanks('missing', ['yesno'], [`row ${r.who}`]),
+    explain: `${oo5Cap(oo5Name(r.need))}. A ${r.who} needs ${oo5List(oo5NeedsOf(r.who).map((t) => (OO5_SHELTERS.includes(t) ? 'shelter' : t)))}.`,
+    wrong: [foil(has[0]), rng() < 0.7 ? foil(has[1]) : [oo5T(not), oo5Cap(oo5Name(not)), r.who === 'plant' ? 'is what a plant makes for itself.' : `is not a need, and a ${r.who} can live without it.`]] }); }
+// Which one? (pre-K 4) One animal, one plant and one thing that is not living, any of the three asked, so each is right a third of the
+// times it is shown. Each is asked for in two ways (eats, drinks with its mouth; makes its own food, drinks with its roots; needs nothing,
+// is not living), since a later round leaves out the words of the two rounds before it, and a tile with more ways than the others would come
+// up more often. Keyed by the way asked and the animal or the thing.
+const OO5_THREE_ASK = {
+  animal: { eat: 'Which one needs to eat food?', mouth: 'Which one drinks with its mouth?' },
+  plant: { light: 'Which one uses light to make its own food?', roots: 'Which one drinks up water with its roots?' },
+  thing: { none: 'Which one needs no water, no food and no air?', still: 'Which one is not living?' },
+};
+const OO5_THREE_WHY = {
+  animal: { light: 'eats its food. It does not make its own.', roots: 'drinks with its mouth. It has no roots.', none: 'needs water, food and air.', still: 'is living. It needs water, food and air.' },
+  plant: { eat: 'does not eat. It makes its own food.', mouth: 'drinks up water with its roots.', none: 'needs water, light and air.', still: 'is living. It needs water, light and air.' },
+  thing: { eat: 'does not eat, and it does not drink.', mouth: 'is not living, so it does not drink.', light: 'does not make food, and it does not need food.', roots: 'does not drink, and it has no roots.' },
+};
+// What the voice says after the right tap, by the way asked; n is the animal's or the thing's word.
+const OO5_THREE_SAY = { eat: (n) => `A ${n} needs to eat food to live and grow.`, mouth: (n) => `A ${n} drinks with its mouth.`, light: () => 'A plant makes its own food with light.', roots: () => 'Its roots drink up water from the soil.', none: (n) => `A ${n} is not living, so it needs no water, no food and no air.`, still: (n) => `A ${n} is not living, so it needs no water, no food and no air.` };
+function oo5Three(rng) {
+  const animal = pick(rng, ['dog', 'bird', 'bear']); const thing = pick(rng, OO5_NOT_LIVING); const is = pick(rng, ['animal', 'plant', 'thing']); const ask = pick(rng, Object.keys(OO5_THREE_ASK[is]));
+  const tok = { animal: `${animal}.awake`, plant: 'plant.wet', thing }; const nm = { animal, plant: 'plant', thing }; const N = (k) => oo5Cap(oo5Name(nm[k]));
+  return oo5Ask(rng, { prompt: OO5_THREE_ASK[is][ask], answer: oo5T(tok[is]), key: `oo5 three ${ask} ${is === 'plant' ? '' : nm[is]}`.trim(), across: acrossBanks('three', ['yesno'], [`living ${nm[is]}`]),
+    explain: `${N(is)}. ${OO5_THREE_SAY[ask](oo5Name(nm[is]).slice(4))}`,
+    wrong: ['animal', 'plant', 'thing'].filter((k) => k !== is).map((k) => [oo5T(tok[k]), N(k), OO5_THREE_WHY[k][ask]]) });
+}
+// Whose shelter is this? Which one is the bear's shelter? What keeps the bear safe and dry? (pre-K 4) A shelter and three who might live
+// there, or one of them and three shelters, asked for by its name or by what it does (a nest, an open cup, keeps the bird's eggs safe, and
+// nothing dry). A dog and a child never stand in one question, since many dogs live in a house with people; each is in half the questions,
+// where the bird and the bear are in all, so each is asked for a little less often, or a longer round, which never asks a row twice, would
+// come to them too often. Keyed by the way asked and whose.
+const OO5_LIVES = { bird: 'builds a nest for its eggs.', bear: 'sleeps in a den in the winter.', dog: 'can rest in a doghouse.', child: 'lives in a home, with people.' };
+const OO5_FOR = { nest: 'is for a bird and its eggs.', den: 'is just right for a bear.', doghouse: 'is just right for a dog.', house: 'is for people.' };
+export const OO5_SHELTER_SETS = [['bird', 'bear', 'dog'], ['bird', 'bear', 'child']];
+function oo5Shelter(rng) { const set = pick(rng, OO5_SHELTER_SETS); const who = oo5Weighed(rng, set.map((x) => ({ x, w: x === set[2] ? 0.75 : 1 }))).x; const whose = rng() < 0.5; const named = rng() < 0.5; const home = OO5_SHELTER[who]; const foils = set.filter((x) => x !== who);
+  return oo5Ask(rng, { prompt: whose ? 'Whose shelter is this?' : named ? `Which one is the ${who}'s shelter?` : who === 'bird' ? 'What keeps the bird\'s eggs safe?' : `What keeps the ${who} safe and dry?`, show: whose ? home : `${who}.awake`, answer: oo5T(whose ? `${who}.awake` : home), key: `oo5 shelter ${whose ? 'whose' : 'which'} ${who}`, across: acrossBanks('shelter', ['yesno'], [`shelter ${home}`]),
+    explain: `${oo5Cap(oo5Name(whose ? who : home))}. ${OO5_SHELTER_SAY[home]}`, wrong: foils.map((x) => (whose ? [oo5T(`${x}.awake`), oo5Cap(oo5Name(x)), OO5_LIVES[x]] : [oo5T(OO5_SHELTER[x]), oo5Cap(oo5Name(OO5_SHELTER[x])), OO5_FOR[OO5_SHELTER[x]]])) }); }
+// Yes or no (pre-K 4), two kinds half the time each. Does this need water and air, or is this a shelter, under an animal or a shelter, either
+// asked under either, so each picture and each question is Yes half the time and a child must hear which is asked (pass OO, the fix round:
+// under a ball or a bear the picture alone told it 84 times in 100). The things that are neither, a rock, a block and a toy car, are left to
+// the give and the three banks, since both questions under them are always No; and the plant, the child, the house and the nest are left out, since a
+// house has water in it, the nest is drawn with eggs in it, which are living, and is a plant a shelter is a silly question. Then does the bird have all its needs here, or is one missing, under a
+// full row or one with an empty space, each Yes half the time. The plant's are asked by name and never counted, since kindergarten's What a
+// plant needs adds nutrients and space.
+function oo5YesNo4(rng) { const yn = (o) => oo5Ask(rng, { ...o, across: acrossBanks('yesno', OO5_P4, o.says, o.set) }); const yes = rng() < 0.5;
+  if (rng() < 0.5) { const who = pick(rng, ['dog', 'bird', 'bear']); const home = pick(rng, ['den', 'doghouse']); const alive = rng() < 0.5; const need = alive === yes; const n = alive ? who : home; const fact = alive ? `living ${who}` : `shelter ${home}`;
+    return yn({ prompt: need ? 'Does this need water and air?' : 'Is this a shelter?', show: alive ? `${who}.awake` : home, yes, key: `oo5 yesno ${need ? 'living' : 'shelter'} ${n}`, says: [fact], set: [`living ${who}`, `shelter ${home}`],
+      explain: need ? (yes ? `Yes. A ${n} needs water and air to live and grow.` : `No. A ${n} is not living, so it needs no water and no air.`) : yes ? `Yes. ${OO5_SHELTER_SAY[home]}` : `No. A ${n} is an animal, not a place to live.`,
+      why: need ? (yes ? `would mean it needs no water and no air, but a ${n} is living.` : `would mean it needs water and air, but a ${n} is not living.`) : yes ? `would mean this is no shelter, but the ${n} is a safe place to live.` : `would mean this is a shelter, but a ${n} is an animal.` }); }
+  const who = pick(rng, ['dog', 'bird', 'bear', 'plant']); const all = oo5NeedsOf(who); const gone = pick(rng, all); const word = OO5_SHELTERS.includes(gone) ? 'shelter' : gone; const askAll = rng() < 0.5; const full = askAll === yes;
+  return yn({ prompt: askAll ? (who === 'plant' ? 'Does the plant have water, light and air here?' : `Does the ${who} have all four needs here?`) : `Is a need of the ${who} missing here?`, show: oo5Row(who, full ? null : gone), yes, key: `oo5 yesno row ${askAll ? 'all' : 'missing'} ${who}`, says: [`row ${who}`], set: [`row ${who}`],
+    explain: oo5Yes(yes, full ? `${oo5Cap(oo5List(all.map((t) => (OO5_SHELTERS.includes(t) ? 'shelter' : t))))} are all here.` : `The ${word} is missing.`),
+    why: full ? `would mean a need of the ${who} is missing, but the row has no empty space.` : `would mean all the needs of the ${who} are here, but the row has an empty space.` }); }
+Object.assign(GENERATORS, {
+  'p3-care-need': (rng) => oo5Need(rng), 'p3-care-gentle': (rng) => oo5Gentle(rng), 'p3-care-which': (rng) => oo5Which(rng), 'p3-care-yesno': (rng) => oo5YesNo3(rng), 'p3-care-told': (rng) => oo5Told(rng),
+  'p4-need-give': (rng) => oo5Give(rng), 'p4-need-missing': (rng) => oo5Missing(rng), 'p4-need-three': (rng) => oo5Three(rng), 'p4-need-shelter': (rng) => oo5Shelter(rng), 'p4-need-yesno': (rng) => oo5YesNo4(rng),
+});
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// Rocks, soil, sand and water (pre-K 3), and What the Earth gives us (pre-K 4): pass OO, engineer EB1. The two lessons of the 2027
+// recommendations' VI.D.1 share this block. In plain terms: the picture names what it shows (earth:soil is dry soil in a clear tub,
+// earth:tip.sand is sand pouring from a tipped pail, earth:wall is a wall of rocks), oo6Facts reads what is true of it, and every question
+// is made from those facts, so the picture, the answer and the words can never disagree. All the tubs are one tub, so only what is inside
+// tells them apart.
+export const OO6_DRY = ['rock', 'soil', 'sand', 'water'];
+const OO6_WET = { soil: 'mud', sand: 'wetsand', rock: 'wetrock' };
+const OO6_TUBS = [...OO6_DRY, ...Object.values(OO6_WET)];
+const OO6_TIPS = ['water', 'sand', 'rock'];
+// The uses of pre-K 4, two a material: what it is for, by the tub it is made from (a castle needs wet sand, a soft landing dry sand).
+export const OO6_USE = { wall: 'rock', step: 'rock', garden: 'soil', pot: 'soil', castle: 'wetsand', landing: 'sand', wash: 'water', drink: 'water' };
+const OO6_USES = Object.keys(OO6_USE);
+// What went wrong (pass OO, round one's fixes; What the Earth gives us): the wrong one at a job, drawn, so a child sees why it is wrong. A
+// wall of sand the rain washed low, a step of soil gone to mud, a flower pot the water runs out of, a slide that ends on hard rock, and
+// dirty hands. A token (fail.wall) names one alone; one line of up to four pictures is written with a plus sign between them
+// (fail.wall+rock+wall: what went wrong, what is better, and the good one).
+export const OO6_FAILS = ['wall', 'step', 'pot', 'slide', 'hands'];
+const oo6Base = (t) => (t === 'mud' ? 'soil' : t === 'wetsand' ? 'sand' : t === 'wetrock' ? 'rock' : t);
+// A token read, or null for one the screen does not draw.
+export const oo6Read = (token) => { const s = String(token); const p = s.split('.');
+  if (OO6_TUBS.includes(s)) return { kind: 'tub', t: s };
+  if (p[0] === 'tip' && p.length === 2 && OO6_TIPS.includes(p[1])) return { kind: 'tip', t: p[1] };
+  if (OO6_USES.includes(s)) return { kind: 'use', t: s }; if (s === 'puddle') return { kind: 'puddle', t: s };
+  if (s === 'set.rock.soil.sand.water') return { kind: 'set', things: [...OO6_DRY] };
+  if (p[0] === 'fail' && p.length === 2 && OO6_FAILS.includes(p[1])) return { kind: 'fail', t: s };
+  if (s.includes('+')) { const things = s.split('+'); const one = (x) => { const r = x.includes('+') ? null : oo6Read(x); return r && r.kind !== 'set' && r.kind !== 'tip'; }; return things.length < 5 && things.every(one) ? { kind: 'row', things } : null; }
+  return null; };
+export const oo6Of = (c) => { const m = /^earth:([a-z.+]+)$/.exec(String(c)); return m && oo6Read(m[1]) ? m[1] : null; };
+// What a picture shows, in the lessons' words, which every bank and the rules test read.
+export const oo6Facts = (token) => { const s = oo6Read(token); if (!s) return null;
+  if (s.kind === 'use') return { ...s, from: OO6_USE[s.t], of: oo6Base(OO6_USE[s.t]) };
+  if (s.kind === 'tub' || s.kind === 'tip') { const of = oo6Base(s.t); return { ...s, of, wet: s.t !== of || of === 'water', hard: of === 'rock', crumbly: s.t === 'soil', grains: of === 'sand', pours: s.t === 'water' || s.t === 'sand', onePiece: of === 'rock' }; }
+  return s; };
+// The pieces of a picture, each with its place: a tub or a use 100 by 100, a tipped pail 140 wide, the four tubs in a row 400; a line of pictures
+// is its own pictures side by side (boxes), 100 each.
+export const oo6Scene = (token) => { const s = oo6Read(token); if (!s) return null; const out = (w, back, pieces) => ({ w, h: 100, back, pieces, token });
+  if (s.kind === 'set') return { ...out(400, 'plain', s.things.map((t, i) => ({ what: 'tub', of: t, at: [i * 100 + 50, 88] }))), cells: 4 };
+  if (s.kind === 'tub') return out(100, 'plain', [{ what: 'tub', of: s.t, at: [50, 88] }]);
+  if (s.kind === 'tip') return out(140, 'plain', [{ what: 'tip', of: s.t, at: [44, 34] }]);
+  if (s.kind === 'row') return { ...out(s.things.length * 100, 'plain', []), boxes: s.things.map(oo6Scene) };
+  return out(100, ['wall', 'step', 'garden', 'landing', 'castle', 'puddle', 'fail.wall', 'fail.step', 'fail.slide'].includes(s.t) ? 'grass' : 'plain', [{ what: s.t, at: [50, 50] }]); };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader). A use is said as what we do, so it answers "What do
+// we use this for?" and never names what it is made from. The landing's name holds no comma, since a reason puts one after a name that does
+// ("A soft, dry landing, needs something deep"; round two's reader RDB, its M5).
+const OO6_NAMED = { rock: 'the rock', soil: 'the soil', sand: 'the sand', water: 'the water', mud: 'the mud', wetsand: 'the wet sand', wetrock: 'the wet rock',
+  wall: 'building a wall', step: 'making a step', garden: 'growing carrots', pot: 'growing a flower', castle: 'making a sandcastle', landing: 'a soft and dry landing', wash: 'washing our hands', drink: 'having a drink', puddle: 'a muddy puddle',
+  'fail.wall': 'a wall of sand, washed away by the rain', 'fail.step': 'a step of soil, turned to mud', 'fail.pot': 'a flower pot, with the water running out', 'fail.slide': 'a slide that ends on hard rock', 'fail.hands': 'dirty hands' };
+export const oo6Name = (t) => OO6_NAMED[t] || String(t);
+export const oo6Said = (c) => { const tok = oo6Of(c); if (!tok) return null; const s = oo6Read(tok);
+  if (s.kind === 'set') return 'the rock, the soil, the sand and the water'; if (s.kind === 'tip') return s.t === 'rock' ? 'the rock, coming out of a pail in one piece' : `the ${s.t}, pouring from a pail`;
+  if (s.kind === 'row') { const xs = s.things.map(oo6Name); return `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; }
+  return oo6Name(s.t); };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO6_HEARD = { rock: 'rocks?', soil: 'soil', sand: 'sand', water: 'water', mud: 'mud', wetsand: 'wet sand', wetrock: 'wet rock', wall: 'walls?', step: 'steps?', garden: 'carrots?', pot: 'flowers?', castle: 'castles?', landing: 'slide', wash: 'wash|washes|washing', drink: 'drink', puddle: 'puddle', 'fail.wall': 'washed it away', 'fail.step': 'turned to mud', 'fail.pot': 'pot', 'fail.slide': 'slide', 'fail.hands': 'dirty' };
+export const oo6Heard = (w) => OO6_HEARD[w] || null;
+export const oo6Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo6Read(v.show) : null; return !s ? [] : s.things ? s.things : [s.t]; };
+
+// The question maker of both lessons. Every reason after a wrong tap says what is true of the tapped one, in the lesson's own words, and
+// never names the answer while two choices are still open. The banks hold each other's facts back in a round (acrossBanks, above), the
+// yes or no a whole balanced set at a time.
+const oo6Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo6T = (t) => `earth:${t}`;
+const oo6Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'earth', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const oo6Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+// Soil and sand never stand together where a question asks how one feels, since dry sand crumbles and soil has grains too.
+export const OO6_SETS = [['soil', 'rock', 'water'], ['sand', 'rock', 'water']];
+const OO6_APART = [['rock', 'soil'], ['rock', 'sand'], ['rock', 'water'], ['soil', 'water'], ['sand', 'water']];
+
+// A bank of Rocks, soil, sand and water also says which one its card names, and Which one is the soil? steps aside for it (round one's fixes),
+// so "The soil. It feels crumbly." is never the card just before "Which one is the soil?" while the round has another to ask.
+const oo6Names = (me, others, says, t) => { const a = acrossBanks(me, others, says); return { ...a, saysFirstOf: [...a.saysFirstOf, `${me}: names ${t}`] }; };
+// Which one is the soil? (pre-K 3) Three tubs, any of the three asked, so each is right a third of the times it is shown: three of the four
+// dry ones, or a wet one beside the dry ones. Keyed by the name asked.
+export const OO6_WHICH_SETS = [...OO6_DRY.map((out) => OO6_DRY.filter((t) => t !== out).map((t) => [t, t])), [['soil', 'dry soil'], ['mud', 'mud'], ['sand', 'dry sand']], [['sand', 'dry sand'], ['wetsand', 'wet sand'], ['soil', 'dry soil']], [['mud', 'mud'], ['wetsand', 'wet sand'], ['water', 'water']]];
+const OO6_LOOK = { rock: 'one gray piece', soil: 'brown and dry', sand: 'pale and dry', water: 'clear', mud: 'dark brown and wet', wetsand: 'tan and wet' };
+// The mud and the wet sand are asked a little less often than the dry ones: the other banks name them least, so a longer round, stepping aside
+// for every name a card has said, would lean to them.
+function oo6Which(rng) { const set = pick(rng, OO6_WHICH_SETS); const { t, word } = oo6Weighed(rng, set.map(([x, y]) => ({ t: x, word: y, w: x === 'mud' || x === 'wetsand' ? 0.75 : 1 })));
+  return oo6Ask(rng, { prompt: `Which one is the ${word}?`, answer: oo6T(t), key: `oo6 which ${word}`, across: { ...acrossBanks('which', ['yesno'], [`is ${t}`]), asksFirstOf: ['yesno', 'touch', 'pour', 'told'].map((b) => `${b}: ${b === 'yesno' ? 'is' : 'names'} ${t}`) },
+    explain: `${oo6Cap(oo6Name(t))}. It is ${OO6_LOOK[t]}.`, wrong: set.filter(([x]) => x !== t).map(([x]) => [oo6T(x), oo6Cap(oo6Name(x)), `is ${OO6_LOOK[x]}.`]) }); }
+// Which one feels hard? Cyrus closes his eyes and touches one; what is he touching? (pre-K 3) How each one feels, asked two ways and told
+// once, over soil or sand with the rock and the water. Keyed by the way asked and the one.
+export const OO6_FEEL = {
+  rock: ['Which one feels hard?', 'Which one stays the same when we squeeze it?', 'It is hard, and it stays the same when he squeezes it.', 'It feels hard, and it stays the same when we squeeze it.'],
+  soil: ['Which one feels crumbly?', 'Which one breaks into crumbs when we squeeze it?', 'It is dry, and it breaks into crumbs when he squeezes it.', 'It feels crumbly, and it breaks into crumbs.'],
+  sand: ['Which one feels like tiny grains?', 'Which one is made of tiny grains?', 'It is dry, and he feels lots of tiny grains.', 'It is made of lots of tiny grains.'],
+  water: ['Which one feels wet?', 'Which one drips from our fingers?', 'It is wet, and it drips from his fingers.', 'It feels wet, and it drips.'] };
+const OO6_FEEL_NOT = { rock: { soil: 'is hard, so it does not break into crumbs.', sand: 'is one big, hard piece.', water: 'is dry and hard.' }, soil: { rock: 'is soft, and it breaks into crumbs.', water: 'is dry and crumbly.' },
+  sand: { rock: 'is soft and loose.', water: 'is dry, and it is made of grains.' }, water: { rock: 'is wet, and it runs through our fingers.', soil: 'is wet, and it has no crumbs.', sand: 'is wet, and it has no grains.' } };
+function oo6Touch(rng) { const set = pick(rng, OO6_SETS); const t = pick(rng, set); const way = Math.floor(rng() * 3); const told = way === 2;
+  return oo6Ask(rng, { story: told ? `Listen. Cyrus closes his eyes and touches one. ${OO6_FEEL[t][2]}` : null, prompt: told ? 'What is he touching?' : OO6_FEEL[t][way], answer: oo6T(t), key: `oo6 touch ${way} ${t}`, across: oo6Names('touch', ['yesno'], [`feel ${t}`], t),
+    explain: `${oo6Cap(oo6Name(t))}. ${OO6_FEEL[t][3]}`, wrong: set.filter((x) => x !== t).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_FEEL_NOT[x][t]]) }); }
+// Which one pours from the pail? Which one comes out in one piece? (pre-K 3) Water or dry sand beside the rock, in their tubs or coming out
+// of a tipped pail, each way asked half the time. Soil is left out, since dry soil half pours. Keyed by the way asked and the picture.
+const OO6_POUR_ASK = { pour: ['Which one pours?', 'Which one pours from a pail?'], one: ['Which one does not pour?', 'Which one comes out of a pail in one piece?'] };
+const OO6_POUR_SAY = { water: 'Water pours, and it splashes.', sand: 'Dry sand pours, a little like water.', rock: 'A rock does not pour. It stays in one piece.' };
+function oo6Pour(rng) { const m = pick(rng, ['water', 'sand']); const pre = rng() < 0.5 ? '' : 'tip.'; const pour = rng() < 0.5; const way = Math.floor(rng() * 2); const a = pour ? m : 'rock'; const b = pour ? 'rock' : m;
+  return oo6Ask(rng, { prompt: OO6_POUR_ASK[pour ? 'pour' : 'one'][way], answer: oo6T(pre + a), key: `oo6 pour ${way} ${pre}${a}`, across: oo6Names('pour', ['yesno'], [`pour ${a}`], a),
+    explain: `${oo6Cap(oo6Name(a))}. ${OO6_POUR_SAY[a]}`, wrong: [[oo6T(pre + b), oo6Cap(oo6Name(b)), pour ? 'stays in one piece, so it does not pour.' : b === 'sand' ? 'pours out, a little like water.' : 'pours out, and it splashes.']] }); }
+// Listen. Cyrus pours water on the soil. Which picture shows the soil now? (pre-K 3) What water does, and what the sun does after it, the
+// picture after what is heard beside the one before it. Every story has its way back, so each picture is right as often as it is shown.
+// In a third of them nothing changes (the sun on dry sand, more rain on mud), so a child who always taps the one that is new, without
+// listening for the sun or the rain, is right two times in three, never every time. Keyed by the one, the way and the story.
+export const OO6_TOLD = Object.entries(OO6_WET).flatMap(([t, w]) => { const wet = t === 'soil' ? 'mud' : `wet ${t}`;
+  const got = { soil: 'Water and soil make mud.', sand: 'The sand is wet now, so it sticks together.', rock: 'The rock is wet and shiny now, and it is still hard.' }[t];
+  return [[`Listen. Cyrus pours water on the ${t}.`, w, t, got, `The dry ${t}`, 'has no water on it.'], [`Listen. Rain falls on the ${t}.`, w, t, got, `The dry ${t}`, 'has no rain on it.'],
+    [`Listen. The sun shines on the ${wet} all day.`, t, w, `The ${t} is dry now. The warm sun dried it.`, `The ${wet}`, `has water ${t === 'soil' ? 'in' : 'on'} it, but the sun shines all day.`], [`Listen. No rain falls on the ${wet} for many days.`, t, w, `The ${t} is dry now. No rain fell on it.`, `The ${wet}`, `has water ${t === 'soil' ? 'in' : 'on'} it, but no rain falls.`],
+    [`Listen. The sun shines on the dry ${t} all day.`, t, w, `The ${t} was dry already, so it is still dry.`, `The ${wet}`, `has water ${t === 'soil' ? 'in' : 'on'} it, but no rain fell.`], [`Listen. More rain falls on the ${wet}.`, w, t, `The ${t === 'soil' ? 'mud' : t} was wet already, so it is still wet.`, `The dry ${t}`, 'has no rain on it.']]
+    .map(([story, now, was, say, other, why], i) => ({ t, story, now, was, say, other, why, i })); });
+function oo6Told(rng) { const r = pick(rng, OO6_TOLD);
+  return oo6Ask(rng, { story: r.story, prompt: `Which picture shows the ${r.t} now?`, answer: oo6T(r.now), key: `oo6 told ${r.t} ${r.i}`, across: oo6Names('told', ['yesno'], [`is ${r.now}`], r.now), explain: r.say, wrong: [[oo6T(r.was), r.other, r.why]] }); }
+// Yes or no (pre-K 3), three kinds: is this sand (its name, or wet or dry); how does this feel; does this pour. Two tubs and two questions
+// each time, either asked and either drawn, so every picture and every question is Yes half the time, and a child who only looks, or only
+// listens, is right half the time.
+const OO6_AN = { rock: 'a rock', soil: 'soil', sand: 'sand', water: 'water', mud: 'muddy soil', wetsand: 'wet sand' };
+const OO6_YN_FEEL = { rock: ['Does this feel hard?', 'feels hard'], soil: ['Does this feel crumbly?', 'feels crumbly'], sand: ['Does this feel like tiny grains?', 'feels like tiny grains'], water: ['Does this feel wet?', 'feels wet'] };
+// What a No tapped for a Yes would mean, by the one felt.
+const OO6_YN_FELT = { rock: 'would mean a rock feels soft, but it stays the same when we squeeze it.', soil: 'would mean soil does not feel crumbly, but it breaks into crumbs.', sand: 'would mean sand has no grains, but it is made of them.', water: 'would mean water feels dry, but it drips from our fingers.' };
+function oo6YesNo3(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o, key: `oo6 yesno ${o.prompt} ${o.show}`, explain: `${o.yes ? 'Yes' : 'No'}. ${o.explain}`, across: acrossBanks('yesno', ['which', 'touch', 'pour', 'told'], o.says, o.set) });
+  if (k < 0.4) { const dry = rng() < 0.6; const set = dry ? shuffle(rng, OO6_DRY).slice(0, 2) : pick(rng, [['soil', 'mud'], ['sand', 'wetsand']]); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show; const word = (t) => (dry || t === 'mud' || t === 'wetsand' ? OO6_AN[t] : `dry ${t}`);
+    return yn({ prompt: `Is this ${word(ask)}?`, show, yes, says: [`is ${show}`], set: set.map((t) => `is ${t}`), explain: `This is ${word(show)}. It is ${OO6_LOOK[show]}.`,
+      why: yes ? `would mean this is not ${word(ask)}, but it is ${OO6_LOOK[show]}, like ${word(ask)}.` : `would mean this is ${word(ask)}, but it is ${OO6_LOOK[show]}, like ${word(show)}.` }); }
+  if (k < 0.8) { const set = pick(rng, OO6_APART); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show;
+    // Asked whether it feels wet, the reason speaks of wet and dry; asked of water, of what water does.
+    // Water is never said to feel wet where grains or crumbs are asked about, since wet sand is wet and grainy too (round two's RDB, C6).
+    const runs = !yes && show === 'water' ? (ask === 'sand' ? 'has no grains' : 'runs through our fingers') : null;
+    const but = ask === 'water' ? `this ${show} is dry` : runs ? `water ${runs}` : `${OO6_AN[show]} ${OO6_YN_FEEL[show][1]}`;
+    return yn({ prompt: OO6_YN_FEEL[ask][0], show, yes, says: [`feel ${show}`], set: set.map((t) => `feel ${t}`), explain: !yes && ask === 'water' ? `This is ${OO6_AN[show]}. It is dry.` : runs ? `This is water. It ${runs}.` : `This is ${OO6_AN[show]}. It ${OO6_YN_FEEL[show][1]}.`,
+      why: yes ? OO6_YN_FELT[show] : `would mean it ${OO6_YN_FEEL[ask][1]}, but ${but}.` }); }
+  const m = pick(rng, ['water', 'sand']); const pour = rng() < 0.5; const show = pick(rng, [m, 'rock']); const yes = pour === (show !== 'rock');
+  return yn({ prompt: pour ? 'Does this pour?' : 'Does this stay in one piece?', show, yes, says: [`pour ${show}`], set: [`pour ${m}`, 'pour rock'], explain: OO6_POUR_SAY[show],
+    why: show === 'rock' ? (pour ? 'would mean a rock pours, but it stays in one piece.' : 'would mean a rock pours, but it is one hard piece.') : pour ? `would mean ${show} does not pour, but it pours from a pail.` : `would mean ${show} is one piece, but it pours.` }); }
+
+// The uses, in words: how the two ways of asking put it (which one would we, and would we ... this), what makes the material right for it,
+// and what a use needs, for a reason after a wrong tap.
+export const OO6_USE_ASK = {
+  wall: { which: 'Which one would we build a strong wall with?', yn: 'Would we build a strong wall with this?', doing: 'build a wall with it', good: 'Rock is hard and strong.', needs: 'needs something hard and strong.' },
+  step: { which: 'Which one would we make a step with?', yn: 'Would we make a step with this?', doing: 'make a step with it', good: 'Rock stays hard, even in the rain.', needs: 'needs something hard to stand on.' },
+  garden: { which: 'Which one would we grow carrots in?', yn: 'Would we grow carrots in this?', doing: 'grow carrots in it', good: 'Soil is crumbly, so roots can push through it.', needs: 'needs something crumbly that holds water for the roots.' },
+  pot: { which: 'Which one would we grow a flower in?', yn: 'Would we grow a flower in this?', doing: 'grow a flower in it', good: 'Soil holds water for the roots.', needs: 'needs something soft and crumbly that holds water.' },
+  castle: { which: 'Which one would we pack in a pail to make a castle?', yn: 'Would we pack this in a pail to make a castle?', doing: 'pack it in a pail', good: 'Wet sand sticks together.', needs: 'needs tiny grains that stick together.' },
+  landing: { which: 'Which one would we put under a slide, for a soft, dry landing?', yn: 'Would we put this under a slide, for a soft, dry landing?', doing: 'put it under a slide', good: 'Deep, dry sand is soft.', needs: 'needs something deep, dry and soft.' },
+  wash: { which: 'Which one would we wash our hands with?', yn: 'Would we wash our hands with this?', doing: 'wash our hands with it', good: 'Water washes dirt away.', needs: 'needs something wet that washes dirt away.' },
+  drink: { which: 'Which one would we drink when a grown-up tells us it is clean?', yn: 'Would we ask a grown-up for a drink of this?', doing: 'drink it', good: 'Clean water is for drinking, and a grown-up tells us which water is clean.', needs: 'needs something clean and wet.' } };
+// Why the tapped material is wrong for a use, by the material.
+const OO6_USE_NOT = {
+  rock: { garden: 'is hard, so roots cannot push through it.', pot: 'is hard, so water runs off it.', castle: 'is one hard piece, so it never sticks together.', landing: 'is hard, and a landing needs something soft.', wash: 'is hard and dry. It does not wash dirt away.', drink: 'is hard. Nobody can drink it.' },
+  soil: { wall: 'is soft and crumbly, not hard and strong.', step: 'is crumbly, and it turns to mud in the rain.', wash: 'would make our hands dirty.', drink: 'is dirt, and we never drink it.' },
+  sand: { wall: 'is made of tiny grains, so rain can wash it away.', step: 'is loose, so our feet sink into it.', wash: 'is full of grains. It does not wash dirt away.', drink: 'is full of grains. Nobody can drink it.' },
+  water: { wall: 'runs and drips, so a wall never stands up.', step: 'splashes. Nobody can stand on it.', garden: 'runs and drips, so roots cannot hold on to it.', pot: 'runs and drips, so roots cannot hold on to it.', castle: 'runs and drips, so it never sticks together.', landing: 'is wet, and this landing needs something dry.' } };
+const OO6_BUT = { rock: 'rock is one hard piece', soil: 'soil is soft, crumbly dirt', sand: 'sand is loose, dry grains', wetsand: 'wet sand is full of grains', water: 'water runs and drips' };
+const OO6_4 = ['use', 'why', 'like', 'for', 'yesno']; const oo6Four = (me, says, set) => acrossBanks(me, OO6_4.filter((b) => b !== me), says, set);
+// The fact of what a material is like that each use rests on, by its place in OO6_LIKE: a wall needs what is hard and strong, a step what stays
+// hard in the rain. Every bank that names a use says this fact too, so the round, which holds back what an earlier card has told, never deals
+// "Which one is hard and strong?" straight after "Building a wall. Rock is hard and strong." while it has another to ask.
+const OO6_FACT = { wall: 0, step: 1, garden: 0, pot: 1, castle: 0, landing: 1, wash: 0, drink: 1 };
+const oo6Shares = (u) => [`use ${u}`, `like ${oo6Base(OO6_USE[u])} ${OO6_FACT[u]}`];
+// Which one would we build a strong wall with? (pre-K 4) A use named, three tubs. The castle's sand is wet. Keyed by the use.
+// Which of a set's three is asked. Soil and sand stand in one set each, the rock and the water in both, and a longer round never asks one
+// question twice, so with each asked alike it would lean to soil (right 43 times in 100 it was shown in a triple dose); these weights even it.
+// In the like bank the water is asked a little less, since it runs and drips is told by the fewest other cards and is left for last.
+const OO6_ASKED = { use: { soil: 0.6, sand: 0.75, rock: 1.03, water: 0.95 }, like: { soil: 1, sand: 1, rock: 1, water: 0.88 } };
+const oo6Asked = (rng, set, bank) => oo6Weighed(rng, set.map((x) => ({ x, w: OO6_ASKED[bank][x] }))).x;
+function oo6Use(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng, set, 'use'); const u = pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of)); const tub = (t) => (t === 'sand' ? (of === 'sand' ? OO6_USE[u] : pick(rng, ['sand', 'wetsand'])) : t); const a = tub(of);
+  return oo6Ask(rng, { prompt: OO6_USE_ASK[u].which, answer: oo6T(a), key: `oo6 use ${u}`, across: oo6Four('use', oo6Shares(u)), explain: `${oo6Cap(oo6Name(a))}. ${OO6_USE_ASK[u].good}`,
+    wrong: set.filter((x) => x !== of).map((x) => { const t = tub(x); return [oo6T(t), oo6Cap(oo6Name(t)), OO6_USE_NOT[x][u].replace('is loose', t === 'wetsand' ? 'is soft' : 'is loose')]; }) }); }
+// Three uses that may stand together, either of two sets, with one use of each material in it: water helps carrots and flowers grow and wets
+// the sand for a castle, so a use of water stands only with a use of rock and the soft landing. Any of the three may be asked, so the three
+// tiles never tell which it is. The landing and the castle, one use where the others have two, come a little less often, or a longer round,
+// which never asks a use twice, would lean to the others.
+export const OO6_USE_SETS = [[['wall', 'step'], ['landing'], ['wash', 'drink']], [['wall', 'step'], ['castle'], ['garden', 'pot']]];
+const oo6UseRow = (rng) => { const set = pick(rng, OO6_USE_SETS).map((us) => pick(rng, us)); const u = oo6Weighed(rng, set.map((x) => ({ x, w: ['landing', 'castle'].includes(x) ? 0.85 : 1 }))).x; return { u, set }; };
+const oo6UseTiles = (rng, { u, set }) => ({ answer: oo6T(u), explain: `${oo6Cap(oo6Name(u))}. ${OO6_USE_ASK[u].good}`, wrong: set.filter((x) => x !== u).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_USE_ASK[x].needs]) });
+// What do we use this for? (pre-K 4) A tub, and three uses. Keyed by the use.
+function oo6For(rng) { const row = oo6UseRow(rng); const { u } = row; return oo6Ask(rng, { prompt: 'What do we use this for?', show: OO6_USE[u], key: `oo6 for ${u}`, across: oo6Four('for', oo6Shares(u)), ...oo6UseTiles(rng, row) }); }
+// Listen. It is hard and strong. What is it good for? (pre-K 4) What a material is like, heard, and three uses. Keyed by the words and the use.
+// Half the bank; the other half is oo6Wrong, below.
+export const OO6_LIKE = {
+  rock: [['Which one is hard and strong?', 'It is hard and strong.'], ['Which one stays hard in the rain?', 'It stays hard, even in the rain.'], ['Which one is one hard piece?', 'It is one hard piece, wet or dry.']],
+  soil: [['Which one is crumbly, so roots can push through it?', 'It is crumbly, so roots can push through it.'], ['Which one holds water for roots?', 'It holds water for roots.']],
+  sand: [['Which one sticks together when it is wet?', 'It is wet, and it sticks together.'], ['Which one is made of tiny grains?', 'It is loose, and it is made of tiny grains.']],
+  water: [['Which one washes dirt away?', 'It is wet, and it washes dirt away.'], ['Which one do people and animals drink?', 'It is clean and wet, and our bodies need it.'], ['Which one runs and drips?', 'It runs and drips.']] };
+// What went wrong, and which one would work better? (pre-K 4, pass OO, round one's fixes) The why bank's other half. In plain terms: a child
+// hears and sees the wrong one at a job (a wall of sand the rain washed away) and picks, of three tubs, what would do the job, so the
+// answer is reasoned from what went wrong and is on no tile's face. Six stories over the two sets of tubs, each tub right once in its set, so
+// each is right a third of the times it is shown, and all six are asked in the same words, so the question alone tells nothing; the two stories of dirty hands come a little less often, since the water stands in every
+// set and a longer round would lean to it. failed is the tub the story is about; its reason after a tap says so.
+export const OO6_WRONG = [
+  { fail: 'wall', use: 'wall', set: 1, answer: 'rock', failed: 'sand', story: 'This wall was sand, and the rain washed it away.', why: 'is what the rain washed away.' },
+  { fail: 'step', use: 'step', set: 0, answer: 'rock', failed: 'soil', story: 'This step was soil, and it turned to mud in the rain.', why: 'is what turned to mud in the rain.' },
+  { fail: 'pot', use: 'pot', set: 0, answer: 'soil', failed: 'water', story: 'We want a flower to grow, but this pot was full of water, and it all ran out.', why: 'is what ran out of the pot.' },
+  { fail: 'slide', use: 'landing', set: 1, answer: 'sand', failed: 'rock', story: 'We want a soft, dry landing, but this slide ends on hard rock.', why: 'is under the slide now, and it is hard.' },
+  { fail: 'hands', use: 'wash', set: 0, answer: 'water', failed: 'soil', story: 'We rubbed these dirty hands with soil, and they are still dirty.', why: 'is what we rubbed on these dirty hands.' },
+  { fail: 'hands', use: 'wash', set: 1, answer: 'water', failed: 'sand', story: 'We rubbed these dirty hands with sand, and they are still dirty.', why: 'is what we rubbed on these dirty hands.' },
+];
+const oo6Wrong = (rng) => { const r = oo6Weighed(rng, OO6_WRONG.map((x) => ({ ...x, w: x.fail === 'hands' ? 0.85 : 1 }))); const name = (t) => oo6Cap(oo6Name(t));
+  return oo6Ask(rng, { story: `Listen. ${r.story}`, prompt: 'Which one would work better?', show: `fail.${r.fail}`, answer: oo6T(r.answer), key: `oo6 why wrong ${r.fail} ${r.set}`, across: oo6Four('why', oo6Shares(r.use)),
+    explain: `${name(r.answer)}. ${OO6_USE_ASK[r.use].good}`, wrong: OO6_SETS[r.set].filter((t) => t !== r.answer).map((t) => [oo6T(t), name(t), t === r.failed ? r.why : OO6_USE_NOT[t][r.use]]) }); };
+// The first half. Water heard for washing is what runs and drips, never "it washes dirt away", which would say its own answer.
+function oo6Why(rng) { if (rng() < 0.5) return oo6Wrong(rng); const row = oo6UseRow(rng); const { u } = row; const of = oo6Base(OO6_USE[u]); const i = of === 'rock' || of === 'soil' ? Math.floor(rng() * 2) : u === 'wash' ? 2 : OO6_FACT[u];
+  return oo6Ask(rng, { story: `Listen. ${OO6_LIKE[of][i][1]}`, prompt: 'What is it good for?', key: `oo6 why ${of} ${i} ${u}`, across: oo6Four('why', [...oo6Shares(u), ...(i === OO6_FACT[u] ? [] : [`like ${of} ${i}`])]), ...oo6UseTiles(rng, row), ...(['rock', 'soil'].includes(of) ? { explain: `${oo6Cap(oo6Name(u))}. ${oo6Cap(of)} ${OO6_LIKE[of][i][1].slice(3)}` } : {}) }); }
+// Which one is hard and strong? (pre-K 4) What a material is like, and three tubs. Keyed by the one and the words.
+const OO6_LIKE_NOT = { rock: { soil: ['is hard, so roots cannot push through it.', 'is hard, so water runs off it.'], sand: ['is one hard piece, wet or dry.', 'is one hard piece.'], water: ['is hard and dry. It does not wash dirt away.', 'is hard. Nobody can drink it.', 'is one hard piece.'] },
+  soil: { rock: ['is soft and crumbly.', 'turns to mud in the rain.', 'is soft and crumbly.'], water: ['would make our hands dirty.', 'is dirt. Nobody drinks it.', 'is soft and crumbly, and roots can push through it.'] }, sand: { rock: ['is soft and loose.', 'is soft and loose, and rain can wash it away.', 'is made of tiny grains.'], water: ['is full of grains. It does not wash dirt away.', 'is full of grains. Nobody can drink it.', 'is made of tiny grains.'] },
+  water: { rock: ['is wet, and it runs and drips.', 'is wet, and it is never hard in the rain.', 'is wet, and it runs and drips.'], soil: ['is wet, and it runs and drips.', 'is what the roots drink. It runs and drips.'], sand: ['runs and drips, so it never sticks together.', 'is wet, and it has no grains.'] } };
+const OO6_LIKE_SAY = { rock: ['It is hard and strong.', 'It stays hard, even in the rain.', 'It is one hard piece, wet or dry.'], soil: ['It is crumbly, so roots can push through it.', 'It holds water for roots.'], sand: ['Wet sand sticks together.', 'It is made of tiny grains.'], water: ['It washes dirt away.', 'People and animals drink it.', 'It runs and drips.'] };
+function oo6Like(rng) { const set = pick(rng, OO6_SETS); const of = oo6Asked(rng, set, 'like'); const i = Math.floor(rng() * OO6_LIKE[of].length);
+  return oo6Ask(rng, { prompt: OO6_LIKE[of][i][0], answer: oo6T(of), key: `oo6 like ${of} ${i}`, across: oo6Four('like', [`like ${of} ${i}`]), explain: `${oo6Cap(oo6Name(of))}. ${OO6_LIKE_SAY[of][i]}`, wrong: set.filter((x) => x !== of).map((x) => [oo6T(x), oo6Cap(oo6Name(x)), OO6_LIKE_NOT[x][of][i]]) }); }
+// Yes or no (pre-K 4), three kinds: would we build a strong wall with this; is this hard and strong; is this clean water to drink. Two
+// pictures and two questions each time, either asked and either drawn, so each is Yes half the time.
+const OO6_YN_LIKE = { rock: ['Is this hard and strong?', 'is hard and strong', 0], soil: ['Is this crumbly?', 'is crumbly', 0], sand: ['Is this made of tiny grains?', 'is made of tiny grains', 1], water: ['Does this wash dirt away?', 'washes dirt away', 0] };
+const OO6_YN_IS = { rock: 'would mean this is not strong, but a wall of rock stands up for years.', soil: 'would mean this is not crumbly, but soil is crumbly, so roots can push through it.', sand: 'would mean this has no grains, but sand is made of grains.', water: 'would mean this is not for washing dirt off, but water takes it away.' };
+function oo6YesNo4(rng) { const k = rng(); const yn = (o) => oo6Ask(rng, { ...o, key: `oo6 yesno ${o.prompt} ${o.show}`, explain: `${o.yes ? 'Yes' : 'No'}. ${o.explain}`, across: oo6Four('yesno', o.says, o.set) }); const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  if (k < 0.5) { const set = pick(rng, OO6_APART).map((of) => pick(rng, OO6_USES.filter((x) => oo6Base(OO6_USE[x]) === of))); const u = pick(rng, set); const from = pick(rng, set); const yes = u === from; const show = OO6_USE[from]; const of = oo6Base(show); const A = OO6_USE_ASK[u];
+    return yn({ prompt: A.yn, show, yes, says: [`use ${u}`], set: set.map((x) => `use ${x}`), explain: yes ? A.good : `${oo6Cap(oo6Name(show))} ${OO6_USE_NOT[of][u].replace('is loose', show === 'wetsand' ? 'is soft' : 'is loose')}`,
+      why: yes ? `would mean we do not ${A.doing}, but ${low(A.good).replace(/, (?:so|even|and) .*$/, '.')}` : `would mean we ${A.doing}, but ${OO6_BUT[show]}.` }); }
+  if (k < 0.85) { const set = pick(rng, OO6_APART); const ask = pick(rng, set); const show = pick(rng, set); const yes = ask === show; const [prompt, words] = OO6_YN_LIKE[ask];
+    return yn({ prompt, show, yes, says: [`like ${show} ${OO6_YN_LIKE[show][2]}`], set: set.map((x) => `like ${x} ${OO6_YN_LIKE[x][2]}`), explain: yes ? `${oo6Cap(oo6Name(show))} ${words}.` : `${oo6Cap(oo6Name(show))} ${OO6_LIKE_NOT[show][ask][OO6_YN_LIKE[ask][2]]}`,
+      why: yes ? OO6_YN_IS[show] : `would mean it ${words}, but ${OO6_BUT[show]}.` }); }
+  const clean = rng() < 0.5; const show = pick(rng, ['drink', 'puddle']); const yes = clean === (show === 'drink');
+  return yn({ prompt: clean ? 'Is this clean water to drink?' : 'Is this a muddy puddle?', show, yes, says: ['use drink'], set: ['use drink'], explain: show === 'drink' ? 'The water in the glass is clean.' : 'A muddy puddle has dirt in it, so we never drink from it.',
+    why: show === 'drink' ? (clean ? 'would mean the water is dirty, but the water in the glass is clean.' : 'would mean this is a muddy puddle, but the water is in a clean glass.') : clean ? 'would mean the water is clean, but a puddle has dirt in it.' : 'would mean this is no puddle, but the water has mud in it.' }); }
+Object.assign(GENERATORS, {
+  'p3-earth-which': (rng) => oo6Which(rng), 'p3-earth-touch': (rng) => oo6Touch(rng), 'p3-earth-pour': (rng) => oo6Pour(rng), 'p3-earth-wet': (rng) => oo6Told(rng), 'p3-earth-yesno': (rng) => oo6YesNo3(rng),
+  'p4-earth-use': (rng) => oo6Use(rng), 'p4-earth-why': (rng) => oo6Why(rng), 'p4-earth-like': (rng) => oo6Like(rng), 'p4-earth-for': (rng) => oo6For(rng), 'p4-earth-yesno': (rng) => oo6YesNo4(rng),
+});
+// ---- Caring for the Earth (pass OO, engineer EB2: Care for the outdoors, pre-K 3, and Use it again, pre-K 4; TEA's 2027 recommendations,
+// VI.D.4; the lead's brief, engineer EB2's words). In plain terms: places outdoors that need our help and the same places cared for (paper
+// on the grass or in the trash can, water left running or turned off, flowers dry or watered, a nest left in its tree or taken), and the
+// three ways a class cares for the Earth (use less, use something again, recycle), each a picture of its own. Every picture is a list of
+// pieces laid out here (OO7_SCENES), the screen (OO7Care in src/ui.jsx) only drawing what the list says, and every answer is read from the
+// tables below, never written per question. A token names a picture (care:tap.on); a lesson line can set two or three side by side
+// (care:cup+napkin+can). No picture shows a family doing anything wrong: the wind blows paper about, and a place simply needs help.
+const OO7_THINGS = ['paper', 'cup', 'napkin', 'nest', 'squirrel', 'flowers', 'plant', 'ball', 'toycar', 'can', 'tree', 'garden', 'toybox', 'glass', 'tin', 'box', 'jar', 'sock', 'sheet', 'metal', 'bottle', 'peel', 'core', 'used', 'recbin'];
+const OO7_TREE = { what: 'branch', at: [50, 50] };
+const OO7_SCENES = {
+  'grass.clean': ['grass', [{ what: 'can', at: [66, 56], small: true }]],
+  'grass.paper': ['grass', [{ what: 'can', at: [72, 54], small: true }, { what: 'paper', at: [28, 80], small: true }]],
+  'grass.cup': ['grass', [{ what: 'can', at: [72, 54], small: true }, { what: 'cup', at: [29, 79], small: true, lie: true }]],
+  'tap.on': ['grass', [{ what: 'tap', at: [50, 50], run: true }]], 'tap.off': ['grass', [{ what: 'tap', at: [50, 50], run: false }]],
+  'flower.grow': ['grass', [{ what: 'bed', at: [50, 84], how: 'tall' }]], 'flower.dry': ['grass', [{ what: 'bed', at: [50, 84], how: 'dry' }]], 'flower.picked': ['grass', [{ what: 'bed', at: [50, 84], how: 'picked' }]],
+  'nest.tree': ['grass', [OO7_TREE, { what: 'nest', at: [52, 44], small: true }]], 'nest.hand': ['grass', [{ what: 'branch', at: [50, 32] }, { what: 'nest', at: [62, 68], small: true }, { what: 'hand', at: [62, 81], up: true }]],
+  'act.can': ['grass', [{ what: 'can', at: [40, 62], open: true, small: true }, { what: 'paper', at: [44, 26], small: true }, { what: 'hand', at: [56, 22] }]],
+  'act.off': ['grass', [{ what: 'tap', at: [50, 50], run: false }, { what: 'hand', at: [54, 18] }]],
+  'act.water': ['grass', [{ what: 'bed', at: [38, 87], how: 'tall' }, { what: 'pour', at: [71, 20] }]],
+  'act.wash': ['plain', [{ what: 'washing', at: [50, 50] }]], 'act.look': ['grass', [{ what: 'looker', at: [50, 92] }]],
+  'sink.on': ['room', [{ what: 'sink', at: [50, 50], run: true }]], 'sink.off': ['room', [{ what: 'sink', at: [50, 50], run: false }]],
+  'lamp.on': ['room', [{ what: 'glow', at: [68, 34] }, { what: 'chair', at: [28, 84] }, { what: 'lamp', at: [68, 84], on: true }]], 'lamp.off': ['dark', [{ what: 'chair', at: [28, 84] }, { what: 'lamp', at: [68, 84], on: false }]],
+  'towel.one': ['plain', [{ what: 'towels', at: [50, 56], n: 1 }]], 'towel.many': ['plain', [{ what: 'towels', at: [50, 78], n: 6 }]],
+  'draw.both': ['plain', [{ what: 'sheets', at: [50, 50], n: 1, both: true }]], 'draw.three': ['plain', [{ what: 'sheets', at: [50, 50], n: 3, both: false }]],
+  'again.box': ['room', [{ what: 'garage', at: [50, 88] }]], 'again.jar': ['room', [{ what: 'crayons', at: [50, 86] }]], 'again.sock': ['plain', [{ what: 'puppet', at: [50, 50] }]], 'again.hat': ['plain', [{ what: 'hat', at: [50, 50] }]],
+  ...Object.fromEntries([['paper', 'sheet'], ['can', 'metal'], ['bottle', 'bottle']].map(([k, t]) => [`rec.${k}`, ['room', [{ what: t, at: [44, k === 'bottle' ? 30 : 27], small: true }, { what: 'recbin', at: [44, 64], small: true }, { what: 'hand', at: [57, 21] }]]])),
+};
+// One picture laid out: a scene by its own list, or a thing alone in the middle of a plain box.
+const oo7One = (t) => (Object.prototype.hasOwnProperty.call(OO7_SCENES, t) ? { back: OO7_SCENES[t][0], pieces: OO7_SCENES[t][1] } : OO7_THINGS.includes(t) ? { back: t === 'tree' || t === 'garden' ? 'grass' : 'plain', pieces: [{ what: t, at: [50, 50] }] } : null);
+// A token laid out, one box or up to three side by side, or null for one the screen does not draw.
+export const oo7Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(oo7One); if (parts.length > 3 || cells.some((c) => !c)) return null; return { w: cells.length * 100, h: 100, cells: cells.map((c, i) => ({ ...c, token: parts[i] })) }; };
+export const oo7Of = (c) => { const m = /^care:([a-z.+]+)$/.exec(String(c)); return m && oo7Scene(m[1]) ? m[1] : null; };
+// A tile or a picture said as its lines say it (describeChoice, and a screen reader).
+const OO7_NAMED = { paper: 'the paper', cup: 'the paper cup', napkin: 'the paper napkin', nest: 'the nest', squirrel: 'the squirrel', flowers: 'the flowers', plant: 'the little plant', ball: 'the ball', toycar: 'the toy car', can: 'the trash can', tree: 'the tree', garden: 'the garden', toybox: 'the toy box', glass: 'the broken glass', tin: 'the sharp tin can',
+  box: 'the box', jar: 'the jar', sock: 'the sock', sheet: 'the paper', metal: 'the tin can', bottle: 'the bottle', peel: 'the banana peel', core: 'the apple core', used: 'the dirty paper napkin', recbin: 'the recycling bin',
+  'grass.clean': 'the clean grass', 'grass.paper': 'the grass with paper on it', 'grass.cup': 'the grass with a paper cup on it', 'tap.on': 'the water running', 'tap.off': 'the water off', 'flower.grow': 'the flowers standing up tall', 'flower.dry': 'the dry flowers, drooping', 'flower.picked': 'a flower picked and left on the ground', 'nest.tree': 'the nest in the tree', 'nest.hand': 'a hand taking the nest',
+  'act.can': 'putting trash in the trash can', 'act.off': 'turning the water off', 'act.water': 'giving the flowers water', 'act.wash': 'washing our hands', 'act.look': 'looking and leaving it there',
+  'sink.on': 'the water running in the sink', 'sink.off': 'the water off at the sink', 'lamp.on': 'the light on in the empty room', 'lamp.off': 'the light off in the empty room', 'towel.one': 'one paper towel', 'towel.many': 'a big pile of paper towels', 'draw.both': 'one paper with pictures on both sides', 'draw.three': 'three papers',
+  'again.box': 'the garage', 'again.jar': 'the crayon cup', 'again.sock': 'the puppet', 'again.hat': 'the hat', 'rec.paper': 'paper going in the recycling bin', 'rec.can': 'a tin can going in the recycling bin', 'rec.bottle': 'a bottle going in the recycling bin' };
+export const oo7Name = (t) => OO7_NAMED[t];
+export const oo7Said = (c) => { const tok = oo7Of(c); if (!tok) return null; const xs = tok.split('+').map(oo7Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const OO7_HEARD = { 'grass.clean': ['grass'], 'grass.paper': ['grass', 'paper'], 'grass.cup': ['grass', 'cup'], 'tap.on': ['water'], 'tap.off': ['water'], 'flower.grow': ['flowers?'], 'flower.dry': ['flowers?', 'dry'], 'flower.picked': ['flowers?', 'pick'], 'nest.tree': ['nest', 'tree'], 'nest.hand': ['nest', 'take'],
+  'act.can': ['trash can'], 'act.off': ['water', 'off'], 'act.water': ['flowers', 'water'], 'act.wash': ['wash'], 'act.look': ['look'], 'sink.on': ['water', 'running'], 'sink.off': ['water', 'off'], 'lamp.on': ['light', 'on'], 'lamp.off': ['light', 'off'], 'towel.one': ['one paper towel'], 'towel.many': ['big pile'], 'draw.both': ['paper', 'both sides'], 'draw.three': ['three papers'],
+  'again.box': ['garage'], 'again.jar': ['crayon cup'], 'again.sock': ['puppet'], 'again.hat': ['hat'], 'rec.paper': ['paper', 'recycl'], 'rec.can': ['can', 'recycl'], 'rec.bottle': ['bottle', 'recycl'] };
+export const oo7Heard = (t) => OO7_HEARD[t] || [oo7Name(t).replace(/^the /, '')];
+export const oo7Tokens = (v) => { const s = v && typeof v.show === 'string' ? oo7Of(`care:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The banks. Every reason after a wrong tap says what the tapped one shows or is for, in the lesson's own words, and never names the
+// answer while two or more choices are still open. Each yes or no is asked two ways over two pictures, so every question and every picture
+// is Yes half the time, and it steps aside, a whole such set at a time, for a picture another bank of the round has told (acrossBanks).
+const OO7_P3 = ['which', 'next', 'told']; const OO7_P4 = ['way', 'bin', 'become', 'saves'];
+const oo7Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo7T = (t) => `care:${t}`;
+const oo7Weighed = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+const oo7Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'care', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// Which picture shows caring for the outdoors? Which picture needs our help? (pre-K 3) A place that needs help beside someone helping it;
+// each asked half the time over the same two pictures, so neither picture is right more often. Keyed by the way asked and the right one.
+export const OO7_CARING = [
+  { act: 'act.can', need: ['grass.paper', 'grass.cup'], does: 'shows trash going in the trash can, so someone is helping already.', good: 'The paper goes in the trash can, and the grass is clean.' },
+  { act: 'act.off', need: ['tap.on'], does: 'shows the water turned off, so someone is helping already.', good: 'A hand turns the water off, so no clean water is wasted.' },
+  { act: 'act.water', need: ['flower.dry'], does: 'shows the flowers getting water, so someone is helping already.', good: 'The flowers get water, and they stand up tall.' },
+  // Leaving alone is caring too (round one's fixes): the one pair whose helping picture has no hand in it, and the hand that takes the nest.
+  { act: 'act.look', need: ['nest.hand'], does: 'shows someone looking and leaving it there, so the nest is safe.', good: 'Someone looks at the nest and leaves it there, and that is caring too.' },
+];
+// What each place that needs our help says as the answer and as a reason, and, for the nest, what a yes or no's reason says of it (but): a
+// hand is there doing the harm, so "nobody is helping yet" is not why (round two's reader RDB, its S2).
+const OO7_NEED = { 'grass.paper': ['There is paper on the grass, and it belongs in the trash can.', 'has paper on the grass, and nobody is helping yet.'], 'grass.cup': ['There is a paper cup on the grass, and it belongs in the trash can.', 'has a paper cup on the grass, and nobody is helping yet.'],
+  'nest.hand': ['A hand takes the nest away, and a bird needs it in the tree.', 'has a hand that takes the nest away, and a bird needs it in the tree.', 'a hand takes the nest away'],
+  'tap.on': ['The water is running, so we turn it off.', 'has the water running, and nobody is helping yet.'], 'flower.dry': ['The flowers are dry, so we give them water.', 'has dry flowers, and nobody is helping yet.'] };
+function oo7Which(rng) { const r = pick(rng, OO7_CARING); const need = pick(rng, r.need); const caring = rng() < 0.5; const ans = caring ? r.act : need;
+  return oo7Ask(rng, { prompt: caring ? 'Which picture shows caring for the outdoors?' : 'Which picture needs our help?', answer: oo7T(ans), key: `oo7 which ${ans}`, across: acrossBanks('which', ['yesno'], [`shows ${ans}`]),
+    explain: caring ? r.good : OO7_NEED[need][0], wrong: [[oo7T(caring ? need : r.act), 'This picture', caring ? OO7_NEED[need][1] : r.does]] }); }
+// Where does the cup belong? (pre-K 3) A thing outdoors and the place it belongs: trash in the trash can, a toy in the toy box, a nest
+// or a squirrel in the tree, flowers or a little plant in the garden. Three of the four places are picked first and then which of them is right, so each is right a third of
+// the times it is shown, and the tiles alone tell nothing. A squirrel is at home in a garden too, so with the garden shown the nest is asked, and with
+// it left out the squirrel (the cold read's S13). Keyed by the thing.
+export const OO7_BELONG = { can: ['paper', 'cup', 'napkin'], toybox: ['ball', 'toycar'], tree: ['nest', 'squirrel'], garden: ['flowers', 'plant'] };
+const OO7_PLACE = { can: 'is for trash, and this is not trash.', toybox: 'is for toys, and this is not a toy.', tree: 'is for a nest or a squirrel, and this is not a nest or a squirrel.', garden: 'is for flowers and plants, and this is not a plant.' };
+// The trash was found on the grass, and says so, so it is never the clean paper that pre-K 4's class recycles (round two's reader RDB, its C8).
+const OO7_BELONG_SAY = { can: (n) => (n === 'paper' ? 'Paper on the grass is trash, so we put it in the trash can.' : `A ${n} on the grass is trash, so we put it in the trash can.`), toybox: (n) => `The ${n} is a toy, so it goes home to the toy box.`, tree: (n) => (n === 'nest' ? 'A nest is a home for a bird, so we leave it in the tree.' : 'The squirrel runs up the tree, so we look, and we leave it there.'), garden: (n) => (n === 'flowers' ? 'The flowers grow in the garden, so we leave them there.' : 'The little plant grows in the garden, so we leave it there.') };
+function oo7Where(rng) { const [place, ...foils] = shuffle(rng, Object.keys(OO7_BELONG)); foils.pop(); const r = { place, t: place === 'tree' ? (foils.includes('garden') ? 'nest' : 'squirrel') : pick(rng, OO7_BELONG[place]) }; const n = oo7Name(r.t).slice(4);
+  return oo7Ask(rng, { prompt: r.t === 'flowers' ? 'Where do the flowers belong?' : `Where does the ${n} belong?`, show: r.t, answer: oo7T(r.place), key: `oo7 where ${r.t}`, across: {}, explain: `${oo7Cap(oo7Name(r.place))}. ${OO7_BELONG_SAY[r.place](n)}`,
+    wrong: foils.map((p) => [oo7T(p), oo7Cap(oo7Name(p)), OO7_PLACE[p]]) }); }
+// What do they do next? (pre-K 3) What Olive and her grandma find or have just done, and what they might do. The acts come in three sets,
+// the set picked first and then which of its acts is right, so each act is right a third of the times it is shown, and the tiles alone tell
+// nothing. An act that could also be fair in that moment is never offered beside it (looking on at dry flowers; giving the flowers water when
+// Olive and Grandma are done digging, held by the row's own not), and with washing hands offered the water left running is the water they
+// washed with. Washing hands stands beside trash still on the grass, since it comes after, and its reason says so. Keyed by the story.
+const OO7_ACT_SETS = [['can', 'off', 'water'], ['can', 'off', 'look'], ['off', 'water', 'wash'], ['can', 'off', 'wash']];
+export const OO7_NEXT = [
+  { show: 'grass.paper', story: 'Olive and Grandma find paper on the grass.', act: 'can', say: 'The paper is trash, so it goes in the trash can.' },
+  { show: 'grass.cup', story: 'Olive and Grandma find a paper cup on the grass.', act: 'can', say: 'The paper cup is trash now, so it goes in the trash can.' },
+  { show: 'tap.on', story: 'Olive and Grandma are done washing their hands.', act: 'off', say: 'They are done with the water, so they turn it off.' },
+  { show: 'tap.on', story: 'Olive and Grandma are done giving the flowers water.', act: 'off', say: 'They are done with the water, so they turn it off.' },
+  { show: 'flower.dry', story: 'Olive and Grandma find dry flowers.', act: 'water', say: 'The flowers are dry, so they need water.' },
+  { show: 'flower.dry', story: 'No rain fell, and Olive and Grandma see the flowers droop.', act: 'water', say: 'The flowers are dry, so they need water.' },
+  { show: 'grass.clean', story: 'Olive and Grandma put the trash in the trash can.', act: 'wash', say: 'They touched trash, so they wash their hands with soap.' },
+  { show: 'flower.grow', story: 'Olive and Grandma are done digging in the soil.', act: 'wash', not: 'water', say: 'They touched the soil, so they wash their hands with soap.' },
+  { show: 'nest.tree', story: 'Olive and Grandma find a nest in the tree.', act: 'look', say: 'The nest is a home for a bird, so they leave it there.' },
+  { show: 'flower.grow', story: 'Olive and Grandma find pretty flowers in the park.', act: 'look', say: 'The flowers grow there for everyone, so they leave them there.' },
+];
+const OO7_ACT_WHY = { can: 'is for trash, and there is no trash here.', off: 'is for water that is running, and no water is running here.', water: 'is for dry flowers, and no flowers are dry here.', look: 'is for a nest or pretty flowers, and this needs our help.', wash: 'is for hands that touched trash or soil, and their hands are clean.' };
+function oo7Next(rng) { const set = shuffle(rng, pick(rng, OO7_ACT_SETS)); const [act, ...foils] = set; const r = pick(rng, OO7_NEXT.filter((x) => x.act === act && !set.includes(x.not) && !(act === 'off' && set.includes('wash') && !/washing/.test(x.story))));
+  return oo7Ask(rng, { story: `Listen. ${r.story}`, prompt: 'What do they do next?', show: r.show, answer: oo7T(`act.${act}`), key: `oo7 next ${r.story}`, across: acrossBanks('next', ['yesno'], [`shows ${r.show}`]), explain: r.say,
+    wrong: foils.map((a) => [oo7T(`act.${a}`), oo7Cap(oo7Name(`act.${a}`)), a === 'can' && r.show === 'grass.clean' ? 'is done already, and the trash is in the trash can.' : a === 'wash' && act === 'can' ? 'comes after, when the trash is in the trash can.' : OO7_ACT_WHY[a]]) }); }
+// Yes or no (pre-K 3), each kind two questions over two pictures: is this caring, or does this need our help; are the flowers (is the nest)
+// where they belong, or did someone pick (take) one; is this okay to pick up with a grown-up, or too sharp to touch; and is the water
+// running or off, the grass clean or with trash on it.
+// The trash the wind blows onto the grass, said with its own small word.
+const OO7_TRASH = { paper: 'paper', cup: 'a paper cup' };
+const OO7_YN3 = [
+  ...OO7_CARING.flatMap((r) => r.need.map((need) => ({ w: 2 / OO7_CARING.length / r.need.length, a: 'Is this caring for the outdoors?', b: 'Does this need our help?', yes: r.act, no: need, sayYes: r.good, sayNo: OO7_NEED[need][0],
+    whyA: ['would mean nobody is caring here, but someone is helping.', `would mean someone is caring here, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`], whyB: [`would mean this needs no help, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`, 'would mean this needs our help, but someone is helping already.'] }))),
+  { a: 'Are the flowers where they belong?', b: 'Did someone pick a flower?', yes: 'flower.grow', no: 'flower.picked', sayYes: 'The flowers grow in the garden, and nobody picked them.', sayNo: 'Someone picked a flower, and now it is on the ground.',
+    whyA: ['would mean someone picked the flowers, but they grow in the garden.', 'would mean nobody picked the flowers, but one is on the ground.'], whyB: ['would mean nobody picked a flower, but one is on the ground.', 'would mean someone picked a flower, but they grow in the garden.'] },
+  { a: 'Is the nest where it belongs?', b: 'Did someone take the nest?', yes: 'nest.tree', no: 'nest.hand', sayYes: 'The nest is in the tree, where a bird needs it.', sayNo: 'A hand takes the nest away, and a bird needs it in the tree.',
+    whyA: ['would mean someone took the nest, but it is in the tree.', 'would mean the nest is in the tree, but a hand takes it away.'], whyB: ['would mean nobody took the nest, but a hand takes it away.', 'would mean someone took the nest, but it is in the tree.'] },
+  ...[['paper', 'glass', 'Paper is', 'Broken glass is'], ['cup', 'tin', 'A paper cup is', 'This tin can is']].map(([yes, no, Y, N]) => ({ a: 'Is this okay to pick up with a grown-up?', b: 'Is this too sharp to touch?', yes, no, sayYes: `${Y} not sharp, so we pick it up with a grown-up.`, sayNo: `${N} sharp, so we never touch it, and we tell a grown-up.`,
+    whyA: [`would mean we never pick it up, but ${Y.toLowerCase()} not sharp.`, `would mean we pick it up, but ${N.toLowerCase()} too sharp.`], whyB: [`would mean it is not sharp, but ${N.toLowerCase()} too sharp to touch.`, `would mean it is too sharp, but ${Y.toLowerCase()} not sharp.`] })),
+  { a: 'Is the water off?', b: 'Is the water running?', yes: 'tap.off', no: 'tap.on', sayYes: 'The water is off, and no water comes out.', sayNo: 'The water is running, so water comes out.', whyA: ['would mean the water is running, but no water comes out.', 'would mean the water is off, but it is running.'], whyB: ['would mean the water is off, but it is running.', 'would mean the water is running, but no water comes out.'] },
+  ...['paper', 'cup'].map((t) => ({ w: 0.5, a: 'Is the grass clean?', b: 'Is there trash on the grass?', yes: 'grass.clean', no: `grass.${t}`, sayYes: 'The grass is clean, with no trash on it.', sayNo: `There is ${OO7_TRASH[t]} on the grass.`,
+    whyA: ['would mean there is trash on the grass, but it is clean.', `would mean the grass is clean, but there is ${OO7_TRASH[t]} on it.`], whyB: [`would mean the grass is clean, but there is ${OO7_TRASH[t]} on it.`, 'would mean there is trash on the grass, but it is clean.'] })),
+];
+// One yes or no of either age from its set: a question picked, a picture picked, the answer worked out from the two (the first question is
+// Yes over the set's yes picture, the second over its no picture).
+const oo7YesNo = (rng, rows, others) => { const r = oo7Weighed(rng, rows); const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no; const say = onYes ? r.sayYes : r.sayNo; const why = first ? r.whyA : r.whyB; const set = r.set || [r.yes, r.no];
+  return oo7Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `oo7 yesno ${first ? r.a : r.b} ${show}`, across: acrossBanks('yesno', others, [`shows ${show}`], set.map((t) => `shows ${t}`)), explain: `${yes ? 'Yes' : 'No'}. ${say}`, why: why[yes ? 0 : 1] }); };
+// Listen. The wind blows paper onto the grass. Which picture shows the grass now? (pre-K 3) What care does, and what comes round again, the
+// picture after what is heard beside the one before it. Every story has its way back. Keyed by what the picture shows and the story.
+export const OO7_TOLD = [
+  ...['paper', 'cup'].flatMap((t) => { const the = oo7Name(t); return [{ story: `Grandma and Olive put ${the} in the trash can.`, ask: 'grass', now: 'grass.clean', was: `grass.${t}`, say: `${oo7Cap(the)} is in the trash can, so the grass is clean.`, why: `has ${the} on the grass, but they put it in the trash can.`, w: 0.75 },
+    { story: `The wind blows ${OO7_TRASH[t]} onto the grass.`, ask: 'grass', now: `grass.${t}`, was: 'grass.clean', say: `The wind put ${the} on the grass, and we can help.`, why: `has clean grass, but the wind put ${OO7_TRASH[t]} on it.`, w: 0.75 }]; }),
+  { story: 'Olive turns the water off.', ask: 'water', now: 'tap.off', was: 'tap.on', say: 'The water is off, and no water comes out.', why: 'has the water running, but Olive turned it off.' },
+  { story: 'Olive turns the water on to wash her hands.', ask: 'water', now: 'tap.on', was: 'tap.off', say: 'The water is running, so Olive can wash her hands.', why: 'has the water off, but Olive turned it on.' },
+  { story: 'Olive gives the dry flowers water, and we wait.', ask: 'flowers', now: 'flower.grow', was: 'flower.dry', say: 'The flowers got water, so they stand up tall.', why: 'has dry flowers, but Olive gave them water.' },
+  { story: 'No rain fell for many days.', ask: 'flowers', now: 'flower.dry', was: 'flower.grow', say: 'With no water, the flowers get dry, and they droop.', why: 'has tall flowers, but no rain fell for many days.' },
+];
+function oo7Told(rng) { const r = oo7Weighed(rng, OO7_TOLD);
+  return oo7Ask(rng, { story: `Listen. ${r.story}`, prompt: `Which picture shows the ${r.ask} now?`, answer: oo7T(r.now), key: `oo7 told ${r.story}`, across: acrossBanks('told', ['yesno'], [`shows ${r.now}`]), explain: r.say, wrong: [[oo7T(r.was), 'This picture', r.why]] }); }
+// Which picture shows using less? Using something again? Recycling? (pre-K 4) One picture of each of the three ways, any of the three
+// asked, so each is right a third of the times it is shown. Paper's other side is left out here, since it is both using paper again and
+// using less. Keyed by the way asked and the right picture.
+export const OO7_WAYS = { less: ['sink.off', 'lamp.off', 'towel.one'], again: ['again.box', 'again.jar', 'again.sock', 'again.hat'], recycle: ['rec.paper', 'rec.can', 'rec.bottle'] };
+const OO7_WAY_ASK = { less: 'Which picture shows using less?', again: 'Which picture shows using something again?', recycle: 'Which picture shows recycling?' };
+const OO7_WAY_SAY = { 'sink.off': 'The water is off, so we use less water.', 'lamp.off': 'The light is off, so we use less power.', 'towel.one': 'One paper towel is enough, so we use less paper.', 'again.box': 'The box became a garage, so we use the box again.', 'again.jar': 'The jar became a crayon cup, so we use the jar again.',
+  'again.sock': 'The sock became a puppet, so we use the sock again.', 'again.hat': 'The paper became a hat, so we use the paper again.', 'rec.paper': 'The paper goes in the recycling bin, so it can be made into something new.', 'rec.can': 'The tin can goes in the recycling bin, so it can be made into something new.', 'rec.bottle': 'The bottle goes in the recycling bin, so it can be made into something new.' };
+const OO7_WAY_WHY = { 'sink.off': 'has the water off, so it uses less water.', 'lamp.off': 'has the light off, so it uses less power.', 'towel.one': 'has just one paper towel, so it uses less paper.', 'again.box': 'has a box used again, as a garage.', 'again.jar': 'has a jar used again, as a crayon cup.', 'again.sock': 'has a sock used again, as a puppet.', 'again.hat': 'has paper used again, as a hat.',
+  'rec.paper': 'has paper going in the recycling bin. That is recycling.', 'rec.can': 'has a tin can going in the recycling bin. That is recycling.', 'rec.bottle': 'has a bottle going in the recycling bin. That is recycling.' };
+function oo7Way(rng) { const way = pick(rng, Object.keys(OO7_WAYS)); const got = Object.fromEntries(Object.entries(OO7_WAYS).map(([k, xs]) => [k, pick(rng, xs)])); const ans = got[way];
+  return oo7Ask(rng, { prompt: OO7_WAY_ASK[way], answer: oo7T(ans), key: `oo7 way ${ans}`, across: acrossBanks('way', ['yesno', 'become'], [`shows ${ans}`]), explain: OO7_WAY_SAY[ans], wrong: Object.keys(got).filter((k) => k !== way).map((k) => [oo7T(got[k]), 'This picture', OO7_WAY_WHY[got[k]]]) }); }
+// Where does the bottle go in our class? Which one goes in our class's recycling bin? (pre-K 4) The class's own list: clean paper, cans and
+// bottles in the recycling bin, food and a paper napkin with food on it in the trash can. A thing over the two bins, or a bin over two things.
+// Keyed by the way asked and the thing.
+export const OO7_BIN = { recbin: ['sheet', 'metal', 'bottle'], can: ['peel', 'core', 'used'] };
+const oo7Food = (t) => (t === 'used' ? 'has food on it' : 'is food');
+const oo7Bin1 = (t) => oo7Name(t).slice(4);
+function oo7Bins(rng) { const bin = pick(rng, Object.keys(OO7_BIN)); const other = bin === 'can' ? 'recbin' : 'can'; const t = pick(rng, OO7_BIN[bin]); const n = oo7Bin1(t); const say = bin === 'recbin' ? `The clean ${n} goes in our class's recycling bin.` : `The ${n} ${oo7Food(t)}, and food never goes in the recycling bin.`;
+  if (rng() < 0.5) return oo7Ask(rng, { prompt: `Where does the ${n} go in our class?`, show: t, answer: oo7T(bin), key: `oo7 bin ${t}`, across: acrossBanks('bin', ['yesno'], [`shows ${t}`]), explain: `${oo7Cap(oo7Name(bin))}. ${say}`,
+    wrong: [[oo7T(other), oo7Cap(oo7Name(other)), other === 'recbin' ? `is for clean paper, cans and bottles, but this ${oo7Food(t)}.` : `is for food and dirty paper napkins, but the ${n} is clean.`]] });
+  const f = pick(rng, OO7_BIN[other]);
+  return oo7Ask(rng, { prompt: `Which one goes in our class's ${bin === 'can' ? 'trash can' : 'recycling bin'}?`, show: bin, answer: oo7T(t), key: `oo7 bin ${t}`, across: acrossBanks('bin', ['yesno'], [`shows ${t}`]), explain: `${oo7Cap(oo7Name(t))}. ${say}`,
+    wrong: [[oo7T(f), oo7Cap(oo7Name(f)), bin === 'recbin' ? `${oo7Food(f)}, so it goes in the trash can.` : 'is clean, so it goes in the recycling bin.']] }); }
+// What did the box become? What was the garage before? (pre-K 4) Four things the class was done with, each used again as something new. A
+// box could become many things, so the question tells what the class did and asks which one it made. Keyed by the pair and the way asked,
+// and held apart from the way bank's card on the same pair, which says what it became ("The box became a garage").
+export const OO7_BECOME = { box: 'again.box', jar: 'again.jar', sock: 'again.sock', sheet: 'again.hat' };
+function oo7Become(rng) { const xs = shuffle(rng, Object.keys(OO7_BECOME)).slice(0, 3); const was = xs[0]; const now = OO7_BECOME[was]; const N = (t) => oo7Name(t).slice(4); const fwd = rng() < 0.5; const across = acrossBanks('become', ['yesno', 'way'], [`shows ${now}`]);
+  return fwd ? oo7Ask(rng, { story: `Rafa's class used the ${N(was)} again.`, prompt: `What did the ${N(was)} become?`, show: was, answer: oo7T(now), key: `oo7 become ${was}`, across, explain: `${oo7Cap(oo7Name(now))}. The ${N(was)} became a ${N(now)}.`, wrong: xs.slice(1).map((x) => [oo7T(OO7_BECOME[x]), oo7Cap(oo7Name(OO7_BECOME[x])), `was a different thing before, not the ${N(was)}.`]) })
+    : oo7Ask(rng, { prompt: `What was the ${N(now)} before?`, show: now, answer: oo7T(was), key: `oo7 before ${was}`, across, explain: `${oo7Cap(oo7Name(was))}. The ${N(was)} became a ${N(now)}.`, wrong: xs.slice(1).map((x) => [oo7T(x), oo7Cap(oo7Name(x)), `became a ${N(OO7_BECOME[x])}, not a ${N(now)}.`]) }); }
+// Which picture uses less water? Which picture uses more water? (pre-K 4) Two pictures of one thing, one using less and one using more; each
+// asked half the time. Keyed by the pair and the way asked.
+export const OO7_SAVES = [{ of: 'water', less: 'sink.off', more: 'sink.on', L: 'the water is off', M: 'the water is running' }, { of: 'power', less: 'lamp.off', more: 'lamp.on', L: 'the light is off', M: 'the light is on' }, { of: 'paper', less: 'towel.one', more: 'towel.many', L: 'it is just one paper towel', M: 'it is a big pile of paper towels' }, { of: 'paper', less: 'draw.both', more: 'draw.three', L: 'it is one paper with pictures on both sides', M: 'it is three papers' }];
+function oo7Saves(rng) { const r = pick(rng, OO7_SAVES); const less = rng() < 0.5; const a = less ? r.less : r.more; const b = less ? r.more : r.less; const say = (x) => (x === r.less ? r.L : r.M);
+  return oo7Ask(rng, { prompt: `Which picture uses ${less ? 'less' : 'more'} ${r.of}?`, answer: oo7T(a), key: `oo7 saves ${a}`, across: acrossBanks('saves', ['yesno'], [`shows ${a}`]), explain: `${oo7Cap(say(a))}, so it uses ${less ? 'less' : 'more'} ${r.of}.`,
+    wrong: [[oo7T(b), 'In this picture,', `${say(b)}, so it uses ${less ? 'more' : 'less'} ${r.of}.`]] }); }
+// Yes or no (pre-K 4), each kind two questions over two pictures: is this recycling, or using something again; are we saving water (power)
+// here, or do we need to turn it off; and does this go in our class's recycling bin, or in its trash can.
+const OO7_YN4 = [
+  ...[['rec.paper', 'again.hat'], ['rec.can', 'again.jar'], ['rec.bottle', 'again.box'], ['rec.paper', 'again.sock']].map(([yes, no]) => ({ a: 'Is this recycling?', b: 'Is this using something again?', yes, no, sayYes: OO7_WAY_SAY[yes], sayNo: OO7_WAY_SAY[no],
+    whyA: ['would mean this is not recycling, but it goes in the recycling bin.', `would mean this is recycling, but the ${{ 'again.hat': 'paper', 'again.jar': 'jar', 'again.box': 'box', 'again.sock': 'sock' }[no]} became a ${oo7Name(no).slice(4)}.`],
+    whyB: [`would mean the ${{ 'again.hat': 'paper', 'again.jar': 'jar', 'again.box': 'box', 'again.sock': 'sock' }[no]} is not used again, but it became a ${oo7Name(no).slice(4)}.`, 'would mean something is used again, but it goes to be made into something new.'] })),
+  ...[['water', 'sink', 'Are we saving water here?', 'Do we need to turn the water off?', 'The water is off, so we save water.', 'The water is running, so we need to turn it off.', 'the water is running', 'the water is off'], ['power', 'lamp', 'Are we saving power here?', 'Do we need to turn the light off?', 'The light is off, so we save power.', 'The light is on in the empty room, so we need to turn it off.', 'the light is on', 'the light is off']].map(([, k, a, b, sayYes, sayNo, on, off]) => ({ w: 1.5, a, b, yes: `${k}.off`, no: `${k}.on`, sayYes, sayNo,
+    whyA: [`would mean we are not saving here, but ${off}.`, `would mean we are saving here, but ${on}.`], whyB: [`would mean we do not need to turn it off, but ${on}.`, `would mean we need to turn it off, but ${off}.`] })),
+  ...[['sheet', 'peel'], ['metal', 'core'], ['bottle', 'used']].map(([yes, no]) => ({ w: 4 / 3, a: 'Does this go in our class\'s recycling bin?', b: 'Does this go in our class\'s trash can?', yes, no, sayYes: `The clean ${oo7Bin1(yes)} goes in our class's recycling bin.`, sayNo: `The ${oo7Bin1(no)} ${oo7Food(no)}, so it goes in the trash can.`,
+    whyA: [`would mean it never goes in the recycling bin, but the ${oo7Bin1(yes)} is clean.`, `would mean it goes in the recycling bin, but this ${oo7Food(no)}.`], whyB: [`would mean it never goes in the trash can, but this ${oo7Food(no)}.`, `would mean it goes in the trash can, but the ${oo7Bin1(yes)} is clean.`] })),
+];
+Object.assign(GENERATORS, {
+  'p3-out-which': (rng) => oo7Which(rng), 'p3-out-where': (rng) => oo7Where(rng), 'p3-out-next': (rng) => oo7Next(rng), 'p3-out-yesno': (rng) => oo7YesNo(rng, OO7_YN3, OO7_P3), 'p3-out-told': (rng) => oo7Told(rng),
+  'p4-again-way': (rng) => oo7Way(rng), 'p4-again-bin': (rng) => oo7Bins(rng), 'p4-again-become': (rng) => oo7Become(rng), 'p4-again-saves': (rng) => oo7Saves(rng), 'p4-again-yesno': (rng) => oo7YesNo(rng, OO7_YN4, OO7_P4),
+});
+// ---- Two flags, a pledge and a vote (pass OO, engineer EC4: Two flags and a promise, and Our class votes, pre-K 4; TEA's 2027
+// recommendations, VII.D.1 to VII.D.3; the lead's brief, engineer EC4's words). In plain terms: the two flags a Texas class meets, each drawn
+// to its law (the United States flag's thirteen stripes, red first, and fifty stars on blue; the Texas flag's blue stripe with one white
+// star, a white stripe over a red one), beside a yellow flag with a frog that Kerensa's class made for fun; Kerensa saying a pledge, in a
+// quiet time, or singing; and a class vote, one dot for each friend's vote. Every picture is a list of pieces laid out here, the screen
+// (OP4Civic in src/ui.jsx) only drawing what the list says, and every answer is read from the tables below, never written per question. A
+// token names a picture (civic:us); a lesson line can set two or three side by side (civic:us+tx). A vote is a token too: the two things
+// and how many votes each got (civic:bear5.truck3), counts of two to seven, ten votes at most and never a tie. No picture and no line says
+// that a child must say a pledge: some families choose not to, and the lesson says so.
+export const OP4_GROUPS = { book: ['bear', 'truck', 'moon'], game: ['ball', 'hoop', 'blocks'], snack: ['crackers', 'bananas', 'oranges'] };
+const OP4_THING = { bear: 'bear book', truck: 'truck book', moon: 'moon book', ball: 'ball game', hoop: 'hoop game', blocks: 'block game', crackers: 'crackers', bananas: 'bananas', oranges: 'oranges' };
+const op4Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const OP4_FLAGS = ['us', 'tx', 'frog'];
+const OP4_KID = { what: 'child', at: [50, 95], s: 1.05, look: 0, arm: 'side', mouth: 'smile' };
+const OP4_SCENES = {
+  ...Object.fromEntries(OP4_FLAGS.map((f) => [f, { h: 70, back: 'plain', pieces: [{ what: 'flag', of: f, at: [50, 35], w: 88 }] }])),
+  ...Object.fromEntries(OP4_FLAGS.map((f) => [`${f}.pole`, { h: 100, back: 'room', pieces: [{ what: 'pole', at: [14, 92], up: 82 }, { what: 'flag', of: f, at: [54, 36], w: 78 }] }])),
+  ...Object.fromEntries([['stars', 'us', [20, 27], 2.5], ['stripes', 'us', [72, 60], 2.5], ['star', 'tx', [20, 50], 1.65], ['frog', 'frog', [50, 50], 1.65]].map(([k, f, on, zoom]) => [`bit.${k}`, { h: 100, back: 'plain', pieces: [{ what: 'bit', of: f, on, zoom, at: [50, 50] }] }])),
+  ...Object.fromEntries(['us', 'tx'].map((f) => [`say.${f}`, { h: 100, back: 'room', pieces: [{ what: 'pole', at: [7, 92], up: 80 }, { what: 'flag', of: f, at: [28, 27], w: 41 }, { ...OP4_KID, at: [74, 95], look: -1, arm: 'heart', mouth: 'talk' }] }])),
+  quiet: { h: 100, back: 'room', pieces: [{ ...OP4_KID, at: [38, 95], arm: 'fold', mouth: 'shut' }, { what: 'thought', at: [76, 26] }] },
+  sing: { h: 100, back: 'room', pieces: [{ ...OP4_KID, arm: 'wide', mouth: 'sing' }, { what: 'note', at: [16, 30] }, { what: 'note', at: [86, 24] }, { what: 'note', at: [82, 58] }] },
+  ...Object.fromEntries([['flag', -1], ['door', 1]].map(([k, look]) => [`face.${k}`, { h: 100, back: 'room', pieces: [{ what: 'pole', at: [6, 92], up: 80 }, { what: 'flag', of: 'us', at: [20.5, 26], w: 28 }, { what: 'door', at: [85, 92] }, { ...OP4_KID, at: [53, 95], s: 0.95, look, side: true }] }])),
+  'stand.up': { h: 100, back: 'room', pieces: [{ what: 'chair', at: [80, 93] }, { ...OP4_KID, at: [38, 95] }] },
+  'stand.sit': { h: 100, back: 'room', pieces: [{ what: 'chair', at: [50, 93] }, { ...OP4_KID, at: [50, 90], sit: true }] },
+  ...Object.fromEntries(['heart', 'lips', 'up'].map((a) => [`hand.${a}`, { h: 100, back: 'plain', pieces: [{ ...OP4_KID, at: [a === 'up' ? 56 : 50, a === 'up' ? 141 : 150], s: a === 'up' ? 1.55 : 1.75, arm: a, mouth: a === 'heart' ? 'talk' : a === 'lips' ? 'shut' : 'smile' }] }])),
+  ...Object.fromEntries(Object.keys(OP4_THING).map((t) => [t, { h: 100, back: 'plain', pieces: [{ what: 'thing', of: t, at: [50, 50], s: 1 }] }])),
+  ...Object.fromEntries([['fair', [1, 1, 1]], ...[0, 1, 2].flatMap((i) => [[`two${i + 1}`, [0, 1, 2].map((j) => (i === j ? 2 : 1))], [`none${i + 1}`, [0, 1, 2].map((j) => (i === j ? 0 : 1))]])].map(([k, votes]) => [k, { h: 100, back: 'plain', pieces: votes.map((n, i) => ({ what: 'voter', who: i, votes: n, at: [18 + 32 * i, 50] })) }])),
+};
+// A vote's token read: its two things, both of one group, and how many votes each got, or null for one no class of ten could have.
+const op4Vote = (t) => { const m = /^([a-z]+)([2-7])\.([a-z]+)([2-7])$/.exec(String(t)); if (!m || !op4Is(OP4_THING, m[1]) || !op4Is(OP4_THING, m[3]) || m[1] === m[3]) return null; const rows = [[m[1], Number(m[2])], [m[3], Number(m[4])]]; const group = Object.keys(OP4_GROUPS).find((g) => OP4_GROUPS[g].includes(m[1]));
+  return OP4_GROUPS[group].includes(m[3]) && rows[0][1] !== rows[1][1] && rows[0][1] + rows[1][1] <= 10 ? { group, rows } : null; };
+const op4One = (t) => { if (op4Is(OP4_SCENES, t)) return { w: 100, ...OP4_SCENES[t] }; const v = op4Vote(t); if (!v) return null;
+  return { w: 130, h: 78, back: 'plain', pieces: v.rows.flatMap(([of, n], r) => [{ what: 'thing', of, at: [20, 21 + 36 * r], s: 0.36 }, ...Array.from({ length: n }, (_, i) => ({ what: 'dot', of, at: [46 + 12 * i, 21 + 36 * r] }))]) }; };
+// A token laid out, one box or up to three side by side, or null for one the screen does not draw.
+export const op4Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(op4One); if (parts.length > 3 || cells.some((c) => !c)) return null; let x = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x }; x += c.w; return cell; }); return { w: x, h: Math.max(...cells.map((c) => c.h)), cells: out }; };
+export const op4Of = (c) => { const m = /^civic:([a-z0-9.+]+)$/.exec(String(c)); return m && op4Scene(m[1]) ? m[1] : null; };
+// A tile or a picture said in the lessons' own words (describeChoice, and a screen reader).
+const OP4_NAMED = { us: 'the United States flag', tx: 'the Texas flag', frog: 'the class flag', 'us.pole': 'the United States flag', 'tx.pole': 'the Texas flag', 'frog.pole': 'the class flag',
+  'bit.stars': 'a piece of a flag with many stars', 'bit.stripes': 'a piece of a flag with many stripes', 'bit.star': 'a piece of a flag with one big star', 'bit.frog': 'a piece of a flag with a frog',
+  'say.us': 'Kerensa saying a pledge to the United States flag', 'say.tx': 'Kerensa saying a pledge to the Texas flag', quiet: 'Kerensa in a quiet time', sing: 'Kerensa singing', 'face.flag': 'Kerensa facing the flag', 'face.door': 'Kerensa facing the door', 'stand.up': 'Kerensa standing up', 'stand.sit': 'Kerensa sitting down',
+  'hand.heart': 'her hand over her heart', 'hand.lips': 'a finger on her lips', 'hand.up': 'her hand up high', fair: 'three friends with one vote each',
+  ...Object.fromEntries([1, 2, 3].flatMap((i) => [[`two${i}`, 'one friend with two votes'], [`none${i}`, 'one friend with no vote']])), ...Object.fromEntries(Object.entries(OP4_THING).map(([k, n]) => [k, `the ${n}`])) };
+const OP4_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+export const op4Name = (t) => { if (op4Is(OP4_NAMED, t)) return OP4_NAMED[t]; const v = op4Vote(t); return v ? v.rows.map(([k, n]) => `${OP4_NUM[n]} votes for the ${OP4_THING[k]}`).join(' and ') : undefined; };
+export const op4Said = (c) => { const tok = op4Of(c); if (!tok) return null; const xs = tok.split('+').map(op4Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const OP4_HEARD = { frog: ['frog'], 'frog.pole': ['frog'], 'bit.stars': ['piece', 'stars'], 'bit.stripes': ['piece', 'stripes'], 'bit.star': ['piece', 'star'], 'bit.frog': ['piece', 'frog'], 'say.us': ['pledge', 'flag'], 'say.tx': ['pledge', 'Texas flag'], quiet: ['quiet time'], sing: ['sing'], 'face.flag': ['facing the flag'], 'face.door': ['facing the door'], 'stand.up': ['standing up'], 'stand.sit': ['sitting down'],
+  'hand.heart': ['hand', 'heart'], 'hand.lips': ['finger', 'lips'], 'hand.up': ['hand', 'up'], fair: ['one vote'], two1: ['two votes'], two2: ['two votes'], two3: ['two votes'], none1: ['no vote'], none2: ['no vote'], none3: ['no vote'] };
+export const op4Heard = (t) => { const v = op4Vote(t); return v ? v.rows.map(([k]) => OP4_THING[k]) : op4Is(OP4_HEARD, t) ? OP4_HEARD[t] : [op4Name(t).replace(/^the /, '')]; };
+export const op4Tokens = (v) => { const s = v && typeof v.show === 'string' ? op4Of(`civic:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The banks. Every reason after a wrong tap says what the tapped one shows or is for, in the lesson's own words, and never names the
+// answer while two choices are still open. Each yes or no is asked two ways over two pictures, so every question and every picture is Yes
+// half the time, and it steps aside, a whole such set at a time, for a thing another bank of the round has told (acrossBanks).
+const OP4_FLAG_OTHERS = ['which', 'look', 'now']; const OP4_VOTE_OTHERS = ['won', 'count', 'fair'];
+const op4T = (t) => `civic:${t}`; const op4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const op4Pick = (rng, rows) => { const tot = rows.reduce((s, r) => s + (r.w || 1), 0); let x = rng() * tot; for (const r of rows) { x -= r.w || 1; if (x < 0) return r; } return rows[rows.length - 1]; };
+const op4Ask = (rng, o) => ({ type: 'choice', story: o.look || (o.story ? `Listen. ${o.story}` : null), prompt: o.prompt, choices: o.sorted || (o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng)), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...(o.across || {}),
+  explain: o.explain, visual: o.show ? { kind: 'civic', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// Which flag is asked: the two flags of the standard a little more often than the class's own, so the frog is never the safe guess.
+const op4Flag = (rng) => op4Pick(rng, [{ f: 'us', w: 0.37 }, { f: 'tx', w: 0.37 }, { f: 'frog', w: 0.26 }]).f;
+const OP4_FLAG_SAY = { us: 'It has many stars and many stripes.', tx: 'It has just one star, a big white star on blue.', frog: 'It is yellow, with a frog.' };
+// Which one is the Texas flag? Which flag is for our state? All three flags, laid flat or each on a pole, the flag asked for by its name
+// or by whom it is for. Keyed by the way asked and the flag.
+export const OP4_FOR = { us: ['Which one is the United States flag?', 'Which flag is for our whole country?', 'is for our whole country.'], tx: ['Which one is the Texas flag?', 'Which flag is for our state?', 'is for our state.'], frog: ['Which one is the class flag?', 'Which flag did Kerensa\'s class make?', 'is just for fun, and Kerensa\'s class made it.'] };
+const OP4_NAME_WHY = { us: 'has many stars and many stripes.', tx: 'has just one star.', frog: 'has a frog, and no stars.' };
+function op4Which(rng) { const f = op4Flag(rng); const pole = rng() < 0.5 ? '.pole' : ''; const named = rng() < 0.5; const N = op4Cap(op4Name(f));
+  return op4Ask(rng, { prompt: OP4_FOR[f][named ? 0 : 1], answer: op4T(`${f}${pole}`), key: `op4 which ${f} ${named ? 'name' : 'for'}`, across: acrossBanks('which', ['yesno'], [`names ${f}`]), explain: `${N}. ${named ? OP4_FLAG_SAY[f] : f === 'frog' ? 'Kerensa\'s class made it just for fun.' : f === 'us' ? 'The United States is our whole country.' : 'Texas is our state.'}`,
+    wrong: OP4_FLAGS.filter((x) => x !== f).map((x) => [op4T(`${x}${pole}`), op4Cap(op4Name(x)), named ? OP4_NAME_WHY[x] : OP4_FOR[x][2]]) }); }
+// Which flag has just one star? Here is a little piece of a flag: which flag is it from? What is on each flag, asked in words, or by a
+// round piece of the real drawing seen close. A white stripe over a red one makes no piece (since round one's fixes), since the United
+// States flag has that too, all the way down. Every flag is asked by a piece half the time, so a piece gives no flag away. Keyed by the thing looked for and the way asked.
+export const OP4_LOOK = [
+  { f: 'us', k: 'stars', ask: 'many stars', say: 'It has many little white stars on blue.', bit: 'many stars' }, { f: 'us', k: 'stripes', ask: 'many stripes', say: 'Its stripes go red, white, red, white.', bit: 'many stripes' },
+  { f: 'tx', k: 'star', ask: 'just one star', say: 'It has just one star, a big white star on blue.', bit: 'one big star' }, { f: 'tx', k: 'two', ask: 'just one white stripe', say: 'It has just one white stripe and one red stripe.' },
+  { f: 'frog', k: 'frog', ask: 'a frog', say: 'It has a frog, and Kerensa\'s class made it.', bit: 'a frog' }, { f: 'frog', k: 'none', ask: 'no stars at all', say: 'It has a frog, and no stars.' },
+];
+const OP4_LOOK_WHY = { us: { star: 'has many stars, not just one.', two: 'has many white stripes, not just one.', frog: 'has stars and stripes, and no frog.', none: 'has many stars.' }, tx: { stars: 'has just one star.', stripes: 'has just one white stripe and one red stripe.', frog: 'has one star, and no frog.', none: 'has just one star.' }, frog: { stars: 'has no stars at all.', stripes: 'has no stripes at all.', star: 'has no stars at all.', two: 'has no stripes at all.' } };
+// The frog piece's two reasons never say frog, the answer's own word, or a first wrong tap would hear neither (the cold read's S1).
+const OP4_BIT_WHY = { us: { star: 'has many little stars', frog: 'has many stars' }, tx: { stars: 'has just one star', stripes: 'has just one white stripe and one red stripe', frog: 'has just one star' }, frog: { stars: 'has no stars', stripes: 'has no stripes', star: 'has no stars' } };
+function op4Look(rng) { const f = op4Flag(rng); const bit = rng() < 0.5; const r = pick(rng, OP4_LOOK.filter((x) => x.f === f && (!bit || x.bit))); const pole = !bit && rng() < 0.5 ? '.pole' : '';
+  const said = bit ? `This piece has ${r.bit}, so it is from ${op4Name(f)}.` : r.say;
+  return op4Ask(rng, { look: bit ? 'Here is a little piece of a flag.' : null, prompt: bit ? 'Which flag is it from?' : `Which flag has ${r.ask}?`, show: bit ? `bit.${r.k}` : null, answer: op4T(`${f}${pole}`), key: `op4 look ${r.k} ${bit ? 'piece' : 'words'}`, across: acrossBanks('look', ['yesno'], [`looks ${f}`]), explain: `${op4Cap(op4Name(f))}. ${said}`,
+    wrong: OP4_FLAGS.filter((x) => x !== f).map((x) => [op4T(`${x}${pole}`), op4Cap(op4Name(x)), bit ? `${OP4_BIT_WHY[x][r.k]}, and this piece has ${r.f === 'frog' ? 'no stars' : r.bit}.` : OP4_LOOK_WHY[x][r.k]]) }); }
+// Listen. It is a moment of silence. Which picture shows Kerensa now? Four things a class does together: a pledge to one flag or the
+// other, the quiet time, a song. The right one is picked first and two of the other three beside it, so each is right a third of the times
+// it is shown. Keyed by the story.
+export const OP4_NOW = [
+  { act: 'say.us', story: 'Kerensa says the pledge to the United States flag.', say: 'The flag has many stars, and her hand is over her heart.' }, { act: 'say.us', story: 'Kerensa says a promise to the flag with many stars.', say: 'The flag has many stars, and her hand is over her heart.' },
+  { act: 'say.tx', story: 'Kerensa says the pledge to the Texas flag.', say: 'The flag has just one star, and her hand is over her heart.' }, { act: 'say.tx', story: 'Kerensa says a promise to the flag with just one star.', say: 'The flag has just one star, and her hand is over her heart.' },
+  { act: 'quiet', story: 'It is a moment of silence.', say: 'Kerensa does not talk, because it is a quiet time to think.' }, { act: 'quiet', story: 'Nobody in the class talks, and Kerensa thinks.', say: 'It is a quiet time to think.' },
+  { act: 'sing', story: 'It is time to sing a song.', say: 'Kerensa sings out loud, with music all around her.' }, { act: 'sing', story: 'Now the class sings a song.', say: 'Kerensa sings out loud, with music all around her.' },
+];
+const OP4_NOW_WHY = { 'say.us': 'shows a pledge to the flag with many stars.', 'say.tx': 'shows a pledge to the flag with just one star.', quiet: 'shows a quiet time, with no words at all.', sing: 'shows Kerensa singing a song.' };
+function op4Now(rng) { const acts = shuffle(rng, ['say.us', 'say.tx', 'quiet', 'sing']).slice(0, 3); const act = acts[0]; const r = pick(rng, OP4_NOW.filter((x) => x.act === act));
+  return op4Ask(rng, { story: r.story, prompt: 'Which picture shows Kerensa now?', answer: op4T(act), key: `op4 now ${r.story}`, across: acrossBanks('now', ['yesno'], [`acts ${act}`]), explain: r.say, wrong: acts.slice(1).map((a) => [op4T(a), 'This picture', OP4_NOW_WHY[a]]) }); }
+// Listen. Kerensa says a pledge. Where does her hand go? Over her heart for a pledge, a finger on her lips for a quiet time, and up high to
+// ask for a turn to talk; all three shown, each right a third of the time. Keyed by the story.
+export const OP4_HAND = [
+  { at: 'heart', story: 'Kerensa says a pledge to the flag.' }, { at: 'heart', story: 'Kerensa stands up, and she says a promise to the Texas flag.' }, { at: 'heart', story: 'Kerensa faces the United States flag, and she says a pledge.' },
+  { at: 'lips', story: 'Kerensa shows her friends that it is a quiet time.' }, { at: 'lips', story: 'It is a moment of silence, and Kerensa shows her friends how to be quiet.' }, { at: 'lips', story: 'Nobody talks now, and Kerensa shows her friends how to be quiet.' },
+  { at: 'up', story: 'Kerensa wants a turn to talk.' }, { at: 'up', story: 'Kerensa asks her teacher for a turn to talk.' }, { at: 'up', story: 'Kerensa wants to talk about her dog.' },
+];
+const OP4_HAND_SAY = { heart: 'Over her heart. That is where her hand goes for a pledge.', lips: 'One finger on her lips. That means no talking.', up: 'Up high. That is how she asks for a turn to talk.' };
+const OP4_HAND_WHY = { heart: 'is for a pledge.', lips: 'means no talking.', up: 'is for a turn to talk.' };
+function op4Hand(rng) { const at = pick(rng, Object.keys(OP4_HAND_SAY)); const r = pick(rng, OP4_HAND.filter((x) => x.at === at));
+  return op4Ask(rng, { story: r.story, prompt: 'Where does her hand go?', answer: op4T(`hand.${at}`), key: `op4 hand ${r.story}`, explain: OP4_HAND_SAY[at], wrong: Object.keys(OP4_HAND_SAY).filter((x) => x !== at).map((x) => [op4T(`hand.${x}`), op4Cap(op4Name(`hand.${x}`)), OP4_HAND_WHY[x]]) }); }
+// What each of Kerensa's three acts is asked by, and what is so of its picture.
+const OP4_SAY = { ask: 'Is Kerensa saying a pledge?', say: 'Kerensa says a pledge out loud, with her hand over her heart.', is: 'Kerensa is saying a pledge', not: 'Kerensa is not saying a pledge', but: 'she talks with her hand over her heart' };
+const OP4_ACT = { 'say.us': OP4_SAY, 'say.tx': OP4_SAY, quiet: { ask: 'Is this a quiet time?', say: 'Kerensa does not talk, because it is a quiet time to think.', is: 'this is a quiet time', not: 'this is not a quiet time', but: 'Kerensa does not talk' }, sing: { ask: 'Is Kerensa singing a song?', say: 'Kerensa sings out loud, with music all around her.', is: 'Kerensa is singing a song', not: 'Kerensa is not singing a song', but: 'we see music all around her' } };
+// Yes or no, each kind two questions over two pictures; tells names what another bank of the round may already have told of each.
+const OP4_YN_FLAG = [
+  ...['', '.pole'].map((p) => ({ w: 0.5, a: 'Is this the United States flag?', b: 'Is this the Texas flag?', yes: `us${p}`, no: `tx${p}`, tells: ['names us', 'names tx'], sayYes: 'It has many stars, so it is the United States flag.', sayNo: 'It has just one star, so it is the Texas flag.',
+    whyA: ['would mean it is not the United States flag, but it has many stars.', 'would mean it is the United States flag, but it has just one star.'], whyB: ['would mean it is not the Texas flag, but it has just one star.', 'would mean it is the Texas flag, but it has many stars.'] })),
+  ...['', '.pole'].map((p) => ({ w: 0.5, a: 'Does this flag have just one star?', b: 'Does this flag have many stars?', yes: `tx${p}`, no: `us${p}`, tells: ['looks tx', 'looks us'], sayYes: 'We see just one star, a big white star on blue.', sayNo: 'We see many little stars on blue.',
+    whyA: ['would mean it does not have just one star, but we see just one.', 'would mean it has just one star, but we see many stars.'], whyB: ['would mean it does not have many stars, but we see many.', 'would mean it has many stars, but we see just one.'] })),
+  ...[['say.us', 'quiet'], ['say.tx', 'quiet'], ['sing', 'quiet'], ['sing', 'quiet'], ['say.us', 'sing'], ['say.tx', 'sing']].map(([yes, no]) => { const Y = OP4_ACT[yes]; const N = OP4_ACT[no]; return { w: 0.25, a: Y.ask, b: N.ask, yes, no, tells: [...new Set([yes, no].flatMap((x) => (/^say/.test(x) ? ['acts say.us', 'acts say.tx'] : [`acts ${x}`])))], sayYes: Y.say, sayNo: N.say,
+    whyA: [`would mean ${Y.not}, but ${Y.but}.`, `would mean ${Y.is}, but ${N.but}.`], whyB: [`would mean ${N.not}, but ${N.but}.`, `would mean ${N.is}, but ${Y.but}.`] }; }),
+  { a: 'Is Kerensa facing the flag?', b: 'Is Kerensa facing the door?', yes: 'face.flag', no: 'face.door', tells: ['faces'], sayYes: 'Kerensa looks at the flag.', sayNo: 'Kerensa looks at the door.', whyA: ['would mean Kerensa is not facing the flag, but she looks at it.', 'would mean Kerensa is facing the flag, but she looks at the door.'], whyB: ['would mean Kerensa is not facing the door, but she looks at it.', 'would mean Kerensa is facing the door, but she looks at the flag.'] },
+  { a: 'Is Kerensa standing up?', b: 'Is Kerensa sitting down?', yes: 'stand.up', no: 'stand.sit', tells: ['stands'], sayYes: 'Kerensa stands up tall.', sayNo: 'Kerensa sits down on a chair.', whyA: ['would mean Kerensa is not standing up, but she stands up tall, not on a chair.', 'would mean Kerensa is standing up, but she sits on a chair.'], whyB: ['would mean Kerensa is not sitting down, but she sits on a chair.', 'would mean Kerensa is sitting down, but she stands up tall.'] },
+];
+// One yes or no of either lesson from its set: a question picked, a picture picked, the answer worked out from the two (the first question
+// is Yes over the set's yes picture, the second over its no picture).
+const op4YesNo = (rng, r, others) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no; const say = onYes ? r.sayYes : r.sayNo; const why = first ? r.whyA : r.whyB;
+  return op4Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `op4 yesno ${first ? r.a : r.b} ${show}`, across: acrossBanks('yesno', others, r.tells), explain: `${yes ? 'Yes' : 'No'}. ${say}`, why: why[yes ? 0 : 1] }); };
+
+// A vote dealt: a group, two of its three things in either order, and how many votes each got, ten at most and never the same number.
+export const OP4_COUNTS = [[5, 3], [4, 2], [6, 4], [5, 4], [6, 3], [7, 3], [3, 2]];
+// How many votes did it get? offers both rows' numbers and one no row shows, dealt so each number is that wrong one a third of the times it
+// is shown, and no number is safer to tap than another.
+const OP4_NO_ROW = { '5-3': [2, 6], '4-2': [3], '6-4': [3, 5], '5-4': [3, 7], '6-3': [2, 4], '7-3': [5, 6], '3-2': [4] };
+const op4N = (t) => `the ${OP4_THING[t]}`; const op4Row = (t, n) => `${t}${n}`;
+const op4Deal = (rng, group) => { const [a, b] = shuffle(rng, OP4_GROUPS[group]); const [hi, lo] = pick(rng, OP4_COUNTS); const aWins = rng() < 0.5; const rows = [[a, aWins ? hi : lo], [b, aWins ? lo : hi]]; return { rows, show: rows.map(([t, n]) => op4Row(t, n)).join('.'), win: aWins ? a : b, lose: aWins ? b : a, hi, lo }; };
+// Which book won the vote? Which book got fewer votes? The dots counted and compared, each asked half the time over one kind of picture,
+// so neither the longer row nor the shorter is always right. Keyed by the votes and the way asked.
+function op4Won(rng) { const g = pick(rng, Object.keys(OP4_GROUPS)); const d = op4Deal(rng, g); const more = rng() < 0.5; const a = more ? d.win : d.lose; const b = more ? d.lose : d.win; const [na, nb] = more ? [d.hi, d.lo] : [d.lo, d.hi];
+  return op4Ask(rng, { prompt: more ? `Which ${g} won the vote?` : `Which ${g} got fewer votes?`, show: d.show, answer: op4T(a), key: `op4 won ${more} ${d.show}`, across: acrossBanks('won', ['yesno'], [`won ${g}`]), explain: `${op4Cap(op4N(a))}. ${op4Cap(OP4_NUM[na])} is ${more ? 'more' : 'fewer'} than ${OP4_NUM[nb]}.`,
+    wrong: [[op4T(b), op4Cap(op4N(b)), `got ${OP4_NUM[nb]} votes, and ${OP4_NUM[nb]} is ${more ? 'fewer' : 'more'} than ${OP4_NUM[na]}.`]] }); }
+// How many votes did the bear book get? The two rows' numbers and one more, a number no row shows, from least to most. Keyed by the votes
+// and the thing asked.
+function op4Count(rng) { const g = pick(rng, Object.keys(OP4_GROUPS)); const d = op4Deal(rng, g); const i = rng() < 0.5 ? 0 : 1; const [t, n] = d.rows[i]; const [u, m] = d.rows[1 - i]; const x = pick(rng, OP4_NO_ROW[`${d.hi}-${d.lo}`]); const N = (v) => op4Cap(OP4_NUM[v]);
+  return op4Ask(rng, { prompt: rng() < 0.5 ? `How many votes did ${op4N(t)} get?` : `How many friends voted for ${op4N(t)}?`, show: d.show, answer: String(n), sorted: [n, m, x].sort((p, q) => p - q).map(String), key: `op4 count ${t} ${d.show}`, across: acrossBanks('count', ['yesno'], [`count ${g}`]), explain: `${N(n)}. ${op4Cap(op4N(t))} got ${OP4_NUM[n]} votes, one dot for each friend.`,
+    wrong: [[String(m), N(m), `is how many votes ${op4N(u)} got.`], [String(x), N(x), `is ${x > n ? 'too many' : 'too few'}. Count the dots again, one at a time.`]] }); }
+// Listen. The bear book won the vote. Lev voted for the truck book. Which book does the class read now? Everyone goes with the one that
+// won, and on another day the other one can have a turn: each half the time, the third thing of the group never in the vote, and the two
+// named first as often. Keyed by the two things and the way asked.
+const OP4_AFTER = { book: ['Which book does the class read now?', 'the whole class reads it.', 'the class read it'], game: ['Which game does the class play now?', 'the whole class plays it.', 'the class played it'], snack: ['Which snack does the class have now?', 'the whole class has some.', 'the class had some'] };
+function op4After(rng) { const g = pick(rng, Object.keys(OP4_GROUPS)); const [w, l, other] = shuffle(rng, OP4_GROUPS[g]); const now = rng() < 0.5; const winFirst = rng() < 0.5; const [ask, all, did] = OP4_AFTER[g]; const W = op4N(w); const O = op4N(l); const it = g === 'snack' ? 'they' : 'it';
+  const [A, B] = winFirst ? [W, O] : [O, W]; const story = now ? (winFirst ? `${op4Cap(W)} won the vote. Lev voted for ${O}.` : `Lev voted for ${O}. ${op4Cap(W)} won the vote.`) : `The class voted for ${A} or ${B}. ${op4Cap(W)} won, and ${did}. Now it is another day.`; const a = now ? w : l; const b = now ? l : w;
+  return op4Ask(rng, { story, prompt: now ? ask : `Which ${g} can have a turn now?`, answer: op4T(a), key: `op4 after ${now} ${w} ${l}`, explain: now ? `${op4Cap(W)} won the vote, so ${all}` : `${op4Cap(O)} did not win last time, so now ${it} can have a turn.`,
+    wrong: [[op4T(b), op4Cap(op4N(b)), now ? `did not win, so ${it} can have a turn another day.` : 'had a turn already.'], [op4T(other), op4Cap(op4N(other)), `${g === 'snack' ? 'were' : 'was'} not in this vote${now ? '' : g === 'snack' ? ', so they wait for a vote of their own' : ', so it waits for a vote of its own'}.`]] }); }
+// Which picture shows a fair vote? One vote for each friend is fair; two votes for one friend, or a friend the class forgot, is not. All
+// three shown, each right a third of the time, the friend it happens to standing in any of the three places. Keyed by the way asked.
+export const OP4_FAIR = {
+  fair: [[null, 'Which picture shows a fair vote?'], ['Each friend gets just one vote.', 'Which picture shows the vote?']], two: [[null, 'Which picture shows one friend with two votes?'], ['One friend votes two times.', 'Which picture shows the vote?']], none: [[null, 'Which picture shows a friend with no vote?'], ['The class forgot to ask one friend.', 'Which picture shows the vote?']],
+};
+const OP4_FAIR_SAY = { fair: 'Each friend has one vote, so it is fair.', two: 'One friend has two votes, so it is not fair.', none: 'One friend has no vote, so it is not fair.' };
+const OP4_FAIR_WHY = { fair: 'has one vote for each friend.', two: 'has two votes for one friend.', none: 'has a friend with no vote.' };
+function op4Fair(rng) { const k = pick(rng, Object.keys(OP4_FAIR)); const [story, prompt] = pick(rng, OP4_FAIR[k]); const i = randInt(rng, 1, 3); const j = randInt(rng, 1, 3); const tok = { fair: 'fair', two: `two${i}`, none: `none${j}` };
+  return op4Ask(rng, { story, prompt, answer: op4T(tok[k]), key: `op4 fair ${k} ${story ? 'story' : 'words'}`, across: acrossBanks('fair', ['yesno'], [`fair ${k}`]), explain: OP4_FAIR_SAY[k], wrong: Object.keys(OP4_FAIR).filter((x) => x !== k).map((x) => [op4T(tok[x]), 'This picture', OP4_FAIR_WHY[x]]) }); }
+// Yes or no over a vote: did this one win or that one, over a vote and the same vote turned round; did it get five votes or three; is the
+// vote fair, or does one friend have two votes; is it fair, or did the class forget a friend; and which of the two is not fair.
+function op4VoteSet(rng) { const k = op4Pick(rng, [{ k: 'won', w: 3 }, { k: 'count', w: 3 }, { k: 'two', w: 4 / 3 }, { k: 'none', w: 4 / 3 }, { k: 'both', w: 4 / 3 }]).k; const g = pick(rng, Object.keys(OP4_GROUPS)); const d = op4Deal(rng, g); const [t, n] = d.rows[0]; const [u, m] = d.rows[1]; const W = (v) => OP4_NUM[v]; const i = randInt(rng, 1, 3);
+  if (k === 'won') { const [hi, lo] = [Math.max(n, m), Math.min(n, m)]; const says = (x) => `${op4Cap(op4N(x))} won, because ${W(hi)} is more than ${W(lo)}.`; const y = (x) => `would mean ${op4N(x)} did not win, but ${W(hi)} is more than ${W(lo)}.`; const z = (x) => `would mean ${op4N(x)} won, but ${W(lo)} is fewer than ${W(hi)}.`;
+    return { a: `Did ${op4N(t)} win?`, b: `Did ${op4N(u)} win?`, yes: `${op4Row(t, hi)}.${op4Row(u, lo)}`, no: `${op4Row(t, lo)}.${op4Row(u, hi)}`, tells: [`won ${g}`], sayYes: says(t), sayNo: says(u), whyA: [y(t), z(t)], whyB: [y(u), z(u)] }; }
+  if (k === 'count') { const w = (x, y, not) => `would mean ${op4N(t)} did ${not ? 'not ' : ''}get ${W(x)} votes, but we count ${W(y)} dots.`; return { a: `Did ${op4N(t)} get ${W(n)} votes?`, b: `Did ${op4N(t)} get ${W(m)} votes?`, yes: `${op4Row(t, n)}.${op4Row(u, m)}`, no: `${op4Row(t, m)}.${op4Row(u, n)}`, tells: [`count ${g}`], sayYes: `${op4Cap(op4N(t))} got ${W(n)} votes.`, sayNo: `${op4Cap(op4N(t))} got ${W(m)} votes.`,
+    whyA: [w(n, n, true), w(n, m).replace('did get', 'got')], whyB: [w(m, m, true), w(m, n).replace('did get', 'got')] }; }
+  if (k === 'two') return { a: 'Is this vote fair?', b: 'Does one friend have two votes?', yes: 'fair', no: `two${i}`, tells: ['fair fair', 'fair two'], sayYes: 'Each friend has one vote.', sayNo: 'One friend has two votes, so it is not fair.', whyA: ['would mean this vote is not fair, but each friend has one vote.', 'would mean this vote is fair, but one friend has two votes.'], whyB: ['would mean no friend has two votes, but one friend does.', 'would mean one friend has two votes, but each friend has just one.'] };
+  if (k === 'both') return { a: 'Does one friend have two votes?', b: 'Did the class forget a friend?', yes: `two${i}`, no: `none${i}`, tells: ['fair two', 'fair none'], sayYes: 'One friend has two votes, so it is not fair.', sayNo: 'One friend has no vote, so it is not fair.', whyA: ['would mean no friend has two votes, but one friend does.', 'would mean one friend has two votes, but one friend has no vote.'], whyB: ['would mean the class forgot no friend, but one friend has no vote.', 'would mean the class forgot a friend, but each friend has a vote.'] };
+  return { a: 'Is this vote fair?', b: 'Did the class forget a friend?', yes: 'fair', no: `none${i}`, tells: ['fair fair', 'fair none'], sayYes: 'Each friend has one vote.', sayNo: 'One friend has no vote, so it is not fair.', whyA: ['would mean this vote is not fair, but each friend has one vote.', 'would mean this vote is fair, but one friend has no vote.'], whyB: ['would mean the class forgot no friend, but one friend has no vote.', 'would mean the class forgot a friend, but each friend has one vote.'] }; }
+Object.assign(GENERATORS, {
+  'p4-flag-which': (rng) => op4Which(rng), 'p4-flag-look': (rng) => op4Look(rng), 'p4-pledge-now': (rng) => op4Now(rng), 'p4-pledge-hand': (rng) => op4Hand(rng), 'p4-flag-yesno': (rng) => op4YesNo(rng, op4Pick(rng, OP4_YN_FLAG), OP4_FLAG_OTHERS),
+  'p4-vote-won': (rng) => op4Won(rng), 'p4-vote-count': (rng) => op4Count(rng), 'p4-vote-after': (rng) => op4After(rng), 'p4-vote-fair': (rng) => op4Fair(rng), 'p4-vote-yesno': (rng) => op4YesNo(rng, op4VoteSet(rng), OP4_VOTE_OTHERS),
+});
+// ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;
+// TEA's 2027 recommendations, VI.E.1; the lead's brief, engineer EB3's words). In plain terms: a block, a box, paper, play dough and a
+// blanket can each do something of their own (stack up tall, bend, change shape when we press), and so each one makes different things; and
+// at pre-K 4 a job is matched to its tool (child scissors, tape, glue, a crayon, a ruler, a paintbrush) and to its material (a box, paper,
+// cloth, a plastic tub). Every answer is read from the tables below, never written per question, and every picture is laid out by oo8Scene,
+// the screen only drawing what it lists. A token names a picture (craft:tower):
+//   block box paper dough blanket                  the five things to build with, each in two more looks (blockb blockc)
+//   tower wall, house train, fan crown, snail bowl, tent bed      what each of the five was made into, two apiece, in that order
+//   scissors tape glue crayon ruler brush          the six tools
+//   cut joined stuck plan straight painted         what each tool does, in that order
+//   cloth tub                                      two more materials; flag curtain boat, with roofon, what the four are good for
+//   roofon roofoff, stands bent, straight wavy, boat soggy, dryteddy wetteddy     what went well beside what went wrong; drybox wetbox
+//   tallup tallbent tallsquish, tentup tentdown     a tall tower and a tent of one plain color each, standing or not (pre-K 3)
+//   row.paper.fan.crown                            two to four of them side by side
+// Safety, in the words and the drawings: child scissors have round tips and a grown-up beside; a grown-up cuts the cardboard; play dough is
+// for hands and never for mouths; a blanket goes over two chairs with a grown-up; no hammer, nail or hot glue, and no small piece.
+export const OO8_MADE = { block: ['tower', 'wall'], box: ['house', 'train'], paper: ['fan', 'crown'], dough: ['snail', 'bowl'], blanket: ['tent', 'bed'] };
+export const OO8_TOOLS = { scissors: 'cut', tape: 'joined', glue: 'stuck', crayon: 'plan', ruler: 'straight', brush: 'painted' };
+export const OO8_GOOD = { box: 'roofon', paper: 'flag', cloth: 'curtain', tub: 'boat' };
+// Each picture's name as a lesson says it, and, where a tile needs more, what a screen reader and More Info say for it.
+const OO8_NAME = { block: 'block', box: 'box', paper: 'paper', dough: 'play dough', blanket: 'blanket', tower: 'tower', wall: 'wall', house: 'house', train: 'train', fan: 'fan', crown: 'crown', snail: 'snail', bowl: 'bowl', tent: 'tent', bed: 'bed',
+  scissors: 'scissors', tape: 'tape', glue: 'glue', crayon: 'crayon', ruler: 'ruler', brush: 'paintbrush', cut: 'flag cut out of paper', joined: 'two boxes held together', stuck: 'star stuck on a box', plan: 'plan of a house', straight: 'straight line', painted: 'red box',
+  cloth: 'cloth', tub: 'plastic tub', flag: 'flag', curtain: 'curtain', boat: 'boat floating', soggy: 'boat sinking', roofon: 'roof on the house', roofoff: 'roof on the ground', drybox: 'dry box', wetbox: 'wet box', tallup: 'tower standing up', tallbent: 'tower bent over', tallsquish: 'tower squished down', tentup: 'tent over two chairs', tentdown: 'tent down on the floor', stands: 'wall standing up', bent: 'wall bent over', wavy: 'wavy line', dryteddy: 'dry teddy bear', wetteddy: 'wet teddy bear' };
+// A block, a box, paper, play dough and a blanket come in three looks each (block, blockb, blockc): another color, or a box shut or tall. The
+// can bank deals one look to a pair and the need bank the third, so no color tells what a thing is made of, and a round, which never has one answer
+// twice, does not steer one bank's answer by another's.
+const oo8Base = (t) => { const m = /^(block|box|paper|dough|blanket)[bc]$/.exec(String(t)); return m ? m[1] : t; };
+const oo8Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+// A token read: the pictures in it, or null for one the screen does not draw.
+export const oo8Read = (token) => { const parts = String(token).split('.'); const row = parts[0] === 'row'; const things = row ? parts.slice(1) : parts;
+  return things.every((t) => oo8Own(OO8_NAME, oo8Base(t))) && (row ? things.length >= 2 && things.length <= 4 : things.length === 1) ? things : null; };
+export const oo8Of = (c) => { const m = /^craft:([a-z.]+)$/.exec(String(c)); return m && oo8Read(m[1]) ? m[1] : null; };
+// The box and where each picture's square cell starts in it.
+export const oo8Scene = (token) => { const ts = oo8Read(token); return ts ? { w: ts.length * 100 + (ts.length - 1) * 10, h: 100, pieces: ts.map((what, i) => ({ what, x: i * 110 })) } : null; };
+export const oo8Said = (c) => { const tok = oo8Of(c); if (!tok) return null; const all = oo8Read(tok).map((t) => `the ${OO8_NAME[oo8Base(t)]}`); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OO8_HEARD = { block: 'blocks?', box: 'box|boxes', cut: 'flag', joined: 'boxes', stuck: 'star', plan: 'plan', straight: 'line', wavy: 'line', painted: 'box', tub: 'tub', boat: 'boat', soggy: 'boat', roofon: 'roof|house', roofoff: 'roof', drybox: 'box', wetbox: 'box', tallup: 'tower', tallbent: 'tower', tallsquish: 'tower', tentup: 'tent', tentdown: 'tent', stands: 'wall', bent: 'wall', dryteddy: 'bear', wetteddy: 'bear' };
+export const oo8Heard = (t) => oo8Own(OO8_HEARD, oo8Base(t)) || oo8Own(OO8_NAME, oo8Base(t));
+export const oo8Nouns = (v) => (v && typeof v.show === 'string' ? oo8Read(v.show) : null) || [];
+
+// The banks. Every reason after a wrong tap says what the tapped one is like or is for, in the lesson's own words, and never names the answer.
+const oo8Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const oo8T = (t) => `craft:${t}`;
+const oo8Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const oo8The = (t) => oo8Cap(`the ${OO8_NAME[oo8Base(t)]}`);
+const oo8Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([t]) => t)].map(oo8T)) : yesNo(rng), answer: o.yes === undefined ? oo8T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'craft', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, why, name]) => [oo8T(t), { name: name || oo8The(t), why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+export const oo8From = (thing) => Object.keys(OO8_MADE).find((m) => OO8_MADE[m].includes(thing)) || null;
+// Three things to build with that can fairly stand side by side, and what each may be asked for there: no one of the three could make what
+// another is asked for (a blanket makes a house of a kind and paper a small bowl, so those never meet). Each of a set's three is asked for
+// as often as the others, so the three tiles alone never tell.
+export const OO8_SETS3 = [
+  { block: ['tower'], blanket: ['tent', 'bed'], dough: ['snail', 'bowl'] },
+  { block: ['tower', 'wall'], paper: ['fan', 'crown'], blanket: ['tent', 'bed'] },
+  { box: ['train'], blanket: ['tent'], dough: ['snail', 'bowl'] },
+  { box: ['train', 'house'], paper: ['fan', 'crown'], dough: ['snail'] },
+];
+// What is the tower made of? (pre-K 3) A thing somebody built, and three things to build with. Keyed by the thing, a key the need bank
+// shares, so a round asks about each thing once.
+const OO8_MADE_SAY = { tower: 'The tower is made of blocks, stacked up tall.', wall: 'The wall is made of blocks, side by side.', house: 'The house is made of a big box.', train: 'The train is made of boxes in a row.', fan: 'The fan is made of paper, and it folds.', crown: 'The crown is made of paper, and it bends around a head.',
+  snail: 'The snail is made of play dough.', bowl: 'The bowl is made of play dough.', tent: 'The tent is made of a blanket over two chairs.', bed: 'The bed is made of a soft blanket.' };
+const OO8_UNSEEN = { block: 'is hard, and we see no blocks in it.', box: 'is stiff, and we see no box in it.', paper: 'is thin, and we see no paper in it.', dough: 'is soft, and we see no play dough in it.', blanket: 'is big and soft, and we see no blanket in it.' };
+function oo8Made(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
+  return oo8Ask(rng, { prompt: `What is the ${t} made of?`, show: t, answer: m, key: `oo8 thing ${t}`, across: acrossBanks('made', ['yesno'], [`thing ${t}`]), explain: OO8_MADE_SAY[t], wrong: Object.keys(S).filter((x) => x !== m).map((x) => [x, OO8_UNSEEN[x]]) }); }
+// Which one bends? Which one is good for a tall tower? Which one changes shape when we press it? Which one stacks up tall? (pre-K 3) Two things to build with, asked
+// either way round, so each of a pair is right half the time. Cardboard bends a little, so a box is never asked about bending. Keyed by the
+// two, since a card tells about both.
+const OO8_CAN = { bend: 'Which one bends?', tall: 'Which one is good for a tall tower?', stack: 'Which one stacks up tall?', press: 'Which one changes shape when we press it?' };
+// Each pair has a look of its own (its fourth word), so its two questions are two of their own and a round never leaves one of them out.
+export const OO8_PAIRS3 = [['block', 'paper', 'bend', 'b'], ['block', 'blanket', 'bend', 'c'], ['block', 'dough', 'press', ''], ['box', 'dough', 'press', 'b']];
+const OO8_CAN_SAY = { 'paper bend': 'Paper is thin, and it bends.', 'blanket bend': 'A blanket is soft, and it bends.', 'dough press': 'Play dough is soft, and it changes shape when we press it.', 'block tall': 'A block is hard, and blocks stack up tall.', 'box tall': 'A box is stiff, and boxes stack up tall.' };
+const OO8_CANNOT = { 'block bend': 'is hard, and it does not bend', 'block press': 'is hard, and it keeps its shape', 'box press': 'is stiff, and it keeps its shape', 'paper tall': 'is thin, and it bends over', 'blanket tall': 'is soft, and it flops over', 'dough tall': 'is soft, and it squishes down' };
+function oo8Can(rng) { const [stiff, soft, how, look] = pick(rng, OO8_PAIRS3); const tall = rng() < 0.5; const ask = tall ? 'tall' : how; const a = tall ? stiff : soft; const b = tall ? soft : stiff;
+  return oo8Ask(rng, { prompt: OO8_CAN[tall && how === 'press' ? 'stack' : ask], answer: `${a}${look}`, key: `oo8 can ${stiff} ${soft}`, across: acrossBanks('can', ['yesno'], [`${a} ${ask}`, `${b} ${ask}`]), explain: `${oo8The(a)}. ${OO8_CAN_SAY[`${a} ${ask}`]}`, wrong: [[`${b}${look}`, `${OO8_CANNOT[`${b} ${ask}`]}.`]] }); }
+// Bronwyn wants to make a tent over two chairs. Which one does she need? (pre-K 3) What she wants names what the material must be like or do,
+// never the material, and enough of it that no tile beside the right one is like that too (a blanket folds and bends as paper does, so the fan
+// and the crown are thin; play dough is soft, so the bed is big and soft). Keyed by the thing.
+export const OO8_WANTS = { tower: 'a tall tower', wall: 'a long, hard wall', house: 'a stiff little house to sit in', train: 'a long train that keeps its shape', fan: 'a thin fan that folds', crown: 'a thin crown that bends around her head', snail: 'a snail she can press and roll', bowl: 'a bowl she can press into shape', tent: 'a tent over two chairs', bed: 'a big, soft bed for her teddy bear' };
+const OO8_NEED_SAY = { tower: 'Blocks are hard, and they stack up tall.', wall: 'Blocks are hard, and they stack up in a wall.', house: 'A box is stiff and big, so it makes a house to sit in.', train: 'A box keeps its shape, and boxes in a row make a long train.', fan: 'Paper is thin, so it folds into a fan.', crown: 'Paper is thin, and it bends, so it makes a crown.', snail: 'Play dough changes shape, so it makes a snail.', bowl: 'Play dough changes shape, so it makes a bowl.',
+  tent: 'A blanket bends, so it goes over two chairs.', bed: 'A blanket is big and soft, so it makes a good bed.' };
+// What is wrong with the other two for what she wants: said of the thing tapped, by what the wanted one has to do.
+const OO8_NOT_FOR = { box: { blanket: 'is soft, and it flops over', dough: 'is soft, and it squishes down', paper: 'is thin, and it bends over' }, paper: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', blanket: 'is big, and it flops over', dough: 'is soft, and it squishes down' },
+  dough: { block: 'is hard, and it keeps its shape', box: 'is stiff, and it keeps its shape', paper: 'is thin, and we fold it', blanket: 'is big, and it flops over' }, tent: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', paper: 'is too small to go over two chairs', dough: 'is too small to go over two chairs' },
+  bed: { block: 'is hard, not soft', paper: 'is thin, and it is not cozy', dough: 'is sticky, and it squishes down' } };
+const oo8NotFor = (x, m, t) => `${(m === 'blanket' ? OO8_NOT_FOR[t] : OO8_NOT_FOR[m === 'block' ? 'box' : m])[x]}.`;
+function oo8Need(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
+  return oo8Ask(rng, { story: `Bronwyn wants to make ${OO8_WANTS[t]}.`, prompt: 'Which one does she need?', answer: `${m}c`, key: `oo8 thing ${t}`, across: acrossBanks('need', ['yesno'], [`thing ${t}`]), explain: `${oo8The(m)}. ${OO8_NEED_SAY[t]}`, wrong: Object.keys(S).filter((x) => x !== m).map((x) => [`${x}c`, oo8NotFor(x, m, t)]) }); }
+// Listen. Bronwyn makes a tall tower out of paper. Which picture shows the tower now? (pre-K 3, round one's fixes, fixer FB2) What happens to
+// a tower, a wall or a tent made of a thing, told by what the thing is like. The two pictures wear one plain color, so neither shows what it is
+// made of and a child has to know it. Each row holds the two pictures and what each is the end of, one that stands beside one that fell, and
+// either one is right as often as the other. Never two that fell side by side (round two's reader RDB, its M3): a tall tower of play dough
+// can lean over before it sinks, so both would be fair. A tower or a wall of paper says how it is made, one sheet stood up and let go (its
+// C3), since paper rolled into a tube stands. Keyed by what it is made of; a yes or no steps aside for what its card tells.
+const OO8_OF = { block: 'blocks', box: 'boxes', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
+const oo8Of1 = (m, t) => (t === 'house' && m === 'box' ? 'a box' : OO8_OF[m]);
+export const OO8_NOW = [
+  { t: 'tower', what: 'a tall tower', ends: { tallup: ['block', 'box'], tallbent: ['paper'] } },
+  { t: 'tower', what: 'a tall tower', ends: { tallup: ['block', 'box'], tallsquish: ['dough'] } },
+  { t: 'wall', what: 'a wall', ends: { stands: ['block', 'box'], bent: ['paper', 'blanket'] } },
+  { t: 'tent', what: 'a tent', ends: { tentup: ['blanket'], tentdown: ['paper'] } },
+];
+const OO8_LIKE = { block: 'blocks are hard', box: 'boxes are stiff', paper: 'paper is thin', dough: 'play dough is soft', blanket: 'a blanket is soft', 'paper tent': 'paper is too small to go over two chairs', 'blanket tent': 'a blanket is big' };
+const OO8_ENDED = { tallup: 'is standing up', tallbent: 'bent over', tallsquish: 'squished down', stands: 'is standing up', bent: 'bent over', tentup: 'is over two chairs', tentdown: 'fell down' };
+const OO8_NOW_END = { tallup: 'the tower stands up tall', tallbent: 'the tower bent over', tallsquish: 'the tower squished down', stands: 'the wall stands up', bent: 'the wall bent over', tentup: 'the tent stays up', tentdown: 'the tent fell down' };
+const OO8_NOW_TELLS = { block: ['block tall'], box: ['box tall'], paper: ['paper tall', 'paper bend'], dough: ['dough tall'], blanket: ['blanket tall', 'blanket bend'] };
+function oo8Now(rng) { const r = pick(rng, OO8_NOW); const [end, other] = shuffle(rng, Object.keys(r.ends)); const m = pick(rng, r.ends[end]); const like = OO8_LIKE[`${m} ${r.t}`] || OO8_LIKE[m];
+  return oo8Ask(rng, { story: m === 'paper' && r.t !== 'tent' ? `Listen. Bronwyn stands a sheet of paper up for ${r.what}, and she lets go.` : `Listen. Bronwyn makes ${r.what} out of ${OO8_OF[m]}.`, prompt: `Which picture shows the ${r.t} now?`, answer: end, key: `oo8 now ${m}`, across: acrossBanks('now', ['yesno'], r.t === 'tent' ? ['thing tent'] : OO8_NOW_TELLS[m]), explain: `${oo8Cap(like)}, so ${OO8_NOW_END[end]}.`,
+    wrong: [[other, `${OO8_ENDED[other]}, but it is made of ${OO8_OF[m]}, and ${like.replace(/ to go over two chairs$/, '')}.`, `This ${r.t}`]] }); }
+// Yes or no (pre-K 3), two kinds. What one can do, three times in four, since a child who only sees what a tower is made of knows the other: two things to build with, either one drawn, asked about a tall tower or
+// about bending or pressing. What a thing is made of: two things built of two materials, either one drawn, either material asked. So every
+// picture and every question is Yes half the time, and a set steps aside whole when another bank has told of either (acrossBanks, above).
+const OO8_YN_CAN = { bend: 'Does this bend?', tall: 'Is this good for a tall tower?', stack: 'Does this stack up tall?', press: 'Does this change shape when we press it?' };
+const OO8_WOULD = { 'bend y': 'bends', 'bend n': 'does not bend', 'tall y': 'is good for a tall tower', 'tall n': 'is not good for a tall tower', 'stack y': 'stacks up tall', 'stack n': 'does not stack up tall', 'press y': 'changes shape', 'press n': 'does not change shape' };
+const OO8_THIS_ONE = { block: 'a block', box: 'a box', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
+const OO8_YN_BUT = { 'paper bend': 'paper is thin, and it bends', 'blanket bend': 'a blanket is soft, and it bends', 'dough press': 'play dough is soft, and fingers press into it', 'block tall': 'blocks stack up tall', 'box tall': 'boxes stack up tall', 'blanket tall': 'a blanket flops over' };   // the last is a No's, said short
+const OO8_SEEN = { block: 'its blocks', box: 'its stiff cardboard', paper: 'its thin paper', dough: 'its soft play dough', blanket: 'its soft blanket' };
+export const OO8_MADE_PAIRS = [['tower', 'fan'], ['tower', 'tent'], ['tower', 'snail'], ['wall', 'crown'], ['wall', 'bed'], ['house', 'bowl'], ['house', 'crown'], ['train', 'tent'], ['train', 'snail'], ['fan', 'bed'], ['bowl', 'tent'], ['fan', 'snail'], ['crown', 'bowl'], ['bed', 'train']];
+function oo8YesNo3(rng) { const OTHERS = ['made', 'can', 'need', 'now'];
+  if (rng() < 0.75) { const [stiff, soft, how] = pick(rng, OO8_PAIRS3); const t = rng() < 0.5 ? stiff : soft; const ask = rng() < 0.5 ? 'tall' : how; const yes = (t === stiff) === (ask === 'tall'); const k = `${t} ${ask}`; const as = ask === 'tall' && how === 'press' ? 'stack' : ask;
+    return oo8Ask(rng, { prompt: OO8_YN_CAN[as], show: t, yes, key: `oo8 yesno ${k}`, across: acrossBanks('yesno', OTHERS, [k], [stiff, soft].flatMap((x) => [`${x} tall`, `${x} ${how}`])), explain: yes ? `Yes. ${OO8_CAN_SAY[k]}` : `No. ${oo8The(t)} ${OO8_CANNOT[k]}.`,
+      why: `would mean this ${OO8_WOULD[`${as} ${yes ? 'n' : 'y'}`]}, but ${OO8_YN_BUT[k] || `${OO8_THIS_ONE[t]} ${OO8_CANNOT[k]}`}.` }); }
+  const pr = pick(rng, OO8_MADE_PAIRS); const t = pick(rng, pr); const own = oo8From(t); const ask = oo8From(pick(rng, pr)); const yes = own === ask; const of = oo8Of1(ask, pr.includes('house') ? 'house' : t);
+  return oo8Ask(rng, { prompt: `Is this made of ${of}?`, show: t, yes, key: `oo8 yesno made ${t}`, across: acrossBanks('yesno', OTHERS, [`thing ${t}`], pr.map((x) => `thing ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${OO8_MADE_SAY[t]}`,
+    why: yes ? `would mean this is not made of ${of}, but we see ${OO8_SEEN[own]}.` : `would mean this is made of ${of}, but the ${t} is made of ${oo8Of1(own, t)}.` }); }
+
+// Tools to build with (pre-K 4): each tool's one job, and two jobs for each that a child in the lesson has. Tape and glue both hold, a crayon
+// and a ruler both have to do with a line, and a crayon colors as a paintbrush does, so those never stand side by side.
+const OO8_FOR = { scissors: 'cutting paper', tape: 'holding things together', glue: 'holding things together', crayon: 'drawing a plan', ruler: 'making a straight line', brush: 'painting a box' };
+export const OO8_SETS4 = [['scissors', 'tape', 'crayon'], ['scissors', 'glue', 'crayon'], ['scissors', 'tape', 'crayon'], ['scissors', 'glue', 'crayon'], ['scissors', 'tape', 'ruler'], ['scissors', 'glue', 'brush'], ['scissors', 'ruler', 'brush'], ['tape', 'ruler', 'brush'], ['glue', 'ruler', 'brush'], ['tape', 'ruler', 'brush'], ['glue', 'ruler', 'brush']];
+export const OO8_JOBS = { scissors: [['Tala', 'cut out a paper flag'], ['Ruben', 'cut a star out of paper']], tape: [['Ruben', 'hold two boxes together'], ['Tala', 'hold the flag on the house']], glue: [['Tala', 'stick a paper star on a box'], ['Ruben', 'stick a roof on the house']], crayon: [['Ruben', 'draw a plan of the house'], ['Tala', 'draw what they will build']], ruler: [['Tala', 'make a line that is straight'], ['Ruben', 'make a straight line for the door']], brush: [['Ruben', 'make the whole house red'], ['Tala', 'make the whole box red']] };
+const OO8_TOOL_SAY = { scissors: 'Child scissors cut paper.', tape: 'Tape holds things together.', glue: 'Glue holds things together.', crayon: 'A crayon draws the plan.', ruler: 'A ruler helps us make a straight line.', brush: 'A paintbrush paints a box.' };
+const oo8Is = (t) => (t === 'scissors' ? 'are' : 'is'); const oo8Aux = (who) => (who === 'Tala' ? 'she' : 'he');
+// Tala wants to cut out a paper flag. Which tool should she use? Keyed by the tool, a key the next bank shares.
+function oo8Tool(rng) { const S = pick(rng, OO8_SETS4); const t = pick(rng, S); const [who, job] = pick(rng, OO8_JOBS[t]);
+  return oo8Ask(rng, { story: `${who} wants to ${job}.`, prompt: `Which tool should ${oo8Aux(who)} use?`, answer: t, key: `oo8 tool ${t}`, across: acrossBanks('tool', ['yesno'], [`tool ${t}`]), explain: `${oo8The(t)}. ${OO8_TOOL_SAY[t]}`, wrong: S.filter((x) => x !== t).map((x) => [x, `${oo8Is(x)} for ${OO8_FOR[x]}, not for this job.`]) }); }
+// Which picture shows what this tool does? The tool above, and three jobs done. The star the glue holds was cut out of paper first, so
+// it never stands beside the scissors' flag: a set with the scissors asks of tape, and one without them of glue (round one's fixes, fixer FB2).
+const OO8_DOES_SAY = { scissors: 'The scissors cut a flag out of paper.', tape: 'The tape holds two boxes together.', glue: 'The glue holds the star on the box.', crayon: 'The crayon draws a plan of the house.', ruler: 'The ruler helps us make a straight line.', brush: 'The paintbrush paints the box red.' };
+function oo8Does(rng) { const set = pick(rng, OO8_SETS4); const S = set.map((x) => (x === 'tape' || x === 'glue' ? (set.includes('scissors') ? 'tape' : 'glue') : x)); const t = pick(rng, S);
+  return oo8Ask(rng, { prompt: 'Which picture shows what this tool does?', show: t, answer: OO8_TOOLS[t], key: `oo8 tool ${t}`, across: acrossBanks('does', ['yesno'], [`tool ${t}`]), explain: OO8_DOES_SAY[t], wrong: S.filter((x) => x !== t).map((x) => [OO8_TOOLS[x], `shows a job for ${x === 'tape' || x === 'glue' || x === 'scissors' ? '' : 'a '}${OO8_NAME[x]}, not for this tool.`, 'This picture']) }); }
+// Ruben wants a boat that keeps water out. Which material should he use? Four materials, each with two jobs only it is good for; three
+// stand side by side. Keyed by the material and the job.
+export const OO8_NEEDS4 = { box: [['Ruben', 'a strong house with flat walls'], ['Tala', 'a strong, flat wall that stands up']], paper: [['Tala', 'a flag to cut out with child scissors'], ['Ruben', 'a star to cut out with child scissors']], cloth: [['Tala', 'a soft curtain for the window'], ['Ruben', 'a soft blanket for the teddy bear']], tub: [['Ruben', 'a boat that keeps water out'], ['Tala', 'a boat that floats all day']] };
+const OO8_MAT_SAY = { box: 'A box is strong, with flat walls.', paper: 'Paper is thin, so child scissors can cut it.', cloth: 'Cloth is soft.', tub: 'A plastic tub keeps water out, so it floats.' };
+const OO8_MAT_NOT = { 'box paper': 'is too thick for child scissors', 'box cloth': 'is stiff, not soft', 'box tub': 'soaks up water', 'paper box': 'is thin, and it bends over', 'paper cloth': 'is thin, not soft', 'paper tub': 'soaks up water', 'cloth box': 'is soft, and it flops over', 'cloth paper': 'is too floppy for child scissors', 'cloth tub': 'soaks up water', 'tub box': 'is round, with no flat walls', 'tub paper': 'is too hard for child scissors', 'tub cloth': 'is hard, not soft' };
+function oo8Material(rng) { const S = shuffle(rng, Object.keys(OO8_GOOD)).slice(0, 3); const m = S[0]; const i = rng() < 0.5 ? 0 : 1; const [who, want] = OO8_NEEDS4[m][i];
+  return oo8Ask(rng, { story: `${who} wants to make ${want}.`, prompt: `Which material should ${oo8Aux(who)} use?`, answer: m, key: `oo8 material ${m} ${i}`, across: acrossBanks('material', ['yesno'], [`mat ${m}`]), explain: `${oo8The(m)}. ${OO8_MAT_SAY[m]}`, wrong: S.slice(1).map((x) => [x, `${OO8_MAT_NOT[`${x} ${m}`]}.`]) }); }
+// Listen. Ruben glues a roof on a wet box. Which picture shows the roof now? And what went wrong: Ruben glued a roof on a box, and it slid
+// off. Which box did he use? A paper boat floats at first and sinks once it is soggy, so the boat's story tells the whole day (round one's
+// fixes). Every story has its other side, told and asked both ways, so a picture is right as often as it is shown and
+// what went wrong is never always the answer. A line made with no ruler is told only forward, since no picture shows a ruler left out.
+// Keyed by the job.
+const OO8_HELD = [
+  { job: 'glue', who: 'Ruben', good: 'drybox', bad: 'wetbox', now: 'roofon', off: 'roofoff', tellGood: 'Ruben glues a roof on a dry box.', tellBad: 'Ruben glues a roof on a wet box.', ask: 'Which picture shows the roof now?', cameGood: 'Ruben glued a roof on a box, and it stayed on.', cameBad: 'Ruben glued a roof on a box. Something went wrong, and it slid off.', back: 'Which box did he use?', says: [],
+    sayGood: 'Glue holds on a dry box, so the roof stayed on.', sayBad: 'Glue does not hold on a wet box, so the roof slid off.', notNow: ['stayed on, but glue does not hold on a wet box.', 'slid off, but glue holds on a dry box.'], notBack: ['is dry, and glue holds on a dry box.', 'is wet, and glue does not hold on a wet box.'] },
+  { job: 'wall', who: 'Tala', good: 'box', bad: 'paper', now: 'stands', off: 'bent', tellGood: 'Tala makes a wall out of a box.', tellBad: 'Tala makes a wall out of paper.', ask: 'Which picture shows the wall now?', cameGood: 'Tala made a wall, and it stood up strong.', cameBad: 'Tala made a wall. Something went wrong, and it bent over.', back: 'What did she use?', says: ['mat box', 'mat paper'],
+    sayGood: 'A box is strong, so the wall stood up.', sayBad: 'Paper is thin, so the wall bent over.', notNow: ['is standing up, but it is made of paper, and paper is thin.', 'bent over, but it is made of a box, and a box is strong.'], notBack: ['is strong, and a wall made of it stands up.', 'is thin, and a wall made of it bends over.'] },
+  { job: 'boat', who: 'Ruben', good: 'tub', bad: 'paper', now: 'boat', off: 'soggy', tellGood: 'Ruben makes a boat out of a plastic tub, and it is in the water all day.', tellBad: 'Ruben makes a boat out of paper, and it is in the water all day.', ask: 'Which picture shows the boat now?', cameGood: 'Ruben made a boat, and it floated all day.', cameBad: 'Ruben made a boat. It floated at first. Then something went wrong, and it sank.', back: 'What did he use?', says: ['mat tub', 'mat paper'],
+    sayGood: 'A plastic tub keeps water out, so the boat still floats.', sayBad: 'Paper soaks up water, so the boat gets soggy and sinks.', notNow: ['is still floating, but paper soaks up water all day.', 'is sinking, but a plastic tub keeps water out.'], notBack: ['keeps water out, and a boat made of it floats all day.', 'soaks up water, and a boat made of it gets soggy and sinks.'] },
+  { job: 'rain', who: 'Tala', good: 'tub', bad: 'cloth', now: 'dryteddy', off: 'wetteddy', tellGood: 'In the rain, Tala puts a plastic tub over the teddy bear.', tellBad: 'In the rain, Tala puts a cloth over the teddy bear.', ask: 'Which picture shows the teddy bear now?', cameGood: 'Tala put something over the teddy bear in the rain, and the bear stayed dry.', cameBad: 'Tala put something over the teddy bear in the rain. Something went wrong, and the bear got wet.', back: 'What did she use?', says: ['mat tub', 'mat cloth'],
+    sayGood: 'A plastic tub keeps water out, so the bear stayed dry.', sayBad: 'Cloth soaks up water, so the bear got wet.', notNow: ['is dry, but cloth soaks up water.', 'is wet, but a plastic tub keeps water out.'], notBack: ['keeps water out, and the bear under it stays dry.', 'soaks up water, and the bear under it gets wet.'] },
+  { job: 'line', who: 'Tala', good: null, bad: null, now: 'straight', off: 'wavy', tellGood: 'Tala makes a line with a ruler.', tellBad: 'Tala makes a line fast, with no ruler.', ask: 'Which picture shows the line now?', says: ['tool ruler'],
+    sayGood: 'The ruler helps, so the line is straight.', sayBad: 'With no ruler, the line came out wavy.', notNow: ['is straight, but Tala made this line fast, with no ruler.', 'is wavy, but a ruler helps us make a straight line.'] },
+];
+const OO8_HELD_WORD = { glue: 'roof', wall: 'wall', boat: 'boat', rain: 'bear', line: 'line' };
+function oo8Held(rng) { const back = rng() < 0.4; const r = pick(rng, back ? OO8_HELD.filter((x) => x.good) : OO8_HELD); const good = rng() < 0.5; const at = good ? 1 : 0; const across = acrossBanks('held', ['yesno'], r.says);
+  const [a, b] = back ? (good ? [r.good, r.bad] : [r.bad, r.good]) : good ? [r.now, r.off] : [r.off, r.now];
+  return oo8Ask(rng, { story: `Listen. ${back ? (good ? r.cameGood : r.cameBad) : good ? r.tellGood : r.tellBad}`, prompt: back ? r.back : r.ask, answer: a, key: `oo8 held ${r.job}`, across, explain: good ? r.sayGood : r.sayBad, wrong: [back ? [b, r.notBack[at]] : [b, r.notNow[at], `This ${OO8_HELD_WORD[r.job]}`]] }); }
+// Yes or no (pre-K 4), tools a third of the time and materials the rest, since two other banks ask of tools: two that can fairly stand together, either one drawn and either one's
+// job asked, so every picture and every question is Yes half the time.
+export const OO8_YN_PAIRS = [['scissors', 'tape'], ['scissors', 'glue'], ['scissors', 'crayon'], ['scissors', 'ruler'], ['scissors', 'brush'], ['tape', 'crayon'], ['glue', 'crayon'], ['tape', 'ruler'], ['glue', 'brush'], ['ruler', 'brush']];
+const OO8_YN_GOOD = { box: 'for a strong wall', paper: 'to cut with child scissors', cloth: 'for a soft curtain', tub: 'for a boat that keeps water out' };
+const OO8_YN_HAS = { box: 'a box is strong', paper: 'paper is thin and easy to cut', cloth: 'cloth is soft', tub: 'a tub keeps water out' };
+// What it is good for, said short in a reason, whose question has just said it whole.
+const oo8Short = (m) => (m === 'tub' ? 'for that boat' : OO8_YN_GOOD[m].replace(' with child scissors', ''));
+function oo8YesNo4(rng) { const OTHERS = ['tool', 'does', 'material', 'held'];
+  if (rng() < 0.35) { const pr = pick(rng, OO8_YN_PAIRS); const t = pick(rng, pr); const ask = pick(rng, pr); const yes = t === ask; const it = `${t === 'scissors' ? 'child ' : t === 'tape' || t === 'glue' ? '' : 'a '}${OO8_NAME[t]}`;
+    return oo8Ask(rng, { prompt: `Is this tool for ${OO8_FOR[ask]}?`, show: t, yes, key: `oo8 yesno ${t}`, across: acrossBanks('yesno', OTHERS, [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${OO8_TOOL_SAY[t]}`,
+      why: yes ? `would mean it is not for ${OO8_FOR[ask]}, but ${t === 'ruler' ? 'a ruler helps us make one.' : oo8Low(OO8_TOOL_SAY[t])}` : `would mean it is for ${OO8_FOR[ask]}, but ${it} ${oo8Is(t)} for ${OO8_FOR[t]}.` }); }
+  const pr = shuffle(rng, Object.keys(OO8_GOOD)).slice(0, 2); const m = pick(rng, pr); const ask = pick(rng, pr); const yes = m === ask; const not = OO8_MAT_NOT[`${m} ${ask}`];
+  return oo8Ask(rng, { prompt: `Is this good ${OO8_YN_GOOD[ask]}?`, show: m, yes, key: `oo8 yesno ${m}`, across: acrossBanks('yesno', OTHERS, [`mat ${m}`], pr.map((x) => `mat ${x}`)), explain: yes ? `Yes. ${OO8_MAT_SAY[m]}` : `No. ${oo8The(m)} ${not}.`,
+    why: yes ? `would mean it is not good ${oo8Short(ask)}, but ${OO8_YN_HAS[m]}.` : `would mean it is good ${oo8Short(ask)}, but it ${not}.` }); }
+Object.assign(GENERATORS, {
+  'p3-craft-made': (rng) => oo8Made(rng), 'p3-craft-can': (rng) => oo8Can(rng), 'p3-craft-need': (rng) => oo8Need(rng), 'p3-craft-now': (rng) => oo8Now(rng), 'p3-craft-yesno': (rng) => oo8YesNo3(rng),
+  'p4-craft-tool': (rng) => oo8Tool(rng), 'p4-craft-does': (rng) => oo8Does(rng), 'p4-craft-material': (rng) => oo8Material(rng), 'p4-craft-held': (rng) => oo8Held(rng), 'p4-craft-yesno': (rng) => oo8YesNo4(rng),
+});
+// ---- People I know, Things my family does and How families celebrate (pass OO, engineer EC1; TEA's 2027 recommendations, VII.A.1 at pre-K 3
+// and VII.A.2 at both ages; the lead's brief, engineer EC1's words). In plain terms: five made people, each known by a name, a face and
+// their hair whatever they wear; the food, the music and the clothes of three special days of Gael's family and town; and what Jia's family
+// and Amadou's family each have on their family day, with four things both have. Every answer is read from the tables below, never written
+// per question, and every picture is laid out by op1Scene, the screen only drawing what it lists. A token names a picture (folk:phoebe):
+//   phoebe benito mom grandpa teacher             People I know's five, each again in clothes of another color (phoebeb)
+//   gael grandma dad                              Gael's family; jiafam and amafam, Jia with her grandma and Amadou with his grandpa
+//   empanada guitar apron, cake maracas shirt, pretzel drum hat      a food, a music and clothes for each of Gael's three days
+//   supper party parade                           those three days
+//   dumplings flute jacket lanterns, rice kora boubou kites          what only Jia's and only Amadou's family and town have
+//   tea flowers camera song                       what both have
+//   photo.phoebe.benito                           two people in one picture frame
+//   two.dumplings.rice                            Jia with her family's thing and Amadou with his, side by side, Jia always first
+//   row.cake.shirt                                two to four of them side by side
+// Every family here is a made one. No line says what families do, only what this one does; no religion and no holiday is named; and the
+// child's own name, family and photos are never asked for by the app, only by the turn, aloud, with a grown-up.
+export const OP1_PEOPLE = ['phoebe', 'benito', 'mom', 'grandpa', 'teacher'];
+const OP1_NAME = { phoebe: 'Phoebe', benito: 'Benito', mom: 'Phoebe\'s mom', grandpa: 'Phoebe\'s grandpa', teacher: 'Ms. Savita', gael: 'Gael', grandma: 'Gael\'s grandma', dad: 'Gael\'s dad', jiafam: 'Jia\'s family', amafam: 'Amadou\'s family',
+  empanada: 'the empanadas', guitar: 'the guitar', apron: 'the apron', cake: 'the cake', maracas: 'the maracas', shirt: 'the shirt with flowers', pretzel: 'the pretzel', drum: 'the drum', hat: 'the tall hat', supper: 'Saturday supper', party: 'Grandma\'s party', parade: 'the parade',
+  dumplings: 'the dumplings', flute: 'the flute', jacket: 'the red jacket', lanterns: 'the lanterns', rice: 'the rice and fish', kora: 'the kora', boubou: 'the boubou', kites: 'the kites', tea: 'the tea', flowers: 'the flowers', camera: 'the camera', song: 'the song' };
+const op1Has = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+// A second look is a b at the end: the same one of the five people in other clothes.
+export const op1Base = (t) => { const m = /^(phoebe|benito|mom|grandpa|teacher)b$/.exec(String(t)); return m ? m[1] : t; };
+const OP1_DAYS = ['supper', 'party', 'parade']; const OP1_WHO = [...OP1_PEOPLE, 'gael', 'grandma', 'dad'];
+// Whose a thing of the family days is: Jia's, Amadou's, or null for one both have (or for none of the family days' things).
+const OP1_ONLY = { jia: ['dumplings', 'flute', 'jacket', 'lanterns'], amadou: ['rice', 'kora', 'boubou', 'kites'] }; const OP1_SHARED = ['tea', 'flowers', 'camera', 'song'];
+export const op1Side = (t) => Object.keys(OP1_ONLY).find((f) => OP1_ONLY[f].includes(t)) || null;
+// A token read: how it is laid out and the things in it, or null for one the screen does not draw.
+export const op1Read = (token) => { const parts = String(token).split('.'); const how = ['row', 'photo', 'two'].includes(parts[0]) ? parts[0] : 'one'; const things = how === 'one' ? parts : parts.slice(1);
+  if (!things.every((t) => op1Has(OP1_NAME, op1Base(t)))) return null; const n = things.length;
+  const fits = how === 'one' ? n === 1 : how === 'row' ? n >= 2 && n <= 4 : how === 'photo' ? n === 2 && things.every((t) => OP1_PEOPLE.includes(op1Base(t))) && op1Base(things[0]) !== op1Base(things[1]) : n === 2 && (OP1_ONLY.jia.indexOf(things[0]) >= 0 ? OP1_ONLY.jia.indexOf(things[0]) === OP1_ONLY.amadou.indexOf(things[1]) : OP1_SHARED.includes(things[0]) && things[0] === things[1]);
+  return fits ? { how, things } : null; };
+export const op1Of = (c) => { const m = /^folk:([a-z.]+)$/.exec(String(c)); return m && op1Read(m[1]) ? m[1] : null; };
+// The box, 100 tall, and where each piece stands in it: a person, two people of one family, a thing or a day; a frame with two people in it; or
+// two panels, each a child of one family beside that family's thing.
+export const op1Scene = (token) => { const R = op1Read(token); if (!R) return null; const person = (t, x, y, k, inside) => ({ what: 'person', who: op1Has({ jia: 1, jiagran: 1, amadou: 1, amagramp: 1 }, t) ? t : op1Base(t), look: op1Base(t) === t ? 0 : 1, x, y, k, in: !!inside });
+  const cell = (t, x) => t === 'jiafam' ? [person('jiagran', x - 22, 0, 1), person('jia', x + 18, 0, 1)] : t === 'amafam' ? [person('amagramp', x - 22, 0, 1), person('amadou', x + 18, 0, 1)] : OP1_DAYS.includes(t) ? [{ what: 'day', day: t, x, y: 0, k: 1 }] : OP1_WHO.includes(op1Base(t)) ? [person(t, x, 0, 1)] : [{ what: 'thing', thing: t, x, y: 0, k: 1 }];
+  const wide = (t) => OP1_DAYS.includes(t) ? 130 : 100;
+  if (R.how === 'photo') return { w: 116, h: 100, pieces: [{ what: 'frame', x: 0, w: 116 }, person(R.things[0], -4, 10, 0.8, true), person(R.things[1], 40, 10, 0.8, true)] };
+  if (R.how === 'two') return { w: 250, h: 100, pieces: R.things.flatMap((t, i) => { const x = i * 130; return [{ what: 'panel', x, w: 120 }, person(i === 0 ? 'jia' : 'amadou', x - 14, 14, 0.8, true), { what: 'thing', thing: t, x: x + 50, y: 22, k: 0.64, in: true }]; }) };
+  // People standing in a row stand closer than things do, since a person fills the middle of a cell only.
+  let x = 0; const pieces = []; R.things.forEach((t, i) => { const p = OP1_WHO.includes(op1Base(t)); if (R.how === 'row' && p) { pieces.push(...cell(t, x - 16)); x += 68; } else { if (i) x += 10; pieces.push(...cell(t, x)); x += wide(t); } }); return { w: x, h: 100, pieces }; };
+// What each picture shows, in words, for a screen reader and for the tools. The five people are told by how they look and never by their names,
+// since a name is what most of their questions ask.
+const OP1_LOOK = { phoebe: 'a girl with two puffs of hair', benito: 'a little boy with curly hair', mom: 'a woman with her hair up in a bun', grandpa: 'a man with a white beard', teacher: 'a woman with a long braid', gael: 'Gael, a boy with wavy hair', grandma: 'Gael\'s grandma, with gray hair and glasses', dad: 'Gael\'s dad, with a short beard' };
+const OP1_TOPS = { phoebe: ['yellow', 'green'], benito: ['red', 'yellow'], mom: ['green', 'purple'], grandpa: ['blue', 'red'], teacher: ['purple', 'blue'] };
+const OP1_SHOWN = { jiafam: 'Jia and her grandma', amafam: 'Amadou and his grandpa', empanada: 'two empanadas', guitar: 'a guitar', apron: 'an apron', cake: 'a cake with flowers on it', maracas: 'two maracas', shirt: 'a shirt with red flowers on it', pretzel: 'a big soft pretzel', drum: 'a big drum', hat: 'a tall blue hat', supper: 'a supper table at night', party: 'a party room with presents', parade: 'a wagon with flowers in a parade',
+  dumplings: 'a plate of dumplings', flute: 'a flute', jacket: 'a red jacket', lanterns: 'two lanterns', rice: 'a big bowl of rice and fish', kora: 'a kora', boubou: 'a boubou, a long wide robe', kites: 'two kites', tea: 'a pot of tea', flowers: 'flowers in a vase', camera: 'a camera', song: 'music notes for a song' };
+const op1Words = (t) => { const b = op1Base(t); if (!op1Has(OP1_LOOK, b)) return OP1_SHOWN[b]; return op1Has(OP1_TOPS, b) ? `${OP1_LOOK[b]}, in ${OP1_TOPS[b][b === t ? 0 : 1]}` : OP1_LOOK[b]; };
+const op1List = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join('; ')}; and ${l[l.length - 1]}`;
+// What a line must say of a person, a thing or a day in its picture, as a pattern, and the ones a picture holds (tests/scripts.test.mjs).
+const OP1_HEARD = { phoebe: 'Phoebe', benito: 'Benito', mom: 'mom', grandpa: 'grandpa', teacher: 'teacher|Savita', gael: 'Gael', grandma: 'grandma', dad: 'dad', jiafam: 'Jia', amafam: 'Amadou', empanada: 'empanadas?', guitar: 'guitar', apron: 'apron', cake: 'cake', maracas: 'maracas', shirt: 'shirt', pretzel: 'pretzel', drum: 'drum', hat: 'hat', supper: 'supper', party: 'party', parade: 'parade', dumplings: 'dumplings', flute: 'flute', jacket: 'jacket', lanterns: 'lanterns', rice: 'rice', kora: 'kora', boubou: 'boubou', kites: 'kites', tea: 'tea', flowers: 'flowers', camera: 'camera', song: 'song' };
+export const op1Heard = (t) => (op1Has(OP1_HEARD, op1Base(t)) ? OP1_HEARD[op1Base(t)] : null);
+export const op1Nouns = (v) => { const R = v && typeof v.show === 'string' ? op1Read(v.show) : null; return R ? [...new Set(R.things.map(op1Base))] : []; };
+export const op1Said = (c) => { const token = op1Of(c); if (!token) return null; const R = op1Read(token);
+  return R.how === 'photo' ? `a picture of two people: ${op1List(R.things.map(op1Words))}` : R.how === 'two' ? `Jia with ${op1Words(R.things[0])}, and Amadou with ${op1Words(R.things[1])}` : op1List(R.things.map(op1Words)); };
+// Every question of the three lessons is put together here, in one shape: the tiles are picture tokens, or words of their own (Yes and No, and
+// what we do with a thing), and each reason after a wrong tap says what the tapped one is.
+const op1T = (t) => `folk:${t}`; const op1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const op1Name = (t) => op1Cap(OP1_NAME[op1Base(t)]);
+const op1Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([t]) => t)].map(op1T)) : yesNo(rng), answer: o.yes === undefined ? op1T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'folk', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, why, name]) => [op1T(t), { name: name || op1Name(t), why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const op1Or = (rng, l) => (rng() < 0.5 ? l : [l[1], l[0]]);
+
+// People I know (pre-K 3). How each of the five is known, said the same way on a line, after a right answer and after a wrong tap; and each
+// one's two colors stand so that whoever a child is asked about has another person in the very same color somewhere to be told apart from.
+const OP1_SIGN = { phoebe: 'has two puffs of hair', benito: 'has curly hair', mom: 'has her hair up in a bun', grandpa: 'has a white beard', teacher: 'has a long braid' };
+// Phoebe's mom and Phoebe's grandpa are said as This person where Phoebe is the answer and the question has not named her, or a first wrong
+// tap would hear no reason at all, since each name has hers in it (the cold read's S1, the same fault in two more banks).
+const op1Called = (p, answer) => (answer === 'phoebe' && (p === 'mom' || p === 'grandpa') ? ['This person'] : []);
+const op1See = (p) => `see ${{ phoebe: 'two puffs of hair', benito: 'the curly hair', mom: 'the hair up in a bun', grandpa: 'the white beard', teacher: 'the long braid' }[p]}`;
+const OP1_TELL = { phoebe: 'This is Phoebe. She has two puffs of hair.', benito: 'This is Benito, Phoebe\'s little brother. He has curly hair.', mom: 'This is Phoebe\'s mom. She has her hair up in a bun.', grandpa: 'This is Phoebe\'s grandpa. He has a white beard.', teacher: 'This is Ms. Savita, Phoebe\'s teacher. She has a long braid.' };
+const OP1_CALLED = { phoebe: ['Phoebe'], benito: ['Benito', 'Phoebe\'s little brother'], mom: ['Phoebe\'s mom'], grandpa: ['Phoebe\'s grandpa'], teacher: ['Ms. Savita', 'Phoebe\'s teacher'] };
+const op1Look = (rng, p) => (rng() < 0.5 ? p : `${p}b`); const op1Others = (rng, n, ...not) => shuffle(rng, OP1_PEOPLE.filter((p) => !not.includes(p))).slice(0, n);
+const op1Pair = (a, b) => { const [x, y] = [a, b].sort((p, q) => OP1_PEOPLE.indexOf(p) - OP1_PEOPLE.indexOf(q)); const r = { benito: 'her brother Benito', mom: 'her mom', grandpa: 'her grandpa', teacher: 'her teacher' };
+  return x === 'phoebe' ? `Phoebe and ${r[y]}` : x === 'benito' && y === 'teacher' ? 'Benito and Ms. Savita' : x === 'benito' ? `Benito and his ${y}` : x === 'mom' && y === 'grandpa' ? 'Phoebe\'s mom and grandpa' : `Phoebe\'s ${x} and Ms. Savita`; };
+// Which one is Phoebe's teacher? Three of the five, each in either color. It asks about someone the same person bank has not just named.
+function op1Which(rng) { const p = pick(rng, OP1_PEOPLE); return op1Ask(rng, { prompt: `Which one is ${pick(rng, OP1_CALLED[p])}?`, answer: op1Look(rng, p), key: `op1 which ${p}`, across: acrossBanks('which', ['yesno', 'same'], [`who ${p}`]), explain: OP1_TELL[p], wrong: op1Others(rng, 2, p).map((o) => [op1Look(rng, o), `${OP1_SIGN[o]}.`]) }); }
+// Which one is the same person? One of the five, and the same one in other clothes among three who stand next to each other in OP1_RING, where
+// each one's first color is the next one's second. So two times in three someone else on the tiles wears the color just seen, a child who
+// looks at the clothes is wrong there, and each of the three is asked for as often as the others, so the tiles alone never tell.
+const OP1_RING = ['phoebe', 'benito', 'grandpa', 'teacher', 'mom'];
+function op1Same(rng) { const from = Math.floor(rng() * 5); const set = [0, 1, 2].map((i) => OP1_RING[(from + i) % 5]); const p = pick(rng, set); const second = rng() < 0.5; const color = OP1_TOPS[p][second ? 1 : 0]; const other = (o) => second ? o : `${o}b`;
+  return op1Ask(rng, { prompt: 'Which one is the same person?', show: second ? `${p}b` : p, answer: other(p), key: `op1 same ${p}`, across: acrossBanks('same', ['yesno'], [`who ${p}`]), explain: `${OP1_TELL[p]} The clothes are different, and it is the same person!`, wrong: set.filter((o) => o !== p).map((o) => [other(o), OP1_TOPS[o][second ? 0 : 1] === color ? `is in ${color} too, but ${op1See(o)}.` : `${OP1_SIGN[o]}.`, ...op1Called(o, p)]) }); }
+// Which picture shows Phoebe and her teacher? The three pairs three people can make, each asked as often as the others, and a pair the
+// missing bank has not just shown and named.
+function op1Photo(rng) { const t = op1Others(rng, 3); const pairs = [[t[0], t[1]], [t[0], t[2]], [t[1], t[2]]].map((x) => op1Or(rng, x)); const [a, ...rest] = shuffle(rng, pairs); const tok = (x) => `photo.${x.join('.')}`;
+  return op1Ask(rng, { prompt: `Which picture shows ${op1Pair(...a)}?`, answer: tok(a), key: `op1 photo ${op1Pair(...a)}`, across: acrossBanks('photo', ['yesno', 'missing'], [`in ${op1Pair(...a)}`]), explain: `This picture shows ${op1Pair(...a)}. ${op1Cap(OP1_SIGN[a[0]].replace(/^has/, `${OP1_NAME[a[0]]} has`))}.`, wrong: rest.map((x) => [tok(x), `shows ${op1Pair(...x)}.`, 'This picture']) }); }
+// Who is not in this picture? A picture of two, and the two beside a third.
+function op1Missing(rng) { const [a, b, c] = op1Others(rng, 3); return op1Ask(rng, { prompt: 'Who is not in this picture?', show: `photo.${a}.${b}`, answer: c, key: `op1 missing ${c}`, across: acrossBanks('missing', ['yesno'], [`in ${op1Pair(a, b)}`]), explain: `This picture shows ${op1Pair(a, b)}. ${op1Cap(OP1_NAME[c])} is not in it.`, wrong: [a, b].map((p) => [p, `is in this picture. Look, ${p === 'benito' || p === 'grandpa' ? 'he' : 'she'} ${OP1_SIGN[p]}.`, ...op1Called(p, c)]) }); }
+// Yes or no: is this Benito? and is Benito in this picture? Two people who could each be the one, either one drawn and either one asked for.
+function op1YesNo3(rng) { const OTHERS = ['which', 'same', 'photo', 'missing']; const photo = rng() < 0.4; const pr = op1Others(rng, 2, photo ? 'phoebe' : ''); const p = pick(rng, pr); const ask = pick(rng, pr); const yes = p === ask; const name = pick(rng, OP1_CALLED[ask]);
+  if (photo) return op1Ask(rng, { prompt: `Is ${name} in this picture?`, show: `photo.${op1Or(rng, ['phoebe', p]).join('.')}`, yes, key: `op1 yesno in ${p}`, across: acrossBanks('yesno', OTHERS, [`in ${op1Pair('phoebe', p)}`], pr.map((x) => `in ${op1Pair('phoebe', x)}`)), explain: `${yes ? 'Yes' : 'No'}. This picture shows ${op1Pair('phoebe', p)}.`, why: yes ? `would mean ${name} is not here, but this picture shows ${op1Pair('phoebe', p)}.` : `would mean ${name} is here, but this picture shows ${op1Pair('phoebe', p)}.` });
+  return op1Ask(rng, { prompt: `Is this ${name}?`, show: op1Look(rng, p), yes, key: `op1 yesno ${p}`, across: acrossBanks('yesno', OTHERS, [`who ${p}`], pr.map((x) => `who ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${OP1_TELL[p]}`, why: yes ? `would mean this is not ${name}, but ${op1See(p)}.` : `would mean this is ${name}, but this person ${OP1_SIGN[p].replace('her hair', 'hair')}.` }); }
+
+// Things my family does (pre-K 3). Each of Gael's three days has one food, one music and one thing to wear, and each thing belongs to one day.
+export const OP1_DAY = { supper: { eat: 'empanada', play: 'guitar', wear: 'apron' }, party: { eat: 'cake', play: 'maracas', wear: 'shirt' }, parade: { eat: 'pretzel', play: 'drum', wear: 'hat' } };
+const OP1_WHEN = { supper: 'on Saturday night', party: 'at Grandma\'s party', parade: 'at the parade' }; const OP1_FOR = { supper: 'Saturday night', party: 'Grandma\'s party', parade: 'the parade' };
+const OP1_HOW = { eat: 'food, and we eat', play: 'for music, and we play', wear: 'something we wear' }; const OP1_ASKS = { eat: 'Which one do we eat?', play: 'Which one do we play for music?', wear: 'Which one do we wear?' }; const OP1_WAYS = ['eat', 'play', 'wear'];
+const op1Many = (t) => ['empanada', 'maracas', 'dumplings', 'rice', 'lanterns', 'flowers', 'kites'].includes(t); const op1Is = (t) => op1Many(t) ? 'are' : 'is'; const op1It = (t) => op1Many(t) ? 'them' : 'it';
+export const op1DayOf = (t) => OP1_DAYS.find((d) => Object.values(OP1_DAY[d]).includes(t)) || null; const op1WayOf = (t) => OP1_WAYS.find((w) => OP1_DAYS.some((d) => OP1_DAY[d][w] === t)) || null;
+const op1Kind = (t) => { const w = op1WayOf(t); const how = OP1_HOW[w]; return w === 'wear' ? `${op1Is(t)} ${how}.` : `${op1Is(t)} ${how} ${op1It(t)}.`; }; const op1For = (t) => `${op1Is(t)} for ${OP1_FOR[op1DayOf(t)]}.`;
+// Which one do we eat? A food, a music and a thing to wear, from any of the days, and each of the three asked for as often.
+function op1Sort(rng) { const set = OP1_WAYS.map((w) => OP1_DAY[pick(rng, OP1_DAYS)][w]); const a = pick(rng, set); return op1Ask(rng, { prompt: OP1_ASKS[op1WayOf(a)], answer: a, key: `op1 sort ${a}`, across: acrossBanks('sort', ['yesno'], [`kind ${a}`]), explain: `${op1Name(a)} ${op1Kind(a)}`, wrong: set.filter((t) => t !== a).map((t) => [t, op1Kind(t)]) }); }
+// What does Gael's family eat at the parade? Three foods, three musics or three things to wear, one of each day.
+function op1Have(rng) { const w = pick(rng, OP1_WAYS); const d = pick(rng, OP1_DAYS); const a = OP1_DAY[d][w]; return op1Ask(rng, { prompt: `What does Gael\'s family ${w} ${OP1_WHEN[d]}?`, answer: a, key: `op1 day ${a}`, across: acrossBanks('have', ['yesno', 'with'], [`day ${a}`]), explain: `${op1Name(a)} ${op1For(a)}`, wrong: OP1_DAYS.filter((x) => x !== d).map((x) => [OP1_DAY[x][w], op1For(OP1_DAY[x][w])]) }); }
+// Which day is this for? One thing, and the three days as tiles.
+function op1Where(rng) { const d = pick(rng, OP1_DAYS); const w = pick(rng, OP1_WAYS); const a = OP1_DAY[d][w]; return op1Ask(rng, { prompt: 'Which day is this for?', show: a, answer: d, key: `op1 day ${a}`, across: acrossBanks('where', ['yesno', 'with'], [`day ${a}`]), explain: `${op1Name(a)} ${op1For(a)}`, wrong: OP1_DAYS.filter((x) => x !== d).map((x) => [x, `has ${OP1_NAME[OP1_DAY[x][w]]}.`]) }); }
+// Which one goes with these? Two of a day's three, and what is left to eat, to play or to wear from each day. Its answer says the day of all
+// three, so it and the two banks above ask about other things in a round while they can (acrossBanks), and it is keyed by the day.
+function op1With(rng) { const d = pick(rng, OP1_DAYS); const w = pick(rng, OP1_WAYS); const a = OP1_DAY[d][w]; const two = op1Or(rng, OP1_WAYS.filter((x) => x !== w)).map((x) => OP1_DAY[d][x]);
+  return op1Ask(rng, { prompt: 'Which one goes with these?', show: `row.${two.join('.')}`, answer: a, key: `op1 with ${d}`, across: acrossBanks('with', ['yesno', 'have', 'where'], [a, ...two].map((t) => `day ${t}`)), explain: `${op1Name(a)}! All three are for ${OP1_FOR[d]}.`, wrong: OP1_DAYS.filter((x) => x !== d).map((x) => [OP1_DAY[x][w], op1For(OP1_DAY[x][w])]) }); }
+// Yes or no, three ways: does the family have it on this day, is it food (or do we play it, or wear it), and is it something they do again and again. In the last, each
+// day is told once as what comes back every week or every year and once as what happened one time only, over the same picture.
+const OP1_IS_IT = { eat: ['Is this food?', 'it is not food', 'it is food'], play: ['Do we play this?', 'we do not play it', 'we play it'], wear: ['Do we wear this?', 'we do not wear it', 'we wear it'] };
+const OP1_AGAIN = { supper: ['Every Saturday, Gael\'s family eats supper with music.', 'One time, the lights went out at supper.'], party: ['Every year, Grandma has a birthday party.', 'One time, a bird flew into Grandma\'s party.'], parade: ['Every year, the town has a parade.', 'One time, a wheel came off the parade wagon.'] };
+function op1YesNo3b(rng) { const OTHERS = ['sort', 'have', 'where', 'with']; const x = rng(); if (x < 0.3) { const d = pick(rng, OP1_DAYS); const yes = rng() < 0.5; return op1Ask(rng, { story: `Listen. ${OP1_AGAIN[d][yes ? 0 : 1]}`, prompt: 'Does this happen again and again?', show: d, yes, key: `op1 again ${d}`, explain: `${yes ? 'Yes' : 'No'}. ${OP1_AGAIN[d][yes ? 0 : 1]}`, why: yes ? `would mean it does not happen again and again, but it happens every ${d === 'supper' ? 'Saturday' : 'year'}.` : 'would mean it happens again and again, but it was only one time.' }); }
+  if (x < 0.65) { const w = pick(rng, OP1_WAYS); const pr = shuffle(rng, OP1_DAYS).slice(0, 2); const d = pick(rng, pr); const ask = pick(rng, pr); const t = OP1_DAY[d][w]; const yes = d === ask; return op1Ask(rng, { prompt: `Does Gael\'s family have this ${OP1_WHEN[ask]}?`, show: t, yes, key: `op1 day ${t}`, across: acrossBanks('yesno', OTHERS, [`day ${t}`], pr.map((q) => `day ${OP1_DAY[q][w]}`)), explain: `${yes ? 'Yes' : 'No'}. ${op1Name(t)} ${op1For(t)}`, why: (yes ? 'would mean they do not have it then' : `would mean they have it ${OP1_WHEN[ask]}`) + `, but Gael\'s family ${w}s ${op1It(t)} ${OP1_WHEN[d]}.` }); }
+  const d = pick(rng, OP1_DAYS); const pr = shuffle(rng, OP1_WAYS).slice(0, 2); const w = pick(rng, pr); const ask = pick(rng, pr); const t = OP1_DAY[d][w]; const yes = w === ask; return op1Ask(rng, { prompt: OP1_IS_IT[ask][0], show: t, yes, key: `op1 kind ${t}`, across: acrossBanks('yesno', OTHERS, [`kind ${t}`], pr.map((q) => `kind ${OP1_DAY[d][q]}`)), explain: `${yes ? 'Yes' : 'No'}. ${op1Name(t)} ${op1Kind(t)}`, why: `would mean ${OP1_IS_IT[ask][yes ? 1 : 2]}, but ${OP1_NAME[t]} ${op1Kind(t)}` }); }
+
+// How families celebrate (pre-K 4). What each family does with each thing of its family day, and what both do with the four they share.
+const OP1_FAMS = { jia: { name: 'Jia\'s family', tile: 'jiafam', only: OP1_ONLY.jia }, amadou: { name: 'Amadou\'s family', tile: 'amafam', only: OP1_ONLY.amadou } }; const OP1_SIDES = ['jia', 'amadou'];
+const OP1_DO = { dumplings: 'eats', rice: 'eats', flute: 'plays', kora: 'plays', jacket: 'wears', boubou: 'wears', lanterns: 'carries', kites: 'flies' }; const OP1_BOTH_DO = { tea: 'drink', flowers: 'pick', camera: 'bring', song: 'sing' };
+const OP1_ASK4 = ['eat', 'play', 'wear', 'do with the town'];
+const OP1_PLAIN = { dumplings: 'dumplings', rice: 'rice and fish', flute: 'a flute', kora: 'a kora', jacket: 'a red jacket', boubou: 'a boubou', lanterns: 'lanterns', kites: 'kites', tea: 'tea', flowers: 'flowers', camera: 'a camera', song: 'a song' };
+const op1Does = (t) => op1Side(t) ? `${OP1_FAMS[op1Side(t)].name} ${OP1_DO[t]} ${OP1_PLAIN[t]}` : `both families ${OP1_BOTH_DO[t]} ${OP1_PLAIN[t]}`; const op1WhatOf = (t) => { const side = op1Side(t); return side ? `${op1Is(t)} what ${OP1_FAMS[side].name} ${OP1_DO[t]} on the family day, and ${OP1_FAMS[op1Other(side)].name} does not.` : `${op1Is(t)} what both families ${OP1_BOTH_DO[t]}.`; };
+// The other of the two families, and that it does not have a thing, since a child told only what Amadou's family eats could think Jia's family
+// eats it too (pass OO's lesson read). It is said of the family day alone, here and on the cards, since a family may well eat rice on another
+// day (since round two's fixes, reader RDC's C1).
+const op1Other = (side) => OP1_SIDES.find((x) => x !== side);
+const op1Never = (t) => `${OP1_FAMS[op1Other(op1Side(t))].name} does not have it on the family day`;
+// Whose a thing is, said by one bank, is not asked by another in the same round while one of the twelve things is left (acrossBanks, above).
+// A bank that asks for a whole set asks it of itself too (itself), so a set half used never leaves its other half, all of one answer. Its card
+// also says what we do with the thing (Jia's family eats dumplings), which answers "What do we do with both of them?" over the dumplings and
+// the rice and fish, so a card about food, music or clothes says that too (use eat), and that one question asks for it (op1Alike, below; since
+// round two's fixes, reader RDC's S2). The alike bank says nothing the four banks here ask.
+const OP1_HAVE = ['whose', 'what', 'both', 'yesno']; const op1UseOf = (t) => Object.keys(OP1_ALIKE).find((w) => OP1_ALIKE[w].includes(t));
+const op1HasAcross = (me, t, asks = [t], itself = false) => { const has = acrossBanks(me, OP1_HAVE.filter((b) => itself || b !== me), [`has ${t}`], asks.map((x) => `has ${x}`)); return { ...has, saysFirstOf: [...has.saysFirstOf, ...(op1UseOf(t) ? [`${me}: use ${op1UseOf(t)}`] : [])] }; };
+// Which family has this? One of the eight things only one family has, and the two families as tiles.
+function op1Whose(rng) { const f = pick(rng, OP1_SIDES); const o = OP1_SIDES.find((x) => x !== f); const i = Math.floor(rng() * 4); const a = OP1_ONLY[f][i]; return op1Ask(rng, { prompt: 'Which family has this?', show: a, answer: OP1_FAMS[f].tile, key: `op1 whose ${a}`, across: op1HasAcross('whose', a), explain: `${op1Does(a)}.`, wrong: [[OP1_FAMS[o].tile, `${OP1_DO[OP1_ONLY[o][i]]} ${OP1_PLAIN[OP1_ONLY[o][i]]}.`]] }); }
+// What does Jia's family eat? Two of what each family has, a food beside a music, say, so the four tiles answer four questions evenly.
+function op1What(rng) { const [i, j] = shuffle(rng, [0, 1, 2, 3]).slice(0, 2); const f = pick(rng, OP1_SIDES); const at = pick(rng, [i, j]); const a = OP1_ONLY[f][at]; const all = OP1_SIDES.flatMap((s) => [OP1_ONLY[s][i], OP1_ONLY[s][j]]);
+  return op1Ask(rng, { prompt: `What does ${OP1_FAMS[f].name} ${OP1_ASK4[at]}?`, answer: a, key: `op1 what ${a}`, across: op1HasAcross('what', a), explain: `${op1Does(a)}.`, wrong: all.filter((t) => t !== a).map((t) => [t, `${op1Is(t)} what ${OP1_FAMS[op1Side(t)].name} ${OP1_DO[t]}.`]) }); }
+// Which one do both families have? One that both have, one only Jia's has and one only Amadou's has, each asked for as often. It steps aside
+// for all three of its things at once, so what is left in a longer round is as even as what was there.
+function op1Both(rng) { const set = [pick(rng, OP1_SHARED), pick(rng, OP1_ONLY.jia), pick(rng, OP1_ONLY.amadou)]; const a = pick(rng, set); const f = op1Side(a); return op1Ask(rng, { prompt: f ? `Which one does only ${OP1_FAMS[f].name} have?` : 'Which one do both families have?', answer: a, key: `op1 both ${a}`, across: op1HasAcross('both', a, set), explain: `${op1Cap(op1Does(a))}.${f ? '' : ' That is the same.'}`, wrong: set.filter((t) => t !== a).map((t) => [t, op1WhatOf(t)]) }); }
+// How are two different things alike? A likeness in kind under a difference in thing: the dumplings and the rice and fish are different, and
+// both families eat; the flute and the kora are different, and both families make music. One question in three shows the two and asks what we
+// do with both of them, in words that are read aloud; the others show one thing and ask which of three pictures, one we eat, one we play and
+// one we wear, is the same kind of thing. The wrong pictures come from either family, so whose they are never tells. Lanterns and kites stay
+// out, since we do not do the same thing with them. Keyed by the kind. It says whose nothing is, so the other
+// banks never step aside for it; what we do with both of them steps aside for a card that has just said we eat, play or wear one of the two. A
+// card says only half of what the picture kind asks (which other thing is that kind too), so that kind steps aside for nothing. (Until
+// pass OO's lesson read this bank asked whether two families' things were the same or different, which the picture alone answered.)
+export const OP1_ALIKE = { eat: ['dumplings', 'rice'], play: ['flute', 'kora'], wear: ['jacket', 'boubou'] };
+const OP1_WE = { eat: 'We eat them', play: 'We play them', wear: 'We wear them' }; const OP1_TOGETHER = { eat: 'Each family eats on its big day!', play: 'Both families make music!', wear: 'Both families dress up!' };
+const OP1_WE_NOT = { eat: 'would mean they are food, and we do not eat these.', play: 'would mean they are for music, and we do not play these.', wear: 'would mean they are clothes, and we do not wear these.' };
+const OP1_KIND = { eat: 'food', play: 'for music', wear: 'something we wear' };
+function op1Alike(rng) { const w = pick(rng, OP1_WAYS); const [a, b] = op1Or(rng, OP1_ALIKE[w]); const key = `op1 alike ${w}`; const not = OP1_WAYS.filter((x) => x !== w);
+  if (rng() < 1 / 3) return { ...op1Ask(rng, { prompt: 'These two are different. What do we do with both of them?', show: `row.${a}.${b}`, yes: true, key, across: acrossBanks('alike', OP1_HAVE, [], [`use ${w}`]), explain: `${OP1_WE[w]}. ${OP1_TOGETHER[w]}` }), choices: shuffle(rng, OP1_WAYS.map((x) => OP1_WE[x])), answer: OP1_WE[w], whyNot: Object.fromEntries(not.map((x) => [OP1_WE[x], { name: OP1_WE[x], why: OP1_WE_NOT[x] }])) };
+  return op1Ask(rng, { prompt: 'Which one is the same kind of thing?', show: a, answer: b, key, explain: `${op1Name(b)} ${op1Is(b)} ${OP1_KIND[w]}, like ${OP1_NAME[a]}. ${OP1_TOGETHER[w]}`, wrong: not.map((x) => { const t = pick(rng, OP1_ALIKE[x]); return [t, `${op1Is(t)} ${OP1_KIND[x]}, and ${OP1_NAME[a]} ${op1Is(a)} ${OP1_KIND[w]}.`]; }) }); }
+// Yes or no: do both families have this? and does only Jia's family have this? Two things and two questions, each question Yes of one thing and
+// No of the other, so neither the picture nor the words alone ever tell.
+function op1YesNo4(rng) { const kinds = shuffle(rng, ['both', ...OP1_SIDES]).slice(0, 2); const at = Math.floor(rng() * 4); const thing = (k) => (k === 'both' ? OP1_SHARED : OP1_ONLY[k])[at]; const is = pick(rng, kinds); const ask = pick(rng, kinds); const t = thing(is); const yes = is === ask;
+  const q = ask === 'both' ? 'Do both families have this?' : `Does only ${OP1_FAMS[ask].name} have this?`; const who = ask === 'both' ? 'both families' : `only ${OP1_FAMS[ask].name}`;
+  return op1Ask(rng, { prompt: q, show: t, yes, key: `op1 yesno ${t}`, across: op1HasAcross('yesno', t, kinds.map(thing), true), explain: (yes ? 'Yes. ' : 'No. ') + (is === 'both' ? `${op1Cap(op1Does(t))}.` : `On the family day, ${op1Does(t)}, and ${OP1_FAMS[op1Other(is)].name} does not.`), why: yes ? `would mean ${ask === 'both' ? 'it is not both families' : 'both families have it'}, but ${ask === 'both' ? op1Does(t) : op1Never(t)}.` : `would mean ${who} ${ask === 'both' ? 'have' : 'has'} it, but ${ask === 'both' ? op1Never(t) : op1Does(t)}.` }); }
+Object.assign(GENERATORS, {
+  'p3-folk-which': (rng) => op1Which(rng), 'p3-folk-same': (rng) => op1Same(rng), 'p3-folk-photo': (rng) => op1Photo(rng), 'p3-folk-missing': (rng) => op1Missing(rng), 'p3-folk-yesno': (rng) => op1YesNo3(rng),
+  'p3-fam-sort': (rng) => op1Sort(rng), 'p3-fam-have': (rng) => op1Have(rng), 'p3-fam-day': (rng) => op1Where(rng), 'p3-fam-with': (rng) => op1With(rng), 'p3-fam-yesno': (rng) => op1YesNo3b(rng),
+  'p4-fam-whose': (rng) => op1Whose(rng), 'p4-fam-what': (rng) => op1What(rng), 'p4-fam-both': (rng) => op1Both(rng), 'p4-fam-alike': (rng) => op1Alike(rng), 'p4-fam-yesno': (rng) => op1YesNo4(rng),
+});
+// ---- The store, what people need, and goods and services (pass OO, engineer EC2: At the store, pre-K 3, and What people need and Things
+// we buy, help we pay for, pre-K 4; TEA's 2027 recommendations, VII.B.1 and VII.B.2; the lead's brief, engineer EC2's words). In plain
+// terms: four stores and what each sells, the three steps of buying (choose, pay, take it home), the customer who buys and the store helper
+// who sells; four needs, the shapes each comes in and what each does for us, beside toys that are fun and no need; and things we can hold
+// beside work someone does for us, with the consumer who uses or buys them. Every answer is read from the tables below, never written per
+// question, and every picture is laid out by op2Scene, the screen only drawing what it lists. A token names a picture (shop:bakery):
+//   bread cake shoes boots milk bananas frogbook truckbook      what the stores sell;  bakery shoestore grocery bookstore      the stores
+//   buyer-bread helper-bread                       the person who buys a thing, basket and money in hand, and the one who sells it
+//   choose-bread pay-bread home-bread              the three steps of buying a thing
+//   glass waterbottle fountain, meal soup bread bananas, clothes coat mittens sunhat, house apartment mobilehome      the four needs
+//   drinks grows warms shades sleeps               what each need does for a child;  ball kite toycar puzzle    four toys
+//   haircut busride checkup bikefix                four services, and user-haircut worker-haircut, the two people in each
+//   row.bakery.bread.cake                          two to four of them side by side
+// The words keep to this: no price, no family with more or less, a home is a house, an apartment, a mobile home or another safe place, and a
+// thing not paid for yet belongs to the store. A grocery store sells bread and cake too, so it never stands beside a bakery.
+export const OP2_STORES = { bakery: ['bread', 'cake'], shoestore: ['shoes', 'boots'], grocery: ['milk', 'bananas'], bookstore: ['frogbook', 'truckbook'] };
+export const OP2_NEEDS = { water: ['glass', 'waterbottle', 'fountain'], food: ['meal', 'soup', 'bread', 'bananas'], clothing: ['clothes', 'coat', 'mittens', 'sunhat'], shelter: ['house', 'apartment', 'mobilehome'] };
+// Four toys, and never a drum, since two lessons before this one a drum is a family's music (pass OO's lesson read), nor a teddy bear,
+// which Say what you need calls something a child may need.
+export const OP2_TOYS = ['ball', 'kite', 'toycar', 'puzzle'];
+// What each need does for a child, and the things that do it.
+export const OP2_DOES = { drinks: ['waterbottle', 'fountain'], grows: ['soup', 'bread', 'bananas'], warms: ['coat', 'mittens'], shades: ['sunhat'], sleeps: ['apartment', 'mobilehome'] };
+export const OP2_SERVICES = ['haircut', 'busride', 'checkup', 'bikefix'];
+const OP2_SOLD = Object.values(OP2_STORES).flat();
+// Each picture's name as a lesson says it, with its little word where it takes one.
+const OP2_NAME = { bread: 'bread', cake: 'cake', shoes: 'shoes', boots: 'boots', milk: 'milk', bananas: 'bananas', frogbook: 'frog book', truckbook: 'truck book', bakery: 'bakery', shoestore: 'shoe store', grocery: 'grocery store', bookstore: 'bookstore',
+  glass: 'glass of water', waterbottle: 'water bottle', fountain: 'water fountain', meal: 'plate of food', soup: 'soup', clothes: 'shirt and pants', coat: 'coat', mittens: 'mittens', sunhat: 'sun hat', house: 'house', apartment: 'apartment building', mobilehome: 'mobile home',
+  ball: 'ball', kite: 'kite', toycar: 'toy car', puzzle: 'puzzle', haircut: 'haircut', busride: 'bus ride', checkup: 'checkup', bikefix: 'bike being fixed' };
+const OP2_SCENE_SAID = { drinks: 'a child drinking water', grows: 'a child growing taller', warms: 'a child warm in the snow', shades: 'a child in the shade of a hat', sleeps: 'a child asleep at home, dry in the rain' };
+const OP2_PEOPLE_SAID = { 'user-haircut': 'the person getting a haircut', 'worker-haircut': 'the person who cuts hair', 'user-busride': 'the person riding the bus', 'worker-busride': 'the bus driver', 'user-checkup': 'the person getting a checkup', 'worker-checkup': 'the doctor', 'user-bikefix': 'the person with the bike', 'worker-bikefix': 'the person who fixes bikes' };
+export const op2Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+const op2Cell = (c) => { const [t, of, more] = String(c).split('-'); if (more !== undefined) return false; if (of === undefined) return !!(op2Own(OP2_NAME, t) || op2Own(OP2_SCENE_SAID, t));
+  return ['buyer', 'helper', 'choose', 'pay', 'home'].includes(t) ? OP2_SOLD.includes(of) || (['buyer', 'helper'].includes(t) && of === 'coat') : ['user', 'worker'].includes(t) && OP2_SERVICES.includes(of); };
+// A token read: the pictures in it, or null for one the screen does not draw.
+export const op2Read = (token) => { const parts = String(token).split('.'); const row = parts[0] === 'row'; const cells = row ? parts.slice(1) : parts;
+  return cells.every(op2Cell) && (row ? cells.length >= 2 && cells.length <= 4 : cells.length === 1) ? cells : null; };
+export const op2Of = (c) => { const m = /^shop:([a-z.-]+)$/.exec(String(c)); return m && op2Read(m[1]) ? m[1] : null; };
+// The box and where each picture's square cell starts in it.
+export const op2Scene = (token) => { const cs = op2Read(token); return cs ? { w: cs.length * 100 + (cs.length - 1) * 10, h: 100, pieces: cs.map((what, i) => ({ what, x: i * 110 })) } : null; };
+const op2One = (c) => { const [t, of] = c.split('-'); if (of === undefined) return op2Own(OP2_SCENE_SAID, t) || `the ${OP2_NAME[t]}`; const n = OP2_NAME[of];
+  return op2Own(OP2_PEOPLE_SAID, c) || { buyer: `the person buying the ${n}`, helper: `the person selling the ${n}`, choose: `choosing the ${n}`, pay: `paying for the ${n}`, home: `taking the ${n} home` }[t]; };
+// A tile or a picture said (describeChoice, and a screen reader).
+export const op2Said = (c) => { const tok = op2Of(c); if (!tok) return null; const all = op2Read(tok).map(op2One); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const OP2_HEARD = { glass: 'water', waterbottle: 'water bottle', fountain: 'water fountain', meal: 'food|meal|eat', clothes: 'shirt|clothing', apartment: 'apartment', house: 'house|home|shelter', busride: 'bus', sunhat: 'sun hat', frogbook: 'frog|books?', truckbook: 'trucks?|truck book', bakery: 'bakery', bananas: 'bananas', drinks: 'drinks?|thirsty', grows: 'grows?|taller', warms: 'warm', shades: 'shade|cool', sleeps: 'safe|asleep|sleeps?', bikefix: 'fix|fixes|fixing|fixed|bike',
+  buyer: 'customers?|consumers?|buys?|pays?', helper: 'helpers?|sells?', choose: 'chooses?|chose|choosing', pay: 'pays?|paid|paying', home: 'home', 'user-haircut': 'haircut|consumer', 'worker-haircut': 'cuts?|snips?|does the work', 'user-busride': 'rides?|consumer', 'worker-busride': 'driver|drives', 'user-checkup': 'checkup|consumer', 'worker-checkup': 'doctor', 'user-bikefix': 'bike|consumer', 'worker-bikefix': 'fix|fixes|worker' };
+export const op2Heard = (n) => op2Own(OP2_HEARD, n) || op2Own(OP2_NAME, n);
+export const op2Nouns = (v) => (v && typeof v.show === 'string' && op2Read(v.show) ? [...new Set(op2Read(v.show).flatMap((c) => (op2Own(OP2_HEARD, c) || !c.includes('-') ? [c] : c.split('-'))))] : []);
+
+// The banks. Every reason after a wrong tap says what the tapped one is or is for, in the lesson's own words, and never names the answer.
+const op2Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const op2T = (t) => `shop:${t}`;
+const op2The = (t) => op2Cap(`the ${OP2_NAME[t]}`);
+const op2Them = (t) => (['shoes', 'boots', 'bananas'].includes(t) ? 'them' : 'it');
+const op2Are = (t) => (['shoes', 'boots', 'bananas', 'mittens'].includes(t) ? 'are' : 'is');
+const op2Some = (t) => (['shoes', 'boots', 'bananas', 'mittens', 'bread', 'milk'].includes(t) ? OP2_NAME[t] : `a ${OP2_NAME[t]}`);
+const op2Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([t]) => t)].map(op2T)) : yesNo(rng), answer: o.yes === undefined ? op2T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'shop', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, why, name]) => [op2T(t), { name: name || op2The(t), why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// Two sets of one-way keys as one, for a bank that tells two kinds of thing.
+const op2Join = (a, b) => ({ saysFirstOf: [...a.saysFirstOf, ...b.saysFirstOf], asksFirstOf: [...a.asksFirstOf, ...b.asksFirstOf] });
+export const op2StoreOf = (good) => Object.keys(OP2_STORES).find((s) => OP2_STORES[s].includes(good)) || null;
+// At the store (pre-K 3). Which one is the customer? The store helper? Who pays? Who sells it? One thing for sale and two people,
+// the one with the money and the basket and the one with the apron behind the counter, either asked for, so each is right half the time.
+// Keyed by the thing.
+export const OP2_SHOPPING = ['bread', 'shoes', 'bananas', 'frogbook'];
+// What each store sells, said whole. The grocery store sells only food, so a child who has bought a toy or shoes at a big one is told why not here.
+const op2SaidStores = (s) => (s === 'grocery' ? 'This grocery store sells only food, like milk and bananas.' : `The ${OP2_NAME[s]} sells ${s === 'bookstore' ? 'books' : OP2_STORES[s].map((g) => OP2_NAME[g]).join(' and ')}.`);
+function op2Who3(rng) { const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const [prompt, who, explain] = pick(rng, [['Which one is the customer?', 'buyer', `The customer buys the ${n}.`], ['Which one is the store helper?', 'helper', `The store helper sells the ${n}.`], [`Who pays for the ${n}?`, 'buyer', `The customer pays for the ${n}.`], [`Who sells the ${n}?`, 'helper', `The store helper sells the ${n}.`]]);
+  const wrong = who === 'buyer' ? [`helper-${x}`, `has an apron on, and sells the ${n}.`, 'This person'] : [`buyer-${x}`, `has money, and buys the ${n}.`, 'This person'];
+  return op2Ask(rng, { prompt, answer: `${who}-${x}`, key: `op2 who ${x}`, across: acrossBanks('who', ['yesno'], [`who ${x}`]), explain, wrong: [wrong] }); }
+// What do they do next, once they walk in, once they choose, once they pay? Three pictures of one thing, chosen, paid for and taken home, each asked for as often as the
+// others. Keyed by the thing.
+export const OP2_STEPS = ['choose', 'pay', 'home'];
+const OP2_STEP_NAME = { choose: 'Choosing', pay: 'Paying', home: 'Taking it home' };
+const op2StepName = (s, x) => (s === 'home' && op2Them(x) === 'them' ? 'Taking them home' : OP2_STEP_NAME[s]);
+function op2Next3(rng) { const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const it = op2Them(x); const at = pick(rng, [0, 1, 2]); const some = x === 'frogbook' ? 'a frog book' : n; const own = it === 'them' ? 'belong' : 'belongs';
+  const story = [`Etta and her dad want ${some}. They walk into the store.`, `Etta chose the ${n}.`, `Etta's dad paid for the ${n}.`][at];
+  const explain = [`First of all, they choose the ${n}.`, `Next, they pay for the ${n}.`, `Now the ${n} ${op2Are(x)} theirs, so they take ${it} home.`][at];
+  const why = [[null, 'comes later. They have nothing to pay for yet.', `comes last. The ${n} still ${own} to the store.`], ['comes first, and it is already done.', null, `comes last. The ${n} still ${own} to the store.`], ['comes first, and it is already done.', 'is already done. The store helper has the money.', null]][at];
+  return op2Ask(rng, { story, prompt: 'What do they do next?', answer: `${OP2_STEPS[at]}-${x}`, key: `op2 step ${x}`, across: acrossBanks('next', ['yesno'], [`step ${x}`]), explain, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [`${OP2_STEPS[i]}-${x}`, why[i], op2StepName(OP2_STEPS[i], x)]) }); }
+// Which store do they go to? And what can we buy here? Three stores, or a store and one thing from each of three. A grocery store sells
+// bread and cake too, so it and a bakery never meet. Keyed by the thing bought. An answer tells all a store sells, so one round asks each of
+// these two and the yes or no about another store while it can.
+export const OP2_STORE_SETS = [['bakery', 'shoestore', 'bookstore'], ['grocery', 'shoestore', 'bookstore']];
+function op2Where3(rng) { const S = pick(rng, OP2_STORE_SETS); const s = pick(rng, S); const g = pick(rng, OP2_STORES[s]);
+  return op2Ask(rng, { story: `Etta and her dad want ${op2Some(g)}.`, prompt: 'Which store do they go to?', answer: s, key: `op2 good ${g}`, across: acrossBanks('where', ['yesno', 'sells'], [`store ${s}`]), explain: op2SaidStores(s), wrong: S.filter((x) => x !== s).map((x) => [x, op2SaidStores(x).replace(/^Th(?:e|is) [a-z ]+ sells/, 'sells')]) }); }
+function op2Sells3(rng) { const S = pick(rng, OP2_STORE_SETS); const s = pick(rng, S); const g = pick(rng, OP2_STORES[s]);
+  return op2Ask(rng, { prompt: 'What can we buy here?', show: s, answer: g, key: `op2 sold ${g}`, across: acrossBanks('sells', ['yesno', 'where'], [`store ${s}`]), explain: op2SaidStores(s), wrong: S.filter((x) => x !== s).map((x) => { const y = pick(rng, OP2_STORES[x]); return [y, `${op2Are(y)} at the ${OP2_NAME[x]}.`]; }) }); }
+// Yes or no (pre-K 3), three kinds: who one person is, what a store sells, and which step a picture shows. Each is asked over a pair, either
+// one drawn and either one asked, so every picture and every question is Yes half the time, and a set steps aside whole when another
+// bank has told of any of it (acrossBanks, above).
+export const OP2_STORE_PAIRS = [['bakery', 'shoestore'], ['bakery', 'bookstore'], ['grocery', 'shoestore'], ['grocery', 'bookstore']];   // each store twice, so no store's goods are told more than another's
+const OP2_DOING = { choose: (n) => `choosing the ${n}`, pay: (n) => `paying for the ${n}`, home: (n) => `taking the ${n} home` };
+const OP2_DOING_SEEN = { choose: (n) => `a hand picks ${n} off the shelf`, pay: () => 'money goes to the store helper', home: (n, be) => `${n} ${be} at home now` };
+function op2YesNo3(rng) { const OTHERS = ['who', 'next', 'where', 'sells']; const r = rng();
+  if (r < 0.34) { const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const who = pick(rng, ['buyer', 'helper']); const ask = pick(rng, ['buyer', 'helper']); const yes = who === ask; const name = ask === 'buyer' ? 'the customer' : 'the store helper'; const seen = who === 'buyer' ? `buys the ${n}` : `sells the ${n}`;
+    return op2Ask(rng, { prompt: `Is this ${name}?`, show: `${who}-${x}`, yes, key: `op2 yesno who ${x}`, across: acrossBanks('yesno', OTHERS, [`who ${x}`]), explain: `${yes ? 'Yes' : 'No'}. This person ${seen}.`, why: `would mean this is ${yes ? 'not ' : ''}${name}, but this person ${seen}.` }); }
+  if (r < 0.67) { const pr = pick(rng, OP2_STORE_PAIRS); const gs = pr.map((s) => pick(rng, OP2_STORES[s])); const i = pick(rng, [0, 1]); const j = pick(rng, [0, 1]); const yes = i === j; const n = OP2_NAME[gs[j]];
+    return op2Ask(rng, { prompt: `Does this store sell ${op2Some(gs[j])}?`, show: pr[i], yes, key: `op2 yesno store ${pr[i]}`, across: acrossBanks('yesno', OTHERS, [`store ${pr[i]}`], pr.map((s) => `store ${s}`)), explain: `${yes ? 'Yes' : 'No'}. ${op2SaidStores(pr[i])}`,
+      why: yes ? `would mean this store does not sell ${op2Some(gs[j])}, but we see ${op2Them(gs[j])} in the window.` : `would mean this store sells ${op2Some(gs[j])}, but ${pr[i] === 'grocery' ? 'this grocery store sells only food.' : op2SaidStores(pr[i]).replace(/^T/, 't')}` }); }
+  const x = pick(rng, OP2_SHOPPING); const n = OP2_NAME[x]; const pr = pick(rng, [['choose', 'pay'], ['choose', 'home'], ['pay', 'home']]); const s = pick(rng, pr); const ask = pick(rng, pr); const yes = s === ask;
+  return op2Ask(rng, { prompt: `Are they ${OP2_DOING[ask](n)}?`, show: `${s}-${x}`, yes, key: `op2 yesno step ${x}`, across: acrossBanks('yesno', OTHERS, [`step ${x}`]), explain: `${yes ? 'Yes' : 'No'}. ${op2Cap(OP2_DOING_SEEN[s](`the ${n}`, op2Are(x)))}.`, why: `would mean they are ${yes ? 'not ' : ''}${OP2_DOING[ask](n)}, but ${OP2_DOING_SEEN[s](s === 'home' && op2Them(x) === 'them' ? 'they' : op2Them(x), op2Are(x))}.` }); }
+
+// What people need (pre-K 4). Which need is this? A thing above, and three of the four needs, each shown by one thing the lesson names it with
+// and each asked for as often as the others. Keyed by the thing. Soup is food, but we drink it too, so it is taught and never asked about.
+export const OP2_NEED_TILE = { water: 'glass', food: 'meal', clothing: 'clothes', shelter: 'house' };
+export const OP2_NEED_ITEMS = { water: ['waterbottle', 'fountain'], food: ['bread', 'bananas'], clothing: ['coat', 'mittens', 'sunhat'], shelter: ['apartment', 'mobilehome'] };
+const op2NeedOf = (t) => Object.keys(OP2_NEEDS).find((k) => OP2_NEEDS[k].includes(t)) || null;
+const OP2_IS_NEED = { waterbottle: 'A water bottle holds water, and we drink it.', fountain: 'A water fountain gives us water, and we drink it.', bread: 'Bread is food, and we eat it.', bananas: 'Bananas are food, and we eat them.', coat: 'A coat is clothing, and we wear it.', mittens: 'Mittens are clothing, and we wear them.', clothes: 'A shirt and pants are clothing, and we wear them.', sunhat: 'A sun hat is clothing, and we wear it.', apartment: 'An apartment is a shelter, and people live in it.', mobilehome: 'A mobile home is a shelter, and people live in it.' };
+const OP2_KIND_NOT = { water: 'is something we drink, and we do not drink this.', food: 'is something we eat, and we do not eat this.', clothing: 'is something we wear, and we do not wear this.', shelter: 'is a safe place to live, and we do not live in this.' };
+function op2Kind4(rng) { const S = shuffle(rng, Object.keys(OP2_NEEDS)).slice(0, 3); const k = S[0]; const t = pick(rng, OP2_NEED_ITEMS[k]);
+  return op2Ask(rng, { prompt: 'Which need is this?', show: t, answer: OP2_NEED_TILE[k], key: `op2 item ${t}`, across: acrossBanks('kind', ['yesno'], [`kind ${t}`]), explain: OP2_IS_NEED[t], wrong: S.slice(1).map((x) => [OP2_NEED_TILE[x], OP2_KIND_NOT[x], op2Cap(x)]) }); }
+// What does he need now? A small story about Ilan, and three things. Clothing stands on a tile as a coat twice in three and as a sun hat once,
+// as often as each is asked for, so no set of tiles tells; a coat never stands beside the storm, since a coat could fairly help there. Keyed
+// by the need, and a need told here is one the not bank and the why bank ask about last. No story is one that another tile could fairly
+// answer: a child in a cold wind could go home, so Ilan wants to stay and play, and a hot day could ask for a sun hat, so he wakes up.
+export const OP2_NOW = {
+  water: [['glass', 'Ilan is thirsty.'], ['glass', 'Ilan ran and played. Now his mouth feels dry.'], ['glass', 'Ilan wakes up, and he wants something to drink.']],
+  food: [['meal', 'Ilan is hungry.'], ['meal', 'It is lunchtime, and Ilan\'s tummy rumbles.'], ['meal', 'Ilan\'s tummy feels empty.']],
+  clothing: [['coat', 'It is snowing, and Ilan goes outside to play.'], ['coat', 'A cold wind blows, and Ilan wants to stay and play at the park.'], ['sunhat', 'The sun is hot at the park, and Ilan wants shade for his face.']],
+  shelter: [['house', 'Ilan wants a safe, dry place to sleep.'], ['house', 'Ilan is sleepy, and it is time for bed.'], ['house', 'Boom! Thunder rumbles, and a storm is coming.']] };
+const OP2_FOR = { glass: 'is for when we are thirsty.', meal: 'is for when we are hungry.', coat: 'keeps us warm when it is cold.', sunhat: 'gives us shade on a hot day.', house: 'is a safe, dry place to live and sleep.' };
+const OP2_FOR_NAME = { glass: 'The water', meal: 'The food' };
+const OP2_NOW_SAY = { glass: 'Water helps when we are thirsty.', meal: 'Food helps when we are hungry, and it helps us grow.', coat: 'A coat keeps us warm in the cold.', sunhat: 'A sun hat gives us shade.', house: 'A home is a safe, dry place to live and sleep.' };
+function op2Now4(rng) { const S = shuffle(rng, Object.keys(OP2_NEEDS)).slice(0, 3); const at = Math.floor(rng() * 3); const [t, story] = OP2_NOW[S[0]][at];
+  return op2Ask(rng, { story, prompt: 'What does he need now?', answer: t, key: `op2 now ${S[0]}`, across: acrossBanks('now', ['not', 'why'], op2Helps(t), [`need ${OP2_HELPS[t]}`]), explain: OP2_NOW_SAY[t], wrong: S.slice(1).map((x) => { const y = x !== 'clothing' ? OP2_NEED_TILE[x] : S[0] === 'shelter' ? ['coat', 'coat', 'sunhat'][at] : pick(rng, ['coat', 'coat', 'sunhat']); return [y, OP2_FOR[y], OP2_FOR_NAME[y]]; }) }); }
+// What does this do for us? A thing above, and three pictures of what a need does. Water
+// helps us grow too, so a drink and a child growing never stand side by side. Keyed by the thing, a key the kind bank shares.
+export const OP2_DOING4 = { drinks: OP2_DOES.drinks, grows: ['bread', 'bananas'], warms: OP2_DOES.warms, shades: OP2_DOES.shades, sleeps: OP2_DOES.sleeps };
+// What each thing's own explanation says it does, one word for each, shared by the now, why and not banks so that none asks what another has
+// just told: a coat and mittens keep us warm, and a sun hat gives us shade, which is a different thing to know. Food says two
+// things, that it is for when we are hungry and that it helps us grow, and bread and bananas only the second.
+const OP2_HELPS = { glass: 'water', waterbottle: 'water', fountain: 'water', meal: 'hungry', bread: 'grow', bananas: 'grow', coat: 'warm', mittens: 'warm', sunhat: 'shade', house: 'home', apartment: 'home', mobilehome: 'home' }; const op2Helps = (t) => (t === 'meal' ? ['need hungry', 'need grow'] : [`need ${OP2_HELPS[t]}`]);
+const OP2_DOES_SAY = { waterbottle: 'Water from a bottle helps when we are thirsty.', fountain: 'Water from a fountain helps when we are thirsty.', bread: 'Bread is food, and food helps us grow.', bananas: 'Bananas are food, and food helps us grow.', coat: 'A coat keeps us warm in the cold.', mittens: 'Mittens keep our hands warm in the cold.', sunhat: 'A sun hat gives us shade when the sun is hot.', apartment: 'An apartment is a safe, dry place to sleep.', mobilehome: 'A mobile home is a safe, dry place to sleep.' };
+const OP2_DOES_NOT = { drinks: 'shows what water does, and this is not water.', grows: 'shows what food does, and this is not food.', warms: 'shows what a warm coat does, and this is not a coat.', shades: 'shows what a sun hat does, and this is not a sun hat.', sleeps: 'shows what a home does, and this is not a home.' };
+function op2Why4(rng) { let S = shuffle(rng, Object.keys(OP2_DOING4)).slice(0, 3); while (S.includes('drinks') && S.includes('grows')) S = shuffle(rng, Object.keys(OP2_DOING4)).slice(0, 3); const t = pick(rng, OP2_DOING4[S[0]]);
+  return op2Ask(rng, { prompt: 'What does this do for us?', show: t, answer: S[0], key: `op2 item ${t}`, across: op2Join(acrossBanks('why', ['yesno'], [`kind ${t}`]), acrossBanks('why', ['now', 'not'], op2Helps(t))), explain: OP2_DOES_SAY[t], wrong: S.slice(1).map((x) => [x, OP2_DOES_NOT[x], 'This picture']) }); }
+// Which one is not a need? Two needs and a toy, the toy asked for a third of the time and each need as often, so the toy among the three
+// never tells. Keyed by the toy whichever it asks, so neither way of asking runs out first; its asks name both its needs whichever it asks, so a set steps aside
+// whole when the now bank or the why bank has told one. A house keeps us warm in the cold too, so the coat is asked for as what we wear.
+const OP2_NOT_ASK = { water: 'Which one helps when we are thirsty?', food: 'Which one helps when we are hungry?', clothing: 'Which one do we wear to keep warm?', shelter: 'Which one is a safe, dry place to live?' };
+const OP2_NOT_TILE = { water: 'glass', food: 'meal', clothing: 'coat', shelter: 'house' };
+const op2NotAcross = (a, b, toy, says) => op2Join(acrossBanks('not', ['yesno'], [`kind ${toy}`]), acrossBanks('not', ['now', 'why'], says, [a, b].map((k) => `need ${OP2_HELPS[OP2_NOT_TILE[k]]}`)));
+function op2Not4(rng) { const [a, b] = shuffle(rng, Object.keys(OP2_NEEDS)); const toy = pick(rng, OP2_TOYS); const ask = rng() < 1 / 3 ? null : a; const T = OP2_NOT_TILE; const say = (k) => [T[k], OP2_FOR[T[k]], OP2_FOR_NAME[T[k]]];
+  if (!ask) return op2Ask(rng, { prompt: 'Which one is not a need?', answer: toy, key: `op2 toy ${toy}`, across: op2NotAcross(a, b, toy, []), explain: `A ${OP2_NAME[toy]} is fun, but we can live and grow without it.`, wrong: [a, b].map((k) => [T[k], { water: 'helps us live. We must have water to drink.', food: 'helps us live and grow. We must have food to eat.', clothing: 'keeps us warm. We must have clothing to wear.', shelter: 'keeps us safe. We must have a safe place to live.' }[k], OP2_FOR_NAME[T[k]]]) });
+  return op2Ask(rng, { prompt: OP2_NOT_ASK[a], answer: T[a], key: `op2 toy ${toy}`, across: op2NotAcross(a, b, toy, op2Helps(T[a])), explain: `${OP2_NOW_SAY[T[a]]}`, wrong: [say(b), [toy, 'is fun to play with, but we can live and grow without it.']] }); }
+// Yes or no (pre-K 4, needs), two kinds: a need beside a toy, asked whether it is a need or just for fun, and two needs, asked which one a
+// thing is. A coat is a need where it is cold, but mittens and a sun hat are clothing a grown-up could fairly call an extra, so only the
+// second kind asks about those two. Either one drawn and either one asked, so every picture and every question is Yes half the time.
+export const OP2_MUST_HAVE = { ...OP2_NEED_ITEMS, clothing: ['coat', 'clothes'] };
+const OP2_IS_ASK = { water: 'Is this water to drink?', food: 'Is this food?', clothing: 'Is this clothing?', shelter: 'Is this a shelter?' };
+const OP2_IS_IT = { water: 'water to drink', food: 'food', clothing: 'clothing', shelter: 'a shelter' };
+const OP2_MUST = { water: 'we drink this, and we must have water', food: 'we eat this, and we must have food', clothing: 'we wear this, and we must have clothing', shelter: 'people live here, and we must have a home' };
+const OP2_USE = { water: 'we drink this', food: 'we eat this', clothing: 'we wear this', shelter: 'people live here' };
+function op2YesNo4(rng) { const OTHERS = ['kind', 'why', 'not']; const [k, k2] = shuffle(rng, Object.keys(OP2_NEEDS));
+  if (rng() < 0.5) { const toy = pick(rng, OP2_TOYS); const t = pick(rng, OP2_MUST_HAVE[k]); const need = rng() < 0.5; const askNeed = rng() < 0.5; const yes = need === askNeed; const x = need ? t : toy; const seen = need ? OP2_MUST[k] : `we can live without a ${OP2_NAME[toy]}`;
+    const why = need ? OP2_IS_NEED[t] : `A ${OP2_NAME[toy]} is fun, but it is not a need.`;
+    return op2Ask(rng, { prompt: askNeed ? 'Is this a need?' : 'Is this just for fun?', show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${t}`, `kind ${toy}`]), explain: `${yes ? 'Yes' : 'No'}. ${why}`,
+      why: `would mean this is ${yes ? 'not ' : ''}${askNeed ? 'a need' : 'just for fun'}, but ${seen}.` }); }
+  const t = pick(rng, OP2_NEED_ITEMS[k]); const t2 = pick(rng, OP2_NEED_ITEMS[k2]); const [x, own] = rng() < 0.5 ? [t, k] : [t2, k2]; const ask = pick(rng, [k, k2]); const yes = own === ask;
+  return op2Ask(rng, { prompt: OP2_IS_ASK[ask], show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${t}`, `kind ${t2}`]), explain: `${yes ? 'Yes' : 'No'}. ${OP2_IS_NEED[x]}`, why: `would mean this is ${yes ? 'not ' : ''}${OP2_IS_IT[ask]}, but ${OP2_USE[own]}.` }); }
+
+// Things we buy, help we pay for (pre-K 4). Which one is a good? Which one is a service? A thing we can hold beside work someone does for us,
+// either asked for, in the word and in what the word means. The bike being fixed is drawn as a bike, and a bike is a good itself, so it never
+// stands where a good is asked for (the cold read's S4, the lead's ruling), and not in this bank at all, since a tile shown only where a
+// service is asked for would always be the right one. The who, what and from banks ask about it. Keyed by the service, and by the good.
+export const OP2_GOODS4 = ['bread', 'shoes', 'bananas', 'frogbook'];
+const OP2_TILE_NAME = { haircut: 'The haircut', busride: 'The bus ride', checkup: 'The checkup', bikefix: 'Fixing the bike' };
+const OP2_WORK = { haircut: 'Someone cuts hair for us.', busride: 'Someone drives the bus for us.', checkup: 'A doctor checks that we are well.', bikefix: 'Someone fixes the bike for us.' };
+const OP2_GOOD_SAY = { bread: 'We can hold bread and take it home.', shoes: 'We can hold shoes and take them home.', bananas: 'We can hold bananas and take them home.', frogbook: 'We can hold a book and take it home.' };
+const OP2_NOT_BIKE = OP2_SERVICES.filter((s) => s !== 'bikefix');
+function op2Which4(rng) { const g = pick(rng, OP2_GOODS4); const s = pick(rng, OP2_NOT_BIKE); const [prompt, good] = pick(rng, [['Which one is a good?', true], ['Which one is a service?', false], ['Which one is a thing we can hold?', true], ['Which one is work someone does for us?', false]]);
+  const q = op2Ask(rng, { prompt, answer: good ? g : s, key: `op2 sort ${g}`, across: acrossBanks('which', ['yesno', 'what'], [`kind ${g}`, `kind ${s}`]), explain: good ? `${OP2_GOOD_SAY[g]} That is a good.` : `${OP2_WORK[s]} That is a service.`, wrong: [good ? [s, `is work. ${OP2_WORK[s]}`, OP2_TILE_NAME[s]] : [g, `${op2Are(g)} something we can hold and take home.`]] });
+  return { ...q, aboutWords: [`op2 sort ${g}`, `op2 sort ${s}`] }; }
+// Which one is the consumer? Who does the work? The two people in one service, or the two at a store, either asked for. Keyed by the service, and it
+// steps aside for one the from bank has told of.
+export const OP2_SOLD4 = ['bread', 'shoes'];
+const OP2_USER = { haircut: 'gets a haircut', busride: 'rides the bus', checkup: 'gets a checkup', bikefix: 'brings a bike to fix' };
+const OP2_WORKER = { haircut: 'cuts the hair', busride: 'drives the bus', checkup: 'gives the checkup', bikefix: 'fixes the bike' };
+const op2Pair = (x) => (OP2_SERVICES.includes(x) ? { user: `user-${x}`, worker: `worker-${x}`, uses: OP2_USER[x], works: OP2_WORKER[x] } : { user: `buyer-${x}`, worker: `helper-${x}`, uses: `buys the ${OP2_NAME[x]}`, works: `sells the ${OP2_NAME[x]}` });
+const op2People4 = [...OP2_SERVICES, ...OP2_SOLD4];
+function op2Who4(rng) { const x = pick(rng, op2People4); const P = op2Pair(x); const user = rng() < 0.5;
+  return op2Ask(rng, { prompt: user ? 'Which one is the consumer?' : 'Who does the work?', answer: user ? P.user : P.worker, key: `op2 who ${x}`, across: acrossBanks('who', ['yesno', 'from'], [`who ${x}`]), explain: user ? `The consumer ${P.uses}.` : `This person ${P.works}.`, wrong: [user ? [P.worker, `${P.works}.`, 'This person'] : [P.user, `${P.uses}.`, 'This person']] }); }
+// What did they buy? A small story about Paz and Paz's mom, and three things we buy, goods and services mixed. Keyed by the thing bought.
+export const OP2_BOUGHT = { bread: ['It came warm from the bakery, in a paper bag.', 'Bread is a good, and we eat it.', 'comes from the bakery, and nobody in this story went to a bakery.'], shoes: ['Now Paz has something new to wear on both feet.', 'Shoes are a good, and we wear them.', 'go on our feet, and nobody in this story got new shoes.'], bananas: ['Paz peeled one for a snack.', 'Bananas are a good, and we eat them.', 'have a peel, and nobody in this story peeled one.'], frogbook: ['Now they can read about a frog at bedtime.', 'A book is a good, and we read it.', 'is something we read, and nobody in this story read a book.'],
+  haircut: ['Snip, snip! Now Paz\'s hair is shorter.', 'A haircut is a service. Someone cut Paz\'s hair.', 'is for hair, and nobody in this story got a haircut.'], busride: ['A driver took them across town.', 'A bus ride is a service. Someone drove them.', 'is on a bus, and nobody in this story rode a bus.'], checkup: ['A doctor listened to Paz\'s heart.', 'A checkup is a service. A doctor did that work.', 'is with a doctor, and nobody in this story saw a doctor.'], bikefix: ['Now the wheel on Paz\'s bike goes around again.', 'Fixing a bike is a service. Someone did that work.', 'is work on a bike, and nobody in this story had a bike fixed.'] };
+function op2What4(rng) { const gs = shuffle(rng, OP2_GOODS4); const ss = shuffle(rng, OP2_SERVICES); const S = rng() < 0.5 ? [gs[0], gs[1], ss[0]] : [gs[0], ss[0], ss[1]]; const x = pick(rng, S);
+  return op2Ask(rng, { story: `Paz and Paz's mom paid for something. ${OP2_BOUGHT[x][0]}`, prompt: 'What did they buy?', answer: x, key: `op2 buy ${x}`, across: acrossBanks('what', ['yesno'], [`kind ${x}`]), explain: OP2_BOUGHT[x][1], wrong: S.filter((y) => y !== x).map((y) => [y, OP2_BOUGHT[y][2], OP2_TILE_NAME[y]]) }); }
+// Who can help? Who does this work? Which consumer uses this? Who is this work for? A story or a service above, and the two people of two services, the one who uses
+// it and the one who does the work in each, every one of the four asked for as often. So the tiles never tell, and a child who only finds the
+// two people with the same bus in the picture still has to know which of them does the work (pass OO's lesson read: with three workers, or
+// three users, on the tiles the picture alone answered it). Keyed by the service.
+export const OP2_HELP = { haircut: 'Paz wants shorter hair.', busride: 'Paz and Paz\'s mom want a ride across town.', checkup: 'Paz\'s mom wants to check that Paz is well.', bikefix: 'The wheel on Paz\'s bike is bent.' };
+function op2From4(rng) { const [x, y] = shuffle(rng, OP2_SERVICES); const how = pick(rng, ['help', 'work', 'user', 'uses']); const user = /^use/.test(how); const me = user ? 'user' : 'worker';
+  return op2Ask(rng, { story: how === 'help' ? OP2_HELP[x] : null, prompt: how === 'help' ? 'Who can help?' : how === 'work' ? 'Who does this work?' : how === 'user' ? 'Which consumer uses this?' : 'Who is this work for?', show: how === 'help' ? null : x, answer: `${me}-${x}`, key: `op2 job ${x}`, across: acrossBanks('from', ['yesno', 'who'], [`who ${x}`]), explain: user ? `This consumer ${OP2_USER[x]}.` : `This person ${OP2_WORKER[x]}.`,
+    wrong: [`user-${x}`, `worker-${x}`, `user-${y}`, `worker-${y}`].filter((t) => t !== `${me}-${x}`).map((t) => { const [who, s] = t.split('-'); return [t, `${who === 'user' ? OP2_USER[s] : OP2_WORKER[s]}.`, 'This person']; }) }); }
+// Yes or no (pre-K 4, buying), two kinds: a good beside a service, and the two people in one buy, either one drawn and either one asked. A
+// driver is a consumer too, when the driver buys bread, so it asks for the consumer here and says what the person does here. The bike being
+// fixed is not in the first kind, for the which bank's reason: never asked if it is a good, its picture would always mean Yes.
+function op2YesNo4b(rng) { const OTHERS = ['which', 'who', 'what', 'from'];
+  if (rng() < 0.5) { const g = pick(rng, OP2_GOODS4); const s = pick(rng, OP2_NOT_BIKE); const good = rng() < 0.5; const ask = rng() < 0.5; const yes = good === ask; const x = good ? g : s; const w = ask ? 'a good' : 'a service'; const seen = good ? `we can hold ${op2Them(g) === 'them' ? 'these' : 'this'} and take ${op2Them(g)} home` : `${OP2_WORK[s].replace(/\.$/, '').replace(/^Someone/, 'someone').replace(/^A doctor/, 'a doctor')}`;
+    return op2Ask(rng, { prompt: `Is this ${w}?`, show: x, yes, key: `op2 yesno ${x}`, across: acrossBanks('yesno', OTHERS, [`kind ${x}`], [`kind ${g}`, `kind ${s}`]), explain: `${yes ? 'Yes' : 'No'}. ${good ? OP2_GOOD_SAY[g] : OP2_WORK[s]}`, why: `would mean this is ${yes ? 'not ' : ''}${w}, but ${seen}.` }); }
+  const x = pick(rng, op2People4); const P = op2Pair(x); const user = rng() < 0.5; const ask = rng() < 0.5; const yes = user === ask; const seen = `${user ? '' : 'here '}this person ${user ? P.uses : P.works}`;
+  return op2Ask(rng, { prompt: ask ? 'Is this the consumer here?' : 'Is this person doing the work?', show: user ? P.user : P.worker, yes, key: `op2 yesno who ${x}`, across: acrossBanks('yesno', OTHERS, [`who ${x}`]), explain: (yes ? 'Yes. ' : 'No. ') + (user ? op2Cap(seen) : `Here, this person ${P.works}`) + '.', why: 'would mean ' + (ask && !yes ? `this person ${P.uses}` : (yes ? 'this is not ' : 'this is ') + (ask ? 'the consumer here' : 'the person doing the work')) + `, but ${seen}.` }); }
+Object.assign(GENERATORS, {
+  'p3-shop-who': (rng) => op2Who3(rng), 'p3-shop-next': (rng) => op2Next3(rng), 'p3-shop-where': (rng) => op2Where3(rng), 'p3-shop-sells': (rng) => op2Sells3(rng), 'p3-shop-yesno': (rng) => op2YesNo3(rng),
+  'p4-basic-kind': (rng) => op2Kind4(rng), 'p4-basic-now': (rng) => op2Now4(rng), 'p4-basic-why': (rng) => op2Why4(rng), 'p4-basic-not': (rng) => op2Not4(rng), 'p4-basic-yesno': (rng) => op2YesNo4(rng),
+  'p4-buy-which': (rng) => op2Which4(rng), 'p4-buy-who': (rng) => op2Who4(rng), 'p4-buy-what': (rng) => op2What4(rng), 'p4-buy-from': (rng) => op2From4(rng), 'p4-buy-yesno': (rng) => op2YesNo4b(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -51231,9 +55532,41 @@ export function describeChoice(choice, q = null) {
   // A picture of a thing pushed, pulled, kicked, rolling or still (pass ON, engineer E1: Push and pull and Start, stop and turn), said as its
   // lines say it (on1Said): the box, still; the ball going to the left; a push, the hand moving the box away; the ball, stopped far from the hand.
   const moveSaid = on1Said(raw); if (moveSaid) return moveSaid;
+  // A science tool, what it shows or a thing it is held over (pass OO, engineer EA1), said by oo1Said.
+  const toolSaid = oo1Said(raw); if (toolSaid) return toolSaid;
   // A day's weather, a season or a thing that goes with the weather (pass ON, engineer E2: What is the weather? and Day, night and the
   // seasons), said as its lines say it (on2Said): the rainy day, fall, with orange and red leaves falling, the warm coat.
   const weatherSaid = on2Said(raw); if (weatherSaid) return weatherSaid;
+  // A thing seen closely (pass OO, engineer EA2: Ask about what you see), said as its lines say it (oo2SeenSaid): the leaf with holes.
+  const seenSaid = oo2SeenSaid(raw); if (seenSaid) return seenSaid;
+  // A try or a thing for the tub (pass OO, engineer EA3: Try it and see and Guess, then try), said as its lines say it (oo3Said): the ball at
+  // the bottom of the ramp, the ice in the freezer, the apple on top of the water.
+  const trySaid = oo3Said(raw); if (trySaid) return trySaid;
+  // A living thing at a step of its life, or a toy beside it (pass OO, engineer EA4): the kitten; the egg, then the chick, then the hen.
+  const lifeSaid = oo4Said(raw); if (lifeSaid) return lifeSaid;
+  // A plant, a pet by its bowls, a need, a shelter, a toy or a row of needs (pass OO, engineer EA5: Care for a living thing and What living
+  // things need), said as its lines say it (oo5Said): the dog with an empty food bowl, the den, the dog, with the water and an empty space.
+  const needSaid = oo5Said(raw); if (needSaid) return needSaid;
+  // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1), said by oo6Said.
+  const earthSaid = oo6Said(raw); if (earthSaid) return earthSaid;
+  // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
+  // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
+  const careSaid = oo7Said(raw); if (careSaid) return careSaid;
+  // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
+  // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
+  const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;
+  // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
+  // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
+  const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;
+  // A person, a picture of two people, or a family's food, music, clothes or day, in words (pass OO, engineer EC1).
+  const folkSaid = op1Said(raw); if (folkSaid) return folkSaid;
+  // A store, a thing bought or needed, a step of buying or a person in a service (pass OO, engineer EC2: At the store, What people need and
+  // Things we buy, help we pay for), said as its lines say it (op2Said): the bakery, paying for the shoes, the bus driver.
+  const shopSaid = op2Said(raw); if (shopSaid) return shopSaid;
+  // Problems and ways to fix them, and the bridge of pre-K 4 (pass OO, engineer EB4), said as their lines say them.
+  const fixSaid = oo9Said(raw); if (fixSaid) return fixSaid;
+  // A place at school, land or water, a model, a landmark, or a room as a photo or a map (pass OO, engineer EC3), said as their lines say it.
+  const placeSaid = op3Said(raw); if (placeSaid) return placeSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.
@@ -51314,7 +55647,10 @@ export function whyNotClause(chosenNow, before) {
 }
 export function whyNotSentence(entry, clause = '') {
   if (!entry || !entry.name) return '';
-  const lead = clause ? `${entry.name}, ${clause},` : /,/.test(entry.name) ? `${entry.name},` : entry.name;
+  // A name that ends in a comma of its own (In this picture,) keeps just that one (pass OO, round two's reader RDB, its M4: every wrong
+  // tap in Use it again's saves bank read "In this picture,, it is a big pile of paper towels").
+  const name = String(entry.name).replace(/,$/, '');
+  const lead = clause ? `${name}, ${clause},` : /,/.test(entry.name) ? `${name},` : name;
   // "cannot be" agrees with a plural name (The southern colonies), and a note always starts a sentence (the alignment read, pass MH).
   return entry.why ? `${lead} ${entry.why}` : `${lead} cannot be the answer here.${entry.note ? ' ' + capFirst(String(entry.note)) : ''}`;
 }
@@ -61242,6 +65578,822 @@ export const WONDER = [
     ],
     closing: 'Draw suns and moons around a paper plate. Can you find the first one?',
   },
+  // Pass OO (writer WA1), beside Tools help us look (tools-help-us-look), whose magnifying glass makes a small thing look bigger: were
+  // the tiny lines on the leaf there before anyone looked? Each voice was tried before it stood: a leaf's small veins are faint to
+  // the eye once a lens has shown where they are; a crayon line under a lens is bumpy wax with bare white paper where the crayon
+  // skipped, more of it under a soft line; a leaf's veins stand up on its back and can be felt with a fingertip, eyes shut. The glass
+  // is held with a grown-up in each voice that uses one, and no voice points it at the sun.
+  {
+    id: 'w-early-lines-before-i-looked',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Through a magnifying glass, you see tiny lines on a leaf. Were the lines there before you looked?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad\'s glass showed tiny lines on my leaf. Then I used just my eyes. Very faint, there they were! Technically, I had missed them.' },
+      { voice: 'An artist says', says: 'Through Mom\'s glass, my red crayon line was bumpy, with tiny white spots in it! I think I draw more than I know.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sewed tiny stitches inside my coat, where nobody looks. She put care there anyway! I believe a leaf is made that way.' },
+      { voice: 'A skeptic says', says: 'Eyes closed, I rubbed the back of the leaf. I could feel little bumpy lines! I think they do not need my eyes.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad kept a magnifying glass in the drawer of his desk, and one afternoon he let me hold it with him. I had a leaf from the yard, a plain green one. I held the glass over it, and the leaf was full of tiny lines! They ran out from the middle like little roads, and smaller lines ran between them. I asked my dad if the glass had drawn them. He said that we could check. So we put the glass back in the drawer, and I held the leaf close to my face and looked with just my eyes. At first I saw nothing new. Then I found one of the little roads, very faint, and then another. They had been in front of my eyes all afternoon. Technically, my eyes had been able to see them before, and I had missed them, since I did not know where to look. The glass had not put anything on my leaf. It had shown me where to look. After that I began to wonder what else I was missing. I looked at my thumb, and at my sleeve, and at a slice of bread. Every one of them had more in it than I had thought.' },
+      { voice: 'An artist', says: 'I drew with crayons every day, and I thought I knew just what a crayon line looked like. A red line was red, and that was all there was to it. Then my mom let me look through her magnifying glass, and she held it with me. I put it over a red line that I had made that morning. It did not look like my line at all! It was bumpy, like a road made of little red hills. And there were tiny white spots all through it, where the crayon had skipped over the paper and left it bare. I had made every one of those hills and every one of those spots, and I had never seen them. So were they there before I looked? I think that they were. My hand put them there, and my eyes came along later. I think I draw more than I know. After that I liked to press hard in one place and softly in another, and then to look closely at what each one had done. A soft line had more white in it, like snow coming through.' },
+      { voice: 'A grandparent of faith', says: 'I had a red wool coat, and every fall my grandmother fixed some part of it for the winter. She sewed by hand, and I watched her in the evenings. One night she was sewing inside the collar, in a place that would be folded under, and her stitches there were as tiny and as even as the ones on the front. I asked her why she took such trouble, since nobody was ever going to look in there. She said that the care goes in whether anybody looks or not. I wore that coat all winter, and I never saw those stitches again, but I knew that they were there, and I was warm. The next summer, my grandfather showed me a leaf through his reading glass, and I saw its tiny lines, and I thought of her at once. Nobody had been looking at that leaf either. I believe that the lines were there before I looked, and that they were made with care, the way my collar was. I believe that the world is full of small things like that, done well where no one sees. When I find one, I say thank you, as I did for my coat.' },
+      { voice: 'A skeptic', says: 'My grandpa showed me a leaf through his magnifying glass, and it had tiny lines all over it. He asked me if I thought the lines had been there before we looked. I said that I did not know. How could I tell what a thing was like when I was not looking at it? As soon as I looked, I was looking! My grandpa laughed, and he said that this was a good puzzle. I thought about it for a while. Then I had an idea. I shut my eyes tight, and I rubbed my finger slowly across the back of the leaf. I could feel them there! There were little bumpy lines under my finger, and one fat one down the middle. My eyes were shut, and the lines were there anyway. So I think they do not need my eyes. I think they were there before the glass, and before me. But I told my grandpa that I had only checked one leaf, and only with one finger. He handed me another leaf. I checked leaves until supper, the big ones and the small ones, and every one had its lines. I am still looking for a leaf with none.' },
+    ],
+    closing: 'Look very closely at your blanket. What do you see that you never saw before?',
+  },
+  // Pass OO (writer WA1), beside The right science tool (the-right-science-tool), where each tool answers its own question: is there
+  // a tool that shows how much you love someone? Each voice was read against what a ruler and a count can do: a count tells how
+  // many of a thing there are (the hugs), a painting can show that a thing is there, and two people's arms are different lengths,
+  // so arms held wide are no fair measure. No voice says a child who is hugged less is loved less; the scientist's father says so.
+  // Since round one's Wonder read (its S8) the skeptic's short voice asks if his brother's cookie was a kind of tool, so the four
+  // voices do not all answer no.
+  {
+    id: 'w-early-tool-for-love',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A ruler shows how long a thing is. Is there a tool that shows how much you love someone?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad hugged me seven times that day. I counted on my fingers! Technically, I measured the hugs, not the love.' },
+      { voice: 'An artist says', says: 'I drew my love for Mom as a big red sun. It went right off the paper! I think paper cannot hold it.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s knees hurt. Each night, she still climbed the stairs to tuck me in. I believe love is shown, never measured.' },
+      { voice: 'A skeptic says', says: 'My brother gave me the bigger piece of his cookie. Is a cookie a tool? I think it told me something about love!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One day I wanted to know how much my dad loved me, so I made up my mind to measure it. I had no ruler for love, and I had no scale for it either. So I counted his hugs. He hugged me when I woke up, and again after breakfast, and I held up one finger for each. By bedtime I had seven fingers up! I told my dad that his love was seven. He laughed, and he asked about the day before, when he had been away at work until dark and had hugged me only two times. Had he loved me less that day? I thought about it, and I knew that he had not. He had gone to work for us, and that was love too, and my fingers had missed it. Technically, I had measured the hugs and not the love. A count tells how many of a thing there are, and it has to be a thing that I can see and count one by one. Love was behind the hugs, and behind the work, and behind the soup he made when I was sick. I kept counting hugs anyway, since I liked the number. But I stopped calling the number his love.' },
+      { voice: 'An artist', says: 'I wanted to show my mom how much I loved her, so I took out my paints to make a picture of it. I chose red, since red felt warm, and I started a sun in the middle of the paper. The sun was not big enough. So I made it bigger, and then bigger again, until the red went right off the edge of the paper and onto the newspaper under it! My mom came to look. I told her that the picture was my love for her, and that it did not fit. She said that this was the best thing about it. So is there a tool that shows how much you love someone? I think that paper cannot hold it, and I think that a ruler could not hold it either. A picture can show that the love is there, the way a window shows that there is a sky. It cannot show how much, since the sky goes on past the window. My mom hung the red sun in the kitchen with its edges cut off. When I looked at it, I thought about the part that was missing. I liked knowing that there was more than the paper could show.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had sore knees. They hurt her on the stairs, and they hurt her more on cold nights. One winter she stayed with us, and my bed was at the top of our house, up fourteen steps. Each night she still climbed the stairs to tuck me in, and she went slowly, with one hand on the rail. Then she had to go down all fourteen again by herself. I did not think about that then. I listened for her step. One night I asked her how much she loved me, and I held my hands apart to help her show me. She did not hold her hands apart. She said that she did not know how to say how much, and then she pulled my blanket up and kissed the top of my head. I have thought about that answer many times. I believe that love is shown and never measured. Nobody could have laid a ruler beside what she felt for me. But anybody could have seen her on those stairs in the cold, going slowly, to say good night to one small girl. In my faith we say that love is something a person does. I believe that her fourteen steps each night said more than any number could.' },
+      { voice: 'A skeptic', says: 'My big brother told our dad that he loved him this much, and he held his arms out as wide as they would go. So I held my arms out too. My arms were shorter than his! Did that mean that I loved him less? I did not think so, and I said so, loudly. My brother said that arms were how it was done. I said that a baby has very short arms, and that a baby can love his dad a lot. Then I asked my dad which of us was right. He said that he could not tell how much either of us loved him by looking at our arms, but that he could tell that we both did. I think that arms are the wrong tool. A ruler works when two people measure the same thing and get the same number. With love, each person has only their own, and nobody can lay two loves side by side to see. So I am not sure that there is a tool for it. I do know some signs of it, though. My brother gave me the bigger piece of his cookie that night, and he did not hold his arms out at all. Was the cookie a kind of tool? I think that it told me something.' },
+    ],
+    closing: 'How do you show someone that you love them?',
+  },
+  // Pass OO (writer WA1), beside Ask a question (i-wonder-pk3), where a child asks to find out: when a grown-up answers I do not
+  // know, is that a bad answer? Each fact was checked before it stood: earthworms eat old leaves and other dead plant bits in the
+  // soil; air has no color, so the wind is seen only by what it moves; thunder is the sound lightning makes, never clouds bumping.
+  // The lesson's care holds in every voice: a question is good even with no answer yet.
+  {
+    id: 'w-early-i-do-not-know-answer',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You ask a question. Your grown-up says, I do not know. Is that a bad answer?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I asked Dad what worms eat. I do not know, he said. Our library book said old leaves! Technically, his answer got us started.' },
+      { voice: 'An artist says', says: 'I asked Mom what color the wind is. She did not know. So we each painted it! I think some answers get made.' },
+      { voice: 'A grandparent of faith says', says: 'I asked Grandmother how big God is. She smiled. She could not tell me! I believe some answers are bigger than me.' },
+      { voice: 'A skeptic says', says: 'When Grandpa does not know, he says so. When he says he knows, I can trust it! I think both go together.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One afternoon I found a worm in the garden, and I asked my dad what worms eat. He looked at the worm for a while. Then he said, I do not know. I was surprised, since my dad knew how to fix a bike and how to make pancakes. I asked him if that was a bad answer. He said that it was a true one, and that we could find a better one together. So we took the bus to the library, and the woman at the desk helped us find a book about worms. We read it on the steps outside. Worms eat old leaves and other bits of dead plants in the soil! I had thought that they lived on dirt alone. Technically, his answer got us started. If he had made something up, I would have believed him, and I would have had it wrong for a long time. We might never have gone to the library at all. After that, I listened for those four words. When a grown-up said them, I knew that something good might come next. I still think that a true answer of that kind is a door, and that a made-up answer is a wall painted to look like one.' },
+      { voice: 'An artist', says: 'It was a windy day, and the trees outside were all leaning one way. I asked my mom what color the wind is. She thought about it, and then she said that she did not know. She said that she had never seen the wind, only the things that it pushed. That did not feel like a bad answer to me. It felt like an empty page! So we got out the paints, and we each painted the wind without looking at the other\'s paper. Mine was silver, with long lines that went fast. Hers was the green of willow leaves, since she said that the willow was where she saw the wind best. We held them up side by side, and we both laughed. Which one of us was right? I think that some answers are found, the way a lost shoe is found. And I think that some answers get made, the way a song gets made. The color of the wind was the second kind. If my mom had told me that the wind was blue, I would have painted it blue and stopped. She did not know, and so I got to find out what I thought.' },
+      { voice: 'A grandparent of faith', says: 'One evening my grandmother and I sat on the back step and watched the sky get dark. She loved the sky at night. I asked her how big God is. She smiled, and she was quiet for a while. Then she said that she could not tell me. She said that she had wondered about it since she was a girl, and that she still did not know. I had thought that grandmothers knew everything about God, so I asked her if she minded. She said that she did not mind at all. She said that a small answer would have been easy to give, and that it would have been wrong. We sat there while the first stars came out, and she held my hand. I believe that some answers are bigger than me. I believe that they were bigger than my grandmother too, and that she was wise to say so. Her not knowing did not feel empty. It felt like standing at the edge of something very large, with someone who loved me. I still keep asking, and I believe that wonder is a kind of prayer. I learned that on the back step, from a grandmother who told me the truth.' },
+      { voice: 'A skeptic', says: 'My grandpa knew a lot, and he also said I do not know more than any grown-up I had met. He said it about how deep the pond was. He said it about why the cat next door sat in boxes. At first it bothered me. Was he not supposed to know? Then I thought about my uncle, who had an answer for everything. My uncle told me once that thunder is the sound of clouds bumping together. Later my teacher read us a book, and it said that thunder is the sound that lightning makes. My uncle had not known, and he had answered anyway! After that I could not tell which of his answers to keep. With my grandpa, I could tell. He said so when he did not know. So when he said that he did know, I could trust it. I think that the two go together, like the two sides of a door. A person who never says I do not know has not told me which answers are the real ones. So I do not think that it is a bad answer. I think that it can be the answer that makes all the other answers worth having.' },
+    ],
+    closing: 'What is one thing you want to know? Who could help you find out?',
+  },
+  // Pass OO (writer WA1), beside Ask about what you see (ask-about-what-you-see), where a child says what she sees and then asks
+  // about it: can you find out something that nobody saw? Each voice finds out from what was left behind, and each was tried before
+  // it stood: an empty cup set out in the open holds the night's rain by morning, as a rain gauge does; a child's own way of
+  // drawing a sun tells whose drawing it is; a first guess from a clue can be wrong (the little sister, never the brother). The prompt's
+  // spider is gone, and nobody in any voice touches a web or an animal. Since round one's Wonder read (its S11) the grandparent says
+  // what she was taught as the saying goes, that nothing hidden stays hidden (Luke 8:17 and 12:2), never as a whole faith's words.
+  {
+    id: 'w-early-nobody-saw-it',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'The spider is gone from its web, and nobody saw it go. Can you find out something that nobody saw?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'At bedtime, Dad and I set a cup on the porch. By morning, it held water! Technically, the cup watched the rain for us.' },
+      { voice: 'An artist says', says: 'Mom found a drawing under the sofa. She knew it was mine! My suns have curly rays. I think drawings tell who made them.' },
+      { voice: 'A grandparent of faith says', says: 'Nobody saw me taste the jam. Grandmother looked at my sticky chin and laughed! I believe the truth likes to come out.' },
+      { voice: 'A skeptic says', says: 'Nobody saw my tower fall, so I blamed my brother. My little sister knocked over the next one! I think a guess needs checking.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One night at bedtime, it looked like rain, and my dad and I wanted to know if it would rain while we slept. We could not stay up to watch. So we set an empty cup on the porch step, out in the open, and we went to bed. In the morning I ran out in my slippers. There was water in the cup! It came up to about the width of my finger. Nobody had seen a single drop fall, and still we knew that it had rained in the night. We even knew that it had rained more than a sprinkle. Technically, the cup had watched the rain for us. That is what a clue is. Something happens, and it leaves a mark behind, and the mark stays after the thing is over. The step was still dark and wet too, and there was a puddle by the gate, so we had three clues that agreed. My dad said that people who study the weather set out a kind of cup too, with marks on its side. I liked that very much. I began to look for marks left behind everywhere, such as paw prints in the mud and crumbs on a plate.' },
+      { voice: 'An artist', says: 'One day my mom was sweeping under the sofa, and the broom pulled out a drawing. It was dusty, and it had no name on it. She held it up, and she said that it was mine. I asked her how she knew, since she had not seen me draw it, and I did not even remember it myself. She pointed to the sun in the corner. My suns have curly rays, like a head of curly hair. My cousin\'s suns have straight rays, and her grass is always one flat line. Mine goes up and down. So my mom had found out something that nobody saw! I think that drawings tell who made them. A hand has its own way of moving, and the way stays on the paper after the hand has gone. I looked at the drawing for a long time. I could tell that I had pressed hard on the red and that I had been in a hurry with the sky. It was like a note from me to me. After that, I looked for the hand in every picture that I saw. Somebody had been there, and had chosen that blue, and I could nearly see them.' },
+      { voice: 'A grandparent of faith', says: 'Once my grandmother made plum jam, and when the jars had cooled, she left them on the table. One of the jars was open. She went out to the garden, and nobody was in the kitchen but me. I put one finger in the jam, and then I did it again. Nobody saw me taste it. When my grandmother came back, she looked at the jar, and then she looked at me. Then she began to laugh. I had jam on my chin, and a sticky red fingerprint on my shirt! She was not angry at all. She wiped my chin, and she said that the truth likes to come out, and that it is easier to open the door for it than to have it climb out the window. I believe that she was right. I believe that what happens leaves its mark, on a chin or on a heart, even when nobody is looking. I was taught that nothing hidden stays hidden. It sounded like a warning to me at first. Then I saw that it was a comfort too, since the kind things that nobody saw come to light as well. I told her about the second finger of jam, and she gave me a spoon.' },
+      { voice: 'A skeptic', says: 'I built a tall tower of blocks in the front room, and then I went to get a drink of water. When I came back, the tower was all over the floor. Nobody had seen it fall. My brother was sitting on the sofa with his book, so I said that he had done it. He said that he had not. I was sure of it, though! Who else was in the room? So I built the tower again, in the same spot, and this time I hid behind the door and watched. My brother did not move. Then my little sister came along, holding on to the sofa, and she reached out, and her hand went right through my tower. I think that a guess needs checking. I had found out something that nobody saw, but only the second time, when I looked for myself. The first time, I had only picked the nearest person and called it finding out. I told my brother that I was sorry. So can a person find out what nobody saw? I think so, some of the time. But a clue can point the wrong way, and I try not to trust my first guess too quickly.' },
+    ],
+    closing: 'With a grown-up, look for a clue today. What does it tell you?',
+  },
+  // Pass OO (writer WA1), beside Try it and see (try-it-and-see), where a child wonders, tries it and looks: if you try it again,
+  // will the same thing happen? Each voice keeps the lesson's true result and was tried before it stood: ice melts in a warm room
+  // every time, and more slowly in a cooler one; no two soap bubbles from one wand come out the same size; a lamp's bulb wears out
+  // unseen, so every time means every time so far. The ice is set out with a grown-up and is for looking.
+  {
+    id: 'w-early-same-thing-next-time',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You try something, and you see what happens. If you try it again, will the same thing happen?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Three times, I set ice on a plate with Dad. It melted each time! Once it took longer. Technically, it was nearly the same.' },
+      { voice: 'An artist says', says: 'I dipped my bubble wand the same way each time, with Mom. Every bubble was a new size! I think bubbles never copy.' },
+      { voice: 'A grandparent of faith says', says: 'Every night, our supper blessing had the same words. It never felt the same twice! I believe the part that changed was me.' },
+      { voice: 'A skeptic says', says: 'My lamp came on every time I pushed the switch. One night, nothing! The bulb was done. I think every time means so far.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I wanted to know how long a piece of ice takes to melt. We set one piece on a plate on the kitchen table, and we watched the clock. Then we did the same thing the next day, and again the day after that. The ice melted each time! Not once did the ice stay ice in that warm kitchen. But one day it took longer than on the other two. Why was that day different? We thought about it, and my dad remembered that the window had been open that day, and the kitchen had been cooler. Technically, it was nearly the same each time, and not exactly the same. The big thing happened every time, since ice melts in a warm room. The small things moved about a little, since no two days in a kitchen are just alike. My dad said that this is why people who do science try a thing many times, and keep as much as they can the same. If I had tried it once, I would not have known which part to count on. After three times, I knew that the melting was the part to count on. The minutes were the part to keep an eye on.' },
+      { voice: 'An artist', says: 'My mom and I blew bubbles on the back step. I wanted to make the very same bubble two times. So I dipped my wand the same way, and I counted to three, and I blew the same slow breath. The first bubble was as big as a plum. The next one was as big as my head, and it wobbled! Then I got three tiny ones in a row. I tried again and again, and I was very careful, and every bubble was a new size. They did not even float the same way. One went up over the fence, and one sat down on the grass. I think that bubbles never copy. So if you try something again, will the same thing happen? With my wand, the same kind of thing happened every time, since I always got bubbles and never got birds. But I never got the same bubble. I think that this is my favorite kind of trying. I know enough about what is coming to want to do it, and I do not know enough to be bored. My mom said that painting is like that for her. She has mixed the same green a hundred times, and it surprises her still.' },
+      { voice: 'A grandparent of faith', says: 'Every night at supper, my family said the same blessing. It had the same words in the same order, and my grandmother always began it. I knew it by heart before I could tie my shoes. So I thought that it was the same thing every night, the way a spoon is the same spoon. Then I began to notice that it never felt the same twice. On the night my baby cousin was born, the words felt like singing. On a night when I had quarreled with my sister, the very same words felt heavy and slow, and my grandmother held my hand under the table. On plain nights, they felt like a warm coat. The blessing had not changed at all. I believe that I was the part that changed. I came to the table a little different each night, and the words met me where I was. So if you do a thing again, will the same thing happen? I believe that the thing can hold still while the person does not. My family says the old words over and over, and I think that this is one reason. We do not say them to get the same thing each time. We say them to find out who we are tonight.' },
+      { voice: 'A skeptic', says: 'There was a lamp beside my bed, and it came on every time I pushed the switch. I had pushed it more times than I could count. So if you had asked me what would happen the next time, I would have said that it would come on, and I would have been sure. Then one night I pushed the switch, and nothing happened! I pushed it again, and the room stayed dark. My dad came in, and he said that the bulb was done, and he put in a new one. After that the lamp worked as it had before. But I lay there thinking. Every time had turned out to mean every time so far. I had not known about the bulb wearing out, a little with each night, where I could not see it. So will the same thing happen if you try again? I think that it mostly will, and that mostly is a good thing to know. I still push the switch and expect the light. I think that every time means so far, though, and I leave a little room for a surprise. Something may be changing where I cannot see it.' },
+    ],
+    closing: 'Clap your hands two times. Do the two claps sound just the same?',
+  },
+  // Pass OO (writer WA2), for Guess, then try: the lesson says a wrong prediction is good news, so this asks about the other
+  // side, a prediction that comes true. The worked claims: a small metal toy car sinks in water and a wooden block floats; paint
+  // on paper dries paler than it went on, and the paper buckles where the paint is thick; a pear tree blooms each spring; a guess
+  // at the color of the next car to pass is right now and then by luck alone (the skeptic's, since round one's Wonder read, its S9:
+  // ten guesses, two right, in place of a third falling tower). The tub of water has the dad sitting beside it in both voices.
+  {
+    id: 'w-early-guess-was-right',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You guess that a rock will sink. A grown-up helps you try it, and it sinks! Your guess was right. Did you find out anything?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I guessed my metal car would sink. Dad sat by the tub, and it sank! Before, I only thought so. Technically, now I know.' },
+      { voice: 'An artist says', says: 'I guessed my wet painting would be dry by morning. It was! But my blue was paler! I think the try showed me more.' },
+      { voice: 'A grandparent of faith says', says: 'Each spring I guessed that Grandmother\'s pear tree would bloom. It always did! I believe right guesses grow into trust.' },
+      { voice: 'A skeptic says', says: 'At Grandpa\'s window, I guessed that a red car would come next. And it did! Did I know that? No! I was only lucky.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad filled a tub with water and set it on the kitchen floor, and he sat down right beside it. I had my little metal car in my hand. Before I let go, he asked me what I thought it would do. I said that it would sink. Then I dropped it in, and it went straight down to the bottom! My dad said that I was right, and I felt very clever. But then I started to think about it. I had said the same thing before the car went in and after it. So what had changed at all? Before the try, the sinking was only in my head. I thought so, and I could have been wrong. After the try, the sinking was down in the tub, where both of us could see it. Technically, I did not find out a new thing about my car. I found out that the thing in my head was true, and that is a different thing to know. My dad lifted the car out and dried it on his sleeve. He asked me what I thought a wooden block would do. I said that it would float, and I could not wait to find out if I knew that too.' },
+      { voice: 'An artist', says: 'One evening I painted a big blue lake with a small red boat on it. The paper was shiny and wet when I finished. My mom asked me if I thought it would be dry by morning. I guessed that it would, and we laid it flat on the kitchen table for the night. In the morning I ran to look, and I touched one corner with my finger. It was dry, and my guess was right! But I kept looking at my painting, because something was different. My dark blue lake had turned a paler blue while I slept. The paper had gone a little bumpy, too, where the paint was thick. I had guessed dry, and that was all that I had guessed. I had not guessed pale or bumpy. My mom said that the try had more in it than my guess did. I liked the way she said it. A guess is like a tiny drawing of what will happen, with only one thing in it. The real thing has everything in it. So I think that I did find out something, even though I was right. I found out the parts that I had not thought to guess. Now I mix my blue a little darker than I want it.' },
+      { voice: 'A grandparent of faith', says: 'A pear tree stood in my grandmother\'s yard, with a bench under it. The first spring that I can remember, she lifted me up to look at its bare brown branches. She told me that it would soon be white with flowers, and I guessed that she was right. A few weeks later it was white all over, and the bees were busy in it. The next spring I made the guess myself, before she said a word. It bloomed again, just as white. I guessed the spring after that one too, and the one after that. Each time I was right, and each time I ran out to look as if I had not known. One year I asked my grandmother why I still wanted to look. I was sure of it by then, so what was there to find out? She said that I was finding out that the tree could be counted on. One right guess tells you about one spring, she said. Many right guesses tell you about the tree. I believe that this is how trust grows, one kept promise at a time. She said that she thought of God that way, since the mornings had never once failed to come. I still go out to look at pear trees in the spring.' },
+      { voice: 'A skeptic', says: 'My grandpa and I liked to sit at his front window after school and watch the street. One day I told him that the next car would be red. We waited, and a red car came around the corner! My grandpa asked me how I had known. I opened my mouth to tell him, and nothing came out. I had not known at all. So I guessed again, and I said that the next one would be red too. That one turned out to be gray. Then I said blue, and a white truck rolled by. I guessed ten times that afternoon, and I was right only two times. My grandpa said that two was not bad for a boy with no clue. That made me think about my red car. I had been right, and what had I found out? I had found out that a red car was coming, and nothing about how to tell. I think that a right guess can be good luck dressed up as knowing. The only way that I know to tell them apart is to guess again, and to keep count. We guessed the cars on many more days after that. When I was right, I asked myself if I had a reason, or if I was only lucky.' },
+    ],
+    closing: 'What will you see first out the window? Guess, and then look.',
+  },
+  // Pass OO (writer WA2), for Babies grow up: a baby animal grows into the big animal, and nobody can point to the day. The
+  // worked claims: a kitten born in spring is close to full size by the fall; yellow paint with red added a little at a time
+  // passes through orange with no line between; many people do call a cat grown at one year old, which the skeptic hears as
+  // what people say. No child is compared with another for size or age, and nobody in a voice has died. No voice of these five
+  // questions turns to its speaker's grown years (round one's Wonder read, its S10; the rules test reads every early voice for it).
+  {
+    id: 'w-early-when-kitten-is-a-cat',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'A kitten grows a little bit every day. One day, it is a big cat! Was there one day when it stopped being a kitten?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad took a photo of my aunt\'s kitten at each visit. Bigger every time! Technically, I never saw her grow. Growing is too slow.' },
+      { voice: 'An artist says', says: 'I painted a stripe from yellow to red. Where did orange start? I found no spot! I think kittens become cats that way.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother called my tall father her boy. He had a beard! I believe love still sees the little one inside the big one.' },
+      { voice: 'A skeptic says', says: 'My brother said a kitten is a cat on its first birthday. Who picked that day? Grandpa said people did. The kitten did not.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My aunt got a gray kitten in the spring, and she was small enough to sleep in my dad\'s shoe. We went to visit every few weeks. Each time, my dad took a photo of her beside the same blue cushion. At the first visit she was smaller than the cushion. By summer she was as long as it was. By the time the leaves fell, she hung off both ends! I laid the photos in a row on our table, and I looked for the one where she stopped being a kitten. I could not find it. In every photo she was a little bigger than in the one before, and that was all. Then I thought about the days in between, when nobody took a photo. I had sat and watched her for a whole afternoon once, and she had not grown at all, as far as I could tell. Technically, she was growing the whole time, only too slowly for my eyes. My dad said that a slow change has no loud moment in it. So I do not think there was one day. But I do know this much. The first photo shows a kitten, and the last one shows a cat, and something happened in between.' },
+      { voice: 'An artist', says: 'My mom gave me a long strip of paper, and I wanted to paint it yellow at one end and red at the other. I began with the yellow paint. Then I put a tiny bit of red on my brush, and a tiny bit more, as I went along. The yellow got warmer and warmer. Then it was orange, and then a deeper orange, and at the far end it was red. I stepped back, and it was beautiful! My mom asked me to show her where the orange began. I put my finger down on a spot. But just beside my finger, the paint looked nearly the same. So I moved my finger over, and it was the same there too. I could find yellow, and I could find orange, but I could not find the line between them. There was no line, because I had not painted one. I think that a kitten turns into a cat the way my yellow turned into orange. Both ends are easy to name. The middle is a little of each. We have two words, kitten and cat, and the kitten has many, many days in between. I hung my stripe by my bed, and I still look for the line.' },
+      { voice: 'A grandparent of faith', says: 'My father was a tall man with a brown beard, and he ran a hardware store. He could carry a sack of nails on one shoulder. But when we went to my grandmother\'s house on Sundays, she met him at the door and called him her boy. Come in, my boy, she would say, and she would straighten his collar. I thought that this was very funny. He was the biggest person that I knew! One Sunday I asked her when he had stopped being a boy. She thought about it while she stirred the soup. Then she said that she could not tell me the day. He had outgrown his shoes, and then his coats, and one morning he was looking down at her instead of up. But she said that she could still see the small boy in him, as plain as anything. He was in the way my father laughed, and in the way he blew on his soup. I believe that love keeps hold of the little one inside the big one. I think that God must see us like that, every age at once. I looked at my father across the table, and he was blowing on his soup.' },
+      { voice: 'A skeptic', says: 'My big brother knows a lot of things, and he likes to tell me them. One day he told me that a kitten turns into a cat on its first birthday. He said it very loudly, as if that settled it. I asked my grandpa if it was true. My grandpa said that plenty of people do say a cat is grown at one year old. So my brother was right about what people say. But I kept thinking about that kitten. On the night before its birthday, it goes to sleep as a kitten. In the morning, it wakes up as a cat. Does it feel any different? Does it look in its water bowl and see somebody new? I do not think so. I think it has the same whiskers and wants the same breakfast. So who picked that day? My grandpa said that people picked it, because people like to have a day to point to. The growing is real, he said, and the day is a thing we made up to talk about it. I asked him what day I would stop being a little kid. He said that nobody had picked that one yet, and that I should not hurry.' },
+    ],
+    closing: 'Your fingernails are growing right now. Can you see them grow?',
+  },
+  // Pass OO (writer WA2), for How living things change: the lesson gives the order (egg, caterpillar, butterfly), and this asks
+  // what the one doing the changing knows of it, which nobody can see. The worked claims: a caterpillar eats along the edge of
+  // a leaf; what an animal knows cannot be seen by watching it, and scientists still study it; a caterpillar hangs up in a
+  // case before it is a butterfly. The caterpillar is watched and never touched, with the dad there in the garden.
+  {
+    id: 'w-early-does-the-caterpillar-know',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A caterpillar eats leaves all day. One day, it will be a butterfly. Does the caterpillar know?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I watched a caterpillar eat with Dad. It never once looked up! Technically, I can see what it does, not what it knows.' },
+      { voice: 'An artist says', says: 'Mom kept my first scribble. I was starting to be a painter, and nobody had told me! I think the caterpillar is like me.' },
+      { voice: 'A grandparent of faith says', says: 'I asked Grandmother what I would be someday. Eat your supper, she said, and grow! I believe the caterpillar does all it needs to.' },
+      { voice: 'A skeptic says', says: 'My book said the caterpillar dreamed of flying. How did the writer know? Grandpa laughed. Nobody asked the caterpillar, he said!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I found a green caterpillar on a leaf in our garden, and we crouched down to watch it. We did not touch it. It was eating the edge of the leaf in a neat curved line, back and forth, like someone eating corn. It never once looked up at us. A white butterfly went by over its head, and it did not look at that either. I asked my dad if the caterpillar knew that it would have wings one day. He asked me how we could find out. I thought about it for a long time. I could not ask it. I could watch it, and I did, until my legs were tired. I saw it eat, and I saw it walk to a new leaf, and I saw it rest. Technically, those are the things that it does. What it knows is on the inside, and I do not have a way to see in there. My dad said that this is one of the hard questions, and that grown-up scientists are still working on what animals know. So I am not sure, and I like being not sure about something this big. We went back the next day, and it had eaten the whole leaf.' },
+      { voice: 'An artist', says: 'My mom kept a box of my pictures on the top shelf of her closet. One rainy day she took it down, and we looked through it together. At the very bottom was a paper with red loops all over it, round and round, and one corner was torn. I asked her who had made that. She said that I had, when I was too little to talk! She had put the crayon in my hand herself. I looked at those loops for a long time. I did not remember making them. I am sure that I was not thinking about being a painter. I was only thinking about the red, and about how my arm could go around. But the painter was already starting, right there in the loops. My mom could see it, and that is why she kept the paper. So I think the caterpillar is like me. It is not thinking about wings. It is thinking about the leaf, and how good the leaf is. The butterfly is starting in there anyway, and somebody watching can see it. I taped my loops up on the wall beside my newest painting. They look like they belong to each other.' },
+      { voice: 'A grandparent of faith', says: 'When I was small, I liked to ask my grandmother what I would be when I grew up. I asked her while she peeled the potatoes, and again while she set the table. Would I be a teacher? Would I keep hens, as she did? Would I be tall like my father? She never did tell me. She would put my plate in front of me and say, eat your supper and grow. I thought that she was only too busy to answer. But one evening she sat down beside me, and she told me what she meant. She said that she did not know what I would be, and that I did not need to know it either. My part was to eat, to sleep, to play and to say my prayers. The growing would be taken care of. I believe that the caterpillar is like that. It eats its leaf, and that is all of its work for today. It does not have to know about the wings for the wings to come. My grandmother said that God knows what each small thing will be, and that was enough knowing for her. I ate all of my supper, and I asked for more potatoes.' },
+      { voice: 'A skeptic', says: 'At my grandpa\'s house there was a box of old books, and one of them was about a caterpillar. My grandpa read it to me after school. On one page, the caterpillar looks up at the sky and dreams of flying. The picture shows it with its eyes shut and a little smile. I stopped my grandpa right there. I asked him how the writer knew what the caterpillar dreamed. My grandpa laughed, and he said that nobody had asked the caterpillar. The writer made that part up, because it makes a good page. I did not mind that. I like a made-up page. But I wanted to know which parts of the book were found out and which parts were made up. So we went through it again, page by page. The eating was found out, since anybody can watch that. The hanging up in a little case was found out too. The dreaming was made up. I think that when somebody tells me what an animal is thinking, I should ask how they know. Maybe the caterpillar knows, and maybe it does not. The book could not tell me, and my grandpa could not either. He said that he was not even sure what his own cat was thinking.' },
+    ],
+    closing: 'What do you think you will be like when you are big?',
+  },
+  // Pass OO (writer WA2), for Care for a living thing: the lesson says a pet is never touched while it sleeps, and this asks
+  // whether leaving it alone is care at all. The worked claim: a cat sleeps for more than half of each day (twelve hours and
+  // more is what cat care guides give), said without a number of hours. Each cat has its grown-up there (the aunt, the
+  // grandpa in his chair), and the skeptic keeps his hands off the sleeping cat from start to end. Since round one's Wonder read
+  // (its S16) the grandmother says that the baby is growing in his sleep, since sleep is his supper now could be heard as a baby
+  // put to bed with no supper.
+  {
+    id: 'w-early-let-the-cat-sleep',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'The cat is asleep, so you do not pet it. You just let it sleep. Is that taking care of the cat?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My aunt\'s cat slept through our whole visit. Dad said cats sleep more than half the day. Technically, sleep is a thing she needs.' },
+      { voice: 'An artist says', says: 'Mom fell asleep in her chair. I wanted to show her my picture! I waited, and painted one more. I think waiting is care.' },
+      { voice: 'A grandparent of faith says', says: 'We tiptoed past my baby brother\'s cradle. Hush, said Grandmother, he is growing in his sleep! I believe quiet is a gift we give.' },
+      { voice: 'A skeptic says', says: 'Doing nothing is easy, I said. Then I sat on my hands beside Grandpa\'s sleeping cat. It was hard! That nothing was something.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My aunt had a gray cat, and I had waited all week to play with her. When we got there, she was asleep on the blue cushion in the sun. My aunt said that we never pet her while she sleeps. So I sat on the rug nearby and waited. She slept while we ate lunch. She slept while my dad and my aunt drank their coffee. She was still asleep when it was time to put on our coats! I was sad, and I asked my dad if something was wrong with her. He said that nothing was wrong at all. Cats sleep for more than half of every day, he told me, and that is just how cats are made. They need all that sleep the way they need their food and their water. I thought about that in the car. I had not fed her, and I had not filled her bowl. But I had left her sleep alone, and sleep was on the list of things she needs. Technically, I had given her something, by not taking it away. It did not feel like much while I was doing it. The next time we went, she was awake, and she climbed right into my lap.' },
+      { voice: 'An artist', says: 'My mom came home tired one evening, and she sat down in the big chair by the window. I went to get my new painting to show her. It was a red bird on a branch, and it was the best bird that I had ever made. When I came back, her eyes were shut, and her head was resting on her hand. She was fast asleep already! I stood there holding my bird. I wanted so much to tap her arm. I even put my hand out. Then I looked at her face, and it looked soft and far away, and I pulled my hand back. I went to my little table as quietly as I could. I painted the bird a friend, a blue one, on a paper of its own. It took a long time, and I did not sing while I worked, which is hard for me. When my mom woke up, there were two birds to show her. She asked how long she had slept, and I said one whole bird. I think that waiting can be a way of taking care of somebody. Nobody sees you do it. It does not look like anything. But my mom said that it was the nicest nap she had had all week.' },
+      { voice: 'A grandparent of faith', says: 'When my baby brother was new, the whole house learned to walk softly. His cradle stood in the corner of the kitchen, where it was warm. One afternoon my sister and I came running in from the yard, and my grandmother held up one finger. Hush, she said, he is sleeping. We stopped so fast that we bumped into each other. I whispered that we were not doing anything to him. My grandmother bent down and whispered back. She said that he was full of milk, and that now he was growing in his sleep. If we woke him, we would be taking that away. So we took off our shoes, and we went past the cradle on our toes. I held my breath the whole way. He made a small sound and slept on. I had never thought of quiet as a thing that I could give. It had always been a thing that I was told to be! But that day it felt like a present, carried past him in both hands. I believe that some of the best care makes no sound at all. My grandmother said that a prayer is sometimes like that too. I still take my shoes off when a baby is sleeping.' },
+      { voice: 'A skeptic', says: 'I told my grandpa that letting a cat sleep is not taking care of it. It is doing nothing, I said, and doing nothing is easy. Anybody at all can do nothing. My grandpa did not argue. He pointed at his old cat, who was asleep on the end of the couch. He said to sit beside the cat until the kettle boiled, and not to touch it. He would be right there in his chair. So I sat down beside it. The cat\'s fur was sticking up in a little tuft by its ear. I wanted to smooth it down so badly! Its tail hung off the couch, and I wanted to see if it would twitch. I sat on my own hands. The kettle took about a hundred years. When it whistled at last, the cat opened one eye, looked at me, and went back to sleep. My grandpa asked me if doing nothing had been easy. I said that it was the hardest nothing that I had ever done. I think there are two kinds of nothing. One kind is when you forget about the cat. The other kind is when you think about the cat the whole time and keep your hands to yourself. The second one is care.' },
+    ],
+    closing: 'Who is someone you help by being quiet?',
+  },
+  // Pass OO (writer WA2), for What living things need: the lesson sets a living thing, with its needs, beside a rock, which
+  // has none, and this asks whether having none would be the better deal. The worked claims: a potted plant given water in a
+  // window puts out new leaves and leans toward the light, and a rock beside it does not change; the plant needs water, light
+  // and air, and nobody says it eats soil. The park has the mom on the bench, and the bath has the dad right there.
+  {
+    id: 'w-early-need-nothing-like-a-rock',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A rock needs no water, no food and no air. You need all of them. Would it be good to need nothing, like a rock?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My plant leaned toward the window for light. The rock beside it never moved! Technically, needing something got my plant moving.' },
+      { voice: 'An artist says', says: 'I ran until I was hot. Mom gave me cold water. So good! A rock never gets that. I think needing makes things sweet.' },
+      { voice: 'A grandparent of faith says', says: 'My baby brother cried, and Mother picked him up. He needed her! I believe that needing is how love gets close to us.' },
+      { voice: 'A skeptic says', says: 'I told Dad I wished I were a rock, with no baths. Would a rock like cake? he asked. I would miss liking things!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I found a smooth gray rock in our garden, about as big as my fist. My dad had a small green plant in a pot, and he let me set the two of them side by side in the kitchen window. I wanted to see what each one would do. Every few days, my dad helped me give the plant a little water. The rock got nothing, since a rock asks for nothing. I looked at them both each morning before breakfast. For a while they looked the same as ever. Then the plant put out a new leaf, small and bright and folded. Soon after, another one came. It leaned toward the glass, where the light was. The rock just sat there, still. It was the same gray, the same size, and in the same spot. I am sure that it would be the same next year. Technically, the rock was the easy one to keep, and it never once drooped. But it never did anything either. The plant needed water, light and air, and it was the one that grew. My dad said that needing things and growing seem to come together in living things. I still like my rock. But it is the plant that I run to look at.' },
+      { voice: 'An artist', says: 'One hot afternoon I ran races with my cousin in the park, while my mom watched from the bench. We ran to the big tree and back, again and again. My face was red, and my mouth felt like paper. Then my mom held out a cup of cold water. I drank it all without stopping! It was the best thing that I had ever tasted, and it was only water. I told my mom so, and she laughed. She said that the water was the same as always, and that I was the one who was different. I had needed it so much. I thought about the rock by the bench. It had sat in that same sun all afternoon, and it was not thirsty at all. That sounds nice at first. But nobody would ever hand it a cold cup, and if they did, it would not taste like anything. I think that needing is half of what makes a good thing good. My supper tastes best when I am hungry. My bed feels best when I am tired. A rock would miss all of that. So I would not trade. I would keep my needs, and my cold water with them.' },
+      { voice: 'A grandparent of faith', says: 'My baby brother could do nothing for himself when he was new. He could not hold his own spoon. He could not pull up his own blanket. When he was hungry or cold or lonely, all he could do was cry. And every time he cried, somebody came. My mother picked him up and walked with him. My father carried him up and down the porch. My grandmother rocked him and sang. Even I was allowed to hold him, sitting down, with a pillow under my arm. I asked my grandmother once if he would not be happier needing less. She said that his needing was what brought us all to him, over and over, and that we had come to love him on those trips. A rock in the field needs nobody, she said, and so nobody comes. I believe that our needs are like doors, and that love comes in by them. My grandmother thought that God made us this way on purpose, so that nobody would have to live shut up alone. That night I asked her to sit by my bed for a while, and she came.' },
+      { voice: 'A skeptic', says: 'I do not like baths, and one night I told my dad so. I said that I wished I were a rock. A rock does not need a bath, or supper, or a nap, or anything. It just sits in the yard and nobody bothers it. My dad said that this was a fair point. Then he asked me a question. Would a rock like birthday cake? I said that of course it would not, since a rock does not eat. Would it like its blanket? No, a rock is never cold. Would it be glad when Grandpa came to the door? I had to think about that one. A rock would not be glad, and it would not be sad either. It would not be anything. I think I had only counted the things that I would get out of. I had not counted the things that I would lose. If I needed nothing, I would want nothing, and then I would like nothing. That is a lot to give up for no baths. So I am not sure that a rock has it so good. I got in the tub, with my dad right there. But I told him that I was still thinking about it.' },
+    ],
+    closing: 'What is the best drink of water you ever had?',
+  },
+  // Pass OO (writer WB1), for Rocks, soil, sand and water: the lesson says a rock stays in one piece and water pours and
+  // splashes, and this asks whether water has a shape at all. The worked claims: one cup of water poured into a bowl, a square
+  // pan, a jar and a rain boot fills the bottom of each and takes its shape, and poured back it comes to nearly the same line,
+  // a few drops staying behind; a painter cannot find an edge that is the water's own in a glass of water, and when the glass is
+  // tipped a little the top of the water stays flat and level, whichever way the glass leans (the artist's own point since round
+  // one's Wonder read, its S21: water wearing other shapes was the scientist's borrowed shape again); one pitcher fills
+  // a cup, a glass, a pot and a dish; and a puddle with a chalk line drawn around it sits inside the line a day later and is
+  // gone the day after, since the sun dries what is wet (the lesson's line). A grown-up is beside the child at all the water.
+  {
+    id: 'w-early-shape-of-water',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'A rock has a shape of its own. Water pours and splashes. Does water have a shape?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I poured one cup of water into a bowl, then a boot. Wide, then boot-shaped! Technically, water borrows its shape.' },
+      { voice: 'An artist says', says: 'I painted a glass of water. Mom tipped the glass, and the water\'s top stayed flat! I think that flat top is water\'s own.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s pitcher filled my cup, her pot and our cat\'s dish. The water fit each one! I believe kindness can fit like that.' },
+      { voice: 'A skeptic says', says: 'Grandpa and I chalked around a puddle. Next day, it was smaller! I think water has a shape, just not for long.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One rainy afternoon, my dad set a tray on the kitchen floor, and he filled his measuring cup with water. I wanted to know what shape water is. A block has a shape, and so does a ball. What shape was water, then? My dad stayed right beside me, and we poured the cup of water into a round bowl. The water went wide and low. Next we poured that same water into a square baking pan, and it lay flat and square, right into the corners! We tried a tall jar after that, and then one of my rain boots. Each time it was the same water, and each time it had a new shape. It even had a toe in the boot. At the end, I poured it back into the measuring cup. It came up to nearly the same line as before, and my dad said that the few drops missing were still in the boot. Technically, the water had not kept any of those shapes. It had borrowed each one from whatever was holding it. A rock would never do that. A rock in a boot is still a rock. So I learned two things that day. Water has no shape of its own, but it does have its own amount.' },
+      { voice: 'An artist', says: 'I painted almost every day, and one morning I set out to paint a glass of water. My mom had left one on the table for me, beside my paints. I looked at it for a long time, with my brush in the air. What was I supposed to paint? The water did not have a color of its own. It did not have an edge of its own either. Every edge that I could see belonged to the glass! So I painted the glass, tall and a little bit blue. I put one bright white line near the top, where the water stopped. My mom came to look, and she said that she could tell it was full. I asked her how, since I had not painted any water at all. She said that I had painted the place where the water was. My mom drank half of it. Then she tipped the glass a little, to show me something. The glass leaned over, but the top of the water did not lean with it! It stayed flat, however she turned the glass. I think that water keeps one shape for itself, and it is that flat top. Everything else it gets from the glass. I painted the tipped glass next, with its line straight across, and I loved that one best.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept a big white pitcher of water on the kitchen table, with a cloth over the top. Everybody who came in thirsty got some. One hot afternoon, I watched her pour from it for a long time. She filled my little cup first. She filled a tall glass for my father when he came in from the yard. She filled a pot for the soup, and then she bent down and filled the dish for our cat. It was all the same water. It was small and round in my cup, and tall in the glass, and low and wide in the dish. I told her that the water did not seem to mind what it was poured into. She laughed, and she said that this was the best thing about water. It goes where it is needed, she said, and it fits when it gets there. I thought about that pitcher for a long time. I believe that kindness can be like that water. A small child needs a small cup of it, held down low. A tired man needs a tall glass and a quiet chair. It is the same kindness each time, and it takes the shape of whoever is thirsty.' },
+      { voice: 'A skeptic', says: 'It rained hard one night, and in the morning there was a big puddle on the walk behind my grandpa\'s house. My big brother said that water has no shape. I looked at the puddle, and it plainly had one! It looked a little like a boot. So I said that he was wrong, and he said that I should prove it. My grandpa found a piece of chalk, and he stood by while I drew a line all the way around the puddle\'s edge. Now we had its shape on the walk. The next morning, I ran out to look. The puddle was smaller than my line. It sat well inside the chalk, and it did not look like a boot anymore. By the day after that, it was gone, and only the chalk boot was left. So which one of us was right? I think that we both were, a little. The puddle did have a shape, since I drew around it. But the shape came from the dip in the walk and from how much water was in it. When some of the water dried up, the shape changed. I think that water has a shape the way I have a spot on the rug at school. It is mine only while I sit there.' },
+    ],
+    closing: 'With a grown-up, pour some water into a cup, and then into a bowl. Does it look the same?',
+  },
+  // Pass OO (writer WB1), for Care for the outdoors: in the lesson the wind drops the trash and nobody is scolded, and this asks
+  // whether a mess a child did not make is the child's to help with. Every voice keeps the lesson's care: a grown-up looks
+  // first and helps, only paper, a paper napkin or a paper bag is picked up, a broken bottle is never touched and a grown-up is
+  // told, and hands are washed. The faith voice tells of the first garden and the man put there to keep it, as her grandmother read
+  // it to her (Genesis 2:15, no verse quoted; "In my faith we" stands once in the batch since round one's Wonder read, its S18).
+  // Since that read the stage has a voice for each choice (S15: all four short voices had said yes): the skeptic's says some jobs
+  // are his and some are a grown-up's, and the artist finds a paper napkin, the lesson's other paper, since the pass's story has
+  // the paper cup (C11).
+  {
+    id: 'w-early-not-my-paper',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'The wind blows a paper onto the grass. You did not drop it. Is it your job to help?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A paper lay on the park grass. Nine people walked by! Dad and I picked it up. Technically, everybody\'s job still needs somebody.' },
+      { voice: 'An artist says', says: 'Mom and I found a napkin by my favorite tree. I kept seeing it! I think seeing it made it a little mine.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother swept her own step each morning. Then she swept the neighbor\'s step too! I believe caring reaches past my own step.' },
+      { voice: 'A skeptic says', says: 'Is every mess my job? No, said Grandpa. Broken glass is a grown-up\'s job! I think some jobs are mine, and some are not.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One Saturday, my dad and I sat on a bench in the park and ate our sandwiches. The wind blew a sheet of newspaper onto the grass in front of us. I did not get up, and neither did my dad. He said that we could watch and see what happened. So we watched, and I counted on my fingers. A man walked past the paper with his dog. Two big girls ran right over it. A woman looked down at it, and then she stepped around it. By the time I had finished my sandwich, nine people had gone by, and the paper was still there. Every one of them had seen it! I asked my dad why nobody picked it up. He said that each person likely thought it was a job for somebody else. Technically, it was a job that belonged to everyone, and so it had waited for someone. Nine people had each left it for the next one. I did not want to be the tenth. I asked my dad if I could get it, and he looked first to be sure that it was only paper. We carried it to the trash can together, and we washed our hands at home. After that, I stopped counting who walked by. I started counting who stopped.' },
+      { voice: 'An artist', says: 'There was a tree in the park that I loved, with a round top like a green cloud. I had drawn it many times. One morning my mom and I came down the path, and a paper napkin was lying in the grass right under my tree. It was a bright orange one. I had not put it there, and I did not know who had. I sat down with my crayons to draw the tree, as I always did. But my eyes kept going back to the napkin! I would look up at the leaves, and then down my eyes would go, to that orange spot. It was like one wrong note in a song. I told my mom that the napkin was in my picture, and that I had not asked it to be. She said that we could fix that. She looked at the napkin first, and then we picked it up together and took it to the trash can. We washed our hands, and when I sat down again, the tree looked like itself. I think that seeing the napkin made it a little bit mine. I did not drop it, and it was not my fault. But I was the one who saw it. I think that a person who notices has already begun to help.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother swept her front step every morning, before the sun was high. I liked to sit on the rail and watch her. When her own step was clean, she did not put the broom away. She walked next door, and she swept the step of the old man who lived there, and the bit of walk between the two houses. Nobody had asked her to do it. The leaves on his step were not her leaves, and it was the wind that had put them there. I asked her once why she did it. She leaned on her broom, and she said that the street did not stop being hers at the edge of her step. Then she said something that I have kept. We do not own this world, she told me. We are its keepers for a little while, and then we hand it on. I believe that she was right. She had read to me about the first garden, and about the man who was put there to keep it. A keeper does not ask whose leaf this is. She only sees that it is there, and that she has a broom. When I was big enough, my grandmother gave me a small broom of my own.' },
+      { voice: 'A skeptic', says: 'My grandpa and I were walking to the park, and a paper bag blew across the grass in front of us. My grandpa said that we should get it. I said that it was not mine! I had not dropped it, and I did not see why I should pick up after somebody I had never met. My grandpa did not get mad at me. He said that the grass could not tell whose bag it was. To the grass, a bag was only a bag. I thought about that for a while. It did seem true, and I still did not like it. If I picked up everything that was not mine, when would I be done? So I asked him that. He said that I would never be done, and that he would not be either. He only got the ones in front of his own feet, he said. That seemed like a rule that I could keep. We got the bag together, and it went into the trash can. Farther on, there was a broken bottle by the fence. I did not touch that one, and my grandpa told a man who worked at the park. Then my grandpa and I washed our hands. I think that it is my job to help with some things, and my job to tell a grown-up about others.' },
+    ],
+    closing: 'With a grown-up, look around outside. Is there one small thing you could help with?',
+  },
+  // Pass OO (writer WB1), for What the Earth gives us: the lesson ends on Thank you, Earth!, and this asks whether a thank-you
+  // can go to something with no ears. The worked claims: an apple tree gives its apples in the fall, dry soil around a tree
+  // is hard and pale and goes dark and soft when water is poured on it, and roots take up the water (the lesson's soil holds
+  // water for roots); raindrops on a window are round and run down in wiggles, and a drop that lands on a step makes a small
+  // splash. Little tomato plants stand in for anything small enough to choke on. The faith voice thanks the One who made the
+  // soil as her grandmother's belief and her own, and the skeptic's doubt is about a chair, never about her.
+  {
+    id: 'w-early-thank-the-earth',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'The Earth gives us rock, soil, sand and water. The Earth has no ears. Can you still say thank you to it?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I thanked our apple tree. It has no ears! Dad and I gave it water instead. Technically, a tree can use water.' },
+      { voice: 'An artist says', says: 'I painted a thank-you picture for the rain. The rain never saw it! I think saying thanks made me look closer.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother patted the garden soil and said thank you. Who hears? I asked. The One who made it, she said. I still believe that.' },
+      { voice: 'A skeptic says', says: 'I thanked my chair. Nothing happened! Then I thanked Grandpa, who built it. He grinned. I think thanks needs someone to catch it.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'There was an old apple tree behind our house, and every fall it gave us more apples than we could carry. One day I stood under it, and I said thank you out loud. Not one thing happened, of course. A tree has no ears, and I knew that. I told my dad that I felt a little silly. He asked me what a thank-you is for. I said that it gives something back to whoever gave you something. So we thought about what a tree could take. It could not take my words. But it could take water, and it had not rained for weeks. The soil around its roots was hard and pale. We carried the watering can out together, and we poured it slowly around the trunk. The soil went dark and soft as the water sank in. Technically, that was a thank-you that the tree could use. Its roots took up the water whether I said a word or not. I kept saying the words anyway. They did nothing for the tree, but they made me remember to bring the can. After that, I thought of the Earth in the same way. It could not hear a word. It could be looked after, though, and that is a thank-you that needs no ears.' },
+      { voice: 'An artist', says: 'It had not rained for a long time, and then one afternoon it rained and rained. The grass went bright green, and everything smelled new. I was so glad that I wanted to give the rain something. So I got out my paints, and I made it a picture. I painted gray clouds, and long silver lines coming down, and a row of flowers with their faces turned up. When it was done, I held it against the window, so that the rain could see. My mom smiled at that. She asked me if I thought that the rain was looking. I said that I did not think so, since rain does not have eyes. But something had happened while I painted. To get the drops right, I had gone to the window again and again. I had seen that the drops on the glass were not lines at all. They were round, and they ran down in wiggles, and the ones on the step made a tiny splash. I had never known that! I think that saying thank you made me look closer. The rain did not get my picture. I got the rain, and more of it than I had before. Maybe a thank-you comes back to the one who gives it.' },
+      { voice: 'A grandparent of faith', says: 'Every spring, my grandmother set out her little tomato plants along the fence. Before the first one went in, she knelt down and laid her hand flat on the soil, and she said thank you. She said it quietly, the way you would say it to someone standing close. I was kneeling beside her with the tray of plants. I looked around the garden, and there was nobody there but the two of us and a robin. So I asked her who was listening. The soil has no ears, I said. She did not laugh at me. She said that the soil did not need to hear it. She was thanking the One who made the soil, she said, and the rain, and the plants, and her own two hands. I asked her if she was sure that anyone heard. She said that she believed it with her whole heart. I thought about that for a long time, and I believe that she was heard. I believe, too, that her thank-you changed how she touched the ground. She never stamped on it, and she never took from it without putting something back. After that, I laid my own hand flat on the soil each spring.' },
+      { voice: 'A skeptic', says: 'My grandpa built me a small wooden chair, just my size, and I sat in it every day after school. One afternoon, my teacher had talked to us about saying thank you, and I made up my mind to try it on everything. I thanked my chair first. Not a thing happened after that. The chair just stood there! I thanked my shoes, and I thanked the door, and I got nothing back from any of them. It felt like throwing a ball to somebody who was not there. Then my grandpa came in from the yard, and I thanked him for the chair, since he was the one who had made it. He stopped, and he grinned, and he rubbed the top of my head. That one had landed, and I could tell. So I worked out a rule. I think that a thank-you needs somebody on the other end to catch it. A chair cannot catch a thing. Can the Earth catch one, then? I did not know, and I am still not sure. But I asked my grandpa, and he said that he thanks the ones he can find, and he takes good care of the dirt in his own yard. I can do that much too.' },
+    ],
+    closing: 'What is one thing from the Earth that you are glad to have?',
+  },
+  // Pass OO (writer WB1), for Use it again: the lesson's first way is using less (one paper towel is enough for two wet
+  // hands), and this asks how a child can tell when there is enough. The worked claims: hands shaken over the sink and dried
+  // with one paper towel leave a second towel dry, or with a damp spot or two at most, as the lesson's own line has it; many
+  // wet colors painted over one another turn brown; and one spoonful of honey sweetens a cup of weak tea. No voice says what a
+  // family should buy or keep, and the faith voice gives daily bread as her own faith's prayer.
+  {
+    id: 'w-early-how-much-is-enough',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'One paper towel dries two wet hands. You could take three. Is it easy to know when you have enough?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'One paper towel dried my hands. Dad handed me another, and it hardly got wet! Technically, it had almost no work left.' },
+      { voice: 'An artist says', says: 'One more color, and one more! My painting turned brown all over. I think enough comes just before one more.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother stirred one spoon of honey into my tea. Taste first, she said. Sweet already! I believe enough is often here before I ask.' },
+      { voice: 'A skeptic says', says: 'I had enough blocks for my road. Then I saw my brother\'s pile. Suddenly, mine looked small! I think enough changes when I peek.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I washed our hands at the kitchen sink, and I pulled three paper towels off the roll, as I always did. My dad asked me how I knew that I needed three. I said that I did not know. Three was just what my hand grabbed. So we made a test of it. I wet my hands again, and I shook them over the sink. This time I dried them with one towel and nothing else. I rubbed the fronts, and the backs, and in between my fingers. Then my dad handed me a second towel, and I rubbed my hands with that one too. We looked at it closely. The second towel had hardly a damp spot on it! Technically, there was almost no work left for it to do. The first towel had already done the job, and anything after it was only extra. We tried it again after supper, and it came out the same way. That gave me a way to tell when I had enough. I could not tell by how it felt to grab. I could tell by checking whether the job was done. After that, I took one, and then I looked at my hands.' },
+      { voice: 'An artist', says: 'I was painting a garden, and it was going well. I had a blue sky and a yellow sun and three red flowers. It looked a little plain to me, so I added some orange. Then I thought that it needed purple, and after the purple it seemed to want some green on top. Every time, I told myself that one more color would make it better. I did not stop to look. By the time I put my brush down, the flowers were gone! The whole middle of my paper had turned a thick, dull brown, and it was too wet to fix. I was very mad at that painting. My mom looked at it with me, and she asked me when it had been at its best. I thought back over it. It had been best a long time before, around the orange. I think that enough comes just before one more. The trouble is that it does not ring a bell when it gets there. Enough is quiet, and more is loud. After that, I did something that my mom showed me that day. I put my brush down, and I stepped back to the door, and I looked at the whole picture. Sometimes it told me that it was finished.' },
+      { voice: 'A grandparent of faith', says: 'On cold afternoons, my grandmother made me a cup of weak tea with honey in it. She kept the honey in a brown jar on a high shelf. She stirred in one spoonful, and then she put the lid back on. One day I asked her for two. I was sure that two spoons would be twice as good! She did not say no to me. She slid the cup across the table, and she told me to taste it first. So I took a small sip. It was warm, and it was sweet all the way through. I did not need the second spoon at all. I had only wanted it since the jar was still on the table. My grandmother said that most wanting is like that. It looks at the jar and forgets the cup. I believe that enough is often here before I ask for more. In my faith we pray for our daily bread, which means bread for today and not the whole bakery. It seemed like a small thing to ask for, and my grandmother said that it was a wise one. A person who can taste what is in the cup already is hard to make unhappy.' },
+      { voice: 'A skeptic', says: 'I was building a road at my grandpa\'s house, and I had a good pile of blocks beside me. It was enough for a long road with a bridge, and I was happy with it. Then my big brother sat down across the rug with a pile of his own, and I looked over. His pile was bigger than mine! All at once, my blocks did not look like enough anymore. I had not lost a single one. Nothing about my pile had changed, and I was unhappy with it anyway. That seemed strange to me, so I tried a test. I turned around, so that my back was to my brother, and I looked only at my own blocks. Then I built the road that I had planned. It came out just as long as I had wanted, with the bridge and all, and I had two blocks left over. So I had had enough the whole time. I think that enough changes when I peek at what somebody else has. My pile told me the truth, and my eyes going sideways told me something else. It is not always easy to know. I can tell best when I ask what I need the blocks for.' },
+    ],
+    closing: 'What is something you have plenty of right now?',
+  },
+  // Pass OO (writer WB2), beside What can we build with? (what-can-we-build-with), where a box keeps its shape and makes a little
+  // house: is it still a box? Each voice keeps the lesson's box, stiff cardboard, and was worked out before it stood: a cardboard
+  // box knocked on sounds the same after it gets a door, and its cut edge shows two flat sheets with a wavy sheet between; a box
+  // keeps its dent and its printed arrow whatever game is played in it. The door and the window are cut by a grown-up or with one,
+  // as the lessons say of a thick box. The skeptic's three games are near the artist's stick of w-early-is-a-stick-a-toy (a wand, a
+  // horse, a fishing pole), and his point is another one: the box stays and the game changes.
+  {
+    id: 'w-early-box-or-house',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'You make a little house out of a big box. Is it still a box?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I knocked on my box house. Knock, knock! It still sounded like a box. Technically, the same cardboard had a new job.' },
+      { voice: 'An artist says', says: 'I painted bricks on my box, and a red door. Mom knocked before she peeked in! I think play made it a house.' },
+      { voice: 'A grandparent of faith says', says: 'Our box house had one window. Grandmother handed us bread through it! I believe a house is where someone welcomes you.' },
+      { voice: 'A skeptic says', says: 'My box was a house, a boat and a cave. Same box every time! I think the game changed, not the box.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'A new washing machine came to our house, and it left a very big box behind. My dad cut a door and a window in it for me, since the cardboard was too thick for my scissors. I sat inside with my books, and I called it my house. But was it a house, or was it still a box? I wanted to find out. So I knocked on a wall, and it went knock, knock, with the same soft sound that a box makes. I looked at the cut edge of the window, and I saw two flat sheets of brown paper with a wavy sheet between them. I pressed on the roof, and it bent a little under my hand. Technically, it was cardboard, inside and out. Nothing in it had changed when I gave it a new name! What had changed was the job that it did. Before, it held a washing machine, and now it held a boy and his books. My dad said that a thing can stay what it is made of and still get a new job. I think that it was a box and a house at the same time, and I liked knowing both.' },
+      { voice: 'An artist', says: 'My mom brought home a big box from the store, and she said that it was mine. At first it was only a brown box on the kitchen floor. So I got out my paints. I painted red bricks all the way around it, one row on top of another. I painted a red door with a yellow knob, and under the window I painted a row of flowers. It took me the whole afternoon, and I had paint on both elbows. When I was done, I crawled inside and pulled the flap shut. Then my mom came along, and she knocked on the painted door before she peeked in! She asked if anyone was home. Nobody knocks on a box, do they? I think that play made it a house. The cardboard was the same cardboard, but it looked like a house now, and we both treated it like one. My mom even wiped her feet. I think that a thing can become something new when people look at it in a new way. A box is a box until somebody paints a door on it and somebody else knocks. It took the two of us to make my house.' },
+      { voice: 'A grandparent of faith', says: 'One summer my sister and I had a house made out of a big box. It stood under the pear tree in my grandmother\'s yard, and it had one window, which she had cut for us. We played in it every day while she worked in her garden close by. One afternoon she came to the window with two slices of bread and jam on a plate. She did not laugh at our house, and she did not call it a box. She asked if she might visit, and she handed us the bread through the window! Then she sat down in the grass beside our wall, and she told us about the house where she had lived as a girl. I believe that a house is where someone welcomes you. Our box had thin walls, and one good rain would have spoiled it. But we had a guest, and we had a place for her beside us, and that made it a home for one afternoon. I was brought up to welcome a guest gladly. I learned how that feels from inside a box, with jam on my fingers. My sister asked her to come again the next day, and she did.' },
+      { voice: 'A skeptic', says: 'My grandpa got a new chair, and it came in a big box. He let me keep the box on his porch. On the first day it was my house, and I sat in it and ate my toast. On the next day I tipped it on its side, and it was a boat, and the porch was the sea. After that it was a cave for my trucks. My big brother said that I had to pick one. Was it a house, or a boat, or a cave? I thought about that for a while. Then I checked the box. It had the same dent in one corner every day, and the same black arrow printed on its side. It was the same box every time! I think that the game changed, and the box did not. So is it still a box when it is a house? I think that it is. The house was something that I added, the way I put on a hat. I can take a hat off, and I am still here. When I stopped playing, the house went away, and the box stayed on the porch. I looked every morning to be sure.' },
+    ],
+    closing: 'What could a big box be for you? A house, a boat, or something new?',
+  },
+  // Pass OO (writer WB2), beside Tools to build with (tools-to-build-with), whose first fact is that a tool helps us do a job: are
+  // your hands a tool? Each voice was worked out before it stood: water scooped in two cupped hands runs out between the fingers,
+  // and a cup holds it; ten fingertips dipped in paint and pressed down make ten dots at once, and a finger feels the paper as a
+  // brush does not; hands set down on the grass come along when their owner stands up. The lesson's own words stand in the prompt
+  // and in two voices (a tool helps us do a job), and no voice says the lesson's tools are not tools. Nobody in any voice holds a
+  // nail, a hammer or grown-up scissors: the skeptic holds a gate still while his grandpa works.
+  {
+    id: 'w-early-are-hands-a-tool',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A tool helps us do a job. Are your hands a tool?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I scooped water with my hands, and it ran out between my fingers. A cup held it! Technically, hands are a leaky tool.' },
+      { voice: 'An artist says', says: 'Mom gave me a brush, and I liked my fingers better. I painted ten dots at once! I think hands were my first tool.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s hands made bread, mended my coat and blessed me. No tool in her drawer did all three! I believe hands are a gift.' },
+      { voice: 'A skeptic says', says: 'Grandpa says a tool is something you put down. I tried to put my hands down. They came along! I think they are me.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My hands were clean, and I was thirsty. My dad turned on the kitchen tap, and I cupped my two hands together under it, the way he showed me. The water pooled in my hands, and then it began to run out between my fingers. By the time my hands got to my mouth, most of it was gone! So I tried a cup, and the cup held every drop. Did that mean my hands were not a tool? I did not think so. A tool helps us do a job, and my hands had done part of the job. They were only not the best tool for that one. Technically, hands are a leaky tool. They are good at a great many jobs, like holding and pushing and pulling and turning, and they are not the best at most of them. A cup holds water better than they do. A spoon stirs hot soup better, and a spoon does not mind the heat. My dad said that this may be why people make tools at all. We look at a job that our hands do badly, and we make something that does it well. Then our hands hold the tool!' },
+      { voice: 'An artist', says: 'My mom set out paper and a pot of blue paint, and she gave me a brush with a long handle. I tried it, and the brush made thin, tidy lines. Then I put it down and pressed one finger into the paint. My finger made a round dot, soft at the edges, and I could feel the cool paint and the bumpy paper. So I dipped all ten fingers and pressed them down together. I painted ten dots at once! No brush in our house could do that. My mom laughed, and she pressed her hand beside mine, and hers made bigger dots. I think that hands were my first tool. I had them before I had a brush or a crayon or a spoon. And they can do something that a brush cannot do, since they can feel the paint while they move it. A brush does not know if the paper is rough or smooth. My fingers always know that. I still like a brush for thin lines and small corners. But when I want to know what a color feels like, I use the tool that I was born with, and then I wash it in the sink.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a drawer full of tools in her kitchen. She had a wooden spoon, a rolling pin, a needle and thread, and a pair of big black scissors. I liked to look at them, one at a time, when she opened the drawer. One day I watched her hands instead. In the morning they rested on my head at the door while she blessed me. Before supper they made our bread, pushing and folding the dough. In the evening they mended the cuff of my red wool coat with tiny stitches. No tool in her drawer did all three of those jobs! A spoon cannot mend, and a needle cannot bless a child. I believe that hands are a gift. Each tool in the drawer was made for one kind of job, and it waited there until that job came. Her hands did not wait for one kind of job. They went where she went, and they did whatever love asked of them that day. I was taught that our hands are given to us for the good that they can do. I looked at my own small hands that night, and I wondered what they would be for.' },
+      { voice: 'A skeptic', says: 'My grandpa was fixing his gate, and his toolbox was open on the grass beside us. I asked him if his hands were a tool too. He said that a tool is something you put down when the job is done. He put down his screwdriver to show me. So I tried to put my hands down. I set them on the grass, and I stood up, and they came along with me! I tried it again on the step. They came along with me again. My grandpa laughed so hard that he had to sit down. I think that my hands are me, and not a tool that I own. But then I was not so sure. My hands had helped with the job, since they had held the gate still for him. That is what a tool does. So which one is it? I think that it depends on what the word tool is for. If a tool is anything that helps us do a job, then my hands are a tool. If a tool is a thing that I pick up, they are not. I asked my grandpa which one he meant. He scratched his chin, and he went back to his gate.' },
+    ],
+    closing: 'Hold up your two hands. Which tool helps them the most at home?',
+  },
+  // Pass OO (writer WB2), beside Find a way to fix it (find-a-way-to-fix-it), which says there can be more than one way to fix a
+  // problem, and whose ball under the couch a long tube or a long broom can reach: is one way the best way? The four voices answer four ways (best depends on what you want; the best fix leaves the
+  // rest alone, round two's read, its S2, since best as the one you love was the grandparent's older point about her hen; some problems want two ways; best needs a test), and each claim was worked out before it stood: warm noodle soup drunk
+  // from a cup goes down fast and leaves most of its noodles at the bottom, and a spoon is slow and catches them; with a curtain
+  // pulled across a sunny window a painting's colors look dull, and a hat's wide brim keeps the low sun out of a painter's eyes
+  // while its light still falls on the paper; water on a squeaking wheel quiets it for a little while and a drop of oil for much
+  // longer; a heavy quilt tucked in warms cold feet. Since round one's Wonder read (its S16) the scientist's, the artist's and the
+  // grandparent's stories are new ones, since a knot, a drip made into a stem and a scraped knee each retold its speaker's own
+  // older early voice, and the artist's is not the reader's button, which is on the choking list. The lesson's
+  // care holds in every voice: a way that does not work is only a reason to try another, and nobody is at fault.
+  {
+    id: 'w-early-two-ways-to-fix-it',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'A long tube can reach the ball under the couch. A long broom can too. Is one way the best way?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A cup got my soup fast. A spoon got the noodles! I tried both with Dad. Technically, best depends on what you want.' },
+      { voice: 'An artist says', says: 'The sun made me squint. Mom\'s curtain made everything gray! My hat shaded only me. I think the best fix leaves the rest alone.' },
+      { voice: 'A grandparent of faith says', says: 'I was cold at night. Mother brought a quilt. My sister climbed in beside me, too! I believe some problems want two ways.' },
+      { voice: 'A skeptic says', says: 'My wagon wheel squeaked. Dad said oil. My brother said water. We tried both! Only the oil lasted. I think best needs a test.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad made noodle soup for lunch, and he let it cool until it was only warm. My spoon was slow, and I was very hungry. So I had a problem, and I knew two ways to fix it. I asked my dad if I could pour some soup into a cup and drink it, and he said that we could find out. I drank from the cup, and the soup went down fast! But when I looked inside, most of the noodles were still sitting at the bottom. I tipped the cup up high, and only a few of them slid out. So I went back to my spoon. The spoon was slow with the soup, and it caught every noodle. My dad tried it both ways too, and the same thing happened to him. Which way was best, then? I thought about that while I ate. Technically, best depends on what you want. If I want soup, and I want it soon, the cup is best. If I want noodles, the spoon is best. My dad said that people who do science always ask what a thing is best for, and I liked the sound of that. I had been asking which one was best, and I had left off the end of my question.' },
+      { voice: 'An artist', says: 'I liked to paint at the little table by our window. One afternoon the sun came in low and bright, and I had to squint to see my paper. That was a real problem, since I had a yellow duck to finish. My mom knew one way to fix it. She pulled the curtain across the window, and the bright light was gone. I could open my eyes all the way. That was a good way, and it worked. But I looked at my duck, and it was not yellow anymore! With the curtain shut, all of my colors had gone dull and gray. So I asked my mom to open it again, and I ran to get my big straw hat, the one that I wore in the garden. I pulled it down low. Now the sun fell on my paper, and the wide brim kept it out of my eyes. My colors were bright again, and I painted the duck\'s orange feet. Was my way better than my mom\'s way? I think that both ways stopped the squinting. Hers was quicker, but it took my colors away. Mine let me keep them. I think that the best fix leaves the rest alone. My mom laughed at my hat in the house, and then she went and put on her own.' },
+      { voice: 'A grandparent of faith', says: 'One winter night the wind came under our bedroom door, and I could not get warm. I lay in the dark, and my teeth knocked together. So I called for my mother, and she came with the heavy quilt from the chest in the hall. She tucked it in tight on both sides, and soon my feet were warm. That was one way to fix it, and it was a good one. But the wind was still making its long sad sound, and I was still wide awake. Then my sister got out of her own bed, and she climbed in beside me. She did not bring a blanket or say anything wise. She only said that the wind was loud, and she put her cold feet next to mine! We both laughed, and after that I did not hear the wind so much. Which of them had fixed my problem? I asked my grandmother that at breakfast. She said that I had called out with two problems, cold feet and a lonesome heart, and that each of them had answered one. I believe that some problems want two ways. The quilt was right for my feet, and my sister was right for the rest of me. That night I said thank you for both of them in my prayers.' },
+      { voice: 'A skeptic', says: 'A wheel on my red wagon began to squeak. It squeaked every time it went around, and I could hear it all the way across the yard. My dad was working on the fence, and he said that a drop of oil would fix it. My big brother said that water would fix it just as well, and that water was easier to get. Which one of them was right? I did not know, and neither of them had tried it that day. So I asked if we could try both. First my brother poured a little water on the wheel. The squeak stopped right away! He looked very pleased with himself. But by the time I had pulled the wagon to the gate and back, the squeak had come again. Then my dad put one drop of oil on the wheel, and he rubbed it in with a rag. The squeak stopped, and it was still gone the next morning. I think that best needs a test. Both ways worked at first, and only the oil lasted. If we had only talked, my brother and my dad might be talking still. I do not pick the best way by who says it the loudest. I try them, and I wait a day.' },
+    ],
+    closing: 'Your crayon rolls under the bed. What is one way to get it back? Is there another way?',
+  },
+  // Pass OO (writer WB2), beside Plan it, build it, test it (plan-build-test), where the plan comes first, and we draw it: can you
+  // make something good with no plan? No voice says to build a bridge with no plan: the scientist plans whenever one thing has to
+  // fit another, the artist keeps the plan for the bridge and lets a painting show up, the grandparent finds the plan in her
+  // grandmother's hands, and the skeptic calls a plan a first guess, which a test may change (the lesson's change one thing and
+  // test again). Worked out before it stood: a door left by eye can be narrower than a wide toy car; a tall, thin block tower falls
+  // sooner than a short, wide one; a blob of paint turned around can look like a whale. The soup is the grandmother's own work, the
+  // child on a stool well back from the stove.
+  {
+    id: 'w-early-without-a-plan',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'We draw a plan before we build. Can you make something good with no plan?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I built a block garage with no plan. My toy car was too wide for the door! Technically, a plan saves building twice.' },
+      { voice: 'An artist says', says: 'I started a painting with no plan. A blue blob became a whale! I think some things show up while we make them.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother made soup with no book. She tasted, and she added a pinch of salt! I believe a plan can live inside a person.' },
+      { voice: 'A skeptic says', says: 'I drew a tall tower. I built a short, wide one. It was good anyway! I think a plan is a first guess.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a new toy car, a wide green one, and I wanted to build it a garage. I did not stop to plan. I took my blocks, and I built two walls and a roof as fast as I could, and I left a door at the front. It looked like a very good garage! Then I tried to drive the car in. The car was too wide for the door, and it knocked one wall down. So I had to take the garage apart and build it over again. My dad watched me, and he asked how I would know where the walls should go. I had not thought about that at all. This time I set the car down first, and I put a block on each side of it, with a little room to spare. That was my plan, and it was a small one. Then I built the walls around it. Technically, a plan saves building twice. Can a person make something good with no plan? I think so, when it does not need to fit anything. But my garage had to fit my car. When one thing has to fit another, I plan first, even if the plan is only two blocks.' },
+      { voice: 'An artist', says: 'One rainy afternoon I had a big sheet of paper and no idea what to paint. My mom said that I did not need an idea to begin. So I dipped my brush in the blue, and I made a blob in the middle of the paper. It was only a blue blob. I looked at it for a while, and I turned the paper around. From one side, the blob had a round head and a long back. It looked like a whale! So I gave it a tail and one small eye, and I painted a puff of water over its head. Then I painted the sea around it. I had not planned a whale. The whale showed up while I was painting, and I only had to see it. I think that some things show up while we make them. If I had drawn a plan first, I would have painted what was in the plan, and I might have missed my whale. A bridge needs a plan, since a truck has to get over it. A painting does not have to hold up a truck. I think that there is room in the world for both kinds of making.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother made soup on Fridays, and she never once opened a book to do it. I sat on the tall stool, well back from the stove, and I watched her. She cut the carrots and the onions, and she put them in the big pot. She tasted the soup from a wooden spoon, and then she added a pinch of salt. She tasted it again, and she added a little more water. I asked her where her plan was. She laughed, and she held up her two hands. She said that her own grandmother had taught her this soup, and that she had made it more times than she could count. The plan was not on paper, but there was a plan. I believe that a plan can live inside a person. It gets there slowly, one Friday at a time, from somebody who loves you enough to show you. My grandmother\'s Bible speaks of things that are written on the heart. I think that her soup was written there. So can you make something good with no plan? I believe that her soup was very good. I do not believe that it had no plan.' },
+      { voice: 'A skeptic', says: 'At my grandpa\'s house I drew a plan for a tower. On my paper it was very tall and thin, with a flag on top. Then I began to build it with his blocks. The tall, thin tower fell down two times. So I put more blocks at the bottom, and the tower got wider. After that I ran out of long blocks, and it got shorter too. At the end, I held my drawing up beside it. They did not look the same at all! My tower was short and wide, and it had no flag. Was my plan a bad plan, then? I did not think so. The plan got me started, and the falling told me what to change. And the short, wide tower was a good one, since my trucks could park on top of it. I think that a plan is a first guess. It is a good thing to have, and it is not a promise. I would not build with no plan at all. But I would not keep a plan that the blocks did not agree with. My grandpa put my drawing and my tower side by side, and he said that he liked them both.' },
+    ],
+    closing: 'What do you like to make? Do you plan it first, or do you just begin?',
+  },
+  // Pass OO (writer WC1), wave C, beside People I know (people-i-know), where everyone has a name and new clothes do not change who
+  // someone is: would a different name change who you are? The question asks nobody for a name, and no voice says its own. The
+  // scientist finds that only his ears had to learn (a count of missed and answered calls, worked out: seven and four are eleven
+  // calls in one afternoon), the artist that her painted cat, Button, looked fierce once the name under her was Thunder, with not one drop of paint added, so that a name
+  // colors us a little while most of her would stay (the one voice that leans the other way, since round one's Wonder read, its S13; a
+  // painting since round two's read, its S3, since a day as Pickle retold her own older voice on a wrong name and the scientist's afternoon as Bob), the grandparent that a name is a
+  // gift chosen before she came, and the skeptic that another boy had his very name and was not him. No voice declares an answer
+  // for the child.
+  {
+    id: 'w-early-a-different-name',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'Everyone has a name. If you had a different name, would you still be you?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad called me Bob for one whole afternoon. I forgot to turn around! Technically, I was the same boy with slow ears.' },
+      { voice: 'An artist says', says: 'I painted a sleepy cat named Button. Then we named her Thunder, and she looked fierce! I think a name colors us a little.' },
+      { voice: 'A grandparent of faith says', says: 'My mother picked my name before she ever saw my face. I believe a name is a gift that somebody wrapped for you.' },
+      { voice: 'A skeptic says', says: 'Another boy in my class had my own name. He was not me! He liked peas. I think names are handles.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One rainy Saturday, my dad and I made up a game. For the whole afternoon, he would call me Bob, and I would call him Captain. I wanted to find out whether a new name would make me feel like a new boy. The first time he called for Bob, I did not even turn around. I was building with my blocks, and I thought that he was talking to somebody else! He called for Bob three more times before I remembered that Bob was me. That surprised me, and so I kept count on a piece of paper. By supper, I had missed my new name seven times, and I had answered to it four times. I was getting faster at it. Was I a new boy, then? I checked that very carefully. I still liked the red blocks best. I still did not want a nap, and I still had the scab on my knee. Technically, I was the same boy all afternoon, and only my ears had to learn something new. A name seems to be a sound that my ears are trained to catch. With a different name, I think that I would still be me. But I would need some practice, and so would everyone who loves me.' },
+      { voice: 'An artist', says: 'One day I painted a cat with yellow eyes and a long striped tail, and I named her Button. She looked soft to me, and a little sleepy. I hung her on the refrigerator. Then I had an idea. I asked my mom to write a new name under her, and the new name was Thunder. I stepped back to look, and I could hardly believe it! Her yellow eyes looked fierce now. Her tail looked ready to swish. I had not added one drop of paint, and every line was just where I had put it. She did not look like the same cat at all. My mom saw it too, and she said that she would not like to meet Thunder on the stairs. So would I still be me with a different name? I think that most of me would. I would still have my own nose, and I would still love my mom and my paints. But I think that a name colors us a little. People hear it, and then they look for it in us. If everybody had called me Thunder since I was a baby, I might have stamped a little more than I did. That night I asked my mom to put Button back on the paper, and my cat went right back to sleep.' },
+      { voice: 'A grandparent of faith', says: 'My mother told me once how I got my name. She chose it in the winter, before I was born, while she sat knitting by the window. She had never seen my face. She did not know if I would be loud or quiet, or whether I would have my father\'s ears. She only knew that somebody was coming, and that the somebody would need a name. So she picked one out, the way you pick out a present for a guest you have not met. I asked her what would have happened if she had picked a different one. Would I be a different girl? She thought about that for a while. Then she said that I would be the very same girl, with the very same ears, and that she would love me exactly as much. But she said that she was glad she had picked this one, since by now it had my face in it. I believe that a name is a gift, and that somebody wrapped it for me before I came. A gift can be traded for another one, and the love that chose it stays where it is. I said my name over to myself that night, and it felt like opening it again.' },
+      { voice: 'A skeptic', says: 'On my first day at school, the teacher called my name, and two of us said, here! There was another boy in my class with the very same name as me. I did not like that at first. I thought that a name was like a toothbrush, and that each person got one of his own. So I watched that boy for a whole week, to see if he was me. He was not me at all. He liked peas, and I did not. He was afraid of the class rabbit, and I fed it every morning with my teacher. We had one name, and we were two boys. So what does a name do? I think that it is a handle, like the one on my grandpa\'s mug. It helps people pick me out of a crowd. But two mugs can have the same handle, and the tea inside is not the same. If I had a different name, I think that I would still be me. I cannot be all the way sure, since I have only ever had this one. My teacher fixed our problem by calling him by his whole name and me by half of mine. We both still came when she called.' },
+    ],
+    closing: 'If you could pick a name for one day, what would you pick?',
+  },
+  // Pass OO (writer WC1), beside Things my family does (things-my-family-does), where what a family does again and again is a
+  // tradition, and what happened one time is not: can you start a new one today? Each voice keeps the lesson's line between one time
+  // and again and again. The scientist finds that the first time is only one time (four Sundays marked on a calendar), the artist
+  // that a tradition can sneak in before anyone names it, the grandparent that every old thing had a first day and a first singer,
+  // and the skeptic that saying every Friday is not doing it, since it needs people who remember. The grandmother takes the bread
+  // out, the child well back; the dad pours the pancakes, the child well away from the stove.
+  {
+    id: 'w-early-start-a-tradition',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'A tradition is what a family does again and again. Can you start a new one today?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I made pancakes one Sunday. Then the next Sunday, and the next! Technically, the first time was only one time.' },
+      { voice: 'An artist says', says: 'I painted a tiny star in the corner of my picture. Next day, my hand did it again! I think some traditions sneak in.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sang one song over her warm bread. Her grandmother sang it too. I believe somebody sang it first, on a plain day.' },
+      { voice: 'A skeptic says', says: 'I said hats at supper, every Friday! Next Friday, everybody forgot. Me too! I think a tradition needs people who remember.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One Sunday morning, my dad and I made pancakes together. I stirred, and he poured, with me well away from the stove. They were so good that I said we should do it every Sunday. My dad said that we could try. So I drew a pancake on the calendar in the kitchen, on that Sunday\'s square. The next Sunday we made them again, and I drew a second pancake. Then came a third Sunday, and a fourth. By then there was a whole row of pancakes on the calendar. I looked back at the first one, and I wondered about it. On that first Sunday, was it a tradition yet? Technically, it was not one yet. The first time was only one time, and nobody could have known that more were coming. It turned into a tradition later, somewhere between the second pancake and the fourth. So can I start a tradition today? I think that I can start the first time today. The again and again part has to wait, since it lives in the days that have not come. I liked finding that out. It means that any plain Sunday might be the start of something, and I will only know when I look back at the calendar.' },
+      { voice: 'An artist', says: 'I did not mean to start anything. One afternoon I finished a painting of the cat next door, and there was a bare spot down in one corner. So I put a tiny yellow star there, just to fill it. The next day I painted a boat, and when I was done, my hand went down to the corner and made a tiny star again. I had not planned it at all! By the end of that week, every one of my pictures had a star in its corner. My mom noticed before I did. She asked me what the stars were for, and I did not have an answer. I think that some traditions sneak in. Nobody stands up and says, now we begin. You do a small thing once because it feels right, and then your hand remembers, and one day somebody asks you about it. Could I start one today, on purpose? I think that I could try. But the ones I love best are the ones that I found already going. After my mom asked, I looked back through all my pictures for the very first star. There it was, on the cat. It did not know yet that it was the first of anything.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother baked bread, and whenever a loaf came out of the oven, she sang the same little song over it. I stood well back, by the table, and I sang it with her. I asked her once where the song had come from. She said that her own grandmother had sung it over her bread, in another kitchen, a long time before. And where did that grandmother get it? My grandmother did not know. Somebody must have sung it for the very first time, she said, on some plain day, with flour on her hands. That somebody did not know that she was starting anything. She only had warm bread, and a glad heart, and a tune. I thought about her for a long time. I believe that every old thing was new once. Somebody had to do it the first time, without knowing if anyone would ever do it again. That takes a kind of faith, I think, the quiet kind. You do a good thing today, and you leave the again and again to the people who come after you. So can you start a tradition today? I believe that you can plant one. Whether it grows is up to tomorrow, and to whoever is singing beside you.' },
+      { voice: 'A skeptic', says: 'One Friday I had a great idea. I told my family that from now on, we would all wear hats at supper, every Friday. Everybody laughed, and everybody did it. My dad wore his work cap, my big brother wore a cooking pot, and my little sister wore a sock. It was the best supper of the week. I said that we had a tradition now. The next Friday came, and I sat down to eat. Nobody had a hat on. My dad had forgotten, and my brother had forgotten, and I had forgotten too! I only remembered when I was halfway through my potatoes. So was it a tradition, or was it just one funny supper? I think that it was one funny supper. I had said the words, but saying again and again is not the same as doing it. I think that a tradition needs people who remember, and it needs them to want it more than once. One boy cannot hold it up alone. I am not sure that hats at supper deserved to last. But I wonder what would have happened if I had put my hat by my plate on Thursday night.' },
+    ],
+    closing: 'What would you like to do every week with someone you love?',
+  },
+  // Pass OO (writer WC1), beside At the store (at-the-store), where a thing belongs to the store until we pay: did the bread change?
+  // No price is named, and nobody has more or less. The scientist looks at one loaf before and after and finds the same crust, split
+  // and smell, so the change is between people; the artist finds that she changed, from looking to taking care; the grandparent
+  // that a thing is ours when we are free to share it (four rolls, one given, three cut up at home); and the skeptic that nobody can
+  // see whose a thing is, so he asks first. Each child is at the store with a named grown-up, and the loaf is looked at in the
+  // grown-up's hands before it is paid for, never opened or tasted.
+  {
+    id: 'w-early-did-the-bread-change',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'On the shelf, the bread belongs to the store. You pay, and now it is yours. Did the bread change?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I looked at our loaf before we paid, and after. Same crust, same smell! Technically, nothing in the bread had changed.' },
+      { voice: 'An artist says', says: 'On the shelf, I only looked at the bread. In my arms, it was warm! I think mine is in how I hold it.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother paid for sweet rolls. Then she gave one to our neighbor! I believe a thing is ours when we may share it.' },
+      { voice: 'A skeptic says', says: 'The bread looked no different to me. So how can anybody tell whose it is? I think you cannot see it. So I asked!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'At the bakery, my dad let me do an experiment. Before we paid, he held our loaf of bread down low, and I looked at it very closely. It had a brown crust with a split along the top. It had a dusting of flour at one end. It smelled warm, and a little bit sweet. Then my dad paid the store helper, and she put the loaf in a paper bag. Outside the door, I asked him to open the bag, and I looked again. The crust was the same brown. The split was in the same place, and I found the very same flour. It smelled exactly as it had before. Technically, nothing in the bread had changed. So what did change, then? Something must have, since now we could carry it out the door, and before we could not. I thought about that all the way home. I decided that the change was not in the bread at all. It happened at the counter, between my dad and the store helper, when the money went from one hand to the other. They both knew it, and I knew it too. I think that mine and yours are not inside things. They are something that people keep track of together.' },
+      { voice: 'An artist', says: 'I liked to go to the bakery with my mom, mostly to look. The loaves sat in rows on the shelves, round ones and long ones, and I was not allowed to touch them. They were like pictures in a book. I could look at them as long as I wanted, and that was all. One morning my mom let me choose, and I chose a round loaf with flour on its top. She paid for it, and the store helper put it in a bag and handed it down to me. It was warm in my hands! I had not known that from looking. I held it against my coat with both arms, the way you would hold a kitten, and I walked very carefully. Did the bread change when we paid? I think that I am the one who changed. On the shelf, it was something to look at. In my arms, it was something to take care of. I did not want to drop it, and I did not want it to get wet in the rain. I think that mine is in how I hold it. It was the same loaf, but now it was my job to get it home.' },
+      { voice: 'A grandparent of faith', says: 'On market days, my grandmother sometimes bought a bag of sweet rolls at the bakery, as a treat. I carried the bag, and I counted the rolls through the paper. One day there were four of them. On the way back, we passed the old man who lived next door. He was sitting on his step in the sun. My grandmother stopped, and she opened the bag, and she handed him a roll. I was a little bit mad. I had counted those rolls! I told her, when we were past his gate, that now there were only three. She said that there had been four rolls on the baker\'s shelf all morning, and that she could not have given him one then. They were not hers to give. Now they were, and so she could. I thought about that while we walked. I believe that a thing is truly ours when we are free to share it. Paying did not make the rolls any sweeter. It made my grandmother able to be kind with them. At home she cut the three rolls into pieces, so that every one of us had some, and I got the piece with the most sugar.' },
+      { voice: 'A skeptic', says: 'I looked hard at that bread. It did not look any different to me after we paid. It did not get bigger, and it did not turn a new color. So I started to wonder about everything else. How can anybody tell whose a thing is, just by looking at it? I tried it at my grandpa\'s house. There was a red ball in his yard, and I could not tell if it was mine to kick. It had no sign on it. There was a hat on the hook by his door, and I could not tell whose head it went on. I looked very closely at both of them, and looking did not help at all. So I asked my grandpa about them. The ball had come over the fence from next door, and the hat was my uncle\'s. I think that you cannot see whose a thing is. It is not painted on. Somebody knows, and so the only way to find out is to ask the somebody. After that, I asked before I picked a thing up, even when it looked like nobody\'s. I had been wrong before. My grandpa and I rolled the ball back under the fence, and the boy next door yelled thank you.' },
+    ],
+    closing: 'Look at something that is yours. How do you know it is yours?',
+  },
+  // Pass OO (writer WC1), beside How families celebrate (alike-and-different-families), where two families do some things the same
+  // and some in different ways, and that is okay: can a friend's family day be a little bit yours? No religion, country, holiday or
+  // people is named, and neither family is the usual one. The scientist carries one song home, and nobody had less for it; the artist
+  // finds that a guest has new eyes; the grandparent hears thanks in words she does not know, with her mother beside her; and the
+  // skeptic says the day was theirs and he got to borrow it. Every child is brought by a named grown-up who stays.
+  {
+    id: 'w-early-a-day-that-is-not-mine',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Your friend\'s family has a big family day, and they ask you to come. It is not your family\'s day. Can it be a little bit yours?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad took me to my friend\'s big family day. I knew no songs. Later, I could hum one! Technically, I took it home.' },
+      { voice: 'An artist says', says: 'My friend ran right past her paper birds. Mom and I stopped to look! I think a guest sees everything brand new.' },
+      { voice: 'A grandparent of faith says', says: 'Mother and I heard my friend\'s family give thanks in new words. I bowed my head too. I believe thanks sounds like thanks anywhere.' },
+      { voice: 'A skeptic says', says: 'With Grandpa at a friend\'s big day, I clapped at the wrong time. Nobody minded! I think their day was mine to borrow.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My friend from next door asked me to come to his family\'s big day, and my dad came along with me. I did not know what to do there. They ate at a long table in the yard, and after the food, everybody sang. I did not know one single song. So I sat still, and I listened as hard as I could. One of the songs came around again and again, since it had a part that everybody sang together. The first time, I only heard it. The second time, I tapped my knee. By the fourth time, I was humming along, and my friend\'s grandpa winked at me. I hummed that song all the way home, and I hummed it in the bath that night, with my dad beside the tub. So was the day a little bit mine? Technically, the day belonged to my friend\'s family. They had made the food, and they knew all the words. But I had carried one song home inside my head, and nobody had to give it up for me to have it. I think that is the interesting part. A cake gets smaller when you share it. A song does not get any smaller. I hummed it for a whole week, and I never did learn the words.' },
+      { voice: 'An artist', says: 'When my friend asked me to her family\'s big day, my mom walked me over, and she stayed. I remember standing in the doorway with my mouth open. Everything was new to me! There were paper birds hanging from strings in every window, red ones and gold ones. The plates had blue flowers around their edges. Even the smell was a new smell, sweet and a little like oranges. My friend did not seem to notice any of it. She had seen those birds every year since she was a baby, and she ran right past them. I could not stop looking. Her grandma saw me staring, and she took a red bird down so that I could see how it was folded. I think that a guest sees everything brand new, and that is a gift. The day was not mine, and that was the good part. To my friend it was the dear old day. To me it was a room full of things that I had never seen. I think that we each had something the other one did not. On the way home, I told my mom that I wanted to learn to fold a bird. I drew the red one that night, so that I would not forget it.' },
+      { voice: 'A grandparent of faith', says: 'When I was small, my best friend asked me to her family\'s big day, and my mother brought me to their door and stayed. Their house was full of cousins. Before anyone ate, the whole family stood around the table and said some words together. They were words of thanks, I could tell, but they were not the words that we said at home. I did not know them, and for a moment I felt very far from my own kitchen. What was I to do? I looked at my mother. She had bowed her head, and so I bowed mine too, and I held still. I listened to the sound of it. It rose and fell the way our own thanks did. The grandfather\'s voice was low, and a baby fussed, and somebody\'s stomach growled, just like at home. I believe that thanks sounds like thanks in any words. I did not have to know what they were saying to know what they meant. At home we gave thanks at our table too. That day I learned that other tables do it in their own way. The day was theirs, not mine. But for the length of those words, I was standing inside it with them, and I felt welcome.' },
+      { voice: 'A skeptic', says: 'My friend from school asked me to his family\'s big day, and my grandpa took me. I felt like a visitor the whole time. I did not know where to sit. I did not know which food to take first, so I waited and watched. And when the music started, everybody clapped along, and I clapped at the wrong time. My clap came out all alone, in the quiet part! I wanted to hide under the table. But nobody minded at all. My friend\'s aunt laughed, and she showed me the pattern, two claps and then a wait. So was the day a little bit mine? I do not think so. I think that it was their day, all the way through, and that they let me borrow it. That is not a sad thing. I borrowed books from the box at my grandpa\'s house, and I loved them, and they still went back in the box. A borrowed day can be a very good day. My friend said that I should come again next year. Maybe after enough years, some small corner of it would start to feel like mine. I do not know how many years that takes. I did learn the clapping, though, and I got it right before we went home.' },
+    ],
+    closing: 'If a friend came to your home on a happy day, what would you show them first?',
+  },
+  // Pass OO (writer WC1), beside What people need (what-people-need), where people need water, food, clothing and shelter: does a
+  // child far away need the same things you need? No people or place is named, nobody is said to be one way, and no child goes
+  // without. The scientist finds the same need under a sun hat and a coat (the lesson's own two), the artist that full looked the
+  // same on two faces after two different soups, the grandparent that the letters of her grandmother's sister, far away beside the sea (w-early-never-touched-snow), told of a roof, beans and a baby's
+  // coat, and the skeptic that the one new boy he watched needed what he did, and that one boy is not many. The swing has a
+  // teacher at it.
+  {
+    id: 'w-early-same-needs-far-away',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A child far away eats other food and wears other clothes. Does that child need the same things you need?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My cousin lived where it was hot, and I lived where it snowed. He needed a sun hat! Technically, both of us needed clothing.' },
+      { voice: 'An artist says', says: 'My friend\'s soup was red and new to me. She loved it! I think we both need supper, but not the same supper.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s sister wrote from beside the sea. Rain, a leaky roof, a baby\'s new coat! I believe her letters could be ours.' },
+      { voice: 'A skeptic says', says: 'A boy from far away joined my class. He got thirsty and cold, like me! I think yes, but I watched only one boy.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My cousin lived in a place where it was hot nearly all year. I lived in a place where it snowed. One winter, my aunt sent us a picture of him, and my dad set it on the table beside a picture of me. In his picture, my cousin wore a wide sun hat and a thin shirt. In mine, I wore a thick coat, a scarf and two mittens. We did not look as if we needed the same things at all! He would have been much too hot in my coat. I would have shivered in his thin shirt. So I asked my dad whether my cousin and I had different needs. He asked me a question back. What was the hat for, and what was the coat for? I thought about it for a while. The hat kept the hot sun off my cousin, and the coat kept the cold wind off me. Each one was keeping a body from getting too hot or too cold. Technically, both of us needed clothing. We only needed different clothing, since the weather around us was not the same. After that, I looked for the need underneath the thing. I think that a child far away needs what I need, and that the things can look as different as a sun hat and a mitten.' },
+      { voice: 'An artist', says: 'My friend lived two doors down, and her family cooked food that I had never tasted. One cold day, her mom asked my mom and me to stay for soup. It was not like our soup at all. Ours was pale, with soft noodles in it. Theirs was dark red, with beans, and it smelled of something that I did not have a word for. I took a very small taste. Then I took a bigger one, and soon my bowl was empty. My friend\'s bowl was empty too. We both leaned back in our chairs, and we both patted our tummies at the very same time. We looked at each other and laughed. I think that full feels alike in every kitchen. The soup itself was different. The bowl was different, and even the spoon had a different shape. But the warm, sleepy, good feeling after it was the one that I knew from home. I cannot get inside another child\'s tummy, so I cannot be sure. But I saw her face, and I know what my own face does. I think that needs are the plain part that we share. The colors and the smells are the part that each family gets to paint in its own way.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother\'s sister lived far away, beside the sea, and the two of them wrote letters to each other. When a new one came, my grandmother read it out loud at the kitchen table while I shelled peas. I expected a letter from so far away to be full of strange things. Her sister ate fish almost every day, and she wore tall boots that we had never needed. But the letters were not strange at all. It had rained for a week, she wrote, and the roof was leaking over the back door. The beans had come up. The new grandbaby had grown out of his coat, and she was sewing him a new one. My grandmother put the letter down, and she laughed. She said that she could have written the very same letter herself. Our roof leaked over the back door too! I believe that those letters could have been about us. Two sisters lived a long way apart, and both of them were busy with the same things. They kept the rain out, they kept the supper coming, and they kept the baby warm. I believe that we are made alike underneath. My grandmother prayed for her sister\'s roof every night, and she asked me to pray for the baby\'s coat.' },
+      { voice: 'A skeptic', says: 'I had never met a child from far away, so how could I know what one needs? I did not want to guess. Then a new boy joined my class. He had come from a place so far away that it took two days to get to us, my teacher said. He did not know many of our words yet. So I watched him for a whole day, and I kept a list in my head. In the morning, he got a drink at the water fountain, the same as me. At snack, he ate his crackers, and I ate mine. Outside, the wind was cold, and he zipped his coat right up to his chin. At rest time, he fell asleep faster than anybody. Water, food, a coat and a place to rest! That was my whole list too. So does a child far away need the same things that I need? I think that he does. But I have to be fair about it. I watched one boy, on one day. That is not very many boys. I would like to meet some more before I say that I am sure. On the second day, I showed him where the good swing was, and my teacher gave each of us a push.' },
+    ],
+    closing: 'What do you think every child in the world needs?',
+  },
+  // Pass OO (writer WC1), beside Things we buy, help we pay for (things-we-buy), where a good is a thing we can hold and a service is
+  // work someone does for us: when a bus ride is over, do you still have anything? No price is named. The scientist has a new place
+  // to stand, the artist kept what she saw from the window, the grandparent a kindness to hand along, and the skeptic finds that a
+  // pretzel, a good, is used up too, so being held is not what makes a thing last. Every child rides with a named grown-up, and the
+  // driver waits until the grandmother is sitting down.
+  {
+    id: 'w-early-when-the-ride-is-over',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'You can hold a good in your hands. A bus ride is a service. When the ride is over, do you still have anything?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I rode the bus from our house to the library. Technically, I still had something. I was in a new place!' },
+      { voice: 'An artist says', says: 'From the bus, Mom and I saw a yellow crane and a sleepy dog. I drew them later! I think I kept the seeing.' },
+      { voice: 'A grandparent of faith says', says: 'The bus driver waited while Grandmother climbed the high steps. I carried her bag off. I believe help is something we hand along.' },
+      { voice: 'A skeptic says', says: 'After the bus ride, my pockets were empty. But the pretzel I ate was gone too! I think used up is not wasted.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I took the bus to the library on Saturdays. One day, when we got off, I stood on the sidewalk beside him and held out my two empty hands. We had paid for that ride. What did I have to show for it? I had the books we were bringing back, but those were ours before. I did not have one new thing that I could hold. So I looked around instead. When we got on the bus, I had been standing by the mailbox in front of our house. Now I was standing by the big stone steps of the library, a long way across town. My legs had not carried me there. Technically, I did still have something from the ride. I was in a new place! The bus driver\'s work had moved me, and my dad, and our whole bag of books. I could not put that in my pocket. But I could not have gotten it any other way that morning, since the library was much too far for my legs. I think that some of the things we pay for are changes. I was the same boy with the same empty hands, and everything around me was different.' },
+      { voice: 'An artist', says: 'I always asked for the seat by the window when my mom and I rode the bus. A bus window is like a picture that will not hold still. On one ride, I saw a yellow crane lifting a long beam up into the sky. I saw a sleepy dog in a doorway, with its chin on its paws. I saw a woman carrying so many flowers that I could not see her face. Each one was there, and then it was gone behind us. When the ride was over, we stepped down onto the sidewalk, and the bus pulled away. I did not have a single thing in my hands. But that night, I got out my crayons, and I drew the crane, the dog and the flowers that walked. They were all still there, inside my head, waiting for me. I think that I kept the seeing. The ride itself was used up, the way a song is used up when it ends. What I saw on the way was mine to keep. My mom taped the dog to the door of the fridge. I think that it was the best thing we ever brought home from a bus, and nobody had to carry it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother walked slowly, and the steps of the bus were high. Each time we rode to town, the bus driver waited for her. He did not sigh, and he did not look at his watch. He held the door, and he said, take your time, and he did not pull away until she was sitting down. I noticed that she thanked him when we got on, and again when we got off. One day I asked her why she thanked him twice, when we had already paid. She said that the money was for the ride. The thank you was for the waiting, which nobody had paid him for. When the ride was over that day, I looked at my hands, and they were empty. But I felt as if I had been handed something all the same. So I picked up her shopping bag, and I carried it down the high steps for her. I believe that help is something we hand along. The driver gave some to my grandmother. I gave a little to her too, and I think she gave it to the old man next door when she swept his step. A ride ends, and a kindness keeps going. I believe that it is the one thing you can give away and still have.' },
+      { voice: 'A skeptic', says: 'After a bus ride with my grandpa, I checked my pockets. There was nothing in them from the bus. We had paid, and I had nothing to show my big brother. That did not seem fair to me. When my grandpa bought me a pretzel, I got a pretzel! I said so, and my grandpa asked me where the pretzel was now. I had eaten it an hour before. So it was gone too. That made me stop and think. A pretzel is a good, and I can hold it, but only until I eat it. A bus ride is a service, and I can sit in it, but only until we get there. Both of them got used up! Then I thought about my haircut. I could not hold a haircut either, and I could still see mine in the mirror every morning. So some things that we pay for last, and some do not. It does not seem to matter much which ones we can hold. I think that used up is not the same as wasted. The pretzel was good, and the ride got us to the park. By supper I did not have either one anymore, and I would have asked for both of them again.' },
+    ],
+    closing: 'Think of a ride you loved. What do you still have from it?',
+  },
+  // Pass OO (writer WC2), for Places at school: the lesson says that we know a place by what is there and by what we do there,
+  // and this asks whether one book and one reader make a book corner of a bed. It says "the book corner" and "your bed", so a
+  // child who goes to no school can answer it. The worked claims: a child's whole shelf of books laid out over a bed leaves no
+  // room on it for the child; a patch of sun on a rug slides a little way over a morning, so two readers who want to stay in it
+  // scoot after it; and a kitchen table is in use again at supper. Each voice has a point of its own: a place needs room for the
+  // one who uses it, a place can be a feeling that moves, a place is made by the care we take of it, and a place can hold a job
+  // for an afternoon.
+  {
+    id: 'w-early-book-in-my-bed',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['very-first-steps-pk3'],
+    answerMode: 'pick',
+    prompt: 'The book corner has lots of books. You look at one book in your bed. Is your bed a book corner now?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I laid my books all over my bed. No room for me! Technically, a book corner needs a reader\'s spot too.' },
+      { voice: 'An artist says', says: 'Mom and I read in a patch of sun on the rug. The sun moved, so we scooted! I think my book corner moves.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kept her Bible on one little table. Nobody set a cup there! I believe a place is made by how we treat it.' },
+      { voice: 'A skeptic says', says: 'I took my truck book under the kitchen table. Then supper came! I think it was a book corner until supper, then a table.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a shelf of books in my room, and my favorite one was about bugs. One night I asked my dad a question. If I looked at my bug book in bed, was my bed a book corner? My dad said that we could find out what a book corner needs. So we carried every book from my shelf to my bed. We laid them out all over the blanket, and we counted twenty of them. Now my bed had lots of books, just as the book corner at school did! Then I tried to climb in with my bug book. There was no room for me at all. I had to sit on the floor, and my dad laughed. Technically, we had made a very good place for books. We had not made a good place for a reader. So we tried it another way. We put the books back on the shelf, and we kept only three on the bed. My dad sat beside me, and I had room for my legs and my pillow. That was much nearer to a book corner, I thought. I learned that a place needs more than its things. It needs a spot for the person who uses them.' },
+      { voice: 'An artist', says: 'My mom and I liked to read on the rug in the front room. One winter morning, a patch of sun lay on that rug, bright and warm and shaped like the window. We sat down right in it with my book about a fox. The sun made the pages glow, and it warmed my toes. I thought that it was the best book corner in the whole world! But the patch of sun did not stay put. By the time the fox found his den, the bright edge had slid away from us, and my toes were in the shade. So my mom and I scooted over, and we opened the next book. A while later, we scooted again. We followed that sun all morning, one book after another, a little way across the rug. I asked my mom where our book corner really was. Was it the place where we had started, or the place where we ended? She said that she did not know, and she asked me what I thought. I think that my book corner was the warm, bright feeling, and not a spot on the floor. It moved when the sun moved. After that, I looked for the sunny patch first, and then I went to get my book.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept her big Bible on a little table by the window in her front room. Nothing else was allowed to sit on that table. Nobody set down a cup there, or a hat, or the mail. One day I put my rag doll on it, and my grandmother lifted her off gently and handed her back to me. I asked her why the table was only for the one book. It was a plain table, with one short leg and a folded paper under it. She said that the table was nothing special until we made it so. We made it special by what we kept there, she said, and by what we would not put there. In the evening she sat beside it and read, and I sat on the floor by her chair. I believe that this is how a place becomes what it is. The things in it matter, and what we do there matters too. But the care that we take of it matters most of all. After that day, I had a place like that of my own. I kept my one picture book on the low stool beside my bed, and I let nothing else sit there, not even my doll.' },
+      { voice: 'A skeptic', says: 'My big brother told me that a book corner has to be a corner, with lots of books in it. I was not so sure about that. So one afternoon I took my truck book under the kitchen table, to test it. It was a good place for a book. The tablecloth hung down on two sides, and the light came in soft. I looked at every truck on every page. I told my dad, who was peeling potatoes at the counter, that I had made a book corner. He said that it looked like one to him. Then it was time for supper. Chairs scraped in, and feet came under the table, my dad\'s big ones and my little sister\'s small ones. My brother\'s feet took up most of the room. My book corner was a table again, and I had to come out and eat. So was it a book corner, or was it not? I think that it was one for a while. It had a book in it, and a boy who was looking at the book. When the boy and the book left, it was only a table, with peas on it.' },
+    ],
+    closing: 'Where do you like to look at a book?',
+  },
+  // Pass OO (writer WC2), for Hills, rivers and parks: the lesson says that a landmark is easy to see and stays in one place,
+  // and that a bird, a car and a cloud are not landmarks because they go away. This asks about a person. The worked claims: a
+  // water tower is in the same place on seven mornings out of seven and a mail carrier is not; one red scarf is easy to find in
+  // a green park; and a grown-up sitting down in a brown coat is hard to pick out from far off, while the biggest tree in the
+  // park is not. Each voice has a point of its own: people have places to go, a person who sits still in a bright color can be
+  // a landmark for an afternoon, a person can show us where we belong, and a person is what we look for, so the tree is the
+  // landmark. A grown-up can see the child in every voice, and no voice tells a child what to do when lost.
+  {
+    id: 'w-early-can-a-person-be-a-landmark',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A landmark is easy to see, and it stays in one place. Can a person be a landmark?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Each morning, Dad and I looked out our window. The tower never moved, but the mail carrier did! Technically, people do not stay put.' },
+      { voice: 'An artist says', says: 'Mom sat on the park bench in her red scarf. I ran, and then I looked for red! I think Mom was my landmark.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sat in her porch chair every evening. I looked up, and there she was! I believe some people are landmarks for the heart.' },
+      { voice: 'A skeptic says', says: 'Grandpa waited by the big oak, and I ran back. I think the oak was my landmark. Grandpa was what I wanted to find!' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I had a window at the front of our house, and I liked to stand at it after breakfast. From there we could see a tall water tower, far off over the roofs. We could see our mail carrier too, in her bright blue coat. I asked my dad which one was the better landmark. The mail carrier was much closer, and her coat was easy to see. My dad said that we could keep track and find out. So every morning for a week, I stood at the window, and he wrote down what I saw. The water tower was in the very same spot on all seven mornings. The mail carrier was at our gate on one morning, and across the street on the next. On two mornings she had already gone by, and I did not see her at all. On Sunday she did not come. Technically, she was easy to see, and that is only half of what a landmark needs. The other half is staying in one place, and people have places to go. I was glad that she did, since she brought our mail. But if a friend wanted to find our street, I would tell him to look for the tower.' },
+      { voice: 'An artist', says: 'My cousin and I ran races in the park, from the bench to the round tree and back again. My mom sat on that bench with her book, and she wore her long red scarf. The park was big and green, and there were lots of benches in it. When I got to the tree, I turned around, and for a moment every bench looked the same! Then I saw a spot of red. That was my mom, and I ran straight to it. I did the same thing on every race. I looked for the red, and the red was right where I had left it. On the way home, I told my mom that she had been my landmark. She laughed, and she said that she had only been sitting down. But I think that sitting down is how you do it. A landmark is easy to see, and my mom was the only red thing in all that green. A landmark stays in one place, and she did not get up until we were done. I think that a person can be a landmark for one afternoon, with a bright scarf and a good book. The next day, I painted a green park with one small red dot in it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother sat in the same chair on her porch every evening, after the supper dishes were done. She had her shawl around her shoulders and her prayer book in her lap. I played in the yard with my sister until the light got low. Our game took us all over, behind the pear tree and around the shed and along the fence. Sometimes I forgot where I was in the game. Then I would look up, and there was the porch, and there was my grandmother in her chair. I knew right away where I was. I was at my grandmother\'s house, and it was almost time to come in. She was not tall, the way a tower is, and nobody far away could have seen her. But she was the first thing that I looked for. I asked her once why she sat in the same place each night. She said that she liked to pray where she could see us, and that she wanted us to know where to find her. I believe that some people are landmarks for the heart. They do not show us where the park is, or the road. They show us where we belong. I believe that she was given to me for that.' },
+      { voice: 'A skeptic', says: 'My grandpa took my big brother and me to the park one Saturday. Before we ran off, he pointed at a big oak tree by the path. He said that he would be sitting under that tree the whole time, and that we should come back to it. I asked him why we needed the tree. Could we not just come back to him? He said to try it and see. So my brother and I ran to the sandbox, where my grandpa could still see us. I looked back, and I could not pick him out at all. He was sitting down, in a brown coat, and he looked like everybody else\'s grandpa. But I could see the oak. It was the biggest tree in the park, and it stuck up over everything. We ran to the oak, and there he was, right under it, with his newspaper. So was my grandpa the landmark? I do not think that he was. I think that the oak was the landmark, and my grandpa was what I wanted to find. A landmark is what you look for first, when the one that you want is too small to see. I told him so, and he said that he had been called worse things than small.' },
+    ],
+    closing: 'Who do you know that sits in the same spot every day?',
+  },
+  // Pass OO (writer WC2), for Find it on a map: the lesson's map shows the rug, the table, the shelf, the sink and the door, which
+  // stay where they are, and a star shows where the teddy is. This asks about a thing that will not stay. The worked claims: a
+  // star drawn for a cat is right only until the cat walks off, so it shows one moment; a dotted line can show everywhere a cat
+  // walked; and an old cat that sleeps in one warm place is on her star three days out of three. Each voice has a point of its
+  // own: a star shows a moment, a map can show a walk, somebody knows where each small thing is though we hold no map of it,
+  // and a map is as good as the thing on it is still. The faith voice gives her grandmother's words, that not one sparrow is
+  // forgotten by God (Luke 12:6), as her grandmother's.
+  {
+    id: 'w-early-cat-on-the-map',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A map shows where the rug and the table are. A cat walks all around the room. Can a map show where the cat is?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I drew a map of my aunt\'s room, with a star for her cat. The cat walked off! Technically, my star showed one moment.' },
+      { voice: 'An artist says', says: 'I drew a dotted line on my map, everywhere the cat walked. What a tangle! I think a map can show a walk.' },
+      { voice: 'A grandparent of faith says', says: 'I looked everywhere for our cat. At bedtime, she was asleep on my bed! I believe God keeps track of each small thing.' },
+      { voice: 'A skeptic says', says: 'My map had a star on the couch for Grandpa\'s old cat. Next day, same spot! I think maps work for sleepy cats.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My aunt had a gray cat, and one afternoon my dad and I made a map of my aunt\'s front room. We drew it from above, the way a bird would see it. I drew the round rug and the long sofa, and my dad drew the door. Then I wanted to put the cat on the map. She was sitting on her blue cushion, so I drew a star on the cushion. I held the map up to show my aunt. But when I looked back, the cushion was empty! The cat walked off while my back was turned, and now she was over by the door. So I rubbed out my star, and I drew a new one by the door. By the time I had finished it, she was under the table. I drew four stars that afternoon, and not one of them was right for long. The rug never moved, and neither did the sofa. My dad asked me what my stars did show. I thought about it, and then I knew. Technically, each star showed one moment. It was true when I drew it. So my dad wrote the time beside my last star, and then the map was right again. It did not say where the cat is. It said where she was at three o\'clock.' },
+      { voice: 'An artist', says: 'From our kitchen window, my mom and I liked to watch the cat next door. One morning I had a big sheet of paper, and I drew our yard on it from above. I drew the fence as a long line, and the bush as a green circle, and the back step as a little box. Then the cat jumped down from the fence. I wanted her on my map, but she would not hold still. So I did not draw the cat at all. I drew where she went. I made a dotted line from the fence to the bush, and my pencil followed her around it two times. The line went along to the step, where she sat and washed one paw. Then it ran back to the fence again. When she was gone, I looked at my paper. What a tangle it was! It looked the way yarn does when it spills out of a basket. My mom said that she could see the whole morning in it. I think that a map can show more than where things are. It can show a walk, if you draw the walk as a line. The cat was not on my map anywhere. But everywhere the cat walked was on it.' },
+      { voice: 'A grandparent of faith', says: 'We had a cat when I was small, and she was never where I looked for her. One evening I wanted her on my lap, and I went all over the house. I looked behind the stove, and under my father\'s chair, and in the basket of wash. I could not find her anywhere. My grandmother was sewing at the table, and I asked her how I could know where the cat was. I wished out loud for a map with the cat on it. My grandmother said that no map of ours could keep up with a cat. Then she told me something that I liked. She said that not one sparrow is forgotten by God, and that she supposed a cat was not forgotten either. Somebody knew where our cat was, even if we did not. I thought about that for a while. It meant that the cat was not lost. She was only out of my sight. I went up to bed without her, and I said my prayers. When I got to my bed, there she was, curled up asleep on my pillow! I believe that God keeps track of each small thing. I do not need to hold the whole map myself.' },
+      { voice: 'A skeptic', says: 'My grandpa had an old cat, and I made a map of his front room to show where she was. I drew the room from above, with his chair and the couch and the door. I put a star on the couch, since that was where the cat was sleeping. My big brother looked at it, and he said that my map was no good. A cat moves, he said, so the star would be wrong by tomorrow. That sounded right to me. But I wanted to check it. The next day, I took my map back to my grandpa\'s house. I stood at the door of the front room, and I looked at my star. Then I looked at the couch. There she was, in the very same spot, asleep! I checked the day after that, and the day after that. She was on the couch three days out of three. So was my brother wrong? I think that he was right about most cats. A map cannot keep up with a cat that runs around. But my grandpa\'s cat was very old, and she liked one warm place. I think that a map is as good as the thing on it is still. My grandpa said that I should put a star on his chair, too.' },
+    ],
+    closing: 'Think of a pet or a bird you know. Where does it like to be?',
+  },
+  // Pass OO (writer WC2), for Two flags and a promise: the lesson says that a moment of silence is a quiet time to think, and that
+  // nobody talks. This asks whether it is quiet inside a child's head too. It asks nothing about a pledge, which some families
+  // choose not to say. The worked claims: a child who tries to think of nothing for one minute finds that thoughts come in by
+  // themselves; a picture made in the head has no words in it; and a child told to be still stops talking before the feet and
+  // the fingers stop. Each voice has a point of its own: a head has no off switch, so let each thought go by; a head is quiet
+  // when it paints; the quiet outside makes room for a prayer inside; and quiet comes one part at a time. No voice tells a
+  // child what the quiet time is for, beyond the lesson's own words.
+  {
+    id: 'w-early-quiet-inside-my-head',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'A moment of silence is a quiet time to think. Nobody talks. Is it quiet inside your head too?',
+    options: ['Yes', 'No', 'Sometimes'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad timed one quiet minute. I tried to think of nothing, and a song came in! Technically, my head has no off switch.' },
+      { voice: 'An artist says', says: 'At quiet time, I made a pond inside my head. No words, only pictures! I think my head gets quiet when it paints.' },
+      { voice: 'A grandparent of faith says', says: 'On our church bench, everyone grew still. I said my prayer without my mouth! I believe a still place leaves room for talking inside.' },
+      { voice: 'A skeptic says', says: 'My mouth got quiet first. My feet kept tapping! Then my feet stopped, and I thought about lunch. I think quiet comes in parts.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My teacher asked us for a quiet minute one morning, and I wanted to do it all the way. I did not want to be quiet only on the outside. I wanted to be quiet inside my head too. At home, I asked my dad to time one minute on his watch. I sat on the kitchen floor, and I shut my eyes, and I tried to think of nothing at all. First I thought about the watch. Then a song from the radio came in, all by itself. After that I wondered what we would have for supper. When my dad said that the minute was up, I had counted three thoughts, and I had not asked for any of them! We tried it again the next night, and I got four. Technically, my head has no off switch. Thoughts come in the way air comes in at a window. My dad said that his head was just the same. So I stopped trying to keep them out. In the next quiet minute at school, I let each thought come in. I looked at it, and I let it go by. That felt quiet enough for me, even with the song.' },
+      { voice: 'An artist', says: 'At my school we had a quiet time after lunch, and I did not like it at first. I had too many words in my head. They went around and around, the way a fly does in a jar. One day I shut my eyes, and I tried something new. I painted a picture inside my head, with no paper and no brush. I started with a pond, and I made it blue. I put a green frog on a rock, and then I gave him a yellow eye. I was so busy with that frog that the words went away. Nobody had told them to go. There was simply no room left for them. When my teacher rang her little bell, I did not want to stop. That afternoon my mom set out my paints, and I painted the blue pond on real paper. It came out nearly the same as the one that I had seen. I think that my head is noisy when it talks and quiet when it paints. A quiet time is not empty for me. It is full of colors, and the colors do not make a sound.' },
+      { voice: 'A grandparent of faith', says: 'On Sunday mornings I sat on our church bench with my family. There was a time in the middle when nobody spoke and nobody sang. Even the babies seemed to know it. The whole room grew so still that I could hear my father breathing. I asked my grandmother afterward what we were supposed to do in that quiet. Were we waiting for something? She said that the quiet was for talking with God, and for listening too. You do not need your mouth for that, she told me. So the next Sunday, I tried it. I kept my lips shut, and I said my prayer inside. I said thank you for the pear tree, and for my rag doll, and for my sister, who had shared her bread with me. It was not quiet inside my head at all! It was full of things that I wanted to say. But it was a different kind of full. Nothing in it was hurrying. I believe that a still place leaves room for a talk on the inside. I believe, too, that somebody is listening to it. My grandmother thought so, and she had been sitting on that bench much longer than I had.' },
+      { voice: 'A skeptic', says: 'My teacher said that it was quiet time, and that everybody should be still. I shut my mouth right away. That part was easy for me. But my friend poked me, and he pointed at my feet. They were tapping on the floor, and I had not even known! So I held my feet still. Then my fingers started to drum on my knees, all by themselves. I sat on my hands to make them stop. Now I was quiet all over, on the outside. And what was going on inside my head? I was thinking about lunch. I was thinking about my truck, and about whether my grandpa would come on Saturday. It was as loud in there as a bus full of kids. So was I being quiet, or was I not? I asked my teacher about it afterward. She said that quiet time is for mouths, and that thinking is what the quiet is for. That made sense to me. But I still think that quiet comes one part at a time. My mouth got there first, and my feet came next, and then my hands. My head came in last. Some days, I am not sure that it comes in at all.' },
+    ],
+    closing: 'Sit very still for a moment. What is the first thing you think about?',
+  },
+  // Pass OO (writer WC2), for Our class votes: the lesson's class votes on a book, a game and a snack, things the friends can do.
+  // This asks whether a vote can decide a thing nobody can do. The worked claims: a bean seed planted on a Monday in a cup of
+  // soil comes up about a week later, whatever day a class votes for; each drop on a window
+  // holds a tiny upside-down picture of what is behind it; a picnic can be moved indoors; and a grandpa asked for a story can
+  // say yes. Each voice has a point of its own: a vote on what will happen is a guess, and we wait and watch; a vote asks
+  // each of us what we want, and so one voter found out that she likes the rain; some things are not ours to pick, and there is
+  // rest in knowing which; and a vote only tells what the voters want, and people do the rest. No person, party or office is
+  // voted on, and no voice says that a prayer for sun went unanswered: the church only wanted a fine day.
+  {
+    id: 'w-early-vote-the-rain-away',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['first-steps-pk'],
+    answerMode: 'pick',
+    prompt: 'Friends can vote on which book to read. The one with more votes wins. Could they vote to make the rain stop?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My class voted that our seed would sprout by Friday. It came up the Monday after! Technically, a seed does not count our votes.' },
+      { voice: 'An artist says', says: 'My friends wished the rain away. I liked its tapping on the roof! I think I would have voted to keep it.' },
+      { voice: 'A grandparent of faith says', says: 'Our church wanted a sunny picnic. It rained! We sang in the hall instead. I believe some things are not ours to pick.' },
+      { voice: 'A skeptic says', says: 'We voted for no rain. It rained on! We voted for a story, and Grandpa read. I think votes only tell what we want.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My class planted one bean seed in a cup of soil, and we set it in the window. That was on a Monday, and my teacher asked us when it would come up. Some of us said Wednesday, and some of us said Friday. We put our hands up for each one, and she counted. Friday got the most hands, so Friday won. I had voted for Friday myself, and I was pleased. We watered the cup every morning, and we looked. Wednesday came, and there was only soil. Friday came, and there was still only soil! My friends were upset, since Friday had won the vote. The little green loop did not push up until the Monday after. Technically, a seed does not count our votes. It could not hear what we had picked, and it could not have hurried if it had. My teacher said that our vote had been a guess, and a fair one. I learned that there are two kinds of questions. One kind asks what we will do, and hands can settle that. The other kind asks what will happen, and for that we have to wait and watch. The bean had the only vote that counted, and it voted for Monday.' },
+      { voice: 'An artist', says: 'It rained for three days once, and everybody at my school was tired of it. At circle time my friends all wished out loud that the rain would stop. One boy said that we should vote on it. Every hand went up but mine. I was not trying to be different. I just had not made up my mind yet. So I went to the window, and I looked at the rain for a while. Each drop on the glass had a tiny upside-down yard inside it. On the roof I could hear its tapping, soft and quick. The yard was shiny all over, and the red slide looked brand new. I think that I would have voted to keep it, at least for one more day! The rain did not stop for my friends, and it would not have stayed for me. A vote cannot do that. But the voting did one good thing. It asked each of us what we wanted, and I found out that I was the one who liked the rain. That afternoon my mom set out my paints, and I painted the shiny yard. I used my smallest brush for the rain.' },
+      { voice: 'A grandparent of faith', says: 'Every summer our church had a picnic in the meadow, and everybody wanted a fine day for it. One year the sky was gray from the first light. By the time the baskets were packed, it was raining hard. I stood at the window, and I was mad at the rain. I said that it was not fair, since every one of us had wanted a sunny picnic. My grandmother tied her scarf under her chin. She said that the rain had not asked us, and that it did not have to. The farmers down the road had been hoping for that rain for weeks. Then she told me what I could do about it. The weather is not ours to pick, she said, but the picnic is. So we carried the baskets to the church hall, and the men pushed the long tables together. We ate our bread and cold chicken indoors, and we sang with the rain loud on the roof. It was a very good picnic. I believe that some things are ours to choose, and some things are not. I believe that there is a kind of rest in knowing which is which. My grandmother gave thanks for the food that day, and for the rain too.' },
+      { voice: 'A skeptic', says: 'It rained all one Saturday, and my big brother and I were stuck inside at my grandpa\'s house. My brother said that we should vote for the rain to stop. He put his hand up, and I put my hand up. That was two votes for stopping and none for rain. We looked out of the window, and it was raining just as hard. So I said that maybe the rain needed more votes. We got my grandpa to put his hand up too, and that made three. The rain kept on coming down. My brother said that voting was no good, and he went to lie on the rug. But I was not done yet. I said that we should vote on a story from Grandpa. Two hands went up, and my grandpa laughed, and he went to get the book. So that vote worked, and the first one did not. Why did only one vote work? I thought about it while he read. I think that our hands did not make anything happen, either time. A vote only tells what we want. After that, somebody has to do it. My grandpa could do the story, and nobody could do the rain. It stopped by itself, around supper, and nobody had voted.' },
+    ],
+    closing: 'What would you and your friends like to vote on?',
+  },
+  // End of pass OO (writer WC2), wave C Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

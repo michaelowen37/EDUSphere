@@ -17216,8 +17216,9 @@ function COUNTING_MODULES() { return [
     requires: ['count-to-10'],
     lesson: {
       // Full standard (pass JW): one more as the next number you say and one less as the number just before, shown with dots
-      // and then said as neighbors, which is how the questions ask it.
-      paragraphs: ['When you count, every number has a neighbor on each side. Four comes right after three and right before five.', 'One more is the next number you say. Put one more dot with four dots, count them, and you get five. So one more than four is five.', 'One less is the number you say just before. Take one dot away from five dots, and four are left. So one less than five is four.', 'You can count on to find one more and count back to find one less, without counting the whole group again.'],
+      // and then said as neighbors, which is how the questions ask it. Since pass QQ it also says what goes wrong (saying the start
+      // number again, or going two steps), reaches both ends (ten, and zero), and asks which step happened, one more or one less.
+      paragraphs: ['When you count, every number has a neighbor on each side. Four comes right after three and right before five.', 'One more is the next number you say. Put one more dot with four dots, count them, and you get five. So one more than four is five.', 'One less is the number you say just before. Take one dot away from five dots, and four are left. So one less than five is four.', 'You can count on to find one more and count back to find one less, without counting the whole group again.', 'It works for every number. One more than nine is ten, and one less than one is zero. Take just one step. Six is where you start, seven is one more, and eight is too far.'],
       keyIdea: 'One more is the next number you say. One less is the number just before.',
       example: { kind: 'dots', count: 5, caption: 'Four dots and one more. That makes five.' },
       script: [
@@ -17226,11 +17227,19 @@ function COUNTING_MODULES() { return [
         { say: 'One more is always the next number you say when you count. After four comes five.', show: { kind: 'dots', count: 5 } },
         { say: 'Now take one dot away. Five dots become four. One less than five is four.', show: { kind: 'dots', count: 4 } },
         { say: 'One less is the number you say just before. Before five comes four.', show: { kind: 'dots', count: 4 } },
-        { say: 'So five has a neighbor on each side. Four is one less, and six is one more.', show: { kind: 'dots', count: 5 } },
+        { say: 'So five has a neighbor on each side. Four is one less, and six is one more.', show: { kind: 'numberline', from: 0, to: 10, marks: [5, 4, 6] } },
+        { say: 'It works for every number. What is one more than nine? Ten, because ten comes right after nine.', show: { kind: 'numberline', from: 0, to: 10, marks: [9, 10] } },
+        { say: 'What is one less than one? Take away the only one, and none are left. That is zero.', show: { kind: 'numberline', from: 0, to: 10, marks: [1, 0] } },
+        { say: 'Do not say the same number again. Six is where you start. One more than six is seven.', show: { kind: 'numberline', from: 0, to: 10, marks: [6, 7] } },
+        { say: 'Take just one step. From six, eight is too far, because eight is two more.', show: { kind: 'numberline', from: 0, to: 10, marks: [6, 8] } },
+        { say: 'Now find the group with one more than three. After three comes four, so look for four dots.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 4 } } },
+        { say: 'Mia had six blocks. Now she has seven blocks. Is that one more, or one less? Seven comes after six, so it is one more.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 6 }, b: { kind: 'things', name: 'block', count: 7 } } },
+        { say: 'Leo had six blocks. Now he has five blocks. Five comes just before six, so it is one less.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 6 }, b: { kind: 'things', name: 'block', count: 5 } } },
+        { say: 'Your turn, with a grown-up. Your grown-up says a number, and you say one more. Then trade, and say one less.', show: { kind: 'numberline', from: 0, to: 10, marks: [] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2F in part (generate a number that is one more than or one less than another number up to at least 20; this lesson teaches one more and one less, by the next number and the number just before, up to 10, and leaves out the numbers past 10) and K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting on and counting back by one, with dots and without them, up to 10, and leaves out the numbers past 10) and Common Core K.CC.A.2 (count forward beginning from a given number).'],
-    generators: ['km-one-more', 'km-one-less', 'km-one-more-pic', 'km-one-less-pic', 'km-which-neighbour'],
+    sources: ['Aligned with Texas TEKS K.2F in part (generate a number that is one more than or one less than another number up to at least 20; this lesson teaches one more and one less, by the next number and the number just before, up to 10, and leaves out the numbers past 10) and K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting on and counting back by one, with dots and without them, up to 10, and leaves out the numbers past 10) and Common Core K.CC.A.2 in part (count forward beginning from a given number within the known sequence; this lesson teaches the next number after any number to 9, and leaves out counting on from past 10).'],
+    generators: ['km-one-more', 'km-one-less', 'km-one-more-pic', 'km-one-less-pic', 'km-which-neighbour', 'km-more-or-less'],
   },
   {
     id: 'joining-and-taking-away',
@@ -55200,33 +55209,64 @@ Object.assign(GENERATORS, {
 // drawn, so nothing here can be wrong. Stories use everyday things a child knows.
 const KID_THINGS = ['apples', 'blocks', 'birds', 'cars', 'cookies', 'balls', 'ducks', 'stars', 'fish', 'hats'];
 const kidThing = (rng) => KID_THINGS[randInt(rng, 0, KID_THINGS.length - 1)];
+// The slips a child makes finding one more (step 1) or one less (step -1) than n: the start number again, a step the wrong way, two or
+// three steps instead of one, and two the wrong way. qq2StepOthers draws howMany of them from low to ten; qq2StepWhy says which slip a tapped
+// number t is, worked out from the two numbers (pass QQ).
+const qq2StepOthers = (rng, n, step, howMany, low) => shuffle(rng, [n, n - step, n + 2 * step, n + 3 * step, n - 2 * step].filter((c) => c >= low && c <= 10)).slice(0, howMany);
+const qq2StepWhy = (n, t, step) => {
+  const d = (t - n) * step; const [more, less] = step > 0 ? ['One more', 'one less'] : ['One less', 'one more'];
+  if (d === 0) return `the number we started with. ${more} is the ${step > 0 ? 'next number you say' : 'number just before'}.`;
+  if (d === -1) return `the number just ${step > 0 ? 'before' : 'after'}. That is ${less}.`;
+  if (d > 1) return `too far. ${more} is one step only.`;
+  return `${step > 0 ? 'smaller' : 'bigger'}. ${more} goes ${step > 0 ? 'up' : 'down'}, not ${step > 0 ? 'down' : 'up'}.`;
+};
+// The same slip said of a tapped group: That group has nine, and that is too far.
+const qq2GroupWhy = (n, t, step) => `has ${countWords(t)}, ${[0, -1].includes((t - n) * step) ? '' : 'and that is '}${qq2StepWhy(n, t, step)}`;
 Object.assign(GENERATORS, {
+  // One more and one less (rebuilt in pass QQ, engineer KC2). In plain terms: the wrong choices are the numbers a child really says, the
+  // start number again, a step the wrong way, or a step too many, so the right one is sometimes the biggest and sometimes in the middle;
+  // and the reason after a wrong tap names that very slip (qq2StepWhy). One less than one is zero, which only the number bank can show.
   'km-one-more': (rng) => {
-    const n = randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `What is one more than ${n}?`, choices: shuffle(rng, distinctCounts(rng, 4, 10, n + 1).map(String)), answer: String(n + 1),
-      explain: `One more is the next number you say when you count. After ${countWords(n)} comes ${countWords(n + 1)}, so one more than ${n} is ${n + 1}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'dots', count: n + 1 } };
+    const n = randInt(rng, 1, 9); const choices = shuffle(rng, [n + 1, ...qq2StepOthers(rng, n, 1, 3, 0)].map(String)); const answer = String(n + 1);
+    return { type: 'choice', story: null, prompt: `What is one more than ${n}?`, choices, answer,
+      explain: `One more is the next number you say when you count. After ${countWords(n)} comes ${countWords(n + 1)}, so one more than ${n} is ${n + 1}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'dots', count: n + 1 },
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(countWords(Number(c))), why: `is ${qq2StepWhy(n, Number(c), 1)}` })) };
   },
   'km-one-less': (rng) => {
-    const n = randInt(rng, 2, 10);
-    return { type: 'choice', story: null, prompt: `What is one less than ${n}?`, choices: shuffle(rng, distinctCounts(rng, 4, 10, n - 1).map(String)), answer: String(n - 1),
-      explain: `One less is the number you say just before. Before ${countWords(n)} comes ${countWords(n - 1)}, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: { kind: 'dots', count: n - 1 } };
+    const n = randInt(rng, 1, 10); const choices = shuffle(rng, [n - 1, ...qq2StepOthers(rng, n, -1, 3, 0)].map(String)); const answer = String(n - 1);
+    return { type: 'choice', story: null, prompt: `What is one less than ${n}?`, choices, answer,
+      explain: n === 1 ? 'Take away the only dot, and none are left. So one less than 1 is 0.' : `One less is the number you say just before. Before ${countWords(n)} comes ${countWords(n - 1)}, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: n === 1 ? null : { kind: 'dots', count: n - 1 },
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(countWords(Number(c))), why: `is ${qq2StepWhy(n, Number(c), -1)}` })) };
   },
   'km-one-more-pic': (rng) => {
-    const n = randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `Tap the group with one more than ${n}.`, choices: shuffle(rng, distinctCounts(rng, 3, 10, n + 1).map((c) => `dots:${c}`)), answer: `dots:${n + 1}`,
-      explain: `This group has ${n + 1} dots. ${capFirst(countWords(n + 1))} is the next number after ${countWords(n)}, so it is one more than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+    const n = randInt(rng, 1, 9); const choices = shuffle(rng, [n + 1, ...qq2StepOthers(rng, n, 1, 2, 1)].map((c) => `dots:${c}`)); const answer = `dots:${n + 1}`;
+    return { type: 'choice', story: null, prompt: `Tap the group with one more than ${n}.`, choices, answer,
+      explain: `This group has ${n + 1} dots. ${capFirst(countWords(n + 1))} is the next number after ${countWords(n)}, so it is one more than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = p3DotCount(c); return { name: 'That group', why: qq2GroupWhy(n, k, 1) }; }) };
   },
   'km-one-less-pic': (rng) => {
-    const n = randInt(rng, 2, 10);
-    return { type: 'choice', story: null, prompt: `Tap the group with one less than ${n}.`, choices: shuffle(rng, distinctCounts(rng, 3, 10, n - 1).map((c) => `dots:${c}`)), answer: `dots:${n - 1}`,
-      explain: `This group has ${n - 1} ${kDotNoun(n - 1)}. ${capFirst(countWords(n - 1))} comes just before ${countWords(n)}, so it is one less than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+    const n = randInt(rng, 2, 10); const choices = shuffle(rng, [n - 1, ...qq2StepOthers(rng, n, -1, 2, 1)].map((c) => `dots:${c}`)); const answer = `dots:${n - 1}`;
+    return { type: 'choice', story: null, prompt: `Tap the group with one less than ${n}.`, choices, answer,
+      explain: `This group has ${n - 1} ${kDotNoun(n - 1)}. ${capFirst(countWords(n - 1))} comes just before ${countWords(n)}, so it is one less than ${n}.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = p3DotCount(c); return { name: 'That group', why: qq2GroupWhy(n, k, -1) }; }) };
   },
   'km-which-neighbour': (rng) => {
     const n = randInt(rng, 2, 9);
     const more = randInt(rng, 0, 1) === 1;
-    const answer = String(more ? n + 1 : n - 1);
-    return { type: 'choice', story: null, prompt: `Which number is one ${more ? 'more' : 'less'} than ${n}?`, choices: shuffle(rng, [String(n - 1), String(n + 1), String(n)]), answer,
-      explain: more ? `${capFirst(countWords(n + 1))} comes right after ${countWords(n)} when you count, so one more than ${n} is ${n + 1}.` : `${capFirst(countWords(n - 1))} comes just before ${countWords(n)} when you count, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+    const answer = String(more ? n + 1 : n - 1); const choices = shuffle(rng, [String(n - 1), String(n + 1), String(n)]);
+    return { type: 'choice', story: null, prompt: `Which number is one ${more ? 'more' : 'less'} than ${n}?`, choices, answer,
+      explain: more ? `${capFirst(countWords(n + 1))} comes right after ${countWords(n)} when you count, so one more than ${n} is ${n + 1}.` : `${capFirst(countWords(n - 1))} comes just before ${countWords(n)} when you count, so one less than ${n} is ${n - 1}.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const k = Number(c); return { name: capFirst(countWords(k)), why: k === n ? 'is where we start. Its neighbors are the numbers on each side.' : `is one ${k < n ? 'less' : 'more'} than ${countWords(n)}, not one ${k < n ? 'more' : 'less'}.` }; }) };
+  },
+  // Which step happened (pass QQ): a before and an after, and the child says if the change was one more or one less. The banks above ask a
+  // child to take a step; this one asks her to see it. Half are one more, and either child can have either, so a name never tells.
+  'km-more-or-less': (rng) => {
+    const more = randInt(rng, 0, 1) === 1; const n = more ? randInt(rng, 1, 9) : randInt(rng, 2, 10); const k = more ? n + 1 : n - 1; const [who, they] = pick(rng, [['Mia', 'she'], ['Leo', 'he']]);
+    const blocks = (c) => `${countWords(c)} ${c === 1 ? 'block' : 'blocks'}`; const choices = ['One more', 'One less']; const answer = more ? 'One more' : 'One less';
+    return { type: 'choice', story: `${who} had ${blocks(n)}. Now ${they} has ${blocks(k)}.`, prompt: 'Is that one more, or one less?', choices, answer,
+      explain: more ? `${capFirst(countWords(k))} is the next number after ${countWords(n)}, so it is one more.` : `${capFirst(countWords(k))} comes just before ${countWords(n)}, so it is one less.`,
+      visual: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: n }, b: { kind: 'things', name: 'block', count: k } }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === 'One more' ? { name: 'One more', why: `goes on to the next number. ${capFirst(countWords(k))} does not come after ${countWords(n)}.` } : { name: 'One less', why: `goes back to the number before. ${capFirst(countWords(k))} does not come before ${countWords(n)}.` })) };
   },
   'km-join-story': (rng) => {
     const a = randInt(rng, 1, 5); const b = randInt(rng, 1, 10 - a); const thing = kidThing(rng);

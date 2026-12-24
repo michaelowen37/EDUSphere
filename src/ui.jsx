@@ -4714,7 +4714,7 @@ function PP4Music({ show = '', size = 110, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `music${useId().replace(/:/g, '')}`;
   const sc = pp4Of(`music:${show}`) ? pp4Scene(show) : null; if (!sc) return null; const F = PP4UI;
   const sw = Math.max(1.1, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size)); const frames = sc.rows ? sc.cells : [{ x: 0, y: 0, w: sc.w, h: sc.h }];
-  const bars = (c) => { const from = c.two ? 90 : 0; return `${Array.from({ length: (c.w - from) / 100 }, (_, i) => from + 100 * i).filter((x) => x > 0).map((x) => `M${x} 0 L${x} ${c.h}`).join(' ')}${c.two ? ` M0 ${c.h / 2} L${c.w} ${c.h / 2}` : ''}`; };
+  const bars = (c) => { const from = c.two ? 90 : 0; return `${Array.from({ length: (c.w - from) / 100 }, (_, i) => from + 100 * i).filter((x) => x > 0).map((x) => `M${x} 0 L${x} ${c.h}`).join(' ')}` + (c.two ? ` M0 ${c.h / 2} L${c.w} ${c.h / 2}` : ''); };
   return (
     <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`music:${show}`)} data-music={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       <defs>{frames.map((c, i) => <clipPath key={i} id={`${clip}f${i}`}><rect x={c.x + fw / 2} y={c.y + fw / 2} width={c.w - fw} height={c.h - fw} rx="4" /></clipPath>)}{sc.cells.map((c, i) => <clipPath key={i} id={`${clip}c${i}`}><rect x="0" y="0" width={c.w} height={c.h} /></clipPath>)}</defs>
@@ -4982,7 +4982,7 @@ function PP8Doit({ show = '', size = 110, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `doit${useId().replace(/:/g, '')}`;
   const sc = pp8Of(`doit:${show}`) ? pp8Scene(show) : null; if (!sc) return null;
   const sw = Math.max(1.1, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size)); const frames = sc.rows ? sc.cells : [{ x: 0, y: 0, w: sc.w, h: sc.h }];
-  const bars = (c) => (c.w % 100 ? '' : `${Array.from({ length: c.w / 100 - 1 }, (_, i) => `M${100 * (i + 1)} 0 L${100 * (i + 1)} ${c.h}`).join(' ')}${c.two ? ` M0 103 L${c.w} 103` : ''}`);
+  const bars = (c) => (c.w % 100 ? '' : `${Array.from({ length: c.w / 100 - 1 }, (_, i) => `M${100 * (i + 1)} 0 L${100 * (i + 1)} ${c.h}`).join(' ')}` + (c.two ? ` M0 103 L${c.w} 103` : ''));
   // The lines between a row's pictures go under its arrows, which sit on them.
   const late = (p) => p.what === 'arrow'; const draw = (c, on) => c.pieces.map((p, j) => (late(p) === on ? pp8uiPiece(p, j, sw) : null));
   return (

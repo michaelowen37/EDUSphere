@@ -5302,7 +5302,7 @@ function LETTER_MODULES() { return [
     lesson: {
       // Earmark E6, pass KS (TEKS K.2E): three more small letters. Small h, k, m, r, w and z are traced in grade 1 until kindergarten has a lesson for them (pass PP).
       paragraphs: ['Small s curves around to the left, then around to the right, winding the way a snake does, the same as big S, only small. Small j is a line down past the bottom that curls to the left, then a dot on top, like small i with a tail.', 'Small y is a short slant down, then a long slant that meets it and keeps going, down below the line, like the tail on g.', 'Now you can trace every big letter and twenty small ones. Six small letters are still to come. Start at the dot and follow the arrow.'],
-      keyIdea: 's winds like a snake, j is i with a curling tail, and y is a short slant, then a long slant that meets it and goes below the line.',
+      keyIdea: 's winds like a snake, and j is i with a curling tail. The letter y is a short slant, then a long slant that meets it and goes below the line.',
       example: { kind: 'trace', text: 'y', caption: 'A short slant down, then a long slant that meets it and goes below the line. That is small y.' },
       script: [
         { say: 'Small s curves around to the left, then around to the right, winding the way a snake does, the same as big S, only small.', show: { kind: 'trace', text: 's' } },
@@ -8069,7 +8069,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'making', show: 'row.clay.hand', caption: 'Clay is soft, so it keeps the shape of a hand.' },
       // P295 paints Cosima and her dad with all three on the table, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's
       // drawing of the paint, the clay and the crayon shows.
-      pictures: [{ serial: 'P295', alt: 'A small girl with dark-brown hair in a high ponytail tied with a wide green ribbon and light olive skin in a marigold-yellow smock, sitting at a low kitchen table and looking at a wide bowl of blue paint, a big lump of blue clay on a tray and one big blue crayon on a sheet of plain paper, her dad sitting right beside her and holding the bowl steady with one hand, a man with curly dark-brown hair, a short dark-brown beard and light olive skin in a slate-gray shirt with rolled sleeves, both smiling', step: 0 }],
+      pictures: [{ serial: 'P295', alt: 'A small girl with dark-brown hair swept back under a wide green ribbon and light olive skin in a marigold-yellow smock, sitting at a low kitchen table and looking at a wide bowl of blue paint, a big lump of blue clay on a tray and one big blue crayon on a sheet of plain paper, her dad sitting right beside her and holding the bowl steady with one hand, a man with curly dark-brown hair, a short dark-brown beard and light olive skin in a slate-gray shirt with rolled sleeves, both smiling', step: 0 }],
       script: [
         { say: 'Cosima and her dad make art today. They have paint, clay and a crayon! What will each one do?', show: { kind: 'making', show: 'row.paint.clay.crayon' } },
         { say: 'This is paint, and paint is wet. Swish it with a big brush, and it spreads out wide! It is so wet that it drips and runs, too.', show: { kind: 'making', show: 'row.paint.stripe.drips' } },
@@ -8124,7 +8124,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'made', show: 'spin.b', caption: 'Ginevra spun around and around, so her line goes round and round.' },
       // P297 paints Ginevra drawing beside her grandmother, on the first line, which names the crayons (docs/ART-REQUESTS.md). Until it is
       // painted, the line's crayons show.
-      pictures: [{ serial: 'P297', alt: 'A small girl with wavy red-brown hair to her shoulders under a thin green band and fair skin in a buttercup-yellow t-shirt, sitting at a low table and drawing one long looping line across a big sheet of white paper with a blue crayon, more crayons in a cup beside the paper, her grandmother sitting right beside her and looking at the drawing, a woman with a neat white bob and fair skin in a plum-purple blouse, both smiling', step: 0 }],
+      pictures: [{ serial: 'P297', alt: 'A small girl with smooth red-brown hair to her shoulders under a thin green band and fair skin in a buttercup-yellow t-shirt, sitting at a low table and drawing one long looping line across a big sheet of white paper with a blue crayon, more crayons in a cup beside the paper, her grandmother sitting right beside her and looking at the drawing, a woman with a neat white bob and fair skin in a plum-purple blouse, both smiling', step: 0 }],
       script: [
         { say: 'Ginevra has paper and crayons, and she had a busy day! A picture can tell what she did, something she made up, or how she felt.', show: { kind: 'icon', name: 'crayon~many' } },
         // What she did and saw, each a line that goes the way she moved.
@@ -8180,7 +8180,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'friendart', show: 'tree-house', caption: 'Start at the tree. Go slowly to the other side, and there is the house!' },
       // P299 paints Thandi and her teacher looking at a friend's painting on the wall, on the first line, which names them and the sun and the
       // boat in it (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of that picture shows.
-      pictures: [{ serial: 'P299', alt: 'A small girl with black hair in fine flat rows that meet in a tiny knot at the back and deep brown skin in an apricot-orange t-shirt, standing in a classroom and pointing one finger near a friend\'s painting on the wall without touching it, the painting showing one yellow sun on one side and one blue boat on the other, her teacher standing right beside her with one hand on her shoulder, a woman with white-blond hair rolled into a low chignon and fair skin in a violet cardigan, both looking at the painting and smiling', step: 0 }],
+      pictures: [{ serial: 'P299', alt: 'A small girl with black hair in fine flat rows that meet in a tiny knot at the back and deep brown skin in a lime-green t-shirt, standing in a classroom and pointing one finger from a little way off at a friend\'s painting on the wall, the painting showing one yellow sun on one side and one blue boat on the other, her teacher standing right beside her with one hand on her shoulder, a woman with white-blond hair rolled into a low chignon and fair skin in a violet cardigan, both looking at the painting and smiling', step: 0 }],
       script: [
         { say: 'Thandi\'s friend made some art, and now it is up on the wall! Art is something a person makes. Thandi and her teacher come to see it. It has a sun and a boat.', show: { kind: 'friendart', show: 'sun-boat' } },
         { say: 'How do we look at art? We look slowly, from one side to the other. Start on this side, and see the sun. Now let your eyes go slowly, slowly, to the other side. There is the boat!', show: { kind: 'friendart', show: 'sun-boat' } },
@@ -8233,7 +8233,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'music', show: 'play.shaker', caption: 'Dimitri shakes the shaker, and it goes rattle, rattle.' },
       // P302 paints Dimitri with the shaker and his teacher with the drum, on the first line, which names them (docs/ART-REQUESTS.md). Until it
       // is painted, the line's drawing of the shaker, the drum and the singer shows.
-      pictures: [{ serial: 'P302', alt: 'A small boy with dark brown hair in loose curls over his ears and light olive skin in a marigold-yellow t-shirt, sitting on a round classroom rug and shaking one big red shaker with a wooden handle, singing with his mouth open wide, his teacher sitting right beside him and tapping one wide blue drum with both hands, a woman with gray hair in a thick side braid and medium brown skin in a plum-purple blouse, both smiling', step: 0 }],
+      pictures: [{ serial: 'P302', alt: 'A small boy with dark brown hair in a soft swoop over one ear and light olive skin in a marigold-yellow t-shirt, sitting on a round classroom rug and shaking one big red shaker with a wooden handle, singing with his mouth open wide, his teacher sitting right beside him and tapping one wide blue drum with both hands, a woman with gray hair pinned up with one red comb and medium brown skin in a caramel-brown blouse, both smiling', step: 0 }],
       script: [
         { say: 'Dimitri and his teacher make music together! He has a shaker, and she has a drum. Music can come from a thing we play, or from our own voice when we sing.', show: { kind: 'music', show: 'shaker+drum+voice' } },
         // The four ways to make a sound, one a line.
@@ -8286,7 +8286,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'pair', full: true, a: { kind: 'dance', show: 'fast.drum' }, b: { kind: 'dance', show: 'petra.feet.fast' }, caption: 'The drum plays fast music, so Petra moves her feet fast.' },
       // P304 paints Petra and her dad dancing at home, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of the two of them standing still shows.
-      pictures: [{ serial: 'P304', alt: 'A small girl with strawberry-blond hair in one loose braid over her shoulder and fair skin in a magenta t-shirt and gray leggings, dancing on a living room rug with both arms up in the air and one foot off the floor, her dad dancing right beside her and clapping his hands, a man with reddish-brown hair in a short low ponytail, a short beard and fair skin in a green-and-white striped sweater, both barefoot and laughing, a small round speaker on a low shelf behind them', step: 0 }],
+      pictures: [{ serial: 'P304', alt: 'A small girl with strawberry-blond hair falling smooth from under a wide mint-green headband and fair skin in a magenta t-shirt and gray leggings, dancing on a living room rug with both arms up in the air and one foot off the floor, her dad dancing right beside her and clapping his hands, a man with reddish-brown hair in a short low ponytail, a short beard and fair skin in a green-and-white striped sweater, both barefoot and laughing, a small round speaker on a low shelf behind them', step: 0 }],
       script: [
         { say: 'Petra and her dad play a game with music. It is called match the music! First, they stand still, so they can listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
         // Fast, slow and stopped, heard and seen: one note for each boom.
@@ -8340,7 +8340,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'stage', show: 'row.box.boat', caption: 'It is really a box, and in the game it is a boat.' },
       // P306 paints Zofia in her box and her grandma, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of a child in a box shows, and line 8 draws it again, since the questions deal it.
-      pictures: [{ serial: 'P306', alt: 'A small girl with honey-brown hair in one high side ponytail and fair skin in a cherry-red jumper dress, sitting inside a big open cardboard box on a living room rug and holding both arms out as if she is rowing a boat, her grandma sitting on the rug right beside the box and holding both arms out the same way, a woman with a short crop of white hair and fair skin in a slate-blue cardigan, both smiling', step: 0 }],
+      pictures: [{ serial: 'P306', alt: 'A small girl with honey-brown hair in two tiny knots on top of her head and fair skin in a buttercup-yellow jumper dress, sitting inside a big open cardboard box on a living room rug and holding both arms out as if she is rowing a boat, her grandma sitting on the rug right beside the box and holding both arms out the same way, a woman with white hair brushed up softly from her forehead and fair skin in a slate-blue cardigan, both smiling', step: 0 }],
       script: [
         { say: 'Zofia sits in a big empty box, and her grandma sits right beside her. Let\'s pretend this box is a boat! Row, row, row!', show: { kind: 'stage', show: 'playbox' } },
         { say: 'When we pretend, one thing can be another thing in our game. Zofia pretends a box is a boat. What is it in the game? A boat! What is it really? A box!', show: { kind: 'stage', show: 'row.box.boat' } },
@@ -8391,7 +8391,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'active', show: 'jump.land', caption: 'Eshe lands on both feet, and she bends her knees.' },
       // P309 paints Eshe jumping, Rafe rolling along beside her and their teacher close by, on the first line, which names them
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of Eshe up in the air shows.
-      pictures: [{ serial: 'P309', alt: 'A small girl with black hair parted down the middle into two fluffy side fans and deep brown skin in a tangerine-orange t-shirt, jumping over a white chalk line on a school playground with both feet up in the air, a small boy with auburn hair brushed back behind his ears and fair skin with freckles in a teal hoodie rolling along beside her in his wheelchair, his hands on its wheels, her teacher standing right beside her, a woman with steel-gray hair in a low knot and light brown skin in a forest-green cardigan, all smiling', step: 0 }],
+      pictures: [{ serial: 'P309', alt: 'A small girl with black hair parted down the middle into two fluffy side fans and deep brown skin in a lemon-yellow t-shirt, jumping over a white chalk line on a school playground with both feet up in the air, a small boy with auburn hair brushed back behind his ears and fair skin with freckles in a teal hoodie rolling along beside her in his wheelchair, his hands on its wheels, her teacher standing right beside her, a woman with steel-gray hair in a low knot and light brown skin in a forest-green cardigan, all smiling', step: 0 }],
       script: [
         { say: 'Eshe and her friend Rafe love to move! Look at Eshe jump, with both feet up in the air. How does her body do that? Let us find out!', show: { kind: 'active', show: 'jump.up' } },
         // The next kind over a jump, each step in the bank's own words, and the soft or hard landing.
@@ -8446,7 +8446,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'doit', show: 'mom.up-toes', caption: 'First, Mom puts her arms up high. Then, she touches her toes.' },
       // P311 paints Danika and her mom with their arms up high, on the first line, which names them (docs/ART-REQUESTS.md). Until it is
       // painted, the line's drawing of the same move shows.
-      pictures: [{ serial: 'P311', alt: 'A small girl with honey-brown hair in two short bunches low at her neck and light brown skin in a coral-red t-shirt, standing on a round living room rug with both arms straight up high, looking up at her mom and laughing, her mom standing right beside her with both arms straight up high too, a woman with black hair in a round topknot and light brown skin in a lavender tunic top, both smiling', step: 0 }],
+      pictures: [{ serial: 'P311', alt: 'A small girl with honey-brown hair in two little bunches low at her neck and light brown skin in a coral-red t-shirt, standing on a round living room rug with both arms straight up high, looking up at her mom and laughing, her mom standing right beside her with both arms straight up high too, a woman with black hair in a round topknot and light brown skin in a lavender tunic top, both smiling', step: 0 }],
       script: [
         { say: 'Danika and her mom play a game, and it is called do what I do! Mom puts her arms up high, and then Danika copies her.', show: { kind: 'doit', show: 'mom.up+danika.up' } },
         // The five moves, one a line, each told by where the hands go.
@@ -8506,7 +8506,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'fuel', show: 'kiran.hungry+rice', caption: 'Kiran\'s tummy rumbles, so the rice helps.' },
       // P313 paints Kiran and his grandma at lunch, on the first line, which names them and the food (docs/ART-REQUESTS.md). Until it is
       // painted, the line's drawing of the food shows.
-      pictures: [{ serial: 'P313', alt: 'A small boy with wavy black hair over his ears and brown skin in a lemon-yellow polo, sitting at a kitchen table and holding a spoon over a bowl of rice and soft beans, a peeled banana and a glass of water beside the bowl, his grandma sitting right beside him, a woman with gray hair in a low bun and brown skin in a fuchsia tunic, both smiling', step: 0 }],
+      pictures: [{ serial: 'P313', alt: 'A small boy with black hair that sweeps down over one eyebrow and brown skin in a lemon-yellow polo, sitting at a kitchen table and holding a spoon over a bowl of rice and soft beans, a peeled banana and a glass of water beside the bowl, his grandma sitting right beside him, a woman with gray hair in a soft cloud around her face and brown skin in a fuchsia tunic, both smiling', step: 0 }],
       script: [
         { say: 'Kiran and his grandma sit down for lunch. Rice, soft beans and a banana! Food helps his body grow.', show: { kind: 'fuel', show: 'rice+beans+banana' } },
         // The now kind: what a body feels, and what helps.
@@ -8564,7 +8564,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'handy', show: 'row.trash.wash', caption: 'The used tissue goes in the trash. Then we wash our hands.' },
       // P316 paints Yusra and her grandpa at the bathroom sink, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing
       // of the toothbrush, the soap and the tissues shows.
-      pictures: [{ serial: 'P316', alt: 'A small girl with thick black hair in two short puffs tied with coral ribbons and golden-tan skin in a mint-green nightshirt, standing on a low step stool at a bathroom sink and holding one small purple toothbrush, her grandpa standing right beside her and holding a small tube of toothpaste with nothing printed on it, a man with short white hair, a neat white beard and golden-tan skin in a navy robe, both smiling', step: 0 }],
+      pictures: [{ serial: 'P316', alt: 'A small girl with thick black hair gathered up in one wide coral band and golden-tan skin in a mint-green nightshirt, standing on a low step stool at a bathroom sink and holding one small purple toothbrush, her grandpa standing right beside her and holding a small tube of toothpaste with nothing printed on it, a man with white hair combed back, a neat white beard and golden-tan skin in a navy robe, both smiling', step: 0 }],
       script: [
         { say: 'Yusra and her grandpa are at the sink. They have a toothbrush, soap and a tissue! What is each one for?', show: { kind: 'handy', show: 'row.brush.soap.tissue' } },
         { say: 'Germs are tiny, too small to see. Some germs can make us sick. Here is a pretend magic glass that shows them. Look, these hands have germs!', show: { kind: 'handy', show: 'germhands' } },
@@ -8621,7 +8621,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'safely', show: 'row.busy.waits', caption: 'A friend is at the bottom, so Ximena waits at the top.' },
       // P318 paints Ximena and her dad at the playground, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing
       // of the slide and the swing shows.
-      pictures: [{ serial: 'P318', alt: 'A small girl with straight black hair in a short bob with bangs and warm tan skin in a turquoise t-shirt and gray leggings, sitting feet first at the top of a low red playground slide with both hands on its sides and looking down at the empty bottom, her dad standing right beside the slide and looking at her, a man with wavy black hair in one short low ponytail and warm tan skin in a plum-colored sweater, one empty swing hanging behind them, both smiling', step: 0 }],
+      pictures: [{ serial: 'P318', alt: 'A small girl with black hair smoothed behind her ears with two yellow clips and warm tan skin in a turquoise t-shirt and gray leggings, sitting feet first at the top of a low red playground slide with both hands on its sides and looking down at the empty bottom, her dad standing right beside the slide and looking at her, a man with black hair combed back to his collar and warm tan skin in a plum-colored sweater, one empty swing hanging behind them, both smiling', step: 0 }],
       script: [
         { say: 'Ximena and her dad are at the playground. There is a slide, and there is a swing! What will Ximena do first?', show: { kind: 'safely', show: 'row.clear.stopped' } },
         { say: 'On a playground, things move, and people move, too. A friend is at the bottom of the slide, and a swing goes back and forth! So we look first, and we wait until the way is clear.', show: { kind: 'safely', show: 'row.busy.moving' } },
@@ -14050,7 +14050,7 @@ function PREK_MODULES() { return [
       example: { kind: 'making', show: 'row.shapehouse.shapeboat', caption: 'The shapes are loose, so a house can turn into a boat.' },
       // P296 paints Farrukh and his aunt with the paper, the leaves, the paint and the scarf on the table, on the first line
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four shows.
-      pictures: [{ serial: 'P296', alt: 'A small boy with glossy black hair in a soft wavy fringe over his forehead and golden-brown skin in a wine-red t-shirt, sitting at a low table and laying one big green leaf on a big sheet of white paper, his aunt sitting right beside him, a woman with long straight black hair tucked behind her ears and golden-brown skin in a powder-blue tunic, a few big pieces of torn blue paper, a wide bowl of yellow paint and a folded orange scarf on the table near them, both looking at the leaf and smiling', step: 0 }],
+      pictures: [{ serial: 'P296', alt: 'A small boy with glossy black hair that falls in one thick lock over his forehead and golden-brown skin in a turquoise t-shirt, sitting at a low table and laying one big green leaf on a big sheet of white paper, his aunt sitting right beside him, a woman with black hair coiled low at her neck and golden-brown skin in a powder-pink tunic, a few big pieces of torn blue paper, a wide bowl of yellow paint and a folded orange scarf on the table near them, both looking at the leaf and smiling', step: 0 }],
       script: [
         { say: 'Farrukh and his aunt have torn paper, a leaf, paint and a scarf. They want to make art with all of it! How will they do it?', show: { kind: 'making', show: 'row.torn.leaf.paint.scarf' } },
         { say: 'Farrukh tears paper with his hands. Rip, rip! See the rough, torn edges? He glues the torn paper down, and it makes a cat. A picture made of glued pieces is called a collage.', show: { kind: 'making', show: 'row.torn.torncat' } },
@@ -14104,7 +14104,7 @@ function PREK_MODULES() { return [
       example: { kind: 'made', show: 'boat.paper', caption: 'Umar tore paper and glued it on. It is a boat with a sail.' },
       // P298 paints Umar thinking at an art table beside his teacher, on the first line, which names the four things on it
       // (docs/ART-REQUESTS.md). Until it is painted, the line's four ways to make a picture show.
-      pictures: [{ serial: 'P298', alt: 'A small boy with soft black curls over the tops of his ears and warm brown skin in an apricot-orange t-shirt, sitting at a low art table and looking up with one finger on his chin, a jar of blue paint with a brush in it, a few pieces of torn red paper, one green crayon and a ball of white clay on the table in front of him, his teacher sitting right beside him, a woman with straight gray hair in a low bun and light brown skin in a forest-green sweater, both smiling', step: 0 }],
+      pictures: [{ serial: 'P298', alt: 'A small boy with black hair brushed up tall in front and warm brown skin in a coral-pink t-shirt, sitting at a low art table and looking up with one finger on his chin, a jar of blue paint with a brush in it, a few pieces of torn red paper, one green crayon and a ball of white clay on the table in front of him, his teacher sitting right beside him, a woman with gray hair swept over to one side and light brown skin in a forest-green sweater, both smiling', step: 0 }],
       script: [
         { say: 'Umar wants to make something, so first he thinks of an idea. Will he use wet paint, torn paper, a crayon or soft clay? He can pick any way he likes!', show: { kind: 'made', show: 'do.paint+do.paper+do.crayon+do.clay' } },
         // An idea, a way, and the three things to tell.
@@ -14212,7 +14212,7 @@ function PREK_MODULES() { return [
       example: { kind: 'learntool', show: 'row.ruler.tablet', caption: 'A ruler has no screen, and a tablet has one. People made them both to help us.' },
       // P301 paints Quill and his grandpa at a table with four of the tools, on the first line, which names them (docs/ART-REQUESTS.md). Until it
       // is painted, the line's drawing of the four tools shows.
-      pictures: [{ serial: 'P301', alt: 'A small boy with reddish-brown hair in a soft swirl on top and medium tan skin in a seafoam-green t-shirt, sitting at a table and holding a plain wooden ruler, one closed blue picture book, one fat purple crayon and one tablet with a plain light-blue screen on the table in front of him, his grandpa sitting right beside him with an arm around his shoulders, a man with iron-gray hair swept up from his forehead, round glasses and medium tan skin in a burgundy vest, both looking at the ruler and smiling', step: 0 }],
+      pictures: [{ serial: 'P301', alt: 'A small boy with reddish-brown hair that swirls up over his forehead and medium tan skin in a seafoam-green t-shirt, sitting at a table and holding a plain wooden ruler, one closed blue picture book, one fat purple crayon and one tablet with a plain light-blue screen on the table in front of him, his grandpa sitting right beside him with an arm around his shoulders, a man with iron-gray hair swept up from his forehead, round glasses and medium tan skin in a burgundy vest, both looking at the ruler and smiling', step: 0 }],
       script: [
         { say: 'Quill and Grandpa have jobs to do, and tools can help! A tool is something people made to help us do a job. Here are a book, a ruler, a crayon and a tablet.', show: { kind: 'learntool', show: 'row.book.ruler.crayon.tablet' } },
         { say: 'Some tools have a screen. This tablet has a screen, and so do this camera and this computer. A screen needs power to light up, so a grown-up plugs it in to charge it.', show: { kind: 'learntool', show: 'row.tablet.camera.computer' } },
@@ -14270,7 +14270,7 @@ function PREK_MODULES() { return [
       example: { kind: 'music', show: 'row.ccwc', caption: 'Clap, clap, wait, clap. We read a row from left to right.' },
       // P303 paints Xiomara clapping and her teacher tapping a drum, on the first line, which names them (docs/ART-REQUESTS.md). Until it is
       // painted, the line's drawing of a clap and a tap on a drum shows.
-      pictures: [{ serial: 'P303', alt: 'A small girl with thick black hair in two long ropes twisted from her temples and warm brown skin in a turquoise t-shirt, standing on a classroom rug and clapping her hands together in front of her, looking up at her teacher, her teacher kneeling right beside her and tapping one round orange drum with one hand, a man with a shaved head, a short gray beard and dark brown skin in a cream-colored sweater, both smiling', step: 0 }],
+      pictures: [{ serial: 'P303', alt: 'A small girl with thick black hair in two ropes twisted from her temples and warm brown skin in a turquoise t-shirt, standing on a classroom rug and clapping her hands together in front of her, looking up at her teacher, her teacher kneeling right beside her and tapping one round orange drum with one hand, a man with a shaved head, a full gray beard and dark brown skin in a cream-colored sweater, both smiling', step: 0 }],
       script: [
         { say: 'Xiomara and her teacher make music with claps, and with taps on a drum. Her teacher goes first, and then Xiomara copies the same sounds!', show: { kind: 'music', show: 'clap+tap' } },
         { say: 'Here are three sounds we can make. We clap our hands, we tap a drum, and we shake a shaker.', show: { kind: 'music', show: 'clap+tap+shake' } },
@@ -14326,7 +14326,7 @@ function PREK_MODULES() { return [
       example: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy', caption: 'The music is bouncy, so Winslow jumps up and down, and Orla\'s arms hop up and down, too.' },
       // P305 paints Winslow and Orla dancing at school with a grown-up near, on the first line, which names them (docs/ART-REQUESTS.md). Until
       // it is painted, the line's drawing of the two friends keeping still shows.
-      pictures: [{ serial: 'P305', alt: 'A small boy with black hair gathered in one tall round puff on top of his head and deep brown skin in a marigold long-sleeved shirt, dancing on a classroom rug and swinging a long sky-blue scarf through the air, his friend right beside him, a small girl with light-brown hair in a chin-length bob with straight bangs and tan skin in a plum top, dancing in a purple wheelchair with both arms spread wide, their teacher right beside them and clapping her hands, a woman with a long silver braid over one shoulder and light brown skin in a teal dress, all three smiling', step: 0 }],
+      pictures: [{ serial: 'P305', alt: 'A small boy with black hair rolled back from his forehead under a wide red headband and deep brown skin in a marigold long-sleeved shirt, dancing on a classroom rug and swinging a long sky-blue scarf through the air, his friend right beside him, a small girl with light-brown hair tied at one side with a white ribbon and tan skin in a plum top, dancing in a purple wheelchair with both arms spread wide, their teacher right beside them and clapping her hands, a woman with silver hair falling smooth to her elbows and light brown skin in a teal dress, all three smiling', step: 0 }],
       script: [
         { say: 'Winslow and his friend Orla keep still, and they listen. Music gives us clues! The clues can help us move.', show: { kind: 'dance', show: 'winslow.still+orla.still' } },
         // The four musics and what each one does.
@@ -14378,7 +14378,7 @@ function PREK_MODULES() { return [
       example: { kind: 'stage', show: 'row.elephant.beach.hataway', caption: 'The elephant tells who, the beach tells where, and the wind blowing the hat away tells what happens.' },
       // P307 paints Rohan and his teacher acting an elephant, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the
       // line's four who's show, and each one is drawn again on a later line.
-      pictures: [{ serial: 'P307', alt: 'A small boy with soft black hair in a short wavy fringe over his forehead and warm brown skin in an apricot-orange t-shirt, standing on a classroom rug and swinging one arm in front of his face like an elephant\'s trunk, his teacher standing right beside him and swinging one arm the same way, a woman with dark brown hair in a loose low twist and light brown skin in a forest-green dress, both laughing', step: 0 }],
+      pictures: [{ serial: 'P307', alt: 'A small boy with soft black hair parted on one side with a little cowlick and warm brown skin in a snow-white t-shirt, standing on a classroom rug and swinging one arm in front of his face like an elephant\'s trunk, his teacher standing right beside him and swinging one arm the same way, a woman with dark brown hair in a loose low twist and light brown skin in a forest-green dress, both laughing', step: 0 }],
       script: [
         { say: 'Rohan and his teacher want to make up a story of their own and act it out. Who will it be about? It could be an elephant, a dinosaur, a puppy or an octopus. Rohan picks the elephant!', show: { kind: 'stage', show: 'row.elephant.dinosaur.puppy.octopus' } },
         // The three parts, one at a time, and then together.
@@ -14432,7 +14432,7 @@ function PREK_MODULES() { return [
       example: { kind: 'stage', show: 'row.ask.find.read', caption: 'We ask a grown-up, find the page together, and listen while the grown-up reads.' },
       // P308 paints Birgit asking her grandpa, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the line's drawing
       // of a child asking shows, and lines 6 and 15 draw it again, since the questions deal it.
-      pictures: [{ serial: 'P308', alt: 'A small girl with pale flaxen hair tucked behind both ears and fair rosy skin in a moss-green sweater, sitting on a sofa with a big closed book on her lap and looking up with one finger raised to ask a question, her grandpa sitting right beside her and leaning down to listen, a man with a bald head, a short white beard and fair skin in a plum-purple cardigan, both smiling', step: 0 }],
+      pictures: [{ serial: 'P308', alt: 'A small girl with pale flaxen hair tucked behind both ears and fair rosy skin in a raspberry-pink sweater, sitting on a sofa with a big closed book on her lap and looking up with one finger raised to ask a question, her grandpa sitting right beside her and leaning down to listen, a man with white hair around the sides of his head, a neat white beard and fair skin in a plum-purple cardigan, both smiling', step: 0 }],
       script: [
         { say: 'Birgit has a question. What does a river otter eat? Her grandpa sits right beside her, so she asks him.', show: { kind: 'stage', show: 'ask' } },
         // What we can find out right here.
@@ -14490,7 +14490,7 @@ function PREK_MODULES() { return [
       example: { kind: 'active', show: 'bal.wide', caption: 'Viggo\'s feet are wide apart, so his base is wide.' },
       // P310 paints Viggo on one foot with his arms out, Ottilie beside him with her feet wide apart, and their teacher close by, on the
       // first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of Viggo shows.
-      pictures: [{ serial: 'P310', alt: 'A small boy with flaxen hair in soft wings over his ears and fair skin in a cobalt-blue t-shirt, standing on one foot on a green gym mat with his arms out to his sides, a small girl with chestnut hair in one fishtail down her back and medium tan skin in a sunflower-yellow t-shirt and shorts, a plain white brace on one of her lower legs, standing next to him with her feet wide apart, his teacher standing right beside him, a man with a neat black beard, short black hair and dark brown skin in a plum-purple sweater, all smiling', step: 0 }],
+      pictures: [{ serial: 'P310', alt: 'A small boy with flaxen hair in soft wings over his ears and fair skin in a tomato-red t-shirt, standing on one foot on a green gym mat with his arms out to his sides, a small girl with chestnut hair in one fishtail down her back and medium tan skin in a sunflower-yellow t-shirt and shorts, a plain white brace on one of her lower legs, standing next to him with her feet wide apart, his teacher standing right beside him, a man with black hair in a smooth wave over his forehead, a neat black beard and dark brown skin in a plum-purple sweater, all smiling', step: 0 }],
       script: [
         { say: 'Viggo and his friend Ottilie play a statue game. Viggo stands on one foot, with his arms out, and he does not tip over. That is called balance!', show: { kind: 'active', show: 'bal.out' } },
         { say: 'What touches the ground is called the base. Viggo\'s feet are wide apart. Is Viggo\'s base wide? Yes, his feet are wide apart, so his base is wide!', show: { kind: 'active', show: 'bal.wide' } },
@@ -14543,7 +14543,7 @@ function PREK_MODULES() { return [
       example: { kind: 'doit', show: 'row.throw.123', caption: 'Tobias takes a step, he swings his arm, and then he lets go of the ball.' },
       // P312 paints Tobias throwing the ball and his dad with his hands out for it, on the first line, which names them
       // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of Dad with the ball shows; line 3 shows that drawing too.
-      pictures: [{ serial: 'P312', alt: 'A small boy with sandy-brown hair in soft waves over his ears and tan skin in a tangerine-orange t-shirt, standing on the grass of a sunny backyard with one foot out in front and one arm stretched out in front of him, a big soft red ball in the air just past his hand, his dad standing close by with both hands out to catch it, a man with short dark brown hair, a dark brown beard and tan skin in a navy-blue polo shirt, both smiling', step: 0 }],
+      pictures: [{ serial: 'P312', alt: 'A small boy with sandy-brown hair in soft waves over his ears and tan skin in a tangerine-orange t-shirt, standing on the grass of a sunny backyard with one foot out in front and one arm stretched out in front of him, a big soft red ball in the air just past his hand, his dad standing close by with both hands out to catch it, a man with dark brown hair swept back from his forehead, a dark brown beard and tan skin in a navy-blue polo shirt, both smiling', step: 0 }],
       script: [
         { say: 'Tobias has three jobs to do today. A job like throwing a ball to Dad is made of moves, and each move gets the next one ready!', show: { kind: 'doit', show: 'throw.done' } },
         // The throw: its three moves, the throw that works, and the three that do not.
@@ -14603,7 +14603,7 @@ function PREK_MODULES() { return [
       example: { kind: 'fuel', show: 'tray.rice.egg.broccoli', caption: 'Rice, an egg and broccoli. This lunch does three big jobs.' },
       // P314 paints Jolie and her dad making lunch, on the first line, which names them and the food (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of the lunch shows.
-      pictures: [{ serial: 'P314', alt: 'A small girl with chestnut hair in two high pigtails and fair skin with freckles in a red-and-white striped dress, standing at a low kitchen table and putting soft green broccoli on a lunch tray that already has rice, a scrambled egg and a bowl of yogurt, her dad right beside her, a man with sandy hair parted on one side, square glasses and fair skin in a navy henley, holding a glass of water, both smiling', step: 0 }],
+      pictures: [{ serial: 'P314', alt: 'A small girl with chestnut hair falling down her back from one big yellow bow and fair skin with freckles in a red-and-white striped dress, standing at a low kitchen table and putting soft green broccoli on a lunch tray that already has rice, a scrambled egg and a bowl of yogurt, her dad right beside her, a man with sandy hair parted on one side, square glasses and fair skin in a navy henley, holding a glass of water, both smiling', step: 0 }],
       script: [
         { say: 'Jolie and her dad make lunch. Rice, an egg, broccoli and yogurt! Each kind of food does a job inside her body.', show: { kind: 'fuel', show: 'tray.rice.egg.broccoli.yogurt' } },
         // The five big jobs.
@@ -14664,7 +14664,7 @@ function PREK_MODULES() { return [
       // him, on the first line (docs/ART-REQUESTS.md; until round one of pass PP it painted him opening the jar, the last picture of the lesson's
       // story, with no coat and no paper). Until it is painted, the line's drawing
       // of the four things shows.
-      pictures: [{ serial: 'P315', alt: 'A small boy with light-auburn hair falling in a soft wave over one eyebrow and fair skin with rosy cheeks in an olive-green shirt, sitting at a wooden kitchen table and pressing both hands into a big lump of blue play dough on a tray, a big clear jar with a wide orange lid, one sheet of white paper and a folded blue coat with a zipper on the table beside him, his grandma sitting right beside him with her hands folded, a woman with white hair in a neat crown braid and fair skin in a lavender cardigan, both looking at the play dough and smiling', step: 0 }],
+      pictures: [{ serial: 'P315', alt: 'A small boy with light-auburn hair falling in a soft wave over one eyebrow and fair skin with rosy cheeks in an olive-green shirt, sitting at a wooden kitchen table and pressing both hands into a big lump of blue play dough on a tray, a big clear jar with a wide orange lid, one sheet of white paper and a folded blue coat with a zipper on the table beside him, his grandma sitting right beside him with her hands folded, a woman with white hair wound in a neat ring around her head and fair skin in a rose-pink cardigan, both looking at the play dough and smiling', step: 0 }],
       script: [
         { say: 'Marek and his grandma have a jar, a coat, some paper and play dough. There is so much to do! What will his hands do?', show: { kind: 'handy', show: 'row.jar.coat.sheet.dough' } },
         { say: 'This is a squeeze. The whole hand closes on the play dough, and squish! Look, it leaves finger dents. Squeeze a wet sponge, and the water runs out!', show: { kind: 'handy', show: 'row.squeeze.dent' } },
@@ -14726,7 +14726,7 @@ function PREK_MODULES() { return [
       example: { kind: 'handy', show: 'row.wash.snack', caption: 'A snack comes next, so it is time to wash our hands first.' },
       // P317 paints Sanjay and his mom at the kitchen sink before a snack, on the first line (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of the two jobs shows.
-      pictures: [{ serial: 'P317', alt: 'A small boy with black hair in loose waves brushed to one side and deep brown skin in a tomato-red striped t-shirt, standing at a low kitchen sink and rubbing his soapy hands together under running water, his mom standing right beside him and holding a folded white towel, a woman with long black hair in a loose side braid and deep brown skin in a teal tunic, one plate with a cut sandwich on the counter near them, both smiling', step: 0 }],
+      pictures: [{ serial: 'P317', alt: 'A small boy with black hair in loose waves brushed to one side and deep brown skin in a tomato-red striped t-shirt, standing at a low kitchen sink and rubbing his soapy hands together under running water, his mom standing right beside him and holding a folded white towel, a woman with black hair falling to her elbows and deep brown skin in a teal tunic, one plate with a cut sandwich on the counter near them, both smiling', step: 0 }],
       script: [
         { say: 'Sanjay has healthy jobs to do every day. He washes his hands, and he brushes his teeth! He wants to remember when, all by himself. How will he know?', show: { kind: 'handy', show: 'row.wash.brushing' } },
         { say: 'Here is his secret. He stops and thinks, what did I just do, and what comes next? The bathroom can tell him, and a snack can tell him, too!', show: { kind: 'handy', show: 'row.toilet.snack' } },
@@ -14786,7 +14786,7 @@ function PREK_MODULES() { return [
       example: { kind: 'safely', show: 'row.runs.hallbump.walks', caption: 'If Yosef runs, he could bump somebody. So he walks on one side.' },
       // P319 paints Yosef and his teacher in the school hall, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the
       // three places shows.
-      pictures: [{ serial: 'P319', alt: 'A small boy with straight dark brown hair to his chin, parted in the middle, and light olive skin in a cobalt-blue t-shirt and sand-colored pants, walking along one side of a wide bright school hall with empty hands, his teacher walking right beside him, a woman with gray hair in a round natural afro and deep brown skin in a forest-green dress, one door open at the far end of the hall, both smiling', step: 0 }],
+      pictures: [{ serial: 'P319', alt: 'A small boy with dark brown hair to his chin, parted in the middle, and light olive skin in a plum-purple t-shirt and sand-colored pants, walking along one side of a wide bright school hall with empty hands, his teacher walking right beside him, a woman with gray hair pulled back under a wide gold headband and deep brown skin in a forest-green dress, one door open at the far end of the hall, both smiling', step: 0 }],
       script: [
         { say: 'Yosef goes all over his school now! He goes to the hall, the bus line and the lunch room. Every place has rules.', show: { kind: 'safely', show: 'row.hall.bus.lunch' } },
         { say: 'Why do places have rules? Every rule has a reason. So Yosef stops, and he thinks about what could go wrong! If he forgets a rule, his teacher gives him a reminder.', show: { kind: 'safely', show: 'think' } },
@@ -30057,7 +30057,7 @@ Object.assign(GENERATORS, {
   'sk-hot-or-cold': (rng) => {
     // Full standard (pass JY): each answer gives its reason, and the hot ones say what the warmth does or why we keep away.
     const [name, answer, explain] = pick(rng, [['ice', 'Cold', 'Ice is frozen water, and it feels cold.'], ['fire', 'Hot', 'Fire is hot. It can burn, so we keep away from it.'], ['snow', 'Cold', 'Snow is frozen water that falls from the clouds, and it feels cold.'], ['sun', 'Hot', 'The sun is hot. Its light warms us, even from far away.']]);
-    return { type: 'choice', story: null, prompt: `${name === 'sun' ? 'Here is the sun' : `Look at the ${name}`}. Is it hot or cold?`, choices: ['Hot', 'Cold'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
+    return { type: 'choice', story: null, prompt: (name === 'sun' ? 'Here is the sun.' : 'Look at the ' + name + '.') + ' Is it hot or cold?', choices: ['Hot', 'Cold'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
   },
   'sk-tap-hot': (rng) => {
     const [hot, cold] = pick(rng, [['fire', 'snow'], ['sun', 'snow'], ['fire', 'ice'], ['sun', 'ice']]);
@@ -50665,9 +50665,9 @@ function pp1YesNo3(rng) { const L0 = pp1Look(rng);
 // never show glue, so a child has to know what glue does. Keyed by the thing, which a yes or no about it asks for too.
 export const PP1_THINGS = ['fish', 'leaf', 'star'];
 function pp1Glue(rng) { const x = pick(rng, [...PP1_THINGS, 'shapes']); const glued = rng() < 0.5; const across = acrossBanks('now', ['yesno'], [`thing ${x}`]); const key = `pp1 thing ${x}`;
-  if (x === 'shapes') return pp1Ask(rng, { story: `Listen. Farrukh ${glued ? 'glues cardboard shapes down to make a house, and the glue dries.' : 'lays cardboard shapes down to make a house, with no glue.'} Then he pushes the shapes to make a boat.`, prompt: 'What do the shapes make now?', answer: glued ? 'shapehouse' : 'shapeboat', key, across, explain: glued ? 'The house. Glue holds the shapes, so they stay.' : 'The boat. No glue holds the shapes, so they move.',
+  if (x === 'shapes') return pp1Ask(rng, { story: 'Listen. Farrukh ' + (glued ? 'glues cardboard shapes down to make a house, and the glue dries.' : 'lays cardboard shapes down to make a house, with no glue.') + ' Then he pushes the shapes to make a boat.', prompt: 'What do the shapes make now?', answer: glued ? 'shapehouse' : 'shapeboat', key, across, explain: glued ? 'The house. Glue holds the shapes, so they stay.' : 'The boat. No glue holds the shapes, so they move.',
     wrong: [glued ? ['shapeboat', 'needs shapes that move, and glued shapes stay.', 'The boat'] : ['shapehouse', 'needs shapes that stay, and loose shapes move.', 'The house']] });
-  return pp1Ask(rng, { story: `Listen. Farrukh ${glued ? `glues a ${x} on his picture, and the glue dries.` : `lays a ${x} on his picture, with no glue.`} Then he holds the picture up.`, prompt: `Which picture shows the ${x} now?`, answer: x + (glued ? 'on' : 'off'), key, across, explain: glued ? `Glue holds the ${x}, so it stays.` : `No glue holds the ${x}, so it slides down.`,
+  return pp1Ask(rng, { story: 'Listen. Farrukh ' + (glued ? `glues a ${x} on his picture, and the glue dries.` : `lays a ${x} on his picture, with no glue.`) + ' Then he holds the picture up.', prompt: `Which picture shows the ${x} now?`, answer: x + (glued ? 'on' : 'off'), key, across, explain: glued ? `Glue holds the ${x}, so it stays.` : `No glue holds the ${x}, so it slides down.`,
     wrong: [glued ? [`${x}off`, `slid down, and a glued ${x} stays.`, `This ${x}`] : [`${x}on`, `stayed up, and a loose ${x} slides down.`, `This ${x}`]] }); }
 // Farrukh wants to hang his leaf picture on the wall. What should he do with the leaves? Glue them, or lay them down with no glue: three things
 // he wants that need the leaves to stay, and four that need them to move, one of them said of his leaf picture as the staying three are.

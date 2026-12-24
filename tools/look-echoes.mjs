@@ -56,6 +56,7 @@ export const SKIN_FAMILIES = [['light', /\blight[- ]tan\b/], ['tan', /\b(?:light
 // ("short black twists and warm brown skin" is warm brown, "a boy with olive-toned tan skin" olive-toned tan); null when no skin is written.
 const skinWordsOf = (text) => { const m = /((?:[a-z]+(?:-[a-z]+)*,? ){1,3})skin\b/.exec(String(text).toLowerCase()); if (!m) return null;
   const words = m[1].trim().split(' '); let i = words.length; while (i > 0 && !/^(?:and|with|has|her|his|a|an)$|,$/.test(words[i - 1])) i--; return words.slice(i).join(' ') || null; };
+// A smock, an apron, dungarees, an overcoat and a nightshirt are read since pass PP, when four new pre-K people wore one and read as nobody.
 const GARMENTS = 't-shirt|shirt|sweater|cardigan|hoodie|sundress|dress|pinafore|jacket|coat|vest|polo|blouse|pajamas|jumpsuit|overalls|onesie|romper|henley|fleece|sweatshirt|bathrobe|robe|parka|raincoat|poncho|jumper|tunic|top|smock|apron|dungarees|overcoat|nightshirt';
 const CLOTHING = new RegExp('\\b(?:in|into|wearing|and) (?:an? |her |his )?((?:[a-z]+(?:-[a-z]+)* ){0,3}?)(' + GARMENTS + ')\\b');
 // A garment named by two words for the same thing is one garment (pass NQ, Q114 (a)): a bathrobe is a robe. Only plain synonyms join; a

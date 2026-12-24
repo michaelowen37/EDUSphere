@@ -17752,27 +17752,35 @@ function COUNTING_MODULES() { return [
       // a pair, which its questions ask. Since pass QQ (engineer KC5, from KRB's section 13) the five pairs have three lines, each with its own
       // frames, where one line named them all over one frame of five; ten and zero are said; a line shows a partner found with no frame, on
       // fingers; and each question kind is modeled in its own words. The pairs for the numbers under ten are Every way to make a number's (ways-to-make-k, engineer KC6).
-      paragraphs: ['A ten frame has ten spaces in two rows of five. When every space is full, there are ten, and the empty spaces show how many more make ten.', 'Two numbers that join to make ten are partners. Seven and three are partners, and so are four and six. Every number up to nine has a partner, from one and nine to five and five. Ten has one too, and it is zero, since a full frame needs no more.', 'Partners work backward too. Take six away from ten and four is left, because six and four make ten. To check a pair, count the two numbers together and see if you land on ten.'],
+      // Since its round one (fixer FQ2) it goes past pre-K 4's Ways to make a number: one more dot in the frame is one fewer empty space, so
+      // one pair tells the next; a partner hides behind a question mark in a number sentence; and a child says how full a frame is, where the
+      // yes or no it asked (do seven and three make ten?) was pre-K 4's own question.
+      paragraphs: ['A ten frame has ten spaces in two rows of five. When every space is full, there are ten, and the empty spaces show how many more make ten.', 'Two numbers that join to make ten are partners. Seven and three are partners, and so are four and six. Every number up to nine has a partner, from one and nine to five and five. Ten has one too, and it is zero, since a full frame needs no more.', 'One pair helps you find the next one. Put one more dot in the frame, and there is one fewer empty space. Six and four are partners, so seven and three are too.', 'Numbers can say it as well. Seven plus three equals ten. When a question mark hides one number, think of the partner.', 'Partners work backward too. Take six away from ten and four is left, because six and four make ten. To check a pair, count the two numbers together and see if you land on ten. Nine is not full yet, and eleven is too full.'],
       keyIdea: 'Two numbers that make ten are partners. Count the empty spaces to find the partner.',
       example: { kind: 'tenframe', filled: 7, caption: 'Seven full and three empty. Seven and three make ten.' },
       script: [
         { say: 'This is a ten frame. It has ten spaces, in two rows of five. When every space is full, there are ten.', show: { kind: 'tenframe', filled: 10 } },
         { say: 'Here, seven spaces are full and three are empty. Seven and three make ten, so they are partners.', show: { kind: 'tenframe', filled: 7 } },
         { say: 'How many empty spaces are in this frame? Eight are full, so count the rest. One, two. Eight needs two more to make ten.', show: { kind: 'tenframe', filled: 8 } },
-        { say: 'One and nine are partners. Two and eight are partners.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 1 }, b: { kind: 'tenframe', filled: 2 } } },
+        { say: 'One and nine are partners. Put in one more dot, and two and eight are partners.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 1 }, b: { kind: 'tenframe', filled: 2 } } },
         { say: 'Three and seven are partners. Four and six are partners.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 3 }, b: { kind: 'tenframe', filled: 4 } } },
         { say: 'Five has a partner just like itself. Five and five make ten.', show: { kind: 'tenframe', filled: 5 } },
+        { say: 'Look at the pattern. Here are five dots, then six dots. One more dot went in, so one fewer space is empty.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 5 }, b: { kind: 'tenframe', filled: 6 } } },
+        { say: 'The frame shows six. One more dot goes in. How many spaces are empty now? Seven dots are in, so three spaces are empty.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 6 }, b: { kind: 'tenframe', filled: 7 } } },
         { say: 'Ten and zero are partners too. A full frame needs no more.', show: { kind: 'tenframe', filled: 10 } },
         { say: 'The frame shows six. Which pair makes ten? Six and four. Four more fill the empty spaces.', show: { kind: 'tenframe', filled: 6 } },
         { say: 'No frame? Use your fingers. Which number goes with nine to make ten? Nine fingers are up, and one is down. One.', show: { kind: 'fingers', count: 9 } },
+        { say: 'Numbers can say it too. Eight plus a hidden number equals ten. The question mark hides it.', show: { kind: 'letters', text: '8 + ? = 10' } },
+        { say: 'Which number is hidden in this number sentence? Think of the partner of eight. Eight plus two equals ten, so it is two.', show: { kind: 'letters', text: '8 + 2 = 10' } },
         { say: 'Partners work backward too. Ten dots fill a frame, and six dots go away. How many dots are left? Four, the partner of six.', show: { kind: 'tenframe', filled: 4 } },
-        { say: 'Do six and four make ten? Yes. Together they fill the frame.', show: { kind: 'tenframe', filled: 6 } },
-        { say: 'Do six and five make ten? No. Six and five make eleven, one too many.', show: { kind: 'tenframe', filled: 6 } },
+        { say: 'The frame shows seven, and three more dots come. How full is the frame now? Just full, because seven and three make ten.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 7 }, b: { kind: 'tenframe', filled: 10 } } },
+        { say: 'The frame shows six, and three more dots come. How full is the frame now? Not full yet. Six and three make nine, one short of ten.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 6 }, b: { kind: 'tenframe', filled: 9 } } },
+        { say: 'The frame shows six, and five more dots come. How full is the frame now? Too full. Six and five make eleven. Ten fill the frame, and one dot has no space.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 1 } } },
         { say: 'Your turn, with a grown-up. Hold up seven fingers. Your grown-up tells you how many more make ten. Then trade places.', show: { kind: 'fingers', count: 7 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches the pairs that make ten, and leaves out the pairs for the numbers under ten) and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way; this lesson teaches the pairs that make ten, and leaves out the pairs for the numbers under ten) and K.OA.A.4 (for any number from 1 to 9, find the number that makes 10 when added to the given number).'],
-    generators: ['kn-partner', 'kn-frame', 'kn-two-ways', 'kn-take-from-ten', 'kn-is-ten'],
+    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches the pairs that make ten, and leaves out making the numbers under ten, which Every way to make a number teaches from five up) and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way; this lesson teaches the pairs that make ten, and leaves out the pairs for the numbers under ten) and K.OA.A.4 in part (for any number from 1 to 9, find the number that makes 10 when added to the given number, e.g., by using objects or drawings, and record the answer with a drawing or equation; this lesson teaches finding the number, and leaves out the child recording it with a drawing or an equation).'],
+    generators: ['kn-partner', 'kn-frame', 'kn-two-ways', 'kn-take-from-ten', 'kn-one-more-in', 'kn-hidden-number', 'kn-is-ten'],
   },
   {
     // Every way to make a number, 5 to 9, found in order by turning one dot over, and each written as a number sentence (pass QQ, engineer
@@ -17809,7 +17817,7 @@ function COUNTING_MODULES() { return [
         { say: 'Turn one dot over, and the number in all stays the same. Go in order, and you find every way.', show: { kind: 'split', n: 5 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches every way to make each number from five to nine with two groups of dots, and leaves out ten, which Making ten teaches, and the numbers under five) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches telling a picture of two groups with an adding number sentence, and leaves out number sentences for taking away and the child explaining a strategy in words), and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way; this lesson teaches five to nine).'],
+    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches every way to make each number from five to nine with two groups of dots, and leaves out making ten, which Making ten teaches, and the numbers under five) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches telling a picture of two groups with an adding number sentence, and leaves out number sentences for taking away and the child explaining a strategy in words), and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way; this lesson teaches five to nine).'],
     generators: ['kw-turn', 'kw-gap', 'kw-next', 'kw-hide', 'kw-sentence', 'kw-true'],
   },
   {
@@ -55671,6 +55679,9 @@ Object.assign(GENERATORS, {
 // Making ten. A ten-frame with some spaces filled; the empty spaces are the partner. Full standard for ten since pass JX; since pass QQ
 // (engineer KC5, from KRB's section 13) every wrong tap has a reason worked out from its own numbers, a partner is also found with no frame
 // to look at, and the wrong pairs no longer give the answer away. Number words and sums come from QQ5_NUM (Joining and taking away's).
+// Since its round one (fixer FQ2) every question is keyed by the number it asks about, whatever its answer. Until then the yes or no's No
+// questions had keys of their own, which no other question could meet, so in a triple dose every turn the echo rule handed on went to
+// them: about ten of the fifteen questions were that one yes or no, and nine of the ten were answered No.
 // The echo rule's key: the pair that makes ten, smaller first, so three and seven, and ten take away three, are one fact.
 const qq5TenKey = (n) => [`qq5 ten ${Math.min(n, 10 - n)} and ${Math.max(n, 10 - n)}`];
 // Four numbers to choose from, one to nine: the partner of n, n itself (the number a child just heard, or counted as full; five is its own
@@ -55705,12 +55716,31 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: `Ten dots fill the frame. Then ${QQ5_NUM[n]} ${n === 1 ? 'dot goes' : 'dots go'} away.`, prompt: 'How many dots are left?', choices, answer: String(right), aboutWords: qq5TenKey(n),
       explain: `${qq5Word(right)}. ${qq5Word(n)} and ${QQ5_NUM[right]} are partners that make ten, so ten take away ${QQ5_NUM[n]} leaves ${QQ5_NUM[right]}.`, visual: { kind: 'tenframe', filled: 10 }, explainVisual: { kind: 'dots', count: right },
       whyNot: p3WhyNot(choices, String(right), (c) => ({ name: qq5Word(Number(c)), why: why(Number(c)) })), alsoRight: [] }; },
-  // Do six and four make ten? Yes half the time; a No is one more or one fewer than ten. Ten and zero are asked too.
-  'kn-is-ten': (rng) => { const yes = rng() < 0.5; const a = randInt(rng, 1, 10); const b = yes ? 10 - a : pick(rng, [9 - a, 11 - a].filter((v) => v >= 0 && v <= 9)); const sum = a + b; const both = `${qq5Word(a)} and ${QQ5_NUM[b]}`;
-    const off = `${both} make ${QQ5_NUM[sum]}, ${sum > 10 ? 'one too many' : 'one short of ten'}.`;
-    return { type: 'choice', story: null, prompt: `Do ${QQ5_NUM[a]} and ${QQ5_NUM[b]} make ten?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: yes ? qq5TenKey(a) : [`qq5 ten not ${Math.min(a, b)} and ${Math.max(a, b)}`],
-      explain: yes ? `Yes. ${both} are partners that make ten.` : `No. ${off}`, visual: { kind: 'tenframe', filled: a }, explainVisual: null,
-      whyNot: yes ? { No: { name: 'No', why: `would mean they miss ten. ${b === 0 ? 'Look at the frame. Every space is full.' : 'Count the empty spaces in the frame, and check.'}` } } : { Yes: { name: 'Yes', why: `would mean they fill the frame. ${off}` } }, alsoRight: [] }; },
+  // One more dot goes into the frame, and how many spaces are empty now? One pair tells the next: one more full, one fewer empty. Its key
+  // is the pair the frame ends on. The number empty before is always offered, which a child taps who forgets the new dot; one number below
+  // the answer is offered where there is one, so the smallest is not always right.
+  'kn-one-more-in': (rng) => { const n = randInt(rng, 1, 8); const right = 9 - n; const before = 10 - n; const full = n + 1;
+    const below = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => v < right); const others = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((v) => v !== right && v !== before));
+    const choices = shuffle(rng, [...new Set([right, before, ...(below.length ? [pick(rng, below)] : []), ...(full !== right && rng() < 0.5 ? [full] : []), ...others])].slice(0, 4).map(String));
+    const why = (c) => (c === before ? 'is how many were empty before. The new dot fills a space.' : c === full ? 'is how many dots are in the frame now. Count the empty spaces.'
+      : c === n ? 'is how many dots there were at first. Count the empty spaces.' : c < right ? 'is too few. The new dot fills only one space.' : 'is too many. Put the new dot in, then count the empty spaces.');
+    return { type: 'choice', story: `The frame shows ${QQ5_NUM[n]}. One more dot goes in.`, prompt: 'How many spaces are empty now?', choices, answer: String(right), aboutWords: qq5TenKey(full),
+      explain: `${qq5Word(right)}. ${qq5Word(full)} dots are in the frame now. One more dot means one fewer empty space.`, visual: { kind: 'tenframe', filled: n }, explainVisual: { kind: 'tenframe', filled: full },
+      whyNot: p3WhyNot(choices, String(right), (c) => ({ name: qq5Word(Number(c)), why: why(Number(c)) })), alsoRight: [] }; },
+  // Which number is hidden in 7 + ? = 10? The partner again, said by a number sentence, with the question mark first or second. The story says
+  // the sentence, so a child who does not read numbers yet can answer by ear.
+  'kn-hidden-number': (rng) => { const n = randInt(rng, 1, 9); const right = 10 - n; const last = rng() < 0.5; const choices = qq5TenOffer(rng, n, right - n);
+    return { type: 'choice', story: last ? `${qq5Word(n)} plus a hidden number equals ten.` : `A hidden number plus ${QQ5_NUM[n]} equals ten.`, prompt: 'Which number is hidden in this number sentence?', choices, answer: String(right), aboutWords: qq5TenKey(n),
+      explain: `${qq5Word(right)}. ${last ? `${qq5Word(n)} plus ${QQ5_NUM[right]}` : `${qq5Word(right)} plus ${QQ5_NUM[n]}`} equals ten.`, visual: { kind: 'letters', text: last ? `${n} + ? = 10` : `? + ${n} = 10` }, explainVisual: { kind: 'tenframe', filled: n },
+      whyNot: p3WhyNot(choices, String(right), (c) => ({ name: qq5Word(Number(c)), why: `and ${QQ5_NUM[n]} make ${QQ5_NUM[Number(c) + n]}, not ten.` })), alsoRight: [] }; },
+  // How full is the frame now? Some dots are in, and more come: just enough, one too few or one too many, a third of the time each. The
+  // child puts the two numbers together and judges them against ten. A reason sends the child back to count, and never says the sum.
+  'kn-is-ten': (rng) => { const n = randInt(rng, 1, 8); const off = randInt(rng, -1, 1); const b = 10 - n + off; const names = ['Not full yet', 'Just full', 'Too full']; const answer = names[off + 1];
+    const both = `${qq5Word(n)} and ${QQ5_NUM[b]}`; const count = `Count ${QQ5_NUM[n]}, then count on ${QQ5_NUM[b]} more.`; const why = { 'Not full yet': 'would leave a space empty.', 'Just full': 'needs ten dots.', 'Too full': 'would mean a dot has no space.' };
+    return { type: 'choice', story: `The frame shows ${QQ5_NUM[n]}. ${b === 1 ? 'One more dot comes' : `${qq5Word(b)} more dots come`}.`, prompt: 'How full is the frame now?', choices: shuffle(rng, names), answer, aboutWords: qq5TenKey(n),
+      explain: `${answer}. ${both} ${['make nine, one short of ten', 'are partners that make ten', 'make eleven, one too many'][off + 1]}.`, visual: { kind: 'tenframe', filled: n },
+      explainVisual: off > 0 ? { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 1 } } : { kind: 'tenframe', filled: 10 + off },
+      whyNot: p3WhyNot(names, answer, (c) => ({ name: c, why: `${why[c]} ${count}` })), alsoRight: [] }; },
 });
 
 // Reading a written number (pass QQ, engineer KC2, TEKS K.2B's read and represent). In plain terms: every other counting bank puts its

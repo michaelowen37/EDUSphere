@@ -11856,7 +11856,10 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // Pass JX: capacity, the flat parts of solids, and no square set against a rectangle in sorting (a square is a special rectangle).
     if (genId === 'kd-flat-face' && q.answer !== `shape:${{ block: 'square', present: 'square', box: 'rectangle', tent: 'triangle', can: 'circle', drum: 'circle', cone: 'circle' }[q.prompt.match(/this (\w+)\./)[1]]}`) problems.push('flat part wrong');
     if (/^ko-/.test(genId) && /square|\b[rby]s[gl]?\b/.test(JSON.stringify(q)) && /rectangle/.test(JSON.stringify(q))) problems.push('a square and a rectangle sorted apart');   // every sorting bank since pass QQ; Longer and taller's, Heavier and holds more's and Sorting's answers are worked out again by qq8tAnswer
-    if (genId === 'kn-is-ten') { const [a, b] = ten10(q.prompt); if (q.answer !== (a + b === 10 ? 'Yes' : 'No')) problems.push('is-ten wrong'); }
+    // How full the frame is, one more dot in it, and the number a question mark hides, each from its story (pass QQ, fixer FQ2).
+    if (genId === 'kn-is-ten') { const [a, b] = ten10(q.story); if (q.answer !== (a + b === 10 ? 'Just full' : a + b < 10 ? 'Not full yet' : 'Too full')) problems.push('how full is wrong'); }
+    if (genId === 'kn-one-more-in' && Number(q.answer) !== 9 - ten10(q.story)[0]) problems.push('one more in wrong');
+    if (genId === 'kn-hidden-number' && Number(q.answer) !== 10 - ten10(q.story)[0]) problems.push('hidden number wrong');
     // Syllables, sounding out, reading direction, word meanings
     const SYL = { cat: 1, dog: 1, sun: 1, hat: 1, fish: 1, ball: 1, rabbit: 2, apple: 2, window: 2, pencil: 2, monkey: 2, tiger: 2, banana: 3, elephant: 3, umbrella: 3, butterfly: 3 };
     if (genId === 'ry-how-many-claps' && Number(q.answer) !== SYL[q.visual.text]) problems.push('clap count wrong');
@@ -30254,7 +30257,10 @@ const om3tLesson = async (cfg) => {
     if ((m = new RegExp(`^Which number goes with ${NUM} to make ten\\?$`).exec(P))) return v ? null : String(10 - val(m[1]));
     if (P === 'How many empty spaces are in this frame?') return v && v.kind === 'tenframe' ? String(10 - v.filled) : null;
     if (P === 'Which pair makes ten?') { const fair = q.choices.filter((c) => { const [x, y] = c.split(' and ').map(Number); return x + y === 10; }); const n = numsIn(q.story)[0]; return fair.length === 1 && v.filled === n && +fair[0].split(' ')[0] === n ? fair[0] : null; }
-    if ((m = new RegExp(`^Do ${NUM} and ${NUM} make ten\\?$`).exec(P))) return v.filled === val(m[1]) ? (val(m[1]) + val(m[2]) === 10 ? 'Yes' : 'No') : null;
+    // Since fixer FQ2: how full a frame is once more dots come, how many spaces one more dot leaves, and the number a question mark hides.
+    if (P === 'How full is the frame now?') { m = new RegExp(`^The frame shows ${NUM}\\. ${NUM} more dots? comes?\\.$`, 'i').exec(q.story || ''); if (!m || v.filled !== val(m[1])) return null; const t = val(m[1]) + val(m[2]); return t === 10 ? 'Just full' : t < 10 ? 'Not full yet' : 'Too full'; }
+    if (P === 'How many spaces are empty now?') { m = new RegExp(`^The frame shows ${NUM}\\. One more dot goes in\\.$`).exec(q.story || ''); return m && v.filled === val(m[1]) ? String(10 - (v.filled + 1)) : null; }
+    if (P === 'Which number is hidden in this number sentence?') { m = new RegExp(`^(?:${NUM} plus a hidden number|A hidden number plus ${NUM}) equals ten\\.$`, 'i').exec(q.story || ''); const n = m ? val(m[1] || m[2]) : 0; return m && v.kind === 'letters' && v.text === (m[1] ? `${n} + ? = 10` : `? + ${n} = 10`) ? String(10 - n) : null; }
     return null; };
   // The claims a sentence makes with numbers, each worked out again: a sum, a difference, a run of counting (which must go up by one), and
   // a pair that makes a number. Returns the false ones.
@@ -30269,7 +30275,9 @@ const om3tLesson = async (cfg) => {
     const f = falseClaims(`${w.name} ${why}`); if (f.length) return `false: ${f[0]}`;
     if (`${w.name} ${why}`.split(/\s+/).length > 18) return 'too long'; if (!/^[A-Z]/.test(w.name) || !/^[a-z]/.test(why) || !/\.$/.test(why) || /[:;\u2014"]/.test(why)) return 'form';
     if (L.whyNotNamesAnswer(q, c)) return 'names the answer';
-    if (n !== null) { if (w.name.toLowerCase() !== W[n]) return `name ${w.name}`; const asked = numsIn(q.prompt)[0];
+    if (n !== null) { if (w.name.toLowerCase() !== W[n]) return `name ${w.name}`; const asked = numsIn(q.prompt)[0] || numsIn(q.story)[0];
+      if (why === 'is how many were empty before. The new dot fills a space.') return (v.kind === 'tenframe' && n === 10 - v.filled) || 'false'; if (why === 'is how many dots are in the frame now. Count the empty spaces.') return (v.kind === 'tenframe' && n === v.filled + 1) || 'false';
+      if (why === 'is how many dots there were at first. Count the empty spaces.') return (v.kind === 'tenframe' && n === v.filled) || 'false';
       if (/^is only the green dots?\. Count the yellow dots? too\.$/.test(why)) return (v.kind === 'parts' && n === v.a) || 'false';
       if (/^is only the yellow dots?\. Count the green dots? too\.$/.test(why)) return (v.kind === 'parts' && n === v.b) || 'false';
       if (/^is how many \w+ were (?:on|in) the \w+ at first\. More came\.$/.test(why)) return (s.move === 'in' && n === s.a) || 'false';
@@ -30290,8 +30298,9 @@ const om3tLesson = async (cfg) => {
     if (/^\d+ and \d+$/.test(c)) { const [x, y] = c.split(' and ').map(Number); if (w.name !== 'That pair') return `name ${w.name}`; return why === 'makes too many. They do not all fit in the frame.' ? x + y > 10 || 'false' : why === 'makes too few. Some of the frame stays empty.' ? x + y < 10 || 'false' : 'unread'; }
     if (w.name !== c) return `name ${w.name}`;
     if (c === 'More' || c === 'Fewer') { const m = /^would mean some (\w+) (came|went away)\. Listen to the story again\. These (came|went away)\.$/.exec(why); return m ? ((m[2] === 'came') === (c === 'More') && (m[3] === 'came') === (s.move === 'in') && told(q.story).move === s.move) || 'false' : 'unread'; }
-    if (c === 'No') return /^would mean they miss ten\. (?:Count the empty spaces in the frame, and check\.|Look at the frame\. Every space is full\.)$/.test(why) ? (right === 'Yes' && /Every space/.test(why) === (v.filled === 10)) || 'false' : 'unread';
-    if (c === 'Yes') return /^would mean they fill the frame\. \w+ and \w+ make \w+, one (?:too many|short of ten)\.$/.test(why) ? right === 'No' || 'false' : 'unread';
+    // How full a frame is: each wrong word says what it would mean, then sends the child to count the story's own two numbers.
+    const FULL = { 'Not full yet': 'would leave a space empty', 'Just full': 'needs ten dots', 'Too full': 'would mean a dot has no space' };
+    if (FULL[c]) { const m = new RegExp(`^${FULL[c]}\\. Count ${NUM}, then count on ${NUM} more\\.$`).exec(why); const two = numsIn(q.story); return m ? (val(m[1]) === two[0] && val(m[2]) === two[1]) || 'false' : 'unread'; }
     return 'unread'; };
   // A question's first sentence of explanation names its answer.
   const saysAnswer = (q) => { const first = String(q.explain).split(/(?<=\.) /)[0].toLowerCase(); const S = sentence(q.answer); const pair = /^(\d+) and (\d+)$/.exec(q.answer);
@@ -30315,7 +30324,7 @@ const om3tLesson = async (cfg) => {
     bad.push(...[...ways].filter((w) => !on.has(w)).map((w) => `never modeled: ${w}`)); { const w0 = [...ways][0]; const less = linesAsk(ls.filter((l) => !l.say.split(L.SENTENCE_BREAK).some((s) => shape(s.trim()) === w0))); if (less.has(w0)) plants.push('a line taken away'); }
     // 5. The lines.
     const lineBad = (l) => { const out = [...falseClaims(l.say)]; const v = l.show; if (!v) return ['no picture']; const said = new Set(numsIn(l.say)); const need = v.kind === 'letters' ? v.text.match(/\d+/g).map(Number) : v.kind === 'parts' ? [v.a, v.b, v.a + v.b] : v.kind === 'fingers' ? [v.count] : v.kind === 'pair' ? [v.a, v.b].map((h) => h.count || h.filled) : v.kind === 'sum' ? [read(v.show).k, read(v.show).a].filter(Boolean) : [v.filled];
-      for (const n of need) if (!said.has(n)) out.push(`shows ${n}, never said`); if (v.kind === 'letters' && !l.say.toLowerCase().includes(String(L.qq5Aloud(v.text)))) out.push('the number sentence is not said'); return out; };
+      for (const n of need) if (!said.has(n)) out.push(`shows ${n}, never said`); if (v.kind === 'letters' && !l.say.toLowerCase().includes(v.text.replace(/\d+/g, (x) => W[+x]).replace('+', 'plus').replace('\u2212', 'minus').replace('=', 'equals').replace('?', 'a hidden number'))) out.push('the number sentence is not said'); return out; };
     ls.forEach((l, i) => { const w = lineBad(l); if (w.length) bad.push(`line ${i + 1}: ${w[0]}`); }); if (ls.length < 10 || ls.length > 18) bad.push(`${ls.length} lines`); if (!/^Your turn, with a grown-up\b/.test(ls[ls.length - 1].say)) bad.push('no turn with a grown-up');
     for (const [name, i, l] of cfg.linePlants) if (!lineBad({ ...ls[i], ...l }).length) plants.push(name);
     // 6 and 7. The rounds as built.
@@ -30323,13 +30332,20 @@ const om3tLesson = async (cfg) => {
     const habits = cfg.habits.map(([name, fn, lim]) => ({ name, lim, v: pass(fn, rounds) })); bad.push(...habits.filter((h) => h.v > h.lim).map((h) => `${h.name} passes ${pct(h.v)} percent of rounds, over ${pct(h.lim)}`)); if (pass((q) => q.answer, rounds) !== 1) plants.push('the child who knows');
     const twice = (r) => { const ks = r.flatMap((q) => q.aboutWords || []); return new Set(ks).size < ks.length; }; const told2 = rounds.filter(twice).length / rounds.length; if (told2 > cfg.twice) bad.push(`${pct(told2)} percent of rounds ask a fact twice`); if (!twice([rounds[0][0], rounds[0][0]])) plants.push('a fact twice');
     const same = (r) => new Set(r.map((q) => L.questionKey(q))).size < r.length; if (RG.dose.some((r) => r.length !== 15 || same(r))) bad.push(`a triple dose repeats or runs short (${RG.dose.filter((r) => r.length !== 15 || same(r)).length} of ${RG.dose.length})`);
+    // 7, since round one (reader RQ2's M1, fixer FQ2): in a triple dose no bank takes more turns than cfg.most says, and in a bank whose answers
+    // are words no answer comes oftener than cfg.lean says. Making ten's yes or no had keys no other bank could meet, so the echo rule handed it
+    // about ten turns of the fifteen, nine of them answered No. The plant gives that bank keys like those again, and must be over the bound.
+    const doseRead = (RR) => BANKS.map((g) => { const qq = RR.flat().filter((q) => q.genId === g); const words = qq.filter((q) => /^[A-Z][a-z ]+$/.test(q.answer)).map((q) => q.answer); const top = words.length ? Math.max(...[...new Set(words)].map((w) => words.filter((x) => x === w).length)) / words.length : 0; return { g, turns: qq.length / RR.length, top }; });
+    const doseOver = (RR) => doseRead(RR).filter((x) => x.turns > cfg.most || x.top > cfg.lean); bad.push(...doseOver(RG.dose).map((x) => `${x.g} takes ${x.turns.toFixed(1)} turns of a triple dose, one answer ${pct(x.top)} percent of them`));
+    if (cfg.ownKeys) { const [g, own] = cfg.ownKeys; const kept = L.GENERATORS[g]; L.GENERATORS[g] = (rng) => { const q = kept(rng); return own(q) ? { ...q, aboutWords: [`own ${q.story} ${q.prompt}`] } : q; }; try { if (!doseOver(roundsOf(L, cfg.mod, 200).dose).some((x) => x.g === g)) plants.push('keys of its own'); } finally { L.GENERATORS[g] = kept; } }
+    const doseInfo = doseRead(RG.dose).map((x) => `${x.g} ${x.turns.toFixed(1)}${x.top ? ` (${pct(x.top)})` : ''}`).join(', ');
     // 8. The drawings.
     const shown = [...BANKS.flatMap((g) => qs[g].map((q) => q.visual)), ...ls.map((l) => l.show)].filter((v) => v && v.kind === 'sum').map((v) => v.show); for (const s of new Set(shown)) { const p = read(s); const P = L.qq5Parse(s); if (!p || !P || P.first !== p.a || P.k !== p.k || P.there !== p.stay || L.om3Parse(s)) bad.push(`picture ${s}`); else { const n = numsIn(L.qq5Said(s)); if (n[0] !== (p.t === 'dot' ? p.a : p.stay) || (p.k && n[1] !== p.k)) bad.push(`${s} said ${L.qq5Said(s)}`); } }
-    return { bad, plants, habits, read: BANKS.length * 1000, info: `${habits.map((h) => `${h.name} ${pct(h.v)} of ${pct(h.lim)}`).join(', ')}; a fact asked twice in ${pct(told2)} percent of rounds` }; };
+    return { bad, plants, habits, read: BANKS.length * 1000, info: `${habits.map((h) => `${h.name} ${pct(h.v)} of ${pct(h.lim)}`).join(', ')}; a fact asked twice in ${pct(told2)} percent of rounds; turns of a triple dose ${doseInfo}` }; };
   const swap = (q, k, why) => ({ ...q, whyNot: { ...q.whyNot, [k]: { ...q.whyNot[k], why } } }); const wrongs = (q) => q.choices.filter((c) => c !== q.answer); const byWhy = (q, re) => wrongs(q).find((c) => re.test(q.whyNot[c].why));
   // The children who know part of the rule. TO MEASURE in phase two: each bound is a first guess and is set near its reading.
   const num = (q) => q.choices.filter((c) => /^\d+$/.test(c)).map(Number); const big = (q) => (num(q).length ? String(Math.max(...num(q))) : null); const has = (q, n) => (q.choices.includes(String(n)) ? String(n) : q.choices[0]); const pics = (q) => (q.visual && q.visual.kind === 'sum' ? read(q.visual.show) : null);
-  const join = qq5tLesson({ mod: 'joining-and-taking-away', twice: 0.05,   // TO MEASURE
+  const join = qq5tLesson({ mod: 'joining-and-taking-away', twice: 0.05, most: 4, lean: 0.6,   // TO MEASURE
     habits: [
       ['the first button', (q) => q.choices[0], 0.05],
       ['the biggest number, More, the plus', (q) => big(q) || (q.choices.includes('More') ? 'More' : q.choices.find((c) => /\+/.test(c))), 0.15],
@@ -30348,19 +30364,22 @@ const om3tLesson = async (cfg) => {
       ['a false sum', 'kj-join-pic', (q) => ({ ...q, explain: q.explain.replace(/equals \w+\./, 'equals two.') })], ['counting that skips', 'kj-take-pic', (q) => (/one, two, three/.test(q.explain) ? { ...q, explain: q.explain.replace('one, two, three', 'one, three, four') } : null)]],
     linePlants: [['a line with a false sum', 5, { say: 'Four plus three equals eight. The plus sign says the groups join.' }], ['a line over another picture', 3, { show: { kind: 'parts', a: 5, b: 3 } }], ['a line with no picture', 6, { show: null }]] });
   ok(`Joining and taking away holds its rules (pass QQ, engineer KC5): ${join.read} questions, each answer and reason worked out again; ${join.info}`, join.bad.length === 0 && join.plants.length === 0, JSON.stringify({ bad: join.bad.slice(0, 6), missed: join.plants }));
-  const ten = qq5tLesson({ mod: 'making-ten', twice: 0.25,   // TO MEASURE: five facts, and a round of five questions
+  const ten = qq5tLesson({ mod: 'making-ten', twice: 0.25, most: 3, lean: 0.42, ownKeys: ['kn-is-ten', (q) => q.answer !== 'Just full'],   // TO MEASURE: five facts, and a round of five questions; seven banks share fifteen turns
     habits: [
       ['the first button', (q) => q.choices[0], 0.05],
       // Counts the full spaces, or says the number just heard back: right only where five is its own partner.
-      ['the number heard or full', (q) => { const n = q.visual && q.visual.filled !== 10 ? q.visual.filled : (numsIn(`${q.story || ''} ${q.prompt}`).filter((x) => x !== 10)[0]); return num(q).length ? has(q, n) : q.choices.find((c) => c.startsWith(`${n} and `)) || 'Yes'; }, 0.1],
-      ['always yes, and guesses the rest', (q) => (q.choices.includes('Yes') ? 'Yes' : q.choices[1]), 0.08],
-      // Can count empty spaces but knows no pair without a frame to count.
-      ['counts only a frame', (q) => (q.visual && q.visual.filled < 10 && num(q).length ? q.answer : q.choices[0]), 0.15]],
+      ['the number heard or full', (q) => { const n = q.visual && q.visual.filled && q.visual.filled !== 10 ? q.visual.filled : (numsIn(`${q.story || ''} ${q.prompt}`).filter((x) => x !== 10)[0]); return num(q).length ? has(q, n) : q.choices.find((c) => c.startsWith(`${n} and `)) || 'Just full'; }, 0.1],
+      ['always just full, and the smallest number', (q) => (num(q).length ? String(Math.min(...num(q))) : q.choices.includes('Just full') ? 'Just full' : q.choices[1]), 0.08],
+      // Counts the empty spaces drawn, whatever the story says came, and knows no pair without a frame to count.
+      ['counts only a frame', (q) => (q.visual && q.visual.filled < 10 && num(q).length ? has(q, 10 - q.visual.filled) : q.choices[0]), 0.15]],
     plants: [['another frame', 'kn-frame', (q) => ({ ...q, visual: { ...q.visual, filled: (q.visual.filled % 9) + 1 } })], ['another number asked', 'kn-partner', (q) => ({ ...q, prompt: q.prompt.replace(/with \w+/, (w) => (w === 'with four' ? 'with three' : 'with four')) })],
       ['two pairs of ten', 'kn-two-ways', (q) => ({ ...q, choices: [q.answer, '10 and 0'] })], ['one more goes', 'kn-take-from-ten', (q) => ({ ...q, answer: String(+q.answer - 1) })],
-      ['yes for no', 'kn-is-ten', (q) => (q.answer === 'No' ? { ...q, answer: 'Yes' } : null)], ['a false sum', 'kn-partner', (q) => { const c = wrongs(q)[0]; return swap(q, c, q.whyNot[c].why.replace(/make \w+,/, 'make thirteen,')); }],
+      ['full for short', 'kn-is-ten', (q) => (q.answer === 'Not full yet' ? { ...q, answer: 'Just full' } : null)], ['another number that comes', 'kn-is-ten', (q) => { const c = wrongs(q)[0]; return swap(q, c, q.whyNot[c].why.replace(/on \w+ more/, 'on twelve more')); }],
+      ['the spaces before', 'kn-one-more-in', (q) => ({ ...q, answer: String(10 - q.visual.filled) })], ['at first for now', 'kn-one-more-in', (q) => { const c = byWhy(q, /empty before/); return swap(q, c, 'is how many dots are in the frame now. Count the empty spaces.'); }],
+      ['another number printed', 'kn-hidden-number', (q) => ({ ...q, visual: { ...q.visual, text: q.visual.text.replace(/^\d+ \+ \?|\? \+ \d+/, '12 + ?') } })], ['another sum explained', 'kn-hidden-number', (q) => ({ ...q, explain: q.explain.replace('equals ten', 'equals nine') })],
+      ['a false sum', 'kn-partner', (q) => { const c = wrongs(q)[0]; return swap(q, c, q.whyNot[c].why.replace(/make \w+,/, 'make thirteen,')); }],
       ['full for empty', 'kn-frame', (q) => { const c = byWhy(q, /are full/); const o = byWhy(q, /too/); return c && o ? swap(q, o, q.whyNot[c].why) : null; }], ['too few for too many', 'kn-two-ways', (q) => { const c = byWhy(q, /too many/); return c ? swap(q, c, 'makes too few. Some of the frame stays empty.') : null; }],
-      ['one short for one too many', 'kn-is-ten', (q) => (/one too many/.test(q.explain) ? swap(q, 'Yes', q.whyNot.Yes.why.replace('one too many', 'one short of ten')) : null)]],
+      ['one short for one too many', 'kn-is-ten', (q) => (/one too many/.test(q.explain) ? { ...q, explain: q.explain.replace('one too many', 'one short of ten') } : null)]],
     linePlants: [['a false pair', 3, { say: 'One and eight are partners. Two and eight are partners.' }], ['a line over another frame', 1, { show: { kind: 'tenframe', filled: 6 } }], ['a line with no picture', 6, { show: null }]] });
   ok(`Making ten holds its rules (pass QQ, engineer KC5): ${ten.read} questions, each answer and reason worked out again; ${ten.info}`, ten.bad.length === 0 && ten.plants.length === 0, JSON.stringify({ bad: ten.bad.slice(0, 6), missed: ten.plants }));
   // The drawing is reached before pre-K 4's, whose reader knows none of its tokens; a tapped number sentence is said in words; and a token out

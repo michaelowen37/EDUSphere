@@ -14660,9 +14660,11 @@ function PREK_MODULES() { return [
         'Little muscles move our hands. When we use them a little every day, they get stronger. Muscles need rest, too.'],
       keyIdea: 'One hand works, and the other hand holds. Hands get stronger when we use them a little every day.',
       example: { kind: 'handy', show: 'jarheld', caption: 'One hand twists the lid, and the other hand holds the jar.' },
-      // P315 paints Marek and his grandma opening a big jar, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing
+      // P315 paints Marek and his grandma with the line's four things, his hands in the play dough and the jar, the coat and the paper beside
+      // him, on the first line (docs/ART-REQUESTS.md; until round one of pass PP it painted him opening the jar, the last picture of the lesson's
+      // story, with no coat and no paper). Until it is painted, the line's drawing
       // of the four things shows.
-      pictures: [{ serial: 'P315', alt: 'A small boy with light-auburn hair falling in a soft wave over one eyebrow and fair skin with rosy cheeks in an olive-green shirt, sitting at a wooden kitchen table with one hand around a big clear jar and the other hand on top of its wide orange lid, his grandma sitting right beside him with her hands folded, a woman with white hair in a neat crown braid and fair skin in a lavender cardigan, a big lump of blue play dough on a tray near them, both looking at the jar and smiling', step: 0 }],
+      pictures: [{ serial: 'P315', alt: 'A small boy with light-auburn hair falling in a soft wave over one eyebrow and fair skin with rosy cheeks in an olive-green shirt, sitting at a wooden kitchen table and pressing both hands into a big lump of blue play dough on a tray, a big clear jar with a wide orange lid, one sheet of white paper and a folded blue coat with a zipper on the table beside him, his grandma sitting right beside him with her hands folded, a woman with white hair in a neat crown braid and fair skin in a lavender cardigan, both looking at the play dough and smiling', step: 0 }],
       script: [
         { say: 'Marek and his grandma have a jar, a coat, some paper and play dough. There is so much to do! What will his hands do?', show: { kind: 'handy', show: 'row.jar.coat.sheet.dough' } },
         { say: 'This is a squeeze. The whole hand closes on the play dough, and squish! Look, it leaves finger dents. Squeeze a wet sponge, and the water runs out!', show: { kind: 'handy', show: 'row.squeeze.dent' } },

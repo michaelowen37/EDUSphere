@@ -49,6 +49,7 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'tryit',   // since pass OO (engineer EA3): a try, a thing in the tub of water or a thing alone, on an answer tile
   'place',   // since pass OO (engineer EC3): a place at school, land or water, a model, a landmark, a room's photo or its map, on an answer tile
   'fix',   // since pass OO (engineer EB4): a problem, a thing to try, a bridge, a change or a step, on an answer tile
+  'friendart', 'learntool',   // since pass PP (engineer PA3): a friend's art, a hand or a friend by it, and a tool or a thing people did not make, on an answer tile
   'folk',   // since pass OO (engineer EC1): a person, a picture of two people, or a family's food, music, clothes or day, on an answer tile
   'move'];   // since pass ON (engineer E1): a thing still or moving, pushed, pulled or stopped far or close, on an answer tile
 const BAR = 0.95;

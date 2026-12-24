@@ -14822,6 +14822,11 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Look at our friends' art's, Ask about the art's and Tools that help us learn's coloring pages (pass PP, engineer PA3): two friends' pictures and a
+  // finger near them, an easel with a line and a circle, and three tools with no screen beside one that has one.
+  'look-at-our-art': ['D418', 'Two pictures side by side on a wall, a sun and a boat in one and a cat and a tree in the other, a hand below them with one finger pointing up near them, drawn as an outline to color'],
+  'ask-about-the-art': ['D419', 'A wooden easel with a big picture on it, one long wavy line across the top and one big round circle below it, and one fat paintbrush resting on the ledge, drawn as an outline to color'],
+  'tools-that-help-us-learn': ['D420', 'An open picture book with a sun and a tree on its pages, a plain ruler, one fat crayon and a tablet with a blank screen, all on a table, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

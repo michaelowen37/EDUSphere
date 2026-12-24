@@ -17635,7 +17635,7 @@ function COUNTING_MODULES() { return [
         { say: 'Another way to measure is height. Height is how tall a tower stands. Which tower is taller? Both stand on the floor, and the orange tower reaches higher, so it is taller.', show: { kind: 'lay', show: 'v.4.7.0.0' } },
         { say: 'Now the blue tower stands on a box. The box lifts it up, so it reaches higher. Is it taller? No, because the box is not part of the tower.', show: { kind: 'lay', show: 'v.4.6.3.0' } },
         { say: 'Take the box away, so both towers stand on the floor. The orange tower is taller, and the blue tower is shorter.', show: { kind: 'lay', show: 'v.4.6.0.0' } },
-        { say: 'Omar asks how long the ribbon is. What does he want to find out? Its length. Then he asks how tall the tower is. That asks about its height. We can measure both of those.', show: { kind: 'pair', a: { kind: 'lay', show: 'h.7' }, b: { kind: 'lay', show: 'v.5' } } },
+        { say: 'Omar asks how long the ribbon is. What does he want to find out? Its length. Then he asks how tall the tower is. That asks about its height. We can measure both of those.', show: { kind: 'pair', full: true, a: { kind: 'lay', show: 'h.7' }, b: { kind: 'lay', show: 'v.5' } } },
         { say: 'What color is the ribbon? That is a good question too, but a color is not a size, so we do not measure it.', show: { kind: 'lay', show: 'h.6' } },
         { say: 'Your turn. Find two ribbons or two strings with a grown-up. Start them at the same place, and say which one is longer and how you know.', show: { kind: 'lay', show: 'h.8.6.0.0' } },
       ],
@@ -17731,7 +17731,7 @@ function COUNTING_MODULES() { return [
       pictures: [{ serial: 'P23', alt: 'A circle drawn on paper beside a real ball', step: 0 }],
       script: [
         { say: 'A circle is flat, like a drawing on paper. A ball is a solid shape, a thing you can pick up and hold.', show: { kind: 'pair', a: { kind: 'shape', name: 'circle' }, b: { kind: 'solid', name: 'sphere' } } },
-        { say: 'This ball is a sphere. It is round all over, with no flat part, so it rolls every way and never stacks. A beach ball is a sphere too.', show: { kind: 'pair', a: { kind: 'real', show: ['ball', 'beachball'] }, b: { kind: 'solid', name: 'sphere' } } },
+        { say: 'This ball is a sphere. It is round all over, with no flat part, so it rolls every way and never stacks. A beach ball is a sphere too.', show: { kind: 'row', items: [{ kind: 'real', show: ['ball'] }, { kind: 'solid', name: 'sphere' }, { kind: 'real', show: ['beachball'] }] } },
         { say: 'This block is a cube. Every side of it is a flat square, so it stacks and slides, but it does not roll.', show: { kind: 'pair', a: { kind: 'real', show: ['block'] }, b: { kind: 'solid', name: 'cube' } } },
         { say: 'This can is a cylinder. It has a curved side and two flat circles, one at each end. It rolls on its side, and it stacks on its end.', show: { kind: 'pair', a: { kind: 'real', show: ['can'] }, b: { kind: 'solid', name: 'cylinder' } } },
         { say: 'This play cone is shaped like a cone. A cone has a point at one end and a flat circle at the other. On its side, it rolls around in a circle.', show: { kind: 'pair', a: { kind: 'real', show: ['playcone'] }, b: { kind: 'solid', name: 'cone' } } },
@@ -56447,9 +56447,10 @@ Object.assign(GENERATORS, {
   // from the counts, never typed by hand. Explanations give the counting reason in the lesson's own words.
   // ---------------------------------------------------------------------------------------------------------------
   // What is this coin called? A penny or a nickel stands alone, told by its color and its edge; a nickel, a dime or a quarter stands beside a
-  // penny, which shows its size (qq2Shown, above).
+  // penny, which shows its size (qq2Shown, above). Beside a penny the dime and the quarter come twice as often as the nickel, which also
+  // stands alone (pass QQ, test fixer U2: the nickel was the answer in 41 of 100).
   'kc-name-coin': (rng) => {
-    const paired = rng() < 0.6; const coin = pick(rng, paired ? ['nickel', 'dime', 'quarter'] : ['penny', 'nickel']); const prompt = paired ? 'What is the silver colored coin called?' : pick(rng, ['What is this coin called?', 'Which coin is this?']); const choices = shuffle(rng, QQ2_COINS.map((c) => `A ${c}`)); const answer = `A ${coin}`;
+    const paired = rng() < 0.6; const coin = pick(rng, paired ? ['nickel', 'dime', 'dime', 'quarter', 'quarter'] : ['penny', 'nickel']); const prompt = paired ? 'What is the silver colored coin called?' : pick(rng, ['What is this coin called?', 'Which coin is this?']); const choices = shuffle(rng, QQ2_COINS.map((c) => `A ${c}`)); const answer = `A ${coin}`;
     return { type: 'choice', story: null, prompt, choices, answer, aboutWords: qq2CoinKey(coin), explain: `${paired ? 'The silver colored coin' : 'This'} is a ${coin}. ${QQ2_COIN_LOOK[coin]}`, visual: qq2Shown(coin, paired), explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: String(c), why: qq2CoinWhy(String(c).replace('A ', ''), coin, paired) })) };
   },
@@ -56526,9 +56527,10 @@ Object.assign(GENERATORS, {
       explain: same ? `Both rows have ${countWords(mine)} pictures, so they are the same.` : `There are ${qq8Pics(counts[win], rows[win].shape)} and ${qq8Pics(counts[1 - win], rows[1 - win].shape)}, so there are more ${rows[win].shape}s.`,
       whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: 'The same', why: 'would mean each row has the same number of pictures. Count each row.' } : { name: `The ${rows[c === call(0) ? 0 : 1].shape} row`, why: why(c === call(0) ? 0 : 1) })) }; },
   // How many fewer, or how many more, of two rows among three. The rows' own numbers stand among the choices, so a child who counts a row meets
-  // the reason for it. More is asked only of rows three or four apart, since pre-K 4 asks it of rows one and two apart.
+  // the reason for it. More is asked only of rows three or four apart, since pre-K 4 asks it of rows one and two apart. How far apart the two
+  // rows stand is picked first, then the rows (pass QQ, test fixer U2): rows picked first stood one apart in 42 of 100.
   'kg-how-many': (rng) => { const set = pick(rng, QQ8_SETS); const icons = shuffle(rng, [...set.icons]); const counts = distinctCounts(rng, 3, 6, randInt(rng, 1, 6)); const rows = icons.map((icon, i) => ({ icon, count: counts[i] })); const pairs = [[0, 1], [0, 2], [1, 2]].map((p) => p.map((i) => rows[i]).sort((x, y) => y.count - x.count)).filter(([x, y]) => x.count - y.count <= 4);
-    const [big, small] = pick(rng, pairs); const third = rows.find((r) => r !== big && r !== small); const diff = big.count - small.count; const more = diff >= 3 && rng() < 0.5; const many = (r) => set.names[r.icon][1];
+    const apart = pick(rng, [...new Set(pairs.map(([x, y]) => x.count - y.count))]); const [big, small] = pick(rng, pairs.filter(([x, y]) => x.count - y.count === apart)); const third = rows.find((r) => r !== big && r !== small); const diff = big.count - small.count; const more = diff >= 3 && rng() < 0.5; const many = (r) => set.names[r.icon][1];
     const near = [...new Set([big.count, small.count, third.count, ...shuffle(rng, [1, 2, 3, 4, 5, 6])])].filter((x) => x !== diff).slice(0, 3); const choices = shuffle(rng, [diff, ...near].map(String));
     return { type: 'choice', story: null, prompt: more ? `Look at this graph. How many more ${many(big)} than ${many(small)} are there?` : `Look at this graph. How many fewer ${many(small)} than ${many(big)} are there?`, choices, answer: String(diff), visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
       explain: `Match them, one ${set.names[small.icon][0]} with one ${set.names[big.icon][0]}. ${capFirst(countWords(diff))} ${diff === 1 ? `${set.names[big.icon][0]} has` : `${many(big)} have`} no partner, so there ${diff === 1 ? 'is' : 'are'} ${countWords(diff)} ${more ? 'more' : 'fewer'}.`,

@@ -8206,6 +8206,60 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.3 (exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.), in part, since the lesson teaches looking at a friend\'s picture slowly from one side to the other, pointing near the art without touching it, and saying one thing we see, and asks the child what is in a friend\'s picture, what else is on the other side, which picture a friend is looking at, which hand points near the art and which one touches it, and yes or no about a picture and a hand, with a turn of the child\'s own to look at a picture someone made with a grown-up, point near it and say one thing in it, while the curiosity in a friend\'s art and the attention to it are the child\'s own, which the app cannot see (EARMARKS E12).'],
     generators: ['p3-ourart-see', 'p3-ourart-which', 'p3-ourart-else', 'p3-ourart-hand', 'p3-ourart-yesno'],
   },
+  // Sing and shake (pass PP, engineer PB1; TEA's 2027 recommendations, PK3 VIII.B.1, in part; the lead's brief, engineer PB1's words). In
+  // plain terms: what you do makes the sound. A child shakes a shaker, taps a drum, rings a bell or sings with a voice, and each goes its own
+  // way, rattle, boom, ding or la; and when the leader's hand goes up, everyone stops and it is quiet. The sounds are said in words the voice
+  // reads and never played as a clip. Each instrument is drawn in two looks, so a child knows a drum by how it is played and not by its color,
+  // and since a bell makes its sound when it is shaken too, no question sets the bell beside the shaker and asks what we shake. The shaker is
+  // a shut one, never a cup of beans to make at home (small things a child can choke on), and the turn taps an empty box. No song is named,
+  // and the turn asks each child to move the way that child's own body likes to move. Dimitri, a new name in the early years, plays with his
+  // teacher (P302, on the first line). Line 17, the turn, shows no picture; every other line shows what it names, drawn by PP4Music in src/ui.jsx.
+  {
+    id: 'sing-and-shake',
+    skill: 'Music',
+    order: 63,
+    requiresWhy: 'Sing and shake names each instrument and shows every way to play it, and to stop, that its questions use in its own lines, so it needs no lesson first.',
+    title: 'Sing and shake',
+    tagline: 'Rattle, boom, ding and la!',
+    lesson: {
+      paragraphs: ['Music can come from a thing we play, or from our own voice. We shake a shaker, tap a drum and ring a bell, and each one makes its own sound.',
+        'A singer makes music with a voice, la, la, la! No shaker and no drum is needed for that.',
+        'Watch the teacher. When she plays, we play too. When she holds one hand up, we stop and hold still, and the room gets quiet.'],
+      keyIdea: 'We shake a shaker, tap a drum, ring a bell and sing with a voice. When the teacher holds one hand up, we all stop.',
+      example: { kind: 'music', show: 'play.shaker', caption: 'Dimitri shakes the shaker, and it goes rattle, rattle.' },
+      // P302 paints Dimitri with the shaker and his teacher with the drum, on the first line, which names them (docs/ART-REQUESTS.md). Until it
+      // is painted, the line's drawing of the shaker, the drum and the singer shows.
+      pictures: [{ serial: 'P302', alt: 'A small boy with dark brown hair in loose curls over his ears and light olive skin in a marigold-yellow t-shirt, sitting on a round classroom rug and shaking one big red shaker with a wooden handle, singing with his mouth open wide, his teacher sitting right beside him and tapping one wide blue drum with both hands, a woman with gray hair in a thick side braid and medium brown skin in a plum-purple blouse, both smiling', step: 0 }],
+      script: [
+        { say: 'Dimitri and his teacher make music together! He has a shaker, and she has a drum. Music can come from a thing we play, or from our own voice when we sing.', show: { kind: 'music', show: 'shaker+drum+voice' } },
+        // The four ways to make a sound, one a line.
+        { say: 'Here is a shaker. We shake it, and it goes rattle, rattle! It is shut tight, and the bits inside bump around.', show: { kind: 'music', show: 'play.shaker' } },
+        { say: 'This is a drum. We tap it with our hands, and it goes boom, boom!', show: { kind: 'music', show: 'play.drum' } },
+        { say: 'Look at the bell, with its long handle. We hold the handle and ring it, and it goes ding, ding!', show: { kind: 'music', show: 'play.bell' } },
+        { say: 'Your voice makes music too! When Dimitri sings, his mouth is open wide, and out comes la, la, la.', show: { kind: 'music', show: 'play.voice' } },
+        // The which kind, each of its four ways of asking.
+        { say: 'Which one do we shake? The shaker, because the bits inside bump around when we shake it! Which one is singing? The singer, with a mouth that is open wide.', show: { kind: 'music', show: 'shaker+drum+voice' } },
+        { say: 'Which one do we tap with our hands? The drum! Which one do we ring? The bell, because we hold its handle and ring it.', show: { kind: 'music', show: 'drum+bell' } },
+        // The how kind, over the second look of each instrument.
+        { say: 'This shaker looks different, and it is still a shaker. How do we play this? Shake it, and it goes rattle, rattle!', show: { kind: 'music', show: 'shaker.b' } },
+        { say: 'Next comes a tall drum, standing up on the floor. How do we play this? Tap it with both hands, and hear it go boom, boom!', show: { kind: 'music', show: 'drum.b' } },
+        { say: 'How do we play this? Ring it! It is a blue bell with a round handle, and it still goes ding, ding.', show: { kind: 'music', show: 'bell.b' } },
+        // The sound kind, both ways of asking.
+        { say: 'Listen. Boom, boom! Which one made that sound? The drum did, because we tapped it. The bell goes ding, ding, and the shaker goes rattle, rattle.', show: { kind: 'music', show: 'drum+bell+shaker' } },
+        { say: 'Which one goes la, la, la? The singer does! A voice can sing la, la, la, and a bell cannot.', show: { kind: 'music', show: 'voice.b+bell' } },
+        // The leader kind: play, and stop.
+        { say: 'Now watch the teacher. She plays her drum, so what do we do now? We play too, and Dimitri shakes his shaker!', show: { kind: 'music', show: 'lead.go+play.shaker' } },
+        { say: 'The teacher holds one hand up. What do we do now? We stop, so the bell stays still and our mouths are shut too.', show: { kind: 'music', show: 'lead.stop+still.bell+still.voice' } },
+        // The yes or no kind, each of its ways.
+        { say: 'Is the drum quiet? Yes, because two hands rest on it, nice and still. Is the shaker making a sound? No, because nobody shakes it or picks it up!', show: { kind: 'music', show: 'still.drum+still.shaker' } },
+        { say: 'Is Dimitri singing? Yes, his mouth is open wide, and out comes la, la, la! Is Dimitri quiet? No!', show: { kind: 'music', show: 'play.voice' } },
+        { say: 'Now you try, with your grown-up beside you. Tap an empty box like a drum, and sing la, la, la! When your grown-up holds one hand up, stop and hold still. You can clap, hum, wave or nod along, any way your own body likes to move.', show: null },
+        { say: 'We shake the shaker, tap the drum, ring the bell and sing! Then the teacher holds one hand up, and we all stop.', show: { kind: 'music', show: 'shaker+drum+bell' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.B.1 (participates in adult-led music activities by singing or playing simple instruments with support.), in part, since the lesson teaches how four simple ways to make music sound, shaking a shaker, tapping a drum, ringing a bell and singing with a voice, and playing when the leader plays and stopping when the leader holds one hand up, and asks the child which one we shake, tap or ring and which one is singing, how we play each one, which one made a sound said in words, what we do when the leader gives a sign, and yes or no about whether each is making a sound or is quiet, with a turn of the child\'s own to tap a box, sing and stop with a grown-up, while the child\'s own singing and playing in a music activity is the child\'s own, which the app cannot hear or see (EARMARKS E12).'],
+    generators: ['p3-music-which', 'p3-music-do', 'p3-music-sound', 'p3-music-lead', 'p3-music-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -13794,6 +13848,62 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) X.A.1 (explores how digital and non-digital technology helps people learn and solve problems with adult support.), in part, since the lesson teaches that people made tools with a screen and tools with no screen to help us do a job, what seven of them do, that we think of the job and then pick the tool, and that a grown-up helps with a tool that has a screen, and asks the child which tool helps with a job, which one has a screen and which one has none, which one a grown-up helps with, what a tool helps us do, which one people made, and yes or no about power and a job, with a turn of the child\'s own to pick a tool for a job and use it with a grown-up, while the exploring itself, with a real tool and a grown-up\'s support, is the child\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-learntool-job', 'p4-learntool-screen', 'p4-learntool-does', 'p4-learntool-made', 'p4-learntool-yesno'],
+  },
+  // Copy the beat (pass PP, engineer PB1; TEA's 2027 recommendations, PK4 VIII.B.1, in part; the lead's brief, engineer PB1's words). In plain
+  // terms: a row of pictures can hold a little piece of music. Read it from left to right, each picture is one sound, a clap, a tap on a drum
+  // or a shake, so a child can copy music that is seen as well as music that is heard: hear it, say it, do it. Clap the beats claps the beats
+  // in one word, and kindergarten's Beat and sound calls those claps the word's rhythm and says a steady beat is the same every time; line 16
+  // says the bridge in kindergarten's own words, and line 15 says a steady beat. A row is always three sounds, said in words the voice reads,
+  // so no child has to tell a loud sound from a soft one, and four of the five kinds of question show the row itself for a child who does not
+  // hear it. A copy that does not match is met kindly (not yet), and the turn asks for a nod, a stomp or a blink as gladly as for a clap.
+  // Xiomara, a new name in the early years, copies her teacher and then leads (P303, on the first line). Line 17, the turn, shows no picture;
+  // every other line shows what it names, drawn by PP4Music in src/ui.jsx.
+  {
+    id: 'copy-the-beat',
+    skill: 'Music',
+    order: 72,
+    requiresWhy: 'Copy the beat says every sound and shows how to read a row of them in its own lines, so it needs no lesson first.',
+    title: 'Copy the beat',
+    tagline: 'Hear it, say it, do it',
+    lesson: {
+      paragraphs: ['One person goes first, and everyone listens. Then we copy the same sounds in the same order.',
+        'A row of pictures can hold the music for us. Each picture is one sound, and we read the row from left to right. Clap, clap, tap!',
+        'Is a copy the same? Look at the first ones, then the second ones, and then the last ones. If they all match, the two rows are the same.',
+        'Keep the sounds even, like a steady beat.'],
+      keyIdea: 'Hear it, say it, do it. A copy has the same sounds in the same order.',
+      example: { kind: 'music', show: 'row.cct', caption: 'Clap, clap, tap. We read a row from left to right.' },
+      // P303 paints Xiomara clapping and her teacher tapping a drum, on the first line, which names them (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of a clap and a tap on a drum shows.
+      pictures: [{ serial: 'P303', alt: 'A small girl with thick black hair in two long ropes twisted from her temples and warm brown skin in a turquoise t-shirt, standing on a classroom rug and clapping her hands together in front of her, looking up at her teacher, her teacher kneeling right beside her and tapping one round orange drum with one hand, a man with a shaved head, a short gray beard and dark brown skin in a cream-colored sweater, both smiling', step: 0 }],
+      script: [
+        { say: 'Xiomara and her teacher make music with claps, and with taps on a drum. Her teacher goes first, and then Xiomara copies the same sounds!', show: { kind: 'music', show: 'clap+tap' } },
+        { say: 'Here are three sounds we can make. We clap our hands, we tap a drum, and we shake a shaker.', show: { kind: 'music', show: 'clap+tap+shake' } },
+        // The row kind and the say kind, each in its bank's own words, with the first set of rows.
+        { say: 'Listen. Clap, clap, tap. This row shows the same thing, and each picture is one sound.', show: { kind: 'music', show: 'row.cct' } },
+        { say: 'We read a row from left to right, the way we read a book. What does this row say? Clap, tap, clap!', show: { kind: 'music', show: 'row.ctc' } },
+        { say: 'Now hear this one, and look for the row that fits. Tap, clap, clap. Which row shows it? This one, because it has a tap first!', show: { kind: 'music', show: 'row.tcc' } },
+        // The other nine rows, each said whole.
+        { say: 'The top row says tap, tap, shake. Under it comes tap, shake, tap, and the last row has the shake first. Shake, tap, tap.', show: { kind: 'music', show: 'row.tts+row.tst+row.stt' } },
+        { say: 'Now look at rows that use all three sounds. Clap, tap, shake. The tap and the shake trade places in the next one, so it says clap, shake, tap. This last row has a tap first, and it says tap, clap, shake.', show: { kind: 'music', show: 'row.cts+row.cst+row.tcs' } },
+        { say: 'This top row says tap, shake, clap. What does the next row say? Shake, clap, tap! Down at the bottom we read shake, tap, clap.', show: { kind: 'music', show: 'row.tsc+row.sct+row.stc' } },
+        // The place kind, both ends.
+        { say: 'Clap, tap, shake. What comes first? The clap comes first, since we start on the left side. What comes last? The shake, at the very end of the row. The tap comes second, in the middle.', show: { kind: 'music', show: 'row.cts' } },
+        // The next kind, the second one and the last one.
+        { say: 'Xiomara copies her teacher. The teacher\'s row is on top, and Xiomara\'s row is under it. What does she play next? The tap, because the teacher\'s second one is a tap!', show: { kind: 'music', show: 'gap.ctc.1' } },
+        { say: 'What does she play next? The shake! The teacher\'s last one is a shake, so that is the one she needs at the end of her row.', show: { kind: 'music', show: 'gap.tts.2' } },
+        // The yes or no kind, both ways, over a copy that matches and one that does not yet.
+        { say: 'Did Xiomara copy it? Yes! Both rows say clap, clap, tap, so the two rows are the same.', show: { kind: 'music', show: 'two.cct.cct' } },
+        { say: 'Look at these two rows, one picture at a time. Is Xiomara\'s row different? Yes, because the last ones do not match. The teacher has a shake there, and Xiomara has a tap.', show: { kind: 'music', show: 'two.cts.ctt' } },
+        { say: 'Did Xiomara copy it? No, not yet, and that is all right! She looks at the teacher\'s row one more time, and then she tries again.', show: { kind: 'music', show: 'two.cts.ctt' } },
+        { say: 'Now Xiomara is the leader, and she keeps her sounds even, like a steady beat. Shake, tap, clap! Her teacher copies her.', show: { kind: 'music', show: 'row.stc' } },
+        // The bridge between a word's beats and music's rhythm, in kindergarten's own words (Beat and sound).
+        { say: 'In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', show: { kind: 'pic', name: 'rabbit' } },
+        { say: 'Now you try, with your grown-up right beside you. Your grown-up makes three sounds in a row, and you copy them in the same order. Then you go first! Use your hands, your feet, your head or your voice, any way your own body likes to move.', show: null },
+        { say: 'Hear it, say it, do it! Clap, clap, tap goes the row, and clap, clap, tap goes the copy, in the same order.', show: { kind: 'music', show: 'row.cct' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.B.1 (participates in adult or student-led music activities including singing, playing musical instruments, and replicating rhythmic patterns.), in part, since the lesson teaches that a copy has the same sounds in the same order, over patterns of three claps, taps on a drum and shakes that a teacher and then a student lead, each said in words and shown as a row of pictures read from left to right, and that the claps of a word\'s beats are its rhythm, and asks the child which row shows a pattern that was said, what a row says, what comes first and last, what comes next in a copy, and yes or no about whether a copy is the same or different, with a turn of the child\'s own to copy a grown-up\'s three sounds and then to lead, while the child\'s own singing, playing of instruments and replicating of rhythms is the child\'s own, which the app cannot hear or see (EARMARKS E13).'],
+    generators: ['p4-beat-row', 'p4-beat-say', 'p4-beat-place', 'p4-beat-next', 'p4-beat-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -50630,6 +50740,138 @@ Object.assign(GENERATORS, {
   'p4-askart-like': (rng) => pp3Like4(rng), 'p4-askart-words': (rng) => pp3Words4(rng), 'p4-askart-ask': (rng) => pp3Wonder4(rng), 'p4-askart-who': (rng) => pp3Who4(rng), 'p4-askart-yesno': (rng) => pp3YesNo4(rng),
   'p4-learntool-job': (rng) => pp3Job4(rng), 'p4-learntool-screen': (rng) => pp3Screen4(rng), 'p4-learntool-does': (rng) => pp3Does4(rng), 'p4-learntool-made': (rng) => pp3Made4(rng), 'p4-learntool-yesno': (rng) => pp3YesNoTool(rng),
 });
+// ---- Music (pass PP, engineer PB1: Sing and shake, pre-K 3, and Copy the beat, pre-K 4; TEA's 2027 recommendations, VIII.B.1 at both ages;
+// the lead's brief, engineer PB1's words). In plain terms: four ways to make a sound, shake a shaker, tap a drum, ring a bell and sing with a
+// voice, each drawn in two looks so a child knows it by how it is played and not by its color; Dimitri playing one of them, or holding still;
+// the teacher playing her drum, which means we play too, or holding one hand up, which means we stop; and three things to do, a clap, a tap on
+// a drum and a shake, set three in a row, so a row of pictures holds a little piece of music a child can read and copy. Every picture is a
+// list of pieces laid out here, the screen (PP4Music in src/ui.jsx) only drawing what the list says, and every answer is read from the tables
+// below, never written per question. A token names a picture (music:drum, music:play.drum); a row is three letters, c for a clap, t for a tap
+// and s for a shake (music:row.cct); two rows, the teacher's over Xiomara's, are music:two.cct.ctc; and music:gap.cct.1 is the teacher's row
+// over Xiomara's copy with one sound done and the next one to come. A lesson line can set two or three pictures together with a plus, side by
+// side, or rows one under another. A sound is always said in words the voice reads (boom, boom), never played as a clip, and what a
+// question asks can always be read from a picture or a printed word, so a child who cannot hear it can still answer.
+export const PP4_MAKERS = {
+  shaker: { name: 'shaker', act: 'Shake it', sound: 'rattle, rattle', is: 'is for shaking', want: 'one to shake', ask: 'Which one do we shake?', say: 'The shaker. We shake it, and the bits inside bump around.', does: 'a hand shakes it', rests: 'nobody shakes it' },
+  drum: { name: 'drum', act: 'Tap it', sound: 'boom, boom', is: 'is for tapping', want: 'one to tap', ask: 'Which one do we tap with our hands?', say: 'The drum. We tap it with our hands.', does: 'two hands tap it', rests: 'two hands rest on it' },
+  bell: { name: 'bell', act: 'Ring it', sound: 'ding, ding', is: 'is for ringing', want: 'one to ring', ask: 'Which one do we ring?', say: 'The bell. We hold the handle and ring it.', does: 'a hand rings it', rests: 'nobody rings it' },
+  voice: { name: 'singer', act: null, sound: 'la, la, la', is: 'is singing', want: null, ask: 'Which one is singing?', say: 'The singer. The mouth is open wide, and a voice comes out.', does: 'his mouth is open wide', rests: 'his mouth is shut' },
+};
+const PP4_TOOLS = ['shaker', 'drum', 'bell']; const PP4_ALL = [...PP4_TOOLS, 'voice'];
+export const PP4_DO = { c: 'clap', t: 'tap', s: 'shake' };
+const pp4Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const PP4_SCENES = {
+  ...Object.fromEntries(PP4_ALL.flatMap((m) => [['', 'a'], ['.b', 'b']].map(([end, look]) => [`${m}${end}`, { back: 'plain', pieces: [{ what: 'maker', of: m, look, at: [50, 50] }] }]))),
+  ...Object.fromEntries(PP4_ALL.flatMap((m) => [['play', true], ['still', false]].map(([k, play]) => [`${k}.${m}`, { back: 'room', pieces: [{ what: 'person', who: 'dimitri', of: m, play }] }]))),
+  'lead.go': { back: 'room', pieces: [{ what: 'person', who: 'teacher', of: 'drum', play: true }] }, 'lead.stop': { back: 'room', pieces: [{ what: 'person', who: 'teacher', of: 'drum', play: false, up: true }] },
+  ...Object.fromEntries(Object.values(PP4_DO).map((d) => [d, { back: 'plain', pieces: [{ what: 'do', of: d, at: [50, 50] }] }])),
+};
+// A row's three sounds from its letters, or null for letters that are not three of ours.
+const pp4Beats = (p) => (/^[cts]{3}$/.test(String(p)) ? String(p).split('').map((x) => PP4_DO[x]) : null);
+const pp4Boxes = (beats, x, y, done = 3) => beats.map((of, i) => (i < done ? { what: 'do', of, at: [x + 50 + 100 * i, y + 50] } : { what: 'blank', now: i === done, at: [x + 50 + 100 * i, y + 50] }));
+// One picture laid out: its width, its height and its pieces, or null for a token the screen does not draw.
+const pp4One = (t) => { if (pp4Is(PP4_SCENES, t)) return { w: 100, h: 100, ...PP4_SCENES[t] }; let m;
+  if ((m = /^row\.([cts]{3})$/.exec(t))) return { w: 300, h: 100, back: 'plain', row: true, pieces: pp4Boxes(pp4Beats(m[1]), 0, 0) };
+  const two = (top, under) => ({ w: 390, h: 206, back: 'plain', row: true, two: true, pieces: [{ what: 'who', who: 'teacherb', at: [44, 50] }, ...pp4Boxes(top, 90, 0), { what: 'who', who: 'xiomara', at: [44, 156] }, ...under] });
+  if ((m = /^two\.([cts]{3})\.([cts]{3})$/.exec(t))) return two(pp4Beats(m[1]), pp4Boxes(pp4Beats(m[2]), 90, 106));
+  if ((m = /^gap\.([cts]{3})\.([12])$/.exec(t))) return two(pp4Beats(m[1]), pp4Boxes(pp4Beats(m[1]), 90, 106, Number(m[2])));
+  return null; };
+// A token laid out: one picture, two or three side by side, or two or three rows one under another; null for one the screen does not draw.
+export const pp4Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp4One); if (parts.length > 3 || cells.some((c) => !c)) return null; const rows = cells.filter((c) => c.row).length; if (rows && rows !== cells.length) return null;
+  let at = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x: rows ? 0 : at, y: rows ? at : 0 }; at += rows ? c.h + 12 : c.w; return cell; });
+  return rows ? { w: Math.max(...cells.map((c) => c.w)), h: at - 12, rows: true, cells: out } : { w: at, h: 100, rows: false, cells: out }; };
+export const pp4Of = (c) => { const m = /^music:([a-z0-9.+]+)$/.exec(String(c)); return m && pp4Scene(m[1]) ? m[1] : null; };
+// A row said as the lessons say it, Clap, clap, tap, and a picture said in the lessons' own words (describeChoice, and a screen reader).
+const pp4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const pp4Words = (p) => pp4Cap(pp4Beats(p).join(', '));
+const PP4_NAMED = { shaker: 'the shaker', drum: 'the drum', bell: 'the bell', voice: 'the singer', 'play.shaker': 'Dimitri shaking the shaker', 'play.drum': 'Dimitri tapping the drum', 'play.bell': 'Dimitri ringing the bell', 'play.voice': 'Dimitri singing',
+  'still.shaker': 'Dimitri holding the shaker still', 'still.drum': 'Dimitri resting his hands on the drum', 'still.bell': 'Dimitri holding the bell still', 'still.voice': 'Dimitri with his mouth shut', 'lead.go': 'the teacher playing her drum', 'lead.stop': 'the teacher holding one hand up',
+  clap: 'a clap', tap: 'a tap on a drum', shake: 'a shake of the shaker' };
+export const pp4Name = (t) => { const k = String(t).replace(/^([a-z]+)\.b$/, '$1'); if (pp4Is(PP4_NAMED, k)) return PP4_NAMED[k]; const [kind, p, q] = String(t).split('.'); const low = (x) => pp4Words(x).toLowerCase();
+  if (!pp4Beats(p)) return undefined; if (kind === 'row') return `a row that says ${low(p)}`; if (kind === 'two') return `the teacher's row, ${low(p)}, and Xiomara's row, ${low(q)}`;
+  return kind === 'gap' ? `the teacher's row, ${low(p)}, and Xiomara's row, ${pp4Beats(p).slice(0, Number(q)).join(', ')}, with ${q === '2' ? 'one empty box' : 'two empty boxes'}` : undefined; };
+export const pp4Said = (c) => { const tok = pp4Of(c); if (!tok) return null; const xs = tok.split('+').map(pp4Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const PP4_HEARD = { shaker: ['shak'], drum: ['drum'], bell: ['bell'], voice: ['sing'], 'play.shaker': ['shak'], 'play.drum': ['drum'], 'play.bell': ['bell'], 'play.voice': ['sing'], 'still.shaker': ['shaker'], 'still.drum': ['drum'], 'still.bell': ['bell'], 'still.voice': ['mouths?'], 'lead.go': ['teacher'], 'lead.stop': ['hand'], clap: ['clap'], tap: ['tap'], shake: ['shake'] };
+export const pp4Heard = (t) => { const k = String(t).replace(/^([a-z]+)\.b$/, '$1'); if (pp4Is(PP4_HEARD, k)) return PP4_HEARD[k]; const [kind, p] = String(t).split('.'); return kind === 'row' ? [pp4Words(p).toLowerCase()] : ['rows?']; };
+export const pp4Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp4Of(`music:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The banks of both lessons. Every reason after a wrong tap says what the tapped one shows or does, in the lesson's own words, against what
+// this question asks. Each yes or no is asked two ways over two pictures, so every question and every picture is Yes half the time, and it
+// steps aside, a whole such set at a time, for a thing another bank of the round has told (acrossBanks).
+const pp4T = (t) => `music:${t}`; const pp4Look = (rng) => (rng() < 0.5 ? '' : '.b');
+const pp4Ask = (rng, o) => ({ type: 'choice', story: o.look || (o.story ? `Listen. ${o.story}` : null), prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...(o.across || {}),
+  explain: o.explain, visual: o.show ? { kind: 'music', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// Which one do we shake? Which one is singing? Three things that make a sound, each right a third of the times it is shown. A bell makes its
+// sound when it is shaken too, so the bell never stands beside the shaker here. Keyed by the one asked for.
+const PP4_WHICH = [['shaker', 'drum', 'voice'], ['drum', 'bell', 'voice']];
+function pp4Which(rng) { const set = pick(rng, PP4_WHICH); const m = pick(rng, set); const M = PP4_MAKERS[m]; const b = pp4Look(rng);
+  return pp4Ask(rng, { prompt: M.ask, answer: pp4T(`${m}${b}`), key: `pp4 which ${m}`, across: acrossBanks('which', ['do', 'yesno'], [`maker ${m}`]), explain: M.say,
+    wrong: set.filter((x) => x !== m).map((x) => [pp4T(`${x}${b}`), `The ${PP4_MAKERS[x].name}`, `${PP4_MAKERS[x].is}, and ${M.want ? `we want ${M.want}` : 'nobody sings here'}.`]) }); }
+// How do we play this? One of the three above, and two ways to play, said in words. Shake it and Ring it never stand together, since a hand
+// that rings a bell shakes it. Keyed by the one shown.
+const PP4_HOW = [['shaker', 'drum'], ['drum', 'bell']];
+function pp4How(rng) { const m = pick(rng, PP4_TOOLS); const x = pick(rng, PP4_HOW.filter((s) => s.includes(m))).find((k) => k !== m); const M = PP4_MAKERS[m];
+  return pp4Ask(rng, { prompt: 'How do we play this?', show: `${m}${pp4Look(rng)}`, answer: M.act, key: `pp4 how ${m}`, across: acrossBanks('do', ['which', 'yesno'], [`maker ${m}`]), explain: `${M.act}. This is a ${M.name}, and it goes ${M.sound}.`, wrong: [[PP4_MAKERS[x].act, PP4_MAKERS[x].act, `is for a ${PP4_MAKERS[x].name}, and this is a ${M.name}.`]] }); }
+// Listen. Boom, boom! Which one made that sound? The sound is said in words, each unlike the others, so no child has to tell loud from soft or
+// one drum from another; three of the four stand below, each right a third of the times it is shown. Keyed by the sound and the way asked.
+function pp4Sound(rng) { const set = shuffle(rng, PP4_ALL).slice(0, 3); const m = set[0]; const M = PP4_MAKERS[m]; const b = pp4Look(rng); const told = rng() < 0.5;
+  return pp4Ask(rng, { story: told ? `${pp4Cap(M.sound)}!` : null, prompt: told ? 'Which one made that sound?' : `Which one goes ${M.sound}?`, answer: pp4T(`${m}${b}`), key: `pp4 sound ${m} ${told ? 'heard' : 'asked'}`, explain: `The ${M.name} goes ${M.sound}.`,
+    wrong: set.slice(1).map((x) => [pp4T(`${x}${b}`), `The ${PP4_MAKERS[x].name}`, `goes ${PP4_MAKERS[x].sound}, and we want ${M.sound}.`]) }); }
+// Watch the teacher. What do we do now? The teacher plays her drum, so we play, or holds one hand up, so we stop; Dimitri playing and Dimitri
+// holding still with the same thing, each right half the time. Half the time the setup says what she does. Keyed by the sign and the thing.
+const PP4_LEAD = { go: ['The teacher plays her drum.', 'The teacher plays, so we play too.', 'shows Dimitri holding still, but the teacher is playing.'], stop: ['The teacher holds one hand up.', 'One hand up means stop, so we hold still.', 'shows Dimitri playing, but one hand up means stop.'] };
+function pp4Lead(rng) { const k = rng() < 0.5 ? 'go' : 'stop'; const m = pick(rng, PP4_ALL); const told = rng() < 0.5; const [on, off] = [pp4T(`play.${m}`), pp4T(`still.${m}`)]; const [say, explain, why] = PP4_LEAD[k];
+  return pp4Ask(rng, { look: told ? say : 'Watch the teacher.', prompt: 'What do we do now?', show: `lead.${k}`, answer: k === 'go' ? on : off, key: `pp4 lead ${k} ${m}`, across: acrossBanks('lead', ['yesno'], [`plays ${m}`]), explain, wrong: [[k === 'go' ? off : on, 'This picture', why]] }); }
+// Is the drum making a sound? Is the drum quiet? Dimitri playing it, or holding still, and Dimitri singing or with his mouth shut.
+const PP4_YN3 = PP4_ALL.map((m) => { const M = PP4_MAKERS[m]; const v = m === 'voice'; const on = v ? 'he is singing' : `the ${m} is making a sound`; const not = v ? 'he is not singing' : `the ${m} is not making a sound`; const hush = v ? 'he is quiet' : `the ${m} is quiet`; const loud = v ? 'he is not quiet' : `the ${m} is not quiet`;
+  return { m, a: v ? 'Is Dimitri singing?' : `Is the ${m} making a sound?`, b: v ? 'Is Dimitri quiet?' : `Is the ${m} quiet?`, yes: `play.${m}`, no: `still.${m}`, sayYes: `${pp4Cap(M.does)}, and it goes ${M.sound}.`.replace('and it goes', v ? 'and out comes' : 'and it goes'), sayNo: `${pp4Cap(M.rests)}, so ${hush}.`,
+    whyA: [`would mean ${not}, but ${M.does}.`, `would mean ${on}, but ${M.rests}.`], whyB: [`would mean ${loud}, but ${M.rests}.`, `would mean ${hush}, but ${M.does}.`] }; });
+// One yes or no of either lesson from its set: a question picked, a picture picked, the answer worked out from the two (the first question
+// is Yes over the set's yes picture, the second over its no picture).
+const pp4YesNo = (rng, r, key, across) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no;
+  return pp4Ask(rng, { prompt: first ? r.a : r.b, show, yes, key: `${key} ${first ? 'a' : 'b'} ${show}`, across, explain: `${yes ? 'Yes' : 'No'}. ${onYes ? r.sayYes : r.sayNo}`, why: (first ? r.whyA : r.whyB)[yes ? 0 : 1] }); };
+function pp4YesNo3(rng) { const r = pick(rng, PP4_YN3); const makers = acrossBanks('yesno', ['which', 'do'], [`maker ${r.m}`]); const plays = acrossBanks('yesno', ['lead'], [`plays ${r.m}`]);
+  return pp4YesNo(rng, r, 'pp4 yesno', { saysFirstOf: [...makers.saysFirstOf, ...plays.saysFirstOf], asksFirstOf: [...makers.asksFirstOf, ...plays.asksFirstOf] }); }
+
+// Copy the beat's rows, in sets of three that hold the same three sounds in another order, so counting the claps never tells one row from
+// another, and in each set two rows share their first sound and two share their last, so one sound alone is never enough to be sure. A question steps aside for a row another bank of
+// the round has said (acrossBanks), so no card reads a later card's row out loud.
+export const PP4_SETS = [['cct', 'ctc', 'tcc'], ['tts', 'tst', 'stt'], ['cts', 'cst', 'tcs'], ['tsc', 'sct', 'stc']];
+const PP4_ROWS = PP4_SETS.flat(); const PP4_BANKS4 = ['row', 'say', 'place', 'next', 'yesno'];
+const pp4Beat = (me, p) => acrossBanks(me, PP4_BANKS4.filter((b) => b !== me), [`beat ${p}`]);
+const PP4_ORD = ['first', 'second', 'last'];
+// Where two rows first part, and what each has there.
+const pp4Part = (p, q) => { const i = [0, 1, 2].find((k) => p[k] !== q[k]); return [PP4_ORD[i], PP4_DO[p[i]], PP4_DO[q[i]]]; };
+// Listen. Clap, clap, tap. Which row shows it? A set's three rows, each right a third of the time. Keyed by the row.
+function pp4RowOf(rng) { const set = pick(rng, PP4_SETS); const p = pick(rng, set); const who = rng() < 0.5; const say = pp4Words(p);
+  return pp4Ask(rng, { story: who ? `The teacher plays ${say.toLowerCase()}.` : `${say}.`, prompt: 'Which row shows it?', answer: pp4T(`row.${p}`), key: `pp4 row ${p}`, across: pp4Beat('row', p), explain: `${say}. This row has the same sounds in the same order.`,
+    wrong: set.filter((x) => x !== p).map((x) => { const [at, mine, theirs] = pp4Part(p, x); return [pp4T(`row.${x}`), 'This row', `has a ${theirs} ${at}, but we heard a ${mine} ${at}.`]; }) }); }
+// What does this row say? The same three rows, said in words, read from left to right. Keyed by the row.
+function pp4SayOf(rng) { const set = pick(rng, PP4_SETS); const p = pick(rng, set); const say = pp4Words(p);
+  return pp4Ask(rng, { prompt: 'What does this row say?', show: `row.${p}`, answer: `${say}.`, key: `pp4 say ${p}`, across: pp4Beat('say', p), explain: `${say}. We read a row from left to right.`,
+    wrong: set.filter((x) => x !== p).map((x) => { const [at, mine, theirs] = pp4Part(p, x); return [`${pp4Words(x)}.`, pp4Words(x), `has a ${theirs} ${at}, but this row has a ${mine} ${at}.`]; }) }); }
+// What comes first? What comes last? A row of three different sounds, so all three answers stand in it, each right a third of the time.
+function pp4Place(rng) { const p = pick(rng, PP4_ROWS.filter((x) => new Set(x).size === 3)); const i = rng() < 0.5 ? 0 : 2; const a = PP4_DO[p[i]];
+  return pp4Ask(rng, { prompt: i ? 'What comes last?' : 'What comes first?', show: `row.${p}`, answer: pp4T(a), key: `pp4 place ${p} ${i}`, across: pp4Beat('place', p), explain: `The ${a}. It comes ${i ? 'last, at the end of the row' : 'first, on the left side'}.`,
+    wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [pp4T(PP4_DO[p[j]]), `The ${PP4_DO[p[j]]}`, `comes ${PP4_ORD[j]}, but we need the ${PP4_ORD[i]} one.`]) }); }
+// What does she play next? The teacher's row is whole above Xiomara's copy, one or two sounds done. The answer is picked first, then a row
+// and a place that have it, so each of the three is right a third of the time. Keyed by the row and the place.
+const PP4_NEXT = PP4_ROWS.flatMap((p) => [1, 2].map((n) => ({ p, n, a: p[n] })));
+function pp4Next(rng) { const a = pick(rng, Object.keys(PP4_DO)); const { p, n } = pick(rng, PP4_NEXT.filter((x) => x.a === a)); const A = PP4_DO[a]; const at = PP4_ORD[n];
+  return pp4Ask(rng, { look: 'Xiomara copies her teacher.', prompt: 'What does she play next?', show: `gap.${p}.${n}`, answer: pp4T(A), key: `pp4 next ${p} ${n}`, across: pp4Beat('next', p), explain: `A ${A}. The teacher's ${at} one is a ${A}.`,
+    wrong: Object.keys(PP4_DO).filter((x) => x !== a).map((x) => { const spots = [0, 1, 2].filter((i) => p[i] === x).map((i) => PP4_ORD[i]); return [pp4T(PP4_DO[x]), `The ${PP4_DO[x]}`, spots.length ? `comes ${spots.join(' and ')} in the teacher's row, but now we need the ${at} one.` : 'is not in the teacher\'s row at all.']; }) }); }
+// Did Xiomara copy it? Is Xiomara's row different? Two rows that are the same, or two with one place that does not match, the first, the
+// second or the last as often, so a child must look at all three.
+const PP4_TURN = { c: 't', t: 's', s: 'c' };
+function pp4YesNo4(rng) { const p = pick(rng, PP4_ROWS); const i = Math.floor(rng() * 3); const q = `${p.slice(0, i)}${PP4_TURN[p[i]]}${p.slice(i + 1)}`; const off = `the ${PP4_ORD[i]} ones do not match`;
+  return pp4YesNo(rng, { a: 'Did Xiomara copy it?', b: 'Is Xiomara\'s row different?', yes: `two.${p}.${p}`, no: `two.${p}.${q}`, sayYes: `Both rows say ${pp4Words(p).toLowerCase()}, so they are the same.`, sayNo: `${pp4Cap(off)}. The teacher has a ${PP4_DO[p[i]]}, and Xiomara has a ${PP4_DO[q[i]]}.`,
+    whyA: ['would mean Xiomara did not copy it, but the two rows are the same.', `would mean Xiomara copied it, but ${off}.`], whyB: [`would mean Xiomara's row is not different, but ${off}.`, 'would mean Xiomara\'s row is different, but the two rows are the same.'] }, 'pp4 same', pp4Beat('yesno', p)); }
+Object.assign(GENERATORS, {
+  'p3-music-which': (rng) => pp4Which(rng), 'p3-music-do': (rng) => pp4How(rng), 'p3-music-sound': (rng) => pp4Sound(rng), 'p3-music-lead': (rng) => pp4Lead(rng), 'p3-music-yesno': (rng) => pp4YesNo3(rng),
+  'p4-beat-row': (rng) => pp4RowOf(rng), 'p4-beat-say': (rng) => pp4SayOf(rng), 'p4-beat-place': (rng) => pp4Place(rng), 'p4-beat-next': (rng) => pp4Next(rng), 'p4-beat-yesno': (rng) => pp4YesNo4(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -56512,6 +56754,9 @@ export function describeChoice(choice, q = null) {
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;
+  // A thing that makes music, Dimitri playing or holding still, the teacher's sign, or a row of claps, taps and shakes (pass PP, engineer PB1:
+  // Sing and shake and Copy the beat), said as its lines say it (pp4Said): the drum, Dimitri singing, a row that says clap, clap, tap.
+  const musicSaid = pp4Said(raw); if (musicSaid) return musicSaid;
   // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
   // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;

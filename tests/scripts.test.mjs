@@ -165,6 +165,10 @@ const PICTURE_NAMES = {
   // test's truth judge reads (pp2tLesson).
   made: { every: true, unnamed: (h, said) => L.pp2Tokens(h).filter((t) => !L.pp2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp2Name(t)) },
   civic: { every: true, unnamed: (h, said) => L.op4Tokens(h).filter((t) => !L.op4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.op4Name(t)) },
+  // Music (pass PP, engineer PB1: Sing and shake and Copy the beat): a line names every picture it shows, a thing to play by its name or by what
+  // we do with it, the teacher's sign by the teacher or the hand, and a row by its three sounds in order (pp4Heard); that what the line says
+  // of it is so, the rules test's truth judge reads (pp4tLesson).
+  music: { every: true, unnamed: (h, said) => L.pp4Tokens(h).filter((t) => !L.pp4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp4Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
   // the thing beside it; that the picture shows what the line says of it, the rules test's truth judge reads (op2tLesson).

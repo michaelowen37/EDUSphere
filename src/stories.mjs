@@ -14842,6 +14842,10 @@ export const COLOR_PAGES = {
   'look-at-our-art': ['D418', 'Two pictures side by side on a wall, a sun and a boat in one and a cat and a tree in the other, a hand below them with one finger pointing up near them, drawn as an outline to color'],
   'ask-about-the-art': ['D419', 'A wooden easel with a big picture on it, one long wavy line across the top and one big round circle below it, and one fat paintbrush resting on the ledge, drawn as an outline to color'],
   'tools-that-help-us-learn': ['D420', 'An open picture book with a sun and a tree on its pages, a plain ruler, one fat crayon and a tablet with a blank screen, all on a table, drawn as an outline to color'],
+  // Pass PP (engineer PB1): Sing and shake's three things to play, big and easy to color; and Copy the beat's row, clap, clap, tap, a beat a
+  // child can color and then play.
+  'sing-and-shake': ['D421', 'A round shaker with a handle beside a wide drum with a zigzag band around it, and a bell with a long handle next to the drum, drawn as an outline to color'],
+  'copy-the-beat': ['D422', 'Two big hands clapping, then two big hands clapping again, and then one hand tapping a round drum, three pictures in a row, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

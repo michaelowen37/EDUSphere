@@ -722,6 +722,10 @@ const PREK_TAUGHT = [
       // Pass PP (engineer PA3): Look at our friends' art, looking slowly from one side to the other, pointing near a picture and saying one thing in
       // it, told by a tap, in part (the curiosity and the attention are the child's own, which the turn asks for with a grown-up; EARMARKS E12).
       { framework: 'TEKS', code: 'PK3.VIII.A.3', text: 'Child exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.', moduleIds: ['look-at-our-art'] },
+      // Pass PP (engineer PB1): Sing and shake, how a shaker, a drum, a bell and a voice each make their sound, and playing when the leader
+      // plays and stopping at the leader's hand, each told by a tap, in part (the child's own singing and playing in a music activity, which the
+      // turn asks for with a grown-up, waits; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VIII.B.1', text: 'Child participates in adult-led music activities by singing or playing simple instruments with support.', moduleIds: ['sing-and-shake'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -1016,6 +1020,10 @@ const PREK_TAUGHT = [
       // held word for word, each in part (the appreciation, the talk with an artist and the exploring with a grown-up are the child's own; E13).
       { framework: 'TEKS', code: 'PK4.VIII.A.3', text: 'Child demonstrates interest in and shows appreciation for the creative work of others by looking, responding, or asking questions.', moduleIds: ['ask-about-the-art'] },
       { framework: 'TEKS', code: 'PK4.X.A.1', text: 'Child explores how digital and non-digital technology helps people learn and solve problems with adult support.', moduleIds: ['tools-that-help-us-learn'] },
+      // Pass PP (engineer PB1): Copy the beat, a copy as the same sounds in the same order, over patterns of three claps, taps and shakes led by a
+      // teacher and by a student, said in words and read from a row of pictures, in part (the child's own singing, playing of instruments and
+      // replicating of rhythms, which the turn asks for with a grown-up, waits; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VIII.B.1', text: 'Child participates in adult or student-led music activities including singing, playing musical instruments, and replicating rhythmic patterns.', moduleIds: ['copy-the-beat'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

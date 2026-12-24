@@ -286,8 +286,9 @@ for (const mod of L.MODULES) {
     }
     // A row (pass MA) holds two or three things drawn at one scale: ui.jsx draws only the first three, so a fourth would vanish
     // without a word, and only a sign-in animal, a shape or an icon has the size the row scales by; since pass NK a shape item too (Any
-    // size, any turn's and Rectangles' shapes), which the row draws at its own size, big or little (itemScale).
-    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && ['pic', 'shape', 'icon', 'item'].includes(h.kind)))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
+    // size, any turn's and Rectangles' shapes), which the row draws at its own size, big or little (itemScale); since pass PP one scribble of a child's (made:round.b), drawn as wide as
+    // the icons beside it (My picture tells sets it by the thing it looks like and the thing she says it is).
+    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && (['pic', 'shape', 'icon', 'item'].includes(h.kind) || (h.kind === 'made' && /^[a-z]+\.[brgp]$/.test(h.show)))))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
     // A counted row (pass MA): one to five shapes with no missing piece, and beside dots in a pair, the dots' own cell of 34. This
     // and the row check run before the instruction skip too, since the size trap's second line ("Count each group...") shows
     // counted rows (the code check's second read, pass MG: six little circles there passed every test).

@@ -26218,7 +26218,7 @@ const moreRightProblems = (L) => { const r = {};
   const sharedWith = (set, texts) => texts.flatMap(sentencesOf).filter((x) => set.has(flat(x)) && ownSentence(x));
   const olderNow = MODS.flatMap((m) => sharedWith(olderSentences, ownTexts(m)));
   const p3Set = new Set(ownTexts('count-to-ten').flatMap(sentencesOf).map(flat).filter((x) => x.split(' ').length >= 4)); const yearNow = sharedWith(p3Set, ownTexts('count-to-thirty'));
-  const sentencePlants = sharedWith(olderSentences, ['The numbers keep going in the same order.']).length === 1 && sharedWith(p3Set, ['Now you try.', 'When we count, we start with one.']).length === 1
+  const sentencePlants = sharedWith(olderSentences, ['These dots are scattered on a tray, so it is easy to lose your place.']).length === 1 && sharedWith(p3Set, ['Now you try.', 'When we count, we start with one.']).length === 1
     && !keyHeld({ ...L.getModule('count-to-ten').lesson, keyIdea: 'Count to ten!' }) && !sharedHeld('count-to-ten', scriptOf('count-to-ten').map((l) => ({ say: l.say.replace(SHARED['count-to-ten'], 'We say the numbers in order.') })));
   const keysNow = MODS.every((m) => keyHeld(L.getModule(m).lesson) && sharedHeld(m, scriptOf(m)));
   // 8. The counts a line shows and says.

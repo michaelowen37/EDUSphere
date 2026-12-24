@@ -6434,6 +6434,9 @@ function bigScale() { if (typeof window === 'undefined') return 1; return window
 // answer end above the fold: on a 375 by 667 phone 14 lesson lines and 21 questions ended under it after the speaker joined the
 // arrows' row (the fold check, tests/e2e/fold-check.mjs). A taller phone, a tablet and a laptop draw as before.
 const SHORT_PICTURES = 0.82;
+// The list of every way to make seven or eight (split:, Every way to make a number) is six or seven rows tall, so there it draws smaller on a
+// short phone too, or Check answer ended at 710 of its 667 pixels (pass QQ, test fixer U1).
+const WAYS_LIST_SHORT = (q) => (q && q.visual && q.visual.kind === 'split' && q.visual.gone !== undefined && q.visual.n >= 7 ? (q.visual.n >= 8 ? 0.74 : SHORT_PICTURES) : null);
 // The picture to match, where a question's answers are pictures of its kind (pass NC, EARMARKS A84): drawn at the answer tile's own base
 // size for that kind, scaled as the tiles are, so the answer that is the same is drawn the same size as it (choiceFace's sizes).
 const MATCH_SIZE = { pic: 72, art: 84, item: 64, icon: 64 };
@@ -6540,9 +6543,6 @@ const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choi
 // answer the button under the reason stays above a 375 by 667 phone's fold too, or nearer it. A flag or a vote, the tallest of them, shrinks
 // the most; a map keeps more of its size, since the child finds a star on it. The size is the one a question whose answers are pictures has had there since pass MZ.
 const ROW_PICTURE = /^(?:lay|sorted|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;   // teens since pass QQ (engineer KC4)   // music since pass PP (engineer PB1)   // active since pass PP (engineer PC1), its chalk path over two pictures too   // doit since pass PP (engineer PC2)
-// The list of every way to make seven or eight (split:, Every way to make a number) is six or seven rows tall, so there it draws smaller on a
-// short phone too, or Check answer ended at 710 of its 667 pixels (pass QQ, test fixer U1).
-const WAYS_LIST_SHORT = (q) => (q && q.visual && q.visual.kind === 'split' && q.visual.gone !== undefined && q.visual.n >= 7 ? (q.visual.n >= 8 ? 0.74 : SHORT_PICTURES) : null);
 const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && ROW_PICTURE.test(q.visual.kind) ? (q.visual.kind === 'civic' ? 0.58 : SHORT_PICTURES) : null);
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on

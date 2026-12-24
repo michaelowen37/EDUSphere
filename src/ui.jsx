@@ -557,8 +557,10 @@ function Item({ spec, size = 80, tile = false }) {
 // empty with no dashed cell, since finding what has no partner is the child's task. One that says match as well, the lesson's lines and the
 // explanations, joins each thing to the one across from it with a short line, so a thing with no partner is the one with no line. Every
 // other picture graph draws as before. A screen reader hears how many each row holds, as it does for a group of dots.
-function PictoGraph({ rows, fit = false, match = false }) {
-  const max = Math.max(1, ...rows.map((r) => r.count));
+// Since pass QQ (test fixer U2) a graph its question marks short, over answers two lines long, draws a little smaller on a short phone (k, SHORT_PICTURES):
+// Picture graphs' What does this graph tell us? put Check answer 9 pixels under a 375 by 667 phone's fold.
+function PictoGraph({ rows, fit = false, match = false, k = 1 }) {
+  const max = Math.max(1, ...rows.map((r) => r.count)); const s = Math.min(1, k);
   if (fit) {
     const columns = { display: 'grid', gridTemplateColumns: `repeat(${max}, minmax(0, 46px))`, gap: 4, justifyContent: 'center' };
     return (
@@ -573,7 +575,7 @@ function PictoGraph({ rows, fit = false, match = false }) {
   return (
     <div style={{ display: 'grid', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
       {rows.map((r, i) => <div key={i} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-        {Array.from({ length: max }, (_, k) => <div key={k} style={{ width: 46, height: 46, borderRadius: 9, border: `2px ${k < r.count ? 'solid' : 'dashed'} ${C.line}`, background: k < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: k < r.count ? 1 : 0.45 }}>{k < r.count ? <IconPic name={r.icon} size={38} /> : null}</div>)}
+        {Array.from({ length: max }, (_, c) => <div key={c} style={{ width: Math.round(46 * s), height: Math.round(46 * s), borderRadius: 9, border: `2px ${c < r.count ? 'solid' : 'dashed'} ${C.line}`, background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: c < r.count ? 1 : 0.45 }}>{c < r.count ? <IconPic name={r.icon} size={Math.round(38 * s)} /> : null}</div>)}
       </div>)}
     </div>
   );
@@ -3102,16 +3104,23 @@ const oj1Frame = (tokens) => { const items = tokens.map((t) => { const m = /^(?:
   const cells = items.map((x) => ({ l: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, false), r: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, x.spill) }));
   const under = items.some((x) => x.p.color) ? OJ1_FOOT + 1.6 : 3;
   return { w, h: up + under, by: up, cells }; };
-function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = false, paper = false }) {
+// Two pours shown side by side (pass QQ, test fixer U2) draw at one scale: each is handed the other's pour (beside), and its frame keeps
+// room for both, since each pour framed alone drew the same jar large beside a bowl and half that size beside a tub, on a question that
+// asks which of the three holds the most.
+function OJ1Hold({ show = null, pour = null, beside = null, sizeBy = null, size = 110, tile = false, paper = false }) {
   const dk = C.mode === 'dark'; const e = tile && dk && !paper ? OJ1_RIM : OJ1_INK;
   if (Array.isArray(pour)) { const [a, b] = pour; if (!OJ1_POTS[a] || !OJ1_POTS[b]) return null; const after = oj1Pour(a, b); if (!after) return null;
     const pa = OJ1_POTS[a]; const pb = OJ1_POTS[b];
-    const F = oj1Frame([a, `${b}-${after}`]); const gap = 14; const W = F.w * 2 + gap; const ax = F.w / 2; const bx = F.w + gap + F.w / 2;
+    const other = Array.isArray(beside) && oj1Pour(beside[0], beside[1]) ? beside : null; const F = oj1Frame([a, `${b}-${after}`, ...(other ? [other[0], `${other[1]}-${oj1Pour(other[0], other[1])}`] : [])]); const gap = other ? 24 : 14;
+    // Alone, a pour's two containers stand in two cells of one width; beside another pour each takes its own width, and both pours the wider's.
+    const wide = (i) => F.cells[i].l + F.cells[i].r + gap + F.cells[i + 1].l + F.cells[i + 1].r;
+    const W = other ? Math.max(wide(0), wide(2)) : F.w * 2 + gap; const from = other ? (W - wide(0)) / 2 : 0;
+    const ax = other ? from + F.cells[0].l : F.w / 2; const bx = other ? from + F.cells[0].l + F.cells[0].r + gap + F.cells[1].l : F.w + gap + F.w / 2;
     // The arrow: from just over the first one's rim, up and over, down to just beside the second one's rim (beside a bucket's handle).
     // A bucket poured first: the arrow starts beside its handle, never inside it (round two's screen read), as it ends beside one.
     const S = oj1Look(a, pa) === 'bucket' ? [ax + pa.rt + 2.5, F.by - pa.h - 1.5] : [ax + pa.rt * 0.35, F.by - pa.h - oj1RimRy(pa) - 2.5]; const handle = oj1Look(b, pb) === 'bucket';
     const E = [bx - (handle ? pb.rt + 2.5 : pb.rt * 0.35), F.by - pb.h - (handle ? 1.5 : oj1RimRy(pb) + 3 + (after === 'spill' ? 4 : 0))];
-    const Q = [(S[0] + E[0]) / 2, Math.min(S[1], E[1]) - 16]; const peak = 0.25 * S[1] + 0.5 * Q[1] + 0.25 * E[1]; const y0 = Math.min(0, peak - 4);
+    const Q = [(S[0] + E[0]) / 2, Math.min(S[1], E[1]) - 16]; const peak = 0.25 * S[1] + 0.5 * Q[1] + 0.25 * E[1]; const y0 = Math.min(other ? -12 : 0, peak - 4);
     const tx = E[0] - Q[0]; const ty = E[1] - Q[1]; const tl = Math.hypot(tx, ty) || 1; const ux = tx / tl; const uy = ty / tl;
     const head = (ang) => `M${E[0]} ${E[1]} l${(-ux * Math.cos(ang) + uy * Math.sin(ang)) * 6.5} ${(-uy * Math.cos(ang) - ux * Math.sin(ang)) * 6.5}`;
     return (
@@ -5648,7 +5657,7 @@ function QQ4Teens({ show = '', size = 320, tile = false }) {
 // Two ribbons or two towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting), drawn by the app from
 // qq8LayRead and qq8SortScene in logic.mjs, so what a child sees and what a question asks are the same numbers. Each picture stands on its own
 // light card in both themes, so every tile of a question shares one ground. The blue ribbon lies above the orange one, plain beside dotted, so
-// nobody needs the colors to tell them apart, and both are drawn against one dark line, the line a fair start starts at; the ribbon that starts
+// nobody needs the colors to tell them apart (the card's own edge is 2.4 wide, since at 1.6 it read faint in More Info's paper box), and both are drawn against one dark line, the line a fair start starts at; the ribbon that starts
 // late leaves a gap there. A tower is a stack of blocks on a dark floor line, its blocks edged so they can be counted, and a box under one is
 // brown with crossed boards. Every picture of ribbons is as many units wide, and every picture of towers as many units tall, whatever is in it.
 const QQ8UI = { card: '#FBF6E9', ink: '#2E2A24', blue: '#4A7FC1', orange: '#F0913A', box: '#B07A45', tray: '#EFE3C8' };
@@ -5658,7 +5667,7 @@ function QQ8Lay({ show = '', size = 260 }) {
   const dots = (x, y, w, h) => Array.from({ length: Math.max(1, Math.floor(w / 9)) }, (_, k) => <circle key={k} cx={x + 5 + k * 9} cy={y + h / 2} r="2" fill="#FFFFFF" stroke="none" />);
   return (
     <svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} width={size} height={Math.round((size * (H + 4)) / (W + 4))} role="img" aria-label={describeChoice(`lay:${show}`)} data-lay={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
-      <rect x="0" y="0" width={W} height={H} rx="8" fill={QQ8UI.card} stroke={QQ8UI.ink} strokeWidth="1.6" />
+      <rect x="0" y="0" width={W} height={H} rx="8" fill={QQ8UI.card} stroke={QQ8UI.ink} strokeWidth="2.4" />
       {p.up ? <path d={`M6 ${floor} L${W - 6} ${floor}`} stroke={QQ8UI.ink} strokeWidth="2.6" strokeLinecap="round" /> : <path d={`M8 5 L8 ${H - 5}`} stroke={QQ8UI.ink} strokeWidth="2.6" strokeLinecap="round" />}
       {p.lens.map((n, i) => { const off = p.offs[i];
         if (!p.up) { const x = 8 + off * U; const y = 8 + i * 30; return <g key={i} data-lay-thing={sides[i]}><rect x={x} y={y} width={n * U} height="20" rx="1.5" fill={QQ8UI[sides[i]]} {...line} />{i ? dots(x, y, n * U, 20) : null}</g>; }
@@ -6544,7 +6553,11 @@ const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choi
 // answer the button under the reason stays above a 375 by 667 phone's fold too, or nearer it. A flag or a vote, the tallest of them, shrinks
 // the most; a map keeps more of its size, since the child finds a star on it. The size is the one a question whose answers are pictures has had there since pass MZ.
 const ROW_PICTURE = /^(?:lay|sorted|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;   // teens since pass QQ (engineer KC4)   // music since pass PP (engineer PB1)   // active since pass PP (engineer PC1), its chalk path over two pictures too   // doit since pass PP (engineer PC2)
-const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && ROW_PICTURE.test(q.visual.kind) ? (q.visual.kind === 'civic' ? 0.58 : SHORT_PICTURES) : null);
+// Since pass QQ (test fixer U2) a graph over answers two lines long (its question says short; a graph over short
+// answers fits, and its spoons read faint any smaller), the shape whose tracing is asked about (its gold start dot) and a pair above four answers in words (the
+// coin beside a penny) shrink so too: the first two put Check answer under the fold, 9 and 39 pixels, and the third ended a pixel above it.
+const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4);
+const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : SHORT_PICTURES) : null);
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -6587,7 +6600,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // Full and empty, and Which holds more? (pass OJ, engineer E1): containers and what is in them (OJ1Fill), and at pre-K 4 at one true scale, or a
   // pour (OJ1Hold).
   if (visual.kind === 'fill') return <div style={{ padding: '6px 0' }}><OJ1Fill show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
-  if (visual.kind === 'hold') return <div style={{ padding: '6px 0' }}><OJ1Hold show={visual.show || null} pour={visual.pour || null} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
+  if (visual.kind === 'hold') return <div style={{ padding: '6px 0' }}><OJ1Hold show={visual.show || null} pour={visual.pour || null} beside={visual.beside || null} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
   // Heavy and light, and Which is heavier? (pass OK, engineer E1): things side by side, each at its real size's step (OK1Things), or a
   // balance tipped by the things' weights, or a line's three balances, which wrap two to a row on a phone (OK1Scale).
   // Now, next and later, and Morning and afternoon (pass OM, engineer E1): things of a day or skies side by side, each in its own square (OM1Day).
@@ -6716,7 +6729,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'array') return <div style={{ padding: '6px 0' }}><ArrayPic rows={visual.rows} cols={visual.cols} paper /></div>;
   if (visual.kind === 'numberline') return <div style={{ padding: '6px 0' }}><NumberLine parts={visual.parts} mark={visual.mark} /></div>;
   if (visual.kind === 'clock') return <div style={{ padding: '6px 0' }}><ClockPic hour={visual.hour} minute={visual.minute} paper /></div>;
-  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} fit={!!visual.fit} match={!!visual.match} /></div>;
+  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} fit={!!visual.fit} match={!!visual.match} k={visual.short ? k : 1} /></div>;
   // Two things side by side: two shapes, two colors, two groups of dots. Each half is any picture
   // this function can draw, so "red and blue are colors" shows red beside blue, not red alone.
   if (visual.kind === 'pair') {
@@ -6795,7 +6808,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // A pair marked full (pass OM, the fix engineer, the screen read's B-S1: Shadow play's two wall scenes of a teddy bear moving, whose
     // line is too long to stack them above a phone's fold) sets its halves side by side across the whole card, each at full size, so
     // each scene draws about 145 pixels on a 375 phone where 85 percent of 46 drew 118; no older lesson's pair is marked full.
-    const shrinkOf = (v) => !(stack || v.step || visual.full);
+    // Two pours (pass QQ, test fixer U2) set their halves full too, each told of the other's pour, so both draw at one scale (OJ1Hold).
+    const pours = !stack && [first, second].every((v) => v && v.kind === 'hold' && Array.isArray(v.pour)); const full = !!visual.full || pours;
+    const poured = (v, other) => (pours ? { ...v, beside: other.pour } : v);
+    const shrinkOf = (v) => !(stack || v.step || full);
     // A row in a stacked pair (pass MW: one cup above two cups, One cat, two cats and Words that change) takes the pair's whole width:
     // its pictures take shares of the row's width, so a row that only wrapped its content drew its cups at a third the size of the
     // one cup above, a size the words never mention; at the whole width they draw about as big as the one above them.
@@ -6819,10 +6835,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // row is handed the other's pictures (peers) and scales to the largest of both, so big and little hold across the two rows.
     const peered = (v, other) => (stack && v && v.kind === 'row' && other && other.kind === 'row' ? { ...v, peers: (other.items || []).slice(0, 3) } : v);
     const half = (v, i) => { if (!v.kind) return <Item key={i} spec={`${v.shape}-${v.colour}`} size={96} />;
-      return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : visual.full ? '50%' : '46%', ...(visual.full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
+      return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : full ? '50%' : '46%', ...(full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
     // A pair whose two halves stand on one floor (align: 'end', pass OD's round one screen read: What the book told us's mothers and
     // babies) sets them at the row's foot, so a baby drawn smaller stands beside its mother rather than floating at her middle.
-    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : 10) : visual.full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(grown(peered(tight(oneBeside(first, second)), second)), 0)}{half(grown(peered(tight(oneBeside(second, first)), first)), 1)}</div>;
+    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
     // Writings shown together are fitted together (pass NF, EARMARKS A102): a pair whose pictures are all prints, a stacked pair inside it
     // too, is one group (PrintFitGroup), each print fitted to its own room as before and all of them then drawn at the smallest of those
     // sizes, the size the longest needs, so a line that compares writings draws them at one size. Spaces between words' line 7 drew Brown

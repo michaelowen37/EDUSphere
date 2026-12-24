@@ -47159,6 +47159,7 @@ const OO1_WANT4 = {
   cup: ['how much water there is', 'how much milk there is', 'how much juice there is'],
   thermo: ['how cold the snow is', 'how hot the water is', 'how hot it is outside'],
 };
+// Which tool helps with what a child wants to find out: three tools at pre-K 3, five at pre-K 4, three shown.
 function oo1Which(rng, age) { const four = age === 4; const t = pick(rng, four ? OO1_FIVE : OO1_THREE); const row = pick(rng, (four ? OO1_WANT4 : OO1_WANT3)[t]); const others = shuffle(rng, (four ? OO1_FIVE : OO1_THREE).filter((x) => x !== t)).slice(0, 2);
   return { type: 'choice', story: four ? `Nina wants to find out ${row}.` : `${row[0]} ${row[1]}.`, prompt: four ? 'Which tool should she use?' : 'Which tool helps him?', choices: shuffle(rng, [t, ...others].map((x) => `tool:${x}`)), answer: `tool:${t}`,
     aboutWords: [`oo1 which ${four ? row : row[1]}`], ...acrossBanks('tool which', four ? ['tool yesno', 'tool told'] : ['tool yesno', 'tool look'], [t]),
@@ -47214,6 +47215,7 @@ const OO1_FOUND4 = {
   cup: ['Nina found out that there is a lot of milk.', 'Nina found out that there is just a little juice.'],
   thermo: ['Nina found out that the snow is colder than the milk.', 'Nina found out that the soup is hotter than the water.'],
 };
+// Which tool she used, told from what she found out (pre-K 4).
 function oo1Told4(rng) { const t = pick(rng, OO1_FIVE); const f = pick(rng, OO1_FOUND4[t]); const others = shuffle(rng, OO1_FIVE.filter((x) => x !== t)).slice(0, 2);
   return { type: 'choice', story: `Listen. ${f}`, prompt: 'Which tool did she use?', choices: shuffle(rng, [t, ...others].map((x) => `tool:${x}`)), answer: `tool:${t}`, aboutWords: [`oo1 found ${f}`], ...acrossBanks('tool told', ['tool yesno', 'tool which'], [t]),
     explain: `The ${oo1Name(t)}. It ${OO1_TOOLS[t].does}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(others.map((x) => [`tool:${x}`, oo1Not(x, t)])), alsoRight: [] }; }
@@ -47263,6 +47265,7 @@ export const OO2_ASKS = {
   boat: { pic: { kind: 'icon', name: 'boat' }, tells: 'The boat has a sail.', asks: { who: ['Who is in the boat?', 'Someone is in the boat'], where: ['Where is the boat going?', 'The boat is going to a place'] } },
   house: { pic: { kind: 'icon', name: 'house' }, tells: 'The house is yellow.', asks: { who: ['Who lives in the house?', 'Someone lives in the house'], what: ['What is in the house?', 'Something is in the house'] } },
 };
+// Every question of the table above on a row of its own: its picture, its asking word, the question and the telling beside it.
 const OO2_ROWS3 = Object.entries(OO2_ASKS).flatMap(([t, r]) => Object.entries(r.asks).map(([w, [q, fact]]) => ({ t, w, q, fact })));
 // The pictures that can answer: people, places and things, each with the name a card says it by.
 export const OO2_TILES = { who: { grandma: 'Grandma', grandpa: 'Grandpa', teacher: 'The teacher', doctor: 'The doctor' }, where: { lake: 'The lake', house: 'The house', mountain: 'The mountain' }, what: { ball: 'The ball', book: 'The book', kite: 'The kite' } };
@@ -47446,6 +47449,7 @@ export const oo3Read = (token) => { const p = String(token).split('.');
   if (OO3_TRY.includes(p[0]) && OO3_STATES.includes(p[1])) return { kind: 'try', t: p[0], state: p[1] };
   if (OO3_THING.includes(p[0]) && OO3_WATER_STATES.includes(p[1])) return { kind: 'thing', t: p[0], state: p[1] };
   return null; };
+// The picture a tile names (tryit:ball.start gives ball.start), or null where no such picture is drawn.
 export const oo3Of = (c) => { const m = /^tryit:([a-z.]+)$/.exec(String(c)); return m && oo3Read(m[1]) ? m[1] : null; };
 // What a picture shows and whether it is what really happens, in the lessons' terms; every answer is read from here.
 export const oo3Facts = (token) => { const s = oo3Read(token); if (!s) return null;
@@ -47469,6 +47473,7 @@ const oo3Try = (t, state) => { const kind = OO3_TRIES[t].kind; const hand = stat
   if (kind === 'ice') { const D = OO3_AT.dish; return [{ what: t === 'warm' ? 'warmroom' : 'freezer' }, { what: 'dish', ...D, water: state === 'new' }, ...(state === 'new' ? [] : [{ what: 'ice', x: D.x, y: D.y - 5, w: 40, h: 32 }]), ...(hand ? [{ what: 'fist', x: D.x + D.w / 2 + 3, y: D.y - 8, from: 'right' }] : [])]; }
   const T = OO3_AT.tray; const x = (T.x0 + T.x1) / 2; const wet = state !== 'new';
   return [{ what: 'room' }, { what: 'floor', y: OO3_AT.floor }, { what: 'tray', ...T }, ...(wet ? [{ what: 'puddle', x, y: 72, rx: 46, ry: 14 }] : []), { what: t, x, y: hand ? 40 : 78, w: 44, h: hand ? 28 : 16, flat: !hand, wet: state === 'new' && t === 'towel' }, ...(hand ? [{ what: 'fist', x: x + 18, y: 20, from: 'right' }] : [])]; };
+// The tub of water, with a thing held over it, on top of the water or at the bottom, or with nothing in it.
 const oo3Tub = (t, state) => [{ what: 'room' }, { what: 'water', ...OO3_AT.tub }, ...(t ? [{ what: 'thing', t, x: 75, y: oo3Foot(t, state), w: OO3_THINGS[t].w, h: OO3_THINGS[t].h }] : []), { what: 'tub', ...OO3_AT.tub },
   ...(state === 'hold' ? [{ what: 'fist', x: 75 + OO3_THINGS[t].w / 2 - 1, y: OO3_AT.over - Math.min(16, OO3_THINGS[t].h / 2), from: 'right' }] : [])];
 // The steps as three small pictures in a row, each a scene of its own at half size: a thought of the thing, the hand setting it up, and
@@ -55516,9 +55521,9 @@ export function describeChoice(choice, q = null) {
   const skySaid = om6Said(raw); if (skySaid) return skySaid;
   // A picture of a thing pushed, pulled, kicked, rolling or still (pass ON, engineer E1: Push and pull and Start, stop and turn), said as its
   // lines say it (on1Said): the box, still; the ball going to the left; a push, the hand moving the box away; the ball, stopped far from the hand.
+  const moveSaid = on1Said(raw); if (moveSaid) return moveSaid;
   // A science tool, what it shows or a thing it is held over (pass OO, engineer EA1), said by oo1Said.
   const toolSaid = oo1Said(raw); if (toolSaid) return toolSaid;
-  const moveSaid = on1Said(raw); if (moveSaid) return moveSaid;
   // A day's weather, a season or a thing that goes with the weather (pass ON, engineer E2: What is the weather? and Day, night and the
   // seasons), said as its lines say it (on2Said): the rainy day, fall, with orange and red leaves falling, the warm coat.
   const weatherSaid = on2Said(raw); if (weatherSaid) return weatherSaid;
@@ -55532,7 +55537,8 @@ export function describeChoice(choice, q = null) {
   // A plant, a pet by its bowls, a need, a shelter, a toy or a row of needs (pass OO, engineer EA5: Care for a living thing and What living
   // things need), said as its lines say it (oo5Said): the dog with an empty food bowl, the den, the dog, with the water and an empty space.
   const needSaid = oo5Said(raw); if (needSaid) return needSaid;
-  const earthSaid = oo6Said(raw); if (earthSaid) return earthSaid;   // pass OO (engineer EB1)
+  // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1), said by oo6Said.
+  const earthSaid = oo6Said(raw); if (earthSaid) return earthSaid;
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;

@@ -3659,13 +3659,14 @@ const on2uiPieces = (sc, e, sw = 1, fw = 0) => sc.pieces.map((p, i) => {
 // scene keeps dark outlines on a dark tile too, as a pushes and pulls scene does (ON1Move): the light ones broke winter's bare tree into
 // pieces against its pale sky; only the frame, which meets the dark tile, turns light.
 function ON2Weather({ show = '', size = 110, tile = false, paper = false }) {
+  const clip = `on2clip${useId().replace(/:/g, '')}`;   // its own since pass OO, so one picture drawn twice on a page never shares a clip
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK;
   const sc = on2Of(`weather:${show}`) ? on2Scene(show) : null; if (!sc) return null;
   const backdrop = sc.pieces.some((p) => p.what === 'backdrop'); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
   return (
     <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`weather:${show}`)} data-weather={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
-      {backdrop ? <clipPath id={`on2clip-${show}-${size}`}><rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" /></clipPath> : null}
-      <g clipPath={backdrop ? `url(#on2clip-${show}-${size})` : undefined}>{on2uiPieces(sc, backdrop ? OH1_INK : e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0)}</g>
+      {backdrop ? <clipPath id={clip}><rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" /></clipPath> : null}
+      <g clipPath={backdrop ? `url(#${clip})` : undefined}>{on2uiPieces(sc, backdrop ? OH1_INK : e, Math.max(1, (2.2 * sc.w) / Math.max(1, size)), backdrop ? fw : 0)}</g>
       {backdrop ? <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" fill="none" stroke={e} strokeWidth={fw} /> : null}
     </svg>
   );
@@ -3791,13 +3792,15 @@ function oo2uiPuddle(small, e, w) {
     {small ? <path data-oo2="damp" d={oo2uiPool(1)} fill={OO2UI.damp} /> : null}
     <path data-oo2="pool" d={oo2uiPool(small ? 0.36 : 1)} fill={OO2UI.water} stroke={e} strokeWidth={w * 1.1} strokeLinejoin="round" />
     {small ? <path d="M86 79 q8 -4 16 -1" stroke={OO2UI.shine} strokeWidth="3" strokeLinecap="round" fill="none" /> : <path d="M50 72 q14 -8 28 -2 M106 66 q16 -6 30 0 M80 96 q14 6 28 0" stroke={OO2UI.shine} strokeWidth="4" strokeLinecap="round" fill="none" />}</g>; }
+// Which drawing each picture's name asks for, so a name with no drawing here draws nothing.
 const OO2UI_DRAW = { 'puddle-big': (e, w) => oo2uiPuddle(false, e, w), 'puddle-small': (e, w) => oo2uiPuddle(true, e, w), 'snail-out': (e, w) => oo2uiSnail(false, e, w), 'snail-in': (e, w) => oo2uiSnail(true, e, w), 'leaf-holes': (e, w) => oo2uiLeaf(OO2UI.leaf, true, e, w), 'leaf-yellow': (e, w) => oo2uiLeaf(OO2UI.yellow, false, e, w),
   'prints-paw': (e, w) => oo2uiPrints(false, e, w), 'prints-shoe': (e, w) => oo2uiPrints(true, e, w), 'nest-twig': (e, w) => oo2uiNest(false, e, w), 'nest-eggs': (e, w) => oo2uiNest(true, e, w), 'web-spider': (e, w) => oo2uiWeb(true, e, w), 'web-empty': (e, w) => oo2uiWeb(false, e, w) };
 // One picture (seen:leaf-holes on a tile), at size pixels wide. Its lines are at least about two screen pixels wide at any size, and its
 // frame turns light on a dark tile, as a day's weather does (ON2Weather); what is inside keeps its dark outlines.
 function OO2Seen({ show = '', size = 110, tile = false, paper = false }) {
+  const id = `oo2clip${useId().replace(/:/g, '')}`;   // its own, so one picture drawn twice on a page never shares a clip
   if (!oo2SeenOf(`seen:${show}`) || !OO2UI_DRAW[show]) return null;
-  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const w = Math.max(1.6, (2.2 * 200) / Math.max(1, size)); const id = `oo2clip-${show}-${size}`;
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const w = Math.max(1.6, (2.2 * 200) / Math.max(1, size));
   return (
     <svg viewBox="0 0 200 130" width={size} height={Math.round((size * 130) / 200)} role="img" aria-label={describeChoice(`seen:${show}`)} data-seen={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       <clipPath id={id}><rect x={w / 2} y={w / 2} width={200 - w} height={130 - w} rx="5" /></clipPath>
@@ -3877,8 +3880,9 @@ const oo3uiPieces = (pieces, e, sw, id) => pieces.map((p, i) => { const F = OO3U
 // One picture (tryit:ball.start on a line, tryit:apple.float on a tile), at size pixels wide. A scene fills its box and wears a frame at
 // least about two screen pixels wide at any size; the things alone and the row of steps have no box of their own (bare).
 function OO3Try({ show = '', size = 200, tile = false, paper = false }) {
+  const id = `oo3${useId().replace(/:/g, '')}`;   // its own, so one picture drawn twice on a page never shares a clip
   const rim = tile && C.mode === 'dark' && !paper; const sc = oo3Of(`tryit:${show}`) ? oo3Scene(show) : null; if (!sc) return null;
-  const e = rim ? OH1_RIM : OH1_INK; const sw = Math.max(sc.bare ? 1 : 1.2, (1.8 * sc.w) / Math.max(1, size)); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size)); const id = `oo3-${show.replace(/\./g, '-')}-${size}${tile ? 't' : ''}`;
+  const e = rim ? OH1_RIM : OH1_INK; const sw = Math.max(sc.bare ? 1 : 1.2, (1.8 * sc.w) / Math.max(1, size)); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
   return (
     <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`tryit:${show}`)} data-tryit={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {sc.bare ? null : <clipPath id={id}><rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" /></clipPath>}
@@ -4070,8 +4074,9 @@ const op3uiPieces = (pieces, e, sw, id, other) => pieces.map((p, i) => { const F
 // One picture (place:school.sink on a tile, two or more joined by dashes on a line), at size pixels wide. A scene fills its box and wears a
 // frame at least about two screen pixels wide at any size; several in a row have a frame each and no box of their own (bare).
 function OP3Place({ show = '', size = 200, tile = false, paper = false }) {
+  const id = `op3${useId().replace(/:/g, '')}`;   // its own, so one picture drawn twice on a page never shares a clip
   const rim = tile && C.mode === 'dark' && !paper; const sc = op3Of(`place:${show}`) ? op3Scene(show) : null; if (!sc) return null;
-  const e = rim ? OH1_RIM : OH1_INK; const sw = Math.max(1.2, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size)); const id = `op3-${show.replace(/\./g, '_')}-${size}${tile ? 't' : ''}`;
+  const e = rim ? OH1_RIM : OH1_INK; const sw = Math.max(1.2, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.5, (2.2 * sc.w) / Math.max(1, size));
   return (
     <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`place:${show}`)} data-place={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {sc.bare ? null : <clipPath id={id}><rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="3" /></clipPath>}
@@ -4355,6 +4360,7 @@ const oo6uiUse = (key, what, x, y, sw) => { const F = OO6UI_FILL; const G5 = OO5
   if (what === 'drink') return G(<g><path d="M-20 -36 L20 -36 L15 36 Q0 40 -15 36 Z" fill="#F4FAFE" {...st} /><path d="M-18.4 -16 L18.4 -16 L14.6 34 Q0 37.6 -14.6 34 Z" fill={F.waterClear} /><path d="M-14.6 30 Q0 25 14.6 30" fill="none" stroke="#7D97A6" strokeWidth={sw * 0.8} /><path d="M-18.4 -16 Q0 -10 18.4 -16 Q0 -21 -18.4 -16 Z" fill="#EAF6FC" stroke={F.waterEdge} strokeWidth={Math.max(1.6, sw)} /><path d="M-11 -6 L-8.4 20" stroke="#FFFFFF" strokeWidth="3.4" strokeLinecap="round" /></g>);
   if (what === 'puddle') return G(<g><path d="M-44 22 Q-46 6 -22 6 Q-6 -4 14 4 Q42 2 44 18 Q46 36 18 35 Q0 42 -18 35 Q-40 36 -44 22 Z" fill={F.mudLight} {...st} /><path d="M-30 20 Q-28 12 -12 13 Q6 7 18 13 Q32 14 30 22 Q18 30 0 27 Q-24 30 -30 20 Z" fill={F.mud} /><path d="M-16 17 q8 -4 16 0 M6 22 q7 -3 13 0" fill="none" stroke="#C7A88C" strokeWidth="2.4" strokeLinecap="round" />{[[-34, 2, 3.4], [36, -2, 3], [2, -10, 3], [-12, -6, 2.4]].map(([a, b, r]) => <circle key={a} cx={a} cy={b} r={r} fill={F.mudLight} {...st} />)}</g>);
   return oo6uiFail(what, G, st, sw); };
+// One piece of a picture at its own place: a tub, a tipped pail, hands being washed, or another thing we use rock, soil, sand or water for.
 const oo6uiPiece = (p, i, sw) => { const [x, y] = p.at; return p.what === 'tub' ? oo6uiTub(i, p.of, x, y, sw) : p.what === 'tip' ? oo6uiTip(i, p.of, x, y, sw) : p.what === 'wash' ? oo5uiThing(i, 'wash', x, y, sw) : oo6uiUse(i, p.what, x, y, sw); };
 // One picture (earth:soil on a tile, earth:tip.water on a line), at size pixels wide, in its box: plain, or outside under a sky; or a line of
 // up to four pictures side by side, each in its own box with a line between (sc.boxes).
@@ -4564,7 +4570,7 @@ const op4uiPiece = (p, i, sw, clip) => { const F = OP4UI; const st = op4uiSt(sw)
     <rect x="-13.5" y="55" width="27" height="32" rx="2.5" fill={F.card} {...st} />{[-1, 1].map((s) => <circle key={s} cx={s * 13} cy="60" r="3.4" fill={OE3_HAND_YELLOW} {...st} />)}{Array.from({ length: p.votes }, (_, n) => <circle key={n} data-op4="dot" cx={p.votes === 2 ? (n ? 6 : -6) : 0} cy="74" r="4.9" fill={F.dot} {...st} />)}</g>; }
   return null; };
 // One picture (civic:us on a tile, civic:say.tx on a line), a vote, or two or three side by side with a line between, at size pixels wide.
-const CIVIC_THING = /^civic:(?:bear|truck|moon|ball|hoop|blocks|crackers|bananas|oranges)$/;   // a thing to vote on, alone in its box
+const CIVIC_THING = new RegExp(`^civic:(?:${Object.values(OP4_GROUPS).flat().join('|')})$`);   // a thing to vote on, alone in its box, read from the lesson's own table (OP4_GROUPS in src/logic.mjs)
 function OP4Civic({ show = '', size = 110, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `civic${useId().replace(/:/g, '')}`;
   const sc = op4Of(`civic:${show}`) ? op4Scene(show) : null; if (!sc) return null; const F = OP4UI;
@@ -4758,8 +4764,9 @@ const op1uiDay = (t, e, id) => { const U = OP1UI; const i = OH1_INK; const g = {
   return <g data-op1-day={t}><clipPath id={id}><rect x="1" y="1" width="128" height="98" rx="5" /></clipPath><g clipPath={`url(#${id})`}>{art}</g><rect x="1.5" y="1.5" width="127" height="97" rx="5" fill="none" stroke={e} strokeWidth="3" /></g>; };
 // One picture (folk:phoebe on a tile, folk:photo.phoebe.benito, folk:row.cake.shirt.maracas on a line), at size pixels wide.
 function OP1Folk({ show = '', size = 96, tile = false, paper = false }) {
+  const id = `op1${useId().replace(/:/g, '')}`;   // its own, so one picture drawn twice on a page never shares a clip
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK;
-  const sc = op1Of(`folk:${show}`) ? op1Scene(show) : null; if (!sc) return null; const id = `op1-${show.replace(/\./g, '-')}-${size}${tile ? 't' : ''}`;
+  const sc = op1Of(`folk:${show}`) ? op1Scene(show) : null; if (!sc) return null;
   const one = (p, i) => { const inner = p.what === 'frame' ? <g><rect x="2" y="2" width={p.w - 4} height="96" rx="4" fill={OP1UI.woodLite} stroke={e} strokeWidth="2.6" /><rect x="8" y="8" width={p.w - 16} height="84" fill={OP1UI.sky} stroke={OH1_INK} strokeWidth="1.8" /><path d={`M8 78 L${p.w - 8} 78 L${p.w - 8} 92 L8 92 Z`} fill="#CFE3B4" /></g>
     : p.what === 'panel' ? <rect x="1.5" y="1.5" width={p.w - 3} height="97" rx="8" fill={i === 0 ? '#EAF3FB' : '#FFF6DE'} stroke={e} strokeWidth="2.6" /> : p.what === 'day' ? op1uiDay(p.day, e, `${id}-${i}`) : p.what === 'person' ? op1uiPerson(p.who, p.look, p.in ? OH1_INK : e) : op1uiThing(p.thing, p.in ? OH1_INK : e);
     return <g key={i} data-folk-piece={p.what} transform={`translate(${p.x} ${p.y || 0}) scale(${p.k || 1})`}>{inner}</g>; };
@@ -4820,6 +4827,7 @@ const op2uiPerson = (e, { x = 50, y = 0, k = 1, body = OP2UI.blue, hair = 'short
     {hair === 'cap' ? <g><path d="M30 20 Q30 3 50 3 Q70 3 70 20 Z" fill={hairFill} /><path d="M28 18 L74 18 L79 23 L28 23 Z" fill={U.dark} /></g> : hair === 'knit' ? <g><path d="M30 20 Q30 2 50 2 Q70 2 70 20 Z" fill={hairFill} /><rect x="28" y="16" width="44" height="7.5" rx="3" fill={U.cream} /><circle cx="50" cy="1" r="5" fill={U.cream} /></g> : hair === 'curly' ? <g fill={hairFill}>{[[33, 18], [41, 11], [50, 8.5], [59, 11], [67, 18]].map(([a, b]) => <circle key={a} cx={a} cy={b} r="7" />)}</g> : <path d="M31 26 Q29 7 50 7 Q71 7 69 26 Q61 15 50 16 Q39 15 31 26 Z" fill={hairFill} stroke={hair === 'long' && e === OH1_RIM ? hairFill : e} />}
     {shut ? <path d="M39 30 Q42 33 45 30 M55 30 Q58 33 61 30" {...op2uiInk} /> : <g stroke="none" fill={OH1_INK}><circle cx="43" cy="29" r="2.3" /><circle cx="57" cy="29" r="2.3" /></g>}
     <path d="M43 36 Q50 42 57 36" {...op2uiInk} /></g>; };
+// A small round hand at a place on the picture, in the yellow every hand in the app is drawn in.
 const op2uiHand = (x, y, e, r = 6) => <circle key={`h${x}.${y}`} cx={x} cy={y} r={r} fill={OE3_HAND_YELLOW} stroke={e} strokeWidth="2.4" />;
 // A bill of paper money, plain, with no number on it.
 const op2uiMoney = (x, y, r, e) => <g key="money" data-op2="money" transform={`translate(${x} ${y}) rotate(${r})`} stroke={e} strokeWidth="2.2" strokeLinejoin="round"><rect x="-13" y="-8" width="26" height="16" fill={OP2UI.money} /><circle cx="0" cy="0" r="4.4" fill={OP2UI.cream} strokeWidth="1.6" /></g>;
@@ -5269,13 +5277,14 @@ function shortPhone() {
 // Since pass OM (engineer E4) a real thing shaped like a solid (real:) is one picture too.
 // Since pass OM (engineer E5) a toy, a shadow, a wall or a scene of light and shadows (shade:) is one picture too.
 // Since pass OM (engineer E6) the sun, the moon, a cloud, the stars or a day or night sky (sky:) is one picture too, and since pass ON
-// (engineer E2) a day's weather, a season or a thing that goes with the weather (weather:), and since pass OO (engineer EA1) a science tool, what it shows or a thing seen
-// through it (tool:). Since pass OO (engineer EA2) a thing seen
-// closely (seen:) is one picture too, and since pass OO (engineer EA3) a try, a
-// thing in a tub of water or one alone (tryit:). Since pass OO (engineer EA4) a living thing at a
-// step of its life or a toy beside it (life:). Since pass OO (engineer EB3) a thing to build with, a tool or a thing built (craft:). Since pass OO (engineer EB4) a problem, a thing to try or a bridge (fix:).
-// Since pass OO (engineer EC1) a person, a picture of two people, or a family's food, music, clothes or day (folk:). Since pass OO (engineer EC2) a store, a thing bought or needed, or a person buying, selling, using or working (shop:). Since pass OO (engineer EC3) a place, a landmark or a map (place:). Since pass OO (engineer EC4) a flag, Kerensa, a thing to vote on or a
-// friend's votes (civic:).
+// (engineer E2) a day's weather, a season or a thing that goes with the weather (weather:).
+// Since pass OO these are one picture too: (engineer EA1) a science tool, what it shows or a thing seen through it (tool:); (engineer EA2) a
+// thing seen closely (seen:); (engineer EA3) a try, a thing in a tub of water or one alone (tryit:); (engineer EA4) a living thing at a step of its
+// life or a toy beside it (life:); (engineer EA5) a pet, a plant or what one needs (needs:); (engineer EB1) rock, soil, sand or water (earth:);
+// (engineer EB2) a place outdoors, a thing cared for or a bin (care:); (engineer EB3) a thing to build with, a tool or a thing built
+// (craft:); (engineer EB4) a problem, a thing to try or a bridge (fix:); (engineer EC1) a person, a picture of two people, or a family's food,
+// music, clothes or day (folk:); (engineer EC2) a store, a thing bought or needed, or a person buying, selling, using or working (shop:);
+// (engineer EC3) a place, a landmark or a map (place:); and (engineer EC4) a flag, Kerensa, a thing to vote on or a friend's votes (civic:).
 const ONE_PICTURE_CHOICE = /^(folk|shop|civic|craft|pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|fix|place|sticks|where):/;
 // How the picture tiles of pass OO's lessons stand (one rule since round two's second screen read, its MUST 1, where each bank's own line stood
 // before it): two or three in one row, and four two by two. Four stood one to a row until that read, each a small picture in a bar as wide as the
@@ -5351,17 +5360,19 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // Pushes and pulls (pass ON, engineer E1): a scene of a thing pushed, pulled, kicked, rolling, stopped or still at 200, and the row of things
   // at 280 (ON1Move).
   if (visual.kind === 'move') return <div style={{ padding: '6px 0' }}><ON1Move show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (/^row\./.test(visual.show || '') ? 280 : 200))} paper /></div>;
-  // The weather (pass ON, engineer E2): a day's weather or a season at 250, as a whole sky is; a sun hat, an umbrella, a kite or a coat alone
-  // at 130, as a lone sun or moon is (ON2Weather).
   // Pets, plants and what living things need (pass OO, engineer EA5): a row of needs as wide as a phone allows, three things side by side a
   // little less, a scene at 230 and a thing alone at 140.
   if (visual.kind === 'needs') { const sc = oo5Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OO5Needs show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.w >= 400 ? 330 : sc.w === 300 ? 290 : sc.w > 100 ? 230 : 140)} paper /></div>; }
+  // Rock, soil, sand and water (pass OO, engineer EB1): four side by side at 330, three at 320, two at 260, a tipped pail at 200, a thing on
+  // the grass or gone wrong at 180, and any other one alone at 140 (OO6Earth).
   if (visual.kind === 'earth') { const sc = oo6Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OO6Earth show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.w === 400 ? 330 : sc.w === 300 ? 320 : sc.boxes ? 260 : sc.w > 100 ? 200 : sc.back === 'grass' || /^fail/.test(sc.token) ? 180 : 140)} paper /></div>; }
   // Caring for the Earth (pass OO, engineer EB2): one picture at 200, a thing alone at 140, two side by side at 260 and three at 320 (OO7Care).
   if (visual.kind === 'care') { const sc = oo7Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OO7Care show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.w >= 300 ? 320 : sc.w > 100 ? 260 : /\./.test(visual.show) ? 200 : 140)} paper /></div>; }
   // A flag, a pledge, a quiet time or a vote (pass OO, engineer EC4): one picture at 200, a thing alone at 140, a vote at 250, two side by side at
   // 280 and three at 320 (OP4Civic).
   if (visual.kind === 'civic') { const sc = op4Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OP4Civic show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.w >= 300 ? 320 : sc.w === 200 ? 280 : sc.w === 130 ? 250 : /^bit\./.test(visual.show) || CIVIC_THING.test(`civic:${visual.show}`) ? 140 : 200)} paper /></div>; }
+  // The weather (pass ON, engineer E2): a day's weather or a season at 250, as a whole sky is; a sun hat, an umbrella, a kite or a coat alone
+  // at 130, as a lone sun or moon is (ON2Weather).
   if (visual.kind === 'weather') return <div style={{ padding: '6px 0' }}><ON2Weather show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (on2Scene(visual.show || '') && on2Scene(visual.show || '').w === 200 ? 250 : 130))} paper /></div>;
   // Science tools (pass OO, engineer EA1): tools in a row at 300, a thing or two ribbons along a ruler at 280, and one tool, a cup, a
   // thermometer or a thing in its round frame at 130 (OO1Tool).
@@ -5379,11 +5390,11 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'place') { const f = op3Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OP3Place show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !f || !f.bare ? 200 : f.pieces.length === 2 ? 300 : 330)} paper /></div>; }
   // A living thing at a step of its life (pass OO, engineer EA4): one alone at 130, two side by side at 230, three at 300 and four at 330.
   if (visual.kind === 'life') { const r = oo4Read(visual.show || ''); const n = r ? r.things.length : 1; return <div style={{ padding: '6px 0' }}><OO4Life show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : [130, 230, 300, 330][n - 1])} paper /></div>; }
-  // Things to build with, tools and things built (pass OO, engineer EB3), one alone at 130, two side by side at 230, three at 300, four at 330.
   // A person, a picture of two people, or a family's food, music, clothes or day (pass OO, engineer EC1), as wide as what stands in it.
   if (visual.kind === 'folk') { const sc = op1Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OP1Folk show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w <= 100 ? 140 : sc.w <= 130 ? 190 : sc.w <= 220 ? 260 : 330)} paper /></div>; }
   // A store, a thing bought or needed, a step of buying, or the people in a service, one or two to four side by side (pass OO, engineer EC2).
   if (visual.kind === 'shop') { const n = (op2Read(visual.show || '') || [0]).length; return <div style={{ padding: '6px 0' }}><OP2Shop show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : [130, 230, 300, 330][n - 1])} paper /></div>; }
+  // Things to build with, tools and things built (pass OO, engineer EB3), one alone at 130, two side by side at 230, three at 300, four at 330.
   if (visual.kind === 'craft') { const n = (oo8Read(visual.show || '') || [0]).length; return <div style={{ padding: '6px 0' }}><OO8Craft show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : [130, 230, 300, 330][n - 1])} paper /></div>; }
   if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} pose={visual.pose || null} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   if (visual.kind === 'weigh') return <div style={{ padding: '6px 0' }}>{Array.isArray(visual.on) || Array.isArray(visual.scales) ? <OK1Scale on={visual.on || null} scales={visual.scales || null} size={at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150))} paper /> : <OK1Things show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 100)} paper />}</div>;
@@ -6434,7 +6445,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // the tub (tryit:) does too, for the same reason. Since pass OO (engineer EB4) a problem, a bridge, a change or a step (fix:ball.first) does
   // too, and a thing to try alone (fix:tube) keeps the small box. Since pass OO (engineer EC3) a place or a map (place:) does too. Since pass OO (engineer EC4) a flag, Kerensa in a scene or a vote (civic:) does too, drawn
   // at 140, so a flag's stars can be seen; a thing to vote on alone (civic:bear) keeps the small box.
-  const wide = (c) => /^(look|print|row|sum|graph|move|seen):|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^civic:(?!(?:bear|truck|moon|ball|hoop|blocks|crackers|bananas|oranges)$)|^day:(?:morning|afternoon)\d/.test(String(c));
+  const wide = (c) => /^(look|print|row|sum|graph|move|seen):|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^day:(?:morning|afternoon)\d/.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {
     const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -18431,7 +18442,8 @@ function EduSphereScreens() {
             // animals (icon:) under a picture graph side by side, where Reading a picture graph's three put Check answer under a 1280 by 800
             // laptop's fold; and three real things (real:) side by side, where Balls, blocks, cans and cones' Which one has the same shape?
             // did the same on the laptop. No older bank deals a sum:, day: or real: tile, or icon: tiles under a graph.
-            // Since pass OO that pass's tiles, and a bank that says so (sideBySide), stand by one rule, rowTileColumns above.
+            // Since pass OO that pass's tiles, and a bank that says so (sideBySide), stand by one rule, rowTileColumns above; two or three living
+            // things (life:) and two or three pets, plants or needs (needs:) stand in one row too, as sky and weather tiles do.
             <PrintGroupIf on={q.choices.filter((c) => /^print:/.test(String(c))).length >= 2 || sentenceWritings(q.choices)}><div style={{ display: 'grid', gap: shortPhone() ? 8 : 10, alignItems: q.choices.every((c) => /^tower:\d+$/.test(c)) ? 'end' : undefined, gridTemplateColumns: q.corners || holdPair || threeScenes ? 'repeat(2, minmax(0, 1fr))' : rowTileColumns(q) ? rowTileColumns(q) : q.choices.every((c) => /^tower:\d+$/.test(c)) ? `repeat(${q.choices.length}, 1fr)` : q.choices.length <= 3 && q.choices.every((c) => /^shade:(?:onwall|toy|cast)\./.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^sky:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^life:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^move:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^needs:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.choices.every((c) => /^weather:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c))) ? 'repeat(2, minmax(0, 1fr))' : q.choices.length <= 3 && q.choices.every((c) => /^day:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length <= 3 && q.visual && q.visual.kind === 'graph' && q.choices.every((c) => /^icon:/.test(String(c))) ? `repeat(${q.choices.length}, minmax(0, 1fr))` : q.choices.length === 3 && q.choices.every((c) => /^real:/.test(String(c))) ? 'repeat(3, minmax(0, 1fr))' : q.choices.length === 4 && lettersInBothSizes(q.choices) ? `repeat(${typeof window !== 'undefined' && window.innerWidth < 700 ? 2 : 4}, minmax(0, 1fr))` : q.choices.every((c) => /^(\d+|[A-Za-z]|[.?!])$/.test(c)) ? `repeat(auto-fit, minmax(${Math.max(70, Math.max(...q.choices.map((c) => c.length)) * 15 + 24)}px, 1fr))` : grownCard && grownCard.sounds ? 'repeat(auto-fit, minmax(70px, 1fr))' : '1fr', ...(q.corners ? { maxWidth: 360, margin: '0 auto' } : q.choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^(?:dots:\d+$|parts:\d+-\d+$|things:)/.test(String(c)) || /^print:/.test(String(c))) || loneLetterAmongPictures(q.choices) ? { maxWidth: PICTURE_COLUMN, margin: '0 auto' } : null) }}>
               {q.choices.map((c) => {
                 const picked = given === c;

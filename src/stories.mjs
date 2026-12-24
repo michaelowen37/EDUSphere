@@ -11213,6 +11213,249 @@ STORIES['tools-that-help-us-learn'] = {
   ],
 };
 // End of pass PP (writer WA).
+// Pass PP (writer WB). The sleepy shaker (sing-and-shake): a shaker makes no music by itself, and a child who shakes,
+// taps and sings makes it, and stopping stops it, the lesson's idea in a new scene (the lesson's own children are Cosima
+// and Dimitri). Nilufar finds it out herself: her grandpa waits, turns a box over and holds up a hand, and never tells
+// her. Cares: indoors on a rug, her grandpa beside her, a shaker bigger than her hand, a plain empty box; no song is
+// named and no words of a song are given but la, la, la. Nilufar is a one-off of this story, and her grandpa has no
+// name.
+STORIES['sing-and-shake'] = {
+  about: 'a red shaker that will not make a sound, a girl who waits for it to wake up, and what happens when she picks it up',
+  more: [{ serial: 'S4698', after: 2, alt: 'The girl and her grandpa both resting their chins on their hands and watching the red shaker lie still on the rug' }, { serial: 'S4699', after: 4, alt: 'The girl holding the red shaker up high and shaking it with her mouth wide open, her grandpa smiling beside her' }, { serial: 'S4700', after: 5, alt: 'The girl tapping a big upside-down box with both hands and singing, her grandpa holding the box steady' }, { serial: 'S4701', after: 6, alt: 'The grandpa holding one hand up, the girl holding very still with the red shaker against her chest, a round clock on the wall' }],
+  title: 'The sleepy shaker', art: 'S4697', cast: [],
+  alt: 'A small girl sitting on a rug and pointing at a red shaker that lies in front of her, her grandpa sitting beside her',
+  words: [
+    'Nilufar set her red shaker on the rug, and she sat down in front of it with Grandpa.',
+    'Make some music, shaker! she said. But the shaker just lay there, and it did not make one sound.',
+    'Maybe it is asleep, said Nilufar. So she waited, and Grandpa waited too, and he did not say a word.',
+    'At last Nilufar picked the shaker up to peek at it. Rattle, rattle! She held it still, and the sound stopped.',
+    'It was me! she cried. It makes music when I shake it! So she shook it up high and down low, rattle, rattle, rattle.',
+    'Grandpa turned a big empty box upside down, and Nilufar tapped it with both hands, boom, boom! She opened her mouth wide and sang, la, la, la!',
+    'Then Grandpa held one hand up, and that meant stop. Nilufar held very still. The room was so quiet that she could hear the clock tick.',
+    'Is the music asleep now? asked Grandpa. No, said Nilufar, it is waiting for me! And she shook her shaker again.',
+    'We shake, we tap and we sing, and that makes the music! When we hold still, the music stops.',
+  ],
+  audio: [
+    '[warmly] Nilufar set her red shaker on the rug, and she sat down in front of it with Grandpa.',
+    '[in a small, bright voice, eager] Make some music, shaker! she said. [calmly] But the shaker just lay there, and it did not make one sound.',
+    '[in a small, bright voice, puzzled] Maybe it is asleep, said Nilufar. [calmly] So she waited, and Grandpa waited too, and he did not say a word.',
+    '[pause] [calmly] At last Nilufar picked the shaker up to peek at it. [surprised] Rattle, rattle! [calmly] She held it still, and the sound stopped.',
+    '[in a small, bright voice, excited] It was me! she cried. It makes music when I shake it! [calmly] So she shook it up high and down low, rattle, rattle, rattle.',
+    '[calmly] Grandpa turned a big empty box upside down, and Nilufar tapped it with both hands, boom, boom! [cheerful] She opened her mouth wide and sang, la, la, la!',
+    '[calmly] Then Grandpa held one hand up, and that meant stop. [slowly] Nilufar held very still. [quietly] The room was so quiet that she could hear the clock tick.',
+    '[in a soft, gravelly voice, gently] Is the music asleep now? asked Grandpa. [in a small, bright voice, sure of herself] No, said Nilufar, it is waiting for me! [calmly] And she shook her shaker again.',
+    '[slowly, warmly] We shake, we tap and we sing, and that makes the music! When we hold still, the music stops.',
+  ],
+};
+// Pass PP (writer WB). The music paper (copy-the-beat): a row of pictures keeps a beat of three sounds, one picture for
+// each sound, read from the left in the same order, the lesson's idea in a new scene (the lesson's own children are
+// Farrukh and Xiomara). The count in the words is the count in the pictures: three sounds, clap, clap, tap, and three
+// drawings, a hand, a hand and a drum. Waleed thinks of the paper himself, and he, not a grown-up, sets his dad right.
+// Cares: a kitchen table, his mom or his dad beside him, one fat crayon. Waleed is a one-off of this story.
+STORIES['copy-the-beat'] = {
+  about: 'three sounds a boy wants to keep until supper, a crayon, and a dad who reads the row from the wrong end',
+  more: [{ serial: 'S4703', after: 2, alt: 'The boy with one finger on his chin, looking at the little drum and thinking, his mom waiting beside him' }, { serial: 'S4704', after: 4, alt: 'The boy pointing to the left end of a paper with three crayon drawings in a row, a hand, a hand and a drum, his mom watching' }, { serial: 'S4705', after: 6, alt: 'The boy\'s dad holding the paper up to look at it and tapping the little drum, the boy giggling behind his hand' }, { serial: 'S4706', after: 8, alt: 'The boy, his mom and his dad all clapping together at the kitchen table, the paper and the little drum in front of them' }],
+  title: 'The music paper', art: 'S4702', cast: [],
+  alt: 'A small boy and his mom clapping their hands at a kitchen table, a little round drum between them',
+  words: [
+    'Mom clapped two times, and then she tapped the little drum. Waleed copied her, clap, clap, tap.',
+    'That one is our best! said Waleed. I want to play it for Dad when he comes home.',
+    'But Dad would not be home until supper. How could Waleed keep three sounds in his head that long?',
+    'He thought and thought. Then he got a crayon, and he drew a hand, another hand and a drum in a row.',
+    'One picture for each sound, he told Mom. He put his finger on the left side, and he read his row. Clap, clap, tap!',
+    'At supper time Dad came in. By then Waleed had forgotten the sounds, but his paper had not. He read the row and played it.',
+    'Now you copy me, he said, and Dad looked at the paper. Tap, clap, clap! went Dad.',
+    'Waleed giggled. You began at the wrong end, Dad! We read it from the left, the way we read a book.',
+    'So Dad began on the left. Clap, clap, tap! Now it is the same, said Waleed.',
+    'Each picture is one sound. Read the row from left to right, and copy it in the same order!',
+  ],
+  audio: [
+    '[cheerful] Mom clapped two times, and then she tapped the little drum. [calmly] Waleed copied her, clap, clap, tap.',
+    '[in a quick, bright voice, proud] That one is our best! said Waleed. I want to play it for Dad when he comes home.',
+    '[calmly] But Dad would not be home until supper. [worried] How could Waleed keep three sounds in his head that long?',
+    '[pause] [slowly] He thought and thought. [calmly] Then he got a crayon, and he drew a hand, another hand and a drum in a row.',
+    '[in a quick, bright voice, sure of himself] One picture for each sound, he told Mom. [calmly] He put his finger on the left side, and he read his row. [cheerful] Clap, clap, tap!',
+    '[warmly] At supper time Dad came in. [calmly] By then Waleed had forgotten the sounds, but his paper had not. He read the row and played it.',
+    '[in a quick, bright voice, eager] Now you copy me, he said, [calmly] and Dad looked at the paper. [in a deep, jolly voice, cheerful] Tap, clap, clap! went Dad.',
+    '[calmly] Waleed giggled. [in a quick, bright voice, delighted] You began at the wrong end, Dad! We read it from the left, the way we read a book.',
+    '[calmly] So Dad began on the left. [in a deep, jolly voice, careful] Clap, clap, tap! [in a quick, bright voice, happy] Now it is the same, said Waleed.',
+    '[slowly, warmly] Each picture is one sound. Read the row from left to right, and copy it in the same order!',
+  ],
+};
+// Pass PP (writer WB). Quick feet, slow drum (move-to-the-music): listen first, then move fast with fast music and
+// slowly with slow music, and stop when the music stops, the lesson's idea in a new scene (the lesson's own children are
+// Ginevra and Petra). Torsten finds out himself that his feet were too busy for his ears: his grandma only asks. Bodies
+// move in more than one way here, and nobody remarks on it: the boy moves with his feet, and his grandma, from her
+// chair, with her arms. Cares: indoors on a clear rug, his grandma with him, a little hand drum; no song is named.
+// Torsten is a one-off of this story.
+STORIES['move-to-the-music'] = {
+  about: 'a grandma\'s slow drum, a boy whose feet are too busy for his ears, and the turn he gets with the drum',
+  more: [{ serial: 'S4708', after: 1, alt: 'The boy stamping his feet very fast with his knees high, his grandma lifting her hand slowly above her drum' }, { serial: 'S4709', after: 3, alt: 'The boy standing still with one hand cupped behind his ear, listening, while his grandma taps her drum' }, { serial: 'S4710', after: 6, alt: 'The boy standing as still as a statue with both arms out, his grandma holding both hands up off her drum' }, { serial: 'S4711', after: 7, alt: 'The boy sitting on a footstool with the little drum on his knees, his grandma frozen in her armchair with both arms up high' }],
+  title: 'Quick feet, slow drum', art: 'S4707', cast: [],
+  alt: 'A small boy bouncing on his toes on a rug in front of his grandma, who sits in an armchair with a little drum on her lap',
+  words: [
+    'Grandma had a little drum, and Torsten had quick feet. Let\'s play match the music, said Grandma.',
+    'She tapped her drum slowly. Boom. Boom. But Torsten stamped his feet as fast as they could go.',
+    'Was my drum fast? asked Grandma. Torsten stopped. He did not know, because his feet had been too busy for his ears.',
+    'This time I will listen first, he said. So he stood still, and Grandma tapped her drum again. Boom. Boom.',
+    'It is slow! said Torsten. He lifted one foot slowly and put it down, and then he lifted the other. Step. Step.',
+    'Next the drum went fast. Boom, boom, boom, boom! Torsten\'s feet went fast too, step, step, step, step.',
+    'All at once the drum stopped, and so did Torsten. He stood as still as a statue, with both arms out.',
+    'My turn to play! he said. He tapped the drum fast, and Grandma waved her arms fast from her chair. Then he stopped, and she froze with her arms up high.',
+    'Listen first! Move fast with fast music and slowly with slow music, and stand still when the music stops.',
+  ],
+  audio: [
+    '[warmly] Grandma had a little drum, and Torsten had quick feet. [in a warm, crinkly voice, cheerful] Let\'s play match the music, said Grandma.',
+    '[slowly] She tapped her drum slowly. Boom. Boom. [calmly] But Torsten stamped his feet as fast as they could go.',
+    '[in a warm, crinkly voice, gently] Was my drum fast? asked Grandma. [pause] [calmly] Torsten stopped. He did not know, because his feet had been too busy for his ears.',
+    '[in a quick, eager voice, thoughtful] This time I will listen first, he said. [calmly] So he stood still, and Grandma tapped her drum again. [slowly] Boom. Boom.',
+    '[in a quick, eager voice, sure of himself] It is slow! said Torsten. [calmly] He lifted one foot slowly and put it down, and then he lifted the other. Step. Step.',
+    '[calmly] Next the drum went fast. [excited] Boom, boom, boom, boom! Torsten\'s feet went fast too, step, step, step, step.',
+    '[surprised] All at once the drum stopped, and so did Torsten. [quietly] He stood as still as a statue, with both arms out.',
+    '[in a quick, eager voice, excited] My turn to play! he said. [calmly] He tapped the drum fast, and Grandma waved her arms fast from her chair. Then he stopped, and she froze with her arms up high.',
+    '[slowly, warmly] Listen first! Move fast with fast music and slowly with slow music, and stand still when the music stops.',
+  ],
+};
+// Pass PP (writer WB). Two ways to hop (how-the-music-moves): music gives clues (it hops, it slides, it is sleepy), and
+// there is no one right way to move to them, the lesson's idea in a new scene (the lesson's own children are Winslow and
+// Orla). Rashida works it out by looking: nobody corrects her, her dad keeps playing, and her brother says nothing in
+// the whole story. Her brother's hands are his way to hop, and no line asks whether anybody can do anything. Cares:
+// indoors on a clear rug, their dad on the sofa with his guitar; no tune is named. Rashida is a one-off of this story,
+// and her brother has no name.
+STORIES['how-the-music-moves'] = {
+  about: 'a girl who is sure there is one way to hop, and a little brother whose two hands hop instead',
+  more: [{ serial: 'S4713', after: 1, alt: 'The little brother sitting on the rug with both hands hopping up in the air, the girl standing with her hands on her hips, their dad playing' }, { serial: 'S4714', after: 3, alt: 'The girl with her arms folded, frowning at her little brother\'s two hands, which are still hopping in the air' }, { serial: 'S4715', after: 5, alt: 'The girl sliding one foot along the floor with her arms out, her little brother swooping one arm like a bird, their dad playing' }, { serial: 'S4716', after: 7, alt: 'The girl and her little brother each resting a cheek on their two hands, the girl peeking at him with one eye, their dad playing softly' }],
+  title: 'Two ways to hop', art: 'S4712', cast: [],
+  alt: 'A small girl hopping on a rug with both feet off the floor, her dad playing a guitar on the sofa, her little brother sitting on the rug',
+  words: [
+    'Dad played a bouncy tune on his guitar, and Rashida hopped up and down on both feet. That was how to dance to bouncy music!',
+    'Her little brother did not hop. He sat on the rug, and his two hands hopped up and down in the air.',
+    'That is not how you do it, said Rashida, because you have to hop with your feet!',
+    'Her brother kept right on, and so did Dad. Rashida frowned at those two little hands. Up, down, up, down.',
+    'The music hops up and down, she said slowly, and so do your hands. You are doing it too!',
+    'Then Dad played a smooth tune that slid along with no stops. Rashida slid her feet over the floor, and her brother swooped one arm like a bird.',
+    'This time Rashida said nothing at all. She swooped one arm too, just to see how it felt.',
+    'Last came a sleepy tune, slow and soft. Rashida laid her cheek on her hands, and when she peeked, so had her brother. We did it the same way! she said.',
+    'There is no one right way to dance. Listen for the clues, and then move in your own way!',
+  ],
+  audio: [
+    '[cheerful] Dad played a bouncy tune on his guitar, and Rashida hopped up and down on both feet. That was how to dance to bouncy music!',
+    '[calmly] Her little brother did not hop. [curious] He sat on the rug, and his two hands hopped up and down in the air.',
+    '[in a clear, sure voice, cross] That is not how you do it, said Rashida, because you have to hop with your feet!',
+    '[calmly] Her brother kept right on, and so did Dad. Rashida frowned at those two little hands. [pause] [slowly] Up, down, up, down.',
+    '[in a clear, sure voice, surprised] The music hops up and down, she said slowly, and so do your hands. You are doing it too!',
+    '[calmly] Then Dad played a smooth tune that slid along with no stops. [gently] Rashida slid her feet over the floor, and her brother swooped one arm like a bird.',
+    '[quietly] This time Rashida said nothing at all. [calmly] She swooped one arm too, just to see how it felt.',
+    '[softly] Last came a sleepy tune, slow and soft. [calmly] Rashida laid her cheek on her hands, and when she peeked, so had her brother. [in a clear, sure voice, delighted] We did it the same way! she said.',
+    '[slowly, warmly] There is no one right way to dance. Listen for the clues, and then move in your own way!',
+  ],
+};
+// Pass PP (writer WB). The rocket basket (lets-pretend): in a game a thing can be something else, and it is still really
+// what it is, the lesson's idea in a new scene (the lesson's own child is Zofia, with her grandma). Takoda says it
+// himself, after his mom asks one question and waits. Cares: a basket flat on the floor of a bedroom, his mom beside
+// him; the pretending has no weapon, no fight, no pretend medicine and no costume, and nothing is eaten or drunk. Takoda
+// is a one-off of this story.
+STORIES['lets-pretend'] = {
+  about: 'a laundry basket that is a rocket, a mom who needs her basket, and a boy who works out that it is both',
+  more: [{ serial: 'S4718', after: 2, alt: 'The boy in the basket holding its rim with his chin up, his mom crouching beside it with her head tipped to one side' }, { serial: 'S4719', after: 4, alt: 'The boy in the basket patting its bumpy side with one flat hand and looking down at it, his mom waiting beside him' }, { serial: 'S4720', after: 6, alt: 'The boy standing beside the empty basket and pushing it toward his mom with both hands, his mom kneeling with the socks' }, { serial: 'S4721', after: 8, alt: 'The boy holding one rolled sock to his ear like a telephone and grinning, his mom laughing beside the basket of socks' }],
+  title: 'The rocket basket', art: 'S4717', cast: [],
+  alt: 'A small boy sitting in a big laundry basket on the floor with his arms stretched out in front, his mom in the doorway with an armful of socks',
+  words: [
+    'Takoda sat in the big laundry basket on the floor. Whoosh! In his game, the basket was a rocket, and he was flying to the moon.',
+    'Mom came in with an armful of socks. I need my basket, please, she said.',
+    'It is not a basket, said Takoda. It is a rocket!',
+    'Mom looked at it for a long time. Is it a rocket, or is it a basket? she asked.',
+    'Takoda patted the side. It felt bumpy, just the way a basket feels, and he thought about that.',
+    'It is really a basket, he said at last. In my game, it is a rocket. It is both!',
+    'Then may I have it when the rocket lands? asked Mom. Takoda brought his rocket down, down, down, bump! He climbed out.',
+    'Now it is just a basket, he said, and it was a basket the whole time. Mom dropped the socks in.',
+    'Then Takoda picked up one sock, and he held it to his ear. Ring, ring! It is really a sock, he told Mom, and she laughed.',
+    'In our game a basket can be a rocket, and it is still really a basket. That is how we pretend!',
+  ],
+  audio: [
+    '[calmly] Takoda sat in the big laundry basket on the floor. [excited] Whoosh! In his game, the basket was a rocket, and he was flying to the moon.',
+    '[calmly] Mom came in with an armful of socks. [in a calm, kind voice, friendly] I need my basket, please, she said.',
+    '[in a bright, bold voice, sure of himself] It is not a basket, said Takoda. It is a rocket!',
+    '[calmly] Mom looked at it for a long time. [in a calm, kind voice, curious] Is it a rocket, or is it a basket? she asked.',
+    '[pause] [calmly] Takoda patted the side. [slowly] It felt bumpy, just the way a basket feels, and he thought about that.',
+    '[in a bright, bold voice, thoughtful] It is really a basket, he said at last. In my game, it is a rocket. [in a bright, bold voice, delighted] It is both!',
+    '[in a calm, kind voice, playful] Then may I have it when the rocket lands? asked Mom. [calmly] Takoda brought his rocket down, down, down, bump! He climbed out.',
+    '[in a bright, bold voice, proud] Now it is just a basket, he said, and it was a basket the whole time. [calmly] Mom dropped the socks in.',
+    '[calmly] Then Takoda picked up one sock, and he held it to his ear. [in a bright, bold voice, playful] Ring, ring! It is really a sock, he told Mom, [calmly] and she laughed.',
+    '[slowly, warmly] In our game a basket can be a rocket, and it is still really a basket. That is how we pretend!',
+  ],
+};
+// Pass PP (writer WB). Guess my story (act-out-our-story): a story to act out needs who it is about, where it is and
+// what happens, shown with the face and the body and no words, the lesson's idea in a new scene (the lesson's own
+// children are Rohan and his class). Oksana finds each missing part herself, at her aunt's guesses and one question. Her
+// surprise and her sadness are acted, small, and named as acting by her aunt's guess. Cares: indoors on a clear rug, her
+// aunt on the sofa; no costume, no mask, no fight, and the bathtub is only acted. Oksana is a one-off of this story, and
+// her aunt has no name.
+STORIES['act-out-our-story'] = {
+  about: 'a girl who hops without knowing who she is, and the who, the where and the what that her aunt can guess',
+  more: [{ serial: 'S4723', after: 2, alt: 'The girl standing still with one finger on her lips, looking up and thinking, her aunt waiting on the sofa' }, { serial: 'S4724', after: 3, alt: 'The girl walking like a bear, bent forward with her arms hanging round and heavy, her aunt pointing at her and smiling' }, { serial: 'S4725', after: 5, alt: 'The girl sitting on the rug with both hands flown open in front of her and her eyes and mouth wide, her aunt leaning forward' }, { serial: 'S4726', after: 6, alt: 'The girl sitting on the rug with her head hanging down and her mouth turned down, acting sad, her aunt watching with a soft smile' }],
+  title: 'Guess my story', art: 'S4722', cast: [],
+  alt: 'A small girl hopping across a rug with her hands tucked up at her chest, her aunt leaning forward on the sofa to guess',
+  words: [
+    'Guess my story! said Oksana, and she hopped across the rug. Her aunt watched from the sofa.',
+    'Are you a rabbit? asked her aunt. Are you a frog? No and no, said Oksana, and she stopped hopping.',
+    'I do not know who I am, she said. My story needs a who! She thought hard, and picked a bear.',
+    'So Oksana walked like a bear, slow and heavy. You are a bear! said her aunt. But where is this bear?',
+    'Oh, said Oksana, my story needs a where, too. And something has to happen! She made up the rest in her head.',
+    'The bear stepped into something and sat down, and she scrubbed her arms. All at once her hands flew open, and her eyes and her mouth went wide.',
+    'She looked all around her, and then her head hung down.',
+    'I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!',
+    'Oksana clapped. You got my whole story, and I did not say one word!',
+    'Who is it about? Where is it? What happens? When you have all three, you have a story to act out!',
+  ],
+  audio: [
+    '[in a light, lively voice, excited] Guess my story! said Oksana, [calmly] and she hopped across the rug. Her aunt watched from the sofa.',
+    '[in a low, merry voice, curious] Are you a rabbit? asked her aunt. Are you a frog? [in a light, lively voice, amused] No and no, said Oksana, [calmly] and she stopped hopping.',
+    '[pause] [in a light, lively voice, puzzled] I do not know who I am, she said. My story needs a who! [calmly] She thought hard, and picked a bear.',
+    '[slowly] So Oksana walked like a bear, slow and heavy. [in a low, merry voice, delighted] You are a bear! said her aunt. But where is this bear?',
+    '[in a light, lively voice, surprised] Oh, said Oksana, my story needs a where, too. And something has to happen! [calmly] She made up the rest in her head.',
+    '[calmly] The bear stepped into something and sat down, and she scrubbed her arms. [surprised] All at once her hands flew open, and her eyes and her mouth went wide.',
+    '[sadly] She looked all around her, and then her head hung down.',
+    '[in a low, merry voice, excited] I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!',
+    '[calmly] Oksana clapped. [in a light, lively voice, delighted] You got my whole story, and I did not say one word!',
+    '[slowly, warmly] Who is it about? Where is it? What happens? When you have all three, you have a story to act out!',
+  ],
+};
+// Pass PP (writer WB). What does a robin eat? (look-it-up-together): when looking cannot answer a question, a child asks
+// a grown-up, they find the page together, the child says whether the page answers the question, and the grown-up reads
+// it out, the lesson's idea in a new scene (the lesson's own child is Birgit, with her grandpa). The one fact is the
+// lesson's own kind and a kindergarten one: a robin eats worms; nothing more is said of robins but that one sat on a
+// nest with eggs. Zoltan, not his dad, sees that the first page answers another question. The tablet is in his dad's
+// hands from first to last, and no line says that a screen is good or bad. Zoltan is a one-off of this story.
+STORIES['look-it-up-together'] = {
+  about: 'a drawing of a robin, a question the window cannot answer, and the page a boy and his dad find together',
+  more: [{ serial: 'S4728', after: 1, alt: 'The boy at the window with both hands on the sill, looking out at an empty yard, his dad standing behind him' }, { serial: 'S4729', after: 3, alt: 'The boy and his dad sitting close together on the sofa, both looking at a tablet that the dad holds' }, { serial: 'S4730', after: 5, alt: 'The boy pointing at the tablet, which shows a round bird with an orange-red chest and a long worm in its beak, his dad beside him' }, { serial: 'S4731', after: 7, alt: 'The boy at the low table with his drawing of the bird and a long wiggly worm, one finger raised, looking up at his dad' }],
+  title: 'What does a robin eat?', art: 'S4727', cast: [],
+  alt: 'A small boy at a low table drawing a round bird with a brown back and an orange-red chest, his dad sitting beside him',
+  words: [
+    'Zoltan was drawing the robin he had seen in the yard that morning. Now he wanted to draw its supper.',
+    'But what does a robin eat? He looked out the window, and the robin was gone. He could not find out by looking.',
+    'Pizza? he guessed. Dad smiled. I am not sure what a robin eats, he said. Let\'s look it up!',
+    'Dad got his tablet, and Zoltan sat right beside him. Together they found a page with a robin on it.',
+    'The robin sat on a nest with eggs in it. Zoltan shook his head. That page tells where it keeps its eggs, he said, and that is not my question.',
+    'So they looked for another page. There was the robin again, with a long worm in its beak!',
+    'Zoltan pointed, and Dad read the words out loud. A robin eats worms.',
+    'Worms! said Zoltan. He drew a long, wiggly worm beside his robin, and then he looked up. Dad, where do worms sleep?',
+    'Ask a grown-up, find the page together, and listen while they read. That is how we look it up!',
+  ],
+  audio: [
+    '[calmly] Zoltan was drawing the robin he had seen in the yard that morning. [warmly] Now he wanted to draw its supper.',
+    '[curious] But what does a robin eat? [calmly] He looked out the window, and the robin was gone. He could not find out by looking.',
+    '[in a small, curious voice, hopeful] Pizza? he guessed. [calmly] Dad smiled. [in a warm, easy voice, friendly] I am not sure what a robin eats, he said. Let\'s look it up!',
+    '[calmly] Dad got his tablet, and Zoltan sat right beside him. Together they found a page with a robin on it.',
+    '[pause] [calmly] The robin sat on a nest with eggs in it. Zoltan shook his head. [in a small, curious voice, thoughtful] That page tells where it keeps its eggs, he said, and that is not my question.',
+    '[calmly] So they looked for another page. [excited] There was the robin again, with a long worm in its beak!',
+    '[calmly] Zoltan pointed, and Dad read the words out loud. [in a warm, easy voice, clear] A robin eats worms.',
+    '[in a small, curious voice, delighted] Worms! said Zoltan. [calmly] He drew a long, wiggly worm beside his robin, and then he looked up. [in a small, curious voice, curious] Dad, where do worms sleep?',
+    '[slowly, warmly] Ask a grown-up, find the page together, and listen while they read. That is how we look it up!',
+  ],
+};
+// End of pass PP (writer WB).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

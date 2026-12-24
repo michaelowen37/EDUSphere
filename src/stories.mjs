@@ -10967,12 +10967,14 @@ STORIES['our-class-votes'] = {
 // rolls it long, and picks it up himself. Each thing does what the lesson says it does (paint is wet and smears, a crayon
 // makes a dry line, clay is soft and keeps its shape), and the child is the one who picks the clay. Grandpa only says what
 // has just happened (wet paint smears) and wipes his fingers. Cares: his grandpa beside him, nothing near a mouth, the clay
-// one big lump. Albie is a one-off of this story.
+// one big lump. The pictures are set on a sunny back porch and not in a kitchen (pass PP, reader ROS: the lesson's painting,
+// P295, is a child at a kitchen table with the same three things, and it is seen just before this story). Albie is a
+// one-off of this story.
 STORIES['paint-clay-and-crayons'] = {
   about: 'a snake a grandpa can hold in his hand, and three things to make it with: wet paint, a crayon and a lump of clay',
   more: [{ serial: 'S4663', after: 2, alt: 'The boy holding up his green fingers over a smeared painted snake, his grandpa reaching over with a cloth' }, { serial: 'S4664', after: 4, alt: 'The boy touching a small green crayon line shaped like a snake with one finger, the crayon in his other hand, his grandpa watching' }, { serial: 'S4665', after: 5, alt: 'The boy rolling the green clay between his two hands into a long snake, his grandpa watching' }, { serial: 'S4666', after: 7, alt: 'The grandpa holding the long clay snake across his open hand, the boy beside him with both arms up' }],
   title: 'A snake for Grandpa', art: 'S4662', cast: [],
-  alt: 'A small boy at a kitchen table with a bowl of green paint, a crayon and a lump of clay, his grandpa sitting beside him',
+  alt: 'A small boy at a porch table with a bowl of green paint, a crayon and a lump of clay, his grandpa sitting beside him',
   words: [
     'Albie wanted to make a snake that Grandpa could hold in his hand. On the table sat wet paint, a crayon and a lump of clay.',
     'First Albie swished the paint with a big brush. A long green snake spread out wide across his paper!',
@@ -11002,7 +11004,8 @@ STORIES['paint-clay-and-crayons'] = {
 // is only laid down can still move, so an idea can be tried before it is kept. His dad waits, and the boy is the one who looks at
 // the shelf and says that glue will hold them. A grown-up hands out the glue, as in the lesson; they wait for it to dry, and not
 // one leaf slides. The pictures show four big leaves; the words say only some. Cares: his dad beside him, big leaves, the glue
-// in his dad's hand. Ewan is a one-off of this story.
+// in his dad's hand. The pictures show golden-yellow leaves on light-gray paper on the playroom rug (pass PP, reader ROS:
+// the lesson's painting, P296, is a boy at a low table laying a green leaf on white paper). Ewan is a one-off of this story.
 STORIES['art-from-many-things'] = {
   about: 'big leaves laid on paper that make a fish, slide off when the paper is lifted, and then make a bird worth keeping',
   more: [{ serial: 'S4668', after: 2, alt: 'The boy holding his paper up as every leaf slides down off it toward the floor, his mouth open, his dad beside him' }, { serial: 'S4669', after: 4, alt: 'The boy pointing at the leaves on his paper, laid in the shape of a bird now, and looking up at his dad' }, { serial: 'S4670', after: 6, alt: 'The boy pressing a leaf down with glue, his dad beside him holding the glue bottle' }, { serial: 'S4671', after: 7, alt: 'The boy holding his leaf bird picture up high with every leaf in place, his dad clapping' }],
@@ -11069,14 +11072,14 @@ STORIES['my-picture-tells'] = {
   ],
 };
 // Pass PP (writer WA). Two moons (make-it-and-tell-it): a girl presses a moon of soft clay while her cousin paints a moon with a
-// brush and wet paint, and she tells him that his is not the moon, since hers is. Their grandma picks neither. She only asks
+// brush and wet paint, and she tells him that his is not the moon, since hers is. Their grandma picks neither. She asks
 // the lesson's own questions, how did you make it and why did you choose it, and each child tells: what it is, how it was made
 // (the lesson's own words for clay and for paint) and why. The girl is the one who looks at both moons and says it: the same
 // idea, made two ways, and both ways are right, the lesson's line. The moon is said only as a child says it (seen from her bed,
 // shining at night). Cares: their grandma with them, the clay one piece, nothing near a mouth. Jessamy is a one-off of this
 // story, and her cousin has no name.
 STORIES['make-it-and-tell-it'] = {
-  about: 'a moon pressed in soft clay, a moon painted with a brush, and two cousins who each think the other one is wrong',
+  about: 'a moon pressed in soft clay, a moon painted with a brush, and a girl who is sure that only one of them is the moon',
   more: [{ serial: 'S4678', after: 2, alt: 'The girl frowning and pointing at her cousin\'s painted moon, her own clay moon in front of her, their grandma coming over' }, { serial: 'S4679', after: 4, alt: 'The girl holding up her clay moon in both hands and telling her grandma about it' }, { serial: 'S4680', after: 5, alt: 'Her cousin holding up his brush beside his painted moon, the girl and their grandma listening' }, { serial: 'S4681', after: 7, alt: 'The girl and her cousin smiling over their two moons, made two ways, one of clay and one of paint, their grandma behind them' }],
   title: 'Two moons', art: 'S4677', cast: [],
   alt: 'A small girl pressing clay round and flat with her hands, her cousin beside her painting with a brush on blue paper',
@@ -11084,9 +11087,9 @@ STORIES['make-it-and-tell-it'] = {
     'Jessamy pressed soft clay with her hands until it was round and flat. Beside her, her cousin swished a brush of wet paint across his blue paper.',
     'What did you make? asked Jessamy, and her cousin said that it was the moon.',
     'Jessamy frowned. That is not the moon, she said, because I made the moon, and mine is clay!',
-    'Grandma came to look, and she did not pick one. She only asked, How did you make it, Jessamy?',
+    'Grandma came to look, and she did not pick one. She asked, How did you make it, Jessamy?',
     'I pressed soft clay with my hands, and I made it round and flat, said Jessamy. And why did you choose the moon? asked Grandma. I saw it from my bed last night, said Jessamy.',
-    'Then her cousin had his turn. I used a brush and wet paint, he said. I chose the moon since it shines at night.',
+    'Then her cousin had his turn. I used a brush and wet paint, he said. I chose the moon because it shines at night.',
     'Jessamy looked at his round, white moon for a long time. Then she looked at her own.',
     'We had the same idea, she said, and we made it two ways! Both ways are right.',
     'Think of an idea, make it, and then tell what it is, how you made it and why you chose it.',
@@ -11095,9 +11098,9 @@ STORIES['make-it-and-tell-it'] = {
     '[warmly] Jessamy pressed soft clay with her hands until it was round and flat. [calmly] Beside her, her cousin swished a brush of wet paint across his blue paper.',
     '[curious] What did you make? asked Jessamy, and her cousin said that it was the moon.',
     '[calmly] Jessamy frowned. [in a high, firm voice, upset] That is not the moon, she said, because I made the moon, and mine is clay!',
-    '[calmly] Grandma came to look, and she did not pick one. She only asked, [in a soft, warm voice, gently] How did you make it, Jessamy?',
+    '[calmly] Grandma came to look, and she did not pick one. She asked, [in a soft, warm voice, gently] How did you make it, Jessamy?',
     '[in a high, firm voice, proud] I pressed soft clay with my hands, and I made it round and flat, said Jessamy. [in a soft, warm voice, curious] And why did you choose the moon? asked Grandma. [in a high, firm voice, thoughtful] I saw it from my bed last night, said Jessamy.',
-    '[calmly] Then her cousin had his turn. [in a quiet, steady voice, proud] I used a brush and wet paint, he said. I chose the moon since it shines at night.',
+    '[calmly] Then her cousin had his turn. [in a quiet, steady voice, proud] I used a brush and wet paint, he said. I chose the moon because it shines at night.',
     '[pause] [slowly] Jessamy looked at his round, white moon for a long time. Then she looked at her own.',
     '[in a high, firm voice, amazed] We had the same idea, she said, and we made it two ways! [in a high, firm voice, cheerful] Both ways are right.',
     '[slowly, warmly] Think of an idea, make it, and then tell what it is, how you made it and why you chose it.',
@@ -11107,15 +11110,17 @@ STORIES['make-it-and-tell-it'] = {
 // school. He takes one quick look, sees the big red barn and turns to go, and his friend's smile goes away, since he has missed
 // something. He comes back and looks the lesson's way, slowly, from one side to the other, and at the far side he finds her
 // little yellow duck. He reaches out to pat it, and his own finger stops a little way off, since the paint looks shiny and
-// wet: he points, so that he does not smudge it, as the lesson's pointing hand does. Nobody tells him either thing. The first
+// wet: he points, so that he does not smudge it, as the lesson's pointing hand does. Nobody tells him either thing. Since
+// pass PP's fixes the lesson also teaches that paint on top came last, so he keeps looking, sees that the duck covers some of
+// a round blue puddle, and says himself that she painted the duck last (fixer FS). The first
 // two pictures show only the barn's half of the painting, so the duck is not seen before he finds it. The art is a child's
 // own. Cares: at school, their teacher in every picture. Lorcan is a one-off of this story, his friend has no name, and
 // Puddle is her painted duck.
 STORIES['look-at-our-art'] = {
   about: 'a friend\'s painting on the wall at school, a boy who takes one quick look at it, and what he finds when he looks again slowly',
-  more: [{ serial: 'S4683', after: 2, alt: 'The boy turning to go, his friend looking down with her smile gone, the big red barn on the wall behind them' }, { serial: 'S4684', after: 4, alt: 'The boy pointing with wide eyes at a little yellow duck at the far side of the painting, the big red barn at the other side' }, { serial: 'S4685', after: 5, alt: 'The boy\'s finger stopped a little way off from the shiny painted duck, his friend watching' }, { serial: 'S4686', after: 7, alt: 'The boy and his friend smiling as their teacher looks at the whole picture, the barn at one side and the duck at the other' }],
+  more: [{ serial: 'S4683', after: 2, alt: 'The boy turning to go, his friend looking down with her smile gone, the big red barn on the wall behind them' }, { serial: 'S4684', after: 4, alt: 'The boy pointing with wide eyes at a little yellow duck at the far side of the painting, the big red barn at the other side' }, { serial: 'S4685', after: 5, alt: 'The boy\'s finger stopped a little way off from the shiny painted duck, his friend watching' }, { serial: 'S4686', after: 7, alt: 'The boy and his friend smiling as their teacher looks at the whole picture, the barn at one side and the duck on its blue puddle at the other' }],
   title: 'One quick look', art: 'S4682', cast: [],
-  alt: 'A small boy and his friend in front of her new picture on the classroom wall, the friend pointing up at it proudly',
+  alt: 'A small boy and his friend in front of her new picture on the classroom wall, the friend pointing at it proudly',
   words: [
     'A new picture was up on the wall at school. Lorcan\'s friend had painted it, and she wanted him to see it.',
     'Lorcan took one quick look. I see a big red barn! he said, and he turned to go.',
@@ -11124,7 +11129,7 @@ STORIES['look-at-our-art'] = {
     'Way over there sat a little yellow duck! I see your duck! said Lorcan, and he reached out to pat it.',
     'Then his finger stopped, a little way off. The paint looked shiny and wet. I will point, he said, so I do not smudge your duck.',
     'His friend smiled a great big smile. That is Puddle, she said, and he is my very own duck.',
-    'Hello, Puddle, said Lorcan. Their teacher came to see the picture too, and she looked slowly, from one side to the other.',
+    'Hello, Puddle, said Lorcan. The duck covered some of a round blue puddle. You are on top, he said, so she painted you last! Their teacher came to look slowly, too.',
     'Look slowly, point near the art, and say what you see. Our friends like it when we look at their art!',
   ],
   audio: [
@@ -11135,7 +11140,7 @@ STORIES['look-at-our-art'] = {
     '[surprised] Way over there sat a little yellow duck! [in a quick, bouncy voice, delighted] I see your duck! said Lorcan, [calmly] and he reached out to pat it.',
     '[slowly] Then his finger stopped, a little way off. [calmly] The paint looked shiny and wet. [in a quick, bouncy voice, gently] I will point, he said, so I do not smudge your duck.',
     '[warmly] His friend smiled a great big smile. [in a small, soft voice, proud] That is Puddle, she said, and he is my very own duck.',
-    '[in a quick, bouncy voice, cheerful] Hello, Puddle, said Lorcan. [calmly] Their teacher came to see the picture too, and she looked slowly, from one side to the other.',
+    '[in a quick, bouncy voice, cheerful] Hello, Puddle, said Lorcan. [calmly] The duck covered some of a round blue puddle. [in a quick, bouncy voice, surprised] You are on top, he said, so she painted you last! [calmly] Their teacher came to look slowly, too.',
     '[slowly, warmly] Look slowly, point near the art, and say what you see. Our friends like it when we look at their art!',
   ],
 };
@@ -11193,22 +11198,22 @@ STORIES['tools-that-help-us-learn'] = {
     'Mateus lined up every cushion in the house, and he made a long, long train. Then Mom said that the cushions had to go back before supper.',
     'But Grandma has not seen my train! said Mateus. Grandma lived far away.',
     'What job do you need done? asked Mom. Mateus thought hard about it. I need to keep how my train looks, he said.',
-    'He picked up his ruler first. A ruler shows how long it is, he said, but Grandma cannot see cushions on a ruler.',
+    'He picked up his ruler first. A ruler shows how long a thing is, he said, but Grandma cannot see cushions on a ruler.',
     'Next he tried his crayon, and he drew the train. It was a good drawing. But it had no room for all the cushions, and Mateus sighed.',
     'Then he pointed up at the shelf. The camera takes a photo! he said. It has a screen, Mom, so I need you.',
     'Mom sat right beside him, and they held the camera together. Click! There was the whole train, every cushion of it.',
-    'After supper, Mom and Mateus used the tablet together to talk with Grandma. He held up the photo, and Grandma said, All aboard!',
+    'After supper, Mom and Mateus used the tablet together to talk with Grandma. He held up the camera with the photo on it, and Grandma said, All aboard!',
     'Think of the job, and then pick the tool!',
   ],
   audio: [
     '[warmly] Mateus lined up every cushion in the house, and he made a long, long train. [calmly] Then Mom said that the cushions had to go back before supper.',
     '[in a small, husky voice, worried] But Grandma has not seen my train! said Mateus. [calmly] Grandma lived far away.',
     '[in a calm, warm voice, kindly] What job do you need done? asked Mom. [calmly] Mateus thought hard about it. [in a small, husky voice, thoughtful] I need to keep how my train looks, he said.',
-    '[calmly] He picked up his ruler first. [in a small, husky voice, thoughtful] A ruler shows how long it is, he said, but Grandma cannot see cushions on a ruler.',
+    '[calmly] He picked up his ruler first. [in a small, husky voice, thoughtful] A ruler shows how long a thing is, he said, but Grandma cannot see cushions on a ruler.',
     '[calmly] Next he tried his crayon, and he drew the train. It was a good drawing. [sighs] But it had no room for all the cushions, and Mateus sighed.',
     '[pause] [calmly] Then he pointed up at the shelf. [in a small, husky voice, excited] The camera takes a photo! he said. It has a screen, Mom, so I need you.',
     '[warmly] Mom sat right beside him, and they held the camera together. [a camera clicking] Click! [delighted] There was the whole train, every cushion of it.',
-    '[calmly] After supper, Mom and Mateus used the tablet together to talk with Grandma. [cheerful] He held up the photo, and Grandma said, [in a bright, crackly voice, joyful] All aboard!',
+    '[calmly] After supper, Mom and Mateus used the tablet together to talk with Grandma. [cheerful] He held up the camera with the photo on it, and Grandma said, [in a bright, crackly voice, joyful] All aboard!',
     '[slowly, warmly] Think of the job, and then pick the tool!',
   ],
 };

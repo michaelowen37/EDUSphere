@@ -1627,8 +1627,9 @@ const ponder = () => page.evaluate(() => {
   const OLDER_KEPT = Object.keys(ALL_STORIES).filter((id) => !STORIES_KEPT[id] && [].concat(ALL_STORIES[id].words || []).some((p) => String(p).split(SENTENCES).some((x) => SHORT_RUN.test(x) || SPELLED.test(x))));   // paragraph by paragraph (round two's code read: the words joined with commas hid a run that ends a paragraph)
   // Since pass QQ (test fixer U1) 105 stories and 147 spans, the counts its run read: Joining and taking away's story, told anew that pass, no
   // longer says "One, two, three, four, five.", the one kept run that left, at three widths; nothing kept was broken.
-  // Joined with pass PP, whose mended story says "s, j and y" once less at its three widths, 144.
-  const OLDER_FLOOR = { stories: 105, spans: 144 }; let olderScreens = 0; let olderSpans = 0;
+  // 147 stands since the join with pass PP too (its own floor, 147): the run after the join read 147, and no kept run of any story differs
+  // between that count's tree and the joined one, so the 144 set at the join by arithmetic was three low (the screen read, pass QQ).
+  const OLDER_FLOOR = { stories: 105, spans: 147 }; let olderScreens = 0; let olderSpans = 0;
   const off = []; let spans = 0; let screens = 0; let plantBroken = null; let plantGone = null;
   const plants = async (run) => {
     if (plantBroken === null) { plantBroken = await page.evaluate(() => { const s = [...document.querySelectorAll('[data-whole]')].find((x) => x.offsetParent !== null); if (!s) return null; const br = document.createElement('br'); br.setAttribute('data-plant-br', ''); s.insertBefore(br, s.lastChild); return true; }); plantBroken = !!plantBroken && (await keptRead()).broken.length > 0; await page.evaluate(() => { const b = document.querySelector('[data-plant-br]'); if (b) b.remove(); }); }

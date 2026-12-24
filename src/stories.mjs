@@ -15781,6 +15781,8 @@ export const COLOR_PAGES = {
   // school's rules are about. No people.
   'playground-rules': ['D437', 'A playground slide with a ladder, a swing with two ropes hanging from a bar, and a big round ball on the grass between them, drawn as an outline to color'],
   'safe-all-over-school': ['D438', 'A school bus with three windows beside a line on the ground, a big round bell on a wall, and a stairway of four steps with a rail, drawn as an outline to color'],
+  'eleven-to-twenty': ['D439', 'A girl kneeling on a rug with big round counters around her, a basket tipped on its side, and a toy bear sitting beside her, drawn as an outline to color'],
+  'to-twenty-and-back': ['D440', 'A boy sitting in a rocket made out of a tall cardboard box with a pointed top and three fins, a big round moon and a few big stars above him, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

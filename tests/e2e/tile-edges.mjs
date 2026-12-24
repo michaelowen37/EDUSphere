@@ -53,6 +53,7 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'making',   // since pass PP (engineer PA1): an art material, what it made, or a thing glued or laid down, on an answer tile
   'handy',   // since pass PP (engineer PC4): a hand and what it does, a step that keeps us clean or a moment of the day, on an answer tile
   'safely',   // since pass PP (engineer PC5): a slide, a swing, a place in a school or what a child does there, on an answer tile
+  'teens',   // since pass QQ (engineer KC4): a group past ten, a full ten frame and its loose ones, on an answer tile
   'fix',   // since pass OO (engineer EB4): a problem, a thing to try, a bridge, a change or a step, on an answer tile
   'friendart', 'learntool',   // since pass PP (engineer PA3): a friend's art, a hand or a friend by it, and a tool or a thing people did not make, on an answer tile
   'folk',   // since pass OO (engineer EC1): a person, a picture of two people, or a family's food, music, clothes or day, on an answer tile

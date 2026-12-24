@@ -17195,7 +17195,7 @@ function COUNTING_MODULES() { return [
         'When dots are scattered, it is easy to lose your place. Go slowly, and touch each dot once. If you lose your place, start again at the first one. The last number you say tells how many.',
         'When we count on, each number is one more, so after eight comes nine. When we count back, each number is one smaller. Ten, nine, eight, seven.'],
       keyIdea: 'Six, seven, eight, nine and ten are each five and some more.',
-      example: { kind: 'tenframe', filled: 8, caption: 'The top row is five, and three more below make eight.' },
+      example: { kind: 'tenframe', filled: 9, caption: 'The top row is five, and four more below make nine.' },
       script: [
         { say: 'This is a ten frame, with two rows of boxes. The top row is full, and a full row is five. You can see five dots without counting.', show: { kind: 'tenframe', filled: 5 } },
         // Six to ten, each as five and some more, beside the way it is written.
@@ -56632,7 +56632,7 @@ Object.assign(GENERATORS, {
       ['Zara draws one apple for each apple, and one pear for each pear.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
       ['Zara draws a sun for each sunny day, and a cloud for each cloudy day.', KIND, DRAWN, [notReal], 'A picture graph has one picture for each thing.'],
       ['Zara puts all the toys away, but one graph is still there.', KIND, DRAWN, [[REAL, REAL, 'is made of the toys, and the toys were put away.']], 'A picture graph is drawn, so it is still there after the toys are put away.'],
-      ['Zara starts both rows at the same line.', 'Why does she do that?', 'To see which row is longer', [['To make the top row win', 'The top row', 'does not always win. Any row can have more.'], ['To make both rows the same length', 'Starting together', 'does not change how long they are. It only makes them fair to compare.']], 'Both rows start at the same line, so you can see which row is longer.'],
+      ['Zara starts both rows at the same line.', 'Why does she start them there?', 'To see which row is longer', [['To make the top row win', 'The top row', 'does not always win. Any row can have more.'], ['To make both rows the same length', 'Starting together', 'does not change how long they are. It only makes them fair to compare.']], 'Both rows start at the same line, so you can see which row is longer.'],
       ['Zara puts two apples in one square of her mat.', 'How can she fix it?', 'Put one in each square', [['Use one bigger square', 'One bigger square', 'makes the squares different sizes, and then the rows can fool us.'], ['Take both apples away', 'Taking both away', 'leaves those apples out of the graph.']], 'Each thing gets a square of its own, so the longer row really has more.']];
     const [story, prompt, answer, wrong, explain] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [answer, ...wrong.map(([c]) => c)]), answer, explain, visual: null, explainVisual: null, alsoRight: [], whyNot: Object.fromEntries(wrong.map(([c, name, why]) => [c, { name, why }])) };

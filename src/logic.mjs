@@ -17143,9 +17143,11 @@ function COUNTING_MODULES() { return [
       example: { kind: 'dots', count: 5, at: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], box: [3, 3], caption: 'Four at the corners and one in the middle make five.' },
       script: [
         { say: 'Mia has five blocks on her tray. Start with any block you like. Touch each block once and count with her. One, two, three, four, five! The last number tells how many.', show: { kind: 'spots', thing: 'block', at: [[0, 0.5], [1, 0.5], [2, 0.5], [3, 0.5], [4, 0.5]], box: [5, 2], tray: true } },
-        // The still-the-same kind, asked in its bank's words: a move that changes nothing, one gone, and one gone and back again.
-        { say: 'Mia has five blocks on her tray. She pushes them far apart. Are there still five blocks? Yes! Nothing came and nothing went away, so the number stays the same.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
-        { say: 'Then she takes one block off. Are there still five blocks? No! One went away, so now there are four blocks.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
+        // The still-the-same kind, asked in its bank's words: a move that changes nothing, one gone, and one gone and back again. The tray before is
+        // on top and the tray after is below it, so the five in the question can be seen, and the four in its answer (pass QQ, reader RQ4's S1;
+        // the lines showed the tray after alone, and the bank shows the tray before).
+        { say: 'Mia has five blocks on her tray, as you see on top. Then she pushes them far apart, as you see below. Are there still five blocks? Yes! Nothing came and nothing went away, so the number stays the same.', show: { kind: 'pair', stack: true, a: { kind: 'spots', thing: 'block', at: [[1, 0], [2, 0], [3, 0], [1.5, 1], [2.5, 1]], box: [5, 2], tray: true }, b: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } } },
+        { say: 'Then she takes one block off, as you see below. Are there still five blocks? No! One went away, so now there are four blocks.', show: { kind: 'pair', stack: true, a: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true }, b: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } } },
         { say: 'She puts that block back on the tray. One went away and came back, so there are five blocks again.', show: { kind: 'spots', thing: 'block', at: [[0, 0], [0.9, 1], [2, 0.1], [3.1, 1], [4, 0]], box: [5, 2], tray: true } },
         // Each number beside the way it is written, said whole before a question offers it.
         { say: 'Every number has its own way to be written. Here is one dot, and this is how we write one.', show: { kind: 'pair', a: { kind: 'dots', count: 1, at: [[1, 1]], box: [3, 3], tray: true }, b: { kind: 'letters', text: '1' } } },
@@ -17212,7 +17214,7 @@ function COUNTING_MODULES() { return [
         { say: 'Now you try! Find eight spoons, socks or blocks, and count them for your grown-up. Then put five in a row, and the rest in a row below.', show: { kind: 'tenframe', filled: 8 }, voices: [['Find eight spoons, socks or blocks, and count them for your grown-up. Then put five in a row, and the rest in a row below.', 'tell', 'turn']] },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward to 10 with dots and backward from 10 to 0 without them, and leaves out the numbers past 10), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the numbers 6 to 10 and matching each to a ten frame that shows it, and leaves out writing them, which Tracing numbers teaches, and the numbers past 10), K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting 6 to 10 dots, scattered and in a ten frame, with the last number said as how many, and leaves out sets of 11 to 20) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 6 to 10 dots, and leaves out writing it and the numbers past 10), K.CC.B.4 (understand the relationship between numbers and quantities; connect counting to cardinality) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches it for 6 to 10 dots, scattered and in a ten frame, and leaves out 11 to 20).'],
+    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward to 10 with dots and backward from 10 to 0 without them, and leaves out the numbers past 10), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the numbers 6 to 10 and matching each to a ten frame that shows it, and leaves out writing them, which Tracing numbers teaches, and the numbers past 10), K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting 6 to 10 dots, scattered and in a ten frame, with the last number said as how many, and leaves out sets of 11 to 20) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 6 to 10 dots, and leaves out writing it and the numbers past 10), K.CC.B.4 in part (understand the relationship between numbers and quantities; connect counting to cardinality; this lesson teaches one number for each dot and the last number as how many, for 6 to 10 dots scattered and in a ten frame, and leaves out asking that each next number is one larger, which it says on a line and One more, one less asks) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches it for 6 to 10 dots, scattered and in a ten frame, and leaves out 11 to 20).'],
     generators: ['k10-how-many', 'k10-show-number', 'k10-five-and', 'k10-quick-frame', 'k10-tap-group', 'k10-count-back'],
   },
   {
@@ -17411,7 +17413,7 @@ function COUNTING_MODULES() { return [
         { say: 'Some numbers sound alike. Thirteen is ten and three, so it starts with a one. Thirty is three tens, so it starts with a three. Listen for teen at the end, and you know there is just one ten.', show: { kind: 'teens', show: 'twins.3' } },
         { say: 'Say these with me, and make teen nice and long. Fourteen, forty. Fifteen, fifty. Sixteen, sixty. Seventeen, seventy. Eighteen, eighty. Nineteen, ninety.', show: { kind: 'teens', show: 'twins.4.5.6.7.8.9' } },
         { say: 'Which number is fourteen? The one that starts with a one, for one ten! Forty starts with a four, for four tens.', show: { kind: 'teens', show: 'twins.4' } },
-        { say: 'Here is a group, and here is a number. Do they match? The group is ten and nine, and the number says nineteen. Yes!', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.19' }, b: { kind: 'letters', text: '19' } } },
+        { say: 'Here is a group, and here is a number. Do they match? The group is ten and nine, and the number says nineteen. Yes! If the number said ninety, the answer would be no.', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.19' }, b: { kind: 'letters', text: '19' } } },
         { say: 'Now you try. Count out ten socks with your grown-up, and put a few more beside them. What number did you make?', show: { kind: 'teens', show: 'frame.10' } },
       ],
     },
@@ -17433,7 +17435,7 @@ function COUNTING_MODULES() { return [
     // (loopBackTarget), which has to be the one that teaches the numbers past ten (reader RQ1's S12).
     requires: ['eleven-to-twenty'],
     lesson: {
-      paragraphs: ['Count up to twenty, and then count back. Twenty, nineteen, eighteen, all the way to zero. Each number back is one fewer.', 'One more than fourteen is fifteen, and one less is thirteen. The ten stays, and only the loose ones change. One more than nineteen fills another ten, so it is twenty.', 'To compare two numbers, look for the tens first. Twelve has a ten and nine does not, so twelve is bigger. When each has one ten, look at the loose ones. Seventeen is bigger than fourteen, since seven is more than four.', 'Two groups can look different and have the same number. Then they are equal.'],
+      paragraphs: ['Count up to twenty, and then count back. Twenty, nineteen, eighteen, all the way to zero. Each number back is one less.', 'One more than fourteen is fifteen, and one less is thirteen. The ten stays, and only the loose ones change. One more than nineteen fills another ten, so it is twenty.', 'To compare two numbers, look for the tens first. Twelve has a ten and nine does not, so twelve is bigger. When each has one ten, look at the loose ones. Seventeen is bigger than fourteen, since seven is more than four.', 'Two groups can look different and have the same number. Then they are equal.'],
       keyIdea: 'Past ten, the numbers work the same way, with a ten that stays. Look for the ten first, and then the loose ones.',
       example: { kind: 'teens', show: 'steps.14.15', caption: 'One more than fourteen is fifteen.' },
       // P321 paints Rocco and his box rocket on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's numbers show.
@@ -17443,7 +17445,7 @@ function COUNTING_MODULES() { return [
         { say: 'First, count up with Rocco. Eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.', show: { kind: 'teens', show: 'chart.11-20' } },
         // The idea of the lesson, seen before it is used: the second ten numbers are the first ten again, each with a ten.
         { say: 'Look at the two rows. Fourteen is under four, and seventeen is under seven. Each bottom number is the top number, with a ten.', show: { kind: 'teens', show: 'chart.4.7.14.17' } },
-        { say: 'Now count back. Twenty, nineteen, eighteen. Each number back is one fewer.', show: { kind: 'teens', show: 'steps.20.19.18' } },
+        { say: 'Now count back. Twenty, nineteen, eighteen. Each number back is one less.', show: { kind: 'teens', show: 'steps.20.19.18' } },
         { say: 'Count back with Rocco, all the way! Twenty, nineteen, eighteen, seventeen, sixteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, seven, six, five, four, three, two, one, zero. Blast off!', show: { kind: 'teens', show: 'chart.1-20' } },
         { say: 'Listen. Count back. Fourteen, thirteen, twelve. What comes next? Eleven! One loose one went away.', show: { kind: 'teens', show: 'steps.13.12.11' } },
         { say: 'What is one more than fourteen? Put in one more loose one. Ten and five make fifteen!', show: { kind: 'teens', show: 'steps.14.15' } },
@@ -17460,7 +17462,7 @@ function COUNTING_MODULES() { return [
         { say: 'Now you try. Count back from twenty with your grown-up, and say blast off when you get to zero!', show: { kind: 'teens', show: 'chart.20' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward from 11 to 20 and backward from 20 to 0, with groups and without them, and leaves out counting forward from 1 to 10), K.2F in part (generate a number that is one more than or one less than another number up to at least 20; this lesson teaches one more and one less than a number from 10 to 20, and leaves out the numbers under 10), K.2G (compare sets of objects up to at least 20 in each set using comparative language) and K.2H (use comparative language to describe two numbers up to 20 presented as written numerals) and Common Core K.CC.A.2 in part (count forward beginning from a given number within the known sequence; this lesson teaches counting forward from 11 to 20 and the next number after a number from 10 to 19, and leaves out starting from the numbers under 10), K.CC.B.4 in part (understand the relationship between numbers and quantities; connect counting to cardinality; this lesson teaches that each next number is one more and each number back is one fewer, past ten, and leaves out matching one number to each object) and K.CC.C.6 (identify whether the number of objects in one group is greater than, less than, or equal to another group), with groups past the ten Common Core asks for.'],
+    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward from 11 to 20 and backward from 20 to 0, with groups and without them, and leaves out counting forward from 1 to 10), K.2F in part (generate a number that is one more than or one less than another number up to at least 20; this lesson teaches one more and one less than a number from 10 to 20, and leaves out the numbers under 10), K.2G (compare sets of objects up to at least 20 in each set using comparative language) and K.2H (use comparative language to describe two numbers up to 20 presented as written numerals) and Common Core K.CC.A.2 in part (count forward beginning from a given number within the known sequence; this lesson teaches counting forward from 11 to 20 and the next number after a number from 10 to 19, and leaves out starting from the numbers under 10), K.CC.B.4 in part (understand the relationship between numbers and quantities; connect counting to cardinality; this lesson teaches that each next number is one more and each number back is one less, past ten, and leaves out matching one number to each object) and K.CC.C.6 (identify whether the number of objects in one group is greater than, less than, or equal to another group), with groups past the ten Common Core asks for.'],
     generators: ['tb-back', 'tb-step', 'tb-step-group', 'tb-bigger', 'tb-most', 'tb-same'],
   },
   {
@@ -31212,19 +31214,20 @@ const qq1Steps = (low, high) => Array.from({ length: high - low }, (_, i) => `qq
 // What happens to Mia's blocks: how many come or go in all, whether they end in a line, the words, and what came and what went
 // away, for the reason (never what left, since what is left on the tray means the ones that stayed; reader RQ1's M2). Six keep the number
 // and six change it, and one and two are said in both, so hearing a number in what she does never tells which.
+// Each begins with Then, so the picture above it is plainly the tray before (reader RQ4's C1).
 export const QQ1_HAPPENS = [
-  [0, false, 'She pushes them far apart.', 'nothing came and nothing went away'],
-  [0, true, 'She puts them all in a line.', 'nothing came and nothing went away'],
-  [0, false, 'She moves two of them to new spots.', 'nothing came and nothing went away'],
-  [0, false, 'She slides one over to the other side.', 'nothing came and nothing went away'],
-  [0, false, 'She takes one off, and then she puts it back.', 'one went away and came back'],
-  [0, false, 'She takes two off, and then she puts them both back.', 'two went away and came back'],
-  [1, false, 'She puts one more block on the tray.', 'one more came'],
-  [-1, false, 'She takes one off.', 'one went away'],
-  [-1, true, 'She puts them in a line, and then she takes one away.', 'one went away'],
-  [2, false, 'She puts two more blocks on the tray.', 'two more came'],
-  [-2, false, 'She takes two off.', 'two went away'],
-  [1, true, 'She adds another block, and then she lines them all up.', 'one more came'],
+  [0, false, 'Then she pushes them far apart.', 'nothing came and nothing went away'],
+  [0, true, 'Then she puts them all in a line.', 'nothing came and nothing went away'],
+  [0, false, 'Then she moves two of them to new spots.', 'nothing came and nothing went away'],
+  [0, false, 'Then she slides one over to the other side.', 'nothing came and nothing went away'],
+  [0, false, 'Then she takes one off, and puts it back.', 'one went away and came back'],
+  [0, false, 'Then she takes two off, and puts them both back.', 'two went away and came back'],
+  [1, false, 'Then she puts one more block on the tray.', 'one more came'],
+  [-1, false, 'Then she takes one off.', 'one went away'],
+  [-1, true, 'Then she puts them in a line, and takes one away.', 'one went away'],
+  [2, false, 'Then she puts two more blocks on the tray.', 'two more came'],
+  [-2, false, 'Then she takes two off.', 'two went away'],
+  [1, true, 'Then she puts on another block, and lines them all up.', 'one more came'],
 ];
 // Where one to five blocks sit on Mia's tray, in a box of five by two. Before anything happens they are close together (the first ones of
 // QQ1_CLOSE), and that is what the question draws, so a child who only counts the picture gets the number the story said and has to think
@@ -31248,6 +31251,10 @@ const QQ1_CHECKS = [
   [-1, 'She counted a dot two times', 'Counting a dot two times gives too many numbers'],
   [0, 'She counted each dot once', 'Counting each dot once gives as many numbers as dots'],
 ];
+// Every counting Mia can do of one to five dots, as [how many numbers she says, the row of QQ1_CHECKS]: thirteen of them, each dealt as often
+// as the others. Neither the numbers she says nor the dots on her tray tells more than five in thirteen of what she did (reader RQ4's C2: one
+// dot on the tray, or five, told the answer every time).
+const QQ1_COUNTED = [1, 2, 3, 4, 5].flatMap((said) => QQ1_CHECKS.map((x, row) => [said, row, said + x[0]]).filter(([, , dots]) => dots >= 1 && dots <= 5));
 Object.assign(GENERATORS, {
   // Zero to five: how many dots are on the tray, none to five, answered by the number as it is written, which stays quiet (print:), so the child
   // has to read it. Pre-K 4 already asks how many with answers a voice says.
@@ -31258,11 +31265,11 @@ Object.assign(GENERATORS, {
   'z5-show-number': (rng) => { const n = randInt(rng, 0, 5); const choices = shuffle(rng, qq1Near(rng, n, 0, 5).map((k) => `tray:${k}-${qq1Spot(rng, k)}`)); const answer = choices.find((c) => qq1Count(c) === n);
     return { type: 'choice', story: null, prompt: 'Look at this number. Which tray shows it?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, alsoRight: [], aboutWords: qq1About('reads', n, qq1TrayOf(answer).at),
       whyNot: p3WhyNot(choices, answer, (c) => { const k = qq1Count(c); return { name: qq1TrayName(k), why: `shows ${NUMBER_NAMES[k]}, and this number is not ${NUMBER_NAMES[k]}.` }; }) }; },
-  // Zero to five: Mia counts a tray out loud, two, three or four numbers, and the child says what she did, a dot missed, a dot counted two times
-  // or each dot once, a third each. The numbers she says are drawn before the tray is, so hearing them never tells which.
-  'z5-check-count': (rng) => { const said = randInt(rng, 2, 4); const row = randInt(rng, 0, 2); const n = said + QQ1_CHECKS[row][0]; const token = `tray:${n}-${qq1Spot(rng, n)}`; const answer = QQ1_CHECKS[row][1]; const choices = shuffle(rng, QQ1_CHECKS.map((x) => x[1]));
+  // Zero to five: Mia counts a tray out loud, one number to five, and the child says what she did, a dot missed, a dot counted two times or each
+  // dot once, about a third each. What she says and what is on her tray are dealt together, from QQ1_COUNTED, so neither alone tells which.
+  'z5-check-count': (rng) => { const [said, row, n] = pick(rng, QQ1_COUNTED); const token = `tray:${n}-${qq1Spot(rng, n)}`; const answer = QQ1_CHECKS[row][1]; const choices = shuffle(rng, QQ1_CHECKS.map((x) => x[1]));
     const saw = ['She said fewer numbers than there are dots', 'She said more numbers than there are dots', 'She said as many numbers as there are dots'][row];
-    return { type: 'choice', story: `Mia counts the dots on this tray. ${capFirst(countUp(said))}.`, prompt: 'What did she do?', choices, answer, explain: `There ${n === 1 ? 'is one dot' : `are ${NUMBER_NAMES[n]} dots`}, and she said ${NUMBER_NAMES[said]} numbers. ${answer}.`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('checks', `${said}-${n}`, qq1TrayOf(token).at),
+    return { type: 'choice', story: `Mia counts the dots on this tray. ${capFirst(countUp(said))}.`, prompt: 'What did she do?', choices, answer, explain: `There ${n === 1 ? 'is one dot' : `are ${NUMBER_NAMES[n]} dots`}, and she said ${NUMBER_NAMES[said]} ${said === 1 ? 'number' : 'numbers'}. ${answer}.`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('checks', `${said}-${n}`, qq1TrayOf(token).at),
       whyNot: p3WhyNot(choices, answer, (c) => { const [name, does] = QQ1_CHECKS.find((x) => x[1] === c)[2].split(' gives '); return { name, why: `gives ${does}. ${saw}.` }; }) }; },
   // Zero to five: three, four or five dots under a cover for a quick look, in a pattern or mixed up, and how many, in groups pre-K never showed.
   // One and two are pre-K 3's. Five can only be the biggest answer, so four and three are offered beside bigger ones more often than smaller.
@@ -31296,8 +31303,9 @@ Object.assign(GENERATORS, {
   'k10-quick-frame': (rng) => { const n = randInt(rng, 6, 10); return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set: qq1Near(rng, n, 5, 10), n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${qq1FrameParts(n)}`, visual: { kind: 'glance', show: { kind: 'tenframe', filled: n } }, about: qq1About('frame', n) }); },
   // Six to ten: tap the tray with the number of dots heard, the dots scattered.
   'k10-tap-group': (rng) => qq1TapGroup(rng, randInt(rng, 6, 10), 6, 10),
-  // Six to ten: count back, three numbers heard, from ten down to three, and what comes next.
-  'k10-count-back': (rng) => { const a = randInt(rng, 0, 7); return qq1Back(rng, a + 3, a); },
+  // Six to ten: count back, three numbers heard, starting at ten, nine, eight, seven or six, and what comes next, seven down to three. Zero to
+  // five asks for two, one and zero, and a counting from five to three is its own (reader RQ4's C5).
+  'k10-count-back': (rng) => { const a = randInt(rng, 3, 7); return qq1Back(rng, a + 3, a); },
 });
 
 // Fractions on a number line and built from unit fractions. Bottom numbers stay small.
@@ -60240,18 +60248,20 @@ Object.assign(GENERATORS, {
       answer: yes ? 'Yes' : 'No', others: [yes ? 'No' : 'Yes'], about: qq4Key(g), explain: `${yes ? 'Yes' : 'No'}. The group is ${qq4Parts(g)}, and the number says ${oe1Word(m)}.`,
       note: (c) => ({ name: c, why: yes ? `would mean they do not match, but the group and the number are both ${oe1Word(g)}.` : `would mean they match, but the number says ${oe1Word(m)} and the group is ${qq4Parts(g)}.` }) }); },
   // To twenty and back: what comes next, counting back? Two or three numbers are said, and the wrong numbers go too far back, were said
-  // already, or go up from where the counting started, so the answer is the smallest, the middle or the biggest number about equally.
+  // already, or go up from where the counting started, so the answer is the smallest, the middle or the biggest number about equally. A counting
+  // says every step it goes down, and one more or one less says one step, so neither comes just before the other asks for that step (qq1Steps;
+  // reader RQ4's C4).
   'tb-back': (rng) => { const a = randInt(rng, 8, 18); const start = a + (a <= 17 ? randInt(rng, 2, 3) : 2); const heard = oe1Range(a + 1, start).reverse(); const ups = [...heard, start + 1].filter((k) => k <= 20); const place = randInt(rng, 0, 2);
     const others = place === 0 ? shuffle(rng, ups).slice(0, 2) : place === 1 ? [pick(rng, ups), a - randInt(rng, 1, 2)] : [a - 1, a - 2];
-    return qq4Ask(rng, { story: `Listen. Count back. ${oe1Run(heard.map(oe1Word))}`, printedStory: 'Count back.', prompt: 'What comes next?', answer: String(a), others: others.map(String), about: qq4Key(a),
-      explain: `${oe1Num(a)}. One fewer than ${oe1Word(a + 1)} is ${oe1Word(a)}.`,
-      note: (c) => { const w = Number(c); return { name: oe1Num(w), why: w < a ? 'goes too far back. Count back just one.' : w > start ? 'is going up. Counting back, each number is one fewer.' : 'was said already. Keep counting back.' }; } }); },
+    return qq4Ask(rng, { story: `Listen. Count back. ${oe1Run(heard.map(oe1Word))}`, printedStory: 'Count back.', prompt: 'What comes next?', answer: String(a), others: others.map(String), about: qq4Key(a), saysFirstOf: qq1Steps(a, start), asksFirstOf: qq1Steps(a, a + 1),
+      explain: `${oe1Num(a)}. One less than ${oe1Word(a + 1)} is ${oe1Word(a)}.`,
+      note: (c) => { const w = Number(c); return { name: oe1Num(w), why: w < a ? 'goes too far back. Count back just one.' : w > start ? 'is going up. Counting back, each number is one less.' : 'was said already. Keep counting back.' }; } }); },
   // To twenty and back: one more or one less than a written number. The wrong numbers are the number itself, one step the other way, two
   // steps, and one of these numbers with its ten gone (five for fifteen, or four for fourteen), so its mark never points at the answer; the
   // two-step one is left out twice as often, so that the answer stands in no one place among the four.
   'tb-step': (rng) => { const d = pick(rng, [1, -1]); const n = d > 0 ? randInt(rng, 10, 19) : randInt(rng, 11, 20); const a = n + d; const said = d > 0 ? 'more' : 'less';
     const bare = pick(rng, [a, n, n - d].map((w) => w - 10).filter((w) => w >= 1 && w <= 10)); const all = [...new Set([n, n - d, a + d, bare])].filter((w) => w >= 1 && w <= 20); const drop = pick(rng, [n, n - d, a + d, a + d, bare]); const others = all.length > 3 ? all.filter((w) => w !== drop) : all;
-    return qq4Ask(rng, { story: 'Look at this number.', prompt: `What is one ${said} than ${oe1Word(n)}?`, visual: { kind: 'letters', text: String(n) }, answer: String(a), others: others.map(String), about: qq4Key(a),
+    return qq4Ask(rng, { story: 'Look at this number.', prompt: `What is one ${said} than ${oe1Word(n)}?`, visual: { kind: 'letters', text: String(n) }, answer: String(a), others: others.map(String), about: qq4Key(a), saysFirstOf: qq1Steps(Math.min(n, a), Math.max(n, a)), asksFirstOf: qq1Steps(Math.min(n, a), Math.max(n, a)),
       explain: d > 0 ? `${oe1Num(a)}. Put one more with ${oe1Word(n)}, and that makes ${oe1Word(a)}.` : `${oe1Num(a)}. Take one away from ${oe1Word(n)}, and ${oe1Word(a)} are left.`,
       note: (c) => { const w = Number(c); return { name: oe1Num(w), why: w === n ? `is where we start. We want one ${said}.` : w === n - d ? `is one ${d > 0 ? 'less' : 'more'} than ${oe1Word(n)}. We want one ${said}.` : w === a + d ? `is two ${said} than ${oe1Word(n)}. We want just one ${said}.` : w === 10 ? `is much less than ${oe1Word(n)}. We want just one ${said}.` : 'has no full ten, and the ten stays.' }; } }); },
   // To twenty and back: the same step with groups. The wrong groups are the same number, one step the other way, or two steps; half the time
@@ -72419,7 +72429,7 @@ export const WONDER = [
     ],
     closing: 'What comes in groups at your home? Count one group with a grown-up.',
   },
-  // Pass QQ (writer WQ), for To twenty and back: the lesson counts back from twenty to zero, each number one fewer. This asks why
+  // Pass QQ (writer WQ), for To twenty and back: the lesson counts back from twenty to zero, each number one less. This asks why
   // people count back at all, and no answer is the right one. Each voice has a point of its own: counting back says how many
   // are left, where counting up says how many are done (six porch steps: six to go at the top, zero on the grass); it makes
   // the waiting part of the fun; zero can mean that the day is here, a full word as well as an empty one; and the count is for
@@ -72505,7 +72515,7 @@ export const WONDER = [
     perspectives: [
       { voice: 'A scientist', says: 'One wet afternoon my dad and I sat at the big window, and I decided to count the raindrops on the glass. I had just learned to count to one hundred, and I wanted to use all of it. I started at the top corner. I got to nine, and then two of my drops slid together and became one. I did not know whether to call that nine or eight. While I was thinking, a new drop landed, and three others ran away down the glass. My dad asked me what was making it so hard. I said that the raindrops would not stay themselves. A step on the stairs stayed one step while I counted it. A raindrop could turn into half of a bigger raindrop at any moment. So we tried something else. My dad set six spoons on the windowsill, and I counted those. They stayed six, however long I looked at them. Technically, I could only count things that stayed apart long enough to be counted. The rain was real, and there was a lot of it, and it still was not a number of drops. We left the spoons there until the rain stopped.' },
       { voice: 'An artist', says: 'I had eight crayons in a box, and I counted them every time I put them away. There were always eight, and I liked that. One evening my mom held up the box, and she asked me how many pictures were inside it. I laughed, because there were no pictures in a crayon box. My mom only smiled and waited. So I took out the blue crayon, and I drew a boat. That was my first picture. I drew a bird beside it with the same crayon, and that was two. It could have made a blue hat next, or a blue door, or a blue mountain. Then I thought about all the pictures that blue and red could make together. I looked into the box again, and it felt much bigger than it was. The crayons stood in one neat row, and I could touch each one as I counted. I could not touch a picture that I had not drawn yet. I think that was why I could not count them. Counting worked on things that were already there. My mom asked me if I was done. I said that I had done two, and that nobody knew how many more there were. She laughed, and she moved the plates over to make room for my paper.' },
-      { voice: 'A grandparent of faith', says: 'On Sunday evenings my grandmother read to me from her big Bible. One of the stories was about Abraham, who was old, and who had no children yet. He wanted a family very much. One night God told him to look up and count the stars, if he could. I had just learned to count to one hundred, so I wanted to try it for him. My grandmother put on her coat and helped me into mine, and we stood in the yard and looked up. I counted thirty stars over the chimney. Then I turned around, and there was the whole other half of the sky. More stars came out while I stood there, one and then another, in places that I had already counted. I said that Abraham could never have finished either. My grandmother said that he was not meant to finish. God was telling him that his family would be like that one day, too many to count. She said that Abraham believed it before he had held even one baby. I believe that a promise can be bigger than counting. I did not know how many stars there were, and I was glad of every one. We went in when our toes were cold, and she read me the end of the story.' },
+      { voice: 'A grandparent of faith', says: 'On Sunday evenings my grandmother read to me from her big Bible. One of the stories was about Abraham, who was old, and who had no children yet. He wanted a family very much. One night God told him to look up and count the stars, if he could. I could count to one hundred by then, so I wanted to try it for him. My grandmother put on her coat and helped me into mine, and we stood in the yard and looked up. I counted thirty stars over the chimney. Then I turned around, and there was the whole other half of the sky. More stars came out while I stood there, one and then another, in places that I had already counted. I said that Abraham must have stopped too. My grandmother said that he was not meant to finish. God was showing him how big his family would be one day. She said that Abraham believed it before he had held even one baby. I believe that a promise can be bigger than counting. I did not know how many stars there were, and I was glad of every one. We went in when our toes were cold, and she read me the end of the story.' },
       { voice: 'A skeptic', says: 'My grandpa was cutting my hair on the porch, with a towel around my neck. I asked him how many hairs were on my head. He said that he did not know, and he asked me whether I thought that anybody could count them. I said no right away. There were far too many hairs, and they all looked the same. My grandpa said that too many was not the same as cannot. So the two of us tried it. He held up one small lock from the front, and we counted the hairs in it together. We got to forty, and then the wind moved the lock, and we lost our place. I said that this proved that it could not be done. My grandpa said that it only proved that the two of us had not done it yet. I thought about that while he swept the porch. With a very fine comb, and a whole week, and a friend to hold each lock still, it might be done after all. I think too many and cannot are different, at least for hair. We had only run out of afternoon. I felt my head, and I guessed a number anyway.' },
     ],
     closing: 'What would you like to count today? What might be too tricky to count?',

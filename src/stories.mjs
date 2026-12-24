@@ -11893,7 +11893,7 @@ STORIES['eleven-to-twenty'] = {
   ],
 };
 // Before I get to zero (to-twenty-and-back): a count back from twenty that skips a number, and the boy who knows which one,
-// because fourteen is ten and four and one fewer is ten and three. Darius is a one-off of this story.
+// because fourteen is ten and four and one less is ten and three. Darius is a one-off of this story.
 STORIES['to-twenty-and-back'] = {
   about: 'a rug covered in blocks, a count back from twenty, and the number that got skipped',
   more: [{ serial: 'S4793', after: 1, alt: 'The boy scooping up blocks with both hands beside the toy box, his mom counting on her fingers' }, { serial: 'S4794', after: 2, alt: 'The boy holding one block up in the air with his mouth open, his mom looking surprised' }, { serial: 'S4795', after: 4, alt: 'The boy dropping blocks into the box, his mom laughing beside him' }, { serial: 'S4796', after: 5, alt: 'The boy with both arms up beside the full box, the rug clear, his mom clapping' }],
@@ -11906,7 +11906,7 @@ STORIES['to-twenty-and-back'] = {
     'Fourteen is ten and four, he said, so take one away, and ten and three are left. Thirteen comes next, and then twelve!',
     'Mom laughed. Then you had better do the counting, she said. So Darius did. Thirteen, twelve, eleven, ten, and the blocks flew into the box.',
     'Nine, eight, seven, six, five, four, three, two, one, he counted. He dropped in the very last block. Zero! he shouted, and the rug was clear.',
-    'Each number back is one fewer. Past ten, the ten stays where it is.',
+    'Each number back is one less. Past ten, the ten stays where it is.',
   ],
   audio: [
     '[calmly] Blocks covered the whole rug, and supper was nearly ready. [in a warm, teasing voice] Can you put them all in the box before I get to zero? asked Mom. [calmly] She started at twenty.',
@@ -11915,7 +11915,7 @@ STORIES['to-twenty-and-back'] = {
     '[in a small, sure voice, thoughtful] Fourteen is ten and four, he said, so take one away, and ten and three are left. Thirteen comes next, and then twelve!',
     '[warmly] Mom laughed. [in a warm, teasing voice] Then you had better do the counting, she said. [calmly] So Darius did. [in a small, sure voice, counting] Thirteen, twelve, eleven, ten, and the blocks flew into the box.',
     '[in a small, sure voice, counting] Nine, eight, seven, six, five, four, three, two, one, he counted. [calmly] He dropped in the very last block. [in a small, sure voice, joyful] Zero! he shouted, and the rug was clear.',
-    '[slowly, warmly] Each number back is one fewer. Past ten, the ten stays where it is.',
+    '[slowly, warmly] Each number back is one less. Past ten, the ten stays where it is.',
   ],
 };
 // Rolls for the long table (ways-to-make-k): seven rolls on two plates, ways tried in no order and lost track of, and the way
@@ -15438,7 +15438,7 @@ export const COLOR_PAGES = {
   'sorting': ['D96', 'A child on a bedroom floor sorting socks into three piles, striped, dotted and plain, a laundry basket and a bed with a checked blanket behind'],
   'solids': ['D97', 'A child in a playroom pointing at a ball, a block, a can and a party hat lined up on a low shelf, a striped rug and a window behind'],
   'making-ten': ['D98', 'A child at a classroom table holding up both open hands, fingers spread, beside a cup of counting bears and a ten-frame mat'],
-  'more-and-fewer-10': ['D99', 'A family on the beach under a striped umbrella, two children comparing buckets of seashells, one heaped full and one nearly empty, a sandcastle and a crab nearby'],
+  'more-and-fewer-10': ['D99', 'A family on the beach under a striped umbrella, two children laying seashells in two rows on a blanket, one row beside the other, two empty buckets on their sides, a sandcastle and a crab nearby'],
   'letter-names': ['D100', 'Children on a school bus singing together'],
   'big-and-small-letters': ['D101', 'A big mother goose and a small gosling walking side by side along a grassy pond edge, with cattails, a big tree, a small bush and a wooden fence'],
   'letter-sounds': ['D102', 'A boy bouncing a big ball in a park beside his dad on a bench with a big teddy bear, a bus passing on the road behind the fence'],

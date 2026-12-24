@@ -11930,7 +11930,7 @@ STORIES['ways-to-make-k'] = {
     'Alba tried five rolls and two. Next came three and four, and then six and one. Had she tried five and two already? She could not remember, and she could not tell if any way was left.',
     'Go in order, said Grandma, and move just one roll at a time.',
     'So Alba started with six and one. She moved one roll across, and that made five and two. One more made four and three. Still seven! she said. No roll came, and no roll went away.',
-    'She kept going, one roll at a time, to three and four, two and five, one and six. That is every way, said Alba, and I missed none!',
+    'She kept going, one roll at a time, to three and four, two and five, one and six. That is every way with rolls on both plates, said Alba, and I missed none!',
     'Alba chose four and three. Then her little brother reached up, took a roll and ate it, and that was a whole new number.',
     'Move one at a time, and the number in all stays the same. Go in order, and you find every way.',
   ],
@@ -11939,7 +11939,7 @@ STORIES['ways-to-make-k'] = {
     '[calmly] Alba tried five rolls and two. Next came three and four, and then six and one. [puzzled] Had she tried five and two already? She could not remember, and she could not tell if any way was left.',
     '[pause] [in a soft, slow voice] Go in order, said Grandma, and move just one roll at a time.',
     '[calmly] So Alba started with six and one. She moved one roll across, and that made five and two. One more made four and three. [in a light, happy voice, surprised] Still seven! she said. No roll came, and no roll went away.',
-    '[calmly] She kept going, one roll at a time, to three and four, two and five, one and six. [in a light, happy voice, proud] That is every way, said Alba, and I missed none!',
+    '[calmly] She kept going, one roll at a time, to three and four, two and five, one and six. [in a light, happy voice, proud] That is every way with rolls on both plates, said Alba, and I missed none!',
     '[calmly] Alba chose four and three. [playful] Then her little brother reached up, took a roll and ate it, and that was a whole new number.',
     '[slowly, warmly] Move one at a time, and the number in all stays the same. Go in order, and you find every way.',
   ],
@@ -15919,7 +15919,7 @@ export const COLOR_PAGES = {
   'to-twenty-and-back': ['D440', 'A boy sitting in a rocket made out of a tall cardboard box with a pointed top and three fins, a big round moon and a few big stars above him, drawn as an outline to color'],
   // Every way to make a number's and Count to one hundred's coloring pages (pass QQ, engineer KC6): paper dots tossed over a rug, and a wall
   // chart whose squares are empty, for a child to fill.
-  'ways-to-make-k': ['D441', 'A boy kneeling on a striped rug, tossing big round paper dots up into the air, a table with a jar of crayons beside him and a window with curtains behind him, drawn as an outline to color'],
+  'ways-to-make-k': ['D441', 'A boy kneeling on a plain rug, tossing big round paper dots up into the air, a table with a jar of crayons beside him and a window with striped curtains behind him, drawn as an outline to color'],
   'count-to-100': ['D442', 'A girl standing on a school rug beside a big wall chart of empty squares, a shelf with three books and a plant in a pot on the other side of her, drawn as an outline to color'],
   // Heavier and holds more's coloring page (pass QQ, engineer KC8): a balance with a rock and a feather, a tall vase and a short tub, and a bucket.
   'heavier-and-holds-more': ['D443', 'A classroom table with a two-pan balance, a big round rock in the low pan and one feather in the high pan, a tall thin vase and a short wide tub beside it, a bucket with a handle on the floor, a window with a striped curtain and a shelf of plain boxes behind'],

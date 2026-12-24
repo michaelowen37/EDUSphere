@@ -14822,6 +14822,10 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Food that helps me grow's and Good food and moving every day's coloring pages (pass PP, engineer PC3): foods the first lesson names and a glass
+  // of water, and a lunch of many kinds with a ball to play with. No people, and no plate cut in parts.
+  'food-that-helps-me-grow': ['D432', 'A big peeled banana beside a round orange with one leaf, and a bowl of rice beside a tall glass of water, drawn as an outline to color'],
+  'good-food-and-moving': ['D433', 'A lunch tray with a slice of bread, an egg, a piece of broccoli and a bowl of yogurt on it, and a big ball with three stripes beside the tray, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

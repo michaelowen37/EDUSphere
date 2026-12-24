@@ -8284,9 +8284,9 @@ function PREK3_MODULES() { return [
         'There are lots of ways to move! We can move our feet, our arms or our hands.'],
       keyIdea: 'Fast music, move fast. Slow music, move slowly. When the music stops, stand still.',
       example: { kind: 'pair', full: true, a: { kind: 'dance', show: 'fast.drum' }, b: { kind: 'dance', show: 'petra.feet.fast' }, caption: 'The drum plays fast music, so Petra moves her feet fast.' },
-      // P304 paints Petra and her dad dancing at home, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the
+      // P304 paints Petra and her dad standing still to listen at home, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of the two of them standing still shows.
-      pictures: [{ serial: 'P304', alt: 'A small girl with strawberry-blond hair falling smooth from under a wide mint-green headband and fair skin in a magenta t-shirt and gray leggings, dancing on a living room rug with both arms up in the air and one foot off the floor, her dad dancing right beside her and clapping his hands, a man with reddish-brown hair in a short low ponytail, a short beard and fair skin in a green-and-white striped sweater, both barefoot and laughing, a small round speaker on a low shelf behind them', step: 0 }],
+      pictures: [{ serial: 'P304', alt: 'A small girl with strawberry-blond hair falling smooth from under a wide mint-green headband and fair skin in a magenta t-shirt and gray leggings, standing still on a living room rug with one hand behind her ear to listen, her dad standing still right beside her with one hand behind his ear, a man with reddish-brown hair in a short low ponytail, a short beard and fair skin in a green-and-white striped sweater, both barefoot and smiling, a small round speaker on a low shelf behind them', step: 0 }],
       script: [
         { say: 'Petra and her dad play a game with music. It is called match the music! First, they stand still, so they can listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
         // Fast, slow and stopped, heard and seen: one note for each boom.
@@ -8564,7 +8564,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'handy', show: 'row.trash.wash', caption: 'The used tissue goes in the trash. Then we wash our hands.' },
       // P316 paints Yusra and her grandpa at the bathroom sink, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing
       // of the toothbrush, the soap and the tissues shows.
-      pictures: [{ serial: 'P316', alt: 'A small girl with thick black hair gathered up in one wide coral band and golden-tan skin in a mint-green nightshirt, standing on a low step stool at a bathroom sink and holding one small purple toothbrush, her grandpa standing right beside her and holding a small tube of toothpaste with nothing printed on it, a man with white hair combed back, a neat white beard and golden-tan skin in a navy robe, both smiling', step: 0 }],
+      pictures: [{ serial: 'P316', alt: 'A small girl with thick black hair gathered up in one wide coral band and golden-tan skin in a mint-green nightshirt, standing on a low step stool at a bathroom sink with one bar of soap and one box with a tissue coming out of its top beside it, and holding one small purple toothbrush, her grandpa standing right beside her and holding a small tube of toothpaste with nothing printed on it, a man with white hair combed back, a neat white beard and golden-tan skin in a navy robe, both smiling', step: 0 }],
       script: [
         { say: 'Yusra and her grandpa are at the sink. They have a toothbrush, soap and a tissue! What is each one for?', show: { kind: 'handy', show: 'row.brush.soap.tissue' } },
         { say: 'Germs are tiny, too small to see. Some germs can make us sick. Here is a pretend magic glass that shows them. Look, these hands have germs!', show: { kind: 'handy', show: 'germhands' } },
@@ -14324,9 +14324,9 @@ function PREK_MODULES() { return [
         'Two friends can move like the same music in different ways. There is no one right way to dance.'],
       keyIdea: 'Listen for the clues in the music, and then move in your own way.',
       example: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy', caption: 'The music is bouncy, so Winslow jumps up and down, and Orla\'s arms hop up and down, too.' },
-      // P305 paints Winslow and Orla dancing at school with a grown-up near, on the first line, which names them (docs/ART-REQUESTS.md). Until
+      // P305 paints Winslow and Orla keeping still to listen at school with a grown-up near, on the first line, which names them (docs/ART-REQUESTS.md). Until
       // it is painted, the line's drawing of the two friends keeping still shows.
-      pictures: [{ serial: 'P305', alt: 'A small boy with black hair rolled back from his forehead under a wide red headband and deep brown skin in a marigold long-sleeved shirt, dancing on a classroom rug and swinging a long sky-blue scarf through the air, his friend right beside him, a small girl with light-brown hair tied at one side with a white ribbon and tan skin in a plum top, dancing in a purple wheelchair with both arms spread wide, their teacher right beside them and clapping her hands, a woman with silver hair falling smooth to her elbows and light brown skin in a teal dress, all three smiling', step: 0 }],
+      pictures: [{ serial: 'P305', alt: 'A small boy with black hair rolled back from his forehead under a wide red headband and deep brown skin in a marigold long-sleeved shirt, standing still on a classroom rug with one hand behind his ear to listen and a long sky-blue scarf over his other arm, his friend right beside him, a small girl with light-brown hair tied at one side with a white ribbon and tan skin in a plum top, sitting still in a purple wheelchair with one hand behind her ear, their teacher right beside them with one finger held up to listen too, a woman with silver hair falling smooth to her elbows and light brown skin in a teal dress, all three smiling', step: 0 }],
       script: [
         { say: 'Winslow and his friend Orla keep still, and they listen. Music gives us clues! The clues can help us move.', show: { kind: 'dance', show: 'winslow.still+orla.still' } },
         // The four musics and what each one does.
@@ -14378,7 +14378,7 @@ function PREK_MODULES() { return [
       example: { kind: 'stage', show: 'row.elephant.beach.hataway', caption: 'The elephant tells who, the beach tells where, and the wind blowing the hat away tells what happens.' },
       // P307 paints Rohan and his teacher acting an elephant, on the first line, which names them (docs/ART-REQUESTS.md). Until it is painted, the
       // line's four who's show, and each one is drawn again on a later line.
-      pictures: [{ serial: 'P307', alt: 'A small boy with soft black hair parted on one side with a little cowlick and warm brown skin in a snow-white t-shirt, standing on a classroom rug and swinging one arm in front of his face like an elephant\'s trunk, his teacher standing right beside him and swinging one arm the same way, a woman with dark brown hair in a loose low twist and light brown skin in a forest-green dress, both laughing', step: 0 }],
+      pictures: [{ serial: 'P307', alt: 'A small boy with soft black hair parted on one side with a little cowlick and warm brown skin in a snow-white t-shirt, standing on a classroom rug and swinging one arm in front of his face like an elephant\'s trunk, his teacher standing right beside him and swinging one arm the same way, a woman with dark brown hair in a loose low twist and light brown skin in a forest-green dress, both laughing, four big plain picture cards in a row on the wall behind them, one of an elephant, one of a dinosaur, one of a puppy and one of an octopus', step: 0 }],
       script: [
         { say: 'Rohan and his teacher want to make up a story of their own and act it out. Who will it be about? It could be an elephant, a dinosaur, a puppy or an octopus. Rohan picks the elephant!', show: { kind: 'stage', show: 'row.elephant.dinosaur.puppy.octopus' } },
         // The three parts, one at a time, and then together.
@@ -14724,9 +14724,9 @@ function PREK_MODULES() { return [
         'A book or blocks need no healthy job at all. Everyone forgets sometimes, and then a grown-up can remind us.'],
       keyIdea: 'What just happened, or what comes next, tells us when to wash our hands and when to brush our teeth.',
       example: { kind: 'handy', show: 'row.wash.snack', caption: 'A snack comes next, so it is time to wash our hands first.' },
-      // P317 paints Sanjay and his mom at the kitchen sink before a snack, on the first line (docs/ART-REQUESTS.md). Until it is painted, the
+      // P317 paints Sanjay and his mom at the bathroom sink, on the first line (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of the two jobs shows.
-      pictures: [{ serial: 'P317', alt: 'A small boy with black hair in loose waves brushed to one side and deep brown skin in a tomato-red striped t-shirt, standing at a low kitchen sink and rubbing his soapy hands together under running water, his mom standing right beside him and holding a folded white towel, a woman with black hair falling to her elbows and deep brown skin in a teal tunic, one plate with a cut sandwich on the counter near them, both smiling', step: 0 }],
+      pictures: [{ serial: 'P317', alt: 'A small boy with black hair in loose waves brushed to one side and deep brown skin in a tomato-red striped t-shirt, standing at a low bathroom sink with the faucet turned off and washing his hands, rubbing them together with thick white soap foam, his mom standing right beside him and holding a folded white towel, a woman with black hair falling to her elbows and deep brown skin in a teal tunic, one green toothbrush standing in a cup beside the sink, both smiling', step: 0 }],
       script: [
         { say: 'Sanjay has healthy jobs to do every day. He washes his hands, and he brushes his teeth! He wants to remember when, all by himself. How will he know?', show: { kind: 'handy', show: 'row.wash.brushing' } },
         { say: 'Here is his secret. He stops and thinks, what did I just do, and what comes next? The bathroom can tell him, and a snack can tell him, too!', show: { kind: 'handy', show: 'row.toilet.snack' } },
@@ -14786,7 +14786,7 @@ function PREK_MODULES() { return [
       example: { kind: 'safely', show: 'row.runs.hallbump.walks', caption: 'If Yosef runs, he could bump somebody. So he walks on one side.' },
       // P319 paints Yosef and his teacher in the school hall, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the
       // three places shows.
-      pictures: [{ serial: 'P319', alt: 'A small boy with dark brown hair to his chin, parted in the middle, and light olive skin in a plum-purple t-shirt and sand-colored pants, walking along one side of a wide bright school hall with empty hands, his teacher walking right beside him, a woman with gray hair pulled back under a wide gold headband and deep brown skin in a forest-green dress, one door open at the far end of the hall, both smiling', step: 0 }],
+      pictures: [{ serial: 'P319', alt: 'A small boy with dark brown hair to his chin, parted in the middle, and light olive skin in a plum-purple t-shirt and sand-colored pants, walking along one side of a wide bright school hall with empty hands, his teacher walking right beside him, a woman with gray hair pulled back under a wide gold headband and deep brown skin in a forest-green dress, one open door beside them showing long lunch tables, and one wide window at the far end of the hall showing a yellow school bus waiting outside, both smiling', step: 0 }],
       script: [
         { say: 'Yosef goes all over his school now! He goes to the hall, the bus line and the lunch room. Every place has rules.', show: { kind: 'safely', show: 'row.hall.bus.lunch' } },
         { say: 'Why do places have rules? Every rule has a reason. So Yosef stops, and he thinks about what could go wrong! If he forgets a rule, his teacher gives him a reminder.', show: { kind: 'safely', show: 'think' } },

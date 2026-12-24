@@ -27,7 +27,7 @@ template into `GENERATORS` in `src/logic.mjs` and fill in the blanks:
 ```
 
 Steps:
-1. Add the generator with a new id (`m1-`, `m2-`, `m3-` for the fraction modules; `k5-`/`k10-` via the counting factory).
+1. Add the generator with a new id (`m1-`, `m2-`, `m3-` for the fraction modules; `z5-` and `k10-` for kindergarten's Zero to five and Six to ten).
 2. Add the id to the module's `generators` list.
 3. Add an independent check in `tests/logic.test.mjs`, section 1, next to the others. It must recompute the answer from the question text or numbers WITHOUT using the generator's own answer, e.g.
    `if (genId === 'm2-example') { const [a, b] = nums[0].split('/').map(Number); if (!L.fracEqual(L.frac(a, b), parse(q.answer))) problems.push('example: answer not equivalent'); }`

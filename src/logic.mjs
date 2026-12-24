@@ -17157,9 +17157,9 @@ function COUNTING_MODULES() { return [
         { say: 'Now every dot is gone. Which number tells how many dots are on the tray? Zero! Zero means none, and this is how we write zero.', show: { kind: 'pair', a: { kind: 'dots', count: 0, at: [], box: [3, 3], tray: true }, b: { kind: 'letters', text: '0' } } },
         // The show-the-number kind: the number is only seen, and then the tray that shows it.
         { say: 'Look at this number. Which tray shows it? The tray with three dots! This number says three.', show: { kind: 'pair', a: { kind: 'letters', text: '3' }, b: { kind: 'dots', count: 3, at: [[1, 0], [0.3, 1.6], [1.7, 1.6]], box: [3, 3], tray: true } } },
-        // The check-a-count kind: Mia's own counting is heard, and the child says what she did, a dot missed, a dot counted twice, or just right.
+        // The check-a-count kind: Mia's own counting is heard, and the child says what she did, a dot missed, a dot counted twice, or each dot once.
         { say: 'Mia counts the dots on this tray. One, two, three. What did she do? She missed a dot! There are four dots, and each dot needs a number.', show: { kind: 'dots', count: 4, at: [[0.2, 0], [1.7, 0.4], [0.4, 1.5], [1.8, 1.9]], box: [3, 3], tray: true } },
-        { say: 'She counts again. One, two, three, four, five. What did she do? She counted a dot two times! Then she touches each dot once. One, two, three, four. She counted just right!', show: { kind: 'dots', count: 4, at: [[0.2, 0], [1.7, 0.4], [0.4, 1.5], [1.8, 1.9]], box: [3, 3], tray: true } },
+        { say: 'She counts again. One, two, three, four, five. What did she do? She counted a dot two times! Now she goes slowly. One, two, three, four. She counted each dot once!', show: { kind: 'dots', count: 4, at: [[0.2, 0], [1.7, 0.4], [0.4, 1.5], [1.8, 1.9]], box: [3, 3], tray: true } },
         // The quick look: the same five under the cover, then open with its answer.
         { say: 'Now some dots hide under a cover. Tap the eye, and take a quick look.', show: { kind: 'glance', show: { kind: 'dots', count: 5, at: [[0, 0.5], [1, 0.5], [2, 0.5], [0.5, 1.5], [1.5, 1.5]], box: [3, 3] } } },
         { say: 'How many dots did you see? Five! Three on top and two below make five.', show: { kind: 'dots', count: 5, at: [[0, 0.5], [1, 0.5], [2, 0.5], [0.5, 1.5], [1.5, 1.5]], box: [3, 3] } },
@@ -31150,9 +31150,10 @@ const qq1Count = (token) => Number((/^(?:tray|tenframe):(\d+)/.exec(String(token
 // smallest, the middle one nor the biggest is a safe tap.
 const qq1Near = (rng, n, least, most) => { const starts = []; for (let s = Math.max(least, n - 2); s <= Math.min(n, most - 2); s += 1) starts.push(s); const s = pick(rng, starts); return [s, s + 1, s + 2]; };
 // What a card is about, so no two cards of a round are about the same thing (aboutWords, read by buildAttempt): a number read off its mark,
-// a scattered tray counted, a ten frame, a tray tapped, and always the very picture, by its token, so a tray counted in one card is never the
-// tray of a later one. Zero to five and Six to ten hold more keys than a triple dose of fifteen, which one key a number did not.
-const qq1About = (what, n, token) => [`qq1 ${what} ${n}`, ...(token ? [`qq1 picture ${token}`] : [])];
+// a scattered tray counted, a ten frame, a tray tapped, and the very group, by its dots' places, so a group counted in one card is never
+// the group of a later one, on a tray or under the cover. Zero to five and Six to ten hold more keys than a triple dose of fifteen, which one
+// key a number did not.
+const qq1About = (what, n, at) => [`qq1 ${what} ${n}`, ...(at && at.length ? [`qq1 places ${JSON.stringify(at)}`] : [])];
 // Why a count that is too big or too small is wrong, for dots a child can touch: how to count so it comes out right.
 const qq1CountWhy = (x, n) => (x > n ? 'is too many. Touch each dot once, and stop when every dot is touched.' : 'is not enough. Touch each dot once, until every dot has a number.');
 // Why, after a quick look: look again, since the dots are under the cover.
@@ -31169,7 +31170,7 @@ const qq1Numbers = (rng, { story = null, prompt, set, n, why, explain, visual = 
     whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(NUMBER_NAMES[Number(c)]), why: why(Number(c)) })) }; };
 // Tap the tray with eight dots, in Six to ten: three trays, one named. Its reason compares the tray tapped with the number asked for.
 const qq1TapGroup = (rng, n, least, most) => { const choices = shuffle(rng, qq1Near(rng, n, least, most).map((k) => `tray:${k}-${qq1Spot(rng, k)}`)); const answer = choices.find((c) => qq1Count(c) === n);
-  return { type: 'choice', story: null, prompt: `Tap the tray with ${NUMBER_NAMES[n]} dots.`, choices, answer, explain: `This is the tray with ${NUMBER_NAMES[n]} dots. ${qq1Counted(n)}`, visual: null, explainVisual: null, alsoRight: [], aboutWords: qq1About('taps', n, answer),
+  return { type: 'choice', story: null, prompt: `Tap the tray with ${NUMBER_NAMES[n]} dots.`, choices, answer, explain: `This is the tray with ${NUMBER_NAMES[n]} dots. ${qq1Counted(n)}`, visual: null, explainVisual: null, alsoRight: [], aboutWords: qq1About('taps', n, qq1TrayOf(answer).at),
     whyNot: p3WhyNot(choices, answer, (c) => { const k = qq1Count(c); return { name: qq1TrayName(k), why: k > n ? 'has too many dots, more than we want.' : 'has too few dots, not as many as we want.' }; }) }; };
 // Counting back: the counting heard, start down to the number before the answer, and what comes next. Where the answer stands among the three
 // is drawn first: the smallest (beside two numbers heard), the middle one (beside one heard and one that comes too soon) or the biggest
@@ -31217,33 +31218,33 @@ const qq1After = (n, [change, line, words]) => { const before = QQ1_CLOSE.slice(
   if (/moves two/.test(words)) return [...before.slice(0, n - 2), [0, 1], [4, 1]];
   if (/slides one/.test(words)) return [...before.slice(1), [4, 1]];
   return change > 0 ? [...before, [4, 1], [0, 1]].slice(0, after) : before.slice(0, after); };
-// What Mia did when she counted a tray: a dot missed, a dot counted two times, or just right, each as the answer says it, with what it does to
-// the count and what is said once the child has answered.
+// What Mia did when she counted a tray: a dot missed, a dot counted two times, or each dot once, as the answers say it, and what each
+// does to the count, for the reason after a wrong tap. The reason uses no word of the answer still to be found, so it is always heard.
 const QQ1_CHECKS = [
   [1, 'She missed a dot', 'Missing a dot gives too few numbers'],
   [-1, 'She counted a dot two times', 'Counting a dot two times gives too many numbers'],
-  [0, 'She counted just right', 'Counting just right gives one number for each dot'],
+  [0, 'She counted each dot once', 'Counting each dot once gives as many numbers as dots'],
 ];
 Object.assign(GENERATORS, {
   // Zero to five: how many dots are on the tray, none to five, answered by the number as it is written, which stays quiet (print:), so the child
   // has to read it. Pre-K 4 already asks how many with answers a voice says.
   'z5-how-many': (rng) => { const n = randInt(rng, 0, 5); const token = `tray:${n}-${qq1Spot(rng, n)}`; const choices = shuffle(rng, qq1Near(rng, n, 0, 5).map((k) => `print:${k}`)); const answer = `print:${n}`;
-    return { type: 'choice', story: null, prompt: 'Which number tells how many dots are on the tray?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('reads', n, token),
+    return { type: 'choice', story: null, prompt: 'Which number tells how many dots are on the tray?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('reads', n, qq1TrayOf(token).at),
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This number', why: qq1ReadWhy(Number(c.slice(6)), n) })) }; },
   // Zero to five: a number is shown and not said, and the child taps the tray that shows it.
   'z5-show-number': (rng) => { const n = randInt(rng, 0, 5); const choices = shuffle(rng, qq1Near(rng, n, 0, 5).map((k) => `tray:${k}-${qq1Spot(rng, k)}`)); const answer = choices.find((c) => qq1Count(c) === n);
-    return { type: 'choice', story: null, prompt: 'Look at this number. Which tray shows it?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, alsoRight: [], aboutWords: qq1About('reads', n, answer),
+    return { type: 'choice', story: null, prompt: 'Look at this number. Which tray shows it?', choices, answer, sideBySide: true, explain: `This number says ${NUMBER_NAMES[n]}. ${qq1Counted(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, alsoRight: [], aboutWords: qq1About('reads', n, qq1TrayOf(answer).at),
       whyNot: p3WhyNot(choices, answer, (c) => { const k = qq1Count(c); return { name: qq1TrayName(k), why: `shows ${NUMBER_NAMES[k]}, and this number is not ${NUMBER_NAMES[k]}.` }; }) }; },
   // Zero to five: Mia counts a tray out loud, two, three or four numbers, and the child says what she did, a dot missed, a dot counted two times
-  // or just right, a third each. The numbers she says are drawn before the tray is, so hearing them never tells which.
+  // or each dot once, a third each. The numbers she says are drawn before the tray is, so hearing them never tells which.
   'z5-check-count': (rng) => { const said = randInt(rng, 2, 4); const row = randInt(rng, 0, 2); const n = said + QQ1_CHECKS[row][0]; const token = `tray:${n}-${qq1Spot(rng, n)}`; const answer = QQ1_CHECKS[row][1]; const choices = shuffle(rng, QQ1_CHECKS.map((x) => x[1]));
-    const saw = ['She said fewer numbers than there are dots', 'She said more numbers than there are dots', 'She said one number for each dot'][row];
-    return { type: 'choice', story: `Mia counts the dots on this tray. ${capFirst(countUp(said))}.`, prompt: 'What did she do?', choices, answer, explain: `There ${n === 1 ? 'is one dot' : `are ${NUMBER_NAMES[n]} dots`}, and she said ${NUMBER_NAMES[said]} numbers. ${answer}.`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('checks', `${said}-${n}`, token),
+    const saw = ['She said fewer numbers than there are dots', 'She said more numbers than there are dots', 'She said as many numbers as there are dots'][row];
+    return { type: 'choice', story: `Mia counts the dots on this tray. ${capFirst(countUp(said))}.`, prompt: 'What did she do?', choices, answer, explain: `There ${n === 1 ? 'is one dot' : `are ${NUMBER_NAMES[n]} dots`}, and she said ${NUMBER_NAMES[said]} numbers. ${answer}.`, visual: qq1Tray(token), explainVisual: null, alsoRight: [], aboutWords: qq1About('checks', `${said}-${n}`, qq1TrayOf(token).at),
       whyNot: p3WhyNot(choices, answer, (c) => { const [name, does] = QQ1_CHECKS.find((x) => x[1] === c)[2].split(' gives '); return { name, why: `gives ${does}. ${saw}.` }; }) }; },
   // Zero to five: three, four or five dots under a cover for a quick look, in a pattern or mixed up, and how many, in groups pre-K never showed.
   // One and two are pre-K 3's. Five can only be the biggest answer, so four and three are offered beside bigger ones more often than smaller.
   'z5-quick-look': (rng) => { const n = randInt(rng, 3, 5); const i = randInt(rng, 0, QQ1_LOOKS[n].length - 1); const p = QQ1_LOOKS[n][i]; const set = pick(rng, { 3: [[2, 3, 4], [3, 4, 5]], 4: [[3, 4, 5], [3, 4, 5], [2, 3, 4]], 5: [[3, 4, 5]] }[n]);
-    return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set, n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${p.parts}`, visual: oe2QuickDots(p.at, [3, 3]), about: qq1About('looks', `${n}-${i}`) }); },
+    return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set, n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${p.parts}`, visual: oe2QuickDots(p.at, [3, 3]), about: qq1About('looks', `${n}-${i}`, p.at) }); },
   // Zero to five: count back from five, four, three or two, and what comes next, down to zero. The answer is drawn first, so zero, which
   // four of the countings end on, is asked no more often than the others.
   'z5-count-back': (rng) => { const a = randInt(rng, 0, 3); return qq1Back(rng, randInt(rng, a + 2, 5), a); },
@@ -31257,7 +31258,7 @@ Object.assign(GENERATORS, {
   // Six to ten: how many dots, scattered on a tray, the count a child loses their place in. A ten frame's count is the quick look's and the
   // bottom row's, below.
   'k10-how-many': (rng) => { const n = randInt(rng, 6, 10); const token = `tray:${n}-${qq1Spot(rng, n)}`;
-    return qq1Numbers(rng, { prompt: 'How many dots are there?', set: qq1Near(rng, n, 5, 10), n, why: (x) => qq1CountWhy(x, n), explain: `There are ${NUMBER_NAMES[n]} dots. ${qq1Counted(n)}`, visual: qq1Tray(token), about: qq1About('tray', n, token) }); },
+    return qq1Numbers(rng, { prompt: 'How many dots are there?', set: qq1Near(rng, n, 5, 10), n, why: (x) => qq1CountWhy(x, n), explain: `There are ${NUMBER_NAMES[n]} dots. ${qq1Counted(n)}`, visual: qq1Tray(token), about: qq1About('tray', n, qq1TrayOf(token).at) }); },
   // Six to ten: a number is shown and not said, and the child taps the ten frame that shows it. A frame's reason says its own five and some
   // more, which is never the number asked for.
   'k10-show-number': (rng) => { const n = randInt(rng, 6, 10); const choices = shuffle(rng, qq1Near(rng, n, 5, 10).map((k) => `tenframe:${k}`)); const answer = `tenframe:${n}`;
@@ -31267,7 +31268,7 @@ Object.assign(GENERATORS, {
   // all again is the slip this kind is for.
   'k10-five-and': (rng) => { const n = randInt(rng, 6, 10); const a = n - 5; let set = qq1Near(rng, a, 1, 5);
     if (rng() < 0.6) { const out = set.some((x) => x > a) ? Math.max(...set) : Math.min(...set); set = [...set.filter((x) => x !== out), n]; }
-    return qq1Numbers(rng, { story: 'The top row is five.', prompt: 'How many more dots are in the bottom row?', set, n: a, why: (x) => (x === n ? 'is all of the dots. Count only the ones in the bottom row.' : `is too ${x > a ? 'many' : 'few'}. Touch each dot in the bottom row once.`), explain: `${a === 1 ? 'One more dot is' : `${capFirst(NUMBER_NAMES[a])} more dots are`} in the bottom row. Five and ${NUMBER_NAMES[a]} more ${a === 1 ? 'makes' : 'make'} ${NUMBER_NAMES[n]}.`, visual: { kind: 'tenframe', filled: n }, about: qq1About('frame', n) }); },
+    return qq1Numbers(rng, { story: 'The top row is five.', prompt: 'How many more dots are in the bottom row?', set, n: a, why: (x) => (x === n ? 'is all of the dots. Count only the dots in the bottom row.' : `is too ${x > a ? 'many' : 'few'}. Touch each dot in the bottom row once.`), explain: `${a === 1 ? 'One more dot is' : `${capFirst(NUMBER_NAMES[a])} more dots are`} in the bottom row. Five and ${NUMBER_NAMES[a]} more ${a === 1 ? 'makes' : 'make'} ${NUMBER_NAMES[n]}.`, visual: { kind: 'tenframe', filled: n }, about: qq1About('frame', n) }); },
   // Six to ten: a ten frame under a cover for a quick look, and how many.
   'k10-quick-frame': (rng) => { const n = randInt(rng, 6, 10); return qq1Numbers(rng, { story: OE2_QUICK_SETUP, prompt: 'How many dots did you see?', set: qq1Near(rng, n, 5, 10), n, why: (x) => qq1LookWhy(x, n), explain: `${capFirst(NUMBER_NAMES[n])}. ${qq1FrameParts(n)}`, visual: { kind: 'glance', show: { kind: 'tenframe', filled: n } }, about: qq1About('frame', n) }); },
   // Six to ten: tap the tray with the number of dots heard, the dots scattered.

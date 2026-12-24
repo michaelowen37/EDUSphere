@@ -2705,6 +2705,46 @@ function PartsGroup({ a, b, size = 34, frame = 5, gap = 8, apart = false, tile =
   );
 }
 
+// The ways to make a number (pass QQ, engineer KC6: Every way to make a number), drawn from qq6Split in logic.mjs. In plain terms: rows of
+// small green and yellow dots, one row for each way, with an empty dashed box where a way is missing; or some green dots beside a purple
+// cloth that is always one size, so it never tells how many dots are under it. The dots are PartsGroup's green and yellow.
+function QQ6Split({ visual, k = 1 }) {
+  const f = qq6Split(visual); if (!f) return null;
+  const step = f.cloth ? 40 : 24; const r = f.cloth ? 15 : 9; const w = f.cloth ? 330 : f.n * step + 4; const h = f.cloth ? 92 : f.rows.length * 27;
+  const dot = (x, y, yellow, key) => <circle key={key} cx={x} cy={y} r={r} fill={yellow ? 'url(#edu-split-yellow)' : 'url(#edu-split-green)'} stroke={yellow ? '#9C7A14' : '#1F3B31'} strokeWidth="2" />;
+  const said = f.cloth ? `${f.shows} green ${f.shows === 1 ? 'dot' : 'dots'} beside a cloth` : `Ways to make ${f.n}: ${f.rows.map((q) => (q.gone ? 'an empty row' : `${q.a} green and ${q.b} yellow`)).join(', ')}`;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={Math.round(w * k)} height={Math.round(h * k)} role="img" aria-label={said} data-split={f.cloth ? `cloth-${f.shows}` : f.rows.map((q) => (q.gone ? 'gone' : `${q.a}-${q.b}`)).join('.')} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }}>
+      <defs>
+        <radialGradient id="edu-split-green" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#9CC7B0" /><stop offset="45%" stopColor={B.green} /><stop offset="100%" stopColor="#1F3B31" /></radialGradient>
+        <radialGradient id="edu-split-yellow" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#FFF6CC" /><stop offset="45%" stopColor="#F0C93A" /><stop offset="100%" stopColor="#B8901E" /></radialGradient>
+      </defs>
+      {f.rows.map((q, i) => (q.gone
+        ? <rect key={q.a} data-split-gone="" x="2" y={i * 27 + 2.5} width={w - 4} height="22" rx="8" fill="#FFFFFF" stroke={OH1_INK} strokeWidth="2.4" strokeDasharray="6 4" />
+        : <g key={q.a}>{Array.from({ length: f.n }, (_, j) => dot(j * step + step / 2 + 2, i * 27 + 13.5, j >= q.a, j))}</g>))}
+      {Array.from({ length: f.shows }, (_, i) => dot((i % 4) * step + 20, f.shows <= 4 ? 46 : 26 + Math.floor(i / 4) * step, false, i))}
+      {f.cloth && <g stroke={OH1_INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"><path d="M176 18 Q214 4 250 12 Q290 2 324 18 L326 80 Q308 90 290 81 Q270 92 250 82 Q230 92 210 81 Q192 90 174 80 Z" fill="#8E6BB0" /><path d="M206 30 Q200 50 208 66 M250 26 Q246 48 251 68 M292 30 Q300 50 291 66" fill="none" stroke="#F3EAF8" strokeWidth="3" /></g>}
+    </svg>
+  );
+}
+
+// A hundred chart (pass QQ, engineer KC6: Count to one hundred), drawn from qq6Chart in logic.mjs. In plain terms: rows of ten numbers in
+// squares, only the rows asked for, so each number stays big on a phone. A lit number has a gold square and a thick dark edge, and a hidden
+// one is an empty square with the same thick edge. Rows that are not next to each other on the chart stand a little apart.
+function QQ6Hundred({ visual, k = 1 }) {
+  const f = qq6Chart(visual); if (!f) return null;
+  const cell = 32; const tall = f.length > 5 ? 25 : 32; let y = 3; const tops = f.map((r, i) => { if (i) y += tall + (r.row === f[i - 1].row + 1 ? 0 : 12); return y; });
+  const w = cell * 10 + 6; const h = y + tall + 3; const strong = (c) => c.lit || c.empty;
+  // The strong squares are drawn last, so a plain square beside one never covers its thick edge.
+  const cells = f.flatMap((r, i) => r.cells.map((c, j) => ({ ...c, x: 3 + j * cell, y: tops[i] }))).sort((p, q) => Number(strong(p)) - Number(strong(q)));
+  const rows = f.map((r) => `${r.cells[0].n} to ${r.cells[9].n}`).join(', ');
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={Math.round(w * k)} height={Math.round(h * k)} role="img" aria-label={`A hundred chart, ${rows}${cells.some((c) => c.empty) ? ', with one empty space' : ''}`} data-hundred={f.map((r) => r.row).join('.')} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }}>
+      {cells.map((c) => <g key={c.n} {...(c.empty ? { 'data-hundred-empty': '' } : {})}><rect x={c.x} y={c.y} width={cell} height={tall} fill={c.lit ? '#F6D77A' : '#FFFFFF'} stroke={strong(c) ? OH1_INK : PAPER_GRAY} strokeWidth={strong(c) ? 3 : 1.4} />{!c.empty && <text x={c.x + cell / 2} y={c.y + tall / 2 + 5.6} textAnchor="middle" fontFamily={FONT} fontSize={c.n === 100 ? 15 : 16} fontWeight="700" fill={OH1_INK}>{c.n}</text>}</g>)}
+    </svg>
+  );
+}
+
 // Make a shape and Build a shape (pass OF, engineer E1; PK3 and PK4 V.B.3). In plain terms: the pieces a child makes a shape with, drawn
 // so the pieces show. A craft stick is a wooden bar with round ends, and where two sticks meet at a corner each one's end shows a little
 // past the corner, so a child sees that a triangle is three sticks and a square four, not one outline. A shape of sticks (made-), a shape
@@ -6587,6 +6627,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} pose={visual.pose || null} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   if (visual.kind === 'weigh') return <div style={{ padding: '6px 0' }}>{Array.isArray(visual.on) || Array.isArray(visual.scales) ? <OK1Scale on={visual.on || null} scales={visual.scales || null} size={at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150))} paper /> : <OK1Things show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 100)} paper />}</div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
+  // The ways to make a number, in rows, or some dots beside a cloth (pass QQ, engineer KC6).
+  if (visual.kind === 'split') return <div style={{ padding: '6px 0' }}><QQ6Split visual={visual} k={k} /></div>;
+  // A hundred chart, only the rows a line or a question needs (pass QQ, engineer KC6).
+  if (visual.kind === 'hundred') return <div style={{ padding: '6px 0' }}><QQ6Hundred visual={visual} k={k} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
   // shown all three ways, each drawn still, since a child counts them.
   if (visual.kind === 'fingers') return <div style={{ padding: '6px 0' }}><OE3Fingers count={visual.count} size={at(typeof visual.size === 'number' ? visual.size : 110)} /></div>;

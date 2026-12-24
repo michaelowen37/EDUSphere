@@ -231,6 +231,8 @@ const PICTURES_NOT_NAMED = Object.fromEntries([
   ['writing to read, never a thing a word names: letters and a trace are read for what the line says by their own checks below, at the top of a line only; a printed word is read for a name by no check here, since a reading lesson must not speak it', ['letters', 'print', 'trace']],
   ['a row of shapes or colors in a pattern: the size trap and the counted row in the loop below read it, for size and count, never for a name', ['pattern']],
   ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'teens', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'measure', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
+  // Pass QQ (engineer KC6): the lists of ways to make a number and dots beside a cloth, and the hundred chart; the rules test's qq6t block reads each line against them.
+  ['a list of the ways to make a number, or the rows of a hundred chart: the rules test (the qq6t block) reads each line that shows one, its numbers against the drawing', ['split', 'hundred']],
 ].flatMap(([why, kinds]) => kinds.map((k) => [k, why])));
 // A line that opens with an instruction word: the checks below the skip in the loop, and the judge's kinds not marked every, leave it out.
 const INSTRUCTION = /^(read|find|look|listen|touch|say|tap|sound|count|start|try|watch|now|what)\b/i;

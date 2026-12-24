@@ -89,10 +89,12 @@ const KINDS = ['icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape',
   'fix',   // since pass OO (engineer EB4): Find a way to fix it's problems and things to try and Plan it, build it, test it's bridges, changes and steps
   'friendart', 'learntool',   // since pass PP (engineer PA3): Look at our friends' art's and Ask about the art's pictures, hands and friends, and Tools that help us learn's tools
   'folk',   // since pass OO (engineer EC1): People I know's people, Things my family does' food, music, clothes and days and How families celebrate's families and things
+  'split',   // since pass QQ (engineer KC6): Every way to make a number's lists of ways, their empty row, and the dots beside a cloth
   'move'];   // since pass ON (engineer E1): Push and pull's and Start, stop and turn's things, hands, feet, arrows and walls
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
-const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray'];
+const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray',
+  'hundred'];   // since pass QQ (engineer KC6): Count to one hundred's rows of a hundred chart
 // Left out, each by name (above): writing and the holders.
 const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row'];
 // Since pass OE, the quick look's cover (kind glance), left out by name: tests/e2e/quick-look.mjs reads its size, its words and its eye.

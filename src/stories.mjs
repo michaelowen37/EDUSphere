@@ -15783,6 +15783,10 @@ export const COLOR_PAGES = {
   'safe-all-over-school': ['D438', 'A school bus with three windows beside a line on the ground, a big round bell on a wall, and a stairway of four steps with a rail, drawn as an outline to color'],
   'eleven-to-twenty': ['D439', 'A girl kneeling on a rug with big round counters around her, a basket tipped on its side, and a toy bear sitting beside her, drawn as an outline to color'],
   'to-twenty-and-back': ['D440', 'A boy sitting in a rocket made out of a tall cardboard box with a pointed top and three fins, a big round moon and a few big stars above him, drawn as an outline to color'],
+  // Every way to make a number's and Count to one hundred's coloring pages (pass QQ, engineer KC6): paper dots tossed over a rug, and a wall
+  // chart whose squares are empty, for a child to fill.
+  'ways-to-make-k': ['D441', 'A boy kneeling on a striped rug, tossing big round paper dots up into the air, a table with a jar of crayons beside him and a window with curtains behind him, drawn as an outline to color'],
+  'count-to-100': ['D442', 'A girl standing on a school rug beside a big wall chart of empty squares, a shelf with three books and a plant in a pot on the other side of her, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

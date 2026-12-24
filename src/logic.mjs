@@ -14552,7 +14552,7 @@ function PREK_MODULES() { return [
         { say: 'Listen. Tobias takes a step, and he lets go of the ball, but he does not swing his arm. What happens? The ball drops down by his feet!', show: { kind: 'doit', show: 'throw.no.swing' } },
         { say: 'Look at two more tries. Tobias does not take a step, so the ball goes only a little way. In the other one, he does not let go of the ball, so the ball stays in his hand!', show: { kind: 'doit', show: 'throw.no.step+throw.no.go' } },
         // The coat.
-        { say: 'Now Tobias wants to go outside, so he needs his coat. First, he puts the hood on top. Next, he puts his arms in, and last, he zips up the coat.', show: { kind: 'doit', show: 'row.coat.123' } },
+        { say: 'Now Tobias wants to go outside, so he needs his coat. First, he puts the hood on top, so the coat is the right way up. Next, he puts his arms in, and last, he zips up the coat.', show: { kind: 'doit', show: 'row.coat.123' } },
         { say: 'Oh, what a funny coat! He does not put the hood on top, so the coat is upside down. Here he does not put his arms in, so the sleeves hang empty. When he does not zip up the coat, the coat flaps in the wind.', show: { kind: 'doit', show: 'coat.no.top+coat.no.arms+coat.no.zip' } },
         // The missed kind, in its bank's own words.
         { say: 'Look at the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
@@ -53069,17 +53069,19 @@ const pp8Tale = (j, miss) => { const says = [1, 2, 3].filter((n) => n !== miss).
 const pp8Result = (j, miss) => (miss ? `${j}.no.${pp8Move(j, miss).id}` : `${j}.done`);
 const pp8Misses = (me, j, miss) => acrossBanks(me, [me === 'oops' ? 'missed' : 'oops'], miss ? [`miss ${j} ${miss}`] : [`all ${j}`]);
 // Listen. Tobias takes a step, and he lets go of the ball, but he does not swing his arm. What happens? What comes of all three moves (0) or of
-// one missed, the four of a job equally often, with two of the job's other results below. Keyed by the job and the miss.
+// one missed, the four of a job equally often, with two of the job's other results below. With no water in the cup he never poured, so the
+// full cup is wrong for what it shows. Keyed by the job and the miss.
 function pp8Oops(rng) { const j = pick(rng, PP8_JOB_IDS); const [miss, ...rest] = shuffle(rng, [0, 1, 2, 3]).slice(0, 3);
   const what = miss ? pp8Move(j, miss).no : PP8_JOBS[j].done;
   return pp8Ask(rng, { story: `Listen. ${pp8Tale(j, miss)}`, prompt: 'What happens?', answer: pp8T(pp8Result(j, miss)), key: `pp8 oops ${j} ${miss}`, across: pp8Misses('oops', j, miss), explain: `${what}, because he ${miss ? `did not ${pp8Move(j, miss).base}` : 'did all three moves'}.`,
-    wrong: rest.map((x) => [pp8T(pp8Result(j, x)), 'This one', x ? `comes when he does not ${pp8Move(j, x).base}, but here he did.` : 'comes when he does all three moves, but here he missed one.']) }); }
+    wrong: rest.map((x) => [pp8T(pp8Result(j, x)), 'This one', j === 'plant' && miss === 1 && x === 3 ? 'shows water still in the cup, but here he did not fill the cup.' : x ? `comes when he does not ${pp8Move(j, x).base}, but here he did.` : 'comes when he does all three moves, but here he missed one.']) }); }
 // Which move did he miss? The picture shows what happened, and the job's three moves stand below, each right a third of the time. A move that
-// was done left something to see, and the reason after a wrong tap points at it. Keyed by the job and the miss.
+// was done left something to see, and the reason after a wrong tap points at it. In both pictures where the pour is a wrong tile the cup is
+// tipped and empty, so its reason says the cup was tipped, never that water was poured. Keyed by the job and the miss.
 const pp8Proof = (j, miss, n) => { const p = PP8_JOBS[j].proof[pp8Move(j, n).id]; return typeof p === 'string' ? p : p[miss]; };
 function pp8Missed(rng) { const j = pick(rng, PP8_JOB_IDS); const miss = 1 + Math.floor(rng() * 3); const M = pp8Move(j, miss); const it = { throw: 'the throw', coat: 'the coat', plant: 'the plant' }[j];
   return pp8Ask(rng, { story: `Look at ${it}.`, prompt: 'Which move did he miss?', show: pp8Result(j, miss), answer: pp8T(`${j}.${M.id}`), key: `pp8 missed ${j} ${miss}`, across: pp8Misses('missed', j, miss), explain: `He did not ${M.base}, so ${M.no.charAt(0).toLowerCase()}${M.no.slice(1)}.`,
-    wrong: [1, 2, 3].filter((n) => n !== miss).map((n) => [pp8T(`${j}.${pp8Move(j, n).id}`), pp8Cap(pp8Move(j, n).ing), `is done, because ${pp8Proof(j, miss, n)}.`]) }); }
+    wrong: [1, 2, 3].filter((n) => n !== miss).map((n) => [pp8T(`${j}.${pp8Move(j, n).id}`), j === 'plant' && n === 3 ? 'Tipping the cup' : pp8Cap(pp8Move(j, n).ing), `is done, because ${pp8Proof(j, miss, n)}.`]) }); }
 // Which row shows the moves in order? Which row is mixed up? One row of each job. Asked the first way one row is in order and two are not, and
 // asked the second way one is not and two are, so neither kind of row is right every time. A mixed row begins with the right move half the time,
 // so its first picture alone never tells. A throw's mixed rows always let go before the arm swings, since a step taken after the arm swings

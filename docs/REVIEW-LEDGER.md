@@ -2,7 +2,7 @@
 
 Generated 2026-12-24 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 286 of 1806 items; first pass only (accuracy, punctuation, audio tags): 0 (864 modules with their lessons, stories and question banks, 107 long stories, 4 next long stories, 160 games and 538 Wonder questions). Colons today: 2172 in lessons and 1255 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 286 of 1806 items; first pass only (accuracy, punctuation, audio tags): 0 (864 modules with their lessons, stories and question banks, 107 long stories, 4 next long stories, 160 games and 538 Wonder questions). Colons today: 2176 in lessons and 1256 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -451,7 +451,7 @@ Reviewed to the full standard so far: 286 of 1806 items; first pass only (accura
 |  | 3 | Multiplication and division | Adding and subtracting to 1,000 (`add-subtract-1000`) | 4 | Column by column (S491) | 3 | as-add, as-subtract, as-story-add, as-story-subtract, as-two-step |
 |  | 3 | Multiplication and division | Measuring things (`measuring-things`) | 10 | Three ways to measure a puppy (S1316) | 0 | m3-measure |
 |  | 3 | Multiplication and division | Graphs and tallies (`graphs-and-tallies`) | 4 | The cars (S1319) | 0 | m3-graphs |
-|  | 3 | How computers think | Inputs and outputs (`inputs-and-outputs`) | 6 | The talking toaster (S1199) | 0 | t3-parts |
+|  | 3 | How computers think | Inputs and outputs (`inputs-and-outputs`) | 7 | The talking toaster (S1199) | 0 | t3-parts |
 |  | 3 | How computers think | Steps in order (`steps-in-order`) | 5 | Exactly what she was told (S1202) | 2 | t3-steps |
 |  | 3 | How computers think | Patterns and loops (`patterns-and-loops`) | 5 | One instruction, repeated (S1205) | 4 | t3-loops |
 |  | 3 | Communities and government | Three levels of government (`three-levels-of-government`) | 10 | Three levels (S503) | 3 | c3-which-level, c3-leader-title, c3-capital-city |
@@ -499,7 +499,7 @@ Reviewed to the full standard so far: 286 of 1806 items; first pass only (accura
 |  | 4 | Energy, Earth and living things | Circuits (`circuits`) | 3 | The loop (S527) | 2 | s4-conductor-or-insulator, s4-will-it-light, s4-find-the-break |
 |  | 4 | Energy, Earth and living things | How land changes (`changing-land`) | 3 | The sandcastle (S530) | 0 | s4-which-step, s4-what-caused, s4-order-steps |
 |  | 4 | Energy, Earth and living things | Adaptations (`adaptations`) | 2 | The right tools (S533) | 1 | s4-what-it-is-for, s4-which-adaptation, s4-what-problem |
-|  | 4 | Energy, Earth and living things | Simple machines (`simple-machines`) | 4 | The piano (S1178) | 1 | sc4-which-machine, sc4-machine-trade |
+|  | 4 | Energy, Earth and living things | Simple machines (`simple-machines`) | 5 | The piano (S1178) | 2 | sc4-which-machine, sc4-machine-trade |
 |  | 4 | Energy, Earth and living things | Properties of matter (`properties-of-matter-4`) | 8 | Four tests (S1358) | 2 | sc4-matter |
 |  | 4 | Energy, Earth and living things | Food webs (`food-webs-4`) | 1 | The strings (S1361) | 2 | sc4-food-webs |
 |  | 4 | Writing paragraphs | A paragraph with a topic sentence (`topic-sentences`) | 2 | The big thing first (S536) | 3 | wr4-topic-paragraph |
@@ -572,7 +572,7 @@ Reviewed to the full standard so far: 286 of 1806 items; first pass only (accura
 |  | 6 | Reading like a thinker | The central idea (`central-idea`) | 2 | The same job (S656) | 3 | r6-central-idea, r6-detail-not-central |
 |  | 6 | Reading like a thinker | Plot and conflict (`plot-and-conflict`) | 6 | The hill (S1292) | 6 | r6-plot |
 |  | 6 | Reading like a thinker | How a poem is built (`poetry-elements`) | 3 | The song without music (S1295) | 2 | r6-poetry |
-|  | 6 | Matter, energy and Earth | Elements and compounds (`elements-and-compounds`) | 5 | Letters and words (S659) | 3 | s6-element-or-compound, s6-count-kinds |
+|  | 6 | Matter, energy and Earth | Elements and compounds (`elements-and-compounds`) | 6 | Letters and words (S659) | 3 | s6-element-or-compound, s6-count-kinds |
 |  | 6 | Matter, energy and Earth | How heat moves (`heat-transfer`) | 8 | Three ways (S662) | 3 | s6-which-transfer, s6-transfer-example, s6-warm-to-cool |
 |  | 6 | Matter, energy and Earth | The moving Earth (`plate-tectonics`) | 5 | Two rugs (S665) | 3 | s6-boundary-result, s6-which-boundary, s6-where-quakes |
 |  | 6 | Matter, energy and Earth | Cells (`cells`) | 1 | The pond that moved (S7) | 0 | s6-cell-part-job, s6-plant-or-both |
@@ -821,7 +821,7 @@ Reviewed to the full standard so far: 286 of 1806 items; first pass only (accura
 |  | 12 | Earth and space | People and the planet (`human-impact`) | 0 | The way a doctor does it (S1076) | 1 | s12-cause-of, s12-what-fixed, s12-fix-pattern |
 |  | 12 | Earth and space | The layers of the Earth (`earths-layers`) | 4 | The peach (S1079) | 1 | s12-which-layer, s12-layer-order, s12-how-we-know, s12-layer-facts |
 |  | 12 | Earth and space | Ocean currents (`ocean-currents`) | 0 | The conveyor belt (S1082) | 0 | s12-current-driver, s12-why-mild, s12-sinks-or-rises, s12-ocean-facts |
-|  | 12 | Earth and space | Renewable and nonrenewable (`natural-resources`) | 5 | Slower than it grows (S1085) | 0 | s12-renewable-or-not, s12-rate-decides, s12-old-sunlight |
+|  | 12 | Earth and space | Renewable and nonrenewable (`natural-resources`) | 6 | Slower than it grows (S1085) | 0 | s12-renewable-or-not, s12-rate-decides, s12-old-sunlight |
 |  | 12 | Earth and space | The expanding universe (`the-big-bang`) | 3 | Raisins in the dough (S1088) | 1 | s12-big-bang-evidence, s12-redshift, s12-no-center |
 |  | 12 | Writing for the world | A research paper (`research-paper`) | 4 | The question, the sources, the answer (S1091) | 2 | wr-research-paper |
 |  | 12 | Writing for the world | A personal essay (`personal-essay`) | 0 | One small moment (S1094) | 3 | wr-personal-essay |

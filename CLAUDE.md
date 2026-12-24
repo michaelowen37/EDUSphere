@@ -1,6 +1,6 @@
 New chats: read docs/NEW-CHAT.md first, then docs/RULES-AUDIT.md's sections 9 to 11 whole and the latest docs/DECISIONS.md entry, as NEW-CHAT says (Mikey's answer to Q120, pass NS; from pass NH a pass packet stood in their place); each agent is given a packet of its own task's rows of docs/RULES-AUDIT.md and docs/EARMARKS.md (node tools/pass-packet.mjs --task) and its brief in docs/INDEPENDENT-CHECKS.md, each read whole; since Mikey's answer to Q119 (pass NR) the three are read whole once a week, in the tools pass, and in a lesson pass the ripple read reads the rows restating its changes, the alignment and final reads the records it changed and those rows (Claude's reading).
 
-Since Mikey's answer to Q156 (pass OJ) a Fable reader reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.
+Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Fable through pass PP, on Opus since, by the model map below) reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.
 
 # EduSphere
 
@@ -102,7 +102,7 @@ docs/DECISIONS.md. What to do when something breaks lives in docs/RUNBOOK.md. St
 Schools are the only customers. Identifier = school-issued ID. No names, emails, photos, voice, or free text from children. No trackers. Read-aloud is output only. Full rules in docs/DECISIONS.md.
 
 ## Which model for which job
-- The model map (since pass NG; RULES-AUDIT section 9's row on which model a task runs on): the lead builds on Opus; Fable writes the stories and Wonder questions, runs the research and the flow review (every other week since pass OI), and reads the lessons, the code, the alignment and the final record; Opus reads what Fable wrote, so a different model reads than wrote, and the screens, the one read on the builder's own model, for its screenshots' cost, the Fable code read covering the screen code; Sonnet does chores a script can check; every change finishes with `./check.sh`.
+- The model map (since pass PP, at Mikey's words of December 24, 2026; RULES-AUDIT section 9's rows on which model a task runs on): Fable does the creative writing, the stories and the Wonder questions, and one accuracy read of each pass's lessons, since the lead builds them on Opus and a model reading its own work is likelier to miss what it missed before; Opus does everything else, the building, the research, the flow review, the code, screen, alignment and final reads, and the read of what Fable wrote; Sonnet does chores a script can check; every change finishes with `./check.sh`.
 
 ## Vision (why every rule above exists)
 - Goal: every student masters their grade's standards in a fraction of the school day, and the freed time goes to life skills. Efficiency is measured in minutes per day and learning gains, never assumed. Since pass MM (Mikey) depth, the quality of the learning and the student's experience come before time saved (docs/VISION.md).

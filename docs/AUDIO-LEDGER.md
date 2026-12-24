@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 23561 clips, 2,989,053 characters in all; the longest clip is 754 characters and the longest whole story 3,622, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 402 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 23561 clips, 2,989,488 characters in all; the longest clip is 754 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 402 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,8 +21,8 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 19002 | 1,973,312 |
-| 2 | Grade 2 and up | 4559 | 1,015,741 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 19002 | 1,973,435 |
+| 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
 
@@ -76,10 +76,10 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 19255 | 2,004,965 |
-| Grades 3 to 5 | 1375 | 292,652 |
-| Grades 6 to 8 | 1197 | 279,526 |
-| Grades 9 to college | 1734 | 411,910 |
+| Pre-K to grade 2 | 19255 | 2,005,135 |
+| Grades 3 to 5 | 1375 | 292,747 |
+| Grades 6 to 8 | 1197 | 279,721 |
+| Grades 9 to college | 1734 | 411,885 |
 
 ## Voices
 
@@ -2013,7 +2013,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S254-2: Her dad asked her to find the corners. On the clock her finger went round, and round, [puzzled] and never found one.
 - S254-3: On the window her finger stopped at a corner, and then at another one. [slowly, counting] It stopped four times, so a square has four corners and four sides.
 - S254-4: [thoughtful] Four for a square, said Rosa. None for a circle! Then she looked at the sides of the window, and all four were the same length.
-- S254-5: Her book had four corners too. But it had two long sides and two short ones, so it was a rectangle and not a square. Her ball had no corners, [delighted] and her paper hat had three!
+- S254-5: Her book had four corners too. But it had two long sides and two short ones, so it was a rectangle and not a square. Her ball had no corners, [delighted] and the roof she drew on paper had three!
 - S254-6: [happy] Three corners and three sides make a triangle. Rosa found shapes all day long.
 - S254-7: [slowly, warmly] Count the sides and the corners. A triangle has three sides and three corners.
 
@@ -3989,7 +3989,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4802-4: [calmly] Malachi did know his tens. [in a clear, bouncy voice, thoughtful] Ten, twenty, thirty, he said, so thirty comes after twenty! [calmly] He said thirty, and then the little count started again, [in a clear, bouncy voice, counting] thirty-one, thirty-two, thirty-three.
 - S4802-5: [calmly] At thirty-nine he did not stop at all. [in a clear, bouncy voice, sure of himself] Forty! [calmly] At forty-nine he shouted fifty, and a giggle came from behind the shed.
 - S4802-6: [in a clear, bouncy voice, joyful] Ninety-eight, ninety-nine, one hundred! Ready or not, here I come! called Malachi. [calmly] He spun away from the tree, and he already knew where to look first.
-- S4802-7: [slowly, warmly] Every ten starts the same little count again. After a nine, say the next ten.
+- S4802-7: [slowly, warmly] From twenty on, every ten starts the same little count again. After a nine, say the next ten.
 
 ### The tall jug (S4807, heavier-and-holds-more)
 

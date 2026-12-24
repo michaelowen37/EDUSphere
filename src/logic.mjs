@@ -8048,7 +8048,7 @@ function PREK3_MODULES() { return [
   // spreads out wide, drips, and smears until it is dry; clay is soft, so it rolls into a ball and keeps the shape we press; a crayon is
   // hard, so it makes a small line that is dry right away and shows the bumps of a leaf under the paper. What play dough builds is What can
   // we build with?'s; mixing two colors, and lines and shapes as art, are later lessons'. No question asks which one has to dry, since clay
-  // left out dries too. Safety, on a line a child hears: paint and clay are for hands, never for mouths. Every answer is read from the PP1
+  // left out dries too. Safety, on a line a child hears: paint, clay and crayons are for hands, never for mouths. Every answer is read from the PP1
   // block (PP1_FACTS, PP1_MARKS, PP1_WANTS, PP1_NOW), never written per question, and each way its banks ask is modeled on a line with the
   // answer next. The child's own touching, molding and painting, which the app cannot see, waits (EARMARKS E12), and the turn asks for it with
   // a grown-up. Cosima and her dad, names no early-years course has, are in the painting, P295, on the first line. Line 17, the turn, shows no
@@ -8063,7 +8063,7 @@ function PREK3_MODULES() { return [
     lesson: {
       paragraphs: ['We can make art with many things, and each one does something different under our hands.',
         'Paint is wet. It spreads out wide, and it drips. It smears if we touch it too soon, so we wait until it is dry.',
-        'Clay is soft, like play dough. Our hands squeeze it, roll it into a ball, and press a shape into it, and the shape stays. Paint and clay are for hands, never for mouths.',
+        'Clay is soft, like play dough. Our hands squeeze it, roll it into a ball, and press a shape into it, and the shape stays. Paint, clay and crayons are for hands, never for mouths.',
         'A crayon is hard, like a stick. It makes a small line that is dry right away. Rub it on paper with a leaf underneath, and we see the bumps of the leaf.'],
       keyIdea: 'Paint is wet and spreads out wide. Clay is soft and keeps the shape we press. A crayon is hard and makes a dry line.',
       example: { kind: 'making', show: 'row.clay.hand', caption: 'Clay is soft, so it keeps the shape of a hand.' },
@@ -8073,7 +8073,7 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Cosima and her dad make art today, and they have paint, clay and a crayon! What will each one do?', show: { kind: 'making', show: 'row.paint.clay.crayon' } },
         { say: 'This is paint, and paint is wet. Swish it with a big brush, and it spreads out wide! It is so wet that it drips and runs, too.', show: { kind: 'making', show: 'row.paint.stripe.drips' } },
-        { say: 'This is clay. It is soft to squeeze, like play dough. It is smooth now, but press a hand in, and the hand shape stays! Paint and clay are for hands, never for mouths.', show: { kind: 'making', show: 'row.clay.smooth.hand' } },
+        { say: 'This is clay. It is soft to squeeze, like play dough. It is smooth now, but press a hand in, and the hand shape stays! Paint, clay and crayons are for hands, never for mouths.', show: { kind: 'making', show: 'row.clay.smooth.hand' } },
         { say: 'Poke a finger deep into the clay, and it keeps the hole. Roll it in our hands, and it makes a round ball. Now keep rolling, and rolling, and rolling, and it makes a long, long worm!', show: { kind: 'making', show: 'row.hole.ball.worm' } },
         { say: 'This is a crayon. It is hard, like a stick, so we hold it and draw with it. It makes a small line, and the line is dry right away.', show: { kind: 'making', show: 'row.crayon.line' } },
         { say: 'Here is a leaf. Its back has bumps, so put it under the paper and rub the crayon over it. Look, these bumps on the paper are the bumps of the leaf!', show: { kind: 'making', show: 'row.leaf.crayon.rub' } },
@@ -8198,7 +8198,7 @@ function PREK3_MODULES() { return [
         // The hand kind, each of its four ways of asking.
         { say: 'We can show what we see by pointing near the art. One finger points, and it stays a little way off, so there is a space.', show: { kind: 'friendart', show: 'row.point-sun-boat.point-fish-cat' } },
         { say: 'These hands are touching the art. Paint can be wet, and a touch could smudge it. So we look with our eyes, and we keep our hands off the paper.', show: { kind: 'friendart', show: 'row.touch-tree-house.touch-flower-kite.touch-sun-boat' } },
-        { say: 'Which hand is pointing near the art? This one! It stays a little way off, so there is a space. Which one keeps the art safe? Pointing near the art keeps it safe! Which hand is touching the art? This one! This hand is on the paper, and wet paint could smudge. Which one could smudge the art? Touching it could, because the paint can still be wet!', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house' } },
+        { say: 'Which hand is pointing near the art? This one! It stays a little way off, so there is a space. Which one keeps the art safe? Pointing near the art keeps it safe! Which hand is touching the art? This one! This hand is right on the paper. Which one could smudge the art? Touching it could, because the paint can still be wet!', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house', size: 200 } },   // 200 wide for 230, so Next ends above a 375 by 667 phone's fold (pass PP's screen read)
         // The yes or no kind, by the hand and by what is in the picture.
         { say: 'Is this hand touching the art? Yes, this hand is on the paper. Is this hand pointing near the art? No.', show: { kind: 'friendart', show: 'touch-fish-cat' } },
         { say: 'Is this hand touching the art? No! There is a space between the finger and the paper. Is this hand pointing near the art? Yes, one finger points!', show: { kind: 'friendart', show: 'point-flower-kite' } },
@@ -13975,7 +13975,7 @@ function PREK_MODULES() { return [
         { say: 'Many stars, the United States flag. Just one star, the Texas flag! Both flags are red, white and blue, and a pledge is a promise we say out loud.', show: { kind: 'civic', show: 'us+tx' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.1 (identifies the United States and Texas flag.), since the lesson shows both flags drawn to their laws, names each one, says what is on each and whom each is for, and asks the child which one is the United States flag, which one is the Texas flag, which flag a little piece is from, and yes or no about each, and VII.D.2 (recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.), in part, since the lesson says what a pledge is, that Kerensa stands up, faces the flag and puts her hand over her heart for one, that some families choose not to say the pledges, and that a moment of silence is a quiet time to think with nobody talking, and asks which picture shows a pledge to each flag or the quiet time, where her hand goes, and yes or no, while the lesson says both pledges word for word and invites a child whose family says them to say them with a grown-up, and the reciting of the pledges and the observing of a moment of silence are the child\'s own, which the app cannot hear (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.1 (identifies the United States and Texas flag.), since the lesson shows both flags drawn to their laws, names each one, says what is on each and whom each is for, and asks the child which one is the United States flag, which one is the Texas flag, which flag a little piece is from, and yes or no about each, and VII.D.2 (recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.), in part, since the lesson says what a pledge is, that Kerensa stands up, faces the flag and puts her hand over her heart for one, that some families choose not to say the pledges, and that a moment of silence is a quiet time to think with nobody talking, says both pledges word for word and invites a child whose family says them to say them with a grown-up, and asks which picture shows a pledge to each flag or the quiet time, where her hand goes, and yes or no, while the reciting of the pledges and the observing of a moment of silence are the child\'s own, which the app cannot hear (EARMARKS E13).'],
     generators: ['p4-flag-which', 'p4-flag-look', 'p4-pledge-now', 'p4-pledge-hand', 'p4-flag-yesno'],
   },
   // Our class votes (pass OO, engineer EC4, PK4 VII.D.3 of the 2027 recommendations; the lead's brief, engineer EC4's words). In plain
@@ -23610,7 +23610,9 @@ function HEALTHK_MODULES() { return [
       example: { kind: 'icon', name: 'bubble', caption: 'Your personal space is like a bubble around you. You decide who comes into it.' },
       script: [
         { say: 'A trusted adult is a grown-up who keeps you safe. A trusted adult listens to you and helps when you are hurt, scared or mixed up.', show: null },
-        { say: 'A trusted adult is someone your family says is okay, such as a parent, a grandparent, a teacher, a coach or the school nurse. A safe grown-up never asks you to keep a secret about touching, or a secret that makes you feel worried. If someone does, that is a reason to tell. A surprise, like a birthday present, is different, because everyone finds out soon.', show: { kind: 'flow', steps: ['parent', 'grandparent', 'teacher', 'coach', 'nurse'] } },
+        { say: 'A trusted adult is someone your family says is okay, such as a parent, a grandparent, a teacher, a coach or the school nurse.', show: { kind: 'flow', steps: ['parent', 'grandparent', 'teacher', 'coach', 'nurse'] } },
+        // A line of its own since pass PP's screen read: with the line before it, its Next opened 170 pixels under a 375 by 667 phone's fold.
+        { say: 'A safe grown-up never asks you to keep a secret about touching, or a secret that makes you feel worried. If someone does, that is a reason to tell. A surprise, like a birthday present, is different, because everyone finds out soon.', show: null },
         { say: 'Your body belongs to you. Around your body is your personal space, like a bubble, and you decide who comes into it.', show: { kind: 'icon', name: 'bubble' } },
         { say: 'People ask before a hug, because your bubble is yours, and you can say no to a hug or a tickle you do not want, even from someone you know. That is not rude.', show: { kind: 'icon', name: 'bubble' } },
         { say: 'The parts of your body that a swimsuit covers are private. Nobody should touch or look at them, except to keep you clean or healthy, with a parent knowing. And nobody should ask you to touch or look at theirs.', show: null },
@@ -23620,7 +23622,7 @@ function HEALTHK_MODULES() { return [
         { say: 'If the first grown-up does not help, tell another one, and keep telling until someone does.', show: null },
         { say: 'A trusted adult keeps you safe. Your body is yours, you can say a strong no, and if anything feels wrong you tell, and keep telling until someone helps.', show: { kind: 'flow', steps: ['say no', 'walk away', 'tell a trusted adult'] } },
       ],
-      pictures: [{ serial: 'P66', step: 2, alt: 'A child standing inside a clear bubble of space, arms out, smiling, another child outside the bubble asking first' }],
+      pictures: [{ serial: 'P66', step: 3, alt: 'A child standing inside a clear bubble of space, arms out, smiling, another child outside the bubble asking first' }],
     },
     sources: ['Aligned with Texas TEKS K.9A (identify roles and characteristics of a trusted adult), K.9B in part (identify and role play refusal skills such as saying "no" to protect personal space and to avoid unsafe situations; this lesson teaches saying no in a strong voice, walking away and telling a trusted adult, and leaves out role playing it), K.9C (identify personal space and appropriate boundaries) and K.12D in part (explain and practice how to get help from a parent or another trusted adult when made to feel uncomfortable or unsafe by another person; this lesson teaches telling a parent or another trusted adult, and telling another until someone helps, and leaves out practicing it), and the National Health Education Standards, 1.2.1. Checking first before going anywhere with anyone follows the National Center for Missing and Exploited Children.'],
     generators: ['hk-trusted-adult', 'hk-say-no', 'hk-trusted-adult', 'hk-say-no', 'hk-tap-safe'],
@@ -51320,9 +51322,11 @@ function pp1Which(rng) { const m = pick(rng, PP1_MATS); const f = pick(rng, PP1_
 // A hand pressed into clay is the hole fact, said of a hand. The shape is a deep one, since paint does print a flat hand on paper, as every
 // child who has made one knows (round one, RA1).
 const PP1_HAND = { paint: 'is wet, so a deep hand shape fills right up.', crayon: 'keeps its own shape, so a hand does not press in.' };
+// A worm is the ball fact, said of a worm, for the mark and for the want (pass PP, the cold read).
+const PP1_WORM = { crayon: 'keeps its own shape, so it does not roll into a worm.' };
 export const PP1_MARKS = {
   stripe: { m: 'paint', f: 'spread', say: 'It spread out wide.', seen: 'paint made this wide stripe' }, drips: { m: 'paint', f: 'drip', say: 'It is wet, so it drips.', seen: 'wet paint made these drips' },
-  worm: { m: 'clay', f: 'ball', say: 'She rolled it into a long worm.', seen: 'she rolled clay into this worm' }, hand: { m: 'clay', f: 'hole', say: 'It keeps the shape of her hand.', seen: 'clay keeps this hand shape', not: PP1_HAND },
+  worm: { m: 'clay', f: 'ball', say: 'She rolled it into a long worm.', seen: 'she rolled clay into this worm', not: PP1_WORM }, hand: { m: 'clay', f: 'hole', say: 'It keeps the shape of her hand.', seen: 'clay keeps this hand shape', not: PP1_HAND },
   line: { m: 'crayon', f: 'dry', say: 'It makes a small, dry line.', seen: 'a crayon made this small line', not: { paint: 'is wet, and it spreads out wide.' } }, rub: { m: 'crayon', f: 'bumps', say: 'She rubbed it over the bumps of a leaf.', seen: 'a crayon rubbed over these bumps' },
 };
 const pp1NotMark = (k, x) => (PP1_MARKS[k].not && PP1_MARKS[k].not[x]) || PP1_FACTS[PP1_MARKS[k].f].not[x];
@@ -51330,10 +51334,11 @@ function pp1Made(rng) { const k = pick(rng, Object.keys(PP1_MARKS)); const M = P
   return pp1Ask(rng, { story: 'Cosima made this.', prompt: 'What did she use?', show: k + L0, answer: M.m + L0, key: `pp1 ${M.f}`, across: a, explain: `${pp1The(M.m)}. ${M.say}`, wrong: pp1Rest(M.m).map((x) => [x + L0, pp1NotMark(k, x)]) }); }
 // Cosima wants to cover her whole paper fast. Which one does she need? (pre-K 3) What she wants names what the material must do, never the material, and
 // never a thing two of them do: a painted handprint keeps a hand's shape as clay does, so the hole is a deep one she pokes and keeps (round
-// one, RA1). A row's third words, where it has them, are its own card.
-export const PP1_WANTS = [['spread', 'cover her whole paper fast'], ['drip', 'make long drips run down her paper'], ['ball', 'roll a round ball'], ['ball', 'make a long worm she can pick up', 'Clay rolls into a long worm in our hands.'], ['hole', 'poke a deep hole with her finger and keep it'], ['soft', 'squeeze something soft in her hands'], ['dry', 'make a line she can touch right away'], ['bumps', 'show the bumps of a leaf under her paper'], ['smear', 'smear a big sun with her hands', 'Wet paint smears under her hands.'], ['hard', 'draw with something hard, like a stick']];
-function pp1Want(rng) { const m = pick(rng, PP1_MATS); const [f, want, say] = pick(rng, PP1_WANTS.filter(([x]) => PP1_FACTS[x].m === m)); const F = PP1_FACTS[f]; const L0 = pp1Tint(PP1_BY[m].indexOf(f) + 1);
-  return pp1Ask(rng, { story: `Cosima wants to ${want}.`, prompt: 'Which one does she need?', answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('want', f), explain: `${pp1The(m)}. ${say || F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, F.not[x]]) }); }
+// one, RA1). A row's third words, where it has them, are its own card, and its fourth its own
+// reasons. The line is one she draws, since clay rolled long is a line she can touch right away too (pass PP, the cold read).
+export const PP1_WANTS = [['spread', 'cover her whole paper fast'], ['drip', 'make long drips run down her paper'], ['ball', 'roll a round ball'], ['ball', 'make a long worm she can pick up', 'Clay rolls into a long worm in our hands.', PP1_WORM], ['hole', 'poke a deep hole with her finger and keep it'], ['soft', 'squeeze something soft in her hands'], ['dry', 'draw a line she can touch right away'], ['bumps', 'show the bumps of a leaf under her paper'], ['smear', 'smear a big sun with her hands', 'Wet paint smears under her hands.'], ['hard', 'draw with something hard, like a stick']];
+function pp1Want(rng) { const m = pick(rng, PP1_MATS); const [f, want, say, not] = pick(rng, PP1_WANTS.filter(([x]) => PP1_FACTS[x].m === m)); const F = PP1_FACTS[f]; const L0 = pp1Tint(PP1_BY[m].indexOf(f) + 1);
+  return pp1Ask(rng, { story: `Cosima wants to ${want}.`, prompt: 'Which one does she need?', answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('want', f), explain: `${pp1The(m)}. ${say || F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, (not && not[x]) || F.not[x]]) }); }
 // Listen. Cosima paints a sun. She touches it right away, while it is wet. Which picture shows the sun now? (pre-K 3) Four things, two ends
 // apiece, and each end is right half the time; a story says what was done and never what it did.
 export const PP1_NOW = {
@@ -52040,7 +52045,7 @@ function pp10Now(rng) { const k = pick(rng, Object.keys(PP10_HOLDS)); const held
 export const PP10_TWO = { jar: ['Ludvik twists the lid.', 'jarheld', 'jaralone', 'Will the whole jar turn?', 'turns'], paper: ['Ludvik cuts the paper.', 'paperheld', 'paperalone', 'Will the paper bend?', 'bends'], bowl: ['Ludvik stirs.', 'bowlheld', 'bowlalone', 'Will the bowl slide?', 'slides'] };
 function pp10YesNoHands(rng) { const heads = rng() < 0.5; const on = rng() < 0.5;
   if (rng() < 0.6) { const k = pick(rng, Object.keys(PP10_TWO)); const [story, held, alone, ask, does] = PP10_TWO[k]; const yes = heads === on; const own = on ? 'a hand holds it' : 'no hand holds it';
-    return pp10Ask(rng, { story, prompt: heads ? `Will the ${k} stay still?` : ask, show: on ? held : alone, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['now'], [`now ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}, so it ${on ? 'stays still' : does}.`, why: `would mean it ${(heads ? !yes : yes) ? 'stays still' : does}, but ${own}.` }); }
+    return pp10Ask(rng, { story, prompt: heads ? `Will the ${k} stay still?` : ask, show: on ? held : alone, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['now'], [`now ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}, so it ${on ? 'stays still' : does}.`, why: `would mean the ${k} ${(heads ? !yes : yes) ? 'stays still' : does}, but ${own}.` }); }
   const m = on ? pick(rng, ['squeeze', 'pinch', 'twist']) : 'rest'; const yes = heads === on; const own = on ? PP10_MOVES[m].say : 'The hands rest on the table.';
   return pp10Ask(rng, { story: 'Look at Ludvik\'s hands.', prompt: heads ? 'Does this use his hand muscles?' : 'Does this let his hands rest?', show: m, yes, key: `pp10 yesno ${on ? 'use' : 'rest'}`, explain: `${yes ? 'Yes' : 'No'}. ${own}`, why: `would mean his hands ${(heads ? yes : !yes) ? 'rest' : 'work'}, but ${own.charAt(0).toLowerCase()}${own.slice(1)}` }); }
 
@@ -52098,7 +52103,7 @@ function pp10YesNoClean(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const pr = pick(rng, PP10_TOOL_PAIRS); const t = pick(rng, pr); const ask = heads ? t : pr[0] === t ? pr[1] : pr[0]; const [q, does, not] = PP10_TOOL_YN[ask]; const own = `${PP10_ONE[t]} ${PP10_TOOLS[t].what}`;
     return pp10Ask(rng, { prompt: q, show: t, yes: heads, key: `pp10 yesno ${t}`, across: acrossBanks('yesno', ['tool'], [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: heads ? `Yes. ${PP10_TOOLS[t].say}` : `No. ${pp10Cap(own)}, not for ${PP10_TOOLS[ask].on}.`, why: heads ? `would mean this ${not}, but ${PP10_TOOLS[t].say.charAt(0).toLowerCase()}${PP10_TOOLS[t].say.slice(1)}` : `would mean this ${does}, but ${own}.` }); }
   const done = rng() < 0.5; const yes = heads !== done; const own = done ? 'she brushed this morning and tonight' : 'she did not brush tonight yet';
-  return pp10Ask(rng, { story: `It is night. Yusra brushed her teeth this morning, ${done ? 'and again tonight' : 'and not yet tonight'}.`, prompt: heads ? 'Does she brush her teeth now?' : 'Are her teeth all done for today?', show: 'night', yes, key: 'pp10 yesno night', explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}.`, why: `would mean ${(heads ? yes : !yes) ? 'she is all done' : 'she has to brush now'}, but ${own}.` }); }
+  return pp10Ask(rng, { story: `It is night. Yusra brushed her teeth this morning, ${done ? 'and again tonight' : 'and not yet tonight'}.`, prompt: heads ? 'Does she brush her teeth now?' : 'Are her teeth all done for today?', show: 'night', yes, key: 'pp10 yesno night', explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own)}.`, why: `would mean ${(heads ? yes : !yes) ? 'she is all done' : heads ? 'she has to brush now' : 'her teeth are not all done yet'}, but ${own}.` }); }
 
 // Healthy every day (pre-K 4). The moments that tell Sanjay what to do: the job, the moment told, its card, and why the other two jobs do not
 // fit it. No story ends a meal, and both stories that mean brushing say
@@ -52169,7 +52174,7 @@ export const PP10_JOB_OR_NOT = {
 };
 function pp10YesNoWhen(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const of = (job) => pick(rng, Object.keys(PP10_JOB_OR_NOT).filter((x) => PP10_JOB_OR_NOT[x].job === job)); const set = [of(true), of(false)]; const on = rng() < 0.5; const k = set[on ? 0 : 1]; const W = PP10_JOB_OR_NOT[k]; const yes = heads === on;
-    return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a healthy job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no healthy job now' : 'has a healthy job now') : yes ? 'has a healthy job first' : 'can play now'}, but ${W.is}.` }); }
+    return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a healthy job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no healthy job now' : 'has a healthy job now') : yes ? 'does not play now' : 'can play now'}, but ${W.is}.` }); }
   const did = rng() < 0.5; const yes = heads !== did; const own = did ? 'he washed them after the bathroom' : 'he did not wash after the bathroom';
   return pp10Ask(rng, { story: did ? 'Sanjay used the bathroom. Then he washed his hands with soap.' : 'Sanjay washed his hands with soap. Then he used the bathroom.', prompt: heads ? 'Does he wash his hands now?' : 'Are his hands all done?', show: 'toilet', yes, key: `pp10 yesno washed ${did ? 'after' : 'before'}`, across: acrossBanks('yesno', ['done', 'job'], ['done wash']), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own.replace('washed them', 'washed his hands'))}.`, why: `would mean his hands ${(heads ? yes : !yes) ? 'are all done' : 'need a wash'}, but ${own}.` }); }
 Object.assign(GENERATORS, {
@@ -52227,7 +52232,7 @@ const pp11Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o
 // the bottom. at is where a step belongs, for a reason about a tile that does not fit.
 export const PP11_STEPS = {
   feet: { name: 'Sitting down feet first', say: 'She sits down, feet first, so she lands on her feet.', told: ['The slide is empty. Ximena lies on her tummy at the top, with her head in front.', 'The slide is empty. Ximena stands up at the top.'], not: { waits: 'is done, since she sits feet first now.', away: 'is for the top, and she is at the bottom.' } },
-  waits: { name: 'Waiting at the top', say: 'She waits at the top until her friend is out of the way.', told: ['Ximena sits at the top, feet first. A friend is at the bottom.', 'Ximena sits at the top, feet first. A friend is sliding down.'], not: { feet: 'is for a friend in the way, and the slide is empty.', away: 'is for the top, and she is at the bottom.' } },
+  waits: { name: 'Waiting', say: 'She waits at the top until her friend is out of the way.', told: ['Ximena sits at the top, feet first. A friend is at the bottom.', 'Ximena sits at the top, feet first. A friend is sliding down.'], not: { feet: 'is for a friend in the way, and the slide is empty.', away: 'is for the top, and she is at the bottom.' } },
   away: { name: 'Moving away', say: 'She moves away, so her friend can slide.', told: ['Ximena slid down, and she sits at the bottom. A friend is at the top.', 'Ximena sits at the bottom of the slide. A friend wants to slide.'], not: { feet: 'is for the bottom, and she is at the top.', waits: 'is for the bottom, and she is at the top.' } },
 };
 // Each story has its own key, on her tummy and standing up being two things to put right, so a long round tells a new story each time (test fixer T3).
@@ -52260,12 +52265,14 @@ function pp11Could(rng) { const i = Math.floor(rng() * PP11_COULD.length); const
 // the hidden one with no not in its question (the second read's C21).
 export const PP11_SEE = { seesand: ['In the sand', true], seeball: ['By the big ball', true], hidbush: ['Behind the bush', false, 'The bush'], hidhouse: ['Behind the little house', false, 'The little house'] };
 function pp11See(rng) { const o = pick(rng, ['seesand', 'seeball']); const h = pick(rng, ['hidbush', 'hidhouse']); const [t, x] = rng() < 0.5 ? [o, h] : [h, o]; const way = (k) => (PP11_SEE[k][1] ? 'Nothing is in the way, so Dad can see her.' : `${PP11_SEE[k][2]} is in the way, so Dad cannot see her.`);
-  return pp11Ask(rng, { story: t === o ? null : 'Dad looks for Ximena.', prompt: t === o ? 'Where can Dad see Ximena?' : 'Where is something in the way?', answer: t, key: `pp11 see ${t}`, explain: `${PP11_SEE[t][0]}. ${way(t)}`, wrong: [[x, PP11_SEE[x][0], PP11_SEE[x][1] ? 'has nothing in the way, so Dad can see her.' : `has ${PP11_SEE[x][2].toLowerCase()} in the way, so Dad cannot see her.`]] }); }
+  return pp11Ask(rng, { story: t === o ? null : 'Dad looks for Ximena.', prompt: t === o ? 'Where can Dad see Ximena?' : 'Where is something in the way?', answer: t, key: `pp11 see ${t}`, explain: `${PP11_SEE[t][0]}. ${way(t)}`, wrong: [PP11_SEE[x][1] ? [x, 'Nothing', 'is in the way, so Dad can see her.'] : [x, PP11_SEE[x][2], 'is in the way, so Dad cannot see her.']] }); }
 // Yes or no (pre-K 3). The same three things to look at, clear or not, each asked both ways: is it safe to go, and does she have to wait? Said so, since a child can always choose to wait
 // (the second read's C9 and C19). So every picture
 // and every question is Yes half the time. It asks about a thing the look bank's card did not, and never the slide after a step told her to wait.
+// What the wrong word would mean, in the question's own words (Yes to Is it safe to slide now? would mean it is safe to slide).
+const pp11Would = (ask, said) => { const m = /^(Is it safe|Does she have) to (.+?)(?: now)?\?$/.exec(ask); return m[1] === 'Is it safe' ? `it is ${said ? '' : 'not '}safe to ${m[2]}${said ? '' : ' now'}` : `she ${said ? 'has' : 'does not have'} to ${m[2]}`; };
 function pp11YesNoPlay(rng) { const k = pick(rng, Object.keys(PP11_LOOK)); const L3 = PP11_LOOK[k]; const go = rng() < 0.5; const can = rng() < 0.5; const [now, other] = go ? [L3.go, L3.stop] : [L3.stop, L3.go]; const yes = go === can;
-  return pp11Ask(rng, { story: L3.story, prompt: can ? L3.can : L3.does, show: now[0], yes, key: `pp11 yesno ${k}`, across: acrossBanks('yesno', ['look', 'step'], [`clear ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp11Up(now[1])}.`, why: `would mean ${other[1]}, but ${now[1]}.` }); }
+  return pp11Ask(rng, { story: L3.story, prompt: can ? L3.can : L3.does, show: now[0], yes, key: `pp11 yesno ${k}`, across: acrossBanks('yesno', ['look', 'step'], [`clear ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp11Up(now[1])}.`, why: `would mean ${pp11Would(can ? L3.can : L3.does, !yes)}, but ${now[1]}.` }); }
 
 // Safe all over school (pre-K 4). Four places, each with a safe way and a way that needs a reminder: the picture, its name, its card, and why it is not the
 // one asked for. Which way is safe? Which way needs a reminder? Both stand in the same place, and either is asked for, so matching a
@@ -53066,7 +53073,7 @@ export const PP3_LOOKS = [
 function pp3YesNo4(rng) {
   if (rng() < 0.6) { const row = pick(rng, PP3_LOOKS); const yes = rng() < 0.5; const [key, want, seen] = yes ? row.see : row.only;
     return pp3Ask(rng, { story: `Linnea wants to know ${want}.`, prompt: 'Can she find out just by looking?', show: pp3Art(pick(rng, row.arts)), yes, keys: [`pp3 looks ${key}`], explain: yes ? `Yes. She can see ${seen}.` : 'No. Only Ezekiel knows that, so she can ask him.',
-      why: yes ? `would mean looking cannot tell her, but she can see ${seen}.` : 'would mean the picture shows it, but only Ezekiel knows that.' }); }
+      why: yes ? `would mean looking cannot tell her, but she can see ${seen}.` : 'would mean she can see it just by looking, but only Ezekiel knows that.' }); }
   // The brush alone tells who is who in these drawings, as a line says, so every reason keeps to it.
   const a = pick(rng, PP3_EASELS); const who = pick(rng, ['maker', 'looker']); const ask = pick(rng, ['maker', 'looker']); const yes = who === ask;
   const why = who === 'maker' ? (yes ? 'would mean this friend did not make the art, but this friend has the brush.' : 'would mean this friend came to see the art, but this friend has the brush.')
@@ -53355,7 +53362,7 @@ function pp6Real3(rng) { const [t, u] = shuffle(rng, PP6_THINGS); const r = PP6_
 // Which picture shows Zofia pretending to be a baker? Three pictures of her, each doing what one worker does. And who is Zofia pretending to be?
 // What she does told in words, and three workers at work. Keyed by the worker, and one round tells of a worker once while it can.
 export const PP6_JOBS = { baker: { act: 'actbaker', does: 'mixing in a bowl', like: 'A baker mixes in a bowl.', story: 'Zofia mixes and mixes in a big bowl.', work: 'mixes in a bowl, and this game has no bowl.' },
-  driver: { act: 'actdriver', does: 'turning a plate', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and Zofia is not turning anything.' },
+  driver: { act: 'actdriver', does: 'turning a plate', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and this game has no wheel.' },
   gardener: { act: 'actgardener', does: 'tipping a can over a plant', like: 'A gardener waters plants.', story: 'Zofia tips a little can over a plant.', work: 'waters plants, and this game has no plant.' },
   firefighter: { act: 'actfire', does: 'pointing a long tube', like: 'A firefighter sprays water from a long hose.', story: 'Zofia points a long paper tube and says, whoosh!', work: 'sprays water on a fire, and Zofia is not spraying.' } };
 const PP6_WORKERS = Object.keys(PP6_JOBS);
@@ -53370,9 +53377,9 @@ function pp6Who3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j
 // and look: until test fixer T2 only the playing stood above, and the words alone told every answer. Is this really a boat is asked half the
 // time, so a real boat is Yes as often as No. Keyed by the game.
 function pp6YesNo3(rng) { const t = pick(rng, PP6_THINGS); const r = PP6_GAMES[t]; const T = PP6_NAME[t]; const R = PP6_NAME[r]; const ask = pick(rng, ['role', 'role', 'thing', 'pretend']); const play = rng() < 0.5; const yes = (ask === 'role') !== play;
-  const real = `It is a real ${R}, and nobody is pretending here.`; const [explain, why] = { role: play ? [`It is really a ${T}, and the ${R} is just pretend.`, `would mean it is a real ${R}, and it ${PP6_FEAT[r][1]}.`] : [`A real ${R} ${PP6_FEAT[r][0]}.`, `would mean the ${R} is just pretend, and this one ${PP6_FEAT[r][0]}.`],
-    thing: play ? [`It is really a ${T}.`, `would mean there is no ${T} here, and we can see one.`] : [real, `would mean there is a ${T} here, and this is a real ${R}.`],
-    pretend: play ? [`In the game, the ${T} is a ${R}.`, `would mean we play something else, and in this game the ${T} is a ${R}.`] : [real, `would mean somebody is pretending, and this is a real ${R}.`] }[ask];
+  const real = `It is a real ${R}, and nobody is pretending here.`; const [explain, why] = { role: play ? [`It is really a ${T}, and the ${R} is just pretend.`, `would mean it is a real ${R}, but it ${PP6_FEAT[r][1]}.`] : [`A real ${R} ${PP6_FEAT[r][0]}.`, `would mean the ${R} is just pretend, but this one ${PP6_FEAT[r][0]}.`],
+    thing: play ? [`It is really a ${T}.`, `would mean there is no ${T} here, but we can see one.`] : [real, `would mean there is a ${T} here, but this is a real ${R}.`],
+    pretend: play ? [`In the game, the ${T} is a ${R}.`, `would mean we play something else, but in this game the ${T} is a ${R}.`] : [real, `would mean somebody is pretending, but this is a real ${R}.`] }[ask];
   return pp6Ask(rng, { prompt: ask === 'pretend' ? `Do we pretend this is a ${R}?` : `Is this really a ${ask === 'role' ? R : T}?`, show: play ? `play${t}` : r, yes, key: `pp6 yesno ${t}`, across: acrossBanks('yesno', ['what', 'real'], [`game ${t}`]), explain: `${yes ? 'Yes' : 'No'}. ${explain}`, why }); }
 
 // Act out our own story (pre-K 4). The three parts of a story, and what each picture says as a part.
@@ -53469,10 +53476,10 @@ function pp6Stop4(rng) { const go = pick(rng, ['tell', 'ask']); const w = rng() 
 // Yes or no (pre-K 4, looking up), two kinds: whether a grown-up is with Birgit, and which question a page answers. Either one drawn and either
 // one asked, so every picture and every question is Yes half the time. Keyed by the picture.
 function pp6YesNo4b(rng) { if (rng() < 0.4) { const both = rng() < 0.5; const t = both ? pick(rng, ['read', 'tablet']) : 'alone'; const askBoth = rng() < 0.5; const yes = both === askBoth; const seen = both ? 'Grandpa sits right beside her' : 'nobody is beside her';
-    return pp6Ask(rng, { prompt: askBoth ? 'Is Birgit with her grown-up?' : 'Is Birgit by herself?', show: t, yes, key: 'pp6 yesno with', across: {}, explain: `${yes ? 'Yes' : 'No'}. ${pp6Cap(seen)}.`, why: `would mean she is ${(yes ? !askBoth : askBoth) ? 'with her grown-up' : 'by herself'}, but ${seen}.` }); }
+    return pp6Ask(rng, { prompt: askBoth ? 'Is Birgit with her grown-up?' : 'Is Birgit by herself?', show: t, yes, key: 'pp6 yesno with', across: {}, explain: `${yes ? 'Yes' : 'No'}. ${pp6Cap(seen)}.`, why: `would mean Birgit is ${(yes ? !askBoth : askBoth) ? 'with her grown-up' : 'by herself'}, but ${seen}.` }); }
   const a = pick(rng, PP6_ANIMALS); const own = pick(rng, ['eat', 'place']); const ask = pick(rng, ['eat', 'place']); const yes = own === ask; const P = PP6_PAGES[a];
   return pp6Ask(rng, { prompt: `Does this page tell ${P[ask][1]}?`, show: P[own][0], yes, key: `pp6 yesno ${a}`, across: acrossBanks('yesno', ['page'], [`page ${P[own][0]}`], [`page ${P.eat[0]}`, `page ${P.place[0]}`]),
-    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean the answer ${yes ? 'is not' : 'is'} here, and we see ${P[own][2].split(', and ')[0]}.` }); }
+    explain: `${yes ? 'Yes' : 'No'}. It shows ${P[own][2]}.`, why: `would mean this page ${yes ? 'does not tell that' : 'tells that'}, but we see ${P[own][2].split(', and ')[0]}.` }); }
 Object.assign(GENERATORS, {
   'p3-pretend-what': (rng) => pp6What3(rng), 'p3-pretend-real': (rng) => pp6Real3(rng), 'p3-pretend-do': (rng) => pp6Do3(rng), 'p3-pretend-who': (rng) => pp6Who3(rng), 'p3-pretend-yesno': (rng) => pp6YesNo3(rng),
   'p4-ourstory-part': (rng) => pp6Part4(rng), 'p4-ourstory-need': (rng) => pp6Miss4(rng), 'p4-ourstory-act': (rng) => pp6Act4(rng), 'p4-ourstory-feel': (rng) => pp6Feel4(rng), 'p4-ourstory-yesno': (rng) => pp6YesNo4(rng),
@@ -53501,8 +53508,8 @@ const pp7Roll = (push) => pp7Kid('harlan', [-2, 62], [-1, 44], [1, 30], push ? [
 const pp7Go = (who, x, more = {}) => (who === 'harlan' ? pp7Shift(pp7Roll(true), x, 0, more) : pp7Shift(pp7Run(who), x - 44, 0, more)); const pp7Halt = (who, x, more = {}) => pp7Shift(who === 'harlan' ? pp7Roll(false) : pp7Stand(who), x, 0, more);
 const pp7Quick = (x) => ({ what: 'quick', at: [x, 58] }); const pp7Tree = (x) => ({ what: 'tree', at: [x, 88] }); const pp7Ball = (x, rolls) => ({ what: 'ball', at: [x, 79], rolls }); const PP7_LINE = { what: 'line', at: [50, 88] };
 // The grown-up at the ladder, both hands out near the child or one hand up for a high five; the ladder; and the trike, its front at x + 66.
-const pp7Grown = (arms) => ({ ...pp7Kid('grown', [14, 58], [14, 36], [14, 20], arms, [[[12, 72], [11, 86]], [[17, 72], [18, 86]]]), what: 'grown' });
-const PP7_NEAR = pp7Grown([[[24, 42], [32, 46]], [[24, 48], [32, 52]]]); const pp7Ladder = (dx) => ({ what: 'ladder', at: [60 + dx, 88] }); const pp7Trike = (dx) => ({ what: 'trike', at: [dx, 0] });
+const pp7Grown = (arms) => ({ ...pp7Kid('grown', [18, 58], [18, 36], [18, 20], arms, [[[16, 72], [15, 86]], [[21, 72], [22, 86]]]), what: 'grown' });
+const PP7_NEAR = pp7Grown([[[26, 42], [33, 46]], [[26, 48], [33, 52]]]); const pp7Ladder = (dx) => ({ what: 'ladder', at: [60 + dx, 88] }); const pp7Trike = (dx) => ({ what: 'trike', at: [dx, 0] });
 const PP7_ON_TRIKE = pp7Kid('wanjiru', [44, 61], [46, 43], [48, 29], [[[50, 54], [55, 53]], [[54, 53], [58, 51]]], [[[56, 67], [64, 82]], [[58, 60], [67, 70]]], { helmet: true });
 // Front views, for balance: the arms down or out, the feet as they stand.
 const PP7_DOWN = [[[39, 50], [37, 60]], [[61, 50], [63, 60]]]; const PP7_OUT = [[[34, 43], [20, 40]], [[66, 43], [80, 40]]]; const PP7_ONE = [[[50, 73], [50, 86]], [[65, 65], [61, 77]]]; const PP7_TWO = [[[46, 73], [45, 86]], [[54, 73], [55, 86]]]; const PP7_WIDE = [[[39, 72], [28, 86]], [[61, 72], [72, 86]]];
@@ -53516,10 +53523,10 @@ const PP7_SCENES = {
   'jump.stiff': () => [PP7_LINE, { what: 'bump', at: [74, 86] }, pp7Kid('wanjiru', [74, 60], [74, 42], [75, 28], [[[66, 47], [60, 40]], [[83, 47], [89, 40]]], [[[72, 73], [71, 86]], [[77, 73], [77, 86]]], { mouth: 'o' })],
   'climb.hold': () => [PP7_NEAR, pp7Ladder(0), pp7Kid('wanjiru', [44, 60], [46, 42], [47, 28], [[[57, 50], [67, 52]], [[58, 40], [70, 40]]], [[[44, 73], [42, 86]], [[49, 73], [49, 86]]])],
   'climb.top': () => [PP7_NEAR, pp7Ladder(0), pp7Kid('wanjiru', [52, 50], [56, 32], [57, 18], [[[64, 38], [70, 40]], [[66, 29], [73, 28]]], [[[57, 62], [62, 75]], [[63, 54], [65, 63]]])],
-  'climb.done': () => [pp7Grown([[[10, 46], [10, 57]], [[24, 40], [34, 34]]]), pp7Ladder(14), { what: 'clap', at: [36, 34] }, pp7Kid('wanjiru', [55, 60], [55, 42], [54, 28], [[[60, 51], [59, 60]], [[46, 44], [38, 35]]], [[[56, 73], [57, 86]], [[52, 73], [50, 86]]], { face: -1 })],
-  'run.look': () => [pp7Tree(86), pp7Shift(pp7Stand('wanjiru'), 16, 0, { arms: [[[13, 51], [14, 60]], [[27, 41], [24, 25]]] }), pp7Sight([32, 27], [66, 30])],
-  'run.go': () => [pp7Tree(86), pp7Quick(20), pp7Go('wanjiru', 40)],
-  'run.stop': () => [pp7Tree(86), pp7Shift(pp7Stand('wanjiru'), 61, 0, { arms: [[[58, 51], [59, 60]], [[70, 51], [79, 51]]] })],
+  'climb.done': () => [pp7Grown([[[14, 46], [14, 57]], [[27, 40], [35, 34]]]), pp7Ladder(6), { what: 'clap', at: [36, 34] }, pp7Kid('wanjiru', [55, 60], [55, 42], [54, 28], [[[60, 51], [59, 60]], [[46, 44], [38, 35]]], [[[56, 73], [57, 86]], [[52, 73], [50, 86]]], { face: -1 })],
+  'run.look': () => [pp7Tree(82), pp7Shift(pp7Stand('wanjiru'), 20, 0, { arms: [[[17, 51], [18, 60]], [[31, 41], [28, 25]]] }), pp7Sight([36, 27], [64, 30])],
+  'run.go': () => [pp7Tree(82), pp7Quick(17), pp7Go('wanjiru', 37)],
+  'run.stop': () => [pp7Tree(82), pp7Shift(pp7Stand('wanjiru'), 52, 0, { arms: [[[49, 51], [50, 60]], [[63, 49], [74, 51]]] })],
   'tree.stop': (who) => [pp7Tree(48), pp7Halt(who, 21)],
   'tree.past': (who) => [pp7Tree(48), pp7Quick(57), pp7Go(who, who === 'harlan' ? 75 : 73)],
   'ball.stop': (who) => [pp7Ball(66, false), pp7Halt(who, who === 'harlan' ? 28 : 34)],
@@ -53745,7 +53752,7 @@ const PP8_SCENES = {
   'coat.top': { back: 'room', pieces: pp8Coat({ arms: false, shut: false, mark: 'top' }) }, 'coat.arms': { back: 'room', pieces: pp8Coat({ shut: false, mark: 'arms' }) }, 'coat.zip': { back: 'room', pieces: pp8Coat({ mark: 'zip' }) },
   'coat.done': { back: 'snow', pieces: pp8Coat({}) }, 'coat.no.top': { back: 'room', pieces: pp8Coat({ hood: 'bottom' }) }, 'coat.no.arms': { back: 'room', pieces: pp8Coat({ arms: false }) }, 'coat.no.zip': { back: 'snow', pieces: pp8Coat({ shut: false, wind: true }) },
   'plant.fill': { back: 'room', pieces: [{ what: 'tap', at: [68, 33] }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 57], tip: false, water: true }] },
-  'plant.walk': { back: 'room', pieces: [{ what: 'plant', at: [86, 90], perky: false }, pp8Body('horatio', 'steps'), { what: 'cup', at: [54, 54], tip: false, water: true }, { what: 'mark', of: 'steps', d: 'M14 97 L18 97 M23 97 L27 97 M32 97 L36 97 M41 97 L45 97' }] },
+  'plant.walk': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('horatio', 'steps'), { what: 'cup', at: [54, 54], tip: false, water: true }, { what: 'mark', of: 'steps', d: 'M14 97 L18 97 M23 97 L27 97 M32 97 L36 97 M41 97 L45 97' }] },
   'plant.pour': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: true }, { what: 'stream', from: [73, 57], to: [79, 71] }] },
   'plant.done': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: true }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: true }, { what: 'stream', from: [73, 57], to: [79, 71] }] },
   'plant.no.fill': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('horatio', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: false }] },

@@ -17286,7 +17286,7 @@ function COUNTING_MODULES() { return [
         { say: 'Take just one step. From six, eight is too far, because eight is two more.', show: { kind: 'numberline', from: 0, to: 10, marks: [6, 8] } },
         { say: 'Now find the group with one more than three. Look for four dots, since four is the very next number after three.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 4 } } },
         { say: 'Now find the group with one less than three. Before three comes two, so look for two dots.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 2 } } },
-        { say: 'Mia had six blocks. Now she has seven blocks. Is that one more, or one less? Seven comes after six, so it is one more.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 6 }, b: { kind: 'things', name: 'block', count: 7 } } },
+        { say: 'Mia had six blocks. Now she has seven blocks. Is that one more, or one less? Seven comes right after six, so it is one more.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 6 }, b: { kind: 'things', name: 'block', count: 7 } } },
         { say: 'Leo had six blocks. Now he has five blocks. Five comes just before six, so it is one less.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 6 }, b: { kind: 'things', name: 'block', count: 5 } } },
         { say: 'Your turn, with a grown-up. Your grown-up says a number, and you say one more. Then trade, and say one less.', show: { kind: 'numberline', from: 0, to: 10, marks: [] } },
       ],
@@ -17413,7 +17413,7 @@ function COUNTING_MODULES() { return [
         { say: 'These counters are spread out, so go slowly and touch each one once. How many are there? One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve. Twelve! Moving them would not change how many.', show: { kind: 'teens', show: 'spread.12.1' } },
         { say: 'Look at this number, a one and then a six. Which group shows this number? One full ten and six loose ones, sixteen!', show: { kind: 'teens', show: 'mark.16' } },
         // The two halves of one idea: take the ten out of a number, and put the ten with some more.
-        { say: 'This number is seventeen, and ten and some more make it. How many more? Seven! Ten and seven make seventeen.', show: { kind: 'teens', show: 'mark.17' } },
+        { say: 'This number is seventeen, and you make it with ten and some more. How many more? Seven! Ten and seven make seventeen.', show: { kind: 'teens', show: 'mark.17' } },
         { say: 'Here is a full ten, and eight more are coming. What number do they make? Eighteen! Ten and eight loose ones make eighteen.', show: { kind: 'teens', show: 'steps.10.18' } },
         // Thirteen and thirty, heard and seen written side by side, since the bank that asks which number is heard shows both written.
         { say: 'Some numbers sound alike. Thirteen is ten and three, so it starts with a one. Thirty is three tens, so it starts with a three. Listen for teen at the end, and you know there is just one ten.', show: { kind: 'teens', show: 'twins.3' } },
@@ -17441,7 +17441,7 @@ function COUNTING_MODULES() { return [
     // (loopBackTarget), which has to be the one that teaches the numbers past ten (reader RQ1's S12).
     requires: ['eleven-to-twenty'],
     lesson: {
-      paragraphs: ['Count up to twenty, and then count back. Twenty, nineteen, eighteen, all the way to zero. Each number back is one less.', 'One more than fourteen is fifteen, and one less is thirteen, since the ten stays and only the loose ones change. One more than nineteen fills another ten, so it is twenty.', 'To compare two numbers, look for the tens first. Twelve has a ten and nine does not, so twelve is bigger. When each has one ten, look at the loose ones, so seventeen is bigger than fourteen, since seven is more than four.', 'Two groups can look different and have the same number. Then they are equal.'],
+      paragraphs: ['Count up to twenty, and then count back. Twenty, nineteen, eighteen, all the way to zero. Each number back is one less.', 'One more than fourteen is fifteen, and one less is thirteen, since the ten stays and only the loose ones change. One more than nineteen fills another ten, so it is twenty.', 'To compare two numbers, look for the tens first. Twelve has a ten and nine does not, so twelve is bigger. When each has one ten, look at the loose ones, and the number with more is bigger. Seventeen has seven loose ones and fourteen has four, so seventeen is bigger.', 'Two groups can look different and have the same number. Then they are equal.'],
       keyIdea: 'Past ten, the numbers work the same way, with a ten that stays. Look for the ten first, and then the loose ones.',
       example: { kind: 'teens', show: 'steps.14.15', caption: 'One more than fourteen is fifteen.' },
       // P321 paints Rocco and his box rocket on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's numbers show.
@@ -17558,7 +17558,7 @@ function COUNTING_MODULES() { return [
       // before a ten; it now says every ten, counts back, and says a jump is always ten, never one (a wrong choice is 41). Since pass
       // QQ it shows the written tens the questions answer in, and the pattern in their names and digits: sixty starts like six, every
       // ten ends in zero, and the first number tells how many groups.
-      paragraphs: ['When things come in groups of ten, counting by tens is a fast way to count them. Each group adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', 'Keep going and the tens reach one hundred, sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', 'You can start at any ten. Going forward adds ten and going back takes ten away, so after forty comes fifty and before seventy comes sixty. Each jump is ten, never one.', 'The tens follow a pattern, six and sixty, seven and seventy. Count by tens from ten, and every number is written with a zero at the end. The number in front tells how many groups of ten there are, so 60 is six tens.'],
+      paragraphs: ['When things come in groups of ten, counting by tens is a fast way to count them. Each group adds ten more, so the numbers go ten, twenty, thirty, forty, fifty.', 'Keep going, and say sixty, seventy, eighty, ninety, one hundred. Ten groups of ten make one hundred.', 'You can start at any ten. Going forward adds ten and going back takes ten away, so after forty comes fifty and before seventy comes sixty. Each jump is ten, never one.', 'The tens follow a pattern, six and sixty, seven and seventy. Count by tens from ten, and every number is written with a zero at the end. The number in front tells how many groups of ten there are, so 60 is six tens.'],
       keyIdea: 'Count by tens, adding ten each jump. 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.',
       example: { kind: 'tens', count: 3, caption: 'Ten, twenty, thirty. Three groups of ten make thirty.' },
       script: [
@@ -17572,7 +17572,7 @@ function COUNTING_MODULES() { return [
         { say: 'Count by tens from ten, and every number is written with a zero at the end. Look for the zero.', show: { kind: 'pair', a: { kind: 'letters', text: '20' }, b: { kind: 'letters', text: '70' } } },
         { say: 'To go back, take ten away. Before seventy comes sixty, and before thirty comes twenty.', show: { kind: 'tens', count: 6 } },
         { say: 'You can start at any ten you like, even thirty. Count by tens, thirty, forty, and what comes next? Fifty.', show: { kind: 'tens', count: 5 } },
-        { say: 'Each jump is ten, never one, so after forty comes fifty, not forty-one.', show: { kind: 'tens', count: 4 } },
+        { say: 'When you count by tens, each jump is ten, never one, so after forty comes fifty, not forty-one.', show: { kind: 'tens', count: 4 } },
         { say: 'Your turn, with a grown-up. Take turns holding up ten fingers, and count by tens together to one hundred.', show: { kind: 'fingers', count: 10 } },
       ],
     },
@@ -17589,8 +17589,8 @@ function COUNTING_MODULES() { return [
     requires: ['counting-by-tens', 'eleven-to-twenty'],
     requiresWhy: 'Count to one hundred builds on Counting by tens, since the name of each new ten, thirty, forty, fifty, is what a child says after every nine.',
     lesson: {
-      paragraphs: ['A hundred chart has every number from one to one hundred, ten in each row. In every row the same little count starts again. Say twenty, and then twenty-one, twenty-two, twenty-three.', 'After a nine, a new ten comes, so after twenty-nine comes thirty, and after fifty-nine comes sixty. Then the little count starts again, sixty-one, sixty-two, sixty-three.', 'You can start at any number and keep going. Straight down the chart, each jump is ten more, so after thirty-four, forty-four and fifty-four comes sixty-four.'],
-      keyIdea: 'Every ten starts the same little count again. After a nine, say the next ten.',
+      paragraphs: ['A hundred chart has every number from one to one hundred, ten in each row. In every row past twenty, the same little count starts again. Say twenty, and then twenty-one, twenty-two, twenty-three.', 'After a nine, a new ten comes, so after twenty-nine comes thirty, and after fifty-nine comes sixty. Then the little count starts again, sixty-one, sixty-two, sixty-three.', 'You can start at any number and keep going. Straight down the chart, each jump is ten more, so after thirty-four, forty-four and fifty-four comes sixty-four.'],
+      keyIdea: 'From twenty on, every ten starts the same little count again. After a nine, say the next ten.',
       example: { kind: 'hundred', rows: [3, 4], marks: [29, 30], caption: 'Twenty-nine, thirty. After a nine, a new ten comes.' },
       pictures: [{ serial: 'P323', alt: 'A girl with light brown hair in two low braids and light olive skin in a raspberry-red cardigan, standing in a bright classroom and pressing one round sticker onto a big wall chart of blank squares', step: 0 }],
       script: [
@@ -17598,7 +17598,7 @@ function COUNTING_MODULES() { return [
         { say: 'The top row goes from one to ten. One, two, three, four, five, six, seven, eight, nine, ten.', show: { kind: 'hundred', rows: [1] } },
         { say: 'Every row has ten numbers. When a row is full, the next number starts a new row.', show: { kind: 'hundred', rows: [1, 2, 3] } },
         { say: 'Here is a secret. We say twenty, and then we count one, two, three again. Twenty-one, twenty-two, twenty-three.', show: { kind: 'hundred', rows: [2, 3], marks: [20, 21, 22, 23] } },
-        { say: 'The secret works in every row, so you can say fifty-one, fifty-two, fifty-three, and eighty-one, eighty-two, eighty-three.', show: { kind: 'hundred', rows: [6, 9], marks: [51, 52, 53, 81, 82, 83] } },
+        { say: 'The secret works in the later rows too, so you can say fifty-one, fifty-two, fifty-three, and eighty-one, eighty-two, eighty-three.', show: { kind: 'hundred', rows: [6, 9], marks: [51, 52, 53, 81, 82, 83] } },
         { say: 'After a nine, a new ten comes. After twenty-nine comes thirty, and after thirty-nine comes forty, so we never say twenty-ten.', show: { kind: 'hundred', rows: [3, 4], marks: [29, 30, 39, 40] } },
         { say: 'What comes after fifty-nine? Counting by tens tells you. After fifty comes sixty, so after fifty-nine comes sixty.', show: { kind: 'hundred', rows: [5, 6], marks: [50, 59, 60] } },
         { say: 'Then the little count starts again, sixty, sixty-one, sixty-two, sixty-three.', show: { kind: 'hundred', rows: [6, 7], marks: [60, 61, 62, 63] } },
@@ -17609,7 +17609,7 @@ function COUNTING_MODULES() { return [
         { say: 'Thea says sixty-nine, then seventy. Is that right? Yes! Seventy is the new ten after sixty-nine.', show: { kind: 'hundred', rows: [7], marks: [69, 70] } },
         { say: 'Thea says seventy-nine, then ninety. Is that right? No! After seventy-nine comes eighty, and ninety comes ten later.', show: { kind: 'hundred', rows: [8, 9], marks: [79, 80, 90] } },
         { say: 'The last row goes all the way to one hundred. Ninety-eight, ninety-nine, one hundred! Ten rows of ten make one hundred.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], marks: [98, 99, 100] } },
-        { say: 'Every ten starts the same little count again. After a nine, say the next ten, and you can count all the way to one hundred.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } },
+        { say: 'From twenty on, every ten starts the same little count again. After a nine, say the next ten, and you can count all the way to one hundred.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } },
         { say: 'Now you try, with your grown-up. Pick any number on the chart, and count on from it out loud. See if you can get to one hundred.', show: { kind: 'hundred', rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } },
       ],
     },
@@ -56025,6 +56025,9 @@ Object.assign(GENERATORS, {
 const QQ6_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const QQ6_TENS = ['', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'one hundred'];
 export const qq6Word = (n) => (n < 20 ? QQ6_ONES[n] : n % 10 === 0 ? QQ6_TENS[n / 10] : `${QQ6_TENS[Math.floor(n / 10)]}-${QQ6_ONES[n % 10]}`);
+// Two groups told in one sentence, in good grammar whichever count comes first: There are two green dots and one yellow dot, but There is one
+// green dot, and there are two yellow dots. first and second are the counts in words with their things; n is the first count.
+const thereAre = (n, first, second) => (n === 1 ? `There is ${first}, and there are ${second}` : `There are ${first} and ${second}`);
 const qq6Dots = (n, colour = '') => `${qq6Word(n)} ${colour}${colour ? ' ' : ''}${n === 1 ? 'dot' : 'dots'}`;
 // What the drawing kind split shows, or null when the screen cannot draw it. With shows, that many green dots beside a cloth, whose size is
 // always the same, so it never tells how many are under it. Without it, the list of the ways to make n (five to nine), one row of dots for
@@ -56114,8 +56117,8 @@ Object.assign(GENERATORS, {
     const print = ([x, y]) => (whole ? `${x + y} = ${x} + ${y}` : `${x} + ${y} = ${x + y}`); const speak = ([x, y]) => (whole ? `${qq6Word(x + y)} equals ${qq6Word(x)} plus ${qq6Word(y)}` : `${qq6Word(x)} plus ${qq6Word(y)} equals ${qq6Word(x + y)}`);
     const why = ([x, y]) => (x + y !== a + b ? `makes ${qq6Word(x + y)}, and that is too ${x + y > a + b ? 'many' : 'few'} dots.` : `has ${x === 8 ? 'an' : 'a'} ${qq6Word(x)}, and no group here has ${qq6Word(x)}.`);
     return { type: 'choice', story: null, prompt: 'Which number sentence tells about this picture?', choices: shuffle(rng, three.map(print)), answer: print(right),
-      explain: `There are ${qq6Dots(a, 'green')} and ${qq6Dots(b, 'yellow')}, ${qq6Word(a + b)} in all. ${capFirst(speak(right))}.`,
-      visual: { kind: 'parts', a, b }, explainVisual: null, whyNot: Object.fromEntries(rest.map((r) => [print(r), { name: capFirst(speak(r)), why: why(r) }])), alsoRight: [], aboutWords: qq6About(a, b) };
+      explain: `${thereAre(a, qq6Dots(a, 'green'), qq6Dots(b, 'yellow'))}, ${qq6Word(a + b)} in all. ${capFirst(speak(right))}.`,
+      visual: { kind: 'parts', a, b }, explainVisual: null, whyNot: Object.fromEntries(rest.map((r) => [print(r), { name: 'That number sentence', why: why(r) }])), alsoRight: [], aboutWords: qq6About(a, b) };
   },
   // Is a number sentence true? Half are. A false one says another number from five to nine, by a table in which each number is said once,
   // so the number of dots and the number said are each true half the time.
@@ -56295,7 +56298,7 @@ function qq8Apart(rng, up) { const late = randInt(rng, 0, 1); const kind = randI
 // What Omar wants to find out, by what he asks or does. why is each word's own reason: why a story about another word is not about this one.
 export const QQ8_FIND = {
   long: { choice: 'How long', told: ['Omar starts two ribbons at the same line and looks at their ends.', 'Omar asks if this rope will reach across the whole room.', 'Omar wants a string that goes all the way around the drum.', 'Omar puts two socks heel to heel and looks at the toes.', 'Omar asks if this stick will reach from one side of the puddle to the other.'], say: 'Length is how long a thing is, from end to end.', why: 'is about reaching from end to end, and this story is not.' },
-  tall: { choice: 'How tall', told: ['Omar stands back to back with a friend to see whose head is higher.', 'Omar asks how high his block tower reaches.', 'Omar wants to know if he can walk under the table.', 'A grown-up marks the door frame right over the top of Omar\'s head.', 'Omar stands two plants on the floor and looks at their tops.'], say: 'Height is how tall a thing stands, from the floor up.', why: 'is about reaching up from the floor, and this story is not.' },
+  tall: { choice: 'How tall', told: ['Omar stands back to back with a friend to see whose head is higher.', 'Omar asks how high his block tower reaches.', 'Omar wants to know if he can walk under the table.', 'Omar asks a grown-up to mark the door frame right over the top of his head.', 'Omar stands two plants on the floor and looks at their tops.'], say: 'Height is how tall a thing stands, from the floor up.', why: 'is about reaching up from the floor, and this story is not.' },
   color: { choice: 'What color', told: ['Omar looks for the yellow cup, not the blue one.', 'Omar asks if the leaf is green or brown.', 'Omar wants a red crayon for his picture of a fire truck.', 'Omar puts his blue sock with the other blue sock.'], say: 'A color is how a thing looks. It is not a size, so we do not measure it.', why: 'does not tell a size, and Omar asks about a size here.' },
 };
 // A story and the words that could go with it: a choice is a few words, heard when it is tapped. key keeps two cards about one word apart.
@@ -56568,7 +56571,7 @@ Object.assign(GENERATORS, {
     const near = shuffle(rng, [right[at] - 1, right[at] + 1]).filter((x) => x >= 1 && x <= 5); const by = near.find((x) => x !== right[1 - at]) || near[0]; const off = right.map((x, i) => (i === at ? by : x));
     const answer = `sorted:${qq8Graph(rows, right)}`; const swapped = `sorted:${qq8Graph(rows, [m, n])}`; const wrong = `sorted:${qq8Graph(rows, off)}`; const choices = shuffle(rng, [answer, swapped, wrong]); const row = rows[at].shape;
     return { type: 'choice', story: 'Zara makes a picture graph.', prompt: 'Which graph shows these shapes?', choices, answer, visual: { kind: 'sorted', show: qq8Mixed(rng, rows, right), size: 170 }, explainVisual: null, alsoRight: [],
-      explain: `There are ${qq8Pics(n, rows[0].shape)} and ${qq8Pics(m, rows[1].shape)}. This graph has one picture for each of them.`,
+      explain: `${thereAre(n, qq8Pics(n, rows[0].shape), qq8Pics(m, rows[1].shape))}. This graph has one picture for each of them.`,
       whyNot: { [swapped]: { name: 'This graph', why: `has the numbers turned around. Count the ${rows[0].shape}s in the tray first.` }, [wrong]: { name: 'This graph', why: `has one ${row} too ${by < right[at] ? 'few' : 'many'}. Count the ${row}s in the tray.` } } }; },
   // A graph that fools the eye, asked two ways. Which graph can we trust? shows one pair of rows three times: from one line at one size, with a
   // row starting late, and with a row of bigger squares. Are there more circles or more squares? shows one graph, four times in five one with a row
@@ -56619,7 +56622,7 @@ Object.assign(GENERATORS, {
   'kg-make-graph': (rng) => {
     if (rng() < 0.5) { const rows = qq8TwoRows(rng); const [n, m] = distinctCounts(rng, 2, 4, randInt(rng, 1, 4)); const [a, b] = rows.map((r) => r.shape); const choices = shuffle(rng, [n, m, ...shuffle(rng, [1, 2, 3, 4, 5, 6].filter((x) => x !== n && x !== m)).slice(0, 2)].map(String));
       return { type: 'choice', story: 'Zara sorts these shapes to make a picture graph. Each shape gets one picture.', prompt: `How many pictures go in the ${a} row?`, choices, answer: String(n), visual: { kind: 'sorted', show: qq8Mixed(rng, rows, [n, m]) }, explainVisual: null, alsoRight: [],
-        explain: `Count the ${a}s in the tray, ${countUp(n)}. The ${a} row gets ${countWords(n)} ${n === 1 ? 'picture' : 'pictures'}, one for each.`,
+        explain: n === 1 ? `Count the ${a}s in the tray, and there is just one. The ${a} row gets one picture.` : `Count the ${a}s in the tray, ${countUp(n)}. The ${a} row gets ${countWords(n)} pictures, one for each.`,
         whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(countWords(Number(c))), why: Number(c) === m ? `is how many ${b}s there are. Count the ${a}s.` : Number(c) < n ? `is too few. Count every ${a} in the tray.` : `is too many. Count each ${a} just once.` })) }; }
     const REAL = 'A real-object graph'; const DRAWN = 'A picture graph'; const KIND = 'What kind of graph is it?';
     const notDrawn = [DRAWN, DRAWN, 'is made of drawings, and these are the real things.']; const notReal = [REAL, REAL, 'is made of the real things, and these are drawings.'];
@@ -60335,7 +60338,7 @@ Object.assign(GENERATORS, {
     else { g = randInt(rng, 11, 20); m = qq4Beside(rng, g, 11, 20); }
     return qq4Ask(rng, { story: 'Here is a group, and here is a number.', prompt: 'Do they match?', visual: { kind: 'pair', stack: true, a: { kind: 'teens', show: `frame.${g}` }, b: { kind: 'letters', text: String(m) } },
       answer: yes ? 'Yes' : 'No', others: [yes ? 'No' : 'Yes'], about: qq4Key(g), explain: `${yes ? 'Yes' : 'No'}. The group is ${qq4Parts(g)}, and the number says ${oe1Word(m)}.`,
-      note: (c) => ({ name: c, why: yes ? `would mean they do not match, but the group and the number are both ${oe1Word(g)}.` : `would mean they match, but the number says ${oe1Word(m)} and the group is ${qq4Parts(g)}.` }) }); },
+      note: (c) => ({ name: c, why: yes ? `would mean they do not match, but the group and the number are both ${oe1Word(g)}.` : `would mean they match, but the number says ${oe1Word(m)}, and the group is ${qq4Parts(g)}.` }) }); },
   // To twenty and back: what comes next, counting back? Two or three numbers are said, and the wrong numbers go too far back, were said
   // already, or go up from where the counting started, so the answer is the smallest, the middle or the biggest number about equally. A counting
   // says every step it goes down, and one more or one less says one step, so neither comes just before the other asks for that step (qq1Steps;
@@ -60377,10 +60380,10 @@ Object.assign(GENERATORS, {
       note: (c) => { const k = qq4TileCount(c); return { name: 'This group', why: k < 10 ? `has only ${oe1Word(k)}, with no full ten. Another group has more.` : `is ${qq4Parts(k)}. Another group has ${most ? 'more' : 'fewer'}.` }; } }); },
   // To twenty and back: yes or no, do a group in a frame and a group in rows have the same number? Half do, and the rest are one or two apart.
   // Either one can be on top.
-  'tb-same': (rng) => { const yes = rng() < 0.5; const f = randInt(rng, 11, 20); const r = yes ? f : qq4Beside(rng, f, 11, 20); const two = [{ kind: 'teens', show: `frame.${f}` }, { kind: 'teens', show: `rows.${r}` }]; const [a, b] = rng() < 0.5 ? two : [two[1], two[0]];
+  'tb-same': (rng) => { const yes = rng() < 0.5; const f = randInt(rng, 11, 20); const r = yes ? f : qq4Beside(rng, f, 11, 20); const two = [{ kind: 'teens', show: `frame.${f}` }, { kind: 'teens', show: `rows.${r}` }]; const [a, b] = rng() < 0.5 ? two : [two[1], two[0]]; const [on, under] = a === two[0] ? [f, r] : [r, f];
     return qq4Ask(rng, { prompt: 'Do these two groups have the same number?', visual: { kind: 'pair', stack: true, a, b }, answer: yes ? 'Yes' : 'No', others: [yes ? 'No' : 'Yes'], about: qq4Key(f),
-      explain: yes ? `Yes. Each group is ${qq4Parts(f)}, so they are equal.` : `No. One group is ${qq4Parts(f)}, and one is ${qq4Parts(r)}.`,
-      note: (c) => ({ name: c, why: yes ? `would mean one has more, but each group is ${qq4Parts(f)}.` : `would mean they are equal, but one is ${qq4Parts(f)} and one is ${qq4Parts(r)}.` }) }); },
+      explain: yes ? `Yes. Each group is ${qq4Parts(f)}, so they are equal.` : `No. The top group is ${qq4Parts(on)}, and the bottom group is ${qq4Parts(under)}.`,
+      note: (c) => ({ name: c, why: yes ? `would mean one has more, but each group is ${qq4Parts(f)}.` : `would mean both are ${qq4Parts(on)}, but the bottom group is ${qq4Parts(under)}.` }) }); },
 });
 
 // ---- Pass OE (engineer E2): the banks of pre-K 3's Quick look and pre-K 4's Quick look to six (PK3 and PK4 V.A.2, "instantly recognizes

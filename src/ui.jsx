@@ -555,10 +555,10 @@ function Item({ spec, size = 80, tile = false }) {
 // empty with no dashed cell, since finding what has no partner is the child's task. One that says match as well, the lesson's lines and the
 // explanations, joins each thing to the one across from it with a short line, so a thing with no partner is the one with no line. Every
 // other picture graph draws as before. A screen reader hears how many each row holds, as it does for a group of dots.
-// Since pass QQ (test fixer U2) a graph of three rows or more above answers in words draws a little smaller on a short phone (k, SHORT_PICTURES):
+// Since pass QQ (test fixer U2) a graph its question marks short, over answers two lines long, draws a little smaller on a short phone (k, SHORT_PICTURES):
 // Picture graphs' What does this graph tell us? put Check answer 9 pixels under a 375 by 667 phone's fold.
 function PictoGraph({ rows, fit = false, match = false, k = 1 }) {
-  const max = Math.max(1, ...rows.map((r) => r.count)); const s = rows.length >= 3 ? Math.min(1, k) : 1;
+  const max = Math.max(1, ...rows.map((r) => r.count)); const s = Math.min(1, k);
   if (fit) {
     const columns = { display: 'grid', gridTemplateColumns: `repeat(${max}, minmax(0, 46px))`, gap: 4, justifyContent: 'center' };
     return (
@@ -5654,7 +5654,7 @@ function QQ4Teens({ show = '', size = 320, tile = false }) {
 // Two ribbons or two towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting), drawn by the app from
 // qq8LayRead and qq8SortScene in logic.mjs, so what a child sees and what a question asks are the same numbers. Each picture stands on its own
 // light card in both themes, so every tile of a question shares one ground. The blue ribbon lies above the orange one, plain beside dotted, so
-// nobody needs the colors to tell them apart, and both are drawn against one dark line, the line a fair start starts at; the ribbon that starts
+// nobody needs the colors to tell them apart (the card's own edge is 2.4 wide, since at 1.6 it read faint in More Info's paper box), and both are drawn against one dark line, the line a fair start starts at; the ribbon that starts
 // late leaves a gap there. A tower is a stack of blocks on a dark floor line, its blocks edged so they can be counted, and a box under one is
 // brown with crossed boards. Every picture of ribbons is as many units wide, and every picture of towers as many units tall, whatever is in it.
 const QQ8UI = { card: '#FBF6E9', ink: '#2E2A24', blue: '#4A7FC1', orange: '#F0913A', box: '#B07A45', tray: '#EFE3C8' };
@@ -5664,7 +5664,7 @@ function QQ8Lay({ show = '', size = 260 }) {
   const dots = (x, y, w, h) => Array.from({ length: Math.max(1, Math.floor(w / 9)) }, (_, k) => <circle key={k} cx={x + 5 + k * 9} cy={y + h / 2} r="2" fill="#FFFFFF" stroke="none" />);
   return (
     <svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} width={size} height={Math.round((size * (H + 4)) / (W + 4))} role="img" aria-label={describeChoice(`lay:${show}`)} data-lay={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
-      <rect x="0" y="0" width={W} height={H} rx="8" fill={QQ8UI.card} stroke={QQ8UI.ink} strokeWidth="1.6" />
+      <rect x="0" y="0" width={W} height={H} rx="8" fill={QQ8UI.card} stroke={QQ8UI.ink} strokeWidth="2.4" />
       {p.up ? <path d={`M6 ${floor} L${W - 6} ${floor}`} stroke={QQ8UI.ink} strokeWidth="2.6" strokeLinecap="round" /> : <path d={`M8 5 L8 ${H - 5}`} stroke={QQ8UI.ink} strokeWidth="2.6" strokeLinecap="round" />}
       {p.lens.map((n, i) => { const off = p.offs[i];
         if (!p.up) { const x = 8 + off * U; const y = 8 + i * 30; return <g key={i} data-lay-thing={sides[i]}><rect x={x} y={y} width={n * U} height="20" rx="1.5" fill={QQ8UI[sides[i]]} {...line} />{i ? dots(x, y, n * U, 20) : null}</g>; }
@@ -6545,9 +6545,10 @@ const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choi
 // answer the button under the reason stays above a 375 by 667 phone's fold too, or nearer it. A flag or a vote, the tallest of them, shrinks
 // the most; a map keeps more of its size, since the child finds a star on it. The size is the one a question whose answers are pictures has had there since pass MZ.
 const ROW_PICTURE = /^(?:lay|sorted|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;   // teens since pass QQ (engineer KC4)   // music since pass PP (engineer PB1)   // active since pass PP (engineer PC1), its chalk path over two pictures too   // doit since pass PP (engineer PC2)
-// Since pass QQ (test fixer U2) a graph of three rows, the shape whose tracing is asked about (its gold start dot) and a pair above four answers in words (the
+// Since pass QQ (test fixer U2) a graph over answers two lines long (its question says short; a graph over short
+// answers fits, and its spoons read faint any smaller), the shape whose tracing is asked about (its gold start dot) and a pair above four answers in words (the
 // coin beside a penny) shrink so too: the first two put Check answer under the fold, 9 and 39 pixels, and the third ended a pixel above it.
-const SHORT_TOO = (q) => (q.visual.kind === 'picto' && (q.visual.rows || []).length >= 3) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4);
+const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4);
 const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : SHORT_PICTURES) : null);
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
@@ -6720,7 +6721,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'array') return <div style={{ padding: '6px 0' }}><ArrayPic rows={visual.rows} cols={visual.cols} paper /></div>;
   if (visual.kind === 'numberline') return <div style={{ padding: '6px 0' }}><NumberLine parts={visual.parts} mark={visual.mark} /></div>;
   if (visual.kind === 'clock') return <div style={{ padding: '6px 0' }}><ClockPic hour={visual.hour} minute={visual.minute} paper /></div>;
-  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} fit={!!visual.fit} match={!!visual.match} k={k} /></div>;
+  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} fit={!!visual.fit} match={!!visual.match} k={visual.short ? k : 1} /></div>;
   // Two things side by side: two shapes, two colors, two groups of dots. Each half is any picture
   // this function can draw, so "red and blue are colors" shows red beside blue, not red alone.
   if (visual.kind === 'pair') {

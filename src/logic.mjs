@@ -8567,26 +8567,26 @@ function PREK3_MODULES() { return [
       pictures: [{ serial: 'P316', alt: 'A small girl with thick black hair gathered up in one wide coral band and golden-tan skin in a mint-green nightshirt, standing on a low step stool at a bathroom sink with one bar of soap and one box with a tissue coming out of its top beside it, and holding one small purple toothbrush, her grandpa standing right beside her and holding a small tube of toothpaste with nothing printed on it, a man with white hair combed back, a neat white beard and golden-tan skin in a navy robe, both smiling', step: 0 }],
       script: [
         { say: 'Yusra and her grandpa are at the sink. They have a toothbrush, soap and a tissue! What is each one for?', show: { kind: 'handy', show: 'row.brush.soap.tissue' } },
-        { say: 'Germs are tiny, too small to see. Some germs can make us sick. Here is a pretend magic glass that shows them. Look, these hands have germs!', show: { kind: 'handy', show: 'germhands' } },
+        { say: 'Germs are tiny, too small to see, and some germs can make us sick. Here is a pretend magic glass that shows them. Look, these hands have germs!', show: { kind: 'handy', show: 'germhands' } },
         { say: 'Rub, rub, rub! Soap and water wash the germs away. Now look at the washed hands. The magic glass shows clean hands!', show: { kind: 'handy', show: 'row.wash.cleanhands' } },
         { say: 'Ah-choo! A sneeze in the air sends germs all around the room, and nothing catches them. A sneeze into our hands puts germs on our hands, and hands touch toys and people!', show: { kind: 'handy', show: 'row.air.palms' } },
         { say: 'So we sneeze into a tissue, and the tissue catches the germs. No tissue? We sneeze into an elbow, right on the sleeve! An elbow does not touch toys or food.', show: { kind: 'handy', show: 'row.intissue.elbow' } },
         // The sneeze kind, its three ways.
-        { say: 'Yusra sneezes. Which sneeze keeps her germs away from people? The sneeze into her elbow! Which sneeze lands on her hands? The sneeze into her hands! Which sneeze goes all around the room? The sneeze in the air!', show: { kind: 'handy', show: 'row.elbow.palms.air' } },
+        { say: 'Yusra sneezes. Which sneeze keeps her germs away from people? The sneeze into her elbow, right on her sleeve! Which sneeze lands on her hands? The sneeze into her hands! Which sneeze goes all around the room? The sneeze in the air, since nothing catches it!', show: { kind: 'handy', show: 'row.elbow.palms.air' } },
         { say: 'A used tissue has germs on it, so it goes in the trash. Then Yusra washes her hands with soap, too. Germs can ride from the tissue to her hands!', show: { kind: 'handy', show: 'row.trash.wash' } },
         { say: 'Crunch, munch! After we eat, bits of food stay on our teeth. The toothbrush sweeps the food and the germs away. Now the teeth are brushed!', show: { kind: 'handy', show: 'row.foodteeth.brushing.cleanteeth' } },
         { say: 'Grandpa puts on a little toothpaste, as big as a pea. He helps Yusra brush every tooth. Then she spits the toothpaste out!', show: { kind: 'handy', show: 'row.paste.brushing.spit' } },
-        { say: 'We brush our teeth in the morning. Then we brush them again at night. That is two times every day!', show: { kind: 'handy', show: 'row.morning.night' } },
+        { say: 'We brush our teeth in the morning, and then we brush them again at night. That is two times every day!', show: { kind: 'handy', show: 'row.morning.night' } },
         // The tool kind, its three asks and its needs.
-        { say: 'Which one cleans teeth? The toothbrush! Which one washes germs off hands? The soap! Which one catches a sneeze? The tissue! Now Yusra has a runny nose. Which one does she need? The tissue!', show: { kind: 'handy', show: 'row.soap.tissue.brush' } },
+        { say: 'Which one cleans teeth? The toothbrush, since it sweeps the food and the germs away! Which one washes germs off hands? The soap, with water and a lot of rubbing! Which one catches a sneeze? The tissue, and then it goes in the trash! Now Yusra has a runny nose, drip, drip, drip. Which one does she need? The tissue!', show: { kind: 'handy', show: 'row.soap.tissue.brush' } },
         // The next kind, its three pairs.
-        { say: 'Listen. Yusra blows her nose. The used tissue is in her hand. What comes next? The tissue goes in the trash! Now it is in the trash. What comes next? She washes her hands!', show: { kind: 'handy', show: 'row.wash.trash' } },
-        { say: 'Listen. Yusra washes her hands with soap. She rinses them and dries them. What comes next? She plays! Listen. It is night. Yusra brushes all her teeth. Toothpaste is in her mouth. What comes next? She spits it out! Going to bed comes later.', show: { kind: 'handy', show: 'row.play.spit.bed' } },
+        { say: 'Listen. Yusra blows her nose, and the used tissue is in her hand. What comes next? The tissue goes in the trash, germs and all! Now it is in the trash. What comes next? She washes her hands, since germs can ride on them!', show: { kind: 'handy', show: 'row.wash.trash' } },
+        { say: 'Listen. Yusra washes her hands with soap, and she rinses them and dries them. What comes next? She plays! Listen. It is night, and Yusra brushes all her teeth. Toothpaste is in her mouth. What comes next? She spits it out, and going to bed comes later!', show: { kind: 'handy', show: 'row.play.spit.bed' } },
         // The look kind: hands, then teeth.
-        { say: 'Listen. Yusra blows her nose. Her hands look clean. Which hands are her hands now? The hands with germs! She washes her hands, since germs are too small to see. Then the germs are washed away.', show: { kind: 'handy', show: 'row.cleanhands.germhands' } },
-        { say: 'Listen. Yusra eats her breakfast. She did not brush yet. Which teeth are her teeth now? The teeth with food on them! After she brushes, she has clean teeth.', show: { kind: 'handy', show: 'row.foodteeth.cleanteeth' } },
+        { say: 'Listen. Yusra blows her nose, and her hands look clean. Which hands are her hands now? The hands with germs, since germs are too small to see! She washes them with soap and water, and then the germs are gone.', show: { kind: 'handy', show: 'row.cleanhands.germhands' } },
+        { say: 'Listen. Yusra eats her breakfast, and she did not brush yet. Which teeth are her teeth now? The teeth with food on them, all those bits from her breakfast! After she brushes, she has clean teeth.', show: { kind: 'handy', show: 'row.foodteeth.cleanteeth' } },
         // The yes or no kind, its two ways.
-        { say: 'Look at the soap. Does this wash germs off hands? Yes! Does this clean teeth? No! Now it is night. Yusra brushed her teeth this morning, and not yet tonight. Does she brush her teeth now? Yes! Are her teeth all done for today? No!', show: { kind: 'handy', show: 'row.soap.night' } },
+        { say: 'Look at the soap. Does this wash germs off hands? Yes, with water and a lot of rubbing! Does this clean teeth? No! Now it is night. Yusra brushed her teeth this morning, and not yet tonight. Does she brush her teeth now? Yes! Are her teeth all done for today? No!', show: { kind: 'handy', show: 'row.soap.night' } },
         { say: 'Now you try, with your grown-up right beside you. Pretend to sneeze into your elbow. Then wash your hands with soap, and dry them. Tonight, brush your teeth together!', show: null },
         { say: 'Germs are too small to see. So we use a tissue, we wash with soap, and we brush our teeth in the morning and at night!', show: { kind: 'handy', show: 'row.tissue.soap.brush' } },
       ],
@@ -8615,7 +8615,7 @@ function PREK3_MODULES() { return [
     lesson: {
       paragraphs: ['Things move on a playground, and people move, too. So we look first, and we wait until the way is clear.',
         'On the slide, we sit down, feet first, one at a time. We wait at the top until the bottom is clear, and then we move away for the next friend.',
-        'We stay back from a moving swing, since it can bump us. We hold on with two hands, and we get off when the swing has stopped.',
+        'A moving swing can bump us, so we stay back from it. On our own swing, we hold on with two hands, and we get off when it has stopped.',
         'We stay where our grown-up can see us. If we want to play behind the bush, our grown-up comes, too. Everyone forgets a rule sometimes, and a grown-up can remind us.'],
       keyIdea: 'Look first, and wait until the way is clear.',
       example: { kind: 'safely', show: 'row.busy.waits', caption: 'A friend is at the bottom, so Ximena waits at the top.' },
@@ -8629,24 +8629,24 @@ function PREK3_MODULES() { return [
         { say: 'Ximena looks down the slide. A friend is at the bottom! If she slides now, she could bump her friend. So she waits at the top.', show: { kind: 'safely', show: 'row.busy.bump.waits' } },
         { say: 'Now her friend is gone, and the bottom is clear. Whee, Ximena slides down! One at a time, nobody gets bumped, and she lands on her feet.', show: { kind: 'safely', show: 'row.clear.slides.land' } },
         { say: 'Ximena does not stay at the bottom. She moves away, and now the next friend can slide!', show: { kind: 'safely', show: 'away' } },
-        { say: 'Now, the swing! It is moving, back and forth. Up close, a moving swing can bump us. So Ximena stays far back, and the swing goes right by.', show: { kind: 'safely', show: 'row.moving.swingbump.back.swingpass' } },
-        { say: 'Look, the swing stopped! Nobody is on it. Now Ximena walks by.', show: { kind: 'safely', show: 'row.stopped.by' } },
+        { say: 'Now, the swing! It is moving, back and forth. Up close, a moving swing can bump us, so Ximena stays far back. Then the swing goes right by.', show: { kind: 'safely', show: 'row.moving.swingbump.back.swingpass' } },
+        { say: 'Look, the swing stopped, and nobody is on it! Now Ximena walks right by, and nothing bumps her.', show: { kind: 'safely', show: 'row.stopped.by' } },
         // The yes or no kind, about her own swing.
         { say: 'It is Ximena\'s turn to swing, and two hands hold on! Look at her swing. Her swing is moving. Is it safe to get off now? No! Does she have to hold on and wait? Yes! If she gets off a moving swing, she could fall.', show: { kind: 'safely', show: 'row.ridemove.hold.swingfall' } },
         { say: 'Slower, slower, stop! Now her swing stopped. She gets off, and she does not fall. Then she walks away from the swing.', show: { kind: 'safely', show: 'row.ridestop.getoff' } },
         { say: 'Dad sits on the bench, and Ximena plays in the sand. Nothing is in the way, so Dad can see her! Then she goes behind the bush. The bush is in the way, so Dad cannot see her.', show: { kind: 'safely', show: 'row.seesand.hidbush' } },
         // The see kind, both ways.
-        { say: 'Where can Dad see Ximena? By the big ball! Dad looks for Ximena. Where is something in the way? Behind the little house! So Ximena stays where Dad can see her, and he can help her fast.', show: { kind: 'safely', show: 'row.seeball.hidhouse' } },
+        { say: 'Where can Dad see Ximena? By the big ball, right out in the open! Dad looks for Ximena all around. Where is something in the way? Behind the little house, since nobody can see through a house! So Ximena stays where Dad can see her, and he can help her fast.', show: { kind: 'safely', show: 'row.seeball.hidhouse' } },
         // The step kind, two of its three answers; the third is on the next line.
-        { say: 'Listen. The slide is empty. Ximena lies on her tummy at the top, with her head in front. What does she do now? She sits down, feet first! Listen. Ximena sits at the top, feet first. A friend is at the bottom. What does she do now? She waits at the top!', show: { kind: 'safely', show: 'row.feet.waits' } },
+        { say: 'Listen. The slide is empty, and Ximena lies on her tummy at the top, with her head in front. What does she do now? She sits down, feet first, and then she slides! Listen. Ximena sits at the top, feet first, and a friend is at the bottom. What does she do now? She waits at the top, until the bottom is clear!', show: { kind: 'safely', show: 'row.feet.waits' } },
         // The step kind, and then the look kind.
-        { say: 'Listen. Ximena slid down, and she sits at the bottom. A friend is at the top. What does she do now? She moves away! Now look at the swing. It is moving, and Ximena wants to walk by. What does she do now? She stays back!', show: { kind: 'safely', show: 'row.away.moving.back' } },
+        { say: 'Listen. Ximena slid down, and she sits at the bottom, and a friend is at the top. What does she do now? She moves away, so the next friend can slide! Now look at the swing. It is moving, and Ximena wants to walk by. What does she do now? She stays back, since a moving swing can bump us!', show: { kind: 'safely', show: 'row.away.moving.back' } },
         // The could kind, a way that is not safe and a safe one.
-        { say: 'Pretend Ximena stands up on the slide. What could happen? She could fall! Now pretend she sits down, feet first, and the bottom is clear. What could happen? She lands on her feet!', show: { kind: 'safely', show: 'row.fall.land' } },
+        { say: 'Pretend Ximena stands up on the slide. What could happen? She could fall! Now pretend she sits down, feet first, and the bottom is clear. What could happen? She lands on her feet, and nobody gets bumped!', show: { kind: 'safely', show: 'row.fall.land' } },
         // The yes or no kind, about the slide and the swing.
-        { say: 'Look at the slide. A friend is at the bottom. Is it safe to slide now? No! Does she have to wait? Yes! Now look at the swing. The swing stopped. Is it safe to walk by now? Yes! Does she have to stay back? No!', show: { kind: 'safely', show: 'row.busy.stopped' } },
-        { say: 'Now you try, with your grown-up right beside you. Go to a playground together. Look at the slide, or look at a swing. Is it clear? Did it stop? Tell your grown-up what you see!', show: null },
-        { say: 'Look first! Ximena sits down, feet first. She waits until the bottom is clear, and she stays back from a moving swing.', show: { kind: 'safely', show: 'row.feet.waits.back' } },
+        { say: 'Look at the slide. A friend is at the bottom, and she is still sitting there. Is it safe to slide now? No! Does she have to wait? Yes, until her friend moves away and the bottom is clear! Now look at the swing. The swing stopped, and nobody is on it. Is it safe to walk by now? Yes! Does she have to stay back? No!', show: { kind: 'safely', show: 'row.busy.stopped' } },
+        { say: 'Now you try, with your grown-up right beside you. Go to a playground together. Look at the slide, or look at a swing. Is it clear, or did it stop? Tell your grown-up what you see!', show: null },
+        { say: 'Look first! Ximena sits down, feet first, and she waits until the bottom is clear. Then she stays back from a moving swing.', show: { kind: 'safely', show: 'row.feet.waits.back' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.1 (demonstrates safe behaviors by following classroom and playground rules with adult guidance.), in part, since the lesson teaches the playground\'s rules, each with its reason, sitting down feet first on the slide, one child at a time, waiting until the bottom is clear and moving away, staying back from a moving swing, holding on and getting off when it has stopped, and staying where a grown-up can see, and asks the child what comes next on the slide, what to do when the way is clear or not, what could happen, where a grown-up can see a child, and yes or no about each, each told by a tap, with a turn of the child\'s own to look at a slide or a swing with a grown-up, while the classroom\'s rules are Rules at school\'s, the climber is Run, jump, climb and pedal\'s, and the child\'s own following of the rules, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-PMP 6 (demonstrates knowledge of personal safety practices and routines), whose 36 to 48 month progression reads "Shows awareness of a growing number of personal safety practices and routines. Looks to adults for support in enacting these.", in part, since the lesson teaches the safety practices of a slide and a swing and staying where a grown-up can see and help, while looking to an adult for that help, which is the child\'s own, waits (EARMARKS E12).'],
@@ -14654,7 +14654,7 @@ function PREK_MODULES() { return [
     title: 'Strong little hands',
     tagline: 'What does the other hand do?',
     lesson: {
-      paragraphs: ['Hands know many moves. A squeeze closes the whole hand. A pinch presses a thumb and one finger together. A twist turns round and round. A pull brings a thing our way.',
+      paragraphs: ['Hands know many moves. A squeeze closes the whole hand, and a pinch presses a thumb and one finger together. Then a twist turns round and round, and a pull brings a thing our way.',
         'A big job has two parts. One hand works, and the other hand holds. An arm or a helper\'s hand can hold, too.',
         'When no hand holds the jar, the whole jar turns with its lid. When no hand holds the paper, it bends.',
         'Little muscles move our hands. When we use them a little every day, they get stronger. Muscles need rest, too.'],
@@ -14666,26 +14666,26 @@ function PREK_MODULES() { return [
       // of the four things shows.
       pictures: [{ serial: 'P315', alt: 'A small boy with light-auburn hair falling in a soft wave over one eyebrow and fair skin with rosy cheeks in an olive-green shirt, sitting at a wooden kitchen table and pressing both hands into a big lump of blue play dough on a tray, a big clear jar with a wide orange lid, one sheet of white paper and a folded blue coat with a zipper on the table beside him, his grandma sitting right beside him with her hands folded, a woman with white hair wound in a neat ring around her head and fair skin in a rose-pink cardigan, both looking at the play dough and smiling', step: 0 }],
       script: [
-        { say: 'Marek and his grandma have a jar, a coat, some paper and play dough. There is so much to do! What will his hands do?', show: { kind: 'handy', show: 'row.jar.coat.sheet.dough' } },
+        { say: 'Marek and his grandma have a jar, a coat, some paper and play dough. There is so much to do with two hands! What will his hands do?', show: { kind: 'handy', show: 'row.jar.coat.sheet.dough' } },
         { say: 'This is a squeeze. The whole hand closes on the play dough, and squish! Look, it leaves finger dents. Squeeze a wet sponge, and the water runs out!', show: { kind: 'handy', show: 'row.squeeze.dent' } },
         { say: 'This is a pinch. A thumb and one finger press together, and snap, the big clothespin opens! Pinch play dough, and it gets a little beak.', show: { kind: 'handy', show: 'row.pinch.beak' } },
         { say: 'This is a twist. The hand turns round and round, and the lid turns, too. Twist play dough, and it looks like a rope! Twist a wet cloth, and the water runs out.', show: { kind: 'handy', show: 'row.twist.rope' } },
         { say: 'This is a pull. The hand brings a thing its way, and zip, the zipper goes up! A pull takes a sock off, too. Pull play dough, and it gets long and thin in the middle.', show: { kind: 'handy', show: 'row.pull.long' } },
         // The move kind, its two ways.
-        { say: 'Which picture shows a pinch? The thumb and one finger! Now look at the rope. Marek made this with play dough. Which move made it? The twist! Play dough looks like a rope after a twist.', show: { kind: 'handy', show: 'row.pinch.twist.rope' } },
+        { say: 'Which picture shows a pinch? The thumb and one finger, pressed together! Now look at the rope. Marek made this with play dough, all by himself. Which move made it? The twist, since his hand turned round and round! Play dough looks like a rope after a twist.', show: { kind: 'handy', show: 'row.pinch.twist.rope' } },
         // The need kind.
-        { say: 'Marek wants to turn a doorknob. Which move does he need? The twist! Then he wants to hold a leaf by its thin stem. Which move does he need? The pinch!', show: { kind: 'handy', show: 'row.twist.pinch' } },
+        { say: 'Marek wants to turn a doorknob. Which move does he need? The twist, since a doorknob turns round! Then he wants to hold a leaf by its thin stem. Which move does he need? The pinch, since a thumb and one finger fit on a thin stem!', show: { kind: 'handy', show: 'row.twist.pinch' } },
         { say: 'Here is a secret about big jobs. Two hands do two different jobs! Grandma sits right beside Marek. One hand cuts with child scissors, and the other hand holds the paper and turns it.', show: { kind: 'handy', show: 'paperheld' } },
         { say: 'Why do we hold? Twist a tight lid with no hand on the jar, and the whole jar turns! Stir with no hand on the bowl, and the bowl slides! Now hold the jar still, and the lid comes off.', show: { kind: 'handy', show: 'row.jaralone.bowlalone.jarheld' } },
         // The help kind, both ways round, over the four jobs.
-        { say: 'One hand twists the lid. Which hand helps it? The hand that holds the jar! One hand pulls the zipper up. Which hand helps it? The hand that holds the bottom of the coat!', show: { kind: 'handy', show: 'row.lid.holdjar.zip.holdcoat' } },
-        { say: 'One hand holds the bowl. Which hand helps it? The hand that stirs! One hand holds the paper and turns it. Which hand helps it? The hand that cuts!', show: { kind: 'handy', show: 'row.holdbowl.stir.holdpaper.snip' } },
+        { say: 'One hand twists the lid. Which hand helps it? The hand that holds the jar, so the jar stays still! One hand pulls the zipper up. Which hand helps it? The hand that holds the bottom of the coat!', show: { kind: 'handy', show: 'row.lid.holdjar.zip.holdcoat' } },
+        { say: 'One hand holds the bowl. Which hand helps it? The hand that stirs, round and round! One hand holds the paper and turns it. Which hand helps it? The hand that cuts, with child scissors!', show: { kind: 'handy', show: 'row.holdbowl.stir.holdpaper.snip' } },
         // The now kind: what the two hands did is told, and the line works out what the thing did.
         { say: 'Listen. The lid is on tight. Marek twists it, and no hand holds the jar. Which picture shows the jar now? The jar that turned round! It is not open, since the lid turned with the jar.', show: { kind: 'handy', show: 'row.off.spin' } },
         { say: 'Listen. Marek cuts round a circle, and his other hand holds the paper and turns it. Which picture shows the paper now? The paper with a smooth cut! When no hand holds the paper, it bends.', show: { kind: 'handy', show: 'row.smooth.bent' } },
-        { say: 'Listen. Marek pulls the zipper, and no hand holds the bottom of the coat. Which picture shows the coat now? The coat that bunched up! It is not zipped. Listen. Marek stirs, and his other hand holds the bowl. Which picture shows the bowl now? The bowl that stayed! It did not slide.', show: { kind: 'handy', show: 'row.bunch.zipped.stayed.slid' } },
+        { say: 'Listen. Marek pulls the zipper, and no hand holds the bottom of the coat. Which picture shows the coat now? The coat that bunched up, so it is not zipped! Listen. Marek stirs, and his other hand holds the bowl. Which picture shows the bowl now? The bowl that stayed, and it did not slide!', show: { kind: 'handy', show: 'row.bunch.zipped.stayed.slid' } },
         // The yes or no kind, its two ways.
-        { say: 'Little muscles move our hands. We use them a little every day, and they get stronger! Look at the squeeze. Does this use his hand muscles? Yes! Now look at the hands on the table. Does this use his hand muscles? No! Does this let his hands rest? Yes! Muscles need rest, too.', show: { kind: 'handy', show: 'row.squeeze.rest' } },
+        { say: 'Little muscles move our hands. We use them a little every day, and they get stronger! Look at the squeeze. Does this use his hand muscles? Yes! Now look at the hands on the table. Does this use his hand muscles? No! Does this let his hands rest? Yes, and muscles need a good rest, too!', show: { kind: 'handy', show: 'row.squeeze.rest' } },
         { say: 'Marek twists the lid, and a hand holds the jar. Will the jar stay still? Yes! Marek cuts the paper, and no hand holds it. Will the paper bend? Yes! Marek stirs, and a hand holds the bowl. Will the bowl slide? No!', show: { kind: 'handy', show: 'row.jarheld.paperalone.bowlheld' } },
         { say: 'Now you try, with your grown-up right beside you. Squeeze, pinch, twist and pull some play dough. Then open a big jar together. Hold it with a hand, an arm or a helper\'s hand, and twist the lid!', show: null },
         { say: 'One hand works, and the other hand holds. Squeeze, pinch, twist and pull a little every day, and our hands get stronger!', show: { kind: 'handy', show: 'row.squeeze.pinch.twist.pull' } },
@@ -14737,17 +14737,17 @@ function PREK_MODULES() { return [
         { say: 'The sun is up. It is morning, so it is time to brush his teeth! At night he puts his pajamas on, and it is time to brush his teeth again for the night.', show: { kind: 'handy', show: 'row.morning.pajamas.brushing' } },
         { say: 'Some things need no healthy job at all. A book needs no healthy job, and blocks need no healthy job! Sanjay just got the blocks out. Does he have a healthy job now? No! Can he play now? Yes!', show: { kind: 'handy', show: 'row.book.blocks' } },
         // The job kind.
-        { say: 'Listen. Sanjay just used the bathroom. What is his job now? Washing his hands! Listen. The sun is up. Sanjay used the bathroom and washed his hands. What is his job now? Brushing his teeth!', show: { kind: 'handy', show: 'row.toilet.morning.wash.brushing' } },
-        { say: 'Listen. Sanjay sneezes into a tissue. He still holds the used tissue. What is his job now? Putting the tissue in the trash! He washes his hands after that.', show: { kind: 'handy', show: 'row.intissue.wash.trash' } },
+        { say: 'Listen. Sanjay just used the bathroom, and flush goes the toilet! What is his job now? Washing his hands, with soap and water! Listen. The sun is up, and it is a bright new morning. Sanjay used the bathroom and washed his hands. What is his job now? Brushing his teeth, since his hands are all done!', show: { kind: 'handy', show: 'row.toilet.morning.wash.brushing' } },
+        { say: 'Listen. Sanjay sneezes into a tissue, and he still holds the used tissue. What is his job now? Putting the tissue in the trash, since it has germs on it! He washes his hands after that.', show: { kind: 'handy', show: 'row.intissue.wash.trash' } },
         // The cue kind, its three ways.
-        { say: 'Which picture tells Sanjay to wash his hands? The dog! Which picture tells Sanjay to brush his teeth? The pajamas! Which one needs no healthy job? The book!', show: { kind: 'handy', show: 'row.pajamas.book.dog' } },
+        { say: 'Which picture tells Sanjay to wash his hands? The dog! Which picture tells Sanjay to brush his teeth? The pajamas, since he puts them on at night! Which one needs no healthy job? The book!', show: { kind: 'handy', show: 'row.pajamas.book.dog' } },
         // The order kind, first and last.
-        { say: 'Sanjay will do two things, eat a snack and wash his hands. Which one comes first? Washing his hands! It comes first, since germs on his hands can go on the food. Now he will do two things, wash his hands and use the bathroom. Which one comes last? Washing his hands! We wash after the bathroom.', show: { kind: 'handy', show: 'row.snack.wash.toilet' } },
+        { say: 'Sanjay will do two things, eat a snack and wash his hands. Which one comes first? Washing his hands! It comes first, since germs on his hands can go on the food. Now he will do two things, wash his hands and use the bathroom. Which one comes last? Washing his hands, since we wash after the bathroom!', show: { kind: 'handy', show: 'row.snack.wash.toilet' } },
         // The done kind, a job done and a job not done.
-        { say: 'Listen. Sanjay used the bathroom, and he did not wash yet. Now he wants to play. What does he do now? He washes his hands! Listen. Sanjay used the bathroom, and he washed his hands with soap. Now he wants to play. What does he do now? He plays!', show: { kind: 'handy', show: 'row.play.wash' } },
+        { say: 'Listen. Sanjay used the bathroom, and he did not wash yet. Now he wants to play. What does he do now? He washes his hands, and then he can play! Listen. Sanjay used the bathroom, and he washed his hands with soap. Now he wants to play. What does he do now? He plays, since his hands are all done!', show: { kind: 'handy', show: 'row.play.wash' } },
         { say: 'Listen. It is night. Sanjay has his pajamas on, and his teeth are brushed. What does he do now? He goes to bed! If his teeth are not brushed yet, bed comes later.', show: { kind: 'handy', show: 'row.brushing.bed' } },
         // The yes or no kind, its two ways (line 8 says the first way's other side, a thing that needs no healthy job).
-        { say: 'Sanjay just petted a dog. Does he have a healthy job now? Yes! Can he play now? No! He washes his hands first. Now listen. Sanjay used the bathroom, and then he washed his hands. Does he wash his hands now? No! Are his hands all done? Yes!', show: { kind: 'handy', show: 'row.dog.toilet' } },
+        { say: 'Sanjay just petted a dog. Does he have a healthy job now? Yes! Can he play now? No, since washing his hands comes first! Now listen. Sanjay used the bathroom, and then he washed his hands. Does he wash his hands now? No! Are his hands all done? Yes!', show: { kind: 'handy', show: 'row.dog.toilet' } },
         { say: 'Sanjay forgot one time, and his mom said, what comes next? Then he remembered! Everyone forgets sometimes. A little reminder helps, and he washes his hands.', show: { kind: 'handy', show: 'wash' } },
         { say: 'Now you try, with your grown-up right beside you. Is a snack or the bathroom next? What will you do? Tell your grown-up, and then do it together!', show: null },
         { say: 'What did I just do? What will I do next? The bathroom, a snack, a sneeze and our pajamas tell us when!', show: { kind: 'handy', show: 'row.toilet.snack.intissue.pajamas' } },
@@ -14788,9 +14788,9 @@ function PREK_MODULES() { return [
       // three places shows.
       pictures: [{ serial: 'P319', alt: 'A small boy with dark brown hair to his chin, parted in the middle, and light olive skin in a plum-purple t-shirt and sand-colored pants, walking along one side of a wide bright school hall with empty hands, his teacher walking right beside him, a woman with gray hair pulled back under a wide gold headband and deep brown skin in a forest-green dress, one open door beside them showing long lunch tables, and one wide window at the far end of the hall showing a yellow school bus waiting outside, both smiling', step: 0 }],
       script: [
-        { say: 'Yosef goes all over his school now! He goes to the hall, the bus line and the lunch room. Every place has rules.', show: { kind: 'safely', show: 'row.hall.bus.lunch' } },
+        { say: 'Yosef goes all over his school now! He goes to the hall, the bus line and the lunch room, and every place has rules.', show: { kind: 'safely', show: 'row.hall.bus.lunch' } },
         { say: 'Why do places have rules? Every rule has a reason. So Yosef stops, and he thinks about what could go wrong! If he forgets a rule, his teacher gives him a reminder.', show: { kind: 'safely', show: 'think' } },
-        { say: 'In the hall, children come from both ways. If Yosef runs, he could bump somebody! So he walks on one side. Can he use his big voice here? No! He is quiet, since other classes are learning.', show: { kind: 'safely', show: 'row.hall.runs.hallbump.walks' } },
+        { say: 'In the hall, children come from both ways. If Yosef runs, he could bump somebody, so he walks on one side! Can he use his big voice here? No! He is quiet, since other classes are learning.', show: { kind: 'safely', show: 'row.hall.runs.hallbump.walks' } },
         { say: 'At the bus line, a big bus comes close, and the driver may not see Yosef. So nobody runs here! Over the line, he could be too close to the bus. He waits behind the line until the bus stops and his teacher says go.', show: { kind: 'safely', show: 'row.bus.over.busnear.behind' } },
         { say: 'In the lunch room, Yosef sits down to eat. If he walks with food in his mouth, the food can go down the wrong way, and he coughs. Friends walk by with full trays, so nobody runs here.', show: { kind: 'safely', show: 'row.lunch.sits.eatwalk.cough' } },
         { say: 'Ring, ring! The fire alarm rings for a fire drill. There is no fire. It is practice for getting out quickly! Yosef leaves his blocks, since carrying them could make him late.', show: { kind: 'safely', show: 'row.drill.stops.toys.late' } },
@@ -14798,17 +14798,17 @@ function PREK_MODULES() { return [
         { say: 'Now Yosef is in a new place, the stairs. Nobody told him the rule! He stops and thinks. A foot could slip, and he could fall. So he holds the rail!', show: { kind: 'safely', show: 'row.stairs.rail' } },
         { say: 'In the parking lot, cars move, and a driver can see a grown-up better than a small child. So he holds a grown-up\'s hand. In the gym, friends throw balls, and a ball could bump him. So he stays far back!', show: { kind: 'safely', show: 'row.hand.gymback' } },
         // The way kind, both ways round.
-        { say: 'Yosef is in the hall. Which way is safe? Walking on one side! Yosef is eating lunch. Which way needs a reminder? Walking while he eats!', show: { kind: 'safely', show: 'row.walks.sits.eatwalk' } },
-        { say: 'The bus is coming. Which way is safe? Behind the line! The fire alarm rings. Which way needs a reminder? Carrying his blocks! Everyone forgets sometimes, and a reminder helps.', show: { kind: 'safely', show: 'row.behind.over.stops.toys' } },
+        { say: 'Yosef is in the hall, and children come from both ways. Which way is safe? Walking on one side, so nobody gets bumped! Yosef is eating lunch. Which way needs a reminder? Walking while he eats, since the food can go down the wrong way!', show: { kind: 'safely', show: 'row.walks.sits.eatwalk' } },
+        { say: 'The bus is coming, and it comes close. Which way is safe? Behind the line, until the bus stops and his teacher says go! The fire alarm rings, and it is time to go out. Which way needs a reminder? Carrying his blocks, since they could make him late! Everyone forgets sometimes, and a reminder helps.', show: { kind: 'safely', show: 'row.behind.over.stops.toys' } },
         // The wrong kind, three of its four stories; the last is told as what could go wrong, so that each line keeps to few places.
         { say: 'Listen. Pretend Yosef runs round a corner in the hall. What could go wrong? He could bump somebody! Listen. Pretend Yosef walks around with food in his mouth. What could go wrong? He could cough!', show: { kind: 'safely', show: 'row.hallbump.cough' } },
         { say: 'Listen. Pretend Yosef steps over the line, and the bus is coming. What could go wrong? He could be too close to the bus! In a fire drill, his blocks could make him late for the line.', show: { kind: 'safely', show: 'row.busnear.late' } },
         // The drill kind.
-        { say: 'Listen. The fire alarm rings, and Yosef is building with blocks. What does he do next? He leaves his blocks! Listen. The fire alarm rings. Yosef gets in line, and his teacher opens the door. What does he do next? He walks out!', show: { kind: 'safely', show: 'row.stops.out' } },
+        { say: 'Listen. The fire alarm rings, and Yosef is building with blocks. What does he do next? He leaves his blocks, right there on the floor! Listen. The fire alarm rings, Yosef gets in line, and his teacher opens the door. What does he do next? He walks out, with his teacher and his class!', show: { kind: 'safely', show: 'row.stops.out' } },
         // The new kind.
-        { say: 'Yosef goes down the stairs, and he could fall. Which rule fits here? Holding the rail! Somebody spilled milk, and the floor is wet. Which rule fits here? Walking around it! Then he tells his teacher.', show: { kind: 'safely', show: 'row.rail.around' } },
+        { say: 'Yosef goes down the stairs, and he could fall. Which rule fits here? Holding the rail, all the way down! Somebody spilled milk, and the floor is wet. Which rule fits here? Walking around it, and then he tells his teacher!', show: { kind: 'safely', show: 'row.rail.around' } },
         // The yes or no kind, its two acts, in two places; the fourth way it asks, his big voice, is on line 3.
-        { say: 'Yosef is on the wide, open grass, and no class is learning. Can Yosef run here? Yes! Does running need a reminder here? No! Now Yosef is in the hall. Does he have to be quiet here? Yes!', show: { kind: 'safely', show: 'row.grass.hall' } },
+        { say: 'Yosef is on the wide, open grass, and no class is learning. Can Yosef run here? Yes! Does running need a reminder here? No! Now Yosef is in the hall, and classes are learning. Does he have to be quiet here? Yes!', show: { kind: 'safely', show: 'row.grass.hall' } },
         { say: 'Now you try, with your grown-up right beside you. Go to a new place together, such as a store, some stairs or a ramp. Ask, what could go wrong here? Then make a rule together, and follow it!', show: null },
         { say: 'Every rule has a reason. In a new place, Yosef stops and thinks about what could go wrong. Then he finds the rule, and he holds the rail!', show: { kind: 'safely', show: 'row.think.rail' } },
       ],
@@ -51300,8 +51300,12 @@ export const PP10_MOVES = {
   pull: { is: 'brings a thing the hand\'s way.', say: 'The hand brings a thing its way.', mark: 'long', leaves: 'makes a long, thin middle', seen: 'has a long, thin middle' },
 };
 export const PP10_MOVE_PAIRS = [['squeeze', 'twist'], ['squeeze', 'pull'], ['twist', 'pull'], ['pinch', 'twist']];
+// How often each pair is dealt, in nine. The pinch stands beside the twist alone, so with every pair dealt alike the twist was asked three times as
+// often as the pinch, and a long round, which asks each move once, then asked for the pinch more than half the times the two stood together. Dealt so,
+// the squeeze, the pull and the pinch are each asked twice in nine and the twist three times (test fixer T3).
+const PP10_MOVE_DEAL = [0, 1, 1, 1, 2, 3, 3, 3, 3].map((i) => PP10_MOVE_PAIRS[i]);
 // Which picture shows a pinch? And: Marek made this with play dough. Which move made it?
-function pp10Move(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_PAIRS); const M = PP10_MOVES[m]; const X = PP10_MOVES[x]; const made = rng() < 0.5;
+function pp10Move(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_DEAL); const M = PP10_MOVES[m]; const X = PP10_MOVES[x]; const made = rng() < 0.5;
   return pp10Ask(rng, { story: made ? 'Marek made this with play dough.' : null, prompt: made ? 'Which move made it?' : `Which picture shows a ${m}?`, show: made ? M.mark : null, answer: m, key: `pp10 move ${m}`, explain: made ? `The ${m}. The play dough ${M.seen}.` : `The ${m}. ${M.say}`,
     wrong: [[x, made ? `${X.leaves}, and this ${M.seen}.` : X.is]] }); }
 // Marek wants to turn a doorknob. Which move does he need? Each want, and why each move that stands beside it does not do it; a move with
@@ -51312,7 +51316,7 @@ export const PP10_NEEDS = {
   twist: [['turn a doorknob', 'The hand turns the doorknob round.', { squeeze: 'closes on the doorknob, and it does not turn.', pinch: 'is one thumb and one finger, and a doorknob is big.' }], ['take the lid off a jar', 'The hand turns the lid round and round.', { squeeze: 'closes on the lid, and the lid stays on.', pinch: 'is one thumb and one finger, and a jar lid is big.' }], ['make water run out of a wet cloth', 'The hand turns the cloth round and round.', { pull: 'brings the cloth his way, and the water stays in it.' }]],
   pull: [['take his sock off', 'The hand brings the sock its way.', { squeeze: 'closes on the sock, and the sock stays on.', twist: 'turns the sock round, and the sock stays on.' }], ['close the zipper on his coat', 'The hand brings the zipper up.', { squeeze: 'closes on the zipper, and it does not go up.', twist: 'turns round and round, and the zipper does not go up.' }]],
 };
-function pp10Need(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_PAIRS); const [want, say, not] = pick(rng, PP10_NEEDS[m].filter((r) => r[2][x]));
+function pp10Need(rng) { const [m, x] = pp10Pair(rng, PP10_MOVE_DEAL); const [want, say, not] = pick(rng, PP10_NEEDS[m].filter((r) => r[2][x]));
   return pp10Ask(rng, { story: `Marek wants to ${want}.`, prompt: 'Which move does he need?', answer: m, key: `pp10 need ${m}`, explain: `The ${m}. ${say}`, wrong: [[x, not[x]]] }); }
 // One hand twists the lid. Which hand helps it? And the other way round: One hand holds the jar. Three tiles, all hands that hold or all hands
 // that work, so what a tile's hand is doing never tells; a child has to know which two hands share a job.
@@ -51346,10 +51350,12 @@ export const PP10_SNEEZES = {
   palms: { ask: 'palms', say: 'Then her hands put germs on toys.', not: { safe: 'puts germs on her hands, and her hands touch people.' } },
   air: { ask: 'air', say: 'Nothing catches it, so the germs go around.', not: { safe: 'sends her germs all around the room.' } },
 };
-const PP10_SNEEZE_ASK = { safe: 'Which sneeze keeps her germs away from people?', palms: 'Which sneeze lands on her hands?', air: 'Which sneeze goes all around the room?' };
+const PP10_SNEEZE_ASK = { safe: ['Which sneeze keeps her germs away from people?', 'Which sneeze keeps her germs off toys and people?'], palms: 'Which sneeze lands on her hands?', air: 'Which sneeze goes all around the room?' };
 const PP10_SNEEZE_NAME = { elbow: 'The sneeze into her elbow', intissue: 'The sneeze into a tissue', palms: 'The sneeze into her hands', air: 'The sneeze in the air' };
+// The good sneeze is asked for in two ways, and each sneeze has its own key, so that a round that steps past a question just asked steps past a
+// good sneeze and a bad one alike (test fixer T3; with one way to ask for the good one, the bad one won 66 times in 100 in later rounds).
 function pp10Sneeze(rng) { const [t, x] = pp10Pair(rng, [['elbow', 'palms'], ['elbow', 'air'], ['intissue', 'palms'], ['intissue', 'air']]); const S = PP10_SNEEZES[t];
-  return pp10Ask(rng, { story: 'Yusra sneezes.', prompt: PP10_SNEEZE_ASK[S.ask], answer: t, key: `pp10 sneeze ${S.ask}`, explain: `${PP10_SNEEZE_NAME[t]}. ${S.say}`, wrong: [[x, PP10_SNEEZES[x].not[S.ask], PP10_SNEEZE_NAME[x]]] }); }
+  return pp10Ask(rng, { story: 'Yusra sneezes.', prompt: S.ask === 'safe' ? pick(rng, PP10_SNEEZE_ASK.safe) : PP10_SNEEZE_ASK[S.ask], answer: t, key: `pp10 sneeze ${t}`, explain: `${PP10_SNEEZE_NAME[t]}. ${S.say}`, wrong: [[x, PP10_SNEEZES[x].not[S.ask], PP10_SNEEZE_NAME[x]]] }); }
 // Which one cleans teeth? And: Yusra has a runny nose. Which one does she need? The same three things on every screen, each right a third of
 // the time. what is the thing's own work, for a reason about a tile that does not fit. No story that needs soap names a nose or a sneeze, since a
 // tissue is a fair answer there (round one of pass PP), and each names a time to wash the CDC lists, a dog petted or food to come, never play with
@@ -51396,7 +51402,7 @@ function pp10YesNoClean(rng) { const heads = rng() < 0.5;
 // fit it. No story ends a meal, and both stories that mean brushing say
 // he used the bathroom and washed his hands, so washing hands, a good thing after a meal, on waking and before bed, is never called wrong (round one of pass PP; the
 // morning's story once put breakfast on his teeth). A story that says his teeth are brushed stands beside them, so a job that is done never tells
-// which is left. also is what a story says of another moment, the bathroom and the wash after it, for the banks that ask of those (the second read's S3). as is the fact two moments share, a meal and a snack, which both mean washing first.
+// which is left. also is what a story says of another moment, the bathroom and the wash after it, for the banks that ask of those (the second read's S3). as is the fact two moments share, a meal and a snack, which both mean washing first, and a used tissue in the hand, which both mean the trash, so the trash is right no oftener than the other two in a long round (test fixer T3).
 const PP10_NO_TISSUE = 'needs a used tissue, and he has no tissue.';
 export const PP10_WHEN = {
   toilet: { job: 'wash', told: 'Sanjay just used the bathroom.', say: 'After the bathroom, he washes his hands.', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
@@ -51405,26 +51411,30 @@ export const PP10_WHEN = {
   dog: { job: 'wash', told: 'Sanjay just petted a dog.', say: 'After he pets a dog, he washes his hands.', not: { brushing: 'is for his teeth, in the morning and at night.', trash: PP10_NO_TISSUE } },
   morning: { job: 'brushing', also: ['when toilet', 'done wash'], told: 'The sun is up. Sanjay used the bathroom and washed his hands.', say: 'In the morning, he brushes his teeth.', not: { wash: 'is done, since his hands are washed.', trash: PP10_NO_TISSUE } },
   pajamas: { job: 'brushing', also: ['when toilet', 'done wash'], told: 'Sanjay used the bathroom, washed his hands and put his pajamas on.', say: 'At night, he brushes his teeth.', not: { wash: 'is done, since his hands are washed.', trash: PP10_NO_TISSUE } },
-  tissue: { job: 'trash', told: 'Sanjay sneezes into a tissue. He still holds the used tissue.', say: 'The used tissue goes in the trash first.', not: { wash: 'comes later, since he still holds the used tissue.', brushing: 'is for his teeth, and he holds a used tissue.' } },
-  nose: { job: 'trash', told: 'Sanjay blows his nose. The used tissue is in his hand.', say: 'The used tissue goes in the trash first.', not: { wash: 'comes later, since he still holds the used tissue.', brushing: 'is for his teeth, and he holds a used tissue.' } },
+  tissue: { job: 'trash', as: 'used tissue', told: 'Sanjay sneezes into a tissue. He still holds the used tissue.', say: 'The used tissue goes in the trash first.', not: { wash: 'comes later, since he still holds the used tissue.', brushing: 'is for his teeth, and he holds a used tissue.' } },
+  nose: { job: 'trash', as: 'used tissue', told: 'Sanjay blows his nose. The used tissue is in his hand.', say: 'The used tissue goes in the trash first.', not: { wash: 'comes later, since he still holds the used tissue.', brushing: 'is for his teeth, and he holds a used tissue.' } },
 };
 const PP10_JOB_NAME = { wash: 'Washing his hands', brushing: 'Brushing his teeth', trash: 'Putting a tissue in the trash' };
 // Listen. Sanjay just used the bathroom. What is his job now? The same three jobs on every screen, the job picked first, so each is right a
-// third of the time. Keyed by the moment, a key the next bank shares, so a round asks about one moment once. A story that also
+// third of the time. Keyed by the moment, which the next bank hears of too, so a round asks about one moment once. A story that also
 // says the bathroom and the wash after it says so to the other banks, which then ask about something else. It asks for no fact of theirs, since the
 // story tells the wash itself, so an earlier card on it gives nothing away.
-function pp10Job(rng) { const job = pick(rng, Object.keys(PP10_JOB_NAME)); const k = pick(rng, Object.keys(PP10_WHEN).filter((x) => PP10_WHEN[x].job === job)); const W = PP10_WHEN[k];
-  return pp10Ask(rng, { story: `Listen. ${W.told}`, prompt: 'What is his job now?', answer: job, key: `pp10 when ${W.as || k}`, across: acrossBanks('job', ['yesno', 'order'], [`when ${W.as || k}`, ...(W.also || [])], [`when ${W.as || k}`]), explain: W.say, wrong: Object.keys(W.not).map((x) => [x, W.not[x], PP10_JOB_NAME[x]]) }); }
+// The trash is dealt a little less, since no other bank tells its story and so a round never steps past it (PP10_JOB_DEAL, in eleven).
+const PP10_JOB_DEAL = ['wash', 'wash', 'wash', 'wash', 'brushing', 'brushing', 'brushing', 'brushing', 'trash', 'trash', 'trash'];
+function pp10Job(rng) { const job = pick(rng, PP10_JOB_DEAL); const k = pick(rng, Object.keys(PP10_WHEN).filter((x) => PP10_WHEN[x].job === job)); const W = PP10_WHEN[k];
+  return pp10Ask(rng, { story: `Listen. ${W.told}`, prompt: 'What is his job now?', answer: job, key: `pp10 when ${W.as || k}`, across: acrossBanks('job', ['yesno', 'order', 'cue'], [`when ${W.as || k}`, ...(W.also || [])], [`when ${W.as || k}`]), explain: W.say, wrong: Object.keys(W.not).map((x) => [x, W.not[x], PP10_JOB_NAME[x]]) }); }
 // Which picture tells Sanjay to wash his hands? Three pictures, one with a job after it, one that means brushing and one that needs no healthy job at
 // all (healthy, since the blocks have the job of cleaning up in Stay with it), and each of the three is asked for, so every picture is right as often as the others. The snack and the bathroom are not among them:
-// after a snack food stays on teeth, and many a child brushes in the bathroom, so either is a fair answer when brushing is asked.
+// after a snack food stays on teeth, and many a child brushes in the bathroom, so either is a fair answer when brushing is asked. The book and
+// the blocks share a key, so a long round asks for each of the three about as often (test fixer T3; with a key each, the two were asked most).
 export const PP10_CUES = {
   wash: { ask: 'Which picture tells Sanjay to wash his hands?', of: { intissue: ['The sneeze', 'tells him to wash his hands after it.', 'After a sneeze, he washes his hands.'], dog: ['The dog', 'tells him to wash his hands after it.', 'After he pets a dog, he washes his hands.'] } },
   brush: { ask: 'Which picture tells Sanjay to brush his teeth?', of: { pajamas: ['The pajamas', 'tell him to brush his teeth for the night.', 'At night, he brushes his teeth.'], morning: ['The morning', 'tells him to brush his teeth.', 'In the morning, he brushes his teeth.'] } },
   none: { ask: 'Which one needs no healthy job?', of: { book: ['The book', 'needs no healthy job at all.', 'A book needs no healthy job.'], blocks: ['The blocks', 'need no healthy job at all.', 'Blocks need no healthy job.'] } },
 };
-function pp10Cue(rng) { const kinds = shuffle(rng, Object.keys(PP10_CUES)); const [t, a, b] = kinds.map((k) => pick(rng, Object.keys(PP10_CUES[k].of))); const row = (k, x) => PP10_CUES[k].of[x];
-  return pp10Ask(rng, { prompt: PP10_CUES[kinds[0]].ask, answer: t, key: `pp10 when ${t}`, across: acrossBanks('cue', ['yesno', 'order'], [`when ${t}`]), explain: `${row(kinds[0], t)[0]}. ${row(kinds[0], t)[2]}`, wrong: [[kinds[1], a], [kinds[2], b]].map(([k, x]) => [x, row(k, x)[1], row(k, x)[0]]) }); }
+// The dog and the pajamas are asked for four times in seven, since the order bank tells of both and a round then steps past them.
+function pp10Cue(rng) { const kinds = shuffle(rng, Object.keys(PP10_CUES)); const [t, a, b] = kinds.map((k, i) => { const of = Object.keys(PP10_CUES[k].of); return pick(rng, i ? of : k === 'wash' ? ['dog', 'dog', 'dog', 'dog', 'intissue', 'intissue', 'intissue'] : k === 'brush' ? ['pajamas', 'pajamas', 'pajamas', 'pajamas', 'morning', 'morning', 'morning'] : of); }); const row = (k, x) => PP10_CUES[k].of[x];
+  return pp10Ask(rng, { prompt: PP10_CUES[kinds[0]].ask, answer: t, key: `pp10 cue ${kinds[0] === 'none' ? 'none' : t}`, across: acrossBanks('cue', ['yesno', 'order', 'job'], [`when ${t}`]), explain: `${row(kinds[0], t)[0]}. ${row(kinds[0], t)[2]}`, wrong: [[kinds[1], a], [kinds[2], b]].map(([k, x]) => [x, row(k, x)[1], row(k, x)[0]]) }); }
 // Sanjay will do two things, eat a snack and wash his hands. Which one comes first? Which one comes last? The job comes last of some pairs and
 // first of others, and the two are told in either order, so neither the job nor the first thing said is ever a habit that passes.
 // Each row: what comes first, what comes last, its card, and why the first is not last and the last is not first.
@@ -51459,7 +51469,7 @@ function pp10YesNoWhen(rng) { const heads = rng() < 0.5;
   if (rng() < 0.6) { const of = (job) => pick(rng, Object.keys(PP10_JOB_OR_NOT).filter((x) => PP10_JOB_OR_NOT[x].job === job)); const set = [of(true), of(false)]; const on = rng() < 0.5; const k = set[on ? 0 : 1]; const W = PP10_JOB_OR_NOT[k]; const yes = heads === on;
     return pp10Ask(rng, { story: W.told, prompt: heads ? 'Does he have a healthy job now?' : 'Can he play now?', show: k, yes, key: `pp10 yesno ${k}`, across: acrossBanks('yesno', ['job', 'cue', 'order'], [`when ${k}`], set.map((x) => `when ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(W.is)}.`, why: `would mean he ${heads ? (yes ? 'has no healthy job now' : 'has a healthy job now') : yes ? 'has a healthy job first' : 'can play now'}, but ${W.is}.` }); }
   const did = rng() < 0.5; const yes = heads !== did; const own = did ? 'he washed them after the bathroom' : 'he did not wash after the bathroom';
-  return pp10Ask(rng, { story: did ? 'Sanjay used the bathroom. Then he washed his hands with soap.' : 'Sanjay washed his hands with soap. Then he used the bathroom.', prompt: heads ? 'Does he wash his hands now?' : 'Are his hands all done?', show: 'toilet', yes, key: 'pp10 yesno washed', across: acrossBanks('yesno', ['done', 'job'], ['done wash']), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own.replace('washed them', 'washed his hands'))}.`, why: `would mean his hands ${(heads ? yes : !yes) ? 'are all done' : 'need a wash'}, but ${own}.` }); }
+  return pp10Ask(rng, { story: did ? 'Sanjay used the bathroom. Then he washed his hands with soap.' : 'Sanjay washed his hands with soap. Then he used the bathroom.', prompt: heads ? 'Does he wash his hands now?' : 'Are his hands all done?', show: 'toilet', yes, key: `pp10 yesno washed ${did ? 'after' : 'before'}`, across: acrossBanks('yesno', ['done', 'job'], ['done wash']), explain: `${yes ? 'Yes' : 'No'}. ${pp10Cap(own.replace('washed them', 'washed his hands'))}.`, why: `would mean his hands ${(heads ? yes : !yes) ? 'are all done' : 'need a wash'}, but ${own}.` }); }
 Object.assign(GENERATORS, {
   'p3-germ-sneeze': (rng) => pp10Sneeze(rng), 'p3-germ-tool': (rng) => pp10Tool(rng), 'p3-germ-next': (rng) => pp10Next(rng), 'p3-germ-look': (rng) => pp10Look(rng), 'p3-germ-yesno': (rng) => pp10YesNoClean(rng),
   'p4-hands-move': (rng) => pp10Move(rng), 'p4-hands-need': (rng) => pp10Need(rng), 'p4-hands-help': (rng) => pp10Help(rng), 'p4-hands-now': (rng) => pp10Now(rng), 'p4-hands-yesno': (rng) => pp10YesNoHands(rng),
@@ -51518,8 +51528,9 @@ export const PP11_STEPS = {
   waits: { name: 'Waiting at the top', say: 'She waits at the top until her friend is out of the way.', told: ['Ximena sits at the top, feet first. A friend is at the bottom.', 'Ximena sits at the top, feet first. A friend is sliding down.'], not: { feet: 'is for a friend in the way, and the slide is empty.', away: 'is for the top, and she is at the bottom.' } },
   away: { name: 'Moving away', say: 'She moves away, so her friend can slide.', told: ['Ximena slid down, and she sits at the bottom. A friend is at the top.', 'Ximena sits at the bottom of the slide. A friend wants to slide.'], not: { feet: 'is for the bottom, and she is at the top.', waits: 'is for the bottom, and she is at the top.' } },
 };
-function pp11Step(rng) { const t = pick(rng, Object.keys(PP11_STEPS)); const S = PP11_STEPS[t];
-  return pp11Ask(rng, { story: `Listen. ${pick(rng, S.told)}`, prompt: 'What does she do now?', answer: t, key: `pp11 step ${t}`, across: t === 'waits' ? acrossBanks('step', ['yesno'], ['clear slide']) : {}, explain: S.say, wrong: Object.keys(PP11_STEPS).filter((x) => x !== t).map((x) => [x, PP11_STEPS[x].name, PP11_STEPS[x].not[t]]) }); }
+// Each story has its own key, on her tummy and standing up being two things to put right, so a long round tells a new story each time (test fixer T3).
+function pp11Step(rng) { const t = pick(rng, Object.keys(PP11_STEPS)); const S = PP11_STEPS[t]; const n = Math.floor(rng() * S.told.length);
+  return pp11Ask(rng, { story: `Listen. ${S.told[n]}`, prompt: 'What does she do now?', answer: t, key: `pp11 step ${t} ${n}`, across: t === 'waits' ? acrossBanks('step', ['yesno'], ['clear slide']) : {}, explain: S.say, wrong: Object.keys(PP11_STEPS).filter((x) => x !== t).map((x) => [x, PP11_STEPS[x].name, PP11_STEPS[x].not[t]]) }); }
 // Look at the swing. Ximena wants to walk by. What does she do now? The picture above is a slide, a swing or her own swing, clear or stopped half the
 // time, and the same two tiles stand under it either way, so only looking tells, which is the lesson. go and stop are the two ends: the
 // picture, what it shows, what she does, the tile's name and, for the other tile's reason, what that one needs.
@@ -51540,8 +51551,9 @@ export const PP11_COULD = [
   [['swingfall', 'Pretend Ximena gets off her swing, and it is moving.', 'She could fall, since her swing is moving.', 'happens when the swing is moving, and her swing stopped.'], ['getoff', 'Pretend Ximena gets off her swing, and it stopped.', 'She gets off, and she does not fall.', 'needs a swing that stopped, and hers is moving.']],
 ];
 const PP11_COULD_NAME = { bump: 'Bumping a friend', land: 'Landing on her feet', fall: 'Falling', swingbump: 'This swing', swingpass: 'This swing', swingfall: 'Falling', getoff: 'Getting off with no fall' };
+// Each side of a pair has its own key, so a long round may tell both, up close and then far back, which is the contrast the lesson teaches.
 function pp11Could(rng) { const i = Math.floor(rng() * PP11_COULD.length); const [now, other] = shuffle(rng, PP11_COULD[i]);
-  return pp11Ask(rng, { story: `Listen. ${now[1]}`, prompt: 'What could happen?', answer: now[0], key: `pp11 could ${i}`, explain: now[2], wrong: [[other[0], PP11_COULD_NAME[other[0]], other[3]]] }); }
+  return pp11Ask(rng, { story: `Listen. ${now[1]}`, prompt: 'What could happen?', answer: now[0], key: `pp11 could ${i} ${now[0]}`, explain: now[2], wrong: [[other[0], PP11_COULD_NAME[other[0]], other[3]]] }); }
 // Where can Dad see Ximena? Dad looks for Ximena. Where is something in the way? An open place beside a hidden one, and either is asked for,
 // the hidden one with no not in its question (the second read's C21).
 export const PP11_SEE = { seesand: ['In the sand', true], seeball: ['By the big ball', true], hidbush: ['Behind the bush', false, 'The bush'], hidhouse: ['Behind the little house', false, 'The little house'] };
@@ -51562,8 +51574,10 @@ export const PP11_WAYS = {
   lunch: { story: 'Yosef is eating lunch.', safe: ['sits', 'Sitting down to eat', 'Then his food goes down the right way.', 'helps food go down the right way, so it needs no reminder.'], other: ['eatwalk', 'Walking while he eats', 'The food can go down the wrong way.', 'could make the food go down the wrong way.'] },
   drill: { story: 'The fire alarm rings.', safe: ['stops', 'Leaving his blocks', 'Then he gets out quickly.', 'helps him get out quickly, so it needs no reminder.'], other: ['toys', 'Carrying his blocks', 'It could make him late.', 'could make him late for the line.'] },
 };
+// The fire drill, which the yes or no never asks of, is told to the next bank instead, which then leaves out its story of Yosef carrying his blocks,
+// so being late comes up there about as often as its other places (test fixer T3; it once was the answer 45 times in 100 of a triple dose).
 function pp11Way(rng) { const k = pick(rng, Object.keys(PP11_WAYS)); const W = PP11_WAYS[k]; const safe = rng() < 0.5; const [t, x] = safe ? [W.safe, W.other] : [W.other, W.safe];
-  return pp11Ask(rng, { story: W.story, prompt: safe ? 'Which way is safe?' : 'Which way needs a reminder?', answer: t[0], key: `pp11 way ${k}`, across: acrossBanks('way', ['yesno'], [`place ${k}`]), explain: `${t[1]}. ${t[2]}`, wrong: [[x[0], x[1], x[3]]] }); }
+  return pp11Ask(rng, { story: W.story, prompt: safe ? 'Which way is safe?' : 'Which way needs a reminder?', answer: t[0], key: `pp11 way ${k}`, across: acrossBanks('way', k === 'drill' ? ['yesno', 'wrong'] : ['yesno'], [`place ${k}`]), explain: `${t[1]}. ${t[2]}`, wrong: [[x[0], x[1], x[3]]] }); }
 // Listen. Pretend Yosef runs round a corner in the hall. What could go wrong? Three tiles of the four, each right as often as the others. when is
 // what a tile needs before it can happen, and lacks is what the other stories say or leave out, so each reason is true of the story told.
 export const PP11_WRONG = {
@@ -51572,8 +51586,8 @@ export const PP11_WRONG = {
   cough: { place: 'lunch', name: 'Coughing', say: 'He could cough. Food can go down the wrong way.', told: ['Pretend Yosef walks around with food in his mouth.', 'Pretend Yosef gets up from lunch, and his mouth is full of food.'], when: 'happens with food in his mouth, and he is not eating.' },
   late: { place: 'drill', name: 'Being late', say: 'He could be late for the line. His class gets in line now.', told: ['Pretend the fire alarm rings, and Yosef goes back for his blocks.', 'Pretend the fire alarm rings, and Yosef is carrying his blocks.'], when: 'happens in a fire drill, and no alarm rings.' },
 };
-function pp11Wrong(rng) { const [t, a, b] = shuffle(rng, Object.keys(PP11_WRONG)); const W = PP11_WRONG[t];
-  return pp11Ask(rng, { story: `Listen. ${pick(rng, W.told)}`, prompt: 'What could go wrong?', answer: t, key: `pp11 wrong ${t}`, across: acrossBanks('wrong', ['yesno'], [`place ${W.place}`]), explain: W.say, wrong: [a, b].map((x) => [x, PP11_WRONG[x].name, PP11_WRONG[x].when]) }); }
+function pp11Wrong(rng) { const [t, a, b] = shuffle(rng, Object.keys(PP11_WRONG)); const W = PP11_WRONG[t]; const n = Math.floor(rng() * W.told.length);
+  return pp11Ask(rng, { story: `Listen. ${W.told[n]}`, prompt: 'What could go wrong?', answer: t, key: `pp11 wrong ${t} ${n}`, across: acrossBanks('wrong', t === 'late' && n === 1 ? ['yesno', 'way'] : ['yesno'], [`place ${W.place}`]), explain: W.say, wrong: [a, b].map((x) => [x, PP11_WRONG[x].name, PP11_WRONG[x].when]) }); }
 // Listen. The fire alarm rings, and Yosef is building with blocks. What does he do next? The four steps in order, three on a screen. A step before
 // the one asked is done and a step after it comes later, each by where the story left him (now) and what is not so yet (yet).
 export const PP11_DRILL = [
@@ -51587,16 +51601,18 @@ function pp11Drill(rng) { const i = Math.floor(rng() * PP11_DRILL.length); const
 // Somebody spilled milk, and the floor is wet. Which rule fits here? A new place with its danger told and never its rule. Two pairs, each with
 // either side told. A grown-up's hand is never a wrong tile, since a child who takes one is safe in any place, by a wet floor too (the second
 // read's M1); so it is dealt only as the answer, by the moving cars, beside the steps around a spill. A tile that is right each time it
-// stands would soon be tapped by habit, so that pair comes about one time in twelve.
+// stands would soon be tapped by habit, so that pair comes about one time in sixteen.
 export const PP11_NEW = {
-  rail: { name: 'Holding the rail', say: 'Holding the rail. It helps him if a foot slips.', told: ['Yosef goes down the stairs, and he could fall.', 'Yosef goes up the stairs, and a foot could slip.'], not: { around: 'is for stairs, and no stairs are here.', gymback: 'is for stairs, and no stairs are here.' } },
+  rail: { name: 'Holding the rail', say: 'Holding the rail. It helps him if a foot slips.', told: ['Yosef goes down the stairs, and he could fall.', 'Yosef goes up the stairs, and a foot could slip.', 'Yosef goes down a long ramp, and a foot could slip.', 'Yosef goes up a tall ramp, and he could fall.'], not: { around: 'is for stairs or a ramp, and there are none here.', gymback: 'is for stairs or a ramp, and there are none here.' } },
   hand: { name: 'Holding a grown-up\'s hand', say: 'Holding a grown-up\'s hand. A driver can see a grown-up better.', told: ['Yosef is in the parking lot, and cars move there.', 'Yosef walks to the car, and other cars go by.'] },
   around: { name: 'Walking around it', say: 'Walking around it. Then he does not slip, and he tells his teacher.', told: ['Somebody spilled milk, and the floor is wet.', 'Milk is on the floor, and a foot could slip.'], not: { rail: 'is for a wet floor, and no floor is wet here.', hand: 'is for a wet floor, and no floor is wet here.' } },
   gymback: { name: 'Staying back', say: 'Staying back. A ball could bump him if he is close.', told: ['Friends throw balls in the gym, and a ball could bump him.', 'Friends throw balls in the gym, and Yosef is there, too.'], not: { rail: 'is for balls in the gym, and no balls are here.' } },
 };
 export const PP11_NEW_PAIRS = [['rail', 'around'], ['gymback', 'rail']];
-function pp11New(rng) { const [t, x] = rng() < 0.08 ? ['hand', 'around'] : shuffle(rng, pick(rng, PP11_NEW_PAIRS));
-  return pp11Ask(rng, { story: pick(rng, PP11_NEW[t].told), prompt: 'Which rule fits here?', answer: t, key: `pp11 new ${t}`, explain: PP11_NEW[t].say, wrong: [[x, PP11_NEW[x].name, PP11_NEW[x].not[t]]] }); }
+// The rail stands in both pairs, so it has four stories to the others' two, and each story has a key of its own: a long round then asks each pair both
+// ways about as often (test fixer T3; with two stories and one key, the rail was the answer to too few of them).
+function pp11New(rng) { const [t, x] = rng() < 0.06 ? ['hand', 'around'] : shuffle(rng, pick(rng, PP11_NEW_PAIRS)); const n = Math.floor(rng() * PP11_NEW[t].told.length);
+  return pp11Ask(rng, { story: PP11_NEW[t].told[n], prompt: 'Which rule fits here?', answer: t, key: `pp11 new ${t} ${n}`, explain: PP11_NEW[t].say, wrong: [[x, PP11_NEW[x].name, PP11_NEW[x].not[t]]] }); }
 // Yes or no (pre-K 4): one act, two places. Can Yosef run here? Does running need a reminder here? (Not whether he has to walk: in the lunch
 // room he has to sit, and at the bus line he has to wait, the second read's S4.) The open grass is dealt beside the hall, the bus line or the
 // lunch room, and running, or a big voice, is asked both ways, so every place and every question is Yes half the time. own is the place's own reason.

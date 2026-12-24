@@ -48100,7 +48100,7 @@ export const OO4_TOYS = ['toycar', 'ball', 'teddy'];
 // ones are drawn about a third bigger since pass OO's screen read, where a baby was 28 pixels tall on a phone's tile and a seed 16 wide; a
 // grown one is still at least 1.3 times its little one (a person, with a baby, a child and a grown-up in one row, at least 1.19 a step), and
 // each step of a life as big as the last or bigger.
-export const OO4_SIZE = { kitten: 72, cat: 96, puppy: 74, dog: 98, duckling: 75, duck: 98, calf: 76, cow: 100, chick: 72, hen: 96, baby: 70, grownup: 98, 'baby-b': 68, 'child-b': 82, 'grownup-b': 98, 'elder-b': 98,
+export const OO4_SIZE = { kitten: 72, cat: 96, puppy: 74, dog: 98, duckling: 75, duck: 98, calf: 75, cow: 98, chick: 72, hen: 96, baby: 70, grownup: 98, 'baby-b': 68, 'child-b': 82, 'grownup-b': 98, 'elder-b': 98,
   seed: 62, sprout: 74, sunflower: 98, egg: 60, leafegg: 78, caterpillar: 80, chrysalis: 82, butterfly: 96, toycar: 72, teddy: 76, ball: 62 };
 const oo4Has = (a, t) => a.includes(t);
 export const oo4LifeOf = (s) => Object.keys(OO4_LIVES).find((k) => oo4Has(OO4_LIVES[k], s)) || null;

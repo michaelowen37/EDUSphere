@@ -31118,7 +31118,9 @@ Object.assign(GENERATORS, Object.fromEntries(Object.entries(TRACED_LESSON_LETTER
 
 // Counting questions. A choice written as 'dots:4' means "a picture of 4 dots";
 // the screen draws it. The learner taps a picture or a big number, never types.
-function countWords(n) { return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n]; }
+// A number in words, zero to twenty. It stopped at ten until pass QQ, so a domino of two sixes was said to be undefined; the rules
+// test reads every question of a read-aloud lesson for a word like that.
+function countWords(n) { return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'][n]; }
 function countUp(n) { return Array.from({ length: n }, (_, i) => countWords(i + 1)).join(', '); }
 function distinctCounts(rng, howMany, max, mustInclude) {
   const out = [mustInclude];
@@ -31207,7 +31209,7 @@ const qq1TapGroup = (rng, n, least, most) => { const choices = shuffle(rng, qq1N
 const qq1Back = (rng, start, a) => { const heard = Array.from({ length: start - a }, (_, i) => start - i); const place = pick(rng, a === 0 ? [0] : a === 1 ? [0, 1, 1] : [0, 1, 1, 2, 2]);
   const far = randInt(rng, 2, Math.min(3, start - a)); const set = [a, ...(place === 0 ? [a + 1, a + far] : place === 1 ? [a + (rng() < 0.7 ? 1 : 2), a - 1] : [a - 1, a - 2])];
   return qq1Numbers(rng, { story: `Count back with me. ${capFirst(heard.map((x) => NUMBER_NAMES[x]).join(', '))}.`, prompt: 'What number comes next?', set, n: a,
-    why: (x) => (x === a + 1 ? 'was just said. Going back, the next number is one smaller.' : x > a ? 'was said already. Going back, the numbers get smaller.' : 'comes a little later. Going back, we do not skip a number.'),
+    why: (x) => (x === a + 1 ? 'was just said. Going back, say a smaller number next.' : x > a ? 'was said already. Going back, the numbers get smaller.' : 'comes a little later. Going back, we do not skip a number.'),
     explain: `${capFirst([...heard, a].map((x) => NUMBER_NAMES[x]).join(', '))}. Going back, each number is one smaller, so ${NUMBER_NAMES[a]} comes next.`, about: [], says: qq1Steps(a, start), asks: qq1Steps(a, a + 1) }); };
 // The steps a counting says, as keys (eight to seven is one step). A counting says every step it goes down, its answer's too, and asks for the
 // last one alone, so a card never asks for a step a card before it said, while two countings that only pass through the same numbers may
@@ -47741,9 +47743,10 @@ export const qq5Nouns = (v) => { const s = v && v.kind === 'sum' ? qq5Parse(v.sh
 // equals seven"), since a device's voice may read the signs its own way or leave the minus out. Any other choice is said as it is.
 const qq5Sentence = (a, sign, b) => `${a} ${sign} ${b} = ${sign === '+' ? a + b : a - b}`;
 // The whole can come first too, as Every way to make a number writes it (7 = 5 + 2): "seven equals five plus two" (round one's S6).
-export const qq5Aloud = (c) => { const f = /^(\d{1,2}) = (\d{1,2}) \+ (\d{1,2})$/.exec(String(c)); if (f) { const [t, a, b] = f.slice(1).map((n) => QQ5_NUM[Number(n)]); return t && a && b ? `${t} equals ${a} plus ${b}` : c; }
-  const m = /^(\d{1,2}) ([+\u2212]) (\d{1,2}) = (\d{1,2})$/.exec(String(c)); if (!m) return c; const w = [m[1], m[3], m[4]].map((n) => QQ5_NUM[Number(n)]);
-  return w.every(Boolean) ? `${w[0]} ${m[2] === '+' ? 'plus' : 'minus'} ${w[1]} equals ${w[2]}` : c; };
+// Any run of numbers up to nineteen with signs between them is said, so a sum of three numbers (3 + 5 + 2) and a sentence with a sum on each
+// side are too: "three plus five plus two" (pass QQ, test fixer U1; grade 1's tens lesson handed the signs to the voice as printed).
+const QQ5_SIGNS = { '+': 'plus', '\u2212': 'minus', '=': 'equals' };
+export const qq5Aloud = (c) => { const t = String(c); if (!/^\d{1,2}(?: [+\u2212=] \d{1,2})+$/.test(t)) return c; const w = t.split(' ').map((x) => QQ5_SIGNS[x] || QQ5_NUM[Number(x)]); return w.every(Boolean) ? w.join(' ') : c; };
 // Every pair of numbers a story of joining uses (a at first and b that come, six to ten in all) and every pair a story of taking away uses
 // (a at first, six to ten, and b that go), one to five coming or going: twenty-five of each.
 const QQ5_INS = (() => { const out = []; for (let t = 6; t <= 10; t += 1) for (let b = 1; b <= 5; b += 1) if (t - b >= 1) out.push([t - b, b]); return out; })();
@@ -56021,10 +56024,10 @@ Object.assign(GENERATORS, {
   // Two ways in order and an empty row under them. What comes next is one less green and one more yellow.
   'kw-next': (rng) => {
     const n = randInt(rng, 5, 9); const a = randInt(rng, 3, n - 1); const right = [a - 2, n - a + 2];
-    // Half the time, when there is one, the wrong way is past the right one, so the way with the fewest green dots is not always the answer.
+    // Seven times in ten, when there is one, the wrong way is past the right one, so the way with the fewest green dots is not always the answer.
     // Never the right way turned round, as in the list's bank above.
     const near = [[[a, n - a], 'is on the list already.'], [[a - 1, n - a + 1], 'is on the list already.'], ...(a <= n - 2 ? [[[a + 1, n - a - 1], 'goes back the other way.']] : [])].filter(([[x]]) => x !== right[1]);
-    const [w, why] = a >= 4 && a - 3 !== right[1] && rng() < 0.5 ? [[a - 3, n - a + 3], 'skips over a way.'] : pick(rng, near); const wrong = [[qq6Way(w), why], qq6Off(rng, [right, w], n, right)];
+    const [w, why] = a >= 4 && a - 3 !== right[1] && rng() < 0.7 ? [[a - 3, n - a + 3], 'skips over a way.'] : pick(rng, near); const wrong = [[qq6Way(w), why], qq6Off(rng, [right, w], n, right)];
     return { type: 'choice', story: `Baxter turns one green dot over each time. He makes ${qq6Word(n)}.`, prompt: 'Which way comes next?', choices: shuffle(rng, [qq6Way(right), ...wrong.map(([c]) => c)]), answer: qq6Way(right),
       explain: `One more green dot turns yellow, so ${qq6WayWords(qq6Way([a - 1, n - a + 1]))} becomes ${qq6WayWords(qq6Way(right))}.`,
       visual: { kind: 'split', n, rows: [a, a - 1, a - 2], gone: a - 2 }, explainVisual: { kind: 'split', n, rows: [a, a - 1, a - 2] }, whyNot: qq6Whys(wrong, qq6WayWords), alsoRight: [], aboutWords: qq6About(...right) };
@@ -56484,7 +56487,7 @@ Object.assign(GENERATORS, {
     const [a, b] = pick(rng, [['nickel', 'penny'], ['penny', 'dime'], ['quarter', 'penny'], ['dime', 'nickel'], ['nickel', 'quarter'], ['dime', 'quarter']]); const best = QQ2_COIN[a].cents > QQ2_COIN[b].cents ? a : b; const low = best === a ? b : a; const choices = shuffle(rng, [`The ${a}`, `The ${b}`]); const answer = `The ${best}`;
     return { type: 'choice', story: null, prompt: `Which is worth more, a ${a} or a ${b}?`, choices, answer, visual: { kind: 'pair', a: { kind: 'icon', name: a }, b: { kind: 'icon', name: b } }, explainVisual: null,
       explain: `A ${best} is worth ${qq2Cents(best).toLowerCase()} and a ${low} ${qq2Cents(low).toLowerCase()}, so the ${best} is worth more${QQ2_COIN[best].size < QQ2_COIN[low].size ? ', even though it is smaller' : ''}.`,
-      whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but size does not tell what a coin is worth.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
+      whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but bigger does not mean worth more.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
   },
   // Picture graphs' six banks, rebuilt in pass QQ's fix round (fixer FQ3, RQ3's S17, S18, C19 and C20). In plain terms: pre-K 4 reads a graph,
   // how many in a row and which row has the most, so kindergarten makes one from a tray of shapes, says which graph to trust, tells how many
@@ -60291,9 +60294,10 @@ Object.assign(GENERATORS, {
       : big ? `is ${qq4Parts(s)}, and ${oe1Word(s - 10)} is less than ${oe1Word(b - 10)}.` : `is ${qq4Parts(b)}, and ${oe1Word(b - 10)} is more than ${oe1Word(s - 10)}.`;
     return qq4Ask(rng, { prompt: `Which number is ${big ? 'bigger' : 'smaller'}?`, answer: `print:${answer}`, others: [`print:${w}`], about: qq4Key(answer), sideBySide: true,
       explain: `${oe1Num(answer)} is ${big ? 'bigger' : 'smaller'} than ${oe1Word(w)}. ${qq4PairWhy(s, b)}`, note: () => ({ name: 'This number', why }) }); },
-  // To twenty and back: which of three groups has the most, or the fewest? They are two or more apart, and half the time one has no full ten.
+  // To twenty and back: which of three groups has the most, or the fewest? They are two or more apart, and half the time one has no full ten. Six and sixteen
+  // are never shown together, since the reason after a tap on sixteen, ten and six, would name the six that is the answer.
   'tb-most': (rng) => { const most = rng() < 0.5; const small = rng() < 0.5; let three;
-    do { three = [small ? randInt(rng, 5, 9) : randInt(rng, 11, 20), randInt(rng, 11, 20), randInt(rng, 11, 20)].sort((x, y) => x - y); } while (three[1] - three[0] < 2 || three[2] - three[1] < 2);
+    do { three = [small ? randInt(rng, 5, 9) : randInt(rng, 11, 20), randInt(rng, 11, 20), randInt(rng, 11, 20)].sort((x, y) => x - y); } while (three[1] - three[0] < 2 || three[2] - three[1] < 2 || three.slice(1).includes(three[0] + 10));
     const answer = most ? three[2] : three[0]; const others = three.filter((k) => k !== answer);
     return qq4Ask(rng, { prompt: `Which group has the ${most ? 'most' : 'fewest'}?`, answer: qq4Tile(answer), others: others.map(qq4Tile), about: qq4Key(answer),
       explain: `This group has ${oe1Word(answer)}, and that is ${most ? 'more' : 'fewer'} than ${oe1Word(others[0])} or ${oe1Word(others[1])}.`,

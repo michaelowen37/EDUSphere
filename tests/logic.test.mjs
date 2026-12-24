@@ -35662,9 +35662,7 @@ const PP11T_LINE = {
 const pp11tShows = (show) => (show && show.kind === 'safely' ? show.show.split('.').filter((t) => t !== 'row') : show ? ['?'] : []);
 const pp11tKnown = (P) => pp11tPick(P, '', null) !== null || /^(?:What does she do now|What could happen|What could go wrong|What does he do next|Which way (?:is safe|needs a reminder)|Which rule fits here|Is it safe to .+ now|Does she .+|Can (?:Yosef|he) .+ here|Does he have to .+ here|Does running .+ here)\?$/.test(P);
 // The words that point at a picture above, and the pictures of a line they can mean, the way clear or not.
-const PP11T_LOOKAT = [[/^(?:Now )?look at the slide$/i, ['clear', 'busy']], [/^(?:Now )?look at the swing$/i, ['stopped', 'moving']], [/^(?:Now )?look at her swing$/i, ['ridestop', 'ridemove']]];
-// An answer said on a line, by its first words, as pp10tHead reads one: words may follow it after a comma, and then the whole sentence is in PP11T_LINE too.
-const pp11tHead = (s) => { const t = String(s || '').replace(/[.!]$/, '').toLowerCase(); return ['yes', 'no', ...Object.values(PP11T_CALLED).flat()].filter((c) => t === c || t.startsWith(`${c}, `)).sort((a, b) => b.length - a.length)[0] || t; };
+const PP11T_LOOKAT = [[/^(?:Now )?look at the slide$/i, ['clear', 'busy']], [/^(?:Now )?look at the swing$/i, ['stopped', 'moving']], [/^(?:Now )?look at (?:her|Ximena's) swing$/i, ['ridestop', 'ridemove']]];
 const pp11tLines = (ls, table = PP11T_LINE) => { let n = 0; let qs = 0; const bad = [];
   ls.forEach((l, i) => { if (!l.show && /^Now you try/.test(l.say)) return; const pics = pp11tShows(l.show); const ss = pp11tSplit(l.say); let story = ''; let vis = null; let asked = false;
     ss.forEach((s, j) => { const t = s.replace(/[.!]$/, ''); const at = `line ${i + 1}: ${s}`; n += 1; const next = pp11tHead(ss[j + 1]); if (/^(?:Yes|No)$/.test(t)) return;
@@ -35674,6 +35672,8 @@ const pp11tLines = (ls, table = PP11T_LINE) => { let n = 0; let qs = 0; const ba
       if (/\?$/.test(ss[j - 1] || '') && pp11tKnown(ss[j - 1]) && Object.values(PP11T_CALLED).some((c) => c.includes(t.toLowerCase()))) return;
       if (asked || /^(?:Now )?listen$/i.test(t)) { story = ''; vis = null; asked = false; } if (/^(?:Now )?listen$/i.test(t)) return; const look = PP11T_LOOKAT.find(([re]) => re.test(t)); if (look) { const fits = look[1].filter((p) => pics.includes(p)); vis = fits.length === 1 ? fits[0] : null; if (!vis) bad.push(`${at} (false)`); return; }
       story = `${story} ${s}`.trim(); if (!pp11tHas(table, s)) { bad.push(`${at} (unread)`); return; } const need = table[s].split(' ').filter(Boolean); if (!need.every((p) => pics.includes(p))) bad.push(`${at} (false)`); }); }); return { n, qs, bad }; };
+// An answer said on a line, by its first words, as pp10tHead reads one: words may follow it after a comma, and then the whole sentence is in PP11T_LINE too.
+const pp11tHead = (s) => { const t = String(s || '').replace(/[.!]$/, '').toLowerCase(); return ['yes', 'no', ...Object.values(PP11T_CALLED).flat()].filter((c) => t === c || t.startsWith(`${c}, `)).sort((a, b) => b.length - a.length)[0] || t; };
 // pp11tLesson(cfg): one lesson held whole, in the parts pp10tLesson names above (keys, habits, words, derive, reasons, ways, pictures, safety,
 // people, citations, place, echo, truths, children and rounds), each part's findings in bad and each part's planted mistake in plants.
 // Every bound below was set in phase two of pass PP (test fixer T3) a little over what its own lesson reads.

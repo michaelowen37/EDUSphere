@@ -916,11 +916,30 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
 // haircut and curious brown eyes", is painted in every pre-K course, so no other pre-K boy wears a buzz cut, a crew cut or a
 // shaved-short haircut. Its plant: A note for the fridge's boy given his first look, a red buzz cut, caught; Mike's own rows pass.
 { const { personReads } = await import('../tools/look-echoes.mjs');
-  const MIKE = /shaved-short haircut and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved)/;
+  // Since pass OO (round one's story read of wave B, its S3): hair cropped close is that cut in other words, and to the eye it was
+  // Mike's on Too small for a foot's boy, in Mike's own course, where this check read only buzz, crew and shaved. So the words a boy's
+  // close crop is written in are read too (cropped close, close-cropped, cropped short); the boy's first look is planted on his row
+  // and caught, and his new one, soft waves swept up and over to one side, passes. A grown-up's close crop is not read here: the
+  // look readings and the picture brief's read by eye hold the grown-ups.
+  const MIKE = /shaved-short haircut and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved|cropped close|close-cropped|cropped short)/;
   const offenders = (text) => personReads(text).filter((x) => x.group === 'boy' && SHORT_CUT.test(x.words) && !MIKE.test(x.words)).map((x) => x.serial);
   const mikes = personReads(ledger).filter((x) => x.group === 'boy' && MIKE.test(x.words)).length; const now = offenders(ledger);
   const plant = offenders(ledger.split('A small boy with wavy red hair over his ears and round cheeks,').join('A small boy with a red buzz cut and round cheeks,')).includes('S4103');
-  ok(`no pre-K boy but Mike wears a buzz cut, a crew cut or a shaved-short haircut (${mikes} rows of Mike read; the fridge boy's buzz cut planted, caught)`, mikes >= 3 && now.length === 0 && plant, `${now.join(', ')}; plant ${plant}`); }
+  const WAVES = 'A small boy with black hair in soft waves swept up and over to one side and medium brown skin,';
+  const cropPlant = ledger.includes(WAVES) && offenders(ledger.split(WAVES).join('A small boy with black hair cropped close with a little swirl at the front and medium brown skin,')).includes('S4582');
+  ok(`no pre-K boy but Mike wears a buzz cut, a crew cut, a shaved-short haircut or hair cropped close (${mikes} rows of Mike read; the fridge boy's buzz cut and, since pass OO, the sock boy's close crop planted, each caught)`, mikes >= 3 && now.length === 0 && plant && cropPlant, `${now.join(', ')}; plant ${plant}; crop plant ${cropPlant}`); }
+// No picture row names a person by a title and a name (pass OO, round one's story read of wave B, its S8): a prompt goes to the
+// painter word for word, and a name in it ("his teacher, Ms. Selma, kneeling") is a word the painter may letter into the picture and
+// tells it nothing about how anyone looks, so a row says the teacher and writes the look. Two of pass OO's paintings named their
+// teachers (P267 and P279). Every row of the ledger is read for Ms., Mr., Mrs. or Miss before a name; both old phrases are planted
+// and caught, and a row that says only the teacher passes.
+{ const TITLED = /\b(?:Ms|Mr|Mrs|Miss)\.? [A-Z][a-z]+/;
+  const named = (text) => text.split('\n').filter((line) => /^\| [A-Z]+\d+ \|/.test(line) && TITLED.test(line)).map((line) => line.split('|')[1].trim());
+  const now = named(ledger);
+  const plants = [['his teacher kneeling right beside him and holding a clean cardboard box', 'his teacher, Ms. Selma, kneeling right beside him and holding a clean cardboard box', 'P279'],
+    ['her teacher beside her holding up a thermometer', 'her teacher, Ms. Fern, beside her holding up a thermometer', 'P267']];
+  const caught = plants.every(([clean, old, serial]) => ledger.includes(clean) && named(ledger.split(clean).join(old)).join() === serial);
+  ok('no picture row names a person by a title and a name, since a prompt writes a look and never a name (pass OO; P279\'s Ms. Selma and P267\'s Ms. Fern planted, each caught)', now.length === 0 && caught, `now: ${now.join(', ')}; plants caught ${caught}`); }
 // A look read against its own subject too (EARMARKS A97, pass NF; Claude's design): the checks above read a row against its own course
 // and the course one place before or after it in COURSES (coursesBefore), so pre-K 4's First Sounds and Letters met First Steps and never
 // pre-K 3's Listen and point, the reading course a child meets the year before, where In it goes' boy first wore S3963's short straight

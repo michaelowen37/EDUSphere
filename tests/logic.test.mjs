@@ -18890,6 +18890,20 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
         && plants.every((says) => judge(made(says), []).fresh.length === 1) && nears.every((says) => judge(made(says), []).fresh.length === 0)
         && judge(earlyAll, TIME_JUMP_WAITS.slice(1)).fresh.join() === TIME_JUMP_WAITS[0] && judge(earlyAll, [...TIME_JUMP_WAITS, 'w-early-my-cup-is-empty L0']).stale.join() === 'w-early-my-cup-is-empty L0',
         JSON.stringify({ fresh, stale })); }
+    // One frame of faith, said seldom (pass OO, round one's Wonder reads of waves A and B, their S12 and S18): the grandparent of
+    // faith's long voices opened a saying with "In my faith we" in three of wave A's ten questions and four of wave B's eight, so a
+    // child who hears her every week hears one frame, where the Wonder brief asks that no opening be worn out. A frame a machine can
+    // count gets a count: the words stand in at most two early voices (How do you show love? and Is it easy to know when you have
+    // enough?, as round one left them), a ceiling that only falls. A voice of faith says what her family did, what she was taught
+    // or what her grandmother read to her. A third voice with the frame is planted and caught; "In my faith, bread is shared" and
+    // "my faith teaches" are other words and pass.
+    { const FAITH_FRAME = /\bin my faith we\b/i; const FAITH_FRAME_MOST = 2;
+      const framed = (pool) => pool.flatMap((w) => [...(w.simple || []).map((v, at) => [`${w.id} s${at}`, v.says]), ...w.perspectives.map((v, at) => [`${w.id} L${at}`, v.says])]).filter(([, says]) => FAITH_FRAME.test(says)).map(([name]) => name);
+      const now = framed(earlyAll); const made = (says) => [{ id: 'w-made', simple: [], perspectives: [{ says }] }];
+      const plant = framed([...earlyAll, ...made('In my faith we say that the earth was given to us to tend, the way a garden is given to a gardener.')]).length === now.length + 1;
+      const nears = ['In my faith, bread is shared before it is eaten.', 'My faith teaches me to welcome a guest gladly.', 'I was brought up to welcome a guest gladly.'].every((says) => framed(made(says)).length === 0);
+      ok(`"In my faith we" stands in at most ${FAITH_FRAME_MOST} early Wonder voices, a ceiling that only falls (pass OO; a third planted, caught; three near misses pass)`,
+        now.length <= FAITH_FRAME_MOST && FAITH_FRAME_MOST <= 2 && plant && nears, now.join(', ')); }
     const aloneIds = earlyAll.filter((w) => [w.closing, ...(w.simple || []).map((v) => v.says)].some((t) => /\boutside\b(?! the lines)|\boutdoors\b/i.test(t) && !/\bgrown-up\b/i.test(t))).map((w) => w.id);
     ok('an early closing or short voice that sends a child outside names a grown-up', aloneIds.length === 0, aloneIds.join(', '));
     // Pass ND (round one's Wonder check): a park, a playground, a beach, a street or a walk home or to school puts a child outdoors as

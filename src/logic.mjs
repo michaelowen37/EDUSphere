@@ -14566,7 +14566,7 @@ function PREK_MODULES() { return [
         { say: 'Now look at two jobs with all three moves done. When the coat is zipped up and shut, the coat keeps him warm. When the water goes in the pot, the plant gets a drink!', show: { kind: 'doit', show: 'coat.done+plant.done' } },
         // The time kind, each question over both of its pictures.
         { say: 'Tobias swung his arm. Is it time to let go of the ball? Yes, because that comes next! Is it time to swing his arm? No! He did that already.', show: { kind: 'doit', show: 'throw.swing' } },
-        { say: 'The hood is on top. Is it time to zip up the coat? No! He did not put his arms in yet, and another move comes first. Is it time to put his arms in? Yes!', show: { kind: 'doit', show: 'coat.top' } },
+        { say: 'Tobias put the hood on top. Is it time to zip up the coat? No! He did not put his arms in yet, and another move comes first. Is it time to put his arms in? Yes!', show: { kind: 'doit', show: 'coat.top' } },
         // The row kind, both ways.
         { say: 'Which row shows the moves in order? The top row, because he puts the hood on top, he puts his arms in, and then he zips up the coat. Which row is mixed up? The other row, because he lets go of the ball before he swings his arm.', show: { kind: 'doit', show: 'row.coat.123+row.throw.132' } },
         { say: 'Now you try, with your grown-up right beside you. Put on your coat or your sweater, and say each move as you do it. Which move comes first? Do each one any way your own body likes to move!', show: null },
@@ -52953,8 +52953,8 @@ export const PP8_JOBS = {
     { id: 'go', does: 'lets go of the ball', base: 'let go of the ball', ing: 'letting go of the ball', past: 'let go of the ball', no: 'The ball stays in his hand', named: 'the ball still in his hand' }],
   done: 'The ball flies all the way to Dad', named: 'Dad with the ball', proof: { step: 'his foot is far out in front', swing: 'his arm is out in front', go: 'the ball is not in his hand' }, mixed: ['132', '312', '321'] },
   coat: { moves: [
-    { id: 'top', does: 'puts the hood on top', base: 'put the hood on top', ing: 'putting the hood on top', past: 'put the hood on top', now: 'The hood is on top.', no: 'The coat is upside down', named: 'the coat upside down' },
-    { id: 'arms', does: 'puts his arms in', base: 'put his arms in', ing: 'putting his arms in', past: 'put his arms in', now: 'His arms are in.', no: 'The sleeves hang empty', named: 'the sleeves hanging empty' },
+    { id: 'top', does: 'puts the hood on top', base: 'put the hood on top', ing: 'putting the hood on top', past: 'put the hood on top', now: 'Tobias put the hood on top.', no: 'The coat is upside down', named: 'the coat upside down' },
+    { id: 'arms', does: 'puts his arms in', base: 'put his arms in', ing: 'putting his arms in', past: 'put his arms in', now: 'Tobias put his arms in.', no: 'The sleeves hang empty', named: 'the sleeves hanging empty' },
     { id: 'zip', does: 'zips up the coat', base: 'zip up the coat', ing: 'zipping up the coat', past: 'zipped up the coat', no: 'The coat flaps in the wind', named: 'the coat flapping in the wind' }],
   done: 'The coat keeps him warm', named: 'the coat keeping him warm', proof: { top: 'the hood is at the top', arms: 'his hands come out of the sleeves', zip: 'the front of the coat is shut' }, mixed: ['132', '213', '231', '312', '321'] },
   plant: { moves: [

@@ -14850,6 +14850,10 @@ export const COLOR_PAGES = {
   // move like its music. No people.
   'move-to-the-music': ['D423', 'A big round drum with zigzag strings around its side, two drumsticks crossed on top of it and one big music note on each side, drawn as an outline to color'],
   'how-the-music-moves': ['D424', 'A long scarf waving in the air above a big bouncing ball, and a pair of rain boots standing beside the ball, drawn as an outline to color'],
+  // Pass PP (engineer PB3): the things of the pretend games, Rohan's first story, and the page with the otter's answer.
+  'lets-pretend': ['D425', 'A big open cardboard box on a rug with a banana, a wooden spoon and a round plate on the floor beside it, drawn as an outline to color'],
+  'act-out-our-story': ['D426', 'An elephant standing on a sandy beach while a hat with a wide brim blows away in the wind above it, two waves of the sea behind, drawn as an outline to color'],
+  'look-it-up-together': ['D427', 'A big open book with an otter on one page and a fish on the other, and a tall flower in a pot beside the book, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -729,6 +729,10 @@ const PREK_TAUGHT = [
       // Pass PP (engineer PB2): Move to the music, fast music, slow music and music that stops, matched by a way of moving, in part (the
       // child's own moving and playing, and styles past fast and slow, wait; the turn asks for the first with a grown-up; EARMARKS E12).
       { framework: 'TEKS', code: 'PK3.VIII.B.2', text: 'Child responds to different musical styles through movement and play.', moduleIds: ['move-to-the-music'] },
+      // Pass PP (engineer PB3): Let's pretend, one thing standing for another in a game and doing what a worker does, in part (the pretend play
+      // itself is the child's own, which the turn asks for with a grown-up; EARMARKS E12), with Head Start's P-ATL 13 at 36 to 48 months in part.
+      { framework: 'TEKS', code: 'PK3.VIII.C.1', text: 'Child engages in pretend play by imitating actions, roles, or experiences with support.', moduleIds: ['lets-pretend'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.13', text: 'Uses imagination in play and interactions with others.', moduleIds: ['lets-pretend'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -1030,6 +1034,13 @@ const PREK_TAUGHT = [
       // Pass PP (engineer PB2): How the music moves, smooth, bouncy, marching and sleepy music and two friends moving like each, in part (the
       // child's own coordinated moving to real music is the child's own, which the turn asks for with a grown-up; EARMARKS E13).
       { framework: 'TEKS', code: 'PK4.VIII.B.2', text: 'Child responds to different musical styles through coordinated movement and play.', moduleIds: ['how-the-music-moves'] },
+      // Pass PP (engineer PB3): Act out our own story, a story made of who, where and what happens and acted out with the body and the face, and
+      // Look it up together, a question answered with a grown-up in a book or on a tablet, each in part (the creating, the acting and the shared
+      // looking up are the child's own, which the turns ask for; EARMARKS E13), with Head Start's P-ATL 13 and P-SCI 4 at 48 to 60 months in part.
+      { framework: 'TEKS', code: 'PK4.VIII.C.1', text: 'Child creates or reenacts stories, feelings, or experiences through pretend play or dramatic representations.', moduleIds: ['act-out-our-story'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.13', text: 'Uses imagination in play and interactions with others.', moduleIds: ['act-out-our-story'] },
+      { framework: 'TEKS', code: 'PK4.X.A.2', text: 'Child participates in shared technology experiences to access appropriate information with adult support.', moduleIds: ['look-it-up-together'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['look-it-up-together'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

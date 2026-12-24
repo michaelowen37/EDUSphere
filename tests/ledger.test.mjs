@@ -1153,5 +1153,45 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     'six big picture books standing on the shelf with their plain spines toward us', 'one glass vase standing on the table with three tulips in it', 'a small boy standing on the floor beside the sofa with his hands on his hips'];
   ok(`no picture row stands a thing on a piece of furniture and then gives a person's pose, which paints the person up on it (${rows.length} rows read; ${upOn.length} do); How living things change's four prompts as round one read them, planted, each caught, and seven near misses pass`,
     rows.length >= 5000 && upOn.length === 0 && old.every((t) => ON_FURNITURE.test(t)) && !near.some((t) => ON_FURNITURE.test(t)), upOn.join(', ')); }
+// Pass OO (round one's story reads of all three waves, ROS's S6, ROS2's S11 and ROS3's S10; fixer FS3): a check note never asks for a
+// person its prompt does not paint. In plain terms: each picture row has a prompt, which the painter is given, and a check note, which
+// the person checking the painting reads. Seven rows of wave C had a check that asked for somebody the prompt left out ("the mom behind
+// them, smiling" where the prompt said exactly two people at the table; "the nana's hands at the edge of the scene" where it said exactly
+// one boy; "the fruit seller only a pair of hands"), so a painting that did as it was told would have been turned down. So in every S and
+// P row that has a check note, each clause of the check that names a family member, a teacher, a helper or a seller (the mom, her grandpa, a teacher's) is read
+// against the prompt, which must name that person too, by the same word or as a woman or a man (a nana may be the prompt's grandma). A
+// clause that says somebody is not there (no, not, nobody, out of the picture, never, without) is left alone. The older rows that do it
+// wait by serial, a list that only falls. It reads people only: a thing a check asks for and a prompt leaves out (a pot of soup, a paper
+// bag) is still a reader's to find.
+{ const PEOPLE = { mom: 'woman', grandma: 'woman', grandmother: 'woman|grandma', nana: 'woman|grandma', aunt: 'woman', sister: '', dad: 'man', grandpa: 'man', grandfather: 'man|grandpa', uncle: 'man', brother: '', cousin: '', baby: '', teacher: 'woman|man', neighbor: 'woman|man', helper: '', seller: '' };
+  const UNPAINTED_WAITS = ['S1256', 'S3967', 'S4384'];
+  const NOT_THERE = /\bno\b|\bnot\b|\bnobody\b|\bnever\b|\bwithout\b|out of (?:the picture|view|sight)/;
+  const unpainted = (check, prompt) => check.split(';').map((c) => c.trim()).filter((c) => !NOT_THERE.test(c)).flatMap((c) => Object.keys(PEOPLE).filter((who) => new RegExp(`\\b(?:the|her|his|a|an) (?:[a-z]+ )?${who}(?:'s)?\\b`).test(c) && !new RegExp(`\\b(?:${who}${PEOPLE[who] ? '|' + PEOPLE[who] : ''})\\b`).test(prompt)).map((who) => `${who}: ${c.slice(0, 60)}`));
+  const rows = ledger.split('\n').map((l) => /^\| ([SP]\d+) \| [^|]* \| .*? \(check: (.*)\) \| ([^|]*) \|/.exec(l)).filter(Boolean).map((m) => [m[1], m[2], m[3]]);
+  const off = rows.filter(([, check, prompt]) => unpainted(check, prompt).length).map(([serial]) => serial); const fresh = off.filter((x) => !UNPAINTED_WAITS.includes(x)); const stale = UNPAINTED_WAITS.filter((x) => !off.includes(x));
+  // The plants: wave C's three clauses, each put back in its own row's check (caught), and near misses that pass: a person said not to
+  // be there, a nana whose prompt says grandma, and a person the prompt names.
+  const rowOf = (serial) => rows.find(([x]) => x === serial) || ['', '', '']; const withClause = (serial, clause) => unpainted(`${rowOf(serial)[1]}; ${clause}`, rowOf(serial)[2]).length;
+  const plants = [withClause('S4615', 'the mom behind them, smiling'), withClause('S4628', 'the nana\'s hands at the edge of the scene'), withClause('S4633', 'the fruit seller only a pair of hands at the edge of the stand')];
+  const nears = [withClause('S4628', 'no nana in this picture'), withClause('S4615', 'the mom out of the picture'), unpainted('his nana kneeling right beside him, smiling', 'his grandma, with white hair in a feathery crop'), withClause('S4615', 'the grandpa leaning in')];
+  ok(`no check note asks for a person its prompt does not paint but the ${UNPAINTED_WAITS.length} older rows that wait by serial, a list that only falls (${rows.length} story and painting rows read; wave C's three clauses planted, each caught; four near misses pass)`,
+    rows.length >= 1100 && fresh.length === 0 && stale.length === 0 && UNPAINTED_WAITS.length <= 3 && plants.every((n) => n === 1) && nears.every((n) => (Array.isArray(n) ? n.length : n) === 0), JSON.stringify({ fresh: fresh.map((x) => `${x} ${unpainted(rowOf(x)[1], rowOf(x)[2]).join(' / ')}`), stale, plants, nears })); }
+// Pass OO (round one's story reads, ROS2's S10 and ROS3's S9; fixer FS3): an unhappy face is never painted "cheerful and neat". In
+// plain terms: every prompt ends with a few words for the whole picture's feeling, and "cheerful" there fights a face the same prompt
+// asks to be sad, frowning or pink in the cheeks, so the painter smooths the feeling away. Such a beat ends "neat, colorful,
+// geometric, gentle and warm" (this file's mood rows above). Two rows came through in wave C and more in wave B, each found by a
+// reader, so every S and P prompt that still says "cheerful and" is read for an unhappy face's words. A puzzled or thinking face is not
+// read (eyebrows pinched, puzzled), since a puzzle is no sad beat. The older row that does it waits by serial.
+{ const UNHAPPY = /\b(?:sad|frown\w*|crying|tears|sobbing)\b|\beyebrows down\b|\bcheeks pink\b|\bchin wobbl\w*|\blip shak\w*/;
+  const SAD_CHEERFUL_WAITS = ['S4433'];
+  const sadCheerful = (prompt) => /\bcheerful and\b/.test(prompt) && UNHAPPY.test(prompt);
+  const rows = ledger.split('\n').map((l) => /^\| ([SP]\d+) \| [^|]* \| .*? \(check: .*\) \| ([^|]*) \|/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]]);
+  const off = rows.filter(([, prompt]) => sadCheerful(prompt)).map(([serial]) => serial); const fresh = off.filter((x) => !SAD_CHEERFUL_WAITS.includes(x)); const stale = SAD_CHEERFUL_WAITS.filter((x) => !off.includes(x));
+  // The plants: wave C's two rows with the endings round one read (caught), and near misses that pass: the rows as they stand, and a
+  // puzzled face that stays cheerful.
+  const promptOf = (serial) => (rows.find(([x]) => x === serial) || ['', ''])[1]; const asRead = (serial, mood) => promptOf(serial).replace('neat, colorful, geometric, gentle and warm.', `cheerful and neat, colorful, geometric, ${mood}.`);
+  const plants = [asRead('S4618', 'puzzled and thoughtful'), asRead('S4659', 'thoughtful and gentle')]; const nears = [promptOf('S4618'), promptOf('S4659'), promptOf('S4653')];
+  ok(`no picture prompt asks for an unhappy face and ends "cheerful and neat" but the ${SAD_CHEERFUL_WAITS.length} older row that waits by serial, a list that only falls (${rows.length} story and painting rows read; wave C's two rows as round one read them planted, each caught; three near misses pass)`,
+    rows.length >= 1100 && fresh.length === 0 && stale.length === 0 && SAD_CHEERFUL_WAITS.length <= 1 && plants.every((p) => p.includes('cheerful and neat') && sadCheerful(p)) && nears.every((p) => p.length > 100 && !sadCheerful(p)), JSON.stringify({ fresh, stale })); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

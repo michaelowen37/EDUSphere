@@ -17715,25 +17715,25 @@ function COUNTING_MODULES() { return [
       // Pass QQ (engineer KC7, reader KRB's row 12). In plain terms: pre-K 3 sorted balls, blocks, cans and cones by what they do; here each
       // gets its name from its parts, a box shows that flat sides mean sliding and not rolling, real things are named beside the drawn
       // solids, and the flat parts are traced, a circle, a square, a rectangle and a triangle.
-      paragraphs: ['Some shapes are flat, like a circle drawn on paper. Others are solid, things you can pick up and hold.', 'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with six flat square sides, so it stacks but does not roll. A can is a cylinder, which rolls on its side and stacks on its flat ends. An ice cream cone is shaped like a cone, with a point at one end and a flat circle at the other. A box has flat sides all around, so it slides and does not roll.', 'The flat parts of a solid are flat shapes. Trace around the end of a can and you draw a circle, and trace around a side of a block and you draw a square. The long front of a box is a rectangle, and the front of a tent is a triangle.'],
+      paragraphs: ['Some shapes are flat, like a circle drawn on paper. Others are solid, things you can pick up and hold.', 'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with six flat square sides, so it stacks but does not roll. A can is a cylinder, which rolls on its side and stacks on its flat ends. A cone has a point at one end and a flat circle at the other, and a play cone and a party hat are shaped like one. A box has flat sides all around, so it slides and does not roll.', 'The flat parts of a solid are flat shapes. Trace around the end of a can and you draw a circle, and trace around a side of a block and you draw a square. The long front of a box is a rectangle, and the front of a tent is a triangle.'],
       keyIdea: 'Solid shapes are things you can hold, like a sphere, a cube, a cylinder and a cone. Their flat parts are flat shapes.',
       example: { kind: 'solid', name: 'sphere', caption: 'A ball is a sphere.' },
       pictures: [{ serial: 'P23', alt: 'A circle drawn on paper beside a real ball', step: 0 }],
       script: [
         { say: 'A circle is flat, like a drawing on paper. A ball is a solid shape, a thing you can pick up and hold.', show: { kind: 'pair', a: { kind: 'shape', name: 'circle' }, b: { kind: 'solid', name: 'sphere' } } },
-        { say: 'This ball is a sphere. It is round all over, with no flat part, so it rolls every way and never stacks.', show: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' } } },
+        { say: 'This ball is a sphere. It is round all over, with no flat part, so it rolls every way and never stacks. A beach ball is a sphere too.', show: { kind: 'pair', a: { kind: 'real', show: ['ball', 'beachball'] }, b: { kind: 'solid', name: 'sphere' } } },
         { say: 'This block is a cube. Every side of it is a flat square, so it stacks and slides, but it does not roll.', show: { kind: 'pair', a: { kind: 'real', show: ['block'] }, b: { kind: 'solid', name: 'cube' } } },
         { say: 'This can is a cylinder. It has a curved side and two flat circles, one at each end. It rolls on its side, and it stacks on its end.', show: { kind: 'pair', a: { kind: 'real', show: ['can'] }, b: { kind: 'solid', name: 'cylinder' } } },
-        { say: 'An ice cream cone is shaped like a cone. A cone has a point at one end and a flat circle at the other. On its side, it rolls around in a circle.', show: { kind: 'solid', name: 'cone' } },
+        { say: 'This play cone is shaped like a cone. A cone has a point at one end and a flat circle at the other. On its side, it rolls around in a circle.', show: { kind: 'pair', a: { kind: 'real', show: ['playcone'] }, b: { kind: 'solid', name: 'cone' } } },
         { say: 'A box has flat sides all around, like a cube, so it slides and does not roll. Some of its sides are longer.', show: { kind: 'solid', name: 'box' } },
         { say: 'Can this shape roll? Look for a curved side. The cylinder has one, so yes, it rolls. The cube has flat sides only, so no, it slides.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'cube' } } },
-        { say: 'What solid shape is this party hat? It has a point at the top and a flat circle at the bottom, so it is a cone.', show: { kind: 'real', show: ['hat'] } },
+        { say: 'What solid shape is this party hat? It has a point at the top and a round edge at the bottom, so it is shaped like a cone.', show: { kind: 'real', show: ['hat'] } },
         { say: 'Which thing is a cylinder, the drum or the present? The drum. It has two flat round ends. The present has flat square sides, so it is a cube.', show: { kind: 'real', show: ['drum', 'present'] } },
         { say: 'Is this shape flat or solid? You can pick up a cube and hold it, so it is solid. A square is like a drawing on paper, so it is flat.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'shape', name: 'square' } } },
         { say: 'Solid shapes have flat parts. Trace around the flat end of a can and you draw a circle.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'Trace around one flat side of a block. What flat shape do you draw? You draw a square.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'shape', name: 'square' } } },
         { say: 'Trace around the long front of a box and you draw a rectangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'box' }, b: { kind: 'shape', name: 'rectangle' } } },
-        { say: 'This solid shape looks like a tent, and grown-ups call it a prism. Trace around its front and you draw a triangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'prism' }, b: { kind: 'shape', name: 'triangle' } } },
+        { say: 'This solid shape looks like a tent, and grown-ups call it a triangular prism. Trace around its front and you draw a triangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'prism' }, b: { kind: 'shape', name: 'triangle' } } },
         { say: 'Here is a riddle. I roll on my side, and I stack on my end. Which solid shape am I? A cylinder!', show: { kind: 'solid', name: 'cylinder' } },
         { say: 'Now you try with a grown-up. Find a can and a box, and see which one rolls. Then trace around the end of the can.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'box' } } },
       ],
@@ -55616,21 +55616,28 @@ Object.assign(GENERATORS, {
 // Solid shapes. A choice 'solid:cube' is a picture the screen draws, and 'real:drum' a real thing (OM4_THINGS). Rebuilt (pass QQ, engineer
 // KC7, reader KRB's row 12). In plain terms: pre-K 3's Balls, blocks, cans and cones asks which things roll, stack or have the same shape;
 // here a child gives each solid its name from what it has, says which part of it makes it roll or slide, and finds the flat shapes that are
-// its parts. QQ7_SOLIDS holds, for each solid, what it has (has, for a wrong name), what a thing of that shape shows (shown), what it is
-// called when held (thing), whether it rolls, and why (rolls). The box, which slides as a cube does, makes No as common as Yes.
+// its parts. QQ7_SOLIDS holds, for each solid, what it has (has, for a wrong name), what it is called when held (thing), what a real thing of
+// that shape is told by (seen: a party hat is open below, so it has no flat circle), whether it rolls, and why. The box, which slides as a cube does, makes No as common as Yes.
 const QQ7_SOLIDS = {
-  sphere: { thing: 'ball', has: 'is round all over', shown: 'is round all over', look: 'It is round all over, with no flat part.', roll: true, why: 'A ball is round all over, so it rolls every way.' },
-  cube: { thing: 'block', has: 'has flat sides only', shown: 'has flat square sides', look: 'Every side of it is a flat square.', roll: false, why: 'A block has flat sides only, so it slides and does not roll.' },
-  cylinder: { thing: 'can', has: 'has two flat round ends', shown: 'has a curved side and no point', look: 'It has a curved side and two flat circles, one at each end.', roll: true, why: 'A can has a curved side, so it rolls when it lies down.' },
-  cone: { thing: 'cone', has: 'has a point', shown: 'has a point at one end', look: 'It has a point at one end and a flat circle at the other.', roll: true, why: 'A cone has a curved side, so it rolls around in a circle.' },
-  box: { thing: 'box', has: 'has flat sides only', shown: 'has flat sides', look: 'It has flat sides all around.', roll: false, why: 'A box has flat sides only, so it slides and does not roll.' },
+  sphere: { thing: 'ball', has: 'is round all over', seen: 'is round all over, so it is a sphere', look: 'It is round all over, with no flat part.', roll: true, why: 'A ball is round all over, so it rolls every way.' },
+  cube: { thing: 'block', has: 'has flat sides only', seen: 'has flat square sides, so it is a cube', look: 'Every side of it is a flat square.', roll: false, why: 'A block has flat sides only, so it slides and does not roll.' },
+  cylinder: { thing: 'can', has: 'has two flat round ends', seen: 'has a curved side and two flat round ends, so it is a cylinder', look: 'It has a curved side and two flat circles, one at each end.', roll: true, why: 'A can has a curved side, so it rolls when it lies down.' },
+  cone: { thing: 'cone', has: 'has a point', seen: 'comes to a point, and its other end is round, so it is shaped like a cone', look: 'It has a point at one end and a flat circle at the other.', roll: true, why: 'A cone has a curved side, so it rolls around in a circle.' },
+  box: { thing: 'box', has: 'has flat sides only', seen: 'has flat sides', look: 'It has flat sides all around.', roll: false, why: 'A box has flat sides only, so it slides and does not roll.' },
 };
 const QQ7_ROUND = ['sphere', 'cube', 'cylinder', 'cone'];   // the four solids K.6B names; the box is asked only where its name is not
 const qq7Three = (rng, name) => shuffle(rng, [name, ...shuffle(rng, QQ7_ROUND.filter((x) => x !== name)).slice(0, 2)]);
 // The things of one shape. A play cone is never named in a question that asks for the name cone, since its own name says it.
 const qq7Thing = (rng, name, said = false) => pick(rng, Object.keys(OM4_THINGS).filter((t) => OM4_THINGS[t].solid === name && !(said && t === 'playcone')));
-// Why the solid w is not the one shown (s): what w has, and what the one shown has.
-const qq7NotSolid = (w, s, who) => `${QQ7_SOLIDS[w].has}, and ${who} ${QQ7_SOLIDS[s].shown}.`;
+// Why the solid w is not the one shown (s): what w has, and the part of the one shown that w does not have, picked by the pair (pass QQ's fix
+// round, RQ3's S9: a can told from a ball by its curved side, which a ball has too, told nothing). QQ7_APART reads [the one shown][the wrong one].
+const QQ7_APART = {
+  sphere: { cube: 'is round all over', cylinder: 'has no flat end', cone: 'has no point' },
+  cube: { sphere: 'has flat square sides', cylinder: 'has flat square sides', cone: 'has flat square sides' },
+  cylinder: { sphere: 'has two flat ends', cube: 'has a curved side', cone: 'has no point' },
+  cone: { sphere: 'has a point', cube: 'has a curved side', cylinder: 'has a point at one end' },
+};
+const qq7NotSolid = (w, s, who) => `${QQ7_SOLIDS[w].has}, and ${who} ${QQ7_APART[s][w]}.`;
 // The flat parts of solids (K.6C). Each row: the picture, the words for its flat part, the flat shape a pencil draws around it, and its weight,
 // so a circle, a square, and a rectangle or a triangle come about as often. No row offers a square beside a rectangle.
 const QQ7_FACES = [
@@ -55662,25 +55669,27 @@ Object.assign(GENERATORS, {
       explain: `This is a ${name}. ${QQ7_SOLIDS[name].look}`, visual: { kind: 'solid', name }, explainVisual: null,
       whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7NotSolid(w, name, 'this shape') })), alsoRight: [] };
   },
-  // Which thing is a cylinder? Three real things of three shapes, so the name is found in the world and not on one drawing.
+  // Which thing is a cylinder? Three real things of three shapes, so the name is found in the world and not on one drawing. A reason tells the
+  // tapped thing's parts and never its solid's name, which a later card may ask; and a thing's card is about the thing (qq7 thing), not its solid, so
+  // a round for a child who missed the lesson still asks for names (pass QQ's fix round, RQ3's S10 and C9).
   'kd-tap-solid': (rng) => {
     const name = pick(rng, QQ7_ROUND); const tiles = qq7Three(rng, name).map((x) => [`real:${qq7Thing(rng, x)}`, x]); const answer = tiles.find(([, x]) => x === name)[0];
-    return { type: 'choice', story: null, prompt: `Which thing is a ${name}?`, choices: tiles.map(([t]) => t), answer, aboutWords: [`qq7 solid ${name}`],
-      explain: `${capFirst(om4Said(answer))}. It ${QQ7_SOLIDS[name].shown}, so it is a ${name}.`, visual: null, explainVisual: null,
-      whyNot: Object.fromEntries(tiles.filter(([, x]) => x !== name).map(([t, x]) => [t, { name: capFirst(om4Said(t)), why: `${QQ7_SOLIDS[x].shown}, so it is a ${x}, not a ${name}.` }])), alsoRight: [] };
+    return { type: 'choice', story: null, prompt: `Which thing is a ${name}?`, choices: tiles.map(([t]) => t), answer, aboutWords: [`qq7 thing ${answer.slice(5)}`],
+      explain: `${capFirst(om4Said(answer))}. It ${QQ7_SOLIDS[name].seen}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(tiles.filter(([, x]) => x !== name).map(([t, x]) => [t, { name: capFirst(om4Said(t)), why: qq7NotSolid(x, name, `a ${name}`) }])), alsoRight: [] };
   },
   // What solid shape is this drum? The real thing drawn and named, and three names.
   'kd-real-thing': (rng) => {
     const name = pick(rng, QQ7_ROUND); const t = qq7Thing(rng, name, true); const choices = qq7Three(rng, name);
-    return { type: 'choice', story: null, prompt: `What solid shape is this ${om4Name(t)}?`, choices, answer: name, aboutWords: [`qq7 solid ${name}`],
-      explain: `This ${om4Name(t)} is a ${name}. ${QQ7_SOLIDS[name].look}`, visual: { kind: 'real', show: [t] }, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `What solid shape is this ${om4Name(t)}?`, choices, answer: name, aboutWords: [`qq7 thing ${t}`],
+      explain: `This ${om4Name(t)} ${QQ7_SOLIDS[name].seen}.`, visual: { kind: 'real', show: [t] }, explainVisual: null,
       whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7NotSolid(w, name, `this ${om4Name(t)}`) })), alsoRight: [] };
   },
   'kd-flat-or-solid': (rng) => {
     const solid = rng() < 0.5; const name = pick(rng, solid ? Object.keys(QQ7_SOLIDS) : QQ7_FLAT); const thing = solid ? QQ7_SOLIDS[name].thing : name; const answer = solid ? 'Solid' : 'Flat'; const wrong = solid ? 'Flat' : 'Solid';
     return { type: 'choice', story: null, prompt: 'Is this shape flat or solid?', choices: shuffle(rng, ['Flat', 'Solid']), answer, aboutWords: [`qq7 flat ${name}`],
       explain: solid ? `Solid. A ${thing} is a thing you can pick up and hold.` : `Flat. A ${thing} is like a drawing on paper.`, visual: { kind: solid ? 'solid' : 'shape', name }, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: solid ? `would mean a drawing on paper, and a ${thing} is a thing you can hold.` : `would mean a thing you can pick up and hold, and a ${thing} is like a drawing on paper.` } }, alsoRight: [] };
+      whyNot: { [wrong]: { name: wrong, why: solid ? `would mean a drawing on paper, and a ${thing} is a thing you can hold.` : `would mean a thing you can hold, and a ${thing} is like a drawing on paper.` } }, alsoRight: [] };
   },
   // Can this shape roll? A sphere, a cylinder or a cone half the time, and a cube or a box half the time; each reason is the part that decides it.
   'kd-rolls': (rng) => {

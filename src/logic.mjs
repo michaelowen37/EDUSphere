@@ -60234,7 +60234,9 @@ Object.assign(GENERATORS, {
       answer: String(a), others: [...near, whole].map(String), about: qq4Key(n), explain: `${oe1Num(a)}. Ten and ${oe1Word(a)} make ${oe1Word(n)}.`,
       note: (c) => { const w = Number(c); return { name: oe1Num(w), why: w === n ? 'is all of them. Take the ten away, and see what is left.' : w > 10 ? 'has a ten in it too. We want only the ones past the ten.' : `would make ${oe1Word(w + 10)}, not ${oe1Word(n)}.` }; } }); },
   // Eleven to twenty: a ten and some more put together. The wrong numbers are the ones each mistake would give, for the answer's own number of
-  // loose ones or the near number's: a near number, the loose ones alone (six for sixteen), and that many tens (sixty for sixteen).
+  // loose ones or the near number's: a near number, the loose ones alone (six for sixteen), and that many tens (sixty for sixteen). What it gives
+  // away: one button is always under ten, one always over nineteen, and two start with a one, so a child who knows only that a ten and some more
+  // start with a one is right half the time, and has to know which of the two the loose ones make (the code read's T1).
   'et-make': (rng) => { const n = randInt(rng, 11, 19); const a = n - 10; const near = qq4Beside(rng, n, 11, 19); const alone = pick(rng, [a, near - 10]); const t = pick(rng, [a, near - 10]); const tens = Math.max(t, 2) * 10; const more = oe1Word(a);
     return qq4Ask(rng, { story: rng() < 0.5 ? `Here is a full ten, and ${more} more ${a === 1 ? 'is' : 'are'} coming.` : `Put a full ten and ${more} more together.`, prompt: 'What number do they make?', visual: { kind: 'teens', show: 'frame.10' },
       answer: String(n), others: [near, alone, tens].map(String), about: qq4Key(n), explain: `${oe1Num(n)}. Ten and ${more} make ${oe1Word(n)}.`,

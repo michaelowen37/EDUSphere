@@ -5233,11 +5233,11 @@ const pp1uiDraw = (t, n, e) => { const P = PP1UI_PAINTS[n] || PP1UI_PAINTS[0]; c
   if (t === 'flat') return <g {...g}><path data-pp1="flat" d="M4 74 Q4 66 50 66 Q96 66 96 74 L96 82 Q96 91 50 91 Q4 91 4 82 Z" fill={P.c} /><path d="M14 74 Q50 68 86 74" {...round} stroke={P.lite} strokeWidth="4" /></g>;
   if (t === 'sun' || t === 'smear') return <g>{pp1uiSheet(e)}<g data-pp1={t}>{Array.from({ length: 8 }, (_, i) => { const a = (Math.PI * i) / 4; return <path key={i} d={`M${(44 + 22 * Math.cos(a)).toFixed(1)} ${(48 + 22 * Math.sin(a)).toFixed(1)} L${(44 + 31 * Math.cos(a)).toFixed(1)} ${(48 + 31 * Math.sin(a)).toFixed(1)}`} stroke={U.sunDeep} strokeWidth="5" strokeLinecap="round" />; })}<circle cx="44" cy="48" r="16" fill={U.sun} stroke={U.sunDeep} strokeWidth="3" />
     {t === 'smear' ? <g><path d="M46 34 Q70 30 92 42 L92 72 Q70 60 46 62 Z" fill={U.sun} stroke={U.sunDeep} strokeWidth="2.4" strokeLinejoin="round" /><path d="M48 42 Q70 40 90 50 M48 49 Q70 48 90 58 M48 56 Q70 55 90 66" {...round} stroke={U.sunDeep} strokeWidth="2.6" /></g> : null}</g></g>;
-  // The other materials.
+  // The other materials. The torn paper is three pieces in three colors, since it makes an orange cat, a green hill and a blue cloud.
   if (t === 'leaf') return pp1uiLeaf(e);
   if (t === 'fish') return pp1uiFish(e);
   if (t === 'star') return pp1uiStar(e);
-  if (t === 'torn') return <g>{pp1uiTorn([[8, 14], [52, 8], [58, 46], [14, 54]], U.torn, e, 'a')}{pp1uiTorn([[50, 40], [92, 34], [94, 74], [56, 78]], U.torn, e, 'b')}{pp1uiTorn([[10, 60], [46, 62], [44, 92], [12, 90]], U.torn, e, 'c')}</g>;
+  if (t === 'torn') return <g>{pp1uiTorn([[8, 14], [52, 8], [58, 46], [14, 54]], U.tornCat, e, 'a')}{pp1uiTorn([[50, 40], [92, 34], [94, 74], [56, 78]], U.torn, e, 'b')}{pp1uiTorn([[10, 60], [46, 62], [44, 92], [12, 90]], U.tornSky, e, 'c')}</g>;
   if (t === 'scarf') return pp1uiScarf(12, 88, 30, 42, [U.scarf, U.scarfDeep, U.scarfLite], e);
   if (t === 'card') return <g {...g}><path d="M10 34 L56 28 L62 74 L16 80 Z" fill={U.card} /><path d="M16 80 L62 74 L63 81 L17 87 Z" fill={U.cardIn} strokeWidth="2" /><path d="M52 90 L94 84 L68 46 Z" fill={U.cardIn} /></g>;
   if (t === 'block') return pp1uiBlock(12, 90, 58, e, 'b', 3);

@@ -11456,6 +11456,321 @@ STORIES['look-it-up-together'] = {
   ],
 };
 // End of pass PP (writer WB).
+// Pass PP (writer WC). Over the green snake (run-jump-climb): bend your knees to jump, and bend them again to land,
+// since bent knees make a soft landing, the lesson's idea in a new scene (the lesson's own children are Eshe and Rafe).
+// Nando works it out from his own stiff legs; his aunt asks one question and waits. Cares: flat grass, a dry hose lying
+// on the ground, his aunt on the back step close by in every picture; nobody climbs or rides here. Nando is a one-off of
+// this story, and his aunt has no name.
+STORIES['run-jump-climb'] = {
+  about: 'a garden hose that is a long green snake, two hard landings, and the knees that make a jump soft',
+  more: [{ serial: 'S4733', after: 1, alt: 'The boy landing on the grass with his legs straight and stiff and his eyes wide, the hose behind his feet, his aunt watching from the step' }, { serial: 'S4734', after: 3, alt: 'His aunt leaning forward on the back step with her hands open, asking, the boy rubbing his knees beside the hose' }, { serial: 'S4735', after: 5, alt: 'The boy crouching with his knees bent way down low and his arms back, ready to jump over the hose, his aunt watching' }, { serial: 'S4736', after: 6, alt: 'The boy landing on both feet on the far side of the hose with his knees bent, smiling, his aunt smiling on the step' }],
+  title: 'Over the green snake', art: 'S4732', cast: [],
+  alt: 'A small boy standing on the grass beside a long green garden hose that lies in a wiggly line, his aunt sitting on the back step',
+  words: [
+    'The garden hose lay across the grass like a long green snake. Nando wanted to jump right over it, with both feet.',
+    'He stood as straight as a stick, and he jumped. Thump! His feet hit the ground hard, and the bump went right up to his teeth.',
+    'Nando jumped back over with his legs straight again. Thump! That landing was hard too, and he rubbed his knees.',
+    'His aunt sat close by on the back step. That was a big thump, she said. What could you try?',
+    'Nando looked down at his legs, which had been as stiff as two sticks. What if they were bendy?',
+    'So he bent his knees, way down low, to get ready. Then he jumped, and both feet went up in the air!',
+    'He landed on both feet, and this time he bent his knees again. No thump at all, and his landing was soft!',
+    'Bendy knees! shouted Nando. I bend them before I jump, and I bend them again when I land!',
+    'His aunt clapped, and Nando jumped over the green snake again.',
+    'Bend your knees to jump, and bend your knees again to land. Bent knees make a soft landing.',
+  ],
+  audio: [
+    '[warmly] The garden hose lay across the grass like a long green snake. [calmly] Nando wanted to jump right over it, with both feet.',
+    '[calmly] He stood as straight as a stick, and he jumped. [a heavy thump] Thump! [surprised] His feet hit the ground hard, and the bump went right up to his teeth.',
+    '[calmly] Nando jumped back over with his legs straight again. Thump! [gently] That landing was hard too, and he rubbed his knees.',
+    '[calmly] His aunt sat close by on the back step. [in a low, easy voice, kindly] That was a big thump, she said. What could you try?',
+    '[pause] [slowly] Nando looked down at his legs, which had been as stiff as two sticks. [curious] What if they were bendy?',
+    '[calmly] So he bent his knees, way down low, to get ready. [cheerful] Then he jumped, and both feet went up in the air!',
+    '[calmly] He landed on both feet, and this time he bent his knees again. [delighted] No thump at all, and his landing was soft!',
+    '[in a big, bouncy voice, joyful] Bendy knees! shouted Nando. I bend them before I jump, and I bend them again when I land!',
+    '[warmly] His aunt clapped, and Nando jumped over the green snake again.',
+    '[slowly, warmly] Bend your knees to jump, and bend your knees again to land. Bent knees make a soft landing.',
+  ],
+};
+// Pass PP (writer WC). The tall, tall robot (balance-and-hop): what touches the ground is the base, and a wide base is
+// harder to tip over, for a body and for a thing, the lesson's idea in a new scene (the lesson's own children are Viggo
+// and Ottilie). Gwendolyn finds it in her own two feet and carries it to her boxes herself; her mom only helps with the
+// tape. The word base waits for the moral, where the lesson's own line gives it. Cares: one foot lifted from a rug for a
+// moment, her mom beside her, plain boxes on a low table. Gwendolyn is a one-off of this story.
+STORIES['balance-and-hop'] = {
+  about: 'a box robot whose tall body keeps tipping over, a wobble on one foot, and two feet wide apart on the rug',
+  more: [{ serial: 'S4738', after: 1, alt: 'The long, thin box tipping over on the table, the girl with both hands up and her mouth open, her mom beside her' }, { serial: 'S4739', after: 4, alt: 'The girl standing on the rug with her feet wide apart, looking down at them, her mom watching from beside the table' }, { serial: 'S4740', after: 6, alt: 'The girl holding the long, thin box on top of a wide, flat box while her mom tapes the two together' }, { serial: 'S4741', after: 7, alt: 'The girl pushing the tall box robot with one finger as it stands on its wide, flat box, her mom smiling' }],
+  title: 'The tall, tall robot', art: 'S4737', cast: [],
+  alt: 'A small girl standing a long, thin cardboard box up on its end on a low table, her mom sitting beside her with a roll of tape',
+  words: [
+    'Gwendolyn and Mom were building a robot out of boxes. For its body, Gwendolyn stood a long, thin box up on its end.',
+    'Over it went! She stood it up again, but one little bump of the table tipped it over.',
+    'Maybe I let go too fast, she said. This time she took her hands away slowly, slowly, and it fell anyway.',
+    'Gwendolyn stood up to stretch, and she lifted one foot off the floor. She wobbled! Her foot came down fast, far out to the side.',
+    'Now she did not wobble at all. She looked down at her two feet, wide apart on the rug.',
+    'Mom, look! she said. When my feet are wide apart, I do not tip. My robot needs wide feet too!',
+    'So she found a wide, flat box, and Mom helped her tape the robot on top of it. Then she gave her robot a little push.',
+    'It did not tip over. She pushed it once more, just to be sure, and the robot stood tall.',
+    'What touches the ground is called the base. A wide base is harder to tip over.',
+  ],
+  audio: [
+    '[warmly] Gwendolyn and Mom were building a robot out of boxes. [calmly] For its body, Gwendolyn stood a long, thin box up on its end.',
+    '[surprised] Over it went! [calmly] She stood it up again, but one little bump of the table tipped it over.',
+    '[in a clear, careful voice, thoughtful] Maybe I let go too fast, she said. [slowly] This time she took her hands away slowly, slowly, [calmly] and it fell anyway.',
+    '[calmly] Gwendolyn stood up to stretch, and she lifted one foot off the floor. [surprised] She wobbled! [calmly] Her foot came down fast, far out to the side.',
+    '[pause] [slowly] Now she did not wobble at all. She looked down at her two feet, wide apart on the rug.',
+    '[in a clear, careful voice, excited] Mom, look! she said. When my feet are wide apart, I do not tip. [in a clear, careful voice, delighted] My robot needs wide feet too!',
+    '[calmly] So she found a wide, flat box, and Mom helped her tape the robot on top of it. [curious] Then she gave her robot a little push.',
+    '[cheerful] It did not tip over. [warmly] She pushed it once more, just to be sure, and the robot stood tall.',
+    '[slowly, warmly] What touches the ground is called the base. A wide base is harder to tip over.',
+  ],
+};
+// Pass PP (writer WC). Grandma's good morning moves (move-in-order): watch first, to the very end, say the moves and
+// then do them in the same order, and a mix-up is all right, the lesson's idea in a new scene (the lesson's own child is
+// Danika, with her mom). Pilar finds out herself that her hands were too busy for her eyes, and it is her grandma who
+// mixes up the order at the end, met kindly. The moves are four of the lesson's five, each the same on both sides of the
+// body. Pilar is a one-off of this story.
+STORIES['move-in-order'] = {
+  about: 'a grandma\'s two good morning moves, a girl in too much of a hurry to see the second one, and what her hands do while she watches',
+  more: [{ serial: 'S4743', after: 1, alt: 'The grandma with both arms up high and the girl throwing her arms up high too, as fast as she can' }, { serial: 'S4744', after: 3, alt: 'The girl flopped down on the kitchen rug with her chin in her hands, her grandma bending down beside her with a kind face' }, { serial: 'S4745', after: 4, alt: 'The girl standing with her hands tucked under her arms, watching her grandma closely' }, { serial: 'S4746', after: 6, alt: 'The girl giving herself a big, tight hug with a smile, her grandma clapping beside her' }],
+  title: 'Grandma\'s good morning moves', art: 'S4742', cast: [],
+  alt: 'A small girl looking up at her grandma, who stretches with her hands on her hips in a bright kitchen in the morning',
+  words: [
+    'Every morning, Grandma did her two good morning moves in the kitchen. Today Pilar wanted to do them right along with her.',
+    'Grandma put her arms up high. Pilar put her arms up high too, as fast as she could!',
+    'But Grandma had already done her next move, and Pilar had missed it. What came after arms up high? She did not know.',
+    'They tried again, and Pilar went even faster. She missed it again, and she flopped down on the rug.',
+    'Pilar looked at her busy hands. She tucked them under her arms to keep them still, and this time she only watched.',
+    'Grandma put her arms up high. Next she gave herself a big hug, and then she stopped.',
+    'Up, and then hug! said Pilar. She put her arms up high, and she hugged herself tight.',
+    'Now you go first, said Grandma. So Pilar touched her toes and put her hands on her head, and Grandma mixed them up.',
+    'That is all right, Grandma, said Pilar. Watch me one more time!',
+    'First watch, and then do! We do the same moves in the same order.',
+  ],
+  audio: [
+    '[warmly] Every morning, Grandma did her two good morning moves in the kitchen. [calmly] Today Pilar wanted to do them right along with her.',
+    '[calmly] Grandma put her arms up high. [cheerful] Pilar put her arms up high too, as fast as she could!',
+    '[calmly] But Grandma had already done her next move, and Pilar had missed it. [puzzled] What came after arms up high? She did not know.',
+    '[calmly] They tried again, and Pilar went even faster. [gently] She missed it again, and she flopped down on the rug.',
+    '[pause] [slowly] Pilar looked at her busy hands. [calmly] She tucked them under her arms to keep them still, and this time she only watched.',
+    '[calmly] Grandma put her arms up high. [slowly] Next she gave herself a big hug, and then she stopped.',
+    '[in a small, sunny voice, delighted] Up, and then hug! said Pilar. [calmly] She put her arms up high, and she hugged herself tight.',
+    '[in a bright, crackly voice, cheerful] Now you go first, said Grandma. [calmly] So Pilar touched her toes and put her hands on her head, [playful] and Grandma mixed them up.',
+    '[in a small, sunny voice, kindly] That is all right, Grandma, said Pilar. Watch me one more time!',
+    '[slowly, warmly] First watch, and then do! We do the same moves in the same order.',
+  ],
+};
+// Pass PP (writer WC). The star stamp (one-move-then-the-next): each move gets the next one ready, what happened tells
+// which move was missed, and some moves are slow, the lesson's idea in a new job (the lesson's own child is Tobias, with
+// a ball, a coat and a cup of water). The job here is a stamp: ink, press, and lift slowly. Florian reads the white
+// paper and the smear himself; his mom asks one question. Worked out before it stood: a dry stamp leaves no mark, and a
+// stamp that slides as it lifts leaves a smear. Cares: a chunky stamp bigger than his hand and a washable ink pad at a
+// low table, his mom right there. Florian is a one-off of this story.
+STORIES['one-move-then-the-next'] = {
+  about: 'a new star stamp, a paper that stays white, a long red smear, and what each of them tells a boy',
+  more: [{ serial: 'S4748', after: 1, alt: 'The boy holding the stamp up and staring at the white paper, which is still clean and white, his mom looking over' }, { serial: 'S4749', after: 4, alt: 'The boy turning the stamp over to look at its dry bottom, his eyebrows up, his mom smiling from the sofa' }, { serial: 'S4750', after: 5, alt: 'The boy looking at a long red smear on his paper, the stamp in his hand and the red ink pad beside him, his mom watching from the sofa' }, { serial: 'S4751', after: 7, alt: 'The boy holding up his paper with one bright red star in the middle, his mom clapping' }],
+  title: 'The star stamp', art: 'S4747', cast: [],
+  alt: 'A small boy at a low table with a star stamp in his hand, a red ink pad and a sheet of white paper in front of him, his mom on the sofa',
+  words: [
+    'Florian had a new star stamp, a red ink pad and a sheet of paper. He wanted a big red star for the door of his room.',
+    'He pressed the stamp hard on the paper, and he lifted it up. No star! The paper was as white as before.',
+    'Florian pressed harder, with both hands. He lifted the stamp, and there was still no star.',
+    'Mom looked over from the sofa. What does the paper tell you? she asked.',
+    'Florian looked at the white paper, and then he turned the stamp over. It was dry! I missed a move, he said, because the ink comes first.',
+    'So he pressed the stamp on the ink pad, and he pressed it on the paper. But his hand slid when he lifted it, and he got a long red smear.',
+    'The smear tells me too, said Florian. I have to lift it straight up, and I have to go slowly.',
+    'Ink, press, and lift slowly. This time, a bright red star sat in the middle of the paper!',
+    'Florian and Mom taped the star to his door.',
+    'One move gets the next one ready, so we do the moves in order.',
+  ],
+  audio: [
+    '[warmly] Florian had a new star stamp, a red ink pad and a sheet of paper. [calmly] He wanted a big red star for the door of his room.',
+    '[calmly] He pressed the stamp hard on the paper, and he lifted it up. [surprised] No star! The paper was as white as before.',
+    '[calmly] Florian pressed harder, with both hands. [puzzled] He lifted the stamp, and there was still no star.',
+    '[calmly] Mom looked over from the sofa. [in a soft, steady voice, curious] What does the paper tell you? she asked.',
+    '[pause] [slowly] Florian looked at the white paper, and then he turned the stamp over. [surprised] It was dry! [in a light, eager voice, thoughtful] I missed a move, he said, because the ink comes first.',
+    '[calmly] So he pressed the stamp on the ink pad, and he pressed it on the paper. [gently] But his hand slid when he lifted it, and he got a long red smear.',
+    '[in a light, eager voice, thoughtful] The smear tells me too, said Florian. I have to lift it straight up, and I have to go slowly.',
+    '[slowly] Ink, press, and lift slowly. [delighted] This time, a bright red star sat in the middle of the paper!',
+    '[warmly] Florian and Mom taped the star to his door.',
+    '[slowly, warmly] One move gets the next one ready, so we do the moves in order.',
+  ],
+};
+// Pass PP (writer WC). Rumble, rumble (food-that-helps-me-grow): a body tells what it needs with no words, a rumbly
+// tummy for food, wiggly legs for moving and a dry mouth for water, the lesson's idea in a new scene (the lesson's own
+// child is Kiran, with his grandma). Jacinta reads all three herself. That nothing is fun on an empty tummy is only what
+// happens to her, never said as a fact. Cares: rice and beans cooked soft and a drink of water, no food called good or
+// bad, nothing on a choking list, and nothing said of anybody's size. Jacinta is a one-off of this story.
+STORIES['food-that-helps-me-grow'] = {
+  about: 'a day when nothing is fun, a rumble that is not a truck, and a girl who works out what her body is telling her',
+  more: [{ serial: 'S4753', after: 1, alt: 'The girl standing at a low window and looking out, one hand on the glass, her dad behind her at the counter' }, { serial: 'S4754', after: 3, alt: 'The girl with both hands on her tummy, looking up at her dad with wide eyes' }, { serial: 'S4755', after: 4, alt: 'The girl eating rice and soft beans from a bowl with a spoon, her dad sitting beside her' }, { serial: 'S4756', after: 7, alt: 'The girl and her dad dancing in the kitchen with their arms up, both laughing' }],
+  title: 'Rumble, rumble', art: 'S4752', cast: [],
+  alt: 'A small girl at a kitchen table pushing a big wooden puzzle away with both hands, her toy bear and some big blocks beside her, her dad at the counter',
+  words: [
+    'Jacinta pushed her puzzle away. Nothing was fun today, not the puzzle, not the blocks and not even her bear.',
+    'Rumble, rumble. What was that? Jacinta looked out the window for a big truck, but the street was empty.',
+    'Rumble, rumble! She put both hands on her tummy, and she felt it rumble under them.',
+    'Dad, it is my tummy! she said. It feels empty, and it is telling me something. I am hungry!',
+    'So Dad warmed some rice and soft beans, and Jacinta ate them all up. Her tummy grew quiet, and the puzzle was fun again.',
+    'After a long while, her legs began to feel wiggly. They kicked under the table, and they would not hold still.',
+    'Jacinta laughed. Now my legs are telling me something, she said. They say, let\'s move!',
+    'Dad put on some music, and the two of them danced all around the kitchen.',
+    'Soon Jacinta stopped to catch her breath. My mouth feels dry, she said. Water, please, Dad!',
+    'Listen to your body, because it tells you what it needs!',
+  ],
+  audio: [
+    '[gently] Jacinta pushed her puzzle away. [calmly] Nothing was fun today, not the puzzle, not the blocks and not even her bear.',
+    '[a low tummy rumble] Rumble, rumble. [curious] What was that? [calmly] Jacinta looked out the window for a big truck, but the street was empty.',
+    '[playful] Rumble, rumble! [calmly] She put both hands on her tummy, and she felt it rumble under them.',
+    '[pause] [in a small, husky voice, surprised] Dad, it is my tummy! she said. It feels empty, and it is telling me something. [in a small, husky voice, sure of herself] I am hungry!',
+    '[calmly] So Dad warmed some rice and soft beans, and Jacinta ate them all up. [warmly] Her tummy grew quiet, and the puzzle was fun again.',
+    '[calmly] After a long while, her legs began to feel wiggly. [playful] They kicked under the table, and they would not hold still.',
+    '[calmly] Jacinta laughed. [in a small, husky voice, delighted] Now my legs are telling me something, she said. They say, let\'s move!',
+    '[cheerful] Dad put on some music, and the two of them danced all around the kitchen.',
+    '[calmly] Soon Jacinta stopped to catch her breath. [in a small, husky voice, thoughtful] My mouth feels dry, she said. Water, please, Dad!',
+    '[slowly, warmly] Listen to your body, because it tells you what it needs!',
+  ],
+};
+// Pass PP (writer WC). Lazaro's lunch box (good-food-and-moving): each kind of food has one big job, a lunch of many
+// kinds does more jobs than a lunch of one kind, and a heart that beats fast when we move gets strong, the lesson's idea
+// in a new scene (the lesson's own child is Jolie, with her dad). Lazaro counts the jobs himself: bread and rice are one
+// job, and an orange, an egg and yogurt bring three more, so four. His grandma says the one fact about the heart, and
+// the lesson's own line ends the story. Cares: no food is called bad and the bread stays in the box, the orange is cut
+// up small by his grandma, no nut, his grandma beside him at the park, and water after play. Lazaro is a one-off of this
+// story.
+STORIES['good-food-and-moving'] = {
+  about: 'a lunch box of bread, rice and more bread, a scrape on a knee, and a heart that thumps after a run in the park',
+  more: [{ serial: 'S4758', after: 1, alt: 'His grandma bending to peek inside the lunch box, the boy holding its lid and looking up at her' }, { serial: 'S4759', after: 3, alt: 'The boy looking down at a small scrape on his knee and pointing at it with one finger, his grandma beside him' }, { serial: 'S4760', after: 4, alt: 'The boy setting a little tub of orange pieces into the lunch box beside an egg, a cup of yogurt, bread and rice, his grandma smiling' }, { serial: 'S4761', after: 7, alt: 'The boy standing on the grass in the park with one hand on his chest and his eyes wide, a ball at his feet, his grandma beside him' }],
+  title: 'Lazaro\'s lunch box', art: 'S4757', cast: [],
+  alt: 'A small boy at a kitchen table putting a slice of bread into an open lunch box that has bread and rice in it, his grandma beside him',
+  words: [
+    'Lazaro was packing his own lunch for the park. He put in bread, then rice, and then more bread, and he shut the lid.',
+    'Grandma peeked inside. That looks tasty, she said. What big jobs will your lunch do?',
+    'Bread gives me energy to run, said Lazaro, and rice gives me energy too. He stopped. That was one big job, over and over!',
+    'He looked down at the scrape on his knee. My lunch has nothing to help my scrape heal, he said.',
+    'So he took out some bread, and he put in an orange that Grandma cut up small. Next came an egg for strong muscles and yogurt for strong bones.',
+    'Now my lunch does four big jobs! said Lazaro.',
+    'At the park they ate every bit. Then Lazaro kicked his ball across the grass, and he ran after it again and again.',
+    'He stopped and put a hand on his chest. Thump, thump, thump! Grandma, my heart is beating so fast! he said.',
+    'That helps it get strong, said Grandma. She handed him his water.',
+    'Different foods do different jobs, so we eat many kinds. A heart is a muscle, and moving helps it get strong.',
+  ],
+  audio: [
+    '[warmly] Lazaro was packing his own lunch for the park. [calmly] He put in bread, then rice, and then more bread, and he shut the lid.',
+    '[calmly] Grandma peeked inside. [in a warm, creaky voice, kindly] That looks tasty, she said. What big jobs will your lunch do?',
+    '[in a quick, proud voice, sure of himself] Bread gives me energy to run, said Lazaro, and rice gives me energy too. [pause] [calmly] He stopped. [surprised] That was one big job, over and over!',
+    '[calmly] He looked down at the scrape on his knee. [in a quick, proud voice, thoughtful] My lunch has nothing to help my scrape heal, he said.',
+    '[calmly] So he took out some bread, and he put in an orange that Grandma cut up small. Next came an egg for strong muscles and yogurt for strong bones.',
+    '[in a quick, proud voice, delighted] Now my lunch does four big jobs! said Lazaro.',
+    '[warmly] At the park they ate every bit. [cheerful] Then Lazaro kicked his ball across the grass, and he ran after it again and again.',
+    '[calmly] He stopped and put a hand on his chest. Thump, thump, thump! [in a quick, proud voice, amazed] Grandma, my heart is beating so fast! he said.',
+    '[in a warm, creaky voice, gently] That helps it get strong, said Grandma. [calmly] She handed him his water.',
+    '[slowly, warmly] Different foods do different jobs, so we eat many kinds. A heart is a muscle, and moving helps it get strong.',
+  ],
+};
+// Pass PP (writer WC). They look clean (clean-and-healthy): germs are too small to see, so we do every step even when
+// our hands look clean: a sneeze into a tissue, the used tissue in the trash, and the hands washed with soap, the
+// lesson's idea in a new scene (the lesson's own child is Yusra, with her grandpa). Rasmus works out where his sneeze
+// has been at one question from his mom, in the lesson's own words, that germs can ride from the tissue to his hands.
+// The germs frighten nobody, and his hands look the same after washing, which is the point. Rasmus is a one-off of this
+// story.
+STORIES['clean-and-healthy'] = {
+  about: 'a great big sneeze, two hands that look clean, and a boy who works out where his sneeze has been',
+  more: [{ serial: 'S4763', after: 1, alt: 'The boy dropping the used tissue into a kitchen trash can, his mom setting bowls on the table' }, { serial: 'S4764', after: 3, alt: 'The boy holding up both hands, which look clean, to show his mom, who smiles at him' }, { serial: 'S4765', after: 7, alt: 'The boy rubbing his hands together with soap on them at a low sink, his mom right beside him' }, { serial: 'S4766', after: 8, alt: 'The boy laying down the spoons, one beside each bowl on the table, his mom sitting down with a smile' }],
+  title: 'They look clean', art: 'S4762', cast: [],
+  alt: 'A small boy holding a tissue over his nose with both hands, his eyes squeezed shut, his mom at the kitchen table behind him',
+  words: [
+    'Ah-choo! Rasmus sneezed a great big sneeze into a tissue, and then he blew his nose.',
+    'He dropped the used tissue in the trash. Now he was ready to help Mom set out the spoons for lunch.',
+    'Did you wash your hands? asked Mom. Rasmus held them up and turned them over, front and back.',
+    'They look clean, he said. I cannot see one spot on them!',
+    'Mom smiled. Germs are too small to see, she said. Where was your sneeze just now?',
+    'Rasmus thought about it. The sneeze had gone into the tissue, and the tissue had been in his hand.',
+    'Oh! he said. The germs could ride from the tissue to my hands!',
+    'So he rubbed his hands with soap and water, rub, rub, rub, and he dried them. They looked just the same as before.',
+    'But now they are clean for real, said Rasmus. He set out the spoons, one for Mom and one for him.',
+    'Germs are too small to see. So we do every step, even when our hands look clean.',
+  ],
+  audio: [
+    '[a big sneeze] Ah-choo! [calmly] Rasmus sneezed a great big sneeze into a tissue, and then he blew his nose.',
+    '[calmly] He dropped the used tissue in the trash. [cheerful] Now he was ready to help Mom set out the spoons for lunch.',
+    '[in a gentle, bright voice, curious] Did you wash your hands? asked Mom. [calmly] Rasmus held them up and turned them over, front and back.',
+    '[in a small, sure voice, proud] They look clean, he said. I cannot see one spot on them!',
+    '[calmly] Mom smiled. [in a gentle, bright voice, kindly] Germs are too small to see, she said. Where was your sneeze just now?',
+    '[pause] [slowly] Rasmus thought about it. The sneeze had gone into the tissue, and the tissue had been in his hand.',
+    '[in a small, sure voice, surprised] Oh! he said. The germs could ride from the tissue to my hands!',
+    '[calmly] So he rubbed his hands with soap and water, rub, rub, rub, and he dried them. They looked just the same as before.',
+    '[in a small, sure voice, proud] But now they are clean for real, said Rasmus. [warmly] He set out the spoons, one for Mom and one for him.',
+    '[slowly, warmly] Germs are too small to see. So we do every step, even when our hands look clean.',
+  ],
+};
+// Pass PP (writer WC). The hand in her lap (strong-little-hands): one hand works and the other hand holds, since two
+// hands do two different jobs, the lesson's idea in a new scene and then in the lesson's own jar (the lesson's own child
+// is Marek, with his grandma). Ulrika notices her resting hand herself, and nobody tells her. No hand is called right or
+// left, and none is called lazy. Cares: a fat crayon, a big paint jar with a wide lid, her grandpa beside her. Ulrika is
+// a one-off of this story.
+STORIES['strong-little-hands'] = {
+  about: 'a yellow sun whose paper keeps sliding away, a hand lying in a lap, and a paint jar that turns with its lid',
+  more: [{ serial: 'S4768', after: 1, alt: 'The girl frowning at her paper, where the yellow sun has a long yellow tail, her grandpa looking over his book' }, { serial: 'S4769', after: 3, alt: 'The girl looking down at her other hand, which lies open in her lap, the crayon still in her first hand' }, { serial: 'S4770', after: 5, alt: 'The girl holding the paper flat with one hand and coloring the sun with the other, smiling, her grandpa smiling too' }, { serial: 'S4771', after: 7, alt: 'The girl holding a big jar of blue paint still with one hand and lifting its wide lid off with the other, her grandpa clapping' }],
+  title: 'The hand in her lap', art: 'S4767', cast: [],
+  alt: 'A small girl coloring a big yellow sun on a sheet of paper at a table, the paper sliding away under her crayon, her grandpa reading a book beside her',
+  words: [
+    'Ulrika was coloring a big yellow sun for Grandpa, who sat reading beside her. Every time she pushed her crayon, the paper slid away across the table.',
+    'She pulled it back, and she colored harder. Away it slid again, and her sun got a long yellow tail.',
+    'Hold still, paper! said Ulrika. But the paper did not listen.',
+    'Then Ulrika saw her other hand, which was lying in her lap. It was not doing one thing!',
+    'You can help! she told it. She put that hand flat on the paper, and she colored with her crayon.',
+    'The paper stayed right where it was. One hand worked, and the other hand held!',
+    'Next she wanted the blue paint, but its big lid was on tight. She twisted it, and the whole jar turned round with the lid.',
+    'I know this one, Grandpa! said Ulrika. She held the jar still with one hand, and she twisted with the other. Pop! Off came the lid.',
+    'One hand works, and the other hand holds. Two hands do two different jobs!',
+  ],
+  audio: [
+    '[warmly] Ulrika was coloring a big yellow sun for Grandpa, who sat reading beside her. [calmly] Every time she pushed her crayon, the paper slid away across the table.',
+    '[calmly] She pulled it back, and she colored harder. [gently] Away it slid again, and her sun got a long yellow tail.',
+    '[in a high, firm voice, frustrated] Hold still, paper! said Ulrika. [calmly] But the paper did not listen.',
+    '[pause] [slowly] Then Ulrika saw her other hand, which was lying in her lap. [curious] It was not doing one thing!',
+    '[in a high, firm voice, playful] You can help! she told it. [calmly] She put that hand flat on the paper, and she colored with her crayon.',
+    '[calmly] The paper stayed right where it was. [delighted] One hand worked, and the other hand held!',
+    '[calmly] Next she wanted the blue paint, but its big lid was on tight. [surprised] She twisted it, and the whole jar turned round with the lid.',
+    '[in a high, firm voice, sure of herself] I know this one, Grandpa! said Ulrika. [calmly] She held the jar still with one hand, and she twisted with the other. [a soft pop] Pop! [cheerful] Off came the lid.',
+    '[slowly, warmly] One hand works, and the other hand holds. Two hands do two different jobs!',
+  ],
+};
+// Pass PP (writer WC). Before Grandma says it (healthy-every-day): what just happened, or what comes next, tells us when
+// to wash our hands and when to brush our teeth, so nobody has to say it, the lesson's idea in a new scene (the lesson's
+// own child is Sanjay, with his mom). Hamza guesses how his grandma knows, tries it, and it works three times: after he
+// pets a dog, before a sandwich, and in his pajamas. He brushes after breakfast in the morning, as the lesson does.
+// Forgetting once is met kindly. Cares: his grandma's own calm dog with his grandma beside him, and his grandma beside
+// him at each sink. Hamza is a one-off of this story.
+STORIES['healthy-every-day'] = {
+  about: 'a boy who wants to wash and brush before his grandma can remind him, and the two questions he learns to ask himself',
+  more: [{ serial: 'S4773', after: 2, alt: 'The boy brushing his teeth at the bathroom sink and thinking hard, his grandma standing beside him' }, { serial: 'S4774', after: 4, alt: 'The boy petting his grandma\'s fluffy dog on the living room rug, his grandma sitting beside them' }, { serial: 'S4775', after: 5, alt: 'The boy at the sink with soap bubbles on his hands, grinning back at his grandma, whose mouth is open in surprise' }, { serial: 'S4776', after: 7, alt: 'The boy in his pajamas holding up his toothbrush at the bathroom sink, his grandma smiling in the doorway' }],
+  title: 'Before Grandma says it', art: 'S4772', cast: [],
+  alt: 'A small boy at the breakfast table with one finger up, thinking of a plan, his grandma pouring milk beside him',
+  words: [
+    'Hamza had a plan for today. He would wash his hands and brush his teeth before Grandma could remind him, even one time.',
+    'After breakfast he ran off to play. Teeth, Hamza! called Grandma, and he saw that he had forgotten already.',
+    'While he brushed, Hamza thought hard. How did Grandma always know when?',
+    'Maybe she thinks about what just happened, he said to himself, and about what comes next. I can do that too!',
+    'Later, Hamza petted Grandma\'s dog. What did I just do? he whispered. I petted a dog, so I wash my hands!',
+    'Grandma opened her mouth to remind him, but he was already at the sink with the soap.',
+    'At lunchtime he stopped beside the table. What comes next? he asked himself. A sandwich comes next, so I wash first!',
+    'That night Hamza put on his pajamas, and he marched off to find his toothbrush. Grandma had not said one word all afternoon.',
+    'What did I just do? What will I do next? That tells us when to wash our hands and when to brush our teeth!',
+  ],
+  audio: [
+    '[warmly] Hamza had a plan for today. [calmly] He would wash his hands and brush his teeth before Grandma could remind him, even one time.',
+    '[cheerful] After breakfast he ran off to play. [in a soft, singing voice, kindly] Teeth, Hamza! called Grandma, [calmly] and he saw that he had forgotten already.',
+    '[pause] [calmly] While he brushed, Hamza thought hard. [curious] How did Grandma always know when?',
+    '[in a quick, quiet voice, thoughtful] Maybe she thinks about what just happened, he said to himself, and about what comes next. [in a quick, quiet voice, eager] I can do that too!',
+    '[calmly] Later, Hamza petted Grandma\'s dog. [in a quick, quiet voice, whispering] What did I just do? he whispered. I petted a dog, so I wash my hands!',
+    '[playful] Grandma opened her mouth to remind him, but he was already at the sink with the soap.',
+    '[calmly] At lunchtime he stopped beside the table. [in a quick, quiet voice, thoughtful] What comes next? he asked himself. [in a quick, quiet voice, sure of himself] A sandwich comes next, so I wash first!',
+    '[warmly] That night Hamza put on his pajamas, and he marched off to find his toothbrush. [proud] Grandma had not said one word all afternoon.',
+    '[slowly, warmly] What did I just do? What will I do next? That tells us when to wash our hands and when to brush our teeth!',
+  ],
+};
+// End of pass PP (writer WC).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

@@ -8066,7 +8066,7 @@ function PREK3_MODULES() { return [
       // line's drawing of the two of them standing still shows.
       pictures: [{ serial: 'P304', alt: 'A small girl with strawberry-blond hair in one loose braid over her shoulder and fair skin in a magenta t-shirt and gray leggings, dancing on a living room rug with both arms up in the air and one foot off the floor, her dad dancing right beside her and clapping his hands, a man with reddish-brown hair in a short low ponytail, a short beard and fair skin in a green-and-white striped sweater, both barefoot and laughing, a small round speaker on a low shelf behind them', step: 0 }],
       script: [
-        { say: 'Petra and her dad play a game with music. It is called match the music! First, they stand still and listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
+        { say: 'Petra and her dad play a game with music. It is called match the music! First, they stand still, so they can listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
         // Fast, slow and stopped, heard and seen: one note for each boom.
         { say: 'This drum plays fast music. Boom, boom, boom, boom, boom, boom! Look at the notes. Fast music has lots of notes, close together.', show: { kind: 'dance', show: 'fast.drum' } },
         { say: 'Now the drum plays slow music. Boom. Boom. Look at the notes again. Slow music has just two notes, far apart.', show: { kind: 'dance', show: 'slow.drum' } },
@@ -8081,7 +8081,7 @@ function PREK3_MODULES() { return [
         { say: 'Listen. The piano stops. Which picture matches the music? The one where Petra stands still, because the music stopped!', show: { kind: 'dance', show: 'stop.piano+petra.still' } },
         { say: 'Dad claps his hands slowly. Which music matches Dad? The slow music on the piano, because it has just two notes, far apart!', show: { kind: 'dance', show: 'dad.hands.slow+slow.piano' } },
         // The told kind, both ways.
-        { say: 'Listen. First, the drum plays fast music. Then it stops. What did Dad do first? He moved his feet fast! What does Dad do now? He stands still, because the drum is quiet.', show: { kind: 'dance', show: 'dad.feet.fast+dad.still' } },
+        { say: 'Listen. First, the drum plays fast music. Then it stops. What did Dad do first? He moved his feet fast, because the fast music came first! What does Dad do now? He stands still, because the drum is quiet.', show: { kind: 'dance', show: 'dad.feet.fast+dad.still' } },
         // The find kind, for music and for moving.
         { say: 'Which picture shows fast music? The piano, because it has lots of notes, close together! Which picture shows no music? The guitar, because it has no notes at all.', show: { kind: 'dance', show: 'fast.piano+stop.guitar' } },
         { say: 'Which picture shows someone moving slowly? Petra, because she waves her arms slowly! Which picture shows someone standing still? Dad, because we see no lines at all.', show: { kind: 'dance', show: 'petra.arms.slow+dad.still' } },

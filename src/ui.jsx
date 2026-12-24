@@ -550,8 +550,24 @@ function Item({ spec, size = 80, tile = false }) {
 // A picture graph (pass KL, kindergarten Picture graphs): each row is one kind of thing, drawn as one small picture per
 // thing from the same left edge, with faint empty cells out to the longest row, so a child sees at a glance which row
 // reaches farther and can count the pictures in each.
-function PictoGraph({ rows }) {
+// Since pass QQ (engineer KC3: Match and count, where a row holds up to eight things) a graph that says fit draws its rows across the width
+// it has, each thing in a cell of one shared width, 46 pixels at most, so eight fit a small phone, and leaves the places past a row's end
+// empty with no dashed cell, since finding what has no partner is the child's task. One that says match as well, the lesson's lines and the
+// explanations, joins each thing to the one across from it with a short line, so a thing with no partner is the one with no line. Every
+// other picture graph draws as before. A screen reader hears how many each row holds, as it does for a group of dots.
+function PictoGraph({ rows, fit = false, match = false }) {
   const max = Math.max(1, ...rows.map((r) => r.count));
+  if (fit) {
+    const columns = { display: 'grid', gridTemplateColumns: `repeat(${max}, minmax(0, 46px))`, gap: 4, justifyContent: 'center' };
+    return (
+      <div role="img" aria-label={rows.map((r) => `a row of ${r.count}`).join(', then ')} data-matched-rows={rows.map((r) => r.count).join(' ')} style={{ display: 'grid', gap: match ? 2 : 14, padding: '6px 0' }}>
+        {rows.map((r, i) => <React.Fragment key={i}>
+          {match && i > 0 && <div style={columns}>{Array.from({ length: max }, (_, c) => <div key={c} style={{ height: 14, width: 3, borderRadius: 2, margin: '0 auto', background: c < Math.min(rows[i - 1].count, r.count) ? B.green : 'transparent' }} />)}</div>}
+          <div style={columns}>{Array.from({ length: max }, (_, c) => <div key={c} style={{ aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 9, border: c < r.count ? `2px solid ${C.line}` : '2px solid transparent', background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', padding: 2 }}>{c < r.count ? <span className="edu-fit"><IconPic name={r.icon} size={38} /></span> : null}</div>)}</div>
+        </React.Fragment>)}
+      </div>
+    );
+  }
   return (
     <div style={{ display: 'grid', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
       {rows.map((r, i) => <div key={i} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -2510,7 +2526,7 @@ function PrintWords({ text, size = 28, paper = true }) {
 function LookGroup({ token, k = 1, tile = false }) {
   const v = lookVisual(token);
   return v.kind === 'dots'
-    ? <DotGroup count={v.count} size={Math.round(28 * k)} frame={v.frame} gap={Math.round(v.gap * k)} tile={tile} paper={!tile} />
+    ? <DotGroup count={v.count} size={Math.round(28 * k)} frame={v.frame} gap={Math.round(v.gap * k)} tile={tile} paper={!tile} at={v.at || null} box={v.box || null} />
     : <CountRow items={v.items} colour={v.colour} cell={Math.round(v.size * k)} frame={v.frame} gap={Math.round((v.gap || 8) * k)} tile={tile} />;
 }
 // A heard choice's face (pass MX): a speaker and the words Tap to hear, the same on every choice of the question, so the button
@@ -6522,7 +6538,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'array') return <div style={{ padding: '6px 0' }}><ArrayPic rows={visual.rows} cols={visual.cols} paper /></div>;
   if (visual.kind === 'numberline') return <div style={{ padding: '6px 0' }}><NumberLine parts={visual.parts} mark={visual.mark} /></div>;
   if (visual.kind === 'clock') return <div style={{ padding: '6px 0' }}><ClockPic hour={visual.hour} minute={visual.minute} paper /></div>;
-  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} /></div>;
+  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} fit={!!visual.fit} match={!!visual.match} /></div>;
   // Two things side by side: two shapes, two colors, two groups of dots. Each half is any picture
   // this function can draw, so "red and blue are colors" shows red beside blue, not red alone.
   if (visual.kind === 'pair') {

@@ -1456,7 +1456,7 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'K.CC.A.3', text: 'Write numbers from 0 to 20 and represent a number of objects with a written numeral.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers'] },
       { framework: 'CCSS', code: 'K.CC.B.4', text: 'Understand the relationship between numbers and quantities; connect counting to cardinality.', moduleIds: ['count-to-5', 'count-to-10'] },
       { framework: 'CCSS', code: 'K.CC.B.5', text: 'Count to answer how many questions about as many as 20 things.', moduleIds: ['count-to-5', 'count-to-10'] },
-      { framework: 'CCSS', code: 'K.CC.C.6', text: 'Identify whether the number of objects in one group is greater than, less than, or equal to another group.', moduleIds: ['count-to-10', 'comparing-numbers'] },
+      { framework: 'CCSS', code: 'K.CC.C.6', text: 'Identify whether the number of objects in one group is greater than, less than, or equal to another group.', moduleIds: ['count-to-10', 'comparing-numbers', 'more-and-fewer-10'] },
       { framework: 'CCSS', code: 'K.CC.C.7', text: 'Compare two numbers between 1 and 10 presented as written numerals.', moduleIds: ['comparing-numbers'] },
       { framework: 'CCSS', code: 'K.OA.A.1', text: 'Represent addition and subtraction with objects, fingers, drawings, sounds, or acting out situations.', moduleIds: ['joining-and-taking-away'] },
       { framework: 'CCSS', code: 'K.OA.A.2', text: 'Solve addition and subtraction word problems, and add and subtract within 10.', moduleIds: ['joining-and-taking-away'] },

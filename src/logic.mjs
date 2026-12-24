@@ -51397,9 +51397,10 @@ export const PP10_WHEN = {
 const PP10_JOB_NAME = { wash: 'Washing his hands', brushing: 'Brushing his teeth', trash: 'Putting a tissue in the trash' };
 // Listen. Sanjay just used the bathroom. What is his job now? The same three jobs on every screen, the job picked first, so each is right a
 // third of the time. Keyed by the moment, a key the next bank shares, so a round asks about one moment once. A story that also
-// says the bathroom and the wash after it says so to the other banks, and steps aside when the yes or no has asked about them.
-function pp10Job(rng) { const job = pick(rng, Object.keys(PP10_JOB_NAME)); const k = pick(rng, Object.keys(PP10_WHEN).filter((x) => PP10_WHEN[x].job === job)); const W = PP10_WHEN[k]; const also = W.also || []; const step = acrossBanks('job', ['yesno', 'order'], [`when ${W.as || k}`, ...also], [`when ${W.as || k}`]);
-  return pp10Ask(rng, { story: `Listen. ${W.told}`, prompt: 'What is his job now?', answer: job, key: `pp10 when ${W.as || k}`, across: { ...step, asksFirstOf: [...step.asksFirstOf, ...also.map((f) => `yesno: ${f}`)] }, explain: W.say, wrong: Object.keys(W.not).map((x) => [x, W.not[x], PP10_JOB_NAME[x]]) }); }
+// says the bathroom and the wash after it says so to the other banks, which then ask about something else. It asks for no fact of theirs, since the
+// story tells the wash itself, so an earlier card on it gives nothing away.
+function pp10Job(rng) { const job = pick(rng, Object.keys(PP10_JOB_NAME)); const k = pick(rng, Object.keys(PP10_WHEN).filter((x) => PP10_WHEN[x].job === job)); const W = PP10_WHEN[k];
+  return pp10Ask(rng, { story: `Listen. ${W.told}`, prompt: 'What is his job now?', answer: job, key: `pp10 when ${W.as || k}`, across: acrossBanks('job', ['yesno', 'order'], [`when ${W.as || k}`, ...(W.also || [])], [`when ${W.as || k}`]), explain: W.say, wrong: Object.keys(W.not).map((x) => [x, W.not[x], PP10_JOB_NAME[x]]) }); }
 // Which picture tells Sanjay to wash his hands? Three pictures, one with a job after it, one that means brushing and one that needs no healthy job at
 // all (healthy, since the blocks have the job of cleaning up in Stay with it), and each of the three is asked for, so every picture is right as often as the others. The snack and the bathroom are not among them:
 // after a snack food stays on teeth, and many a child brushes in the bathroom, so either is a fair answer when brushing is asked.

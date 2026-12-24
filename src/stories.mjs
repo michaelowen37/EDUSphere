@@ -11252,39 +11252,41 @@ STORIES['sing-and-shake'] = {
     '[slowly, warmly] We shake, we tap and we sing, and that makes the music! When we hold still, the music stops.',
   ],
 };
-// Pass PP (writer WB). The music paper (copy-the-beat): a row of pictures keeps a beat of three sounds, one picture for
-// each sound, read from the left in the same order, the lesson's idea in a new scene (the lesson's own children are
-// Farrukh and Xiomara). The count in the words is the count in the pictures: three sounds, clap, clap, tap, and three
-// drawings, a hand, a hand and a drum. Waleed thinks of the paper himself, and he, not a grown-up, sets his dad right.
-// Cares: a kitchen table, his mom or his dad beside him, one fat crayon. Waleed is a one-off of this story.
+// Pass PP (writer WB; made anew by fixer FS, since fixer FB made the lesson anew round the wait). The music paper
+// (copy-the-beat): a row of pictures keeps a rhythm, one picture for each sound or each wait, read from the left, and a
+// copy keeps the wait in its place, the lesson's idea in a new scene (the lesson's own child is Xiomara). The count in the
+// words is the count in the pictures: clap, clap, wait, tap, and four drawings, a hand, a hand, two open hands (the
+// lesson's own picture of a wait) and a drum. Waleed thinks of the paper himself, hears for himself that his first row
+// left the wait out, and he, not a grown-up, sets his dad right when Dad leaves it out too. Cares: a kitchen table, his
+// mom or his dad beside him, one fat crayon. Waleed is a one-off of this story.
 STORIES['copy-the-beat'] = {
-  about: 'three sounds a boy wants to keep until supper, a crayon, and a dad who reads the row from the wrong end',
-  more: [{ serial: 'S4703', after: 2, alt: 'The boy with one finger on his chin, looking at the little drum and thinking, his mom waiting beside him' }, { serial: 'S4704', after: 4, alt: 'The boy pointing to the left end of a paper with three crayon drawings in a row, a hand, a hand and a drum, his mom watching' }, { serial: 'S4705', after: 6, alt: 'The boy\'s dad holding the paper up to look at it and tapping the little drum, the boy giggling behind his hand' }, { serial: 'S4706', after: 8, alt: 'The boy, his mom and his dad all clapping together at the kitchen table, the paper and the little drum in front of them' }],
+  about: 'three sounds and one wait that a boy wants to keep until supper, a crayon, and the quiet part that is easy to leave out',
+  more: [{ serial: 'S4703', after: 2, alt: 'The boy with one finger on his chin, looking at the little drum and thinking, his mom waiting beside him' }, { serial: 'S4704', after: 5, alt: 'The boy pointing to the left end of a paper with four crayon drawings in a row, a hand, a hand, two open hands and a drum, his mom watching' }, { serial: 'S4705', after: 7, alt: 'The boy\'s dad holding the paper up to look at it and tapping the little drum, the boy giggling behind his hand' }, { serial: 'S4706', after: 8, alt: 'The boy, his mom and his dad all clapping together at the kitchen table, the paper and the little drum in front of them' }],
   title: 'The music paper', art: 'S4702', cast: [],
   alt: 'A small boy and his mom clapping their hands at a kitchen table, a little round drum between them',
   words: [
-    'Mom clapped two times, and then she tapped the little drum. Waleed copied her, clap, clap, tap.',
-    'That one is our best! said Waleed. I want to play it for Dad when he comes home.',
-    'But Dad would not be home until supper. How could Waleed keep three sounds in his head that long?',
-    'He thought and thought. Then he got a crayon, and he drew a hand, another hand and a drum in a row.',
-    'One picture for each sound, he told Mom. He put his finger on the left side, and he read his row. Clap, clap, tap!',
-    'At supper time Dad came in. By then Waleed had forgotten the sounds, but his paper had not. He read the row and played it.',
-    'Now you copy me, he said, and Dad looked at the paper. Tap, clap, clap! went Dad.',
-    'Waleed giggled. You began at the wrong end, Dad! We read it from the left, the way we read a book.',
-    'So Dad began on the left. Clap, clap, tap! Now it is the same, said Waleed.',
-    'Each picture is one sound. Read the row from left to right, and copy it in the same order!',
+    'Mom clapped two times, she waited, and then she tapped the drum. Waleed copied her. Clap, clap, wait, tap.',
+    'That one is our best! said Waleed. I want to play it for Dad!',
+    'But Dad would not be home until supper. How could Waleed keep it that long?',
+    'He got a crayon, and he drew a hand, another hand and a drum in a row.',
+    'He put his finger on the left, and he read his row. Clap, clap, tap. That is not it! he said. I left out the wait.',
+    'But how do you draw no sound at all? Waleed looked at his two open hands. So he drew a new row, with two open hands before the drum.',
+    'At supper Dad came in, and Waleed read his row. Clap, clap, wait, tap! Now you copy me, he said.',
+    'Clap, clap, tap! went Dad. Waleed giggled. You forgot the wait, Dad! It is quiet, but it has a place, too.',
+    'So Dad tried again. Clap, clap, wait, tap! Now it is the same, said Waleed.',
+    'Each picture is one sound, or one wait. A copy has them all in the same order, and it keeps the wait, too!',
   ],
   audio: [
-    '[cheerful] Mom clapped two times, and then she tapped the little drum. [calmly] Waleed copied her, clap, clap, tap.',
-    '[in a quick, bright voice, proud] That one is our best! said Waleed. I want to play it for Dad when he comes home.',
-    '[calmly] But Dad would not be home until supper. [worried] How could Waleed keep three sounds in his head that long?',
-    '[pause] [slowly] He thought and thought. [calmly] Then he got a crayon, and he drew a hand, another hand and a drum in a row.',
-    '[in a quick, bright voice, sure of himself] One picture for each sound, he told Mom. [calmly] He put his finger on the left side, and he read his row. [cheerful] Clap, clap, tap!',
-    '[warmly] At supper time Dad came in. [calmly] By then Waleed had forgotten the sounds, but his paper had not. He read the row and played it.',
-    '[in a quick, bright voice, eager] Now you copy me, he said, [calmly] and Dad looked at the paper. [in a deep, jolly voice, cheerful] Tap, clap, clap! went Dad.',
-    '[calmly] Waleed giggled. [in a quick, bright voice, delighted] You began at the wrong end, Dad! We read it from the left, the way we read a book.',
-    '[calmly] So Dad began on the left. [in a deep, jolly voice, careful] Clap, clap, tap! [in a quick, bright voice, happy] Now it is the same, said Waleed.',
-    '[slowly, warmly] Each picture is one sound. Read the row from left to right, and copy it in the same order!',
+    '[cheerful] Mom clapped two times, she waited, and then she tapped the drum. [calmly] Waleed copied her. Clap, clap, wait, tap.',
+    '[in a quick, bright voice, proud] That one is our best! said Waleed. I want to play it for Dad!',
+    '[calmly] But Dad would not be home until supper. [worried] How could Waleed keep it that long?',
+    '[calmly] He got a crayon, and he drew a hand, another hand and a drum in a row.',
+    '[calmly] He put his finger on the left, and he read his row. Clap, clap, tap. [in a quick, bright voice, puzzled] That is not it! he said. I left out the wait.',
+    '[pause] [curious] But how do you draw no sound at all? [slowly] Waleed looked at his two open hands. [calmly] So he drew a new row, with two open hands before the drum.',
+    '[warmly] At supper Dad came in, and Waleed read his row. [cheerful] Clap, clap, wait, tap! [in a quick, bright voice, eager] Now you copy me, he said.',
+    '[in a deep, jolly voice, cheerful] Clap, clap, tap! went Dad. [calmly] Waleed giggled. [in a quick, bright voice, delighted] You forgot the wait, Dad! It is quiet, but it has a place, too.',
+    '[calmly] So Dad tried again. [in a deep, jolly voice, careful] Clap, clap, wait, tap! [in a quick, bright voice, happy] Now it is the same, said Waleed.',
+    '[slowly, warmly] Each picture is one sound, or one wait. A copy has them all in the same order, and it keeps the wait, too!',
   ],
 };
 // Pass PP (writer WB). Quick feet, slow drum (move-to-the-music): listen first, then move fast with fast music and
@@ -11321,37 +11323,39 @@ STORIES['move-to-the-music'] = {
     '[slowly, warmly] Listen first! Move fast with fast music and slowly with slow music, and stand still when the music stops.',
   ],
 };
-// Pass PP (writer WB). Two ways to hop (how-the-music-moves): music gives clues (it hops, it slides, it is sleepy), and
+// Pass PP (writer WB). Jump with your feet! (how-the-music-moves; Two ways to hop until fixer FS): music gives clues (it hops, it slides, it is sleepy), and
 // there is no one right way to move to them, the lesson's idea in a new scene (the lesson's own children are Winslow and
-// Orla). Rashida works it out by looking: nobody corrects her, her dad keeps playing, and her brother says nothing in
+// Orla). Rashida jumps, on both feet, since Keep your balance teaches that a hop is on one foot, and the music and her
+// brother's hands hop, as in the lesson. Her first line is her own belief, said by her and never by the teller (reader
+// ROS's M1). Rashida works it out by looking: nobody corrects her, her dad keeps playing, and her brother says nothing in
 // the whole story. Her brother's hands are his way to hop, and no line asks whether anybody can do anything. Cares:
 // indoors on a clear rug, their dad on the sofa with his guitar; no tune is named. Rashida is a one-off of this story,
 // and her brother has no name.
 STORIES['how-the-music-moves'] = {
-  about: 'a girl who is sure there is one way to hop, and a little brother whose two hands hop instead',
+  about: 'a girl who is sure there is one way to dance to a bouncy tune, and a little brother whose two hands hop instead',
   more: [{ serial: 'S4713', after: 1, alt: 'The little brother sitting on the rug with both hands hopping up in the air, the girl standing with her hands on her hips, their dad playing' }, { serial: 'S4714', after: 3, alt: 'The girl with her arms folded, frowning at her little brother\'s two hands, which are still hopping in the air' }, { serial: 'S4715', after: 5, alt: 'The girl sliding one foot along the floor with her arms out, her little brother swooping one arm like a bird, their dad playing' }, { serial: 'S4716', after: 7, alt: 'The girl and her little brother each resting a cheek on their two hands, the girl peeking at him with one eye, their dad playing softly' }],
-  title: 'Two ways to hop', art: 'S4712', cast: [],
-  alt: 'A small girl hopping on a rug with both feet off the floor, her dad playing a guitar on the sofa, her little brother sitting on the rug',
+  title: 'Jump with your feet!', art: 'S4712', cast: [],
+  alt: 'A small girl jumping on a rug with both feet off the floor, her dad playing a guitar on the sofa, her little brother sitting on the rug',
   words: [
-    'Dad played a bouncy tune on his guitar, and Rashida hopped up and down on both feet. That was how to dance to bouncy music!',
-    'Her little brother did not hop. He sat on the rug, and his two hands hopped up and down in the air.',
-    'That is not how you do it, said Rashida, because you have to hop with your feet!',
-    'Her brother kept right on, and so did Dad. Rashida frowned at those two little hands. Up, down, up, down.',
+    'Dad played a bouncy tune on his guitar, and Rashida jumped up and down on both feet. This is the way to dance! said Rashida.',
+    'Her little brother did not jump. He sat on the rug, and his two hands hopped up and down in the air.',
+    'That is not how you do it, said Rashida, because you have to jump with your feet!',
+    'Her brother kept on, and so did Dad. Rashida frowned at those two little hands. Up, down, up, down.',
     'The music hops up and down, she said slowly, and so do your hands. You are doing it too!',
     'Then Dad played a smooth tune that slid along with no stops. Rashida slid her feet over the floor, and her brother swooped one arm like a bird.',
     'This time Rashida said nothing at all. She swooped one arm too, just to see how it felt.',
-    'Last came a sleepy tune, slow and soft. Rashida laid her cheek on her hands, and when she peeked, so had her brother. We did it the same way! she said.',
+    'Last came a sleepy tune, slow and soft. Rashida laid her cheek on her hands, and when she peeked, so had her brother. This time we did it the same way! she said.',
     'There is no one right way to dance. Listen for the clues, and then move in your own way!',
   ],
   audio: [
-    '[cheerful] Dad played a bouncy tune on his guitar, and Rashida hopped up and down on both feet. That was how to dance to bouncy music!',
-    '[calmly] Her little brother did not hop. [curious] He sat on the rug, and his two hands hopped up and down in the air.',
-    '[in a clear, sure voice, cross] That is not how you do it, said Rashida, because you have to hop with your feet!',
-    '[calmly] Her brother kept right on, and so did Dad. Rashida frowned at those two little hands. [pause] [slowly] Up, down, up, down.',
+    '[cheerful] Dad played a bouncy tune on his guitar, and Rashida jumped up and down on both feet. [in a clear, sure voice, delighted] This is the way to dance! said Rashida.',
+    '[calmly] Her little brother did not jump. [curious] He sat on the rug, and his two hands hopped up and down in the air.',
+    '[in a clear, sure voice, cross] That is not how you do it, said Rashida, because you have to jump with your feet!',
+    '[calmly] Her brother kept on, and so did Dad. Rashida frowned at those two little hands. [pause] [slowly] Up, down, up, down.',
     '[in a clear, sure voice, surprised] The music hops up and down, she said slowly, and so do your hands. You are doing it too!',
     '[calmly] Then Dad played a smooth tune that slid along with no stops. [gently] Rashida slid her feet over the floor, and her brother swooped one arm like a bird.',
     '[quietly] This time Rashida said nothing at all. [calmly] She swooped one arm too, just to see how it felt.',
-    '[softly] Last came a sleepy tune, slow and soft. [calmly] Rashida laid her cheek on her hands, and when she peeked, so had her brother. [in a clear, sure voice, delighted] We did it the same way! she said.',
+    '[softly] Last came a sleepy tune, slow and soft. [calmly] Rashida laid her cheek on her hands, and when she peeked, so had her brother. [in a clear, sure voice, delighted] This time we did it the same way! she said.',
     '[slowly, warmly] There is no one right way to dance. Listen for the clues, and then move in your own way!',
   ],
 };
@@ -11410,7 +11414,7 @@ STORIES['act-out-our-story'] = {
     'The bear stepped into something and sat down, and she scrubbed her arms. All at once her hands flew open, and her eyes and her mouth went wide.',
     'She looked all around her, and then her head hung down.',
     'I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!',
-    'Oksana clapped. You got my whole story, and I did not say one word!',
+    'Oksana clapped. You got my whole story, and the bear did not say one word!',
     'Who is it about? Where is it? What happens? When you have all three, you have a story to act out!',
   ],
   audio: [
@@ -11422,7 +11426,7 @@ STORIES['act-out-our-story'] = {
     '[calmly] The bear stepped into something and sat down, and she scrubbed her arms. [surprised] All at once her hands flew open, and her eyes and her mouth went wide.',
     '[sadly] She looked all around her, and then her head hung down.',
     '[in a low, merry voice, excited] I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!',
-    '[calmly] Oksana clapped. [in a light, lively voice, delighted] You got my whole story, and I did not say one word!',
+    '[calmly] Oksana clapped. [in a light, lively voice, delighted] You got my whole story, and the bear did not say one word!',
     '[slowly, warmly] Who is it about? Where is it? What happens? When you have all three, you have a story to act out!',
   ],
 };
@@ -11434,13 +11438,13 @@ STORIES['act-out-our-story'] = {
 // hands from first to last, and no line says that a screen is good or bad. Zoltan is a one-off of this story.
 STORIES['look-it-up-together'] = {
   about: 'a drawing of a robin, a question the window cannot answer, and the page a boy and his dad find together',
-  more: [{ serial: 'S4728', after: 1, alt: 'The boy at the window with both hands on the sill, looking out at an empty yard, his dad standing behind him' }, { serial: 'S4729', after: 3, alt: 'The boy and his dad sitting close together on the sofa, both looking at a tablet that the dad holds' }, { serial: 'S4730', after: 5, alt: 'The boy pointing at the tablet, which shows a round bird with an orange-red chest and a long worm in its beak, his dad beside him' }, { serial: 'S4731', after: 7, alt: 'The boy at the low table with his drawing of the bird and a long wiggly worm, one finger raised, looking up at his dad' }],
+  more: [{ serial: 'S4728', after: 1, alt: 'The boy at the window with both hands on the sill, looking out at an empty yard, his dad standing behind him' }, { serial: 'S4729', after: 3, alt: 'The boy and his dad sitting close together on the sofa, both looking at a tablet that the dad holds' }, { serial: 'S4730', after: 6, alt: 'The boy pointing at the tablet, which shows a round bird with an orange-red chest and a long worm in its beak, his dad beside him' }, { serial: 'S4731', after: 7, alt: 'The boy at the low table with his drawing of the bird and a long wiggly worm, one finger raised, looking up at his dad' }],
   title: 'What does a robin eat?', art: 'S4727', cast: [],
   alt: 'A small boy at a low table drawing a round bird with a brown back and an orange-red chest, his dad sitting beside him',
   words: [
     'Zoltan was drawing the robin he had seen in the yard that morning. Now he wanted to draw its supper.',
     'But what does a robin eat? He looked out the window, and the robin was gone. He could not find out by looking.',
-    'Pizza? he guessed. Dad smiled. I am not sure what a robin eats, he said. Let\'s look it up!',
+    'So he asked Dad. Does a robin eat pizza? Dad smiled. I am not sure what a robin eats, he said. Let\'s look it up!',
     'Dad got his tablet, and Zoltan sat right beside him. Together they found a page with a robin on it.',
     'The robin sat on a nest with eggs in it. Zoltan shook his head. That page tells where it keeps its eggs, he said, and that is not my question.',
     'So they looked for another page. There was the robin again, with a long worm in its beak!',
@@ -11451,7 +11455,7 @@ STORIES['look-it-up-together'] = {
   audio: [
     '[calmly] Zoltan was drawing the robin he had seen in the yard that morning. [warmly] Now he wanted to draw its supper.',
     '[curious] But what does a robin eat? [calmly] He looked out the window, and the robin was gone. He could not find out by looking.',
-    '[in a small, curious voice, hopeful] Pizza? he guessed. [calmly] Dad smiled. [in a warm, easy voice, friendly] I am not sure what a robin eats, he said. Let\'s look it up!',
+    '[calmly] So he asked Dad. [in a small, curious voice, hopeful] Does a robin eat pizza? [calmly] Dad smiled. [in a warm, easy voice, friendly] I am not sure what a robin eats, he said. Let\'s look it up!',
     '[calmly] Dad got his tablet, and Zoltan sat right beside him. Together they found a page with a robin on it.',
     '[pause] [calmly] The robin sat on a nest with eggs in it. Zoltan shook his head. [in a small, curious voice, thoughtful] That page tells where it keeps its eggs, he said, and that is not my question.',
     '[calmly] So they looked for another page. [excited] There was the robin again, with a long worm in its beak!',

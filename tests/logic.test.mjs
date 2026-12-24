@@ -11136,6 +11136,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     else if (q.visual && q.visual.kind === 'handy') { if (!(typeof q.visual.show === 'string' && L.pp10Of(`handy:${q.visual.show}`))) problems.push('a hands or health picture the screen cannot draw'); }
     // A slide, a swing, a place in a school and what a child does there (pass PP, engineer PC5), by pp11Of.
     else if (q.visual && q.visual.kind === 'safely') { if (!(typeof q.visual.show === 'string' && L.pp11Of(`safely:${q.visual.show}`))) problems.push('a safety picture the screen cannot draw'); }
+    // Two ribbons or towers, and shapes in their trays (pass QQ, engineer KC8), by qq8Of.
+    else if (q.visual && ['lay', 'sorted'].includes(q.visual.kind)) { if (!(typeof q.visual.show === 'string' && L.qq8Of(`${q.visual.kind}:${q.visual.show}`))) problems.push('a ribbon, tower or sorting picture the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'craft') { if (!(typeof q.visual.show === 'string' && L.oo8Of(`craft:${q.visual.show}`))) problems.push('a building picture the screen cannot draw'); }
     // The weather (pass ON, engineer E2): a day's weather, a season, or a thing that goes with the weather, by on2Of.
     else if (q.visual && q.visual.kind === 'weather') { if (!(typeof q.visual.show === 'string' && L.on2Of(`weather:${q.visual.show}`))) problems.push('a weather picture the screen cannot draw'); }
@@ -11828,15 +11830,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'kt-tap-tens' && num(q.answer, 'tens') * 10 !== Number(q.prompt.match(/shows (\d+)/)[1])) problems.push('tapped tens wrong');
     if (genId === 'kt-count-on') { const [a] = q.story.match(/\d+/g).map(Number); if (Number(q.answer) !== a + 20) problems.push('count on wrong'); }
     if (genId === 'kl-longer' && num(q.answer, 'bar') !== Math.max(...q.choices.map((c) => num(c, 'bar')))) problems.push('longer wrong');
-    if (genId === 'kl-shorter' && num(q.answer, 'bar') !== Math.min(...q.choices.map((c) => num(c, 'bar')))) problems.push('shorter wrong');
-    if (genId === 'kl-same-length' && num(q.answer, 'bar') !== q.visual.lengths[0]) problems.push('same length wrong');
     if (genId === 'kl-taller' && num(q.answer, 'tower') !== Math.max(...q.choices.map((c) => num(c, 'tower')))) problems.push('taller wrong');
-    if (genId === 'kl-heavier-words' && !/rock|book|bucket|chair|car|brick/.test(q.answer)) problems.push('heavier picked the light thing');
-    if (genId === 'ko-belongs' && q.answer !== `shape:${q.story.match(/the (\w+) group/)[1]}`) problems.push('belongs wrong');
-    if (genId === 'ko-count-group' && Number(q.answer) !== (q.visual.items ? q.visual.items.length : q.visual.count)) problems.push('group count wrong');
-    if (genId === 'ko-which-group-more') { const [a, b] = q.story.match(/\d+/g).map(Number); if (q.answer !== (a > b ? 'Circles' : 'Squares')) problems.push('more group wrong'); }
-    if (genId === 'ko-does-not-belong' && shapeOf(q.answer) === q.story.match(/the (\w+) group/)[1]) problems.push('odd one is in the group');
-    if (genId === 'ko-how-many-groups' && Number(q.answer) !== q.story.replace(/\.$/, '').split(', ').length) problems.push('group count wrong');
     // Solids and making ten
     const THING = { 'a ball': 'sphere', 'a block': 'cube', 'a can': 'cylinder', 'an ice cream cone': 'cone' };
     const ROLLS = { sphere: 'Yes', cube: 'No', cylinder: 'Yes', cone: 'Yes' };
@@ -11849,9 +11843,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'kn-two-ways') { const [a, b] = q.answer.split(' and ').map(Number); if (a + b !== 10) problems.push('pair does not make ten'); if (q.choices.filter((c) => c.split(' and ').map(Number).reduce((x, y) => x + y) === 10).length !== 1) problems.push('two pairs make ten'); }
     if (genId === 'kn-take-from-ten' && Number(q.answer) !== 10 - Number(q.story.match(/then (\d+)/)[1])) problems.push('take from ten wrong');
     // Pass JX: capacity, the flat parts of solids, and no square set against a rectangle in sorting (a square is a special rectangle).
-    if (genId === 'kl-holds-more' && !/bucket|bowl|bathtub|pitcher|teapot|backpack/.test(q.answer)) problems.push('holds more picked the smaller thing');
     if (genId === 'kd-flat-face' && q.answer !== (q.visual.name === 'cube' ? 'shape:square' : 'shape:circle')) problems.push('flat part wrong');
-    if (['ko-belongs', 'ko-does-not-belong', 'ko-how-many-groups'].includes(genId) && /square/.test(`${q.story} ${q.choices.join(' ')}`) && /rectangle/.test(`${q.story} ${q.choices.join(' ')}`)) problems.push('a square and a rectangle sorted apart');
+    if (/^ko-/.test(genId) && /square|\b[rby]s[gl]?\b/.test(JSON.stringify(q)) && /rectangle/.test(JSON.stringify(q))) problems.push('a square and a rectangle sorted apart');   // every sorting bank since pass QQ; Longer and taller's, Heavier and holds more's and Sorting's answers are worked out again by qq8tAnswer
     if (genId === 'kn-is-ten') { const [a, b] = q.story.match(/\d+/g).map(Number); if (q.answer !== (a + b === 10 ? 'Yes' : 'No')) problems.push('is-ten wrong'); }
     // Syllables, sounding out, reading direction, word meanings
     const SYL = { cat: 1, dog: 1, sun: 1, hat: 1, fish: 1, ball: 1, rabbit: 2, apple: 2, window: 2, pencil: 2, monkey: 2, tiger: 2, banana: 3, elephant: 3, umbrella: 3, butterfly: 3 };
@@ -12684,7 +12677,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
   // A bank whose answer leans to one place (round two's code check, pass MM): 70 percent of the time with two choices, or 55
   // with three or more, lets a child who always taps that place pass most rounds. Those found wait by name for their course's
   // review (EARMARKS A31), and the list only falls.
-  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'kd-rolls', 'so1-special', 'h1-fair-yes-no', 'ks-corners', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'ko-how-many-groups', 'eq1-meaning', 'rw-count-words'];
+  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'kd-rolls', 'so1-special', 'h1-fair-yes-no', 'ks-corners', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'eq1-meaning', 'rw-count-words'];
   const newLean = leaning.filter((g) => !LEANING_WAITING.includes(g)); const leanGone = LEANING_WAITING.filter((g) => !leaning.includes(g));
   ok(`no choice bank leans to one place, 70 percent of the time with two choices or 55 with more, but the ${LEANING_WAITING.length} that wait for their course's review; the list only falls`, newLean.length === 0 && leanGone.length === 0, `leaning, not listed: ${newLean.join(', ')}; listed, no longer leaning: ${leanGone.join(', ')}`);
   const unlisted = same.filter((g) => !SAME_KEPT[g] && !SAME_WAITING.includes(g)); const stale = [...Object.keys(SAME_KEPT), ...SAME_WAITING].filter((g) => !same.includes(g));
@@ -20901,7 +20894,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // (row:red.blue.red.blue), and since pass OJ (engineer E1) a container drawn full, empty or part full (fill:cup-full, hold:glass-spill),
   // and since pass OK (engineer E1) a thing to weigh or a balance with two things on it (weigh:rock, scale:box.rock.right), and since pass OM
   // (engineer E1) a thing of a day or a sky (day:lunch, day:morning1), and since pass OM (engineer E2) a picture graph (graph:dog3.pig2), and (engineer E3) a story picture (sum:duck2.in1), and since pass ON (engineer E2) the weather (weather:rainy), and since pass OO (engineer EA1) a science tool (tool:ruler), and since pass OO (engineer EA2) a thing seen closely (seen:leaf-holes), and since pass OO (engineer EA3) a try (tryit:ball.new), and since pass OO (engineer EA5) a pet, a plant, a need or a shelter (needs:den), and since pass OO (engineer EC4) a flag, a pledge or a thing to vote on (civic:us), as in the tool.
-  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|civic|music|dance|active|doit|fuel|craft|making|handy|safely|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;   // place since pass OO (engineer EC3), made since pass PP (engineer PA2), dance since pass PP (engineer PB2), fuel since pass PP (engineer PC3)
+  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(lay|sorted|friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|civic|music|dance|active|doit|fuel|craft|making|handy|safely|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;   // place since pass OO (engineer EC3), made since pass PP (engineer PA2), dance since pass PP (engineer PB2), fuel since pass PP (engineer PC3)
   const untaught = (m) => { const ex = m.lesson.example || {}; const taught = [...m.lesson.paragraphs, m.lesson.keyIdea, ex.caption || '', ex.formula || '', ex.text || '', ...(m.lesson.script || []).map((x) => x.say)].join(' ').toLowerCase();
     for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) { const q = L.generateQuestion(g, seed); if (q.type !== 'choice' || !wordy(q.answer)) continue; const a = String(q.answer).toLowerCase().replace(/[.!]$/, ''); if (!taught.includes(a) && !`${q.story || ''} ${q.prompt || ''}`.toLowerCase().includes(a)) return true; } return false; };
   const flagged = L.MODULES.filter((m) => L.getCourse(m.courseId).subject !== 'Reading' && untaught(m)); const history = flagged.filter((m) => ['History', 'Science'].includes(L.getCourse(m.courseId).subject));

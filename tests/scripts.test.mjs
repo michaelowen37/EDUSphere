@@ -161,6 +161,10 @@ const PICTURE_NAMES = {
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).
   civic: { every: true, unnamed: (h, said) => L.op4Tokens(h).filter((t) => !L.op4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.op4Name(t)) },
+  // Music, and people and things moving to it (pass PP, engineer PB2: Move to the music and How the music moves): a line names every picture
+  // it shows, by its words (pp5Heard: the drum and how it plays, Petra, her feet and how fast, or what a music does); that what the line says
+  // of it is so, the rules test's truth judge reads (pp5tLesson).
+  dance: { every: true, unnamed: (h, said) => L.pp5Tokens(h).filter((t) => !L.pp5Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp5Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
   // the thing beside it; that the picture shows what the line says of it, the rules test's truth judge reads (op2tLesson).

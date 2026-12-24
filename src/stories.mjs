@@ -10073,7 +10073,8 @@ STORIES['try-it-and-see'] = {
   ],
 };
 // Pass OO (writer WA2). Five pre-K short stories, each with five picture rows, for five of pass OO's science lessons.
-// Who shrank the basket? (babies-grow-up): a girl's new puppy and her teddy bear are the same size and sit side by side in one
+// No room for Teddy (babies-grow-up; Who shrank the basket? until round two's story read, its S11, a second question for a title
+// right after Who took my ice?): a girl's new puppy and her teddy bear are the same size and sit side by side in one
 // little basket. Weeks later the puppy fills the basket and there is no room for the teddy bear, and she is sure the basket got
 // smaller. She tests it herself: the teddy bear, set in the basket alone, fits just the way he always had. So the basket is the
 // same and the teddy bear is the same, and it is the puppy who got bigger, which she says before her mom gives the lesson's fact (a
@@ -10085,7 +10086,7 @@ STORIES['try-it-and-see'] = {
 STORIES['babies-grow-up'] = {
   about: 'a puppy and a teddy bear that fit side by side in one little basket, and the morning there is no room for the teddy bear',
   more: [{ serial: 'S4548', after: 1, alt: 'A bigger puppy filling the whole little basket with his front paws hanging over its edge, the teddy bear on the rug beside the basket, the girl looking at the basket with her eyebrows up, her mom sitting on the rug beside her' }, { serial: 'S4549', after: 3, alt: 'The girl setting the teddy bear in the little basket all alone, the teddy bear fitting with room beside him, the puppy drinking from his water bowl across the room, her mom watching from the rug' }, { serial: 'S4550', after: 4, alt: 'The girl pointing at the puppy with a big smile, the puppy sitting beside the little basket with the teddy bear in it, the puppy much bigger than the teddy bear, her mom smiling beside her' }, { serial: 'S4551', after: 6, alt: 'The girl standing on her tiptoes with both arms stretched up high, her mom kneeling beside her with her arms open, the puppy sitting beside them' }],
-  title: 'Who shrank the basket?', art: 'S4547', cast: [],
+  title: 'No room for Teddy', art: 'S4547', cast: [],
   alt: 'A small puppy and a teddy bear of the same size sitting side by side in one little basket on a rug, a small girl kneeling beside the basket, her mom sitting on the rug beside her',
   words: [
     'Zadie\'s new puppy, Scamp, was just as big as her teddy bear. They sat side by side in one little basket, and there was room to spare.',
@@ -10490,7 +10491,7 @@ STORIES['tools-to-build-with'] = {
   alt: 'A small boy at a kitchen table drawing a barn with an orange crayon on a sheet of paper, a toy horse standing beside the paper, his grandma sitting right beside him',
   words: [
     'Lowell\'s toy horse needed a barn. So Lowell took his crayon and drew a plan, a barn with a door and a little flag on top.',
-    'He stood a sheet of paper up for the first wall, and he let go. Flop! The wall bent over, right on top of the horse.',
+    'He set a sheet of paper on its edge for the first wall. It leaned and it leaned, and then it flopped right over on top of the horse!',
     'Why did it flop? asked Lowell. He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. Paper is too thin for a wall, he said, but this is strong!',
     'The box stood up well, but it had no door. Can my scissors cut one? asked Lowell. A box is too thick for child scissors, said Grandma, so a grown-up cuts it. She cut the door.',
     'The flag was a job for Lowell. With Grandma right beside him, he cut a flag out of red paper, snip, snip. Thin paper is just right for a flag! he said. A piece of tape held it on top.',
@@ -10499,7 +10500,7 @@ STORIES['tools-to-build-with'] = {
   ],
   audio: [
     '[warmly] Lowell\'s toy horse needed a barn. [calmly] So Lowell took his crayon and drew a plan, a barn with a door and a little flag on top.',
-    '[calmly] He stood a sheet of paper up for the first wall, and he let go. [playful] Flop! [surprised] The wall bent over, right on top of the horse.',
+    '[calmly] He set a sheet of paper on its edge for the first wall. [playful] It leaned and it leaned, [surprised] and then it flopped right over on top of the horse!',
     '[pause] [in a bright, breathy voice, puzzled] Why did it flop? asked Lowell. [calmly] He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. [in a bright, breathy voice, delighted] Paper is too thin for a wall, he said, but this is strong!',
     '[calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Lowell. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. [calmly] She cut the door.',
     '[warmly] The flag was a job for Lowell. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [in a bright, breathy voice, proudly] Thin paper is just right for a flag! he said. [calmly] A piece of tape held it on top.',
@@ -10713,7 +10714,7 @@ STORIES['what-people-need'] = {
     'He pushed the ball out and carried in his water bottle. Then his tummy rumbled, and the dinosaur was no help. Out it went, and Nana passed in a jam sandwich.',
     'The floor felt cold. Out went the dump truck, and in came his warm, fuzzy sweater.',
     'Nana peeked in. That is not much, she said. It is what I need, said Joaquin. Water, food and clothing!',
-    'Nana pointed up, where the rain drummed on the roof. And shelter! he said.',
+    'Nana pointed up, where the rain was tapping on the roof. And shelter! he said.',
     'What about your robot? asked Nana. He is just for fun, said Joaquin, and he hugged the robot. But fun can come too.',
     'A need is something we must have to live and grow. A toy is fun, but it is not a need.',
   ],
@@ -10724,7 +10725,7 @@ STORIES['what-people-need'] = {
     '[pause] [calmly] He pushed the ball out and carried in his water bottle. [playful] Then his tummy rumbled, and the dinosaur was no help. [calmly] Out it went, and Nana passed in a jam sandwich.',
     '[calmly] The floor felt cold. [warmly] Out went the dump truck, and in came his warm, fuzzy sweater.',
     '[calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Joaquin. Water, food and clothing!',
-    '[calmly] Nana pointed up, where the rain drummed on the roof. [in a soft, husky voice, delighted] And shelter! he said.',
+    '[calmly] Nana pointed up, where the rain was tapping on the roof. [in a soft, husky voice, delighted] And shelter! he said.',
     '[in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Joaquin, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.',
     '[slowly, warmly] A need is something we must have to live and grow. A toy is fun, but it is not a need.',
   ],
@@ -10858,7 +10859,7 @@ STORIES['find-it-on-a-map'] = {
     'This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.',
     'Romilly was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. She looked along the shelf. No Bun!',
     'So she flopped down by the paper and looked again. This big round shape is the rug, she said. This one has a chair on each side, so it is the table!',
-    'But the star sat next to a little gap in the wall, and Romilly frowned at it.',
+    'But the star sat next to a little gap in the wall, and Romilly stared at it.',
     'An opening in the wall, she said slowly. Then she jumped up. The door! said Romilly. The star is next to the door!',
     'She ran to the door and looked next to it. Her rain boots stood there, and two long ears poked out of one.',
     'There you are! said Romilly, and she hugged him. Grandma, will you hide him again?',
@@ -10869,7 +10870,7 @@ STORIES['find-it-on-a-map'] = {
     '[in a warm, crackly voice, playful] This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.',
     '[cheerful] Romilly was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!',
     '[slowly] So she flopped down by the paper and looked again. [in a bright, bouncy voice, thoughtful] This big round shape is the rug, she said. This one has a chair on each side, so it is the table!',
-    '[calmly] But the star sat next to a little gap in the wall, and Romilly frowned at it.',
+    '[calmly] But the star sat next to a little gap in the wall, and Romilly stared at it.',
     '[pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Romilly. The star is next to the door!',
     '[cheerful] She ran to the door and looked next to it. [surprised] Her rain boots stood there, and two long ears poked out of one.',
     '[in a bright, bouncy voice, delighted] There you are! said Romilly, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?',
@@ -10884,14 +10885,15 @@ STORIES['find-it-on-a-map'] = {
 // then says the lesson's names and whom each is for. The
 // story carries the flags half of the lesson; the pledge and the quiet time are left to the lesson, so no line here asks a
 // child to say a pledge. It is not the lesson's own scene (Kerensa and the classroom wall) nor kindergarten's Two Flags, One
-// Pole, whose boy asks why there are two and counts the stars. The first two picture rows show the two flags limp, each a narrow bundle of folds whose pattern cannot be read (the picture
-// brief's item 8, a flag folded to hide its pattern; round one's story read, its S12), and the last three keep the tops of the poles
+// Pole, whose boy asks why there are two and counts the stars. The first two picture rows and the last show the two flags limp, each a narrow bundle of folds whose pattern cannot be read (the picture
+// brief's item 8, a flag folded to hide its pattern; round one's story read, its S12; the last since round two's read, its S8, since
+// the flags hang down again in the story's eighth paragraph and the boy waved hello at two bare poles), and the two between keep the tops of the poles
 // and the open flags out of view, as the lesson's own painting does, since the app draws each flag exactly and a painter would
 // not; no flag is ever on the ground. Cares: his
 // grandpa beside him, a lawn far from any road, and nobody looks toward the sun. Stellan is a one-off of this story.
 STORIES['our-flags-and-our-promise'] = {
   about: 'two tall poles outside the library, a day with no wind at all, and two flags that look just the same',
-  more: [{ serial: 'S4653', after: 2, alt: 'The boy pointing up at one limp flag with one hand and at the other limp flag with his other hand, his grandpa smiling beside him' }, { serial: 'S4654', after: 4, alt: 'The wind shaking the leaves of a tree and blowing the grandpa\'s scarf, the boy and his grandpa looking up at the tops of the poles' }, { serial: 'S4655', after: 6, alt: 'The grandpa crouching beside the boy and pointing up, the boy holding up one finger for just one star' }, { serial: 'S4656', after: 7, alt: 'The boy waving hello up at the two poles, the leaves still again, his grandpa holding his other hand' }],
+  more: [{ serial: 'S4653', after: 2, alt: 'The boy pointing up at one limp flag with one hand and at the other limp flag with his other hand, his grandpa smiling beside him' }, { serial: 'S4654', after: 4, alt: 'The wind shaking the leaves of a tree and blowing the grandpa\'s scarf, the boy and his grandpa looking up at the tops of the poles' }, { serial: 'S4655', after: 6, alt: 'The grandpa crouching beside the boy and pointing up, the boy holding up one finger for just one star' }, { serial: 'S4656', after: 7, alt: 'The boy waving hello up at the two limp flags, the leaves still again, his grandpa holding his other hand' }],
   title: 'Wait for the wind', art: 'S4652', cast: [],
   alt: 'A small boy and his grandpa standing at the foot of two tall white poles outside a library, a limp flag at the top of each, both looking up',
   words: [

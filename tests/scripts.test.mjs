@@ -683,7 +683,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     for (const p of heard) if (!script.includes(p)) missing.push(`${m.id}: ${p}`);
   }
   const fresh = missing.filter((x) => !WAITING.includes(x)); const stale = WAITING.filter((x) => !missing.includes(x));
-  ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script, but for the two kindergarten lessons that wait (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }
+  ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }
 // Nothing in the app component's body reads a state declared lower down (pass MI, the late fixes: a ref set in the body above
 // moduleId's useState line crashed every story screen, and only where its && reached moduleId, so the smoke test, which draws the
 // first screen, never saw it; question-screens found it). Read here: the body's own lines (two spaces in), a state's first value,

@@ -17571,7 +17571,7 @@ function COUNTING_MODULES() { return [
     order: 13,
     title: 'Count to one hundred',
     tagline: 'Start at any number and keep going',
-    requires: ['counting-by-tens'],
+    requires: ['counting-by-tens', 'eleven-to-twenty'],
     requiresWhy: 'Count to one hundred builds on Counting by tens, since the name of each new ten, thirty, forty, fifty, is what a child says after every nine.',
     lesson: {
       paragraphs: ['A hundred chart has every number from one to one hundred, ten in each row. In every row the same little count starts again. Say twenty, and then twenty-one, twenty-two, twenty-three.', 'After a nine, a new ten comes. After twenty-nine comes thirty, and after fifty-nine comes sixty. Then the little count starts again, sixty-one, sixty-two, sixty-three.', 'You can start at any number and keep going. Straight down the chart, each jump is ten more, so after thirty-four, forty-four and fifty-four comes sixty-four.'],

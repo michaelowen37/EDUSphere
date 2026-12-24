@@ -18920,7 +18920,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const reset = L.makeResetEvent('2026-09-03T10:02:00.000Z');
   ok('course setting survives a progress reset', L.buildReport('T', [off, reset]).enabledCourseIds.length === 0);
   ok('report rows carry subject and course', L.buildReport('T', []).modules.every((m) => typeof m.subject === 'string' && typeof m.courseTitle === 'string'));
-  ok('kindergarten course exists, is read-aloud, and has eighteen modules', L.getCourse('counting-k') && L.getCourse('counting-k').readAloud === true && L.getCourse('counting-k').modules.length === 20);   // fourteen plus coins and picture graphs (pass KL), Eleven to twenty and To twenty and back (pass QQ), and the ways to make a number and counting to one hundred (pass QQ, engineer KC6)
+  ok('kindergarten course exists, is read-aloud, and has twenty-one modules', L.getCourse('counting-k') && L.getCourse('counting-k').readAloud === true && L.getCourse('counting-k').modules.length === 21);   // fourteen plus coins and picture graphs (pass KL), Eleven to twenty and To twenty and back (pass QQ), and the ways to make a number and counting to one hundred (pass QQ, engineer KC6)
   ok('reading course exists in a second subject', L.getCourse('letters-k') && L.getCourse('letters-k').subject === 'Reading' && L.getCourse('letters-k').readAloud === true);
   // A group of dots beside a drawing takes its own count's frame (pass MY, round one's code check), and nothing else changes.
   { const d3 = { kind: 'dots', count: 3 };

@@ -15919,7 +15919,7 @@ export const COLOR_PAGES = {
   'to-twenty-and-back': ['D440', 'A boy sitting in a rocket made out of a tall cardboard box with a pointed top and three fins, a big round moon and a few big stars above him, drawn as an outline to color'],
   // Every way to make a number's and Count to one hundred's coloring pages (pass QQ, engineer KC6): paper dots tossed over a rug, and a wall
   // chart whose squares are empty, for a child to fill.
-  'ways-to-make-k': ['D441', 'A boy kneeling on a striped rug, tossing big round paper dots up into the air, a table with a jar of crayons beside him and a window with curtains behind him, drawn as an outline to color'],
+  'ways-to-make-k': ['D441', 'A boy kneeling on a plain rug, tossing big round paper dots up into the air, a table with a jar of crayons beside him and a window with striped curtains behind him, drawn as an outline to color'],
   'count-to-100': ['D442', 'A girl standing on a school rug beside a big wall chart of empty squares, a shelf with three books and a plant in a pot on the other side of her, drawn as an outline to color'],
   // Heavier and holds more's coloring page (pass QQ, engineer KC8): a balance with a rock and a feather, a tall vase and a short tub, and a bucket.
   'heavier-and-holds-more': ['D443', 'A classroom table with a two-pan balance, a big round rock in the low pan and one feather in the high pan, a tall thin vase and a short wide tub beside it, a bucket with a handle on the floor, a window with a striped curtain and a shelf of plain boxes behind'],

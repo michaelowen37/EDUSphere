@@ -5459,7 +5459,8 @@ const pp11uiDraw = (t) => { const U = PP11UI; const k = PP11UI_INK; const Kid = 
   // The slide, and what Ximena does on it.
   if (t === 'clear') return out(pp11uiSlide()); if (t === 'busy') return out(<>{pp11uiSlide()}{Kid('friend', 'sit', 62, 79)}</>);
   if (t === 'feet') return out(<>{pp11uiSlide()}{Kid('ximena', 'sit', 21, 36)}{pp11uiArrow(58, 18, 40, 30)}</>);
-  if (t === 'waits') return out(<>{pp11uiSlide()}{Kid('ximena', 'stop', 21, 36, { mouth: 'flat' })}</>);
+  // Waiting shows whom she waits for, the friend at the bottom, so its tile is never sitting down, feet first, again (the second read's S8).
+  if (t === 'waits') return out(<>{pp11uiSlide()}{Kid('friend', 'sit', 62, 79)}{Kid('ximena', 'stop', 21, 36, { mouth: 'flat' })}</>);
   if (t === 'slides') return out(<>{pp11uiSlide()}{Kid('ximena', 'sit', 42, 55, { rot: 50 })}{pp11uiMark('M40 28 L48 38 M50 24 L58 34 M30 44 L22 34')}</>);
   if (t === 'tummy') return out(<>{pp11uiSlide()}{Kid('ximena', 'tummy', 36, 47, { rot: 52, mouth: 'flat' })}</>);
   if (t === 'stands') return out(<>{pp11uiSlide()}{Kid('ximena', 'tip', 42, 54, { mouth: 'flat' })}</>);
@@ -5471,7 +5472,8 @@ const pp11uiDraw = (t) => { const U = PP11UI; const k = PP11UI_INK; const Kid = 
   if (t === 'stopped') return out(pp11uiSwing(0)); if (t === 'moving') return out(<>{pp11uiSwing(24, 'friend')}{pp11uiSway(50, 70)}</>);
   if (t === 'ridestop') return out(pp11uiSwing(0, 'ximena')); if (t === 'ridemove') return out(<>{pp11uiSwing(24, 'ximena')}{pp11uiSway(50, 70)}</>);
   if (t === 'back') return out(<>{pp7uiTube([[82, 8], [76, 90]], 4, U.wood, 2)}{pp7uiTube([[80, 10], [98, 10]], 4, U.wood, 2)}{Kid('ximena', 'stand', 18, 90, { s: 0.84 })}{pp11uiArrow(52, 70, 34, 70)}{pp11uiArrow(52, 70, 70, 70)}</>);
-  if (t === 'by') return out(<>{pp7uiTube([[34, 8], [28, 90]], 4, U.wood, 2)}{pp7uiTube([[32, 10], [98, 10]], 4, U.wood, 2)}{Kid('ximena', 'walk', 56, 90, { s: 0.84 })}{pp11uiArrow(72, 60, 94, 60)}</>);
+  // Walking by shows what she walks by: the whole swing, its seat hanging still (C11).
+  if (t === 'by') return out(<><g transform="translate(-4 27) scale(0.7)">{pp11uiSwing(0)}</g>{Kid('ximena', 'walk', 78, 90, { s: 0.84 })}{pp11uiArrow(68, 40, 94, 40)}</>);
   if (t === 'hold') return <g><path d="M20 4 L20 84 M80 4 L80 84" stroke={U.dark} strokeWidth="5" fill="none" /><rect x="10" y="82" width="80" height="10" rx="3" fill={U.blue} {...k} />{pp10uiHand('grip', 20, 44, 0, 0.78)}{pp10uiHand('grip', 80, 44, 180, 0.78, { flip: -1 })}</g>;
   if (t === 'getoff') return out(<>{pp11uiSwing(0, null, { x: 28, top: 2, long: 62, frame: false })}{Kid('ximena', 'stand', 62, 90, { s: 0.84 })}</>);
   if (t === 'swingbump') return out(<>{pp11uiSwing(24, 'friend', { x: 24, top: -2, long: 62, frame: false, mouth: 'o' })}{Kid('ximena', 'tip', 78, 90, { rot: 10, mouth: 'o' })}{pp11uiTouch(70, 56)}</>);
@@ -5507,11 +5509,12 @@ const pp11uiDraw = (t) => { const U = PP11UI; const k = PP11UI_INK; const Kid = 
   if (t === 'lines') return inside(<>{Kid('friend', 'stand', 80, 90, { s: 0.86 })}{Kid('yosef', 'stand', 50, 90, { s: 0.86 })}{Kid('pal', 'stand', 20, 90, { s: 0.86 })}</>);
   if (t === 'out') return inside(<>{pp11uiDoor()}{Kid('teacher', 'walk', 82, 89, { s: 0.8 })}{Kid('yosef', 'walk', 36, 90, { s: 0.86 })}{pp11uiArrow(28, 30, 50, 30)}</>);
   if (t === 'outside') return <g><path d="M2 4 L98 4 L98 60 L2 60 Z" fill={U.sky} {...k} /><path d="M2 60 L98 60 L98 97 L2 97 Z" fill={U.grass} {...k} /><circle cx="14" cy="16" r="7" fill={U.bus} {...k} />{Kid('pal', 'stand', 14, 90, { s: 0.74 })}{Kid('yosef', 'stand', 37, 92, { s: 0.74 })}{Kid('friend', 'stand', 60, 90, { s: 0.74 })}{Kid('teacher', 'stand', 85, 90, { s: 1 })}</g>;
-  // A new place's rule: a hand on a rail, a hand in a grown-up's hand, steps around a wet spot, and Yosef far back.
+  // A new place's rule: a hand on a rail, a hand in a grown-up's hand, steps around a wet spot, and Yosef far back from a friend
+  // who throws a ball, the ball drawn between them (C12).
   if (t === 'rail') return <g>{pp7uiTube([[24, 46], [24, 94]], 5, U.wood, 2)}{pp7uiTube([[80, 72], [80, 94]], 5, U.wood, 2)}{pp7uiTube([[4, 34], [96, 78]], 9, U.wood, 2.2)}{pp10uiHand('grip', 52, 56, -64, 1)}</g>;
   if (t === 'hand') return <g>{pp7uiTube([[90, 6], [66, 38]], 20, U.sleeve, 2.2)}{pp7uiTube([[12, 94], [32, 68]], 14, U.blue, 2.2)}{pp7uiTube([[32, 68], [46, 52]], 11, OE3_HAND_YELLOW, 2.2)}{pp7uiTube([[66, 38], [52, 50]], 17, OE3_HAND_YELLOW, 2.2)}{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${42 + 5.4 * i} ${46 + 5.4 * i}) rotate(-45)`}><rect x="-9" y="-3.6" width="18" height="7.4" rx="3.6" fill={OE3_HAND_YELLOW} {...k} /></g>)}</g>;
   if (t === 'around') return <g><path d="M28 62 Q26 48 42 50 Q54 42 64 52 Q78 54 72 66 Q74 78 58 76 Q46 84 38 74 Q26 74 28 62 Z" fill={U.water} {...k} /><path d="M42 58 Q50 54 56 58" fill="none" stroke={U.white} strokeWidth="3" strokeLinecap="round" />{[[11, 82, 8], [14, 52, 18], [32, 27, 58], [58, 20, 92], [80, 32, 138], [89, 58, 172], [88, 84, 184]].map(([x, y, r], i) => pp7uiPrint(i, x, y, 0.4, r))}</g>;
-  if (t === 'gymback') return inside(<>{Kid('yosef', 'stand', 18, 90, { s: 1 })}<path d="M36 90 L42 90 L42 97 L36 97 Z" fill={U.red} {...k} strokeWidth="1.8" />{pp11uiArrow(66, 62, 44, 62)}{pp11uiArrow(66, 62, 90, 62)}</>);
+  if (t === 'gymback') return inside(<>{Kid('yosef', 'stand', 13, 90, { s: 0.84 })}<path d="M26 90 L32 90 L32 97 L26 97 Z" fill={U.red} {...k} strokeWidth="1.8" />{Kid('friend', 'cheer', 83, 90, { s: 0.84, flip: -1 })}<circle cx="60" cy="42" r="6.5" fill={U.gold} {...k} />{pp11uiMark('M68 36 L75 32 M69 42 L75 41')}{pp11uiArrow(50, 72, 28, 72)}{pp11uiArrow(50, 72, 72, 72)}</>);
   return null; };
 // One picture (safely:busy on a tile, safely:row.busy.waits on a line), at size pixels wide, each on its own light card.
 function PP11Safely({ show = '', size = 96 }) {

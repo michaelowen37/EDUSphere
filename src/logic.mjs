@@ -8625,18 +8625,18 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Ximena and her dad are at the playground. There is a slide, and there is a swing! What will Ximena do first?', show: { kind: 'safely', show: 'row.clear.stopped' } },
         { say: 'On a playground, things move, and people move, too. A friend is at the bottom of the slide, and a swing goes back and forth! So we look first, and we wait until the way is clear.', show: { kind: 'safely', show: 'row.busy.moving' } },
-        { say: 'First, the slide! Ximena sits down, and her feet go first. She does not go on her tummy with her head in front. And she does not stand up, because she could fall!', show: { kind: 'safely', show: 'row.feet.tummy.stands' } },
+        { say: 'First, the slide! Dad stands close to it. Ximena sits down, and her feet go first. She does not go on her tummy with her head in front, because her head would get there first. And she does not stand up, because she could fall!', show: { kind: 'safely', show: 'row.feet.tummy.stands' } },
         { say: 'Ximena looks down the slide. A friend is at the bottom! If she slides now, she could bump her friend. So she waits at the top.', show: { kind: 'safely', show: 'row.busy.bump.waits' } },
         { say: 'Now her friend is gone, and the bottom is clear. Whee, Ximena slides down! One at a time, nobody gets bumped, and she lands on her feet.', show: { kind: 'safely', show: 'row.clear.slides.land' } },
         { say: 'Ximena does not stay at the bottom. She moves away, and now the next friend can slide!', show: { kind: 'safely', show: 'away' } },
         { say: 'Now, the swing! It is moving, back and forth. Up close, a moving swing can bump us. So Ximena stays far back, and the swing goes right by.', show: { kind: 'safely', show: 'row.moving.swingbump.back.swingpass' } },
         { say: 'Look, the swing stopped! Nobody is on it. Now Ximena walks by.', show: { kind: 'safely', show: 'row.stopped.by' } },
         // The yes or no kind, about her own swing.
-        { say: 'It is Ximena\'s turn to swing, and two hands hold on! Look at her swing. Her swing is moving. Can she get off now? No! Does she hold on and wait? Yes! If she gets off a moving swing, she could fall.', show: { kind: 'safely', show: 'row.ridemove.hold.swingfall' } },
+        { say: 'It is Ximena\'s turn to swing, and two hands hold on! Look at her swing. Her swing is moving. Is it safe to get off now? No! Does she have to hold on and wait? Yes! If she gets off a moving swing, she could fall.', show: { kind: 'safely', show: 'row.ridemove.hold.swingfall' } },
         { say: 'Slower, slower, stop! Now her swing stopped. She gets off, and she does not fall. Then she walks away from the swing.', show: { kind: 'safely', show: 'row.ridestop.getoff' } },
         { say: 'Dad sits on the bench, and Ximena plays in the sand. Nothing is in the way, so Dad can see her! Then she goes behind the bush. The bush is in the way, so Dad cannot see her.', show: { kind: 'safely', show: 'row.seesand.hidbush' } },
         // The see kind, both ways.
-        { say: 'Where can Dad see Ximena? By the big ball! Where can Dad not see Ximena? Behind the little house! So Ximena stays where Dad can see her, and he can help her fast.', show: { kind: 'safely', show: 'row.seeball.hidhouse' } },
+        { say: 'Where can Dad see Ximena? By the big ball! Dad looks for Ximena. Where is something in the way? Behind the little house! So Ximena stays where Dad can see her, and he can help her fast.', show: { kind: 'safely', show: 'row.seeball.hidhouse' } },
         // The step kind, two of its three answers; the third is on the next line.
         { say: 'Listen. The slide is empty. Ximena lies on her tummy at the top, with her head in front. What does she do now? She sits down, feet first! Listen. Ximena sits at the top, feet first. A friend is at the bottom. What does she do now? She waits at the top!', show: { kind: 'safely', show: 'row.feet.waits' } },
         // The step kind, and then the look kind.
@@ -8644,9 +8644,9 @@ function PREK3_MODULES() { return [
         // The could kind, a way that is not safe and a safe one.
         { say: 'Pretend Ximena stands up on the slide. What could happen? She could fall! Now pretend she sits down, feet first, and the bottom is clear. What could happen? She lands on her feet!', show: { kind: 'safely', show: 'row.fall.land' } },
         // The yes or no kind, about the slide and the swing.
-        { say: 'Look at the slide. A friend is at the bottom. Can she slide now? No! Does she wait? Yes! Now look at the swing. The swing stopped. Can she walk by now? Yes! Does she stay back? No!', show: { kind: 'safely', show: 'row.busy.stopped' } },
+        { say: 'Look at the slide. A friend is at the bottom. Is it safe to slide now? No! Does she have to wait? Yes! Now look at the swing. The swing stopped. Is it safe to walk by now? Yes! Does she have to stay back? No!', show: { kind: 'safely', show: 'row.busy.stopped' } },
         { say: 'Now you try, with your grown-up right beside you. Go to a playground together. Look at the slide, or look at a swing. Is it clear? Did it stop? Tell your grown-up what you see!', show: null },
-        { say: 'Look first! Ximena sits down, feet first. She waits until the bottom is clear, and she stays back from a moving swing. And she plays in the sand, where Dad can see her!', show: { kind: 'safely', show: 'row.feet.waits.back.seesand' } },
+        { say: 'Look first! Ximena sits down, feet first. She waits until the bottom is clear, and she stays back from a moving swing.', show: { kind: 'safely', show: 'row.feet.waits.back' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.1 (demonstrates safe behaviors by following classroom and playground rules with adult guidance.), in part, since the lesson teaches the playground\'s rules, each with its reason, sitting down feet first on the slide, one child at a time, waiting until the bottom is clear and moving away, staying back from a moving swing, holding on and getting off when it has stopped, and staying where a grown-up can see, and asks the child what comes next on the slide, what to do when the way is clear or not, what could happen, where a grown-up can see a child, and yes or no about each, each told by a tap, with a turn of the child\'s own to look at a slide or a swing with a grown-up, while the classroom\'s rules are Rules at school\'s, the climber is Run, jump, climb and pedal\'s, and the child\'s own following of the rules, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-PMP 6 (demonstrates knowledge of personal safety practices and routines), whose 36 to 48 month progression reads "Shows awareness of a growing number of personal safety practices and routines. Looks to adults for support in enacting these.", in part, since the lesson teaches the safety practices of a slide and a swing and staying where a grown-up can see and help, while looking to an adult for that help, which is the child\'s own, waits (EARMARKS E12).'],
@@ -14758,7 +14758,7 @@ function PREK_MODULES() { return [
   // In plain terms: every place has a rule and every rule has a reason, so in a new place a child stops and asks what could go wrong there, and
   // finds the rule. The hall, the bus line, the lunch room and a fire drill each have a safe way and a reason; the stairs, the parking lot, a wet floor and
   // the gym are the new places. Remember the rules teaches the classroom's. The bus line is the National Highway Traffic Safety Administration's
-  // (back from the curb until the bus has stopped and the driver says so; it gives two distances on two pages, so no number is said, and a
+  // (back from the curb until the bus has stopped and the driver says so, here until his teacher says go, and no running there; it gives two distances on two pages, so no number is said, and a
   // small child is hard for a driver to see), eating while seated the American Academy of Pediatrics' (never running, walking or playing with food in the
   // mouth), and the fire drill's four steps the National Fire Protection Association's (Learn Not to Burn, kindergarten, lesson 3: stop, line
   // up, get outside quickly and quietly, go to the class's meeting place), and they agree with kindergarten's emergencies lesson. A fire drill is said
@@ -14776,7 +14776,7 @@ function PREK_MODULES() { return [
     tagline: 'What could go wrong here?',
     lesson: {
       paragraphs: ['Every place has rules, and every rule has a reason. In the hall we walk on one side, since children come from both ways.',
-        'At the bus line we wait behind the line until the bus stops, since the driver may not see a small child. In the lunch room we sit down to eat, so the food goes down the right way.',
+        'At the bus line we wait behind the line until the bus stops and our teacher says go, since the driver may not see a small child. In the lunch room we sit down to eat, so the food goes down the right way.',
         'A fire drill is practice for getting out quickly. We stop, we get in line, we walk out, and we stay with our class.',
         'In a new place, we can stop and think, what could go wrong here? The answer helps us find the rule. We can always ask a grown-up, too.'],
       keyIdea: 'Every rule has a reason. In a new place, ask what could go wrong, and you can find the rule.',
@@ -14786,27 +14786,27 @@ function PREK_MODULES() { return [
       pictures: [{ serial: 'P319', alt: 'A small boy with straight dark brown hair to his chin, parted in the middle, and light olive skin in a cobalt-blue t-shirt and sand-colored pants, walking along one side of a wide bright school hall with empty hands, his teacher walking right beside him, a woman with gray hair in a round natural afro and deep brown skin in a forest-green dress, one door open at the far end of the hall, both smiling', step: 0 }],
       script: [
         { say: 'Yosef goes all over his school now! He goes to the hall, the bus line and the lunch room. Every place has rules.', show: { kind: 'safely', show: 'row.hall.bus.lunch' } },
-        { say: 'Why do places have rules? Each rule keeps us safe from something. So Yosef stops, and he thinks about what could go wrong!', show: { kind: 'safely', show: 'think' } },
-        { say: 'In the hall, children come from both ways. If Yosef runs, he could bump somebody! So he walks on one side. He is quiet, too, since other classes are learning.', show: { kind: 'safely', show: 'row.runs.hallbump.walks' } },
-        { say: 'At the bus line, a big bus comes close, and the driver may not see a small child. Over the line, Yosef could be too close to the bus! So he waits behind the line with his teacher until the bus stops.', show: { kind: 'safely', show: 'row.bus.over.busnear.behind' } },
+        { say: 'Why do places have rules? Every rule has a reason. So Yosef stops, and he thinks about what could go wrong! If he forgets a rule, his teacher gives him a reminder.', show: { kind: 'safely', show: 'think' } },
+        { say: 'In the hall, children come from both ways. If Yosef runs, he could bump somebody! So he walks on one side. Can he use his big voice here? No! He is quiet, since other classes are learning.', show: { kind: 'safely', show: 'row.hall.runs.hallbump.walks' } },
+        { say: 'At the bus line, a big bus comes close, and the driver may not see Yosef. So nobody runs here! Over the line, he could be too close to the bus. He waits behind the line until the bus stops and his teacher says go.', show: { kind: 'safely', show: 'row.bus.over.busnear.behind' } },
         { say: 'In the lunch room, Yosef sits down to eat. If he walks with food in his mouth, the food can go down the wrong way, and he coughs. Friends walk by with full trays, so nobody runs here.', show: { kind: 'safely', show: 'row.lunch.sits.eatwalk.cough' } },
-        { say: 'Ring, ring! It is a fire drill. There is no fire. It is practice for getting out quickly! Yosef leaves his blocks, since carrying them could make him late.', show: { kind: 'safely', show: 'row.drill.stops.toys.late' } },
+        { say: 'Ring, ring! The fire alarm rings for a fire drill. There is no fire. It is practice for getting out quickly! Yosef leaves his blocks, since carrying them could make him late.', show: { kind: 'safely', show: 'row.drill.stops.toys.late' } },
         { say: 'First, Yosef stops. Next, he gets in line. Then he walks out with his teacher. Last, he stays outside with his class, so his teacher can count everyone.', show: { kind: 'safely', show: 'row.stops.lines.out.outside' } },
         { say: 'Now Yosef is in a new place, the stairs. Nobody told him the rule! He stops and thinks. A foot could slip, and he could fall. So he holds the rail!', show: { kind: 'safely', show: 'row.stairs.rail' } },
         { say: 'In the parking lot, cars move, and a driver can see a grown-up better than a small child. So he holds a grown-up\'s hand. In the gym, friends throw balls, and a ball could bump him. So he stays far back!', show: { kind: 'safely', show: 'row.hand.gymback' } },
         // The way kind, both ways round.
         { say: 'Yosef is in the hall. Which way is safe? Walking on one side! Yosef is eating lunch. Which way needs a reminder? Walking while he eats!', show: { kind: 'safely', show: 'row.walks.sits.eatwalk' } },
-        { say: 'The bus is coming. Which way is safe? Behind the line! The fire drill bell rings. Which way needs a reminder? Carrying his blocks! Everyone forgets sometimes, and a reminder helps.', show: { kind: 'safely', show: 'row.behind.over.stops.toys' } },
-        // The wrong kind.
+        { say: 'The bus is coming. Which way is safe? Behind the line! The fire alarm rings. Which way needs a reminder? Carrying his blocks! Everyone forgets sometimes, and a reminder helps.', show: { kind: 'safely', show: 'row.behind.over.stops.toys' } },
+        // The wrong kind, three of its four stories; the last is told as what could go wrong, so that each line keeps to few places.
         { say: 'Listen. Pretend Yosef runs round a corner in the hall. What could go wrong? He could bump somebody! Listen. Pretend Yosef walks around with food in his mouth. What could go wrong? He could cough!', show: { kind: 'safely', show: 'row.hallbump.cough' } },
-        { say: 'Listen. Pretend Yosef steps over the line, and the bus is coming. What could go wrong? He could be too close to the bus! Listen. Pretend the fire drill bell rings, and Yosef goes back for his blocks. What could go wrong? He could be late for the line!', show: { kind: 'safely', show: 'row.busnear.late' } },
+        { say: 'Listen. Pretend Yosef steps over the line, and the bus is coming. What could go wrong? He could be too close to the bus! In a fire drill, his blocks could make him late for the line.', show: { kind: 'safely', show: 'row.busnear.late' } },
         // The drill kind.
-        { say: 'Listen. The fire drill bell rings, and Yosef is building with blocks. What does he do next? He leaves his blocks! Listen. The fire drill bell rings. Yosef gets in line, and his teacher opens the door. What does he do next? He walks out!', show: { kind: 'safely', show: 'row.stops.out' } },
+        { say: 'Listen. The fire alarm rings, and Yosef is building with blocks. What does he do next? He leaves his blocks! Listen. The fire alarm rings. Yosef gets in line, and his teacher opens the door. What does he do next? He walks out!', show: { kind: 'safely', show: 'row.stops.out' } },
         // The new kind.
-        { say: 'Yosef goes down the stairs, and he could fall. Which rule fits here? Holding the rail! Somebody spilled milk, and the floor is wet. Which rule fits here? Walking around it!', show: { kind: 'safely', show: 'row.rail.around' } },
-        // The yes or no kind, its two acts, in two places.
-        { say: 'Yosef is on the open grass, and no class is learning here. The grass is wide and open. Can Yosef run here? Yes! Does he have to walk here? No! Now Yosef is in the hall. Can he use his big voice here? No! Does he have to be quiet here? Yes!', show: { kind: 'safely', show: 'row.grass.hall' } },
-        { say: 'Now you try, with your grown-up right beside you. Go to a new place together, such as a store or some stairs. Ask, what could go wrong here? Then make a rule together, and follow it!', show: null },
+        { say: 'Yosef goes down the stairs, and he could fall. Which rule fits here? Holding the rail! Somebody spilled milk, and the floor is wet. Which rule fits here? Walking around it! Then he tells his teacher.', show: { kind: 'safely', show: 'row.rail.around' } },
+        // The yes or no kind, its two acts, in two places; the fourth way it asks, his big voice, is on line 3.
+        { say: 'Yosef is on the wide, open grass, and no class is learning. Can Yosef run here? Yes! Does running need a reminder here? No! Now Yosef is in the hall. Does he have to be quiet here? Yes!', show: { kind: 'safely', show: 'row.grass.hall' } },
+        { say: 'Now you try, with your grown-up right beside you. Go to a new place together, such as a store, some stairs or a ramp. Ask, what could go wrong here? Then make a rule together, and follow it!', show: null },
         { say: 'Every rule has a reason. In a new place, Yosef stops and thinks about what could go wrong. Then he finds the rule, and he holds the rail!', show: { kind: 'safely', show: 'row.think.rail' } },
       ],
     },
@@ -51461,12 +51461,12 @@ Object.assign(GENERATORS, {
 // Every picture stands on its own light card in both themes, so all the tiles of a question share one ground. Nobody in a picture is hurt or
 // called bad: a fall is a tip or a sit, a bump is two children touching, and a rule that is forgotten needs a reminder. The facts, by the sources each
 // lesson's comment names: a slide sitting up and feet first, one child at a time, the bottom clear; a swing stopped before a child gets off it, and
-// nobody close to a moving one; behind the line until the bus stops; seated to eat; and a fire drill's four steps.
+// nobody close to a moving one; behind the line until the bus stops and a grown-up says go; seated to eat; and a fire drill's four steps.
 const PP11_NAME = { clear: 'the slide with nobody on it', busy: 'the slide with a friend at the bottom', feet: 'Ximena sitting down, feet first', tummy: 'Ximena on her tummy at the top of the slide', stands: 'Ximena standing up on the slide', waits: 'Ximena waiting at the top', slides: 'Ximena sliding down', away: 'Ximena moving away from the slide', bump: 'Ximena bumping a friend', fall: 'Ximena falling on the slide', land: 'Ximena on her feet at the bottom',
   moving: 'the moving swing', stopped: 'the swing that stopped', back: 'Ximena staying back', by: 'Ximena walking by', ridemove: 'Ximena on her moving swing', ridestop: 'Ximena on her swing that stopped', hold: 'two hands holding on', getoff: 'Ximena getting off', swingbump: 'the swing bumping Ximena', swingpass: 'the swing going by Ximena', swingfall: 'Ximena falling off the swing',
   seesand: 'Ximena in the sand', seeball: 'Ximena by the big ball', hidbush: 'Ximena behind the bush', hidhouse: 'Ximena behind the little house',
-  hall: 'the hall', bus: 'the bus line', lunch: 'the lunch room', drill: 'the fire drill bell', grass: 'the open grass', stairs: 'the stairs', think: 'Yosef thinking', walks: 'Yosef walking on one side', runs: 'Yosef running in the hall', behind: 'Yosef behind the line', over: 'Yosef over the line', sits: 'Yosef sitting down to eat', eatwalk: 'Yosef walking while he eats', stops: 'Yosef leaving his blocks', toys: 'Yosef carrying his blocks',
-  hallbump: 'Yosef bumping somebody', busnear: 'Yosef too close to the bus', cough: 'Yosef coughing', late: 'Yosef late for the line', lines: 'Yosef in line', out: 'Yosef walking out', outside: 'Yosef outside with his class', rail: 'a hand holding the rail', hand: 'a hand holding a grown-up\'s hand', around: 'steps that go around a wet spot', gymback: 'Yosef staying far back' };
+  hall: 'the hall', bus: 'the bus line', lunch: 'the lunch room', drill: 'the fire alarm', grass: 'the open grass', stairs: 'the stairs', think: 'Yosef thinking', walks: 'Yosef walking on one side', runs: 'Yosef running in the hall', behind: 'Yosef behind the line', over: 'Yosef over the line', sits: 'Yosef sitting down to eat', eatwalk: 'Yosef walking while he eats', stops: 'Yosef leaving his blocks', toys: 'Yosef carrying his blocks',
+  hallbump: 'Yosef bumping somebody', busnear: 'Yosef too close to the bus', cough: 'Yosef coughing', late: 'Yosef late for the line', lines: 'Yosef in line', out: 'Yosef walking out', outside: 'Yosef outside with his class', rail: 'a hand holding the rail', hand: 'a hand holding a grown-up\'s hand', around: 'steps that go around a wet spot', gymback: 'Yosef staying far back from a ball' };
 const pp11Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
 // A token read: the pictures in it, or null for one the screen does not draw.
 export const pp11Read = (token) => { const parts = String(token).split('.'); const row = parts[0] === 'row'; const things = row ? parts.slice(1) : parts;
@@ -51477,7 +51477,7 @@ export const pp11Scene = (token) => { const ts = pp11Read(token); return ts ? { 
 export const pp11Said = (c) => { const tok = pp11Of(c); if (!tok) return null; const all = pp11Read(tok).map((t) => PP11_NAME[t]); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
 const PP11_HEARD = { clear: 'slide|clear', busy: 'friend', feet: 'feet first|feet go first', tummy: 'tummy', stands: 'stands? up', waits: 'waits?', slides: 'slides', away: 'moves away', bump: 'bump', fall: 'fall', land: 'lands on her feet', moving: 'moving|back and forth', stopped: 'stopped|swing', back: 'stays? back|stays far back', by: 'walks? by', ridemove: 'swing is moving', ridestop: 'swing stopped', hold: 'hands? holds?', getoff: 'gets off', swingbump: 'bump', swingpass: 'goes right by', swingfall: 'fall',
-  seesand: 'sand|see us', seeball: 'ball', hidbush: 'bush', hidhouse: 'little house', hall: 'hall', bus: 'bus', lunch: 'lunch', drill: 'fire drill', grass: 'grass', stairs: 'stairs', think: 'thinks?', walks: 'walks|walking', runs: 'runs', behind: 'behind the line', over: 'over the line|bus is coming', sits: 'sits|eating', eatwalk: 'walks with food|walking while he eats', stops: 'leaves his blocks|stops|bell rings', toys: 'carrying',
+  seesand: 'sand|see us', seeball: 'ball', hidbush: 'bush', hidhouse: 'little house', hall: 'hall', bus: 'bus', lunch: 'lunch', drill: 'fire drill', grass: 'grass', stairs: 'stairs', think: 'thinks?', walks: 'walks|walking', runs: 'runs', behind: 'behind the line', over: 'over the line|bus is coming', sits: 'sits|eating', eatwalk: 'walks with food|walking while he eats', stops: 'leaves his blocks|stops|alarm rings', toys: 'carrying',
   hallbump: 'bump', busnear: 'too close', cough: 'coughs?', late: 'late', lines: 'in line', out: 'walks out', outside: 'outside', rail: 'rail', hand: 'hand', around: 'around', gymback: 'stays far back' };
 export const pp11Heard = (t) => pp11Own(PP11_HEARD, t) || pp11Own(PP11_NAME, t);
 export const pp11Nouns = (v) => (v && typeof v.show === 'string' ? pp11Read(v.show) : null) || [];
@@ -51493,7 +51493,7 @@ const pp11Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o
 // same three steps on every screen, each right a third of the time: at the top and not sitting, at the top with a friend in the way, and at
 // the bottom. at is where a step belongs, for a reason about a tile that does not fit.
 export const PP11_STEPS = {
-  feet: { name: 'Sitting down, feet first', say: 'She sits down, feet first, so she can see where she goes.', told: ['The slide is empty. Ximena lies on her tummy at the top, with her head in front.', 'The slide is empty. Ximena stands up at the top.'], not: { waits: 'is done, since she sits feet first now.', away: 'is for the top, and she is at the bottom.' } },
+  feet: { name: 'Sitting down, feet first', say: 'She sits down, feet first, so she lands on her feet.', told: ['The slide is empty. Ximena lies on her tummy at the top, with her head in front.', 'The slide is empty. Ximena stands up at the top.'], not: { waits: 'is done, since she sits feet first now.', away: 'is for the top, and she is at the bottom.' } },
   waits: { name: 'Waiting at the top', say: 'She waits at the top until her friend is out of the way.', told: ['Ximena sits at the top, feet first. A friend is at the bottom.', 'Ximena sits at the top, feet first. A friend is sliding down.'], not: { feet: 'is for a friend in the way, and the slide is empty.', away: 'is for the top, and she is at the bottom.' } },
   away: { name: 'Moving away', say: 'She moves away, so her friend can slide.', told: ['Ximena slid down, and she sits at the bottom. A friend is at the top.', 'Ximena sits at the bottom of the slide. A friend wants to slide.'], not: { feet: 'is for the bottom, and she is at the top.', waits: 'is for the bottom, and she is at the top.' } },
 };
@@ -51503,9 +51503,9 @@ function pp11Step(rng) { const t = pick(rng, Object.keys(PP11_STEPS)); const S =
 // time, and the same two tiles stand under it either way, so only looking tells, which is the lesson. go and stop are the two ends: the
 // picture, what it shows, what she does, the tile's name and, for the other tile's reason, what that one needs.
 export const PP11_LOOK = {
-  slide: { story: 'Look at the slide. Ximena wants to slide.', go: ['clear', 'the bottom is clear', 'slides', 'She slides down.', 'Sliding down', 'needs a clear bottom, and a friend is there.'], stop: ['busy', 'a friend is at the bottom', 'waits', 'She waits at the top.', 'Waiting at the top', 'is for a friend in the way, and the bottom is clear.'], can: 'Can she slide now?', does: 'Does she wait?' },
-  swing: { story: 'Look at the swing. Ximena wants to walk by.', go: ['stopped', 'the swing stopped', 'by', 'She walks by.', 'Walking by', 'needs a swing that stopped, and this one is moving.'], stop: ['moving', 'the swing is moving', 'back', 'She stays back.', 'Staying back', 'is for a moving swing, and this one stopped.'], can: 'Can she walk by now?', does: 'Does she stay back?' },
-  ride: { story: 'Look at her swing. Ximena wants to get off.', go: ['ridestop', 'her swing stopped', 'getoff', 'She gets off.', 'Getting off', 'needs a swing that stopped, and this one is moving.'], stop: ['ridemove', 'her swing is moving', 'hold', 'She holds on and waits.', 'Holding on', 'is for a moving swing, and this one stopped.'], can: 'Can she get off now?', does: 'Does she hold on and wait?' },
+  slide: { story: 'Look at the slide. Ximena wants to slide.', go: ['clear', 'the bottom is clear', 'slides', 'She slides down.', 'Sliding down', 'needs a clear bottom, and a friend is there.'], stop: ['busy', 'a friend is at the bottom', 'waits', 'She waits at the top.', 'Waiting at the top', 'is for a friend in the way, and the bottom is clear.'], can: 'Is it safe to slide now?', does: 'Does she have to wait?' },
+  swing: { story: 'Look at the swing. Ximena wants to walk by.', go: ['stopped', 'the swing stopped', 'by', 'She walks by.', 'Walking by', 'needs a swing that stopped, and this one is moving.'], stop: ['moving', 'the swing is moving', 'back', 'She stays back.', 'Staying back', 'is for a moving swing, and this one stopped.'], can: 'Is it safe to walk by now?', does: 'Does she have to stay back?' },
+  ride: { story: 'Look at her swing. Ximena wants to get off.', go: ['ridestop', 'her swing stopped', 'getoff', 'She gets off.', 'Getting off', 'needs a swing that stopped, and this one is moving.'], stop: ['ridemove', 'her swing is moving', 'hold', 'She holds on and waits.', 'Holding on and waiting', 'is for a moving swing, and this one stopped.'], can: 'Is it safe to get off now?', does: 'Does she have to hold on and wait?' },
 };
 const pp11Up = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function pp11Look(rng) { const k = pick(rng, Object.keys(PP11_LOOK)); const L3 = PP11_LOOK[k]; const [now, other] = rng() < 0.5 ? [L3.go, L3.stop] : [L3.stop, L3.go];
@@ -51521,11 +51521,13 @@ export const PP11_COULD = [
 const PP11_COULD_NAME = { bump: 'Bumping a friend', land: 'Landing on her feet', fall: 'Falling', swingbump: 'This swing', swingpass: 'This swing', swingfall: 'Falling', getoff: 'Getting off with no fall' };
 function pp11Could(rng) { const i = Math.floor(rng() * PP11_COULD.length); const [now, other] = shuffle(rng, PP11_COULD[i]);
   return pp11Ask(rng, { story: `Listen. ${now[1]}`, prompt: 'What could happen?', answer: now[0], key: `pp11 could ${i}`, explain: now[2], wrong: [[other[0], PP11_COULD_NAME[other[0]], other[3]]] }); }
-// Where can Dad see Ximena? Where can Dad not see Ximena? An open place beside a hidden one, and either is asked for.
+// Where can Dad see Ximena? Dad looks for Ximena. Where is something in the way? An open place beside a hidden one, and either is asked for,
+// the hidden one with no not in its question (the second read's C21).
 export const PP11_SEE = { seesand: ['In the sand', true], seeball: ['By the big ball', true], hidbush: ['Behind the bush', false, 'The bush'], hidhouse: ['Behind the little house', false, 'The little house'] };
 function pp11See(rng) { const o = pick(rng, ['seesand', 'seeball']); const h = pick(rng, ['hidbush', 'hidhouse']); const [t, x] = rng() < 0.5 ? [o, h] : [h, o]; const way = (k) => (PP11_SEE[k][1] ? 'Nothing is in the way, so Dad can see her.' : `${PP11_SEE[k][2]} is in the way, so Dad cannot see her.`);
-  return pp11Ask(rng, { prompt: t === o ? 'Where can Dad see Ximena?' : 'Where can Dad not see Ximena?', answer: t, key: `pp11 see ${t}`, explain: `${PP11_SEE[t][0]}. ${way(t)}`, wrong: [[x, PP11_SEE[x][0], PP11_SEE[x][1] ? 'has nothing in the way, so Dad can see her.' : `has ${PP11_SEE[x][2].toLowerCase()} in the way, so Dad cannot see her.`]] }); }
-// Yes or no (pre-K 3). The same three things to look at, clear or not, each asked both ways: can she go, and does she wait? So every picture
+  return pp11Ask(rng, { story: t === o ? null : 'Dad looks for Ximena.', prompt: t === o ? 'Where can Dad see Ximena?' : 'Where is something in the way?', answer: t, key: `pp11 see ${t}`, explain: `${PP11_SEE[t][0]}. ${way(t)}`, wrong: [[x, PP11_SEE[x][0], PP11_SEE[x][1] ? 'has nothing in the way, so Dad can see her.' : `has ${PP11_SEE[x][2].toLowerCase()} in the way, so Dad cannot see her.`]] }); }
+// Yes or no (pre-K 3). The same three things to look at, clear or not, each asked both ways: is it safe to go, and does she have to wait? Said so, since a child can always choose to wait
+// (the second read's C9 and C19). So every picture
 // and every question is Yes half the time. It asks about a thing the look bank's card did not, and never the slide after a step told her to wait.
 function pp11YesNoPlay(rng) { const k = pick(rng, Object.keys(PP11_LOOK)); const L3 = PP11_LOOK[k]; const go = rng() < 0.5; const can = rng() < 0.5; const [now, other] = go ? [L3.go, L3.stop] : [L3.stop, L3.go]; const yes = go === can;
   return pp11Ask(rng, { story: L3.story, prompt: can ? L3.can : L3.does, show: now[0], yes, key: `pp11 yesno ${k}`, across: acrossBanks('yesno', ['look', 'step'], [`clear ${k}`]), explain: `${yes ? 'Yes' : 'No'}. ${pp11Up(now[1])}.`, why: `would mean ${other[1]}, but ${now[1]}.` }); }
@@ -51537,7 +51539,7 @@ export const PP11_WAYS = {
   hall: { story: 'Yosef is in the hall.', safe: ['walks', 'Walking on one side', 'Then he leaves room for everyone.', 'leaves room for everyone, so it needs no reminder.'], other: ['runs', 'Running', 'He could bump somebody.', 'could bump somebody, since children come from both ways.'] },
   bus: { story: 'The bus is coming.', safe: ['behind', 'Behind the line', 'Then he is not too close to the bus.', 'keeps him back from the bus, so it needs no reminder.'], other: ['over', 'Over the line', 'He could be too close to the bus.', 'is too close to the bus, and the driver may not see him.'] },
   lunch: { story: 'Yosef is eating lunch.', safe: ['sits', 'Sitting down to eat', 'Then his food goes down the right way.', 'helps food go down the right way, so it needs no reminder.'], other: ['eatwalk', 'Walking while he eats', 'The food can go down the wrong way.', 'could make the food go down the wrong way.'] },
-  drill: { story: 'The fire drill bell rings.', safe: ['stops', 'Leaving his blocks', 'Then he gets out quickly.', 'helps him get out quickly, so it needs no reminder.'], other: ['toys', 'Carrying his blocks', 'It could make him late.', 'could make him late for the line.'] },
+  drill: { story: 'The fire alarm rings.', safe: ['stops', 'Leaving his blocks', 'Then he gets out quickly.', 'helps him get out quickly, so it needs no reminder.'], other: ['toys', 'Carrying his blocks', 'It could make him late.', 'could make him late for the line.'] },
 };
 function pp11Way(rng) { const k = pick(rng, Object.keys(PP11_WAYS)); const W = PP11_WAYS[k]; const safe = rng() < 0.5; const [t, x] = safe ? [W.safe, W.other] : [W.other, W.safe];
   return pp11Ask(rng, { story: W.story, prompt: safe ? 'Which way is safe?' : 'Which way needs a reminder?', answer: t[0], key: `pp11 way ${k}`, across: acrossBanks('way', ['yesno'], [`place ${k}`]), explain: `${t[1]}. ${t[2]}`, wrong: [[x[0], x[1], x[3]]] }); }
@@ -51547,35 +51549,38 @@ export const PP11_WRONG = {
   hallbump: { place: 'hall', name: 'Bumping somebody', say: 'He could bump somebody. Children come from both ways.', told: ['Pretend Yosef runs round a corner in the hall.', 'Pretend Yosef runs to his class, and children come from both ways.'], when: 'happens when he runs, and he does not run.' },
   busnear: { place: 'bus', name: 'Being too close to the bus', say: 'He could be too close to the bus. The driver may not see him.', told: ['Pretend Yosef steps over the line, and the bus is coming.', 'Pretend Yosef stands over the line, and the bus is coming.'], when: 'needs a bus, and no bus is here.' },
   cough: { place: 'lunch', name: 'Coughing', say: 'He could cough. Food can go down the wrong way.', told: ['Pretend Yosef walks around with food in his mouth.', 'Pretend Yosef gets up from lunch, and his mouth is full of food.'], when: 'happens with food in his mouth, and he is not eating.' },
-  late: { place: 'drill', name: 'Being late', say: 'He could be late for the line. His class gets in line now.', told: ['Pretend the fire drill bell rings, and Yosef goes back for his blocks.', 'Pretend the fire drill bell rings, and Yosef is carrying his blocks.'], when: 'happens in a fire drill, and no bell rings.' },
+  late: { place: 'drill', name: 'Being late', say: 'He could be late for the line. His class gets in line now.', told: ['Pretend the fire alarm rings, and Yosef goes back for his blocks.', 'Pretend the fire alarm rings, and Yosef is carrying his blocks.'], when: 'happens in a fire drill, and no alarm rings.' },
 };
 function pp11Wrong(rng) { const [t, a, b] = shuffle(rng, Object.keys(PP11_WRONG)); const W = PP11_WRONG[t];
   return pp11Ask(rng, { story: `Listen. ${pick(rng, W.told)}`, prompt: 'What could go wrong?', answer: t, key: `pp11 wrong ${t}`, across: acrossBanks('wrong', ['yesno'], [`place ${W.place}`]), explain: W.say, wrong: [a, b].map((x) => [x, PP11_WRONG[x].name, PP11_WRONG[x].when]) }); }
-// Listen. The fire drill bell rings, and Yosef is building with blocks. What does he do next? The four steps in order, three on a screen. A step before
+// Listen. The fire alarm rings, and Yosef is building with blocks. What does he do next? The four steps in order, three on a screen. A step before
 // the one asked is done and a step after it comes later, each by where the story left him (now) and what is not so yet (yet).
 export const PP11_DRILL = [
-  { id: 'stops', name: 'Leaving his blocks', say: 'He leaves his blocks, so he gets out quickly.', told: 'The fire drill bell rings, and Yosef is building with blocks.', yet: 'he is building with blocks' },
-  { id: 'lines', name: 'Getting in line', say: 'He gets in line, so his class is all together.', told: 'The fire drill bell rings. Yosef stops, and he leaves his blocks.', now: 'he left them', yet: 'he is not in line yet' },
-  { id: 'out', name: 'Walking out', say: 'He walks out with his teacher, and nobody runs.', told: 'The fire drill bell rings. Yosef gets in line, and his teacher opens the door.', now: 'he is in line', yet: 'he is not outside yet' },
-  { id: 'outside', name: 'Staying outside with his class', say: 'He stays outside with his class, so his teacher can count everyone.', told: 'The fire drill bell rings. Yosef gets in line, and he walks out with his class.', now: 'he is outside' },
+  { id: 'stops', name: 'Leaving his blocks', say: 'He leaves his blocks, so he gets out quickly.', told: 'The fire alarm rings, and Yosef is building with blocks.', yet: 'he is building with blocks' },
+  { id: 'lines', name: 'Getting in line', say: 'He gets in line, so his class is all together.', told: 'The fire alarm rings. Yosef stops, and he leaves his blocks.', now: 'he left them', yet: 'he is not in line yet' },
+  { id: 'out', name: 'Walking out', say: 'He walks out with his teacher, and nobody runs.', told: 'The fire alarm rings. Yosef gets in line, and his teacher opens the door.', now: 'he is in line', yet: 'he is not outside yet' },
+  { id: 'outside', name: 'Staying outside with his class', say: 'He stays outside with his class, so his teacher can count everyone.', told: 'The fire alarm rings. Yosef gets in line, and he walks out with his class.', now: 'he is outside' },
 ];
 function pp11Drill(rng) { const i = Math.floor(rng() * PP11_DRILL.length); const D = PP11_DRILL[i]; const others = shuffle(rng, PP11_DRILL.map((_, j) => j).filter((j) => j !== i)).slice(0, 2);
   return pp11Ask(rng, { story: `Listen. ${D.told}`, prompt: 'What does he do next?', answer: D.id, key: `pp11 drill ${D.id}`, explain: D.say, wrong: others.map((j) => [PP11_DRILL[j].id, PP11_DRILL[j].name, j < i ? `is done, since ${D.now}.` : `comes later, since ${D.yet}.`]) }); }
-// Somebody spilled milk, and the floor is wet. Which rule fits here? A new place with its danger told and never its rule. Three pairs, each with
-// either side told. A hand and a rail never stand together, and neither do a hand and staying back, since a child may well do both.
+// Somebody spilled milk, and the floor is wet. Which rule fits here? A new place with its danger told and never its rule. Two pairs, each with
+// either side told. A grown-up's hand is never a wrong tile, since a child who takes one is safe in any place, by a wet floor too (the second
+// read's M1); so it is dealt only as the answer, by the moving cars, beside the steps around a spill. A tile that is right each time it
+// stands would soon be tapped by habit, so that pair comes about one time in twelve.
 export const PP11_NEW = {
   rail: { name: 'Holding the rail', say: 'Holding the rail. It helps him if a foot slips.', told: ['Yosef goes down the stairs, and he could fall.', 'Yosef goes up the stairs, and a foot could slip.'], not: { around: 'is for stairs, and no stairs are here.', gymback: 'is for stairs, and no stairs are here.' } },
-  hand: { name: 'Holding a grown-up\'s hand', say: 'Holding a grown-up\'s hand. A driver can see a grown-up better.', told: ['Yosef is in the parking lot, and cars move there.', 'Yosef walks to the car, and other cars go by.'], not: { around: 'is for cars that move, and no cars are here.' } },
-  around: { name: 'Walking around it', say: 'Walking around it. Then he does not slip.', told: ['Somebody spilled milk, and the floor is wet.', 'Milk is on the floor, and a foot could slip.'], not: { rail: 'is for a wet floor, and no floor is wet here.', hand: 'is for a wet floor, and no floor is wet here.' } },
-  gymback: { name: 'Staying back', say: 'Staying back. The balls do not go that far.', told: ['Friends throw balls in the gym, and a ball could bump him.', 'Friends throw balls in the gym, and Yosef is there, too.'], not: { rail: 'is for balls in the gym, and no balls are here.' } },
+  hand: { name: 'Holding a grown-up\'s hand', say: 'Holding a grown-up\'s hand. A driver can see a grown-up better.', told: ['Yosef is in the parking lot, and cars move there.', 'Yosef walks to the car, and other cars go by.'] },
+  around: { name: 'Walking around it', say: 'Walking around it. Then he does not slip, and he tells his teacher.', told: ['Somebody spilled milk, and the floor is wet.', 'Milk is on the floor, and a foot could slip.'], not: { rail: 'is for a wet floor, and no floor is wet here.', hand: 'is for a wet floor, and no floor is wet here.' } },
+  gymback: { name: 'Staying back', say: 'Staying back. A ball could bump him if he is close.', told: ['Friends throw balls in the gym, and a ball could bump him.', 'Friends throw balls in the gym, and Yosef is there, too.'], not: { rail: 'is for balls in the gym, and no balls are here.' } },
 };
-export const PP11_NEW_PAIRS = [['rail', 'around'], ['hand', 'around'], ['gymback', 'rail']];
-function pp11New(rng) { const [t, x] = shuffle(rng, pick(rng, PP11_NEW_PAIRS));
+export const PP11_NEW_PAIRS = [['rail', 'around'], ['gymback', 'rail']];
+function pp11New(rng) { const [t, x] = rng() < 0.08 ? ['hand', 'around'] : shuffle(rng, pick(rng, PP11_NEW_PAIRS));
   return pp11Ask(rng, { story: pick(rng, PP11_NEW[t].told), prompt: 'Which rule fits here?', answer: t, key: `pp11 new ${t}`, explain: PP11_NEW[t].say, wrong: [[x, PP11_NEW[x].name, PP11_NEW[x].not[t]]] }); }
-// Yes or no (pre-K 4): one act, two places. Can Yosef run here? Does he have to walk here? The open grass is dealt beside the hall, the bus line or the
+// Yes or no (pre-K 4): one act, two places. Can Yosef run here? Does running need a reminder here? (Not whether he has to walk: in the lunch
+// room he has to sit, and at the bus line he has to wait, the second read's S4.) The open grass is dealt beside the hall, the bus line or the
 // lunch room, and running, or a big voice, is asked both ways, so every place and every question is Yes half the time. own is the place's own reason.
 export const PP11_HERE = {
-  run: { can: 'Can Yosef run here?', must: 'Does he have to walk here?', free: 'he can run here', bound: 'he has to walk here', grass: 'the grass is wide and open', own: { hall: 'children come from both ways', bus: 'a big bus comes close', lunch: 'friends walk by with full trays' } },
+  run: { can: 'Can Yosef run here?', must: 'Does running need a reminder here?', free: 'he can run here', bound: 'running needs a reminder here', grass: 'the grass is wide and open', own: { hall: 'children come from both ways', bus: 'a big bus comes close', lunch: 'friends walk by with full trays' } },
   voice: { can: 'Can he use his big voice here?', must: 'Does he have to be quiet here?', free: 'he can use his big voice here', bound: 'he has to be quiet here', grass: 'no class is learning on the grass', own: { hall: 'other classes are learning' } },
 };
 const PP11_AT = { hall: 'Yosef is in the hall.', bus: 'Yosef is at the bus line.', lunch: 'Yosef is in the lunch room.', grass: 'Yosef is on the open grass.' };

@@ -17465,24 +17465,38 @@ function COUNTING_MODULES() { return [
     lesson: {
       // Full standard (pass JW): sides and corners explained; a square is a special rectangle, as TEKS K.6A has it (the old lesson
       // said a rectangle's two sides are longer, which leaves a square out); the example showed a square captioned A triangle.
-      paragraphs: ['Shapes are told apart by their sides and corners. A side is a straight edge, and a corner is where two sides meet.', 'A circle is round, with no sides and no corners. A triangle has three sides and three corners.', 'A rectangle has four sides and four corners, like a door, and every corner is a square corner, like the corner of a book. Its opposite sides match, and often two sides are long and two are short.', 'A square is a special rectangle. It has four sides and four square corners too, and all four of its sides are the same length. A long rectangle is not a square.', 'A shape keeps its name when it turns or grows. A triangle upside down is still a triangle.'],
+      // Pass QQ (engineer KC7, reader KRB's row 7). In plain terms: pre-K 4's Any size, any turn says a shape keeps its name, and here a
+      // child proves the name, by counting sides and corners and looking for square corners, on shapes that are thin, turned, tall or
+      // small. A leaning rhombus shows why four sides alone make no rectangle, a corner gets its second name, vertex, and every question
+      // kind below is asked and answered on a line first.
+      paragraphs: ['Shapes are told apart by their sides and corners. A side is a straight edge, and a corner is where two sides meet.', 'A circle is round, with no sides and no corners. A triangle has three sides and three corners.', 'A rectangle has four sides and four corners, like a door, and every corner is a square corner, like the corner of a book. Its opposite sides match, and often two sides are long and two are short.', 'A square is a special rectangle. It has four sides and four square corners too, and all four of its sides are the same length. A long rectangle is not a square.', 'A shape keeps its name when it turns or grows. A triangle upside down is still a triangle, because it still has three sides and three corners.', 'A corner has a second name, a vertex. A triangle has a vertex at each of its three corners, and a circle has none.'],
       keyIdea: 'Count the sides and corners to tell shapes apart. A square is a special rectangle with all four sides the same.',
       example: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' }, caption: 'A square and a long rectangle. A square is a special rectangle.' },
       // Real things beside their shapes (pass JW): each line shows a drawn pair now, and its painting replaces the pair once it comes.
-      pictures: [{ serial: 'P18', alt: 'A round clock beside a circle', step: 5 }, { serial: 'P19', alt: 'A door beside a rectangle', step: 6 }, { serial: 'P20', alt: 'A square window beside a square', step: 7 }],
+      pictures: [{ serial: 'P18', alt: 'A round clock beside a circle', step: 14 }, { serial: 'P19', alt: 'A door beside a rectangle', step: 15 }, { serial: 'P20', alt: 'A square window beside a square', step: 16 }],
       script: [
         { say: 'This is a circle. It is round, with no sides and no corners.', show: { kind: 'shape', name: 'circle' } },
         { say: 'This is a triangle. Count its sides. One, two, three. A triangle has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
         { say: 'This is a rectangle. It has four sides and four corners, and every corner is a square corner, like the corner of a book. This one has two long sides and two short sides.', show: { kind: 'shape', name: 'rectangle' } },
         { say: 'This is a square. It has four sides and four square corners too, and all four sides are the same length.', show: { kind: 'shape', name: 'square' } },
-        { say: 'So a square is a special rectangle, with all its sides the same. A long rectangle is not a square.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
+        { say: 'Look at the square. Is this shape a rectangle? Yes. It has four sides and four square corners, so a square is a special rectangle, with all its sides the same. A long rectangle is not a square, because two of its sides are longer.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
+        { say: 'A triangle can be tall and thin, or upside down. Count the sides. One, two, three. Each one has three sides and three corners, so it is still a triangle.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle', variant: 'thin' }, b: { kind: 'shape', name: 'triangle', variant: 'turned' } } },
+        { say: 'What shape is this? It is a square, turned on its corner. It still has four square corners, and all four sides are the same length.', show: { kind: 'shape', name: 'square', variant: 'turned' } },
+        { say: 'A rectangle can stand up tall or lie down long, and it can be big or small. Turned or not, a shape keeps its name.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle', variant: 'tall' }, b: { kind: 'shape', name: 'rectangle', size: 'small' } } },
+        { say: 'Here is a rhombus, leaning over. Is this shape a rectangle? No. It has four sides, but it leans, so its corners are not square corners.', show: { kind: 'shape', name: 'rhombus', variant: 'leaning' } },
+        { say: 'How many corners does this shape have? Touch each one and count. One, two, three. This triangle has three corners, and a circle has zero.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle', variant: 'wide' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'How many sides does this shape have? One, two, three, four. This rectangle has four sides, and it has four corners to match.', show: { kind: 'shape', name: 'rectangle', variant: 'tall' } },
+        { say: 'A corner has a second name. Grown-ups call it a vertex. Each corner of this triangle is a vertex, and a circle has no vertex at all.', show: { kind: 'pair', a: { kind: 'shape', name: 'triangle' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'Two of these are the same shape. Which one is different? The square is different. It has four corners, and both triangles have three.', show: { kind: 'row', items: [{ kind: 'item', shape: 'triangle', colour: 'green' }, { kind: 'item', shape: 'square', colour: 'green' }, { kind: 'item', shape: 'triangle~thin', colour: 'green' }] } },
+        { say: 'Now a riddle. I have three sides and three corners. Which shape am I? A triangle!', show: { kind: 'shape', name: 'triangle', variant: 'turned' } },
         { say: 'Look around you for shapes. This round clock is a circle, with no corners at all.', show: { kind: 'pair', a: { kind: 'clock', hour: 3, minute: 0 }, b: { kind: 'shape', name: 'circle' } } },
         { say: 'This door is a rectangle, with two long sides and two short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'door' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'This window is a square, with all four sides the same length.', show: { kind: 'pair', a: { kind: 'icon', name: 'window' }, b: { kind: 'shape', name: 'square' } } },
+        { say: 'Now you try with a grown-up. Find a rectangle near you, and touch each corner as you count. Then find a circle, and look for a corner.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle' }, b: { kind: 'shape', name: 'circle' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.6A (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles), K.6D in part (identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably; this lesson teaches telling shapes apart by their sides and corners, and leaves out the formal words for them, such as vertex) and K.6E in part (classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size; this lesson teaches sorting two-dimensional shapes, which keep their names when they turn or grow, and leaves out three-dimensional figures) and Common Core K.G.A.2 and K.G.B.4 in part (analyze and compare two- and three-dimensional shapes, describing their similarities and differences; this lesson teaches comparing flat shapes by their sides and corners, and leaves out solid shapes).'],
-    generators: ['ks-name', 'ks-tap', 'ks-sides', 'ks-odd-one-out', 'ks-corners', 'ks-special-rectangle'],
+    sources: ['Aligned with Texas TEKS K.6A (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles), K.6D (identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably) and K.6E in part (classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size; this lesson teaches sorting two-dimensional shapes, thin, turned, tall, small and leaning ones among them, by their sides and corners, and leaves out three-dimensional figures, which Solid shapes sorts) and Common Core K.G.A.2 and K.G.B.4 in part (analyze and compare two- and three-dimensional shapes, describing their similarities and differences; this lesson teaches comparing flat shapes by their sides and corners, and leaves out solid shapes).'],
+    generators: ['ks-name', 'ks-tap', 'ks-corners', 'ks-odd-one-out', 'ks-is-it', 'ks-riddle', 'ks-sides', 'ks-vertex'],
   },
   {
     id: 'tracing-shapes',
@@ -17494,20 +17508,29 @@ function COUNTING_MODULES() { return [
     lesson: {
       // Full standard (pass JX): the lesson traced only the triangle while its questions ask for a circle, a square, a
       // triangle, a star and a heart, so it now traces all five, each said the way TRACE_LETTERS draws it.
-      paragraphs: ['A shape is a line that comes back to where it started. To trace one, start at the dot and go all the way around until you are back at the dot.', 'Turn at each corner. A square turns at four corners and a triangle at three, while a circle curves the whole way around with no corners. A star goes out to five points, and a heart has two round bumps and one point.', 'Go slowly and keep your finger on the line. If the line stops early, the shape has a gap and is not finished.'],
-      keyIdea: 'Start at the dot and go all the way around, back to the dot.',
+      // Pass QQ (engineer KC7, reader KRB's row 8). In plain terms: the rectangle, the one shape of K.6A it never traced, joins them, and the
+      // new idea is that a line which comes all the way back is closed, so a child thinks which way the finger goes next and tells a shape
+      // from its trace alone, in two question kinds beside the tracing (three traces and two of those a round).
+      paragraphs: ['A shape is a line that comes back to where it started. To trace one, start at the dot and go all the way around until you are back at the dot.', 'Turn at each corner. A square and a rectangle turn at four corners and a triangle at three, while a circle curves the whole way around with no corners. A star goes out to five points, and a heart has two round bumps and one point.', 'Go slowly and keep your finger on the line. When the line comes all the way back, the shape is closed. If the line stops early, the shape has a gap and is not finished.'],
+      keyIdea: 'Start at the dot and go all the way around, back to the dot. Then the shape is closed.',
       example: { kind: 'trace', text: 'shape-square', caption: 'Across, down, back across and up, back to the dot. That is a square.' },
       script: [
         { say: 'Watch the circle. Start at the dot at the top, go around to the left, and come all the way back to the dot. A circle has no corners.', show: { kind: 'trace', text: 'shape-circle' } },
-        { say: 'Now the square. Start at the dot, go across the top, down the side, back across the bottom and up. It turns at four corners.', show: { kind: 'trace', text: 'shape-square' } },
-        { say: 'The triangle starts at the dot at the top. Slide down, go across the bottom, and go back up to the dot. It turns at three corners.', show: { kind: 'trace', text: 'shape-triangle' } },
+        { say: 'Now the square. Start at the dot, go across the top, down the side, back across the bottom, and up to the dot. It turns at four corners.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'The rectangle starts at the dot too. Go across the long top, down the short side, back across the long bottom, and up to the dot. It turns at four corners, like the square, with two sides longer.', show: { kind: 'trace', text: 'shape-rectangle' } },
+        { say: 'The triangle starts at the dot at the top. Slide down the side, go across the bottom, and go back up to the dot. It turns at three corners.', show: { kind: 'trace', text: 'shape-triangle' } },
         { say: 'A star has five points. Start at the top point, go out to every point and back in between them, and end at the dot.', show: { kind: 'trace', text: 'shape-star' } },
         { say: 'A heart starts at the dot at its bottom point. Go up and around one bump, dip down in the middle, go around the other bump and back down to the point.', show: { kind: 'trace', text: 'shape-heart' } },
-        { say: 'Every shape ends back at the dot where it started. If the line stops early, the square has a gap and is not finished.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'Every shape ends back at the dot where it started. When the line comes all the way back, the shape is closed. Watch the square close.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'This square has its bottom side missing, so it has a gap and it is not closed. One more side would close it.', show: { kind: 'sticks', show: 'gap-square-short' } },
+        { say: 'You trace a rectangle. Where does your finger go first? Across the long top. Where does your finger go next? Down the short side.', show: { kind: 'trace', text: 'shape-rectangle' } },
+        { say: 'You trace a triangle. You go down the side, then across the bottom. Where does your finger go to close the triangle? Up to the dot.', show: { kind: 'trace', text: 'shape-triangle' } },
+        { say: 'You trace a shape, and your finger goes all the way around and never turns a corner. Which shape did you trace? The circle.', show: { kind: 'trace', text: 'shape-circle' } },
+        { say: 'Now you try with a grown-up. Draw a big rectangle in the air with one finger, and stop right where you started. Then it is closed.', show: { kind: 'trace', text: 'shape-rectangle' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.6F in part (create two-dimensional shapes using a variety of materials and drawings; this lesson teaches tracing a circle, a square, a triangle, a star and a heart, and leaves out making shapes from other materials) and K.6A (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles), and Common Core K.G.A.2 and K.G.B.5 (drawing shapes).'],
-    generators: ['kn-trace-shape', 'kn-trace-shape', 'kn-trace-shape', 'kn-trace-shape', 'kn-trace-shape'],
+    sources: ['Aligned with Texas TEKS K.6F in part (create two-dimensional shapes using a variety of materials and drawings; this lesson teaches tracing a circle, a square, a rectangle, a triangle, a star and a heart, and leaves out drawing them with no line to follow and making them from other materials) and K.6A in part (identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles; this lesson teaches naming the circle, the square, the rectangle and the triangle as it traces them, and leaves out squares as special rectangles, which Shapes teaches), and Common Core K.G.A.2 and K.G.B.5 (drawing shapes).'],
+    generators: ['ktr-trace-shape', 'ktr-trace-shape', 'ktr-trace-shape', 'ktr-which-shape', 'ktr-next-line'],
   },
   {
     id: 'counting-by-tens',
@@ -17640,21 +17663,34 @@ function COUNTING_MODULES() { return [
     lesson: {
       // Full standard (pass JX): rolling and stacking explained by the shape, flat and solid told apart, and the flat parts of
       // solids (TEKS K.6C) with a new question kind; the tagline said box, while a box often is not a cube (pass JJ).
-      paragraphs: ['Some shapes are flat, like a circle drawn on paper. Others are solid, things you can pick up and hold.', 'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with six flat square sides, so it stacks but does not roll. A can is a cylinder, which rolls on its side and stacks on its flat ends. An ice cream cone is a cone, with a point at one end and a flat circle at the other.', 'The flat parts of a solid are flat shapes. Trace around the end of a can and you draw a circle, and trace around a side of a block and you draw a square.'],
+      // Pass QQ (engineer KC7, reader KRB's row 12). In plain terms: pre-K 3 sorted balls, blocks, cans and cones by what they do; here each
+      // gets its name from its parts, a box shows that flat sides mean sliding and not rolling, real things are named beside the drawn
+      // solids, and the flat parts are traced, a circle, a square, a rectangle and a triangle.
+      paragraphs: ['Some shapes are flat, like a circle drawn on paper. Others are solid, things you can pick up and hold.', 'A ball is a sphere, round all over, so it rolls every way. A block is a cube, with six flat square sides, so it stacks but does not roll. A can is a cylinder, which rolls on its side and stacks on its flat ends. An ice cream cone is shaped like a cone, with a point at one end and a flat circle at the other. A box has flat sides all around, so it slides and does not roll.', 'The flat parts of a solid are flat shapes. Trace around the end of a can and you draw a circle, and trace around a side of a block and you draw a square. The long front of a box is a rectangle, and the front of a tent is a triangle.'],
       keyIdea: 'Solid shapes are things you can hold, like a sphere, a cube, a cylinder and a cone. Their flat parts are flat shapes.',
       example: { kind: 'solid', name: 'sphere', caption: 'A ball is a sphere.' },
       pictures: [{ serial: 'P23', alt: 'A circle drawn on paper beside a real ball', step: 0 }],
       script: [
         { say: 'A circle is flat, like a drawing on paper. A ball is a solid shape, a thing you can pick up and hold.', show: { kind: 'pair', a: { kind: 'shape', name: 'circle' }, b: { kind: 'solid', name: 'sphere' } } },
-        { say: 'A ball is a sphere. It is round all over, so it rolls every way.', show: { kind: 'solid', name: 'sphere' } },
-        { say: 'A block is a cube. Every flat side is a square, so it stacks and slides, but it does not roll.', show: { kind: 'solid', name: 'cube' } },
-        { say: 'A can is a cylinder. Its two flat ends are circles. On its side it rolls, and standing on an end it stacks.', show: { kind: 'solid', name: 'cylinder' } },
-        { say: 'An ice cream cone is a cone. It has a point at one end and a flat circle at the other, and it rolls around in a circle.', show: { kind: 'solid', name: 'cone' } },
-        { say: 'Trace around the flat end of a can and you draw a circle. Trace around a side of a block and you draw a square.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'This ball is a sphere. It is round all over, with no flat part, so it rolls every way and never stacks.', show: { kind: 'pair', a: { kind: 'real', show: ['ball'] }, b: { kind: 'solid', name: 'sphere' } } },
+        { say: 'This block is a cube. Every side of it is a flat square, so it stacks and slides, but it does not roll.', show: { kind: 'pair', a: { kind: 'real', show: ['block'] }, b: { kind: 'solid', name: 'cube' } } },
+        { say: 'This can is a cylinder. It has a curved side and two flat circles, one at each end. It rolls on its side, and it stacks on its end.', show: { kind: 'pair', a: { kind: 'real', show: ['can'] }, b: { kind: 'solid', name: 'cylinder' } } },
+        { say: 'An ice cream cone is shaped like a cone. A cone has a point at one end and a flat circle at the other. On its side, it rolls around in a circle.', show: { kind: 'solid', name: 'cone' } },
+        { say: 'A box has flat sides all around, like a cube, so it slides and does not roll. Some of its sides are longer.', show: { kind: 'solid', name: 'box' } },
+        { say: 'Can this shape roll? Look for a curved side. The cylinder has one, so yes, it rolls. The cube has flat sides only, so no, it slides.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'cube' } } },
+        { say: 'What solid shape is this party hat? It has a point at the top and a flat circle at the bottom, so it is a cone.', show: { kind: 'real', show: ['hat'] } },
+        { say: 'Which thing is a cylinder, the drum or the present? The drum. It has two flat round ends. The present has flat square sides, so it is a cube.', show: { kind: 'real', show: ['drum', 'present'] } },
+        { say: 'Is this shape flat or solid? You can pick up a cube and hold it, so it is solid. A square is like a drawing on paper, so it is flat.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'shape', name: 'square' } } },
+        { say: 'Solid shapes have flat parts. Trace around the flat end of a can and you draw a circle.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'shape', name: 'circle' } } },
+        { say: 'Trace around one flat side of a block. What flat shape do you draw? You draw a square.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'shape', name: 'square' } } },
+        { say: 'Trace around the long front of a box and you draw a rectangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'box' }, b: { kind: 'shape', name: 'rectangle' } } },
+        { say: 'This solid shape looks like a tent, and grown-ups call it a prism. Trace around its front and you draw a triangle.', show: { kind: 'pair', a: { kind: 'solid', name: 'prism' }, b: { kind: 'shape', name: 'triangle' } } },
+        { say: 'Here is a riddle. I roll on my side, and I stack on my end. Which solid shape am I? A cylinder!', show: { kind: 'solid', name: 'cylinder' } },
+        { say: 'Now you try with a grown-up. Find a can and a box, and see which one rolls. Then trace around the end of the can.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'box' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.6B (identify three-dimensional solids, including cylinders, cones, spheres, and cubes, in the real world) and K.6C (identify two-dimensional components of three-dimensional objects), and Common Core K.G.A.3 (identify shapes as two-dimensional (lying in a plane, "flat") or three-dimensional ("solid")).'],
-    generators: ['kd-name-solid', 'kd-tap-solid', 'kd-real-thing', 'kd-flat-or-solid', 'kd-rolls', 'kd-flat-face'],
+    sources: ['Aligned with Texas TEKS K.6B (identify three-dimensional solids, including cylinders, cones, spheres, and cubes, in the real world), K.6C (identify two-dimensional components of three-dimensional objects) and K.6E in part (classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size; this lesson teaches telling flat shapes from solid ones and sorting solid shapes and real things by their curved sides, flat parts and points, and leaves out sorting two-dimensional shapes from each other, which Shapes does), and Common Core K.G.A.3 (identify shapes as two-dimensional (lying in a plane, "flat") or three-dimensional ("solid")) and K.G.B.4 in part (analyze and compare two- and three-dimensional shapes, describing their similarities and differences; this lesson teaches comparing solid shapes by their parts and what they do, and leaves out comparing flat shapes with each other).'],
+    generators: ['kd-name-solid', 'kd-tap-solid', 'kd-real-thing', 'kd-flat-or-solid', 'kd-rolls', 'kd-flat-face', 'kd-riddle'],
   },
   {
     id: 'making-ten',
@@ -55331,97 +55367,249 @@ const SHAPES = [
   { name: 'square', sides: 4, corners: 4 },
   { name: 'rectangle', sides: 4, corners: 4 },
 ];
-// What each shape has, in the lesson's words, for the explanations.
-const SHAPE_HAS = { circle: 'is round, with no sides and no corners', triangle: 'has three sides and three corners', square: 'has four sides, all the same length', rectangle: 'has four sides and four square corners' };
-// The same words where a square may stand beside the rectangle: a square has four square corners too, so the rectangle's reason also
-// says its long and short sides, which the square does not have (pass PP).
-const shapeTold = (name) => `${SHAPE_HAS[name]}${name === 'rectangle' ? ', two long sides and two short' : ''}`;
 const pickShape = (rng) => SHAPES[randInt(rng, 0, SHAPES.length - 1)];
-// The other shapes for a question, leaving out the one whose name would also be true (avoid): a square is a rectangle too.
-const otherShapes = (rng, not, n, avoid = null) => shuffle(rng, SHAPES.filter((x) => x.name !== not.name && x.name !== avoid)).slice(0, n);
+// Kindergarten's Shapes, rebuilt (pass QQ, engineer KC7, reader KRB's row 7). In plain terms: every shape comes in several looks (thin, wide,
+// upside down, turned on its corner, tall, small), so its name is proved by counting and never by one familiar picture, and every wrong tap
+// has a reason read from the two tables below. QQ7_LOOKS lists the looks the screen can draw, and never a look no line speaks of.
+const QQ7_LOOKS = { circle: ['plain', 'small'], triangle: ['plain', 'thin', 'wide', 'turned', 'small'], square: ['plain', 'turned', 'small'], rectangle: ['plain', 'tall', 'thin'], rhombus: ['leaning'] };
+const QQ7_FLAT = Object.keys(QQ7_LOOKS).filter((x) => x !== 'rhombus');
+// Each shape's sides (and corners, always as many), what it has, for the explanations (told) and for a reason (has), and what two alike share (both).
+const QQ7_FACTS = {
+  circle: { n: 0, told: 'is round, with no sides and no corners', has: 'is round, with no corners', both: 'are round' },
+  triangle: { n: 3, told: 'has three sides and three corners', has: 'has three corners', both: 'have three corners' },
+  square: { n: 4, told: 'has four square corners, and all four sides are the same length', has: 'has four sides the same length', both: 'have four sides the same length' },
+  rectangle: { n: 4, told: 'has four square corners, two long sides and two short', has: 'has four corners', both: 'have two long sides and two short' },
+};
+const qq7Count = (n) => (n === 0 ? 'none' : NUMBER_NAMES[n]);
+const qq7Tile = (name, look) => `shape:${name}${look && look !== 'plain' ? `~${look}` : ''}`;
+const qq7Look = (rng, name) => pick(rng, QQ7_LOOKS[name]);
+const qq7Shown = (name, look) => ({ kind: 'shape', name, ...(look && look !== 'plain' ? { variant: look } : {}) });
+// Other shapes for a question, never the one whose name would be true as well (avoid): a square is a rectangle too.
+const qq7Others = (rng, name, n, avoid = null) => shuffle(rng, QQ7_FLAT.filter((x) => x !== name && x !== avoid)).slice(0, n);
+// Why the shape w does not fit where s is meant: what w has against what s has ("has three corners, and a square has four."). Two four-sided
+// shapes are told apart by their sides, and the leaning rhombus by its corners.
+const qq7Why = (w, s, who) => (w === 'rhombus' ? 'leans, so its corners are not square corners.'
+  : w === 'square' && s === 'rectangle' ? `has four sides the same length, and two sides of ${who} are longer.`
+    : w === 'rectangle' && s === 'square' ? `has two longer sides, and the sides of ${who} are all the same.`
+      : `${QQ7_FACTS[w].has}, and ${who} has ${qq7Count(QQ7_FACTS[s].n)}.`);
+// How many corners, or how many sides, a shape in any look has: zero, three or four, so a circle is counted too. The count comes first, then
+// a shape with it. A wrong count is told by the shape that does have it. One count question about a shape a round (aboutWords).
+function qq7CountQ(rng, what) {
+  const n = pick(rng, [0, 3, 3, 4, 4]); const name = pick(rng, QQ7_FLAT.filter((x) => QQ7_FACTS[x].n === n)); const answer = String(n);
+  const choices = shuffle(rng, ['0', '3', '4']); const OWNER = { 0: 'circle', 3: 'triangle', 4: 'square' };
+  return { type: 'choice', story: null, prompt: `How many ${what} does this shape have?`, choices, answer, aboutWords: [`qq7 count ${name}`],
+    explain: n === 0 ? `A circle is round all the way around, so it has zero ${what}.` : `Count the ${what}, ${countUp(n)}. A ${name} has ${countWords(n)} ${what}.`,
+    visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
+    whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(c === '0' ? 'zero' : NUMBER_NAMES[Number(c)]), why: `is how many ${what} a ${OWNER[c]} has, and this shape is not a ${OWNER[c]}.` })), alsoRight: [] };
+}
+// Is this shape a rectangle? A square? A triangle? Each row is [the name asked, the shape drawn, its weight, what the shape has or lacks].
+// Yes and No weigh the same for each name asked, so the question's words never tell the answer; a square is asked as a rectangle, where the
+// answer is Yes, and a long rectangle as a square, where it is No; a leaning rhombus is never asked by its own name.
+const QQ7_IS_IT = [
+  ['rectangle', 'square', 2, true, 'it has four sides and four square corners'], ['rectangle', 'rectangle', 2, true, 'it has four sides and four square corners'],
+  ['rectangle', 'rhombus', 2, false, 'its corners are not square corners'], ['rectangle', 'triangle', 2, false, 'it has three corners, not four'],
+  ['square', 'square', 3, true, 'it has four square corners and four matching sides'],
+  ['square', 'rectangle', 2, false, 'two of its sides are longer'], ['square', 'rhombus', 1, false, 'its corners are not square corners'],
+  ['triangle', 'triangle', 3, true, 'it has three sides and three corners'],
+  ['triangle', 'square', 2, false, 'it has four corners, not three'], ['triangle', 'rectangle', 1, false, 'it has four corners, not three'],
+];
+// Riddles: a shape told only by its sides and corners. The square's says nothing of square corners, so no word of it names the answer.
+const QQ7_RIDDLES = {
+  circle: ['I am round, with no sides and no corners.', 'Go around me with your finger, and you never touch a corner.'],
+  triangle: ['I have three sides and three corners.', 'Count my corners, one, two, three.'],
+  square: ['I have four corners, and all four of my sides are the same length.'],
+  rectangle: ['I have four corners, two long sides and two short sides.'],
+};
 Object.assign(GENERATORS, {
+  // What shape is this? A shape in any look, and three names. A square is never asked against the word rectangle, which is true of it too.
   'ks-name': (rng) => {
-    const sh = pickShape(rng);
-    const choices = shuffle(rng, [sh, ...otherShapes(rng, sh, 2, sh.name === 'square' ? 'rectangle' : null)].map((x) => x.name));
-    return { type: 'choice', story: null, prompt: 'What shape is this?', choices, answer: sh.name,
-      explain: `It ${shapeTold(sh.name)}, so it is a ${sh.name}.`, visual: { kind: 'shape', name: sh.name }, explainVisual: null };
+    const name = pick(rng, QQ7_FLAT); const choices = shuffle(rng, [name, ...qq7Others(rng, name, 2, name === 'square' ? 'rectangle' : null)]);
+    return { type: 'choice', story: null, prompt: 'What shape is this?', choices, answer: name, aboutWords: [`qq7 known ${name}`],
+      explain: `It ${QQ7_FACTS[name].told}, so it is a ${name}.`, visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
+      whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7Why(w, name, 'this shape') })), alsoRight: [] };
   },
+  // Tap the square. Three shapes in any look; half the time a leaning rhombus stands beside a square or a rectangle, four sides and no square corner.
   'ks-tap': (rng) => {
-    const sh = pickShape(rng);
-    const choices = shuffle(rng, [sh, ...otherShapes(rng, sh, 2, sh.name === 'rectangle' ? 'square' : null)].map((x) => `shape:${x.name}`));
-    return { type: 'choice', story: null, prompt: `Tap the ${sh.name}.`, choices, answer: `shape:${sh.name}`,
-      explain: `This is the ${sh.name}. It ${SHAPE_HAS[sh.name]}.`, visual: null, explainVisual: null };
+    const name = pick(rng, QQ7_FLAT); const others = qq7Others(rng, name, 2, name === 'rectangle' ? 'square' : null);
+    if (QQ7_FACTS[name].n === 4 && rng() < 0.5) others[1] = 'rhombus';
+    const answer = qq7Tile(name, qq7Look(rng, name)); const tiles = others.map((x) => [qq7Tile(x, qq7Look(rng, x)), x]); const choices = shuffle(rng, [answer, ...tiles.map(([t]) => t)]);
+    return { type: 'choice', story: null, prompt: `Tap the ${name}.`, choices, answer, aboutWords: [`qq7 known ${name}`],
+      explain: `This is the ${name}. It ${QQ7_FACTS[name].told}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(tiles.map(([t, w]) => [t, { name: `The ${w}`, why: qq7Why(w, name, `a ${name}`) }])), alsoRight: [] };
   },
-  'ks-sides': (rng) => {
-    const sh = SHAPES[randInt(rng, 1, SHAPES.length - 1)]; // not the circle
-    return { type: 'choice', story: null, prompt: 'How many sides does this shape have?', choices: shuffle(rng, ['3', '4', '5']), answer: String(sh.sides),
-      explain: `Count the sides of the ${sh.name}, ${countUp(sh.sides)}. A ${sh.name} has ${sh.sides} sides.`, visual: { kind: 'shape', name: sh.name }, explainVisual: null };
-  },
+  'ks-corners': (rng) => qq7CountQ(rng, 'corners'),
+  'ks-sides': (rng) => qq7CountQ(rng, 'sides'),
+  // Which one is different? Two tiles are one shape in two different looks, so a child who matches pictures finds no pair and must count.
   'ks-odd-one-out': (rng) => {
-    const sh = pickShape(rng); const other = otherShapes(rng, sh, 1, sh.name === 'rectangle' ? 'square' : null)[0];
-    const choices = shuffle(rng, [`shape:${other.name}`, `shape:${sh.name}`, `shape:${sh.name}`].map((c, i) => `${c}#${i}`));
-    return { type: 'choice', story: `Two are the same shape.`, prompt: 'Tap the one that is different.', choices, answer: choices.find((c) => c.startsWith(`shape:${other.name}`)),
-      explain: `Two of them are ${sh.name}s. The ${other.name} ${shapeTold(other.name)}, so it is the different one.`, visual: null, explainVisual: null };
+    const name = pick(rng, QQ7_FLAT); const [odd] = qq7Others(rng, name, 1, name === 'rectangle' ? 'square' : name === 'square' ? 'rectangle' : null); const [l1, l2] = shuffle(rng, QQ7_LOOKS[name]);
+    const choices = shuffle(rng, [qq7Tile(odd, qq7Look(rng, odd)), qq7Tile(name, l1), qq7Tile(name, l2)]); const answer = choices.find((c) => c.startsWith(`shape:${odd}`));
+    return { type: 'choice', story: 'Two of these are the same shape.', prompt: 'Which one is different?', choices, answer, aboutWords: [`qq7 odd ${[name, odd].sort().join(' ')}`],
+      explain: `The ${odd} is different. It ${QQ7_FACTS[odd].told}. The other two are both ${name}s.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, () => ({ name: `That ${name}`, why: `has a match here, and both ${QQ7_FACTS[name].both}.` })), alsoRight: [] };
   },
-  'ks-corners': (rng) => {
-    const sh = pickShape(rng);
-    return { type: 'choice', story: null, prompt: 'Does this shape have corners?', choices: ['Yes', 'No'], answer: sh.corners > 0 ? 'Yes' : 'No',
-      explain: sh.corners > 0 ? `A ${sh.name} has ${countWords(sh.corners)} corners, where its sides meet.` : 'A circle is round all the way around, so it has no corners.', visual: { kind: 'shape', name: sh.name }, explainVisual: null };
+  // Is this shape a rectangle? (QQ7_IS_IT, above). In place of ks-special-rectangle, whose two questions never changed (pass QQ).
+  'ks-is-it': (rng) => {
+    let x = rng() * QQ7_IS_IT.reduce((t, r) => t + r[2], 0); const [ask, name, , yes, has] = QQ7_IS_IT.find((r) => { x -= r[2]; return x < 0; }) || QQ7_IS_IT[0];
+    const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: `Is this shape a ${ask}?`, choices: yesNo(rng), answer, aboutWords: [`qq7 is it ${name}`],
+      explain: `${answer}. ${capFirst(has)}, so it is ${yes ? 'a' : 'not a'} ${ask}${ask === 'rectangle' && name === 'square' ? ', a special one' : ''}.`, visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: `would mean it is ${yes ? 'not a' : 'a'} ${ask}, but ${has}.` } }, alsoRight: [] };
   },
-  // A square is a special rectangle (TEKS K.6A, pass JW): four sides and four corners, all four sides the same length. The long
-  // rectangle the screen draws is not a square.
-  'ks-special-rectangle': (rng) => (rng() < 0.5
-    ? { type: 'choice', story: null, prompt: 'Is this square a rectangle too?', choices: ['Yes', 'No'], answer: 'Yes',
-      explain: 'A square has four sides and four corners, like every rectangle, and all four of its sides are the same length. So a square is a special rectangle.', visual: { kind: 'shape', name: 'square' }, explainVisual: null }
-    : { type: 'choice', story: null, prompt: 'Is this rectangle a square?', choices: ['Yes', 'No'], answer: 'No',
-      explain: 'This rectangle has two long sides and two short sides. A square has all four sides the same length, so this one is not a square.', visual: { kind: 'shape', name: 'rectangle' }, explainVisual: null }),
+  // Which shape am I? The clue is heard, and three shapes stand to tap. A long rectangle's clue says two long sides, so a square may stand by it.
+  'ks-riddle': (rng) => {
+    const name = pick(rng, QQ7_FLAT); const answer = qq7Tile(name, qq7Look(rng, name)); const tiles = qq7Others(rng, name, 2).map((x) => [qq7Tile(x, qq7Look(rng, x)), x]);
+    const choices = shuffle(rng, [answer, ...tiles.map(([t]) => t)]);
+    return { type: 'choice', story: `Here is a riddle. ${pick(rng, QQ7_RIDDLES[name])}`, prompt: 'Which shape am I?', choices, answer, aboutWords: [`qq7 known ${name}`],
+      explain: `The ${name}. It ${QQ7_FACTS[name].told}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(tiles.map(([t, w]) => [t, { name: `The ${w}`, why: qq7Why(w, name, 'the riddle\'s shape') }])), alsoRight: [] };
+  },
+  // Which shape has a vertex? A circle beside a shape with corners, asked both ways half the time, so only the word vertex, a corner's second
+  // name (K.6D), tells which one to tap.
+  'ks-vertex': (rng) => {
+    const name = pick(rng, QQ7_FLAT.filter((x) => x !== 'circle')); const has = rng() < 0.5; const c = qq7Tile('circle', qq7Look(rng, 'circle')); const p = qq7Tile(name, qq7Look(rng, name)); const n = countWords(QQ7_FACTS[name].n);
+    return { type: 'choice', story: null, prompt: `Which shape has ${has ? 'a' : 'no'} vertex?`, choices: shuffle(rng, [c, p]), answer: has ? p : c, aboutWords: [`qq7 vertex ${name}`],
+      explain: has ? `The ${name}. A vertex is a corner, and a ${name} has ${n} of them.` : 'The circle. A vertex is a corner, and a circle has no corners.', visual: null, explainVisual: null,
+      whyNot: has ? { [c]: { name: 'The circle', why: 'is round, so it has no corner to be a vertex.' } } : { [p]: { name: `The ${name}`, why: `has ${n} corners, and each corner is a vertex.` } }, alsoRight: [] };
+  },
 });
 
-// Solid shapes. A choice 'solid:cube' is a picture the screen draws.
-const SOLIDS = [
-  { name: 'sphere', thing: 'a ball', rolls: true, flatSides: false },
-  { name: 'cube', thing: 'a block', rolls: false, flatSides: true },
-  { name: 'cylinder', thing: 'a can', rolls: true, flatSides: true },
-  { name: 'cone', thing: 'an ice cream cone', rolls: true, flatSides: true },
-];
-const pickSolid = (rng) => SOLIDS[randInt(rng, 0, SOLIDS.length - 1)];
-const otherSolids = (rng, not, n) => shuffle(rng, SOLIDS.filter((x) => x.name !== not.name)).slice(0, n);
-// How each solid looks, said the same way in every explanation (pass JX).
-const SOLID_LOOKS = { sphere: 'It is round all over, like a ball.', cube: 'Every side is a flat square, like a block.', cylinder: 'It has two flat round ends and a curved side, like a can.', cone: 'It has a point at one end and a flat circle at the other, like an ice cream cone.' };
-const SOLID_ROLLS = { sphere: 'A sphere is round all over, so it rolls every way.', cube: 'A cube has flat sides all around, so it slides but does not roll.', cylinder: 'A cylinder has a curved side, so it rolls when it lies down.', cone: 'A cone has a curved side, so it rolls around in a circle.' };
+// Kindergarten's Tracing shapes (pass QQ, engineer KC7, reader KRB's row 8). In plain terms: six shapes to trace, the rectangle among them
+// (pre-K 4's Draw the shapes keeps its five in kn-trace-shape), and two kinds that ask about the trace: which shape it was, from what the
+// finger did, and which way the finger goes next, up to the line that closes the shape. QQ7_LINES holds each straight shape's lines in the
+// order TRACE_LETTERS draws them, in the lesson's words; the last always comes back to the dot.
+const QQ7_TRACE = ['shape-circle', 'shape-square', 'shape-rectangle', 'shape-triangle', 'shape-star', 'shape-heart'];
+const QQ7_LINES = {
+  square: ['across the top', 'down the side', 'back across the bottom', 'up to the dot'],
+  rectangle: ['across the long top', 'down the short side', 'back across the long bottom', 'up to the dot'],
+  triangle: ['down the side', 'across the bottom', 'up to the dot'],
+};
+// What the finger did, told two ways for each shape; no telling names a shape, and a square's and a rectangle's tell their sides apart.
+const QQ7_TRACED = {
+  circle: ['Your finger goes all the way around and never turns a corner.', 'Your line curves the whole way, back to the dot.'],
+  triangle: ['Your finger turns at three corners.', 'You draw three straight sides, back to the dot.'],
+  square: ['Your finger turns at four corners, and every side is the same length.', 'You draw four straight sides, all the same length.'],
+  rectangle: ['Your finger turns at four corners, and two sides are longer.', 'You go across a long top, down a short side, back, and up.'],
+};
+// Why the shape w was not the one traced (s): the corners it turns at, or a circle's none, or its sides where both have four.
+const qq7Turns = (w, s) => (w === 'circle' ? 'curves all the way around, with no corners to turn at.'
+  : w === 'square' && s === 'rectangle' ? 'has four sides the same length, with no long ones and short ones.'
+    : w === 'rectangle' && s === 'square' ? 'has two long sides and two short, not four the same.'
+      : `turns at ${countWords(QQ7_FACTS[w].n)} corners${s === 'circle' ? ', and your finger never turned' : `, not ${countWords(QQ7_FACTS[s].n)}`}.`);
 Object.assign(GENERATORS, {
+  'ktr-trace-shape': (rng) => {
+    const name = pick(rng, QQ7_TRACE); const word = name.slice(6);
+    return { type: 'trace', traceKind: 'shape', story: null, prompt: `Trace the ${word}. Start at the dot.`, choices: [], answer: name,
+      explain: `That is a ${word}. ${SHAPE_STROKES[name]}`, visual: null, explainVisual: null };
+  },
+  // Which shape did you trace? The trace is told and nothing is drawn above, and three shapes stand to tap.
+  'ktr-which-shape': (rng) => {
+    const name = pick(rng, QQ7_FLAT); const others = qq7Others(rng, name, 2); const answer = `shape:${name}`; const choices = shuffle(rng, [name, ...others]).map((x) => `shape:${x}`);
+    return { type: 'choice', story: `You trace a shape. ${pick(rng, QQ7_TRACED[name])}`, prompt: 'Which shape did you trace?', choices, answer, aboutWords: [`qq7 traced ${name}`],
+      explain: `The ${name}. It ${QQ7_FACTS[name].told}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((w) => [`shape:${w}`, { name: `The ${w}`, why: qq7Turns(w, name) }])), alsoRight: [] };
+  },
+  // Where does your finger go next? The lines traced so far are told, and three lines of that shape stand to choose from: one traced
+  // already or one that comes later does not fit yet. The last line is asked as the one that closes the shape.
+  'ktr-next-line': (rng) => {
+    const name = pick(rng, Object.keys(QQ7_LINES)); const lines = QQ7_LINES[name]; const k = randInt(rng, 0, lines.length - 1); const last = k === lines.length - 1;
+    const others = shuffle(rng, lines.map((x, i) => i).filter((i) => i !== k)).slice(0, 2); const choices = shuffle(rng, [k, ...others]).map((i) => capFirst(lines[i])); const answer = capFirst(lines[k]);
+    return { type: 'choice', story: `You trace a ${name}.${k ? ` You go ${lines.slice(0, k).join(', then ')}.` : ''}`, prompt: `Where does your finger go ${last ? `to close the ${name}` : k ? 'next' : 'first'}?`, choices, answer, aboutWords: [`qq7 next ${name}`],
+      explain: last ? `${answer}. The line comes all the way back, so the ${name} is closed.` : `${answer}. After that, it goes ${lines[k + 1]}.`, visual: { kind: 'shape', name }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((i) => [capFirst(lines[i]), { name: capFirst(lines[i]), why: i < k ? 'is a line you have traced already.' : 'comes later, after another line.' }])), alsoRight: [] };
+  },
+});
+
+// Solid shapes. A choice 'solid:cube' is a picture the screen draws, and 'real:drum' a real thing (OM4_THINGS). Rebuilt (pass QQ, engineer
+// KC7, reader KRB's row 12). In plain terms: pre-K 3's Balls, blocks, cans and cones asks which things roll, stack or have the same shape;
+// here a child gives each solid its name from what it has, says which part of it makes it roll or slide, and finds the flat shapes that are
+// its parts. QQ7_SOLIDS holds, for each solid, what it has (has, for a wrong name), what a thing of that shape shows (shown), what it is
+// called when held (thing), whether it rolls, and why (rolls). The box, which slides as a cube does, makes No as common as Yes.
+const QQ7_SOLIDS = {
+  sphere: { thing: 'ball', has: 'is round all over', shown: 'is round all over', look: 'It is round all over, with no flat part.', roll: true, why: 'A ball is round all over, so it rolls every way.' },
+  cube: { thing: 'block', has: 'has flat sides only', shown: 'has flat square sides', look: 'Every side of it is a flat square.', roll: false, why: 'A block has flat sides only, so it slides and does not roll.' },
+  cylinder: { thing: 'can', has: 'has two flat round ends', shown: 'has a curved side and no point', look: 'It has a curved side and two flat circles, one at each end.', roll: true, why: 'A can has a curved side, so it rolls when it lies down.' },
+  cone: { thing: 'cone', has: 'has a point', shown: 'has a point at one end', look: 'It has a point at one end and a flat circle at the other.', roll: true, why: 'A cone has a curved side, so it rolls around in a circle.' },
+  box: { thing: 'box', has: 'has flat sides only', shown: 'has flat sides', look: 'It has flat sides all around.', roll: false, why: 'A box has flat sides only, so it slides and does not roll.' },
+};
+const QQ7_ROUND = ['sphere', 'cube', 'cylinder', 'cone'];   // the four solids K.6B names; the box is asked only where its name is not
+const qq7Three = (rng, name) => shuffle(rng, [name, ...shuffle(rng, QQ7_ROUND.filter((x) => x !== name)).slice(0, 2)]);
+// The things of one shape. A play cone is never named in a question that asks for the name cone, since its own name says it.
+const qq7Thing = (rng, name, said = false) => pick(rng, Object.keys(OM4_THINGS).filter((t) => OM4_THINGS[t].solid === name && !(said && t === 'playcone')));
+// Why the solid w is not the one shown (s): what w has, and what the one shown has.
+const qq7NotSolid = (w, s, who) => `${QQ7_SOLIDS[w].has}, and ${who} ${QQ7_SOLIDS[s].shown}.`;
+// The flat parts of solids (K.6C). Each row: the picture, the words for its flat part, the flat shape a pencil draws around it, and its weight,
+// so a circle, a square, and a rectangle or a triangle come about as often. No row offers a square beside a rectangle.
+const QQ7_FACES = [
+  [{ kind: 'real', show: ['can'] }, 'the flat end of this can', 'circle', 3, 'end'], [{ kind: 'real', show: ['drum'] }, 'the flat top of this drum', 'circle', 3, 'top'], [{ kind: 'solid', name: 'cone' }, 'the flat end of this cone', 'circle', 3, 'end'],
+  [{ kind: 'real', show: ['block'] }, 'one flat side of this block', 'square', 4, 'side'], [{ kind: 'real', show: ['present'] }, 'one flat side of this present', 'square', 4, 'side'],
+  [{ kind: 'solid', name: 'box' }, 'the long front of this box', 'rectangle', 6, 'front'], [{ kind: 'solid', name: 'prism' }, 'the front of this tent', 'triangle', 6, 'front'],
+];
+const QQ7_DRAWN = { circle: 'is round', square: 'has four square corners and four sides the same length', rectangle: 'has four square corners, two long sides and two short', triangle: 'has three sides and three corners' };
+// Riddles: a solid told by its parts, or by what it does. Each telling fits one solid of the four, and never names it.
+const QQ7_SOLID_RIDDLES = {
+  sphere: ['I am round all over, and I have no flat part.', 'I roll every way, and I never stack.'],
+  cube: ['Every side of me is a flat square.', 'I stack and I slide, and I do not roll.'],
+  cylinder: ['I have a curved side and two flat circles.', 'I roll on my side, and I stack on my end.'],
+  cone: ['I have a point, and I have one flat circle.', 'I roll around in a circle, and I come to a point.'],
+};
+// Why a solid tapped is not the riddle's: by its parts, whichever riddle was asked, or by what it does, against what the riddle's does.
+const QQ7_PARTS_WHY = { sphere: 'is round all over, with no flat part.', cube: 'has flat sides that are all squares.', cylinder: 'has two flat circles, one at each end.', cone: 'has a point at one end.' };
+const QQ7_DOES_WHY = {
+  sphere: { cube: 'has flat sides, so it does not roll.', cylinder: 'can stack on its flat end.', cone: 'rolls around in a circle, not every way.' },
+  cube: { sphere: 'rolls every way.', cylinder: 'can roll on its side.', cone: 'can roll around in a circle.' },
+  cylinder: { sphere: 'is round all over, so it does not stack.', cube: 'has flat sides, so it does not roll.', cone: 'has a point, so nothing stands on top of it.' },
+  cone: { sphere: 'is round all over, with no point.', cube: 'has flat sides, so it does not roll.', cylinder: 'has two flat ends and no point.' },
+};
+Object.assign(GENERATORS, {
+  // What solid shape is this? The solid drawn, and three names.
   'kd-name-solid': (rng) => {
-    const sd = pickSolid(rng);
-    return { type: 'choice', story: null, prompt: 'What solid shape is this?', choices: shuffle(rng, [sd, ...otherSolids(rng, sd, 2)].map((x) => x.name)), answer: sd.name,
-      explain: `This is a ${sd.name}. ${SOLID_LOOKS[sd.name]}`, visual: { kind: 'solid', name: sd.name }, explainVisual: null };
+    const name = pick(rng, QQ7_ROUND); const choices = qq7Three(rng, name);
+    return { type: 'choice', story: null, prompt: 'What solid shape is this?', choices, answer: name, aboutWords: [`qq7 solid ${name}`],
+      explain: `This is a ${name}. ${QQ7_SOLIDS[name].look}`, visual: { kind: 'solid', name }, explainVisual: null,
+      whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7NotSolid(w, name, 'this shape') })), alsoRight: [] };
   },
+  // Which thing is a cylinder? Three real things of three shapes, so the name is found in the world and not on one drawing.
   'kd-tap-solid': (rng) => {
-    const sd = pickSolid(rng);
-    return { type: 'choice', story: null, prompt: `Tap the ${sd.name}.`, choices: shuffle(rng, [sd, ...otherSolids(rng, sd, 2)].map((x) => `solid:${x.name}`)), answer: `solid:${sd.name}`,
-      explain: `This is the ${sd.name}. ${SOLID_LOOKS[sd.name]}`, visual: null, explainVisual: null };
+    const name = pick(rng, QQ7_ROUND); const tiles = qq7Three(rng, name).map((x) => [`real:${qq7Thing(rng, x)}`, x]); const answer = tiles.find(([, x]) => x === name)[0];
+    return { type: 'choice', story: null, prompt: `Which thing is a ${name}?`, choices: tiles.map(([t]) => t), answer, aboutWords: [`qq7 solid ${name}`],
+      explain: `${capFirst(om4Said(answer))}. It ${QQ7_SOLIDS[name].shown}, so it is a ${name}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(tiles.filter(([, x]) => x !== name).map(([t, x]) => [t, { name: capFirst(om4Said(t)), why: `${QQ7_SOLIDS[x].shown}, so it is a ${x}, not a ${name}.` }])), alsoRight: [] };
   },
+  // What solid shape is this drum? The real thing drawn and named, and three names.
   'kd-real-thing': (rng) => {
-    const sd = pickSolid(rng);
-    return { type: 'choice', story: null, prompt: `What solid shape is ${sd.thing}?`, choices: shuffle(rng, [sd, ...otherSolids(rng, sd, 2)].map((x) => x.name)), answer: sd.name,
-      explain: `${capFirst(sd.thing)} is a ${sd.name}. ${SOLID_LOOKS[sd.name].replace(/, like [^.]+\./, '.')}`, visual: { kind: 'solid', name: sd.name }, explainVisual: null };
+    const name = pick(rng, QQ7_ROUND); const t = qq7Thing(rng, name, true); const choices = qq7Three(rng, name);
+    return { type: 'choice', story: null, prompt: `What solid shape is this ${om4Name(t)}?`, choices, answer: name, aboutWords: [`qq7 solid ${name}`],
+      explain: `This ${om4Name(t)} is a ${name}. ${QQ7_SOLIDS[name].look}`, visual: { kind: 'real', show: [t] }, explainVisual: null,
+      whyNot: p3WhyNot(choices, name, (w) => ({ name: `A ${w}`, why: qq7NotSolid(w, name, `this ${om4Name(t)}`) })), alsoRight: [] };
   },
   'kd-flat-or-solid': (rng) => {
-    const solid = randInt(rng, 0, 1) === 1;
-    const sd = pickSolid(rng); const sh = pickShape(rng);
-    return { type: 'choice', story: null, prompt: 'Is this shape flat or solid?', choices: ['Flat', 'Solid'], answer: solid ? 'Solid' : 'Flat',
-      explain: solid ? `A ${sd.name} is solid. It is a thing you can pick up and hold.` : `A ${sh.name} is flat, like a drawing on paper.`, visual: solid ? { kind: 'solid', name: sd.name } : { kind: 'shape', name: sh.name }, explainVisual: null };
+    const solid = rng() < 0.5; const name = pick(rng, solid ? Object.keys(QQ7_SOLIDS) : QQ7_FLAT); const thing = solid ? QQ7_SOLIDS[name].thing : name; const answer = solid ? 'Solid' : 'Flat'; const wrong = solid ? 'Flat' : 'Solid';
+    return { type: 'choice', story: null, prompt: 'Is this shape flat or solid?', choices: shuffle(rng, ['Flat', 'Solid']), answer, aboutWords: [`qq7 flat ${name}`],
+      explain: solid ? `Solid. A ${thing} is a thing you can pick up and hold.` : `Flat. A ${thing} is like a drawing on paper.`, visual: { kind: solid ? 'solid' : 'shape', name }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: solid ? `would mean a drawing on paper, and a ${thing} is a thing you can hold.` : `would mean a thing you can pick up and hold, and a ${thing} is like a drawing on paper.` } }, alsoRight: [] };
   },
+  // Can this shape roll? A sphere, a cylinder or a cone half the time, and a cube or a box half the time; each reason is the part that decides it.
   'kd-rolls': (rng) => {
-    const sd = pickSolid(rng);
-    return { type: 'choice', story: null, prompt: 'Can this shape roll?', choices: ['Yes', 'No'], answer: sd.rolls ? 'Yes' : 'No',
-      explain: SOLID_ROLLS[sd.name], visual: { kind: 'solid', name: sd.name }, explainVisual: null };
+    const yes = rng() < 0.5; const name = pick(rng, Object.keys(QQ7_SOLIDS).filter((x) => QQ7_SOLIDS[x].roll === yes)); const { thing, why } = QQ7_SOLIDS[name]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: 'Can this shape roll?', choices: yesNo(rng), answer, aboutWords: [`qq7 roll ${name}`],
+      explain: `${answer}. ${why}`, visual: { kind: 'solid', name }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean it has flat sides only, and a ${thing} ${name === 'sphere' ? 'is round all over' : 'has a curved side'}.` : `would mean it has a curved side, and a ${thing} has flat sides only.` } }, alsoRight: [] };
   },
-  // The flat parts of solids (pass JX, TEKS K.6C): trace around a flat part of a solid and you draw a flat shape.
+  // The flat parts of solids (pass JX, TEKS K.6C): trace around a flat part of a solid and you draw a flat shape (QQ7_FACES, above).
   'kd-flat-face': (rng) => {
-    const sd = pick(rng, ['cylinder', 'cube', 'cone']);
-    const [part, answer, why] = { cylinder: ['the flat end of this can', 'circle', 'The flat end of a can is round, so tracing around it draws a circle.'], cube: ['one flat side of this block', 'square', 'Each flat side of a block has four sides of the same length, so tracing around one draws a square.'], cone: ['the flat round end of this cone', 'circle', 'The flat end of a cone is round, so tracing around it draws a circle.'] }[sd];
-    return { type: 'choice', story: null, prompt: `Trace around ${part}. What flat shape do you draw?`, choices: shuffle(rng, ['shape:circle', 'shape:square', 'shape:triangle']), answer: `shape:${answer}`,
-      explain: why, visual: { kind: 'solid', name: sd }, explainVisual: null };
+    let x = rng() * QQ7_FACES.reduce((t, r) => t + r[3], 0); const [visual, part, shape, , at] = QQ7_FACES.find((r) => { x -= r[3]; return x < 0; }) || QQ7_FACES[0];
+    const four = pick(rng, ['square', 'rectangle']); const others = { circle: ['triangle', four], triangle: ['circle', four], square: ['circle', 'triangle'], rectangle: ['circle', 'triangle'] }[shape];
+    const answer = `shape:${shape}`; const n = QQ7_FACTS[shape].n;
+    return { type: 'choice', story: null, prompt: `Trace around ${part}. What flat shape do you draw?`, choices: shuffle(rng, [shape, ...others]).map((w) => `shape:${w}`), answer, aboutWords: [`qq7 face ${part}`],
+      explain: `The ${at} ${QQ7_DRAWN[shape]}, so you draw a ${shape}.`, visual, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((w) => [`shape:${w}`, { name: `The ${w}`, why: `${QQ7_FACTS[w].n ? `has ${countWords(QQ7_FACTS[w].n)} corners` : 'is round, with no corners'}, and that ${at} ${n ? `has ${countWords(n)}` : 'has none'}.` }])), alsoRight: [] };
+  },
+  // Which solid shape am I? A riddle heard, by its parts or by what it does, and three solids to tap.
+  'kd-riddle': (rng) => {
+    const name = pick(rng, QQ7_ROUND); const by = randInt(rng, 0, 1); const choices = qq7Three(rng, name).map((x) => `solid:${x}`);
+    return { type: 'choice', story: `Here is a riddle. ${QQ7_SOLID_RIDDLES[name][by]}`, prompt: 'Which solid shape am I?', choices, answer: `solid:${name}`, aboutWords: [`qq7 solid ${name}`],
+      explain: `The ${name}. ${QQ7_SOLIDS[name].look}`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, `solid:${name}`, (c) => { const w = c.slice(6); return { name: `The ${w}`, why: by === 0 ? QQ7_PARTS_WHY[w] : QQ7_DOES_WHY[name][w] }; }), alsoRight: [] };
   },
 });
 

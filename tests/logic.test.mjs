@@ -11203,9 +11203,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     const shapeOf = (c) => String(c).replace(/^shape:/, '').split('#')[0].split('~')[0];
     if (genId === 'ks-name' && q.answer !== q.visual.name) problems.push('named the wrong shape');
     if (genId === 'ks-tap' && shapeOf(q.answer) !== q.prompt.match(/Tap the (\w+)/)[1]) problems.push('tapped the wrong shape');
-    if (genId === 'ks-sides' && Number(q.answer) !== SIDES[q.visual.name]) problems.push('side count wrong');
+    if (genId === 'ks-sides' && Number(q.answer) !== SIDES[q.visual.name]) problems.push('side count wrong');   // a circle's zero too since pass QQ
     if (genId === 'ks-odd-one-out') { const names = q.choices.map(shapeOf); const odd = names.find((n) => names.filter((x) => x === n).length === 1); if (shapeOf(q.answer) !== odd) problems.push('odd one out wrong'); }
-    if (genId === 'ks-corners' && q.answer !== (SIDES[q.visual.name] > 0 ? 'Yes' : 'No')) problems.push('corners yes/no wrong');
+    if (genId === 'ks-corners' && (!/^\d$/.test(q.answer) || Number(q.answer) !== SIDES[q.visual.name])) problems.push('corner count wrong');   // counted, zero, three or four, since pass QQ (yes or no before)
     if (q.visual && q.visual.kind === 'shape' && !SIDES.hasOwnProperty(q.visual.name)) problems.push('unknown shape');
     // Grade 1 geometry (pass KY), re-derived from tables the generators do not share. A look after a tilde never changes a shape.
     const VERTICES = { circle: 0, triangle: 3, square: 4, rectangle: 4, rhombus: 4, hexagon: 6 };
@@ -11846,11 +11846,11 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'ko-does-not-belong' && shapeOf(q.answer) === q.story.match(/the (\w+) group/)[1]) problems.push('odd one is in the group');
     if (genId === 'ko-how-many-groups' && Number(q.answer) !== q.story.replace(/\.$/, '').split(', ').length) problems.push('group count wrong');
     // Solids and making ten
-    const THING = { 'a ball': 'sphere', 'a block': 'cube', 'a can': 'cylinder', 'an ice cream cone': 'cone' };
-    const ROLLS = { sphere: 'Yes', cube: 'No', cylinder: 'Yes', cone: 'Yes' };
+    const THING = { ball: 'sphere', 'beach ball': 'sphere', block: 'cube', present: 'cube', can: 'cylinder', drum: 'cylinder', 'party hat': 'cone', 'play cone': 'cone' };   // real things since pass QQ
+    const ROLLS = { sphere: 'Yes', cube: 'No', box: 'No', cylinder: 'Yes', cone: 'Yes' };
     if (genId === 'kd-name-solid' && q.answer !== q.visual.name) problems.push('named the wrong solid');
-    if (genId === 'kd-tap-solid' && q.answer !== `solid:${q.prompt.match(/Tap the (\w+)/)[1]}`) problems.push('tapped the wrong solid');
-    if (genId === 'kd-real-thing' && q.answer !== THING[q.prompt.match(/What solid shape is (.+)\?/)[1]] /* pass ID: the thing is named in the question */) problems.push('real thing wrong');
+    if (genId === 'kd-tap-solid' && THING[L.om4Name(L.om4Of(q.answer))] !== q.prompt.match(/^Which thing is a (\w+)\?$/)[1]) problems.push('tapped the wrong solid');
+    if (genId === 'kd-real-thing' && q.answer !== THING[q.prompt.match(/What solid shape is this (.+)\?/)[1]] /* pass ID: the thing is named in the question */) problems.push('real thing wrong');
     if (genId === 'kd-flat-or-solid' && q.answer !== (q.visual.kind === 'solid' ? 'Solid' : 'Flat')) problems.push('flat/solid wrong');
     if (genId === 'kd-rolls' && q.answer !== ROLLS[q.visual.name]) problems.push('rolls wrong');
     // Making ten's numbers are said as words since pass QQ (engineer KC5), and kn-partner shows no frame.
@@ -11861,7 +11861,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'kn-take-from-ten' && Number(q.answer) !== 10 - ten10(q.story)[1]) problems.push('take from ten wrong');
     // Pass JX: capacity, the flat parts of solids, and no square set against a rectangle in sorting (a square is a special rectangle).
     if (genId === 'kl-holds-more' && !/bucket|bowl|bathtub|pitcher|teapot|backpack/.test(q.answer)) problems.push('holds more picked the smaller thing');
-    if (genId === 'kd-flat-face' && q.answer !== (q.visual.name === 'cube' ? 'shape:square' : 'shape:circle')) problems.push('flat part wrong');
+    if (genId === 'kd-flat-face' && q.answer !== `shape:${{ block: 'square', present: 'square', box: 'rectangle', tent: 'triangle', can: 'circle', drum: 'circle', cone: 'circle' }[q.prompt.match(/this (\w+)\./)[1]]}`) problems.push('flat part wrong');
     if (['ko-belongs', 'ko-does-not-belong', 'ko-how-many-groups'].includes(genId) && /square/.test(`${q.story} ${q.choices.join(' ')}`) && /rectangle/.test(`${q.story} ${q.choices.join(' ')}`)) problems.push('a square and a rectangle sorted apart');
     if (genId === 'kn-is-ten') { const [a, b] = ten10(q.prompt); if (q.answer !== (a + b === 10 ? 'Yes' : 'No')) problems.push('is-ten wrong'); }
     // Syllables, sounding out, reading direction, word meanings
@@ -12695,7 +12695,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
   // A bank whose answer leans to one place (round two's code check, pass MM): 70 percent of the time with two choices, or 55
   // with three or more, lets a child who always taps that place pass most rounds. Those found wait by name for their course's
   // review (EARMARKS A31), and the list only falls.
-  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'kd-rolls', 'so1-special', 'h1-fair-yes-no', 'ks-corners', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'ko-how-many-groups', 'eq1-meaning', 'rw-count-words'];
+  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'so1-special', 'h1-fair-yes-no', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'ko-how-many-groups', 'eq1-meaning', 'rw-count-words'];
   const newLean = leaning.filter((g) => !LEANING_WAITING.includes(g)); const leanGone = LEANING_WAITING.filter((g) => !leaning.includes(g));
   ok(`no choice bank leans to one place, 70 percent of the time with two choices or 55 with more, but the ${LEANING_WAITING.length} that wait for their course's review; the list only falls`, newLean.length === 0 && leanGone.length === 0, `leaning, not listed: ${newLean.join(', ')}; listed, no longer leaning: ${leanGone.join(', ')}`);
   const unlisted = same.filter((g) => !SAME_KEPT[g] && !SAME_WAITING.includes(g)); const stale = [...Object.keys(SAME_KEPT), ...SAME_WAITING].filter((g) => !same.includes(g));
@@ -20217,11 +20217,12 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     // kindergarten check does not; the connect-the-dots rule is untouched.
     const tUp = [pts([[50, 85], [50, 15]]), pts([[20, 15], [80, 15]])];
     ok('Q49: a line traced only from its end fails from kindergarten up and passes in pre-K', L.traceMatches('T', tUp) && !L.traceMatches('T', tUp, 14, { direction: true }) && L.traceMatches('T', [pts([[50, 15], [50, 85]]), pts([[20, 15], [80, 15]])], 14, { direction: true }));
-    // The rule goes by the module a question comes from: Draw the shapes (pre-K 4) and Tracing shapes (kindergarten) share their bank.
+    // The rule goes by the module a question comes from: Draw the shapes (pre-K 4) and Tracing shapes (kindergarten) trace the same shapes
+    // (one bank for both until pass QQ, when kindergarten's got its own, with the rectangle).
     const pk = L.buildAttempt('draw-the-shapes', 3, []).core; const kk = L.buildAttempt('tracing-shapes', 3, []).core; const g1 = L.buildAttempt('writing-numbers', 3, []).core; const dots = L.buildAttempt('connect-the-dots', 3, []).core;
     const flagged = (core) => core.filter((q) => q.type === 'trace').every((q) => q.checkDirection === true);
     ok('Q49: a trace from kindergarten up carries the direction rule, and a pre-K trace or a connect-the-dots picture does not, whichever bank it comes from', flagged(kk) && flagged(g1) && pk.every((q) => !q.checkDirection) && dots.every((q) => !q.checkDirection) && L.traceChecksDirection('tracing-letters') && !L.traceChecksDirection('first-letter-tracing'));
-    const kq = kk.find((q) => q.answer === 'shape-square') || L.moduleQuestion('kn-trace-shape', 1, 'tracing-shapes'); const sq = L.TRACE_LETTERS[kq.answer].strokes.map(pts);
+    const kq = kk.find((q) => q.answer === 'shape-square') || L.moduleQuestion('ktr-trace-shape', 1, 'tracing-shapes'); const sq = L.TRACE_LETTERS[kq.answer].strokes.map(pts);
     ok('Q49: checkAnswer reads the question\'s own rule: a shape traced the other way round fails from kindergarten up and passes in pre-K', L.checkAnswer(kq, JSON.stringify(sq)) && !L.checkAnswer(kq, JSON.stringify(sq.map((p) => p.slice().reverse()))) && L.checkAnswer({ ...kq, checkDirection: undefined }, JSON.stringify(sq.map((p) => p.slice().reverse()))));
     // And every builder makes its questions as their module asks them: a memory check, a Quick Review and a checkpoint from a
     // kindergarten tracing lesson carry the rule too.
@@ -38822,6 +38823,121 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const matchedInQuestion = BANKS.flatMap((g) => gen(g)).filter((q) => q.visual && q.visual.kind === 'picto' && q.visual.match).length;
   ok(`the spread-out and close-together groups are drawn as they are named, in one box at one dot size, and the matched rows fit eight across, joined in lines and explanations and never in a question (${LOOKS.length} looks, ${placedLines.length} groups on lines; two plants caught)`, looksBad.length === 0 && saidBad.length === 0 && boxes.size === 1 && placedLines.length === 4 && placedBad.length === 0 && looksPlant && fits && pictoBad.length === 0 && matchedInQuestion === 0,
     JSON.stringify({ looksBad: looksBad.slice(0, 4), saidBad: saidBad.slice(0, 2), boxes: [...boxes], placed: placedLines.length, placedBad: placedBad.slice(0, 3), looksPlant, fits, picto: pictoBad.length, matchedInQuestion }));
+})(); }
+// Kindergarten's Shapes, Tracing shapes and Solid shapes (pass QQ, engineer KC7). In plain terms: every answer is worked out again without
+// the lessons' tables. A flat shape is judged by the drawing itself, its corners, side lengths and right angles read from the points in
+// SHAPE_PATHS (src/ui.jsx); a traced line by which way its points run in TRACE_LETTERS; a solid by a small table of its own (qq7tSolid).
+// Then every reason is read back against the shape it speaks of, the ways a child could guess are bounded, the citations are read against
+// the published file, and each check is planted. Bounds marked TO MEASURE were set before the code could run (the light rule of pass QQ).
+{ await (async () => {
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const pa = UI.indexOf('const SHAPE_PATHS = {'); const PATHS = new Function(`return (${UI.slice(pa + 'const SHAPE_PATHS = '.length, UI.indexOf('\n};', pa) + 2)});`)();
+  // A shape as drawn: its corners, whether its sides are equal and whether every corner is square; null when the screen has no such look.
+  const geom = (name, look = 'plain') => { const looks = PATHS[name]; if (!looks) return null; if (name === 'circle' || name === 'oval') return { n: 0, equal: false, right: false, round: name === 'circle' }; if (!looks[look]) return null;
+    const p = [...looks[look].matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]); const n = p.length; const v = p.map(([x, y], i) => [p[(i + 1) % n][0] - x, p[(i + 1) % n][1] - y]); const len = v.map(([x, y]) => Math.hypot(x, y));
+    return { n, equal: Math.max(...len) - Math.min(...len) < 1, right: v.every(([x, y], i) => { const [a, b] = v[(i + 1) % n]; return Math.abs(x * a + y * b) < 1; }), round: false }; };
+  const IS = { circle: (g) => g.round, triangle: (g) => g.n === 3, square: (g) => g.n === 4 && g.right && g.equal, rectangle: (g) => g.n === 4 && g.right, rhombus: (g) => g.n === 4 && g.equal };
+  const own = (g) => ['circle', 'triangle', 'square', 'rectangle', 'rhombus'].find((w) => IS[w](g));   // the closest name: a square before a rectangle
+  const tok = (c) => { const m = /^shape:([a-z]+)(?:~([a-z]+))?$/.exec(String(c)); return m ? geom(m[1], m[2] || 'plain') : null; };
+  const vis = (q) => (q.visual && q.visual.kind === 'shape' ? geom(q.visual.name, q.visual.variant || 'plain') : null);
+  // What a riddle or a trace told in words fits.
+  const CLUES = [[/no sides and no corners|never touch a corner|never turns a corner|curves the whole way/, (g) => g.n === 0], [/three (?:straight )?sides|one, two, three|three corners/, (g) => g.n === 3], [/four of my sides are the same|every side is the same length|all the same length/, (g) => g.n === 4 && g.equal && g.right], [/two long sides and two short|two sides are longer|across a long top/, (g) => g.n === 4 && g.right && !g.equal]];
+  const clue = (t) => (CLUES.find(([re]) => re.test(t)) || [null, () => false])[1];
+  // The solids: what each has and does, and the shape of each thing, from common knowledge and not from the lesson's tables.
+  const qq7tSolid = { sphere: { flat: 0, curved: true, point: false, rolls: true, stacks: false }, cube: { flat: 6, curved: false, point: false, rolls: false, stacks: true }, cylinder: { flat: 2, curved: true, point: false, rolls: true, stacks: true }, cone: { flat: 1, curved: true, point: true, rolls: true, stacks: false }, box: { flat: 6, curved: false, point: false, rolls: false, stacks: true } };
+  const THING = { ball: 'sphere', beachball: 'sphere', block: 'cube', present: 'cube', can: 'cylinder', drum: 'cylinder', hat: 'cone', playcone: 'cone' }; const SAID = { ball: 'sphere', 'beach ball': 'sphere', block: 'cube', present: 'cube', can: 'cylinder', drum: 'cylinder', 'party hat': 'cone', 'play cone': 'cone', cone: 'cone', box: 'box' };
+  const FACE = { can: 'circle', drum: 'circle', cone: 'circle', block: 'square', present: 'square', box: 'rectangle', tent: 'triangle' };
+  const SCLUES = [[/no flat part/, (s) => s.flat === 0], [/roll every way/, (s) => s.rolls && !s.stacks && !s.point], [/Every side of me is a flat square/, (s) => s.flat === 6], [/do not roll/, (s) => !s.rolls && s.stacks], [/two flat circles/, (s) => s.flat === 2], [/stack on my end/, (s) => s.rolls && s.stacks], [/one flat circle|come to a point/, (s) => s.point]];
+  // The answers a question has, by bank.
+  const RIGHT = {
+    'ks-name': (q) => { const g = vis(q); return g && q.choices.filter((c) => IS[c] && IS[c](g)); },
+    'ks-tap': (q) => { const w = /^Tap the ([a-z]+)\.$/.exec(q.prompt); return w && q.choices.filter((c) => tok(c) && IS[w[1]](tok(c))); },
+    'ks-corners': (q) => (/^How many corners does this shape have\?$/.test(q.prompt) && vis(q) ? [String(vis(q).n)] : null), 'ks-sides': (q) => (/^How many sides does this shape have\?$/.test(q.prompt) && vis(q) ? [String(vis(q).n)] : null),
+    'ks-odd-one-out': (q) => { if (q.choices.some((c) => !tok(c))) return null; const k = q.choices.map((c) => own(tok(c))); return q.choices.filter((c, i) => k.filter((x) => x === k[i]).length === 1); },
+    'ks-is-it': (q) => { const w = /^Is this shape a ([a-z]+)\?$/.exec(q.prompt); const g = vis(q); return w && g && [IS[w[1]](g) ? 'Yes' : 'No']; },
+    'ks-riddle': (q) => q.choices.filter((c) => tok(c) && clue(q.story)(tok(c))),
+    'ks-vertex': (q) => { const w = /^Which shape has (a|no) vertex\?$/.exec(q.prompt); return w && q.choices.filter((c) => tok(c) && (tok(c).n > 0) === (w[1] === 'a')); },
+    'ktr-which-shape': (q) => q.choices.filter((c) => tok(c) && clue(q.story)(tok(c))),
+    // The line that comes next, by the way the traced points run: right is across, left is back across (a triangle has one line across), and
+    // the last line must be asked as the one that closes the shape.
+    'ktr-next-line': (q) => { const m = /^You trace a ([a-z]+)\.(?: You go ([a-z ,]+)\.)?$/.exec(q.story); if (!m) return null; const pts = L.TRACE_LETTERS[`shape-${m[1]}`].strokes[0]; const n = pts.length - 1; const k = m[2] ? m[2].split(', then ').length : 0;
+      const way = (i) => { const dx = pts[i + 1][0] - pts[i][0]; const dy = pts[i + 1][1] - pts[i][1]; return dy < 0 ? 'up' : dy > 0 ? 'down' : dx < 0 && n === 4 ? 'back across' : 'across'; }; const said = (t) => /^(up|down|back across|across)\b/i.exec(t)[1].toLowerCase();
+      if (k >= n || (m[2] || '').split(', then ').filter(Boolean).some((t, i) => said(t) !== way(i))) return null; const want = k === 0 ? /first\?$/ : k === n - 1 ? new RegExp(`to close the ${m[1]}\\?$`) : /next\?$/; if (!want.test(q.prompt)) return null;
+      return q.choices.filter((c) => said(c) === way(k)); },
+    'kd-name-solid': (q) => (q.visual.kind === 'solid' ? [q.visual.name] : null),
+    'kd-tap-solid': (q) => { const w = /^Which thing is a ([a-z]+)\?$/.exec(q.prompt); return w && q.choices.filter((c) => THING[c.slice(5)] === w[1]); },
+    'kd-real-thing': (q) => { const w = /^What solid shape is this ([a-z ]+)\?$/.exec(q.prompt); return w && q.visual.kind === 'real' && THING[q.visual.show[0]] === SAID[w[1]] ? [SAID[w[1]]] : null; },
+    'kd-flat-or-solid': (q) => [q.visual.kind === 'solid' ? 'Solid' : 'Flat'],
+    'kd-rolls': (q) => [qq7tSolid[q.visual.name].curved ? 'Yes' : 'No'],
+    'kd-flat-face': (q) => { const w = /^Trace around .* this ([a-z]+)\. What flat shape do you draw\?$/.exec(q.prompt); return w && q.choices.filter((c) => IS[FACE[w[1]]](tok(c))); },
+    'kd-riddle': (q) => { const f = (SCLUES.find(([re]) => re.test(q.story)) || [null, () => false])[1]; return q.choices.filter((c) => f(qq7tSolid[c.slice(6)])); },
+  };
+  const MODS = ['shapes', 'tracing-shapes', 'solids']; const mod = Object.fromEntries(MODS.map((id) => [id, L.getModule(id)])); const BANKS = [...new Set(MODS.flatMap((id) => mod[id].generators))].filter((g) => g !== 'ktr-trace-shape');
+  const Q = Object.fromEntries(BANKS.map((g) => [g, Array.from({ length: 600 }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }))])); const all = Object.values(Q).flat();
+  const wrongAnswer = (q) => { const r = RIGHT[q.genId](q); return !r || r.length !== 1 || r[0] !== q.answer || !q.choices.includes(q.answer) || new Set(q.choices).size !== q.choices.length; };
+  const offs = all.filter(wrongAnswer); const near = (g, f, change) => { const q = Q[g].find(f); return !!q && wrongAnswer({ ...q, ...change(q) }); };
+  const PLANTS = { 'a rectangle offered for a square': near('ks-name', (q) => q.answer === 'square', (q) => ({ choices: ['square', 'rectangle', 'circle'] })), 'a square beside the rectangle to tap': near('ks-tap', (q) => q.prompt === 'Tap the rectangle.', (q) => ({ choices: [q.answer, 'shape:square', 'shape:circle'] })),
+    'a circle with three corners': near('ks-corners', (q) => q.answer === '0', () => ({ answer: '3' })), 'a side too many': near('ks-sides', (q) => q.answer === '3', () => ({ answer: '4' })), 'a look the screen does not draw': near('ks-name', (q) => q.answer === 'rectangle', () => ({ visual: { kind: 'shape', name: 'rectangle', variant: 'small' } })),
+    'three shapes all different': near('ks-odd-one-out', () => true, () => ({ choices: ['shape:circle', 'shape:square', 'shape:triangle'], answer: 'shape:circle' })), 'a leaning rhombus called a rectangle': near('ks-is-it', (q) => q.visual.name === 'rhombus', () => ({ answer: 'Yes' })), 'a square said to be no rectangle': near('ks-is-it', (q) => q.visual.name === 'square' && /rectangle/.test(q.prompt), () => ({ answer: 'No' })),
+    'a riddle two shapes fit': near('ks-riddle', (q) => q.answer.startsWith('shape:triangle'), (q) => ({ choices: ['shape:triangle', 'shape:triangle~thin', 'shape:circle'], answer: 'shape:triangle' })), 'the vertex on the circle': near('ks-vertex', (q) => / a vertex/.test(q.prompt), (q) => ({ answer: q.choices.find((c) => c !== q.answer) })),
+    'a line traced out of turn': near('ktr-next-line', (q) => /next/.test(q.prompt), (q) => ({ answer: q.choices.find((c) => c !== q.answer) })), 'a trace told as another': near('ktr-which-shape', () => true, (q) => ({ answer: q.choices.find((c) => c !== q.answer) })),
+    'a box that rolls': near('kd-rolls', (q) => q.visual.name === 'box', () => ({ answer: 'Yes' })), 'a tent drawn as a circle': near('kd-flat-face', (q) => /tent/.test(q.prompt), () => ({ answer: 'shape:circle' })), 'a drum called a cone': near('kd-real-thing', (q) => /drum/.test(q.prompt), (q) => ({ answer: 'cone' })), 'a riddle told of the wrong solid': near('kd-riddle', () => true, (q) => ({ answer: q.choices.find((c) => c !== q.answer) })) };
+  ok(`QQ7: every answer in Shapes, Tracing shapes and Solid shapes is the one right choice, worked out from the drawings' own points and a table apart (${BANKS.length} banks, ${all.length} questions, ${Object.keys(PLANTS).length} plants each caught)`, BANKS.length === 17 && offs.length === 0 && Object.values(PLANTS).every(Boolean), [...offs.slice(0, 4).map((q) => `${q.genId}: ${q.story || ''} ${q.prompt} ${q.choices.join(' ')} -> ${q.answer}`), ...Object.keys(PLANTS).filter((k) => !PLANTS[k])].join(' | '));
+
+  // Every reason: one for each wrong choice and none for the answer, 18 words at most, true of the shape tapped and of the one meant, and
+  // never naming the answer or another open choice (Which one is different? alone is held back by its twin, and is left out of that).
+  const NUM = { none: 0, zero: 0, three: 3, four: 4 }; const flatOf = (w) => (w === 'rhombus' ? geom('rhombus', 'leaning') : geom(w)); const nameOf = (e) => e.name.toLowerCase().replace(/^(?:the|a|an|that) /, '');
+  const meant = (q) => vis(q) || tok(q.answer);
+  const badWhy = (q) => { const wrong = q.choices.filter((c) => c !== q.answer); const why = q.whyNot || {}; if (Object.keys(why).sort().join('|') !== wrong.slice().sort().join('|')) return 'not one for each wrong choice';
+    for (const c of wrong) { const e = why[c]; const line = L.whyNotSentence(e); if (line.trim().split(/\s+/).length > 18) return `too long: ${line}`; if (/undefined|null|NaN|\bbut it is\b/.test(line)) return `broken: ${line}`;
+      if (q.genId !== 'ks-odd-one-out' && q.choices.length > 2 && (L.whyNotNamesAnswer(q, c) || L.whyNotNamesOpenWrong(q, c, wrong.filter((x) => x !== c)))) return `held back: ${line}`;
+      const w = nameOf(e); const T = tok(c) || (IS[w] ? flatOf(w) : null); const S = meant(q); let m;
+      if (T && S) { if (tok(c) && !IS[w](T)) return `misnamed: ${line}`; if ((m = /(?:has|turns at) (three|four)(?: square)? corners/.exec(line)) && T.n !== NUM[m[1]]) return `untrue: ${line}`; if ((m = /, (?:and|not) (?:.* has )?(none|three|four)\.$/.exec(line)) && S.n !== NUM[m[1]]) return `untrue of the shape meant: ${line}`;
+        if (/no corners?\b/.test(line) && T.n !== 0) return `untrue: ${line}`; if (/has four sides the same length/.test(line) && !(T.n === 4 && T.equal)) return `untrue: ${line}`; if (/two (?:longer sides|long sides and two short)/.test(line) && T.equal) return `untrue: ${line}`; if (/leans/.test(line) && T.right) return `untrue: ${line}`; if (/are longer\.$/.test(line) && S.equal) return `untrue of the shape meant: ${line}`; }
+      if ((m = /^(Zero|Three|Four) is how many (?:sides|corners) an? ([a-z]+) has, and this shape is not an? ([a-z]+)\.$/.exec(line))) { if (geom(m[2]).n !== NUM[m[1].toLowerCase()] || m[2] !== m[3] || own(S) === m[3]) return `untrue: ${line}`; }
+      const so = qq7tSolid[w === 'can' ? 'cylinder' : w] || qq7tSolid[SAID[w]]; if (so && /^(?:kd-(?:name|tap|real|riddle))/.test(q.genId)) { if (/round all over/.test(line.split(', and ')[0]) && so.flat !== 0) return `untrue: ${line}`; if (/flat sides/.test(line.split(', and ')[0]) && so.flat !== 6) return `untrue: ${line}`; if (/two flat/.test(line.split(', and ')[0]) && so.flat !== 2) return `untrue: ${line}`; if (/^(?:A|The) [a-z ]+ has a point/.test(line) && !so.point) return `untrue: ${line}`; if ((m = /so it is a ([a-z]+), not a ([a-z]+)\.$/.exec(line)) && (THING[c.slice(5)] !== m[1] || !q.prompt.includes(m[2]))) return `untrue: ${line}`; if (/so it does not roll/.test(line) && so.rolls) return `untrue: ${line}`; if (/can roll|rolls/.test(line) && !so.rolls) return `untrue: ${line}`; } }
+    return null; };
+  const whys = all.map((q) => [q, badWhy(q)]).filter(([, b]) => b); const plantWhy = (g, f, text, name = null) => { const q = Q[g].find(f); if (!q) return false; const c = q.choices.find((x) => x !== q.answer && (!name || (q.whyNot[x].name.toLowerCase().includes(name)))); return !!c && !!badWhy({ ...q, whyNot: { ...q.whyNot, [c]: { ...q.whyNot[c], why: text } } }); };
+  const triIn = (q) => q.choices.some((c) => /triangle/.test(c) && c !== q.answer); const WP = { count: plantWhy('ks-tap', triIn, 'has four corners, and this has three.', 'triangle'), round: plantWhy('ks-tap', triIn, 'is round, with no corners.', 'triangle'), long: plantWhy('ks-name', () => true, 'has a great many sides and corners that nobody could ever count in one afternoon, so it is not at all like this.'),
+    answer: plantWhy('ks-name', (q) => q.answer === 'circle', 'is not the circle.'), missing: !!badWhy({ ...Q['ks-name'][0], whyNot: {} }), point: plantWhy('kd-riddle', (q) => q.choices.some((c) => c === 'solid:cube' && c !== q.answer), 'has a point at one end.', 'cube') };
+  ok(`QQ7: every wrong tap has a reason, 18 words at most, true of the shape tapped and the shape meant, never naming the answer (${all.length} questions; ${Object.keys(WP).length} plants each caught)`, whys.length === 0 && Object.values(WP).every(Boolean), [...whys.slice(0, 5).map(([q, b]) => `${q.genId}: ${b}`), ...Object.keys(WP).filter((k) => !WP[k])].join(' | '));
+
+  // The ways a child could guess: one place, the longest choice, the question's words alone, the picture alone, and one tile always tapped.
+  const share = (qs, f) => qs.filter(f).length / qs.length; const best = (qs, key) => { const t = new Map(); for (const q of qs) { const k = key(q); const at = t.get(k) || new Map(); at.set(q.answer, (at.get(q.answer) || 0) + 1); t.set(k, at); } return [...t.values()].reduce((s, m) => s + Math.max(...m.values()), 0) / qs.length; };
+  const habits = []; const info = [];
+  for (const g of BANKS) { const qs = Q[g]; const k = qs[0].choices.length; const place = Math.max(...Array.from({ length: k }, (_, i) => share(qs, (q) => q.choices[i] === q.answer))); if (place > 1 / k + 0.08) habits.push(`${g} place ${place.toFixed(2)}`);
+    if (qs[0].choices.includes('Yes')) { const y = share(qs, (q) => q.answer === 'Yes'); if (Math.abs(y - 0.5) > 0.08) habits.push(`${g} Yes ${y.toFixed(2)}`); const w = best(qs, (q) => q.prompt); if (w > 0.6) habits.push(`${g} words alone ${w.toFixed(2)}`); info.push(`${g} words ${w.toFixed(2)}`); } }
+  const pic = best(Q['ks-is-it'], (q) => q.visual.name); if (pic > 0.76) habits.push(`ks-is-it picture alone ${pic.toFixed(2)}`); info.push(`ks-is-it picture ${pic.toFixed(2)}`);   // TO MEASURE: 0.70 by its weights
+  const long = share(Q['ktr-next-line'], (q) => q.choices.slice().sort((a, b) => b.length - a.length)[0] === q.answer); if (long > 0.5) habits.push(`ktr-next-line longest ${long.toFixed(2)}`); info.push(`longest line ${long.toFixed(2)}`);   // TO MEASURE
+  for (const g of ['kd-flat-face', 'ks-riddle', 'ktr-which-shape', 'kd-riddle', 'kd-name-solid', 'kd-tap-solid']) { const one = best(Q[g], () => 'all'); const names = new Map(); for (const q of Q[g]) { const n = q.answer.replace(/~.*/, ''); names.set(n, (names.get(n) || 0) + 1); } const top = Math.max(...names.values()) / Q[g].length; if (top > 0.4 || one > 0.4) habits.push(`${g} one answer ${top.toFixed(2)}`); }   // TO MEASURE
+  ok(`QQ7: no habit passes a bank: a place, Yes, the question's words alone, the longest choice, or one answer always (${info.join(', ')})`, habits.length === 0 && best([{ prompt: 'a', answer: 'Yes' }, { prompt: 'b', answer: 'No' }], (q) => q.prompt) === 1, habits.join(' | '));
+
+  // Every round is whole and never repeats, and a triple dose too; a tracing round is three traces and two that ask about the trace; and no
+  // question here is one pre-K 4's Any size, any turn, Rectangles' or pre-K 3's Balls, blocks, cans and cones already asks.
+  const rounds = []; for (const id of MODS) for (let s = 1; s <= 150; s++) for (const dose of [1, 3]) { const core = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core; const keys = new Set(core.map((q) => L.questionKey(q))); const tr = core.filter((q) => q.type === 'trace'); const twice = id === 'tracing-shapes' ? new Set(core.filter((q) => q.type !== 'trace').map((q) => L.questionKey(q))).size + tr.length : keys.size;
+    if (core.length !== 5 * dose || twice !== core.length || (id === 'tracing-shapes' && tr.length !== 3 * dose)) rounds.push(`${id} ${s} x${dose}: ${core.length}, ${twice}`); }
+  const below = new Set(['any-size-any-turn', 'balls-blocks-cans-cones'].flatMap((id) => [...new Set(L.getModule(id).generators)].flatMap((g) => Array.from({ length: 300 }, (_, i) => L.questionKey(L.generateQuestion(g, i + 1)))))); const again = all.filter((q) => below.has(L.questionKey(q)));
+  const traced = new Set(Array.from({ length: 300 }, (_, i) => L.generateQuestion('ktr-trace-shape', i + 1).answer));
+  ok('QQ7: every round and triple dose of the three lessons is whole with no question twice, tracing traces six shapes with the rectangle among them, and none repeats a question of the pre-K lessons just below', rounds.length === 0 && again.length === 0 && below.size > 100 && traced.size === 6 && traced.has('shape-rectangle'), [...rounds.slice(0, 4), ...again.slice(0, 3).map((q) => `${q.genId}: ${q.prompt}`), [...traced].join(' ')].join(' | '));
+
+  // The lessons: 10 to 18 lines, a picture on each, every question kind asked on a line first, the last line a turn with a grown-up, every
+  // shape a line draws one the screen has and one its name is true of, and the paintings on the lines that say them.
+  const ASKED = { shapes: [/What shape is this\?/, /Find a rectangle/, /How many corners does this shape have\?/, /How many sides does this shape have\?/, /Which one is different\?/, /Is this shape a rectangle\? Yes/, /Is this shape a rectangle\? No/, /Which shape am I\?/, /call it a vertex/, /no vertex/], 'tracing-shapes': [/Where does your finger go first\?/, /Where does your finger go next\?/, /Where does your finger go to close the triangle\?/, /Which shape did you trace\?/, /closed/], solids: [/What solid shape is this party hat\?/, /Which thing is a cylinder/, /Is this shape flat or solid\?/, /Can this shape roll\?/, /What flat shape do you draw\?/, /Which solid shape am I\?/] };
+  const shapesIn = (v) => (!v ? [] : v.kind === 'pair' ? [...shapesIn(v.a), ...shapesIn(v.b)] : v.kind === 'row' ? v.items.flatMap(shapesIn) : v.kind === 'shape' ? [[v.name, v.variant || 'plain']] : v.kind === 'item' ? [[v.shape.split('~')[0], v.shape.split('~')[1] || 'plain']] : []);
+  const lessonBad = (id, script, pictures) => { const say = script.map((l) => l.say).join(' '); const out = [];
+    if (script.length < 10 || script.length > 18 || script.some((l) => !l.show)) out.push('lines or pictures'); for (const re of ASKED[id]) if (!re.test(say)) out.push(`never asks ${re}`); if (!/^Now you try with a grown-up\./.test(script[script.length - 1].say)) out.push('no turn at the end');
+    for (const [n, k] of script.flatMap((l) => shapesIn(l.show))) if (!geom(n, k) || !IS[n](geom(n, k))) out.push(`${n} ${k} is no ${n}`); for (const p of pictures || []) { const line = script[p.step]; const words = p.alt.toLowerCase().match(/[a-z]{4,}/g).filter((w) => !['beside', 'round', 'real', 'drawn'].includes(w)); if (!line || !words.some((w) => line.say.toLowerCase().includes(w)) || !line.show || line.show.kind !== 'pair') out.push(`${p.serial} on the wrong line`); }
+    return out; };
+  const lessons = MODS.flatMap((id) => lessonBad(id, mod[id].lesson.script, mod[id].lesson.pictures).map((x) => `${id}: ${x}`)); const SH = mod.shapes.lesson;
+  const LP = [lessonBad('shapes', SH.script.filter((l) => !/vertex/.test(l.say)), SH.pictures), lessonBad('shapes', [...SH.script.slice(0, 5), { say: 'A rectangle.', show: { kind: 'shape', name: 'rectangle', variant: 'small' } }, ...SH.script.slice(6)], []), lessonBad('shapes', SH.script, SH.pictures.map((p) => ({ ...p, step: 0 }))), lessonBad('solids', mod.solids.lesson.script.slice(0, -1), [])].every((x) => x.length > 0);
+  ok('QQ7: the three lessons ask every question kind on a line first, show a picture on each of 10 to 18 lines, draw only true shapes and end with a turn beside a grown-up (4 plants each caught)', lessons.length === 0 && LP, lessons.join(' | '));
+
+  // The citations, word for word from the published file, and the plan's rows naming the same lessons.
+  const TEKS = Object.fromEntries([...readFileSync(new URL('../docs/standards/tea-teks-math-k-5-7-8-2012.txt', import.meta.url), 'utf8').matchAll(/^(K\.6[A-F])\t(.+)$/gm)].map((m) => [m[1], m[2].replace(/(?:; and|;|\.)$/, '')]));
+  const cited = (id, line = mod[id].sources.join(' ')) => [...line.matchAll(/(K\.6[A-F])( in part)? \(([^;)]+)/g)].map((m) => ({ code: m[1], part: !!m[2], words: m[3] })); const CITES = { shapes: ['K.6A', 'K.6D', 'K.6E'], 'tracing-shapes': ['K.6A', 'K.6F'], solids: ['K.6B', 'K.6C', 'K.6E'] };
+  const { CURRICULUM } = await import('../src/curriculum.mjs'); const rows = CURRICULUM.filter((x) => x.grade === 'K' && x.subject === 'Math').flatMap((x) => x.standards || []).filter((r) => /^K\.6[A-F]$/.test(r.code));
+  const citeBad = (id, line) => { const cs = cited(id, line); const out = []; if (cs.map((c) => c.code).sort().join() !== CITES[id].join()) out.push(`${id} cites ${cs.map((c) => c.code).join()}`); for (const c of cs) if (c.words !== TEKS[c.code]) out.push(`${id} ${c.code}: ${c.words}`); return out; };
+  const cites = [...MODS.flatMap((id) => citeBad(id)), ...MODS.flatMap((id) => CITES[id].filter((c) => !rows.some((r) => r.code === c && r.moduleIds.includes(id))).map((c) => `the plan's ${c} does not name ${id}`)), ...rows.flatMap((r) => r.moduleIds.filter((id) => !MODS.includes(id) || !CITES[id].includes(r.code)).map((id) => `the plan's ${r.code} names ${id}`))];
+  ok('QQ7: the three lessons quote K.6A to K.6F word for word from the published file, and the plan names the same lessons (2 plants each caught)', Object.keys(TEKS).length === 6 && rows.length === 6 && cites.length === 0 && citeBad('shapes', mod.shapes.sources.join(' ').replace('regular and irregular', 'different')).length === 1 && citeBad('solids', '').length === 1, cites.join(' | '));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }

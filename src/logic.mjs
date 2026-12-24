@@ -14724,9 +14724,9 @@ function PREK_MODULES() { return [
         'A book or blocks need no healthy job at all. Everyone forgets sometimes, and then a grown-up can remind us.'],
       keyIdea: 'What just happened, or what comes next, tells us when to wash our hands and when to brush our teeth.',
       example: { kind: 'handy', show: 'row.wash.snack', caption: 'A snack comes next, so it is time to wash our hands first.' },
-      // P317 paints Sanjay and his mom at the kitchen sink before a snack, on the first line (docs/ART-REQUESTS.md). Until it is painted, the
+      // P317 paints Sanjay and his mom at the bathroom sink, on the first line (docs/ART-REQUESTS.md). Until it is painted, the
       // line's drawing of the two jobs shows.
-      pictures: [{ serial: 'P317', alt: 'A small boy with black hair in loose waves brushed to one side and deep brown skin in a tomato-red striped t-shirt, standing at a low kitchen sink and rubbing his soapy hands together over the sink with the faucet turned off, his mom standing right beside him and holding a folded white towel, a woman with long black hair in a loose side braid and deep brown skin in a teal tunic, one plate with a cut sandwich on the counter near them, both smiling', step: 0 }],
+      pictures: [{ serial: 'P317', alt: 'A small boy with black hair in loose waves brushed to one side and deep brown skin in a tomato-red striped t-shirt, standing at a low bathroom sink with the faucet turned off and washing his hands, rubbing them together with thick white soap foam, his mom standing right beside him and holding a folded white towel, a woman with black hair falling to her elbows and deep brown skin in a teal tunic, one green toothbrush standing in a cup beside the sink, both smiling', step: 0 }],
       script: [
         { say: 'Sanjay has healthy jobs to do every day. He washes his hands, and he brushes his teeth! He wants to remember when, all by himself. How will he know?', show: { kind: 'handy', show: 'row.wash.brushing' } },
         { say: 'Here is his secret. He stops and thinks, what did I just do, and what comes next? The bathroom can tell him, and a snack can tell him, too!', show: { kind: 'handy', show: 'row.toilet.snack' } },

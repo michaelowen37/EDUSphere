@@ -17872,12 +17872,14 @@ function COUNTING_MODULES() { return [
       // context, and the surprise that the smallest coin is not worth the least. Every fact checked against the U.S. Mint. Since pass QQ
       // the last line's flow of printed words, which no child here can read, is two lines with coins beside them; the painting of the four
       // real coins (P43) stands on the line about their faces, which the app's own coins do not draw; and five banks ask five things.
+      // Since its round one (fixer FQ2) a dime or a quarter is never shown alone to be named, since alone only its size tells which it is, and
+      // size needs something beside it: it stands beside a penny, and the question asks about the silver colored coin.
       paragraphs: ['A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', 'A nickel is silver colored and thick, with a smooth edge, and it is bigger than a penny. A nickel is worth five cents. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', 'A quarter is the biggest of the four, silver colored, and its edge has ridges, the same as a dime. A quarter is worth twenty-five cents. Most coins have a face on the front. Abraham Lincoln is on the penny, and George Washington is on most quarters. They were presidents long ago. Some new quarters show other faces. In November of 2025 the United States Mint made its last pennies for spending. The pennies we have are still good money.', 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime. The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.'],
       keyIdea: 'A penny is brown. The dime is the smallest coin, the quarter is the biggest, and the nickel is silver with a smooth edge, bigger than a penny.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'quarter' }, caption: 'A dime is the smallest coin. A quarter is the biggest.' },
       script: [
         { say: 'A coin is a small, round piece of metal money. In the United States you will meet four coins most, a penny, a nickel, a dime and a quarter.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'nickel' } }, b: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'quarter' } } } },
-        { say: 'This is a penny. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', show: { kind: 'icon', name: 'penny' } },
+        { say: 'What is this coin called? It is a penny. A penny is the only brown one, the color of copper, and its edge is smooth. A penny is worth one cent.', show: { kind: 'icon', name: 'penny' } },
         { say: 'This is a nickel. A nickel is silver colored and thick, with a smooth edge, and it is bigger than a penny. A nickel is worth five cents.', show: { kind: 'icon', name: 'nickel' } },
         { say: 'This is a dime. A dime is the smallest coin of all, thin and silver colored, with tiny ridges all around its edge. Run your fingernail around it, and you can feel them.', show: { kind: 'icon', name: 'dime' } },
         { say: 'Small does not mean worth little. A dime is worth ten cents, more than a nickel, even though it is smaller.', show: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'nickel' } } },
@@ -17885,7 +17887,9 @@ function COUNTING_MODULES() { return [
         { say: 'Most coins have a face on the front. Abraham Lincoln is on the penny, and George Washington is on most quarters. They were presidents long ago. Some new quarters show other faces.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'quarter' } } },
         { say: 'To tell the coins apart, look and feel. Brown means a penny. The smallest coin is the dime.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'dime' } } },
         { say: 'The biggest coin is the quarter. Silver, smooth around the edge and bigger than a penny means the nickel.', show: { kind: 'pair', a: { kind: 'icon', name: 'quarter' }, b: { kind: 'icon', name: 'nickel' } } },
-        { say: 'Is this coin a nickel? It is silver colored, but look at the ridges around its edge. A nickel is smooth. No, this coin is a quarter.', show: { kind: 'icon', name: 'quarter' } },
+        { say: 'Put a silver colored coin beside a penny, and you can see its size. What is the silver colored coin called? It is smaller than the penny, so it is a dime.', show: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'penny' } } },
+        { say: 'Is the silver colored coin a nickel? It is bigger than the penny, but it has ridges around its edge, and a nickel is smooth. No, it is a quarter.', show: { kind: 'pair', a: { kind: 'icon', name: 'quarter' }, b: { kind: 'icon', name: 'penny' } } },
+        { say: 'Is this coin a penny? Yes. It is brown, the color of copper.', show: { kind: 'icon', name: 'penny' } },
         { say: 'How much is each coin worth? A penny is one cent, and a nickel is five. A dime is ten cents, and a quarter is twenty-five.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'nickel' } }, b: { kind: 'pair', a: { kind: 'icon', name: 'dime' }, b: { kind: 'icon', name: 'quarter' } } } },
         { say: 'Your turn, with a grown-up. Look at some real coins together. Find a nickel and a dime, and say each name. Coins never go in a mouth.', show: { kind: 'pair', a: { kind: 'icon', name: 'nickel' }, b: { kind: 'icon', name: 'dime' } } },
       ],
@@ -56237,11 +56241,22 @@ const QQ2_COIN = { penny: { color: 'brown', edge: 'smooth', size: 2, cents: 1, w
 const qq2Cents = (coin) => QQ2_COIN[coin].worth;
 const QQ2_COIN_LOOK = { penny: 'It is the brown one, the color of copper, with a smooth edge.', nickel: 'It is silver colored with a smooth edge, bigger than a penny.', dime: 'It is the smallest coin of all, with tiny ridges around its edge.', quarter: 'It is the biggest of the four, with ridges around its edge.' };
 const QQ2_EDGE = { smooth: 'has a smooth edge', ridges: 'has ridges around its edge' };
-// Why the coin tapped is not the one meant: "A dime" "is silver colored. This coin is brown." that is how the coin asked about is named.
-const qq2CoinWhy = (tapped, meant, that = 'This coin') => { const t = QQ2_COIN[tapped]; const m = QQ2_COIN[meant];
-  if (t.color !== m.color) return `is ${t.color}. ${that} is ${m.color}.`;
+// Why the coin tapped is not the one shown. Shown alone: "A dime" "is silver colored. This coin is brown." Shown beside a penny (paired):
+// "A dime" "is the smallest coin. The silver colored coin is bigger than the penny.", since a size is told by what stands beside it.
+const qq2CoinWhy = (tapped, shown, paired) => { const t = QQ2_COIN[tapped]; const m = QQ2_COIN[shown]; const that = paired ? 'The silver colored coin' : 'This coin';
+  if (t.color !== m.color) return paired ? 'is the brown one. The question asks about the silver colored coin.' : `is ${t.color}. ${that} is ${m.color}.`;
   if (t.edge !== m.edge) return `${QQ2_EDGE[t.edge]}. ${that} ${QQ2_EDGE[m.edge]}.`;
-  return t.size > m.size ? `is the biggest coin. ${that} is the smallest.` : `is the smallest coin. ${that} is the biggest.`; };   // only the dime and the quarter share a color and an edge
+  return `is the ${t.size > m.size ? 'biggest' : 'smallest'} coin. ${that} is ${m.size > QQ2_COIN.penny.size ? 'bigger' : 'smaller'} than the penny.`; };   // only the dime and the quarter share a color and an edge, and neither is ever shown alone
+// What a wrong Yes would mean of the coin shown, by the same three things: "would mean a smooth edge. The silver colored coin has ridges ...".
+const qq2YesWhy = (asked, shown, paired) => { const t = QQ2_COIN[asked]; const why = qq2CoinWhy(asked, shown, paired); const then = why.slice(why.indexOf('. ') + 2);
+  return `would mean ${t.color !== QQ2_COIN[shown].color ? `a ${t.color} coin` : t.edge !== QQ2_COIN[shown].edge ? (t.edge === 'smooth' ? 'a smooth edge' : 'ridges around its edge') : `the ${t.size === 1 ? 'smallest' : 'biggest'} coin`}. ${then}`; };
+// The coin a question shows: alone, or beside a penny.
+const qq2Shown = (coin, paired) => (paired ? { kind: 'pair', a: { kind: 'icon', name: coin }, b: { kind: 'icon', name: 'penny' } } : { kind: 'icon', name: coin });
+// The echo rule's key: the coin a question is about, so a round asks about each of the four before one comes again while it can. Every bank
+// that names a coin has it, the question about the penny's face too, since a key no other question shares would draw the turns handed on.
+const qq2CoinKey = (coin) => [`qq2 coin ${coin}`];
+// What a tapped coin is, said alone, when a coin was asked for by its name.
+const QQ2_COIN_IS = { penny: 'is the brown coin. Look again.', nickel: 'is silver colored, with a smooth edge. Look again.', dime: 'is the smallest coin. Look again.', quarter: 'is the biggest coin. Look again.' };
 // Does a coin fit one part of a clue, and if not, what a wrong tap hears about it.
 const qq2Fits = (coin, k) => { const c = QQ2_COIN[coin]; return k === 'big' ? c.size === 4 : k === 'small' ? c.size === 1 : k === 'brown' ? c.color === 'brown' : k === 'silver' ? c.color !== 'brown' : c.edge === k; };
 const qq2ClueWhy = (coin, k) => { const c = QQ2_COIN[coin];
@@ -56249,8 +56264,8 @@ const qq2ClueWhy = (coin, k) => { const c = QQ2_COIN[coin];
   if (k === 'silver') return 'is brown, not silver colored.';
   if (k === 'smooth') return 'has ridges around its edge. A smooth edge has no ridges.';
   if (k === 'ridges') return 'has a smooth edge. Ridges are tiny bumps you can feel.';
-  if (k === 'big') return c.size === 1 ? 'is the smallest coin, not the biggest.' : 'is not as big as one of the other coins here.';
-  return c.size === 4 ? 'is the biggest coin, not the smallest.' : 'is bigger than one of the other coins here.'; };
+  if (k === 'big') return c.size === 1 ? 'is the smallest coin, not the biggest.' : coin === 'penny' ? 'is the second smallest coin, not the biggest.' : 'is the second biggest coin. One coin is bigger.';
+  return c.size === 4 ? 'is the biggest coin, not the smallest.' : coin === 'nickel' ? 'is the second biggest coin, not the smallest.' : 'is the second smallest coin. One coin is smaller.'; };
 // The clue bank's rows: setup, question, the coin, two others, and the parts of the clue, each of which a wrong coin breaks at least one of.
 const QQ2_CLUES = [
   [null, 'Which coin is the smallest?', 'dime', ['quarter', 'nickel'], ['small']], [null, 'Which coin is the biggest?', 'quarter', ['dime', 'penny'], ['big']],
@@ -56270,10 +56285,12 @@ Object.assign(GENERATORS, {
   // one coin or a pair; a graph question shows a picto visual, rows of pictures from one edge, and its answer is computed
   // from the counts, never typed by hand. Explanations give the counting reason in the lesson's own words.
   // ---------------------------------------------------------------------------------------------------------------
+  // What is this coin called? A penny or a nickel stands alone, told by its color and its edge; a nickel, a dime or a quarter stands beside a
+  // penny, which shows its size (qq2Shown, above).
   'kc-name-coin': (rng) => {
-    const coin = pick(rng, QQ2_COINS); const prompt = pick(rng, ['What is this coin called?', 'Which coin is this?']); const choices = shuffle(rng, QQ2_COINS.map((c) => `A ${c}`)); const answer = `A ${coin}`;
-    return { type: 'choice', story: null, prompt, choices, answer, explain: `This is a ${coin}. ${QQ2_COIN_LOOK[coin]}`, visual: { kind: 'icon', name: coin }, explainVisual: null,
-      whyNot: p3WhyNot(choices, answer, (c) => ({ name: String(c), why: qq2CoinWhy(String(c).replace('A ', ''), coin) })) };
+    const paired = rng() < 0.6; const coin = pick(rng, paired ? ['nickel', 'dime', 'quarter'] : ['penny', 'nickel']); const prompt = paired ? 'What is the silver colored coin called?' : pick(rng, ['What is this coin called?', 'Which coin is this?']); const choices = shuffle(rng, QQ2_COINS.map((c) => `A ${c}`)); const answer = `A ${coin}`;
+    return { type: 'choice', story: null, prompt, choices, answer, aboutWords: qq2CoinKey(coin), explain: `${paired ? 'The silver colored coin' : 'This'} is a ${coin}. ${QQ2_COIN_LOOK[coin]}`, visual: qq2Shown(coin, paired), explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: String(c), why: qq2CoinWhy(String(c).replace('A ', ''), coin, paired) })) };
   },
   // Tap a coin by its name or by one thing about it (three coins since pass QQ, where two were a coin toss). Which coins fit is worked out
   // from the facts (QQ2_COIN), so the smooth-edged one never stands beside another smooth coin.
@@ -56281,25 +56298,28 @@ Object.assign(GENERATORS, {
     const ask = pick(rng, [...QQ2_COINS.map((c) => ['name', c]), ['big', 'quarter'], ['small', 'dime'], ['brown', 'penny'], ['smooth', 'nickel'], ['smooth', 'penny'], ['ridges', 'dime'], ['ridges', 'quarter']]); const [by, coin] = ask; const me = QQ2_COIN[coin];
     const pool = QQ2_COINS.filter((c) => c !== coin && !(['smooth', 'ridges'].includes(by) && QQ2_COIN[c].edge === me.edge)); const choices = shuffle(rng, [coin, ...shuffle(rng, pool).slice(0, 2)].map((c) => `icon:${c}`)); const answer = `icon:${coin}`;
     const prompt = { name: `Tap the ${coin}.`, big: 'Tap the biggest coin.', small: 'Tap the smallest coin.', brown: 'Tap the brown coin.', smooth: 'Tap the coin with a smooth edge.', ridges: 'Tap the coin with ridges around its edge.' }[by];
-    return { type: 'choice', story: null, prompt, choices, answer, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt, choices, answer, aboutWords: qq2CoinKey(coin), visual: null, explainVisual: null,
       explain: `This is the ${coin}. ${QQ2_COIN_LOOK[coin]}`,
-      whyNot: p3WhyNot(choices, answer, (c) => { const t = String(c).replace('icon:', ''); return { name: `The ${t}`, why: by === 'name' ? qq2CoinWhy(t, coin, `A ${coin}`) : qq2ClueWhy(t, by) }; }) };
+      whyNot: p3WhyNot(choices, answer, (c) => { const t = String(c).replace('icon:', ''); return { name: `The ${t}`, why: by === 'name' ? QQ2_COIN_IS[t] : qq2ClueWhy(t, by) }; }) };
   },
   // A coin told by a clue, in words, with nothing shown: what is asked is what the child remembers of each coin's look and feel. A wrong tap
   // is told which part of the clue that coin breaks. The row about faces asks the penny, since a new quarter can show Lincoln too (pass PP).
   'kc-which-coin': (rng) => {
     const row = pick(rng, QQ2_CLUES); const [story, prompt, coin, wrong, clue] = row;
-    if (coin === 'face') { const choices = shuffle(rng, ['Abraham Lincoln', 'George Washington']); return { type: 'choice', story, prompt, choices, answer: 'Abraham Lincoln', explain: 'Abraham Lincoln is on the penny. George Washington is on most quarters.', visual: null, explainVisual: null, whyNot: p3WhyNot(choices, 'Abraham Lincoln', () => ({ name: 'George Washington', why: 'is on most quarters. Think of the small brown coin.' })) }; }
+    if (coin === 'face') { const choices = shuffle(rng, ['Abraham Lincoln', 'George Washington']); return { type: 'choice', story, prompt, choices, answer: 'Abraham Lincoln', aboutWords: qq2CoinKey('penny'), explain: 'Abraham Lincoln is on the penny. George Washington is on most quarters.', visual: null, explainVisual: null, whyNot: p3WhyNot(choices, 'Abraham Lincoln', () => ({ name: 'George Washington', why: 'is on most quarters. Think of the small brown coin.' })) }; }
     const choices = shuffle(rng, [coin, ...wrong].map((c) => `A ${c}`)); const answer = `A ${coin}`;
-    return { type: 'choice', story, prompt, choices, answer, explain: `That is a ${coin}. ${QQ2_COIN_LOOK[coin]}`, visual: null, explainVisual: null,
+    return { type: 'choice', story, prompt, choices, answer, aboutWords: qq2CoinKey(coin), explain: `That is a ${coin}. ${QQ2_COIN_LOOK[coin]}`, visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => { const t = String(c).replace('A ', ''); return { name: String(c), why: qq2ClueWhy(t, clue.find((k) => !qq2Fits(t, k))) }; }) };
   },
-  // Is this coin a nickel (pass QQ)? Half are Yes, and each No shows a coin that differs in color, edge or size, which the reason names.
+  // Is the silver colored coin a dime (pass QQ)? Three questions in four show a silver colored coin beside a penny and ask about one of the
+  // three it could be; the fourth shows a coin alone and asks if it is a penny, which its color tells. Half of each kind are Yes, and the
+  // reason after a wrong tap names the color, the edge or the size that decides it.
   'kc-is-it': (rng) => {
-    const yes = randInt(rng, 0, 1) === 1; const asked = pick(rng, QQ2_COINS); const shown = yes ? asked : pick(rng, QQ2_COINS.filter((c) => c !== asked)); const choices = ['Yes', 'No']; const answer = yes ? 'Yes' : 'No';
-    return { type: 'choice', story: null, prompt: `Is this coin a ${asked}?`, choices, answer, visual: { kind: 'icon', name: shown }, explainVisual: null,
-      explain: yes ? `Yes, this is a ${asked}. ${QQ2_COIN_LOOK[asked]}` : `No, this is a ${shown}. ${QQ2_COIN_LOOK[shown]}`,
-      whyNot: p3WhyNot(choices, answer, (c) => (c === 'Yes' ? { name: 'Yes', why: `would mean a ${asked}. A ${asked} ${qq2CoinWhy(asked, shown)}` } : { name: 'No', why: `would mean another coin. Look again. It is ${{ penny: 'brown, the color of copper', nickel: 'silver colored, with a smooth edge', dime: 'small, with ridges around its edge', quarter: 'big, with ridges around its edge' }[asked]}.` })) };
+    const yes = randInt(rng, 0, 1) === 1; const paired = rng() < 0.75; const silver = ['nickel', 'dime', 'quarter']; const asked = paired ? pick(rng, silver) : 'penny'; const shown = yes ? asked : pick(rng, silver.filter((c) => c !== asked)); const choices = ['Yes', 'No']; const answer = yes ? 'Yes' : 'No';
+    const look = { penny: 'brown, the color of copper', nickel: 'silver colored, with a smooth edge', dime: 'smaller than the penny, with ridges around its edge', quarter: 'bigger than the penny, with ridges around its edge' };
+    return { type: 'choice', story: null, prompt: paired ? `Is the silver colored coin a ${asked}?` : `Is this coin a ${asked}?`, choices, answer, aboutWords: qq2CoinKey(shown), visual: qq2Shown(shown, paired), explainVisual: null,
+      explain: `${answer}, ${paired ? 'the silver colored coin' : 'this'} is a ${shown}. ${QQ2_COIN_LOOK[shown]}`,
+      whyNot: p3WhyNot(choices, answer, (c) => (c === 'Yes' ? { name: 'Yes', why: qq2YesWhy(asked, shown, paired) } : { name: 'No', why: `would mean another coin. Look again. It is ${look[asked]}.` })) };
   },
   // What a coin is worth (pass QQ gathered these rows from the clue bank): each coin's cents, and which of two is worth more, where the
   // bigger coin can be worth less. Every answer is worked out from the cents (QQ2_COIN).
@@ -56307,7 +56327,7 @@ Object.assign(GENERATORS, {
     if (randInt(rng, 0, 2) < 2) {
       const coin = pick(rng, QQ2_COINS); const others = shuffle(rng, QQ2_COINS.filter((c) => c !== coin)).slice(0, 2);
       const choices = shuffle(rng, [coin, ...others].map((c) => qq2Cents(c))); const answer = qq2Cents(coin);
-      return { type: 'choice', story: null, prompt: `How much is a ${coin} worth?`, choices, answer, explain: `A ${coin} is worth ${qq2Cents(coin).toLowerCase()}.${coin === 'dime' ? ' It is the smallest coin, and it is worth more than a nickel.' : ''}`, visual: { kind: 'icon', name: coin }, explainVisual: null,
+      return { type: 'choice', story: null, prompt: `How much is a ${coin} worth?`, choices, answer, explain: `A ${coin} is worth ${qq2Cents(coin).toLowerCase()}.${coin === 'dime' ? ' It is the smallest coin, but size does not tell what a coin is worth.' : ''}`, visual: { kind: 'icon', name: coin }, explainVisual: null,
         whyNot: p3WhyNot(choices, answer, (c) => { const t = QQ2_COINS.find((k) => qq2Cents(k) === c); return { name: String(c), why: `is what a ${t} is worth. A ${coin} is another coin.` }; }) };
     }
     // Each pair in one order, so a longer round never asks it twice turned round; the coin named first is worth more in half of them.

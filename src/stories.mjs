@@ -906,7 +906,7 @@ STORIES['tracing-small-bumps'] = {
 };
 STORIES['tracing-small-curls'] = {
   about: 'three more small letters, and a wall where nearly every letter had its card',
-  more: [{ serial: 'S3790', after: 1, alt: 'The girl tracing a small s on the tablet, slow where it bends' }, { serial: 'S3791', after: 2, alt: 'A small j with its tail curling left and its dot on top' }, { serial: 'S3792', after: 3, alt: 'The girl drawing y, the long slant crossing the short one' }, { serial: 'S3793', after: 5, alt: 'A classroom wall of letter cards, big and small, nearly all of them filled in, a small girl walking along it' }],
+  more: [{ serial: 'S3790', after: 1, alt: 'The girl tracing a small s on the tablet, slow where it bends' }, { serial: 'S3791', after: 2, alt: 'A small j with its tail curling left and its dot on top' }, { serial: 'S3792', after: 3, alt: 'The girl drawing y, the long slant coming down to meet the short one' }, { serial: 'S3793', after: 5, alt: 'A classroom wall of letter cards, big and small, nearly all of them filled in, a small girl walking along it' }],
   title: 'The last three', art: 'S3789', cast: [],
   alt: 'A small girl standing at a classroom letter wall where a few cards, far apart, are still empty',
   words: [

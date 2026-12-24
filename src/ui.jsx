@@ -3315,6 +3315,40 @@ function OM3Sum({ show = '', size = 240, tile = false, paper = false }) {
     </svg>
   );
 }
+// A story picture to ten (pass QQ, engineer KC5: Joining and taking away, kindergarten), drawn by the app from its token (qq5Parse in
+// logic.mjs), so what the eye counts and what a question counts are the same numbers. It is pre-K 4's story picture grown to ten (OM3Sum,
+// above): on the left the place, two rows of five squares, a fence of two rails for birds, a pond for ducks and a rug for toy cars, filled
+// from its first square; on the right, past an arrow, up to five that come (the arrow points to the place) or go (it points away). A group
+// with nothing moving draws its place alone, at the same scale. Dots have no place and no arrow: they stand in rows of five, and the ones
+// taken away are crossed out where they stand, each a pale dot with a dark X over it, so a crossed dot is told by the X and never by its
+// color alone. It is only ever drawn on paper, above a question or on a lesson line, so its lines are dark ink in both themes; it says what
+// it shows to a screen reader (qq5Said). The toy car is Needs and wants' own (oo5uiThing), and the birds and ducks are the icons.
+const QQ5_CELL = 30; const QQ5_STEP = 34; const QQ5_PAD = 6; const QQ5_ARROW = 40;
+const QQ5_RUG = '#F3DDB3'; const QQ5_RUG_EDGE = '#8A5A2B';
+function QQ5Sum({ show = '', size = 330 }) {
+  const s = qq5Parse(show); if (!s) return null;
+  const rowW = 5 * QQ5_STEP - (QQ5_STEP - QQ5_CELL); const placeW = rowW + 2 * QQ5_PAD; const placeH = QQ5_STEP + QQ5_CELL + 2 * QQ5_PAD;
+  const fullW = placeW + QQ5_ARROW + QQ5_STEP + QQ5_CELL + 4;
+  const svg = (w, h, kids) => <svg viewBox={`0 0 ${w} ${h}`} width={Math.round((size * w) / fullW)} height={Math.round((size * h) / fullW)} role="img" aria-label={qq5Said(show)} data-sum={show} data-sum-there={s.there} data-sum-movers={s.k} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>{kids}</svg>;
+  // Dots in rows of five, the last ones crossed out.
+  if (s.t === 'dot') { const rows = Math.ceil(s.first / 5); const w = rowW + 4; const h = rows * QQ5_STEP;
+    return svg(w, h, Array.from({ length: s.first }, (_, i) => { const x = 2 + (i % 5) * QQ5_STEP + QQ5_CELL / 2; const y = 2 + Math.floor(i / 5) * QQ5_STEP + QQ5_CELL / 2; const gone = i >= s.there;
+      return <g key={i} data-sum-dot={gone ? 'crossed' : 'left'}><circle cx={x} cy={y} r="12.5" fill={gone ? '#E9E4D6' : B.green} stroke={gone ? OM1_INK : '#1F3B31'} strokeWidth="2" />{gone ? <path d={`M${x - 12} ${y - 12} L${x + 12} ${y + 12} M${x + 12} ${y - 12} L${x - 12} ${y + 12}`} stroke={OM1_INK} strokeWidth="3.6" strokeLinecap="round" /> : null}</g>; })); }
+  // Birds, ducks or cars: the ones in the place, two rows of five, and the ones that come or go, in two columns.
+  const moverRows = Math.ceil(s.k / 2); const h = Math.max(placeH + 2, moverRows * QQ5_STEP); const placeY = Math.round((h - placeH) / 2); const w = s.move ? fullW : placeW + 2;
+  const one = (x, y, key) => <g key={key} transform={`translate(${x} ${y})`}>{s.t === 'car' ? <g transform={`scale(${QQ5_CELL / 100})`}>{oo5uiThing('car', 'toycar', 50, 54, 4.5)}</g> : <IconPic name={s.t} size={QQ5_CELL} grow={OM3_GROW_UI[s.t] || null} />}</g>;
+  const rail = (row) => <rect key={`rail${row}`} x="1" y={placeY + QQ5_PAD + row * QQ5_STEP + QQ5_CELL - 3} width={placeW} height="6" rx="2" fill={OM3_BRANCH} stroke={OM3_BRANCH_EDGE} strokeWidth="1.6" />;
+  const place = s.t === 'bird' ? <g data-sum-place="fence">{[1, placeW - 6].map((x) => <rect key={x} x={x} y={placeY + 12} width="7" height={placeH - 12} rx="2" fill={OM3_BRANCH} stroke={OM3_BRANCH_EDGE} strokeWidth="1.6" />)}{rail(0)}{rail(1)}</g>
+    : s.t === 'duck' ? <rect data-sum-place="pond" x="1" y={placeY} width={placeW} height={placeH} rx="18" fill={OM3_POND} stroke={OM3_POND_EDGE} strokeWidth="2.4" />
+      : <rect data-sum-place="rug" x="1" y={placeY} width={placeW} height={placeH} rx="5" fill={QQ5_RUG} stroke={QQ5_RUG_EDGE} strokeWidth="2.4" />;
+  const inPlace = Array.from({ length: s.there }, (_, i) => one(1 + QQ5_PAD + (i % 5) * QQ5_STEP, placeY + QQ5_PAD + Math.floor(i / 5) * QQ5_STEP, `p${i}`));
+  const mx = placeW + QQ5_ARROW + 2; const my = Math.round((h - (moverRows * QQ5_STEP - (QQ5_STEP - QQ5_CELL))) / 2);
+  const movers = Array.from({ length: s.k }, (_, i) => one(mx + (i % 2) * QQ5_STEP, my + Math.floor(i / 2) * QQ5_STEP, `m${i}`));
+  // The arrow: to the place when more come, away from it when some go away.
+  const ax0 = placeW + 8; const ax1 = placeW + QQ5_ARROW - 6; const ay = h / 2; const tip = s.move === 'in' ? ax0 : ax1; const back = s.move === 'in' ? 1 : -1;
+  const arrow = <g data-sum-arrow={s.move || 'none'}><path d={`M${tip + back * 4} ${ay} L${s.move === 'in' ? ax1 : ax0} ${ay}`} stroke={OM1_INK} strokeWidth="3.4" strokeLinecap="round" /><path d={`M${tip + back * 11} ${ay - 7} L${tip} ${ay} L${tip + back * 11} ${ay + 7}`} fill="none" stroke={OM1_INK} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></g>;
+  return svg(w, h, <g>{place}{inPlace}{s.move ? arrow : null}{movers}</g>);
+}
 // The real things of Balls, blocks, cans and cones (pass OM, engineer E4), drawn by the app, each in a 100 by 100 box at one size, so no
 // thing is bigger because it is the answer, its outline in e (dark ink, or a light rim on a dark answer tile, as the day's things are): a big
 // red ball with a white stripe and a beach ball in bands of red, yellow and blue (spheres, round all over); a wooden block and a blue present
@@ -6412,6 +6446,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'day') return <div style={{ padding: '6px 0' }}><OM1Day show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   // Our class graph and Reading a picture graph (pass OM, engineer E2): a picture graph, its rows from its token (OM2Graph).
   if (visual.kind === 'graph') return <div style={{ padding: '6px 0' }}><OM2Graph show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : 260)} paper /></div>;
+  // Joining and taking away (kindergarten; pass QQ, engineer KC5): the same picture to ten, or dots with some crossed out, from a token that
+  // starts with k. (QQ5Sum). Read before pre-K 4's, which knows only its own tokens.
+  if (visual.kind === 'sum' && qq5Parse(visual.show)) return <div style={{ padding: '6px 0' }}><QQ5Sum show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 330)} /></div>;
   // Adding to and Taking away (pass OM, engineer E3): a story picture, the place and the ones that come or go, from its token (OM3Sum),
   // drawn wide (330, and 245 on an answer tile, so four tiles and Check answer stay above a 375 by 667 phone's fold), since every picture keeps room for four that come or go and so draws its ducks or birds
   // at about a ninth of its width (engineer E3's look at 390 by 844 found them small at 280 and 200).
@@ -19589,7 +19626,7 @@ function EduSphereScreens() {
                 return (
                   // A word answer says itself for a child who cannot read; a picture answer never does, because naming it would
                   // hand over the answer, nor, since pass MC, a single letter (choiceSpeaks reads only the choice, never which one is right).
-                  <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(c, q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
+                  <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(qq5Aloud(c), q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
                     style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
                     {heard ? <HeardChoice text={heard} /> : cardNumber ? <span data-card-number={cardNumber} style={{ fontSize: 28, fontWeight: 700 }}>{cardNumber}</span> : face}
                     {standIn && <ReplaceNote pal={C} style={{ right: 8, bottom: 5 }} />}

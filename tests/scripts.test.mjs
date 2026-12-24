@@ -121,7 +121,9 @@ const PICTURE_NAMES = {
   // Pass OM (engineer E3): a story picture (Adding to and Taking away), named by its things and their place (om3Nouns: the ducks and the
   // pond, the birds and the branch), duck or ducks, bird or birds. What the line says of how many are there, come, go or are left, and that
   // the picture shows it, the rules test's truth judge reads (om3tLesson).
-  sum: { every: true, unnamed: (h, said) => L.om3Nouns(h).filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Since pass QQ (engineer KC5) Joining and taking away's too, to ten: the birds and the fence, the ducks and the pond, the cars and the
+  // rug, or the dots (qq5Nouns); a picture neither reader knows names nothing and is caught by the rules test.
+  sum: { every: true, unnamed: (h, said) => [...L.om3Nouns(h), ...L.qq5Nouns(h)].filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // Pass OM (engineer E4): real things shaped like the solids (Balls, blocks, cans and cones), named by every one it shows, each by its own
   // word (om4Heard: ball, never by a beach ball's ball, beach ball, block, present, drum, can, party hat, play cone). What the line says of
   // each one's shape, what it does and what it has, the rules test's truth judge reads (om4tLesson).
@@ -314,8 +316,10 @@ for (const mod of L.MODULES) {
       const spelled = words.every((w) => w.length > 1 && /^[a-z]+$/.test(w)) && words.join('').length >= 3 && new Set(words.map((w) => w.length)).size === 1 && words.length >= 2 && !words.some((w) => said.includes(w));
       // a word shown must be said; a single letter shown must be said as a letter; split syllables must appear joined
       // Since pass NK an end mark shown is said by its name (End marks' "a question mark" over ?), and no mark is read as a pattern.
-      const MARK_SAID = { '.': 'period', '?': 'question mark', '!': 'exclamation point' };
-      const fine = words.every((w) => said.includes(w.toLowerCase()) || (MARK_SAID[w] ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
+      // Since pass QQ (engineer KC5) a sign in a number sentence is said by its name (4 + 3 = 7, "four plus three equals seven"), and a number
+      // up to ten as its word; + and = had no name here, and a + alone was read as a pattern, which threw.
+      const MARK_SAID = { '.': 'period', '?': 'question mark', '!': 'exclamation point', '+': 'plus', '\u2212': 'minus', '=': 'equals', ...Object.fromEntries(OE4_WORD.map((w, i) => [String(i), w])) };
+      const fine = words.every((w) => said.includes(w.toLowerCase()) || (Object.hasOwn(MARK_SAID, w) ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
       if (!fine) mismatches.push(`${mod.id}: "${line.say}" shows "${show.text}"`);
       // A highlight lights the same part of every word (the at in cat and hat), or, since pass MC, one letter among single letters
       // when the line names it (This is the letter H, over A and H), so the voice and the gold letter point at the same shape.

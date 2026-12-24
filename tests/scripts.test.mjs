@@ -368,7 +368,7 @@ const oe2NamesPicture = (q) => { const v = q.visual && q.visual.kind === 'glance
     else if (v.kind === 'icon') fine = text.includes(String(v.name).split('~')[0]);
     else if (v.kind === 'dots') fine = text.includes(NUMBER_BY_VALUE[v.count]) || text.includes(String(v.count)) || /how many|count/.test(text);
     else if (v.kind === 'tens') fine = text.includes(String(v.count * 10)) || /how many|count|tens/.test(text);
-    else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more|\bdots?\b/.test(text) || text.includes(String(v.filled));
+    else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more/.test(text) || text.includes(String(v.filled));
     else if (v.kind === 'pair') fine = [v.a, v.b].every((h) => (h.kind ? text.includes(h.colour || '') || text.includes(h.shape || h.name || '') || (h.kind === 'dots' && (text.includes(NUMBER_BY_VALUE[h.count]) || /more|fewer|how many|count/.test(text))) : text.includes(h.shape)));
     else if (v.kind === 'item') fine = text.includes(v.shape) || text.includes(v.colour);
     else if (v.kind === 'face') fine = text.includes(v.feeling);   // pass MD
@@ -679,8 +679,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) {
     let script = ''; try { script = L.readAloudScript(m).map((l) => (typeof l === 'string' ? l : l.say || l.text || '')).join(' ').toLowerCase(); } catch (e) { continue; }
     const heard = new Set();
-    for (const g of new Set(m.generators || [])) for (let sd = 1; sd <= 60; sd++) { let q; try { q = L.generateQuestion(g, sd); } catch (e) { continue; } if (!q) continue; const words = [q.explain || '', ...Object.values(q.whyNot || {}).map((e) => (L.whyNotSentence ? L.whyNotSentence(e) : ''))].join(' ').toLowerCase(); for (const p of PHRASES) if (new RegExp(`\\b${p}\\b`).test(words)) heard.add(p); }   // whole words since pass QQ: "Count only its own blocks" is not count on
-    for (const p of heard) if (!new RegExp(`\\b${p}\\b`).test(script)) missing.push(`${m.id}: ${p}`);
+    for (const g of new Set(m.generators || [])) for (let sd = 1; sd <= 60; sd++) { let q; try { q = L.generateQuestion(g, sd); } catch (e) { continue; } if (!q) continue; const words = [q.explain || '', ...Object.values(q.whyNot || {}).map((e) => (L.whyNotSentence ? L.whyNotSentence(e) : ''))].join(' ').toLowerCase(); for (const p of PHRASES) if (words.includes(p)) heard.add(p); }
+    for (const p of heard) if (!script.includes(p)) missing.push(`${m.id}: ${p}`);
   }
   const fresh = missing.filter((x) => !WAITING.includes(x)); const stale = WAITING.filter((x) => !missing.includes(x));
   ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }

@@ -17168,7 +17168,7 @@ function COUNTING_MODULES() { return [
         // Counting back, and all the way down to zero.
         { say: 'Count back with me. Five, four, three. What number comes next? Two! Going back, each number is one smaller.', show: { kind: 'numberline', from: 0, to: 5, mark: 2 } },
         { say: 'Keep counting back. Two, one, zero! After one, there is none left, and that is zero.', show: { kind: 'numberline', from: 0, to: 5, mark: 0 } },
-        { say: 'Now you try! Put five toys, like these blocks, on a plate and count them for your grown-up. Then move them around, and count them again.', show: { kind: 'spots', thing: 'block', at: [[0, 0.5], [1, 0.5], [2, 0.5], [3, 0.5], [4, 0.5]], box: [5, 2], tray: true }, voices: [['Then move them around, and count them again.', 'tell', 'turn']] },
+        { say: 'Now you try! Put five toys on a plate and count them for your grown-up. Then move them around, and count them again.', show: { kind: 'spots', thing: 'block', at: [[0, 0.5], [1, 0.5], [2, 0.5], [3, 0.5], [4, 0.5]], box: [5, 2], tray: true }, voices: [['Put five toys on a plate and count them for your grown-up. Then move them around, and count them again.', 'tell', 'turn']] },
       ],
     },
     sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward to 5 with blocks and dots and counting backward from 5 to 0 without them, and leaves out the numbers past 5), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the numbers 0 to 5 and matching each to a group that shows it, and leaves out writing them, which Tracing numbers teaches, and the numbers past 5), K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting up to 5 things, from any one of them, with the last number said as how many, the same after they are moved, and leaves out sets of 6 to 20) and K.2D (recognize instantly the quantity of a small group of objects in organized and random arrangements) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 0 to 5 dots, and leaves out writing it and the numbers past 5), K.CC.B.4 in part (understand the relationship between numbers and quantities; connect counting to cardinality; this lesson teaches one number for each thing and the last number as how many, whatever the arrangement, and leaves out that each next number is one larger) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches it for up to 5 things, and leaves out 6 to 20).'],
@@ -17211,7 +17211,7 @@ function COUNTING_MODULES() { return [
         { say: 'Count with me. Six, seven, eight. What number comes next? Nine! Counting on, each number is one more.', show: { kind: 'numberline', from: 0, to: 10, mark: 9 } },
         { say: 'Count back with me. Ten, nine, eight. What number comes next? Seven! Going back, each number is one smaller.', show: { kind: 'numberline', from: 0, to: 10, mark: 7 } },
         { say: 'Keep counting back. Seven, six, five, four, three, two, one, zero! We counted all the way down.', show: { kind: 'numberline', from: 0, to: 10, mark: 0 } },
-        { say: 'Now you try! Find eight spoons, socks or blocks, and count them for your grown-up. Then put five in a row, and the rest in a row below.', show: { kind: 'tenframe', filled: 8 }, voices: [['Then put five in a row, and the rest in a row below.', 'tell', 'turn']] },
+        { say: 'Now you try! Find eight spoons, socks or blocks, and count them for your grown-up. Then put five in a row, and the rest in a row below.', show: { kind: 'tenframe', filled: 8 }, voices: [['Find eight spoons, socks or blocks, and count them for your grown-up. Then put five in a row, and the rest in a row below.', 'tell', 'turn']] },
       ],
     },
     sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward to 10 with dots and backward from 10 to 0 without them, and leaves out the numbers past 10), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the numbers 6 to 10 and matching each to a ten frame that shows it, and leaves out writing them, which Tracing numbers teaches, and the numbers past 10), K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting 6 to 10 dots, scattered and in a ten frame, with the last number said as how many, and leaves out sets of 11 to 20) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 6 to 10 dots, and leaves out writing it and the numbers past 10), K.CC.B.4 in part (understand the relationship between numbers and quantities; connect counting to cardinality; this lesson teaches one number for each dot and the last number as how many, for 6 to 10 dots scattered and in a ten frame, and leaves out asking that each next number is one larger, which it says on a line and One more, one less asks) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches it for 6 to 10 dots, scattered and in a ten frame, and leaves out 11 to 20).'],
@@ -55543,7 +55543,7 @@ function qq7CountQ(rng, what) {
 const QQ7_IS_IT = [
   ['rectangle', 'square', 2, true, 'it has four sides and four square corners'], ['rectangle', 'rectangle', 2, true, 'it has four sides and four square corners'],
   ['rectangle', 'rhombus', 1, false, 'its corners are not square corners'], ['rectangle', 'triangle', 3, false, 'it has three corners, not four'],
-  ['square', 'square', 3, true, 'it has four square corners and four sides the same length'], ['square', 'rectangle', 3, false, 'two of its sides are longer'],
+  ['square', 'square', 3, true, 'it has square corners and four sides the same length'], ['square', 'rectangle', 3, false, 'two of its sides are longer'],
   ['triangle', 'triangle', 3, true, 'it has three sides and three corners'],
   ['triangle', 'square', 2, false, 'it has four corners, not three'], ['triangle', 'rectangle', 1, false, 'it has four corners, not three'],
 ];
@@ -55618,7 +55618,7 @@ Object.assign(GENERATORS, {
     const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
     return { type: 'choice', story: null, prompt: `Is this shape a ${ask}?`, choices: yesNo(rng), answer, aboutWords: [`qq7 is it ${name}`],
       explain: `${answer}. ${capFirst(has)}, so it is ${yes ? 'a' : 'not a'} ${ask}${ask === 'rectangle' && name === 'square' ? ', a special one' : ''}.`, visual: qq7Shown(name, qq7Look(rng, name)), explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: `would mean it is ${yes ? 'not a' : 'a'} ${ask}, but ${has}.` } }, alsoRight: [] };
+      whyNot: { [wrong]: { name: wrong, why: `means it is ${yes ? 'not a' : 'a'} ${ask}, but ${has}.` } }, alsoRight: [] };
   },
   // Which shape am I? The clue is heard, and three shapes stand to tap. A long rectangle's clue says two long sides, so a square may stand by it.
   'ks-riddle': (rng) => {
@@ -56330,7 +56330,12 @@ const QQ8_TWO = Object.keys(QQ8_LOOKS).slice(0, 2);
 const QQ8_RULES = { colour: { by: 'By color', name: 'Color', mixed: 'more than one color in it' }, shape: { by: 'By shape', name: 'Shape', mixed: 'more than one shape in it' }, size: { by: 'By size', name: 'Size', mixed: 'big ones and little ones in it' } };
 // What the groups have all alike, by the rule that made them.
 const qq8Alike = { colour: 'Every group has just one color in it', shape: 'Every group has just one shape in it', size: 'The big ones are in one group, and the little ones are in the other' };
-const qq8Item = (x) => `item:${x.shape}-${x.colour}`; const qq8Name = (x) => `The ${x.colour} ${x.shape}`;
+const qq8Item = (x) => `item:${x.shape}-${x.colour}${x.size ? (x.size === 'big' ? '-big' : '-small') : ''}`; const qq8Name = (x) => `The ${x.size ? `${x.size} ` : ''}${x.colour} ${x.shape}`;
+function qq8OddSize(rng) {
+  const [v, w] = shuffle(rng, QQ8_LOOKS.size); const shapes = shuffle(rng, QQ8_LOOKS.shape); const three = shuffle(rng, QQ8_LOOKS.colour).map((colour, i) => ({ size: v, colour, shape: shapes[i] })); const odd = { size: w, colour: three[0].colour, shape: three[1].shape };
+  return { type: 'choice', story: 'Three of these go together.', prompt: 'Which one does not belong?', choices: shuffle(rng, [...three, odd].map(qq8Item)), answer: qq8Item(odd), sideBySide: true, visual: null, explainVisual: null, alsoRight: [],
+    explain: `The other three are ${v}, and this one is ${w}, so it does not belong.`, whyNot: Object.fromEntries(three.map((x) => [qq8Item(x), { name: qq8Name(x), why: `is ${v}, and so are two of the others, so it belongs.` }])) };
+}
 Object.assign(GENERATORS, {
   // The rule that made these groups. In each group the other two looks are mixed on purpose, so only the rule itself holds all through it.
   'ko-rule': (rng) => { const rule = pick(rng, Object.keys(QQ8_RULES)); const [o1, o2] = Object.keys(QQ8_LOOKS).filter((k) => k !== rule); const n = rule === 'size' || rng() < 0.6 ? 2 : 3; const values = shuffle(rng, QQ8_LOOKS[rule]).slice(0, n);
@@ -56351,7 +56356,9 @@ Object.assign(GENERATORS, {
       explain: hue ? `${qq8Name(right)} is ${v}, so it fits the rule. Its shape does not matter.` : `${qq8Name(right)} is a ${v}, so it fits the rule. Its color does not matter.`,
       whyNot: Object.fromEntries(wrong.map((x) => [qq8Item(x), { name: qq8Name(x), why: `has the wrong ${hue ? 'color' : 'shape'}. This group is only for ${hue ? `${v} ones` : `${v}s`}.` }])) }; },
   // Three alike by one look and mixed by the other, and one that does not fit. It shares its other look with one of the three, so it never stands out twice.
-  'ko-does-not-belong': (rng) => { const rule = pick(rng, QQ8_TWO); const hue = rule === QQ8_TWO[0]; const other = QQ8_TWO[hue ? 1 : 0]; const [v, w] = shuffle(rng, QQ8_LOOKS[rule]); const three = QQ8_LOOKS[other].map((x) => ({ [rule]: v, [other]: x })); const odd = { [rule]: w, [other]: pick(rng, QQ8_LOOKS[other]) }; const choices = shuffle(rng, [...three, odd].map(qq8Item));
+  // One time in three the size is the rule (pass QQ, test fixer U2: the bank had nine questions): three of one size, each of its own color and shape,
+  // and one of the other size that shares its color with one of them and its shape with another, so only its size stands out.
+  'ko-does-not-belong': (rng) => { if (rng() < 1 / 3) return qq8OddSize(rng); const rule = pick(rng, QQ8_TWO); const hue = rule === QQ8_TWO[0]; const other = QQ8_TWO[hue ? 1 : 0]; const [v, w] = shuffle(rng, QQ8_LOOKS[rule]); const three = QQ8_LOOKS[other].map((x) => ({ [rule]: v, [other]: x })); const odd = { [rule]: w, [other]: pick(rng, QQ8_LOOKS[other]) }; const choices = shuffle(rng, [...three, odd].map(qq8Item));
     return { type: 'choice', story: 'Three of these go together.', prompt: 'Which one does not belong?', choices, answer: qq8Item(odd), sideBySide: true, visual: null, explainVisual: null, alsoRight: [],
       explain: hue ? `The other three are ${v}, and this one is ${w}, so it does not belong.` : `The other three are ${v}s, and this one is a ${w}, so it does not belong.`,
       whyNot: Object.fromEntries(three.map((x) => [qq8Item(x), { name: qq8Name(x), why: `is ${hue ? v : `a ${v}`}, and so are two of the others, so it belongs.` }])) }; },
@@ -56523,7 +56530,7 @@ Object.assign(GENERATORS, {
     const near = [...new Set([big.count, small.count, third.count, ...shuffle(rng, [1, 2, 3, 4, 5, 6])])].filter((x) => x !== diff).slice(0, 3); const choices = shuffle(rng, [diff, ...near].map(String));
     return { type: 'choice', story: null, prompt: more ? `Look at this graph. How many more ${many(big)} than ${many(small)} are there?` : `Look at this graph. How many fewer ${many(small)} than ${many(big)} are there?`, choices, answer: String(diff), visual: { kind: 'picto', rows }, explainVisual: null, alsoRight: [],
       explain: `Match them, one ${set.names[small.icon][0]} with one ${set.names[big.icon][0]}. ${capFirst(countWords(diff))} ${diff === 1 ? `${set.names[big.icon][0]} has` : `${many(big)} have`} no partner, so there ${diff === 1 ? 'is' : 'are'} ${countWords(diff)} ${more ? 'more' : 'fewer'}.`,
-      whyNot: p3WhyNot(choices, String(diff), (c) => { const n = Number(c); const own = [big, small, third].find((r) => r.count === n); return { name: capFirst(countWords(n)), why: own ? `is how many ${many(own)} there are. ${own === third ? 'Match the other two rows.' : 'Count only the ones with no partner.'}` : `is too ${n < diff ? 'few' : 'many'}. Match the two rows, and count the ones with no partner.` }; }) }; },
+      whyNot: p3WhyNot(choices, String(diff), (c) => { const n = Number(c); const own = [big, small, third].find((r) => r.count === n); return { name: capFirst(countWords(n)), why: own ? `is how many ${many(own)} there are. ${own === third ? 'Match the rows we asked about.' : 'Count only those with no partner.'}` : `is too ${n < diff ? 'few' : 'many'}. Match the rows, and count those with no partner.` }; }) }; },
   // How many in all, over two rows or three. One row alone, and two rows of three, stand among the choices. Ten in all can stand beside eleven or
   // twelve, so a reason's number is named by qq6Word, which goes past ten (countWords stops there; reader RQ5's M1).
   'kg-in-all': (rng) => { const set = pick(rng, QQ8_SETS); const three = rng() < 0.6; const icons = shuffle(rng, [...set.icons]).slice(0, three ? 3 : 2); const counts = three ? [randInt(rng, 1, 4), randInt(rng, 1, 3), randInt(rng, 1, 3)] : [randInt(rng, 2, 5), randInt(rng, 2, 5)]; const rows = shuffle(rng, icons.map((icon, i) => ({ icon, count: counts[i] })));
@@ -62155,7 +62162,9 @@ export function whyNotNamesAnswer(q, picked) {
   // A word the question says counts with its kin both ways, so "Tap the biggest one." has already said big.
   const asked = new Set(); for (const w of question.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)) { asked.add(w); for (const k of heardWords(w)) asked.add(k); for (const [base, kin] of Object.entries(HEARD_KIN)) if (kin.includes(w)) { asked.add(base); kin.forEach((x) => asked.add(x)); } }
   const mine = heardWords(picked);
-  return [...heardWords(q.answer)].filter((w) => !mine.has(w) && !asked.has(w)).some((w) => said.has(w) || said.has(`${w}s`) || said.has(`${w}es`));
+  // A word the tapped choice says in the plural is its own word as well (pass QQ, test fixer U2: How much is a penny worth? held back
+  // "Ten cents is what a dime is worth", since cents is the answer's cent, though the child had tapped Ten cents).
+  return [...heardWords(q.answer)].filter((w) => !mine.has(w) && !mine.has(`${w}s`) && !asked.has(w)).some((w) => said.has(w) || said.has(`${w}s`) || said.has(`${w}es`));
 }
 // The name a picture choice is heard by: pic:rabbit#2 is a rabbit and icon:rock a rock (the # tag tells two alike pictures apart).
 function pictureName(choice) { const raw = String(choice).split('#')[0]; const m = raw.match(/^(?:pic|icon):(.+)$/); return m ? m[1].split('~')[0].replace(/-/g, ' ').toLowerCase() : null; }

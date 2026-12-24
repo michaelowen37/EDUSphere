@@ -8076,7 +8076,7 @@ function PREK3_MODULES() { return [
         { say: 'Down, down, down goes Mom! She bends, and she touches her toes, with her hands down by her shoes.', show: { kind: 'doit', show: 'mom.toes' } },
         // The find kind, in its bank's own words.
         { say: 'Listen. Mom says, touch your toes! Which picture shows Danika doing it? This one, because her hands are down by her shoes. The other picture shows her hands on top of her head.', show: { kind: 'doit', show: 'danika.toes+danika.head' } },
-        { say: 'Danika can do them all! She puts her arms up high, she holds her arms out wide, and she gives herself a big hug.', show: { kind: 'doit', show: 'danika.up+danika.wide+danika.hug' } },
+        { say: 'Danika copies Mom, one move at a time! She puts her arms up high, she holds her arms out wide, and she gives herself a big hug.', show: { kind: 'doit', show: 'danika.up+danika.wide+danika.hug' } },
         // Two moves in order: watch to the end, say them, and then do them.
         { say: 'Now Mom does two moves, one after the other. First, she puts her arms up high. Then, she touches her toes. We watch until Mom stops, and we say her moves. Up, and then toes!', show: { kind: 'doit', show: 'mom.up-toes' } },
         // The now kind, before Danika's first move.

@@ -27,6 +27,7 @@ const DRAWN_HERE = new Map([
   ['balls-blocks-cans-cones:6', { words: 'shaped like a cylinder', drawn: 'the drum beside the cylinder' }],
   ['balls-blocks-cans-cones:8', { words: 'shaped like a cone', drawn: 'the party hat beside the cone' }],
   ['balls-blocks-cans-cones:9', { words: 'like the party hat', drawn: 'the play cone beside the party hat' }],
+  ['lets-pretend:9', { words: 'just like the baker', drawn: 'the baker beside Zofia' }],
   ['shadow-play:8', { words: 'just like the teddy bear', drawn: 'the teddy bear beside its shadow' }],
   ['look-up-at-the-sky:6', { words: 'looks like a thin curve', drawn: 'the round moon and the thin moon' }],
   ['where-shadows-fall:14', { words: 'like the tree', drawn: 'the tree\'s long shadow' }],
@@ -44,6 +45,8 @@ for (const c of L.COURSES.filter((x) => EARLY.includes(x.grade))) {
       // child to say a word along (Q67, pass MS), so only a line's own sentences are read (pass MR's cue, "like a happy cheer", was
       // skipped by its words). Since pass NM an example of what a question word asks about, "like the place the rabbit went", names
       // no real thing to see beside an idea (Questions about a story's line 11, a false hit round three's whole read of RULES-AUDIT found).
+      // Since pass PP's fix round (fixer FB) "like the music" and "like the same music" are passed over too: they say how somebody moves
+      // (How the music moves), and there is no thing to see beside them.
       const own = L.sayAlongParts(text).filter((x) => x.role === 'say').map((x) => x.sentence).join(' ');
       // Since pass OA's fix round (fix engineer FA, round one's LO SC12): like after the one who likes is the verb, never a comparison
       // ("Why does Anjali like the kite best?", "friends can like the same things"), as "I like it" is not: a bare like whose word
@@ -52,7 +55,7 @@ for (const c of L.COURSES.filter((x) => EARLY.includes(x.grade))) {
       const VERB_BEFORE = /^(?:do|does|did|can|could|would|will|to|you|i|we|they|he|she|friends|people|children)$/i;
       const liked = (m) => { if (!/^like\s/i.test(m[0])) return false; const before = own.slice(0, m.index).trimEnd(); const w = (/([A-Za-z']+)$/.exec(before) || [])[1] || '';
         return VERB_BEFORE.test(w) || (/^[A-Z][a-z]+$/.test(w) && /[A-Za-z,]\s+[A-Za-z']+$/.test(before)); };
-      const hits = [...own.matchAll(COMPARE)].filter((m) => !liked(m)).map((x) => x[0]).filter((h) => !/^almost the same\b/i.test(h) && !/^like the (?:place|thing|time|animal) the\b/i.test(h));
+      const hits = [...own.matchAll(COMPARE)].filter((m) => !liked(m)).map((x) => x[0]).filter((h) => !/^almost the same\b/i.test(h) && !/^like the (?:place|thing|time|animal) the\b/i.test(h) && !/^like the (?:same )?music\b/i.test(h));
       if (!hits.length) return;
       const pictured = c.readAloud ? steps.has(i) : steps.size > 0;
       const drawn = DRAWN_HERE.get(m.id + ':' + i);

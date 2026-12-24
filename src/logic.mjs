@@ -8255,9 +8255,9 @@ function PREK3_MODULES() { return [
         { say: 'Now watch the teacher. She plays her drum, so what do we do now? We play too, and Dimitri shakes his shaker!', show: { kind: 'music', show: 'lead.go+play.shaker' } },
         { say: 'The teacher holds one hand up. What do we do now? We stop, so the bell stays still and our mouths are shut too.', show: { kind: 'music', show: 'lead.stop+still.bell+still.voice' } },
         // The yes or no kind, each of its ways.
-        { say: 'Is the drum quiet? Yes, because two hands rest on it, nice and still. Is the shaker making a sound? No, because nobody shakes it or picks it up!', show: { kind: 'music', show: 'still.drum+still.shaker' } },
+        { say: 'Is the drum quiet? Yes, because two hands rest on it, nice and still. Is the shaker making a sound? No, because nobody shakes it. Dimitri holds it still!', show: { kind: 'music', show: 'still.drum+still.shaker' } },
         { say: 'Is Dimitri singing? Yes, his mouth is open wide, and out comes la, la, la! Is Dimitri quiet? No!', show: { kind: 'music', show: 'play.voice' } },
-        { say: 'Now you try, with your grown-up beside you. Tap an empty box like a drum, and sing la, la, la! When your grown-up holds one hand up, stop and hold still. You can clap, hum, wave or nod along, any way your own body likes to move.', show: null },
+        { say: 'Now you try, with your grown-up beside you. Tap on an empty box, and that is your drum! Sing la, la, la, too. When your grown-up holds one hand up, stop and hold still. You can clap, hum, wave or nod along, any way your own body likes to move.', show: null },
         { say: 'We shake the shaker, tap the drum, ring the bell and sing! Then the teacher holds one hand up, and we all stop.', show: { kind: 'music', show: 'shaker+drum+bell' } },
       ],
     },
@@ -8290,25 +8290,25 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Petra and her dad play a game with music. It is called match the music! First, they stand still, so they can listen.', show: { kind: 'dance', show: 'petra.still+dad.still' } },
         // Fast, slow and stopped, heard and seen: one note for each boom.
-        { say: 'This drum plays fast music. Boom, boom, boom, boom, boom, boom! Look at the notes. Fast music has lots of notes, close together.', show: { kind: 'dance', show: 'fast.drum' } },
-        { say: 'Now the drum plays slow music. Boom. Boom. Look at the notes again. Slow music has just two notes, far apart.', show: { kind: 'dance', show: 'slow.drum' } },
+        { say: 'This drum plays fast music. Boom, boom, boom, boom, boom, boom! Look at the notes. In fast music the notes come close together. Here we see lots of them.', show: { kind: 'dance', show: 'fast.drum' } },
+        { say: 'Now the drum plays slow music. Boom. Boom. Look at the notes again. In slow music the notes are far apart. Here we see just two.', show: { kind: 'dance', show: 'slow.drum' } },
         { say: 'Shh! Now the drum stops. Did the music stop? Yes, because there are no notes at all.', show: { kind: 'dance', show: 'stop.drum' } },
         // What a body does with each, and the lines that show it.
         { say: 'When the music is fast, Petra moves her feet fast. Step, step, step, step! Look for the quick little lines. They mean she moves fast.', show: { kind: 'dance', show: 'petra.feet.fast' } },
         { say: 'When the music is slow, Petra moves her feet slowly. Step. Step. Look for one long curvy line. It means she moves slowly.', show: { kind: 'dance', show: 'petra.feet.slow' } },
-        { say: 'When the music stops, Petra stands still, like a statue! Is Petra standing still? Yes, because we see no lines at all.', show: { kind: 'dance', show: 'petra.still' } },
+        { say: 'When the music stops, Petra stands as still as can be! Is Petra standing still? Yes, because we see no lines at all.', show: { kind: 'dance', show: 'petra.still' } },
         { say: 'There are lots of ways to move! Dad waves his arms fast, and Petra claps her hands fast. They both match the fast music.', show: { kind: 'dance', show: 'dad.arms.fast+petra.hands.fast' } },
         // The move kind, with slow music and with music that stops, and then the other way round.
         { say: 'Listen. The guitar plays slow music. Which picture matches the music? The one where Dad waves his arms slowly, because the music is slow!', show: { kind: 'dance', show: 'slow.guitar+dad.arms.slow' } },
         { say: 'Listen. The piano stops. Which picture matches the music? The one where Petra stands still, because the music stopped!', show: { kind: 'dance', show: 'stop.piano+petra.still' } },
         { say: 'Dad claps his hands slowly. Which music matches Dad? The slow music on the piano, because it has just two notes, far apart!', show: { kind: 'dance', show: 'dad.hands.slow+slow.piano' } },
         // The told kind, both ways.
-        { say: 'Listen. First, the drum plays fast music. Then it stops. What did Dad do first? He moved his feet fast, because the fast music came first! What does Dad do now? He stands still, because the drum is quiet.', show: { kind: 'dance', show: 'dad.feet.fast+dad.still' } },
+        { say: 'Listen. First, the drum plays fast music. Then it stops. What did Dad do first, to match the music? He moved his feet fast, because the fast music came first! What does Dad do now, to match the music? He stands still, because the drum is quiet.', show: { kind: 'dance', show: 'dad.feet.fast+dad.still' } },
         // The find kind, for music and for moving.
         { say: 'Which picture shows fast music? The piano, because it has lots of notes, close together! Which picture shows no music? The guitar, because it has no notes at all.', show: { kind: 'dance', show: 'fast.piano+stop.guitar' } },
         { say: 'Which picture shows someone moving slowly? Petra, because she waves her arms slowly! Which picture shows someone standing still? Dad, because we see no lines at all.', show: { kind: 'dance', show: 'petra.arms.slow+dad.still' } },
         // The yes or no kind: a mix-up, which is only the game's, and a match.
-        { say: 'Oh, silly Dad! The drum plays fast music, and he waves his arms slowly. Does Dad match the music? No! Is this a mix-up? Yes, and they both laugh.', show: { kind: 'dance', show: 'fast.drum+dad.arms.slow' } },
+        { say: 'Oops! The drum plays fast music, and Dad waves his arms slowly. Does Dad match the music? No! Is this a mix-up? Yes, and they both laugh.', show: { kind: 'dance', show: 'fast.drum+dad.arms.slow' } },
         { say: 'Is the music slow? Yes, because the guitar has just two notes! Is Petra moving slowly? Yes, because she claps her hands slowly. Does Petra match the music? Yes! Is this a mix-up? No!', show: { kind: 'dance', show: 'slow.guitar+petra.hands.slow' } },
         { say: 'Now you try, with your grown-up right beside you. Play a song you both like, and move any part of you that you like. Try it fast, try it slowly, and freeze when your grown-up stops the music!', show: null },
         { say: 'Petra steps fast with fast music, and she steps slowly with slow music. When the music stops, she stands still. Listen, and the music tells you!', show: { kind: 'dance', show: 'petra.feet.fast+petra.feet.slow+petra.still' } },
@@ -8346,7 +8346,7 @@ function PREK3_MODULES() { return [
         { say: 'When we pretend, one thing can be another thing in our game. Zofia pretends a box is a boat. What is it in the game? A boat! What is it really? A box!', show: { kind: 'stage', show: 'row.box.boat' } },
         // The other three games, each named both ways.
         { say: 'Ring, ring! Now Zofia pretends a banana is a phone. What is it in the game? A phone! What is it really? A banana, and she can eat it later.', show: { kind: 'stage', show: 'row.playbanana.banana.phone' } },
-        { say: 'La, la, la! Zofia pretends a spoon is a microphone, and that makes a voice louder. What is it in the game? A microphone! What is it really? A spoon!', show: { kind: 'stage', show: 'row.playspoon.spoon.mic' } },
+        { say: 'La, la, la! A real microphone makes a voice louder. Zofia pretends a spoon is a microphone. What is it in the game? A microphone! What is it really? A spoon!', show: { kind: 'stage', show: 'row.playspoon.spoon.mic' } },
         { say: 'Vroom! Zofia pretends a plate is a steering wheel, the wheel that steers a bus. What is it in the game? A steering wheel! What is it really? A plate!', show: { kind: 'stage', show: 'row.playplate.plate.wheel' } },
         // A real one and a pretend one.
         { say: 'Which one is a real boat? This one, because it carries people over the water. Which one is a pretend boat? This one! It is really a box.', show: { kind: 'stage', show: 'row.boat.playbox' } },
@@ -8355,15 +8355,15 @@ function PREK3_MODULES() { return [
         { say: 'When the game is over, Zofia climbs out. Now the box is just a box, and it was a box the whole time.', show: { kind: 'stage', show: 'box' } },
         // Doing what a worker does.
         { say: 'We can pretend to be people, too! First we watch what someone does, and then we do the same. A baker mixes in a bowl. Zofia mixes and mixes, just like the baker!', show: { kind: 'stage', show: 'row.baker.actbaker' } },
-        { say: 'Which friend is pretending to be a baker? This one, because this friend mixes in a bowl. Which friend is pretending to be a bus driver? This one, because this friend turns a plate like a wheel.', show: { kind: 'stage', show: 'row.actbaker.actdriver' } },
+        { say: 'Which picture shows Zofia pretending to be a baker? This one, because she mixes in a bowl. Which picture shows Zofia pretending to be a bus driver? This one, because she turns a plate, and a bus driver turns a wheel.', show: { kind: 'stage', show: 'row.actbaker.actdriver' } },
         { say: 'Zofia holds a plate and turns it left and right. Who is she pretending to be? A bus driver! A bus driver turns a steering wheel.', show: { kind: 'stage', show: 'row.driver.actdriver' } },
         { say: 'Zofia tips a little can over a plant. Who is she pretending to be? A gardener! A gardener waters plants.', show: { kind: 'stage', show: 'row.gardener.actgardener' } },
         { say: 'Zofia points a long paper tube and says, whoosh! Who is she pretending to be? A firefighter! A firefighter sprays water from a long hose. That puts out a fire.', show: { kind: 'stage', show: 'row.firefighter.actfire' } },
-        { say: 'Now you try, with your grown-up right beside you. Find a big box, a spoon or a plate. What can it be in your game? Then pick someone who works, and do what they do.', show: null },
+        { say: 'Now you try, with your grown-up right beside you. Find a big box, a spoon or a paper plate. What can it be in your game? Then pick someone who works, and do what they do.', show: null },
         { say: 'A box can be a boat in our game, and it is still really a box. That is how we pretend!', show: { kind: 'stage', show: 'row.box.boat' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (engages in pretend play by imitating actions, roles, or experiences with support.), in part, since the lesson says that in a game one thing can be another thing while it is still really itself, over a box, a banana, a spoon and a plate, and that we can pretend to be a baker, a bus driver, a gardener or a firefighter by doing what each one does, and asks the child what a thing is really and in the game, which one is real and which one is pretend, which friend is pretending to be a worker, who a friend is pretending to be, and yes or no, with a turn of the child\'s own to pretend with a grown-up, while the pretend play itself is the child\'s own, which the app cannot see (EARMARKS E12).',
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (engages in pretend play by imitating actions, roles, or experiences with support.), in part, since the lesson says that in a game one thing can be another thing while it is still really itself, over a box, a banana, a spoon and a plate, and that we can pretend to be a baker, a bus driver, a gardener or a firefighter by doing what each one does, and asks the child what a thing is really and in the game, which one is real and which one is pretend, which picture shows a child pretending to be a worker, who a child is pretending to be, and yes or no, with a turn of the child\'s own to pretend with a grown-up, while the pretend play itself is the child\'s own, which the app cannot see (EARMARKS E12).',
       'Head Start ELOF Goal P-ATL 13 (uses imagination in play and interactions with others), whose 36 to 48 month progression reads "Consistently uses imagination in play and other creative works. Begins to communicate creative ideas to other children and adults.", in part, since the lesson shows play where one thing is another and where a child does what a worker does, and its turn asks the child to say what a thing can be in a game, while using imagination in play day after day, and in other creative works, is the child\'s own (EARMARKS E12).'],
     generators: ['p3-pretend-what', 'p3-pretend-real', 'p3-pretend-do', 'p3-pretend-who', 'p3-pretend-yesno'],
   },
@@ -14182,60 +14182,65 @@ function PREK_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) X.A.1 (explores how digital and non-digital technology helps people learn and solve problems with adult support.), in part, since the lesson teaches that people made tools with a screen and tools with no screen to help us do a job, what seven of them do, that we think of the job and then pick the tool, and that a grown-up helps with a tool that has a screen, and asks the child which tool helps with a job, which one has a screen and which one has none, which one needs a grown-up beside the child, what a tool helps us do, which one people made, and yes or no about power and a job, with a turn of the child\'s own to pick a tool for a job and use it with a grown-up, while the exploring itself, with a real tool and a grown-up\'s support, is the child\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-learntool-job', 'p4-learntool-screen', 'p4-learntool-does', 'p4-learntool-made', 'p4-learntool-yesno'],
   },
-  // Copy the beat (pass PP, engineer PB1; TEA's 2027 recommendations, PK4 VIII.B.1, in part; the lead's brief, engineer PB1's words). In plain
-  // terms: a row of pictures can hold a little piece of music. Read it from left to right, each picture is one sound, a clap, a tap on a drum
-  // or a shake, so a child can copy music that is seen as well as music that is heard: hear it, say it, do it. Clap the beats claps the beats
-  // in one word, and kindergarten's Beat and sound calls those claps the word's rhythm and says a steady beat is the same every time; line 16
-  // says the bridge in kindergarten's own words, and line 15 says a steady beat. A row is always three sounds, said in words the voice reads,
-  // so no child has to tell a loud sound from a soft one, and four of the five kinds of question show the row itself for a child who does not
-  // hear it. A copy that does not match is met kindly (not yet), and the turn asks for a nod, a stomp or a blink as gladly as for a clap.
-  // Xiomara, a new name in the early years, copies her teacher and then leads (P303, on the first line). Line 17, the turn, shows no picture;
-  // every other line shows what it names, drawn by PP4Music in src/ui.jsx.
+  // Copy the beat (pass PP, engineer PB1; TEA's 2027 recommendations, PK4 VIII.B.1, in part; the lead's brief, engineer PB1's words; its
+  // heart made anew by fixer FB after round one's read). In plain terms: what music has that a pattern does not is the wait. A row of pictures
+  // holds a little piece of music, three sounds and one wait, read from left to right: a clap, a tap on a drum, a shake, and two open hands for
+  // the quiet. Clap, wait, clap, clap and clap, clap, wait, clap hold the same sounds and are not the same rhythm, so a copy keeps the wait in
+  // its place, which Copy the pattern and Copy it again (pass OI, the same things in the same order) do not teach. Hear it, say it, do it: my
+  // turn, your turn. Clap the beats claps the beats in one word, and kindergarten's Beat and sound calls those claps the word's rhythm and says
+  // a steady beat is the same every time; line 6 says what a rhythm is, line 15 what a steady beat is, and line 16 the bridge in
+  // kindergarten's own words. Everything is said in words the voice reads, the wait too, so no child has to tell a loud sound from a soft one
+  // or hear a silence, and four of the five kinds of question show the row itself for a child who does not hear it. A copy that does not match
+  // is met kindly (not yet), and the turn asks for a nod, a stomp or a blink as gladly as for a clap. Xiomara, a new name in the early years,
+  // copies her teacher and then leads (P303, on the first line). Line 17, the turn, shows no picture; every other line shows what it names,
+  // drawn by PP4Music in src/ui.jsx.
   {
     id: 'copy-the-beat',
     skill: 'Music',
     order: 72,
-    requiresWhy: 'Copy the beat says every sound and shows how to read a row of them in its own lines, so it needs no lesson first.',
+    requiresWhy: 'Copy the beat says every sound and the wait, and shows how to read a row of them, in its own lines, so it needs no lesson first.',
     title: 'Copy the beat',
     tagline: 'Hear it, say it, do it',
     lesson: {
-      paragraphs: ['One person goes first, and everyone listens. Then we copy the same sounds in the same order.',
-        'A row of pictures can hold the music for us. Each picture is one sound, and we read the row from left to right. Clap, clap, tap!',
-        'Is a copy the same? Look at the first ones, then the second ones, and then the last ones. If they all match, the two rows are the same.',
-        'Keep the sounds even, like a steady beat.'],
-      keyIdea: 'Hear it, say it, do it. A copy has the same sounds in the same order.',
-      example: { kind: 'music', show: 'row.cct', caption: 'Clap, clap, tap. We read a row from left to right.' },
+      paragraphs: ['One person goes first, and everyone listens. Then we copy the same sounds in the same order, and we keep the wait in its place.',
+        'A row of pictures can hold the music for us. Each picture is one sound, or one wait, and we read the row from left to right. Clap, clap, wait, clap!',
+        'A wait is quiet, and it has its own place in the music. When the wait moves, the rhythm changes. A rhythm is sounds and waits in order.',
+        'Is a copy the same? Look at the sounds, and then find the wait. If they all match, the two rows are the same.',
+        'Keep the sounds even. That is a steady beat.'],
+      keyIdea: 'Hear it, say it, do it. A copy has the same sounds in the same order, and it keeps the wait.',
+      example: { kind: 'music', show: 'row.ccwc', caption: 'Clap, clap, wait, clap. We read a row from left to right.' },
       // P303 paints Xiomara clapping and her teacher tapping a drum, on the first line, which names them (docs/ART-REQUESTS.md). Until it is
       // painted, the line's drawing of a clap and a tap on a drum shows.
       pictures: [{ serial: 'P303', alt: 'A small girl with thick black hair in two long ropes twisted from her temples and warm brown skin in a turquoise t-shirt, standing on a classroom rug and clapping her hands together in front of her, looking up at her teacher, her teacher kneeling right beside her and tapping one round orange drum with one hand, a man with a shaved head, a short gray beard and dark brown skin in a cream-colored sweater, both smiling', step: 0 }],
       script: [
         { say: 'Xiomara and her teacher make music with claps, and with taps on a drum. Her teacher goes first, and then Xiomara copies the same sounds!', show: { kind: 'music', show: 'clap+tap' } },
         { say: 'Here are three sounds we can make. We clap our hands, we tap a drum, and we shake a shaker.', show: { kind: 'music', show: 'clap+tap+shake' } },
-        // The row kind and the say kind, each in its bank's own words, with the first set of rows.
-        { say: 'Listen. Clap, clap, tap. This row shows the same thing, and each picture is one sound.', show: { kind: 'music', show: 'row.cct' } },
-        { say: 'We read a row from left to right, the way we read a book. What does this row say? Clap, tap, clap!', show: { kind: 'music', show: 'row.ctc' } },
-        { say: 'Now hear this one, and look for the row that fits. Tap, clap, clap. Which row shows it? This one, because it has a tap first!', show: { kind: 'music', show: 'row.tcc' } },
-        // The other nine rows, each said whole.
-        { say: 'The top row says tap, tap, shake. Under it comes tap, shake, tap, and the last row has the shake first. Shake, tap, tap.', show: { kind: 'music', show: 'row.tts+row.tst+row.stt' } },
-        { say: 'Now look at rows that use all three sounds. Clap, tap, shake. The tap and the shake trade places in the next one, so it says clap, shake, tap. This last row has a tap first, and it says tap, clap, shake.', show: { kind: 'music', show: 'row.cts+row.cst+row.tcs' } },
-        { say: 'This top row says tap, shake, clap. What does the next row say? Shake, clap, tap! Down at the bottom we read shake, tap, clap.', show: { kind: 'music', show: 'row.tsc+row.sct+row.stc' } },
-        // The place kind, both ends.
-        { say: 'Clap, tap, shake. What comes first? The clap comes first, since we start on the left side. What comes last? The shake, at the very end of the row. The tap comes second, in the middle.', show: { kind: 'music', show: 'row.cts' } },
-        // The next kind, the second one and the last one.
-        { say: 'Xiomara copies her teacher. The teacher\'s row is on top, and Xiomara\'s row is under it. What does she play next? The tap, because the teacher\'s second one is a tap!', show: { kind: 'music', show: 'gap.ctc.1' } },
-        { say: 'What does she play next? The shake! The teacher\'s last one is a shake, so that is the one she needs at the end of her row.', show: { kind: 'music', show: 'gap.tts.2' } },
-        // The yes or no kind, both ways, over a copy that matches and one that does not yet.
-        { say: 'Did Xiomara copy it? Yes! Both rows say clap, clap, tap, so the two rows are the same.', show: { kind: 'music', show: 'two.cct.cct' } },
-        { say: 'Look at these two rows, one picture at a time. Is Xiomara\'s row different? Yes, because the last ones do not match. The teacher has a shake there, and Xiomara has a tap.', show: { kind: 'music', show: 'two.cts.ctt' } },
-        { say: 'Did Xiomara copy it? No, not yet, and that is all right! She looks at the teacher\'s row one more time, and then she tries again.', show: { kind: 'music', show: 'two.cts.ctt' } },
-        { say: 'Now Xiomara is the leader, and she keeps her sounds even, like a steady beat. Shake, tap, clap! Her teacher copies her.', show: { kind: 'music', show: 'row.stc' } },
+        // The wait, the picture this lesson is about.
+        { say: 'And here is a wait! It is two open hands, and no sound at all. A wait is quiet, and it has its own place in the music.', show: { kind: 'music', show: 'wait' } },
+        // The row kind and the say kind, each in its bank's own words, and what moving the wait does.
+        { say: 'Listen. Clap, clap, wait, clap. This row shows the same thing. Each picture is one sound, or one wait.', show: { kind: 'music', show: 'row.ccwc' } },
+        { say: 'We read a row from left to right, the way we read a book in English. What does this row say? Clap, wait, clap, clap!', show: { kind: 'music', show: 'row.cwcc' } },
+        { say: 'Clap, wait, clap, clap. Clap, clap, wait, clap. Clap, clap, clap, wait. Each row has three claps and one wait, but the wait moves, so each row is a different rhythm! A rhythm is sounds and waits in order.', show: { kind: 'music', show: 'row.cwcc+row.ccwc+row.cccw' } },
+        { say: 'Now her teacher plays a new one. Clap, wait, clap, tap. Which row shows it? This one, because it has the wait second!', show: { kind: 'music', show: 'row.cwct' } },
+        // The other five rows, each said whole.
+        { say: 'This top row says clap, clap, wait, tap. What does the next row say? Clap, clap, tap, wait!', show: { kind: 'music', show: 'row.ccwt+row.cctw' } },
+        { say: 'Now look at rows that use all three sounds. The top row says clap, wait, tap, shake. Under it comes clap, tap, wait, shake, and the last row has the wait last. Clap, tap, shake, wait.', show: { kind: 'music', show: 'row.cwts+row.ctws+row.ctsw' } },
+        // The place kind, on both sides of the wait.
+        { say: 'Clap, tap, wait, shake. What comes right before the wait? The tap! What comes right after the wait? The shake, because we read from left to right.', show: { kind: 'music', show: 'row.ctws' } },
+        // The next kind, a wait and a sound.
+        { say: 'Xiomara copies her teacher. The teacher\'s row is on top, and Xiomara\'s row is under it. What does she do next? The wait, because the teacher\'s third one is a wait!', show: { kind: 'music', show: 'gap.ccwc.2' } },
+        { say: 'What does she do next? The tap! The teacher\'s last one is a tap, so Xiomara taps at the end of her row.', show: { kind: 'music', show: 'gap.cwct.3' } },
+        // The yes or no kind, both ways, each Yes and each No, over a copy that matches and one that does not yet.
+        { say: 'Did Xiomara copy it? Yes! Both rows say clap, clap, wait, clap, so the two rows are the same. Is Xiomara\'s row different? No!', show: { kind: 'music', show: 'two.ccwc.ccwc' } },
+        { say: 'Is Xiomara\'s row different? Yes, because her wait is in a different place. The teacher waits third, and Xiomara waits second. Did Xiomara copy it? No, not yet, and that is all right! She listens one more time, and then she tries again.', show: { kind: 'music', show: 'two.ccwc.cwcc' } },
+        { say: 'Now Xiomara is the leader. My turn, your turn! Clap, tap, shake, wait! She keeps her sounds even. That is a steady beat. Her teacher copies her, and he keeps the wait, too.', show: { kind: 'music', show: 'row.ctsw' } },
         // The bridge between a word's beats and music's rhythm, in kindergarten's own words (Beat and sound).
         { say: 'In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', show: { kind: 'pic', name: 'rabbit' } },
-        { say: 'Now you try, with your grown-up right beside you. Your grown-up makes three sounds in a row, and you copy them in the same order. Then you go first! Use your hands, your feet, your head or your voice, any way your own body likes to move.', show: null },
-        { say: 'Hear it, say it, do it! Clap, clap, tap goes the row, and clap, clap, tap goes the copy, in the same order.', show: { kind: 'music', show: 'row.cct' } },
+        { say: 'Now you try, with your grown-up right beside you. Your grown-up claps, waits and claps again, and you copy it, with the wait in the same place. Then you go first! Use your hands, your feet, your head or your voice, any way your own body likes to move.', show: null },
+        { say: 'Hear it, say it, do it! Clap, clap, wait, clap goes the row, and clap, clap, wait, clap goes the copy. The copy keeps the wait, too!', show: { kind: 'music', show: 'row.ccwc' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.B.1 (participates in adult or student-led music activities including singing, playing musical instruments, and replicating rhythmic patterns.), in part, since the lesson teaches that a copy has the same sounds in the same order, over patterns of three claps, taps on a drum and shakes that a teacher and then a student lead, each said in words and shown as a row of pictures read from left to right, and that the claps of a word\'s beats are its rhythm, and asks the child which row shows a pattern that was said, what a row says, what comes first and last, what comes next in a copy, and yes or no about whether a copy is the same or different, with a turn of the child\'s own to copy a grown-up\'s three sounds and then to lead, while the child\'s own singing, playing of instruments and replicating of rhythms is the child\'s own, which the app cannot hear or see (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.B.1 (participates in adult or student-led music activities including singing, playing musical instruments, and replicating rhythmic patterns.), in part, since the lesson teaches that a rhythm is sounds and waits in order and that a copy keeps both, over rhythms of three claps, taps on a drum or shakes and one wait that a teacher and then a student lead, each said in words and shown as a row of pictures read from left to right, that sounds kept even are a steady beat, and that the claps of a word\'s beats are its rhythm, and asks the child which row shows a rhythm that was said, what a row says, what comes right before and right after the wait, what comes next in a copy, and yes or no about whether a copy is the same or different, with a turn of the child\'s own to copy a grown-up\'s claps and wait and then to lead, while the child\'s own singing, playing of instruments and replicating of rhythms is the child\'s own, which the app cannot hear or see (EARMARKS E13).'],
     generators: ['p4-beat-row', 'p4-beat-say', 'p4-beat-place', 'p4-beat-next', 'p4-beat-yesno'],
   },
   // How the music moves (pass PP, engineer PB2, PK4 VIII.B.2 in part). In plain terms: music gives clues, and a body can answer them. Smooth
@@ -14243,7 +14248,8 @@ function PREK_MODULES() { return [
   // kindergarten's Beat and sound says a lullaby is. Two friends answer the same music in two ways, both of them right: Winslow with his feet, his
   // arms and a scarf, and Orla with her arms, in her wheelchair. Every question asks which one is like the music, by the very words the
   // lines say of it, never which dance is right, and smooth and sleepy, both calm, never stand side by side. A music is named by how it
-  // sounds, never by a song, a people or a holiday. Winslow and Orla, two new names in the early years, are in the painting, P305, with a
+  // sounds, never by a song, a people or a holiday. Winslow jumps on both feet, since Keep your balance teaches that a hop is on one foot;
+  // the music, the ball, the frog and Orla's arms hop up and down. Winslow and Orla, two new names in the early years, are in the painting, P305, with a
   // grown-up near, on the first line. Line 17, the turn, shows no picture; every other line shows what it names (PP5Dance in src/ui.jsx).
   {
     id: 'how-the-music-moves',
@@ -14258,7 +14264,7 @@ function PREK_MODULES() { return [
         'Marching music goes left, right, left, right. Sleepy music is slow and soft.',
         'Two friends can move like the same music in different ways. There is no one right way to dance.'],
       keyIdea: 'Listen for the clues in the music, and then move in your own way.',
-      example: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy', caption: 'The music is bouncy, so Winslow hops up and down, and Orla\'s arms hop up and down, too.' },
+      example: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy', caption: 'The music is bouncy, so Winslow jumps up and down, and Orla\'s arms hop up and down, too.' },
       // P305 paints Winslow and Orla dancing at school with a grown-up near, on the first line, which names them (docs/ART-REQUESTS.md). Until
       // it is painted, the line's drawing of the two friends keeping still shows.
       pictures: [{ serial: 'P305', alt: 'A small boy with black hair gathered in one tall round puff on top of his head and deep brown skin in a marigold long-sleeved shirt, dancing on a classroom rug and swinging a long sky-blue scarf through the air, his friend right beside him, a small girl with light-brown hair in a chin-length bob with straight bangs and tan skin in a plum top, dancing in a purple wheelchair with both arms spread wide, their teacher right beside them and clapping her hands, a woman with a long silver braid over one shoulder and light brown skin in a teal dress, all three smiling', step: 0 }],
@@ -14272,7 +14278,7 @@ function PREK_MODULES() { return [
         { say: 'Listen. Our music hops up and down. Which picture shows our music? The bouncy music, because it hops up and down! Marching music goes left, right, left, right.', show: { kind: 'dance', show: 'bouncy+march' } },
         // Two friends, one music, two ways.
         { say: 'Now the music is smooth. Winslow has a long scarf, and he slides along with no stops. Orla dances in her wheelchair, and her arms slide along with no stops.', show: { kind: 'dance', show: 'winslow.smooth+orla.smooth' } },
-        { say: 'Now the music is bouncy! Winslow hops up and down on both feet, and Orla\'s arms hop up and down. Both friends move like the same music, each in a different way.', show: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy' } },
+        { say: 'Now the music is bouncy! Winslow jumps up and down on both feet, and Orla\'s arms hop up and down. Both friends move like the same music, each in a different way.', show: { kind: 'dance', show: 'winslow.bouncy+orla.bouncy' } },
         { say: 'Next comes marching music. Winslow goes left, right, left, right, with his feet and his arms at the same time. Orla\'s arms go left, right, left, right.', show: { kind: 'dance', show: 'winslow.march+orla.march' } },
         { say: 'Last comes sleepy music. Winslow is slow and soft, and Orla\'s arms are slow and soft. They rest their heads on their hands.', show: { kind: 'dance', show: 'winslow.sleepy+orla.sleepy' } },
         // Things that move like each music.
@@ -14280,9 +14286,9 @@ function PREK_MODULES() { return [
         { say: 'The ball and the frog hop up and down, like bouncy music. The boots and the drumsticks go left, right, left, right, like marching music.', show: { kind: 'dance', show: 'ball+frog+boots+sticks' } },
         // Each kind of question, asked and answered once.
         { say: 'Listen. Our music is slow and soft. What moves like our music? The feather, because it is slow and soft! The ball hops up and down.', show: { kind: 'dance', show: 'feather+ball' } },
-        { say: 'Listen. Our music is bouncy. Which picture shows Winslow moving like our music? The one where he hops up and down! In the other picture he is slow and soft, like sleepy music.', show: { kind: 'dance', show: 'winslow.bouncy+winslow.sleepy' } },
+        { say: 'Listen. Our music is bouncy. Which picture shows Winslow moving like our music? The one where he jumps up and down! In the other picture he is slow and soft, like sleepy music.', show: { kind: 'dance', show: 'winslow.bouncy+winslow.sleepy' } },
         { say: 'Listen. The same music plays for both friends. Winslow goes left, right, left, right. Which picture shows Orla moving like the same music? The one where her arms go left, right, left, right!', show: { kind: 'dance', show: 'winslow.march+orla.march' } },
-        { say: 'Does Winslow move like bouncy music? Yes, because he hops up and down! Do both friends move like the same music? No! Do the friends move like different music? Yes, because Orla\'s arms slide along with no stops. Each friend hears a different song!', show: { kind: 'dance', show: 'winslow.bouncy+orla.smooth' } },
+        { say: 'Does Winslow move like bouncy music? Yes, because he jumps up and down! Do both friends move like the same music? No! Do the friends move like different music? Yes, because Orla\'s arms slide along with no stops. Each friend moves like different music.', show: { kind: 'dance', show: 'winslow.bouncy+orla.smooth' } },
         { say: 'Now you try, with your grown-up right beside you. Play two songs, a quick one and a slow one, and listen for the clues. Move like the music, with any part of you that you like, and see how your grown-up moves!', show: null },
         { say: 'Winslow and Orla hear the same smooth music, and they move in different ways. There is no one right way to dance. Listen for the clues, and then move in your own way!', show: { kind: 'dance', show: 'winslow.smooth+orla.smooth' } },
       ],
@@ -14295,8 +14301,8 @@ function PREK_MODULES() { return [
   // story of our own by choosing three parts, who it is about, where it is and what happens, and we see which part a story still needs; then
   // each friend takes a part, and we act it out with only our bodies, what happens and how someone feels. Act it out (pre-K 3) plays the
   // friends of a story we heard, and Play with a plan (pre-K 4) plans who does what in a game, so this one keeps to making the story and to
-  // what a body and a face can tell. The four feelings are far apart to look at (happy, sad, angry and surprised), since a child can take a
-  // scared face for a worried one. Nobody fights and nobody is hurt: a hat blows away, a cake falls. Rohan, a new one-off name read against
+  // what a body and a face can tell. The four feelings are far apart to look at (happy, sad, mad and surprised), since a child can take a
+  // scared face for a worried one, and mad is the word pre-K's feelings lessons use. Nobody fights and nobody is hurt: a hat blows away, a cake falls. Rohan, a new one-off name read against
   // every early-years name, plays with his teacher. Line 17, the turn, shows no picture.
   {
     id: 'act-out-our-story',
@@ -14325,21 +14331,22 @@ function PREK_MODULES() { return [
         // Which part is not there yet.
         { say: 'Now Rohan picks a puppy and a snowy hill. What does this story still need? It needs what happens, because nothing has happened yet!', show: { kind: 'stage', show: 'row.puppy.snowhill' } },
         { say: 'So Rohan says, the puppy\'s cake falls down! Now the story has a who, a where and what happens.', show: { kind: 'stage', show: 'row.puppy.snowhill.cakefall' } },
-        { say: 'This story has the moon, and a ball that rolls away. What does this story still need? It needs a who, and Rohan picks the octopus! With just an octopus and a ball, it would still need a where.', show: { kind: 'stage', show: 'row.octopus.moon.ballaway' } },
+        // Only the two parts the story has are drawn, as in the questions; the last line draws the octopus.
+        { say: 'This story has the moon, and a ball that rolls away. What does this story still need? It needs a who, and Rohan picks the octopus! With just an octopus and a ball, it would still need a where.', show: { kind: 'stage', show: 'row.moon.ballaway' } },
         { say: 'Look at just this one. Does this picture tell where? Yes, because a story can happen on the moon! Does this picture tell who? No!', show: { kind: 'stage', show: 'moon' } },
         // Acting what happens, with only our bodies.
         { say: 'Now we act it out, with just our bodies! The puppy digs in the sand. How does Rohan act that out? He bends down and scoops with his hands, just like digging.', show: { kind: 'stage', show: 'dig' } },
         { say: 'The puppy is very, very cold. How does Rohan act that out? He hugs himself and shivers! Rain falls on the puppy\'s head. How does Rohan act that out? He covers his head with his hands!', show: { kind: 'stage', show: 'row.shiver.cover' } },
         { say: 'The octopus is so sleepy. How does Rohan act that out? He closes his eyes and lays his cheek on his hands. Shh!', show: { kind: 'stage', show: 'sleepy' } },
         // Acting a feeling, with the face and the body.
-        { say: 'Faces and bodies show feelings, too. The puppy\'s cake fell down, so it is sad. Which friend acts sad? This one, because his head hangs down. Which friend acts happy? This one, with both arms up high and a big smile!', show: { kind: 'stage', show: 'row.sad.happy' } },
-        { say: 'Which friend acts angry? This one crosses his arms and pulls his eyebrows down. Which friend acts surprised? This one opens his eyes and his mouth wide!', show: { kind: 'stage', show: 'row.angry.surprised' } },
+        { say: 'Faces and bodies show feelings, too. The puppy\'s cake fell down, so the puppy is sad. Which picture shows Rohan acting sad? This one, because his head hangs down. Which picture shows Rohan acting happy? This one, with both arms up high and a big smile!', show: { kind: 'stage', show: 'row.sad.happy' } },
+        { say: 'Which picture shows Rohan acting mad? This one, because he crosses his arms and pulls his eyebrows down. Which picture shows Rohan acting surprised? This one, because he opens his eyes and his mouth wide!', show: { kind: 'stage', show: 'row.mad.surprised' } },
         { say: 'Each friend takes a part. Rohan is the elephant, and his teacher is the wind. Whoosh! She blows, and he grabs for his hat. They act it out from the start to the end.', show: { kind: 'stage', show: 'row.elephant.hataway' } },
         { say: 'Now you try, with your grown-up right beside you. Pick who, where and what happens. Each of you takes a part, and then you act your story out!', show: null },
-        { say: 'Who is it about? Where is it? What happens? When you have all three, you have a story to act out!', show: { kind: 'stage', show: 'row.dinosaur.forest.raining' } },
+        { say: 'Who is it about? An octopus! Where is it? On the moon! What happens? Its ball rolls away! When you have all three, you have a story to act out!', show: { kind: 'stage', show: 'row.octopus.moon.ballaway' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (creates or reenacts stories, feelings, or experiences through pretend play or dramatic representations.), in part, since the lesson makes stories of our own by picking who, where and what happens, says that each friend takes a part, and shows how a body acts out digging, being cold, rain and going to sleep and how a face and a body show happy, sad, angry and surprised, and asks the child which picture tells each part of a story, which part a story still needs, how a friend acts something out, which friend acts a feeling, and yes or no, with a turn of the child\'s own to make a story and act it out with a grown-up, while creating the story and acting it are the child\'s own, which the app cannot see (EARMARKS E13).',
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (creates or reenacts stories, feelings, or experiences through pretend play or dramatic representations.), in part, since the lesson makes stories of our own by picking who, where and what happens, says that each friend takes a part, and shows how a body acts out digging, being cold, rain and going to sleep and how a face and a body show happy, sad, mad and surprised, and asks the child which picture tells each part of a story, which part a story still needs, how a friend acts something out, which picture shows a feeling acted out, and yes or no, with a turn of the child\'s own to make a story and act it out with a grown-up, while creating the story and acting it are the child\'s own, which the app cannot see (EARMARKS E13).',
       'Head Start ELOF Goal P-ATL 13 (uses imagination in play and interactions with others), whose 48 to 60 month progression reads "Develops more elaborate imaginary play, stories, and other creative works with children and adults.", in part, since the lesson builds imaginary stories out of three parts and acts them with a teacher, and its turn asks the child to do the same with a grown-up, while more and more elaborate play, and other creative works, are the child\'s own (EARMARKS E13).'],
     generators: ['p4-ourstory-part', 'p4-ourstory-need', 'p4-ourstory-act', 'p4-ourstory-feel', 'p4-ourstory-yesno'],
   },
@@ -14368,22 +14375,22 @@ function PREK_MODULES() { return [
       // of a child asking shows, and lines 6 and 15 draw it again, since the questions deal it.
       pictures: [{ serial: 'P308', alt: 'A small girl with pale flaxen hair tucked behind both ears and fair rosy skin in a moss-green sweater, sitting on a sofa with a big closed book on her lap and looking up with one finger raised to ask a question, her grandpa sitting right beside her and leaning down to listen, a man with a bald head, a short white beard and fair skin in a plum-purple cardigan, both smiling', step: 0 }],
       script: [
-        { say: 'Birgit has a question. What does an otter eat? Her grandpa sits right beside her, so she asks him.', show: { kind: 'stage', show: 'ask' } },
+        { say: 'Birgit has a question. What does a river otter eat? Her grandpa sits right beside her, so she asks him.', show: { kind: 'stage', show: 'ask' } },
         // What we can find out right here.
         { say: 'We can find out some things by looking. What color is the ball? Birgit looks, and she sees. It is red!', show: { kind: 'stage', show: 'look' } },
         { say: 'We can find out some things by touching. Is the blanket soft? Birgit touches it, and she feels. Yes, it is soft!', show: { kind: 'stage', show: 'touch' } },
         // What is not here at all.
         { say: 'But there is no otter in this room to look at, and no otter to touch. The answer is not in this room! How can Birgit find out what an otter eats? She and Grandpa look it up together, and he reads to her!', show: { kind: 'stage', show: 'read' } },
         { say: 'To look something up is to find the answer in a book, or on a grown-up\'s tablet. We do it together.', show: { kind: 'stage', show: 'row.read.tablet' } },
-        // The three steps.
-        { say: 'What does Birgit do first? She asks Grandpa. He is not sure, so he says, let\'s look it up!', show: { kind: 'stage', show: 'ask' } },
-        { say: 'What do they do next? They find the page together. Birgit points to the picture that looks like an otter.', show: { kind: 'stage', show: 'find' } },
-        { say: 'Birgit and Grandpa found a page about an otter, and it looks just right. What do they do next? They look at the picture, and Birgit listens while Grandpa reads the words.', show: { kind: 'stage', show: 'read' } },
+        // The three steps, each asked in the questions' one way, so the asking never tells which step it is.
+        { say: 'Birgit wonders what an otter eats, and nothing here can tell her. What does Birgit do next? She asks Grandpa.', show: { kind: 'stage', show: 'ask' } },
+        { say: 'Birgit asked Grandpa what an otter eats, and he says, let\'s look it up! What does Birgit do next? She and Grandpa find the page together. Birgit points to the otter\'s picture.', show: { kind: 'stage', show: 'find' } },
+        { say: 'Birgit and Grandpa found a page about an otter, and it looks just right. What does Birgit do next? She looks at the picture, and she listens while Grandpa reads the words.', show: { kind: 'stage', show: 'read' } },
         // One page, one question.
-        { say: 'Which page helps? This one! An otter eats fish, and this page shows it. The other page shows where an otter sleeps, in its den, and that is another question.', show: { kind: 'stage', show: 'row.ottereat.otterplace' } },
-        { say: 'Does this page tell where an otter sleeps? Yes, it shows the den! Does this page tell what an otter eats? No!', show: { kind: 'stage', show: 'otterplace' } },
+        { say: 'Which page helps? This one! A river otter eats fish, and this page shows it. The other page shows where an otter rests, in its den, and that is another question.', show: { kind: 'stage', show: 'row.ottereat.otterplace' } },
+        { say: 'Does this page tell where an otter rests? Yes, it shows the den! Does this page tell what an otter eats? No!', show: { kind: 'stage', show: 'otterplace' } },
         { say: 'Now Birgit wants to know what a robin eats. Which page helps? This one, because a robin eats worms! And where does a robin keep its eggs? In a nest!', show: { kind: 'stage', show: 'row.robineat.robinplace' } },
-        { say: 'Then Birgit wonders about a bee. Where does a bee get its food? From flowers! Where does a bee make honey? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
+        { say: 'Then Birgit wonders about a honey bee. Where does a bee get its food? From flowers! Where does a bee live? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
         // Together, and what to do when something is not right.
         { say: 'We stay together when a tablet is on. Is Birgit with her grown-up? Yes! Is Birgit by herself? No, Grandpa sits right beside her.', show: { kind: 'stage', show: 'tablet' } },
         { say: 'Is Birgit by herself here? Yes! The tablet is on, and nobody is beside her. What does Birgit do now? She puts it down, and she goes to get Grandpa.', show: { kind: 'stage', show: 'alone' } },
@@ -50764,11 +50771,12 @@ const PP5_WHO3 = { petra: { name: 'Petra', he: 'she', her: 'her' }, dad: { name:
 const PP5_WHO4 = { winslow: 'Winslow', orla: 'Orla' };
 const pp5Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 // Pre-K 4's four musics: whether each is calm or lively, its name, what it does (the clue a question gives), the same said of a friend and
-// of two arms, a second clue, and the two things that move like it. Smooth and sleepy music are both calm, and a floating scarf could go
+// of two arms, a second clue, and the two things that move like it. His is what Winslow's own body does where that needs a word of its own:
+// he jumps, on both feet, since a hop is on one foot (Keep your balance), while Orla's arms and a ball hop up and down. Smooth and sleepy music are both calm, and a floating scarf could go
 // with either, so no question ever sets one beside the other.
 export const PP5_MUSIC = {
   smooth: { calm: true, name: 'smooth music', is: 'smooth', does: 'slides along with no stops', arms: 'slide along with no stops', more: 'is like one long line', things: ['scarf', 'bird'] },
-  bouncy: { calm: false, name: 'bouncy music', is: 'bouncy', does: 'hops up and down', arms: 'hop up and down', more: 'has a little stop after every hop', things: ['ball', 'frog'] },
+  bouncy: { calm: false, name: 'bouncy music', is: 'bouncy', does: 'hops up and down', his: 'jumps up and down', arms: 'hop up and down', more: 'has a little stop after every hop', things: ['ball', 'frog'] },
   march: { calm: false, name: 'marching music', is: 'marching music', does: 'goes left, right, left, right', arms: 'go left, right, left, right', more: 'is strong and steady', things: ['boots', 'sticks'] },
   sleepy: { calm: true, name: 'sleepy music', is: 'sleepy', does: 'is slow and soft', arms: 'are slow and soft', more: 'is good for bedtime', things: ['feather', 'snail'] },
 };
@@ -50791,11 +50799,11 @@ const PP5_MOVES4 = {
 const pp5Friend = (who, how) => { const { scarf, marks, armMarks, up = 0, legs = 'stand', arms, eyes = 'open' } = PP5_MOVES4[how]; const chair = who === 'orla';
   return [{ what: 'mover', who, at: [chair ? 50 : 38, 92 - (chair ? 0 : up)], s: 0.8, legs: chair ? 'chair' : legs, arms, eyes }, ...(chair || !scarf ? [] : [{ what: 'scarf', d: scarf }]), ...(chair && armMarks ? armMarks : marks)]; };
 // A music of pre-K 4's, drawn as the line it makes: one long wave; four hops with a landing after each; four big notes that lean left, right,
-// left, right; and a low, soft line under a moon.
+// left, right, with no line under them, since one long line is what smooth music is like; and a low, soft line under a moon.
 const PP5_LINES = {
   smooth: [{ what: 'flow', d: 'M8 62 Q22 34 36 60 T64 60 T92 56', w: 6 }, { what: 'note', at: [22, 32], s: 0.9 }, { what: 'note', at: [52, 44], s: 0.9 }, { what: 'note', at: [80, 32], s: 0.9 }],
   bouncy: [...[18, 39, 61, 82].map((x) => ({ what: 'arc', at: [x, 78], w: 17, h: 26 })), ...[18, 39, 61, 82].map((x) => ({ what: 'note', at: [x, 38], s: 0.8 }))],
-  march: [...[18, 39, 61, 82].map((x, i) => ({ what: 'note', at: [x, 62], s: 1.5, lean: i % 2 ? 22 : -22 })), { what: 'rail', y: 82 }],
+  march: [...[18, 39, 61, 82].map((x, i) => ({ what: 'note', at: [x, 62], s: 1.5, lean: i % 2 ? 22 : -22 }))],
   sleepy: [{ what: 'moon', at: [74, 28] }, { what: 'flow', d: 'M12 76 Q22 70 31 76 T50 76 T69 76 T88 76', w: 3.4 }, { what: 'note', at: [28, 60], s: 0.7 }, { what: 'note', at: [54, 62], s: 0.7 }],
 };
 // One picture read from its token, or null for one the screen does not draw: what it is about (is), and its pieces in a square cell.
@@ -50817,7 +50825,7 @@ const PP5_SAID4 = { smooth: 'gliding along', bouncy: 'going up and down', march:
 export const pp5Name = (t) => { const s = pp5One(t).is; if (s.music) return s.music === 'stop' ? `a ${s.tool} with no notes` : `a ${s.tool} with ${s.music === 'fast' ? 'lots of notes' : 'just two notes'}`; if (s.speed) { const w = PP5_WHO3[s.who]; return s.speed === 'stop' ? `${w.name} standing still` : `${w.name} ${PP5_SAID3[s.part](w)} ${s.speed === 'fast' ? 'fast' : 'slowly'}`; }
   if (s.how) return `${s.who === 'orla' && s.how !== 'still' ? 'Orla\'s arms' : PP5_WHO4[s.who]} ${PP5_SAID4[s.how]}`; return s.tune ? PP5_MUSIC[s.tune].name : PP5_THING[s.thing][0]; };
 export const pp5Said = (c) => { const tok = pp5Of(c); if (!tok) return null; const xs = tok.split('+').map(pp5Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
-const PP5_HEARD = { stop: 'stops?|stopped|still|no notes|no music', fast: 'fast', slow: 'slow', feet: 'feet|steps?', arms: 'arms', hands: 'claps?|hands', smooth: 'smooth|slides?|floats?', bouncy: 'bouncy|hops?', march: 'left', sleepy: 'sleepy|slow', still: 'still', scarf: 'scarf', bird: 'bird', ball: 'ball', frog: 'frog', boots: 'boots', sticks: 'drumsticks', feather: 'feather', snail: 'snail' };
+const PP5_HEARD = { stop: 'stops?|stopped|still|no notes|no music', fast: 'fast', slow: 'slow', feet: 'feet|steps?', arms: 'arms', hands: 'claps?|hands', smooth: 'smooth|slides?|floats?', bouncy: 'bouncy|hops?|jumps?', march: 'left', sleepy: 'sleepy|slow', still: 'still', scarf: 'scarf', bird: 'bird', ball: 'ball', frog: 'frog', boots: 'boots', sticks: 'drumsticks', feather: 'feather', snail: 'snail' };
 export const pp5Heard = (t) => { const s = (pp5One(t) || { is: {} }).is; if (s.music) return [s.tool, PP5_HEARD[s.music]]; if (s.speed) return [PP5_WHO3[s.who].name, PP5_HEARD[s.speed], ...(s.part === 'still' ? [] : [PP5_HEARD[s.part]])]; if (s.how) return [PP5_WHO4[s.who], PP5_HEARD[s.how]]; return [PP5_HEARD[s.tune || s.thing]].filter(Boolean); };
 
 // The banks. Every reason after a wrong tap says what the tapped picture does and what the music in this question does, in the lesson's own
@@ -50847,19 +50855,21 @@ function pp5Move(rng) { const s = pick(rng, PP5_SPEEDS); const tool = pick(rng, 
 function pp5Which(rng) { const s = pick(rng, PP5_SPEEDS); const tool = pick(rng, PP5_TOOLS); const who = pp5Who(rng); const a = pp5Mover(who, pick(rng, PP5_PARTS), s); const N = PP5_WHO3[who].name;
   return pp5Ask(rng, { prompt: `Which music matches ${N}?`, show: a, answer: `${s}.${tool}`, key: `pp5 which ${s} ${who}`, across: pp5Shows('which', [a, `${s}.${tool}`]), explain: `${N} ${PP5_MOVES[s]}, and ${s === 'stop' ? 'there are no notes, so the music stopped' : `this music ${PP5_LOOKS[s]}, so it is ${s}`}.`,
     wrong: PP5_SPEEDS.filter((x) => x !== s).map((x) => [`${x}.${tool}`, 'This one', `${PP5_LOOKS[x]}, but ${N} ${PP5_MOVES[s]}.`]) }); }
-// Listen. First, the drum plays fast music. Then it stops. What does Petra do now? What did Petra do first? Two things happen, and each is
-// asked for half the time, so the last thing heard is not always the answer. A story never opens with a drum that plays nothing.
+// Listen. First, the drum plays fast music. Then it stops. What does Petra do now, to match the music? What did Petra do first? Two things
+// happen, and each is asked for half the time, so the last thing heard is not always the answer. A story never opens with a drum that plays
+// nothing. The question says to match the music, since Dad once mixes it up on a line of the lesson.
 const PP5_TOLD = [['fast', 'slow'], ['slow', 'fast'], ['fast', 'stop'], ['slow', 'stop']];
 function pp5Told(rng) { const [one, two] = pick(rng, PP5_TOLD); const now = rng() < 0.5; const s = now ? two : one; const o = now ? one : two; const x = PP5_SPEEDS.find((y) => y !== one && y !== two); const tool = pick(rng, PP5_TOOLS); const who = pp5Who(rng); const part = pick(rng, PP5_PARTS); const N = PP5_WHO3[who].name; const a = pp5Mover(who, part, s);
-  return pp5Ask(rng, { story: `First, the ${tool} ${PP5_PLAYS[one]}. Then it ${PP5_PLAYS[two]}.`, prompt: now ? `What does ${N} do now?` : `What did ${N} do first?`, answer: a, key: `pp5 told ${one} ${two} ${now ? 'now' : 'first'}`, across: pp5Shows('told', [a]),
+  return pp5Ask(rng, { story: `First, the ${tool} ${PP5_PLAYS[one]}. Then it ${PP5_PLAYS[two]}.`, prompt: now ? `What does ${N} do now, to match the music?` : `What did ${N} do first, to match the music?`, answer: a, key: `pp5 told ${one} ${two} ${now ? 'now' : 'first'}`, across: pp5Shows('told', [a]),
     explain: now ? `Now the ${tool} ${s === 'stop' ? 'is quiet' : PP5_PLAYS[s]}, so ${N} ${PP5_MOVES[s]}.` : `The ${s} music came first, so ${N} moved ${s === 'fast' ? 'fast' : 'slowly'} first.`,
     wrong: [[pp5Mover(who, part, o), N, `${PP5_MOVES[o]} here, but ${now ? `the ${o} music came first` : o === 'stop' ? `the ${tool} stopped after that` : `the ${o} music came after that`}.`], [pp5Mover(who, part, x), N, `${PP5_MOVES[x]} here, but the ${tool} ${x === 'stop' ? 'never stopped' : `played no ${x} music`}.`]] }); }
 // Which picture shows fast music? Which picture shows someone moving slowly? Three instruments, or three people moving three parts, so no
-// drum always plays fast and no foot always moves fast: only the notes and the lines tell. Keyed by what is asked for.
+// drum always plays fast and no foot always moves fast: only the notes and the lines tell. A reason says what the notes make the music, or
+// what the person does and what we want. Keyed by what is asked for.
 const PP5_FIND = { music: { fast: 'fast music', slow: 'slow music', stop: 'no music' }, moves: { fast: 'someone moving fast', slow: 'someone moving slowly', stop: 'someone standing still' } };
 function pp5Find(rng) { const s = pick(rng, PP5_SPEEDS); const music = rng() < 0.5; const tools = shuffle(rng, PP5_TOOLS); const parts = shuffle(rng, PP5_PARTS); const tok = Object.fromEntries(PP5_SPEEDS.map((x, i) => [x, music ? `${x}.${tools[i]}` : pp5Mover(pp5Who(rng), parts[i], x)])); const N = (x) => PP5_WHO3[tok[x].split('.')[0]].name;
   return pp5Ask(rng, { prompt: `Which picture shows ${PP5_FIND[music ? 'music' : 'moves'][s]}?`, answer: tok[s], key: `pp5 find ${s} ${music ? 'music' : 'moves'}`, across: pp5Shows('find', [tok[s]]), explain: music ? `This one ${PP5_LOOKS[s]}.` : `${N(s)} ${PP5_MOVES[s]}.`,
-    wrong: PP5_SPEEDS.filter((x) => x !== s).map((x) => (music ? [tok[x], 'This one', `${PP5_LOOKS[x]}.`] : [tok[x], N(x), `${PP5_MOVES[x]} in this picture.`])) }); }
+    wrong: PP5_SPEEDS.filter((x) => x !== s).map((x) => (music ? [tok[x], 'This one', `${PP5_LOOKS[x]}, so ${x === 'stop' ? PP5_IS[x] : `it is ${PP5_FIND.music[x]}`}.`] : [tok[x], N(x), `${PP5_MOVES[x]} in this picture, but we want ${PP5_FIND.moves[s]}.`])) }); }
 // Yes or no: does somebody match the music, or is it a mix-up; is the music fast, slow or stopped; does somebody move fast, slowly or not.
 const PP5_ASK = { music: { fast: ['Is the music fast?', 'the music is fast', 'the music is not fast', 'we see lots of notes'], slow: ['Is the music slow?', 'the music is slow', 'the music is not slow', 'we see just two notes'], stop: ['Did the music stop?', 'the music stopped', 'the music did not stop', 'we see no notes'] },
   moves: { fast: ['moving fast', 'we see quick little lines'], slow: ['moving slowly', 'we see one long curvy line'], stop: ['standing still', 'we see no lines at all'] } };
@@ -50872,7 +50882,8 @@ function pp5Set3(rng) { const [s, t] = shuffle(rng, PP5_SPEEDS); const who = pp5
 // Pre-K 4. Three musics stand together in every question: one calm one (smooth or sleepy), bouncy and marching, each asked for a third of the
 // times, so the three tiles alone never tell.
 const pp5Three = (rng) => shuffle(rng, [pick(rng, ['smooth', 'sleepy']), 'bouncy', 'march']);
-const PP5_DO = { winslow: (m) => `Winslow ${PP5_MUSIC[m].does}`, orla: (m) => `Orla's arms ${PP5_MUSIC[m].arms}` };
+const pp5His = (m) => PP5_MUSIC[m].his || PP5_MUSIC[m].does;
+const PP5_DO = { winslow: (m) => `Winslow ${pp5His(m)}`, orla: (m) => `Orla's arms ${PP5_MUSIC[m].arms}` };
 // Listen. Our music hops up and down. Which picture shows our music? A clue is heard, and the child finds the line it makes. Keyed by the clue.
 function pp5Tune(rng) { const ms = pp5Three(rng); const m = ms[0]; const clue = pick(rng, ['does', 'more']); const M = PP5_MUSIC[m];
   return pp5Ask(rng, { story: `Our music ${M[clue]}.`, prompt: 'Which picture shows our music?', answer: m, key: `pp5 tune ${m} ${clue}`, across: pp5Shows('tune', [m]), explain: `This is ${M.name}. It ${M[clue]}.`,
@@ -50881,18 +50892,19 @@ function pp5Tune(rng) { const ms = pp5Three(rng); const m = ms[0]; const clue = 
 function pp5Thing(rng) { const ms = pp5Three(rng); const [t, ...rest] = ms.map((m) => pick(rng, PP5_MUSIC[m].things)); const M = PP5_MUSIC[ms[0]]; const does = (x, m) => PP5_MUSIC[m][/^(?:boots|sticks)$/.test(x) ? 'arms' : 'does'];
   return pp5Ask(rng, { story: `Our music ${M.does}.`, prompt: 'What moves like our music?', answer: t, key: `pp5 thing ${t}`, across: pp5Shows('thing', [t]), explain: `${PP5_THING[t][1]} ${does(t, ms[0])}, just like our music.`, wrong: rest.map((x, i) => [x, PP5_THING[x][1], `${does(x, ms[i + 1])}, but our music ${M.does}.`]) }); }
 // Listen. Our music is bouncy. Which picture shows Winslow moving like our music? One friend in three pictures. Keyed by the friend and the music.
-function pp5Dancer(rng) { const ms = pp5Three(rng); const m = ms[0]; const who = pick(rng, Object.keys(PP5_WHO4)); const M = PP5_MUSIC[m]; const [name, tail] = who === 'orla' ? ['Orla\'s arms', 'arms'] : ['Winslow', 'does'];
-  return pp5Ask(rng, { story: `Our music is ${M.is}.`, prompt: `Which picture shows ${PP5_WHO4[who]} moving like our music?`, answer: `${who}.${m}`, key: `pp5 dancer ${who} ${m}`, across: pp5Shows('dancer', [`${who}.${m}`]), explain: `${PP5_DO[who](m)}, just like ${M.name}.`, wrong: ms.slice(1).map((x) => [`${who}.${x}`, name, `${PP5_MUSIC[x][tail]} here, but our music is ${M.is}.`]) }); }
+function pp5Dancer(rng) { const ms = pp5Three(rng); const m = ms[0]; const who = pick(rng, Object.keys(PP5_WHO4)); const M = PP5_MUSIC[m]; const [name, tail] = who === 'orla' ? ['Orla\'s arms', (x) => PP5_MUSIC[x].arms] : ['Winslow', pp5His];
+  return pp5Ask(rng, { story: `Our music is ${M.is}.`, prompt: `Which picture shows ${PP5_WHO4[who]} moving like our music?`, answer: `${who}.${m}`, key: `pp5 dancer ${who} ${m}`, across: pp5Shows('dancer', [`${who}.${m}`]), explain: `${PP5_DO[who](m)}, just like ${M.name}.`, wrong: ms.slice(1).map((x) => [`${who}.${x}`, name, `${tail(x)} here, but our music is ${M.is}.`]) }); }
 // Listen. The same music plays for both friends. One friend is shown moving, and the child finds the other friend answering that music with a
-// body that moves in another way: feet and a scarf, or arms. Keyed by the friend shown and the music.
-function pp5Both(rng) { const ms = pp5Three(rng); const m = ms[0]; const [one, two] = shuffle(rng, Object.keys(PP5_WHO4)); const tail = two === 'orla' ? 'arms' : 'does'; const name = two === 'orla' ? 'Orla\'s arms' : 'Winslow'; const too = `${two === 'orla' ? 'Orla\'s arms' : 'Winslow'} ${m === 'sleepy' ? (two === 'orla' ? 'are' : 'is') : (two === 'orla' ? 'do' : 'does')} too`;
-  return pp5Ask(rng, { story: 'The same music plays for both friends.', prompt: `Which picture shows ${PP5_WHO4[two]} moving like the same music?`, show: `${one}.${m}`, answer: `${two}.${m}`, key: `pp5 both ${one} ${m}`, across: pp5Shows('both', [`${one}.${m}`, `${two}.${m}`]), explain: `${PP5_DO[one](m)}, and ${too}.`, wrong: ms.slice(1).map((x) => [`${two}.${x}`, name, `${PP5_MUSIC[x][tail]} here, but ${PP5_DO[one](m)}.`]) }); }
+// body that moves in another way: feet and a scarf, or arms. Winslow jumps where Orla's arms hop, so what the second friend does too is to go
+// up and down. Keyed by the friend shown and the music.
+function pp5Both(rng) { const ms = pp5Three(rng); const m = ms[0]; const [one, two] = shuffle(rng, Object.keys(PP5_WHO4)); const tail = two === 'orla' ? (x) => PP5_MUSIC[x].arms : pp5His; const name = two === 'orla' ? 'Orla\'s arms' : 'Winslow'; const [is, are] = { sleepy: ['is', 'are'], bouncy: ['goes up and down', 'go up and down'] }[m] || ['does', 'do']; const too = `${name} ${two === 'orla' ? are : is} too`;
+  return pp5Ask(rng, { story: 'The same music plays for both friends.', prompt: `Which picture shows ${PP5_WHO4[two]} moving like the same music?`, show: `${one}.${m}`, answer: `${two}.${m}`, key: `pp5 both ${one} ${m}`, across: pp5Shows('both', [`${one}.${m}`, `${two}.${m}`]), explain: `${PP5_DO[one](m)}, and ${too}.`, wrong: ms.slice(1).map((x) => [`${two}.${x}`, name, `${tail(x)} here, but ${PP5_DO[one](m)}.`]) }); }
 // Yes or no: which music this is, by its line; which music a friend moves like; and whether both friends move like the same music.
 function pp5Set4(rng) { const [x, y] = pp5Three(rng); const X = PP5_MUSIC[x]; const Y = PP5_MUSIC[y]; const k = rng(); const mk = (A, B) => ({ whyA: [`would mean ${A[1]}, but ${A[2]}.`, `would mean ${A[0]}, but ${B[2]}.`], whyB: [`would mean ${B[1]}, but ${B[2]}.`, `would mean ${B[0]}, but ${A[2]}.`] });
   if (k < 0.3) { const of = (M) => [`this is ${M.name}`, `this is not ${M.name}`, `it ${M.does}`]; return { a: `Is this ${X.name}?`, b: `Is this ${Y.name}?`, yes: x, no: y, sayYes: `This is ${X.name}, and it ${X.does}.`, sayNo: `This is ${Y.name}, and it ${Y.does}.`, ...mk(of(X), of(Y)) }; }
-  if (k < 0.6) { const who = pick(rng, Object.keys(PP5_WHO4)); const N = PP5_WHO4[who]; const of = (m, M) => [`${N} moves like ${M.name}`, `${N} does not move like ${M.name}`, who === 'orla' ? `her arms ${M.arms}` : `he ${M.does}`]; return { a: `Does ${N} move like ${X.name}?`, b: `Does ${N} move like ${Y.name}?`, yes: `${who}.${x}`, no: `${who}.${y}`, sayYes: `${PP5_DO[who](x)}, just like ${X.name}.`, sayNo: `${PP5_DO[who](y)}, just like ${Y.name}.`, ...mk(of(x, X), of(y, Y)) }; }
-  const same = `both friends ${X.arms}`; const only = `Winslow ${X.does}, and Orla's arms ${Y.arms}`;
-  return { a: 'Do both friends move like the same music?', b: 'Do the friends move like different music?', yes: `winslow.${x}+orla.${x}`, no: `winslow.${x}+orla.${y}`, sayYes: `${pp5Cap(same)}.`, sayNo: `${only}.`, whyA: [`would mean they move like different music, but ${same}.`, `would mean they move like the same music, but only Winslow ${X.does}.`], whyB: [`would mean they move like the same music, but only Winslow ${X.does}.`, `would mean they move like different music, but ${same}.`] }; }
+  if (k < 0.6) { const who = pick(rng, Object.keys(PP5_WHO4)); const N = PP5_WHO4[who]; const of = (m, M) => [`${N} moves like ${M.name}`, `${N} does not move like ${M.name}`, who === 'orla' ? `her arms ${M.arms}` : `he ${pp5His(m)}`]; return { a: `Does ${N} move like ${X.name}?`, b: `Does ${N} move like ${Y.name}?`, yes: `${who}.${x}`, no: `${who}.${y}`, sayYes: `${PP5_DO[who](x)}, just like ${X.name}.`, sayNo: `${PP5_DO[who](y)}, just like ${Y.name}.`, ...mk(of(x, X), of(y, Y)) }; }
+  const same = `both friends ${x === 'bouncy' ? 'go up and down' : X.arms}`; const only = `${PP5_DO.winslow(x)}, and Orla's arms ${Y.arms}`;
+  return { a: 'Do both friends move like the same music?', b: 'Do the friends move like different music?', yes: `winslow.${x}+orla.${x}`, no: `winslow.${x}+orla.${y}`, sayYes: `${pp5Cap(same)}.`, sayNo: `${only}.`, whyA: [`would mean they move like different music, but ${same}.`, `would mean they move like the same music, but only ${PP5_DO.winslow(x)}.`], whyB: [`would mean they move like the same music, but only ${PP5_DO.winslow(x)}.`, `would mean they move like different music, but ${same}.`] }; }
 Object.assign(GENERATORS, {
   'p3-tempo-move': (rng) => pp5Move(rng), 'p3-tempo-which': (rng) => pp5Which(rng), 'p3-tempo-told': (rng) => pp5Told(rng), 'p3-tempo-find': (rng) => pp5Find(rng), 'p3-tempo-yesno': (rng) => pp5YesNo(rng, pp5Set3(rng), ['move', 'which', 'told', 'find']),
   'p4-moves-tune': (rng) => pp5Tune(rng), 'p4-moves-thing': (rng) => pp5Thing(rng), 'p4-moves-dancer': (rng) => pp5Dancer(rng), 'p4-moves-both': (rng) => pp5Both(rng), 'p4-moves-yesno': (rng) => pp5YesNo(rng, pp5Set4(rng), ['tune', 'thing', 'dancer', 'both']),
@@ -52088,12 +52100,12 @@ Object.assign(GENERATORS, {
 // ---- Music (pass PP, engineer PB1: Sing and shake, pre-K 3, and Copy the beat, pre-K 4; TEA's 2027 recommendations, VIII.B.1 at both ages;
 // the lead's brief, engineer PB1's words). In plain terms: four ways to make a sound, shake a shaker, tap a drum, ring a bell and sing with a
 // voice, each drawn in two looks so a child knows it by how it is played and not by its color; Dimitri playing one of them, or holding still;
-// the teacher playing her drum, which means we play too, or holding one hand up, which means we stop; and three things to do, a clap, a tap on
-// a drum and a shake, set three in a row, so a row of pictures holds a little piece of music a child can read and copy. Every picture is a
+// the teacher playing her drum, which means we play too, or holding one hand up, which means we stop; and three sounds to make, a clap, a tap on
+// a drum and a shake, set in a row with one wait among them, so a row of pictures holds a little rhythm a child can read and copy. Every picture is a
 // list of pieces laid out here, the screen (PP4Music in src/ui.jsx) only drawing what the list says, and every answer is read from the tables
-// below, never written per question. A token names a picture (music:drum, music:play.drum); a row is three letters, c for a clap, t for a tap
-// and s for a shake (music:row.cct); two rows, the teacher's over Xiomara's, are music:two.cct.ctc; and music:gap.cct.1 is the teacher's row
-// over Xiomara's copy with one sound done and the next one to come. A lesson line can set two or three pictures together with a plus, side by
+// below, never written per question. A token names a picture (music:drum, music:play.drum); a row is four letters, c for a clap, t for a tap, s
+// for a shake and one w for the wait (music:row.ccwc); two rows, the teacher's over Xiomara's, are music:two.ccwc.cwcc; and music:gap.ccwc.2 is
+// the teacher's row over Xiomara's copy with two boxes done and the next one to come. A lesson line can set two or three pictures together with a plus, side by
 // side, or rows one under another. A sound is always said in words the voice reads (boom, boom), never played as a clip, and what a
 // question asks can always be read from a picture or a printed word, so a child who cannot hear it can still answer.
 export const PP4_MAKERS = {
@@ -52103,7 +52115,7 @@ export const PP4_MAKERS = {
   voice: { name: 'singer', act: null, sound: 'la, la, la', is: 'is singing', want: null, ask: 'Which one is singing?', say: 'The singer. The mouth is open wide, and a voice comes out.', does: 'his mouth is open wide', rests: 'his mouth is shut' },
 };
 const PP4_TOOLS = ['shaker', 'drum', 'bell']; const PP4_ALL = [...PP4_TOOLS, 'voice'];
-export const PP4_DO = { c: 'clap', t: 'tap', s: 'shake' };
+export const PP4_DO = { c: 'clap', t: 'tap', s: 'shake', w: 'wait' };
 const pp4Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const PP4_SCENES = {
   ...Object.fromEntries(PP4_ALL.flatMap((m) => [['', 'a'], ['.b', 'b']].map(([end, look]) => [`${m}${end}`, { back: 'plain', pieces: [{ what: 'maker', of: m, look, at: [50, 50] }] }]))),
@@ -52111,33 +52123,33 @@ const PP4_SCENES = {
   'lead.go': { back: 'room', pieces: [{ what: 'person', who: 'teacher', of: 'drum', play: true }] }, 'lead.stop': { back: 'room', pieces: [{ what: 'person', who: 'teacher', of: 'drum', play: false, up: true }] },
   ...Object.fromEntries(Object.values(PP4_DO).map((d) => [d, { back: 'plain', pieces: [{ what: 'do', of: d, at: [50, 50] }] }])),
 };
-// A row's three sounds from its letters, or null for letters that are not three of ours.
-const pp4Beats = (p) => (/^[cts]{3}$/.test(String(p)) ? String(p).split('').map((x) => PP4_DO[x]) : null);
-const pp4Boxes = (beats, x, y, done = 3) => beats.map((of, i) => (i < done ? { what: 'do', of, at: [x + 50 + 100 * i, y + 50] } : { what: 'blank', now: i === done, at: [x + 50 + 100 * i, y + 50] }));
+// A row's three sounds and its one wait from its letters, or null for letters that are not a row of ours.
+const pp4Beats = (p) => (/^(?=[cts]*w[cts]*$)[ctsw]{4}$/.test(String(p)) ? String(p).split('').map((x) => PP4_DO[x]) : null);
+const pp4Boxes = (beats, x, y, done = 4) => beats.map((of, i) => (i < done ? { what: 'do', of, at: [x + 50 + 100 * i, y + 50] } : { what: 'blank', now: i === done, at: [x + 50 + 100 * i, y + 50] }));
 // One picture laid out: its width, its height and its pieces, or null for a token the screen does not draw.
-const pp4One = (t) => { if (pp4Is(PP4_SCENES, t)) return { w: 100, h: 100, ...PP4_SCENES[t] }; let m;
-  if ((m = /^row\.([cts]{3})$/.exec(t))) return { w: 300, h: 100, back: 'plain', row: true, pieces: pp4Boxes(pp4Beats(m[1]), 0, 0) };
-  const two = (top, under) => ({ w: 390, h: 206, back: 'plain', row: true, two: true, pieces: [{ what: 'who', who: 'teacherb', at: [44, 50] }, ...pp4Boxes(top, 90, 0), { what: 'who', who: 'xiomara', at: [44, 156] }, ...under] });
-  if ((m = /^two\.([cts]{3})\.([cts]{3})$/.exec(t))) return two(pp4Beats(m[1]), pp4Boxes(pp4Beats(m[2]), 90, 106));
-  if ((m = /^gap\.([cts]{3})\.([12])$/.exec(t))) return two(pp4Beats(m[1]), pp4Boxes(pp4Beats(m[1]), 90, 106, Number(m[2])));
-  return null; };
+const pp4One = (t) => { if (pp4Is(PP4_SCENES, t)) return { w: 100, h: 100, ...PP4_SCENES[t] };
+  const [kind, p, q, more] = String(t).split('.'); const beats = more === undefined ? pp4Beats(p) : null; if (!beats) return null;
+  if (kind === 'row' && q === undefined) return { w: 400, h: 100, back: 'plain', row: true, pieces: pp4Boxes(beats, 0, 0) };
+  const two = (under) => ({ w: 490, h: 206, back: 'plain', row: true, two: true, pieces: [{ what: 'who', who: 'teacherb', at: [44, 50] }, ...pp4Boxes(beats, 90, 0), { what: 'who', who: 'xiomara', at: [44, 156] }, ...under] });
+  if (kind === 'two' && pp4Beats(q)) return two(pp4Boxes(pp4Beats(q), 90, 106));
+  return kind === 'gap' && /^[23]$/.test(String(q)) ? two(pp4Boxes(beats, 90, 106, Number(q))) : null; };
 // A token laid out: one picture, two or three side by side, or two or three rows one under another; null for one the screen does not draw.
 export const pp4Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp4One); if (parts.length > 3 || cells.some((c) => !c)) return null; const rows = cells.filter((c) => c.row).length; if (rows && rows !== cells.length) return null;
   let at = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x: rows ? 0 : at, y: rows ? at : 0 }; at += rows ? c.h + 12 : c.w; return cell; });
   return rows ? { w: Math.max(...cells.map((c) => c.w)), h: at - 12, rows: true, cells: out } : { w: at, h: 100, rows: false, cells: out }; };
 export const pp4Of = (c) => { const m = /^music:([a-z0-9.+]+)$/.exec(String(c)); return m && pp4Scene(m[1]) ? m[1] : null; };
-// A row said as the lessons say it, Clap, clap, tap, and a picture said in the lessons' own words (describeChoice, and a screen reader).
+// A row said as the lessons say it, Clap, clap, wait, clap, and a picture said in the lessons' own words (describeChoice, and a screen reader).
 const pp4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const pp4Words = (p) => pp4Cap(pp4Beats(p).join(', '));
 const PP4_NAMED = { shaker: 'the shaker', drum: 'the drum', bell: 'the bell', voice: 'the singer', 'play.shaker': 'Dimitri shaking the shaker', 'play.drum': 'Dimitri tapping the drum', 'play.bell': 'Dimitri ringing the bell', 'play.voice': 'Dimitri singing',
   'still.shaker': 'Dimitri holding the shaker still', 'still.drum': 'Dimitri resting his hands on the drum', 'still.bell': 'Dimitri holding the bell still', 'still.voice': 'Dimitri with his mouth shut', 'lead.go': 'the teacher playing her drum', 'lead.stop': 'the teacher holding one hand up',
-  clap: 'a clap', tap: 'a tap on a drum', shake: 'a shake of the shaker' };
+  clap: 'a clap', tap: 'a tap on a drum', shake: 'a shake of the shaker', wait: 'a wait with two open hands' };
 export const pp4Name = (t) => { const k = String(t).replace(/^([a-z]+)\.b$/, '$1'); if (pp4Is(PP4_NAMED, k)) return PP4_NAMED[k]; const [kind, p, q] = String(t).split('.'); const low = (x) => pp4Words(x).toLowerCase();
   if (!pp4Beats(p)) return undefined; if (kind === 'row') return `a row that says ${low(p)}`; if (kind === 'two') return `the teacher's row, ${low(p)}, and Xiomara's row, ${low(q)}`;
-  return kind === 'gap' ? `the teacher's row, ${low(p)}, and Xiomara's row, ${pp4Beats(p).slice(0, Number(q)).join(', ')}, with ${q === '2' ? 'one empty box' : 'two empty boxes'}` : undefined; };
+  return kind === 'gap' ? `the teacher's row, ${low(p)}, and Xiomara's row, ${pp4Beats(p).slice(0, Number(q)).join(', ')}, with ${q === '3' ? 'one empty box' : 'two empty boxes'}` : undefined; };
 export const pp4Said = (c) => { const tok = pp4Of(c); if (!tok) return null; const xs = tok.split('+').map(pp4Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
-const PP4_HEARD = { shaker: ['shak'], drum: ['drum'], bell: ['bell'], voice: ['sing'], 'play.shaker': ['shak'], 'play.drum': ['drum'], 'play.bell': ['bell'], 'play.voice': ['sing'], 'still.shaker': ['shaker'], 'still.drum': ['drum'], 'still.bell': ['bell'], 'still.voice': ['mouths?'], 'lead.go': ['teacher'], 'lead.stop': ['hand'], clap: ['clap'], tap: ['tap'], shake: ['shake'] };
+const PP4_HEARD = { shaker: ['shak'], drum: ['drum'], bell: ['bell'], voice: ['sing'], 'play.shaker': ['shak'], 'play.drum': ['drum'], 'play.bell': ['bell'], 'play.voice': ['sing'], 'still.shaker': ['shaker'], 'still.drum': ['drum'], 'still.bell': ['bell'], 'still.voice': ['mouths?'], 'lead.go': ['teacher'], 'lead.stop': ['hand'], clap: ['clap'], tap: ['tap'], shake: ['shake'], wait: ['wait'] };
 export const pp4Heard = (t) => { const k = String(t).replace(/^([a-z]+)\.b$/, '$1'); if (pp4Is(PP4_HEARD, k)) return PP4_HEARD[k]; const [kind, p] = String(t).split('.'); return kind === 'row' ? [pp4Words(p).toLowerCase()] : ['rows?']; };
 export const pp4Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp4Of(`music:${v.show}`) : null; return s ? s.split('+') : []; };
 
@@ -52155,10 +52167,11 @@ function pp4Which(rng) { const set = pick(rng, PP4_WHICH); const m = pick(rng, s
   return pp4Ask(rng, { prompt: M.ask, answer: pp4T(`${m}${b}`), key: `pp4 which ${m}`, across: acrossBanks('which', ['do', 'yesno'], [`maker ${m}`]), explain: M.say,
     wrong: set.filter((x) => x !== m).map((x) => [pp4T(`${x}${b}`), `The ${PP4_MAKERS[x].name}`, `${PP4_MAKERS[x].is}, and ${M.want ? `we want ${M.want}` : 'nobody sings here'}.`]) }); }
 // How do we play this? One of the three above, and two ways to play, said in words. Shake it and Ring it never stand together, since a hand
-// that rings a bell shakes it. Keyed by the one shown.
+// that rings a bell shakes it. So Tap it stands on every question, and the drum is shown half the time and the shaker and the bell a quarter
+// each: every word is right half the times it stands. What it sounds like is left for the sound bank to ask. Keyed by the one shown.
 const PP4_HOW = [['shaker', 'drum'], ['drum', 'bell']];
-function pp4How(rng) { const m = pick(rng, PP4_TOOLS); const x = pick(rng, PP4_HOW.filter((s) => s.includes(m))).find((k) => k !== m); const M = PP4_MAKERS[m];
-  return pp4Ask(rng, { prompt: 'How do we play this?', show: `${m}${pp4Look(rng)}`, answer: M.act, key: `pp4 how ${m}`, across: acrossBanks('do', ['which', 'yesno'], [`maker ${m}`]), explain: `${M.act}. This is a ${M.name}, and it goes ${M.sound}.`, wrong: [[PP4_MAKERS[x].act, PP4_MAKERS[x].act, `is for a ${PP4_MAKERS[x].name}, and this is a ${M.name}.`]] }); }
+function pp4How(rng) { const m = rng() < 0.5 ? 'drum' : pick(rng, ['shaker', 'bell']); const x = pick(rng, PP4_HOW.filter((s) => s.includes(m))).find((k) => k !== m); const M = PP4_MAKERS[m];
+  return pp4Ask(rng, { prompt: 'How do we play this?', show: `${m}${pp4Look(rng)}`, answer: M.act, key: `pp4 how ${m}`, across: acrossBanks('do', ['which', 'yesno'], [`maker ${m}`]), explain: `${M.act}. This is a ${M.name}.`, wrong: [[PP4_MAKERS[x].act, PP4_MAKERS[x].act, `is for a ${PP4_MAKERS[x].name}, and this is a ${M.name}.`]] }); }
 // Listen. Boom, boom! Which one made that sound? The sound is said in words, each unlike the others, so no child has to tell loud from soft or
 // one drum from another; three of the four stand below, each right a third of the times it is shown. Keyed by the sound and the way asked.
 function pp4Sound(rng) { const set = shuffle(rng, PP4_ALL).slice(0, 3); const m = set[0]; const M = PP4_MAKERS[m]; const b = pp4Look(rng); const told = rng() < 0.5;
@@ -52169,9 +52182,10 @@ function pp4Sound(rng) { const set = shuffle(rng, PP4_ALL).slice(0, 3); const m 
 const PP4_LEAD = { go: ['The teacher plays her drum.', 'The teacher plays, so we play too.', 'shows Dimitri holding still, but the teacher is playing.'], stop: ['The teacher holds one hand up.', 'One hand up means stop, so we hold still.', 'shows Dimitri playing, but one hand up means stop.'] };
 function pp4Lead(rng) { const k = rng() < 0.5 ? 'go' : 'stop'; const m = pick(rng, PP4_ALL); const told = rng() < 0.5; const [on, off] = [pp4T(`play.${m}`), pp4T(`still.${m}`)]; const [say, explain, why] = PP4_LEAD[k];
   return pp4Ask(rng, { look: told ? say : 'Watch the teacher.', prompt: 'What do we do now?', show: `lead.${k}`, answer: k === 'go' ? on : off, key: `pp4 lead ${k} ${m}`, across: acrossBanks('lead', ['yesno'], [`plays ${m}`]), explain, wrong: [[k === 'go' ? off : on, 'This picture', why]] }); }
-// Is the drum making a sound? Is the drum quiet? Dimitri playing it, or holding still, and Dimitri singing or with his mouth shut.
+// Is the drum making a sound? Is the drum quiet? Dimitri playing it, or holding still, and Dimitri singing or with his mouth shut. No answer
+// says boom or ding, since the sound bank may ask for it later in the round.
 const PP4_YN3 = PP4_ALL.map((m) => { const M = PP4_MAKERS[m]; const v = m === 'voice'; const on = v ? 'he is singing' : `the ${m} is making a sound`; const not = v ? 'he is not singing' : `the ${m} is not making a sound`; const hush = v ? 'he is quiet' : `the ${m} is quiet`; const loud = v ? 'he is not quiet' : `the ${m} is not quiet`;
-  return { m, a: v ? 'Is Dimitri singing?' : `Is the ${m} making a sound?`, b: v ? 'Is Dimitri quiet?' : `Is the ${m} quiet?`, yes: `play.${m}`, no: `still.${m}`, sayYes: `${pp4Cap(M.does)}, and it goes ${M.sound}.`.replace('and it goes', v ? 'and out comes' : 'and it goes'), sayNo: `${pp4Cap(M.rests)}, so ${hush}.`,
+  return { m, a: v ? 'Is Dimitri singing?' : `Is the ${m} making a sound?`, b: v ? 'Is Dimitri quiet?' : `Is the ${m} quiet?`, yes: `play.${m}`, no: `still.${m}`, sayYes: `${pp4Cap(M.does)}, so ${v ? 'he is singing' : 'it makes a sound'}.`, sayNo: `${pp4Cap(M.rests)}, so ${hush}.`,
     whyA: [`would mean ${not}, but ${M.does}.`, `would mean ${on}, but ${M.rests}.`], whyB: [`would mean ${loud}, but ${M.rests}.`, `would mean ${hush}, but ${M.does}.`] }; });
 // One yes or no of either lesson from its set: a question picked, a picture picked, the answer worked out from the two (the first question
 // is Yes over the set's yes picture, the second over its no picture).
@@ -52180,38 +52194,42 @@ const pp4YesNo = (rng, r, key, across) => { const first = rng() < 0.5; const onY
 function pp4YesNo3(rng) { const r = pick(rng, PP4_YN3); const makers = acrossBanks('yesno', ['which', 'do'], [`maker ${r.m}`]); const plays = acrossBanks('yesno', ['lead'], [`plays ${r.m}`]);
   return pp4YesNo(rng, r, 'pp4 yesno', { saysFirstOf: [...makers.saysFirstOf, ...plays.saysFirstOf], asksFirstOf: [...makers.asksFirstOf, ...plays.asksFirstOf] }); }
 
-// Copy the beat's rows, in sets of three that hold the same three sounds in another order, so counting the claps never tells one row from
-// another, and in each set two rows share their first sound and two share their last, so one sound alone is never enough to be sure. A question steps aside for a row another bank of
-// the round has said (acrossBanks), so no card reads a later card's row out loud.
-export const PP4_SETS = [['cct', 'ctc', 'tcc'], ['tts', 'tst', 'stt'], ['cts', 'cst', 'tcs'], ['tsc', 'sct', 'stc']];
+// Copy the beat's rows, in sets of three. A set's three rows hold the same sounds in the same order, and only the wait moves, so a child who
+// counts the claps, or who copies the sounds and forgets the wait, cannot tell one row from another. Every row starts with a clap, so its
+// first sound tells nothing. A question steps aside for a row another bank of the round has said (acrossBanks), so no card reads a later
+// card's row out loud.
+export const PP4_SETS = [['cwcc', 'ccwc', 'cccw'], ['cwct', 'ccwt', 'cctw'], ['cwts', 'ctws', 'ctsw']];
 const PP4_ROWS = PP4_SETS.flat(); const PP4_BANKS4 = ['row', 'say', 'place', 'next', 'yesno'];
 const pp4Beat = (me, p) => acrossBanks(me, PP4_BANKS4.filter((b) => b !== me), [`beat ${p}`]);
-const PP4_ORD = ['first', 'second', 'last'];
-// Where two rows first part, and what each has there.
-const pp4Part = (p, q) => { const i = [0, 1, 2].find((k) => p[k] !== q[k]); return [PP4_ORD[i], PP4_DO[p[i]], PP4_DO[q[i]]]; };
-// Listen. Clap, clap, tap. Which row shows it? A set's three rows, each right a third of the time. Keyed by the row.
+const PP4_ORD = ['first', 'second', 'third', 'last'];
+// Where a row waits, and where a thing stands in a row, both in words: second; first and second.
+const pp4Waits = (p) => PP4_ORD[p.indexOf('w')];
+const pp4Spots = (p, x) => { const at = PP4_ORD.filter((o, i) => p[i] === x); return at.length < 2 ? at.join('') : `${at.slice(0, -1).join(', ')} and ${at[at.length - 1]}`; };
+// Listen. Clap, clap, wait, clap. Which row shows it? A set's three rows, each right a third of the time. Keyed by the row.
 function pp4RowOf(rng) { const set = pick(rng, PP4_SETS); const p = pick(rng, set); const who = rng() < 0.5; const say = pp4Words(p);
-  return pp4Ask(rng, { story: who ? `The teacher plays ${say.toLowerCase()}.` : `${say}.`, prompt: 'Which row shows it?', answer: pp4T(`row.${p}`), key: `pp4 row ${p}`, across: pp4Beat('row', p), explain: `${say}. This row has the same sounds in the same order.`,
-    wrong: set.filter((x) => x !== p).map((x) => { const [at, mine, theirs] = pp4Part(p, x); return [pp4T(`row.${x}`), 'This row', `has a ${theirs} ${at}, but we heard a ${mine} ${at}.`]; }) }); }
+  return pp4Ask(rng, { story: who ? `The teacher plays ${say.toLowerCase()}.` : `${say}.`, prompt: 'Which row shows it?', answer: pp4T(`row.${p}`), key: `pp4 row ${p}`, across: pp4Beat('row', p), explain: `${say}. This row has the same sounds, and the wait is in the same place.`,
+    wrong: set.filter((x) => x !== p).map((x) => [pp4T(`row.${x}`), 'This row', `has the wait ${pp4Waits(x)}, but we want it ${pp4Waits(p)}.`]) }); }
 // What does this row say? The same three rows, said in words, read from left to right. Keyed by the row.
 function pp4SayOf(rng) { const set = pick(rng, PP4_SETS); const p = pick(rng, set); const say = pp4Words(p);
   return pp4Ask(rng, { prompt: 'What does this row say?', show: `row.${p}`, answer: `${say}.`, key: `pp4 say ${p}`, across: pp4Beat('say', p), explain: `${say}. We read a row from left to right.`,
-    wrong: set.filter((x) => x !== p).map((x) => { const [at, mine, theirs] = pp4Part(p, x); return [`${pp4Words(x)}.`, pp4Words(x), `has a ${theirs} ${at}, but this row has a ${mine} ${at}.`]; }) }); }
-// What comes first? What comes last? A row of three different sounds, so all three answers stand in it, each right a third of the time.
-function pp4Place(rng) { const p = pick(rng, PP4_ROWS.filter((x) => new Set(x).size === 3)); const i = rng() < 0.5 ? 0 : 2; const a = PP4_DO[p[i]];
-  return pp4Ask(rng, { prompt: i ? 'What comes last?' : 'What comes first?', show: `row.${p}`, answer: pp4T(a), key: `pp4 place ${p} ${i}`, across: pp4Beat('place', p), explain: `The ${a}. It comes ${i ? 'last, at the end of the row' : 'first, on the left side'}.`,
-    wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [pp4T(PP4_DO[p[j]]), `The ${PP4_DO[p[j]]}`, `comes ${PP4_ORD[j]}, but we need the ${PP4_ORD[i]} one.`]) }); }
-// What does she play next? The teacher's row is whole above Xiomara's copy, one or two sounds done. The answer is picked first, then a row
-// and a place that have it, so each of the three is right a third of the time. Keyed by the row and the place.
-const PP4_NEXT = PP4_ROWS.flatMap((p) => [1, 2].map((n) => ({ p, n, a: p[n] })));
-function pp4Next(rng) { const a = pick(rng, Object.keys(PP4_DO)); const { p, n } = pick(rng, PP4_NEXT.filter((x) => x.a === a)); const A = PP4_DO[a]; const at = PP4_ORD[n];
-  return pp4Ask(rng, { look: 'Xiomara copies her teacher.', prompt: 'What does she play next?', show: `gap.${p}.${n}`, answer: pp4T(A), key: `pp4 next ${p} ${n}`, across: pp4Beat('next', p), explain: `A ${A}. The teacher's ${at} one is a ${A}.`,
-    wrong: Object.keys(PP4_DO).filter((x) => x !== a).map((x) => { const spots = [0, 1, 2].filter((i) => p[i] === x).map((i) => PP4_ORD[i]); return [pp4T(PP4_DO[x]), `The ${PP4_DO[x]}`, spots.length ? `comes ${spots.join(' and ')} in the teacher's row, but now we need the ${at} one.` : 'is not in the teacher\'s row at all.']; }) }); }
-// Did Xiomara copy it? Is Xiomara's row different? Two rows that are the same, or two with one place that does not match, the first, the
-// second or the last as often, so a child must look at all three.
-const PP4_TURN = { c: 't', t: 's', s: 'c' };
-function pp4YesNo4(rng) { const p = pick(rng, PP4_ROWS); const i = Math.floor(rng() * 3); const q = `${p.slice(0, i)}${PP4_TURN[p[i]]}${p.slice(i + 1)}`; const off = `the ${PP4_ORD[i]} ones do not match`;
-  return pp4YesNo(rng, { a: 'Did Xiomara copy it?', b: 'Is Xiomara\'s row different?', yes: `two.${p}.${p}`, no: `two.${p}.${q}`, sayYes: `Both rows say ${pp4Words(p).toLowerCase()}, so they are the same.`, sayNo: `${pp4Cap(off)}. The teacher has a ${PP4_DO[p[i]]}, and Xiomara has a ${PP4_DO[q[i]]}.`,
+    wrong: set.filter((x) => x !== p).map((x) => [`${pp4Words(x)}.`, pp4Words(x), `has the wait ${pp4Waits(x)}, but this row has it ${pp4Waits(p)}.`]) }); }
+// What comes right before the wait? What comes right after the wait? The clap, the tap and the shake stand below every time, and the answer is
+// picked first, then a side of the wait and a row that have it, so each is right a third of the time. Keyed by the row and the side.
+const PP4_SIDE = PP4_ROWS.flatMap((p) => [['before', -1], ['after', 1]].map(([side, d]) => ({ p, side, a: p[p.indexOf('w') + d] }))).filter((x) => x.a);
+function pp4Place(rng) { const a = pick(rng, ['c', 't', 's']); const side = pick(rng, ['before', 'after']); const { p } = pick(rng, PP4_SIDE.filter((x) => x.a === a && x.side === side)); const A = PP4_DO[a]; const over = side === 'before' ? 'after' : 'before'; const there = p[p.indexOf('w') + (side === 'before' ? 1 : -1)];
+  return pp4Ask(rng, { prompt: `What comes right ${side} the wait?`, show: `row.${p}`, answer: pp4T(A), key: `pp4 place ${p} ${side}`, across: pp4Beat('place', p), explain: `The ${A}. It comes right ${side} the wait.`,
+    wrong: ['c', 't', 's'].filter((x) => x !== a).map((x) => [pp4T(PP4_DO[x]), `The ${PP4_DO[x]}`, x === there ? `comes right ${over} the wait, and we want what comes right ${side} it.` : p.includes(x) ? `comes ${pp4Spots(p, x)} in this row, and we want what comes right ${side} the wait.` : 'is not in this row at all.']) }); }
+// What does she do next? The teacher's row is whole above Xiomara's copy, its first two or three boxes done. The answer is picked first, a
+// clap, a tap, a shake or the wait, then a row and a place that have it, and two of the other three stand beside it, so each is right a third
+// of the times it stands. Keyed by the row and the place.
+const PP4_NEXT = PP4_ROWS.flatMap((p) => [2, 3].map((n) => ({ p, n, a: p[n] })));
+function pp4Next(rng) { const [a, ...rest] = shuffle(rng, Object.keys(PP4_DO)); const { p, n } = pick(rng, PP4_NEXT.filter((x) => x.a === a)); const A = PP4_DO[a]; const at = PP4_ORD[n];
+  return pp4Ask(rng, { look: 'Xiomara copies her teacher.', prompt: 'What does she do next?', show: `gap.${p}.${n}`, answer: pp4T(A), key: `pp4 next ${p} ${n}`, across: pp4Beat('next', p), explain: `A ${A}. The teacher's ${at} one is a ${A}.`,
+    wrong: rest.slice(0, 2).map((x) => [pp4T(PP4_DO[x]), `The ${PP4_DO[x]}`, p.includes(x) ? `comes ${pp4Spots(p, x)} in the teacher's row, but we want the ${at} one.` : 'is not in the teacher\'s row at all.']) }); }
+// Did Xiomara copy it? Is Xiomara's row different? Two rows that are the same, or two with the same sounds and the wait in another place, so a
+// child who looks at the sounds alone is right half the time.
+function pp4YesNo4(rng) { const set = pick(rng, PP4_SETS); const [p, q] = shuffle(rng, set); const off = 'her wait is in a different place';
+  return pp4YesNo(rng, { a: 'Did Xiomara copy it?', b: 'Is Xiomara\'s row different?', yes: `two.${p}.${p}`, no: `two.${p}.${q}`, sayYes: `Both rows say ${pp4Words(p).toLowerCase()}, so they are the same.`, sayNo: `${pp4Cap(off)}. The teacher waits ${pp4Waits(p)}, and Xiomara waits ${pp4Waits(q)}.`,
     whyA: ['would mean Xiomara did not copy it, but the two rows are the same.', `would mean Xiomara copied it, but ${off}.`], whyB: [`would mean Xiomara's row is not different, but ${off}.`, 'would mean Xiomara\'s row is different, but the two rows are the same.'] }, 'pp4 same', pp4Beat('yesno', p)); }
 Object.assign(GENERATORS, {
   'p3-music-which': (rng) => pp4Which(rng), 'p3-music-do': (rng) => pp4How(rng), 'p3-music-sound': (rng) => pp4Sound(rng), 'p3-music-lead': (rng) => pp4Lead(rng), 'p3-music-yesno': (rng) => pp4YesNo3(rng),
@@ -52228,7 +52246,7 @@ Object.assign(GENERATORS, {
 //   playbox playbanana playplate playspoon                       a child playing with each
 //   actbaker actdriver actgardener actfire                       a child doing what a worker does;  baker driver gardener firefighter    the workers
 //   elephant dinosaur puppy octopus                              who;  beach forest snowhill moon    where;  hataway raining cakefall ballaway    what happens
-//   dig shiver cover sleepy                                      a part acted out;  happy sad angry surprised    a feeling acted out
+//   dig shiver cover sleepy                                      a part acted out;  happy sad mad surprised    a feeling acted out
 //   look touch read tablet                                       ways to find out;  ask find read    the steps;  tell    stop and tell;  alone    a child by herself
 //   ottereat otterplace robineat robinplace beeeat beeplace      pages in a book, each with one answer on it
 //   row.box.boat                                                 two to four of them side by side
@@ -52246,7 +52264,7 @@ const PP6_SAID = { playbox: 'a child sitting in a box', playbanana: 'a child hol
   actbaker: 'a child mixing in a bowl', actdriver: 'a child turning a plate', actgardener: 'a child tipping a little can over a plant', actfire: 'a child pointing a long tube',
   hataway: 'the wind blowing a hat away', raining: 'the rain starting', cakefall: 'a cake falling down', ballaway: 'a ball rolling away',
   dig: 'a child bending down and scooping with both hands', shiver: 'a child hugging himself and shivering', cover: 'a child with both hands over his head', sleepy: 'a child with his eyes closed and his cheek on his hands',
-  happy: 'a child with arms up high and a big smile', sad: 'a child with his head hanging down', angry: 'a child with arms crossed and eyebrows down', surprised: 'a child with eyes and mouth wide open',
+  happy: 'a child with arms up high and a big smile', sad: 'a child with his head hanging down', mad: 'a child with arms crossed and eyebrows down', surprised: 'a child with eyes and mouth wide open',
   look: 'a child looking at a ball', touch: 'a child touching a blanket', ask: 'a child asking a grown-up', find: 'a child and a grown-up finding a page', read: 'a grown-up reading a book to a child', tablet: 'a child and a grown-up with a tablet', tell: 'a child stopping and telling a grown-up', alone: 'a child by herself with a tablet',
   ottereat: 'a page with an otter and a fish', otterplace: 'a page with an otter and its den', robineat: 'a page with a robin and a worm', robinplace: 'a page with a robin and a nest of eggs', beeeat: 'a page with a bee and a flower', beeplace: 'a page with a bee and a hive' };
 const pp6Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
@@ -52261,7 +52279,7 @@ export const pp6Said = (c) => { const tok = pp6Of(c); if (!tok) return null; con
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
 const PP6_HEARD = { playbox: 'box', playbanana: 'banana', playplate: 'plate', playspoon: 'spoon', actbaker: 'mix|mixes|baker', actdriver: 'turns?|bus driver', actgardener: 'can|gardener', actfire: 'tube|firefighter', hataway: 'hat', raining: 'rain', cakefall: 'cake', ballaway: 'ball',
   dig: 'digs?|scoops', shiver: 'shivers?', cover: 'covers', sleepy: 'sleepy', look: 'looks?', touch: 'touch|touches', ask: 'asks?|question', find: 'finds?', read: 'reads?|book', tablet: 'tablet', tell: 'tells?', alone: 'by herself',
-  ottereat: 'otter eats', otterplace: 'otter sleeps?', robineat: 'worms?', robinplace: 'nest', beeeat: 'flowers?', beeplace: 'hive' };
+  ottereat: 'otter eats', otterplace: 'otter rests?', robineat: 'worms?', robinplace: 'nest', beeeat: 'flowers?', beeplace: 'hive' };
 export const pp6Heard = (n) => pp6Own(PP6_HEARD, n) || pp6Own(PP6_NAME, n) || n;
 export const pp6Nouns = (v) => (v && typeof v.show === 'string' && pp6Read(v.show) ? [...new Set(pp6Read(v.show))] : []);
 
@@ -52287,16 +52305,16 @@ function pp6Real3(rng) { const [t, u] = shuffle(rng, PP6_THINGS); const r = PP6_
   return pp6Ask(rng, { prompt: `Which one is a ${real ? 'real' : 'pretend'} ${R}?`, answer: real ? r : `play${t}`, key: `pp6 real ${t}`, across: acrossBanks('real', ['what', 'yesno'], [`game ${t}`]),
     explain: real ? `A real ${R} ${PP6_FEAT[r][0]}.` : `Zofia pretends the ${T} is a ${R}.`,
     wrong: [real ? [`play${t}`, 'This one', `is really a ${T}, and it ${PP6_FEAT[r][1]}.`] : [r, 'This one', 'is real, and nobody is pretending here.'], third] }); }
-// Which friend is pretending to be a baker? Three friends, each doing what one worker does. And who is Zofia pretending to be? What she does told
-// in words, and three workers at work. Keyed by the worker, and one round tells of a worker once while it can.
-export const PP6_JOBS = { baker: { act: 'actbaker', does: 'mixes in a bowl', like: 'A baker mixes in a bowl.', story: 'Zofia mixes and mixes in a big bowl.', work: 'mixes in a bowl, and this game has no bowl.' },
-  driver: { act: 'actdriver', does: 'turns a plate like a wheel', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and Zofia is not turning anything.' },
-  gardener: { act: 'actgardener', does: 'waters a plant', like: 'A gardener waters plants.', story: 'Zofia tips a little can over a plant.', work: 'waters plants, and this game has no plant.' },
-  firefighter: { act: 'actfire', does: 'points a long tube', like: 'A firefighter sprays water from a long hose.', story: 'Zofia points a long paper tube and says, whoosh!', work: 'sprays water on a fire, and Zofia is not spraying.' } };
+// Which picture shows Zofia pretending to be a baker? Three pictures of her, each doing what one worker does. And who is Zofia pretending to be?
+// What she does told in words, and three workers at work. Keyed by the worker, and one round tells of a worker once while it can.
+export const PP6_JOBS = { baker: { act: 'actbaker', does: 'mixing in a bowl', like: 'A baker mixes in a bowl.', story: 'Zofia mixes and mixes in a big bowl.', work: 'mixes in a bowl, and this game has no bowl.' },
+  driver: { act: 'actdriver', does: 'turning a plate', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and Zofia is not turning anything.' },
+  gardener: { act: 'actgardener', does: 'tipping a can over a plant', like: 'A gardener waters plants.', story: 'Zofia tips a little can over a plant.', work: 'waters plants, and this game has no plant.' },
+  firefighter: { act: 'actfire', does: 'pointing a long tube', like: 'A firefighter sprays water from a long hose.', story: 'Zofia points a long paper tube and says, whoosh!', work: 'sprays water on a fire, and Zofia is not spraying.' } };
 const PP6_WORKERS = Object.keys(PP6_JOBS);
 function pp6Do3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j = S[0]; const J = PP6_NAME[j];
-  return pp6Ask(rng, { prompt: `Which friend is pretending to be a ${J}?`, answer: PP6_JOBS[j].act, key: `pp6 do ${j}`, across: acrossBanks('do', ['who'], [`job ${j}`]), explain: `${PP6_JOBS[j].like} This friend does the same.`,
-    wrong: S.slice(1).map((x) => [PP6_JOBS[x].act, 'This friend', `${PP6_JOBS[x].does}, and that is not a ${J}'s work.`]) }); }
+  return pp6Ask(rng, { prompt: `Which picture shows Zofia pretending to be a ${J}?`, answer: PP6_JOBS[j].act, key: `pp6 do ${j}`, across: acrossBanks('do', ['who'], [`job ${j}`]), explain: `${PP6_JOBS[j].like} Zofia pretends to do the same.`,
+    wrong: S.slice(1).map((x) => [PP6_JOBS[x].act, 'This picture', `shows Zofia ${PP6_JOBS[x].does}, and that is not a ${J}'s work.`]) }); }
 function pp6Who3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j = S[0];
   return pp6Ask(rng, { story: PP6_JOBS[j].story, prompt: 'Who is she pretending to be?', answer: j, key: `pp6 who ${j}`, across: acrossBanks('who', ['do'], [`job ${j}`]), explain: `She is pretending to be a ${PP6_NAME[j]}. ${PP6_JOBS[j].like}`,
     wrong: S.slice(1).map((x) => [x, pp6The(x), PP6_JOBS[x].work]) }); }
@@ -52305,7 +52323,7 @@ function pp6Who3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j
 function pp6YesNo3(rng) { const t = pick(rng, PP6_THINGS); const T = PP6_NAME[t]; const R = PP6_NAME[PP6_GAMES[t]]; const really = rng() < 0.5; const thing = rng() < 0.5; const yes = really === thing; const N = thing ? T : R;
   return pp6Ask(rng, { prompt: really ? `Is this really a ${N}?` : `Do we pretend this is a ${N}?`, show: `play${t}`, yes, key: `pp6 yesno ${t}`, across: acrossBanks('yesno', ['what', 'real'], [`game ${t}`]),
     explain: really ? (yes ? `Yes. It is really a ${T}.` : `No. It is really a ${T}, and the ${R} is just pretend.`) : (yes ? `Yes. In the game, the ${T} is a ${R}.` : `No. It is a ${T} already, and we pretend it is a ${R}.`),
-    why: really ? (yes ? `would mean there is no ${T} here, and we can see one.` : `would mean it is a real ${R}, and it ${PP6_FEAT[PP6_GAMES[t]][1]}.`) : (yes ? `would mean we play something else, and in this game the ${T} is a ${R}.` : `would mean the game gives it no new name, and we call it a ${R}.`) }); }
+    why: really ? (yes ? `would mean there is no ${T} here, and we can see one.` : `would mean it is a real ${R}, and it ${PP6_FEAT[PP6_GAMES[t]][1]}.`) : (yes ? `would mean we play something else, and in this game the ${T} is a ${R}.` : `would mean we pretend a ${T} is a ${T}, and our game makes it a ${R}.`) }); }
 
 // Act out our own story (pre-K 4). The three parts of a story, and what each picture says as a part.
 export const PP6_PARTS = { who: PP6_WHO, where: PP6_WHERE, happens: PP6_HAPPENS };
@@ -52333,21 +52351,23 @@ function pp6Miss4(rng) { const S = pp6Story(rng); const parts = Object.keys(PP6_
   return pp6Ask(rng, { prompt: 'What does this story still need?', show: `row.${have.map((p) => S[p]).join('.')}`, answer: S[need], key: `pp6 miss ${need}`, across: acrossBanks('miss', ['yesno', 'part'], [`tells ${S[need]}`]),
     explain: `${{ who: 'It needs a who', where: 'It needs a where', happens: 'It needs what happens' }[need]}. ${pp6PartName(S[need])} ${need === 'happens' ? { hataway: 'blows away', raining: 'starts', cakefall: 'falls down', ballaway: 'rolls away' }[S[need]] : `tells ${PP6_TELLS[need]}`}.`,
     wrong: have.map((p) => { const y = other(p); return [y, pp6PartName(y), `tells ${PP6_TELLS[p]}, and this story has that part already.`]; }) }); }
-// How does Rohan act that out? One thing from a story told in words, and three pictures of him acting with only his body. Keyed by the act.
+// How does Rohan act that out? One thing from a story told in words, and three pictures of him acting with only his body. Shivering and covering
+// his head never stand together: rain is cold and wet, so a child who shivers in the rain is right too. Each set is digging, sleeping and one of
+// those two, so no set of tiles leans to one act. Keyed by the act.
 export const PP6_ACTS = { dig: { story: (w) => `The ${w} digs in the sand.`, say: 'He bends down and scoops with his hands, just like digging.', does: 'scoops with his hands, and nobody digs here.' },
   shiver: { story: (w) => `The ${w} is very, very cold.`, say: 'He hugs himself and shivers, just like someone cold.', does: 'hugs himself and shivers, and nobody is cold here.' },
   cover: { story: (w) => `Rain falls on the ${w}'s head.`, say: 'He covers his head with his hands, just like in the rain.', does: 'covers his head, and no rain falls here.' },
   sleepy: { story: (w) => `The ${w} is so sleepy.`, say: 'He closes his eyes and lays his cheek on his hands, just like going to sleep.', does: 'closes his eyes to sleep, and nobody is sleepy here.' } };
-function pp6Act4(rng) { const S = shuffle(rng, Object.keys(PP6_ACTS)).slice(0, 3); const w = pick(rng, PP6_WHO);
+function pp6Act4(rng) { const S = shuffle(rng, ['dig', 'sleepy', pick(rng, ['shiver', 'cover'])]); const w = pick(rng, PP6_WHO);
   return pp6Ask(rng, { story: PP6_ACTS[S[0]].story(PP6_NAME[w]), prompt: 'How does Rohan act that out?', answer: S[0], key: `pp6 act ${S[0]}`, across: {}, explain: PP6_ACTS[S[0]].say, wrong: S.slice(1).map((x) => [x, 'This one', PP6_ACTS[x].does]) }); }
-// Which friend acts sad? What happened and the feeling told in words, and three friends, each showing one feeling with the face and the whole
-// body. The four are far apart on purpose: no scared or worried face stands here, since a child can take either for another. Keyed by the feeling.
-export const PP6_FEELS = { happy: { stories: ['The wind brings the hat back, so the elephant is happy.', 'The puppy gets a new cake, so it is happy.'], body: 'puts both arms up high and smiles', say: 'Arms up high and a big smile show that someone is happy.' },
-  sad: { stories: ['The puppy\'s cake fell down, so it is sad.', 'The octopus lost its ball, so it is sad.'], body: 'hangs his head down', say: 'A head that hangs down and arms that droop show that someone is sad.' },
-  angry: { stories: ['Someone stepped on the elephant\'s sand castle, so it is angry.', 'Someone grabbed the octopus\'s ball, so it is angry.'], body: 'crosses his arms and pulls his eyebrows down', say: 'Crossed arms and eyebrows pulled down show that someone is angry.' },
-  surprised: { stories: ['A frog hops out of a box, so the dinosaur is surprised.', 'It snows at the beach, so the elephant is surprised.'], body: 'opens his eyes and his mouth wide', say: 'Eyes and a mouth open wide show that someone is surprised.' } };
+// Which picture shows Rohan acting sad? What happened and the feeling told in words, and three pictures of him, each showing one feeling with the
+// face and the whole body. The four are far apart on purpose: no scared or worried face stands here, since a child can take either for another. Keyed by the feeling.
+export const PP6_FEELS = { happy: { stories: ['The wind brings the hat back, so the elephant is happy.', 'The puppy gets a new cake, so the puppy is happy.'], body: 'with both arms up and a big smile', say: 'Arms up high and a big smile show that someone is happy.' },
+  sad: { stories: ['The puppy\'s cake fell down, so the puppy is sad.', 'The octopus lost its ball, so the octopus is sad.'], body: 'with his head hanging down', say: 'A head and arms that hang down show that someone is sad.' },
+  mad: { stories: ['Someone stepped on the elephant\'s sand castle, so the elephant is mad.', 'Someone grabbed the octopus\'s ball, so the octopus is mad.'], body: 'with his arms crossed and his eyebrows down', say: 'Crossed arms and eyebrows pulled down show that someone is mad.' },
+  surprised: { stories: ['A frog hops out of a box, so the dinosaur is surprised.', 'It snows at the beach, so the elephant is surprised.'], body: 'with his eyes and his mouth open wide', say: 'Eyes and a mouth open wide show that someone is surprised.' } };
 function pp6Feel4(rng) { const S = shuffle(rng, Object.keys(PP6_FEELS)).slice(0, 3); const f = S[0];
-  return pp6Ask(rng, { story: pick(rng, PP6_FEELS[f].stories), prompt: `Which friend acts ${f}?`, answer: f, key: `pp6 feel ${f}`, across: {}, explain: PP6_FEELS[f].say, wrong: S.slice(1).map((x) => [x, 'This friend', `${PP6_FEELS[x].body}. That is how we act ${x}.`]) }); }
+  return pp6Ask(rng, { story: pick(rng, PP6_FEELS[f].stories), prompt: `Which picture shows Rohan acting ${f}?`, answer: f, key: `pp6 feel ${f}`, across: {}, explain: PP6_FEELS[f].say, wrong: S.slice(1).map((x) => [x, 'This picture', `shows Rohan ${PP6_FEELS[x].body}. That is how we act ${x}.`]) }); }
 // Yes or no (pre-K 4, stories): does this picture tell who, where or what happens? Two parts are picked, either one drawn and either one asked, so
 // every picture and every question is Yes half the time. Keyed by the picture.
 const PP6_IS_PART = { who: (t) => `a story can be about ${pp6An(t)}`, where: (t) => `a story can happen ${PP6_AT[t]}`, happens: (t) => ({ hataway: 'a hat blowing away', raining: 'rain starting', cakefall: 'a cake falling down', ballaway: 'a ball rolling away' }[t] + ' is something that happens') };
@@ -52357,10 +52377,11 @@ function pp6YesNo4(rng) { const two = shuffle(rng, Object.keys(PP6_PARTS)).slice
 
 // Look it up together (pre-K 4). Which page helps? A question told in words, and three pages: the one with its answer, a page about the same
 // animal with another answer, and a page about another animal, its food or its place each half the time, so no page of the three stands out and
-// the child must hear both the animal and what is asked. Keyed by the animal.
-export const PP6_PAGES = { otter: { eat: ['ottereat', 'what an otter eats', 'an otter with a fish, and otters eat fish'], place: ['otterplace', 'where an otter sleeps', 'an otter by its den, and otters sleep in dens'] },
+// the child must hear both the animal and what is asked. The facts are a river otter's, since a sea otter sleeps on the water, and the hive page
+// tells where a bee lives, since honey is a bee's food too. Keyed by the animal.
+export const PP6_PAGES = { otter: { eat: ['ottereat', 'what an otter eats', 'an otter with a fish, and river otters eat fish'], place: ['otterplace', 'where an otter rests', 'an otter by its den, and river otters rest in dens'] },
   robin: { eat: ['robineat', 'what a robin eats', 'a robin with a worm, and robins eat worms'], place: ['robinplace', 'where a robin keeps its eggs', 'a nest with eggs in it, and robins keep their eggs in a nest'] },
-  bee: { eat: ['beeeat', 'where a bee gets its food', 'a bee on a flower, and bees get their food from flowers'], place: ['beeplace', 'where a bee makes honey', 'a bee by its hive, and bees make honey in a hive'] } };
+  bee: { eat: ['beeeat', 'where a bee gets its food', 'a bee on a flower, and bees get their food from flowers'], place: ['beeplace', 'where a bee lives', 'a bee by its hive, and honey bees live in a hive'] } };
 const PP6_ANIMALS = Object.keys(PP6_PAGES);
 function pp6Page4(rng) { const [a, b] = shuffle(rng, PP6_ANIMALS); const k = pick(rng, ['eat', 'place']); const k2 = k === 'eat' ? 'place' : 'eat'; const P = PP6_PAGES[a];
   return pp6Ask(rng, { story: `Birgit wants to know ${P[k][1]}.`, prompt: 'Which page helps?', answer: P[k][0], key: `pp6 page ${a}`, across: acrossBanks('page', ['yesno'], [`page ${P[k][0]}`]), explain: `This page shows ${P[k][2]}.`,
@@ -52373,24 +52394,26 @@ const PP6_HOW_SAY = { look: 'It is right here, so we can look and see.', touch: 
 const PP6_HOW_NOT = { look: { touch: 'is looking, and eyes alone cannot tell this.', read: 'is looking around, and the answer is not in this room.' }, touch: { look: 'is touching, and hands cannot tell this.', read: 'is touching, and nothing in this room can tell this.' }, read: { look: 'is looking it up, and what we want to know is right here.', touch: 'is looking it up, and what we want to know is right here.' } };
 function pp6How4(rng) { const w = pick(rng, Object.keys(PP6_HOW)); const s = pick(rng, PP6_HOW[w]);
   return pp6Ask(rng, { story: s, prompt: 'How can Birgit find out?', answer: w, key: `pp6 how ${s}`, across: {}, explain: PP6_HOW_SAY[w], wrong: Object.keys(PP6_HOW).filter((x) => x !== w).map((x) => [x, 'This one', PP6_HOW_NOT[x][w]]) }); }
-// What do they do next? Ask a grown-up, find the page together, then look at the picture and listen to the words, each asked for as often as the
-// others. Keyed by the animal.
+// What does Birgit do next? Ask a grown-up, find the page together, then look at the picture and listen to the words, each asked for as often as
+// the others and always in these same words, so only the story tells which step comes next. Keyed by the animal.
 const PP6_STEPS = ['ask', 'find', 'read'];
 const PP6_STEP_NAME = { ask: 'Asking', find: 'Finding the page', read: 'Reading the page' };
 function pp6Next4(rng) { const a = pick(rng, PP6_ANIMALS); const k = pick(rng, ['eat', 'place']); const at = pick(rng, [0, 1, 2]); const A = /^[aeiou]/.test(a) ? `an ${a}` : `a ${a}`; const Q = PP6_PAGES[a][k][1];
-  const story = [`Birgit wonders ${Q}. She looks around, and nothing here can tell her.`, `Birgit asked Grandpa ${Q}. Grandpa says, let's look it up!`, `Birgit and Grandpa found a page about ${A}.`][at];
+  const story = [`Birgit wonders ${Q}, and nothing here can tell her.`, `Birgit asked Grandpa ${Q}, and he says, let's look it up!`, `Birgit and Grandpa found a page about ${A}.`][at];
   const why = [[null, 'comes later. No grown-up is looking with her yet.', 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', null, 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', 'is already done. The page is right here.', null]][at];
-  return pp6Ask(rng, { story, prompt: at ? 'What do they do next?' : 'What does she do next?', answer: PP6_STEPS[at], key: `pp6 next ${a}`, across: acrossBanks('next', ['stop'], [`step ${PP6_STEPS[at]}`]), explain: ['First of all, she asks a grown-up.', 'Next, they find the page together.', 'Now they look at the picture, and Birgit listens while Grandpa reads.'][at],
+  return pp6Ask(rng, { story, prompt: 'What does Birgit do next?', answer: PP6_STEPS[at], key: `pp6 next ${a}`, across: acrossBanks('next', ['stop'], [`step ${PP6_STEPS[at]}`]), explain: ['First of all, she asks a grown-up.', 'Next, she and Grandpa find the page together.', 'Now she looks at the picture, and she listens while Grandpa reads.'][at],
     wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [PP6_STEPS[i], PP6_STEP_NAME[PP6_STEPS[i]], why[i]]) }); }
 // What does Birgit do now? Keep reading a page that looks right, stop and tell Grandpa when something does not, or go and ask him when he is not
-// there, each right a third of the time, so telling is never simply the answer. Keyed by the story.
-export const PP6_NOW = { read: ['Birgit and Grandpa find the page about bees. It looks just right.', 'Birgit and Grandpa open the page about otters. It looks just right.', 'Grandpa found a page about robins, and it is just what they wanted.'], tell: ['A strange picture pops up on the tablet, and it does not look right.', 'The page on the tablet asks for Birgit\'s name.', 'Something on the tablet scares Birgit.'],
-  ask: ['Birgit has a new question, and Grandpa is in the kitchen.', 'The tablet is on the table, and no grown-up is with Birgit. She wants to look something up.', 'Birgit wonders about whales, and Grandpa is in the next room.'] };
+// there. Two pictures, and telling and asking never stand together: a child who turns to Grandpa when something looks wrong has done the safe
+// thing, whatever the child says to him. Reading stands every time and is right half the time, so neither going to Grandpa nor reading on is
+// simply the answer. Keyed by the story.
+export const PP6_NOW = { read: ['Birgit and Grandpa find the page about bees. It looks just right.', 'Birgit and Grandpa open the page about otters. It looks just right.', 'Grandpa found a page about robins, and it is just what they wanted.', 'Grandpa opens a book to a page about the moon. It looks just right.'], tell: ['A strange picture pops up on the tablet, and it does not look right.', 'The page on the tablet asks for Birgit\'s name.', 'Something on the tablet scares Birgit.'],
+  ask: ['Birgit has a new question, and Grandpa is in the kitchen.', 'Birgit wonders about frogs, and Grandpa is in the garden.', 'Birgit wonders about whales, and Grandpa is in the next room.'] };
 const PP6_NOW_SAY = { read: 'The page looks right, so they look at it and read it together.', tell: 'She stops, and she tells Grandpa. He is glad she did.', ask: 'She goes to a grown-up and asks. Then they can look it up together.' };
-const PP6_NOW_NOT = { read: { tell: 'is for a page that looks right, and this one does not.', ask: 'comes later. Birgit and Grandpa are not together yet.' }, tell: { read: 'is for when something looks wrong, and this page looks right.', ask: 'is for when something looks wrong, and nothing is wrong here.' }, ask: { read: 'comes first, and Grandpa is already here.', tell: 'is for a new question, and something looks wrong now.' } };
+const PP6_NOW_NOT = { read: { tell: 'is for a page that looks right, and this one does not.', ask: 'comes later. Birgit and Grandpa are not together yet.' }, tell: { read: 'is for when something looks wrong, and this page looks right.' }, ask: { read: 'comes first, and Grandpa is already here.' } };
 const PP6_NOW_NAME = { read: 'Reading together', tell: 'Stopping to tell', ask: 'Asking a question' };
-function pp6Stop4(rng) { const w = pick(rng, Object.keys(PP6_NOW)); const s = pick(rng, PP6_NOW[w]);
-  return pp6Ask(rng, { story: s, prompt: 'What does Birgit do now?', answer: w, key: `pp6 now ${s}`, across: acrossBanks('stop', ['next'], [`step ${w}`]), explain: PP6_NOW_SAY[w], wrong: Object.keys(PP6_NOW).filter((x) => x !== w).map((x) => [x, PP6_NOW_NAME[x], PP6_NOW_NOT[x][w]]) }); }
+function pp6Stop4(rng) { const go = pick(rng, ['tell', 'ask']); const w = rng() < 0.5 ? 'read' : go; const x = w === 'read' ? go : 'read'; const s = pick(rng, PP6_NOW[w]);
+  return pp6Ask(rng, { story: s, prompt: 'What does Birgit do now?', answer: w, key: `pp6 now ${s}`, across: acrossBanks('stop', ['next'], [`step ${w}`]), explain: PP6_NOW_SAY[w], wrong: [[x, PP6_NOW_NAME[x], PP6_NOW_NOT[x][w]]] }); }
 // Yes or no (pre-K 4, looking up), two kinds: whether a grown-up is with Birgit, and which question a page answers. Either one drawn and either
 // one asked, so every picture and every question is Yes half the time. Keyed by the picture.
 function pp6YesNo4b(rng) { if (rng() < 0.4) { const both = rng() < 0.5; const t = both ? pick(rng, ['read', 'tablet']) : 'alone'; const askBoth = rng() < 0.5; const yes = both === askBoth; const seen = both ? 'Grandpa sits right beside her' : 'nobody is beside her';
@@ -58676,7 +58699,7 @@ export function describeChoice(choice, q = null) {
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;
-  // A thing that makes music, Dimitri playing or holding still, the teacher's sign, or a row of claps, taps and shakes (pass PP, engineer PB1:
+  // A thing that makes music, Dimitri playing or holding still, the teacher's sign, or a row of claps, taps, shakes and a wait (pass PP, engineer PB1:
   // Sing and shake and Copy the beat), said as its lines say it (pp4Said): the drum, Dimitri singing, a row that says clap, clap, tap.
   const musicSaid = pp4Said(raw); if (musicSaid) return musicSaid;
   // Since pass PP (engineer PB2): dance:fast.drum, a picture of the music and moving lessons (Move to the music, How the music moves), said

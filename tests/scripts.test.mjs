@@ -166,7 +166,7 @@ const PICTURE_NAMES = {
   made: { every: true, unnamed: (h, said) => L.pp2Tokens(h).filter((t) => !L.pp2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp2Name(t)) },
   civic: { every: true, unnamed: (h, said) => L.op4Tokens(h).filter((t) => !L.op4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.op4Name(t)) },
   // Music (pass PP, engineer PB1: Sing and shake and Copy the beat): a line names every picture it shows, a thing to play by its name or by what
-  // we do with it, the teacher's sign by the teacher or the hand, and a row by its three sounds in order (pp4Heard); that what the line says
+  // we do with it, the teacher's sign by the teacher or the hand, and a row by its three sounds and its wait in order (pp4Heard); that what the line says
   // of it is so, the rules test's truth judge reads (pp4tLesson).
   music: { every: true, unnamed: (h, said) => L.pp4Tokens(h).filter((t) => !L.pp4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp4Name(t)) },
   // Music, and people and things moving to it (pass PP, engineer PB2: Move to the music and How the music moves): a line names every picture

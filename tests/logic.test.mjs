@@ -11079,9 +11079,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     else if (q.visual && q.visual.kind === 'fill') { if (!(Array.isArray(q.visual.show) && q.visual.show.length >= 1 && q.visual.show.length <= 3 && q.visual.show.every((s) => L.oj1FillOf(`fill:${s}`)))) problems.push('a container the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'hold') { const v = q.visual; if (!(Array.isArray(v.pour) ? v.pour.length === 2 && v.pour.every((n) => Object.hasOwn(L.OJ1_POTS, n)) && !!L.oj1Pour(v.pour[0], v.pour[1]) : Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((s) => L.oj1HoldOf(`hold:${s}`)))) problems.push('a container or a pour the screen cannot draw'); }
     // A thing to lift, two side by side, a balance or three balances (pass OK, engineer E1): one or two of OK1_THINGS's things (show), two
-    // on one balance (on), or three balances each a.b.tilt over two of its things (scales), a tilt the balance draws.
+    // on one balance (on), or two or three balances each a.b.tilt over two of its things (scales; two since pass QQ's kw-three), a tilt the balance draws.
     else if (q.visual && q.visual.kind === 'weigh') { const v = q.visual; const thing = (t) => Object.hasOwn(L.OK1_THINGS, t); if (!(Array.isArray(v.on) ? v.on.length === 2 && v.on.every(thing) && v.on[0] !== v.on[1]
-      : Array.isArray(v.scales) ? v.scales.length === 3 && v.scales.every((x) => !!L.ok1ScaleOf(`scale:${x}`)) && new Set(v.scales).size === 3
+      : Array.isArray(v.scales) ? [2, 3].includes(v.scales.length) && v.scales.every((x) => !!L.ok1ScaleOf(`scale:${x}`)) && new Set(v.scales).size === v.scales.length
       : Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 2 && v.show.every(thing))) problems.push('a thing or a balance the screen cannot draw'); }
     // A thing of a day or a sky (pass OM, engineer E1): one to three of OM1_MOMENTS's things or OM1_SKIES's skies, each one OM1Day draws.
     else if (q.visual && q.visual.kind === 'day') { const v = q.visual; if (!(Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 3 && v.show.every((t) => !!L.om1Of(`day:${t}`)))) problems.push('a thing of a day or a sky the screen cannot draw'); }
@@ -20752,10 +20752,13 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // One failed round, nothing else: the row says so instead of "nothing to flag" (Mikey's test student, 2026-09-14).
   const oneMiss = { id: 's_4', label: 'S-4', events: [att('count-to-5', '2026-09-09T10:00:00.000Z', 2, 6000)] };
   const missRow = L.classView([oneMiss], '2026-09-10T12:00:00.000Z')[0];
-  ok('one missed round is named, with its score, and what a second miss would bring', missRow.reasons.some((r) => r.includes('S-4 failed the last round of **Zero to five** (2 of 5 right, 1 attempt)') && r.includes('second miss')));
+  // Zero to five opens the course and sends nobody back (pass QQ), so its row names the miss alone; Six to ten's names where a second miss goes.
+  const sixMiss = L.classView([{ id: 's_5', label: 'S-5', events: [att('count-to-10', '2026-09-09T10:00:00.000Z', 2, 6000)] }], '2026-09-10T12:00:00.000Z')[0];
+  ok('one missed round is named, with its score, and what a second miss would bring', missRow.reasons.some((r) => r.includes('S-4 failed the last round of **Zero to Five** (2 of 5 right, 1 attempt)') && !r.includes('second miss'))
+    && sixMiss.reasons.some((r) => r.includes('S-5 failed the last round of **Six to Ten** (2 of 5 right, 1 attempt); a second miss would route them back to the fundamentals, **Zero to Five**')));
   ok('a class row names the stage the student is working in, without disturbing its attention band', rows.every((r) => typeof r.stage === 'string') && rows.every((r) => ['needs help now', 'keep an eye on', 'on track'].includes(r.band)));
   ok('the next module is named, not stringified', rows.every((r) => !r.nextNamed.includes('[object')) && rows.some((r) => r.nextNamed.length > 0));   // nextNamed since pass NR, where it was nextTitle
-  ok('every class row carries the practice line the report summary shows', missRow.practice === 'Practice so far: 1 round, 0 passed.\nTried but not passed yet: **Zero to five** (best score 2 out of 5, 1 attempt).' && rows.find((r) => r.label === 'S-3').practice === '');
+  ok('every class row carries the practice line the report summary shows', missRow.practice === 'Practice so far: 1 round, 0 passed.\nTried but not passed yet: **Zero to Five** (best score 2 out of 5, 1 attempt).' && rows.find((r) => r.label === 'S-3').practice === '');
   const quickEvents = [L.makeCoursesEnabledEvent(['history-8'], '2026-09-09T09:00:00.000Z'), L.makeQuickCheckEvent('founding-documents', Array.from({ length: 5 }, (_, i) => ({ correct: i < 2, timeMs: 9000 })), '2026-09-09T10:00:00.000Z')];
   const quickRow = L.classView([{ id: 's_5', label: 'S-5', events: quickEvents }], '2026-09-10T12:00:00.000Z')[0];
   ok('a missed quick check shows on the class view practice line as a try to skip', quickRow.practice.includes('**The Founding Documents** (quick check 2 out of 5)') && quickRow.missedQuickChecks === 1 && missRow.missedQuickChecks === 0);
@@ -20771,7 +20774,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('a module skipped by quick check is placed and carries the passed check, so paper can tell it from mastery', (() => { const m = L.buildReport('S-5', passedQuick).modules.find((x) => x.id === 'early-republic'); return m.placed && !m.mastered && m.quickCheck && m.quickCheck.passed; })());
   ok('the stuck reason reads "best 1 of 5", never "best 1 of 5 of 5"', !rows[0].reasons.some((r) => /of \d+ of \d+/.test(r)) && rows[0].reasons.some((r) => r.includes('best score 2 out of 5')));
   const missSummary = L.summaryParagraph(L.buildReport('S-4', [L.makeCoursesEnabledEvent(['counting-k'], '2026-09-09T09:00:00.000Z'), ...oneMiss.events]));
-  ok('the report summary names practice so far and what was tried but not passed', missSummary.includes('Practice so far: 1 round, 0 passed.') && missSummary.includes('Tried but not passed yet: Zero to five (best attempt 2 out of 5, 1 try).'));
+  ok('the report summary names practice so far and what was tried but not passed', missSummary.includes('Practice so far: 1 round, 0 passed.') && missSummary.includes('Tried but not passed yet: Zero to Five (best attempt 2 out of 5, 1 try).'));
   const missParts = L.summaryParts(L.buildReport('S-4', [L.makeCoursesEnabledEvent(['counting-k'], '2026-09-09T09:00:00.000Z'), ...oneMiss.events]));
   ok('the summary parts hand the screen each tried module as a link, and keep it out of the prose', missParts.tried.length === 1 && missParts.tried[0].id === 'count-to-5' && missParts.tried[0].detail === 'best attempt 2 out of 5, 1 try' && missParts.tried[0].subject === 'Math' && !missParts.rest.includes('Tried but not passed') && missParts.rest.includes('Practice so far: 1 round, 0 passed.'));
   ok('a student doing fine is on track and the reason says how quick they were', rows.find((r) => r.label === 'S-2').band === 'on track' && /on track/.test(rows.find((r) => r.label === 'S-2').reasons.join(' ')));
@@ -22101,7 +22104,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
         if (sp) words += 1; } }
     ok('a tapped answer never hands itself over by voice: no letter or picture speaks, words still do, and the right answer changes nothing', leaks.length === 0 && words > 100, [...new Set(leaks)].slice(0, 6).join(' | '));
     const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
-    ok('the practice screen asks choiceSpeaks before a tapped answer speaks', /if \(choiceSpeaks\(q, c\)\) speak\(c[,)]/.test(ui) && !/if \(!c\.includes\(':'\)\) speak\(c\)/.test(ui)); }
+    ok('the practice screen asks choiceSpeaks before a tapped answer speaks', /if \(choiceSpeaks\(q, c\)\) speak\((?:c|qq5Aloud\(c\))[,)]/.test(ui) && !/if \(!c\.includes\(':'\)\) speak\(c\)/.test(ui)); }
   // A sign word's asked letter sits in more than one place across the bank (the lesson check's second read: A was the middle tile
   // in every A question, so the place could stand in for the letter).
   { const at = { A: new Set(), B: new Set() };
@@ -25133,7 +25136,7 @@ const moreRightProblems = (L) => { const r = {};
   const G7 = L.COURSES.find((c) => c.grade === '7' && c.modules.length > 1); const g7 = G7.modules[1].id;
   // The lessons of the assigned courses that wait on a lesson: locked, with it among the prerequisites that gate them.
   const waitingOn = (ev, id) => { const en = L.enabledCourseIds(ev); const st = new Map(L.moduleStatuses(L.deriveProgress(ev), en).map((x) => [x.id, x.status])); return L.MODULES.filter((m) => en.includes(m.courseId) && st.get(m.id) === 'locked' && L.gatingPrerequisites(m.id, en).includes(id)); };
-  const lastK = K.modules[K.modules.length - 1].id;   // its own course's last lesson: no assigned lesson waits on it
+  const lastK = [...K.modules].sort((x, y) => x.order - y.order).at(-1).id;   // last in the course's order, not in its list (pass QQ): its own course's last lesson: no assigned lesson waits on it
   const qc = (id, when) => [L.makeQuickCheckEvent(id, Array.from({ length: L.QUICK_CHECK_QUESTIONS }, () => ({ correct: true, timeMs: 9000 })), when), L.makeQuickPlacedEvent(id, when)];
   const QX = 'fraction-meaning';
   const CASES = {
@@ -25159,8 +25162,9 @@ const moreRightProblems = (L) => { const r = {};
       const missed = S('Sam', [L.makeQuickCheckEvent(QX, Array.from({ length: L.QUICK_CHECK_QUESTIONS }, () => ({ correct: false, timeMs: 9000 })), at(9, 2)), L.makeLessonViewedEvent(QX, at(9, 3)), rnd(QX, at(9, 5), 1)], QX);
       return placed.test(noView) && noView.includes('without the lesson. Sam practiced this lesson once. ') && !/read through/.test(noView) && placed.test(viewed) && viewed.includes('without the lesson. Sam read through this lesson once and practiced it twice. ')
         && /^Sam first tried the quick check on [^.]*, so the lesson came next\. Sam read through this lesson once and practiced it once\. /.test(missed); },
-    // One lesson waiting is named "the lesson picture graphs" (pass NQ, F4): Coins in kindergarten Counting, every lesson before it passed.
-    'a lesson not passed that one lesson waits on names it as "the lesson"': (S) => { const ids = [...K.modules].sort((a, b) => a.order - b.order).map((m) => m.id); const c = 'coins-k';
+    // One lesson waiting is named "the lesson picture graphs" (pass NQ, F4): Sorting in kindergarten Counting, every lesson before it passed
+    // (Coins until pass QQ, which made Coins the course's last lesson).
+    'a lesson not passed that one lesson waits on names it as "the lesson"': (S) => { const ids = [...K.modules].sort((a, b) => a.order - b.order).map((m) => m.id); const c = 'sorting';
       const ev = [on, ...ids.slice(0, ids.indexOf(c)).map((id, i) => rnd(id, new Date(2026, 9, 2, 8, i).toISOString(), L.moduleRules(id).questions)), rnd(c, at(9, 5), 1)]; const w = waitingOn(ev, c); const r = L.moduleRules(c);
       return w.length === 1 && S('Sam', ev, c).includes(`Until ${r.toMaster} out of ${r.questions} is reached, the lesson ${L.lessonInSentence(w[0].id, c)} stays locked, and`); },
   };
@@ -25329,12 +25333,12 @@ const moreRightProblems = (L) => { const r = {};
   const practicing = (text) => { const part = text.split('\n\n').find((x) => x.startsWith('Still practicing:')); return part ? [...part.matchAll(/^• \*\*(.+?)\*\*/gm)].map((m) => m[1]) : []; };
   const CASES = {
     "moved past this week after this week's rounds": { log: [on, ...pPassed(50), ...ladder(6), L.makeMovedForwardEvent(X, ago(2))], listed: false,
-      also: (text) => text.includes(`You moved Sam forward past **${TX}** on `) && text.includes(`answered ${4 * full(X)} questions`) && !text.includes(`Next up: **${L.getModule(X).title}**`) },
+      also: (text) => text.includes(`You moved Sam forward past **${TX}** on `) && text.includes(`answered ${4 * full(X)} questions`) && !text.includes(`Next up: **${TX}**`) },
     'moved past weeks ago and practiced again this week': { log: [on, ...pPassed(50), ...ladder(30), L.makeMovedForwardEvent(X, ago(25)), rnd(X, ago(3), 2), rnd(X, ago(2), 2)], listed: false },
     'moved past, then reset on its own and practiced since': { log: [on, ...pPassed(50), ...ladder(30), L.makeMovedForwardEvent(X, ago(25)), L.makeModuleResetEvent(X, ago(10)), rnd(X, ago(3), 2)], listed: true },
     'moved past before a full reset and practiced after it': { log: [on, ...pPassed(50), ...ladder(30), L.makeMovedForwardEvent(X, ago(25)), L.makeResetEvent(ago(12)), ...pPassed(11), rnd(X, ago(3), 2)], listed: true },
   };
-  const holds = (note, c) => { const text = note('Sam', c.log, now); return practicing(text).includes(L.getModule(X).title) === c.listed && (!c.also || c.also(text)); };
+  const holds = (note, c) => { const text = note('Sam', c.log, now); return practicing(text).includes(TX) === c.listed && (!c.also || c.also(text)); };
   const failing = (note) => Object.entries(CASES).filter(([, c]) => { try { return !holds(note, c); } catch (e) { return true; } }).map(([name]) => name);
   const LINE = 'const practicing = touched.filter((id) => !byId.get(id).mastered && byId.get(id).attempts > 0 && !movedPast.includes(id));';
   const kept = 'const practicing = touched.filter((id) => !byId.get(id).mastered && byId.get(id).attempts > 0';
@@ -39030,9 +39034,9 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     'ktr-which-shape': (q) => q.choices.filter((c) => tok(c) && clue(q.story)(tok(c))),
     // The line that comes next, by the way the traced points run: right is across, left is back across (a triangle has one line across), and
     // the last line must be asked as the one that closes the shape.
-    'ktr-next-line': (q) => { const m = /^You trace a ([a-z]+)\.(?: You go ([a-z ,]+)\.)?$/.exec(q.story); if (!m) return null; const pts = L.TRACE_LETTERS[`shape-${m[1]}`].strokes[0]; const n = pts.length - 1; const k = m[2] ? m[2].split(', then ').length : 0;
+    'ktr-next-line': (q) => { const m = /^You trace a ([a-z]+)\.(?: You go ([a-z ,]+)\.)?$/.exec(q.story); if (!m) return null; const pts = L.TRACE_LETTERS[`shape-${m[1]}`].strokes[0]; const n = pts.length - 1; const k = m[2] ? m[2].split(/, (?:then )?/).length : 0;
       const way = (i) => { const dx = pts[i + 1][0] - pts[i][0]; const dy = pts[i + 1][1] - pts[i][1]; return dy < 0 ? 'up' : dy > 0 ? 'down' : dx < 0 && n === 4 ? 'back across' : 'across'; }; const said = (t) => /^(up|down|back across|across)\b/i.exec(t)[1].toLowerCase();
-      if (k >= n || (m[2] || '').split(', then ').filter(Boolean).some((t, i) => said(t) !== way(i))) return null; const want = k === 0 ? /first\?$/ : k === n - 1 ? new RegExp(`to close the ${m[1]}\\?$`) : /next\?$/; if (!want.test(q.prompt)) return null;
+      if (k >= n || (m[2] || '').split(/, (?:then )?/).filter(Boolean).some((t, i) => said(t) !== way(i))) return null; const want = k === 0 ? /first\?$/ : k === n - 1 ? new RegExp(`to close the ${m[1]}\\?$`) : /next\?$/; if (!want.test(q.prompt)) return null;
       return q.choices.filter((c) => said(c) === way(k)); },
     'kd-name-solid': (q) => (q.visual.kind === 'solid' ? [q.visual.name] : null),
     'kd-tap-solid': (q) => { const w = /^Which thing is a ([a-z]+)\?$/.exec(q.prompt); return w && q.choices.filter((c) => THING[c.slice(5)] === w[1]); },

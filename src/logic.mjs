@@ -8508,9 +8508,9 @@ function PREK3_MODULES() { return [
       // painted, the line's drawing of the food shows.
       pictures: [{ serial: 'P313', alt: 'A small boy with wavy black hair over his ears and brown skin in a lemon-yellow polo, sitting at a kitchen table and holding a spoon over a bowl of rice and soft beans, a peeled banana and a glass of water beside the bowl, his grandma sitting right beside him, a woman with gray hair in a low bun and brown skin in a fuchsia tunic, both smiling', step: 0 }],
       script: [
-        { say: 'Kiran and his grandma sit down for lunch. Rice, soft beans and a banana! Food helps his body grow.', show: { kind: 'fuel', show: 'rice+beans+banana' } },
+        { say: 'Kiran and his grandma sit down for lunch. Rice, soft beans and a banana! Food helps his body grow, and it helps him run and play!', show: { kind: 'fuel', show: 'rice+beans+banana' } },
         // The now kind: what a body feels, and what helps.
-        { say: 'Rumble, rumble! Kiran\'s tummy feels empty, and it rumbles. His body says, I am hungry! What helps his body now? The rice, because food helps an empty tummy.', show: { kind: 'fuel', show: 'kiran.hungry+rice' } },
+        { say: 'Rumble, rumble! Kiran\'s tummy feels empty, and it rumbles, so his body says, I am hungry! What helps his body now? The rice, because food helps an empty tummy feel full.', show: { kind: 'fuel', show: 'kiran.hungry+rice' } },
         { say: 'Kiran is hot, and his mouth feels dry. His body says, I am thirsty! What helps his body now? The water, because a drink helps a dry mouth.', show: { kind: 'fuel', show: 'kiran.thirsty+water' } },
         { say: 'Kiran sat for a long, long time, and his legs feel wiggly. His body says, let\'s move! What helps his body now? The ball, because playing helps wiggly legs.', show: { kind: 'fuel', show: 'kiran.wiggly+ball' } },
         { say: 'Kiran yawns a big yawn, and his eyes feel heavy. His body says, I am sleepy! What helps his body now? The bed, because sleep helps a tired body.', show: { kind: 'fuel', show: 'kiran.sleepy+bed' } },
@@ -8519,16 +8519,16 @@ function PREK3_MODULES() { return [
         { say: 'Bread and rice are grains. Grains give Kiran energy, so he can run and play!', show: { kind: 'fuel', show: 'bread+rice' } },
         { say: 'Eggs, beans, yogurt and milk help Kiran grow, too. Some friends drink soy milk. Some foods can make some children sick, so a grown-up helps us choose.', show: { kind: 'fuel', show: 'egg+beans+yogurt+milk' } },
         // The kind kind, asked both ways.
-        { say: 'Which one is a fruit? The banana! Which one is a vegetable? The green beans! And which one is a grain? The bread, all soft and warm.', show: { kind: 'fuel', show: 'banana+greenbeans+bread' } },
-        { say: 'Listen. Kiran has an egg for lunch, and he wants a fruit, too. Which one can he pick? The orange, because it is a fruit!', show: { kind: 'fuel', show: 'egg+orange+rice' } },
+        { say: 'Which one is a fruit? The banana, because a banana is a fruit! Which one is a vegetable? The green beans, which Grandma cooks until they are soft! And which one is a grain? The bread, all soft and warm.', show: { kind: 'fuel', show: 'banana+greenbeans+bread' } },
+        { say: 'Listen. Kiran has an egg for lunch, and he wants a fruit, too. Which one can he pick? The orange, because it is a fruit! The rice is a grain, and grains give Kiran energy.', show: { kind: 'fuel', show: 'egg+orange+rice' } },
         // The move kind, both ways.
-        { say: 'Which picture shows a body moving a lot? The one where Kiran dances! Moving helps a body get strong. Which picture shows a body resting? The one where his friend sleeps, because a body grows while it sleeps!', show: { kind: 'fuel', show: 'kiran.dance+pal.sleep' } },
-        { say: 'Bodies move in lots of ways. His friend throws a ball from her wheelchair, and Kiran throws a ball, too. Then Kiran rests with a book.', show: { kind: 'fuel', show: 'pal.ball+kiran.ball+kiran.book' } },
+        { say: 'Which picture shows a body moving a lot? The one where Kiran dances, and moving helps a body get strong! Which picture shows a body resting? The one where his friend sleeps, because a body grows while it sleeps!', show: { kind: 'fuel', show: 'kiran.dance+pal.sleep' } },
+        { say: 'Bodies move in lots of ways. His friend throws a ball from her wheelchair, and Kiran throws a ball, too. Then Kiran rests with a book, because bodies need to rest, too.', show: { kind: 'fuel', show: 'pal.ball+kiran.ball+kiran.book' } },
         // The before kind.
         { say: 'Listen. Kiran ate his rice. How did his body feel before? The one with the rumbly tummy, because he was hungry! Listen. Kiran drank a glass of water. How did his body feel before? The one with the dry mouth, because he was thirsty!', show: { kind: 'fuel', show: 'kiran.hungry+kiran.thirsty' } },
         // The yes or no kind, its three ways.
-        { say: 'Does Kiran feel sleepy? Yes, because he yawns a big yawn! Does Kiran feel hungry? No, because his tummy does not rumble.', show: { kind: 'fuel', show: 'kiran.sleepy' } },
-        { say: 'Is this a vegetable? Yes, because broccoli is a vegetable! Is this a fruit? No! Is this a grain? No!', show: { kind: 'fuel', show: 'broccoli' } },
+        { say: 'Does Kiran feel sleepy? Yes, because he yawns a big yawn, and his eyes feel heavy! Does Kiran feel hungry? No, because his tummy does not rumble.', show: { kind: 'fuel', show: 'kiran.sleepy' } },
+        { say: 'Is this a vegetable? Yes, because broccoli is a vegetable, and a vegetable helps Kiran grow! Is this a fruit? No! Is this a grain? No!', show: { kind: 'fuel', show: 'broccoli' } },
         { say: 'Look at his friend dance in her wheelchair! Is this body moving a lot? Yes, because her arms go way up high! Is this body resting? No!', show: { kind: 'fuel', show: 'pal.dance' } },
         { say: 'Now you try, with your grown-up right beside you. Listen to your body. Is it hungry, thirsty, wiggly or sleepy? Tell your grown-up, and then choose something that helps!', show: null },
         { say: 'Food, water, moving and sleep all help a body grow. Listen to your body, because it tells you what it needs!', show: { kind: 'fuel', show: 'rice+water+ball+bed' } },
@@ -14597,7 +14597,7 @@ function PREK_MODULES() { return [
     lesson: {
       paragraphs: ['Every food does lots of jobs in your body, and each kind of food has one big job.',
         'Bread and rice are grains, and their big job is energy. Eggs, beans and fish build strong muscles. Milk, soy milk and yogurt build strong bones. Fruits and vegetables help a scrape heal.',
-        'A lunch with many kinds of food does many jobs. A lunch with just one kind does just one big job. Some foods can make some children sick, so a grown-up helps us choose.',
+        'A lunch with many kinds of food does many jobs, and a lunch with just one kind does just one big job. Some foods can make some children sick, so a grown-up helps us choose.',
         'Moving helps too. When you move a lot, your heart beats fast, and that helps it get strong. When you rest, your heart slows down. A drink of water is good after you play.'],
       keyIdea: 'Different foods do different jobs, so eat many kinds. Move every day, because moving makes your heart strong.',
       example: { kind: 'fuel', show: 'tray.rice.egg.broccoli', caption: 'Rice, an egg and broccoli. This lunch does three big jobs.' },
@@ -14609,11 +14609,11 @@ function PREK_MODULES() { return [
         // The five big jobs.
         { say: 'Every food does lots of jobs, and each kind has one big job. Bread and rice are grains, and their big job is energy. Energy helps Jolie dance and play!', show: { kind: 'fuel', show: 'bread+rice+jolie.dance' } },
         { say: 'Eggs and beans have a different big job, strong muscles. Fish does that job, too. Muscles help Jolie push, pull and lift.', show: { kind: 'fuel', show: 'egg+beans+muscle' } },
-        { say: 'Milk and yogurt have a big job, strong bones. Some friends drink soy milk, and it does that job, too. Bones are hard, and they hold us up.', show: { kind: 'fuel', show: 'milk+yogurt+bone' } },
-        { say: 'Fruits and vegetables have a big job, healing a scrape! When Jolie scrapes her knee, foods like broccoli, green beans and an orange help her body fix it.', show: { kind: 'fuel', show: 'broccoli+greenbeans+orange+knee' } },
+        { say: 'Milk and yogurt have a big job, strong bones. Some friends drink soy milk, and it does that job, too. Bones are hard, and they hold us up when we sit, stand and play.', show: { kind: 'fuel', show: 'milk+yogurt+bone' } },
+        { say: 'Fruits and vegetables have a big job, healing a scrape! When Jolie scrapes her knee, foods like broccoli, a banana and an orange help her body fix it.', show: { kind: 'fuel', show: 'broccoli+banana+orange+knee' } },
         { say: 'Water has a big job, helping when we are thirsty. Jolie throws a ball again and again, and then she drinks some water.', show: { kind: 'fuel', show: 'water+jolie.ball' } },
         // The job kind, each job asked, and once with a story.
-        { say: 'Which one\'s big job is strong bones? The yogurt! Which one\'s big job is energy? The bread! Which one\'s big job is healing a scrape? The green beans, all soft and warm.', show: { kind: 'fuel', show: 'yogurt+bread+greenbeans' } },
+        { say: 'Which one\'s big job is strong bones? The yogurt! Which one\'s big job is energy? The bread, because grains give us energy to run and play! Which one\'s big job is healing a scrape? The green beans, all soft and warm.', show: { kind: 'fuel', show: 'yogurt+bread+greenbeans' } },
         { say: 'Which one\'s big job is strong muscles? The egg! Which one\'s big job is helping when we are thirsty? The water! Listen. Jolie wants energy to run and play. Which one\'s big job helps with that? The rice!', show: { kind: 'fuel', show: 'egg+water+rice' } },
         // The lunch kind, both ways, and the add kind.
         { say: 'Which lunch does just one big job? The one with bread and rice, because both of them give us energy. Which lunch does more big jobs? The one with rice and an egg, because rice gives us energy, and an egg builds strong muscles!', show: { kind: 'fuel', show: 'tray.bread.rice+tray.rice.egg' } },
@@ -14622,11 +14622,11 @@ function PREK_MODULES() { return [
         { say: 'Jolie rests with a book, and her heart beats slowly. Thump. Thump. Look, just two beats, far apart. A heart beats all day and all night, even when we sleep.', show: { kind: 'fuel', show: 'jolie.book+heart.slow' } },
         { say: 'Now Jolie dances, and her heart beats fast! Thump, thump, thump, thump, thump! Look at all the beats, close together. A heart is a muscle, and moving helps it get strong.', show: { kind: 'fuel', show: 'jolie.dance+heart.fast' } },
         // The heart kind, its three ways.
-        { say: 'Listen. Jolie\'s friend throws a ball again and again. How does her heart beat now? Fast, because she moves a lot! It beats slowly when she rests.', show: { kind: 'fuel', show: 'heart.fast+heart.slow' } },
+        { say: 'Listen. Jolie\'s friend throws a ball again and again. How does her heart beat now? Fast, because she moves a lot, and it beats slowly when she rests!', show: { kind: 'fuel', show: 'heart.fast+heart.slow' } },
         { say: 'Which one makes her heart beat faster? Throwing the ball, because she moves a lot in her wheelchair! Which one lets her heart slow down? Sleeping, because her body rests.', show: { kind: 'fuel', show: 'pal.ball+pal.sleep' } },
         // The yes or no kind, its three ways.
         { say: 'Do these two have the same big job? Yes, because bread and rice both give us energy! Do these two have different big jobs? No!', show: { kind: 'fuel', show: 'bread+rice' } },
-        { say: 'Does this lunch do just one big job? Yes, because milk and yogurt both build strong bones! Does this lunch do more than one big job? No! Is this heart beating fast? Yes, the beats are close together! Is this heart beating slowly? No!', show: { kind: 'fuel', show: 'tray.milk.yogurt.milk+heart.fast' } },
+        { say: 'Does this lunch do just one big job? Yes, because milk and yogurt both build strong bones! Does this lunch do more than one big job? No! Is this heart beating fast? Yes, because the beats are close together, one right after another! Is this heart beating slowly? No!', show: { kind: 'fuel', show: 'tray.milk.yogurt.milk+heart.fast' } },
         { say: 'Now you try, with your grown-up right beside you. Look at your next meal, and say the big job of each food. Then move any way your own body likes, put your hand on your chest, and feel your heart beat!', show: null },
         { say: 'Bread, beans, an orange and milk! Different foods do different jobs, so Jolie eats many kinds. She dances and plays every day, because moving makes her heart strong.', show: { kind: 'fuel', show: 'tray.bread.beans.orange.milk+jolie.dance' } },
       ],
@@ -51179,15 +51179,18 @@ function pp9Set3(rng) { const k = rng();
 
 // Pre-K 4. Which one's big job is strong bones? Five sets of three, each of the three asked for a third of the times, so three tiles never tell
 // which is asked. Milk and yogurt never stand beside eggs and beans, nor eggs and beans beside fruits and vegetables, since each of those pairs
-// truly shares a job (milk builds muscle, an egg helps a body heal). When energy is asked, the vegetable is a vegetable (a banana gives energy) and the egg an
-// egg (so do beans); when thirst is asked, the milk is yogurt, which nobody drinks for thirst, and the fruit a vegetable. A scrape is told in a story
-// only when no water stands by, since a grown-up washes a scrape with water (round one).
+// truly shares a job (milk builds muscle, an egg helps a body heal). Beside energy the fruit or vegetable is a vegetable (a banana gives energy) and the
+// muscle food an egg (beans give energy too); beside thirst the milk is yogurt, which nobody drinks for thirst, and the fruit a vegetable. The food
+// goes by what stands beside it, never by what is asked: when it went by what was asked, a banana or the beans on a tile told that energy was not, and
+// a child who knew the tiles alone was right 56 times in 100 (fixer T3). A scrape is told in a story only when no water stands by, since a grown-up
+// washes a scrape with water (round one). No other bank tells thirst, so an add card counts as telling it half the time (pp9Add), and water steps aside
+// as often as a food does: else a triple dose asked water in 43 of its 100 job questions, and a grain in 14.
 const PP9_SETS = [[['energy', 'muscles', 'thirst'], 8], [['energy', 'bones', 'heal'], 5], [['energy', 'bones', 'thirst'], 1], [['energy', 'heal', 'thirst'], 1], [['bones', 'heal', 'thirst'], 5]];
 const pp9SetOf = (rng) => { let x = rng() * 20; for (const [s, w] of PP9_SETS) { x -= w; if (x < 0) return s; } return PP9_SETS[0][0]; };
-const pp9Food = (rng, job, asked) => (job === 'heal' && ['energy', 'thirst'].includes(asked) ? pick(rng, ['broccoli', 'greenbeans']) : job === 'muscles' && asked === 'energy' ? 'egg' : job === 'bones' && asked === 'thirst' ? 'yogurt' : pick(rng, PP9_OF_JOB[job]));
-function pp9Job(rng) { const [j, ...rest] = shuffle(rng, pp9SetOf(rng)); const J = PP9_JOB[j]; const a = pp9Food(rng, j, j); const told = rng() < 0.5 && !(j === 'heal' && rest.includes('thirst')) ? pick(rng, J.told) : null;
+const pp9Food = (rng, job, js) => (job === 'heal' && (js.includes('energy') || js.includes('thirst')) ? pick(rng, ['broccoli', 'greenbeans']) : job === 'muscles' && js.includes('energy') ? 'egg' : job === 'bones' && js.includes('thirst') ? 'yogurt' : pick(rng, PP9_OF_JOB[job]));
+function pp9Job(rng) { const js = shuffle(rng, pp9SetOf(rng)); const [j, ...rest] = js; const J = PP9_JOB[j]; const a = pp9Food(rng, j, js); const told = rng() < 0.5 && !(j === 'heal' && rest.includes('thirst')) ? pick(rng, J.told) : null;
   return pp9Ask(rng, { story: told ? told[0] : null, prompt: told ? 'Which one\'s big job helps with that?' : `Which one's big job is ${J.ask}?`, answer: a, key: `pp9 job ${j}`, across: acrossBanks('job', ['yesno', 'add'], [`job ${j}`]), explain: `${pp9The(a)} ${pp9Does(a)}. That is ${PP9_FOOD[a].many ? 'their' : 'its'} big job.`,
-    wrong: rest.map((x) => { const t = pp9Food(rng, x, j); return [t, pp9The(t), `${pp9Does(t)}, but ${told ? told[1] : J.want}.`]; }) }); }
+    wrong: rest.map((x) => { const t = pp9Food(rng, x, js); return [t, pp9The(t), `${pp9Does(t)}, but ${told ? told[1] : J.want}.`]; }) }); }
 // Which lunch does more big jobs? Which lunch does just one big job? Two lunches of one shape, a lunch of one kind and a lunch of more: the same
 // number of foods and the same foods said over again in both, so neither how much is on a tray nor a food seen twice tells which is which
 // (round one of pass PP; the one kind's lunch once always held a food twice, and the other never did). Most lunches hold two foods, once or taking turns;
@@ -51197,7 +51200,7 @@ function pp9Job(rng) { const [j, ...rest] = shuffle(rng, pp9SetOf(rng)); const J
 const PP9_MEALS = ['energy', 'muscles', 'bones', 'heal'];
 const PP9_SHAPES = [[0, 1], [0, 1, 0], [0, 1, 0, 1]]; const PP9_TWO = [['energy', 'muscles'], ['energy', 'bones'], ['energy', 'heal'], ['bones', 'heal']];
 const pp9Beside = (rng, js) => js.map((j) => (js.includes('energy') && j === 'muscles' ? 'egg' : js.includes('energy') && j === 'heal' ? pick(rng, PP9_OF_KIND.vegetable) : pick(rng, PP9_OF_JOB[j])));
-const pp9Lunches = (rng, j) => { const n = j === 'heal' && rng() < 0.5 ? pick(rng, [3, 4]) : 2; const shape = n === 2 ? pick(rng, PP9_SHAPES) : [0, 1, 2, 3].slice(0, n); const own = shuffle(rng, PP9_OF_JOB[j]).slice(0, n); const js = n === 2 ? shuffle(rng, pick(rng, PP9_TWO)) : shuffle(rng, PP9_MEALS).slice(0, n); const other = pp9Beside(rng, js);
+const pp9Lunches = (rng, j) => { const n = j === 'heal' && rng() < 0.5 ? pick(rng, [3, 4]) : 2; const shape = n === 2 ? pick(rng, PP9_SHAPES) : [0, 1, 2, 3].slice(0, n); const own = shuffle(rng, PP9_OF_JOB[j]).slice(0, n); const at = Math.floor(rng() * 4); const js = n === 2 ? shuffle(rng, pick(rng, PP9_TWO)) : [0, 1, 2, 3].slice(0, n).map((i) => PP9_MEALS[(at + i) % 4]); const other = pp9Beside(rng, js);
   return { own, js, same: `tray.${shape.map((i) => own[i]).join('.')}`, mixed: `tray.${shape.map((i) => other[i]).join('.')}` }; };
 const PP9_COUNT = { 2: 'two', 3: 'three', 4: 'four' }; const pp9Jobs = (js) => `does ${PP9_COUNT[js.length]} big jobs, ${pp9List(js.map((j) => PP9_JOB[j].ask))}`;
 const pp9Both = (two, j) => `the ${PP9_FOOD[two[0]].word} and the ${PP9_FOOD[two[1]].word} both ${PP9_JOB[j].many}`;
@@ -51208,7 +51211,7 @@ function pp9Lunch(rng) { const j = pick(rng, PP9_MEALS); const T = pp9Lunches(rn
 // those kinds and one food of a kind it lacks, none of them on the tray, so a child has to think of the jobs. When energy is the new job, a fruit or
 // the beans go on the tray and a vegetable or the egg on the tile, since a banana and beans give energy too. Keyed by the new job.
 function pp9Add(rng) { const [n, x, y] = shuffle(rng, PP9_MEALS); const has = [x, y].map((j) => (n !== 'energy' || j === 'bones' ? shuffle(rng, PP9_OF_JOB[j]).slice(0, 2) : j === 'heal' ? [pick(rng, PP9_OF_KIND.fruit), pick(rng, PP9_OF_KIND.vegetable)] : ['beans', 'egg'])); const a = pick(rng, PP9_OF_JOB[n]);
-  return pp9Ask(rng, { story: `Jolie's lunch has ${PP9_FOOD[has[0][0]].some} and ${PP9_FOOD[has[1][0]].some}.`, prompt: 'Which one adds a new big job?', show: `tray.${has[0][0]}.${has[1][0]}`, answer: a, key: `pp9 add ${n}`, across: acrossBanks('add', ['job', 'yesno'], [`job ${n}`]), explain: `${pp9The(a)} ${pp9Does(a)}, and that is a new big job.`,
+  return pp9Ask(rng, { story: `Jolie's lunch has ${PP9_FOOD[has[0][0]].some} and ${PP9_FOOD[has[1][0]].some}.`, prompt: 'Which one adds a new big job?', show: `tray.${has[0][0]}.${has[1][0]}`, answer: a, key: `pp9 add ${n}`, across: acrossBanks('add', ['job', 'yesno'], [`job ${n}`, ...(rng() < 0.5 ? ['job thirst'] : [])], [`job ${n}`]), explain: `${pp9The(a)} ${pp9Does(a)}, and that is a new big job.`,
     wrong: has.map(([on, too]) => [too, pp9The(too), `${pp9Does(too)}, but the ${PP9_FOOD[on].word} ${PP9_FOOD[on].many ? 'do' : 'does'} that job already.`]) }); }
 // Listen. Jolie dances and dances. How does her heart beat now? Which one makes her heart beat faster? What moving and resting do to a heart, heard
 // and seen, both ways round. Keyed by the way and what she does.

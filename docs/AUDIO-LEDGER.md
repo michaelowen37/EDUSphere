@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20468 clips, 2,706,764 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 371 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20468 clips, 2,706,779 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 371 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15909 | 1,691,023 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15909 | 1,691,038 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 16162 | 1,722,676 |
+| Pre-K to grade 2 | 16162 | 1,722,691 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -3372,7 +3372,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4537-7: [in a sweet, piping voice, delighted] My ice melts in the warm room, said Darcy. Nobody took it! [warmly] Now she knew where to keep her ice.
 - S4537-8: [slowly, warmly] We wonder, we try it, and we look!
 
-### Who shrank the basket? (S4547, babies-grow-up)
+### No room for Teddy (S4547, babies-grow-up)
 
 - S4547-1: [warmly] Zadie's new puppy, Scamp, was just as big as her teddy bear. [calmly] They sat side by side in one little basket, and there was room to spare.
 - S4547-2: [slowly] Weeks and weeks went by. [calmly] One morning Scamp climbed into the basket, and he filled it all up. [surprised] There was no room for Teddy at all!
@@ -3494,7 +3494,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### The floppy barn (S4592, tools-to-build-with)
 
 - S4592-1: [warmly] Lowell's toy horse needed a barn. [calmly] So Lowell took his crayon and drew a plan, a barn with a door and a little flag on top.
-- S4592-2: [calmly] He stood a sheet of paper up for the first wall, and he let go. [playful] Flop! [surprised] The wall bent over, right on top of the horse.
+- S4592-2: [calmly] He set a sheet of paper on its edge for the first wall. [playful] It leaned and it leaned, [surprised] and then it flopped right over on top of the horse!
 - S4592-3: [pause] [in a bright, breathy voice, puzzled] Why did it flop? asked Lowell. [calmly] He pinched the paper, and it bent in his fingers. Then he knocked on a cardboard box. [in a bright, breathy voice, delighted] Paper is too thin for a wall, he said, but this is strong!
 - S4592-4: [calmly] The box stood up well, but it had no door. [in a bright, breathy voice, curious] Can my scissors cut one? asked Lowell. [in a soft, crinkly voice, kindly] A box is too thick for child scissors, said Grandma, so a grown-up cuts it. [calmly] She cut the door.
 - S4592-5: [warmly] The flag was a job for Lowell. [calmly] With Grandma right beside him, he cut a flag out of red paper, snip, snip. [in a bright, breathy voice, proudly] Thin paper is just right for a flag! he said. [calmly] A piece of tape held it on top.
@@ -3565,7 +3565,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4627-4: [pause] [calmly] He pushed the ball out and carried in his water bottle. [playful] Then his tummy rumbled, and the dinosaur was no help. [calmly] Out it went, and Nana passed in a jam sandwich.
 - S4627-5: [calmly] The floor felt cold. [warmly] Out went the dump truck, and in came his warm, fuzzy sweater.
 - S4627-6: [calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Joaquin. Water, food and clothing!
-- S4627-7: [calmly] Nana pointed up, where the rain drummed on the roof. [in a soft, husky voice, delighted] And shelter! he said.
+- S4627-7: [calmly] Nana pointed up, where the rain was tapping on the roof. [in a soft, husky voice, delighted] And shelter! he said.
 - S4627-8: [in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Joaquin, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.
 - S4627-9: [slowly, warmly] A need is something we must have to live and grow. A toy is fun, but it is not a need.
 
@@ -3609,7 +3609,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4647-2: [in a warm, crackly voice, playful] This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.
 - S4647-3: [cheerful] Romilly was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!
 - S4647-4: [slowly] So she flopped down by the paper and looked again. [in a bright, bouncy voice, thoughtful] This big round shape is the rug, she said. This one has a chair on each side, so it is the table!
-- S4647-5: [calmly] But the star sat next to a little gap in the wall, and Romilly frowned at it.
+- S4647-5: [calmly] But the star sat next to a little gap in the wall, and Romilly stared at it.
 - S4647-6: [pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Romilly. The star is next to the door!
 - S4647-7: [cheerful] She ran to the door and looked next to it. [surprised] Her rain boots stood there, and two long ears poked out of one.
 - S4647-8: [in a bright, bouncy voice, delighted] There you are! said Romilly, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?

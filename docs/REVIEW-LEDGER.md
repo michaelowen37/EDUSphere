@@ -54,7 +54,7 @@ Reviewed to the full standard so far: 285 of 1746 items; first pass only (accura
 |  | PK3 | Very first steps | Tools help us look (`tools-help-us-look`) | 1 | Did my leaf grow? (S4517) | 0 | p3-tool-which, p3-tool-look, p3-tool-scale, p3-tool-told, p3-tool-yesno |
 |  | PK3 | Very first steps | Ask a question (`i-wonder-pk3`) | 1 | What is in the bag? (S4527) | 0 | p3-ask-which, p3-ask-word, p3-ask-answer, p3-ask-say, p3-ask-yesno |
 |  | PK3 | Very first steps | Try it and see (`try-it-and-see`) | 0 | Who took my ice? (S4537) | 0 | p3-tryit-after, p3-tryit-before, p3-tryit-how, p3-tryit-step, p3-tryit-yesno |
-|  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | Who shrank the basket? (S4547) | 0 | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
+|  | PK3 | Very first steps | Babies grow up (`babies-grow-up`) | 0 | No room for Teddy (S4547) | 0 | p3-grow-into, p3-grow-from, p3-grow-who, p3-grow-told, p3-grow-yesno |
 |  | PK3 | Very first steps | Care for a living thing (`care-for-a-living-thing`) | 0 | Vito's loudest song (S4557) | 0 | p3-care-need, p3-care-gentle, p3-care-which, p3-care-yesno, p3-care-told |
 |  | PK3 | Very first steps | Rocks, soil, sand and water (`rocks-soil-sand-water`) | 1 | The last tub (S4567) | 0 | p3-earth-which, p3-earth-touch, p3-earth-pour, p3-earth-wet, p3-earth-yesno |
 |  | PK3 | Very first steps | Care for the outdoors (`care-for-the-outdoors`) | 0 | Poor little nest (S4577) | 0 | p3-out-which, p3-out-where, p3-out-next, p3-out-yesno, p3-out-told |

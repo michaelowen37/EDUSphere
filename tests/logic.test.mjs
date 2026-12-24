@@ -11158,6 +11158,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     else if (q.visual && q.visual.kind === 'life') { if (!(typeof q.visual.show === 'string' && L.oo4Of(`life:${q.visual.show}`))) problems.push('a living thing the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'real') { const v = q.visual; if (!(Array.isArray(v.show) && v.show.length >= 1 && v.show.length <= 4 && new Set(v.show).size === v.show.length && v.show.every((t) => !!L.om4Of(`real:${t}`)))) problems.push('a real thing the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'things') { if (!(q.visual.name === 'block' && Number.isInteger(q.visual.count) && q.visual.count >= 1 && q.visual.count <= 10 && [undefined, 'big', 'little'].includes(q.visual.look))) problems.push('blocks out of range'); }
+    // A few things set about a tray (pass QQ, Zero to five's Are there still four?): each in its own place inside the tray's box.
+    else if (q.visual && q.visual.kind === 'spots') { const { at, box, thing } = q.visual; if (!(typeof thing === 'string' && thing && Array.isArray(at) && at.length >= 1 && at.length <= 10 && Array.isArray(box) && at.every((p) => Array.isArray(p) && p[0] >= 0 && p[0] < box[0] && p[1] >= 0 && p[1] < box[1]) && new Set(at.map(String)).size === at.length)) problems.push('things on a tray the screen cannot draw'); }
     else if (q.visual && !(q.visual.shaded >= 0 && q.visual.shaded <= q.visual.parts)) problems.push('visual out of range');
     // A face choice (pass MD) is one of the feelings FeelingFace draws (four, and since pass MN worried and embarrassed), and a
     // pair of faces shows two of them.

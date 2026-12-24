@@ -8042,6 +8042,63 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (begins to recognize familiar places within their school environment.), in part, since the lesson names five places a school has, the playground, the block area, the book corner, the sink and the cubbies, says what is in each and what we do there, shows each in two schools, and asks the child which place is which, which place her teacher asks Umi to go to, where Umi goes for what she needs, what we do in a place and where we do it, where she went first and where she is now, and yes or no about a place, with a turn of the child\'s own to walk around a place the child knows with a grown-up, while recognizing the places of the child\'s own school, by walking through it, is the child\'s own, which the app cannot see (EARMARKS E12).'],
     generators: ['p3-school-which', 'p3-school-go', 'p3-school-do', 'p3-school-told', 'p3-school-yesno'],
   },
+  // Do what I do (pass PP, engineer PC2; TEA's 2027 recommendations, PK3 IX.A.2, in part; the lead's brief, engineer PC2's words). In plain
+  // terms: to copy somebody, watch the whole move first and see where the hands go, say the two moves in order, and then do them. The same
+  // two moves the other way round are a different turn of the game, so the order counts as much as the moves. Two steps follows words a
+  // grown-up says and taps things in order, and Copy the pattern copies a row of things; here a child copies a body. Five moves, each the
+  // same on both sides of the body, so nobody has to tell left from right, and an arrow goes from the first move to the next one. A mix-up is
+  // only the game's, met kindly, and the turn asks each child to move the way that child's own body likes to move. Danika, a new name in the
+  // early years, plays with her mom (P311, on the first line). Line 17, the turn, shows no picture; every other line shows what it names,
+  // drawn by PP8Doit in src/ui.jsx.
+  {
+    id: 'move-in-order',
+    skill: 'My body',
+    order: 67,
+    requiresWhy: 'Do what I do shows every move, and how to do two of them in order, in its own lines, so it needs no lesson first.',
+    title: 'Do what I do',
+    tagline: 'Watch first, and then do!',
+    lesson: {
+      paragraphs: ['To copy a move, watch first, and look where the hands go. They can be way up in the air, far out to the sides, on top of your head or down by your shoes.',
+        'Two moves have an order, first one and then the other. Say the moves to yourself, and then do them in the same order.',
+        'If you mix up the order, that is all right! Watch one more time, and try again.'],
+      keyIdea: 'Watch first, and then do the same moves in the same order.',
+      example: { kind: 'doit', show: 'mom.up-toes', caption: 'First, Mom puts her arms up high. Then, she touches her toes.' },
+      // P311 paints Danika and her mom with their arms up high, on the first line, which names them (docs/ART-REQUESTS.md). Until it is
+      // painted, the line's drawing of the same move shows.
+      pictures: [{ serial: 'P311', alt: 'A small girl with honey-brown hair in two short bunches low at her neck and light brown skin in a coral-red t-shirt, standing on a round living room rug with both arms straight up high, looking up at her mom and laughing, her mom standing right beside her with both arms straight up high too, a woman with black hair in a round topknot and light brown skin in a lavender tunic top, both smiling', step: 0 }],
+      script: [
+        { say: 'Danika and her mom play a game, and it is called do what I do! Mom puts her arms up high, and then Danika copies her.', show: { kind: 'doit', show: 'mom.up+danika.up' } },
+        // The five moves, one a line, each told by where the hands go.
+        { say: 'Watch Mom first. Where do her hands go? Mom puts her arms up high, so her hands are way up in the air!', show: { kind: 'doit', show: 'mom.up' } },
+        { say: 'Now Mom holds her arms out wide. Her hands are far out to the sides, one hand on each side.', show: { kind: 'doit', show: 'mom.wide' } },
+        { say: 'Look, Mom puts her hands on her head! Her elbows stick out, and her hands are on top of her head.', show: { kind: 'doit', show: 'mom.head' } },
+        { say: 'Next, Mom gives herself a big hug. Her arms are wrapped around her.', show: { kind: 'doit', show: 'mom.hug' } },
+        { say: 'Down, down, down goes Mom! She bends, and she touches her toes, with her hands down by her shoes.', show: { kind: 'doit', show: 'mom.toes' } },
+        // The find kind, in its bank's own words.
+        { say: 'Listen. Mom says, touch your toes! Which picture shows Danika doing it? This one, because her hands are down by her shoes. The other picture shows her hands on top of her head.', show: { kind: 'doit', show: 'danika.toes+danika.head' } },
+        { say: 'Danika can do them all! She puts her arms up high, she holds her arms out wide, and she gives herself a big hug.', show: { kind: 'doit', show: 'danika.up+danika.wide+danika.hug' } },
+        // Two moves in order: watch to the end, say them, and then do them.
+        { say: 'Now Mom does two moves, one after the other. First, she puts her arms up high. Then, she touches her toes. We watch until Mom stops, and we say her moves. Up, and then toes!', show: { kind: 'doit', show: 'mom.up-toes' } },
+        // The now kind, before Danika's first move.
+        { say: 'Mom did two moves, and it is Danika\'s turn. What does Danika do now? She puts her arms up high, because that is what Mom did first!', show: { kind: 'doit', show: 'start.up-toes' } },
+        // The yes or no kind, a copy that is the same.
+        { say: 'Look, Danika does the same two moves, in the same order. Did Danika do what Mom did? Yes! Both rows are the same, first her arms up high, and then her hands on her toes.', show: { kind: 'doit', show: 'two.up-toes.up-toes' } },
+        // The told kind, both ways.
+        { say: 'Listen. First, Mom gives herself a big hug. Then, she puts her hands on her head. What does Mom do first? She gives herself a big hug, because that comes first! What does Mom do next? She puts her hands on her head.', show: { kind: 'doit', show: 'mom.hug-head' } },
+        // The order kind, both ways, its answers said whole.
+        { say: 'Here are two pictures of Danika, with an arrow from the first one to the next one. What does Danika do first? Arms out wide, because that is the first picture! What does Danika do next? Down to her toes, because that is the next picture.', show: { kind: 'doit', show: 'danika.wide-toes' } },
+        // The now kind again: Mom's two moves are done, and one of Danika's.
+        { say: 'Mom did two moves, and Danika did the first one. She held her arms out wide already. What does Danika do now? She puts her hands on her head, because that is what Mom did next!', show: { kind: 'doit', show: 'gap.wide-head' } },
+        // The yes or no kind, a copy in another order, and one with another move in it.
+        { say: 'Look at Mom, and then look at Danika. Did Danika do what Mom did? No, because Mom started with her arms up high, and Danika started with her hands on her toes. The moves are the same, but the order is not.', show: { kind: 'doit', show: 'two.up-toes.toes-up' } },
+        { say: 'Did Danika mix it up? Yes, and that is all right! Mom ended with a big hug, and Danika ended with her arms up high, so the last moves are not the same. They laugh, and Danika tries one more time.', show: { kind: 'doit', show: 'two.wide-hug.wide-up' } },
+        { say: 'Now you try, with your grown-up right beside you. Your grown-up does two moves, and you watch until the very end. Then you do them in the same order, any way your own body likes to move!', show: null },
+        { say: 'First watch, and then do! Now it is Danika\'s turn to go first. She puts her hands on her head, and then she gives herself a big hug.', show: { kind: 'doit', show: 'danika.head-hug' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.A.2 (follows and performs simple movement sequences with support.), in part, since the lesson teaches how to follow a sequence of two moves that a leader does, by watching until the end, seeing where the hands go, saying the two moves in order and doing them in the same order, over five moves, arms up high, arms out wide, hands on the head, a hug and a touch of the toes, and asks the child which picture shows a move, which move comes first and which comes next, what comes now in a copy, and yes or no about whether a copy is the same, with a turn of the child\'s own to copy a grown-up\'s two moves, while the child\'s own performing of the moves is the child\'s own, which the app cannot see (EARMARKS E12).'],
+    generators: ['p3-doit-find', 'p3-doit-told', 'p3-doit-order', 'p3-doit-now', 'p3-doit-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -13411,6 +13468,63 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.3 (engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.), in part, since the lesson says what a vote is, that each friend gets one vote, that the one with more votes wins, that everyone goes with it and that the other one can have a turn another day, over a class\'s votes on a book, a game and a snack, and asks the child which one won, how many votes each one got, what the class does after, which vote is fair, and yes or no, with a turn of the child\'s own to hold a vote with a grown-up, while the voting itself is a group\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-vote-won', 'p4-vote-count', 'p4-vote-after', 'p4-vote-fair', 'p4-vote-yesno'],
+  },
+  // One move, then the next (pass PP, engineer PC2; TEA's 2027 recommendations, PK4 IX.A.2, in part; the lead's brief, engineer PC2's words).
+  // In plain terms: a real job is made of moves, and each move gets the next one ready, so the job does not work when a move is missed or done
+  // too soon, and what happened tells which move was missed. Three jobs of three moves each: throw a ball (step, swing, let go), put on a coat
+  // (the hood on top, arms in, zip) and water a plant (fill the cup, walk slowly, pour). Plan it, build it, test it changes a thing that was
+  // built, and Three steps follows a grown-up's words; here the order comes from the job itself. Every miss is one a child can see (a ball by
+  // his feet, a coat upside down, water on the floor), each has just one move behind it, and none is called bad. The coat's first move is how
+  // the coat is held, since a coat with its zipper left shut could still go on over a head. Nothing here turns on left or right: the lines say
+  // his arms, and never which one. Tobias, a new name in the early years, throws to his dad (P312, on the first line). Line 17, the turn, shows
+  // no picture; every other line shows what it names, drawn by PP8Doit in src/ui.jsx.
+  {
+    id: 'one-move-then-the-next',
+    skill: 'My body',
+    order: 77,
+    requiresWhy: 'One move, then the next shows every move of its three jobs, and what happens without it, in its own lines, so it needs no lesson first.',
+    title: 'One move, then the next',
+    tagline: 'Each move gets the next one ready',
+    lesson: {
+      paragraphs: ['A job like throwing a ball is made of moves, one after the other. Each move gets the next one ready.',
+        'What if one move is missed? Then the job does not work, and we can look at what happened to find out which move it was.',
+        'Some moves need to be slow. When Tobias walks slowly to the plant, with two hands on the cup, the water stays in.'],
+      keyIdea: 'One move gets the next one ready, so we do the moves in order and do not miss one.',
+      example: { kind: 'doit', show: 'row.throw.123', caption: 'Tobias takes a step, he swings his arm, and then he lets go of the ball.' },
+      // P312 paints Tobias throwing the ball and his dad with his hands out for it, on the first line, which names them
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of Dad with the ball shows; line 3 shows that drawing too.
+      pictures: [{ serial: 'P312', alt: 'A small boy with sandy-brown hair in soft waves over his ears and tan skin in a tangerine-orange t-shirt, standing on the grass of a sunny backyard with one foot out in front and one arm stretched out in front of him, a big soft red ball in the air just past his hand, his dad standing close by with both hands out to catch it, a man with short dark brown hair, a dark brown beard and tan skin in a navy-blue polo shirt, both smiling', step: 0 }],
+      script: [
+        { say: 'Tobias has three jobs to do today. A job like throwing a ball to Dad is made of moves, and each move gets the next one ready!', show: { kind: 'doit', show: 'throw.done' } },
+        // The throw: its three moves, the throw that works, and the three that do not.
+        { say: 'A good throw has three moves, one after the other. First, Tobias takes a step, so his foot is far out in front. Next, he swings his arm, and last, he lets go of the ball.', show: { kind: 'doit', show: 'row.throw.123' } },
+        { say: 'Listen. Tobias takes a step, he swings his arm, and he lets go of the ball. What happens? The ball flies all the way to Dad!', show: { kind: 'doit', show: 'throw.done' } },
+        { say: 'Listen. Tobias takes a step, and he lets go of the ball, but he does not swing his arm. What happens? The ball drops down by his feet!', show: { kind: 'doit', show: 'throw.no.swing' } },
+        { say: 'Look at two more tries. Tobias does not take a step, so the ball goes only a little way. In the other one, he does not let go of the ball, so the ball stays in his hand!', show: { kind: 'doit', show: 'throw.no.step+throw.no.go' } },
+        // The coat.
+        { say: 'Now Tobias wants to go outside, so he needs his coat. First, he puts the hood on top. Next, he puts his arms in, and last, he zips up the coat.', show: { kind: 'doit', show: 'row.coat.123' } },
+        { say: 'Oh, what a funny coat! He does not put the hood on top, so the coat is upside down. Here he does not put his arms in, so the sleeves hang empty. When he does not zip up the coat, the coat flaps in the wind.', show: { kind: 'doit', show: 'coat.no.top+coat.no.arms+coat.no.zip' } },
+        // The missed kind, in its bank's own words.
+        { say: 'Look at the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
+        // The next kind, both ways.
+        { say: 'Listen. Tobias puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
+        { say: 'Listen. Tobias zips up the coat. What comes right before that? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
+        // The plant.
+        { say: 'The plant in the classroom needs water, and Tobias can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },
+        { say: 'Look what happens when a move is missed! He does not fill the cup, so no water comes out when he tips it over the pot. Here he does not walk slowly to the plant, so the water spills on the floor. The plant is still dry in the last one, because he does not pour the water.', show: { kind: 'doit', show: 'plant.no.fill+plant.no.walk+plant.no.pour' } },
+        // The two other jobs done right.
+        { say: 'Now look at two jobs with all three moves done. When the coat is zipped up and shut, the coat keeps him warm. When the water goes in the pot, the plant gets a drink!', show: { kind: 'doit', show: 'coat.done+plant.done' } },
+        // The time kind, each question over both of its pictures.
+        { say: 'Tobias swung his arm. Is it time to let go of the ball? Yes, because that comes next! Is it time to swing his arm? No! He did that already.', show: { kind: 'doit', show: 'throw.swing' } },
+        { say: 'The hood is on top. Is it time to zip up the coat? No! He did not put his arms in yet, and another move comes first. Is it time to put his arms in? Yes!', show: { kind: 'doit', show: 'coat.top' } },
+        // The row kind, both ways.
+        { say: 'Which row shows the moves in order? The top row, because he puts the hood on top, he puts his arms in, and then he zips up the coat. Which row is mixed up? The other row, because he lets go of the ball before he swings his arm.', show: { kind: 'doit', show: 'row.coat.123+row.throw.132' } },
+        { say: 'Now you try, with your grown-up right beside you. Put on your coat or your sweater, and say each move as you do it. Which move comes first? Do each one any way your own body likes to move!', show: null },
+        { say: 'Step, swing and let go! One move gets the next one ready, so we do the moves in order.', show: { kind: 'doit', show: 'row.throw.123' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.A.2 (performs a sequence of movements to perform tasks with control.), in part, since the lesson teaches that a task is a sequence of movements in which each one gets the next one ready, and that some of them are done slowly, over three tasks of three movements each, throwing a ball, putting on a coat and carrying a cup of water to a plant, and asks the child which move comes next or right before, what happens when a move is missed, which move was missed, which row of moves is in order or mixed up, and yes or no about whether it is time for a move, with a turn of the child\'s own to put on a coat or a sweater and say each move, while the child\'s own performing of the movements, with control, is the child\'s own, which the app cannot see (EARMARKS E13).'],
+    generators: ['p4-doit-next', 'p4-doit-oops', 'p4-doit-missed', 'p4-doit-row', 'p4-doit-time'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -49684,6 +49798,213 @@ Object.assign(GENERATORS, {
   'p4-basic-kind': (rng) => op2Kind4(rng), 'p4-basic-now': (rng) => op2Now4(rng), 'p4-basic-why': (rng) => op2Why4(rng), 'p4-basic-not': (rng) => op2Not4(rng), 'p4-basic-yesno': (rng) => op2YesNo4(rng),
   'p4-buy-which': (rng) => op2Which4(rng), 'p4-buy-who': (rng) => op2Who4(rng), 'p4-buy-what': (rng) => op2What4(rng), 'p4-buy-from': (rng) => op2From4(rng), 'p4-buy-yesno': (rng) => op2YesNo4b(rng),
 });
+// ---- Moves in order (pass PP, engineer PC2: Do what I do, pre-K 3, and One move, then the next, pre-K 4; TEA's 2027 recommendations, IX.A.2 at
+// both ages; the lead's brief, engineer PC2's words). In plain terms: five moves Danika copies from her mom, each known by where the hands
+// go; and three jobs Tobias does, three moves each, with what happens when they are all done and when one is missed. Every picture is a list
+// of pieces laid out here, joints and all, the screen (PP8Doit in src/ui.jsx) only drawing what the list says, and every answer is read from
+// the tables below, never written per question. A token names a picture: doit:mom.up is one move, doit:mom.up-toes is two in order with an
+// arrow between them, doit:two.up-toes.toes-up is Mom's two over Danika's, doit:gap.up-toes is Mom's two over Danika's first with an empty
+// box, doit:start.up-toes is Mom's two over two empty boxes, doit:throw.step is one move of a job, doit:throw.done and doit:throw.no.step are what happens, and doit:row.throw.132 is a job's three
+// moves in the order the digits say. A lesson line can set pictures together with a plus, side by side, or rows one under another. No
+// move is one-sided in a word: nothing asks for a left or a right.
+export const PP8_MOVES = {
+  up: { cap: 'Arms up high', cmd: 'put your arms up high', does: 'puts her arms up high', ing: 'putting her arms up high', look: 'hands way up in the air', noun: 'her arms up high' },
+  wide: { cap: 'Arms out wide', cmd: 'hold your arms out wide', does: 'holds her arms out wide', ing: 'holding her arms out wide', look: 'hands far out to the sides', noun: 'her arms out wide' },
+  head: { cap: 'Hands on her head', cmd: 'put your hands on your head', does: 'puts her hands on her head', ing: 'putting her hands on her head', look: 'hands on top of her head', noun: 'her hands on her head' },
+  hug: { cap: 'A big hug', cmd: 'give yourself a big hug', does: 'gives herself a big hug', ing: 'giving herself a big hug', look: 'arms wrapped around her', noun: 'a big hug' },
+  toes: { cap: 'Down to her toes', cmd: 'touch your toes', does: 'touches her toes', ing: 'touching her toes', look: 'hands down by her shoes', noun: 'her hands on her toes' },
+};
+export const PP8_MOVE_IDS = Object.keys(PP8_MOVES);
+// The three jobs. Each move: how it is said now (does), asked (base), named (ing) and already done (past), what a picture shows when it is
+// done (proof, by the miss where one thing is not to be seen after every miss), and what is said once it is done (now), over its own picture or
+// the one named (state). Without the move: what happens (no), and how a picture of that is named.
+export const PP8_JOBS = {
+  throw: { moves: [
+    { id: 'step', does: 'takes a step', base: 'take a step', ing: 'taking a step', past: 'took a step', now: 'Tobias took a step.', no: 'The ball goes only a little way', named: 'the ball only a little way from Tobias' },
+    { id: 'swing', does: 'swings his arm', base: 'swing his arm', ing: 'swinging his arm', past: 'swung his arm', now: 'Tobias swung his arm.', no: 'The ball drops down by his feet', named: 'the ball down by his feet' },
+    { id: 'go', does: 'lets go of the ball', base: 'let go of the ball', ing: 'letting go of the ball', past: 'let go of the ball', no: 'The ball stays in his hand', named: 'the ball still in his hand' }],
+  done: 'The ball flies all the way to Dad', named: 'Dad with the ball', proof: { step: 'his foot is far out in front', swing: 'his arm is out in front', go: 'the ball is not in his hand' }, mixed: ['132', '312', '321'] },
+  coat: { moves: [
+    { id: 'top', does: 'puts the hood on top', base: 'put the hood on top', ing: 'putting the hood on top', past: 'put the hood on top', now: 'The hood is on top.', no: 'The coat is upside down', named: 'the coat upside down' },
+    { id: 'arms', does: 'puts his arms in', base: 'put his arms in', ing: 'putting his arms in', past: 'put his arms in', now: 'His arms are in.', no: 'The sleeves hang empty', named: 'the sleeves hanging empty' },
+    { id: 'zip', does: 'zips up the coat', base: 'zip up the coat', ing: 'zipping up the coat', past: 'zipped up the coat', no: 'The coat flaps in the wind', named: 'the coat flapping in the wind' }],
+  done: 'The coat keeps him warm', named: 'the coat keeping him warm', proof: { top: 'the hood is at the top', arms: 'his hands come out of the sleeves', zip: 'the front of the coat is shut' }, mixed: ['132', '213', '231', '312', '321'] },
+  plant: { moves: [
+    { id: 'fill', does: 'fills the cup', base: 'fill the cup', ing: 'filling the cup', past: 'filled the cup', now: 'The cup is full of water.', no: 'No water comes out', named: 'the cup with no water coming out' },
+    { id: 'walk', does: 'walks slowly to the plant', base: 'walk slowly to the plant', ing: 'walking slowly to the plant', past: 'walked to the plant', now: 'Tobias is at the plant now.', state: 'plant.no.pour', no: 'The water spills on the floor', named: 'the water on the floor' },
+    { id: 'pour', does: 'pours the water', base: 'pour the water', ing: 'pouring the water', past: 'poured the water', no: 'The plant is still dry', named: 'the plant still dry' }],
+  done: 'The plant gets a drink', named: 'the plant getting a drink', proof: { fill: { 2: 'there is water on the floor', 3: 'the cup has water in it' }, walk: { 1: 'he is at the plant', 3: 'the floor is dry' }, pour: 'the cup is tipped over the pot' }, mixed: ['132', '213', '231', '312', '321'] },
+};
+export const PP8_JOB_IDS = Object.keys(PP8_JOBS);
+const pp8Is = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const pp8Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// Where the joints go, in a picture 100 wide and 100 tall whose floor is at 90: the head's middle, the shoulders' and the hips' middle, each
+// arm as shoulder, elbow and hand, and each leg as hip and foot. The five moves face us, but a touch of the toes, bent over, is seen from the side.
+const PP8_FRONT = { head: [50, 31], chest: [50, 47], hips: [50, 68], legs: [[[44, 68], [42, 90]], [[56, 68], [58, 90]]] };
+const PP8_SIDE = { side: true, head: [38, 26], chest: [38, 43], hips: [40, 62] };
+const pp8Both = (elbow, hand) => [[[40, 48], elbow, hand], [[60, 48], [100 - elbow[0], elbow[1]], [100 - hand[0], hand[1]]]];
+export const PP8_POSES = {
+  up: { ...PP8_FRONT, arms: pp8Both([33, 31], [35, 10]) },
+  wide: { ...PP8_FRONT, arms: pp8Both([27, 48], [11, 47]) },
+  head: { ...PP8_FRONT, arms: pp8Both([23, 38], [41, 20]) },
+  hug: { ...PP8_FRONT, arms: pp8Both([31, 62], [58, 55]) },
+  toes: { side: true, head: [27, 65], chest: [39, 55], hips: [61, 51], arms: [[[39, 56], [42, 70], [43, 85]], [[39, 56], [47, 70], [49, 86]]], legs: [[[61, 51], [57, 90]], [[61, 51], [62, 90]]] },
+  // Tobias throws, seen from the side: his feet apart after a step or together without one, his arm behind him or out in front.
+  back: { ...PP8_SIDE, arms: [[[38, 44], [24, 38], [18, 24]], [[38, 44], [48, 53], [58, 49]]], legs: [[[40, 62], [28, 90]], [[40, 62], [62, 90]]] },
+  front: { ...PP8_SIDE, arms: [[[38, 44], [31, 54], [24, 60]], [[38, 44], [54, 40], [67, 32]]], legs: [[[40, 62], [28, 90]], [[40, 62], [62, 90]]] },
+  nostep: { ...PP8_SIDE, arms: [[[38, 44], [31, 54], [27, 63]], [[38, 44], [54, 42], [67, 38]]], legs: [[[40, 62], [36, 90]], [[40, 62], [44, 90]]] },
+  // Tobias and the cup, two hands on it every time.
+  hold: { side: true, head: [30, 26], chest: [30, 43], hips: [31, 62], arms: [[[30, 44], [36, 59], [52, 55]], [[30, 44], [42, 61], [57, 60]]], legs: [[[31, 62], [27, 90]], [[31, 62], [36, 90]]] },
+  steps: { side: true, head: [30, 26], chest: [30, 43], hips: [31, 62], arms: [[[30, 44], [34, 58], [44, 51]], [[30, 44], [39, 61], [49, 57]]], legs: [[[31, 62], [23, 90]], [[31, 62], [40, 90]]] },
+};
+// One person in a move, stood in the cell whose left and top edges are x and y. Danika is smaller than her mom, her feet on the same floor.
+const pp8Body = (who, pose, x = 0, y = 0) => ({ what: 'body', who, pose, x, y, s: who === 'danika' ? 0.86 : 1 });
+const pp8Ball = (x, y, more = {}) => ({ what: 'ball', at: [x, y], ...more });
+// Each picture of a job. The throw's results are wider, with Dad at the far side.
+const pp8Coat = (o) => [{ what: 'coat', hood: 'top', arms: true, shut: true, wind: false, mark: null, ...o }];
+const PP8_SCENES = {
+  'throw.step': { back: 'yard', pieces: [pp8Body('tobias', 'back'), pp8Ball(17, 14), { what: 'mark', of: 'step', d: 'M30 98 Q45 94 57 97 M52 94 L58 97 L52 99.4' }] },
+  'throw.swing': { back: 'yard', pieces: [pp8Body('tobias', 'front'), pp8Ball(75, 24), { what: 'mark', of: 'swing', d: 'M22 8 Q42 -1 62 11 M54 11 L63 12 L60 4' }] },
+  'throw.go': { back: 'yard', pieces: [pp8Body('tobias', 'front'), pp8Ball(90, 18, { fly: true })] },
+  'throw.done': { back: 'yard', w: 130, pieces: [pp8Body('tobias', 'front'), { what: 'dad', ball: true }, pp8Ball(92, 43)] },
+  'throw.no.step': { back: 'yard', w: 130, pieces: [pp8Body('tobias', 'nostep'), { what: 'dad', ball: false }, pp8Ball(75, 82), { what: 'path', d: 'M74 42 Q80 56 76 71' }] },
+  'throw.no.swing': { back: 'yard', w: 130, pieces: [pp8Body('tobias', 'back'), { what: 'dad', ball: false }, pp8Ball(13, 82), { what: 'path', d: 'M14 35 L13 71' }] },
+  'throw.no.go': { back: 'yard', w: 130, pieces: [pp8Body('tobias', 'front'), { what: 'dad', ball: false }, pp8Ball(75, 24)] },
+  'coat.top': { back: 'room', pieces: pp8Coat({ arms: false, shut: false, mark: 'top' }) }, 'coat.arms': { back: 'room', pieces: pp8Coat({ shut: false, mark: 'arms' }) }, 'coat.zip': { back: 'room', pieces: pp8Coat({ mark: 'zip' }) },
+  'coat.done': { back: 'snow', pieces: pp8Coat({}) }, 'coat.no.top': { back: 'room', pieces: pp8Coat({ hood: 'bottom' }) }, 'coat.no.arms': { back: 'room', pieces: pp8Coat({ arms: false }) }, 'coat.no.zip': { back: 'snow', pieces: pp8Coat({ shut: false, wind: true }) },
+  'plant.fill': { back: 'room', pieces: [{ what: 'tap', at: [68, 33] }, pp8Body('tobias', 'hold'), { what: 'cup', at: [62, 57], tip: false, water: true }] },
+  'plant.walk': { back: 'room', pieces: [{ what: 'plant', at: [86, 90], perky: false }, pp8Body('tobias', 'steps'), { what: 'cup', at: [54, 54], tip: false, water: true }, { what: 'mark', of: 'steps', d: 'M14 97 L18 97 M23 97 L27 97 M32 97 L36 97 M41 97 L45 97' }] },
+  'plant.pour': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('tobias', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: true }, { what: 'stream', from: [73, 57], to: [79, 71] }] },
+  'plant.done': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: true }, pp8Body('tobias', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: true }, { what: 'stream', from: [73, 57], to: [79, 71] }] },
+  'plant.no.fill': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('tobias', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: false }] },
+  'plant.no.walk': { back: 'room', pieces: [{ what: 'puddle', at: [15, 95], r: 11 }, { what: 'puddle', at: [47, 95], r: 13 }, { what: 'plant', at: [84, 90], perky: false }, pp8Body('tobias', 'hold'), { what: 'cup', at: [62, 55], tip: true, water: false }, { what: 'drop', at: [75, 63] }] },
+  'plant.no.pour': { back: 'room', pieces: [{ what: 'plant', at: [84, 90], perky: false }, pp8Body('tobias', 'hold'), { what: 'cup', at: [62, 57], tip: false, water: true }] },
+};
+// The moves two letters or three digits name, or null when they are not ours.
+const pp8Pair = (p) => { const m = String(p).split('-'); return m.length === 2 && m[0] !== m[1] && m.every((x) => pp8Is(PP8_MOVES, x)) ? m : null; };
+const pp8Perm = (d) => (/^(?=.*1)(?=.*2)(?=.*3)[123]{3}$/.test(String(d)) ? String(d).split('').map(Number) : null);
+// One picture laid out: its width, its height, its dividing lines and its pieces, or null for a token the screen does not draw.
+const pp8One = (t) => { if (pp8Is(PP8_SCENES, t)) return { w: 100, h: 100, ...PP8_SCENES[t] }; const p = String(t).split('.');
+  const strip = (who, [a, b], y) => [pp8Body(who, a, 0, y), pp8Body(who, b, 100, y), { what: 'arrow', at: [100, y + 76] }];
+  if (['mom', 'danika'].includes(p[0]) && p.length === 2) { if (pp8Is(PP8_MOVES, p[1])) return { w: 100, h: 100, back: 'rug', pieces: [pp8Body(p[0], p[1])] }; const m = pp8Pair(p[1]); return m ? { w: 200, h: 100, back: 'rug', pieces: strip(p[0], m, 0) } : null; }
+  if (p[0] === 'two' && p.length === 3) { const [a, b] = [pp8Pair(p[1]), pp8Pair(p[2])]; return a && b ? { w: 200, h: 206, back: 'rug', two: true, pieces: [...strip('mom', a, 0), ...strip('danika', b, 106)] } : null; }
+  if (p[0] === 'gap' && p.length === 2) { const a = pp8Pair(p[1]); return a ? { w: 200, h: 206, back: 'rug', two: true, pieces: [...strip('mom', a, 0), pp8Body('danika', a[0], 0, 106), { what: 'blank', now: true, at: [150, 156] }, { what: 'arrow', at: [100, 182] }] } : null; }
+  if (p[0] === 'start' && p.length === 2) { const a = pp8Pair(p[1]); return a ? { w: 200, h: 206, back: 'rug', two: true, pieces: [...strip('mom', a, 0), { what: 'blank', now: true, at: [50, 156] }, { what: 'blank', now: false, at: [150, 156] }, { what: 'arrow', at: [100, 182] }] } : null; }
+  if (p[0] === 'row' && p.length === 3 && pp8Is(PP8_JOBS, p[1])) { const o = pp8Perm(p[2]); if (!o) return null; const parts = o.map((n) => PP8_SCENES[`${p[1]}.${PP8_JOBS[p[1]].moves[n - 1].id}`]);
+    return { w: 300, h: 100, back: parts[0].back, row: true, pieces: [...parts.map((s, i) => ({ what: 'cell', x: 100 * i, pieces: s.pieces })), { what: 'arrow', at: [100, 40] }, { what: 'arrow', at: [200, 40] }] }; }
+  return null; };
+// A token laid out: one picture, two or three side by side, or two or three rows one under another; null for one the screen does not draw.
+export const pp8Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp8One); if (parts.length > 3 || cells.some((c) => !c)) return null; const rows = cells.filter((c) => c.row).length; if (rows ? rows !== cells.length : cells.length > 1 && cells.some((c) => c.h > 100 || c.w > 130)) return null;
+  let at = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x: rows ? 0 : at, y: rows ? at : 0 }; at += rows ? c.h + 12 : c.w; return cell; });
+  return rows ? { w: 300, h: at - 12, rows: true, cells: out } : { w: at, h: cells[0].h, rows: false, cells: out }; };
+export const pp8Of = (c) => { const m = /^doit:([a-z0-9.+-]+)$/.exec(String(c)); return m && pp8Scene(m[1]) ? m[1] : null; };
+// A picture said in the lessons' own words (describeChoice, and a screen reader).
+const PP8_WHO = { mom: 'Mom', danika: 'Danika' };
+export const pp8Name = (t) => { const [k, a, b] = String(t).split('.'); const two = (p) => { const [x, y] = pp8Pair(p); return `${PP8_MOVES[x].ing}, and then ${PP8_MOVES[y].ing}`; };
+  if (!pp8One(t)) return undefined; if (pp8Is(PP8_WHO, k)) return `${PP8_WHO[k]} ${pp8Pair(a) ? two(a) : PP8_MOVES[a].ing}`;
+  if (k === 'two') return `Mom ${two(a)}, over Danika ${two(b)}`; if (k === 'gap') return `Mom ${two(a)}, over Danika ${PP8_MOVES[pp8Pair(a)[0]].ing}, and an empty box`; if (k === 'start') return `Mom ${two(a)}, over two empty boxes for Danika`;
+  if (k === 'row') { const m = pp8Perm(b).map((n) => PP8_JOBS[a].moves[n - 1].ing); return `a row with Tobias ${m[0]}, then ${m[1]}, and then ${m[2]}`; }
+  const J = PP8_JOBS[k]; if (a === 'done') return J.named; if (a === 'no') return J.moves.find((x) => x.id === b).named; return `Tobias ${J.moves.find((x) => x.id === a).ing}`; };
+export const pp8Said = (c) => { const tok = pp8Of(c); if (!tok) return null; const xs = tok.split('+').map(pp8Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word, every
+// one of which must be heard: a person and each move, each move of a row in order and the two moves of a mixed one that are the wrong way
+// round, and what happened.
+const PP8_HEARD = { up: 'up', wide: 'out wide', head: 'hands on her head|on top of her head', hug: 'hug', toes: 'toes', 'throw.step': 'step', 'throw.swing': 'sw[iu]ng', 'throw.go': 'lets? go', 'coat.top': 'hood', 'coat.arms': 'arms', 'coat.zip': 'zip', 'plant.fill': 'fill', 'plant.walk': 'walk', 'plant.pour': 'pour',
+  'throw.done': 'dad', 'throw.no.step': 'a little way', 'throw.no.swing': 'by his feet', 'throw.no.go': 'stays in his hand', 'coat.done': 'warm', 'coat.no.top': 'upside down', 'coat.no.arms': 'sleeves hang empty', 'coat.no.zip': 'flaps', 'plant.done': 'drink', 'plant.no.fill': 'no water', 'plant.no.walk': 'on the floor', 'plant.no.pour': 'still dry' };
+// The two moves of a mixed row that are the wrong way round, the later one first: the last two if they are, or else the first two.
+export const pp8Swap = (d) => { const o = pp8Perm(d); const at = (n) => o.indexOf(n); return at(3) < at(2) ? [3, 2] : at(2) < at(1) ? [2, 1] : null; };
+export const pp8Heard = (t) => { const [k, a, b] = String(t).split('.'); if (pp8Is(PP8_HEARD, t)) return [PP8_HEARD[t]]; if (pp8Is(PP8_WHO, k)) return [PP8_WHO[k], ...String(a).split('-').map((x) => PP8_HEARD[x])];
+  if (k === 'row') return (pp8Swap(b) || [1, 2, 3]).map((n) => PP8_HEARD[`${a}.${PP8_JOBS[a].moves[n - 1].id}`]); return ['Mom', 'Danika']; };
+export const pp8Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp8Of(`doit:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The banks of both lessons. Every reason after a wrong tap says what the tapped picture or word shows, in the lesson's own words, against
+// what this question asks. A question steps aside for a pair of moves or a miss another bank of the round has told (acrossBanks).
+const pp8T = (t) => `doit:${t}`;
+const pp8Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...(o.across || {}),
+  explain: o.explain, visual: o.show ? { kind: 'doit', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// Two moves in order and a third that is in neither place, any three of the five.
+const pp8Three = (rng) => shuffle(rng, PP8_MOVE_IDS).slice(0, 3);
+const PP8_BANKS3 = ['told', 'order', 'now', 'yesno'];
+// The two moves a question is about, the same fact in either order, so no round asks for a pair right after telling it.
+const pp8Fact = (a, b) => `moves ${[a, b].sort().join(' ')}`;
+const pp8Moves = (me, a, b, says = []) => acrossBanks(me, PP8_BANKS3.filter((x) => x !== me), [pp8Fact(a, b), ...says], [pp8Fact(a, b)]);
+// Listen. Mom says, touch your toes! Which picture shows Danika doing it? Three of the five, each right a third of the times it is shown.
+// Mom says the move half the time and does it the other half, told in words both ways. Keyed by the move and the way.
+function pp8Find(rng) { const [m, ...rest] = pp8Three(rng); const M = PP8_MOVES[m]; const say = rng() < 0.5;
+  return pp8Ask(rng, { story: say ? `Listen. Mom says, ${M.cmd}!` : `Listen. Mom ${M.does}.`, prompt: 'Which picture shows Danika doing it?', answer: pp8T(`danika.${m}`), key: `pp8 find ${m} ${say ? 'says' : 'does'}`, explain: `Danika ${M.does}, with her ${M.look}.`,
+    wrong: rest.map((x) => [pp8T(`danika.${x}`), 'This picture', `shows her ${PP8_MOVES[x].look}, and that is not what Mom ${say ? 'says' : 'does'}.`]) }); }
+// Listen. First, Mom gives herself a big hug. Then, she touches her toes. What does Mom do first, or next? Both moves are said, and both stand
+// below with a third, so hearing a move is not enough. Keyed by the two moves in order and the place asked for.
+function pp8Told(rng) { const [a, b, x] = pp8Three(rng); const first = rng() < 0.5; const [m, o] = first ? [a, b] : [b, a]; const [at, other] = first ? ['first', 'next'] : ['next', 'first'];
+  return pp8Ask(rng, { story: `Listen. First, Mom ${PP8_MOVES[a].does}. Then, she ${PP8_MOVES[b].does}.`, prompt: `What does Mom do ${at}?`, answer: pp8T(`mom.${m}`), key: `pp8 told ${a} ${b} ${at}`, across: pp8Moves('told', a, b), explain: `Mom ${PP8_MOVES[m].does}. That comes ${at}.`,
+    wrong: [[pp8T(`mom.${o}`), 'This picture', `shows what Mom does ${other}, and we want what she does ${at}.`], [pp8T(`mom.${x}`), 'This picture', `shows her ${PP8_MOVES[x].look}, and Mom does not do that here.`]] }); }
+// What does Danika do first, or next? Two pictures of her with an arrow from the first to the next, and three moves said in words below.
+function pp8Order(rng) { const [a, b, x] = pp8Three(rng); const first = rng() < 0.5; const [m, o] = first ? [a, b] : [b, a]; const [at, other] = first ? ['first', 'next'] : ['next', 'first']; const cap = (k) => PP8_MOVES[k].cap;
+  return pp8Ask(rng, { prompt: `What does Danika do ${at}?`, show: `danika.${a}-${b}`, answer: `${cap(m)}.`, key: `pp8 order ${a} ${b} ${at}`, across: pp8Moves('order', a, b), explain: `${cap(m)}. That is the ${at} picture.`,
+    wrong: [[`${cap(o)}.`, cap(o), `is what comes ${other}, and we want what comes ${at}.`], [`${cap(x)}.`, cap(x), 'is not in the pictures of Danika.']] }); }
+// Mom did two moves. What does Danika do now? Mom's two stand over two empty boxes, so Danika starts with the first one, or over Danika's first
+// and one empty box, so she does the next one, each half the time: a child who always taps Mom's first move, or always her last, is right half
+// the time at most. Keyed by the two moves in order and how many are done.
+function pp8Now(rng) { const [a, b, x] = pp8Three(rng); const begun = rng() < 0.5; const [m, o] = begun ? [b, a] : [a, b];
+  return pp8Ask(rng, { story: begun ? 'Mom did two moves, and Danika did the first one.' : 'Mom did two moves, and it is Danika\'s turn.', prompt: 'What does Danika do now?', show: `${begun ? 'gap' : 'start'}.${a}-${b}`, answer: pp8T(`danika.${m}`), key: `pp8 now ${a} ${b} ${begun ? 1 : 0}`, across: pp8Moves('now', a, b), explain: `Danika ${PP8_MOVES[m].does}. Mom did that one ${begun ? 'next, so Danika does it now' : 'first, so Danika starts with it'}.`,
+    wrong: [[pp8T(`danika.${o}`), 'This picture', begun ? 'shows what Danika did already.' : 'shows what Mom did next, and we want what she did first.'], [pp8T(`danika.${x}`), 'This picture', `shows her ${PP8_MOVES[x].look}, and Mom did not do that one.`]] }); }
+// One yes or no from its set: a question picked, a picture picked, the answer worked out from the two (the first question is Yes over the
+// set's yes picture, the second over its no picture), so every question and every picture is Yes half the time.
+const pp8YesNo = (rng, r, across) => { const first = rng() < 0.5; const onYes = rng() < 0.5; const yes = first === onYes; const show = onYes ? r.yes : r.no;
+  return pp8Ask(rng, { story: r.story || null, prompt: first ? r.a : r.b, show, yes, key: `${r.key} ${first ? 'a' : 'b'} ${show}`, across, explain: `${yes ? 'Yes' : 'No'}. ${onYes ? r.sayYes : r.sayNo}`, why: (first ? r.whyA : r.whyB)[yes ? 0 : 1] }); };
+// Did Danika do what Mom did? Did Danika mix it up? Mom's two over Danika's two. When they are not the same, half the time the same two moves
+// trade places, and the other half the first or the last one is another move, so a child must look at both places and at both rows.
+function pp8YesNo3(rng) { const [a, b, x] = pp8Three(rng); const how = pick(rng, ['order', 'order', 'first', 'last']); const q = how === 'order' ? [b, a] : how === 'first' ? [x, b] : [a, x]; const end = how === 'last'; const [m, d] = end ? [b, q[1]] : [a, q[0]];
+  const off = how === 'order' ? 'the order is not the same' : `the ${how} moves are not the same`; const did = `Mom ${end ? 'ended' : 'started'} with ${PP8_MOVES[m].noun}, and Danika ${end ? 'ended' : 'started'} with ${PP8_MOVES[d].noun}.`;
+  return pp8YesNo(rng, { key: 'pp8 copy', a: 'Did Danika do what Mom did?', b: 'Did Danika mix it up?', yes: `two.${a}-${b}.${a}-${b}`, no: `two.${a}-${b}.${q.join('-')}`, sayYes: 'Danika did the same moves in the same order.', sayNo: how === 'order' ? `${did} The moves are the same, but the order is not.` : did,
+    whyA: ['would mean Danika did not do what Mom did, but both rows are the same.', `would mean Danika did what Mom did, but ${off}.`], whyB: [`would mean Danika did not mix it up, but ${off}.`, 'would mean Danika mixed it up, but both rows are the same.'] }, pp8Moves('yesno', a, b, [pp8Fact(...q)])); }
+
+// Tobias's three jobs. Which two of a job's moves a question tells apart (the first and the second, or the second and the last) is one fact,
+// and which miss brings which result is another.
+const pp8Move = (j, n) => PP8_JOBS[j].moves[n - 1]; const pp8Join = (j, ns) => ns.map((n) => `job ${j} ${n}`);
+const pp8Jobs = (me, j, n) => acrossBanks(me, ['next', 'row', 'time'].filter((x) => x !== me), pp8Join(j, [n]));
+// Listen. Tobias swings his arm. What comes next, or right before that? The job's three moves stand below. The answer is picked first, so each
+// place in the job is right a third of the time, and the move that was heard is never right. Keyed by the move heard and the way asked.
+function pp8Next(rng) { const j = pick(rng, PP8_JOB_IDS); const n = 1 + Math.floor(rng() * 3); const after = n === 3 || (n === 2 && rng() < 0.5); const h = after ? n - 1 : n + 1; const M = (k) => pp8Move(j, k); const x = 6 - n - h; const way = after ? 'after' : 'before';
+  return pp8Ask(rng, { story: `Listen. Tobias ${M(h).does}.`, prompt: after ? 'What comes next?' : 'What comes right before that?', answer: pp8T(`${j}.${M(n).id}`), key: `pp8 next ${j} ${h} ${way}`, across: pp8Jobs('next', j, Math.min(n, h)), explain: `He ${M(n).does}. That comes ${after ? 'next' : 'right before'}.`,
+    wrong: [[pp8T(`${j}.${M(h).id}`), pp8Cap(M(h).ing), `is the move we heard, but we want the one right ${way} it.`],
+      [pp8T(`${j}.${M(x).id}`), pp8Cap(M(x).ing), h === 2 ? `comes ${after ? 'before' : 'after'} that move, but we want the one ${way} it.` : x === 3 ? 'comes last, and another move comes before it.' : 'comes first, and another move comes after it.']] }); }
+// What he does, told in one sentence, all three moves or two and the one he misses, which is said last. With no water in it the cup is only tipped.
+const pp8Tale = (j, miss) => { const says = [1, 2, 3].filter((n) => n !== miss).map((n) => (j === 'plant' && miss === 1 && n === 3 ? 'tips the cup' : pp8Move(j, n).does));
+  return miss ? `Tobias ${says[0]}, and he ${says[1]}, but he does not ${pp8Move(j, miss).base}.` : `Tobias ${says[0]}, he ${says[1]}, and he ${says[2]}.`; };
+const pp8Result = (j, miss) => (miss ? `${j}.no.${pp8Move(j, miss).id}` : `${j}.done`);
+const pp8Misses = (me, j, miss) => acrossBanks(me, [me === 'oops' ? 'missed' : 'oops'], miss ? [`miss ${j} ${miss}`] : [`all ${j}`]);
+// Listen. Tobias takes a step, and he lets go of the ball, but he does not swing his arm. What happens? What comes of all three moves (0) or of
+// one missed, the four of a job equally often, with two of the job's other results below. Keyed by the job and the miss.
+function pp8Oops(rng) { const j = pick(rng, PP8_JOB_IDS); const [miss, ...rest] = shuffle(rng, [0, 1, 2, 3]).slice(0, 3);
+  const what = miss ? pp8Move(j, miss).no : PP8_JOBS[j].done;
+  return pp8Ask(rng, { story: `Listen. ${pp8Tale(j, miss)}`, prompt: 'What happens?', answer: pp8T(pp8Result(j, miss)), key: `pp8 oops ${j} ${miss}`, across: pp8Misses('oops', j, miss), explain: `${what}, because he ${miss ? `did not ${pp8Move(j, miss).base}` : 'did all three moves'}.`,
+    wrong: rest.map((x) => [pp8T(pp8Result(j, x)), 'This one', x ? `comes when he does not ${pp8Move(j, x).base}, but here he did.` : 'comes when he does all three moves, but here he missed one.']) }); }
+// Which move did he miss? The picture shows what happened, and the job's three moves stand below, each right a third of the time. A move that
+// was done left something to see, and the reason after a wrong tap points at it. Keyed by the job and the miss.
+const pp8Proof = (j, miss, n) => { const p = PP8_JOBS[j].proof[pp8Move(j, n).id]; return typeof p === 'string' ? p : p[miss]; };
+function pp8Missed(rng) { const j = pick(rng, PP8_JOB_IDS); const miss = 1 + Math.floor(rng() * 3); const M = pp8Move(j, miss); const it = { throw: 'the throw', coat: 'the coat', plant: 'the plant' }[j];
+  return pp8Ask(rng, { story: `Look at ${it}.`, prompt: 'Which move did he miss?', show: pp8Result(j, miss), answer: pp8T(`${j}.${M.id}`), key: `pp8 missed ${j} ${miss}`, across: pp8Misses('missed', j, miss), explain: `He did not ${M.base}, so ${M.no.charAt(0).toLowerCase()}${M.no.slice(1)}.`,
+    wrong: [1, 2, 3].filter((n) => n !== miss).map((n) => [pp8T(`${j}.${pp8Move(j, n).id}`), pp8Cap(pp8Move(j, n).ing), `is done, because ${pp8Proof(j, miss, n)}.`]) }); }
+// Which row shows the moves in order? Which row is mixed up? One row of each job. Asked the first way one row is in order and two are not, and
+// asked the second way one is not and two are, so neither kind of row is right every time. A mixed row begins with the right move half the time,
+// so its first picture alone never tells. A throw's mixed rows always let go before the arm swings, since a step taken after the arm swings
+// can still be a throw. Keyed by the job and the way asked.
+const pp8Mixed = (rng, j) => (rng() < 0.5 ? '132' : pick(rng, PP8_JOBS[j].mixed.filter((d) => d !== '132')));
+const pp8Wrong = (j, d) => { const [late, early] = pp8Swap(d); return `he ${pp8Move(j, late).does} before he ${pp8Move(j, early).does}`; };
+function pp8Row(rng) { const good = rng() < 0.5; const [j, ...rest] = shuffle(rng, PP8_JOB_IDS); const ok = (x) => (x === j) === good; const rows = Object.fromEntries([j, ...rest].map((x) => [x, ok(x) ? '123' : pp8Mixed(rng, x)])); const tok = (x) => pp8T(`row.${x}.${rows[x]}`); const M = (n) => pp8Move(j, n).does;
+  return pp8Ask(rng, { prompt: good ? 'Which row shows the moves in order?' : 'Which row is mixed up?', answer: tok(j), key: `pp8 row ${j} ${good ? 'order' : 'mixed'}`, across: acrossBanks('row', ['next', 'time'], pp8Join(j, [1, 2])), explain: good ? `He ${M(1)}, he ${M(2)}, and then he ${M(3)}.` : `This row is mixed up, because ${pp8Wrong(j, rows[j])}.`,
+    wrong: rest.map((x) => [tok(x), 'This row', ok(x) ? 'is in order, and each move gets the next one ready.' : `is mixed up, because ${pp8Wrong(x, rows[x])}.`]) }); }
+// Is it time to put his arms in? A picture after the first move or the second, and a question about the second or the last. Each question is
+// Yes over one of its two pictures and No over the other, and so is each picture under its two questions, so neither one alone is enough.
+function pp8Time(rng) { const j = pick(rng, PP8_JOB_IDS); const did = rng() < 0.5 ? 1 : 2; const n = rng() < 0.5 ? 2 : 3; const M = pp8Move(j, n); const D = pp8Move(j, did); const yes = n === did + 1;
+  return pp8Ask(rng, { story: D.now, prompt: `Is it time to ${M.base}?`, show: D.state || `${j}.${D.id}`, yes, key: `pp8 time ${j} ${did} ${n}`, across: acrossBanks('time', ['next', 'row'], pp8Join(j, [n - 1]), pp8Join(j, [1, 2])),
+    explain: yes ? `Yes. ${pp8Cap(M.ing)} comes right after ${D.ing}.` : n === did ? `No. He ${M.past} already.` : `No. He did not ${pp8Move(j, 2).base} yet.`,
+    why: yes ? `would mean it is not time to ${M.base}, but that comes next.` : `would mean it is time to ${M.base}, but ${n === did ? 'he did that already' : 'another move comes first'}.` }); }
+Object.assign(GENERATORS, {
+  'p3-doit-find': (rng) => pp8Find(rng), 'p3-doit-told': (rng) => pp8Told(rng), 'p3-doit-order': (rng) => pp8Order(rng), 'p3-doit-now': (rng) => pp8Now(rng), 'p3-doit-yesno': (rng) => pp8YesNo3(rng),
+  'p4-doit-next': (rng) => pp8Next(rng), 'p4-doit-oops': (rng) => pp8Oops(rng), 'p4-doit-missed': (rng) => pp8Missed(rng), 'p4-doit-row': (rng) => pp8Row(rng), 'p4-doit-time': (rng) => pp8Time(rng),
+});
 // ---- Grade 6 world cultures, grade 7 Texas history and grade 9 world geography generators.
 const COUNTRY_CONTINENT = [['Brazil', 'South America'], ['Argentina', 'South America'], ['Peru', 'South America'], ['Nigeria', 'Africa'], ['Kenya', 'Africa'], ['Egypt', 'Africa'], ['South Africa', 'Africa'], ['Japan', 'Asia'], ['India', 'Asia'], ['China', 'Asia'], ['Vietnam', 'Asia'], ['France', 'Europe'], ['Germany', 'Europe'], ['Italy', 'Europe'], ['Spain', 'Europe'], ['Canada', 'North America'], ['Mexico', 'North America'], ['Australia', 'Australia']];
 const CONTINENTS7 = ['Africa', 'Antarctica', 'Asia', 'Australia', 'Europe', 'North America', 'South America'];
@@ -55555,6 +55876,9 @@ export function describeChoice(choice, q = null) {
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;
+  // Danika or her mom in a move, Tobias in a move of a job, or what happened (pass PP, engineer PC2: Do what I do and One move, then the next),
+  // said as its lines say it (pp8Said): Danika touching her toes, the ball down by his feet.
+  const doitSaid = pp8Said(raw); if (doitSaid) return doitSaid;
   // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
   // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;

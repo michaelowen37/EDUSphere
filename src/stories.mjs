@@ -14822,6 +14822,10 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Pass PP (engineer PC2): Do what I do's two moves in order, big and easy to color; and the three jobs of One move, then the next, each by its
+  // own thing, the cup and the plant, the ball and the coat.
+  'move-in-order': ['D430', 'A small girl with two low bunches of hair and her mom with a round topknot, both with their arms straight up high, and an arrow from them to the same girl and her mom touching their toes, drawn as an outline to color'],
+  'one-move-then-the-next': ['D431', 'A cup of water tipped over a flower pot with one big flower in it, a soft ball beside the pot and a coat with a hood hanging on a hook above them, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

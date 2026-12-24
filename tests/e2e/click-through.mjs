@@ -436,6 +436,9 @@ ok('a question opens over the page rather than pushing it down', t.includes('For
   await page.evaluate(() => { const ov = document.querySelector('.edu-sheet'); if (ov) { ov.setAttribute('style', ov.getAttribute('data-was-style')); ov.removeAttribute('data-was-style'); } });
   await page.setViewportSize(wasVp); await page.waitForTimeout(300);
   ok('scrolled to its end, no word or button of the open sheet lies under the chip in its last ten seconds, read at 375 by 667 where the sheet is taller than the screen (round one\'s screen read, pass NK; the sheet with its own 24 pixels at its foot, planted, caught)', tall && under.length === 0 && plantFoot === true, { tall, under, plantFoot });
+  // The page takes a pointer's move as a touch at most once in 1.5 seconds (move, in ui.jsx), and the tap that opened this sheet is a move
+  // too, so the wait comes first: on a quick run the moves below came inside those 1.5 seconds and were passed over (pass PP's screen read).
+  await page.waitForTimeout(1600);
   await page.mouse.move(5, 5); await page.mouse.move(9, 9); await page.waitForTimeout(1300);
   const touched = await look();
   ok('a touch puts the chip back to the whole minute, hidden again while the sheet is open (pass NK)', touched.chip === '0', touched); }

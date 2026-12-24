@@ -1444,7 +1444,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.6B', text: 'Identify three-dimensional solids, including cylinders, cones, spheres, and cubes, in the real world.', moduleIds: ['solids'] },
       { framework: 'TEKS', code: 'K.6C', text: 'Identify two-dimensional components of three-dimensional objects.', moduleIds: ['solids'] },
       { framework: 'TEKS', code: 'K.6D', text: 'Identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably.', moduleIds: ['shapes'] },
-      { framework: 'TEKS', code: 'K.6E', text: 'Classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size.', moduleIds: ['shapes'] },
+      { framework: 'TEKS', code: 'K.6E', text: 'Classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size.', moduleIds: ['shapes', 'solids'] },
       { framework: 'TEKS', code: 'K.6F', text: 'Create two-dimensional shapes using a variety of materials and drawings.', moduleIds: ['tracing-shapes'] },
       { framework: 'TEKS', code: 'K.7A', text: 'Give an example of a measurable attribute of a given object, including length, capacity, and weight.', moduleIds: ['longer-and-heavier'] },
       { framework: 'TEKS', code: 'K.7B', text: 'Compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference.', moduleIds: ['longer-and-heavier'] },
@@ -1470,7 +1470,7 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: '1.MD.C.4', text: 'Organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another.', moduleIds: ['picture-graphs-k'] },   // Common Core places graphs in grade 1 (pass KL)
       { framework: 'CCSS', code: 'K.G.A.2', text: 'Correctly name shapes regardless of their orientations or overall size.', moduleIds: ['shapes', 'tracing-shapes'] },
       { framework: 'CCSS', code: 'K.G.A.3', text: 'Identify shapes as two-dimensional or three-dimensional.', moduleIds: ['solids'] },
-      { framework: 'CCSS', code: 'K.G.B.4', text: 'Analyze and compare two- and three-dimensional shapes, describing their similarities and differences.', moduleIds: ['shapes'] },
+      { framework: 'CCSS', code: 'K.G.B.4', text: 'Analyze and compare two- and three-dimensional shapes, describing their similarities and differences.', moduleIds: ['shapes', 'solids'] },
     ],
   },
   {

@@ -11195,9 +11195,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     const shapeOf = (c) => String(c).replace(/^shape:/, '').split('#')[0].split('~')[0];
     if (genId === 'ks-name' && q.answer !== q.visual.name) problems.push('named the wrong shape');
     if (genId === 'ks-tap' && shapeOf(q.answer) !== q.prompt.match(/Tap the (\w+)/)[1]) problems.push('tapped the wrong shape');
-    if (genId === 'ks-sides' && Number(q.answer) !== SIDES[q.visual.name]) problems.push('side count wrong');
+    if (genId === 'ks-sides' && Number(q.answer) !== SIDES[q.visual.name]) problems.push('side count wrong');   // a circle's zero too since pass QQ
     if (genId === 'ks-odd-one-out') { const names = q.choices.map(shapeOf); const odd = names.find((n) => names.filter((x) => x === n).length === 1); if (shapeOf(q.answer) !== odd) problems.push('odd one out wrong'); }
-    if (genId === 'ks-corners' && q.answer !== (SIDES[q.visual.name] > 0 ? 'Yes' : 'No')) problems.push('corners yes/no wrong');
+    if (genId === 'ks-corners' && (!/^\d$/.test(q.answer) || Number(q.answer) !== SIDES[q.visual.name])) problems.push('corner count wrong');   // counted, zero, three or four, since pass QQ (yes or no before)
     if (q.visual && q.visual.kind === 'shape' && !SIDES.hasOwnProperty(q.visual.name)) problems.push('unknown shape');
     // Grade 1 geometry (pass KY), re-derived from tables the generators do not share. A look after a tilde never changes a shape.
     const VERTICES = { circle: 0, triangle: 3, square: 4, rectangle: 4, rhombus: 4, hexagon: 6 };
@@ -12684,7 +12684,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
   // A bank whose answer leans to one place (round two's code check, pass MM): 70 percent of the time with two choices, or 55
   // with three or more, lets a child who always taps that place pass most rounds. Those found wait by name for their course's
   // review (EARMARKS A31), and the list only falls.
-  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'kd-rolls', 'so1-special', 'h1-fair-yes-no', 'ks-corners', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'ko-how-many-groups', 'eq1-meaning', 'rw-count-words'];
+  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'kd-rolls', 'so1-special', 'h1-fair-yes-no', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'ko-how-many-groups', 'eq1-meaning', 'rw-count-words'];
   const newLean = leaning.filter((g) => !LEANING_WAITING.includes(g)); const leanGone = LEANING_WAITING.filter((g) => !leaning.includes(g));
   ok(`no choice bank leans to one place, 70 percent of the time with two choices or 55 with more, but the ${LEANING_WAITING.length} that wait for their course's review; the list only falls`, newLean.length === 0 && leanGone.length === 0, `leaning, not listed: ${newLean.join(', ')}; listed, no longer leaning: ${leanGone.join(', ')}`);
   const unlisted = same.filter((g) => !SAME_KEPT[g] && !SAME_WAITING.includes(g)); const stale = [...Object.keys(SAME_KEPT), ...SAME_WAITING].filter((g) => !same.includes(g));

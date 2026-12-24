@@ -8157,10 +8157,11 @@ function PREK3_MODULES() { return [
   },
   // Look at our friends' art (pass PP, engineer PA3; TEA's 2027 recommendations, PK3 VIII.A.3, in part). In plain terms: how to look at a
   // picture somebody else made. The eyes start on one side and go slowly to the other, so they find what they missed at first; a finger points
-  // near the art and never touches it; and a child says one thing he or she sees. The art is always a friend's, so no famous picture, holiday or
+  // near the art and never touches it; a thing that covers some of another was painted after it, so a child can see what the friend painted first
+  // and last (the lead's one more idea, round one); and a child says one thing he or she sees. The art is always a friend's, so no famous picture, holiday or
   // flag stands in it, and nobody's art is called good or bad. It leaves asking the artist to pre-K 4's Ask about the art, and what a picture
   // is about and how it makes us feel to kindergarten's What a picture says. The eight pictures and the eight things in them stand in the PP3
-  // block (PP3_PICTURES, PP3_THINGS), and every answer is read from them. The child's own curiosity and attention, which the app cannot see,
+  // block (PP3_PICTURES, PP3_LAYERS, PP3_THINGS), and every answer is read from them. The child's own curiosity and attention, which the app cannot see,
   // wait (EARMARKS E12), and the turn asks for them. Thandi, a name no early-years lesson has, looks with her teacher in the painting, P299, on
   // the first line. Line 17, the turn, shows no picture; every other line shows what it names, drawn by PP3Look (kind friendart) in src/ui.jsx.
   {
@@ -8173,6 +8174,7 @@ function PREK3_MODULES() { return [
     lesson: {
       paragraphs: ['Art is something a person makes, like a painting or a drawing. When a friend makes art, we can look at it.',
         'Start on one side of the picture, and let your eyes go slowly to the other side. They will find things they missed at first!',
+        'Look closely, too. When one thing covers some of another, our friend painted the one on top last.',
         'Point near the art with one finger, and leave a space. A touch could smudge wet paint. Then say one thing you see.'],
       keyIdea: 'Look slowly from one side to the other, point near the art, and say one thing you see.',
       example: { kind: 'friendart', show: 'tree-house', caption: 'Start at the tree. Go slowly to the other side, and there is the house!' },
@@ -8182,20 +8184,21 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Thandi\'s friend made some art, and now it is up on the wall! Art is something a person makes. Thandi and her teacher come to see it. It has a sun and a boat.', show: { kind: 'friendart', show: 'sun-boat' } },
         { say: 'How do we look at art? We look slowly, from one side to the other. Start on this side, and see the sun. Now let your eyes go slowly, slowly, to the other side. There is the boat!', show: { kind: 'friendart', show: 'sun-boat' } },
-        // The see kind and the else kind, each with its answer next.
-        { say: 'Another friend made this one. What do you see in this picture? There is a fish in this picture! Look on the other side, too. There is a cat.', show: { kind: 'friendart', show: 'fish-cat' } },
+        // The else kind, with its answer next.
         { say: 'Thandi sees the tree first. Then she looks slowly to the other side. What else does she see? The house! The tree is what Thandi saw first, and her eyes found the house next.', show: { kind: 'friendart', show: 'tree-house' } },
         { say: 'If we stop too soon, we miss something. Thandi sees the flower first. What else does she see? The kite is on the other side!', show: { kind: 'friendart', show: 'flower-kite' } },
-        // The which kind.
-        { say: 'Now listen. Thandi says, I see a boat! Which picture is she looking at? This picture has a boat, next to a fish. That one has a cat and a tree, and no boat.', show: { kind: 'friendart', show: 'row.boat-fish.cat-tree' } },
-        { say: 'Thandi says, I see a flower! Which picture is she looking at? This one, because it has a house and a flower. The other picture has a kite and a sun, so it is not that one.', show: { kind: 'friendart', show: 'row.house-flower.kite-sun' } },
+        // The which kind. Two things are said and each other picture has only one of them, so a child looks at both sides of all three.
+        { say: 'Now listen. Thandi says, I see a boat and a fish! Which picture is she looking at? This picture has a boat and a fish. The first one has a sun and a boat, and no fish. The last one has a fish and a cat, and no boat.', show: { kind: 'friendart', show: 'row.sun-boat.boat-fish.fish-cat' } },
+        { say: 'Thandi says, I see a house and a tree! Which picture is she looking at? This one, because it has a tree and a house. The other two have just one of them, a house next to a flower, and a cat next to a tree.', show: { kind: 'friendart', show: 'row.tree-house.house-flower.cat-tree' } },
+        // The last kind: paint on top came last, asked both ways.
+        { say: 'Look closely! The cat covers some of this house. What did our friend paint last? The cat! It is on top, so our friend painted it last. What did our friend paint first? The house! It is covered a little, so our friend painted it first.', show: { kind: 'friendart', show: 'over-cat-house' } },
+        { say: 'Paint that is on top came last. This house is on top of a tree, this tree is on top of a kite, and this kite is on top of a cat. So we can see what our friend painted first, and what came next!', show: { kind: 'friendart', show: 'row.over-house-tree.over-tree-kite.over-kite-cat' } },
         { say: 'Our friends drew these things. Say each one with me! A sun, a boat, a fish and a cat.', show: { kind: 'friendart', show: 'row.sun.boat.fish.cat' } },
         { say: 'And here are a tree, a house, a flower and a kite.', show: { kind: 'friendart', show: 'row.tree.house.flower.kite' } },
         // The hand kind, each of its four ways of asking.
         { say: 'We can show what we see by pointing near the art. One finger points, and it stays a little way off, so there is a space.', show: { kind: 'friendart', show: 'row.point-sun-boat.point-fish-cat' } },
-        { say: 'These hands are touching the art. Paint can be wet, and a touch could smudge it. So we look with our eyes, and we keep our hands off the paper.', show: { kind: 'friendart', show: 'row.touch-tree-house.touch-flower-kite' } },
-        { say: 'Which hand is pointing near the art? This one, because there is a space. Which hand is touching the art? This one, because the hand is on the paper.', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house' } },
-        { say: 'Which one keeps the art safe? Pointing near the art keeps it safe! Which one could smudge the art? Touching it could.', show: { kind: 'friendart', show: 'row.touch-sun-boat.point-sun-boat' } },
+        { say: 'These hands are touching the art. Paint can be wet, and a touch could smudge it. So we look with our eyes, and we keep our hands off the paper.', show: { kind: 'friendart', show: 'row.touch-tree-house.touch-flower-kite.touch-sun-boat' } },
+        { say: 'Which hand is pointing near the art? This one, because there is a space. Which one keeps the art safe? Pointing near the art keeps it safe! Which hand is touching the art? This one, because the hand is on the paper. Which one could smudge the art? Touching it could.', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house' } },
         // The yes or no kind, by the hand and by what is in the picture.
         { say: 'Is this hand touching the art? Yes, this hand is on the paper. Is this hand pointing near the art? No.', show: { kind: 'friendart', show: 'touch-fish-cat' } },
         { say: 'Is this hand touching the art? No, because there is a space. Is this hand pointing near the art? Yes, one finger points!', show: { kind: 'friendart', show: 'point-flower-kite' } },
@@ -8204,8 +8207,8 @@ function PREK3_MODULES() { return [
         { say: 'Look slowly, point near the art, and say what you see. Our friends like it when we look at their art!', show: { kind: 'friendart', show: 'point-sun-boat' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.3 (exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.), in part, since the lesson teaches looking at a friend\'s picture slowly from one side to the other, pointing near the art without touching it, and saying one thing we see, and asks the child what is in a friend\'s picture, what else is on the other side, which picture a friend is looking at, which hand points near the art and which one touches it, and yes or no about a picture and a hand, with a turn of the child\'s own to look at a picture someone made with a grown-up, point near it and say one thing in it, while the curiosity in a friend\'s art and the attention to it are the child\'s own, which the app cannot see (EARMARKS E12).'],
-    generators: ['p3-ourart-see', 'p3-ourart-which', 'p3-ourart-else', 'p3-ourart-hand', 'p3-ourart-yesno'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.3 (exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.), in part, since the lesson teaches looking at a friend\'s picture slowly from one side to the other, seeing that what is on top was painted last, pointing near the art without touching it, and saying one thing we see, and asks the child what a friend painted first or last, what else is on the other side, which picture a friend is looking at, which hand points near the art and which one touches it, and yes or no about a picture and a hand, with a turn of the child\'s own to look at a picture someone made with a grown-up, point near it and say one thing in it, while the curiosity in a friend\'s art and the attention to it are the child\'s own, which the app cannot see (EARMARKS E12).'],
+    generators: ['p3-ourart-which', 'p3-ourart-else', 'p3-ourart-last', 'p3-ourart-hand', 'p3-ourart-yesno'],
   },
   // Sing and shake (pass PP, engineer PB1; TEA's 2027 recommendations, PK3 VIII.B.1, in part; the lead's brief, engineer PB1's words). In
   // plain terms: what you do makes the sound. A child shakes a shaker, taps a drum, rings a bell or sings with a voice, and each goes its own
@@ -14110,11 +14113,11 @@ function PREK_MODULES() { return [
         { say: 'Now Linnea wants to know what Jorah will paint next. Can she find out just by looking? No. She can see wide orange stripes, and only Jorah knows what comes next, so she can ask him.', show: { kind: 'friendart', show: 'widestripes' } },
         { say: 'Looking cannot tell her why Jorah picked green for this big green circle. It cannot tell her where he was when he painted it, or what name he gave his picture. Only the artist knows that.', show: { kind: 'friendart', show: 'bigcircle' } },
         // The ask kind: one question for how, one for a part and one for who.
-        { say: 'Linnea wonders if Jorah used a brush or a sponge, or if his fingers did it. What can she ask? How did you make it? That question asks the way art was made. Jorah says, I used a brush, up and down, for the wavy purple line!', show: { kind: 'friendart', show: 'wavy' } },
+        { say: 'Linnea wonders if Jorah painted fast or slow, and if he mixed two colors. What can she ask? How did you make it? That question asks the way art was made. Jorah says, I mixed red and blue, and I painted slowly, up and down, for the wavy purple line!', show: { kind: 'friendart', show: 'wavy' } },
         { say: 'Linnea points near the long blue line. She wonders if it is a river or a road. What can she ask? What is this part? Jorah says, It is a river! And this big green circle could be a ball or the moon. She can ask about that part, too.', show: { kind: 'friendart', show: 'row.longline.bigcircle' } },
         { say: 'Linnea finds a new picture on the wall, with a pointy purple line. She does not know the artist yet. What can she ask? Who made this? Now she can find out which friend painted it.', show: { kind: 'friendart', show: 'zigzag' } },
         // The who kind, each of its four ways of asking.
-        { say: 'Which one is the artist? This friend, who made the art with a brush! Who knows how it was made? The artist does, because the artist made it. The other friend came to see it.', show: { kind: 'friendart', show: 'row.maker-bigcircle.looker-bigcircle' } },
+        { say: 'Which one is the artist? This friend, who made the art with a brush! In these pictures, the artist still holds the brush. Who knows how it was made? The artist does, because the artist made it. The other friend came to see it.', show: { kind: 'friendart', show: 'row.maker-bigcircle.looker-bigcircle' } },
         { say: 'Which one came to see the art? This friend, who has no brush. Who can ask, How did you make it? This friend can, because this friend did not make the art.', show: { kind: 'friendart', show: 'row.looker-widestripes.maker-widestripes' } },
         { say: 'Did this friend make the art? No, this friend has no brush. Did this friend come to see the art? Yes!', show: { kind: 'friendart', show: 'looker-zigzag' } },
         { say: 'Now you try, with your grown-up. Find a picture that someone made. Say one kind thing that names what you see. Then ask the artist, How did you make it?', show: null },
@@ -14153,30 +14156,30 @@ function PREK_MODULES() { return [
       pictures: [{ serial: 'P301', alt: 'A small boy with reddish-brown hair in a soft swirl on top and medium tan skin in a seafoam-green t-shirt, sitting at a table and holding a plain wooden ruler, one closed blue picture book, one fat purple crayon and one tablet with a plain light-blue screen on the table in front of him, his grandpa sitting right beside him with an arm around his shoulders, a man with iron-gray hair swept up from his forehead, round glasses and medium tan skin in a burgundy vest, both looking at the ruler and smiling', step: 0 }],
       script: [
         { say: 'Quill and Grandpa have jobs to do, and tools can help! A tool is something people made to help us do a job. Here are a book, a ruler, a crayon and a tablet.', show: { kind: 'learntool', show: 'row.book.ruler.crayon.tablet' } },
-        { say: 'Some tools have a screen. This tablet has a screen, and so do this camera and this computer. A screen needs power to light up.', show: { kind: 'learntool', show: 'row.tablet.camera.computer' } },
+        { say: 'Some tools have a screen. This tablet has a screen, and so do this camera and this computer. A screen needs power to light up, so a grown-up plugs it in to charge it.', show: { kind: 'learntool', show: 'row.tablet.camera.computer' } },
         { say: 'The tablet has a screen, so a grown-up helps with it. Grandpa sits right next to Quill, and they use it together.', show: { kind: 'learntool', show: 'with-tablet' } },
-        { say: 'Other tools have no screen and no plug. A book, a ruler and a crayon work with no power. Quill can use each one by himself.', show: { kind: 'learntool', show: 'row.book.ruler.crayon' } },
+        { say: 'Other tools have no screen and no plug. A book, a ruler and a crayon work with no power. Quill can pick up a ruler or a crayon and use it by himself.', show: { kind: 'learntool', show: 'row.book.ruler.crayon' } },
         // The made kind, each of its four ways of asking.
         { say: 'The ruler and the tablet look so different, and they are both tools! Technology is a big word for the tools people make. People did not make the leaf or the cat. The leaf grew on a tree, and a cat is an animal.', show: { kind: 'learntool', show: 'row.ruler.tablet.leaf.cat' } },
         { say: 'Which one is a tool? The crayon! People made the crayon to help us. Which one is not a tool? The flower, because it grew in the ground.', show: { kind: 'learntool', show: 'row.crayon.flower' } },
         { say: 'Which one did people make? The camera, and it helps us. Which one did people not make? The cloud! It floats in the sky.', show: { kind: 'learntool', show: 'row.camera.cloud' } },
         // The job kind: what Quill wants is said, and then the tool made for it.
-        { say: 'Now let\'s think of a job, and then pick the tool. Quill wants to know how long his toy snake is. Which tool helps? The ruler! A ruler shows how long a thing is.', show: { kind: 'learntool', show: 'ruler' } },
-        { say: 'Quill wants to see the tiny dots on a ladybug, and the tiny hairs on a leaf. Which tool helps? The magnifying glass! It makes things look bigger. Grandpa holds it with him, because it is glass, and they never look at the sun through it.', show: { kind: 'learntool', show: 'glass' } },
+        { say: 'Now let\'s think of a job, and then pick the tool. Quill wants to know how long his shoe is, and how long his paintbrush is, too. Which tool helps? The ruler! A ruler shows how long a thing is.', show: { kind: 'learntool', show: 'ruler' } },
+        { say: 'Quill wants to see the tiny lines on his fingertip, and one tiny grain of sand. Which tool helps? The magnifying glass! It makes things look bigger. Grandpa holds it with him, because it is glass, and they never look at the sun through it.', show: { kind: 'learntool', show: 'glass' } },
         { say: 'Quill wants to color a paper crown and a big card for Grandma. Which tool helps? The crayon, because a crayon colors on paper! At bedtime, Quill wants to turn the pages and hear a story. Which tool helps? The book, because a book has a story and pages to turn.', show: { kind: 'learntool', show: 'row.crayon.book' } },
         { say: 'Quill wants to keep a photo of his block tower, and a photo of a butterfly, too. Which tool helps? The camera! A camera takes a photo, and Grandpa helps with it.', show: { kind: 'learntool', show: 'camera' } },
-        { say: 'Quill wants to see and talk with Grandma, who lives far away. Which tool helps? The tablet, with Grandpa! A tablet lets us talk with someone far away. A computer can do that job, too, so they say hello to Quill\'s aunt.', show: { kind: 'learntool', show: 'row.tablet.computer' } },
+        { say: 'Quill wants to see and talk with Grandma, who lives far away. Which tool helps? The tablet, with Grandpa! A tablet lets us talk with someone far away. Quill\'s aunt lives far away, too, and he wants to say hello. A computer can do that job!', show: { kind: 'learntool', show: 'row.tablet.computer' } },
         // The does kind, with every job its bank offers said whole.
         { say: 'What does this tool help us do? See a small thing look bigger. That job is for a magnifying glass. A ruler has a different job. See how long a thing is.', show: { kind: 'learntool', show: 'row.glass.ruler' } },
-        { say: 'A crayon, a book, a camera and a tablet have jobs, too. Draw and color on paper. Read a story. Take a photo. Talk with someone far away.', show: { kind: 'learntool', show: 'row.crayon.book.camera.tablet' } },
+        { say: 'A crayon, a book, a camera and a tablet have jobs, too. Color a picture on paper. Read a story. Take a photo. Talk with someone far away.', show: { kind: 'learntool', show: 'row.crayon.book.camera.tablet' } },
         // The screen kind, each of its four ways of asking, and the yes or no kind.
-        { say: 'Which one has a screen? The tablet. Which one does a grown-up help with? The tablet, because it has a screen! Which one has no screen? The book. Which one can Quill use by himself? The book!', show: { kind: 'learntool', show: 'row.tablet.book' } },
+        { say: 'Which one has a screen? The tablet. Which one needs a grown-up beside you? The tablet, because it has a screen! Which one has no screen? The crayon. Which one can Quill use by himself? The crayon!', show: { kind: 'learntool', show: 'row.tablet.crayon' } },
         { say: 'Does this tool need power? No, a ruler has no screen and no plug. Does this tool work with no power? Yes! Does this tool show how long a thing is? Yes, that is the job it does.', show: { kind: 'learntool', show: 'ruler' } },
         { say: 'Now you try, with your grown-up. Find one tool with a screen and one tool with no screen. Think of a job, pick the tool that does it, and use it together.', show: null },
         { say: 'Think of the job, and then pick the tool! People made the book, the ruler, the camera and the tablet to help us learn.', show: { kind: 'learntool', show: 'row.book.ruler.camera.tablet' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) X.A.1 (explores how digital and non-digital technology helps people learn and solve problems with adult support.), in part, since the lesson teaches that people made tools with a screen and tools with no screen to help us do a job, what seven of them do, that we think of the job and then pick the tool, and that a grown-up helps with a tool that has a screen, and asks the child which tool helps with a job, which one has a screen and which one has none, which one a grown-up helps with, what a tool helps us do, which one people made, and yes or no about power and a job, with a turn of the child\'s own to pick a tool for a job and use it with a grown-up, while the exploring itself, with a real tool and a grown-up\'s support, is the child\'s own, which the app cannot see (EARMARKS E13).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) X.A.1 (explores how digital and non-digital technology helps people learn and solve problems with adult support.), in part, since the lesson teaches that people made tools with a screen and tools with no screen to help us do a job, what seven of them do, that we think of the job and then pick the tool, and that a grown-up helps with a tool that has a screen, and asks the child which tool helps with a job, which one has a screen and which one has none, which one needs a grown-up beside the child, what a tool helps us do, which one people made, and yes or no about power and a job, with a turn of the child\'s own to pick a tool for a job and use it with a grown-up, while the exploring itself, with a real tool and a grown-up\'s support, is the child\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-learntool-job', 'p4-learntool-screen', 'p4-learntool-does', 'p4-learntool-made', 'p4-learntool-yesno'],
   },
   // Copy the beat (pass PP, engineer PB1; TEA's 2027 recommendations, PK4 VIII.B.1, in part; the lead's brief, engineer PB1's words). In plain
@@ -51858,6 +51861,7 @@ Object.assign(GENERATORS, {
 // are worked out from, and the questions themselves. Two kinds of picture are named here and drawn in src/ui.jsx:
 //   friendart: (drawn by PP3Look)      sun boat fish cat tree house flower kite    one thing a child drew, on its own paper
 //     sun-boat boat-fish fish-cat ...                                             a friend's picture, one thing on each side
+//     over-cat-house over-house-tree ...                                          a friend's picture, the first thing painted over some of the second
 //     point-sun-boat touch-sun-boat                                               a finger pointing near a picture, and a hand on it
 //     longline shortlines bigcircle littlecircles widestripes thinstripes zigzag wavy    the eight pictures of Ask about the art
 //     maker-longline looker-longline                                              the artist, brush in hand, and the friend who came to see
@@ -51870,6 +51874,9 @@ Object.assign(GENERATORS, {
 export const PP3_THINGS = ['sun', 'boat', 'fish', 'cat', 'tree', 'house', 'flower', 'kite'];
 // Each thing stands in two pictures, once on each side, so no thing and no side is seen more often than another.
 export const PP3_PICTURES = ['sun-boat', 'boat-fish', 'fish-cat', 'cat-tree', 'tree-house', 'house-flower', 'flower-kite', 'kite-sun'];
+// Four pictures where one thing covers some of another, so what is on top was painted last. Each of four things is on top once and under
+// once, so no thing is ever first or last more often than another; the shapes tell which is whole, never a color.
+export const PP3_LAYERS = ['cat-house', 'house-tree', 'tree-kite', 'kite-cat'];
 // The four pictures a hand points near or touches, which show each of the eight things once.
 export const PP3_HANDS = ['sun-boat', 'fish-cat', 'tree-house', 'flower-kite'];
 // The eight pictures of Ask about the art, in twos of one color, so the color alone never tells one from the other. like: how kind words name
@@ -51886,7 +51893,7 @@ export const PP3_EASELS = ['longline', 'bigcircle', 'widestripes', 'zigzag'];
 export const PP3_TOOLS = {
   ruler: { name: 'ruler', does: 'A ruler shows how long a thing is.', job: 'See how long a thing is.', can: 'show how long a thing is', doing: 'shows how long a thing is' },
   glass: { name: 'magnifying glass', does: 'A magnifying glass makes a small thing look bigger.', job: 'See a small thing look bigger.', can: 'make a small thing look bigger', doing: 'makes things look bigger' },
-  crayon: { name: 'crayon', does: 'A crayon colors on paper.', job: 'Draw and color on paper.', can: 'color on paper', doing: 'colors on paper' },
+  crayon: { name: 'crayon', does: 'A crayon colors on paper.', job: 'Color a picture on paper.', can: 'color on paper', doing: 'colors on paper' },
   book: { name: 'book', does: 'A book has a story and pages to turn.', job: 'Read a story.', can: 'have pages to turn', doing: 'has pages to turn' },
   camera: { name: 'camera', screen: true, does: 'A camera takes a photo.', job: 'Take a photo.', can: 'take a photo', doing: 'takes a photo' },
   tablet: { name: 'tablet', screen: true, does: 'A tablet lets us talk with someone far away.', job: 'Talk with someone far away.' },
@@ -51897,7 +51904,7 @@ export const PP3_NOT_MADE = { leaf: 'grew on a tree', flower: 'grew in the groun
 export const pp3Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
 // One picture's name in a token, read: does the screen draw it?
 const pp3ArtCell = (c) => { const [act, ...rest] = String(c).split('-'); const of = rest.join('-');
-  return PP3_THINGS.includes(c) || PP3_PICTURES.includes(c) || !!pp3Own(PP3_ART, c) || (['point', 'touch'].includes(act) && PP3_HANDS.includes(of)) || (['maker', 'looker'].includes(act) && PP3_EASELS.includes(of)); };
+  return PP3_THINGS.includes(c) || PP3_PICTURES.includes(c) || !!pp3Own(PP3_ART, c) || (act === 'over' && PP3_LAYERS.includes(of)) || (['point', 'touch'].includes(act) && PP3_HANDS.includes(of)) || (['maker', 'looker'].includes(act) && PP3_EASELS.includes(of)); };
 const pp3ToolCell = (c) => !!(pp3Own(PP3_TOOLS, c) || pp3Own(PP3_NOT_MADE, c)) || c === 'with-tablet';
 // A token read: the pictures in it, or null for one the screen does not draw.
 const pp3ReadBy = (cell) => (token) => { const parts = String(token).split('.'); const row = parts[0] === 'row'; const cells = row ? parts.slice(1) : parts;
@@ -51913,6 +51920,7 @@ const pp3Two = (p) => p.split('-');
 const pp3Has = (p) => { const [a, b] = pp3Two(p); return `a ${a} and a ${b}`; };
 const pp3ArtSaid = (c) => { const [act, ...rest] = c.split('-'); const of = rest.join('-');
   if (PP3_THINGS.includes(c)) return `a drawing of a ${c}`; if (PP3_PICTURES.includes(c)) return `a picture of ${pp3Has(c)}`; if (pp3Own(PP3_ART, c)) return `a picture with ${PP3_ART[c].has}`;
+  if (act === 'over') return `a picture with a ${pp3Two(of)[0]} that covers some of a ${pp3Two(of)[1]}`;
   return { point: () => `a finger pointing near a picture of ${pp3Has(of)}`, touch: () => `a hand on a picture of ${pp3Has(of)}`, maker: () => `a friend with a brush by a picture with ${PP3_ART[of].has}`, looker: () => `a friend with no brush by a picture with ${PP3_ART[of].has}` }[act](); };
 const pp3ToolSaid = (c) => (c === 'with-tablet' ? 'a child and a grown-up with a tablet' : `the ${pp3Own(PP3_TOOLS, c) ? PP3_TOOLS[c].name : c}`);
 // A tile or a picture said (describeChoice, and a screen reader).
@@ -51922,7 +51930,7 @@ export const pp3Said = (c) => { const art = pp3ArtOf(c); const tool = art ? null
 const PP3_HEARD = { point: 'points?|pointing', touch: 'touch|touches|touching', maker: 'artist|brush|made|Jorah', looker: 'Linnea|c[ao]me to see|did not make', glass: 'magnifying glass', 'with-tablet': 'grown-up|Grandpa' };
 export const pp3Heard = (n) => pp3Own(PP3_HEARD, n) || (pp3Own(PP3_ART, n) ? PP3_ART[n].like.replace(/^the /, '') : n);
 export const pp3Nouns = (v) => { const cells = v && typeof v.show === 'string' ? (v.kind === 'friendart' ? pp3ReadArt(v.show) : v.kind === 'learntool' ? pp3ReadTool(v.show) : null) : null;
-  return cells ? [...new Set(cells.flatMap((c) => (v.kind === 'learntool' ? [c] : PP3_PICTURES.includes(c) ? pp3Two(c) : /^(?:point|touch|maker|looker)-/.test(c) ? [c.split('-')[0]] : [c])))] : []; };
+  return cells ? [...new Set(cells.flatMap((c) => (v.kind === 'learntool' ? [c] : PP3_PICTURES.includes(c) ? pp3Two(c) : /^over-/.test(c) ? pp3Two(c.slice(5)) : /^(?:point|touch|maker|looker)-/.test(c) ? [c.split('-')[0]] : [c])))] : []; };
 
 // The banks. Every reason after a wrong tap says what the tapped one shows or does, in the lesson's own words, and never names the answer.
 const pp3A = (t) => `friendart:${t}`;
@@ -51935,17 +51943,21 @@ const pp3Ask = (rng, o) => { const yn = o.yes !== undefined; const not = o.yes ?
 const pp3Art = (show) => ({ kind: 'friendart', show });
 const pp3Tool = (show) => ({ kind: 'learntool', show });
 
-// Look at our friends' art (pre-K 3). What do you see in this picture? A friend's picture, and three things, one of them in it. Keyed by the picture.
-const PP3_B1 = ['see', 'which', 'else', 'yesno'];
+// Look at our friends' art (pre-K 3). What did our friend paint last? A picture where one thing covers some of another, and three things, the
+// one on top, the one under it and one that is not there. Either way is asked as often, and the third thing comes from the same four, so no
+// thing is right more often than another. It took the place of What do you see in this picture? in round one, which a child of three could do
+// before the lesson. Keyed by the picture.
+const PP3_B1 = ['which', 'else', 'yesno'];
 const pp3Across1 = (me, p, asks) => acrossBanks(me, PP3_B1.filter((b) => b !== me), [`pic ${p}`], asks || [`pic ${p}`]);
 const pp3NotIn = (p) => PP3_THINGS.filter((t) => !pp3Two(p).includes(t));
-function pp3See3(rng) { const p = pick(rng, PP3_PICTURES); const t = pick(rng, pp3Two(p));
-  return pp3Ask(rng, { prompt: 'What do you see in this picture?', show: pp3Art(p), answer: pp3A(t), keys: [`pp3 see ${p}`], across: pp3Across1('see', p), explain: `There is a ${t} in this picture.`,
-    wrong: shuffle(rng, pp3NotIn(p)).slice(0, 2).map((x) => [pp3A(x), `The ${x}`, 'is not in this picture. Look slowly from one side to the other.']) }); }
-// Which picture is she looking at? Thandi says one thing she sees, and just one of three pictures has it. Keyed by the thing.
-function pp3Which3(rng) { const t = pick(rng, PP3_THINGS); const p = pick(rng, PP3_PICTURES.filter((x) => pp3Two(x).includes(t)));
-  return pp3Ask(rng, { story: `Thandi says, I see a ${t}!`, prompt: 'Which picture is she looking at?', answer: pp3A(p), keys: [`pp3 says ${t}`], across: pp3Across1('which', p), explain: `This picture has a ${t}.`,
-    wrong: shuffle(rng, PP3_PICTURES.filter((x) => !pp3Two(x).includes(t))).slice(0, 2).map((x) => [pp3A(x), 'This picture', `has ${pp3Has(x)}, and no ${t}.`]) }); }
+function pp3Last3(rng) { const p = pick(rng, PP3_LAYERS); const [top, under] = pp3Two(p); const last = rng() < 0.5; const away = pick(rng, PP3_LAYERS.map((x) => pp3Two(x)[0]).filter((t) => t !== top && t !== under)); const why = (t) => (t === top ? 'is on top, so our friend painted it last.' : 'is covered a little, so our friend painted it first.'); const [t, x] = last ? [top, under] : [under, top];
+  return pp3Ask(rng, { prompt: `What did our friend paint ${last ? 'last' : 'first'}?`, show: pp3Art(`over-${p}`), answer: pp3A(t), keys: [`pp3 last ${p}`], explain: `The ${t} ${why(t)}`, wrong: [[pp3A(x), `The ${x}`, why(x)], [pp3A(away), `The ${away}`, 'is not in this picture.']] }); }
+// Which picture is she looking at? Thandi says the two things she sees, in either order, and three pictures stand in a row of the ring, each
+// sharing one thing with the next, so a child must look at both sides. The answer is any of the three as often, so the tiles alone never tell.
+// Keyed by the picture.
+function pp3Which3(rng) { const s = Math.floor(rng() * PP3_PICTURES.length); const three = [0, 1, 2].map((i) => PP3_PICTURES[(s + i) % PP3_PICTURES.length]); const p = pick(rng, three); const [a, b] = shuffle(rng, pp3Two(p));
+  return pp3Ask(rng, { story: `Thandi says, I see a ${a} and a ${b}!`, prompt: 'Which picture is she looking at?', answer: pp3A(p), keys: [`pp3 says ${p}`], across: pp3Across1('which', p), explain: `This picture has ${pp3Has(p)}.`,
+    wrong: three.filter((x) => x !== p).map((x) => [pp3A(x), 'This picture', `has ${pp3Has(x)}, and no ${pp3Two(x).includes(a) ? b : a}.`]) }); }
 // What else does she see? She sees the thing on one side first, and the child finds the one on the other side. The thing she saw first stands
 // among the tiles, so a child who taps any thing in the picture is right half the time. Either side comes first as often. Keyed by the picture.
 function pp3Else3(rng) { const p = pick(rng, PP3_PICTURES); const two = pp3Two(p); const i = pick(rng, [0, 1]); const first = two[i]; const other = two[1 - i]; const away = pick(rng, pp3NotIn(p));
@@ -51980,12 +51992,13 @@ function pp3Words4(rng) { const three = shuffle(rng, pp3Pairs(rng).slice(0, 3));
   return pp3Ask(rng, { prompt: 'Which words tell about this picture?', show: pp3Art(a), heard: true, answer: say(a), keys: [`pp3 words ${a}`], across: acrossBanks('words', ['like'], [`art ${a}`]), explain: `${say(a)} Those words name what we see.`,
     wrong: three.slice(1).map((x) => [say(x), 'Those words', `tell about ${PP3_ART[x].has}, and we do not see ${PP3_ART[x].many ? 'them' : 'that'} here.`]) }); }
 // What can she ask? The same three questions every time, heard, and a small story that says what Linnea wonders. Two stories for each
-// question, so each is right as often as the next. Keyed by the story.
+// question, so each is right as often as the next. What she wonders is never a thing the pictures show, such as the brush in his hand (round
+// one, RA1). Keyed by the story.
 export const PP3_ASKS = { made: 'How did you make it?', part: 'What is this part?', who: 'Who made this?' };
 const PP3_ASKS_FOR = { made: 'asks the way art was made', part: 'asks about one part of a picture', who: 'asks which friend is the artist' };
 const PP3_ASKS_SAY = { made: 'Jorah made it, so he can tell the way.', part: 'The artist can tell what each part is.', who: 'Now Linnea can find out who the artist is.' };
 export const PP3_WONDERS = [
-  ['made', 'brush', 'Linnea wonders if Jorah used a brush or a sponge.', 'Linnea wonders about a brush and a sponge'], ['made', 'fingers', 'Linnea wonders if Jorah painted with his fingers.', 'Linnea wonders if his fingers did it'],
+  ['made', 'fast', 'Linnea wonders if Jorah painted fast or slow.', 'Linnea wonders about fast and slow'], ['made', 'colors', 'Linnea wonders if Jorah mixed two colors.', 'Linnea wonders about two colors'],
   ['part', 'line', 'Linnea points near a blue line. She wonders if it is a river or a road.', 'Linnea wonders about a river and a road'], ['part', 'circle', 'Linnea points near a green circle. She wonders if it is a ball or the moon.', 'Linnea wonders about a ball and the moon'],
   ['who', 'new', 'Linnea finds a new picture. She wonders which friend painted it.', 'this picture is new to Linnea'], ['who', 'wall', 'Linnea likes a picture on the wall. She does not know the artist yet.', 'Linnea does not know the artist yet']];
 function pp3Wonder4(rng) { const [k, key, story, on] = pick(rng, PP3_WONDERS);
@@ -52010,33 +52023,38 @@ function pp3YesNo4(rng) {
   if (rng() < 0.6) { const row = pick(rng, PP3_LOOKS); const yes = rng() < 0.5; const [key, want, seen] = yes ? row.see : row.only;
     return pp3Ask(rng, { story: `Linnea wants to know ${want}.`, prompt: 'Can she find out just by looking?', show: pp3Art(pick(rng, row.arts)), yes, keys: [`pp3 looks ${key}`], explain: yes ? `Yes. She can see ${seen}.` : 'No. Only Jorah knows that, so she can ask him.',
       why: yes ? `would mean looking cannot tell her, but she can see ${seen}.` : 'would mean the picture shows it, but only Jorah knows that.' }); }
+  // The brush alone tells who is who in these drawings, as a line says, so every reason keeps to it.
   const a = pick(rng, PP3_EASELS); const who = pick(rng, ['maker', 'looker']); const ask = pick(rng, ['maker', 'looker']); const yes = who === ask;
-  const why = who === 'maker' ? (yes ? 'would mean this friend did not make the art, but this friend has the brush.' : 'would mean this friend came to see the art, but this friend made it.')
-    : (yes ? 'would mean this friend did not come to see it, but this friend has no brush.' : 'would mean this friend made the art, but this friend came to see it.');
+  const why = who === 'maker' ? (yes ? 'would mean this friend did not make the art, but this friend has the brush.' : 'would mean this friend came to see the art, but this friend has the brush.')
+    : (yes ? 'would mean this friend did not come to see it, but this friend has no brush.' : 'would mean this friend made the art, but this friend has no brush.');
   return pp3Ask(rng, { prompt: ask === 'maker' ? 'Did this friend make the art?' : 'Did this friend come to see the art?', show: pp3Art(`${who}-${a}`), yes, keys: [`pp3 yesno friend ${a}`], across: acrossBanks('yesno', ['who'], [`friend ${a}`]),
     explain: `${yes ? 'Yes' : 'No'}. ${who === 'maker' ? 'This friend made the art, with a brush.' : 'This friend came to see the art, and has no brush.'}`, why }); }
 
 // Tools that help us learn (pre-K 4). Which tool helps? A small story about Quill, and three tools, just one of them made for that job. A tablet
 // can take a photo, show a story and make a small thing look bigger, so it never stands beside a question where it could fairly help, and a
-// camera stands clear of the magnifying glass's questions for the same reason. A tool with a screen is right in one question of five and
-// stands among the tiles in three more, so the screen never tells. Keyed by the tool.
+// camera stands clear of the magnifying glass's questions for the same reason. A tool with a screen is right in three
+// questions of ten and stands among the tiles in six more, so a child who always taps the screen is right a third of the time; the ruler and the
+// magnifying glass, which The right science tool asks about already, come three times in ten (round one, RA1). Keyed by the tool.
 export const PP3_JOBS = {
-  ruler: ['Quill wants to know how long his toy snake is.', 'Quill wants to know how long a leaf is.'], glass: ['Quill wants to see the tiny dots on a ladybug.', 'Quill wants to see the tiny hairs on a leaf.'],
+  ruler: ['Quill wants to know how long his shoe is.', 'Quill wants to know how long his paintbrush is.'], glass: ['Quill wants to see the tiny lines on his fingertip.', 'Quill wants to see one tiny grain of sand.'],
   crayon: ['Quill wants to color a paper crown.', 'Quill wants to color a big card for Grandma.'], book: ['It is bedtime, and Quill wants a story with pages to turn.', 'Quill wants to turn the pages and hear a story.'],
   camera: ['Quill wants a photo of his block tower.', 'Quill wants to keep a photo of a butterfly.'], tablet: ['Quill wants to see and talk with Grandma, who lives far away.', 'Quill\'s aunt lives far away, and he wants to say hello.'] };
 const PP3_JOB_WRONG = { ruler: (rng) => [pick(rng, PP3_SCREENS), pick(rng, ['crayon', 'book'])], glass: () => ['ruler', 'crayon'], crayon: (rng) => [pick(rng, PP3_SCREENS), pick(rng, ['ruler', 'book', 'glass'])], book: (rng) => ['camera', pick(rng, ['ruler', 'crayon', 'glass'])],
   camera: (rng) => shuffle(rng, ['ruler', 'book', 'glass']).slice(0, 2), tablet: (rng) => shuffle(rng, ['ruler', 'crayon', 'glass', 'book']).slice(0, 2) };
-const PP3_JOB_TURNS = ['ruler', 'ruler', 'glass', 'glass', 'crayon', 'crayon', 'book', 'book', 'camera', 'tablet'];
+const PP3_JOB_TURNS = ['ruler', 'ruler', 'glass', 'crayon', 'crayon', 'book', 'book', 'camera', 'camera', 'tablet'];
 const pp3The = (t) => `The ${pp3Own(PP3_TOOLS, t) ? PP3_TOOLS[t].name : t}`;
 // What a tool does with its own name left off, for a reason that has just said it: shows how long a thing is.
 const pp3Does = (t) => PP3_TOOLS[t].does.slice(`A ${PP3_TOOLS[t].name} `.length);
 function pp3Job4(rng) { const k = pick(rng, PP3_JOB_TURNS); const story = pick(rng, PP3_JOBS[k]); const t = k === 'tablet' ? pick(rng, ['tablet', 'computer']) : k;
   return pp3Ask(rng, { story, prompt: 'Which tool helps?', answer: pp3T(t), keys: [`pp3 job ${k}`], across: acrossBanks('job', ['does', 'yesno'], [`job ${k}`]), explain: PP3_TOOLS[t].does, wrong: PP3_JOB_WRONG[k](rng).map((x) => [pp3T(x), pp3The(x), pp3Does(x)]) }); }
-// Which one has a screen? Which one does a grown-up help with? Two tools, one with a screen and one with none, two ways of asking for each. The
-// magnifying glass has no screen, but it is glass and a grown-up holds it too, so it never stands here. Keyed by both.
+// Which one has a screen? Which one needs a grown-up beside you? Two tools, one with a screen and one with none, two ways of asking for each.
+// The magnifying glass has no screen, but it is glass and a grown-up holds it too, so it never stands here; and a book has no screen, but a
+// child of four asks a grown-up to read it, so the book stands only where the screen is asked, and the ruler and the crayon, which every
+// child of four uses alone, where help is (round one, RA1). Keyed by both.
 export const PP3_PLAIN = ['book', 'ruler', 'crayon'];
-const pp3ScreenSay = (t) => `A ${PP3_TOOLS[t].name} ${PP3_TOOLS[t].screen ? 'has a screen, so a grown-up helps with it.' : 'has no screen. Quill can use it by himself.'}`;
-function pp3Screen4(rng) { const s = pick(rng, PP3_SCREENS); const n = pick(rng, PP3_PLAIN); const [prompt, screen] = pick(rng, [['Which one has a screen?', true], ['Which one does a grown-up help with?', true], ['Which one has no screen?', false], ['Which one can Quill use by himself?', false]]); const [t, x] = screen ? [s, n] : [n, s];
+export const PP3_ALONE = ['ruler', 'crayon'];
+const pp3ScreenSay = (t) => `A ${PP3_TOOLS[t].name} ${PP3_TOOLS[t].screen ? 'has a screen, so a grown-up helps with it.' : PP3_ALONE.includes(t) ? 'has no screen. Quill can use it by himself.' : 'has no screen and no plug.'}`;
+function pp3Screen4(rng) { const s = pick(rng, PP3_SCREENS); const help = rng() < 0.5; const n = pick(rng, help ? PP3_ALONE : PP3_PLAIN); const screen = rng() < 0.5; const prompt = help ? (screen ? 'Which one needs a grown-up beside you?' : 'Which one can Quill use by himself?') : (screen ? 'Which one has a screen?' : 'Which one has no screen?'); const [t, x] = screen ? [s, n] : [n, s];
   return pp3Ask(rng, { prompt, answer: pp3T(t), keys: [`pp3 screen ${n}`, `pp3 screen ${s}`], across: acrossBanks('screen', ['yesno'], [`screen ${s}`, `screen ${n}`]), explain: pp3ScreenSay(t), wrong: [[pp3T(x), pp3The(x), pp3ScreenSay(x).slice(`A ${PP3_TOOLS[x].name} `.length)]] }); }
 // What does this tool help us do? One tool, and three jobs, heard. A job another tool could fairly do never stands beside it: a book can hold
 // pages to color, a magnifying glass helps some people read, and a tablet and a computer can make a small thing look bigger, tell a story and take a photo. Keyed
@@ -52063,7 +52081,7 @@ function pp3YesNoTool(rng) { const OTHERS = ['screen', 'job', 'does'];
   return pp3Ask(rng, { prompt: `Does this tool ${PP3_TOOLS[a].can}?`, show: pp3Tool(t), yes, keys: [`pp3 yesno job ${t}`], across: acrossBanks('yesno', OTHERS, [`job ${t}`], pr.map((x) => `job ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${PP3_TOOLS[t].does}`,
     why: `would mean ${yes ? 'this tool has a different job' : `it ${PP3_TOOLS[a].doing}`}, but a ${PP3_TOOLS[t].name} ${PP3_TOOLS[t].doing}.` }); }
 Object.assign(GENERATORS, {
-  'p3-ourart-see': (rng) => pp3See3(rng), 'p3-ourart-which': (rng) => pp3Which3(rng), 'p3-ourart-else': (rng) => pp3Else3(rng), 'p3-ourart-hand': (rng) => pp3Hand3(rng), 'p3-ourart-yesno': (rng) => pp3YesNo3(rng),
+  'p3-ourart-which': (rng) => pp3Which3(rng), 'p3-ourart-else': (rng) => pp3Else3(rng), 'p3-ourart-last': (rng) => pp3Last3(rng), 'p3-ourart-hand': (rng) => pp3Hand3(rng), 'p3-ourart-yesno': (rng) => pp3YesNo3(rng),
   'p4-askart-like': (rng) => pp3Like4(rng), 'p4-askart-words': (rng) => pp3Words4(rng), 'p4-askart-ask': (rng) => pp3Wonder4(rng), 'p4-askart-who': (rng) => pp3Who4(rng), 'p4-askart-yesno': (rng) => pp3YesNo4(rng),
   'p4-learntool-job': (rng) => pp3Job4(rng), 'p4-learntool-screen': (rng) => pp3Screen4(rng), 'p4-learntool-does': (rng) => pp3Does4(rng), 'p4-learntool-made': (rng) => pp3Made4(rng), 'p4-learntool-yesno': (rng) => pp3YesNoTool(rng),
 });

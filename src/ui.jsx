@@ -5644,9 +5644,10 @@ const pp3uiArt = (t) => { const U = PP3UI; const ln = (d, c, w) => <path key={d}
   if (t === 'thinstripes') return <g>{[22, 33, 44, 55, 66, 77].map((y) => ln(`M13 ${y} L87 ${y}`, U.orange, 4))}</g>;
   if (t === 'zigzag') return ln('M12 66 L26 30 L40 66 L54 30 L68 66 L80 32 L88 54', U.purple, 6.5);
   return ln('M12 50 Q21 24 31 50 T50 50 T69 50 T88 50', U.purple, 6.5); };
-// One sheet of art: its paper and what is on it, one thing alone, two things side by side, or one of the eight.
+// One sheet of art: its paper and what is on it, one thing alone, two things side by side, one of the eight, or two things painted one over
+// the other (over-cat-house), the second drawn first, high on one side, and the first over its lower corner, whole.
 const pp3uiSheet = (t, e) => { const both = t.split('-'); return <g><rect x="4" y="12" width="92" height="76" rx="2" fill={PP3UI.paper} stroke={e} strokeWidth="2.6" />
-  {both.length === 2 ? both.map((x, i) => <g key={x} transform={`translate(${i ? 53 : 8} 30) scale(0.4)`}>{pp3uiThing(x, OH1_INK)}</g>) : op2Own(PP3_ART, t) ? pp3uiArt(t) : <g transform="translate(18 18) scale(0.64)">{pp3uiThing(t, OH1_INK)}</g>}</g>; };
+  {both[0] === 'over' ? [both[2], both[1]].map((x, i) => <g key={x} data-pp3-layer={i ? 'last' : 'first'} transform={`translate(${i ? '28 32' : '10 15'}) scale(0.56)`}>{pp3uiThing(x, OH1_INK)}</g>) : both.length === 2 ? both.map((x, i) => <g key={x} transform={`translate(${i ? 53 : 8} 30) scale(0.4)`}>{pp3uiThing(x, OH1_INK)}</g>) : op2Own(PP3_ART, t) ? pp3uiArt(t) : <g transform="translate(18 18) scale(0.64)">{pp3uiThing(t, OH1_INK)}</g>}</g>; };
 // A hand by a picture. The picture is drawn smaller, up and to the left. Pointing: one finger out, its tip well off the paper. Touching: an open hand
 // flat on the paper, four fingers up, and the paint smudged beside it.
 const pp3uiHand = (act, of, e) => { const Y = OE3_HAND_YELLOW; const g = { stroke: e, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' };

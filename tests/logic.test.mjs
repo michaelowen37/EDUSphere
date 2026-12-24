@@ -30249,7 +30249,7 @@ const om3tLesson = async (cfg) => {
     if (P === 'How many dots are left?') { if (p && p.t === 'dot' && p.move === 'out') return String(p.a - p.k); m = new RegExp(`^Ten dots fill the frame\\. Then ${NUM} dots? goe?s? away\\.$`).exec(q.story || ''); return m && v && v.filled === 10 ? String(10 - val(m[1])) : null; }
     if ((m = /^How many (bird|duck|car)s are (?:on|in) the (fence|pond|rug) now\?$/.exec(P))) { const s = told(q.story); return s && p && p.t === m[1] && PLACES[p.t] === m[2] && p.a === s.a && p.k === s.k && p.move === s.move ? String(s.move === 'in' ? s.a + s.k : s.a - s.k) : null; }
     if ((m = /^Are there more (bird|duck|car)s (?:on|in) the (fence|pond|rug) now, or fewer\?$/.exec(P))) { const s = told(q.story); return s && p && p.t === m[1] && PLACES[p.t] === m[2] && !p.move && p.a === s.a && !/\bmore\b|\bfewer\b/.test(q.story) ? (s.move === 'in' ? 'More' : 'Fewer') : null; }
-    if (P === 'Which number sentence tells this picture?') { const want = v && v.kind === 'parts' ? { x: v.a, sign: '+', y: v.b } : p && p.move === 'out' ? { x: p.a, sign: '\u2212', y: p.k } : null; if (!want) return null;
+    if (P === 'Which number sentence tells about this picture?') { const want = v && v.kind === 'parts' ? { x: v.a, sign: '+', y: v.b } : p && p.move === 'out' ? { x: p.a, sign: '\u2212', y: p.k } : null; if (!want) return null;
       // Any sentence that could be read off the picture another way counts as fair, so two fair ones give no answer.
       const fair = q.choices.filter((c) => { const s = sentence(c); if (!s || !s.ok) return false; const a = want.sign === '+' ? want.x : want.x - want.y; const b = want.y; const t = a + b;
         return (s.sign === '+' && s.r === t && ((s.x === a && s.y === b) || (s.x === b && s.y === a))) || (s.sign !== '+' && s.x === t && (s.y === a || s.y === b)); });
@@ -30355,7 +30355,8 @@ const om3tLesson = async (cfg) => {
       ['counts only the place', (q) => { const p = pics(q); if (q.choices.includes('More')) return 'Fewer'; if (q.choices.some(sentence)) return q.choices.find((c) => /\u2212/.test(c)); return p ? has(q, p.stay) : has(q, q.visual.a); }, 0.2],
       ['the last number heard', (q) => { const n = numsIn(q.story); return n.length && num(q).length ? has(q, n[n.length - 1]) : q.choices[0]; }, 0.05],
       // Reads the sign but never counts, and reads the numbers of every other question right.
-      ['the sign that shows twice', (q) => { const S = q.choices.map(sentence); if (!S[0]) return q.choices[0]; const plus = S.filter((s) => s.sign === '+').length >= 2; return q.choices.find((c) => (sentence(c).sign === '+') === plus); }, 0.05]],
+      ['the sign that shows twice', (q) => { const S = q.choices.map(sentence); if (!S[0]) return q.choices[0]; const plus = S.filter((s) => s.sign === '+').length >= 2; return q.choices.find((c) => (sentence(c).sign === '+') === plus); }, 0.05],
+      ['the sign that stands alone', (q) => { const S = q.choices.map(sentence); if (!S[0]) return q.choices[0]; const plus = S.filter((s) => s.sign === '+').length === 1; return q.choices.find((c) => (sentence(c).sign === '+') === plus); }, 0.05]],
     plants: [['a dot more', 'kj-join-pic', (q) => ({ ...q, visual: { ...q.visual, a: q.visual.a + 1 } })], ['a cross more', 'kj-take-pic', (q) => ({ ...q, visual: { ...q.visual, show: q.visual.show.replace(/out(\d)/, (m, k) => `out${+k === 1 ? 2 : +k - 1}`) } })],
       ['a story that goes, drawn coming', 'kj-join-story', (q) => ({ ...q, visual: { ...q.visual, show: q.visual.show.replace('in', 'out') } })], ['a story with another number', 'kj-take-story', (q) => ({ ...q, story: q.story.replace(/^(\w+)/, (w) => (val(w) > 0 ? 'Eleven' : w)) })],
       ['more for fewer', 'kj-more-or-fewer', (q) => ({ ...q, answer: q.answer === 'More' ? 'Fewer' : 'More' })], ['a second fair sentence', 'kj-sentence', (q) => (q.visual.kind === 'parts' && q.visual.a !== q.visual.b ? { ...q, choices: [q.answer, `${q.visual.b} + ${q.visual.a} = ${q.visual.a + q.visual.b}`] } : null)],
@@ -30364,6 +30365,13 @@ const om3tLesson = async (cfg) => {
       ['a false sum', 'kj-join-pic', (q) => ({ ...q, explain: q.explain.replace(/equals \w+\./, 'equals two.') })], ['counting that skips', 'kj-take-pic', (q) => (/one, two, three/.test(q.explain) ? { ...q, explain: q.explain.replace('one, two, three', 'one, three, four') } : null)]],
     linePlants: [['a line with a false sum', 5, { say: 'Four plus three equals eight. The plus sign says the groups join.' }], ['a line over another picture', 3, { show: { kind: 'parts', a: 5, b: 3 } }], ['a line with no picture', 6, { show: null }]] });
   ok(`Joining and taking away holds its rules (pass QQ, engineer KC5): ${join.read} questions, each answer and reason worked out again; ${join.info}`, join.bad.length === 0 && join.plants.length === 0, JSON.stringify({ bad: join.bad.slice(0, 6), missed: join.plants }));
+  // Reading the signs alone, never the numbers or the picture, is a guess in kj-sentence (round one's S2, fixer FQ2): the child who picks the
+  // sign that stands alone, and the one who guesses between the two that share a sign, are each right about one time in three. Planted, the
+  // old half and half: questions with two of the picture's sign thinned until they are half. No wrong sentence goes past ten.
+  const signs = Array.from({ length: 3000 }, (_, i) => L.generateQuestion('kj-sentence', i + 1)); const oddOut = (q) => { const S = q.choices.map(sentence); const plus = S.filter((s) => s.sign === '+').length === 1; return q.choices.find((c) => (sentence(c).sign === '+') === plus); };
+  const oddRight = (qs) => qs.filter((q) => oddOut(q) === q.answer).length / qs.length; const pairRight = (qs) => qs.filter((q) => oddOut(q) !== q.answer).length / qs.length / 2; const oldSigns = (() => { let k = 0; return signs.filter((q) => oddOut(q) === q.answer || (k += 1) % 2); })();
+  const past = signs.filter((q) => q.choices.some((c) => { const s = sentence(c); return Math.max(s.x, s.y, s.r) > 10; }));
+  ok(`the signs alone tell nothing in Which number sentence tells about this picture? (the sign that stands alone right ${pct(oddRight(signs))} percent, a guess between the two alike ${pct(pairRight(signs))}, bound 37; half and half, planted, ${pct(oddRight(oldSigns))}), and no sentence goes past ten`, oddRight(signs) <= 0.37 && pairRight(signs) <= 0.37 && oddRight(oldSigns) > 0.4 && !past.length, past.slice(0, 2).map((q) => q.choices.join(' | ')).join('; '));   // TO MEASURE
   const ten = qq5tLesson({ mod: 'making-ten', twice: 0.25, most: 3, lean: 0.42, ownKeys: ['kn-is-ten', (q) => q.answer !== 'Just full'],   // TO MEASURE: five facts, and a round of five questions; seven banks share fifteen turns
     habits: [
       ['the first button', (q) => q.choices[0], 0.05],
@@ -30386,7 +30394,7 @@ const om3tLesson = async (cfg) => {
   // of range (eleven birds, everyone gone, dots that come) is refused.
   const wired = (src) => src.indexOf("if (visual.kind === 'sum' && qq5Parse(visual.show)) return") > 0 && src.indexOf("if (visual.kind === 'sum' && qq5Parse(visual.show)) return") < src.indexOf("if (visual.kind === 'sum') return") && /function QQ5Sum\([\s\S]*?data-sum-movers=\{s\.k\}[\s\S]*?\n\}\n/.test(src) && src.includes('speak(qq5Aloud(c), ');
   const refused = ['k.bird11', 'k.bird6.in5', 'k.bird4.out4', 'k.dot4.in2', 'bird4.in1', 'k.cat3', null].every((t) => L.qq5Parse(t) === null);
-  const aloud = L.qq5Aloud('4 + 3 = 7') === 'four plus three equals seven' && L.qq5Aloud('7 \u2212 2 = 5') === 'seven minus two equals five' && L.qq5Aloud('More') === 'More' && L.qq5Aloud('7 and 3') === '7 and 3';
+  const aloud = L.qq5Aloud('4 + 3 = 7') === 'four plus three equals seven' && L.qq5Aloud('7 \u2212 2 = 5') === 'seven minus two equals five' && L.qq5Aloud('7 = 5 + 2') === 'seven equals five plus two' && L.qq5Aloud('More') === 'More' && L.qq5Aloud('7 and 3') === '7 and 3';
   ok('the pictures and number sentences of Joining and taking away are drawn and said by their own numbers (pass QQ)', wired(UI) && !wired(UI.replace('&& qq5Parse(visual.show)', '')) && refused && aloud, JSON.stringify({ wired: wired(UI), refused, aloud }));
 })(); }
 // Balls, blocks, cans and cones (pre-K 3) holds its rules (pass OM, engineer E4; om4tLesson, in om3tLesson's form, one lesson). In plain

@@ -17319,12 +17319,12 @@ function COUNTING_MODULES() { return [
         { say: 'Taking away leaves fewer. Five is fewer than seven.', show: { kind: 'pair', a: { kind: 'dots', count: 7 }, b: { kind: 'dots', count: 5 } } },
         { say: 'Think before you count. Six ducks swim in the pond, and two ducks swim over to them. Are there more ducks in the pond now, or fewer? More!', show: { kind: 'sum', show: 'k.duck6.in2' } },
         { say: 'This time six ducks swim in the pond, and two ducks leave the pond. Are there more ducks in the pond now, or fewer? Fewer!', show: { kind: 'sum', show: 'k.duck6.out2' } },
-        { say: 'Which number sentence tells this picture? Five green dots join three yellow dots, so look for plus. Five plus three equals eight.', show: { kind: 'parts', a: 5, b: 3 } },
-        { say: 'Which number sentence tells this one? Six dots, and one is crossed out, so look for minus. Six minus one equals five.', show: { kind: 'sum', show: 'k.dot6.out1' } },
+        { say: 'Which number sentence tells about this picture? Five green dots join three yellow dots, so look for plus. Five plus three equals eight.', show: { kind: 'parts', a: 5, b: 3 } },
+        { say: 'Which number sentence tells about this one? Six dots, and one is crossed out, so look for minus. Six minus one equals five.', show: { kind: 'sum', show: 'k.dot6.out1' } },
         { say: 'Your turn, with a grown-up. Hold up four fingers. Your grown-up holds up three more. Say four, then count on together.', show: { kind: 'fingers', count: 4 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.3A (model the action of joining to represent addition and the action of separating to represent subtraction), K.3B (solve word problems using objects and drawings to find sums up to 10 and differences within 10) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches counting on, crossing out and number sentences, and leaves out the child explaining a strategy in words of their own) and Common Core K.OA.A.1, K.OA.A.2 and K.OA.A.5 in part (fluently add and subtract within 5; this lesson teaches ways to add and subtract by counting, and leaves out knowing the answers quickly).'],
+    sources: ['Aligned with Texas TEKS K.3A in part (model the action of joining to represent addition and the action of separating to represent subtraction; this lesson shows joining and separating in pictures, and leaves out the child modeling the action with objects), K.3B (solve word problems using objects and drawings to find sums up to 10 and differences within 10) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches counting on, crossing out and number sentences, and leaves out the child explaining a strategy in words of their own) and Common Core K.OA.A.1 and K.OA.A.2.'],
     generators: ['kj-join-pic', 'kj-take-pic', 'kj-join-story', 'kj-take-story', 'kj-more-or-fewer', 'kj-sentence'],
   },
   {
@@ -47676,7 +47676,9 @@ export const qq5Nouns = (v) => { const s = v && v.kind === 'sum' ? qq5Parse(v.sh
 // A number sentence as a button prints it (4 + 3 = 7, 7 − 2 = 5), and as the voice says it when the button is tapped ("four plus three
 // equals seven"), since a device's voice may read the signs its own way or leave the minus out. Any other choice is said as it is.
 const qq5Sentence = (a, sign, b) => `${a} ${sign} ${b} = ${sign === '+' ? a + b : a - b}`;
-export const qq5Aloud = (c) => { const m = /^(\d{1,2}) ([+\u2212]) (\d{1,2}) = (\d{1,2})$/.exec(String(c)); if (!m) return c; const w = [m[1], m[3], m[4]].map((n) => QQ5_NUM[Number(n)]);
+// The whole can come first too, as Every way to make a number writes it (7 = 5 + 2): "seven equals five plus two" (round one's S6).
+export const qq5Aloud = (c) => { const f = /^(\d{1,2}) = (\d{1,2}) \+ (\d{1,2})$/.exec(String(c)); if (f) { const [t, a, b] = f.slice(1).map((n) => QQ5_NUM[Number(n)]); return t && a && b ? `${t} equals ${a} plus ${b}` : c; }
+  const m = /^(\d{1,2}) ([+\u2212]) (\d{1,2}) = (\d{1,2})$/.exec(String(c)); if (!m) return c; const w = [m[1], m[3], m[4]].map((n) => QQ5_NUM[Number(n)]);
   return w.every(Boolean) ? `${w[0]} ${m[2] === '+' ? 'plus' : 'minus'} ${w[1]} equals ${w[2]}` : c; };
 // Every pair of numbers a story of joining uses (a at first and b that come, six to ten in all) and every pair a story of taking away uses
 // (a at first, six to ten, and b that go), one to five coming or going: twenty-five of each.
@@ -47737,13 +47739,14 @@ function qq5Think(rng) { const t = pick(rng, Object.keys(QQ5_THINGS)); const T =
     aboutWords: [`qq5 think ${t} ${more ? 'in' : 'out'}`], explain: more ? 'More. Some came, and joining makes more.' : 'Fewer. Some went away, and taking away leaves fewer.',
     visual: { kind: 'sum', show: qq5Tok(t, a) }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: more ? `would mean some ${T.many} went away. Listen to the story again. These came.` : `would mean some ${T.many} came. Listen to the story again. These went away.` } }, alsoRight: [] }; }
-// Which number sentence tells this picture? Two groups of dots that join, or dots with some crossed out, and three true sentences: its own,
-// one with the other sign, and one with a number changed, whose sign is the picture's half the time and the other half the time, so the
-// sign that shows twice tells nothing. No wrong sentence can be read off the picture another way: never the two groups the other way
+// Which number sentence tells about this picture? Two groups of dots that join, or dots with some crossed out, and three true sentences: its own,
+// one with the other sign, and one with a number changed, whose sign is the picture's two times in three and the other the third time. So
+// a child who only looks for the sign that stands alone, or for the one that shows twice, is right one time in three, a guess (pass QQ,
+// round one's S2, fixer FQ2; it was half and half, and the sign that stood alone was right half the time). No wrong sentence can be read off the picture another way: never the two groups the other way
 // round, never the whole take away one group beside a picture of joining, and never the ones left and the crossed ones added.
 const QQ5_JOINED = QQ5_INS.filter(([a, b]) => a !== b);
 const QQ5_CROSSED = QQ5_OUTS.filter(([a, b]) => a + b <= 10);
-function qq5Which(rng) { const join = rng() < 0.5; const same = rng() < 0.5; const name = 'That number sentence'; const wrongs = [];
+function qq5Which(rng) { const join = rng() < 0.5; const same = rng() < 2 / 3; const name = 'That number sentence'; const wrongs = [];
   const [a, b] = pick(rng, join ? QQ5_JOINED : QQ5_CROSSED); const n = join ? a + b : a - b; const big = Math.max(a, b); const small = Math.min(a, b);
   const answer = qq5Sentence(a, join ? '+' : '\u2212', b);
   if (join) { const other = 'tells of some going away. Here the groups join.'; wrongs.push([qq5Sentence(big, '\u2212', small), other]);
@@ -47751,9 +47754,9 @@ function qq5Which(rng) { const join = rng() < 0.5; const same = rng() < 0.5; con
     else { const [x, y] = pick(rng, [[big + 1, small], [big - 1, small], [big, small + 1], [big, small - 1]].filter(([p, q]) => q >= 1 && p > q && p !== n)); wrongs.push([qq5Sentence(x, '\u2212', y), other]); } }
   else { const other = 'tells of groups that join. Here some dots are crossed out.'; wrongs.push([qq5Sentence(a, '+', b), other]);
     if (same) { const [x, y] = pick(rng, [[n, b], [a, b + 1], [a, b - 1]].filter(([p, q]) => q >= 1 && p > q && q !== n)); wrongs.push([qq5Sentence(x, '\u2212', y), x !== a ? 'starts with only the dots that are left. Count every dot first.' : 'takes away the wrong number. Count the dots with a cross.']); }
-    else { const [x, y] = pick(rng, [[a, b + 1], [a, b - 1]].filter(([, q]) => q >= 1)); wrongs.push([qq5Sentence(x, '+', y), other]); } }
+    else { const [x, y] = pick(rng, [[a, b + 1], [a, b - 1], [a - 2, b]].filter(([p, q]) => q >= 1 && p !== n && p + q <= 10)); wrongs.push([qq5Sentence(x, '+', y), other]); } }
   const said = qq5Cap(qq5Aloud(answer));
-  return { type: 'choice', story: null, prompt: 'Which number sentence tells this picture?', choices: shuffle(rng, [answer, ...wrongs.map(([c]) => c)]), answer, aboutWords: qq5Key(join ? a : n, b),
+  return { type: 'choice', story: null, prompt: 'Which number sentence tells about this picture?', choices: shuffle(rng, [answer, ...wrongs.map(([c]) => c)]), answer, aboutWords: qq5Key(join ? a : n, b),
     explain: join ? `${said}. The green dots and the yellow dots join, so the sign is plus.` : `${said}. Some dots are crossed out, so the sign is minus.`,
     visual: join ? { kind: 'parts', a, b } : { kind: 'sum', show: qq5Tok('dot', a, 'out', b) }, explainVisual: null,
     whyNot: Object.fromEntries(wrongs.map(([c, why]) => [c, { name, why }])), alsoRight: [] }; }

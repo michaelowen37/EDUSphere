@@ -1462,7 +1462,7 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'K.OA.A.2', text: 'Solve addition and subtraction word problems, and add and subtract within 10.', moduleIds: ['joining-and-taking-away'] },
       { framework: 'CCSS', code: 'K.OA.A.3', text: 'Decompose numbers less than or equal to 10 into pairs in more than one way.', moduleIds: ['making-ten', 'ways-to-make-k'] },
       { framework: 'CCSS', code: 'K.OA.A.4', text: 'For any number from 1 to 9, find the number that makes 10 when added to the given number.', moduleIds: ['making-ten'] },
-      { framework: 'CCSS', code: 'K.OA.A.5', text: 'Fluently add and subtract within 5.', moduleIds: ['joining-and-taking-away'] },
+      { framework: 'CCSS', code: 'K.OA.A.5', text: 'Fluently add and subtract within 5.', moduleIds: [] },   // no lesson asks for the facts within five without counting (pass QQ, EARMARKS E19)
       { framework: 'CCSS', code: 'K.NBT.A.1', text: 'Compose and decompose numbers from 11 to 19 into ten ones and some further ones.', moduleIds: ['eleven-to-twenty'] },
       { framework: 'CCSS', code: 'K.MD.A.1', text: 'Describe measurable attributes of objects, such as length or weight.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
       { framework: 'CCSS', code: 'K.MD.A.2', text: 'Directly compare two objects with a measurable attribute in common.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },

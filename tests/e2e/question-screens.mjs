@@ -1622,7 +1622,9 @@ const ponder = () => page.evaluate(() => {
   const SPELLED = /((?<![A-Za-z'])[A-Za-z](?:(?:, (?:and )?| and )[A-Za-z](?![A-Za-z'])){2,}|\bI spy\b)/; const SHORT_RUN = /^\s*[A-Za-z]{1,7}(?:, [A-Za-z]{1,7})+[.!?]?\s*$/;
   const SENTENCES = new RegExp('(' + L.SENTENCE_BREAK.source + ')');
   const OLDER_KEPT = Object.keys(ALL_STORIES).filter((id) => !STORIES_KEPT[id] && [].concat(ALL_STORIES[id].words || []).some((p) => String(p).split(SENTENCES).some((x) => SHORT_RUN.test(x) || SPELLED.test(x))));   // paragraph by paragraph (round two's code read: the words joined with commas hid a run that ends a paragraph)
-  const OLDER_FLOOR = { stories: 71, spans: 150 }; let olderScreens = 0; let olderSpans = 0;
+  // Since pass QQ (test fixer U1) 105 stories and 147 spans, the counts its run read: Joining and taking away's story, told anew that pass, no
+  // longer says "One, two, three, four, five.", the one kept run that left, at three widths; nothing kept was broken.
+  const OLDER_FLOOR = { stories: 105, spans: 147 }; let olderScreens = 0; let olderSpans = 0;
   const off = []; let spans = 0; let screens = 0; let plantBroken = null; let plantGone = null;
   const plants = async (run) => {
     if (plantBroken === null) { plantBroken = await page.evaluate(() => { const s = [...document.querySelectorAll('[data-whole]')].find((x) => x.offsetParent !== null); if (!s) return null; const br = document.createElement('br'); br.setAttribute('data-plant-br', ''); s.insertBefore(br, s.lastChild); return true; }); plantBroken = !!plantBroken && (await keptRead()).broken.length > 0; await page.evaluate(() => { const b = document.querySelector('[data-plant-br]'); if (b) b.remove(); }); }

@@ -954,3 +954,10 @@ CLAUDE-PART-2.md's line Accuracy first, then new material (Mikey, 2026-10-04, pa
 <!-- CLAUDE-PART-2.md line as pass OM left it, before pass ON changed it, word for word: begin -->
 - Accuracy first, then new material (Mikey, 2026-10-04, pass JZ): the review of what exists comes before any new course; standards no lesson teaches go in docs/EARMARKS.md, the one list since pass KD, and are built after each grade's review (RULES-AUDIT section 10; Mikey's answer to Q48), pre-K 3's and pre-K 4's together before kindergarten. Kindergarten to grade 8 social studies cite 19 TAC §§113.11 to 113.20, Adopted 2022, until they move to the 2026 TEKS, the newest edition (Q153 and Q154).
 <!-- CLAUDE-PART-2.md line as pass OM left it, before pass ON changed it, word for word: end -->
+
+CLAUDE.md's model map line and its line on the read at a pass's start, changed in pass PP under Mikey's standing word of pass NG on CLAUDE.md, at his words of December 24, 2026, on which model does what (RULES-AUDIT section 9's row on the model split names the change):
+
+<!-- CLAUDE.md lines as pass OO left them, before pass PP changed them, word for word: begin -->
+Since Mikey's answer to Q156 (pass OJ) a Fable reader reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.
+- The model map (since pass NG; RULES-AUDIT section 9's row on which model a task runs on): the lead builds on Opus; Fable writes the stories and Wonder questions, runs the research and the flow review (every other week since pass OI), and reads the lessons, the code, the alignment and the final record; Opus reads what Fable wrote, so a different model reads than wrote, and the screens, the one read on the builder's own model, for its screenshots' cost, the Fable code read covering the screen code; Sonnet does chores a script can check; every change finishes with `./check.sh`.
+<!-- CLAUDE.md lines as pass OO left them, before pass PP changed them, word for word: end -->

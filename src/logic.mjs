@@ -4943,7 +4943,7 @@ function LETTER_MODULES() { return [
     tagline: 'Which picture starts with it?',
     requires: ['letter-sounds'],
     lesson: {
-      paragraphs: ['Every word starts with a sound, and that sound tells you its first letter. Bear starts with buh, so bear starts with B.', 'Say the picture\'s name slowly and listen to the start. Fish and frog both start with fff, so both start with F.'],
+      paragraphs: ['Every word starts with a sound, and that sound usually tells you its first letter. Bear starts with buh, so bear starts with B.', 'Say the picture\'s name slowly and listen to the start. Fish and frog both start with fff, so both start with F.'],
       keyIdea: 'Say the name. Hear the first sound. Match it to the letter.',
       example: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'cat' }, caption: 'Bear starts with B. Cat starts with C.' },
       script: [
@@ -4988,16 +4988,16 @@ function LETTER_MODULES() { return [
     tagline: 'Words that sound alike',
     requires: ['letter-sounds'],
     lesson: {
-      paragraphs: ['Two words rhyme when they sound the same from their middle to their end. Cat and hat rhyme, because both end with at. Only their starts are different, cuh in cat and huh in hat.', 'Words that end differently do not rhyme. Cat and dog do not rhyme, because cat ends with at and dog ends with og.', 'To check for a rhyme, say the words out loud and listen to the end of each one. Dog, log and fog all end with og, so all three rhyme with each other.'],
+      paragraphs: ['Two words rhyme when they sound the same from their middle to their end. Cat and hat rhyme, because both end with at. Only their starts are different, cuh in cat and huh in hat.', 'Words that end differently do not rhyme. Cat and dog do not rhyme, because cat ends with at and dog ends with og.', 'To check for a rhyme, say the words out loud and listen to more than the very last sound. Dog, log and fog all end with og, so all three rhyme with each other.'],
       keyIdea: 'Words rhyme when their last parts sound the same, like cat and hat. Listen to more than the very last sound.',
       example: { kind: 'letters', text: 'cat hat', highlight: 'at', caption: 'Cat and hat both end with at, so they rhyme.' },
       script: [
         { say: 'Cat. Hat. Listen to the ends. Both words end with at, so cat and hat rhyme.', show: { kind: 'letters', text: 'cat hat', highlight: 'at' } },
-        { say: 'Their starts are different, cuh in cat and huh in hat. A rhyme only needs the ends to match.', show: { kind: 'letters', text: 'cat hat', highlight: 'first' } },
+        { say: 'Their starts are different, cuh in cat and huh in hat. Rhyming words only need their last parts to sound the same.', show: { kind: 'letters', text: 'cat hat', highlight: 'first' } },
         { say: 'Dog and log rhyme too, because both end with og.', show: { kind: 'letters', text: 'dog log', highlight: 'og' } },
         { say: 'Cat and dog do not rhyme. Cat ends with at, but dog ends with og.', show: { kind: 'letters', text: 'cat dog' } },
         { say: 'Some rhymes come in big families. Dog, log and fog all end with og.', show: { kind: 'letters', text: 'dog log fog', highlight: 'og' } },
-        { say: 'Say both words out loud and listen to the end of each one. If the ends match, the words rhyme.', show: { kind: 'letters', text: 'hat bat', highlight: 'at' } },
+        { say: 'Say both words out loud, and listen to more than the very last sound. Hat and bat both end with at. Their last parts sound the same, so they rhyme.', show: { kind: 'letters', text: 'hat bat', highlight: 'at' } },
       ],
     },
     sources: ['Aligned with TEKS K.2A.i in part (identifying and producing rhyming words; this lesson teaches hearing which words rhyme and choosing a word that rhymes with another, and leaves out coming up with a rhyming word of one\'s own) and CCSS RF.K.2.A.'],
@@ -10424,7 +10424,7 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       // Full standard (pass JY): weather words with their causes (rain and snow fall from the clouds), wind as moving air (TEKS
       // K.10C), weather changing day to day and with the seasons (K.10B), and dressing for it, which its questions ask.
-      paragraphs: ['Weather is what the sky and the air are doing today. When the sun is out, the day is sunny. When rain falls from the clouds, the day is rainy, and when it is very cold, snow can fall instead, and the day is snowy. If you hear thunder, go inside with a grown-up right away, because lightning can hurt you.', 'Wind is air that moves. We cannot see the wind, but we can see what it does, like blowing leaves or making a ribbon dance.', 'Weather changes from day to day, and over the year it changes with the seasons. Winter brings colder days and summer brings hotter ones, so we dress for the weather, a warm coat for snow, a raincoat for rain and a sun hat for a sunny day.'],
+      paragraphs: ['Weather is what the sky and the air are doing today. When the sun is out, the day is sunny. When rain falls from the clouds, the day is rainy. If you hear thunder, go inside with a grown-up right away, because lightning can hurt you. When it is very cold, snow can fall from the clouds instead, and the day is snowy.', 'Wind is air that moves. We cannot see the wind, but we can see what it does, like blowing leaves or making a ribbon dance.', 'Weather changes from day to day, and over the year it changes with the seasons. Winter brings colder days and summer brings hotter ones, so we dress for the weather, a warm coat for snow, a raincoat for rain and a sun hat for a sunny day.'],
       keyIdea: 'Weather is what the sky and the air are doing today. It changes from day to day and with the seasons.',
       example: { kind: 'icon', name: 'rain', caption: 'Rain falls from the clouds. It is rainy.' },
       script: [
@@ -10470,7 +10470,7 @@ function K_SCIENCE_MODULES() { return [
     tagline: 'Water, sun, air, soil and space',
     lesson: {
       // Full standard (pass JY): all five needs TEKS K.12A names (air, sunlight, water, nutrients in the soil and space), each
-      // with what it does. Nutrients are not called food, since a plant makes its own food from sunlight.
+      // with what it does. Nutrients are not called food, since a plant makes its own food in its leaves, using sunlight.
       paragraphs: ['A plant needs water, and its roots drink it up from the soil. A plant needs sunlight, and its leaves use the light to make food for the plant. A plant needs air too, just like you.', 'Most plants grow in soil, which holds nutrients, tiny bits a plant needs to grow strong. And a plant needs space, room for its roots to spread and its leaves to reach out.', 'Water, sunlight, air, nutrients and space. Give a plant all five and it grows, but take one away, like the light, and it droops. A plant does not need a rock, a nail or a magnet.'],
       keyIdea: 'A plant needs water, sunlight, air, nutrients from the soil and space to grow.',
       example: { kind: 'icon', name: 'drop', caption: 'A drop of water. Roots drink it from the soil.' },
@@ -10496,12 +10496,12 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       // Full standard (pass JY): why the sun warms us, why we keep away from hot things, and that hot things cool and cold things
       // warm until they match the room, the idea its story turns on and the lesson never said.
-      paragraphs: ['Some things are hot. The sun is hot, and its light warms the ground, the air and you. Fire is hot too, and hot things can burn, so we keep away from them. A slide in the summer sun can burn too, so ask a grown-up to check it first.', 'Some things are cold. Ice is cold, and snow is cold too. Hot things cool down and cold things warm up, until they are as warm as the room around them.', 'We dress for hot and cold. On a cold, snowy day we wear a warm coat, and on a hot, sunny day we find some shade and drink water.'],
+      paragraphs: ['Some things are hot. The sun is hot, and its light warms the ground, the air and you. Fire is hot too, and hot things can burn, so we keep away from them. A slide in the summer sun can get hot enough to burn your skin, so ask a grown-up to check it first.', 'Some things are cold. Ice is cold, and snow is cold too. Hot things cool down and cold things warm up, until they are as warm as the room around them.', 'We dress for hot and cold. On a cold, snowy day we wear a warm coat, and on a hot, sunny day we find some shade and drink water.'],
       keyIdea: 'Some things are hot and some are cold. Hot things cool down and cold things warm up.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'ice' }, caption: 'The sun is hot. Ice is cold.' },
       script: [
         { say: 'The sun is hot. Its light warms the ground, the air and you.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'Fire is hot too. Hot things can burn, so we keep away from them. A slide in the summer sun can burn too, so ask a grown-up to check it first.', show: { kind: 'icon', name: 'fire' } },
+        { say: 'Fire is hot too. Hot things can burn, so we keep away from them. A slide in the summer sun can get hot enough to burn your skin, so ask a grown-up to check it first.', show: { kind: 'icon', name: 'fire' } },
         { say: 'Ice is cold, and snow is cold too. Touch snow and your fingers feel chilly.', show: { kind: 'pair', a: { kind: 'icon', name: 'ice' }, b: { kind: 'icon', name: 'snow' } } },
         { say: 'Hot things cool down, and cold things like ice warm up and melt, until they are as warm as the room.', show: { kind: 'icon', name: 'ice' } },
         { say: 'On a cold, snowy day we wear a warm coat. On a hot, sunny day we find some shade and drink water.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'sun' } } },
@@ -10546,11 +10546,11 @@ function K_SCIENCE_MODULES() { return [
     tagline: 'What a magnet pulls, and how magnets push and pull',
     lesson: {
       // Full standard, pass KK (earmark E1, TEKS K.7): a magnet pulls things made of iron or steel (a steel paper clip, a steel
-      // nail) and not wood, cloth, rock, or a penny, which is metal without iron; two magnets pull together one way and push
+      // nail) and not wood, cloth, or a penny, which is metal without iron; two magnets pull together one way and push
       // apart the other; a fridge magnet pulls through paper to the steel door; and magnets never go in a mouth. It says the
       // same things in the same words as the grade 2 Magnets lesson, so a child hears one voice.
       paragraphs: ['A magnet can pull some things toward it, even before it touches them. Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel is mostly iron. A magnet pulls iron and steel. A nail is steel too, so a magnet pulls a nail.', 'A magnet does not pull this rock, a block of wood or a sock. None of them is made of iron or steel. A magnet does not pull every metal either. A penny is metal, but it has no iron in it, so a magnet does not pull a penny.', 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap. Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door. Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.'],
-      keyIdea: 'A magnet pulls things made of iron or steel, like a paper clip or a nail, and not wood, cloth, rock or a penny. Two magnets pull together one way and push apart the other way.',
+      keyIdea: 'A magnet pulls things made of iron or steel, like a paper clip or a nail, and not wood, cloth or a penny. Two magnets pull together one way and push apart the other way.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'clip' }, caption: 'A magnet pulls a paper clip. The paper clip is steel, and steel is mostly iron.' },
       script: [
         { say: 'This is a magnet. A magnet can pull some things toward it, even before it touches them.', show: { kind: 'icon', name: 'magnet' } },
@@ -22424,7 +22424,7 @@ function KINDER_CIVICS_MODULES() { return [
       // Earmark E3, pass KM (TEKS K.3C, identify and use geographic tools that aid in determining location, including maps
       // and globes, and K.14D, create and interpret visuals, including pictures and maps): what a map is, what its marks
       // stand for, how to follow one, what a globe is and why a flat map of the world cannot be exact, and drawing a map.
-      paragraphs: ['A map is a drawing of a place as if you looked down on it from above, like a bird. A map of a school shows the building, the office and the playground. On a map, little pictures and colors stand for real things. A blue line is a river. A green patch is a park. A small square can be a house.', 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side. The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', 'Texas is on the globe, but it looks small there, and your town is too small to see at all. A map of Texas shows Texas big, with its towns. You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.'],
+      paragraphs: ['A map is a drawing of a place as if you looked down on it from above, like a bird. A map of a school shows the building, the office and the playground. On a map, little pictures and colors stand for real things. A blue line is a river. A green patch is a park. A small square can be a house.', 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side. The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', 'Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with its towns. You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.'],
       keyIdea: 'A map is a drawing of a place from above. A globe is a round model of the whole Earth.',
       example: { kind: 'icon', name: 'globe', caption: 'A globe is a round model of the whole Earth. Blue is the water, and green and brown are the land.' },
       script: [
@@ -22433,7 +22433,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', show: { kind: 'icon', name: 'map' } },
         { say: 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side.', show: { kind: 'icon', name: 'globe' } },
         { say: 'The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', show: { kind: 'pair', a: { kind: 'icon', name: 'globe' }, b: { kind: 'icon', name: 'ball' } } },
-        { say: 'Texas is on the globe, but it looks small there, and your town is too small to see at all. A map of Texas shows Texas big, with its towns.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [78, 76, 'San Antonio']] } },
+        { say: 'Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with its towns.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [78, 76, 'San Antonio']] } },
         { say: 'You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.', show: { kind: 'icon', name: 'map' } },
         { say: 'A map is a drawing of a place from above. A globe is a round model of the whole Earth.', show: { kind: 'pair', a: { kind: 'icon', name: 'map' }, b: { kind: 'icon', name: 'globe' } } },
       ],
@@ -22991,7 +22991,7 @@ function HEALTHK_MODULES() { return [
       // toothpaste the size of a pea, a grown-up's help, and spitting out the toothpaste (TEKS K.2B).
       paragraphs: ['Germs in your mouth eat the sugar left on your teeth, and they can make tiny holes called cavities. Brushing sweeps the sugar and the germs away.', 'Brush two times a day, in the morning and at night, for two minutes each time. Use a dab of fluoride toothpaste the size of a pea, brush the fronts, the backs and the chewing sides of every tooth, and spit out the toothpaste when you are done. A grown-up helps you brush, to reach every tooth.', 'Brushing at night matters most, because your mouth makes less spit while you sleep and germs have all night to work. Water is the best drink for your teeth, since it rinses sugar away.'],
       keyIdea: 'Brush two times a day for two minutes, every side of every tooth.',
-      example: { kind: 'flow', steps: ['fronts', 'backs', 'chewing sides', 'tongue', 'spit'], caption: 'Around the mouth in two minutes, every side of every tooth.',
+      example: { kind: 'flow', steps: ['fronts', 'backs', 'chewing sides', 'spit'], caption: 'Around the mouth in two minutes, every side of every tooth.',
         another: ['Your teeth are like a fence with a picket for every tooth. Paint every picket on both sides, or the unpainted ones rot.',
           { text: 'Two minutes feels long, so split it into thirty seconds for each corner of your mouth, top right, top left, bottom left and bottom right.', visual: { kind: 'flow', steps: ['top right', 'top left', 'bottom left', 'bottom right'] } },
           'Morning brushing cleans up after breakfast. Night brushing matters most, because germs have all night to work.'] },
@@ -22999,7 +22999,7 @@ function HEALTHK_MODULES() { return [
         { say: 'Germs in your mouth eat the sugar left on your teeth, and they can make tiny holes called cavities.', show: null },
         { say: 'Brushing sweeps the sugar and the germs away. Brush two times a day, in the morning and at night.', show: null },
         { say: 'Brush for two minutes, with a dab of fluoride toothpaste the size of a pea. A grown-up helps you brush, to reach every tooth.', show: null },
-        { say: 'Brush the fronts, the backs and the chewing sides of every tooth, then spit out the toothpaste.', show: { kind: 'flow', steps: ['fronts', 'backs', 'chewing sides', 'tongue', 'spit'] } },
+        { say: 'Brush the fronts, the backs and the chewing sides of every tooth, then spit out the toothpaste.', show: { kind: 'flow', steps: ['fronts', 'backs', 'chewing sides', 'spit'] } },
         { say: 'Brushing at night matters most. Your mouth makes less spit while you sleep, so germs have all night to work.', show: null },
         { say: 'Water is the best drink for your teeth. A cup of water rinses sugar away.', show: { kind: 'icon', name: 'cup' } },
       ],
@@ -23255,7 +23255,7 @@ function HEALTHK_MODULES() { return [
       // tobacco and drugs on physical health; K.14, refusal skills and how to get help from a parent or another trusted adult
       // in unsafe situations involving alcohol, tobacco and other drugs). Harm facts follow the CDC and the National Institute
       // on Drug Abuse, said at a child's level.
-      paragraphs: ['Medicine helps when you are sick, but only when it is the right medicine, the right amount, at the right time. So only a grown-up gives you medicine, a parent, a nurse or a doctor, and never a friend, and you never take medicine on your own. Some medicine looks like candy, and some candy looks like medicine, so never eat or drink something you find, and ask a grown-up first.', 'Some things are not for kids at all. Alcohol is in beer and wine, and it is for grown-ups only, because it makes a person slow and clumsy, and too much hurts the body. Tobacco is in cigarettes, and the smoke hurts the lungs and the heart, so people who smoke get out of breath and sick. A vape has no tobacco, but most vapes have nicotine, the drug in tobacco that makes it very hard to stop, and the cloud from a vape hurts the lungs too.', 'Drugs that are not medicine from a grown-up can hurt your brain and your body, and some can hurt a person with just one try. That is why they are never for kids.', 'If anyone offers you a pill, a drink, a cigarette or a vape, say no in a strong voice, walk away, and tell a parent or another trusted adult. If you find pills, a vape or a bottle lying around, do not touch them. Go and tell a grown-up.'],
+      paragraphs: ['Medicine helps when you are sick, but only when it is the right medicine, the right amount, at the right time. So only a grown-up gives you medicine, a parent, a nurse or a doctor, and never a friend, and you never take medicine on your own. Some medicine looks like candy, and some candy looks like medicine, so never eat or drink something you find, and ask a grown-up first.', 'Some things are not for kids at all. Alcohol is in beer and wine, and it is for grown-ups only, because it makes a person slow and clumsy, and too much hurts the body. Tobacco is in cigarettes, and the smoke hurts the lungs and the heart, so people who smoke get out of breath and sick. A vape has no tobacco, but most vapes have nicotine, the drug in tobacco that makes it very hard to stop, and the cloud from a vape can hurt the lungs too.', 'Drugs that are not medicine from a grown-up can hurt your brain and your body, and some can hurt a person with just one try. That is why they are never for kids.', 'If anyone offers you a pill, a drink, a cigarette or a vape, say no in a strong voice, walk away, and tell a parent or another trusted adult. If you find pills, a vape or a bottle lying around, do not touch them. Go and tell a grown-up.'],
       keyIdea: 'Medicine comes only from a grown-up, in the right amount at the right time. Alcohol, tobacco and drugs hurt a body, so they are not for kids. Say no, walk away, and tell a trusted adult.',
       example: { kind: 'icon', name: 'bottle', caption: 'Medicine helps, but only when a grown-up gives it. Never take it on your own.' },
       script: [
@@ -23263,7 +23263,7 @@ function HEALTHK_MODULES() { return [
         { say: 'So only a grown-up opens the bottle and gives you medicine, a parent, a nurse or a doctor, and never a friend. You never take medicine on your own.', show: { kind: 'icon', name: 'bottle' } },
         { say: 'Some medicine looks like candy, and some candy looks like medicine, so never eat or drink something you find, and ask a grown-up first.', show: null },
         { say: 'Some things are not for kids at all. Alcohol is in beer and wine, and it is for grown-ups only, because it makes a person slow and clumsy, and too much hurts the body.', show: null },
-        { say: 'Tobacco is in cigarettes, and the smoke hurts the lungs and the heart, so people who smoke get out of breath and sick. A vape has no tobacco, but most vapes have nicotine, the drug in tobacco that makes it very hard to stop, and the cloud from a vape hurts the lungs too.', show: { kind: 'icon', name: 'cigarette' } },
+        { say: 'Tobacco is in cigarettes, and the smoke hurts the lungs and the heart, so people who smoke get out of breath and sick. A vape has no tobacco, but most vapes have nicotine, the drug in tobacco that makes it very hard to stop, and the cloud from a vape can hurt the lungs too.', show: { kind: 'icon', name: 'cigarette' } },
         { say: 'Drugs that are not medicine from a grown-up can hurt your brain and your body, and some can hurt a person with just one try. That is why they are never for kids.', show: null },
         { say: 'If anyone offers you a pill, a drink, a cigarette or a vape, say no in a strong voice, or stop, then walk away, and tell a parent or another trusted adult.', show: { kind: 'icon', name: 'stop' } },
         { say: 'If you find pills, a vape or a bottle lying around, do not touch them. Go and tell a grown-up.', show: { kind: 'icon', name: 'bottle' } },
@@ -23420,7 +23420,7 @@ function TECHK_MODULES() { return [
       keyIdea: 'A pattern repeats. A loop says do it again, and how many times.',
       example: { kind: 'flow', steps: ['clap four times', 'jump three times', 'blink two times'], caption: 'Three loops. Each one says what to do and how many times.',
         another: ['Look at beads on a string, red, blue, red, blue. Cover the string with your hand and you can still say what the next bead is. That is what a pattern gives you.',
-          { text: 'A song has a chorus that comes back after every verse. The singer does not write it out three times, because the page says repeat. That is a loop.', visual: { kind: 'flow', steps: ['verse', 'chorus', 'verse', 'chorus'] } },
+          { text: 'A song has a chorus that comes back after every verse. The singer does not write it out three times, because the page says repeat, the way a loop tells a computer to.', visual: { kind: 'flow', steps: ['verse', 'chorus', 'verse', 'chorus'] } },
           'Forward, forward, forward, turn is four steps. Forward three times, then turn, is two. Same walk, fewer words.'] },
     },
     sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(1)(B) (identify simple patterns and make predictions based on the patterns) and 126.1(c)(2) in part (create a sequence of code with or without technology such as solving a maze using drag-and-drop programming or creating step-by-step directions for student movement to a specific location; this lesson teaches what a loop is, a step and how many times, such as a toy robot that moves forward three times and then turns, and leaves out creating a sequence of steps), and CSTA K-12 CS Standards 1A-AP-10.'],
@@ -24240,7 +24240,7 @@ function ARTSK_MODULES() { return [
     lesson: {
       paragraphs: ['You have five voices. A singing voice. A speaking voice. A whispering voice. A calling voice, for across the yard. And an inner voice, the one you hear only inside your head. A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and often lower.', 'Instruments come in families, and each family makes its sound a different way. String instruments, like a guitar or a violin, have strings you pluck or bow. Wind instruments, like a flute or a trumpet, sound when you blow. Flutes are woodwinds and trumpets are brass, and both are wind instruments. Percussion instruments, like a drum or a shaker, sound when you hit or shake them.', 'Every family has its own sound, and you can tell them apart with your eyes closed.', 'People sing songs and play music games everywhere, rhymes, folk songs and songs for holidays. When someone plays for you, be a good audience. Sit quietly, put your brain on the music, and clap at the end.'],
       // Full standard, pass KJ: a spoken script; woodwinds and brass named inside the wind family, so the three families do not
-      // have to be unlearned; a grown-up's voice is lower and bigger (timbre, 117.103(b)(1)(B)); the audience rule says what the
+      // have to be unlearned; a grown-up's voice is fuller and heavier, and often lower (timbre, 117.103(b)(1)(B)); the audience rule says what the
       // listening lesson says (your brain on the music); colons gone; the painting P10 sits on the families line.
       script: [
         { say: 'You have five voices. A singing voice, a speaking voice, and a whispering voice.', show: { kind: 'flow', steps: ['singing', 'speaking', 'whispering'] } },
@@ -26229,16 +26229,17 @@ function PHILK_MODULES() { return [
     tagline: 'A reason comes after because, and it has to be about the thing',
     requires: ['i-wonder'],
     lesson: {
-      paragraphs: ['A reason is what comes after because. We should go outside, because the sun is out. That is a reason, because it is about going outside, and it is true.', 'We should go outside, because my shirt is blue. That is not a reason. It is not about going outside at all. A reason has to be about the thing.', 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why. Because I said so is an order, not a reason. A grown-up\'s order can keep you safe. Follow it, and ask for the reason after. A reason is about the thing, and it is true.', 'A great question is how do you know? Then you go and look. If you can see it or count it, you can point to it, and other people can check it too.'],
+      paragraphs: ['A reason is what comes after because. We should go outside, because the sun is out. That is a reason, because it is about going outside, and it is true.', 'We should go outside, because my shirt is blue. That is not a reason. It is not about going outside at all. A reason has to be about the thing.', 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why. Because I said so is an order, not a reason. Some orders keep you safe, like stop, when a car is coming. When a grown-up you trust says stop, stop first, and ask for the reason after. A reason is about the thing, and it is true.', 'A great question is how do you know? Then you go and look. If you can see it or count it, you can point to it, and other people can check it too.'],
       // Full standard, pass KF: a spoken script; a reason is about the thing and true, said with its reason each time; how do you
-      // know leads to looking, and what you can point to, other people can check.
+      // know leads to looking, and what you can point to, other people can check. An order is no reason, yet a child still stops at a
+      // trusted grown-up's stop (pass PP); it never says to follow any grown-up's order, since My space and my no teaches when to say no.
       script: [
         { say: 'A reason is what comes after because. We should go outside, because the sun is out.', show: { kind: 'flow', steps: ['we should go outside', 'because', 'the sun is out'] } },
         { say: 'That is a reason, because it is about going outside, and it is true. The sun is out.', show: { kind: 'icon', name: 'sun' } },
         { say: 'We should go outside, because my shirt is blue. That is not a reason, because it is not about going outside at all.', show: null },
         { say: 'A reason has to be about the thing.', show: null },
         { say: 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why.', show: { kind: 'letters', text: 'because' } },
-        { say: 'Because I said so is an order, not a reason. A grown-up\'s order can keep you safe. Follow it, and ask for the reason after.', show: null },
+        { say: 'Because I said so is an order, not a reason. Some orders keep you safe, like stop, when a car is coming. When a grown-up you trust says stop, stop first, and ask for the reason after.', show: null },
         { say: 'A reason is about the thing, and it is true.', show: null },
         { say: 'A great question is how do you know? Then you go and look.', show: null },
         { say: 'If you can see it or count it, you can point to it, and other people can check it too.', show: { kind: 'flow', steps: ['how do you know?', 'go and look', 'now we know'] } },
@@ -29416,12 +29417,12 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
   },
   'sk-see-in-dark': (rng) => {
-    const Q = [['The closet door is shut, and no light gets in. The flashlight is off.', 'Can you see your shoes in this closet?', ['No, there is no light', 'Yes, a little', 'Yes, in color'], 'No, there is no light', 'With no light at all, you cannot see your shoes. You can only see things when there is light.'],
+    const Q = [['The closet door is shut, and no light gets in. The flashlight is off.', 'Can you see your shoes in this closet?', ['No, not at all', 'Yes, a little', 'Yes, in color'], 'No, not at all', 'With no light at all, you cannot see your shoes. You can only see things when there is light.'],
       ['The closet door is shut, but now the flashlight is on.', 'Can you see your shoes in this closet now?', ['Yes, the light shows them', 'No, it is still dark', 'Only on Mondays'], 'Yes, the light shows them', 'The flashlight makes light, and the light shows your shoes. You can only see things when there is light.'],
       [null, 'With only a little light, how does a red ball look?', ['Dim and gray', 'Bright and red', 'Bigger'], 'Dim and gray', 'With just a little light, a red ball looks dim and gray. A little light shows a little.'],
       [null, 'With lots of light, how does a red ball look?', ['Bright and red', 'Dim and gray', 'Smaller'], 'Bright and red', 'With lots of light, the ball looks bright and red. Lots of light shows its color.'],
       [null, 'What do you need to see anything at all?', ['Light', 'A hat', 'Wind'], 'Light', 'You can only see things when there is light. In the dark you see nothing at all.'],
-      ['It is night, the lamp is off, and no light gets into the room.', 'Can you see the colors of your toys in this room?', ['No, there is no light', 'Yes, every color'], 'No, there is no light', 'With no light, you cannot see your toys or their colors. Turn on the lamp, and there they are.']];
+      ['It is night, the lamp is off, and no light gets into the room.', 'Can you see the colors of your toys in this room?', ['No, not at all', 'Yes, every color'], 'No, not at all', 'With no light, you cannot see your toys or their colors. Turn on the lamp, and there they are.']];
     const [story, prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -30026,7 +30027,9 @@ Object.assign(GENERATORS, {
     const PICS = [['bear', 'B'], ['bee', 'B'], ['cat', 'C'], ['duck', 'D'], ['fox', 'F'], ['fish', 'F'], ['frog', 'F'], ['rabbit', 'R'], ['snail', 'S'], ['turtle', 'T'], ['whale', 'W']];
     // The question says each picture's name, in the buttons' order, since a child who calls the rabbit a bunny hears buh (pass PP).
     // The owl is out: it does not start with the sound O makes in this course, the start of octopus.
-    const [animal, letter] = pick(rng, PICS); const [other] = pick(rng, PICS.filter((x) => x[1] !== letter)); const two = shuffle(rng, [animal, other]);
+    // Two first sounds a child can take for each other never stand together: duck and turtle (duh, tuh), rabbit and whale (rrr, wuh).
+    const close = { D: 'T', T: 'D', R: 'W', W: 'R' };
+    const [animal, letter] = pick(rng, PICS); const [other] = pick(rng, PICS.filter((x) => x[1] !== letter && x[1] !== close[letter])); const two = shuffle(rng, [animal, other]);
     return { type: 'choice', story: null, prompt: `Tap the picture that starts with ${letter}. ${capFirst(two[0])}, or ${two[1]}?`, choices: two.map((x) => `pic:${x}`), answer: `pic:${animal}`,
       explain: `${animal.charAt(0).toUpperCase() + animal.slice(1)} starts with ${letter}.`, visual: null, explainVisual: { kind: 'pic', name: animal } };
   },
@@ -32627,8 +32630,8 @@ Object.assign(GENERATORS, {
   },
   'tk-again': (rng) => {
     const Q = [['Red, blue, red, blue. What comes next?', ['red', 'blue', 'green'], 'red', 'The pattern repeats. After blue, red comes again.'],
-      ['Red, blue, red, blue. What do we call colors that repeat like that?', ['a pattern', 'a password', 'a printer'], 'a pattern', 'A pattern is what you see or hear repeat, like red, blue, red, blue.'],
-      ['What do we call telling a computer to do a step again and again?', ['a loop', 'a password', 'a picture'], 'a loop', 'A loop is how you tell a computer to repeat, like clap four times.'],
+      ['Red, blue, red, blue. What do we call colors that repeat like that?', ['a pattern', 'a story', 'a number'], 'a pattern', 'A pattern is what you see or hear repeat, like red, blue, red, blue.'],
+      ['What do we call telling a computer to do a step again and again?', ['a loop', 'a story', 'a picture'], 'a loop', 'A loop is how you tell a computer to repeat, like clap four times.'],
       ['A loop needs what to do and what else?', ['how many times', 'a color', 'a friend'], 'how many times', 'A loop needs what to do and how many times, like jump three times.'],
       ['Which one is a loop?', ['clap four times', 'clap once', 'sit still'], 'clap four times', 'Clap four times says clap, and how many times. That is a loop.'],
       ['What helps you guess what comes next?', ['a pattern', 'a mouse', 'a bite'], 'a pattern', 'When you know the pattern, you can guess what comes next.']];
@@ -33158,7 +33161,7 @@ Object.assign(GENERATORS, {
       ['Is this a reason?', ['yes, it is about the apple and it is true', 'no, it is silly', 'no, it is an order'], 'yes, it is about the apple and it is true', 'It is a reason. Being hungry is about wanting food, and it is true.', 'I want an apple, because I am hungry.'],
       ['Is this a reason?', ['no, Tuesday has nothing to do with apples', 'yes', 'only if it is sunny'], 'no, Tuesday has nothing to do with apples', 'It is silly, because Tuesday has nothing to do with apples. A reason has to be about the thing.', 'I want an apple, because it is Tuesday.'],
       ['You want everyone to go outside. You say, because I want to. What is that?', ['only a wish', 'a reason', 'a question'], 'only a wish', 'It is only a wish. It does not tell the others why they should go outside too.'],
-      ['Because I said so is what?', ['an order', 'a reason', 'a song'], 'an order', 'Because I said so is an order, not a reason. A grown-up\'s order can keep you safe, so follow it, and ask for the reason after.'],
+      ['Because I said so is what?', ['an order', 'a reason', 'a song'], 'an order', 'Because I said so is an order, not a reason. Some orders keep you safe, so when a grown-up you trust says stop, stop first, and ask for the reason after.'],
       ['A reason has to be about the thing, and it has to be what?', ['true', 'loud', 'long'], 'true', 'A reason is about the thing, and it is true. If it is not true, it cannot hold the idea up.'],
       ['What is a great question when you are not sure?', ['how do you know?', 'is it lunch?', 'who is first?'], 'how do you know?', 'Ask how do you know? Then you go and look for yourself.'],
       ['You do not know if it will rain. What do you do?', ['go and look', 'guess and shout', 'say it will'], 'go and look', 'Go and look. If you can see it, you can point to it, and other people can check it too.'],
@@ -35341,7 +35344,7 @@ Object.assign(GENERATORS, {
     const Q = [['What do you do?', ['Say no, and that is not rude', 'Let him, to be polite', 'Laugh and say nothing'], 'Say no, and that is not rude', 'You can say no to a hug or a tickle you do not want, even from someone you know, and that is not rude.', 'A cousin wants to tickle you, and you do not like it.'],
       ['What should you say?', ['No, I do not like that. Stop.', 'Nothing', 'Okay'], 'No, I do not like that. Stop.', 'If something feels wrong, say no in a strong voice. No, I do not like that. Stop. Then walk away and go to a trusted adult.', 'Something someone is doing feels wrong to you.'],
       ['After you say no, what comes next?', ['Walk away and go to a trusted adult', 'Stay and argue', 'Say sorry'], 'Walk away and go to a trusted adult', 'After a strong no, walk away and go to a trusted adult.', null],
-      ['What do you do?', ['Check first with the grown-up who is taking care of you', 'Go, since you know her', 'Go, but only for a minute'], 'Check first with the grown-up who is taking care of you', 'If anyone asks you to go somewhere, even someone you know, check first with the grown-up who is taking care of you. No check, no go.', 'A neighbor you know says, come and see something in my car.'],
+      ['What do you do?', ['Check first with the grown-up who is taking care of you', 'Go along, since she is a neighbor and you know her', 'Look inside the car for just one minute, and then come right back'], 'Check first with the grown-up who is taking care of you', 'If anyone asks you to go somewhere, even someone you know, check first with the grown-up who is taking care of you. No check, no go.', 'A neighbor you know says, come and see something in my car.'],
       ['What is the answer?', ['No', 'Yes, because they dared you'], 'No', 'If a friend dares you to do something unsafe, the answer is no, and then you tell.', 'A friend dares you to climb onto the roof of the shed.'],
       ['Should people ask before a hug?', ['Yes', 'No'], 'Yes', 'People ask before a hug, because your personal space is yours.', null],
       ['What do you do?', ['Tell a parent or another trusted adult anyway', 'Keep quiet, since you were told to', 'Wait a few years'], 'Tell a parent or another trusted adult anyway', 'If anyone makes you feel uncomfortable, scared or unsafe, tell a trusted adult, even if you were told not to.', 'Someone makes you feel unsafe and tells you not to tell anyone.']];
@@ -35358,7 +35361,7 @@ Object.assign(GENERATORS, {
   'hk-bullying': (rng) => {
     const Q = [['What is bullying?', ['Being mean to someone on purpose, again and again', 'One accident', 'A game everyone likes'], 'Being mean to someone on purpose, again and again', 'Bullying is when someone keeps being mean to another person on purpose, again and again.', null],
       ['Which one is bullying?', ['Calling someone names every day', 'Bumping someone once by accident', 'Losing a game'], 'Calling someone names every day', 'Hitting, pushing, calling names, taking things, or leaving someone out every time are all bullying.', null],
-      ['Someone bumps you once by accident. Is that bullying?', ['No, it was an accident', 'Yes, it is bullying'], 'No, it was an accident', 'An accident is not bullying. But you can always tell a grown-up when someone hurts you, even one time.', null],
+      ['Someone bumps you once in line, and says sorry right away. Is that bullying?', ['No, it was an accident', 'Yes, it is bullying'], 'No, it was an accident', 'An accident is not bullying. But you can always tell a grown-up when someone hurts you, even one time.', null],
       ['What do you do?', ['Say stop, walk away, and tell a trusted adult', 'Push back harder', 'Say nothing and hope it stops'], 'Say stop, walk away, and tell a trusted adult', 'If someone bullies you, say stop in a strong voice, walk away, and tell a parent, a teacher or another trusted adult.', 'Someone keeps pushing you in line every day.'],
       ['Is telling a grown-up about bullying tattling?', ['No, telling is getting help when someone is being hurt', 'Yes'], 'No, telling is getting help when someone is being hurt', 'Telling is not tattling. Tattling is trying to get someone in trouble for nothing. Telling is getting help when someone is being hurt.', null],
       ['How can we keep bullying from starting?', ['Be a friend and include everyone', 'Pick teams by who is strongest', 'Laugh when someone is teased'], 'Be a friend and include everyone', 'Be a friend to the new kid and the quiet kid, and ask someone sitting alone to play. When everyone is included, bullying has nowhere to start.', null],
@@ -35422,7 +35425,7 @@ Object.assign(GENERATORS, {
     const Q = [['Where is alcohol?', ['In beer and wine', 'In milk', 'In water'], 'In beer and wine', 'Alcohol is in beer and wine, and it is for grown-ups only.', null],
       ['What does alcohol do to a person?', ['Makes them slow and clumsy, and too much hurts the body', 'Makes them faster', 'Nothing'], 'Makes them slow and clumsy, and too much hurts the body', 'Alcohol makes a person slow and clumsy, and too much hurts the body.', null],
       ['What does tobacco smoke hurt?', ['The lungs and the heart', 'The hair', 'The shoes'], 'The lungs and the heart', 'Tobacco is in cigarettes, and the smoke hurts the lungs and the heart.', null],
-      ['Is a vape safe for kids?', ['No, the cloud hurts the lungs', 'Yes, it is only water'], 'No, the cloud hurts the lungs', 'Most vapes have nicotine, the drug in tobacco, and the cloud hurts the lungs, so a vape is not for kids.', null],
+      ['Is a vape safe for kids?', ['No, the cloud can hurt the lungs', 'Yes, it is only water'], 'No, the cloud can hurt the lungs', 'Most vapes have nicotine, the drug in tobacco, and the cloud can hurt the lungs, so a vape is not for kids.', null],
       ['What can drugs that are not medicine do?', ['Hurt your brain and your body', 'Help you grow', 'Make you smarter'], 'Hurt your brain and your body', 'Drugs that are not medicine from a grown-up can hurt your brain and your body, and some can hurt a person with just one try.', null],
       ['What do you do?', ['Say no, walk away, and tell a trusted adult', 'Try it once', 'Take it and hide it'], 'Say no, walk away, and tell a trusted adult', 'If anyone offers you a pill, a drink, a cigarette or a vape, say no in a strong voice, walk away, and tell a parent or another trusted adult.', 'An older kid offers you a cigarette.'],
       ['What do you do?', ['Say no, walk away, and tell a trusted adult', 'Drink it', 'Pour it out and say nothing'], 'Say no, walk away, and tell a trusted adult', 'Beer has alcohol in it, and it is for grown-ups only. Say no, walk away, and tell a trusted adult.', 'Someone offers you a sip of beer.'],
@@ -35532,7 +35535,7 @@ Object.assign(GENERATORS, {
       ['After the bathroom, what comes next?', ['wash your hands', 'go play', 'eat a snack'], 'wash your hands', 'Wash your hands every time you use the bathroom, so the germs do not come with you.'],
       ['When should you wash your hands?', ['before eating', 'never', 'only on Sundays'], 'before eating', 'Wash before eating, so the germs on your hands do not get on your food.'],
       ['How long should you scrub with soap?', ['while you count to twenty', 'one second', 'all afternoon'], 'while you count to twenty', 'Scrub while you count to twenty. That gives the soap time to lift the germs off.'],
-      ['Which part of your hands should you scrub?', ['every part', 'only the palms', 'only the thumbs'], 'every part', 'Scrub every part of your hands. Germs hide on the backs, between the fingers and under the nails too.'],
+      ['How much of your hands should you scrub?', ['every part', 'half of them', 'one thumb'], 'every part', 'Scrub every part of your hands. Germs hide on the backs, between the fingers and under the nails too.'],
       ['You just blew your nose. What should you do next?', ['wash your hands', 'touch your snack', 'rub your eyes'], 'wash your hands', 'Wash your hands after you blow your nose, so the germs do not spread to other things.'],
       ['Why can hands look clean and still have germs?', ['germs are too small to see', 'germs are made of paint', 'clean hands never have germs'], 'germs are too small to see', 'Germs are too small to see, so hands can look clean and still carry them. That is why we wash.']];
     const [prompt, choices, answer, explain] = pick(rng, Q);
@@ -54772,6 +54775,9 @@ const SHAPES = [
 ];
 // What each shape has, in the lesson's words, for the explanations.
 const SHAPE_HAS = { circle: 'is round, with no sides and no corners', triangle: 'has three sides and three corners', square: 'has four sides, all the same length', rectangle: 'has four sides and four square corners' };
+// The same words where a square may stand beside the rectangle: a square has four square corners too, so the rectangle's reason also
+// says its long and short sides, which the square does not have (pass PP).
+const shapeTold = (name) => `${SHAPE_HAS[name]}${name === 'rectangle' ? ', two long sides and two short' : ''}`;
 const pickShape = (rng) => SHAPES[randInt(rng, 0, SHAPES.length - 1)];
 // The other shapes for a question, leaving out the one whose name would also be true (avoid): a square is a rectangle too.
 const otherShapes = (rng, not, n, avoid = null) => shuffle(rng, SHAPES.filter((x) => x.name !== not.name && x.name !== avoid)).slice(0, n);
@@ -54780,7 +54786,7 @@ Object.assign(GENERATORS, {
     const sh = pickShape(rng);
     const choices = shuffle(rng, [sh, ...otherShapes(rng, sh, 2, sh.name === 'square' ? 'rectangle' : null)].map((x) => x.name));
     return { type: 'choice', story: null, prompt: 'What shape is this?', choices, answer: sh.name,
-      explain: `It ${SHAPE_HAS[sh.name]}, so it is a ${sh.name}.`, visual: { kind: 'shape', name: sh.name }, explainVisual: null };
+      explain: `It ${shapeTold(sh.name)}, so it is a ${sh.name}.`, visual: { kind: 'shape', name: sh.name }, explainVisual: null };
   },
   'ks-tap': (rng) => {
     const sh = pickShape(rng);
@@ -54797,7 +54803,7 @@ Object.assign(GENERATORS, {
     const sh = pickShape(rng); const other = otherShapes(rng, sh, 1, sh.name === 'rectangle' ? 'square' : null)[0];
     const choices = shuffle(rng, [`shape:${other.name}`, `shape:${sh.name}`, `shape:${sh.name}`].map((c, i) => `${c}#${i}`));
     return { type: 'choice', story: `Two are the same shape.`, prompt: 'Tap the one that is different.', choices, answer: choices.find((c) => c.startsWith(`shape:${other.name}`)),
-      explain: `Two of them are ${sh.name}s. The ${other.name} ${SHAPE_HAS[other.name]}${other.name === 'rectangle' ? ', two long sides and two short' : ''}, so it is the different one.`, visual: null, explainVisual: null };
+      explain: `Two of them are ${sh.name}s. The ${other.name} ${shapeTold(other.name)}, so it is the different one.`, visual: null, explainVisual: null };
   },
   'ks-corners': (rng) => {
     const sh = pickShape(rng);

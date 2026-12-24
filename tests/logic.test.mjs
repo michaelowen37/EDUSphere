@@ -37831,10 +37831,11 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     ['kinds-of-weather', 'If you hear thunder, go inside with a grown-up right away', null, null],
     ['living-or-not', 'uses the light to make its own food', 'makes its own food from the sunlight', /makes its own food from (?:the )?sunlight/],
     ['what-plants-need', 'Most plants grow in soil', 'A plant needs soil', /\bA plant needs (?:the )?soil\b/],
-    ['hot-and-cold', 'A slide in the summer sun can burn too', null, null],
+    ['hot-and-cold', 'A slide in the summer sun can get hot enough to burn your skin', 'A slide in the summer sun can burn too', /slide in the summer sun can burn too/],
     ['sort-by-looks', 'Metal is hard and shiny', 'Metal is cold and shiny', /\bcold and shiny\b/],
     ['magnets-k', 'things made of iron or steel', 'things with iron in them', /\b(?:has|have|with) iron in (?:it|them)\b|\bthey have no iron\b/i],
     ['magnets-k', 'The rock is not made of iron or steel.', 'A rock has no iron in it.', /\brock has no iron\b/],
+    ['magnets-k', 'and not wood, cloth or a penny', 'and not wood, cloth, rock or a penny', /cloth, rock or a penny/],
     ['magnets-k', 'If anyone swallows a magnet, tell a grown-up right away.', null, null],
     ['light-and-shadows', 'with the sun behind you, and your shadow is in front of you', 'with the sun in front of you, and your shadow is behind you', /with the sun in front of you/i],
     ['light-and-shadows', 'Never shine a flashlight in anyone\'s eyes.', null, null],
@@ -37854,10 +37855,12 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     ['safe-play-and-my-address', 'Child scissors are for cutting paper, at the table, with a grown-up near.', null, null],
     ['safe-play-and-my-address', 'If you ever get lost, stay where you are.', null, null],
     ['medicines-and-harmful-things', 'A vape has no tobacco, but most vapes have nicotine', 'Tobacco is in cigarettes and vapes', /tobacco is in cigarettes and vapes|smoke and vapor|only vapor/i],
+    ['medicines-and-harmful-things', 'the cloud from a vape can hurt the lungs too', 'the cloud from a vape hurts the lungs too', /\bcloud (?:from a vape )?hurts the lungs/],
     ['plants-we-eat-k', 'Ask a grown-up to cut an apple', 'Cut an apple', /(?<!to )\bCut an apple|\bCut it across\b/],
     ['seed-to-plant-k', 'A plant makes its own food in its leaves.', 'A plant makes its own food from sunlight.', /food from sunlight|, 'from sunlight'/],
     ['farm-animals-k', 'ask before you touch an animal. Wash your hands with soap and water right after', null, null],
     ['do-it-again', 'A loop is how you tell a computer to repeat.', null, null],
+    ['do-it-again', 'the page says repeat, the way a loop tells a computer to', 'the page says repeat. That is a loop', /the page says repeat\. That is a loop/],
     ['safe-online-k', 'Never go to meet someone you only know online.', null, null],
     ['safe-online-k', 'Nobody online should ask you to keep a secret.', 'A safe grown-up never asks you to keep a secret from your parents.', /secret from your parents/],
     ['ask-plan-build', 'That is called improving', 'Designers call that fixing', /call that fixing/i],
@@ -37868,15 +37871,18 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     ['shapes', 'four square corners', 'four corners too', /four corners too/],
     ['our-two-flags', 'side by side at the same height', 'flying together, with the country\'s flag on top', /flying together, with the country's flag on top/],
     ['maps-and-globes', 'Texas is on the globe, but it looks small there', 'they are too small to see there', /they are too small to see/],
+    ['maps-and-globes', 'your street is too small to see at all', 'your town is too small to see at all', /your town is too small/],
     ['land-water-and-weather', 'a cactus grows well, because it keeps water inside its thick stem', 'cactus grows where grass cannot', /where grass cannot/],
     ['land-water-and-weather', 'sits at the edge of the Hill Country', 'sits in the Hill Country', /sits in the Hill Country/],
     ['earning-income', 'with a grown-up beside you', null, null],
     ['borrow-and-make-k', 'tell the owner, say sorry, and help make it right', 'is borrowing badly', /borrowing badly/],
     ['remember-it', 'Saying it again helps it stay.', 'Saying it again puts it in deeper.', /in deeper/],
     ['my-feelings', 'or ask someone you love for a hug', 'or hug someone you love', /or hug someone you love|naming? (?:it )?often makes/],
-    ['because-k', 'A grown-up\'s order can keep you safe.', null, null],
+    ['because-k', 'When a grown-up you trust says stop, stop first, and ask for the reason after.', 'Follow it, and ask for the reason after.', /\bfollow it, and ask/i],
     ['because-k', 'only a wish', 'a wish, not a reason', /a wish, not a reason/],
     ['rhymes', 'sound the same from their middle to their end', 'end with the same sound', /end with the same sound/],
+    ['rhymes', 'listen to more than the very last sound', 'listen to the end of each one', /only needs the ends to match|If the ends match|listen to the end of each one/],
+    ['beginning-sounds', 'that sound usually tells you its first letter', 'that sound tells you its first letter', /that sound tells you its first letter/],
     ['tracing-letters', 'Letters are made of lines and curves.', 'Every letter is made of a few lines.', /Every letter is made of a few lines/],
     ['syllables', 'el, uh and funt', 'el, e and phant', /\be and phant/],
     ['word-meanings', 'two flat ends and one curved side', 'round ends and straight sides', /round ends and straight sides/],
@@ -37897,26 +37903,38 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     off.length === 0 && missed.length === 0, [...off, ...missed.map((x) => `plant not caught, ${x}`)].slice(0, 8).join(' | '));
 
   // One fair answer, bank by bank: a letter for a sound stands only beside taught letters whose sounds are far from it; a picture's
-  // first sound is asked with both names said in the buttons' order, and never of the owl; a word stands beside words and pictures
-  // of its own kind; a big I and a small l never meet; and a red light's wrong reasons never hold the hall's true one, which fits the light too.
+  // first sound is asked with both names said in the buttons' order, never of the owl, and never beside a first sound close to it (duck
+  // and turtle, rabbit and whale); a rectangle beside a square is told by its long and short sides, which the square does not have; a word
+  // stands beside words and pictures of its own kind; a big I and a small l never meet; and a red light's wrong reasons never hold the hall's true one, which fits the light too.
+  // And no answer tells itself: it never says its setup's own words back (no light, by accident), and never stands alone beside wrong
+  // choices that all open with one same word (only the palms, only the thumbs).
   const ask = (g) => Array.from({ length: 300 }, (_, i) => L.generateQuestion(g, i + 1));
   const CLOSE = [['M', 'N'], ['T', 'D'], ['P', 'B']]; const TAUGHT = 'BDFMNPST';
   const soundBad = (q) => q.choices.some((c) => !TAUGHT.includes(c)) || CLOSE.some((p) => p.every((x) => q.choices.includes(x)));
   const nameOf = (c) => String(c).split(':')[1];
-  const firstBad = (q) => q.choices.includes('pic:owl') || !q.prompt.toLowerCase().endsWith(`. ${nameOf(q.choices[0])}, or ${nameOf(q.choices[1])}?`);
+  const CLOSE_FIRST = [['D', 'T'], ['R', 'W']]; const firstOf = (c) => nameOf(c)[0].toUpperCase();
+  const firstBad = (q) => q.choices.includes('pic:owl') || CLOSE_FIRST.some((p) => p.every((x) => q.choices.some((c) => firstOf(c) === x))) || !q.prompt.toLowerCase().endsWith(`. ${nameOf(q.choices[0])}, or ${nameOf(q.choices[1])}?`);
   const FLAT = ['circle', 'square', 'triangle', 'rectangle']; const flat = (c) => FLAT.includes(String(c).replace(/^[a-z]+:/, ''));
   const kindBad = (q) => q.choices.some((c) => flat(c) !== flat(q.answer));
   const matchBad = (q) => flat(q.visual.name) !== flat(/says (\w+)/.exec(q.story)[1]);
   const twinBad = (q) => ['I', 'L'].includes(q.answer.toUpperCase()) && ['I', 'L'].every((x) => q.choices.some((c) => c.toUpperCase() === x));
   const ruleBad = (q) => /red light/.test(q.prompt) && q.choices.includes('So nobody bumps or falls');
+  const longBad = (q) => q.answer === 'rectangle' && q.choices.includes('square') && !/two long sides and two short/.test(q.explain);
+  const echoBad = (q) => [/\bno light\b/i, /\baccident\b/i].some((re) => re.test(`${q.story || ''} ${q.prompt}`) && re.test(q.answer));
+  const openBad = (q) => { const open = (c) => c.toLowerCase().split(/[ ,]/)[0]; const wrong = q.choices.filter((c) => c !== q.answer).map(open); return wrong.length > 1 && new Set(wrong).size === 1 && wrong[0] !== open(q.answer); };
   const BANKS = [['ck-why-rule', ruleBad, { prompt: 'Why do we stop at a red light?', choices: ['To let the other cars go', 'So nobody bumps or falls'] }], ['rs-letter-for-sound', soundBad, { choices: ['S', 'C', 'M', 'B'] }], ['rs-letter-for-sound', soundBad, { choices: ['M', 'N', 'S', 'F'] }],
     ['sk-first-sound', firstBad, { choices: ['pic:bee', 'pic:rabbit'], prompt: 'Tap the picture that starts with B.' }], ['sk-first-sound', firstBad, { choices: ['pic:owl', 'pic:bee'], prompt: 'Tap the picture that starts with B. Owl, or bee?' }],
+    ['sk-first-sound', firstBad, { choices: ['pic:duck', 'pic:turtle'], prompt: 'Tap the picture that starts with D. Duck, or turtle?' }], ['sk-first-sound', firstBad, { choices: ['pic:whale', 'pic:rabbit'], prompt: 'Tap the picture that starts with R. Whale, or rabbit?' }],
+    ['ks-name', longBad, { choices: ['square', 'rectangle', 'circle'], answer: 'rectangle', explain: 'It has four sides and four square corners, so it is a rectangle.' }],
+    ['sk-see-in-dark', echoBad, { story: 'The closet door is shut, and no light gets in. The flashlight is off.', prompt: 'Can you see your shoes in this closet?', choices: ['No, there is no light', 'Yes, a little', 'Yes, in color'], answer: 'No, there is no light' }],
+    ['hk-bullying', echoBad, { story: null, prompt: 'Someone bumps you once by accident. Is that bullying?', choices: ['No, it was an accident', 'Yes, it is bullying'], answer: 'No, it was an accident' }],
+    ['hk-hands', openBad, { choices: ['every part', 'only the palms', 'only the thumbs'], answer: 'every part' }], ['hk-say-no', openBad, { choices: ['Check first with the grown-up who is taking care of you', 'Go, since you know her', 'Go, but only for a minute'], answer: 'Check first with the grown-up who is taking care of you' }],
     ['rm-match-picture', kindBad, { choices: ['circle', 'ball', 'cone'], answer: 'ball' }], ['rm-pick-word', kindBad, { choices: ['shape:square', 'solid:cube', 'solid:cone'], answer: 'solid:cube' }],
     ['rm-does-match', matchBad, { story: 'The word says ball.', visual: { kind: 'shape', name: 'circle' } }],
     ['r-match-small', twinBad, { choices: ['i', 'l', 'a', 'b'], answer: 'i' }], ['r-match-big', twinBad, { choices: ['L', 'I', 'A', 'B'], answer: 'L' }]];
   const unfair = BANKS.flatMap(([g, bad]) => ask(g).filter(bad).slice(0, 1).map((q) => `${g}: ${q.prompt} ${q.choices.join(', ')}`));
   const unplanted = BANKS.filter(([, bad, plant]) => !bad(plant)).map(([g]) => g);
-  ok(`kindergarten's letter, first sound, word, big and small letter and rule banks have one fair answer (pass PP; ${new Set(BANKS.map((b) => b[0])).size} banks at 300 seeds; ${BANKS.length} old screens planted, each caught)`,
+  ok(`kindergarten's letter, first sound, word, shape, big and small letter and rule banks have one fair answer, and four more never tell theirs (pass PP; ${new Set(BANKS.map((b) => b[0])).size} banks at 300 seeds; ${BANKS.length} old screens planted, each caught)`,
     unfair.length === 0 && unplanted.length === 0, [...unfair, ...unplanted.map((g) => `plant not caught in ${g}`)].slice(0, 6).join(' | '));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;

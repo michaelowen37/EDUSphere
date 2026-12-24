@@ -726,6 +726,9 @@ const PREK_TAUGHT = [
       // plays and stopping at the leader's hand, each told by a tap, in part (the child's own singing and playing in a music activity, which the
       // turn asks for with a grown-up, waits; EARMARKS E12).
       { framework: 'TEKS', code: 'PK3.VIII.B.1', text: 'Child participates in adult-led music activities by singing or playing simple instruments with support.', moduleIds: ['sing-and-shake'] },
+      // Pass PP (engineer PB2): Move to the music, fast music, slow music and music that stops, matched by a way of moving, in part (the
+      // child's own moving and playing, and styles past fast and slow, wait; the turn asks for the first with a grown-up; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VIII.B.2', text: 'Child responds to different musical styles through movement and play.', moduleIds: ['move-to-the-music'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -1024,6 +1027,9 @@ const PREK_TAUGHT = [
       // teacher and by a student, said in words and read from a row of pictures, in part (the child's own singing, playing of instruments and
       // replicating of rhythms, which the turn asks for with a grown-up, waits; EARMARKS E13).
       { framework: 'TEKS', code: 'PK4.VIII.B.1', text: 'Child participates in adult or student-led music activities including singing, playing musical instruments, and replicating rhythmic patterns.', moduleIds: ['copy-the-beat'] },
+      // Pass PP (engineer PB2): How the music moves, smooth, bouncy, marching and sleepy music and two friends moving like each, in part (the
+      // child's own coordinated moving to real music is the child's own, which the turn asks for with a grown-up; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VIII.B.2', text: 'Child responds to different musical styles through coordinated movement and play.', moduleIds: ['how-the-music-moves'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

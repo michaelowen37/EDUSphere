@@ -14846,6 +14846,10 @@ export const COLOR_PAGES = {
   // child can color and then play.
   'sing-and-shake': ['D421', 'A round shaker with a handle beside a wide drum with a zigzag band around it, and a bell with a long handle next to the drum, drawn as an outline to color'],
   'copy-the-beat': ['D422', 'Two big hands clapping, then two big hands clapping again, and then one hand tapping a round drum, three pictures in a row, drawn as an outline to color'],
+  // Move to the music's and How the music moves' coloring pages (pass PP, engineer PB2): a drum, and three things from the second lesson that
+  // move like its music. No people.
+  'move-to-the-music': ['D423', 'A big round drum with zigzag strings around its side, two drumsticks crossed on top of it and one big music note on each side, drawn as an outline to color'],
+  'how-the-music-moves': ['D424', 'A long scarf waving in the air above a big bouncing ball, and a pair of rain boots standing beside the ball, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -181,6 +181,11 @@ const PICTURE_NAMES = {
   // names every one its picture shows by its own word (op3Heard, op3Nouns), a map with a star or a ring naming what they mark; that the
   // picture shows what the line says of it, the rules test's truth judge reads (op3tLesson).
   place: { every: true, unnamed: (h, said) => L.op3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op3Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // A friend's art, a hand or a friend by it, and the tools that help us learn (pass PP, engineer PA3): a line names every thing its picture shows by
+  // its own word (pp3Heard, pp3Nouns), a picture by the two things in it or by its line, circle or stripes; that the picture shows what the line
+  // says of it, the rules test's truth judge reads (pp3tLesson).
+  friendart: { every: true, unnamed: (h, said) => L.pp3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp3Heard(t)})\\b`, 'i').test(said)) },
+  learntool: { every: true, unnamed: (h, said) => L.pp3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp3Heard(t)})\\b`, 'i').test(said)) },
   // Problems, things to try, bridges, changes and steps (pass OO, engineer EB4: Find a way to fix it and Plan it, build it, test it): a line
   // names every thing its picture is about by its own word (oo9Heard, oo9Nouns); that the picture shows what the line says of it, the rules
   // test's truth judge reads (oo9tLesson).

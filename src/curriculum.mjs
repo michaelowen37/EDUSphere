@@ -719,6 +719,9 @@ const PREK_TAUGHT = [
       // EARMARKS E12).
       { framework: 'TEKS', code: 'PK3.VIII.A.2', text: 'Child creates simple artwork that begins to express ideas, feelings, or experiences.', moduleIds: ['my-picture-tells'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.12', text: 'Expresses creativity in thinking and communication.', moduleIds: ['my-picture-tells'] },
+      // Pass PP (engineer PA3): Look at our friends' art, looking slowly from one side to the other, pointing near a picture and saying one thing in
+      // it, told by a tap, in part (the curiosity and the attention are the child's own, which the turn asks for with a grown-up; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VIII.A.3', text: 'Child exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.', moduleIds: ['look-at-our-art'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -1008,6 +1011,11 @@ const PREK_TAUGHT = [
       // which the turn asks for with a grown-up; EARMARKS E13).
       { framework: 'TEKS', code: 'PK4.VIII.A.2', text: 'Child creates and describes artwork inspired by personal ideas, feelings, or experiences as a form of creative self-expression and representation.', moduleIds: ['make-it-and-tell-it'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.12', text: 'Expresses creativity in thinking and communication.', moduleIds: ['make-it-and-tell-it'] },
+      // Pass PP (engineer PA3): Ask about the art, kind words that name a thing in a friend's picture and what to ask the artist, and Tools that
+      // help us learn, seven tools with a screen and with none and the job each does, each read in docs/standards/tea-pk4-2027-recommended.txt and
+      // held word for word, each in part (the appreciation, the talk with an artist and the exploring with a grown-up are the child's own; E13).
+      { framework: 'TEKS', code: 'PK4.VIII.A.3', text: 'Child demonstrates interest in and shows appreciation for the creative work of others by looking, responding, or asking questions.', moduleIds: ['ask-about-the-art'] },
+      { framework: 'TEKS', code: 'PK4.X.A.1', text: 'Child explores how digital and non-digital technology helps people learn and solve problems with adult support.', moduleIds: ['tools-that-help-us-learn'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

@@ -14822,6 +14822,10 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Pass PP (engineer PB1): Sing and shake's three things to play, big and easy to color; and Copy the beat's row, clap, clap, tap, a beat a
+  // child can color and then play.
+  'sing-and-shake': ['D421', 'A round shaker with a handle beside a wide drum with a zigzag band around it, and a bell with a long handle next to the drum, drawn as an outline to color'],
+  'copy-the-beat': ['D422', 'Two big hands clapping, then two big hands clapping again, and then one hand tapping a round drum, three pictures in a row, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

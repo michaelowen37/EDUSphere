@@ -13504,7 +13504,7 @@ function PREK_MODULES() { return [
         { say: 'Now look at rows that use all three sounds. Clap, tap, shake. The tap and the shake trade places in the next one, so it says clap, shake, tap. This last row has a tap first, and it says tap, clap, shake.', show: { kind: 'music', show: 'row.cts+row.cst+row.tcs' } },
         { say: 'This top row says tap, shake, clap. What does the next row say? Shake, clap, tap! Down at the bottom we read shake, tap, clap.', show: { kind: 'music', show: 'row.tsc+row.sct+row.stc' } },
         // The place kind, both ends.
-        { say: 'What comes first? The clap comes first, since we start on the left side. What comes last? The shake, at the very end of the row. The tap comes second, in the middle.', show: { kind: 'music', show: 'row.cts' } },
+        { say: 'Clap, tap, shake. What comes first? The clap comes first, since we start on the left side. What comes last? The shake, at the very end of the row. The tap comes second, in the middle.', show: { kind: 'music', show: 'row.cts' } },
         // The next kind, the second one and the last one.
         { say: 'Xiomara copies her teacher. The teacher\'s row is on top, and Xiomara\'s row is under it. What does she play next? The tap, because the teacher\'s second one is a tap!', show: { kind: 'music', show: 'gap.ctc.1' } },
         { say: 'What does she play next? The shake! The teacher\'s last one is a shake, so that is the one she needs at the end of her row.', show: { kind: 'music', show: 'gap.tts.2' } },

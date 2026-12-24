@@ -8130,8 +8130,8 @@ function PREK3_MODULES() { return [
         // What she did and saw, each a line that goes the way she moved.
         { say: 'First, Ginevra jumped and jumped, and she hopped like a bunny. She says, My line goes up and down! Which picture is it? This one! It goes up, then down again, because she jumped and jumped.', show: { kind: 'made', show: 'jump.b' } },
         { say: 'Next, Ginevra ran around a big tree, and then she spun around and around. Does this line go round and round? Yes! It goes around in rings. Does this line go up and down? No, it goes round and round, because she spun around and around.', show: { kind: 'made', show: 'spin.b' } },
-        { say: 'Ginevra went down the slide, and Grandma stood beside it and clapped. Then Ginevra rolled a ball down a hill. So she drew this line, and it goes all the way down.', show: { kind: 'made', show: 'slide.g' } },
-        { say: 'Then Ginevra went on the swing, and she held on with both hands. The swing went back and forth! When the swing stopped, she got off, and she waved to Grandma, and her hand went back and forth, too. Does this line go back and forth? Yes! It goes one way, then back again. Does this picture show something she did? Yes, she went on the swing!', show: { kind: 'made', show: 'swing.r' } },
+        { say: 'Ginevra went down the slide, and Grandma stood beside it and clapped. Then Ginevra rolled a ball down a hill. So she drew this line, and it goes all the way down. Does this picture show something she did? Yes, she went down the slide!', show: { kind: 'made', show: 'slide.g' } },
+        { say: 'Then Ginevra went on the swing, and she held on with both hands. The swing went back and forth! When the swing stopped, she got off and waved to Grandma, and her hand went back and forth, too. Does this line go back and forth? Yes! It goes one way, then back again.', show: { kind: 'made', show: 'swing.r' } },
         { say: 'Ginevra saw the rain fall in little drops, and one cold day she saw the snow fall in little bits. So she says, My picture is lots of little dots! It has dots, and it has no long line.', show: { kind: 'made', show: 'rain.p' } },
         { say: 'Listen. Ginevra waved to Grandma. She says, My line goes back and forth! Which picture is it? One line goes up and down, not back and forth, and one picture is lots of little dots. The line that goes back and forth is the one!', show: { kind: 'made', show: 'jump.g+swing.g+rain.g' } },
         // The one who made it tells us what it is. Beside each scribble stand the thing it looks like and the thing she calls it, the very
@@ -8198,7 +8198,7 @@ function PREK3_MODULES() { return [
         // The hand kind, each of its four ways of asking.
         { say: 'We can show what we see by pointing near the art. One finger points, and it stays a little way off, so there is a space.', show: { kind: 'friendart', show: 'row.point-sun-boat.point-fish-cat' } },
         { say: 'These hands are touching the art. Paint can be wet, and a touch could smudge it. So we look with our eyes, and we keep our hands off the paper.', show: { kind: 'friendart', show: 'row.touch-tree-house.touch-flower-kite.touch-sun-boat' } },
-        { say: 'Which hand is pointing near the art? This one! It stays a little way off, so there is a space. Which one keeps the art safe? Pointing near the art keeps it safe! Which hand is touching the art? This one! This hand is on the paper, and wet paint could smudge. Which one could smudge the art? Touching it could, because the paint can still be wet under a hand!', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house' } },
+        { say: 'Which hand is pointing near the art? This one! It stays a little way off, so there is a space. Which one keeps the art safe? Pointing near the art keeps it safe! Which hand is touching the art? This one! This hand is on the paper, and wet paint could smudge. Which one could smudge the art? Touching it could, because the paint can still be wet!', show: { kind: 'friendart', show: 'row.point-tree-house.touch-tree-house' } },
         // The yes or no kind, by the hand and by what is in the picture.
         { say: 'Is this hand touching the art? Yes, this hand is on the paper. Is this hand pointing near the art? No.', show: { kind: 'friendart', show: 'touch-fish-cat' } },
         { say: 'Is this hand touching the art? No! There is a space between the finger and the paper. Is this hand pointing near the art? Yes, one finger points!', show: { kind: 'friendart', show: 'point-flower-kite' } },
@@ -50784,9 +50784,10 @@ export const pp2Tokens = (v) => { const s = v && typeof v.show === 'string' ? pp
 
 // The banks. A reason after a wrong tap says what the tapped one is, shows or was said to be, and never names the answer while two choices
 // are still open. A yes or no is dealt from a set of two questions over two pictures or two things said, each Yes half the time, and the
-// whole set steps aside for a thing another bank of the round has told (acrossBanks).
+// whole set steps aside for a thing another bank of the round has told (acrossBanks). A bank whose answers are app pictures or faces under
+// Ginevra's picture says row, so its three stand side by side and Check answer stays on a short phone (they stood one to a row, under it).
 const pp2T = (t) => `made:${t}`; const pp2Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const pp2Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...(o.across || {}),
+const pp2Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...(o.across || {}), ...(o.row ? { sideBySide: true } : {}),
   explain: o.explain, visual: o.show ? { kind: 'made', show: o.show } : null, explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 // One yes or no from its set: a question picked and a side picked, the first question Yes on the first side and the second on the other.
@@ -50819,7 +50820,7 @@ const PP2_CALLED = { ball: 'my ball', worm: 'a worm', house: 'my house', dog: 'm
 const pp2Called = (rng) => { const s = pick(rng, Object.keys(PP2_LOOKS)); const like = PP2_LOOKS[s].like; const [x, y] = shuffle(rng, Object.keys(PP2_CALLED).filter((t) => t !== like)); return { s, like, x, y, h: pick(rng, PP2_COLORS) }; };
 const pp2Says = (t) => `Ginevra made this. She says, This is ${PP2_CALLED[t]}!`;
 function pp2Say(rng) { const { s, like, x, y, h } = pp2Called(rng); const k = pick(rng, [0, 1, 2]); const c = [like, x, y][k];
-  return pp2Ask(rng, { story: pp2Says(c), prompt: 'What did Ginevra draw?', show: `${s}.${h}`, answer: `icon:${c}`, key: `pp2 say ${c}`, across: acrossBanks('say', ['yesno'], [`shape ${s}`]), explain: `The ${c}. Ginevra made it, so she tells us what it is.`,
+  return pp2Ask(rng, { story: pp2Says(c), prompt: 'What did Ginevra draw?', show: `${s}.${h}`, answer: `icon:${c}`, row: true, key: `pp2 say ${c}`, across: acrossBanks('say', ['yesno'], [`shape ${s}`]), explain: `The ${c}. Ginevra made it, so she tells us what it is.`,
     wrong: [like, x, y].filter((t) => t !== c).map((t) => [`icon:${t}`, `The ${t}`, t === like ? `${PP2_LOOKS[s].by}, but Ginevra told us something else.` : 'is not what Ginevra told us.']) }); }
 // The long line is the rain, and the dots are the path. Which part shows the rain? Three parts, two of them told, either one asked and
 // either one told first; any part may be any of the six things, since the one who made it says what it is, so a child who taps the part that
@@ -50833,7 +50834,7 @@ function pp2Part(rng) { const [a, b, left] = shuffle(rng, Object.keys(PP2_PARTS)
 // feeling, so no line and no color ever means one, and the answer is what she said. Keyed by what happened.
 const PP2_FELT = { happy: ['when Grandma came to see me', 'on the swing'], sad: ['when Grandma went home', 'when my snowman melted'], mad: ['when my tower fell down', 'when my shoe would not come off'] };
 function pp2Feel(rng) { const f = pick(rng, Object.keys(PP2_FELT)); const when = pick(rng, PP2_FELT[f]);
-  return pp2Ask(rng, { story: `Ginevra says, I felt ${f} ${when}, so I made this.`, prompt: 'How did Ginevra feel?', show: `${pick(rng, ['loops', 'zigzag', 'spots'])}.${pick(rng, PP2_COLORS)}`, answer: `face:${f}`, key: `pp2 feel ${when}`, explain: `${pp2Cap(f)}. Ginevra told us how she felt.`,
+  return pp2Ask(rng, { story: `Ginevra says, I felt ${f} ${when}, so I made this.`, prompt: 'How did Ginevra feel?', show: `${pick(rng, ['loops', 'zigzag', 'spots'])}.${pick(rng, PP2_COLORS)}`, answer: `face:${f}`, row: true, key: `pp2 feel ${when}`, explain: `${pp2Cap(f)}. Ginevra told us how she felt.`,
     wrong: Object.keys(PP2_FELT).filter((x) => x !== f).map((x) => [`face:${x}`, `The ${x} face`, `has ${P3_FACE_SIGN[x]}, and Ginevra did not say she felt ${x}.`]) }); }
 // Yes or no: did she draw what she says, or what it looks like; which way does the line go; and did she do it, or make it up.
 const PP2_P3_OTHERS = ['which', 'say'];

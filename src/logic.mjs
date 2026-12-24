@@ -53084,9 +53084,10 @@ function pp8YesNo3(rng) { const [a, b, x] = pp8Three(rng); const how = pick(rng,
 const pp8Move = (j, n) => PP8_JOBS[j].moves[n - 1]; const pp8Join = (j, ns) => ns.map((n) => `job ${j} ${n}`);
 const pp8Jobs = (me, j, n) => acrossBanks(me, ['next', 'row', 'time'].filter((x) => x !== me), pp8Join(j, [n]));
 // Listen. Tobias swings his arm. What comes next, or right before that? The job's three moves stand below. The answer is picked first, so each
-// place in the job is right a third of the time, and the move that was heard is never right. Keyed by the move heard and the way asked.
+// place in the job is right a third of the time, and the move that was heard is never right. Keyed by the answer: the middle
+// move is asked two ways, and keyed by the way it came twice as often as the others in a triple dose, right 47 times in 100.
 function pp8Next(rng) { const j = pick(rng, PP8_JOB_IDS); const n = 1 + Math.floor(rng() * 3); const after = n === 3 || (n === 2 && rng() < 0.5); const h = after ? n - 1 : n + 1; const M = (k) => pp8Move(j, k); const x = 6 - n - h; const way = after ? 'after' : 'before';
-  return pp8Ask(rng, { story: `Listen. Tobias ${M(h).does}.`, prompt: after ? 'What comes next?' : 'What comes right before that?', answer: pp8T(`${j}.${M(n).id}`), key: `pp8 next ${j} ${h} ${way}`, across: pp8Jobs('next', j, Math.min(n, h)), explain: `He ${M(n).does}. That comes ${after ? 'next' : 'right before'}.`,
+  return pp8Ask(rng, { story: `Listen. Tobias ${M(h).does}.`, prompt: after ? 'What comes next?' : 'What comes right before that?', answer: pp8T(`${j}.${M(n).id}`), key: `pp8 next ${j} ${n}`, across: pp8Jobs('next', j, Math.min(n, h)), explain: `He ${M(n).does}. That comes ${after ? 'next' : 'right before'}.`,
     wrong: [[pp8T(`${j}.${M(h).id}`), pp8Cap(M(h).ing), `is the move we heard, but we want the one right ${way} it.`],
       [pp8T(`${j}.${M(x).id}`), pp8Cap(M(x).ing), h === 2 ? `comes ${after ? 'before' : 'after'} that move, but we want the one ${way} it.` : x === 3 ? 'comes last, and another move comes before it.' : 'comes first, and another move comes after it.']] }); }
 // What he does, told in one sentence, all three moves or two and the one he misses, which is said last. With no water in it the cup is only tipped.

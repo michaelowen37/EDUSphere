@@ -484,7 +484,7 @@ for (const [qk, list] of boxAsks) {
     const got = await page.evaluate(([tok, answer]) => { for (const e of document.querySelectorAll('[data-edge-i]')) e.removeAttribute('data-edge-i');
       const row = tok === answer ? document.querySelector('[data-more-info-right]') : [...document.querySelectorAll('[data-more-info-wrong]')].find((r) => r.getAttribute('data-more-info-wrong') === tok);
       const box = row && row.firstElementChild; if (!box) return null;
-      const ds = [...box.querySelectorAll('svg, img')].filter((n) => !(n.parentElement && n.parentElement.closest('svg'))); let n = 0;
+      const ds = [...box.querySelectorAll('svg, img')].filter((n) => !(n.parentElement && n.parentElement.closest('svg'))).map((n) => n.closest('[data-tray="0"]') || n); let n = 0;   // the empty tray by its rim, as on the paper (pass QQ)
       return { bg: getComputedStyle(box).backgroundColor, leaves: ds.map((d) => { d.setAttribute('data-edge-i', String(n)); return { i: n++, label: d.getAttribute('aria-label') || d.tagName.toLowerCase() }; }) };
     }, [x.token, String(q.answer)]);
     if (!got || !got.leaves.length) { boxMissing.push(`${gen} seed ${seed}: ${x.key} has no drawing in a box`); continue; }

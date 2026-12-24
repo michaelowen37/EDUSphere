@@ -368,7 +368,7 @@ const oe2NamesPicture = (q) => { const v = q.visual && q.visual.kind === 'glance
     else if (v.kind === 'icon') fine = text.includes(String(v.name).split('~')[0]);
     else if (v.kind === 'dots') fine = text.includes(NUMBER_BY_VALUE[v.count]) || text.includes(String(v.count)) || /how many|count/.test(text);
     else if (v.kind === 'tens') fine = text.includes(String(v.count * 10)) || /how many|count|tens/.test(text);
-    else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more/.test(text) || text.includes(String(v.filled));
+    else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more|how many dots/.test(text) || text.includes(String(v.filled));
     else if (v.kind === 'pair') fine = [v.a, v.b].every((h) => (h.kind ? text.includes(h.colour || '') || text.includes(h.shape || h.name || '') || (h.kind === 'dots' && (text.includes(NUMBER_BY_VALUE[h.count]) || /more|fewer|how many|count/.test(text))) : text.includes(h.shape)));
     else if (v.kind === 'item') fine = text.includes(v.shape) || text.includes(v.colour);
     else if (v.kind === 'face') fine = text.includes(v.feeling);   // pass MD
@@ -453,7 +453,10 @@ ok('every spoken lesson line reads like a person talking', fragments.length === 
 // things the question names passes.
 const oe2CoverPlants = !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'dots', count: 3, at: [[0, 0], [1, 0], [2, 0]], box: [3, 2] } } })
   && oe2NamesPicture({ story: null, prompt: 'Did you see the stars?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } })
-  && !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } });
+  && !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } })
+  // A covered ten frame's dots are counted, as Six to ten asks (pass QQ), and one no word names fails.
+  && oe2NamesPicture({ story: null, prompt: 'How many dots did you see?', visual: { kind: 'glance', show: { kind: 'tenframe', filled: 7 } } })
+  && !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'tenframe', filled: 7 } } });
 ok('every young-learner question names or points at its picture, a quick look\'s covered group read by what it holds (since pass OE; a covered group no word names, planted, caught)', qbad.length === 0 && oe2CoverPlants, '\n  ' + qbad.slice(0, 12).join('\n  '));
 ok('every lesson picture matches the words spoken over it', mismatches.length === 0, '\n  ' + mismatches.slice(0, 12).join('\n  '));
 // A row inside a pair (pass MW, from looking at One cat, two cats in the real page, where "Here is one cup, and here are two cups."
@@ -669,6 +672,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // hears, said count past). Read here: each read-aloud lesson's questions over 60 seeds, their explanations and More Info reasons,
 // for the counting phrases count past and count on, which the lesson's script must say whenever its questions do.
 { const PHRASES = ['count past', 'count on'];
+  // The phrase as whole words, so Count only the dots below is not count on (pass QQ, test fixer U1).
+  const says = (t, p) => new RegExp(`\\b${p}\\b`).test(t);
   // The start-with lines that wait for their grade's pass (START_WAITS, EARMARKS A27) all still wait. The label counts the list itself,
   // never a number written by hand: it said "the two" while the list held one, since pass MM gave Big letters' apple a line of its own.
   { const stale = START_WAITS.filter((x) => !startWaited.includes(x)); const one = START_WAITS.length === 1;
@@ -679,8 +684,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) {
     let script = ''; try { script = L.readAloudScript(m).map((l) => (typeof l === 'string' ? l : l.say || l.text || '')).join(' ').toLowerCase(); } catch (e) { continue; }
     const heard = new Set();
-    for (const g of new Set(m.generators || [])) for (let sd = 1; sd <= 60; sd++) { let q; try { q = L.generateQuestion(g, sd); } catch (e) { continue; } if (!q) continue; const words = [q.explain || '', ...Object.values(q.whyNot || {}).map((e) => (L.whyNotSentence ? L.whyNotSentence(e) : ''))].join(' ').toLowerCase(); for (const p of PHRASES) if (words.includes(p)) heard.add(p); }
-    for (const p of heard) if (!script.includes(p)) missing.push(`${m.id}: ${p}`);
+    for (const g of new Set(m.generators || [])) for (let sd = 1; sd <= 60; sd++) { let q; try { q = L.generateQuestion(g, sd); } catch (e) { continue; } if (!q) continue; const words = [q.explain || '', ...Object.values(q.whyNot || {}).map((e) => (L.whyNotSentence ? L.whyNotSentence(e) : ''))].join(' ').toLowerCase(); for (const p of PHRASES) if (says(words, p)) heard.add(p); }
+    for (const p of heard) if (!says(script, p)) missing.push(`${m.id}: ${p}`);
   }
   const fresh = missing.filter((x) => !WAITING.includes(x)); const stale = WAITING.filter((x) => !missing.includes(x));
   ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }
@@ -1424,6 +1429,15 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const oldAct = act && { lesson: { ...act.mod.lesson, script: act.mod.lesson.script.map((l, k) => (k === 7 ? { ...l, say: 'At story time, you read a book together. At bedtime, you sleep in your bed.' } : l)) } };
   const near = !!oldFit && !!oldAct && lessonFlowFlags(oldFit).some((f) => /monotone/.test(f)) && lessonFlowFlags(oldAct).some((f) => /open with "at"/.test(f));
   ok(`the young lessons read for flow: no lesson over its count as pass MS found it, none under it either (a fallen count is written down), and none in a lesson built since (${all.length} lessons; near misses caught)`, all.length >= 70 && over.length === 0 && stale.length === 0 && staleCaught && near, [...over, ...stale].join(' | ')); }
+// Kindergarten's numbers read for flow too (pass QQ, test fixer U1): the thirteen number lessons of Counting, rebuilt and heard line by line,
+// hold no choppy or even run, no three sentences in a row that open with one word, inside a line or across two, as the pre-K lessons built
+// since pass MS do. One line is a chant said slowly on purpose, two words at a time (Fourteen, forty. Fifteen, fifty.), and it is told by
+// its own words, so any other flag in its lesson still fails. Planted: One more, one less's second line as it first stood.
+{ const { lessonFlowFlags } = await import('../tools/lesson-flow.mjs'); const NUMBERS = ['count-to-5', 'count-to-10', 'tracing-numbers', 'one-more-one-less', 'comparing-numbers', 'more-and-fewer-10', 'eleven-to-twenty', 'to-twenty-and-back', 'joining-and-taking-away', 'making-ten', 'ways-to-make-k', 'counting-by-tens', 'count-to-100'];
+  const plain = (m) => ({ ...m, lesson: { ...m.lesson, script: m.lesson.script.map((l) => ({ ...l, say: l.say.replace(/Fourteen, forty\. Fifteen, fifty\. .*Nineteen, ninety\./, 'Fourteen, forty, and all the others up to nineteen, ninety.') })) } });
+  const chants = NUMBERS.filter((id) => plain(L.getModule(id)).lesson.script.some((l, i) => l.say !== L.getModule(id).lesson.script[i].say)); const flat = NUMBERS.map((id) => [id, lessonFlowFlags(plain(L.getModule(id)))]).filter(([, f]) => f.length);
+  const old = L.getModule('one-more-one-less'); const plant = lessonFlowFlags({ ...old, lesson: { ...old.lesson, script: old.lesson.script.map((l, i) => (i === 1 ? { ...l, say: 'Add one more dot. Now there are five. One more than four is five.' } : l)) } });
+  ok(`kindergarten's ${NUMBERS.length} number lessons read for flow, line by line and across lines, but for one chant (pass QQ; an old line planted, caught)`, flat.length === 0 && chants.join() === 'eleven-to-twenty' && plant.some((f) => /line 2: choppy/.test(f)), flat.map(([id, f]) => `${id}: ${f.join('; ')}`).join(' | ')); }
 // A moment with more than one wrong voice offers each in turn (pass MS, round two's code check: with its branch never taken, no check
 // failed): across its seeds, p4-fit-voice offers each moment's every wrong voice the lesson's words give it. Since pass NY (EARMARKS
 // A181: the big outside voice was the wrong choice in five of six rows) the three loud moments, the far-away friend, the call of over

@@ -14822,6 +14822,9 @@ export const COLOR_PAGES = {
   // stripes, all of it easy to draw exactly, with a heart for the pledge; and a vote, five dots to three.
   'our-flags-and-our-promise': ['D412', 'A flag on a short pole with one tall band beside the pole, one big star in the middle of the band and two wide stripes beyond it, and a big heart next to the pole, drawn as an outline to color'],
   'our-class-votes': ['D413', 'A big picture book with a bear face on its cover beside a big picture book with a truck on its cover, five round dots in a row under the first and three round dots in a row under the second, drawn as an outline to color'],
+  // Pass PP (engineer PA2): My picture tells' made-up cat, and three of the ideas of Make it, then tell about it, framed as a class hangs them.
+  'my-picture-tells': ['D416', 'A smiling cat with two big wings, sitting on the grass beside one big flower, drawn as an outline to color'],
+  'make-it-and-tell-it': ['D417', 'A boat with one big sail, a little house with a door and a big flower, each in its own square picture frame on a wall, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

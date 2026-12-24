@@ -398,7 +398,9 @@ function TraceShape({ letter, def }) {
 // is cleared the moment the finger lifts and onBackward is told, so the screen can say TRACE_BACK_WORDS, "Start at the green dot and
 // follow the arrow." (traceDirections decides). In pre-K nothing is cleared: the dots guide the order and fail nothing. live keeps the newest paths between renders, so
 // a lift that comes before React has drawn the last move still reads every point the finger made.
-function TracePad({ letter, paths, onChange, disabled = false, tone = null, checkDirection = false, onBackward = null }) {
+// On a short phone a pad under a picture of what to trace is a little smaller (tight), so Check answer stands above the fold: Tracing
+// numbers' and the capitals' ended at 673 in the light theme and 693 in the dark, of 667 (pass QQ, test fixer U1).
+function TracePad({ letter, paths, onChange, disabled = false, tone = null, checkDirection = false, onBackward = null, tight = false }) {
   const ref = useRef(null);
   const drawing = useRef(false);
   const live = useRef(paths); live.current = drawing.current ? live.current : paths;
@@ -420,7 +422,7 @@ function TracePad({ letter, paths, onChange, disabled = false, tone = null, chec
   return (
     <svg ref={ref} viewBox="0 0 100 100" role="img" aria-label={def && def.dots ? `Connect the dots to make a ${letter}` : def && def.line ? 'Draw along the line' : `Trace ${letter}`}
       onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerLeave={end} onPointerCancel={end}
-      style={{ width: '100%', maxWidth: 320, aspectRatio: '1 / 1', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16, touchAction: 'none', cursor: 'crosshair' }}>
+      style={{ width: '100%', maxWidth: tight ? 276 : 320, aspectRatio: '1 / 1', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16, touchAction: 'none', cursor: 'crosshair' }}>
       {def && def.dots && def.strokes[0].map((p, i) => (i === def.strokes[0].length - 1 && p.join() === def.strokes[0][0].join() ? null : (
         <g key={`dot-${i}`}><circle cx={p[0]} cy={p[1]} r="5" fill={C.gold} /><text x={p[0]} y={p[1] - 7} fontSize="7" textAnchor="middle" fill={C.ink} fontFamily={FONT}>{i + 1}</text></g>
       )))}
@@ -6101,15 +6103,17 @@ function PP6Stage({ show = '', size = 96, tile = false, paper = false }) {
 }
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
-// no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
+// no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does. Every place and size is a
+// share of the group's own width, so on a narrow phone the whole group shrinks together, as dots do: at 320 pixels wide the last of five
+// blocks on a tray sat on the tray's rim (pass QQ, test fixer U1).
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
   const gap = Math.round(size * 0.2); const cell = size + gap;
   const [bc, br] = Array.isArray(box) ? box : [Math.max(1, ...at.map((p) => p[0] + 1)), Math.max(1, ...at.map((p) => p[1] + 1))];
   const bw = bc * size + (bc - 1) * gap; const bh = br * size + (br - 1) * gap;
   const n = at.length; const word = `${thing}${n === 1 ? '' : 's'}`;   // balls, stars, hearts and kites; the first draft's fish, whose plural takes no s, is gone
   return (
-    <div role="img" aria-label={`${n} ${word}`} data-placed-things={n} style={{ position: 'relative', width: bw, height: bh, maxWidth: '100%', margin: '0 auto' }}>
-      {at.map(([x, y], i) => <span key={i} aria-hidden="true" style={{ position: 'absolute', left: x * cell, top: y * cell, width: size, height: size, display: 'block' }}><IconPic name={thing} size={size} /></span>)}
+    <div role="img" aria-label={`${n} ${word}`} data-placed-things={n} style={{ position: 'relative', width: bw, aspectRatio: `${bw} / ${bh}`, maxWidth: '100%', margin: '0 auto' }}>
+      {at.map(([x, y], i) => <span key={i} aria-hidden="true" style={{ position: 'absolute', left: `${(x * cell * 100) / bw}%`, top: `${(y * cell * 100) / bh}%`, width: `${(size * 100) / bw}%`, height: `${(size * 100) / bh}%`, display: 'block' }}><IconPic name={thing} size="100%" /></span>)}
     </div>
   );
 }
@@ -6536,6 +6540,9 @@ const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choi
 // answer the button under the reason stays above a 375 by 667 phone's fold too, or nearer it. A flag or a vote, the tallest of them, shrinks
 // the most; a map keeps more of its size, since the child finds a star on it. The size is the one a question whose answers are pictures has had there since pass MZ.
 const ROW_PICTURE = /^(?:lay|sorted|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;   // teens since pass QQ (engineer KC4)   // music since pass PP (engineer PB1)   // active since pass PP (engineer PC1), its chalk path over two pictures too   // doit since pass PP (engineer PC2)
+// The list of every way to make seven or eight (split:, Every way to make a number) is six or seven rows tall, so there it draws smaller on a
+// short phone too, or Check answer ended at 710 of its 667 pixels (pass QQ, test fixer U1).
+const WAYS_LIST_SHORT = (q) => (q && q.visual && q.visual.kind === 'split' && q.visual.gone !== undefined && q.visual.n >= 7 ? (q.visual.n >= 8 ? 0.74 : SHORT_PICTURES) : null);
 const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && ROW_PICTURE.test(q.visual.kind) ? (q.visual.kind === 'civic' ? 0.58 : SHORT_PICTURES) : null);
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
@@ -19607,6 +19614,10 @@ function EduSphereScreens() {
     // Four of pass OO's tiles, two by two, under a picture of their own (Things we buy's people, round two's second screen read) draw smaller
     // still, so the button after a right answer ends above that fold too.
     const pictureScale = !shortPictures ? 1 : q.visual && q.choices.length === 4 && rowTileColumns(q) ? 0.7 : SHORT_PICTURES;
+    // Three groups of dots under a picture or a number (One more, one less, Which is bigger? and Tracing numbers), five rows of dots or more
+    // in all, draw a little smaller and closer to their tiles' edges there, or Check answer ended at 672 to 709 (pass QQ, test fixer U1).
+    const dotRows = shortPhone() && q.type === 'choice' && !!q.visual && Array.isArray(q.choices) && q.choices.length === 3 && q.choices.every((c) => /^dots:\d+$/.test(String(c))) ? q.choices.reduce((n, c) => n + Math.ceil(Number(String(c).slice(5)) / 5), 0) : 0;
+    const closeDots = dotRows >= 5;
     // Answers that are all shapes keep 2 pixels above and below there, not 6 (round one's screen read, pass NK: three big shapes on Rectangles'
     // same-shape question ended Check answer at 675 on a 375 by 667 phone in the dark theme, and four on Any size, any turn's at 669).
     // Real things too since pass OM (engineer E4): Balls, blocks, cans and cones' shape over three real things ended Check answer at 705.
@@ -19695,7 +19706,7 @@ function EduSphereScreens() {
           {shownQ.prompt !== '' && readAlongOver(<p data-question-text="" style={{ fontSize: 20, fontWeight: 600, margin: shortPhone() ? '0 0 10px' : '0 0 14px', textAlign: 'center', textWrap: 'balance', scrollMarginTop: 12 }}>{wholeHyphens(shownQ.prompt)}</p>, lookFor(askedAt[1], C.surface))}
           {/* The question's own picture draws bigger (pass MH, Mikey), except when its answers are pictures of the same kind (a
               turtle to match among animal answers), so the one that is the same never looks a different size from the answer. */}
-          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? pictureScale : (shortPhone() && ROW_PICTURE_SHORT(q)) || 1} /></div>}
+          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? pictureScale : (shortPhone() && (ROW_PICTURE_SHORT(q) || WAYS_LIST_SHORT(q))) || 1} /></div>}
           {q.type === 'choice' && cardUp ? (
             // The grown-up's card stands in the answers' place until Ready (Q91 (a), pass NG; GrownUpCard above). Since round one's reads
             // (pass NG) Ready brings the question back into view when the page was scrolled past it to reach Ready (at 320 by 568 the card
@@ -19775,12 +19786,12 @@ function EduSphereScreens() {
                 // Since pass OD a button of words keeps room for the scroll cue as a block of words does (data-cue-room, keepCueRoom): the
                 // cue before a pick at 320 by 568 lay on What should we change?'s last word in Make it better (cue-words, the pass's browser
                 // run). Its words end short of the cue only while the cue shows beside them; a picture's button keeps none.
-                const face = heard || cardNumber ? null : choiceFace(c, pictureScale); const wordsRoom = typeof face === 'string';
+                const face = heard || cardNumber ? null : choiceFace(c, closeDots ? 0.9 : pictureScale); const wordsRoom = typeof face === 'string';
                 return (
                   // A word answer says itself for a child who cannot read; a picture answer never does, because naming it would
                   // hand over the answer, nor, since pass MC, a single letter (choiceSpeaks reads only the choice, never which one is right).
                   <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(qq5Aloud(c), q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
-                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
+                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
                     {heard ? <HeardChoice text={heard} /> : cardNumber ? <span data-card-number={cardNumber} style={{ fontSize: 28, fontWeight: 700 }}>{cardNumber}</span> : face}
                     {standIn && <ReplaceNote pal={C} style={{ right: 8, bottom: 5 }} />}
                   </button>
@@ -19882,7 +19893,7 @@ function EduSphereScreens() {
                   pad and the voice say "Start at the green dot and follow the arrow." (pass MN, Mikey's answer to Q49; the arrow since round
                   one's screen check, since a closed line traced the other way did start at its dot) until the finger starts the next line;
                   the line is always there, its words changing, so a screen reader announces it. */}
-              <TracePad letter={q.answer} paths={tracePaths} disabled={checked} tone={checked ? (wasCorrect ? 'good' : 'bad') : null} checkDirection={!!q.checkDirection}
+              <TracePad letter={q.answer} paths={tracePaths} tight={!!q.visual && shortPhone()} disabled={checked} tone={checked ? (wasCorrect ? 'good' : 'bad') : null} checkDirection={!!q.checkDirection}
                 onBackward={() => { setTraceNote(TRACE_BACK_WORDS); if (readAloud) speak(TRACE_BACK_WORDS); }}
                 onChange={(next) => { if (next.length > tracePaths.length) setTraceNote(''); setTracePaths(next); setGiven(next.length ? JSON.stringify(next) : ''); }} />
               <p role="status" data-trace-note="" style={{ margin: traceNote && !checked ? '8px 0 0' : 0, fontSize: 16, fontWeight: 600, textAlign: 'center', color: C.ink }}>{!checked ? traceNote : ''}</p>

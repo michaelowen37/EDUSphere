@@ -612,7 +612,7 @@ const PREK_TAUGHT = [
       // 36 to 48 month progressions (EARMARKS E12 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
       // lesson's sources say what waits.
       { framework: 'TEKS', code: 'PK3.I.B.1.c', text: 'Child begins to regulate own behavior with adult guidance and assistance.', moduleIds: ['rules-at-school'] },
-      { framework: 'TEKS', code: 'PK3.IX.C.1', text: 'Child demonstrates safe behaviors by following classroom and playground rules with adult guidance.', moduleIds: ['rules-at-school'] },
+      { framework: 'TEKS', code: 'PK3.IX.C.1', text: 'Child demonstrates safe behaviors by following classroom and playground rules with adult guidance.', moduleIds: ['rules-at-school', 'playground-rules'] },
       { framework: 'TEKS', code: 'PK3.IX.C.2', text: 'Child follows personal health and hygiene routines with adult support.', moduleIds: ['rules-at-school', 'clean-and-healthy'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['rules-at-school'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['rules-at-school'] },
@@ -737,7 +737,7 @@ const PREK_TAUGHT = [
       // in them is the child's own; EARMARKS E12); and Head Start's P-PMP 6 in part, a helmet, a look before a run, two hands on a ladder and
       // a grown-up close, by its 36 to 48 month progression.
       { framework: 'TEKS', code: 'PK3.IX.A.1', text: 'Child demonstrates emerging control of basic skills of running, jumping with both feet, climbing, and pedaling.', moduleIds: ['run-jump-climb'] },
-      { framework: 'CCSS', code: 'ELOF.P-PMP.6', text: 'Demonstrates knowledge of personal safety practices and routines.', moduleIds: ['run-jump-climb'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.6', text: 'Demonstrates knowledge of personal safety practices and routines.', moduleIds: ['run-jump-climb', 'playground-rules'] },
       // Pass PP (engineer PC2): Do what I do, how to follow a leader's two moves, watching until the end, seeing where the hands go, saying the two
       // in order and doing them in that order, each told by a tap, in part (the child's own performing of the moves, which the turn asks for
       // with a grown-up, waits; EARMARKS E12).
@@ -1103,12 +1103,15 @@ const PREK_TAUGHT = [
       // their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
       // lesson's sources say what waits.
       { framework: 'TEKS', code: 'PK4.I.B.1.c', text: 'Child regulates own behavior with occasional reminders or assistance from adults.', moduleIds: ['remember-the-rules'] },
-      { framework: 'TEKS', code: 'PK4.IX.C.1', text: 'Child demonstrates safe behaviors by following school-wide and classroom rules.', moduleIds: ['remember-the-rules'] },
+      { framework: 'TEKS', code: 'PK4.IX.C.1', text: 'Child demonstrates safe behaviors by following school-wide and classroom rules.', moduleIds: ['remember-the-rules', 'safe-all-over-school'] },
       { framework: 'TEKS', code: 'PK4.IX.C.2', text: 'Child independently follows personal health and hygiene routines with occasional reminders.', moduleIds: ['remember-the-rules', 'healthy-every-day'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.2', text: 'Follows classroom rules and routines with increasing independence.', moduleIds: ['remember-the-rules'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['remember-the-rules'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['remember-the-rules'] },
       { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['remember-the-rules', 'healthy-every-day'] },
+      // Pass PP (engineer PC5): Safe all over school, Head Start's P-PMP 6 in part, basic safety practices with their reasons and a fire drill's steps
+      // with a teacher, by its 48 to 60 month progression (EARMARKS E13), held word for word to docs/standards; the lesson's sources say what waits.
+      { framework: 'CCSS', code: 'ELOF.P-PMP.6', text: 'Demonstrates knowledge of personal safety practices and routines.', moduleIds: ['safe-all-over-school'] },
     ],
   },
   {

@@ -8342,7 +8342,7 @@ function PREK3_MODULES() { return [
         { say: 'When we pretend, one thing can be another thing in our game. Zofia pretends a box is a boat. What is it in the game? A boat! What is it really? A box!', show: { kind: 'stage', show: 'row.box.boat' } },
         // The other three games, each named both ways.
         { say: 'Ring, ring! Now Zofia pretends a banana is a phone. What is it in the game? A phone! What is it really? A banana, and she can eat it later.', show: { kind: 'stage', show: 'row.playbanana.banana.phone' } },
-        { say: 'La, la, la! Zofia pretends a spoon is a microphone, and that makes a voice louder. What is it in the game? A microphone! What is it really? A spoon!', show: { kind: 'stage', show: 'row.playspoon.spoon.mic' } },
+        { say: 'La, la, la! A real microphone makes a voice louder. Zofia pretends a spoon is a microphone. What is it in the game? A microphone! What is it really? A spoon!', show: { kind: 'stage', show: 'row.playspoon.spoon.mic' } },
         { say: 'Vroom! Zofia pretends a plate is a steering wheel, the wheel that steers a bus. What is it in the game? A steering wheel! What is it really? A plate!', show: { kind: 'stage', show: 'row.playplate.plate.wheel' } },
         // A real one and a pretend one.
         { say: 'Which one is a real boat? This one, because it carries people over the water. Which one is a pretend boat? This one! It is really a box.', show: { kind: 'stage', show: 'row.boat.playbox' } },
@@ -8351,15 +8351,15 @@ function PREK3_MODULES() { return [
         { say: 'When the game is over, Zofia climbs out. Now the box is just a box, and it was a box the whole time.', show: { kind: 'stage', show: 'box' } },
         // Doing what a worker does.
         { say: 'We can pretend to be people, too! First we watch what someone does, and then we do the same. A baker mixes in a bowl. Zofia mixes and mixes, just like the baker!', show: { kind: 'stage', show: 'row.baker.actbaker' } },
-        { say: 'Which friend is pretending to be a baker? This one, because this friend mixes in a bowl. Which friend is pretending to be a bus driver? This one, because this friend turns a plate like a wheel.', show: { kind: 'stage', show: 'row.actbaker.actdriver' } },
+        { say: 'Which picture shows Zofia pretending to be a baker? This one, because she mixes in a bowl. Which picture shows Zofia pretending to be a bus driver? This one, because she turns a plate, and a bus driver turns a wheel.', show: { kind: 'stage', show: 'row.actbaker.actdriver' } },
         { say: 'Zofia holds a plate and turns it left and right. Who is she pretending to be? A bus driver! A bus driver turns a steering wheel.', show: { kind: 'stage', show: 'row.driver.actdriver' } },
         { say: 'Zofia tips a little can over a plant. Who is she pretending to be? A gardener! A gardener waters plants.', show: { kind: 'stage', show: 'row.gardener.actgardener' } },
         { say: 'Zofia points a long paper tube and says, whoosh! Who is she pretending to be? A firefighter! A firefighter sprays water from a long hose. That puts out a fire.', show: { kind: 'stage', show: 'row.firefighter.actfire' } },
-        { say: 'Now you try, with your grown-up right beside you. Find a big box, a spoon or a plate. What can it be in your game? Then pick someone who works, and do what they do.', show: null },
+        { say: 'Now you try, with your grown-up right beside you. Find a big box, a spoon or a paper plate. What can it be in your game? Then pick someone who works, and do what they do.', show: null },
         { say: 'A box can be a boat in our game, and it is still really a box. That is how we pretend!', show: { kind: 'stage', show: 'row.box.boat' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (engages in pretend play by imitating actions, roles, or experiences with support.), in part, since the lesson says that in a game one thing can be another thing while it is still really itself, over a box, a banana, a spoon and a plate, and that we can pretend to be a baker, a bus driver, a gardener or a firefighter by doing what each one does, and asks the child what a thing is really and in the game, which one is real and which one is pretend, which friend is pretending to be a worker, who a friend is pretending to be, and yes or no, with a turn of the child\'s own to pretend with a grown-up, while the pretend play itself is the child\'s own, which the app cannot see (EARMARKS E12).',
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (engages in pretend play by imitating actions, roles, or experiences with support.), in part, since the lesson says that in a game one thing can be another thing while it is still really itself, over a box, a banana, a spoon and a plate, and that we can pretend to be a baker, a bus driver, a gardener or a firefighter by doing what each one does, and asks the child what a thing is really and in the game, which one is real and which one is pretend, which picture shows a child pretending to be a worker, who a child is pretending to be, and yes or no, with a turn of the child\'s own to pretend with a grown-up, while the pretend play itself is the child\'s own, which the app cannot see (EARMARKS E12).',
       'Head Start ELOF Goal P-ATL 13 (uses imagination in play and interactions with others), whose 36 to 48 month progression reads "Consistently uses imagination in play and other creative works. Begins to communicate creative ideas to other children and adults.", in part, since the lesson shows play where one thing is another and where a child does what a worker does, and its turn asks the child to say what a thing can be in a game, while using imagination in play day after day, and in other creative works, is the child\'s own (EARMARKS E12).'],
     generators: ['p3-pretend-what', 'p3-pretend-real', 'p3-pretend-do', 'p3-pretend-who', 'p3-pretend-yesno'],
   },
@@ -14297,8 +14297,8 @@ function PREK_MODULES() { return [
   // story of our own by choosing three parts, who it is about, where it is and what happens, and we see which part a story still needs; then
   // each friend takes a part, and we act it out with only our bodies, what happens and how someone feels. Act it out (pre-K 3) plays the
   // friends of a story we heard, and Play with a plan (pre-K 4) plans who does what in a game, so this one keeps to making the story and to
-  // what a body and a face can tell. The four feelings are far apart to look at (happy, sad, angry and surprised), since a child can take a
-  // scared face for a worried one. Nobody fights and nobody is hurt: a hat blows away, a cake falls. Rohan, a new one-off name read against
+  // what a body and a face can tell. The four feelings are far apart to look at (happy, sad, mad and surprised), since a child can take a
+  // scared face for a worried one, and mad is the word pre-K's feelings lessons use. Nobody fights and nobody is hurt: a hat blows away, a cake falls. Rohan, a new one-off name read against
   // every early-years name, plays with his teacher. Line 17, the turn, shows no picture.
   {
     id: 'act-out-our-story',
@@ -14327,21 +14327,22 @@ function PREK_MODULES() { return [
         // Which part is not there yet.
         { say: 'Now Rohan picks a puppy and a snowy hill. What does this story still need? It needs what happens, because nothing has happened yet!', show: { kind: 'stage', show: 'row.puppy.snowhill' } },
         { say: 'So Rohan says, the puppy\'s cake falls down! Now the story has a who, a where and what happens.', show: { kind: 'stage', show: 'row.puppy.snowhill.cakefall' } },
-        { say: 'This story has the moon, and a ball that rolls away. What does this story still need? It needs a who, and Rohan picks the octopus! With just an octopus and a ball, it would still need a where.', show: { kind: 'stage', show: 'row.octopus.moon.ballaway' } },
+        // Only the two parts the story has are drawn, as in the questions; the last line draws the octopus.
+        { say: 'This story has the moon, and a ball that rolls away. What does this story still need? It needs a who, and Rohan picks the octopus! With just an octopus and a ball, it would still need a where.', show: { kind: 'stage', show: 'row.moon.ballaway' } },
         { say: 'Look at just this one. Does this picture tell where? Yes, because a story can happen on the moon! Does this picture tell who? No!', show: { kind: 'stage', show: 'moon' } },
         // Acting what happens, with only our bodies.
         { say: 'Now we act it out, with just our bodies! The puppy digs in the sand. How does Rohan act that out? He bends down and scoops with his hands, just like digging.', show: { kind: 'stage', show: 'dig' } },
         { say: 'The puppy is very, very cold. How does Rohan act that out? He hugs himself and shivers! Rain falls on the puppy\'s head. How does Rohan act that out? He covers his head with his hands!', show: { kind: 'stage', show: 'row.shiver.cover' } },
         { say: 'The octopus is so sleepy. How does Rohan act that out? He closes his eyes and lays his cheek on his hands. Shh!', show: { kind: 'stage', show: 'sleepy' } },
         // Acting a feeling, with the face and the body.
-        { say: 'Faces and bodies show feelings, too. The puppy\'s cake fell down, so it is sad. Which friend acts sad? This one, because his head hangs down. Which friend acts happy? This one, with both arms up high and a big smile!', show: { kind: 'stage', show: 'row.sad.happy' } },
-        { say: 'Which friend acts angry? This one crosses his arms and pulls his eyebrows down. Which friend acts surprised? This one opens his eyes and his mouth wide!', show: { kind: 'stage', show: 'row.angry.surprised' } },
+        { say: 'Faces and bodies show feelings, too. The puppy\'s cake fell down, so the puppy is sad. Which picture shows Rohan acting sad? This one, because his head hangs down. Which picture shows Rohan acting happy? This one, with both arms up high and a big smile!', show: { kind: 'stage', show: 'row.sad.happy' } },
+        { say: 'Which picture shows Rohan acting mad? This one, because he crosses his arms and pulls his eyebrows down. Which picture shows Rohan acting surprised? This one, because he opens his eyes and his mouth wide!', show: { kind: 'stage', show: 'row.mad.surprised' } },
         { say: 'Each friend takes a part. Rohan is the elephant, and his teacher is the wind. Whoosh! She blows, and he grabs for his hat. They act it out from the start to the end.', show: { kind: 'stage', show: 'row.elephant.hataway' } },
         { say: 'Now you try, with your grown-up right beside you. Pick who, where and what happens. Each of you takes a part, and then you act your story out!', show: null },
-        { say: 'Who is it about? Where is it? What happens? When you have all three, you have a story to act out!', show: { kind: 'stage', show: 'row.dinosaur.forest.raining' } },
+        { say: 'Who is it about? An octopus! Where is it? On the moon! What happens? Its ball rolls away! When you have all three, you have a story to act out!', show: { kind: 'stage', show: 'row.octopus.moon.ballaway' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (creates or reenacts stories, feelings, or experiences through pretend play or dramatic representations.), in part, since the lesson makes stories of our own by picking who, where and what happens, says that each friend takes a part, and shows how a body acts out digging, being cold, rain and going to sleep and how a face and a body show happy, sad, angry and surprised, and asks the child which picture tells each part of a story, which part a story still needs, how a friend acts something out, which friend acts a feeling, and yes or no, with a turn of the child\'s own to make a story and act it out with a grown-up, while creating the story and acting it are the child\'s own, which the app cannot see (EARMARKS E13).',
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.C.1 (creates or reenacts stories, feelings, or experiences through pretend play or dramatic representations.), in part, since the lesson makes stories of our own by picking who, where and what happens, says that each friend takes a part, and shows how a body acts out digging, being cold, rain and going to sleep and how a face and a body show happy, sad, mad and surprised, and asks the child which picture tells each part of a story, which part a story still needs, how a friend acts something out, which picture shows a feeling acted out, and yes or no, with a turn of the child\'s own to make a story and act it out with a grown-up, while creating the story and acting it are the child\'s own, which the app cannot see (EARMARKS E13).',
       'Head Start ELOF Goal P-ATL 13 (uses imagination in play and interactions with others), whose 48 to 60 month progression reads "Develops more elaborate imaginary play, stories, and other creative works with children and adults.", in part, since the lesson builds imaginary stories out of three parts and acts them with a teacher, and its turn asks the child to do the same with a grown-up, while more and more elaborate play, and other creative works, are the child\'s own (EARMARKS E13).'],
     generators: ['p4-ourstory-part', 'p4-ourstory-need', 'p4-ourstory-act', 'p4-ourstory-feel', 'p4-ourstory-yesno'],
   },
@@ -14370,22 +14371,22 @@ function PREK_MODULES() { return [
       // of a child asking shows, and lines 6 and 15 draw it again, since the questions deal it.
       pictures: [{ serial: 'P308', alt: 'A small girl with pale flaxen hair tucked behind both ears and fair rosy skin in a moss-green sweater, sitting on a sofa with a big closed book on her lap and looking up with one finger raised to ask a question, her grandpa sitting right beside her and leaning down to listen, a man with a bald head, a short white beard and fair skin in a plum-purple cardigan, both smiling', step: 0 }],
       script: [
-        { say: 'Birgit has a question. What does an otter eat? Her grandpa sits right beside her, so she asks him.', show: { kind: 'stage', show: 'ask' } },
+        { say: 'Birgit has a question. What does a river otter eat? Her grandpa sits right beside her, so she asks him.', show: { kind: 'stage', show: 'ask' } },
         // What we can find out right here.
         { say: 'We can find out some things by looking. What color is the ball? Birgit looks, and she sees. It is red!', show: { kind: 'stage', show: 'look' } },
         { say: 'We can find out some things by touching. Is the blanket soft? Birgit touches it, and she feels. Yes, it is soft!', show: { kind: 'stage', show: 'touch' } },
         // What is not here at all.
         { say: 'But there is no otter in this room to look at, and no otter to touch. The answer is not in this room! How can Birgit find out what an otter eats? She and Grandpa look it up together, and he reads to her!', show: { kind: 'stage', show: 'read' } },
         { say: 'To look something up is to find the answer in a book, or on a grown-up\'s tablet. We do it together.', show: { kind: 'stage', show: 'row.read.tablet' } },
-        // The three steps.
-        { say: 'What does Birgit do first? She asks Grandpa. He is not sure, so he says, let\'s look it up!', show: { kind: 'stage', show: 'ask' } },
-        { say: 'What do they do next? They find the page together. Birgit points to the picture that looks like an otter.', show: { kind: 'stage', show: 'find' } },
-        { say: 'Birgit and Grandpa found a page about an otter, and it looks just right. What do they do next? They look at the picture, and Birgit listens while Grandpa reads the words.', show: { kind: 'stage', show: 'read' } },
+        // The three steps, each asked in the questions' one way, so the asking never tells which step it is.
+        { say: 'Birgit wonders what an otter eats, and nothing here can tell her. What does Birgit do next? She asks Grandpa.', show: { kind: 'stage', show: 'ask' } },
+        { say: 'Birgit asked Grandpa what an otter eats, and he says, let\'s look it up! What does Birgit do next? She and Grandpa find the page together. Birgit points to the otter\'s picture.', show: { kind: 'stage', show: 'find' } },
+        { say: 'Birgit and Grandpa found a page about an otter, and it looks just right. What does Birgit do next? She looks at the picture, and she listens while Grandpa reads the words.', show: { kind: 'stage', show: 'read' } },
         // One page, one question.
-        { say: 'Which page helps? This one! An otter eats fish, and this page shows it. The other page shows where an otter sleeps, in its den, and that is another question.', show: { kind: 'stage', show: 'row.ottereat.otterplace' } },
+        { say: 'Which page helps? This one! A river otter eats fish, and this page shows it. The other page shows where an otter sleeps, in its den, and that is another question.', show: { kind: 'stage', show: 'row.ottereat.otterplace' } },
         { say: 'Does this page tell where an otter sleeps? Yes, it shows the den! Does this page tell what an otter eats? No!', show: { kind: 'stage', show: 'otterplace' } },
         { say: 'Now Birgit wants to know what a robin eats. Which page helps? This one, because a robin eats worms! And where does a robin keep its eggs? In a nest!', show: { kind: 'stage', show: 'row.robineat.robinplace' } },
-        { say: 'Then Birgit wonders about a bee. Where does a bee get its food? From flowers! Where does a bee make honey? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
+        { say: 'Then Birgit wonders about a honey bee. Where does a bee get its food? From flowers! Where does a bee live? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
         // Together, and what to do when something is not right.
         { say: 'We stay together when a tablet is on. Is Birgit with her grown-up? Yes! Is Birgit by herself? No, Grandpa sits right beside her.', show: { kind: 'stage', show: 'tablet' } },
         { say: 'Is Birgit by herself here? Yes! The tablet is on, and nobody is beside her. What does Birgit do now? She puts it down, and she goes to get Grandpa.', show: { kind: 'stage', show: 'alone' } },
@@ -52215,7 +52216,7 @@ Object.assign(GENERATORS, {
 //   playbox playbanana playplate playspoon                       a child playing with each
 //   actbaker actdriver actgardener actfire                       a child doing what a worker does;  baker driver gardener firefighter    the workers
 //   elephant dinosaur puppy octopus                              who;  beach forest snowhill moon    where;  hataway raining cakefall ballaway    what happens
-//   dig shiver cover sleepy                                      a part acted out;  happy sad angry surprised    a feeling acted out
+//   dig shiver cover sleepy                                      a part acted out;  happy sad mad surprised    a feeling acted out
 //   look touch read tablet                                       ways to find out;  ask find read    the steps;  tell    stop and tell;  alone    a child by herself
 //   ottereat otterplace robineat robinplace beeeat beeplace      pages in a book, each with one answer on it
 //   row.box.boat                                                 two to four of them side by side
@@ -52233,7 +52234,7 @@ const PP6_SAID = { playbox: 'a child sitting in a box', playbanana: 'a child hol
   actbaker: 'a child mixing in a bowl', actdriver: 'a child turning a plate', actgardener: 'a child tipping a little can over a plant', actfire: 'a child pointing a long tube',
   hataway: 'the wind blowing a hat away', raining: 'the rain starting', cakefall: 'a cake falling down', ballaway: 'a ball rolling away',
   dig: 'a child bending down and scooping with both hands', shiver: 'a child hugging himself and shivering', cover: 'a child with both hands over his head', sleepy: 'a child with his eyes closed and his cheek on his hands',
-  happy: 'a child with arms up high and a big smile', sad: 'a child with his head hanging down', angry: 'a child with arms crossed and eyebrows down', surprised: 'a child with eyes and mouth wide open',
+  happy: 'a child with arms up high and a big smile', sad: 'a child with his head hanging down', mad: 'a child with arms crossed and eyebrows down', surprised: 'a child with eyes and mouth wide open',
   look: 'a child looking at a ball', touch: 'a child touching a blanket', ask: 'a child asking a grown-up', find: 'a child and a grown-up finding a page', read: 'a grown-up reading a book to a child', tablet: 'a child and a grown-up with a tablet', tell: 'a child stopping and telling a grown-up', alone: 'a child by herself with a tablet',
   ottereat: 'a page with an otter and a fish', otterplace: 'a page with an otter and its den', robineat: 'a page with a robin and a worm', robinplace: 'a page with a robin and a nest of eggs', beeeat: 'a page with a bee and a flower', beeplace: 'a page with a bee and a hive' };
 const pp6Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
@@ -52274,16 +52275,16 @@ function pp6Real3(rng) { const [t, u] = shuffle(rng, PP6_THINGS); const r = PP6_
   return pp6Ask(rng, { prompt: `Which one is a ${real ? 'real' : 'pretend'} ${R}?`, answer: real ? r : `play${t}`, key: `pp6 real ${t}`, across: acrossBanks('real', ['what', 'yesno'], [`game ${t}`]),
     explain: real ? `A real ${R} ${PP6_FEAT[r][0]}.` : `Zofia pretends the ${T} is a ${R}.`,
     wrong: [real ? [`play${t}`, 'This one', `is really a ${T}, and it ${PP6_FEAT[r][1]}.`] : [r, 'This one', 'is real, and nobody is pretending here.'], third] }); }
-// Which friend is pretending to be a baker? Three friends, each doing what one worker does. And who is Zofia pretending to be? What she does told
-// in words, and three workers at work. Keyed by the worker, and one round tells of a worker once while it can.
-export const PP6_JOBS = { baker: { act: 'actbaker', does: 'mixes in a bowl', like: 'A baker mixes in a bowl.', story: 'Zofia mixes and mixes in a big bowl.', work: 'mixes in a bowl, and this game has no bowl.' },
-  driver: { act: 'actdriver', does: 'turns a plate like a wheel', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and Zofia is not turning anything.' },
-  gardener: { act: 'actgardener', does: 'waters a plant', like: 'A gardener waters plants.', story: 'Zofia tips a little can over a plant.', work: 'waters plants, and this game has no plant.' },
-  firefighter: { act: 'actfire', does: 'points a long tube', like: 'A firefighter sprays water from a long hose.', story: 'Zofia points a long paper tube and says, whoosh!', work: 'sprays water on a fire, and Zofia is not spraying.' } };
+// Which picture shows Zofia pretending to be a baker? Three pictures of her, each doing what one worker does. And who is Zofia pretending to be?
+// What she does told in words, and three workers at work. Keyed by the worker, and one round tells of a worker once while it can.
+export const PP6_JOBS = { baker: { act: 'actbaker', does: 'mixing in a bowl', like: 'A baker mixes in a bowl.', story: 'Zofia mixes and mixes in a big bowl.', work: 'mixes in a bowl, and this game has no bowl.' },
+  driver: { act: 'actdriver', does: 'turning a plate', like: 'A bus driver turns a steering wheel.', story: 'Zofia holds a plate and turns it left and right.', work: 'turns a wheel, and Zofia is not turning anything.' },
+  gardener: { act: 'actgardener', does: 'tipping a can over a plant', like: 'A gardener waters plants.', story: 'Zofia tips a little can over a plant.', work: 'waters plants, and this game has no plant.' },
+  firefighter: { act: 'actfire', does: 'pointing a long tube', like: 'A firefighter sprays water from a long hose.', story: 'Zofia points a long paper tube and says, whoosh!', work: 'sprays water on a fire, and Zofia is not spraying.' } };
 const PP6_WORKERS = Object.keys(PP6_JOBS);
 function pp6Do3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j = S[0]; const J = PP6_NAME[j];
-  return pp6Ask(rng, { prompt: `Which friend is pretending to be a ${J}?`, answer: PP6_JOBS[j].act, key: `pp6 do ${j}`, across: acrossBanks('do', ['who'], [`job ${j}`]), explain: `${PP6_JOBS[j].like} This friend does the same.`,
-    wrong: S.slice(1).map((x) => [PP6_JOBS[x].act, 'This friend', `${PP6_JOBS[x].does}, and that is not a ${J}'s work.`]) }); }
+  return pp6Ask(rng, { prompt: `Which picture shows Zofia pretending to be a ${J}?`, answer: PP6_JOBS[j].act, key: `pp6 do ${j}`, across: acrossBanks('do', ['who'], [`job ${j}`]), explain: `${PP6_JOBS[j].like} Zofia pretends to do the same.`,
+    wrong: S.slice(1).map((x) => [PP6_JOBS[x].act, 'This picture', `shows Zofia ${PP6_JOBS[x].does}, and that is not a ${J}'s work.`]) }); }
 function pp6Who3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j = S[0];
   return pp6Ask(rng, { story: PP6_JOBS[j].story, prompt: 'Who is she pretending to be?', answer: j, key: `pp6 who ${j}`, across: acrossBanks('who', ['do'], [`job ${j}`]), explain: `She is pretending to be a ${PP6_NAME[j]}. ${PP6_JOBS[j].like}`,
     wrong: S.slice(1).map((x) => [x, pp6The(x), PP6_JOBS[x].work]) }); }
@@ -52292,7 +52293,7 @@ function pp6Who3(rng) { const S = shuffle(rng, PP6_WORKERS).slice(0, 3); const j
 function pp6YesNo3(rng) { const t = pick(rng, PP6_THINGS); const T = PP6_NAME[t]; const R = PP6_NAME[PP6_GAMES[t]]; const really = rng() < 0.5; const thing = rng() < 0.5; const yes = really === thing; const N = thing ? T : R;
   return pp6Ask(rng, { prompt: really ? `Is this really a ${N}?` : `Do we pretend this is a ${N}?`, show: `play${t}`, yes, key: `pp6 yesno ${t}`, across: acrossBanks('yesno', ['what', 'real'], [`game ${t}`]),
     explain: really ? (yes ? `Yes. It is really a ${T}.` : `No. It is really a ${T}, and the ${R} is just pretend.`) : (yes ? `Yes. In the game, the ${T} is a ${R}.` : `No. It is a ${T} already, and we pretend it is a ${R}.`),
-    why: really ? (yes ? `would mean there is no ${T} here, and we can see one.` : `would mean it is a real ${R}, and it ${PP6_FEAT[PP6_GAMES[t]][1]}.`) : (yes ? `would mean we play something else, and in this game the ${T} is a ${R}.` : `would mean the game gives it no new name, and we call it a ${R}.`) }); }
+    why: really ? (yes ? `would mean there is no ${T} here, and we can see one.` : `would mean it is a real ${R}, and it ${PP6_FEAT[PP6_GAMES[t]][1]}.`) : (yes ? `would mean we play something else, and in this game the ${T} is a ${R}.` : `would mean we pretend a ${T} is a ${T}, and our game makes it a ${R}.`) }); }
 
 // Act out our own story (pre-K 4). The three parts of a story, and what each picture says as a part.
 export const PP6_PARTS = { who: PP6_WHO, where: PP6_WHERE, happens: PP6_HAPPENS };
@@ -52320,21 +52321,23 @@ function pp6Miss4(rng) { const S = pp6Story(rng); const parts = Object.keys(PP6_
   return pp6Ask(rng, { prompt: 'What does this story still need?', show: `row.${have.map((p) => S[p]).join('.')}`, answer: S[need], key: `pp6 miss ${need}`, across: acrossBanks('miss', ['yesno', 'part'], [`tells ${S[need]}`]),
     explain: `${{ who: 'It needs a who', where: 'It needs a where', happens: 'It needs what happens' }[need]}. ${pp6PartName(S[need])} ${need === 'happens' ? { hataway: 'blows away', raining: 'starts', cakefall: 'falls down', ballaway: 'rolls away' }[S[need]] : `tells ${PP6_TELLS[need]}`}.`,
     wrong: have.map((p) => { const y = other(p); return [y, pp6PartName(y), `tells ${PP6_TELLS[p]}, and this story has that part already.`]; }) }); }
-// How does Rohan act that out? One thing from a story told in words, and three pictures of him acting with only his body. Keyed by the act.
+// How does Rohan act that out? One thing from a story told in words, and three pictures of him acting with only his body. Shivering and covering
+// his head never stand together: rain is cold and wet, so a child who shivers in the rain is right too. Each set is digging, sleeping and one of
+// those two, so no set of tiles leans to one act. Keyed by the act.
 export const PP6_ACTS = { dig: { story: (w) => `The ${w} digs in the sand.`, say: 'He bends down and scoops with his hands, just like digging.', does: 'scoops with his hands, and nobody digs here.' },
   shiver: { story: (w) => `The ${w} is very, very cold.`, say: 'He hugs himself and shivers, just like someone cold.', does: 'hugs himself and shivers, and nobody is cold here.' },
   cover: { story: (w) => `Rain falls on the ${w}'s head.`, say: 'He covers his head with his hands, just like in the rain.', does: 'covers his head, and no rain falls here.' },
   sleepy: { story: (w) => `The ${w} is so sleepy.`, say: 'He closes his eyes and lays his cheek on his hands, just like going to sleep.', does: 'closes his eyes to sleep, and nobody is sleepy here.' } };
-function pp6Act4(rng) { const S = shuffle(rng, Object.keys(PP6_ACTS)).slice(0, 3); const w = pick(rng, PP6_WHO);
+function pp6Act4(rng) { const S = shuffle(rng, ['dig', 'sleepy', pick(rng, ['shiver', 'cover'])]); const w = pick(rng, PP6_WHO);
   return pp6Ask(rng, { story: PP6_ACTS[S[0]].story(PP6_NAME[w]), prompt: 'How does Rohan act that out?', answer: S[0], key: `pp6 act ${S[0]}`, across: {}, explain: PP6_ACTS[S[0]].say, wrong: S.slice(1).map((x) => [x, 'This one', PP6_ACTS[x].does]) }); }
-// Which friend acts sad? What happened and the feeling told in words, and three friends, each showing one feeling with the face and the whole
-// body. The four are far apart on purpose: no scared or worried face stands here, since a child can take either for another. Keyed by the feeling.
-export const PP6_FEELS = { happy: { stories: ['The wind brings the hat back, so the elephant is happy.', 'The puppy gets a new cake, so it is happy.'], body: 'puts both arms up high and smiles', say: 'Arms up high and a big smile show that someone is happy.' },
-  sad: { stories: ['The puppy\'s cake fell down, so it is sad.', 'The octopus lost its ball, so it is sad.'], body: 'hangs his head down', say: 'A head that hangs down and arms that droop show that someone is sad.' },
-  angry: { stories: ['Someone stepped on the elephant\'s sand castle, so it is angry.', 'Someone grabbed the octopus\'s ball, so it is angry.'], body: 'crosses his arms and pulls his eyebrows down', say: 'Crossed arms and eyebrows pulled down show that someone is angry.' },
-  surprised: { stories: ['A frog hops out of a box, so the dinosaur is surprised.', 'It snows at the beach, so the elephant is surprised.'], body: 'opens his eyes and his mouth wide', say: 'Eyes and a mouth open wide show that someone is surprised.' } };
+// Which picture shows Rohan acting sad? What happened and the feeling told in words, and three pictures of him, each showing one feeling with the
+// face and the whole body. The four are far apart on purpose: no scared or worried face stands here, since a child can take either for another. Keyed by the feeling.
+export const PP6_FEELS = { happy: { stories: ['The wind brings the hat back, so the elephant is happy.', 'The puppy gets a new cake, so the puppy is happy.'], body: 'with both arms up and a big smile', say: 'Arms up high and a big smile show that someone is happy.' },
+  sad: { stories: ['The puppy\'s cake fell down, so the puppy is sad.', 'The octopus lost its ball, so the octopus is sad.'], body: 'with his head hanging down', say: 'A head and arms that hang down show that someone is sad.' },
+  mad: { stories: ['Someone stepped on the elephant\'s sand castle, so the elephant is mad.', 'Someone grabbed the octopus\'s ball, so the octopus is mad.'], body: 'with his arms crossed and his eyebrows down', say: 'Crossed arms and eyebrows pulled down show that someone is mad.' },
+  surprised: { stories: ['A frog hops out of a box, so the dinosaur is surprised.', 'It snows at the beach, so the elephant is surprised.'], body: 'with his eyes and his mouth open wide', say: 'Eyes and a mouth open wide show that someone is surprised.' } };
 function pp6Feel4(rng) { const S = shuffle(rng, Object.keys(PP6_FEELS)).slice(0, 3); const f = S[0];
-  return pp6Ask(rng, { story: pick(rng, PP6_FEELS[f].stories), prompt: `Which friend acts ${f}?`, answer: f, key: `pp6 feel ${f}`, across: {}, explain: PP6_FEELS[f].say, wrong: S.slice(1).map((x) => [x, 'This friend', `${PP6_FEELS[x].body}. That is how we act ${x}.`]) }); }
+  return pp6Ask(rng, { story: pick(rng, PP6_FEELS[f].stories), prompt: `Which picture shows Rohan acting ${f}?`, answer: f, key: `pp6 feel ${f}`, across: {}, explain: PP6_FEELS[f].say, wrong: S.slice(1).map((x) => [x, 'This picture', `shows Rohan ${PP6_FEELS[x].body}. That is how we act ${x}.`]) }); }
 // Yes or no (pre-K 4, stories): does this picture tell who, where or what happens? Two parts are picked, either one drawn and either one asked, so
 // every picture and every question is Yes half the time. Keyed by the picture.
 const PP6_IS_PART = { who: (t) => `a story can be about ${pp6An(t)}`, where: (t) => `a story can happen ${PP6_AT[t]}`, happens: (t) => ({ hataway: 'a hat blowing away', raining: 'rain starting', cakefall: 'a cake falling down', ballaway: 'a ball rolling away' }[t] + ' is something that happens') };
@@ -52344,10 +52347,11 @@ function pp6YesNo4(rng) { const two = shuffle(rng, Object.keys(PP6_PARTS)).slice
 
 // Look it up together (pre-K 4). Which page helps? A question told in words, and three pages: the one with its answer, a page about the same
 // animal with another answer, and a page about another animal, its food or its place each half the time, so no page of the three stands out and
-// the child must hear both the animal and what is asked. Keyed by the animal.
-export const PP6_PAGES = { otter: { eat: ['ottereat', 'what an otter eats', 'an otter with a fish, and otters eat fish'], place: ['otterplace', 'where an otter sleeps', 'an otter by its den, and otters sleep in dens'] },
+// the child must hear both the animal and what is asked. The facts are a river otter's, since a sea otter sleeps on the water, and the hive page
+// tells where a bee lives, since honey is a bee's food too. Keyed by the animal.
+export const PP6_PAGES = { otter: { eat: ['ottereat', 'what an otter eats', 'an otter with a fish, and river otters eat fish'], place: ['otterplace', 'where an otter sleeps', 'an otter by its den, and river otters sleep in dens'] },
   robin: { eat: ['robineat', 'what a robin eats', 'a robin with a worm, and robins eat worms'], place: ['robinplace', 'where a robin keeps its eggs', 'a nest with eggs in it, and robins keep their eggs in a nest'] },
-  bee: { eat: ['beeeat', 'where a bee gets its food', 'a bee on a flower, and bees get their food from flowers'], place: ['beeplace', 'where a bee makes honey', 'a bee by its hive, and bees make honey in a hive'] } };
+  bee: { eat: ['beeeat', 'where a bee gets its food', 'a bee on a flower, and bees get their food from flowers'], place: ['beeplace', 'where a bee lives', 'a bee by its hive, and honey bees live in a hive'] } };
 const PP6_ANIMALS = Object.keys(PP6_PAGES);
 function pp6Page4(rng) { const [a, b] = shuffle(rng, PP6_ANIMALS); const k = pick(rng, ['eat', 'place']); const k2 = k === 'eat' ? 'place' : 'eat'; const P = PP6_PAGES[a];
   return pp6Ask(rng, { story: `Birgit wants to know ${P[k][1]}.`, prompt: 'Which page helps?', answer: P[k][0], key: `pp6 page ${a}`, across: acrossBanks('page', ['yesno'], [`page ${P[k][0]}`]), explain: `This page shows ${P[k][2]}.`,
@@ -52360,24 +52364,26 @@ const PP6_HOW_SAY = { look: 'It is right here, so we can look and see.', touch: 
 const PP6_HOW_NOT = { look: { touch: 'is looking, and eyes alone cannot tell this.', read: 'is looking around, and the answer is not in this room.' }, touch: { look: 'is touching, and hands cannot tell this.', read: 'is touching, and nothing in this room can tell this.' }, read: { look: 'is looking it up, and what we want to know is right here.', touch: 'is looking it up, and what we want to know is right here.' } };
 function pp6How4(rng) { const w = pick(rng, Object.keys(PP6_HOW)); const s = pick(rng, PP6_HOW[w]);
   return pp6Ask(rng, { story: s, prompt: 'How can Birgit find out?', answer: w, key: `pp6 how ${s}`, across: {}, explain: PP6_HOW_SAY[w], wrong: Object.keys(PP6_HOW).filter((x) => x !== w).map((x) => [x, 'This one', PP6_HOW_NOT[x][w]]) }); }
-// What do they do next? Ask a grown-up, find the page together, then look at the picture and listen to the words, each asked for as often as the
-// others. Keyed by the animal.
+// What does Birgit do next? Ask a grown-up, find the page together, then look at the picture and listen to the words, each asked for as often as
+// the others and always in these same words, so only the story tells which step comes next. Keyed by the animal.
 const PP6_STEPS = ['ask', 'find', 'read'];
 const PP6_STEP_NAME = { ask: 'Asking', find: 'Finding the page', read: 'Reading the page' };
 function pp6Next4(rng) { const a = pick(rng, PP6_ANIMALS); const k = pick(rng, ['eat', 'place']); const at = pick(rng, [0, 1, 2]); const A = /^[aeiou]/.test(a) ? `an ${a}` : `a ${a}`; const Q = PP6_PAGES[a][k][1];
-  const story = [`Birgit wonders ${Q}. She looks around, and nothing here can tell her.`, `Birgit asked Grandpa ${Q}. Grandpa says, let's look it up!`, `Birgit and Grandpa found a page about ${A}.`][at];
+  const story = [`Birgit wonders ${Q}, and nothing here can tell her.`, `Birgit asked Grandpa ${Q}, and he says, let's look it up!`, `Birgit and Grandpa found a page about ${A}.`][at];
   const why = [[null, 'comes later. No grown-up is looking with her yet.', 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', null, 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', 'is already done. The page is right here.', null]][at];
-  return pp6Ask(rng, { story, prompt: at ? 'What do they do next?' : 'What does she do next?', answer: PP6_STEPS[at], key: `pp6 next ${a}`, across: acrossBanks('next', ['stop'], [`step ${PP6_STEPS[at]}`]), explain: ['First of all, she asks a grown-up.', 'Next, they find the page together.', 'Now they look at the picture, and Birgit listens while Grandpa reads.'][at],
+  return pp6Ask(rng, { story, prompt: 'What does Birgit do next?', answer: PP6_STEPS[at], key: `pp6 next ${a}`, across: acrossBanks('next', ['stop'], [`step ${PP6_STEPS[at]}`]), explain: ['First of all, she asks a grown-up.', 'Next, she and Grandpa find the page together.', 'Now she looks at the picture, and she listens while Grandpa reads.'][at],
     wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [PP6_STEPS[i], PP6_STEP_NAME[PP6_STEPS[i]], why[i]]) }); }
 // What does Birgit do now? Keep reading a page that looks right, stop and tell Grandpa when something does not, or go and ask him when he is not
-// there, each right a third of the time, so telling is never simply the answer. Keyed by the story.
-export const PP6_NOW = { read: ['Birgit and Grandpa find the page about bees. It looks just right.', 'Birgit and Grandpa open the page about otters. It looks just right.', 'Grandpa found a page about robins, and it is just what they wanted.'], tell: ['A strange picture pops up on the tablet, and it does not look right.', 'The page on the tablet asks for Birgit\'s name.', 'Something on the tablet scares Birgit.'],
-  ask: ['Birgit has a new question, and Grandpa is in the kitchen.', 'The tablet is on the table, and no grown-up is with Birgit. She wants to look something up.', 'Birgit wonders about whales, and Grandpa is in the next room.'] };
+// there. Two pictures, and telling and asking never stand together: a child who turns to Grandpa when something looks wrong has done the safe
+// thing, whatever the child says to him. Reading stands every time and is right half the time, so neither going to Grandpa nor reading on is
+// simply the answer. Keyed by the story.
+export const PP6_NOW = { read: ['Birgit and Grandpa find the page about bees. It looks just right.', 'Birgit and Grandpa open the page about otters. It looks just right.', 'Grandpa found a page about robins, and it is just what they wanted.', 'Grandpa opens a book to a page about the moon. It looks just right.'], tell: ['A strange picture pops up on the tablet, and it does not look right.', 'The page on the tablet asks for Birgit\'s name.', 'Something on the tablet scares Birgit.'],
+  ask: ['Birgit has a new question, and Grandpa is in the kitchen.', 'Birgit wonders about frogs, and Grandpa is in the garden.', 'Birgit wonders about whales, and Grandpa is in the next room.'] };
 const PP6_NOW_SAY = { read: 'The page looks right, so they look at it and read it together.', tell: 'She stops, and she tells Grandpa. He is glad she did.', ask: 'She goes to a grown-up and asks. Then they can look it up together.' };
-const PP6_NOW_NOT = { read: { tell: 'is for a page that looks right, and this one does not.', ask: 'comes later. Birgit and Grandpa are not together yet.' }, tell: { read: 'is for when something looks wrong, and this page looks right.', ask: 'is for when something looks wrong, and nothing is wrong here.' }, ask: { read: 'comes first, and Grandpa is already here.', tell: 'is for a new question, and something looks wrong now.' } };
+const PP6_NOW_NOT = { read: { tell: 'is for a page that looks right, and this one does not.', ask: 'comes later. Birgit and Grandpa are not together yet.' }, tell: { read: 'is for when something looks wrong, and this page looks right.' }, ask: { read: 'comes first, and Grandpa is already here.' } };
 const PP6_NOW_NAME = { read: 'Reading together', tell: 'Stopping to tell', ask: 'Asking a question' };
-function pp6Stop4(rng) { const w = pick(rng, Object.keys(PP6_NOW)); const s = pick(rng, PP6_NOW[w]);
-  return pp6Ask(rng, { story: s, prompt: 'What does Birgit do now?', answer: w, key: `pp6 now ${s}`, across: acrossBanks('stop', ['next'], [`step ${w}`]), explain: PP6_NOW_SAY[w], wrong: Object.keys(PP6_NOW).filter((x) => x !== w).map((x) => [x, PP6_NOW_NAME[x], PP6_NOW_NOT[x][w]]) }); }
+function pp6Stop4(rng) { const go = pick(rng, ['tell', 'ask']); const w = rng() < 0.5 ? 'read' : go; const x = w === 'read' ? go : 'read'; const s = pick(rng, PP6_NOW[w]);
+  return pp6Ask(rng, { story: s, prompt: 'What does Birgit do now?', answer: w, key: `pp6 now ${s}`, across: acrossBanks('stop', ['next'], [`step ${w}`]), explain: PP6_NOW_SAY[w], wrong: [[x, PP6_NOW_NAME[x], PP6_NOW_NOT[x][w]]] }); }
 // Yes or no (pre-K 4, looking up), two kinds: whether a grown-up is with Birgit, and which question a page answers. Either one drawn and either
 // one asked, so every picture and every question is Yes half the time. Keyed by the picture.
 function pp6YesNo4b(rng) { if (rng() < 0.4) { const both = rng() < 0.5; const t = both ? pick(rng, ['read', 'tablet']) : 'alone'; const askBoth = rng() < 0.5; const yes = both === askBoth; const seen = both ? 'Grandpa sits right beside her' : 'nobody is beside her';

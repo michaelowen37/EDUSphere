@@ -27,6 +27,7 @@ const DRAWN_HERE = new Map([
   ['balls-blocks-cans-cones:6', { words: 'shaped like a cylinder', drawn: 'the drum beside the cylinder' }],
   ['balls-blocks-cans-cones:8', { words: 'shaped like a cone', drawn: 'the party hat beside the cone' }],
   ['balls-blocks-cans-cones:9', { words: 'like the party hat', drawn: 'the play cone beside the party hat' }],
+  ['lets-pretend:9', { words: 'just like the baker', drawn: 'the baker beside Zofia' }],
   ['shadow-play:8', { words: 'just like the teddy bear', drawn: 'the teddy bear beside its shadow' }],
   ['look-up-at-the-sky:6', { words: 'looks like a thin curve', drawn: 'the round moon and the thin moon' }],
   ['where-shadows-fall:14', { words: 'like the tree', drawn: 'the tree\'s long shadow' }],

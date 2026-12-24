@@ -5705,8 +5705,8 @@ const pp6uiIcon = (name, x, y, k, r = 0) => <g key={`${name}${x}.${y}`} transfor
 const pp6uiArm = (d, fill, hx, hy) => op2uiArm(d, fill, OH1_INK, hx, hy);
 // What a face shows: the eyebrows, the eyes and the mouth.
 const pp6uiFace = (face) => { const eyes = face === 'shut' ? <path d="M39 30 Q43 33 46 30 M54 30 Q57 33 61 30" {...pp6uiLine} /> : <g stroke="none" fill={OH1_INK}>{[43, 57].map((x) => <circle key={x} cx={x} cy="29" r={face === 'wow' ? 3.2 : 2.4} />)}</g>;
-  const brows = { sad: 'M38 25 L46 21 M62 25 L54 21', angry: 'M38 20 L47 25 M62 20 L53 25', wow: 'M38 20 Q43 16 47 20 M53 20 Q57 16 62 20' }[face];
-  const mouth = face === 'big' ? <path d="M41 34 Q50 47 59 34 Z" fill={PP6UI.mouth} {...pp6uiSt} strokeWidth="2" /> : face === 'wow' ? <ellipse cx="50" cy="39" rx="4.4" ry="5.4" fill={PP6UI.mouth} {...pp6uiSt} strokeWidth="2" /> : <path d={{ sad: 'M43 41 Q50 34 57 41', angry: 'M43 40 Q50 36 57 40', cold: 'M42 38 L45.5 36 L49 38.5 L52.5 36 L56 38.5 L59 36.5', shut: 'M46 38 Q50 40 54 38' }[face] || 'M43 36 Q50 42 57 36'} {...pp6uiLine} />;
+  const brows = { sad: 'M38 25 L46 21 M62 25 L54 21', mad: 'M38 20 L47 25 M62 20 L53 25', wow: 'M38 20 Q43 16 47 20 M53 20 Q57 16 62 20' }[face];
+  const mouth = face === 'big' ? <path d="M41 34 Q50 47 59 34 Z" fill={PP6UI.mouth} {...pp6uiSt} strokeWidth="2" /> : face === 'wow' ? <ellipse cx="50" cy="39" rx="4.4" ry="5.4" fill={PP6UI.mouth} {...pp6uiSt} strokeWidth="2" /> : <path d={{ sad: 'M43 41 Q50 34 57 41', mad: 'M43 40 Q50 36 57 40', cold: 'M42 38 L45.5 36 L49 38.5 L52.5 36 L56 38.5 L59 36.5', shut: 'M46 38 Q50 40 54 38' }[face] || 'M43 36 Q50 42 57 36'} {...pp6uiLine} />;
   return <g>{eyes}{brows ? <path d={brows} {...pp6uiLine} strokeWidth="2.8" /> : null}{mouth}</g>; };
 // A person from the front, down to the middle, in a cell of 100: the clothes' color, the hair, the face, how far the head tips to one side, and
 // whatever is drawn over the body (inside, so the arms move and shrink with the person).
@@ -5727,8 +5727,8 @@ const pp6uiWho = ({ x = 50, y = 0, k = 1, body = PP6UI.teal, hair = 'short', hai
 const pp6uiPlay = (over, o = {}) => <g transform="translate(9 9) scale(0.82)">{pp6uiWho({ body: PP6UI.blue, hair: 'tail', hairFill: PP6UI.hairC, over, ...o })}</g>;
 const pp6uiAct = (over, o = {}) => <g transform="translate(9 9) scale(0.82)">{pp6uiWho({ body: PP6UI.orange, hair: 'short', hairFill: PP6UI.hairB, over, ...o })}</g>;
 const pp6uiTwoArms = (fill, l, r) => <g>{pp6uiArm(l[0], fill, l[1], l[2])}{pp6uiArm(r[0], fill, r[1], r[2])}</g>;
-// A little watering can, tipped, with three drops.
-const pp6uiCan = () => <g {...pp6uiSt}><g transform="rotate(-24 34 50)"><path d="M26 40 L46 40 L46 60 L26 60 Z" fill={PP6UI.red} /><path d="M26 54 L10 42 L7 47 L26 60 Z" fill={PP6UI.red} /><path d="M46 43 Q56 44 55 52 Q54 58 46 57" fill="none" /></g>{[[8, 60], [14, 65], [4, 68]].map(([x, y]) => <path key={x} d={`M${x} ${y} l-1.5 5`} stroke="#3F78B4" strokeWidth="3" />)}</g>;
+// A little watering can, tipped, with nothing coming out: she pretends to water.
+const pp6uiCan = () => <g {...pp6uiSt}><g transform="rotate(-24 34 50)"><path d="M26 40 L46 40 L46 60 L26 60 Z" fill={PP6UI.red} /><path d="M26 54 L10 42 L7 47 L26 60 Z" fill={PP6UI.red} /><path d="M46 43 Q56 44 55 52 Q54 58 46 57" fill="none" /></g></g>;
 const pp6uiPot = (x, y) => <g transform={`translate(${x} ${y})`} {...pp6uiSt}><path d="M0 0 L0 -12" strokeWidth="3.4" stroke={PP6UI.greenDark} /><path d="M0 -6 Q-10 -8 -10 -16 Q-1 -15 0 -6 Z M0 -8 Q10 -10 10 -18 Q1 -17 0 -8 Z" fill={PP6UI.green} strokeWidth="2" /><path d="M-11 0 L11 0 L8 14 L-8 14 Z" fill={PP6UI.orange} /></g>;
 // A place a story can be in, filling the card to its inner edge.
 const pp6uiPlace = (t) => { const U = PP6UI; const box = (f) => <rect x="7" y="7" width="86" height="86" rx="5" fill={f} {...pp6uiSt} strokeWidth="2.2" />;
@@ -5786,13 +5786,14 @@ const pp6uiDraw = (t) => { const U = PP6UI; const B1 = U.blue; const O1 = U.oran
   if (t === 'sleepy') return pp6uiAct(pp6uiTwoArms(O1, ['M22 76 Q40 92 60 62', 67, 52], ['M80 76 Q92 74 82 60', 76, 53]), { face: 'shut', tip: 18 });
   if (t === 'happy') return pp6uiAct(pp6uiTwoArms(O1, ['M24 68 Q6 50 12 24', 11, 15], ['M76 68 Q94 50 88 24', 89, 15]), { face: 'big' });
   if (t === 'sad') return pp6uiAct(pp6uiTwoArms(O1, ['M22 70 Q12 84 16 92', 17, 95], ['M78 70 Q88 84 84 92', 83, 95]), { y: 6, face: 'sad', tip: 16 });
-  if (t === 'angry') return pp6uiAct(pp6uiTwoArms(O1, ['M20 72 Q22 88 62 80', 71, 77], ['M80 72 Q78 90 38 88', 29, 86]), { face: 'angry' });
+  if (t === 'mad') return pp6uiAct(pp6uiTwoArms(O1, ['M20 72 Q22 88 62 80', 71, 77], ['M80 72 Q78 90 38 88', 29, 86]), { face: 'mad' });
   if (t === 'surprised') return pp6uiAct(pp6uiTwoArms(O1, ['M22 74 Q6 66 16 50', 18, 42], ['M78 74 Q94 66 84 50', 82, 42]), { face: 'wow' });
   // Finding out: a look, a touch, and a grown-up beside the child.
   if (t === 'look') return <g>{pp6uiWho({ x: 36, y: 12, k: 0.72, body: T1, hair: 'long', hairFill: U.woodLite })}<path d="M50 34 L74 58" {...pp6uiLine} strokeDasharray="1 6" strokeWidth="3" />{pp6uiIcon('ball', 58, 52, 0.38)}</g>;
   if (t === 'touch') return <g>{pp6uiWho({ x: 34, y: 10, k: 0.72, body: T1, hair: 'long', hairFill: U.woodLite })}<path d="M36 74 Q36 66 44 66 L88 66 Q94 66 94 72 L94 86 Q94 92 88 92 L44 92 Q36 92 36 84 Z" fill={U.plum} {...pp6uiSt} /><path d="M37 80 L93 80 M52 66 L52 92 M66 66 L66 92 M80 66 L80 92" stroke={U.cream} strokeWidth="2.6" /><g transform="translate(8 9) scale(0.74)">{pp6uiArm('M42 70 Q56 60 66 70', T1, 73, 74)}</g></g>;
   if (t === 'ask') return <g>{pp6uiPair({ face: 'big', over: pp6uiArm('M78 70 Q96 56 92 30', T1, 92, 22) }, {}, null)}{pp6uiDots(64, 15)}</g>;
-  if (t === 'find') return pp6uiPair({}, {}, <g>{[8, 38, 68].map((x, i) => <g key={x} {...pp6uiSt} strokeWidth="2.2"><rect x={x} y="68" width="25" height="24" rx="2" fill={U.white} /><path d={['M4 18 Q12 6 20 18 Z', 'M12 4 L20 18 L4 18 Z', 'M5 17 L5 8 L19 8 L19 17 Z'][i]} transform={`translate(${x} 69)`} fill={[U.green, U.yellow, U.red][i]} /></g>)}<g transform="translate(20 27) scale(0.6)">{pp6uiArm('M88 66 Q84 78 68 78', T1, 60, 80)}</g></g>);
+  // Three pages to choose from, a fish, an otter and a nest, and her hand at the top edge of the otter's.
+  if (t === 'find') return pp6uiPair({}, {}, <g>{[8, 38, 68].map((x, i) => <g key={x} {...pp6uiSt} strokeWidth="2.2"><rect x={x} y="68" width="25" height="24" rx="2" fill={U.white} />{pp6uiIcon(['fish', 'otter', 'nest'][i], x + 2.5, 71, 0.2)}</g>)}<g transform="translate(20 20) scale(0.6)">{pp6uiArm('M88 66 Q84 78 68 78', T1, 60, 80)}</g></g>);
   if (t === 'read') return pp6uiPair({}, { face: 'big' }, <g>{pp6uiBook(16, 58, 0.52, pp6uiPicture())}<path d="M50 36 Q53 40 50 44 M55 33 Q60 40 55 47" {...pp6uiLine} strokeWidth="2.6" /></g>);
   if (t === 'tablet') return pp6uiPair({}, {}, pp6uiTablet(24, 60, 0.7, false));
   if (t === 'tell') return pp6uiPair({ face: 'wow', over: pp6uiArm('M22 68 Q10 58 6 46', T1, 2, 40) }, {}, pp6uiTablet(28, 63, 0.62, true));

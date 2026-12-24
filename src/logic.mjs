@@ -14503,7 +14503,7 @@ function PREK_MODULES() { return [
         { say: 'Walk on the chalk line! Slow steps can help. Viggo takes slow steps, and he stays on the line. Now he takes fast steps, and that way is harder.', show: { kind: 'active', show: 'bal.slow+bal.fast' } },
         // Things have a base too: a little push, both ways of asking.
         { say: 'Things have a base too! Viggo gives each one a little push. Which one tips over more easily? The block standing up tall, because it has a small base! Which one is harder to tip over? The block lying down, because it has a wide base.', show: { kind: 'active', show: 'tip.block.small+tip.block.wide' } },
-        { say: 'Now look at the stools. The stool with its legs wide apart has a wide base. This stool, with its legs close together, has a small base. The thin tower has a small base too, so it tips over more easily.', show: { kind: 'active', show: 'tip.stool.wide+tip.stool.small+tip.tower.small' } },
+        { say: 'Now look at the stools. The stool with its legs wide apart has a wide base. Here is a stool with its legs close together, and it has a small base. The thin tower has a small base too, so it tips over more easily.', show: { kind: 'active', show: 'tip.stool.wide+tip.stool.small+tip.tower.small' } },
         { say: 'Look, the wide tower has a wide base! The trike has three wheels, wide apart, so it has a wide base too. The bike has two wheels in a line, so it has a small base.', show: { kind: 'active', show: 'tip.tower.wide+tip.cycle.wide+tip.cycle.small' } },
         // A hop and a jump, and the prints and the path they make.
         { say: 'This is a hop! In this game, a hop is on just one foot. Viggo goes up on one foot, and he lands on the same foot. Is this a hop? Yes, just one foot does the work!', show: { kind: 'active', show: 'go.hop' } },
@@ -23089,7 +23089,7 @@ function HEALTHK_MODULES() { return [
         { say: 'When you have a question about your body, there are people to ask. Your parents and the grown-ups in your family come first, and a teacher can help at school.', show: null },
         { say: 'Some people learned all about bodies for their job. A doctor, a nurse and a dentist are health care professionals, and you can ask them too.', show: { kind: 'icon', name: 'doctor' } },
         { say: 'A shot at the doctor stings for a moment, and then it does a big job. Many shots are vaccines. A vaccine teaches your body how to fight a germ before that germ can make you sick.', show: { kind: 'icon', name: 'shot' } },
-        { say: 'That is called immunization. Vaccines help keep you, and the people around you, from getting some very bad sicknesses.', show: { kind: 'icon', name: 'shot' } },
+        { say: 'That is called immunization, and a shot can do it. Vaccines help keep you, and the people around you, from getting some very bad sicknesses.', show: { kind: 'icon', name: 'shot' } },
         { say: 'Head lice are tiny bugs that can live in hair and make your head itch. They crawl from one head to another when heads touch, and they do not jump or fly. Having lice does not mean you are dirty.', show: null },
         { say: 'A grown-up checks your hair, washes it with a special shampoo and combs the lice out with a fine comb. Keep your own hat, brush and pillow to yourself, so lice stay away.', show: { kind: 'icon', name: 'comb' } },
         { say: 'Some bugs bite. A mosquito bite makes an itchy bump, so wear long sleeves in the evening and let a grown-up put bug spray on you.', show: { kind: 'icon', name: 'mosquito' } },

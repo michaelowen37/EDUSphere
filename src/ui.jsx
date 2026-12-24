@@ -4478,7 +4478,7 @@ function OO7Care({ show = '', size = 110, tile = false, paper = false }) {
 // stripes, seven red and six white with red first and last, and a blue corner seven stripes deep and two fifths of the flag's length, its
 // fifty stars in nine rows of six and five; the flag nineteen parts long to ten high), the Texas flag to its own (Texas Government Code
 // 3100.001 and 3100.002: a blue stripe at the pole a third of the flag's length with one white star standing on two points, a white stripe over
-// a red one, the flag three parts long to two high), and a yellow flag with a green frog that Beatriz's class made; Beatriz, the plain yellow
+// a red one, the flag three parts long to two high), and a yellow flag with a green frog that Kerensa's class made; Kerensa, the plain yellow
 // child the other lessons draw, in a raspberry shirt with two ponytails; the things a class votes on, one dot for each vote, and three
 // friends holding their votes. The two flags wear the colors FlagPic (kindergarten's) gives them; their
 // sizes and stars here follow the laws more closely than FlagPic's do. The outer edges
@@ -4501,14 +4501,14 @@ const op4uiFlag = (of, w, sw) => { const h = w * OP4UI_HIGH[of]; const F = OP4UI
 // An arm: a short sleeve and then the yellow arm, along one bent line, with a round hand at its end.
 const op4uiArm = (key, d, sleeve, hand, sw) => <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={6 + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={OE3_HAND_YELLOW} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
   <path d={sleeve} fill="none" stroke={OP4UI.shirt} strokeWidth="7" strokeLinecap="round" /><circle cx={hand[0]} cy={hand[1]} r="4" fill={OE3_HAND_YELLOW} {...op4uiSt(sw)} /></g>;
-// Beatriz from the side, her feet at 0, 0, looking right, or left when look is -1: her nose, her toes and her one eye all point at what she
+// Kerensa from the side, her feet at 0, 0, looking right, or left when look is -1: her nose, her toes and her one eye all point at what she
 // faces, and her hair hangs down behind her.
 const op4uiSide = (key, p, sw) => { const F = OP4UI; const st = op4uiSt(sw); return <g key={key} data-op4="child" data-op4-side={p.look} data-op4-look={p.look} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${p.s * p.look} ${p.s})`}>
   <path d="M-11 -61 Q-26 -60 -22 -40 Q-14 -39 -9 -52 Z" fill={F.hair} {...st} /><path d="M-6.5 -26 L6.5 -26 L5.5 -3 L-5.5 -3 Z" fill={F.pants} {...st} /><path d="M-6 0 Q-6.5 -6 0 -5.6 Q11 -5 12 0 Z" fill={F.shoe} {...st} />
   <rect x="-3.5" y="-52" width="8" height="8" fill={OE3_HAND_YELLOW} {...st} /><path d="M-8 -24 L-9 -41 Q-8.5 -47 -3 -47.6 L4 -47.6 Q9 -46 9 -40 L8 -24 Z" fill={F.shirt} {...st} /><path d="M11.5 -64 L18.6 -57.6 Q18 -54.8 11.5 -55 Z" fill={OE3_HAND_YELLOW} {...st} /><circle cx="0" cy="-61" r="14" fill={OE3_HAND_YELLOW} {...st} />
   <path d="M11.4 -69.6 Q6 -77 -2 -76.4 Q-16 -75 -14.8 -59 Q-14 -50 -8 -49.6 Q-4 -56 -3.4 -64 Q5 -65 11.4 -69.6 Z" fill={F.hair} {...st} /><circle cx="-1" cy="-59.4" r="2.8" fill={OE3_HAND_YELLOW} {...st} /><circle cx="8" cy="-61.8" r="1.8" fill={OH1_INK} /><path d="M6 -55 Q8.6 -52 12 -54.2" fill="none" {...op4uiSt(1.6)} />
   {op4uiArm('a', 'M0 -43 L2 -33 L4 -24', 'M0 -43 L1 -38', [4, -23], sw)}</g>; };
-// Beatriz from the front, her feet at 0, 0 and about 82 high; look turns her face to one side, arm says where her hands go, mouth how it is,
+// Kerensa from the front, her feet at 0, 0 and about 82 high; look turns her face to one side, arm says where her hands go, mouth how it is,
 // and sit puts her on the chair behind her. Her left side is on the right of the picture, so a hand over her heart crosses to the right.
 // side draws her whole body turned the way she looks (op4uiSide), for the pictures that ask what she is facing: from the front only the
 // dots of her face told a child which way she looked.
@@ -5257,7 +5257,7 @@ function shortPhone() {
 // closely (seen:) is one picture too, and since pass OO (engineer EA3) a try, a
 // thing in a tub of water or one alone (tryit:). Since pass OO (engineer EA4) a living thing at a
 // step of its life or a toy beside it (life:). Since pass OO (engineer EB3) a thing to build with, a tool or a thing built (craft:). Since pass OO (engineer EB4) a problem, a thing to try or a bridge (fix:).
-// Since pass OO (engineer EC1) a person, a picture of two people, or a family's food, music, clothes or day (folk:). Since pass OO (engineer EC2) a store, a thing bought or needed, or a person buying, selling, using or working (shop:). Since pass OO (engineer EC3) a place, a landmark or a map (place:). Since pass OO (engineer EC4) a flag, Beatriz, a thing to vote on or a
+// Since pass OO (engineer EC1) a person, a picture of two people, or a family's food, music, clothes or day (folk:). Since pass OO (engineer EC2) a store, a thing bought or needed, or a person buying, selling, using or working (shop:). Since pass OO (engineer EC3) a place, a landmark or a map (place:). Since pass OO (engineer EC4) a flag, Kerensa, a thing to vote on or a
 // friend's votes (civic:).
 const ONE_PICTURE_CHOICE = /^(folk|shop|civic|craft|pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|fix|place|sticks|where):/;
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
@@ -6404,7 +6404,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // Since pass ON (engineer E1) a pushes and pulls picture (move:) does too, drawn as wide as its tile is on paper (150 or 230), since a
   // scene with a hand and an arrow in a 64-pixel box draws the hand at about four pixels. Since pass OO (engineer EA3) a try or a thing in
   // the tub (tryit:) does too, for the same reason. Since pass OO (engineer EB4) a problem, a bridge, a change or a step (fix:ball.first) does
-  // too, and a thing to try alone (fix:tube) keeps the small box. Since pass OO (engineer EC3) a place or a map (place:) does too. Since pass OO (engineer EC4) a flag, Beatriz in a scene or a vote (civic:) does too, drawn
+  // too, and a thing to try alone (fix:tube) keeps the small box. Since pass OO (engineer EC3) a place or a map (place:) does too. Since pass OO (engineer EC4) a flag, Kerensa in a scene or a vote (civic:) does too, drawn
   // at 140, so a flag's stars can be seen; a thing to vote on alone (civic:bear) keeps the small box.
   const wide = (c) => /^(look|print|row|sum|graph|move|seen):|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^civic:(?!(?:bear|truck|moon|ball|hoop|blocks|crackers|bananas|oranges)$)|^day:(?:morning|afternoon)\d/.test(String(c));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });

@@ -9919,7 +9919,7 @@ STORIES['tools-help-us-look'] = {
     'Halima gasped. Mom, did my leaf grow? she asked. She peeked over the glass with just her eyes, and the lines were tiny again. It did not grow, she said. It only looks bigger!',
     'Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. My leaf is bigger, said Halima. It will go down!',
     'But the block\'s side went down, and the leaf\'s side went up! The little block is heavier, said Halima.',
-    'How much water does the window plant get? she asked. Mom poured it into the measuring cup, and it came up high. That is a lot of water! said Halima.',
+    'How much water does the window plant get? she asked. Mom poured the water into the measuring cup, and it came up high. That is a lot of water! said Halima.',
     'A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
   ],
   audio: [
@@ -9928,7 +9928,7 @@ STORIES['tools-help-us-look'] = {
     '[calmly] Halima gasped. [in a small, bright voice, worried] Mom, did my leaf grow? she asked. [calmly] She peeked over the glass with just her eyes, and the lines were tiny again. [in a small, bright voice, relieved] It did not grow, she said. It only looks bigger!',
     '[pause] [calmly] Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. [in a small, bright voice, sure of herself] My leaf is bigger, said Halima. It will go down!',
     '[surprised] But the block\'s side went down, and the leaf\'s side went up! [in a small, bright voice, amazed] The little block is heavier, said Halima.',
-    '[in a small, bright voice, curious] How much water does the window plant get? she asked. [calmly] Mom poured it into the measuring cup, and it came up high. [in a small, bright voice, delighted] That is a lot of water! said Halima.',
+    '[in a small, bright voice, curious] How much water does the window plant get? she asked. [calmly] Mom poured the water into the measuring cup, and it came up high. [in a small, bright voice, delighted] That is a lot of water! said Halima.',
     '[slowly, warmly] A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.',
   ],
 };
@@ -10544,7 +10544,7 @@ STORIES['plan-build-test'] = {
 // End of pass OO (writer WB2).
 // Pass OO (writer WC1), wave C: six pre-K short stories, each with five picture rows, for the six My world lessons of people,
 // families, stores, needs and buying.
-// Pass OO (writer WC1). A cook on the fridge (people-i-know): a girl finds a picture on the fridge of herself at the table with
+// Pass OO (writer WC1). A cook on the fridge (people-i-know): a girl finds an old picture on the fridge of herself, much smaller, with
 // pancakes, and beside her somebody in a tall white hat and a big white jacket. She says a cook came to the house and that she
 // does not know him. Her mom gives her the lesson's own way to look (the face and the hair, not the clothes), and she is the one
 // who finds the bright red hair, the red beard and the smile, and says it is Dad. Dad walks in wearing other clothes, and she holds
@@ -10556,14 +10556,14 @@ STORIES['plan-build-test'] = {
 // lesson teaches. Margo is a one-off of this story.
 STORIES['people-i-know'] = {
   about: 'a picture on the fridge, somebody in a tall white hat, and a face and hair a girl knows very well',
-  more: [{ serial: 'S4608', after: 1, alt: 'The picture up close, the girl at a table with a tall stack of pancakes and, beside her, somebody in a tall white hat and a big white jacket' }, { serial: 'S4609', after: 4, alt: 'The girl\'s finger on the picture, pointing at the bright red hair under the tall white hat, the big red beard and the smile' }, { serial: 'S4610', after: 6, alt: 'The girl holding the picture up beside her dad, who stands in the kitchen doorway in an old green sweater, with the same bright red hair, the same red beard and the same big smile' }, { serial: 'S4611', after: 7, alt: 'The girl pointing at her mom and laughing, her mom laughing too and holding up a small camera, her dad beside them' }],
+  more: [{ serial: 'S4608', after: 1, alt: 'The picture up close, the girl when she was very small, at a table with a tall stack of pancakes and, beside her, somebody in a tall white hat and a big white jacket' }, { serial: 'S4609', after: 4, alt: 'The girl\'s finger on the picture, pointing at the bright red hair under the tall white hat, the big red beard and the smile' }, { serial: 'S4610', after: 6, alt: 'The girl holding the picture up beside her dad, who stands in the kitchen doorway in an old green sweater, with the same bright red hair, the same red beard and the same big smile' }, { serial: 'S4611', after: 7, alt: 'The girl pointing at her mom and laughing, her mom laughing too and holding up a small camera, her dad beside them' }],
   title: 'A cook on the fridge', art: 'S4607', cast: [],
   alt: 'A small girl on her tiptoes at the fridge, pointing up at a picture taped to its door, her mom beside her',
   words: [
-    'Margo found a picture on the fridge. There she was at the table, with a tall stack of pancakes.',
+    'Margo found an old picture on the fridge. There she was, much smaller than now, with a tall stack of pancakes.',
     'But who was that beside her? Somebody stood there in a tall white hat and a big white jacket.',
     'Mom, a cook came to our house! said Margo. I do not know him.',
-    'Did one? asked Mom. Look at the face and the hair, not at the clothes.',
+    'Are you sure? asked Mom. Look at the face and the hair, not at the clothes.',
     'So Margo looked again, very close. Under the tall hat, she saw bright red hair. She saw a big red beard, and a smile she knew very well.',
     'That is Dad! she shouted. It is Dad in a cook\'s hat!',
     'Just then, Dad walked in wearing his old green sweater. Margo held the picture up beside him. He had the same hair, the same beard and the same big smile.',
@@ -10571,10 +10571,10 @@ STORIES['people-i-know'] = {
     'We know people by their faces and by their names. The clothes can be different, and Dad is still Dad!',
   ],
   audio: [
-    '[warmly] Margo found a picture on the fridge. [calmly] There she was at the table, with a tall stack of pancakes.',
+    '[warmly] Margo found an old picture on the fridge. [calmly] There she was, much smaller than now, with a tall stack of pancakes.',
     '[curious] But who was that beside her? [calmly] Somebody stood there in a tall white hat and a big white jacket.',
     '[in a high, chirpy voice, surprised] Mom, a cook came to our house! said Margo. I do not know him.',
-    '[in a soft, smiling voice, curious] Did one? asked Mom. [in a soft, smiling voice, gently] Look at the face and the hair, not at the clothes.',
+    '[in a soft, smiling voice, curious] Are you sure? asked Mom. [in a soft, smiling voice, gently] Look at the face and the hair, not at the clothes.',
     '[pause] [slowly] So Margo looked again, very close. [calmly] Under the tall hat, she saw bright red hair. [warmly] She saw a big red beard, and a smile she knew very well.',
     '[in a high, chirpy voice, delighted] That is Dad! she shouted. It is Dad in a cook\'s hat!',
     '[calmly] Just then, Dad walked in wearing his old green sweater. Margo held the picture up beside him. [cheerful] He had the same hair, the same beard and the same big smile.',
@@ -10586,7 +10586,7 @@ STORIES['people-i-know'] = {
 // slippers while his grandpa plays the harmonica, a food, a music and something to wear, said of this one family only. One Friday
 // a little frog hops in past the table, and the next Friday the boy sets a dish by the door for it, since he thinks it comes to
 // soup night. No frog comes. His grandpa only asks how many times the frog came and how many soup nights there have been, and the
-// boy is the one who says it: soup night comes again and again, and the frog was only one time, the lesson's own line between a
+// boy is the one who says it: soup night comes again and again, and the frog came only one time, the lesson's own line between a
 // tradition and what happened one time (its bird at the party, its lights at supper). The moral is the lesson's spoken sentence.
 // It is not the lesson's own family or days (Gael, empanadas, the guitar, the apron, Grandma's party, the parade), and it names no
 // holiday, no religion and no people. Cares: nobody touches the frog, and his mom opens the door for it; the soup is warm, not hot.
@@ -10603,9 +10603,9 @@ STORIES['things-my-family-does'] = {
     'The soup was warm and good, and Grandpa played. Julian watched and watched the door, but no frog hopped in. His lip began to shake.',
     'Grandpa put his harmonica down. How many times did the frog come? he asked. One time, said Julian.',
     'And how many soup nights have we had? asked Grandpa. Julian held up his fingers, and soon he ran out of them.',
-    'So many! he said. We do soup night again and again! The frog was only one time.',
+    'So many! he said. We do soup night again and again! The frog came only one time.',
     'So Grandpa played, and Julian danced in his fuzzy slippers. He left the dish by the door, just in case.',
-    'What a family does again and again is called a tradition. A frog at supper came only one time.',
+    'What a family does again and again is called a tradition. The frog came to supper only one time.',
   ],
   audio: [
     '[warmly] Every Friday night was soup night at Julian\'s house. [cheerful] They ate bean soup in fuzzy slippers, and Grandpa played his harmonica.',
@@ -10614,9 +10614,9 @@ STORIES['things-my-family-does'] = {
     '[calmly] The soup was warm and good, and Grandpa played. [slowly] Julian watched and watched the door, but no frog hopped in. [sadly] His lip began to shake.',
     '[pause] [calmly] Grandpa put his harmonica down. [in a deep, crinkly voice, gently] How many times did the frog come? he asked. [in a small, sweet voice, sadly] One time, said Julian.',
     '[in a deep, crinkly voice, curious] And how many soup nights have we had? asked Grandpa. [calmly] Julian held up his fingers, and soon he ran out of them.',
-    '[in a small, sweet voice, surprised] So many! he said. We do soup night again and again! [in a small, sweet voice, thoughtful] The frog was only one time.',
+    '[in a small, sweet voice, surprised] So many! he said. We do soup night again and again! [in a small, sweet voice, thoughtful] The frog came only one time.',
     '[cheerful] So Grandpa played, and Julian danced in his fuzzy slippers. [warmly] He left the dish by the door, just in case.',
-    '[slowly, warmly] What a family does again and again is called a tradition. A frog at supper came only one time.',
+    '[slowly, warmly] What a family does again and again is called a tradition. The frog came to supper only one time.',
   ],
 };
 // Pass OO (writer WC1). Two days on one blanket (alike-and-different-families, How families celebrate): two friends play big
@@ -10700,32 +10700,32 @@ STORIES['at-the-store'] = {
 // toy is fun, and we can live and grow without it), and the moral opens on its spoken sentence. It is not the lesson's own scene
 // (Ilan and his dad at the table, the storm story, the park). Cares: the water, the food and the sweater are always a few steps
 // away in his own home, so no child goes without and no family has less; the ball is bigger than his head and the toys are big
-// ones with no small parts; nobody is outside in the rain. Marcel is a one-off of this story.
+// ones with no small parts; nobody is outside in the rain. Joaquin is a one-off of this story.
 STORIES['what-people-need'] = {
   about: 'a little tent in the living room on a rainy night, four toys that fill it up, and what a boy finds he needs in there',
   more: [{ serial: 'S4628', after: 1, alt: 'The little tent stuffed full with a robot, a dump truck, a dinosaur and a big bouncy ball, the boy squeezed in among them' }, { serial: 'S4629', after: 3, alt: 'The boy in the tent with his water bottle in one hand and a jam sandwich on a plate from his nana, the ball and the dinosaur outside on the rug' }, { serial: 'S4630', after: 4, alt: 'The boy in the tent pulling a warm, fuzzy sweater over his head, the dump truck outside on the rug with the ball and the dinosaur' }, { serial: 'S4631', after: 7, alt: 'The boy in his fuzzy sweater hugging his robot in the tent, his nana peeking in at the door and smiling, rain on the window' }],
   title: 'A very full tent', art: 'S4627', cast: [],
   alt: 'A small boy and his nana putting up a little play tent on the living room rug, rain on the window behind them',
   words: [
-    'Rain tapped on the window, so Marcel and Nana put up a tent in the living room. Tonight they would camp inside.',
-    'Pack what you need, said Nana, so Marcel packed. In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!',
-    'Marcel squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. The robot had no water.',
+    'Rain tapped on the window, so Joaquin and Nana put up a tent in the living room. Tonight they would camp inside.',
+    'Pack what you need, said Nana, so Joaquin packed. In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!',
+    'Joaquin squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. The robot had no water.',
     'He pushed the ball out and carried in his water bottle. Then his tummy rumbled, and the dinosaur was no help. Out it went, and Nana passed in a jam sandwich.',
     'The floor felt cold. Out went the dump truck, and in came his warm, fuzzy sweater.',
-    'Nana peeked in. That is not much, she said. It is what I need, said Marcel. Water, food and clothing!',
+    'Nana peeked in. That is not much, she said. It is what I need, said Joaquin. Water, food and clothing!',
     'Nana pointed up, where the rain drummed on the roof. And shelter! he said.',
-    'What about your robot? asked Nana. He is just for fun, said Marcel, and he hugged the robot. But fun can come too.',
+    'What about your robot? asked Nana. He is just for fun, said Joaquin, and he hugged the robot. But fun can come too.',
     'A need is something we must have to live and grow. A toy is fun, but it is not a need.',
   ],
   audio: [
-    '[warmly] Rain tapped on the window, so Marcel and Nana put up a tent in the living room. [calmly] Tonight they would camp inside.',
-    '[in a merry, crackly voice, cheerful] Pack what you need, said Nana, [calmly] so Marcel packed. [playful] In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!',
-    '[calmly] Marcel squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. [thoughtful] The robot had no water.',
+    '[warmly] Rain tapped on the window, so Joaquin and Nana put up a tent in the living room. [calmly] Tonight they would camp inside.',
+    '[in a merry, crackly voice, cheerful] Pack what you need, said Nana, [calmly] so Joaquin packed. [playful] In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!',
+    '[calmly] Joaquin squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. [thoughtful] The robot had no water.',
     '[pause] [calmly] He pushed the ball out and carried in his water bottle. [playful] Then his tummy rumbled, and the dinosaur was no help. [calmly] Out it went, and Nana passed in a jam sandwich.',
     '[calmly] The floor felt cold. [warmly] Out went the dump truck, and in came his warm, fuzzy sweater.',
-    '[calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Marcel. Water, food and clothing!',
+    '[calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Joaquin. Water, food and clothing!',
     '[calmly] Nana pointed up, where the rain drummed on the roof. [in a soft, husky voice, delighted] And shelter! he said.',
-    '[in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Marcel, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.',
+    '[in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Joaquin, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.',
     '[slowly, warmly] A need is something we must have to live and grow. A toy is fun, but it is not a need.',
   ],
 };
@@ -10752,7 +10752,7 @@ STORIES['things-we-buy'] = {
     'Imani shook the bag, and then she looked inside it, all the way to the bottom. Where is the other thing? she asked. We paid two times!',
     'Uncle only smiled. What did we pay for at the bike shop? he asked. Imani put on her helmet, and she pedaled across the yard. The chain stayed on!',
     'It is not a thing at all! she called. We paid for the fixing!',
-    'That is called a service, said Uncle, because it is work someone does for us. Grandpa held up a banana. This is a good, since we can hold it, he said. Who will use it? Me! said Imani.',
+    'That is called a service, said Uncle, because it is work someone does for us. Grandpa held up a banana. A banana is a good, he said, since we can hold it. Who will use it? Me! said Imani.',
     'A consumer is a person who uses or buys goods and services. Uncle bought them, and Imani used them!',
   ],
   audio: [
@@ -10762,7 +10762,7 @@ STORIES['things-we-buy'] = {
     '[slowly] Imani shook the bag, and then she looked inside it, all the way to the bottom. [in a clear, lively voice, puzzled] Where is the other thing? she asked. We paid two times!',
     '[pause] [calmly] Uncle only smiled. [in a low, cheerful voice, curious] What did we pay for at the bike shop? he asked. [calmly] Imani put on her helmet, and she pedaled across the yard. The chain stayed on!',
     '[in a clear, lively voice, delighted] It is not a thing at all! she called. We paid for the fixing!',
-    '[in a low, cheerful voice, warmly] That is called a service, said Uncle, because it is work someone does for us. [calmly] Grandpa held up a banana. [in a deep, gentle voice, playful] This is a good, since we can hold it, he said. Who will use it? [in a clear, lively voice, joyful] Me! said Imani.',
+    '[in a low, cheerful voice, warmly] That is called a service, said Uncle, because it is work someone does for us. [calmly] Grandpa held up a banana. [in a deep, gentle voice, playful] A banana is a good, he said, since we can hold it. Who will use it? [in a clear, lively voice, joyful] Me! said Imani.',
     '[slowly, warmly] A consumer is a person who uses or buys goods and services. Uncle bought them, and Imani used them!',
   ],
 };
@@ -10774,32 +10774,32 @@ STORIES['things-we-buy'] = {
 // the tap by the window, and calls it: the sink. The turn is the lesson's: we know a place by what is there. She is a visitor,
 // since not every child goes to a school. It is not the lesson's own scene (Umi walking round with her teacher). Nothing names
 // or paints the sink before she finds it. Cares: her mom is beside her at the water, the paint stays on her hands and away
-// from her face, and every block is big. Yelena is a one-off of this story.
+// from her face, and every block is big. Philomena is a one-off of this story.
 STORIES['places-at-school'] = {
   about: 'two blue hands held up high, a room where every place is new, and a bottle of soap by the window',
   more: [{ serial: 'S4638', after: 1, alt: 'The girl pressing her blue hands on a big sheet of paper at a low table, blue handprints all over the paper, her mom beside her' }, { serial: 'S4639', after: 5, alt: 'The girl holding her blue hands up and looking at a row of hooks with little coats on them, her mom beside her' }, { serial: 'S4640', after: 6, alt: 'The girl washing her hands at a low sink by a window, a bottle of soap beside the tap and blue water running off her hands, her mom right beside her' }, { serial: 'S4641', after: 7, alt: 'The girl with clean hands pointing back across the classroom at the big blocks, the books and the hooks, her mom smiling beside her' }],
   title: 'Blue hands', art: 'S4637', cast: [],
   alt: 'A small girl holding up two hands covered in blue paint and looking around a classroom, her mom standing beside her',
   words: [
-    'One morning, Yelena and Mom went to visit a school. Yelena had never been inside one, and every place in it was new.',
-    'A teacher set out blue paint, and Yelena painted with her fingers. Soon her hands were blue all over!',
+    'One morning, Philomena and Mom went to visit a school. Philomena had never been inside one, and every place in it was new.',
+    'A teacher set out blue paint, and Philomena painted with her fingers. Soon her hands were blue all over!',
     'I need to wash, she said. But where? She did not know this room at all. What does a place for washing have? asked Mom.',
-    'Soap and water, said Yelena. So she held her blue hands up high, and she looked all around.',
+    'Soap and water, said Philomena. So she held her blue hands up high, and she looked all around.',
     'She saw a place with big blocks, but there was no soap. She saw a place with lots of books, but there was no water.',
     'She saw hooks with little coats on them. No soap, and no water! Then, by the window, she saw a bottle of soap, and a tap for water beside it.',
-    'The sink! said Yelena. She washed with Mom right beside her, and the blue ran off her hands.',
-    'Then Yelena looked back at the room. Blocks, books and hooks, she said. I know where everything is now!',
+    'The sink! said Philomena. She washed with Mom right beside her, and the blue ran off her hands.',
+    'Then Philomena looked back at the room. Blocks, books and hooks, she said. I know where everything is now!',
     'We wash our hands at the sink. The one with soap and water is the sink!',
   ],
   audio: [
-    '[warmly] One morning, Yelena and Mom went to visit a school. [calmly] Yelena had never been inside one, and every place in it was new.',
-    '[cheerful] A teacher set out blue paint, and Yelena painted with her fingers. [surprised] Soon her hands were blue all over!',
+    '[warmly] One morning, Philomena and Mom went to visit a school. [calmly] Philomena had never been inside one, and every place in it was new.',
+    '[cheerful] A teacher set out blue paint, and Philomena painted with her fingers. [surprised] Soon her hands were blue all over!',
     '[in a tiny, piping voice, worried] I need to wash, she said. But where? [calmly] She did not know this room at all. [in a soft, low voice, gently] What does a place for washing have? asked Mom.',
-    '[in a tiny, piping voice, thoughtful] Soap and water, said Yelena. [calmly] So she held her blue hands up high, and she looked all around.',
+    '[in a tiny, piping voice, thoughtful] Soap and water, said Philomena. [calmly] So she held her blue hands up high, and she looked all around.',
     '[slowly] She saw a place with big blocks, but there was no soap. She saw a place with lots of books, but there was no water.',
     '[calmly] She saw hooks with little coats on them. No soap, and no water! [pause] [surprised] Then, by the window, she saw a bottle of soap, and a tap for water beside it.',
-    '[in a tiny, piping voice, joyful] The sink! said Yelena. [cheerful] She washed with Mom right beside her, and the blue ran off her hands.',
-    '[calmly] Then Yelena looked back at the room. [in a tiny, piping voice, proud] Blocks, books and hooks, she said. I know where everything is now!',
+    '[in a tiny, piping voice, joyful] The sink! said Philomena. [cheerful] She washed with Mom right beside her, and the blue ran off her hands.',
+    '[calmly] Then Philomena looked back at the room. [in a tiny, piping voice, proud] Blocks, books and hooks, she said. I know where everything is now!',
     '[slowly, warmly] We wash our hands at the sink. The one with soap and water is the sink!',
   ],
 };
@@ -10810,29 +10810,29 @@ STORIES['places-at-school'] = {
 // gives it the lesson's word, landmark. It is not the lesson's own scene (Caspian and his grandpa on the bus), and it carries
 // the landmark half of the lesson; the land and the water are left to the lesson. Nothing names or paints the tower before he
 // finds it. Cares: his dad is beside him all through, the park is far from any road and any water, the tower is far away
-// behind the trees and nobody is near it, nobody touches the dog, and nobody looks toward the sun. Viggo is a one-off of this story.
+// behind the trees and nobody is near it, nobody touches the dog, and nobody looks toward the sun. Cormac is a one-off of this story.
 STORIES['hills-rivers-and-parks'] = {
   about: 'a picnic blanket in a big park, a mom on the phone asking where it is, and a brown dog and a cloud that will not stay put',
   more: [{ serial: 'S4643', after: 2, alt: 'The boy pointing across the grass at a brown dog trotting away after a ball, his dad beside him with the phone' }, { serial: 'S4644', after: 3, alt: 'The boy pointing up at a long thin white cloud floating away in the sky, his dad beside him with the phone' }, { serial: 'S4645', after: 5, alt: 'The boy pointing up over the trees at a tall water tower, his dad holding the phone near him' }, { serial: 'S4646', after: 6, alt: 'The mom walking across the grass toward the blanket and waving, the boy holding his arms out to her, the tall water tower behind the trees' }],
   title: 'By the brown dog', art: 'S4642', cast: [],
   alt: 'A small boy and his dad sitting on a picnic blanket in a big park, the dad holding a phone out toward the boy',
   words: [
-    'Viggo and Dad spread their blanket in the big park. Mom was coming to meet them, and soon Dad\'s phone rang.',
-    'Where are you? asked Mom. Dad held the phone out, and he said, You tell her, Viggo.',
-    'Viggo looked around. We are by the brown dog! he said. But just then, the dog trotted off after a ball. I see lots of dogs! said Mom.',
-    'We are under the cloud that looks like a fish! said Viggo. Then the wind pulled the fish into a long white snake, and it floated away.',
-    'Viggo frowned. The dog moved, and the cloud moved, he said. I need something that stays!',
-    'He turned all the way around, and then he pointed up over the trees. Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. We are right in front of it!',
+    'Cormac and Dad spread their blanket in the big park. Mom was coming to meet them, and soon Dad\'s phone rang.',
+    'Where are you? asked Mom. Dad held the phone out, and he said, You tell her, Cormac.',
+    'Cormac looked around. We are by the brown dog! he said. But just then, the dog trotted off after a ball. I see lots of dogs! said Mom.',
+    'We are under the cloud that looks like a fish! said Cormac. Then the wind pulled the fish into a long white snake, and it floated away.',
+    'Cormac frowned. The dog moved, and the cloud moved, he said. I need something that stays!',
+    'He turned all the way around, and then he pointed up over the trees. Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. Walk toward it!',
     'Soon Mom came across the grass with her eyes on the tower. You picked a good landmark, she said, and she hugged him.',
     'A landmark is something that is easy to see and stays in one place. It helps us know where we are.',
   ],
   audio: [
-    '[warmly] Viggo and Dad spread their blanket in the big park. [calmly] Mom was coming to meet them, and soon Dad\'s phone rang.',
-    '[in a light, laughing voice, cheerful] Where are you? asked Mom. [calmly] Dad held the phone out, and he said, [in a deep, calm voice, kindly] You tell her, Viggo.',
-    '[calmly] Viggo looked around. [in a quick, husky voice, sure of himself] We are by the brown dog! he said. [calmly] But just then, the dog trotted off after a ball. [in a light, laughing voice, playful] I see lots of dogs! said Mom.',
-    '[in a quick, husky voice, eager] We are under the cloud that looks like a fish! said Viggo. [slowly] Then the wind pulled the fish into a long white snake, and it floated away.',
-    '[calmly] Viggo frowned. [in a quick, husky voice, thoughtful] The dog moved, and the cloud moved, he said. I need something that stays!',
-    '[pause] [calmly] He turned all the way around, and then he pointed up over the trees. [in a quick, husky voice, joyful] Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. We are right in front of it!',
+    '[warmly] Cormac and Dad spread their blanket in the big park. [calmly] Mom was coming to meet them, and soon Dad\'s phone rang.',
+    '[in a light, laughing voice, cheerful] Where are you? asked Mom. [calmly] Dad held the phone out, and he said, [in a deep, calm voice, kindly] You tell her, Cormac.',
+    '[calmly] Cormac looked around. [in a quick, husky voice, sure of himself] We are by the brown dog! he said. [calmly] But just then, the dog trotted off after a ball. [in a light, laughing voice, playful] I see lots of dogs! said Mom.',
+    '[in a quick, husky voice, eager] We are under the cloud that looks like a fish! said Cormac. [slowly] Then the wind pulled the fish into a long white snake, and it floated away.',
+    '[calmly] Cormac frowned. [in a quick, husky voice, thoughtful] The dog moved, and the cloud moved, he said. I need something that stays!',
+    '[pause] [calmly] He turned all the way around, and then he pointed up over the trees. [in a quick, husky voice, joyful] Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. Walk toward it!',
     '[cheerful] Soon Mom came across the grass with her eyes on the tower. [in a light, laughing voice, proud] You picked a good landmark, she said, [warmly] and she hugged him.',
     '[slowly, warmly] A landmark is something that is easy to see and stays in one place. It helps us know where we are.',
   ],
@@ -10842,36 +10842,37 @@ STORIES['hills-rivers-and-parks'] = {
 // drops it and looks under the table and along the shelf, and finds nothing. Back at the paper, she is the one who reads it,
 // in the lesson's own words for each thing (the big round shape is the rug, the one with a chair on each side is the table,
 // an opening in the wall is the door), and who says where the star is, next to the door. The room has only the lesson's own
-// things, a rug, a table with a chair on each side, a shelf and a door, and every picture row keeps the room and the map the
+// things, a rug, a table with a chair on each of its four sides (as the lesson's map and photograph draw it since round one's
+// fixes), a shelf and a door, and every picture row keeps the room and the map the
 // same: the door and the shelf on the back wall, the rug in the middle, the table near the front, the star next to the door
 // on the side away from the shelf. It is not the lesson's own scene (Abena, her teacher and the class teddy), nor
 // kindergarten's The Buried Car. Nothing paints the boots or the rabbit before she finds them. Cares: indoors, her grandma
-// with her, the door opens on a hallway. Roxana is a one-off of this story.
+// with her, the door opens on a hallway. Romilly is a one-off of this story.
 STORIES['find-it-on-a-map'] = {
   about: 'a toy rabbit who is hiding, a sheet of paper with one star on it, and a girl in too much of a hurry to look at it',
   more: [{ serial: 'S4648', after: 2, alt: 'The girl on her hands and knees peeking under the table, the sheet of paper lying on the round rug behind her, her grandma watching from her chair' }, { serial: 'S4649', after: 3, alt: 'The girl lying on the round rug and pointing at a big round shape on the map, a simple drawing of the room from above with one star on it' }, { serial: 'S4650', after: 5, alt: 'The girl jumping up from the rug and pointing across the room, the map at her feet, her grandma smiling at the table' }, { serial: 'S4651', after: 6, alt: 'The girl crouching next to the door beside a pair of yellow rain boots, two long gray rabbit ears poking out of one boot, her grandma behind her' }],
   title: 'Where is Bun?', art: 'S4647', cast: [],
   alt: 'A small girl holding a sheet of paper in both hands and looking at it with her eyebrows up, her grandma sitting on a chair at the table beside her',
   words: [
-    'Bun the toy rabbit was hiding. Grandma had hidden him, and now she handed Roxana a sheet of paper.',
+    'Bun the toy rabbit was hiding. Grandma had hidden him, and now she handed Romilly a sheet of paper.',
     'This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.',
-    'Roxana was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. She looked along the shelf. No Bun!',
+    'Romilly was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. She looked along the shelf. No Bun!',
     'So she flopped down by the paper and looked again. This big round shape is the rug, she said. This one has a chair on each side, so it is the table!',
-    'But the star sat next to a little gap in the wall, and Roxana frowned at it.',
-    'An opening in the wall, she said slowly. Then she jumped up. The door! said Roxana. The star is next to the door!',
+    'But the star sat next to a little gap in the wall, and Romilly frowned at it.',
+    'An opening in the wall, she said slowly. Then she jumped up. The door! said Romilly. The star is next to the door!',
     'She ran to the door and looked next to it. Her rain boots stood there, and two long ears poked out of one.',
-    'There you are! said Roxana, and she hugged him. Grandma, will you hide him again?',
+    'There you are! said Romilly, and she hugged him. Grandma, will you hide him again?',
     'A map is a picture of a place from above! It shows us where things are.',
   ],
   audio: [
-    '[warmly] Bun the toy rabbit was hiding. [calmly] Grandma had hidden him, and now she handed Roxana a sheet of paper.',
+    '[warmly] Bun the toy rabbit was hiding. [calmly] Grandma had hidden him, and now she handed Romilly a sheet of paper.',
     '[in a warm, crackly voice, playful] This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.',
-    '[cheerful] Roxana was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!',
+    '[cheerful] Romilly was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!',
     '[slowly] So she flopped down by the paper and looked again. [in a bright, bouncy voice, thoughtful] This big round shape is the rug, she said. This one has a chair on each side, so it is the table!',
-    '[calmly] But the star sat next to a little gap in the wall, and Roxana frowned at it.',
-    '[pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Roxana. The star is next to the door!',
+    '[calmly] But the star sat next to a little gap in the wall, and Romilly frowned at it.',
+    '[pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Romilly. The star is next to the door!',
     '[cheerful] She ran to the door and looked next to it. [surprised] Her rain boots stood there, and two long ears poked out of one.',
-    '[in a bright, bouncy voice, delighted] There you are! said Roxana, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?',
+    '[in a bright, bouncy voice, delighted] There you are! said Romilly, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?',
     '[slowly, warmly] A map is a picture of a place from above! It shows us where things are.',
   ],
 };
@@ -10882,15 +10883,17 @@ STORIES['find-it-on-a-map'] = {
 // wind, and when it comes he is the one who sees it: many little stars on one, just one big star on the other. His grandpa
 // then says the lesson's names and whom each is for. The
 // story carries the flags half of the lesson; the pledge and the quiet time are left to the lesson, so no line here asks a
-// child to say a pledge. It is not the lesson's own scene (Beatriz and the classroom wall) nor kindergarten's Two Flags, One
-// Pole, whose boy asks why there are two and counts the stars. Every picture row keeps the tops of the poles and the flags out of view, as the lesson's
-// own painting does, since the app draws each flag exactly and a painter would not; no flag is ever on the ground. Cares: his
+// child to say a pledge. It is not the lesson's own scene (Kerensa and the classroom wall) nor kindergarten's Two Flags, One
+// Pole, whose boy asks why there are two and counts the stars. The first two picture rows show the two flags limp, each a narrow bundle of folds whose pattern cannot be read (the picture
+// brief's item 8, a flag folded to hide its pattern; round one's story read, its S12), and the last three keep the tops of the poles
+// and the open flags out of view, as the lesson's own painting does, since the app draws each flag exactly and a painter would
+// not; no flag is ever on the ground. Cares: his
 // grandpa beside him, a lawn far from any road, and nobody looks toward the sun. Stellan is a one-off of this story.
 STORIES['our-flags-and-our-promise'] = {
   about: 'two tall poles outside the library, a day with no wind at all, and two flags that look just the same',
-  more: [{ serial: 'S4653', after: 2, alt: 'The boy pointing up at one pole with one hand and at the other pole with his other hand, his grandpa smiling beside him' }, { serial: 'S4654', after: 4, alt: 'The wind shaking the leaves of a tree and blowing the grandpa\'s scarf, the boy and his grandpa looking up at the tops of the poles' }, { serial: 'S4655', after: 6, alt: 'The grandpa crouching beside the boy and pointing up, the boy holding up one finger for just one star' }, { serial: 'S4656', after: 7, alt: 'The boy waving hello up at the two poles, the leaves still again, his grandpa holding his other hand' }],
+  more: [{ serial: 'S4653', after: 2, alt: 'The boy pointing up at one limp flag with one hand and at the other limp flag with his other hand, his grandpa smiling beside him' }, { serial: 'S4654', after: 4, alt: 'The wind shaking the leaves of a tree and blowing the grandpa\'s scarf, the boy and his grandpa looking up at the tops of the poles' }, { serial: 'S4655', after: 6, alt: 'The grandpa crouching beside the boy and pointing up, the boy holding up one finger for just one star' }, { serial: 'S4656', after: 7, alt: 'The boy waving hello up at the two poles, the leaves still again, his grandpa holding his other hand' }],
   title: 'Wait for the wind', art: 'S4652', cast: [],
-  alt: 'A small boy and his grandpa standing at the foot of two tall white poles outside a library, both looking up',
+  alt: 'A small boy and his grandpa standing at the foot of two tall white poles outside a library, a limp flag at the top of each, both looking up',
   words: [
     'Outside the library, Stellan and Grandpa stopped under two tall poles. A flag hung at the top of each one.',
     'There was no wind at all. Both flags hung straight down in soft folds of red, white and blue.',
@@ -10922,7 +10925,7 @@ STORIES['our-flags-and-our-promise'] = {
 // up laughing in it, and her game has its turn the next day. The counts in the words are the counts in the pictures: three
 // children, and in the vote's two pictures exactly two hands up, both of them hers. It is a family's vote on a game, the
 // standard's own second example; it is not the lesson's own scene (Lev's class and the two books) nor kindergarten's The
-// Loud Vote, and no person, party or office is voted on. Cares: indoors, her aunt with them, a dance on a rug. Twyla is a
+// Loud Vote, and no person, party or office is voted on. Cares: indoors, her aunt with them, a dance on a rug. Itzel is a
 // one-off of this story, and the brother and the cousin have no names.
 STORIES['our-class-votes'] = {
   about: 'time for just one more game before supper, three children who want two different games, and a girl who puts up both of her hands',
@@ -10930,27 +10933,27 @@ STORIES['our-class-votes'] = {
   title: 'One more game', art: 'S4657', cast: [],
   alt: 'Three children standing on a rug in front of their aunt, a small girl in the middle with her arms folded and her chin up',
   words: [
-    'There was time for one more game before supper. Twyla wanted hide-and-seek, but her brother and her cousin wanted freeze dance.',
+    'There was time for one more game before supper. Itzel wanted hide-and-seek, but her brother and her cousin wanted freeze dance.',
     'We can vote, said her aunt, so hands up for freeze dance! Two hands went up and came down. Hands up for hide-and-seek!',
-    'Twyla wanted to win so much that she put up both her hands.',
+    'Itzel wanted to win so much that she put up both her hands.',
     'Two votes for each game, said her aunt. But how can that be, when I see only three children?',
-    'Twyla looked up at her hands. One, two, she counted, and her cheeks went pink.',
+    'Itzel looked up at her hands. One, two, she counted, and her cheeks went pink.',
     'I have two votes, she said, and that is not fair. Then she put one hand down.',
     'Now hide-and-seek has one vote, said her brother. Two is more than one, so freeze dance won!',
-    'Twyla\'s chin wobbled. It is all right to be sad, said her aunt, and she gave Twyla a squeeze. Hide-and-seek can have a turn another day.',
-    'The music started, and everybody danced. When it stopped, Twyla froze with one foot in the air, and she laughed. The next day, hide-and-seek had its turn.',
+    'Itzel\'s chin wobbled. It is all right to be sad, said her aunt, and she gave Itzel a squeeze. Hide-and-seek can have a turn another day.',
+    'The music started, and everybody danced. When it stopped, Itzel froze with one foot in the air, and she laughed. The next day, hide-and-seek had its turn.',
     'One friend, one vote! The one with more votes wins, and the other one can have a turn another day.',
   ],
   audio: [
-    '[warmly] There was time for one more game before supper. [calmly] Twyla wanted hide-and-seek, but her brother and her cousin wanted freeze dance.',
+    '[warmly] There was time for one more game before supper. [calmly] Itzel wanted hide-and-seek, but her brother and her cousin wanted freeze dance.',
     '[in a kind, steady voice, cheerful] We can vote, said her aunt, so hands up for freeze dance! [calmly] Two hands went up and came down. [in a kind, steady voice, cheerful] Hands up for hide-and-seek!',
-    '[slowly] Twyla wanted to win so much that she put up both her hands.',
+    '[slowly] Itzel wanted to win so much that she put up both her hands.',
     '[in a kind, steady voice, puzzled] Two votes for each game, said her aunt. But how can that be, when I see only three children?',
-    '[pause] [calmly] Twyla looked up at her hands. [in a small, sure voice, thoughtful] One, two, she counted, [calmly] and her cheeks went pink.',
+    '[pause] [calmly] Itzel looked up at her hands. [in a small, sure voice, thoughtful] One, two, she counted, [calmly] and her cheeks went pink.',
     '[in a small, sure voice, gently] I have two votes, she said, and that is not fair. [calmly] Then she put one hand down.',
     '[in a loud, cheerful voice, sure of himself] Now hide-and-seek has one vote, said her brother. Two is more than one, so freeze dance won!',
-    '[gently] Twyla\'s chin wobbled. [in a kind, steady voice, gently] It is all right to be sad, said her aunt, [calmly] and she gave Twyla a squeeze. [in a kind, steady voice, gently] Hide-and-seek can have a turn another day.',
-    '[cheerful] The music started, and everybody danced. [surprised] When it stopped, Twyla froze with one foot in the air, and she laughed. [warmly] The next day, hide-and-seek had its turn.',
+    '[gently] Itzel\'s chin wobbled. [in a kind, steady voice, gently] It is all right to be sad, said her aunt, [calmly] and she gave Itzel a squeeze. [in a kind, steady voice, gently] Hide-and-seek can have a turn another day.',
+    '[cheerful] The music started, and everybody danced. [surprised] When it stopped, Itzel froze with one foot in the air, and she laughed. [warmly] The next day, hide-and-seek had its turn.',
     '[slowly, warmly] One friend, one vote! The one with more votes wins, and the other one can have a turn another day.',
   ],
 };

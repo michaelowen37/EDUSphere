@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20469 clips, 2,706,790 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 371 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-23 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20468 clips, 2,706,765 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 371 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15910 | 1,691,049 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15909 | 1,691,024 |
 | 2 | Grade 2 and up | 4559 | 1,015,741 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 16163 | 1,722,702 |
+| Pre-K to grade 2 | 16162 | 1,722,677 |
 | Grades 3 to 5 | 1375 | 292,652 |
 | Grades 6 to 8 | 1197 | 279,526 |
 | Grades 9 to college | 1734 | 411,910 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 834 |
 | story | 5704 |
-| lesson line | 12547 |
+| lesson line | 12546 |
 | long story title | 106 |
 | long story | 858 |
 | next long story title | 4 |
@@ -3325,7 +3325,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4517-3: [calmly] Halima gasped. [in a small, bright voice, worried] Mom, did my leaf grow? she asked. [calmly] She peeked over the glass with just her eyes, and the lines were tiny again. [in a small, bright voice, relieved] It did not grow, she said. It only looks bigger!
 - S4517-4: [pause] [calmly] Next Halima laid her big leaf on one side of the balance scale. Mom set a little wooden block on the other side. [in a small, bright voice, sure of herself] My leaf is bigger, said Halima. It will go down!
 - S4517-5: [surprised] But the block's side went down, and the leaf's side went up! [in a small, bright voice, amazed] The little block is heavier, said Halima.
-- S4517-6: [in a small, bright voice, curious] How much water does the window plant get? she asked. [calmly] Mom poured it into the measuring cup, and it came up high. [in a small, bright voice, delighted] That is a lot of water! said Halima.
+- S4517-6: [in a small, bright voice, curious] How much water does the window plant get? she asked. [calmly] Mom poured the water into the measuring cup, and it came up high. [in a small, bright voice, delighted] That is a lot of water! said Halima.
 - S4517-7: [slowly, warmly] A magnifying glass makes a small thing look bigger. A balance scale shows which thing is heavier. A measuring cup shows how much there is.
 
 ### Whose snake is longer? (S4522, the-right-science-tool)
@@ -3513,10 +3513,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### A cook on the fridge (S4607, people-i-know)
 
-- S4607-1: [warmly] Margo found a picture on the fridge. [calmly] There she was at the table, with a tall stack of pancakes.
+- S4607-1: [warmly] Margo found an old picture on the fridge. [calmly] There she was, much smaller than now, with a tall stack of pancakes.
 - S4607-2: [curious] But who was that beside her? [calmly] Somebody stood there in a tall white hat and a big white jacket.
 - S4607-3: [in a high, chirpy voice, surprised] Mom, a cook came to our house! said Margo. I do not know him.
-- S4607-4: [in a soft, smiling voice, curious] Did one? asked Mom. [in a soft, smiling voice, gently] Look at the face and the hair, not at the clothes.
+- S4607-4: [in a soft, smiling voice, curious] Are you sure? asked Mom. [in a soft, smiling voice, gently] Look at the face and the hair, not at the clothes.
 - S4607-5: [pause] [slowly] So Margo looked again, very close. [calmly] Under the tall hat, she saw bright red hair. [warmly] She saw a big red beard, and a smile she knew very well.
 - S4607-6: [in a high, chirpy voice, delighted] That is Dad! she shouted. It is Dad in a cook's hat!
 - S4607-7: [calmly] Just then, Dad walked in wearing his old green sweater. Margo held the picture up beside him. [cheerful] He had the same hair, the same beard and the same big smile.
@@ -3531,9 +3531,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4612-4: [calmly] The soup was warm and good, and Grandpa played. [slowly] Julian watched and watched the door, but no frog hopped in. [sadly] His lip began to shake.
 - S4612-5: [pause] [calmly] Grandpa put his harmonica down. [in a deep, crinkly voice, gently] How many times did the frog come? he asked. [in a small, sweet voice, sadly] One time, said Julian.
 - S4612-6: [in a deep, crinkly voice, curious] And how many soup nights have we had? asked Grandpa. [calmly] Julian held up his fingers, and soon he ran out of them.
-- S4612-7: [in a small, sweet voice, surprised] So many! he said. We do soup night again and again! [in a small, sweet voice, thoughtful] The frog was only one time.
+- S4612-7: [in a small, sweet voice, surprised] So many! he said. We do soup night again and again! [in a small, sweet voice, thoughtful] The frog came only one time.
 - S4612-8: [cheerful] So Grandpa played, and Julian danced in his fuzzy slippers. [warmly] He left the dish by the door, just in case.
-- S4612-9: [slowly, warmly] What a family does again and again is called a tradition. A frog at supper came only one time.
+- S4612-9: [slowly, warmly] What a family does again and again is called a tradition. The frog came to supper only one time.
 
 ### Two days on one blanket (S4617, alike-and-different-families)
 
@@ -3559,14 +3559,14 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### A very full tent (S4627, what-people-need)
 
-- S4627-1: [warmly] Rain tapped on the window, so Marcel and Nana put up a tent in the living room. [calmly] Tonight they would camp inside.
-- S4627-2: [in a merry, crackly voice, cheerful] Pack what you need, said Nana, [calmly] so Marcel packed. [playful] In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!
-- S4627-3: [calmly] Marcel squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. [thoughtful] The robot had no water.
+- S4627-1: [warmly] Rain tapped on the window, so Joaquin and Nana put up a tent in the living room. [calmly] Tonight they would camp inside.
+- S4627-2: [in a merry, crackly voice, cheerful] Pack what you need, said Nana, [calmly] so Joaquin packed. [playful] In went his robot, his dump truck, his dinosaur and his big bouncy ball, and the tent was full!
+- S4627-3: [calmly] Joaquin squeezed in beside the ball. All that packing had made him thirsty, and he looked at his robot. [thoughtful] The robot had no water.
 - S4627-4: [pause] [calmly] He pushed the ball out and carried in his water bottle. [playful] Then his tummy rumbled, and the dinosaur was no help. [calmly] Out it went, and Nana passed in a jam sandwich.
 - S4627-5: [calmly] The floor felt cold. [warmly] Out went the dump truck, and in came his warm, fuzzy sweater.
-- S4627-6: [calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Marcel. Water, food and clothing!
+- S4627-6: [calmly] Nana peeked in. [in a merry, crackly voice, curious] That is not much, she said. [in a soft, husky voice, proud] It is what I need, said Joaquin. Water, food and clothing!
 - S4627-7: [calmly] Nana pointed up, where the rain drummed on the roof. [in a soft, husky voice, delighted] And shelter! he said.
-- S4627-8: [in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Marcel, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.
+- S4627-8: [in a merry, crackly voice, curious] What about your robot? asked Nana. [in a soft, husky voice, warmly] He is just for fun, said Joaquin, [calmly] and he hugged the robot. [in a soft, husky voice, cheerful] But fun can come too.
 - S4627-9: [slowly, warmly] A need is something we must have to live and grow. A toy is fun, but it is not a need.
 
 ### Two things, one bag (S4632, things-we-buy)
@@ -3577,42 +3577,42 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4632-4: [slowly] Imani shook the bag, and then she looked inside it, all the way to the bottom. [in a clear, lively voice, puzzled] Where is the other thing? she asked. We paid two times!
 - S4632-5: [pause] [calmly] Uncle only smiled. [in a low, cheerful voice, curious] What did we pay for at the bike shop? he asked. [calmly] Imani put on her helmet, and she pedaled across the yard. The chain stayed on!
 - S4632-6: [in a clear, lively voice, delighted] It is not a thing at all! she called. We paid for the fixing!
-- S4632-7: [in a low, cheerful voice, warmly] That is called a service, said Uncle, because it is work someone does for us. [calmly] Grandpa held up a banana. [in a deep, gentle voice, playful] This is a good, since we can hold it, he said. Who will use it? [in a clear, lively voice, joyful] Me! said Imani.
+- S4632-7: [in a low, cheerful voice, warmly] That is called a service, said Uncle, because it is work someone does for us. [calmly] Grandpa held up a banana. [in a deep, gentle voice, playful] A banana is a good, he said, since we can hold it. Who will use it? [in a clear, lively voice, joyful] Me! said Imani.
 - S4632-8: [slowly, warmly] A consumer is a person who uses or buys goods and services. Uncle bought them, and Imani used them!
 
 ### Blue hands (S4637, places-at-school)
 
-- S4637-1: [warmly] One morning, Yelena and Mom went to visit a school. [calmly] Yelena had never been inside one, and every place in it was new.
-- S4637-2: [cheerful] A teacher set out blue paint, and Yelena painted with her fingers. [surprised] Soon her hands were blue all over!
+- S4637-1: [warmly] One morning, Philomena and Mom went to visit a school. [calmly] Philomena had never been inside one, and every place in it was new.
+- S4637-2: [cheerful] A teacher set out blue paint, and Philomena painted with her fingers. [surprised] Soon her hands were blue all over!
 - S4637-3: [in a tiny, piping voice, worried] I need to wash, she said. But where? [calmly] She did not know this room at all. [in a soft, low voice, gently] What does a place for washing have? asked Mom.
-- S4637-4: [in a tiny, piping voice, thoughtful] Soap and water, said Yelena. [calmly] So she held her blue hands up high, and she looked all around.
+- S4637-4: [in a tiny, piping voice, thoughtful] Soap and water, said Philomena. [calmly] So she held her blue hands up high, and she looked all around.
 - S4637-5: [slowly] She saw a place with big blocks, but there was no soap. She saw a place with lots of books, but there was no water.
 - S4637-6: [calmly] She saw hooks with little coats on them. No soap, and no water! [pause] [surprised] Then, by the window, she saw a bottle of soap, and a tap for water beside it.
-- S4637-7: [in a tiny, piping voice, joyful] The sink! said Yelena. [cheerful] She washed with Mom right beside her, and the blue ran off her hands.
-- S4637-8: [calmly] Then Yelena looked back at the room. [in a tiny, piping voice, proud] Blocks, books and hooks, she said. I know where everything is now!
+- S4637-7: [in a tiny, piping voice, joyful] The sink! said Philomena. [cheerful] She washed with Mom right beside her, and the blue ran off her hands.
+- S4637-8: [calmly] Then Philomena looked back at the room. [in a tiny, piping voice, proud] Blocks, books and hooks, she said. I know where everything is now!
 - S4637-9: [slowly, warmly] We wash our hands at the sink. The one with soap and water is the sink!
 
 ### By the brown dog (S4642, hills-rivers-and-parks)
 
-- S4642-1: [warmly] Viggo and Dad spread their blanket in the big park. [calmly] Mom was coming to meet them, and soon Dad's phone rang.
-- S4642-2: [in a light, laughing voice, cheerful] Where are you? asked Mom. [calmly] Dad held the phone out, and he said, [in a deep, calm voice, kindly] You tell her, Viggo.
-- S4642-3: [calmly] Viggo looked around. [in a quick, husky voice, sure of himself] We are by the brown dog! he said. [calmly] But just then, the dog trotted off after a ball. [in a light, laughing voice, playful] I see lots of dogs! said Mom.
-- S4642-4: [in a quick, husky voice, eager] We are under the cloud that looks like a fish! said Viggo. [slowly] Then the wind pulled the fish into a long white snake, and it floated away.
-- S4642-5: [calmly] Viggo frowned. [in a quick, husky voice, thoughtful] The dog moved, and the cloud moved, he said. I need something that stays!
-- S4642-6: [pause] [calmly] He turned all the way around, and then he pointed up over the trees. [in a quick, husky voice, joyful] Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. We are right in front of it!
+- S4642-1: [warmly] Cormac and Dad spread their blanket in the big park. [calmly] Mom was coming to meet them, and soon Dad's phone rang.
+- S4642-2: [in a light, laughing voice, cheerful] Where are you? asked Mom. [calmly] Dad held the phone out, and he said, [in a deep, calm voice, kindly] You tell her, Cormac.
+- S4642-3: [calmly] Cormac looked around. [in a quick, husky voice, sure of himself] We are by the brown dog! he said. [calmly] But just then, the dog trotted off after a ball. [in a light, laughing voice, playful] I see lots of dogs! said Mom.
+- S4642-4: [in a quick, husky voice, eager] We are under the cloud that looks like a fish! said Cormac. [slowly] Then the wind pulled the fish into a long white snake, and it floated away.
+- S4642-5: [calmly] Cormac frowned. [in a quick, husky voice, thoughtful] The dog moved, and the cloud moved, he said. I need something that stays!
+- S4642-6: [pause] [calmly] He turned all the way around, and then he pointed up over the trees. [in a quick, husky voice, joyful] Mom, look for the tall water tower! he said. It is easy to see, and it stays in one place. Walk toward it!
 - S4642-7: [cheerful] Soon Mom came across the grass with her eyes on the tower. [in a light, laughing voice, proud] You picked a good landmark, she said, [warmly] and she hugged him.
 - S4642-8: [slowly, warmly] A landmark is something that is easy to see and stays in one place. It helps us know where we are.
 
 ### Where is Bun? (S4647, find-it-on-a-map)
 
-- S4647-1: [warmly] Bun the toy rabbit was hiding. [calmly] Grandma had hidden him, and now she handed Roxana a sheet of paper.
+- S4647-1: [warmly] Bun the toy rabbit was hiding. [calmly] Grandma had hidden him, and now she handed Romilly a sheet of paper.
 - S4647-2: [in a warm, crackly voice, playful] This is a map of our front room, said Grandma. It is a picture of the room from above. The star shows where Bun is.
-- S4647-3: [cheerful] Roxana was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!
+- S4647-3: [cheerful] Romilly was in too much of a hurry for a map. She dropped it on the rug and peeked under the table. [calmly] She looked along the shelf. [surprised] No Bun!
 - S4647-4: [slowly] So she flopped down by the paper and looked again. [in a bright, bouncy voice, thoughtful] This big round shape is the rug, she said. This one has a chair on each side, so it is the table!
-- S4647-5: [calmly] But the star sat next to a little gap in the wall, and Roxana frowned at it.
-- S4647-6: [pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Roxana. The star is next to the door!
+- S4647-5: [calmly] But the star sat next to a little gap in the wall, and Romilly frowned at it.
+- S4647-6: [pause] [in a bright, bouncy voice, thoughtful] An opening in the wall, she said slowly. [calmly] Then she jumped up. [in a bright, bouncy voice, joyful] The door! said Romilly. The star is next to the door!
 - S4647-7: [cheerful] She ran to the door and looked next to it. [surprised] Her rain boots stood there, and two long ears poked out of one.
-- S4647-8: [in a bright, bouncy voice, delighted] There you are! said Roxana, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?
+- S4647-8: [in a bright, bouncy voice, delighted] There you are! said Romilly, [warmly] and she hugged him. [in a bright, bouncy voice, eager] Grandma, will you hide him again?
 - S4647-9: [slowly, warmly] A map is a picture of a place from above! It shows us where things are.
 
 ### Wait for the wind (S4652, our-flags-and-our-promise)
@@ -3629,15 +3629,15 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### One more game (S4657, our-class-votes)
 
-- S4657-1: [warmly] There was time for one more game before supper. [calmly] Twyla wanted hide-and-seek, but her brother and her cousin wanted freeze dance.
+- S4657-1: [warmly] There was time for one more game before supper. [calmly] Itzel wanted hide-and-seek, but her brother and her cousin wanted freeze dance.
 - S4657-2: [in a kind, steady voice, cheerful] We can vote, said her aunt, so hands up for freeze dance! [calmly] Two hands went up and came down. [in a kind, steady voice, cheerful] Hands up for hide-and-seek!
-- S4657-3: [slowly] Twyla wanted to win so much that she put up both her hands.
+- S4657-3: [slowly] Itzel wanted to win so much that she put up both her hands.
 - S4657-4: [in a kind, steady voice, puzzled] Two votes for each game, said her aunt. But how can that be, when I see only three children?
-- S4657-5: [pause] [calmly] Twyla looked up at her hands. [in a small, sure voice, thoughtful] One, two, she counted, [calmly] and her cheeks went pink.
+- S4657-5: [pause] [calmly] Itzel looked up at her hands. [in a small, sure voice, thoughtful] One, two, she counted, [calmly] and her cheeks went pink.
 - S4657-6: [in a small, sure voice, gently] I have two votes, she said, and that is not fair. [calmly] Then she put one hand down.
 - S4657-7: [in a loud, cheerful voice, sure of himself] Now hide-and-seek has one vote, said her brother. Two is more than one, so freeze dance won!
-- S4657-8: [gently] Twyla's chin wobbled. [in a kind, steady voice, gently] It is all right to be sad, said her aunt, [calmly] and she gave Twyla a squeeze. [in a kind, steady voice, gently] Hide-and-seek can have a turn another day.
-- S4657-9: [cheerful] The music started, and everybody danced. [surprised] When it stopped, Twyla froze with one foot in the air, and she laughed. [warmly] The next day, hide-and-seek had its turn.
+- S4657-8: [gently] Itzel's chin wobbled. [in a kind, steady voice, gently] It is all right to be sad, said her aunt, [calmly] and she gave Itzel a squeeze. [in a kind, steady voice, gently] Hide-and-seek can have a turn another day.
+- S4657-9: [cheerful] The music started, and everybody danced. [surprised] When it stopped, Itzel froze with one foot in the air, and she laughed. [warmly] The next day, hide-and-seek had its turn.
 - S4657-10: [slowly, warmly] One friend, one vote! The one with more votes wins, and the other one can have a turn another day.
 
 ### The glitter (S1226, washing-hands)

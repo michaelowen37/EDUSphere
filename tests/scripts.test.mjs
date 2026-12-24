@@ -222,12 +222,13 @@ const PICTURE_NAMES = {
   // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.
   folk: { every: true, unnamed: (h, said) => L.op1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op1Heard(t)})\\b`, 'i').test(said)).map((t) => L.op1Said(`folk:${t}`)) },
 };
+// A group past ten (teens, pass QQ) is a count, so it stands on this list; the rules test's qq4tLesson holds each line to the numbers it shows.
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.
 const PICTURES_NOT_NAMED = Object.fromEntries([
   ['writing to read, never a thing a word names: letters and a trace are read for what the line says by their own checks below, at the top of a line only; a printed word is read for a name by no check here, since a reading lesson must not speak it', ['letters', 'print', 'trace']],
   ['a row of shapes or colors in a pattern: the size trap and the counted row in the loop below read it, for size and count, never for a name', ['pattern']],
-  ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'measure', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
+  ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'teens', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'measure', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
 ].flatMap(([why, kinds]) => kinds.map((k) => [k, why])));
 // A line that opens with an instruction word: the checks below the skip in the loop, and the judge's kinds not marked every, leave it out.
 const INSTRUCTION = /^(read|find|look|listen|touch|say|tap|sound|count|start|try|watch|now|what)\b/i;

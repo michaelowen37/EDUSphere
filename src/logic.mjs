@@ -17272,6 +17272,95 @@ function COUNTING_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.2E in part (generate a set using concrete and pictorial models that represents a number that is more than, less than, and equal to a given number up to 20; this lesson teaches making a group with more by adding dots and one with fewer by taking some away, up to 10, and leaves out making a group with an equal number, and the numbers past 10), K.2G in part (compare sets of objects up to at least 20 in each set using comparative language; this lesson teaches more, fewer and the same number, with up to 10 dots in a group, and leaves out groups of 11 to 20) and K.2H in part (use comparative language to describe two numbers up to 20 presented as written numerals; this lesson teaches bigger and smaller, with two written numbers up to 10, and leaves out the numbers from 11 to 20) and Common Core K.CC.C.6 and K.CC.C.7.'],
     generators: ['km-bigger', 'km-smaller', 'km-more-less-same', 'km-make-more', 'km-make-fewer'],
   },
+  // Pass QQ (engineer KC4): the course's numbers past ten, which no kindergarten lesson taught (KRB's G2, EARMARKS E14). In plain terms: a big
+  // pile is hard to count, so a child fills a ten frame first and counts on from ten; that ten is the same ten in every number from eleven to
+  // nineteen, with one to nine loose ones beside it, and the written number says so, its first mark for the ten and its second for the loose
+  // ones; twenty is two full tens. It is pre-K 4's Count to thirty (the words, by rote) turned into groups and written numbers. The teens are
+  // often heard as the tens (thirteen, thirty), so two lines and a bank set the two side by side, by ear and by the marks. Every drawing is one
+  // kind, teens (qq4Scene lays it out, QQ4Teens in src/ui.jsx draws it): the full frame on the left, the loose ones on the right. Yuki, a name
+  // no lesson or story had, is in the painting, P320, on the first line. Every kind its banks ask is asked on a line in the bank's words.
+  {
+    id: 'eleven-to-twenty',
+    order: 7,
+    title: 'Eleven to twenty',
+    tagline: 'One ten, and some loose ones',
+    requires: ['count-to-10'],
+    lesson: {
+      paragraphs: ['A big pile is hard to count, so make a ten first. Fill a ten frame, and leave the rest beside it. The full frame is always ten, so say ten, and count on from there. Eleven, twelve, thirteen.', 'Every number from eleven to nineteen is one ten and some loose ones. We write a one for the ten, and then the number of loose ones. Fourteen is ten and four. Twenty is two full tens, with no loose ones.', 'Counters in rows, or spread out, count the same way. Touch each one once, and the last number you say tells how many.', 'Some numbers sound alike. Thirteen is ten and three, and thirty is three tens. Listen for teen at the end, and look for the one at the start.'],
+      keyIdea: 'Make a ten first, then count on. Each number from eleven to nineteen is one ten and some loose ones.',
+      example: { kind: 'teens', show: 'mark.14', caption: 'Ten and four make fourteen.' },
+      // P320 paints Yuki and her spilled counters on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's counters show.
+      pictures: [{ serial: 'P320', alt: 'A girl of about five with straight black hair in two low ponytails and light tan skin in a sunflower-yellow sweater, kneeling on a soft gray rug with big round red counters scattered all around her, an open basket tipped on its side next to her, looking at the counters with wide, curious eyes', step: 0 }],
+      script: [
+        { say: 'Yuki spilled her counters all over the rug! How can she find out how many? With this many, it is easy to lose your place.', show: { kind: 'teens', show: 'spread.13.0' } },
+        { say: 'So Yuki makes a ten first. She fills a ten frame, one, two, three, four, five, six, seven, eight, nine, ten! Three loose ones are left over.', show: { kind: 'teens', show: 'frame.13' } },
+        { say: 'A full frame is always ten, so she does not count it again. She says ten, and she counts on. Eleven, twelve, thirteen! Ten and three make thirteen.', show: { kind: 'teens', show: 'frame.13' } },
+        { say: 'Eleven is ten and one. Twelve is ten and two. Each number starts with a one, for the one ten.', show: { kind: 'teens', show: 'steps.11.12' } },
+        // Why a child writes 41 for fourteen: the ear meets the four first, and the eye meets the one first.
+        { say: 'Look at fourteen. The one is for the ten, and the four is for four loose ones. Our ears hear the four first, four, teen, but our eyes see the one first.', show: { kind: 'teens', show: 'mark.14' } },
+        { say: 'Each of these has one more loose one. Fifteen is ten and five, sixteen is ten and six, and seventeen is ten and seven.', show: { kind: 'teens', show: 'steps.15.16.17' } },
+        { say: 'Eighteen is ten and eight, and nineteen is ten and nine. Nineteen is so close to another ten!', show: { kind: 'teens', show: 'steps.18.19' } },
+        { say: 'One more fills the second frame! Two full tens make twenty. The two is for two tens, and the zero is for no loose ones.', show: { kind: 'teens', show: 'mark.20' } },
+        // The how many kind in its other two arrangements, a row of ten with more below, and spread out.
+        { say: 'Here is a row of ten, and more are below it. How many are there? The top row is ten, so count on. Eleven, twelve, thirteen, fourteen. Fourteen!', show: { kind: 'teens', show: 'rows.14' } },
+        { say: 'These counters are spread out. How many are there? Touch each one once. One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve. Twelve! Moving them would not change how many.', show: { kind: 'teens', show: 'spread.12.1' } },
+        { say: 'Look at this number, a one and then a six. Which group shows this number? One full ten and six loose ones, sixteen!', show: { kind: 'teens', show: 'mark.16' } },
+        // The two halves of one idea: take the ten out of a number, and put the ten with some more.
+        { say: 'This number is seventeen. Ten and some more make it. How many more? Seven! Ten and seven make seventeen.', show: { kind: 'teens', show: 'mark.17' } },
+        { say: 'Here is a full ten, and eight more are coming. What number do they make? Eighteen! Ten and eight make eighteen.', show: { kind: 'teens', show: 'steps.10.18' } },
+        // Thirteen and thirty, heard and then seen.
+        { say: 'Some numbers sound alike. Thirteen is ten and three. Thirty is three tens, and that is many more! Listen for teen at the end, and you know there is just one ten.', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.13' }, b: { kind: 'tens', count: 3 } } },
+        { say: 'Say these with me, and make teen nice and long. Fourteen, forty. Fifteen, fifty. Sixteen, sixty. Seventeen, seventy. Eighteen, eighty. Nineteen, ninety.', show: { kind: 'teens', show: 'twins.4.5.6.7.8.9' } },
+        { say: 'Which number is fourteen? The one that starts with a one, for one ten! Forty starts with a four, for four tens.', show: { kind: 'teens', show: 'twins.4' } },
+        { say: 'Here is a group, and here is a number. Do they match? The group is ten and nine, and the number says nineteen. Yes!', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.19' }, b: { kind: 'letters', text: '19' } } },
+        { say: 'Now you try. Count out ten socks with your grown-up, and put a few more beside them. What number did you make?', show: { kind: 'teens', show: 'frame.10' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward from 11 to 20, counting on from a full ten, and leaves out counting backward), K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches reading the written numbers from 11 to 20 and matching each to its group, and leaves out writing them and the numbers from 0 to 10) and K.2C in part (count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order; this lesson teaches counting sets of 11 to 20 in a frame, in rows and spread out, with the last number said as how many, and leaves out sets of 10 or fewer) and Common Core K.NBT.A.1 in part (compose and decompose numbers from 11 to 19 into ten ones and some further ones, and record each composition or decomposition by a drawing or equation; this lesson teaches each number from 11 to 19 as a ten and some more, put together and taken apart with drawings, and leaves out recording it), K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches choosing the numeral for 11 to 20 objects, and leaves out writing it) and K.CC.B.5 in part (count to answer how many questions about as many as 20 things; this lesson teaches 11 to 20 things in rows and spread out, and leaves out counting out a number of objects).'],
+    generators: ['et-how-many', 'et-which-group', 'et-more', 'et-make', 'et-hear', 'et-match'],
+  },
+  // Pass QQ (engineer KC4): counting back from twenty, one more and one less, and comparing, all to twenty (KRB's G2). In plain terms: the numbers
+  // past ten do what the numbers up to ten already did, with a ten that stays where it is, so what a child knows of four and seven tells of
+  // fourteen and seventeen; where the ten itself fills or empties (nineteen and twenty, eleven and ten) a line shows it happen; and a number
+  // with a full ten is bigger than one without, though nine looks big beside the two of twelve. Rocco's cardboard rocket gives the counting
+  // back its reason. Rocco, a name no lesson or story had, is in the painting, P321, on the first line.
+  {
+    id: 'to-twenty-and-back',
+    order: 8,
+    title: 'To twenty and back',
+    tagline: 'Count back, one more, one less, and which is bigger',
+    requires: ['eleven-to-twenty', 'one-more-one-less'],
+    lesson: {
+      paragraphs: ['Count up to twenty, and then count back. Twenty, nineteen, eighteen, all the way to zero. Each number back is one fewer.', 'One more than fourteen is fifteen, and one less is thirteen. The ten stays, and only the loose ones change. One more than nineteen fills another ten, so it is twenty.', 'To compare two numbers, look for the tens first. Twelve has a ten and nine does not, so twelve is bigger. When each has one ten, look at the loose ones. Seventeen is bigger than fourteen, since seven is more than four.', 'Two groups can look different and have the same number. Then they are equal.'],
+      keyIdea: 'Past ten, the numbers work the same way, with a ten that stays. Look for the ten first, and then the loose ones.',
+      example: { kind: 'teens', show: 'steps.14.15', caption: 'One more than fourteen is fifteen.' },
+      // P321 paints Rocco and his box rocket on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's numbers show.
+      pictures: [{ serial: 'P321', alt: 'A boy of about five with curly dark brown hair to his ears and medium brown skin in a sky-blue t-shirt, sitting inside a tall rocket made out of a big cardboard box with a pointed paper top and three paper fins, one arm up in the air, his grandfather standing right beside the rocket and smiling, a man with short white hair and medium brown skin in a brown cardigan', step: 0 }],
+      script: [
+        { say: 'Rocco made a rocket out of a big box! Before a rocket goes up, people count back. Today we can count back from twenty.', show: { kind: 'teens', show: 'chart.20' } },
+        { say: 'First, count up with Rocco. Eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.', show: { kind: 'teens', show: 'chart.11-20' } },
+        // The idea of the lesson, seen before it is used: the second ten numbers are the first ten again, each with a ten.
+        { say: 'Look at the two rows. Fourteen is under four, and seventeen is under seven. Each bottom number is the top number, with a ten.', show: { kind: 'teens', show: 'chart.4.7.14.17' } },
+        { say: 'Now count back. Twenty, nineteen, eighteen. Each number back is one fewer.', show: { kind: 'teens', show: 'steps.20.19.18' } },
+        { say: 'Count back with Rocco, all the way! Twenty, nineteen, eighteen, seventeen, sixteen, fifteen, fourteen, thirteen, twelve, eleven, ten, nine, eight, seven, six, five, four, three, two, one, zero. Blast off!', show: { kind: 'teens', show: 'chart.1-20' } },
+        { say: 'Listen. Count back. Fourteen, thirteen, twelve. What comes next? Eleven! One loose one went away.', show: { kind: 'teens', show: 'steps.13.12.11' } },
+        { say: 'What is one more than fourteen? Put in one more loose one. Ten and five make fifteen!', show: { kind: 'teens', show: 'steps.14.15' } },
+        { say: 'What is one less than fourteen? Take one loose one away. Ten and three make thirteen! The ten stays where it is.', show: { kind: 'teens', show: 'steps.14.13' } },
+        { say: 'What is one less than eleven? Its one loose one goes away, and ten is left. Ten!', show: { kind: 'teens', show: 'steps.11.10' } },
+        { say: 'What is one more than nineteen? One more fills the second frame, so it is twenty! And one less than twenty is nineteen.', show: { kind: 'teens', show: 'steps.19.20' } },
+        { say: 'Look at the middle group, ten and six. Which group has one more? Ten and seven! Which group has one fewer? Ten and five!', show: { kind: 'teens', show: 'stack.15.16.17' } },
+        { say: 'Which number is bigger, seventeen or fourteen? Each one has a ten, so look at the loose ones. Seven is more than four, so seventeen is bigger. You say it later when you count, too.', show: { kind: 'teens', show: 'steps.17.14' } },
+        // The number that looks big and is not: nine beside twelve.
+        { say: 'Which number is smaller, nine or twelve? Nine looks big, but it has no full ten. Twelve has a ten and two more. So nine is smaller.', show: { kind: 'teens', show: 'steps.9.12' } },
+        { say: 'Here are groups of seven, thirteen and eighteen. Which group has the most? Eighteen! Which group has the fewest? Seven, since it has no full ten.', show: { kind: 'teens', show: 'stack.7.13.18' } },
+        { say: 'Do these two groups have the same number? One is in a frame, and one is in rows. Count on from ten in each. Fifteen, and fifteen. Yes! They are equal.', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.15' }, b: { kind: 'teens', show: 'rows.15' } } },
+        { say: 'One more came to the top group. Do these two groups have the same number now? No! Sixteen is one more than fifteen.', show: { kind: 'pair', stack: true, a: { kind: 'teens', show: 'frame.16' }, b: { kind: 'teens', show: 'rows.15' } } },
+        { say: 'Now you try. Count back from twenty with your grown-up, and say blast off when you get to zero!', show: { kind: 'teens', show: 'chart.20' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2A in part (count forward and backward to at least 20 with and without objects; this lesson teaches counting forward from 11 to 20 and backward from 20 to 0, with groups and without them, and leaves out counting forward from 1 to 10), K.2F in part (generate a number that is one more than or one less than another number up to at least 20; this lesson teaches one more and one less than a number from 10 to 20, and leaves out the numbers under 10), K.2G (compare sets of objects up to at least 20 in each set using comparative language) and K.2H (use comparative language to describe two numbers up to 20 presented as written numerals) and Common Core K.CC.A.2 in part (count forward beginning from a given number within the known sequence; this lesson teaches counting forward from 11 to 20 and the next number after a number from 10 to 19, and leaves out starting from the numbers under 10), K.CC.B.4 in part (understand the relationship between numbers and quantities; connect counting to cardinality; this lesson teaches that each next number is one more and each number back is one fewer, past ten, and leaves out matching one number to each object) and K.CC.C.6 (identify whether the number of objects in one group is greater than, less than, or equal to another group), with groups past the ten Common Core asks for.'],
+    generators: ['tb-back', 'tb-step', 'tb-step-group', 'tb-bigger', 'tb-most', 'tb-same'],
+  },
   {
     id: 'shapes',
     order: 14,
@@ -58558,6 +58647,201 @@ Object.assign(GENERATORS, {
   'p4-thirty-yesno': (rng) => { const a = randInt(rng, 8, 27); return oe1YesNo(rng, oe1Range(a, a + 3), 4); },
 });
 
+// ---- Pass QQ (engineer KC4): Eleven to twenty, and To twenty and back (kindergarten; TEKS K.2A, K.2B, K.2C, K.2F, K.2G and K.2H, Common
+// Core K.NBT.A.1). In plain terms: every number past ten is drawn as a full ten frame with its loose ones beside it, one drawing for a
+// lesson's line, a question and an answer tile alike. This block holds three things: qq4Scene, which works out where every box, dot, number
+// and line of the drawing sits (QQ4Teens in src/ui.jsx only draws what it is given, so the rules test can count the dots and measure the
+// gaps); the words for a group (ten and four, two full tens); and the two lessons' twelve banks, whose every answer is counted or compared
+// here and never written by hand. Names in this block start with QQ4 or qq4.
+// The looks of the drawing, each written as a word and its numbers with periods between: frame.14 (a full ten frame, and four loose ones),
+// rows.14 (rows of ten dots with no boxes), spread.14.2 (dots here and there, the 2 choosing one of three ways), mark.14 (the frame over the
+// written number, a line from each of its marks to what it is for), steps.14.15 (up to three groups, one above the other, each with its
+// number), stack.8.16 (the same with no numbers), chart.4.14 or chart.1-20 (the numbers 1 to 20 in two rows of ten, some of them ringed)
+// and twins.4.6 (fourteen over forty, sixteen over sixty).
+const QQ4_WIDE = 364; const QQ4_BOX = 30; const QQ4_STEP = 35; const QQ4_TALL = 65; const QQ4_DOT = 11; const QQ4_SIDE = 194;
+// One full or partly full ten frame at x and y: its ten boxes, and a dot in each of the first n.
+const qq4Frame = (n, x, y) => ({ cells: Array.from({ length: 10 }, (_, i) => ({ x: x + (i % 5) * QQ4_STEP, y: y + Math.floor(i / 5) * QQ4_STEP, s: QQ4_BOX })),
+  dots: Array.from({ length: Math.min(n, 10) }, (_, i) => ({ x: x + (i % 5) * QQ4_STEP + QQ4_BOX / 2, y: y + Math.floor(i / 5) * QQ4_STEP + QQ4_BOX / 2, r: QQ4_DOT })) });
+// A whole group from 0 to 20 at height y: the frame on the left and, past ten, its loose ones on the right in rows of five with no boxes, or
+// a second full frame for twenty, since ten loose ones are a ten.
+const qq4Group = (n, y) => { const first = qq4Frame(n, 0, y); if (n <= 10) return first; const second = qq4Frame(n - 10, QQ4_SIDE, y);
+  return { cells: n === 20 ? [...first.cells, ...second.cells] : first.cells, dots: [...first.dots, ...second.dots] }; };
+// Dots here and there: 24 places in four staggered rows of six, each nudged a little, n of them chosen by the number and the way asked for
+// (the same show always draws the same picture), so no two dots ever touch.
+const qq4Spread = (n, way) => { const rng = makeRng(n * 10 + way + 1); const places = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) places.push({ x: 24 + c * 58 + (r % 2) * 27 + randInt(rng, -5, 5), y: 18 + r * 36 + randInt(rng, -4, 4), r: QQ4_DOT });
+  return shuffle(rng, places).slice(0, n); };
+// The numbers a chart rings: single numbers, and runs written 11-20.
+const qq4Ringed = (parts) => parts.flatMap((p) => { const [a, b] = p.split('-').map(Number); return oe1Range(a, b || a); });
+// Where everything in a look sits, in the drawing's own units: its size (w and h), and its boxes, dots, written numbers (y is the foot of
+// the number), lines and rings.
+export function qq4Scene(show) {
+  const [look, ...parts] = String(show).split('.'); const nums = parts.map(Number); const n = nums[0];
+  const out = { w: QQ4_WIDE, h: QQ4_TALL, cells: [], dots: [], texts: [], lines: [], rings: [] };
+  const add = (g) => { out.cells.push(...g.cells); out.dots.push(...g.dots); };
+  if (look === 'frame') add(qq4Group(n, 0));
+  if (look === 'rows') { out.h = n > 10 ? QQ4_TALL : QQ4_BOX; out.dots = Array.from({ length: n }, (_, i) => ({ x: 24.5 + (i % 10) * QQ4_STEP, y: 15 + Math.floor(i / 10) * QQ4_STEP, r: QQ4_DOT })); }
+  if (look === 'spread') { out.h = 144; out.dots = qq4Spread(n, nums[1] || 0); }
+  // The written number under its group: the mark for the ten under the frame's side, the mark for the loose ones under theirs, a line from
+  // each to what it is for. Twenty's two has a line to each of its tens, and its zero has none, since there are no loose ones.
+  if (look === 'mark') { add(qq4Group(n, 0)); out.h = 152; const loose = n - 10; const wide = Math.min(loose, 5) * QQ4_STEP - 5;
+    out.texts.push({ x: 164, y: 142, size: 58, text: String(n)[0] }, { x: 200, y: 142, size: 58, text: String(n)[1] });
+    out.lines.push({ x1: 156, y1: 97, x2: 85, y2: 72 });
+    if (n === 20) out.lines.push({ x1: 172, y1: 97, x2: QQ4_SIDE + 85, y2: 72 });
+    else out.lines.push({ x1: 206, y1: 97, x2: QQ4_SIDE + wide / 2, y2: loose > 5 ? 72 : 37 }); }
+  // Groups one above the other, with their numbers at the right (steps) or without (stack).
+  if (look === 'steps' || look === 'stack') { out.w = look === 'steps' ? 424 : QQ4_WIDE; out.h = nums.length * 86 - 21;
+    nums.forEach((k, i) => { add(qq4Group(k, i * 86)); if (look === 'steps') out.texts.push({ x: 398, y: i * 86 + 47, size: 40, text: String(k) }); }); }
+  // The numbers 1 to 20, 11 under 1 and 20 under 10, so a number and the one with a ten added stand together.
+  if (look === 'chart') { out.h = 92; const ringed = qq4Ringed(parts);
+    oe1Range(1, 20).forEach((k) => { const x = 20 + ((k - 1) % 10) * 36; const y = k > 10 ? 78 : 32; out.texts.push({ x, y, size: 23, text: String(k) }); if (ringed.includes(k)) out.rings.push({ x: x - 17, y: y - 25, w: 34, h: 34 }); }); }
+  // A teen over the tens number it sounds like; one pair alone stands side by side, larger.
+  if (look === 'twins') { if (nums.length === 1) { out.h = 72; out.texts.push({ x: 104, y: 58, size: 62, text: `1${n}` }, { x: 260, y: 58, size: 62, text: `${n}0` }); }
+    else { out.h = 104; const gap = QQ4_WIDE / nums.length; nums.forEach((k, i) => { const x = gap * (i + 0.5); out.texts.push({ x, y: 34, size: 36, text: `1${k}` }, { x, y: 88, size: 36, text: `${k}0` }); }); } }
+  return out;
+}
+// How many a look of one group shows, or null for a look that is not one group: the rules tests count the drawn dots against it.
+export const qq4Count = (show) => { const [look, n] = String(show).split('.'); return ['frame', 'rows', 'spread', 'mark'].includes(look) ? Number(n) : null; };
+// A look in words, for a screen reader: a tile (teens:frame.14) or a picture.
+export const qq4Label = (show) => { const [look, ...parts] = String(show).split('.'); const n = Number(parts[0]); const list = parts.join(', ');
+  const group = (k) => (k === 20 ? 'two full ten frames' : k > 10 ? `a full ten frame and ${k - 10} more` : k === 10 ? 'a full ten frame' : `a ten frame with ${k} ${k === 1 ? 'dot' : 'dots'}`);
+  if (look === 'frame') return group(n);
+  if (look === 'mark') return `${group(n)}, over the number ${n}`;
+  if (look === 'rows') return n > 10 ? `a row of ten dots and ${n - 10} more below` : `a row of ${n} dots`;
+  if (look === 'spread') return `${n} dots, spread out`;
+  if (look === 'chart') return `the numbers 1 to 20 in two rows, with ${list.replace(/-/g, ' to ')} ringed`;
+  if (look === 'twins') return parts.map((k) => `1${k} and ${k}0`).join(', ');
+  return `groups of ${list}, one above the other`; };
+export const qq4Said = (choice) => { const m = /^teens:([a-z0-9.-]+)$/.exec(String(choice)); return m ? qq4Label(m[1]) : null; };
+// A group's words, as the lessons say them: four, one full ten, ten and four, two full tens.
+const qq4Parts = (n) => (n === 20 ? 'two full tens' : n > 10 ? `ten and ${oe1Word(n - 10)}` : n === 10 ? 'one full ten' : oe1Word(n));
+const qq4Tile = (n) => `teens:frame.${n}`;
+const qq4TileCount = (token) => Number(String(token).split('.')[1]);
+const qq4Tens = (n) => TEN_WORDS[n / 10];
+// A mark with its little word: a four, an eight.
+const qq4An = (n) => `${n === 8 ? 'an' : 'a'} ${oe1Word(n)}`;
+const qq4Key = (n) => [`twenty ${n}`];
+// The question's shape, filled in once for all twelve banks. The reasons are worked out from each wrong choice (note), so no wrong tap is
+// without one.
+const qq4Ask = (rng, { story = null, prompt, answer, others, explain, note, visual = null, about, ...rest }) => { const choices = shuffle(rng, [answer, ...others]);
+  return { type: 'choice', story, prompt, choices, answer, explain, visual, explainVisual: null, whyNot: p3WhyNot(choices, answer, note), alsoRight: [], aboutWords: about, ...rest }; };
+// Two wrong numbers near n, between lo and hi: both below it, one on each side, or both above it, each as often as the others where all
+// fit, so a child who always taps the smallest, the middle or the biggest number is right about a third of the time.
+const qq4Near = (rng, n, lo, hi) => { const fits = [[n - 2, n - 1], [n - pick(rng, [1, 2]), n + pick(rng, [1, 2])], [n + 1, n + 2]];
+  return pick(rng, fits.filter((two) => two.every((k) => k >= lo && k <= hi))); };
+// One wrong number one or two away from n, between lo and hi.
+const qq4Beside = (rng, n, lo, hi) => pick(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= lo && k <= hi));
+// The mark a child can take for the whole number: the four of fourteen, the two of twenty, the one of ten.
+const qq4Ones = (n) => (n % 10 === 0 ? n / 10 : n - 10);
+// Why a written number is not how many a picture shows, by the picture's look: w is the number tapped and n is how many there are.
+const qq4ManyWhy = (look, n, w) => {
+  if (look === 'spread') return w < n ? 'stops too soon. Touch each one until every one has a number.' : 'is too many. Touch each one just once.';
+  const rows = look === 'rows';
+  if (w < 10 && n < 20 && w === n - 10) return rows ? 'counts only the ones below. The top row is ten.' : 'counts only the loose ones. The full frame is ten.';
+  if (w < 10) return rows ? 'is less than ten, and the top row is ten already.' : 'is less than ten, and one frame is full already.';
+  if (w === 10) return rows ? 'counts only the top row. There are more below it.' : 'counts only one full frame. There are more beside it.';
+  if (w === 20) return rows ? 'is two full tens, and only the top row is full here.' : 'is two full tens, and only one frame is full here.';
+  if (n === 20) return `is ${qq4Parts(w)}, but the second ${rows ? 'row' : 'frame'} is full too.`;
+  return `is ${qq4Parts(w)}. Count the ${rows ? 'ones below' : 'loose ones'} again.`; };
+// Which number is thirteen? The rows: a teen and the tens number it sounds like, either of them asked about, and the four numbers with no
+// such twin, each beside numbers written or said much like it: [the number asked, the wrong numbers it can stand with].
+const QQ4_HEAR_ODD = [[10, [11, 12, 20]], [11, [10, 12]], [12, [11, 20]], [20, [10, 12, 30]]];
+// Two written numbers to compare. In the first list the smaller number has the bigger last mark (nine and twelve, eighteen and twenty), so a
+// child who looks only at the last mark is wrong every time; in the second the two are eleven to nineteen, so the loose ones decide.
+const QQ4_TRICKY = [...oe1Range(2, 9).flatMap((s) => oe1Range(10, 19).filter((b) => b % 10 < s).map((b) => [s, b])), ...oe1Range(11, 19).flatMap((s) => [[s, 20], [s, 20]])];
+const QQ4_TEENS = oe1Range(11, 18).flatMap((s) => oe1Range(s + 1, 19).map((b) => [s, b]));
+// Why the bigger (or smaller) of two written numbers is what it is, said of the pair: s is the smaller and b the bigger.
+const qq4PairWhy = (s, b) => (s < 10 ? `${oe1Num(b)} has a full ten, and ${oe1Word(s)} does not.` : b === 20 ? `Twenty is two full tens, and ${oe1Word(s)} is ${qq4Parts(s)}.` : `Each has a ten, and ${oe1Word(b - 10)} is more than ${oe1Word(s - 10)}.`);
+// One bank a kind, six a lesson. Each question's key (aboutWords) is the number it turns on, so a round asks about one number once while it can.
+Object.assign(GENERATORS, {
+  // Eleven to twenty: how many are there? The group is in a frame (half the time), in rows or spread out, and the four numbers are the
+  // answer, two near it, and one mark alone (a four for fourteen, or for fifteen), so the mark that matches a number gives nothing away.
+  'et-how-many': (rng) => { const n = randInt(rng, 11, 20); const look = pick(rng, ['frame', 'frame', 'rows', 'spread']); const near = qq4Near(rng, n, 10, 20); const ones = qq4Ones(pick(rng, [n, ...near]));
+    const how = look === 'spread' ? `Touch each one once, and the last number you say is ${oe1Word(n)}.` : n === 20 ? `Two full ${look === 'rows' ? 'rows' : 'frames'} are two tens.` : `The ${look === 'rows' ? 'top row' : 'full frame'} is ten, and ${oe1Word(n - 10)} more ${n === 11 ? 'makes' : 'make'} ${oe1Word(n)}.`;
+    return qq4Ask(rng, { prompt: 'How many are there?', visual: { kind: 'teens', show: look === 'spread' ? `spread.${n}.${randInt(rng, 0, 2)}` : `${look}.${n}` }, answer: String(n), others: [...near, ones].map(String), about: qq4Key(n),
+      explain: `${oe1Num(n)}. ${how}`, note: (c) => ({ name: oe1Num(Number(c)), why: qq4ManyWhy(look, n, Number(c)) }) }); },
+  // Eleven to twenty: which group shows this number? The number is written and never said, so a child has to read it. The wrong groups are
+  // the number's own loose ones with no ten (four for fourteen), a near number, or a near number and that number's loose ones alone, dealt
+  // so that neither the two groups that look alike nor the biggest group gives the answer away.
+  'et-which-group': (rng) => { const n = randInt(rng, 11, 20); const plan = pick(rng, [0, 0, 1, 1, 1, 2, 2, 2]); const near = qq4Beside(rng, n, 11, 20);
+    const others = plan === 0 ? [near, qq4Ones(n)] : plan === 1 ? [near, qq4Ones(near)] : qq4Near(rng, n, 10, 20);
+    return qq4Ask(rng, { story: 'Look at this number.', prompt: 'Which group shows this number?', visual: { kind: 'letters', text: String(n) }, answer: qq4Tile(n), others: others.map(qq4Tile), about: qq4Key(n),
+      explain: n === 20 ? 'This number is twenty. The two is for two full tens, and the zero is for no loose ones.' : n === 11 ? 'This number is eleven. The first one is for the full ten, and the next one is for one loose one.' : `This number is ${oe1Word(n)}. The one is for the full ten, and the ${oe1Word(n - 10)} is for ${oe1Word(n - 10)} loose ones.`,
+      note: (c) => { const k = qq4TileCount(c); return { name: 'This group', why: k < 10 ? `has only ${oe1Word(k)}. Its frame is not full, so there is no ten.` : k === 10 ? 'is one full ten, with no loose ones.' : `is ${qq4Parts(k)}, and that is ${oe1Word(k)}.` }; } }); },
+  // Eleven to twenty: the ten taken out of a number, how many more? The number is written, or a full ten is drawn and the number is said.
+  // Three small numbers, and one number past ten, the whole or a near one.
+  'et-more': (rng) => { const n = randInt(rng, 11, 19); const a = n - 10; const near = qq4Near(rng, a, 1, 9); const whole = 10 + pick(rng, [a, a, ...near]); const drawn = rng() < 0.5;
+    return qq4Ask(rng, { story: drawn ? `Here is a full ten. Some more make ${oe1Word(n)}.` : `This number is ${oe1Word(n)}. Ten and some more make it.`, prompt: 'How many more?', visual: drawn ? { kind: 'teens', show: 'frame.10' } : { kind: 'letters', text: String(n) },
+      answer: String(a), others: [...near, whole].map(String), about: qq4Key(n), explain: `${oe1Num(a)}. Ten and ${oe1Word(a)} make ${oe1Word(n)}.`,
+      note: (c) => { const w = Number(c); return { name: oe1Num(w), why: w === n ? 'is all of them. Take the ten away, and see what is left.' : w > 10 ? 'has a ten in it too. We want only the ones past the ten.' : `would make ${oe1Word(w + 10)}, not ${oe1Word(n)}.` }; } }); },
+  // Eleven to twenty: a ten and some more put together. The wrong numbers are the ones each mistake would give, for the answer's own number of
+  // loose ones or the near number's: a near number, the loose ones alone (six for sixteen), and that many tens (sixty for sixteen).
+  'et-make': (rng) => { const n = randInt(rng, 11, 19); const a = n - 10; const near = qq4Beside(rng, n, 11, 19); const alone = pick(rng, [a, near - 10]); const t = pick(rng, [a, near - 10]); const tens = Math.max(t, 2) * 10; const more = oe1Word(a);
+    return qq4Ask(rng, { story: rng() < 0.5 ? `Here is a full ten, and ${more} more ${a === 1 ? 'is' : 'are'} coming.` : `Put a full ten and ${more} more together.`, prompt: 'What number do they make?', visual: { kind: 'teens', show: 'frame.10' },
+      answer: String(n), others: [near, alone, tens].map(String), about: qq4Key(n), explain: `${oe1Num(n)}. Ten and ${more} make ${oe1Word(n)}.`,
+      note: (c) => { const w = Number(c); return { name: w >= 20 ? capFirst(qq4Tens(w)) : oe1Num(w), why: w === a ? `is only the ${more}. Put the ten with it.` : w < 10 ? 'is less than ten, and there is a full ten here.' : w >= 20 ? `is ${oe1Word(w / 10)} tens, and there is only one full ten here.` : `is ${qq4Parts(w)}, not ten and ${more}.` }; } }); },
+  // Eleven to twenty: which written number is thirteen? Thirteen and thirty sound alike, so each stands beside the other, and a third number
+  // of either kind stands with them. A teen is asked two times in three. The numbers on the buttons are never said, or the ear would do it.
+  'et-hear': (rng) => { let n; let others;
+    if (rng() < 0.2) { const [odd, beside] = pick(rng, QQ4_HEAR_ODD); n = odd; others = shuffle(rng, beside).slice(0, 2); }
+    else { const k = randInt(rng, 3, 9); const teen = rng() < 0.67; n = teen ? 10 + k : k * 10; const j = pick(rng, oe1Range(3, 9).filter((x) => x !== k)); others = [teen ? k * 10 : 10 + k, rng() < 0.5 ? 10 + j : j * 10]; }
+    const word = (w) => (w >= 20 ? qq4Tens(w) : oe1Word(w));
+    return qq4Ask(rng, { prompt: `Which number is ${word(n)}?`, printed: 'Which number do you hear?', answer: `print:${n}`, others: others.map((w) => `print:${w}`), about: n > 20 ? [`tens ${n}`] : qq4Key(n), sideBySide: true,
+      explain: n >= 20 ? `${capFirst(word(n))} starts with ${qq4An(n / 10)}, for ${oe1Word(n / 10)} tens.` : n === 10 ? 'Ten is a one and a zero, for one ten and no loose ones.' : `${oe1Num(n)} is a one, for one ten, and then ${qq4An(n - 10)}.`,
+      note: (c) => { const w = Number(c.slice(6)); return { name: 'This one', why: w >= 20 ? `says ${word(w)}, and that is ${oe1Word(w / 10)} tens.` : w === 10 ? 'says ten, and that is just one ten.' : `says ${word(w)}, and that is ${qq4Parts(w)}.` }; } }); },
+  // Eleven to twenty: yes or no, does the group match the written number? Half the questions match. A group with no full ten stands in a
+  // quarter of each half, so neither a small group nor a small number answers it.
+  'et-match': (rng) => { const yes = rng() < 0.5; const small = rng() < 0.25; let g; let m;
+    if (yes) { g = small ? randInt(rng, 4, 9) : randInt(rng, 11, 20); m = g; }
+    else if (small) { const k = randInt(rng, 4, 9); [g, m] = rng() < 0.5 ? [k, 10 + k] : [10 + k, k]; }
+    else { g = randInt(rng, 11, 20); m = qq4Beside(rng, g, 11, 20); }
+    return qq4Ask(rng, { story: 'Here is a group, and here is a number.', prompt: 'Do they match?', visual: { kind: 'pair', stack: true, a: { kind: 'teens', show: `frame.${g}` }, b: { kind: 'letters', text: String(m) } },
+      answer: yes ? 'Yes' : 'No', others: [yes ? 'No' : 'Yes'], about: qq4Key(g), explain: `${yes ? 'Yes' : 'No'}. The group is ${qq4Parts(g)}, and the number says ${oe1Word(m)}.`,
+      note: (c) => ({ name: c, why: yes ? `would mean they do not match, but the group and the number are both ${oe1Word(g)}.` : `would mean they match, but the number says ${oe1Word(m)} and the group is ${qq4Parts(g)}.` }) }); },
+  // To twenty and back: what comes next, counting back? Two or three numbers are said, and the wrong numbers go too far back, were said
+  // already, or go up from where the counting started, so the answer is the smallest, the middle or the biggest number about equally.
+  'tb-back': (rng) => { const a = randInt(rng, 8, 18); const start = a + (a <= 17 ? randInt(rng, 2, 3) : 2); const heard = oe1Range(a + 1, start).reverse(); const ups = [...heard, start + 1].filter((k) => k <= 20); const place = randInt(rng, 0, 2);
+    const others = place === 0 ? shuffle(rng, ups).slice(0, 2) : place === 1 ? [pick(rng, ups), a - randInt(rng, 1, 2)] : [a - 1, a - 2];
+    return qq4Ask(rng, { story: `Listen. Count back. ${oe1Run(heard.map(oe1Word))}`, printedStory: 'Count back.', prompt: 'What comes next?', answer: String(a), others: others.map(String), about: qq4Key(a),
+      explain: `${oe1Num(a)}. One fewer than ${oe1Word(a + 1)} is ${oe1Word(a)}.`,
+      note: (c) => { const w = Number(c); return { name: oe1Num(w), why: w < a ? 'goes too far back. Count back just one.' : w > start ? 'is going up. Counting back, each number is one fewer.' : 'was said already. Keep counting back.' }; } }); },
+  // To twenty and back: one more or one less than a written number. The wrong numbers are the number itself, one step the other way, two
+  // steps, and one of these numbers with its ten gone (five for fifteen, or four for fourteen), so its mark never points at the answer; the
+  // two-step one is left out twice as often, so that the answer stands in no one place among the four.
+  'tb-step': (rng) => { const d = pick(rng, [1, -1]); const n = d > 0 ? randInt(rng, 10, 19) : randInt(rng, 11, 20); const a = n + d; const said = d > 0 ? 'more' : 'less';
+    const bare = pick(rng, [a, n, n - d].map((w) => w - 10).filter((w) => w >= 1 && w <= 10)); const all = [...new Set([n, n - d, a + d, bare])].filter((w) => w >= 1 && w <= 20); const drop = pick(rng, [n, n - d, a + d, a + d, bare]); const others = all.length > 3 ? all.filter((w) => w !== drop) : all;
+    return qq4Ask(rng, { story: 'Look at this number.', prompt: `What is one ${said} than ${oe1Word(n)}?`, visual: { kind: 'letters', text: String(n) }, answer: String(a), others: others.map(String), about: qq4Key(a),
+      explain: d > 0 ? `${oe1Num(a)}. Put one more with ${oe1Word(n)}, and that makes ${oe1Word(a)}.` : `${oe1Num(a)}. Take one away from ${oe1Word(n)}, and ${oe1Word(a)} are left.`,
+      note: (c) => { const w = Number(c); return { name: oe1Num(w), why: w === n ? `is where we start. We want one ${said}.` : w === n - d ? `is one ${d > 0 ? 'less' : 'more'} than ${oe1Word(n)}. We want one ${said}.` : w === a + d ? `is two ${said} than ${oe1Word(n)}. We want just one ${said}.` : w === 10 ? `is much less than ${oe1Word(n)}. We want just one ${said}.` : 'has no full ten, and the ten stays.' }; } }); },
+  // To twenty and back: the same step with groups. The wrong groups are the same number, one step the other way, or two steps; half the time
+  // the two-step group is left out, so the answer is as often the biggest or smallest group as the middle one.
+  'tb-step-group': (rng) => { const d = pick(rng, [1, -1]); const n = d > 0 ? randInt(rng, 10, 19) : randInt(rng, 11, 20); const a = n + d; const said = d > 0 ? 'more' : 'fewer'; const back = n - d <= 20; const far = a + d <= 20;
+    const plans = [...(back ? [[n, n - d], [n, n - d]] : []), ...(far ? [[n, a + d]] : []), ...(far && back ? [[n - d, a + d]] : [])];
+    return qq4Ask(rng, { story: 'Look at this group.', prompt: `Which group has one ${said}?`, visual: { kind: 'teens', show: `frame.${n}` }, answer: qq4Tile(a), others: pick(rng, plans).map(qq4Tile), about: qq4Key(a),
+      explain: `The first group is ${qq4Parts(n)}. One ${said} is ${qq4Parts(a)}, and that is ${oe1Word(a)}.`,
+      note: (c) => { const k = qq4TileCount(c); return { name: 'This group', why: k === n ? `has the same number, not one ${said}.` : k === n - d ? `has one ${d > 0 ? 'fewer' : 'more'}, not one ${said}.` : `has two ${said}, not just one ${said}.` }; } }); },
+  // To twenty and back: which written number is bigger, or smaller? The numbers are never said. Half the pairs look the other way round by
+  // their last marks (QQ4_TRICKY), and half are two numbers from eleven to nineteen.
+  'tb-bigger': (rng) => { const [s, b] = pick(rng, rng() < 0.5 ? QQ4_TRICKY : QQ4_TEENS); const big = rng() < 0.5; const answer = big ? b : s; const w = big ? s : b;
+    const why = s < 10 ? (big ? 'has no full ten, and the other number has one.' : 'has a full ten, and the other number has none.') : b === 20 ? (big ? `is ${qq4Parts(s)}, and the other number is two full tens.` : 'is two full tens, and the other number has just one.')
+      : big ? `is ${qq4Parts(s)}, and ${oe1Word(s - 10)} is less than ${oe1Word(b - 10)}.` : `is ${qq4Parts(b)}, and ${oe1Word(b - 10)} is more than ${oe1Word(s - 10)}.`;
+    return qq4Ask(rng, { prompt: `Which number is ${big ? 'bigger' : 'smaller'}?`, answer: `print:${answer}`, others: [`print:${w}`], about: qq4Key(answer), sideBySide: true,
+      explain: `${oe1Num(answer)} is ${big ? 'bigger' : 'smaller'} than ${oe1Word(w)}. ${qq4PairWhy(s, b)}`, note: () => ({ name: 'This number', why }) }); },
+  // To twenty and back: which of three groups has the most, or the fewest? They are two or more apart, and half the time one has no full ten.
+  'tb-most': (rng) => { const most = rng() < 0.5; const small = rng() < 0.5; let three;
+    do { three = [small ? randInt(rng, 5, 9) : randInt(rng, 11, 20), randInt(rng, 11, 20), randInt(rng, 11, 20)].sort((x, y) => x - y); } while (three[1] - three[0] < 2 || three[2] - three[1] < 2);
+    const answer = most ? three[2] : three[0]; const others = three.filter((k) => k !== answer);
+    return qq4Ask(rng, { prompt: `Which group has the ${most ? 'most' : 'fewest'}?`, answer: qq4Tile(answer), others: others.map(qq4Tile), about: qq4Key(answer),
+      explain: `This group has ${oe1Word(answer)}, and that is ${most ? 'more' : 'fewer'} than ${oe1Word(others[0])} or ${oe1Word(others[1])}.`,
+      note: (c) => { const k = qq4TileCount(c); return { name: 'This group', why: k < 10 ? `has only ${oe1Word(k)}, with no full ten. Another group has more.` : `is ${qq4Parts(k)}. Another group has ${most ? 'more' : 'fewer'}.` }; } }); },
+  // To twenty and back: yes or no, do a group in a frame and a group in rows have the same number? Half do, and the rest are one or two apart.
+  // Either one can be on top.
+  'tb-same': (rng) => { const yes = rng() < 0.5; const f = randInt(rng, 11, 20); const r = yes ? f : qq4Beside(rng, f, 11, 20); const two = [{ kind: 'teens', show: `frame.${f}` }, { kind: 'teens', show: `rows.${r}` }]; const [a, b] = rng() < 0.5 ? two : [two[1], two[0]];
+    return qq4Ask(rng, { prompt: 'Do these two groups have the same number?', visual: { kind: 'pair', stack: true, a, b }, answer: yes ? 'Yes' : 'No', others: [yes ? 'No' : 'Yes'], about: qq4Key(f),
+      explain: yes ? `Yes. Each group is ${qq4Parts(f)}, so they are equal.` : `No. One group is ${qq4Parts(f)}, and one is ${qq4Parts(r)}.`,
+      note: (c) => ({ name: c, why: yes ? `would mean one has more, but each group is ${qq4Parts(f)}.` : `would mean they are equal, but one is ${qq4Parts(f)} and one is ${qq4Parts(r)}.` }) }); },
+});
+
 // ---- Pass OE (engineer E2): the banks of pre-K 3's Quick look and pre-K 4's Quick look to six (PK3 and PK4 V.A.2, "instantly recognizes
 // the quantity of up to 3 [up to 6] objects without counting (subitizes) in organized and random arrangements"). In plain terms: every
 // quick-look question puts a small group under a cover with an eye on it (kind glance, drawn by OE2_GlanceCover in the screens); the child taps
@@ -58941,6 +59225,8 @@ export const DRAWN_WORDS = { word: ['cat'], 'sign~stop': ['STOP'], 'milk~carton'
 // Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
+  // Pass QQ: a group past ten by its parts, a full ten frame and 4 more, never by its number, which is what the question asks.
+  const teensSaid = qq4Said(raw); if (teensSaid) return teensSaid;
   // An end mark by its name (pass NK, End marks, and grade 1's Read the sentence), since a screen reader may read a lone mark as nothing.
   if (Object.prototype.hasOwnProperty.call(END4_MARKS, raw)) return 'the ' + END4_MARKS[raw];
   // Since pass NK (Small letters and End marks): a letter whose other size is among the choices, which are all letters, is said big or

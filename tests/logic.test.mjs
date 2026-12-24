@@ -11135,6 +11135,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // Hands and what they do, the steps that keep us clean, and the moments of a day (pass PP, engineer PC4), by pp10Of.
     else if (q.visual && q.visual.kind === 'handy') { if (!(typeof q.visual.show === 'string' && L.pp10Of(`handy:${q.visual.show}`))) problems.push('a hands or health picture the screen cannot draw'); }
     // A slide, a swing, a place in a school and what a child does there (pass PP, engineer PC5), by pp11Of.
+    // A group past ten, a group over its number, a few groups, the numbers to twenty, or a teen over its tens (pass QQ, engineer KC4): the look is
+    // one qq4Scene lays out, and one group draws as many dots as it says.
+    else if (q.visual && q.visual.kind === 'teens') { const sc = typeof q.visual.show === 'string' ? L.qq4Scene(q.visual.show) : null; const n = sc ? L.qq4Count(q.visual.show) : null; if (!sc || !(sc.dots.length || sc.texts.length) || (n !== null && sc.dots.length !== n)) problems.push('a group past ten the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'safely') { if (!(typeof q.visual.show === 'string' && L.pp11Of(`safely:${q.visual.show}`))) problems.push('a safety picture the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'craft') { if (!(typeof q.visual.show === 'string' && L.oo8Of(`craft:${q.visual.show}`))) problems.push('a building picture the screen cannot draw'); }
     // The weather (pass ON, engineer E2): a day's weather, a season, or a thing that goes with the weather, by on2Of.
@@ -18916,7 +18919,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const reset = L.makeResetEvent('2026-09-03T10:02:00.000Z');
   ok('course setting survives a progress reset', L.buildReport('T', [off, reset]).enabledCourseIds.length === 0);
   ok('report rows carry subject and course', L.buildReport('T', []).modules.every((m) => typeof m.subject === 'string' && typeof m.courseTitle === 'string'));
-  ok('kindergarten course exists, is read-aloud, and has sixteen modules', L.getCourse('counting-k') && L.getCourse('counting-k').readAloud === true && L.getCourse('counting-k').modules.length === 16);   // fourteen plus coins and picture graphs (pass KL)
+  ok('kindergarten course exists, is read-aloud, and has eighteen modules', L.getCourse('counting-k') && L.getCourse('counting-k').readAloud === true && L.getCourse('counting-k').modules.length === 18);   // fourteen plus coins and picture graphs (pass KL), Eleven to twenty and To twenty and back (pass QQ)
   ok('reading course exists in a second subject', L.getCourse('letters-k') && L.getCourse('letters-k').subject === 'Reading' && L.getCourse('letters-k').readAloud === true);
   // A group of dots beside a drawing takes its own count's frame (pass MY, round one's code check), and nothing else changes.
   { const d3 = { kind: 'dots', count: 3 };
@@ -20533,13 +20536,13 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const rep = L.buildReport('Sam R.', [att('count-to-5', '2026-09-01T10:00:00.000Z', 5)]);
   const text = L.summaryParagraph(rep);
   ok('the summary opens with the readable name', text.startsWith('Sam R. has mastered'));
-  ok('it counts every assigned course, not one grade at a time', text.includes('1 of 16 in Kindergarten math') && text.includes('in third grade math') && text.includes('pre-K 4 math') && text.includes('first grade math'));
+  ok('it counts every assigned course, not one grade at a time', text.includes('1 of 18 in Kindergarten math') && text.includes('in third grade math') && text.includes('pre-K 4 math') && text.includes('first grade math'));
   ok('grades are spoken the way a person would say them', text.includes('Kindergarten') && text.includes('third grade') && !text.includes('Grade 3'));
   ok('confidence is described in words, never as a raw score', /Confidence is strongest|ground to make up|steady across the board|not been enough practice/.test(text) && !/score of \d|\d out of 5/.test(text));
   ok('reflections are reported in a plain sentence', text.includes('No reflection questions have been answered yet'));
   const noneOn = L.buildReport('Sam', [L.makeCoursesEnabledEvent([], '2026-09-01T09:00:00.000Z')]);
   ok('a student with nothing switched on is told so plainly', L.summaryParagraph(noneOn).includes('no courses switched on yet'));
-  ok('the summary agrees with the report it came from', text.includes(`${rep.modules.filter((m) => m.courseId === 'counting-k' && m.mastered).length} of 16`));
+  ok('the summary agrees with the report it came from', text.includes(`${rep.modules.filter((m) => m.courseId === 'counting-k' && m.mastered).length} of 18`));
 })(); }
 
 // ---- 13. Course labels and the recommended list ----
@@ -20559,7 +20562,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('a module with no override uses the platform default', L.moduleRules('count-to-5').questions === L.CONFIG.CORE_QUESTIONS_PER_ATTEMPT && L.moduleRules('count-to-5').toMaster === L.CONFIG.MASTERY_MIN_CORRECT);
   ok('an unknown module still returns sensible rules', L.moduleRules('nope').questions === L.CONFIG.CORE_QUESTIONS_PER_ATTEMPT);
   const att = (moduleId, at, correct, total) => ({ type: 'attempt_completed', at, startedAt: at, moduleId, seed: 1, core: [], review: null, coreCorrect: correct, coreTotal: total || 5 });
-  const events = [att('count-to-5', '2026-09-01T10:00:00.000Z', 5), att('count-to-10', '2026-09-02T10:00:00.000Z', 5), att('tracing-numbers', '2026-09-02T10:30:00.000Z', 5), att('tracing-shapes', '2026-09-02T10:40:00.000Z', 5), att('one-more-one-less', '2026-09-02T11:00:00.000Z', 5), att('joining-and-taking-away', '2026-09-02T12:00:00.000Z', 5), att('comparing-numbers', '2026-09-02T13:00:00.000Z', 5), att('shapes', '2026-09-02T14:00:00.000Z', 5), att('counting-by-tens', '2026-09-02T15:00:00.000Z', 5), att('longer-and-heavier', '2026-09-02T16:00:00.000Z', 5), att('sorting', '2026-09-02T17:00:00.000Z', 5), att('solids', '2026-09-02T18:00:00.000Z', 5), att('making-ten', '2026-09-02T19:00:00.000Z', 5), att('more-and-fewer-10', '2026-09-02T19:30:00.000Z', 5), att('coins-k', '2026-09-02T19:30:00.000Z', 5), att('picture-graphs-k', '2026-09-02T19:30:00.000Z', 5), att('fraction-meaning', '2026-09-03T10:00:00.000Z', 2)];
+  const events = [att('count-to-5', '2026-09-01T10:00:00.000Z', 5), att('count-to-10', '2026-09-02T10:00:00.000Z', 5), att('tracing-numbers', '2026-09-02T10:30:00.000Z', 5), att('tracing-shapes', '2026-09-02T10:40:00.000Z', 5), att('one-more-one-less', '2026-09-02T11:00:00.000Z', 5), att('joining-and-taking-away', '2026-09-02T12:00:00.000Z', 5), att('comparing-numbers', '2026-09-02T13:00:00.000Z', 5), att('shapes', '2026-09-02T14:00:00.000Z', 5), att('counting-by-tens', '2026-09-02T15:00:00.000Z', 5), att('longer-and-heavier', '2026-09-02T16:00:00.000Z', 5), att('sorting', '2026-09-02T17:00:00.000Z', 5), att('solids', '2026-09-02T18:00:00.000Z', 5), att('making-ten', '2026-09-02T19:00:00.000Z', 5), att('more-and-fewer-10', '2026-09-02T19:30:00.000Z', 5), att('eleven-to-twenty', '2026-09-02T20:10:00.000Z', 5), att('to-twenty-and-back', '2026-09-02T20:20:00.000Z', 5), att('coins-k', '2026-09-02T19:30:00.000Z', 5), att('picture-graphs-k', '2026-09-02T19:30:00.000Z', 5), att('fraction-meaning', '2026-09-03T10:00:00.000Z', 2)];
   const tr = L.buildTranscript('S-1042', events);
   ok('a course with every module mastered is listed as completed', tr.completed.length === 1 && tr.completed[0].id === 'counting-k');
   ok('a course part way through is listed separately', tr.inProgress.length === 1 && tr.inProgress[0].id === 'fractions-intro');
@@ -20617,7 +20620,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('an untouched module says so plainly', L.moduleStory('Sam', [], 'count-to-10').includes('has not opened'));
   ok('a read-only module says nothing counts yet', L.moduleStory('Sam', [{ type: 'lesson_viewed', at: 't', moduleId: 'count-to-10' }], 'count-to-10').includes('has not practiced it yet'));
   ok('encouragement names what was mastered and what is next', L.encouragementFor(ev, 'count-to-5', true) === 'You have mastered **count to 5!** Way to go!\nNext up is **count to 10.**');
-  const wholeCourse = ['count-to-5', 'count-to-10', 'tracing-numbers', 'one-more-one-less', 'tracing-shapes', 'joining-and-taking-away', 'comparing-numbers', 'shapes', 'counting-by-tens', 'longer-and-heavier', 'sorting', 'solids', 'making-ten', 'more-and-fewer-10', 'coins-k', 'picture-graphs-k'].map((id, i) => att(id, `t${i}`, 5, 9000));
+  const wholeCourse = ['count-to-5', 'count-to-10', 'tracing-numbers', 'one-more-one-less', 'tracing-shapes', 'joining-and-taking-away', 'comparing-numbers', 'shapes', 'counting-by-tens', 'longer-and-heavier', 'sorting', 'solids', 'making-ten', 'more-and-fewer-10', 'eleven-to-twenty', 'to-twenty-and-back', 'coins-k', 'picture-graphs-k'].map((id, i) => att(id, `t${i}`, 5, 9000));
   ok('finishing a course points at the next course', L.encouragementFor(wholeCourse, 'making-ten', true).includes('Next we will learn about'));
   ok('a miss is met with encouragement, not a score', !L.encouragementFor(ev, 'count-to-5', false).includes('out of'));
 })(); }
@@ -35696,6 +35699,96 @@ const pp11tWhy = (q, why, over = {}) => { const c = Object.keys(q.whyNot)[0]; re
     minClaims: 220, echoBound: 0.05, children: { 'first button': [0.17, (q) => q.choices[0]], yes: [0.17, (q) => (isYn(q) ? 'Yes' : null)], 'always the safe way': [0.17, (q) => (/way$/.test(q.genId) ? T(q, ['walks', 'behind', 'sits', 'stops']) : null)], 'runs everywhere': [0.17, (q) => (isYn(q) ? (/^Can/.test(q.prompt) ? 'Yes' : 'No') : null)], 'runs nowhere': [0.17, (q) => (isYn(q) ? (/^Can/.test(q.prompt) ? 'No' : 'Yes') : null)],
       'knows the fire drill, never why': [0.44, (q) => (/fire alarm/.test(q.story || '') ? q.answer : null), (q) => (/(?:way|wrong)$/.test(q.genId) ? q.answer : null)] } });
   ok(`Safe all over school holds its rules (pass PP, engineer PC5): ${pp11tTell(r)}`, r.ok, r.detail);
+})(); }
+// ---- Pass QQ (engineer KC4): Eleven to twenty, and To twenty and back (kindergarten). In plain terms: every question's answer is worked out
+// again here from its own words and from the dots its picture draws, with a table of number words built in this block, never the lesson's;
+// every dot is counted and measured; every wrong tap's reason is read; every line of the lessons says the numbers it shows; and habits that
+// need no knowledge of the numbers (the smallest, the biggest, the number whose last mark matches, always the ten-frame) are played over two
+// thousand questions a bank. Each judge is proved on a planted mistake. The bounds marked TO MEASURE were set before the code could run.
+const QQ4T_UNDER = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+const QQ4T_STEMS = { 3: 'thir', 4: 'four', 5: 'fif', 6: 'six', 7: 'seven', 8: 'eigh', 9: 'nine' }; const QQ4T_TENS = { 2: 'twen', 3: 'thir', 4: 'for', 5: 'fif', 6: 'six', 7: 'seven', 8: 'eigh', 9: 'nine' };
+const qq4tWord = (n) => (n <= 12 ? QQ4T_UNDER[n] : n < 20 ? `${QQ4T_STEMS[n - 10]}teen` : `${QQ4T_TENS[n / 10]}ty`);
+const QQ4T_ALL = new Map([...Array.from({ length: 21 }, (_, i) => i), 30, 40, 50, 60, 70, 80, 90].map((n) => [qq4tWord(n), n]));
+const qq4tNums = (t) => (String(t || '').toLowerCase().match(/[a-z]+/g) || []).filter((w) => QQ4T_ALL.has(w)).map((w) => QQ4T_ALL.get(w));
+const qq4tDots = (show) => L.qq4Scene(show).dots.length;
+// What a choice stands for: a group's dots, a written number, or itself.
+const qq4tVal = (c) => (/^teens:/.test(c) ? qq4tDots(c.slice(6)) : /^print:/.test(c) ? Number(c.slice(6)) : /^\d+$/.test(c) ? Number(c) : null);
+// The answer to a question, worked out from what it says and shows; null when nothing, or more than one choice, fits.
+const qq4tAnswer = (q) => { const P = q.prompt; const S = q.story || ''; const v = q.visual; const vals = q.choices.map(qq4tVal); const one = (t) => { const f = q.choices.filter((c, i) => vals[i] === t); return f.length === 1 ? f[0] : null; }; const yes = (b) => (b ? 'Yes' : 'No'); let m;
+  const shown = v && v.kind === 'teens' ? qq4tDots(v.show) : v && v.kind === 'letters' ? Number(v.text) : null;
+  if (P === 'How many are there?') return one(shown);
+  if (P === 'Which group shows this number?') return one(shown);
+  if (P === 'How many more?') { const n = qq4tNums(S).filter((x) => x > 10); return n.length === 1 && (v.kind === 'letters' ? shown === n[0] : shown === 10) ? one(n[0] - 10) : null; }
+  if (P === 'What number do they make?') { const n = qq4tNums(S).filter((x) => x !== 10); return n.length === 1 && shown === 10 && /full ten/.test(S) ? one(10 + n[0]) : null; }
+  if ((m = /^Which number is ([a-z]+)\?$/.exec(P)) && QQ4T_ALL.has(m[1])) return one(QQ4T_ALL.get(m[1]));
+  if (P === 'Do they match?') return yes(qq4tDots(v.a.show) === Number(v.b.text));
+  if (P === 'What comes next?') { const n = qq4tNums(S.replace(/^Listen\. Count back\./, '')); return n.length >= 2 && n.every((x, i) => !i || x === n[i - 1] - 1) ? one(n[n.length - 1] - 1) : null; }
+  if ((m = /^What is one (more|less) than ([a-z]+)\?$/.exec(P))) { const n = QQ4T_ALL.get(m[2]); return shown === n ? one(n + (m[1] === 'more' ? 1 : -1)) : null; }
+  if ((m = /^Which group has one (more|fewer)\?$/.exec(P))) return one(shown + (m[1] === 'more' ? 1 : -1));
+  if ((m = /^Which (?:number is|group has the) (bigger|smaller|most|fewest)\?$/.exec(P))) return new Set(vals).size === vals.length ? one(/bigger|most/.test(m[1]) ? Math.max(...vals) : Math.min(...vals)) : null;
+  if (P === 'Do these two groups have the same number?') return yes(qq4tDots(v.a.show) === qq4tDots(v.b.show));
+  return null; };
+// A drawn look measured: as many dots as it says, none touching another or leaving the picture, and every dot of a full frame in a box.
+const qq4tDrawn = (show, sc = L.qq4Scene(show)) => { const bad = []; const say = L.qq4Count(show); if (say !== null && sc.dots.length !== say) bad.push(`${show} draws ${sc.dots.length}`);
+  sc.dots.forEach((d, i) => { if (d.x - d.r < 0 || d.y - d.r < 0 || d.x + d.r > sc.w || d.y + d.r > sc.h) bad.push(`${show} dot ${i} leaves the picture`); if (sc.dots.some((e, j) => j < i && Math.hypot(d.x - e.x, d.y - e.y) < d.r + e.r + 4)) bad.push(`${show} dot ${i} touches`); });
+  sc.texts.forEach((t) => { const half = t.text.length * t.size * 0.31; if (t.x - half < 0 || t.x + half > sc.w || t.y > sc.h || t.y - t.size * 0.75 < 0) bad.push(`${show} ${t.text} leaves the picture`); });
+  if (/^frame\.|^mark\./.test(show) && sc.dots.filter((d) => sc.cells.some((c) => d.x > c.x && d.x < c.x + c.s && d.y > c.y && d.y < c.y + c.s)).length !== (say === 20 ? 20 : Math.min(say, 10))) bad.push(`${show} boxes`);
+  return bad; };
+// Every look a lesson line shows, at any depth, and the numbers it shows: a line says each of them, or its ten and its loose ones. A line that
+// asks how many without saying it yet (the first line's spilled counters) is named in cfg.unsaid.
+const qq4tLooks = (v) => (!v ? [] : v.kind === 'pair' ? [...qq4tLooks(v.a), ...qq4tLooks(v.b)] : v.kind === 'teens' ? [v.show] : []);
+const qq4tShown = (show) => { const [look, ...parts] = show.split('.'); if (look === 'spread') return [Number(parts[0])]; if (look === 'twins') return parts.flatMap((k) => [10 + Number(k), 10 * Number(k)]); return parts.flatMap((p) => { const [a, b] = p.split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i); }); };
+const qq4tLines = (script, unsaid) => script.flatMap((l, i) => { if (unsaid.test(l.say)) return []; const said = qq4tNums(l.say); return qq4tLooks(l.show).flatMap(qq4tShown).filter((n) => !(said.includes(n) || (n > 10 && n < 20 && said.includes(10) && said.includes(n - 10)))).map((n) => `line ${i + 1} shows ${n} and does not say it`); });
+// The sums a line, a reason or an explanation says: ten and four make fourteen, fourteen is ten and four, sixteen is one more than fifteen.
+const qq4tSums = (t) => { const s = String(t).toLowerCase(); const W = `(${[...QQ4T_ALL.keys()].sort((a, b) => b.length - a.length).join('|')})`; const N = (w) => QQ4T_ALL.get(w); const bad = []; let n = 0; const read = (re, fits) => { for (const m of s.matchAll(new RegExp(`\\b${re.replace(/#/g, W)}\\b`, 'g'))) { n += 1; if (!fits(...m.slice(1).map(N))) bad.push(m[0]); } };
+  read('# and # makes? #', (a, b, c) => a + b === c); read('# is ten and #', (a, b) => a === 10 + b); read('ten and #, and that is #', (a, b) => b === 10 + a); read('# is one more than #', (a, b) => a === b + 1); read('# is one less than #', (a, b) => a === b - 1); read('one more than # is #', (a, b) => b === a + 1); read('one (?:less|fewer) than # is #', (a, b) => b === a - 1); read('# is bigger than #', (a, b) => a > b); read('# is smaller than #', (a, b) => a < b); read('# is more than #', (a, b) => a > b); read('# is less than #', (a, b) => a < b);
+  return { n, bad }; };
+// qq4tLesson(cfg): one lesson held whole; bad holds what each judge found, and plants whether each judge catches a planted mistake.
+const qq4tLesson = async (cfg) => { const mod = L.getModule(cfg.mod); const BANKS = mod.generators; const script = mod.lesson.script; const bad = {}; const plants = {}; const info = {}; const pct = (v) => Math.round(v * 1000) / 10;
+  const Q = Object.fromEntries(BANKS.map((g) => [g, Array.from({ length: 2000 }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }))])); const all = Object.values(Q).flat();
+  // Every answer worked out again, and near misses that give none.
+  bad.answers = all.filter((q) => qq4tAnswer(q) !== q.answer).slice(0, 4).map((q) => `${q.genId}: ${q.story || ''} ${q.prompt} ${JSON.stringify(q.visual)} ${q.choices.join(',')} said ${q.answer}`);
+  plants.answers = BANKS.every((g) => { const q = Q[g][0]; const other = q.choices.find((c) => c !== q.answer); return qq4tAnswer({ ...q, answer: other }) !== other; }) && cfg.nears.every((q) => qq4tAnswer(q) === null);
+  // Every wrong tap has a reason of 18 words or fewer with its name, that never says the answer's number and whose sums are true.
+  const reasonBad = (q) => q.choices.filter((c) => c !== q.answer).flatMap((c) => { const w = (q.whyNot || {})[c]; if (!w) return ['none']; const t = `${w.name} ${w.why}`; const v = qq4tVal(q.answer); return [...(t.split(/\s+/).length > 18 ? ['long'] : []), ...(/but (?:it|they) (?:is|are)\.$/.test(t) ? ['bare'] : []), ...(v !== null && v !== 10 && v > 1 && qq4tNums(t).includes(v) ? [`tells ${v}`] : []), ...qq4tSums(t).bad]; });
+  bad.reasons = all.filter((q) => reasonBad(q).length).slice(0, 5).map((q) => `${q.genId} ${reasonBad(q).join(' ')}: ${q.prompt} ${q.answer} ${JSON.stringify(q.whyNot)}`); const q0 = Q[BANKS[0]][0]; const c0 = q0.choices.find((c) => c !== q0.answer); const withWhy = (why) => ({ ...q0, whyNot: { ...q0.whyNot, [c0]: { name: 'It', why } } });
+  plants.reasons = reasonBad({ ...q0, whyNot: {} }).includes('none') && reasonBad(withWhy(`is not ${qq4tWord(qq4tVal(q0.answer))}.`)).length > 0 && reasonBad(withWhy('is ten and four, and that is fifteen.')).length > 0 && reasonBad(withWhy('goes on and on and on and on and on and on and on and on and on and on.')).includes('long');
+  // Every sum an explanation, a line or the lesson's text says is true.
+  const texts = [...script.map((l) => l.say), ...mod.lesson.paragraphs, mod.lesson.keyIdea, mod.lesson.example.caption, ...new Set(all.map((q) => q.explain))]; info.sums = texts.reduce((n, t) => n + qq4tSums(t).n, 0); bad.sums = texts.flatMap((t) => qq4tSums(t).bad); plants.sums = qq4tSums('Ten and four make fifteen.').bad.length === 1 && qq4tSums('Seven is less than four.').bad.length === 1 && info.sums > 20;
+  // Habits: one that needs no reading of the question is right no more often than its bound.
+  const at = (k) => (q) => { const s = [...q.choices].sort((a, b) => qq4tVal(a) - qq4tVal(b)); return [s[k < 0 ? s.length + k : k]]; }; const last = (c) => qq4tVal(c) % 10; const twin = (q) => q.choices.filter((c) => q.choices.some((d) => d !== c && last(d) === last(c))); const alone = (q) => { const t = twin(q); return q.choices.filter((c) => !t.includes(c)); };
+  const lastBig = (q) => { const m = Math.max(...q.choices.map(last)); return q.choices.filter((c) => last(c) === m); }; const startsOne = (q) => q.choices.filter((c) => qq4tVal(c) >= 10 && qq4tVal(c) < 20);
+  const HABITS = { smallest: at(0), 'second smallest': at(1), 'second biggest': at(-2), biggest: at(-1), 'a matching last mark': twin, 'no matching last mark': alone, 'the biggest last mark': lastBig, 'starts with a one': startsOne };
+  const right = (qs, pickOf) => qs.reduce((n, q) => { const p = pickOf(q); return n + (!p.length ? 1 / q.choices.length : p.includes(q.answer) ? 1 / p.length : 0); }, 0) / qs.length; const reads = [];
+  for (const g of BANKS) { const yn = Q[g][0].choices.includes('Yes'); if (yn) { const y = right(Q[g], () => ['Yes']); reads.push([g, 'always Yes', y, 0.55]); reads.push([g, 'always No', 1 - y, 0.55]); continue; } for (const [h, f] of Object.entries(HABITS)) reads.push([g, h, right(Q[g], f), (cfg.habitBound || {})[`${g} ${h}`] || 0.6]); }   // TO MEASURE
+  info.habits = BANKS.map((g) => { const top = reads.filter((r) => r[0] === g).sort((a, b) => b[2] - a[2])[0]; return `${g} ${top[1]} ${pct(top[2])}`; }).join(', '); bad.habits = reads.filter((r) => r[2] > r[3]).map((r) => `${r[0]} ${r[1]} ${pct(r[2])} of ${pct(r[3])}`); plants.habits = right(Q[BANKS[0]].map((q) => ({ ...q, answer: at(0)(q)[0] })), at(0)) > 0.99;
+  // Drawings: every look dealt or shown, measured, and its words for a screen reader never the token.
+  const looks = [...new Set([...all.flatMap((q) => [...qq4tLooks(q.visual), ...q.choices.filter((c) => /^teens:/.test(c)).map((c) => c.slice(6))]), ...script.flatMap((l) => qq4tLooks(l.show)), mod.lesson.example.show])]; info.looks = looks.length; bad.drawings = [...looks.flatMap((s) => qq4tDrawn(s)), ...looks.filter((s) => !L.describeChoice(`teens:${s}`) || /teens:|undefined|NaN/.test(L.describeChoice(`teens:${s}`)))]; const fr = L.qq4Scene('frame.14');
+  plants.drawings = qq4tDrawn('frame.14', { ...fr, dots: fr.dots.slice(1) }).length > 0 && qq4tDrawn('frame.14', { ...fr, dots: fr.dots.map((d, i) => (i === 1 ? fr.dots[0] : d)) }).some((x) => /touches/.test(x)) && qq4tDrawn('frame.14', { ...fr, w: 200 }).some((x) => /leaves/.test(x));
+  // Lines: 14 to 18, a picture on each, each number shown said, and every way a bank asks asked on a line.
+  bad.lines = [...qq4tLines(script, cfg.unsaid), ...(script.length >= 10 && script.length <= 18 && script.every((l) => l.show) ? [] : ['count or a bare line']), ...(/^Now you try\..*with your grown-up/.test(script[script.length - 1].say) ? [] : ['the turn'])]; plants.lines = qq4tLines([{ say: 'Here is fourteen.', show: { kind: 'teens', show: 'mark.15' } }], cfg.unsaid).length === 1;
+  const heard = script.map((l) => l.say).join(' '); const waysOff = (H) => cfg.ways.filter((w) => !w.test(H)).map(String); bad.ways = [...waysOff(heard), ...[...new Set(all.map((q) => q.prompt))].filter((p) => !cfg.ways.some((w) => w.test(p)) && !cfg.waysOf.some((w) => w.test(p)))]; plants.ways = waysOff('We count.').length === cfg.ways.length;
+  // The standards' words, whole; the plan's rows; the place; the painting and the coloring page, word for word in the ledger.
+  const TEKS = readFileSync(new URL('../docs/standards/tea-teks-math-k-5-7-8-2012.txt', import.meta.url), 'utf8'); const src = mod.sources.join(' '); const quoteOf = (code) => ((TEKS.split('\n').find((l) => l.startsWith(`${code}\t`)) || '\t?').split('\t')[1] || '').replace(/[;.]?(?: and)?\s*$/, ''); const citeBad = (t) => cfg.teks.filter((c) => !quoteOf(c) || !new RegExp(`\\b${c.replace('.', '\\.')}(?: in part)? \\(`).test(t) || !t.includes(quoteOf(c)));
+  const { CURRICULUM } = await import('../src/curriculum.mjs'); const plan = JSON.stringify(CURRICULUM); const rowHas = (c) => (plan.match(new RegExp(`\\{[^{}]*"${c.replace(/\./g, '\\.')}"[^{}]*\\}`, 'g')) || []).some((r) => r.includes(`"${cfg.mod}"`)); bad.standards = [...citeBad(src), ...[...cfg.teks, ...cfg.ccss].filter((c) => !rowHas(c)), ...cfg.ccss.filter((c) => !src.includes(c))]; plants.standards = citeBad(src.replace(quoteOf(cfg.teks[0]), 'count')).length === 1;
+  const course = L.getCourse('counting-k'); const { COLOR_PAGES } = await import('../src/stories.mjs'); const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8'); const pic = mod.lesson.pictures[0]; const page = COLOR_PAGES[cfg.mod] || []; const others = JSON.stringify(L.COURSES.filter((c) => ['PK3', 'PK4', 'K'].includes(c.grade)).flatMap((c) => c.modules).filter((m) => m.id !== cfg.mod).map((m) => m.lesson));
+  bad.place = [...(course.modules.filter((m) => m.order === cfg.order).length === 1 && mod.order === cfg.order && JSON.stringify(mod.requires) === JSON.stringify(cfg.requires) ? [] : ['order or requires']), ...(BANKS.length === 6 && new Set(BANKS).size === 6 ? [] : ['banks']), ...(L.moduleRules(cfg.mod).questions === 5 && L.moduleRules(cfg.mod).toMaster === 4 ? [] : ['round']), ...(pic.serial === cfg.paint && pic.step === 0 && LEDGER.includes(`| ${cfg.paint} | ${cfg.mod} | ${pic.alt} (check:`) ? [] : ['painting']), ...(page[0] === cfg.page && LEDGER.includes(`| ${cfg.page} | lesson-${cfg.mod} | ${page[1]} (check:`) ? [] : ['page']), ...(script[0].say.includes(cfg.name) && !new RegExp(`\\b${cfg.name}\\b`).test(others) ? [] : ['name'])];
+  // Rounds: five questions, and fifteen different ones in a triple dose.
+  const dose = Array.from({ length: 400 }, (_, i) => L.buildAttempt(cfg.mod, i + 1, [], { dose: 3 }).core); const plain = Array.from({ length: 400 }, (_, i) => L.buildAttempt(cfg.mod, i + 1, []).core); const repeats = (r) => new Set(r.map(L.questionKey)).size < r.length; bad.rounds = [...(dose.some((r) => r.length !== 15) ? ['a short triple dose'] : []), ...(dose.some(repeats) ? ['a repeat in a triple dose'] : []), ...(plain.some((r) => r.length !== 5) ? ['a short round'] : [])]; plants.rounds = repeats([...dose[0], dose[0][0]]);
+  info.questions = new Set(all.map(L.questionKey)).size; const badNow = Object.keys(bad).filter((k) => bad[k].length); const missed = Object.keys(plants).filter((k) => !plants[k]); return { ok: !badNow.length && !missed.length, info, detail: JSON.stringify({ bad: Object.fromEntries(badNow.map((k) => [k, bad[k].slice(0, 8)])), missed, info }) }; };
+const qq4tTell = (r) => `${r.info.questions} different questions, each answer worked out again from its words and its counted dots; ${r.info.looks} drawings measured; ${r.info.sums} sums said and true; every wrong tap's reason read; each bank's best habit ${r.info.habits}; no repeat in 400 triple doses`;
+{ await (async () => {
+  const V = (show) => ({ kind: 'teens', show }); const N = (n) => ({ kind: 'letters', text: String(n) }); const q = (story, prompt, visual, choices) => ({ story, prompt, visual, choices });
+  const r1 = await qq4tLesson({ mod: 'eleven-to-twenty', order: 7, requires: ['count-to-10'], name: 'Yuki', paint: 'P320', page: 'D439', teks: ['K.2A', 'K.2B', 'K.2C'], ccss: ['K.NBT.A.1', 'K.CC.A.3', 'K.CC.B.5'], unsaid: /^Yuki spilled/,
+    ways: [/How many are there\?/, /Which group shows this number\?/, /How many more\?/, /What number do they make\?/, /Which number is fourteen\?/, /Do they match\?/], waysOf: [/^Which number is [a-z]+\?$/],
+    nears: [q(null, 'How many are there?', V('frame.14'), ['13', '15', '4']), q('Look at this number.', 'Which group shows this number?', N(14), ['teens:frame.4', 'teens:frame.15']), q('This number is sixteen. Ten and some more make it.', 'How many more?', N(15), ['6', '5']), q('Here is a full ten, and six more are coming.', 'What number do they make?', V('frame.9'), ['16', '15']), q(null, 'Which number is thirteen?', null, ['print:30', 'print:14'])] });
+  ok(`Eleven to twenty holds its rules (pass QQ, engineer KC4): ${qq4tTell(r1)}`, r1.ok, r1.detail);
+  const r2 = await qq4tLesson({ mod: 'to-twenty-and-back', order: 8, requires: ['eleven-to-twenty', 'one-more-one-less'], name: 'Rocco', paint: 'P321', page: 'D440', teks: ['K.2A', 'K.2F', 'K.2G', 'K.2H'], ccss: ['K.CC.A.2', 'K.CC.B.4', 'K.CC.C.6'], unsaid: /^$/,
+    ways: [/What comes next\?/, /What is one more than fourteen\?/, /What is one less than fourteen\?/, /Which group has one more\?/, /Which group has one fewer\?/, /Which number is bigger, /, /Which number is smaller, /, /Which group has the most\?/, /Which group has the fewest\?/, /Do these two groups have the same number\?/],
+    waysOf: [/^What is one (?:more|less) than [a-z]+\?$/, /^Which number is (?:bigger|smaller)\?$/],
+    // A longer number is the bigger one of nine and twelve by right, so the habit read is the last mark's, which half the pairs mislead.
+    nears: [q('Listen. Count back. Fourteen, twelve, thirteen.', 'What comes next?', null, ['12', '11']), q('Look at this number.', 'What is one more than fourteen?', N(15), ['15', '16']), q('Look at this group.', 'Which group has one more?', V('frame.14'), ['teens:frame.16', 'teens:frame.13']), q(null, 'Which number is bigger?', null, ['print:14', 'print:14']), q(null, 'Which number is best?', null, ['print:14', 'print:15'])] });
+  ok(`To twenty and back holds its rules (pass QQ, engineer KC4): ${qq4tTell(r2)}`, r2.ok, r2.detail);
 })(); }
 { await (async () => {
   // No wrong choice of the two safety lessons is one a child may fairly call right (fixer FR2, the second read's M1, S4, C9 and C19), by pp11tFair's

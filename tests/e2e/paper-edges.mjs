@@ -247,7 +247,8 @@ const readEdge = (page, b64, tiles) => page.evaluate(async ([png, tl]) => {
 // first half, then its second; a row's pictures from the left), the drawings it draws, each tagged for its shot.
 const papersIn = (page, scope) => page.evaluate((sc) => {
   for (const e of document.querySelectorAll('[data-edge-i]')) e.removeAttribute('data-edge-i');
-  const drawn = (el) => [...(el.matches('svg, img') ? [el] : []), ...el.querySelectorAll('svg, img')].filter((n) => !(n.parentElement && n.parentElement.closest('svg')));
+  const drawn = (el) => [...(el.matches('svg, img') ? [el] : []), ...el.querySelectorAll('svg, img')].filter((n) => !(n.parentElement && n.parentElement.closest('svg')))
+    .map((n) => n.closest('[data-tray="0"]') || n);   // an empty tray's own svg is blank and its rim is the drawing, so the whole tray is read (pass QQ, test fixer U1)
   const slot = (s) => { const out = []; for (const k of s.children) { if (k.matches('[data-step-badge], [data-replace-note]')) continue;
     if (k.matches('[data-stand-in]') || /scale/.test(k.style.transform || '')) out.push(...slot(k));
     else if (k.matches('[data-pair]')) for (const h of k.children) out.push(...(h.matches('svg') ? [drawn(h)] : slot(h)));

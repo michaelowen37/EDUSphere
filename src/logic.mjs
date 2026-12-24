@@ -60149,7 +60149,7 @@ export function qq4Scene(show) {
   // each to what it is for. Twenty's two has a line to each of its tens, and its zero has none, since there are no loose ones.
   // The picture is tall enough for the number's whole line of type, which the drawn pictures' words check reads (152 cut its foot by two).
   if (look === 'mark') { add(qq4Group(n, 0)); out.h = 156; const loose = n - 10; const wide = Math.min(loose, 5) * QQ4_STEP - 5;
-    out.texts.push({ x: 164, y: 142, size: 58, text: String(n)[0] }, { x: 200, y: 142, size: 58, text: String(n)[1] });
+    out.texts.push({ x: 162, y: 142, size: 58, text: String(n)[0] }, { x: 202, y: 142, size: 58, text: String(n)[1] });
     out.lines.push({ x1: 156, y1: 97, x2: 85, y2: 72 });
     if (n === 20) out.lines.push({ x1: 172, y1: 97, x2: QQ4_SIDE + 85, y2: 72 });
     else out.lines.push({ x1: 206, y1: 97, x2: QQ4_SIDE + wide / 2, y2: loose > 5 ? 72 : 37 }); }

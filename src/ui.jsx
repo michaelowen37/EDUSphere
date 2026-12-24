@@ -4586,7 +4586,7 @@ function OP4Civic({ show = '', size = 110, tile = false, paper = false }) {
 }
 // A child's artwork (pass PP, engineer PA2: My picture tells and Make it, then tell about it), drawn by the app from pp2Scene in logic.mjs. In
 // plain terms: Ginevra's crayon lines, dots and scribbles, three made-up creatures, and Umar's sun, boat, house and flower, each made in four
-// ways a child can tell apart by looking: wide brush lines and a drip for paint, bumpy edges with a white rim for torn paper, thin lines back
+// ways a child can tell apart by looking: wide brush lines and a drip for paint, torn edges with a white rim for torn paper, scribbly lines back
 // and forth for a crayon, and thumb marks for clay. All of it stands on the same white drawing paper in both themes, since a child draws on
 // paper, and the paper's outer edge is dark ink, or the light rim on a dark tile. The colors are four that read on white, and none of them
 // ever tells an answer: a question's own tiles share one crayon, or each wear their own color for no reason of the lesson's.

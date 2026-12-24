@@ -8042,6 +8042,63 @@ function PREK3_MODULES() { return [
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.C.2 (begins to recognize familiar places within their school environment.), in part, since the lesson names five places a school has, the playground, the block area, the book corner, the sink and the cubbies, says what is in each and what we do there, shows each in two schools, and asks the child which place is which, which place her teacher asks Umi to go to, where Umi goes for what she needs, what we do in a place and where we do it, where she went first and where she is now, and yes or no about a place, with a turn of the child\'s own to walk around a place the child knows with a grown-up, while recognizing the places of the child\'s own school, by walking through it, is the child\'s own, which the app cannot see (EARMARKS E12).'],
     generators: ['p3-school-which', 'p3-school-go', 'p3-school-do', 'p3-school-told', 'p3-school-yesno'],
   },
+  // Paint, clay and crayons (pass PP, engineer PA1; TEA's 2027 recommendations, PK3 VIII.A.1, "explores art materials through sensory
+  // experiences such as touching, molding, painting, and manipulating.", in part, with Head Start's P-SCI 1 at 36 to 48 months, in part; the
+  // lead's brief, engineer PA1's words). In plain terms: a child picks an art material by what it does under a hand. Paint is wet, so it
+  // spreads out wide, drips, and smears until it is dry; clay is soft, so it rolls into a ball and keeps the shape we press; a crayon is
+  // hard, so it makes a small line that is dry right away and shows the bumps of a leaf under the paper. What play dough builds is What can
+  // we build with?'s; mixing two colors, and lines and shapes as art, are later lessons'. No question asks which one has to dry, since clay
+  // left out dries too. Safety, on a line a child hears: paint and clay are for hands, never for mouths. Every answer is read from the PP1
+  // block (PP1_FACTS, PP1_MARKS, PP1_WANTS, PP1_NOW), never written per question, and each way its banks ask is modeled on a line with the
+  // answer next. The child's own touching, molding and painting, which the app cannot see, waits (EARMARKS E12), and the turn asks for it with
+  // a grown-up. Cosima and her dad, names no early-years course has, are in the painting, P295, on the first line. Line 17, the turn, shows no
+  // picture; every other line shows what it names, drawn by PP1Making (kind making) in src/ui.jsx.
+  {
+    id: 'paint-clay-and-crayons',
+    skill: 'Art',
+    order: 60,
+    requiresWhy: 'Paint, clay and crayons says what each one does under a hand in its own lines, so it needs no lesson first.',
+    title: 'Paint, clay and crayons',
+    tagline: 'What does each one do?',
+    lesson: {
+      paragraphs: ['We can make art with many things, and each one does something different under our hands.',
+        'Paint is wet. It spreads out wide, and it drips. It smears if we touch it too soon, so we wait until it is dry.',
+        'Clay is soft, like play dough. Our hands squeeze it, roll it into a ball, and press a shape into it, and the shape stays. Paint and clay are for hands, never for mouths.',
+        'A crayon is hard, like a stick. It makes a small line that is dry right away. Rub it on paper with a leaf underneath, and we see the bumps of the leaf.'],
+      keyIdea: 'Paint is wet and spreads out wide. Clay is soft and keeps the shape we press. A crayon is hard and makes a dry line.',
+      example: { kind: 'making', show: 'row.clay.hand', caption: 'Clay is soft, so it keeps the shape of a hand.' },
+      // P295 paints Cosima and her dad with all three on the table, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's
+      // drawing of the paint, the clay and the crayon shows.
+      pictures: [{ serial: 'P295', alt: 'A small girl with dark-brown hair in a high ponytail tied with a wide green ribbon and light olive skin in a marigold-yellow smock, sitting at a low kitchen table and looking at a wide bowl of blue paint, a big lump of blue clay on a tray and one big blue crayon on a sheet of plain paper, her dad sitting right beside her and holding the bowl steady with one hand, a man with curly dark-brown hair, a short dark-brown beard and light olive skin in a slate-gray shirt with rolled sleeves, both smiling', step: 0 }],
+      script: [
+        { say: 'Cosima and her dad make art today. They have paint, clay and a crayon! What will each one do?', show: { kind: 'making', show: 'row.paint.clay.crayon' } },
+        { say: 'This is paint, and paint is wet. Swish it with a big brush, and it spreads out wide! It is so wet that it drips and runs, too.', show: { kind: 'making', show: 'row.paint.stripe.drips' } },
+        { say: 'This is clay. It is soft to squeeze, like play dough. It is smooth now, but press a hand in, and the hand shape stays! Paint and clay are for hands, never for mouths.', show: { kind: 'making', show: 'row.clay.smooth.hand' } },
+        { say: 'Poke the clay with a finger, and it keeps the hole. Roll it in our hands, and it makes a round ball. Keep rolling, and it makes a long, long worm!', show: { kind: 'making', show: 'row.hole.ball.worm' } },
+        { say: 'This is a crayon. It is hard, like a stick, so we hold it and draw with it. It makes a small line, and the line is dry right away.', show: { kind: 'making', show: 'row.crayon.line' } },
+        { say: 'Here is a leaf, and its back has bumps. Put it under the paper, and rub the crayon over it. Look, these are the bumps of the leaf!', show: { kind: 'making', show: 'row.leaf.crayon.rub' } },
+        // The which kind, all nine of its ways of asking, over the three in another color.
+        { say: 'Which one spreads out wide? The paint! Which one is soft to squeeze? The clay! Which one is hard, like a stick? The crayon! Which one drips? The paint! The clay stays in a lump, so it does not drip.', show: { kind: 'making', show: 'row.paintb.clayb.crayonb' } },
+        { say: 'Which one keeps a hole when we poke it? The clay! Paint is wet, so a hole fills right up. Which one do we rub to show the bumps under the paper? The crayon! Paint covers the bumps up.', show: { kind: 'making', show: 'row.clayc.crayonc.paintc' } },
+        { say: 'Which one smears when we touch it too soon? The paint! Which one makes a dry line? The crayon! Which one rolls into a ball? The clay! It is for pressing and rolling. Paint runs off our hands, and a crayon keeps its own shape.', show: { kind: 'making', show: 'row.crayon.paint.clay' } },
+        // The made kind, two of its answers, each with its answer next.
+        { say: 'Cosima made this wide stripe. What did she use? The paint! It spread out wide. Cosima made this worm, too. What did she use? The clay! She rolled it into a long worm.', show: { kind: 'making', show: 'row.stripeb.wormb' } },
+        // The want kind.
+        { say: 'Cosima wants to cover her whole paper fast. Which one does she need? The paint! A crayon makes a small line, so that would take a long time. Now she wants to make a long worm she can pick up. Which one does she need? The clay!', show: { kind: 'making', show: 'row.clayb.paintb.crayonb' } },
+        // The now kind: what was done is told, and the line works out what it did.
+        { say: 'Listen. Cosima paints a sun. She touches it right away, while it is wet. Which picture shows the sun now? The smeared sun! Wet paint smears. If she waits until it is dry, it does not smear. A crayon sun does not smear, because its line is dry.', show: { kind: 'making', show: 'row.sun.smear' } },
+        { say: 'Listen. Cosima presses her hand into the clay. Then she takes her hand away. Which picture shows the clay now? The clay with the hand shape! If nothing touches the clay, it stays smooth.', show: { kind: 'making', show: 'row.hand.smooth' } },
+        { say: 'Listen. Cosima rolls a ball of clay. Then she presses it down hard. Which picture shows the ball now? The flat ball! If nothing presses it, the ball stays round.', show: { kind: 'making', show: 'row.ball.flat' } },
+        { say: 'Listen. Nothing is under the paper. Cosima rubs a crayon over it. Which picture shows the paper now? The paper with no bumps! With a leaf under it, we see the bumps.', show: { kind: 'making', show: 'row.rub.plain' } },
+        // The yes or no kind, its two ways.
+        { say: 'Is this soft to squeeze? Yes! Clay is soft. Is this hard, like a stick? No! Clay is not hard. Cosima made this worm. Did she use clay for this? Yes! She rolled clay into this worm. Did she use paint for this? No!', show: { kind: 'making', show: 'row.clayc.wormc' } },
+        { say: 'Now you try, with your grown-up right beside you. Pick paint, clay or a crayon. What does it do under your hand? Make something with it!', show: null },
+        { say: 'Paint spreads out wide, clay keeps the shape we press, and a crayon makes a dry line. We pick the one that does what we want!', show: { kind: 'making', show: 'row.stripec.handc.linec' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.1 (explores art materials through sensory experiences such as touching, molding, painting, and manipulating.), in part, since the lesson teaches what three art materials do under a hand, paint, which is wet, spreads out wide, drips, and smears until it is dry, clay, which is soft, rolls into a ball and keeps a hole and a hand shape, and a crayon, which is hard, makes a small dry line and shows the bumps of a leaf under the paper, and asks the child which one does a thing, what made a mark or a shape, which one someone needs for what she wants to make, what a painting, a piece of clay or a rubbing looks like after something is done to it, and yes or no about each, each told by a tap, with a turn of the child\'s own to make something with one of them with a grown-up, while the child\'s own touching, molding, painting and manipulating of real art materials, which the app cannot see, waits (EARMARKS E12), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 36 to 48 month progression reads "Uses the five senses to observe objects, materials, organisms, and events. Provides simple verbal or signed descriptions. With adult support, represents observable phenomena, such as draws a picture.", in part, since the lesson observes, by sight, three materials and what happens to each when a hand touches, presses or rubs it, while the other senses, the descriptions, which are the child\'s own talk, and the drawing wait (EARMARKS E12).'],
+    generators: ['p3-mats-which', 'p3-mats-made', 'p3-mats-want', 'p3-mats-now', 'p3-mats-yesno'],
+  },
   // Count to ten (pass OE, engineer E1, PK3 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In plain
   // terms: counting by rote is saying the numbers in order from memory, starting with one, each number its own word (P-MATH 1's 36 to 48
   // month progression), the same order every time (the stable-order principle, Ian Thompson's The principal counting principles). The
@@ -13411,6 +13468,64 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VII.D.3 (engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.), in part, since the lesson says what a vote is, that each friend gets one vote, that the one with more votes wins, that everyone goes with it and that the other one can have a turn another day, over a class\'s votes on a book, a game and a snack, and asks the child which one won, how many votes each one got, what the class does after, which vote is fair, and yes or no, with a turn of the child\'s own to hold a vote with a grown-up, while the voting itself is a group\'s own, which the app cannot see (EARMARKS E13).'],
     generators: ['p4-vote-won', 'p4-vote-count', 'p4-vote-after', 'p4-vote-fair', 'p4-vote-yesno'],
+  },
+  // Art from many things (pass PP, engineer PA1; TEA's 2027 recommendations, PK4 VIII.A.1, "uses a variety of art materials such as paint,
+  // clay, collage, drawing tools and loose parts for sensory experiences, fine motor development, and exploration.", in part, with Head
+  // Start's P-SCI 1 at 48 to 60 months, in part; the lead's brief, engineer PA1's words). In plain terms: what is glued stays, and what is
+  // only laid down is loose, so it can move and change, which lets a child try an idea before keeping it. A collage is a picture made of
+  // glued pieces; loose parts are big things laid down and moved again; a tool's tip makes its line thin or thick; and one picture can be
+  // made of many things, each known by what we see on it. It follows pre-K 3's Paint, clay and crayons, whose clay this lesson leaves there
+  // and names in the citation, and agrees with Tools to build with (glue holds things together). Safety, on the lines a child hears: a
+  // grown-up hands out the glue, glue and paint are never for mouths, paper is torn by hand, with no scissors, and every loose part is big.
+  // Every answer is read from the PP1 block (PP1_THINGS, PP1_KEEPS, PP1_TOOLS, PP1_PICS), never written per question, and each way its banks ask is
+  // modeled with the answer next. The child's own using of real materials, which the app cannot see, waits (EARMARKS E13), and the turn asks
+  // for it with a grown-up. Farrukh and his aunt, names no early-years course has, are in the painting, P296, on the first line. Line 17, the
+  // turn, shows no picture; every other line shows what it names, drawn by PP1Making (kind making) in src/ui.jsx.
+  {
+    id: 'art-from-many-things',
+    skill: 'Art',
+    order: 68,
+    requiresWhy: 'Art from many things says what glue does, what a loose thing does and what each tool makes in its own lines, so it needs no lesson first.',
+    title: 'Art from many things',
+    tagline: 'What stays, and what can move?',
+    lesson: {
+      paragraphs: ['We can make one picture out of many things, like torn paper, leaves, a scarf, cardboard and paint.',
+        'Glue holds a thing down. When the glue is dry, the thing stays. A picture made of glued pieces is called a collage.',
+        'A thing we lay down with no glue is loose, so it can move. Big leaves, blocks, scarves and cardboard shapes make good loose parts. We can try a new idea again and again.',
+        'Tools make different lines. A pencil has a thin tip, so its line is thin. A big crayon has a thick tip, so its line is thick.'],
+      keyIdea: 'What we glue stays. What we only lay down can move and change. One picture can use many things.',
+      example: { kind: 'making', show: 'row.shapehouse.shapeboat', caption: 'The shapes are loose, so a house can turn into a boat.' },
+      // P296 paints Farrukh and his aunt with the paper, the leaves, the paint and the scarf on the table, on the first line
+      // (docs/ART-REQUESTS.md). Until it is painted, the line's drawing of the four shows.
+      pictures: [{ serial: 'P296', alt: 'A small boy with glossy black hair in a soft wavy fringe over his forehead and golden-brown skin in a wine-red t-shirt, sitting at a low table and laying one big green leaf on a big sheet of white paper, his aunt sitting right beside him, a woman with long straight black hair tucked behind her ears and golden-brown skin in a powder-blue tunic, a few big pieces of torn blue paper, a wide bowl of yellow paint and a folded orange scarf on the table near them, both looking at the leaf and smiling', step: 0 }],
+      script: [
+        { say: 'Farrukh and his aunt have torn paper, a leaf, paint and a scarf. They want to make art with all of it! How will they do it?', show: { kind: 'making', show: 'row.torn.leaf.paint.scarf' } },
+        { say: 'Farrukh tears paper with his hands. Rip, rip! See the rough, torn edges? He glues the torn paper down, and it makes a cat. A picture made of glued pieces is called a collage.', show: { kind: 'making', show: 'row.torn.torncat' } },
+        { say: 'A grown-up hands out the glue, and Farrukh glues a leaf down. Glue holds the leaf. When the glue is dry, the leaf stays, so he can carry it home! Glue and paint are for paper, never for mouths.', show: { kind: 'making', show: 'row.gluing.leafon' } },
+        { say: 'Some things we just lay down, with no glue. They are loose, so they can move, and we call them loose parts! A leaf has a stem and lines, a scarf has soft folds, cardboard has straight, stiff edges, and a block has thick wood sides. We use big ones, never small ones.', show: { kind: 'making', show: 'row.leaf.scarf.card.block' } },
+        { say: 'Farrukh lays cardboard shapes down to make a house, with no glue. Then he moves the shapes, and look, they make a boat! We can try one idea, and then try another.', show: { kind: 'making', show: 'row.shapehouse.shapeboat' } },
+        // The glue kind: a thing glued and a thing loose, then the shapes.
+        { say: 'Listen. Farrukh glues a fish on his picture, and the glue dries. Then he holds the picture up. Which picture shows the fish now? The fish that stayed up! Glue holds the fish.', show: { kind: 'making', show: 'row.fishon.fishoff' } },
+        { say: 'Listen. Farrukh lays a star on his picture, with no glue. Then he holds the picture up. Which picture shows the star now? The star that slid down! No glue holds the star, and no glue holds this loose leaf, so they slide down.', show: { kind: 'making', show: 'row.staron.staroff.leafoff' } },
+        { say: 'Listen. Farrukh glues cardboard shapes down to make a house, and the glue dries. Then he pushes the shapes to make a boat. What do the shapes make now? The house! Glue holds the shapes, so they stay. A boat needs shapes that move.', show: { kind: 'making', show: 'row.shapeboat.shapehouse' } },
+        // The keep kind, both ways.
+        { say: 'Farrukh wants to hang his leaf picture on the wall. What should he do with the leaves? Glue them down! Then he wants to try the leaves in many new places. What should he do with the leaves? Lay them down, with no glue!', show: { kind: 'making', show: 'row.gluing.laying' } },
+        // The tools, and the two ways the tool kind asks.
+        { say: 'Tools make different lines. A pencil has a thin tip, so it makes a thin line. A big crayon has a thick tip, so it makes a thick line, like the trunk of a tree.', show: { kind: 'making', show: 'row.pencil.thin.bigcrayon.thick' } },
+        { say: 'Swish! A big brush is very wide, so it makes a very wide line. It covers a whole sky fast! Farrukh wants to draw thin whiskers on his cat. Which tool should he use? The pencil!', show: { kind: 'making', show: 'row.bigbrush.wide.pencil' } },
+        { say: 'Farrukh made this line. Which tool did he use? The big crayon! It has a thick tip, so it makes a thick line. The pencil has a thin tip.', show: { kind: 'making', show: 'row.thickb.bigcrayonb.pencilb' } },
+        // The part kind, one picture after another.
+        { say: 'Farrukh made this picture. What is the hill made of? The torn paper! The hill has rough, torn edges. The tree has a stem and lines, because it is a leaf. The sun has brush marks, because it is paint.', show: { kind: 'making', show: 'row.hillpic.paint' } },
+        { say: 'Here is a boat on the water. The boat is cardboard, with straight, stiff edges. The water is a scarf, with soft folds, and the cloud is torn paper. In the next one, the house is big blocks, and the road is a scarf. One picture can use many things!', show: { kind: 'making', show: 'row.seapic.townpic' } },
+        // The yes or no kind, its three ways.
+        { say: 'Farrukh laid the star on his picture, with no glue. Will it stay when he holds the picture up? No! No glue holds it. Will it slide down when he holds the picture up? Yes! The fish is glued, so it will not slide down.', show: { kind: 'making', show: 'row.star.fish' } },
+        { say: 'Look at the pencil. Does this make a thin line? Yes! Does this make a thick line? No! It has a thin tip. Now look at the bird. Is this made of leaves? Yes! The leaves have stems and lines. Is this made of torn paper? No!', show: { kind: 'making', show: 'row.pencilc.leafbird' } },
+        { say: 'Now you try, with your grown-up right beside you. Lay down some big leaves, blocks or torn paper, and make a picture. Move them, and try a new one! Do you want to keep it? Then your grown-up can help you glue the paper down.', show: null },
+        { say: 'What we glue down stays. What we lay down with no glue can move and change. Art can use so many things!', show: { kind: 'making', show: 'row.gluing.laying' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.1 (uses a variety of art materials such as paint, clay, collage, drawing tools and loose parts for sensory experiences, fine motor development, and exploration.), in part, since the lesson teaches that a collage is made of glued pieces and what is glued stays, that loose parts, big leaves, blocks, scarves and cardboard shapes laid down with no glue, can move and change, that a pencil makes a thin line, a big crayon a thick one and a big brush a very wide one, and that one picture can be made of paint, torn paper, leaves, cardboard, blocks and a scarf, and asks the child what happens to a thing glued or laid down, whether to glue a thing or lay it down, which tool made a line or should make one, what each part of a picture is made of, and yes or no about each, each told by a tap, with a turn of the child\'s own to lay big things down, move them and make a picture with a grown-up, while clay, which Paint, clay and crayons teaches at pre-K 3, is not in this lesson, and the child\'s own using of real art materials for sensory experiences, fine motor development and exploration, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes, by sight, what each part of a picture is made of by what shows on it, and what happens to a thing glued and a thing loose, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
+    generators: ['p4-many-glue', 'p4-many-keep', 'p4-many-tool', 'p4-many-part', 'p4-many-yesno'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -49116,6 +49231,175 @@ Object.assign(GENERATORS, {
   'p4-flag-which': (rng) => op4Which(rng), 'p4-flag-look': (rng) => op4Look(rng), 'p4-pledge-now': (rng) => op4Now(rng), 'p4-pledge-hand': (rng) => op4Hand(rng), 'p4-flag-yesno': (rng) => op4YesNo(rng, op4Pick(rng, OP4_YN_FLAG), OP4_FLAG_OTHERS),
   'p4-vote-won': (rng) => op4Won(rng), 'p4-vote-count': (rng) => op4Count(rng), 'p4-vote-after': (rng) => op4After(rng), 'p4-vote-fair': (rng) => op4Fair(rng), 'p4-vote-yesno': (rng) => op4YesNo(rng, op4VoteSet(rng), OP4_VOTE_OTHERS),
 });
+// ---- Art materials (pass PP, engineer PA1: Paint, clay and crayons, pre-K 3, and Art from many things, pre-K 4; TEA's 2027 recommendations,
+// VIII.A.1; the lead's brief, engineer PA1's words). In plain terms: at pre-K 3 a child picks an art material by what it does under a hand:
+// paint is wet, so it spreads, drips and smears until it is dry; clay is soft, so it rolls and keeps what we press; a crayon is hard, so it
+// makes a dry line and shows the bumps under the paper. At pre-K 4 what is glued stays, what is only laid down can still move, a tool's tip
+// makes its line thick or thin, and one picture can be made of many things. Every answer is read from the tables below, never written per
+// question, and every picture is laid out by pp1Scene, the screen only drawing what it lists. A token names a picture (making:hand):
+//   paint clay crayon                               the three materials
+//   stripe drips, worm hand, line rub               what each of the three made, two apiece, in that order
+//   hole ball flat smooth, plain leaf, sun smear     clay poked, round, pressed flat and smooth; a rubbing with nothing under it, a leaf; a
+//                                                   sun with no smear and one smeared
+//   torn scarf card block                           four more materials (leaf and paint are the others)
+//   gluing laying                                   a leaf with glue put under it, and one laid down by a hand with no glue
+//   fishon fishoff, leafon leafoff, staron staroff   a thing on a picture held up, and the same thing slid down; fish, star, the thing alone
+//   shapehouse shapeboat                            one set of four cardboard shapes laid two ways
+//   pencil bigcrayon bigbrush, thin thick wide       three tools, and the line each one makes
+//   hillpic seapic townpic                          three pictures, each made of three things; leafbird torncat, two things of one material
+//   row.paint.clay.crayon                            two to four of them side by side
+// A b or a c after a name (paintb, handc) is the same picture in another color. All the pictures of one question wear one color, so no color
+// ever tells what made a thing. Safety, in the words and the drawings: paint, clay and glue are never for mouths, a grown-up hands out the
+// glue, paper is torn by hand, and every loose thing is bigger than a child's hand.
+export const PP1_MATS = ['paint', 'clay', 'crayon'];
+const PP1_NAME = { paint: 'paint', clay: 'clay', crayon: 'crayon', stripe: 'wide stripe', drips: 'drips', worm: 'long worm', hand: 'clay with a hand shape in it', line: 'small line', rub: 'paper with the bumps of a leaf', hole: 'clay with a hole in it', ball: 'round ball', flat: 'flat ball', smooth: 'smooth clay', plain: 'paper with no bumps', leaf: 'leaf', sun: 'sun with no smear', smear: 'smeared sun',
+  torn: 'torn paper', scarf: 'scarf', card: 'cardboard', block: 'block', gluing: 'leaf with glue under it', laying: 'leaf laid down with no glue', fishon: 'fish that stayed up', fishoff: 'fish that slid down', leafon: 'leaf that stayed up', leafoff: 'leaf that slid down', staron: 'star that stayed up', staroff: 'star that slid down', fish: 'fish', star: 'star', shapehouse: 'house made of shapes', shapeboat: 'boat made of shapes',
+  pencil: 'pencil', bigcrayon: 'big crayon', bigbrush: 'big brush', thin: 'thin line', thick: 'thick line', wide: 'very wide line', hillpic: 'picture with a hill, a tree and a sun', seapic: 'picture with a boat, water and a cloud', townpic: 'picture with a house, a road and a tree', leafbird: 'bird made of leaves', torncat: 'cat made of torn paper' };
+// The pictures that come in three colors, and a token's own picture without its color.
+const PP1_COLORED = 'paint|clay|crayon|stripe|drips|worm|hand|line|rub|plain|pencil|bigcrayon|bigbrush|thin|thick|wide';
+const pp1Base = (t) => { const m = new RegExp(`^(${PP1_COLORED})[bc]$`).exec(String(t)); return m ? m[1] : t; };
+const pp1Own = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+// A token read: the pictures in it, or null for one the screen does not draw.
+export const pp1Read = (token) => { const parts = String(token).split('.'); const row = parts[0] === 'row'; const things = row ? parts.slice(1) : parts;
+  return things.every((t) => pp1Own(PP1_NAME, pp1Base(t))) && (row ? things.length >= 2 && things.length <= 4 : things.length === 1) ? things : null; };
+export const pp1Of = (c) => { const m = /^making:([a-z.]+)$/.exec(String(c)); return m && pp1Read(m[1]) ? m[1] : null; };
+// The box and where each picture's cell starts in it. A cell is square, and one of the three pictures made of many things is half as wide again.
+const pp1Wide = (t) => (/pic$/.test(t) ? 150 : 100);
+export const pp1Scene = (token) => { const ts = pp1Read(token); if (!ts) return null; let x = 0; const pieces = ts.map((what) => { const p = { what: pp1Base(what), color: pp1Base(what) === what ? 0 : 'abc'.indexOf(what.slice(-1)), x, w: pp1Wide(what) }; x += p.w + 10; return p; }); return { w: x - 10, h: 100, pieces }; };
+export const pp1Said = (c) => { const tok = pp1Of(c); if (!tok) return null; const all = pp1Read(tok).map((t) => `the ${PP1_NAME[pp1Base(t)]}`); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const PP1_HEARD = { stripe: 'stripe|spreads? out wide|spread out wide', drips: 'drips', worm: 'worm', hand: 'hand shape|shape', line: 'line', rub: 'bumps', hole: 'hole', ball: 'ball', flat: 'flat', smooth: 'smooth', plain: 'no bumps', leaf: 'leaf|leaves', sun: 'sun', smear: 'smeared', torn: 'torn|tears', card: 'cardboard', block: 'blocks?', gluing: 'glues?|glued', laying: 'lays?|laid', fishon: 'fish', fishoff: 'fish', leafon: 'leaf', leafoff: 'leaf', staron: 'star', staroff: 'star',
+  shapehouse: 'house', shapeboat: 'boat', bigcrayon: 'big crayon', bigbrush: 'big brush', thin: 'thin', thick: 'thick', wide: 'wide', hillpic: 'hill', seapic: 'boat', townpic: 'house', leafbird: 'bird', torncat: 'cat' };
+export const pp1Heard = (t) => pp1Own(PP1_HEARD, pp1Base(t)) || pp1Own(PP1_NAME, pp1Base(t));
+export const pp1Nouns = (v) => (v && typeof v.show === 'string' ? pp1Read(v.show) : null) || [];
+
+// The banks' shared parts. Every reason after a wrong tap says what the tapped one is like or does, in the lesson's own words, and never names
+// the answer.
+const pp1T = (t) => `making:${t}`;
+const pp1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const pp1The = (t) => pp1Cap(`the ${PP1_NAME[pp1Base(t)]}`);
+const pp1Look = (rng) => pick(rng, ['', 'b', 'c']);
+const pp1Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([t]) => t)].map(pp1T)) : yesNo(rng), answer: o.yes === undefined ? pp1T(o.answer) : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'making', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([t, why, name]) => [pp1T(t), { name: name || pp1The(t), why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// What each of the three materials does (pre-K 3): nine facts, three a material. ask is the question that asks for it, say its card, and not
+// why each of the other two does not fit. Clay left out in the air dries too, so no question asks which one has to dry: it asks which one
+// smears when we touch it too soon. A crayon's line is called small here, never thin, since pre-K 4 draws a thick line with a big crayon.
+export const PP1_FACTS = {
+  spread: { m: 'paint', ask: 'Which one spreads out wide?', say: 'Paint is wet, so it spreads out wide.', not: { clay: 'is soft, and it stays in a lump.', crayon: 'is hard, and it makes a small line.' } },
+  drip: { m: 'paint', ask: 'Which one drips?', say: 'Paint is wet, so it drips.', not: { clay: 'stays in a lump, and it does not drip.', crayon: 'is hard and dry, so it does not drip.' } },
+  smear: { m: 'paint', ask: 'Which one smears when we touch it too soon?', say: 'Wet paint smears, so we wait until it is dry.', not: { clay: 'is soft, and it keeps the shape we press.', crayon: 'makes a dry line, so it does not smear.' } },
+  hole: { m: 'clay', ask: 'Which one keeps a hole when we poke it?', say: 'Clay is soft, so the hole stays.', not: { paint: 'is wet, so a hole fills right up.', crayon: 'is hard, so a finger does not poke into it.' } },
+  ball: { m: 'clay', ask: 'Which one rolls into a ball?', say: 'Clay is soft, so our hands roll it into a ball.', not: { paint: 'is wet, and it runs off our hands.', crayon: 'is hard, so it keeps its own shape.' } },
+  soft: { m: 'clay', ask: 'Which one is soft to squeeze?', say: 'Clay is soft, so our hands squeeze it.', not: { paint: 'is wet, and it runs off our hands.', crayon: 'is hard, so it does not squeeze.' } },
+  dry: { m: 'crayon', ask: 'Which one makes a dry line?', say: 'A crayon makes a line that is dry right away.', not: { paint: 'is wet, so its line is wet too.', clay: 'is for pressing and rolling, not for a line.' } },
+  bumps: { m: 'crayon', ask: 'Which one do we rub to show the bumps under the paper?', say: 'A crayon is hard and dry, so it rubs over the bumps.', not: { paint: 'is wet, and it covers the bumps up.', clay: 'is for pressing and rolling, not for rubbing.' } },
+  hard: { m: 'crayon', ask: 'Which one is hard, like a stick?', say: 'A crayon is hard, so it does not squeeze.', not: { paint: 'is wet, not hard.', clay: 'is soft, not hard.' } },
+};
+const PP1_BY = Object.fromEntries(PP1_MATS.map((m) => [m, Object.keys(PP1_FACTS).filter((f) => PP1_FACTS[f].m === m)]));
+const PP1_P3 = ['which', 'made', 'want', 'now'];
+const pp1Fact = (me, f) => acrossBanks(me, ['yesno'], [f]);
+const pp1Rest = (m) => PP1_MATS.filter((x) => x !== m);
+// Which one drips? (pre-K 3) Three materials, all of one color; the material is picked first and then its fact, so each is right as often as
+// the others. Keyed by the fact, a key the next three banks share, so a round asks for one fact once.
+function pp1Which(rng) { const m = pick(rng, PP1_MATS); const f = pick(rng, PP1_BY[m]); const F = PP1_FACTS[f]; const L0 = pp1Look(rng);
+  return pp1Ask(rng, { prompt: F.ask, answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('which', f), explain: `${pp1The(m)}. ${F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, F.not[x]]) }); }
+// Cosima made this. What did she use? (pre-K 3) A mark or a thing above, and the three materials, all of one color. seen is what the picture
+// shows, which a yes or no's reason says too.
+// A hand pressed into clay is the hole fact, said of a hand.
+const PP1_HAND = { paint: 'is wet, so a hand shape fills right up.', crayon: 'is hard, so a hand does not press into it.' };
+export const PP1_MARKS = {
+  stripe: { m: 'paint', f: 'spread', say: 'It spread out wide.', seen: 'paint made this wide stripe' }, drips: { m: 'paint', f: 'drip', say: 'It is wet, so it drips.', seen: 'wet paint made these drips' },
+  worm: { m: 'clay', f: 'ball', say: 'She rolled it into a long worm.', seen: 'she rolled clay into this worm' }, hand: { m: 'clay', f: 'hole', say: 'It is soft, so it keeps the shape of her hand.', seen: 'soft clay keeps this hand shape', not: PP1_HAND },
+  line: { m: 'crayon', f: 'dry', say: 'It makes a small, dry line.', seen: 'a crayon made this small line', not: { paint: 'is wet, and it spreads out wide.' } }, rub: { m: 'crayon', f: 'bumps', say: 'She rubbed it over the bumps of a leaf.', seen: 'a crayon rubbed over these bumps' },
+};
+const pp1NotMark = (k, x) => (PP1_MARKS[k].not && PP1_MARKS[k].not[x]) || PP1_FACTS[PP1_MARKS[k].f].not[x];
+function pp1Made(rng) { const k = pick(rng, Object.keys(PP1_MARKS)); const M = PP1_MARKS[k]; const L0 = pp1Look(rng); const a = acrossBanks('made', ['yesno'], [M.f, `mark ${k}`]);
+  return pp1Ask(rng, { story: 'Cosima made this.', prompt: 'What did she use?', show: k + L0, answer: M.m + L0, key: `pp1 ${M.f}`, across: a, explain: `${pp1The(M.m)}. ${M.say}`, wrong: pp1Rest(M.m).map((x) => [x + L0, pp1NotMark(k, x)]) }); }
+// Cosima wants to cover her whole paper fast. Which one does she need? (pre-K 3) What she wants names what the material must do, never the material; its third and
+// fourth words, where a row has them, are its own card and its own reasons.
+export const PP1_WANTS = [['spread', 'cover her whole paper fast'], ['drip', 'make long drips run down her paper'], ['ball', 'roll a round ball'], ['ball', 'make a long worm she can pick up', 'Clay is soft, so our hands roll it into a worm.'], ['hole', 'press her hand in and keep its shape', 'Clay is soft, so it keeps the shape of a hand.', PP1_HAND], ['soft', 'squeeze something soft in her hands'], ['dry', 'make a line she can touch right away'], ['bumps', 'show the bumps of a leaf under her paper']];
+function pp1Want(rng) { const m = pick(rng, PP1_MATS); const [f, want, say, not] = pick(rng, PP1_WANTS.filter(([x]) => PP1_FACTS[x].m === m)); const F = PP1_FACTS[f]; const L0 = pp1Look(rng);
+  return pp1Ask(rng, { story: `Cosima wants to ${want}.`, prompt: 'Which one does she need?', answer: m + L0, key: `pp1 ${f}`, across: pp1Fact('want', f), explain: `${pp1The(m)}. ${say || F.say}`, wrong: pp1Rest(m).map((x) => [x + L0, (not || F.not)[x]]) }); }
+// Listen. Cosima paints a sun. She touches it right away, while it is wet. Which picture shows the sun now? (pre-K 3) Four things, two ends
+// apiece, and each end is right half the time; a story says what was done and never what it did.
+export const PP1_NOW = {
+  sun: { word: 'sun', ends: {
+    smear: [['smear', 'Cosima paints a sun. She touches it right away, while it is wet.', 'Wet paint smears when we touch it.', 'has no smear, and she touched wet paint.']],
+    sun: [['smear', 'Cosima paints a sun. She waits until it is dry, and then she touches it.', 'Dry paint does not smear.', 'is smeared, and dry paint does not smear.'], ['dry', 'Cosima draws a sun with a crayon. She touches it right away.', 'A crayon line is dry, so it does not smear.', 'is smeared, and a dry crayon line does not smear.']] } },
+  clay: { word: 'clay', ends: {
+    hand: [['hole', 'Cosima presses her hand into the clay. Then she takes her hand away.', 'Clay is soft, so it keeps the shape of her hand.', 'is smooth, and she pressed her hand into it.']],
+    smooth: [['hole', 'Cosima holds her hand over the clay, and she does not touch it.', 'Nothing pressed the clay, so it stays smooth.', 'has a hand shape in it, and she did not touch it.']] } },
+  paper: { word: 'paper', ends: {
+    rub: [['bumps', 'A leaf is under the paper. Cosima rubs a crayon over it.', 'The crayon shows the bumps of the leaf.', 'shows no bumps, and a leaf is under it.']],
+    plain: [['bumps', 'Nothing is under the paper. Cosima rubs a crayon over it.', 'Nothing is under the paper, so we see no bumps.', 'shows the bumps of a leaf, and nothing is under it.']] } },
+  ball: { word: 'ball', ends: {
+    flat: [['ball', 'Cosima rolls a ball of clay. Then she presses it down hard.', 'Clay is soft, so the ball is flat now.', 'is round, and she pressed it down hard.']],
+    ball: [['ball', 'Cosima rolls a ball of clay, and she does not press it.', 'Nothing pressed the ball, so it stays round.', 'is flat, and she did not press it.']] } },
+};
+function pp1Now(rng) { const k = pick(rng, Object.keys(PP1_NOW)); const N = PP1_NOW[k]; const [end, other] = shuffle(rng, Object.keys(N.ends)); const [f, told, say, why] = pick(rng, N.ends[end]);
+  return pp1Ask(rng, { story: `Listen. ${told}`, prompt: `Which picture shows the ${N.word} now?`, answer: end, key: `pp1 ${f}`, across: pp1Fact('now', f), explain: say, wrong: [[other, why, `This ${N.word}`]] }); }
+// Yes or no (pre-K 3), two kinds. What one does, seven times in ten: two materials and a fact of each, either one drawn and either fact asked. What a mark was made
+// with: two marks of two materials, either one drawn, either material asked. So every picture and every question is Yes half the time, and a
+// set steps aside whole when another bank has told of either.
+export const PP1_YN_SETS = [['paint', 'crayon', 'smear', 'dry'], ['paint', 'clay', 'drip', 'ball'], ['clay', 'crayon', 'soft', 'hard'], ['paint', 'clay', 'spread', 'hole'], ['paint', 'crayon', 'spread', 'bumps']];
+export const PP1_YN_MARKS = [['stripe', 'worm'], ['drips', 'rub'], ['line', 'hand'], ['stripe', 'line'], ['worm', 'rub'], ['drips', 'hand']];
+const PP1_YN = { smear: ['Does this smear when we touch it too soon?', 'smears', 'does not smear', 'wet paint smears'], dry: ['Does this make a dry line?', 'makes a dry line', 'does not make a dry line', 'a crayon line is dry right away'], drip: ['Does this drip?', 'drips', 'does not drip', 'paint is wet, and it runs'], ball: ['Does this roll into a ball?', 'rolls into a ball', 'does not roll into a ball', 'clay is soft, and our hands roll it'],
+  soft: ['Is this soft to squeeze?', 'is soft', 'is not soft', 'our hands squeeze clay'], hard: ['Is this hard, like a stick?', 'is hard', 'is not hard', 'a crayon does not squeeze'], spread: ['Does this spread out wide?', 'spreads out wide', 'does not spread out wide', 'paint is wet, and it runs'], hole: ['Does this keep a hole when we poke it?', 'keeps a hole', 'does not keep a hole', 'clay is soft'], bumps: ['Does this show the bumps under the paper?', 'shows the bumps', 'does not show the bumps', 'a crayon rubs over the bumps'] };
+const PP1_ONE = { paint: 'paint', clay: 'clay', crayon: 'a crayon' };
+function pp1YesNo3(rng) { const L0 = pp1Look(rng);
+  if (rng() < 0.7) { const [a, b, fa, fb] = pick(rng, PP1_YN_SETS); const t = rng() < 0.5 ? a : b; const f = rng() < 0.5 ? fa : fb; const F = PP1_FACTS[f]; const yes = F.m === t; const [ask, does, not, but] = PP1_YN[f];
+    return pp1Ask(rng, { prompt: ask, show: t + L0, yes, key: `pp1 yesno ${t} ${f}`, across: acrossBanks('yesno', PP1_P3, [f], [fa, fb]), explain: yes ? `Yes. ${F.say}` : `No. ${pp1The(t)} ${F.not[t]}`, why: yes ? `would mean this ${not}, but ${but}.` : `would mean this ${does}, but ${PP1_ONE[t]} ${F.not[t]}` }); }
+  const pr = pick(rng, PP1_YN_MARKS); const k = pick(rng, pr); const ask = PP1_MARKS[pick(rng, pr)].m; const M = PP1_MARKS[k]; const yes = M.m === ask;
+  return pp1Ask(rng, { story: 'Cosima made this.', prompt: `Did she use ${PP1_ONE[ask]} for this?`, show: k + L0, yes, key: `pp1 yesno mark ${k}`, across: acrossBanks('yesno', PP1_P3, [`mark ${k}`], pr.map((x) => `mark ${x}`)), explain: `${yes ? 'Yes' : 'No'}. ${pp1Cap(M.seen)}.`, why: `would mean she ${yes ? 'did not use' : 'used'} ${PP1_ONE[ask]}, but ${M.seen}.` }); }
+
+// Art from many things (pre-K 4). Listen. Farrukh glues a fish on his picture, and the glue dries. Then he holds the picture up. Which picture shows the
+// fish now? Three things and a house of shapes, each told glued and told loose, so either picture is right half the time. The two pictures
+// never show glue, so a child has to know what glue does. Keyed by the thing, which a yes or no about it asks for too.
+export const PP1_THINGS = ['fish', 'leaf', 'star'];
+function pp1Glue(rng) { const x = pick(rng, [...PP1_THINGS, 'shapes']); const glued = rng() < 0.5; const across = acrossBanks('now', ['yesno'], [`thing ${x}`]); const key = `pp1 thing ${x}`;
+  if (x === 'shapes') return pp1Ask(rng, { story: `Listen. Farrukh ${glued ? 'glues cardboard shapes down to make a house, and the glue dries.' : 'lays cardboard shapes down to make a house, with no glue.'} Then he pushes the shapes to make a boat.`, prompt: 'What do the shapes make now?', answer: glued ? 'shapehouse' : 'shapeboat', key, across, explain: glued ? 'The house. Glue holds the shapes, so they stay.' : 'The boat. No glue holds the shapes, so they move.',
+    wrong: [glued ? ['shapeboat', 'needs shapes that move, and glued shapes stay.', 'The boat'] : ['shapehouse', 'needs shapes that stay, and loose shapes move.', 'The house']] });
+  return pp1Ask(rng, { story: `Listen. Farrukh ${glued ? `glues a ${x} on his picture, and the glue dries.` : `lays a ${x} on his picture, with no glue.`} Then he holds the picture up.`, prompt: `Which picture shows the ${x} now?`, answer: x + (glued ? 'on' : 'off'), key, across, explain: glued ? `Glue holds the ${x}, so it stays.` : `No glue holds the ${x}, so it slides down.`,
+    wrong: [glued ? [`${x}off`, `slid down, and a glued ${x} stays.`, `This ${x}`] : [`${x}on`, `stayed up, and a loose ${x} slides down.`, `This ${x}`]] }); }
+// Farrukh wants to hang his leaf picture on the wall. What should he do with the leaves? Glue them, or lay them down with no glue: three things
+// he wants that need the leaves to stay, and three that need them to move. Keyed by what he wants.
+export const PP1_KEEPS = { stay: [['wall', 'to hang his leaf picture on the wall'], ['home', 'to carry his leaf picture home'], ['keep', 'to keep his leaf picture']], move: [['places', 'to try the leaves in many new places'], ['boat', 'to make a leaf house, and then a leaf boat'], ['again', 'to use the leaves in one picture, and then in another']] };
+function pp1Keep(rng) { const stay = rng() < 0.5; const [k, want] = pick(rng, PP1_KEEPS[stay ? 'stay' : 'move']);
+  return pp1Ask(rng, { story: `Farrukh wants ${want}.`, prompt: 'What should he do with the leaves?', answer: stay ? 'gluing' : 'laying', key: `pp1 want ${k}`, across: acrossBanks('want', ['yesno'], [`want ${k}`]), explain: stay ? 'Glue them down. Glued leaves stay.' : 'Lay them down with no glue. Loose leaves can move.',
+    wrong: [stay ? ['laying', 'makes them loose, so they slide and move.', 'Laying them down with no glue'] : ['gluing', 'makes them stay, so they do not move.', 'Gluing them']] }); }
+// Farrukh made this line. Which tool did he use? And: Farrukh wants to draw thin whiskers on his cat. Which tool should he use? Two tools at a time, always the
+// pencil and one bigger one, since a big crayon and a big brush could both make a thick line. All of one color.
+export const PP1_TOOLS = { pencil: ['thin', 'has a thin tip, so it makes a thin line.', ['draw thin whiskers on his cat', 'draw thin lines on his leaf']], bigcrayon: ['thick', 'has a thick tip, so it makes a thick line.', ['draw a thick trunk on his tree', 'draw a thick stem on his leaf']], bigbrush: ['wide', 'is very wide, so it makes a very wide line.', ['cover the whole big sky fast', 'make a very wide road']] };
+export const PP1_TOOL_PAIRS = [['pencil', 'bigcrayon'], ['pencil', 'bigbrush']];
+function pp1Tool(rng) { const pr = pick(rng, PP1_TOOL_PAIRS); const [t, x] = rng() < 0.5 ? pr : [pr[1], pr[0]]; const [mark, why, wants] = PP1_TOOLS[t]; const L0 = pp1Look(rng); const seen = rng() < 0.5; const i = rng() < 0.5 ? 0 : 1;
+  return pp1Ask(rng, { story: seen ? 'Farrukh made this line.' : `Farrukh wants to ${wants[i]}.`, prompt: seen ? 'Which tool did he use?' : 'Which tool should he use?', show: seen ? mark + L0 : null, answer: t + L0, key: `pp1 tool ${t}`, across: acrossBanks('tool', ['yesno'], [`tool ${t}`]), explain: `${pp1The(t)}. It ${why}`, wrong: [[x + L0, PP1_TOOLS[x][1]]] }); }
+// Farrukh made this picture. What is the hill made of? Three pictures, each made of three things, and its own three things to pick from, so the three tiles
+// never tell; each material is known by one thing we see on it. Keyed by the part, since two pictures have a tree.
+export const PP1_PICS = { hillpic: { hill: 'torn', tree: 'leaf', sun: 'paint' }, seapic: { boat: 'card', water: 'scarf', cloud: 'torn' }, townpic: { house: 'block', road: 'scarf', tree: 'leaf' } };
+const PP1_SIGN = { torn: 'rough, torn edges', leaf: 'a stem and lines', paint: 'brush marks', scarf: 'soft folds', card: 'straight, stiff edges', block: 'thick wood sides' };
+const PP1_OF = { torn: 'torn paper', leaf: 'a leaf', paint: 'paint', scarf: 'a scarf', card: 'cardboard', block: 'big blocks' };
+function pp1Part(rng) { const p = pick(rng, Object.keys(PP1_PICS)); const parts = PP1_PICS[p]; const part = pick(rng, Object.keys(parts)); const m = parts[part];
+  return pp1Ask(rng, { story: 'Farrukh made this picture.', prompt: `What is the ${part} made of?`, show: p, answer: m, key: `pp1 part ${part}`, across: acrossBanks('part', ['yesno'], [`of ${m}`]), explain: `${pp1The(m)}. The ${part} has ${PP1_SIGN[m]}.`, wrong: Object.values(parts).filter((x) => x !== m).map((x) => [x, `has ${PP1_SIGN[x]}, and the ${part} does not.`]) }); }
+// Yes or no (pre-K 4), three kinds: a thing glued or laid down, told and asked both ways (six in ten, since
+// what glue does is the lesson's first idea); a tool and the line it makes (two in ten); and what a thing is made of (two in ten). Every picture and every question is Yes half the time.
+export const PP1_FIGURES = { leafbird: 'leaf', torncat: 'torn', shapehouse: 'card' };
+const PP1_FIGURE_SAY = { leafbird: ['leaves', 'the leaves have stems and lines'], torncat: ['torn paper', 'the paper has rough, torn edges'], shapehouse: ['cardboard', 'the cardboard has straight, stiff edges'] };
+const PP1_LINE_ASK = { pencil: ['Does this make a thin line?', 'a thin line'], bigcrayon: ['Does this make a thick line?', 'a thick line'], bigbrush: ['Does this make a very wide line?', 'a very wide line'] };
+const PP1_P4 = ['now', 'want', 'tool', 'part'];
+function pp1YesNo4(rng) { const r = rng(); const heads = rng() < 0.5; const L0 = pp1Look(rng);
+  if (r < 0.6) { const x = pick(rng, PP1_THINGS); const glued = rng() < 0.5; const yes = glued === heads; const own = glued ? 'glue holds it' : 'no glue holds it';
+    return pp1Ask(rng, { story: glued ? `Farrukh glued the ${x} on his picture, and the glue is dry.` : `Farrukh laid the ${x} on his picture, with no glue.`, prompt: heads ? 'Will it stay when he holds the picture up?' : 'Will it slide down when he holds the picture up?', show: x, yes, key: `pp1 yesno ${x}`, across: acrossBanks('yesno', PP1_P4, [`thing ${x}`]),
+      explain: `${yes ? 'Yes' : 'No'}. ${pp1Cap(own)}, so it ${glued ? 'stays' : 'slides down'}.`, why: `would mean it ${heads ? (yes ? 'does not stay' : 'stays') : yes ? 'does not slide down' : 'slides down'}, but ${own}.` }); }
+  if (r < 0.8) { const pr = pick(rng, PP1_TOOL_PAIRS); const t = pick(rng, pr); const other = pr[0] === t ? pr[1] : pr[0]; const [ask, line] = PP1_LINE_ASK[heads ? t : other]; const [, tip] = PP1_TOOLS[t]; const it = `a ${PP1_NAME[t]}`;
+    return pp1Ask(rng, { prompt: ask, show: t + L0, yes: heads, key: `pp1 yesno ${t}`, across: acrossBanks('yesno', PP1_P4, [`tool ${t}`], pr.map((x) => `tool ${x}`)), explain: `${heads ? 'Yes' : 'No'}. ${pp1Cap(it)} ${tip}`, why: `would mean this ${heads ? 'does not make' : 'makes'} ${line}, but ${it} ${tip.replace(/, so .*$/, '.')}` }); }
+  const [t, other] = shuffle(rng, Object.keys(PP1_FIGURES)); const ask = heads ? t : other; const [, sign] = PP1_FIGURE_SAY[t];
+  return pp1Ask(rng, { prompt: `Is this made of ${PP1_FIGURE_SAY[ask][0]}?`, show: t, yes: heads, key: `pp1 yesno ${t}`, across: acrossBanks('yesno', PP1_P4, [`figure ${t}`]), explain: `${heads ? 'Yes' : 'No'}. ${pp1Cap(sign)}.`, why: `would mean this is ${heads ? 'not ' : ''}made of ${PP1_FIGURE_SAY[ask][0]}, but ${sign}.` }); }
+Object.assign(GENERATORS, {
+  'p3-mats-which': (rng) => pp1Which(rng), 'p3-mats-made': (rng) => pp1Made(rng), 'p3-mats-want': (rng) => pp1Want(rng), 'p3-mats-now': (rng) => pp1Now(rng), 'p3-mats-yesno': (rng) => pp1YesNo3(rng),
+  'p4-many-glue': (rng) => pp1Glue(rng), 'p4-many-keep': (rng) => pp1Keep(rng), 'p4-many-tool': (rng) => pp1Tool(rng), 'p4-many-part': (rng) => pp1Part(rng), 'p4-many-yesno': (rng) => pp1YesNo4(rng),
+});
 // ---- What we build with, and the tools that help (pass OO, engineer EB3: What can we build with?, pre-K 3, and Tools to build with, pre-K 4;
 // TEA's 2027 recommendations, VI.E.1; the lead's brief, engineer EB3's words). In plain terms: a block, a box, paper, play dough and a
 // blanket can each do something of their own (stack up tall, bend, change shape when we press), and so each one makes different things; and
@@ -55558,6 +55842,9 @@ export function describeChoice(choice, q = null) {
   // A thing to build with, a tool or a thing built (pass OO, engineer EB3: What can we build with? and Tools to build with), said as its
   // lines say it (oo8Said): the tower, the paintbrush, the wall bent over.
   const craftSaid = oo8Said(raw); if (craftSaid) return craftSaid;
+  // An art material, what it made, a thing glued or laid down, or a picture made of many things (pass PP, engineer PA1: Paint, clay and
+  // crayons and Art from many things), said as its lines say it (pp1Said): the clay, the smeared sun, the leaf that slid down.
+  const makingSaid = pp1Said(raw); if (makingSaid) return makingSaid;
   // A person, a picture of two people, or a family's food, music, clothes or day, in words (pass OO, engineer EC1).
   const folkSaid = op1Said(raw); if (folkSaid) return folkSaid;
   // A store, a thing bought or needed, a step of buying or a person in a service (pass OO, engineer EC2: At the store, What people need and

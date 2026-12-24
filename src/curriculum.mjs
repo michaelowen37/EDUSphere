@@ -477,7 +477,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water', 'care-for-the-outdoors', 'what-can-we-build-with'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water', 'care-for-the-outdoors', 'what-can-we-build-with', 'paint-clay-and-crayons'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals', 'tools-help-us-look'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
@@ -711,6 +711,9 @@ const PREK_TAUGHT = [
       // Pass OO (engineer EC3): Places at school, five places a school has and what we do in each, in part (recognizing the places of the
       // child's own school is the child's own, which the turn asks for with a grown-up; EARMARKS E12).
       { framework: 'TEKS', code: 'PK3.VII.C.2', text: 'Child begins to recognize familiar places within their school environment.', moduleIds: ['places-at-school'] },
+      // Pass PP (engineer PA1): VIII.A.1 at both ages, in part, by Paint, clay and crayons (what three art materials do under a hand) and Art from
+      // many things (what is glued stays, what is laid down can move), each read in docs/standards/tea-pk3 and tea-pk4-2027-recommended.txt.
+      { framework: 'TEKS', code: 'PK3.VIII.A.1', text: 'Child explores art materials through sensory experiences such as touching, molding, painting, and manipulating.', moduleIds: ['paint-clay-and-crayons'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -940,7 +943,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VI.A.3', text: 'Child makes predictions and conducts simple investigations with support.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try', 'plan-build-test'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us', 'tools-to-build-with'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us', 'tools-to-build-with', 'art-from-many-things'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier', 'the-right-science-tool', 'use-it-again'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).
@@ -994,6 +997,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VII.D.1', text: 'Child identifies the United States and Texas flag.', moduleIds: ['our-flags-and-our-promise'] },
       { framework: 'TEKS', code: 'PK4.VII.D.2', text: 'Child recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.', moduleIds: ['our-flags-and-our-promise'] },
       { framework: 'TEKS', code: 'PK4.VII.D.3', text: 'Child engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.', moduleIds: ['our-class-votes'] },
+      { framework: 'TEKS', code: 'PK4.VIII.A.1', text: 'Child uses a variety of art materials such as paint, clay, collage, drawing tools and loose parts for sensory experiences, fine motor development, and exploration.', moduleIds: ['art-from-many-things'] },   // pass PP (engineer PA1), in part
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

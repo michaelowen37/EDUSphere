@@ -8131,7 +8131,7 @@ function PREK3_MODULES() { return [
         { say: 'First, Ginevra jumped and jumped, and she hopped like a bunny. She says, My line goes up and down! Which picture is it? This one! It goes up, then down again, because she jumped and jumped.', show: { kind: 'made', show: 'jump.b' } },
         { say: 'Next, Ginevra ran around a big tree, and then she spun around and around. Does this line go round and round? Yes! It goes around in rings. Does this line go up and down? No, it goes round and round, because she spun around and around.', show: { kind: 'made', show: 'spin.b' } },
         { say: 'Ginevra went down the slide, and Grandma stood beside it and clapped. Then Ginevra rolled a ball down a hill. So she drew this line, and it goes all the way down.', show: { kind: 'made', show: 'slide.g' } },
-        { say: 'Then Ginevra went on the swing, and she held on with both hands. The swing went back and forth! When she got off, she waved to Grandma, and her hand went back and forth, too. Does this line go back and forth? Yes! It goes one way, then back again. Does this picture show something she did? Yes, she went on the swing!', show: { kind: 'made', show: 'swing.r' } },
+        { say: 'Then Ginevra went on the swing, and she held on with both hands. The swing went back and forth! When the swing stopped, she got off, and she waved to Grandma, and her hand went back and forth, too. Does this line go back and forth? Yes! It goes one way, then back again. Does this picture show something she did? Yes, she went on the swing!', show: { kind: 'made', show: 'swing.r' } },
         { say: 'Ginevra saw the rain fall in little drops, and one cold day she saw the snow fall in little bits. So she says, My picture is lots of little dots! It has dots, and it has no long line.', show: { kind: 'made', show: 'rain.p' } },
         { say: 'Listen. Ginevra waved to Grandma. She says, My line goes back and forth! Which picture is it? One line goes up and down, not back and forth, and one picture is lots of little dots. The line that goes back and forth is the one!', show: { kind: 'made', show: 'jump.g+swing.g+rain.g' } },
         // The one who made it tells us what it is. Beside each scribble stand the thing it looks like and the thing she calls it, the very
@@ -8157,8 +8157,8 @@ function PREK3_MODULES() { return [
   },
   // Look at our friends' art (pass PP, engineer PA3; TEA's 2027 recommendations, PK3 VIII.A.3, in part). In plain terms: how to look at a
   // picture somebody else made. The eyes start on one side and go slowly to the other, so they find what they missed at first; a finger points
-  // near the art and never touches it; a thing that covers some of another was painted after it, so a child can see what the friend painted first
-  // and last (the lead's one more idea, round one); and a child says one thing he or she sees. The art is always a friend's, so no famous picture, holiday or
+  // near the art and never touches it; paint that covers some of another thing came after it, so a child can see what the friend painted first
+  // and last (the lead's one more idea, round one; said of paint alone, since a crayon or a marker does not cover, round two's S1); and a child says one thing he or she sees. The art is always a friend's, so no famous picture, holiday or
   // flag stands in it, and nobody's art is called good or bad. It leaves asking the artist to pre-K 4's Ask about the art, and what a picture
   // is about and how it makes us feel to kindergarten's What a picture says. The eight pictures and the eight things in them stand in the PP3
   // block (PP3_PICTURES, PP3_LAYERS, PP3_THINGS), and every answer is read from them. The child's own curiosity and attention, which the app cannot see,
@@ -8174,7 +8174,7 @@ function PREK3_MODULES() { return [
     lesson: {
       paragraphs: ['Art is something a person makes, like a painting or a drawing. When a friend makes art, we can look at it.',
         'Start on one side of the picture, and let your eyes go slowly to the other side. They will find things they missed at first!',
-        'Look closely, too. When one thing covers some of another, our friend painted the one on top last.',
+        'Look closely, too. When wet paint covers some of another thing, our friend painted the one on top last.',
         'Point near the art with one finger, and leave a space. A touch could smudge wet paint. Then say one thing you see.'],
       keyIdea: 'Look slowly from one side to the other, point near the art, and say one thing you see.',
       example: { kind: 'friendart', show: 'tree-house', caption: 'Start at the tree. Go slowly to the other side, and there is the house!' },
@@ -8191,9 +8191,9 @@ function PREK3_MODULES() { return [
         { say: 'Now listen. Thandi says, I see a boat and a fish! Which picture is she looking at? This picture has a boat and a fish. The first one has a sun and a boat, and no fish. The last one has a fish and a cat, and no boat.', show: { kind: 'friendart', show: 'row.sun-boat.boat-fish.fish-cat' } },
         { say: 'Thandi says, I see a house and a tree! Which picture is she looking at? This one, because it has a tree and a house. The other two have just one of them, a house next to a flower, and a cat next to a tree.', show: { kind: 'friendart', show: 'row.tree-house.house-flower.cat-tree' } },
         // The last kind: paint on top came last, asked both ways.
-        { say: 'Look closely! The cat covers some of this house. What did our friend paint last? The cat! It is on top, so our friend painted it last. What did our friend paint first? The house! It is covered a little, so our friend painted it first.', show: { kind: 'friendart', show: 'over-cat-house' } },
+        { say: 'Look closely! The cat\'s paint is on top of the house\'s paint. What did our friend paint last? The cat! Paint on top came last, so our friend painted the cat last. What did our friend paint first? The house! It is covered a little, so our friend painted it first.', show: { kind: 'friendart', show: 'over-cat-house' } },
         { say: 'Paint that is on top came last. This house is on top of a tree, this tree is on top of a kite, and this kite is on top of a cat. So we can see what our friend painted first, and what came next!', show: { kind: 'friendart', show: 'row.over-house-tree.over-tree-kite.over-kite-cat' } },
-        { say: 'Our friends drew these things. Say each one with me! A sun, a boat, a fish and a cat.', show: { kind: 'friendart', show: 'row.sun.boat.fish.cat' } },
+        { say: 'Our friends painted these things. Say each one with me! A sun, a boat, a fish and a cat.', show: { kind: 'friendart', show: 'row.sun.boat.fish.cat' } },
         { say: 'And here are a tree, a house, a flower and a kite.', show: { kind: 'friendart', show: 'row.tree.house.flower.kite' } },
         // The hand kind, each of its four ways of asking.
         { say: 'We can show what we see by pointing near the art. One finger points, and it stays a little way off, so there is a space.', show: { kind: 'friendart', show: 'row.point-sun-boat.point-fish-cat' } },
@@ -8207,7 +8207,7 @@ function PREK3_MODULES() { return [
         { say: 'Look slowly, point near the art, and say what you see. Our friends like it when we look at their art!', show: { kind: 'friendart', show: 'point-sun-boat' } },
       ],
     },
-    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.3 (exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.), in part, since the lesson teaches looking at a friend\'s picture slowly from one side to the other, seeing that what is on top was painted last, pointing near the art without touching it, and saying one thing we see, and asks the child what a friend painted first or last, what else is on the other side, which picture a friend is looking at, which hand points near the art and which one touches it, and yes or no about a picture and a hand, with a turn of the child\'s own to look at a picture someone made with a grown-up, point near it and say one thing in it, while the curiosity in a friend\'s art and the attention to it are the child\'s own, which the app cannot see (EARMARKS E12).'],
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) VIII.A.3 (exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.), in part, since the lesson teaches looking at a friend\'s picture slowly from one side to the other, seeing that paint on top came last, pointing near the art without touching it, and saying one thing we see, and asks the child what a friend painted first or last, what else is on the other side, which picture a friend is looking at, which hand points near the art and which one touches it, and yes or no about a picture and a hand, with a turn of the child\'s own to look at a picture someone made with a grown-up, point near it and say one thing in it, while the curiosity in a friend\'s art and the attention to it are the child\'s own, which the app cannot see (EARMARKS E12).'],
     generators: ['p3-ourart-which', 'p3-ourart-else', 'p3-ourart-last', 'p3-ourart-hand', 'p3-ourart-yesno'],
   },
   // Sing and shake (pass PP, engineer PB1; TEA's 2027 recommendations, PK3 VIII.B.1, in part; the lead's brief, engineer PB1's words). In
@@ -14287,7 +14287,7 @@ function PREK_MODULES() { return [
         // The place kind, on both sides of the wait.
         { say: 'Clap, tap, wait, shake. What comes right before the wait? The tap! What comes right after the wait? The shake, because we read from left to right.', show: { kind: 'music', show: 'row.ctws' } },
         // The next kind, a wait and a sound.
-        { say: 'Xiomara copies her teacher. The teacher\'s row is on top, and Xiomara\'s row is under it. What does she do next? The wait, because the teacher\'s third one is a wait!', show: { kind: 'music', show: 'gap.ccwc.2' } },
+        { say: 'Xiomara copies her teacher. The teacher\'s row is on top, and Xiomara\'s row is under it. What does she do next? The wait, because the teacher\'s second one is a wait!', show: { kind: 'music', show: 'gap.cwct.1' } },
         { say: 'What does she do next? The tap! The teacher\'s last one is a tap, so Xiomara taps at the end of her row.', show: { kind: 'music', show: 'gap.cwct.3' } },
         // The yes or no kind, both ways, each Yes and each No, over a copy that matches and one that does not yet.
         { say: 'Did Xiomara copy it? Yes! Both rows say clap, clap, wait, clap, so the two rows are the same. Is Xiomara\'s row different? No!', show: { kind: 'music', show: 'two.ccwc.ccwc' } },
@@ -14452,8 +14452,8 @@ function PREK_MODULES() { return [
         { say: 'Then Birgit wonders about a honey bee. Where does a bee get its food? From flowers! Where does a bee live? In a hive!', show: { kind: 'stage', show: 'row.beeeat.beeplace' } },
         // Together, and what to do when something is not right.
         { say: 'We stay together when a tablet is on. Is Birgit with her grown-up? Yes! Is Birgit by herself? No, Grandpa sits right beside her.', show: { kind: 'stage', show: 'tablet' } },
-        { say: 'Is Birgit by herself here? Yes! The tablet is on, and nobody is beside her. What does Birgit do now? She puts it down, and she goes to get Grandpa.', show: { kind: 'stage', show: 'alone' } },
-        { say: 'Birgit has a new question, and Grandpa is in the kitchen. What does Birgit do now? She goes to Grandpa, and she asks him.', show: { kind: 'stage', show: 'ask' } },
+        { say: 'Is Birgit by herself here? Yes! The tablet is on, and nobody is beside her. So she puts it down, and she goes to get Grandpa.', show: { kind: 'stage', show: 'alone' } },
+        { say: 'Birgit has a new question, and Grandpa is in the kitchen. What does Birgit do now? She goes to Grandpa, and she asks him. Grandpa finds the page, and it looks just right. What does Birgit do now? She and Grandpa read it together!', show: { kind: 'stage', show: 'row.ask.read' } },
         { say: 'Uh-oh, something looks wrong! This picture does not look right, and the page asks for Birgit\'s name. What does Birgit do now? She stops, and she tells Grandpa. He is glad she did!', show: { kind: 'stage', show: 'tell' } },
         { say: 'Now you try, with your grown-up right beside you. What do you wonder about? Ask your grown-up, and look it up together in a book or on their tablet. Look at the pictures, and listen to the words.', show: null },
         { say: 'Ask a grown-up, find the page together, and listen while they read. That is how we look it up!', show: { kind: 'stage', show: 'row.ask.find.read' } },
@@ -50596,7 +50596,7 @@ export const PP1_FACTS = {
   soft: { m: 'clay', ask: 'Which one is soft to squeeze?', say: 'Clay is soft, so our hands squeeze it.', not: { paint: 'is wet, and it runs off our hands.', crayon: 'does not squeeze in our hands.' } },
   dry: { m: 'crayon', ask: 'Which one makes a dry line?', say: 'A crayon makes a line that is dry right away.', not: { paint: 'is wet, so its line is wet too.', clay: 'is for pressing and rolling, not for a line.' } },
   bumps: { m: 'crayon', ask: 'Which one do we rub to show the bumps under the paper?', say: 'A crayon rubs over the bumps, so we see the bumps.', not: { paint: 'is wet, and it covers the bumps up.', clay: 'is for pressing and rolling, not for rubbing.' } },
-  hard: { m: 'crayon', ask: 'Which one is hard, like a stick?', say: 'A crayon is hard, so it does not squeeze.', not: { paint: 'is wet, not hard.', clay: 'squeezes in our hands, so it is not hard.' } },
+  hard: { m: 'crayon', ask: 'Which one is hard, like a stick?', say: 'A crayon is hard, so it does not squeeze.', not: { paint: 'is wet, not hard.', clay: 'keeps the shape we press, so it is not hard.' } },
 };
 const PP1_BY = Object.fromEntries(PP1_MATS.map((m) => [m, Object.keys(PP1_FACTS).filter((f) => PP1_FACTS[f].m === m)]));
 const PP1_P3 = ['which', 'made', 'want', 'now'];
@@ -52417,7 +52417,7 @@ const pp4One = (t) => { if (pp4Is(PP4_SCENES, t)) return { w: 100, h: 100, ...PP
   if (kind === 'row' && q === undefined) return { w: 400, h: 100, back: 'plain', row: true, pieces: pp4Boxes(beats, 0, 0) };
   const two = (under) => ({ w: 490, h: 206, back: 'plain', row: true, two: true, pieces: [{ what: 'who', who: 'teacherb', at: [44, 50] }, ...pp4Boxes(beats, 90, 0), { what: 'who', who: 'xiomara', at: [44, 156] }, ...under] });
   if (kind === 'two' && pp4Beats(q)) return two(pp4Boxes(pp4Beats(q), 90, 106));
-  return kind === 'gap' && /^[23]$/.test(String(q)) ? two(pp4Boxes(beats, 90, 106, Number(q))) : null; };
+  return kind === 'gap' && /^[123]$/.test(String(q)) ? two(pp4Boxes(beats, 90, 106, Number(q))) : null; };
 // A token laid out: one picture, two or three side by side, or two or three rows one under another; null for one the screen does not draw.
 export const pp4Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(pp4One); if (parts.length > 3 || cells.some((c) => !c)) return null; const rows = cells.filter((c) => c.row).length; if (rows && rows !== cells.length) return null;
   let at = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x: rows ? 0 : at, y: rows ? at : 0 }; at += rows ? c.h + 12 : c.w; return cell; });
@@ -52431,7 +52431,7 @@ const PP4_NAMED = { shaker: 'the shaker', drum: 'the drum', bell: 'the bell', vo
   clap: 'a clap', tap: 'a tap on a drum', shake: 'a shake of the shaker', wait: 'a wait with two open hands' };
 export const pp4Name = (t) => { const k = String(t).replace(/^([a-z]+)\.b$/, '$1'); if (pp4Is(PP4_NAMED, k)) return PP4_NAMED[k]; const [kind, p, q] = String(t).split('.'); const low = (x) => pp4Words(x).toLowerCase();
   if (!pp4Beats(p)) return undefined; if (kind === 'row') return `a row that says ${low(p)}`; if (kind === 'two') return `the teacher's row, ${low(p)}, and Xiomara's row, ${low(q)}`;
-  return kind === 'gap' ? `the teacher's row, ${low(p)}, and Xiomara's row, ${pp4Beats(p).slice(0, Number(q)).join(', ')}, with ${q === '3' ? 'one empty box' : 'two empty boxes'}` : undefined; };
+  return kind === 'gap' ? `the teacher's row, ${low(p)}, and Xiomara's row, ${pp4Beats(p).slice(0, Number(q)).join(', ')}, with ${{ 1: 'three empty boxes', 2: 'two empty boxes', 3: 'one empty box' }[q]}` : undefined; };
 export const pp4Said = (c) => { const tok = pp4Of(c); if (!tok) return null; const xs = tok.split('+').map(pp4Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
 const PP4_HEARD = { shaker: ['shak'], drum: ['drum'], bell: ['bell'], voice: ['sing'], 'play.shaker': ['shak'], 'play.drum': ['drum'], 'play.bell': ['bell'], 'play.voice': ['sing'], 'still.shaker': ['shaker'], 'still.drum': ['drum'], 'still.bell': ['bell'], 'still.voice': ['mouths?'], 'lead.go': ['teacher'], 'lead.stop': ['hand'], clap: ['clap'], tap: ['tap'], shake: ['shake'], wait: ['wait'] };
@@ -52504,11 +52504,13 @@ const PP4_SIDE = PP4_ROWS.flatMap((p) => [['before', -1], ['after', 1]].map(([si
 function pp4Place(rng) { const a = pick(rng, ['c', 't', 's']); const side = pick(rng, ['before', 'after']); const { p } = pick(rng, PP4_SIDE.filter((x) => x.a === a && x.side === side)); const A = PP4_DO[a]; const over = side === 'before' ? 'after' : 'before'; const there = p[p.indexOf('w') + (side === 'before' ? 1 : -1)];
   return pp4Ask(rng, { prompt: `What comes right ${side} the wait?`, show: `row.${p}`, answer: pp4T(A), key: `pp4 place ${p} ${side}`, across: pp4Beat('place', p), explain: `The ${A}. It comes right ${side} the wait.`,
     wrong: ['c', 't', 's'].filter((x) => x !== a).map((x) => [pp4T(PP4_DO[x]), `The ${PP4_DO[x]}`, x === there ? `comes right ${over} the wait, and we want what comes right ${side} it.` : p.includes(x) ? `comes ${pp4Spots(p, x)} in this row, and we want what comes right ${side} the wait.` : 'is not in this row at all.']) }); }
-// What does she do next? The teacher's row is whole above Xiomara's copy, its first two or three boxes done. The answer is picked first, a
-// clap, a tap, a shake or the wait, then a row and a place that have it, and two of the other three stand beside it, so each is right a third
-// of the times it stands. Keyed by the row and the place.
-const PP4_NEXT = PP4_ROWS.flatMap((p) => [2, 3].map((n) => ({ p, n, a: p[n] })));
-function pp4Next(rng) { const [a, ...rest] = shuffle(rng, Object.keys(PP4_DO)); const { p, n } = pick(rng, PP4_NEXT.filter((x) => x.a === a)); const A = PP4_DO[a]; const at = PP4_ORD[n];
+// What does she do next? The teacher's row is whole above Xiomara's copy, its first box or its first three done. The answer is picked first,
+// the clap, the tap or the wait a little oftener than the shake, then a row and a place that have it, and two of the other three stand beside
+// it, so each is right about a third of the times it stands. A row's last box is the answer about one time in four (round two's C3: it was more
+// than half, so a child who only looked at the end of the teacher's row passed): with one box done, a row that ends in the answer, or whose
+// last sound it is, is left out but for that share. The shake is second in no row, so it is always a last one. Keyed by the row and the place.
+const PP4_NEXT = PP4_ROWS.flatMap((p) => [1, 3].map((n) => ({ p, n, a: p[n], end: p[3] === p[n] }))).filter((x) => x.end || x.p.replace('w', '')[2] !== x.a);
+function pp4Next(rng) { const a = rng() < 0.2 ? 's' : pick(rng, ['c', 't', 'w']); const rest = shuffle(rng, Object.keys(PP4_DO).filter((x) => x !== a)); const end = a === 's' || rng() < 0.1; const { p, n } = pick(rng, PP4_NEXT.filter((x) => x.a === a && x.end === end)); const A = PP4_DO[a]; const at = PP4_ORD[n];
   return pp4Ask(rng, { look: 'Xiomara copies her teacher.', prompt: 'What does she do next?', show: `gap.${p}.${n}`, answer: pp4T(A), key: `pp4 next ${p} ${n}`, across: pp4Beat('next', p), explain: `A ${A}. The teacher's ${at} one is a ${A}.`,
     wrong: rest.slice(0, 2).map((x) => [pp4T(PP4_DO[x]), `The ${PP4_DO[x]}`, p.includes(x) ? `comes ${pp4Spots(p, x)} in the teacher's row, but we want the ${at} one.` : 'is not in the teacher\'s row at all.']) }); }
 // Did Xiomara copy it? Is Xiomara's row different? Two rows that are the same, or two with the same sounds and the wait in another place, so a
@@ -52696,7 +52698,7 @@ export const PP6_NOW = { read: ['Birgit and Grandpa find the page about bees. It
   ask: ['Birgit has a new question, and Grandpa is in the kitchen.', 'Birgit wonders about frogs, and Grandpa is in the garden.', 'Birgit wonders about whales, and Grandpa is in the next room.'] };
 const PP6_NOW_SAY = { read: 'The page looks right, so they look at it and read it together.', tell: 'She stops, and she tells Grandpa. He is glad she did.', ask: 'She goes to a grown-up and asks. Then they can look it up together.' };
 const PP6_NOW_NOT = { read: { tell: 'is for a page that looks right, and this one does not.', ask: 'comes later. Birgit and Grandpa are not together yet.' }, tell: { read: 'is for when something looks wrong, and this page looks right.' }, ask: { read: 'comes first, and Grandpa is already here.' } };
-const PP6_NOW_NAME = { read: 'Reading together', tell: 'Stopping to tell', ask: 'Asking a question' };
+const PP6_NOW_NAME = { read: 'Reading together', tell: 'Stopping to tell', ask: 'Going to ask Grandpa' };
 function pp6Stop4(rng) { const go = pick(rng, ['tell', 'ask']); const w = rng() < 0.5 ? 'read' : go; const x = w === 'read' ? go : 'read'; const s = pick(rng, PP6_NOW[w]);
   return pp6Ask(rng, { story: s, prompt: 'What does Birgit do now?', answer: w, key: `pp6 now ${s}`, across: acrossBanks('stop', ['next'], [`step ${w}`]), explain: PP6_NOW_SAY[w], wrong: [[x, PP6_NOW_NAME[x], PP6_NOW_NOT[x][w]]] }); }
 // Yes or no (pre-K 4, looking up), two kinds: whether a grown-up is with Birgit, and which question a page answers. Either one drawn and either

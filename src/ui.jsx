@@ -734,17 +734,21 @@ function ArrayPic({ rows, cols, size = 18, paper = false }) {
 // array does: the dark theme's green read 1.60 to 1 there; B.green reads 5.82. An answer tile keeps the live palette's green.
 function TensGroup({ count, size = 22, animate = false, animKey = 0, paper = false }) {
   const fill = C.mode === 'dark' && paper ? B.green : C.green;
-  const gap = 6; const frameW = size * 5 + gap * 4; const frameH = size * 2 + gap;
+  // Since pass QQ's screen read each ten sits in a thin rounded box, with room between the boxes: from four tens on the dots draw about nine
+  // pixels wide, and with 14 units between tens and 6 inside one a child saw a field of dots where the question counts the tens.
+  const gap = 6; const pad = 7; const apart = 10; const frameW = size * 5 + gap * 4 + pad * 2; const frameH = size * 2 + gap + pad * 2;
+  const edge = paper || C.mode !== 'dark' ? PAPER_GRAY : '#9CC7B0';
   const cols = Math.min(count, 5); const rows = Math.ceil(count / 5);
-  const w = cols * (frameW + 14) - 14; const h = rows * (frameH + 14) - 14;
+  const w = cols * (frameW + apart) - apart; const h = rows * (frameH + apart) - apart;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={Math.min(w, 300)} role="img" aria-label={`${count} tens`} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+    <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} width={Math.min(w, 316)} role="img" aria-label={`${count} tens`} style={{ display: 'block', margin: paper ? '0 auto' : 0, maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
       {Array.from({ length: count }).map((_, g) => {
-        const ox = (g % 5) * (frameW + 14); const oy = Math.floor(g / 5) * (frameH + 14);
+        const ox = (g % 5) * (frameW + apart); const oy = Math.floor(g / 5) * (frameH + apart);
         return (
-          <g key={`${animKey}-${g}`} className={animate ? 'edu-drift' : undefined} style={animate ? { animationDelay: `${g * 0.5}s`, transformBox: 'fill-box', transformOrigin: 'center' } : undefined}>
+          <g key={`${animKey}-${g}`} data-ten="" className={animate ? 'edu-drift' : undefined} style={animate ? { animationDelay: `${g * 0.5}s`, transformBox: 'fill-box', transformOrigin: 'center' } : undefined}>
+            <rect x={ox} y={oy} width={frameW} height={frameH} rx="12" fill="none" stroke={edge} strokeWidth="3" />
             {Array.from({ length: 10 }).map((__, i) => (
-              <rect key={i} x={ox + (i % 5) * (size + gap)} y={oy + Math.floor(i / 5) * (size + gap)} width={size} height={size} rx={size / 2} fill={fill} />
+              <rect key={i} x={ox + pad + (i % 5) * (size + gap)} y={oy + pad + Math.floor(i / 5) * (size + gap)} width={size} height={size} rx={size / 2} fill={fill} />
             ))}
           </g>
         );
@@ -1524,11 +1528,12 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
     globe: <g><rect x="40" y="86" width="20" height="4" rx="2" fill={dk ? '#A9B3AE' : '#6B716A'} /><path d="M50 86 L50 76" stroke={dk ? '#A9B3AE' : '#6B716A'} strokeWidth="4" /><path d="M72 20 Q92 44 74 70" fill="none" stroke={dk ? '#A9B3AE' : '#6B716A'} strokeWidth="4" strokeLinecap="round" /><circle cx="50" cy="46" r="30" fill="#8EC5EA" stroke="#2F66A8" strokeWidth="2.5" /><path d="M34 26 Q46 20 52 30 Q50 40 40 44 Q32 40 34 26 Z" fill="#6FAF7E" /><path d="M44 48 Q54 46 58 56 Q56 68 48 70 Q40 62 44 48 Z" fill="#6FAF7E" /><path d="M62 30 Q74 30 76 42 Q70 48 62 42 Z" fill="#B07838" /></g>,
     // The four coins (pass KL) drawn to one scale, so side by side they keep their true order of size: a dime (17.9 mm) is the
     // smallest, then a penny (19.1), a nickel (21.2) and a quarter (24.3). A dime and a quarter carry ridges (a reeded edge); a
-    // penny and a nickel are smooth. No faces or lettering, which the painting P43 supplies.
-    penny: <g><circle cx="50" cy="50" r="26" fill="#C8793F" stroke="#8E4F22" strokeWidth="3" /><circle cx="50" cy="50" r="19" fill="none" stroke="#A8602E" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#B86A34" stroke="#8E4F22" strokeWidth="2" /><ellipse cx="38" cy="34" rx="6" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-30 38 34)" /></g>,
-    nickel: <g><circle cx="50" cy="50" r="29" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="22" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="37" cy="33" rx="6" ry="3.5" fill="#fff" opacity="0.5" transform="rotate(-30 37 33)" /></g>,
-    dime: <g><circle cx="50" cy="50" r="24" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="24" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.4" /><circle cx="50" cy="50" r="17" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="6.5" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="40" cy="37" rx="5" ry="3" fill="#fff" opacity="0.5" transform="rotate(-30 40 37)" /></g>,
-    quarter: <g><circle cx="50" cy="50" r="34" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="34" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.6" /><circle cx="50" cy="50" r="26" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="9" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="34" cy="30" rx="7" ry="4" fill="#fff" opacity="0.5" transform="rotate(-30 34 30)" /></g>,
+    // penny and a nickel are smooth. No faces or lettering, which the painting P43 supplies. Since pass QQ's screen read all four
+    // draw a third larger, so the quarter fills its box: on a tile a dime was 33 pixels wide and a nickel 39, and their size is what tells them apart.
+    penny: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="26" fill="#C8793F" stroke="#8E4F22" strokeWidth="3" /><circle cx="50" cy="50" r="19" fill="none" stroke="#A8602E" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#B86A34" stroke="#8E4F22" strokeWidth="2" /><ellipse cx="38" cy="34" rx="6" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-30 38 34)" /></g>,
+    nickel: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="29" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="22" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="37" cy="33" rx="6" ry="3.5" fill="#fff" opacity="0.5" transform="rotate(-30 37 33)" /></g>,
+    dime: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="24" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="24" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.4" /><circle cx="50" cy="50" r="17" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="6.5" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="40" cy="37" rx="5" ry="3" fill="#fff" opacity="0.5" transform="rotate(-30 40 37)" /></g>,
+    quarter: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="34" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="34" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.6" /><circle cx="50" cy="50" r="26" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="9" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="34" cy="30" rx="7" ry="4" fill="#fff" opacity="0.5" transform="rotate(-30 34 30)" /></g>,
     wall: <g>{[[12, 36, 20], [36, 36, 28], [68, 36, 20], [12, 54, 28], [44, 54, 20], [68, 54, 20], [12, 72, 20], [36, 72, 28], [68, 72, 20]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height="15" rx="6" fill={i % 2 ? '#A5AAA0' : '#B9BFB9'} stroke="#6B716A" strokeWidth="2.5" />)}</g>,
     // The gravel's mound wears its stones' gray edge in the light theme (pass ND, EARMARKS A89): its pale fill read 1.4 to 1.8 to 1 on the
     // light tiles, and the edge reads 4.06 or better.

@@ -22014,13 +22014,13 @@ function TECHK_MODULES() { return [
     tagline: 'Patterns and loops',
     requires: ['first-next-then-last'],
     lesson: {
-      paragraphs: ['A pattern is something that repeats, like red, blue, red, blue. When you know the pattern, you can guess what comes next. After blue, red comes again.', 'A computer can repeat steps too. Instead of saying clap, clap, clap, clap, you can say clap four times. Saying a step again and again is called a loop.', 'A loop needs two things, what to do and how many times. Jump three times. Blink two times.', 'You can write steps for a toy robot the same way. Forward, forward, forward, turn is four steps. Forward three times, then turn, says the same thing in two.', 'A pattern helps you guess what comes next. A loop lets a few words do a lot of work.'],
+      paragraphs: ['A pattern is something that repeats, like red, blue, red, blue. When you know the pattern, you can guess what comes next. After blue, red comes again.', 'A computer can repeat steps too. Instead of saying clap, clap, clap, clap, you can say clap four times. Saying a step again and again is called a loop. A pattern is what you see or hear repeat. A loop is how you tell a computer to repeat.', 'A loop needs two things, what to do and how many times. Jump three times. Blink two times.', 'You can write steps for a toy robot the same way. Forward, forward, forward, turn is four steps. Forward three times, then turn, says the same thing in two.', 'A pattern helps you guess what comes next. A loop lets a few words do a lot of work.'],
       // Full standard (pass KC): a spoken script of its own, with the red and blue of its pattern shown.
       script: [
         { say: 'A pattern is something that repeats, like red, blue, red, blue. After blue, red comes again.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'swatch', colour: 'blue' } } },
         { say: 'When you know the pattern, you can guess what comes next.', show: null },
         { say: 'A computer can repeat steps too. Instead of clap, clap, clap, clap, you can say clap four times.', show: null },
-        { say: 'Saying a step again and again is called a loop. A loop needs two things, what to do and how many times.', show: { kind: 'flow', steps: ['clap four times', 'jump three times', 'blink two times'] } },
+        { say: 'Saying a step again and again is called a loop. A pattern is what you see or hear repeat. A loop is how you tell a computer to repeat. A loop needs two things, what to do and how many times.', show: { kind: 'flow', steps: ['clap four times', 'jump three times', 'blink two times'] } },
         { say: 'You can tell a toy robot to move forward three times and then turn. That is a loop, and it uses fewer words.', show: null },
       ],
       keyIdea: 'A pattern repeats. A loop says do it again, and how many times.',
@@ -22039,22 +22039,22 @@ function TECHK_MODULES() { return [
     tagline: 'Secret words and private things',
     requires: ['do-it-again'],
     lesson: {
-      paragraphs: ['A password is a secret word that opens your account. Keep it secret. Only a parent or a teacher may know it. When you are done, log off, so the next person cannot get in.', 'Some things are safe to share online, like your favorite color, a game you like or a pet. Some things are private and stay private, like your full name, your address, your school and your birthday.', 'Be kind online, just like at the park, because a real person is on the other side. If something online makes you feel bad, stop and tell a grown-up. Get help right away if someone online is mean to you or bullies you, asks you to keep a secret, asks where you live or what school you go to, or shows you something that makes you feel yucky, scared or unsafe. Stop, and tell a teacher, a parent or another trusted adult.', 'Secret password, private things private, kind words, and tell a grown-up.'],
+      paragraphs: ['A password is a secret word that opens your account. Keep it secret. Only a parent or a teacher may know it. When you are done, log off, so the next person cannot get in.', 'Ask a grown-up before you go online. Some things are safe to share there, like your favorite color, a game you like or a pet. Some things are private and stay private, like your full name, your address, your phone number, your school and your birthday.', 'Be kind online, just like at the park, because a real person is on the other side. If something online makes you feel bad, stop and tell a grown-up. Never go to meet someone you only know online. Get help right away if someone online is mean to you or bullies you, asks you to keep a secret, asks for a picture of you, asks where you live or what school you go to, asks to meet you, or shows you something that makes you feel yucky, scared or unsafe. Stop, and tell a teacher, a parent or another trusted adult.', 'Secret password, private things private, kind words, and tell a grown-up.'],
       // Full standard (pass KC): a spoken script of its own, one idea a line.
       script: [
         { say: 'A password is a secret word that opens your account. Keep it secret. Only a parent or a teacher may know it.', show: null },
         { say: 'When you are done, log off, so the next person cannot get into your account.', show: { kind: 'flow', steps: ['log in', 'play', 'log off'] } },
-        { say: 'Some things are safe to share online, like your favorite color, a game you like or a pet.', show: null },
-        { say: 'Some things are private and stay private, like your full name, your address, your school and your birthday.', show: null },
+        { say: 'Ask a grown-up before you go online. Some things are safe to share there, like your favorite color, a game you like or a pet.', show: null },
+        { say: 'Some things are private and stay private, like your full name, your address, your phone number, your school and your birthday.', show: null },
         { say: 'Be kind online, just like at the park, because a real person is on the other side.', show: null },
-        { say: 'If something online makes you feel bad, stop and tell a grown-up.', show: null },
+        { say: 'If something online makes you feel bad, stop and tell a grown-up. Never go to meet someone you only know online.', show: null },
         // Earmark E4, pass KP (health TEKS K.11): the situations that call for a grown-up, named one by one.
-        { say: 'Get help right away if someone online is mean to you or bullies you, asks you to keep a secret, asks where you live or what school you go to, or shows you something that makes you feel yucky, scared or unsafe. Stop, and tell a teacher, a parent or another trusted adult.', show: null },
+        { say: 'Get help right away if someone online is mean to you or bullies you, asks you to keep a secret, asks for a picture of you, asks where you live or what school you go to, asks to meet you, or shows you something that makes you feel yucky, scared or unsafe. Stop, and tell a teacher, a parent or another trusted adult.', show: null },
       ],
       keyIdea: 'Keep your password secret, keep private things private, be kind, and tell a grown-up.',
       example: { kind: 'flow', steps: ['log in', 'play', 'log off'], caption: 'Log in with your secret word, and log off when you are done.',
         another: ['A password is like the key to your house. You do not hand your key to a stranger, and you lock the door when you leave. Logging off is locking the door.',
-          { text: 'A favorite color, a favorite game and a pet are safe to share. Your full name, your address, your school and your birthday are private.', visual: { kind: 'flow', steps: ['color is safe', 'game is safe', 'address is private'] } },
+          { text: 'A favorite color, a favorite game and a pet are safe to share. Your full name, your address, your phone number, your school and your birthday are private.', visual: { kind: 'flow', steps: ['color is safe', 'game is safe', 'address is private'] } },
           "Kind online is the same as kind at the park, so if you would not say it to someone's face, do not type it."] },
     },
     sources: ['Aligned with Texas TEKS Health Education K.11 (identify situations when one should get help from a teacher, parent, or other trusted adult when made to feel bullied, uncomfortable, or unsafe in a digital or online environment), Technology Applications 126.1(c)(7)(A) (identify ways to keep a user account safe, including not sharing login information and logging off accounts and devices), 126.1(c)(7)(B) (identify and discuss what information is safe to share online such as hobbies and likes and dislikes and what information is unsafe such as identifying information) and 126.1(c)(5) in part (identify and demonstrate responsible behavior within a digital environment; this lesson teaches keeping a password secret, logging off, being kind and telling a grown-up, and leaves out demonstrating it online), and CSTA K-12 CS Standards 1A-IC-18, 1A-NI-04 and 1A-IC-17.'],
@@ -22129,7 +22129,7 @@ function TECHK_MODULES() { return [
       // such as space bar and backspace; (8)(C), opening an application and modifying, printing and saving digital artifacts;
       // (8)(D), ergonomically correct keyboarding and hand and body positions; (8)(A), applications, devices and online
       // learning environments). The eye break follows the twenty-twenty-twenty rule eye doctors give for screens.
-      paragraphs: ['A keyboard is full of keys, and each key does one job. The letter keys make letters, and the number keys along the top make numbers. The long key at the bottom is the space bar, and it makes the space between words. The backspace key erases the letter before the blinking line, so a mistake disappears. The enter key starts a new line, and holding shift while you press a letter makes it a capital.', 'An app is a tool on a device, and this lesson is one. To use an app, you open it by tapping its picture. When you change a drawing or some words, that is called modifying. Save your work so it is still there tomorrow, and print it when you want a paper copy, which the printer makes.', 'Your body matters too. Sit up tall with your feet flat on the floor, the screen in front of you about an arm away, and your wrists straight, not bent. Touch the keys lightly. Every twenty minutes, look at something far away for a little while, so your eyes can rest.', 'Keys for letters, numbers and spaces, backspace for mistakes, open, modify, save and print, and a body that sits up tall. That is how you use a device without getting sore.'],
+      paragraphs: ['A keyboard is full of keys, and each key does one job. The letter keys make letters, and the number keys along the top make numbers. The long key at the bottom is the space bar, and it makes the space between words. The backspace key erases the letter before the blinking line, so a mistake disappears. The enter key starts a new line, and holding shift while you press a letter makes it a capital.', 'An app is a tool on a device, and you are using one right now. To use an app, you open it by tapping its picture. When you change a drawing or some words, that is called modifying. Save your work so it is still there tomorrow, and print it when you want a paper copy, which the printer makes.', 'Your body matters too. Sit up tall with your feet flat on the floor, the screen in front of you about an arm away, and your wrists straight, not bent. Touch the keys lightly. Every twenty minutes, look at something far away for a little while, so your eyes can rest.', 'Keys for letters, numbers and spaces, backspace for mistakes, open, modify, save and print, and a body that sits up tall. That is how you use a device without getting sore.'],
       keyIdea: 'Letter and number keys type, the space bar makes a space, and backspace erases a mistake. You open an app, modify your work, save it and print it. Sit up tall, feet flat, wrists straight, and rest your eyes.',
       example: { kind: 'icon', name: 'keyboard', caption: 'A keyboard is full of keys. The long one at the bottom is the space bar.' },
       script: [
@@ -22137,7 +22137,7 @@ function TECHK_MODULES() { return [
         { say: 'The long key at the bottom is the space bar, and it makes the space between words.', show: { kind: 'icon', name: 'space' } },
         { say: 'The backspace key erases the letter before the blinking line, so a mistake disappears.', show: { kind: 'icon', name: 'backspace' } },
         { say: 'The enter key starts a new line, and holding shift while you press a letter makes it a capital.', show: { kind: 'letters', text: 'a A' } },
-        { say: 'An app is a tool on a device, and this lesson is one. To use an app, you open it by tapping its picture on the tablet.', show: { kind: 'icon', name: 'tablet' } },
+        { say: 'An app is a tool on a device, and you are using one right now. To use an app, you open it by tapping its picture on the tablet.', show: { kind: 'icon', name: 'tablet' } },
         { say: 'When you change a drawing or some words, that is called modifying. Save your work so it is still there tomorrow.', show: { kind: 'icon', name: 'save' } },
         { say: 'Print it when you want a paper copy, which the printer makes.', show: { kind: 'icon', name: 'printer' } },
         { say: 'Your body matters too. Sit up tall in your chair with your feet flat on the floor, the screen in front of you about an arm away, and your wrists straight, not bent.', show: { kind: 'icon', name: 'chair' } },
@@ -22159,7 +22159,7 @@ function TECHK_MODULES() { return [
       // Earmark E5 part two, pass KR (TEKS 126.1(c)(3)(B), a design process with components such as asking questions,
       // brainstorming or storyboarding to identify and solve authentic problems with adult assistance, and (3)(A), personal
       // skills including following directions). The plan-build-test-fix loop is the one the section's introduction names.
-      paragraphs: ['When something is not working, you can fix it the way a designer does. First, ask questions. The water bowl keeps tipping over, so why does it tip? What could hold it still? Next, think of lots of ideas, which is called brainstorming. A heavier bowl, a box around it, tape on the bottom. No idea is silly while you are brainstorming, because a silly idea can lead to a good one.', 'Then pick an idea and draw the plan in boxes, one step in each box. That is a story board, and it shows what to do first, next, then and last. Now build it with a grown-up, and test it. Does the bowl still tip? If it does, that is not a failure. It is information. Change the plan and try again. Designers call that fixing, and they do it over and over until it works.', 'A design needs directions too, so follow them. Listen to all the steps before you start, do them in order, and ask when you are not sure. A step done out of order can make the whole build fall down.', 'Ask, brainstorm, draw the plan, build it with a grown-up, test it and fix it. That is a design process, and it works for a tipping bowl, a tower of blocks and a problem you have not met yet.'],
+      paragraphs: ['When something is not working, you can fix it the way a designer does. First, ask questions. The water bowl keeps tipping over, so why does it tip? What could hold it still? Next, think of lots of ideas, which is called brainstorming. A heavier bowl, a box around it, tape on the bottom. No idea is silly while you are brainstorming, because a silly idea can lead to a good one.', 'Then pick an idea and draw the plan in boxes, one step in each box. That is a story board, and it shows what to do first, next, then and last. Now build it with a grown-up, and test it. Does the bowl still tip? If it does, that is not a failure. It is information. Change the plan and try again. That is called improving, and designers do it over and over until it works.', 'A design needs directions too, so follow them. Listen to all the steps before you start, do them in order, and ask when you are not sure. A step done out of order can make the whole build fall down.', 'Ask, brainstorm, draw the plan, build it with a grown-up, test it and fix it. That is a design process, and it works for a tipping bowl, a tower of blocks and a problem you have not met yet.'],
       keyIdea: 'Ask questions, brainstorm lots of ideas, draw the plan in boxes, build it with a grown-up, test it and fix it. Follow the directions in order.',
       example: { kind: 'flow', steps: ['ask', 'brainstorm', 'draw the plan', 'build', 'test', 'fix'], caption: 'A design process. If the test fails, that is information, and you fix the plan.' },
       script: [
@@ -22168,7 +22168,7 @@ function TECHK_MODULES() { return [
         { say: 'No idea is silly while you are brainstorming, because a silly idea can lead to a good one, and a good one lights the bulb.', show: { kind: 'icon', name: 'bulb' } },
         { say: 'Then pick an idea and draw the plan in boxes, one step in each box. That is a story board, and it shows what to do first, next, then and last.', show: { kind: 'icon', name: 'board' } },
         { say: 'Now build it with a grown-up, and test it. Does the bowl still tip?', show: { kind: 'flow', steps: ['build', 'test'] } },
-        { say: 'If it does, that is not a failure. It is information. Change the plan and try again. Designers call that fixing, and they do it over and over until it works.', show: { kind: 'flow', steps: ['test', 'fix', 'test again'] } },
+        { say: 'If it does, that is not a failure. It is information. Change the plan and try again. That is called improving, and designers do it over and over until it works.', show: { kind: 'flow', steps: ['test', 'fix', 'test again'] } },
         { say: 'A design needs directions too, so follow them. Listen to all the steps before you start, do them in order, and ask when you are not sure.', show: null },
         { say: 'A step done out of order can make the whole build fall down, so a tower of blocks starts with the bottom block.', show: { kind: 'icon', name: 'block' } },
         { say: 'Ask, brainstorm, draw the plan, build it with a grown-up, test it and fix it. That is a design process, and it works for a tipping bowl, a tower of blocks and a problem you have not met yet.', show: { kind: 'flow', steps: ['ask', 'brainstorm', 'draw the plan', 'build', 'test', 'fix'] } },
@@ -23258,7 +23258,7 @@ function AGRIK_MODULES() { return [
     tagline: 'Farmers grow plants, and we eat their roots, leaves, flowers, fruits and seeds',
     requires: [],
     lesson: {
-      paragraphs: ['Farmers grow plants for us to eat. A plant has parts, roots, a stem, leaves, flowers and fruits, and we eat every one of those parts.', 'A carrot is a root, and it grows under the ground, where it stores food for the plant. Lettuce is leaves. Asparagus is a young stem. Broccoli is a bunch of tiny flower buds, picked before they open. Leave it in the garden, and the buds open into yellow flowers.', 'An apple is a fruit, and its seeds are inside. Cut an apple across the middle, and the seeds sit in a little star.', 'Corn and wheat are seeds. Wheat seeds are ground into flour for our bread, and corn seeds pop into popcorn, because the little bit of water inside the seed heats up and bursts out. Cows eat plants too, like grass and hay. A farmer grows plants for animals as well as for people.'],
+      paragraphs: ['Farmers grow plants for us to eat. A plant has parts, roots, a stem, leaves, flowers and fruits, and we eat every one of those parts.', 'A carrot is a root, and it grows under the ground, where it stores food for the plant. Lettuce is leaves. Asparagus is a young stem. Broccoli is a bunch of tiny flower buds, picked before they open. Leave it in the garden, and the buds open into yellow flowers.', 'An apple is a fruit, and its seeds are inside. Ask a grown-up to cut an apple across the middle, and you will see the seeds sit in a little star.', 'Corn and wheat are seeds. Wheat seeds are ground into flour for our bread, and corn seeds pop into popcorn, because the little bit of water inside the seed heats up and bursts out. Cows eat plants too, like grass and hay. A farmer grows plants for animals as well as for people.'],
       // Full standard, pass KH: a spoken script of its own (it read its paragraphs over one picture of word boxes); the painting
       // P8 sits on the line that names the parts; each part comes with a reason it is that part (a carrot stores food under the
       // ground, broccoli buds open into yellow flowers, an apple's seeds sit in a star); why popcorn pops; the colon is gone.
@@ -23267,7 +23267,7 @@ function AGRIK_MODULES() { return [
         { say: 'A carrot is a root, and it grows under the ground, where it stores food for the plant.', show: null },
         { say: 'Lettuce is leaves. Asparagus is a young stem.', show: null },
         { say: 'Broccoli is a bunch of tiny flower buds, picked before they open. Leave it in the garden, and the buds open into yellow flowers.', show: { kind: 'icon', name: 'flower' } },
-        { say: 'An apple is a fruit, and its seeds are inside. Cut an apple across the middle, and the seeds sit in a little star.', show: null },
+        { say: 'An apple is a fruit, and its seeds are inside. Ask a grown-up to cut an apple across the middle, and you will see the seeds sit in a little star.', show: null },
         { say: 'Corn and wheat are seeds. Wheat seeds are ground into flour for our bread, and corn seeds pop into popcorn.', show: null },
         { say: 'Popcorn pops because the little bit of water inside the seed heats up and bursts out.', show: null },
         { say: 'Cows eat plants too, like grass and hay. A farmer grows plants for animals as well as for people.', show: null },
@@ -23276,7 +23276,7 @@ function AGRIK_MODULES() { return [
       keyIdea: 'Farmers grow plants for food. We eat roots like carrots, leaves like lettuce, flower buds like broccoli, fruits like apples, and seeds like corn and wheat.',
       example: { kind: 'flow', steps: ['a carrot is a root', 'lettuce is leaves', 'broccoli is flower buds', 'an apple is a fruit'], caption: 'Plant parts we eat.',
         another: ['A salad can hold four plant parts at once, carrot roots, lettuce leaves, broccoli flower buds and tomato fruits.',
-          { text: 'Cut an apple across the middle and look. The seeds sit in a little star inside the fruit.', visual: { kind: 'flow', steps: ['an apple', 'cut it across', 'a star of seeds'] } },
+          { text: 'Ask a grown-up to cut an apple across the middle, and look. The seeds sit in a little star inside the fruit.', visual: { kind: 'flow', steps: ['an apple', 'cut it across', 'a star of seeds'] } },
           'Popcorn is a seed. The water inside heats up, and pop, the seed turns inside out.'] },
     },
     sources: ['Aligned with TEKS Science, Kindergarten, 112.2(b)(13)(A) (identify the structures of plants, including roots, stems, leaves, flowers, and fruits), and the National Agricultural Literacy Outcomes, T1.K-2.a (describe how farmers/ranchers use land to grow crops and support livestock) and T2.K-2.c (identify examples of feed/food products eaten by animals and people).'],
@@ -23289,9 +23289,9 @@ function AGRIK_MODULES() { return [
     tagline: 'A seed grows into a plant, and a plant needs air, sunlight, water, soil and room',
     requires: ['plants-we-eat-k'],
     lesson: {
-      paragraphs: ['A plant starts as a seed. The seed opens, and a tiny root goes down into the soil. A small shoot comes up, and now it is a seedling.', 'The seedling grows into a plant. The plant grows flowers, and the flowers make fruit with new seeds inside. Seed, seedling, plant, flower, fruit, and then the new seeds start it all over again.', 'A baby bean plant looks like its parent, with the same kind of leaves. A sunflower seed grows into a sunflower, never into a bean.', 'Plants need air, sunlight, water, nutrients in the soil, and room to grow. Nutrients are tiny bits in the soil that help a plant grow strong. They are not the plant\'s food, because a plant makes its own food from sunlight. Farmers plant seeds apart, so each plant has room. Two seeds too close fight for water and light.'],
-      // Full standard, pass KH: a spoken script; nutrients are no longer called plant food (a plant makes its own food from
-      // sunlight, as Looking at the world teaches since pass JY); the root comes before the shoot; the painting P9 sits on the
+      paragraphs: ['A plant starts as a seed. The seed opens, and a tiny root goes down into the soil. A small shoot comes up, and now it is a seedling.', 'The seedling grows into a plant. The plant grows flowers, and the flowers make fruit with new seeds inside. Seed, seedling, plant, flower, fruit, and then the new seeds start it all over again.', 'A baby bean plant looks like its parent, with the same kind of leaves. A sunflower seed grows into a sunflower, never into a bean.', 'Plants need air, sunlight, water, nutrients in the soil, and room to grow. Nutrients are tiny bits in the soil that help a plant grow strong. They are not the plant\'s food. A plant makes its own food in its leaves. It uses sunlight, air and water to make it. Farmers plant seeds apart, so each plant has room. Two seeds too close fight for water and light.'],
+      // Full standard, pass KH: a spoken script; nutrients are no longer called plant food (a plant makes its own food in its
+      // leaves from air and water, with sunlight's help, never from sunlight itself: pass PP); the root comes before the shoot; the painting P9 sits on the
       // seed line.
       script: [
         { say: 'A plant starts as a seed. The seed opens, and a tiny root goes down into the soil.', show: null },
@@ -23300,7 +23300,7 @@ function AGRIK_MODULES() { return [
         { say: 'Seed, seedling, plant, flower, fruit. Then the new seeds start it all over again.', show: null },
         { say: 'A baby bean plant looks like its parent, with the same kind of leaves. A sunflower seed grows into a sunflower, never into a bean.', show: { kind: 'icon', name: 'plant' } },
         { say: 'Plants need air, sunlight, water, nutrients in the soil, and room to grow.', show: { kind: 'flow', steps: ['air', 'sunlight', 'water', 'nutrients', 'room'] } },
-        { say: 'Nutrients are tiny bits in the soil that help a plant grow strong. They are not the plant\'s food, because a plant makes its own food from sunlight.', show: null },
+        { say: 'Nutrients are tiny bits in the soil that help a plant grow strong. They are not the plant\'s food. A plant makes its own food in its leaves. It uses sunlight, air and water to make it.', show: null },
         { say: 'Farmers plant seeds apart, so each plant has room. Two seeds too close fight for water and light.', show: null },
       ],
       pictures: [{ serial: 'P9', alt: 'A bean\'s life, from seed to seedling to plant to pod', step: 0 }],
@@ -23320,7 +23320,7 @@ function AGRIK_MODULES() { return [
     tagline: 'What farm animals need, the body parts that help them, and what they give us',
     requires: ['seed-to-plant-k'],
     lesson: {
-      paragraphs: ['Farm animals need air, water, food, space, and shelter. Shelter is a barn or a shed. It keeps them dry in the rain and cool on a hot day.', 'Animals have body parts that help them. A cow can see almost all the way around, and her ears turn to hear. A hen uses her beak to pick up seeds, because she has no hands. A goat grabs leaves with her lips, and a horse has strong legs to run.', 'Farm animals give us things we need. Cows give milk, and hens lay eggs. Sheep grow wool. A farmer shears it off, it is spun into yarn, and the yarn is made into warm sweaters. Farmers take care of their animals every day, with food, water and a safe place to sleep.'],
+      paragraphs: ['Farm animals need air, water, food, space, and shelter. Shelter is a barn or a shed. It keeps them dry in the rain and cool on a hot day.', 'Animals have body parts that help them. A cow can see almost all the way around, and her ears turn to hear. A hen uses her beak to pick up seeds, because she has no hands. A goat grabs leaves with her lips, and a horse has strong legs to run.', 'Farm animals give us things we need. Cows give milk, and hens lay eggs. Sheep grow wool. A farmer shears it off, it is spun into yarn, and the yarn is made into warm sweaters. Farmers take care of their animals every day, with food, water and a safe place to sleep.', 'When you visit a farm, stay with your grown-up, and ask before you touch an animal. Wash your hands with soap and water right after, and before you eat.'],
       // Full standard, pass KH: a spoken script; each body part comes with its reason (a hen has no hands, so her beak does
       // the picking up); wool's whole path from sheep to sweater; the painting P11 sits on the cow line.
       script: [
@@ -23332,6 +23332,7 @@ function AGRIK_MODULES() { return [
         { say: 'Farm animals give us things we need. Cows give milk, and hens lay eggs.', show: null },
         { say: 'Sheep grow wool. A farmer shears it off, it is spun into yarn, and the yarn is made into warm sweaters.', show: null },
         { say: 'Farmers take care of their animals every day, with food, water and a safe place to sleep.', show: null },
+        { say: 'When you visit a farm, stay with your grown-up, and ask before you touch an animal. Wash your hands with soap and water right after, and before you eat.', show: null },
       ],
       pictures: [{ serial: 'P11', alt: 'A cow\'s ears, a hen\'s beak and a goat\'s lips at work', step: 2 }],
       keyIdea: 'Farm animals need air, water, food, space and shelter. Body parts help them see, hear, grab and move. Cows give milk, hens lay eggs, and sheep grow wool.',
@@ -23340,7 +23341,7 @@ function AGRIK_MODULES() { return [
           { text: 'A hen has no hands, so her beak does the picking up. A goat has no hands either, so her lips do the grabbing.', visual: { kind: 'flow', steps: ['a beak for seeds', 'lips for leaves', 'legs to run'] } },
           'A sweater can start on a farm. Sheep grow wool, a farmer shears it off, and it is spun into yarn.'] },
     },
-    sources: ['Aligned with TEKS Science, Kindergarten, 112.2(b)(12)(B) (observe and identify the dependence of animals on air, water, food, space, and shelter) and 112.2(b)(13)(B) (identify the different structures that animals have that allow them to interact with their environment such as seeing, hearing, moving, and grasping objects), and the National Agricultural Literacy Outcomes, T2.K-2.b (identify animals involved in agricultural production and their uses (i.e., work, meat, dairy, eggs)) and T3.K-2.b (recognize that agriculture provides our most basic necessities: food, fiber (fabric or clothing), energy, and shelter).'],
+    sources: ['Aligned with TEKS Science, Kindergarten, 112.2(b)(12)(B) (observe and identify the dependence of animals on air, water, food, space, and shelter) and 112.2(b)(13)(B) (identify the different structures that animals have that allow them to interact with their environment such as seeing, hearing, moving, and grasping objects), and the National Agricultural Literacy Outcomes, T2.K-2.b (identify animals involved in agricultural production and their uses (i.e., work, meat, dairy, eggs)) and T3.K-2.b (recognize that agriculture provides our most basic necessities: food, fiber (fabric or clothing), energy, and shelter). Washing hands after touching an animal follows the CDC.'],
     generators: ['agk-animals', 'agk-animals', 'agk-animals', 'agk-animals', 'agk-animals'],
   },
   {
@@ -23367,7 +23368,7 @@ function AGRIK_MODULES() { return [
           { text: 'A dry summer means the farmer waters the garden every evening. A rainy spring means the farmer waits for the fields to dry.', visual: { kind: 'flow', steps: ['look at the sky', 'rain or sun?', 'what the farm needs today'] } },
           'A farm cow gets hay from the farmer in winter. A deer in the woods digs for its own.'] },
     },
-    sources: ['Aligned with TEKS Science, Kindergarten, 112.2(b)(12)(A) and 112.2(b)(12)(B), and the National Agricultural Literacy Outcomes, T1.K-2.d (provide examples of how weather patterns affect plant and animal growth for food), T2.K-2.f (identify the types of plants and animals found on farms and compare with plants and animals found in wild landscapes), T5.K-2.a (discuss what a farmer does) and T5.K-2.f (trace the sources of agricultural products (plant or animal) used daily).'],
+    sources: ['Aligned with TEKS Science, Kindergarten, 112.2(b)(12)(A) in part (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow; this lesson teaches that a plant needs water, from the rain or from a farmer, and leaves out air, sunlight, nutrients and space) and 112.2(b)(12)(B) in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches that a farmer gives animals food, water and a warm barn, and leaves out air and space), and the National Agricultural Literacy Outcomes, T1.K-2.d (provide examples of how weather patterns affect plant and animal growth for food), T2.K-2.f (identify the types of plants and animals found on farms and compare with plants and animals found in wild landscapes), T5.K-2.a (discuss what a farmer does) and T5.K-2.f (trace the sources of agricultural products (plant or animal) used daily).'],
     generators: ['agk-day', 'agk-day', 'agk-day', 'agk-day', 'agk-day'],
   },
 ]; }
@@ -31092,8 +31093,8 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
   },
   'tk-open-save': (rng) => {
-    const Q = [['What is an app?', ['A tool on a device', 'A kind of key', 'A paper copy'], 'A tool on a device', 'An app is a tool on a device, and this lesson is one.', null],
-      ['How do you open an app?', ['By tapping its picture', 'By shaking the tablet', 'By saying its name'], 'By tapping its picture', 'To use an app, you open it by tapping its picture.', null],
+    const Q = [['What is an app?', ['A tool on a device', 'A kind of key', 'A paper copy'], 'A tool on a device', 'An app is a tool on a device, and you are using one right now.', null],
+      ['How do you open an app?', ['By tapping its picture', 'By shaking the tablet', 'By closing your eyes'], 'By tapping its picture', 'To use an app, you open it by tapping its picture.', null],
       ['What is modifying?', ['Changing a drawing or some words', 'Turning the device off', 'Sitting up tall'], 'Changing a drawing or some words', 'When you change a drawing or some words, that is called modifying.', null],
       ['Why save your work?', ['So it is still there tomorrow', 'To make it louder', 'To erase it'], 'So it is still there tomorrow', 'Save your work so it is still there tomorrow.', null],
       ['What does printing give you?', ['A paper copy', 'A new app', 'A bigger screen'], 'A paper copy', 'Print it when you want a paper copy, which the printer makes.', null],
@@ -31120,7 +31121,7 @@ Object.assign(GENERATORS, {
       ['What is a story board?', ['The plan drawn in boxes, one step in each', 'A board game', 'A kind of bowl'], 'The plan drawn in boxes, one step in each', 'A story board is the plan drawn in boxes, one step in each box, first, next, then and last.', null],
       ['Who do you build it with?', ['A grown-up', 'Nobody', 'A hamster'], 'A grown-up', 'Build it with a grown-up, and test it.', null],
       ['What does it mean?', ['It is information, so change the plan and try again', 'The idea was silly', 'Stop forever'], 'It is information, so change the plan and try again', 'If the test fails, that is not a failure. It is information. Change the plan and try again.', 'The bowl holder is built, and the bowl still tips.'],
-      ['What do designers call changing the plan and trying again?', ['Fixing', 'Quitting', 'Printing'], 'Fixing', 'Designers call that fixing, and they do it over and over until it works.', null],
+      ['What do we call changing the plan and trying again?', ['Improving', 'Quitting', 'Printing'], 'Improving', 'That is called improving, and designers do it over and over until it works.', null],
       ['What comes after you build it?', ['Test it', 'Brainstorm', 'Ask questions'], 'Test it', 'Build it with a grown-up, and then test it.', null],
       ['Which order is a design process?', ['Ask, brainstorm, draw the plan, build, test, fix', 'Build, ask, fix, draw the plan', 'Test, build, ask'], 'Ask, brainstorm, draw the plan, build, test, fix', 'Ask, brainstorm, draw the plan, build it with a grown-up, test it and fix it.', null]];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
@@ -31208,7 +31209,7 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   'tk-tell': (rng) => {
-    const Q = [['Which part do you use to tell a computer something?', ['a keyboard', 'a screen', 'a speaker'], 'a keyboard', 'You tell with a keyboard, a mouse or a touch screen. Those are inputs.'],
+    const Q = [['Which part do you use to tell a computer something?', ['a keyboard', 'a speaker', 'a printer'], 'a keyboard', 'You tell with a keyboard, a mouse or a touch screen. Those are inputs.'],
       ['Which part shows you a picture?', ['a screen', 'a mouse', 'a keyboard'], 'a screen', 'The screen shows you things. It is an output.'],
       ['What do we call the parts that tell a computer?', ['inputs', 'outputs', 'wheels'], 'inputs', 'Inputs tell. A keyboard, a mouse and a touch screen are inputs.'],
       ['What do we call the parts that show you things?', ['outputs', 'inputs', 'wheels'], 'outputs', 'Outputs show you. The screen and the speaker are outputs.'],
@@ -31220,7 +31221,7 @@ Object.assign(GENERATORS, {
   'tk-order': (rng) => {
     const Q = [['What is a list of steps in order called?', ['an algorithm', 'a picture', 'a song'], 'an algorithm', 'A list of steps in order is called an algorithm, like first, next, then, last.'],
       ['To make a jam sandwich, what do you do first?', ['get the bread', 'take a bite', 'spread the jam'], 'get the bread', 'First get the bread, next spread the jam, then close the sandwich, last take a bite.'],
-      ['When you get dressed, what goes on first?', ['socks', 'shoes', 'a hat'], 'socks', 'Socks go on first, then shoes, because once your shoes are on, the socks cannot go on.'],
+      ['Socks or shoes, which go on first?', ['socks', 'shoes'], 'socks', 'Socks go on first, then shoes, because once your shoes are on, the socks cannot go on.'],
       ['What happens if you take a bite first?', ['there is no sandwich yet', 'the sandwich is done', 'the jam goes away'], 'there is no sandwich yet', 'If you bite first, there is no sandwich yet, so the order matters.'],
       ['How does a computer follow its steps?', ['one at a time, in order', 'all at once', 'backward'], 'one at a time, in order', 'A computer follows its steps one at a time, in order, and it never skips one.'],
       ['What word do we say for the step at the end?', ['last', 'first', 'next'], 'last', 'We say first, next, then and last, so last is the step at the end.']];
@@ -31229,8 +31230,8 @@ Object.assign(GENERATORS, {
   },
   'tk-again': (rng) => {
     const Q = [['Red, blue, red, blue. What comes next?', ['red', 'blue', 'green'], 'red', 'The pattern repeats. After blue, red comes again.'],
-      ['What do we call something that repeats?', ['a pattern', 'a loop', 'a song'], 'a pattern', 'A pattern repeats, like red, blue, red, blue.'],
-      ['Saying a step again and again is called what?', ['a loop', 'a pattern', 'a screen'], 'a loop', 'Saying a step again and again is called a loop, like clap four times.'],
+      ['Red, blue, red, blue. What do we call colors that repeat like that?', ['a pattern', 'a password', 'a printer'], 'a pattern', 'A pattern is what you see or hear repeat, like red, blue, red, blue.'],
+      ['What do we call telling a computer to do a step again and again?', ['a loop', 'a password', 'a picture'], 'a loop', 'A loop is how you tell a computer to repeat, like clap four times.'],
       ['A loop needs what to do and what else?', ['how many times', 'a color', 'a friend'], 'how many times', 'A loop needs what to do and how many times, like jump three times.'],
       ['Which one is a loop?', ['clap four times', 'clap once', 'sit still'], 'clap four times', 'Clap four times says clap, and how many times. That is a loop.'],
       ['What helps you guess what comes next?', ['a pattern', 'a mouse', 'a bite'], 'a pattern', 'When you know the pattern, you can guess what comes next.']];
@@ -31241,13 +31242,13 @@ Object.assign(GENERATORS, {
     const Q = [['Who may know your password?', ['a parent or a teacher', 'everyone in class', 'a stranger'], 'a parent or a teacher', 'Only a parent or a teacher may know your password, because it is a secret word.'],
       ['What do you do when you are done on a computer?', ['log off', 'shout', 'share your password'], 'log off', 'Log off when you are done, so the next person cannot get into your account.'],
       ['Which is safe to share online?', ['your favorite color', 'your address', 'your full name'], 'your favorite color', 'A favorite color, a game you like or a pet are safe to share.'],
-      ['Which one is private?', ['your address', 'your favorite color', 'a game you like'], 'your address', 'Your address is private, like your full name, your school and your birthday, because they tell people who you are and where to find you.'],
+      ['Which one is private?', ['your address', 'your favorite color', 'a game you like'], 'your address', 'Your address is private, like your full name, your phone number, your school and your birthday, because they tell people who you are and where to find you.'],
       ['Something online makes you feel bad. What do you do?', ['stop and tell a grown-up', 'keep going', 'hide it'], 'stop and tell a grown-up', 'Stop and tell a grown-up, who can help make it right.'],
       ['A password is what kind of word?', ['a secret word', 'a loud word', 'a long song'], 'a secret word', 'A password is a secret word that opens your account, so keep it secret.'],
       // Earmark E4, pass KP (health TEKS K.11).
       ['Someone in a game asks what school you go to. What do you do?', ['stop and tell a trusted adult', 'tell them', 'ask them back'], 'stop and tell a trusted adult', 'Someone online asking where you live or what school you go to is a reason to stop and tell a teacher, a parent or another trusted adult.'],
       ['Someone online keeps calling you names. What do you do?', ['stop and tell a trusted adult', 'call them names back', 'keep playing and say nothing'], 'stop and tell a trusted adult', 'Someone online being mean to you or bullying you is a reason to stop and tell a trusted adult right away.'],
-      ['Someone online says, this is our secret. What do you do?', ['stop and tell a trusted adult', 'keep the secret', 'tell only a friend'], 'stop and tell a trusted adult', 'A safe grown-up never asks you to keep a secret from your parents. Stop, and tell a teacher, a parent or another trusted adult.'],
+      ['Someone online says, this is our secret. What do you do?', ['stop and tell a trusted adult', 'keep the secret', 'tell only a friend'], 'stop and tell a trusted adult', 'Nobody online should ask you to keep a secret. Stop, and tell a teacher, a parent or another trusted adult.'],
       ['Something on the screen makes you feel yucky or scared. What do you do?', ['stop and tell a trusted adult', 'look at it again', 'hide it and say nothing'], 'stop and tell a trusted adult', 'Something that makes you feel yucky, scared or unsafe is a reason to stop and tell a trusted adult.']];
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
@@ -32128,7 +32129,7 @@ Object.assign(GENERATORS, {
       ['What part of the plant is lettuce?', ['leaves', 'seeds', 'roots'], 'leaves', 'Lettuce is leaves, the green parts we tear off and eat.'],
       ['Which plant part is asparagus?', ['a young stem', 'a root', 'a seed'], 'a young stem', 'Asparagus is a young stem, cut while it is still tender.'],
       ['Broccoli is a bunch of tiny what?', ['flower buds', 'rocks', 'roots'], 'flower buds', 'Broccoli is a bunch of tiny flower buds, picked before they open into yellow flowers.'],
-      ['Where are an apple\'s seeds?', ['inside', 'on top', 'under the ground'], 'inside', 'An apple is a fruit, and its seeds are inside. Cut it across, and they sit in a little star.'],
+      ['Where are an apple\'s seeds?', ['inside', 'on top', 'under the ground'], 'inside', 'An apple is a fruit, and its seeds are inside. When a grown-up cuts it across, they sit in a little star.'],
       ['Corn and wheat are what part of a plant?', ['seeds', 'leaves', 'roots'], 'seeds', 'Corn and wheat are seeds. Wheat seeds are ground into flour for bread.'],
       ['What is flour made from?', ['wheat seeds', 'carrot roots', 'lettuce leaves'], 'wheat seeds', 'Wheat seeds are ground into flour, and flour becomes our bread.'],
       ['Why does popcorn pop?', ['the water inside heats up and bursts out', 'it is scared', 'it is a flower'], 'the water inside heats up and bursts out', 'The little bit of water inside the seed heats up and bursts out, and the seed pops open.'],
@@ -32146,9 +32147,9 @@ Object.assign(GENERATORS, {
       ['A baby bean plant looks like what?', ['its parent', 'a tree', 'a cat'], 'its parent', 'A baby bean plant looks like its parent, with the same kind of leaves.'],
       ['What does a sunflower seed grow into?', ['a sunflower', 'a bean', 'a tree'], 'a sunflower', 'A sunflower seed grows into a sunflower, never into a bean. Young plants look like their parents.'],
       ['Which one does a plant need to grow?', ['sunlight', 'a toy', 'a shoe'], 'sunlight', 'A plant needs air, sunlight, water, nutrients in the soil, and room to grow.'],
-      ['What are nutrients?', ['tiny bits in the soil that help a plant grow strong', 'the plant\'s food', 'little rocks'], 'tiny bits in the soil that help a plant grow strong', 'Nutrients are tiny bits in the soil that help a plant grow strong. A plant makes its own food from sunlight.'],
+      ['What are nutrients?', ['tiny bits in the soil that help a plant grow strong', 'the plant\'s food', 'little rocks'], 'tiny bits in the soil that help a plant grow strong', 'Nutrients are tiny bits in the soil that help a plant grow strong. They are not its food, because a plant makes its own food in its leaves.'],
       ['Why do farmers plant seeds apart?', ['so each plant has room', 'to hide them', 'for fun'], 'so each plant has room', 'Each plant needs room. Two seeds too close fight for water and light.'],
-      ['How does a plant make its food?', ['from sunlight', 'from rocks', 'from the farmer'], 'from sunlight', 'A plant makes its own food from sunlight, in its leaves.']];
+      ['Where does a plant make its food?', ['in its leaves', 'in the soil', 'in its flower'], 'in its leaves', 'A plant makes its own food in its leaves. It uses sunlight, air and water to make it.']];
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },

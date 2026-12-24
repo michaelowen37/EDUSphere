@@ -2387,8 +2387,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 const PAINTED_OTHERWISE = { 'now-next-later waking up': 'sitting up in his bed and stretching', 'match-the-shapes the rectangle': 'a wooden door', 'match-the-shapes the circle': 'a round clock', 'which-is-heavier the bag of books': 'one cloth bag full of books',
   'what-the-earth-gives-us the wet sand': 'a castle of damp sand', 'what-people-need meal': 'one plate of rice, beans and orange squash', 'what-people-need clothes': 'one small purple coat on a hook', 'what-people-need house': 'sitting at a kitchen table',
   'find-it-on-a-map the map': 'a simple drawing of a room from above', 'our-class-votes the bear book': 'one with a brown bear on its cover', 'our-class-votes the truck book': 'one with a red truck on its cover' };
-// Reading a picture graph's painting shows the graph before its pictures go on, and Things we buy, help we pay for's shows no haircut.
-const PAINTING_WAITS = ['reading-a-picture-graph the dog', 'reading-a-picture-graph the pig', 'things-we-buy haircut'];
+// Reading a picture graph's painting shows the graph before its pictures go on. (Things we buy, help we pay for's showed a barber chair and no
+// haircut until round two's fixes; a barber ready to give a haircut stands beside the chair now.)
+const PAINTING_WAITS = ['reading-a-picture-graph the dog', 'reading-a-picture-graph the pig'];
 { const LEDGER = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8').split('\n'); const preK = L.COURSES.filter((c) => ['PK3', 'PK4'].includes(c.grade)).flatMap((c) => c.modules);
   const isGone = (t) => /^(?:and |with |but )?(?:no|nothing|nobody|never)\b|\b(?:out of (?:the picture|view)|anywhere|nowhere)\b/.test(t.trim());
   const paints = (alt, row) => [...alt.split(', '), ...row.replace(alt, '').split(';').filter((t) => !isGone(t.replace(/^ *\(check: /, ''))).flatMap((t) => t.split(', '))].filter((t) => !isGone(t)).join(', ').toLowerCase();

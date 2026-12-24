@@ -159,7 +159,19 @@ const rowLook = () => page.evaluate(() => {
       underLooks.push({ w, gen, seed, s: x.s, check: x.check, again, next, right: x.s.length === 3 && x.s.every((v) => v >= least) && tops === rows && (rows === 1 || x.twoAndOne) && x.check <= h && again <= h && next <= h });
       if (w === 375 && gen === 'p4-move-change' && seed === 6) { await page.evaluate(() => { const b3 = [...document.querySelectorAll('button[data-choice]')]; b3[0].parentElement.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))'; b3[2].style.gridColumn = '1 / -1'; const p = document.querySelector('[data-question-picture] svg'); p.setAttribute('width', '164'); }); await page.waitForTimeout(100); underPlant = (await lowEdge(['Next', 'Next question', 'See results'])) > h; }
     } }
+  // Four picture tiles (pass OO, round two's second screen read, its MUST 1) stand two by two, Check answer above the fold, in the two banks that deal
+  // four, over six seeds each; and under Things we buy's picture of a service the buttons after a wrong tap and a right one keep above it too. They had
+  // stood one to a row, and the plant puts that column back on a short phone, where Check answer falls under the fold.
+  const fourLooks = []; let fourPlant = null;
+  for (const [w, h] of [[390, 844], [375, 667], [320, 640]]) { await page.setViewportSize({ width: w, height: h });
+    for (const [gen, mod] of [['p4-fam-what', 'alike-and-different-families'], ['p4-buy-from', 'things-we-buy']]) for (let seed = 1; seed <= 6; seed++) {
+      const q4 = await show(gen, seed, mod); const tops = await page.evaluate(() => [...document.querySelectorAll('button[data-choice]')].map((b) => Math.round(b.getBoundingClientRect().top))); const check = await lowEdge(['Check answer']); const look = { w, gen, seed, check, right: tops.length === 4 && tops[0] === tops[1] && tops[2] === tops[3] && tops[2] > tops[0] && check <= h };
+      if (w === 375 && gen === 'p4-buy-from') { await answerIt(q4.choices.find((c) => c !== q4.answer)); look.again = await lowEdge(['Try again']); await page.getByRole('button', { name: 'Try again' }).first().click(); await page.waitForTimeout(120); await answerIt(q4.answer); look.next = await lowEdge(['Next', 'Next question', 'See results']); look.right = look.right && look.again <= h && look.next <= h; }
+      fourLooks.push(look); } }
+  // The plant comes last, since the page keeps a changed row for the next question.
+  await page.setViewportSize({ width: 375, height: 667 }); await show('p4-buy-from', 1, 'things-we-buy'); await page.evaluate(() => { document.querySelector('button[data-choice]').parentElement.style.gridTemplateColumns = '1fr'; }); await page.waitForTimeout(100); fourPlant = (await lowEdge(['Check answer'])) > 667;
   await page.evaluate((m) => { document.body.style.margin = m; }, margin);
+  ok('four picture tiles stand two by two with Check answer above the fold on three phones, and under a picture of their own the buttons after an answer keep above a 375 by 667 one\'s (pass OO; the old column, planted, pushed Check answer under and was caught)', fourLooks.length === 36 && fourLooks.every((x) => x.right) && fourPlant === true, { off: fourLooks.filter((x) => !x.right), fourPlant });
   ok('three scenes under a picture of their own keep Check answer, Try again and the button after a right answer above the fold on a 390 by 844 phone, a 375 by 667 one and a 1280 by 800 laptop, two and one at least 120 wide on the taller phone and one row on the others, at least 80 and 120 (pass ON, round two; round one\'s second row, planted, pushed the button under and was caught)', underLooks.length === 36 && underLooks.every((x) => x.right) && underPlant === true, { off: underLooks.filter((x) => !x.right), underPlant });
   await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300);
   // A pattern's shapes are drawn in the color its answers are in (found in pass MH: the row was always green).

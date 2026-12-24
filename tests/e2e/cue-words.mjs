@@ -141,7 +141,9 @@ const FLOORS = {
   // the cue on any: the twenty banks of the pass's four science lessons move the older banks' places in the list, which choose the seeds
   // each size reads (sampled; engineers E1's and E2's own copies, ten banks each, both read 40). The floor follows the code down, with
   // this reason, named in DECISIONS' Loosened bullet for pass ON; the light theme's rose to 29.
-  pick: { 'light 320 by 568': 29, 'light 375 by 667': 0, 'dark 320 by 568': 44, 'dark 375 by 667': 0 },
+  // Since pass OO the light theme's reads 25 in check.sh's run, with no word under the cue on any: twenty-nine lessons' 145 new banks move
+  // the older banks' places in the list again; named in DECISIONS' Loosened bullet for pass OO.
+  pick: { 'light 320 by 568': 25, 'light 375 by 667': 0, 'dark 320 by 568': 44, 'dark 375 by 667': 0 },
   strips: { 'light 320 by 568': 9, 'light 375 by 667': 0, 'dark 320 by 568': 11, 'dark 375 by 667': 0 },
   // 275 on the merged copy, pass NF's two new lessons' stories with them (273 on the engineer's copy).
   // Since pass OB the pre-K lines and the story pages are pass OB's counts (its nine lessons and stories): 1692 and 315.

@@ -69846,7 +69846,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad set my clay ball on his kitchen scale. I made it a worm, and the needle stayed put! Technically, no clay had left.' },
       { voice: 'An artist says', says: 'The clay did not know ball from worm. My hands knew! I think the ball went back into my hands.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother\'s ball of dough became twelve rolls for our neighbors. Where did the ball go? I believe it went where it was needed.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother cut her ball of dough into twelve rolls. Six went to a sick neighbor! I believe the ball went where it was needed.' },
       { voice: 'A skeptic says', says: 'My thumb dented my clay ball. I made a worm, then a ball again. No dent! I think I had a brand-new ball.' },
     ],
     perspectives: [
@@ -69903,7 +69903,7 @@ export const WONDER = [
     prompt: 'You can draw a cat with wings. Nobody ever saw one! Where do made-up things come from?',
     options: ['My head', 'Things I saw', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'In Dad\'s bird book, a pigeon\'s wing was as long as the pigeon. My cat\'s wings were tiny! Technically, made-up things need not work.' },
+      { voice: 'A scientist says', says: 'In Dad\'s book, a pigeon had big wings. My cat\'s wings were tiny! Technically, made-up things never have to work.' },
       { voice: 'An artist says', says: 'Mom asked where my house with legs was walking. So I drew a hill! I think made-up things grow when someone asks.' },
       { voice: 'A grandparent of faith says', says: 'My cat could not come to church with us. So I drew her wings! I believe a made-up thing can start as a wish.' },
       { voice: 'A skeptic says', says: 'I drew a thing nobody ever saw. It had eyes, wheels and a tail. I had seen those! I think I only mix.' },
@@ -69966,7 +69966,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad looked slowly at my picture. His eyes went from my sun to my fence. I felt happy! Technically, I saw what he saw.' },
       { voice: 'An artist says', says: 'My horse picture went up, and I felt shy. I hid by the coats! I think a bit of me hung there too.' },
-      { voice: 'A grandparent of faith says', says: 'I believe Grandmother\'s stopping told me, you matter. She set down her pot and dried her hands, just to look at my picture!' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother set down her pot and dried her hands, just to look at my picture! I believe that said, you matter.' },
       { voice: 'A skeptic says', says: 'Seven friends walked past my picture. Then one found my tiny bug! I felt proud. I think one long look beats seven.' },
     ],
     perspectives: [
@@ -70060,7 +70060,7 @@ export const WONDER = [
       { voice: 'A scientist says', says: 'I tapped a drum, a box and a pillow with one hand. Three sounds! Technically, the thing I tapped chose the sound.' },
       { voice: 'An artist says', says: 'I tapped our drum slow and sleepy, then quick and jumpy. Same drum! I think the song came from my hands.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother\'s music box played one little tune for anyone who turned its key. I believe some music waits inside a thing.' },
-      { voice: 'A skeptic says', says: 'Dad drummed on a pot, and I covered my ears. The music got tiny! I say music needs ears too.' },
+      { voice: 'A skeptic says', says: 'Dad drummed on a pot, and I covered my ears. The music got tiny! I think music needs ears too.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'There was a small drum on a shelf at our house, and one day my dad let me play it on the rug. I tapped it with my hand, and it made a deep, round sound. I wondered where that sound had been before I tapped. Was it sitting inside the drum? So I made a test. I tapped the drum again with the very same hand. Then I tapped an empty box, just as hard, and after that I tapped a pillow. I listened closely each time. The drum made a deep sound, and the box made a flat knock. The pillow made almost no sound at all! My hand was the same hand, and my tap was the same tap. Technically, the thing I tapped chose the sound. But I was not finished yet. I set my hand on the drum and held it still, and the drum stayed quiet. It needed my tap, and my tap needed the drum. My dad asked me which one made the music, the drum or my hand. I told him that I could not take either one away. He laughed, and he tapped the box along with me.' },
@@ -70127,8 +70127,8 @@ export const WONDER = [
     ],
     closing: 'How does your body feel right now, fast or slow? Show it with one hand.',
   },
-  // This asks whether one song sounds the same to two friends, for How the music moves, whose two children hop one with
-  // her feet and one with his hands. Moving in a different way is never a lack in any voice. The worked claims: two
+  // This asks whether one song sounds the same to two friends, for How the music moves, whose story has a girl who jumps
+  // with her feet and a brother who hops with his hands (the lesson's own two are Winslow, who jumps, and Orla, whose arms hop). Moving in a different way is never a lack in any voice. The worked claims: two
   // listeners each count eight booms of a drum and five claps; a song with a high tinkly part and a low drum; and a hummed
   // tune that goes up and comes down in the same places. Each voice has a point of its own: the same sounds reach both,
   // which can be counted, and the feeling has to be asked about; one song has many songs inside, and each dancer picks a
@@ -70140,7 +70140,7 @@ export const WONDER = [
     stage: 'early',
     courseIds: ['first-steps-pk'],
     answerMode: 'pick',
-    prompt: 'Two friends hear the same song. One hops with her feet, and one hops with his hands. Does the song sound the same to both of them?',
+    prompt: 'Two friends hear the same song. One jumps with her feet, and one hops with his hands. Does the song sound the same to both of them?',
     options: ['Yes', 'No', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'In one song, Dad counted eight booms of the drum. So did I! Technically, the same sounds reached us both.' },
@@ -70156,7 +70156,7 @@ export const WONDER = [
     ],
     closing: 'Listen to a song with someone. Ask what part they like best. Is it your part too?',
   },
-  // This asks whether pretend tea can spill, for Let's pretend, whose basket is a boat and whose cup holds pretend tea. No
+  // This asks whether pretend tea can spill, for Let's pretend, where a box is a boat in the game and still a box. No
   // food or drink is real in any voice, and nothing is thrown or fought over but one quarrel of words, which ends in an
   // offer. Each voice has a point of its own: nothing spilled on the rug and a great deal spilled in the game, and only
   // the rug was checked; a game has its own things that can happen, and a spill unsaid leaves a hole in it; playing along
@@ -70230,8 +70230,8 @@ export const WONDER = [
     options: ['Yes', 'No', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'How many leaves were on our tree? No book knew. Dad and I began to count them! Technically, some answers we must find ourselves.' },
-      { voice: 'An artist says', says: 'Which painting of mine was best? No book knew. I had to look and choose! I think that answer was mine to give.' },
-      { voice: 'A grandparent of faith says', says: 'What did her mother\'s voice sound like? Grandmother found no book for that. She hummed it! I believe people keep some answers.' },
+      { voice: 'An artist says', says: 'I asked which painting of mine was best. Our book could not say! So I chose! I think that answer was mine to give.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s mother had a voice I never heard. No book had it! So Grandmother hummed like her. I believe people keep some answers.' },
       { voice: 'A skeptic says', says: 'I was sure no book knew my street. Then Grandpa opened his big map book with my street inside! I say look first.' },
     ],
     perspectives: [

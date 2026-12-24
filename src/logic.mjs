@@ -37367,9 +37367,9 @@ const SOURCE_PAIRS = [
   { a: 'A study of 40 schools found daily exercise raised attention in class.', b: 'A study of 3 schools found no change in attention with daily exercise.', relation: 'They disagree, and the larger study carries more weight', together: 'Exercise probably helps, though not everywhere', adds: 'A case where it did not help' },
 ];
 const RELATIONS = ['They agree, and the second adds a fact', 'They differ, but do not contradict: each measured a different thing', 'They disagree, and the larger study carries more weight'];
-const ASSUMPTION_SETS = [
 // Each argument's wrong choices are its own reason and its own claim, both said out loud, so the one unsaid step is the only
 // right answer (pass QQ; one wrong choice, The city has room for trees, was an assumption too).
+const ASSUMPTION_SETS = [
   { claim: 'We should hire more police, because crime rose last year.', assumption: 'More police would bring crime down', wrong: ['Crime rose last year', 'We should hire more police'], test: 'Compare crime in areas that added police with areas that did not' },
   { claim: 'The school should ban phones, because test scores fell after phones became common.', assumption: 'Phones caused the fall in scores', wrong: ['Test scores fell', 'The school should ban phones'], test: 'Compare scores in schools that banned phones with schools that did not' },
   { claim: 'The town should build a bigger parking lot, because the current one is always full.', assumption: 'A bigger lot would not simply fill up too', wrong: ['The lot is always full', 'The town should build a bigger lot'], test: 'Look at what happened in towns that enlarged their lots' },

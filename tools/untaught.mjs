@@ -11,8 +11,9 @@ const text = (m) => { const ex = m.lesson.example || {}; return [...m.lesson.par
 // Since pass PP (engineer PA1) an art material or what it made (making:clay) is a picture too.
 // Since pass PP (engineer PB1) a thing that makes music or a row of claps, taps and shakes (music:drum, music:row.cct) is one too. Since pass PP (engineer PB2) a music, or
 // somebody moving to it (dance:fast.drum), is one too.
+// Since pass PP (engineer PC2) a person in a move, a move of a job, what happened or a row of moves (doit:mom.up, doit:row.throw.123) is one too.
 const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all']);
-const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|civic|music|dance|active|craft|making|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;
+const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|civic|music|dance|active|doit|craft|making|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;
 // Reading's decoding tasks (read this word, which has the sh sound) and vocabulary-from-context tasks teach in the question itself; they are not recall.
 const DECODING = new Set(['read-the-word', 'sh-ch-th', 'silent-e', 'read-the-sentence', 'what-happened', 'vowel-teams', 'two-syllable-words', 'word-meaning-from-context']);
 const rows = [];

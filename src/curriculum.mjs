@@ -738,6 +738,10 @@ const PREK_TAUGHT = [
       // a grown-up close, by its 36 to 48 month progression.
       { framework: 'TEKS', code: 'PK3.IX.A.1', text: 'Child demonstrates emerging control of basic skills of running, jumping with both feet, climbing, and pedaling.', moduleIds: ['run-jump-climb'] },
       { framework: 'CCSS', code: 'ELOF.P-PMP.6', text: 'Demonstrates knowledge of personal safety practices and routines.', moduleIds: ['run-jump-climb'] },
+      // Pass PP (engineer PC2): Do what I do, how to follow a leader's two moves, watching until the end, seeing where the hands go, saying the two
+      // in order and doing them in that order, each told by a tap, in part (the child's own performing of the moves, which the turn asks for
+      // with a grown-up, waits; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.IX.A.2', text: 'Child follows and performs simple movement sequences with support.', moduleIds: ['move-in-order'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -1049,6 +1053,10 @@ const PREK_TAUGHT = [
       // Pass PP (engineer PC1): Keep your balance, a wide base and a small one, arms, eyes and slow steps, and a hop and a jump, in part (the
       // child's own coordination and balance, and balance in running, climbing and pedaling, wait; EARMARKS E13).
       { framework: 'TEKS', code: 'PK4.IX.A.1', text: 'Child demonstrates coordination and balance while running, jumping, hopping, climbing, and pedaling.', moduleIds: ['balance-and-hop'] },
+      // Pass PP (engineer PC2): One move, then the next, a task as movements in order, each getting the next one ready, over throwing a ball,
+      // putting on a coat and carrying water to a plant, with what happens when one is missed or done too soon, in part (the child's own
+      // performing of the movements, with control, which the turn asks for with a grown-up, waits; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.IX.A.2', text: 'Child performs a sequence of movements to perform tasks with control.', moduleIds: ['one-move-then-the-next'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).

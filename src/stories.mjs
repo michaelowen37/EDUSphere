@@ -14858,6 +14858,10 @@ export const COLOR_PAGES = {
   // out and eyes on a star, with a wide base and a small one beside it.
   'run-jump-climb': ['D428', 'A child jumping over one line on the ground with both feet up in the air, and a round ball and a trike standing beside the child, drawn as an outline to color'],
   'balance-and-hop': ['D429', 'A child standing on one foot with both arms held out to the sides, one star on the wall, and a wide block lying down beside a tall block standing up, drawn as an outline to color'],
+  // Pass PP (engineer PC2): Do what I do's two moves in order, big and easy to color; and the three jobs of One move, then the next, each by its
+  // own thing, the cup and the plant, the ball and the coat.
+  'move-in-order': ['D430', 'A small girl with two low bunches of hair and her mom with a round topknot, both with their arms straight up high, and an arrow from them to the same girl and her mom touching their toes, drawn as an outline to color'],
+  'one-move-then-the-next': ['D431', 'A cup of water tipped over a flower pot with one big flower in it, a soft ball beside the pot and a coat with a hood hanging on a hook above them, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

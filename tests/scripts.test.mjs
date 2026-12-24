@@ -175,6 +175,10 @@ const PICTURE_NAMES = {
   dance: { every: true, unnamed: (h, said) => L.pp5Tokens(h).filter((t) => !L.pp5Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp5Name(t)) },
   // A move, a balance, a part of a body, a thing that tips, footprints or a chalk path (pass PP, engineer PC1), named by the lesson's own words for it (pp7Heard, beside its lessons).
   active: { every: true, unnamed: (h, said) => L.pp7Tokens(h).filter((t) => !L.pp7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp7Name(t)) },
+  // Moves in order (pass PP, engineer PC2: Do what I do and One move, then the next): a line names every picture it shows, a person by name and each
+  // move by where the hands go, a job's move and what happened by their own words, a row in order by its three moves and a mixed row by the two
+  // that are the wrong way round (pp8Heard); that what the line says of it is so, the rules test's truth judge reads (pp8tLesson).
+  doit: { every: true, unnamed: (h, said) => L.pp8Tokens(h).filter((t) => !L.pp8Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp8Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
   // the thing beside it; that the picture shows what the line says of it, the rules test's truth judge reads (op2tLesson).

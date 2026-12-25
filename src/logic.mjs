@@ -5631,7 +5631,7 @@ function LETTER_MODULES() { return [
         { say: 'Your turn, with a grown-up. Pick a book, and find its front cover, its back cover and its title page. Then ask, who made this book?', show: { kind: 'icon', name: 'book~kite-front' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2D.i (identifying the front cover, back cover, and title page of a book) and Common Core RI.K.5 (identify the front cover, back cover, and title page of a book) and RI.K.6 in part (name the author and illustrator of a text and define the role of each in presenting the ideas or information in a text; this lesson teaches what an author and an illustrator each do, and leaves out naming them for a real book, which its turn asks a child to do with a grown-up).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2D.i (identifying the front cover, back cover, and title page of a book) and Common Core RI.K.5 (identify the front cover, back cover, and title page of a book) and RI.K.6 in part (name the author and illustrator of a text and define the role of each in presenting the ideas or information in a text; this lesson teaches what an author and an illustrator each do, and leaves out naming them for a real book, which its turn asks a child to do with a grown-up), and RL.K.6 in part, the same for a story (with prompting and support, name the author and illustrator of a story and define the role of each in telling the story; the same is left out).'],
     generators: ['bp-which-part', 'bp-name-part', 'bp-same-title', 'bp-who-made-it', 'bp-what-order'],
   },
   // What a word means, rebuilt in pass QR (engineer L6, from KRA's section 13), so it teaches what K.3B says: a new word's meaning found from a
@@ -6243,6 +6243,115 @@ function STORIESK_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.5F in part (make inferences and use evidence to support understanding with adult assistance; this lesson has the child tell what was said from what was worked out and choose the part that shows it, and leaves out the child making an inference in words of their own) and K.6C in part (use text evidence to support an appropriate response; this lesson has the child choose the evidence, and leaves out a response of the child\'s own), Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(B) in part (identify what happened and why in a story or event, using the words "because" and "so" to describe simple cause-and-effect relationships; this lesson teaches it with stories, by choosing, and leaves out events of long ago and the child saying the words), and Common Core RL.K.1 in part (with prompting and support, ask and answer questions about key details in a text; this lesson has the child answer, and leaves out asking).'],
     generators: ['qua-proof-part', 'qua-proof-why', 'qua-proof-so', 'qua-proof-said', 'qua-proof-yesno'],
+  },
+  // What the Story Teaches, Stories Told for a Long Time, and Who Is Talking? (pass QU, engineer A2). Their little stories, old tales and plays come
+  // from QUA2_LESSONS, QUA2_OLD and QUA2_LINES, and their pictures are the kind tale's.
+  {
+    id: 'what-the-story-teaches',
+    order: 4,
+    title: 'What the Story Teaches',
+    tagline: 'A story can teach you something to use tomorrow',
+    requires: ['find-the-proof'],
+    requiresWhy: 'What the Story Teaches builds on Which Part Tells You?, since you point to the part of a story that teaches its lesson.',
+    lesson: {
+      // TEKS K.7A. In plain terms: which part tells you? found the part that shows what someone is like. The step is that what happens can teach
+      // something to do, though nobody in the story says it; that the word for what a story is about (sharing) is not yet the lesson (share
+      // what you have); and that a lesson is for using, so a child looks for who needs it today.
+      paragraphs: ['What happens in a story can teach you something. Slow Tortoise kept going, and she won the race. Nobody in the story has to say, keep trying. You can work it out from what she did.', 'A word or two can tell what a story is about, like sharing or being brave. The lesson says more, because it tells you what to do. Share what you have. You can be scared and still try.', 'A lesson is for using. When a friend wants to give up, think of Tortoise. When you broke something, think of the boy who cried wolf, and tell the truth.'],
+      keyIdea: 'What happens in a story can teach you something to do. Find the part that teaches it, and then use it tomorrow.',
+      example: { kind: 'tale', show: 'old.race', caption: 'Slow Tortoise kept going. The lesson is, keep trying.', another: ['Ask, what did somebody do in this story that I could do, too?', 'Two people can hear one story and use it in different ways. That is a good thing to talk about.', 'If you can say it as something to do, it is a lesson. If it is only a word, like sharing, it is what the story is about.'] },
+      pictures: [{ serial: 'P446', step: 12, alt: 'A girl of about five with a long brown braid and tan skin in an orange shirt, giving one half of her big sandwich to her cousin, a boy of about five with short black hair and tan skin in a blue shirt, both of them sitting on a park bench' }],
+      script: [
+        { say: 'Here is an old, old story. Fast Hare took a nap. Slow Tortoise went on, step by step by step, and Tortoise got there first!', show: { kind: 'tale', show: 'old.race' } },
+        { say: 'What does this story teach? Keep trying. Nobody in it says those words, and you can work it out from what Tortoise did.', show: { kind: 'tale', show: 'old.race' } },
+        { say: 'Which part teaches us to keep trying? Slow Tortoise went on, step by step by step. Hare took a nap is true, and it does not teach that.', show: { kind: 'tale', show: 'old.race' } },
+        { say: 'Here is a new one. Pig had two pears, and Hen had none. Pig gave one to Hen. The story teaches us to share what we have.', show: { kind: 'tale', show: 'who.pig+who.hen' } },
+        { say: 'What is this story about? Sharing. That word tells what it is about, and the lesson tells you what to do. Share what you have.', show: { kind: 'tale', show: 'who.pig+who.hen' } },
+        { say: 'A boy minds the sheep. He calls, Wolf! There is no wolf, and he does it again, just for fun. Then a wolf does come, and nobody believes him.', show: { kind: 'tale', show: 'old.wolf' } },
+        { say: 'The sheep all got home safe. What does this story teach? It is about telling the truth, and the lesson is this. Tell the truth.', show: { kind: 'tale', show: 'old.wolf' } },
+        { say: 'Ant fell in the pond, and Dove dropped a leaf for her to ride on. Later, Ant helped Dove, too. It is about helping, and it teaches this. Help each other.', show: { kind: 'tale', show: 'old.dove' } },
+        { say: 'Cow was scared of the big stage, and she went up anyway. It is about being brave. You can be scared and still try.', show: { kind: 'tale', show: 'who.cow' } },
+        { say: 'Bear sat down until the pie was done. It is about waiting, because good things take time. Duck bumped into a friend, and she said, I am sorry, and that story is about being sorry. Say you are sorry.', show: { kind: 'tale', show: 'who.bear+who.duck' } },
+        { say: 'Zebra stopped and turned to see both ways. It is about being careful, and it teaches this. Look before you go. Does this story teach us to share what we have? No, nobody gives anything away.', show: { kind: 'tale', show: 'who.zebra' } },
+        { say: 'Now use it! Who could use this story today? Tortoise is a story about not giving up, so it is for someone who wants to give up.', show: { kind: 'tale', show: 'old.race' } },
+        { say: 'Now you try, with your grown-up. Think of a story you both love. What does it teach, and who could use it today?', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.7A in part (discuss topics and determine the basic theme using text evidence with adult assistance; this lesson has the child choose what a story is about, what it teaches and the part that teaches it, and leaves out hearing the child discuss it), and Common Core RL.K.1 in part (with prompting and support, ask and answer questions about key details in a text; this lesson has the child answer, and leaves out asking).'],
+    generators: ['qua2-teach-what', 'qua2-teach-about', 'qua2-teach-part', 'qua2-teach-who', 'qua2-teach-yesno'],
+  },
+  {
+    id: 'tales-long-told',
+    order: 5,
+    title: 'Stories Told for a Long Time',
+    tagline: 'Fables, fairy tales, folktales and nursery rhymes',
+    requires: ['what-the-story-teaches'],
+    requiresWhy: 'Stories Told for a Long Time builds on What the Story Teaches, since a fable is a story with a lesson.',
+    lesson: {
+      // TEKS K.8A. In plain terms: four kinds of old story, each known by one thing a child can listen for: a lesson at the end (a fable), magic (a fairy
+      // tale), the same thing again and again, told out loud long ago (a folktale), and lines that rhyme (a nursery rhyme). A tale can be two kinds
+      // at once, which the lesson says, and no question offers a second kind that would be right, too. The tales are told in our own words.
+      paragraphs: ['Some stories are older than your grandma, and older than her grandma, too. People told them out loud, over and over, until somebody wrote them down.', 'You can hear which kind it is. A fable has a lesson at the end, and most have animals in them. A fairy tale has magic. In a folktale, the same thing often comes back again and again, which makes it easy to remember and tell. A nursery rhyme is a short poem that children know.', 'A tale can be two kinds at once. The Little Red Hen is a folktale, and it teaches a lesson, too, like a fable.'],
+      keyIdea: 'A fable has a lesson. A fairy tale has magic. People told a folktale out loud long ago. A nursery rhyme is a short poem that rhymes.',
+      example: { kind: 'tale', show: 'old.race+old.coach+old.clock', caption: 'The tortoise race is a fable, the pumpkin coach is from a fairy tale, and the mouse on the clock is from a nursery rhyme.', another: ['Old stories change a little each time someone tells them, so your grandma\'s may not be the same as mine. Both are fine.', 'Listen for magic. A pumpkin that turns into a coach means you are in a fairy tale.', 'Try telling The Little Red Hen. You will know what comes next, because everyone says, Not I!'] },
+      pictures: [{ serial: 'P447', step: 17, alt: 'A boy of about five with curly black hair and brown skin in a red sweater, sitting on the floor by his grandma\'s chair and laughing, his grandma telling him a story with both hands up, a woman with short white hair and brown skin in a purple dress' }],
+      script: [
+        { say: 'Some stories are very, very old. Grandmas told them to children, and those children grew up and told them, too.', show: { kind: 'icon', name: 'grandma' } },
+        { say: 'Fast Hare took a nap, and slow Tortoise won the race. It teaches us to keep trying. Which kind is this? A fable, because it has a lesson at the end.', show: { kind: 'tale', show: 'old.race' } },
+        { say: 'Most fables have animals in them. Crow could not reach her drink, so she dropped in pebbles until the water came up. Dove helped Ant, and Ant helped Dove.', show: { kind: 'tale', show: 'old.crow+old.dove' } },
+        { say: 'Cinderella wanted to go to the dance, and a pumpkin turned into a coach. Which kind is this? A fairy tale, because it has magic in it.', show: { kind: 'tale', show: 'old.coach' } },
+        { say: 'Which part is the magic? The pumpkin turned into a coach. Cinderella went to the dance is not magic, because anyone can go to a dance.', show: { kind: 'tale', show: 'old.coach' } },
+        { say: 'Here are two more fairy tales. Jack planted a bean, and in one night it grew up to the clouds. And a frog turned into a prince!', show: { kind: 'tale', show: 'old.beans+old.prince' } },
+        { say: 'Who will help me make the bread? asked the Little Red Hen. Not I, said Duck, and not I, said Cat, and not I, said Dog. So she baked it by herself.', show: { kind: 'tale', show: 'old.redhen' } },
+        { say: 'Which kind is this? A folktale. Long ago, people told it out loud. The same thing comes back again and again, and that makes it easy to tell.', show: { kind: 'tale', show: 'old.redhen' } },
+        { say: 'Here are two more folktales. One by one, they all pulled on a big turnip. And one by one, the animals got in a lost mitten.', show: { kind: 'tale', show: 'old.turnip+old.mitten' } },
+        { say: 'A tale can be two kinds at once. The Little Red Hen is a folktale, and it teaches a lesson, too, like a fable.', show: { kind: 'tale', show: 'old.redhen' } },
+        { say: 'Hickory, dickory, dock. The mouse ran up the clock. That one is a short poem that children know, and dock and clock rhyme. Which kind is this? A nursery rhyme.', show: { kind: 'tale', show: 'old.clock' } },
+        { say: 'Listen to the ends of the lines, and tell me, is this a nursery rhyme? Twinkle, twinkle, little star. How I wonder what you are. Yes, because star and are rhyme, and it is a short poem.', show: { kind: 'tale', show: 'old.star' } },
+        { say: 'Is this a nursery rhyme? We saw a little star, and we did not know its name. No. It is about a star, and no two words rhyme.', show: { kind: 'tale', show: 'old.star' } },
+        { say: 'Humpty Dumpty sat on a wall, and Humpty Dumpty had a great fall. Which picture goes with this one? The one with an egg up on a wall!', show: { kind: 'tale', show: 'old.wall' } },
+        { say: 'And which picture goes with Hey Diddle Diddle? The cow over the moon, and a real cow could never jump that high.', show: { kind: 'tale', show: 'old.moon' } },
+        { say: 'Animals in old tales can do what people do. Pig took a nap, and Pig read a book. Which part is only pretend? Pig read a book!', show: { kind: 'tale', show: 'who.pig' } },
+        { say: 'Now you try, with your grown-up. Ask for a story or a rhyme they heard when they were little. Then say which kind it is.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.8A (demonstrate knowledge of distinguishing characteristics of well-known children\'s literature such as folktales, fables, fairy tales, and nursery rhymes), and Common Core RL.K.5 in part (recognize common types of texts (e.g., storybooks, poems); this lesson teaches old stories and nursery rhymes, by ear, and leaves out other kinds of text). The fables are Aesop\'s, Cinderella\'s pumpkin coach is Charles Perrault\'s, and The Little Red Hen was printed in 1874 in St. Nicholas magazine.'],
+    generators: ['qua2-old-kind', 'qua2-old-magic', 'qua2-old-pretend', 'qua2-old-picture', 'qua2-old-rhyme'],
+  },
+  {
+    id: 'who-says-it',
+    order: 6,
+    title: 'Who Is Talking?',
+    tagline: 'Plays, and who tells a story',
+    requires: ['who-and-where-k'],
+    requiresWhy: 'Who Is Talking? builds on Who Is It Mostly About?, since a play has a main character, too.',
+    lesson: {
+      // TEKS K.8C and K.9E. In plain terms: pre-K 4 acts a story out. The step is who is speaking: in a play the characters talk and nobody tells it, and a
+      // story has a teller, who can be one of its characters, saying I, or somebody outside it, saying a name and he or she. The author who writes the
+      // words is one more person, who chooses the teller (Common Core RL.K.6). Each actor of a play has a voice of its own.
+      paragraphs: ['In a play, actors pretend to be the characters, and the characters do the talking. Nobody tells you what happened. You watch, and you listen for who is speaking.', 'A story has a teller. When Bear tells it, he says I and my. I lost my hat. When a storyteller outside the story tells it, she says his name. Bear lost his hat.', 'The author is the person who writes the words, and the illustrator makes the pictures. The author gets to pick who will tell the story, and it can even be a bear.'],
+      keyIdea: 'In a play, the characters talk. In a story, somebody tells it. A character says I, and a storyteller outside the story says a name, and he or she.',
+      example: { kind: 'tale', show: 'who.bear+teller', caption: 'Bear says, I lost my hat. A storyteller says, Bear lost his hat.', another: ['Listen for the little word I. It tells you who is talking.', 'Try it both ways. Say, I ate a pear. Then say it with your own name, and you sound like a storyteller.', 'In a play, a new voice means a new character is talking.'] },
+      pictures: [{ serial: 'P448', step: 14, alt: 'A girl of about five with long red hair and fair skin with freckles in a green dress, holding up a sock puppet and making it talk to a sock puppet on her dad\'s hand, her dad a man with a short red beard and fair skin in a brown sweater, both of them behind a table' }],
+      script: [
+        { say: 'Here is a play. Pig comes out. Where is my hat? Hen comes out. It is on your head!', show: { kind: 'tale', show: 'stage.pig.hen' }, voices: [['Where is my hat?', 'high'], ['It is on your head!', 'low']] },
+        { say: 'Two actors are on a stage. In a play, the actors do the talking. Who said, It is on your head? Hen did!', show: { kind: 'tale', show: 'stage.pig.hen' } },
+        { say: 'Who is the play mostly about? Pig! She wants her hat. The main character wants something and talks the most.', show: { kind: 'tale', show: 'who.pig' } },
+        { say: 'A story is not the same. In a story, somebody tells you what happened. Pig could not find her hat, and it was on her head.', show: { kind: 'tale', show: 'bookof.pig' } },
+        { say: 'Is it a play, or a story? On the stage, the animals talk, so it is a play. In the book, a storyteller tells it, so it is a story.', show: { kind: 'tale', show: 'stage.pig.hen+bookof.pig' } },
+        { say: 'Now, who tells a story? Listen. My name is Bear. I lost my hat, and Hen found it. Who is telling this? Bear! He says I.', show: { kind: 'tale', show: 'who.bear' } },
+        { say: 'Here it is again. This is about Bear. Bear lost his hat, and Hen found it. Who is telling this? A storyteller, outside the story.', show: { kind: 'tale', show: 'teller' } },
+        { say: 'It is the same hat, and it has two tellers. Bear says I and my. The storyteller says Bear, and he, and his.', show: { kind: 'tale', show: 'who.bear+teller' } },
+        { say: 'Which one does Bear tell about himself? I lost my hat. The word I means me, so that one is his.', show: { kind: 'tale', show: 'who.bear' } },
+        { say: 'Which one does a storyteller tell about Cow? Cow made a big cake. If Cow told it, she would say, I made a big cake.', show: { kind: 'tale', show: 'teller+who.cow' } },
+        { say: 'An author writes all the words, and an illustrator makes the pictures. The author picks who tells the story. It can even be Bear!', show: { kind: 'tale', show: 'bookof.bear' } },
+        { say: 'One more play. Frog comes out. What is in the box? Goat comes out. It is a surprise! We only hear the animals talk, so it is a play.', show: { kind: 'tale', show: 'stage.frog.goat' }, voices: [['What is in the box?', 'high'], ['It is a surprise!', 'low']] },
+        { say: 'Say, I can jump, and you are telling about you. Now say it about Frog. Frog can jump! That is just how a storyteller would tell it.', show: { kind: 'tale', show: 'who.frog' } },
+        { say: 'Now you try, with your grown-up. Make two socks or two toys talk to each other, in two funny voices. You made a play!', show: { kind: 'icon', name: 'teddy' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.8C in part (discuss main characters in drama; this lesson has the child choose who said a line and who a play is mostly about, and leaves out hearing the child discuss them) and K.9E (listen to and experience first- and third-person texts), and Common Core RL.K.6 in part (with prompting and support, name the author and illustrator of a story and define the role of each in telling the story; this lesson says what each does and that the author picks who tells it, and leaves out naming them for a real book).'],
+    generators: ['qua2-say-who', 'qua2-say-main', 'qua2-say-teller', 'qua2-say-which', 'qua2-say-play'],
   },
 ]; }
 
@@ -66424,16 +66533,16 @@ const quaOther = (rng, k, n = 1, ok = () => true) => shuffle(rng, QUA_WHO.filter
 // The pictures: who.pig is Pig, place.barn.night the barn at night, pig.trouble, pig.try and pig.fix that tale's three pictures. One to three
 // stand side by side with a plus between them.
 export const QUA_PARTS = ['trouble', 'try', 'fix'];
-export const quaRead = (tok) => { const p = String(tok).split('.'); const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k); if (p[0] === 'who') return p.length === 2 && own(QUA_TALES, p[1]) ? { kind: 'who', k: p[1] } : p.length === 2 && p[1] === 'worm' ? { kind: 'who', k: 'worm' } : null;
+export const quaRead = (tok) => { const p = String(tok).split('.'); const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const later = qua2Read(p); if (later) return later; if (p[0] === 'who') return p.length === 2 && own(QUA_TALES, p[1]) ? { kind: 'who', k: p[1] } : p.length === 2 && p[1] === 'worm' ? { kind: 'who', k: 'worm' } : null;
   if (p[0] === 'place') return p.length === 3 && own(QUA_PLACES, p[1]) && own(QUA_TIMES, p[2]) ? { kind: 'place', at: p[1], when: p[2] } : null; return p.length === 2 && own(QUA_TALES, p[0]) && QUA_PARTS.includes(p[1]) ? { kind: 'scene', k: p[0], part: p[1] } : null; };
 export const quaOf = (c) => { const m = /^tale:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(quaRead) ? m[1] : null; };
-export const quaTokName = (tok) => { const f = quaRead(tok); return !f ? null : f.kind === 'who' ? quaName(f.k) : f.kind === 'place' ? `${QUA_PLACES[f.at][1]} ${QUA_TIMES[f.when][1]}` : QUA_TALES[f.k].seen[QUA_PARTS.indexOf(f.part)]; };
+export const quaTokName = (tok) => { const f = quaRead(tok); return !f ? null : f.name ? f.name : f.kind === 'who' ? quaName(f.k) : f.kind === 'place' ? `${QUA_PLACES[f.at][1]} ${QUA_TIMES[f.when][1]}` : QUA_TALES[f.k].seen[QUA_PARTS.indexOf(f.part)]; };
 export const quaSaid = (c) => { const tok = quaOf(c); if (!tok) return null; const xs = tok.split('+').map(quaTokName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 export const quaTokens = (v) => { const s = v && typeof v.show === 'string' ? quaOf(`tale:${v.show}`) : null; return s ? s.split('+') : []; };
 // The word or two a lesson line names a picture by (the scripts test): an animal by its name, a place by its name and its time, and a tale's
 // picture by the thing in it.
 const QUA_HEARD = { 'pig.trouble': ['wall', 'wind|down'], 'pig.try': ['sticks'], 'pig.fix': ['bricks'], 'duck.trouble': ['guitar'], 'duck.try': ['comb'], 'duck.fix': ['drum'], 'turtle.trouble': ['pie', 'mud'], 'turtle.try': ['washed'], 'turtle.fix': ['watermelon'], 'goat.trouble': ['bridge'], 'goat.fix': ['boat'] };
-export const quaHeard = (tok) => { const f = quaRead(tok); return f.kind === 'who' ? [f.k] : f.kind === 'place' ? [f.at, f.when] : QUA_HEARD[tok] || quaTokName(tok).replace(/^(?:an?|the|only) /, '').split(' ').filter((w) => w.length > 3); };
+export const quaHeard = (tok) => { const f = quaRead(tok); return f.heard ? f.heard : f.kind === 'who' ? [f.k] : f.kind === 'place' ? [f.at, f.when] : QUA_HEARD[tok] || quaTokName(tok).replace(/^(?:an?|the|only) /, '').split(' ').filter((w) => w.length > 3); };
 
 // What the banks share: one question from its parts. Every question is about one tale, and a round asks about a tale once while it can.
 const quaT = (t) => `tale:${t}`; const quaAsk = (rng, o) => ({ type: 'choice', story: o.story, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [`tale ${o.k}`],
@@ -66505,6 +66614,158 @@ Object.assign(GENERATORS, {
   'qua-fix-trouble': (rng) => quaTrouble(rng), 'qua-fix-how': (rng) => quaFix(rng), 'qua-fix-part': (rng) => quaWhich(rng), 'qua-fix-order': (rng) => quaOrder(rng), 'qua-fix-retell': (rng) => quaRetell(rng),
   'qua-proof-part': (rng) => quaProof(rng), 'qua-proof-why': (rng) => quaWhy(rng), 'qua-proof-so': (rng) => quaSo(rng), 'qua-proof-said': (rng) => quaWorked(rng), 'qua-proof-yesno': (rng) => quaShows(rng),
 });
+
+// ---- What a story teaches, stories told for a long time, and who is talking (pass QU, engineer A2): the banks of three more lessons of Stories and
+// True Books, standing on the table of tales above for their animals. In plain terms: the first lesson's little stories are put together from
+// QUA2_LESSONS, so a child hears a new one each time and listens to what happens in it, never to a tale known by heart; the second's old tales
+// and rhymes stand in QUA2_OLD, each told in our own words but the rhymes, which are the old words; the third's plays and tellings come from
+// QUA2_LINES, QUA2_WANTS and QUA2_EVENTS. Every answer and every reason after a wrong tap is read from these tables.
+//   say    the lesson as a child taps it; about, the one thing the story is about; us, how a question says it (Does this story teach us ...?)
+//   set    how the story starts, with the things it can be about; did, the part that teaches the lesson; end, how it ends
+//   none   why the lesson is not another story's; who, who could use it today
+//   In the words, {x} is the friend, {t} the thing, and the rest are the table of tales' own ({h}, {s}, {p}, {o}).
+export const QUA2_LESSONS = {
+  share: { say: 'Share what you have.', about: 'Sharing', us: 'to share what we have', set: '{h} had two {t}, and {x} had none', things: ['pears', 'muffins', 'blankets', 'drums'], did: '{h} gave one to {x}', end: 'Then they each had one', none: 'nobody gives anything away', who: ['Someone who has all the blocks', 'Someone with a whole pizza'] },
+  truth: { say: 'Tell the truth.', about: 'Telling the truth', us: 'to tell the truth', set: '{h} broke a {t}, and nobody saw', things: ['plate', 'vase', 'flower pot', 'toy boat'], did: '{h} went to {x} and said, I did it', end: '{x} said, Thank you for telling me', none: 'nobody has to say, I did it', who: ['Someone who lost a library book', 'Someone who spilled and told nobody'] },
+  keep: { say: 'Keep trying.', about: 'Not giving up', us: 'to keep trying', set: '{h} could not {t} yet', things: ['skate', 'jump rope', 'whistle', 'ride a bike'], did: '{h} had one more go, and one more, and one more', end: 'One day, {s} did it', none: 'nobody has one more go', who: ['Someone who wants to give up', 'Someone who cannot tie a shoe yet'] },
+  help: { say: 'Help each other.', about: 'Helping', us: 'to help each other', set: '{x} could not lift the big {t}', things: ['box', 'basket', 'log', 'bag of apples'], did: '{h} took one end, and they lifted it together', end: 'Up it went', none: 'nobody gives a friend a hand', who: ['Someone whose friend fell down', 'Someone who sees a friend drop a box'] },
+  brave: { say: 'You can be scared and still try.', about: 'Being brave', us: 'to be brave', set: '{h} was scared of the {t}', things: ['tall slide', 'dark hall', 'big stage', 'high bridge'], did: '{h} took a big breath and went anyway', end: '{h} was glad', none: 'nobody is scared', who: ['Someone who is scared of the dark', 'Someone who is scared to sing'] },
+  wait: { say: 'Good things take time.', about: 'Waiting', us: 'that good things take time', set: '{h} wanted the {t}, and it was not done yet', things: ['pie', 'soup', 'bread', 'pizza'], did: '{h} sat down until it was done', end: 'It was just right', none: 'nobody has to wait', who: ['Someone in a long line', 'Someone whose birthday is far away'] },
+  sorry: { say: 'Say you are sorry.', about: 'Being sorry', us: 'to say we are sorry', set: '{h} bumped into {x}, and {x}\'s {t} fell', things: ['block tower', 'ice cream', 'sand castle', 'card house'], did: '{h} said, I am sorry', end: '{x} felt better', none: 'nobody says, I am sorry', who: ['Someone who said a mean word', 'Someone who was not nice to a friend'] },
+  careful: { say: 'Look before you go.', about: 'Being careful', us: 'to look before we go', set: '{h} and Mom came to a {t}', things: ['busy street', 'bike path', 'parking lot', 'driveway'], did: '{h} stopped and turned to see both ways', end: 'No cars and no bikes came, so they went on', none: 'nobody stops to see what is coming', who: ['Someone about to cross the street', 'Someone who is walking by a driveway'] },
+};
+export const QUA2_TEACH = Object.keys(QUA2_LESSONS);
+// Two lessons that one story could fairly teach, so neither is ever the other's wrong answer.
+const QUA2_NEAR = [['share', 'help'], ['share', 'sorry'], ['truth', 'sorry'], ['keep', 'brave'], ['keep', 'wait'], ['wait', 'careful'], ['help', 'sorry'], ['brave', 'careful'], ['keep', 'help'], ['sorry', 'careful'], ['share', 'wait'], ['brave', 'truth']];
+export const qua2Near = (a, b) => QUA2_NEAR.some((p) => p.includes(a) && p.includes(b));
+// Three old fables told whole beside the little stories: what each teaches, its three parts, and the lessons its own events could also bring to mind.
+export const QUA2_FABLES = {
+  race: { teach: 'keep', set: 'Hare ran fast, and he stopped to take a nap', did: 'Slow Tortoise went on, step by step by step', end: 'Tortoise got there first', not: ['wait', 'careful'] },
+  dove: { teach: 'help', set: 'Ant fell in the pond, and Dove dropped a leaf for her to ride on', did: 'Later, Ant got Dove out of a net', end: 'They were both safe', not: ['brave', 'careful'] },
+  wolf: { teach: 'truth', set: 'A boy called, Wolf, when no wolf was there, just for fun', did: 'When a wolf did come, nobody believed him', end: 'The sheep ran, and they all got home safe', not: ['help', 'brave', 'careful', 'sorry'] },
+};
+const qua2Fill = (s, h, x, t = '') => quaCap(quaSay(s.replace(/\{x\}/g, quaName(x)).replace(/\{t\}/g, t), h));
+// One little story: its lesson, its three parts and the lessons that must not stand beside it. An old fable comes one time in six.
+function qua2Tale(rng, old = Object.keys(QUA2_FABLES)) { if (rng() < 1 / 6) { const o = pick(rng, old); const f = QUA2_FABLES[o]; return { teach: f.teach, set: f.set, did: f.did, end: f.end, not: f.not }; }
+  const teach = pick(rng, QUA2_TEACH); const T = QUA2_LESSONS[teach]; const h = pick(rng, QUA_WHO); const [x] = quaOther(rng, h); const t = pick(rng, T.things); return { teach, set: qua2Fill(T.set, h, x, t), did: qua2Fill(T.did, h, x, t), end: qua2Fill(T.end, h, x, t), not: [] }; }
+const qua2Off = (rng, s, n) => shuffle(rng, QUA2_TEACH.filter((k) => k !== s.teach && !qua2Near(k, s.teach) && !s.not.includes(k))).slice(0, n);
+const qua2Told = (s) => `Listen. ${s.set}. ${s.did}. ${s.end}.`; const qua2Ing = (k) => QUA2_LESSONS[k].about;
+// What does it teach? What is it about, in a word or two? The word names a topic, and the lesson tells you what to do.
+function qua2Teach(rng) { const s = qua2Tale(rng); const T = QUA2_LESSONS[s.teach];
+  return quaAsk(rng, { k: s.teach, story: qua2Told(s), prompt: 'What does this story teach?', answer: T.say, explain: `Listen to the part that teaches it. ${s.did}.`, wrong: qua2Off(rng, s, 2).map((k) => [QUA2_LESSONS[k].say, qua2Ing(k), `is good to do, and ${QUA2_LESSONS[k].none} in this story.`]) }); }
+function qua2About(rng) { const s = qua2Tale(rng); const T = QUA2_LESSONS[s.teach];
+  return quaAsk(rng, { k: s.teach, story: qua2Told(s), prompt: 'What is this story about?', answer: T.about, explain: `It is about ${T.about.toLowerCase()}. You can hear that in this part. ${s.did}.`, wrong: qua2Off(rng, s, 2).map((k) => [qua2Ing(k), qua2Ing(k), `is for another story. ${quaCap(QUA2_LESSONS[k].none)} in this one.`]) }); }
+// Which part teaches it? How the story starts, the part that teaches, and a part that teaches some other lesson. Of the old fables only the race stands
+// here, since the other two start with a thing you could learn from, too.
+function qua2Part(rng) { const s = qua2Tale(rng, ['race']); const T = QUA2_LESSONS[s.teach]; const [k] = qua2Off(rng, s, 1); const h = pick(rng, QUA_WHO.filter((w) => !s.set.includes(quaName(w)))); const [x] = quaOther(rng, h);
+  return quaAsk(rng, { k: s.teach, story: null, prompt: `Which part teaches us ${T.us}?`, answer: s.did, explain: `${s.did}. You can do that, too, so that part teaches it.`, wrong: [[s.set, 'That part', 'only tells how a story starts. Listen for what somebody does about it.'], [qua2Fill(QUA2_LESSONS[k].did, h, x), 'That part', `teaches us ${QUA2_LESSONS[k].us}.`]] }); }
+// Who could use it today? A child with a trouble of the same kind.
+function qua2Use(rng) { const s = qua2Tale(rng); const T = QUA2_LESSONS[s.teach]; const who = pick(rng, T.who);
+  return quaAsk(rng, { k: s.teach, story: qua2Told(s), prompt: 'Who could use this story today?', answer: who, explain: `The story teaches us ${T.us}, and that can help ${quaLow(who)}.`, wrong: qua2Off(rng, s, 2).map((k) => [pick(rng, QUA2_LESSONS[k].who), 'That child', `needs a story that teaches us ${QUA2_LESSONS[k].us}.`]) }); }
+const quaLow = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+function qua2Fits(rng) { const s = qua2Tale(rng); const yes = rng() < 0.5; const k = yes ? s.teach : qua2Off(rng, s, 1)[0]; const T = QUA2_LESSONS[k];
+  return quaAsk(rng, { k: s.teach, story: qua2Told(s), prompt: `Does this story teach us ${T.us}?`, yes, explain: yes ? `Yes. This part teaches it. ${s.did}.` : `No. ${quaCap(T.none)} in this story. It teaches us ${QUA2_LESSONS[s.teach].us}.`,
+    why: yes ? `the story teaches something else, but listen to this part. ${s.did}.` : `the story teaches us ${T.us}, but ${T.none} in it.` }); }
+
+// The old tales and rhymes: which kind each is, its name, the ways it is told (each way holds what makes its kind), and, for the ones drawn, what the
+// picture shows and a clue that never names it. foil: a kind it could also be called is never set beside it, since a tale can be two kinds.
+//   Sources: the four fables are Aesop's; Cinderella's pumpkin is Charles Perrault's, the frog prince and the elves the Brothers Grimm's, Jack an English
+//   fairy tale; the Little Red Hen was first printed in 1874 as a tale a mother told, the turnip is a Russian tale Afanasyev wrote down in 1863, the
+//   mitten a Ukrainian one, and stone soup is told in many countries; every rhyme is an old one, in its own words.
+export const QUA2_KINDS = { fable: 'A fable', fairy: 'A fairy tale', folk: 'A folktale', rhyme: 'A nursery rhyme' };
+export const QUA2_OLD = {
+  race: { kind: 'fable', name: 'The Tortoise and the Hare', told: ['Fast Hare took a nap, and slow Tortoise won the race. It teaches us to keep trying.', 'Hare laughed at slow Tortoise, and Tortoise won. The lesson is, do not laugh at others.'], sees: 'a tortoise in front of a sleeping hare', clue: 'Somebody fast took a nap, and somebody slow won' },
+  dove: { kind: 'fable', name: 'The Ant and the Dove', told: ['Dove helped little Ant, and later Ant helped Dove. It teaches us to help each other.', 'Ant fell in the pond, and Dove dropped a leaf to her. The lesson is, be kind.'], sees: 'an ant on a leaf and a dove', clue: 'Somebody little fell in the pond, and a friend dropped something down to ride on' },
+  crow: { kind: 'fable', name: 'The Crow and the Pitcher', told: ['Crow dropped in pebbles until the water came up. It teaches us to keep trying.', 'Crow could not reach her drink, so she used pebbles. The lesson is, stop and think.'], sees: 'a crow and pebbles in a pitcher', clue: 'Somebody was thirsty, and pebbles made the water come up' },
+  wolf: { kind: 'fable', name: 'The Boy Who Cried Wolf', told: ['A boy called, Wolf, for fun, and soon nobody believed him. It teaches us to tell the truth.', 'A boy who minds the sheep fools everyone. The lesson is, tell the truth.'], sees: 'two sheep and a wolf behind a hill' },
+  coach: { kind: 'fairy', name: 'Cinderella', told: ['Cinderella wanted to go to the dance, and a pumpkin turned into a coach.', 'A fairy waved her wand, and Cinderella had a new dress and shoes made of glass.'], sees: 'a coach made from a pumpkin', clue: 'A girl had no way to get to the dance, and then something from the garden gave her a ride' },
+  beans: { kind: 'fairy', name: 'Jack and the Beanstalk', told: ['Jack planted a bean, and in one night it grew up to the clouds.', 'Jack gave his cow away, and he got beans that were magic.'], sees: 'a beanstalk up to the clouds', clue: 'A boy planted something little, and by morning it was very, very tall' },
+  prince: { kind: 'fairy', name: 'The Frog Prince', told: ['A frog got a gold ball out of the well, and then the frog turned into a prince.', 'A frog could talk, and one day he turned into a prince.'], sees: 'a frog with a crown', clue: 'Somebody green got a gold ball back, and he was a king\'s son all along' },
+  elves: { kind: 'fairy', name: 'The Elves and the Shoemaker', told: ['A shoemaker went to bed, and tiny elves came and made the shoes for him.', 'Every night, magic elves as small as your hand made a pair of shoes.'] },
+  redhen: { kind: 'folk', foil: 'fairy', name: 'The Little Red Hen', told: ['Who will help me? asked the Little Red Hen. Not I, said Duck. Not I, said Cat. Not I, said Dog.', 'Long ago, people told this one out loud. Not I, not I, not I, they all said to the Little Red Hen.'], sees: 'a red hen and a loaf of bread', clue: 'Nobody would help her bake, so she did it all by herself' },
+  turnip: { kind: 'folk', foil: 'fairy', name: 'The Great Big Turnip', told: ['Grandpa pulled. Grandma pulled, too. The dog pulled, too. The cat pulled, too. Out came the turnip!', 'Long ago, people told this one out loud. They pulled, and pulled, and pulled on a great big turnip.'], sees: 'animals pulling a big turnip', clue: 'They all pulled, and pulled, and pulled, and out of the ground it came' },
+  mitten: { kind: 'folk', foil: 'fable', name: 'The Mitten', told: ['A mouse got in the mitten. A frog got in, too. A rabbit got in, too. A bear got in, too!', 'Long ago, people told this one out loud. One, and one more, and one more got in a lost mitten.'], sees: 'animals inside a mitten', clue: 'It was cold, and one animal after another got in to be warm' },
+  soup: { kind: 'folk', foil: 'fairy', name: 'Stone Soup', told: ['One friend put in a carrot. One friend put in a bean. One friend put in an onion. They all had soup!', 'Long ago, people told this one out loud. One by one by one, they each put something in the soup.'] },
+  clock: { kind: 'rhyme', name: 'Hickory Dickory Dock', told: ['Hickory, dickory, dock. The mouse ran up the clock.'], rhymes: ['Dock', 'clock'], prose: 'A mouse saw a big clock, and he ran all the way up.', sees: 'a mouse on a tall clock', clue: 'Somebody little ran up, and then it struck one' },
+  wall: { kind: 'rhyme', name: 'Humpty Dumpty', told: ['Humpty Dumpty sat on a wall. Humpty Dumpty had a great fall.'], rhymes: ['Wall', 'fall'], prose: 'An egg sat on a wall, and then it fell off and broke.', sees: 'an egg with a face on a wall', clue: 'Somebody round sat up high, and then he had a great fall' },
+  moon: { kind: 'rhyme', name: 'Hey Diddle Diddle', told: ['Hey, diddle, diddle, the cat and the fiddle. The cow jumped over the moon.'], rhymes: ['Diddle', 'fiddle'], prose: 'A cat had a fiddle, and a cow jumped over a fence.', sees: 'a cow over the moon', clue: 'A farm animal jumped higher than anyone ever did' },
+  star: { kind: 'rhyme', name: 'Twinkle, Twinkle, Little Star', told: ['Twinkle, twinkle, little star. How I wonder what you are.'], rhymes: ['Star', 'are'], prose: 'We saw a little star, and we did not know its name.', sees: 'a star over a little house', clue: 'It is up above the world so high, like a diamond in the sky' },
+  hill: { kind: 'rhyme', name: 'Jack and Jill', told: ['Jack and Jill went up the hill to fetch a pail of water.'], rhymes: ['Jill', 'hill'], prose: 'Two friends walked up a hill, and they came back with some water.' },
+  rain: { kind: 'rhyme', name: 'Rain, Rain, Go Away', told: ['Rain, rain, go away. Come again another day.'], rhymes: ['Away', 'day'], prose: 'It rained, so we played inside, and then the rain stopped.' },
+  shoe: { kind: 'rhyme', name: 'One, Two, Buckle My Shoe', told: ['One, two, buckle my shoe. Three, four, shut the door.'], rhymes: ['Two', 'shoe'], prose: 'I put my shoes on by myself, and then I shut the door.' },
+  spider: { kind: 'rhyme', name: 'The Itsy Bitsy Spider', told: ['The itsy bitsy spider went up the water spout. Down came the rain and washed the spider out.'], rhymes: ['Spout', 'out'], prose: 'A small spider went up a pipe, and the rain washed it back down.' },
+  horn: { kind: 'rhyme', name: 'Little Boy Blue', told: ['Little Boy Blue, come blow your horn. The sheep\'s in the meadow, the cow\'s in the corn.'], rhymes: ['Horn', 'corn'], prose: 'A boy in blue had a horn, and he fell asleep on some hay.' },
+  lamb: { kind: 'rhyme', name: 'Mary Had a Little Lamb', told: ['Mary had a little lamb, its fleece was white as snow. And everywhere that Mary went, the lamb was sure to go.'], rhymes: ['Snow', 'go'], prose: 'A girl had a white lamb, and one day it went to school with her.' },
+  muffet: { kind: 'rhyme', name: 'Little Miss Muffet', told: ['Little Miss Muffet sat on a tuffet, eating her curds and whey.'], rhymes: ['Muffet', 'tuffet'], prose: 'A girl sat down to eat her lunch, and a spider came to see her.' },
+  bright: { kind: 'rhyme', name: 'Star Light, Star Bright', told: ['Star light, star bright, first star I see tonight.'], rhymes: ['Bright', 'tonight'], prose: 'I looked out my window, and I made a wish on a star.' },
+};
+const QUA2_OLDS = Object.keys(QUA2_OLD); export const QUA2_DRAWN = QUA2_OLDS.filter((k) => QUA2_OLD[k].clue);
+const QUA2_NOT = { fable: 'is for a story that ends with a lesson, and you hear no lesson here.', fairy: 'has magic in it, and nothing here is magic.', folk: 'is a tale people told out loud, and this is a short poem.', rhyme: 'is a short poem, and the ends of its lines rhyme. Listen for that.' };
+// Which kind is it? The old tales, and beside them little new fables and new fairy tales, since anyone can write one; a folktale and a nursery
+// rhyme are only ever the old ones. A folktale stands as a wrong answer beside a rhyme alone, for fairy tales and fables were told out loud, too.
+function qua2Kind(rng) { const kind = pick(rng, Object.keys(QUA2_KINDS)); let k = pick(rng, QUA2_OLDS.filter((x) => QUA2_OLD[x].kind === kind)); let told = pick(rng, QUA2_OLD[k].told); let foils = { fable: ['fairy', 'rhyme'], fairy: ['fable', 'rhyme'], folk: [QUA2_OLD[k].foil, 'rhyme'], rhyme: ['folk', rng() < 0.5 ? 'fable' : 'fairy'] }[kind];
+  if (kind === 'fable' && rng() < 0.5) { const teach = pick(rng, QUA2_TEACH); const T = QUA2_LESSONS[teach]; const h = pick(rng, QUA_WHO); const [x] = quaOther(rng, h); k = `new.${teach}`; told = `${qua2Fill(T.set, h, x, pick(rng, T.things))}. ${qua2Fill(T.did, h, x)}. It teaches us ${T.us}.`; }
+  if (kind === 'fairy' && rng() < 0.4) { const who = pick(rng, QUA2_PEOPLE); k = `new.${who}`; told = `${qua2Who(pick(rng, QUA2_PLAIN), who)}. Then ${quaLow(qua2Who(pick(rng, QUA2_MAGIC), who))}.`; }
+  return quaAsk(rng, { k, story: `Listen. ${told}`, prompt: 'Which kind is this?', answer: QUA2_KINDS[kind], explain: { fable: 'It has a lesson at the end, so it is a fable.', fairy: 'It has magic in it, so it is a fairy tale.', folk: `It is a folktale. People told it out loud, and the same thing comes back again and again.`, rhyme: `${kind === 'rhyme' ? QUA2_OLD[k].rhymes.join(' and ') : ''} rhyme. It is a nursery rhyme.` }[kind], wrong: foils.map((f) => [QUA2_KINDS[f], QUA2_KINDS[f], QUA2_NOT[f]]) }); }
+// Which part is the magic? A thing that no real thing can do, beside two that people do every day; {w} is who the tale is about.
+export const QUA2_PEOPLE = ['king', 'queen', 'baker', 'farmer', 'girl', 'boy', 'tailor', 'sailor'];
+export const QUA2_MAGIC = ['The {w}\'s broom danced all by itself', 'The {w}\'s rug flew over the town', 'The {w}\'s pear turned into gold', 'The {w} got as small as a mouse', 'The {w}\'s mirror said good morning', 'The {w}\'s shoe started to sing', 'The {w}\'s cup filled itself up', 'The {w} slept for a hundred years'];
+// One long everyday part and one short one stand beside the magic, so the longest is not the answer.
+export const QUA2_PLAIN = ['The {w} swept the floor', 'The {w} ate some soup', 'The {w} walked to town', 'The {w} fed the ducks', 'The {w} sang a song', 'The {w} went to bed'];
+export const QUA2_PLAIN_LONG = ['The {w} put on a red coat and some boots', 'The {w} picked some pears and ate one', 'The {w} baked bread and gave some away', 'The {w} went for a long walk in the woods', 'The {w} saw a bird sitting on the roof', 'The {w} washed the window until it was clean'];
+const qua2Who = (s, w) => s.replace('{w}', w);
+function qua2Magic(rng) { const w = pick(rng, QUA2_PEOPLE); const m = pick(rng, QUA2_MAGIC); const a = pick(rng, QUA2_PLAIN); const b = pick(rng, QUA2_PLAIN_LONG);
+  return quaAsk(rng, { k: `magic.${QUA2_MAGIC.indexOf(m)}`, story: `This is a fairy tale about a ${w}.`, prompt: 'Which part is the magic?', answer: qua2Who(m, w), explain: 'That cannot really happen, so it is the magic.', wrong: [a, b].map((s) => [qua2Who(s, w), 'That part', `can really happen. Any ${w} can do that.`]) }); }
+// Which part is only pretend? Animals in the old tales talk and work, and a real one eats, sleeps and looks around.
+const QUA2_REAL = [['took a nap', 'Taking a nap'], ['drank some water', 'Drinking water'], ['ate some lunch', 'Eating'], ['sat in the sun', 'Sitting in the sun'], ['got wet in the rain', 'Getting wet'], ['heard a noise', 'Hearing a noise'], ['went to the pond', 'Going to the pond']];
+const QUA2_PRETEND = [['read a book', 'read a book'], ['baked a pie', 'bake a pie'], ['wrote a letter', 'write a letter'], ['drove a truck', 'drive a truck'], ['said good morning', 'say good morning'], ['sewed a quilt', 'sew a quilt'], ['built a house of bricks', 'build a house of bricks'], ['told a joke', 'tell a joke'], ['swept the floor', 'sweep the floor']]; const QUA2_BEASTS = ['pig', 'hen', 'cow', 'duck', 'goat', 'cat', 'bear', 'zebra', 'puppy', 'turtle', 'elephant', 'frog'];
+function qua2Pretend(rng) { const h = pick(rng, QUA2_BEASTS); const n = quaName(h); const [did, can] = pick(rng, QUA2_PRETEND); const [a, b] = shuffle(rng, QUA2_REAL);
+  return quaAsk(rng, { k: `pretend.${can}`, story: `This is a tale about ${n}.`, prompt: 'Which part is only pretend?', answer: `${n} ${did}`, explain: `A real ${h} cannot ${can}. Animals in old tales can do what people do.`, wrong: [a, b].map(([s, name]) => [`${n} ${s}`, name, `is not pretend. A real ${h} can do that, too.`]) }); }
+// Which picture goes with it? By its name, by its own telling, or by a clue that never says what is drawn.
+function qua2Pic(rng) { const k = pick(rng, QUA2_DRAWN); const O = QUA2_OLD[k]; const way = randInt(rng, 0, 2); const wrong = shuffle(rng, QUA2_DRAWN.filter((x) => x !== k)).slice(0, 2);
+  return quaAsk(rng, { k, story: way === 0 ? null : way === 1 ? `Listen. ${O.clue}.` : `Listen. ${O.told[0]}`, prompt: way === 0 ? `Which picture goes with ${O.name}?` : 'Which picture goes with this one?', answer: quaT(`old.${k}`), explain: `That picture goes with ${O.name}.`, wrong: wrong.map((x) => [quaT(`old.${x}`), `The picture of ${QUA2_OLD[x].sees}`, `goes with ${QUA2_OLD[x].name}.`]) }); }
+// Is it a nursery rhyme? The old rhyme itself, or the same thing told with no rhyme, so what it is about never tells the answer.
+const QUA2_RHYMES = QUA2_OLDS.filter((k) => QUA2_OLD[k].kind === 'rhyme');
+function qua2Rhyme(rng) { const k = pick(rng, QUA2_RHYMES); const O = QUA2_OLD[k]; const yes = rng() < 0.5;
+  return quaAsk(rng, { k, story: `Listen. ${yes ? O.told[0] : O.prose}`, prompt: 'Is this a nursery rhyme?', yes, explain: yes ? `Yes. ${O.rhymes.join(' and ')} rhyme, and it is a short poem.` : `No. It tells what happened, and no two words rhyme.`, why: yes ? `nothing rhymes, but ${O.rhymes[0].toLowerCase()} and ${O.rhymes[1]} do.` : 'it is a short poem that rhymes, but no two words rhyme here.' }); }
+
+// Who is talking? A play for two or three animals. The one who talks first has the high voice and the other the low one, so a child hears two actors.
+export const QUA2_LINES = [['Where is my hat?', 'It is on your head!', '{h} could not find {p} hat, and it was on {p} head'], ['Who ate the pie?', 'I did, and it was good!', '{h} looked for the pie, and {x} had eaten it'], ['Can you come and play?', 'I will get my boots!', '{h} wanted to play, so {x} put on some boots'], ['What is in the box?', 'It is a surprise!', '{h} saw a box, and {x} did not say what was in it'], ['Is it time for bed?', 'Yes, the moon is up!', '{h} was sleepy, and {x} saw that the moon was up'], ['Why is it so dark?', 'You have your eyes shut!', '{h} thought it was dark, and {p} eyes were shut'], ['Who is at the door?', 'It is only me!', '{h} went to the door, and there was {x}'], ['What is that noise?', 'That is my new drum!', '{h} heard a noise, and it was {x} with a new drum'], ['Do you like my coat?', 'I love the buttons!', '{h} had a new coat, and {x} loved the buttons'], ['Can I have a turn?', 'Yes, after one more slide!', '{h} wanted a turn, and {x} slid one more time'], ['Where are we going?', 'We are going to the beach!', '{h} got in the car, and {x} drove to the beach'], ['How did you get so muddy?', 'I fell in the pond!', '{h} saw that {x} was muddy from the pond']];
+export const QUA2_WANTS = [['I want to bake a cake!', 'I will mix it up!', 'It is done!'], ['I lost my boots!', 'I will look under the bed!', 'Here they are!'], ['I cannot sleep!', 'I will count the stars!', 'Good night!'], ['I want to sing!', 'I will sing very loud!', 'What a good song!'], ['My tower fell down!', 'I will build it again!', 'Now it is so tall!'], ['I want to see the moon!', 'I will climb up the hill!', 'There it is!'], ['I want to dance!', 'I will spin and spin!', 'I am so dizzy!'], ['I need a bed!', 'I will get some hay!', 'Now it is soft!']];
+const QUA2_SMALL = ['Good morning!', 'What a nice day!', 'Hello, friend!', 'I am on my way home.', 'It looks like rain.'];
+const qua2Out = (k) => `${quaName(k)} comes out.`; const qua2Two = (rng) => { const h = pick(rng, QUA_WHO); const [x, y] = quaOther(rng, h, 2); return [h, x, y]; };
+function qua2Said(rng) { const [h, x, y] = qua2Two(rng); const L = pick(rng, QUA2_LINES); const first = rng() < 0.5; const [who, other, line, off] = first ? [h, x, L[0], L[1]] : [x, h, L[1], L[0]];
+  return { ...quaAsk(rng, { k: h, story: `Here is a play. ${qua2Out(h)} ${L[0]} ${qua2Out(x)} ${L[1]}`, prompt: `Who said, ${line.replace(/[.!]$/, '?')}`, answer: quaT(`who.${who}`), explain: `${quaName(who)} came out, and then we heard those words.`, wrong: [[quaT(`who.${other}`), quaName(other), `said, ${off}`], [quaT(`who.${y}`), quaName(y), 'is not in this play at all.']] }), voices: [[L[0], 'high'], [L[1], 'low']] }; }
+function qua2Main(rng) { const [h, x, y] = qua2Two(rng); const W = pick(rng, QUA2_WANTS); const small = pick(rng, QUA2_SMALL); const way = pick(rng, [0, 0, 1, 2]); const H = (n) => `${qua2Out(h)} ${W.slice(0, n).join(' ')}`; const X = `${qua2Out(x)} ${small}`;
+  const story = [`${X} ${H(3)}`, `${H(2)} ${X} ${quaName(h)} comes back. ${W[2]}`, `${H(3)} ${X}`][way];
+  return { ...quaAsk(rng, { k: h, story: `Here is a play. ${story}`, prompt: 'Who is the play mostly about?', answer: quaT(`who.${h}`), explain: `${quaName(h)} wants something and talks the most, so ${quaName(h)} is the main character.`, wrong: [[quaT(`who.${x}`), quaName(x), 'is in the play, and only says one thing.'], [quaT(`who.${y}`), quaName(y), 'is not in this play at all.']] }), voices: [...W.map((w) => [w, 'high']), [small, 'low']] }; }
+// Who is telling it? One of the characters, with I and my, or a storyteller outside the story, with names and he or she. mine and theirs are one
+// thing that happened, told the two ways.
+export const QUA2_EVENTS = [['I lost my hat, and {x} found it', '{h} lost {p} hat, and {x} found it'], ['I made a cake, and {x} ate it', '{h} made a cake, and {x} ate it'], ['I fell in the mud, and {x} got me out', '{h} fell in the mud, and {x} got {o} out'], ['I saw a star, and {x} saw it, too', '{h} saw a star, and {x} saw it, too'], ['I hid, and {x} looked for me', '{h} hid, and {x} looked for {o}'], ['I got a letter, and {x} read it to me', '{h} got a letter, and {x} read it to {o}'], ['I was cold, and {x} gave me a coat', '{h} was cold, and {x} gave {o} a coat'], ['I had a cold, and {x} made me some soup', '{h} had a cold, and {x} made {o} some soup'], ['I could not sleep, and {x} sang to me', '{h} could not sleep, and {x} sang to {o}'], ['I dug a hole, and {x} fell in it', '{h} dug a hole, and {x} fell in it']];
+function qua2Teller(rng) { const [h, x] = qua2Two(rng); const E = pick(rng, QUA2_EVENTS); const own = rng() < 0.5; const H = quaName(h); const X = quaName(x);
+  return quaAsk(rng, { k: h, story: own ? `Listen. My name is ${H}. ${qua2Fill(E[0], h, x)}.` : `Listen. This is about ${H}. ${qua2Fill(E[1], h, x)}.`, prompt: 'Who is telling this?', answer: own ? quaT(`who.${h}`) : quaT('teller'), explain: own ? `${H} says I, so ${H} is telling it.` : `Nobody says I. It says ${H}, so a storyteller outside the story is telling it.`,
+    wrong: [own ? [quaT('teller'), 'A storyteller', `is outside the story, and would say a name and not I.`] : [quaT(`who.${h}`), H, 'is in the story, and would say I. Nobody says I here.'], [quaT(`who.${x}`), X, `is in the story, but these are not the words ${X} would say.`]] }); }
+// Which one would the character tell, and which one a storyteller? One thing that happened, told three ways.
+const QUA2_ONE = [['lost {m} hat', 'hat'], ['made a big cake', 'cake'], ['fell in the mud', 'mud'], ['saw a star', 'star'], ['got a letter', 'letter'], ['found {m} boots', 'boots'], ['dug a deep hole', 'hole'], ['climbed the hill', 'hill'], ['rode in a boat', 'boat'], ['slept in the hay', 'hay']];
+function qua2Which(rng) { const [h] = qua2Two(rng); const H = quaName(h); const [did, about] = pick(rng, QUA2_ONE); const own = rng() < 0.5; const she = QUA_TALES[h].she; const say = (who, m) => `${who} ${did.replace('{m}', m)}`; const his = she ? 'her' : 'his';
+  const I = say('I', 'my'); const we = say('We', 'our').replace(/hat$/, 'hats'); const name = say(H, his); const s = say(she ? 'She' : 'He', his);
+  return quaAsk(rng, { k: `${h}.${about}`, story: null, prompt: own ? `Which one does ${H} tell about ${quaSay('{self}', h)}?` : `Which one does a storyteller tell about ${H}?`, answer: own ? I : name, explain: own ? `${H} says I, and the word I means me.` : `A storyteller is outside the story, so the storyteller says ${H}.`,
+    wrong: own ? [[name, 'That one', `is how somebody else talks about ${H}.`], [s, 'That one', 'is how somebody else talks. Listen for the word that means me.']] : [[I, 'That one', `is how ${H} talks. A storyteller is outside the story.`], [we, 'That one', 'is how somebody inside the story talks.']] }); }
+// A play, or a story? The actors on a stage do the talking in a play, and a storyteller tells the other.
+function qua2Play(rng) { const [h, x] = qua2Two(rng); const L = pick(rng, QUA2_LINES); const play = rng() < 0.5; const stage = quaT(`stage.${h}.${x}`); const book = quaT(`bookof.${h}`);
+  const q = quaAsk(rng, { k: h, story: play ? `Listen. ${qua2Out(h)} ${L[0]} ${qua2Out(x)} ${L[1]}` : `Listen. One day, ${quaSay(L[2].replace('{x}', quaName(x)), h)}.`, prompt: 'Is it a play, or a story?', answer: play ? stage : book, explain: play ? 'We hear the actors talk, one and then the other, so it is a play.' : 'A storyteller tells what happened, so it is a story.',
+    wrong: [play ? [book, 'A story', 'has a storyteller who tells it, and here only the animals talk.'] : [stage, 'A play', 'has actors who say the words, and here nobody comes out to talk.']] }); return play ? { ...q, voices: [[L[0], 'high'], [L[1], 'low']] } : q; }
+Object.assign(GENERATORS, {
+  'qua2-teach-what': (rng) => qua2Teach(rng), 'qua2-teach-about': (rng) => qua2About(rng), 'qua2-teach-part': (rng) => qua2Part(rng), 'qua2-teach-who': (rng) => qua2Use(rng), 'qua2-teach-yesno': (rng) => qua2Fits(rng),
+  'qua2-old-kind': (rng) => qua2Kind(rng), 'qua2-old-magic': (rng) => qua2Magic(rng), 'qua2-old-pretend': (rng) => qua2Pretend(rng), 'qua2-old-picture': (rng) => qua2Pic(rng), 'qua2-old-rhyme': (rng) => qua2Rhyme(rng),
+  'qua2-say-who': (rng) => qua2Said(rng), 'qua2-say-main': (rng) => qua2Main(rng), 'qua2-say-teller': (rng) => qua2Teller(rng), 'qua2-say-which': (rng) => qua2Which(rng), 'qua2-say-play': (rng) => qua2Play(rng),
+});
+// The pictures of these three lessons, tokens of the kind tale: old.race is an old tale's picture, stage.pig.hen two actors on a stage, bookof.pig
+// a storybook open at Pig's picture, and teller a storyteller with a book. quaRead, quaTokName and quaHeard above hand such a token here.
+const QUA2_HEARD = { race: ['tortoise|hare'], dove: ['ant', 'dove'], crow: ['crow', 'pebble'], wolf: ['sheep', 'wolf'], coach: ['pumpkin', 'coach'], beans: ['bean'], prince: ['frog', 'prince'], redhen: ['red hen'], turnip: ['turnip'], mitten: ['mitten'], clock: ['mouse', 'clock'], wall: ['humpty|egg', 'wall'], moon: ['cow', 'moon'], star: ['star'] };
+export function qua2Read(p) { const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k); if (p[0] === 'old') return p.length === 2 && own(QUA2_HEARD, p[1]) ? { kind: 'old', k: p[1], name: QUA2_OLD[p[1]].sees, heard: QUA2_HEARD[p[1]] } : null;
+  if (p[0] === 'stage') return p.length === 3 && p[1] !== p[2] && own(QUA_TALES, p[1]) && own(QUA_TALES, p[2]) ? { kind: 'stage', a: p[1], b: p[2], name: `${quaName(p[1])} and ${quaName(p[2])} on a stage`, heard: ['play|stage|actors'] } : null;
+  if (p[0] === 'bookof') return p.length === 2 && own(QUA_TALES, p[1]) ? { kind: 'bookof', k: p[1], name: `a storybook about ${quaName(p[1])}`, heard: ['story|book'] } : null; return p.length === 1 && p[0] === 'teller' ? { kind: 'teller', name: 'a storyteller with a book', heard: ['storyteller|teller|grandma'] } : null; }
 
 // ---- Five new science lessons (pass QR, engineer S4): Test a push, Make some shade, The right place to live, Who changed this place? and
 // Get ready for the weather. In plain terms: each teaches a kindergarten standard no lesson taught. Every picture they show is a token of

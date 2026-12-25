@@ -16515,6 +16515,9 @@ export const COLOR_PAGES = {
   'who-and-where-k': ['D520', 'A pig stacking bricks into a low wall in front of a big barn, a hen walking past her on the path, the sun over the barn roof, a fence and four sunflowers beside the barn'],
   'trouble-and-fix-k': ['D521', 'A big pie upside down in a puddle of mud at the edge of a pond, a turtle beside it holding a tray with a whole watermelon on it, a bee over his head, reeds and three lily pads in the pond, flags on a string between two trees'],
   'find-the-proof': ['D528', 'A zebra and a duck sitting side by side under a big tree, a wide storybook open across their knees, the duck pointing one wing at a page with a picture of a small house, an ant on a leaf looking on, two hills and three flowers behind'],
+  'what-the-story-teaches': ['D530', 'A tortoise walking past a hare who is asleep under a big tree, a finish ribbon between two posts at the end of the path, a snail on a rock watching, a fence and five daisies beside the path, drawn as an outline to color'],
+  'tales-long-told': ['D531', 'A round pumpkin coach with two big wheels and curly vines, two mice sitting on the front seat, a castle on a hill behind it, a crescent moon and six stars in the sky, a path with a row of bushes, drawn as an outline to color'],
+  'who-says-it': ['D538', 'A small stage with striped curtains tied back on both sides, a pig in a big hat and a hen facing each other in the middle of it, a painted tree and a painted sun behind them, a frog and a duck seen from the back, watching from a bench, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

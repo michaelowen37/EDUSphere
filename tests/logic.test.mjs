@@ -6273,7 +6273,9 @@ const PREK_DERIVE = {
   // Since pass NE Start or end of the name and Write it by its sounds too (Claude's design, the reason of Q88 and Q89), and since pass NF Hear it
   // in a word, whose first line says C's name starts with sss.
   // Since pass NI Q, V and Y too, whose V says vvv, a breath the app makes as it makes fff and zzz (and its second line says fff).
-  { const OB = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y'];
+  { const OB = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y',
+      // Since pass QR kindergarten's three consonant sounds lessons, by the same reason.
+      'letter-sounds', 'letter-sounds-more', 'letter-sounds-last'];
     const hisses = (t, once) => L.speechPieces(t, once ? { once: true } : {}).filter((p) => p.sound && p.sound.length === 1 && 'sfzv'.includes(p.sound));
     const obTexts = [];
     for (const id of OB) { const m = L.getModule(id); for (const l of m.lesson.script) obTexts.push(l.say); for (const w of ((STORIES_NB[id] || {}).words || [])) obTexts.push(w);
@@ -7707,7 +7709,7 @@ const PREK_DERIVE = {
   //    and an own property of Object is no mark. Plants: the old grid rule and the old letter rule, each caught. Since pass NM's round three a
   //    print choice's noun is its question's (one noun for a question's print choices, so none names the answer), held by the print-name
   //    check, so print choices are read there and not here.
-  const NINE = ['r-tap-letter', 'r-after', 'r-before', 'rs-word-starts', 'rs-letter-for-sound', 's9-pair-letter'];   // six since pass QR: r-match-small and r-match-big retired, and r-first-letter asks among the word's own three letters
+  const NINE = ['r-tap-letter', 'r-after', 'r-before', 'rs-letter-for-sound', 's9-pair-letter'];   // five since pass QR: r-match-small, r-match-big and rs-word-starts retired, and r-first-letter asks among the word's own three letters
   const fours = (g) => gen(g, 40).filter((x) => x && (x.choices || []).length === 4 && x.choices.every((c) => /^[A-Za-z]$/.test(String(c))));
   // Since pass NL every small letters lesson's tap offers a letter in both sizes, Almost the same's and More small letters' as Small letters'.
   const gridOk = taps.every((x) => L.lettersInBothSizes(x.choices)) && ['p4-kpuy-tap', 'p4-eirt-tap'].every((g) => gen(g, 200).every((x) => L.lettersInBothSizes(x.choices))) && NINE.every((g) => fours(g).length > 0 && fours(g).every((x) => !L.lettersInBothSizes(x.choices)));
@@ -12103,7 +12105,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'bf-add-same-bottom') { const [a, p, b] = nums.flatMap((f) => f.split('/').map(Number)).filter((_, i) => i !== 3); if (q.answer !== `${a + b}/${p}`) problems.push('same-bottom sum wrong'); }
     // Letter sounds and rhymes, re-derived from the words themselves
     const RHYME_END = (w) => w.slice(-2);
-    if (genId === 'rs-word-starts' && q.answer !== q.story.replace(/\.$/, '').toLowerCase()[0].toUpperCase()) problems.push('first sound letter wrong');
+    // (Kindergarten's four letter sounds lessons are read by their own block since pass QR, qr2t, which works every sound out from the spelling.)
     if (genId === 'pl-tap-letter' && q.answer !== q.prompt.match(/letter (\w)/)[1]) problems.push('pre-K tap letter wrong');
     // Grade 5 math, re-derived from the prompt
     if (genId === 'g5-add-decimals') { const [a, b] = q.prompt.match(/[\d.]+/g).map(Number); if (Math.abs(a + b - Number(q.answer)) > 0.001) problems.push('decimal sum wrong'); }
@@ -12363,9 +12365,6 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'pl-letter-look') { const P4_LOOK = { A: 'has two slanted sides and a bar across the middle', B: 'has two round bumps', C: 'is curved, like a cookie with a bite out of it', D: 'has a straight line and one big curve', E: 'has a line down and three lines across', M: 'has two pointy hills', S: 'is curvy, like a snake' }; const ALIKE = { A: ['M'], B: ['D', 'S'], C: ['B', 'D', 'S'], D: ['B', 'C', 'S'], E: [], M: ['A'], S: ['B', 'C', 'D'] };
       const look = (q.prompt.match(/^Which letter (.+)\?$/) || [])[1]; const L = Object.keys(P4_LOOK).find((k) => P4_LOOK[k] === look);
       if (!L || q.answer !== L || q.choices.length !== 3 || !q.choices.includes(L) || q.choices.some((c) => c !== L && (ALIKE[L].includes(c) || !P4_LOOK[c]))) problems.push('pre-K letter by its look wrong'); }
-    if (genId === 'rs-pick-word' && q.answer[0].toUpperCase() !== q.prompt.match(/starts with ([A-Z])/)[1]) problems.push('picked word starts with the wrong letter');
-    if (genId === 'rs-same-start') { const w = q.story.replace(/\.$/, '').toLowerCase(); if (q.answer[0] !== w[0]) problems.push('same-start word differs'); if (q.choices.filter((c) => c[0] === w[0]).length !== 1) problems.push('same-start has two matches'); }
-    if (genId === 'rs-odd-start') { const firsts = q.choices.map((c) => c[0]); const odd = q.choices.find((c) => firsts.filter((f) => f === c[0]).length === 1); if (q.answer !== odd) problems.push('odd start wrong'); }
     if (genId === 'rr-does-rhyme') { const [a, c] = q.story.replace(/\./g, '').trim().toLowerCase().split(/\s+/); /* pass IC: the setup shows Pup. Cup. */ if ((RHYME_END(a) === RHYME_END(c) ? 'Yes' : 'No') !== q.answer) problems.push('rhyme yes/no wrong'); }
     if (genId === 'rr-pick-rhyme') { const a = q.story.replace(/\.$/, '').toLowerCase(); if (RHYME_END(q.answer) !== RHYME_END(a)) problems.push('picked rhyme does not rhyme'); if (q.choices.filter((c) => RHYME_END(c) === RHYME_END(a)).length !== 1) problems.push('two choices rhyme'); }
     if (genId === 'rr-odd-rhyme') { const ends = q.choices.map(RHYME_END); const odd = q.choices.find((c) => ends.filter((e) => e === RHYME_END(c)).length === 1); if (q.answer !== odd) problems.push('odd rhyme wrong'); }
@@ -23999,7 +23998,9 @@ const moreRightProblems = (L) => { const r = {};
     // whole question, as Write it by its sounds' first letter's does.
     'p4-daws-letter',
     // Since pass QR (engineer L1), kindergarten's letter named, letter skipped and small letter named in both big and small lessons.
-    'r-tap-letter', 'r-skip-letter', 'bs-tap', 'bm-tap'];
+    'r-tap-letter', 'r-skip-letter', 'bs-tap', 'bm-tap',
+    // Since pass QR (engineer L2), kindergarten's four letter sounds lessons' twelve kinds that ask by a letter shown or for a letter heard.
+    'rs-letter-for-sound', 'rs-finish', 'rs-pick-picture', 'rsm-letter', 'rsm-finish', 'rsm-same', 'rsm-left', 'rsl-letter', 'rsl-finish', 'rsl-left', 'vk-finish', 'vk-middle'];
   // (Since pass NI, Q, V and Y's three kinds that show their letter join their twins: its yes or no, its which-sound and its picture kind.
   // Since pass NK, A, E and I's and O and U's ten banks join the list, and their two kinds that show their letter hide it: the picture kind
   // as its twins do, and the yes or no, whose card says a word where its twins' say a sound, "Listen to this word. Ant.", a group of its own.
@@ -24007,15 +24008,16 @@ const moreRightProblems = (L) => { const r = {};
   // its card the question alone, "Is this the small x?", which names the letter asked, as Big letters' yes or no's does.)
   const HIDES = { yesno: ['p3-ls-yesno', 'p4-name-yesno', 'p4-end-yesno', 'p4-soe-yesno', 'p4-hiw-yesno', 'p4-qvy-yesno'], wbs: ['p4-wbs-yesno'],
     sound: ['p3-ls-sound', 'p4-name-sound', 'p4-end-sound', 'p4-soe-sound', 'p4-hiw-sound', 'p4-qvy-sound'], name: ['pl-is-letter'], sign: ['p3-ab-in-word'],
-    pic: ['p3-ls-pic', 'p4-name-pic', 'p4-end-pic', 'p4-soe-pic', 'p4-hiw-pic', 'p4-wbs-end', 'p4-qvy-pic', 'p4-aei-pic', 'p4-ou-pic'], word: ['p4-wbs-word'], yesword: ['p4-aei-yesno', 'p4-ou-yesno'], small: ['p4-sml-yesno', 'p4-kpuy-yesno', 'p4-eirt-yesno'], heard: ['p4-print-tells'] };
+    pic: ['p3-ls-pic', 'p4-name-pic', 'p4-end-pic', 'p4-soe-pic', 'p4-hiw-pic', 'p4-wbs-end', 'p4-qvy-pic', 'p4-aei-pic', 'p4-ou-pic', 'rs-pick-picture'], word: ['p4-wbs-word', 'rsm-left', 'rsl-left'], yesword: ['p4-aei-yesno', 'p4-ou-yesno', 'vk-middle'], small: ['p4-sml-yesno', 'p4-kpuy-yesno', 'p4-eirt-yesno'], heard: ['p4-print-tells'] };
   // The prints a device with a voice makes over the seeds (one for every bank but these): Write it by its sounds' yes or no, first or at the
   // end, and Start or end of the name's picture kind, starts with or, beside X, ends with.
   const TWO_PRINTS = ['p4-wbs-yesno', 'p4-soe-pic'];
   // The word kind's first sentence, what its two letters are for, by the test's own rule.
-  const wordSetup = (q) => (/^(These two letters are for the first sound and the last sound of a word\.) Now listen to these /.exec(q.story) || [])[1] || null;
+  const wordSetup = (q) => (/^(These two letters are for the first sound and the last sound of a word\.|These two letters start two of the words\.) Now listen to these /.exec(q.story) || [])[1] || null;
   const hiding = Object.values(HIDES).flat();
   const lessons = ['letters-and-sounds', 'look-and-write', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word',
-    'a-and-b', 'big-letters', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'q-v-and-y', 'a-e-and-i', 'o-and-u', 'small-letters', 'almost-the-same', 'more-small-letters', 'print-tells-us', 'draw-and-write-story', 'letter-names', 'big-and-small-letters', 'big-and-small-more'];
+    'a-and-b', 'big-letters', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'q-v-and-y', 'a-e-and-i', 'o-and-u', 'small-letters', 'almost-the-same', 'more-small-letters', 'print-tells-us', 'draw-and-write-story', 'letter-names', 'big-and-small-letters', 'big-and-small-more',
+    'letter-sounds', 'letter-sounds-more', 'letter-sounds-last', 'vowel-sounds-k'];
   const banks = [...new Set(lessons.flatMap((id) => L.getModule(id).generators))];
   const words = (t) => String(t || '').toLowerCase().match(/[a-z']+/g) || [];
   // Words that only point or join (since pass NI "that", from the picture kinds' "the sound that J says", which after Ready reads "the sound
@@ -24033,14 +24035,14 @@ const moreRightProblems = (L) => { const r = {};
     if (HIDES.name.includes(g)) { const m = /^Is this the letter ([A-Z])\?$/.exec(q.prompt); return m ? `Listen to a letter's name.\u00A0${m[1]}.` : null; }
     if (HIDES.sign.includes(g)) { const m = /^Here is the word [a-z]+, the way a sign shows it\.$/.exec(q.story); return m && /^Tap the letter [A-Z]\.$/.test(q.prompt) ? q.prompt : null; }
     if (HIDES.pic.includes(g)) { const m = /^This is the letter ([A-Z])\. (Now listen to these (two|three)\. .+)$/.exec(q.story); return m ? m[2] : null; }
-    if (HIDES.word.includes(g)) { const m = /^These two letters are for the first sound and the last sound of a word\. (Now listen to these three\. .+)$/.exec(q.story); return m ? m[1] : null; }
+    if (HIDES.word.includes(g)) { const m = /^These two letters (?:are for the first sound and the last sound of a word|start two of the words)\. (Now listen to these three\. .+)$/.exec(q.story); return m ? m[1] : null; }
     if (HIDES.small.includes(g)) return /^Is this the small [a-z]\?$/.test(q.prompt) ? q.prompt : null;
     // Since pass NS: the print card says the question alone, its answers listed after it.
     if (HIDES.heard.includes(g)) return q.prompt === 'What does this print tell us?' ? q.prompt : null;
     return null; };
   const faults = (list, cardOf, besideOf, upOf = (q) => L.cardQuestion(q, true)) => {
     const out = [];
-    if (JSON.stringify([...list].sort()) !== JSON.stringify([...WANT].sort())) out.push('the list is not the 72');
+    if (JSON.stringify([...list].sort()) !== JSON.stringify([...WANT].sort())) out.push('the list is not the 84');
     // Since pass OD (engineer E2) every bank on the list is one this block reads, so a bank whose lesson is not on the lessons list below
     // cannot sit on the card's list unread (its lesson left off, planted, caught by the undo-alone run).
     for (const g of list) if (!banks.includes(g)) out.push(`${g}: on the list, its lesson unread`);
@@ -24118,8 +24120,8 @@ const moreRightProblems = (L) => { const r = {};
     faults(L.GROWN_UP_CARD_BANKS, L.grownUpCard, (q) => L.printedQuestion(q, false)).length > 0,
     faults(L.GROWN_UP_CARD_BANKS, (q) => { const c = L.grownUpCard(q); return c && { ...c, sounds: null }; }, L.cardQuestion).some((f) => /the sounds/.test(f)),
     // (Since pass NI the bank added is Look and write's real letter, since the picture banks are on the list.)
-    faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-look-real']), L.grownUpCard, L.cardQuestion).some((f) => /not the 72/.test(f)),
-    faults(new Set([...L.GROWN_UP_CARD_BANKS].filter((g) => g !== 'p4-wbs-first')), L.grownUpCard, L.cardQuestion).some((f) => /not the 72|off the list/.test(f)),
+    faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-look-real']), L.grownUpCard, L.cardQuestion).some((f) => /not the 84/.test(f)),
+    faults(new Set([...L.GROWN_UP_CARD_BANKS].filter((g) => g !== 'p4-wbs-first')), L.grownUpCard, L.cardQuestion).some((f) => /not the 84|off the list/.test(f)),
     // Since pass NS (Q122 (a)): the print card after Ready with the voiced frame, its line after the list saying sound, and the card that
     // does not hide its picture.
     faults(L.GROWN_UP_CARD_BANKS, L.grownUpCard, (q) => (HIDES.heard.includes(q.genId) ? { story: null, prompt: q.printed } : L.cardQuestion(q))).some((f) => /p4-print-tells s\d+: after Ready the print/.test(f)),
@@ -24157,7 +24159,7 @@ const moreRightProblems = (L) => { const r = {};
   // The hiding kinds whose card stops before the question (twelve in pass NH, twenty-two since pass NI, twenty-six since pass NK) ask the grown-up to read it after
   // Ready (every seed is read above).
   const askers = [...L.GROWN_UP_CARD_BANKS].filter((g) => L.grownUpCard(L.generateQuestion(g, 1)).asks).sort();
-  ok(`with no voice, the 72 banks on the grown-up's card's list (the 71 letters banks, since pass QR kindergarten's four asked by ear, since pass OD Draw and write about a story's letter among them, and, since pass NS at Mikey's answer to Q122, Print tells us something's what this print tells us) show it, its words the whole question and a which-sound card's sounds in the buttons' order, and print beside the answers what a device with a voice prints, naming and leaning no answer; thirty-one kinds hide their picture or letter while the card is up, each card's words worked out here from its question, nothing printed above it, only the question after Ready (and two kinds' setups) and none of the voice's words lost, and the twenty-six whose card stops before the question telling the grown-up to read it after Ready, the sign word card the words above the sign, and the ten picture cards, since pass NI's round one screen read, after their names to read the question (the two letters' word card, the words above the letters) and point to each picture and say its name again; no other bank of the twenty lessons has a card (Q91 (a), pass NG; Q96 (a) and Q97 (a), pass NH; Q98 (a) and Q, V and Y, pass NI; A, E and I, O and U and Small letters, pass NK, whose yes or no's card says its whole question, as Big letters' does; since pass NS, Q122 (a), the print card, a hiding kind whose card says its question and lists its answers, its buttons numbered, its line after the list saying to read the question first since round one's code and screen reads; twenty-four near misses caught)`, real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_BANKS.size === 68 /* 68 since pass OD, Draw and write about a story's letter */ && L.GROWN_UP_CARD_HIDES.size === hiding.length && hiding.length === 31 && JSON.stringify(askers) === JSON.stringify(hiding.filter((g) => !HIDES.sign.includes(g) && !HIDES.small.includes(g) && !HIDES.heard.includes(g)).sort()), `${real.slice(0, 6).join(' | ')}; plants ${plants}; askers ${askers.length}`);
+  ok(`with no voice, the 84 banks on the grown-up's card's list (the 83 letters banks, since pass QR kindergarten's four asked by ear, since pass OD Draw and write about a story's letter among them, and, since pass NS at Mikey's answer to Q122, Print tells us something's what this print tells us) show it, its words the whole question and a which-sound card's sounds in the buttons' order, and print beside the answers what a device with a voice prints, naming and leaning no answer; thirty-five kinds hide their picture or letter while the card is up, each card's words worked out here from its question, nothing printed above it, only the question after Ready (and two kinds' setups) and none of the voice's words lost, and the thirty whose card stops before the question telling the grown-up to read it after Ready, the sign word card the words above the sign, and the fourteen picture cards, since pass NI's round one screen read, after their names to read the question (the two letters' word cards, the words above the letters) and point to each picture and say its name again; no other bank of the twenty-four lessons has a card (Q91 (a), pass NG; Q96 (a) and Q97 (a), pass NH; Q98 (a) and Q, V and Y, pass NI; A, E and I, O and U and Small letters, pass NK, whose yes or no's card says its whole question, as Big letters' does; since pass NS, Q122 (a), the print card, a hiding kind whose card says its question and lists its answers, its buttons numbered, its line after the list saying to read the question first since round one's code and screen reads; twenty-four near misses caught)`, real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_BANKS.size === 80 /* 80 since pass QR (L2), kindergarten's four letter sounds lessons' twelve; 68 since pass OD, Draw and write about a story's letter */ && L.GROWN_UP_CARD_HIDES.size === hiding.length && hiding.length === 35 && JSON.stringify(askers) === JSON.stringify(hiding.filter((g) => !HIDES.sign.includes(g) && !HIDES.small.includes(g) && !HIDES.heard.includes(g)).sort()), `${real.slice(0, 6).join(' | ')}; plants ${plants}; askers ${askers.length}`);
 })(); }
 // Every letters bank read (pass NG, round one's code read: a new letters bank joining the card was kept by memory alone). Every bank of
 // every read-aloud course is read at seeds 1 to 60: one that asks a letters question (isLettersQuestion: single letters, sounds the voice
@@ -24193,7 +24195,7 @@ const moreRightProblems = (L) => { const r = {};
     faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-feel-moment']), L.GROWN_UP_CARD_WAITING).some((f) => /p3-feel-moment: on the card's list, not a letters bank/.test(f)),
     faults(L.GROWN_UP_CARD_BANKS, L.GROWN_UP_CARD_WAITING, new Set([...L.GROWN_UP_CARD_OTHER, 'p4-name-letter'])).some((f) => /p4-name-letter: named as the card's other kind, a letters bank/.test(f))];
   ok(`every letters bank of a read-aloud course that prints differently with no voice (${lettersBanks.length}, the picture banks beside a letter among them) is on the grown-up's card's list (${L.GROWN_UP_CARD_BANKS.size}, the ${L.GROWN_UP_CARD_OTHER.size} that asks no letters question named on GROWN_UP_CARD_OTHER since pass NS, Q122 (a)) or waits on a question of Mikey's (${L.GROWN_UP_CARD_WAITING.size}; the seven picture banks waited on Q98 until pass NI), never both (pass NG, round one's code read; since pass NH, Q96 (a), and its round one code read; since pass NI, Q98 (a); seven near misses caught)`,
-    real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_OTHER.size === 1 && L.GROWN_UP_CARD_BANKS.size === lettersBanks.length + L.GROWN_UP_CARD_OTHER.size && lettersBanks.length === 71 /* 71 since pass QR, kindergarten's four asked by ear (engineer L1); 67 since pass OD, Draw and write about a story's letter; 66 since pass NL, Almost the same's and More small letters' four each that name a letter; 58 since pass NK's second wave, Small letters' four */ && L.GROWN_UP_CARD_WAITING.size === 0, `${real.slice(0, 6).join(' | ')}; plants ${plants}; ${lettersBanks.length}`); })(); }
+    real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_OTHER.size === 1 && L.GROWN_UP_CARD_BANKS.size === lettersBanks.length + L.GROWN_UP_CARD_OTHER.size && lettersBanks.length === 83 /* 71 since pass QR, kindergarten's four asked by ear (engineer L1); 79 since pass QR (L2), kindergarten's four letter sounds lessons' twelve; 67 since pass OD, Draw and write about a story's letter; 66 since pass NL, Almost the same's and More small letters' four each that name a letter; 58 since pass NK's second wave, Small letters' four */ && L.GROWN_UP_CARD_WAITING.size === 0, `${real.slice(0, 6).join(' | ')}; plants ${plants}; ${lettersBanks.length}`); })(); }
 // The join's and the serif runs' reach (pass NG, round two's code read): the reason after a wrong tap goes through keepLoneCapitals and ellsIn
 // with a voice as well as without, so the banks whose reasons they change are counted, every read-aloud bank at seeds 1 to 60 and every
 // wrong answer, the reason a voiced device prints: 41 banks gain a no-break space before a lone letter (27 in the seven letters lessons,
@@ -38761,7 +38763,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   // choices that all open with one same word (only the palms, only the thumbs).
   const ask = (g) => Array.from({ length: 300 }, (_, i) => L.generateQuestion(g, i + 1));
   const CLOSE = [['M', 'N'], ['T', 'D'], ['P', 'B']]; const TAUGHT = 'BDFMNPST';
-  const soundBad = (q) => q.choices.some((c) => !TAUGHT.includes(c)) || CLOSE.some((p) => p.every((x) => q.choices.includes(x)));
+  const soundBad = (q) => { const cs = q.choices.map((c) => String(c).toUpperCase()); return cs.some((c) => !TAUGHT.includes(c)) || CLOSE.some((p) => p.every((x) => cs.includes(x))); };   // in either size since pass QR
   const nameOf = (c) => String(c).split(':')[1];
   const CLOSE_FIRST = [['D', 'T'], ['R', 'W']]; const firstOf = (c) => nameOf(c)[0].toUpperCase();
   const firstBad = (q) => q.choices.includes('pic:owl') || CLOSE_FIRST.some((p) => p.every((x) => q.choices.some((c) => firstOf(c) === x))) || !q.prompt.toLowerCase().endsWith(`. is it the ${nameOf(q.choices[0])}, or the ${nameOf(q.choices[1])}?`);
@@ -38773,7 +38775,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const knowBad = (q) => /square\.$/.test(q.story) && q.choices.includes('It has four sides and four square corners');   // the rectangle's proof is true of a square too
   const echoBad = (q) => [/\bno light\b/i, /\baccident\b/i].some((re) => re.test(`${q.story || ''} ${q.prompt}`) && re.test(q.answer));
   const openBad = (q) => { const open = (c) => c.toLowerCase().split(/[ ,]/)[0]; const wrong = q.choices.filter((c) => c !== q.answer).map(open); return wrong.length > 1 && new Set(wrong).size === 1 && wrong[0] !== open(q.answer); };
-  const BANKS = [['ck-why-rule', ruleBad, { prompt: 'Why do we stop at a red light?', choices: ['To let the other cars go', 'So nobody bumps or falls'] }], ['rs-letter-for-sound', soundBad, { choices: ['S', 'C', 'M', 'B'] }], ['rs-letter-for-sound', soundBad, { choices: ['M', 'N', 'S', 'F'] }],
+  const BANKS = [['ck-why-rule', ruleBad, { prompt: 'Why do we stop at a red light?', choices: ['To let the other cars go', 'So nobody bumps or falls'] }], ['rs-letter-for-sound', soundBad, { choices: ['S', 'C', 'M', 'B'] }], ['rs-letter-for-sound', soundBad, { choices: ['M', 'N', 'S', 'F'] }], ['rs-letter-for-sound', soundBad, { choices: ['m', 'n', 's', 'f'] }],
     ['sk-first-sound', firstBad, { choices: ['pic:bee', 'pic:rabbit'], prompt: 'Tap the picture that starts with B.' }], ['sk-first-sound', firstBad, { choices: ['pic:owl', 'pic:bee'], prompt: 'Tap the picture that starts with B. Is it the owl, or the bee?' }],
     ['sk-first-sound', firstBad, { choices: ['pic:duck', 'pic:turtle'], prompt: 'Tap the picture that starts with D. Is it the duck, or the turtle?' }], ['sk-first-sound', firstBad, { choices: ['pic:whale', 'pic:rabbit'], prompt: 'Tap the picture that starts with R. Is it the whale, or the rabbit?' }],
     ['ks-name', knowBad, { story: 'This is a square.', prompt: 'How do we know?', choices: ['It has square corners and four sides the same length', 'It has four sides and four square corners', 'It is round with no corners'], answer: 'It has square corners and four sides the same length' }],
@@ -38898,6 +38900,146 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const lean = Object.entries(LEAN).filter(([id, r]) => JSON.stringify(L.getModule(id).requires) !== JSON.stringify([r])).map(([id]) => `${id} does not require ${LEAN[id]}`); const orders = L.COURSES.flatMap((c) => orderBad(c.modules, c.id));
   const swap = (id, order) => K.map((m) => (m.id === id ? { ...m, order } : m)); const plantOrder = [orderBad(swap('rhymes', 12), 'k').length > 0, orderBad(swap('trace-slant-letters', 2.5), 'k').some((x) => /comes before tracing-letters/.test(x)), planBad(swap('rhymes', 4)).length > 0];
   ok(`the Letters course runs in its plan's order and every course gives each lesson a number of its own, after the lessons it requires (pass QR, EARMARKS A227; ${L.COURSES.length} courses, ${K.length} of the plan's ${PLAN.length} lessons here${away.length ? `, waiting: ${away.join(', ')}` : ''}; three plants)`, orders.length === 0 && planBad(K).length === 0 && away.every((id) => NEW.includes(id)) && lean.length === 0 && plantOrder.every(Boolean), [...orders, ...planBad(K), ...lean].slice(0, 6).join(' | '));
+})(); }
+// Kindergarten's four letter sounds lessons (pass QR, engineer L2; qr2t). In plain terms: every sound a letter says and every sound a word
+// starts with, ends with or has in its middle is worked out again here from the word's spelling, never from the lessons' tables, and each
+// question, explanation, reason and lesson line is judged by it; a reason no pattern reads fails. The parts, each with a plant:
+//   1. one right answer a question, and it is the judge's; near sounds, and C and K, never side by side; pictures named in the buttons' order;
+//   2. a true reason for every wrong tap, 18 words at most, that never names the answer; the explanation true;
+//   3. no word heard is printed beside the answers with a voice, and none on the buttons but where reading print is the question;
+//   4. the habits: a button, always Yes, the same letters shown (or a C or a K) means the same sound, the letter always offered, the picture
+//      whose name starts with the sound asked for at the end;
+//   5. every way of asking is modeled on a line, and every word and picture asked about is said and drawn on one;
+//   6. enough different questions that a triple dose never repeats one, and a round in each lesson is full.
+{ await (async () => {
+  const SAYS = { b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', j: 'juh', k: 'cuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', q: 'kwuh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', x: 'cuh-sss', y: 'yuh', z: 'zzz' };
+  const VOWEL = { a: 'apple', e: 'elephant', i: 'igloo', o: 'octopus', u: 'umbrella' }; const HOLD = 'mnsf'; const BUZZ = 'vz';
+  const low = (t) => String(t).toLowerCase(); const name = (c) => (String(c).includes(':') ? String(c).split(':')[1] : String(c)).split('~')[0]; const one = (xs) => (xs.length === 1 ? xs[0] : null); const uniq = (xs) => [...new Set(xs)];
+  const starts = (w) => SAYS[low(w)[0]]; const ends = (w) => (/sh$/.test(low(w)) ? 'shh' : /le$/.test(low(w)) ? 'lll' : SAYS[low(w).slice(-1)]); const middle = (w) => (low(w).match(/[aeiou]/g) || []).length === 1 ? /[aeiou]/.exec(low(w))[0] : null;
+  const NEAR = [['tuh', 'duh'], ['puh', 'buh'], ['cuh', 'guh'], ['sss', 'zzz'], ['sss', 'shh'], ['mmm', 'nnn'], ['lll', 'rrr'], ['rrr', 'wuh'], ['vvv', 'fff'], ['kwuh', 'cuh'], ['kwuh', 'wuh'], ['cuh-sss', 'cuh'], ['cuh-sss', 'sss'], ['cuh-sss', 'kwuh']];
+  const near = (xs) => uniq(xs).length !== xs.length || NEAR.some((p) => p.every((x) => xs.includes(x)));
+  const heard = (q) => (/(?:^|Listen to this word\. |of this word\. )([A-Z][a-z-]+)\.(?= One of| Its vowel| Now|$)/.exec(q.story || '') || [])[1] || ''; const three = (q) => (/Now listen to these three\. (.+)$/.exec(q.story || '') || ['', ''])[1].split('. ').map((w) => low(w).replace(/\.$/, ''));
+  const shown = (q) => low((q.visual && (q.visual.text || (q.visual.b && q.visual.b.text) || (q.visual.a && q.visual.a.text))) || ''); const letterOf = (q) => (/This is the letter ([A-Z])\./.exec(q.story || '') || [])[1];
+  const forSound = (q) => { const s = (/^Tap the letter that says ([a-z-]+)\.$/.exec(q.prompt) || [])[1]; return one(q.choices.filter((c) => SAYS[low(c)] === s)); };
+  // The missing letter: the word heard, the gap where one letter goes, and the one choice that spells it.
+  const missing = (q) => { const gap = shown(q); return (gap.match(/_/g) || []).length === 1 ? one(q.choices.filter((c) => gap.replace('_', c) === low(heard(q)))) : null; };
+  const written = (q) => one(q.choices.filter((c) => c === 'print:' + low(heard(q)) && q.prompt === `Which one says ${low(heard(q))}?`));
+  const leftOver = (q) => { const ls = shown(q).split(/ +/); return q.story.startsWith('These two letters start two of the words. ') && ls.length === 2 && ls.every((x) => q.choices.filter((c) => starts(name(c)) === SAYS[x]).length === 1) ? one(q.choices.filter((c) => !ls.some((x) => SAYS[x] === starts(name(c))))) : null; };
+  const yn = (b) => (b ? 'Yes' : 'No');
+  const ASKS = {
+    'rs-letter-for-sound': forSound, 'rs-finish': missing,
+    'rs-where': (q) => { const s = SAYS[low(letterOf(q))]; const w = heard(q); return starts(w) === s && ends(w) !== s ? 'At the start' : ends(w) === s && starts(w) !== s ? 'At the end' : null; },
+    'rs-hold': (q) => yn(HOLD.includes(shown(q))),
+    'rs-pick-picture': (q) => (/ends with the sound that ([A-Z]) says/.exec(q.prompt)[1] === letterOf(q) ? one(q.choices.filter((c) => ends(name(c)) === SAYS[low(letterOf(q))])) : null),
+    'rsm-letter': forSound, 'rsm-finish': missing, 'rsm-left': leftOver, 'rsm-written': written,
+    'rsm-same': (q) => { const [a, b] = q.story.split('. ').map((w) => low(w).replace('.', '')); return shown(q).replace(/ +/, '') === a[0] + b[0] ? yn(starts(a) === starts(b)) : null; },
+    'rsl-letter': forSound, 'rsl-finish': missing, 'rsl-left': leftOver, 'rsl-written': written, 'rsl-buzz': (q) => yn(BUZZ.includes(shown(q))),
+    'vk-finish': missing, 'vk-written': written,
+    'vk-like': (q) => one(q.choices.filter((c) => name(c) === VOWEL[middle(heard(q))])),
+    'vk-same': (q) => one(q.choices.filter((c) => middle(name(c)) === middle(heard(q)))),
+    'vk-middle': (q) => yn(low(letterOf(q)) === middle(heard(q))),
+  };
+  const LESSONS = { 'letter-sounds': 'rs-', 'letter-sounds-more': 'rsm-', 'letter-sounds-last': 'rsl-', 'vowel-sounds-k': 'vk-' };
+  const BANKS = Object.keys(ASKS); const N = 1200; const Q = Object.fromEntries(BANKS.map((g) => [g, Array.from({ length: N }, (_, i) => ({ ...L.generateQuestion(g, i + 1), genId: g }))]));
+  // 1. The answer, the sounds side by side and the names' order.
+  const soundsOf = (q) => (/letter$|letter-for-sound|^rs[ml]?-finish/.test(q.genId) ? q.choices.map((c) => SAYS[low(c)]) : /left$/.test(q.genId) ? q.choices.map((c) => starts(name(c))) : []);
+  const vowelsOf = (q) => (q.genId === 'vk-finish' ? q.choices : q.genId === 'vk-like' ? q.choices.map((c) => name(c)[0]) : q.genId === 'vk-same' ? q.choices.map((c) => middle(name(c))) : q.genId === 'vk-middle' ? uniq([low(letterOf(q)), middle(heard(q))]) : []);
+  const wrongKey = (q) => { const a = ASKS[q.genId](q); return a === null || a !== q.answer || uniq(q.choices).length !== q.choices.length || near(soundsOf(q)) || ['e', 'i'].every((x) => vowelsOf(q).includes(x)); };
+  const outOfOrder = (q) => /Now listen to these three/.test(q.story || '') && three(q).join() !== q.choices.map(name).join();
+  const keyBad = BANKS.flatMap((g) => Q[g].filter((q) => wrongKey(q) || outOfOrder(q)).slice(0, 1).map((q) => `${g}: ${q.story} ${q.prompt} ${q.choices.join()} ${q.answer}`));
+  const swap = (q) => ({ ...q, answer: q.choices.find((c) => c !== q.answer) });
+  const keyPlants = BANKS.every((g) => Q[g].slice(0, 40).every((q) => wrongKey(swap(q)))) && wrongKey({ genId: 'rsm-letter', prompt: 'Tap the letter that says huh.', choices: ['h', 'c', 'k', 'j'], answer: 'h' }) && wrongKey({ genId: 'rsm-letter', prompt: 'Tap the letter that says rrr.', choices: ['R', 'W', 'H', 'J'], answer: 'R' }) && outOfOrder({ story: 'This is the letter T. Now listen to these three. Net. Pig. Turtle.', choices: ['icon:pig', 'icon:net', 'pic:turtle'] });
+  ok(`Kindergarten's four letter sounds lessons have one right answer a question, worked out from the words' spelling, with near sounds, C and K, and E and I never side by side, and pictures named in the buttons' order (pass QR, L2; ${BANKS.length} banks at ${N} seeds; each answer swapped, C beside K, R beside W and names out of order planted)`, keyBad.length === 0 && keyPlants, keyBad.slice(0, 3).join(' | '));
+  // 2. The reasons and the explanations, sentence by sentence, each read by its shape: true, false, or null when no shape reads it.
+  const S = '([a-z-]{3,7})'; const V = Object.values(VOWEL); const vow = (w) => Object.keys(VOWEL).find((x) => VOWEL[x] === low(w)); const mid = (w) => VOWEL[middle(w)];
+  const SHAPES = [
+    [new RegExp(`^The letter ([A-Za-z]) says ${S}(?:, a different sound)?\\.$`), (m, q) => SAYS[low(m[1])] === m[2] && (!/different/.test(m[0]) || !q.prompt.includes(` ${m[2]}.`))],
+    [/^Say ([a-z-]+) slowly, and listen to its (start|end)\.$/, (m, q) => low(heard(q)) === m[1] && (q.genId.endsWith('written') || (m[2] === 'start') === shown(q).startsWith('_'))],
+    [new RegExp(`^The (start|end) of the word is ${S}, and ([A-Z]) says ${S}\\.$`), (m, q) => (m[1] === 'start' ? starts : ends)(heard(q)) === m[2] && SAYS[low(m[3])] === m[4] && m[2] !== m[4]],
+    [new RegExp(`^No would mean you cannot hold it, but ([A-Z]) says ${S}, and it goes on and on\\.$`), (m, q) => HOLD.includes(low(m[1])) && SAYS[low(m[1])] === m[2] && shown(q) === low(m[1])],
+    [new RegExp(`^Yes would mean you can hold it, but ([A-Z]) says ${S}, and it is over right away\\.$`), (m, q) => !HOLD.includes(low(m[1])) && SAYS[low(m[1])] === m[2] && shown(q) === low(m[1])],
+    [new RegExp(`^(Yes|No)\\. ([A-Z]) says ${S}, and (you can hold it|it is over right away|your throat buzzes|that is only air)\\.$`), (m, q) => m[1] === q.answer && SAYS[low(m[2])] === m[3] && shown(q) === low(m[2]) && { 'you can hold it': HOLD.includes(low(m[2])), 'it is over right away': !HOLD.includes(low(m[2])), 'your throat buzzes': BUZZ.includes(low(m[2])), 'that is only air': !BUZZ.includes(low(m[2])) }[m[4]]],
+    [new RegExp(`^No would mean it is only air, but ([A-Z]) says ${S}, and that makes your throat buzz\\.$`), (m, q) => BUZZ.includes(low(m[1])) && SAYS[low(m[1])] === m[2] && shown(q) === low(m[1])],
+    [new RegExp(`^Yes would mean your throat buzzes, but ([A-Z]) says ${S}, and that is only air\\.$`), (m, q) => 'fs'.includes(low(m[1])) && SAYS[low(m[1])] === m[2] && shown(q) === low(m[1])],
+    [new RegExp(`^The ([a-z-]+) starts with ${S}, but it ends with ${S}\\.$`), (m, q) => starts(m[1]) === m[2] && ends(m[1]) === m[3] && m[2] === SAYS[low(letterOf(q))] && m[2] !== m[3]],
+    [new RegExp(`^The ([a-z-]+) ends with ${S}, not ${S}\\.$`), (m, q) => ends(m[1]) === m[2] && m[3] === SAYS[low(letterOf(q))] && m[2] !== m[3]],
+    [new RegExp(`^([A-Z][a-z-]+) (starts|ends) with ${S}, and ([A-Z]) says ${S}\\.$`), (m) => (m[2] === 'starts' ? starts : ends)(m[1]) === m[3] && SAYS[low(m[4])] === m[5] && m[3] === m[5]],
+    [new RegExp(`^([A-Z]) says ${S}\\.$`), (m) => SAYS[low(m[1])] === m[2]],
+    [new RegExp(`^No would mean they start with two sounds, but ([a-z-]+) starts with ${S}, and so does ([a-z-]+)\\.$`), (m) => starts(m[1]) === m[2] && starts(m[3]) === m[2]],
+    [new RegExp(`^Yes would mean they start with the same sound, but one starts with ${S} and one with ${S}\\.$`), (m, q) => { const ws = q.story.split('. ').map((w) => w.replace('.', '')); return m[1] !== m[2] && ws.map(starts).join() === [m[1], m[2]].join(); }],
+    [new RegExp(`^Yes\\. ([A-Z][a-z-]+) and ([a-z-]+) both start with ${S}\\.(?: C and K say the same sound\\.)?$`), (m, q) => starts(m[1]) === m[3] && starts(m[2]) === m[3] && /C and K/.test(m[0]) === (low(m[1])[0] !== m[2][0])],
+    [new RegExp(`^No\\. ([A-Z][a-z-]+) starts with ${S}, and ([a-z-]+) starts with ${S}\\.$`), (m) => starts(m[1]) === m[2] && starts(m[3]) === m[4] && m[2] !== m[4]],
+    [new RegExp(`^The ([a-z-]+) starts with ${S}, and ([A-Z]) says ${S}, so it has its letter\\.$`), (m, q) => starts(m[1]) === m[2] && SAYS[low(m[3])] === m[4] && m[2] === m[4] && shown(q).includes(low(m[3])) && low(m[1])[0] === low(m[3])],
+    [new RegExp(`^([A-Z][a-z-]+) starts with ${S}, and neither of these letters says ${S}\\.$`), (m, q) => starts(m[1]) === m[2] && m[2] === m[3] && shown(q).split(/ +/).every((x) => SAYS[x] !== m[2])],
+    [new RegExp(`^That word (start|end)s with ([a-z]), and ([A-Z]) says ${S}\\.$`), (m, q, c) => (m[1] === 'start' ? name(c)[0] : name(c).slice(-1)) === m[2] && low(m[3]) === m[2] && SAYS[m[2]] === m[4] && (m[1] === 'start' ? starts : ends)(heard(q)) !== m[4]],
+    [/^The letter ([A-Z]) says the sound at the start of ([a-z]+)\.$/, (m) => VOWEL[low(m[1])] === m[2]],
+    [/^Listen to the middle of ([a-z]+)\.$/, (m, q) => low(heard(q)) === m[1]],
+    [/^The middle of ([a-z]+) is the sound at the start of ([a-z]+), and the letter ([A-Z]) says it\.$/, (m) => mid(m[1]) === m[2] && VOWEL[low(m[3])] === m[2]],
+    [/^The ([a-z]+) starts with the sound the letter ([A-Z]) says\.$/, (m) => VOWEL[low(m[2])] === m[1]],
+    [/^([A-Z][a-z]+) starts with the sound in the middle of ([a-z]+)\.$/, (m) => mid(m[2]) === low(m[1])],
+    [/^The ([a-z]+) has the sound at the start of ([a-z]+) in its middle, and ([a-z]+) does not\.$/, (m, q) => mid(m[1]) === m[2] && low(heard(q)) === m[3] && mid(m[3]) !== m[2]],
+    [/^([A-Z][a-z]+) and ([a-z]+) both have the sound the letter ([A-Z]) says in the middle\.$/, (m) => middle(m[1]) === low(m[3]) && middle(m[2]) === low(m[3])],
+    [/^Yes\. ([A-Z][a-z]+) has the sound at the start of ([a-z]+) in its middle\.$/, (m) => mid(m[1]) === m[2]],
+    [/^No\. ([A-Z][a-z]+) has the sound at the start of ([a-z]+) in its middle, and that is the letter ([A-Z])\.$/, (m, q) => mid(m[1]) === m[2] && VOWEL[low(m[3])] === m[2] && letterOf(q) !== m[3]],
+    [/^No would mean the middle of ([a-z]+) is another sound, but it is the start of ([a-z]+)\.$/, (m) => mid(m[1]) === m[2]],
+    [/^Yes would mean ([a-z]+) has ([a-z]+)'s first sound in its middle, but it has ([a-z]+)'s\.$/, (m, q) => mid(m[1]) === m[3] && VOWEL[low(letterOf(q))] === m[2] && m[2] !== m[3]],
+    [/^That word has the letter ([A-Z]) in its middle, for the sound at the start of ([a-z]+)\.$/, (m, q, c) => middle(name(c)) === low(m[1]) && VOWEL[low(m[1])] === m[2]],
+  ];
+  const held = (t, q, c) => { const hit = SHAPES.map(([re, f]) => [re.exec(t), f]).find(([m]) => m); return hit ? !!hit[1](hit[0], q, c) : null; };
+  // The two two-sentence shapes are read whole; every other text is split at its sentence ends.
+  const splitUp = (t) => (/^(Yes|No)\. /.test(t) ? [t] : t.split(/(?<=[.!?]) (?=[A-Z])/)); const wc = (t) => t.split(/\s+/).filter(Boolean).length;
+  const whyText = (w) => `${w.name} ${w.why}`; const whyFault = (q) => { const wrong = q.choices.filter((c) => c !== q.answer); const out = [];
+    if (Object.keys(q.whyNot || {}).sort().join() !== [...wrong].map(String).sort().join()) out.push('a wrong tap with no reason');
+    for (const c of wrong) { const w = (q.whyNot || {})[c]; if (!w) continue; for (const t of [whyText(w), w.printedWhy ? `${w.name} ${w.printedWhy}` : null].filter(Boolean)) if (wc(t) > 18) out.push('long: ' + t);
+      for (const t of splitUp(whyText(w))) if (held(t, q, c) !== true) out.push(`${held(t, q, c)}: ${t}`);
+      const a = name(q.answer); if (!/^(Yes|No|At)/.test(a) && a.length > 1 && !q.prompt.includes(a) && new RegExp(`\\b${a}\\b`, 'i').test(whyText(w))) out.push('names the answer: ' + whyText(w));
+      if (/^[A-Za-z]$/.test(a) && new RegExp(`\\b[Ll]etter ${a}\\b`, 'i').test(whyText(w))) out.push('names the answer: ' + whyText(w)); }
+    for (const t of splitUp(q.explain)) if (held(t, q, q.answer) !== true) out.push(`${held(t, q, q.answer)}: explain ${t}`); return out; };
+  const whyBad = BANKS.flatMap((g) => Q[g].flatMap((q) => whyFault(q).slice(0, 1).map((f) => `${g}: ${f}`)).slice(0, 2));
+  const lie = (g, from, to) => { const q = Q[g].find((x) => Object.values(x.whyNot).some((w) => w.why.includes(from))); return !!q && whyFault({ ...q, whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([c, w]) => [c, { ...w, why: w.why.split(from).join(to) }])) }).length > 0; };
+  const whyPlants = [lie('rs-letter-for-sound', 'says tuh', 'says duh'), lie('rs-finish', 'to its end', 'to its start'), lie('rs-pick-picture', 'but it ends with', 'and it ends with'), lie('rsm-left', 'says lll', 'says rrr'), lie('rsl-buzz', 'only air', 'a buzz'), lie('vk-finish', 'start of octopus', 'start of umbrella'), lie('vk-written', 'letter A', 'letter E'), lie('rsm-same', 'cuh', 'guh'), whyFault({ ...Q['rs-hold'][0], whyNot: {} }).length > 0];
+  ok(`every wrong tap in kindergarten's four letter sounds lessons has a true reason of 18 words or fewer that never names the answer, and every explanation is true (pass QR, L2; ${SHAPES.length} shapes of sentence, each read against the words' spelling; ${whyPlants.length} changed reasons planted)`, whyBad.length === 0 && whyPlants.every(Boolean), `${whyBad.slice(0, 5).join(' | ')} ${whyPlants}`);
+  // 3. What the screen prints with a voice: none of the words heard, and no picture's name; and the tiles of print never say themselves.
+  const prints = (q) => { const p = L.printedQuestion(q, true); return low(`${p.story || ''} ${p.prompt}`); };
+  const hears = (q) => uniq([heard(q), ...three(q), ...(q.genId === 'rsm-same' ? q.story.split('. ').map((w) => w.replace('.', '')) : [])].map(low).filter(Boolean));
+  const saysPrint = (q) => hears(q).some((w) => new RegExp(`\\b${w}\\b`).test(prints(q))) || (/letter$|for-sound$/.test(q.genId) && /\b(?:[a-z])\1\1\b|says [a-z-]+\./.test(prints(q))) || (!/written$/.test(q.genId) && q.choices.some((c) => String(c).startsWith('print:')));
+  const printBad = BANKS.flatMap((g) => Q[g].filter(saysPrint).slice(0, 1).map((q) => `${g}: ${prints(q)}`));
+  const unvoiced = (q) => { const p = L.printedQuestion(q, false); return low(`${p.story || ''} ${p.prompt}`); }; const voiceless = ['rs-where', 'rsm-written', 'rsl-written', 'vk-written'].flatMap((g) => Q[g].filter((q) => new RegExp(`\\b${low(heard(q))}\\b`).test(unvoiced(q))).slice(0, 1).map((q) => `${g}: ${unvoiced(q)}`));
+  const printPlants = [saysPrint({ ...Q['rs-finish'][0], printedStory: Q['rs-finish'][0].story }), saysPrint({ ...Q['rsm-letter'][0], printed: null }), saysPrint({ ...Q['vk-same'][0], printed: Q['vk-same'][0].prompt })];
+  ok(`no word heard, and no sound asked for, is printed in kindergarten's four letter sounds lessons with a voice, and with none the banks that read print or place leave the word to the grown-up (pass QR, L2; three printed words planted)`, printBad.length === 0 && voiceless.length === 0 && printPlants.every(Boolean), `${[...printBad, ...voiceless].slice(0, 3).join(' | ')} ${printPlants}`);
+  // 4. The habits, each followed over the seeds; the bounds sit a little over what each is worth today.
+  const right = (g, guess) => Q[g].filter((q) => guess(q) === q.answer).length / N; const place = Math.max(...BANKS.filter((g) => g !== 'rs-where').flatMap((g) => [0, 1, 2, 3].map((i) => right(g, (q) => q.choices[i]) * (Q[g][0].choices.length / 2)))) ;
+  const yes = Math.max(...['rs-hold', 'rsm-same', 'rsl-buzz', 'vk-middle'].flatMap((g) => ['Yes', 'No'].map((a) => right(g, () => a)))); const where = Math.max(right('rs-where', () => 'At the start'), right('rs-where', () => 'At the end'));
+  const sameLetters = right('rsm-same', (q) => { const [a, b] = shown(q).split(/ +/); return yn(a === b); }); const anyCK = right('rsm-same', (q) => yn(/[ck]/.test(shown(q))));
+  const offered = Math.max(...BANKS.filter((g) => !/written|where|hold|same$|buzz|middle/.test(g)).flatMap((g) => { const seen = {}; const won = {}; for (const q of Q[g]) { for (const c of q.choices) seen[c] = (seen[c] || 0) + 1; won[q.answer] = (won[q.answer] || 0) + 1; } return Object.keys(won).filter((c) => seen[c] > 60).map((c) => won[c] / seen[c]); }));
+  const startsIt = right('rs-pick-picture', (q) => q.choices.find((c) => starts(name(c)) === SAYS[low(letterOf(q))])); const letterAlone = (() => { const t = {}; for (const q of Q['rs-where']) { const k = letterOf(q); (t[k] ||= {})[q.answer] = (t[k][q.answer] || 0) + 1; } return Object.values(t).reduce((n, o) => n + Math.max(...Object.values(o)), 0) / N; })(); const pictureAlone = (() => { const t = {}; for (const q of Q['rs-where']) { const k = heard(q); (t[k] ||= {})[q.answer] = (t[k][q.answer] || 0) + 1; } return Object.values(t).reduce((n, o) => n + Math.max(...Object.values(o)), 0) / N; })();
+  ok(`no habit passes a bank of kindergarten's four letter sounds lessons (pass QR, L2): one button at most ${(place * 100).toFixed(0)} against an even 50, always Yes or No ${(yes * 100).toFixed(0)}, always the start ${(where * 100).toFixed(0)}, the same letters mean the same sound ${(sameLetters * 100).toFixed(0)}, a C or a K means Yes ${(anyCK * 100).toFixed(0)}, a letter or picture whenever it is offered ${(offered * 100).toFixed(0)}, the picture that starts with the sound asked for at the end ${(startsIt * 100).toFixed(0)}, the letter alone ${(letterAlone * 100).toFixed(0)} and the word alone ${(pictureAlone * 100).toFixed(0)} for start or end`,
+    place < 0.6 && yes < 0.56 && where < 0.56 && sameLetters < 0.7 && anyCK < 0.7 && offered < 0.62 && startsIt === 0 && letterAlone < 0.66 && pictureAlone < 0.6, JSON.stringify({ place, yes, where, sameLetters, anyCK, offered, startsIt, letterAlone, pictureAlone }));
+  // 5. The lessons: each kind's own words are on a spoken line, every word and picture a question asks about is said and drawn on one, each
+  //    line that says how a word starts, ends or sounds in its middle is true, and the last word of a turn is its question.
+  const MODEL = { 'rs-letter-for-sound': /tap the letter that says sss/, 'rs-finish': /one of its letters is missing/, 'rs-where': /Is its sound at the start of the word, or at the end\?/, 'rs-hold': /Can you hold a letter's sound for a long time\?/, 'rs-pick-picture': /Which one ends with the sound that P says\?/,
+    'rsm-letter': /tap the letter that says guh/, 'rsm-finish': /one of its letters is missing/, 'rsm-same': /Do they start with the same sound\?/, 'rsm-left': /These two letters start two of the words\..*left over/, 'rsm-written': /Which one says hen\?/,
+    'rsl-letter': /tap the letter that says yuh/, 'rsl-finish': /one of its letters is missing/, 'rsl-buzz': /Put your hand on your throat, and say vvv\. Does it buzz\?/, 'rsl-left': /These two letters start two of the words\..*left over/, 'rsl-written': /Which one says yarn\?/,
+    'vk-finish': /its vowel is missing/, 'vk-like': /Which one starts with the sound in the middle of sock\?/, 'vk-same': /Which one has the same middle sound as bed\?/, 'vk-middle': /Is the sound the letter O says in the middle of duck\?/, 'vk-written': /Which one says net\?/ };
+  const drawn = (v) => (!v ? [] : v.kind === 'icon' || v.kind === 'pic' ? [`${v.kind}:${v.name}`] : v.kind === 'pair' ? [...drawn(v.a), ...drawn(v.b)] : v.kind === 'row' ? v.items.flatMap(drawn) : []);
+  const LINE = [[new RegExp(`([A-Z][a-z-]+)(?: and ([a-z-]+))? starts? with ([a-z-]+)`, 'g'), (m) => !SAYS[low(m[1])[0]] || !Object.values(SAYS).includes(m[3]) || [m[1], m[2]].filter(Boolean).every((w) => starts(w) === m[3])], [new RegExp(`([A-Z][a-z-]+)(?: and ([a-z-]+))? (?:only )?ends? with ([a-z-]+)`, 'g'), (m) => !Object.values(SAYS).includes(m[3]) || [m[1], m[2]].filter(Boolean).every((w) => ends(w) === m[3])],
+    [/\b([A-Z]) says ([a-z-]+)/g, (m) => !Object.values(SAYS).includes(m[2]) || SAYS[low(m[1])] === m[2]], [/like the start of ([a-z-]+)(?:, ([a-z-]+))? and ([a-z-]+)/g, (m, t) => { const s = (/ says ([a-z-]+)/.exec(t) || [])[1]; return [m[1], m[2], m[3]].filter(Boolean).every((w) => starts(w) === s); }],
+    [/The letter ([A-Z]) says the sound at the start of ([a-z]+)\. Hear it in the middle of ([a-z]+), ([a-z]+) and ([a-z]+)\./g, (m) => VOWEL[low(m[1])] === m[2] && [m[3], m[4], m[5]].every((w) => middle(w) === low(m[1]))], [/([A-Z][a-z]+) has ([a-z]+)'s first sound in the middle/g, (m) => mid(m[1]) === m[2]]];
+  const lineFalse = (t) => LINE.some(([re, f]) => [...t.matchAll(re)].some((m) => !f(m, t)));
+  const lessonFault = (id, lines) => { const said = lines.map((l) => l.say).join(' '); const out = []; const pics = new Set(lines.flatMap((l) => drawn(l.show))); const gens = L.getModule(id).generators;
+    if (lines.length < 10 || lines.length > 18) out.push(`${lines.length} lines`); for (const g of gens) if (!MODEL[g] || !lines.some((l) => MODEL[g].test(l.say))) out.push(`${g} not modeled`);
+    for (const c of uniq(gens.flatMap((g) => Q[g].flatMap((q) => [...drawn(q.visual), ...q.choices.filter((x) => /^(icon|pic):/.test(x)), ...drawn(q.explainVisual)])))) { if (!pics.has(c)) out.push(`${c} never drawn`); if (!new RegExp(`\\b${name(c)}\\b`, 'i').test(said)) out.push(`${name(c)} never said`); }
+    for (const x of uniq(gens.filter((g) => /letter$|for-sound$|finish$/.test(g)).flatMap((g) => Q[g].map((q) => low(q.answer))))) if (!new RegExp(`\\b${x.toUpperCase()}\\b`).test(said)) out.push(`the letter ${x} never taught`);
+    for (const l of lines) { if (!l.show) out.push('a line with no picture'); if (lineFalse(l.say)) out.push('false: ' + l.say); if (/^Your turn/.test(l.say) !== !!(l.voices && l.voices.some(([t, , k]) => k === 'turn' && l.say.endsWith(t)))) out.push('a turn that does not end its line: ' + l.say); } return out; };
+  const lessonBad = Object.keys(LESSONS).flatMap((id) => lessonFault(id, L.getModule(id).lesson.script).map((f) => `${id}: ${f}`)); const script = (id) => L.getModule(id).lesson.script;
+  const lessonPlants = [lessonFault('letter-sounds', script('letter-sounds').filter((l) => !/ends with the sound that P/.test(l.say))).some((f) => /pick-picture not modeled/.test(f)), lessonFault('letter-sounds-more', script('letter-sounds-more').map((l) => ({ ...l, say: l.say.replace('G says guh', 'G says juh') }))).some((f) => /^false/.test(f)), lessonFault('letter-sounds-last', script('letter-sounds-last').filter((l) => !/yo-yo/.test(l.say))).some((f) => /yo-yo never/.test(f)), lessonFault('vowel-sounds-k', script('vowel-sounds-k').map((l) => ({ ...l, say: l.say.replace('pig, fish and hill', 'pig, fish and cup') }))).some((f) => /^false/.test(f))];
+  const turns = Object.keys(LESSONS).map((id) => script(id).filter((l) => /^Your turn/.test(l.say)).length);
+  ok(`kindergarten's four letter sounds lessons model every way of asking, say and draw every word and picture they ask about, and say nothing false about a sound (pass QR, L2; ${Object.keys(LESSONS).map((id) => script(id).length).join(', ')} lines, ${turns.join(', ')} turns; a line left out, a wrong sound, a word never said and a wrong middle planted)`, lessonBad.length === 0 && lessonPlants.every(Boolean) && turns.every((n) => n >= 2), `${lessonBad.slice(0, 5).join(' | ')} ${lessonPlants}`);
+  // 6. Different questions: a triple dose asks a bank three times at most a round of five, so each needs six at the least; and rounds are full.
+  const FLOOR = { 'rs-letter-for-sound': 16, 'rs-finish': 26, 'rs-where': 10, 'rs-hold': 16, 'rs-pick-picture': 20, 'rsm-letter': 16, 'rsm-finish': 25, 'rsm-same': 100, 'rsm-left': 200, 'rsm-written': 10, 'rsl-letter': 10, 'rsl-finish': 14, 'rsl-buzz': 8, 'rsl-left': 40, 'rsl-written': 7, 'vk-finish': 15, 'vk-like': 15, 'vk-same': 20, 'vk-middle': 60, 'vk-written': 9 };
+  const pool = (g) => new Set(Q[g].map((q) => L.questionKey(q))).size; const short = BANKS.filter((g) => pool(g) < FLOOR[g]).map((g) => `${g} ${pool(g)}`);
+  const roundBad = []; for (const id of Object.keys(LESSONS)) for (let s = 1; s <= 200; s++) { for (const dose of [1, 3]) { const keys = L.buildAttempt(id, s, [], { dose }).core.map((q) => L.questionKey(q)); if (keys.length !== dose * L.moduleRules(id).questionsPerAttempt || new Set(keys).size !== keys.length) roundBad.push(`${id} round ${s}, dose ${dose}: ${keys.length}`); } }
+  ok(`kindergarten's four letter sounds lessons hold enough different questions, and every round is full with none repeated (pass QR, L2; ${BANKS.map((g) => pool(g)).join(', ')}; 200 rounds and 200 triple doses a lesson)`, short.length === 0 && roundBad.length === 0, [...short, ...roundBad].slice(0, 4).join(' | '));
 })(); }
 // Four of kindergarten's Counting lessons (pass QQ, engineer KC2; qq2t): Tracing numbers, One more, one less, Counting by tens and the coins.
 // In plain terms: every answer, and every sentence of every reason, is worked out again here by plain arithmetic or from this test's own

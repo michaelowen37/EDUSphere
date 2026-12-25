@@ -2231,6 +2231,7 @@ export const GAMES = [
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
   { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1' },
+  { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'jigsaw-9', kind: 'jigsaw', title: 'Big Puzzle', side: 3, minGrade: '1' },
   { id: 'pairs-many', kind: 'pairs', title: 'Many Pairs', pairs: 6, minGrade: '1' },
   // Three kinds that work on any topic (2026-09-23, Mikey: visual, hands-on games over decks): Catch (a basket under
@@ -3104,6 +3105,7 @@ export const DEMO_ROUNDS = {
   'maze-big': 500,
   'dots-star': 500,
   'jump-sums': 500,
+  'jigsaw-stories-k': 500,
   'jigsaw-9': 500,
   'pairs-many': 500,
   'path-even': 500,
@@ -79886,7 +79888,7 @@ export const WONDER = [
     id: 'w-early-words-or-pictures',
     theme: 'world',
     stage: 'early',
-    courseIds: ['letters-k'],
+    courseIds: ['letters-k', 'stories-k'],
     answerMode: 'pick',
     prompt: 'An author writes the words. An illustrator makes the pictures. Which do you think tells more of the story?',
     options: ['The words', 'The pictures', 'Not sure'],
@@ -85535,7 +85537,7 @@ export const COURSE_GAMES = {
   'first-sounds-pk': ['spot-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
   'counting-k': ['maze-small'],
   'letters-k': ['pairs-shapes'],
-  'stories-k': ['pairs-first-steps'],   // pass QU: pictures to remember, until a game of stories is made
+  'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
 };
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up
 // (pass MC), so an older student always has a game to play while every course keeps one of its own to unlock.

@@ -14549,6 +14549,13 @@ function Scene() {
     </g>
   );
 }
+// The puzzle's picture: the house scene above, or, for Stories and True Books' puzzle (pass QU), one of the twelve places its tales
+// happen in, by day or at night, a different one each round (quaPlace draws them).
+function JigsawPicture({ game, round }) {
+  if (game.scene !== 'places') return <Scene />;
+  const places = Object.keys(QUA_PLACES); const n = Math.abs(round) % (places.length * 2);
+  return quaPlace(places[n % places.length], n >= places.length, 1.4);
+}
 function JigsawGame({ game, round, demo = false }) {
   const n = game.side; const total = n * n;
   const mixed = (r) => { const o = shuffle(lcg(r * 977 + n), [...Array(total).keys()]); return o.every((v, i) => v === i) ? [...o.slice(1), o[0]] : o; };
@@ -14570,13 +14577,13 @@ function JigsawGame({ game, round, demo = false }) {
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)`, gap: 3, padding: 3, height: '100%', boxSizing: 'border-box' }}>
         {order.map((piece, slot) => (
           <button key={slot} type="button" aria-label={`Piece ${piece + 1}`} data-demo-drag={slot === demoFrom ? '' : undefined} data-demo-drop={demoFrom >= 0 && slot === order[demoFrom] ? '' : undefined} onPointerDown={(e) => start(slot, e)} style={{ padding: 0, border: `3px solid ${pick === slot ? B.gold : B.ink}`, borderRadius: 6, background: '#FFFFFF', cursor: 'grab', overflow: 'hidden', touchAction: 'none', opacity: drag && drag.moved && drag.from === slot ? 0.3 : 1 }}>
-            <svg viewBox={`${(piece % n) * s} ${Math.floor(piece / n) * s} ${s} ${s}`} width="100%" height="100%" style={{ display: 'block', pointerEvents: 'none' }} preserveAspectRatio="none"><Scene /></svg>
+            <svg viewBox={`${(piece % n) * s} ${Math.floor(piece / n) * s} ${s} ${s}`} width="100%" height="100%" style={{ display: 'block', pointerEvents: 'none' }} preserveAspectRatio="none"><JigsawPicture game={game} round={round} /></svg>
           </button>
         ))}
       </div>
       {drag && drag.moved && (
         <div aria-hidden="true" style={{ position: 'absolute', left: `${drag.x}%`, top: `${drag.y}%`, width: `${s}%`, height: `${s}%`, transform: 'translate(-50%, -50%)', pointerEvents: 'none', border: `3px solid ${B.gold}`, borderRadius: 6, background: '#FFFFFF', boxSizing: 'border-box', overflow: 'hidden', boxShadow: '0 6px 14px rgba(0,0,0,0.25)' }}>
-          <svg viewBox={`${(order[drag.from] % n) * s} ${Math.floor(order[drag.from] / n) * s} ${s} ${s}`} width="100%" height="100%" style={{ display: 'block' }} preserveAspectRatio="none"><Scene /></svg>
+          <svg viewBox={`${(order[drag.from] % n) * s} ${Math.floor(order[drag.from] / n) * s} ${s} ${s}`} width="100%" height="100%" style={{ display: 'block' }} preserveAspectRatio="none"><JigsawPicture game={game} round={round} /></svg>
         </div>
       )}
       <Done show={done} />

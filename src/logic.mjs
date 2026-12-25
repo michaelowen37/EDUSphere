@@ -57085,12 +57085,12 @@ const qr5WordWhy = (o, w, said = w, shown = 'the word you hear') => { const d = 
 const qr5Whys = (wrong, tok, why) => Object.fromEntries(wrong.map((o) => [tok(o), why(o)]));
 // Three pictures and their names in the buttons' order.
 const qr5Names = (shown) => `Now listen to these three. ${ncNames(shown)}`;
-// Two wrong pictures for a word: one that shares its start or its end, so one letter read is never enough, and one that shares a letter
-// with the first wrong one half the time, so the right word is not always the one most like the others.
+// Two wrong pictures for a word: one that starts as it does and one that ends as it does or has its vowel, wherever the lesson has them, so a
+// child who reads only one letter of the word still has two pictures to choose between. One time in five the second is any other picture.
 function qr5TwoLike(rng, w, words) {
-  const like = (a, b) => a[0] === b[0] || qr5Last(a) === qr5Last(b); const rest = words.filter((x) => x !== w);
-  const one = pick(rng, rest.filter((x) => like(x, w)).length ? rest.filter((x) => like(x, w)) : rest.filter((x) => qr5VowelOf(x) === qr5VowelOf(w)));
-  const left = rest.filter((x) => x !== one); const by = rng() < 0.5 ? w : one; const near = left.filter((x) => like(x, by)); return [one, pick(rng, near.length ? near : left)];
+  const rest = words.filter((x) => x !== w); const from = (...lists) => pick(rng, lists.find((l) => l.length)); const vowel = (x) => qr5VowelOf(x) === qr5VowelOf(w); const ends = (x) => qr5Last(x) === qr5Last(w);
+  const one = from(rest.filter((x) => x[0] === w[0]), rest.filter(ends), rest.filter(vowel)); const left = rest.filter((x) => x !== one); const both = left.filter((x) => vowel(x) && ends(x));
+  return [one, rng() < 0.2 ? pick(rng, left) : rng() < 0.4 ? from(both, left.filter(vowel), left.filter(ends), left) : from(rng() < 0.5 ? left.filter(ends) : left.filter(vowel), left.filter(vowel), left)];
 }
 // A word shown in letters, silent, and the picture it spells among three.
 function qr5Read(rng, words) {
@@ -57098,9 +57098,10 @@ function qr5Read(rng, words) {
   return { type: 'choice', story: qr5Names(shown), keyStory: 'Now listen to these three.', printedStory: 'Look at the letters, and listen.', prompt: 'Which picture do these letters spell?', printed: 'Which picture do these letters spell?', choices: shown.map(qr5Tok), answer: qr5Tok(w), aboutWords: [w],
     explain: `${capFirst(qr5Run(w))}. Say them fast together, and they make ${w}.`, visual: qr5Spaced(w), explainVisual: { kind: 'pair', a: qr5Show(w), b: qr5Spaced(w) }, whyNot: qr5Whys(wrong, qr5Tok, (o) => qr5PicWhy(o, w)), alsoRight: [] };
 }
-// A picture named, and the printed word that says it among three quiet tiles, the wrong ones a letter or two away.
+// A picture named, and the printed word that says it among three quiet tiles, the wrong ones a letter or two away. Half the time, where it can
+// be, the second wrong word is near the first one and not the right one (cat, hat, hot), so the right word is not always the one most like the others.
 function qr5Find(rng, near) {
-  const w = pick(rng, Object.keys(near)); const wrong = near[w]; const tok = (x) => `print:${x}`;
+  const w = pick(rng, Object.keys(near)); const hop = near[w].find((x) => near[x]); const next = hop && rng() < 0.6 ? near[hop].filter((x) => x !== w && !near[w].includes(x)) : []; const wrong = next.length ? [hop, pick(rng, next)] : near[w]; const tok = (x) => `print:${x}`;
   return { type: 'choice', story: `Here is a picture. ${capFirst(w)}.`, printedStory: 'Look at the picture, and listen.', prompt: `Which word says ${w}?`, printed: 'Which word says its name?', choices: shuffle(rng, [w, ...wrong]).map(tok), answer: tok(w), aboutWords: [w],
     explain: `${capFirst(qr5Run(w))}. That word says ${w}.`, visual: qr5Show(w), explainVisual: { kind: 'pair', a: qr5Show(w), b: qr5Spaced(w) }, whyNot: qr5Whys(wrong, tok, (o) => qr5WordWhy(o, w)), alsoRight: [] };
 }
@@ -57118,7 +57119,7 @@ function qr5SaysIt(rng, pairs) {
   const [a, b] = shuffle(rng, pick(rng, pairs)); const yes = rng() < 0.5; const heard = a; const shown = yes ? a : b; const d = yes ? null : qr5Apart(shown, heard);
   return { type: 'choice', story: `Listen. ${capFirst(heard)}.`, printedStory: 'Listen, and look at this word.', prompt: `Does this word say ${heard}?`, printed: 'Does this word say what you hear?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [[a, b].sort().join('-')],
     explain: yes ? `Yes. ${capFirst(qr5Run(shown))}. This word says ${shown}.` : `No. This word ${d.me}, so it says ${shown}.`, visual: qr5Spaced(shown), explainVisual: null,
-    whyNot: yes ? { No: { name: 'No', why: `would mean this word does not say ${heard}, but its sounds are ${qr5Run(shown)}.` } } : { Yes: { name: 'Yes', why: `would mean this word says ${heard}, but it ${d.me}.` } }, alsoRight: [] };
+    whyNot: yes ? { No: { name: 'No', why: `would mean this word is not ${heard}, but its sounds are ${qr5Run(shown)}.` } } : { Yes: { name: 'Yes', why: `would mean this word says ${heard}, but it ${d.me}.` } }, alsoRight: [] };
 }
 // Sounding out words: each picture word with two printed words near it, one that differs at its start or end and, wherever a plain word
 // allows it, one that differs in the middle, so all three letters count.
@@ -57203,11 +57204,12 @@ Object.assign(GENERATORS, {
       explain: `${capFirst(from)} ${['starts with', 'has', 'ends with'][at]} ${qr5Sound(from[at])}, and ${to} ${['starts with', 'has', 'ends with'][at]} ${qr5Sound(to[at])}, so ${QR5_PLACES[at].toLowerCase()} changed.`, visual: { kind: 'pair', a: qr5Show(from), b: qr5Show(to) }, explainVisual: null,
       whyNot: Object.fromEntries(wrong.map((i) => [QR5_PLACES[i], { name: QR5_PLACES[i], why: why(i), printedWhy: `stayed the same, because the two words both ${same[i]} ${qr5Sound(from[i])}${i === 1 ? ' in the middle' : ''}.` }])), alsoRight: [] };
   },
-  // The word shown is the old one, the picture is the new one, and the child finds the letter that turns one into the other.
+  // The word shown is the old one, the picture is the new one, and the child finds the letter that turns one into the other. The old letter is a
+  // wrong choice six times in ten, so a letter that is not in the word shown is not always the right one.
   'qr5-change-letter': (rng) => {
     const { at, from, to, key } = qr5Swap(rng); const old = from[at]; const x = to[at]; const vowel = at === 1; const kept = shuffle(rng, to.split('').filter((c, i) => i !== at && c !== x && QR5_VOWEL.test(c) === vowel));
     const pool = shuffle(rng, (vowel ? ['a', 'e', 'i', 'o', 'u'] : ['b', 'c', 'd', 'f', 'g', 'h', 'l', 'm', 'n', 'p', 'r', 's', 't', 'v', 'w']).filter((c) => !to.includes(c) && c !== old && (vowel ? !(to[2] === 'n' && 'aei'.includes(c)) : qr5Clear(c, x))));
-    const wrong = [old, kept.length && rng() < 0.5 ? kept[0] : pool[0]]; const why = (o) => { const say = to.includes(o) ? `says ${qr5Sound(o)}, and that letter is in the word already.` : `says ${qr5Sound(o)}, and WORD does not have that sound.`; return { name: `The letter ${o}`, why: say.replace('WORD', to), printedWhy: say.replace('WORD', 'the new word') }; };
+    const two = kept.length && rng() < 0.5 ? kept[0] : pool[0]; const wrong = rng() < 0.6 ? [old, two] : [two, two === pool[0] ? pool[1] : pool[0]]; const why = (o) => { const say = to.includes(o) ? `says ${qr5Sound(o)}, and that letter is in the word already.` : `says ${qr5Sound(o)}, and WORD does not have that sound.`; return { name: `The letter ${o}`, why: say.replace('WORD', to), printedWhy: say.replace('WORD', 'the new word') }; };
     return { type: 'choice', story: `This word says ${from}. Change one letter, and make it say ${to}.`, printedStory: 'Change one letter, and make this word say what the picture shows.', prompt: 'Which new letter do we need?', printed: 'Which new letter do we need?', choices: shuffle(rng, [x, ...wrong]), answer: x, aboutWords: [key],
       explain: `${capFirst(to)} ${['starts with', 'has', 'ends with'][at]} ${qr5Sound(x)}${vowel ? ' in the middle' : ''}, so we need the letter ${x}.`, visual: { kind: 'pair', a: qr5Spaced(from), b: qr5Show(to) }, explainVisual: { kind: 'pair', a: qr5Show(to), b: qr5Spaced(to) }, whyNot: qr5Whys(wrong, (o) => o, why), alsoRight: [] };
   },

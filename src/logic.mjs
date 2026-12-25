@@ -1752,6 +1752,19 @@ export const COURSES = [
     readAloud: true,
     modules: STORIESK_MODULES(),
   },
+  // Kindergarten's own sentences, stories and true pages (pass QU). Every lesson is spoken, and the drawing, the telling and the writing on paper are
+  // the child's, with a grown-up. An open course: each lesson opens after the ones it names in requires, by its idea.
+  {
+    id: 'writing-k',
+    linear: false,
+    keywords: ['writing', 'sentences', 'drawing', 'telling', 'steps', 'finding out'],
+    grade: 'K',
+    subject: 'Reading',
+    title: 'Say It, Draw It, Write It',
+    audience: 'Kindergarten',
+    readAloud: true,
+    modules: WRITINGK_MODULES(),
+  },
 ];
 
 // Every module from every course, in one flat list, each stamped with its courseId.
@@ -6262,6 +6275,10 @@ function STORIESK_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5H (synthesize information to create new understanding with adult assistance) and K.8F (recognize characteristics of multimodal and digital texts), and with Common Core RI.K.3 in part (with prompting and support, describe the connection between two individuals, events, ideas, or pieces of information in a text; this lesson connects two pieces of information, and leaves out the connection between two people or two events) and RI.K.9 (with prompting and support, identify basic similarities in and differences between two texts on the same topic).'],
     generators: ['qub-told', 'qub-both', 'qub-tablet', 'qub-two-books', 'qub-which-book'],
   },
+]; }
+
+// Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
+function WRITINGK_MODULES() { return [
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.

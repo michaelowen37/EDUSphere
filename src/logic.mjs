@@ -28102,6 +28102,7 @@ function SPEECHK_MODULES() { return [
     sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(A) in part (listen actively and ask questions to understand information and answer questions using multi-word responses; this lesson teaches listening and asking to understand, and which words answer a question, and leaves out asking and answering aloud), and the Common Core State Standards for English Language Arts, SL.K.1.a in part (follow agreed-upon rules for discussions (e.g., listening to others and taking turns speaking about the topics and texts under discussion); this lesson teaches that children listen in different ways, and that you ask when you did not hear, and leaves out taking turns), SL.K.2 in part (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood; this lesson teaches what was left, where and what color, and what to say when you did not understand, and leaves out asking and answering aloud) and SL.K.3 in part (ask and answer questions in order to seek help, get information, or clarify something that is not understood; this lesson teaches which question to ask for what you missed, and leaves out asking and answering aloud). Listening with brain and body follows Social Thinking\'s update of whole body listening (Truesdale, 1990).'],
     generators: ['spk-hear-detail', 'spk-say-it-back', 'spk-what-to-ask', 'spk-is-listening', 'spk-answer-fits'],
   },
+  // The new idea: some steps cannot come before another, and the first one you hear is not always the first one you do.
   {
     id: 'first-then-do',
     order: 2,
@@ -28109,29 +28110,34 @@ function SPEECHK_MODULES() { return [
     tagline: 'Hear the steps, say them back, then do them in order',
     requires: ['my-listening-body'],
     lesson: {
-      paragraphs: ['Directions often come in steps. We say first, then, last, and the order matters. First get a cup. Then fill it with water. Last, put it on the table. You cannot fill a cup before you have one, so getting the cup comes first.', 'Before you start, say the steps back. Cup, water, table. Saying them back helps you hold them in your head, and if you heard one wrong, the grown-up can fix it before you begin.', 'Hold up one finger for each step. Three steps make three fingers. If you forget a step, it is fine to ask. Then do the steps in order, first things first and last things last.', 'You can give directions too. Give a friend two steps. First, get the ball. Then, roll it to me. Say the steps in order, and ask your friend to say them back to you.'],
-      // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture). It gains the reason the
-      // order matters, a finger for each step to hold them in mind, and asking when a step is forgotten (SL.K.3); its colons
-      // are gone (Say it back: hands, sit, eat).
+      paragraphs: [
+        'Directions often come in steps, and the order matters. You cannot fill a cup that you do not have yet, so getting the cup has to come first.',
+        'Say the steps back before you start. It helps your brain hold them, and a grown-up can fix a slip while it is still small.',
+        'Listen for before, after and last. The first step you hear is not always the first one you do!'],
+      keyIdea: 'Some steps have to come first. Say the steps back, listen for before and after, and then do them in order.',
+      example: { kind: 'studio', show: 'act.sock+act.shoe', caption: 'Socks and then shoes. Try it the other way, and you will have very funny feet.',
+        another: ['Some steps do not mind. You can put on your hat and then your mittens, or your mittens and then your hat.',
+          { text: 'Before you open the paint, put on an old shirt. The paint is said first, and the shirt still comes first.', visual: { kind: 'studio', show: 'act.lid' } }] },
+      pictures: [{ serial: 'P421', step: 12, alt: 'Two boys of about five on a grassy playground, one with short black hair and brown skin in a purple t-shirt pointing at one red ball lying in the grass, the other with short brown hair and fair skin in a teal sweatshirt walking toward the ball, their teacher standing a few steps behind them, a woman with gray hair in a bun and a pink blouse' }],
       script: [
-        { say: 'Directions often come in steps. We say first, then, last, and the order matters.', show: { kind: 'flow', steps: ['first', 'then', 'last'] } },
-        { say: 'First get a cup. Then fill it with water. Last, put it on the table.', show: { kind: 'icon', name: 'cup' } },
-        { say: 'You cannot fill a cup before you have one, so getting the cup comes first.', show: null },
-        { say: 'Before you start, say the steps back. Cup, water, table.', show: { kind: 'flow', steps: ['cup', 'water', 'table'] } },
-        { say: 'Saying them back helps you hold them in your head. If you heard one wrong, the grown-up can fix it.', show: null },
-        { say: 'Hold up one finger for each step. Three steps make three fingers.', show: { kind: 'dots', count: 3 } },
-        { say: 'If you forget a step, it is fine to ask. Then do the steps in order.', show: null },
-        { say: 'You can give directions too. Give a friend two steps. First, get the ball. Then, roll it to me.', show: { kind: 'flow', steps: ['first, get the ball', 'then, roll it to me'] } },
-        { say: 'Now ask your friend to say them back to you.', show: null },
+        { say: 'Directions tell you what to do, one step at a time. Listen. Get a cup, fill it with water, and put it on the table.', show: { kind: 'studio', show: 'act.cup+act.fill+act.set' } },
+        { say: 'Which one has to come first, getting the cup or the water? The cup, because water needs something to go in. Which one has to wait? The water!', show: { kind: 'studio', show: 'act.cup+act.fill' } },
+        { say: 'Socks and shoes are like that too. The socks go on first, because a shoe goes over a sock.', show: { kind: 'studio', show: 'act.sock+act.shoe' } },
+        { say: 'Put on your coat, get your bag, and close the door. What comes first? The coat does, so nobody goes out in the cold without one. What comes right after the coat? The bag, and then the door.', show: { kind: 'row', items: [{ kind: 'icon', name: 'coat', step: 1 }, { kind: 'icon', name: 'bag', step: 2 }, { kind: 'icon', name: 'door', step: 3 }] } },
+        { say: 'Hold up one finger for each step you hear. Three steps, three fingers!', show: { kind: 'fingers', count: 3 } },
+        { say: 'Before he starts, Roshan says the steps back. Coat, bag, door! Saying them back helps his brain hold on to every one of them until he is done.', show: { kind: 'studio', show: 'kid.r.talk' } },
+        { say: 'Did Roshan say the steps back right? Yes, every step is there, in the same order. What if he says coat, door, bag? Then the answer is no, because the bag comes before the door, and he traded them.', show: { kind: 'studio', show: 'kid.r.think' } },
+        { say: 'Here is another kind of slip, and it happens to everybody. Roshan says coat, door. Which step did he leave out? The bag, so his teacher can remind him now, before he goes out without it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'door' }] } },
+        { say: 'Now listen for a tricky word. Before you ring the bell, tap the drum. What comes right before the bell? The drum does, even though you heard about the bell first!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drum', step: 1 }, { kind: 'icon', name: 'bell', step: 2 }] } },
+        { say: 'After can turn things around too. Open your book after you push in your chair. What comes last? The book, even though you heard about it first.', show: { kind: 'row', items: [{ kind: 'icon', name: 'chair', step: 1 }, { kind: 'icon', name: 'book', step: 2 }] } },
+        { say: 'Tap them in the order you do them. Tap the apple last. First tap the cup, and then tap the ball. That is cup, ball, apple!', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup', step: 1 }, { kind: 'icon', name: 'ball', step: 2 }, { kind: 'icon', name: 'apple', step: 3 }] } },
+        { say: 'If a step slips out of your head, ask. Roshan says, can you tell me the last step again, please? That is much better than a guess.', show: { kind: 'studio', show: 'kid.r.ask' } },
+        { say: 'You can give directions too. Roshan tells Benicio, first get the ball, and then roll it to me. Benicio says it back, and off he goes.', show: { kind: 'studio', show: 'kid.r.talk+kid.b.think' } },
+        { say: 'Now you try, with your grown-up. Give three steps to do in this room, and have your grown-up say them back before they start.', show: { kind: 'studio', show: 'kid.g.think' } },
       ],
-      keyIdea: 'Directions come in steps, and the order matters. Say the steps back before you start, hold up a finger for each one, ask if you forget one, and do them in order.',
-      example: { kind: 'flow', steps: ['hear the steps', 'say them back', 'do them in order'], caption: 'Hear the steps, say them back, then do them.',
-        another: ['First, wash your hands. Then, sit down. Last, eat. Say it back. Hands, sit, eat.',
-          { text: 'Two steps for a friend. First, get the crayons. Then, put them on the table. Now you say it. If your friend says table first, fix it together.', visual: { kind: 'flow', steps: ['first', 'then', 'say it back'] } },
-          'Saying the steps back is like putting them in your pocket. They are there when you need them.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(B) in part (restate and follow oral directions that involve a short, related sequence of actions; this lesson teaches counting the steps of a direction, saying them back and doing them in order, and leaves out restating and following directions oneself), and the Common Core State Standards for English Language Arts, SL.K.2 (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood) and SL.K.3 (ask and answer questions in order to seek help, get information, or clarify something that is not understood).'],
-    generators: ['spk-steps', 'spk-steps', 'spk-steps', 'spk-steps', 'spk-steps'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(B) in part (restate and follow oral directions that involve a short, related sequence of actions; this lesson teaches following three steps in order, before and after included, and telling a right saying back from a slip, and leaves out restating them aloud and doing them with the body), and the Common Core State Standards for English Language Arts, SL.K.2 in part (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood; this lesson teaches which step comes first, next and last, and leaves out asking and answering aloud) and SL.K.3 in part (ask and answer questions in order to seek help, get information, or clarify something that is not understood; this lesson teaches asking for a step that slipped away, and leaves out asking and answering aloud).'],
+    generators: ['spk-do-steps', 'spk-which-step', 'spk-said-back', 'spk-left-out', 'spk-must-first'],
   },
   {
     id: 'my-clear-voice',
@@ -28300,6 +28306,29 @@ export const QTSA_TRIPS = [{ where: 'We went to the pond.', when: 'We went after
 const QTSA_WH = { where: ['Where did you go?', 'tells a place'], when: ['When did you go?', 'tells a time'], who: ['Who did you go with?', 'names a person'], what: ['What did you see?', 'names something to look at'] };
 function qtsaFits(rng) { const i = randInt(rng, 0, QTSA_TRIPS.length - 1); const T = QTSA_TRIPS[i]; const [k, x, y] = qtsaSome(rng, Object.keys(QTSA_WH), 3); const N = pick(rng, ['Benicio', 'Amparo', 'Roshan', 'Xiomara']);
   return qtsaAsk(rng, { story: `Somebody asks ${N}, ${QTSA_WH[k][0].charAt(0).toLowerCase() + QTSA_WH[k][0].slice(1)}`, prompt: 'Which answer fits?', answer: T[k], key: `qtsa fits ${i} ${k}`, explain: `The question asks ${k === 'who' ? 'who' : k}, and this answer ${QTSA_WH[k][1]}.`, wrong: [x, y].map((w) => [T[w], 'That one', `${QTSA_WH[w][1]}, and that is not what the question asks.`]) }); }
+
+// First, then, do it. The steps the bank questions are built from: what is said, the thing it is done with, and its icon.
+export const QTSA_STEPS = { coat: 'put on your coat', bag: 'get your bag', door: 'close the door', bell: 'ring the bell', drum: 'tap the drum', ball: 'bounce the ball', book: 'open your book', apple: 'wash the apple', cup: 'fill the cup', chair: 'push in your chair', shoe: 'tie your shoe' }; const qtsaI = (t) => `icon:${t}`;
+// Tap them in the order they are done. Three of the four ways to say it name the steps out of order (tap this one last, before you tap this
+// one, after you tap that one), so a child who taps them as they are heard goes wrong.
+function qtsaDoSteps(rng) { const [a, b, c, ...others] = qtsaSome(rng, Object.keys(QTSA_STEPS), 5); const said = pick(rng, [[`Tap the ${c} last. First tap the ${a}, and then tap the ${b}.`, 'last'], [`Before you tap the ${b}, tap the ${a}. Then tap the ${c}.`, 'before'], [`Tap the ${b} after you tap the ${a}. Tap the ${c} last.`, 'after'], [`First tap the ${a}, then tap the ${b}, and tap the ${c} last.`, 'plain']]);
+  return { ...stepsQuestion(rng, { story: said[0], prompt: 'Tap them in the order you do them.', steps: [a, b, c].map(qtsaI), others: others.map(qtsaI), explain: `The ${a} comes first, then the ${b}, and the ${c} comes last.` }), aboutWords: [`qtsa steps ${said[1]} ${a} ${b} ${c}`] }; }
+// What comes first, last, right after or right before? Half the time the steps are told out of order, with before.
+function qtsaWhich(rng) { const [a, b, c, z] = qtsaSome(rng, Object.keys(QTSA_STEPS), 4); const S = (t) => QTSA_STEPS[t]; const plain = rng() < 0.5; const ask = pick(rng, ['first', 'after', 'before', 'last']); const at = { first: [a, b, c], after: [b, c, z], before: [b, a, z], last: [c, a, b] }[ask];
+  const spot = { [a]: 'is the first step', [b]: 'is the step in the middle', [c]: 'is the last step', [z]: 'is not one of these steps' }; const want = { first: 'this question asks what comes first', last: 'this question asks what comes last', after: `this question asks what comes right after the ${a}`, before: `this question asks what comes right before the ${c}` }[ask];
+  return qtsaAsk(rng, { story: plain ? `${qtsaCap(S(a))}, ${S(b)}, and ${S(c)}.` : `Before you ${S(b)}, ${S(a)}. Last, ${S(c)}.`, prompt: { first: 'What comes first?', last: 'What comes last?', after: `What comes right after the ${a}?`, before: `What comes right before the ${c}?` }[ask], answer: qtsaI(at[0]), key: `qtsa which ${ask} ${plain} ${a} ${b} ${c}`, explain: `The ${a} is first, the ${b} is next, and the ${c} is last.`,
+    wrong: at.slice(1).map((t) => [qtsaI(t), `The ${t}`, t === z ? `${spot[t]}.` : `${spot[t]}, and ${want}.`]) }); }
+// Did he say the steps back right? A slip trades two steps, or changes one, as real slips do; a step left out is the next bank's.
+function qtsaSaidBack(rng) { const [a, b, c, z] = qtsaSome(rng, Object.keys(QTSA_STEPS), 4); const yes = rng() < 0.5; const slip = pick(rng, ['late', 'early', 'other']); const at = randInt(rng, 0, 2); const back = yes ? [a, b, c] : slip === 'late' ? [a, c, b] : slip === 'early' ? [b, a, c] : [a, b, c].map((x, i) => (i === at ? z : x));
+  const fault = slip === 'late' ? `the ${b} comes before the ${c}` : slip === 'early' ? `the ${a} comes before the ${b}` : `the ${z} is not one of the steps`; const S = (t) => QTSA_STEPS[t];
+  return qtsaAsk(rng, { story: `${qtsaCap(S(a))}, ${S(b)}, and ${S(c)}. Roshan says, ${back.join(', ')}.`, prompt: 'Did Roshan say the steps back right?', show: 'kid.r.talk', yes, key: `qtsa back steps ${a} ${b} ${c} ${back.join(' ')}`, explain: yes ? 'Yes. Every step is there, in the same order.' : `No, because ${fault}.`, why: `would mean ${yes ? 'something changed, but every step is there, in the same order' : `nothing changed, but ${fault}`}.` }); }
+// Which step did he leave out? The two he did say are the wrong choices, and the one missing is the first, the next or the last a third each.
+function qtsaLeftOut(rng) { const xs = qtsaSome(rng, Object.keys(QTSA_STEPS), 3); const gone = randInt(rng, 0, 2); const said = xs.filter((_, i) => i !== gone); const S = (t) => QTSA_STEPS[t];
+  return qtsaAsk(rng, { story: `${qtsaCap(S(xs[0]))}, ${S(xs[1])}, and ${S(xs[2])}. Roshan says, ${said.join(', ')}.`, prompt: 'Which step did he leave out?', answer: qtsaI(xs[gone]), key: `qtsa left ${xs.join(' ')} ${gone}`, explain: `The steps are ${xs[0]}, ${xs[1]}, ${xs[2]}. He never said ${xs[gone]}.`, wrong: said.map((t) => [qtsaI(t), `The ${t}`, 'is a step he did say. Listen for the one that is missing.']) }); }
+// Which one has to come first? Ten pairs, each with a reason the first cannot wait. Asked both ways, so the one that starts is not always right.
+export const QTSA_MUST = [['sock', 'shoe', 'a shoe goes on over a sock'], ['open', 'go', 'nobody can walk through a closed door'], ['lid', 'dip', 'the paint is under the lid'], ['cup', 'fill', 'water needs a cup to go in'], ['peel', 'bite', 'the banana is inside its peel'], ['crack', 'cook', 'the egg is inside its shell'], ['paste', 'teeth', 'the brush needs toothpaste on it'], ['dig', 'seed', 'the seed goes in the hole'], ['climb', 'slide', 'the slide starts at the top'], ['box', 'toy', 'the toy is inside the box']];
+function qtsaMust(rng) { const [a, b, why] = pick(rng, QTSA_MUST); const first = rng() < 0.5; const [yes, no] = first ? [a, b] : [b, a]; const T = (t) => qtsaT(`act.${t}`); const n = (t) => qtsaCap(QTSA_LISTS.act[t]);
+  return qtsaAsk(rng, { prompt: first ? 'Which one has to come first?' : 'Which one has to wait?', answer: T(yes), key: `qtsa must ${a} ${first}`, explain: `${n(a)} comes first, because ${why}.`, wrong: [[T(no), n(no), first ? `has to wait, because ${why}.` : `cannot wait, because ${why}.`]] }); }
 // Psychology for the K to 2 band (2026-09-30, pass GP), above the Texas minimum and read aloud: the brain and the five
 // senses, remembering, feelings with names and a way to calm down, and friends, in the words of a five-year-old. The Texas
 // column carries the mental health and wellness strands of Health Education, Kindergarten (§115.12, Adopted 2020), read
@@ -35023,20 +35052,11 @@ Object.assign(GENERATORS, {
   'spk-what-to-ask': (rng) => qtsaWhatToAsk(rng),
   'spk-is-listening': (rng) => qtsaMind(rng),
   'spk-answer-fits': (rng) => qtsaFits(rng),
-  'spk-steps': (rng) => {
-    const Q = [['Directions often come in what?', ['steps', 'colors', 'songs'], 'steps', 'Directions come in steps, first, then, last, and the order matters.'],
-      ['Before you do the steps, what do you do?', ['say them back', 'run', 'sing'], 'say them back', 'Say the steps back first. It helps you hold them in your head.'],
-      ['What do you do first?', ['get a cup', 'put it on the table', 'fill it with water'], 'get a cup', 'Get a cup first, because you cannot fill a cup before you have one.', 'First get a cup. Then fill it with water. Last, put it on the table.'],
-      ['What do you do last?', ['put it on the table', 'get a cup', 'fill it with water'], 'put it on the table', 'Put the cup on the table last, once it is full of water.', 'First get a cup. Then fill it with water. Last, put it on the table.'],
-      ['Why do you say the steps back?', ['to hold them in your head', 'to make them longer', 'to skip one'], 'to hold them in your head', 'Saying them back helps you hold the steps in your head, and a grown-up can fix one you heard wrong.'],
-      ['If you heard a step wrong, who can fix it?', ['the grown-up', 'nobody', 'the table'], 'the grown-up', 'When you say the steps back, the grown-up hears them and can fix one before you begin.'],
-      ['How many steps are in these directions?', ['three', 'two', 'five'], 'three', 'Wash, sit, eat. One finger for each step makes three fingers.', 'First, wash your hands. Then, sit down. Last, eat.'],
-      ['How many steps are in these directions?', ['two', 'three', 'ten'], 'two', 'Get the ball, then roll it. One finger for each step makes two fingers.', 'First, get the ball. Then, roll it to me.'],
-      ['You forgot a step. What can you do?', ['ask', 'make one up', 'skip it'], 'ask', 'It is fine to ask. You can say, can you say the steps again, please?'],
-      ['When you give directions, what words do you use?', ['first, then, last', 'big, small', 'red, blue'], 'first, then, last', 'First, then and last put the steps in order, so your friend knows what comes when.']];
-    const [prompt, choices, answer, explain, setup] = pick(rng, Q);
-    return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  'spk-do-steps': (rng) => qtsaDoSteps(rng),
+  'spk-which-step': (rng) => qtsaWhich(rng),
+  'spk-said-back': (rng) => qtsaSaidBack(rng),
+  'spk-left-out': (rng) => qtsaLeftOut(rng),
+  'spk-must-first': (rng) => qtsaMust(rng),
   'spk-voice': (rng) => {
     const Q = [['How loud do you talk when you tell something?', ['loud enough for the friend at the back', 'as quiet as a mouse', 'as loud as you can shout'], 'loud enough for the friend at the back', 'If the friend at the back can hear you, everyone can. Loud enough is not a shout.'],
       ['How fast do you talk?', ['slowly enough to follow', 'as fast as you can', 'not at all'], 'slowly enough to follow', 'Talk slowly, so your friends have time to think about each word.'],

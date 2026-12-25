@@ -6136,6 +6136,82 @@ function LETTER_MODULES() { return [
 
 // Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
 function WRITINGK_MODULES() { return [
+  // Planning a story and adding to it (pass QU, engineer E). Every picture is one of its kind, draft: a child's own drawing in a box, a plan of
+  // three such boxes, or a drawing before and after a part is added. The banks and their tables stand together (QUE_PLANS and QUE_SAW).
+  {
+    id: 'plan-my-story',
+    order: 1,
+    title: 'Plan My Story',
+    tagline: 'Draw the beginning, the middle and the end, and then tell it',
+    requires: [],
+    lesson: {
+      // TEKS K.10A, K.10B and K.11A, with W.K.3. In plain terms: pre-K 4 draws about a book and puts three steps in order. The step is a
+      // story of the child's own: pick something true that happened to you, draw it fast in three boxes, say the words for each box, and
+      // end with how you felt, which is a different thing from what happened.
+      paragraphs: ['You have lots of stories in you. A true story about you tells something that really happened, and it happened to you. It can be a little thing, like a wiggly tooth or a big puddle.', 'Before you tell it, make a plan. Draw three boxes. The beginning goes in the first box, the middle goes in the next one, and the end goes in the last one. The drawings can be quick, since they only help you remember.', 'Then point to each box and say its words. When you get to the end, say how you felt. I had a gap when I smiled tells what happened, and I felt so proud tells how you felt.'],
+      keyIdea: 'Pick something that happened to you. Draw the beginning, the middle and the end in three boxes, and then tell it and say how you felt.',
+      example: { kind: 'draft', show: 'teddy.1+teddy.2+teddy.3', caption: 'My teddy bear was gone. I looked under the bed. My teddy bear was in the tub! I was so glad.', another: ['No idea yet? Think of a time you were surprised, or a time you laughed.', 'Did you tell it in the wrong order? That is easy to fix. Point to the first box and start again.', 'One small thing makes a better story than a whole day.'] },
+      pictures: [{ serial: 'P454', step: 16, alt: 'A girl of about five with a high curly black ponytail and brown skin in an orange shirt, kneeling at a low table and drawing in the first of three big boxes on a long sheet of paper, her mom kneeling beside her, a woman with short curly black hair and brown skin in a blue shirt' }],
+      script: [
+        { say: 'Fenna wants to tell a true story about herself. What could it be about? Her tooth was wiggly, and that really happened to her, so it is a good idea.', show: { kind: 'draft', show: 'tooth.1' } },
+        { say: 'Fenna has another idea. I rode a dragon to the moon! Which idea is made up? This one is, because it could not really happen, so it does not fit a true story.', show: { kind: 'icon', name: 'moon' } },
+        { say: 'Here is one more. A fish swims with its tail. That is true, but it is about a fish, not about Fenna.', show: { kind: 'icon', name: 'fish' } },
+        { say: 'Which idea fits a true story about you? One that really happened, and it happened to you, so Fenna picks her wiggly tooth.', show: { kind: 'draft', show: 'tooth.1' } },
+        { say: 'Now she makes a plan. She draws three empty boxes, one for the beginning, one for the middle, and one for the end.', show: { kind: 'draft', show: 'gap+gap+gap' } },
+        { say: 'In the first box she draws the beginning, her wiggly tooth. A quick drawing is fine, because it only has to help her remember.', show: { kind: 'draft', show: 'tooth.1+gap+gap' } },
+        { say: 'The middle is next. The tooth came out at lunch! One box is still empty, and that one is for the end.', show: { kind: 'draft', show: 'tooth.1+tooth.2+gap' } },
+        { say: 'Which drawing goes in the empty box? The gap in her smile, because that is how her story ended.', show: { kind: 'draft', show: 'tooth.3' } },
+        { say: 'The plan is done, so now she can tell it. She points to each box, one at a time, and says the words that go with it. My tooth was wiggly. The tooth came out at lunch. I had a gap when I smiled.', show: { kind: 'draft', show: 'tooth.1+tooth.2+tooth.3' } },
+        { say: 'Now there is a gold ring around one of the boxes, to show you where to look. Look for the box with the ring. Which words go with that box? The tooth came out at lunch, because that is the middle box, and the gap in her smile has no ring.', show: { kind: 'draft', show: 'tooth.1+tooth.2.ring+tooth.3' } },
+        { say: 'Which words tell what happened? I had a gap when I smiled. That is a fine end, and still it does not tell how Fenna felt about it.', show: { kind: 'draft', show: 'tooth.3' } },
+        { say: 'So she adds a feeling. I had a gap when I smiled, and I felt so proud! Which words tell how you felt? I felt so proud. Happy, glad, brave and surprised are feeling words, too.', show: { kind: 'draft', show: 'tooth.3' } },
+        { say: 'Uh oh, Tobin tells his story all mixed up, with the end first. At the end, my puppy came back with a stick. At the beginning, my puppy ran out the gate. In the middle, I called and called.', show: { kind: 'draft', show: 'gate.3+gate.1+gate.2' } },
+        { say: 'Can you fix his plan? Tap the beginning, then the middle, and then the end. The puppy runs out the gate, Tobin calls and calls, and the puppy comes back with a stick.', show: { kind: 'draft', show: 'gate.1+gate.2+gate.3' } },
+        { say: 'Look, a blue box got into his plan, between the puppy and the stick! Which drawing does not belong? The blue box, because his story is not about a box.', show: { kind: 'draft', show: 'gate.1+box.2+gate.3' } },
+        { say: 'Little things make good stories, too. You can tell about a big puddle, a spill of milk, or a ride on a bus.', show: { kind: 'draft', show: 'boots.2+milk.2+bus.1' } },
+        { say: 'Now you try, with your grown-up. Draw three boxes on a paper. Draw the beginning, the middle and the end of something that happened to you, and then tell your story.', show: { kind: 'draft', show: 'gap+gap+gap' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10A in part (plan by generating ideas for writing through class discussions and drawings; this lesson has the child choose an idea and plan it in drawings, and leaves out the class discussion), K.10B in part (develop drafts in oral, pictorial, or written form by organizing ideas; this lesson has the child organize a story\'s drawings and the words for each, and leaves out a written draft and hearing the child\'s own) and K.11A in part (dictate or compose literary texts, including personal narratives; this lesson teaches how a personal narrative is planned and told, and leaves out taking down the child\'s own words and other literary texts), and Common Core W.K.3 in part (use a combination of drawing, dictating, and writing to narrate a single event or several loosely linked events, tell about the events in the order in which they occurred, and provide a reaction to what happened; this lesson teaches the order and the reaction, how you felt, by choosing, and leaves out the child\'s own dictating and writing).'],
+    generators: ['que-plan-idea', 'que-plan-gap', 'que-plan-order', 'que-plan-out', 'que-plan-tell', 'que-plan-felt'],
+  },
+  {
+    id: 'add-a-little-more',
+    order: 5,
+    title: 'Say a Little More',
+    tagline: 'A friend asks, and you add a word or a picture that answers',
+    requires: ['plan-my-story'],
+    requiresWhy: 'Say a Little More builds on Plan My Story, since you need a story of your own before you can add to it.',
+    lesson: {
+      // TEKS K.10C, K.10E and K.6E, with W.K.5 and SL.K.5. In plain terms: pre-K 4 finds a step left out and a part that does not belong. The
+      // step is that a listener's question tells you what to add: where wants a place, when a time, who a person. More words are not more
+      // telling when they say the same thing again, and a friend who listened says something about your story.
+      paragraphs: ['A story is not finished when you tell it the first time. Tell it to a friend, and see what your friend asks, because the question shows you what is missing.', 'Where wants a place, when wants a time, and who wants a person. Add a word, or a part of a drawing, that answers the question your friend asked, and your story tells more. Saying the same thing again makes it longer, and it does not tell anything new.', 'When a friend shares a story, listen to all of it. Then say what you liked in it, or ask a question about it.'],
+      keyIdea: 'Listen to what a friend asks about your story. Then add a word or a part of a drawing that answers.',
+      example: { kind: 'draft', show: 'snail+snail.bed', caption: 'I saw a snail. Where was it? I saw a snail on my bed!', another: ['Try the question words, one at a time. Where? When? Who?', 'You do not have to answer them all. One good part can be enough.', 'If you cannot remember, you can say so. That is a true answer, too.'] },
+      pictures: [{ serial: 'P455', step: 12, alt: 'A boy of about five with straight light brown hair to his ears and fair skin in a green striped shirt, holding up his crayon drawing of a puppy beside a pond, a girl of about five with two long black braids and tan skin in a yellow dress sitting across from him on a rug and leaning in to look, their teacher sitting beside them, a man with short gray hair and dark brown skin in a white shirt' }],
+      script: [
+        { say: 'Tobin tells his friend Fenna a story. I saw a puppy. That is all he says, and his drawing shows a puppy and nothing else.', show: { kind: 'draft', show: 'puppy' } },
+        { say: 'Fenna listens, and then she asks, Where was it? She wants to see the puppy in her mind, and her question tells Tobin what to add.', show: { kind: 'draft', show: 'puppy' } },
+        { say: 'So Tobin adds a pond, and he says, I saw a puppy by the pond. Now his drawing and his words answer his friend.', show: { kind: 'draft', show: 'puppy+puppy.pond' } },
+        { say: 'Here are two drawings, before and after. What does the new part tell? There is a tree over the goat now, so it tells where it was.', show: { kind: 'draft', show: 'goat+goat.tree' } },
+        { say: 'When was it? The sky can tell you. I saw a hen at night, I saw a hen when it rained, or I saw a hen when it snowed.', show: { kind: 'draft', show: 'hen.night+hen.rain+hen.snow' } },
+        { say: 'Who saw it with you? My grandma and I saw a calf. Put your grandma in the drawing, and it tells who saw it, too.', show: { kind: 'draft', show: 'calf+calf.grandma' } },
+        { say: 'What did it have? I saw a chick, and it had a flower. The new part tells what it had.', show: { kind: 'draft', show: 'chick+chick.flower' } },
+        { say: 'Your friend asks, When was it? Which drawing answers your friend? The crab at night does, because the crab in a box tells where, and the crab with a sock tells what it had.', show: { kind: 'draft', show: 'crab.night+crab.box+crab.sock' } },
+        { say: 'Which one tells more? I saw a snail. I saw a snail in a box. The second one does, because now you know where the snail was.', show: { kind: 'draft', show: 'snail.box' } },
+        { say: 'Here is a funny one. I saw a snail, and I saw it. That is longer, but is anything new? No, because saying it again does not tell more.', show: { kind: 'draft', show: 'snail' } },
+        { say: 'You add these words. I saw a turtle under a tree. Which drawing shows your new words? The one with the turtle under the tree, and not the one with the turtle on the bed.', show: { kind: 'draft', show: 'turtle.tree+turtle.bed' } },
+        { say: 'Listen. My grandpa and I saw a goat by the pond. Which question does it not answer yet? It tells who, and it tells where. When was it? Nobody said!', show: { kind: 'draft', show: 'goat.pond' } },
+        { say: 'Now it is time to share, nice and slow, so that a friend can hear every word. Fenna holds up her drawing and says, My grandpa and I saw a crab. Tobin looks at her and listens.', show: { kind: 'draft', show: 'crab.grandpa' } },
+        { say: 'What could you say, to show you listened? Say, I like the part about the crab. Or ask a question. What did the crab do next? You can ask about her grandpa, too.', show: { kind: 'draft', show: 'crab.grandpa' } },
+        { say: 'But Tobin says, I like the part about the chick. There was no chick in her story, so it does not sound like he listened. Can we have a snack after this? has nothing to do with her story, either.', show: { kind: 'draft', show: 'chick' } },
+        { say: 'Now you try, with your grown-up. Show a drawing you made, and ask for one question about it. Then pick up a crayon, and add a part that answers.', show: { kind: 'icon', name: 'crayon' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10C in part (revise drafts by adding details in pictures or words; this lesson has the child choose the detail to add, and leaves out the child adding it to a draft of their own, which the last line hands to a grown-up), K.10E in part (share writing; this lesson teaches how to share and how to answer a friend who shares, and leaves out sharing with a real listener) and K.6E in part (interact with sources in meaningful ways such as illustrating or writing; this lesson has the child choose the drawing that shows what the words say, and leaves out the child illustrating or writing), and Common Core W.K.5 in part (with guidance and support from adults, respond to questions and suggestions from peers and add details to strengthen writing as needed; this lesson teaches how a detail answers a question, and leaves out real peers and their suggestions) and SL.K.5 in part (add drawings or other visual displays to descriptions as desired to provide additional detail; this lesson teaches which drawing adds which detail, and leaves out the child drawing it).'],
+    generators: ['que-more-tells', 'que-more-asks', 'que-more-match', 'que-more-new', 'que-more-left', 'que-more-share'],
+  },
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.
@@ -66250,6 +66326,116 @@ Object.assign(GENERATORS, {
   'pk-fair': (rng) => qtpsFairShare(rng), 'pk-fair-way': (rng) => qtpsFairWay(rng), 'pk-fair-first': (rng) => qtpsFairFirst(rng), 'pk-fair-test': (rng) => qtpsFairTest(rng), 'pk-fair-cut': (rng) => qtpsFairCut(rng),
 });
 
+// ---- Planning a story and adding to it (pass QU, engineer E): the tables and banks of Plan My Story and Say a Little More. In plain terms:
+// QUE_PLANS holds twelve little true stories a child could tell, each in three parts, and every question of the first lesson, with its answer
+// and its reasons, is made from it. QUE_SAW and QUE_ADDS hold the second lesson's drafts: something a child saw, and thirteen things a drawing or
+// a sentence can add, each answering one question a friend can ask. The drawings come from the same tables, so words and pictures cannot disagree.
+//   say    the words of the beginning, the middle and the end, each whole by itself, so they can be heard in any order
+//   seen   what each of the three drawings shows; heard: the words a lesson line has to say beside it (the scripts test)
+//   felt   how it felt, which no other sentence of the story tells; idea: the story said in one line
+export const QUE_PLANS = {
+  tooth: { idea: 'I lost a tooth at lunch.', say: ['My tooth was wiggly.', 'The tooth came out at lunch.', 'I had a gap when I smiled.'], seen: ['a wiggly tooth', 'a tooth on a plate', 'a smile with a gap'], heard: ['tooth', 'tooth', 'gap'], felt: 'I felt so proud.' },
+  bike: { idea: 'I rode my bike to the big tree.', say: ['I got on my bike.', 'The bike tipped over on the grass.', 'I rode all the way to the big tree.'], seen: ['a child on a bike', 'a bike that tipped over', 'a bike by a big tree'], heard: ['bike', 'bike', 'tree'], felt: 'I was proud of myself.' },
+  teddy: { idea: 'I lost my teddy bear.', say: ['My teddy bear was gone at bedtime.', 'I looked under the bed.', 'My teddy bear was in the tub.'], seen: ['a sad child in bed', 'a light under a bed', 'a teddy bear in a tub'], heard: ['bed', 'bed', 'tub'], felt: 'I was so glad.' },
+  egg: { idea: 'I saw a chick come out of an egg.', say: ['I saw an egg in the hay.', 'The egg went crack.', 'A chick came out.'], seen: ['an egg in the hay', 'an egg with a crack', 'a chick and an egg shell'], heard: ['egg', 'egg', 'chick'], felt: 'I was so surprised.' },
+  boots: { idea: 'I jumped in a big puddle.', say: ['I put on my new boots.', 'I jumped in a big puddle.', 'I had mud on my nose.'], seen: ['two boots', 'a child in a puddle', 'a face with mud on it'], heard: ['boots', 'puddle', 'mud'], felt: 'I felt happy and silly.' },
+  fort: { idea: 'My friend and I made a fort.', say: ['I put a blanket on two chairs.', 'The blanket fell on my head.', 'My friend held it up, and we had a fort.'], seen: ['a blanket on two chairs', 'a child under a blanket', 'two friends in a fort'], heard: ['blanket', 'blanket', 'fort'], felt: 'I felt cozy and happy.' },
+  slide: { idea: 'I went down the tall slide.', say: ['I looked up at the tall slide.', 'I climbed to the top.', 'I went all the way down.'], seen: ['a child by a tall slide', 'a child at the top of a slide', 'a child at the bottom of a slide'], heard: ['slide', 'top', 'down'], felt: 'I felt so brave.' },
+  hair: { idea: 'I got a haircut.', say: ['My hair was in my eyes.', 'The scissors went snip, snip.', 'I had short hair.'], seen: ['a child with hair in the eyes', 'scissors and bits of hair', 'a child with short hair'], heard: ['hair', 'scissors', 'short'], felt: 'I was happy all day.' },
+  box: { idea: 'I made a boat out of a box.', say: ['I found a big box.', 'I painted the box blue.', 'I sat in my box and played boat.'], seen: ['a big box', 'a blue box and a brush', 'a child in a blue box'], heard: ['box', 'box', 'boat'], felt: 'I was so excited.' },
+  milk: { idea: 'I cleaned up my own spill.', say: ['I got a cup of milk.', 'The milk spilled on the floor.', 'I mopped it all up.'], seen: ['a cup of milk', 'a cup and spilled milk', 'a child with a mop'], heard: ['milk', 'milk', 'mop'], felt: 'I felt sad, and then I felt proud.' },
+  bus: { idea: 'I made a new friend on the bus.', say: ['I got on the big school bus.', 'I sat by a boy I did not know.', 'The boy and I waved goodbye.'], seen: ['a school bus', 'two children on a bus seat', 'two children waving'], heard: ['bus', 'boy', 'waved'], felt: 'I felt glad and warm inside.' },
+  gate: { idea: 'My puppy ran out the gate.', say: ['My puppy ran out the gate.', 'I called and called.', 'My puppy came back with a stick.'], seen: ['a puppy by an open gate', 'a child calling', 'a puppy with a stick'], heard: ['puppy', 'call', 'stick'], felt: 'I was not scared anymore.' },
+};
+const QUE_WHICH = Object.keys(QUE_PLANS); const QUE_BOXES = ['beginning', 'middle', 'end'];
+// Ideas that do not fit a true story about you: some are made up, and some are true and about something else. Each true one is a line of the
+// kindergarten science lesson it names (from), in that lesson's own words (proof).
+const QUE_MORE = ['I helped my dad wash the car.', 'I found a bug under a rock.', 'I made a card for my grandma.', 'I saw a rainbow after the rain.', 'I fell asleep in the car.', 'I lost one of my socks.', 'I got to feed a goat.', 'I picked a big pumpkin.', 'I learned to zip my coat.', 'I got a letter in the mail.', 'I built a tall tower.', 'I heard an owl at night.'];   // more ideas that fit, told in one line and not planned here
+const QUE_MADE_UP = ['I rode a dragon to the moon.', 'I turned into a frog.', 'My cat drove the school bus.', 'I ate a whole mountain.', 'My shoes can fly.', 'My bed ran away with me.', 'I put the moon in my bag.', 'I saw a tree tell a joke.', 'I went to school on a whale.', 'My soup sang me a song.'];
+export const QUE_NOT_ME = [
+  { say: 'The moon is a big ball of rock.', about: 'the moon', from: 'day-and-night', proof: 'The moon is a big ball of rock.' }, { say: 'The sun is a star.', about: 'the sun', from: 'day-and-night', proof: 'The sun is the star closest to us.' },
+  { say: 'A magnet has two ends.', about: 'a magnet', from: 'magnets-k', proof: 'A magnet has two ends.' }, { say: 'A bear sleeps in a den.', about: 'a bear', from: 'a-place-to-live', proof: 'A bear sleeps in a den.' },
+  { say: 'An owl grabs with its feet.', about: 'an owl', from: 'what-is-that-part-for', proof: 'An owl grabs with its feet.' }, { say: 'A fish swims with its tail.', about: 'a fish', from: 'what-is-that-part-for', proof: 'The fish\'s tail is for swimming.' },
+  { say: 'A bird builds a nest.', about: 'a bird', from: 'who-changed-this-place', proof: 'A bird built this nest.' }, { say: 'A snail is a living thing.', about: 'a snail', from: 'living-or-not', proof: 'The snail is living.' },
+];
+// What a child saw, and what a friend can ask about it. Each thing to add answers one question: tells, the question's short name; at, how the
+// words say it after I saw a puppy; seen, how its drawing is named. Who saw it comes before the seeing: My grandma and I saw a puppy.
+export const QUE_SAW = ['puppy', 'hen', 'goat', 'chick', 'snail', 'turtle', 'calf', 'crab'];
+export const QUE_ASKS = {
+  where: { ask: 'Where was it?', tells: 'Where it was', wants: 'would need a new place, like a pond or a bed.', short: 'where' }, when: { ask: 'When was it?', tells: 'When it was', wants: 'would need a new sky, like a dark one or a rainy one.', short: 'when' },
+  who: { ask: 'Who saw it with you?', tells: 'Who saw it, too', wants: 'would need a new person in the drawing.', short: 'who' }, had: { ask: 'What did it have?', tells: 'What it had', wants: 'would need a new thing, like a sock or a spoon.', short: 'what it had' },
+};
+export const QUE_ADDS = {
+  pond: { to: 'where', at: 'by the pond' }, tree: { to: 'where', at: 'under a tree' }, box: { to: 'where', at: 'in a box' }, bed: { to: 'where', at: 'on my bed' },
+  night: { to: 'when', at: 'at night' }, rain: { to: 'when', at: 'when it rained' }, snow: { to: 'when', at: 'when it snowed' },
+  grandma: { to: 'who', at: 'My grandma and I' }, grandpa: { to: 'who', at: 'My grandpa and I' }, friend: { to: 'who', at: 'My friend and I' },
+  sock: { to: 'had', at: 'and it had a sock' }, spoon: { to: 'had', at: 'and it had a spoon' }, flower: { to: 'had', at: 'and it had a flower' },
+};
+const queAdds = (to) => Object.keys(QUE_ADDS).filter((a) => QUE_ADDS[a].to === to);
+// The draft's words with any of its additions: I saw a puppy. My grandma and I saw a puppy by the pond at night, and it had a sock.
+export const queSay = (saw, adds = []) => { const at = (to) => adds.filter((a) => QUE_ADDS[a].to === to).map((a) => QUE_ADDS[a].at)[0]; return `${at('who') || 'I'} saw a ${saw}${at('where') ? ` ${at('where')}` : ''}${at('when') ? ` ${at('when')}` : ''}${at('had') ? `, ${at('had')}` : ''}.`; };
+// Every picture of kind draft, read here (queRead) and drawn by QUEDraft in src/ui.jsx, one box or up to three side by side: gap is an empty box,
+// tooth.1 a story's first drawing, tooth.1.ring the same with a ring around it, puppy a puppy alone, and puppy.pond a puppy by a pond.
+const queHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+export const queRead = (tok) => { const [a, b, c, d] = String(tok).split('.'); if (d !== undefined) return null; if (a === 'gap') return b === undefined ? { kind: 'gap' } : null;
+  if (queHas(QUE_PLANS, a)) return /^[123]$/.test(b || '') && (c === undefined || c === 'ring') ? { kind: 'part', k: a, n: Number(b), ring: c === 'ring' } : null;
+  return QUE_SAW.includes(a) && c === undefined && (b === undefined || queHas(QUE_ADDS, b)) ? { kind: 'saw', k: a, add: b || null } : null; };
+export const queOf = (c) => { const m = /^draft:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(queRead) ? m[1] : null; };
+const QUE_SEEN = { grandma: 'and a grandma', grandpa: 'and a grandpa', friend: 'and a friend', rain: 'in the rain', snow: 'in the snow', bed: 'on a bed', sock: 'with a sock', spoon: 'with a spoon', flower: 'with a flower' };
+export const queName = (tok) => { const f = queRead(tok); return !f ? null : f.kind === 'gap' ? 'an empty box' : f.kind === 'part' ? `${QUE_PLANS[f.k].seen[f.n - 1]}${f.ring ? ', with a ring around it' : ''}` : `a ${f.k}${f.add ? ` ${QUE_SEEN[f.add] || QUE_ADDS[f.add].at}` : ''}`; };
+export const queSaid = (c) => { const tok = queOf(c); if (!tok) return null; const xs = tok.split('+').map(queName); return `a drawing of ${xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`}`; };
+export const queTokens = (v) => { const s = v && typeof v.show === 'string' ? queOf(`draft:${v.show}`) : null; return s ? s.split('+') : []; };
+// The words a lesson line has to say when it shows a picture.
+export const queHeard = (tok) => { const f = queRead(tok); return !f ? [] : f.kind === 'gap' ? ['box'] : f.kind === 'part' ? [QUE_PLANS[f.k].heard[f.n - 1]] : [f.k, ...(f.add ? [f.add] : [])]; };
+
+// What the banks share: one question from its parts, each wrong choice with the name and the reason a child hears after tapping it. heard: its
+// choices are sentences the voice says, so none is printed while it can speak. A round asks about one story once while it can (key).
+const queT = (t) => `draft:${t}`; const queCap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const queOther = (rng, xs, not, n = 1) => shuffle(rng, xs.filter((x) => !not.includes(x))).slice(0, n);
+const queAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null), choices: shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [o.key], explain: o.explain,
+  visual: o.show ? { kind: 'draft', show: o.show } : null, explainVisual: null, whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
+const queDrawn = (tok) => `The drawing of ${queName(tok)}`; const queLow = (t) => (/^I\b/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1)); const quePlan = (k, how = () => '') => QUE_BOXES.map((_, i) => how(i + 1) || `${k}.${i + 1}`).join('+');
+
+Object.assign(GENERATORS, {
+  // Which idea fits: one that could happen to a child, one made up, and one that is true and about something else. Now and then the made-up one is asked.
+  'que-plan-idea': (rng) => { const mine = pick(rng, [...QUE_WHICH.map((k) => QUE_PLANS[k].idea), ...QUE_MORE]); const made = pick(rng, QUE_MADE_UP); const fact = pick(rng, QUE_NOT_ME);
+    if (rng() < 0.35) return queAsk(rng, { key: `idea ${made}`, prompt: 'Which idea is made up?', heard: true, answer: made, explain: 'It is fun to say, but it could not really happen.', wrong: [[mine, 'That one', 'could really happen to a child like you.'], [fact.say, 'That one', `is true. You can learn it about ${fact.about}.`]] });
+    return queAsk(rng, { key: `idea ${mine}`, prompt: 'Which idea fits a true story about you?', heard: true, answer: mine, explain: 'It could really happen, and it could happen to you, so you can plan a true story about it.', wrong: [[made, 'That one', 'is fun to make up, but it could not really happen.'], [fact.say, 'That one', `is true about ${fact.about}, and it is not about you.`]] }); },
+  // A story told, its plan with one box still empty, and the drawing that goes there. A wrong one comes from another story, or is in the plan already.
+  'que-plan-gap': (rng) => { const k = pick(rng, QUE_WHICH); const n = randInt(rng, 1, 3); const [x, y] = queOther(rng, QUE_WHICH, [k], 2); const used = pick(rng, [1, 2, 3].filter((i) => i !== n)); const far = (z) => { const t = `${z}.${n}`; return [queT(t), queDrawn(t), 'is from another story.']; };
+    return queAsk(rng, { key: `plan ${k}`, story: `Listen to my story. ${QUE_PLANS[k].say.join(' ')}`, prompt: 'Which drawing goes in the empty box?', show: quePlan(k, (i) => (i === n ? 'gap' : '')), answer: queT(`${k}.${n}`), explain: `The empty box is for the ${QUE_BOXES[n - 1]}. ${QUE_PLANS[k].say[n - 1]}`, wrong: [far(x), rng() < 0.5 ? far(y) : [queT(`${k}.${used}`), queDrawn(`${k}.${used}`), 'is already in one of the boxes.']] }); },
+  // A story told out of order, each part with its own word, and its plan put right by tapping.
+  'que-plan-order': (rng) => { const k = pick(rng, QUE_WHICH); const S = QUE_PLANS[k].say; const mixed = pick(rng, [[3, 1, 2], [3, 2, 1], [2, 1, 3], [2, 3, 1], [1, 3, 2]]); const word = { 1: 'At the beginning', 2: 'In the middle', 3: 'At the end' };
+    return { ...stepsQuestion(rng, { story: `Listen. ${mixed.map((n) => `${word[n]}, ${queLow(S[n - 1])}`).join(' ')}`, prompt: 'Tap the beginning, then the middle, and then the end.', steps: [1, 2, 3].map((n) => queT(`${k}.${n}`)), others: [], explain: `Now it is in order. ${S.join(' ')}` }), aboutWords: [`plan ${k}`] }; },
+  // Two drawings of the story told, and one that got in from another.
+  'que-plan-out': (rng) => { const k = pick(rng, QUE_WHICH); const [x] = queOther(rng, QUE_WHICH, [k]); const t = `${x}.${randInt(rng, 1, 3)}`; const own = shuffle(rng, [1, 2, 3]).slice(0, 2);
+    return queAsk(rng, { key: `plan ${k}`, story: `Listen to my story. ${QUE_PLANS[k].say.join(' ')}`, prompt: 'Which drawing does not belong?', answer: queT(t), explain: `${queCap(queName(t))} is not in this story.`, wrong: own.map((n) => [queT(`${k}.${n}`), 'That drawing', `belongs. It goes with these words. ${QUE_PLANS[k].say[n - 1]}`]) }); },
+  // A whole plan with a ring around one box, and the words that go with that box.
+  'que-plan-tell': (rng) => { const k = pick(rng, QUE_WHICH); const n = randInt(rng, 1, 3); const P = QUE_PLANS[k];
+    return queAsk(rng, { key: `plan ${k}`, story: 'Look for the box with the ring.', prompt: 'Which words go with that box?', heard: true, show: quePlan(k, (i) => (i === n ? `${k}.${n}.ring` : '')), answer: P.say[n - 1], explain: `That box is the ${QUE_BOXES[n - 1]}, and it shows ${P.seen[n - 1]}.`, wrong: [1, 2, 3].filter((i) => i !== n).map((i) => [P.say[i - 1], 'Those words', `go with the ${QUE_BOXES[i - 1]} box, and it has no ring.`]) }); },
+  // What happened, or how it felt, asked both ways.
+  'que-plan-felt': (rng) => { const k = pick(rng, QUE_WHICH); const P = QUE_PLANS[k]; const at = shuffle(rng, [1, 2, 3]).slice(0, 2);
+    if (rng() < 0.4) return queAsk(rng, { key: `plan ${k}`, prompt: 'Which words tell what happened?', heard: true, answer: P.say[at[0] - 1], explain: 'That is a thing that happened. The other two are feelings.', wrong: [P, QUE_PLANS[queOther(rng, QUE_WHICH, [k])[0]]].map((x) => [x.felt, 'That one', 'tells a feeling. Listen for a thing that happened.']) });
+    return queAsk(rng, { key: `plan ${k}`, prompt: 'Which words tell how you felt?', heard: true, answer: P.felt, explain: 'Those are feeling words. The other two tell what happened.', wrong: at.map((n) => [P.say[n - 1], 'That one', 'tells what happened. Listen for a feeling.']) }); },
+  // More words, or more told: the short draft, the same thing said again, and the one with something new.
+  'que-more-tells': (rng) => { const s = pick(rng, QUE_SAW); const a = pick(rng, Object.keys(QUE_ADDS)); const again = pick(rng, [`I saw a ${s}, and I saw it.`, `I saw a ${s}. It was a ${s}.`, `I saw a ${s}, a ${s}, a ${s}.`, `There was a ${s}, and I saw a ${s}.`]);
+    return queAsk(rng, { key: `saw ${s}`, story: null, prompt: 'Which one tells more?', heard: true, answer: queSay(s, [a]), explain: `It tells something new, and that is ${queLow(QUE_ASKS[QUE_ADDS[a].to].tells)}.`, wrong: [[queSay(s), 'That one', 'tells just one thing, and then it stops.'], [again, 'That one', 'is longer, but it says the same thing again.']] }); },
+  // A friend's question, and three drawings that each add something: only one adds what the friend asked.
+  'que-more-asks': (rng) => { const s = pick(rng, QUE_SAW); const [to, ...rest] = shuffle(rng, Object.keys(QUE_ASKS)); const a = pick(rng, queAdds(to)); const tok = (x) => `${s}.${x}`;
+    return queAsk(rng, { key: `saw ${s}`, story: `You say, ${queSay(s)} Your friend asks, ${QUE_ASKS[to].ask}`, prompt: 'Which drawing answers your friend?', answer: queT(tok(a)), explain: `${queSay(s, [a])} That answers your friend.`, wrong: rest.slice(0, 2).map((r) => { const x = pick(rng, queAdds(r)); return [queT(tok(x)), queDrawn(tok(x)), `tells ${QUE_ASKS[r].short}, not what your friend asked.`]; }) }); },
+  // New words, and the drawing that shows them: one wrong drawing adds another thing of the same kind, and one shows another animal.
+  'que-more-match': (rng) => { const s = pick(rng, QUE_SAW); const a = pick(rng, Object.keys(QUE_ADDS)); const [b] = queOther(rng, queAdds(QUE_ADDS[a].to), [a]); const [z] = queOther(rng, QUE_SAW, [s]);
+    return queAsk(rng, { key: `saw ${s}`, story: `You add these words. ${queSay(s, [a])}`, prompt: 'Which drawing shows your new words?', answer: queT(`${s}.${a}`), explain: `It shows what your words say. ${queSay(s, [a])}`, wrong: [[queT(`${s}.${b}`), 'That drawing', 'has the right animal, but the new part is not what you said.'], [queT(`${z}.${a}`), 'That drawing', `has the right new part, but you did not say ${z}.`]] }); },
+  // A drawing before and after: what kind of thing the new part tells.
+  'que-more-new': (rng) => { const s = pick(rng, QUE_SAW); const [to, ...rest] = shuffle(rng, Object.keys(QUE_ASKS)); const a = pick(rng, queAdds(to));
+    return queAsk(rng, { key: `saw ${s}`, story: 'Here is a drawing before and after.', prompt: 'What does the new part tell?', heard: true, show: `${s}+${s}.${a}`, answer: QUE_ASKS[to].tells, explain: `Now the drawing says, ${queSay(s, [a])}`, wrong: rest.slice(0, 2).map((r) => [QUE_ASKS[r].tells, QUE_ASKS[r].tells, QUE_ASKS[r].wants]) }); },
+  // A draft that answers two questions already, and the one it does not answer yet.
+  'que-more-left': (rng) => { const s = pick(rng, QUE_SAW); const [to, ...rest] = shuffle(rng, Object.keys(QUE_ASKS)); const two = rest.slice(0, 2).map((r) => [r, pick(rng, queAdds(r))]);
+    return queAsk(rng, { key: `saw ${s}`, story: `Listen. ${queSay(s, two.map(([, a]) => a))}`, prompt: 'Which question does it not answer yet?', heard: true, answer: QUE_ASKS[to].ask, explain: 'Nobody said that part, so a friend could ask it next.', wrong: two.map(([r, a]) => [QUE_ASKS[r].ask, 'That one', `has its answer already. Listen for ${r === 'had' ? QUE_ADDS[a].at.replace('and it had ', '') : QUE_ADDS[a].at.replace(' and I', '').replace('My', 'my')}.`]) }); },
+  // A friend shares a story. What shows you listened: words about that story, and not about another one or something else.
+  'que-more-share': (rng) => { const s = pick(rng, QUE_SAW); const a = pick(rng, Object.keys(QUE_ADDS)); const [z] = queOther(rng, QUE_SAW, [s]); const say = (x) => pick(rng, [`I like the part about the ${x}.`, `What did the ${x} do next?`, `Was it a big ${x}?`]); const off = pick(rng, ['Can we have a snack after this?', 'I have new shoes, and they are green.', 'When do we go outside and play?', 'Where is my hat?', 'I want to go on the swing now.']);
+    return queAsk(rng, { key: `saw ${s}`, story: `Your friend says, ${queSay(s, [a])}`, prompt: 'What could you say, to show you listened?', heard: true, answer: say(s), explain: `Your friend told you about a ${s}, so asking or telling about it shows you listened.`, wrong: [[say(z), 'That one', `names a ${z}, and the story has no ${z}.`], [off, 'That one', 'changes to something else. Stay with your friend\'s story.']] }); },
+});
+
 // ---- Five new science lessons (pass QR, engineer S4): Test a push, Make some shade, The right place to live, Who changed this place? and
 // Get ready for the weather. In plain terms: each teaches a kindergarten standard no lesson taught. Every picture they show is a token of
 // one kind, world, read here (qrs4Read) and drawn by QRS4World in src/ui.jsx: stop.ball.4 is the ball that stopped at the fourth mark,
@@ -67576,6 +67762,8 @@ export function describeChoice(choice, q = null) {
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.
   const mindSaid = qtpsSaid(raw); if (mindSaid) return mindSaid;
+  // A child's own drawings, plain and with a part added (pass QU, engineer E), said by queSaid.
+  const draftSaid = queSaid(raw); if (draftSaid) return draftSaid;
   // The studio pictures (pass QT, engineer SA): a child listening, a step, a line, a picture's two sides or an instrument, said by its name.
   const studioSaid = qtsaSaid(raw); if (studioSaid) return studioSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.

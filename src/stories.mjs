@@ -16511,6 +16511,8 @@ export const COLOR_PAGES = {
   'find-texas-on-the-globe': ['D472', 'A big round globe on its stand on a table, the shapes of North America, South America and the Atlantic Ocean on it, a toy airplane with stripes beside it, an open envelope and a cup with two pencils, drawn as an outline to color'],
   'community-city-state-country': ['D473', 'A street corner in a town with a small shop with a striped awning, a tall apartment house with flower pots in its windows, a raised garden bed full of big leafy plants, a watering can, a bench and a big round tree, drawn as an outline to color'],
   'colors-patterns-and-balance': ['D474', 'A girl and her uncle painting a long paper banner spread out on the grass, one big sunflower on the left end and one just as big on the right end, bands of stripes and dots repeating between them, four jars of paint, two brushes, a cat asleep in the sun, a tree and a picket fence behind'],
+  'plan-my-story': ['D534', 'A girl kneeling at a low table, drawing a tooth in the first of three big boxes on a long sheet of paper, the other two boxes empty, a jar of crayons, a striped cup, a cat asleep under the table and a round window with a tree outside'],
+  'add-a-little-more': ['D535', 'A boy on a rug holding up his big drawing of a puppy beside a pond, a girl across from him leaning in to look, a box of crayons between them, a shelf with four books, a potted plant and a striped cushion behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

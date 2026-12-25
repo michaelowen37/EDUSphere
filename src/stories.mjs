@@ -15789,6 +15789,7 @@ export const COURSE_GOALS = {
   'counting-k': 'Counting with confidence, seeing how numbers grow and shrink, and showing what was counted in a graph',
   'letters-k': 'Turning letters into sounds and sounds into the first read words',
   'stories-k': 'Hearing who a story is mostly about, what goes wrong in it, what fixes it, and which part shows you',
+  'writing-k': 'Saying a whole thought, drawing it, and putting the first words and sentences on a page',
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
   'health-k': 'Building the small daily habits that keep a body well, and knowing who to ask and what to do when something goes wrong',
@@ -16515,6 +16516,9 @@ export const COLOR_PAGES = {
   'who-and-where-k': ['D520', 'A pig stacking bricks into a low wall in front of a big barn, a hen walking past her on the path, the sun over the barn roof, a fence and four sunflowers beside the barn'],
   'trouble-and-fix-k': ['D521', 'A big pie upside down in a puddle of mud at the edge of a pond, a turtle beside it holding a tray with a whole watermelon on it, a bee over his head, reeds and three lily pads in the pond, flags on a string between two trees'],
   'find-the-proof': ['D528', 'A zebra and a duck sitting side by side under a big tree, a wide storybook open across their knees, the duck pointing one wing at a page with a picture of a small house, an ant on a leaf looking on, two hills and three flowers behind'],
+  'before-during-after-k': ['D532', 'A frog in a scarf standing on top of a snowy hill, holding a big closed book in his arms, three pine trees with snow on them behind, a sled lying beside him, five big snowflakes in the sky'],
+  'same-story-or-not': ['D533', 'A tall fence down the middle with a goat and a boat by a pond on the left and a turtle and a round pie on a table by the same pond on the right, cattails at both sides, two clouds and one sun above'],
+  'what-i-liked': ['D538', 'A duck sitting at an easel under a tree, painting a picture of a big drum, a pot of brushes beside her, a bear on a log looking at the painting with a smile, four flowers in the grass and two birds on a branch'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

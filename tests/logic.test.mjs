@@ -4602,6 +4602,66 @@ const op3tLook = (tok) => { const t = String(tok || '').replace(/^place:/, ''); 
 const op3tRoom = (k) => (k && k.wall ? [...k.wall, ...k.floor].join(' ') : null);
 // A question answered by this test: the one tile that fits, or Yes or No, or null where its words and its picture do not go together.
 const op3tAnswer = (q) => { if (q.visual && q.visual.kind !== 'place') return null; const v = q.visual ? op3tLook(q.visual.show) : null; if (q.visual && !v) return null; const S = String(q.story || ''); const P = q.prompt; let m; const one = (f) => mqOne(q, (c) => { const k = /^place:/.test(String(c)) ? op3tLook(c) : null; return !!k && f(k); });
+// Kindergarten's three sounding out lessons (pass QR, engineer L5). In plain terms: this test reads a question the way a child who can read
+// does, from the letters shown, the word heard and the change told, and works the answer out for itself, never from the lessons' own tables.
+// QR5T_SOUND is this test's own list of the sound each letter says.
+const QR5T_LESSONS = { 'sounding-out': ['rd-blend', 'rd-find-word', 'rd-end-sound', 'rd-middle-sound', 'rd-is-it'],
+  'four-sound-words': ['qr5-four-read', 'qr5-four-find', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno'],
+  'change-a-letter': ['qr5-change-picture', 'qr5-change-which', 'qr5-change-letter', 'qr5-change-add', 'qr5-change-away'] };
+const QR5T_BANKS = Object.values(QR5T_LESSONS).flat();
+const QR5T_DRAWN = ['web', 'bib', 'wig', 'pot', 'mop', 'rug', 'tub', 'flag', 'drum', 'crab', 'sled', 'twig', 'tent', 'hand', 'desk', 'can', 'pan', 'bag', 'bug', 'nut', 'pen', 'hen'];
+const QR5T_SOUND = { a: 'the apple sound', e: 'the egg sound', i: 'the igloo sound', o: 'the octopus sound', u: 'the up sound', b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', k: 'cuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh' };
+const qr5tBare = (c) => String(c).replace(/^[a-z]+:/, '');
+const qr5tShown = (v) => (!v ? null : v.kind === 'letters' ? v.text.replace(/ /g, '') : v.kind === 'pair' ? qr5tShown(v.a) || qr5tShown(v.b) : null);
+const qr5tPicture = (v) => (!v ? null : v.kind === 'icon' || v.kind === 'pic' ? v.name : v.kind === 'pair' ? qr5tPicture(v.a) || qr5tPicture(v.b) : null);
+// The places where two words of one length differ.
+const qr5tOff = (a, b) => (a.length !== b.length ? null : a.split('').map((c, i) => (c === b[i] ? -1 : i)).filter((i) => i >= 0));
+// The word a question's right answer stands for, and the answer itself: null where the question cannot be read or two answers fit.
+function qr5tWant(q) {
+  const S = String(q.story || ''); const P = q.prompt; const shown = qr5tShown(q.visual); const pic = qr5tPicture(q.visual); let m;
+  const one = (fits, word) => { const c = q.choices.filter(fits); return c.length === 1 ? { answer: c[0], word } : null; }; const named = (w) => one((c) => qr5tBare(c) === w, w);
+  if (P === 'Which picture do these letters spell?') return shown && !pic ? named(shown) : null;
+  if ((m = /^Which word says ([a-z]+)\?$/.exec(P))) return pic === m[1] && !shown && S.toLowerCase().endsWith(` ${m[1]}.`) ? named(m[1]) : null;
+  if (P === 'Which letter is missing?') { m = /^Listen to this word\. ([A-Z][a-z]+)\.$/.exec(S); const w = m && m[1].toLowerCase(); return w && pic === w && shown.split('_').length === 2 ? one((c) => shown.replace('_', c) === w, w) : null; }
+  if ((m = /^Does this word say ([a-z]+)\?$/.exec(P))) return S.toLowerCase() === `listen. ${m[1]}.` && !pic ? one((c) => c === (shown === m[1] ? 'Yes' : 'No'), shown) : null;
+  if (P === 'Which letter did he lose?') { m = /^Farid reads this word and says ([a-z]+)\.$/.exec(S); if (!m) return null; const lose = (w, i) => w.slice(0, i) + w.slice(i + 1); return one((c) => shown.split('').some((x, i) => x === c && lose(shown, i) === m[1]), m[1]); }
+  if (P === 'Which picture is the new word?') { const t = /^This word says ([a-z]+)\. /.exec(S); if (!t || t[1] !== shown) return null;
+    if ((m = /Change the letter ([a-z]) to the letter ([a-z])\./.exec(S))) return shown.split(m[1]).length === 2 ? named(shown.replace(m[1], m[2])) : null;
+    m = /Put the letter ([a-z]) at the (start|end)\./.exec(S); return m ? named(m[2] === 'start' ? m[1] + shown : shown + m[1]) : null; }
+  if (P === 'Which letter changed?') { m = /^([A-Z][a-z]+) turns into ([a-z]+)\.$/.exec(S); if (!m || shown || q.visual.a.name !== m[1].toLowerCase() || q.visual.b.name !== m[2]) return null; const off = qr5tOff(m[1].toLowerCase(), m[2]); return off && off.length === 1 ? one((c) => c === ['The first letter', 'The middle letter', 'The last letter'][off[0]], m[2]) : null; }
+  if (P === 'Which new letter do we need?') { m = /^This word says ([a-z]+)\. Change one letter, and make it say ([a-z]+)\.$/.exec(S); if (!m || m[1] !== shown || pic !== m[2]) return null; return one((c) => [0, 1, 2].some((i) => shown.slice(0, i) + c + shown.slice(i + 1) === m[2]), m[2]); }
+  if (P === 'Which word is left?') { m = /^Here is a picture\. ([A-Z][a-z]+)\. Take away its (first|last) letter\.$/.exec(S); if (!m || pic !== m[1].toLowerCase() || shown) return null; return named(m[2] === 'first' ? pic.slice(1) : pic.slice(0, -1)); }
+  return null;
+}
+const qr5tRight = (q) => { const w = qr5tWant(q); return w ? w.answer : null; };
+// Is a reason true? Each clause about a word is read against its letters: how it starts and ends, and which sounds are in it.
+const qr5tSoundsOf = (w) => w.split('').map((c) => QR5T_SOUND[c]);
+function qr5tClause(t, w) {
+  const s = qr5tSoundsOf(w); let m;
+  if ((m = /^starts? with (.+)$/.exec(t))) return s[0] === m[1]; if ((m = /^ends? with (.+)$/.exec(t))) return s[s.length - 1] === m[1];
+  if ((m = /^has no (.+) in it$/.exec(t))) return !s.includes(m[1]); if ((m = /^(?:has|have) (.+?)(?: in it| in the middle)?$/.exec(t))) return s.includes(m[1]);
+  return null;
+}
+// One wrong choice's reason: null when it is right, else what is wrong with it.
+function qr5tFault(q, c) {
+  const e = (q.whyNot || {})[c]; const want = qr5tWant(q); if (!e) return 'no reason'; if (!want) return 'the question cannot be read'; const right = want.word; const sentence = `${e.name} ${e.why}`; let m;
+  if (sentence.split(/\s+/).length > 18) return 'over 18 words'; const w = qr5tBare(c); const shown = qr5tShown(q.visual); const S = QR5T_SOUND;
+  if (c === 'Yes' || c === 'No') { const heard = /say ([a-z]+)\?/.exec(q.prompt)[1];
+    if (c === 'No') return e.why === `would mean this word does not say ${heard}, but its sounds are ${qr5tSoundsOf(shown).join(', ')}.` ? null : 'not true';
+    m = /^would mean this word says ([a-z]+), but it (.+)\.$/.exec(e.why); return m && m[1] === heard && qr5tClause(m[2], shown) === true && qr5tClause(m[2], heard) === false ? null : 'not true'; }
+  if (/^The (first|middle|last) letter$/.test(c)) { m = /^stayed the same, because ([a-z]+) and ([a-z]+) both (.+)\.$/.exec(e.why); const at = ['The first letter', 'The middle letter', 'The last letter'].indexOf(c); return m && m[1][at] === m[2][at] && qr5tClause(m[3], m[1]) && qr5tClause(m[3], m[2]) && ['start', 'have', 'end'][at] === m[3].split(' ')[0] && qr5tSoundsOf(m[1])[at] === m[3].replace(/^(?:start with|have|end with) /, '').replace(/ in the middle$/, '') ? null : 'not true'; }
+  if (/^[a-z]$/.test(c)) { if (e.name !== `The letter ${c}`) return 'names another letter'; m = /^says (.+?), and (.+)\.$/.exec(e.why); if (!m || m[1] !== S[c]) return 'not its sound';
+    if ((/^you can hear that sound in ([a-z]+)$/.exec(m[2]) || [])[1]) return qr5tSoundsOf(m[2].split(' ').pop()).includes(S[c]) ? null : 'not true';
+    if (m[2] === 'that letter is in the word already') { const left = q.prompt === 'Which letter is missing?' ? shown : right; return left.includes(c) ? null : 'not true'; }
+    const no = /^([a-z]+) does not have that sound$/.exec(m[2]); return no && no[1] === right && !qr5tSoundsOf(right).includes(S[c]) ? null : 'not true'; }
+  if (e.name !== (c.startsWith('print:') ? 'That word' : `The ${w}`)) return 'names another choice';
+  if (e.why === 'is the old word, from before we changed the letter.') return w === shown ? null : 'not true';
+  if ((m = /^still has its (first|last) letter, so nothing was taken away\.$/.exec(e.why))) return w === qr5tPicture(q.visual) ? null : 'not true';
+  if ((m = /^(.+), and (?:([a-z]+)|the new word|the word that is left) (starts with .+|ends with .+|has .+|does|does not)\.$/.exec(e.why))) { if (m[2] && m[2] !== right) return 'about another word'; if (qr5tClause(m[1], w) !== true || qr5tClause(m[1], right) !== false) return 'not true'; return /^does/.test(m[3]) || qr5tClause(m[3], right) ? null : 'not true'; }
+  if ((m = /^(.+), and (?:the (first letter|last letter|vowel) here says (.+)|(one|none) of these letters says it)\.$/.exec(e.why))) { if (qr5tClause(m[1], w) !== true || qr5tClause(m[1], right) !== false) return 'not true'; if (!m[2]) return null;
+    const x = m[2] === 'first letter' ? right[0] : m[2] === 'last letter' ? right[right.length - 1] : right.match(/[aeiou]/)[0]; return S[x] === m[3] ? null : 'not true'; }
+  return 'a reason this test cannot read';
+}
   const yn = (b) => (q.choices.length === 2 && q.choices.includes('Yes') && q.choices.includes('No') ? (b ? 'Yes' : 'No') : null); const by = (o, f) => Object.keys(o).find((k) => f(o[k])) || null;
   if ((m = /^Which ones? (?:is|are) (the [a-z ]+)\?$/.exec(P)) && !S && !v) { const t = by(OP3T_PLACE, (x) => x.n === m[1]); if (t) return one((k) => k.place === t); const l = by(OP3T_LAND, (x) => x.n.replace(/^a /, 'the ') === m[1]); return l ? one((k) => k.land === l) : null; }
   if (P === 'Which place is it?') { m = /^Umi's teacher asks her to go to (the [a-z ]+)\.$/.exec(S); const t = m && !v ? by(OP3T_PLACE, (x) => x.n === m[1]) : null; return t ? one((k) => k.place === t) : null; }
@@ -6273,7 +6333,7 @@ const PREK_DERIVE = {
   // Since pass NE Start or end of the name and Write it by its sounds too (Claude's design, the reason of Q88 and Q89), and since pass NF Hear it
   // in a word, whose first line says C's name starts with sss.
   // Since pass NI Q, V and Y too, whose V says vvv, a breath the app makes as it makes fff and zzz (and its second line says fff).
-  { const OB = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y'];
+  { const OB = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'sounding-out', 'four-sound-words', 'change-a-letter'];
     const hisses = (t, once) => L.speechPieces(t, once ? { once: true } : {}).filter((p) => p.sound && p.sound.length === 1 && 'sfzv'.includes(p.sound));
     const obTexts = [];
     for (const id of OB) { const m = L.getModule(id); for (const l of m.lesson.script) obTexts.push(l.say); for (const w of ((STORIES_NB[id] || {}).words || [])) obTexts.push(w);
@@ -11044,6 +11104,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     else if (q.visual && q.visual.kind === 'pattern') { if (!Array.isArray(q.visual.items) || (q.visual.counting ? q.visual.items.length < 1 : q.visual.items.length < 3)) problems.push('pattern too short'); } // a counting row (pass HS) may hold one shape
     else if (q.visual && q.visual.kind === 'clock') { if (!(q.visual.hour >= 1 && q.visual.hour <= 12 && [0, 15, 30, 45].includes(q.visual.minute))) problems.push('clock out of range'); }
     else if (q.visual && q.visual.kind === 'picto') { if (!(Array.isArray(q.visual.rows) && q.visual.rows.length >= 2 && q.visual.rows.length <= 3 && q.visual.rows.every((r) => typeof r.icon === 'string' && Number.isInteger(r.count) && r.count >= 0 && r.count <= (q.visual.fit === true ? 8 : 6)))) problems.push('picture graph out of range'); }   // pass KL: two or three rows of up to six pictures; since pass QQ (engineer KC3) up to eight in one that fits its rows to the width it has
+    else if (q.visual && q.visual.kind === 'icon' && QR5T_DRAWN.includes(q.visual.name)) { /* drawn in pass QR (engineer L5) for the sounding out lessons */ }
     else if (q.visual && q.visual.kind === 'icon') { if (!['sun', 'moon', 'cloud', 'rain', 'snow', 'plant', 'tree', 'flower', 'fish', 'bird', 'rock', 'drop', 'ice', 'fire', 'magnet', 'clip', 'nail', 'cup', 'bus', 'dog', 'hat', 'bed', 'fan', 'soil', 'ball', 'block', 'teddy', 'sock', 'spoon', 'log', 'book', 'page', 'glass', 'flashlight', 'lamp', 'shadow', 'pebble', 'boulder', 'speckled', 'flatrock', 'penny', 'wall', 'gravel', 'bricks', 'window', 'nickel', 'dime', 'quarter', 'table', 'hill', 'map', 'globe', 'mountain', 'river', 'lake', 'ocean', 'cactus', 'coat', 'candle', 'cake', 'fridge', 'washer', 'phone', 'tablet', 'pencil', 'crayon', 'doctor', 'shot', 'comb', 'mosquito', 'plate', 'peanut', 'helmet', 'booster', 'belt', 'bubble', 'stop', 'slide', 'knife', 'scissors', 'screwdriver', 'house', 'bottle', 'cigarette', 'camera', 'music', 'search', 'keyboard', 'space', 'backspace', 'save', 'printer', 'chair', 'bulb', 'board', 'star', 'door', 'doghouse', 'birdhouse', 'cupcake', 'sunflower', 'snowball', 'starfish', 'banana', 'butterfly', 'umbrella', 'dinosaur', 'pizza', 'onion', 'feather', 'soap', 'milk', 'pig', 'pie', 'tie', 'shoe', 'boat', 'kite', 'list', 'card', 'envelope', 'marker', 'arrow', 'heart', 'scribble', 'marks', 'word', 'drawing', 'sign', 'jar', 'zebra', 'key', 'nest', 'box', 'net', 'jellyfish', 'zipper', 'goat', 'guitar', 'watermelon', 'hat', 'house', 'window', 'cup', 'queen', 'quilt', 'van', 'volcano', 'yo-yo', 'yarn', 'apple', 'ant', 'elephant', 'elf', 'igloo', 'insect', 'octopus', 'otter', 'cubby', 'note', 'chick', 'duckling', 'calf', 'puppy'].includes(String(q.visual.name).split('~')[0])) problems.push('unknown icon'); } // cubby and note: pass NR's drawn print; chick, duckling, calf and puppy: pass OD's (engineer E1) animal babies
     else if (q.visual && (q.visual.kind === 'pic' || q.visual.kind === 'art')) { if (!q.visual.name) problems.push('picture incomplete'); }
     else if (q.visual && q.visual.kind === 'face') { if (!['happy', 'sad', 'mad', 'scared', 'worried', 'embarrassed'].includes(q.visual.feeling)) problems.push('a face with a feeling the screen cannot draw'); }   // pass MD; worried and embarrassed since pass MN
@@ -11873,11 +11934,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'ry-pick-one' && SYL[q.answer] !== 1) problems.push('pick-one wrong');
     if (genId === 'ry-more-claps' && SYL[q.answer] !== Math.max(...q.choices.map((c) => SYL[c]))) problems.push('more claps wrong');
     if (genId === 'ry-same-claps' && SYL[q.answer] !== SYL[q.story.replace(/\.$/, '').toLowerCase()]) problems.push('same claps wrong');
-    if (genId === 'rd-blend' && q.answer !== q.visual.text.replace(/ /g, '')) problems.push('blend wrong');   // pass JV: the setup names the letters
-    if (genId === 'rd-first-sound' && q.answer !== q.story.replace(/\.$/, '').toLowerCase()[0]) problems.push('first sound wrong');
-    if (genId === 'rd-last-sound' && q.answer !== q.story.replace(/\.$/, '').toLowerCase().slice(-1)) problems.push('last sound wrong');
-    if (genId === 'rd-middle-sound' && q.answer !== q.story.replace(/\.$/, '').toLowerCase()[1]) problems.push('middle sound wrong');
-    if (genId === 'rd-which-word' && q.answer !== q.visual.text.replace(/ /g, '')) problems.push('which word wrong');
+    // Sounding out words, Four sounds in a word and Change a letter (pass QR, engineer L5): each answer worked out again from the letters shown,
+    // the word heard and the change told, by qr5tRight.
+    if (QR5T_BANKS.includes(genId) && qr5tRight(q) !== q.answer) problems.push('sounding out answer wrong');
     const lineWords = (t) => t.trim().split(/\s+/);
     if (genId === 'rw-first' && q.answer !== lineWords(q.story)[0]) problems.push('first word wrong');
     if (genId === 'rw-last' && q.answer !== lineWords(q.story).slice(-1)[0]) problems.push('last word wrong');
@@ -23997,7 +24056,9 @@ const moreRightProblems = (L) => { const r = {};
     'p4-print-tells',
     // Since pass OD (engineer E2), Draw and write about a story's letter for a word's first sound beside a drawing, a card that says the
     // whole question, as Write it by its sounds' first letter's does.
-    'p4-daws-letter'];
+    'p4-daws-letter',
+    // Since pass QR (engineer L5), the fifteen of kindergarten's three sounding out lessons.
+    ...QR5T_BANKS];
   // (Since pass NI, Q, V and Y's three kinds that show their letter join their twins: its yes or no, its which-sound and its picture kind.
   // Since pass NK, A, E and I's and O and U's ten banks join the list, and their two kinds that show their letter hide it: the picture kind
   // as its twins do, and the yes or no, whose card says a word where its twins' say a sound, "Listen to this word. Ant.", a group of its own.
@@ -24005,7 +24066,10 @@ const moreRightProblems = (L) => { const r = {};
   // its card the question alone, "Is this the small x?", which names the letter asked, as Big letters' yes or no's does.)
   const HIDES = { yesno: ['p3-ls-yesno', 'p4-name-yesno', 'p4-end-yesno', 'p4-soe-yesno', 'p4-hiw-yesno', 'p4-qvy-yesno'], wbs: ['p4-wbs-yesno'],
     sound: ['p3-ls-sound', 'p4-name-sound', 'p4-end-sound', 'p4-soe-sound', 'p4-hiw-sound', 'p4-qvy-sound'], name: ['pl-is-letter'], sign: ['p3-ab-in-word'],
-    pic: ['p3-ls-pic', 'p4-name-pic', 'p4-end-pic', 'p4-soe-pic', 'p4-hiw-pic', 'p4-wbs-end', 'p4-qvy-pic', 'p4-aei-pic', 'p4-ou-pic'], word: ['p4-wbs-word'], yesword: ['p4-aei-yesno', 'p4-ou-yesno'], small: ['p4-sml-yesno', 'p4-kpuy-yesno', 'p4-eirt-yesno'], heard: ['p4-print-tells'] };
+    pic: ['p3-ls-pic', 'p4-name-pic', 'p4-end-pic', 'p4-soe-pic', 'p4-hiw-pic', 'p4-wbs-end', 'p4-qvy-pic', 'p4-aei-pic', 'p4-ou-pic'], word: ['p4-wbs-word'], yesword: ['p4-aei-yesno', 'p4-ou-yesno'], small: ['p4-sml-yesno', 'p4-kpuy-yesno', 'p4-eirt-yesno'], heard: ['p4-print-tells'],
+    // Since pass QR (engineer L5): the kinds that show the letters of a word and hide them while the card says the word, the names or the change.
+    own: ['rd-blend', 'rd-end-sound', 'rd-middle-sound', 'rd-is-it', 'qr5-four-read', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno', 'qr5-change-picture', 'qr5-change-letter', 'qr5-change-add'] };
+  const OWN_PICTURES = ['rd-blend', 'qr5-four-read', 'qr5-change-picture', 'qr5-change-add'];
   // The prints a device with a voice makes over the seeds (one for every bank but these): Write it by its sounds' yes or no, first or at the
   // end, and Start or end of the name's picture kind, starts with or, beside X, ends with.
   const TWO_PRINTS = ['p4-wbs-yesno', 'p4-soe-pic'];
@@ -24013,7 +24077,8 @@ const moreRightProblems = (L) => { const r = {};
   const wordSetup = (q) => (/^(These two letters are for the first sound and the last sound of a word\.) Now listen to these /.exec(q.story) || [])[1] || null;
   const hiding = Object.values(HIDES).flat();
   const lessons = ['letters-and-sounds', 'look-and-write', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word',
-    'a-and-b', 'big-letters', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'q-v-and-y', 'a-e-and-i', 'o-and-u', 'small-letters', 'almost-the-same', 'more-small-letters', 'print-tells-us', 'draw-and-write-story'];
+    'a-and-b', 'big-letters', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'q-v-and-y', 'a-e-and-i', 'o-and-u', 'small-letters', 'almost-the-same', 'more-small-letters', 'print-tells-us', 'draw-and-write-story',
+    'sounding-out', 'four-sound-words', 'change-a-letter'];
   const banks = [...new Set(lessons.flatMap((id) => L.getModule(id).generators))];
   const words = (t) => String(t || '').toLowerCase().match(/[a-z']+/g) || [];
   // Words that only point or join (since pass NI "that", from the picture kinds' "the sound that J says", which after Ready reads "the sound
@@ -24035,10 +24100,11 @@ const moreRightProblems = (L) => { const r = {};
     if (HIDES.small.includes(g)) return /^Is this the small [a-z]\?$/.test(q.prompt) ? q.prompt : null;
     // Since pass NS: the print card says the question alone, its answers listed after it.
     if (HIDES.heard.includes(g)) return q.prompt === 'What does this print tell us?' ? q.prompt : null;
+    if (HIDES.own.includes(g)) return q.story;
     return null; };
   const faults = (list, cardOf, besideOf, upOf = (q) => L.cardQuestion(q, true)) => {
     const out = [];
-    if (JSON.stringify([...list].sort()) !== JSON.stringify([...WANT].sort())) out.push('the list is not the 68');
+    if (JSON.stringify([...list].sort()) !== JSON.stringify([...WANT].sort())) out.push('the list is not the 83');
     // Since pass OD (engineer E2) every bank on the list is one this block reads, so a bank whose lesson is not on the lessons list below
     // cannot sit on the card's list unread (its lesson left off, planted, caught by the undo-alone run).
     for (const g of list) if (!banks.includes(g)) out.push(`${g}: on the list, its lesson unread`);
@@ -24060,7 +24126,7 @@ const moreRightProblems = (L) => { const r = {};
           // Since pass NI's round one screen read a picture card (the picture kinds and the word card) says only to read it aloud and tap
           // Ready in its first line, and in its line after its names to read the question (the word card: the words above the letters),
           // then to point to each picture and say its name again, as a which-sound card does for its buttons.
-          const pictures = HIDES.pic.includes(g) || HIDES.word.includes(g);
+          const pictures = HIDES.pic.includes(g) || HIDES.word.includes(g) || OWN_PICTURES.includes(g);
           const how = pictures ? 'Read this aloud, then tap\u00A0Ready.' : HIDES.word.includes(g) ? 'Read this aloud, then tap\u00A0Ready and read the words above the\u00A0letters.' : asks && !q.heardChoices ? 'Read this aloud, then tap\u00A0Ready and read the\u00A0question.' : HIDES.sign.includes(g) ? 'Read this aloud, then tap\u00A0Ready and read the words above the\u00A0sign.' : 'Read this aloud, then tap\u00A0Ready.';
           // Since pass NS a heard card's buttons hold sounds beside a letter shown (the which-sound kinds), or else answers in words (the print card).
           const holds = HIDES.heard.includes(g) ? 'answer' : 'sound';
@@ -24080,7 +24146,7 @@ const moreRightProblems = (L) => { const r = {};
           const tiles = q.choices.map(String).join('').toLowerCase();
           if (q.choices.every((c) => /^[A-Za-z]$/.test(String(c))) && words(card.say).some((w) => w === tiles)) out.push(`${g} s${s}: the card spells the tiles in their order`);
           const letter = shownOf(q.visual); const named = [...letter].some((x) => new RegExp(`\\b${x}\\b`).test(card.say));
-          if (named && !HIDES.name.includes(g) && !HIDES.sign.includes(g) && !HIDES.small.includes(g)) out.push(`${g} s${s}: the card names the letter it shows`);
+          if (named && !HIDES.name.includes(g) && !HIDES.sign.includes(g) && !HIDES.small.includes(g) && !HIDES.own.includes(g)) out.push(`${g} s${s}: the card names the letter it shows`);
           const kept = new Set([...words(card.say), ...(card.sounds || []).flatMap(words), ...words(beside.prompt), ...words(letter), ...POINTS]);
           for (const w of words(beside.story)) kept.add(w);
           const lost = words(`${whole.story || ''} ${whole.prompt}`).filter((w) => !kept.has(w));
@@ -24116,8 +24182,8 @@ const moreRightProblems = (L) => { const r = {};
     faults(L.GROWN_UP_CARD_BANKS, L.grownUpCard, (q) => L.printedQuestion(q, false)).length > 0,
     faults(L.GROWN_UP_CARD_BANKS, (q) => { const c = L.grownUpCard(q); return c && { ...c, sounds: null }; }, L.cardQuestion).some((f) => /the sounds/.test(f)),
     // (Since pass NI the bank added is Look and write's real letter, since the picture banks are on the list.)
-    faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-look-real']), L.grownUpCard, L.cardQuestion).some((f) => /not the 68/.test(f)),
-    faults(new Set([...L.GROWN_UP_CARD_BANKS].filter((g) => g !== 'p4-wbs-first')), L.grownUpCard, L.cardQuestion).some((f) => /not the 68|off the list/.test(f)),
+    faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-look-real']), L.grownUpCard, L.cardQuestion).some((f) => /not the 83/.test(f)),
+    faults(new Set([...L.GROWN_UP_CARD_BANKS].filter((g) => g !== 'p4-wbs-first')), L.grownUpCard, L.cardQuestion).some((f) => /not the 83|off the list/.test(f)),
     // Since pass NS (Q122 (a)): the print card after Ready with the voiced frame, its line after the list saying sound, and the card that
     // does not hide its picture.
     faults(L.GROWN_UP_CARD_BANKS, L.grownUpCard, (q) => (HIDES.heard.includes(q.genId) ? { story: null, prompt: q.printed } : L.cardQuestion(q))).some((f) => /p4-print-tells s\d+: after Ready the print/.test(f)),
@@ -24155,7 +24221,7 @@ const moreRightProblems = (L) => { const r = {};
   // The hiding kinds whose card stops before the question (twelve in pass NH, twenty-two since pass NI, twenty-six since pass NK) ask the grown-up to read it after
   // Ready (every seed is read above).
   const askers = [...L.GROWN_UP_CARD_BANKS].filter((g) => L.grownUpCard(L.generateQuestion(g, 1)).asks).sort();
-  ok(`with no voice, the 68 banks on the grown-up's card's list (the 67 letters banks, since pass OD Draw and write about a story's letter among them, and, since pass NS at Mikey's answer to Q122, Print tells us something's what this print tells us) show it, its words the whole question and a which-sound card's sounds in the buttons' order, and print beside the answers what a device with a voice prints, naming and leaning no answer; thirty-one kinds hide their picture or letter while the card is up, each card's words worked out here from its question, nothing printed above it, only the question after Ready (and two kinds' setups) and none of the voice's words lost, and the twenty-six whose card stops before the question telling the grown-up to read it after Ready, the sign word card the words above the sign, and the ten picture cards, since pass NI's round one screen read, after their names to read the question (the two letters' word card, the words above the letters) and point to each picture and say its name again; no other bank of the twenty lessons has a card (Q91 (a), pass NG; Q96 (a) and Q97 (a), pass NH; Q98 (a) and Q, V and Y, pass NI; A, E and I, O and U and Small letters, pass NK, whose yes or no's card says its whole question, as Big letters' does; since pass NS, Q122 (a), the print card, a hiding kind whose card says its question and lists its answers, its buttons numbered, its line after the list saying to read the question first since round one's code and screen reads; twenty-four near misses caught)`, real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_BANKS.size === 68 /* 68 since pass OD, Draw and write about a story's letter */ && L.GROWN_UP_CARD_HIDES.size === hiding.length && hiding.length === 31 && JSON.stringify(askers) === JSON.stringify(hiding.filter((g) => !HIDES.sign.includes(g) && !HIDES.small.includes(g) && !HIDES.heard.includes(g)).sort()), `${real.slice(0, 6).join(' | ')}; plants ${plants}; askers ${askers.length}`);
+  ok(`with no voice, the 83 banks on the grown-up's card's list (the 78 letters banks and, since pass QR, four more of kindergarten's sounding out lessons, since pass OD Draw and write about a story's letter among them, and, since pass NS at Mikey's answer to Q122, Print tells us something's what this print tells us) show it, its words the whole question and a which-sound card's sounds in the buttons' order, and print beside the answers what a device with a voice prints, naming and leaning no answer; thirty-one kinds hide their picture or letter while the card is up, each card's words worked out here from its question, nothing printed above it, only the question after Ready (and two kinds' setups) and none of the voice's words lost, and the twenty-six whose card stops before the question telling the grown-up to read it after Ready, the sign word card the words above the sign, and the ten picture cards, since pass NI's round one screen read, after their names to read the question (the two letters' word card, the words above the letters) and point to each picture and say its name again; no other bank of the twenty lessons has a card (Q91 (a), pass NG; Q96 (a) and Q97 (a), pass NH; Q98 (a) and Q, V and Y, pass NI; A, E and I, O and U and Small letters, pass NK, whose yes or no's card says its whole question, as Big letters' does; since pass NS, Q122 (a), the print card, a hiding kind whose card says its question and lists its answers, its buttons numbered, its line after the list saying to read the question first since round one's code and screen reads; twenty-four near misses caught)`, real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_BANKS.size === 68 /* 68 since pass OD, Draw and write about a story's letter */ && L.GROWN_UP_CARD_HIDES.size === hiding.length && hiding.length === 31 && JSON.stringify(askers) === JSON.stringify(hiding.filter((g) => !HIDES.sign.includes(g) && !HIDES.small.includes(g) && !HIDES.heard.includes(g)).sort()), `${real.slice(0, 6).join(' | ')}; plants ${plants}; askers ${askers.length}`);
 })(); }
 // Every letters bank read (pass NG, round one's code read: a new letters bank joining the card was kept by memory alone). Every bank of
 // every read-aloud course is read at seeds 1 to 60: one that asks a letters question (isLettersQuestion: single letters, sounds the voice
@@ -24191,7 +24257,7 @@ const moreRightProblems = (L) => { const r = {};
     faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-feel-moment']), L.GROWN_UP_CARD_WAITING).some((f) => /p3-feel-moment: on the card's list, not a letters bank/.test(f)),
     faults(L.GROWN_UP_CARD_BANKS, L.GROWN_UP_CARD_WAITING, new Set([...L.GROWN_UP_CARD_OTHER, 'p4-name-letter'])).some((f) => /p4-name-letter: named as the card's other kind, a letters bank/.test(f))];
   ok(`every letters bank of a read-aloud course that prints differently with no voice (${lettersBanks.length}, the picture banks beside a letter among them) is on the grown-up's card's list (${L.GROWN_UP_CARD_BANKS.size}, the ${L.GROWN_UP_CARD_OTHER.size} that asks no letters question named on GROWN_UP_CARD_OTHER since pass NS, Q122 (a)) or waits on a question of Mikey's (${L.GROWN_UP_CARD_WAITING.size}; the seven picture banks waited on Q98 until pass NI), never both (pass NG, round one's code read; since pass NH, Q96 (a), and its round one code read; since pass NI, Q98 (a); seven near misses caught)`,
-    real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_OTHER.size === 1 && L.GROWN_UP_CARD_BANKS.size === lettersBanks.length + L.GROWN_UP_CARD_OTHER.size && lettersBanks.length === 67 /* 67 since pass OD, Draw and write about a story's letter; 66 since pass NL, Almost the same's and More small letters' four each that name a letter; 58 since pass NK's second wave, Small letters' four */ && L.GROWN_UP_CARD_WAITING.size === 0, `${real.slice(0, 6).join(' | ')}; plants ${plants}; ${lettersBanks.length}`); })(); }
+    real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_OTHER.size === 5 /* 1 until pass QR's four */ && L.GROWN_UP_CARD_BANKS.size === lettersBanks.length + L.GROWN_UP_CARD_OTHER.size && lettersBanks.length === 78 /* 78 since pass QR, engineer L5's eleven; */ /* 67 since pass OD, Draw and write about a story's letter; 66 since pass NL, Almost the same's and More small letters' four each that name a letter; 58 since pass NK's second wave, Small letters' four */ && L.GROWN_UP_CARD_WAITING.size === 0, `${real.slice(0, 6).join(' | ')}; plants ${plants}; ${lettersBanks.length}`); })(); }
 // The join's and the serif runs' reach (pass NG, round two's code read): the reason after a wrong tap goes through keepLoneCapitals and ellsIn
 // with a voice as well as without, so the banks whose reasons they change are counted, every read-aloud bank at seeds 1 to 60 and every
 // wrong answer, the reason a voiced device prints: 41 banks gain a no-break space before a lone letter (27 in the seven letters lessons,
@@ -39444,6 +39510,74 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   ok(`no lesson a child hears, and none of its ${banks.length} question banks, says a word a program left behind (pass QQ, FQ4; a reason named Undefined planted)`, banks.length > 0 && left.length === 0 && textsOf({ whyNot: { 11: { name: 'Undefined', why: 'is too many.' } } }).some((t) => LEFT.test(t)) && !LEFT.test('Banana. Bah, nan, nuh.'), left.slice(0, 5).join(' | '));
   ok('no traced shape and neither shape lesson counts a finger\'s turns (pass QQ, FQ4; the old words planted)', turned.length === 0 && TURNS.test('It slides down from the top, goes across the bottom and goes back up, turning at three corners.') && !TURNS.test('It has three corners, counting the one at the dot.'), turned.slice(0, 4).join(' | '));
   ok(`a number sentence on a button is said with plus, minus and equals in every lesson read aloud (pass QQ, FQ4; ${sentences} read)`, sentences > 0 && signs.length === 0 && L.qq5Aloud('9 \u2212 4 = 5') === 'nine minus four equals five' && badSign('3 + 4 \u2212 7') === null, [...new Set(signs)].slice(0, 5).join(' | '));
+})(); }
+// Sounding out words, Four sounds in a word and Change a letter (pass QR, engineer L5). What is held: every question answered by this test's own
+// reading (qr5tWant) and every wrong choice's reason present, true and short (qr5tFault); every word spelled one letter for one sound; no word
+// asked about printed while it is heard; no habit that needs no reading; every picture dealt shown and named on a line of its own lesson; each
+// kind of question asked on a line in its own words; long rounds that never ask a question twice; and the citations.
+{ await (async () => {
+  const deals = {}; const N = 2000; for (const g of QR5T_BANKS) { deals[g] = []; for (let s = 1; s <= N; s += 1) deals[g].push(L.generateQuestion(g, s)); }
+  const all = QR5T_BANKS.flatMap((g) => deals[g].map((q) => [g, q]));
+  // 1. The answers, and a wrong key planted in each bank.
+  const wrongKey = all.filter(([, q]) => qr5tRight(q) !== q.answer).map(([g, q]) => `${g}: ${q.story} ${q.prompt} ${q.choices} (${q.answer})`);
+  const keyPlants = QR5T_BANKS.map((g) => { const q = deals[g][0]; return qr5tRight({ ...q }) !== q.choices.find((c) => c !== q.answer); });
+  ok(`the three sounding out lessons' ${all.length} questions are answered as this test reads them (pass QR, L5; a wrong key planted in each of ${QR5T_BANKS.length} banks)`, wrongKey.length === 0 && keyPlants.every(Boolean), wrongKey.slice(0, 3).join(' | '));
+  // 2. The reasons, with four plants: a reason about the wrong sound, one that is not true, one with no reason and one too long.
+  const badWhy = all.flatMap(([g, q]) => q.choices.filter((c) => c !== q.answer).map((c) => [c, qr5tFault(q, c)]).filter((x) => x[1]).map(([c, f]) => `${g} ${c}: ${f}: ${JSON.stringify(q.whyNot[c])}`));
+  const b0 = deals['rd-find-word'].find((q) => /starts with/.test(q.whyNot[q.choices.find((c) => c !== q.answer)].why)); const c0 = b0.choices.find((c) => c !== b0.answer); const withWhy = (why) => qr5tFault({ ...b0, whyNot: { ...b0.whyNot, [c0]: { name: 'That word', why } } }, c0);
+  const whyPlants = [withWhy(b0.whyNot[c0].why.replace(/starts with \S+,/, 'starts with zzz,')), withWhy('is not the word we want.'), qr5tFault({ ...b0, whyNot: {} }, c0), withWhy(`${b0.whyNot[c0].why} Try to read every letter in the word again, slowly, from the start to the end.`)];
+  ok('every wrong choice in the three sounding out lessons has a reason that is true of its own sounds and 18 words at most (pass QR, L5; four planted)', badWhy.length === 0 && whyPlants.every(Boolean), badWhy.slice(0, 4).join(' | '));
+  // 3. No answer is named by a reason while two choices are open, unless the question has said it: read by the app's own rule, so no first wrong tap goes without its reason.
+  const held = all.filter(([, q]) => q.choices.length > 2 && q.choices.some((c) => c !== q.answer && /^Not that one/.test(L.preReaderWrongWords(q, c, [])))).map(([g, q]) => `${g}: ${JSON.stringify(q.whyNot)}`);
+  ok('no reason in the three sounding out lessons is held back for giving the answer away (pass QR, L5)', held.length === 0, `${held.length} ${held.slice(0, 2).join(' | ')}`);
+  // 4. Every word is spelled one letter for one sound: no doubled letter, no pair that says one sound, no silent e, no x or q.
+  const plain = (w) => /^[a-z]{2,4}$/.test(w) && w.split('').every((c) => QR5T_SOUND[c]) && (w.match(/[aeiou]/g) || []).length === 1 && !/(.)\1|sh|ch|th|ck|wh|ng|nk|ar$|er$|or$|all?$/.test(w);
+  const wordsOf = (q) => [...q.choices.filter((c) => c.includes(':')).map(qr5tBare), qr5tPicture(q.visual), (qr5tShown(q.visual) || '').replace('_', q.answer), (qr5tWant(q) || {}).word].filter((w) => w);
+  const odd = [...new Set(all.flatMap(([, q]) => wordsOf(q)).filter((w) => !plain(w)))]; ok('every word in the three sounding out lessons is spelled one letter for one sound (pass QR, L5; ship, bell, cake and fox planted)', odd.length === 0 && ['ship', 'bell', 'cake', 'fox'].every((w) => !plain(w)), odd.join());
+  // 5. A word that is heard is not printed while the voice can speak (EARMARKS A16), and a printed word on a tile is quiet.
+  const leaks = (q) => { const p = L.printedQuestion(q, true); const print = `${p.story || ''} ${p.prompt}`.toLowerCase().match(/[a-z]+/g); const w = qr5tWant(q); return [w && w.word, qr5tPicture(q.visual), ...q.choices.filter((c) => /^(?:icon|pic|print):/.test(c)).map(qr5tBare)].some((x) => x && x.length > 2 && print.includes(x)); };
+  const printed = all.filter(([, q]) => leaks(q)).map(([g, q]) => `${g}: ${q.story} ${q.prompt}`); const speaks = all.filter(([, q]) => q.choices.some((c) => c.startsWith('print:') && L.choiceSpeaks(q, c)));
+  ok('no word asked about by ear in the three sounding out lessons is printed, and no printed word says itself (pass QR, L5; a question with its printed words taken off planted)', printed.length === 0 && speaks.length === 0 && leaks({ ...deals['rd-find-word'][0], printed: undefined }), printed.slice(0, 3).join(' | '));
+  // 6. Habits that need no reading: one button, the longest or the shortest printed word, one answer always, and Yes.
+  const share = (g, f) => deals[g].filter(f).length / N; const over = [];
+  for (const g of QR5T_BANKS) { const two = deals[g][0].choices.length === 2; const cap = two ? 0.55 : 0.42;
+    for (const i of [0, 1, 2]) if (share(g, (q) => q.choices[i] === q.answer) > cap) over.push(`${g}: button ${i + 1}`);
+    if (deals[g][0].choices.every((c) => c.startsWith('print:'))) for (const [n, k] of [['longest', 1], ['shortest', -1]]) { const s = deals[g].reduce((a, q) => { const len = (c) => k * c.length; const top = Math.max(...q.choices.map(len)); const at = q.choices.filter((c) => len(c) === top); return a + (at.includes(q.answer) ? 1 / at.length : 0); }, 0) / N; if (s > 0.56) over.push(`${g}: ${n} word ${s.toFixed(3)}`); }
+    const count = {}; for (const q of deals[g]) count[q.answer] = (count[q.answer] || 0) + 1; const best = Math.max(...Object.values(count)) / N; if (best > (two ? 0.55 : 0.4)) over.push(`${g}: always ${Object.keys(count).find((k) => count[k] / N === best)} ${best.toFixed(3)}`); }
+  // The word shown in a yes or no never leans to an answer by itself (each pair is asked both ways round).
+  for (const g of ['rd-is-it', 'qr5-four-yesno']) { const by = {}; for (const q of deals[g]) { const w = qr5tShown(q.visual); by[w] = by[w] || [0, 0]; by[w][q.answer === 'Yes' ? 0 : 1] += 1; } for (const [w, [y, n]] of Object.entries(by)) if (y + n > 40 && Math.max(y, n) / (y + n) > 0.7) over.push(`${g}: ${w} ${y} yes, ${n} no`); }
+  ok('no habit without reading answers a bank of the three sounding out lessons: a button, the longest or shortest word, one answer, Yes, or the look of a word (pass QR, L5)', over.length === 0, over.join(' | '));
+  // A child who reads only the first letter: right by luck among the choices that share it. TO MEASURE (engineer L5 wrote these bounds with no run).
+  const firstOnly = (g) => deals[g].reduce((a, q) => { const w = qr5tWant(q).word; const c = q.choices.filter((x) => qr5tBare(x)[0] === w[0]); return a + (c.includes(q.answer) ? 1 / c.length : 0); }, 0) / N;
+  const firsts = ['rd-blend', 'rd-find-word', 'qr5-four-read', 'qr5-four-find'].map((g) => [g, firstOnly(g)]); ok('a child who reads only the first letter of a word is not carried by Sounding out words\' and Four sounds in a word\'s reading banks (pass QR, L5)', firsts.every(([, v]) => v < 0.85), firsts.map(([g, v]) => `${g} ${v.toFixed(3)}`).join(', '));
+  // 7. Each lesson: 10 to 18 lines, something to see on every one, a turn and its answer, a last line with a grown-up; every picture dealt is
+  // drawn and named on a line of its own lesson; every way of asking is on a line in the bank's words.
+  const picsIn = (v) => (!v ? [] : v.kind === 'pair' ? [...picsIn(v.a), ...picsIn(v.b)] : v.kind === 'row' ? v.items.flatMap(picsIn) : ['icon', 'pic'].includes(v.kind) ? [v.name] : []);
+  const ASKS = { 'sounding-out': [/Which picture do these letters spell/, /Which word says map\?/, /Which letter is missing\?/, /Does this word say up\?/], 'four-sound-words': [/Which picture do these letters spell/, /Which word says twig\?/, /Which letter is missing\?/, /Which letter did he lose\?/, /Does this word say top\?/],
+    'change-a-letter': [/Which picture is the new word/, /Which letter changed/, /Which new letter do we need\?/, /Put the letter c at the start/, /Take away its first letter\. Which word is left\?/] };
+  const lessonFaults = (id, m) => { const sc = m.lesson.script; const said = sc.map((l) => l.say).join(' ').toLowerCase(); const out = []; if (sc.length < 10 || sc.length > 18) out.push(`${sc.length} lines`); if (sc.some((l) => !l.show)) out.push('a line with nothing to see');
+    if (!sc.some((l, i) => /^Your turn\./.test(l.say) && (l.voices || []).some((v) => v[2] === 'turn') && /^Did you say /.test((sc[i + 1] || {}).say || ''))) out.push('no turn with its answer'); if (!/grown-up/.test(sc[sc.length - 1].say)) out.push('no grown-up at the end');
+    const seen = new Set(sc.filter((l) => l.show).flatMap((l) => picsIn(l.show).filter((n) => new RegExp(`\\b${n}\\b`, 'i').test(l.say))));
+    for (const g of QR5T_LESSONS[id]) for (const n of new Set(deals[g].flatMap((q) => [...picsIn(q.visual), ...q.choices.filter((c) => /^(?:icon|pic):/.test(c)).map(qr5tBare)]))) if (!seen.has(n)) out.push(`${g}: ${n} not shown and named`);
+    for (const re of ASKS[id]) if (!re.test(sc.map((l) => l.say).join(' '))) out.push(`never asks ${re}`); for (const w of new Set(QR5T_LESSONS[id].flatMap((g) => deals[g].map((q) => (qr5tWant(q) || {}).word)))) if (w && !new RegExp(`\\b${w}\\b`).test(said)) out.push(`${w} never said`); return out; };
+  const lessonBad = Object.keys(QR5T_LESSONS).flatMap((id) => lessonFaults(id, L.getModule(id)).map((f) => `${id}: ${f}`)); const cut = (id, f) => { const m = L.getModule(id); return lessonFaults(id, { ...m, lesson: { ...m.lesson, script: f(m.lesson.script) } }).length > 0; };
+  ok('each of the three sounding out lessons shows and names every picture its banks deal, says every answer\'s word, asks each kind of question once in the bank\'s words, and ends with a grown-up (pass QR, L5; a line cut, a picture taken off and the last line cut, planted)',
+    lessonBad.length === 0 && cut('sounding-out', (s) => s.filter((l) => !/^E says/.test(l.say))) && cut('four-sound-words', (s) => s.map((l, i) => (i === 3 ? { ...l, show: null } : l))) && cut('change-a-letter', (s) => s.slice(0, -1)), lessonBad.slice(0, 6).join(' | '));
+  // 8. Rounds: one of each kind in a plain round, a triple dose with no question twice, and few cards about one word.
+  const rounds = Object.keys(QR5T_LESSONS).flatMap((id) => { const out = []; for (let s = 1; s <= 200; s += 1) { const one = L.buildAttempt(id, s, []).core; const three = L.buildAttempt(id, s, [], { dose: 3 }).core; const keys = three.map(L.questionKey);
+    if (one.length !== 5 || new Set(one.map((q) => q.genId)).size < 4) out.push(`${id} s${s}: a round of ${one.map((q) => q.genId)}`); if (three.length !== 15 || new Set(keys).size !== 15) out.push(`${id} s${s}: a triple dose of ${three.length}, ${new Set(keys).size} different`); } return out; });
+  ok('a round of each sounding out lesson holds five questions of four kinds or more, and a triple dose fifteen that never repeat (pass QR, L5; 200 seeds each)', rounds.length === 0, rounds.slice(0, 4).join(' | '));
+  const pools = QR5T_BANKS.map((g) => [g, new Set(deals[g].map(L.questionKey)).size]); ok(`each bank of the three sounding out lessons holds at least twelve different questions (pass QR, L5; ${pools.map(([g, n]) => `${g} ${n}`).join(', ')})`, pools.every(([, n]) => n >= 12), '');
+  // 9. What the letters say in lines: every run of sounds and every "says" agrees with this test's own sounds, a line that spells a word right.
+  const runs = Object.keys(QR5T_LESSONS).flatMap((id) => L.getModule(id).lesson.script.map((l) => [id, l.say])); const SND = '(?:the [a-z]+ sound|[bcdghjptw]uh|sss|mmm|nnn|fff|lll|rrr|vvv)'; const RUN = new RegExp(`((?:${SND}, )+${SND})[.,] (?:[A-Z][a-z ,]*? )?([A-Za-z]+)[.!]`, 'gi');
+  const runBad = (t) => [...t.matchAll(RUN)].filter((m) => /!$/.test(m[0])).filter((m) => qr5tSoundsOf(m[2].toLowerCase()).join(', ') !== m[1].toLowerCase()); const badRuns = runs.filter(([, t]) => runBad(t).length); const readRuns = runs.reduce((a, [, t]) => a + [...t.matchAll(RUN)].filter((m) => /!$/.test(m[0])).length, 0);
+  ok(`every run of sounds a line of the three sounding out lessons ends in a word makes that word (pass QR, L5; ${readRuns} read, a run with a wrong sound planted)`, badRuns.length === 0 && readRuns >= 8 && runBad('Sss, the up sound, mmm. Sun!').length === 1, badRuns.map((x) => x[1]).join(' | '));
+  // 10. Where the lessons stand and what they cite: the plan's rows name them, and each source line quotes its standard and says what waits.
+  const { CURRICULUM } = await import('../src/curriculum.mjs'); const plan = CURRICULUM.filter((x) => x.grade === 'K' && x.subject === 'Reading').flatMap((x) => x.standards || []); const ids = (c) => (plan.find((r) => r.code === c) || { moduleIds: [] }).moduleIds; const src = (id) => L.getModule(id).sources.join(' ');
+  const citeOk = (id, code, words, part) => { const t = src(id); const at = t.indexOf(code); return at >= 0 && t.includes(words) && (!part || t.slice(at, at + 12 + code.length).includes('in part') && t.includes('leaves out')); };
+  ok('the three sounding out lessons cite the 2017 TEKS with its edition and stand on its rows in kindergarten\'s plan (pass QR, L5; a missing row planted)', ids('K.2B.ii').includes('sounding-out') && ids('K.2B.ii').includes('four-sound-words') && ids('K.2B.iii').join() === 'change-a-letter' && !ids('K.2A.viii').includes('sounding-out') && ids('K.2Z').length === 0
+    && ['RF.K.2.E'].every((c) => ids(c).join() === 'change-a-letter') && Object.keys(QR5T_LESSONS).every((id) => src(id).includes('19 TAC §110.2, Adopted 2017') && ids('RF.K.3.D').includes(id))
+    && citeOk('sounding-out', 'K.2B.ii', 'using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words', true) && citeOk('four-sound-words', 'K.2B.ii', 'using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words', true) && citeOk('change-a-letter', 'K.2B.iii', 'recognizing that new words are created when letters are changed, added, or deleted such as it - pit - tip - tap', false), JSON.stringify([ids('K.2B.ii'), ids('K.2B.iii'), ids('RF.K.3.D')]));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }

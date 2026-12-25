@@ -11790,7 +11790,7 @@ function K_SCIENCE_MODULES() { return [
       keyIdea: 'Roots are down in the soil, leaves grow from the stem, a flower has petals, and a fruit has the seeds inside. That is true on every plant with those parts.',
       example: { kind: 'bio', show: 'part.tomato.stem+part.apple.stem', caption: 'A thin green stem and a thick brown trunk are the same part. The leaves grow from both.' },
       script: [
-        { say: 'Philomena looks at a tomato plant with her grandpa. In this drawing the ground is cut open, so she can see the whole plant, even the part that hides in the soil.', show: { kind: 'bio', show: 'whole.tomato' } },
+        { say: 'Marcelina looks at a tomato plant with her grandpa. In this drawing the ground is cut open, so she can see the whole plant, even the part that hides in the soil.', show: { kind: 'bio', show: 'whole.tomato' } },
         { say: 'These are the roots of the tomato plant. They grow down in the soil, and they hold on so the wind cannot blow the plant away.', show: { kind: 'bio', show: 'part.tomato.root' } },
         { say: 'This part of the tomato plant is the stem. The leaves and the flowers all grow from it.', show: { kind: 'bio', show: 'part.tomato.stem' } },
         { say: 'Here are the leaves of the tomato plant. A leaf is flat and thin, and it catches the light.', show: { kind: 'bio', show: 'part.tomato.leaf' } },

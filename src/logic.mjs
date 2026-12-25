@@ -58947,7 +58947,7 @@ const QR9_COUNT = [
   ['I ate a cookie.', 5], ['I can see a rabbit.', 6], ['The baby has a hat.', 6], ['The puppy ate my sock.', 6], ['We made a paper hat.', 6], ['My sister ran to me.', 6],
 ];
 // How often each number of words is asked: more of the sentences have three or four words, so the number comes first.
-const QR9_COUNT_SHARES = { 3: 30, 4: 36, 5: 34 };
+const QR9_COUNT_SHARES = { 3: 29, 4: 36, 5: 35 };
 // Sentences whose words are found by their place, no word in one of them twice.
 const QR9_PLACE = ['The brown puppy chased my ball.', 'We ate soup for lunch today.', 'Dad put milk in my cup.', 'Birds sing early in the morning.', 'My sister drew purple flowers.', 'Grandpa reads books to us.', 'Our train goes under bridges.', 'Two shells sat on the beach.'];
 // A sentence and the words that can go missing from it, each leaving a sentence that still makes sense.

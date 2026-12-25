@@ -4773,7 +4773,7 @@ export const CURRICULUM = [
   },
   {
     grade: 'K', subject: 'Health', status: 'ready',
-    source: 'Texas Essential Knowledge and Skills, Health Education, Kindergarten (§115.12, Adopted 2020); the National Health Education Standards, third edition (SHAPE America, 2024), and national guidance from the CDC, the American Dental Association and USDA MyPlate, shown in the Common Core column.',
+    source: 'Texas Essential Knowledge and Skills, Health Education, Kindergarten (§115.12, Adopted 2020); the National Health Education Standards, third edition (SHAPE America, 2024), and national guidance from the CDC, the American Dental Association and the Dietary Guidelines for Americans, 2025 to 2030, shown in the Common Core column.',
     standards: [
       { framework: 'TEKS', code: 'K.2B', text: 'Identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth.', moduleIds: ['washing-hands', 'brushing-teeth'] },
       { framework: 'TEKS', code: 'K.2A', text: 'Name people who can provide health care guidance such as parents, family members, other trusted adults, teachers, and health care professionals.', moduleIds: ['health-helpers'] },   // earmark E4 part one (pass KO)

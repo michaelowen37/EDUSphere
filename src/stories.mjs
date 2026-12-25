@@ -15968,7 +15968,7 @@ export const COLOR_PAGES = {
   'washing-hands': ['D82', 'A child on a step stool scrubbing soapy hands at a bathroom sink, bubbles floating up, a striped towel on a hook, a soap pump and a rubber duck on the shelf'],
   'brushing-teeth': ['D83', 'A child brushing teeth at a bathroom sink, a cup of toothbrushes, a toothpaste tube, a striped towel on a hook and a rubber duck on the shelf'],
   'sleep-k': ['D84', 'A child asleep under a striped blanket hugging a teddy bear, slippers by the bed, a lamp and a bookshelf, the moon and stars in the window'],
-  'my-plate': ['D85', 'A plate half filled with fruits and vegetables, with rice and chicken on the other half, on a checked tablecloth in a kitchen, a glass of water and a child holding a fork'],
+  'my-plate': ['D85', 'A round plate with a bunch of broccoli, an apple, a heap of rice, a chicken leg and a wedge of cheese, on a checked tablecloth in a kitchen, a glass of water and a child holding a fork'],
   'count-to-5': ['D86', 'A mother duck leading five ducklings in a line along a grassy pond bank, with reeds, a lily pad and a cloud above'],
   'count-to-10': ['D87', 'A playground slide whose ladder has ten rungs, a child climbing while a parent stands at the bottom counting along, a tree and a bench nearby'],
   'tracing-numbers': ['D88', 'A child at a classroom table tracing big curvy lines with a fat crayon, a crayon box, a pencil cup and a plant on the windowsill'],

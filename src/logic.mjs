@@ -3550,7 +3550,7 @@ export const PAIR_DECKS = {
   vocabulary: [['enormous', 'very big'], ['fragile', 'breaks easily'], ['ancient', 'very old'], ['rapid', 'fast'], ['vacant', 'empty'], ['brief', 'short'], ['exhausted', 'very tired'], ['furious', 'very angry'], ['cautious', 'careful'], ['abundant', 'plentiful'], ['reluctant', 'unwilling'], ['transparent', 'see-through']],
   capitals: [['Texas', 'Austin'], ['France', 'Paris'], ['Japan', 'Tokyo'], ['Mexico', 'Mexico City'], ['Canada', 'Ottawa'], ['Egypt', 'Cairo'], ['Brazil', 'Brasília'], ['Kenya', 'Nairobi'], ['Australia', 'Canberra'], ['India', 'New Delhi'], ['Italy', 'Rome'], ['United States', 'Washington']],
   music: [['beat', 'the pulse under a song'], ['pitch', 'high or low'], ['dynamics', 'loud or soft'], ['tempo', 'the speed'], ['forte', 'loud'], ['piano', 'soft'], ['allegro', 'fast'], ['adagio', 'slow'], ['whole note', 'four beats'], ['quarter note', 'one beat'], ['staff', 'five lines'], ['FACE', 'the spaces']],
-  health: [['sleep', 'when the brain files the day'], ['protein', 'builds muscle'], ['serving size', 'read this first'], ['pulse', 'the heart\'s beat'], ['cavity', 'a hole made by germs'], ['twenty seconds', 'a proper hand wash'], ['fruits and vegetables', 'half the plate'], ['recovery', 'the pulse settling'], ['water', 'the everyday drink'], ['screen light', 'tells the brain it is day'], ['an hour', 'play each day'], ['twenty-twenty-twenty', 'rest for the eyes']],
+  health: [['sleep', 'when the brain files the day'], ['protein', 'builds muscle'], ['serving size', 'read this first'], ['pulse', 'the heart\'s beat'], ['cavity', 'a hole made by germs'], ['twenty seconds', 'a proper hand wash'], ['fruits and vegetables', 'eat many colors'], ['recovery', 'the pulse settling'], ['water', 'the everyday drink'], ['screen light', 'tells the brain it is day'], ['an hour', 'play each day'], ['twenty-twenty-twenty', 'rest for the eyes']],
   technology: [['input', 'you tell the computer'], ['output', 'it shows you'], ['algorithm', 'steps in order'], ['loop', 'steps that repeat'], ['variable', 'a named box'], ['condition', 'a yes or no question'], ['bug', 'a mistake in the steps'], ['binary', 'ones and zeros'], ['packet', 'a piece of a message'], ['DNS', 'the internet phone book'], ['password', 'a key to a door'], ['debug', 'find and fix the bug']],
   // Science review decks, one per course: a key word and what it means, from that course's modules.
   'science-3': [['solid', 'keeps its shape'], ['liquid', 'takes the shape of its container'], ['gas', 'fills its container'], ['friction', 'slows a slide'], ['gravity', 'pulls things down'], ['tadpole', 'a young frog'], ['season', 'part of the year'], ['vibration', 'what makes sound']],
@@ -24936,7 +24936,7 @@ function HEALTHK_MODULES() { return [
         { say: 'Ulises tells a grown-up right then, so help comes right away. A friend who is only laughing or yawning is fine.', show: { kind: 'guard', show: 'act.tell+sign.laugh+sign.yawn' } },
         { say: 'Now you try, with your grown-up. At your next meal, hold your fist beside the rice or the noodles. Is your portion about the same? Now look at your grown-up\'s hand, which needs a bigger portion, because that body is bigger.', show: { kind: 'guard', show: 'hand.fist+hand.grow' } },
       ],
-      pictures: [{ serial: 'P62', step: 0, alt: 'A child-sized plate, half fruits and vegetables, a quarter grains and a quarter chicken, a glass of milk beside it' }, { serial: 'P373', step: 11, alt: 'A boy at a lunch table smiling and keeping his own lunch, one hand up in a friendly no, a friend beside him with her own lunch' }],
+      pictures: [{ serial: 'P62', step: 0, alt: 'A boy at a lunch table holding his fist beside a small bowl of rice, the rice about as big as his fist' }, { serial: 'P373', step: 11, alt: 'A boy at a lunch table smiling and keeping his own lunch, one hand up in a friendly no, a friend beside him with her own lunch' }],
     },
     sources: ['Aligned with Texas TEKS for Health Education, Kindergarten (19 TAC §115.12, Adopted 2020), K.6B (identify healthy portion sizes for common food items) and K.7A in part (describe basic facts of food allergy safety such as not sharing food and explain the importance of respecting others who have allergies; this lesson teaches both, and the child\'s own describing and explaining are left to a grown-up, whom the app cannot hear), and with the National Health Education Standards, third edition (SHAPE America, 2024), 1.2.3 (Identify ways to prevent or reduce risks for illnesses and injuries.) and 7.2.1 (Identify practices and behaviors that support health and well-being of self and others.). The portion sizes by a child\'s own hand follow Cincinnati Children\'s Hospital. The common allergens and the signs of a reaction follow the FDA.'],
     generators: ['hk-portion', 'hk-portion-hand', 'hk-allergy', 'hk-allergy-why', 'hk-allergy-yesno'],
@@ -34926,166 +34926,8 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   // Computer science, K to 2 (2026-09-28, pass FS): spoken questions with tapped answers; every answer is said in its lesson first.
-  // Kindergarten's banks on safety, owners, data, keys and design (earmark E5) are beside the desk pictures since pass QS (qst2).
-  'tk-tell': (rng) => {
-    const Q = [['Which part do you use to tell a computer something?', ['a keyboard', 'a speaker', 'a printer'], 'a keyboard', 'You tell with a keyboard, a mouse or a touch screen. Those are inputs.'],
-      ['Which part shows you a picture?', ['a screen', 'a mouse', 'a keyboard'], 'a screen', 'The screen shows you things. It is an output.'],
-      ['What do we call the parts that tell a computer?', ['inputs', 'outputs', 'wheels'], 'inputs', 'Inputs tell. A keyboard, a mouse and a touch screen are inputs.'],
-      ['What do we call the parts that show you things?', ['outputs', 'inputs', 'wheels'], 'outputs', 'Outputs show you. The screen and the speaker are outputs.'],
-      ['Which part plays a sound?', ['a speaker', 'a mouse', 'a keyboard'], 'a speaker', 'The speaker plays sounds. It shows you with sound, so it is an output.'],
-      ['When you tap a touch screen, which kind of part is it?', ['an input', 'an output', 'a wheel'], 'an input', 'Tapping tells the computer something, so the touch screen is working as an input.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: 'The backspace key erases the letter before the blinking line, so the extra letter disappears.', 'A girl types her name and one letter too many.'],
-      ['What should he press?', ['The space bar', 'Backspace', 'Shift'], 'The space bar', 'The space bar makes the space between words.', 'A boy types his first name and wants a space before his last name.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-tap-key': (rng) => {
-    const Q = [['Tap the space bar.', 'space', 'backspace', 'The space bar is the long key. It makes the space between words.'],
-      ['Tap the backspace key.', 'backspace', 'space', 'The backspace key erases the letter before the blinking line.'],
-      ['Tap the key that erases a mistake.', 'backspace', 'printer', 'Backspace erases the letter before the blinking line. The printer makes a paper copy.'],
-      ['Tap the keyboard.', 'keyboard', 'printer', 'A keyboard is full of keys, each with one job.'],
-      ['Tap what makes a paper copy.', 'printer', 'keyboard', 'The printer makes a paper copy when you print.'],
-      ['Tap what keeps your work for tomorrow.', 'save', 'printer', 'Save your work so it is still there tomorrow.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'tk-open-save': (rng) => {
-    const Q = [['What is an app?', ['A tool on a device', 'A kind of key', 'A paper copy'], 'A tool on a device', 'An app is a tool on a device, and you are using one right now.', null],
-      ['How do you open an app?', ['By tapping its picture', 'By shaking the tablet', 'By closing your eyes'], 'By tapping its picture', 'To use an app, you open it by tapping its picture.', null],
-      ['What is modifying?', ['Changing a drawing or some words', 'Turning the device off', 'Sitting up tall'], 'Changing a drawing or some words', 'When you change a drawing or some words, that is called modifying.', null],
-      ['Why save your work?', ['So it is still there tomorrow', 'To make it louder', 'To erase it'], 'So it is still there tomorrow', 'Save your work so it is still there tomorrow.', null],
-      ['What does printing give you?', ['A paper copy', 'A new app', 'A bigger screen'], 'A paper copy', 'Print it when you want a paper copy, which the printer makes.', null],
-      ['What should she do?', ['Save it', 'Close the app and hope', 'Print it ten times'], 'Save it', 'Save your work so it is still there tomorrow.', 'A girl draws a picture on the tablet and wants it to be there tomorrow.'],
-      ['Which order is right?', ['Open, modify, save, print', 'Print, open, save, modify', 'Save, open, print, modify'], 'Open, modify, save, print', 'You open an app, modify your work, save it and print it.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-sit-tall': (rng) => {
-    const Q = [['Where do your feet go when you use a device?', ['Flat on the floor', 'Up on the desk', 'Tucked under you'], 'Flat on the floor', 'Sit up tall with your feet flat on the floor.', null],
-      ['How far away should the screen be?', ['About an arm away', 'Touching your nose', 'Across the room'], 'About an arm away', 'The screen goes in front of you about an arm away.', null],
-      ['How should your wrists be?', ['Straight, not bent', 'Bent up', 'Bent down'], 'Straight, not bent', 'Keep your wrists straight, not bent, and touch the keys lightly.', null],
-      ['How hard do you press the keys?', ['Lightly', 'As hard as you can', 'With your fist'], 'Lightly', 'Touch the keys lightly.', null],
-      ['What do you do every twenty minutes?', ['Look at something far away', 'Press backspace', 'Print a page'], 'Look at something far away', 'Every twenty minutes, look at something far away for a little while, so your eyes can rest.', null],
-      ['Why look far away now and then?', ['So your eyes can rest', 'To find the printer', 'To make the screen brighter'], 'So your eyes can rest', 'Looking at something far away for a little while lets your eyes rest.', null],
-      ['What should he fix?', ['Sit up tall with his feet flat', 'Nothing', 'Move the screen closer to his nose'], 'Sit up tall with his feet flat', 'Sit up tall with your feet flat on the floor, so your body does not get sore.', 'A boy is slumped over the tablet with his feet dangling.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-design': (rng) => {
-    const Q = [['What do you do first when something is not working?', ['Ask questions', 'Give up', 'Build anything'], 'Ask questions', 'First, ask questions, like why does it tip and what could hold it still.', null],
-      ['What is brainstorming?', ['Thinking of lots of ideas', 'A kind of rain', 'Building a tower'], 'Thinking of lots of ideas', 'Thinking of lots of ideas is called brainstorming, and no idea is silly while you are brainstorming.', null],
-      ['Is an idea silly while you are brainstorming?', ['No, a silly idea can lead to a good one', 'Yes, most are'], 'No, a silly idea can lead to a good one', 'No idea is silly while you are brainstorming, because a silly idea can lead to a good one.', null],
-      ['What is a story board?', ['The plan drawn in boxes, one step in each', 'A board game', 'A kind of bowl'], 'The plan drawn in boxes, one step in each', 'A story board is the plan drawn in boxes, one step in each box, first, next, then and last.', null],
-      ['Who do you build it with?', ['A grown-up', 'Nobody', 'A hamster'], 'A grown-up', 'Build it with a grown-up, and test it.', null],
-      ['What does it mean?', ['It is information, so change the plan and try again', 'The idea was silly', 'Stop forever'], 'It is information, so change the plan and try again', 'If the test fails, that is not a failure. It is information. Change the plan and try again.', 'The bowl holder is built, and the bowl still tips.'],
-      ['What do we call changing the plan and trying again?', ['Improving', 'Quitting', 'Printing'], 'Improving', 'That is called improving, and designers do it over and over until it works.', null],
-      ['What comes after you build it?', ['Test it', 'Brainstorm', 'Ask questions'], 'Test it', 'Build it with a grown-up, and then test it.', null],
-      ['Which order is a design process?', ['Ask, brainstorm, draw the plan, build, test, fix', 'Build, ask, fix, draw the plan', 'Test, build, ask'], 'Ask, brainstorm, draw the plan, build, test, fix', 'Ask, brainstorm, draw the plan, build it with a grown-up, test it and fix it.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-directions': (rng) => {
-    const Q = [['When do you listen to the steps?', ['All of them, before you start', 'After you are done', 'Only the first one'], 'All of them, before you start', 'Listen to all the steps before you start, do them in order, and ask when you are not sure.', null],
-      ['In what order do you do the steps?', ['In order', 'Backward', 'Any order'], 'In order', 'Do the steps in order, because a step done out of order can make the whole build fall down.', null],
-      ['What do you do when you are not sure?', ['Ask', 'Guess', 'Skip it'], 'Ask', 'Ask when you are not sure.', null],
-      ['Which block does a tower start with?', ['The bottom block', 'The top block', 'The middle block'], 'The bottom block', 'A tower of blocks starts with the bottom block, because a step done out of order makes the build fall down.', null],
-      ['What should she do?', ['Do the steps in order', 'Do the last step first', 'Skip the middle'], 'Do the steps in order', 'Do the steps in order. A step done out of order can make the whole build fall down.', 'A girl has four steps to build a box, and she wants to tape the lid on first.'],
-      ['What can a step done out of order do?', ['Make the whole build fall down', 'Make it stronger', 'Nothing'], 'Make the whole build fall down', 'A step done out of order can make the whole build fall down.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-tap-design': (rng) => {
-    const Q = [['Tap the sign for an idea.', 'bulb', 'board', 'A light bulb is the sign for an idea. The story board is the plan in boxes.'],
-      ['Tap the story board, the plan in boxes.', 'board', 'bulb', 'The story board is the plan drawn in boxes, one step in each.'],
-      ['Tap what a tower starts with.', 'block', 'bulb', 'A tower of blocks starts with the bottom block.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'tk-owner': (rng) => {
-    const Q = [['Who made the pictures, songs and games on a screen?', ['Someone', 'Nobody', 'The screen'], 'Someone', 'Every song, picture, game and story on a screen was made by someone. A person took that photo, drew that picture or made up that song.', null],
-      ['Who is the owner of a picture?', ['The person who made it', 'Whoever sees it first', 'The tablet'], 'The person who made it', 'The person who made it is its owner. All digital content has an owner.', null],
-      ['Does a song on a screen belong to someone?', ['Yes, to the person who made it', 'No, it belongs to nobody'], 'Yes, to the person who made it', 'All digital content has an owner, even when you cannot see the person. The song still belongs to them.', null],
-      ['What do we do before we use someone\'s picture?', ['Ask', 'Grab it', 'Hide it'], 'Ask', 'Because it belongs to the owner, we ask before we use it, and we say who made it.', null],
-      ['What is giving credit?', ['Saying who made it', 'Paying money', 'Drawing a star'], 'Saying who made it', 'Saying who made it is called giving credit, and it is like saying thank you out loud.', null],
-      ['Is that okay?', ['No, the owner gets the name on it', 'Yes, if the picture is nice'], 'No, the owner gets the name on it', 'We never say we made something that someone else made, not even a picture we copied. The owner gets the name on it.', 'A girl finds a drawing online and puts her own name on it.'],
-      ['The owner says anyone may use it. What do you still do?', ['Say who made it', 'Say you made it', 'Nothing'], 'Say who made it', 'When an owner says anyone may use their work, you may use it, and you still say who made it.', null],
-      ['Who owns it?', ['The boy, because he made it', 'His teacher', 'Anyone who likes it'], 'The boy, because he made it', 'You are an owner too. When you draw a picture on a tablet, it is yours, and other people should ask you before they use it.', 'A boy draws a picture of a dragon on a tablet.'],
-      ['Someone wants to use your drawing. What should they do?', ['Ask you', 'Take it', 'Say they drew it'], 'Ask you', 'A picture you drew is yours, and other people should ask you before they use it.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-device-rules': (rng) => {
-    const Q = [['Which device do you use at school?', ['The one a grown-up gives you', 'Any one you like', 'The biggest one'], 'The one a grown-up gives you', 'Use the device a grown-up gives you. The rules are an agreement you keep.', null],
-      ['How do you hold a tablet?', ['With gentle hands and clean fingers', 'By one corner, swinging it', 'With sticky hands'], 'With gentle hands and clean fingers', 'Use the device with gentle hands and clean fingers, so it keeps working.', null],
-      ['Which apps may you open?', ['Only the apps you are allowed to open', 'Any app', 'The ones with the best colors'], 'Only the apps you are allowed to open', 'Open only the apps you are allowed to open.', null],
-      ['What do you do?', ['Tell a grown-up', 'Hide it', 'Keep tapping'], 'Tell a grown-up', 'Tell a grown-up if something breaks or looks wrong.', 'The screen goes strange and shows something you did not open.'],
-      ['What is a device rule like?', ['A rule for the playground', 'A silly song', 'A secret'], 'A rule for the playground', 'A rule for the device is the same as a rule for the playground. It keeps the device working and keeps you safe.', null],
-      ['What do the device rules do?', ['Keep the device working and keep you safe', 'Make the device slow', 'Nothing'], 'Keep the device working and keep you safe', 'The device rules keep the device working and keep you safe.', null],
-      ['What should he do?', ['Keep the rules he agreed to', 'Open it, since nobody is looking', 'Open it quickly'], 'Keep the rules he agreed to', 'The rules are an agreement you keep. Open only the apps you are allowed to open.', 'A boy wants to open a game that is not allowed at school.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-tap-made': (rng) => {
-    const Q = [['Tap what takes a photo that someone owns.', 'camera', 'spoon', 'A person takes a photo with a camera, and that photo belongs to them.'],
-      ['Tap the music that someone made up.', 'music', 'ball', 'Someone made up that music, and it belongs to them.'],
-      ['Tap what you draw your own picture with.', 'pencil', 'camera', 'When you draw a picture with a pencil or your finger, it is yours.'],
-      ['Tap the device a grown-up gives you at school.', 'tablet', 'ball', 'Use the tablet or computer a grown-up gives you, with gentle hands.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'tk-data-what': (rng) => {
-    const Q = [['What is data?', ['Information collected about people, events or objects', 'A kind of fruit', 'A loud noise'], 'Information collected about people, events or objects', 'Data is information collected about people, events or objects.', null],
-      ['Which one is data?', ['How many kids like apples', 'A tickle', 'A yawn'], 'How many kids like apples', 'How many kids like apples is information collected about people, so it is data.', null],
-      ['Is the weather each day data?', ['Yes', 'No'], 'Yes', 'Weather is data too, when it is written down each day.', null],
-      ['What does a pattern in the weather data help you do?', ['Guess tomorrow', 'Make it rain', 'Change the sun'], 'Guess tomorrow', 'When you write the weather down for many days, you can see a pattern, and a pattern helps you guess tomorrow.', null],
-      ['Which is data?', ['How tall the bean plant is', 'The color of a dream', 'A hug'], 'How tall the bean plant is', 'How tall the bean plant is, measured, is information collected about an object, so it is data.', null],
-      ['Is it data when a computer keeps count of what people ask?', ['Yes', 'No'], 'Yes', 'When many people ask a computer the same question, that is data too. The computer keeps count of what people ask.', null],
-      ['What did she collect?', ['Data', 'Rocks', 'Apples'], 'Data', 'A mark for each answer about what kids like is information collected about people, and that is data.', 'A girl asks every kid their favorite fruit and makes a mark for each answer.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-collect': (rng) => {
-    const Q = [['How do you collect data?', ['By counting, measuring or asking', 'By sleeping', 'By waiting'], 'By counting, measuring or asking', 'You collect data by counting, measuring or asking.', null],
-      ['You want to know every kid\'s favorite fruit. What do you do?', ['Ask each kid and make a mark for each answer', 'Guess', 'Eat the fruit'], 'Ask each kid and make a mark for each answer', 'Ask every kid their favorite fruit, make a mark for each answer, and you have data.', null],
-      ['How do you find out how tall the bean plant is?', ['Measuring', 'Asking it', 'Counting it'], 'Measuring', 'You collect data by counting, measuring or asking. How tall a plant is, you find by measuring.', null],
-      ['What shows data so you can see it?', ['A picture graph', 'A pillow', 'A song'], 'A picture graph', 'A picture graph shows data so you can see it, one picture for each answer.', null],
-      ['Which row shows the fruit more kids chose?', ['The longer row', 'The shorter row', 'They are the same'], 'The longer row', 'In a picture graph, the longer row is the one more kids chose.', null],
-      ['Which fruit did more kids choose?', ['Apples', 'Bananas'], 'Apples', 'Four kids chose apples and two chose bananas, so the apple row is longer.', 'Four kids chose apples and two kids chose bananas.'],
-      ['How many pictures go on the graph for each answer?', ['One', 'Ten', 'None'], 'One', 'A picture graph has one picture for each answer.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-search': (rng) => {
-    const Q = [['What can a digital device do with information?', ['Search for it and bring it back to you', 'Eat it', 'Lose it on purpose'], 'Search for it and bring it back to you', 'A digital device can search for information and bring it back to you.', null],
-      ['Who helps you search on a tablet?', ['A grown-up', 'Nobody', 'The cat'], 'A grown-up', 'With a grown-up, you can ask a tablet a question, and it looks through a huge pile of information and shows you an answer.', null],
-      ['Where does a search answer come from?', ['What people wrote and collected', 'The tablet makes it up', 'The sky'], 'What people wrote and collected', 'The answer comes from what people wrote and collected.', null],
-      ['Is every answer a device brings back true?', ['No, a grown-up helps you check', 'Yes, always'], 'No, a grown-up helps you check', 'A device brings back what it finds, right or wrong, so a grown-up helps you check that it is true.', null],
-      ['What should they do?', ['Ask a grown-up to help search on the tablet', 'Guess and argue', 'Give up'], 'Ask a grown-up to help search on the tablet', 'With a grown-up, you can ask a tablet how tall a giraffe is, and it searches and shows you an answer.', 'Two kids want to know how tall a giraffe is.'],
-      ['What does the device look through to find an answer?', ['A huge pile of information', 'Your lunch box', 'A tree'], 'A huge pile of information', 'The device looks through a huge pile of information and shows you an answer.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-safe': (rng) => {
-    const Q = [['What is a list of steps in order called?', ['an algorithm', 'a picture', 'a song'], 'an algorithm', 'A list of steps in order is called an algorithm, like first, next, then, last.'],
-      ['To make a jam sandwich, what do you do first?', ['get the bread', 'take a bite', 'spread the jam'], 'get the bread', 'First get the bread, next spread the jam, then close the sandwich, last take a bite.'],
-      ['Socks or shoes, which go on first?', ['socks', 'shoes'], 'socks', 'Socks go on first, then shoes, because once your shoes are on, the socks cannot go on.'],
-      ['What happens if you take a bite first?', ['there is no sandwich yet', 'the sandwich is done', 'the jam goes away'], 'there is no sandwich yet', 'If you bite first, there is no sandwich yet, so the order matters.'],
-      ['How does a computer follow its steps?', ['one at a time, in order', 'all at once', 'backward'], 'one at a time, in order', 'A computer follows its steps one at a time, in order, and it never skips one.'],
-      ['What word do we say for the step at the end?', ['last', 'first', 'next'], 'last', 'We say first, next, then and last, so last is the step at the end.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-again': (rng) => {
-    const Q = [['Red, blue, red, blue. What comes next?', ['red', 'blue', 'green'], 'red', 'The pattern repeats. After blue, red comes again.'],
-      ['Red, blue, red, blue. What do we call colors that repeat like that?', ['a pattern', 'a story', 'a number'], 'a pattern', 'A pattern is what you see or hear repeat, like red, blue, red, blue.'],
-      ['What do we call telling a computer to do a step again and again?', ['a loop', 'a story', 'a picture'], 'a loop', 'A loop is how you tell a computer to repeat, like clap four times.'],
-      ['A loop needs what to do and what else?', ['how many times', 'a color', 'a friend'], 'how many times', 'A loop needs what to do and how many times, like jump three times.'],
-      ['Which one is a loop?', ['clap four times', 'clap once', 'sit still'], 'clap four times', 'Clap four times says clap, and how many times. That is a loop.'],
-      ['What helps you guess what comes next?', ['a pattern', 'a mouse', 'a bite'], 'a pattern', 'When you know the pattern, you can guess what comes next.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Kindergarten's banks are beside its lessons' pictures since pass QS: the parts of a computer, steps and loops (qst1), and safety, owners, data,
+  // keys and design (earmark E5, qst2).
   // The plain AI course, grade 6 (2026-09-29, pass FT): every answer is said in its lesson first.
   't6-learn': (rng) => {
     const Q = [['What does an AI program learn from?', ['examples', 'a rule a person wrote', 'a dictionary', 'a random number'], 'examples', 'It is shown thousands of labeled examples and finds the patterns on its own.'],

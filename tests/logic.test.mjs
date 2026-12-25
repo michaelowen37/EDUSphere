@@ -41008,6 +41008,17 @@ const qrs4tForm = (p) => p.toLowerCase().replace(/\b(?:ball|truck|box)\b/g, 'THI
   ok('each new science lesson has ten to eighteen lines, a picture named on every one, its turn last, every question asked on a line and every answer said (pass QR)', bad.length === 0, bad.slice(0, 40).join(' | '));
   const drawnTwice = QRS4T_MODS.flatMap((id) => L.getModule(id).lesson.script.map((l) => l.show.show)); const near = drawnTwice.filter((s) => !L.qrs4Of(`world:${s}`)); ok('world pictures read only what is drawn (pass QR)', near.length === 0 && ['world:at.moon', 'world:stop.ball.9', 'world:shady.l.r.bear', 'world:at.pond+', 'world:one.duck+one.duck+one.duck+one.duck'].every((c) => L.qrs4Of(c) === null), near.join());
 })(); }
+// The cold read of pass QR, two lessons a child who cannot read hears. In plain terms: a line about the order of the day shows every time of day it
+// names (a line once asked about evening over a picture of morning and the middle of the day), and a line that asks a question ends as one.
+{ await (async () => {
+  const named = { morning: 'morning', evening: 'evening', night: 'night', 'middle of the day': 'midday' };
+  const blind = (l) => { const show = JSON.stringify(l.show || {}); return /\bcomes? (?:next|first|right before)\b|\bcame right before\b/.test(l.say) && /skylab/.test(show) && !/"times"/.test(show) ? Object.keys(named).filter((w) => new RegExp(`\\b${w}\\b`, 'i').test(l.say.split(' And after ')[0]) && !show.includes(`time.${named[w]}`)) : []; };
+  const lines = L.getModule('day-and-night').lesson.script; const bad = lines.flatMap(blind);
+  const plant = blind({ say: 'Something comes first, then night, then morning. What comes first? Evening.', show: { kind: 'pair', a: { kind: 'skylab', show: 'time.morning' }, b: { kind: 'skylab', show: 'time.midday' } } });
+  ok('a line about the order of the day shows each time of day it asks about (the cold read, pass QR; planted)', bad.length === 0 && plant.join() === 'evening,night', JSON.stringify({ bad, plant }));
+  const flat = (q) => /(?:^|[.] )What [^.?]*[.]/.test(`${q.story} ${q.explain}`) || /says, what [^.?]*[.]/.test(q.explain); const deals = Array.from({ length: 1500 }, (_, i) => L.generateQuestion('qr8-sight-missing', i + 1)); const asks = deals.filter((q) => / What can we get/.test(q.story));
+  ok('a heard line that asks a question ends as a question (the cold read, pass QR; planted)', asks.length > 40 && !deals.some(flat) && flat({ story: 'Listen to this line. What can we get.', explain: '' }) && flat({ story: '', explain: 'The line says, what can we get. So we need the word we.' }), String(asks.length));
+})(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

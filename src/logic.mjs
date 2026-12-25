@@ -5870,7 +5870,7 @@ function LETTER_MODULES() { return [
         { say: 'This word says of. It ends with the letter f, but you hear vvv. A cup of milk!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'of' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'milk' }] } } },
         { say: 'In go, no and so, the letter o says its own name. In he, she, we, me and be, the letter e says its own name.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'go no so' }, b: { kind: 'print', text: 'he she we me be' } } },
         { say: 'In to and do, the letter o says something else again. We go to bed. What do you see?', show: { kind: 'print', text: 'to do' } },
-        { say: 'The tricky part can be in the middle, too. In what and from, the middle letter says the umbrella sound.', show: { kind: 'print', text: 'what from' } },
+        { say: 'The tricky part can be in the middle, too. In what, the letter a says the umbrella sound. In from, the letter o says the umbrella sound.', show: { kind: 'print', text: 'what from' } },
         { say: 'This is the word we see most of all, the. And two words are just one letter, I and a.', show: { kind: 'print', text: 'the I a' } },
         { say: 'Here are five more to know by heart. My, you, they, are, have. Look at each one, and say it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'my you they' }, b: { kind: 'print', text: 'are have' } } },
         { say: 'Look at every letter. Which word says was? This one starts with s, so it says saw. The other one starts with w, and it says was.', show: { kind: 'print', text: 'saw was' } },
@@ -11217,7 +11217,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'Then the sky gets dark, and night comes. We see the stars, and often the moon.', show: { kind: 'skylab', show: 'time.night' } },
         { say: 'Morning, the middle of the day, evening, night, and then morning comes again! They come in the same order every day, so we can tell what comes next.', show: { kind: 'skylab', show: 'times' } },
         { say: 'Look at the sky now. It is evening, and the sun is going down. What comes next? Night! And after night, morning comes.', show: { kind: 'pair', a: { kind: 'skylab', show: 'time.evening' }, b: { kind: 'skylab', show: 'time.night' } } },
-        { say: 'Now go back. It is the middle of the day. What came right before this? Morning! Listen. Something comes first, then night, then morning. What comes first? Evening.', show: { kind: 'pair', a: { kind: 'skylab', show: 'time.morning' }, b: { kind: 'skylab', show: 'time.midday' } } },
+        { say: 'Now go back. It is the middle of the day. What came right before this? Morning! Listen. Something comes first, then night, then morning. What comes first? Evening.', show: { kind: 'skylab', show: 'times' } },
         { say: 'Is it day or night in this picture? The moon is up, but look at the sky. It is bright, so it is day! Some days we see the moon with the sun and a cloud.', show: { kind: 'sky', show: 'day-moon' } },
         { say: 'What does this sky show, day or night? The sky is dark and the stars are out, so it is night. The moon is a big ball of rock. It makes no light of its own, and it shines with light from the sun.', show: { kind: 'sky', show: 'night-full' } },
         { say: 'Why do day and night take turns? Because the Earth turns! The Earth is a giant ball, and it turns all the way around once every day. The sun shines on it from far away, and a little house turns with it.', show: { kind: 'skylab', show: 'globe.l.0.turn' } },
@@ -50744,7 +50744,7 @@ export const QRS1_DAY_YESNO = [
   ['Does night come right after morning?', false, 'The middle of the day comes right after morning.', 'would mean night follows morning, but the day and the evening come in between.', 'order'],
   ['Does night come right after evening?', true, 'In the evening the sun goes down, and then night comes.', 'would mean night does not follow evening, but when the sun goes down, night comes.', 'order'],
   ['Is the moon up only at night?', false, 'Sometimes we see the moon in the day too.', 'would mean the moon never shows in the day, but sometimes it does.', 'moonday'],
-  ['Can the moon be up in the day?', true, 'Some days the moon is up in the bright sky.', 'would mean the moon is only up at night, but some days we see it.', 'moonday'],
+  ['Can the moon be up in the day?', true, 'Some days the moon is up in the bright sky.', 'would mean the moon is only up at night, but sometimes we see it in the day.', 'moonday'],
   ['Do the other stars go away in the day?', false, 'They are still up there. The sun\'s bright light hides them.', 'would mean the stars are gone, but the sun\'s bright light only hides them.', 'stars'],
   ['Are the other stars still up there in the day?', true, 'The sun\'s bright light hides them, so we cannot see them.', 'would mean the stars are gone, but they are only hidden by the sun\'s light.', 'stars'],
   ['Is a cloud dry and soft like a pillow?', false, 'A cloud is made of tiny drops of water.', 'would mean a cloud is dry, but it is made of tiny drops of water.', 'cloud'],
@@ -59649,12 +59649,12 @@ Object.assign(GENERATORS, {
       explain: `This word says ${w}. ${line}`, visual: null, explainVisual: { kind: 'print', text: w }, whyNot: Object.fromEntries(wrong.map((o) => [qr8Print(o), qr8SightWhy(o, w)])), alsoRight: [] };
   },
   // A whole line heard and the line printed with one word gone. One wrong word is on the line already, so the word heard is not enough: the
-  // child has to read the line. The other is a word that looks like the missing one and is not in the line at all.
+  // child has to read the line. The other is a word that looks like the missing one and is not in the line at all. A line that asks is heard as a question.
   'qr8-sight-missing': (rng) => {
-    const [line, places] = pick(rng, QR8_LINES); const words = line.split(' '); const at = pick(rng, places); const w = words[at];
+    const [line, places] = pick(rng, QR8_LINES); const end = /^what /.test(line) ? '?' : '.'; const words = line.split(' '); const at = pick(rng, places); const w = words[at];
     const on = pick(rng, words.filter((x, i) => i !== at && x !== w && QR8_SIGHT[x])); const off = pick(rng, QR8_SIGHT[w][1].filter((x) => !words.includes(x)));
-    return { type: 'choice', story: `Listen to this line. ${capFirst(line)}.`, printedStory: 'Listen, then read this line.', prompt: 'Which word is missing?', printed: 'Which word is missing?', choices: shuffle(rng, [w, on, off]).map(qr8Print), answer: qr8Print(w), aboutWords: [line],
-      explain: `The line says, ${line}. So we need the word ${w}.`, visual: { kind: 'print', text: words.map((x, i) => (i === at ? '___' : x)).join(' ') }, explainVisual: { kind: 'print', text: line },
+    return { type: 'choice', story: `Listen to this line. ${capFirst(line)}${end}`, printedStory: 'Listen, then read this line.', prompt: 'Which word is missing?', printed: 'Which word is missing?', choices: shuffle(rng, [w, on, off]).map(qr8Print), answer: qr8Print(w), aboutWords: [line],
+      explain: `The line says, ${line}${end} So we need the word ${w}.`, visual: { kind: 'print', text: words.map((x, i) => (i === at ? '___' : x)).join(' ') }, explainVisual: { kind: 'print', text: line },
       whyNot: { [qr8Print(on)]: { name: 'That word', why: `says ${on}, and you do not hear ${on} where the word is missing.` }, [qr8Print(off)]: { name: 'That word', why: `says ${off}, and you do not hear ${off} in the line.` } }, alsoRight: [] };
   },
   // One word looked for in two lines, big first letter or small.

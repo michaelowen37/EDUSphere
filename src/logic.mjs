@@ -24005,7 +24005,7 @@ function KINDER_CIVICS_MODULES() { return [
         'The Texas flag stands for the state of Texas, and Texans fly it to show they are proud of their state. It has one big white star on a blue stripe, with a white stripe and a red stripe beside it. Lone means all alone, so Texas is called the Lone Star State.',
         'Both flags are red, white and blue. On one pole, the United States flag goes on top. On two poles, both flags fly at the same height.'],
       keyIdea: 'Fifty stars for fifty states, and thirteen stripes for the first colonies. The United States flag stands for freedom, and the Texas flag shows Texas pride.',
-      example: { kind: 'civic', show: 'us+tx', caption: 'Fifty stars for the country, and one lone star for Texas.' },
+      example: { kind: 'civic', show: 'one.both', caption: 'Look at both flags. Fifty stars for the country, and one lone star for Texas.' },
       pictures: [{ serial: 'P396', step: 16, alt: 'A small boy with short curly black hair and brown skin in a yellow raincoat, standing on a wet sidewalk and pointing up at something above the picture, out of view, his grandfather with a gray beard and brown skin in a dark green sweater standing right beside him, both looking up and smiling' }],
       script: [
         { say: 'Dashiell sees two flags at his school. Many stars, the United States flag. One star, the Texas flag! What does each part stand for?', show: { kind: 'civic', show: 'us+tx' } },

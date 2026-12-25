@@ -42166,7 +42166,7 @@ const qtectForm = (p) => p.toLowerCase().replace(/\b(?:she|he)\b/g, 'ONE').repla
   ok('each economics lesson has ten to eighteen lines, a picture named on every one, its turn last, every question asked on a line and every answer said, and the game\'s big coin is taught before it is met (pass QT, EARMARKS A47)', bad.length === 0 && owes.every(Boolean), `${JSON.stringify(owes)} ${bad.slice(0, 30).join(' | ')}`);
   ok('a money picture that cannot be drawn reads as none (pass QT)', ['money:one.moon', 'money:tag.kite.11', 'money:jar.16', 'money:kid.b.ball.ball', 'money:mix.3.0', 'money:coins.0', 'money:one.ball+', 'money:one.ball+one.ball+one.ball+one.ball'].every((c) => L.qtecOf(c) === null) && !!L.qtecOf('money:tag.kite.10+jar.0'));
 })(); }
-// Kindergarten business (pass QT, engineer BU: Earning money, Wants and needs, Save, spend and share, and Borrow, lend and make). In plain
+// Kindergarten business (pass QT, engineer BU: Earning money, What a stand needs, Save, spend and share, and Borrow, lend and make). In plain
 // terms: this judge works out each question's answer for itself, by counting what its pictures show and by the words of its story, from small
 // tables of its own, never from the lesson's (QTBU_ in logic.mjs). Then it reads every reason after a wrong tap, looks for a trick that would
 // pass a bank with no learning, and reads the lines: each kind of question is asked on one, in the words the banks use.

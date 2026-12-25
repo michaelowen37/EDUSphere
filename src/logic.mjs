@@ -28261,7 +28261,7 @@ function BIZK_MODULES() { return [
         { say: 'People need food, water, clothing and a home. A stand has needs of its own! Calista is going to sell juice, so she needs oranges.', show: { kind: 'stall', show: 'one.orange' } },
         { say: 'She needs cups too. Nobody wants juice poured into their hands!', show: { kind: 'stall', show: 'one.cups' } },
         { say: 'Calista would love some balloons for the stand. They would look nice, but she can sell juice without them, so balloons are a want.', show: { kind: 'stall', show: 'one.balloon' } },
-        { say: 'Which one must the juice stand have? The oranges. Which one can the juice stand do without? The balloons, or a string of flags, or pretty lights.', show: { kind: 'stall', show: 'one.balloon+one.flags+one.lights' } },
+        { say: 'Which one must the juice stand have? The oranges. Which one can the juice stand do without? The balloons, or a string of flags, or pretty lights.', show: { kind: 'stall', show: 'one.orange+one.balloon+one.flags' } },
         { say: 'Other stands need other things. A painting stand must have paint and paper, and a bike wash must have a sponge and a bucket.', show: { kind: 'stall', show: 'one.paint+one.paper+one.bucket' } },
         { say: 'The oranges are four coins, and the cups are two. How many coins does it cost to make the juice? Four and two make six, so six coins is the cost.', show: { kind: 'stall', show: 'tag.orange.4+tag.cups.2' } },
         { say: 'The cost comes first. Calista has to spend six coins before the stand earns even one!', show: { kind: 'stall', show: 'out.6' } },
@@ -28355,11 +28355,11 @@ function BIZK_MODULES() { return [
         { say: 'Now you try, with your grown-up. Think of the baker who baked your bread, and think of you at breakfast. Who is the producer, and who is the consumer?', show: { kind: 'stall', show: 'who.baker' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS Mathematics 2.11(D) (identify examples of borrowing and distinguish between responsible and irresponsible borrowing), 2.11(E) (identify examples of lending and use concepts of benefits and costs to evaluate lending decisions) and 2.11(F) in part (differentiate between producers and consumers and calculate the cost to produce a simple item; this lesson teaches producers and consumers, and leaves out the cost, which Wants and needs teaches), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 3 (Specialization and Exchange).'],
+    sources: ['Aligned with Texas TEKS Mathematics 2.11(D) (identify examples of borrowing and distinguish between responsible and irresponsible borrowing), 2.11(E) (identify examples of lending and use concepts of benefits and costs to evaluate lending decisions) and 2.11(F) in part (differentiate between producers and consumers and calculate the cost to produce a simple item; this lesson teaches producers and consumers, and leaves out the cost, which What a stand needs teaches), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 3 (Specialization and Exchange).'],
     generators: ['bzk-can-borrow', 'bzk-give-back', 'bzk-can-lend', 'bzk-who-makes', 'bzk-how-many-make'],
   },
 ]; }
-// ---- Business for kindergarten, rebuilt (pass QT, engineer BU): Earning money, Wants and needs, Save, spend and share, and Borrow, lend and
+// ---- Business for kindergarten, rebuilt (pass QT, engineer BU): Earning money, What a stand needs, Save, spend and share, and Borrow, lend and
 // make. In plain terms: four lessons about one little juice stand, from the first idea to closing time, each with one new idea: a stand sells
 // what other people want; it pays the cost before it earns a coin; tomorrow's oranges come before tonight's fun; and we can borrow only what
 // we can give back. Every picture is a token of one kind, stall, read here (qtbuRead) and drawn by QTBUStall in src/ui.jsx: tag.orange.4 is
@@ -28451,7 +28451,7 @@ function qtbuEarns(rng) { const t = pick(rng, ['juice', 'sunhat']); const n = ra
   const pool = [[total + each, `coins would pay for ${qtbuN(n + 1)} ${it}s, and that is one ${it} too many.`], [total - each, `${total - each === 1 ? 'coin' : 'coins'} would pay for only ${qtbuN(n - 1)} ${it}${n === 2 ? '' : 's'}, and that is one ${it} too few.`]]; if (n !== total) pool.push([n, `is how many ${it}s there are, not how many coins.`]); if (each > 1 && n + each !== total) pool.push([n + each, `is ${qtbuN(n)} and ${qtbuN(each)} put together. Count the coins under every ${it}.`]);
   return qtbuNumber(rng, total, pool, { story: `${qtbuCap(qtbuN(n))} neighbors each buy ${t === 'juice' ? 'a cup of juice' : 'a sun hat'}.`, prompt: 'How many coins does the stand earn?', show: `sold.${t}.${n}.${each}`, key: `qtbu earns ${n} ${each}`, explain: `${qtbuCap(qtbuCoins(each))} for each ${it} ${each === 1 ? 'makes' : 'make'} ${qtbuCoins(total)} in all.` }); }
 
-// Wants and needs. Which one must this stand have, and which one can it do without? Three stands, what each cannot work without, and three
+// What a stand needs. Which one must this stand have, and which one can it do without? Three stands, what each cannot work without, and three
 // pretty things any stand can open without.
 export const QTBU_STANDS = { juice: { said: 'juice stand', must: ['orange', 'cups'], does: 'sells juice' }, painting: { said: 'painting stand', must: ['paint', 'paper'], does: 'sells paintings' }, bike: { said: 'bike wash', must: ['sponge', 'bucket'], does: 'washes bikes' } };
 const QTBU_EXTRAS = ['balloon', 'flags', 'lights']; const QTBU_USE = { orange: 'the juice comes from them', cups: 'they hold the juice', paint: 'it makes the picture', paper: 'the picture goes on it', sponge: 'it scrubs the bike', bucket: 'it holds the soapy water' };

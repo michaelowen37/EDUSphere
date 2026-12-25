@@ -41037,6 +41037,8 @@ const qrs4tForm = (p) => p.toLowerCase().replace(/\b(?:ball|truck|box)\b/g, 'THI
   const ui = (await import('node:fs')).readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const rule = ui.match(/const spelled = \(v, more\) => .*?;\n/); const spelled = rule ? new Function(`${rule[0]} return spelled;`)() : null;
   const said = spelled ? ['f r o g', 'b e _ t', 'c a t', 'p _ t', 'a n', 'A B C D', 'frog'].map((text) => [true, false].map((more) => Number(spelled({ kind: 'letters', text }, more))).join('')).join() : '';
   ok('two rows of things and two words of a dictionary stand their answers in one row, and a word spelled beside its picture keeps to one line (pass QR)', !row.length && said === '10,10,01,01,01,00,00' && /spelled\(visual\.a, true\) \|\| spelled\(visual\.b, true\)/.test(ui) && /spelled\(v, false\) \? \{ \.\.\.v, whole: true \}/.test(ui), JSON.stringify({ row, said }));
+  const through = (src) => /const lettersDrawn = [^;]*?letterSpacing: 6 \* ch\.length, lineHeight: 0, verticalAlign: 'middle', pointerEvents: 'none' \}/.test(src);
+  ok('the gap between two letters lets a tap through to the answer under it (pass QR; the old gap, planted, caught)', through(ui) && !through(ui.replace("verticalAlign: 'middle', pointerEvents: 'none' }", "verticalAlign: 'middle' }")));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }

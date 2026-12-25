@@ -8105,8 +8105,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // Each letter swells as it is named, so a child who cannot read still knows which one
     // is being talked about. The pieces are the letters and, as one piece, each run of spaces between them.
     const parts = visual.text.match(/ +|[^ ]/g) || [];
+    // The gap between letters is a space three letters tall that takes no height but caught every tap under it (pass QR's browser runs: a tap on
+    // the middle of Yes, under H   n, did nothing), so it lets taps through.
     const lettersDrawn = parts.map((ch, i) => (ch[0] === ' '
-      ? <span key={`${animKey}-${i}`} style={{ fontSize: `${ch.length * 100}%`, letterSpacing: 6 * ch.length, lineHeight: 0, verticalAlign: 'middle' }}>{' '}</span>
+      ? <span key={`${animKey}-${i}`} style={{ fontSize: `${ch.length * 100}%`, letterSpacing: 6 * ch.length, lineHeight: 0, verticalAlign: 'middle', pointerEvents: 'none' }}>{' '}</span>
       : <span key={`${animKey}-${i}`} className={animate ? 'edu-grow' : undefined}
         style={animate ? { display: 'inline-block', animationDelay: `${parts.slice(0, i).filter((x) => x.trim()).length * 0.75}s` } : undefined}>
         {ch}

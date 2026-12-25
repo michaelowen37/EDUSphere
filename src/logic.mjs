@@ -1892,8 +1892,9 @@ export function questionReadParts(q, shown = null) {
 // as the which-sound kinds' is (Q97 (a)): while it is up the picture hides, the card says the question and lists the three answers in the
 // buttons' order, and Ready shows the picture and the buttons, numbered 1, 2 and 3 (below, GROWN_UP_CARD_HIDES). GROWN_UP_CARD_OTHER names
 // it, the card's one kind that asks no letters question, so the rules test reads every other bank on this list as a letters bank.
-// Since pass QR (engineer L5) four more that show no letter of their own and would print a word above printed words to choose from, or
-// above its picture: the two that ask which word says a picture's name, which letter changed, and which word is left.
+// Since pass QR (engineer L5) five more that show no letter of their own and would print a word above printed words to choose from, or
+// above its picture: the two that ask which word says a picture's name, the one that asks which word rhymes with the word said, the one
+// that asks which letter changed, and the one that asks which word is left.
 export const GROWN_UP_CARD_OTHER = new Set(['p4-print-tells',
   'rd-find-word', 'rd-find-rhyme', 'qr5-four-find', 'qr5-change-which', 'qr5-change-away']);
 export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-ls-first', 'p3-ls-yesno', 'p3-look-name',

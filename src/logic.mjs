@@ -25388,11 +25388,14 @@ function TECH9_MODULES() { return [
     generators: ['t9-craft', 't9-craft', 't9-craft', 't9-craft', 't9-craft'],
   },
 ]; }
-// Economics and personal finance for the K to 2 band (2026-09-29, pass FV): four spoken lessons, each answer said first.
-// Texas codes are the personal financial literacy strands of the mathematics TEKS (§111.2(b)(9), §111.3(b)(9), §111.4(b)(11),
-// read from the published text); the national framework is the Council for Economic Education's Voluntary National
-// Content Standards in Economics.
+// Economics and personal finance for the K to 2 band (2026-09-29, pass FV), rebuilt for kindergarten in pass QT (engineer EC, from KRD's
+// sections 14 to 21; until then each lesson dealt one table of questions and showed mostly words). Four spoken lessons about a family and a
+// town, each answer said first, a picture on every line and five banks of five kinds. The kindergarten business course runs one little
+// stand; none of its questions are here. Texas codes are the personal financial literacy strands of the mathematics TEKS (§111.2(b)(9),
+// §111.3(b)(9), §111.4(b)(11), read from the published text) and the 2026 social studies TEKS (§113.1); the national framework is the
+// National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025).
 function ECONK_MODULES() { return [
+  // The new idea: every choice gives something up, and we choose because money, time or room runs out.
   {
     id: 'wants-needs-and-choices',
     order: 1,
@@ -25400,119 +25403,322 @@ function ECONK_MODULES() { return [
     tagline: 'Pick one, and let the other go',
     requires: [],
     lesson: {
-      paragraphs: ['A need is something you must have to live, like food, water, clothes and a home. A want is something nice to have, like a toy, a candy bar or a new game. You can live without it.', 'Needs come first. When the money is spent on needs, wants wait.', 'Nobody can have everything, because money and time run out before wants do. When you cannot have both, you make a choice, and the thing you did not pick is what you give up. If you choose the ball, you give up the crayons for now, and feeling a little sad about the crayons is normal.', 'Sometimes you can choose a little of each, like one scoop of ice cream and one cookie, instead of two scoops. Needs first, then wants. A choice means picking one and letting the other go.'],
-      // Full standard, pass KG: a spoken script of its own (it read its paragraphs over one picture of word boxes); needs and
-      // wants get a painting (P30); why nobody can have everything is said (money and time run out before wants do); the sad
-      // feeling after a choice is named as normal; a little of each (few choices are all or nothing, Standard 2) is taught.
+      paragraphs: [
+        'A need is something we must have to live, like food, clothing and a home. A want is something we would like, but can live without. Needs come first.',
+        'Nobody can have everything, because money, time and room all run out. That is why we choose. When you pick one thing, you give up the other one, and it is all right to feel a little sad about it.',
+        'Sometimes there is enough for both, so nobody has to choose. And sometimes you can have a little of each!'],
+      keyIdea: 'Money, time and room run out, so we have to choose. When you pick one thing, you give up the other.',
+      example: { kind: 'money', show: 'one.ball+one.kite', caption: 'Oriana wants the ball and the kite. If she picks the kite, she gives up the ball.',
+        another: ['Before you choose, ask two questions. Which one will I still be glad about tomorrow? What will I give up?',
+          { text: 'A little of each can be a good choice. One apple and one muffin gives up less than you might think!', visual: { kind: 'money', show: 'two.apple.muffin' } }] },
+      pictures: [{ serial: 'P407', step: 1, alt: 'P407ALT' }],
       script: [
-        { say: 'A need is something you must have to live, like food, water, clothes and a home.', show: { kind: 'flow', steps: ['food', 'water', 'clothes', 'a home'] } },
-        { say: 'A want is something nice to have, like a toy, a candy bar or a new game. You can live without it.', show: { kind: 'flow', steps: ['a toy', 'a candy bar', 'a new game'] } },
-        { say: 'Needs come first. When the money is spent on needs, wants wait.', show: null },
-        { say: 'Nobody can have everything, because money and time run out before wants do.', show: null },
-        { say: 'When you cannot have both, you make a choice, and the thing you did not pick is what you give up.', show: { kind: 'flow', steps: ['two things you want', 'money for one', 'pick one', 'let the other go'] } },
-        { say: 'If you choose the ball, you give up the crayons for now. Feeling a little sad about the crayons is normal.', show: null },
-        { say: 'Sometimes you can choose a little of each, like one scoop of ice cream and one cookie, instead of two scoops.', show: null },
-        { say: 'Needs first, then wants. A choice means picking one and letting the other go.', show: null },
+        { say: 'Oriana goes to town with her grandpa. First they buy bread, because food is a need, something we must have to live.', show: { kind: 'money', show: 'one.bread' } },
+        { say: 'There is money for one more thing. Oriana sees a ball and a kite, and she wants both!', show: { kind: 'money', show: 'one.ball+one.kite' } },
+        { say: 'Oriana picks the kite. Which one does she take home? The kite, of course, because that is the one she picked. Which one did she give up? The ball, because she wanted it and let it go.', show: { kind: 'money', show: 'one.ball+one.kite' } },
+        { say: 'She feels a little sad about the ball, and that is all right. Every time we choose, we give something up.', show: { kind: 'money', show: 'one.ball' } },
+        { say: 'Why did she have to choose? What is there not enough of? Money. The coins in this purse will not buy both.', show: { kind: 'money', show: 'lack.money' } },
+        { say: 'Money is not the only thing that runs out. The park closes soon, so there is time for the slide or the swing, but not both. Not enough time!', show: { kind: 'money', show: 'lack.time' } },
+        { say: 'This bag is almost full, and one more book will fit. If Oriana likes two books, she has to choose, because there is not enough room.', show: { kind: 'money', show: 'lack.room' } },
+        { say: 'Now the ball costs one coin, the kite costs two, and Oriana has three. Can she buy both? Yes, she can, because one and two make three. There is enough for both toys, so she does not have to choose at all.', show: { kind: 'money', show: 'tag.ball.1+tag.kite.2+coins.3' } },
+        { say: 'What if the kite costs four, and she still has three coins? Does she have to choose? Yes, because one and four make five, and that is more than she has.', show: { kind: 'money', show: 'tag.ball.1+tag.kite.4+coins.3' } },
+        { say: 'Grandpa has money for two snacks, and Oriana likes apples and muffins. Which one is a little of each? One apple and one muffin.', show: { kind: 'money', show: 'two.apple.muffin' } },
+        { say: 'Which one gives up the apple? Two muffins do, because that leaves no money for an apple.', show: { kind: 'money', show: 'two.muffin.muffin+two.apple.apple' } },
+        { say: 'Are these two needs, two wants, or one of each? The ball and the kite are two wants. We can live without them, so Oriana can pick the one she likes best.', show: { kind: 'money', show: 'one.ball+one.kite' } },
+        { say: 'A coat and a puzzle are one of each. The coat is a need, so it comes first.', show: { kind: 'money', show: 'one.coat+one.puzzle' } },
+        { say: 'Bread and shoes are two needs, and a family must have both. When money is short, the wants wait for another week, and that can happen to any family.', show: { kind: 'money', show: 'one.bread+one.shoes' } },
+        { say: 'Now you try, with your grown-up. Would you pick the ball or the kite? Say which one you give up, and tell why.', show: { kind: 'money', show: 'one.ball+one.kite' } },
       ],
-      pictures: [{ serial: 'P30', step: 0, alt: 'Food, water, clothes and a home beside a toy, a candy bar and a game' }],
-      keyIdea: 'Needs come first, and wants wait. Nobody can have everything, so a choice means picking one and letting the other go, and sometimes a little of each.',
-      example: { kind: 'flow', steps: ['two things you want', 'money for one', 'pick one', 'let the other go'], caption: 'One coin, two wants. Choosing one gives the other up.',
-        another: ['Ask of anything whether you would be hurt without it. Food, water, clothes and a home, yes, so they are needs. A toy, no, so it is a want.',
-          { text: 'A grocery cart holds needs first. If there is money left at the end, a want can ride on top.', visual: { kind: 'flow', steps: ['bread and milk', 'soap', 'money left?', 'a treat'] } },
-          'Giving something up is part of choosing. The little sad feeling passes, and the thing you chose is still yours.'] },
     },
-    sources: ['Aligned with TEKS Mathematics K.9(D) (distinguish between wants and needs and identify income as a source to meet one\'s wants and needs) and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 1 (Scarcity and Allocation) and 2 (Decision-Making).'],
-    generators: ['ek-wants', 'ek-wants', 'ek-wants', 'ek-wants', 'ek-wants'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.7B (identify examples of wants and needs), TEKS Mathematics K.9(D) in part (distinguish between wants and needs and identify income as a source to meet one\'s wants and needs; this lesson leaves out income, which Earning income teaches) and 1.9(B) in part (identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs; this lesson leaves out income as the means), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 1 (Scarcity and Allocation) and 2 (Decision-Making).'],
+    generators: ['ek-give-up', 'ek-not-enough', 'ek-both', 'ek-each', 'ek-sort-two'],
   },
+  // The new idea: people pay for work they want done, so money goes around a town. How money came tells income from a gift, never who gave it.
   {
     id: 'earning-income',
     order: 2,
     title: 'Earning income',
-    tagline: 'Work earns money',
+    tagline: 'Work earns money, and money goes around',
     requires: ['wants-needs-and-choices'],
     lesson: {
-      paragraphs: ['Money you get for doing a job is called income. A baker earns income baking bread, a bus driver earns income driving the bus, and you can earn income too, with a grown-up beside you, by walking a dog, raking leaves or washing a car. People pay for work they want done, and that is why a job earns income.', 'Money a grandmother gives you for your birthday is a gift. It is nice, but it is not income, because you did not work for it.', 'Every job needs skills. Being on time, following the steps, doing the job well, and being kind to people are skills. The more skills you have, the more jobs you can do, and skills grow with practice.', 'Work earns income. A gift is not income. Skills get you the job.'],
-      // Full standard, pass KG: a spoken script; why a job earns income (people pay for work they want done, Standard 8 in a
-      // child's words); the gift test said with its reason; skills grow with practice.
+      paragraphs: [
+        'People pay for work they want done. Money you earn by working is called income, and it helps a family pay for what it needs and some of what it wants.',
+        'A gift is money somebody gives you, and you do no work for it. To tell income from a gift, ask how the money came. Some work has no pay at all, like cooking dinner for your family, and it is still real work.',
+        'Every job takes skills, and we learn a skill by practicing. When one worker pays another for work, the money goes around the town.'],
+      keyIdea: 'Income is money you earn by working, and a gift is money given for no work. Every job takes skills.',
+      example: { kind: 'money', show: 'paid.baker+gift.card', caption: 'The baker works for her pay, so it is income. The coins in the card are a gift.',
+        another: ['A grandma can give a gift, and a grandma can pay for a job too. If you sweep her steps for pay, that money is income!',
+          { text: 'The baker pays the barber for a haircut. Now the barber can buy bread, and the money goes back to the baker.', visual: { kind: 'money', show: 'job.baker+job.barber' } }] },
+      pictures: [{ serial: 'P408', step: 6, alt: 'P408ALT' }],
       script: [
-        { say: 'Money you get for doing a job is called income.', show: { kind: 'letters', text: 'income' } },
-        { say: 'A baker earns income baking bread, and a bus driver earns income driving the bus.', show: { kind: 'icon', name: 'bus' } },
-        { say: 'You can earn income too, with a grown-up beside you, by walking a dog, raking leaves or washing a car.', show: { kind: 'icon', name: 'dog' } },
-        { say: 'People pay for work they want done. That is why a job earns income.', show: null },
-        { say: 'Money a grandmother gives you for your birthday is a gift. It is nice, but it is not income, because you did not work for it.', show: { kind: 'flow', steps: ['walked the dog, income', 'birthday card, gift'] } },
-        { say: 'Every job needs skills. Being on time, following the steps, doing the job well, and being kind to people are skills.', show: null },
-        { say: 'The more skills you have, the more jobs you can do. Skills grow with practice.', show: null },
-        { say: 'Work earns income. A gift is not income. Skills get you the job.', show: null },
+        { say: 'Isidro\'s mom is a baker. She gets up before the sun to bake bread for the town.', show: { kind: 'money', show: 'job.baker' } },
+        { say: 'People pay the baker, because baking bread is work they want done. Money you earn by working is called income.', show: { kind: 'money', show: 'paid.baker' } },
+        { say: 'What does a family do with income? First it pays for needs, like food, clothes and a home. When some money is left, it can buy a want.', show: { kind: 'money', show: 'one.meal+one.clothes+one.house' } },
+        { say: 'Which one earns income? This bus driver does, because he gets paid for his work. So do a barber and a nurse.', show: { kind: 'money', show: 'paid.bus+paid.barber+paid.nurse' } },
+        { say: 'Which one is work with no pay? Cooking dinner at home. Did Grandma work? Yes, and everyone is glad she did! Did she earn income? No, because in her family nobody gets paid for cooking dinner.', show: { kind: 'money', show: 'free.cook' } },
+        { say: 'Which one is a gift? This birthday card, with three coins inside. A gift is given to you, and you do no work for it.', show: { kind: 'money', show: 'gift.card' } },
+        { say: 'You can earn income too, with a grown-up beside you. Isidro and his mom rake leaves for a neighbor, and the neighbor pays him three coins. He earned them!', show: { kind: 'money', show: 'paid.rake' } },
+        { say: 'Is this money income or a gift? You cannot tell by looking, because coins from work and coins from a card look just the same. Ask how the money came.', show: { kind: 'money', show: 'paid.rake+gift.card' } },
+        { say: 'Isidro washes his aunt\'s car with her, and she pays him two coins. That is income, even though it came from family, because he did a job.', show: { kind: 'money', show: 'paid.wash' } },
+        { say: 'Every job takes skills. A skill is something you learn to do well. Which worker needs to know how to measure flour? The baker does.', show: { kind: 'money', show: 'job.baker' } },
+        { say: 'A nurse knows how to check for a fever, and a mechanic knows how to put a wheel back on.', show: { kind: 'money', show: 'job.nurse+job.mechanic' } },
+        { say: 'Which worker needs to know all the streets in town? The bus driver. And a barber has to cut hair evenly on both sides.', show: { kind: 'money', show: 'job.bus+job.barber' } },
+        { say: 'How do you get a skill? You practice. The first loaf Mom made came out burned and black, and she kept on trying.', show: { kind: 'money', show: 'one.burnt' } },
+        { say: 'Now watch how the money goes around this town. The baker pays for a haircut. Who earns the money? The barber does, because he cut her hair.', show: { kind: 'money', show: 'job.baker+job.barber' } },
+        { say: 'Next the barber pays the bus driver. What does the money buy? A bus ride.', show: { kind: 'money', show: 'job.bus+one.busride' } },
+        { say: 'Then the bus driver buys bread, and the money comes back to the baker. Each worker did a job that somebody else wanted done!', show: { kind: 'money', show: 'job.bus+one.bread+job.baker' } },
+        { say: 'Now you try, with your grown-up. Think of a worker you know, like a nurse or a bus driver. What does that worker have to know how to do?', show: { kind: 'money', show: 'job.nurse+job.bus' } },
       ],
-      keyIdea: 'Income is money earned by working, because people pay for work they want done. A gift is not income. Every job needs skills, and skills grow with practice.',
-      example: { kind: 'flow', steps: ['a job to do', 'do it well', 'income'], caption: 'Do the job, earn the money.',
-        another: ['A lemonade stand is a small job. Make the lemonade, pour it, take the coins. The coins are income because they came from work.',
-          { text: 'Ask where the money came from. Work means income, and a birthday card means a gift. Both spend the same, but only one you earned.', visual: { kind: 'flow', steps: ['walked the dog, income', 'birthday card, gift'] } },
-          'Skills grow with practice. Being on time is a skill you can practice every morning.'] },
     },
-    sources: ['Aligned with TEKS Mathematics K.9(A) (identify ways to earn income), K.9(B) (differentiate between money received as income and money received as gifts) and K.9(C) (list simple skills required for jobs), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 8 (Labor and Income).'],
-    generators: ['ek-income', 'ek-income', 'ek-income', 'ek-income', 'ek-income'],
+    sources: ['Aligned with Texas TEKS Mathematics K.9(A) (identify ways to earn income), K.9(B) (differentiate between money received as income and money received as gifts), K.9(C) (list simple skills required for jobs), K.9(D) in part (distinguish between wants and needs and identify income as a source to meet one\'s wants and needs; this lesson leaves out telling a want from a need, which Needs, wants and choices teaches) and 1.9(B) in part (identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs; this lesson leaves out the choices), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 8 (Labor and Income).'],
+    generators: ['ek-which-earns', 'ek-income-or-gift', 'ek-skill', 'ek-around', 'ek-did-work'],
   },
+  // The new idea: a coin saved is a coin not spent, so saving is waiting a little for something bigger, and it adds up by the week.
   {
     id: 'spending-and-saving',
     order: 3,
     title: 'Spending and saving',
-    tagline: 'Coins in the bank add up',
+    tagline: 'Coins in the jar add up',
     requires: ['earning-income'],
     lesson: {
-      paragraphs: ['Income buys things, both goods like bread and shoes and services like a haircut. Bread is a good, a thing you can hold. A haircut is a service, a thing someone does for you. Spending is using money now. Saving is keeping money for later.', 'A piggy bank or a bank keeps money safe, and a bank is a place that keeps money safe for lots of people. Putting money in is a deposit. Taking money out is a withdrawal.', 'Saving adds up. Two coins a week for three weeks is six coins. Save a little every week, and a big thing gets closer. Two coins, then four, then six, then eight.', 'Some people also give some money to help others. Spend some, save some, and share some.'],
-      // Full standard, pass KG: a spoken script; goods and services get a painting (P31) and each its reason (a thing you can
-      // hold, a thing someone does for you); a bank is said to keep money safe for lots of people (Standard 14); colons gone.
+      paragraphs: [
+        'You can spend money, save it or share it. Spending is using money now, and saving is keeping it for later. Sharing is giving money to help somebody else.',
+        'Saving adds up. Two coins every week make six coins in three weeks! A coin you spend is not in the jar any more, so the thing you are saving for has to wait.',
+        'Many grown-ups keep money in a bank, where it is safe. A deposit puts money in, and a withdrawal takes money out.'],
+      keyIdea: 'Spending is for now, and saving is for later. A coin can be spent or saved, but not both, and coins you save add up.',
+      example: { kind: 'money', show: 'jar.2+jar.4+jar.6', caption: 'Two coins every week. After three weeks, there are six.',
+        another: ['Tape a picture of what you are saving for on the front of the jar. It helps you wait.',
+          { text: 'A deposit makes the money in a bank go up, and a withdrawal makes it go down.', visual: { kind: 'money', show: 'bank.into+bank.outof' } }] },
+      pictures: [{ serial: 'P409', step: 4, alt: 'P409ALT' }],
       script: [
-        { say: 'Income buys things, both goods like bread and shoes and services like a haircut.', show: { kind: 'letters', text: 'goods' } },
-        { say: 'Bread is a good, a thing you can hold. A haircut is a service, a thing someone does for you.', show: null },
-        { say: 'Spending is using money now. Saving is keeping money for later.', show: { kind: 'flow', steps: ['spending, now', 'saving, later'] } },
-        { say: 'A piggy bank or a bank keeps money safe. A bank is a place that keeps money safe for lots of people.', show: null },
-        { say: 'Putting money in is a deposit. Taking money out is a withdrawal.', show: { kind: 'flow', steps: ['deposit, in', 'withdrawal, out'] } },
-        { say: 'Saving adds up. Two coins a week for three weeks is six coins.', show: { kind: 'dots', count: 2 } },
-        { say: 'Save a little every week, and a big thing gets closer. Two coins, then four, then six, then eight.', show: { kind: 'flow', steps: ['two', 'four', 'six', 'eight'] } },
-        { say: 'Some people also give some money to help others. Spend some, save some, and share some.', show: null },
+        { say: 'Marisela has three coins. What could she do with them? She can spend them now, save them for later, or share them with somebody who needs help.', show: { kind: 'money', show: 'coins.3' } },
+        { say: 'Is this spending, saving or sharing? She pays for bread at the store, so this is spending. Spending means using money now.', show: { kind: 'money', show: 'use.spend' } },
+        { say: 'Saving means keeping money for later. When a coin goes in her jar, she is saving it.', show: { kind: 'money', show: 'use.save' } },
+        { say: 'Sharing means giving money to help somebody else. A food bank is not a bank for money. It gives food to families who need it, and that can be any family.', show: { kind: 'money', show: 'use.share' } },
+        { say: 'Marisela wants a kite that costs six coins, but there are only two in her jar. So she makes a plan. She will save two coins every week.', show: { kind: 'money', show: 'tag.kite.6+jar.2' } },
+        { say: 'How many coins are in the jar after three weeks? Count two for each week. Two, four, six!', show: { kind: 'money', show: 'jar.2+jar.4+jar.6' } },
+        { say: 'What if she had spent two of those coins on something else? A coin can be spent or saved, but not both. Her jar would have only four, and the kite would have to wait.', show: { kind: 'money', show: 'jar.4+tag.kite.6' } },
+        { say: 'How many more coins does she need? Start at four, and count up to six. Five, six. She needs two more coins to buy her kite.', show: { kind: 'money', show: 'jar.4+tag.kite.6' } },
+        { say: 'Many grown-ups save in a bank. A bank keeps money safe for lots of people, and it keeps track of how much each one has.', show: { kind: 'money', show: 'bank.here' } },
+        { say: 'Is this a deposit or a withdrawal? Mom puts money in the bank, so it is a deposit.', show: { kind: 'money', show: 'bank.into' } },
+        { say: 'A withdrawal goes the other way. Mom takes some of her money out of the bank, because today she needs it for shoes.', show: { kind: 'money', show: 'bank.outof' } },
+        { say: 'The bank had five coins of Mom\'s. Now it has three. What happened, a deposit or a withdrawal? A withdrawal, because there is less money in the bank than there was before.', show: { kind: 'money', show: 'safe.5+safe.3' } },
+        { say: 'Next Mom makes a deposit of four. How many coins are in the bank now? Three and four make seven, so there are seven coins in the bank.', show: { kind: 'money', show: 'safe.3+safe.7' } },
+        { say: 'Now you try, with your grown-up. What would you like to save for? Find a jar, and put a picture of it on the front.', show: { kind: 'money', show: 'jar.0' } },
       ],
-      pictures: [{ serial: 'P31', step: 0, alt: 'A loaf of bread and a pair of shoes beside a barber giving a haircut' }],
-      keyIdea: 'Spending is now, and saving is for later. A deposit puts money in, a withdrawal takes it out, and saving adds up.',
-      example: { kind: 'flow', steps: ['week 1, 2 coins', 'week 2, 4', 'week 3, 6', 'week 4, 8'], caption: 'Two coins a week, so the bank grows by two every week.',
-        another: ['A jar with a picture of the thing you are saving for taped on the front. Every coin makes the picture closer.',
-          { text: 'A deposit is putting in, and a withdrawal is taking out. In and out, the words say which way the money moves.', visual: { kind: 'flow', steps: ['deposit, in', 'withdrawal, out'] } },
-          'Spend some, save some, share some. Three jars, and every coin goes in one of them.'] },
     },
-    sources: ['Aligned with TEKS Mathematics 1.9(B) (identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs), 1.9(C) (distinguish between spending and saving), 1.9(D) (consider charitable giving), 2.11(A) (calculate how money saved can accumulate into a larger amount over time), 2.11(B) (explain that saving is an alternative to spending) and 2.11(C) (distinguish between a deposit and a withdrawal), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 14 (Banks, Interest Rates, and Financial Markets).'],
-    generators: ['ek-saving', 'ek-saving', 'ek-saving', 'ek-saving', 'ek-saving'],
+    sources: ['Aligned with Texas TEKS Mathematics 1.9(C) (distinguish between spending and saving), 1.9(D) (consider charitable giving), 2.11(A) (calculate how money saved can accumulate into a larger amount over time), 2.11(B) (explain that saving is an alternative to spending) and 2.11(C) (distinguish between a deposit and a withdrawal), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 14 (Banks, Interest Rates, and Financial Markets).'],
+    generators: ['ek-use-money', 'ek-jar-grows', 'ek-in-or-out', 'ek-bank-now', 'ek-how-many-more'],
   },
+  // The new idea: a trade works only when each one wants what the other has, and that is hard to find, so people use money, which everyone
+  // takes. The big coin worth five is the one the course's game, Pay the Price, pays with (EARMARKS A47).
   {
     id: 'trading-and-markets',
     order: 4,
     title: 'Trading and markets',
-    tagline: 'A price is the coins it takes',
+    tagline: 'Why we use money, and what a price is',
     requires: ['spending-and-saving'],
     lesson: {
-      paragraphs: ['A trade is a swap. You can trade a thing for a thing, like a sticker for a marble, or a thing for money. A trade works when both people want what the other has, and then both are glad after the swap. Most trades use money, because money is easy to carry and everyone takes it.', 'A market is any place where buyers and sellers meet, like a store, a farm stand or a lemonade stand.', 'The price is how many coins a thing costs. If a ball costs four coins and you have six, you can buy it, and two coins are left. If it costs eight coins and you have six, you cannot buy it yet. You save more, or you choose something else.', 'A trade is a swap. A market is where buyers meet sellers. The price is the coins it takes.'],
-      // Full standard, pass KG: a spoken script; a trade works when both people want what the other has (Standard 3), with a
-      // painting (P32); a market gets a painting too (P33); the price example is counted on screen.
+      paragraphs: [
+        'A trade is giving something to get something in return. It works when each one wants what the other has, and nobody ever has to trade.',
+        'It can be hard to find just the right friend, so most people use money. Everyone takes money! A market is any place where people buy and sell, like a store or a farm stand.',
+        'The price is how much a thing costs. Pay the price, and the rest of the coins stay yours. Some coins are worth more than others, and here one big coin is worth five small coins.'],
+      keyIdea: 'A trade works when each one wants what the other has. Money makes it easy, and the price tells how many coins a thing costs.',
+      example: { kind: 'money', show: 'kid.a.puzzle.ball+kid.b.ball.puzzle', caption: 'Each one has what the other one wants, so they can trade.',
+        another: ['If you do not want to trade, say no, thank you. A fair trade is one that both people want.',
+          { text: 'A big coin is worth five small coins, so start at five and count on. Five, six, seven!', visual: { kind: 'money', show: 'mix.1.2' } }] },
+      pictures: [{ serial: 'P410', step: 6, alt: 'P410ALT' }],
       script: [
-        { say: 'A trade is a swap. You can trade a thing for a thing, like a sticker for a marble, or a thing for money.', show: null },
-        { say: 'A trade works when both people want what the other has. Then both are glad after the swap.', show: null },
-        { say: 'Most trades use money, because money is easy to carry and everyone takes it.', show: null },
-        { say: 'A market is any place where buyers and sellers meet, like a store, a farm stand or a lemonade stand.', show: { kind: 'flow', steps: ['store', 'farm stand', 'lemonade stand'] } },
-        { say: 'The price is how many coins a thing costs. If a ball costs four coins and you have six, you can buy it, and two coins are left.', show: { kind: 'flow', steps: ['a ball costs 4 coins', 'you have 6', 'pay 4', '2 left'] } },
-        { say: 'If it costs eight coins and you have six, you cannot buy it yet. You save more, or you choose something else.', show: null },
-        { say: 'A trade is a swap. A market is where buyers meet sellers. The price is the coins it takes.', show: null },
+        { say: 'A trade is giving something to get something in return. One friend gives a puzzle and gets a ball.', show: { kind: 'money', show: 'swap.puzzle.ball' } },
+        { say: 'This is Emeric. He has a puzzle in his hands, but he is thinking about a ball, because that is what he wants.', show: { kind: 'money', show: 'kid.a.puzzle.ball' } },
+        { say: 'Who will trade with him? This friend will! She has a ball, and she wants a puzzle, so both of them are glad.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.b.ball.puzzle' } },
+        { say: 'This friend has a ball too, but he wants a kite, and Emeric has no kite. They cannot trade.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.c.ball.kite' } },
+        { say: 'And this friend wants the puzzle, but all she has is a toy car. A trade works only when each one wants what the other has.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.d.toycar.puzzle' } },
+        { say: 'Finding just the right friend can take all day. That is why people use money, because everyone takes coins!', show: { kind: 'money', show: 'coins.6' } },
+        { say: 'Which one is a market? The farm stand. A market is any place where people buy and sell, so a store is a market, and an ice cream cart is one too.', show: { kind: 'money', show: 'place.farm+place.store+place.cart' } },
+        { say: 'Which one is not a market? The library, because it lends books, and people bring them back. A park is a place to play, so it is not a market.', show: { kind: 'money', show: 'place.library+place.park' } },
+        { say: 'The price is how much a thing costs. Count the coins under the ball. Its price is four coins.', show: { kind: 'money', show: 'tag.ball.4' } },
+        { say: 'Emeric has six coins, and he buys the ball. How many coins are left? Six take away four is two.', show: { kind: 'money', show: 'coins.6+tag.ball.4' } },
+        { say: 'Does he have enough money for the kite? No. He has six coins, and the kite costs eight. Does he need more money? Yes, or he can choose something else.', show: { kind: 'money', show: 'coins.6+tag.kite.8' } },
+        { say: 'Some coins are worth more than others. Here, a big coin is worth five small coins, just as one nickel is worth five pennies.', show: { kind: 'money', show: 'mix.1.0+coins.5' } },
+        { say: 'How many small coins are these worth? The big coin is five, so start there and count on. Six, seven! They are worth seven small coins in all.', show: { kind: 'money', show: 'mix.1.2' } },
+        { say: 'The toy car costs six coins. Which coins pay for the toy car? One big coin and one small coin, because five and one make six.', show: { kind: 'money', show: 'tag.toycar.6+mix.1.1' } },
+        { say: 'Now you try, with your grown-up. Make a market at home with a ball and a puzzle. Give each one a price, and take turns buying and selling.', show: { kind: 'money', show: 'tag.ball.2+tag.puzzle.3' } },
       ],
-      pictures: [{ serial: 'P32', step: 0, alt: 'Two children swapping a sticker for a marble' }, { serial: 'P33', step: 3, alt: 'A farm stand with a table of vegetables, a seller behind it and a buyer in front' }],
-      keyIdea: 'A trade is a swap that works when both people want what the other has. A market is where buyers meet sellers, and the price is how many coins a thing costs.',
-      example: { kind: 'flow', steps: ['a ball costs 4 coins', 'you have 6', 'pay 4', '2 left'], caption: 'Count out the price, and what is left stays yours.',
-        another: ['Before money, people swapped eggs for bread, or wool for a pot. It only worked when each wanted what the other had. Money made every swap easy.',
-          { text: 'A store is a market with a roof. A farm stand is a market with a table. A lemonade stand is a market with a pitcher.', visual: { kind: 'flow', steps: ['store', 'farm stand', 'lemonade stand'] } },
-          'Not enough coins is not the end. It means save more, or choose something else.'] },
     },
-    sources: ['Aligned with the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 3 (Specialization and Exchange), 4 (Markets) and 13 (Money).'],
-    generators: ['ek-trade', 'ek-trade', 'ek-trade', 'ek-trade', 'ek-trade'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.1E (describe trading as giving something to get something in return) and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 3 (Specialization and Exchange), 4 (Markets) and 13 (Money).'],
+    generators: ['ek-who-trades', 'ek-market', 'ek-coins-left', 'ek-big-coin', 'ek-enough'],
   },
 ]; }
+// ---- Economics for kindergarten, rebuilt (pass QT, engineer EC): Needs, wants and choices, Earning income, Spending and saving, and Trading
+// and markets. In plain terms: four lessons about a family and a town, each with one new idea: every choice gives something up; money goes
+// around a town as people do each other's work; a coin saved is a coin not spent; and a trade works only when each one wants what the other
+// has, so people use money. Every picture is a token of one kind, money, read here (qtecRead) and drawn by QTECMoney in src/ui.jsx:
+// tag.kite.4 is a kite with four coins under it, jar.6 a jar with six coins, kid.b.ball.puzzle a friend who holds a ball and thinks of a
+// puzzle. A line may set up to three side by side (money:tag.kite.4+coins.6). Every answer, every number and every reason after a wrong tap
+// is worked out from the tables below, never written for one question.
+const QTEC_THING = { ball: 'ball', kite: 'kite', toycar: 'toy car', puzzle: 'puzzle', bread: 'bread', coat: 'coat', shoes: 'shoes', milk: 'milk', meal: 'food', clothes: 'clothes', house: 'home', apple: 'apple', muffin: 'muffin', cookie: 'cookie', haircut: 'haircut', busride: 'bus ride', bikefix: 'fixed bike', burnt: 'burnt loaf' };
+const QTEC_MANY = { shoes: 'shoes', clothes: 'clothes' };
+const QTEC_LISTS = {
+  lack: { money: 'money, in a purse', time: 'time, on a clock', room: 'room, in a bag' },
+  job: { baker: 'the baker', bus: 'the bus driver', barber: 'the barber', nurse: 'the nurse', mechanic: 'the mechanic' },
+  paid: { baker: 'a baker working for pay', bus: 'a bus driver working for pay', barber: 'a barber working for pay', nurse: 'a nurse working for pay', mechanic: 'a mechanic working for pay', rake: 'raking leaves for pay', wash: 'washing a car for pay' },
+  gift: { card: 'coins in a birthday card', box: 'coins in a box with a bow' },
+  free: { cook: 'cooking dinner at home', fold: 'folding clothes at home', dishes: 'washing dishes at home' },
+  use: { spend: 'spending, at a store', save: 'saving, in a jar', share: 'sharing, at the food bank' },
+  bank: { here: 'the bank', into: 'putting money in the bank', outof: 'taking money out of the bank' },
+  place: { store: 'the store', farm: 'the farm stand', cart: 'the ice cream cart', shoes: 'the shoe store', park: 'the park', library: 'the library', fire: 'the fire station' },
+};
+const QTEC_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'];
+const qtecHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const qtecN = (n) => QTEC_NUM[n]; const qtecCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const qtecCoins = (n) => `${qtecN(n)} ${n === 1 ? 'coin' : 'coins'}`;
+const qtecA = (t) => (qtecHas(QTEC_MANY, t) || ['bread', 'milk', 'meal'].includes(t) ? QTEC_THING[t] : `${/^[aeiou]/.test(QTEC_THING[t]) ? 'an' : 'a'} ${QTEC_THING[t]}`);
+const qtecTwo = (t) => `two ${QTEC_THING[t]}s`;
+// One picture's token read into its parts, or null where nothing would be drawn: the counts stay inside what each drawing holds.
+export const qtecRead = (tok) => { const [kind, ...p] = String(tok).split('.'); const n = (s, lo, hi) => (/^\d{1,2}$/.test(s || '') && Number(s) >= lo && Number(s) <= hi ? Number(s) : null); const thing = (t) => qtecHas(QTEC_THING, t);
+  if (qtecHas(QTEC_LISTS, kind)) return p.length === 1 && qtecHas(QTEC_LISTS[kind], p[0]) ? { kind, t: p[0] } : null;
+  if (kind === 'one') return p.length === 1 && thing(p[0]) ? { kind, t: p[0] } : null;
+  if (kind === 'two' || kind === 'swap') return p.length === 2 && p.every(thing) ? { kind, a: p[0], b: p[1] } : null;
+  if (kind === 'kid') return p.length === 3 && /^[a-d]$/.test(p[0]) && thing(p[1]) && thing(p[2]) && p[1] !== p[2] ? { kind, who: p[0], has: p[1], wants: p[2] } : null;
+  if (kind === 'tag') return p.length === 2 && thing(p[0]) && n(p[1], 1, 10) ? { kind, t: p[0], n: n(p[1], 1, 10) } : null;
+  if (kind === 'coins') return p.length === 1 && n(p[0], 1, 10) ? { kind, n: n(p[0], 1, 10) } : null;
+  if (kind === 'jar' || kind === 'safe') return p.length === 1 && n(p[0], 0, 15) !== null ? { kind, n: n(p[0], 0, 15) } : null;
+  if (kind === 'mix') return p.length === 2 && n(p[0], 1, 2) && n(p[1], 0, 4) !== null ? { kind, big: n(p[0], 1, 2), small: n(p[1], 0, 4) } : null;
+  return null; };
+export const qtecOf = (c) => { const m = /^money:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtecRead) ? m[1] : null; };
+// One picture said as the lessons say it (describeChoice, and a screen reader).
+export const qtecName = (tok) => { const f = qtecRead(tok); if (!f) return null; if (qtecHas(QTEC_LISTS, f.kind)) return QTEC_LISTS[f.kind][f.t];
+  return { one: () => `the ${QTEC_THING[f.t]}`, two: () => (f.a === f.b ? qtecTwo(f.a) : `one ${QTEC_THING[f.a]} and one ${QTEC_THING[f.b]}`), swap: () => `a ${QTEC_THING[f.a]} and a ${QTEC_THING[f.b]} trading places`,
+    kid: () => `a friend who has the ${QTEC_THING[f.has]} and wants the ${QTEC_THING[f.wants]}`, tag: () => `the ${QTEC_THING[f.t]}, with ${qtecCoins(f.n)} under it`, coins: () => qtecCoins(f.n), jar: () => (f.n ? `a jar with ${qtecCoins(f.n)}` : 'an empty jar'), safe: () => `the bank with ${qtecCoins(f.n)}`,
+    mix: () => `${f.big === 1 ? 'one big coin' : 'two big coins'}${f.small ? ` and ${qtecN(f.small)} small ${f.small === 1 ? 'coin' : 'coins'}` : ''}` }[f.kind](); };
+export const qtecSaid = (c) => { const tok = qtecOf(c); if (!tok) return null; const xs = tok.split('+').map(qtecName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qtecTokens = (v) => { const s = v && typeof v.show === 'string' ? qtecOf(`money:${v.show}`) : null; return s ? s.split('+') : []; };
+// The words a lesson line names each picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const QTEC_HEARD = { lack: { money: ['money'], time: ['time'], room: ['room'] }, paid: { rake: ['rak(?:e|ing)'], wash: ['wash'] }, gift: { card: ['card'], box: ['box'] }, free: { cook: ['cooks?|cooking'], fold: ['fold'], dishes: ['dishes'] }, use: { spend: ['spending'], save: ['saving'], share: ['sharing'] }, bank: { here: ['bank'], into: ['deposit'], outof: ['withdrawal'] } };
+export const qtecHeard = (tok) => { const f = qtecRead(tok); const own = QTEC_HEARD[f.kind] && QTEC_HEARD[f.kind][f.t]; if (own) return own; const w = (t) => (t === 'clothes' ? 'clothe' : t === 'burnt' ? 'burned|burnt' : t === 'busride' ? 'bus' : QTEC_THING[t]);
+  if (['job', 'paid', 'place'].includes(f.kind)) return [QTEC_LISTS[f.kind][f.t].replace(/^(?:the|a) /, '').replace(/ working for pay$/, '').replace(/^bus driver$/, 'bus').replace(/^library$/, 'librar')];
+  return { one: () => [w(f.t)], two: () => [w(f.a), w(f.b)], swap: () => [w(f.a), w(f.b)], kid: () => [w(f.has), w(f.wants)], tag: () => [w(f.t)], coins: () => ['coins?'], jar: () => ['jar'], safe: () => ['bank'], mix: () => ['big coin'] }[f.kind](); };
+
+// What the banks share: a token as a choice, two at random from a list, and one question made from its parts, its wrong choices each with the
+// name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qtecT = (t) => `money:${t}`; const qtecSome = (rng, xs, n) => shuffle(rng, [...xs]).slice(0, n); const QTEC_TOYS = ['ball', 'kite', 'toycar', 'puzzle'];
+const qtecAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.show ? { kind: 'money', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// A number question: the right number and two wrong ones, each with the reason that says what the tapped number is.
+const qtecNumber = (rng, ans, pool, o) => { const seen = new Set([ans]); const wrong = shuffle(rng, pool).filter(([n]) => n > 0 && n <= 15 && !seen.has(n) && seen.add(n)).slice(0, 2); return qtecAsk(rng, { ...o, answer: String(ans), wrong: wrong.map(([n, why]) => [String(n), qtecCap(qtecN(n)), why]) }); };
+const QTEC_WHO = [['Oriana', 'she'], ['A boy', 'he'], ['A girl', 'she']];
+
+// Needs, wants and choices. Which one did she give up, and which does she take home? A story of two wants and money for one, told by what
+// was picked or by what was let go, so neither the toy said twice nor the toy said last is always the answer. The third toy was never wanted.
+function qtecGiveUp(rng) { const [pickd, gone, other] = qtecSome(rng, QTEC_TOYS, 3); const [who, she] = pick(rng, QTEC_WHO); const told = rng() < 0.5; const home = rng() < 0.5; const two = shuffle(rng, [pickd, gone]).map((t) => `the ${QTEC_THING[t]}`); const T = (t) => `the ${QTEC_THING[t]}`;
+  return qtecAsk(rng, { story: `${who} wants ${two[0]} and ${two[1]}, with money for just one. ${qtecCap(she)} ${told ? `picks ${T(pickd)}` : `lets ${T(gone)} go`}.`, prompt: home ? `Which one does ${she} take home?` : `Which one did ${she} give up?`, answer: qtecT(`one.${home ? pickd : gone}`), key: `qtec give ${[pickd, gone].sort().join(' ')}`,
+    explain: `${qtecCap(she)} takes home ${T(pickd)}, and ${she} gave up ${T(gone)}.`,
+    wrong: [[qtecT(`one.${home ? gone : pickd}`), qtecCap(T(home ? gone : pickd)), home ? `is the one ${she} let go.` : `is the one ${she} picked, so ${she} gets to keep it.`], [qtecT(`one.${other}`), qtecCap(T(other)), `is not one of the two ${she} wanted.`]] }); }
+// What is there not enough of? Money, time or room, each told by its own small stories. In no money story is anyone in a hurry or a thing too
+// big, in no time story is a thing bought or put anywhere, and in no room story is a thing bought or anyone late, so each reason is true.
+export const QTEC_LACK = {
+  money: ['Dad would like new boots and a new hat. He can pay for just one of them.', 'A girl has two coins. The ball costs two, and so does the kite.', 'A family wants to go to the zoo and to the show. They can pay for only one.', 'A boy wants a toy car and a puzzle, but his coins will buy just one.', 'The class wants a drum and a bell. It can pay for one this year.'],
+  time: ['The park closes soon. Oriana can ride the slide or the swing, but not both.', 'It is almost bedtime. Dad can read one book, and Oriana likes two.', 'The bus will be here in a minute. A boy wants to draw, and he wants to sing.', 'Recess is nearly over. A girl can play tag or jump rope, but not both.', 'Lunch is almost done. Two friends want to tell a joke and a long story.'],
+  room: ['This bag is almost full. One more book fits, and Oriana likes two.', 'Grandpa has beans and corn to plant. His garden has one empty spot.', 'A girl painted two pictures. Only one will fit on the wall.', 'The shelf has one empty spot, and a boy has two big trucks.', 'The car has one empty seat, and two cousins want to ride in it.'] };
+const QTEC_LACK_WHY = { money: 'is not the trouble, because nobody is buying a thing here.', time: 'is not the trouble, because nobody is in a hurry here.', room: 'is not the trouble, because there is nothing to fit in here.' };
+function qtecNotEnough(rng) { const k = pick(rng, ['money', 'time', 'room']); const i = randInt(rng, 0, QTEC_LACK[k].length - 1);
+  return qtecAsk(rng, { story: QTEC_LACK[k][i], prompt: 'What is there not enough of?', answer: qtecT(`lack.${k}`), key: `qtec lack ${k} ${i}`, explain: `There is not enough ${k} for both, so somebody has to choose.`, wrong: ['money', 'time', 'room'].filter((x) => x !== k).map((x) => [qtecT(`lack.${x}`), qtecCap(x), QTEC_LACK_WHY[x]]) }); }
+// Can she buy both? Two prices and the coins she has, one coin short, just enough, or a few over, asked two ways so each is Yes half the time.
+function qtecBoth(rng) { const [x, y] = qtecSome(rng, QTEC_TOYS, 2); const a = randInt(rng, 1, 4); const b = randInt(rng, 1, 4); const sum = a + b; const enough = rng() < 0.5; const have = enough ? sum + pick(rng, [0, 0, 1, 2]) : Math.max(a, b, sum - pick(rng, [1, 1, 2])); if (!enough && have >= sum) return qtecBoth(rng); const first = rng() < 0.5; const yes = first === enough;
+  const add = `${qtecN(a)} and ${qtecN(b)} make ${qtecN(sum)}`; const has = `she has ${qtecCoins(have)}`;
+  return qtecAsk(rng, { story: 'Oriana has these coins, and she wants both toys.', prompt: first ? 'Can she buy both?' : 'Does she have to choose?', show: `tag.${x}.${a}+tag.${y}.${b}+coins.${have}`, yes, key: `qtec both ${a} ${b}`, explain: `${yes ? 'Yes' : 'No'}. ${qtecCap(add)}, and ${has}. ${enough ? 'That is enough for both.' : 'She has to pick one.'}`,
+    why: `would mean she has ${enough ? 'too few' : 'enough'}, but ${add}, and ${has}.` }); }
+// A little of each: money for two, so two of one, two of the other, or one and one. Each of the three pictures is the answer a third of the time.
+const QTEC_TREATS = [['apple', 'muffin'], ['apple', 'cookie'], ['muffin', 'cookie'], ['ball', 'kite'], ['kite', 'puzzle'], ['ball', 'puzzle']];
+function qtecEach(rng) { const pr = shuffle(rng, [...pick(rng, QTEC_TREATS)]); const [a, b] = pr; const w = pick(rng, ['each', 'each', 'gone', 'gone']); const say = (t) => QTEC_THING[t]; const mixed = `two.${[a, b].sort().join('.')}`; const toys = QTEC_TOYS.includes(a);
+  const answer = w === 'each' ? mixed : `two.${b}.${b}`;
+  const name = (t) => qtecCap(qtecName(t)); const wrong = w === 'each' ? [a, b].map((t) => [`two.${t}.${t}`, `leave no money for ${qtecA(t === a ? b : a)}.`]) : [[mixed, `still has ${qtecA(a)}, so she is not giving that up.`], [`two.${a}.${a}`, `are still ${say(a)}s, so she is not giving that up.`]];
+  return qtecAsk(rng, { story: `There is money for two ${toys ? 'toys' : 'snacks'}. Oriana likes ${say(pr[0])}s, and she likes ${say(pr[1])}s.`, prompt: w === 'each' ? 'Which one is a little of each?' : `Which one gives up the ${say(a)}?`, answer: qtecT(answer), key: `qtec each ${[a, b].sort().join(' ')}`,
+    explain: w === 'each' ? `She gets ${qtecA(a)} and ${qtecA(b)}, a little of each.` : `${name(answer)} leave no money for ${qtecA(a)}.`, wrong: wrong.map(([t, why]) => [qtecT(t), t === mixed ? 'This one' : name(t), why]) }); }
+// Two needs, two wants, or one of each? The pair is sorted, and a tap that is wrong hears about one of the two that does not fit it.
+export const QTEC_NEEDS = { bread: 'bread is food, and we must have food', coat: 'a coat is clothing, and we must have clothing', shoes: 'shoes are clothing, and we must have clothing', milk: 'milk is food, and we must have food', house: 'a home keeps us safe, and we must have one' };
+const QTEC_SORTS = { needs: 'Two needs', wants: 'Two wants', each: 'One of each' };
+function qtecSort(rng) { const k = pick(rng, ['needs', 'wants', 'each']); const needs = qtecSome(rng, Object.keys(QTEC_NEEDS), 2); const wants = qtecSome(rng, QTEC_TOYS, 2); const two = shuffle(rng, k === 'needs' ? needs : k === 'wants' ? wants : [needs[0], wants[0]]);
+  const canGo = (t) => `we can live without the ${QTEC_THING[t]}`; const n = two.find((t) => qtecHas(QTEC_NEEDS, t)); const w = two.find((t) => QTEC_TOYS.includes(t));
+  const why = { needs: () => `cannot be right, because ${canGo(w)}.`, wants: () => `cannot be right, because ${QTEC_NEEDS[n]}.`, each: () => (n ? 'would take a want, and we must have both of these to live.' : 'would take a need, and we can live without either one.') };
+  return qtecAsk(rng, { prompt: 'Are these two needs, two wants, or one of each?', show: two.map((t) => `one.${t}`).join('+'), answer: QTEC_SORTS[k], key: `qtec sort ${[...two].sort().join(' ')}`, explain: k === 'needs' ? 'We must have both of these to live, so they are two needs.' : k === 'wants' ? 'We can live without either one, so they are two wants.' : `${qtecCap(QTEC_NEEDS[n])}. The ${QTEC_THING[w]} is a want.`,
+    wrong: Object.keys(QTEC_SORTS).filter((x) => x !== k).map((x) => [QTEC_SORTS[x], QTEC_SORTS[x], why[x]()]) }); }
+
+// Earning income. Which one earns income, which is a gift, and which is work with no pay? The picture tells: work with coins, coins with no
+// work, or work with no coins. One of each kind stands in every question, and each kind is asked a third of the time.
+export const QTEC_CAME = { paid: 'income', gift: 'a gift', free: 'work with no pay' };
+const QTEC_CAME_WHY = { paid: 'shows work and pay, so somebody earned these coins.', gift: 'shows coins, but nobody worked for them.', free: 'shows real work, but no coins, so nobody is paid.' };
+function qtecWhich(rng) { const t = { paid: `paid.${pick(rng, Object.keys(QTEC_LISTS.paid))}`, gift: `gift.${pick(rng, Object.keys(QTEC_LISTS.gift))}`, free: `free.${pick(rng, Object.keys(QTEC_LISTS.free))}` }; const k = pick(rng, Object.keys(t));
+  return qtecAsk(rng, { prompt: { paid: 'Which one earns income?', gift: 'Which one is a gift?', free: 'Which one is work with no pay?' }[k], answer: qtecT(t[k]), key: `qtec which ${t[k]}`, explain: { paid: 'Somebody works here and gets paid, so this is income.', gift: 'These coins are given, and nobody worked for them.', free: 'This work helps a family, and nobody is paid for it.' }[k],
+    wrong: Object.keys(t).filter((x) => x !== k).map((x) => [qtecT(t[x]), 'This picture', QTEC_CAME_WHY[x]]) }); }
+// Is this money income or a gift? How it came tells, never who gave it: family pays for work, and a boss can give a present.
+export const QTEC_MONEY_CAME = [
+  ['income', 'Isidro and his aunt wash her car, and she pays him two coins.', 'He helped wash the car', 2], ['income', 'A girl waters a neighbor\'s plants for a week, and he pays her four coins.', 'She watered the plants', 4], ['income', 'Grandma pays a boy three coins to sweep her steps with her.', 'He swept the steps', 3], ['income', 'A nurse cares for people all week, and on Friday she gets paid.', 'She cared for people', 6], ['income', 'A dad drives the school bus, and the school pays him.', 'He drove the bus', 6], ['income', 'A mechanic fixes a bike, and the owner pays her five coins.', 'She fixed the bike', 5], ['income', 'A teacher teaches all month, and the school pays him.', 'He taught the class', 6], ['income', 'An uncle pays his niece two coins to help him rake the leaves.', 'She helped rake the leaves', 2],
+  ['gift', 'Grandpa puts three coins in a birthday card for a girl.', 'She did no job for it', 3], ['gift', 'An uncle comes to visit, and he gives a boy two coins just to be kind.', 'He did no job for it', 2], ['gift', 'The baker gives Isidro four coins because it is his birthday.', 'He did no job for it', 4], ['gift', 'A nurse opens a card from her mom, with money inside.', 'She did no job for it', 6], ['gift', 'A grandma mails five coins to a girl, and her note says I love you.', 'She did no job for it', 5], ['gift', 'A bus driver gets money from his sister on his birthday.', 'He did no job for it', 6], ['gift', 'A neighbor gives a boy three coins for the new year.', 'He did no job for it', 3], ['gift', 'A teacher finds a card on her desk, with money and a thank you inside.', 'She did no job for it', 5]];
+function qtecIncomeOrGift(rng) { const r = pick(rng, QTEC_MONEY_CAME); const [k, story, did, n] = r; const inc = k === 'income';
+  return qtecAsk(rng, { story, prompt: 'Is this money income or a gift?', show: `coins.${n}`, answer: inc ? 'Income' : 'A gift', key: `qtec came ${QTEC_MONEY_CAME.indexOf(r)}`, explain: inc ? `${did}, so the money is income.` : `${did}. Somebody gave it.`, wrong: [[inc ? 'A gift' : 'Income', inc ? 'A gift' : 'Income', inc ? `is given for no work. ${did}.` : `is earned by working. ${did}.`]] }); }
+// Which worker needs to know how to do this? Two skills a job, and no other worker here uses them at work.
+export const QTEC_SKILLS = { baker: { knows: ['how to measure flour', 'how hot the oven should be'], does: 'bakes bread' }, bus: { knows: ['all the streets in town', 'every stop on the way across town'], does: 'drives people around town' }, barber: { knows: ['how to cut hair evenly', 'how to comb out a tangle'], does: 'cuts hair' }, nurse: { knows: ['how to check for a fever', 'how to listen to a heart'], does: 'cares for people who are sick' }, mechanic: { knows: ['how to put a wheel back on', 'how to make brakes work again'], does: 'fixes bikes and cars' } };
+const QTEC_JOBS = Object.keys(QTEC_SKILLS); const qtecJob = (j) => QTEC_LISTS.job[j];
+function qtecSkill(rng) { const [j, x, y] = qtecSome(rng, QTEC_JOBS, 3); const s = pick(rng, QTEC_SKILLS[j].knows);
+  return qtecAsk(rng, { prompt: `Which worker needs to know ${s}?`, answer: qtecT(`job.${j}`), key: `qtec skill ${j}`, explain: `${qtecCap(qtecJob(j))} ${QTEC_SKILLS[j].does}, and that takes this skill.`, wrong: [x, y].map((k) => [qtecT(`job.${k}`), qtecCap(qtecJob(k)), `${QTEC_SKILLS[k].does}, and that takes other skills.`]) }); }
+// Money goes around. One worker pays for another's work: who earns the money, or, when two workers are named, what did the money buy?
+export const QTEC_SELLS = { baker: 'bread', bus: 'busride', barber: 'haircut', mechanic: 'bikefix' }; const QTEC_BUYS = { bread: 'bread', busride: 'a bus ride', haircut: 'a haircut', bikefix: 'a fixed bike' };
+function qtecAround(rng) { const [pays, earns, other] = qtecSome(rng, Object.keys(QTEC_SELLS), 3); const thing = QTEC_SELLS[earns]; const key = `qtec around ${pays} ${earns}`; const who = (j) => qtecCap(qtecJob(j));
+  if (rng() < 0.5) return qtecAsk(rng, { story: `${who(pays)} pays for ${QTEC_BUYS[thing]}.`, prompt: 'Who earns the money?', answer: qtecT(`job.${earns}`), key, explain: `${who(earns)} ${QTEC_SKILLS[earns].does}, so ${qtecJob(earns)} earns the money.`, wrong: [[qtecT(`job.${pays}`), who(pays), 'pays this time, so that money goes to somebody else.'], [qtecT(`job.${other}`), who(other), `${QTEC_SKILLS[other].does}, and nobody paid for that here.`]] });
+  return qtecAsk(rng, { story: `${who(pays)} pays ${qtecJob(earns)}.`, prompt: 'What does the money buy?', answer: qtecT(`one.${thing}`), key, explain: `${who(earns)} ${QTEC_SKILLS[earns].does}, so the money buys ${QTEC_BUYS[thing]}.`, wrong: [pays, other].map((j) => [qtecT(`one.${QTEC_SELLS[j]}`), qtecCap(QTEC_BUYS[QTEC_SELLS[j]]), `comes from ${qtecJob(j)}, and this money goes to another worker.`]) }); }
+// Did she work, and did she earn income? A paid job is both, work at home with no pay is only the first, and a gift is neither.
+export const QTEC_DID = [['paid.baker', 'she', 'A baker bakes bread, and people pay her.'], ['paid.bus', 'he', 'A bus driver drives all day, and he gets paid.'], ['paid.nurse', 'she', 'A nurse cares for people, and she gets paid.'], ['paid.rake', 'he', 'A boy rakes leaves for a neighbor, and she pays him.'], ['paid.wash', 'he', 'Isidro washes a car with his aunt, and she pays him.'], ['paid.barber', 'he', 'A barber cuts hair, and people pay him.'],
+  ['free.cook', 'she', 'Grandma cooks dinner for the family, and nobody pays her.'], ['free.fold', 'he', 'A dad folds the clothes at home, and nobody pays him.'], ['free.dishes', 'he', 'Isidro washes the dishes at home, and nobody pays him.'], ['gift.card', 'he', 'Isidro opens a birthday card, and three coins are inside.'], ['gift.box', 'she', 'A girl opens a box with a bow, and three coins are inside.']];
+function qtecDid(rng) { const kind = pick(rng, ['paid', 'free', 'gift']); const [tok, she, story] = pick(rng, QTEC_DID.filter(([t]) => t.startsWith(kind))); const work = rng() < 0.5; const yes = work ? kind !== 'gift' : kind === 'paid'; const that = { paid: `${she} did a job and got paid`, free: `${she} did a job, and nobody paid ${she === 'she' ? 'her' : 'him'}`, gift: 'the coins were a gift, not pay' }[kind];
+  return qtecAsk(rng, { story, prompt: work ? `Did ${she} work?` : `Did ${she} earn income?`, show: tok, yes, key: `qtec did ${tok}`, explain: `${yes ? 'Yes' : 'No'}. ${qtecCap(that)}.`, why: `would mean ${she} ${work ? (yes ? 'did not work' : 'worked') : (yes ? 'earned nothing' : 'was paid for a job')}, but ${that}.` }); }
+
+// Spending and saving. Is this spending, saving or sharing? Each reason tells the one thing that sets the tapped use apart from this story.
+export const QTEC_USES = { spend: ['Marisela pays two coins for a kite.', 'Dad buys milk and bread at the store.', 'A girl gives the barber five coins for a haircut.', 'A boy pays one coin to ride the bus.', 'Mom pays for new shoes.', 'A boy uses all his coins to buy a puzzle.'], save: ['Marisela drops two coins in her jar for later.', 'A boy keeps his coins, because he wants a kite next month.', 'Mom puts money in the bank for a trip next summer.', 'A girl puts away one coin every week.', 'Dad leaves his money in the bank for a new bed one day.', 'A boy sees a toy, but he keeps his coins in his jar.'], share: ['Marisela gives a coin to the food bank.', 'A class gives its coins to help families after a storm.', 'A boy gives two coins to help the animal shelter.', 'Mom gives money to help build a playground.', 'Grandpa gives coins to help sick children get well.', 'A girl gives some of her coins to help a family in need.'] };
+const QTEC_USE_NAME = { spend: 'Spending', save: 'Saving', share: 'Sharing' }; const QTEC_USE_WHY = { spend: { save: 'keeps money for later, and this money is used now.', share: 'gives money to help others, and this money buys something.' }, save: { spend: 'uses money now, and this money is kept for later.', share: 'gives money away, and this money is kept.' }, share: { spend: 'buys something, and nothing is bought here.', save: 'keeps money for later, and this money is given away.' } };
+function qtecUse(rng) { const k = pick(rng, Object.keys(QTEC_USES)); const i = randInt(rng, 0, QTEC_USES[k].length - 1);
+  return qtecAsk(rng, { story: QTEC_USES[k][i], prompt: 'Is this spending, saving or sharing?', answer: qtecT(`use.${k}`), key: `qtec use ${k} ${i}`, explain: { spend: 'The money is used now to buy something, so this is spending.', save: 'The money is kept for later, so this is saving.', share: 'The money is given to help others, so this is sharing.' }[k], wrong: Object.keys(QTEC_USE_NAME).filter((x) => x !== k).map((x) => [qtecT(`use.${x}`), QTEC_USE_NAME[x], QTEC_USE_WHY[k][x]]) }); }
+// How many coins after some weeks? The same coins go in every week. A wrong number is a week or two off, or the coins and the weeks added.
+const qtecWeeks = (n) => `${qtecN(n)} ${n === 1 ? 'week' : 'weeks'}`; const QTEC_GROWS = [1, 2, 3, 4, 5].flatMap((per) => [2, 3, 4, 5].filter((w) => per * w <= 15 && per * w > 2).map((w) => [per, w]));
+function qtecGrow(rng) { const [per, weeks] = pick(rng, QTEC_GROWS); const total = per * weeks; const other = [weeks - 2, weeks - 1, weeks + 1, weeks + 2].filter((w) => w > 0); const pool = other.map((w) => [per * w, `is ${qtecWeeks(Math.abs(w - weeks))} too ${w < weeks ? 'few' : 'many'}.`]); if ((per + weeks) % per && per + weeks !== total) pool.push([per + weeks, `is ${qtecN(per)} and ${qtecN(weeks)} put together. Count the coins for every week.`]);
+  return qtecNumber(rng, total, pool, { story: `An empty jar gets ${per === 1 ? 'this one coin' : `these ${qtecCoins(per)}`} every week.`, prompt: `How many coins are in the jar after ${qtecWeeks(weeks)}?`, show: `jar.${per}`, key: `qtec grow ${per} ${weeks}`, explain: `Count ${qtecCoins(per)} for each week. ${Array.from({ length: weeks }, (_, i) => qtecCap(qtecN(per * (i + 1)))).join(', ').replace(/, (\w)/g, (m, c) => `, ${c.toLowerCase()}`)}!` }); }
+// A deposit or a withdrawal? Told in a small story, or shown as the coins before and after.
+export const QTEC_BANKING = [['in', 'Mom gets paid, and she puts some of it in the bank.'], ['in', 'Marisela and her dad put her birthday coins in the bank.'], ['in', 'A baker brings the day\'s money to the bank to keep it safe.'], ['in', 'Grandpa hands the bank worker ten coins to keep for him.'], ['out', 'Mom takes money out of the bank to buy shoes.'], ['out', 'Dad needs money for bread, so he gets some from the bank.'], ['out', 'Marisela saved for a kite, and today she takes her coins out.'], ['out', 'The bank worker hands Grandpa ten of his own coins.']];
+function qtecInOut(rng) { const dep = rng() < 0.5; const [ans, no] = dep ? ['A deposit', 'A withdrawal'] : ['A withdrawal', 'A deposit']; const says = { 'A deposit': 'puts money in, and this money', 'A withdrawal': 'takes money out, and this money' };
+  if (rng() < 0.5) { const r = pick(rng, QTEC_BANKING.filter(([d]) => (d === 'in') === dep)); return qtecAsk(rng, { story: r[1], prompt: 'Is this a deposit or a withdrawal?', show: 'bank.here', answer: ans, key: `qtec bank ${QTEC_BANKING.indexOf(r)}`, explain: dep ? 'The money goes in the bank, so it is a deposit.' : 'The money comes out of the bank, so it is a withdrawal.', wrong: [[no, no, `${says[no]} ${dep ? 'goes in.' : 'comes out.'}`]] }); }
+  const a = randInt(rng, 2, 6); const m = randInt(rng, 1, 4); const [was, now] = dep ? [a, a + m] : [a + m, a];
+  return qtecAsk(rng, { story: `First the bank had ${qtecCoins(was)} of Mom's. Now it has ${qtecN(now)}.`, prompt: 'What happened, a deposit or a withdrawal?', show: `safe.${was}+safe.${now}`, answer: ans, key: `qtec bank ${was} ${now}`, explain: `There is ${dep ? 'more' : 'less'} money in the bank now, so it was ${ans.toLowerCase()}.`, wrong: [[no, no, dep ? 'takes money out, and that would leave fewer coins.' : 'puts money in, and that would make more coins.']] }); }
+// How many coins are in the bank now? A wrong number is the coins before, the other way round, or one off.
+function qtecNow(rng) { const dep = rng() < 0.5; const a = randInt(rng, 3, 8); const m = randInt(rng, 1, Math.min(4, a - 1)); const ans = dep ? a + m : a - m; const back = dep ? a - m : a + m;
+  return qtecNumber(rng, ans, [[a, 'is how many were there before.'], [back, dep ? 'is fewer than before, and a deposit puts coins in.' : 'is more than before, and a withdrawal takes coins out.'], [ans + 1, 'is a coin too many. Count again.'], [ans - 1, 'is a coin too few. Count again.']], { story: `The bank has ${qtecCoins(a)} of Mom's. She makes a ${dep ? 'deposit' : 'withdrawal'} of ${qtecN(m)}.`, prompt: 'How many coins are in the bank now?', show: `safe.${a}`, key: `qtec now ${a} ${m}`, explain: `${qtecCap(qtecN(a))} ${dep ? 'and' : 'take away'} ${qtecN(m)} is ${qtecN(ans)}. A ${dep ? 'deposit puts coins in' : 'withdrawal takes coins out'}.` }); }
+// How many more coins does she need? The price, and the jar so far.
+function qtecMore(rng) { const cost = randInt(rng, 4, 10); const need = randInt(rng, 1, Math.min(5, cost - 1)); const have = cost - need; if (have === need) return qtecMore(rng); const t = pick(rng, QTEC_TOYS);
+  const sum = (x) => (have + x === need ? 'is not enough. Count up from the coins in the jar.' : `more would make ${qtecN(have + x)}, and the ${QTEC_THING[t]} costs ${qtecN(cost)}.`);
+  return qtecNumber(rng, need, [[have, 'is how many are in the jar now.'], [cost, 'is the whole price, and some coins are in the jar already.'], [need + 1, sum(need + 1)], [need - 1, sum(need - 1)], [need + 2, sum(need + 2)]], { story: `Marisela is saving for the ${QTEC_THING[t]}.`, prompt: 'How many more coins does she need?', show: `tag.${t}.${cost}+jar.${have}`, key: `qtec more ${cost} ${have}`, explain: `Count up from ${qtecN(have)} to ${qtecN(cost)}. That is ${qtecN(need)} more.` }); }
+
+// Trading and markets. Who will trade? The one who has what Emeric wants, and wants what he has. Each wrong friend has only half of it, or
+// has the same toy he has.
+function qtecTrade(rng) { const [has, wants, x, y] = shuffle(rng, [...QTEC_TOYS]); const T = (t) => `the ${QTEC_THING[t]}`; const [k, l, m] = shuffle(rng, ['b', 'c', 'd']);
+  const half = [[`${wants}.${x}`, `has ${T(wants)}, but wants ${T(x)}, and Emeric has no ${QTEC_THING[x]}.`], [`${y}.${has}`, `wants ${T(has)}, but has no ${QTEC_THING[wants]} to give.`], [`${has}.${wants}`, `has ${T(has)} already, and wants just what Emeric wants.`]]; const r = rng(); const foils = r < 0.6 ? [half[0], half[1]] : r < 0.8 ? [half[0], half[2]] : [half[1], half[2]];
+  return qtecAsk(rng, { story: `Emeric has ${T(has)}, and he wants ${T(wants)}.`, prompt: 'Who will trade with him?', show: `kid.a.${has}.${wants}`, answer: qtecT(`kid.${k}.${wants}.${has}`), key: `qtec trade ${has} ${wants}`, explain: `This friend has ${T(wants)} and wants ${T(has)}, so both of them are glad to trade.`, wrong: foils.map(([t, why], i) => [qtecT(`kid.${[l, m][i]}.${t}`), 'This friend', why]) }); }
+// Which one is a market, and which is not? Any place where people buy and sell.
+export const QTEC_PLACES = { store: 'sells bread', farm: 'sells vegetables', cart: 'sells ice cream', shoes: 'sells shoes', park: 'is a place to play, and nobody sells things there.', library: 'lends books, and people bring them back.', fire: 'is where firefighters work, and nobody shops there.' }; const QTEC_MARKETS = ['store', 'farm', 'cart', 'shoes']; const QTEC_NOT_MARKETS = ['park', 'library', 'fire'];
+function qtecMarket(rng) { const is = rng() < 0.5; const p = pick(rng, is ? QTEC_MARKETS : QTEC_NOT_MARKETS); const foils = qtecSome(rng, is ? QTEC_NOT_MARKETS : QTEC_MARKETS, 2); const N = (x) => qtecCap(QTEC_LISTS.place[x]);
+  return qtecAsk(rng, { prompt: is ? 'Which one is a market?' : 'Which one is not a market?', answer: qtecT(`place.${p}`), key: `qtec market ${p}`, explain: is ? `${N(p)} ${QTEC_PLACES[p]}, and people buy there. So it is a market.` : `${N(p)} ${QTEC_PLACES[p]}`, wrong: foils.map((x) => [qtecT(`place.${x}`), N(x), is ? QTEC_PLACES[x] : `${QTEC_PLACES[x]}, and people come to buy.`]) }); }
+// How many coins are left after he pays? The coins he has, and the price under the toy.
+function qtecLeft(rng) { const price = randInt(rng, 1, 7); const left = randInt(rng, 1, Math.min(5, 10 - price)); const have = price + left; if (price === left) return qtecLeft(rng); const t = pick(rng, QTEC_TOYS);
+  return qtecNumber(rng, left, [[price, 'is the price, and he pays those coins away.'], [have, 'is how many he had before he paid.'], [left + 1, `is a coin too many. He had ${qtecN(have)}, and he paid ${qtecN(price)}.`], [left - 1, `is a coin too few. He had ${qtecN(have)}, and he paid ${qtecN(price)}.`]], { story: `Emeric has ${qtecCoins(have)}, and he buys the ${QTEC_THING[t]}.`, prompt: 'How many coins are left?', show: `coins.${have}+tag.${t}.${price}`, key: `qtec left ${have} ${price}`, explain: `${qtecCap(qtecN(have))} take away ${qtecN(price)} is ${qtecN(left)}.` }); }
+// One big coin is worth five small ones: how much are these worth, or which coins pay the price?
+const QTEC_MIXES = [[1, 1], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3]]; const qtecWorth = ([b, s]) => 5 * b + s;
+function qtecBig(rng) { if (rng() < 0.55) { const [b, s] = pick(rng, QTEC_MIXES); const v = 5 * b + s; const pool = [[b + s, 'counts a big coin as one, and a big coin is worth five.'], [v + 1, 'is a coin too many. Start at the big coin, and count on.'], [v - 1, 'is a coin too few. Start at the big coin, and count on.']]; if (s) pool.push([5 * b, `is ${b === 1 ? 'the big coin' : 'the two big coins'} alone. Add the small ones too.`]); else pool.push([5, 'is one big coin alone, and there are two.']);
+    return qtecNumber(rng, v, pool, { story: 'A big coin is worth five small coins.', prompt: 'How many small coins are these worth?', show: `mix.${b}.${s}`, key: `qtec big ${v}`, explain: `${b === 1 ? 'The big coin is five' : 'Two big coins make ten'}${s ? `, and ${qtecN(s)} more makes ${qtecN(v)}` : ''}.` }); }
+  const m = pick(rng, QTEC_MIXES.slice(0, 5)); const v = qtecWorth(m); const t = pick(rng, QTEC_TOYS); const foils = qtecSome(rng, QTEC_MIXES.filter((x) => qtecWorth(x) !== v && Math.abs(qtecWorth(x) - v) <= 5), 2);
+  return qtecAsk(rng, { story: 'A big coin is worth five small coins.', prompt: `Which coins pay for the ${QTEC_THING[t]}?`, show: `tag.${t}.${v}`, answer: qtecT(`mix.${m.join('.')}`), key: `qtec big ${v}`, explain: `The ${QTEC_THING[t]} costs ${qtecN(v)}, and these coins are worth ${qtecN(v)}.`, wrong: foils.map((x) => [qtecT(`mix.${x.join('.')}`), 'These coins', `are worth ${qtecN(qtecWorth(x))}, and the ${QTEC_THING[t]} costs ${qtecN(v)}.`]) }); }
+// Does he have enough money? One coin short, just enough, or over, asked two ways so each is Yes half the time.
+function qtecEnough(rng) { const enough = rng() < 0.5; const price = randInt(rng, 2, 9); const have = enough ? price + pick(rng, [0, 0, 1, 2]) : price - pick(rng, [1, 1, 2]); if (have < 1 || have > 10) return qtecEnough(rng); const t = pick(rng, QTEC_TOYS); const first = rng() < 0.5; const yes = first === enough;
+  const is = `the price is ${qtecN(price)}, and he has ${qtecN(have)}`; return qtecAsk(rng, { story: `Emeric wants to buy the ${QTEC_THING[t]} with these coins.`, prompt: first ? 'Does he have enough money?' : 'Does he need more money?', show: `coins.${have}+tag.${t}.${price}`, yes, key: `qtec enough ${have} ${price}`, explain: `${yes ? 'Yes' : 'No'}. ${qtecCap(is)}. ${enough ? (have === price ? 'That is just enough.' : 'He can pay, with some left.') : 'He can save more, or choose something else.'}`, why: `would mean he has ${enough ? 'too few' : 'enough'} coins, but ${is}.` }); }
 // Economics and personal finance for the 3 to 5 band (2026-09-29, pass FW), at grade 3. Texas codes are the personal
 // financial literacy strands of the mathematics TEKS for grades 3, 4 and 5 (§111.5(b)(9), §111.6(b)(10), §111.7(b)(10)),
 // read from the published text; the national framework is the CEE Voluntary National Content Standards in Economics.
@@ -34687,77 +34893,27 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  // Economics and personal finance, K to 2 (2026-09-29, pass FV): spoken questions, tapped answers, coins counted where there is counting.
-  'ek-wants': (rng) => {
-    // Full standard, pass KG: every answer is spoken in the lesson, every explanation gives the reason, and a setup line
-    // (the fifth item) carries the situation a question needs.
-    const Q = [['Which one is a need?', ['water', 'a toy', 'candy'], 'water', 'Water is a need. You must have food, water, clothes and a home to live.'],
-      ['Which one is a need?', ['clothes', 'a candy bar', 'a sticker'], 'clothes', 'Clothes are a need, because they keep you warm and safe.'],
-      ['Which one is a want?', ['a new game', 'a home', 'food'], 'a new game', 'A new game is a want. It is nice to have, and you can live without it.'],
-      ['Which comes first, needs or wants?', ['needs', 'wants', 'neither'], 'needs', 'Needs come first, because you must have them to live. Wants wait until there is money left.'],
-      ['Why can nobody have everything?', ['money and time run out before wants do', 'stores close at night', 'wants are bad'], 'money and time run out before wants do', 'Money and time run out before wants do, so everyone has to choose.'],
-      ['What is this called?', ['a choice', 'a gift', 'income'], 'a choice', 'Picking one and letting the other go is a choice. The crayons are what you give up, for now.', 'You have money for one thing, and you pick the ball instead of the crayons.'],
-      ['When you choose one thing, what happens to the other?', ['you give it up', 'you get it too', 'it costs less'], 'you give it up', 'The thing you did not pick is what you give up, for now. Nobody can have everything.'],
-      ['You feel a little sad about the thing you gave up. Is that normal?', ['yes, giving something up is part of choosing', 'no, never', 'only on Tuesdays'], 'yes, giving something up is part of choosing', 'It is normal. Giving something up is part of choosing, and the sad feeling passes.'],
-      ['Which choice is a little of each?', ['one scoop and one cookie', 'three scoops', 'no ice cream and no cookie'], 'one scoop and one cookie', 'Sometimes you can choose a little of each, like one scoop of ice cream and one cookie, instead of two scoops.', 'You have money for two scoops of ice cream.'],
-      ['Is a candy bar a need or a want?', ['a want', 'a need', 'a choice'], 'a want', 'A candy bar is a want. It is nice to have, but your body does not need it to live.'],
-      ['What do we call picking one thing and letting the other go?', ['a choice', 'a gift', 'a need'], 'a choice', 'That is a choice. You pick one, and you let the other go for now.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ek-income': (rng) => {
-    const Q = [['Money you get for doing a job is called what?', ['income', 'a price', 'a gift'], 'income', 'Income is money you earn by working. People pay for work they want done.'],
-      ['Which one earns income?', ['walking a dog', 'a birthday card', 'a nap'], 'walking a dog', 'Walking a dog is a job someone wants done, so the money for it is income.'],
-      ['A baker earns income by doing what?', ['baking bread', 'eating bread', 'buying bread'], 'baking bread', 'Baking bread is the work, and the money people pay for the bread is the baker\'s income.'],
-      ['Grandma gives you money for your birthday. What is that?', ['a gift', 'income', 'a deposit'], 'a gift', 'It is a gift, not income, because you did not work for it.'],
-      ['Why does a job earn income?', ['people pay for work they want done', 'money grows on jobs', 'because it is Monday'], 'people pay for work they want done', 'People pay for work they want done, like a dog walked or bread baked. That is why a job earns income.'],
-      ['Which one is a skill for a job?', ['being on time', 'being sleepy', 'being tall'], 'being on time', 'Being on time, following the steps, doing the job well and being kind are skills.'],
-      ['More skills let you do what?', ['more jobs', 'fewer jobs', 'no jobs'], 'more jobs', 'The more skills you have, the more jobs you can do.'],
-      ['How do skills grow?', ['with practice', 'by sleeping', 'by wishing'], 'with practice', 'Skills grow with practice. Being on time is a skill you can practice every morning.'],
-      ['What are the five coins?', ['income', 'a gift', 'a need'], 'income', 'The coins are income, because Kofi worked for them. Walking the dog was a job the neighbor wanted done.', 'Kofi and his dad walk a neighbor\'s dog every day, and Kofi gets five coins on Friday.'],
-      ['What are the two coins?', ['a gift', 'income', 'a price'], 'a gift', 'The coins are a gift. Kofi did not work for them, so they are not income.', 'An aunt gives Kofi two coins in a birthday card.'],
-      ['Which is a way to earn income?', ['raking leaves', 'getting a birthday card', 'finding a coin'], 'raking leaves', 'Raking leaves is work someone wants done, so the money for it is income.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ek-saving': (rng) => {
-    const r = rng();
-    if (r < 0.3) {
-      const per = randInt(rng, 1, 3); const weeks = randInt(rng, 2, 4); const ans = per * weeks;
-      return { type: 'choice', story: null, prompt: `You save ${per} ${per === 1 ? 'coin' : 'coins'} each week for ${weeks} weeks. How many coins?`, choices: shuffle(rng, [ans, ans + per, per + weeks, ans - 1].filter((v, i, a) => a.indexOf(v) === i && v > 0).slice(0, 3).map(String)), answer: String(ans), explain: `${Array.from({ length: weeks }, () => per).join(' + ')} = **${ans}**. Saving adds up, a little every week.`, visual: null, explainVisual: null };
-    }
-    if (r < 0.55) {
-      const put = randInt(rng, 4, 9); const take = randInt(rng, 1, 3); const ans = put - take;
-      return { type: 'choice', story: null, prompt: `You deposit ${put} coins and withdraw ${take}. How many are in the bank?`, choices: shuffle(rng, [ans, put + take, put, take].filter((v, i, a) => a.indexOf(v) === i).slice(0, 3).map(String)), answer: String(ans), explain: `A deposit puts in and a withdrawal takes out, so ${put} take away ${take} is **${ans}**.`, visual: null, explainVisual: null };
-    }
-    const Q = [['Using money now is called what?', ['spending', 'saving', 'a deposit'], 'spending', 'Spending is using money now. Saving is keeping it for later.'],
-      ['Keeping money for later is called what?', ['saving', 'spending', 'a gift'], 'saving', 'Saving is keeping money for later, so a big thing gets closer.'],
-      ['Putting money into the bank is called what?', ['a deposit', 'a withdrawal', 'a price'], 'a deposit', 'Putting money in is a deposit, and taking it out is a withdrawal.'],
-      ['Taking money out of the bank is called what?', ['a withdrawal', 'a deposit', 'a trade'], 'a withdrawal', 'Taking money out is a withdrawal. Putting it in is a deposit.'],
-      ['A haircut is which kind of thing you buy?', ['a service', 'a good', 'a gift'], 'a service', 'A haircut is a service, a thing someone does for you. Bread and shoes are goods, things you can hold.'],
-      ['Bread is which kind of thing you buy?', ['a good', 'a service', 'a deposit'], 'a good', 'Bread is a good, a thing you can hold. A haircut is a service.'],
-      ['What does a bank do?', ['keeps money safe for lots of people', 'eats coins', 'makes money disappear'], 'keeps money safe for lots of people', 'A bank keeps money safe for lots of people. Putting money in is a deposit.'],
-      ['Spend some, save some, and what?', ['share some', 'hide some', 'lose some'], 'share some', 'Some people also give some money to help others. Spend some, save some, and share some.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ek-trade': (rng) => {
-    const r = rng();
-    if (r < 0.4) {
-      const price = randInt(rng, 2, 6); const have = price + randInt(rng, 1, 4); const ans = have - price;
-      return { type: 'choice', story: `A toy costs ${price} coins and you have ${have}.`, prompt: 'How many coins are left after you buy it?', choices: shuffle(rng, [ans, have + price, price, ans + 1].filter((v, i, a) => a.indexOf(v) === i).slice(0, 3).map(String)), answer: String(ans), explain: `Count out the price. ${have} take away ${price} leaves **${ans}**, and what is left stays yours.`, visual: null, explainVisual: null };
-    }
-    const Q = [['A sticker for a marble is what?', ['a trade', 'income', 'a need'], 'a trade', 'A trade is a swap, a thing for a thing or a thing for money.'],
-      ['When does a trade work?', ['when both people want what the other has', 'when one person grabs', 'when nobody wants anything'], 'when both people want what the other has', 'A trade works when both people want what the other has. Then both are glad after the swap.'],
-      ['Why do most trades use money?', ['everyone takes it', 'it is heavy', 'it is a want'], 'everyone takes it', 'Money is easy to carry and everyone takes it, so you do not need to find someone who wants your sticker.'],
-      ['A place where buyers and sellers meet is called what?', ['a market', 'a bank', 'a gift'], 'a market', 'A market is any place where buyers and sellers meet. A store, a farm stand and a lemonade stand are all markets.'],
-      ['How many coins a thing costs is called what?', ['the price', 'the income', 'the deposit'], 'the price', 'The price is how many coins a thing costs.'],
-      ['A ball costs 8 coins and you have 6. What can you do?', ['save more', 'take it anyway', 'pay 6'], 'save more', 'You cannot buy it yet. Not enough coins means save more, or choose something else.'],
-      ['Is a lemonade stand a market?', ['yes, buyers and sellers meet there', 'no, it is too small', 'only on Fridays'], 'yes, buyers and sellers meet there', 'A lemonade stand is a market, because buyers and sellers meet there.'],
-      ['Why does the trade not work?', ['Diego does not want what Sam has', 'stickers are not for trading', 'it is lunchtime'], 'Diego does not want what Sam has', 'A trade works only when both people want what the other has. That is why people use money, which everyone takes.', 'Sam wants a sticker, but Diego does not want Sam\'s toy car.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Economics for kindergarten (pass QT, engineer EC): twenty banks, five a lesson, each worked out beside the lessons (the qtec block).
+  'ek-give-up': (rng) => qtecGiveUp(rng),
+  'ek-not-enough': (rng) => qtecNotEnough(rng),
+  'ek-both': (rng) => qtecBoth(rng),
+  'ek-each': (rng) => qtecEach(rng),
+  'ek-sort-two': (rng) => qtecSort(rng),
+  'ek-which-earns': (rng) => qtecWhich(rng),
+  'ek-income-or-gift': (rng) => qtecIncomeOrGift(rng),
+  'ek-skill': (rng) => qtecSkill(rng),
+  'ek-around': (rng) => qtecAround(rng),
+  'ek-did-work': (rng) => qtecDid(rng),
+  'ek-use-money': (rng) => qtecUse(rng),
+  'ek-jar-grows': (rng) => qtecGrow(rng),
+  'ek-in-or-out': (rng) => qtecInOut(rng),
+  'ek-bank-now': (rng) => qtecNow(rng),
+  'ek-how-many-more': (rng) => qtecMore(rng),
+  'ek-who-trades': (rng) => qtecTrade(rng),
+  'ek-market': (rng) => qtecMarket(rng),
+  'ek-coins-left': (rng) => qtecLeft(rng),
+  'ek-big-coin': (rng) => qtecBig(rng),
+  'ek-enough': (rng) => qtecEnough(rng),
   // Economics and personal finance, grades 3 to 5 (2026-09-29, pass FW): the money is computed each time; the concepts are said in the lesson first.
   'e3-skills': (rng) => {
     if (rng() < 0.5) {
@@ -64705,6 +64861,8 @@ export function describeChoice(choice, q = null) {
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
+  // The money pictures (pass QT, engineer EC): a thing and its price, a jar of coins, a worker, a gift or a market, said by its name.
+  const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
   // A plant with a part in color, a page of a plant diary, or an animal with a ring around a part (pass QR, engineer S5), as its lesson says it.

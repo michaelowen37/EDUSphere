@@ -6176,6 +6176,84 @@ function WRITINGK_MODULES() { return [
     sources: ['Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i, K.10D.ii and K.10D.iii in part (edit drafts with adult assistance using standard English conventions, including complete sentences, verbs, and singular and plural nouns: taught with sentences heard and pictures; the child\'s own written draft is not checked here)', 'Common Core State Standards for English Language Arts, Kindergarten L.K.1.B and L.K.1.F in part (use frequently occurring nouns and verbs; produce and expand complete sentences in shared language activities: sentences are chosen and built; the ones a child says are said to a grown-up) and L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/: heard and picked; saying them is for a grown-up to hear)'],
     generators: ['quc-who-missing', 'quc-who-finish', 'quc-who-picture', 'quc-who-build', 'quc-who-more', 'quc-who-beat'],
   },
+  // Little words, big jobs (pass QU, engineer C). The one new thing: change one little word and the whole picture changes. Where a thing is (on, in,
+  // by, under), which way it goes (to, from), whose it is (mine, yours, ours, his, hers, theirs), a or an, and words that tell what a thing is like.
+  {
+    id: 'little-words-big-jobs',
+    order: 3,
+    title: 'Little words, big jobs',
+    tagline: 'One little word can change the whole picture',
+    requires: ['words-with-a-job'],
+    requiresWhy: { 'words-with-a-job': 'It uses the words for where things are, which Words with a job teaches.' },
+    lesson: {
+      paragraphs: [
+        'On, in, by, to and from are tiny words, but each one makes a different picture. The frog is on the log is not the same as the frog is in the log.',
+        'Little words also tell whose a thing is. When Tilda says mine, she means her own. When she says yours, she means the person who is listening.',
+      ],
+      keyIdea: 'Change one little word, and the picture changes too.',
+      example: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log', caption: 'The frog is on the log. The frog is in the log.' },
+      pictures: [{ serial: 'P439', alt: 'A frog sitting on a hollow log by a pond, and a second frog peeking out from inside the same log.', step: 0 }],
+      script: [
+        { say: 'The frog is on the log. Now change one little word. The frog is in the log! One tiny word, and the whole picture is different.', show: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log' } },
+        { say: 'The dog is under the table. The dog is by the table. By means right next to it.', show: { kind: 'jot', show: 'at.dog.under.table+at.dog.by.table' } },
+        { say: 'Where is the cat? It is not in the box, and it is not by the box. The cat is on the box.', show: { kind: 'jot', show: 'at.cat.on.box' } },
+        { say: 'Some little words tell which way. The frog jumps to the log. Follow the dots. They end at the log, so that is where the frog will land.', show: { kind: 'jot', show: 'at.frog.to.log' } },
+        { say: 'Now the frog jumps from the log. This time the dots start at the log, and the frog is going away. To and from are opposites!', show: { kind: 'jot', show: 'at.frog.from.log' } },
+        { say: 'Little words can tell whose it is, too. Meet Tilda, with long red hair, and Emmet, with glasses. Listen to them talk.', show: { kind: 'jot', show: 'kid.tilda+kid.emmet' } },
+        { say: 'Tilda says to Emmet, This kite is mine. Whose kite is it? Tilda is talking, so mine means it belongs to Tilda.', show: { kind: 'jot', show: 'mid.kite' } },
+        { say: 'Now Tilda says to Emmet, This hat is yours. Yours is for the one who is listening. So it is a hat for Emmet!', show: { kind: 'jot', show: 'mid.hat' } },
+        { say: 'If Emmet says to Tilda, This drum is ours, it belongs to both of them. And if Emmet says mine, the drum is his. It depends on who is talking!', show: { kind: 'jot', show: 'mid.drum' } },
+        { say: 'You can talk about them, too. A boat that belongs to Emmet is his. A boat that belongs to Tilda is hers. A boat that belongs to both is theirs.', show: { kind: 'jot', show: 'kid.emmet+kid.tilda+kid.both' } },
+        { say: 'Give the ball to Emmet. The short way to say it is, Give it to him. For Tilda, give it to her. For Tilda and Emmet, give it to them.', show: { kind: 'jot', show: 'mid.ball' } },
+        { say: 'Here is a hat for Emmet. It is his hat. Here is one for Tilda. It is her hat. Tilda and Emmet share a book? It is their book.', show: { kind: 'jot', show: 'mid.book' } },
+        { say: 'We say a ball, a hat, a dog, a kite, a cup, a sock. Most words go after a. A tiny word, and you say it all day long!', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
+        { say: 'But some words start with an open sound, and they go after an. An egg, an apple, an ant, an octopus, an umbrella, an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'egg' }, { kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'umbrella' }] } },
+        { say: 'Some words tell what a thing is like. This ball is big and striped. This ball is tiny and spotted.', show: { kind: 'jot', show: 'is.ball.big.striped+is.ball.tiny.spotted' } },
+        { say: 'Which picture shows a tiny wet hat? One hat is wet, but it is big. One hat is tiny, but it is striped. Only one is tiny and wet. Listen for both words!', show: { kind: 'jot', show: 'is.hat.big.wet+is.hat.tiny.striped+is.hat.tiny.wet' } },
+        { say: 'Your turn. Get a box and a toy, like this duck. Put it in the box, on the box and by the box, and tell a grown-up where it is each time. Then ask, whose toy is it?', show: { kind: 'jot', show: 'at.duck.in.box+at.duck.on.box+at.duck.by.box' } },
+      ],
+    },
+    sources: ['Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv, K.10D.v and K.10D.vi in part (edit drafts with adult assistance using standard English conventions, including adjectives, including articles, prepositions, and pronouns, including subjective, objective, and possessive cases: taught by ear and with pictures; the child\'s own written draft is not checked here, the is not taught, and subjective pronouns are in She, he and they)', 'Texas TEKS Social Studies (Adopted 2026) K.7C in part (describe individual ownership using the words mine and yours: heard and picked; the child\'s own describing is for a grown-up to hear)', 'Common Core State Standards for English Language Arts, Kindergarten L.K.1.E in part (use the most frequently occurring prepositions, such as to, from, in, on and by: understood and chosen; out, off, for, of and with are not taught here)'],
+    generators: ['quc-little-where', 'quc-little-place', 'quc-little-whose', 'quc-little-short', 'quc-little-an', 'quc-little-both'],
+  },
+  // Check my sentence (pass QU, engineer C). The one new thing: a writer reads the sentence again, and checks four things, one at a time: a big letter
+  // first, a big letter on every name, a period, and a letter for every sound. Only words the reading lessons taught are printed.
+  {
+    id: 'check-my-sentence',
+    order: 4,
+    title: 'Check my sentence',
+    tagline: 'Four things to look for before you are done',
+    requires: ['words-by-sight', 'spell-a-word'],
+    requiresWhy: { 'words-by-sight': 'You read each sentence yourself, with the little words from Words we know by sight.', 'spell-a-word': 'You find the sound with no letter, as in Spell a word.' },
+    lesson: {
+      paragraphs: [
+        'Writers read their sentences again. They look for a big letter at the start, a big letter on every name, a period at the end, and a letter for every sound.',
+        'It is easier to check one thing at a time. Finding a mistake is not a bad thing. It is the job.',
+      ],
+      keyIdea: 'Read it again, and check four things, one at a time.',
+      example: { kind: 'print', text: 'The cat is wet.', caption: 'A big letter first, and a period at the end.' },
+      pictures: [{ serial: 'P440', alt: 'A boy at a table pointing at his own writing with a pencil while his grandfather looks on, smiling.', step: 0 }],
+      script: [
+        { say: 'This says, The cat is wet. Is it done? A writer reads a sentence again, and checks four things, one at a time.', show: { kind: 'print', text: 'The cat is wet.' } },
+        { say: 'Check one, the start. The cat is wet. The first letter is small in the top line, so the writer makes it big in the bottom line.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'the cat is wet.' }, b: { kind: 'print', text: 'The cat is wet.' } } },
+        { say: 'Check two, names. The hat is from Deb. A name starts with a big letter, even at the end of a sentence. In the top line, a name starts small.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The hat is from deb.' }, b: { kind: 'print', text: 'The hat is from Deb.' } } },
+        { say: 'Gil, Deb, Viv, Sam, Ben, Meg, Max and Kim are all names. Each one starts with a big letter.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Gil Deb Viv Sam' }, b: { kind: 'print', text: 'Ben Meg Max Kim' } } },
+        { say: 'Which one is a name? Pen, map, or Gil? A pen is a thing. A map is a thing. Gil is a name, so it needs a big letter.', show: { kind: 'print', text: 'pen map gil' } },
+        { say: 'When I means me, it is always big. Gil and I have a map. The top line has a small one, so the writer has to fix it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Gil and i have a map.' }, b: { kind: 'print', text: 'Gil and I have a map.' } } },
+        { say: 'Too many big letters is not right either. The cat is wet. Cat is not a name, so it does not need a big letter in the middle.', show: { kind: 'print', text: 'The Cat is wet.' } },
+        { say: 'Check three, the end. My dog can dig. Look at the top line. There is no period! A period is the dot that says, stop here.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'My dog can dig' }, b: { kind: 'print', text: 'My dog can dig.' } } },
+        { say: 'Check four, the sounds. My hat is red. Say red slowly. Rrr, the elephant sound, duh. In the top line, a word is missing a letter!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'My hat is rd.' }, b: { kind: 'print', text: 'My hat is red.' } } },
+        { say: 'This should say, My dog is big. Read one word at a time. My. Dog. Is. Then stop! The last word has no letter for its middle sound. That is the word to fix.', show: { kind: 'print', text: 'My dog is bg.' } },
+        { say: 'Which word fixes it? Bag, bug, or big? Say each one and listen to the middle. We want big, so this one is right, with the igloo sound in the middle.', show: { kind: 'print', text: 'bag bug big' } },
+        { say: 'What is not right yet? The pen is from Viv. The start is big. The name is big. Every sound has a letter. But there is no period!', show: { kind: 'print', text: 'The pen is from Viv' } },
+        { say: 'Which one is all done? We can go to bed. The top line starts small. The bottom line has a big letter, a period, and all its sounds, so it is all done.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'we can go to bed.' }, b: { kind: 'print', text: 'We can go to bed.' } } },
+        { say: 'Everybody has to fix things. People who write books for a job fix their sentences again and again. Finding a mistake means you looked!', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'Your turn, with a grown-up. Draw something you can do, and write about it, like I can run. Then check four things. The start, the names, the end, and the sounds.', show: { kind: 'print', text: 'I can run.' } },
+      ],
+    },
+    sources: ['Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.vii, K.10D.viii and K.10D.ix in part (edit drafts with adult assistance using standard English conventions, including capitalization of the first letter in a sentence and name, punctuation marks at the end of declarative sentences, and correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words: a printed sentence is checked here, with three-letter words for the spelling; the child\'s own draft is for a grown-up to help with)', 'Common Core State Standards for English Language Arts, Kindergarten L.K.2.A, L.K.2.B, L.K.2.C and L.K.2.D in part (capitalize the first word in a sentence and the pronoun I; recognize and name end punctuation, the period only; write a letter or letters for most consonant and short-vowel sounds; spell simple words phonetically: mistakes are found and fixed by tapping, not by writing)'],
+    generators: ['quc-check-what', 'quc-check-done', 'quc-check-big', 'quc-check-name', 'quc-check-word', 'quc-check-fix'],
+  },
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.
@@ -66642,6 +66720,108 @@ Object.assign(GENERATORS, {
     const beat = rng() < 0.5; const yes = qucSome(rng, Object.keys(QUC_BEAT), beat ? 1 : 2); const no = qucSome(rng, QUC_NOBEAT, beat ? 2 : 1); const answer = beat ? yes[0] : no[0];
     return qucAsk(rng, { story: 'Say each word for just one. Then say it for two.', prompt: beat ? 'Which word gets a whole new beat?' : 'Which word gets no new beat?', heard: true, answer, key: `quc beat ${answer}`, explain: beat ? `One ${answer}, two ${QUC_BEAT[answer]}. That is a new beat.` : `One ${answer}, two ${answer}s. One clap, and one clap.`,
       wrong: beat ? no.map((w) => [w, `One ${w}, two ${w}s.`, 'Clap both. Did you clap any more times?']) : yes.map((w) => [w, `One ${w}, two ${QUC_BEAT[w]}.`, 'Clap both. Did you clap one more time?']) });
+  },
+});
+
+// Little words, big jobs. A place said in words, how a wrong picture is told, and whose a thing is when somebody says mine, yours or ours.
+const qucRels = (t) => QUC_WHERE[t]; const qucMoves = (r) => r === 'to' || r === 'from';
+const qucWhereSaid = (w, r, t) => (qucMoves(r) ? `The ${w} jumps ${r} the ${t}.` : `The ${w} is ${r} the ${t}.`);
+const qucWhereWhy = (w, r, t) => (r === 'to' ? [`The dots end at the ${t} there.`, 'Listen again for the little word.'] : r === 'from' ? [`The dots start at the ${t} there.`, 'Listen again for the little word.'] : [`The ${w} is ${r} the ${t} there.`, 'Listen again for the little word.']);
+export const QUC_KIDS = { tilda: 'Tilda', emmet: 'Emmet' };
+export const qucWhose = (speaker, word) => (word === 'ours' ? 'both' : word === 'mine' ? speaker : speaker === 'tilda' ? 'emmet' : 'tilda');
+// The short way to say who: the longer way, the little word for a boy or a man, for a girl or a woman, and for more than one, and what it is said about.
+export const QUC_SHORT = [[(n, t) => `The ${t} belongs to ${n}.`, ['It is his', 'It is hers', 'It is theirs']], [(n, t) => `Give the ${t} to ${n}.`, ['Give it to him', 'Give it to her', 'Give it to them']], [(n, t) => `${n} ${/ and /.test(n) ? 'have' : 'has'} a ${t}.`, ['It is his {t}', 'It is her {t}', 'It is their {t}']]];
+const QUC_ABOUT = ['a boy', 'a girl', 'more than one']; const QUC_SHOW = [['Emmet', 'kid.emmet'], ['Tilda', 'kid.tilda'], ['Tilda and Emmet', 'kid.both']];
+export const QUC_AN = ['egg', 'apple', 'ant', 'octopus', 'umbrella', 'elephant']; export const QUC_A = ['ball', 'hat', 'dog', 'kite', 'cup', 'sock'];
+Object.assign(GENERATORS, {
+  // A sentence heard, and three pictures of the same animal and the same thing: only the little word tells. To is always beside from.
+  'quc-little-where': (rng) => {
+    const w = pick(rng, QUC_WHO); const t = pick(rng, Object.keys(QUC_WHERE)); const r = pick(rng, qucRels(t)); const still = qucRels(t).filter((x) => x !== r && !qucMoves(x));
+    const wrong = qucMoves(r) ? [r === 'to' ? 'from' : 'to', pick(rng, still)] : t !== 'table' && rng() < 0.5 ? [pick(rng, still), pick(rng, ['to', 'from'])] : qucSome(rng, still, 2); const tok = (x) => `jot:at.${w}.${x}.${t}`;
+    return qucAsk(rng, { story: `Listen. ${qucWhereSaid(w, r, t)}`, listen: 'Listen to the sentence.', prompt: 'Which picture goes with the sentence?', answer: tok(r), wrong: wrong.map((x) => [tok(x), ...qucWhereWhy(w, x, t)]), key: `quc where ${r} ${t}`, explain: qucWhereSaid(w, r, t) });
+  },
+  // A picture, and three little words to choose from: where it is, or which way it jumps.
+  'quc-little-place': (rng) => {
+    const w = pick(rng, QUC_WHO); const t = pick(rng, Object.keys(QUC_WHERE)); const r = pick(rng, qucRels(t)); const go = qucMoves(r); const words = go ? ['to', 'from', 'under'] : t === 'table' ? ['on', 'under', 'by'] : ['on', 'in', 'by']; const say = (x) => `${qucCap(x)} the ${t}`;
+    const why = (x) => (go ? { to: `The dots would end at the ${t}.`, from: `The dots would start at the ${t}.`, under: `The ${w} would go beneath the ${t}.` } : { on: `The ${w} would be on top.`, in: `You would see the ${w} inside.`, by: `The ${w} would be right next to it.`, under: `The ${w} would be beneath it.` })[x];
+    return qucAsk(rng, { prompt: go ? `Which way does the ${w} jump?` : `Where is the ${w}?`, heard: true, show: { ...qucJot(`at.${w}.${r}.${t}`), size: 150 }, answer: say(r), wrong: words.filter((x) => x !== r).map((x) => [say(x), `${say(x)}?`, why(x)]), key: `quc place ${r} ${t}`, explain: qucWhereSaid(w, r, t) });
+  },
+  // Tilda or Emmet talks to the other one: whose is it? Mine, yours and ours mean somebody else when somebody else is talking.
+  'quc-little-whose': (rng) => {
+    const s = pick(rng, Object.keys(QUC_KIDS)); const o = s === 'tilda' ? 'emmet' : 'tilda'; const word = pick(rng, ['mine', 'yours', 'ours']); const t = pick(rng, QUC_SHARE); const who = qucWhose(s, word); const S = QUC_KIDS[s]; const O = QUC_KIDS[o];
+    const why = { [s]: [`That is ${S}, who is talking.`, `If it belonged to ${S}, what would ${S} say?`], [o]: [`That is ${O}, who is listening.`, `If it belonged to ${O}, what would ${S} say?`], both: ['That is both of them.', `If they shared it, what would ${S} say?`] };
+    return qucAsk(rng, { story: `${S} says to ${O}, This ${t} is ${word}.`, listen: 'Listen to who is talking.', prompt: `Whose ${t} is it?`, show: { ...qucJot(`mid.${t}`), size: 120 }, answer: `jot:kid.${who}`, wrong: ['tilda', 'emmet', 'both'].filter((x) => x !== who).map((x) => [`jot:kid.${x}`, ...why[x]]), key: `quc whose ${s} ${word}`,
+      explain: word === 'ours' ? `Ours means it belongs to ${S} and to ${O}.` : word === 'mine' ? `${S} is talking, so mine means it belongs to ${S}.` : `${O} is listening, so yours means it belongs to ${O}.` });
+  },
+  // The short way to say who: him, her or them, his, hers or theirs, his, her or their.
+  'quc-little-short': (rng) => {
+    const i = randInt(rng, 0, 2); const f = pick(rng, QUC_SHORT); const t = pick(rng, QUC_SHARE); const [n, show] = QUC_SHOW[i]; const say = f[1].map((x) => x.replace('{t}', t));
+    return qucAsk(rng, { story: f[0](n, t), listen: 'Listen for who it is about.', prompt: 'Which is the short way to say it?', heard: true, show: { ...qucJot(show), size: 110 }, answer: say[i], wrong: [0, 1, 2].filter((x) => x !== i).map((x) => [say[x], 'That one', `is for ${QUC_ABOUT[x]}. Who is it about?`]), key: `quc short ${i} ${QUC_SHORT.indexOf(f)}`, explain: `For ${n}, we say, ${say[i]}.` });
+  },
+  // A or an: three words heard, and which of them goes after a, or after an.
+  'quc-little-an': (rng) => {
+    const an = rng() < 0.5; const [yes, no] = an ? [QUC_AN, QUC_A] : [QUC_A, QUC_AN]; const answer = pick(rng, yes);
+    return qucAsk(rng, { prompt: `Which word goes after ${an ? 'an' : 'a'}?`, heard: true, answer, wrong: qucSome(rng, no, 2).map((w) => [w, `We say ${qucA(w)}.`, an ? 'Listen for an open sound at the start.' : 'It starts with an open sound.']), key: `quc an ${answer}`, explain: `We say ${qucA(answer)}.` });
+  },
+  // A thing two words tell about, and three pictures of it: every wrong one has at least one of the words wrong, and any of the three can be the one.
+  'quc-little-both': (rng) => {
+    const t = pick(rng, QUC_IS); const looks = qucSome(rng, QUC_LOOKS, 2); const three = qucSome(rng, QUC_SIZES.flatMap((z) => looks.map((l) => [z, l])), 3); const [z, l] = three[0]; const tok = ([a, b]) => `jot:is.${t}.${a}.${b}`;
+    return qucAsk(rng, { story: `Look for a ${z} ${l} ${t}.`, listen: 'Listen for both words.', prompt: 'Which picture shows it?', answer: tok(three[0]), wrong: three.slice(1).map(([a, b]) => [tok([a, b]), `That one is ${a} and ${b}.`, 'Listen again for both words.']), key: `quc both ${t} ${z} ${l}`, explain: `It is ${z}, and it is ${l}. Both words fit.` });
+  },
+});
+
+// Check my sentence. Sentences a kindergartner can read: words taught by sight and words of three sounds. Each is written right here, with the one word
+// whose vowel can go missing, what else that word could turn into, and the name in it, if it has one. Every mistake below is made from these rows.
+export const QUC_LINES = [
+  { text: 'The cat is wet.', word: 'wet', near: [] }, { text: 'My dog is big.', word: 'big', near: ['bag', 'bug'] }, { text: 'My hat is red.', word: 'red', near: ['rid', 'rod'] }, { text: 'We can go to bed.', word: 'bed', near: ['bad', 'bud'] },
+  { text: 'The van is hot.', word: 'hot', near: ['hat', 'hit'] }, { text: 'You can get a cup.', word: 'cup', near: ['cap', 'cub'] }, { text: 'She is at the top.', word: 'top', near: ['tap', 'tip'] }, { text: 'I can hug my cat.', word: 'cat', near: ['cut', 'cot'] },
+  { text: 'He has a red pen.', word: 'pen', near: ['pan', 'pin'] }, { text: 'They have a big dog.', word: 'dog', near: ['dig', 'dug'] },
+  { text: 'The hat is from Deb.', word: 'hat', near: ['hit', 'hot'], name: 'Deb' }, { text: 'The pen is from Viv.', word: 'pen', near: ['pan', 'pin'], name: 'Viv' }, { text: 'My dog is Max.', word: 'dog', near: ['dig', 'dug'], name: 'Max' }, { text: 'The bug is on Ben.', word: 'bug', near: ['big', 'bag'], name: 'Ben' },
+  { text: 'We can go to Kim.', word: 'can', near: [], name: 'Kim' }, { text: 'I can get Meg a cup.', word: 'cup', near: ['cap', 'cub'], name: 'Meg' }, { text: 'He and Gil are wet.', word: 'wet', near: [], name: 'Gil' }, { text: 'The map is from Sam.', word: 'map', near: ['mop', 'nap'], name: 'Sam' },
+];
+export const QUC_NAMES = ['Gil', 'Deb', 'Viv', 'Sam', 'Ben', 'Meg', 'Max', 'Kim']; export const QUC_NOTNAMES = ['van', 'pen', 'map', 'hat', 'cup', 'dog', 'cat', 'bed', 'pig', 'bug', 'log', 'net'];
+const qucGap = (w) => w.replace(/[aeiou]/, '');
+// The mistakes a line can have, what is said about each, and the line with it made. mid is a big letter where none belongs.
+export const QUC_SLIPS = {
+  start: ['The first letter is small', (l) => `${l.text[0].toLowerCase()}${l.text.slice(1)}`], name: ['A name starts small', (l) => (l.name ? l.text.replace(l.name, l.name.toLowerCase()) : null)],
+  end: ['There is no period', (l) => l.text.slice(0, -1)], word: ['A word is missing a letter', (l) => l.text.replace(new RegExp(`\\b${l.word}\\b`), qucGap(l.word))], mid: ['A big letter does not belong', (l) => l.text.replace(new RegExp(`\\b${l.word}\\b`), qucCap(l.word))],
+};
+export const qucSlip = (l, s) => QUC_SLIPS[s][1](l);
+const QUC_LOOK = { start: 'Look at the very first letter.', name: 'Look at the name.', end: 'Look at the very end.', word: 'Look for a sound with no letter.', mid: 'Look in the middle.' };
+const qucShould = (l) => ({ story: `This should say, ${l.text}`, listen: 'Listen, and look at this sentence.', unvoiced: 'For the grown-up: read the sentence below aloud the way it should sound.' });
+const qucPrint = (text) => ({ kind: 'print', text }); const qucWords = (s) => s.replace('.', '').split(' ');
+Object.assign(GENERATORS, {
+  // One line with one mistake in it: which of three things is not right yet?
+  'quc-check-what': (rng) => {
+    const l = pick(rng, QUC_LINES); const all = l.name ? ['start', 'name', 'end', 'word'] : ['start', 'end', 'word']; const s = pick(rng, all); const others = qucSome(rng, all.filter((x) => x !== s), 2); const no = { start: 'The first letter is big already.', name: 'The name has a big letter already.', end: 'The period is there, at the end.', word: 'Every sound has its letter.' };
+    return qucAsk(rng, { ...qucShould(l), prompt: 'What is not right yet?', heard: true, show: qucPrint(qucSlip(l, s)), answer: QUC_SLIPS[s][0], wrong: others.map((x) => [QUC_SLIPS[x][0], no[x], 'What else can you check?']), key: `quc what ${l.text}`, explain: `${QUC_SLIPS[s][0]}. Fix it, and the sentence is done.` });
+  },
+  // The same sentence written three ways, two of them with a mistake: which one is all done? At most one of the two is shorter, so length never tells.
+  'quc-check-done': (rng) => {
+    const l = pick(rng, QUC_LINES); const same = ['start', 'mid', ...(l.name ? ['name'] : [])]; const one = pick(rng, same); const two = [one, pick(rng, [...same.filter((s) => s !== one), pick(rng, ['end', 'word'])])]; const say = { start: 'starts with a small letter.', name: 'has a name that starts small.', end: 'has no period.', word: 'has a word with a letter missing.', mid: 'has a big letter that does not belong.' };
+    return qucAsk(rng, { ...qucShould(l), listen: 'Look at each line.', unvoiced: 'For the grown-up: help your child look at each line below.', prompt: 'Which one is all done?', answer: `print:${l.text}`, wrong: two.map((s) => [`print:${qucSlip(l, s)}`, 'That one', `${say[s]} ${QUC_LOOK[s]}`]), key: `quc done ${l.text}`, explain: 'It has its big letters, its period, and all its sounds.' });
+  },
+  // One line, and three of its words: which one needs a big letter? The first word, or the name.
+  'quc-check-big': (rng) => {
+    const s = rng() < 0.55 ? 'name' : 'start'; const l = pick(rng, QUC_LINES.filter((x) => (s === 'name' ? x.name : qucWords(x.text)[0].length > 1))); const line = qucSlip(l, s); const ws = qucWords(line); const first = ws[0]; const answer = s === 'name' ? l.name.toLowerCase() : first;
+    const rest = ws.filter((w) => w !== answer && w.length > 1); const one = s === 'name' ? first : l.name || rest[rest.length - 1]; const wrong = [one, pick(rng, rest.filter((w) => w !== one))];
+    return qucAsk(rng, { ...qucShould(l), prompt: 'Which word needs a big letter?', show: qucPrint(line), answer: `print:${answer}`, key: `quc big ${l.text}`, explain: s === 'name' ? `${l.name} is a name, so it starts with a big letter.` : 'It is the first word, so it starts with a big letter.',
+      wrong: wrong.map((w) => [`print:${w}`, `That says ${w}.`, /^[A-Z]/.test(w) ? 'It has a big letter already.' : 'It is not first, and it is not a name.']) });
+  },
+  // Three words, all written small: which one is a name?
+  'quc-check-name': (rng) => {
+    const n = pick(rng, QUC_NAMES).toLowerCase(); const near = QUC_NOTNAMES.filter((w) => w[1] === n[1]); const one = pick(rng, near.length ? near : QUC_NOTNAMES); const two = pick(rng, QUC_NOTNAMES.filter((w) => w !== one));
+    return qucAsk(rng, { story: 'One of these is a name, and it needs a big letter.', prompt: 'Which one is a name?', answer: `print:${n}`, wrong: [one, two].map((w) => [`print:${w}`, `That says ${w}.`, `Is ${w} what we call a person?`]), key: `quc name ${n}`, explain: `${qucCap(n)} is a name, so it starts with a big letter.` });
+  },
+  // One line with a vowel gone: which word is missing a letter? The others are whole words of the same line.
+  'quc-check-word': (rng) => {
+    const l = pick(rng, QUC_LINES); const line = qucSlip(l, 'word'); const gap = qucGap(l.word); const rest = qucWords(l.text).filter((w) => w !== l.word && w.length > 1); const wrong = shuffle(rng, rest).sort((a, b) => (a.length === 2 ? 0 : 1) - (b.length === 2 ? 0 : 1)).slice(0, 2);
+    return qucAsk(rng, { ...qucShould(l), prompt: 'Which word is missing a letter?', show: qucPrint(line), answer: `print:${gap}`, key: `quc word ${l.text}`, explain: `It should be ${l.word}. It needs a letter for its middle sound.`, wrong: wrong.map((w) => [`print:${w}`, `That says ${w}.`, 'It has all its letters. Read the next word.']) });
+  },
+  // One line with a vowel gone, and the word written with three different vowels: which one fixes it?
+  'quc-check-fix': (rng) => {
+    const l = pick(rng, QUC_LINES.filter((x) => x.near.length)); 
+    return qucAsk(rng, { ...qucShould(l), prompt: 'Which word fixes it?', show: qucPrint(qucSlip(l, 'word')), answer: `print:${l.word}`, key: `quc fix ${l.word}`, explain: `It should be ${l.word}. Now every sound has a letter.`, wrong: l.near.map((w) => [`print:${w}`, `That says ${w}.`, 'Say the sentence again, and listen to every sound of the word.']) });
   },
 });
 

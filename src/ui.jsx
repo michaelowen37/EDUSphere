@@ -2502,6 +2502,15 @@ const ICON_LOOKS = {
   'bat~asleep': ({ dk }) => (
     <g><rect x="8" y="6" width="84" height="9" rx="2" fill="#A9743F" stroke="#6E4A26" strokeWidth="2.6"/><path d="M45 15 L45 23 M42 15 Q45 13 48 15 M55 15 L55 23 M52 15 Q55 13 58 15" fill="none" stroke={dk ? '#E2C9A6' : '#3A2414'} strokeWidth="2.4" strokeLinecap="round"/><path d="M50 22 Q68 24 68 46 Q68 64 50 68 Q32 64 32 46 Q32 24 50 22 Z" fill="#6B5244" stroke={dk ? '#E2C9A6' : '#3A2414'} strokeWidth="2.8" strokeLinejoin="round"/><path d="M50 24 Q42 40 44 64 M50 24 Q58 40 56 64 M36 36 Q42 44 44 56 M64 36 Q58 44 56 56" fill="none" stroke="#8E7262" strokeWidth="1.6" strokeLinecap="round"/><ellipse cx="50" cy="44" rx="6" ry="16" fill="#8B5A2B"/><path d="M41 78 L37 93 L47 84 Z" fill="#8B5A2B" stroke={dk ? '#E2C9A6' : '#3A2414'} strokeWidth="2.4" strokeLinejoin="round"/><path d="M59 78 L63 93 L53 84 Z" fill="#8B5A2B" stroke={dk ? '#E2C9A6' : '#3A2414'} strokeWidth="2.4" strokeLinejoin="round"/><circle cx="50" cy="74" r="12" fill="#8B5A2B" stroke={dk ? '#E2C9A6' : '#3A2414'} strokeWidth="2.8"/><ellipse cx="50" cy="69" rx="6" ry="4.2" fill="#B98A5E"/><ellipse cx="50" cy="70.5" rx="1.8" ry="1.2" fill="#3A2414"/><path d="M42.5 77 Q45 75 47.5 77 M52.5 77 Q55 75 57.5 77" fill="none" stroke="#1A1412" strokeWidth="2" strokeLinecap="round"/></g>
   ),
+  // A hill by itself (pass QR, the first tests): a round green hill on flat land, for the sound lessons that say hill as a word and offer its
+  // picture. The older hill carries a ball, a tree and a house for near and far, which a child could name instead (held since pass NB).
+  'hill~plain': ({ dk }) => (
+    <g>
+      <path d="M8 78 Q22 74 32 52 Q42 28 54 28 Q66 28 74 52 Q82 74 92 78 Z" fill="#8CC27A" stroke={dk ? '#BFE3B0' : '#3E7D52'} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M4 78 L96 78 L96 90 L4 90 Z" fill="#6FAE62" stroke={dk ? '#BFE3B0' : '#3E7D52'} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M44 46 l3 -6 l3 6 M58 58 l3 -6 l3 6 M36 66 l3 -6 l3 6" fill="none" stroke="#3E7D52" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  ),
   // A plain wooden table, seen a little from above (pass NA, the lead's look): Put the beats together says table as a word of its
   // own, beside turtle, and the table drawn for kindergarten's over and under carries a bird on it and a cat under it, which a child
   // could name instead. The door's wood colors, lighter on the dark theme's tiles (round one's screen check: its back legs read 2.10

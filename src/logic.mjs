@@ -10472,7 +10472,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'The tree is living. How do we know? It is tall, and it is green, but a tower can be tall, and a sock can be green. We know because it needs water, and it grows.', show: { kind: 'nature', show: 'tree' } },
         { say: 'The block is not living. How do we know? It is small, and it stays still, but a chick is small, and a tree stays still. We know because it never grows, and it needs no food.', show: { kind: 'nature', show: 'block' } },
         { say: 'You are living too, and so is this chick! You both eat, drink, breathe and grow. You need air every minute, and so does every animal.', show: { kind: 'nature', show: 'child+chick' } },
-        { say: 'An animal has five needs. A bear needs air, water, food, space and shelter.', show: { kind: 'nature', show: 'five.bear.all' } },
+        { say: 'You may know four needs of an animal, air, water, food and shelter. Here is one more, space! A bear needs all five.', show: { kind: 'nature', show: 'five.bear.all' } },
         { say: 'Space is room to move around. A bear walks a long way to find its food, so it needs lots of space. In a tiny pen, it could not do that.', show: { kind: 'nature', show: 'bear.roam' } },
         { say: 'Shelter is a safe place to live, like a den or a hole in the ground. Listen. A cold rain starts to fall, and a rabbit hops down into its hole. What does the hole give the rabbit? Shelter!', show: { kind: 'nature', show: 'need.shelter' } },
         { say: 'Now you try, with your grown-up. Find three things near you. Is each one living, or not living? How do you know?', show: null },

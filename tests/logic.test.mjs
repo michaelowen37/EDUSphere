@@ -18175,8 +18175,8 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
 //  11. Our class book's lines 8 and 9 show Nevin's and Lakshmi's pages, never a face for a page; the lines as they were, planted, caught;
 //  12. Learn it from a book's line 5 and its paragraph say bats are wild animals that we look at and never touch (CDC, Bats and rabies:
 //      "Avoid touching bats."); the line as it was, planted, caught;
-//  13. Living or not living (kindergarten; round one's code read, its SC10) says one way how a fish makes more fish, on line 2, line 3, its
-//      paragraph and its bank's reason: it lays eggs that hatch into baby fish; line 2 and the reason as they were, planted, caught;
+//  13. Living or not living (kindergarten; round one's code read, its SC10) never says that an animal that lays eggs has babies, on any line,
+//      in a paragraph or in a question (its fish, said two ways then, is gone since the lesson's rebuild in pass QR); the old words planted, caught;
 //  14. since round two (R2-F 2) no yes or no row of the eight banks names a story it does not tell or show (the frog's story, this story,
 //      the dog's mud): a row that names one tells it in its setup or shows a drawing; the frog's and the dog's four rows as round two read
 //      them, planted, caught.

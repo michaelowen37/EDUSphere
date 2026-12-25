@@ -41024,7 +41024,7 @@ const qtcetFits = (q) => { const P = q.prompt; const S = q.story || ''; const bo
   if (P === 'Which house fits this place?') { const at = Object.keys(QTCET_LINES).filter((k) => QTCET_LINES[k].test(S)); return at.includes(v[1]) ? by((p) => QTCET_HOUSE[v[1]].includes(p[1])) : null; }
   if (P === 'Does this house fit this place?' || P === 'Do people here need a different house?') return boxes[1] ? yn(QTCET_HOUSE[v[1]].includes(boxes[1][1]) === /^Does/.test(P)) : null;
   if (/^Why /.test(P)) { const r = QTCET_WHY.find(([a]) => a.test(P)); return r ? cs.filter((c) => r[1].test(c)) : null; }
-  if (P === 'Which place is it?') return by((p) => p[0] === 'land' && S.replace('Dashiell reads a postcard. ', '').split(/(?<=\.) /).every((s) => QTCET_LINES[p[1]].test(s)));
+  if (P === 'Which place is it?') return by((p) => p[0] === 'land' && S.replace('Fintan reads a postcard. ', '').split(/(?<=\.) /).every((s) => QTCET_LINES[p[1]].test(s)));
   if (P === 'What is the land like at the star?') { const s = starOf(v); if (!s || !qtcetIn(L.QTCE_LAND.texas.tx, s[1])) return null; const [x, y] = s[1]; return [`atlas:land.${x < 30 ? 'mountains' : y < 35 ? 'plains' : x > 62 && y > 60 ? 'sea' : 'hills'}`]; }
   return null; };
 // What is wrong with one question, or null.

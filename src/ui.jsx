@@ -2270,7 +2270,8 @@ const ICON_LOOKS = {
   // One long string of yarn looping over and under itself every which way, with no ball left.
   'yarn~tangle': ({ dk }) => { const d = 'M6 30 C30 4 62 18 48 44 S10 66 26 82 S70 78 60 52 S24 20 44 14 S92 26 82 48 S36 46 34 62 S62 96 78 80 S88 58 66 62 S14 52 14 40 S70 34 74 20 S96 78 94 92'; return <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke={dk ? '#F0C6E8' : '#5E2A57'} strokeWidth="6.4" /><path d={d} stroke="#B565A7" strokeWidth="3" /></g>; },
   'pumpkin~giant': ({ dk }) => <g><QR6Pumpkin dk={dk} x={42} y={54} k={0.98} />{pp6uiIcon('dog~sit', 62, 60, 0.38)}</g>,
-  'pumpkin~little': ({ dk }) => <g><QR6Pumpkin dk={dk} x={34} y={87} k={0.32} />{pp6uiIcon('dog~sit', 48, 60, 0.38)}</g>,
+  // The little one and its dog fill the box (pass QR's screen read): at the giant's scale they were a few pixels at the foot of an answer tile.
+  'pumpkin~little': ({ dk }) => <g transform="translate(50 50) scale(1.35) translate(-51 -79)"><QR6Pumpkin dk={dk} x={34} y={87} k={0.32} />{pp6uiIcon('dog~sit', 48, 60, 0.38)}</g>,
   // Logs side by side on a river, tied together with rope, flat on top.
   'raft~river': ({ dk }) => { const edge = dk ? '#F0CFA0' : '#5E3D1C'; const wave = dk ? '#8EC5EA' : '#3B78B8'; return <g>{[34, 44, 54, 64].map((y) => <g key={y}><rect x="10" y={y} width="80" height="11" rx="5.5" fill="#B07A43" stroke={edge} strokeWidth="2.4" /><ellipse cx="15.5" cy={y + 5.5} rx="3" ry="4" fill="#E9C793" /></g>)}{[28, 72].map((x) => <path key={x} d={`M${x} 33 V76 M${x + 5} 33 V76`} stroke="#F3E3BE" strokeWidth="3" />)}<path d="M4 84 Q15 78 27 84 T50 84 T73 84 T96 84 M12 93 Q23 87 35 93 T58 93 T81 93" fill="none" stroke={wave} strokeWidth="3.6" strokeLinecap="round" /></g>; },
   // The ground cut away: grass on top, a hole going down, and a prairie dog at home in the room it dug.

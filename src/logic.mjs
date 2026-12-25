@@ -61177,7 +61177,9 @@ Object.assign(GENERATORS, {
     const others = [...start, ...qr3Far(rng, QR3_LAST, 2 - start.length, [end, ...start.map((x) => x[1])]).map((s) => [QR3_LAST_LETTER[s], s])]; const answer = QR3_LAST_LETTER[end];
     return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `Which letter makes the last sound in ${w}?`, printed: 'Which letter makes the last sound in this word?', choices: shuffle(rng, [answer, ...others.map((o) => o[0])]), answer,
       explain: `${capFirst(w)} ends with ${end}, the sound ${answer} makes.`, visual: { ...qr3Show(t), size: 72 }, explainVisual: null,
-      whyNot: Object.fromEntries(others.map(([l, s]) => [l, { name: `The letter ${l}`, why: s === first ? `makes ${s}, the sound at the start of ${w}. Listen to the very end.` : `makes ${s}. Say ${w} slowly, and listen to the very end.` }])), alsoRight: [], ...qr3Keys([w]) };
+      whyNot: Object.fromEntries(others.map(([l, s]) => [l, { name: `The letter ${l}`, why: s === first ? `makes ${s}, the sound at the start of ${w}. Listen to the very end.` : `makes ${s}. Say ${w} slowly, and listen to the very end.`,
+        // On the screen the reason says the word, never which word: a printed bed ends with the very letter still to find.
+        printedWhy: s === first ? `makes ${s}, the sound at the start of the word. Listen to the very end.` : `makes ${s}. Say the word slowly, and listen to the very end.` }])), alsoRight: [], ...qr3Keys([w]) };
   },
   // A word heard and its picture, and its last sound among three sounds to tap and hear, its first sound one of them whenever it can be.
   'sk-last-heard': (rng) => {

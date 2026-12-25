@@ -59,6 +59,7 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'folk',   // since pass OO (engineer EC1): a person, a picture of two people, or a family's food, music, clothes or day, on an answer tile
   'tray', 'tenframe',   // since pass QQ (engineer KC1): a tray of dots, or an empty one, and a ten frame, on an answer tile
   'lay', 'sorted',   // since pass QQ (engineer KC8): two ribbons, two towers, or shapes sorted into trays, on an answer tile
+  'desk',   // since pass QS (engineer T2): Safe and kind online's to Ask, plan, build's private things, works, rules, keys, weather and plans
   'move'];   // since pass ON (engineer E1): a thing still or moving, pushed, pulled or stopped far or close, on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft

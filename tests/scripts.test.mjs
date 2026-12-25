@@ -159,6 +159,9 @@ const PICTURE_NAMES = {
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // Safety, owners, data, keys and design (pass QS, engineer T2: Safe and kind online to Ask, plan, build): a line names every picture it
+  // shows, by the word or two that tell it (qst2Heard).
+  desk: { every: true, unnamed: (h, said) => L.qst2Tokens(h).filter((t) => !L.qst2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qst2Name(t)) },
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).

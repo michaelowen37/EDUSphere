@@ -16501,6 +16501,8 @@ export const COLOR_PAGES = {
   'a-plant-diary': ['D493', 'Four big round flowerpots in a row on a striped windowsill, a tiny two-leaf seedling in the first, a short leafy bean plant in the second, a taller bean plant with open flowers in the third and a bean plant with long pods in the last, a sun outside the window, drawn as an outline to color'],
   // How germs travel's coloring page (pass QS, engineer H1): the things in a classroom a germ can sit on, and what stops it.
   'how-germs-travel': ['D494', 'A classroom table with a big box of tissues with one tissue standing up out of it, a fat marker and a cup beside it, a round trash can with stripes on the floor, a door with a big round doorknob, and a sink with a bottle of soap by the wall, drawn as an outline to color'],
+  // Moving every day's coloring page (pass QS, engineer H2): things to move with. No people.
+  'moving-every-day': ['D495', 'A big striped ball, a jump rope with two handles in a loop on the grass, a small bicycle with a bell and a helmet hanging on it, and a climbing frame with five bars beside a tree, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

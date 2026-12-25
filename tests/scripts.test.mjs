@@ -201,6 +201,8 @@ const PICTURE_NAMES = {
   doit: { every: true, unnamed: (h, said) => L.pp8Tokens(h).filter((t) => !L.pp8Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp8Name(t)) },
   // A food, a body feeling something, moving or resting, a heart or a lunch (pass PP, engineer PC3: Food that helps me grow and Good food and moving
   // every day): a line names every picture it shows by its words (pp9Heard); that what the line says of it is so, the rules test reads (pp9tLesson).
+  // A night, a bedtime, somebody moving, a food or a plate (pass QS, engineer H2: Sleep, Moving every day and My plate), by qsh2Heard.
+  well: { every: true, unnamed: (h, said) => L.qsh2Tokens(h).filter((t) => !L.qsh2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qsh2Name(t)) },
   fuel: { every: true, unnamed: (h, said) => L.pp9Tokens(h).filter((t) => !L.pp9Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp9Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and

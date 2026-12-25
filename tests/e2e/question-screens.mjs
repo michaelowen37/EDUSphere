@@ -2029,7 +2029,8 @@ const ponder = () => page.evaluate(() => {
     reads93.length === 90 && below93.length === 0 && reads93.every((x) => x.drawn > 0 && x.font > 0) && wide93.every((x) => phone93[x.theme + ' ' + x.kind] > 0 && x.drawn >= 1.4 * phone93[x.theme + ' ' + x.kind]) && phones93.every((x) => (PRINTISH.includes(x.kind) ? x.font <= 28 : x.font === 44)) && plantLetter93 === true && plantPrint93 === true && plantRun93 === true && nearLetter93 === true && A101_KINDS.every((k) => plants101[k] === true), { reads93: reads93.map((x) => [x.theme, x.w, x.h, x.kind, x.drawn, x.font, x.next]), below93: below93.map((x) => [x.theme, x.w, x.h, x.mod, x.line]), phone93, plantLetter93, plantPrint93, plantRun93, plants101 });
   // Section 16b (pass NF, EARMARKS A102): every lesson line whose picture is a pair of prints (eight when it was written, and twelve since
   // pass NI's Write your name, whose lines 5, 10, 11 and 13 show a name beside a try or a mix of its letters, and fifteen since pass NP's
-  // Which way we read, whose lines 6, 7 and 9 stack its sentences, the counts the code's: 90 reads at three sizes in both themes),
+  // Which way we read, whose lines 6, 7 and 9 stack its sentences, and thirty-one since pass QR, whose Which way we read and Words we know
+  // by sight stack their lines, the counts the code's: 186 reads at three sizes in both themes),
   // its prints read in the card: each one's font size, its lines (the rects of its text) and whether it is inside its box. The plant sets the shorter prints of Spaces between words'
   // line 7 back to 28 pixels in the page, as each fitted alone drew them at 320, and reads them again, the sizes put back after.
   const PRINT_PAIRS = []; for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) (m.lesson.script || []).forEach((l, i) => { const all = (v) => !!v && (v.kind === 'print' || (v.kind === 'pair' && all(v.a) && all(v.b))); if (l.show && l.show.kind === 'pair' && all(l.show)) PRINT_PAIRS.push([m.id, i + 1]); });
@@ -2044,7 +2045,7 @@ const ponder = () => page.evaluate(() => {
     await ctx.close(); }
   const groupOff = groups.filter((g) => g.r.length < 2 || new Set(g.r.map((x) => x.size)).size !== 1 || g.r.some((x) => x.lines !== 1 || !x.inside));
   ok(`writings a lesson line shows together are drawn at one size, the size the longest needs, each on one line inside its box, at 320 by 568, 375 by 667 and 390 by 844 in both themes (EARMARKS A102, pass NF; ${PRINT_PAIRS.length} lines, ${groups.length} reads; Spaces between words' shorter prints set back to 28 pixels at 320, planted, caught)`,
-    PRINT_PAIRS.length === 15 && groups.length === 90 && groupOff.length === 0 && plantGroup === true, { groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
+    PRINT_PAIRS.length === 31 && groups.length === 186 && groupOff.length === 0 && plantGroup === true, { groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
   // Section 16c (pass NF, round one's lesson read): the lone letter among pictures read in the page, each plant put back after it is read.
   const tileLetterRead = (pg, plant = '') => pg.evaluate((pl) => { const s = document.querySelector('[data-tile-letter]'); const svg = [...document.querySelectorAll('button[data-choice^="icon:"] svg')][0]; const grid = s && s.closest('button') && s.closest('button').parentElement;
     if (!s || !svg || !grid) return null; const was = [s.style.fontSize, grid.style.maxWidth]; if (pl === 'small') s.style.fontSize = '18px'; if (pl === 'big') s.style.fontSize = '90px'; if (pl === 'wide') grid.style.maxWidth = 'none';

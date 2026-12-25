@@ -65,6 +65,10 @@
 // picture hidden until Ready and its buttons numbered after it, as the which-sound kinds' are; its card holds the question, so 26 still
 // ask. Since then every heard card's line after its list is read too, worked out here from the question: each button's sound again where
 // the question shows a letter, each button's answer again where it shows a picture with print.
+// Since pass QR kindergarten's rebuilt Letters lessons join, 109 banks in all: seventeen picture cards (ten until then; the picture that
+// ends with a letter's sound, the two words two letters leave over, and the four sounding out kinds whose answers are pictures) and 44
+// hiding kinds whose card asks the grown-up to read the question after Ready (26 until then; the eighteen are Letter sounds' picture, the two
+// words left over, the vowel's yes or no, the ten sounding out kinds, and Spell a word's and the sight words' four with a part missing).
 // Run: node tests/e2e/make-page.mjs && node tests/e2e/grown-up-card.mjs
 import { createRequire } from 'node:module'; import { execSync } from 'node:child_process';
 const G = execSync('npm root -g').toString().trim(); const { chromium } = createRequire(import.meta.url)(`${G}/playwright`);
@@ -79,8 +83,19 @@ const FRAME = new Set(['a', 'an', 'the', 'is', 'this', 'that', 'these', 'those',
 // by this test's own rule), which names no letter, sound or word to say, so its words are no words the card added either.
 const WORD_KINDS = ['p4-wbs-word', 'rsm-left', 'rsl-left'];   // since pass QR kindergarten's word that two letters leave over too
 const wordSetup = (q) => (WORD_KINDS.includes(q.genId) ? (/^(These two letters are for the first sound and the last sound of a word\.|These two letters start two of the words\.) Now listen to these /.exec(q.story) || [])[1] || '' : '');
-const heardWords = (q) => { const shown = words(q.visual && q.visual.kind === 'letters' ? q.visual.text : ''); const printed = words(L.printedQuestion(q, true).story || '').concat(words(wordSetup(q)));
+// Since pass QR every word or letter the question's own picture prints counts as shown, not only a lone letters picture's: Spell a word shows
+// "f" beside a fan's drawing, and A sight word's missing word shows "it ___ his bed", both the question itself on every device; the word
+// left out (is) and the word to spell (fan) are printed by neither, so they stay words the card added (read below).
+const seenIn = (v) => (!v ? [] : v.kind === 'letters' || v.kind === 'print' ? words(v.text) : v.kind === 'pair' ? [...seenIn(v.a), ...seenIn(v.b)] : []);
+const heardWords = (q) => { const shown = seenIn(q.visual); const printed = words(L.printedQuestion(q, true).story || '').concat(words(wordSetup(q)));
   return [...new Set(words(q.story).filter((x) => !printed.includes(x) && !shown.includes(x) && !FRAME.has(x)))]; };
+// Since pass QR: the words three kinds' reasons say in their own fixed sentence, whatever the question, which the card happens to say too
+// (seeds 1 to 60 read, each reason beside its answers). "The letter f says fff" and the card's "This word says cat"; "still has its first
+// letter, so nothing was taken away" and the card's "Take away its first letter"; "that is not what you hear" (and the question's own
+// "Which line says what you heard?") and the line's own "You are so hot", where all three answers start with you. None of them tells one
+// answer from another. And every reason ends "Have another try.", which is read off first (Spell a word's card says "the letters we have").
+const REASON_TAIL = / Have another try\.$/;
+const REASON_SAYS = { 'qr5-change-letter': ['says'], 'qr5-change-away': ['away', 'first', 'last'], 'qr8-sight-line': ['you'] };
 const flat = (t) => String(t || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
 
 const browser = await chromium.launch();
@@ -160,6 +175,10 @@ const cardContrast = (page) => page.evaluate(() => {
 });
 
 const banks = [...L.GROWN_UP_CARD_BANKS];
+// Since pass QR: the picture's own print is taken from the card's words, never the word a child has to find or spell.
+{ const lost = []; for (let s = 1; s <= 12; s++) { const m = L.generateQuestion('qr8-sight-missing', s); const w = words(m.answer.slice('print:'.length))[0]; if (!FRAME.has(w) && !heardWords(m).includes(w)) lost.push(m.answer);
+    const n = L.generateQuestion('qr8-spell-next', s); if (!heardWords(n).includes((/ is writing (\w+)\./.exec(n.story) || [])[1])) lost.push(n.story); }
+  ok('the word left out of a line and the word to spell stay words the card added, though the picture prints the rest', lost.length === 0, lost.slice(0, 4)); }
 for (const theme of ['light', 'dark']) {
   const page = await openPage(theme); await noVoice(page);
   const faults = { before: [], after: [], numbers: [], again: [], together: [], fold: [], contrast: [], reason: [], ready: [], ells: [], focus: [], row: [], alone: [] }; let ellReasons = 0; let hidden = 0; let asking = 0; let pictureCards = 0;
@@ -168,7 +187,7 @@ for (const theme of ['light', 'dark']) {
     // What the voice would have said that a device with a voice never prints: the words of the whole setup that its printed setup
     // leaves out, less the letter the question shows in its own picture and the words that only frame a sentence (the sound to
     // hear, the word or the name to hear). A which-sound question's own sounds are its choices, read by the numbers check.
-    const added = heardWords(q);
+    const added = heardWords(q); const own = Object.hasOwn(REASON_SAYS, g) ? REASON_SAYS[g] : [];
     const where = `${g} s${seed}`;
     await show(page, g, seed);
     // Before Ready: the card and its words, no answers, no Check answer, Ready above the fold, every word readable.
@@ -205,7 +224,7 @@ for (const theme of ['light', 'dark']) {
     // After Ready a hiding kind shows its picture and its question alone, with no setup line.
     // (The sign word kind prints its setup after Ready, since round one's code read in pass NH: its words name no letter and point at the sign.)
     if (card.hides && (!s.picture === !!q.visual || (s.setup === null ? null : flat(s.setup)) !== (want.story ? flat(want.story) : null))) faults.alone.push({ where, step: 'after Ready', picture: s.picture, setup: s.setup });
-    if (added.some((x) => words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
+    if (added.some((x) => !own.includes(x) && words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
     if (card.sounds && (s.choices.some((c, i) => c.number !== String(i + 1) || c.face !== String(i + 1)) || s.choices.some((c) => card.sounds.includes(c.face)))) faults.numbers.push({ where, faces: s.choices.map((c) => c.face) });
     if (card.sounds && new Set(s.numberTops).size !== 1) faults.row.push({ where, tops: s.numberTops });
     if (s.focused !== `choice:${q.choices[0]}`) faults.focus.push({ where, step: 'after Ready', focused: s.focused });
@@ -226,7 +245,7 @@ for (const theme of ['light', 'dark']) {
     // leaves one), so only there may the reason not print a word the card added; it is always shown. Since pass NI the reason may name the
     // picture tapped (a picture kind's card said the pictures' names), which points at no answer still open.
     const tapped = words(q.whyNot && q.whyNot[wrong] ? q.whyNot[wrong].name : '');
-    if (!s.feedback || (q.choices.length >= 3 && added.some((x) => !tapped.includes(x) && words(s.feedback).includes(x)))) faults.reason.push({ where, feedback: flat(s.feedback), added });
+    if (!s.feedback || (q.choices.length >= 3 && added.some((x) => !tapped.includes(x) && !own.includes(x) && words(flat(s.feedback).replace(REASON_TAIL, '')).includes(x)))) faults.reason.push({ where, feedback: flat(s.feedback), added });
     if (!lonesHeld(s.feedback)) faults.reason.push({ where, lone: s.feedback });
     { const want2 = ellsIn(s.feedback); const got = s.ells.map((e) => e.t); if (want2.length) ellReasons += 1; if (JSON.stringify(got) !== JSON.stringify(want2) || s.ells.some((e) => !e.serif)) faults.ells.push({ where, step: 'reason', want: want2, got: s.ells }); }
     if (s.card) faults.together.push({ where, step: 'after a wrong tap' });
@@ -240,8 +259,8 @@ for (const theme of ['light', 'dark']) {
   ok(`${theme}: Show the words again brings the card back and hides the answers`, faults.again.length === 0, faults.again.slice(0, 3));
   ok(`${theme}: the card and the answers are never on the screen together, before Ready, after it, with the words again or after a wrong tap`, faults.together.length === 0, faults.together.slice(0, 3));
   ok(`${theme}: the card's Ready ends above a 375 by 667 phone's fold on all ${banks.length} banks`, faults.fold.length === 0, faults.fold.slice(0, 3));
-  ok(`${theme}: the ten picture cards (${pictureCards} questions) say under their names to read the question, or the words above the letters, then point to each picture and say its name again (pass NI's round one screen read)`, pictureCards === 20, pictureCards);
-  ok(`${theme}: Ready is the plain button, never the pulsing one, "tap Ready." holds together, the ${asking} cards whose words stop before the question say to read it after Ready (the two letters' word card the words above them), and since pass NS every heard card's line after its list says to say each button's sound, or on the print card its answer, again`, faults.ready.length === 0 && asking === 2 * 26, faults.ready.slice(0, 3));
+  ok(`${theme}: the seventeen picture cards (${pictureCards} questions) say under their names to read the question, or the words above the letters, then point to each picture and say its name again (pass NI's round one screen read)`, pictureCards === 2 * 17, pictureCards);
+  ok(`${theme}: Ready is the plain button, never the pulsing one, "tap Ready." holds together, the ${asking} cards whose words stop before the question say to read it after Ready (the two letters' word card the words above them), and since pass NS every heard card's line after its list says to say each button's sound, or on the print card its answer, again`, faults.ready.length === 0 && asking === 2 * 44, faults.ready.slice(0, 3));
   ok(`${theme}: every run of small l's on the card and in the reason draws in a serif type (${ellReasons} reasons hold one), and no lone capital starts a line of the card's words`, faults.ells.length === 0 && ellReasons >= 2, faults.ells.slice(0, 3));
   ok(`${theme}: Ready hands the focus to the first answer, and Show the words again hands it back to Ready`, faults.focus.length === 0, faults.focus.slice(0, 3));
   ok(`${theme}: a which-sound question's numbered buttons stand in one row`, faults.row.length === 0, faults.row.slice(0, 3));

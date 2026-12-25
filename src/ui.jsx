@@ -924,7 +924,8 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
     // The cup sits small in its box, so beside the bucket a child sees which has more room inside.
     feather: <g><path d="M74 12 C52 18 34 38 30 62 C29 70 27 78 24 86 C36 74 46 68 58 56 C72 42 78 26 74 12 Z" fill="#EEE7D6" stroke={dk ? '#A89A7C' : '#7D6F52'} strokeWidth="2.5" strokeLinejoin="round" /><path d="M24 88 C40 60 56 38 72 16" fill="none" stroke="#8C7D60" strokeWidth="2.5" strokeLinecap="round" /><path d="M44 50 L56 46 M38 62 L50 58 M50 38 L62 34" stroke="#C9BEA4" strokeWidth="2" strokeLinecap="round" /></g>,
     bucket: <g><path d="M14 36 Q50 -6 86 36" fill="none" stroke="#6B706A" strokeWidth="3.5" strokeLinecap="round" /><path d="M16 36 L84 36 L76 90 L24 90 Z" fill="#C9573E" stroke="#8E3A27" strokeWidth="3" strokeLinejoin="round" /><ellipse cx="50" cy="36" rx="34" ry="8" fill="#8EC5EA" stroke="#8E3A27" strokeWidth="2.5" /><path d="M22 58 L78 58" stroke="#E07A62" strokeWidth="3" opacity="0.6" /></g>,
-    teacup: <g><path d="M38 66 L62 66 L60 84 Q59 88 54 88 L46 88 Q41 88 40 84 Z" fill="#4A86C5" stroke="#2F5F91" strokeWidth="2.5" strokeLinejoin="round" /><path d="M61 70 Q70 71 69 77 Q68 82 60 82" fill="none" stroke="#2F5F91" strokeWidth="3" strokeLinecap="round" /><ellipse cx="50" cy="66" rx="12" ry="3" fill="#8EC5EA" stroke="#2F5F91" strokeWidth="1.5" /></g>,
+    // The teacup fills its box as the cup does (pass QR's screen read): it drew at a fifth of the turtle's size beside it.
+    teacup: <g transform="translate(50 50) scale(1.9) translate(-53 -75.5)"><path d="M38 66 L62 66 L60 84 Q59 88 54 88 L46 88 Q41 88 40 84 Z" fill="#4A86C5" stroke={dk ? '#A9C6EA' : '#2F5F91'} strokeWidth="1.8" strokeLinejoin="round" /><path d="M61 70 Q70 71 69 77 Q68 82 60 82" fill="none" stroke={dk ? '#A9C6EA' : '#2F5F91'} strokeWidth="2.2" strokeLinecap="round" /><ellipse cx="50" cy="66" rx="12" ry="3" fill="#8EC5EA" stroke={dk ? '#A9C6EA' : '#2F5F91'} strokeWidth="1.5" /></g>,
     // A star, soil and wind (pass JY): drawn for kindergarten Looking at the world, where the day and night lesson says the stars
     // hide in the day, the plant lesson says soil holds nutrients (specks in a mound, a sprout on top) and the weather lesson
     // says wind is moving air (three swirling lines).
@@ -2272,7 +2273,8 @@ const ICON_LOOKS = {
   // One long string of yarn looping over and under itself every which way, with no ball left.
   'yarn~tangle': ({ dk }) => { const d = 'M6 30 C30 4 62 18 48 44 S10 66 26 82 S70 78 60 52 S24 20 44 14 S92 26 82 48 S36 46 34 62 S62 96 78 80 S88 58 66 62 S14 52 14 40 S70 34 74 20 S96 78 94 92'; return <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke={dk ? '#F0C6E8' : '#5E2A57'} strokeWidth="6.4" /><path d={d} stroke="#B565A7" strokeWidth="3" /></g>; },
   'pumpkin~giant': ({ dk }) => <g><QR6Pumpkin dk={dk} x={42} y={54} k={0.98} />{pp6uiIcon('dog~sit', 62, 60, 0.38)}</g>,
-  'pumpkin~little': ({ dk }) => <g><QR6Pumpkin dk={dk} x={34} y={87} k={0.32} />{pp6uiIcon('dog~sit', 48, 60, 0.38)}</g>,
+  // The little one and its dog fill the box (pass QR's screen read): at the giant's scale they were a few pixels at the foot of an answer tile.
+  'pumpkin~little': ({ dk }) => <g transform="translate(50 50) scale(1.35) translate(-51 -79)"><QR6Pumpkin dk={dk} x={34} y={87} k={0.32} />{pp6uiIcon('dog~sit', 48, 60, 0.38)}</g>,
   // Logs side by side on a river, tied together with rope, flat on top.
   'raft~river': ({ dk }) => { const edge = dk ? '#F0CFA0' : '#5E3D1C'; const wave = dk ? '#8EC5EA' : '#3B78B8'; return <g>{[34, 44, 54, 64].map((y) => <g key={y}><rect x="10" y={y} width="80" height="11" rx="5.5" fill="#B07A43" stroke={edge} strokeWidth="2.4" /><ellipse cx="15.5" cy={y + 5.5} rx="3" ry="4" fill="#E9C793" /></g>)}{[28, 72].map((x) => <path key={x} d={`M${x} 33 V76 M${x + 5} 33 V76`} stroke="#F3E3BE" strokeWidth="3" />)}<path d="M4 84 Q15 78 27 84 T50 84 T73 84 T96 84 M12 93 Q23 87 35 93 T58 93 T81 93" fill="none" stroke={wave} strokeWidth="3.6" strokeLinecap="round" /></g>; },
   // The ground cut away: grass on top, a hole going down, and a prairie dog at home in the room it dug.
@@ -2518,6 +2520,18 @@ const ICON_LOOKS = {
   // own, beside turtle, and the table drawn for kindergarten's over and under carries a bird on it and a cat under it, which a child
   // could name instead. The door's wood colors, lighter on the dark theme's tiles (round one's screen check: its back legs read 2.10
   // to 1 there, and its front legs and apron 2.79 on a right answer's tile).
+  // The belt a child wears (pass QR's screen read), a brown strap in a ring with a gold buckle in front, for the word belt; the plain belt is
+  // the car's seat belt, which the safety lessons show.
+  'belt~waist': ({ dk }) => (
+    <g>
+      <path d="M8 46 Q10 24 50 24 Q90 24 92 46 L92 54 Q88 36 50 36 Q12 36 8 54 Z" fill={dk ? '#BB8247' : '#6B4423'} stroke={dk ? '#D9A66C' : '#4A2E17'} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M8 46 Q14 62 50 62 Q86 62 92 46 L92 62 Q86 80 50 80 Q14 80 8 62 Z" fill="#A5672F" stroke={dk ? '#D9A66C' : '#4A2E17'} strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="73" cy="68" r="2.4" fill="#3A2412" /><circle cx="82" cy="64.5" r="2.4" fill="#3A2412" />
+      <rect x="36" y="56" width="28" height="30" rx="5" fill="none" stroke="#5A3F0C" strokeWidth="8" />
+      <rect x="36" y="56" width="28" height="30" rx="5" fill="none" stroke="#F0C24B" strokeWidth="4.5" />
+      <path d="M38 71 L66 71" stroke="#5A3F0C" strokeWidth="6.5" strokeLinecap="round" /><path d="M38 71 L66 71" stroke="#F0C24B" strokeWidth="3.4" strokeLinecap="round" />
+    </g>
+  ),
   'table~plain': ({ dk }) => (
     <g>
       <rect x="25" y="56" width="6" height="22" fill={dk ? '#B07A43' : '#7E5330'} />
@@ -7662,6 +7676,9 @@ const copyPieceSize = (q) => { const v = q && q.visual; if (!v || v.kind !== 'co
   return q.choices.every((c) => /^(?:item|icon):/.test(String(c))) ? 64 : null; };
 // A pile a child looks into to see how it was sorted (pass QR's screen read) is no picture to match: above its answers it drew 64 pixels, its
 // three things 29 each, too small to tell wood from paper; it draws at 128, and a tray or a use above its answers at 96.
+// A picture to match and its answers are of one kind, a sign-in animal (pic) and an icon counted as one (pass QR's screen read: the fox above a map,
+// a dog and a fan drew twice their size and put Check answer under a short phone's fold).
+const matchesKind = (q) => q.choices.some((c) => { const [kind, name] = String(c).split(':'); return name !== undefined && (kind === q.visual.kind || (['pic', 'icon'].includes(kind) && ['pic', 'icon'].includes(q.visual.kind))); });
 const matchSize = (v, printTiles = false) => (v && v.kind === 'icon' && /^pile~/.test(String(v.name)) ? 128 : v && v.kind === 'icon' && QRS3_CARD_LOOK.test(String(v.name)) ? 96 : v && v.kind === 'icon' && BOOK_PAGE_SHOWN.test(String(v.name)) ? BOOK_PAGE_SIZE : v && v.kind === 'icon' && (printTiles || /^drawing~/.test(String(v.name)) || DRAWN_WORDS[v.name]) ? 84 : MATCH_SIZE[v && v.kind]);
 // The height read is the height a person sees (seenHeight): in a frame taller than the screen (the claude.ai preview runs the app in a
 // page-tall frame), the screen's own height, so the preview on a phone draws the short phone's layout too (round one's code check, pass
@@ -7925,7 +7942,11 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'pair') {
     // A stacked pair (pass MA) puts one group above the other at full width, so a row of shapes and a row of dots at one size
     // line up for counting; a plain pair sits side by side.
-    const stack = !!visual.stack;
+    // A word spelled out letter by letter in four letters or more (f r o g) stacks by itself (pass QR's screen read): beside its picture on a
+    // phone it broke in two, fr over og, in Four sounds in a word and Spell a word. Two or three letters beside a picture keep one line, a little
+    // smaller where the half is narrow (whole): mop broke as m over op in an explanation.
+    const spelled = (v, more) => !!v && v.kind === 'letters' && !v.highlight && !v.line && (more ? /^[a-z_](?: [a-z_]){3,}$/ : /^[a-z_](?: [a-z_]){1,2}$/).test(v.text);
+    const stack = !!visual.stack || spelled(visual.a, true) || spelled(visual.b, true);
     // Two counted groups (dots, or a row of shapes drawn like dots) share one frame as wide as the bigger group, up to five
     // (pass MA), so both draw at one size, a row of shapes sits over its dots, and two small groups draw large enough for a
     // three-year-old to count. Each half is bare: it already sits on the pair's paper, so it adds no paper card of its own (in
@@ -7988,6 +8009,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // with it, and a stacked pair of writing inside it (drawn as a lesson's own, lessonHalf, so its own halves grow by these rules).
     const bigHalf = (v) => wide || (stackedRun && writing(v)) || (upright && (grows(v) || counts(v))) || (stackedRun && nestWriting(v));
     const lessonHalf = (v) => stackedRun && nestWriting(v);
+    const kept = (v) => (!stack && spelled(v, false) ? { ...v, whole: true } : v);
     // A half may carry its step (pass MO): Two steps' "each picture you tap gets a number" shows the fish with a gold 1 and the ball
     // with a 2, as practice will draw them.
     // Each half draws at 85 percent beside its partner. Its drift (motion on) is a transform too, and its last frame took the half's
@@ -8027,7 +8049,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     const rowed = stack && [first, second].some((v) => v && v.kind === 'row');
     // Its rows and the pair itself drop their 6-pixel bands (round one's screen check, pass MX: 36 pixels a pair, so Next stays on a
     // 375 by 667 phone on One cat, two cats' second line and four more lines sit clear of the fold).
-    const tight = (v) => (rowed && v && v.kind === 'row' ? { ...v, tight: true } : v);
+    // And a page of three lines, a print pair inside a print pair (pass QR's screen read): the inner pair drops its band, so the three lines
+    // stand evenly, as on a page, and Which way we read's Check answer stays above a short phone's fold (it ended at 677 of 667).
+    const page = stack && allPrint(visual);
+    const tight = (v) => ((rowed && v && v.kind === 'row') || (page && v && v.kind === 'pair' && v.stack) ? { ...v, tight: true } : v);
     // Two groups of more than five, one above the other (pass QQ's screen read), each take two rows, and with 22 pixels between the groups and
     // 10 between a group's own rows six blocks over seven read as one heap of four rows, so the groups stand farther apart.
     // On a short phone groups given a size of their own keep the old gap: Tap the other group's Check answer has one pixel to spare there.
@@ -8040,7 +8065,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
       return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : full ? '50%' : '46%', ...(full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
     // A pair whose two halves stand on one floor (align: 'end', pass OD's round one screen read: What the book told us's mothers and
     // babies) sets them at the row's foot, so a baby drawn smaller stands beside its mother rather than floating at her middle.
-    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : heaps ? (first && first.size && shortPhone() ? 10 : 28) : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
+    const drawn = <div data-pair="" style={{ padding: rowed || visual.tight ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : heaps ? (first && first.size && shortPhone() ? 10 : 28) : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(kept(poured(grown(peered(tight(oneBeside(first, second)), second)), second)), 0)}{half(kept(poured(grown(peered(tight(oneBeside(second, first)), first)), first)), 1)}</div>;
     // Writings shown together are fitted together (pass NF, EARMARKS A102): a pair whose pictures are all prints, a stacked pair inside it
     // too, is one group (PrintFitGroup), each print fitted to its own room as before and all of them then drawn at the smallest of those
     // sizes, the size the longest needs, so a line that compares writings draws them at one size. Spaces between words' line 7 drew Brown
@@ -8108,11 +8133,19 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // or smaller, never wrapped, so the mark a question asks about stays at its sentence's end; on a tablet it grows as the lesson's letters do.
     if (visual.line) return <p data-line-sentence="" style={{ fontWeight: 700, margin: '6px 0', textAlign: 'center', color: B.green, lineHeight: 1.3 }}><FitText size={visual.grow || lessonGrows ? Math.round(28 * k) : 28} min={14}>{visual.text}</FitText></p>;
     if ((tokens.some((t) => t.length > 1) || /[\d+=-]/.test(visual.text)) && visual.text.replace(/\s/g, '').length > 4 && !visual.highlight) {   // a number sentence of single digits is one line too (pass LB)
-      return <p style={{ fontSize: 28, fontWeight: 700, margin: '6px 0', textAlign: 'center', color: B.green, lineHeight: 1.3, wordBreak: 'break-word' }}>{visual.text}</p>;
+      return <p style={{ fontSize: 28, fontWeight: 700, margin: '6px 0', textAlign: 'center', color: B.green, lineHeight: 1.3, wordBreak: 'break-word', whiteSpace: / {2,}/.test(visual.text) ? 'pre-wrap' : undefined }}>{visual.text}</p>;   // words set apart by a run of spaces stay apart (pass QR: clip   lip drew as clip lip)
     }
     // Each letter swells as it is named, so a child who cannot read still knows which one
     // is being talked about. The pieces are the letters and, as one piece, each run of spaces between them.
     const parts = visual.text.match(/ +|[^ ]/g) || [];
+    // The gap between letters is a space three letters tall that takes no height but caught every tap under it (pass QR's browser runs: a tap on
+    // the middle of Yes, under H   n, did nothing), so it lets taps through.
+    const lettersDrawn = parts.map((ch, i) => (ch[0] === ' '
+      ? <span key={`${animKey}-${i}`} style={{ fontSize: `${ch.length * 100}%`, letterSpacing: 6 * ch.length, lineHeight: 0, verticalAlign: 'middle', pointerEvents: 'none' }}>{' '}</span>
+      : <span key={`${animKey}-${i}`} className={animate ? 'edu-grow' : undefined}
+        style={animate ? { display: 'inline-block', animationDelay: `${parts.slice(0, i).filter((x) => x.trim()).length * 0.75}s` } : undefined}>
+        {ch}
+      </span>));
     // With a highlight, the named part of each word is emphasized as one piece: it turns gold,
     // sits a little larger, and swells together, word by word. The other letters stay quiet.
     if (visual.highlight) {
@@ -8142,12 +8175,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // height of its own (line height 0, set at the middle).
     return (
       <p style={{ fontSize: visual.big ? Math.round(66 * Math.max(1, k)) : visual.grow || lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: visual.big ? 2 : 6, lineHeight: visual.big ? 1.1 : undefined, margin: '6px 0', textAlign: 'center', color: B.green, textWrap: 'balance' }}>
-        {parts.map((ch, i) => (ch[0] === ' '
-          ? <span key={`${animKey}-${i}`} style={{ fontSize: `${ch.length * 100}%`, letterSpacing: 6 * ch.length, lineHeight: 0, verticalAlign: 'middle' }}>{' '}</span>
-          : <span key={`${animKey}-${i}`} className={animate ? 'edu-grow' : undefined}
-            style={animate ? { display: 'inline-block', animationDelay: `${parts.slice(0, i).filter((x) => x.trim()).length * 0.75}s` } : undefined}>
-            {ch}
-          </span>))}
+        {visual.whole ? <FitText size={visual.grow || lessonGrows ? Math.round(44 * k) : 44} min={20}>{lettersDrawn}</FitText> : lettersDrawn}
       </p>
     );
   }
@@ -20934,7 +20962,7 @@ function EduSphereScreens() {
           {shownQ.prompt !== '' && readAlongOver(<p data-question-text="" style={{ fontSize: 20, fontWeight: 600, margin: shortPhone() ? '0 0 10px' : '0 0 14px', textAlign: 'center', textWrap: 'balance', scrollMarginTop: 12 }}>{wholeHyphens(shownQ.prompt)}</p>, lookFor(askedAt[1], C.surface))}
           {/* The question's own picture draws bigger (pass MH, Mikey), except when its answers are pictures of the same kind (a
               turtle to match among animal answers), so the one that is the same never looks a different size from the answer. */}
-          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? pictureScale : (shortPhone() && (ROW_PICTURE_SHORT(q) || WAYS_LIST_SHORT(q))) || 1} /></div>}
+          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && matchesKind(q) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && matchesKind(q))} shrink={shortPictures ? pictureScale : (shortPhone() && (ROW_PICTURE_SHORT(q) || WAYS_LIST_SHORT(q))) || 1} /></div>}
           {q.type === 'choice' && cardUp ? (
             // The grown-up's card stands in the answers' place until Ready (Q91 (a), pass NG; GrownUpCard above). Since round one's reads
             // (pass NG) Ready brings the question back into view when the page was scrolled past it to reach Ready (at 320 by 568 the card

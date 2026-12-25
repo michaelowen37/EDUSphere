@@ -16514,6 +16514,7 @@ export const COLOR_PAGES = {
   'colors-patterns-and-balance': ['D474', 'A girl and her uncle painting a long paper banner spread out on the grass, one big sunflower on the left end and one just as big on the right end, bands of stripes and dots repeating between them, four jars of paint, two brushes, a cat asleep in the sun, a tree and a picket fence behind'],
   'who-and-where-k': ['D520', 'A pig stacking bricks into a low wall in front of a big barn, a hen walking past her on the path, the sun over the barn roof, a fence and four sunflowers beside the barn'],
   'trouble-and-fix-k': ['D521', 'A big pie upside down in a puddle of mud at the edge of a pond, a turtle beside it holding a tray with a whole watermelon on it, a bee over his head, reeds and three lily pads in the pond, flags on a string between two trees'],
+  'find-the-proof': ['D528', 'A zebra and a duck sitting side by side under a big tree, a wide storybook open across their knees, the duck pointing one wing at a page with a picture of a small house, an ant on a leaf looking on, two hills and three flowers behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

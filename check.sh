@@ -12,7 +12,15 @@ fail=0
 # holds the killed run's finished steps and a line naming where it was resumed (resume_from, below). <step> is a step's whole name, its
 # number (13e/13 or 13e), or the start of its name where a number names more than one step (10/13 license). Any other argument is
 # refused before anything runs, since a mistyped --from would start a new run and empty the killed run's record.
-from=''; if [ "${1:-}" = --from ] && [ -n "${2:-}" ] && [ $# = 2 ]; then from=$2; elif [ $# -gt 0 ]; then echo "check.sh takes no argument but --from <step>, to resume a run a restart killed (its header says how); it was given: $*"; exit 2; fi
+# In lanes (pass QR, EARMARKS A301: the whole run took 425 minutes for passes PP and QQ, nearly all of it browser steps that each keep one
+# core of four busy, one after another): ./check.sh --lanes 3 hands every step below to tools/check-lanes.mjs, which reads them from this
+# file and runs each with these helpers, its own command, limit and verdict: steps 2 to 9b in order with the rules test beside them, the
+# test page once, then the browser steps three at a time, longest first, and last, one at a time, the steps that hold real time to a
+# limit (its list says why each). The log gives the steps in this file's order at the end. A lanes run a restart killed is resumed by
+# ./check.sh --lanes 3 --from unfinished, which keeps every finished step wherever it stood, or --from <step>, which runs that step again
+# as well. Without --lanes everything here runs one after another, as before.
+lanes=''; if [ "${1:-}" = --lanes ]; then case "${2:-}" in [1-9]) lanes=$2; shift 2 ;; esac; fi
+from=''; if [ "${1:-}" = --from ] && [ -n "${2:-}" ] && [ $# = 2 ]; then from=$2; elif [ $# -gt 0 ]; then echo "check.sh takes no argument but --from <step>, to resume a run a restart killed, and before it --lanes <1 to 9>, to run steps side by side (its header says how); it was given: $*"; exit 2; fi
 # Each browser step runs under a time limit through run (pass MT). A limit is there to catch a hang, not a slow machine (pass KU's
 # rule), yet twice a limit set from an older, shorter run stopped a passing one: the click-through at 480 seconds in pass KU, and at
 # 720 in pass MT, after 348 of its 354 checks, where its log read like a crash. run names a step stopped at its limit in plain words
@@ -74,7 +82,13 @@ resume_from() { local made='' status=passed began=$SECONDS at at_date kept_faile
   if [ "$rebuild" = 1 ]; then made='the build'; echo "the build made again first, since every step from $skip_to on reads it: ./build.sh"; ./build.sh || { status=failed; failed; }; fi
   if [ "$remake" = 1 ]; then made="${made:+$made and }the test page"; echo "the test page made again first, as step 10 makes it: node tests/e2e/make-page.mjs"; node tests/e2e/make-page.mjs > /dev/null || { status=failed; failed; }; fi
   printf 'resumed\t%s\t%s\t%s\t%s\t%s\t%s\n' "$at" "$at_date" "$skip_to" "$((SECONDS - began))" "$status" "$made" >> "$times_file"; }
-if [ -n "$from" ]; then resume_from "$from" || exit 2; fi
+if [ -n "$from" ] && [ -z "$lanes" ]; then resume_from "$from" || exit 2; fi
+# In lanes (the header's paragraph): the tool runs every step below, or, resuming, those its record lacks, and leaves the record in this
+# file's order; it exits 2 when it refuses, with no step run and the record as it was, and anything else but 0 when a step failed. The run
+# then ends as any run ends.
+if [ -n "$lanes" ]; then
+  node tools/check-lanes.mjs --lanes "$lanes" ${from:+--from "$from"} --script "./$(basename "$0")" --copy "$PWD" --times "$times_file" --slow "$slow_file" --work /tmp/edu_lanes
+  code=$?; [ "$code" = 2 ] && exit 2; [ "$code" = 0 ] || failed; finish; exit; fi
 # The rules test runs in a heap of 4 GB: since pass NR its parts hold more than Node's default of about 2 GB, and pass NR's final run of
 # 1:48 PM on November 17 stopped in this step at 1,043 seconds, out of memory, its last line a PASS line, so the step failed. A machine
 # with less memory to give stops the same way.
@@ -120,6 +134,10 @@ step "3j/13 the usage count by model proves itself" /tmp/edu_um.txt && { run "th
 # (pass KU's rule).
 step "3k/13 the scoreboard proves itself" /tmp/edu_sb.txt && { run "the scoreboard's self-test" 60 node tools/scoreboard.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_sb.txt; grep -q " 0 failed" /tmp/edu_sb.txt || failed; }
 step "3l/13 the Stop hook's check proves itself" /tmp/edu_sh.txt && { run "the Stop hook's self-test" 60 bash tools/stop-check.sh --selftest 2>&1 | tail -1 | tee /tmp/edu_sh.txt; grep -q " 0 failed" /tmp/edu_sh.txt || failed; }
+# check.sh in lanes (tools/check-lanes.mjs, pass QR) proves itself on a made check of short steps, run through this file's own helpers: one
+# fails, one meets its limit, one is killed and resumed. It took 38 seconds in pass QR beside three
+# engineers' work, nearly all of it waiting on its made steps, so its limit is 150, about four times that, to catch a hang (pass KU's rule).
+step "3m/13 check.sh's lanes prove themselves" /tmp/edu_ln.txt && { run "the lanes' self-test" 150 node tools/check-lanes.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_ln.txt; grep -q " 0 failed" /tmp/edu_ln.txt || failed; }
 step "4/13 lesson lines and pictures" /tmp/edu_sc.txt && { node tests/scripts.test.mjs | tail -1 | tee /tmp/edu_sc.txt; grep -q " 0 failed" /tmp/edu_sc.txt || failed; }
 step "5/13 stories" /tmp/edu_st.txt && { node tests/stories.test.mjs | tail -1 | tee /tmp/edu_st.txt; grep -q " 0 failed" /tmp/edu_st.txt || failed; }
 step "5b/11 art ledger" /tmp/edu_le.txt && { node tests/ledger.test.mjs | tail -1 | tee /tmp/edu_le.txt; grep -q " 0 failed" /tmp/edu_le.txt || failed; }

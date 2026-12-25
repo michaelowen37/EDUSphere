@@ -15815,6 +15815,16 @@ export const COLOR_PAGES = {
   'tracing-small-circles': ['D222', 'A farmyard with an apple tree, a duck by a puddle, a goat at the gate and a patchwork quilt hanging on the line'],
   'tracing-small-bumps': ['D223', 'A farm with a pig rolling a ball, an egg in a nest, a fish jumping in the pond, a fence, a barn and a bird'],
   'tracing-small-curls': ['D224', 'A sunny yard where a child plays with a yo-yo, a jar of jam sits on the picnic table, a friend jumps rope and a swing hangs from a tree'],
+  // Pass QR (writer WL): the coloring pages of eight new Letters lessons (Take a beat away's, D447, is engineer L4's). Each shows
+  // things its lesson names, with no letter anywhere on the page.
+  'big-and-small-more': ['D444', 'A boy at a kitchen table turning a cup around, a spoon on the table and a shoe on the floor, a dog asleep under the table and a bed with a post at each end seen through the doorway, drawn as an outline to color'],
+  'letter-sounds-more': ['D445', 'A farmyard with a cow by a gate, a goat, a hen on a log, a jar on a fence post, a kite in the sky, a rabbit beside a wagon and a worm in the grass, drawn as an outline to color'],
+  'letter-sounds-last': ['D446', 'A fox peeking out of a box in a yard, a van parked by the fence, and a quilt on the grass with a yo-yo, a ball of yarn and a toy zebra on it, drawn as an outline to color'],
+  'vowel-sounds-k': ['D448', 'A boy in a knit hat holding a cup at a little cocoa stand with a blank sign, a small hut behind the stand, and a fox and a duck in the snow, drawn as an outline to color'],
+  'trace-small-tall': ['D449', 'A farmyard with a horse, a rabbit and a zebra by a wagon, a kite in the sky and a mitten on the fence, drawn as an outline to color'],
+  'four-sound-words': ['D450', 'A frog on a stone in a pond, a nest in a tree, and a tent on the bank with a flag on top, a lamp and a drum beside it, drawn as an outline to color'],
+  'change-a-letter': ['D451', 'A cat wearing a hat on a rug, a bag with a bug on it beside the cat, a bat flying past the window and a bus going by outside, drawn as an outline to color'],
+  'parts-of-a-book': ['D452', 'A girl and a boy at a table making a paper book with a kite drawn on its front cover, crayons, a pencil and sheets of paper around them, a shelf of books behind them, drawn as an outline to color'],
   // Grade 1 geometry (pass KY, earmark E7 part one).
   'flat-shapes-1': ['D225', 'A child at a craft table gluing a paper house with a tall thin triangle roof, a hexagon window and a rectangle door, with scissors, paper scraps and a glue stick'],
   'drawing-shapes': ['D226', 'A child at a classroom table drawing dot-to-dot shapes on paper, a hexagon, a rhombus and a rectangle, a crayon box, a pencil cup and a window behind'],

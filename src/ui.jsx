@@ -890,8 +890,12 @@ function SavedWorkNote({ text, onDone }) {
   );
 }
 
+// Kindergarten science's piles, rocks, trays, uses and magnets hold more than one small thing each, so on an answer tile they are drawn a little
+// larger than a lone icon, still inside three tiles in a row on a small phone (pass QR, engineer S3; QRS3_ROOMY names them by their looks).
+const QRS3_ROOMY = /^(?:pile~|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
 function IconPic({ name, size = 90, tile = false, grow = null }) {
   const [base, look] = String(name).split('#')[0].split('~');
+  if (tile && look && QRS3_ROOMY.test(name)) size = Math.round(size * 1.28);
   // A unique id for this drawing's clip paths (the people's coats and faces, pass MR), so two of one person on a page never share one.
   const uid = useId().replace(/:/g, '');
   const gold = C.gold; const green = C.green; const grey = '#8A9086'; const blue = '#4A86C5'; const red = '#C9573E'; const brown = '#8B5A2B';
@@ -2062,6 +2066,193 @@ function QR6Cookie({ dk, bites }) { const at = (a, r = 39) => [50 + r * Math.cos
 function QR6Pumpkin({ dk, x, y, k }) { const edge = dk ? '#FFD0A0' : '#8A3F0C'; return <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-3 -29 Q-4 -40 6 -42 L9 -37 Q3 -36 4 -28 Z" fill="#5C8A3A" stroke={dk ? '#BFE0A0' : '#36541F'} strokeWidth={2 / k} /><ellipse cx="0" cy="0" rx="40" ry="30" fill="#E8833A" stroke={edge} strokeWidth={3 / k} />{[13, 27].map((rx) => <ellipse key={rx} cx="0" cy="0" rx={rx} ry="30" fill="none" stroke="#B35A17" strokeWidth={2 / k} />)}</g>; }
 // A picture in a wooden frame, hung on a nail: level, or tipped to one side.
 function QR6Frame({ dk, turn }) { const edge = dk ? '#F0CFA0' : '#5E3D1C'; return <g transform={turn ? 'translate(4 2) scale(0.88)' : undefined}><g transform={`rotate(${turn} 50 14)`}><path d="M24 36 L50 14 L76 36" fill="none" stroke={dk ? '#C9D3CE' : '#5C6770'} strokeWidth="2.4" strokeLinejoin="round" /><rect x="14" y="36" width="72" height="52" rx="2" fill="#B07A43" stroke={edge} strokeWidth="3" /><rect x="22" y="44" width="56" height="36" fill="#CFE7F7" stroke="#5E3D1C" strokeWidth="1.6" /><path d="M23 79 V70 Q36 56 50 68 Q62 58 77 70 V79 Z" fill="#7DB56E" /><circle cx="66" cy="53" r="5" fill="#F2C14E" /></g><circle cx="50" cy="13" r="3.6" fill={dk ? '#C9D3CE' : '#4A5259'} /></g>; }
+// The things of kindergarten's Sorting things (pass QR, engineer S3), each drawn by QRS3Thing from its look's own words: a shape (a ball, a
+// plate, a star, a square, a cup, a spoon, a hat, a boat, a box or a sock), a color, and what it is made of. Each material has a sign a child
+// can see, the one the lesson teaches, so a thing's color and shape never tell it: wood has wavy lines, metal has bright stripes of shine, a red
+// stick shows through glass, paper has folds, and cloth has stitches. QRS3_INKS holds each color's fill, its edge on light ground and its edge
+// on a dark tile.
+const QRS3_INKS = { red: ['#DB6A55', '#8E3A27', '#F6B3A5'], blue: ['#6AA0DA', '#2A5488', '#B4D2F2'], yellow: ['#F4C95D', '#7A5E12', '#F9E2A0'], brown: ['#DDAE72', '#6E4420', '#F0CFA0'], gray: ['#C3CBD0', '#4F5A60', '#E3E9EC'], clear: ['#D6EEF8', '#3F6C82', '#BFE3F2'] };
+const QRS3_SHAPES = {
+  ball: 'M50 12 A38 38 0 1 1 49.9 12 Z', plate: 'M50 10 A40 40 0 1 1 49.9 10 Z', square: 'M14 14 H86 V86 H14 Z',
+  star: 'M50 6 L61.5 36 L94 38 L68.5 58 L77 90 L50 72 L23 90 L31.5 58 L6 38 L38.5 36 Z',
+  cup: 'M20 18 H70 L65 88 H25 Z', spoon: 'M50 4 Q71 6 70 30 Q69 47 55.5 50 L57 92 Q50 98 43 92 L44.5 50 Q31 47 30 30 Q29 6 50 4 Z',
+  hat: 'M6 82 Q8 72 22 70 Q22 18 50 18 Q78 18 78 70 Q92 72 94 82 Q50 92 6 82 Z', paperhat: 'M50 14 L94 82 H6 Z',
+  boat: 'M6 56 L94 56 L76 88 H24 Z', sock: 'M34 8 H66 V50 Q68 58 80 62 Q94 68 88 82 Q84 91 70 91 H46 Q34 90 34 74 Z', box: 'M12 32 L50 16 L88 32 V74 L50 92 L12 74 Z',
+};
+function QRS3Thing({ look, dk, uid }) {
+  const [shape, words] = look.split('~'); const parts = words.split('-'); const stuff = parts[parts.length - 1];
+  const color = parts.length > 1 ? parts[0] : { wood: 'brown', metal: 'gray', glass: 'clear' }[stuff];
+  const [fill, lightEdge, darkEdge] = QRS3_INKS[color]; const edge = dk ? darkEdge : lightEdge; const ink = lightEdge;
+  const d = QRS3_SHAPES[shape === 'hat' && stuff === 'paper' ? 'paperhat' : shape]; const clip = `qrs3${uid}`; const line = { fill: 'none', stroke: ink, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const edged = { stroke: edge, strokeWidth: 3.5, strokeLinejoin: 'round' }; const seeThrough = stuff === 'glass' ? 0.72 : 1;
+  const body = <g>{shape === 'cup' && <path d="M69 34 Q94 32 91 52 Q89 68 66 68" fill="none" stroke={edge} strokeWidth="8" strokeLinecap="round" />}{shape === 'boat' && <path d="M50 8 L78 56 H22 Z" fill={fill} fillOpacity={seeThrough} {...edged} />}<path d={d} fill={fill} fillOpacity={seeThrough} {...edged} /></g>;
+  return <g><clipPath id={clip}><path d={d} />{shape === 'boat' && <path d="M50 8 L78 56 H22 Z" />}</clipPath>
+    {stuff === 'glass' && <path d={d} fill="#F2FAFD" />}{stuff === 'glass' && <path d="M10 95 L92 6" stroke="#C0392B" strokeWidth="6" strokeLinecap="round" />}{body}
+    <g clipPath={`url(#${clip})`}>
+      {stuff === 'wood' && <g {...line} strokeWidth="2.6">{[18, 32, 62, 76, 90].map((y) => <path key={y} d={`M0 ${y} Q25 ${y - 7} 50 ${y} T100 ${y}`} />)}<path d="M0 47 Q30 39 38 45 M62 49 Q80 52 100 46" /><ellipse cx="50" cy="47" rx="8" ry="4.5" /></g>}
+      {stuff === 'metal' && <g><path d="M-4 66 L66 -4 H84 L-4 84 Z" fill="#FFFFFF" opacity="0.85" /><path d="M30 104 L104 30 V38 L38 104 Z" fill="#FFFFFF" opacity="0.7" /><path d="M62 104 L104 62 V76 L76 104 Z" fill={ink} opacity="0.35" /></g>}
+      {stuff === 'glass' && <path d="M26 58 L58 26 M30 72 L46 56" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />}
+      {stuff === 'paper' && <g><path d="M50 0 L100 0 V100 H50 Z" fill={ink} opacity="0.2" /><path d="M50 50 L0 100 H100 Z" fill="#FFFFFF" opacity="0.35" /><path d="M50 0 V100 M50 50 L0 100 M50 50 L100 100" {...line} strokeWidth="2.4" /></g>}
+    </g>
+    {stuff === 'cloth' && <g transform="translate(50 50) scale(0.8) translate(-50 -50)"><path d={d} {...line} strokeWidth="4" strokeDasharray="7 7" strokeLinecap="butt" /></g>}
+    {shape === 'plate' && <circle cx="50" cy="50" r="25" {...line} strokeWidth="2.6" />}
+    {shape === 'box' && <path d="M12 32 L50 48 L88 32 M50 48 V92" {...line} strokeWidth="3" />}
+    {shape === 'hat' && stuff === 'cloth' && <path d="M22 70 Q50 78 78 70" {...line} strokeWidth="3" />}
+    <path d={d} fill="none" {...edged} /></g>;
+}
+// A pile of three things on a tray, the way the lesson sorts them: always paper-light inside, so its things look the same in both themes.
+// QRS3_PILES says what each pile holds, the same three as QRS3_PILE_HAS in logic.mjs, which the rules test compares.
+const QRS3_PILES = {
+  'red': ['star~red-cloth', 'square~red-paper', 'boat~red-wood'],
+  'blue': ['hat~blue-cloth', 'boat~blue-paper', 'ball~blue-wood'],
+  'yellow': ['star~yellow-metal', 'hat~yellow-paper', 'square~yellow-cloth'],
+  'round': ['ball~red-cloth', 'plate~glass', 'ball~yellow-wood'],
+  'star': ['star~blue-paper', 'star~red-wood', 'star~yellow-cloth'],
+  'square': ['square~red-wood', 'square~blue-cloth', 'square~yellow-paper'],
+  'wood': ['spoon~wood', 'boat~red-wood', 'ball~yellow-wood'],
+  'metal': ['spoon~metal', 'star~yellow-metal', 'box~red-metal'],
+  'paper': ['hat~yellow-paper', 'boat~blue-paper', 'square~red-paper'],
+  'glass': ['cup~glass', 'plate~blue-glass', 'star~yellow-glass'],
+  'soft': ['feather', 'sock~red-cloth', 'teddy'],
+  'rough': ['log', 'rock', 'bricks'],
+  'smooth': ['cup~glass', 'spoon~metal', 'apple'],
+  'red-round': ['ball~red-cloth', 'plate~red-paper', 'ball~red-wood'],
+  'blue-star': ['star~blue-paper', 'star~blue-cloth', 'star~blue-wood'],
+  'yellow-square': ['square~yellow-paper', 'square~yellow-cloth', 'square~yellow-wood'],
+  'blue-cloth': ['hat~blue-cloth', 'square~blue-cloth', 'sock~blue-cloth'],
+  'yellow-paper': ['hat~yellow-paper', 'plate~yellow-paper', 'boat~yellow-paper'],
+  'red-wood': ['boat~red-wood', 'box~red-wood', 'ball~red-wood'],
+  'metal-star': ['star~yellow-metal', 'star~metal', 'star~red-metal'],
+};
+function QRS3Pile({ kind, dk, uid }) {
+  const spots = [[5, 6], [49, 6], [27, 49]];
+  return <g><rect x="2" y="2" width="96" height="96" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" />{QRS3_PILES[kind].map((look, i) => (look.includes('~') ? <g key={look} transform={`translate(${spots[i][0]} ${spots[i][1]}) scale(0.46)`}><QRS3Thing look={look} dk={false} uid={`${uid}p${i}`} /></g> : pp6uiIcon(look, spots[i][0] - 1, spots[i][1] - 1, 0.48)))}</g>;
+}
+// The rocks of kindergarten's Looking at rocks (pass QR, engineer S3), each drawn by QRS3Rock from its look's four words: its size, its shape, its
+// color and its texture. A ladybug, always the same size, stands beside every rock, so a picture on a screen still says how big the rock is. A
+// smooth rock has a soft shine, a rough one has cracks and chips, and a speckled one has spots of three colors.
+const QRS3_ROCK_INKS = { gray: ['#A9B0AC', '#4E5652', '#DDE3E0'], brown: ['#BC8C60', '#5E3F22', '#EDD0AC'], white: ['#F6F4EC', '#6B6A60', '#FFFFFF'], speckled: ['#E6D2C8', '#6A4A42', '#F3E2DB'] };
+const QRS3_ROCK_SHAPES = { round: 'M12 60 Q8 28 42 22 Q80 18 88 46 Q94 80 58 84 Q18 86 12 60 Z', flat: 'M4 66 Q8 52 48 50 Q92 50 97 64 Q94 84 52 84 Q8 84 4 66 Z', pointy: 'M8 84 L22 42 L38 52 L56 8 L72 40 L82 36 L94 84 Z' };
+const QRS3_ROCK_MARKS = {
+  round: { smooth: 'M26 46 Q32 34 46 32', rough: 'M30 34 L40 44 L34 56 L44 66 M62 28 L58 42 L70 50 L66 64 M22 64 L30 70 M76 62 L70 74 M50 50 L55 57' },
+  flat: { smooth: 'M20 62 Q32 57 50 57', rough: 'M22 56 L32 64 L28 74 M46 54 L52 66 L46 78 M70 54 L66 66 L76 74 M84 60 L82 70 M12 68 L18 74' },
+  pointy: { smooth: 'M53 28 L45 52 M30 58 L25 70', rough: 'M56 10 L52 34 L62 50 L54 66 L60 82 M24 46 L32 62 L26 76 M80 42 L74 58 L82 72 M42 58 L46 70' },
+};
+const QRS3_LADYBUG = (dk) => <g><circle cx="-6.5" cy="0" r="3.2" fill="#24291F" stroke={dk ? '#E9EEF0' : 'none'} strokeWidth="1" /><ellipse cx="0" cy="0" rx="6.5" ry="5.5" fill="#D9473B" stroke={dk ? '#F6B3A5' : '#7E241B'} strokeWidth="1.4" /><path d="M0 -5.5 V5.5" stroke="#24291F" strokeWidth="1.2" />{[[-3, -1.5], [3, -1.5], [-2.6, 2.4], [2.6, 2.4]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.2" fill="#24291F" />)}</g>;
+function QRS3Rock({ look, dk, piled = false }) {
+  const [size, shape, color, feel] = look.split('-'); const [fill, lightEdge, darkEdge] = QRS3_ROCK_INKS[color]; const d = QRS3_ROCK_SHAPES[shape]; const mark = QRS3_ROCK_MARKS[shape][feel]; const k = size === 'big' ? 1 : piled ? 0.62 : 0.5;
+  const spots = { round: [[30, 60], [44, 46], [58, 66], [70, 44], [74, 64], [46, 74], [56, 32]], flat: [[18, 70], [34, 62], [48, 74], [62, 60], [76, 72], [86, 64]], pointy: [[24, 62], [38, 72], [52, 46], [56, 24], [66, 62], [80, 58], [72, 76]] }[shape];
+  return <g><g transform={size === 'big' ? undefined : piled ? 'translate(19 26) scale(0.62)' : 'translate(20 44) scale(0.5)'}><path d={d} fill={fill} stroke={dk ? darkEdge : lightEdge} strokeWidth={3.5 / k} strokeLinejoin="round" />
+    {color === 'speckled' && spots.map(([x, y], i) => <circle key={x} cx={x} cy={y} r={k === 1 ? 4 : 5} fill={['#B0506B', '#3A3A3A', '#7A5A4C'][i % 3]} />)}
+    {feel === 'smooth' ? <path d={mark} fill="none" stroke={color === 'white' ? '#B9B7A8' : '#FFFFFF'} strokeWidth="7" strokeLinecap="round" opacity="0.9" /> : <path d={mark} fill="none" stroke={lightEdge} strokeWidth={k === 1 ? 2.8 : 4} strokeLinecap="round" strokeLinejoin="round" />}</g>
+    {!piled && <g transform={`translate(${size === 'big' ? 88 : 82} 89)`}>{QRS3_LADYBUG(dk)}</g>}</g>;
+}
+// A pile of three rocks on a tray, light inside in both themes, with one ladybug in the corner of the tray. QRS3_ROCK_PILES holds the same three as QRS3_ROCK_HAS in logic.mjs.
+const QRS3_ROCK_PILES = {
+  'big-rock': ['big-round-gray-smooth', 'big-flat-speckled-rough', 'big-pointy-brown-rough'],
+  'big-ones': ['big-round-brown-rough', 'big-flat-white-smooth', 'big-pointy-gray-rough'],
+  'little-rock': ['little-round-white-rough', 'little-flat-gray-smooth', 'little-pointy-brown-rough'],
+  'little-ones': ['little-round-speckled-smooth', 'little-flat-brown-rough', 'little-pointy-gray-smooth'],
+  'round-rock': ['big-round-white-smooth', 'little-round-gray-rough', 'little-round-brown-smooth'],
+  'round-ones': ['big-round-brown-rough', 'little-round-speckled-smooth', 'big-round-gray-smooth'],
+  'flat-rock': ['big-flat-gray-rough', 'little-flat-speckled-smooth', 'big-flat-brown-smooth'],
+  'flat-ones': ['little-flat-brown-rough', 'big-flat-white-smooth', 'little-flat-gray-smooth'],
+  'pointy-rock': ['big-pointy-brown-rough', 'little-pointy-gray-smooth', 'little-pointy-white-rough'],
+  'pointy-ones': ['big-pointy-white-smooth', 'little-pointy-speckled-rough', 'big-pointy-gray-rough'],
+  'gray-rock': ['big-pointy-gray-rough', 'little-round-gray-smooth', 'little-flat-gray-rough'],
+  'brown-rock': ['big-round-brown-smooth', 'little-pointy-brown-rough', 'little-flat-brown-rough'],
+  'white-rock': ['big-pointy-white-rough', 'little-round-white-smooth', 'big-flat-white-smooth'],
+  'speckled-rock': ['big-flat-speckled-rough', 'little-pointy-speckled-rough', 'little-round-speckled-smooth'],
+  'gray-ones': ['big-flat-gray-smooth', 'little-pointy-gray-rough', 'big-round-gray-smooth'],
+  'brown-ones': ['big-flat-brown-smooth', 'little-round-brown-smooth', 'big-pointy-brown-rough'],
+  'white-ones': ['little-flat-white-smooth', 'big-pointy-white-smooth', 'little-round-white-rough'],
+  'speckled-ones': ['big-round-speckled-smooth', 'little-flat-speckled-smooth', 'big-pointy-speckled-rough'],
+  'smooth-rock': ['big-round-white-smooth', 'little-flat-gray-smooth', 'little-round-brown-smooth'],
+  'smooth-ones': ['big-flat-brown-smooth', 'little-round-gray-smooth', 'little-flat-speckled-smooth'],
+  'rough-rock': ['big-pointy-gray-rough', 'little-flat-brown-rough', 'little-round-white-rough'],
+  'rough-ones': ['big-flat-speckled-rough', 'little-pointy-gray-rough', 'big-round-brown-rough'],
+};
+function QRS3RockPile({ kind, dk }) {
+  const spots = [[4, 5], [50, 5], [27, 49]];
+  return <g><rect x="2" y="2" width="96" height="96" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" />{QRS3_ROCK_PILES[kind].map((look, i) => <g key={look} transform={`translate(${spots[i][0]} ${spots[i][1]}) scale(0.46)`}><QRS3Rock look={look} dk={false} piled /></g>)}<g transform="translate(20 85)">{QRS3_LADYBUG(false)}</g></g>;
+}
+// What people use from the Earth (pass QR, engineer S3; Using rocks, soil and water). QRS3Earth draws the six things on one kind of tray, so only
+// what lies on it tells them apart: big rocks, gravel, soil, clay with finger dents, sand and water. QRS3Use draws a use as a small picture on
+// one kind of card: a wall, a step, a driveway, a road, a garden, a field, bricks, a pot, a bowl, a sandcastle, a glass, a window, and five
+// ways to use water. Both are paper-light inside in both themes, so their drawings use one set of colors.
+const QRS3_STONE = { fill: '#A9B0AC', stroke: '#4E5652', strokeWidth: 3, strokeLinejoin: 'round' }; const QRS3_INK = { fill: 'none', stroke: '#4A3B2C', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' };
+const QRS3_DOTS = (list, r, fill) => list.map(([x, y]) => <circle key={`${x}.${y}`} cx={x} cy={y} r={r} fill={fill} />);
+const QRS3_EARTH_ART = {
+  rocks: <g {...QRS3_STONE}><path d="M14 72 L18 50 L36 44 L48 56 L46 74 Z" /><path d="M46 74 L50 52 L68 44 L86 56 L86 74 Z" fill="#C5CAC2" /><path d="M32 46 L40 24 L60 20 L70 40 L52 54 L46 52 Z" fill="#8E9690" /></g>,
+  gravel: <g fill="#B7BDB8" stroke="#4E5652" strokeWidth="2">{[[20, 70], [31, 72], [42, 70], [53, 72], [64, 70], [75, 72], [26, 61], [37, 60], [48, 62], [59, 60], [70, 62], [32, 51], [43, 50], [54, 52], [65, 51], [39, 41], [50, 40], [59, 43], [48, 31]].map(([x, y], i) => <path key={x + y} d={`M${x - 5} ${y + 3} L${x - 3} ${y - 4} L${x + 3} ${y - 5} L${x + 6} ${y + 1} L${x + 2} ${y + 5} Z`} fill={['#B7BDB8', '#8E9690', '#D5D9D2'][i % 3]} />)}</g>,
+  soil: <g><path d="M12 76 Q20 58 30 54 Q38 34 52 36 Q66 36 72 54 Q84 60 88 76 Z" fill="#6B4527" stroke="#3E2613" strokeWidth="3" strokeLinejoin="round" />{QRS3_DOTS([[30, 66], [44, 50], [58, 48], [52, 64], [68, 66], [76, 72], [38, 72]], 2.6, '#A87B4F')}{QRS3_DOTS([[36, 60], [50, 56], [64, 58], [24, 72], [60, 72]], 2.6, '#3E2613')}<path d="M44 68 Q50 62 56 68 T68 66" fill="none" stroke="#D98C86" strokeWidth="4" strokeLinecap="round" /></g>,
+  clay: <g><path d="M18 74 Q12 50 30 42 Q38 28 54 34 Q76 32 80 50 Q90 66 82 76 Z" fill="#C4714A" stroke="#6E3318" strokeWidth="3" strokeLinejoin="round" /><g fill="#9C5230"><ellipse cx="38" cy="50" rx="6" ry="8" transform="rotate(20 38 50)" /><ellipse cx="54" cy="47" rx="6" ry="8" /><ellipse cx="69" cy="53" rx="6" ry="8" transform="rotate(-20 69 53)" /></g><path d="M28 66 Q48 60 72 68" fill="none" stroke="#E39B78" strokeWidth="4" strokeLinecap="round" /></g>,
+  sand: <g><path d="M10 76 Q34 62 50 32 Q66 62 90 76 Z" fill="#EBCB85" stroke="#7D6124" strokeWidth="3" strokeLinejoin="round" />{QRS3_DOTS([[50, 44], [44, 54], [54, 56], [38, 64], [48, 66], [60, 66], [28, 71], [40, 72], [54, 73], [68, 71], [76, 73]], 1.5, '#8F6F2B')}</g>,
+  water: <g><path d="M8 52 Q18 46 29 52 T50 52 T71 52 T92 52 V80 H8 Z" fill="#7DB9E6" stroke="#2A5488" strokeWidth="3" strokeLinejoin="round" /><path d="M22 64 Q29 59 36 64 M52 68 Q60 62 68 68" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" /></g>,
+};
+function QRS3Earth({ kind, dk }) {
+  return <g><rect x="2" y="4" width="96" height="92" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" /><clipPath id={`qrs3tub${kind}`}><rect x="10" y="10" width="80" height="78" /></clipPath><g clipPath={`url(#qrs3tub${kind})`}>{QRS3_EARTH_ART[kind]}</g><path d="M8 66 H92 L88 84 Q87 88 82 88 H18 Q13 88 12 84 Z" fill="#8FB59A" stroke="#33553F" strokeWidth="3" strokeLinejoin="round" /></g>;
+}
+const QRS3_WATER_TAP = <g><path d="M30 8 V22 H52 Q60 22 60 32" fill="none" stroke="#5C6770" strokeWidth="9" strokeLinejoin="round" /><path d="M20 10 H40" stroke="#5C6770" strokeWidth="6" strokeLinecap="round" /></g>;
+const QRS3_USE_ART = {
+  wall: <g {...QRS3_STONE}>{[[10, 66, 26], [38, 66, 22], [62, 66, 28], [16, 48, 24], [42, 48, 28], [72, 48, 16], [12, 30, 30], [44, 30, 20], [66, 30, 22]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height="16" rx="6" fill={['#A9B0AC', '#C5CAC2', '#8E9690'][i % 3]} />)}<path d="M4 84 H96" stroke="#4F7A3A" strokeWidth="5" /></g>,
+  step: <g><rect x="28" y="8" width="44" height="54" rx="2" fill="#A9743F" stroke="#4A2F16" strokeWidth="3" /><circle cx="63" cy="38" r="3.4" fill="#F2C14E" /><path d="M14 66 Q16 60 24 60 H78 Q86 61 87 68 L84 78 H18 Z" {...QRS3_STONE} fill="#C5CAC2" /><path d="M30 68 L42 71 M56 66 L70 70" fill="none" stroke="#4E5652" strokeWidth="2.4" /><path d="M4 82 H96" stroke="#4F7A3A" strokeWidth="6" /></g>,
+  driveway: <g><rect x="8" y="10" width="84" height="80" fill="#A8CF8A" /><path d="M34 46 L66 46 L88 90 L12 90 Z" fill="#CDD1CB" stroke="#4E5652" strokeWidth="2.6" />{QRS3_DOTS([[40, 54], [52, 56], [62, 54], [34, 66], [46, 68], [58, 66], [68, 68], [28, 80], [40, 80], [52, 82], [64, 79], [76, 82]], 3.4, '#7C847E')}{QRS3_DOTS([[46, 61], [57, 60], [40, 73], [52, 75], [64, 73], [34, 84], [58, 86], [70, 86]], 2.8, '#4E5652')}<path d="M26 32 L50 13 L74 32 Z" fill="#B5533C" stroke="#5E2416" strokeWidth="2.6" strokeLinejoin="round" /><rect x="32" y="32" width="36" height="15" fill="#F4E3C1" stroke="#5E4A26" strokeWidth="2.6" /></g>,
+  road: <g><path d="M8 28 H92 V46 H8 Z" fill="#3F4650" stroke="#24291F" strokeWidth="2.6" /><path d="M14 37 H28 M40 37 H56 M68 37 H84" stroke="#F7D774" strokeWidth="4" /><rect x="8" y="46" width="84" height="28" fill="#D5D9D2" stroke="#4E5652" strokeWidth="2.6" />{[[16, 54], [27, 60], [38, 53], [49, 61], [60, 54], [71, 60], [82, 54], [18, 67], [38, 68], [60, 68], [80, 68]].map(([x, y]) => <path key={x + y} d={`M${x - 5} ${y + 3} L${x - 2} ${y - 4} L${x + 5} ${y - 2} L${x + 3} ${y + 4} Z`} fill="#8E9690" stroke="#4E5652" strokeWidth="1.8" />)}<rect x="8" y="74" width="84" height="14" fill="#8A5E38" stroke="#3E2613" strokeWidth="2.6" /><path d="M34 26 L38 17 H54 L60 26 Z" fill="#6AA0DA" stroke="#2A5488" strokeWidth="2.4" /><rect x="28" y="20" width="38" height="8" rx="3" fill="#D9473B" stroke="#7E241B" strokeWidth="2.4" />{QRS3_DOTS([[36, 28], [58, 28]], 4, '#24291F')}</g>,
+  garden: <g><rect x="8" y="48" width="84" height="40" fill="#6B4527" stroke="#3E2613" strokeWidth="2.6" />{[24, 50, 76].map((x) => <g key={x}><path d={`M${x - 7} 50 H${x + 7} L${x} 80 Z`} fill="#EE8A3A" stroke="#8A4412" strokeWidth="2.6" strokeLinejoin="round" /><path d={`M${x} 49 Q${x - 14} 36 ${x - 10} 20 M${x} 49 V16 M${x} 49 Q${x + 14} 36 ${x + 10} 20`} fill="none" stroke="#3F7A34" strokeWidth="4.5" strokeLinecap="round" /></g>)}</g>,
+  field: <g><rect x="8" y="66" width="84" height="22" fill="#6B4527" stroke="#3E2613" strokeWidth="2.6" />{[22, 42, 62, 80].map((x) => <g key={x}><path d={`M${x} 68 V16`} stroke="#3F7A34" strokeWidth="4.5" strokeLinecap="round" /><path d={`M${x} 60 Q${x - 12} 52 ${x - 9} 40 M${x} 54 Q${x + 12} 46 ${x + 9} 34`} fill="none" stroke="#3F7A34" strokeWidth="4" strokeLinecap="round" /><ellipse cx={x + 1} cy="30" rx="4.5" ry="10" fill="#F2C14E" stroke="#7A5E12" strokeWidth="2.4" /></g>)}</g>,
+  bricks: <g fill="#CB5F45" stroke="#6E2A18" strokeWidth="3">{[[10, 68, 38], [50, 68, 38], [22, 50, 26], [50, 50, 30], [10, 32, 38], [50, 32, 38]].map(([x, y, w]) => <rect key={x + y} x={x} y={y} width={w} height="16" rx="2" />)}</g>,
+  pot: <g><path d="M24 34 H76 L68 86 H32 Z" fill="#CB7A50" stroke="#6E3318" strokeWidth="3" strokeLinejoin="round" /><rect x="18" y="22" width="64" height="15" rx="4" fill="#D98C63" stroke="#6E3318" strokeWidth="3" /><path d="M36 46 L40 76" stroke="#EDB395" strokeWidth="5" strokeLinecap="round" /></g>,
+  bowl: <g><path d="M10 38 H90 Q86 78 58 80 H42 Q14 78 10 38 Z" fill="#CB7A50" stroke="#6E3318" strokeWidth="3" strokeLinejoin="round" /><ellipse cx="50" cy="38" rx="40" ry="10" fill="#9C5230" stroke="#6E3318" strokeWidth="3" /><path d="M18 54 Q50 66 82 54" fill="none" stroke="#F6E3CF" strokeWidth="4" strokeDasharray="8 6" /></g>,
+  castle: <g><path d="M8 86 Q50 74 92 86 Z" fill="#EBCB85" stroke="#7D6124" strokeWidth="3" /><path d="M16 82 V40 H22 V46 H28 V40 H34 V54 H40 V34 H46 V40 H54 V34 H60 V54 H66 V40 H72 V46 H78 V40 H84 V82 Z" fill="#EBCB85" stroke="#7D6124" strokeWidth="3" strokeLinejoin="round" /><path d="M43 82 V70 Q50 60 57 70 V82 Z" fill="#8F6F2B" /><path d="M50 34 V14 L64 20 L50 26" fill="#D9473B" stroke="#7E241B" strokeWidth="2.6" strokeLinejoin="round" />{QRS3_DOTS([[25, 58], [30, 70], [70, 60], [75, 72], [50, 50], [22, 74], [64, 72]], 1.8, '#8F6F2B')}</g>,
+  glass: <g><path d="M28 14 H72 L66 86 H34 Z" fill="#D6EEF8" stroke="#3F6C82" strokeWidth="3.5" strokeLinejoin="round" /><path d="M38 24 L42 70" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" /></g>,
+  window: <g><rect x="16" y="12" width="68" height="74" fill="#CFEAF7" stroke="#6E4420" strokeWidth="7" /><path d="M50 12 V86 M16 49 H84" stroke="#6E4420" strokeWidth="5" /><path d="M26 34 L38 22 M60 72 L74 58" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" /></g>,
+  drink: <g>{QRS3_WATER_TAP}<path d="M60 36 V60" stroke="#5B9BD5" strokeWidth="7" /><path d="M42 48 H78 L73 88 H47 Z" fill="#E8F5FB" stroke="#3F6C82" strokeWidth="3" strokeLinejoin="round" /><path d="M45 66 H75.5 L73 87 H47.5 Z" fill="#7DB9E6" /></g>,
+  wash: <g>{QRS3_WATER_TAP}<path d="M60 36 V56" stroke="#5B9BD5" strokeWidth="9" /><path d="M10 60 Q34 50 58 58 Q74 58 82 64 Q74 74 54 72 Q30 78 10 76 Z" fill="#C68B5E" stroke="#5E3A1C" strokeWidth="3" strokeLinejoin="round" /><path d="M40 62 Q56 60 70 65" fill="none" stroke="#5E3A1C" strokeWidth="2.4" /><g fill="#FFFFFF" stroke="#5B9BD5" strokeWidth="2">{[[36, 54, 6], [48, 50, 5], [76, 58, 5], [28, 64, 5]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}</g><path d="M50 80 V88 M62 78 V88 M74 74 V84" stroke="#5B9BD5" strokeWidth="4" strokeLinecap="round" /></g>,
+  cook: <g><path d="M16 46 H84 V74 Q84 82 76 82 H24 Q16 82 16 74 Z" fill="#9AA6AE" stroke="#3E474D" strokeWidth="3" /><path d="M16 54 H6 M84 54 H94" stroke="#3E474D" strokeWidth="6" strokeLinecap="round" /><ellipse cx="50" cy="46" rx="34" ry="8" fill="#7DB9E6" stroke="#3E474D" strokeWidth="3" /><path d="M32 46 Q40 40 48 46 T66 46" fill="none" stroke="#F7D774" strokeWidth="4" strokeLinecap="round" /><path d="M36 32 Q30 25 36 18 M52 32 Q46 23 52 14 M68 32 Q62 25 68 18" fill="none" stroke="#7E8A92" strokeWidth="4" strokeLinecap="round" /></g>,
+  hose: <g><path d="M4 88 Q20 88 20 72 L30 60" fill="none" stroke="#2F6B4C" strokeWidth="9" strokeLinecap="round" /><path d="M24 68 L38 52" stroke="#C99A2E" strokeWidth="10" /><path d="M38 52 Q56 22 74 46 M40 54 Q58 34 70 54 M37 49 Q54 12 80 40" fill="none" stroke="#5B9BD5" strokeWidth="4" strokeLinecap="round" /><path d="M62 88 Q52 72 64 58 Q66 66 72 62 Q70 50 78 44 Q92 62 90 74 Q88 86 80 88 Z" fill="#EE7A34" stroke="#8A3212" strokeWidth="3" strokeLinejoin="round" /><path d="M70 88 Q64 78 73 70 Q82 78 78 88 Z" fill="#F7D774" /></g>,
+  boat: <g><path d="M20 56 H80 L70 74 H30 Z" fill="#D9473B" stroke="#7E241B" strokeWidth="3" strokeLinejoin="round" /><path d="M50 56 V12 L76 48 H50 M46 56 V20 L26 48 H46" fill="#FFFFFF" stroke="#4A3B2C" strokeWidth="3" strokeLinejoin="round" /><path d="M6 72 Q17 64 28 72 T50 72 T72 72 T94 72 V88 H6 Z" fill="#7DB9E6" stroke="#2A5488" strokeWidth="3" /></g>,
+};
+function QRS3Use({ kind, dk }) {
+  return <g><rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />{QRS3_USE_ART[kind]}</g>;
+}
+// Magnets (pass QR, engineer S3). QRS3Bar draws a bar magnet with two ends told apart by color and by mark: a red end with a white dot and a blue
+// end with white stripes, so nothing rests on color alone. QRS3Reach draws a magnet with a thing near it, far from it, or with a sheet of paper
+// between them; QRS3Two draws two magnets end to end, side to side or one above the other; and QRS3Job draws eight magnets at work, with an
+// arrow for the way the thing moves. All sit on one kind of card, paper-light inside in both themes.
+function QRS3Bar({ x, y, w = 40, h = 20, ends = 'red-blue', r = 0 }) {
+  const [a, b] = ends.split('-'); const half = (color, left) => <g><rect x={left} y="0" width={w / 2} height={h} fill={color === 'red' ? '#D9473B' : '#2F66A8'} />{color === 'red' ? <circle cx={left + w / 4} cy={h / 2} r={h / 5} fill="#FFFFFF" /> : <path d={`M${left + w / 8} ${h * 0.3} H${left + (3 * w) / 8} M${left + w / 8} ${h * 0.7} H${left + (3 * w) / 8}`} stroke="#FFFFFF" strokeWidth={h / 7} strokeLinecap="round" />}</g>;
+  return <g transform={`translate(${x} ${y}) rotate(${r} ${w / 2} ${h / 2})`}>{half(a, 0)}{half(b, w / 2)}<rect x="0" y="0" width={w} height={h} rx="2" fill="none" stroke="#24291F" strokeWidth="2.4" /></g>;
+}
+const QRS3_CARD = (dk) => <rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />;
+const QRS3_ARROW = (d, tip) => <g fill="none" stroke="#1F7A4D" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /><path d={tip} /></g>;
+// A screw, a soup can and a sheet of foil, crumpled at its edge, each as big as the clip and the nail beside it.
+const QRS3_CAN = <g><path d="M24 18 V82 Q50 94 76 82 V18" fill="#C3CBD0" stroke="#4F5A60" strokeWidth="3" /><path d="M24 30 Q50 42 76 30 V70 Q50 82 24 70 Z" fill="#D9473B" stroke="#7E241B" strokeWidth="2.6" /><ellipse cx="50" cy="18" rx="26" ry="8" fill="#E3E9EC" stroke="#4F5A60" strokeWidth="3" /><path d="M36 56 Q38 66 50 67 Q62 66 64 56 Z" fill="#FFFFFF" stroke="#7E241B" strokeWidth="2" /><path d="M45 52 Q42 47 46 43 M54 52 Q51 47 55 43" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" /></g>;
+const QRS3_SCREW = (edge) => <g fill="#C3CBD0" stroke={edge} strokeWidth="3" strokeLinejoin="round"><path d="M32 12 H68 L58 28 H42 Z" /><path d="M43 28 H57 L55 74 L50 90 L45 74 Z" /><path d="M39 40 L61 34 M39 52 L61 46 M40 64 L60 58 M42 76 L58 70" fill="none" strokeWidth="4" strokeLinecap="round" /><path d="M44 12 V18 H56 V12" fill="#4F5A60" stroke="none" /></g>;
+const QRS3_FOIL = (edge) => <g><path d="M12 22 L24 16 L38 22 L54 15 L70 21 L88 16 L84 34 L90 50 L84 66 L88 84 L72 80 L56 86 L40 80 L26 86 L10 80 L16 64 L10 48 L17 34 Z" fill="#CBD3D8" stroke={edge} strokeWidth="3" strokeLinejoin="round" /><path d="M24 30 L44 46 L36 66 M52 26 L62 44 L82 48 M56 78 L60 60 L46 50" fill="none" stroke="#7E8A92" strokeWidth="2.6" strokeLinejoin="round" /><path d="M28 24 L40 34 M66 28 L76 38 M30 72 L42 62" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" /></g>;
+// The thing a magnet is held near, drawn small: an older drawing, or the screw above.
+const QRS3_NEAR_THING = (what, x, y) => (what === 'screw' ? <g transform={`translate(${x} ${y}) scale(0.46)`}>{QRS3_SCREW('#4F5A60')}</g> : pp6uiIcon(what, x, y, 0.46));
+function QRS3Reach({ how, what, dk }) {
+  const at = { near: 45, far: 56, paper: 51 }[how];
+  return <g>{QRS3_CARD(dk)}<path d="M4 76 H96 V88 Q96 96 88 96 H12 Q4 96 4 88 Z" fill="#DDC39A" /><QRS3Bar x={how === 'far' ? 4 : 6} y="38" w={how === 'far' ? 34 : 42} h="24" ends="blue-red" />{how === 'paper' && <rect x="49" y="16" width="5" height="60" fill="#FFFFFF" stroke="#5C6770" strokeWidth="2.4" />}{QRS3_NEAR_THING(what, at, 27)}</g>;
+}
+function QRS3Two({ ends, up, dk }) {
+  const [a, b] = ends.split('-'); const other = { red: 'blue', blue: 'red' };
+  const pair = <g><QRS3Bar x="6" y="40" w={40} h="21" ends={`${other[a]}-${a}`} /><QRS3Bar x="54" y="40" w={40} h="21" ends={`${b}-${other[b]}`} /></g>;
+  return <g>{QRS3_CARD(dk)}{up ? <g transform="rotate(90 50 50)">{pair}</g> : pair}</g>;
+}
+const QRS3_CAR = (x) => <g><path d={`M${x} 66 V56 H${x + 8} L${x + 13} 46 H${x + 25} L${x + 30} 56 H${x + 36} V66 Z`} fill="#6AA0DA" stroke="#2A5488" strokeWidth="2.6" strokeLinejoin="round" /><circle cx={x + 9} cy="67" r="5" fill="#24291F" /><circle cx={x + 28} cy="67" r="5" fill="#24291F" /></g>;
+const QRS3_JOB_ART = {
+  fridge: <g><rect x="14" y="6" width="72" height="88" rx="6" fill="#C3CBD0" stroke="#4F5A60" strokeWidth="3" /><path d="M78 40 V62" stroke="#4F5A60" strokeWidth="5" strokeLinecap="round" /><rect x="24" y="24" width="44" height="54" fill="#FFFFFF" stroke="#5C6770" strokeWidth="2.4" /><circle cx="46" cy="50" r="10" fill="#F2C14E" stroke="#94741A" strokeWidth="2.4" /><path d="M46 34 V37 M46 63 V66 M30 50 H33 M59 50 H62 M35 39 L37 41 M55 59 L57 61 M57 39 L55 41 M37 59 L35 61" stroke="#94741A" strokeWidth="3" strokeLinecap="round" /><rect x="40" y="18" width="12" height="12" rx="2" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /></g>,
+  fish: <g><path d="M10 14 L56 8" stroke="#8B5A2B" strokeWidth="5" strokeLinecap="round" /><path d="M56 8 V34" stroke="#24291F" strokeWidth="2.4" /><rect x="48" y="34" width="16" height="12" rx="2" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /><path d="M56 48 Q74 50 74 66 Q74 80 56 84 Q38 80 38 66 Q38 50 56 48 Z" fill="#F2A33A" stroke="#8A4F12" strokeWidth="2.6" /><path d="M42 80 L28 92 L46 92 Z" fill="#F2A33A" stroke="#8A4F12" strokeWidth="2.6" strokeLinejoin="round" /><circle cx="62" cy="62" r="3.4" fill="#24291F" /><path d="M50 50 H62" stroke="#4F5A60" strokeWidth="5" strokeLinecap="round" />{QRS3_ARROW('M84 70 V44', 'M77 52 L84 43 L91 52')}</g>,
+  crane: <g><path d="M8 92 H38 M20 92 V12 H72" fill="none" stroke="#C99A2E" strokeWidth="6" /><path d="M64 12 V32" stroke="#24291F" strokeWidth="3" /><path d="M46 32 H82 V42 H46 Z" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /><path d="M46 45 L60 43 L64 52 L52 56 Z M66 44 L82 45 L76 56 L68 54 Z M56 58 L72 57 L70 68 L60 68 Z" fill="#AEB7BD" stroke="#4F5A60" strokeWidth="2.4" strokeLinejoin="round" />{QRS3_ARROW('M88 84 V60', 'M81 68 L88 59 L95 68')}</g>,
+  cupboard: <g><rect x="12" y="12" width="76" height="76" rx="3" fill="#DDAE72" stroke="#6E4420" strokeWidth="3" /><path d="M50 12 V88" stroke="#6E4420" strokeWidth="3" /><circle cx="42" cy="54" r="3.6" fill="#6E4420" /><circle cx="58" cy="54" r="3.6" fill="#6E4420" /><rect x="38" y="18" width="10" height="12" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /><rect x="52" y="18" width="10" height="12" fill="#C3CBD0" stroke="#24291F" strokeWidth="2.4" />{QRS3_ARROW('M20 40 H38', 'M31 33 L39 40 L31 47')}</g>,
+  ring: <g><path d="M50 10 V84" stroke="#8B5A2B" strokeWidth="6" strokeLinecap="round" /><path d="M22 90 H78" stroke="#8B5A2B" strokeWidth="7" strokeLinecap="round" /><rect x="26" y="70" width="48" height="14" rx="6" fill="#D9473B" stroke="#24291F" strokeWidth="2.6" /><rect x="26" y="34" width="48" height="14" rx="6" fill="#D9473B" stroke="#24291F" strokeWidth="2.6" />{QRS3_ARROW('M86 64 V40', 'M79 48 L86 39 L93 48')}</g>,
+  car: <g><QRS3Bar x="4" y="50" w={24} h="14" ends="blue-red" /><path d="M4 74 H96" stroke="#5C6770" strokeWidth="4" />{QRS3_CAR(42)}<rect x="37" y="51" width="8" height="12" fill="#D9473B" stroke="#24291F" strokeWidth="2.2" />{QRS3_ARROW('M50 30 H78', 'M70 23 L79 30 L70 37')}</g>,
+  boat: <g><path d="M4 66 Q14 60 24 66 T44 66 T64 66 T84 66 T96 66 V88 H4 Z" fill="#7DB9E6" stroke="#2A5488" strokeWidth="2.4" /><QRS3Bar x="4" y="46" w={24} h="14" ends="blue-red" /><path d="M42 54 H88 L80 70 H50 Z" fill="#F2C14E" stroke="#7A5E12" strokeWidth="2.6" strokeLinejoin="round" /><rect x="36" y="47" width="8" height="12" fill="#D9473B" stroke="#24291F" strokeWidth="2.2" /><path d="M66 54 V26 L82 46 H66" fill="#FFFFFF" stroke="#4A3B2C" strokeWidth="2.6" strokeLinejoin="round" />{QRS3_ARROW('M26 24 H52', 'M44 17 L53 24 L44 31')}</g>,
+  train: <g><path d="M4 76 H96" stroke="#5C6770" strokeWidth="4" /><path d="M6 68 V38 H20 V50 H34 V68 Z" fill="#2F7F6E" stroke="#184A3E" strokeWidth="2.6" strokeLinejoin="round" /><rect x="33" y="54" width="6" height="11" fill="#2F66A8" stroke="#24291F" strokeWidth="2.2" /><rect x="60" y="46" width="30" height="22" rx="2" fill="#D9473B" stroke="#7E241B" strokeWidth="2.6" /><rect x="55" y="54" width="6" height="11" fill="#2F66A8" stroke="#24291F" strokeWidth="2.2" />{QRS3_DOTS([[13, 70], [27, 70], [67, 70], [83, 70]], 5.5, '#24291F')}{QRS3_ARROW('M56 28 H84', 'M76 21 L85 28 L76 35')}</g>,
+};
+const QRS3Job = ({ kind, dk }) => <g>{QRS3_CARD(dk)}{QRS3_JOB_ART[kind]}</g>;
 const ICON_LOOKS = {
   // What a word means' pictures (pass QR, engineer L6). The other halves of three pairs are the app's own yarn, boat, nest and dog.
   'door~gap': ({ dk, gold }) => <QR6Door dk={dk} gold={gold} gap />,
@@ -2117,6 +2308,194 @@ const ICON_LOOKS = {
   'page~four-end-three': ({ dk }) => <QR6Page dk={dk} lines={4} at={[3, 'end']} />,
   'page~four-end-four': ({ dk }) => <QR6Page dk={dk} lines={4} at={[4, 'end']} />,
   'page~sweep': ({ dk }) => <QR6Page dk={dk} lines={3} sweep />,
+  // Magnets' things, magnets and jobs (pass QR, engineer S3), drawn by QRS3Bar, QRS3Reach, QRS3Two and QRS3Job, above.
+  'can~soup': () => QRS3_CAN,
+  'screw~big': ({ dk }) => QRS3_SCREW(dk ? '#E3E9EC' : '#4F5A60'),
+  'foil~sheet': ({ dk }) => QRS3_FOIL(dk ? '#E3E9EC' : '#4F5A60'),
+  'magnet~bar': ({ dk }) => <g>{QRS3_CARD(dk)}<QRS3Bar x="10" y="30" w={80} h="40" ends="red-blue" /></g>,
+  'magnet~near-clip': ({ dk }) => <QRS3Reach how="near" what="clip" dk={dk} />,
+  'magnet~near-nail': ({ dk }) => <QRS3Reach how="near" what="nail" dk={dk} />,
+  'magnet~near-screw': ({ dk }) => <QRS3Reach how="near" what="screw" dk={dk} />,
+  'magnet~near-sock': ({ dk }) => <QRS3Reach how="near" what="sock" dk={dk} />,
+  'magnet~near-penny': ({ dk }) => <QRS3Reach how="near" what="penny" dk={dk} />,
+  'magnet~near-crayon': ({ dk }) => <QRS3Reach how="near" what="crayon" dk={dk} />,
+  'magnet~far-clip': ({ dk }) => <QRS3Reach how="far" what="clip" dk={dk} />,
+  'magnet~far-nail': ({ dk }) => <QRS3Reach how="far" what="nail" dk={dk} />,
+  'magnet~far-screw': ({ dk }) => <QRS3Reach how="far" what="screw" dk={dk} />,
+  'magnet~paper-clip': ({ dk }) => <QRS3Reach how="paper" what="clip" dk={dk} />,
+  'magnet~paper-nail': ({ dk }) => <QRS3Reach how="paper" what="nail" dk={dk} />,
+  'magnet~paper-screw': ({ dk }) => <QRS3Reach how="paper" what="screw" dk={dk} />,
+  'magnet~paper-penny': ({ dk }) => <QRS3Reach how="paper" what="penny" dk={dk} />,
+  'magnet~paper-crayon': ({ dk }) => <QRS3Reach how="paper" what="crayon" dk={dk} />,
+  'magnets~red-blue': ({ dk }) => <QRS3Two ends="red-blue" dk={dk} />,
+  'magnets~up-red-blue': ({ dk }) => <QRS3Two ends="red-blue" up dk={dk} />,
+  'magnets~blue-red': ({ dk }) => <QRS3Two ends="blue-red" dk={dk} />,
+  'magnets~up-blue-red': ({ dk }) => <QRS3Two ends="blue-red" up dk={dk} />,
+  'magnets~red-red': ({ dk }) => <QRS3Two ends="red-red" dk={dk} />,
+  'magnets~up-red-red': ({ dk }) => <QRS3Two ends="red-red" up dk={dk} />,
+  'magnets~blue-blue': ({ dk }) => <QRS3Two ends="blue-blue" dk={dk} />,
+  'magnets~up-blue-blue': ({ dk }) => <QRS3Two ends="blue-blue" up dk={dk} />,
+  'fridge~drawing': ({ dk }) => <QRS3Job kind="fridge" dk={dk} />,
+  'pole~fish': ({ dk }) => <QRS3Job kind="fish" dk={dk} />,
+  'crane~scrap': ({ dk }) => <QRS3Job kind="crane" dk={dk} />,
+  'cupboard~shut': ({ dk }) => <QRS3Job kind="cupboard" dk={dk} />,
+  'ring~float': ({ dk }) => <QRS3Job kind="ring" dk={dk} />,
+  'car~away': ({ dk }) => <QRS3Job kind="car" dk={dk} />,
+  'boat~away': ({ dk }) => <QRS3Job kind="boat" dk={dk} />,
+  'train~away': ({ dk }) => <QRS3Job kind="train" dk={dk} />,
+  // Using rocks, soil and water's trays and its uses (pass QR, engineer S3), drawn by QRS3Earth and QRS3Use, above.
+  'rocks~tray': ({ dk }) => <QRS3Earth kind="rocks" dk={dk} />,
+  'gravel~tray': ({ dk }) => <QRS3Earth kind="gravel" dk={dk} />,
+  'soil~tray': ({ dk }) => <QRS3Earth kind="soil" dk={dk} />,
+  'clay~tray': ({ dk }) => <QRS3Earth kind="clay" dk={dk} />,
+  'sand~tray': ({ dk }) => <QRS3Earth kind="sand" dk={dk} />,
+  'water~tray': ({ dk }) => <QRS3Earth kind="water" dk={dk} />,
+  'wall~use': ({ dk }) => <QRS3Use kind="wall" dk={dk} />,
+  'step~use': ({ dk }) => <QRS3Use kind="step" dk={dk} />,
+  'driveway~use': ({ dk }) => <QRS3Use kind="driveway" dk={dk} />,
+  'road~use': ({ dk }) => <QRS3Use kind="road" dk={dk} />,
+  'garden~use': ({ dk }) => <QRS3Use kind="garden" dk={dk} />,
+  'field~use': ({ dk }) => <QRS3Use kind="field" dk={dk} />,
+  'bricks~use': ({ dk }) => <QRS3Use kind="bricks" dk={dk} />,
+  'pot~use': ({ dk }) => <QRS3Use kind="pot" dk={dk} />,
+  'bowl~use': ({ dk }) => <QRS3Use kind="bowl" dk={dk} />,
+  'castle~use': ({ dk }) => <QRS3Use kind="castle" dk={dk} />,
+  'glass~use': ({ dk }) => <QRS3Use kind="glass" dk={dk} />,
+  'window~use': ({ dk }) => <QRS3Use kind="window" dk={dk} />,
+  'water~drink': ({ dk }) => <QRS3Use kind="drink" dk={dk} />,
+  'water~wash': ({ dk }) => <QRS3Use kind="wash" dk={dk} />,
+  'water~cook': ({ dk }) => <QRS3Use kind="cook" dk={dk} />,
+  'water~hose': ({ dk }) => <QRS3Use kind="hose" dk={dk} />,
+  'water~boat': ({ dk }) => <QRS3Use kind="boat" dk={dk} />,
+  // Looking at rocks' rocks and piles (pass QR, engineer S3), drawn from their own words by QRS3Rock and QRS3RockPile, above.
+  'rock~big-round-gray-smooth': ({ dk }) => <QRS3Rock look="big-round-gray-smooth" dk={dk} />,
+  'rock~big-round-brown-smooth': ({ dk }) => <QRS3Rock look="big-round-brown-smooth" dk={dk} />,
+  'rock~big-round-white-smooth': ({ dk }) => <QRS3Rock look="big-round-white-smooth" dk={dk} />,
+  'rock~big-round-speckled-smooth': ({ dk }) => <QRS3Rock look="big-round-speckled-smooth" dk={dk} />,
+  'rock~big-round-brown-rough': ({ dk }) => <QRS3Rock look="big-round-brown-rough" dk={dk} />,
+  'rock~little-round-gray-smooth': ({ dk }) => <QRS3Rock look="little-round-gray-smooth" dk={dk} />,
+  'rock~little-round-brown-smooth': ({ dk }) => <QRS3Rock look="little-round-brown-smooth" dk={dk} />,
+  'rock~little-round-white-smooth': ({ dk }) => <QRS3Rock look="little-round-white-smooth" dk={dk} />,
+  'rock~little-round-speckled-smooth': ({ dk }) => <QRS3Rock look="little-round-speckled-smooth" dk={dk} />,
+  'rock~little-round-gray-rough': ({ dk }) => <QRS3Rock look="little-round-gray-rough" dk={dk} />,
+  'rock~little-round-white-rough': ({ dk }) => <QRS3Rock look="little-round-white-rough" dk={dk} />,
+  'rock~big-flat-gray-smooth': ({ dk }) => <QRS3Rock look="big-flat-gray-smooth" dk={dk} />,
+  'rock~big-flat-brown-smooth': ({ dk }) => <QRS3Rock look="big-flat-brown-smooth" dk={dk} />,
+  'rock~big-flat-white-smooth': ({ dk }) => <QRS3Rock look="big-flat-white-smooth" dk={dk} />,
+  'rock~big-flat-gray-rough': ({ dk }) => <QRS3Rock look="big-flat-gray-rough" dk={dk} />,
+  'rock~big-flat-speckled-rough': ({ dk }) => <QRS3Rock look="big-flat-speckled-rough" dk={dk} />,
+  'rock~little-flat-gray-smooth': ({ dk }) => <QRS3Rock look="little-flat-gray-smooth" dk={dk} />,
+  'rock~little-flat-speckled-smooth': ({ dk }) => <QRS3Rock look="little-flat-speckled-smooth" dk={dk} />,
+  'rock~little-flat-white-smooth': ({ dk }) => <QRS3Rock look="little-flat-white-smooth" dk={dk} />,
+  'rock~little-flat-brown-rough': ({ dk }) => <QRS3Rock look="little-flat-brown-rough" dk={dk} />,
+  'rock~little-flat-gray-rough': ({ dk }) => <QRS3Rock look="little-flat-gray-rough" dk={dk} />,
+  'rock~big-pointy-gray-rough': ({ dk }) => <QRS3Rock look="big-pointy-gray-rough" dk={dk} />,
+  'rock~big-pointy-brown-rough': ({ dk }) => <QRS3Rock look="big-pointy-brown-rough" dk={dk} />,
+  'rock~big-pointy-white-rough': ({ dk }) => <QRS3Rock look="big-pointy-white-rough" dk={dk} />,
+  'rock~big-pointy-speckled-rough': ({ dk }) => <QRS3Rock look="big-pointy-speckled-rough" dk={dk} />,
+  'rock~big-pointy-white-smooth': ({ dk }) => <QRS3Rock look="big-pointy-white-smooth" dk={dk} />,
+  'rock~little-pointy-gray-rough': ({ dk }) => <QRS3Rock look="little-pointy-gray-rough" dk={dk} />,
+  'rock~little-pointy-brown-rough': ({ dk }) => <QRS3Rock look="little-pointy-brown-rough" dk={dk} />,
+  'rock~little-pointy-white-rough': ({ dk }) => <QRS3Rock look="little-pointy-white-rough" dk={dk} />,
+  'rock~little-pointy-speckled-rough': ({ dk }) => <QRS3Rock look="little-pointy-speckled-rough" dk={dk} />,
+  'rock~little-pointy-gray-smooth': ({ dk }) => <QRS3Rock look="little-pointy-gray-smooth" dk={dk} />,
+  'pile~big-rock': ({ dk }) => <QRS3RockPile kind="big-rock" dk={dk} />,
+  'pile~big-ones': ({ dk }) => <QRS3RockPile kind="big-ones" dk={dk} />,
+  'pile~little-rock': ({ dk }) => <QRS3RockPile kind="little-rock" dk={dk} />,
+  'pile~little-ones': ({ dk }) => <QRS3RockPile kind="little-ones" dk={dk} />,
+  'pile~round-rock': ({ dk }) => <QRS3RockPile kind="round-rock" dk={dk} />,
+  'pile~round-ones': ({ dk }) => <QRS3RockPile kind="round-ones" dk={dk} />,
+  'pile~flat-rock': ({ dk }) => <QRS3RockPile kind="flat-rock" dk={dk} />,
+  'pile~flat-ones': ({ dk }) => <QRS3RockPile kind="flat-ones" dk={dk} />,
+  'pile~pointy-rock': ({ dk }) => <QRS3RockPile kind="pointy-rock" dk={dk} />,
+  'pile~pointy-ones': ({ dk }) => <QRS3RockPile kind="pointy-ones" dk={dk} />,
+  'pile~gray-rock': ({ dk }) => <QRS3RockPile kind="gray-rock" dk={dk} />,
+  'pile~brown-rock': ({ dk }) => <QRS3RockPile kind="brown-rock" dk={dk} />,
+  'pile~white-rock': ({ dk }) => <QRS3RockPile kind="white-rock" dk={dk} />,
+  'pile~speckled-rock': ({ dk }) => <QRS3RockPile kind="speckled-rock" dk={dk} />,
+  'pile~gray-ones': ({ dk }) => <QRS3RockPile kind="gray-ones" dk={dk} />,
+  'pile~brown-ones': ({ dk }) => <QRS3RockPile kind="brown-ones" dk={dk} />,
+  'pile~white-ones': ({ dk }) => <QRS3RockPile kind="white-ones" dk={dk} />,
+  'pile~speckled-ones': ({ dk }) => <QRS3RockPile kind="speckled-ones" dk={dk} />,
+  'pile~smooth-rock': ({ dk }) => <QRS3RockPile kind="smooth-rock" dk={dk} />,
+  'pile~smooth-ones': ({ dk }) => <QRS3RockPile kind="smooth-ones" dk={dk} />,
+  'pile~rough-rock': ({ dk }) => <QRS3RockPile kind="rough-rock" dk={dk} />,
+  'pile~rough-ones': ({ dk }) => <QRS3RockPile kind="rough-ones" dk={dk} />,
+  // Sorting things' things and its piles (pass QR, engineer S3), each drawn from its own words by QRS3Thing and QRS3Pile, above.
+  'ball~blue-cloth': ({ dk, uid }) => <QRS3Thing look="ball~blue-cloth" dk={dk} uid={uid} />,
+  'ball~blue-wood': ({ dk, uid }) => <QRS3Thing look="ball~blue-wood" dk={dk} uid={uid} />,
+  'ball~red-cloth': ({ dk, uid }) => <QRS3Thing look="ball~red-cloth" dk={dk} uid={uid} />,
+  'ball~red-wood': ({ dk, uid }) => <QRS3Thing look="ball~red-wood" dk={dk} uid={uid} />,
+  'ball~yellow-cloth': ({ dk, uid }) => <QRS3Thing look="ball~yellow-cloth" dk={dk} uid={uid} />,
+  'ball~yellow-wood': ({ dk, uid }) => <QRS3Thing look="ball~yellow-wood" dk={dk} uid={uid} />,
+  'boat~blue-paper': ({ dk, uid }) => <QRS3Thing look="boat~blue-paper" dk={dk} uid={uid} />,
+  'boat~red-wood': ({ dk, uid }) => <QRS3Thing look="boat~red-wood" dk={dk} uid={uid} />,
+  'boat~yellow-paper': ({ dk, uid }) => <QRS3Thing look="boat~yellow-paper" dk={dk} uid={uid} />,
+  'box~red-metal': ({ dk, uid }) => <QRS3Thing look="box~red-metal" dk={dk} uid={uid} />,
+  'box~red-wood': ({ dk, uid }) => <QRS3Thing look="box~red-wood" dk={dk} uid={uid} />,
+  'box~wood': ({ dk, uid }) => <QRS3Thing look="box~wood" dk={dk} uid={uid} />,
+  'box~yellow-paper': ({ dk, uid }) => <QRS3Thing look="box~yellow-paper" dk={dk} uid={uid} />,
+  'cup~blue-paper': ({ dk, uid }) => <QRS3Thing look="cup~blue-paper" dk={dk} uid={uid} />,
+  'cup~glass': ({ dk, uid }) => <QRS3Thing look="cup~glass" dk={dk} uid={uid} />,
+  'cup~metal': ({ dk, uid }) => <QRS3Thing look="cup~metal" dk={dk} uid={uid} />,
+  'cup~wood': ({ dk, uid }) => <QRS3Thing look="cup~wood" dk={dk} uid={uid} />,
+  'hat~blue-cloth': ({ dk, uid }) => <QRS3Thing look="hat~blue-cloth" dk={dk} uid={uid} />,
+  'hat~red-paper': ({ dk, uid }) => <QRS3Thing look="hat~red-paper" dk={dk} uid={uid} />,
+  'hat~yellow-paper': ({ dk, uid }) => <QRS3Thing look="hat~yellow-paper" dk={dk} uid={uid} />,
+  'plate~blue-glass': ({ dk, uid }) => <QRS3Thing look="plate~blue-glass" dk={dk} uid={uid} />,
+  'plate~blue-paper': ({ dk, uid }) => <QRS3Thing look="plate~blue-paper" dk={dk} uid={uid} />,
+  'plate~glass': ({ dk, uid }) => <QRS3Thing look="plate~glass" dk={dk} uid={uid} />,
+  'plate~metal': ({ dk, uid }) => <QRS3Thing look="plate~metal" dk={dk} uid={uid} />,
+  'plate~red-paper': ({ dk, uid }) => <QRS3Thing look="plate~red-paper" dk={dk} uid={uid} />,
+  'plate~red-wood': ({ dk, uid }) => <QRS3Thing look="plate~red-wood" dk={dk} uid={uid} />,
+  'plate~wood': ({ dk, uid }) => <QRS3Thing look="plate~wood" dk={dk} uid={uid} />,
+  'plate~yellow-paper': ({ dk, uid }) => <QRS3Thing look="plate~yellow-paper" dk={dk} uid={uid} />,
+  'sock~blue-cloth': ({ dk, uid }) => <QRS3Thing look="sock~blue-cloth" dk={dk} uid={uid} />,
+  'sock~red-cloth': ({ dk, uid }) => <QRS3Thing look="sock~red-cloth" dk={dk} uid={uid} />,
+  'spoon~metal': ({ dk, uid }) => <QRS3Thing look="spoon~metal" dk={dk} uid={uid} />,
+  'spoon~wood': ({ dk, uid }) => <QRS3Thing look="spoon~wood" dk={dk} uid={uid} />,
+  'square~blue-cloth': ({ dk, uid }) => <QRS3Thing look="square~blue-cloth" dk={dk} uid={uid} />,
+  'square~blue-paper': ({ dk, uid }) => <QRS3Thing look="square~blue-paper" dk={dk} uid={uid} />,
+  'square~glass': ({ dk, uid }) => <QRS3Thing look="square~glass" dk={dk} uid={uid} />,
+  'square~metal': ({ dk, uid }) => <QRS3Thing look="square~metal" dk={dk} uid={uid} />,
+  'square~red-cloth': ({ dk, uid }) => <QRS3Thing look="square~red-cloth" dk={dk} uid={uid} />,
+  'square~red-paper': ({ dk, uid }) => <QRS3Thing look="square~red-paper" dk={dk} uid={uid} />,
+  'square~red-wood': ({ dk, uid }) => <QRS3Thing look="square~red-wood" dk={dk} uid={uid} />,
+  'square~yellow-cloth': ({ dk, uid }) => <QRS3Thing look="square~yellow-cloth" dk={dk} uid={uid} />,
+  'square~yellow-paper': ({ dk, uid }) => <QRS3Thing look="square~yellow-paper" dk={dk} uid={uid} />,
+  'square~yellow-wood': ({ dk, uid }) => <QRS3Thing look="square~yellow-wood" dk={dk} uid={uid} />,
+  'star~blue-cloth': ({ dk, uid }) => <QRS3Thing look="star~blue-cloth" dk={dk} uid={uid} />,
+  'star~blue-paper': ({ dk, uid }) => <QRS3Thing look="star~blue-paper" dk={dk} uid={uid} />,
+  'star~blue-wood': ({ dk, uid }) => <QRS3Thing look="star~blue-wood" dk={dk} uid={uid} />,
+  'star~metal': ({ dk, uid }) => <QRS3Thing look="star~metal" dk={dk} uid={uid} />,
+  'star~red-cloth': ({ dk, uid }) => <QRS3Thing look="star~red-cloth" dk={dk} uid={uid} />,
+  'star~red-metal': ({ dk, uid }) => <QRS3Thing look="star~red-metal" dk={dk} uid={uid} />,
+  'star~red-paper': ({ dk, uid }) => <QRS3Thing look="star~red-paper" dk={dk} uid={uid} />,
+  'star~red-wood': ({ dk, uid }) => <QRS3Thing look="star~red-wood" dk={dk} uid={uid} />,
+  'star~wood': ({ dk, uid }) => <QRS3Thing look="star~wood" dk={dk} uid={uid} />,
+  'star~yellow-cloth': ({ dk, uid }) => <QRS3Thing look="star~yellow-cloth" dk={dk} uid={uid} />,
+  'star~yellow-glass': ({ dk, uid }) => <QRS3Thing look="star~yellow-glass" dk={dk} uid={uid} />,
+  'star~yellow-metal': ({ dk, uid }) => <QRS3Thing look="star~yellow-metal" dk={dk} uid={uid} />,
+  'pile~red': ({ dk, uid }) => <QRS3Pile kind="red" dk={dk} uid={uid} />,
+  'pile~blue': ({ dk, uid }) => <QRS3Pile kind="blue" dk={dk} uid={uid} />,
+  'pile~yellow': ({ dk, uid }) => <QRS3Pile kind="yellow" dk={dk} uid={uid} />,
+  'pile~round': ({ dk, uid }) => <QRS3Pile kind="round" dk={dk} uid={uid} />,
+  'pile~star': ({ dk, uid }) => <QRS3Pile kind="star" dk={dk} uid={uid} />,
+  'pile~square': ({ dk, uid }) => <QRS3Pile kind="square" dk={dk} uid={uid} />,
+  'pile~wood': ({ dk, uid }) => <QRS3Pile kind="wood" dk={dk} uid={uid} />,
+  'pile~metal': ({ dk, uid }) => <QRS3Pile kind="metal" dk={dk} uid={uid} />,
+  'pile~paper': ({ dk, uid }) => <QRS3Pile kind="paper" dk={dk} uid={uid} />,
+  'pile~glass': ({ dk, uid }) => <QRS3Pile kind="glass" dk={dk} uid={uid} />,
+  'pile~soft': ({ dk, uid }) => <QRS3Pile kind="soft" dk={dk} uid={uid} />,
+  'pile~rough': ({ dk, uid }) => <QRS3Pile kind="rough" dk={dk} uid={uid} />,
+  'pile~smooth': ({ dk, uid }) => <QRS3Pile kind="smooth" dk={dk} uid={uid} />,
+  'pile~red-round': ({ dk, uid }) => <QRS3Pile kind="red-round" dk={dk} uid={uid} />,
+  'pile~blue-star': ({ dk, uid }) => <QRS3Pile kind="blue-star" dk={dk} uid={uid} />,
+  'pile~yellow-square': ({ dk, uid }) => <QRS3Pile kind="yellow-square" dk={dk} uid={uid} />,
+  'pile~blue-cloth': ({ dk, uid }) => <QRS3Pile kind="blue-cloth" dk={dk} uid={uid} />,
+  'pile~yellow-paper': ({ dk, uid }) => <QRS3Pile kind="yellow-paper" dk={dk} uid={uid} />,
+  'pile~red-wood': ({ dk, uid }) => <QRS3Pile kind="red-wood" dk={dk} uid={uid} />,
+  'pile~metal-star': ({ dk, uid }) => <QRS3Pile kind="metal-star" dk={dk} uid={uid} />,
   // The little brown bat asleep in the day (pass OD, Learn it from a book's lines 4 and 9): hanging upside down by its feet from a wooden
   // beam, its wings folded around its furry body, its head at the bottom with its ears pointing down and its eyes closed, and no mouth,
   // since an upside-down smile reads as a frown. A look of the bat (bat~asleep), so a screen reader hears a sleeping bat.

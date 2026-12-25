@@ -11195,7 +11195,7 @@ function PREK3_READING_MODULES() { return [
 function K_SCIENCE_MODULES() { return [
   {
     id: 'day-and-night',
-    order: 1,
+    order: 6,
     title: 'Day and night',
     tagline: 'The sun and the moon',
     lesson: {
@@ -11214,12 +11214,12 @@ function K_SCIENCE_MODULES() { return [
         { say: 'So day and night take turns. After night comes day, and after day comes night, again and again.', show: { kind: 'daynight' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.9A (identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon and the stars, and when each is seen, and leaves out clouds and drawing what is in the sky). NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted).'],
+    sources: ['Aligned with Texas TEKS K.9A (identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon and the stars, and when each is seen, and leaves out clouds, a child observing the real sky and drawing what is in it). NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted).'],
     generators: ['sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night'],
   },
   {
     id: 'kinds-of-weather',
-    order: 2,
+    order: 8,
     title: 'Kinds of weather',
     tagline: 'Sun, rain, snow',
     lesson: {
@@ -11238,12 +11238,12 @@ function K_SCIENCE_MODULES() { return [
       ],
       pictures: [{ serial: 'P25', step: 3, alt: 'A ribbon dancing in the wind on a windy day' }],
     },
-    sources: ['Aligned with Texas TEKS K.10B (observe and describe weather changes from day to day and over seasons) and K.10C in part (identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon; this lesson teaches that wind is moving air, which blows leaves and makes a ribbon dance, and leaves out demonstrating it with a windsock, a pinwheel or a ribbon), and NGSS K-ESS2-1 (use and share observations of local weather conditions to describe patterns over time).'],
+    sources: ['Aligned with Texas TEKS K.10B in part (observe and describe weather changes from day to day and over seasons; this lesson teaches describing the weather and how it changes, and leaves out a child observing the real weather from day to day) and K.10C in part (identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon; this lesson teaches that wind is moving air, which blows leaves and makes a ribbon dance, and leaves out demonstrating it with a windsock, a pinwheel or a ribbon), and NGSS K-ESS2-1 (use and share observations of local weather conditions to describe patterns over time).'],
     generators: ['sk-which-weather', 'sk-tap-weather', 'sk-which-weather', 'sk-tap-weather', 'sk-what-to-wear'],
   },
   {
     id: 'living-or-not',
-    order: 3,
+    order: 9,
     title: 'Living or not living',
     tagline: 'What grows and what does not',
     lesson: {
@@ -11261,12 +11261,12 @@ function K_SCIENCE_MODULES() { return [
         { say: 'A tree is living too. Living things need water and food or sunlight, they grow, and they make young.', show: { kind: 'icon', name: 'tree' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches that a fish or a bird needs food and water, as one sign that it is living, and leaves out air, space and shelter), since the 2021 kindergarten standards tell what is alive by its basic needs, and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
+    sources: ['Aligned with Texas TEKS K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches that a fish or a bird needs food and water, as one sign that it is living, and leaves out air, space and shelter, and a child observing real animals), since the 2021 kindergarten standards tell what is alive by its basic needs, and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
     generators: ['sk-living-or-not', 'sk-tap-living', 'sk-living-or-not', 'sk-tap-not-living', 'sk-living-or-not'],
   },
   {
     id: 'what-plants-need',
-    order: 4,
+    order: 10,
     title: 'What a plant needs',
     tagline: 'Water, sun, air, soil and space',
     lesson: {
@@ -11285,15 +11285,15 @@ function K_SCIENCE_MODULES() { return [
       ],
       pictures: [{ serial: 'P24', step: 3, alt: 'A bean plant in a clear pot, its roots spreading through the soil' }],
     },
-    sources: ['Aligned with Texas TEKS K.12A (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow) and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
+    sources: ['Aligned with Texas TEKS K.12A in part (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow; this lesson teaches all five needs, and leaves out a child observing real plants) and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
     generators: ['sk-plant-needs', 'sk-plant-needs', 'sk-tap-plant-need', 'sk-plant-needs', 'sk-tap-plant-need'],
   },
   {
     id: 'hot-and-cold',
-    order: 5,
+    order: 7,
     title: 'Hot and cold',
     tagline: 'Sun, fire, ice, snow',
-    requires: ['kinds-of-weather'],
+    requires: ['light-and-shadows'],   // sun and shade follows shadows, since pass QR's order (it was kinds-of-weather, which comes after it now)
     lesson: {
       // Full standard (pass JY): why the sun warms us, why we keep away from hot things, and that hot things cool and cold things
       // warm until they match the room, the idea its story turns on and the lesson never said.
@@ -11311,68 +11311,95 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.5G (describe how factors or conditions can cause objects, organisms, and systems to either change or stay the same), since the 2021 kindergarten standards no longer name temperature, and NGSS K-PS3-1 (make observations to determine the effect of sunlight on Earth\'s surface).'],
     generators: ['sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold'],
   },
+  // Sorting things, rebuilt in pass QR (engineer S3, from reader KRC's section 6). Pre-K sorts by color and by shape. Kindergarten's own ground
+  // is what a thing is made of: the same cup can be wood, metal or glass, and a sign a child can see tells which (lines, shine, seeing through,
+  // folds, stitches). The other new idea is that one pile can belong together in two ways at once, so a child has to say how it was sorted.
+  // Every thing is drawn by QRS3Thing (src/ui.jsx) from its look's words, and QRS3_PILE_HAS, below, holds what each pile has.
   {
     id: 'sort-by-looks',
-    order: 6,
+    order: 1,
     title: 'Sorting things',
     tagline: 'Shape, color, feel, and what a thing is made of',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.6): the four kinds of property the standard names (shape, color, texture
-      // and material), each shown on a real thing a five-year-old knows, and sorting as putting alike things together, with
-      // more than one way to sort the same things. Every answer the banks ask is spoken here.
-      paragraphs: ['We can tell what a thing is like by looking at it and touching it. A ball is round, and a block has corners. That is its shape, and we can sort by shape, the round things together. A ball can be red, and a sock can be blue. That is its color, and color is another way to sort.', 'Touch a thing, and you can tell how it feels. A teddy bear is soft, and a rock is hard. A log has rough, bumpy bark, and a window is smooth and flat. How a thing feels, soft or hard, smooth or rough, is called its texture.', 'What a thing is made of is called its material. A spoon is made of metal. Metal is hard and shiny, and it feels cool in your hand. A block is made of wood, from a tree. A sock and a teddy bear are made of cloth, and a book is made of paper, which is thin and tears.', 'Sorting means putting things that are alike in one group. Put every red thing in one pile and every blue thing in another, and that is sorting by color. The same things can be sorted another way too. Put the soft things together, the teddy bear and the sock, and the hard things together, the rock and the spoon. That is sorting by how they feel.'],
-      keyIdea: 'Shape, color, texture and material tell us what a thing is like. Sorting puts alike things in one group, and the same things can be sorted more than one way.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'rock' }, caption: 'The teddy bear is soft. The rock is hard.' },
-      script: [
-        { say: 'We can tell what a thing is like by looking at it and touching it. This ball is round, and this block has corners. That is its shape, and we can sort by shape, the round things together.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'block~wood' } } },
-        { say: 'Color is another way to sort. This ball is red, and this sock is blue.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'sock' } } },
-        { say: 'Touch a thing, and you can tell how it feels. This teddy bear is soft, and this rock is hard.', show: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'rock' } } },
-        { say: 'This log has rough, bumpy bark, and this window is smooth and flat. How a thing feels, soft or hard, smooth or rough, is called its texture.', show: { kind: 'pair', a: { kind: 'icon', name: 'log' }, b: { kind: 'icon', name: 'window' } } },
-        { say: 'What a thing is made of is called its material. This spoon is made of metal. Metal is hard and shiny, and it feels cool in your hand.', show: { kind: 'icon', name: 'spoon' } },
-        { say: 'This block is made of wood, from a tree. This sock is made of cloth, and so is the teddy bear.', show: { kind: 'pair', a: { kind: 'icon', name: 'block~wood' }, b: { kind: 'icon', name: 'sock' } } },
-        { say: 'This book is made of paper. Paper is thin, and it tears. A window is made of glass, which you can see through.', show: { kind: 'icon', name: 'book' } },
-        { say: 'Sorting means putting things that are alike in one group. Put every red thing in one pile and every blue thing in another. That is sorting by color.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'sock' } } },
-        { say: 'The same things can be sorted another way too. Put the soft things together, the teddy bear and the sock, and the hard things together, the rock and the spoon. That is sorting by how they feel.', show: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'spoon' } } },
-        { say: 'Shape, color, texture and material. Look, touch, pick a way to sort, and then try another way.', show: { kind: 'flow', steps: ['shape', 'color', 'texture', 'material'] } },
+      paragraphs: [
+        'Sorting is putting things in piles, so that the things in a pile belong together. You can sort by color, by shape, by texture or by material.',
+        'Texture is how something feels. A log is rough, a glass cup is smooth, and a sock is soft, so you could tell them apart with your eyes shut.',
+        'Material is what a thing is made of, and you can look for a sign. Wood has lines in it, and you can see through a glass cup. Metal is hard and shiny, paper has folds, and cloth often has stitches.',
+        'One pile can belong together in two ways. A pile of red balls is all red and all round too, so it matters how you sort. Mix up the same toys, and you can sort them all over again in a new way.',
       ],
-      pictures: [{ serial: 'P38', step: 7, alt: 'A child sorting toys into a red pile and a blue pile on the floor' }],
+      keyIdea: 'Color, shape, texture and material tell us about a thing. The same things can be sorted in more than one way.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'cup~wood' }, b: { kind: 'icon', name: 'cup~glass' }, caption: 'This cup is made of wood. This cup is made of glass, so we can see through it.' },
+      script: [
+        { say: 'Sorting is putting things in piles, so the things in a pile belong together. How could you sort a cup, a hat and a boat?', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup~wood' }, { kind: 'icon', name: 'hat~blue-cloth' }, { kind: 'icon', name: 'boat~red-wood' }] } },
+        { say: 'How were these piles sorted? By color! Everything in this pile is red, and everything in that pile is yellow.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red' }, b: { kind: 'icon', name: 'pile~yellow' } } },
+        { say: 'How were these piles sorted? By shape! This pile has round things, and that pile has stars, and their colors are all mixed up.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~round' }, b: { kind: 'icon', name: 'pile~star' } } },
+        { say: 'Texture is how something feels. A log is rough, because its bark is full of bumps, and a sock is soft. A glass cup is smooth, with no bumps at all.', show: { kind: 'row', items: [{ kind: 'icon', name: 'log' }, { kind: 'icon', name: 'sock~red-cloth' }, { kind: 'icon', name: 'cup~glass' }] } },
+        { say: 'The material is what a thing is made of. This cup is made of wood, and you can see its lines. The tree had them first!', show: { kind: 'icon', name: 'cup~wood' } },
+        { say: 'Here is another cup, and it is made of metal. Metal is hard and shiny, and it can feel cool in your hand.', show: { kind: 'icon', name: 'cup~metal' } },
+        { say: 'This cup is made of glass, so we can see the red stick right through it. Glass can break, so ask a grown-up before you pick it up.', show: { kind: 'icon', name: 'cup~glass' } },
+        { say: 'What is each cup made of? Wood, metal and glass. All three have the same shape, and each one is a different material.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup~wood' }, { kind: 'icon', name: 'cup~metal' }, { kind: 'icon', name: 'cup~glass' }] } },
+        { say: 'What is this hat made of? Paper, because we can see its folds. That hat is made of cloth, and little stitches hold it together.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat~yellow-paper' }, b: { kind: 'icon', name: 'hat~blue-cloth' } } },
+        { say: 'Listen. It is round, and it is made of wood. Which one is it? The ball! The square is made of wood too, and it is not round.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball~yellow-wood' }, b: { kind: 'icon', name: 'square~red-wood' } } },
+        { say: 'Lots of words can tell about one thing. This ball is blue, and it is round, and it is cloth. Which word tells its material? Cloth. Which word tells its shape? Round.', show: { kind: 'icon', name: 'ball~blue-cloth' } },
+        { say: 'This plate is blue and smooth, and it is glass. Which word tells its color? Blue. Which word tells its texture? Smooth.', show: { kind: 'icon', name: 'plate~blue-glass' } },
+        { say: 'Look closely, because this pile is sorted by color. Which one goes in it? The star, because it is red like the rest.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red-round' }, b: { kind: 'icon', name: 'star~red-cloth' } } },
+        { say: 'Here is the same pile again, and now it is sorted by shape. Which one goes in it? The ball! It is blue, and it is round like the rest.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red-round' }, b: { kind: 'icon', name: 'ball~blue-cloth' } } },
+        { say: 'How were these piles sorted? By material! Everything in this pile is made of wood, and everything in that pile is made of metal.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~wood' }, b: { kind: 'icon', name: 'pile~metal' } } },
+        { say: 'How were these piles sorted? By texture! The things in this pile are soft, and the things in that pile are rough.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~soft' }, b: { kind: 'icon', name: 'pile~rough' } } },
+        { say: 'Your turn, with a grown-up. Find six toys and sort them into two piles. Then mix up the piles, and sort the same toys a new way.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~blue-star' }, b: { kind: 'icon', name: 'pile~yellow-square' } } },
+      ],
+      pictures: [{ serial: 'P38', step: 1, alt: 'A child sorting toys into a red pile and a blue pile on the floor' }, { serial: 'P354', step: 7, alt: 'A wooden cup, a metal cup and a glass cup in a row on a kitchen table' }],
     },
-    sources: ['Aligned with Texas TEKS K.6 in part (identify and record observable physical properties of objects, including shape, color, texture, and material, and generate ways to classify objects; this lesson teaches telling a thing\'s shape, color, texture and material, and ways to sort things by them, and leaves out recording what one observes) and NGSS 2-PS1-1 (plan and conduct an investigation to describe and classify different kinds of materials by their observable properties), which NGSS places in grade 2.'],
-    generators: ['sk-how-it-feels', 'sk-made-of', 'sk-tap-property', 'sk-how-sorted', 'sk-how-it-feels'],
+    sources: ['Aligned with Texas TEKS K.6 in part (19 TAC §112.2, Adopted 2021: identify and record observable physical properties of objects, including shape, color, texture, and material, and generate ways to classify objects; this lesson teaches telling a thing\'s shape, color, texture and material and sorting by each, and its last line asks a child to find two ways of sorting real toys with a grown-up; it leaves out observing real things and recording what a child finds) and NGSS 2-PS1-1 in part (plan and conduct an investigation to describe and classify different kinds of materials by their observable properties, which NGSS places in grade 2; this lesson teaches describing and classifying materials by what is seen and felt, and leaves out planning and conducting the investigation).'],
+    generators: ['sk-made-of', 'sk-how-sorted', 'sk-two-clues', 'sk-join-pile', 'sk-which-word'],
   },
+  // Magnets, rebuilt in pass QR (engineer S3, from reader KRC's section 7) around the standard's own word, predict. A child guesses from three
+  // things: what the thing is made of, how far away the magnet is, and which ends of two magnets face each other. Two metals a magnet leaves
+  // alone, a penny and foil, stand beside the steel it pulls, and a magnet at work is read as pulling or pushing from what moves. The safety
+  // line's words are the grade 2 Magnets lesson's. Every drawing is in src/ui.jsx (QRS3Bar, QRS3Reach, QRS3Two and QRS3Job).
   {
     id: 'magnets-k',
-    order: 7,
+    order: 4,
     title: 'Magnets',
-    tagline: 'What a magnet pulls, and how magnets push and pull',
+    tagline: 'Guess what a magnet will do, and why',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.7): a magnet pulls things made of iron or steel (a steel paper clip, a steel
-      // nail) and not wood, cloth, or a penny, which is metal without iron; two magnets pull together one way and push
-      // apart the other; a fridge magnet pulls through paper to the steel door; and magnets never go in a mouth. It says the
-      // same things in the same words as the grade 2 Magnets lesson, so a child hears one voice.
-      paragraphs: ['A magnet can pull some things toward it, even before it touches them. Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel is mostly iron. A magnet pulls iron and steel. A nail is steel too, so a magnet pulls a nail.', 'A magnet does not pull this rock, a block of wood or a sock. None of them is made of iron or steel. A magnet does not pull every metal either. A penny is metal, but it has no iron in it, so a magnet does not pull a penny.', 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap. Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door. Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.'],
-      keyIdea: 'A magnet pulls things made of iron or steel, like a paper clip or a nail, and not wood, cloth or a penny. Two magnets pull together one way and push apart the other way.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'clip' }, caption: 'A magnet pulls a paper clip. The paper clip is steel, and steel is mostly iron.' },
+      paragraphs: [
+        'A magnet can pull some things toward it, even before it touches them. It pulls things made of iron or steel, and steel is mostly iron. A nail, a screw and a soup can are all steel.',
+        'A magnet does not pull wood, cloth or rock. It does not pull every metal, either. A penny and a sheet of foil are metal, and they have no iron or steel in them.',
+        'A magnet\'s pull is strong up close and weak far away, and it can go right through paper. That is how a magnet holds your drawing on a steel fridge door.',
+        'A magnet has two ends. When two different ends face each other, the magnets pull together. When two ends that are the same face each other, they push apart. Turn one magnet around, and you can change a push into a pull.',
+        'Magnets never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.',
+      ],
+      keyIdea: 'A magnet pulls things made of iron or steel, and not wood, cloth or a penny. Two magnets pull together one way and push apart the other way.',
+      example: { kind: 'icon', name: 'magnet~near-clip', caption: 'The magnet is near the paper clip. The clip is steel, so it will jump to the magnet.' },
       script: [
         { say: 'This is a magnet. A magnet can pull some things toward it, even before it touches them.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel is mostly iron. A magnet pulls iron and steel.', show: { kind: 'icon', name: 'clip' } },
-        { say: 'A nail is steel too, so a magnet pulls a nail.', show: { kind: 'icon', name: 'nail' } },
-        { say: 'A magnet does not pull this rock, a block of wood or a sock. None of them is made of iron or steel.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock' }, b: { kind: 'icon', name: 'block~wood' } } },
-        { say: 'A magnet does not pull every metal. This penny is metal, but it has no iron in it, so a magnet does not pull a penny.', show: { kind: 'icon', name: 'penny' } },
-        { say: 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap.', show: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'magnet' } } },
-        { say: 'Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', show: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'magnet' } } },
-        { say: 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'A magnet pulls things made of iron or steel, like a paper clip or a nail. Magnets can pull, and they can push.', show: { kind: 'pair', a: { kind: 'icon', name: 'clip' }, b: { kind: 'icon', name: 'nail' } } },
+        { say: 'Here is a magnet near a paper clip. What will the clip do? Jump to the magnet! The clip is made of steel, and a magnet pulls steel.', show: { kind: 'icon', name: 'magnet~near-clip' } },
+        { say: 'A magnet pulls things made of iron or steel, and steel is mostly iron. This nail is steel. This screw is steel, and so is this soup can.', show: { kind: 'row', items: [{ kind: 'icon', name: 'nail' }, { kind: 'icon', name: 'screw~big' }, { kind: 'icon', name: 'can~soup' }] } },
+        { say: 'Does a magnet pull these scissors? Yes, because the blades are steel. It pulls this fridge door too, because the door is steel.', show: { kind: 'pair', a: { kind: 'icon', name: 'scissors' }, b: { kind: 'icon', name: 'fridge' } } },
+        { say: 'Does a magnet pull this sock? No, and it does not pull a block of wood or a rock. The rock is not made of iron or steel.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'block~wood' }, { kind: 'icon', name: 'rock' }] } },
+        { say: 'Here is a tricky one. This penny is metal and this foil is metal, and a magnet pulls neither one. They have no iron or steel in them.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'foil~sheet' } } },
+        { say: 'Which one will a magnet pull? The nail. Which one will a magnet leave behind? The crayon, because it is made of wax.', show: { kind: 'pair', a: { kind: 'icon', name: 'nail' }, b: { kind: 'icon', name: 'crayon' } } },
+        { say: 'Now this magnet is far from the clip, and far away its pull is weak. What will the clip do? Stay where it is, until the magnet comes closer.', show: { kind: 'icon', name: 'magnet~far-clip' } },
+        { say: 'This time there is paper between the magnet and the clip. What will the clip do? Jump to the magnet! A magnet can pull right through a sheet of paper, as long as the clip is close.', show: { kind: 'icon', name: 'magnet~paper-clip' } },
+        { say: 'What will the penny do? Stay where it is, even with the magnet close by. It will not push away, because only another magnet does that.', show: { kind: 'icon', name: 'magnet~near-penny' } },
+        { say: 'A magnet has two ends. This magnet has a red end with a dot and a blue end with stripes.', show: { kind: 'icon', name: 'magnet~bar' } },
+        { say: 'What will these two magnets do? Pull together! A red end is facing a blue end, and different ends pull together with a snap. Watch your fingers!', show: { kind: 'icon', name: 'magnets~red-blue' } },
+        { say: 'Uh-oh, two red ends are facing each other this time. What will these two magnets do? Push apart! Ends that are the same always push apart.', show: { kind: 'icon', name: 'magnets~red-red' } },
+        { say: 'Now one of these magnets gets turned around. What will the magnets do? Pull together, because now a red end is facing a blue end.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'magnets~red-red' }, b: { kind: 'icon', name: 'magnets~red-blue' } } },
+        { say: 'Is the magnet pulling or pushing? Pulling! It pulls the steel door of the fridge right through the paper, and that holds the drawing up.', show: { kind: 'icon', name: 'fridge~drawing' } },
+        { say: 'Which picture shows a magnet pushing? The car! The two red ends push apart, so the car rolls away. The crane picks up steel, so its magnet is pulling.', show: { kind: 'pair', a: { kind: 'icon', name: 'car~away' }, b: { kind: 'icon', name: 'crane~scrap' } } },
+        { say: 'Magnets never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.', show: { kind: 'icon', name: 'magnet' } },
+        { say: 'Your turn, with a grown-up. Ask for one big magnet, and hold it near a spoon, a door and a toy. Guess first, and then test it.', show: { kind: 'icon', name: 'magnet~bar' } },
       ],
       pictures: [{ serial: 'P39', step: 1, alt: 'Paper clips jumping up to a red horseshoe magnet, a button and a penny left on the table' }],
     },
-    sources: ['Aligned with Texas TEKS K.7 (describe and predict how a magnet interacts with various materials and how magnets can be used to push or pull) and NGSS 3-PS2-3 (ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other), which NGSS places in grade 3.'],
-    generators: ['sk-magnet-pulls', 'sk-tap-pulled', 'sk-magnet-push', 'sk-magnet-pulls', 'sk-tap-pulled'],
+    sources: ['Aligned with Texas TEKS K.7 (19 TAC §112.2, Adopted 2021: describe and predict how a magnet interacts with various materials and how magnets can be used to push or pull) and NGSS 3-PS2-3 in part (ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other, which NGSS places in grade 3; this lesson teaches what magnets do to things they do not touch, and leaves out a child asking the questions and electric interactions).'],
+    generators: ['sk-magnet-pulls', 'sk-magnet-jump', 'sk-magnet-ends', 'sk-tap-pulled', 'sk-magnet-job'],
   },
   {
     id: 'light-and-shadows',
-    order: 8,
+    order: 5,
     title: 'Light and shadows',
     tagline: 'Seeing needs light, and a shadow is where the light cannot go',
     lesson: {
@@ -11399,62 +11426,89 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.8A (communicate the idea that objects can only be seen when a light source is present and compare the effects of different amounts of light on the appearance of objects) and K.8B in part (demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows; this lesson teaches that light goes through a window and clear water, and that a book, a wall or a hand blocks it and makes a shadow, and leaves out demonstrating it with a light), and NGSS 1-PS4-2 (make observations to construct an evidence-based account that objects can be seen only when illuminated) and 1-PS4-3 (plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light), which NGSS places in grade 1.'],
     generators: ['sk-makes-light', 'sk-see-in-dark', 'sk-light-through', 'sk-shadow', 'sk-light-through'],
   },
+  // Looking at rocks, rebuilt in pass QR (engineer S3, from reader KRC's section 9). It sorts rocks by the four properties the standard names,
+  // two words at a time. The new idea: a rock can tell you where it has been. A river rolls a rock for years and wears its edges away, so it
+  // is smooth and round; a rock that broke off a bigger one still has its sharp edges. Every rock is drawn beside the same small ladybug, so
+  // its size shows on any screen (QRS3Rock in src/ui.jsx), and QRS3_ROCKS, below, holds what each one is like.
   {
     id: 'kinds-of-rocks',
-    order: 9,
+    order: 2,
     title: 'Looking at rocks',
-    tagline: 'Big or small, round or flat, smooth or rough',
+    tagline: 'Big or little, round or flat, smooth or rough',
     requires: ['sort-by-looks'],
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.10A): rocks sorted by the four properties the standard names, size (a
-      // pebble, a boulder), shape (round, flat, pointy), color (gray, brown, white, speckled) and texture (a river pebble is
-      // smooth because water rolled it against other rocks for a very long time; many rocks are rough and bumpy).
-      paragraphs: ['Rocks are everywhere, in the yard, by the river and under the soil. With a grown-up, pick one up and look closely. Rocks come in many sizes. A pebble is a tiny rock you can hold between two fingers. A boulder is a rock so big that you could climb on it.', 'Rocks come in many shapes. Some are round, some are flat, and some have pointy corners. Rocks come in many colors too. Some are gray, some are brown or white, and some are speckled, with spots of many colors.', 'Touch a rock to feel its texture. A river pebble is smooth, because water rolled it against other rocks for a very long time. Many rocks are rough and bumpy.', 'We can sort rocks by size, by shape, by color or by how they feel. Put the smooth rocks in one pile and the rough rocks in another.'],
-      keyIdea: 'Rocks come in many sizes, shapes, colors and textures. A pebble is tiny and a boulder is huge, a river pebble is smooth, and we can sort rocks by any of those.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'boulder' }, caption: 'A pebble is a tiny rock. A boulder is a huge one.' },
-      script: [
-        { say: 'Rocks are everywhere, in the yard, by the river and under the soil. With a grown-up, pick up a rock and look closely.', show: { kind: 'icon', name: 'rock' } },
-        { say: 'Rocks come in many sizes. A pebble is a tiny rock you can hold between two fingers.', show: { kind: 'icon', name: 'pebble' } },
-        { say: 'A boulder is a rock so big that you could climb on it.', show: { kind: 'icon', name: 'boulder' } },
-        { say: 'Rocks come in many shapes. This pebble is round, this rock is flat, and some rocks have pointy corners.', show: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'flatrock' } } },
-        { say: 'Rocks come in many colors. Some are gray, some are brown or white, and this one is speckled, with spots of many colors.', show: { kind: 'icon', name: 'speckled' } },
-        { say: 'Touch a rock to feel its texture. This river pebble is smooth, because water rolled it against other rocks for a very long time. This rock is rough and bumpy.', show: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'rock' } } },
-        { say: 'We can sort rocks by size, by shape, by color or by how they feel. Put the smooth pebble in one pile and the rough rock in another.', show: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'rock' } } },
-        { say: 'Look at the size of a rock, its shape, its color and how it feels, and you can sort it.', show: { kind: 'flow', steps: ['size', 'shape', 'color', 'feel'] } },
+      paragraphs: [
+        'Rocks come in lots of sizes, shapes, colors and textures. A little one is called a pebble, and one that is bigger than you are is called a boulder.',
+        'You can tell about a rock with words. It is big or little, it is round, flat or pointy, it has a color, and it feels smooth or rough. Then you can sort a pile of rocks by any one of those.',
+        'A rock can tell you where it has been, too. A river rolls its rocks along, and they bump into each other until their sharp edges wear away. That takes years, and it leaves them smooth and round.',
+        'A rock that is rough and pointy most likely broke off a bigger rock. Its sharp edges are still there.',
       ],
-      pictures: [{ serial: 'P41', step: 0, alt: 'Rocks of many sizes, shapes and colors spread on a table, a speckled pink one among them' }],
+      keyIdea: 'Sort rocks by size, shape, color or texture. A smooth, round rock was most likely rolled by a river, and a rough, pointy one most likely broke off a bigger rock.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-gray-smooth' }, b: { kind: 'icon', name: 'rock~big-pointy-gray-rough' }, caption: 'This rock is round and smooth. This rock is pointy and rough.' },
+      script: [
+        { say: 'Rocks come in lots of sizes, shapes, colors and textures. Let\'s look at each rock and say what it is like.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-brown-smooth' }, { kind: 'icon', name: 'rock~big-pointy-gray-rough' }, { kind: 'icon', name: 'rock~big-flat-white-smooth' }] } },
+        { say: 'Start with size. This rock is little. Look at the ladybug beside it, and you can tell how little it is.', show: { kind: 'icon', name: 'rock~little-round-gray-smooth' } },
+        { say: 'This rock is big! Now the same ladybug looks tiny.', show: { kind: 'icon', name: 'rock~big-round-gray-smooth' } },
+        { say: 'A rock that is bigger than you are is called a boulder. Only climb on one with a grown-up right there to help you.', show: { kind: 'icon', name: 'boulder' } },
+        { say: 'A little rock like this is called a pebble. Pebbles are nice to look at and to hold, and they are never for putting in your mouth.', show: { kind: 'icon', name: 'pebble' } },
+        { say: 'Rocks have shapes. This rock is round, this one is flat, and this one is pointy.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-white-smooth' }, { kind: 'icon', name: 'rock~big-flat-brown-smooth' }, { kind: 'icon', name: 'rock~big-pointy-white-rough' }] } },
+        { say: 'Rocks have colors. This rock is brown, this one is white, and this one is speckled, which means it is covered with little spots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-brown-smooth' }, { kind: 'icon', name: 'rock~big-round-white-smooth' }, { kind: 'icon', name: 'rock~big-round-speckled-smooth' }] } },
+        { say: 'Rocks have textures too, and texture is how something feels. This rock is smooth, and this one is rough, with cracks and bumps all over it.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-brown-smooth' }, b: { kind: 'icon', name: 'rock~big-round-brown-rough' } } },
+        { say: 'Which rock is flat and gray? This one! The other rock is flat too, and its color is brown.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-flat-gray-rough' }, b: { kind: 'icon', name: 'rock~big-flat-brown-smooth' } } },
+        { say: 'Which words tell about this rock? Little, pointy and speckled. All three words have to be right, or we try again.', show: { kind: 'icon', name: 'rock~little-pointy-speckled-rough' } },
+        { say: 'How were these rocks sorted? By size! The big rocks are all in this pile, and the little ones are in that pile.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~big-rock' }, b: { kind: 'icon', name: 'pile~little-rock' } } },
+        { say: 'How were these rocks sorted? By texture! This pile is all smooth, and that pile is all rough. We can sort rocks by shape or by color, too.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~smooth-rock' }, b: { kind: 'icon', name: 'pile~rough-rock' } } },
+        { say: 'These piles are sorted by shape. Which pile does this rock go in? The rock is pointy, so it goes in the pile of pointy rocks.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-pointy-white-rough' }, b: { kind: 'icon', name: 'pile~pointy-rock' } } },
+        { say: 'A rock can even tell you where it has been. What most likely happened to this rock? A river rolled it for years, and all that bumping wore its sharp edges away.', show: { kind: 'icon', name: 'rock~big-round-gray-smooth' } },
+        { say: 'What most likely happened to this rock? It broke off a bigger rock. That is why it is rough, and why its edges are still sharp.', show: { kind: 'icon', name: 'rock~big-pointy-gray-rough' } },
+        { say: 'Which rock did a river most likely roll for years? The smooth, round one. Which rock most likely broke off a bigger rock? The rough, pointy one.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-white-smooth' }, b: { kind: 'icon', name: 'rock~big-pointy-brown-rough' } } },
+        { say: 'Your turn, with a grown-up. Pick up a rock as big as your hand. Tell its size, shape, color and texture, and guess where it has been.', show: { kind: 'icon', name: 'rock~big-flat-speckled-rough' } },
+      ],
+      pictures: [{ serial: 'P41', step: 0, alt: 'Rocks of many sizes, shapes and colors spread on a table, a speckled pink one among them' }, { serial: 'P355', step: 13, alt: 'Smooth, round rocks on the bank of a river, with a child and a grown-up beside them' }],
     },
-    sources: ['Aligned with Texas TEKS K.10A (describe and classify rocks by the observable properties of size, shape, color, and texture).'],
-    generators: ['sk-which-rock', 'sk-tap-rock', 'sk-rock-feel', 'sk-rocks-sorted', 'sk-which-rock'],
+    sources: ['Aligned with Texas TEKS K.10A (19 TAC §112.2, Adopted 2021: describe and classify rocks by the observable properties of size, shape, color, and texture).'],
+    generators: ['sk-tap-rock', 'sk-rocks-sorted', 'sk-rock-words', 'sk-rock-pile', 'sk-rock-story'],
   },
+  // Using rocks, soil and water, rebuilt in pass QR (engineer S3, from reader KRC's section 10). The new idea: people change what the Earth
+  // gives them, clay into bricks and pots, sand into glass, and one thing has many jobs. Each fact a bank asks is on a line first, and every
+  // picture is one of the trays or the uses drawn in src/ui.jsx (QRS3Earth and QRS3Use). A hot oven, a fire and crushed rock are grown-ups' work.
   {
     id: 'rocks-soil-and-water',
-    order: 10,
+    order: 3,
     title: 'Using rocks, soil and water',
-    tagline: 'The Earth gives us rocks, soil and water, and we use them every day',
+    tagline: 'What we make, grow and do with them',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.11): practical uses a five-year-old can see. Rocks build a stone wall and a
-      // step, gravel makes a path and crushed rock lies under most roads; soil grows most of the plants we eat, and clay, a sticky soil,
-      // is baked into pots and bricks; water is for drinking, cooking, washing, plants and animals, fires and boats; sand is
-      // tiny bits of rock, and glass is made from melted sand. Every claim was checked.
-      paragraphs: ['Rocks, soil and water come from the Earth, and we use all three every day. We build with rocks. A stone wall is rocks stacked up, and a stone step is one flat rock. Little rocks called gravel make a path or a driveway, and crushed rock is under most roads.', 'Soil is where most plants grow. A carrot grows down in it, and an apple tree stands in it, so farmers need soil to grow plants in their fields. Clay is a sticky kind of soil. People shape clay into pots and bricks and bake them hard.', 'Clean water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths. A plant needs water too, and so does every animal, and a fish lives in it. Firefighters spray water from a hose to put out a fire, and boats float on water.', 'Sand is tiny bits of rock. We build sandcastles with it, and glass is made from sand that was melted and cooled.'],
-      keyIdea: 'We build with rocks, we grow plants in soil, and we drink, cook and wash with water. The Earth gives us all three.',
-      example: { kind: 'flow', steps: ['rocks to build with', 'soil to grow in', 'water to drink'], caption: 'Three things from the Earth that we use every day.' },
-      script: [
-        { say: 'Rocks, soil and water come from the Earth, and we use all three every day.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock' }, b: { kind: 'icon', name: 'drop' } } },
-        { say: 'We build with rocks. This stone wall is rocks stacked up, and a stone step is one flat rock.', show: { kind: 'icon', name: 'wall' } },
-        { say: 'Little rocks called gravel make a path or a driveway, and crushed rock is under most roads.', show: { kind: 'icon', name: 'gravel' } },
-        { say: 'Soil is where most plants grow. A carrot grows down in it, and an apple tree stands in it, so farmers need soil to grow plants in their fields.', show: { kind: 'icon', name: 'soil' } },
-        { say: 'Clay is a sticky kind of soil. People shape clay into pots and bricks and bake them hard.', show: { kind: 'icon', name: 'bricks' } },
-        { say: 'Clean water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths.', show: { kind: 'icon', name: 'drop' } },
-        { say: 'A plant needs water too, and so does every animal, and a fish lives in it. Firefighters spray water from a hose to put out a fire, and boats float on water.', show: { kind: 'pair', a: { kind: 'icon', name: 'drop' }, b: { kind: 'icon', name: 'fish' } } },
-        { say: 'Sand is tiny bits of rock. We build sandcastles with it, and this glass is made from sand that was melted and cooled.', show: { kind: 'icon', name: 'glass' } },
-        { say: 'Rocks to build with, soil to grow in, and water to drink. The Earth gives us all three.', show: { kind: 'flow', steps: ['rocks', 'soil', 'water'] } },
+      paragraphs: [
+        'Rocks, soil and water all come from the Earth. We build walls and steps with rocks, and gravel, which is lots of little rocks, makes a driveway. Crushed rock is under most roads.',
+        'Farmers plant seeds in soil, and roots grow down in it. Clay is a sticky kind of soil. People shape it into bricks, bowls and pots, and then they bake it in a very hot oven until it is hard.',
+        'Sand is mostly tiny bits of rock. You can build a castle with it, and people melt it to make glass. The window in your room was sand once.',
+        'Clean water is for drinking and cooking, and we wash with water too. Firefighters spray water from a hose to put out a fire, and boats float on it.',
       ],
-      pictures: [{ serial: 'P42', step: 1, alt: 'A low stone wall around a garden bed of dark soil with green sprouts and a watering can beside it' }],
+      keyIdea: 'We use rocks, soil and water every day, and people can change them into something new, like clay into a pot and sand into glass.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'glass~use' }, caption: 'People melt sand to make glass.' },
+      script: [
+        { say: 'Rocks, soil and water all come from the Earth, and people use them every single day.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rocks~tray' }, { kind: 'icon', name: 'soil~tray' }, { kind: 'icon', name: 'water~tray' }] } },
+        { say: 'What do we do with rocks? We stack them up to build a wall, and we lay down one big, flat rock to make a step.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'step~use' } } },
+        { say: 'Gravel is lots of little rocks. We spread it out to make a driveway, and it crunches when a car drives over it.', show: { kind: 'pair', a: { kind: 'icon', name: 'gravel~tray' }, b: { kind: 'icon', name: 'driveway~use' } } },
+        { say: 'Look at the wall. Here is one way we use rocks. Which one is another way? The road! Crushed rock is under most roads, and it helps to hold them up.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'road~use' } } },
+        { say: 'Soil is dark and crumbly. Worms live in it, and roots grow down in it. That is how we get carrots from a garden and corn from a field.', show: { kind: 'row', items: [{ kind: 'icon', name: 'soil~tray' }, { kind: 'icon', name: 'garden~use' }, { kind: 'icon', name: 'field~use' }] } },
+        { say: 'A farmer digs up the soil to make it loose. What comes next? Plant the seeds. Water them after that, because every seed needs a drink before it can grow.', show: { kind: 'icon', name: 'soil~tray' } },
+        { say: 'People can change what the Earth gives them. Clay is a sticky kind of soil, and we can shape it like dough.', show: { kind: 'icon', name: 'clay~tray' } },
+        { say: 'People dig up clay and shape it into bricks or a pot. What comes next? Bake it until it is hard, in an oven much hotter than yours.', show: { kind: 'row', items: [{ kind: 'icon', name: 'clay~tray' }, { kind: 'icon', name: 'bricks~use' }, { kind: 'icon', name: 'pot~use' }] } },
+        { say: 'What is this bowl made from? Clay! Somebody shaped it with their hands, and then it was baked.', show: { kind: 'icon', name: 'bowl~use' } },
+        { say: 'Sand is mostly tiny bits of rock, and it pours right through your fingers. Pack wet sand in a bucket, turn the bucket over, and there is your castle.', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'castle~use' } } },
+        { say: 'Here is a surprise. People melt sand until it is runny like honey. What comes next? Shape it and let it cool, and now it is glass!', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'glass~use' } } },
+        { say: 'What is this wall made from? Rocks. What is the glass in this window made from? Sand, the very same stuff you pack into a castle at the beach.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'window~use' } } },
+        { say: 'Clean water is for drinking and for cooking noodles. We wash our hands with water too. First rub on the soap and count to twenty, and then rinse off the soap.', show: { kind: 'row', items: [{ kind: 'icon', name: 'water~drink' }, { kind: 'icon', name: 'water~cook' }, { kind: 'icon', name: 'water~wash' }] } },
+        { say: 'Which one is another way to use water? Boats float on it. Firefighters spray water from a hose to put out a fire, and that is a job for grown-ups.', show: { kind: 'pair', a: { kind: 'icon', name: 'water~boat' }, b: { kind: 'icon', name: 'water~hose' } } },
+        { say: 'Listen. It is sticky, and we can shape it like dough. Which one is it? Clay! Water is too runny to shape.', show: { kind: 'pair', a: { kind: 'icon', name: 'clay~tray' }, b: { kind: 'icon', name: 'water~tray' } } },
+        { say: 'Which one do we stack up to build a wall? Rocks! A pile of sand would slide right down.', show: { kind: 'pair', a: { kind: 'icon', name: 'rocks~tray' }, b: { kind: 'icon', name: 'sand~tray' } } },
+        { say: 'Your turn, with a grown-up. Hunt around your home for something made from rocks, clay or sand. You could start with a window!', show: { kind: 'icon', name: 'window~use' } },
+      ],
+      pictures: [{ serial: 'P42', step: 4, alt: 'A low stone wall around a garden bed of dark soil with green sprouts and a watering can beside it' }, { serial: 'P356', step: 7, alt: 'A grown-up shaping a clay pot with wet hands while a child watches' }],
     },
-    sources: ['Aligned with Texas TEKS K.11 (observe and generate examples of practical uses for rocks, soil, and water).'],
-    generators: ['sk-earth-uses', 'sk-tap-earth', 'sk-earth-uses', 'sk-water-uses', 'sk-tap-earth'],
+    sources: ['Aligned with Texas TEKS K.11 in part (19 TAC §112.2, Adopted 2021: observe and generate examples of practical uses for rocks, soil, and water; this lesson teaches practical uses of all three and asks a child for another use of each, and its last line sends a child to find some at home with a grown-up; it leaves out observing real uses and examples a child thinks of alone).'],
+    generators: ['sk-earth-uses', 'sk-made-from', 'sk-earth-another', 'sk-tap-earth', 'sk-earth-steps'],
   },
 ]; }
 
@@ -30562,87 +30616,7 @@ Object.assign(GENERATORS, {
   // (K.8A and K.8B), kinds of rocks (K.10A) and uses of rocks, soil and water (K.11). Each entry is [what is asked, the
   // choices, the right one, the reason said after]; a setup line, when there is one, is the fifth item and the question
   // names it with this. Every answer and every picture asked for is spoken in its lesson, which the checks prove.
-  // ---------------------------------------------------------------------------------------------------------------
-  'sk-how-it-feels': (rng) => {
-    const Q = [['teddy', 'Look at the teddy bear. Does it feel soft or hard?', ['Soft', 'Hard'], 'Soft', 'The teddy bear is soft. It is made of cloth, and it squashes when you squeeze it.'],
-      ['rock', 'Look at the rock. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The rock is hard. It does not squash at all when you squeeze it.'],
-      ['sock', 'Look at the sock. Does it feel soft or hard?', ['Soft', 'Hard'], 'Soft', 'The sock is soft, because it is made of cloth.'],
-      ['spoon', 'Look at the spoon. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The spoon is hard. It is made of metal.'],
-      ['log', 'Look at the log. Is its bark smooth or rough?', ['Smooth', 'Rough'], 'Rough', 'The bark on a log is rough and bumpy. Rough is how it feels, its texture.'],
-      ['window', 'Look at the window. Is the glass smooth or rough?', ['Smooth', 'Rough'], 'Smooth', 'A window is smooth and flat. Your hand slides right across it.'],
-      ['ball', 'Look at the ball. Is it smooth or rough?', ['Smooth', 'Rough'], 'Smooth', 'The ball is smooth, with no bumps. Smooth is how it feels, its texture.'],
-      ['block~wood', 'Look at the block. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The block is hard. It is made of wood, from a tree.']];
-    const [name, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: [...choices], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-made-of': (rng) => {
-    const Q = [['spoon', 'Look at the spoon. What is it made of?', ['Metal', 'Wood', 'Cloth'], 'Metal', 'The spoon is made of metal. Metal is hard and shiny.'],
-      ['block~wood', 'Look at the block. What is it made of?', ['Wood', 'Metal', 'Paper'], 'Wood', 'The block is made of wood, which comes from a tree.'],
-      ['sock', 'Look at the sock. What is it made of?', ['Cloth', 'Wood', 'Glass'], 'Cloth', 'The sock is made of cloth, which is soft.'],
-      ['window', 'Look at the window. What is it made of?', ['Glass', 'Cloth', 'Wood'], 'Glass', 'The window is made of glass, which you can see through.'],
-      ['book', 'Look at the book. What are its pages made of?', ['Paper', 'Metal', 'Glass'], 'Paper', 'The pages of a book are made of paper. Paper is thin, and it tears.'],
-      ['teddy', 'Look at the teddy bear. What is it made of?', ['Cloth', 'Metal', 'Glass'], 'Cloth', 'The teddy bear is made of cloth, and that is why it is soft.']];
-    const [name, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-tap-property': (rng) => {
-    const Q = [['Tap the soft one.', 'teddy', 'rock', 'The teddy bear is soft, because it is made of cloth. The rock is hard.'],
-      ['Tap the soft one.', 'sock', 'spoon', 'The sock is soft, because it is made of cloth. The spoon is hard metal.'],
-      ['Tap the hard one.', 'rock', 'teddy', 'The rock is hard. It does not squash when you squeeze it, and the teddy bear does.'],
-      ['Tap the hard one.', 'block~wood', 'sock', 'The block is hard, because it is made of wood. The sock is soft cloth.'],
-      ['Tap the one that is made of wood.', 'block~wood', 'sock', 'The block is made of wood, from a tree. The sock is made of cloth.'],
-      ['Tap the one that is made of metal.', 'spoon', 'teddy', 'The spoon is made of metal, hard and shiny. The teddy bear is made of cloth.'],
-      ['Tap the round one.', 'ball', 'block~wood', 'The ball is round. The block has corners. That is their shape.'],
-      ['Tap the one with corners.', 'block~wood', 'ball', 'The block has corners. The ball is round, with no corners at all.'],
-      ['Tap the one that is rough.', 'log', 'window', 'The log has rough, bumpy bark. The window is smooth and flat.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-how-sorted': (rng) => {
-    const Q = [['A red ball, a red hat and a red cup are in one pile.', 'How was this pile sorted?', ['By color', 'By shape', 'By how they feel'], 'By color', 'Every thing in the pile is red, so the pile was sorted by color.'],
-      ['The teddy bear and the sock are in one pile, and the rock and the spoon are in another.', 'How were these piles sorted?', ['By how they feel', 'By color', 'By shape'], 'By how they feel', 'The teddy bear and the sock are soft, and the rock and the spoon are hard. The piles were sorted by how they feel.'],
-      ['A spoon, a nail and a paper clip are in one pile. They are all made of metal.', 'How was this pile sorted?', ['By what they are made of', 'By color', 'By shape'], 'By what they are made of', 'The spoon, the nail and the paper clip are all made of metal, so the pile was sorted by material, what the things are made of.'],
-      ['A ball, an orange and a marble are in one pile. They are all round.', 'How was this pile sorted?', ['By shape', 'By color', 'By what they are made of'], 'By shape', 'The ball, the orange and the marble are all round, so the pile was sorted by shape.'],
-      ['A block and a log are in one pile. Both are made of wood.', 'How was this pile sorted?', ['By what they are made of', 'By shape', 'By color'], 'By what they are made of', 'The block and the log are both made of wood, so the pile was sorted by material, what the things are made of.'],
-      ['Three blue things are in one pile, and three red things are in another.', 'How were these piles sorted?', ['By color', 'By shape', 'By how they feel'], 'By color', 'One pile is all blue and the other is all red, so the piles were sorted by color.']];
-    const [story, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-magnet-pulls': (rng) => {
-    const Q = [['clip', 'Look at the paper clip. Does a magnet pull it?', 'Yes', 'A magnet pulls the paper clip. The paper clip is steel, and steel is mostly iron.'],
-      ['nail', 'Look at the nail. Does a magnet pull it?', 'Yes', 'A magnet pulls the nail. The nail is steel, and steel is mostly iron.'],
-      ['rock', 'Look at the rock. Does a magnet pull it?', 'No', 'A magnet does not pull the rock. The rock is not made of iron or steel.'],
-      ['sock', 'Look at the sock. Does a magnet pull it?', 'No', 'A magnet does not pull the sock. The sock is made of cloth, not iron or steel.'],
-      ['block~wood', 'Look at the block. Does a magnet pull it?', 'No', 'A magnet does not pull the block. The block is made of wood, not iron or steel.'],
-      ['penny', 'Look at the penny. Does a magnet pull it?', 'No', 'A magnet does not pull the penny. A penny is metal, but it has no iron in it, and a magnet pulls iron.'],
-      ['flower', 'Look at the flower. Does a magnet pull it?', 'No', 'A magnet does not pull the flower. A flower is not made of iron or steel.']];
-    const [name, prompt, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: ['Yes', 'No'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-tap-pulled': (rng) => {
-    const Q = [['Tap what a magnet pulls.', 'clip', 'rock', 'A magnet pulls the paper clip, because it is steel, and steel is mostly iron. The rock is not made of iron or steel.'],
-      ['Tap what a magnet pulls.', 'nail', 'sock', 'A magnet pulls the nail, because it is steel, and steel is mostly iron. A sock is made of cloth.'],
-      ['Tap what a magnet pulls.', 'clip', 'block~wood', 'A magnet pulls the paper clip, because it is steel, and steel is mostly iron. This block is made of wood.'],
-      ['Tap what a magnet pulls.', 'nail', 'penny', 'A magnet pulls the nail, because it is steel, and steel is mostly iron. A penny is metal with no iron in it.'],
-      ['Tap what a magnet does not pull.', 'rock', 'clip', 'A magnet does not pull the rock, because the rock is not made of iron or steel. It pulls the steel paper clip.'],
-      ['Tap what a magnet does not pull.', 'sock', 'nail', 'A magnet does not pull the sock, because it is made of cloth, not iron or steel. It pulls the steel nail.'],
-      ['Tap what a magnet does not pull.', 'penny', 'clip', 'A magnet does not pull the penny. A penny is metal, but it has no iron in it. The paper clip is steel, which is mostly iron.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-magnet-push': (rng) => {
-    const Q = [['Two magnets pull together with a snap. Turn one magnet around. What happens?', ['They push apart', 'They pull harder', 'They melt'], 'They push apart', 'Turn one magnet around, and the two magnets push apart. You can feel the push in your hands.', null],
-      ['What does a magnet pull?', ['Things made of iron or steel', 'Every single thing', 'Only wood'], 'Things made of iron or steel', 'A magnet pulls things made of iron or steel, like a paper clip or a nail.', null],
-      ['What is holding this drawing up?', ['A magnet', 'The wind', 'Water'], 'A magnet', 'A magnet on the fridge holds the drawing up. It pulls through the paper to the steel door.', 'A drawing stays up on the steel fridge door with no tape and no glue.'],
-      ['Can a magnet pull a paper clip through a piece of paper?', ['Yes, it pulls through the paper', 'No, paper stops it'], 'Yes, it pulls through the paper', 'A magnet pulls through paper. That is how a fridge magnet holds up a drawing.', null],
-      ['A magnet can pull. What else can a magnet do?', ['Push', 'Sing', 'Grow'], 'Push', 'Magnets can pull, and magnets can push. Two magnets end to end push apart one way and pull together the other way.', null],
-      ['Where should a magnet never go?', ['In your mouth', 'On the fridge', 'Near a paper clip'], 'In your mouth', 'Magnets are for pulling and pushing, never for your mouth. Keep them out of your mouth and away from babies.', null],
-      ['What is a paper clip made of?', ['Steel, which is mostly iron', 'Wood', 'Cloth'], 'Steel, which is mostly iron', 'A paper clip is made of steel, and steel is mostly iron. That is why a magnet pulls it.', null],
-      ['Does a magnet pull every kind of metal?', ['No, it pulls iron and steel', 'Yes, every metal'], 'No, it pulls iron and steel', 'A magnet does not pull every metal. A penny is metal with no iron in it, so a magnet does not pull it.', null],
-      ['Does a magnet have to touch a paper clip to pull it?', ['No, it pulls from a little way off', 'Yes, it must touch it'], 'No, it pulls from a little way off', 'A magnet can pull a paper clip toward it even before it touches it. The paper clip jumps to the magnet.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // ---------------------------------------------------------------------------------------------------------------,,,,
   'sk-makes-light': (rng) => {
     const Q = [['Tap what makes light.', 'sun', 'rock', null, 'The sun makes light. A rock makes no light of its own.'],
       ['Tap what makes light.', 'flashlight', 'cup', null, 'A flashlight makes light when you click it on. A cup makes no light.'],
@@ -30684,82 +30658,6 @@ Object.assign(GENERATORS, {
       ['Can you have a shadow in a dark room with no light?', ['No, a shadow needs light', 'Yes, always'], 'No, a shadow needs light', 'A shadow is where something blocks the light. With no light, there is nothing to block, so there is no shadow.', null],
       ['What makes a shadow?', ['Something blocking the light', 'Water', 'More light'], 'Something blocking the light', 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow.', null],
       ['Which side of the tree is its shadow on?', ['The side away from the sun', 'The side facing the sun', 'The top'], 'The side away from the sun', 'A shadow is always on the side away from the light, so the shadow is on the side of the tree away from the sun.', 'The sun shines on a tree.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-which-rock': (rng) => {
-    const Q = [['Which rock is tiny, small enough to hold between two fingers?', ['A pebble', 'A boulder'], 'A pebble', 'A pebble is a tiny rock you can hold between two fingers.', null],
-      ['Which rock is so big that you could climb on it?', ['A boulder', 'A pebble'], 'A boulder', 'A boulder is a rock so big that you could climb on it.', null],
-      ['Why is a river pebble so smooth?', ['Water rolled it against other rocks', 'Someone painted it', 'It is soft'], 'Water rolled it against other rocks', 'A river pebble is smooth because water rolled it against other rocks for a very long time, and the bumps wore away.', null],
-      ['What is a speckled rock?', ['A rock with spots of many colors', 'A soft rock', 'A round rock'], 'A rock with spots of many colors', 'A speckled rock has spots of many colors. That is its color.', null],
-      ['Name one shape a rock can be.', ['Round', 'Wet', 'Loud'], 'Round', 'Rocks come in many shapes. Some are round, some are flat, and some have pointy corners.', null],
-      ['What do you feel when you touch a rock?', ['Its texture, smooth or rough', 'Its color', 'Its name'], 'Its texture, smooth or rough', 'Touch a rock to feel its texture. A river pebble is smooth, and many rocks are rough and bumpy.', null],
-      ['Which is a way to sort rocks?', ['By size', 'By smell', 'By sound'], 'By size', 'We can sort rocks by size, by shape, by color or by how they feel.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-tap-rock': (rng) => {
-    const Q = [['Tap the pebble.', 'pebble', 'boulder', 'The pebble is the tiny rock. The boulder is the huge one.'],
-      ['Tap the boulder.', 'boulder', 'pebble', 'The boulder is the huge rock, big enough to climb on. The pebble is tiny.'],
-      ['Tap the flat rock.', 'flatrock', 'pebble', 'This rock is flat. The pebble is round.'],
-      ['Tap the round rock.', 'pebble', 'flatrock', 'The pebble is round. The other rock is flat.'],
-      ['Tap the speckled rock.', 'speckled', 'pebble', 'The speckled rock has spots of many colors. The pebble is plain gray.'],
-      ['Tap the smaller rock.', 'pebble', 'boulder', 'The pebble is smaller. A boulder is a rock so big that you could climb on it.'],
-      ['Tap the bigger rock.', 'boulder', 'pebble', 'The boulder is bigger. A pebble is a tiny rock you can hold between two fingers.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-rock-feel': (rng) => {
-    const Q = [['pebble', 'Look at the river pebble. Is it smooth or rough?', 'Smooth', 'A river pebble is smooth. Water rolled it against other rocks for a very long time.'],
-      ['rock', 'Look at the rock. Is it smooth or rough?', 'Rough', 'This rock is rough and bumpy. Rough is how it feels, its texture.'],
-      ['speckled', 'Look at the speckled rock. What color is it?', 'Spotted, with many colors', 'A speckled rock is spotted, with spots of many colors.'],
-      ['boulder', 'Look at the boulder. Is it big or tiny?', 'Big', 'A boulder is a rock so big that you could climb on it.'],
-      ['pebble', 'Look at the pebble. Is it big or tiny?', 'Tiny', 'A pebble is a tiny rock you can hold between two fingers.']];
-    const [name, prompt, answer, explain] = pick(rng, Q);
-    const choices = /smooth or rough/.test(prompt) ? ['Smooth', 'Rough'] : /big or tiny/.test(prompt) ? ['Big', 'Tiny'] : shuffle(rng, ['Spotted, with many colors', 'Plain gray', 'Plain white']);
-    return { type: 'choice', story: null, prompt, choices, answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-rocks-sorted': (rng) => {
-    const Q = [['The gray rocks are in one pile, and the white rocks are in another.', 'How were these rocks sorted?', ['By color', 'By size', 'By shape'], 'By color', 'One pile is gray and the other is white, so the rocks were sorted by color.'],
-      ['The smooth rocks are in one pile, and the rough rocks are in another.', 'How were these rocks sorted?', ['By how they feel', 'By color', 'By size'], 'By how they feel', 'Smooth and rough are how a rock feels, its texture, so the rocks were sorted by how they feel.'],
-      ['The tiny pebbles are in one pile, and the big rocks are in another.', 'How were these rocks sorted?', ['By size', 'By color', 'By how they feel'], 'By size', 'Tiny pebbles in one pile and big rocks in another is sorting by size.'],
-      ['The round rocks are in one pile, and the flat rocks are in another.', 'How were these rocks sorted?', ['By shape', 'By color', 'By size'], 'By shape', 'Round and flat are shapes, so the rocks were sorted by shape.'],
-      ['Three speckled rocks are in one pile, and three plain gray rocks are in another.', 'How were these rocks sorted?', ['By color', 'By size', 'By shape'], 'By color', 'Speckled and plain gray are colors, so the rocks were sorted by color.']];
-    const [story, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-earth-uses': (rng) => {
-    const Q = [['What is a stone wall made of?', ['Rocks', 'Water', 'Cloth'], 'Rocks', 'A stone wall is rocks stacked up. We build with rocks.', null],
-      ['What are bricks made from?', ['Clay, a kind of soil', 'Water', 'Snow'], 'Clay, a kind of soil', 'Bricks are made from clay, a sticky kind of soil, shaped and baked hard.', null],
-      ['What grows in soil?', ['Plants', 'Rocks', 'Clouds'], 'Plants', 'Plants grow in soil. A carrot grows down in it, and an apple tree stands in it.', null],
-      ['What is under most roads?', ['Crushed rock', 'Soft cloth', 'Glass'], 'Crushed rock', 'Crushed rock is under most roads. We build with rocks.', null],
-      ['What is gravel?', ['Little rocks', 'Big rocks', 'Wet soil'], 'Little rocks', 'Gravel is little rocks. It makes a path or a driveway.', null],
-      ['What is sand?', ['Tiny bits of rock', 'Tiny bits of cloth', 'Wet soil'], 'Tiny bits of rock', 'Sand is tiny bits of rock. We build sandcastles with it.', null],
-      ['What is glass made from?', ['Sand that was melted', 'Water', 'Wood'], 'Sand that was melted', 'Glass is made from sand that was melted and cooled. Sand is tiny bits of rock.', null],
-      ['What do the seeds grow in?', ['Soil', 'Rocks', 'Glass'], 'Soil', 'Seeds grow in soil. Farmers need soil for their fields.', 'A farmer plants seeds in a field.'],
-      ['Why does a farmer need soil?', ['To grow plants', 'To drink', 'To build a wall'], 'To grow plants', 'A farmer needs soil to grow plants, because soil is where plants grow.', null],
-      ['What do people make from clay?', ['Pots and bricks', 'Socks', 'Rain'], 'Pots and bricks', 'People shape clay into pots and bricks and bake them hard. Clay is a sticky kind of soil.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-tap-earth': (rng) => {
-    const Q = [['Tap what plants grow in.', 'soil', 'rock', 'Plants grow in soil. A rock is for building.'],
-      ['Tap what we drink.', 'drop', 'rock', 'We drink water. Nobody drinks a rock.'],
-      ['Tap what a stone wall is made of.', 'rock', 'drop', 'A stone wall is rocks stacked up. We build with rocks.'],
-      ['Tap what a fish lives in.', 'drop', 'soil', 'A fish lives in water. Plants grow in soil.'],
-      ['Tap what farmers need for their fields.', 'soil', 'glass', 'Farmers need soil for their fields, because soil is where plants grow.'],
-      ['Tap what gravel is made of.', 'gravel', 'drop', 'Gravel is little rocks. It makes a path or a driveway.'],
-      ['Tap what is made from clay.', 'bricks', 'drop', 'Bricks are made from clay, a sticky kind of soil, shaped and baked hard.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-water-uses': (rng) => {
-    const Q = [['Which one is a way we use water?', ['Washing our hands', 'Building a wall', 'Baking a brick'], 'Washing our hands', 'We wash our hands with water. We drink it and cook with it too.', null],
-      ['What do firefighters spray on a fire to put it out?', ['Water', 'Gravel', 'Glass'], 'Water', 'Firefighters spray water from a hose to put out a fire. That is one more way we use water.', null],
-      ['What does a boat float on?', ['Water', 'Soil', 'Rocks'], 'Water', 'Boats float on water.', null],
-      ['Which one needs water?', ['A plant', 'A rock', 'A brick'], 'A plant', 'Plants and animals need water. A rock and a brick need nothing.', null],
-      ['What do we cook with?', ['Water', 'Gravel', 'Sand'], 'Water', 'We cook with water, and we drink it too.', null],
-      ['What is in the watering can?', ['Water', 'Gravel', 'Glass'], 'Water', 'A watering can holds water, and the plants drink it up through their roots.', 'A child waters the garden with a watering can.']];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -30965,6 +30863,399 @@ Object.assign(GENERATORS, {
       explain: water ? 'The fish lives in the water.' : 'The bird lives in the tree.', visual: null, explainVisual: null };
   },
 });
+// ==== pass QR, engineer S3, part 1 ====
+// ---------------------------------------------------------------------------------------------------------------
+// Sorting things' banks (pass QR, engineer S3). Every thing a bank shows is one of QRS3_LOOKS, and its look's own words say its shape, its
+// color and what it is made of, so a question's answer is worked out from the drawing's name and never written by hand.
+// QRS3_LOOKS: each shape, and the looks it is drawn in (a color and a material; a brown wooden one, a gray metal one and a clear glass one
+// have no color word).
+const QRS3_LOOKS = {
+  ball: 'blue-cloth blue-wood red-cloth red-wood yellow-cloth yellow-wood',
+  boat: 'blue-paper red-wood yellow-paper',
+  box: 'red-metal red-wood wood yellow-paper',
+  cup: 'blue-paper glass metal wood',
+  hat: 'blue-cloth red-paper yellow-paper',
+  plate: 'blue-glass blue-paper glass metal red-paper red-wood wood yellow-paper',
+  sock: 'blue-cloth red-cloth',
+  spoon: 'metal wood',
+  square: 'blue-cloth blue-paper glass metal red-cloth red-paper red-wood yellow-cloth yellow-paper yellow-wood',
+  star: 'blue-cloth blue-paper blue-wood metal red-cloth red-metal red-paper red-wood wood yellow-cloth yellow-glass yellow-metal',
+};
+// What a child can say about one look: its name, its color, its shape (only the three shapes the lesson sorts by), its material and its texture.
+const QRS3_SHAPE_OF = { ball: 'round', plate: 'round', star: 'star', square: 'square' };
+const QRS3_FEEL_OF = { cloth: 'soft', wood: 'smooth', metal: 'smooth', glass: 'smooth', paper: 'smooth' };
+function qrs3Thing(look) {
+  const [noun, words] = look.split('~'); const parts = words.split('-'); const stuff = parts[parts.length - 1];
+  const color = parts.length > 1 ? parts[0] : { wood: 'brown', metal: 'gray', glass: 'clear' }[stuff];
+  return { look, noun, color, shape: QRS3_SHAPE_OF[noun] || null, stuff, feel: QRS3_FEEL_OF[stuff], tile: `icon:${look}`, called: parts.length > 1 ? `${color} ${noun}` : `${{ wood: 'wooden', metal: 'metal', glass: 'glass' }[stuff]} ${noun}` };
+}
+const QRS3_THINGS = Object.keys(QRS3_LOOKS).flatMap((noun) => QRS3_LOOKS[noun].split(' ').map((w) => qrs3Thing(`${noun}~${w}`)));
+// The six things of the texture piles that are older drawings, told the same way (the teddy bear and the feather share no material).
+const QRS3_PLAIN = { feather: { color: 'white', shape: null, stuff: 'feather', feel: 'soft' }, teddy: { color: 'brown', shape: null, stuff: 'fur', feel: 'soft' }, log: { color: 'brown', shape: null, stuff: 'wood', feel: 'rough' }, rock: { color: 'gray', shape: null, stuff: 'rock', feel: 'rough' }, bricks: { color: 'red', shape: null, stuff: 'clay', feel: 'rough' }, apple: { color: 'red', shape: null, stuff: 'fruit', feel: 'smooth' } };
+const qrs3Has = (name) => QRS3_PLAIN[name] || qrs3Thing(name);
+// Each pile's three things (QRS3_PILES in src/ui.jsx draws the same three; the rules test compares them). The first thirteen belong together
+// in one way and the last seven in two ways, which is what Which one goes in it? turns on.
+const QRS3_PILE_HAS = {
+  'red': ['star~red-cloth', 'square~red-paper', 'boat~red-wood'],
+  'blue': ['hat~blue-cloth', 'boat~blue-paper', 'ball~blue-wood'],
+  'yellow': ['star~yellow-metal', 'hat~yellow-paper', 'square~yellow-cloth'],
+  'round': ['ball~red-cloth', 'plate~glass', 'ball~yellow-wood'],
+  'star': ['star~blue-paper', 'star~red-wood', 'star~yellow-cloth'],
+  'square': ['square~red-wood', 'square~blue-cloth', 'square~yellow-paper'],
+  'wood': ['spoon~wood', 'boat~red-wood', 'ball~yellow-wood'],
+  'metal': ['spoon~metal', 'star~yellow-metal', 'box~red-metal'],
+  'paper': ['hat~yellow-paper', 'boat~blue-paper', 'square~red-paper'],
+  'glass': ['cup~glass', 'plate~blue-glass', 'star~yellow-glass'],
+  'soft': ['feather', 'sock~red-cloth', 'teddy'],
+  'rough': ['log', 'rock', 'bricks'],
+  'smooth': ['cup~glass', 'spoon~metal', 'apple'],
+  'red-round': ['ball~red-cloth', 'plate~red-paper', 'ball~red-wood'],
+  'blue-star': ['star~blue-paper', 'star~blue-cloth', 'star~blue-wood'],
+  'yellow-square': ['square~yellow-paper', 'square~yellow-cloth', 'square~yellow-wood'],
+  'blue-cloth': ['hat~blue-cloth', 'square~blue-cloth', 'sock~blue-cloth'],
+  'yellow-paper': ['hat~yellow-paper', 'plate~yellow-paper', 'boat~yellow-paper'],
+  'red-wood': ['boat~red-wood', 'box~red-wood', 'ball~red-wood'],
+  'metal-star': ['star~yellow-metal', 'star~metal', 'star~red-metal'],
+};
+// The four ways to sort: the word a child hears for each, and what a way does when it was used, said about a way that was not.
+const QRS3_WAYS = { color: { says: 'By color', part: 'color', would: 'would make each pile all one color, and these colors are mixed.' }, shape: { says: 'By shape', part: 'shape', would: 'would put the same shapes together, and these shapes are mixed.' }, stuff: { says: 'By material', part: 'material', would: 'would put things made of the same stuff together, and these are mixed.' }, feel: { says: 'By texture', part: 'texture', would: 'would put things that feel alike together, and these feel all different ways.' } };
+// The way or ways a pile belongs together: every property its three things share.
+const qrs3Shares = (pile, way) => { const has = QRS3_PILE_HAS[pile].map((n) => qrs3Has(n)[way]); return has[0] && has.every((h) => h === has[0]) ? has[0] : null; };
+// Every pair of piles that was sorted in just one way: each pile shares that property, the two piles differ in it, and no other property
+// tells them apart or holds inside either pile (three smooth glass things beside three rough ones could be told by material too). The two piles of a pair never hold the same thing.
+const QRS3_PILE_PAIRS = (() => {
+  const ones = Object.keys(QRS3_PILE_HAS).filter((p) => !p.includes('-')); const out = [];
+  for (const a of ones) for (const b of ones) {
+    const told = Object.keys(QRS3_WAYS).filter((w) => qrs3Shares(a, w) && qrs3Shares(b, w) && qrs3Shares(a, w) !== qrs3Shares(b, w));
+    const alsoShared = Object.keys(QRS3_WAYS).some((w) => w !== told[0] && !(told[0] === 'stuff' && w === 'feel') && (qrs3Shares(a, w) || qrs3Shares(b, w)));
+    if (a !== b && told.length === 1 && !alsoShared && !QRS3_PILE_HAS[a].some((t) => QRS3_PILE_HAS[b].includes(t))) out.push({ a, b, way: told[0] });
+  }
+  return out;
+})();
+// Why a material is the wrong one, by its own sign and the thing's; the thing's own material is never named.
+const QRS3_SIGNS = {
+  wood: (n) => `has lines from a tree, and this ${n} has no lines like that.`, metal: (n) => `is hard and shiny, and this ${n} is not shiny like that.`, glass: (n) => `lets us see through it, and we cannot see through this ${n}.`,
+  paper: (n) => `shows its folds, and this ${n} has no folds.`, cloth: (n) => `is soft and has stitches, and this ${n} has no stitches.` };
+const qrs3MaterialWhy = (tapped, t) => (tapped === 'metal' && t.stuff === 'glass' ? `hides what is behind it, and we can see through this ${t.noun}.` : QRS3_SIGNS[tapped](t.noun));
+const QRS3_SIGN_SAYS = { wood: 'We can see the lines that were in the tree.', metal: 'Metal is hard and shiny.', glass: 'We can see through it.', paper: 'We can see its folds.', cloth: 'Little stitches hold it together.' };
+// One clue said about a thing, and the same clue denied.
+const qrs3Clue = (way, t) => (way === 'stuff' ? `made of ${t.stuff}` : way === 'color' ? t.color : { round: 'round', star: 'a star', square: 'a square' }[t.shape]);
+Object.assign(GENERATORS, {
+  // What is this cup made of? Three materials to choose from; the picture shows the material's sign.
+  'sk-made-of': (rng) => {
+    const t = pick(rng, QRS3_THINGS); const others = shuffle(rng, Object.keys(QRS3_SIGNS).filter((s) => s !== t.stuff)).slice(0, 2);
+    const choices = shuffle(rng, [t.stuff, ...others]).map(capFirst); const answer = capFirst(t.stuff);
+    return { type: 'choice', story: null, prompt: `What is this ${t.noun} made of?`, choices, answer, aboutWords: [t.look], visual: { kind: 'icon', name: t.look }, explainVisual: null,
+      explain: `This ${t.noun} is made of ${t.stuff}. ${QRS3_SIGN_SAYS[t.stuff]}`, whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: qrs3MaterialWhy(c.toLowerCase(), t) })), alsoRight: [] };
+  },
+  // Two clues, three things: one fits both clues, and each of the others fits just one.
+  'sk-two-clues': (rng) => {
+    const t = pick(rng, QRS3_THINGS.filter((x) => x.shape || !/^(?:brown|gray|clear)$/.test(x.color)));
+    const ways = ['shape', 'color'].filter((w) => (w === 'shape' ? t.shape : !/^(?:brown|gray|clear)$/.test(t.color))); const way = pick(rng, ways);
+    const first = pick(rng, QRS3_THINGS.filter((x) => x[way] === t[way] && x.stuff !== t.stuff)); const second = pick(rng, QRS3_THINGS.filter((x) => x.stuff === t.stuff && x[way] !== t[way]));
+    const choices = shuffle(rng, [t, first, second]).map((x) => x.tile);
+    return { type: 'choice', story: `Listen. It is ${qrs3Clue(way, t)}, and it is made of ${t.stuff}.`, prompt: 'Which one is it?', choices, answer: t.tile, sideBySide: true, aboutWords: [t.look], visual: null, explainVisual: null,
+      explain: `It is the ${t.called}. ${QRS3_SIGN_SAYS[t.stuff]}`, alsoRight: [],
+      whyNot: p3WhyNot(choices, t.tile, (c) => (c === first.tile ? { name: way === 'shape' && first.noun === t.shape ? 'This one' : `This ${first.noun}`, why: `is ${qrs3Clue(way, t)}, and it is not made of ${t.stuff}.` } : { name: `This ${second.noun}`, why: `is made of ${t.stuff}, and it is not ${qrs3Clue(way, t)}.` })) };
+  },
+  // Two piles that were sorted in one way only; the way comes first, so each way is asked as often as the others.
+  'sk-how-sorted': (rng) => {
+    const way = pick(rng, ['color', 'shape', 'stuff', 'feel']); const p = pick(rng, QRS3_PILE_PAIRS.filter((x) => x.way === way));
+    // Texture is never offered beside a pair sorted by material, since a child could fairly say wood and metal feel different.
+    const others = shuffle(rng, Object.keys(QRS3_WAYS).filter((w) => w !== way && !(way === 'stuff' && w === 'feel'))).slice(0, 2);
+    const choices = shuffle(rng, [way, ...others]).map((w) => QRS3_WAYS[w].says); const answer = QRS3_WAYS[way].says;
+    const told = { color: (v) => v, shape: (v) => ({ round: 'round', star: 'a star', square: 'a square' }[v]), stuff: (v) => `made of ${v}`, feel: (v) => v }[way];
+    return { type: 'choice', story: null, prompt: 'How were these piles sorted?', choices, answer, aboutWords: [`sorted ${[p.a, p.b].sort().join(' ')}`], visual: { kind: 'pair', a: { kind: 'icon', name: `pile~${p.a}` }, b: { kind: 'icon', name: `pile~${p.b}` } }, explainVisual: null,
+      explain: `They were sorted ${answer[0].toLowerCase()}${answer.slice(1)}. In one pile, everything is ${told(qrs3Shares(p.a, way))}. In the other pile, everything is ${told(qrs3Shares(p.b, way))}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: Object.values(QRS3_WAYS).find((w) => w.says === c).would })), alsoRight: [] };
+  },
+  // One pile that belongs together in two ways, and the way it was sorted said aloud: the wrong tile that looks most at home shares the other way.
+  'sk-join-pile': (rng) => {
+    const pile = pick(rng, Object.keys(QRS3_PILE_HAS).filter((p) => p.includes('-'))); const ways = shuffle(rng, ['color', 'shape', 'stuff'].filter((w) => qrs3Shares(pile, w))); const [way, other] = ways;
+    const out = QRS3_THINGS.filter((t) => !QRS3_PILE_HAS[pile].includes(t.look)); const fits = (t, w) => t[w] === qrs3Shares(pile, w);
+    const t = pick(rng, out.filter((x) => fits(x, way) && !fits(x, other))); const near = pick(rng, out.filter((x) => !fits(x, way) && fits(x, other))); const far = pick(rng, out.filter((x) => !fits(x, way) && !fits(x, other)));
+    const choices = shuffle(rng, [t, near, far]).map((x) => x.tile); const called = (x) => `This ${x.noun}`;
+    const why = (x) => (way === 'color' ? `is ${x.color}, and nothing in this pile is ${x.color}.` : way === 'shape' ? 'does not have the same shape as the things in the pile.' : 'is not made of the same stuff as the things in the pile.');
+    return { type: 'choice', story: `This pile is sorted by ${QRS3_WAYS[way].part}.`, prompt: 'Which one goes in it?', choices, answer: t.tile, sideBySide: true, aboutWords: [`join ${pile}`], visual: { kind: 'icon', name: `pile~${pile}` }, explainVisual: null,
+      explain: `The ${t.called} goes in it. Everything in the pile is ${qrs3Clue(way, t)}.`, whyNot: p3WhyNot(choices, t.tile, (c) => { const x = [near, far].find((y) => y.tile === c); return { name: called(x), why: why(x) }; }), alsoRight: [] };
+  },
+  // Three words that are all true of one thing, and only one tells its color, its shape, its material or its texture.
+  'sk-which-word': (rng) => {
+    const usable = (t) => ['color', 'shape', 'stuff', 'feel'].filter((w) => (w === 'color' ? /red|blue|yellow/.test(t.color) : w === 'shape' ? /round|square/.test(t.shape || '') : w === 'feel' ? t.stuff !== 'wood' && t.stuff !== 'paper' : true));
+    const way = pick(rng, ['color', 'shape', 'stuff', 'feel']); const t = pick(rng, QRS3_THINGS.filter((x) => usable(x).length >= 3 && usable(x).includes(way)));
+    const ways = shuffle(rng, [way, ...shuffle(rng, usable(t).filter((w) => w !== way)).slice(0, 2)]); const choices = ways.map((w) => capFirst(t[w])); const answer = capFirst(t[way]);
+    return { type: 'choice', story: `Look at this ${t.noun}.`, prompt: `Which word tells its ${QRS3_WAYS[way].part}?`, choices, answer, aboutWords: [t.look], visual: { kind: 'icon', name: t.look }, explainVisual: null,
+      explain: `${answer} tells its ${QRS3_WAYS[way].part}. ${{ color: 'Color is what our eyes see, like red or blue.', shape: 'Round and square are shapes.', stuff: 'Material is what a thing is made of.', feel: 'Texture is how something feels.' }[way]}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: `tells its ${QRS3_WAYS[ways[choices.indexOf(c)]].part}, and we want its ${QRS3_WAYS[way].part}.` })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each look: what is seen (a color, a sign), never the material's own word, which the questions ask for.
+const QRS3_SEEN = { wood: (t) => `${t.color} ${t.noun} with wavy lines`, metal: (t) => `shiny ${t.color} ${t.noun}`, glass: (t) => `${t.color === 'clear' ? '' : `${t.color} `}${t.noun} we can see through`, paper: (t) => `folded ${t.color} ${t.noun}`, cloth: (t) => `${t.color} ${t.noun} with stitches` };
+const qrs3Seen = (name) => (QRS3_PLAIN[name] ? { feather: 'feather', teddy: 'teddy bear', log: 'log', rock: 'rock', bricks: 'stack of bricks', apple: 'red apple' }[name] : QRS3_SEEN[qrs3Thing(name).stuff](qrs3Thing(name)));
+const QRS3_SORT_NAMES = Object.fromEntries([...QRS3_THINGS.map((t) => [t.look, qrs3Seen(t.look)]), ...Object.keys(QRS3_PILE_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_PILE_HAS[p].map((n) => `${/^[aeiou]/.test(qrs3Seen(n)) ? 'an' : 'a'} ${qrs3Seen(n)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
+// ==== end of pass QR, engineer S3, part 1 ====
+// ==== pass QR, engineer S3, part 2 ====
+// Looking at rocks' banks (pass QR, engineer S3). Every rock is one of QRS3_ROCKS, and its look's four words say its size, its shape, its color
+// and its texture, so every answer is worked out from the drawing's own name.
+const QRS3_ROCKS = [
+  'big-round-gray-smooth', 'big-round-brown-smooth', 'big-round-white-smooth', 'big-round-speckled-smooth', 'big-round-brown-rough',
+  'little-round-gray-smooth', 'little-round-brown-smooth', 'little-round-white-smooth', 'little-round-speckled-smooth', 'little-round-gray-rough',
+  'little-round-white-rough', 'big-flat-gray-smooth', 'big-flat-brown-smooth', 'big-flat-white-smooth', 'big-flat-gray-rough',
+  'big-flat-speckled-rough', 'little-flat-gray-smooth', 'little-flat-speckled-smooth', 'little-flat-white-smooth', 'little-flat-brown-rough',
+  'little-flat-gray-rough', 'big-pointy-gray-rough', 'big-pointy-brown-rough', 'big-pointy-white-rough', 'big-pointy-speckled-rough',
+  'big-pointy-white-smooth', 'little-pointy-gray-rough', 'little-pointy-brown-rough', 'little-pointy-white-rough', 'little-pointy-speckled-rough',
+  'little-pointy-gray-smooth',
+];
+const qrs3Rock = (name) => { const [size, shape, color, feel] = name.split('-'); return { name, size, shape, color, feel, tile: `icon:rock~${name}` }; };
+const QRS3_ROCK_LIST = QRS3_ROCKS.map(qrs3Rock);
+// Each pile of rocks and its three (QRS3_ROCK_PILES in src/ui.jsx draws the same). Two piles for each size, shape, color and
+// texture, with no rock in both, so any rock can be asked about beside a pile it is not in already.
+const QRS3_ROCK_HAS = {
+  'big-rock': ['big-round-gray-smooth', 'big-flat-speckled-rough', 'big-pointy-brown-rough'],
+  'big-ones': ['big-round-brown-rough', 'big-flat-white-smooth', 'big-pointy-gray-rough'],
+  'little-rock': ['little-round-white-rough', 'little-flat-gray-smooth', 'little-pointy-brown-rough'],
+  'little-ones': ['little-round-speckled-smooth', 'little-flat-brown-rough', 'little-pointy-gray-smooth'],
+  'round-rock': ['big-round-white-smooth', 'little-round-gray-rough', 'little-round-brown-smooth'],
+  'round-ones': ['big-round-brown-rough', 'little-round-speckled-smooth', 'big-round-gray-smooth'],
+  'flat-rock': ['big-flat-gray-rough', 'little-flat-speckled-smooth', 'big-flat-brown-smooth'],
+  'flat-ones': ['little-flat-brown-rough', 'big-flat-white-smooth', 'little-flat-gray-smooth'],
+  'pointy-rock': ['big-pointy-brown-rough', 'little-pointy-gray-smooth', 'little-pointy-white-rough'],
+  'pointy-ones': ['big-pointy-white-smooth', 'little-pointy-speckled-rough', 'big-pointy-gray-rough'],
+  'gray-rock': ['big-pointy-gray-rough', 'little-round-gray-smooth', 'little-flat-gray-rough'],
+  'brown-rock': ['big-round-brown-smooth', 'little-pointy-brown-rough', 'little-flat-brown-rough'],
+  'white-rock': ['big-pointy-white-rough', 'little-round-white-smooth', 'big-flat-white-smooth'],
+  'speckled-rock': ['big-flat-speckled-rough', 'little-pointy-speckled-rough', 'little-round-speckled-smooth'],
+  'gray-ones': ['big-flat-gray-smooth', 'little-pointy-gray-rough', 'big-round-gray-smooth'],
+  'brown-ones': ['big-flat-brown-smooth', 'little-round-brown-smooth', 'big-pointy-brown-rough'],
+  'white-ones': ['little-flat-white-smooth', 'big-pointy-white-smooth', 'little-round-white-rough'],
+  'speckled-ones': ['big-round-speckled-smooth', 'little-flat-speckled-smooth', 'big-pointy-speckled-rough'],
+  'smooth-rock': ['big-round-white-smooth', 'little-flat-gray-smooth', 'little-round-brown-smooth'],
+  'smooth-ones': ['big-flat-brown-smooth', 'little-round-gray-smooth', 'little-flat-speckled-smooth'],
+  'rough-rock': ['big-pointy-gray-rough', 'little-flat-brown-rough', 'little-round-white-rough'],
+  'rough-ones': ['big-flat-speckled-rough', 'little-pointy-gray-rough', 'big-round-brown-rough'],
+};
+// The four ways to sort rocks: what a child hears, the word in a sentence, and what a way would have done when it was not the one used.
+const QRS3_ROCK_WAYS = { size: { says: 'By size', part: 'size', would: 'would put the big rocks together, and big and little are mixed here.' }, shape: { says: 'By shape', part: 'shape', would: 'would put the same shapes together, and these shapes are mixed.' }, color: { says: 'By color', part: 'color', would: 'would make each pile all one color, and these colors are mixed.' }, feel: { says: 'By texture', part: 'texture', would: 'would put the rocks that feel alike together, and these are mixed.' } };
+const qrs3RocksShare = (pile, way) => { const has = QRS3_ROCK_HAS[pile].map((n) => qrs3Rock(n)[way]); return has.every((h) => h === has[0]) ? has[0] : null; };
+// Every pair of piles sorted in one way only: both piles share it, they differ in it, and neither pile shares anything else.
+const QRS3_ROCK_PAIRS = Object.keys(QRS3_ROCK_HAS).flatMap((a) => Object.keys(QRS3_ROCK_HAS).filter((b) => b !== a).flatMap((b) => {
+  const both = Object.keys(QRS3_ROCK_WAYS).filter((w) => qrs3RocksShare(a, w) || qrs3RocksShare(b, w)); const [w] = both;
+  return both.length === 1 && qrs3RocksShare(a, w) && qrs3RocksShare(b, w) && qrs3RocksShare(a, w) !== qrs3RocksShare(b, w) && !QRS3_ROCK_HAS[a].some((r) => QRS3_ROCK_HAS[b].includes(r)) ? [{ a, b, way: w }] : [];
+}));
+// The rocks whose look tells their story plainly: smooth and round, rolled by a river; rough and pointy, broken off a bigger rock.
+const QRS3_ROLLED = QRS3_ROCK_LIST.filter((r) => r.shape === 'round' && r.feel === 'smooth'); const QRS3_BROKE = QRS3_ROCK_LIST.filter((r) => r.shape === 'pointy' && r.feel === 'rough');
+Object.assign(GENERATORS, {
+  // Which rock is flat and gray? Two words at once: one rock has both, and each of the others has just one.
+  'sk-tap-rock': (rng) => {
+    const t = pick(rng, QRS3_ROCK_LIST); const [one, two] = shuffle(rng, ['size', 'shape', 'color', 'feel']).slice(0, 2).sort((a, b) => ['size', 'shape', 'feel', 'color'].indexOf(a) - ['size', 'shape', 'feel', 'color'].indexOf(b));
+    const first = pick(rng, QRS3_ROCK_LIST.filter((r) => r[one] === t[one] && r[two] !== t[two])); const second = pick(rng, QRS3_ROCK_LIST.filter((r) => r[one] !== t[one] && r[two] === t[two]));
+    const choices = shuffle(rng, [t, first, second]).map((r) => r.tile);
+    return { type: 'choice', story: null, prompt: `Which rock is ${t[one]} and ${t[two]}?`, choices, answer: t.tile, sideBySide: true, aboutWords: [`tap ${t[one]} ${t[two]}`], visual: null, explainVisual: null,
+      explain: `This rock is ${t[one]}, and it is ${t[two]} too.`, whyNot: p3WhyNot(choices, t.tile, (c) => ({ name: 'This rock', why: c === first.tile ? `is ${t[one]}, and it is not ${t[two]}.` : `is ${t[two]}, and it is not ${t[one]}.` })), alsoRight: [] };
+  },
+  // Two piles of rocks sorted in one way; the way comes first, so each of the four is asked as often.
+  'sk-rocks-sorted': (rng) => {
+    const way = pick(rng, Object.keys(QRS3_ROCK_WAYS)); const p = pick(rng, QRS3_ROCK_PAIRS.filter((x) => x.way === way));
+    const choices = shuffle(rng, [way, ...shuffle(rng, Object.keys(QRS3_ROCK_WAYS).filter((w) => w !== way)).slice(0, 2)]).map((w) => QRS3_ROCK_WAYS[w].says); const answer = QRS3_ROCK_WAYS[way].says;
+    return { type: 'choice', story: null, prompt: 'How were these rocks sorted?', choices, answer, aboutWords: [`sorted ${[p.a, p.b].sort().join(' ')}`], visual: { kind: 'pair', a: { kind: 'icon', name: `pile~${p.a}` }, b: { kind: 'icon', name: `pile~${p.b}` } }, explainVisual: null,
+      explain: `They were sorted ${answer[0].toLowerCase()}${answer.slice(1)}. The rocks in one pile are all ${qrs3RocksShare(p.a, way)}, and the rocks in the other pile are all ${qrs3RocksShare(p.b, way)}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: Object.values(QRS3_ROCK_WAYS).find((w) => w.says === c).would })), alsoRight: [] };
+  },
+  // Three words about one rock, all three right in one choice and one word wrong in each of the others.
+  'sk-rock-words': (rng) => {
+    const t = pick(rng, QRS3_ROCK_LIST); const drop = pick(rng, ['size', 'feel']); const ways = [drop === 'size' ? 'feel' : 'size', 'shape', 'color'];
+    const say = (r) => `${capFirst(r[ways[0]])}, ${r[ways[1]]} and ${r[ways[2]]}`; const all = { size: ['big', 'little'], feel: ['smooth', 'rough'], shape: ['round', 'flat', 'pointy'], color: ['gray', 'brown', 'white', 'speckled'] };
+    const wrongs = shuffle(rng, ways).slice(0, 2).map((w) => ({ w, r: { ...t, [w]: pick(rng, all[w].filter((v) => v !== t[w])) } }));
+    const choices = shuffle(rng, [say(t), ...wrongs.map((x) => say(x.r))]); const answer = say(t);
+    return { type: 'choice', story: null, prompt: 'Which words tell about this rock?', choices, answer, aboutWords: [`words ${t.name}`], visual: { kind: 'icon', name: `rock~${t.name}` }, explainVisual: null,
+      explain: `This rock is ${answer[0].toLowerCase()}${answer.slice(1)}.`, whyNot: p3WhyNot(choices, answer, (c) => { const x = wrongs.find((y) => say(y.r) === c); return { name: 'These words', why: `have ${x.r[x.w]} in them, and this rock is not ${x.r[x.w]}.` }; }), alsoRight: [] };
+  },
+  // The piles are sorted already, and the way is said aloud: which pile does one more rock go in?
+  'sk-rock-pile': (rng) => {
+    const way = pick(rng, Object.keys(QRS3_ROCK_WAYS)); const t = pick(rng, QRS3_ROCK_LIST); const kinds = shuffle(rng, [...new Set(QRS3_ROCK_LIST.map((r) => r[way]))].filter((v) => v !== t[way])).slice(0, 2);
+    const piles = [t[way], ...kinds].map((v) => pick(rng, Object.keys(QRS3_ROCK_HAS).filter((p) => qrs3RocksShare(p, way) === v && !QRS3_ROCK_HAS[p].includes(t.name)))); const holds = Object.fromEntries(piles.map((p) => [`icon:pile~${p}`, qrs3RocksShare(p, way)]));
+    const choices = shuffle(rng, Object.keys(holds)); const answer = `icon:pile~${piles[0]}`;
+    return { type: 'choice', story: `These piles are sorted by ${QRS3_ROCK_WAYS[way].part}.`, prompt: 'Which pile does this rock go in?', choices, answer, sideBySide: true, aboutWords: [`pile ${t.name}`], visual: { kind: 'icon', name: `rock~${t.name}` }, explainVisual: null,
+      explain: `This rock is ${t[way]}, so it goes in the pile of ${t[way]} rocks.`, whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This pile', why: `has ${holds[c]} rocks, and this rock is not ${holds[c]}.` })), alsoRight: [] };
+  },
+  // What a rock's shape and feel tell about where it has been, asked from the rock and from the story.
+  'sk-rock-story': (rng) => {
+    const rolled = rng() < 0.5;
+    if (rng() < 0.5) {
+      const t = pick(rng, rolled ? QRS3_ROLLED : QRS3_BROKE); const others = shuffle(rng, rolled ? QRS3_BROKE : QRS3_ROLLED).slice(0, 2); const choices = shuffle(rng, [t, ...others]).map((r) => r.tile);
+      return { type: 'choice', story: null, prompt: rolled ? 'Which rock did a river most likely roll for years?' : 'Which rock most likely broke off a bigger rock?', choices, answer: t.tile, sideBySide: true, aboutWords: [`story ${t.name}`], visual: null, explainVisual: null,
+        explain: rolled ? 'This rock is smooth and round. The river rolled it and rolled it until its sharp edges wore away.' : 'This rock is rough and pointy. Its sharp edges are still there from the day it broke off.',
+        whyNot: p3WhyNot(choices, t.tile, () => ({ name: 'This rock', why: rolled ? 'still has sharp edges, and a river would wear them away.' : 'has no sharp edges left, so something wore them away.' })), alsoRight: [] };
+    }
+    const t = pick(rng, rolled ? QRS3_ROLLED : QRS3_BROKE); const [river, broke, sun, seed] = ['A river rolled it for years', 'It broke off a bigger rock', 'It melted in the sun', 'It grew from a seed'];
+    const silly = pick(rng, [sun, seed]); const choices = shuffle(rng, [river, broke, silly]); const answer = rolled ? river : broke;
+    const why = { [river]: 'would wear its sharp edges away, and this rock still has them.', [broke]: 'would leave sharp edges, and this rock has none.', [sun]: 'is not right, because sunshine is not hot enough to melt a rock.', [seed]: 'is how a plant starts, and a rock is not a plant.' };
+    return { type: 'choice', story: null, prompt: 'What most likely happened to this rock?', choices, answer, aboutWords: [`story ${t.name}`], visual: { kind: 'icon', name: `rock~${t.name}` }, explainVisual: null,
+      explain: rolled ? 'A river rolled it for years, and that wore its sharp edges away. Now it is smooth and round.' : 'It broke off a bigger rock, so it is rough and pointy, and its edges are still sharp.',
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c === river ? 'A river' : c === broke ? 'Breaking off' : c, why: why[c] })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each rock and each pile of rocks: only what the picture shows.
+const QRS3_ROCK_SEEN = (r) => `${r.size} ${r.shape} ${r.color} rock${r.feel === 'rough' ? ' with cracks' : ' with a shine'}`;
+const QRS3_ROCK_NAMES = Object.fromEntries([...QRS3_ROCK_LIST.map((r) => [`rock~${r.name}`, QRS3_ROCK_SEEN(r)]), ...Object.keys(QRS3_ROCK_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_ROCK_HAS[p].map((n) => `a ${QRS3_ROCK_SEEN(qrs3Rock(n))}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
+// ==== end of pass QR, engineer S3, part 2 ====
+// ==== pass QR, engineer S3, part 3 ====
+// Using rocks, soil and water's banks (pass QR, engineer S3). The six trays a question can ask for, each with what it is good for and what it is
+// like, said as the reason when it is the wrong tap.
+const QRS3_EARTH = { rocks: 'are big, hard and heavy', gravel: 'is lots of little rocks', soil: 'is dark and crumbly', clay: 'is sticky and thick', sand: 'is dry and grainy', water: 'is wet and runny' };
+const QRS3_EARTH_TILE = (m) => `icon:${m}~tray`; const QRS3_EARTH_OF = (c) => /^icon:(\w+)~/.exec(c)[1];
+// Each job: the question, the tray it takes, the trays that cannot do it (never one a person could fairly use too, so clay is never offered
+// against soil, nor sand against a pot), why those cannot, and what is said after the right tap.
+const QRS3_JOBS = [
+  ['Which one do we stack up to build a wall?', 'rocks', ['water', 'sand', 'soil'], 'would not stay stacked up.', 'We stack up rocks to build a wall. They are hard and heavy, so they stay put.'],
+  ['Which one do we lay down flat to make a step?', 'rocks', ['water', 'sand', 'soil'], 'would not hold you up like a step.', 'One big, flat rock makes a step.'],
+  ['Which one do we spread out to make a driveway?', 'gravel', ['water', 'clay', 'rocks'], 'would make a bad driveway.', 'Gravel makes a driveway, and it crunches when a car drives over it.'],
+  ['Which one do farmers plant seeds in?', 'soil', ['rocks', 'gravel', 'water'], 'does not hold roots the way a field does.', 'Farmers plant seeds in soil, and roots grow down in it.'],
+  ['Which one do we need to grow carrots in a garden bed?', 'soil', ['rocks', 'gravel'], 'would be too hard for a carrot to grow down into.', 'Carrots grow down in the soil.'],
+  ['Which one do we bake to make bricks?', 'clay', ['water', 'rocks', 'gravel'], 'cannot be shaped into a brick.', 'People shape clay into bricks, and then they bake it until it is hard.'],
+  ['Which one do we shape into a pot?', 'clay', ['water', 'rocks', 'gravel'], 'will not bend into a pot.', 'Clay is sticky, so we can shape it into a pot.'],
+  ['Which one do we melt to make glass?', 'sand', ['water', 'soil', 'clay'], 'does not turn into glass.', 'People melt sand, and when it cools it is glass.'],
+  ['Which one do we pack into a castle at the beach?', 'sand', ['water', 'rocks', 'gravel'], 'would not pack into a bucket and hold its shape.', 'Wet sand packs into a bucket and makes a castle.'],
+  ['Which one do we cook noodles in?', 'water', ['sand', 'soil', 'gravel'], 'is not something we cook with.', 'We cook noodles in clean water.'],
+  ['Which one do we wash our hands with?', 'water', ['sand', 'soil', 'clay'], 'would make your hands dirty.', 'We wash our hands with water, and it rinses off the soap.'],
+  ['Which one do firefighters spray on a fire?', 'water', ['clay', 'rocks', 'gravel'], 'would not spray out of a hose.', 'Firefighters spray water from a hose to put out a fire.'],
+];
+// What each made thing is made from, the words that ask for it, and the words that cannot be right.
+const QRS3_MADE = [
+  ['wall~use', 'this wall', 'Rocks', ['Clay', 'Wood', 'Cloth']], ['step~use', 'this step', 'Rocks', ['Clay', 'Wood', 'Cloth']], ['driveway~use', 'this driveway', 'Rocks', ['Clay', 'Wood', 'Cloth']],
+  ['bricks~use', 'each brick', 'Clay', ['Rocks', 'Wood', 'Cloth']], ['pot~use', 'this pot', 'Clay', ['Rocks', 'Wood', 'Cloth']], ['bowl~use', 'this bowl', 'Clay', ['Rocks', 'Wood', 'Cloth']],
+  ['castle~use', 'this castle', 'Sand', ['Clay', 'Wood', 'Cloth']], ['glass~use', 'this glass', 'Sand', ['Clay', 'Wood', 'Cloth']], ['window~use', 'the glass in this window', 'Sand', ['Clay', 'Wood', 'Cloth']],
+];
+const QRS3_MADE_WHY = { Rocks: 'are too hard to shape into something like this.', Clay: 'turns into bricks, bowls and pots, and this is not one of those.', Wood: 'comes from a tree, and this did not come from a tree.', Cloth: 'is soft and bends, and this is not like that.' };
+const QRS3_MADE_SAYS = { Rocks: 'We build with rocks because they are hard and heavy.', Clay: 'Somebody shaped the clay, and then it was baked until it was hard.', Sand: { 'castle~use': 'Wet sand packs into a bucket and holds its shape.', 'glass~use': 'People melted the sand, and it cooled into glass.', 'window~use': 'People melted the sand, and it cooled into glass.' } };
+// The ways we use each one. Clay is a kind of soil, so bricks and pots are ways to use soil, and they are never a wrong answer for it.
+const QRS3_WAYS_TO_USE = { rocks: ['wall~use', 'step~use', 'driveway~use', 'road~use'], soil: ['garden~use', 'field~use', 'bricks~use', 'pot~use'], water: ['water~drink', 'water~wash', 'water~cook', 'water~hose', 'water~boat'] };
+const QRS3_USE_SAYS = { 'wall~use': 'We stack up rocks to build a wall.', 'step~use': 'One flat rock makes a step.', 'driveway~use': 'Gravel is little rocks, and it makes a driveway.', 'road~use': 'Crushed rock is under most roads.', 'garden~use': 'Carrots grow in the soil.', 'field~use': 'Corn grows in the soil.', 'bricks~use': 'Clay is a kind of soil, and people bake it into bricks.', 'pot~use': 'Clay is a kind of soil, and people shape it into pots.', 'water~drink': 'We drink clean water.', 'water~wash': 'We wash our hands with water.', 'water~cook': 'We cook with clean water.', 'water~hose': 'Firefighters spray water to put out a fire.', 'water~boat': 'Boats float on water.' };
+const QRS3_NOT_THIS = { rocks: ['soil', 'water'], soil: ['rocks', 'water'], water: ['rocks'] };
+// Riddles: what is said about a tray, the trays that could never fit it, and why not.
+const QRS3_RIDDLES = [
+  ['rocks', 'It is hard and heavy, and we stack it to build a wall.', ['water', 'sand', 'soil']], ['rocks', 'It is too heavy to lift with one finger, and it does not bend.', ['water', 'sand', 'soil']],
+  ['gravel', 'It is lots of little rocks, and it crunches when a car drives over it.', ['water', 'clay', 'soil']], ['gravel', 'It is made of bits as big as your fingertip, and we spread it on a driveway.', ['water', 'clay', 'soil']],
+  ['soil', 'It is dark and crumbly, and worms live in it.', ['rocks', 'water', 'gravel']], ['soil', 'Roots grow down in it, and it gets under your nails when you dig.', ['rocks', 'water', 'gravel']],
+  ['clay', 'It is sticky, and we can shape it like dough.', ['rocks', 'water', 'gravel']], ['clay', 'It is soft and thick, and it gets hard when we bake it.', ['rocks', 'water', 'gravel']],
+  ['sand', 'It is dry, and it pours right through your fingers.', ['rocks', 'clay', 'water']], ['sand', 'It is tiny bits of rock, and there is a lot of it at the beach.', ['rocks', 'clay', 'soil']],
+  ['water', 'It is wet, and boats float on it.', ['sand', 'clay', 'soil']], ['water', 'It falls from the clouds as rain.', ['sand', 'clay', 'soil']],
+];
+// What comes next: how something is made or grown, one step at a time. Each wrong step belongs to another job or comes later, and says so
+// (what a child hears it called, then why it does not come next).
+const QRS3_STEPS = [
+  ['clay~tray', 'People dig up clay and shape it into bricks.', 'Bake it until it is hard', { 'Melt it until it is runny': ['Melting it', 'is how we make glass, and this is clay.'], 'Put it in water': ['Water', 'would make the clay soft and squishy all over again.'] }],
+  ['clay~tray', 'Somebody shapes clay into a pot.', 'Bake it until it is hard', { 'Plant it in a field': ['Planting', 'is for seeds, and a pot will not grow.'], 'Put it in water': ['Water', 'would make the clay soft and squishy all over again.'] }],
+  ['clay~tray', 'Somebody shapes clay into a bowl.', 'Bake it until it is hard', { 'Pour soup in it': ['The soup', 'has to wait, because this bowl is still soft and wet.'], 'Melt it until it is runny': ['Melting it', 'is how we make glass, and this is clay.'] }],
+  ['sand~tray', 'People melt sand until it is runny like honey.', 'Shape it and let it cool', { 'Plant the seeds in it': ['Planting', 'needs soil, and melted sand is much too hot.'], 'Pick it up with your hands': ['Touching it', 'is never safe, because melted sand is much too hot.'] }],
+  ['soil~tray', 'A farmer digs up the soil to make it loose.', 'Plant the seeds', { 'Pick the carrots': ['Picking carrots', 'comes at the end, after the carrots have grown.'], 'Pack it down flat': ['Packing it', 'would make it hard again, and roots like loose ground.'] }],
+  ['soil~tray', 'A farmer plants the seeds in the soil.', 'Water them', { 'Pick the carrots': ['Picking carrots', 'comes at the end, after the carrots have grown.'], 'Dig them up again': ['Digging', 'would stop them, because seeds need to stay in the ground.'] }],
+  ['sand~tray', 'You pack wet sand in a bucket.', 'Turn the bucket over', { 'Bake it until it is hard': ['Baking', 'is what we do with clay, and this castle is for today.'], 'Melt it until it is runny': ['Melting it', 'is how people make glass, in a very hot oven.'] }],
+  ['water~wash', 'You rub soap on your wet hands.', 'Rinse off the soap', { 'Eat your snack': ['The snack', 'has to wait, because your hands are still soapy.'], 'Dry them on a towel': ['Drying', 'comes after, or the soap would get all over the towel.'] }],
+];
+Object.assign(GENERATORS, {
+  // Which one does the job? Three trays, and only one can do it.
+  'sk-earth-uses': (rng) => {
+    const [prompt, right, no, why, says] = pick(rng, QRS3_JOBS); const choices = shuffle(rng, [right, ...shuffle(rng, no).slice(0, 2)]).map(QRS3_EARTH_TILE); const answer = QRS3_EARTH_TILE(right);
+    return { type: 'choice', story: null, prompt, choices, answer, sideBySide: true, aboutWords: [`job ${prompt}`], visual: null, explainVisual: null, explain: says, alsoRight: [],
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(QRS3_EARTH_OF(c)), why: why.replace(/^does /, QRS3_EARTH_OF(c) === 'rocks' ? 'do ' : 'does ').replace(/^is /, QRS3_EARTH_OF(c) === 'rocks' ? 'are ' : 'is ') })) };
+  },
+  // A made thing, and the word for what it is made from.
+  'sk-made-from': (rng) => {
+    const [look, called, answer, no] = pick(rng, QRS3_MADE); const choices = shuffle(rng, [answer, ...shuffle(rng, no).slice(0, 2)]); const says = QRS3_MADE_SAYS[answer];
+    return { type: 'choice', story: null, prompt: `What is ${called} made from?`, choices, answer, aboutWords: [look], visual: { kind: 'icon', name: look }, explainVisual: null, explain: typeof says === 'string' ? `${answer}! ${says}` : `${answer}! ${says[look]}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: QRS3_MADE_WHY[c] })), alsoRight: [] };
+  },
+  // One way to use it is shown, and one of three pictures is another way to use the same thing.
+  'sk-earth-another': (rng) => {
+    const what = pick(rng, Object.keys(QRS3_WAYS_TO_USE)); const [shown, right] = shuffle(rng, QRS3_WAYS_TO_USE[what]); const no = shuffle(rng, QRS3_NOT_THIS[what].flatMap((m) => QRS3_WAYS_TO_USE[m])).slice(0, 2);
+    const choices = shuffle(rng, [right, ...no]).map((u) => `icon:${u}`); const answer = `icon:${right}`; const uses = (c) => Object.keys(QRS3_WAYS_TO_USE).find((m) => QRS3_WAYS_TO_USE[m].includes(c.slice(5)));
+    return { type: 'choice', story: `Here is one way we use ${what}.`, prompt: 'Which one is another way?', choices, answer, sideBySide: true, aboutWords: [`way ${what} ${shown}`], visual: { kind: 'icon', name: shown }, explainVisual: null, explain: QRS3_USE_SAYS[right],
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: `shows a way we use ${uses(c)}, and we want ${what}.` })), alsoRight: [] };
+  },
+  // A riddle about what one of the six is like.
+  'sk-tap-earth': (rng) => {
+    const what = pick(rng, Object.keys(QRS3_EARTH)); const [, clue, no] = pick(rng, QRS3_RIDDLES.filter((r) => r[0] === what)); const choices = shuffle(rng, [what, ...shuffle(rng, no).slice(0, 2)]).map(QRS3_EARTH_TILE); const answer = QRS3_EARTH_TILE(what);
+    return { type: 'choice', story: `Listen. ${clue}`, prompt: 'Which one is it?', choices, answer, sideBySide: true, aboutWords: [`riddle ${what}`], visual: null, explainVisual: null, explain: `It is ${what === 'rocks' ? 'a pile of rocks' : what}. ${clue}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(QRS3_EARTH_OF(c)), why: `${QRS3_EARTH[QRS3_EARTH_OF(c)]}, and that does not fit the riddle.` })), alsoRight: [] };
+  },
+  // What comes next when somebody makes something or grows something.
+  'sk-earth-steps': (rng) => {
+    const [look, story, answer, no] = pick(rng, QRS3_STEPS); const choices = shuffle(rng, [answer, ...Object.keys(no)]);
+    return { type: 'choice', story, prompt: 'What comes next?', choices, answer, aboutWords: [`step ${story}`], visual: { kind: 'icon', name: look }, explainVisual: null, explain: `${story} Next: ${answer[0].toLowerCase()}${answer.slice(1)}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: no[c][0], why: no[c][1] })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each tray and each use: what the picture shows.
+const QRS3_EARTH_NAMES = { 'rocks~tray': 'tray of big gray rocks', 'gravel~tray': 'tray of little gray stones', 'soil~tray': 'tray of dark brown crumbs with a worm', 'clay~tray': 'tray with a red-brown lump and finger dents', 'sand~tray': 'tray with a yellow heap of tiny grains', 'water~tray': 'tray of blue waves',
+  'wall~use': 'wall in the grass', 'step~use': 'step under a door', 'driveway~use': 'driveway in front of a house', 'road~use': 'road cut open, with a car on top', 'garden~use': 'garden with three carrots', 'field~use': 'field of corn', 'bricks~use': 'stack of red bricks', 'pot~use': 'flower pot', 'bowl~use': 'brown bowl', 'castle~use': 'castle with a red flag', 'glass~use': 'drinking glass', 'window~use': 'window',
+  'water~drink': 'cup filling at the tap', 'water~wash': 'soapy hands under the tap', 'water~cook': 'pot of noodles steaming', 'water~hose': 'hose spraying a fire', 'water~boat': 'boat on the waves' };
+// ==== end of pass QR, engineer S3, part 3 ====
+// ==== pass QR, engineer S3, part 4 ====
+// Magnets' banks (pass QR, engineer S3). What a magnet pulls: each thing's drawing, what a child calls it, whether it has iron or steel in it, and
+// why, said after the noun. The six it pulls are all steel, and two of the eight it leaves alone are metal, so shiny is never the whole answer.
+const QRS3_PULLED = [
+  ['clip', 'paper clip', true, 'is made of steel'], ['nail', 'nail', true, 'is made of steel'], ['screw~big', 'screw', true, 'is made of steel'], ['can~soup', 'soup can', true, 'is made of steel'], ['scissors', 'pair of scissors', true, 'has steel blades'], ['fridge', 'fridge door', true, 'is made of steel'],
+  ['penny', 'penny', false, 'is metal without any iron or steel'], ['foil~sheet', 'foil', false, 'is metal without any iron or steel'], ['sock', 'sock', false, 'is made of cloth'], ['block~wood', 'block', false, 'is made of wood'], ['crayon', 'crayon', false, 'is made of wax'], ['rock', 'rock', false, 'is not made of iron or steel'], ['cup~glass', 'cup', false, 'is made of glass'], ['spoon~wood', 'spoon', false, 'is made of wood'],
+];
+// A thing in front of a magnet: how the magnet is held (near, far, or with paper between), the thing, and whether it will jump.
+const QRS3_JUMPS = [['near', 'clip'], ['near', 'nail'], ['near', 'screw'], ['paper', 'clip'], ['paper', 'nail'], ['paper', 'screw'], ['near', 'sock'], ['near', 'penny'], ['near', 'crayon'], ['paper', 'penny'], ['paper', 'crayon'], ['far', 'clip'], ['far', 'nail'], ['far', 'screw']].map(([how, what]) => ({ how, what, steel: /clip|nail|screw/.test(what), jumps: how !== 'far' && /clip|nail|screw/.test(what) }));
+const QRS3_NO_IRON = { sock: 'cloth', penny: 'metal without any iron or steel', crayon: 'wax' };
+// Eight magnets at work: four pull and four push, each with what is happening in the picture.
+const QRS3_MAGNET_JOBS = [
+  ['fridge~drawing', 'pull', 'This magnet holds a drawing on a steel fridge door.', 'It pulls the steel door, right through the paper.'], ['pole~fish', 'pull', 'A magnet on a string picks up a toy fish.', 'The fish has a steel clip, and the magnet pulls it up.'],
+  ['crane~scrap', 'pull', 'A crane picks up old steel with a big magnet.', 'The magnet pulls the steel up off the ground.'], ['cupboard~shut', 'pull', 'A little magnet keeps a cupboard door shut.', 'The magnet pulls the steel plate on the other door.'],
+  ['car~away', 'push', 'Two red ends face each other, and the toy car rolls away.', 'Ends that are the same push apart.'], ['boat~away', 'push', 'Two red ends face each other, and the toy boat floats away.', 'Ends that are the same push apart.'],
+  ['train~away', 'push', 'Two blue ends face each other, and the red train car rolls away.', 'Ends that are the same push apart.'], ['ring~float', 'push', 'One magnet ring floats up above another one.', 'The bottom ring pushes the top ring up.'],
+];
+Object.assign(GENERATORS, {
+  // Does a magnet pull it? Yes half the time; the reason says what the thing is made of.
+  'sk-magnet-pulls': (rng) => {
+    const yes = rng() < 0.5; const [look, called, , made] = pick(rng, QRS3_PULLED.filter((t) => t[2] === yes)); const answer = yes ? 'Yes' : 'No'; const other = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: `Does a magnet pull this ${called}?`, choices: ['Yes', 'No'], answer, aboutWords: [look], visual: { kind: 'icon', name: look }, explainVisual: null,
+      explain: yes ? `A magnet pulls this ${called}, because it ${made}.` : `A magnet does not pull this ${called}. It ${made}.`, whyNot: { [other]: { name: other, why: `does not fit, because this ${called} ${made}.` } }, alsoRight: [] };
+  },
+  // Three things in front of one magnet: one it pulls beside two it does not, or one it leaves behind beside two it pulls.
+  'sk-tap-pulled': (rng) => {
+    const pull = rng() < 0.5; const t = pick(rng, QRS3_PULLED.filter((x) => x[2] === pull)); const others = shuffle(rng, QRS3_PULLED.filter((x) => x[2] !== pull)).slice(0, 2); const choices = shuffle(rng, [t, ...others]).map((x) => `icon:${x[0]}`); const answer = `icon:${t[0]}`;
+    return { type: 'choice', story: null, prompt: pull ? 'Which one will a magnet pull?' : 'Which one will a magnet leave behind?', choices, answer, sideBySide: true, aboutWords: [t[0]], visual: null, explainVisual: null,
+      explain: pull ? `A magnet pulls this ${t[1]}, because it ${t[3]}.` : `A magnet leaves this ${t[1]} behind. It ${t[3]}.`, whyNot: p3WhyNot(choices, answer, (c) => { const x = others.find((o) => `icon:${o[0]}` === c); return { name: `This ${x[1]}`, why: pull ? `${x[3]}.` : `${x[3]}, so the magnet would pick it up.` }; }), alsoRight: [] };
+  },
+  // Near, far, or with paper between: what will the thing do? Half the time it jumps.
+  'sk-magnet-jump': (rng) => {
+    const jumps = rng() < 0.5; const t = pick(rng, QRS3_JUMPS.filter((j) => j.jumps === jumps)); const [jump, stay, away] = ['Jump to the magnet', 'Stay where it is', 'Push away from the magnet'];
+    const answer = jumps ? jump : stay; const choices = shuffle(rng, [jump, stay, away]);
+    const why = { [jump]: t.steel ? 'needs the magnet to be close, and it is far away.' : `needs iron or steel, and this ${t.what} is ${QRS3_NO_IRON[t.what]}.`, [stay]: `would mean no pull, and this ${t.what} is steel with a magnet close by.`, [away]: 'is something only another magnet does.' };
+    return { type: 'choice', story: { near: `The magnet is near the ${t.what}.`, far: `The magnet is far from the ${t.what}.`, paper: `There is paper between the magnet and the ${t.what}.` }[t.how], prompt: `What will the ${t.what} do?`, choices, answer, aboutWords: [`jump ${t.how} ${t.what}`], visual: { kind: 'icon', name: `magnet~${t.how}-${t.what}` }, explainVisual: null,
+      explain: jumps ? `The ${t.what} will jump to the magnet. It is made of steel, and the magnet is close${t.how === 'paper' ? ' enough to pull right through the paper' : ''}.` : t.steel ? `The ${t.what} will stay where it is. It is steel, and the magnet is too far away to pull it.` : `The ${t.what} will stay where it is. It is ${QRS3_NO_IRON[t.what]}, so a magnet cannot pull it.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: { [jump]: 'Jumping', [stay]: 'Staying', [away]: 'Pushing away' }[c], why: why[c] })), alsoRight: [] };
+  },
+  // Two magnets, end to end: different ends pull together, and ends that are the same push apart. Half the time one magnet is turned around
+  // first, so the answer is the other way from the picture.
+  'sk-magnet-ends': (rng) => {
+    const ends = pick(rng, ['red-blue', 'blue-red', 'red-red', 'blue-blue']); const up = rng() < 0.5 ? 'up-' : ''; const turned = rng() < 0.5; const [a, b] = ends.split('-'); const pull = (a !== b) !== turned;
+    const [together, apart, none] = ['Pull together', 'Push apart', 'Nothing at all']; const answer = pull ? together : apart; const choices = shuffle(rng, [together, apart, none]); const after = turned ? 'after the turn ' : '';
+    return { type: 'choice', story: turned ? 'Look at these two magnets. Now one of them gets turned around.' : null, prompt: turned ? 'What will the magnets do?' : 'What will these two magnets do?', choices, answer, aboutWords: [`ends ${turned ? 'turned ' : ''}${up}${ends}`], visual: { kind: 'icon', name: `magnets~${up}${ends}` }, explainVisual: null,
+      explain: pull ? `${turned ? 'After the turn, a' : 'A'} red end is facing a blue end. Different ends pull together.` : `${turned ? 'After the turn, two' : 'Two'} ${a === b ? a : 'matching'} ends are facing each other. Ends that are the same push apart.`.replace(/two (?:red|blue) ends/, turned ? 'two matching ends' : '$&'),
+      whyNot: p3WhyNot(choices, answer, (c) => (c === together ? { name: 'Pulling', why: `is for two different ends, and ${after}these ends are the same.` } : c === apart ? { name: 'Pushing', why: `is for two ends that are the same, and ${after}these ends are different.` } : { name: c, why: 'does not fit, because two magnets this close always do something.' })), alsoRight: [] };
+  },
+  // A magnet at work: is it pulling or pushing? Asked of one picture, and asked among three.
+  'sk-magnet-job': (rng) => {
+    const pull = rng() < 0.5; const [look, , story, says] = pick(rng, QRS3_MAGNET_JOBS.filter((j) => (j[1] === 'pull') === pull)); const word = pull ? 'Pulling' : 'Pushing';
+    if (rng() < 0.5) {
+      const other = pull ? 'Pushing' : 'Pulling';
+      return { type: 'choice', story, prompt: 'Is the magnet pulling or pushing?', choices: ['Pulling', 'Pushing'], answer: word, aboutWords: [`job ${look}`], visual: { kind: 'icon', name: look }, explainVisual: null, explain: `${word}! ${says}`, whyNot: { [other]: { name: other, why: pull ? 'would move things apart, and here the magnet holds on.' : 'would bring things together, and here they move apart.' } }, alsoRight: [] };
+    }
+    const others = shuffle(rng, QRS3_MAGNET_JOBS.filter((j) => (j[1] === 'pull') !== pull)).slice(0, 2).map((j) => `icon:${j[0]}`); const answer = `icon:${look}`; const choices = shuffle(rng, [answer, ...others]);
+    return { type: 'choice', story: null, prompt: `Which picture shows a magnet ${word.toLowerCase()}?`, choices, answer, sideBySide: true, aboutWords: [`job ${look}`], visual: null, explainVisual: null, explain: `${story} ${says}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: `shows something a magnet ${pull ? 'moves away' : 'holds on to'}, and we want ${word.toLowerCase()}.` })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each magnet drawing: what the picture shows, never what the magnet will do.
+const QRS3_MAGNET_NAMES = { 'can~soup': 'soup can', 'screw~big': 'screw', 'foil~sheet': 'crumpled sheet of foil', 'magnet~bar': 'magnet with a red end and a blue end', ...Object.fromEntries(QRS3_JUMPS.map((j) => [`magnet~${j.how}-${j.what}`, { near: `magnet near a ${j.what}`, far: `magnet far from a ${j.what}`, paper: `magnet, a sheet of paper and a ${j.what}` }[j.how]])),
+  ...Object.fromEntries(['red-blue', 'blue-red', 'red-red', 'blue-blue'].flatMap((e) => { const [a, b] = e.split('-'); return [[`magnets~${e}`, `two magnets side by side, a ${a} end facing a ${b} end`], [`magnets~up-${e}`, `two magnets, one above the other, a ${a} end facing a ${b} end`]]; })),
+  'fridge~drawing': 'drawing on a fridge', 'pole~fish': 'toy fish on a string', 'crane~scrap': 'crane lifting old cans and car parts', 'cupboard~shut': 'cupboard with its door shut', 'ring~float': 'one ring up above another', 'car~away': 'toy car rolling away', 'boat~away': 'toy boat floating away', 'train~away': 'red train car rolling away' };
+// ==== end of pass QR, engineer S3, part 4 ====
 // What each early color is like, so an explanation ties a color back to the thing its lesson named (pass JP).
 // Listen and Point (pass LS): the six animals the app can draw that make a sound a small child knows, each said in the lesson.
 const P3_ANIMAL_SOUNDS = [['cat', 'meow'], ['duck', 'quack'], ['bee', 'buzz'], ['frog', 'ribbit'], ['owl', 'hoot'], ['bear', 'growl']];
@@ -63147,6 +63438,8 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   // writing better's pot of soil and watering can, each said as its lines say it. No question asks about the big paper, and the pot and
   // the can are named by what they are, the steps' own pictures.
   'paper~chart': 'big paper on an easel', 'pot~soil': 'pot of soil', 'can~water': 'watering can' };
+// Kindergarten science's own drawings (pass QR, engineer S3) are named beside their banks, from the same tables.
+Object.assign(LOOK_NAMES, QRS3_SORT_NAMES, QRS3_ROCK_NAMES, QRS3_EARTH_NAMES, QRS3_MAGNET_NAMES);
 // The words a drawing prints (pass NR, round one's screen read), line by line as the drawing sets them: the one table the drawings
 // (ICON_LOOKS in src/ui.jsx, and the word card) read their words from, and the one the rules test reads to hold that no question prints a
 // word a drawing on its screen prints (the note's I love you was on the note and on the answer's button, a third of p4-print-tells, and on

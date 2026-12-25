@@ -463,7 +463,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // read CR's F1: the floor stands between the 5,267 pictures without the mastery stories' and the 5,291 with them).
   // 5,312 since pass QQ's kindergarten Counting: five new short stories brought 25 more (S4787 to S4811) and its first long story 6 (CS661 to
   // CS666), 31 in all, from 5,281: the floor stands between the 5,298 pictures without the mastery stories' and the 5,322 with them.
-  const ALT_FLOOR = 5312;
+  // 5,357 since pass QR's nine kindergarten Letters stories brought 45 more (S4812 to S4856, writer WL), from 5,312: the floor stands between
+  // the 5,343 pictures without the mastery stories' and the 5,367 with them (worked out from those counts at the join; to be read at the run).
+  const ALT_FLOOR = 5357;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }

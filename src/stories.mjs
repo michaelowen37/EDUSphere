@@ -16056,7 +16056,6 @@ export const COLOR_PAGES = {
   'spending-and-saving': ['D169', 'A child dropping a coin into a jar with a picture of a scooter taped to it, on a bedroom shelf with a teddy bear and a lamp, a bed and a window'],
   'trading-and-markets': ['D170', 'A farmers market with a lemonade stand pouring cups from a pitcher, a fruit stand with apples, a child trading a toy for a cup, striped awnings and shoppers'],
   'lines-shapes-and-colors': ['D171', 'A child at an art table painting a pumpkin with triangle eyes and a zigzag smile, three paint jars, brushes, a striped smock and wavy-line pictures on the wall'],
-  'colors-patterns-and-balance': ['D474', 'A girl and her uncle painting a long paper banner spread out on the grass, one big sunflower on the left end and one just as big on the right end, bands of stripes and dots repeating between them, four jars of paint, two brushes, a cat asleep in the sun, a tree and a picket fence behind'],
   'what-a-picture-says': ['D172', 'A rowboat with a fisherman on a wide river at sunset, the big round sun going down behind a hill, trees, birds flying home and a little house with a lit window'],
   'beat-and-sound': ['D173', 'A child in a music room with a hand on the chest feeling a heartbeat beside a drum with two sticks, a tambourine, maracas, a striped rug and a window'],
   'voices-and-instruments': ['D174', 'Children singing on a small stage while friends play a guitar, a flute and a drum, a curtain behind, a teacher and a row of chairs'],
@@ -16511,6 +16510,7 @@ export const COLOR_PAGES = {
   // Coloring pages of the two new History lessons (pass QT, engineer CE): the globe with a letter and an airplane, and a corner of a town. No people.
   'find-texas-on-the-globe': ['D472', 'A big round globe on its stand on a table, the shapes of North America, South America and the Atlantic Ocean on it, a toy airplane with stripes beside it, an open envelope and a cup with two pencils, drawn as an outline to color'],
   'community-city-state-country': ['D473', 'A street corner in a town with a small shop with a striped awning, a tall apartment house with flower pots in its windows, a raised garden bed full of big leafy plants, a watering can, a bench and a big round tree, drawn as an outline to color'],
+  'colors-patterns-and-balance': ['D474', 'A girl and her uncle painting a long paper banner spread out on the grass, one big sunflower on the left end and one just as big on the right end, bands of stripes and dots repeating between them, four jars of paint, two brushes, a cat asleep in the sun, a tree and a picket fence behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

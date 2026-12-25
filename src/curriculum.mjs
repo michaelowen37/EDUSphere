@@ -1480,7 +1480,7 @@ export const CURRICULUM = [
   },
   {
     grade: 'K', subject: 'Reading', status: 'planned',
-    source: 'Texas Essential Knowledge and Skills, Kindergarten English Language Arts and Reading (TEKS §110.2); Common Core Kindergarten Reading: Foundational Skills',
+    source: 'Texas Essential Knowledge and Skills, Kindergarten English Language Arts and Reading (TEKS §110.2); Common Core Kindergarten Reading: Foundational Skills and Informational Text, and Language',
     standards: [
       { framework: 'TEKS', code: 'K.2A.i', text: 'Identifying and producing rhyming words.', moduleIds: ['rhymes'] },
       { framework: 'TEKS', code: 'K.2A.ii', text: 'Recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound.', moduleIds: ['beginning-sounds'] },
@@ -1495,7 +1495,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.2D.iii', text: 'Recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries.', moduleIds: ['which-way-we-read'] },
       { framework: 'TEKS', code: 'K.2E', text: 'Develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality.', moduleIds: ['tracing-letters', 'tracing-small-letters', 'tracing-more-letters', 'trace-slant-letters', 'tracing-bump-capitals', 'tracing-curve-capitals', 'tracing-small-circles', 'tracing-small-bumps', 'tracing-small-curls'] },
       { framework: 'TEKS', code: 'K.3B', text: 'Use illustrations and texts the student is able to read or hear to learn or clarify word meanings.', moduleIds: ['word-meanings'] },
-      { framework: 'TEKS', code: 'K.3C', text: 'Identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations.', moduleIds: ['word-meanings'] },
+      { framework: 'TEKS', code: 'K.3C', text: 'Identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations.', moduleIds: [] },   // What a word means left it in pass QR's rebuild; its own lesson waits (EARMARKS E32)
       // Every other expectation of 19 TAC §110.2, with no lesson yet, in TEA's own words (Plans listed whole, above the first plan).
       { framework: 'TEKS', code: 'K.2A.iii', text: 'Identifying the individual words in a spoken sentence.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.2A.v', text: 'Blending syllables to form multisyllabic words.', moduleIds: [] },
@@ -1504,8 +1504,8 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.2B.iii', text: 'Recognizing that new words are created when letters are changed, added, or deleted such as it - pit - tip - tap.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.2B.iv', text: 'Identifying and reading at least 25 high-frequency words from a research-based list.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.2C', text: 'Demonstrate and apply spelling knowledge by: (i) spelling words with VC, CVC, and CCVC; (ii) spelling words using sound-spelling patterns; and (iii) spelling high-frequency words from a research-based list.', moduleIds: [] },
-      { framework: 'TEKS', code: 'K.2D.i', text: 'Identifying the front cover, back cover, and title page of a book.', moduleIds: [] },
-      { framework: 'TEKS', code: 'K.2D.iv', text: 'Recognizing the difference between a letter and a printed word.', moduleIds: [] },
+      { framework: 'TEKS', code: 'K.2D.i', text: 'Identifying the front cover, back cover, and title page of a book.', moduleIds: ['parts-of-a-book'] },
+      { framework: 'TEKS', code: 'K.2D.iv', text: 'Recognizing the difference between a letter and a printed word.', moduleIds: ['which-way-we-read'] },
       { framework: 'TEKS', code: 'K.3A', text: 'Use a resource such as a picture dictionary or digital resource to find words.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.4', text: 'Self-select text and interact independently with text for increasing periods of time.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.5A', text: 'Establish purpose for reading assigned and self-selected texts with adult assistance.', moduleIds: [] },
@@ -1557,6 +1557,11 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'RF.K.2.D', text: 'Isolate and pronounce the initial, medial vowel, and final sounds in three-phoneme words.', moduleIds: ['letter-sounds', 'sounding-out'] },
       { framework: 'CCSS', code: 'RF.K.3.A', text: 'Demonstrate basic knowledge of one-to-one letter-sound correspondences.', moduleIds: ['letter-sounds'] },
       { framework: 'CCSS', code: 'RF.K.1.A', text: 'Follow words from left to right, top to bottom, and page by page.', moduleIds: ['which-way-we-read'] },
+      { framework: 'CCSS', code: 'RF.K.1.C', text: 'Understand that words are separated by spaces in print.', moduleIds: ['which-way-we-read'] },
+      { framework: 'CCSS', code: 'RI.K.5', text: 'Identify the front cover, back cover, and title page of a book.', moduleIds: ['parts-of-a-book'] },
+      { framework: 'CCSS', code: 'RI.K.6', text: 'Name the author and illustrator of a text and define the role of each in presenting the ideas or information in a text.', moduleIds: ['parts-of-a-book'] },
+      { framework: 'CCSS', code: 'RI.K.4', text: 'With prompting and support, ask and answer questions about unknown words in a text.', moduleIds: ['word-meanings'] },
+      { framework: 'CCSS', code: 'L.K.5.C', text: 'Identify real-life connections between words and their use (e.g., note places at school that are colorful).', moduleIds: ['word-meanings'] },
     ],
   },
   {

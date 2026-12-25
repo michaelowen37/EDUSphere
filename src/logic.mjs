@@ -5153,11 +5153,11 @@ function LETTER_MODULES() { return [
         { say: 'In English, we read a line from left to right, from its first word to its last. Follow along from the left while I read this one, up in a tree.', show: { kind: 'print', text: 'up in a tree' } },
         { say: 'A space sits between one word and the next. How many words are in this line? Count with me, up, in, a, tree. Four words!', show: { kind: 'print', text: 'up in a tree' } },
         { say: 'A word can be long or short. Butterfly is one long word, and a is one short word, so this line has just two words.', show: { kind: 'print', text: 'a butterfly' } },
-        { say: 'Which one is just one letter? The letter B, all alone, and B by itself does not say a word. Which one is just one word? Bed, since its letters sit side by side with no space.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'B' }, b: { kind: 'print', text: 'bed' } } },
+        { say: 'Which one is just one letter? The letter B, all alone, and B by itself is not a word. Which one is just one word? Bed, since its letters sit side by side with no space.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'B' }, b: { kind: 'print', text: 'bed' } } },
         { say: 'Which one is two words? My hat, because there is a space in the middle of it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'bed' }, b: { kind: 'print', text: 'my hat' } } },
         { say: 'The letters I and a are special, because each one can be a whole word all by itself. I see a bug has both of them.', show: { kind: 'print', text: 'I see a bug' } },
         { say: 'Which word do we read first? My, on the left. Which word do we read right after the first word? Old.', show: { kind: 'print', text: 'my old red hat' } },
-        { say: 'Which word do we read last? Hat, the one on the right, with nothing after it. And which word do we read right before the last word? Red.', show: { kind: 'print', text: 'my old red hat' } },
+        { say: 'Which word do we read last? Hat, the one on the right, with nothing after it. Which word do we read right before the last word? Red.', show: { kind: 'print', text: 'my old red hat' } },
         { say: 'A space goes between words, and never inside one. Here is a big dog, two times. Which one has its spaces in the right places? The top one! The bottom one has a space inside the word big.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a big dog' }, b: { kind: 'print', text: 'a b ig dog' } } },
         { say: 'What if a space is missing? Then two words get stuck together, and that is hard to read.', show: { kind: 'print', text: 'abig dog' } },
         { say: 'A page can have lots of lines. We read the top line, then the middle line, and then the bottom line. A red kite, up in the sky, on a windy day.', show: { kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a red kite' }, b: { kind: 'print', text: 'up in the sky' } }, b: { kind: 'print', text: 'on a windy day' } } },
@@ -5204,7 +5204,7 @@ function LETTER_MODULES() { return [
         { say: 'The other one is the illustrator, the person who makes the pictures. An illustrator can draw them with a crayon, paint them, or cut them out of paper.', show: { kind: 'icon', name: 'crayon' } },
         { say: 'One person can do both jobs. Lupita wrote a book about a kite, and she drew the pictures too. Is Lupita the author, the illustrator, or both? Both!', show: { kind: 'icon', name: 'book~kite-front' } },
         { say: 'After the title page comes the story. This is a story page of the book, with a picture and lots of words to read.', show: { kind: 'icon', name: 'book~kite-story' } },
-        { say: 'Which one comes first? The front cover. Which one comes right after the front cover in this book? The title page.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~kite-front' }, b: { kind: 'icon', name: 'book~kite-title' } } },
+        { say: 'Which one comes first? The front cover. Which one comes right after the front cover? In this book, the title page.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~kite-front' }, b: { kind: 'icon', name: 'book~kite-title' } } },
         { say: 'Which one comes right before the back cover? The story page. Which one comes last? The back cover, when the whole book is done.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~kite-story' }, b: { kind: 'icon', name: 'book~kite-back' } } },
         { say: 'Your turn, with a grown-up. Pick a book, and find its front cover, its back cover and its title page. Then ask, who made this book?', show: { kind: 'icon', name: 'book~kite-front' } },
       ],
@@ -57135,7 +57135,7 @@ Object.assign(GENERATORS, {
   'rw-sweep': (rng) => {
     const page = pick(rng, QR6_PAGES); const i = randInt(rng, 0, 1); const now = page[i].split(' '); const next = page[i + 1].split(' ');
     const last = next[next.length - 1]; const choices = shuffle(rng, [next[0], last, now[0]]).map(qr6Print); const answer = qr6Print(next[0]);
-    return { type: 'choice', story: `We read to the end of the ${i ? 'middle' : 'top'} line.`, prompt: 'Which word do we read next?', choices, answer, aboutWords: ['next line'],
+    return { type: 'choice', story: `We read to the end of the ${i ? 'middle' : 'top'} line.`, prompt: 'Which word do we read next?', choices, answer, aboutWords: [`after the ${i ? 'middle' : 'top'} line`],
       explain: 'We go back left and down a line, so we read the first word on that line.', visual: qr6Page(page), explainVisual: null,
       whyNot: { [qr6Print(last)]: qr6Why('is at the end of its line. Go back to the left first.', `The word ${last}`), [qr6Print(now[0])]: qr6Why('starts the line we just read. Go down to the next one.', `The word ${now[0]}`) }, alsoRight: [] };
   },
@@ -57148,9 +57148,9 @@ Object.assign(GENERATORS, {
   },
   'rw-spaces': (rng) => {
     const [right, joined, splitA, splitB] = pick(rng, QR6_SPACED);
-    const wrong = pick(rng, [[joined, right.replace(/ /g, '')], [joined, pick(rng, [splitA, splitB])], [splitA, splitB]]);
+    const kind = pick(rng, ['missing', 'missing and inside', 'inside']); const wrong = { missing: [joined, right.replace(/ /g, '')], 'missing and inside': [joined, pick(rng, [splitA, splitB])], inside: [splitA, splitB] }[kind];
     const choices = shuffle(rng, [right, ...wrong]).map(qr6Print); const answer = qr6Print(right);
-    return { type: 'choice', story: `Listen. ${capFirst(right)}.`, printedStory: 'Listen, and look at the writing.', unvoicedStory: UNVOICED_SPACING, prompt: 'Which one has its spaces in the right places?', choices, answer, aboutWords: ['spaces'],
+    return { type: 'choice', story: `Listen. ${capFirst(right)}.`, printedStory: 'Listen, and look at the writing.', unvoicedStory: UNVOICED_SPACING, prompt: 'Which one has its spaces in the right places?', choices, answer, aboutWords: [`spaces ${kind}`],
       explain: 'There is a space between one word and the next, and never inside a word.', visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => qr6Why(c === qr6Print(joined) ? 'has two words stuck together, with a space missing.' : !c.includes(' ') ? 'has no spaces at all, so its words run together.' : 'has a space inside a word, so that word is broken in two.')), alsoRight: [] };
   },
@@ -57223,7 +57223,7 @@ Object.assign(GENERATORS, {
   'bp-same-title': (rng) => {
     const [a, a2, b, b2] = pick(rng, QR6_TITLES); const right = `${a} ${b}`; const both = `${a2} ${b2}`;
     const wrong = shuffle(rng, [`${a2} ${b}`, `${a} ${b2}`, both]).slice(0, 2); const choices = shuffle(rng, [right, ...wrong]).map(qr6Print); const answer = qr6Print(right);
-    return { type: 'choice', story: 'This title is on the front cover.', prompt: 'Which title is on the title page?', choices, answer, aboutWords: ['same title'],
+    return { type: 'choice', story: 'This title is on the front cover.', prompt: 'Which title is on the title page?', choices, answer, aboutWords: [`title ${wrong.includes(both) ? (wrong.includes(`${a2} ${b}`) ? 'start' : 'end') : 'both'}`],
       explain: 'A book has the same title on its front cover and on its title page, so the words match.', visual: { kind: 'print', text: right }, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => qr6Why(c === qr6Print(both) ? 'does not match. More than one of its words is different.' : 'is close. Look again, and check every letter.', 'That title')), alsoRight: [] };
   },
@@ -57241,7 +57241,7 @@ Object.assign(GENERATORS, {
   'bp-what-order': (rng) => {
     const book = pick(rng, QR6_BOOKS); const o = pick(rng, QR6_ORDER); const others = shuffle(rng, Object.keys(QR6_PARTS).filter((p) => p !== o.part)).slice(0, 2);
     const choices = shuffle(rng, [o.part, ...others]).map((p) => qr6Book(book, p)); const answer = qr6Book(book, o.part);
-    return { type: 'choice', story: 'Here are three pictures of one book.', prompt: o.ask, choices, answer, aboutWords: ['a book\'s order'],
+    return { type: 'choice', story: 'Here are three pictures of one book.', prompt: o.ask, choices, answer, aboutWords: [`${QR6_PARTS[o.part].said.toLowerCase()} in order`],
       explain: { front: 'The front cover comes first, before we open the book.', title: 'The title page comes near the start, before the story.', story: 'A story page is inside, and the back cover comes after it.', back: 'The back cover comes last, when the book is done.' }[o.part], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => { const w = QR6_ORDER_WHY[qr6PartOf(c)]; return qr6Why(w[o.part] || w.other); }), alsoRight: [] };
   },

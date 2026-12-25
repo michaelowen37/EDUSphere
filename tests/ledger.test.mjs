@@ -410,7 +410,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
 // "a worried face" where its line, scene and prompt said scared, wide-open eyes, and a screen reader reads the alt). The 23 older
 // paintings whose alt says the same scene in more or fewer words wait by name for their courses' reviews, and the list only falls.
 {
-  const ALT_WAITING = ['P24', 'P25', 'P27', 'P28', 'P30', 'P31', 'P32', 'P33', 'P34', 'P35', 'P36', 'P37', 'P38', 'P39', 'P40', 'P41', 'P42', 'P48', 'P49', 'P56', 'P66', 'P67', 'P70'];
+  const ALT_WAITING = ['P24', 'P25', 'P27', 'P28', 'P34', 'P35', 'P36', 'P37', 'P38', 'P39', 'P40', 'P41', 'P42', 'P48', 'P49', 'P56', 'P66', 'P67', 'P70'];
   const sceneOf = {}; for (const m of ledger.matchAll(/^\| (P\d+) \| [^|]+ \| ([^|]+) \|/gm)) sceneOf[m[1]] = m[2].trim().replace(/ \(check: [^)]*\)$/, '');
   const pics = MODULES.flatMap((m) => (m.lesson && m.lesson.pictures) || []);
   const differ = pics.filter((p) => sceneOf[p.serial] !== p.alt).map((p) => p.serial);

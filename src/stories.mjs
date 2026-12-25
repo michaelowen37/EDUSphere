@@ -16052,7 +16052,7 @@ export const COLOR_PAGES = {
   'do-it-again': ['D165', 'A small friendly robot clapping beside a line of children clapping along on a classroom rug, a teacher, toy shelves and a window behind'],
   'safe-online-k': ['D166', 'A child at a home computer with a finger to the lips and a key on a string around the neck, a parent nearby, a desk lamp, a plant and a window'],
   'wants-needs-and-choices': ['D167', 'A girl holding one coin at a fair, standing between a balloon stand and a toy stand with a sparkly ring, striped tents, her parent and trees'],
-  'earning-income': ['D168', 'A boy walking a neighbor\'s small dog on a leash along a garden path while the smiling neighbor waves from her gate, houses, trees and a cat on the wall'],
+  'earning-income': ['D168', 'A boy and his mom raking fallen leaves into one big round pile in a neighbor\'s front yard, two rakes, a wide tree with striped bark, a picket fence, a house with a round window, and the smiling neighbor waving from her porch steps'],
   'spending-and-saving': ['D169', 'A child dropping a coin into a jar with a picture of a scooter taped to it, on a bedroom shelf with a teddy bear and a lamp, a bed and a window'],
   'trading-and-markets': ['D170', 'A farmers market with a lemonade stand pouring cups from a pitcher, a fruit stand with apples, a child trading a toy for a cup, striped awnings and shoppers'],
   'lines-shapes-and-colors': ['D171', 'A child at an art table painting a pumpkin with triangle eyes and a zigzag smile, three paint jars, brushes, a striped smock and wavy-line pictures on the wall'],

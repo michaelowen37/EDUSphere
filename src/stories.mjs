@@ -16071,7 +16071,7 @@ export const COLOR_PAGES = {
   'my-clear-voice': ['D185', 'A child standing at the front of a classroom holding up a drawing of a dog for the class to see, classmates listening on a dotted rug, a teacher and a window behind'],
   'my-turn-and-kind-words': ['D186', 'Four children sitting in a circle on a classroom rug, one raising a hand while the others listen and smile, a teacher, shelves and a window behind'],
   'plants-we-eat-k': ['D187', 'A vegetable garden where a child and grandpa pull carrots, with a head of lettuce and broccoli growing, a basket, a scarecrow and a fence'],
-  'seed-to-plant-k': ['D496', 'A farmer in a wide sun hat walking along a row of tall corn with a watering can in one hand, a row of round cabbages and a row of pumpkins on a long vine beside it, a wooden fence with a rabbit behind it, a barn and a big sun behind the field'],
+  'seed-to-plant-k': ['D188', 'A farmer in a wide sun hat walking along a row of tall corn with a watering can in one hand, a row of round cabbages and a row of pumpkins on a long vine beside it, a wooden fence with a rabbit behind it, a barn and a big sun behind the field'],
   'farm-animals-k': ['D189', 'A cow, a hen with chicks, a goat and a pig in front of a red barn, with a fence, a haystack, a tree and the sun'],
   'a-day-on-the-farm-k': ['D190', 'A farmer with a pail milking a cow beside the barn, a tractor in the field, hens pecking, a dog, a fence and a big sun'],
   'earning-money-k': ['D191', 'A baker kneading bread dough in a bakery while a customer pays for a loaf, shelves of bread, a cake on a stand and a striped awning outside the window'],

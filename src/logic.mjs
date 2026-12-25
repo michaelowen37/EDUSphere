@@ -28418,7 +28418,7 @@ function BIZK_MODULES() { return [
         { say: 'Other stands need other things. A painting stand must have paint and paper, and a bike wash must have a sponge and a bucket.', show: { kind: 'stall', show: 'one.paint+one.paper+one.bucket' } },
         { say: 'The oranges are four coins, and the cups are two. How many coins does it cost to make the juice? Four and two make six, so six coins is the cost.', show: { kind: 'stall', show: 'tag.orange.4+tag.cups.2' } },
         { say: 'The cost comes first. Calista has to spend six coins before the stand earns even one!', show: { kind: 'stall', show: 'out.6' } },
-        { say: 'Which one happens first? She buys a big bag of oranges from the farmer. Which one happens next? She squeezes them, and then she can sell the juice.', show: { kind: 'stall', show: 'step.buy+step.squeeze+step.sell' } },
+        { say: 'Which one happens first? She buys a big box of oranges from the farmer. Which one happens next? She squeezes them, and then she can sell the juice.', show: { kind: 'stall', show: 'step.buy+step.squeeze+step.sell' } },
         { say: 'Which one happens last? She asked her neighbors long ago, and she sells juice all day. Counting the coins comes last, when the stand is closed.', show: { kind: 'stall', show: 'step.ask+step.sell+step.count' } },
         { say: 'Now she needs a price. Making one cup of juice costs two coins. Which price loses money? One coin, because that is less than the cost.', show: { kind: 'stall', show: 'out.2+tag.juice.1' } },
         { say: 'Which price comes out even? Two coins, the same as the cost of the juice. Nothing is lost, and nothing is left over.', show: { kind: 'stall', show: 'out.2+tag.juice.2' } },

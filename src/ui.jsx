@@ -8611,8 +8611,10 @@ const qtbuiJarPlain = (e, w) => <g><path d="M22 20 Q8 26 8 40 L8 86 Q8 97 20 97 
 // One picture (stall:jar.me.3 on a tile), or two or three side by side on a line (stall:out.6+in.9), at size pixels wide.
 function QTBUStall({ show = '', size = 100, tile = false, paper = false }) {
   const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const toks = qtbuOf(`stall:${show}`) ? String(show).split('+') : null; if (!toks) return null; const w = toks.length * 112 - 12;
+  // On a card, coins alone, a pile to count and the things sold with their coins under them are cut to what is drawn, with no empty box around them.
+  const lone = !tile && toks.length === 1 ? qtbuRead(toks[0]) : null; const [top, tall] = lone && lone.kind === 'coins' ? (lone.n > 10 ? [18, 63] : lone.n > 5 ? [28, 45] : [38, 26]) : lone && lone.kind === 'lots' && lone.n <= 8 ? (lone.n > 4 ? [15, 65] : [33, 36]) : lone && lone.kind === 'sold' ? [lone.n > 3 ? 18 : 10, (lone.n > 3 ? 50 : 58) + (lone.each - 1) * 15.4] : [-5, 106];
   return (
-    <svg viewBox={`-3 -5 ${w + 6} 106`} width={size} height={Math.round((size * 106) / (w + 6))} role="img" aria-label={describeChoice(`stall:${show}`)} data-stall={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+    <svg viewBox={`-3 ${top} ${w + 6} ${tall}`} width={size} height={Math.round((size * tall) / (w + 6))} role="img" aria-label={describeChoice(`stall:${show}`)} data-stall={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {toks.map((t, i) => <g key={`${t}${i}`} data-stall-cell={t} transform={`translate(${i * 112} 0)`}>{qtbuiCell(t, e)}</g>)}
     </svg>
   );
@@ -9758,7 +9760,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // Money, things to trade and the people who work for it (pass QT, engineer EC): two or three boxes stand wider than one, so a child can count.
   if (visual.kind === 'money') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTECMoney show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : /^coins[.]/.test(visual.show) ? 230 : /^tag[.].*[+]tag[.].*[+]coins[.]/.test(visual.show) ? 290 : n === 3 ? 330 : n === 2 ? 280 : 180)} paper /></div>; }
   // The juice stand and all that goes with it (pass QT, engineer BU): two or three boxes stand wider than one, so a child can count.
-  if (visual.kind === 'stall') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTBUStall show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : n === 3 ? 330 : n === 2 ? 280 : 180)} paper /></div>; }
+  if (visual.kind === 'stall') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTBUStall show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : /^(?:coins|sold|lots)[.][a-z0-9.]+$/.test(visual.show) ? 230 : n === 3 ? 330 : n === 2 ? 280 : 180)} paper /></div>; }
   if (visual.kind === 'mind') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTPSMind show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : n === 3 ? 330 : n === 2 ? 280 : 200)} paper /></div>; }   // Pass QT (engineer PS)
   // Children listening and talking, steps, lines, a picture's sides, beats and instruments (pass QT, engineer SA): two or three boxes stand wider than one.
   if (visual.kind === 'studio') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTSAStudio show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : n === 3 || /^(?:pat|beat|sound)[.][a-z]+$/.test(visual.show) ? 330 : n === 2 ? 280 : 180)} paper /></div>; }

@@ -5245,9 +5245,9 @@ function LETTER_MODULES() { return [
         { say: 'U goes down, curves around the bottom and comes back up, with no corners.', show: { kind: 'trace', text: 'U' } },
         { say: 'J is a line down that curls to the left at the bottom.', show: { kind: 'trace', text: 'J' } },
         { say: 'S curves around to the left, then around to the right, winding the way a snake does. Slow down where the line bends.', show: { kind: 'trace', text: 'S' } },
-        { say: 'See how the snake winds? S winds the same way, one curve and then the other, with no corners.', show: { kind: 'pair', a: { kind: 'letters', text: 'S' }, b: { kind: 'icon', name: 'snake' } } },
+        { say: 'See the snake, winding one way and then the other? S goes the same way, with no corners.', show: { kind: 'pair', a: { kind: 'letters', text: 'S' }, b: { kind: 'icon', name: 'snake' } } },
         { say: 'A curve has no corners, so keep your finger moving smoothly. Start at the dot and follow the arrow.', show: { kind: 'trace', text: 'G' } },
-        { say: 'Your turn. Draw a big S in the air with your whole arm, slowly, with no corners.', show: { kind: 'trace', text: 'S' } },
+        { say: 'Your turn. Draw a big S in the air with your whole arm, slowly, winding like a snake.', show: { kind: 'trace', text: 'S' } },
       ],
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the capital letters G, J, S, U and Q over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
@@ -5320,7 +5320,7 @@ function LETTER_MODULES() { return [
         { say: 'Small j is a line down past the bottom that curls to the left, then a dot on top, like small i with a tail.', show: { kind: 'trace', text: 'j' } },
         { say: 'Small y is a short slant down, then a long slant that meets it and keeps going, down below the line.', show: { kind: 'trace', text: 'y' } },
         { say: 'Now you can trace every big letter and twenty small ones. Six small letters are still to come. Start at the dot and follow the arrow.', show: { kind: 'trace', text: 'y' } },
-        { say: 'Your turn. Draw small s in the air with your finger, and wind it like the snake.', show: { kind: 'pair', a: { kind: 'letters', text: 's' }, b: { kind: 'icon', name: 'snake' } } },
+        { say: 'Your turn. Draw small s in the air with your finger, winding like the snake.', show: { kind: 'pair', a: { kind: 'letters', text: 's' }, b: { kind: 'icon', name: 'snake' } } },
       ],
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the small letters s, j and y over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
@@ -57727,16 +57727,16 @@ const QR7_MADE = {
   z: { w: 'has four slants, and no line across.', v: 'has two slants, and no line across.', r: 'has a hook, and no line across.' },
 };
 // One change: the letter the child starts with, the change, the letter it makes, and the three letters that may stand beside it, each with its
-// reason. The letter it starts from is never a choice, and small z is in none, since no one change here makes it.
+// reason. The letter it starts from is never a choice.
 const QR7_CHANGES = [
-  { from: 'n', to: 'h', change: 'Make its short line tall.', not: { m: 'has two humps, and we did not add a hump.', r: 'has a short line, and we made the line tall.', k: 'has slants, and we kept the hump.' } },
+  { from: 'n', to: 'h', change: 'Make its short line tall.', not: { m: 'has two humps, and we did not add a hump.', l: 'has no hump, and we kept the hump.', k: 'has slants, and we kept the hump.' } },
   { from: 'n', to: 'm', change: 'Add one more hump.', not: { h: 'has a tall line, and we kept the line short.', r: 'has only a hook, and we added a hump.', w: 'has slants, and we added a hump.' } },
   { from: 'n', to: 'r', change: 'Stop its hump early, so it is only a hook.', not: { h: 'has a tall line, and we kept the line short.', m: 'has two humps, and we stopped the hump early.', v: 'has slants, and we kept the short line.' } },
   { from: 'h', to: 'n', change: 'Make its tall line short.', not: { m: 'has two humps, and we did not add a hump.', r: 'has only a hook, and we kept the whole hump.', k: 'has a tall line, and we made the line short.' } },
   { from: 'm', to: 'n', change: 'Take one hump away.', not: { h: 'has a tall line, and we kept the line short.', r: 'has only a hook, and we kept one whole hump.', w: 'has slants, and we kept a hump.' } },
   { from: 'r', to: 'n', change: 'Keep its hook going, over and all the way down.', not: { m: 'has two humps, and one hook makes just one.', h: 'has a tall line, and we kept the line short.', v: 'has slants, and we kept the short line.' } },
-  { from: 'v', to: 'w', change: 'Add another v right beside it.', not: { m: 'has round humps, and we added straight slants.', n: 'has a hump, and we added only slants.', k: 'has a tall line, and we added only slants.' } },
-  { from: 'w', to: 'v', change: 'Keep just half of it.', not: { m: 'has round humps, and small w has only slants.', n: 'has a hump, and small w has only slants.', k: 'has a tall line, and small w has only slants.' } },
+  { from: 'v', to: 'w', change: 'Add another v right beside it.', not: { m: 'has round humps, and we added straight slants.', n: 'has a hump, and we added only slants.', z: 'has just one slant, and we added two more.' } },
+  { from: 'w', to: 'v', change: 'Keep just half of it.', not: { m: 'has round humps, and small w has only slants.', n: 'has a hump, and small w has only slants.', z: 'has just one slant, and half of small w has two.' } },
   { from: 'l', to: 'h', change: 'Add one hump, starting from the middle.', not: { n: 'has a short line, and we kept the line tall.', r: 'has a short line, and we kept the line tall.', k: 'has slants, and we added a hump.' } },
   { from: 'l', to: 'k', change: 'Add two slants, one in and one out.', not: { h: 'has a hump, and we added slants.', v: 'has no tall line, and we kept the tall line.', w: 'has no tall line, and we kept the tall line.' } },
 ];

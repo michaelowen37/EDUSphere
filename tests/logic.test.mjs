@@ -38786,6 +38786,117 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   ok(`kindergarten's letter, first sound, word, shape, big and small letter and rule banks have one fair answer, and four more never tell theirs (pass PP; ${new Set(BANKS.map((b) => b[0])).size} banks at 300 seeds; ${BANKS.length} old screens planted, each caught)`,
     unfair.length === 0 && unplanted.length === 0, [...unfair, ...unplanted.map((g) => `plant not caught in ${g}`)].slice(0, 6).join(' | '));
 })(); }
+// Kindergarten's tracing lessons and the Letters course's order (pass QR, engineer L7; qr7t). In plain terms: Trace h, k, m, r, w and z says that
+// a new letter is an old letter with one change, and asks which letter is made of these parts and which letter it is after a change. This block
+// works each letter's parts out again from the strokes the app draws (TRACE_LETTERS), never from the lesson's own tables, and reads every
+// question, every reason and every line against them; a sentence no pattern here reads fails. The parts, each with a plant:
+//   1. every letter's parts, as the lines say them, are the parts its strokes draw;
+//   2. one right answer a question, and it is the judge's;  3. a true reason for every wrong tap that sets it apart from the right answer, 18
+//      words at most, the right letter never named;  4. the blind habits and the child who knows half the rule, each under a bound;
+//   5. a round is three traces, one of each family, and two questions about two letters, and a triple dose never asks one of them twice;
+//   6. every line of the ten tracing lessons shows something, each traces the letters it says, and every small and big letter is traced;
+//   7. the course's lessons stand in their order, one number a lesson in every course, each after the lesson it builds on;
+//   8. a capital I and a small l are never two choices of one question in these lessons.
+{ await (async () => {
+  const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
+  // A letter's parts, read from its strokes: its straight line down and whether it reaches up high, its humps (a curve that goes over to the
+  // right and comes all the way down), its hook (one that stops early), its slants and its lines across. "other" is any other curve.
+  const partsOf = (x) => { const d = L.TRACE_LETTERS[x]; const f = { stem: false, tall: false, humps: 0, hook: false, slants: 0, across: 0, other: false };
+    d.strokes.forEach((st, i) => { const [a, z] = [st[0], st[st.length - 1]];
+      if (d.curve && d.curve[i]) { const over = z[0] > a[0] + 10; if (over && z[1] >= 80 && a[1] < z[1]) f.humps += 1; else if (over && z[1] < 60 && st.length < 6) f.hook = true; else f.other = true; return; }
+      for (let k = 1; k < st.length; k += 1) { const dx = Math.abs(st[k][0] - st[k - 1][0]); const dy = Math.abs(st[k][1] - st[k - 1][1]); if (dx < 1 && dy > 10) { f.stem = true; if (Math.min(st[k][1], st[k - 1][1]) <= 20) f.tall = true; } else if (dy < 1) f.across += 1; else if (dx > 5 && dy > 5) f.slants += 1; } });
+    return f; };
+  const F = Object.fromEntries(LETTERS.map((x) => [x, partsOf(x)])); const NUM = { one: 1, two: 2, three: 3, four: 4 };
+  // One thing said of a letter's parts, true or false; null for words no pattern reads.
+  const holds = (f, words) => { const w = String(words).trim().replace(/^(?:just|only) (?=one|two|three|four|a )/, ''); let m;
+    if ((m = /^a (tall|short) (?:line|one)$/.exec(w))) return f.stem && f.tall === (m[1] === 'tall');
+    if ((m = /^(one|two|three|four) (?:whole |round )?(hump|slant)s?$/.exec(w))) return f[`${m[2]}s`] === NUM[m[1]];
+    if (/^a (?:whole )?hump$/.test(w)) return f.humps > 0; if (/^(?:round )?humps$/.test(w)) return f.humps > 0; if (w === 'no hump') return !f.humps && !f.hook;
+    if (/^a (?:little )?hook$/.test(w)) return f.hook && !f.humps; if (w === 'slants') return f.slants > 0; if (w === 'no slants') return f.slants === 0; if (w === 'only slants') return f.slants > 0 && !f.stem && !f.humps && !f.across;
+    if (w === 'no tall line') return !f.tall; if (w === 'no line across') return f.across === 0; return null; };
+  // The parts as the lines and the questions say them, read whole into the same facts.
+  const said = (words) => { let m; const none = { stem: false, tall: false, humps: 0, hook: false, slants: 0, across: 0, other: false };
+    if ((m = /^a (tall|short) line with (one hump|two humps|a little hook|two slants)$/.exec(words))) return { ...none, stem: true, tall: m[1] === 'tall', ...({ 'one hump': { humps: 1 }, 'two humps': { humps: 2 }, 'a little hook': { hook: true }, 'two slants': { slants: 2 } }[m[2]]) };
+    if (words === 'four slants in a zigzag') return { ...none, slants: 4 }; if (words === 'two slants that meet in a point at the bottom') return { ...none, slants: 2 };
+    if (words === 'a line across, a slant, and a line across') return { ...none, slants: 1, across: 2 }; if (words === 'a tall line and nothing more') return { ...none, stem: true, tall: true }; return null; };
+  const same = (a, b) => !!a && !!b && Object.keys(a).every((k) => a[k] === b[k]);
+  const change = (from, words) => { const f = { ...F[from] };
+    const does = { 'Make its short line tall.': () => (f.stem && !f.tall ? { ...f, tall: true } : null), 'Make its tall line short.': () => (f.tall ? { ...f, tall: false } : null), 'Add one more hump.': () => (f.humps ? { ...f, humps: f.humps + 1 } : null),
+      'Take one hump away.': () => (f.humps > 1 ? { ...f, humps: f.humps - 1 } : null), 'Stop its hump early, so it is only a hook.': () => (f.humps === 1 ? { ...f, humps: 0, hook: true } : null), 'Keep its hook going, over and all the way down.': () => (f.hook ? { ...f, hook: false, humps: 1 } : null),
+      'Add another v right beside it.': () => (from === 'v' ? { ...f, slants: f.slants * 2 } : null), 'Keep just half of it.': () => (f.slants === 4 ? { ...f, slants: 2 } : null),
+      'Add one hump, starting from the middle.': () => (f.tall && !f.humps ? { ...f, humps: 1 } : null), 'Add two slants, one in and one out.': () => (f.tall && !f.slants ? { ...f, slants: 2 } : null) }[words];
+    return does ? does() : null; };
+  // The parts a question asks for, from its words alone, and the one choice that has them.
+  const asked = (q) => { let m; if (q.prompt !== 'Which small letter is it now?') return (m = /^Which small letter is (.+)\?$/.exec(q.prompt)) ? said(m[1]) : null;
+    if ((m = /^This is small ([a-z])\. (.+)$/.exec(q.story)) && q.visual && q.visual.text === m[1]) return change(m[1], m[2]); return null; };
+  const right = (q) => { const f = asked(q); const hit = f ? q.choices.filter((c) => same(F[c], f)) : []; return hit.length === 1 ? hit[0] : null; };
+  // What the second half of a reason says was wanted or done, true of the question and not of the letter tapped.
+  const wants = (q, tap, words, first) => { const from = q.story ? F[/^This is small ([a-z])/.exec(q.story)[1]] : null; const to = F[q.answer]; const t = F[tap]; let m;
+    if ((m = /^we want (.+)$/.exec(words))) { let w = m[1]; const n = /^(?:just )?(one|two|three|four)$/.exec(w); if (n) { const noun = /(hump|slant)s?\.?$/.exec(first); if (!noun) return null; w = `${n[1]} ${noun[1]}s`; } const [a, b] = [holds(to, w), holds(t, w)]; return a === null ? null : a && !b; }
+    if (!from) return null; const only = (f) => holds(f, 'only slants');
+    const RULES = { 'we did not add a hump': to.humps === from.humps && t.humps > to.humps, 'we kept the hump': from.humps > 0 && to.humps === from.humps && !t.humps, 'we kept the line short': from.stem && !from.tall && to.stem && !to.tall && t.tall,
+      'we made the line short': from.tall && !to.tall && t.tall, 'we added a hump': to.humps > from.humps && !t.humps, 'we stopped the hump early': from.humps > 0 && to.hook && t.humps > 0, 'we kept the short line': from.stem && !from.tall && to.stem && !to.tall && !t.stem,
+      'we kept the whole hump': from.humps > 0 && to.humps === from.humps && t.hook, 'we kept one whole hump': from.humps > 1 && to.humps === 1 && t.hook, 'we kept a hump': from.humps > 0 && to.humps > 0 && !t.humps, 'one hook makes just one': from.hook && to.humps === 1 && t.humps > 1,
+      'we added straight slants': to.slants > from.slants && t.humps > 0, 'we added only slants': to.slants > from.slants && to.humps === from.humps && t.humps > 0, 'we added two more': to.slants === from.slants + 2 && t.slants !== to.slants, 'we added slants': to.slants > from.slants && !t.slants,
+      'small w has only slants': same(from, F.w) && only(from) && !only(t), 'half of small w has two': same(from, F.w) && to.slants === 2 && t.slants !== 2, 'we kept the line tall': from.tall && to.tall && !t.tall, 'we kept the tall line': from.tall && to.tall && !t.tall };
+    return Object.hasOwn(RULES, words) ? RULES[words] : null; };
+  const reasonBad = (q, tap) => { const r = (q.whyNot || {})[tap]; if (!r) return 'no reason'; const text = `${r.name} ${r.why}`; if (r.name !== `Small ${tap}`) return 'names another letter'; if (text.split(/\s+/).length > 18) return 'over 18 words';
+    if (new RegExp(`\\bsmall ${q.answer}\\b`, 'i').test(text)) return 'names the answer'; const m = /^has (.+?)(?:, and ((?:we |small w |one hook |half ).+))?\.$/.exec(r.why); if (!m) return 'not read';
+    const parts = m[1].split(/,? and /).map((p) => [p, holds(F[tap], p)]); if (parts.some(([, v]) => v === null)) return `not read: ${m[1]}`; if (parts.some(([, v]) => !v)) return `untrue of small ${tap}: ${m[1]}`;
+    if (m[2]) { const w = wants(q, tap, m[2], m[1]); return w === null ? `not read: ${m[2]}` : w ? null : `untrue here: ${m[2]}`; } return parts.some(([p]) => holds(F[q.answer], p) === false) ? null : 'does not tell the two apart'; };
+  const bad = (q) => { const r = right(q); if (r === null) return 'no one right answer'; if (r !== q.answer) return `keyed ${q.answer}, and it is ${r}`; if (q.choices.length !== 3 || new Set(q.choices).size !== 3) return 'not three choices'; if (q.story && q.choices.includes(q.visual.text)) return 'the starting letter is a choice';
+    if (!q.explain.includes(`small ${q.answer}`) && !q.explain.startsWith(`Small ${q.answer}`)) return 'the words after it name another letter'; const m = /Small ([a-z]) is (.+)\.$/.exec(q.explain); if (!m || m[1] !== q.answer || !same(said(m[2]), F[q.answer])) return 'the words after it are untrue';
+    const w = q.choices.filter((c) => c !== q.answer).map((c) => [c, reasonBad(q, c)]).find(([, x]) => x); return w ? `${w[0]}: ${w[1]}` : null; };
+  const TALL = 'trace-small-tall'; const BANKS = ['qr7-made-of', 'qr7-one-change']; const Q = Object.fromEntries(BANKS.map((g) => [g, Array.from({ length: 2000 }, (_, i) => L.generateQuestion(g, i + 1))]));
+  const wrong = BANKS.flatMap((g) => Q[g].map((q) => [q, bad(q)]).filter(([, b]) => b).slice(0, 3).map(([q, b]) => `${g}: ${q.story || ''} ${q.prompt} (${q.choices.join(', ')}) ${b}`));
+  const kinds = BANKS.map((g) => new Set(Q[g].map((q) => L.questionKey(q))).size);
+  const A = Q['qr7-made-of'].find((q) => q.answer === 'h'); const B = Q['qr7-one-change'].find((q) => q.answer === 'm'); const other = (q) => q.choices.find((c) => c !== q.answer); const why = (q, x, w) => ({ ...q, whyNot: { ...q.whyNot, [x]: { name: `Small ${x}`, why: w } } });
+  const PLANTS = [['keyed wrong', { ...A, answer: other(A) }], ['two right answers', { ...A, choices: ['h', 'h', 'n'] }], ['another change', { ...B, story: B.story.replace('Add one more hump.', 'Make its short line tall.') }], ['the starting letter offered', { ...B, choices: ['n', 'm', other(B)] }], ['another letter shown', { ...B, visual: { kind: 'letters', text: 'h' } }],
+    ['no reason', { ...A, whyNot: {} }], ['an untrue reason', why(A, other(A), 'has four slants, and we want a hump.')], ['a reason that does not tell them apart', why({ ...A, choices: ['h', 'k', 'n'] }, 'k', 'has a tall line.')], ['a reason naming the answer', why(A, other(A), 'is not small h.')], ['the words after it untrue', { ...A, explain: 'Small h is a short line with one hump.' }]];
+  const missed = PLANTS.filter(([, q]) => !bad(q)).map(([n]) => n);
+  ok(`Trace h, k, m, r, w and z's two banks have one right answer, worked out from the strokes the app draws, and a true reason for every wrong tap (pass QR; ${BANKS.length} banks at 2,000 seeds, ${kinds.join(' and ')} different questions; ${PLANTS.length} plants)`, wrong.length === 0 && kinds[0] === 8 && kinds[1] === 10 && missed.length === 0, [...wrong, ...missed.map((n) => `plant not caught: ${n}`)].slice(0, 6).join(' | '));
+
+  // The habits, worked out by hand over the banks' tables (every wrong pair dealt as often as any other) and read here with room for the seeds.
+  const share = (g, pick) => Q[g].filter((q) => pick(q) === q.answer).length / Q[g].length; const firstOf = (q, keep) => q.choices.find(keep) || q.choices[0];
+  const line = (f) => (!f.stem ? 'none' : f.tall ? 'tall' : 'short'); const shape = (f) => (f.humps || f.hook ? 'round' : f.slants ? 'straight' : 'bare');
+  const HABITS = [['the first button', () => 0.38, (q) => q.choices[0]], ['the child who knows only the line', (g) => (g === BANKS[0] ? 0.58 : 0.65), (q) => firstOf(q, (c) => line(F[c]) === line(asked(q)))], ['the child who knows only round from straight', (g) => (g === BANKS[0] ? 0.50 : 0.52), (q) => firstOf(q, (c) => shape(F[c]) === shape(asked(q)))],
+    ...['h', 'k', 'm', 'n', 'r', 'v', 'w', 'z'].map((x) => [`the child who always taps ${x}`, (g) => (g === BANKS[0] ? 0.41 : 0.52), (q) => firstOf(q, (c) => c === x)])];
+  const over = HABITS.flatMap(([n, bound, pick]) => BANKS.map((g) => [n, g, share(g, pick), bound(g)])).filter(([, , v, b]) => v > b).map(([n, g, v, b]) => `${n} gets ${(100 * v).toFixed(1)} percent of ${g}, over ${100 * b}`);
+  const read = HABITS.slice(0, 3).map(([n, , pick]) => `${n} ${BANKS.map((g) => (100 * share(g, pick)).toFixed(1)).join(' and ')}`).join(', ');
+  ok(`no blind habit and no half of the rule answers those two banks (pass QR; percent right: ${read}; a child who knows the parts gets them all)`, over.length === 0 && BANKS.every((g) => share(g, (q) => right(q)) === 1) && share(BANKS[0], (q) => q.answer) > 0.38, over.slice(0, 5).join(' | '));
+
+  // Rounds: three traces, one of each family, two questions about two letters; a triple dose repeats no question that is not a trace.
+  const FAMILY = ['hk', 'mr', 'wz']; const roundBad = (r, times) => { const t = r.filter((q) => q.type === 'trace'); const c = r.filter((q) => q.type !== 'trace'); if (r.length !== 5 * times || t.length !== 3 * times) return 'not three traces and two questions'; if (FAMILY.some((f) => t.filter((q) => f.includes(q.answer)).length !== times)) return 'a family not traced'; if (new Set(c.map((q) => L.questionKey(q))).size !== c.length) return 'a question comes twice'; return times === 1 && c[0].answer === c[1].answer ? 'both questions ask one letter' : null; };
+  const rounds = Array.from({ length: 400 }, (_, i) => L.buildAttempt(TALL, i + 1, []).core); const doses = Array.from({ length: 200 }, (_, i) => L.buildAttempt(TALL, i + 1, [], { dose: 3 }).core); const offRounds = [...rounds.map((r) => roundBad(r, 1)), ...doses.map((r) => roundBad(r, 3))].filter(Boolean);
+  const plantRound = [rounds[0].slice(0, 4), rounds[0].map((q) => (q.type === 'trace' ? { ...q, answer: 'h' } : q)), [...rounds[0].filter((q) => q.type === 'trace'), A, A]].every((r) => roundBad(r, 1));
+  // More letters to trace: a round traces five of its six letters, each once, and M comes as often as any (five rounds in six; until pass QR only two of its five slots could trace it).
+  const zig = Array.from({ length: 600 }, (_, i) => L.buildAttempt('tracing-more-letters', i + 1, []).core.map((q) => q.answer)); const tracedM = zig.filter((r) => r.includes('M')).length / zig.length;
+  ok(`a round of Trace h, k, m, r, w and z traces one letter of each family and asks about two letters, a triple dose asks no question twice, and More letters to trace traces M in ${(100 * tracedM).toFixed(1)} percent of rounds (pass QR; 400 rounds, 200 triple doses, 600 rounds; three planted rounds)`, offRounds.length === 0 && plantRound && zig.every((r) => new Set(r).size === 5) && tracedM > 0.75, offRounds.slice(0, 4).join(' | '));
+
+  // The ten tracing lessons: something to see on every line, every letter a question traces traced on a line first, every letter of the alphabet
+  // traced both ways by the course, a letter's parts said truly, and I and l never two choices of one question.
+  const TRACES = ['tracing-letters', 'trace-slant-letters', 'tracing-more-letters', 'tracing-bump-capitals', 'tracing-curve-capitals', 'tracing-small-letters', 'tracing-small-circles', 'tracing-small-bumps', 'tracing-small-curls', TALL];
+  const lessonBad = (id, script = L.getModule(id).lesson.script) => { const out = []; const lines = script.filter((l) => l.show && l.show.kind === 'trace').map((l) => l.show.text); script.forEach((l, i) => { if (!l.show) out.push(`${id} line ${i + 1} shows nothing`); }); if (!/^Your turn\b/.test(script[script.length - 1].say)) out.push(`${id} does not end with the child's turn`);
+    for (const g of new Set(L.getModule(id).generators)) for (let s = 1; s <= 60; s += 1) { const q = L.generateQuestion(g, s); if (q.type === 'trace' && !lines.includes(q.answer)) out.push(`${id} asks ${q.answer} and never traces it`); if (q.type !== 'trace' && q.choices.includes('I') && q.choices.includes('l')) out.push(`${id} sets I beside l`); }
+    for (const l of script) for (const m of l.say.matchAll(/[Ss]mall ([hnmrkwvl])(?: is|,) ((?:a (?:tall|short) line (?:with|and)|four slants|two slants)[^.,]*)/g)) { if (id !== TALL) continue; const p = said(m[2].trim()); if (!p || !same(p, F[m[1]])) out.push(`${id} says small ${m[1]} is ${m[2]}`); }
+    return [...new Set(out)]; };
+  const offLines = TRACES.flatMap((id) => lessonBad(id)); const all = new Set(TRACES.flatMap((id) => L.getModule(id).generators.flatMap((g) => Array.from({ length: 80 }, (_, i) => L.generateQuestion(g, i + 1)).filter((q) => q.type === 'trace').map((q) => q.answer)))); const never = [...LETTERS, ...LETTERS.map((x) => x.toUpperCase())].filter((x) => !all.has(x));
+  const tall = L.getModule(TALL).lesson.script; const saidWhole = Object.entries({ h: 'a tall line with one hump', n: 'a short line with one hump', m: 'a short line with two humps', r: 'a short line with a little hook', k: 'a tall line with two slants', w: 'four slants in a zigzag', v: 'two slants that meet in a point at the bottom', z: 'a line across, a slant, and a line across' }).filter(([x, w]) => !same(said(w), F[x]) || !tall.some((l) => l.say.includes(w) && (new RegExp(`mall ${x}\\b`).test(l.say)))).map(([x]) => `small ${x}'s parts are not said on its line`);
+  const modeled = tall.some((l) => /Which small letter is it now\?/.test(l.say)); const plantLines = [lessonBad(TALL, tall.map((l, i) => (i === 3 ? { ...l, show: null } : l))), lessonBad(TALL, tall.slice(0, -1)), lessonBad(TALL, tall.filter((l) => !(l.show.kind === 'trace' && l.show.text === 'w'))), lessonBad(TALL, tall.map((l) => ({ ...l, say: l.say.replace('Small h is a tall line with one hump', 'Small h is a short line with one hump') })))].map((x) => x.length > 0);
+  ok(`every line of kindergarten's ten tracing lessons shows something, ends with the child's turn, and traces the letters its questions ask, all 26 letters big and small, and the last lesson says each letter's parts as its strokes draw them (pass QR; ${TRACES.reduce((n, id) => n + L.getModule(id).lesson.script.length, 0)} lines; four plants)`, offLines.length === 0 && never.length === 0 && saidWhole.length === 0 && modeled && tall.length === 16 && plantLines.every(Boolean), [...offLines, ...never.map((x) => `${x} is never traced`), ...saidWhole, ...plantLines.map((v, i) => (v ? null : `plant ${i + 1} not caught`)).filter(Boolean)].slice(0, 6).join(' | '));
+
+  // The order (EARMARKS A227). PLAN is the course as a child meets it; a lesson of the plan another engineer's copy still holds is named in the
+  // line this prints, and once every copy is joined none is. In every course a number is written once, and a lesson comes after each lesson of
+  // its own course it requires.
+  const PLAN = ['letter-names', 'big-and-small-letters', 'big-and-small-more', 'tracing-letters', 'trace-slant-letters', 'tracing-more-letters', 'tracing-bump-capitals', 'tracing-curve-capitals', 'letter-sounds', 'letter-sounds-more', 'letter-sounds-last', 'beginning-sounds', 'ending-sounds', 'rhymes', 'syllables', 'take-a-beat-away', 'vowel-sounds-k', 'tracing-small-letters', 'tracing-small-circles', 'tracing-small-bumps', 'tracing-small-curls', TALL, 'sounding-out', 'four-sound-words', 'change-a-letter', 'which-way-we-read', 'parts-of-a-book', 'word-meanings'];
+  const NEW = ['big-and-small-more', 'letter-sounds-more', 'letter-sounds-last', 'take-a-beat-away', 'vowel-sounds-k', 'four-sound-words', 'change-a-letter', 'parts-of-a-book'];
+  const orderBad = (mods, cid) => { const at = new Map(mods.map((m) => [m.id, m.order])); const twice = mods.filter((m) => mods.some((x) => x !== m && x.order === m.order)).map((m) => `${cid}: ${m.id} shares order ${m.order}`); const early = mods.flatMap((m) => (m.requires || []).filter((r) => at.has(r) && at.get(r) >= m.order).map((r) => `${cid}: ${m.id} comes before ${r}, which it requires`)); return [...twice, ...early]; };
+  const K = L.getCourse('letters-k').modules; const planBad = (mods) => mods.filter((m) => PLAN.indexOf(m.id) !== m.order - 1).map((m) => `${m.id} at ${m.order}`); const away = PLAN.filter((id) => !K.some((m) => m.id === id));
+  const LEAN = { 'trace-slant-letters': 'tracing-letters', 'tracing-more-letters': 'trace-slant-letters', 'tracing-bump-capitals': 'tracing-letters', 'tracing-curve-capitals': 'tracing-letters', 'tracing-small-circles': 'tracing-small-letters', 'tracing-small-bumps': 'tracing-small-circles', 'tracing-small-curls': 'tracing-curve-capitals', [TALL]: 'tracing-small-letters' };
+  const lean = Object.entries(LEAN).filter(([id, r]) => JSON.stringify(L.getModule(id).requires) !== JSON.stringify([r])).map(([id]) => `${id} does not require ${LEAN[id]}`); const orders = L.COURSES.flatMap((c) => orderBad(c.modules, c.id));
+  const swap = (id, order) => K.map((m) => (m.id === id ? { ...m, order } : m)); const plantOrder = [orderBad(swap('rhymes', 12), 'k').length > 0, orderBad(swap('trace-slant-letters', 2.5), 'k').some((x) => /comes before tracing-letters/.test(x)), planBad(swap('rhymes', 4)).length > 0];
+  ok(`the Letters course runs in its plan's order and every course gives each lesson a number of its own, after the lessons it requires (pass QR, EARMARKS A227; ${L.COURSES.length} courses, ${K.length} of the plan's ${PLAN.length} lessons here${away.length ? `, waiting: ${away.join(', ')}` : ''}; three plants)`, orders.length === 0 && planBad(K).length === 0 && away.every((id) => NEW.includes(id)) && lean.length === 0 && plantOrder.every(Boolean), [...orders, ...planBad(K), ...lean].slice(0, 6).join(' | '));
+})(); }
 // Four of kindergarten's Counting lessons (pass QQ, engineer KC2; qq2t): Tracing numbers, One more, one less, Counting by tens and the coins.
 // In plain terms: every answer, and every sentence of every reason, is worked out again here by plain arithmetic or from this test's own
 // coin facts, never from the lesson's tables; a sentence no pattern reads fails. The parts, each with a plant:

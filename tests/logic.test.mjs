@@ -41064,7 +41064,7 @@ const qsh1tFits = (q) => { const P = q.prompt; const S = q.story || ''; const v 
   // Washing: the order, the places, what a step is for and the count.
   if (P === 'Which step is missing?') { const gone = [0, 1, 2, 3, 4].filter((i) => !QSH1T_DID[i].test(S)); return gone.length === 1 ? step(gone[0]) : null; }
   if ((m = /^Which step comes (first|last)\?$/.exec(P))) return step(m[1] === 'first' ? 0 : 4);
-  if ((m = /^Which step comes right (after|before) that\?$/.exec(P))) { const at = QSH1T_DID.findIndex((r) => r.test(S)); return v[1] !== QSH1T_STEPS[at] ? null : step(at + (m[1] === 'after' ? 1 : -1)); }
+  if ((m = /^Which step comes right (after|before) this one\?$/.exec(P))) { const at = QSH1T_DID.findIndex((r) => r.test(S)); return v[1] !== QSH1T_STEPS[at] ? null : step(at + (m[1] === 'after' ? 1 : -1)); }
   if (P === 'Which scrub gets these germs?') return v[0] !== 'left' ? null : by((p) => p[0] === 'scrub' && p[1] === v[1]);
   if (/^Which picture shows scrubbing /.test(P)) return by((p) => p[0] === 'scrub' && QSH1T_SPOT[p[1]].test(P));
   if (P === 'Which place did she miss?') return by((p) => p[0] === 'scrub' && !QSH1T_SPOT[p[1]].test(S));
@@ -41337,7 +41337,7 @@ const qst2tFits = (q) => { const P = q.prompt; const S = q.story || ''; const cs
   if (P === 'What does this key do?') return cs.filter((c) => c === ({ space: 'Makes a space', back: 'Erases a letter', enter: 'Starts a new line', shift: 'Makes a letter big' }[v[1]] || (/\d/.test(v[1]) ? 'Makes a number' : 'Makes a letter')));
   if (P === 'What can help?') return cs.filter((c) => ({ feet: ['A box under the feet'], close: ['Moving the screen back', 'Sitting up tall'], lean: ['Sitting up tall', 'Moving the screen back'], bent: ['Straight wrists'], tired: ['Looking far away', 'Moving the screen back'] }[v[1]] || []).includes(c));
   if (P === 'What should they change?') return by((t) => t === { slide: 'tape', tall: 'low', wet: 'plastic', small: 'wide' }[v[1]]);
-  if (P === 'What is that?') return cs.filter((c) => c === (/\?$/.test(S) ? 'A question' : /We could/.test(S) ? 'An idea' : /We \w+ed|We put/.test(S) ? 'A test' : ''));
+  if (P === 'Is it a question, an idea or a test?') return cs.filter((c) => c === (/\?$/.test(S) ? 'A question' : /We could/.test(S) ? 'An idea' : /We \w+ed|We put/.test(S) ? 'A test' : ''));
   if (P === 'Which tower follows the directions?') { const o = [...S.matchAll(/the (\w+) block/g)].map((x) => x[1]); return by((t, p) => p.slice(1).join() === o.join()); }
   return null; };
 // What is wrong with one question, or null: its answer, its choices, its pictures and each wrong tap's reason.

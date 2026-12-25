@@ -57200,7 +57200,7 @@ const QR6_ORDER_WHY = {
 const QR6_TITLES = [['The Lost', 'The Last', 'Hat', 'Cat'], ['Moon', 'Noon', 'Night', 'Light'], ['Duck', 'Luck', 'Day', 'Bay'], ['Snow', 'Slow', 'Fox', 'Box'], ['Big', 'Dig', 'Boat', 'Goat'], ['A Blue', 'A Glue', 'Bug', 'Rug'], ['Frog', 'From', 'Pond', 'Bond'], ['Ten', 'Tan', 'Bears', 'Pears'], ['My Red', 'My Bed', 'Sled', 'Shed'], ['Hot', 'Hat', 'Soup', 'Soap'], ['Old', 'Odd', 'Barn', 'Yarn'], ['The Wet', 'The Pet', 'Pig', 'Wig']];
 // Who made it: the names are new to the app and none is like another. The two jobs are told of two people, in either order, or of one person
 // with a second person who only reads the book, so two names never mean two jobs.
-const QR6_MAKERS = ['Tobin', 'Corwin', 'Ottoline', 'Ignatius', 'Perla', 'Rafferty', 'Fergus'];
+const QR6_MAKERS = ['Leopold', 'Winifred', 'Ottoline', 'Ignatius', 'Perla', 'Rafferty', 'Clementine'];
 const QR6_TOPICS = ['a bear', 'a train', 'the moon', 'a lost sock', 'a tiny frog', 'the sea'];
 const QR6_DRAWS = ['drew', 'painted'];
 Object.assign(GENERATORS, {

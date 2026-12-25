@@ -1739,6 +1739,19 @@ export const COURSES = [
     readAloud: true,
     modules: LETTER_MODULES(),
   },
+  // Kindergarten's stories, poems and true books (pass QU). Every lesson is spoken, and every answer is a picture or is said aloud, since the
+  // child cannot read yet. An open course: each lesson opens after the ones it names in requires, by its idea.
+  {
+    id: 'stories-k',
+    linear: false,
+    keywords: ['stories', 'characters', 'setting', 'poems', 'true books', 'listening'],
+    grade: 'K',
+    subject: 'Reading',
+    title: 'Stories and True Books',
+    audience: 'Kindergarten',
+    readAloud: true,
+    modules: STORIESK_MODULES(),
+  },
 ];
 
 // Every module from every course, in one flat list, each stamped with its courseId.
@@ -6119,6 +6132,10 @@ function LETTER_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3C in part (identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations; this lesson has the child tell what each kind of word names, follow directions, find things by their position, put a story in order and choose the word that finishes a sentence, and leaves out hearing the child use the words in talk of their own) and Common Core L.K.5.A in part (sort common objects into categories (e.g., shapes, foods) to gain a sense of the concepts the categories represent; this lesson sorts words by what they name, and leaves out sorting the objects themselves).'],
     generators: ['qr9-job-which', 'qr9-job-belong', 'qr9-job-where', 'qr9-job-move', 'qr9-job-when', 'qr9-job-finish'],
   },
+]; }
+
+// Kindergarten's Stories and True Books (pass QU): the lessons of the course stories-k, each in its engineer's own block.
+function STORIESK_MODULES() { return [
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.

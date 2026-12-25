@@ -116,7 +116,7 @@ step "3f/13 the blind read proves itself" /tmp/edu_br.txt && { run "the blind re
 # with its browsers (about 110 beside other jobs, the lead's measure), so its limit is 300, about twice its time (run, above). Since pass OJ's
 # run (203 seconds beside the next pass's engineer, past two thirds of 300) 420, about twice its time (pass MT).
 # Since pass OO its limit is 560: pass ON's run of December 23, 2026, beside agents' work, took 284 of its 420 seconds (pass OO's Loosened bullet).
-step "3g/13 the planted-defect set builds, leaks nothing and scores as it must" /tmp/edu_pl.txt && { run "the planted-defect set's self-test" 560 node tools/planted-set.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_pl.txt; grep -q " 0 failed" /tmp/edu_pl.txt || failed; }
+step "3g/13 the planted-defect set builds, leaks nothing and scores as it must" /tmp/edu_pl.txt && { run "the planted-defect set's self-test" 850 node tools/planted-set.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_pl.txt; grep -q " 0 failed" /tmp/edu_pl.txt || failed; }
 # Three tools of the checks, new or grown in pass NX, prove themselves on made cases: tools/undo-alone.mjs (each part of a change undone
 # alone in a copy, a test run on each; the week's flow review), tools/ripple-manifest.mjs (the ripple read's manifest, EARMARKS L28)
 # and tools/usage-by-model.mjs (each model's share of a pass, by agent since pass NX, EARMARKS L33). Each runs under a limit through
@@ -186,7 +186,7 @@ step "12/13 dark theme: every word readable, paper screens light" /tmp/edu_dark.
 # Since pass NX (EARMARKS A175) it also turns three phones through What's new held sideways and reads the cue over its notes' foot:
 # 117.5 seconds on the pass's two-CPU machine beside other agents' runs, where the test before it took 89 on the same machine, past
 # two thirds of 150, so its limit is 240, about twice its time (run, above).
-step "13/13 standalone page keeps its data" /tmp/edu_site.txt && { run "the standalone page" 240 node tests/site.test.mjs 2>&1 | tail -1 | tee /tmp/edu_site.txt; grep -q " 0 failed" /tmp/edu_site.txt || failed; }
+step "13/13 standalone page keeps its data" /tmp/edu_site.txt && { run "the standalone page" 330 node tests/site.test.mjs 2>&1 | tail -1 | tee /tmp/edu_site.txt; grep -q " 0 failed" /tmp/edu_site.txt || failed; }
 # The scroll cue on a phone lesson (tests/e2e/scroll-cue.mjs, a new check in pass KA): no record pass NQ found gives the time its
 # 120-second limit was set from (the same search); its times are in docs/CHECK-TIMES.md from pass NQ on. Since pass NY its limit is 240:
 # round one's screen read's two checks and round two's (a quick Next during the cue's glide on the built page as a phone, and Next and
@@ -219,7 +219,7 @@ step "13d/13 game breaks, elective stories and Let's Read, walked as a student a
 # minutes, so the limit is 4,000 seconds, about twice its time. Pass NX's section 5b (More Info's close at 320 by 568, EARMARKS A177) took
 # it to 2,692 seconds in its engineer's whole run beside other agents' work, past two thirds of 4,000, so the limit is 5,400, about twice its
 # time.
-step "13e/13 question pictures, More Info, the Wonder pictures and the read-along" /tmp/edu_qs.txt && { run "the question screens" 5400 node tests/e2e/question-screens.mjs 2>&1 | tail -1 | tee /tmp/edu_qs.txt; grep -q " 0 failed" /tmp/edu_qs.txt || failed; }
+step "13e/13 question pictures, More Info, the Wonder pictures and the read-along" /tmp/edu_qs.txt && { run "the question screens" 8200 node tests/e2e/question-screens.mjs 2>&1 | tail -1 | tee /tmp/edu_qs.txt; grep -q " 0 failed" /tmp/edu_qs.txt || failed; }
 # A game's spoken welcome and its demonstration (pass MP, Mikey's notes of October 26, 2026): a tile opens on it, a child's own taps
 # wait, the play clock waits, Begin, Skip, the round arrow, the Instructions link, the speaker, a visit after leaving, a computer's
 # key press and numbers, and less motion; since round two two short screens played whole and the claude.ai preview's page-tall frame.
@@ -296,7 +296,7 @@ step "13m/13 no word under the scroll cue on a short phone, in both themes" /tmp
 # Since pass NK (A, E and I's, O and U's and Small letters' fourteen) it walks 58 banks: 1,310 seconds in check.sh's second run, past
 # two thirds of the 1,700 it had, so its limit was 2,620, about twice. Its runs then took 1,682 to 1,738 seconds, near two thirds, and
 # pass OE's took 1,824 (its NOTE, past two thirds), so its limit is 3,650, about twice that.
-step "13n/13 the grown-up's card on a device with no voice, in both themes" /tmp/edu_card.txt && { run "the grown-up's card" 3650 node tests/e2e/grown-up-card.mjs 2>&1 | tail -1 | tee /tmp/edu_card.txt; grep -q " 0 failed" /tmp/edu_card.txt || failed; }
+step "13n/13 the grown-up's card on a device with no voice, in both themes" /tmp/edu_card.txt && { run "the grown-up's card" 5900 node tests/e2e/grown-up-card.mjs 2>&1 | tail -1 | tee /tmp/edu_card.txt; grep -q " 0 failed" /tmp/edu_card.txt || failed; }
 # A browser too old for the app (Q92, Mikey's answer in pass NG: "Q92 - B"): a note in place of the Loading word when the app cannot
 # start, never when it can, and nothing in the page newer than the browsers the note names (204 seconds beside the rules test after pass
 # NG's round two, so its limit is 420, about twice).

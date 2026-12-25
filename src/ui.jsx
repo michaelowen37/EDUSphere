@@ -440,7 +440,7 @@ function TracePad({ letter, paths, onChange, disabled = false, tone = null, chec
         <g key={`start-${i}`} data-trace-start={i}>
           {/* the starting dot and the direction of the first move */}
           <circle cx={st[0][0]} cy={st[0][1]} r="4.5" fill={C.green} />
-          {(() => { const { tip, ux, uy } = arrowOnStroke(st, cornersOf(def, i)); const l = [tip[0] - ux * 5 - uy * 3.5, tip[1] - uy * 5 + ux * 3.5]; const r = [tip[0] - ux * 5 + uy * 3.5, tip[1] - uy * 5 - ux * 3.5]; return <polygon points={`${tip.join(',')} ${l.join(',')} ${r.join(',')}`} fill={C.green} />; })()}
+          {(() => { const { tip, ux, uy } = arrowOnStroke(st, cornersOf(def, i)); const l = [tip[0] - ux * 7 - uy * 2.8, tip[1] - uy * 7 + ux * 2.8]; const r = [tip[0] - ux * 7 + uy * 2.8, tip[1] - uy * 7 - ux * 2.8]; return <polygon points={`${tip.join(',')} ${l.join(',')} ${r.join(',')}`} fill={C.green} />; })()}
         </g>
       ))}
     </svg>
@@ -470,7 +470,9 @@ function TraceDemo({ letter, animKey = 0, pace = 'slow', nudge = 0 }) {
   const a = strokes[0][0]; const { tip, ux, uy } = arrowOnStroke(strokes[0], cornersOf(def, 0));
   // A small filled arrowhead inside the ink's width (pass KB): it shows on the gray guide ahead of the pen and disappears under
   // the ink as it passes. A wider chevron left two bumps on each side of the ink once it was covered (Mikey's screenshot).
-  const wing = (side) => [tip[0] - ux * 4 + side * uy * 2.4, tip[1] - uy * 4 - side * ux * 2.4];
+  // Since pass QQ's screen read it is longer than it is wide (6 by 4, where it was 4 by 4.8): with three sides about alike it had no point a
+  // child could tell from its other corners, and on the slanted side of the triangle and the star it read as pointing sideways.
+  const wing = (side) => [tip[0] - ux * 6 + side * uy * 2, tip[1] - uy * 6 - side * ux * 2];
   return (
     <svg key={animKey} viewBox="0 0 100 100" role="img" aria-label={def.dots ? `Connect the dots to make a ${letter}` : def.line ? 'A line drawing itself' : `${letter} drawing itself`}
       style={{ width: '100%', maxWidth: shortPhone() ? 196 : 230, aspectRatio: '1 / 1', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16 }}>
@@ -559,6 +561,8 @@ function Item({ spec, size = 80, tile = false }) {
 // other picture graph draws as before. A screen reader hears how many each row holds, as it does for a group of dots.
 // Since pass QQ (test fixer U2) a graph its question marks short, over answers two lines long, draws a little smaller on a short phone (k, SHORT_PICTURES):
 // Picture graphs' What does this graph tell us? put Check answer 9 pixels under a 375 by 667 phone's fold.
+// Since pass QQ (the screen read) every cell also shrinks to the width there is, its picture with it: a row of six ran out of its card on both
+// sides of a 320 pixel wide phone.
 function PictoGraph({ rows, fit = false, match = false, k = 1 }) {
   const max = Math.max(1, ...rows.map((r) => r.count)); const s = Math.min(1, k);
   if (fit) {
@@ -573,9 +577,9 @@ function PictoGraph({ rows, fit = false, match = false, k = 1 }) {
     );
   }
   return (
-    <div style={{ display: 'grid', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, max-content)', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
       {rows.map((r, i) => <div key={i} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-        {Array.from({ length: max }, (_, c) => <div key={c} style={{ width: Math.round(46 * s), height: Math.round(46 * s), borderRadius: 9, border: `2px ${c < r.count ? 'solid' : 'dashed'} ${C.line}`, background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: c < r.count ? 1 : 0.45 }}>{c < r.count ? <IconPic name={r.icon} size={Math.round(38 * s)} /> : null}</div>)}
+        {Array.from({ length: max }, (_, c) => <div key={c} style={{ width: Math.round(46 * s) + 4, padding: Math.round(4 * s), minWidth: 0, aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 9, border: `2px ${c < r.count ? 'solid' : 'dashed'} ${C.line}`, background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: c < r.count ? 1 : 0.45 }}>{c < r.count ? <span className="edu-fit"><IconPic name={r.icon} size={Math.round(38 * s)} /></span> : null}</div>)}
       </div>)}
     </div>
   );
@@ -732,17 +736,21 @@ function ArrayPic({ rows, cols, size = 18, paper = false }) {
 // array does: the dark theme's green read 1.60 to 1 there; B.green reads 5.82. An answer tile keeps the live palette's green.
 function TensGroup({ count, size = 22, animate = false, animKey = 0, paper = false }) {
   const fill = C.mode === 'dark' && paper ? B.green : C.green;
-  const gap = 6; const frameW = size * 5 + gap * 4; const frameH = size * 2 + gap;
+  // Since pass QQ's screen read each ten sits in a thin rounded box, with room between the boxes: from four tens on the dots draw about nine
+  // pixels wide, and with 14 units between tens and 6 inside one a child saw a field of dots where the question counts the tens.
+  const gap = 6; const pad = 7; const apart = 10; const frameW = size * 5 + gap * 4 + pad * 2; const frameH = size * 2 + gap + pad * 2;
+  const edge = paper || C.mode !== 'dark' ? PAPER_GRAY : '#9CC7B0';
   const cols = Math.min(count, 5); const rows = Math.ceil(count / 5);
-  const w = cols * (frameW + 14) - 14; const h = rows * (frameH + 14) - 14;
+  const w = cols * (frameW + apart) - apart; const h = rows * (frameH + apart) - apart;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={Math.min(w, 300)} role="img" aria-label={`${count} tens`} style={{ display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+    <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} width={Math.min(w, 316)} role="img" aria-label={`${count} tens`} style={{ display: 'block', margin: paper ? '0 auto' : 0, maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
       {Array.from({ length: count }).map((_, g) => {
-        const ox = (g % 5) * (frameW + 14); const oy = Math.floor(g / 5) * (frameH + 14);
+        const ox = (g % 5) * (frameW + apart); const oy = Math.floor(g / 5) * (frameH + apart);
         return (
-          <g key={`${animKey}-${g}`} className={animate ? 'edu-drift' : undefined} style={animate ? { animationDelay: `${g * 0.5}s`, transformBox: 'fill-box', transformOrigin: 'center' } : undefined}>
+          <g key={`${animKey}-${g}`} data-ten="" className={animate ? 'edu-drift' : undefined} style={animate ? { animationDelay: `${g * 0.5}s`, transformBox: 'fill-box', transformOrigin: 'center' } : undefined}>
+            <rect x={ox} y={oy} width={frameW} height={frameH} rx="12" fill="none" stroke={edge} strokeWidth="3" />
             {Array.from({ length: 10 }).map((__, i) => (
-              <rect key={i} x={ox + (i % 5) * (size + gap)} y={oy + Math.floor(i / 5) * (size + gap)} width={size} height={size} rx={size / 2} fill={fill} />
+              <rect key={i} x={ox + pad + (i % 5) * (size + gap)} y={oy + pad + Math.floor(i / 5) * (size + gap)} width={size} height={size} rx={size / 2} fill={fill} />
             ))}
           </g>
         );
@@ -1522,11 +1530,12 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
     globe: <g><rect x="40" y="86" width="20" height="4" rx="2" fill={dk ? '#A9B3AE' : '#6B716A'} /><path d="M50 86 L50 76" stroke={dk ? '#A9B3AE' : '#6B716A'} strokeWidth="4" /><path d="M72 20 Q92 44 74 70" fill="none" stroke={dk ? '#A9B3AE' : '#6B716A'} strokeWidth="4" strokeLinecap="round" /><circle cx="50" cy="46" r="30" fill="#8EC5EA" stroke="#2F66A8" strokeWidth="2.5" /><path d="M34 26 Q46 20 52 30 Q50 40 40 44 Q32 40 34 26 Z" fill="#6FAF7E" /><path d="M44 48 Q54 46 58 56 Q56 68 48 70 Q40 62 44 48 Z" fill="#6FAF7E" /><path d="M62 30 Q74 30 76 42 Q70 48 62 42 Z" fill="#B07838" /></g>,
     // The four coins (pass KL) drawn to one scale, so side by side they keep their true order of size: a dime (17.9 mm) is the
     // smallest, then a penny (19.1), a nickel (21.2) and a quarter (24.3). A dime and a quarter carry ridges (a reeded edge); a
-    // penny and a nickel are smooth. No faces or lettering, which the painting P43 supplies.
-    penny: <g><circle cx="50" cy="50" r="26" fill="#C8793F" stroke="#8E4F22" strokeWidth="3" /><circle cx="50" cy="50" r="19" fill="none" stroke="#A8602E" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#B86A34" stroke="#8E4F22" strokeWidth="2" /><ellipse cx="38" cy="34" rx="6" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-30 38 34)" /></g>,
-    nickel: <g><circle cx="50" cy="50" r="29" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="22" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="37" cy="33" rx="6" ry="3.5" fill="#fff" opacity="0.5" transform="rotate(-30 37 33)" /></g>,
-    dime: <g><circle cx="50" cy="50" r="24" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="24" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.4" /><circle cx="50" cy="50" r="17" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="6.5" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="40" cy="37" rx="5" ry="3" fill="#fff" opacity="0.5" transform="rotate(-30 40 37)" /></g>,
-    quarter: <g><circle cx="50" cy="50" r="34" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="34" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.6" /><circle cx="50" cy="50" r="26" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="9" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="34" cy="30" rx="7" ry="4" fill="#fff" opacity="0.5" transform="rotate(-30 34 30)" /></g>,
+    // penny and a nickel are smooth. No faces or lettering, which the painting P43 supplies. Since pass QQ's screen read all four
+    // draw a third larger, so the quarter fills its box: on a tile a dime was 33 pixels wide and a nickel 39, and their size is what tells them apart.
+    penny: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="26" fill="#C8793F" stroke="#8E4F22" strokeWidth="3" /><circle cx="50" cy="50" r="19" fill="none" stroke="#A8602E" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#B86A34" stroke="#8E4F22" strokeWidth="2" /><ellipse cx="38" cy="34" rx="6" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-30 38 34)" /></g>,
+    nickel: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="29" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="22" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="37" cy="33" rx="6" ry="3.5" fill="#fff" opacity="0.5" transform="rotate(-30 37 33)" /></g>,
+    dime: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="24" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="24" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.4" /><circle cx="50" cy="50" r="17" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="6.5" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="40" cy="37" rx="5" ry="3" fill="#fff" opacity="0.5" transform="rotate(-30 40 37)" /></g>,
+    quarter: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="34" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="34" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.6" /><circle cx="50" cy="50" r="26" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="9" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="34" cy="30" rx="7" ry="4" fill="#fff" opacity="0.5" transform="rotate(-30 34 30)" /></g>,
     wall: <g>{[[12, 36, 20], [36, 36, 28], [68, 36, 20], [12, 54, 28], [44, 54, 20], [68, 54, 20], [12, 72, 20], [36, 72, 28], [68, 72, 20]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height="15" rx="6" fill={i % 2 ? '#A5AAA0' : '#B9BFB9'} stroke="#6B716A" strokeWidth="2.5" />)}</g>,
     // The gravel's mound wears its stones' gray edge in the light theme (pass ND, EARMARKS A89): its pale fill read 1.4 to 1.8 to 1 on the
     // light tiles, and the edge reads 4.06 or better.
@@ -6827,7 +6836,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // Two pours (pass QQ, test fixer U2) set their halves full too, each told of the other's pour, so both draw at one scale (OJ1Hold).
     const pours = !stack && [first, second].every((v) => v && v.kind === 'hold' && Array.isArray(v.pour)); const full = !!visual.full || pours;
     const poured = (v, other) => (pours ? { ...v, beside: other.pour } : v);
-    const shrinkOf = (v) => !(stack || v.step || full);
+    // A number a lesson teaches a child to write or read, beside its group (big, pass QQ's screen read), draws large and whole: at 85 percent
+    // of 44 pixels it stood about 27 tall beside a tray four times its height, though "this is how we write one" is what the line teaches.
+    const shrinkOf = (v) => !(stack || v.step || full || v.big);
     // A row in a stacked pair (pass MW: one cup above two cups, One cat, two cats and Words that change) takes the pair's whole width:
     // its pictures take shares of the row's width, so a row that only wrapped its content drew its cups at a third the size of the
     // one cup above, a size the words never mention; at the whole width they draw about as big as the one above them.
@@ -6846,6 +6857,10 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // Its rows and the pair itself drop their 6-pixel bands (round one's screen check, pass MX: 36 pixels a pair, so Next stays on a
     // 375 by 667 phone on One cat, two cats' second line and four more lines sit clear of the fold).
     const tight = (v) => (rowed && v && v.kind === 'row' ? { ...v, tight: true } : v);
+    // Two groups of more than five, one above the other (pass QQ's screen read), each take two rows, and with 22 pixels between the groups and
+    // 10 between a group's own rows six blocks over seven read as one heap of four rows, so the groups stand farther apart.
+    // On a short phone groups given a size of their own keep the old gap: Tap the other group's Check answer has one pixel to spare there.
+    const heaps = stack && !together && [first, second].some((v) => v && !v.at && (v.kind === 'things' ? v.count : counted(v)) > 5);
     // A stacked pair's two rows draw at one scale (round one's code read, pass NK): each row scaled to its own largest picture, so on Any
     // size, any turn's tenth line the big red triangle in the top row drew 88 pixels wide, as big as the plain triangle in the row below. Each
     // row is handed the other's pictures (peers) and scales to the largest of both, so big and little hold across the two rows.
@@ -6854,7 +6869,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
       return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : full ? '50%' : '46%', ...(full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
     // A pair whose two halves stand on one floor (align: 'end', pass OD's round one screen read: What the book told us's mothers and
     // babies) sets them at the row's foot, so a baby drawn smaller stands beside its mother rather than floating at her middle.
-    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
+    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : heaps ? (first && first.size && shortPhone() ? 10 : 28) : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
     // Writings shown together are fitted together (pass NF, EARMARKS A102): a pair whose pictures are all prints, a stacked pair inside it
     // too, is one group (PrintFitGroup), each print fitted to its own room as before and all of them then drawn at the smallest of those
     // sizes, the size the longest needs, so a line that compares writings draws them at one size. Spaces between words' line 7 drew Brown
@@ -6955,7 +6970,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // ends, and a second row sat about 25 pixels off center). A run on one row is drawn exactly as before, and the gap takes no
     // height of its own (line height 0, set at the middle).
     return (
-      <p style={{ fontSize: visual.grow || lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: 6, margin: '6px 0', textAlign: 'center', color: B.green, textWrap: 'balance' }}>
+      <p style={{ fontSize: visual.big ? Math.round(66 * Math.max(1, k)) : visual.grow || lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: visual.big ? 2 : 6, lineHeight: visual.big ? 1.1 : undefined, margin: '6px 0', textAlign: 'center', color: B.green, textWrap: 'balance' }}>
         {parts.map((ch, i) => (ch[0] === ' '
           ? <span key={`${animKey}-${i}`} style={{ fontSize: `${ch.length * 100}%`, letterSpacing: 6 * ch.length, lineHeight: 0, verticalAlign: 'middle' }}>{' '}</span>
           : <span key={`${animKey}-${i}`} className={animate ? 'edu-grow' : undefined}

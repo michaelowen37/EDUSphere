@@ -16511,6 +16511,9 @@ export const COLOR_PAGES = {
   'find-texas-on-the-globe': ['D472', 'A big round globe on its stand on a table, the shapes of North America, South America and the Atlantic Ocean on it, a toy airplane with stripes beside it, an open envelope and a cup with two pencils, drawn as an outline to color'],
   'community-city-state-country': ['D473', 'A street corner in a town with a small shop with a striped awning, a tall apartment house with flower pots in its windows, a raised garden bed full of big leafy plants, a watering can, a bench and a big round tree, drawn as an outline to color'],
   'colors-patterns-and-balance': ['D474', 'A girl and her uncle painting a long paper banner spread out on the grass, one big sunflower on the left end and one just as big on the right end, bands of stripes and dots repeating between them, four jars of paint, two brushes, a cat asleep in the sun, a tree and a picket fence behind'],
+  'a-true-book': ['D522', 'A big open book on a table with a drawing of an owl on one page and a sunflower on the other, a pair of round glasses and a cup of pencils beside it, drawn as an outline to color'],
+  'why-they-wrote-it': ['D523', 'A girl and a grandpa planting a little tree in a park, a squirrel watching from a stump beside them, a watering can on the grass, drawn as an outline to color'],
+  'put-it-together': ['D528', 'Two children on a rug, one turning the pages of a big picture book about a frog and one holding a tablet with a frog on it, a real frog in a tank on the shelf behind them, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

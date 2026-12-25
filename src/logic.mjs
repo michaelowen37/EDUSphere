@@ -11756,7 +11756,7 @@ function K_SCIENCE_MODULES() { return [
       keyIdea: 'A forecast tells what is coming so we can get ready. When you hear thunder, go inside, and stay with a grown-up.',
       example: { kind: 'world', show: 'cast.sun.storm.rain', caption: 'One dot is today, two dots are tomorrow, and three dots are the day after tomorrow.' },
       script: [
-        { say: 'Benedict and his mom look at the forecast on a tablet. A forecast tells us what weather is coming, so we can get ready for it.', show: { kind: 'world', show: 'cast.sun.storm.rain' } },
+        { say: 'Benedict and his mom look at the forecast. A forecast tells us what weather is coming, so we can get ready for it.', show: { kind: 'world', show: 'cast.sun.storm.rain' } },
         { say: 'Count the dots on the forecast. One dot is today, two dots are tomorrow, and three dots are the day after tomorrow. What is the weather today? Find one dot, and it is a sunny day.', show: { kind: 'world', show: 'cast.sun.snow.rain+day.sun' } },
         { say: 'What will the weather be tomorrow? Find two dots on the forecast, and it is a snowy day. What will the weather be the day after tomorrow? Three dots, so that day has rain.', show: { kind: 'world', show: 'cast.sun.snow.rain+day.snow+day.rain' } },
         { say: 'Which question can the forecast answer? Will it rain tomorrow? A forecast can tell us that, because it is about days to come.', show: { kind: 'world', show: 'cast.sun.rain.wind' } },

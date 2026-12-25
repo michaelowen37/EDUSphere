@@ -42444,6 +42444,9 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   ok('SQ2: a birthday cake\'s candles are the digits of its age', /f\.kind === 'age'\) return <g>\{plain\}\{\[\.\.\.String\(f\.n\)\]/.test(ui) && !/f\.kind === 'age'\) return <g>\{plain\}\{\[28, 43, 57, 72\]/.test(ui));
   // Two prices stand over the coins that pay them, so a coin is wide enough to count on a phone.
   ok('SQ2: two prices with the coins to pay them stand the prices over the coins', /const pay = !tile && toks\.length === 3/.test(ui) && L.GENERATORS['ek-both'] !== undefined && Array.from({ length: 40 }, (_, i) => L.GENERATORS['ek-both'](L.makeRng(i + 1))).every((q) => /^tag\.[a-z]+\.\d+\+tag\.[a-z]+\.\d+\+coins\.\d+$/.test(q.visual.show)));
+  // What changed in the song: the words after a right tap say which way it went, never both ways at once (it said "It got louder or softer").
+  const vague = (rows) => rows.filter(([kind, , says]) => !{ fast: /^The beats got (?:faster|slower)\.$/, loud: /^It got (?:louder|softer)\.$/, high: /^The pitch went (?:up|down)\.$/ }[kind].test(says)).length;
+  ok('SQ2: each song says which way it changed, and the old words for both ways are caught', L.QTSA_SONGS.length === 12 && vague(L.QTSA_SONGS) === 0 && vague([['loud', '', 'It got louder or softer.']]) === 1);
   // A piece on a tile is drawn at the scale of the board it goes on, so the one that matches looks the same size.
   const boards = Array.from({ length: 40 }, (_, i) => L.GENERATORS['ak-make-balance'](L.makeRng(i + 1)));
   ok('SQ2: the board to balance is drawn at its pieces\' own scale', boards.every((q) => q.visual.size === 136) && /qtsaBits\(f\.s, 50, 50, alone \? 1\.28 : 1, e\)/.test(ui));

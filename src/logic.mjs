@@ -10533,12 +10533,13 @@ function K_SCIENCE_MODULES() { return [
       keyIdea: 'Sunlight warms things, and shade keeps them cooler. Warm ice melts into water, and very cold water freezes into ice.',
       example: { kind: 'nature', show: 'cube.sun+cube.shade', caption: 'The ice cube in the sun melts first. The ice cube in the shade lasts longer.' },
       // P353 paints a grown-up's hand on a sunny slide, a child waiting beside, on the line about the slide (docs/ART-REQUESTS.md).
-      pictures: [{ serial: 'P353', step: 5, alt: 'A father pressing his open hand on a shiny yellow slide in bright sun while a small girl waits on the grass beside him' }],
+      pictures: [{ serial: 'P353', step: 6, alt: 'A father pressing his open hand on a shiny yellow slide in bright sun while a small girl waits on the grass beside him' }],
       script: [
         { say: 'Hot, warm, cool, cold. These words tell how hot or how cold a thing is. A campfire is hot. An ice cube is cold.', show: { kind: 'nature', show: 'campfire+ice' } },
         { say: 'Look for the signs. A candle and a stove have flames. Hot soup and hot cocoa have steam. Hot things can burn you, so stay back, and let a grown-up take care of them.', show: { kind: 'nature', show: 'candle+stove+soup+cocoa.hot' } },
         { say: 'These things are cold. A snowman, an ice pop, a snow cone and a tray of ice are all cold, because they are frozen.', show: { kind: 'nature', show: 'snowman+icepop+snowcone+tray.ice' } },
         { say: 'The sun is very far away, and still its light warms the ground and the things on it. It warms this bench, this rock, this towel and this cup of water. It warms you too! Never look right at the sun. It can hurt your eyes.', show: { kind: 'nature', show: 'bench.sun+stone.sun+towel.sun+cup.sun' } },
+        { say: 'Here are the same four things in the shade of a tree. The tree blocks the sunlight, so the bench, the rock, the towel and the cup of water all stay cooler.', show: { kind: 'nature', show: 'bench.shade+stone.shade+towel.shade+cup.shade' } },
         { say: 'One cat is in the sun, and one cat is in the shade. Which cat is in the warmer spot? The cat in the sun! Which cat is in the cooler spot? The cat in the shade, because the tree blocks the sunlight.', show: { kind: 'nature', show: 'cat.sun+cat.shade' } },
         { say: 'A slide in the summer sun can get hot enough to burn your skin. Before you slide, ask a grown-up to check it with a hand.', show: { kind: 'nature', show: 'slide' } },
         { say: 'What makes shade? Anything that blocks the sunlight! A tree, an umbrella and a sun hat all make shade. A glass window does not, because the sunlight goes right through it.', show: { kind: 'nature', show: 'help.tree+help.umbrella+help.hat+help.window' } },

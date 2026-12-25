@@ -155,6 +155,9 @@ const PICTURE_NAMES = {
   // Pets, plants, needs and shelters (pass OO, engineer EA5: Care for a living thing and What living things need): a line names every animal,
   // plant, need, shelter and toy its picture shows, each by its own word (oo5Heard, oo5Nouns); what the line says of a bowl, the soil or a
   // missing need, and that the picture shows it, the rules test's truth judge reads (oo5tLesson).
+  // Kindergarten's science (pass QR, engineer S2: Living or not living, What a plant needs, Hot and cold): a line names every thing it shows, a
+  // plant by what it looks like, and every need of a chart but the one left out. A stove, a cup or a cloud counts as much as an animal.
+  nature: { every: true, unnamed: (h, said) => (L.qrs2Shown(h.show || '') ? L.qrs2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.qrs2Heard(t)})\\b`, 'i').test(said)).map((t) => L.qrs2Said(`nature:${t}`)) : [`a nature picture the screen cannot draw (${h.show})`]) },
   needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
   // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1): a line names every one its picture shows.
   earth: { every: true, unnamed: (h, said) => L.oo6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo6Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo6Name(t)) },

@@ -11269,75 +11269,120 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.10B in part (19 TAC 112.2, Adopted 2021: observe and describe weather changes from day to day and over seasons; this lesson teaches reading a week\'s weather on a chart, day by day, and telling a winter week from a summer week, and leaves out the child\'s own observing and describing of the real weather, which its last line asks for with a grown-up) and K.10C in part (identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon; this lesson teaches the evidence, air felt on a cheek and seen in a bubble, a bag and a ball, and what a windsock, a pinwheel and a ribbon show, and leaves out the child\'s own demonstrating with them), and NGSS K-ESS2-1 in part (use and share observations of local weather conditions to describe patterns over time; this lesson reads patterns from a chart, and leaves out the child\'s own local observations and sharing them).'],
     generators: ['qrs1-wx-count', 'qrs1-wx-more', 'qrs1-wx-after', 'qrs1-wx-season', 'qrs1-wx-air', 'qrs1-wx-yesno'],
   },
+  // Living or not living (rebuilt in pass QR, engineer S2, from reader KRC's design). In plain terms: three questions tell what is living, does it
+  // need food, water or air, does it grow, and can its kind make more of its own kind; and two easy signs do not tell, since a toy car moves and
+  // is not living, and a tree stays in one place and is. How do we know? asks for the sign that tells among true ones that do not. Then an
+  // animal's five needs, air, water, food, space and shelter (TEKS K.12B, EARMARKS E15), each met in a short true story. Every question is made
+  // from the qrs2 tables beside the banks.
   {
     id: 'living-or-not',
     order: 9,
     title: 'Living or not living',
-    tagline: 'What grows and what does not',
+    tagline: 'What grows, what does not, and what animals need',
     lesson: {
-      // Full standard (pass JY): living things need things (water, air, and food or sunlight), grow, and make young like
-      // themselves. That test also settles ice, which an icicle shows can get bigger, and never says a plant eats.
-      paragraphs: ['Living things need things to stay alive. A plant needs water, air and sunlight, and it uses the light to make its own food. A fish or a bird needs food and water.', 'Living things grow, and they make more living things like themselves. A plant or a tree makes seeds, and a bird or a fish lays eggs.', 'A rock is not living, and neither is ice. They need no food or water, they never grow the way living things do, and they never have young.'],
-      keyIdea: 'Living things need water, air and food, they grow, and they make more of their kind. A plant uses sunlight to make its own food.',
-      example: { kind: 'icon', name: 'plant', caption: 'A plant is living. It needs water, air and sunlight, and it grows.' },
+      paragraphs: ['Ask three things to tell if something is living. Does it need food, water or air? Does it grow? Can its kind make more of its own kind? A dog needs all three, it grew from a puppy, and dogs can have puppies. A rock does none of that.', 'Moving does not tell. A toy car and a cloud move, and they are not living. A tree and a seed stay still, and they are living. A plant uses the light to make its own food.', 'An animal needs air to breathe, water to drink, food to eat, space to move around and shelter, a safe place to live.'],
+      keyIdea: 'Living things need food, water and air, they grow, and they make more of their own kind. A thing can move and not be living, and a thing can stay still and be living.',
+      example: { kind: 'nature', show: 'tree+toycar', caption: 'The tree stays in one place, and it is living. The toy car moves, and it is not.' },
+      // P351 paints a real puppy nose to nose with a toy dog, a teddy bear beside them, on the line that names both toys (docs/ART-REQUESTS.md).
+      pictures: [{ serial: 'P351', step: 7, alt: 'A small brown puppy with floppy ears sniffing a yellow and red toy dog on wheels, with a teddy bear sitting beside them on a soft blue rug' }],
       script: [
-        { say: 'This plant is living. It needs water, air and sunlight, and it grows.', show: { kind: 'icon', name: 'plant' } },
-        { say: 'This fish is living. It needs food and water, it grows, and it lays eggs that hatch into baby fish.', show: { kind: 'icon', name: 'fish' } },
-        { say: 'Living things make more living things like themselves. A plant or a tree makes seeds, and a bird or a fish lays eggs.', show: { kind: 'icon', name: 'bird' } },
-        { say: 'This rock is not living. It needs no food or water, it does not grow, and it never has babies.', show: { kind: 'icon', name: 'rock' } },
-        { say: 'Ice is not living either. It is only frozen water, and it never has babies.', show: { kind: 'icon', name: 'ice' } },
-        { say: 'A tree is living too. Living things need water and food or sunlight, they grow, and they make young.', show: { kind: 'icon', name: 'tree' } },
+        { say: 'The dog is living, and the rock is not. How can we tell? We ask three things. Does it need food, water or air? Does it grow? Can its kind make more of its own kind?', show: { kind: 'nature', show: 'dog+rock' } },
+        { say: 'The dog needs food, water and air. It grew up from a puppy. And dogs can have puppies, more dogs! That is three times yes, so the dog is living.', show: { kind: 'life', show: 'row.puppy.dog' } },
+        { say: 'Now ask about the rock. Does it need food, water or air? No. Does it grow the way a puppy grows? No. Can rocks have baby rocks? No! The rock is not living.', show: { kind: 'nature', show: 'rock' } },
+        { say: 'Does a living thing have to walk or run? No! A tree and a sunflower stay in one place. But they drink up water, they grow, and they make seeds, so they are living.', show: { kind: 'nature', show: 'tree+sunflower' } },
+        { say: 'A plant does not eat the way a dog does. It uses the light to make its own food. This little plant drinks up water and grows new leaves. It is living.', show: { kind: 'nature', show: 'plant' } },
+        { say: 'Some things move, and still they are not living. A toy car rolls when you push it. A wagon rolls when you pull it. They never eat, and they never grow.', show: { kind: 'nature', show: 'toycar+wagon' } },
+        { say: 'A cloud and a kite are up high, and they move across the sky. Are they living? No! The wind blows them. They need no food, and they never have babies.', show: { kind: 'nature', show: 'cloud+kite' } },
+        { say: 'Some things only look alive. A toy dog looks like a dog, and a teddy bear looks like a bear. But toys never eat and never grow, so they are not living.', show: { kind: 'nature', show: 'toydog+teddy' } },
+        { say: 'And some living things are very quiet. A snail can sit as still as a rock. But it eats leaves, it grows, and snails lay eggs. The snail is living.', show: { kind: 'nature', show: 'snail+rock' } },
+        { say: 'A seed is small, and it stays still like a tiny pebble. Is it living? Yes! A tiny new plant is inside the seed. Give it water, and it grows.', show: { kind: 'nature', show: 'seed' } },
+        { say: 'Which one is living, the bird or the block? The bird! It eats and it grows. Which one is not living? The block! It never eats, never drinks and never grows.', show: { kind: 'nature', show: 'bird+block' } },
+        { say: 'The tree is living. How do we know? It is tall, and it is green, but a tower can be tall, and a sock can be green. We know because it needs water, and it grows.', show: { kind: 'nature', show: 'tree' } },
+        { say: 'The block is not living. How do we know? It is small, and it stays still, but a chick is small, and a tree stays still. We know because it never grows, and it needs no food.', show: { kind: 'nature', show: 'block' } },
+        { say: 'You are living too, and so is this chick! You both eat, drink, breathe and grow. You need air to breathe, and so does every animal.', show: { kind: 'nature', show: 'child+chick' } },
+        { say: 'You may know four needs of an animal, air, water, food and shelter. Here is one more, space! A bear needs all five.', show: { kind: 'nature', show: 'five.bear.all' } },
+        { say: 'Space is room to move around. A bear walks a long way to find its food, so it needs lots of space. In a tiny pen, it could not do that.', show: { kind: 'nature', show: 'bear.roam' } },
+        { say: 'Shelter is a safe place to live, like a den or a hole in the ground. Listen. A cold rain starts to fall, and a rabbit hops down into its hole. What does the hole give the rabbit? Shelter!', show: { kind: 'nature', show: 'need.shelter' } },
+        { say: 'Now you try, with your grown-up. Find three things near you. Is each one living, or not living? How do you know?', show: null },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches that a fish or a bird needs food and water, as one sign that it is living, and leaves out air, space and shelter, and a child observing real animals), since the 2021 kindergarten standards tell what is alive by its basic needs, and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
-    generators: ['sk-living-or-not', 'sk-tap-living', 'sk-living-or-not', 'sk-tap-not-living', 'sk-living-or-not'],
+    sources: ['Aligned with Texas TEKS (19 TAC §112.2, Adopted 2021) K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches all five needs and asks which one an animal in a short story gets or needs more of, and leaves out the child\'s own observing of real animals, which the app cannot see), with what is living and what is not taught here ahead of Texas, which places it in grade 1, 1.12A (classify living and nonliving things based upon whether they have basic needs and produce young), and NGSS K-LS1-1 in part (use observations to describe patterns of what plants and animals (including humans) need to survive; this lesson teaches what animals need, and leaves out the child\'s own observations).'],
+    generators: ['sk-living-or-not', 'sk-living-which', 'sk-living-how', 'sk-animal-story', 'sk-living-yesno'],
   },
+  // What a plant needs (rebuilt in pass QR, engineer S2, from reader KRC's design). In plain terms: the five needs of TEKS K.12A, and for each what
+  // it does for the plant and what happens without enough of it, a drooping plant, a pale, thin one and a crowded pot, so a child reads what a
+  // plant needs from how it looks. Then a fair test: two plants alike in all but the light, so only the light can be what made one pale. A
+  // plant makes its own food, so nutrients are never called food, and soil is said to hold them, since some plants grow without soil.
   {
     id: 'what-plants-need',
     order: 10,
     title: 'What a plant needs',
     tagline: 'Water, sun, air, soil and space',
     lesson: {
-      // Full standard (pass JY): all five needs TEKS K.12A names (air, sunlight, water, nutrients in the soil and space), each
-      // with what it does. Nutrients are not called food, since a plant makes its own food in its leaves, using sunlight.
-      paragraphs: ['A plant needs water, and its roots drink it up from the soil. A plant needs sunlight, and its leaves use the light to make food for the plant. A plant needs air too, just like you.', 'Most plants grow in soil, which holds nutrients, tiny bits a plant needs to grow strong. And a plant needs space, room for its roots to spread and its leaves to reach out.', 'Water, sunlight, air, nutrients and space. Give a plant all five and it grows, but take one away, like the light, and it droops. A plant does not need a rock, a nail or a magnet.'],
+      paragraphs: ['A plant needs water, and its roots drink it up from the soil. A plant needs sunlight, and its leaves use the light to make food for the plant. A plant needs air too, just like you.', 'Most plants grow in soil, which holds nutrients, tiny bits a plant needs to grow strong. And a plant needs space, room for its roots to spread and its leaves to reach out.', 'A plant with no water droops. A plant with too little light turns pale and grows long and thin. Plants that are crowded stay small. Look at a plant, and you can tell what it needs more of.'],
       keyIdea: 'A plant needs water, sunlight, air, nutrients from the soil and space to grow.',
-      example: { kind: 'icon', name: 'drop', caption: 'A drop of water. Roots drink it from the soil.' },
+      example: { kind: 'nature', show: 'plant.dry+plant.wet', caption: 'This plant droops over dry soil. With water, it stands up tall.' },
+      // P24 paints a bean plant's roots in the soil, on the line about soil; P352 a pale plant reaching for a window, on the line about too little
+      // light (docs/ART-REQUESTS.md).
+      pictures: [{ serial: 'P24', step: 6, alt: 'A bean plant in a clear pot, its roots spreading through the soil' }, { serial: 'P352', step: 4, alt: 'A pale, long, thin plant in a clay pot in a dim corner, leaning toward a bright window across the room' }],
       script: [
-        { say: 'A plant needs water. Its roots drink up drops of water from the soil.', show: { kind: 'icon', name: 'drop' } },
-        { say: 'A plant needs sunlight. Its leaves use the light to make food for the plant.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'A plant needs air too, just like you, even though you cannot see it.', show: { kind: 'icon', name: 'plant' } },
-        { say: 'Most plants grow in soil. The soil holds nutrients, tiny bits a plant needs to grow strong.', show: { kind: 'icon', name: 'soil' } },
-        { say: 'And a plant needs space, room for its roots to spread and its leaves to reach out.', show: { kind: 'icon', name: 'plant' } },
-        { say: 'Water, sunlight, air, nutrients and space. Give a plant all five, and it grows.', show: { kind: 'icon', name: 'plant' } },
+        { say: 'A plant is living, and it has five needs. It needs water, sunlight, air, nutrients from the soil, and space.', show: { kind: 'nature', show: 'five.plant.all' } },
+        { say: 'What do the roots drink up? Water! We pour water on the soil, and the roots of the plant drink it up.', show: { kind: 'needs', show: 'plant.pour' } },
+        { say: 'One plant had no water. Its soil is dry, and it droops, with its leaves hanging down. Give it water in time, and it stands up tall again, like this one!', show: { kind: 'nature', show: 'plant.dry+plant.wet' } },
+        { say: 'What do the leaves use to make food for the plant? Sunlight! A plant has no mouth. It makes its own food in its leaves, with sunlight, air and water.', show: { kind: 'needs', show: 'plant.sun' } },
+        { say: 'What happens with too little light? The plant turns pale. It grows long and thin, reaching for the light.', show: { kind: 'nature', show: 'plant.pale' } },
+        { say: 'What is all around the plant, and we cannot see it? Air! The leaves take it in. When the wind blows, that is air moving.', show: { kind: 'nature', show: 'need.air+plant.wet' } },
+        { say: 'Most plants grow in soil. The soil holds nutrients, tiny bits a plant needs to grow strong. They are too tiny to see, and the roots take them in with the water.', show: { kind: 'nature', show: 'need.soil' } },
+        { say: 'A plant needs space too. Space is room for the roots to spread out and for the leaves to open wide. Look at the space between these plants!', show: { kind: 'nature', show: 'plant.roomy' } },
+        { say: 'Oh no, these plants are crowded! Too many seeds went into one pot. Each plant gets less water, less light and fewer nutrients, so they all stay small.', show: { kind: 'nature', show: 'plant.crowd' } },
+        { say: 'Now be a plant doctor. This plant droops. What does it need more of? Water! This plant is pale. What does it need more of? Sunlight! These plants are crowded. What do they need more of? Space!', show: { kind: 'nature', show: 'plant.dry+plant.pale+plant.crowd' } },
+        { say: 'The tree has water, sunlight, air and soil in this chart. One square is empty. Which need of the tree is missing? Space! A tree needs lots of room for its roots.', show: { kind: 'nature', show: 'five.tree.space' } },
+        { say: 'Listen. Two plants get the same water. One is by the window, and one is in a dark closet. Which one will grow strong and green? The one by the window! Which one will turn pale? The one in the closet.', show: { kind: 'nature', show: 'plant.window+plant.closet' } },
+        { say: 'How do we know it was the light? Because only the light was different! The water was the same, the pots were the same, and only one plant had sunlight.', show: { kind: 'nature', show: 'need.light' } },
+        { say: 'Now you try, with your grown-up. Look at a plant. Where does it get its water and its light? Does it have space to grow?', show: null },
+        { say: 'Water, sunlight, air, nutrients and space. Give the sunflower all five, with nutrients from the soil, and it grows and grows!', show: { kind: 'nature', show: 'five.sunflower.all' } },
       ],
-      pictures: [{ serial: 'P24', step: 3, alt: 'A bean plant in a clear pot, its roots spreading through the soil' }],
     },
-    sources: ['Aligned with Texas TEKS K.12A in part (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow; this lesson teaches all five needs, and leaves out a child observing real plants) and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
-    generators: ['sk-plant-needs', 'sk-plant-needs', 'sk-tap-plant-need', 'sk-plant-needs', 'sk-tap-plant-need'],
+    sources: ['Aligned with Texas TEKS (19 TAC §112.2, Adopted 2021) K.12A in part (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow; this lesson teaches all five needs, what each does and what happens without enough water, light or space, and leaves out the child\'s own observing of real plants, which the app cannot see), and NGSS K-LS1-1 in part (use observations to describe patterns of what plants and animals (including humans) need to survive; this lesson teaches what plants need, and leaves out the child\'s own observations).'],
+    generators: ['sk-plant-more', 'sk-plant-missing', 'sk-plant-does', 'sk-plant-which', 'sk-plant-yesno'],
   },
+  // Hot and cold (rebuilt in pass QR, engineer S2, from reader KRC's design). In plain terms: sunlight warms what it shines on and shade keeps
+  // it cooler (NGSS K-PS3-1), so a child can say which ice cube melts first and what makes shade; warming melts ice, cooling freezes water, and
+  // a thing that stays cold stays the same (TEKS K.5G); and a hot drink or a cold one ends as warm as the room. Hot things are a grown-up's, a slide
+  // in the sun is checked by a hand, and nobody looks at the sun. The slide line rests on the CPSC's fact sheet on playground burns.
   {
     id: 'hot-and-cold',
     order: 7,
     title: 'Hot and cold',
-    tagline: 'Sun, fire, ice, snow',
+    tagline: 'Sun and shade, melting and freezing',
     requires: ['light-and-shadows'],   // sun and shade follows shadows, since pass QR's order (it was kinds-of-weather, which comes after it now)
     lesson: {
-      // Full standard (pass JY): why the sun warms us, why we keep away from hot things, and that hot things cool and cold things
-      // warm until they match the room, the idea its story turns on and the lesson never said.
-      paragraphs: ['Some things are hot. The sun is hot, and its light warms the ground, the air and you. Fire is hot too, and hot things can burn, so we keep away from them. A slide in the summer sun can get hot enough to burn your skin, so ask a grown-up to check it first.', 'Some things are cold. Ice is cold, and snow is cold too. Hot things cool down and cold things warm up, until they are as warm as the room around them.', 'We dress for hot and cold. On a cold, snowy day we wear a warm coat, and on a hot, sunny day we find some shade and drink water.'],
-      keyIdea: 'Some things are hot and some are cold. Hot things cool down and cold things warm up.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'ice' }, caption: 'The sun is hot. Ice is cold.' },
+      paragraphs: ['Sunlight warms what it shines on, the ground, the water, the air and you. Shade is cooler, because something blocks the sunlight. A tree, an umbrella and a sun hat make shade, and a glass window does not.', 'When ice warms up, it melts into water. When water gets very cold, it freezes into ice. Ice that stays in the freezer stays ice. Hot things cool down and cold things warm up, until they are as warm as the room around them.', 'Hot things can burn, so we keep away from them. A slide in the summer sun can get hot enough to burn your skin, so ask a grown-up to check it first. On a cold day, a coat holds in the warmth your body makes.'],
+      keyIdea: 'Sunlight warms things, and shade keeps them cooler. Warm ice melts into water, and very cold water freezes into ice.',
+      example: { kind: 'nature', show: 'cube.sun+cube.shade', caption: 'The ice cube in the sun melts first. The ice cube in the shade lasts longer.' },
+      // P353 paints a grown-up's hand on a sunny slide, a child waiting beside, on the line about the slide (docs/ART-REQUESTS.md).
+      pictures: [{ serial: 'P353', step: 6, alt: 'A father pressing his open hand on a shiny yellow slide in bright sun while a small girl waits on the grass beside him' }],
       script: [
-        { say: 'The sun is hot. Its light warms the ground, the air and you.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'Fire is hot too. Hot things can burn, so we keep away from them. A slide in the summer sun can get hot enough to burn your skin, so ask a grown-up to check it first.', show: { kind: 'icon', name: 'fire' } },
-        { say: 'Ice is cold, and snow is cold too. Touch snow and your fingers feel chilly.', show: { kind: 'pair', a: { kind: 'icon', name: 'ice' }, b: { kind: 'icon', name: 'snow' } } },
-        { say: 'Hot things cool down, and cold things like ice warm up and melt, until they are as warm as the room.', show: { kind: 'icon', name: 'ice' } },
-        { say: 'On a cold, snowy day we wear a warm coat. On a hot, sunny day we find some shade and drink water.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'sun' } } },
+        { say: 'Hot, warm, cool, cold. These words tell how hot or how cold a thing is. A campfire is hot. An ice cube is cold.', show: { kind: 'nature', show: 'campfire+ice' } },
+        { say: 'Look for the signs. A candle and a stove have flames. Hot soup and hot cocoa have steam. Hot things can burn you, so stay back, and let a grown-up take care of them.', show: { kind: 'nature', show: 'candle+stove+soup+cocoa.hot' } },
+        { say: 'These things are cold. A snowman, an ice pop, a snow cone and a tray of ice are all cold, because they are frozen.', show: { kind: 'nature', show: 'snowman+icepop+snowcone+tray.ice' } },
+        { say: 'The sun is very far away, and still its light warms the ground and the things on it. It warms this bench, this rock, this towel and this cup of water. It warms you too! Never look right at the sun. It can hurt your eyes.', show: { kind: 'nature', show: 'bench.sun+stone.sun+towel.sun+cup.sun' } },
+        { say: 'Here are the same four things in the shade of a tree. The tree blocks the sunlight, so the bench, the rock, the towel and the cup of water all stay cooler.', show: { kind: 'nature', show: 'bench.shade+stone.shade+towel.shade+cup.shade' } },
+        { say: 'One cat is in the sun, and one cat is in the shade. Which cat is in the warmer spot? The cat in the sun! Which cat is in the cooler spot? The cat in the shade, because the tree blocks the sunlight.', show: { kind: 'nature', show: 'cat.sun+cat.shade' } },
+        { say: 'A slide in the summer sun can get hot enough to burn your skin. Before you slide, ask a grown-up to check it with a hand.', show: { kind: 'nature', show: 'slide' } },
+        { say: 'What makes shade? Anything that blocks the sunlight! A tree, an umbrella and a sun hat all make shade. A glass window does not, because the sunlight goes right through it.', show: { kind: 'nature', show: 'help.tree+help.umbrella+help.hat+help.window' } },
+        { say: 'Which ice cube melts first? The one in the sun, because the sunlight warms it. Which ice cube lasts longer? The one in the shade!', show: { kind: 'nature', show: 'cube.sun+cube.shade' } },
+        { say: 'Listen. An ice cube sits in the sun for a long time. Which picture shows it later? The puddle of water! Warm ice melts into water. An ice pop and a snowman melt too, when they get warm.', show: { kind: 'nature', show: 'ice+puddle+icepop.melt+snowman.melt' } },
+        { say: 'Now go the other way. A tray of water goes into the freezer, and we wait. It gets very cold, and it freezes. Water turned into ice!', show: { kind: 'nature', show: 'tray.water+tray.ice' } },
+        { say: 'Not everything changes. The tray of ice stays in the freezer. It stays cold, so it stays ice. Take it out, and leave it on the warm table. Then it changes!', show: { kind: 'nature', show: 'tray.ice' } },
+        { say: 'A hot cup of cocoa sits on the table for a long, long time. The steam is gone! It cooled down, until it was as warm as the room. A cold drink warms up, until it is as warm as the room too.', show: { kind: 'nature', show: 'cocoa.hot+cocoa.cool' } },
+        { say: 'On a cold, snowy day, what keeps you warm? A coat and mittens! Your body makes its own warmth, and a coat and mittens hold it in.', show: { kind: 'nature', show: 'help.coat+help.mittens' } },
+        { say: 'Now you try, with your grown-up. Put one ice cube in a sunny spot and one in a shady spot. Guess which one melts first. Then watch! Wipe up the water when you are done.', show: null },
+        { say: 'Sunlight warms things, and shade keeps them cooler. Warm ice melts into water, and very cold water freezes into ice.', show: { kind: 'nature', show: 'ice+puddle' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.5G (describe how factors or conditions can cause objects, organisms, and systems to either change or stay the same), since the 2021 kindergarten standards no longer name temperature, and NGSS K-PS3-1 (make observations to determine the effect of sunlight on Earth\'s surface).'],
-    generators: ['sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold'],
+    sources: ['Aligned with Texas TEKS (19 TAC §112.2, Adopted 2021) K.5G (describe how factors or conditions can cause objects, organisms, and systems to either change or stay the same), taught with warming and cooling, since the 2021 kindergarten standards no longer name temperature, NGSS K-PS3-1 in part (make observations to determine the effect of sunlight on Earth\'s surface; this lesson teaches that sunlight warms the ground, and leaves out the child\'s own observations) and NGSS K-PS3-2 in part (use tools and materials to design and build a structure that will reduce the warming effect of sunlight on an area; this lesson teaches what makes shade and that shade is cooler, and leaves out the designing and the building).'],
+    generators: ['sk-sun-or-shade', 'sk-heat-later', 'sk-hot-or-cold', 'sk-shade-or-warm', 'sk-heat-yesno'],
   },
   // Sorting things, rebuilt in pass QR (engineer S3, from reader KRC's section 6). Pre-K sorts by color and by shape. Kindergarten's own ground
   // is what a thing is made of: the same cup can be wood, metal or glass, and a sign a child can see tells which (lines, shine, seeing through,
@@ -30574,37 +30619,6 @@ const LETTER_NOT = { A: 'has two slanted sides and a bar across the middle', B: 
 // M both come to points; B, C, D and S all curve.
 const LETTER_LOOK_ALIKE = { A: ['M'], B: ['D', 'S'], C: ['B', 'D', 'S'], D: ['B', 'C', 'S'], E: [], M: ['A'], S: ['B', 'C', 'D'] };
 Object.assign(GENERATORS, {
-  'sk-living-or-not': (rng) => {
-    // Full standard (pass JY): living things need things, grow, and make young; the old test (it does not eat) was untrue of plants.
-    const WHY = { plant: 'A plant needs water, air and sunlight, it grows, and it makes seeds. It is living.', tree: 'A tree needs water, air and sunlight, it grows, and it makes seeds that grow into new trees. It is living.', bird: 'A bird needs food, water and air, it grows, and it lays eggs that hatch into baby birds. It is living.', fish: 'A fish needs food and water, it grows, and it lays eggs that hatch into baby fish. It is living.', rock: 'A rock needs no food or water, it does not grow, and it never has babies. It is not living.', ice: 'Ice is frozen water. It needs no food, and it never has babies, so it is not living.' };
-    const t = pick(rng, [{ n: 'plant', living: true }, { n: 'fish', living: true }, { n: 'bird', living: true }, { n: 'tree', living: true }, { n: 'rock', living: false }, { n: 'ice', living: false }]);
-    return { type: 'choice', story: null, prompt: `Look at the ${t.n}. Is it living?`, choices: ['Living', 'Not living'], answer: t.living ? 'Living' : 'Not living',
-      explain: WHY[t.n], visual: { kind: 'icon', name: t.n }, explainVisual: null };
-  },
-  'sk-tap-living': (rng) => {
-    const living = pick(rng, ['plant', 'fish', 'bird', 'tree']); const not = pick(rng, ['rock', 'ice']);
-    const why = { plant: 'It needs water and sunlight, and it grows.', tree: 'It needs water and sunlight, and it grows.', fish: 'It needs food and water, and it grows.', bird: 'It needs food and water, and it grows.' }[living];
-    return { type: 'choice', story: null, prompt: 'Tap the living thing.', choices: shuffle(rng, [`icon:${living}`, `icon:${not}`]), answer: `icon:${living}`,
-      explain: `The ${living} is living. ${why}`, visual: null, explainVisual: null };
-  },
-  'sk-tap-not-living': (rng) => {
-    const living = pick(rng, ['plant', 'fish', 'bird', 'tree']); const not = pick(rng, ['rock', 'ice']);
-    return { type: 'choice', story: null, prompt: 'Tap the thing that is not living.', choices: shuffle(rng, [`icon:${living}`, `icon:${not}`]), answer: `icon:${not}`,
-      explain: `The ${not} is not living. ${not === 'ice' ? 'It is frozen water, and it never has babies.' : 'It needs no food or water, and it never grows or has babies.'}`, visual: null, explainVisual: null };
-  },
-  'sk-plant-needs': (rng) => {
-    // Pass IU: things a plant does not need beside the ones it does, so a round of five never asks the same question twice.
-    // Pass JY: soil joins water and the sun, since TEKS K.12A names nutrients in the soil, and each answer says why.
-    // Pass PP: a row whose second item ends in a question mark is asked as it stands. The sun is never "look at the sun", which can hurt a
-    // child's eyes, and soil is asked for the nutrients it holds, since a plant can grow without soil.
-    const [name, label, answer, explain] = pick(rng, [['drop', 'drop of water', 'Yes', 'A plant needs water. Its roots drink it up from the soil.'], ['sun', 'Here is the sun. Does a plant need its light?', 'Yes', 'A plant needs sunlight. Its leaves use the light to make food for the plant.'], ['soil', 'Look at the soil. Does it hold nutrients a plant needs?', 'Yes', 'Most plants get their nutrients from the soil. Nutrients are tiny bits a plant needs to grow strong.'], ['rock', 'rock', 'No', 'A plant does not need a rock. It needs water, sunlight, air, nutrients and space.'], ['magnet', 'magnet', 'No', 'A plant does not need a magnet. It needs water, sunlight, air, nutrients and space.'], ['nail', 'nail', 'No', 'A plant does not need a nail. It needs water, sunlight, air, nutrients and space.']]);
-    return { type: 'choice', story: null, prompt: /\?$/.test(label) ? label : `Look at the ${label}. Does a plant need it?`, choices: ['Yes', 'No'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-tap-plant-need': (rng) => {
-    const [prompt, need] = pick(rng, [['Tap what a plant needs to grow.', 'drop'], ['Tap what a plant needs to grow.', 'sun'], ['Tap what holds the nutrients a plant needs.', 'soil'], ['Tap what a plant drinks.', 'drop'], ['Tap what gives a plant light.', 'sun'], ["Tap what a plant's roots grow in.", 'soil']]); const not = pick(rng, ['rock', 'magnet']);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${need}`, `icon:${not}`]), answer: `icon:${need}`,
-      explain: { drop: 'A plant needs water. Its roots drink it up from the soil.', sun: 'A plant needs sunlight. Its leaves use the light to make food.', soil: "Most plants' roots grow in the soil, which holds the nutrients they need." }[need], visual: null, explainVisual: null };
-  },
   // ---------------------------------------------------------------------------------------------------------------
   // Kindergarten science banks for earmark E1 (pass KK): sorting by properties (K.6), magnets (K.7), light and shadows
   // (K.8A and K.8B), kinds of rocks (K.10A) and uses of rocks, soil and water (K.11). Each entry is [what is asked, the
@@ -31507,16 +31521,6 @@ Object.assign(GENERATORS, {
       // bear near a three-year-old (the rule p3-two-at-once keeps), so the bear's growl is told as its own sound instead.
       whyNot: p3WhyNot(choices, answer, (t) => ({ name: p3PicName(t), why: `says ${P3_SAYS[p3PicWord(t)]}, not ${sound}.` })),
       alsoRight: [animal === 'bear' ? 'Many animals have a sound of their own, and a bear\'s sound is growl.' : `When you hear ${sound}, ${aOrAn(animal)} ${animal} may be near.`] };
-  },
-  'sk-hot-or-cold': (rng) => {
-    // Full standard (pass JY): each answer gives its reason, and the hot ones say what the warmth does or why we keep away.
-    const [name, answer, explain] = pick(rng, [['ice', 'Cold', 'Ice is frozen water, and it feels cold.'], ['fire', 'Hot', 'Fire is hot. It can burn, so we keep away from it.'], ['snow', 'Cold', 'Snow is frozen water that falls from the clouds, and it feels cold.'], ['sun', 'Hot', 'The sun is hot. Its light warms us, even from far away.']]);
-    return { type: 'choice', story: null, prompt: (name === 'sun' ? 'Here is the sun.' : 'Look at the ' + name + '.') + ' Is it hot or cold?', choices: ['Hot', 'Cold'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-tap-hot': (rng) => {
-    const [hot, cold] = pick(rng, [['fire', 'snow'], ['sun', 'snow'], ['fire', 'ice'], ['sun', 'ice']]);
-    return { type: 'choice', story: null, prompt: 'Tap the hot one.', choices: shuffle(rng, [`icon:${hot}`, `icon:${cold}`]), answer: `icon:${hot}`,
-      explain: `The ${hot} is hot${hot === 'fire' ? ', and it can burn' : ''}. The ${cold} is cold.`, visual: null, explainVisual: { kind: 'pair', a: { kind: 'icon', name: hot }, b: { kind: 'icon', name: cold } } };
   },
   // Kindergarten's k-tap-more-10 and k-tap-fewer-10 stand with the rest of their lesson's banks since pass QQ (QQ3, below).
   'p4-tap-bigger': (rng) => {
@@ -51971,6 +51975,277 @@ Object.assign(GENERATORS, {
   'p4-need-give': (rng) => oo5Give(rng), 'p4-need-missing': (rng) => oo5Missing(rng), 'p4-need-three': (rng) => oo5Three(rng), 'p4-need-shelter': (rng) => oo5Shelter(rng), 'p4-need-yesno': (rng) => oo5YesNo4(rng),
 });
 // ---------------------------------------------------------------------------------------------------------------------------------------
+// Living or not living, What a plant needs, and Hot and cold (kindergarten's Looking at the world, pass QR, engineer S2; prefix qrs2, from
+// reader KRC's design). In plain terms: every picture of the three lessons is named here by a short token (nature:tree, nature:plant.dry,
+// nature:cube.shade), with the words that name it, and the screen only draws what the token says (QRS2Nature in src/ui.jsx). Every question,
+// its answer and the reason a child hears after a wrong tap are read from the tables below: what is living and why, which need each animal's
+// or plant's story is about, what the sun and the shade do. A line of a lesson can show up to four pictures side by side, written with a plus
+// sign between them (nature:snail+rock). No picture shows an animal or a child hungry, hurt or cold.
+// Each entry of QRS2_LOOKS is the picture's name, then the words a lesson line names it by.
+export const QRS2_LOOKS = {
+  // The things that are living and the things that are not, each on the same grass under the same sky, so its ground never tells.
+  dog: ['the dog', 'dogs?'], bird: ['the bird', 'birds?'], bear: ['the bear', 'bears?'], snail: ['the snail', 'snails?'], child: ['the child', 'child|children|you|people'], chick: ['the chick', 'chicks?'], tree: ['the tree', 'trees?'], sunflower: ['the sunflower', 'sunflowers?'], seed: ['the seed', 'seeds?'], plant: ['the little plant', 'plants?'],
+  rock: ['the rock', 'rocks?'], toycar: ['the toy car', 'toy cars?'], wagon: ['the wagon', 'wagons?'], cloud: ['the cloud', 'clouds?'], kite: ['the kite', 'kites?'], toydog: ['the toy dog', 'toy dogs?'], teddy: ['the teddy bear', 'teddy bears?'], block: ['the block', 'blocks?'],
+  // A bear with room to walk to its food, its water and its den.
+  'bear.roam': ['the bear, walking a long way', 'bears?'],
+  // The needs, one picture each, the same in every question.
+  'need.air': ['the air', 'air'], 'need.water': ['the water', 'water'], 'need.food': ['the food', 'food'], 'need.light': ['the sunlight', 'sunlight'], 'need.soil': ['the soil, with its nutrients', 'soil'], 'need.space': ['the space, lots of room', 'space'], 'need.shelter': ['the shelter, a den', 'shelter'],
+  // A plant and what it has had, all in one room and one pot, or too many in one pot.
+  'plant.wet': ['the plant, standing up tall', 'plants?|one'], 'plant.dry': ['the plant, drooping over dry soil', 'droops?'], 'plant.pale': ['the pale plant, long and thin', 'pale'], 'plant.crowd': ['the plants, crowded in one pot', 'crowded'], 'plant.roomy': ['the plants, with space between them', 'space'], 'plant.window': ['the plant by the window', 'window'], 'plant.closet': ['the plant in a dark closet', 'closet'],
+  // A thing in the sun, or the same thing in the shade of the same tree.
+  ...Object.fromEntries([['cube', 'the ice cube', 'ice cubes?'], ['cat', 'the cat', 'cats?'], ['cup', 'the cup of water', 'cups?'], ['bench', 'the bench', 'bench(?:es)?'], ['towel', 'the towel', 'towels?'], ['stone', 'the rock', 'rocks?']].flatMap(([t, n, h]) => [[`${t}.sun`, [`${n} in the sun`, h]], [`${t}.shade`, [`${n} in the shade`, h]]])),
+  slide: ['the slide in the sun, and a grown-up\'s hand on it', 'slides?'],
+  // Hot things and cold things, and what they turn into.
+  campfire: ['the campfire', 'campfires?'], candle: ['the candle', 'candles?'], stove: ['the stove', 'stoves?'], soup: ['the hot soup', 'soup'], 'cocoa.hot': ['the cup of cocoa, with steam', 'cocoa'], 'cocoa.cool': ['the cup of cocoa, with no steam', 'cocoa|room'],
+  ice: ['the ice cube', 'ice'], puddle: ['the puddle of water', 'water'], snowman: ['the snowman', 'snowm[ae]n'], 'snowman.melt': ['the snowman, melted', 'melts?|melted'], icepop: ['the ice pop', 'ice pops?'], 'icepop.melt': ['the ice pop, melted', 'melts?|melted'], snowcone: ['the snow cone', 'snow cones?'],
+  'tray.ice': ['the tray of ice', 'ice'], 'tray.water': ['the tray of water', 'water'],
+  // What makes shade, what does not, and what keeps us warm.
+  'help.tree': ['the tree', 'trees?'], 'help.umbrella': ['the umbrella', 'umbrellas?'], 'help.hat': ['the sun hat', 'hats?'], 'help.window': ['the glass window', 'windows?'], 'help.coat': ['the coat', 'coats?'], 'help.mittens': ['the mittens', 'mittens'],
+};
+// The five needs of an animal and the five needs of a plant, in the order a chart of six squares shows them, who it is in the first square.
+export const QRS2_FIVE = { bear: ['air', 'water', 'food', 'space', 'shelter'], plant: ['water', 'light', 'air', 'soil', 'space'], sunflower: ['water', 'light', 'air', 'soil', 'space'], tree: ['water', 'light', 'air', 'soil', 'space'] };
+const qrs2Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// A picture's token read, or null for one the screen does not draw. A chart is five.tree.all, or five.tree.space with space's square empty.
+export const qrs2Read = (token) => { const s = String(token); const w = (t) => (/^bear\.roam$|^slide$|^(?:cube|cat|cup|bench|towel|stone)\./.test(t) ? 140 : 100);
+  if (qrs2Has(QRS2_LOOKS, s)) return { t: s, w: w(s), h: 100, back: /^need\.|^help\.|^(?:campfire|candle|stove|soup|cocoa|ice|puddle|snowman|icepop|snowcone|tray)/.test(s) ? 'plain' : /^plant\./.test(s) ? 'room' : 'grass' };
+  const [five, who, gap, more] = s.split('.'); if (five !== 'five' || more !== undefined || !qrs2Has(QRS2_FIVE, who) || !(gap === 'all' || QRS2_FIVE[who].includes(gap))) return null;
+  return { t: s, w: 300, h: 200, back: 'plain', who, cells: [who, ...QRS2_FIVE[who].map((n) => (n === gap ? 'gap' : `need.${n}`))], missing: gap === 'all' ? null : gap }; };
+// The pictures of a line, one to four, or null when any of them is not one the screen draws.
+export const qrs2Shown = (show) => { const parts = String(show || '').split('+'); const all = parts.map(qrs2Read); return parts.length <= 4 && all.every(Boolean) && (all.length === 1 || all.every((p) => !p.cells)) ? all : null; };
+export const qrs2Of = (c) => { const m = /^nature:([a-z.+]+)$/.exec(String(c)); return m && qrs2Shown(m[1]) ? m[1] : null; };
+const qrs2And = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+// A picture said in words (describeChoice, and a screen reader), and the words a lesson line must say to show it.
+export const qrs2Said = (c) => { const tok = qrs2Of(c); if (!tok) return null; return qrs2And(qrs2Shown(tok).map((p) => (p.cells ? `${QRS2_LOOKS[p.who][0]}, with ${qrs2And(p.cells.slice(1).map((x) => (x === 'gap' ? 'an empty space' : QRS2_LOOKS[x][0].split(',')[0])))}` : QRS2_LOOKS[p.t][0]))); };
+export const qrs2Heard = (t) => (qrs2Has(QRS2_LOOKS, t) ? QRS2_LOOKS[t][1] : null);
+export const qrs2Nouns = (v) => (qrs2Shown(v && v.show) || []).flatMap((p) => (p.cells ? p.cells.filter((x) => x !== 'gap').map((x) => (x === 'need.soil' ? 'need.soil' : x)) : [p.t]));
+
+const qrs2T = (t) => `nature:${t}`;
+// One question. o.wrong lists each wrong choice with the words that say why; a yes or no says why of its other button. about is the echo
+// rule's key: a round asks about one thing once while it can, whichever of the lesson's banks asks.
+const qrs2Ask = (rng, o) => { const yn = o.yes !== undefined; const right = yn ? (o.yes ? 'Yes' : 'No') : o.answer; const wrong = yn ? [[o.yes ? 'No' : 'Yes', o.yes ? 'No' : 'Yes', o.why]] : o.wrong;
+  return { type: 'choice', story: o.story || null, prompt: o.prompt, choices: shuffle(rng, [right, ...wrong.map(([c]) => c)]), answer: right, aboutWords: o.about.map((w) => `qrs2 ${w}`),
+    explain: yn ? `${right}. ${o.explain}` : o.explain, visual: o.show ? { kind: 'nature', show: o.show } : null, explainVisual: null, whyNot: Object.fromEntries(wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] }; };
+// A yes or no from a table whose rows are [question, yes, picture, what it is about, the explanation, why the other answer is wrong]: Yes half the time.
+const qrs2YesNo = (rng, rows) => { const yes = rng() < 0.5; const [prompt, , show, about, explain, why] = pick(rng, rows.filter((r) => r[1] === yes)); return qrs2Ask(rng, { prompt, yes, show, about: [about], explain, why }); };
+
+// Living or not living. What each thing does that tells, said after "The dog": a living thing takes in food or water, grows and makes more of
+// its kind; the others may move, look alive or be found outdoors, and never do. A cloud is never said not to grow, since a cloud can get bigger.
+export const QRS2_ALIVE = {
+  dog: [true, 'eats and grows, and dogs can have puppies.'], bird: [true, 'eats and grows, and birds lay eggs.'], bear: [true, 'eats and grows, and bears can have cubs.'], snail: [true, 'is slow and quiet, but it eats and grows, and snails lay eggs.'], child: [true, 'eats, drinks, breathes and grows.'], chick: [true, 'eats, drinks and grows bigger and bigger.'],
+  tree: [true, 'stays in one place, but it drinks up water, grows and makes seeds.'], sunflower: [true, 'stays in one place, but it drinks up water, grows and makes seeds.'], plant: [true, 'stays in one place, but it drinks up water and grows new leaves.'], seed: [true, 'sits very still, but a tiny new plant is inside it, and it can grow.'],
+  rock: [false, 'never eats, never drinks and never has baby rocks.'], toycar: [false, 'rolls when you push it, but it never eats and never grows.'], wagon: [false, 'rolls when you pull it, but it never eats and never grows.'], cloud: [false, 'moves when the wind blows it, but it never eats and never has babies.'], kite: [false, 'flies when the wind blows it, but it never eats and never grows.'],
+  toydog: [false, 'looks like a dog, but it never eats and never grows.'], teddy: [false, 'looks like a bear, but it never eats and never grows.'], block: [false, 'never eats, never drinks and never grows.'],
+};
+const qrs2The = (t) => capFirst(QRS2_LOOKS[t][0]);
+const qrs2Living = (yes) => Object.keys(QRS2_ALIVE).filter((t) => QRS2_ALIVE[t][0] === yes);
+// Is the tree living, or not living? One picture and two buttons, living half the time.
+function qrs2Sort(rng) { const live = rng() < 0.5; const t = pick(rng, qrs2Living(live)); const other = live ? 'Not living' : 'Living';
+  return qrs2Ask(rng, { prompt: `Is ${QRS2_LOOKS[t][0]} living, or not living?`, show: t, answer: live ? 'Living' : 'Not living', about: [t], explain: `${qrs2The(t)} is ${live ? 'living' : 'not living'}. It ${QRS2_ALIVE[t][1]}`, wrong: [[other, qrs2The(t), QRS2_ALIVE[t][1]]] }); }
+// Which one is living? Two pictures a child can mix up: an animal and a toy that looks like it, a still living thing and a rock or a block, a
+// living thing that stays put and a thing that moves. Asked both ways.
+export const QRS2_PAIRS = [['dog', 'toydog'], ['bear', 'teddy'], ['snail', 'rock'], ['seed', 'rock'], ['bird', 'kite'], ['tree', 'cloud'], ['tree', 'kite'], ['sunflower', 'wagon'], ['plant', 'toycar'], ['plant', 'block'], ['child', 'teddy'], ['chick', 'toydog'], ['snail', 'wagon'], ['sunflower', 'cloud'], ['seed', 'toycar'], ['chick', 'block']];
+function qrs2Which(rng) { const live = rng() < 0.5; const want = pick(rng, qrs2Living(live)); const [a, b] = pick(rng, QRS2_PAIRS.filter((p) => p.includes(want))); const other = want === a ? b : a;
+  return qrs2Ask(rng, { prompt: live ? 'Which one is living?' : 'Which one is not living?', answer: qrs2T(want), about: [want, other], explain: `${qrs2The(want)}. It ${QRS2_ALIVE[want][1]}`, wrong: [[qrs2T(other), qrs2The(other), QRS2_ALIVE[other][1]]] }); }
+// How do we know? Three short reasons, all of them true of the picture; only one tells that it is living, or not. After a wrong tap the child
+// hears something else with the same look that is the other way: a cloud moves too, and it is not living.
+export const QRS2_HOW = { dog: ['It moves.', 'It is brown.'], bird: ['It moves.', 'It is blue.'], bear: ['It is big.', 'It is brown.'], snail: ['It moves.', 'It is small.'], chick: ['It is small.', 'It is yellow.'], tree: ['It is tall.', 'It is green.'], sunflower: ['It is tall.', 'It is yellow.'], plant: ['It is green.', 'It is small.'], seed: ['It is small.', 'It stays still.'],
+  rock: ['It stays still.', 'It is gray.'], toycar: ['It moves.', 'It is small.'], wagon: ['It moves.', 'It is red.'], cloud: ['It moves.', 'It is up high.'], kite: ['It moves.', 'It is up high.'], toydog: ['It stays still.', 'It is small.'], teddy: ['It stays still.', 'It is brown.'], block: ['It stays still.', 'It is small.'] };
+// The other thing with that look: first one that is not living (said of a living thing), then one that is living (said of a thing that is not).
+export const QRS2_TOO = { 'It moves.': [['A cloud', 'moves too'], ['A dog', 'moves too']], 'It is brown.': [['A teddy bear', 'can be brown too'], ['A dog', 'can be brown too']], 'It is blue.': [['A block', 'can be blue too'], null], 'It is big.': [['A rock', 'can be big too'], null], 'It is small.': [['A toy car', 'is small too'], ['A chick', 'is small too']], 'It is yellow.': [['A kite', 'can be yellow too'], null],
+  'It is tall.': [['A tower of blocks', 'can be tall too'], null], 'It is green.': [['A sock', 'can be green too'], null], 'It stays still.': [['A rock', 'stays still too'], ['A tree', 'stays still too']], 'It is gray.': [null, ['A snail', 'can be gray too']], 'It is red.': [null, ['A flower', 'can be red too']], 'It is up high.': [null, ['A bird', 'can be up high too']] };
+const QRS2_TELLS = { 'It grows.': (n) => `Living things grow, and ${n} grows.`, 'It needs water.': (n) => `Living things need water, and ${n} needs it.`, 'It never grows.': (n) => `Living things grow, and ${n} never grows.`, 'It needs no food.': (n) => `Living things need food, and ${n} needs none.` };
+function qrs2How(rng) { const live = rng() < 0.5; const t = pick(rng, qrs2Living(live).filter((x) => qrs2Has(QRS2_HOW, x))); const n = QRS2_LOOKS[t][0];
+  const right = pick(rng, live ? ['It grows.', 'It needs water.'] : t === 'cloud' ? ['It needs no food.'] : ['It never grows.', 'It needs no food.']);
+  return qrs2Ask(rng, { prompt: `${capFirst(n)} is ${live ? 'living' : 'not living'}. How do we know?`, show: t, answer: right, about: [t], explain: `${right} ${QRS2_TELLS[right](n)}`,
+    wrong: QRS2_HOW[t].map((c) => { const [who, does] = QRS2_TOO[c][live ? 0 : 1]; return [c, who, `${does}, and it is ${live ? 'not living' : 'living'}.`]; }) }); }
+// An animal's five needs, each met in a short true story (TEKS K.12B). A row is the need, who it is, the story, the question, what the
+// animal is doing (said after a wrong tap, never naming the need), the explanation, and the wrong needs that no child could find in the story too.
+export const QRS2_NEEDS = [
+  ['air', 'whale', 'A whale swims deep down in the sea. Then it comes up to the top and takes a big breath.', 'What does the whale come up to get?', 'The whale is taking a breath.', 'A whale breathes air, so it has to come up to the top.', ['food', 'shelter', 'space']],
+  ['air', 'turtle', 'A sea turtle swims under the water. Then it swims up and puts its nose out.', 'What does the sea turtle come up to get?', 'The sea turtle is taking a breath.', 'A sea turtle breathes air, so it has to come up to the top.', ['food', 'shelter', 'space']],
+  ['air', 'seal', 'A seal swims under the ice. It finds a hole in the ice and puts its nose up to breathe.', 'What does the seal come up to get?', 'The seal is taking a breath.', 'A seal breathes air, so it needs a hole in the ice.', ['food', 'shelter', 'space']],
+  ['water', 'deer', 'It has not rained for a long time, and the pond is dry. A thirsty deer walks a long way to a river.', 'What does the deer want at the river?', 'The deer is thirsty.', 'A deer needs water, so it walks to a place to drink.', ['air', 'shelter', 'space']],
+  ['water', 'dog', 'A dog runs and runs in the sun. Then it puts its head down to its bowl and drinks and drinks.', 'What does the dog get from its bowl?', 'The dog is drinking.', 'A dog needs water, and it needs even more when it is hot.', ['air', 'shelter', 'space']],
+  ['water', 'puddle bird', 'A bird lands beside a puddle. It dips its beak in, and then it tips its head back to swallow.', 'What does the bird get from the puddle?', 'The bird is drinking.', 'A bird needs water, and it can drink from a puddle.', ['air', 'shelter', 'space']],
+  ['food', 'snow rabbit', 'Snow covers the ground. A rabbit digs down to the grass and chews and chews.', 'What does the rabbit get under the snow?', 'The rabbit is chewing.', 'Grass is food for a rabbit, even in the snow.', ['air', 'shelter', 'space']],
+  ['food', 'bear', 'A bear walks from bush to bush, and it picks the berries with its lips.', 'What does the bear get from the bushes?', 'The bear is eating.', 'Berries are food for a bear.', ['air', 'shelter', 'space']],
+  ['food', 'squirrel', 'In the fall, a squirrel hides nuts in the ground. In the winter, it digs them up again.', 'What does the squirrel get from the ground?', 'The squirrel is hungry.', 'Nuts are food for a squirrel.', ['air', 'shelter', 'space']],
+  ['space', 'puppy', 'A puppy grew and grew. Now he bumps the sides of his little pen each time he turns around.', 'What does the puppy need more of?', 'The puppy can hardly turn around.', 'A big puppy needs space to run and play.', ['air', 'water', 'food']],
+  ['space', 'hens', 'Ten hens live in one tiny pen. They have seeds and water, but they keep bumping into each other.', 'What do the hens need more of?', 'The hens keep bumping into each other.', 'Hens need space to walk and stretch their wings.', ['air', 'water', 'food']],
+  ['space', 'horse', 'A horse has stood in a small stall all day. She has hay and water, and she wants to run.', 'What does the horse need more of?', 'The horse wants to run.', 'A horse needs space to run.', ['air', 'water', 'food']],
+  ['shelter', 'burrow rabbit', 'A cold rain starts to fall. A rabbit hops down into its hole in the ground.', 'What does the hole give the rabbit?', 'The rabbit wants to stay dry.', 'A hole in the ground is a shelter for a rabbit.', ['food', 'water']],
+  ['shelter', 'fox', 'A cold wind blows the snow around. A fox curls up inside a hollow log.', 'What does the log give the fox?', 'The fox wants to stay warm.', 'A hollow log is a shelter from the wind.', ['food', 'water']],
+  ['shelter', 'nest bird', 'A bird is going to lay eggs, so it builds a nest high in a tree.', 'What does the nest give the bird and its eggs?', 'The eggs have to stay safe.', 'A nest is a shelter that keeps the eggs safe.', ['food', 'water']],
+];
+const QRS2_NEED_IS = { air: ['Air', 'is what an animal breathes.'], water: ['Water', 'is what an animal drinks.'], food: ['Food', 'is what an animal eats.'], space: ['Space', 'is room to move around.'], shelter: ['Shelter', 'is a safe place to live.'] };
+function qrs2Need(rng) { const need = pick(rng, ['air', 'water', 'food', 'space', 'shelter']); const [, who, story, prompt, doing, say, foils] = pick(rng, QRS2_NEEDS.filter((r) => r[0] === need));
+  return qrs2Ask(rng, { story: `Listen. ${story}`, prompt, answer: qrs2T(`need.${need}`), about: [`story ${who}`, `needs ${need}`], explain: `${QRS2_NEED_IS[need][0]}. ${say}`, wrong: shuffle(rng, foils).slice(0, 2).map((f) => [qrs2T(`need.${f}`), QRS2_NEED_IS[f][0], `${QRS2_NEED_IS[f][1]} ${doing}`]) }); }
+export const QRS2_LIVE_YN = [
+  ['Does a living thing have to walk or run?', false, 'tree', 'tree', 'A tree never walks, and it is living.', 'would mean a tree is not living, and a tree drinks up water and grows.'],
+  ['Do some living things stay in one place?', true, 'sunflower', 'sunflower', 'A sunflower stays in one place, and it is living.', 'would mean living things all walk around, and a sunflower never does.'],
+  ['Is everything that moves living?', false, 'toycar', 'toycar', 'A toy car moves, and it is not living.', 'would mean a toy car is living, and a toy car never eats and never grows.'],
+  ['Can a thing move and not be living?', true, 'cloud', 'cloud', 'The wind moves a cloud, and a cloud is not living.', 'would mean a cloud is living, and a cloud never eats and never has babies.'],
+  ['Do living things grow?', true, 'chick', 'chick', 'A chick grows, a tree grows, and you grow too.', 'would mean the chick stays little, and it grows bigger and bigger.'],
+  ['Does a block grow?', false, 'block', 'block', 'A block stays the same size, because it is not living.', 'would mean the block gets bigger by itself, and it never does.'],
+  ['Do living things need water?', true, 'plant', 'plant', 'Plants, animals and people all need water.', 'would mean a plant can live with no water, and it cannot.'],
+  ['Does a rock need water?', false, 'rock', 'rock', 'A rock never drinks. It is not living, so it has no needs.', 'would mean the rock drinks, and a rock never drinks.'],
+  ['Can dogs have puppies?', true, 'dog', 'dog', 'Living things make more of their own kind, and dogs have puppies.', 'would mean there are no baby dogs, and a puppy is a baby dog.'],
+  ['Can rocks have baby rocks?', false, 'rock', 'rock', 'A rock is not living, so it makes no more of its own kind.', 'would mean rocks have babies, and only living things do.'],
+  ['Does the snail need food?', true, 'snail', 'snail', 'A snail is living. It eats leaves.', 'would mean the snail never eats, and it eats leaves.'],
+  ['Does the toy dog need food?', false, 'toydog', 'toydog', 'A toy dog only looks like a dog. It never eats.', 'would mean the toy dog eats, and a toy never does.'],
+  ['Is everything that looks like a bear living?', false, 'teddy', 'teddy', 'A teddy bear looks like a bear, and it is not living.', 'would mean a teddy bear is living, and it never eats and never grows.'],
+  ['Can a seed grow?', true, 'seed', 'seed', 'A seed is living. With water, it grows into a new plant.', 'would mean a seed stays a seed, and with water it becomes a plant.'],
+  ['Can a kite grow?', false, 'kite', 'kite', 'A kite stays the same size, because it is not living.', 'would mean the kite gets bigger by itself, and it never does.'],
+  ['Does a bear need space?', true, 'bear.roam', 'bear', 'A bear walks a long way to find its food, so it needs lots of space.', 'would mean a bear can stay in one spot, and its food is far away.'],
+  ['Does a wagon need food?', false, 'wagon', 'wagon', 'A wagon is not living, so it needs no food.', 'would mean the wagon eats, and it never does.'],
+  ['Does the bird need air to breathe?', true, 'bird', 'bird', 'Birds breathe air all day and all night.', 'would mean the bird can live with no air, and it cannot.'],
+  ['Does a teddy bear need air to breathe?', false, 'teddy', 'teddy', 'A teddy bear never breathes. It is a toy.', 'would mean the teddy bear breathes, and a toy never does.'],
+  ['Does an animal need shelter?', true, 'need.shelter', 'needs shelter', 'A shelter is a safe place to live, like a den, a nest or a hole in the ground.', 'would mean an animal needs no safe place to live, and it does.'],
+];
+
+// What a plant needs. What each need does, said after a wrong tap; a plant's food is what it makes with sunlight, so nutrients are never called food.
+const QRS2_JOB = { water: ['Water', 'is what the roots drink up.'], light: ['Sunlight', 'comes from the sun and helps the leaves make food.'], air: ['Air', 'is all around, and the leaves take it in.'], soil: ['Soil', 'holds nutrients, and roots grow down in it.'], space: ['Space', 'is room for a plant to grow.'] };
+// What does this plant need more of? The plant shows it: a drooping plant over dry soil, a pale, thin one, or too many in one pot. Three
+// times in four a short story says what happened first, never naming the need.
+export const QRS2_MORE = {
+  dry: ['water', 'What does this plant need more of?', [null, 'It has not rained for many days.', 'The watering can was empty all week.', 'Everyone went away on a trip, and the soil got dry.'], 'The soil is dry, and the plant droops.', { light: 'is what a pale, thin plant needs, and this plant is drooping.', space: 'is what crowded plants need, and this plant has the whole pot.' }],
+  pale: ['light', 'What does this plant need more of?', [null, 'A big box stands in front of the window.', 'This plant lives in a corner where it is almost dark.', 'The curtains were closed for many days.'], 'The plant is pale, and it grew long and thin, reaching for the light.', { water: 'is what a drooping plant needs, and the soil here is wet.', space: 'is what crowded plants need, and this plant has the whole pot.' }],
+  crowd: ['space', 'What do these plants need more of?', [null, 'A whole handful of seeds went into one little pot.', 'The roots are all tangled up in one little pot.', 'Each plant bumps into the plant beside it.'], 'The plants are crowded, and each one needs room for its roots and its leaves.', { water: 'is what a drooping plant needs, and the soil here is wet.', light: 'is what a pale, thin plant needs, and these plants are green.' }],
+};
+function qrs2More(rng) { const how = pick(rng, Object.keys(QRS2_MORE)); const [need, prompt, stories, say, why] = QRS2_MORE[how]; const story = pick(rng, stories);
+  return qrs2Ask(rng, { story: story ? `Listen. ${story}` : null, prompt, show: `plant.${how}`, answer: qrs2T(`need.${need}`), about: [`plant ${how}`, `more ${need}`], explain: `${QRS2_JOB[need][0]}. ${say}`, wrong: Object.entries(why).map(([t, w]) => [qrs2T(`need.${t}`), QRS2_JOB[t][0], w]) }); }
+// Which need is missing? A chart of five needs with one square empty, for a little plant, a sunflower and a tree.
+function qrs2Missing(rng) { const who = pick(rng, ['plant', 'sunflower', 'tree']); const gone = pick(rng, QRS2_FIVE[who]); const n = who === 'plant' ? 'plant' : who;
+  return qrs2Ask(rng, { prompt: `Which need of the ${n} is missing?`, show: `five.${who}.${gone}`, answer: qrs2T(`need.${gone}`), about: [`missing ${gone}`], explain: `${QRS2_JOB[gone][0]}. The other four needs are here, and the ${n} needs all five.`, wrong: shuffle(rng, QRS2_FIVE[who].filter((x) => x !== gone)).slice(0, 2).map((x) => [qrs2T(`need.${x}`), QRS2_JOB[x][0], 'has a picture in the chart, so it is not missing.']) }); }
+// What each need does. A row is the question, the need, the explanation, and the wrong needs that could not be right too: a plant uses
+// air and water to make its food as well, so neither is offered beside the sunlight there.
+export const QRS2_DOES = [
+  ['What do the roots drink up?', 'water', 'Roots drink up water from the soil.', ['light', 'air', 'space']],
+  ['What do the leaves use to make food for the plant?', 'light', 'Leaves use the light of the sun to make food.', ['soil', 'space']],
+  ['What holds the nutrients?', 'soil', 'Nutrients are tiny bits in the soil that help a plant grow strong.', ['light', 'air', 'space']],
+  ['What is all around the plant, and we cannot see it?', 'air', 'We cannot see air, but the leaves take it in.', ['water', 'soil']],
+  ['What do the roots need, so they can spread out wide?', 'space', 'Roots need room to spread.', ['air', 'light']],
+  ['What comes from the sun?', 'light', 'Sunlight shines on the leaves.', ['water', 'air', 'soil']],
+  ['What falls on a garden when it rains?', 'water', 'Rain is water, and it soaks into the soil.', ['light', 'air', 'soil']],
+  ['What do we give a plant with a watering can?', 'water', 'We pour water on the soil, and the roots drink it up.', ['light', 'air', 'space']],
+  ['A farmer plants the seeds far apart. What does each plant get more of?', 'space', 'Far apart, each plant has room to grow.', ['air', 'soil']],
+  ['What can a plant not get in a dark closet?', 'light', 'No sunlight comes into a dark closet.', ['soil', 'space']],
+  ['What do the roots of most plants grow down into?', 'soil', 'Most plants grow in soil.', ['light', 'air']],
+  ['The wind blows. What is moving around the leaves?', 'air', 'Wind is air that moves, and the leaves take air in.', ['light', 'soil']],
+];
+function qrs2Does(rng) { const [prompt, need, say, foils] = pick(rng, QRS2_DOES); return qrs2Ask(rng, { prompt, answer: qrs2T(`need.${need}`), about: [`does ${need}`], explain: `${QRS2_JOB[need][0]}. ${say}`, wrong: shuffle(rng, foils).slice(0, 2).map((x) => [qrs2T(`need.${x}`), ...QRS2_JOB[x]]) }); }
+// Which plant? Two plants side by side, one thing different: what each has had, or what will come of it. A row is the story, the question, the
+// right plant, the other one, the explanation, and why the other one is wrong.
+export const QRS2_WHICH = [
+  ['Two plants get the same water. One is by the window, and one is in a dark closet.', 'Which one will grow strong and green?', 'plant.window', 'plant.closet', 'It gets sunlight, and its leaves use the light to make food.', ['The plant in the closet', 'gets no sunlight, so its leaves cannot make enough food.']],
+  ['Two plants get the same water. One is by the window, and one is in a dark closet.', 'Which one will turn pale and thin?', 'plant.closet', 'plant.window', 'It gets no sunlight, so it turns pale.', ['The plant by the window', 'gets lots of sunlight, so it stays green.']],
+  [null, 'Which plant has had enough water?', 'plant.wet', 'plant.dry', 'It stands up tall, and its soil is dark and wet.', ['This plant', 'droops, and its soil is dry.']],
+  [null, 'Which plant is thirsty?', 'plant.dry', 'plant.wet', 'It droops, and its soil is dry.', ['This plant', 'stands up tall, and its soil is dark and wet.']],
+  ['Two pots get the same water and the same light.', 'In which pot will the plants grow bigger?', 'plant.roomy', 'plant.crowd', 'Each plant has space for its roots and its leaves.', ['The crowded plants', 'get less water and fewer nutrients each, so they stay small.']],
+  ['Two pots get the same water and the same light.', 'In which pot will the plants stay small?', 'plant.crowd', 'plant.roomy', 'They are crowded, so each one gets less water and fewer nutrients.', ['These plants', 'have space for their roots and their leaves, so they can grow big.']],
+  [null, 'Which plant gets too little light?', 'plant.pale', 'plant.wet', 'It is pale, and it grew long and thin, reaching for the light.', ['This plant', 'is green and strong, so it gets lots of light.']],
+  [null, 'Which plant gets lots of light?', 'plant.wet', 'plant.pale', 'It is green and strong.', ['This plant', 'is pale, long and thin, reaching for the light.']],
+  [null, 'Which plant needs more sunlight, and not more water?', 'plant.pale', 'plant.dry', 'It is pale and thin, and its soil is wet already.', ['This plant', 'droops over dry soil, so water comes first.']],
+  [null, 'Which plant will stand up again after a drink of water?', 'plant.dry', 'plant.pale', 'It droops because its soil is dry, and water helps.', ['This plant', 'has wet soil already, and it is still pale and thin.']],
+  [null, 'Which plants are too close together?', 'plant.crowd', 'plant.roomy', 'They are crowded in one little pot.', ['These plants', 'have space between them.']],
+  [null, 'Which plants have space to spread their roots?', 'plant.roomy', 'plant.crowd', 'They stand apart, with room in between.', ['These plants', 'are crowded, and their roots bump into each other.']],
+];
+function qrs2WhichPlant(rng) { const [story, prompt, right, other, say, [name, why]] = pick(rng, QRS2_WHICH); const pair = [right, other].map((t) => t.split('.')[1]).sort().join(' '); return qrs2Ask(rng, { story: story ? `Listen. ${story}` : null, prompt, answer: qrs2T(right), about: [`which ${pair}`], explain: say, wrong: [[qrs2T(other), name, why]] }); }
+export const QRS2_PLANT_YN = [
+  ['Do the roots take in water?', true, 'plant.wet', 'yn roots', 'Roots drink up water from the soil.', 'would mean the roots stay dry, and they drink up water.'],
+  ['Do the roots make the plant\'s food?', false, 'plant.wet', 'yn roots', 'The leaves make the food. The roots drink up water.', 'would mean roots make food in the dark soil, and food is made with light.'],
+  ['Does a plant eat with a mouth?', false, 'sunflower', 'yn eat', 'A plant has no mouth. It makes its own food in its leaves.', 'would mean a plant chews and swallows, and it has no mouth.'],
+  ['Does a plant make its own food?', true, 'sunflower', 'yn eat', 'Its leaves make food with sunlight, air and water.', 'would mean a plant has to eat, and it has no mouth.'],
+  ['Does a plant need air?', true, 'need.air', 'yn air', 'The leaves take in air from all around.', 'would mean a plant can live with no air, and it cannot.'],
+  ['Can we see the air around a plant?', false, 'plant.wet', 'yn air', 'Air is all around, and we cannot see it.', 'would mean air has a color, and we look right through it.'],
+  ['Do plants grow better when they are crowded?', false, 'plant.crowd', 'yn space', 'Crowded plants stay small. Each one needs space.', 'would mean less room helps, and crowded plants get less water each.'],
+  ['Do plants grow better with space between them?', true, 'plant.roomy', 'yn space', 'With space, each plant gets its own water, light and nutrients.', 'would mean plants need no space, and roots need room to spread.'],
+  ['Will a plant grow strong in a dark closet?', false, 'plant.closet', 'yn light', 'A dark closet has no sunlight, so the plant turns pale.', 'would mean a plant needs no light, and it needs light to make food.'],
+  ['Can sunlight help the leaves make food?', true, 'need.light', 'yn light', 'Leaves use sunlight, air and water to make food.', 'would mean leaves make food in the dark, and they need light.'],
+  ['Are there nutrients in the soil?', true, 'need.soil', 'yn soil', 'Nutrients are tiny bits in the soil that help a plant grow strong.', 'would mean soil has nothing in it for a plant, and it does.'],
+  ['Are nutrients as big as rocks?', false, 'need.soil', 'yn soil', 'Nutrients are tiny, too tiny to see.', 'would mean you could pick one up, and they are too tiny to see.'],
+  ['Will a plant droop with no water?', true, 'plant.dry', 'yn water', 'With no water, its leaves hang down.', 'would mean a dry plant stands up tall, and this dry plant droops.'],
+  ['Does a drooping plant need less water?', false, 'plant.dry', 'yn water', 'It needs more water. Its soil is dry.', 'would mean it had too much water, and this soil is dry.'],
+  ['Does a plant have five needs?', true, 'five.plant.all', 'yn five', 'Water, sunlight, air, nutrients and space.', 'would mean a plant can skip one, and a plant needs all five.'],
+  ['Does a plant need only water?', false, 'five.plant.all', 'yn five', 'A plant needs sunlight, air, nutrients and space too.', 'would mean a plant can live with only water, and it needs light too.'],
+  ['Is this plant pale because it has too little light?', true, 'plant.pale', 'yn pale', 'It is pale, long and thin, reaching for the light.', 'would mean it gets lots of light, and a plant in the light is green.'],
+  ['Is this plant pale because it has too much light?', false, 'plant.pale', 'yn pale', 'It is pale because it gets too little light.', 'would mean it has lots of light, and then it would be green.'],
+];
+
+// Hot and cold. A thing in the sun and the same thing in the shade of a tree, each asked about both ways.
+export const QRS2_SPOTS = { cube: ['Which ice cube melts first?', 'Which ice cube lasts longer?', 'The ice cube'], cat: ['Which cat is in the warmer spot?', 'Which cat is in the cooler spot?', 'The cat'], cup: ['Which cup of water warms up faster?', 'Which cup of water stays cool longer?', 'The cup'], bench: ['Which bench feels hotter?', 'Which bench feels cooler?', 'The bench'], towel: ['Which towel gets warmer?', 'Which towel stays cooler?', 'The towel'], stone: ['Which rock gets warmer?', 'Which rock stays cooler?', 'The rock'] };
+function qrs2Spot(rng) { const t = pick(rng, Object.keys(QRS2_SPOTS)); const sun = rng() < 0.5; const N = QRS2_SPOTS[t][2]; const in_ = (s) => `${N} in the ${s}`;
+  return qrs2Ask(rng, { prompt: QRS2_SPOTS[t][sun ? 0 : 1], answer: qrs2T(`${t}.${sun ? 'sun' : 'shade'}`), about: [`spot ${t}`], explain: sun ? `${in_('sun')}. Sunlight shines on it, and sunlight warms things.` : `${in_('shade')}. The tree blocks the sunlight, so it is cooler there.`,
+    wrong: [sun ? [qrs2T(`${t}.shade`), in_('shade'), 'is cooler, because the tree blocks the sunlight.'] : [qrs2T(`${t}.sun`), in_('sun'), 'gets warm, because sunlight shines right on it.']] }); }
+// Which picture shows it later? Warming melts and cooling freezes, and a thing kept cold or kept warm stays as it was. A row is the story,
+// the picture later, the other picture with why it is wrong, and the explanation. Half of them change, and half stay the same.
+export const QRS2_LATER = [
+  ['cube', 'An ice cube sits in the sun for a long time.', 'puddle', [['ice', 'The ice cube', 'warmed up in the sun, so it did not stay ice.']], 'The sun warmed the ice, and it melted into water.'],
+  ['cube', 'An ice cube sits on a table in a warm room all day.', 'puddle', [['ice', 'The ice cube', 'warmed up in the room, so it did not stay ice.']], 'The warm room warmed the ice, and it melted into water.'],
+  ['cube', 'An ice cube stays in the freezer all night.', 'ice', [['puddle', 'The puddle', 'is what we get when it warms up, and the freezer is very cold.']], 'It stayed cold, so it stayed ice.'],
+  ['tray', 'A tray of water goes into the freezer, and we wait.', 'tray.ice', [['tray.water', 'The tray of water', 'got very cold in the freezer, so it did not stay water.']], 'The water got very cold, and it froze into ice.'],
+  ['tray', 'A tray of ice stays in the freezer all day.', 'tray.ice', [['tray.water', 'The tray of water', 'is what we get when it warms up, and it stayed cold.']], 'It stayed cold, so it stayed ice.'],
+  ['tray', 'Somebody leaves the tray of ice out on the warm table all day.', 'tray.water', [['tray.ice', 'The tray of ice', 'warmed up on the table, so it did not stay ice.']], 'The ice warmed up, and it melted into water.'],
+  ['tray', 'A tray of water sits on the table for a little while. The room is warm.', 'tray.water', [['tray.ice', 'The tray of ice', 'needs a very cold place, and the room is warm.']], 'The room is not cold enough to freeze it, so it stayed water.'],
+  ['pop', 'Somebody leaves an ice pop on a sunny step.', 'icepop.melt', [['icepop', 'This ice pop', 'is still hard, and the sun warmed it.']], 'The sun warmed the ice pop, and it melted.'],
+  ['pop', 'An ice pop waits in the freezer until snack time.', 'icepop', [['icepop.melt', 'This ice pop', 'got warm, and the freezer kept it cold.']], 'The freezer kept it cold, so it stayed frozen.'],
+  ['snowman', 'The day after the snow is warm and sunny.', 'snowman.melt', [['snowman', 'This snowman', 'is still tall, and the sun warmed the snow.']], 'The sun warmed the snowman, and it melted.'],
+  ['snowman', 'The snowman stands outside, and the days stay very cold.', 'snowman', [['snowman.melt', 'This snowman', 'got warm, and the days stayed cold.']], 'It stayed cold, so the snow stayed snow.'],
+  ['cocoa', 'A hot cup of cocoa sits on the table for a long, long time.', 'cocoa.cool', [['cocoa.hot', 'This cup', 'still has steam, and a hot drink cools down as it sits.']], 'The cocoa cooled down, until it was as warm as the room.'],
+  ['cocoa', 'A grown-up just made hot cocoa and pours it into a cup.', 'cocoa.hot', [['cocoa.cool', 'This cup', 'has no steam, so it sat for a long time.']], 'It was just made, so it is hot, and steam comes off it.'],
+];
+const QRS2_NOW = { cube: 'Which picture shows it later?', tray: 'Which picture shows the tray later?', pop: 'Which picture shows the ice pop later?', snowman: 'Which picture shows the snowman later?', cocoa: 'Which picture shows the cocoa?' };
+function qrs2Later(rng) { const [t, story, right, others, say] = pick(rng, QRS2_LATER); return qrs2Ask(rng, { story: `Listen. ${story}`, prompt: QRS2_NOW[t], answer: qrs2T(right), about: [`later ${t} ${right}`], explain: say, wrong: others.map(([c, name, why]) => [qrs2T(c), name, why]) }); }
+// Is it hot or cold? Ten pictures, five of each, with the sign that tells.
+export const QRS2_HOT = { campfire: ['Hot', 'campfire', 'It has flames, and flames are hot.'], candle: ['Hot', 'candle', 'It has a flame, and a flame is hot.'], stove: ['Hot', 'stove', 'It has a flame under the pot, and it cooks food.'], soup: ['Hot', 'soup', 'Steam is coming off it.'], 'cocoa.hot': ['Hot', 'cocoa', 'Steam is coming off it.'],
+  ice: ['Cold', 'ice cube', 'It is frozen water.'], snowman: ['Cold', 'snowman', 'It is made of snow, and snow is frozen water.'], icepop: ['Cold', 'ice pop', 'It is frozen hard on its stick.'], snowcone: ['Cold', 'snow cone', 'It is made of tiny bits of ice.'], 'tray.ice': ['Cold', 'tray of ice', 'It came out of the freezer.'] };
+function qrs2Hot(rng) { const hot = rng() < 0.5; const t = pick(rng, Object.keys(QRS2_HOT).filter((x) => (QRS2_HOT[x][0] === 'Hot') === hot)); const [ans, n, say] = QRS2_HOT[t]; const other = hot ? 'Cold' : 'Hot';
+  return qrs2Ask(rng, { prompt: `Is the ${n} hot or cold?`, show: t, answer: ans, about: [`hot ${t}`], explain: `The ${n} is ${ans.toLowerCase()}. ${say}`, wrong: [[other, `Look at the ${n}.`, say]] }); }
+// Which one helps? What blocks the sunlight makes shade, clear glass does not, and a coat and mittens hold in the warmth of a body.
+const QRS2_HELPS = { umbrella: 'The umbrella', hat: 'The sun hat', tree: 'The tree', window: 'The glass window', coat: 'The coat', mittens: 'The mittens' };
+export const QRS2_HELP = [
+  ['The sandbox is hot in the sun.', 'Which one can make shade for it?', 'umbrella', 'An umbrella blocks the sunlight, and that makes shade.', 'shade'],
+  ['A family sits on the hot sand at the beach.', 'Which one can make shade for them?', 'umbrella', 'An umbrella blocks the sunlight, and that makes shade.', 'shade'],
+  ['You are going for a walk on a hot, sunny day.', 'Which one makes shade for your face?', 'hat', 'A sun hat blocks the sunlight, so your face is in the shade.', 'shade'],
+  ['You are digging in the garden, and the sun shines on your face.', 'Which one makes shade for your face?', 'hat', 'A sun hat blocks the sunlight, so your face is in the shade.', 'shade'],
+  ['A dog wants a cool spot in the park.', 'Which one makes shade for it?', 'tree', 'A tree\'s leaves block the sunlight, so it is cooler under them.', 'shade'],
+  ['The swings are hot. Somebody wants shade there each summer, for years and years.', 'Which one can grow there and make shade?', 'tree', 'A tree grows tall, and its leaves block the sunlight.', 'grow'],
+  ['It is a cold, snowy day.', 'Which one keeps your hands warm?', 'mittens', 'Mittens hold in the warmth of your hands.', 'warm'],
+  ['You are making a snowball, and your fingers feel chilly.', 'Which one keeps your hands warm?', 'mittens', 'Mittens hold in the warmth of your hands.', 'warm'],
+  ['A cold wind is blowing.', 'Which one keeps your body warm?', 'coat', 'A coat holds in the warmth your body makes.', 'warm'],
+  ['Snow is falling, and you want to play outside.', 'Which one keeps your body warm?', 'coat', 'A coat holds in the warmth your body makes.', 'warm'],
+  [null, 'Which one does the sunlight go right through?', 'window', 'The glass is clear, so the sunlight comes in and makes no shade.', 'through'],
+  ['A cat naps behind this, and the sunlight still warms the cat.', 'Which one is it?', 'window', 'The glass is clear, so the sunlight goes right through.', 'through'],
+];
+// Why the tapped one does not help, by what the question wants.
+const QRS2_HELP_WHY = { shade: { window: 'lets the sunlight go right through, so it makes no shade.', mittens: 'are for a cold day. They hold in the warmth of your hands.' }, grow: { umbrella: 'can make shade, but an umbrella never grows.', window: 'lets the sunlight go right through, and a window never grows.' }, warm: { umbrella: 'makes shade, and shade is cooler.', hat: 'makes shade for a face, and shade is cooler.', window: 'is not something you can put on.' }, through: { umbrella: 'blocks the sunlight, and that makes shade.', tree: 'has leaves that block the sunlight, and that makes shade.', hat: 'blocks the sunlight, and that makes shade.' } };
+function qrs2Help(rng) { const [story, prompt, right, say, want] = pick(rng, QRS2_HELP); return qrs2Ask(rng, { story: story ? `Listen. ${story}` : null, prompt, answer: qrs2T(`help.${right}`), about: [`help ${want} ${right}`], explain: say, wrong: shuffle(rng, Object.keys(QRS2_HELP_WHY[want])).slice(0, 2).map((x) => [qrs2T(`help.${x}`), QRS2_HELPS[x], QRS2_HELP_WHY[want][x]]) }); }
+export const QRS2_HEAT_YN = [
+  ['Does sunlight warm the ground?', true, 'stone.sun', 'yn ground', 'Sunlight warms what it shines on.', 'would mean the ground in the sun stays cold, and the light warms it.'],
+  ['Is the ground hotter in the shade?', false, 'stone.shade', 'yn ground', 'The ground is cooler in the shade, because the sunlight is blocked.', 'would mean shade warms the ground, and shade blocks the sunlight.'],
+  ['Does ice last longer in the shade than in the sun?', true, 'cube.shade', 'yn shade ice', 'It is cooler in the shade, so ice melts more slowly.', 'would mean the sun keeps ice cold, and the sun warms it.'],
+  ['Does ice melt faster in the shade than in the sun?', false, 'cube.shade', 'yn shade ice', 'Ice melts faster in the sun, because the sun warms it.', 'would mean shade warms the ice, and it is cooler in the shade.'],
+  ['Does water turn into ice in the freezer?', true, 'tray.water', 'yn freezer', 'It gets very cold, and it freezes.', 'would mean the freezer is warm, and it is very cold.'],
+  ['Does ice turn into water in the freezer?', false, 'tray.ice', 'yn freezer', 'It stays cold there, so it stays ice.', 'would mean the freezer is warm, and it is very cold.'],
+  ['Does a cold drink get warmer on the table?', true, 'cup.shade', 'yn table', 'It warms up, until it is as warm as the room.', 'would mean the drink stays cold all day, and the room warms it.'],
+  ['Does a hot drink get hotter on the table?', false, 'cocoa.hot', 'yn table', 'It cools down, until it is as warm as the room.', 'would mean the table heats it, and a table is not a stove.'],
+  ['Can a slide in the sun get hot enough to burn you?', true, 'slide', 'yn safe', 'So a grown-up checks it with a hand first.', 'would mean a sunny slide stays cool, and sunlight warms it.'],
+  ['Is it safe for you to touch a hot stove?', false, 'stove', 'yn safe', 'A hot stove can burn you. Stay back, and let a grown-up cook.', 'would mean a stove cannot burn you, and it can.'],
+  ['Does a tree make shade?', true, 'help.tree', 'yn makes', 'Its leaves block the sunlight.', 'would mean it is sunny under a tree, and its leaves block the sunlight.'],
+  ['Does a clear glass window make shade?', false, 'help.window', 'yn makes', 'Sunlight goes right through the glass.', 'would mean the glass blocks the sunlight, and it goes right through.'],
+  ['Is ice frozen water?', true, 'ice', 'yn frozen', 'When water gets very cold, it freezes into ice.', 'would mean ice is something else, and it melts into water.'],
+  ['Will a snowman last on a warm, sunny day?', false, 'snowman', 'yn frozen', 'The sun warms the snow, and it melts.', 'would mean snow stays frozen in the sun, and the sun warms it.'],
+  ['Should a grown-up carry the hot soup?', true, 'soup', 'yn grown-up', 'Hot soup can burn you, so a grown-up carries it.', 'would mean you carry it, and hot soup can burn you.'],
+  ['Should we look right at the sun?', false, null, 'yn grown-up', 'Never look right at the sun. It can hurt your eyes.', 'would hurt your eyes. The light of the sun is very strong.'],
+  ['Does a coat help keep you warm?', true, 'help.coat', 'yn wear', 'It holds in the warmth your body makes.', 'would mean a coat lets the warmth out, and it holds it in.'],
+  ['Do mittens make your hands cold?', false, 'help.mittens', 'yn wear', 'Mittens hold in the warmth of your hands.', 'would mean mittens cool your hands, and they hold the warmth in.'],
+];
+Object.assign(GENERATORS, {
+  'sk-living-or-not': (rng) => qrs2Sort(rng), 'sk-living-which': (rng) => qrs2Which(rng), 'sk-living-how': (rng) => qrs2How(rng), 'sk-animal-story': (rng) => qrs2Need(rng), 'sk-living-yesno': (rng) => qrs2YesNo(rng, QRS2_LIVE_YN),
+  'sk-plant-more': (rng) => qrs2More(rng), 'sk-plant-missing': (rng) => qrs2Missing(rng), 'sk-plant-does': (rng) => qrs2Does(rng), 'sk-plant-which': (rng) => qrs2WhichPlant(rng), 'sk-plant-yesno': (rng) => qrs2YesNo(rng, QRS2_PLANT_YN),
+  'sk-sun-or-shade': (rng) => qrs2Spot(rng), 'sk-heat-later': (rng) => qrs2Later(rng), 'sk-hot-or-cold': (rng) => qrs2Hot(rng), 'sk-shade-or-warm': (rng) => qrs2Help(rng), 'sk-heat-yesno': (rng) => qrs2YesNo(rng, QRS2_HEAT_YN),
+});
+// ---------------------------------------------------------------------------------------------------------------------------------------
 // Rocks, soil, sand and water (pre-K 3), and What the Earth gives us (pre-K 4): pass OO, engineer EB1. The two lessons of the 2027
 // recommendations' VI.D.1 share this block. In plain terms: the picture names what it shows (earth:soil is dry soil in a clear tub,
 // earth:tip.sand is sand pouring from a tipped pail, earth:wall is a wall of rocks), oo6Facts reads what is true of it, and every question
@@ -63749,6 +64024,9 @@ export function describeChoice(choice, q = null) {
   // A plant, a pet by its bowls, a need, a shelter, a toy or a row of needs (pass OO, engineer EA5: Care for a living thing and What living
   // things need), said as its lines say it (oo5Said): the dog with an empty food bowl, the den, the dog, with the water and an empty space.
   const needSaid = oo5Said(raw); if (needSaid) return needSaid;
+  // A thing, a plant, a need, a spot in the sun or the shade, or something hot or cold of kindergarten's science (pass QR, engineer S2: Living or not
+  // living, What a plant needs, and Hot and cold), said by qrs2Said.
+  const natureSaid = qrs2Said(raw); if (natureSaid) return natureSaid;
   // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1), said by oo6Said.
   const earthSaid = oo6Said(raw); if (earthSaid) return earthSaid;
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its

@@ -4942,7 +4942,7 @@ function LETTER_MODULES() { return [
         { say: 'Your turn. Find a word in a book with a grown-up, and say the name of each letter in it.', show: { kind: 'icon', name: 'book~cover' }, voices: [['Find a word in a book with a grown-up, and say the name of each letter in it.', 'tell', 'turn']] },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2D.v in part (19 TAC §110.2, Adopted 2017: identifying all uppercase and lowercase letters; this lesson teaches the 26 uppercase letters by name and in order, and leaves the lowercase letters to Big and small letters and Small letters that look alike) and Common Core RF.K.1.d in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing the uppercase letters, and leaves out the lowercase letters and the child saying the names).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2D.v in part (identifying all uppercase and lowercase letters; this lesson teaches the 26 uppercase letters by name and in order, and leaves out the lowercase letters, which Big and small letters and Small letters that look alike teach) and Common Core RF.K.1.D in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing the uppercase letters, and leaves out the lowercase letters and the child saying the names).'],
     generators: ['r-tap-letter', 'r-after', 'r-before', 'r-skip-letter', 'r-first-letter', 'r-count-letters'],
   },
   {
@@ -4973,7 +4973,7 @@ function LETTER_MODULES() { return [
         { say: 'Your turn. Open a book with a grown-up, and find a big letter and the small letter that goes with it.', show: { kind: 'icon', name: 'book~cover' }, voices: [['Open a book with a grown-up, and find a big letter and the small letter that goes with it.', 'tell', 'turn']] },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2D.v in part (19 TAC §110.2, Adopted 2017: identifying all uppercase and lowercase letters; this lesson teaches lowercase a, f, g, h, m and n beside their uppercase letters, and leaves lowercase b, d, j, l, p and q to Small letters that look alike and the other lowercase letters to the pre-K 4 lessons that teach them) and Common Core RF.K.1.d in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing those six in both sizes, and leaves out the other letters and the child saying the names).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2D.v in part (identifying all uppercase and lowercase letters; this lesson teaches lowercase a, f, g, h, m and n beside their uppercase letters, and leaves out the other lowercase letters: b, d, j, l, p and q are in Small letters that look alike, and pre-K 4\'s lessons teach the rest) and Common Core RF.K.1.D in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing those six in both sizes, and leaves out the other letters and the child saying the names).'],
     generators: ['bs-tap', 'bs-riddle', 'bs-big', 'bs-same', 'bs-same-word', 'bs-word-start'],
   },
   {
@@ -5006,7 +5006,7 @@ function LETTER_MODULES() { return [
         { say: 'Your turn. Find a small b or a small d in a book with a grown-up. Is its line before its circle, or after it?', show: { kind: 'icon', name: 'book~cover' }, voices: [['Is its line before its circle, or after it?', 'ask', 'turn']] },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2D.v in part (19 TAC §110.2, Adopted 2017: identifying all uppercase and lowercase letters; this lesson teaches lowercase b, d, j, l, p and q beside their uppercase letters, and leaves lowercase a, f, g, h, m and n to Big and small letters and the other lowercase letters to the pre-K 4 lessons that teach them) and Common Core RF.K.1.d in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing those six in both sizes, and leaves out the other letters and the child saying the names).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2D.v in part (identifying all uppercase and lowercase letters; this lesson teaches lowercase b, d, j, l, p and q beside their uppercase letters, and leaves out the other lowercase letters: a, f, g, h, m and n are in Big and small letters, and pre-K 4\'s lessons teach the rest) and Common Core RF.K.1.D in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing those six in both sizes, and leaves out the other letters and the child saying the names).'],
     generators: ['bm-tap', 'bm-riddle', 'bm-big', 'bm-same', 'bm-same-word', 'bm-word-start'],
   },
   {
@@ -5042,7 +5042,7 @@ function LETTER_MODULES() { return [
         { say: 'Letters make sounds. Moon starts with mmm, so its first letter is m. The first sound of a word usually tells you its first letter.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'moon' }, b: { kind: 'letters', text: 'moon', highlight: 'first' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.i in part (19 TAC §110.2, Adopted 2017: identifying and matching the common sounds that letters represent; this lesson teaches the sounds of B, D, F, M, N, P, S and T, and leaves the other letters\' sounds to the three letter sounds lessons after it) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences; this lesson teaches knowing the primary sound of eight consonants by ear, and leaves out the other consonants and the child saying the sounds).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.i in part (identifying and matching the common sounds that letters represent; this lesson teaches the sounds of B, D, F, M, N, P, S and T, and leaves out the other letters\' sounds, which More letter sounds, The last letter sounds and Vowel sounds teach) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences by producing the primary sound or many of the most frequent sounds for each consonant; this lesson teaches knowing the primary sound of eight consonants by ear, and leaves out the other consonants and the child saying the sounds).'],
     generators: ['rs-letter-for-sound', 'rs-finish', 'rs-where', 'rs-hold', 'rs-pick-picture'],
   },
   {
@@ -5078,7 +5078,7 @@ function LETTER_MODULES() { return [
         { say: 'Rain starts with rrr, and R says rrr, so it is the word that starts with r. Your ears find the sound, and your eyes find the letter.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'rain' }, b: { kind: 'print', text: 'rain' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.i in part (19 TAC §110.2, Adopted 2017: identifying and matching the common sounds that letters represent; this lesson teaches the sounds of C, G, H, J, K, L, R and W, and leaves the other letters\' sounds, and the second sounds of C and G, to other lessons) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences; this lesson teaches knowing the primary sound of eight consonants by ear and in print, and leaves out the other consonants and the child saying the sounds).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.i in part (identifying and matching the common sounds that letters represent; this lesson teaches the sounds of C, G, H, J, K, L, R and W, and leaves out the other letters\' sounds, and the second sounds of C and G) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences by producing the primary sound or many of the most frequent sounds for each consonant; this lesson teaches knowing the primary sound of eight consonants by ear and in print, and leaves out the other consonants and the child saying the sounds).'],
     generators: ['rsm-letter', 'rsm-finish', 'rsm-same', 'rsm-left', 'rsm-written'],
   },
   {
@@ -5113,7 +5113,7 @@ function LETTER_MODULES() { return [
         { say: 'V and Z buzz, Q brings U along, and X waits at the end. Say van, zebra and fox with a hand on your throat, and feel for the buzz at the start.', show: { kind: 'row', items: [{ kind: 'icon', name: 'van' }, { kind: 'icon', name: 'zebra' }, { kind: 'pic', name: 'fox' }] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.i in part (19 TAC §110.2, Adopted 2017: identifying and matching the common sounds that letters represent; this lesson teaches the sounds of Q, V, X, Y and Z, and leaves the vowels, and Y\'s sounds as a vowel, to other lessons) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences; this lesson teaches knowing the primary sound of five consonants by ear and in print, and leaves out the other consonants and the child saying the sounds).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.i in part (identifying and matching the common sounds that letters represent; this lesson teaches the sounds of Q, V, X, Y and Z, and leaves out the vowels, and Y\'s sounds as a vowel) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences by producing the primary sound or many of the most frequent sounds for each consonant; this lesson teaches knowing the primary sound of five consonants by ear and in print, and leaves out the other consonants and the child saying the sounds).'],
     generators: ['rsl-letter', 'rsl-finish', 'rsl-buzz', 'rsl-left', 'rsl-written'],
   },
   {
@@ -5148,7 +5148,7 @@ function LETTER_MODULES() { return [
         { say: 'The vowel in the middle makes the word. Say pig, box and cup slowly with a grown-up, and find each middle sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'icon', name: 'box' }, { kind: 'icon', name: 'cup' }] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.i in part (19 TAC §110.2, Adopted 2017: identifying and matching the common sounds that letters represent; this lesson teaches the short sounds of the five vowels, A, E, I, O and U, and leaves the vowels\' other sounds to later lessons and the consonants to the letter sounds lessons) and Common Core RF.K.3.B in part (associate the long and short sounds with the common spellings (graphemes) for the five major vowels; this lesson teaches the short sound of each vowel with its one-letter spelling, and leaves out the long sounds) and RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds in three-phoneme words; this lesson teaches hearing the medial vowel, and leaves out the first and last sounds and the child saying the sounds).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.i in part (identifying and matching the common sounds that letters represent; this lesson teaches the short sounds of the five vowels, A, E, I, O and U, and leaves out the vowels\' other sounds, and the consonants, which the three letter sounds lessons teach) and Common Core RF.K.3.B in part (associate the long and short sounds with the common spellings (graphemes) for the five major vowels; this lesson teaches the short sound of each vowel with its one-letter spelling, and leaves out the long sounds) and RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds (phonemes) in three-phoneme (consonant-vowel-consonant, or CVC) words; this lesson teaches hearing the medial vowel, and leaves out the first and last sounds and the child saying the sounds).'],
     generators: ['vk-finish', 'vk-like', 'vk-same', 'vk-middle', 'vk-written'],
   },
   {
@@ -5182,7 +5182,7 @@ function LETTER_MODULES() { return [
         { say: 'Say each word slowly, and listen to how it starts. Then try this with a grown-up. Start with funny fox, and make a silly sentence where every word starts with fff.', show: { kind: 'pic', name: 'fox' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A.ii (19 TAC §110.2, Adopted 2017: recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds in three-phoneme words; this lesson teaches hearing the first sound that a group of words shares, and leaves out the middle and last sounds and the child saying the sounds).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.ii (recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds (phonemes) in three-phoneme (consonant-vowel-consonant, or CVC) words; this lesson teaches hearing the first sound that a group of words shares, and leaves out the middle and last sounds and the child saying the sounds).'],
     generators: ['sk-same-start', 'sk-odd-start', 'sk-what-sound', 'sk-sentence', 'sk-next-word'],
   },
   {
@@ -5216,7 +5216,7 @@ function LETTER_MODULES() { return [
         { say: 'Now play with a grown-up. Take turns saying a word slowly, like moon, soap or house, and tell its very last sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'soap' }, { kind: 'icon', name: 'house' }] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A.x in part (19 TAC §110.2, Adopted 2017: segmenting spoken one-syllable words into individual phonemes; this lesson teaches hearing the last sound of a spoken one-syllable word, and leaves out the word\'s other sounds and the child saying its sounds one by one), K.2B.i in part (identifying and matching the common sounds that letters represent; this lesson matches eight last sounds to their letters, D, G, K, L, N, P, S and T, and leaves out the other letters) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds in three-phoneme words; this lesson teaches hearing the final sound and telling it from the first, and leaves out the middle sound and the child saying the sounds).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.x in part (segmenting spoken one-syllable words into individual phonemes; this lesson teaches hearing the last sound of a spoken one-syllable word, and leaves out the word\'s other sounds and the child saying its sounds one by one), K.2B.i in part (identifying and matching the common sounds that letters represent; this lesson matches eight last sounds to their letters, D, G, K, L, N, P, S and T, and leaves out the other letters) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds (phonemes) in three-phoneme (consonant-vowel-consonant, or CVC) words; this lesson teaches hearing the final sound and telling it from the first, and leaves out the middle sound and the child saying the sounds).'],
     generators: ['sk-last-sound', 'sk-last-heard', 'sk-same-end', 'sk-ends-with', 'sk-odd-end'],
   },
   {
@@ -5253,7 +5253,7 @@ function LETTER_MODULES() { return [
         { say: 'Now you try, with your grown-up. One of you says a word, and the other says a word that rhymes with it. Start with hat!', show: { kind: 'icon', name: 'hat' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A.i in part (19 TAC §110.2, Adopted 2017: identifying and producing rhyming words; this lesson teaches identifying rhyming words, choosing the word that finishes a rhyming line and solving a riddle by its rhyme, and has the child say a rhyme in two turns that nothing checks, so producing rhyming words waits for the child\'s own talk with a grown-up) and Common Core RF.K.2.A in part (recognize and produce rhyming words; the same part).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.i in part (identifying and producing rhyming words; this lesson teaches identifying rhyming words, choosing the word that finishes a rhyming line and solving a riddle by its rhyme, and leaves out producing them, since nothing checks the rhyme the child says in its two turns) and Common Core RF.K.2.A in part (recognize and produce rhyming words; this lesson teaches recognizing them, and leaves out producing them).'],
     generators: ['rr-does-rhyme', 'rr-pick-rhyme', 'rr-odd-rhyme', 'rr-finish', 'rr-riddle'],
   },
   {
@@ -5371,7 +5371,7 @@ function LETTER_MODULES() { return [
         { say: 'Now you try, with your grown-up. Rabbit gets two claps. Say your own name slowly, and clap once for each beat. How many syllables does your name have?', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'dots', count: 2, frame: 2 } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A.iv (19 TAC §110.2, Adopted 2017: identifying syllables in spoken words) and K.2A.vi in part (segmenting multisyllabic words into syllables; this lesson teaches which beat of a word comes first, in the middle and last, and has the child take a word apart in turns that nothing checks, so the child\'s own saying of a word\'s syllables waits for a grown-up to hear) and Common Core RF.K.2.B in part (count, pronounce, blend, and segment syllables in spoken words; this lesson teaches counting them and finding one by its place, and leaves out blending, which Take a beat away teaches, and hearing the child pronounce them).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.iv (identifying syllables in spoken words) and K.2A.vi in part (segmenting multisyllabic words into syllables; this lesson teaches which beat of a word comes first, in the middle and last, and leaves out hearing the child say a word\'s syllables, which its turns ask and nothing checks) and Common Core RF.K.2.B in part (count, pronounce, blend, and segment syllables in spoken words; this lesson teaches counting them and finding one by its place, and leaves out blending, which Take a beat away teaches, and hearing the child pronounce them).'],
     generators: ['ry-how-many-claps', 'ry-pick-beats', 'ry-more-claps', 'ry-same-claps', 'ry-which-beat', 'ry-right-claps'],
   },
   {
@@ -5411,7 +5411,7 @@ function LETTER_MODULES() { return [
         { say: 'Now you try, with your grown-up. Say cupcake, and take a beat away. Then pick a long word of your own, take a beat away, and see what is left.', show: { kind: 'icon', name: 'cupcake' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2A.v (19 TAC §110.2, Adopted 2017: blending syllables to form multisyllabic words) and K.2A.ix in part (manipulating syllables within a multisyllabic word; this lesson teaches taking a syllable away, trading one for another and putting mixed-up syllables back in order, each answered by choosing, and leaves the child\'s own saying of the new word to two turns that nothing checks) and Common Core RF.K.2.B in part (count, pronounce, blend, and segment syllables in spoken words; this lesson teaches blending, while Clapping syllables teaches counting, and leaves out hearing the child pronounce them).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.v (blending syllables to form multisyllabic words) and K.2A.ix in part (manipulating syllables within a multisyllabic word; this lesson teaches taking a syllable away, trading one for another and putting mixed-up syllables back in order, each answered by choosing, and leaves out hearing the child say the new word, which its two turns ask and nothing checks) and Common Core RF.K.2.B in part (count, pronounce, blend, and segment syllables in spoken words; this lesson teaches blending, while Clapping syllables teaches counting, and leaves out hearing the child pronounce them).'],
     generators: ['rz-take', 'rz-left', 'rz-trade', 'rz-new-beat', 'rz-mixed', 'rz-yesno'],
   },
   // Sounding out words (rebuilt in pass QR, engineer L5, from reader KRA's design). The new idea past pre-K 4, whose lessons put heard sounds
@@ -5450,7 +5450,7 @@ function LETTER_MODULES() { return [
         { say: 'Now you can read a word that nobody has read to you. Ask a grown-up to write a short word, like dog or bed, and read it to them.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'bed' }] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.ii in part (19 TAC §110.2, Adopted 2017: using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words; this lesson teaches VC words, like up, and CVC words, like sun, and leaves out CCVC and CVCC words, which Four sounds in a word teaches) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds in three-phoneme words; this lesson teaches finding the letter for each of those sounds, and leaves out the child saying each sound alone, which the app cannot hear) and RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.ii in part (using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words; this lesson teaches VC words, like up, and CVC words, like sun, and leaves out CCVC and CVCC words, which Four sounds in a word teaches) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds (phonemes) in three-phoneme (consonant-vowel-consonant, or CVC) words; this lesson teaches finding the letter for each of those sounds, and leaves out the child saying each sound alone, which the app cannot hear) and RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
     generators: ['rd-blend', 'rd-find-word', 'rd-end-sound', 'rd-middle-sound', 'rd-is-it'],
   },
   // Four sounds in a word (pass QR, engineer L5; reader KRA's G9, item 4). Two letters side by side at the start of a word (frog) or at its
@@ -5486,7 +5486,7 @@ function LETTER_MODULES() { return [
         { say: 'Ask a grown-up to write the word stop and cover its first letter with a finger. Read the word that is left. Then uncover the letter, and read the whole word.', show: { kind: 'letters', text: 's t o p' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.ii in part (19 TAC §110.2, Adopted 2017: using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words; this lesson teaches CCVC words, like frog, and CVCC words, like nest, and leaves out VC and CVC words, which Sounding out words teaches) and Common Core RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.ii in part (using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words; this lesson teaches CCVC words, like frog, and CVCC words, like nest, and leaves out VC and CVC words, which Sounding out words teaches) and Common Core RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
     generators: ['qr5-four-read', 'qr5-four-find', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno'],
   },
   // Change a letter (pass QR, engineer L5; reader KRA's G9, item 5). K.2B.iii's three moves, a letter changed, added and taken away, each turning a
@@ -5522,7 +5522,7 @@ function LETTER_MODULES() { return [
         { say: 'With a grown-up, write the word cat. Take turns changing one letter, and read every new word out loud.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'letters', text: 'c a t' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2B.iii (19 TAC §110.2, Adopted 2017: recognizing that new words are created when letters are changed, added, or deleted such as it - pit - tip - tap) and Common Core RF.K.2.E in part (add or substitute individual sounds in simple, one-syllable words to make new words; this lesson teaches finding the new word a changed or added letter makes, and leaves out the child saying it, which the app cannot hear) and RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.iii (recognizing that new words are created when letters are changed, added, or deleted such as it - pit - tip - tap) and Common Core RF.K.2.E in part (add or substitute individual sounds (phonemes) in simple, one-syllable words to make new words; this lesson teaches finding the new word a changed or added letter makes, and leaves out the child saying it, which the app cannot hear) and RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
     generators: ['qr5-change-picture', 'qr5-change-which', 'qr5-change-letter', 'qr5-change-add', 'qr5-change-away'],
   },
   // Which way we read, rebuilt in pass QR (engineer L6, from reader KRA's section 12). Pre-K 4 has the book's right way up, two lines and the
@@ -5565,7 +5565,7 @@ function LETTER_MODULES() { return [
         { say: 'Your turn, with a grown-up. Open a book and pick one line. Count its words together, and hunt for the longest one.', show: { kind: 'icon', name: 'book~cover' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2D.iii (19 TAC §110.2, Adopted 2017: recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries), K.2D.iv (recognizing the difference between a letter and a printed word) and K.2D.ii in part (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep; this lesson teaches reading from left to right and top to bottom with the sweep back, and turning the page after its last line, and leaves out holding a book right side up, which pre-K 4\'s Which way we read teaches, and turning the pages of a real book) and Common Core RF.K.1.A (follow words from left to right, top to bottom, and page by page) and RF.K.1.C (understand that words are separated by spaces in print).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2D.iii (recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries), K.2D.iv (recognizing the difference between a letter and a printed word) and K.2D.ii in part (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep; this lesson teaches reading from left to right and top to bottom with the sweep back, and turning the page after its last line, and leaves out holding a book right side up, which pre-K 4\'s Which way we read teaches, and turning the pages of a real book) and Common Core RF.K.1.A (follow words from left to right, top to bottom, and page by page) and RF.K.1.C (understand that words are separated by spaces in print).'],
     generators: ['rw-count-words', 'rw-order', 'rw-sweep', 'rw-letter-or-word', 'rw-spaces', 'rw-what-next'],
   },
   // The parts of a book (new in pass QR, engineer L6, K.2D.i). Pre-K knows a book's front from its back. The new idea here: a book tells you
@@ -5605,7 +5605,7 @@ function LETTER_MODULES() { return [
         { say: 'Your turn, with a grown-up. Pick a book, and find its front cover, its back cover and its title page. Then ask, who made this book?', show: { kind: 'icon', name: 'book~kite-front' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2D.i (19 TAC §110.2, Adopted 2017: identifying the front cover, back cover, and title page of a book) and Common Core RI.K.5 (identify the front cover, back cover, and title page of a book) and RI.K.6 in part (name the author and illustrator of a text and define the role of each in presenting the ideas or information in a text; this lesson teaches what an author and an illustrator each do, and leaves out naming them for a real book, which its turn asks a child to do with a grown-up).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2D.i (identifying the front cover, back cover, and title page of a book) and Common Core RI.K.5 (identify the front cover, back cover, and title page of a book) and RI.K.6 in part (name the author and illustrator of a text and define the role of each in presenting the ideas or information in a text; this lesson teaches what an author and an illustrator each do, and leaves out naming them for a real book, which its turn asks a child to do with a grown-up).'],
     generators: ['bp-which-part', 'bp-name-part', 'bp-same-title', 'bp-who-made-it', 'bp-what-order'],
   },
   // What a word means, rebuilt in pass QR (engineer L6, from KRA's section 13), so it teaches what K.3B says: a new word's meaning found from a
@@ -5648,7 +5648,7 @@ function LETTER_MODULES() { return [
         { say: 'Your turn, with a grown-up. Listen to a book, and stop at a new word. Hunt for clues, and say what you think it means.', show: { kind: 'icon', name: 'book~cover' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.3B (19 TAC §110.2, Adopted 2017: use illustrations and texts the student is able to read or hear to learn or clarify word meanings) and Common Core RI.K.4 in part (with prompting and support, ask and answer questions about unknown words in a text; this lesson teaches answering them, and leaves out the child asking, which its turn invites) and L.K.5.C (identify real-life connections between words and their use).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3B (use illustrations and texts the student is able to read or hear to learn or clarify word meanings) and Common Core RI.K.4 in part (with prompting and support, ask and answer questions about unknown words in a text; this lesson teaches answering them, and leaves out the child asking, which its turn invites) and L.K.5.C (identify real-life connections between words and their use, e.g., note places at school that are colorful).'],
     generators: ['wm-find', 'wm-meaning', 'wm-clue', 'wm-makes-sense', 'wm-what-else'],
   },
   {

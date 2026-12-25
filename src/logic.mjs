@@ -66550,7 +66550,7 @@ export const qtcbHeard = (tok) => { const f = qtcbRead(tok); if (!f) return null
 // with the name and the reason a child hears after tapping it. A yes or no has one wrong word, so it has one reason.
 const qtcbT = (t) => `hearth:${t}`; const qtcbCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtcbSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
 const qtcbAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes !== undefined ? yesNo(rng) : o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
-  explain: o.explain, visual: o.show ? { kind: 'hearth', show: o.show } : null, explainVisual: null,
+  explain: o.explain, visual: o.show ? { kind: 'hearth', show: o.show, ...(o.size ? { size: o.size } : null) } : null, explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 const QTCB_NEEDS = Object.keys(QTCB_BUY).filter((k) => QTCB_BUY[k].need); const QTCB_WANTS = Object.keys(QTCB_BUY).filter((k) => !QTCB_BUY[k].need);
 const qtcbIs = (k) => QTCB_BUY[k].why || 'is fun, and we can live without it.'; const qtcbThe = (k) => qtcbCap(QTCB_BUY[k].name); const qtcbBuy = (k) => [qtcbT(`buy.${k}`), qtcbThe(k), qtcbIs(k)];
@@ -66597,7 +66597,7 @@ const QTCB_PARTS = ['The day', 'What they do', 'Who comes'];
 function qtcbBoth(rng) { const same = rng() < 0.5; const odd = pick(rng, QTCB_PARTS); const match = (p) => (p === odd) === same; const two = (xs, p) => (match(p) ? Array(2).fill(pick(rng, xs)) : qtcbSome(rng, xs, 2));
   const day = two(['Sunday', 'Monday', 'Tuesday', 'Thursday'], 'The day'); const did = two(['pancakes', 'soup', 'game', 'story', 'song'], 'What they do'); const who = two(['a grandma', 'an uncle', 'a cousin', 'an aunt', 'a grandpa'], 'Who comes'); const kids = shuffle(rng, QTCB_KIDS);
   const say = { 'The day': day, 'What they do': did.map((k) => QTCB_DO[k].doing), 'Who comes': who };
-  return qtcbAsk(rng, { story: kids.map((n, i) => `On ${day[i]}, ${n}'s family ${QTCB_DO[did[i]].does} with ${who[i]}.`).join(' '), prompt: same ? 'What is the same for both families?' : 'What is different for the two families?', show: `do.${did[0]}+do.${did[1]}`, answer: odd, key: `qtcb both ${odd} ${same}`,
+  return qtcbAsk(rng, { story: kids.map((n, i) => `On ${day[i]}, ${n}'s family ${QTCB_DO[did[i]].does} with ${who[i]}.`).join(' '), prompt: same ? 'What is the same?' : 'What is different?', show: `do.${did[0]}+do.${did[1]}`, size: 220, answer: odd, key: `qtcb both ${odd} ${same}`,
     explain: same ? `${odd} is the same. It is ${say[odd][0]} for both families.` : `${odd} is different. It is ${say[odd][0]} for one family and ${say[odd][1]} for the other.`, wrong: QTCB_PARTS.filter((p) => p !== odd).map((p) => [p, p, same ? `is ${say[p][0]} for one family and ${say[p][1]} for the other.` : `is ${say[p][0]} for both families.`]) }); }
 // What will they do now? Two traditions and their two times, and then the time it is. The third picture is of something the story never told.
 function qtcbWhen(rng) { const days = rng() < 0.5; const pool = Object.keys(QTCB_DO).filter((k) => QTCB_DO[k].now && !!QTCB_DO[k].day === days); const off = Object.keys(QTCB_DO).filter((k) => QTCB_DO[k].now && !!QTCB_DO[k].day !== days); const [a, b] = qtcbSome(rng, pool, 2); const c = pick(rng, off); const R = QTCB_DO; const who = pick(rng, QTCB_KIDS); const [x, y] = shuffle(rng, [a, b]);
@@ -66608,7 +66608,7 @@ const QTCB_KIND = [['May I try it with you?', 'Asking to try it', 'shows you wan
 const QTCB_HURT = [['That is silly.', 'Calling it silly', 'could make a friend feel sad.'], ['Our way is better.', 'Saying our way is better', 'puts a friend\'s family down.'], ['You are doing it wrong.', 'Saying it is wrong', 'is not true, since each family has its own way.'], ['Nobody does that.', 'Saying nobody does that', 'is not true, since your friend\'s family does it.']];
 const QTCB_MEET = ['Nestor eats a new soup at Millicent\'s home.', 'Millicent hears Nestor\'s family sing a song she does not know.', 'Millicent\'s family lights candles, and Nestor\'s family does not.', 'Nestor\'s family plays a game Millicent has never seen.'];
 function qtcbKind(rng) { const kind = rng() < 0.5; const [yes, no] = kind ? [QTCB_KIND, QTCB_HURT] : [QTCB_HURT, QTCB_KIND]; const a = pick(rng, yes);
-  return qtcbAsk(rng, { story: pick(rng, QTCB_MEET), prompt: kind ? 'Which words are kind?' : 'Which words could hurt a friend?', show: 'life.ask', answer: a[0], key: `qtcb kind ${a[0]}`, explain: `${a[1]} ${a[2]}`, wrong: qtcbSome(rng, no, 2) }); }
+  return qtcbAsk(rng, { story: pick(rng, QTCB_MEET), prompt: kind ? 'Which words are kind?' : 'Which words could hurt a friend?', show: 'life.ask', size: 144, answer: a[0], key: `qtcb kind ${a[0]}`, explain: `${a[1]} ${a[2]}`, wrong: qtcbSome(rng, no, 2) }); }
 
 // Technology at home and school. Which one does this job? Asked by the job, or by what went wrong.
 const qtcbTool = (t) => qtcbCap(QTCB_TOOL[t]); const qtcbJobOf = (side, t) => Object.values(QTCB_JOBS).find((r) => r[side] === t);
@@ -67124,7 +67124,7 @@ export const qtcaTokens = (v) => { const s = v && typeof v.show === 'string' ? q
 // reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
 const qtcaT = (t) => `serve:${t}`; const qtcaCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtcaSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qtcaLook = (rng) => pick(rng, ['a', 'b']);
 const qtcaAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
-  explain: o.explain, visual: o.show ? { kind: 'serve', show: o.show } : null, explainVisual: null,
+  explain: o.explain, visual: o.show ? { kind: 'serve', show: o.show, ...(o.size ? { size: o.size } : null) } : null, explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 
 // The six rules, each with why we have it, what a tap on its reason, its trouble or its rule hears where it does not fit, two moments that
@@ -67193,7 +67193,7 @@ function qtcaServeStory(rng) { const k = pick(rng, QTCA_FIVE); const r = QTCA_HE
 export const QTCA_WORK = { money: { a: 'To earn money', about: 'is about getting paid', fit: 'Getting paid is earning money.' }, family: { a: 'To take care of a family', about: 'is about the people at home', fit: 'The job helps take care of the people at home.' }, town: { a: 'To help the town', about: 'is about making life better for the neighbors', fit: 'The job helps other people who live there.' } };
 export const QTCA_WORKERS = { teacher: { money: 'The teacher gets paid at the end of the month.', family: 'The teacher works so the baby at home has all she needs.', town: 'The teacher helps every child on the street learn to read.' }, driver: { money: 'The truck driver gets paid on Friday.', family: 'The truck driver works so his children have a warm place to sleep.', town: 'The truck driver brings food to the stores, so the neighbors can eat.' }, owner: { money: 'People pay the business owner for the bread they buy.', family: 'The business owner works so her mom and dad have what they need.', town: 'The business owner keeps the shop open late in a storm, so nobody runs out of milk.' } };
 function qtcaWhyWork(rng) { const w = pick(rng, Object.keys(QTCA_WORKERS)); const k = pick(rng, Object.keys(QTCA_WORK));
-  return qtcaAsk(rng, { story: QTCA_WORKERS[w][k], prompt: 'Which reason to work is this?', show: `job.${w}`, answer: QTCA_WORK[k].a, key: `qtca work ${k}`, explain: `${QTCA_WORK[k].a}. ${QTCA_WORK[k].fit}`, wrong: Object.keys(QTCA_WORK).filter((x) => x !== k).map((x) => [QTCA_WORK[x].a, 'That reason', `${QTCA_WORK[x].about}, and this story does not tell about that.`]) }); }
+  return qtcaAsk(rng, { story: QTCA_WORKERS[w][k], prompt: 'Which reason to work is this?', show: `job.${w}`, size: 150, answer: QTCA_WORK[k].a, key: `qtca work ${k}`, explain: `${QTCA_WORK[k].a}. ${QTCA_WORK[k].fit}`, wrong: Object.keys(QTCA_WORK).filter((x) => x !== k).map((x) => [QTCA_WORK[x].a, 'That reason', `${QTCA_WORK[x].about}, and this story does not tell about that.`]) }); }
 // Six yes or no questions, each over a helper it is true of half the time: [the question, true of, not true of, what No would mean, what Yes
 // would mean].
 export const QTCA_YESNO = [
@@ -67326,7 +67326,7 @@ export const qtceTokens = (v) => { const s = v && typeof v.show === 'string' ? q
 // the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
 const qtceT = (t) => `atlas:${t}`; const qtceCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtceSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qtceThe = (t) => qtceCap(QTCE_LISTS.thing[t]);
 const qtceAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
-  explain: o.explain, visual: o.show ? { kind: 'atlas', show: o.show } : null, explainVisual: null,
+  explain: o.explain, visual: o.show ? { kind: 'atlas', show: o.show, ...(o.size ? { size: o.size } : null) } : null, explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 
 // Over, under, near and far. Where is the bee? Two things that fly, one over the bridge and one under it, on any side, and one is asked.
@@ -67348,7 +67348,7 @@ function qtceTwo(rng) { const ts = shuffle(rng, QTCE_FLY); const i = randInt(rng
 const QTCE_TELL = { under: ['It is under the bench.', 'under the bench'], left: ['It is on the left side of the bench.', 'the left side'], right: ['It is on the right side of the bench.', 'the right side'], far: ['It is far from the bench.', 'far from the bench'] };
 const QTCE_NOT_PLACE = ['It was a gift for my birthday last week.', 'It is brand new.', 'It is my favorite.'];
 function qtceTells(rng) { const t = pick(rng, ['hat', 'ball', 'book', 'shoe', 'teddy', 'cup']); const at = pick(rng, ['under', 'under', 'under', 'under', 'under', 'left', 'left', 'left', 'left', 'left', 'right', 'right', 'right', 'right', 'far', 'far', 'far', 'far']); const other = pick(rng, Object.keys(QTCE_TELL).filter((k) => k !== at && !(at === 'far' && k === 'right') && !(at === 'right' && k === 'far'))); const talk = pick(rng, QTCE_NOT_PLACE); const T = QTCE_LISTS.thing[t]; const noun = T.replace(/^the /, '');
-  return qtceAsk(rng, { prompt: `Which one tells where ${T} is?`, show: `bench.${at}.${t}`, answer: QTCE_TELL[at][0], key: `qtce tells ${t}`, explain: `${QTCE_TELL[at][0]} Those words tell a place, and the ${noun} is right there.`, wrong: [[QTCE_TELL[other][0], 'These words', `say ${QTCE_TELL[other][1]}, and there is no ${noun} there.`], [talk, 'These words', `tell about the ${noun}, but they do not say a place.`]] }); }
+  return qtceAsk(rng, { prompt: `Which one tells where ${T} is?`, show: `bench.${at}.${t}`, size: 172, answer: QTCE_TELL[at][0], key: `qtce tells ${t}`, explain: `${QTCE_TELL[at][0]} Those words tell a place, and the ${noun} is right there.`, wrong: [[QTCE_TELL[other][0], 'These words', `say ${QTCE_TELL[other][1]}, and there is no ${noun} there.`], [talk, 'These words', `tell about the ${noun}, but they do not say a place.`]] }); }
 
 // Maps and globes. What does the square stand for on this map? A town's map and its key, whose shapes stand for other places each time, so
 // the key has to be read.
@@ -67454,7 +67454,7 @@ const QTCE_WHY = [
   ['land.sea', 'Why do people here eat a lot of fish?', 'The sea is close by', 'why people by the sea eat fish', ['slide', 'sun', 'warm', 'dry'], 'The sea is close by, so there are lots of fish to catch.'],
   ['land.desert', 'Why do people here save water?', 'Very little rain falls', 'why people save water in the desert', ['slide', 'warm', 'fish', 'rock'], 'Very little rain falls in a desert, so people are careful with water.'],
 ]; const QTCE_WHY_OF = { water: 0, slide: 1, cool: 2, rock: 3, warm: 4, sun: 5, fish: 6, dry: 7 };
-function qtceWhy(rng) { const r = pick(rng, QTCE_WHY); const wrong = qtceSome(rng, r[4], 2).map((k) => QTCE_WHY[QTCE_WHY_OF[k]]); return qtceAsk(rng, { prompt: r[1], show: r[0], answer: r[2], key: `qtce why ${r[2]}`, explain: r[5], wrong: wrong.map((w) => [w[2], 'Those words', `tell ${w[3]}.`]) }); }
+function qtceWhy(rng) { const r = pick(rng, QTCE_WHY); const wrong = qtceSome(rng, r[4], 2).map((k) => QTCE_WHY[QTCE_WHY_OF[k]]); return qtceAsk(rng, { prompt: r[1], show: r[0], size: 204, answer: r[2], key: `qtce why ${r[2]}`, explain: r[5], wrong: wrong.map((w) => [w[2], 'Those words', `tell ${w[3]}.`]) }); }
 // Which place is it? Two things a postcard says about the place, and three pictures.
 const QTCE_CARDS = { sea: ['People go out in boats to catch fish.', 'Some houses stand on tall legs.', 'Children jump in the waves.'], snow: ['Children ride sleds.', 'The roofs are steep.', 'People wear thick coats.'], desert: ['Hardly any rain falls.', 'There is sand all around, and no water.', 'The walls of the house are thick.'], hills: ['Many houses are made of limestone.', 'Green land goes up and down.', 'Cool spring water comes out of the rock.'] };
 const QTCE_CARD_WHY = { sea: 'has the sea beside it, with big waves.', snow: 'has deep snow on the ground.', desert: 'is hot, dry and sandy.', hills: 'has green land that goes up and down.' };

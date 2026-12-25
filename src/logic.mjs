@@ -25805,41 +25805,48 @@ function COLLEGE_TECH_MODULES() { return [
     generators: ['tc-recursion', 'tc-recursion', 'tc-recursion', 'tc-recursion', 'tc-recursion'],
   },
 ]; }
-// Art and music appreciation for the K to 2 band (2026-09-29, pass GE): four spoken lessons, two for looking and two for
-// listening, each answer said in its lesson first. Texas codes are §117.102 (Art, Kindergarten) and §117.103 (Music,
-// Kindergarten), both Adopted 2013, read from TEA's own text; the national framework is the National Core Arts Standards.
+// Art and music appreciation for the K to 2 band (2026-09-29, pass GE), rebuilt for kindergarten in pass QT (engineer SA, from KRB's sections 21
+// to 24; until then each lesson dealt one table of questions in words, and most lines showed nothing). Five spoken lessons, a picture on every
+// line and five banks of five kinds in each: Lines, shapes and forms and the new Colors, patterns and balance were one lesson of seven big ideas.
+// Texas codes are the fine arts TEKS for kindergarten (19 TAC §117.102 art and §117.103 music, read from the published text); the national
+// framework is the National Core Arts Standards. No question ever marks a child's own feeling about a picture wrong.
 function ARTSK_MODULES() { return [
+  // The new idea: a line is a path that moves, it makes a shape when it comes home, and a form is thick enough to hold.
   {
     id: 'lines-shapes-and-colors',
     order: 1,
-    title: 'Lines, shapes and colors',
-    tagline: 'The pieces every picture is made of',
+    title: 'Lines, shapes and forms',
+    tagline: 'Follow a line and see where it goes',
     requires: [],
     lesson: {
-      paragraphs: ['Every picture is made of lines, shapes and colors. A line can be straight, curved or a zigzag. A shape is a line that closes, like a circle, a square or a triangle. A form is a shape with thickness, like a ball or a box, that you could hold in your hand.', 'Red, yellow and blue are the three colors painters start with, called the primary colors. Mix two and you get a new one. Red and yellow make orange, blue and yellow make green, and red and blue make purple.', 'Some colors feel warm, like red, orange and yellow, the colors of the sun. Some feel cool, like blue, green and purple, the colors of water. Texture is how a thing would feel, rough like bark or smooth like glass. A pattern is something that repeats, like stripes. Balance is when the two sides of a picture feel even, like a seesaw with the same weight on each end.', 'Lines, shapes, colors, form, texture, pattern and balance. Look at any picture and you can find them all.'],
-      // Full standard, pass KJ: a spoken script of its own (it read its paragraphs over one picture of word boxes); form and
-      // balance taught, since 117.102(b)(1)(B) names them with "including" and the lesson had neither; red, yellow and blue
-      // said as the colors painters start with (light mixes differently, which later grades meet); warm and cool painted (P36).
+      paragraphs: [
+        'A line is the path a crayon leaves when it moves. It can be straight, curved or a zigzag, and you can find all three in any room.',
+        'When a line comes all the way back to its start, it closes and makes a shape. A shape is flat. A form is thick, like a ball or a box, so you could hold it in your hand.',
+        'Texture is how a thing feels when you touch it, rough like bark or smooth like glass. An artist can draw texture with nothing but little lines.'],
+      keyIdea: 'A line is a path. When it closes, it makes a shape, and a shape is flat. A form is thick, and texture is how a thing feels.',
+      example: { kind: 'studio', show: 'path.open1+path.shut1', caption: 'One line has a gap, and one comes back to its start. Only the one that closes makes a shape.',
+        another: ['Take a walk with your eyes. A road is a line, a hill is a curve, and the teeth of a saw are a zigzag. The world is full of lines!',
+          { text: 'Lots of short, scratchy lines look rough. Leave a shape empty, and it looks smooth.', visual: { kind: 'studio', show: 'mark.rough+mark.smooth' } }] },
+      pictures: [{ serial: 'P424', step: 10, alt: 'A girl of about five with long blond hair and fair skin in blue overalls, pressing her open hand flat on the brown bark of a thick old tree, deep cracks and bumps in the bark, her grandpa right beside her with his hand on the bark too, a man with white hair and fair skin in a green sweater' }],
       script: [
-        { say: 'Every picture is made of lines, shapes and colors. A line can be straight, curved or a zigzag.', show: null },
-        { say: 'A shape is a line that closes, like a circle, a square or a triangle.', show: { kind: 'shape', name: 'circle' } },
-        { say: 'A form is a shape with thickness, like a ball or a box, that you could hold in your hand.', show: { kind: 'solid', name: 'sphere' } },
-        { say: 'Red, yellow and blue are the three colors painters start with, called the primary colors. Mix two and you get a new one.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'swatch', colour: 'yellow' } } },
-        { say: 'Red and yellow make orange, blue and yellow make green, and red and blue make purple.', show: { kind: 'flow', steps: ['red and yellow, orange', 'blue and yellow, green', 'red and blue, purple'] } },
-        { say: 'Some colors feel warm, like red, orange and yellow, the colors of the sun. Some feel cool, like blue, green and purple, the colors of water.', show: null },
-        { say: 'Texture is how a thing would feel, rough like bark or smooth like glass.', show: null },
-        { say: 'A pattern is something that repeats, like stripes. Balance is when the two sides of a picture feel even, like a seesaw with the same weight on each end.', show: null },
-        { say: 'Lines, shapes, colors, form, texture, pattern and balance. Look at any picture and you can find them all.', show: null },
+        { say: 'Kirsi holds a crayon on her paper and moves it along. The path it leaves is a line. This line is curved!', show: { kind: 'studio', show: 'line.curved2' } },
+        { say: 'A curved line bends, like a rainbow or the top of a hill.', show: { kind: 'studio', show: 'edge.rainbow+edge.hill' } },
+        { say: 'A straight line never bends or turns, like the edge of a table or the side of a door.', show: { kind: 'studio', show: 'edge.table+edge.door' } },
+        { say: 'Which one is the zigzag line? Look for sharp corners. A straight line and a curved line have none, and a zigzag has plenty.', show: { kind: 'studio', show: 'line.straight1+line.curved1+line.zigzag1' } },
+        { say: 'Ulises finds lines in things. He runs his finger along the thick part of this lightning. Which kind of line is the thick part? A zigzag!', show: { kind: 'studio', show: 'edge.lightning' } },
+        { say: 'Now the crayon takes a long trip and comes all the way back to its start. The line closes, and it makes a shape.', show: { kind: 'studio', show: 'path.shut1' } },
+        { say: 'Does this line make a shape? No, because there is a gap, and a line has to close to make a shape. An ant could walk right in!', show: { kind: 'studio', show: 'path.open1' } },
+        { say: 'A shape is flat. You can draw a circle or a square on paper, and you cannot pick it up.', show: { kind: 'studio', show: 'form.circle+form.square' } },
+        { say: 'A form is thick. A ball and a box are forms, because you could hold them in your hand.', show: { kind: 'studio', show: 'form.ball+form.box' } },
+        { say: 'Is this a shape or a form? A circle is a shape, because it is flat. A ball is just as round, and it is a form, because you could pick it up and roll it.', show: { kind: 'studio', show: 'form.circle+form.ball' } },
+        { say: 'Texture is how a thing feels when you touch it. Would this feel rough or smooth? Bark has cracks and bumps, so it feels rough.', show: { kind: 'studio', show: 'feel.bark' } },
+        { say: 'A drinking glass has no bumps at all, so it feels smooth. A stone wall feels rough.', show: { kind: 'studio', show: 'feel.glass+feel.wall' } },
+        { say: 'Artists can draw texture too. Lots of short lines look rough, and an empty shape looks smooth.', show: { kind: 'studio', show: 'mark.rough+mark.smooth' } },
+        { say: 'Now you try, with your grown-up. Find something straight, something curved and a zigzag, right where you are. Zigzags like to hide!', show: { kind: 'studio', show: 'line.straight2+line.curved3+line.zigzag2' } },
       ],
-      pictures: [{ serial: 'P36', step: 5, alt: 'A sunset in warm reds, oranges and yellows beside a lake in cool blues, greens and purples' }],
-      keyIdea: 'Lines, shapes and colors make every picture, with form, texture, pattern and balance. Red, yellow and blue mix into orange, green and purple. Warm colors feel like sun, cool colors like water.',
-      example: { kind: 'flow', steps: ['red and yellow', 'orange'], caption: 'Two primary colors mixed make a new one.',
-        another: ['Take a walk with your eyes. The road is a straight line, a hill is a curve, a roof is a zigzag or a triangle. The world is drawn with the same lines a picture is.',
-          { text: 'Warm and cool are feelings, not temperatures. A red room feels busy and bright, and a blue room feels calm. Painters choose colors the way you choose a coat.', visual: { kind: 'flow', steps: ['warm, busy and bright', 'cool, calm'] } },
-          'A picture with everything piled on one side feels like it might tip over. Put something on the other side, and it feels even. That is balance.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(A) in part (gather information from subjects in the environment using the senses; this lesson teaches the lines, shapes, colors and textures to look for in the things around us, and leaves out gathering them from real things with the senses) and 117.102(b)(1)(B) (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment), and the National Core Arts Standards, VA:Re7.2.Ka (describe what an image represents).'],
-    generators: ['ak-lines', 'ak-lines', 'ak-lines', 'ak-lines', 'ak-lines'],
+    sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(A) in part (gather information from subjects in the environment using the senses; this lesson teaches finding lines, shapes, forms and textures in pictures of real things, and leaves out gathering it from real things with the senses) and 117.102(b)(1)(B) in part (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment; this lesson teaches line, shape, form and texture, found in pictures of real things, and leaves out color, repetition/pattern and balance, which Colors, patterns and balance teaches), and the National Core Arts Standards, VA:Re7.2.Ka in part (describe what an image represents; this lesson teaches which thing a picture shows by its lines, and leaves out describing a whole image).'],
+    generators: ['ak-tap-line', 'ak-line-in-thing', 'ak-shape-or-form', 'ak-closed', 'ak-texture'],
   },
   {
     id: 'what-a-picture-says',
@@ -25935,6 +25942,21 @@ function ARTSK_MODULES() { return [
     generators: ['ak-voices', 'ak-voices', 'ak-voices', 'ak-voices', 'ak-voices'],
   },
 ]; }
+// Lines, shapes and forms. Which one is the zigzag? Three drawn lines, each kind in three drawings of its own.
+const QTSA_LINES = { straight: ['A straight line', 'never bends or turns.'], curved: ['A curved line', 'bends, and it has no sharp corners.'], zigzag: ['A zigzag line', 'goes back and forth, with sharp corners.'] };
+function qtsaTapLine(rng) { const ks = Object.keys(QTSA_LINES); const k = pick(rng, ks); const T = (x) => qtsaT(`line.${x}${randInt(rng, 1, 3)}`); return qtsaAsk(rng, { prompt: `Which one is the ${k} line?`, answer: T(k), key: `qtsa line ${k}`, explain: `This line ${QTSA_LINES[k][1]}`, wrong: ks.filter((x) => x !== k).map((x) => [T(x), 'This line', QTSA_LINES[x][1]]) }); }
+// Which kind of line is the thick part? A real thing with one edge drawn thick, and the three kinds to match it to.
+export const QTSA_EDGES = { straight: ['table', 'door', 'ladder', 'ruler'], curved: ['rainbow', 'hill', 'bowl', 'moon'], zigzag: ['lightning', 'saw', 'crown', 'peaks'] };
+const QTSA_EDGE_WHY = { straight: { curved: 'bends, and this part does not bend at all.', zigzag: 'has sharp corners, and this part has none.' }, curved: { straight: 'never bends, and this part bends all the way.', zigzag: 'has sharp corners, and this part has none.' }, zigzag: { straight: 'never turns, and this part turns again and again.', curved: 'has no sharp corners, and this part has some.' } };
+function qtsaEdge(rng) { const k = pick(rng, Object.keys(QTSA_EDGES)); const t = pick(rng, QTSA_EDGES[k]); return qtsaAsk(rng, { prompt: 'Which kind of line is the thick part?', show: `edge.${t}`, answer: qtsaT(`line.${k}1`), key: `qtsa edge ${t}`, explain: `The thick part is ${QTSA_LISTS.edge[t]}. It ${QTSA_LINES[k][1]}`, wrong: Object.keys(QTSA_EDGES).filter((x) => x !== k).map((x) => [qtsaT(`line.${x}1`), QTSA_LINES[x][0], QTSA_EDGE_WHY[k][x]]) }); }
+// Is this a shape or a form? Four flat ones and four thick ones.
+const QTSA_FLAT = ['circle', 'square', 'triangle', 'star']; const QTSA_THICK = ['ball', 'box', 'cone', 'can'];
+function qtsaForm(rng) { const flat = rng() < 0.5; const t = pick(rng, flat ? QTSA_FLAT : QTSA_THICK); const [yes, no] = flat ? ['A shape', 'A form'] : ['A form', 'A shape']; return qtsaAsk(rng, { prompt: 'Is this a shape or a form?', show: `form.${t}`, answer: yes, key: `qtsa form ${t}`, explain: flat ? `The ${t} is flat, so it is a shape.` : `The ${t} is thick, and you could hold it, so it is a form.`, wrong: [[no, no, flat ? 'is thick enough to hold, and this one is flat.' : 'is flat, and you could hold this one in your hand.']] }); }
+// Does this line make a shape? Five lines that come back to their start, and five with a gap, some of them small.
+function qtsaClosed(rng) { const yes = rng() < 0.5; const n = randInt(rng, 1, 5); return qtsaAsk(rng, { prompt: 'Does this line make a shape?', show: `path.${yes ? 'shut' : 'open'}${n}`, yes, key: `qtsa path ${yes} ${n}`, explain: yes ? 'Yes. It comes all the way back to its start, so it closes.' : 'No. There is a gap, so it never comes back to its start.', why: yes ? 'would mean the line has a gap, but it comes all the way back.' : 'would mean the line comes back to its start, but there is a gap.' }); }
+// Would this feel rough or smooth? Five of each, every one a thing with one fair answer.
+export const QTSA_FEELS = { rough: { bark: 'cracks and bumps', pinecone: 'pointy scales', wall: 'bumpy stones', rope: 'scratchy twists', sandpaper: 'tiny scratchy grains' }, smooth: { glass: 'no bumps at all', spoon: 'no bumps at all', plate: 'a slippery top', apple: 'slippery skin', window: 'no bumps at all' } };
+function qtsaFeel(rng) { const k = pick(rng, Object.keys(QTSA_FEELS)); const t = pick(rng, Object.keys(QTSA_FEELS[k])); const has = `${QTSA_LISTS.feel[t].replace(/^an? (?:drinking |metal |dinner |tree )?|^tree /, '')} has ${QTSA_FEELS[k][t]}`; const [yes, no] = k === 'rough' ? ['Rough', 'Smooth'] : ['Smooth', 'Rough']; return qtsaAsk(rng, { prompt: 'Would this feel rough or smooth?', show: `feel.${t}`, answer: yes, key: `qtsa feel ${t}`, explain: `${/^(?:bark|sandpaper)/.test(has) ? qtsaCap(has) : `The ${has}`}, so it feels ${k}.`, wrong: [[no, no, k === 'rough' ? `would slide under your finger, and this has ${QTSA_FEELS[k][t]}.` : `would be bumpy or scratchy, and this has ${QTSA_FEELS[k][t]}.`]] }); }
 // Art and music appreciation for the 3 to 5 band (2026-09-29, pass GF), at grade 3, beside the grade 3 art course and the
 // grade 4 music course, so it takes the ground they leave: the principles of design, art across time and place, the
 // instrument families and musical forms, and listening with a purpose. Texas codes are §117.111 (Art, Grade 3) and
@@ -37133,25 +37155,12 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  // Art and music appreciation, K to 2 (2026-09-29, pass GE): spoken questions with tapped answers, every answer said in its lesson first.
-  'ak-lines': (rng) => {
-    // Full standard, pass KJ: every answer is spoken in the lesson, every explanation gives the reason, and a setup line
-    // (the fifth item) carries the situation a question needs.
-    const Q = [['A line that closes makes what?', ['a shape', 'a color', 'a pattern'], 'a shape', 'A shape is a line that closes, like a circle, a square or a triangle.'],
-      ['Which line goes back and forth with sharp corners?', ['a zigzag', 'a straight line', 'a curve'], 'a zigzag', 'A zigzag goes back and forth with sharp corners. A curve bends smoothly, and a straight line does not bend.'],
-      ['A shape with thickness, like a ball or a box, is called what?', ['a form', 'a line', 'a pattern'], 'a form', 'A form is a shape with thickness, like a ball or a box, that you could hold in your hand.'],
-      ['Which are the three colors painters start with?', ['red, yellow and blue', 'green, orange and purple', 'black, white and gray'], 'red, yellow and blue', 'Red, yellow and blue are the primary colors, the three colors painters start with. Mixing two makes a new one.'],
-      ['Red and yellow mixed make what?', ['orange', 'green', 'purple'], 'orange', 'Red and yellow make orange, bright as a pumpkin.'],
-      ['Blue and yellow mixed make what?', ['green', 'purple', 'orange'], 'green', 'Blue and yellow make green, the color of leaves.'],
-      ['Red and blue mixed make what?', ['purple', 'green', 'orange'], 'purple', 'Red and blue make purple, the color a painter uses for the sky at night.'],
-      ['Which color feels warm, like the sun?', ['red', 'blue', 'green'], 'red', 'Red, orange and yellow are the warm colors, the colors of the sun.'],
-      ['Which color feels cool, like water?', ['blue', 'red', 'orange'], 'blue', 'Blue, green and purple are the cool colors, the colors of water.'],
-      ['How a thing would feel, rough or smooth, is called what?', ['texture', 'color', 'a line'], 'texture', 'Texture is how a thing would feel, rough like bark or smooth like glass.'],
-      ['Stripe, stripe, stripe. What is this?', ['a pattern', 'a texture', 'a shape'], 'a pattern', 'A pattern is something that repeats, like stripes.'],
-      ['What do we call it when the two sides of a picture feel even?', ['balance', 'texture', 'a zigzag'], 'balance', 'Balance is when the two sides of a picture feel even, like a seesaw with the same weight on each end.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Art and music for kindergarten (pass QT, engineer SA): twenty-five banks, five a lesson, each worked out beside the lessons (the qtsa block).
+  'ak-tap-line': (rng) => qtsaTapLine(rng),
+  'ak-line-in-thing': (rng) => qtsaEdge(rng),
+  'ak-shape-or-form': (rng) => qtsaForm(rng),
+  'ak-closed': (rng) => qtsaClosed(rng),
+  'ak-texture': (rng) => qtsaFeel(rng),
   'ak-picture': (rng) => {
     const Q = [['What a picture shows is called its what?', ['subject', 'pattern', 'beat'], 'subject', 'A cat, a house or a storm. What a picture shows is its subject.'],
       ['Two people feel different things about one picture. Who is right?', ['both', 'the older one', 'nobody'], 'both', 'Two people can look at the same picture and feel different things. Both are right.'],

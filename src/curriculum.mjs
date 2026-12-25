@@ -5561,7 +5561,7 @@ export const CURRICULUM = [
   },
   {
     grade: 'K', subject: 'Agriculture', status: 'ready',
-    source: 'Texas has no kindergarten agriculture course, so the Texas column carries the kindergarten science standards the course touches from the farmer\'s side, each in part, as its lessons\' citations say (Science, Kindergarten, §112.2, Adopted 2021, in the wording of TEA\'s published text); the core Science course teaches them, with K.13B and K.13D, since pass QR. It is the agriculture course of the K to 2 band, built above the Texas minimum; the national column carries the National Agricultural Literacy Outcomes for kindergarten to grade 2 (Spielmaker and Leising, 2013), shown in the Common Core column.',
+    source: 'Texas has no kindergarten agriculture course, so the Texas column carries the kindergarten science standards the course touches from the farmer\'s side, each in part, as its lessons\' citations say (Science, Kindergarten, §112.2, Adopted 2021, in the wording of TEA\'s published text); the core Science course teaches them whole. It is the agriculture course of the K to 2 band, built above the Texas minimum; the national column carries the National Agricultural Literacy Outcomes for kindergarten to grade 2 (Spielmaker and Leising, 2013), shown in the Common Core column.',
     standards: [
       { framework: 'TEKS', code: '112.2(b)(12)(A)', text: 'Observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow.', moduleIds: ['seed-to-plant-k', 'a-day-on-the-farm-k'] },
       { framework: 'TEKS', code: '112.2(b)(12)(B)', text: 'Observe and identify the dependence of animals on air, water, food, space, and shelter.', moduleIds: ['farm-animals-k', 'a-day-on-the-farm-k'] },

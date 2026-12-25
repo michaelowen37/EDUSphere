@@ -52293,10 +52293,10 @@ function qsa1DayYes(rng) { const yes = rng() < 0.5; const [day, job, , how, but]
 
 // The twenty banks of the four lessons.
 Object.assign(GENERATORS, {
-  'agk-eat-part': qsa1WhichPart, 'agk-eat-same': qsa1SamePart, 'agk-eat-where': qsa1Where, 'agk-eat-made': qsa1Made, 'agk-eat-yesno': qsa1PartYes,
-  'agk-grow-next': qsa1NextJob, 'agk-grow-fix': qsa1Fix, 'agk-grow-ripe': qsa1Ripe, 'agk-grow-count': qsa1Count, 'agk-grow-yesno': qsa1RowYes,
-  'agk-give-who': qsa1Who, 'agk-give-next': qsa1Next, 'agk-care-job': qsa1Care, 'agk-visit-next': qsa1Visit, 'agk-give-yesno': qsa1GiveYes,
-  'agk-day-sky': qsa1Sky, 'agk-day-tool': qsa1Tool, 'agk-day-road': qsa1Road, 'agk-day-wild': qsa1Wild, 'agk-day-yesno': qsa1DayYes });
+  'agk-eat-part': (rng) => qsa1WhichPart(rng), 'agk-eat-same': (rng) => qsa1SamePart(rng), 'agk-eat-where': (rng) => qsa1Where(rng), 'agk-eat-made': (rng) => qsa1Made(rng), 'agk-eat-yesno': (rng) => qsa1PartYes(rng),
+  'agk-grow-next': (rng) => qsa1NextJob(rng), 'agk-grow-fix': (rng) => qsa1Fix(rng), 'agk-grow-ripe': (rng) => qsa1Ripe(rng), 'agk-grow-count': (rng) => qsa1Count(rng), 'agk-grow-yesno': (rng) => qsa1RowYes(rng),
+  'agk-give-who': (rng) => qsa1Who(rng), 'agk-give-next': (rng) => qsa1Next(rng), 'agk-care-job': (rng) => qsa1Care(rng), 'agk-visit-next': (rng) => qsa1Visit(rng), 'agk-give-yesno': (rng) => qsa1GiveYes(rng),
+  'agk-day-sky': (rng) => qsa1Sky(rng), 'agk-day-tool': (rng) => qsa1Tool(rng), 'agk-day-road': (rng) => qsa1Road(rng), 'agk-day-wild': (rng) => qsa1Wild(rng), 'agk-day-yesno': (rng) => qsa1DayYes(rng) });
 
 // ---- Caring for plants and animals, and what living things need (pass OO, engineer EA5: Care for a living thing, pre-K 3, and What living
 // things need, pre-K 4; TEA's 2027 recommendations, VI.C.3; the lead's brief, engineer EA5's words). In plain terms: a dog, a cat, a rabbit

@@ -9426,7 +9426,8 @@ const ONE_PICTURE_CHOICE = /^(serve|hearth|atlas|money|stall|mind|nature|world|b
 // wide as it is tall, which stands one under another, as wide as a tile allows, so each of its three pictures can be read.
 // Since pass PP (engineer PC3) two or three foods, bodies or lunches (fuel:) stand in one row too.
 // Since pass QT (engineer CA) a rule, a helper, a grown-up in charge, a reason to work or a thing to vote for (serve:).
-const ROW_TILE = /^(?:(?:(?:serve|hearth|atlas|money|stall|mind|world|nature|bio|guard|clean|well|desk|farm|friendart|learntool|tool|tryit|craft|making|handy|safely|shop|stage|care|folk|civic|dance|active|fuel|earth|fix|place|made):|music:(?!row\.))|doit:(?!row\.)|coder:(?!(?:steps|pat|moves)\.))/;   // coder since pass QS (engineer T1), but a row of steps, a pattern or a row of moves, which stands one under another
+// Coder since pass QS (engineer T1), but a row of steps, a pattern or a row of moves, which stands one under another.
+const ROW_TILE = /^(?:(?:(?:serve|hearth|atlas|money|stall|mind|world|nature|bio|guard|clean|well|desk|farm|friendart|learntool|tool|tryit|craft|making|handy|safely|shop|stage|care|folk|civic|dance|active|fuel|earth|fix|place|made):|music:(?!row\.))|doit:(?!row\.)|coder:(?!(?:steps|pat|moves)\.))/;
 const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choices.length : 0; if (n < 2 || n > 4 || !(q.sideBySide || q.choices.every((c) => ROW_TILE.test(String(c))))) return null; return `repeat(${n === 4 ? 2 : n}, minmax(0, 1fr))`; };
 // The picture above a yes or no, or above words, in pass OO's lessons on a short phone (the same read's CONSIDER 1): drawn smaller, so after an
 // answer the button under the reason stays above a 375 by 667 phone's fold too, or nearer it. A flag or a vote, the tallest of them, shrinks

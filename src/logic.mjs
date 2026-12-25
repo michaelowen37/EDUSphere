@@ -4942,12 +4942,12 @@ function LETTER_MODULES() { return [
         { say: 'You can go back a step, too. What letter comes just before N? M does, because you say M and then N.', show: { kind: 'letters', text: 'M N' } },
         // The way to find a letter one is not sure of, which every order bank's reasons send the child back to.
         { say: 'If you are not sure, start at a letter you know. To find what comes after T, say Q, R, S, T, and the next one is U.', show: { kind: 'letters', text: 'Q R S T U' } },
-        { say: 'Keiko says some letters. A, B, D, E. Which letter did she skip? She skipped C, which goes between B and D.', show: { kind: 'letters', text: 'A B C D E' } },
+        { say: 'Keiko says some letters. A, B, D, E. Which letter did she skip? She skipped C, which goes between B and D.', show: { kind: 'letters', text: 'A B C D E', highlight: 'C' } },
         { say: 'Can you find a letter when you hear its name? Tap the letter W. Here it is, beside H and R.', show: { kind: 'letters', text: 'H R W', highlight: 'W' } },
         { say: 'A word is letters in a row. Jam starts with J, so J is the first letter of this word.', show: { kind: 'letters', text: 'JAM', highlight: 'first' } },
         { say: 'The last letter of jam is M, because M is at the end of this word.', show: { kind: 'letters', text: 'JAM', highlight: 'M' } },
         { say: 'How many letters are in this word? Touch each one and count. F, I, S, H. That is four letters, and the word is fish.', show: { kind: 'letters', text: 'FISH' } },
-        { say: 'Some words are short, and some are longer. Go has two letters, jam has three letters, and apple has five letters.', show: { kind: 'letters', text: 'GO JAM APPLE' } },
+        { say: 'Some words are short, and some are longer. Go has two letters, jam has three letters, and apple has five letters.', show: { kind: 'print', text: 'GO JAM APPLE' } },
         { say: 'Your turn. Find a word in a book with a grown-up, and say the name of each letter in it.', show: { kind: 'icon', name: 'book~cover' }, voices: [['Find a word in a book with a grown-up, and say the name of each letter in it.', 'tell', 'turn']] },
       ],
     },
@@ -4969,14 +4969,14 @@ function LETTER_MODULES() { return [
         { say: 'Here is big H and small h. Small h has a tall line and one hump.', show: { kind: 'letters', text: 'H   h' } },
         { say: 'Some small letters look very different from their big ones. Here is big A and small a. Small a has a round part and a line on its right side.', show: { kind: 'letters', text: 'A   a' } },
         // The printed a beside the a a child traces (KRA's S5): the font's has a roof, and TRACE_LETTERS draws a circle and a line.
-        { say: 'In books, small a often has a little roof. When we write it, we make a circle and a short line. Both are small a.', show: { kind: 'pair', a: { kind: 'letters', text: 'a' }, b: { kind: 'trace', text: 'a' } } },
+        { say: 'In books, small a often has a little roof. When we write it, we make a circle and a short line. Both are small a.', show: { kind: 'pair', a: { kind: 'letters', text: 'a', big: true }, b: { kind: 'trace', text: 'a' } } },
         { say: 'Here is big G and small g. Small g has a round part and a tail that hangs down.', show: { kind: 'letters', text: 'G   g' } },
         { say: 'Here is big F and small f. Small f is tall, with a curl at its top and a short line across.', show: { kind: 'letters', text: 'F   f' } },
         { say: 'Can you find a small letter when you hear its name? Tap small g. Here is the letter g, with its tail, beside small a and small h.', show: { kind: 'letters', text: 'a g h', highlight: 'g' } },
         { say: 'Here is a riddle. I am short, with just one hump. Which small letter am I? I am the letter n. Small h is tall, and small m has two humps.', show: { kind: 'letters', text: 'h m n', highlight: 'n' } },
         { say: 'Which big letter goes with this small letter? This is small a, so big A goes with it. They have the same name.', show: { kind: 'letters', text: 'a   A' } },
         { say: 'Are these the same letter? No, because this is big H and small n. They are two different letters, with two different names.', show: { kind: 'letters', text: 'H   n' } },
-        { say: 'Here is a word in big letters. Which one is the same word in small letters? It is hat, because small h, a and t go with big H, A and T.', show: { kind: 'letters', text: 'HAT hat' } },
+        { say: 'Here is a word in big letters. Which one is the same word in small letters? It is hat, because small h, a and t go with big H, A and T.', show: { kind: 'print', text: 'HAT hat' } },
         { say: 'Here is a big letter, F. Which word starts with its small letter? Look at just the first letter of each word. Fan starts with small f, and hat does not.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'F' }, b: { kind: 'letters', text: 'fan hat', highlight: 'first' } } },
         { say: 'Big letters start names, like the M in Mia. Most of the letters we read are small.', show: { kind: 'letters', text: 'Mia', highlight: 'first' } },
         { say: 'Your turn. Open a book with a grown-up, and find a big letter and the small letter that goes with it.', show: { kind: 'icon', name: 'book~cover' }, voices: [['Open a book with a grown-up, and find a big letter and the small letter that goes with it.', 'tell', 'turn']] },
@@ -5010,7 +5010,7 @@ function LETTER_MODULES() { return [
         { say: 'Here is a riddle. I have a circle, and then a line that hangs down. Which small letter am I? I am the letter q. Small p has its line first, and small d has a tall line.', show: { kind: 'letters', text: 'd p q', highlight: 'q' } },
         { say: 'Which big letter goes with this small letter? This is small d, so big D goes with it. They have the same name.', show: { kind: 'letters', text: 'd   D' } },
         { say: 'Are these the same letter? No, because this is big B and small d. They are two different letters, with two different names.', show: { kind: 'letters', text: 'B   d' } },
-        { say: 'Here is a word in big letters. Which one is the same word in small letters? It is dog, because it starts with small d. Bog starts with small b.', show: { kind: 'letters', text: 'DOG dog bog' } },
+        { say: 'Here is a word in big letters. Which one is the same word in small letters? It is dog, because it starts with small d. Bog starts with small b.', show: { kind: 'print', text: 'DOG dog bog' } },
         { say: 'Here is a big letter, P. Which word starts with its small letter? Look at just the first letter of each word. Pig starts with small p, and big does not.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'P' }, b: { kind: 'letters', text: 'pig big', highlight: 'first' } } },
         { say: 'Your turn. Find a small b or a small d in a book with a grown-up. Is its line before its circle, or after it?', show: { kind: 'icon', name: 'book~cover' }, voices: [['Is its line before its circle, or after it?', 'ask', 'turn']] },
       ],
@@ -5478,16 +5478,16 @@ function LETTER_MODULES() { return [
       script: [
         { say: 'Some words have four letters and four sounds. This is a frog. Fff, rrr, the octopus sound, guh. Frog!', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'letters', text: 'f r o g' } } },
         { say: 'The letters f and r stand side by side, and each one keeps its own sound, fff and then rrr.', show: { kind: 'letters', text: 'f r' } },
-        { say: 'Don\'t lose a letter! With no rrr, frog turns into fog.', show: { kind: 'letters', text: 'frog   fog' } },
+        { say: 'Don\'t lose a letter! With no rrr, frog turns into fog.', show: { kind: 'print', text: 'frog fog' } },
         { say: 'Clip, drop, flag, drum, crab and sled all start with two letters side by side.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'clip' }, { kind: 'icon', name: 'drop' }, { kind: 'icon', name: 'flag' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'crab' }, { kind: 'icon', name: 'sled' }] } } },
         { say: 'Now look at the end of a word. This is a nest. Nnn, the elephant sound, sss, tuh. Nest!', show: { kind: 'pair', a: { kind: 'icon', name: 'nest' }, b: { kind: 'letters', text: 'n e s t' } } },
         { say: 'The letters s and t stand side by side at the end, and each one keeps its own sound. With no sss, nest turns into net.', show: { kind: 'pair', a: { kind: 'icon', name: 'nest' }, b: { kind: 'icon', name: 'net' } } },
-        { say: 'Lamp, belt, milk, list, tent and hand all end with two letters side by side.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'belt' }, { kind: 'icon', name: 'milk' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'tent' }, { kind: 'icon', name: 'hand' }] } } },
+        { say: 'Lamp, belt, milk, list, tent and hand all end with two letters side by side.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'belt~waist' }, { kind: 'icon', name: 'milk' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'tent' }, { kind: 'icon', name: 'hand' }] } } },
         { say: 'Which picture do these letters spell, the clip, the crab or the desk? Cuh, lll, the igloo sound, puh. They spell clip.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'c l i p' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'clip' }, { kind: 'icon', name: 'crab' }, { kind: 'icon', name: 'desk' }] } } },
         { say: 'This is a twig. Which word says twig? One word has no tuh at the start, so it says wig. The other word says twig.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'twig' }, b: { kind: 'print', text: 'wig twig' } } },
-        { say: 'Here is a belt, and its word has a letter missing. Which letter is missing? Buh, the elephant sound, lll, tuh. It is the letter l.', show: { kind: 'pair', a: { kind: 'icon', name: 'belt' }, b: { kind: 'letters', text: 'b e _ t' } } },
+        { say: 'Here is a belt, and its word has a letter missing. Which letter is missing? Buh, the elephant sound, lll, tuh. It is the letter l.', show: { kind: 'pair', a: { kind: 'icon', name: 'belt~waist' }, b: { kind: 'letters', text: 'b e _ t' } } },
         { say: 'Farid reads this word and says cab. Which letter did he lose? He lost the letter r. The word is crab.', show: { kind: 'pair', a: { kind: 'icon', name: 'crab' }, b: { kind: 'letters', text: 'c r a b' } } },
-        { say: 'Lots of readers lose a letter. Lamp turns into lap, hand turns into had, list turns into lit, and belt turns into bet.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'hand' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'belt' }] } } },
+        { say: 'Lots of readers lose a letter. Lamp turns into lap, hand turns into had, list turns into lit, and belt turns into bet.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'hand' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'belt~waist' }] } } },
         { say: 'It can happen at the start or at the end. Clip turns into lip, sled turns into led, and tent turns into ten.', show: { kind: 'row', items: [{ kind: 'icon', name: 'clip' }, { kind: 'icon', name: 'sled' }, { kind: 'icon', name: 'tent' }] } },
         { say: 'So slow down, and say the sound of every letter. Does this word say top? Sss, tuh, the octopus sound, puh. No, this word says stop.', show: { kind: 'letters', text: 's t o p' } },
         { say: 'Your turn. Say all four sounds, and then say them fast to make a word.', show: { kind: 'letters', text: 'l a m p' }, voices: [['Say all four sounds, and then say them fast to make a word.', 'tell', 'turn']] },
@@ -5509,11 +5509,11 @@ function LETTER_MODULES() { return [
     lesson: {
       paragraphs: ['Change one letter, and a word turns into a new word. Cat turns into hat when the first letter changes, map turns into mop when the middle letter changes, and bat turns into bag when the last letter changes.', 'You can add a letter too. Put c at the start of up, and it says cup. Or take a letter away. Bus with no first letter says us.', 'You do not have to start over each time. Find the letter that changed, say its new sound, and keep the rest.'],
       keyIdea: 'Change a letter, add a letter or take a letter away, and you make a new word.',
-      example: { kind: 'letters', text: 'cat   hat', caption: 'Change the first letter, and cat turns into hat.' },
+      example: { kind: 'print', text: 'cat hat', caption: 'Change the first letter, and cat turns into hat.' },
       script: [
-        { say: 'Here is a trick. Change just one letter, and a word turns into a new word!', show: { kind: 'letters', text: 'cat   hat' } },
+        { say: 'Here is a trick. Change just one letter, and a word turns into a new word!', show: { kind: 'print', text: 'cat hat' } },
         { say: 'This word says cat. Change the letter c to the letter h. Which picture is the new word, the bat or the hat? Huh, the apple sound, tuh. Hat!', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'c a t' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'hat' }] } } },
-        { say: 'You don\'t have to start over. Only the first sound changed, and the rest of the word stayed the same.', show: { kind: 'letters', text: 'cat   hat' } },
+        { say: 'You don\'t have to start over. Only the first sound changed, and the rest of the word stayed the same.', show: { kind: 'print', text: 'cat hat' } },
         { say: 'Fan, van, can and pan work the same way. Only the first letter changes.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'fan' }, { kind: 'icon', name: 'van' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'can' }, { kind: 'icon', name: 'pan' }] } } },
         { say: 'Pig and wig change at the start, and so do dog and log.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'icon', name: 'wig' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'log' }] } } },
         { say: 'Hen turns into pen, and bug turns into rug, when the first letter changes.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'hen' }, { kind: 'icon', name: 'pen' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'rug' }] } } },
@@ -5904,7 +5904,7 @@ function LETTER_MODULES() { return [
         { say: 'When you read, you turn letters into sounds. When you spell, you take your pencil and go the other way, and turn sounds into letters!', show: { kind: 'icon', name: 'pencil' } },
         { say: 'Let\'s spell sun. Say it slowly. Sss, the umbrella sound, nnn. Now write a letter for each sound, s, u, n.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' } } },
         { say: 'Listen to this word. Frog. How many letters do we need to write it? Put up a finger for each sound. Fff, rrr, the octopus sound, guh. We need four letters.', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'letters', text: 'f r o g' } } },
-        { say: 'Up has just two sounds, so it needs two letters. Cat has three.', show: { kind: 'letters', text: 'up   cat' } },
+        { say: 'Up has just two sounds, so it needs two letters. Cat has three.', show: { kind: 'print', text: 'up cat' } },
         { say: 'The order counts. We have the letters e, n and t. Put them in order to spell net. Which one spells it? The bottom one, because net starts with nnn and ends with tuh.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'net' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'ten' }, b: { kind: 'print', text: 'net' } } } },
         { say: 'Magnus is writing clip. He has the letters c and l so far. Which letter does he write next? Cuh, lll, the igloo sound. He writes the letter i.', show: { kind: 'pair', a: { kind: 'icon', name: 'clip' }, b: { kind: 'letters', text: 'c l' } } },
         { say: 'Some sounds can be written more than one way. Cat and king both start with cuh, but cat starts with the letter c, and king starts with the letter k.', show: { kind: 'print', text: 'cat king' } },
@@ -59193,6 +59193,8 @@ const qr9OtherJobs = (rng, job) => { const [one] = shuffle(rng, Object.keys(QR9_
 const qr9JobOf = (w) => Object.keys(QR9_JOBS).find((j) => QR9_JOBS[j][2].includes(w));
 // The things on two shelves of three, each a picture the lesson draws and names, and a place's row (0 the top one) and column.
 const QR9_THINGS = ['sun', 'cup', 'hat', 'key', 'ball', 'book', 'apple', 'feather', 'spoon'];
+// Its answers stand in one row under it (sideBySide, pass QR's screen read): one under another, Check answer stood 100 pixels under a 375 by
+// 667 phone's fold.
 const qr9Grid = (g) => { const row = (l) => ({ kind: 'row', items: l.map((name) => ({ kind: 'icon', name })) }); return { kind: 'pair', stack: true, a: row(g.slice(0, 3)), b: row(g.slice(3)) }; };
 const QR9_MOVES = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
 const qr9Go = (k, d) => { const r = Math.floor(k / 3) + QR9_MOVES[d][0]; const c = (k % 3) + QR9_MOVES[d][1]; return r < 0 || r > 1 || c < 0 || c > 2 ? null : r * 3 + c; };
@@ -59231,14 +59233,14 @@ Object.assign(GENERATORS, {
     const near = ask === 'between' ? [(k + 3) % 6, (k + 3) % 6 + pick(rng, [-1, 1])] : [pick(rng, [by - 1, by + 1].filter((i) => Math.floor(i / 3) === Math.floor(by / 3))), pick(rng, [k - 1, k + 1].filter((i) => Math.floor(i / 3) === Math.floor(k / 3)))];
     const why = (i) => (ask === 'between' ? `is in the other row, so it is not between the ${l} and the ${r}.` : Math.floor(i / 3) === Math.floor(by / 3) ? `is in the same row as the ${g[by]}, so it is beside it, not ${ask} it.` : `is ${ask === 'above' ? 'up' : 'down'} in the other row, but it is not right ${ask} the ${g[by]}.`);
     return { type: 'choice', story: 'Look at the two rows.', prompt: ask === 'between' ? `Which one is between the ${l} and the ${r}?` : `Which one is right ${ask} the ${g[by]}?`, choices: shuffle(rng, [k, ...near]).map((i) => `icon:${g[i]}`), answer: `icon:${g[k]}`, aboutWords: [`${ask} ${g[k]}`],
-      explain: ask === 'between' ? `The ${g[k]} is between the ${l} and the ${r}, in the middle of the two.` : `The ${g[k]} is right ${ask} the ${g[by]}.`, visual: qr9Grid(g), explainVisual: null, whyNot: Object.fromEntries(near.map((i) => [`icon:${g[i]}`, { name: `The ${g[i]}`, why: why(i) }])), alsoRight: [] };
+      explain: ask === 'between' ? `The ${g[k]} is between the ${l} and the ${r}, in the middle of the two.` : `The ${g[k]} is right ${ask} the ${g[by]}.`, visual: qr9Grid(g), explainVisual: null, whyNot: Object.fromEntries(near.map((i) => [`icon:${g[i]}`, { name: `The ${g[i]}`, why: why(i) }])), alsoRight: [], sideBySide: true };
   },
   // Two directions followed on the same two rows, one after the other: the thing they lead to, among where one direction alone would lead.
   'qr9-job-move': (rng) => {
     const g = shuffle(rng, QR9_THINGS).slice(0, 6); const from = randInt(rng, 0, 5); const v = from < 3 ? 'down' : 'up'; const side = pick(rng, ['left', 'right'].filter((d) => qr9Go(from, d) !== null)); const [a, b] = shuffle(rng, [v, side]); const one = qr9Go(from, a); const two = qr9Go(from, b); const end = qr9Go(one, b);
     return { type: 'choice', story: `Put your finger on the ${g[from]}. Go ${a} one, and then go ${b} one.`, prompt: 'Where do you land?', choices: shuffle(rng, [end, one, two]).map((i) => `icon:${g[i]}`), answer: `icon:${g[end]}`, aboutWords: [`from ${g[from]}`],
       explain: `From the ${g[from]}, go ${a} one to the ${g[one]}, and then ${b} one to the ${g[end]}.`, visual: qr9Grid(g), explainVisual: null,
-      whyNot: { [`icon:${g[one]}`]: { name: `The ${g[one]}`, why: `is where you land when you go ${a} one, and you still have to go ${b}.` }, [`icon:${g[two]}`]: { name: `The ${g[two]}`, why: `is ${b} one from the ${g[from]}, but you have to go ${a} one, too.` } }, alsoRight: [] };
+      whyNot: { [`icon:${g[one]}`]: { name: `The ${g[one]}`, why: `is where you land when you go ${a} one, and you still have to go ${b}.` }, [`icon:${g[two]}`]: { name: `The ${g[two]}`, why: `is ${b} one from the ${g[from]}, but you have to go ${a} one, too.` } }, alsoRight: [], sideBySide: true };
   },
   // Three things somebody did, told out of order with before and after: what came first, in the middle or last.
   'qr9-job-when': (rng) => {
@@ -59476,8 +59478,11 @@ const CVC_WORDS = ['cat', 'dog', 'sun', 'hat', 'pig', 'bed', 'cup', 'map', 'net'
 // the way it sounds, one letter for one sound, so a letter's sound, the run of a word's sounds and what sets two words apart are all worked
 // out from the spelling. No word ends in x, which says two sounds.
 const QR5_PICS = new Set(['cat', 'frog']);   // the two drawn as sign-in animals; every other word is an icon
-const qr5Show = (w) => ({ kind: QR5_PICS.has(w) ? 'pic' : 'icon', name: w });
-const qr5Tok = (w) => `${QR5_PICS.has(w) ? 'pic' : 'icon'}:${w}`;
+// The belt is the one worn round a waist (belt~waist, pass QR's screen read): the plain belt is the car's, a gray strap over a seat, and a child
+// asked to read belt saw a blue box.
+const qr5Drawn = (w) => (w === 'belt' ? 'belt~waist' : w);
+const qr5Show = (w) => ({ kind: QR5_PICS.has(w) ? 'pic' : 'icon', name: qr5Drawn(w) });
+const qr5Tok = (w) => `${QR5_PICS.has(w) ? 'pic' : 'icon'}:${qr5Drawn(w)}`;
 const qr5Spaced = (w) => ({ kind: 'letters', text: w.split('').join(' ') });
 const QR5_VOWEL = /[aeiou]/;
 // A letter's sound in words a voice can say: a consonant as its sound, a vowel by the word it starts (the apple sound).
@@ -59597,8 +59602,8 @@ const QR8_VOWEL = /[aeiou]/;
 const qr8Print = (t) => `print:${t}`;
 // The things drawn as sign-in animals; every other drawn word is an icon.
 const QR8_PICS = new Set(['bee', 'cat', 'duck', 'fox', 'frog', 'owl', 'turtle', 'whale']);
-const qr8Show = (w) => ({ kind: QR8_PICS.has(w) ? 'pic' : 'icon', name: w });
-const qr8Tok = (w) => `${QR8_PICS.has(w) ? 'pic' : 'icon'}:${w}`;
+const qr8Show = (w) => ({ kind: QR8_PICS.has(w) ? 'pic' : 'icon', name: qr5Drawn(w) });
+const qr8Tok = (w) => `${QR8_PICS.has(w) ? 'pic' : 'icon'}:${qr5Drawn(w)}`;
 // "the letters c, l and i", or "the letter c" when there is one.
 const qr8Letters = (cs) => (cs.length === 1 ? `the letter ${cs[0]}` : `the letters ${cs.slice(0, -1).join(', ')} and ${cs[cs.length - 1]}`);
 
@@ -59792,7 +59797,7 @@ Object.assign(GENERATORS, {
     const x = pick(rng, inside); const out = shuffle(rng, QR8_WORDS.filter((w) => qr8At(w) < qr8At(a) || qr8At(w) > qr8At(b))); const wrong = [out[0], out.find((w) => w[0] !== out[0][0])]; const shown = shuffle(rng, [x, ...wrong]);
     return { type: 'choice', story: `Here are two pictures. ${ncNames([a, b])} Now listen to these three. ${ncNames(shown)}`, keyStory: `Here are two pictures. ${ncNames([a, b])}`, printedStory: 'Look at the two pictures, and listen to the names.', prompt: `Which one goes between ${a} and ${b} in the dictionary?`, printed: 'Which one goes between them in the dictionary?', choices: shown.map(qr8Tok), answer: qr8Tok(x), aboutWords: [x],
       explain: `${[a, x, b].map((w) => w[0].toUpperCase()).join(', ')}. That is ABC order, so the ${x} goes between them.`, visual: { kind: 'pair', a: qr8Show(a), b: qr8Show(b) }, explainVisual: { kind: 'row', items: [a, x, b].map(qr8Show) },
-      whyNot: Object.fromEntries(wrong.map((w) => [qr8Tok(w), { name: `The ${w}`, why: qr8At(w) < qr8At(a) ? `starts with the letter ${w[0]}, and that comes before ${a[0].toUpperCase()}.` : `starts with the letter ${w[0]}, and that comes after ${b[0].toUpperCase()}.` }])), alsoRight: [] };
+      whyNot: Object.fromEntries(wrong.map((w) => [qr8Tok(w), { name: `The ${w}`, why: qr8At(w) < qr8At(a) ? `starts with the letter ${w[0]}, and that comes before ${a[0].toUpperCase()}.` : `starts with the letter ${w[0]}, and that comes after ${b[0].toUpperCase()}.` }])), alsoRight: [], sideBySide: true };
   },
   'qr8-dict-help': (rng) => {
     const yes = rng() < 0.5; const [what, answer, fact] = pick(rng, QR8_HELP.filter((r) => (r[1] === 'Yes') === yes));
@@ -61118,7 +61123,7 @@ Object.assign(GENERATORS, {
   'sk-same-start': (rng) => {
     const s = pick(rng, Object.keys(QR3_START)); const [a, b, c] = shuffle(rng, QR3_START[s]); const others = qr3Far(rng, Object.keys(QR3_START), 2, [s]).map((x) => [pick(rng, QR3_START[x]), x]);
     const choices = shuffle(rng, [c, ...others.map((o) => o[0])]); const [wa, wb, wc] = [a, b, c].map(qr3Word);
-    return { type: 'choice', story: `Listen. ${qr3Said([wa, wb])} They start the same way.`, printedStory: 'Listen to the two words. They start the same way.', prompt: `Which one starts the same way too? ${qr3Or(choices.map(qr3Word))}`, printed: 'Which one starts the same way too?', choices, answer: c,
+    return { type: 'choice', story: `Listen. ${qr3Said([wa, wb])} They start the same way.`, printedStory: 'These two words start the same way.', prompt: `Which one starts the same way too? ${qr3Or(choices.map(qr3Word))}`, printed: 'Which one starts the same way too?', choices, answer: c,
       explain: `${qr3List([wa, wb, wc])} all start with ${s}.`, visual: { kind: 'row', items: [a, b].map((t) => ({ ...qr3Show(t), size: 72 })) }, explainVisual: null,
       whyNot: Object.fromEntries(others.map(([t, x]) => [t, { name: `The ${qr3Word(t)}`, why: `starts with ${x}, and ${wa} and ${wb} do not.` }])), alsoRight: [], ...qr3Keys([wa, wb, wc], others.map(([t]) => qr3Word(t))) };
   },

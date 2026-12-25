@@ -203,7 +203,7 @@ export const BY_DESIGN = {
   // the fourth, pk3-magic-word, changed instead: its lesson says when each word is said, so every question now sets please against
   // thank you and no choice leans (50.9).
   'pk-turn-choice': { habit: 'sameChoice', share: 0.789, best: 'Take turns', why: 'each of its seven questions offers one of the lesson\'s two kind things to do when two friends want one thing (take turns, or share it) beside an unkind one, and neither is ever a wrong choice, since the lesson says either can be kind; Take turns answers four, so 78.6 by arithmetic' },
-  'ck-good-choice': { habit: 'sameChoice', share: 0.681, why: 'each of its three questions offers the lessons\' good choice for its moment (help pick up the crayons, listen, throw away the wrapper) beside one that is not; three rows, 66.7 by arithmetic' },
+  'ck-good-choice': { habit: 'sameChoice', share: 0.675, why: 'each of its three questions offers the lessons\' good choice for its moment (help pick up the crayons, listen, throw away the wrapper) beside one that is not; three rows, 66.7 by arithmetic' },
   'pk-while-waiting': { habit: 'sameChoice', share: 0.673, why: 'each question offers one of the lesson\'s three ways to wait for a turn (a slow breath, counting to ten, cheering for your friend) beside one that is not calm or kind; three answers, 66.7 by arithmetic' },
   // Pass OA's fix round (fix engineer FA, round one's lesson reads LF SC3 and LO SC14): four of the Self-Concept lessons' rule banks,
   // judged by the lesson brief once their mirrored rows were in, each at its worst group read at the tool's defaults (seeds 1 to 2,000

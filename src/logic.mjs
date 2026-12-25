@@ -1906,6 +1906,9 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   // Since pass OD (engineer E2) Draw and write about a story's letter for a word's first sound beside a drawing (68), a letters bank
   // that prints the word with no voice, so its card says the whole question, as Write it by its sounds' first letter's does.
   'p4-daws-letter',
+  // Since pass QR (engineer L1) kindergarten's four letters banks asked by ear (72): the letter named in Letter names, the letters said with
+  // one skipped, and the small letter named in Big and small letters and in Small letters that look alike. Each card says the whole question.
+  'r-tap-letter', 'r-skip-letter', 'bs-tap', 'bm-tap',
   ...GROWN_UP_CARD_OTHER]);
 // The letters questions waiting on Mikey's word. Pass NG's eight letter-name kinds waited here on Q96 until his answer in pass NH
 // ("Q96 - A") moved them to the card's list; the rules test holds every letters bank of a read-aloud course to the card's list or this
@@ -4876,44 +4879,104 @@ export function subjectsForGrade(grade) {
 // Kindergarten reading: letter names, order, and big/small letters. No pictures
 // of objects are needed, so everything stays computable and license-free.
 function LETTER_MODULES() { return [
+  // The first three Letters lessons, rebuilt in pass QR (engineer L1, from reader KRA's review of the course). In plain terms: Letter names
+  // is about the order, so a child who knows one letter can find its neighbors; Big and small letters teaches the two shapes of A, F, G,
+  // H, M and N by the parts that tell each small letter from its neighbors; and Small letters that look alike teaches b, d, p and q, four
+  // letters made of one circle and one line, with j and l. Every letter a question asks for is said on a line first, each way of asking
+  // is asked once on a line in its bank's words, and each lesson ends with a turn in a real book. Their banks and tables are the qr1 block.
   {
     id: 'letter-names',
     order: 1,
     title: 'Letter names',
     tagline: 'A, B, C',
     lesson: {
-      paragraphs: ['Every letter has a name. There are 26 letters, and they always go in the same order: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y and Z.', 'Because the order never changes, you can tell which letter comes after another, or before it. A word is letters in a row, and its first letter comes first.'],
-      keyIdea: 'Letters have names and an order that never changes.',
+      paragraphs: ['Every letter has a name. There are 26 letters, and they always go in the same order: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y and Z.', 'Because the order never changes, you can tell which letter comes after another, or just before it. If you are not sure, start at a letter you know and say the letters until you get there.', 'A word is letters in a row. Its first letter is at the start, and its last letter is at the end.'],
+      keyIdea: 'Letters have names and an order that never changes, so one letter you know helps you find the next.',
       example: { kind: 'letters', text: 'A B C D E', caption: 'A, B, C, D, E.' },
       script: [
         { say: 'Every letter has a name. This is A, this is B, and this is C.', show: { kind: 'letters', text: 'A B C' } },
         { say: 'There are 26 letters, always in the same order. A, B, C, D, E, F, G, H, I, J, K, L, M.', show: { kind: 'letters', text: 'A B C D E F G H I J K L M' } },
         { say: 'N, O, P, Q, R, S, T, U, V, W, X, Y and Z. That is the whole alphabet.', show: { kind: 'letters', text: 'N O P Q R S T U V W X Y Z' } },
-        { say: 'The order never changes, so you can tell what comes next. R comes after Q, and S comes after R.', show: { kind: 'letters', text: 'Q R S' } },
-        { say: 'A word is letters in a row. Jam has three letters, and it starts with J.', show: { kind: 'letters', text: 'JAM' } },
+        { say: 'Your turn. Say the letters with a grown-up, from A all the way to Z.', show: { kind: 'letters', text: 'A   Z' }, voices: [['Say the letters with a grown-up, from A all the way to Z.', 'tell', 'turn']] },
+        { say: 'The order never changes, so you can tell what comes next. What letter comes after Q? R does, because R is the very next one.', show: { kind: 'letters', text: 'Q R' } },
+        { say: 'You can go back a step, too. What letter comes just before N? M does, because you say M and then N.', show: { kind: 'letters', text: 'M N' } },
+        // The way to find a letter one is not sure of, which every order bank's reasons send the child back to.
+        { say: 'If you are not sure, start at a letter you know. To find what comes after T, say Q, R, S, T, and the next one is U.', show: { kind: 'letters', text: 'Q R S T U' } },
+        { say: 'Keiko says some letters. A, B, D, E. Which letter did she skip? She skipped C, which goes between B and D.', show: { kind: 'letters', text: 'A B C D E' } },
+        { say: 'Can you find a letter when you hear its name? Tap the letter W. Here it is, beside H and R.', show: { kind: 'letters', text: 'H R W', highlight: 'W' } },
+        { say: 'A word is letters in a row. Jam starts with J, so J is the first letter of this word.', show: { kind: 'letters', text: 'JAM', highlight: 'first' } },
+        { say: 'The last letter of jam is M, because M is at the end of this word.', show: { kind: 'letters', text: 'JAM', highlight: 'M' } },
+        { say: 'How many letters are in this word? Touch each one and count. F, I, S, H. That is four letters, and the word is fish.', show: { kind: 'letters', text: 'FISH' } },
+        { say: 'Some words are short, and some are longer. Go has two letters, jam has three letters, and apple has five letters.', show: { kind: 'letters', text: 'GO JAM APPLE' } },
+        { say: 'Your turn. Find a word in a book with a grown-up, and say the name of each letter in it.', show: { kind: 'icon', name: 'book~cover' }, voices: [['Find a word in a book with a grown-up, and say the name of each letter in it.', 'tell', 'turn']] },
       ],
     },
-    sources: ['Aligned with Common Core RF.K.1.d (recognize and name all upper- and lowercase letters of the alphabet) and Texas TEKS K.2D.v (identifying all uppercase and lowercase letters).'],
-    generators: ['r-tap-letter', 'r-after', 'r-before', 'r-first-letter', 'r-count-letters'],
+    sources: ['Aligned with Texas TEKS K.2D.v in part (19 TAC §110.2, Adopted 2017: identifying all uppercase and lowercase letters; this lesson teaches the 26 uppercase letters by name and in order, and leaves the lowercase letters to Big and small letters and Small letters that look alike) and Common Core RF.K.1.d in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing the uppercase letters, and leaves out the lowercase letters and the child saying the names).'],
+    generators: ['r-tap-letter', 'r-after', 'r-before', 'r-skip-letter', 'r-first-letter', 'r-count-letters'],
   },
   {
     id: 'big-and-small-letters',
     order: 2,
     title: 'Big and small letters',
-    tagline: 'B and b',
+    tagline: 'A and a, G and g',
     lesson: {
-      paragraphs: ['Every letter has a big shape and a small shape. Big B and small b are the same letter, with the same name.', 'Every one of the 26 letters, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y and Z, has both shapes. Some pairs look almost alike, like C and c, and some look very different, like A and a. Big letters start names and sentences, and small letters are most of what we read.'],
-      keyIdea: 'Big and small are the same letter, with the same name.',
-      example: { kind: 'letters', text: 'B b   D d   G g', caption: 'Big B and small b. Big D and small d. Big G and small g.' },
+      paragraphs: ['Every letter has a big shape and a small shape. Big M and small m are the same letter, with the same name.', 'Look at the parts of a small letter to tell which one it is. Small m has two humps, small n has just one, and small h has a tall line and one hump. Small a has a round part and a line on its right side. Small g has a tail that hangs down, and small f is tall, with a curl at its top.', 'A word can be written in big letters or in small letters, and it is still the same word. Big letters start names and sentences, and most of the letters we read are small.'],
+      keyIdea: 'Big and small are the same letter, with the same name. The parts of a small letter tell you which one it is.',
+      example: { kind: 'letters', text: 'A a   G g   H h', caption: 'Big A and small a. Big G and small g. Big H and small h.' },
       script: [
-        { say: 'Every letter has two shapes, a big one and a small one. Here is big B and small b.', show: { kind: 'letters', text: 'B b' } },
-        { say: 'Some pairs look almost alike, like big C and small c, or big O and small o.', show: { kind: 'letters', text: 'C c   O o' } },
-        { say: 'Some pairs look very different, like big A and small a, or big G and small g. They are still the same letter, with the same name.', show: { kind: 'letters', text: 'A a   G g' } },
-        { say: 'Big letters start names, like the M in Mia. Small letters are most of the letters we read.', show: { kind: 'letters', text: 'Mia' } },
+        { say: 'Every letter has a big shape and a small shape, and both have the same name. Here is big M and small m. Small m has two humps.', show: { kind: 'letters', text: 'M   m' } },
+        { say: 'Here is big N and small n. Small n has just one hump.', show: { kind: 'letters', text: 'N   n' } },
+        { say: 'Here is big H and small h. Small h has a tall line and one hump.', show: { kind: 'letters', text: 'H   h' } },
+        { say: 'Some small letters look very different from their big ones. Here is big A and small a. Small a has a round part and a line on its right side.', show: { kind: 'letters', text: 'A   a' } },
+        // The printed a beside the a a child traces (KRA's S5): the font's has a roof, and TRACE_LETTERS draws a circle and a line.
+        { say: 'In books, small a often has a little roof. When we write it, we make a circle and a short line. Both are small a.', show: { kind: 'pair', a: { kind: 'letters', text: 'a' }, b: { kind: 'trace', text: 'a' } } },
+        { say: 'Here is big G and small g. Small g has a round part and a tail that hangs down.', show: { kind: 'letters', text: 'G   g' } },
+        { say: 'Here is big F and small f. Small f is tall, with a curl at its top and a short line across.', show: { kind: 'letters', text: 'F   f' } },
+        { say: 'Can you find a small letter when you hear its name? Tap small g. Here is the letter g, with its tail, beside small a and small h.', show: { kind: 'letters', text: 'a g h', highlight: 'g' } },
+        { say: 'Here is a riddle. I am short, with just one hump. Which small letter am I? I am the letter n. Small h is tall, and small m has two humps.', show: { kind: 'letters', text: 'h m n', highlight: 'n' } },
+        { say: 'Which big letter goes with this small letter? This is small a, so big A goes with it. They have the same name.', show: { kind: 'letters', text: 'a   A' } },
+        { say: 'Are these the same letter? No, because this is big H and small n. They are two different letters, with two different names.', show: { kind: 'letters', text: 'H   n' } },
+        { say: 'Here is a word in big letters. Which one is the same word in small letters? It is hat, because small h, a and t go with big H, A and T.', show: { kind: 'letters', text: 'HAT hat' } },
+        { say: 'Here is a big letter, F. Which word starts with its small letter? Look at just the first letter of each word. Fan starts with small f, and hat does not.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'F' }, b: { kind: 'letters', text: 'fan hat', highlight: 'first' } } },
+        { say: 'Big letters start names, like the M in Mia. Most of the letters we read are small.', show: { kind: 'letters', text: 'Mia', highlight: 'first' } },
+        { say: 'Your turn. Open a book with a grown-up, and find a big letter and the small letter that goes with it.', show: { kind: 'icon', name: 'book~cover' }, voices: [['Open a book with a grown-up, and find a big letter and the small letter that goes with it.', 'tell', 'turn']] },
       ],
     },
-    sources: ['Aligned with Common Core RF.K.1.d (recognize and name all upper- and lowercase letters of the alphabet) and Texas TEKS K.2D.v (identifying all uppercase and lowercase letters).'],
-    generators: ['r-match-small', 'r-match-big', 'r-tap-letter', 'r-first-letter', 'r-count-letters'],
+    sources: ['Aligned with Texas TEKS K.2D.v in part (19 TAC §110.2, Adopted 2017: identifying all uppercase and lowercase letters; this lesson teaches lowercase a, f, g, h, m and n beside their uppercase letters, and leaves lowercase b, d, j, l, p and q to Small letters that look alike and the other lowercase letters to the pre-K 4 lessons that teach them) and Common Core RF.K.1.d in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing those six in both sizes, and leaves out the other letters and the child saying the names).'],
+    generators: ['bs-tap', 'bs-riddle', 'bs-big', 'bs-same', 'bs-same-word', 'bs-word-start'],
+  },
+  {
+    id: 'big-and-small-more',
+    order: 3,
+    title: 'Small letters that look alike',
+    tagline: 'b, d, p and q',
+    requires: ['big-and-small-letters'],
+    lesson: {
+      paragraphs: ['Four small letters are made of a circle and a line. They are b, d, p and q, and where the line goes tells you which one it is.', 'Small b has a tall line, and then a circle. Small d has a circle, and then a tall line. Small p has a line that hangs down, and then a circle. Small q has a circle, and then a line that hangs down.', 'A cup is still a cup when it faces the other way, but a letter is not. When small b faces the other way, it is a different letter, small d. Small l is one tall line, and small j hangs down and curls, with a dot on top.'],
+      keyIdea: 'Which way a letter faces matters. Look at where the line is to tell b, d, p and q apart.',
+      example: { kind: 'letters', text: 'b   d   p   q', caption: 'Small b, small d, small p and small q.' },
+      script: [
+        { say: 'Four small letters are made of a circle and a line. They are b, d, p and q. Where the line goes tells you which one it is.', show: { kind: 'letters', text: 'b   d   p   q' } },
+        { say: 'Here is big B and small b. Small b has a tall line, and then a circle.', show: { kind: 'letters', text: 'B   b' } },
+        { say: 'Here is big D and small d. Small d has a circle, and then a tall line.', show: { kind: 'letters', text: 'D   d' } },
+        { say: 'Here is big P and small p. Small p has a line that hangs down, and then a circle.', show: { kind: 'letters', text: 'P   p' } },
+        { say: 'Here is big Q and small q. Small q has a circle, and then a line that hangs down.', show: { kind: 'letters', text: 'Q   q' } },
+        // The lesson's new idea: a thing keeps its name whichever way it faces, and a letter does not.
+        { say: 'Turn a cup to face the other way, and it is still a cup. Letters are not like that. When small b faces the other way, it is a different letter, small d.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cup' }, b: { kind: 'letters', text: 'b   d' } } },
+        { say: 'The word bed can help you. It starts with b and ends with d, and it looks a little like a bed, with a post at each end.', show: { kind: 'pair', a: { kind: 'letters', text: 'bed' }, b: { kind: 'icon', name: 'bed' } } },
+        { say: 'Here is big L and small l. Small l is one tall line.', show: { kind: 'letters', text: 'L   l' } },
+        { say: 'Here is big J and small j. Small j hangs down and curls, with a dot on top.', show: { kind: 'letters', text: 'J   j' } },
+        { say: 'Can you find a small letter when you hear its name? Tap small j. Here is the letter j, with its dot on top, beside small l and small q.', show: { kind: 'letters', text: 'j l q', highlight: 'j' } },
+        { say: 'Here is a riddle. I have a circle, and then a line that hangs down. Which small letter am I? I am the letter q. Small p has its line first, and small d has a tall line.', show: { kind: 'letters', text: 'd p q', highlight: 'q' } },
+        { say: 'Which big letter goes with this small letter? This is small d, so big D goes with it. They have the same name.', show: { kind: 'letters', text: 'd   D' } },
+        { say: 'Are these the same letter? No, because this is big B and small d. They are two different letters, with two different names.', show: { kind: 'letters', text: 'B   d' } },
+        { say: 'Here is a word in big letters. Which one is the same word in small letters? It is dog, because it starts with small d. Bog starts with small b.', show: { kind: 'letters', text: 'DOG dog bog' } },
+        { say: 'Here is a big letter, P. Which word starts with its small letter? Look at just the first letter of each word. Pig starts with small p, and big does not.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'P' }, b: { kind: 'letters', text: 'pig big', highlight: 'first' } } },
+        { say: 'Your turn. Find a small b or a small d in a book with a grown-up. Is its line before its circle, or after it?', show: { kind: 'icon', name: 'book~cover' }, voices: [['Is its line before its circle, or after it?', 'ask', 'turn']] },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2D.v in part (19 TAC §110.2, Adopted 2017: identifying all uppercase and lowercase letters; this lesson teaches lowercase b, d, j, l, p and q beside their uppercase letters, and leaves lowercase a, f, g, h, m and n to Big and small letters and the other lowercase letters to the pre-K 4 lessons that teach them) and Common Core RF.K.1.d in part (recognize and name all upper- and lowercase letters of the alphabet; this lesson teaches recognizing those six in both sizes, and leaves out the other letters and the child saying the names).'],
+    generators: ['bm-tap', 'bm-riddle', 'bm-big', 'bm-same', 'bm-same-word', 'bm-word-start'],
   },
   {
     id: 'letter-sounds',
@@ -57678,39 +57741,13 @@ const RHYME_FAMILIES = [
   ['pig', 'wig', 'dig', 'big'], ['hen', 'pen', 'ten', 'men'], ['cup', 'pup', 'up'],
   ['bed', 'red', 'fed'], ['top', 'hop', 'mop', 'pop'],
 ];
-const SHORT_WORDS = ['CAT', 'DOG', 'SUN', 'BED', 'PIG', 'HAT', 'CUP', 'MAP', 'BUS', 'FOX', 'JAM', 'LEG', 'NET', 'RUG', 'WEB'];
 function otherLetters(rng, howMany, exclude) {
   const out = [];
   let guard = 0;
   while (out.length < howMany && guard++ < 100) { const L = ALPHABET[randInt(rng, 0, 25)]; if (L !== exclude && !out.includes(L)) out.push(L); }
   return out;
 }
-// Three wrong letters for a big and small match, never L beside I or I beside L: a big I and a small l look the same (pass PP).
-const lettersApart = (rng, letter) => otherLetters(rng, 4, letter).filter((x) => !(['I', 'L'].includes(letter) && ['I', 'L'].includes(x))).slice(0, 3);
 Object.assign(GENERATORS, {
-  'r-tap-letter': (rng) => {
-    const L = ALPHABET[randInt(rng, 0, 25)];
-    return { type: 'choice', story: null, prompt: `Tap the letter ${L}.`, choices: shuffle(rng, [L, ...otherLetters(rng, 3, L)]), answer: L,
-      explain: L === 'A' ? 'This is A, the first letter of the alphabet.' : `This is ${L}. It comes right after ${ALPHABET[ALPHABET.indexOf(L) - 1]}.`, visual: null, explainVisual: null };
-  },
-  'r-after': (rng) => {
-    const i = randInt(rng, 0, 24);
-    const L = ALPHABET[i]; const next = ALPHABET[i + 1];
-    return { type: 'choice', story: null, prompt: `What letter comes after ${L}?`, choices: shuffle(rng, [next, ...otherLetters(rng, 3, next).filter((x) => x !== L).slice(0, 3)]), answer: next,
-      explain: `${L}, then ${next}. ${next} comes after ${L}.`, visual: { kind: 'letters', text: ALPHABET.slice(Math.max(0, i - 2), i + 1).split('').join(' ') + ' ?' }, explainVisual: null };
-  },
-  'r-before': (rng) => {
-    const i = randInt(rng, 1, 25);
-    const L = ALPHABET[i]; const prev = ALPHABET[i - 1];
-    return { type: 'choice', story: null, prompt: `What letter comes before ${L}?`, choices: shuffle(rng, [prev, ...otherLetters(rng, 3, prev).filter((x) => x !== L).slice(0, 3)]), answer: prev,
-      explain: `${prev}, then ${L}. ${prev} comes before ${L}.`, visual: { kind: 'letters', text: '? ' + ALPHABET.slice(i, Math.min(26, i + 3)).split('').join(' ') }, explainVisual: null };
-  },
-  'r-first-letter': (rng) => {
-    const word = pick(rng, SHORT_WORDS);
-    const L = word[0];
-    return { type: 'choice', story: `Look at the word ${word}.`, prompt: 'Tap the first letter of this word.', choices: shuffle(rng, [L, ...otherLetters(rng, 3, L)]), answer: L,
-      explain: `${word} starts with ${L}.`, visual: { kind: 'letters', text: word }, explainVisual: null };
-  },
   // Letter sounds. Each word starts with a plain consonant sound a child can hear.
   // The sound words below are spoken; the letter is what the child taps.
   'rs-word-starts': (rng) => {
@@ -57784,23 +57821,210 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: `${capFirst(a)}, ${b}, ${odd}.`, prompt: 'Which two rhyme?', choices: shuffle(rng, [pair, wrong1, wrong2]), answer: pair,
       explain: `${capFirst(a)} and ${b} both end with ${rimeOf(a)}, so they rhyme.`, visual: null, explainVisual: null };
   },
+});
+
+// ---------- Pass QR, engineer L1 (qr1): kindergarten's letter names, and big and small letters ----------
+// In plain terms: the question banks of the first three Letters lessons. Letter names asks for a letter by ear, for the letter after or
+// just before another, for the one letter somebody skipped, for the first or last letter of a printed word, and for how many letters a
+// word has. The other two lessons share one maker (qr1CaseBanks) and ask six kinds about six small letters each: the letter named, a
+// riddle about its parts, its big letter, whether a big and a small letter are the same one, a whole word in both sizes, and the word
+// that starts with it. Three rules hold for all of them:
+//   - a question about a name is heard, and prints no letter it asks for; a question about print is silent, and never says what it shows;
+//   - every wrong tap has a reason, worked out from the letter or the word tapped against this very question, 18 words at most, and it
+//     never names the answer (a letter is said as the letter A, since a voice reads A alone at a sentence's start as the little word);
+//   - in a kind that names or shows a letter, each letter of the lesson is the right one as often as it stands on the screen allows, so
+//     no letter is a good guess by itself.
+// The letters whose names sound alike, set by set: two of a set are never side by side where a letter is asked by its name (EARMARKS A138).
+const QR1_ALIKE = ['BCDEGPTVZ', 'AHJK', 'IY', 'QUW', 'MN', 'FSX'];
+const qr1Alike = (x, y) => QR1_ALIKE.some((set) => set.includes(x.toUpperCase()) && set.includes(y.toUpperCase()));
+// The next-door pairs of a run of letters, PQ and QR of PQR. A question that says or shows a pair says it as a key (saysFirstOf), and one
+// that asks for a pair asks with it (asksFirstOf), so no card of a round tells the answer of a later one (buildAttempt's aboutEcho).
+const qr1Doors = (run) => run.slice(1).split('').map((x, i) => run[i] + x);
+// Some letters near the place `at` in the alphabet, a few before it and a few after it, none of them in skip, so a wrong letter can come
+// too soon as well as too late, and the earliest letter on the screen is no better a guess than the latest.
+function qr1Near(rng, at, skip, howMany) {
+  const early = ALPHABET.slice(0, at).split('').reverse().filter((x) => !skip.includes(x)).slice(0, 3);
+  const late = ALPHABET.slice(at + 1).split('').filter((x) => !skip.includes(x)).slice(0, 3);
+  const k = randInt(rng, Math.max(0, howMany - late.length), Math.min(howMany, early.length));
+  return [...shuffle(rng, early).slice(0, k), ...shuffle(rng, late).slice(0, howMany - k)];
+}
+// Words shown in big letters for their first or last letter, no letter twice in one, and words to count, five of each length.
+const QR1_ENDS = ['FOX', 'JAM', 'WEB', 'MAP', 'HAT', 'CUP', 'LEG', 'NET', 'SUN', 'BED', 'PIG', 'DOG', 'BUS', 'CAT', 'RUG', 'VAN', 'LAMP', 'NEST', 'MILK', 'HAND'];
+const QR1_COUNTS = { 2: ['UP', 'GO', 'ME', 'WE', 'NO'], 3: ['HEN', 'BOX', 'KEY', 'TOY', 'RED'], 4: ['FISH', 'DUCK', 'FROG', 'MOON', 'BIRD'], 5: ['APPLE', 'TIGER', 'ZEBRA', 'HOUSE', 'TRAIN'] };
+Object.assign(GENERATORS, {
+  // The letter named, among three whose names sound nothing like it.
+  'r-tap-letter': (rng) => {
+    const L = ALPHABET[randInt(rng, 0, 25)]; const before = ALPHABET[ALPHABET.indexOf(L) - 1];
+    const others = shuffle(rng, ALPHABET.split('').filter((x) => x !== L && !qr1Alike(x, L))).slice(0, 3);
+    return { type: 'choice', story: null, prompt: `Tap the letter ${L}.`, printed: 'Tap the letter you hear.', choices: shuffle(rng, [L, ...others]), answer: L,
+      explain: before ? `This is ${L}. It comes right after ${before}.` : 'This is A, the first letter of the alphabet.', visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((x) => [x, { name: 'That', why: `is the letter ${x}.` }])), alsoRight: [], aboutWords: [`letter ${L}`], saysFirstOf: before ? [before + L] : [] };
+  },
+  // The letter after one shown with the letters that lead up to it.
+  'r-after': (rng) => {
+    const i = randInt(rng, 0, 24); const L = ALPHABET[i]; const next = ALPHABET[i + 1]; const run = ALPHABET.slice(Math.max(0, i - 2), i + 1);
+    const others = qr1Near(rng, i + 1, run, 3);
+    return { type: 'choice', story: null, prompt: `What letter comes after ${L}?`, choices: shuffle(rng, [next, ...others]), answer: next,
+      explain: `${L}, then ${next}. ${next} comes after ${L}.`, visual: { kind: 'letters', text: run.split('').join(' ') + ' ?' }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((x) => [x, { name: `The letter ${x}`, why: x > next ? `comes later. Say the letters up to ${L}, and stop at the very next one.` : `comes before ${L}. After means the very next letter you say.` }])),
+      alsoRight: [], aboutWords: [`letter ${next}`], asksFirstOf: [L + next], saysFirstOf: qr1Doors(run + next) };
+  },
+  // The letter just before one shown alone, with nothing leading up to it, so the child starts at a letter he or she knows.
+  'r-before': (rng) => {
+    const i = randInt(rng, 1, 25); const L = ALPHABET[i]; const prev = ALPHABET[i - 1]; const others = qr1Near(rng, i - 1, L, 3);
+    return { type: 'choice', story: null, prompt: `What letter comes just before ${L}?`, choices: shuffle(rng, [prev, ...others]), answer: prev,
+      explain: `${prev}, then ${L}. ${prev} comes just before ${L}.`, visual: { kind: 'letters', text: `? ${L}` }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((x) => [x, { name: `The letter ${x}`, why: x > L ? `comes after ${L}. Before means the letter you say just ahead of it.` : `comes earlier. Say the letters up to ${L}, and catch the one just before it.` }])),
+      alsoRight: [], aboutWords: [`letter ${prev}`], asksFirstOf: [prev + L], saysFirstOf: [prev + L] };
+  },
+  // Five letters in order with one of the middle three left out, all heard and none printed. The wrong letters are one Keiko said and one
+  // that stands just outside the run, so neither "a letter I did not hear" nor "a letter near those" is enough alone.
+  'r-skip-letter': (rng) => {
+    const i = randInt(rng, 0, 21); const run = ALPHABET.slice(i, i + 5); const k = randInt(rng, 1, 3); const x = run[k]; const said = run.split('').filter((c) => c !== x);
+    const heard = pick(rng, said); const out = pick(rng, [ALPHABET[i - 1], ALPHABET[i + 5]].filter(Boolean));
+    return { type: 'choice', story: `Keiko says some letters. ${said.join(', ')}.`, printedStory: 'Listen to Keiko say some letters.', prompt: 'Which letter did she skip?', choices: shuffle(rng, [x, heard, out]), answer: x,
+      explain: `Keiko skipped ${x}, which goes between ${run[k - 1]} and ${run[k + 1]}.`, visual: null, explainVisual: { kind: 'letters', text: run.split('').join(' ') },
+      whyNot: { [heard]: { name: `The letter ${heard}`, why: 'is one Keiko said. Listen for the place where she jumps.' }, [out]: { name: `The letter ${out}`, why: `comes ${out < run ? 'before' : 'after'} all the letters Keiko said. Listen for a jump in the middle.` } },
+      alsoRight: [], aboutWords: [`letter ${x}`], asksFirstOf: [run[k - 1] + x, x + run[k + 1]], saysFirstOf: qr1Doors(run) };
+  },
+  // The first or the last letter of a printed word, among the word's own letters, so finding a letter that is in the word is not enough.
+  'r-first-letter': (rng) => {
+    const w = pick(rng, QR1_ENDS); const first = rng() < 0.5; const ends = [w[0], w[w.length - 1]]; const [answer, other] = first ? ends : [...ends].reverse(); const middle = pick(rng, w.slice(1, -1).split(''));
+    const look = `Look at the ${first ? 'start' : 'end'}.`;
+    return { type: 'choice', story: 'Here is a word.', prompt: `Tap the ${first ? 'first' : 'last'} letter of this word.`, choices: shuffle(rng, [answer, other, middle]), answer,
+      explain: `${answer} is the ${first ? 'first' : 'last'} letter. The word is ${w.toLowerCase()}.`, visual: { kind: 'letters', text: w }, explainVisual: null,
+      whyNot: { [other]: { name: `The letter ${other}`, why: `is at the ${first ? 'end' : 'start'} of this word. ${look}` }, [middle]: { name: `The letter ${middle}`, why: `is in the middle of this word. ${look}` } }, alsoRight: [], aboutWords: [`word ${w.toLowerCase()}`] };
+  },
+  // How many letters a printed word has, two, three, four or five, each a quarter of the time.
   'r-count-letters': (rng) => {
-    const word = pick(rng, SHORT_WORDS);
-    const n = word.length;
-    return { type: 'choice', story: `Look at the word ${word}.`, prompt: 'How many letters are in this word?', choices: shuffle(rng, ['2', '3', '4', '5']), answer: String(n),
-      explain: `${word.split('').join(', ')}. That is ${n} letters.`, visual: { kind: 'letters', text: word }, explainVisual: null };
-  },
-  'r-match-small': (rng) => {
-    const L = ALPHABET[randInt(rng, 0, 25)];
-    return { type: 'choice', story: `This is big ${L}.`, prompt: `Tap small ${L}.`, choices: shuffle(rng, [L.toLowerCase(), ...lettersApart(rng, L).map((x) => x.toLowerCase())]), answer: L.toLowerCase(),
-      explain: `Big ${L} and small ${L.toLowerCase()} are the same letter.`, visual: { kind: 'letters', text: L }, explainVisual: null };
-  },
-  'r-match-big': (rng) => {
-    const L = ALPHABET[randInt(rng, 0, 25)];
-    return { type: 'choice', story: `This is small ${L.toLowerCase()}.`, prompt: `Tap big ${L}.`, choices: shuffle(rng, [L, ...lettersApart(rng, L)]), answer: L,
-      explain: `Small ${L.toLowerCase()} and big ${L} are the same letter.`, visual: { kind: 'letters', text: L.toLowerCase() }, explainVisual: null };
+    const n = randInt(rng, 2, 5); const w = pick(rng, QR1_COUNTS[n]);
+    return { type: 'choice', story: 'Here is a word.', prompt: 'How many letters are in this word?', choices: shuffle(rng, ['2', '3', '4', '5']), answer: String(n),
+      explain: `${w.split('').join(', ')}. That is ${NUMBER_NAMES[n]} letters, and the word is ${w.toLowerCase()}.`, visual: { kind: 'letters', text: w }, explainVisual: null,
+      whyNot: Object.fromEntries([2, 3, 4, 5].filter((c) => c !== n).map((c) => [String(c), { name: capFirst(NUMBER_NAMES[c]), why: `is ${c < n ? 'not enough' : 'too many'}. Touch each letter, and say one number for each.` }])), alsoRight: [], aboutWords: [`word ${w.toLowerCase()}`] };
   },
 });
+// The two big and small lessons' letters, each with:
+//   - look: what the small letter looks like, said after its name, in its line's words;
+//   - riddle: what it says of itself; and its parts, each a thing to check (a key of has) with the riddle's own words for it, in the order
+//     a reason checks them, so a wrong letter is told by the first part it does not have;
+//   - has: what every letter of the lesson has or lacks for each of those things. A thing no reason can reach is left out.
+const QR1_A = {
+  letters: ['a', 'f', 'g', 'h', 'm', 'n'],
+  look: { a: 'has a round part and a line on its right side', f: 'is tall, with a curl at its top', g: 'has a round part and a tail that hangs down', h: 'has a tall line and one hump', m: 'has two humps', n: 'has just one hump' },
+  riddle: {
+    a: ['I am short. I have a round part and a line on its right side.', [['size', 'I am short'], ['round', 'a round part']]],
+    f: ['I am tall, with a curl at my top and a short line across.', [['size', 'I am tall'], ['curl', 'a curl at my top']]],
+    g: ['I have a round part and a tail that hangs down.', [['round', 'a round part'], ['tail', 'a tail that hangs down']]],
+    h: ['I am tall, with just one hump.', [['size', 'I am tall'], ['humps', 'just one hump']]],
+    m: ['I am short, with two humps.', [['size', 'I am short'], ['humps', 'two humps']]],
+    n: ['I am short, with just one hump.', [['size', 'I am short'], ['humps', 'just one hump']]],
+  },
+  has: {
+    a: { size: 'is short', humps: 'has no humps', round: 'has a round part', tail: 'has no tail' },
+    f: { size: 'is tall', humps: 'has no humps', round: 'has no round part', curl: 'has a curl at its top' },
+    g: { size: 'hangs down low', humps: 'has no humps', round: 'has a round part', tail: 'has a tail' },
+    h: { size: 'is tall', humps: 'has just one hump', round: 'has no round part', curl: 'has no curl at its top' },
+    m: { size: 'is short', humps: 'has two humps', round: 'has no round part' },
+    n: { size: 'is short', humps: 'has just one hump', round: 'has no round part' },
+  },
+  // Two letters each one is set against, near ones where it has them. Read down, each letter comes first once and second once, so in the
+  // same-letter kind a small letter stands in as many Nos as any other, and the small letter alone never tells a Yes from a No.
+  near: { a: ['g', 'f'], f: ['a', 'g'], g: ['f', 'a'], h: ['n', 'm'], m: ['h', 'n'], n: ['m', 'h'] },
+  // Three words that differ from one another by a letter or two, each of them asked in its turn, so no word is the right one by itself.
+  words: [['hat', 'mat', 'hot'], ['map', 'nap', 'mop'], ['net', 'met', 'nut'], ['fan', 'tan', 'fun'], ['hug', 'mug', 'rug'], ['hen', 'men', 'ten'], ['ham', 'ram', 'him'], ['gas', 'gap', 'has'], ['fog', 'hog', 'fig']],
+  starts: { a: ['ant', 'ask', 'arm'], f: ['fan', 'fog', 'fig'], g: ['gas', 'gum', 'gift'], h: ['hat', 'hen', 'hug', 'ham'], m: ['map', 'men', 'math'], n: ['net', 'nut', 'nap'] },
+};
+const QR1_B = {
+  letters: ['b', 'd', 'j', 'l', 'p', 'q'],
+  look: { b: 'has a tall line, and then a circle', d: 'has a circle, and then a tall line', j: 'hangs down and curls, with a dot on top', l: 'is one tall line', p: 'has a line that hangs down, and then a circle', q: 'has a circle, and then a line that hangs down' },
+  riddle: {
+    b: ['I have a tall line, and then a circle.', [['circle', 'a circle'], ['line', 'a tall line'], ['order', 'a tall line, and then a circle']]],
+    d: ['I have a circle, and then a tall line.', [['circle', 'a circle'], ['line', 'a tall line'], ['order', 'a circle, and then a tall line']]],
+    j: ['I hang down and curl, with a dot on top.', [['dot', 'a dot on top']]],
+    l: ['I am one tall line, and nothing more.', [['circle', 'nothing more'], ['dot', 'nothing more']]],
+    p: ['I have a line that hangs down, and then a circle.', [['circle', 'a circle'], ['line', 'a line that hangs down'], ['order', 'a line that hangs down, and then a circle']]],
+    q: ['I have a circle, and then a line that hangs down.', [['circle', 'a circle'], ['line', 'a line that hangs down'], ['order', 'a circle, and then a line that hangs down']]],
+  },
+  has: {
+    b: { circle: 'has a circle', line: 'has a tall line', order: 'has its line first', dot: 'has no dot' },
+    d: { circle: 'has a circle', line: 'has a tall line', order: 'has its circle first', dot: 'has no dot' },
+    j: { circle: 'has no circle', dot: 'has a dot on top' },
+    l: { circle: 'has no circle', dot: 'has no dot' },
+    p: { circle: 'has a circle', line: 'has a line that hangs down', order: 'has its line first', dot: 'has no dot' },
+    q: { circle: 'has a circle', line: 'has a line that hangs down', order: 'has its circle first', dot: 'has no dot' },
+  },
+  near: { b: ['d', 'p'], d: ['b', 'q'], j: ['l', 'd'], l: ['j', 'b'], p: ['q', 'l'], q: ['p', 'j'] },
+  // No word here is shown with a big I beside a small l: a big I and a small l are the same mark on a screen (EARMARKS A37).
+  words: [['big', 'dig', 'pig'], ['bug', 'dug', 'jug'], ['bad', 'dad', 'pad'], ['leg', 'beg', 'peg'], ['log', 'dog', 'jog'], ['lot', 'dot', 'pot'], ['led', 'bed', 'red'], ['quit', 'suit', 'quiz'], ['jam', 'jab', 'jar']],
+  starts: { b: ['bed', 'bug', 'bus'], d: ['dog', 'dig', 'dot'], j: ['jet', 'job', 'jug'], l: ['leg', 'lip', 'lid'], p: ['pig', 'pup', 'pot'], q: ['quit', 'quiz', 'quilt'] },
+};
+// The six kinds of a big and small lesson, from its table. Only the first names a letter, so only it needs the voice or the grown-up's card.
+//   - tap: the small letter named, among three whose names sound nothing alike.
+//   - riddle: the small letter that says what it is made of, among three, two of them easy to take for each other.
+//   - big: a small letter shown and not named, and the big letter that goes with it.
+//   - same: a big and a small letter side by side, and whether they are the same letter, half the time each.
+//   - same-word: a whole word in big letters, and the same word in small letters among two that differ from it by a letter or two.
+//   - word-start: a big letter shown and not named, and the word that starts with its small letter; where a word has that letter later on,
+//     such a word is one of the wrong ones, so finding the letter somewhere is not enough.
+function qr1CaseBanks(cfg, tag) {
+  const { letters, look, riddle, has, near } = cfg;
+  const threes = letters.flatMap((a, i) => letters.slice(i + 1).flatMap((b, j) => letters.slice(i + j + 2).map((c) => [a, b, c])));
+  const anyTwo = (three, test) => three.some((x) => three.some((y) => x !== y && test(x, y)));
+  // Every screen of three with each of its letters asked in turn, so each letter shown is the right one a third of the time.
+  const asked = (screens) => screens.flatMap((three) => three.map((x) => [x, three.filter((y) => y !== x)]));
+  const BY_EAR = asked(threes.filter((three) => !anyTwo(three, qr1Alike)));
+  const BY_LOOK = asked(threes.filter((three) => anyTwo(three, (x, y) => near[x].includes(y))));
+  const WORDS = cfg.words.flatMap((three) => three.map((w) => [w, three.filter((y) => y !== w)]));
+  const ALL_STARTS = letters.flatMap((x) => cfg.starts[x]);
+  const big = (x) => x.toUpperCase(); const key = (x) => `letter ${x}`;
+  const tap = (rng) => {
+    const [x, others] = pick(rng, BY_EAR);
+    return { type: 'choice', story: null, prompt: `Tap small ${x}.`, printed: 'Tap the small letter you hear.', choices: shuffle(rng, [x, ...others]), answer: x,
+      explain: `This is small ${x}. It ${look[x]}.`, visual: null, explainVisual: { kind: 'letters', text: `${big(x)}   ${x}` },
+      whyNot: Object.fromEntries(others.map((y) => [y, { name: 'That', why: `is small ${y}. It ${look[y]}.` }])), alsoRight: [], aboutWords: [key(x)] };
+  };
+  const riddleOf = (rng) => {
+    const [x, others] = pick(rng, BY_LOOK); const [text, parts] = riddle[x];
+    const why = (y) => { const [k, words] = parts.find(([part]) => has[y][part] !== has[x][part]); return `${has[y][k]}. The riddle says, ${words}.`; };
+    return { type: 'choice', story: text, prompt: 'Which small letter am I?', choices: shuffle(rng, [x, ...others]), answer: x,
+      explain: `It is small ${x}. Small ${x} ${look[x]}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((y) => [y, { name: `Small ${y}`, why: why(y) }])), alsoRight: [], aboutWords: [key(x)] };
+  };
+  const bigOf = (rng) => {
+    const [x, others] = pick(rng, BY_LOOK);
+    return { type: 'choice', story: null, prompt: 'Which big letter goes with this small letter?', choices: shuffle(rng, [big(x), ...others.map(big)]), answer: big(x),
+      explain: `This is small ${x}, and big ${big(x)} goes with it. They have the same name.`, visual: { kind: 'letters', text: x }, explainVisual: { kind: 'letters', text: `${x}   ${big(x)}` },
+      whyNot: Object.fromEntries(others.map((y) => [big(y), { name: `Big ${big(y)}`, why: `goes with small ${y}, which ${look[y]}.` }])), alsoRight: [], aboutWords: [key(x)] };
+  };
+  const NOS = letters.flatMap((x) => near[x].map((y) => [x, y]));
+  const same = (rng) => {
+    const yes = rng() < 0.5; const [x, y] = yes ? ((l) => [l, l])(pick(rng, letters)) : pick(rng, NOS);
+    return { type: 'choice', story: null, prompt: 'Are these the same letter?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: yes ? `Yes. Big ${big(x)} and small ${x} are the same letter, with the same name.` : `No. This is big ${big(x)} and small ${y}. They are two different letters.`, visual: { kind: 'letters', text: `${big(x)}   ${y}` }, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean two different letters. Big ${big(x)} and small ${x} have the same name.` } } : { Yes: { name: 'Yes', why: `would mean the same letter, with one name. Big ${big(x)} and small ${y} have two names.` } },
+      alsoRight: [], aboutWords: [key(x)] };
+  };
+  const sameWord = (rng) => {
+    const [w, others] = pick(rng, WORDS);
+    // The first place where the tapped word and the big word part, said by its letter: at the start, at the end, or in the middle.
+    const why = (o) => { const i = [...o].findIndex((c, k) => c !== w[k]); const B = big(w[i]);
+      return i === 0 ? `starts with small ${o[0]}. The word in big letters starts with ${B}.` : i === w.length - 1 ? `ends with small ${o[i]}. The word in big letters ends with ${B}.` : `has small ${o[i]} in the middle. The word in big letters has ${B} there.`; };
+    return { type: 'choice', story: 'Here is a word in big letters.', prompt: 'Which one is the same word in small letters?', choices: shuffle(rng, [w, ...others]).map((o) => `print:${o}`), answer: `print:${w}`,
+      explain: `This is ${w}, in big letters and in small letters.`, visual: { kind: 'letters', text: big(w) }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((o) => [`print:${o}`, { name: 'That word', why: why(o) }])), alsoRight: [], aboutWords: [`word ${w}`] };
+  };
+  const wordStart = (rng) => {
+    const x = pick(rng, letters); const w = pick(rng, cfg.starts[x]); const clear = (y) => cfg.starts[y].filter((o) => !o.includes(x));
+    const later = ALL_STARTS.filter((o) => o[0] !== x && o.includes(x)); const [y1, y2] = shuffle(rng, near[x]);
+    const one = pick(rng, later.length ? later : clear(y2)); const two = pick(rng, clear(y1).filter((o) => o !== one));
+    const others = [one, two];
+    return { type: 'choice', story: 'Here is a big letter.', prompt: 'Which word starts with its small letter?', choices: shuffle(rng, [w, ...others]).map((o) => `print:${o}`), answer: `print:${w}`,
+      explain: `${capFirst(w)} starts with small ${x}. Big ${big(x)} and small ${x} are the same letter.`, visual: { kind: 'letters', text: big(x) }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((o) => [`print:${o}`, { name: 'That word', why: `starts with small ${o[0]}. Look at just the first letter of each word.` }])), alsoRight: [], aboutWords: [key(x), `word ${w}`] };
+  };
+  return { [`${tag}-tap`]: tap, [`${tag}-riddle`]: riddleOf, [`${tag}-big`]: bigOf, [`${tag}-same`]: same, [`${tag}-same-word`]: sameWord, [`${tag}-word-start`]: wordStart };
+}
+Object.assign(GENERATORS, qr1CaseBanks(QR1_A, 'bs'), qr1CaseBanks(QR1_B, 'bm'));
 
 // ---------- Pass OA, engineer B: trying again and staying with it, at both ages (PK3 and PK4 I.A.4, I.B.3.a and I.B.3.b) ----------
 // In plain terms: the question banks of four read-aloud lessons, Try again and One thing at a time for pre-K 3 and When it is hard and
@@ -61745,7 +61969,9 @@ export function speechPieces(text, opts = {}) {
       continue;
     }
     const shape = words.length === 1 && !/\d/.test(words[0]) ? 'key' : /\?$/.test(sentence.trim()) ? 'question' : 'plain';
-    const voice = (t, before = '') => { for (const r of rimePieces(t, before)) pieces.push(r.sound ? { sound: r.sound, text: r.text, shape: 'sound', sentence: si } : { text: r.text, shape, sentence: si }); };
+    // Since pass QR (engineer L1) "small a" is handed over as "small A": a voice read that a as the little word a, and it is the letter's name.
+    // No other sentence puts small before a, and the screen still prints the small letter.
+    const voice = (t0, before = '') => { const t = t0.replace(/\b(small) a\b/gi, '$1 A'); for (const r of rimePieces(t, before)) pieces.push(r.sound ? { sound: r.sound, text: r.text, shape: 'sound', sentence: si } : { text: r.text, shape, sentence: si }); };
     let last = 0;
     const list = SOUND_LIST.exec(sentence);
     if (list) { for (const w of [list[2], list[3], `and ${list[4]}`]) pieces.push({ text: w, shape: 'key', sentence: si }); last = list[0].length; }

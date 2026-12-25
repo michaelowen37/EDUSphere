@@ -158,6 +158,9 @@ const PICTURE_NAMES = {
   // Places outdoors, things and bins (pass OO, engineer EB2: Care for the outdoors and Use it again): a line names every picture it shows, by
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
+  // Helpers, portions, emergencies, belts, bubbles, places, tools and medicines (pass QS, engineer H3: kindergarten Health's seven lessons on
+  // staying safe and well): a line names every picture it shows, by the word that tells it (qsh3Heard).
+  guard: { every: true, unnamed: (h, said) => L.qsh3Tokens(h).filter((t) => !L.qsh3Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qsh3Name(t)) },
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the

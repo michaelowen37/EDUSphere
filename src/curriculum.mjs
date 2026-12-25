@@ -4380,7 +4380,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '113.1(b)(6)(B)', text: 'Identify what happened and why in a story or event, using the words "because" and "so" to describe simple cause-and-effect relationships.', moduleIds: [] },
       { framework: 'TEKS', code: '113.1(b)(6)(C)', text: 'Use the sequential terms first, next, then, and last to retell events from stories and describe the change over time.', moduleIds: [] },
       { framework: 'TEKS', code: '113.1(b)(6)(D)', text: 'Answer a question about first, the past by pointing to or describing information from a story, image, or artifact shared in class.', moduleIds: [] },
-      { framework: 'TEKS', code: '113.1(b)(6)(E)', text: 'Practice civil discourse by taking turns speaking, listening respectfully while others share ideas, and expressing disagreement using kind words, recognizing that working together and following rules helps communities function.', moduleIds: [] },
+      { framework: 'TEKS', code: '113.1(b)(6)(E)', text: 'Practice civil discourse by taking turns speaking, listening respectfully while others share ideas, and expressing disagreement using kind words, recognizing that working together and following rules helps communities function.', moduleIds: ['my-turn-your-turn'] },
       { framework: 'TEKS', code: '113.1(b)(8)(A)', text: 'Use spatial terms, including over, under, near, far, left, and right, to describe relative location.', moduleIds: ['near-far-left-right'] },
       { framework: 'TEKS', code: '113.1(b)(8)(B)', text: 'Identify and use geographic tools to determine location as they examine places from the past.', moduleIds: ['maps-and-globes'] },
       { framework: 'TEKS', code: '113.1(b)(8)(C)', text: 'Identify physical characteristics of place to explain how geographic locations influenced human characteristics.', moduleIds: ['land-water-and-weather'] },
@@ -4745,7 +4745,6 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'CCRS I.E.2', text: 'Work collaboratively.', moduleIds: ['my-turn-your-turn'] },
       { framework: 'CCSS', code: 'SL.K.3', text: 'Ask and answer questions in order to seek help, get information, or clarify something that is not understood.', moduleIds: ['i-wonder'] },
       { framework: 'CCSS', code: 'SL.K.1', text: 'Participate in collaborative conversations with diverse partners about kindergarten topics and texts with peers and adults in small and larger groups.', moduleIds: ['my-turn-your-turn'] },
-      { framework: 'CCSS', code: 'SL.K.6', text: 'Speak audibly and express thoughts, feelings, and ideas clearly.', moduleIds: ['my-turn-your-turn'] },
     ],
   },
   {

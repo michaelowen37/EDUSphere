@@ -25885,34 +25885,41 @@ function ARTSK_MODULES() { return [
     sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(B) in part (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment; this lesson teaches color, repetition/pattern and balance, and leaves out line, shape, texture and form, which Lines, shapes and forms teaches), and the National Core Arts Standards, VA:Re7.2.Ka in part (describe what an image represents; this lesson teaches what color, pattern and balance do in a picture, and leaves out describing a whole image).'],
     generators: ['ak-mix', 'ak-warm-cool', 'ak-pattern', 'ak-balance', 'ak-make-balance'],
   },
+  // The new idea: you can point to what a picture shows, and how it makes you feel is your own answer, so nobody can call it wrong.
   {
     id: 'what-a-picture-says',
     order: 3,
     title: 'What a picture says',
-    tagline: 'A picture shows something, and it makes you feel something',
-    requires: ['lines-shapes-and-colors'],
+    tagline: 'One answer you can point to, and one that is all yours',
+    requires: ['colors-patterns-and-balance'],
     lesson: {
-      paragraphs: ['A picture shows something, like a cat, a house or a storm. That is its subject. A picture also makes you feel something. Bright colors and curved lines can feel happy, and dark colors and sharp zigzags can feel stormy.', 'Two people can look at the same picture and feel different things. Both are right.', 'Art is not only in museums. It is on a cup, a quilt, a street sign, a birthday card and the wall of a building. People make art to show what they love and to make plain things beautiful.', 'When you look at a picture, ask two questions. What does it show? How does it make me feel? Then say your idea out loud, and listen to a friend say theirs.'],
-      // Full standard, pass KJ: a spoken script; the same cat drawn two ways gets a painting (P37), since the feeling a color
-      // and a line give is the lesson; why people make art is asked.
+      paragraphs: [
+        'What a picture is mostly about is called its subject. The subject is usually big and near the front, and you can point to it.',
+        'A picture can also make you feel something. Two people can look at the same picture and feel different things, and both are right. A feeling belongs to the one who feels it.',
+        'People make art for many reasons. It can say something kind, tell a story, help us remember somebody, or make a plain thing pretty.'],
+      keyIdea: 'Ask a picture two questions. What does it show? You can point to that. How does it make me feel? That answer is your own.',
+      example: { kind: 'studio', show: 'mood.bright+mood.dark', caption: 'One cat, two ways. The subject is the same, and the feeling may not be.',
+        another: ['Art does not live only in museums. It is on cups, quilts and street corners, and maybe on your fridge right now.',
+          { text: 'Before you say what you think of a picture, look for as long as it takes to breathe five times. You will see something you missed!', visual: { kind: 'studio', show: 'pict.bird.tree' } }] },
+      pictures: [{ serial: 'P37', step: 4, alt: 'The same cat drawn twice, once in bright yellow with curved lines and once in dark gray with sharp zigzags' }, { serial: 'P425', step: 10, alt: 'A woman with red-brown hair in a bun and fair skin in a gray apron, sitting at a table and painting small blue birds around a plain white cup with a thin brush, her nephew sitting right beside her and watching closely, a boy of about five with short red-brown hair and fair skin in a dark blue sweater, one more plain white cup on the table' }],
       script: [
-        { say: 'A picture shows something, like a cat, a house or a storm. That is its subject.', show: null },
-        { say: 'A picture also makes you feel something. Bright colors and curved lines can feel happy, and dark colors and sharp zigzags can feel stormy.', show: null },
-        { say: 'Two people can look at the same picture and feel different things. Both are right.', show: null },
-        { say: 'Art is not only in museums. It is on a cup, a quilt, a street sign, a birthday card and the wall of a building.', show: { kind: 'icon', name: 'cup' } },
-        { say: 'People make art to show what they love and to make plain things beautiful.', show: null },
-        { say: 'When you look at a picture, ask two questions. What does it show? How does it make me feel?', show: { kind: 'flow', steps: ['what does it show?', 'how does it feel?'] } },
-        { say: 'Then say your idea out loud, and listen to a friend say theirs.', show: null },
+        { say: 'Every picture shows something, and what it is mostly about is called its subject. What is the subject of this picture? A cat!', show: { kind: 'studio', show: 'pict.cat.house' } },
+        { say: 'Did you spot the little house, far away behind the cat? It is there, but it is not the subject, because the subject is usually big and near the front.', show: { kind: 'studio', show: 'pict.cat.house' } },
+        { say: 'A subject can be almost anything, a flower, a bird, or a house. Look for the one that takes up the most room.', show: { kind: 'studio', show: 'pict.flower.tree+pict.bird.house+pict.house.boat' } },
+        { say: 'Which picture\'s subject is a boat? The first one, because its boat is big and near the front. The other one is mostly about a tree.', show: { kind: 'studio', show: 'pict.boat.tree+pict.tree.boat' } },
+        { say: 'A picture can make you feel something too. Here is one cat in bright yellow with round lines, and here it is in dark gray with zigzags.', show: { kind: 'studio', show: 'mood.bright+mood.dark' } },
+        { say: 'Tevita says the gray cat feels spooky. Kirsi says it feels sleepy, like nighttime. Who is right? Both of them! A feeling belongs to the one who feels it.', show: { kind: 'studio', show: 'mood.dark' } },
+        { say: 'Now Tevita says the yellow picture shows a cat, and Kirsi says it shows a boat. Who is right this time? Only Tevita, because you can point to the cat.', show: { kind: 'studio', show: 'mood.bright' } },
+        { say: 'So a picture has two questions for you. What does it show? You can point to that answer, and so can everybody else who looks. How does it make me feel? Only you know that one, Efrain, and nobody can call it wrong.', show: { kind: 'studio', show: 'kid.e.think' } },
+        { say: 'Kirsi looks at a picture and says, it makes me want to dance. Which question did she answer? How does it make me feel? The dancing is in Kirsi, and not in the picture.', show: { kind: 'studio', show: 'kid.k.talk' } },
+        { say: 'Art is not only in museums. It is on a cup, a quilt, and the wall of a building.', show: { kind: 'studio', show: 'use.mug+use.quilt+use.wall' } },
+        { say: 'Why did they make this art? Somebody painted birds on a plain cup, to make a plain thing pretty.', show: { kind: 'studio', show: 'use.plain+use.mug' } },
+        { say: 'A birthday card is made to say something kind. Some art is made to remember somebody, and some is made to tell a story.', show: { kind: 'studio', show: 'use.card' } },
+        { say: 'Now you try, with your grown-up. Find one picture where you are, and both of you answer the two questions. Did you feel the same thing?', show: { kind: 'studio', show: 'kid.g.think' } },
       ],
-      pictures: [{ serial: 'P37', step: 1, alt: 'The same cat drawn twice, once in bright yellow with curved lines and once in dark gray with sharp zigzags' }],
-      keyIdea: 'A picture has a subject, what it shows, and a feeling. Art is everywhere, and two people can see it differently.',
-      example: { kind: 'flow', steps: ['look', 'what does it show?', 'how does it feel?', 'say your idea'], caption: 'Two questions open any picture.',
-        another: ['A museum is a house for pictures, but the first gallery a child visits is the fridge door, and the rules are the same. Look, and say what you see.',
-          { text: 'The same cat drawn in yellow with round lines and in gray with sharp lines is the same subject and two different feelings.', visual: { kind: 'flow', steps: ['same subject', 'two feelings'] } },
-          'A cup does not need a bird on it. Someone wanted one there, and that is art in everyday life.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts 117.102(b)(3)(A) (identify simple subjects expressed in artworks), 117.102(b)(3)(C) (identify the uses of art in everyday life) and 117.102(b)(4)(B) in part (express ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers; this lesson teaches two questions to ask of a picture, what it shows and how it makes you feel, and leaves out saying one\'s ideas about the artworks of a collection), and the National Core Arts Standards, VA:Re7.1.Ka (identify uses of art within one\'s personal environment), VA:Re7.2.Ka (describe what an image represents) and VA:Re8.1.Ka (interpret art by identifying subject matter and describing relevant details).'],
-    generators: ['ak-picture', 'ak-picture', 'ak-picture', 'ak-picture', 'ak-picture'],
+    sources: ['Aligned with TEKS Fine Arts 117.102(b)(3)(A) in part (identify simple subjects expressed in artworks; this lesson teaches the subject of a picture, by what is big and near the front, and leaves out artworks made by artists, since its pictures are drawn by the app), 117.102(b)(3)(C) (identify the uses of art in everyday life) and 117.102(b)(4)(B) in part (express ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers; this lesson teaches that a picture answers two questions, what it shows and how it makes you feel, and leaves out saying one\'s ideas about the artworks of a collection), and the National Core Arts Standards, VA:Re7.1.Ka in part (identify uses of art within one\'s personal environment; this lesson teaches places art is found, such as cups, quilts and cards, and leaves out finding them in the child\'s own places), VA:Re7.2.Ka (describe what an image represents) and VA:Re8.1.Ka in part (interpret art by identifying subject matter and describing relevant details; this lesson teaches the subject of a picture and what shows it, and leaves out describing details aloud).'],
+    generators: ['ak-subject', 'ak-tap-subject', 'ak-which-question', 'ak-who-is-right', 'ak-why-art'],
   },
   {
     id: 'beat-and-sound',
@@ -26016,6 +26023,26 @@ function qtsaBalance(rng) { const a = pick(rng, QTSA_EVEN); const two = qtsaSome
 // Which piece makes it balanced? One side is full and one is empty.
 function qtsaPiece(rng) { const s = pick(rng, ['b', 'q']); const S = s.toUpperCase(); const [has, right, wrong] = pick(rng, [[S, S, [s, s + s + s]], [S, s + s, [s, s + s + s]], [s + s, S, [s, s + s + s]], [s + s, s + s, [s, s + s + s]], [s, s, [S, s + s]], [s, s, [s + s, s + s + s]]]); const P = (x) => qtsaT(`piece.${x}`); const many = (x) => (/^..+$/.test(x) ? 'look' : 'looks');
   return qtsaAsk(rng, { prompt: 'Which one goes on the empty side to balance it?', show: `bal.${has}.o`, answer: P(right), key: `qtsa piece ${has} ${right}`, explain: `${qtsaCap(qtsaSide(right))} ${many(right)} just as heavy as ${qtsaSide(has)}.`, wrong: wrong.map((x) => [P(x), qtsaCap(qtsaSide(x)), `${many(x)} too ${qtsaWeigh(x) > qtsaWeigh(has) ? 'heavy' : 'light'} for that. The picture would lean.`]) }); }
+
+// What a picture says. What is its subject? The thing that is big and near the front, never the small one far behind it.
+const qtsaA = (s) => qtsaCap(qtsaAn(QTSA_SUBJECTS[s]));
+function qtsaSubject(rng) { const [big, small, none] = qtsaSome(rng, Object.keys(QTSA_SUBJECTS), 3); return qtsaAsk(rng, { prompt: 'What is the subject of this picture?', show: `pict.${big}.${small}`, answer: qtsaA(big), key: `qtsa subject ${big} ${small}`, explain: `The ${big} is big and near the front, so it is the subject.`, wrong: [[qtsaA(small), qtsaA(small), 'is there, but it is small and far away.'], [qtsaA(none), qtsaA(none), 'is nowhere in this picture. Look at what is big and near the front.']] }); }
+// Which picture's subject is the one named? In one wrong picture that thing is there too, small and far away.
+function qtsaTapSubject(rng) { const [s, x, y] = qtsaSome(rng, Object.keys(QTSA_SUBJECTS), 3); const T = (a, b) => qtsaT(`pict.${a}.${b}`); const far = pick(rng, [x, y]); return qtsaAsk(rng, { prompt: `Which picture's subject is a ${s}?`, answer: T(s, far), key: `qtsa tap subject ${s} ${far}`, explain: `The ${s} is big and near the front, so this picture is mostly about it.`, wrong: [[T(x, s), 'This picture', `has a ${s} far away, but it is mostly about the ${x}.`], [T(y, x), 'This picture', `is mostly about a ${y}. There is no ${s} here.`]] }); }
+// Which question did she answer? What a picture shows, or how it makes her feel. The words feel and show are never in what she says, and a
+// face in the picture can be happy or sad, which is something it shows.
+export const QTSA_SAID = [['show', 'There is a boat on a lake.'], ['show', 'I see two birds in a tree.'], ['show', 'The boy in it is crying.'], ['show', 'A cat is asleep on a red chair.'], ['show', 'There is snow on the roof.'], ['show', 'I see a girl with a big smile.'], ['feel', 'It makes me want to dance.'], ['feel', 'I am a little scared when I look at it.'], ['feel', 'It makes me miss my cousin.'], ['feel', 'I get sleepy when I look at it.'], ['feel', 'It makes me laugh.'], ['feel', 'I want to look at it all day, because it is so calm.']];
+const QTSA_TWOQ = { show: 'What does it show?', feel: 'How does it make me feel?' };
+function qtsaQuestion(rng) { const k = pick(rng, ['show', 'feel']); const o = k === 'show' ? 'feel' : 'show'; const r = pick(rng, QTSA_SAID.filter((x) => x[0] === k)); const [N, she] = qtsaWho(pick(rng, ['k', 'u', 'm', 't', 'e'])); return qtsaAsk(rng, { story: `${N} looks at a picture and says, ${/^I /.test(r[1]) ? r[1] : r[1].charAt(0).toLowerCase() + r[1].slice(1)}`, prompt: `Which question did ${she} answer?`, answer: QTSA_TWOQ[k], key: `qtsa said ${QTSA_SAID.indexOf(r)}`, explain: k === 'show' ? 'Anybody could point to that in the picture, so it tells what the picture shows.' : `That is about ${N}, so it tells how the picture makes ${qtsaWho(Object.keys(QTSA_KIDS).find((w) => qtsaWho(w)[0] === N))[3]} feel.`, wrong: [[QTSA_TWOQ[o], 'That one', k === 'show' ? 'asks about the one who is looking, and this tells about things in the picture.' : 'asks what is in the picture, and this tells about the one who is looking.']] }); }
+// Who is right? Two children say how a picture feels to them, and both are right; or they say what it shows, and only one of them is.
+export const QTSA_FEELINGS = [['calm', 'lonely'], ['spooky', 'cozy'], ['happy', 'silly'], ['sad', 'quiet'], ['exciting', 'scary']];
+function qtsaRight(rng) { const [w1, w2] = qtsaSome(rng, ['k', 'u', 'm', 't', 'e'], 2); const [A, B] = [qtsaWho(w1)[0], qtsaWho(w2)[0]]; const [big, small, none] = qtsaSome(rng, Object.keys(QTSA_SUBJECTS), 3); const k = pick(rng, ['both', 'first', 'last']); const show = `pict.${big}.${small}`; const prompt = 'Who is right?'; const BOTH = 'Both of them';
+  if (k === 'both') { const f = shuffle(rng, [...pick(rng, QTSA_FEELINGS)]); return qtsaAsk(rng, { story: `${A} says this picture feels ${f[0]}. ${B} says it feels ${f[1]}.`, prompt, show, answer: BOTH, key: `qtsa right both ${[...f].sort().join(' ')} ${big}`, explain: 'A feeling belongs to the one who feels it, so two different feelings can both be right.', wrong: [[A, A, `is right that it feels ${f[0]} to ${qtsaWho(w1)[3]}, but what about ${B}?`], [B, B, `is right that it feels ${f[1]} to ${qtsaWho(w2)[3]}, but what about ${A}?`]] }); }
+  const [yes, no] = k === 'first' ? [A, B] : [B, A]; const say = (n) => `a ${n === yes ? big : none}`; return qtsaAsk(rng, { story: `${A} says this picture shows ${say(A)}. ${B} says it shows ${say(B)}.`, prompt, show, answer: yes, key: `qtsa right ${k} ${big} ${none}`, explain: `You can point to the ${big}. There is no ${none} here.`, wrong: [[no, no, `said ${none}, and there is no ${none} to point to.`], [BOTH, BOTH, `would mean there is a ${none} here too, and nobody could point to one.`]] }); }
+// Why was this art made? Four reasons, three small stories each.
+const QTSA_WHYS = { kind: ['To say something kind', 'is for a person who will open it, and nobody is being told something here.'], remember: ['To remember somebody', 'is about a person who is missed or far away, and there is none here.'], story: ['To tell a story', 'shows first one event and then another, and this does not.'], plain: ['To make a plain thing pretty', 'starts with a plain thing we use, and there is none here.'] };
+export const QTSA_MADE = [['kind', 'The class draws a big card for a friend who is sick.'], ['kind', 'Efrain paints flowers on paper and gives it to his bus driver, to thank her.'], ['kind', 'A girl draws a cake with candles and mails it to her cousin for his birthday.'], ['remember', 'A family has a painting of Great-Grandma on the wall, so the little ones will know her face.'], ['remember', 'A town makes a statue of a doctor who helped people there long ago.'], ['remember', 'A boy draws the friend who moved away, and keeps the drawing by his bed.'], ['story', 'A girl draws six pictures in a row. A bear loses his hat, looks for it, and finds it.'], ['story', 'On a long wall, a painter shows a boat leaving, then a storm, and then the boat home again.'], ['story', 'A boy makes a little book of drawings about a snail who runs a race.'], ['plain', 'Efrain\'s aunt paints blue birds around a white bowl.'], ['plain', 'A man carves leaves into the back of a wooden chair.'], ['plain', 'The class paints bright dots on the gray trash cans at the park.']];
+function qtsaWhyArt(rng) { const k = pick(rng, Object.keys(QTSA_WHYS)); const r = pick(rng, QTSA_MADE.filter((x) => x[0] === k)); const wrong = qtsaSome(rng, Object.keys(QTSA_WHYS).filter((x) => x !== k), 2); return qtsaAsk(rng, { story: r[1], prompt: 'Why did they make this art?', answer: QTSA_WHYS[k][0], key: `qtsa made ${QTSA_MADE.indexOf(r)}`, explain: { kind: 'Somebody will open it and hear something kind.', remember: 'It helps people keep somebody in mind.', story: 'Things happen in it, one after another.', plain: 'It was a plain thing before, and now it is lovely to look at.' }[k], wrong: wrong.map((x) => [QTSA_WHYS[x][0], 'That reason', QTSA_WHYS[x][1]]) }); }
 // Art and music appreciation for the 3 to 5 band (2026-09-29, pass GF), at grade 3, beside the grade 3 art course and the
 // grade 4 music course, so it takes the ground they leave: the principles of design, art across time and place, the
 // instrument families and musical forms, and listening with a purpose. Texas codes are §117.111 (Art, Grade 3) and
@@ -37225,18 +37252,11 @@ Object.assign(GENERATORS, {
   'ak-pattern': (rng) => qtsaPattern(rng),
   'ak-balance': (rng) => qtsaBalance(rng),
   'ak-make-balance': (rng) => qtsaPiece(rng),
-  'ak-picture': (rng) => {
-    const Q = [['What a picture shows is called its what?', ['subject', 'pattern', 'beat'], 'subject', 'A cat, a house or a storm. What a picture shows is its subject.'],
-      ['Two people feel different things about one picture. Who is right?', ['both', 'the older one', 'nobody'], 'both', 'Two people can look at the same picture and feel different things. Both are right.'],
-      ['Where can you find art besides a museum?', ['on a cup', 'only in a book', 'nowhere'], 'on a cup', 'Art can be on a cup, a quilt, a street sign, a birthday card or a wall.'],
-      ['What are the two questions to ask a picture?', ['what does it show, how does it feel', 'how big, how old', 'who paid, who sold'], 'what does it show, how does it feel', 'Ask what it shows and how it makes you feel. Those two questions open any picture.'],
-      ['Why do people make art?', ['to show what they love and make plain things beautiful', 'to hide things', 'only to make money'], 'to show what they love and make plain things beautiful', 'People make art to show what they love and to make plain things beautiful, like a bird on a cup.'],
-      ['What is its subject?', ['a boat on a river', 'a cat', 'a storm'], 'a boat on a river', 'The subject is what the picture shows, a boat on a river. How it feels can be different for each person.', 'A picture shows a boat alone on a wide river.'],
-      ['After you say your idea about a picture, what do you do?', ['listen to a friend say theirs', 'walk away', 'say it again louder'], 'listen to a friend say theirs', 'Say your idea out loud, and then listen to a friend say theirs. Both of you can be right.'],
-      ['Is a street sign with a painted bird art?', ['yes, art is on signs and cups too', 'no, only museums have art', 'only if it is big'], 'yes, art is on signs and cups too', 'Art is not only in museums. It is on a cup, a quilt, a street sign, a birthday card and the wall of a building.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  'ak-subject': (rng) => qtsaSubject(rng),
+  'ak-tap-subject': (rng) => qtsaTapSubject(rng),
+  'ak-which-question': (rng) => qtsaQuestion(rng),
+  'ak-who-is-right': (rng) => qtsaRight(rng),
+  'ak-why-art': (rng) => qtsaWhyArt(rng),
   'ak-beat': (rng) => {
     const Q = [['Tap, tap, tap, tap, always the same. What is this?', ['the steady beat', 'the rhythm', 'silence'], 'the steady beat', 'A steady beat is the same every time, like your heart while you sit still.'],
       ['Your heart goes thump, thump, thump at the same pace. What is that?', ['a steady beat', 'a rhythm', 'a lullaby'], 'a steady beat', 'A steady beat is the same every time. Music has one too, and you can clap it or march to it.'],

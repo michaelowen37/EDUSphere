@@ -1935,7 +1935,7 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
   // drawing larger inside the same box, its ink's middle at the box's middle, for a thing with no words on a print question's tile
   // (PRINT_TILE_GROW, which choiceFace reads); the box, and so the tile, keeps its size.
   const drawn = grow ? <g data-print-grow="" transform={`translate(50 50) scale(${grow[0]}) translate(-50 -${grow[1]})`}>{shown}</g> : shown;
-  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={pictureLookName(look ? `${base}~${look}` : base)} style={{ display: 'block', margin: '0 auto', ...(tile && look && QRS3_ROOMY.test(name) ? { maxWidth: '100%', height: 'auto' } : null) }}>{drawn}</svg>;
+  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={pictureLookName(look ? `${base}~${look}` : base)} style={{ display: 'block', margin: '0 auto', ...(look && (tile ? QRS3_ROOMY : QRS3_CARD_LOOK).test(name) ? { maxWidth: '100%', height: 'auto' } : null) }}>{drawn}</svg>;
 }
 // Another look of an icon, named after a tilde (pass MP), as a shape's look is (shape:triangle~thin): block~wood is the wooden block
 // of the material and magnet lessons, its grain on every face; baby~asleep (pass MV) is the baby asleep, for the lines that say a baby

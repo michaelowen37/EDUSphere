@@ -6771,7 +6771,7 @@ const QUA_ART = {
   'calf.try': (sw) => <g><circle cx="50" cy="50" r="33" fill="#FFFFFF" {...quaSt(sw)} /><path d="M18 42 Q50 62 82 42 L83 54 Q50 74 17 54 Z" fill="#8B5A2B" {...quaSt(sw)} /><rect x="42" y="50" width="16" height="16" rx="2" fill="#F2C14E" {...quaSt(sw)} /><path d="M50 53 V63" stroke={OH1_INK} strokeWidth="3" /></g>,
   'calf.fix': (sw) => quaSnowCow(sw, true, 0.92),
   'duckling.trouble': (sw) => quaPot(sw, 20, 44, true),
-  'duckling.try': (sw) => <g>{quaPot(sw, 32, 46, true, 0.94)}{quaWind(26, 2)}</g>,
+  'duckling.try': (sw) => <g>{quaPot(sw, 40, 50, true, 0.8)}{quaPet('duckling', -8, 36, 0.46)}{quaWind(28, 2)}</g>,
   'duckling.fix': (sw) => <g>{quaPot(sw, 20, 34, false)}<path d="M0 74 Q14 58 30 72 Q50 62 70 72 Q88 58 100 74 V100 H0 Z" fill="#FFFFFF" {...quaSt(sw)} /></g>,
 };
 // The sky a place stands under: the sun by day, the moon and stars at night, always at the same two corners.

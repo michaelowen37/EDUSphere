@@ -15788,6 +15788,7 @@ export const COURSE_GOALS = {
   'first-sounds-pk': 'Hearing the sounds inside words and meeting the first letters',
   'counting-k': 'Counting with confidence, seeing how numbers grow and shrink, and showing what was counted in a graph',
   'letters-k': 'Turning letters into sounds and sounds into the first read words',
+  'stories-k': 'Hearing who a story is mostly about, what goes wrong in it, what fixes it, and which part shows you',
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
   'health-k': 'Building the small daily habits that keep a body well, and knowing who to ask and what to do when something goes wrong',
@@ -16511,6 +16512,8 @@ export const COLOR_PAGES = {
   'find-texas-on-the-globe': ['D472', 'A big round globe on its stand on a table, the shapes of North America, South America and the Atlantic Ocean on it, a toy airplane with stripes beside it, an open envelope and a cup with two pencils, drawn as an outline to color'],
   'community-city-state-country': ['D473', 'A street corner in a town with a small shop with a striped awning, a tall apartment house with flower pots in its windows, a raised garden bed full of big leafy plants, a watering can, a bench and a big round tree, drawn as an outline to color'],
   'colors-patterns-and-balance': ['D474', 'A girl and her uncle painting a long paper banner spread out on the grass, one big sunflower on the left end and one just as big on the right end, bands of stripes and dots repeating between them, four jars of paint, two brushes, a cat asleep in the sun, a tree and a picket fence behind'],
+  'who-and-where-k': ['D520', 'A pig stacking bricks into a low wall in front of a big barn, a hen walking past her on the path, the sun over the barn roof, a fence and four sunflowers beside the barn'],
+  'trouble-and-fix-k': ['D521', 'A big pie upside down in a puddle of mud at the edge of a pond, a turtle beside it holding a tray with a whole watermelon on it, a bee over his head, reeds and three lily pads in the pond, flags on a string between two trees'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

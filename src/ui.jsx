@@ -1969,6 +1969,12 @@ const BOOK_PAGE_SCENES = {
 };
 function BookPage({ dk, scene }) { const s = BOOK_PAGE_SCENES[scene];
   return <g><rect x="15" y="5" width="70" height="90" rx="3" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" /><rect x="19" y="9" width="62" height="64" rx="2" fill={s.sky} stroke="#9AA39E" strokeWidth="1.2" />{s.ground}{s.things.map((t, i) => <g key={i}>{t}</g>)}{[[23, 45], [49, 61], [65, 77]].map(([a, b]) => <line key={`a${a}`} x1={a} y1="81" x2={b} y2="81" stroke="#5C6770" strokeWidth="4" strokeLinecap="round" />)}{[[23, 39], [43, 59]].map(([a, b]) => <line key={`b${a}`} x1={a} y1="89" x2={b} y2="89" stroke="#5C6770" strokeWidth="4" strokeLinecap="round" />)}</g>; }
+// A page of a picture dictionary (pass QR, engineer L8, A picture dictionary): the page's big letter at its top, drawn from the strokes the
+// tracing lessons use, a line under it, and two of its words, each a picture (the app's own) with its word beside it. The words are drawn
+// as lines that spell nothing, as the app's other book pages have, since the lesson is about the letter at the top and the pictures.
+function QR8Page({ dk, letter }) { const def = TRACE_LETTERS[letter.toUpperCase()];
+  return <g><rect x="12" y="3" width="76" height="94" rx="3" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" /><g transform="translate(37 3.5) scale(0.26)">{def.strokes.map((st, i) => <path key={i} d={strokeD(st, cornersOf(def, i))} fill="none" stroke="#2F6B4F" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />)}</g>
+    <line x1="19" y1="31" x2="81" y2="31" stroke="#9AA39E" strokeWidth="1.6" strokeLinecap="round" />{QR8_PAGES[letter].map((w, i) => <g key={w}>{pp6uiIcon(w, 17, 33.5 + i * 30.5, 0.29)}<line x1="53" y1={48 + i * 30.5} x2={i ? 76 : 72} y2={48 + i * 30.5} stroke="#5C6770" strokeWidth="4" strokeLinecap="round" /></g>)}</g>; }
 // A book's front with a picture on it (pass OC, Pick a book): Hold a book's front (book~cover), its spine, its name drawn as two short
 // lines on a gold band and a picture below, in a color of its own for each book, so the three books a question shows never look alike,
 // and in the picture what the book is about, a yellow dump truck, a dog or a fish over the waves of the sea, drawn as large as the front
@@ -2411,6 +2417,8 @@ const ICON_LOOKS = {
   ),
   // I like books! and Pick a book (pass OC): three pages of a picture book, each with three things to find (BookPage, above), and three
   // books whose fronts show what each is about, a truck, a dog or the sea (BookCover, above).
+  // The pages of A picture dictionary (pass QR, engineer L8), one for each letter QR8_PAGES has.
+  'page~abc-b': ({ dk }) => <QR8Page dk={dk} letter="b" />, 'page~abc-c': ({ dk }) => <QR8Page dk={dk} letter="c" />, 'page~abc-d': ({ dk }) => <QR8Page dk={dk} letter="d" />, 'page~abc-f': ({ dk }) => <QR8Page dk={dk} letter="f" />, 'page~abc-g': ({ dk }) => <QR8Page dk={dk} letter="g" />, 'page~abc-h': ({ dk }) => <QR8Page dk={dk} letter="h" />, 'page~abc-m': ({ dk }) => <QR8Page dk={dk} letter="m" />, 'page~abc-o': ({ dk }) => <QR8Page dk={dk} letter="o" />, 'page~abc-s': ({ dk }) => <QR8Page dk={dk} letter="s" />, 'page~abc-t': ({ dk }) => <QR8Page dk={dk} letter="t" />,
   'page~park': ({ dk }) => <BookPage dk={dk} scene="park" />,
   'page~sea': ({ dk }) => <BookPage dk={dk} scene="sea" />,
   'page~sky': ({ dk }) => <BookPage dk={dk} scene="sky" />,

@@ -883,9 +883,9 @@ STORIES['tracing-small-circles'] = {
     'Dario liked small o. It was just a circle, around to the left and back to the dot. The other small letters looked harder.',
     'Watch this, said Miss Fox, and she drew a small o with a short line on its right. Now it is small a, she said, and Dario blinked, because it was o with one line.',
     'She drew another o and gave it a tall line, up high. That is d, she said. Then an o with a line that went down past the bottom and curled left. That is g.',
-    'And q, said Miss Fox, is an o with a line past the bottom and a little flick. Four letters, and every one starts as small o.',
-    'Dario drew a row of circles. Then he added a short line, a tall line, a curl and a flick. The circles turned into a, d, g and q, one after another.',
-    'They are cousins, said Dario. Small o is the one who came first. He wrote the whole family across the top of his page.',
+    'And q, said Miss Fox, is an o with a line past the bottom and a little flick. Every one starts with a little circle, like small o. Start it on the right side, where the line will go.',
+    'Dario drew a row of circles. Then he added a short line, a tall line, a curl and a flick. The circles turned into a, d, g and q.',
+    'They are cousins, said Dario, and he wrote the whole family across his page.',
     'Small a, d, g and q all start with a little circle. Then comes the line, short, tall, curling or with a flick.',
   ],
 };
@@ -900,7 +900,7 @@ STORIES['tracing-small-bumps'] = {
     'In p the line reaches down low, under the floor. Imani drew a tall line and a bump, and there was b. She drew a low line and a bump, and there was p.',
     'Small e is different, said Miss Fox. Start with a short line across the middle. Then go up and around to the left, and stop near the bottom.',
     'And f curls over at the top, comes down, and gets a short line across. Imani drew an e and an f, and then she drew them again, because they felt good.',
-    'She fixed her pig, with the bump on the right. Then she wrote big and bed and fed, and every bump was where it belonged.',
+    'She fixed her pig, with the bump on the right. Then she wrote bed. For b the tall line came first, and for d the little circle came first.',
     'The bump goes on the right. Look at the line, up high for b and down low for p.',
   ],
 };
@@ -3319,17 +3319,17 @@ STORIES['letter-names'] = {
 };
 STORIES['big-and-small-letters'] = {
   about: 'a big G and a small g that looked like strangers, until both of them had the same name',
-  more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'The teacher pointing at the big G card while the girl says its name' }, { serial: 'S1539', after: 3, alt: 'A tall letter and a small letter dressed in different clothes, holding hands like twins' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: B and b, D and d, G and g' }],
+  more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'The teacher pointing at the big G card while the girl says its name' }, { serial: 'S1539', after: 3, alt: 'A big letter and a small letter with different shapes, holding hands like twins' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: A and a, M and m, G and g' }],
   title: 'Big G, small g', art: 'S281', cast: [],
   alt: 'A small girl holding two cards, a big G in one hand and a small g in the other',
   words: [
     'Mia had two cards. One said G and one said g, and they did not look alike at all. One was tall, and one had a tail like a monkey.',
     'She was sure they were two different letters, because two cards meant two letters. Her teacher shook her head.',
     'Her teacher pointed at the big G and asked its name, and Mia said gee. Then her teacher pointed at the small g, and Mia said gee again.',
-    'Same name, so the same letter, just in different clothes. One was dressed up tall, and one was dressed down small.',
-    'Mia tried more cards. Big B and small b were both called bee. Big D and small d were both called dee, and every pair had one name.',
+    'Same name, so the same letter! They only had different shapes, a big one and a small one.',
+    'Mia tried more cards. Big A and small a were both called ay. Big M and small m were both called em, and every pair had one name.',
     'She lined them up with the big letters on top and the small ones underneath. Twenty-six pairs and fifty-two cards made one alphabet.',
-    'Big and small are the same letter. One is dressed up. One is not.',
+    'Every letter has a big shape and a small shape, and both have the same name.',
   ],
 };
 STORIES['letter-sounds'] = {
@@ -3358,23 +3358,23 @@ STORIES['beginning-sounds'] = {
     'Then she saw her mitten on the dresser and said it slowly. Mmm-itten. Her lips closed, and they hummed.',
     'Mmm! That was it. Mitten started with mmm, so she held it up high.',
     'What else? She looked out the window and saw the moon. Mmm-oon. Under the bed she found a toy mouse. Mmm-ouse.',
-    'Mitten, moon, mouse, three things that started with mmm. She hummed it all through dinner. Milk! Meat! Mmm.',
-    'Say the name. Hear the first sound. Match it to the letter.',
+    'Mitten, moon and mouse made a group, because they all started with mmm. At dinner Ana made a whole sentence start that way. My mouse makes muffins!',
+    'Say each word slowly, and listen to how it starts.',
   ],
 };
 STORIES['rhymes'] = {
-  about: 'a cat, a hat and a bat, and the ending they all shared',
+  about: 'a cat, a hat and a bat, and the last part they all shared',
   more: [{ serial: 'S291', after: 0, alt: 'A cat sitting on a hat in the picture book' }, { serial: 'S1550', after: 1, alt: 'The girl listening hard, puzzled at how two words sound alike' }, { serial: 'S1551', after: 2, alt: 'A bat flying into the picture' }, { serial: 'S1552', after: 4, alt: 'The girl clapping at each matching sound' }],
   title: 'Cat, hat, bat', art: 'S290', cast: [],
   alt: 'A small girl in bed with a picture book, a cat, a hat and a bat drawn in the air above her',
   words: [
     'At bedtime Rosa heard a rhyme about a cat that sat on a hat. She giggled, because cat and hat sounded like twins.',
     'Why did they sound alike? The starts were different, cuh and huh, not the same at all.',
-    'The ends were the same, at and at. Then a bat flew into the rhyme, and there was at again. Three words with one ending.',
-    'That was what made them rhyme, the same ending sound. Rosa listened for it after that.',
+    'The last parts were the same, at and at. Then a bat flew into the rhyme, and there was at again. Three words shared one last part.',
+    'That was what made them rhyme. From the middle to the end, they sounded the same. Rosa listened for it after that.',
     'Mom read on. The dog on a log, og and og! A frog on the log, og! Rosa clapped every time.',
     'Then she made up rhymes of her own. Cat, hat, bat, mat, sat, rat! She was still going when the light went out.',
-    'Words rhyme when their last parts sound the same, like cat and hat. Listen to the end of each word.',
+    'Words rhyme when their last parts sound the same, like cat and hat. Say the words out loud, and listen from the middle to the end.',
   ],
 };
 STORIES['tracing-letters'] = {
@@ -3389,7 +3389,7 @@ STORIES['tracing-letters'] = {
     'Diego put his finger on the dot. Down the middle, lift, then across the top. A T, dripping a little!',
     'He made another one next to it. Then he made an L, down and across the bottom, and an I, which was just down.',
     'By the time the fog cleared, the window was full of letters. Then the sun came out, and they all faded away.',
-    'Start at the dot. Follow the arrow. Lift your finger between lines.',
+    'Lift your finger when one line ends, and start the next line at its own dot.',
   ],
 };
 STORIES['tracing-small-letters'] = {
@@ -3428,13 +3428,13 @@ STORIES['syllables'] = {
   title: 'Clap your name', art: 'S302', cast: [],
   alt: 'Children sitting in a circle on a rug, a small boy clapping his own name while the others watch',
   words: [
-    'Ben clapped his name, Ben, in one clap. Maya clapped hers, Ma, ya, in two. Then it was Elijah\'s turn, and he was not sure.',
+    'Ben clapped his name in one clap. Maya clapped hers in two. Ma, ya. Then it was Elijah\'s turn, and he was not sure.',
     'He said his name fast, and it came out as one blur. How many claps was a blur?',
     'Say it slowly, said the teacher. E. Li. Jah. Clap, clap, clap. Three beats had been hiding in there the whole time.',
-    'Elijah clapped it, E, li, jah, and that made three! He grinned, and then he clapped it again, louder.',
-    'They went around the circle. Sam was one clap, and Rosa was two, Ro, sa. Then a girl with a long name clapped four, Ma, ri, an, na!',
-    'Then they clapped other words. Apple was ap, ple, and banana was ba, na, na. Every word had beats inside it.',
-    'Say the word slowly and clap once for each beat.',
+    'Elijah clapped it. E, li, jah. That made three! He grinned, and then he clapped it again, louder.',
+    'They went around the circle. Sam was one clap, and Rosa was two. Ro, sa. Then a girl with a long name clapped four. Ma, ri, an, na!',
+    'Then they clapped other words. Apple. App, pull. Banana. Bah, nan, nuh. Every word had beats inside it, and the teacher said a beat was called a syllable.',
+    'Say the word slowly and clap once for each beat. A beat has a grown-up name. It is called a syllable.',
   ],
 };
 STORIES['sounding-out'] = {
@@ -3449,7 +3449,7 @@ STORIES['sounding-out'] = {
     'Ana said them slowly, then faster and faster, until the sounds ran together. Cat! She said it again, louder. Cat!',
     'She opened the door, and there was the cat, sitting on the mat and looking up at her.',
     'Ana went looking for more doors. The next one had D, O and G on it. She sounded them out the same way, and out came dog! There was no dog behind that door, but she read it anyway.',
-    'Say each letter sound in order. Then say the sounds fast together to hear the word.',
+    'Say the sounds of the letters in order, and the word says itself! Say the sounds fast, with no stops between them.',
   ],
 };
 STORIES['which-way-we-read'] = {
@@ -3468,18 +3468,18 @@ STORIES['which-way-we-read'] = {
   ],
 };
 STORIES['word-meanings'] = {
-  about: 'a card that said dog and the picture it was looking for',
-  more: [{ serial: 'S312', after: 0, alt: 'Three pictures laid out on the table' }, { serial: 'S313', after: 1, alt: 'The card placed on the sun, the teacher shaking her head' }, { serial: 'S1571', after: 2, alt: 'The girl saying the word out loud' }, { serial: 'S1573', after: 4, alt: 'Three cards on three pictures, all matched' }],
-  title: 'The card and the picture', art: 'S311', cast: [],
-  alt: 'A small girl holding a word card, pictures of a dog, a sun and a fish on the table in front of her',
+  about: 'a door in a story, a word a girl did not know, and the clues that told her what it meant',
+  more: [{ serial: 'S312', after: 1, alt: 'The picture in the book, a door open just a little' }, { serial: 'S313', after: 2, alt: 'A kitten squeezing in through the gap of the door' }, { serial: 'S1571', after: 3, alt: 'The girl with one finger up, telling her grandpa her guess' }, { serial: 'S1573', after: 5, alt: 'The girl in bed, her bedroom door open a little and the hall light coming in through the gap' }],
+  title: 'The door was ajar', art: 'S311', cast: [],
+  alt: 'A small girl on a couch beside her grandpa, her hand on the open page of a picture book',
   words: [
-    'Nia had a card that said dog. On the table were three pictures, a dog, a sun and a fish. Where did the card go?',
-    'She put it on the sun. Her teacher smiled and shook her head. Not that one.',
-    'So Nia said the word out loud. Dog. She looked for the dog, and there it was, ears and a tail. The card went on the dog.',
-    'Then came sun. She said it, and looked for something round and yellow. There it was, so the card went on the sun.',
-    'Then fish, with its fins and scales. There. Three cards on three pictures, all of them matched.',
-    'Her teacher gave her more cards, cat, hat and cup. Nia said each word and found each picture, and she did not miss again.',
-    'A picture can show what a word means. Check that the word and the picture name the same thing.',
+    'Grandpa was reading Nia a story. The door was ajar, he read, and Nia put her hand on the page. Ajar? She did not know that word.',
+    'Grandpa waited. Nia looked at the picture. The door was not shut, and it was not wide open. It was open just a little.',
+    'Then she listened to the next words. A kitten squeezed in through the gap, read Grandpa. A gap! So there was a little space.',
+    'I think ajar means open a little, said Nia. Then she checked her guess. Could a kitten squeeze past a door that was open a little? Yes, so her guess made sense.',
+    'After the story, Nia went hunting. The closet door was shut, and the front door was shut. But her own bedroom door was open just a little. Ajar! said Nia.',
+    'That night Grandpa asked, door shut or door open? Ajar, please, said Nia, and the hall light came in through the gap.',
+    'So when a book has a new word, look at the picture, listen to the words around it, and check your guess.',
   ],
 };
 STORIES['trace-slant-letters'] = {
@@ -3488,7 +3488,7 @@ STORIES['trace-slant-letters'] = {
   title: 'Slants in the sand', art: 'S314', cast: [],
   alt: 'A small boy drawing a big letter V in wet sand with a stick, his dad sitting on a towel beside him, waves behind them',
   words: [
-    'Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. He drew a line straight down and a line straight across. Every letter he knew was made of those two.',
+    'Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. He drew a line straight down and a line straight across. He knew lots of letters made of those two.',
     'His sister asked for a V. Jamal tried straight down and then straight across, but that was not a V. That was an L.',
     'Slant, she said. Down a slant, then up a slant. Jamal tried it, and there was a point at the bottom. A V!',
     'Then came an A, two slants down from one point and a line across the middle. It looked like a tent with a bar.',
@@ -7803,7 +7803,7 @@ STORIES['ending-sounds'] = {
     'Caaat. There it was, a little tuh at the very end. His tongue tapped behind his teeth to make it.',
     'Then came bus. Busss. The last sound was sss, a hiss like a snake.',
     'Then dog, with guh at the end. After that came cup, and his lips popped on the puh at the very end.',
-    'Sam said every word in the kitchen slowly. Pan ended in nnn, spoon ended in nnn, and fork ended in kuh. He found every ending.',
+    'Sam said every word in the kitchen slowly. Pan ended in nnn, and fork ended in cuh. Then he heard nnn at the start of napkin. The same sound could start one word and end another!',
     'Say the word slowly. The last sound is the ending sound.',
   ],
 };
@@ -11996,6 +11996,240 @@ STORIES['heavier-and-holds-more'] = {
     '[slowly, warmly] Taller does not always hold more. Pouring tells which holds more.',
   ],
 };
+// The letter that turned around (big-and-small-more, pass QR, writer WL): a cup and a shoe stay themselves when they turn around, and a red paper b does not: it turns into d, and the
+// tall line tells which. Tavish is a one-off of this story.
+STORIES['big-and-small-more'] = {
+  about: 'a cup, a shoe and a red paper letter that changed its name when it turned around',
+  more: [{ serial: 'S4813', after: 1, alt: 'The boy holding up a small letter b cut out of red paper, a tall line with a circle beside it' }, { serial: 'S4814', after: 2, alt: 'Grandma pointing at the red paper letter on the table, the boy frowning' }, { serial: 'S4815', after: 4, alt: 'The boy with one finger on the tall line of the red paper letter' }, { serial: 'S4816', after: 5, alt: 'The boy pressing the red paper letter onto the lid of a box, Grandma smiling beside him' }],
+  title: 'The letter that turned around', art: 'S4812', cast: [],
+  alt: 'A boy at a kitchen table turning a cup around with both hands, one shoe on the floor by his chair, his grandma watching',
+  words: [
+    'Tavish turned his cup around on the table. Its handle faced the other way, and it was still a cup. He turned his shoe around, and it was still a shoe.',
+    'Then he picked up the small b he had cut out of red paper. It had a tall line, and then a circle. He turned it over to face the other way.',
+    'What a nice small d, said Grandma. Tavish frowned. It is not a d, he said. I made a b!',
+    'He turned the paper letter back, and it was b. He turned it over again, and it was d. One piece of paper had two names. How could that be?',
+    'Tavish put his finger on the tall line. When the line came first, the letter was b. When the circle came first, it was d. The line told him which one it was!',
+    'So he glued his b onto the lid of his bug box, with the tall line first. Now it could not turn around and change its name.',
+    'A cup is still a cup when it faces the other way. Letters are not like that. Where the line goes tells you which one it is.',
+  ],
+  audio: [
+    '[calmly] Tavish turned his cup around on the table. Its handle faced the other way, and it was still a cup. He turned his shoe around, and it was still a shoe.',
+    '[curious] Then he picked up the small b he had cut out of red paper. It had a tall line, and then a circle. He turned it over to face the other way.',
+    '[warmly] What a nice small d, said Grandma. [calmly] Tavish frowned. [in a bright, quick voice, upset] It is not a d, he said. I made a b!',
+    '[puzzled] He turned the paper letter back, and it was b. He turned it over again, and it was d. One piece of paper had two names. How could that be?',
+    '[pause] [slowly] Tavish put his finger on the tall line. When the line came first, the letter was b. When the circle came first, it was d. [delighted] The line told him which one it was!',
+    '[proud] So he glued his b onto the lid of his bug box, with the tall line first. Now it could not turn around and change its name.',
+    '[slowly, warmly] A cup is still a cup when it faces the other way. Letters are not like that. Where the line goes tells you which one it is.',
+  ],
+};
+// Two hooks (letter-sounds-more, pass QR, writer WL): two cousins whose names both start with cuh run for one coat hook, and one of them finds that his own first
+// letter is K. Calla and Kasimir are one-offs of this story.
+STORIES['letter-sounds-more'] = {
+  about: 'two cousins, one coat hook, and two letters that say the same sound',
+  more: [{ serial: 'S4818', after: 1, alt: 'The girl and the boy running down the hall toward one hook, coats in their arms' }, { serial: 'S4819', after: 3, alt: 'The boy looking down at the lunch bag in his hand, the girl still holding the hook' }, { serial: 'S4820', after: 4, alt: 'The boy pointing along the row to another hook, his mouth open' }, { serial: 'S4821', after: 5, alt: 'Two coats hanging on two hooks, the girl and the boy side by side, laughing' }],
+  title: 'Two hooks', art: 'S4817', cast: [],
+  alt: 'A girl and a boy in winter coats in a school hall, both reaching for the same coat hook, a row of hooks along the wall',
+  words: [
+    'It was the first cold day, and the hall had a new row of hooks. Each hook had one letter above it. Find the first letter of your name, said the teacher.',
+    'Calla said her name slowly, and it started with cuh. Her cousin Kasimir said his name, and it started with cuh too. They ran for the same hook.',
+    'The hook had a C above it. C says cuh, said Calla, so this hook is mine. But my name starts with cuh too! said Kasimir.',
+    'Then Kasimir saw his name on his lunch bag. Its first letter was a tall line with two slants. It was not a C at all. It was a K.',
+    'He looked down the row, and there was a hook with a K above it. They look different, he said, and they say the same sound!',
+    'Calla hung her coat under the C, and Kasimir hung his coat under the K. Then they said both names again, just to hear the cuh.',
+    'C and K do not look the same, but they say the same sound. Your ears find the sound, and your eyes find the letter.',
+  ],
+  audio: [
+    '[calmly] It was the first cold day, and the hall had a new row of hooks. Each hook had one letter above it. [warmly] Find the first letter of your name, said the teacher.',
+    '[calmly] Calla said her name slowly, and it started with cuh. Her cousin Kasimir said his name, and it started with cuh too. [excited] They ran for the same hook.',
+    '[calmly] The hook had a C above it. [in a bright, quick voice, sure of herself] C says cuh, said Calla, so this hook is mine. [in a bright, quick voice, upset] But my name starts with cuh too! said Kasimir.',
+    '[pause] [curious] Then Kasimir saw his name on his lunch bag. Its first letter was a tall line with two slants. It was not a C at all. It was a K.',
+    '[calmly] He looked down the row, and there was a hook with a K above it. [in a bright, quick voice, surprised] They look different, he said, and they say the same sound!',
+    '[warmly] Calla hung her coat under the C, and Kasimir hung his coat under the K. Then they said both names again, just to hear the cuh.',
+    '[slowly, warmly] C and K do not look the same, but they say the same sound. Your ears find the sound, and your eyes find the letter.',
+  ],
+};
+// The buzz hunt (letter-sounds-last, pass QR, writer WL): a zipper, a hand on a throat, a hunt for the sounds that buzz, and the X that waits at the end of fox.
+// Marit is a one-off of this story.
+STORIES['letter-sounds-last'] = {
+  about: 'a zipper, a hand on a throat, and a hunt for the sounds that buzz',
+  more: [{ serial: 'S4823', after: 1, alt: 'The girl hissing with a hand on her throat, her dad listening' }, { serial: 'S4824', after: 2, alt: 'The girl at a window with a hand on her throat, a van parked outside' }, { serial: 'S4825', after: 4, alt: 'The girl in bed with a hand on her throat, her dad holding a picture book with a fox on its cover' }, { serial: 'S4826', after: 5, alt: 'The girl asleep with one hand on her throat, her dad beside the bed' }],
+  title: 'The buzz hunt', art: 'S4822', cast: [],
+  alt: 'A girl in a hall pulling up the zipper of her coat with one hand on her throat, her dad kneeling beside her',
+  words: [
+    'Marit pulled up the zipper on her coat, and it went zzz. Put a hand on your throat, said her dad, and say zzz. She did, and her throat buzzed like a bee.',
+    'Now say sss, said Dad. Marit hissed like a snake. Her throat did not buzz at all. It was only air.',
+    'Marit wanted more buzzes. Out the window she saw a van, and she said vvv. Her throat buzzed! Then she said fff, like the start of fan, and the buzz was gone.',
+    'At bedtime Dad read a book about a fox. Marit kept a hand on her throat, and she waited for the letter X to start a word.',
+    'No word started with it. Then Dad said fox slowly, and Marit heard it at the very end, cuh-sss. X had been there the whole time, waiting at the end!',
+    'Marit fell asleep with one hand on her throat. Zzz, she said, and it buzzed one last time.',
+    'V and Z both buzz. Most letters like to start a word, and X likes to end one.',
+  ],
+  audio: [
+    '[calmly] Marit pulled up the zipper on her coat, and it went zzz. [warmly] Put a hand on your throat, said her dad, and say zzz. [delighted] She did, and her throat buzzed like a bee.',
+    '[warmly] Now say sss, said Dad. [calmly] Marit hissed like a snake. [surprised] Her throat did not buzz at all. It was only air.',
+    '[excited] Marit wanted more buzzes. Out the window she saw a van, and she said vvv. Her throat buzzed! [calmly] Then she said fff, like the start of fan, and the buzz was gone.',
+    '[calmly] At bedtime Dad read a book about a fox. Marit kept a hand on her throat, and she waited for the letter X to start a word.',
+    '[puzzled] No word started with it. [slowly] Then Dad said fox slowly, and Marit heard it at the very end, cuh-sss. [delighted] X had been there the whole time, waiting at the end!',
+    '[softly] Marit fell asleep with one hand on her throat. Zzz, she said, and it buzzed one last time.',
+    '[slowly, warmly] V and Z both buzz. Most letters like to start a word, and X likes to end one.',
+  ],
+};
+// Hot cocoa (vowel-sounds-k, pass QR, writer WL): a sign with H and T and an empty middle: A would make hat cocoa and U would make hut cocoa, and the boy
+// listens to the middle of hot. Fenn is a one-off of this story.
+STORIES['vowel-sounds-k'] = {
+  about: 'a cocoa stand, a sign with an empty middle, and the one vowel that makes the word',
+  more: [{ serial: 'S4828', after: 1, alt: 'The boy with his paintbrush up, looking at the empty middle of the sign' }, { serial: 'S4829', after: 2, alt: 'The boy laughing, a thought cloud above him showing a hat full of cocoa' }, { serial: 'S4830', after: 4, alt: 'The boy painting one big round O in the middle of the sign' }, { serial: 'S4831', after: 5, alt: 'The aunt handing a steaming cup to a man with cold hands, the boy grinning beside the sign' }],
+  title: 'Hot cocoa', art: 'S4827', cast: [],
+  alt: 'A boy and his aunt at a little cocoa stand at a winter fair, the boy holding a paintbrush in front of a blank sign',
+  words: [
+    'Fenn and his aunt had a cocoa stand at the winter fair. The sign needed one more word, and Fenn got to paint it. Hot, said his aunt. Hot cocoa.',
+    'Fenn painted an H, and at the end he painted a T. The middle was empty, and it needed a vowel. Which one went there?',
+    'He tried an A in his head, and that made hat. Hat cocoa! Nobody wants to drink a hat, he said.',
+    'He tried a U, and that made hut. Hut cocoa sounded like cocoa for a very small house.',
+    'So Fenn said hot very slowly, and he listened to the middle. It was the sound at the start of octopus. He painted a big round O.',
+    'His aunt poured the first cup for a man with cold hands. It is hot, just like the sign says, the man told them. Fenn looked at his O and grinned.',
+    'Change the vowel, and you change the word! The vowel in the middle makes the word.',
+  ],
+  audio: [
+    '[warmly] Fenn and his aunt had a cocoa stand at the winter fair. The sign needed one more word, and Fenn got to paint it. [cheerfully] Hot, said his aunt. Hot cocoa.',
+    '[calmly] Fenn painted an H, and at the end he painted a T. The middle was empty, and it needed a vowel. [curious] Which one went there?',
+    '[thoughtful] He tried an A in his head, and that made hat. [in a bright, quick voice, laughing] Hat cocoa! Nobody wants to drink a hat, he said.',
+    '[playful] He tried a U, and that made hut. Hut cocoa sounded like cocoa for a very small house.',
+    '[pause] [slowly] So Fenn said hot very slowly, and he listened to the middle. It was the sound at the start of octopus. [proud] He painted a big round O.',
+    '[warmly] His aunt poured the first cup for a man with cold hands. It is hot, just like the sign says, the man told them. [calmly] Fenn looked at his O and grinned.',
+    '[slowly, warmly] Change the vowel, and you change the word! The vowel in the middle makes the word.',
+  ],
+};
+// Boat, house (take-a-beat-away, pass QR, writer WL): a boathouse and a houseboat, the same two beats in two orders, and a girl who takes a beat away and trades
+// one all afternoon. Edda is a one-off of this story.
+STORIES['take-a-beat-away'] = {
+  about: 'a boathouse, a houseboat, and a girl who finds the same two beats in both',
+  more: [{ serial: 'S4833', after: 1, alt: 'A houseboat with windows, a door and a flowerpot floating by, a family waving from its porch' }, { serial: 'S4834', after: 2, alt: 'The girl pointing at the houseboat with her mouth open, her grandpa smiling' }, { serial: 'S4835', after: 4, alt: 'The girl looking up at a birdhouse on a post beside the shed, her grandpa beside her' }, { serial: 'S4836', after: 5, alt: 'The girl and her grandpa on the dock at night, moonlight on the lake' }],
+  title: 'Boat, house', art: 'S4832', cast: [],
+  alt: 'A girl and her grandpa on a dock beside a little wooden shed with a rowboat inside it, a lake behind them',
+  words: [
+    'Grandpa kept his rowboat in a little shed by the lake. This is my boathouse, he said. Edda said the word slowly. Boat, house. It had two beats.',
+    'Then something big came floating by. It had windows, a door and a flowerpot, and a family waved from its porch. What is that? asked Edda.',
+    'A houseboat, said Grandpa. Edda blinked. House, boat. Those were the same two beats! Somebody had put them the other way around.',
+    'So a boathouse is a house for boats, she said, and a houseboat is a boat you can live on. Grandpa nodded.',
+    'Edda played with beats all afternoon. She took boat away from boathouse, and house was left. She changed boat to bird, and she made birdhouse.',
+    'That night the sunlight was gone, and the lake turned silver. Edda changed one more beat. Moonlight, she whispered.',
+    'You can take a beat away from a word. You can change a beat, too. Order matters.',
+  ],
+  audio: [
+    '[warmly] Grandpa kept his rowboat in a little shed by the lake. This is my boathouse, he said. [slowly] Edda said the word slowly. Boat, house. It had two beats.',
+    '[curious] Then something big came floating by. It had windows, a door and a flowerpot, and a family waved from its porch. [in a bright, quick voice, curious] What is that? asked Edda.',
+    '[warmly] A houseboat, said Grandpa. [surprised] Edda blinked. House, boat. Those were the same two beats! Somebody had put them the other way around.',
+    '[thoughtful] So a boathouse is a house for boats, she said, and a houseboat is a boat you can live on. [calmly] Grandpa nodded.',
+    '[playful] Edda played with beats all afternoon. She took boat away from boathouse, and house was left. She changed boat to bird, and she made birdhouse.',
+    '[softly] That night the sunlight was gone, and the lake turned silver. Edda changed one more beat. [in a whisper] Moonlight, she whispered.',
+    '[slowly, warmly] You can take a beat away from a word. You can change a beat, too. Order matters.',
+  ],
+};
+// One change (trace-small-tall, pass QR, writer WL): Miss Fox's letter wall has six empty cards, and a clay n that gets bumped turns into h: one change makes
+// each of the last six letters. Liesl is a one-off of this story; Miss Fox and her wall are the three small-letter stories'.
+STORIES['trace-small-tall'] = {
+  about: 'a lump of clay, a small n that got bumped, and six new letters made with one change each',
+  more: [{ serial: 'S4838', after: 1, alt: 'The girl looking at a clay letter on the table, its line stretched up tall, her elbow beside it' }, { serial: 'S4839', after: 2, alt: 'The girl holding up a clay letter, a tall line with one hump, and smiling' }, { serial: 'S4840', after: 4, alt: 'Clay letters in a row on the table, the girl setting two small v shapes side by side' }, { serial: 'S4841', after: 5, alt: 'The girl pinning a card up on the letter wall, every card full, her teacher clapping' }],
+  title: 'One change', art: 'S4837', cast: [],
+  alt: 'A girl at a classroom table rolling a rope of clay, her teacher beside her, a wall of letter cards behind them',
+  words: [
+    'Six small cards on the letter wall were still empty. Miss Fox gave Liesl a lump of clay. Roll some ropes, she said, and make me a small n.',
+    'Liesl made a short line with one hump, and that was n. Then her elbow bumped the line, and the clay stretched up tall. Oh no, she said.',
+    'But it was not a mess. It was a tall line with one hump. That is small h, said Liesl. One change had made a new letter!',
+    'What else could change? She made a new n and gave it one more hump, and there was m. She made another n and stopped its hump early, and there was r.',
+    'She rolled a tall line and gave it two slants for k. She set two small v shapes side by side for w. Then she made a little Z, and that was small z.',
+    'Miss Fox handed her six cards. Liesl drew h, k, m, r, w and z, and she pinned them up. Now every card was full.',
+    'Six small letters were left. Most of them are a letter you know with one change. You can trace every letter now, big and small.',
+  ],
+  audio: [
+    '[calmly] Six small cards on the letter wall were still empty. Miss Fox gave Liesl a lump of clay. [warmly] Roll some ropes, she said, and make me a small n.',
+    '[calmly] Liesl made a short line with one hump, and that was n. Then her elbow bumped the line, and the clay stretched up tall. [in a bright, quick voice, upset] Oh no, she said.',
+    '[pause] [surprised] But it was not a mess. It was a tall line with one hump. [delighted] That is small h, said Liesl. One change had made a new letter!',
+    '[curious] What else could change? She made a new n and gave it one more hump, and there was m. She made another n and stopped its hump early, and there was r.',
+    '[playful] She rolled a tall line and gave it two slants for k. She set two small v shapes side by side for w. Then she made a little Z, and that was small z.',
+    '[proud] Miss Fox handed her six cards. Liesl drew h, k, m, r, w and z, and she pinned them up. Now every card was full.',
+    '[slowly, warmly] Six small letters were left. Most of them are a letter you know with one change. You can trace every letter now, big and small.',
+  ],
+};
+// Fog at the pond (four-sound-words, pass QR, writer WL): a boy reads frog as fog on a sunny day, looks for the fog, and finds the letter he skipped. Xavi is a
+// one-off of this story.
+STORIES['four-sound-words'] = {
+  about: 'a sign by a pond, a boy who reads fog on a sunny day, and the letter he skipped',
+  more: [{ serial: 'S4843', after: 1, alt: 'The boy looking around at a bright blue sky with one hand over his eyes, his mom beside him' }, { serial: 'S4844', after: 3, alt: 'The boy with one finger under the sign, his mom watching' }, { serial: 'S4845', after: 4, alt: 'A green frog jumping into the pond with a splash, the boy laughing' }, { serial: 'S4846', after: 5, alt: 'The boy on the path talking to three ducks, his mom smiling behind him' }],
+  title: 'Fog at the pond', art: 'S4842', cast: [],
+  alt: 'A boy and his mom on a path beside a pond, the boy pointing up at a wooden sign on a post',
+  words: [
+    'A wooden sign stood beside the path, and Xavi wanted to read it all by himself. He said the sounds of the first word. Fff, the octopus sound, guh. Fog!',
+    'Fog? Xavi looked around. The sun was bright, and the sky was blue. There was no fog anywhere. Why would a sign say fog?',
+    'His mom did not tell him. Read it once more, she said, and give every letter a turn.',
+    'Xavi put his finger under the first letter. Fff. He slid it along, and there was a letter he had skipped. Rrr! It stood right beside the f.',
+    'Fff, rrr, the octopus sound, guh. Frog! And just then something green went plop into the pond.',
+    'Xavi read the sign to every duck they passed. Frog pond, he told them. One little letter had turned the fog into a frog.',
+    'Two letters stand side by side, and each one keeps its own sound. So slow down, and say the sound of every letter.',
+  ],
+  audio: [
+    '[calmly] A wooden sign stood beside the path, and Xavi wanted to read it all by himself. He said the sounds of the first word. [slowly] Fff, the octopus sound, guh. [in a bright, quick voice] Fog!',
+    '[puzzled] Fog? Xavi looked around. The sun was bright, and the sky was blue. There was no fog anywhere. Why would a sign say fog?',
+    '[warmly] His mom did not tell him. Read it once more, she said, and give every letter a turn.',
+    '[slowly] Xavi put his finger under the first letter. Fff. He slid it along, and there was a letter he had skipped. [surprised] Rrr! It stood right beside the f.',
+    '[slowly] Fff, rrr, the octopus sound, guh. [delighted] Frog! And just then something green went plop into the pond.',
+    '[playful] Xavi read the sign to every duck they passed. Frog pond, he told them. [warmly] One little letter had turned the fog into a frog.',
+    '[slowly, warmly] Two letters stand side by side, and each one keeps its own sound. So slow down, and say the sound of every letter.',
+  ],
+};
+// One letter at a time (change-a-letter, pass QR, writer WL): three letter cards on a rug, and seven words made by one change each: cat, hat, bat, bag, bug, bus, us.
+// Goldie and her brother Imre are one-offs of this story.
+STORIES['change-a-letter'] = {
+  about: 'three letter cards on a rug, a sister and a brother, and seven words made by one change each',
+  more: [{ serial: 'S4848', after: 1, alt: 'The girl pointing at the first card in the row, her eyes wide' }, { serial: 'S4849', after: 2, alt: 'The brother holding one card up, the girl reaching for the last card in the row' }, { serial: 'S4850', after: 3, alt: 'The girl and her brother shouting with their arms up, a toy bug on the rug beside the cards' }, { serial: 'S4851', after: 5, alt: 'The girl and her brother lying on the rug with their chins in their hands, the cards between them, both laughing' }],
+  title: 'One letter at a time', art: 'S4847', cast: [],
+  alt: 'A girl and her big brother on a rug with three letter cards in a row between them',
+  words: [
+    'Three letter cards lay on the rug, c, a and t. Cat, read Goldie. Her brother Imre took away the c and put down an h. Your turn to read, he said.',
+    'Goldie started to sound out the whole word. Then she stopped. Only the first letter was new! The rest still said at. Hat, she said.',
+    'Now it was her turn to change one. She swapped the h for a b. Bat, read Imre. He changed the last letter, and bat turned into bag.',
+    'Goldie looked hard at the middle. She pulled out the a, and she pushed in a u. Bug! they both shouted.',
+    'Imre changed the g to an s, and the bug turned into a bus. Then Goldie took the b away, and nothing else. Us, she read. That is you and me!',
+    'They had made seven words, and they had moved only one card each time. Cat, hat, bat, bag, bug, bus, us.',
+    'Change just one letter, and a word turns into a new word! You don\'t have to start over.',
+  ],
+  audio: [
+    '[calmly] Three letter cards lay on the rug, c, a and t. [in a bright, quick voice] Cat, read Goldie. [calmly] Her brother Imre took away the c and put down an h. [playful] Your turn to read, he said.',
+    '[slowly] Goldie started to sound out the whole word. Then she stopped. [surprised] Only the first letter was new! The rest still said at. [in a bright, quick voice, proud] Hat, she said.',
+    '[calmly] Now it was her turn to change one. She swapped the h for a b. Bat, read Imre. He changed the last letter, and bat turned into bag.',
+    '[curious] Goldie looked hard at the middle. She pulled out the a, and she pushed in a u. [excited] Bug! they both shouted.',
+    '[playful] Imre changed the g to an s, and the bug turned into a bus. Then Goldie took the b away, and nothing else. [delighted] Us, she read. That is you and me!',
+    '[warmly] They had made seven words, and they had moved only one card each time. Cat, hat, bat, bag, bug, bus, us.',
+    '[slowly, warmly] Change just one letter, and a word turns into a new word! You don\'t have to start over.',
+  ],
+};
+// The book with no name (parts-of-a-book, pass QR, writer WL): two friends make a book and leave off its title and their names, so their teacher cannot tell who made it;
+// they add the title and a title page. Ulla and Tomasz are one-offs of this story.
+STORIES['parts-of-a-book'] = {
+  about: 'a book two friends made, a teacher who cannot tell who made it, and the page they left out',
+  more: [{ serial: 'S4853', after: 1, alt: 'A teacher on a chair holding up the paper book, a mitten drawn on its front, the children on the rug' }, { serial: 'S4854', after: 2, alt: 'The teacher with the book open in his hands, looking puzzled' }, { serial: 'S4855', after: 4, alt: 'The girl writing on the front cover of the book, the boy sliding a new page inside it' }, { serial: 'S4856', after: 5, alt: 'The girl and the boy standing in front of the class, holding up their book together' }],
+  title: 'The book with no name', art: 'S4852', cast: [],
+  alt: 'A girl and a boy at a classroom table making a paper book, the girl with a pencil and the boy with a crayon',
+  words: [
+    'Ulla and Tomasz made a book about a lost mitten. Ulla wrote the words, and Tomasz drew the pictures. They put it on the class shelf.',
+    'At story time the teacher held it up. What a nice book, he said. Who made it? He looked at the front, and it had a picture of a mitten and nothing else.',
+    'He opened it, and the story began on the very first page. This book has no name, he said, and I cannot tell who made it.',
+    'Ulla and Tomasz looked at each other. They knew what was missing! They carried the book back to their table.',
+    'On the front cover Ulla wrote the title, The Lost Mitten. Then they put in a new page, right inside the cover. It was a title page, with the title again and two names under it.',
+    'Ulla is the author, Tomasz told the class, because she wrote the words. And Tomasz is the illustrator, said Ulla, because he made the pictures.',
+    'A book tells you about itself before its story starts. The title is the book\'s name.',
+  ],
+  audio: [
+    '[warmly] Ulla and Tomasz made a book about a lost mitten. Ulla wrote the words, and Tomasz drew the pictures. [proud] They put it on the class shelf.',
+    '[calmly] At story time the teacher held it up. [warmly] What a nice book, he said. Who made it? [calmly] He looked at the front, and it had a picture of a mitten and nothing else.',
+    '[puzzled] He opened it, and the story began on the very first page. This book has no name, he said, and I cannot tell who made it.',
+    '[pause] [excited] Ulla and Tomasz looked at each other. They knew what was missing! [calmly] They carried the book back to their table.',
+    '[calmly] On the front cover Ulla wrote the title, The Lost Mitten. Then they put in a new page, right inside the cover. [proud] It was a title page, with the title again and two names under it.',
+    '[in a bright, quick voice, proud] Ulla is the author, Tomasz told the class, because she wrote the words. [in a bright, quick voice, proud] And Tomasz is the illustrator, said Ulla, because he made the pictures.',
+    '[slowly, warmly] A book tells you about itself before its story starts. The title is the book\'s name.',
+  ],
+};
 // End of pass QQ (writer WQ).
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
@@ -15452,14 +15686,14 @@ export const COLOR_PAGES = {
   'letter-sounds': ['D102', 'A boy bouncing a big ball in a park beside his dad on a bench with a big teddy bear, a bus passing on the road behind the fence'],
   'beginning-sounds': ['D103', 'A little mouse asleep in a striped mitten on a mat by the window, the moon shining outside and a mug on the sill'],
   'ending-sounds': ['D104', 'A cat on the shore watching a boat on the lake while a kite flies above, a tent and a hat on a post nearby'],
-  'rhymes': ['D105', 'A sleepy cat curled on a striped mat in a cozy room, a floppy hat and a baseball bat on hooks above it'],
+  'rhymes': ['D105', 'A sleepy cat curled on a striped mat in a cozy room, a floppy hat on a hook above it and a little bat with open wings flying past the window'],
   'tracing-letters': ['D106', 'A backyard where a toy train runs on its track past a tall tree, a tent, a turtle and a little table'],
   'tracing-small-letters': ['D107', 'A cat curled up on a cushion under a tree, a caterpillar on a leaf, a cup on a little table and a cloud in the sky'],
   'tracing-more-letters': ['D108', 'A kangaroo flying a kite on a grassy hill, a koala in a tree beside it, a kitten on the grass and a kettle on a picnic blanket'],
   'syllables': ['D109', 'Children in patterned shirts clapping in a circle on a classroom rug with a drum in the middle, a teacher clapping too, shelves and a window behind'],
   'sounding-out': ['D110', 'A cozy kitchen with a cat on a mat by an open door, a hat on a peg, a cup and a pot on the table and a rug'],
   'which-way-we-read': ['D111', 'A child on a classroom rug with a big picture book open to a row of animals walking left to right, one finger following them, a teacher and shelves behind'],
-  'word-meanings': ['D112', 'A dog looking at a fish in a bowl on a sunny windowsill, the sun shining in, a dog bed and a ball on the floor'],
+  'word-meanings': ['D112', 'A kitten squeezing in through a door that is open a little, a droopy flower in a pot on the windowsill, a bird sitting on the fence outside and a picture hanging crooked on the wall'],
   'trace-slant-letters': ['D113', 'A van parked beside an apple tree with a bird nest in its branches, a net and a basket of apples on the grass'],
   'teen-numbers': ['D114', 'A park picnic table with a checked cloth and an open box of juice pouches in two rows of five, three more pouches beside it, children in striped shirts, trees and a slide behind'],
   'adding-to-20': ['D115', 'Two children at a classroom table pouring marbles from two cloth bags into one big glass jar, a pencil cup, shelves of toys and a window behind'],
@@ -16097,19 +16331,19 @@ STORIES["making-ten"].audio = ["[warm] Hana had ten fingers, and her teacher sai
 STORIES["more-and-fewer-10"].audio = ["[waves on a beach] Kofi and his sister carried two buckets of shells up to Mom's blanket on the beach. My big bucket has more, said Kofi, because it is big. His sister said no.", "[gently] Do not guess, said Mom. Match them, one with one, and then you will know.", "[shells clattering] So they tipped out both buckets. Kofi laid his shells in a row on the blanket, and his sister set one of hers beside each of his.", "Kofi's row ran out first, and his sister still had shells with no partner. [happy] So my little bucket had more, she said.", "[curious] How many more? asked Mom. Kofi started to count his sister's whole row, and then he stopped. [thoughtful] I only have to count the ones left over, he said. [slowly, counting] One, two! You have two more.", "So Kofi and Mom walked down to the wet sand, and he found two more shells. He set them beside the two with no partner. Now every shell had a partner, and none were left over. [delighted] We are equal! said Kofi.", "[slowly, warmly] Match them, one with one, and count only the ones left over. The group with some left over has more."];
 // Letters (kindergarten), pass JK: audio tags for its fourteen stories.
 STORIES["letter-names"].audio = ["Ben knew lots of letters, but he did not know what came next. [slowly] A, B, C, D, and then he stopped. [stuck] His mouth stayed open and nothing came out.", "[a bus rumbling] His sister leaned over the bus seat and told him to sing it. Ben said he could not sing letters. [amused] But the bus ride was long, so he tried.", "[singing the alphabet song] A, B, C, D, E, F, G. The tune pulled the next letter out, and he did not have to think.", "[singing] H, I, J, K, and still going. L, M, N, O, P. The letters lined up like the bus seats.", "[singing, building] Q, R, S, then T, U, V, then W, X, Y and Z! He got all the way to the end, [clapping] and his sister clapped.", "The next day he sang it for the whole bus. Then he sang it backward, just to see, [laughing] and that was much harder.", "[slowly, warmly] Letters have names and an order. The order never changes, so you can tell what comes next."];
-STORIES["big-and-small-letters"].audio = ["[curious] Mia had two cards. One said G and one said g, and they did not look alike at all. One was tall, [playful] and one had a tail like a monkey.", "She was sure they were two different letters, because two cards meant two letters. [gently] Her teacher shook her head.", "Her teacher pointed at the big G and asked its name, and Mia said gee. Then her teacher pointed at the small g, and Mia said gee again.", "[delighted] Same name, so the same letter, just in different clothes. One was dressed up tall, and one was dressed down small.", "Mia tried more cards. Big B and small b were both called bee. Big D and small d were both called dee, and every pair had one name.", "She lined them up with the big letters on top and the small ones underneath. [proud] Twenty-six pairs and fifty-two cards made one alphabet.", "[slowly, warmly] Big and small are the same letter. One is dressed up. One is not."];
+STORIES["big-and-small-letters"].audio = ["[curious] Mia had two cards. One said G and one said g, and they did not look alike at all. One was tall, [playful] and one had a tail like a monkey.", "She was sure they were two different letters, because two cards meant two letters. [gently] Her teacher shook her head.", "Her teacher pointed at the big G and asked its name, and Mia said gee. Then her teacher pointed at the small g, and Mia said gee again.", "[warmly] Same name, so the same letter! They only had different shapes, a big one and a small one.", "[playful] Mia tried more cards. Big A and small a were both called ay. Big M and small m were both called em, and every pair had one name.", "She lined them up with the big letters on top and the small ones underneath. [proud] Twenty-six pairs and fifty-two cards made one alphabet.", "[slowly, warmly] Every letter has a big shape and a small shape, and both have the same name."];
 STORIES["letter-sounds"].audio = ["Leo said ball, and his teacher asked what sound it started with. Leo said B. [gently] That is its name, she said, but what is its sound?", "[surprised] A letter had a name and a sound? Leo had not known that. So he said ball again, slowly.", "He felt his lips pop right at the start. [a soft lip pop] Buh. That was it, and that was the sound.", "B was the letter and buh was the sound. [slowly, stressing each first sound] Ball started with buh, and so did bat, and so did bug.", "[playground sounds] Leo looked around the playground. Bus was buh, bird was buh, and bench was buh! [delighted] The whole place was full of buh.", "He found seven things that started with buh before recess ended. [a ball bouncing] He bounced the ball on every one of them.", "[slowly, warmly] Letters make sounds. The first sound of a word usually tells you its first letter."];
-STORIES["beginning-sounds"].audio = ["[curious] Ana had to find something that started with mmm. She held up a cup, but cup had no mmm. She held up a hat, and hat had no mmm either.", "[a little discouraged] So she sat down on the floor. Nothing in her room seemed to start with mmm, not her bed, not her book and not her ball.", "Then she saw her mitten on the dresser and said it slowly. [slowly, humming the m] Mmm-itten. Her lips closed, and they hummed.", "[delighted] Mmm! That was it. Mitten started with mmm, so she held it up high.", "What else? She looked out the window and saw the moon. [slowly, humming] Mmm-oon. Under the bed she found a toy mouse. [slowly, humming] Mmm-ouse.", "Mitten, moon, mouse, three things that started with mmm. [humming] She hummed it all through dinner. Milk! Meat! Mmm.", "[slowly, warmly] Say the name. Hear the first sound. Match it to the letter."];
-STORIES["ending-sounds"].audio = ["[curious] Sam could hear the start of cat, cuh, but he could not hear the end. It went by too fast. [quickly] Cat, and it was gone.", "His dad told him to say it slowly. Sam said cat. [slowly, teasing] Slower, said his dad, like a snail.", "[very slowly] Caaat. There it was, a little tuh at the very end. His tongue tapped behind his teeth to make it.", "Then came bus. Busss. The last sound was sss, a hiss like a snake.", "[slowly, stressing the last sounds] Then dog, with guh at the end. After that came cup, and his lips popped on the puh at the very end.", "Sam said every word in the kitchen slowly. Pan ended in nnn, spoon ended in nnn, and fork ended in kuh. [proud] He found every ending.", "[slowly, warmly] Say the word slowly. The last sound is the ending sound."];
-STORIES["rhymes"].audio = ["[softly, a bedtime voice] At bedtime Rosa heard a rhyme about a cat that sat on a hat. [giggling] She giggled, because cat and hat sounded like twins.", "[puzzled] Why did they sound alike? The starts were different, cuh and huh, not the same at all.", "[slowly] The ends were the same, at and at. Then a bat flew into the rhyme, and there was at again. Three words with one ending.", "[warmly] That was what made them rhyme, the same ending sound. Rosa listened for it after that.", "[playful, rhythmic] Mom read on. The dog on a log, og and og! A frog on the log, og! [clapping] Rosa clapped every time.", "[delighted] Then she made up rhymes of her own. Cat, hat, bat, mat, sat, rat! [softly] She was still going when the light went out.", "[slowly, warmly] Words rhyme when their last parts sound the same, like cat and hat. Listen to the end of each word."];
-STORIES["tracing-letters"].audio = ["[a finger squeaking on a foggy window] The window was foggy, and Diego pressed a finger on it to make a line. He wanted to make a T, like the one on his cup.", "He drew a line across, and then another line across. [puzzled] That looked like an equals sign, not a T.", "His mom put a dot at the top of the glass. [gently] Start here, she said. Go down the middle, lift your finger, and then go across the top.", "Diego put his finger on the dot. [slowly] Down the middle, lift, then across the top. [delighted] A T, dripping a little!", "[playful] He made another one next to it. Then he made an L, down and across the bottom, and an I, which was just down.", "By the time the fog cleared, the window was full of letters. [softly, a little wistful] Then the sun came out, and they all faded away.", "[slowly, warmly] Start at the dot. Follow the arrow. Lift your finger between lines."];
+STORIES["beginning-sounds"].audio = ["[curious] Ana had to find something that started with mmm. She held up a cup, but cup had no mmm. She held up a hat, and hat had no mmm either.", "[a little discouraged] So she sat down on the floor. Nothing in her room seemed to start with mmm, not her bed, not her book and not her ball.", "Then she saw her mitten on the dresser and said it slowly. [slowly, humming the m] Mmm-itten. Her lips closed, and they hummed.", "[delighted] Mmm! That was it. Mitten started with mmm, so she held it up high.", "What else? She looked out the window and saw the moon. [slowly, humming] Mmm-oon. Under the bed she found a toy mouse. [slowly, humming] Mmm-ouse.", "[proud] Mitten, moon and mouse made a group, because they all started with mmm. [playful] At dinner Ana made a whole sentence start that way. My mouse makes muffins!", "[slowly, warmly] Say each word slowly, and listen to how it starts."];
+STORIES["ending-sounds"].audio = ["[curious] Sam could hear the start of cat, cuh, but he could not hear the end. It went by too fast. [quickly] Cat, and it was gone.", "His dad told him to say it slowly. Sam said cat. [slowly, teasing] Slower, said his dad, like a snail.", "[very slowly] Caaat. There it was, a little tuh at the very end. His tongue tapped behind his teeth to make it.", "Then came bus. Busss. The last sound was sss, a hiss like a snake.", "[slowly, stressing the last sounds] Then dog, with guh at the end. After that came cup, and his lips popped on the puh at the very end.", "[playful] Sam said every word in the kitchen slowly. Pan ended in nnn, and fork ended in cuh. [surprised] Then he heard nnn at the start of napkin. The same sound could start one word and end another!", "[slowly, warmly] Say the word slowly. The last sound is the ending sound."];
+STORIES["rhymes"].audio = ["[softly, a bedtime voice] At bedtime Rosa heard a rhyme about a cat that sat on a hat. [giggling] She giggled, because cat and hat sounded like twins.", "[puzzled] Why did they sound alike? The starts were different, cuh and huh, not the same at all.", "[thoughtful] The last parts were the same, at and at. [playful] Then a bat flew into the rhyme, and there was at again. Three words shared one last part.", "[warmly] That was what made them rhyme. From the middle to the end, they sounded the same. Rosa listened for it after that.", "[playful, rhythmic] Mom read on. The dog on a log, og and og! A frog on the log, og! [clapping] Rosa clapped every time.", "[delighted] Then she made up rhymes of her own. Cat, hat, bat, mat, sat, rat! [softly] She was still going when the light went out.", "[slowly, warmly] Words rhyme when their last parts sound the same, like cat and hat. Say the words out loud, and listen from the middle to the end."];
+STORIES["tracing-letters"].audio = ["[a finger squeaking on a foggy window] The window was foggy, and Diego pressed a finger on it to make a line. He wanted to make a T, like the one on his cup.", "He drew a line across, and then another line across. [puzzled] That looked like an equals sign, not a T.", "His mom put a dot at the top of the glass. [gently] Start here, she said. Go down the middle, lift your finger, and then go across the top.", "Diego put his finger on the dot. [slowly] Down the middle, lift, then across the top. [delighted] A T, dripping a little!", "[playful] He made another one next to it. Then he made an L, down and across the bottom, and an I, which was just down.", "By the time the fog cleared, the window was full of letters. [softly, a little wistful] Then the sun came out, and they all faded away.", "[slowly, warmly] Lift your finger when one line ends, and start the next line at its own dot."];
 STORIES["tracing-small-letters"].audio = ["Lena traced a big C, and it stood up tall. Then came small c, and she made it just as tall. Her teacher looked at the page and read it out loud. [matter-of-fact] Big C, big C, she said.", "[puzzled] But that one is small c, said Lena. She looked from one to the other. They went around the same way and stopped in the same place, and they were just the same size.", "[gently] A small c has the same shape, said her teacher, but it sits low. Start at the dot, down here, and stay low.", "Lena tried it, around and stop. This time small c sat low on the line, like a curled-up cat, [pleased] and nobody could call it big.", "[slowly, tracing] Small o sat low too, once around and closed. Then Lena made small l sit low as well, and it looked like small i with its dot gone.", "[proud] So small l had to reach up tall, and small t did too. Lena traced a whole line of small letters, the low ones and the tall ones.", "[slowly, warmly] Most small letters sit low, and a few reach up tall. Start at the dot."];
 STORIES["tracing-more-letters"].audio = ["[chalk squeaking] Kai tried to draw a K, the first letter of his name, without lifting his chalk, and he got a wiggly snake with one leg. [giggles] It did not look like a K.", "His teacher laughed, kindly. [warmly] A K is not one line, she said. It is three.", "[slowly, a steady rhythm] Go down and lift, slant in to the middle and lift, and then slant out to the corner. That is three lines and two lifts.", "Kai tried it. [slowly] Down, lift, in, lift, and out to the corner. [proud] A K, clean and straight!", "[playful] Then he made an X, two slants that cross in the middle, with one lift. After that came a Y, two slants that meet and one line straight down.", "Lift, lift, lift, [chalk squeaking] and the chalk squeaked every time. Kai filled the whole board with letters made of lines.", "[slowly, warmly] One line at a time. Lift your finger between lines."];
-STORIES["syllables"].audio = ["[clapping in a circle] Ben clapped his name, Ben, in one clap. Maya clapped hers, Ma, ya, in two. [unsure] Then it was Elijah's turn, and he was not sure.", "He said his name fast, and it came out as one blur. [puzzled] How many claps was a blur?", "Say it slowly, said the teacher. [slowly, clapping each beat] E. Li. Jah. Clap, clap, clap. Three beats had been hiding in there the whole time.", "Elijah clapped it, E, li, jah, [delighted] and that made three! [proud] He grinned, and then he clapped it again, louder.", "They went around the circle. Sam was one clap, and Rosa was two, Ro, sa. Then a girl with a long name clapped four, [clapping four beats] Ma, ri, an, na!", "[playful, clapping] Then they clapped other words. Apple was ap, ple, and banana was ba, na, na. Every word had beats inside it.", "[slowly, warmly] Say the word slowly and clap once for each beat."];
-STORIES["sounding-out"].audio = ["[curious] There were three letters on the door, C, A and T, and Ana knew each one. What she did not know was the word.", "She said the letter names, [slowly] see, ay, tee, but that was not a word. It was just three names in a row.", "[helpful] Say the sounds, said her brother, not the names. [slowly, stressing each sound] C says cuh, A says the sound at the start of apple, and T says tuh.", "[slowly, then faster] Ana said them slowly, then faster and faster, until the sounds ran together. [excited] Cat! She said it again, louder. Cat!", "[a door creaking open] She opened the door, [a cat meowing] and there was the cat, sitting on the mat and looking up at her.", "Ana went looking for more doors. The next one had D, O and G on it. She sounded them out the same way, [delighted] and out came dog! [amused] There was no dog behind that door, but she read it anyway.", "[slowly, warmly] Say each letter sound in order. Then say the sounds fast together to hear the word."];
+STORIES["syllables"].audio = ["[clapping in a circle] Ben clapped his name in one clap. Maya clapped hers in two. Ma, ya. [unsure] Then it was Elijah's turn, and he was not sure.", "He said his name fast, and it came out as one blur. [puzzled] How many claps was a blur?", "Say it slowly, said the teacher. [slowly, clapping each beat] E. Li. Jah. Clap, clap, clap. Three beats had been hiding in there the whole time.", "Elijah clapped it. [slowly, clapping each beat] E, li, jah. [delighted] That made three! [proud] He grinned, and then he clapped it again, louder.", "They went around the circle. Sam was one clap, and Rosa was two. Ro, sa. Then a girl with a long name clapped four. [clapping four beats] Ma, ri, an, na!", "[playful, clapping] Then they clapped other words. Apple. App, pull. Banana. Bah, nan, nuh. [warmly] Every word had beats inside it, and the teacher said a beat was called a syllable.", "[slowly, warmly] Say the word slowly and clap once for each beat. A beat has a grown-up name. It is called a syllable."];
+STORIES["sounding-out"].audio = ["[curious] There were three letters on the door, C, A and T, and Ana knew each one. What she did not know was the word.", "She said the letter names, [slowly] see, ay, tee, but that was not a word. It was just three names in a row.", "[helpful] Say the sounds, said her brother, not the names. [slowly, stressing each sound] C says cuh, A says the sound at the start of apple, and T says tuh.", "[slowly, then faster] Ana said them slowly, then faster and faster, until the sounds ran together. [excited] Cat! She said it again, louder. Cat!", "[a door creaking open] She opened the door, [a cat meowing] and there was the cat, sitting on the mat and looking up at her.", "Ana went looking for more doors. The next one had D, O and G on it. She sounded them out the same way, [delighted] and out came dog! [amused] There was no dog behind that door, but she read it anyway.", "[slowly, warmly] Say the sounds of the letters in order, and the word says itself! Say the sounds fast, with no stops between them."];
 STORIES["which-way-we-read"].audio = ["Theo put his finger on the right side of the page and moved it to the left. The words came out backward. [puzzled] Dig can cat the, which made no sense at all.", "[frustrated] He tried starting in the middle, and that was even worse. He got half a line, and then nothing.", "[gently] [a finger tapping a page] In English, we start on the left, said his teacher, and she tapped the top corner. Go to the right, and at the end of the line, go back to the left and hop down.", "Theo started on the left. [slowly, reading] The cat can dig! Now the words made sense, and at the end of the line he hopped down.", "[steady, like a journey] Back to the left, then right again, line after line. The page had a road on it, and he was on the road.", "[proud] He read the whole page, and then the next one. His finger knew the way now, even with his eyes closed.", "[slowly, warmly] In English, start on the left. Go right. Then go back to the left and down to the next line."];
-STORIES["word-meanings"].audio = ["[curious] Nia had a card that said dog. On the table were three pictures, a dog, a sun and a fish. Where did the card go?", "She put it on the sun. Her teacher smiled and shook her head. [gently] Not that one.", "So Nia said the word out loud. [slowly] Dog. She looked for the dog, and there it was, ears and a tail. [pleased] The card went on the dog.", "[thoughtful] Then came sun. She said it, and looked for something round and yellow. There it was, so the card went on the sun.", "Then fish, with its fins and scales. There. [delighted] Three cards on three pictures, all of them matched.", "[proud] Her teacher gave her more cards, cat, hat and cup. Nia said each word and found each picture, and she did not miss again.", "[slowly, warmly] A picture can show what a word means. Check that the word and the picture name the same thing."];
-STORIES["trace-slant-letters"].audio = ["[waves rolling in] Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. He drew a line straight down and a line straight across. Every letter he knew was made of those two.", "His sister asked for a V. Jamal tried straight down and then straight across, but that was not a V. [giggles] That was an L.", "[helpful] Slant, she said. Down a slant, then up a slant. Jamal tried it, and there was a point at the bottom. [delighted] A V!", "Then came an A, two slants down from one point and a line across the middle. [playful] It looked like a tent with a bar.", "[slowly, tracing] Then came an N. It went down, then slanted, then went up. Three lines made an N, and slanted lines had made all three letters.", "V, A, N. [a wave washing over sand] Then a wave came and washed them away. Jamal drew them again, bigger and farther up the beach.", "[slowly, warmly] Slanted lines make V, A and N. Start at the dot and follow the arrow."];
+STORIES["word-meanings"].audio = ["[warmly] Grandpa was reading Nia a story. The door was ajar, he read, and Nia put her hand on the page. [puzzled] Ajar? She did not know that word.", "[calmly] Grandpa waited. [slowly] Nia looked at the picture. The door was not shut, and it was not wide open. It was open just a little.", "[curious] Then she listened to the next words. A kitten squeezed in through the gap, read Grandpa. [thoughtful] A gap! So there was a little space.", "[in a bright, quick voice] I think ajar means open a little, said Nia. [thoughtful] Then she checked her guess. Could a kitten squeeze past a door that was open a little? [pleased] Yes, so her guess made sense.", "[playful] After the story, Nia went hunting. The closet door was shut, and the front door was shut. But her own bedroom door was open just a little. [delighted] Ajar! said Nia.", "[softly] That night Grandpa asked, door shut or door open? [warmly] Ajar, please, said Nia, and the hall light came in through the gap.", "[slowly, warmly] So when a book has a new word, look at the picture, listen to the words around it, and check your guess."];
+STORIES["trace-slant-letters"].audio = ["[waves rolling in] Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. He drew a line straight down and a line straight across. He knew lots of letters made of those two.", "His sister asked for a V. Jamal tried straight down and then straight across, but that was not a V. [giggles] That was an L.", "[helpful] Slant, she said. Down a slant, then up a slant. Jamal tried it, and there was a point at the bottom. [delighted] A V!", "Then came an A, two slants down from one point and a line across the middle. [playful] It looked like a tent with a bar.", "[slowly, tracing] Then came an N. It went down, then slanted, then went up. Three lines made an N, and slanted lines had made all three letters.", "V, A, N. [a wave washing over sand] Then a wave came and washed them away. Jamal drew them again, bigger and farther up the beach.", "[slowly, warmly] Slanted lines make V, A and N. Start at the dot and follow the arrow."];
 // Looking at the world (kindergarten), pass JK: audio tags for its five stories.
 STORIES["day-and-night"].audio = ["[a rooster crowing at dawn] Every morning the rooster crowed, and every morning the sun came up. [proud, a little pompous] The rooster was sure he was the one doing it. One crow from him, and up came the sun.", "[softly] Then one morning he slept in. He was so tired from a long day. [sleepy] He tucked his beak under his wing and did not wake up.", "When he finally opened his eyes, the sun was already high in the sky. [surprised] It had come up without him! The rooster could hardly believe it.", "The sun did not need the rooster at all. [calm, explaining] Our Earth turns slowly, like a big ball spinning on a finger. That slow turning is what makes day and night.", "[slowly] When your side of the Earth turns to face the sun, it is day. When it turns away, it is night, [softly, in wonder] and that is when you can see the stars.", "[a rooster crowing] The rooster crowed anyway the next morning, [amused] just in case. But now he knew the truth. Day and night come from the Earth turning, not from a rooster.", "[slowly, warmly] The sun lights the day. At night the sky is dark. Day and night are the Earth turning."];
 STORIES["kinds-of-weather"].audio = ["[rain pattering on a roof] Rain came in the night, pit, pat, pit, pat on the roof. In the morning there was a puddle by the gate. [a splash] Rosa splashed right in it.", "[warm, birds singing] Then the sun came out, warm and bright. By lunch the puddle was small, and by dinner it was gone. Only a dark spot was left behind.", "[wind gusting] The next day the wind blew so hard that leaves ran across the yard. [surprised] Rosa's hat blew off. There was still no puddle.", "[hushed] Then one cold morning, white flakes came drifting down. [a delighted whisper] Snow! It landed on the gate, and it did not splash the way rain does. It just sat there.", "[slowly, listing] Rain, sun, wind, snow. Every day the sky did something different. Rosa looked out each morning to see what it had chosen.", "[thoughtful] The rain made the puddle, and the sun took it away. Then one warm afternoon the snow melted, and there was the puddle, back by the gate. [a splash] Rosa splashed right in it!", "[slowly, warmly] Weather is what the sky and the air are doing today. Look out the window and see."];
@@ -16216,8 +16450,8 @@ STORIES["keys-and-saving"].audio = ["Juno sat at the class computer for the firs
 STORIES["ask-plan-build"].audio = ["[water sloshing] Pepper the hamster tipped his water bowl again, and the shavings went soggy. [sighing] Milo mopped it up and asked why it tipped every day.", "They watched. Pepper climbed the edge of the bowl to drink, and over it went. So the question was what could hold it still.", "Ideas, said Miss Oak, lots of them, and no idea is silly yet. A heavier bowl, a box around it, tape. A tiny ladder, so Pepper would not climb. [children laughing] The class laughed, then thought.", "Milo drew the plan in four boxes. Cut a ring of cardboard, fold the edge, glue it, set the bowl in. He wanted to glue first. [firm, kind] Steps in order, said Miss Oak, or the glue dries on nothing.", "They built it and tested it. [a small crash] Pepper climbed the ring instead, and over went both. [disappointed] Milo's face fell. That is not a failure, said Miss Oak, that is a clue.", "So they fixed it. They cut the ring lower, so Pepper could step over it. [hopeful] Test two, and the bowl stayed. [warmly] Pepper drank and slept in dry shavings.", "[slowly, warmly] Ask, brainstorm, draw the plan, build it with a grown-up, test it and fix it. A failed test is a clue."];
 STORIES["tracing-bump-capitals"].audio = ["Bastian drew a B for his name tag, and it came out backward. [puzzled] The bumps stuck out to the left, and the line was on the right. It looked like a B in a mirror.", "Grandpa sat down beside him. [kindly] Draw the line first, he said, straight down, then go back to the top. Bastian drew the line and went back to the top dot.", "Now a bump, said Grandpa, out to the right and back in to the line. Bastian swung out and came back, a small bump on top, then a bigger one below.", "[pleased] There was his B, bumps on the right. D is one big bump, said Grandpa, P is one bump, and R is P with a leg. Bastian drew all four in a row.", "Which side do the bumps go on, asked Grandpa. The right, said Bastian, the same side as my right hand.", "The name tag got a new B, bumps out front. [proud] Bastian wore it to school, and nobody saw a mirror.", "[slowly, warmly] A line down first, then the bumps on the right. D has one big bump, P has one, B has two, and R is P with a leg."];
 STORIES["tracing-curve-capitals"].audio = ["Suki could trace every letter with straight lines. Then came S, and her finger kept making corners. [frustrated] Her S looked like a lightning bolt.", "An S has no corners, said her dad. It winds the way a snake does. [sand scraping] They went outside to the sandbox, and he drew a snake trail with a stick.", "Suki took the stick and followed the trail, slow where it bent. [slowly] Around to the left, then around to the right. No corners at all.", "Back inside, she traced S on the tablet the same way, slow where it bent. The corners were gone. She did it five times, just to feel it.", "Then came the others. G went around and made a little line in. U curved around the bottom. J curled at the end, and Q was an O with a tail.", "That night Suki drew a whole snake out of S shapes, winding across the page. Every bend was smooth. [warmly] Her dad hung it on the fridge.", "[slowly, warmly] A curve has no corners. Keep your finger moving, and slow down where the line bends."];
-STORIES["tracing-small-circles"].audio = ["Dario liked small o. It was just a circle, around to the left and back to the dot. The other small letters looked harder.", "[marker squeaking] Watch this, said Miss Fox, and she drew a small o with a short line on its right. Now it is small a, she said, and Dario blinked, because it was o with one line.", "She drew another o and gave it a tall line, up high. That is d, she said. Then an o with a line that went down past the bottom and curled left. That is g.", "And q, said Miss Fox, is an o with a line past the bottom and a little flick. Four letters, and every one starts as small o.", "Dario drew a row of circles. Then he added a short line, a tall line, a curl and a flick. The circles turned into a, d, g and q, one after another.", "[delighted] They are cousins, said Dario. Small o is the one who came first. He wrote the whole family across the top of his page.", "[slowly, warmly] Small a, d, g and q all start with a little circle. Then comes the line, short, tall, curling or with a flick."];
-STORIES["tracing-small-bumps"].audio = ["Imani wrote her p with the bump on the left. Now it looked like q, and the word pig looked like qig. [giggling] Her friend giggled.", "Miss Fox leaned over. The bump goes on the right, she said, for b and for p. Then look at the line. In b the line reaches up high.", "In p the line reaches down low, under the floor. Imani drew a tall line and a bump, and there was b. She drew a low line and a bump, and there was p.", "Small e is different, said Miss Fox. Start with a short line across the middle. Then go up and around to the left, and stop near the bottom.", "And f curls over at the top, comes down, and gets a short line across. Imani drew an e and an f, and then she drew them again, because they felt good.", "[satisfied] She fixed her pig, with the bump on the right. Then she wrote big and bed and fed, and every bump was where it belonged.", "[slowly, warmly] The bump goes on the right. Look at the line, up high for b and down low for p."];
+STORIES["tracing-small-circles"].audio = ["Dario liked small o. It was just a circle, around to the left and back to the dot. The other small letters looked harder.", "[marker squeaking] Watch this, said Miss Fox, and she drew a small o with a short line on its right. Now it is small a, she said, and Dario blinked, because it was o with one line.", "She drew another o and gave it a tall line, up high. That is d, she said. Then an o with a line that went down past the bottom and curled left. That is g.", "And q, said Miss Fox, is an o with a line past the bottom and a little flick. Every one starts with a little circle, like small o. [gently] Start it on the right side, where the line will go.", "[playful] Dario drew a row of circles. Then he added a short line, a tall line, a curl and a flick. The circles turned into a, d, g and q.", "[proud] They are cousins, said Dario, and he wrote the whole family across his page.", "[slowly, warmly] Small a, d, g and q all start with a little circle. Then comes the line, short, tall, curling or with a flick."];
+STORIES["tracing-small-bumps"].audio = ["Imani wrote her p with the bump on the left. Now it looked like q, and the word pig looked like qig. [giggling] Her friend giggled.", "Miss Fox leaned over. The bump goes on the right, she said, for b and for p. Then look at the line. In b the line reaches up high.", "In p the line reaches down low, under the floor. Imani drew a tall line and a bump, and there was b. She drew a low line and a bump, and there was p.", "Small e is different, said Miss Fox. Start with a short line across the middle. Then go up and around to the left, and stop near the bottom.", "And f curls over at the top, comes down, and gets a short line across. Imani drew an e and an f, and then she drew them again, because they felt good.", "[proud] She fixed her pig, with the bump on the right. Then she wrote bed. For b the tall line came first, and for d the little circle came first.", "[slowly, warmly] The bump goes on the right. Look at the line, up high for b and down low for p."];
 STORIES["tracing-small-curls"].audio = ["The letter wall had a card for every letter, big and small. Wren had traced most of them. Nine small cards were still empty. This week had three of them, s, j and y.", "Small s was easy once she thought of big S. [slowly] Around to the left, around to the right, winding the way a snake does, only smaller.", "Small j was small i with a tail. A line down past the bottom, curling to the left, then a dot on top. Wren drew the dot last and smiled.", "Small y took two tries. A short slant down, then a long slant that came down to meet it and kept going below the line. [pleased] On the second try, the slants met in the right spot.", "Miss Fox handed her three cards. Wren drew s, j and y, one on each, and pinned each one in its own place on the wall.", "[proud] Now every big letter had its card, and twenty small letters did too. Six small cards were still to come. Wren walked along the wall and read every one.", "[slowly, warmly] Now you can trace every big letter and twenty small ones. Start at the dot and follow the arrow."];
 STORIES["flat-shapes-1"].audio = ["[cheerful] Chloe was making a paper picture for her grandmother. [scissors snipping paper] She cut a tall, thin triangle for the roof of the house. Her cousin Ben looked at it and frowned.","[doubtful] That is not a triangle, he said. A triangle is short and wide, the way the one on the wall chart is.","Chloe looked at the chart. [unsure] Her roof did not look like that triangle at all, so maybe Ben was right. She picked up the scissors to cut a new one.","[thoughtful] Then she stopped and counted instead. [slowly] One side, two sides, three sides, and three corners where the sides met. The chart triangle had three sides and three corners too.","Being tall and thin did not change the sides. Being red or green did not change them either. [confident] A shape is named by its sides and its vertices, not by its look.","Ben counted the sides of her roof himself. [pleased] Three, he said, and he grinned, because it had been a triangle all along.","Chloe cut a hexagon for the window, with six sides, and Ben checked that one too. [playful] Six. It passed.","[slowly, warmly] Count the sides and the vertices. That is what makes a shape a shape."];
 STORIES["drawing-shapes"].audio = ["[energetic] Milo liked to draw fast. [crayon scribbling] He drew a circle in one swoop and a square in one swoop. Then he tried a hexagon, six sides, all in one swoop.","[disappointed] It came out wrong. The sides were different lengths, and one corner was round. The line stopped before it got back to the start, so there was a gap.","His sister looked at it. [kindly] A shape with a gap is not finished, she said. The line has to come all the way back to the dot.","She showed him the trick. [slowly] Put your finger on the dot, go to the first corner, and stop. Turn, go to the next corner, and stop again.","Milo tried it slowly, saying stop out loud at every corner. [slowly] Across the top, stop. Slant down and out, stop. [pleased] Six corners and six stops later, the line came back to the dot.","[delighted] It was a real hexagon, with six straight sides and six corners. He drew a rhombus the same way, and then a rectangle, stopping at every corner.","[slowly, warmly] Start at the dot, stop at every corner, and come all the way back."];

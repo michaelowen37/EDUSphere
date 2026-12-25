@@ -6215,13 +6215,13 @@ function WRITINGK_MODULES() { return [
         { say: 'Give the ball to Emmet. Which is the short way to say it? Give it to him! For Tilda, you would say give it to her, and for both of them, give it to them.', show: { kind: 'jot', show: 'mid.ball' } },
         { say: 'If Emmet has a hat, it is his hat. If Tilda has one, it is her hat, and a book they share is their book.', show: { kind: 'jot', show: 'mid.book' } },
         { say: 'Which word goes after a? Most words do, like a ball, a hat, a dog, a kite, a cup and a sock.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
-        { say: 'Which word goes after an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'egg' }, { kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'umbrella' }] } },
+        { say: 'Which word goes after an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
         { say: 'Some words tell what a thing is like. This ball is big and striped, and this other ball is tiny and spotted.', show: { kind: 'jot', show: 'is.ball.big.striped+is.ball.tiny.spotted' } },
         { say: 'Look for a tiny wet hat. Which picture shows it? One hat is wet but big, and one is tiny but striped, so listen for both words and look for both.', show: { kind: 'jot', show: 'is.hat.big.wet+is.hat.tiny.striped+is.hat.tiny.wet' } },
         { say: 'Your turn. Get a box and a toy, like this duck. Put it in the box, on the box and by the box, and tell a grown-up where it is each time. Then ask, whose toy is it?', show: { kind: 'jot', show: 'at.duck.in.box+at.duck.on.box+at.duck.by.box' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches a, an and words for size and look, and leaves out the word the and editing the child\'s own draft), K.10D.v in part (prepositions; this lesson teaches on, in, under, by, to and from, and leaves out the others and editing the child\'s own draft) and K.10D.vi in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches the objective and possessive ones, and leaves out the subjective ones, which She, he and they teaches, and editing the child\'s own draft), Texas TEKS Social Studies (Adopted 2026) 113.1(b)(7)(C) in part (describe individual ownership using the words mine and yours; this lesson has the child hear the words and pick the owner, and leaves out hearing the child use them), and Common Core L.K.1.E in part (use the most frequently occurring prepositions; this lesson teaches to, from, in, on and by, and leaves out out, off, for, of and with, and hearing the child use them).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches a, an and words for size and look, and leaves out the word the and editing the child\'s own draft), K.10D.v in part (prepositions; this lesson teaches on, in, under, by, to and from, and leaves out the others and editing the child\'s own draft) and K.10D.vi in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches the objective and possessive ones, and leaves out the subjective ones, which She, he and they teaches, and editing the child\'s own draft), Texas TEKS Social Studies (Adopted 2026) K.7C in part (describe individual ownership using the words mine and yours; this lesson teaches what each word means by who is talking, and leaves out hearing the child use them), and Common Core L.K.1.E in part (use the most frequently occurring prepositions; this lesson teaches to, from, in, on and by, and leaves out out, off, for, of and with, and hearing the child use them).'],
     generators: ['quc-little-where', 'quc-little-place', 'quc-little-whose', 'quc-little-short', 'quc-little-an', 'quc-little-both'],
   },
   // Check my sentence (pass QU, engineer C). The one new thing: a writer reads the sentence again, and checks four things, one at a time: a big letter
@@ -66638,7 +66638,9 @@ export const QUC_ACTS = { hop: 'hops', sleep: 'sleeps', dig: 'digs', swim: 'swim
 export const QUC_WHERE = { log: ['on', 'in', 'by', 'to', 'from'], box: ['on', 'in', 'by', 'to', 'from'], table: ['on', 'under', 'by'] };
 export const QUC_THINGS = ['bus', 'sock', 'box', 'cup', 'plate', 'key'];
 export const QUC_SHARE = ['kite', 'hat', 'ball', 'drum', 'book', 'boat'];
-export const QUC_IS = ['ball', 'hat', 'cup', 'sock', 'kite']; export const QUC_SIZES = ['tiny', 'big']; export const QUC_LOOKS = ['striped', 'spotted', 'wet'];
+export const QUC_IS = ['ball', 'hat', 'cup', 'sock', 'kite'];
+export const QUC_SIZES = ['tiny', 'big'];
+export const QUC_LOOKS = ['striped', 'spotted', 'wet'];
 const qucIn = (xs, x) => (Array.isArray(xs) ? xs.includes(x) : Object.prototype.hasOwnProperty.call(xs, x));
 export const qucRead = (tok) => { const p = String(tok).split('.'); const [k, a, b, c] = p; const n = p.length;
   if ((k === 'do' || k === 'two') && n === 3) return qucIn(QUC_WHO, a) && qucIn(QUC_ACTS, b) ? { kind: 'do', who: a, act: b, n: k === 'two' ? 2 : 1 } : null;
@@ -66740,7 +66742,8 @@ export const qucWhose = (speaker, word) => (word === 'ours' ? 'both' : word === 
 // The short way to say who: the longer way, the little word for a boy or a man, for a girl or a woman, and for more than one, and what it is said about.
 export const QUC_SHORT = [[(n, t) => `The ${t} belongs to ${n}.`, ['It is his', 'It is hers', 'It is theirs']], [(n, t) => `Give the ${t} to ${n}.`, ['Give it to him', 'Give it to her', 'Give it to them']], [(n, t) => `${n} ${/ and /.test(n) ? 'have' : 'has'} a ${t}.`, ['It is his {t}', 'It is her {t}', 'It is their {t}']]];
 const QUC_ABOUT = ['a boy', 'a girl', 'more than one']; const QUC_SHOW = [['Emmet', 'kid.emmet'], ['Tilda', 'kid.tilda'], ['Tilda and Emmet', 'kid.both']];
-export const QUC_AN = ['egg', 'apple', 'ant', 'octopus', 'umbrella', 'elephant']; export const QUC_A = ['ball', 'hat', 'dog', 'kite', 'cup', 'sock'];
+export const QUC_AN = ['egg', 'apple', 'ant', 'octopus', 'umbrella', 'elephant'];
+export const QUC_A = ['ball', 'hat', 'dog', 'kite', 'cup', 'sock'];
 Object.assign(GENERATORS, {
   // A sentence heard, and three pictures of the same animal and the same thing: only the little word tells. To is always beside from.
   'quc-little-where': (rng) => {
@@ -66787,7 +66790,8 @@ export const QUC_LINES = [
   { text: 'The hat is from Deb.', word: 'hat', near: ['hit', 'hot'], name: 'Deb' }, { text: 'The pen is from Viv.', word: 'pen', near: ['pan', 'pin'], name: 'Viv' }, { text: 'My dog is Max.', word: 'dog', near: ['dig', 'dug'], name: 'Max' }, { text: 'The bug is on Ben.', word: 'bug', near: ['big', 'bag'], name: 'Ben' },
   { text: 'We can go to Kim.', word: 'can', near: [], name: 'Kim' }, { text: 'I can get Meg a cup.', word: 'cup', near: ['cap', 'cub'], name: 'Meg' }, { text: 'He and Gil are wet.', word: 'wet', near: [], name: 'Gil' }, { text: 'The map is from Sam.', word: 'map', near: ['mop', 'nap'], name: 'Sam' },
 ];
-export const QUC_NAMES = ['Gil', 'Deb', 'Viv', 'Sam', 'Ben', 'Meg', 'Max', 'Kim']; export const QUC_NOTNAMES = ['van', 'pen', 'map', 'hat', 'cup', 'dog', 'cat', 'bed', 'pig', 'bug', 'log', 'net'];
+export const QUC_NAMES = ['Gil', 'Deb', 'Viv', 'Sam', 'Ben', 'Meg', 'Max', 'Kim'];
+export const QUC_NOTNAMES = ['van', 'pen', 'map', 'hat', 'cup', 'dog', 'cat', 'bed', 'pig', 'bug', 'log', 'net'];
 const qucGap = (w) => w.replace(/[aeiou]/, '');
 // The mistakes a line can have, what is said about each, and the line with it made. mid is a big letter where none belongs.
 export const QUC_SLIPS = {

@@ -21835,7 +21835,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     ok('Find the Letter is First Sounds and Letters\' only game, a young spot game with the letters board', !!game && game.kind === 'spot' && game.spot === 'letters' && game.young && !game.minGrade && L.COURSE_GAMES['first-sounds-pk'].join() === 'spot-first-sounds');
   }
   let repeats = 0; for (const gr of L.GRADES) { const ks = L.COURSES.filter((c) => c.grade === gr).flatMap((c) => L.COURSE_GAMES[c.id].map(kindOf)); repeats += ks.length - new Set(ks).size; }
-  ok('kinds repeated inside a grade stay at or under 10 (new kinds, timelines, the periodic table and find the evidence, 2026-09-25; world capitals in world geography, 2026-10-02)', repeats <= 10, `${repeats}`);
+  ok('kinds repeated inside a grade stay at or under 11 (new kinds, timelines, the periodic table and find the evidence, 2026-09-25; world capitals in world geography, 2026-10-02; kindergarten\'s Little Word Pairs beside Pairs, pass QU: one little word apart, not one shape)', repeats <= 11, `${repeats}`);
   // Since pass MC the first game on the list opens on day one only when its course owns another game on the list (or it is a
   // starter, or Mikey's exception), so a kindergartner with Counting and Letters, two courses of one game each, starts with the
   // starters alone and each course still has its game to unlock.

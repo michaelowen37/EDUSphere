@@ -52541,7 +52541,7 @@ export const QRS2_MORE = {
 function qrs2More(rng) { const how = pick(rng, Object.keys(QRS2_MORE)); const [need, prompt, stories, say, why] = QRS2_MORE[how]; const story = pick(rng, stories);
   return qrs2Ask(rng, { story: story ? `Listen. ${story}` : null, prompt, show: `plant.${how}`, answer: qrs2T(`need.${need}`), about: [`plant ${how}`, `more ${need}`], explain: `${QRS2_JOB[need][0]}. ${say}`, wrong: Object.entries(why).map(([t, w]) => [qrs2T(`need.${t}`), QRS2_JOB[t][0], w]) }); }
 // Which need is missing? A chart of five needs with one square empty, for a little plant, a sunflower and a tree.
-function qrs2Missing(rng) { const who = pick(rng, ['plant', 'sunflower', 'tree']); const gone = pick(rng, QRS2_FIVE[who]); 
+function qrs2Missing(rng) { const who = pick(rng, ['plant', 'sunflower', 'tree']); const gone = pick(rng, QRS2_FIVE[who]);
   return qrs2Ask(rng, { prompt: `Which need of the ${who} is missing?`, show: `five.${who}.${gone}`, answer: qrs2T(`need.${gone}`), about: [`missing ${gone}`], explain: `${QRS2_JOB[gone][0]}. The other four needs are here, and the ${who} needs all five.`, wrong: shuffle(rng, QRS2_FIVE[who].filter((x) => x !== gone)).slice(0, 2).map((x) => [qrs2T(`need.${x}`), QRS2_JOB[x][0], 'has a picture in the chart, so it is not missing.']) }); }
 // What each need does. A row is the question, the need, the explanation, and the wrong needs that could not be right too: a plant uses
 // air and water to make its food as well, so neither is offered beside the sunlight there.

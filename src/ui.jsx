@@ -1964,7 +1964,144 @@ const miniCow = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k}) tra
 const miniFish = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k}) translate(-50 -50)`}><path d="M70 50l18-14v28z" fill="#2F66A8" /><ellipse cx="46" cy="50" rx="28" ry="16" fill="#5B95D2" stroke="#2F66A8" strokeWidth="3" /><circle cx="32" cy="46" r="3.5" fill="#FFFFFF" /><circle cx="33" cy="46" r="1.6" fill="#1A1A1A" /></g>;
 // The class drawings' paper, as Draw and tell's drawings wear it, and the part of a drawing that sits inside it.
 const classPaper = (dk) => <rect x="6" y="6" width="88" height="88" rx="5" fill="#FFFDF5" stroke={dk ? '#E9EEF0' : '#6F7A76'} strokeWidth="3" />;
+// The things of kindergarten's Sorting things (pass QR, engineer S3), each drawn by QRS3Thing from its look's own words: a shape (a ball, a
+// plate, a star, a square, a cup, a spoon, a hat, a boat, a box or a sock), a color, and what it is made of. Each material has a sign a child
+// can see, the one the lesson teaches, so a thing's color and shape never tell it: wood has wavy lines, metal has bright stripes of shine, a red
+// stick shows through glass, paper has folds, and cloth has stitches. QRS3_INKS holds each color's fill, its edge on light ground and its edge
+// on a dark tile.
+const QRS3_INKS = { red: ['#DB6A55', '#8E3A27', '#F6B3A5'], blue: ['#6AA0DA', '#2A5488', '#B4D2F2'], yellow: ['#F4C95D', '#7A5E12', '#F9E2A0'], brown: ['#DDAE72', '#6E4420', '#F0CFA0'], gray: ['#C3CBD0', '#4F5A60', '#E3E9EC'], clear: ['#D6EEF8', '#3F6C82', '#BFE3F2'] };
+const QRS3_SHAPES = {
+  ball: 'M50 12 A38 38 0 1 1 49.9 12 Z', plate: 'M50 10 A40 40 0 1 1 49.9 10 Z', square: 'M14 14 H86 V86 H14 Z',
+  star: 'M50 6 L61.5 36 L94 38 L68.5 58 L77 90 L50 72 L23 90 L31.5 58 L6 38 L38.5 36 Z',
+  cup: 'M20 18 H70 L65 88 H25 Z', spoon: 'M50 4 Q71 6 70 30 Q69 47 55.5 50 L57 92 Q50 98 43 92 L44.5 50 Q31 47 30 30 Q29 6 50 4 Z',
+  hat: 'M6 82 Q8 72 22 70 Q22 18 50 18 Q78 18 78 70 Q92 72 94 82 Q50 92 6 82 Z', paperhat: 'M50 14 L94 82 H6 Z',
+  boat: 'M6 56 L94 56 L76 88 H24 Z', sock: 'M34 8 H66 V50 Q68 58 80 62 Q94 68 88 82 Q84 91 70 91 H46 Q34 90 34 74 Z', box: 'M12 32 L50 16 L88 32 V74 L50 92 L12 74 Z',
+};
+function QRS3Thing({ look, dk, uid }) {
+  const [shape, words] = look.split('~'); const parts = words.split('-'); const stuff = parts[parts.length - 1];
+  const color = parts.length > 1 ? parts[0] : { wood: 'brown', metal: 'gray', glass: 'clear' }[stuff];
+  const [fill, lightEdge, darkEdge] = QRS3_INKS[color]; const edge = dk ? darkEdge : lightEdge; const ink = lightEdge;
+  const d = QRS3_SHAPES[shape === 'hat' && stuff === 'paper' ? 'paperhat' : shape]; const clip = `qrs3${uid}`; const line = { fill: 'none', stroke: ink, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  const edged = { stroke: edge, strokeWidth: 3.5, strokeLinejoin: 'round' }; const seeThrough = stuff === 'glass' ? 0.72 : 1;
+  const body = <g>{shape === 'cup' && <path d="M69 34 Q94 32 91 52 Q89 68 66 68" fill="none" stroke={edge} strokeWidth="8" strokeLinecap="round" />}{shape === 'boat' && <path d="M50 8 L78 56 H22 Z" fill={fill} fillOpacity={seeThrough} {...edged} />}<path d={d} fill={fill} fillOpacity={seeThrough} {...edged} /></g>;
+  return <g><clipPath id={clip}><path d={d} />{shape === 'boat' && <path d="M50 8 L78 56 H22 Z" />}</clipPath>
+    {stuff === 'glass' && <path d={d} fill="#F2FAFD" />}{stuff === 'glass' && <path d="M10 95 L92 6" stroke="#C0392B" strokeWidth="6" strokeLinecap="round" />}{body}
+    <g clipPath={`url(#${clip})`}>
+      {stuff === 'wood' && <g {...line} strokeWidth="2.6">{[18, 32, 62, 76, 90].map((y) => <path key={y} d={`M0 ${y} Q25 ${y - 7} 50 ${y} T100 ${y}`} />)}<path d="M0 47 Q30 39 38 45 M62 49 Q80 52 100 46" /><ellipse cx="50" cy="47" rx="8" ry="4.5" /></g>}
+      {stuff === 'metal' && <g><path d="M-4 66 L66 -4 H84 L-4 84 Z" fill="#FFFFFF" opacity="0.85" /><path d="M30 104 L104 30 V38 L38 104 Z" fill="#FFFFFF" opacity="0.7" /><path d="M62 104 L104 62 V76 L76 104 Z" fill={ink} opacity="0.35" /></g>}
+      {stuff === 'glass' && <path d="M26 58 L58 26 M30 72 L46 56" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />}
+      {stuff === 'paper' && <g><path d="M50 0 L100 0 V100 H50 Z" fill={ink} opacity="0.2" /><path d="M50 50 L0 100 H100 Z" fill="#FFFFFF" opacity="0.35" /><path d="M50 0 V100 M50 50 L0 100 M50 50 L100 100" {...line} strokeWidth="2.4" /></g>}
+    </g>
+    {stuff === 'cloth' && <g transform="translate(50 50) scale(0.8) translate(-50 -50)"><path d={d} {...line} strokeWidth="4" strokeDasharray="7 7" strokeLinecap="butt" /></g>}
+    {shape === 'plate' && <circle cx="50" cy="50" r="25" {...line} strokeWidth="2.6" />}
+    {shape === 'box' && <path d="M12 32 L50 48 L88 32 M50 48 V92" {...line} strokeWidth="3" />}
+    {shape === 'hat' && stuff === 'cloth' && <path d="M22 70 Q50 78 78 70" {...line} strokeWidth="3" />}
+    <path d={d} fill="none" {...edged} /></g>;
+}
+// A pile of three things on a tray, the way the lesson sorts them: always paper-light inside, so its things look the same in both themes.
+// QRS3_PILES says what each pile holds, the same three as QRS3_PILE_HAS in logic.mjs, which the rules test compares.
+const QRS3_PILES = {
+  'red': ['star~red-cloth', 'square~red-paper', 'boat~red-wood'],
+  'blue': ['hat~blue-cloth', 'boat~blue-paper', 'ball~blue-wood'],
+  'yellow': ['star~yellow-metal', 'hat~yellow-paper', 'square~yellow-cloth'],
+  'round': ['ball~red-cloth', 'plate~glass', 'ball~yellow-wood'],
+  'star': ['star~blue-paper', 'star~red-wood', 'star~yellow-cloth'],
+  'square': ['square~red-wood', 'square~blue-cloth', 'square~yellow-paper'],
+  'wood': ['spoon~wood', 'boat~red-wood', 'ball~yellow-wood'],
+  'metal': ['spoon~metal', 'star~yellow-metal', 'box~red-metal'],
+  'paper': ['hat~yellow-paper', 'boat~blue-paper', 'square~red-paper'],
+  'glass': ['cup~glass', 'plate~blue-glass', 'star~yellow-glass'],
+  'soft': ['feather', 'sock~red-cloth', 'teddy'],
+  'rough': ['log', 'rock', 'bricks'],
+  'smooth': ['cup~glass', 'spoon~metal', 'apple'],
+  'red-round': ['ball~red-cloth', 'plate~red-paper', 'ball~red-wood'],
+  'blue-star': ['star~blue-paper', 'star~blue-cloth', 'star~blue-wood'],
+  'yellow-square': ['square~yellow-paper', 'square~yellow-cloth', 'square~yellow-wood'],
+  'blue-cloth': ['hat~blue-cloth', 'square~blue-cloth', 'sock~blue-cloth'],
+  'yellow-paper': ['hat~yellow-paper', 'plate~yellow-paper', 'boat~yellow-paper'],
+  'red-wood': ['boat~red-wood', 'box~red-wood', 'ball~red-wood'],
+  'metal-star': ['star~yellow-metal', 'star~metal', 'star~red-metal'],
+};
+function QRS3Pile({ kind, dk, uid }) {
+  const spots = [[5, 6], [49, 6], [27, 49]];
+  return <g><rect x="2" y="2" width="96" height="96" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" />{QRS3_PILES[kind].map((look, i) => (look.includes('~') ? <g key={look} transform={`translate(${spots[i][0]} ${spots[i][1]}) scale(0.46)`}><QRS3Thing look={look} dk={false} uid={`${uid}p${i}`} /></g> : pp6uiIcon(look, spots[i][0] - 1, spots[i][1] - 1, 0.48)))}</g>;
+}
 const ICON_LOOKS = {
+  // Sorting things' things and its piles (pass QR, engineer S3), each drawn from its own words by QRS3Thing and QRS3Pile, above.
+  'ball~blue-cloth': ({ dk, uid }) => <QRS3Thing look="ball~blue-cloth" dk={dk} uid={uid} />,
+  'ball~blue-wood': ({ dk, uid }) => <QRS3Thing look="ball~blue-wood" dk={dk} uid={uid} />,
+  'ball~red-cloth': ({ dk, uid }) => <QRS3Thing look="ball~red-cloth" dk={dk} uid={uid} />,
+  'ball~red-wood': ({ dk, uid }) => <QRS3Thing look="ball~red-wood" dk={dk} uid={uid} />,
+  'ball~yellow-cloth': ({ dk, uid }) => <QRS3Thing look="ball~yellow-cloth" dk={dk} uid={uid} />,
+  'ball~yellow-wood': ({ dk, uid }) => <QRS3Thing look="ball~yellow-wood" dk={dk} uid={uid} />,
+  'boat~blue-paper': ({ dk, uid }) => <QRS3Thing look="boat~blue-paper" dk={dk} uid={uid} />,
+  'boat~red-wood': ({ dk, uid }) => <QRS3Thing look="boat~red-wood" dk={dk} uid={uid} />,
+  'boat~yellow-paper': ({ dk, uid }) => <QRS3Thing look="boat~yellow-paper" dk={dk} uid={uid} />,
+  'box~red-metal': ({ dk, uid }) => <QRS3Thing look="box~red-metal" dk={dk} uid={uid} />,
+  'box~red-wood': ({ dk, uid }) => <QRS3Thing look="box~red-wood" dk={dk} uid={uid} />,
+  'box~wood': ({ dk, uid }) => <QRS3Thing look="box~wood" dk={dk} uid={uid} />,
+  'box~yellow-paper': ({ dk, uid }) => <QRS3Thing look="box~yellow-paper" dk={dk} uid={uid} />,
+  'cup~blue-paper': ({ dk, uid }) => <QRS3Thing look="cup~blue-paper" dk={dk} uid={uid} />,
+  'cup~glass': ({ dk, uid }) => <QRS3Thing look="cup~glass" dk={dk} uid={uid} />,
+  'cup~metal': ({ dk, uid }) => <QRS3Thing look="cup~metal" dk={dk} uid={uid} />,
+  'cup~wood': ({ dk, uid }) => <QRS3Thing look="cup~wood" dk={dk} uid={uid} />,
+  'hat~blue-cloth': ({ dk, uid }) => <QRS3Thing look="hat~blue-cloth" dk={dk} uid={uid} />,
+  'hat~red-paper': ({ dk, uid }) => <QRS3Thing look="hat~red-paper" dk={dk} uid={uid} />,
+  'hat~yellow-paper': ({ dk, uid }) => <QRS3Thing look="hat~yellow-paper" dk={dk} uid={uid} />,
+  'plate~blue-glass': ({ dk, uid }) => <QRS3Thing look="plate~blue-glass" dk={dk} uid={uid} />,
+  'plate~blue-paper': ({ dk, uid }) => <QRS3Thing look="plate~blue-paper" dk={dk} uid={uid} />,
+  'plate~glass': ({ dk, uid }) => <QRS3Thing look="plate~glass" dk={dk} uid={uid} />,
+  'plate~metal': ({ dk, uid }) => <QRS3Thing look="plate~metal" dk={dk} uid={uid} />,
+  'plate~red-paper': ({ dk, uid }) => <QRS3Thing look="plate~red-paper" dk={dk} uid={uid} />,
+  'plate~red-wood': ({ dk, uid }) => <QRS3Thing look="plate~red-wood" dk={dk} uid={uid} />,
+  'plate~wood': ({ dk, uid }) => <QRS3Thing look="plate~wood" dk={dk} uid={uid} />,
+  'plate~yellow-paper': ({ dk, uid }) => <QRS3Thing look="plate~yellow-paper" dk={dk} uid={uid} />,
+  'sock~blue-cloth': ({ dk, uid }) => <QRS3Thing look="sock~blue-cloth" dk={dk} uid={uid} />,
+  'sock~red-cloth': ({ dk, uid }) => <QRS3Thing look="sock~red-cloth" dk={dk} uid={uid} />,
+  'spoon~metal': ({ dk, uid }) => <QRS3Thing look="spoon~metal" dk={dk} uid={uid} />,
+  'spoon~wood': ({ dk, uid }) => <QRS3Thing look="spoon~wood" dk={dk} uid={uid} />,
+  'square~blue-cloth': ({ dk, uid }) => <QRS3Thing look="square~blue-cloth" dk={dk} uid={uid} />,
+  'square~blue-paper': ({ dk, uid }) => <QRS3Thing look="square~blue-paper" dk={dk} uid={uid} />,
+  'square~glass': ({ dk, uid }) => <QRS3Thing look="square~glass" dk={dk} uid={uid} />,
+  'square~metal': ({ dk, uid }) => <QRS3Thing look="square~metal" dk={dk} uid={uid} />,
+  'square~red-cloth': ({ dk, uid }) => <QRS3Thing look="square~red-cloth" dk={dk} uid={uid} />,
+  'square~red-paper': ({ dk, uid }) => <QRS3Thing look="square~red-paper" dk={dk} uid={uid} />,
+  'square~red-wood': ({ dk, uid }) => <QRS3Thing look="square~red-wood" dk={dk} uid={uid} />,
+  'square~yellow-cloth': ({ dk, uid }) => <QRS3Thing look="square~yellow-cloth" dk={dk} uid={uid} />,
+  'square~yellow-paper': ({ dk, uid }) => <QRS3Thing look="square~yellow-paper" dk={dk} uid={uid} />,
+  'square~yellow-wood': ({ dk, uid }) => <QRS3Thing look="square~yellow-wood" dk={dk} uid={uid} />,
+  'star~blue-cloth': ({ dk, uid }) => <QRS3Thing look="star~blue-cloth" dk={dk} uid={uid} />,
+  'star~blue-paper': ({ dk, uid }) => <QRS3Thing look="star~blue-paper" dk={dk} uid={uid} />,
+  'star~blue-wood': ({ dk, uid }) => <QRS3Thing look="star~blue-wood" dk={dk} uid={uid} />,
+  'star~metal': ({ dk, uid }) => <QRS3Thing look="star~metal" dk={dk} uid={uid} />,
+  'star~red-cloth': ({ dk, uid }) => <QRS3Thing look="star~red-cloth" dk={dk} uid={uid} />,
+  'star~red-metal': ({ dk, uid }) => <QRS3Thing look="star~red-metal" dk={dk} uid={uid} />,
+  'star~red-paper': ({ dk, uid }) => <QRS3Thing look="star~red-paper" dk={dk} uid={uid} />,
+  'star~red-wood': ({ dk, uid }) => <QRS3Thing look="star~red-wood" dk={dk} uid={uid} />,
+  'star~wood': ({ dk, uid }) => <QRS3Thing look="star~wood" dk={dk} uid={uid} />,
+  'star~yellow-cloth': ({ dk, uid }) => <QRS3Thing look="star~yellow-cloth" dk={dk} uid={uid} />,
+  'star~yellow-glass': ({ dk, uid }) => <QRS3Thing look="star~yellow-glass" dk={dk} uid={uid} />,
+  'star~yellow-metal': ({ dk, uid }) => <QRS3Thing look="star~yellow-metal" dk={dk} uid={uid} />,
+  'pile~red': ({ dk, uid }) => <QRS3Pile kind="red" dk={dk} uid={uid} />,
+  'pile~blue': ({ dk, uid }) => <QRS3Pile kind="blue" dk={dk} uid={uid} />,
+  'pile~yellow': ({ dk, uid }) => <QRS3Pile kind="yellow" dk={dk} uid={uid} />,
+  'pile~round': ({ dk, uid }) => <QRS3Pile kind="round" dk={dk} uid={uid} />,
+  'pile~star': ({ dk, uid }) => <QRS3Pile kind="star" dk={dk} uid={uid} />,
+  'pile~square': ({ dk, uid }) => <QRS3Pile kind="square" dk={dk} uid={uid} />,
+  'pile~wood': ({ dk, uid }) => <QRS3Pile kind="wood" dk={dk} uid={uid} />,
+  'pile~metal': ({ dk, uid }) => <QRS3Pile kind="metal" dk={dk} uid={uid} />,
+  'pile~paper': ({ dk, uid }) => <QRS3Pile kind="paper" dk={dk} uid={uid} />,
+  'pile~glass': ({ dk, uid }) => <QRS3Pile kind="glass" dk={dk} uid={uid} />,
+  'pile~soft': ({ dk, uid }) => <QRS3Pile kind="soft" dk={dk} uid={uid} />,
+  'pile~rough': ({ dk, uid }) => <QRS3Pile kind="rough" dk={dk} uid={uid} />,
+  'pile~smooth': ({ dk, uid }) => <QRS3Pile kind="smooth" dk={dk} uid={uid} />,
+  'pile~red-round': ({ dk, uid }) => <QRS3Pile kind="red-round" dk={dk} uid={uid} />,
+  'pile~blue-star': ({ dk, uid }) => <QRS3Pile kind="blue-star" dk={dk} uid={uid} />,
+  'pile~yellow-square': ({ dk, uid }) => <QRS3Pile kind="yellow-square" dk={dk} uid={uid} />,
+  'pile~blue-cloth': ({ dk, uid }) => <QRS3Pile kind="blue-cloth" dk={dk} uid={uid} />,
+  'pile~yellow-paper': ({ dk, uid }) => <QRS3Pile kind="yellow-paper" dk={dk} uid={uid} />,
+  'pile~red-wood': ({ dk, uid }) => <QRS3Pile kind="red-wood" dk={dk} uid={uid} />,
+  'pile~metal-star': ({ dk, uid }) => <QRS3Pile kind="metal-star" dk={dk} uid={uid} />,
   // The little brown bat asleep in the day (pass OD, Learn it from a book's lines 4 and 9): hanging upside down by its feet from a wooden
   // beam, its wings folded around its furry body, its head at the bottom with its ears pointing down and its eyes closed, and no mouth,
   // since an upside-down smile reads as a frown. A look of the bat (bat~asleep), so a screen reader hears a sleeping bat.

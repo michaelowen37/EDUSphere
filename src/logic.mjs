@@ -10511,34 +10511,47 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.5G (describe how factors or conditions can cause objects, organisms, and systems to either change or stay the same), since the 2021 kindergarten standards no longer name temperature, and NGSS K-PS3-1 (make observations to determine the effect of sunlight on Earth\'s surface).'],
     generators: ['sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold', 'sk-tap-hot', 'sk-hot-or-cold'],
   },
+  // Sorting things, rebuilt in pass QR (engineer S3, from reader KRC's section 6). Pre-K sorts by color and by shape. Kindergarten's own ground
+  // is what a thing is made of: the same cup can be wood, metal or glass, and a sign a child can see tells which (lines, shine, seeing through,
+  // folds, stitches). The other new idea is that one pile can belong together in two ways at once, so a child has to say how it was sorted.
+  // Every thing is drawn by QRS3Thing (src/ui.jsx) from its look's words, and QRS3_PILE_HAS, below, holds what each pile has.
   {
     id: 'sort-by-looks',
-    order: 6,
+    order: 1,
     title: 'Sorting things',
     tagline: 'Shape, color, feel, and what a thing is made of',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.6): the four kinds of property the standard names (shape, color, texture
-      // and material), each shown on a real thing a five-year-old knows, and sorting as putting alike things together, with
-      // more than one way to sort the same things. Every answer the banks ask is spoken here.
-      paragraphs: ['We can tell what a thing is like by looking at it and touching it. A ball is round, and a block has corners. That is its shape, and we can sort by shape, the round things together. A ball can be red, and a sock can be blue. That is its color, and color is another way to sort.', 'Touch a thing, and you can tell how it feels. A teddy bear is soft, and a rock is hard. A log has rough, bumpy bark, and a window is smooth and flat. How a thing feels, soft or hard, smooth or rough, is called its texture.', 'What a thing is made of is called its material. A spoon is made of metal. Metal is hard and shiny, and it feels cool in your hand. A block is made of wood, from a tree. A sock and a teddy bear are made of cloth, and a book is made of paper, which is thin and tears.', 'Sorting means putting things that are alike in one group. Put every red thing in one pile and every blue thing in another, and that is sorting by color. The same things can be sorted another way too. Put the soft things together, the teddy bear and the sock, and the hard things together, the rock and the spoon. That is sorting by how they feel.'],
-      keyIdea: 'Shape, color, texture and material tell us what a thing is like. Sorting puts alike things in one group, and the same things can be sorted more than one way.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'rock' }, caption: 'The teddy bear is soft. The rock is hard.' },
-      script: [
-        { say: 'We can tell what a thing is like by looking at it and touching it. This ball is round, and this block has corners. That is its shape, and we can sort by shape, the round things together.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'block~wood' } } },
-        { say: 'Color is another way to sort. This ball is red, and this sock is blue.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'sock' } } },
-        { say: 'Touch a thing, and you can tell how it feels. This teddy bear is soft, and this rock is hard.', show: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'rock' } } },
-        { say: 'This log has rough, bumpy bark, and this window is smooth and flat. How a thing feels, soft or hard, smooth or rough, is called its texture.', show: { kind: 'pair', a: { kind: 'icon', name: 'log' }, b: { kind: 'icon', name: 'window' } } },
-        { say: 'What a thing is made of is called its material. This spoon is made of metal. Metal is hard and shiny, and it feels cool in your hand.', show: { kind: 'icon', name: 'spoon' } },
-        { say: 'This block is made of wood, from a tree. This sock is made of cloth, and so is the teddy bear.', show: { kind: 'pair', a: { kind: 'icon', name: 'block~wood' }, b: { kind: 'icon', name: 'sock' } } },
-        { say: 'This book is made of paper. Paper is thin, and it tears. A window is made of glass, which you can see through.', show: { kind: 'icon', name: 'book' } },
-        { say: 'Sorting means putting things that are alike in one group. Put every red thing in one pile and every blue thing in another. That is sorting by color.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'sock' } } },
-        { say: 'The same things can be sorted another way too. Put the soft things together, the teddy bear and the sock, and the hard things together, the rock and the spoon. That is sorting by how they feel.', show: { kind: 'pair', a: { kind: 'icon', name: 'teddy' }, b: { kind: 'icon', name: 'spoon' } } },
-        { say: 'Shape, color, texture and material. Look, touch, pick a way to sort, and then try another way.', show: { kind: 'flow', steps: ['shape', 'color', 'texture', 'material'] } },
+      paragraphs: [
+        'Sorting is putting things in piles, so that the things in a pile belong together. You can sort by color, by shape, by texture or by material.',
+        'Texture is how something feels. A log is rough, a glass cup is smooth, and a sock is soft.',
+        'Material is what a thing is made of, and you can look for a sign. Wood has lines in it, and you can see through a glass cup. Metal is hard and shiny, paper has folds, and cloth often has stitches.',
+        'One pile can belong together in two ways. A pile of red balls is all red and all round too, so it matters how you sort. Mix up the same toys, and you can sort them all over again in a new way.',
       ],
-      pictures: [{ serial: 'P38', step: 7, alt: 'A child sorting toys into a red pile and a blue pile on the floor' }],
+      keyIdea: 'Color, shape, texture and material tell us about a thing. The same things can be sorted in more than one way.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'cup~wood' }, b: { kind: 'icon', name: 'cup~glass' }, caption: 'This cup is made of wood. This cup is made of glass, so we can see through it.' },
+      script: [
+        { say: 'Sorting is putting things in piles, so the things in a pile belong together. How could you sort a cup, a hat and a boat?', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup~wood' }, { kind: 'icon', name: 'hat~blue-cloth' }, { kind: 'icon', name: 'boat~red-wood' }] } },
+        { say: 'How were these piles sorted? By color! Everything in this pile is red, and everything in that pile is yellow.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red' }, b: { kind: 'icon', name: 'pile~yellow' } } },
+        { say: 'How were these piles sorted? By shape! This pile has round things, and that pile has stars, and their colors are all mixed up.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~round' }, b: { kind: 'icon', name: 'pile~star' } } },
+        { say: 'Texture is how something feels. A log is rough, because its bark is full of bumps, and a sock is soft. A glass cup is smooth, with no bumps at all.', show: { kind: 'row', items: [{ kind: 'icon', name: 'log' }, { kind: 'icon', name: 'sock~red-cloth' }, { kind: 'icon', name: 'cup~glass' }] } },
+        { say: 'The material is what a thing is made of. This cup is made of wood. Can you see the lines? Those lines were in the tree.', show: { kind: 'icon', name: 'cup~wood' } },
+        { say: 'Here is another cup, and it is made of metal. Metal is hard and shiny, and it can feel cool in your hand.', show: { kind: 'icon', name: 'cup~metal' } },
+        { say: 'This cup is made of glass, so we can see the red stick right through it. Glass can break, so ask a grown-up before you pick it up.', show: { kind: 'icon', name: 'cup~glass' } },
+        { say: 'What is each cup made of? Wood, metal and glass. All three have the same shape, and each one is a different material.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup~wood' }, { kind: 'icon', name: 'cup~metal' }, { kind: 'icon', name: 'cup~glass' }] } },
+        { say: 'What is this hat made of? Paper, because we can see its folds. That hat is made of cloth, and little stitches hold it together.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat~yellow-paper' }, b: { kind: 'icon', name: 'hat~blue-cloth' } } },
+        { say: 'Listen. It is round, and it is made of wood. Which one is it? The ball! The square is made of wood too, and it is not round.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball~yellow-wood' }, b: { kind: 'icon', name: 'square~red-wood' } } },
+        { say: 'Lots of words can tell about one thing. This ball is blue, and it is round, and it is cloth. Which word tells its material? Cloth. Which word tells its shape? Round.', show: { kind: 'icon', name: 'ball~blue-cloth' } },
+        { say: 'This plate is blue and smooth, and it is glass. Which word tells its color? Blue. Which word tells its texture? Smooth.', show: { kind: 'icon', name: 'plate~blue-glass' } },
+        { say: 'This pile is sorted by color. Which one goes in it? The star, because it is red like the rest.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red-round' }, b: { kind: 'icon', name: 'star~red-cloth' } } },
+        { say: 'Here is the same pile again, and now it is sorted by shape. Which one goes in it? The ball! It is blue, and it is round like the rest.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red-round' }, b: { kind: 'icon', name: 'ball~blue-cloth' } } },
+        { say: 'How were these piles sorted? By material! Everything in this pile is made of wood, and everything in that pile is made of metal.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~wood' }, b: { kind: 'icon', name: 'pile~metal' } } },
+        { say: 'How were these piles sorted? By texture! The things in this pile are soft, and the things in that pile are rough.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~soft' }, b: { kind: 'icon', name: 'pile~rough' } } },
+        { say: 'Your turn, with a grown-up. Find six toys and sort them into two piles. Then mix up the piles, and sort the same toys a new way.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~blue-star' }, b: { kind: 'icon', name: 'pile~yellow-square' } } },
+      ],
+      pictures: [{ serial: 'P38', step: 1, alt: 'A child sorting toys into a red pile and a blue pile on the floor' }, { serial: 'P354', step: 7, alt: 'A wooden cup, a metal cup and a glass cup in a row on a kitchen table' }],
     },
-    sources: ['Aligned with Texas TEKS K.6 in part (identify and record observable physical properties of objects, including shape, color, texture, and material, and generate ways to classify objects; this lesson teaches telling a thing\'s shape, color, texture and material, and ways to sort things by them, and leaves out recording what one observes) and NGSS 2-PS1-1 (plan and conduct an investigation to describe and classify different kinds of materials by their observable properties), which NGSS places in grade 2.'],
-    generators: ['sk-how-it-feels', 'sk-made-of', 'sk-tap-property', 'sk-how-sorted', 'sk-how-it-feels'],
+    sources: ['Aligned with Texas TEKS K.6 in part (19 TAC §112.2, Adopted 2021: identify and record observable physical properties of objects, including shape, color, texture, and material, and generate ways to classify objects; this lesson teaches telling a thing\'s shape, color, texture and material and sorting by each, and its last line asks a child to find two ways of sorting real toys with a grown-up; it leaves out observing real things and recording what a child finds) and NGSS 2-PS1-1 in part (plan and conduct an investigation to describe and classify different kinds of materials by their observable properties, which NGSS places in grade 2; this lesson teaches describing and classifying materials by what is seen and felt, and leaves out planning and conducting the investigation).'],
+    generators: ['sk-made-of', 'sk-how-sorted', 'sk-two-clues', 'sk-join-pile', 'sk-which-word'],
   },
   {
     id: 'magnets-k',
@@ -29762,52 +29775,7 @@ Object.assign(GENERATORS, {
   // (K.8A and K.8B), kinds of rocks (K.10A) and uses of rocks, soil and water (K.11). Each entry is [what is asked, the
   // choices, the right one, the reason said after]; a setup line, when there is one, is the fifth item and the question
   // names it with this. Every answer and every picture asked for is spoken in its lesson, which the checks prove.
-  // ---------------------------------------------------------------------------------------------------------------
-  'sk-how-it-feels': (rng) => {
-    const Q = [['teddy', 'Look at the teddy bear. Does it feel soft or hard?', ['Soft', 'Hard'], 'Soft', 'The teddy bear is soft. It is made of cloth, and it squashes when you squeeze it.'],
-      ['rock', 'Look at the rock. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The rock is hard. It does not squash at all when you squeeze it.'],
-      ['sock', 'Look at the sock. Does it feel soft or hard?', ['Soft', 'Hard'], 'Soft', 'The sock is soft, because it is made of cloth.'],
-      ['spoon', 'Look at the spoon. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The spoon is hard. It is made of metal.'],
-      ['log', 'Look at the log. Is its bark smooth or rough?', ['Smooth', 'Rough'], 'Rough', 'The bark on a log is rough and bumpy. Rough is how it feels, its texture.'],
-      ['window', 'Look at the window. Is the glass smooth or rough?', ['Smooth', 'Rough'], 'Smooth', 'A window is smooth and flat. Your hand slides right across it.'],
-      ['ball', 'Look at the ball. Is it smooth or rough?', ['Smooth', 'Rough'], 'Smooth', 'The ball is smooth, with no bumps. Smooth is how it feels, its texture.'],
-      ['block~wood', 'Look at the block. Does it feel soft or hard?', ['Soft', 'Hard'], 'Hard', 'The block is hard. It is made of wood, from a tree.']];
-    const [name, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: [...choices], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-made-of': (rng) => {
-    const Q = [['spoon', 'Look at the spoon. What is it made of?', ['Metal', 'Wood', 'Cloth'], 'Metal', 'The spoon is made of metal. Metal is hard and shiny.'],
-      ['block~wood', 'Look at the block. What is it made of?', ['Wood', 'Metal', 'Paper'], 'Wood', 'The block is made of wood, which comes from a tree.'],
-      ['sock', 'Look at the sock. What is it made of?', ['Cloth', 'Wood', 'Glass'], 'Cloth', 'The sock is made of cloth, which is soft.'],
-      ['window', 'Look at the window. What is it made of?', ['Glass', 'Cloth', 'Wood'], 'Glass', 'The window is made of glass, which you can see through.'],
-      ['book', 'Look at the book. What are its pages made of?', ['Paper', 'Metal', 'Glass'], 'Paper', 'The pages of a book are made of paper. Paper is thin, and it tears.'],
-      ['teddy', 'Look at the teddy bear. What is it made of?', ['Cloth', 'Metal', 'Glass'], 'Cloth', 'The teddy bear is made of cloth, and that is why it is soft.']];
-    const [name, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-tap-property': (rng) => {
-    const Q = [['Tap the soft one.', 'teddy', 'rock', 'The teddy bear is soft, because it is made of cloth. The rock is hard.'],
-      ['Tap the soft one.', 'sock', 'spoon', 'The sock is soft, because it is made of cloth. The spoon is hard metal.'],
-      ['Tap the hard one.', 'rock', 'teddy', 'The rock is hard. It does not squash when you squeeze it, and the teddy bear does.'],
-      ['Tap the hard one.', 'block~wood', 'sock', 'The block is hard, because it is made of wood. The sock is soft cloth.'],
-      ['Tap the one that is made of wood.', 'block~wood', 'sock', 'The block is made of wood, from a tree. The sock is made of cloth.'],
-      ['Tap the one that is made of metal.', 'spoon', 'teddy', 'The spoon is made of metal, hard and shiny. The teddy bear is made of cloth.'],
-      ['Tap the round one.', 'ball', 'block~wood', 'The ball is round. The block has corners. That is their shape.'],
-      ['Tap the one with corners.', 'block~wood', 'ball', 'The block has corners. The ball is round, with no corners at all.'],
-      ['Tap the one that is rough.', 'log', 'window', 'The log has rough, bumpy bark. The window is smooth and flat.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-how-sorted': (rng) => {
-    const Q = [['A red ball, a red hat and a red cup are in one pile.', 'How was this pile sorted?', ['By color', 'By shape', 'By how they feel'], 'By color', 'Every thing in the pile is red, so the pile was sorted by color.'],
-      ['The teddy bear and the sock are in one pile, and the rock and the spoon are in another.', 'How were these piles sorted?', ['By how they feel', 'By color', 'By shape'], 'By how they feel', 'The teddy bear and the sock are soft, and the rock and the spoon are hard. The piles were sorted by how they feel.'],
-      ['A spoon, a nail and a paper clip are in one pile. They are all made of metal.', 'How was this pile sorted?', ['By what they are made of', 'By color', 'By shape'], 'By what they are made of', 'The spoon, the nail and the paper clip are all made of metal, so the pile was sorted by material, what the things are made of.'],
-      ['A ball, an orange and a marble are in one pile. They are all round.', 'How was this pile sorted?', ['By shape', 'By color', 'By what they are made of'], 'By shape', 'The ball, the orange and the marble are all round, so the pile was sorted by shape.'],
-      ['A block and a log are in one pile. Both are made of wood.', 'How was this pile sorted?', ['By what they are made of', 'By shape', 'By color'], 'By what they are made of', 'The block and the log are both made of wood, so the pile was sorted by material, what the things are made of.'],
-      ['Three blue things are in one pile, and three red things are in another.', 'How were these piles sorted?', ['By color', 'By shape', 'By how they feel'], 'By color', 'One pile is all blue and the other is all red, so the piles were sorted by color.']];
-    const [story, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // ---------------------------------------------------------------------------------------------------------------,,,,
   'sk-magnet-pulls': (rng) => {
     const Q = [['clip', 'Look at the paper clip. Does a magnet pull it?', 'Yes', 'A magnet pulls the paper clip. The paper clip is steel, and steel is mostly iron.'],
       ['nail', 'Look at the nail. Does a magnet pull it?', 'Yes', 'A magnet pulls the nail. The nail is steel, and steel is mostly iron.'],
@@ -30165,6 +30133,137 @@ Object.assign(GENERATORS, {
       explain: water ? 'The fish lives in the water.' : 'The bird lives in the tree.', visual: null, explainVisual: null };
   },
 });
+// ==== pass QR, engineer S3, part 1 ====
+// ---------------------------------------------------------------------------------------------------------------
+// Sorting things' banks (pass QR, engineer S3). Every thing a bank shows is one of QRS3_LOOKS, and its look's own words say its shape, its
+// color and what it is made of, so a question's answer is worked out from the drawing's name and never written by hand.
+// QRS3_LOOKS: each shape, and the looks it is drawn in (a color and a material; a brown wooden one, a gray metal one and a clear glass one
+// have no color word).
+const QRS3_LOOKS = {
+  ball: 'blue-cloth blue-wood red-cloth red-wood yellow-cloth yellow-wood',
+  boat: 'blue-paper red-wood yellow-paper',
+  box: 'red-metal red-wood wood yellow-paper',
+  cup: 'blue-paper glass metal wood',
+  hat: 'blue-cloth red-paper yellow-paper',
+  plate: 'blue-glass blue-paper glass metal red-paper red-wood wood yellow-paper',
+  sock: 'blue-cloth red-cloth',
+  spoon: 'metal wood',
+  square: 'blue-cloth blue-paper glass metal red-cloth red-paper red-wood yellow-cloth yellow-paper yellow-wood',
+  star: 'blue-cloth blue-paper blue-wood metal red-cloth red-metal red-paper red-wood wood yellow-cloth yellow-glass yellow-metal',
+};
+// What a child can say about one look: its name, its color, its shape (only the three shapes the lesson sorts by), its material and its texture.
+const QRS3_SHAPE_OF = { ball: 'round', plate: 'round', star: 'star', square: 'square' };
+const QRS3_FEEL_OF = { cloth: 'soft', wood: 'smooth', metal: 'smooth', glass: 'smooth', paper: 'smooth' };
+function qrs3Thing(look) {
+  const [noun, words] = look.split('~'); const parts = words.split('-'); const stuff = parts[parts.length - 1];
+  const color = parts.length > 1 ? parts[0] : { wood: 'brown', metal: 'gray', glass: 'clear' }[stuff];
+  return { look, noun, color, shape: QRS3_SHAPE_OF[noun] || null, stuff, feel: QRS3_FEEL_OF[stuff], tile: `icon:${look}`, called: parts.length > 1 ? `${color} ${noun}` : `${{ wood: 'wooden', metal: 'metal', glass: 'glass' }[stuff]} ${noun}` };
+}
+const QRS3_THINGS = Object.keys(QRS3_LOOKS).flatMap((noun) => QRS3_LOOKS[noun].split(' ').map((w) => qrs3Thing(`${noun}~${w}`)));
+// The six things of the texture piles that are older drawings, told the same way (the teddy bear and the feather share no material).
+const QRS3_PLAIN = { feather: { color: 'white', shape: null, stuff: 'feather', feel: 'soft' }, teddy: { color: 'brown', shape: null, stuff: 'fur', feel: 'soft' }, log: { color: 'brown', shape: null, stuff: 'wood', feel: 'rough' }, rock: { color: 'gray', shape: null, stuff: 'rock', feel: 'rough' }, bricks: { color: 'red', shape: null, stuff: 'clay', feel: 'rough' }, apple: { color: 'red', shape: null, stuff: 'fruit', feel: 'smooth' } };
+const qrs3Has = (name) => QRS3_PLAIN[name] || qrs3Thing(name);
+// Each pile's three things (QRS3_PILES in src/ui.jsx draws the same three; the rules test compares them). The first thirteen belong together
+// in one way and the last seven in two ways, which is what Which one goes in it? turns on.
+const QRS3_PILE_HAS = {
+  'red': ['star~red-cloth', 'square~red-paper', 'boat~red-wood'],
+  'blue': ['hat~blue-cloth', 'boat~blue-paper', 'ball~blue-wood'],
+  'yellow': ['star~yellow-metal', 'hat~yellow-paper', 'square~yellow-cloth'],
+  'round': ['ball~red-cloth', 'plate~glass', 'ball~yellow-wood'],
+  'star': ['star~blue-paper', 'star~red-wood', 'star~yellow-cloth'],
+  'square': ['square~red-wood', 'square~blue-cloth', 'square~yellow-paper'],
+  'wood': ['spoon~wood', 'boat~red-wood', 'ball~yellow-wood'],
+  'metal': ['spoon~metal', 'star~yellow-metal', 'box~red-metal'],
+  'paper': ['hat~yellow-paper', 'boat~blue-paper', 'square~red-paper'],
+  'glass': ['cup~glass', 'plate~blue-glass', 'star~yellow-glass'],
+  'soft': ['feather', 'sock~red-cloth', 'teddy'],
+  'rough': ['log', 'rock', 'bricks'],
+  'smooth': ['cup~glass', 'spoon~metal', 'apple'],
+  'red-round': ['ball~red-cloth', 'plate~red-paper', 'ball~red-wood'],
+  'blue-star': ['star~blue-paper', 'star~blue-cloth', 'star~blue-wood'],
+  'yellow-square': ['square~yellow-paper', 'square~yellow-cloth', 'square~yellow-wood'],
+  'blue-cloth': ['hat~blue-cloth', 'square~blue-cloth', 'sock~blue-cloth'],
+  'yellow-paper': ['hat~yellow-paper', 'plate~yellow-paper', 'boat~yellow-paper'],
+  'red-wood': ['boat~red-wood', 'box~red-wood', 'ball~red-wood'],
+  'metal-star': ['star~yellow-metal', 'star~metal', 'star~red-metal'],
+};
+// The four ways to sort: the word a child hears for each, and what a way does when it was used, said about a way that was not.
+const QRS3_WAYS = { color: { says: 'By color', part: 'color', would: 'would make each pile all one color, and these colors are mixed.' }, shape: { says: 'By shape', part: 'shape', would: 'would put the same shapes together, and these shapes are mixed.' }, stuff: { says: 'By material', part: 'material', would: 'would put things made of the same stuff together, and these are mixed.' }, feel: { says: 'By texture', part: 'texture', would: 'would put things that feel alike together, and these feel all different ways.' } };
+// The way or ways a pile belongs together: every property its three things share.
+const qrs3Shares = (pile, way) => { const has = QRS3_PILE_HAS[pile].map((n) => qrs3Has(n)[way]); return has[0] && has.every((h) => h === has[0]) ? has[0] : null; };
+// Every pair of piles that was sorted in just one way: each pile shares that property, the two piles differ in it, and no other property
+// tells them apart or holds inside either pile (three smooth glass things beside three rough ones could be told by material too). The two piles of a pair never hold the same thing.
+const QRS3_PILE_PAIRS = (() => {
+  const ones = Object.keys(QRS3_PILE_HAS).filter((p) => !p.includes('-')); const out = [];
+  for (const a of ones) for (const b of ones) {
+    const told = Object.keys(QRS3_WAYS).filter((w) => qrs3Shares(a, w) && qrs3Shares(b, w) && qrs3Shares(a, w) !== qrs3Shares(b, w));
+    const alsoShared = Object.keys(QRS3_WAYS).some((w) => w !== told[0] && !(told[0] === 'stuff' && w === 'feel') && (qrs3Shares(a, w) || qrs3Shares(b, w)));
+    if (a !== b && told.length === 1 && !alsoShared && !QRS3_PILE_HAS[a].some((t) => QRS3_PILE_HAS[b].includes(t))) out.push({ a, b, way: told[0] });
+  }
+  return out;
+})();
+// Why a material is the wrong one, by its own sign and the thing's; the thing's own material is never named.
+const QRS3_SIGNS = {
+  wood: (n) => `has lines from a tree, and this ${n} has no lines like that.`, metal: (n) => `is hard and shiny, and this ${n} is not shiny like that.`, glass: (n) => `lets us see through it, and we cannot see through this ${n}.`,
+  paper: (n) => `shows its folds, and this ${n} has no folds.`, cloth: (n) => `is soft and has stitches, and this ${n} has no stitches.` };
+const qrs3MaterialWhy = (tapped, t) => (tapped === 'metal' && t.stuff === 'glass' ? `hides what is behind it, and we can see through this ${t.noun}.` : QRS3_SIGNS[tapped](t.noun));
+const QRS3_SIGN_SAYS = { wood: 'We can see the lines that were in the tree.', metal: 'Metal is hard and shiny.', glass: 'We can see through it.', paper: 'We can see its folds.', cloth: 'Little stitches hold it together.' };
+// One clue said about a thing, and the same clue denied.
+const qrs3Clue = (way, t) => (way === 'stuff' ? `made of ${t.stuff}` : way === 'color' ? t.color : { round: 'round', star: 'a star', square: 'a square' }[t.shape]);
+Object.assign(GENERATORS, {
+  // What is this cup made of? Three materials to choose from; the picture shows the material's sign.
+  'sk-made-of': (rng) => {
+    const t = pick(rng, QRS3_THINGS); const others = shuffle(rng, Object.keys(QRS3_SIGNS).filter((s) => s !== t.stuff)).slice(0, 2);
+    const choices = shuffle(rng, [t.stuff, ...others]).map(capFirst); const answer = capFirst(t.stuff);
+    return { type: 'choice', story: null, prompt: `What is this ${t.noun} made of?`, choices, answer, aboutWords: [t.look], visual: { kind: 'icon', name: t.look }, explainVisual: null,
+      explain: `This ${t.noun} is made of ${t.stuff}. ${QRS3_SIGN_SAYS[t.stuff]}`, whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: qrs3MaterialWhy(c.toLowerCase(), t) })), alsoRight: [] };
+  },
+  // Two clues, three things: one fits both clues, and each of the others fits just one.
+  'sk-two-clues': (rng) => {
+    const t = pick(rng, QRS3_THINGS.filter((x) => x.shape || !/^(?:brown|gray|clear)$/.test(x.color)));
+    const ways = ['shape', 'color'].filter((w) => (w === 'shape' ? t.shape : !/^(?:brown|gray|clear)$/.test(t.color))); const way = pick(rng, ways);
+    const first = pick(rng, QRS3_THINGS.filter((x) => x[way] === t[way] && x.stuff !== t.stuff)); const second = pick(rng, QRS3_THINGS.filter((x) => x.stuff === t.stuff && x[way] !== t[way]));
+    const choices = shuffle(rng, [t, first, second]).map((x) => x.tile);
+    return { type: 'choice', story: `Listen. It is ${qrs3Clue(way, t)}, and it is made of ${t.stuff}.`, prompt: 'Which one is it?', choices, answer: t.tile, sideBySide: true, aboutWords: [t.look], visual: null, explainVisual: null,
+      explain: `It is the ${t.called}. ${QRS3_SIGN_SAYS[t.stuff]}`, alsoRight: [],
+      whyNot: p3WhyNot(choices, t.tile, (c) => (c === first.tile ? { name: way === 'shape' && first.noun === t.shape ? 'This one' : `This ${first.noun}`, why: `is ${qrs3Clue(way, t)}, and it is not made of ${t.stuff}.` } : { name: `This ${second.noun}`, why: `is made of ${t.stuff}, and it is not ${qrs3Clue(way, t)}.` })) };
+  },
+  // Two piles that were sorted in one way only; the way comes first, so each way is asked as often as the others.
+  'sk-how-sorted': (rng) => {
+    const way = pick(rng, ['color', 'shape', 'stuff', 'feel']); const p = pick(rng, QRS3_PILE_PAIRS.filter((x) => x.way === way));
+    // Texture is never offered beside a pair sorted by material, since a child could fairly say wood and metal feel different.
+    const others = shuffle(rng, Object.keys(QRS3_WAYS).filter((w) => w !== way && !(way === 'stuff' && w === 'feel'))).slice(0, 2);
+    const choices = shuffle(rng, [way, ...others]).map((w) => QRS3_WAYS[w].says); const answer = QRS3_WAYS[way].says;
+    const told = { color: (v) => v, shape: (v) => ({ round: 'round', star: 'a star', square: 'a square' }[v]), stuff: (v) => `made of ${v}`, feel: (v) => v }[way];
+    return { type: 'choice', story: null, prompt: 'How were these piles sorted?', choices, answer, aboutWords: [`sorted ${[p.a, p.b].sort().join(' ')}`], visual: { kind: 'pair', a: { kind: 'icon', name: `pile~${p.a}` }, b: { kind: 'icon', name: `pile~${p.b}` } }, explainVisual: null,
+      explain: `They were sorted ${answer[0].toLowerCase()}${answer.slice(1)}. In one pile, everything is ${told(qrs3Shares(p.a, way))}. In the other pile, everything is ${told(qrs3Shares(p.b, way))}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: Object.values(QRS3_WAYS).find((w) => w.says === c).would })), alsoRight: [] };
+  },
+  // One pile that belongs together in two ways, and the way it was sorted said aloud: the wrong tile that looks most at home shares the other way.
+  'sk-join-pile': (rng) => {
+    const pile = pick(rng, Object.keys(QRS3_PILE_HAS).filter((p) => p.includes('-'))); const ways = shuffle(rng, ['color', 'shape', 'stuff'].filter((w) => qrs3Shares(pile, w))); const [way, other] = ways;
+    const out = QRS3_THINGS.filter((t) => !QRS3_PILE_HAS[pile].includes(t.look)); const fits = (t, w) => t[w] === qrs3Shares(pile, w);
+    const t = pick(rng, out.filter((x) => fits(x, way) && !fits(x, other))); const near = pick(rng, out.filter((x) => !fits(x, way) && fits(x, other))); const far = pick(rng, out.filter((x) => !fits(x, way) && !fits(x, other)));
+    const choices = shuffle(rng, [t, near, far]).map((x) => x.tile); const called = (x) => `This ${x.noun}`;
+    const why = (x) => (way === 'color' ? `is ${x.color}, and nothing in this pile is ${x.color}.` : way === 'shape' ? 'does not have the same shape as the things in the pile.' : 'is not made of the same stuff as the things in the pile.');
+    return { type: 'choice', story: `This pile is sorted by ${QRS3_WAYS[way].part}.`, prompt: 'Which one goes in it?', choices, answer: t.tile, sideBySide: true, aboutWords: [`join ${pile}`], visual: { kind: 'icon', name: `pile~${pile}` }, explainVisual: null,
+      explain: `The ${t.called} goes in it. Everything in the pile is ${qrs3Clue(way, t)}.`, whyNot: p3WhyNot(choices, t.tile, (c) => { const x = [near, far].find((y) => y.tile === c); return { name: called(x), why: why(x) }; }), alsoRight: [] };
+  },
+  // Three words that are all true of one thing, and only one tells its color, its shape, its material or its texture.
+  'sk-which-word': (rng) => {
+    const usable = (t) => ['color', 'shape', 'stuff', 'feel'].filter((w) => (w === 'color' ? /red|blue|yellow/.test(t.color) : w === 'shape' ? /round|square/.test(t.shape || '') : w === 'feel' ? t.stuff !== 'wood' && t.stuff !== 'paper' : true));
+    const way = pick(rng, ['color', 'shape', 'stuff', 'feel']); const t = pick(rng, QRS3_THINGS.filter((x) => usable(x).length >= 3 && usable(x).includes(way)));
+    const ways = shuffle(rng, [way, ...shuffle(rng, usable(t).filter((w) => w !== way)).slice(0, 2)]); const choices = ways.map((w) => capFirst(t[w])); const answer = capFirst(t[way]);
+    return { type: 'choice', story: `Look at this ${t.noun}.`, prompt: `Which word tells its ${QRS3_WAYS[way].part}?`, choices, answer, aboutWords: [t.look], visual: { kind: 'icon', name: t.look }, explainVisual: null,
+      explain: `${answer} tells its ${QRS3_WAYS[way].part}. ${{ color: 'Color is what our eyes see, like red or blue.', shape: 'Round and square are shapes.', stuff: 'Material is what a thing is made of.', feel: 'Texture is how something feels.' }[way]}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: `tells its ${QRS3_WAYS[ways[choices.indexOf(c)]].part}, and we want its ${QRS3_WAYS[way].part}.` })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each look: what is seen (a color, a sign), never the material's own word, which the questions ask for.
+const QRS3_SEEN = { wood: (t) => `${t.color} ${t.noun} with wavy lines`, metal: (t) => `shiny ${t.color} ${t.noun}`, glass: (t) => `${t.color === 'clear' ? '' : `${t.color} `}${t.noun} we can see through`, paper: (t) => `folded ${t.color} ${t.noun}`, cloth: (t) => `${t.color} ${t.noun} with stitches` };
+const qrs3Seen = (name) => (QRS3_PLAIN[name] ? { feather: 'feather', teddy: 'teddy bear', log: 'log', rock: 'rock', bricks: 'stack of bricks', apple: 'red apple' }[name] : QRS3_SEEN[qrs3Thing(name).stuff](qrs3Thing(name)));
+const QRS3_SORT_NAMES = Object.fromEntries([...QRS3_THINGS.map((t) => [t.look, qrs3Seen(t.look)]), ...Object.keys(QRS3_PILE_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_PILE_HAS[p].map((n) => `${/^[aeiou]/.test(qrs3Seen(n)) ? 'an' : 'a'} ${qrs3Seen(n)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
+// ==== end of pass QR, engineer S3, part 1 ====
 // What each early color is like, so an explanation ties a color back to the thing its lesson named (pass JP).
 // Listen and Point (pass LS): the six animals the app can draw that make a sound a small child knows, each said in the lesson.
 const P3_ANIMAL_SOUNDS = [['cat', 'meow'], ['duck', 'quack'], ['bee', 'buzz'], ['frog', 'ribbit'], ['owl', 'hoot'], ['bear', 'growl']];
@@ -60777,6 +60876,8 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   // writing better's pot of soil and watering can, each said as its lines say it. No question asks about the big paper, and the pot and
   // the can are named by what they are, the steps' own pictures.
   'paper~chart': 'big paper on an easel', 'pot~soil': 'pot of soil', 'can~water': 'watering can' };
+// Kindergarten science's own drawings (pass QR, engineer S3) are named beside their banks, from the same tables.
+Object.assign(LOOK_NAMES, QRS3_SORT_NAMES);
 // The words a drawing prints (pass NR, round one's screen read), line by line as the drawing sets them: the one table the drawings
 // (ICON_LOOKS in src/ui.jsx, and the word card) read their words from, and the one the rules test reads to hold that no question prints a
 // word a drawing on its screen prints (the note's I love you was on the note and on the answer's button, a third of p4-print-tells, and on

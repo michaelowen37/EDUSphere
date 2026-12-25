@@ -5215,20 +5215,35 @@ function LETTER_MODULES() { return [
     tagline: 'Words that sound alike',
     requires: ['letter-sounds'],
     lesson: {
-      paragraphs: ['Two words rhyme when they sound the same from their middle to their end. Cat and hat rhyme, because both end with at. Only their starts are different, cuh in cat and huh in hat.', 'Words that end differently do not rhyme. Cat and dog do not rhyme, because cat ends with at and dog ends with og.', 'To check for a rhyme, say the words out loud and listen to more than the very last sound. Dog, log and fog all end with og, so all three rhyme with each other.'],
-      keyIdea: 'Words rhyme when their last parts sound the same, like cat and hat. Listen to more than the very last sound.',
-      example: { kind: 'letters', text: 'cat hat', highlight: 'at', caption: 'Cat and hat both end with at, so they rhyme.' },
+      // Rebuilt in pass QR (engineer L4; the kindergarten read's findings). In plain terms: this lesson had printed every word it asked about,
+      // and its rhyming words shared their last two letters, so a child could answer by matching letters and never listen. Now every word is a
+      // picture that is named aloud, some rhymes are spelled differently on purpose (bee and key, whale and snail, bear and chair), so the
+      // lesson can never turn back into a spelling match, and the new idea is that a rhyme is more than one sound in common: cat and coat start
+      // alike and stop alike, and still do not rhyme. A rhyme then does a job. It finishes a line, and it solves a riddle.
+      paragraphs: ['Two words rhyme when they sound the same from their middle to their end. Cat and hat rhyme. Only their starts are different, cuh in cat and huh in hat, and that is how rhymes work.', 'One sound in common is not enough. Cat and coat start the same way, and they stop the same way too, with tuh, but their middles are different. They do not rhyme.', 'A rhyme can help you guess a word before you hear it. The frog sat on a... log! And a riddle can ask for two things at once, a word that rhymes and a word that fits the clue.'],
+      keyIdea: 'Words rhyme when their last parts sound the same, like cat and hat. Say both words, and listen to more than the very last sound.',
+      example: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'hat' }, caption: 'Cat and hat sound the same at the end, so they rhyme.' },
       script: [
-        { say: 'Cat. Hat. Listen to the ends. Both words end with at, so cat and hat rhyme.', show: { kind: 'letters', text: 'cat hat', highlight: 'at' } },
-        { say: 'Their starts are different, cuh in cat and huh in hat. Rhyming words only need their last parts to sound the same.', show: { kind: 'letters', text: 'cat hat', highlight: 'first' } },
-        { say: 'Dog and log rhyme too, because both end with og.', show: { kind: 'letters', text: 'dog log', highlight: 'og' } },
-        { say: 'Cat and dog do not rhyme. Cat ends with at, but dog ends with og.', show: { kind: 'letters', text: 'cat dog' } },
-        { say: 'Some rhymes come in big families. Dog, log and fog all end with og.', show: { kind: 'letters', text: 'dog log fog', highlight: 'og' } },
-        { say: 'Say both words out loud, and listen to more than the very last sound. Hat and bat both end with at. Their last parts sound the same, so they rhyme.', show: { kind: 'letters', text: 'hat bat', highlight: 'at' } },
+        { say: 'Cat. Hat. Listen to how they end. Cat and hat sound the same at the end, so they rhyme.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'hat' } } },
+        { say: 'They start with different sounds, cuh in cat and huh in hat. That is fine, because a rhyme is about the last part of a word.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'hat' } } },
+        { say: 'Bat rhymes with them too. Rhymes can come in families, like cat, hat and bat.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'bat' }] } },
+        { say: 'Here is another family. Dog, log and frog all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'log' }, { kind: 'pic', name: 'frog' }] } },
+        { say: 'Bee, tree and key all rhyme, and boat, goat and coat all rhyme.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'bee' }, { kind: 'icon', name: 'tree' }, { kind: 'icon', name: 'key' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'coat' }] } } },
+        { say: 'Some families are small. Fox and box rhyme. Whale and snail rhyme.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'fox' }, { kind: 'icon', name: 'box' }] }, b: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'pic', name: 'snail' }] } } },
+        { say: 'Bear and chair rhyme, and so do moon and spoon.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'bear' }, { kind: 'icon', name: 'chair' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'spoon' }] } } },
+        { say: 'Now listen closely. Cat. Coat. Do they rhyme? No! They start the same way, and both stop with tuh, but their middles are different.', stress: ['No!'], show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'coat' } } },
+        { say: 'So say the words out loud, and listen from the middle to the end. Which one rhymes with whale, the bee or the snail? Snail does!', show: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'pic', name: 'bee' }, { kind: 'pic', name: 'snail' }] } },
+        { say: 'Which one does not rhyme with the others? Boat. Moon. Goat. Boat and goat rhyme, so it is moon.', show: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'goat' }] } },
+        { say: 'A rhyme can finish a line. The frog sat on a... chair, or log? Which word makes it rhyme? Log, because frog and log rhyme.', show: { kind: 'row', items: [{ kind: 'pic', name: 'frog' }, { kind: 'icon', name: 'chair' }, { kind: 'icon', name: 'log' }] } },
+        { say: 'Here is a riddle. I rhyme with cat, and you can wear me. What am I?', show: { kind: 'pic', name: 'cat' } },
+        { say: 'A bat rhymes with cat, but nobody wears a bat. You can wear a coat, but coat does not rhyme. I am a hat!', show: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'hat' }] } },
+        { say: 'Your turn. Say a word that rhymes with bee.', show: { kind: 'pic', name: 'bee' }, voices: [['Say a word that rhymes with bee.', 'tell', 'turn']] },
+        { say: 'Did you say tree, or key? Me, he and we rhyme with bee too.', show: { kind: 'row', items: [{ kind: 'pic', name: 'bee' }, { kind: 'icon', name: 'tree' }, { kind: 'icon', name: 'key' }] } },
+        { say: 'Now you try, with your grown-up. One of you says a word, and the other says a word that rhymes with it. Start with hat!', show: { kind: 'icon', name: 'hat' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2A.i in part (identifying and producing rhyming words; this lesson teaches hearing which words rhyme and choosing a word that rhymes with another, and leaves out coming up with a rhyming word of one\'s own) and CCSS RF.K.2.A.'],
-    generators: ['rr-does-rhyme', 'rr-pick-rhyme', 'rr-odd-rhyme', 'rr-same-end', 'rr-which-two'],
+    sources: ['Aligned with Texas TEKS K.2A.i in part (19 TAC §110.2, Adopted 2017: identifying and producing rhyming words; this lesson teaches identifying rhyming words, choosing the word that finishes a rhyming line and solving a riddle by its rhyme, and has the child say a rhyme in two turns that nothing checks, so producing rhyming words waits for the child\'s own talk with a grown-up) and Common Core RF.K.2.A in part (recognize and produce rhyming words; the same part).'],
+    generators: ['rr-does-rhyme', 'rr-pick-rhyme', 'rr-odd-rhyme', 'rr-finish', 'rr-riddle'],
   },
   {
     id: 'tracing-letters',
@@ -5317,21 +5332,76 @@ function LETTER_MODULES() { return [
     tagline: 'The beats in a word',
     requires: ['rhymes'],
     lesson: {
-      paragraphs: ['Every word has beats, and each beat is a part of the word you can say by itself. These beats are called syllables. Say a word slowly and clap once for each beat.', 'Cat has one clap. Rabbit has two, rab and bit. Banana has three, ba, na and na.', 'Here is a trick for checking. Put a hand under your chin and say the word slowly. Your chin drops once for each beat.', 'To compare two words, clap each one. Elephant has three claps and dog has one, so elephant has more. Rabbit and pencil both have two claps, so they have the same number.'],
-      keyIdea: 'Say the word slowly and clap once for each beat.',
-      example: { kind: 'letters', text: 'rab bit', caption: 'Rab, bit. Rabbit has two claps.' },
+      // Rebuilt in pass QR (engineer L4; the kindergarten read's findings, EARMARKS A74). In plain terms: the questions had printed their
+      // words, and the longer print nearly always had more claps, so a child could answer by eye. Every word is now a picture that is named
+      // aloud. The step up from pre-K 4's Clap the beats: the beat's grown-up name, syllable; words of four beats; three words weighed at once;
+      // a friend's claps checked; and each beat's place in its word, first, middle or last, which the child works out by taking the word apart.
+      // Each beat is written the way a voice says it as a little word of its own, and every run of beats is a sentence of its own.
+      paragraphs: ['A word is made of beats. Say a word slowly, and clap once for each beat. Cat has one beat, rabbit has two, and banana has three. A grown-up calls a beat a syllable, so banana has three syllables.', 'Beats are for your ears, not your eyes. A whale is huge, and its name has just one beat. A caterpillar is tiny, and its name has four!', 'Every beat has its place. In rabbit, rab comes first and bit comes last. In banana, there is one more beat in the middle.'],
+      keyIdea: 'Say the word slowly, and clap once for each beat. A beat is called a syllable, and every beat has its place in the word.',
+      example: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'dots', count: 2, frame: 2 }, caption: 'Rabbit. Rab, bit. Two beats, so two claps.' },
       script: [
-        { say: 'Cat. Say it slowly, and it is still one beat, so cat takes one clap.', show: { kind: 'letters', text: 'cat' } },
-        { say: 'Rabbit. Rab, bit. That is two beats, so rabbit takes two claps.', show: { kind: 'letters', text: 'rab bit' } },
-        { say: 'Banana. Ba, na, na. That is three beats, so banana takes three claps.', show: { kind: 'letters', text: 'ba na na' } },
-        { say: 'Here is a trick. Put a hand under your chin and say monkey. Your chin drops twice, mon and key.', show: { kind: 'letters', text: 'mon key' } },
-        { say: 'Elephant has three claps, el, uh and funt. Dog has just one, so elephant has more claps.', show: { kind: 'letters', text: 'el e phant' } },
-        { say: 'Rabbit and pencil both have two claps, so they have the same number of claps.', show: { kind: 'letters', text: 'rabbit pencil' } },
-        { say: 'Say the word slowly and clap once for each beat.', show: null },
+        { say: 'Words have beats. Cat. Say it slowly, and it is still one beat, so cat gets one clap.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'dots', count: 1, frame: 2 } } },
+        { say: 'Rabbit. Rab, bit. That is two beats, so rabbit gets two claps.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'dots', count: 2, frame: 2 } } },
+        { say: 'How many beats does banana have? Bah, nan, nuh. Banana has three beats.', show: { kind: 'pair', a: { kind: 'icon', name: 'banana' }, b: { kind: 'dots', count: 3, frame: 3 } } },
+        { say: 'A beat has a grown-up name. It is called a syllable. Rabbit has two syllables, and banana has three.', stress: ['syllable'], show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'icon', name: 'banana' } } },
+        { say: 'Some words have even more. Caterpillar. Cat, er, pill, er. That is four beats!', show: { kind: 'pair', a: { kind: 'icon', name: 'caterpillar' }, b: { kind: 'dots', count: 4, frame: 4 } } },
+        { say: 'Watermelon. Wah, ter, mel, un. Helicopter. Heh, luh, cop, ter. Those two have four beats each.', show: { kind: 'pair', a: { kind: 'icon', name: 'watermelon' }, b: { kind: 'icon', name: 'helicopter' } } },
+        { say: 'Your turn. Say this word slowly, and clap once for each beat. Butterfly.', show: { kind: 'icon', name: 'butterfly' }, voices: [['Butterfly.', 'tell', 'turn']] },
+        { say: 'But, ter, fly. Butterfly has three beats. Did you clap three times?', show: { kind: 'pair', a: { kind: 'icon', name: 'butterfly' }, b: { kind: 'dots', count: 3, frame: 3 } } },
+        { say: 'Which one has the most beats, the whale, the turtle or the helicopter? A whale is the biggest, but its name has just one beat. Turtle has two. Helicopter has four, the most!', show: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'pic', name: 'turtle' }, { kind: 'icon', name: 'helicopter' }] } },
+        { say: 'And which one has the fewest beats? Whale, with just one. So listen to the name, and never mind how big the thing is.', show: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'pic', name: 'turtle' }, { kind: 'icon', name: 'helicopter' }] } },
+        { say: 'Which one has the same number of beats as pencil? Pen, sill. Sun has one, and umbrella has three. Apple. App, pull. Apple has two, just like pencil.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'pencil' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'umbrella' }, { kind: 'icon', name: 'apple' }] } } },
+        { say: 'Each beat has its place. Window. Win, doh. Which beat comes first in window? Win. Which beat comes last in window? Doh.', show: { kind: 'icon', name: 'window' } },
+        { say: 'Which beat is in the middle of dinosaur? Dye, nuh, sore. Nuh is in the middle.', show: { kind: 'icon', name: 'dinosaur' } },
+        { say: 'Fergus claps a word three times. Which word does he clap, frog, zebra or elephant? Frog has one beat. Zebra has two. Zee, bruh. Elephant has three. El, uh, funt. He claps elephant!', show: { kind: 'row', items: [{ kind: 'pic', name: 'frog' }, { kind: 'icon', name: 'zebra' }, { kind: 'icon', name: 'elephant' }] } },
+        { say: 'Fergus claps moon two times. Is that right? No! Moon has just one beat, so it gets one clap.', stress: ['No!'], show: { kind: 'pair', a: { kind: 'icon', name: 'moon' }, b: { kind: 'dots', count: 1, frame: 2 } } },
+        { say: 'Here is a trick that can help. Put a hand under your chin, and say banana slowly. Feel your chin move for each beat.', show: { kind: 'icon', name: 'banana' } },
+        { say: 'Now you try, with your grown-up. Rabbit gets two claps. Say your own name slowly, and clap once for each beat. How many syllables does your name have?', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'dots', count: 2, frame: 2 } } },
       ],
     },
-    sources: ['Aligned with TEKS K.2A.iv (identifying syllables in spoken words) and K.2A.vi (segmenting multisyllabic words into syllables) and CCSS RF.K.2.B.'],
-    generators: ['ry-how-many-claps', 'ry-pick-two', 'ry-pick-one', 'ry-more-claps', 'ry-same-claps'],
+    sources: ['Aligned with Texas TEKS K.2A.iv (19 TAC §110.2, Adopted 2017: identifying syllables in spoken words) and K.2A.vi in part (segmenting multisyllabic words into syllables; this lesson teaches which beat of a word comes first, in the middle and last, and has the child take a word apart in turns that nothing checks, so the child\'s own saying of a word\'s syllables waits for a grown-up to hear) and Common Core RF.K.2.B in part (count, pronounce, blend, and segment syllables in spoken words; this lesson teaches counting them and finding one by its place, and leaves out blending, which Take a beat away teaches, and hearing the child pronounce them).'],
+    generators: ['ry-how-many-claps', 'ry-pick-beats', 'ry-more-claps', 'ry-same-claps', 'ry-which-beat', 'ry-right-claps'],
+  },
+  {
+    id: 'take-a-beat-away',
+    order: 16,
+    title: 'Take a beat away',
+    tagline: 'Build words, and change them',
+    requires: ['syllables'],
+    requiresWhy: 'Take a beat away builds on Clapping syllables, since a child has to hear each beat in a word, and its place, before taking one away or trading it for another.',
+    lesson: {
+      // New in pass QR (engineer L4; the kindergarten read's G9, item 6: TEKS K.2A.ix, manipulating syllables, and K.2A.v, blending them, which
+      // no kindergarten lesson taught). In plain terms: pre-K 3 hears that snow and ball make snowball, and pre-K 4 puts beats together in
+      // order. Here the child is the builder. A beat comes off, and what is left may be a word (ball) or only a piece of one (rab). A beat is
+      // traded for another, and one word turns into a new one (doghouse, birdhouse, treehouse). The new idea is that order is part of a word:
+      // the same two beats make a houseboat one way and a boathouse the other, so mixed-up beats have to be put back in order. Every run of
+      // beats is a sentence of its own, each beat written the way a voice says it.
+      paragraphs: ['A word is built of beats, the way a tower is built of blocks. Take one beat away, and the rest is left. Take snow away from snowball, and ball is left. Take bit away from rabbit, and only a piece of the word is left, rab.', 'You can trade a beat, too. Change dog to bird, and doghouse turns into birdhouse. One beat is new, and the other one stays the same.', 'Order matters. House and then boat makes houseboat, a boat you can live on. Boat and then house makes boathouse, a house for boats. The same two beats make two different words!'],
+      keyIdea: 'Take a beat away, change a beat, or put mixed-up beats back in order. Listen to every beat, because each one matters, and so does its place.',
+      example: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'snowball' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'snow' }, { kind: 'icon', name: 'ball' }] }, caption: 'Snowball. Take snow away, and ball is left.' },
+      pictures: [{ serial: 'P328', alt: 'A girl with dark brown hair in one thick side braid and light brown skin in a lime-green jumper, kneeling on a plain rug and lifting the top block off a short tower of big plain wooden blocks', step: 0 }],
+      script: [
+        { say: 'A word is built of beats, the way a tower is built of blocks. Snowball has two beats, snow and ball.', show: { kind: 'pair', a: { kind: 'icon', name: 'tower' }, b: { kind: 'icon', name: 'snowball' } } },
+        { say: 'You can take a block off a tower, and you can take a beat away from a word. Take snow away from snowball. Which word is left? Ball!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'snowball' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'snow' }, { kind: 'icon', name: 'ball' }] } } },
+        { say: 'Take cake away from cupcake. Is cup left? Yes! Is cake left? No, because cake is the beat you took away.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cupcake' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'cake' }] } } },
+        { say: 'Sometimes only a piece of a word is left. Rabbit. Rab, bit. Take bit away. What is left? Rab.', show: { kind: 'pic', name: 'rabbit' } },
+        { say: 'Here is a longer one. Butterfly. But, ter, fly. Take fly away. What is left? But, ter. That sounds just like butter!', show: { kind: 'icon', name: 'butterfly' } },
+        { say: 'Your turn. Umbrella. Um, brel, luh. Take um away, and say what is left.', show: { kind: 'icon', name: 'umbrella' }, voices: [['Take um away, and say what is left.', 'tell', 'turn']] },
+        { say: 'Brel, luh. Only the first beat of umbrella is gone, and the other two stay in order.', show: { kind: 'icon', name: 'umbrella' } },
+        { say: 'Lots of words come apart this way. Pencil. Pen, sill. Turtle. Tur, tull. And banana has three beats to take from. Bah, nan, nuh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pencil' }, { kind: 'pic', name: 'turtle' }, { kind: 'icon', name: 'banana' }] } },
+        { say: 'You can change a beat, too. Start with doghouse. Change dog to bird. Which word do you make? Birdhouse! House stays the same.', show: { kind: 'pair', a: { kind: 'icon', name: 'doghouse' }, b: { kind: 'icon', name: 'birdhouse' } } },
+        { say: 'Now change bird to tree, and birdhouse turns into treehouse, a little house up in a tree.', show: { kind: 'pair', a: { kind: 'icon', name: 'birdhouse' }, b: { kind: 'icon', name: 'tree' } } },
+        { say: 'Sunlight. Change sun to moon, and you make moonlight. Change moon to star, and you make starlight!', show: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'star' }] } },
+        { say: 'Raincoat. Raindrop. Which beat is new? Rain is in both words. Coat is gone, and drop is new.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rain' }, { kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'drop' }] } },
+        { say: 'Change star to cat, and starfish turns into catfish, a fish with whiskers. Change ball to man, and snowball turns into snowman.', show: { kind: 'pair', a: { kind: 'icon', name: 'starfish' }, b: { kind: 'icon', name: 'snowball' } } },
+        { say: 'Order matters. House first, and then boat, makes houseboat, a boat you can live on. Boat first, and then house, makes boathouse, a house for boats!', show: { kind: 'pair', a: { kind: 'icon', name: 'house' }, b: { kind: 'icon', name: 'boat' } } },
+        { say: 'Oh no, these beats got mixed up! Fly, but, ter. Put the beats in order. Which word do they make? But, ter, fly. Butterfly!', show: { kind: 'icon', name: 'butterfly' } },
+        { say: 'Now you try, with your grown-up. Say cupcake, and take a beat away. Then pick a long word of your own, take a beat away, and see what is left.', show: { kind: 'icon', name: 'cupcake' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2A.v (19 TAC §110.2, Adopted 2017: blending syllables to form multisyllabic words) and K.2A.ix in part (manipulating syllables within a multisyllabic word; this lesson teaches taking a syllable away, trading one for another and putting mixed-up syllables back in order, each answered by choosing, and leaves the child\'s own saying of the new word to two turns that nothing checks) and Common Core RF.K.2.B in part (count, pronounce, blend, and segment syllables in spoken words; this lesson teaches blending, while Clapping syllables teaches counting, and leaves out hearing the child pronounce them).'],
+    generators: ['rz-take', 'rz-left', 'rz-trade', 'rz-new-beat', 'rz-mixed', 'rz-yesno'],
   },
   {
     id: 'sounding-out',
@@ -41546,9 +41616,30 @@ const pbtShow = ([w, , , kind]) => ({ kind, name: PBT4_LOOKS[w] || w });
 // besides the answer.
 const pbtMate = (x) => pbtWord(x[4]);
 const pbtOther = (rng, x) => pick(rng, PBT4_WORDS.filter((y) => y !== x && y[0] !== x[4]));
+// Kindergarten's words for Clapping syllables and Take a beat away (pass QR, engineer L4), in the form of the pre-K tables above: the word,
+// its beats as a voice says them (each a little word of its own, never a lone letter or a sound the app plays itself), how many, and its
+// picture's kind. The spellings that pre-K 4 says are its own; apple (app, pull), window (win, doh), zebra (zee, bruh), elephant (el, uh,
+// funt), watermelon (wah, ter, mel, un), caterpillar (cat, er, pill, er) and helicopter (heh, luh, cop, ter) are new, and wait to be heard.
+const QR4_BEATS = [
+  ['cat', 'cat', 1, 'pic'], ['sun', 'sun', 1, 'icon'], ['whale', 'whale', 1, 'pic'], ['frog', 'frog', 1, 'pic'], ['moon', 'moon', 1, 'icon'],
+  ['rabbit', 'rab, bit', 2, 'pic'], ['pencil', 'pen, sill', 2, 'icon'], ['turtle', 'tur, tull', 2, 'pic'], ['apple', 'app, pull', 2, 'icon'], ['window', 'win, doh', 2, 'icon'], ['zebra', 'zee, bruh', 2, 'icon'],
+  ['banana', 'bah, nan, nuh', 3, 'icon'], ['butterfly', 'but, ter, fly', 3, 'icon'], ['umbrella', 'um, brel, luh', 3, 'icon'], ['dinosaur', 'dye, nuh, sore', 3, 'icon'], ['elephant', 'el, uh, funt', 3, 'icon'],
+  ['watermelon', 'wah, ter, mel, un', 4, 'icon'], ['caterpillar', 'cat, er, pill, er', 4, 'icon'], ['helicopter', 'heh, luh, cop, ter', 4, 'icon'],
+];
+const qr4Beats = (w) => QR4_BEATS.find((x) => x[0] === w)[1].split(', ');
+// The words whose beats Take a beat away takes one from, or mixes up: three of two beats and three of three. What is left when one beat of
+// three goes (but, ter) and the mixed-up orders it says (fly, but, ter) are runs of beats too, each with the words the audio ledger
+// describes it by, so the screen keeps each whole on its line and the voice says it evenly.
+const QR4_APART = ['rabbit', 'pencil', 'turtle', 'butterfly', 'banana', 'umbrella'];
+const qr4Without = (beats, i) => beats.filter((b, k) => k !== i);
+// A word's mixed-up orders: two beats turned round, and of three beats the last one first, and the first one last.
+const qr4Mixes = (b) => (b.length === 2 ? [[b[1], b[0]]] : [[b[2], b[0], b[1]], [b[1], b[2], b[0]]]);
+const QR4_PIECES = Object.fromEntries(QR4_APART.flatMap((w) => { const b = qr4Beats(w);
+  return [...(b.length === 3 ? b.map((x, i) => [qr4Without(b, i).join(', '), `two of the three beats of ${w}`]) : []), ...qr4Mixes(b).map((m) => [m.join(', '), `the beats of ${w}, out of order,`])]; }));
 // Every run of beats a lesson or a story says, and the word it is, for the audio ledger's descriptions: Clap the beats' and Put the
 // beats together's words of two and three beats, and Callum's name, which its story drums (pass MY, round one's story check).
-export const BEAT_RUNS = { ...Object.fromEntries([...CB4_WORDS, ...PBT4_WORDS].filter((x) => x[2] > 1).map((x) => [x[1], x[0]])), 'cal, lum': 'Callum' };
+// Kindergarten's words and pieces of words joined them in pass QR (QR4_BEATS and QR4_PIECES).
+export const BEAT_RUNS = { ...Object.fromEntries([...CB4_WORDS, ...PBT4_WORDS, ...QR4_BEATS].filter((x) => x[2] > 1).map((x) => [x[1], x[0]])), ...QR4_PIECES, 'cal, lum': 'Callum' };
 // A beat word's picture choice (icon:banana, pic:rabbit), its picture as the lesson draws it, and its beats in words (two beats).
 const cbPic = ([w, , , kind]) => kind + ':' + w;
 const cbShow = ([w, , , kind]) => ({ kind, name: w });
@@ -57158,48 +57249,210 @@ const qq3Thing = (icon) => (icon === 'teddy' ? { icon, one: 'teddy bear', many: 
 const qq3Things = (rng) => shuffle(rng, pick(rng, QQ3_MATCHED)).map(qq3Thing);
 
 const capWord = (w) => w[0].toUpperCase() + w.slice(1);
-// Syllables. The count is given per word so it can be re-checked without a dictionary.
-const SYLLABLE_WORDS = [
-  ['cat', 1], ['dog', 1], ['sun', 1], ['hat', 1], ['fish', 1], ['ball', 1],
-  ['rabbit', 2], ['apple', 2], ['window', 2], ['pencil', 2], ['monkey', 2], ['tiger', 2],
-  ['banana', 3], ['elephant', 3], ['umbrella', 3], ['butterfly', 3],
+// Rhymes (rebuilt in pass QR, engineer L4). In plain terms: every bank had printed its words, and the two that rhymed always shared their
+// last two letters, so matching letters answered all of them. Now each word is a picture named aloud and none is printed while the voice can
+// speak, several rhymes are spelled two ways (bee and key, bear and chair), and the wrong choices are chosen to sound close: a word that
+// starts the same (key beside cat), one that stops with the same sound (goat beside cat), or both (coat beside cat). A riddle asks for a
+// word by its rhyme and by a clue, so neither alone finds it. Eight families, each word with its picture's kind.
+const QR4_RHYMES = [
+  [['cat', 'pic'], ['hat', 'icon'], ['bat', 'icon']], [['dog', 'icon'], ['log', 'icon'], ['frog', 'pic']], [['bee', 'pic'], ['tree', 'icon'], ['key', 'icon']], [['boat', 'icon'], ['goat', 'icon'], ['coat', 'icon']],
+  [['fox', 'pic'], ['box', 'icon']], [['whale', 'pic'], ['snail', 'pic']], [['bear', 'pic'], ['chair', 'icon']], [['moon', 'icon'], ['spoon', 'icon']],
 ];
-const SYL_SPLIT = { rabbit: 'rab bit', apple: 'ap ple', window: 'win dow', pencil: 'pen cil', monkey: 'mon key', tiger: 'ti ger', banana: 'ba na na', elephant: 'el uh funt', umbrella: 'um brel la', butterfly: 'but ter fly' };
-// Claps said in words, and a word's beats said the way a teacher claps them: rab and bit, ba, na and na (pass JV).
-const CLAP_WORDS = ['zero', 'one', 'two', 'three'];
-function beatsOf(word) { const p = (SYL_SPLIT[word] || word).split(' '); return p.length < 2 ? p[0] : `${p.slice(0, -1).join(', ')} and ${p[p.length - 1]}`; }
-const sylWord = (rng, n) => pick(rng, SYLLABLE_WORDS.filter(([, c]) => !n || c === n));
+// How each word starts and how it stops, by its sounds and never its letters (key starts as cat does, and tree with two sounds together).
+const QR4_ENDS = { cat: ['k', 't'], hat: ['h', 't'], bat: ['b', 't'], dog: ['d', 'g'], log: ['l', 'g'], frog: ['f', 'g'], bee: ['b', 'ee'], tree: ['tr', 'ee'], key: ['k', 'ee'], boat: ['b', 't'], goat: ['g', 't'], coat: ['k', 't'], fox: ['f', 'ks'], box: ['b', 'ks'], whale: ['w', 'l'], snail: ['s', 'l'], bear: ['b', 'r'], chair: ['ch', 'r'], moon: ['m', 'n'], spoon: ['s', 'n'] };
+const qr4Pic = ([w, kind]) => `${kind}:${w}`;
+const qr4Pic1 = ([w, kind]) => ({ kind, name: w });
+const qr4Family = (w) => QR4_RHYMES.find((f) => f.some((x) => x[0] === w));
+const qr4Word = (w) => qr4Family(w).find((x) => x[0] === w);
+const qr4Key = (f) => `rhymes with ${f[0][0]}`;
+// How two words that do not rhyme sound close: they start alike and stop alike, only start alike, only stop alike, or neither.
+const qr4Near = (a, b) => { const [s, e] = [0, 1].map((k) => QR4_ENDS[a[0]][k] === QR4_ENDS[b[0]][k]); return s && e ? 'both' : s ? 'start' : e ? 'stop' : 'far'; };
+const qr4Close = (a) => QR4_RHYMES.filter((f) => !f.includes(a)).flat().filter((x) => qr4Near(a, x) !== 'far');
+// Why a word does not rhyme with another, as the words after its name: what the two share, and that it is not enough.
+const qr4NoRhyme = (x, a) => ({ both: `starts and stops like ${a[0]}, and only its middle sounds different.`, start: `starts like ${a[0]}, and a rhyme needs the last part to sound the same.`, stop: `has only the very last sound of ${a[0]}, and a rhyme needs more than that.`, far: `does not sound like ${a[0]} at the end.` })[qr4Near(a, x)];
+// The lines a rhyme finishes: the line, the word in it to rhyme with, the word that rhymes, and one that makes sense and does not.
+const QR4_LINES = [
+  ['The cat wore a...', 'cat', 'hat', 'coat'], ['Under the hat sat a...', 'hat', 'cat', 'dog'], ['The dog sat on a...', 'dog', 'log', 'chair'], ['The frog hid by a...', 'frog', 'log', 'tree'],
+  ['The bee flew to a...', 'bee', 'tree', 'box'], ['I hung the key on a...', 'key', 'tree', 'chair'], ['The fox hid in a...', 'fox', 'box', 'boat'], ['Out of the box jumped a...', 'box', 'fox', 'frog'],
+  ['The whale met a...', 'whale', 'snail', 'frog'], ['The snail met a...', 'snail', 'whale', 'goat'], ['The bear sat in a...', 'bear', 'chair', 'boat'], ['Up on the chair sat a...', 'chair', 'bear', 'cat'],
+  ['Under the moon I found a...', 'moon', 'spoon', 'key'], ['On the spoon I saw a...', 'spoon', 'moon', 'bee'], ['The goat wore a...', 'goat', 'coat', 'hat'], ['Into the boat hopped a...', 'boat', 'goat', 'dog'],
+];
+// The riddles: what I am, a word I rhyme with, a clue, and two wrong ones. In a family of three the first rhymes and does not fit the clue
+// (with why), and the second fits the clue and does not rhyme; in a family of two both fit the clue, and only the rhyme tells.
+const QR4_RIDDLES = [
+  ['cat', 'hat', 'I am a pet', ['bat', 'a bat is not a pet'], 'dog'], ['hat', 'cat', 'you can wear me', ['bat', 'you cannot wear a bat'], 'coat'], ['bat', 'hat', 'I can fly', ['cat', 'a cat cannot fly'], 'bee'],
+  ['dog', 'log', 'I have fur', ['frog', 'a frog has no fur'], 'cat'], ['log', 'frog', 'you can sit on me', ['dog', 'a dog is not for sitting on'], 'chair'], ['frog', 'log', 'I am green', ['dog', 'a dog is not green'], 'tree'],
+  ['bee', 'tree', 'I can fly', ['key', 'a key cannot fly'], 'bat'], ['tree', 'key', 'I am green', ['bee', 'a bee is not green'], 'frog'], ['key', 'bee', 'you can hold me in one hand', ['tree', 'a tree is too big to hold'], 'spoon'],
+  ['boat', 'coat', 'you can see me out at sea', ['goat', 'a goat does not live at sea'], 'whale'], ['goat', 'boat', 'I am an animal', ['coat', 'a coat is not an animal'], 'fox'], ['coat', 'goat', 'you can wear me', ['boat', 'you cannot wear a boat'], 'hat'],
+  ['fox', 'box', 'I am an animal', 'goat', 'bear'], ['box', 'fox', 'you can put a toy in me', 'boat', 'hat'], ['whale', 'snail', 'I can swim', 'frog', 'dog'], ['snail', 'whale', 'I am a small animal', 'frog', 'bee'],
+  ['bear', 'chair', 'I have fur', 'dog', 'fox'], ['chair', 'bear', 'you can sit on me', 'log', 'box'], ['moon', 'spoon', 'you can see me up in the sky', 'bee', 'bat'], ['spoon', 'moon', 'you can hold me in one hand', 'key', 'hat'],
+];
+const qr4Said = (list) => list.map((x) => `${capFirst(x[0])}.`).join(' ');
 Object.assign(GENERATORS, {
+  // Two words heard over their pictures: a rhyme half the time, and in the other half a word that starts alike, one that stops alike and one
+  // that does neither, about as often each.
+  'rr-does-rhyme': (rng) => {
+    const fam = pick(rng, QR4_RHYMES); const [a, b] = shuffle(rng, fam).slice(0, 2); const yes = rng() < 0.5; const others = QR4_RHYMES.filter((f) => f !== fam).flat(); const kinds = [['start'], ['both', 'stop'], ['far']].map((k) => others.filter((x) => k.includes(qr4Near(a, x)))).filter((l) => l.length);
+    const c = yes ? b : pick(rng, pick(rng, kinds)); const near = qr4Near(a, c);
+    const no = { both: `They start alike and stop alike, but their middles are different.`, start: `They start the same way, but their last parts are different.`, stop: `They share only the very last sound.`, far: `Their last parts are different.` }[near];
+    return { type: 'choice', story: `Listen. ${capFirst(a[0])}. ${capFirst(c[0])}.`, printedStory: 'Listen to the two words.', prompt: 'Do they rhyme?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [qr4Key(fam)],
+      explain: yes ? `Yes. ${capFirst(a[0])} and ${c[0]} sound the same at the end, so they rhyme.` : `No. ${capFirst(a[0])} and ${c[0]} do not rhyme. ${no}`, visual: { kind: 'pair', a: qr4Pic1(a), b: qr4Pic1(c) }, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${a[0]} and ${c[0]} do not rhyme, but their last parts sound the same.` } } : { Yes: { name: 'Yes', why: `would mean ${a[0]} and ${c[0]} rhyme. ${no}` } }, alsoRight: [] };
+  },
+  // A word heard and shown, and the one of three that rhymes with it, one of the wrong ones a word that sounds close where there is one.
+  'rr-pick-rhyme': (rng) => {
+    const fam = pick(rng, QR4_RHYMES); const [a, b] = shuffle(rng, fam).slice(0, 2); const close = qr4Close(a); const first = close.length ? pick(rng, close) : pick(rng, QR4_RHYMES.filter((f) => f !== fam).flat()); const second = pick(rng, QR4_RHYMES.filter((f) => f !== fam && !f.includes(first)).flat()); const three = shuffle(rng, [b, first, second]);
+    return { type: 'choice', story: `Listen. ${capFirst(a[0])}. Now listen to these three. ${qr4Said(three)}`, keyStory: `Listen. ${capFirst(a[0])}.`, printedStory: 'Listen to the words.', prompt: `Which one rhymes with ${a[0]}?`, printed: 'Which one rhymes with this word?', choices: three.map(qr4Pic), answer: qr4Pic(b), aboutWords: [qr4Key(fam)],
+      explain: `${capFirst(a[0])} and ${b[0]} rhyme. They sound the same from the middle to the end.`, visual: { ...qr4Pic1(a), size: 72 }, explainVisual: null,
+      whyNot: Object.fromEntries([first, second].map((x) => [qr4Pic(x), { name: capFirst(x[0]), why: qr4NoRhyme(x, a) }])), alsoRight: [] };
+  },
+  // Four words heard, three of one family and one that sounds close to one of them where there is one, and the one that does not rhyme.
+  'rr-odd-rhyme': (rng) => {
+    const fam = pick(rng, QR4_RHYMES.filter((f) => f.length === 3)); const close = [...new Set(fam.flatMap(qr4Close))]; const odd = pick(rng, rng() < 0.6 ? close : QR4_RHYMES.filter((f) => f !== fam).flat()); const four = shuffle(rng, [...fam, odd]);
+    return { type: 'choice', story: `Listen. ${qr4Said(four)}`, printedStory: 'Listen to the four words.', prompt: 'Which one does not rhyme with the others?', choices: four.map(qr4Pic), answer: qr4Pic(odd), aboutWords: [qr4Key(fam)],
+      explain: `${capFirst(fam[0][0])}, ${fam[1][0]} and ${fam[2][0]} all rhyme. ${capFirst(odd[0])} does not sound like them at the end.`, visual: null, explainVisual: qr4Pic1(odd),
+      whyNot: Object.fromEntries(fam.map((x) => [qr4Pic(x), { name: capFirst(x[0]), why: 'rhymes with two of the others. Say all four out loud, and listen to the ends.' }])), alsoRight: [] };
+  },
+  // A line with its last word left off, and the word that makes it rhyme, beside one that makes just as much sense.
+  'rr-finish': (rng) => {
+    const [line, a, right, other] = pick(rng, QR4_LINES); const two = shuffle(rng, [right, other]);
+    return { type: 'choice', story: `Listen. ${line} ${two[0]}, or ${two[1]}?`, keyStory: `Listen. ${line}`, printedStory: 'Listen to the start of the rhyme.', prompt: 'Which word makes it rhyme?', choices: two.map((w) => qr4Pic(qr4Word(w))), answer: qr4Pic(qr4Word(right)), aboutWords: [qr4Key(qr4Family(a))],
+      explain: `${line.replace(/\.\.\.$/, '')} ${right}! ${capFirst(a)} and ${right} rhyme.`, visual: null, explainVisual: { kind: 'pair', a: qr4Pic1(qr4Word(a)), b: qr4Pic1(qr4Word(right)) },
+      whyNot: { [qr4Pic(qr4Word(other))]: { name: capFirst(other), why: `makes sense there, but it does not rhyme with ${a}.` } }, alsoRight: [] };
+  },
+  // A riddle, a rhyme and a clue, over three pictures: one only rhymes, or only fits the clue, and one does both.
+  'rr-riddle': (rng) => {
+    const [w, r, clue, one, two] = pick(rng, QR4_RIDDLES); const fits = (x) => [x, { name: capFirst(x), why: `fits the clue, but it does not rhyme with ${r}.` }]; const wrong = [Array.isArray(one) ? [one[0], { name: capFirst(one[0]), why: `rhymes with ${r}, but ${one[1]}.` }] : fits(one), fits(two)]; const three = shuffle(rng, [w, ...wrong.map((x) => x[0])]);
+    return { type: 'choice', story: `Listen. I rhyme with ${r}, and ${clue}. Here are three words. ${three.map((x) => `${capFirst(x)}.`).join(' ')}`, keyStory: `Listen. I rhyme with ${r}, and ${clue}.`, printedStory: 'Listen to the riddle.', prompt: 'What am I?', choices: three.map((x) => qr4Pic(qr4Word(x))), answer: qr4Pic(qr4Word(w)), aboutWords: [qr4Key(qr4Family(w))],
+      explain: `I am the ${w}! ${capFirst(w)} rhymes with ${r}, and it fits the clue.`, visual: null, explainVisual: qr4Pic1(qr4Word(w)),
+      whyNot: Object.fromEntries(wrong.map(([x, why]) => [qr4Pic(qr4Word(x)), why])), alsoRight: [] };
+  },
+});
+
+// Clapping syllables (rebuilt in pass QR, engineer L4; EARMARKS A74). In plain terms: every bank had printed its words, and the longer print
+// nearly always had more claps, so a child could answer by eye. Now each word is a picture named aloud and none is printed while the voice can
+// speak, and each kind asks for more than Clap the beats does in pre-K 4: counts up to four, a friend's claps heard and matched to a word,
+// the most and the fewest of three words, one of three with the same number, a beat found by its place, and a friend's claps checked. The
+// words and their beats are QR4_BEATS (beside the pre-K tables). A reason after a wrong tap tells about the tapped word alone, never the
+// answer's count, and a run of beats is always a sentence of its own.
+const qr4Of = (n) => QR4_BEATS.filter((x) => x[2] === n);
+// Claps said as times (one time, three times) and as claps (one clap, three claps); a word and its beats said slowly after it.
+const qr4Times = (n) => `${NUMBER_NAMES[n]} ${n === 1 ? 'time' : 'times'}`;
+const qr4Claps = (n) => `${NUMBER_NAMES[n]} ${n === 1 ? 'clap' : 'claps'}`;
+const qr4Slow = (x) => (x[2] === 1 ? `${capFirst(x[0])}.` : `${capFirst(x[0])}. ${capFirst(x[1])}.`);
+const qr4Names = (list) => list.map((x) => `${capFirst(x[0])}.`).join(' ');
+// One word of each of three different counts, in an order of their own; when a count is given, it is one of the three.
+const qr4Three = (rng, n = null) => { const ns = n === null ? shuffle(rng, [1, 2, 3, 4]).slice(0, 3) : [n, ...shuffle(rng, [1, 2, 3, 4].filter((k) => k !== n)).slice(0, 2)]; return shuffle(rng, ns.map((k) => pick(rng, qr4Of(k)))); };
+Object.assign(GENERATORS, {
+  // How many beats a heard word has, its picture shown: three groups of dots in a row, from one to four.
   'ry-how-many-claps': (rng) => {
-    const [w, n] = sylWord(rng);
-    return { type: 'choice', story: `Say the word ${w} slowly.`, prompt: `How many claps does ${w} have?`, choices: ['1', '2', '3'], answer: String(n),
-      explain: n === 1 ? `${capFirst(w)} has one clap. Said slowly, it is still one beat.` : `${capFirst(w)} has ${CLAP_WORDS[n]} claps, ${beatsOf(w)}.`, visual: { kind: 'letters', text: w }, explainVisual: null };
+    const w = pick(rng, QR4_BEATS); const [word, , n] = w; const from = n === 1 ? 1 : n === 4 ? 2 : randInt(rng, 1, 2); const choices = shuffle(rng, [from, from + 1, from + 2].map((k) => 'dots:' + k));
+    return { type: 'choice', story: `Listen. ${capFirst(word)}.`, printedStory: 'Listen to the word.', prompt: `How many beats does ${word} have?`, printed: 'How many beats does this word have?', choices, answer: 'dots:' + n, aboutWords: [word],
+      explain: n === 1 ? `${capFirst(word)} has just one beat.` : `${qr4Slow(w)} ${capFirst(word)} has ${cbBeats(n)}.`, visual: cbAsk(w), explainVisual: null,
+      whyNot: p3WhyNot(choices, 'dots:' + n, (t) => { const k = p3DotCount(t); return { name: p3DotsName(k), why: `${k > n ? 'are more than the beats' : k === 1 ? 'is not enough for the beats' : 'are not enough for the beats'} in ${word}. Say it slowly, and clap each beat.` }; }), alsoRight: [] };
   },
-  'ry-pick-two': (rng) => {
-    const [w] = sylWord(rng, 2); const [o] = sylWord(rng, 1);
-    return { type: 'choice', story: null, prompt: 'Which word has two claps?', choices: shuffle(rng, [w, o]), answer: w,
-      explain: `${capFirst(w)} has two claps, ${beatsOf(w)}. ${capFirst(o)} has just one.`, visual: null, explainVisual: null };
+  // A friend's claps heard, and the word they fit among three of three different counts.
+  'ry-pick-beats': (rng) => {
+    const n = randInt(rng, 1, 4); const three = qr4Three(rng, n); const right = three.find((x) => x[2] === n);
+    return { type: 'choice', story: `Listen. Fergus claps a word ${qr4Times(n)}. Here are three words. ${qr4Names(three)}`, keyStory: `Listen. Fergus claps a word ${qr4Times(n)}.`, printedStory: 'Listen to the claps and the words.', prompt: 'Which word does he clap?', choices: three.map(cbPic), answer: cbPic(right), aboutWords: [right[0]],
+      explain: `${qr4Slow(right)} That gets ${qr4Claps(n)}, so ${right[0]} is the word Fergus claps.`, visual: null, explainVisual: cbShow(right),
+      whyNot: p3WhyNot(three.map(cbPic), cbPic(right), (t) => { const x = three.find((y) => cbPic(y) === t); return { name: capFirst(x[0]), why: `gets ${qr4Claps(x[2])}, and Fergus claps ${qr4Times(n)}.` }; }), alsoRight: [] };
   },
-  'ry-pick-one': (rng) => {
-    const [w] = sylWord(rng, 1); const [o, no] = sylWord(rng, randInt(rng, 2, 3));
-    return { type: 'choice', story: null, prompt: 'Which word has one clap?', choices: shuffle(rng, [w, o]), answer: w,
-      explain: `${capFirst(w)} has one clap. ${capFirst(o)} has ${CLAP_WORDS[no]}, ${beatsOf(o)}.`, visual: null, explainVisual: null };
-  },
+  // Three words of three different counts, and the one with the most beats or the fewest. How big the thing is tells nothing.
   'ry-more-claps': (rng) => {
-    const [a, na] = sylWord(rng); let [b, nb] = sylWord(rng); let guard = 0;
-    while (nb === na && guard++ < 20) [b, nb] = sylWord(rng);
-    if (nb === na) [b, nb] = sylWord(rng, na === 1 ? 3 : 1);
-    const answer = na > nb ? a : b; const other = answer === a ? b : a;
-    return { type: 'choice', story: null, prompt: `Which word has more claps, ${a} or ${b}?`, choices: shuffle(rng, [a, b]), answer,
-      explain: `${capFirst(answer)} has ${CLAP_WORDS[Math.max(na, nb)]} claps and ${other} has ${CLAP_WORDS[Math.min(na, nb)]}, so ${answer} has more.`, visual: null, explainVisual: null };
+    const fewest = rng() < 0.5; const three = qr4Three(rng); const [lo, mid, hi] = [...three].sort((a, b) => a[2] - b[2]); const right = fewest ? lo : hi; const rest = fewest ? [mid, hi] : [lo, mid];
+    return { type: 'choice', story: `Listen. ${qr4Names(three)}`, printedStory: 'Listen to the three words.', prompt: `Which one has the ${fewest ? 'fewest' : 'most'} beats?`, choices: three.map(cbPic), answer: cbPic(right), aboutWords: three.map((x) => x[0]),
+      explain: `${capFirst(right[0])} has ${cbBeats(right[2])}. ${capFirst(rest[0][0])} has ${NUMBER_NAMES[rest[0][2]]}, and ${rest[1][0]} has ${NUMBER_NAMES[rest[1][2]]}.`, visual: null, explainVisual: cbShow(right),
+      whyNot: p3WhyNot(three.map(cbPic), cbPic(right), (t) => { const x = three.find((y) => cbPic(y) === t); return { name: capFirst(x[0]), why: `has ${cbBeats(x[2])}, and another word here has ${fewest ? 'fewer' : 'more'}.` }; }), alsoRight: [] };
   },
+  // A heard word, and the one of three with the same number of beats.
   'ry-same-claps': (rng) => {
-    const n = randInt(rng, 1, 3);
-    const [a] = sylWord(rng, n); let [b] = sylWord(rng, n); let guard = 0;
-    while (b === a && guard++ < 20) [b] = sylWord(rng, n);
-    const [o] = sylWord(rng, n === 1 ? 2 : 1);
-    return { type: 'choice', story: `${capWord(a)}.`, prompt: `Which word has the same number of claps as ${a}?`, choices: shuffle(rng, [b, o]), answer: b,
-      explain: `${capFirst(a)} and ${b} both have ${CLAP_WORDS[n]} ${n === 1 ? 'clap' : 'claps'}, so they have the same number.`, visual: { kind: 'letters', text: a }, explainVisual: null };
+    const w = pick(rng, QR4_BEATS); const n = w[2]; const right = pick(rng, qr4Of(n).filter((x) => x !== w)); const three = shuffle(rng, [right, ...qr4Three(rng, n).filter((x) => x[2] !== n)]);
+    return { type: 'choice', story: `Listen. ${capFirst(w[0])}. Now listen to these three. ${qr4Names(three)}`, keyStory: `Listen. ${capFirst(w[0])}.`, printedStory: 'Listen to the words.', prompt: `Which one has the same number of beats as ${w[0]}?`, printed: 'Which one has the same number of beats?', choices: three.map(cbPic), answer: cbPic(right), aboutWords: [w[0], right[0]],
+      explain: `${qr4Slow(w)} ${qr4Slow(right)} They have ${cbBeats(n)} each, the same number.`, visual: cbAsk(w), explainVisual: null,
+      whyNot: p3WhyNot(three.map(cbPic), cbPic(right), (t) => { const x = three.find((y) => cbPic(y) === t); return { name: capFirst(x[0]), why: `has ${cbBeats(x[2])}, and ${w[0]} has ${x[2] > n ? 'fewer' : 'more'}.` }; }), alsoRight: [] };
+  },
+  // A word heard, never its beats: the child takes it apart to find the beat that comes first, in the middle or last (heardChoices).
+  'ry-which-beat': (rng) => {
+    const w = pick(rng, [...qr4Of(2), ...qr4Of(3)]); const [word, , n] = w; const beats = qr4Beats(word); const i = randInt(rng, 0, n - 1); const place = (k) => (k === 0 ? 'comes first' : k === n - 1 ? 'comes last' : 'is in the middle');
+    const ask = (k, inside) => (k > 0 && k < n - 1 ? `is in the middle of ${inside}` : `${place(k)} in ${inside}`); const listen = i === 0 ? 'how it starts' : i === n - 1 ? 'how it ends' : 'the beat between';
+    return { type: 'choice', story: `Listen. ${capFirst(word)}.`, printedStory: 'Listen to the word.', prompt: `Which beat ${ask(i, word)}?`, printed: `Tap to hear each beat. Which beat ${ask(i, 'this word')}?`, choices: shuffle(rng, beats), answer: beats[i], heardChoices: true, aboutWords: [word],
+      explain: `${qr4Slow(w)} ${capFirst(beats[i])} ${ask(i, word)}.`, visual: cbAsk(w), explainVisual: null,
+      whyNot: p3WhyNot(beats, beats[i], (b) => ({ name: 'That beat', why: `${ask(beats.indexOf(b), word)}. Say ${word} slowly, and listen to ${listen}.` })), alsoRight: [] };
+  },
+  // A friend's claps checked: right half the time, and one clap too many or too few the other half.
+  'ry-right-claps': (rng) => {
+    const w = pick(rng, QR4_BEATS); const [word, , n] = w; const yes = rng() < 0.5; const said = yes ? n : pick(rng, [n - 1, n + 1].filter((k) => k >= 1 && k <= 4)); const slow = n === 1 ? `Say it slowly, and it is still one beat.` : `${capFirst(w[1])}.`;
+    return { type: 'choice', story: `Listen. Fergus claps ${word} ${qr4Times(said)}.`, printedStory: 'Listen to how Fergus claps this word.', prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [word],
+      explain: `${yes ? 'Yes' : 'No'}. ${qr4Slow(w)} ${capFirst(word)} gets ${qr4Claps(n)}${yes ? '' : `, not ${NUMBER_NAMES[said]}`}.`, visual: cbAsk(w), explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${word} does not get ${qr4Claps(n)}. ${slow}` } } : { Yes: { name: 'Yes', why: `would mean ${word} gets ${qr4Claps(said)}. ${slow}` } }, alsoRight: [] };
+  },
+});
+
+// Take a beat away (new in pass QR, engineer L4: TEKS K.2A.ix and K.2A.v). In plain terms: the child takes a beat off a word, trades one for
+// another, hears which one is new, and puts mixed-up beats back in order. Nothing is printed that a question asks about while the voice can
+// speak. A reason tells about the tapped choice alone: the beat that went away, the beat that is still there, or the beat in the wrong place.
+// The five words made of two words whose every part the app draws, and the words that turn into one another when one beat is traded: each
+// family's beats that trade places (trade), the beat that stays (stays), and whether the traded beat is the first or the last.
+const QR4_WHOLE = { snowball: ['snow', 'ball'], cupcake: ['cup', 'cake'], starfish: ['star', 'fish'], doghouse: ['dog', 'house'], birdhouse: ['bird', 'house'] };
+const QR4_TRADES = [
+  { trade: ['dog', 'bird', 'tree'], stays: 'house', at: 'first' }, { trade: ['sun', 'moon', 'star'], stays: 'light', at: 'first' }, { trade: ['star', 'cat'], stays: 'fish', at: 'first' },
+  { trade: ['coat', 'drop'], stays: 'rain', at: 'last' }, { trade: ['ball', 'man'], stays: 'snow', at: 'last' },
+];
+const qr4Join = (f, b, gap = '') => (f.at === 'first' ? b + gap + f.stays : f.stays + gap + b);
+// Every word this lesson makes, by its two beats, for the yes or no.
+const QR4_WORDS = { ...QR4_WHOLE, ...Object.fromEntries(QR4_TRADES.flatMap((f) => f.trade.map((b) => [qr4Join(f, b), f.at === 'first' ? [b, f.stays] : [f.stays, b]]))) };
+// A word's picture as a choice and as a picture to show: the cat and the two pre-K animals are the pic kind's, the bird its larger look.
+const qr4Shown = (w) => ({ kind: ['cat', 'rabbit', 'turtle'].includes(w) ? 'pic' : 'icon', name: w === 'bird' ? 'bird~big' : w });
+const qr4Tile = (w) => { const s = qr4Shown(w); return `${s.kind}:${s.name}`; };
+const qr4Apart = (w) => ({ kind: 'pair', stack: true, a: qr4Shown(w), b: { kind: 'row', items: QR4_WHOLE[w].map(qr4Shown) } });
+const qr4List = (ws) => `${ws.slice(0, -1).join(', ')} and ${ws[ws.length - 1]}`;
+Object.assign(GENERATORS, {
+  // One beat taken from a word made of two, and the word that is left, among the beat taken and the whole word with nothing taken.
+  'rz-take': (rng) => {
+    const whole = pick(rng, Object.keys(QR4_WHOLE)); const i = randInt(rng, 0, 1); const gone = QR4_WHOLE[whole][i]; const left = QR4_WHOLE[whole][1 - i]; const three = shuffle(rng, [left, gone, whole]);
+    return { type: 'choice', story: `Listen. ${capFirst(whole)}. Here are three pictures, ${qr4List(three)}.`, keyStory: `Listen. ${capFirst(whole)}.`, printedStory: 'Listen to the word.', prompt: `Take ${gone} away from ${whole}. Which word is left?`, printed: 'One beat goes away. Which word is left?', choices: three.map(qr4Tile), answer: qr4Tile(left), aboutWords: [whole],
+      explain: `Take ${gone} away from ${whole}, and ${left} is left.`, visual: null, explainVisual: qr4Apart(whole),
+      whyNot: { [qr4Tile(gone)]: { name: capFirst(gone), why: `is the beat you took away from ${whole}.` }, [qr4Tile(whole)]: { name: capFirst(whole), why: `still has ${gone} in it, and you took ${gone} away.` } }, alsoRight: [] };
+  },
+  // One beat taken from a word of two or three beats, and the piece that is left, heard (heardChoices): of two beats, the one left, the one
+  // taken and both; of three, the three pairs, two of which still hold the beat that went away.
+  'rz-left': (rng) => {
+    const word = pick(rng, QR4_APART); const beats = qr4Beats(word); const i = randInt(rng, 0, beats.length - 1); const gone = beats[i]; const left = qr4Without(beats, i).join(', ');
+    const choices = shuffle(rng, beats.length === 2 ? [left, gone, beats.join(', ')] : beats.map((b, k) => qr4Without(beats, k).join(', ')));
+    return { type: 'choice', story: `Listen. ${capFirst(word)}. ${capFirst(beats.join(', '))}.`, printedStory: 'Listen to the word and its beats.', prompt: `Take ${gone} away. What is left?`, printed: 'One beat goes away. Tap to hear each one. What is left?', choices, answer: left, heardChoices: true, aboutWords: [word],
+      explain: `${capFirst(word)}. ${capFirst(beats.join(', '))}. Take ${gone} away, and this is left. ${capFirst(left)}.`, visual: null, explainVisual: qr4Shown(word),
+      whyNot: p3WhyNot(choices, left, (c) => (c === gone ? { name: 'That piece', why: `is the beat you took away from ${word}.` } : { name: 'That piece', why: `still has ${gone} in it, and you took ${gone} away.` })), alsoRight: [] };
+  },
+  // One beat traded for another, and the word it makes, heard (heardChoices), among the old word and the new beats in the other order.
+  'rz-trade': (rng) => {
+    const f = pick(rng, QR4_TRADES.flatMap((x) => x.trade.map(() => x))); const [from, to] = shuffle(rng, f.trade); const old = qr4Join(f, from); const made = qr4Join(f, to); const turned = f.at === 'first' ? `${f.stays} ${to}` : `${to} ${f.stays}`; const choices = shuffle(rng, [made, old, turned]);
+    return { type: 'choice', story: `Listen. ${capFirst(old)}.`, printedStory: 'Listen to the word.', prompt: `Change ${from} to ${to}. Which word do you make?`, printed: 'One beat changes. Tap to hear each one. Which word do you make?', choices, answer: made, heardChoices: true, aboutWords: [old, made],
+      explain: `Change ${from} to ${to} in ${old}, and you make ${made}. ${capFirst(f.stays)} stays the same.`, visual: null, explainVisual: null,
+      whyNot: { [old]: { name: capFirst(old), why: `still has ${from} in it, and you changed ${from} to ${to}.` }, [turned]: { name: capFirst(turned), why: `puts ${to} ${f.at === 'first' ? 'last' : 'first'}, and ${from} came ${f.at} in ${old}.` } }, alsoRight: [] };
+  },
+  // Two words heard, one beat apart, and the beat that is new, among the beat that went and the one that stayed (light has no picture of its
+  // own, so there the third is the family's other beat, heard in neither word; snowman's man has none, so its pair is not asked).
+  'rz-new-beat': (rng) => {
+    const f = pick(rng, QR4_TRADES.filter((x) => x.stays !== 'snow').flatMap((x) => x.trade.map(() => x))); const [from, to, spare] = shuffle(rng, f.trade); const old = qr4Join(f, from); const made = qr4Join(f, to); const third = f.stays === 'light' ? spare : f.stays; const three = shuffle(rng, [from, to, third]);
+    return { type: 'choice', story: `Listen. ${capFirst(old)}. ${capFirst(made)}. Here are three pictures, ${qr4List(three)}.`, keyStory: `Listen. ${capFirst(old)}. ${capFirst(made)}.`, printedStory: 'Listen to the two words.', prompt: 'Which beat is new?', printed: 'Which beat is new in the second word?', choices: three.map(qr4Tile), answer: qr4Tile(to), aboutWords: [old, made],
+      explain: `${capFirst(old)}. ${capFirst(made)}. ${capFirst(from)} is gone, and ${to} is new.`, visual: null, explainVisual: qr4Shown(to),
+      whyNot: { [qr4Tile(from)]: { name: capFirst(from), why: `was in ${old}, the first word, and then it went away.` }, [qr4Tile(third)]: third === f.stays ? { name: capFirst(third), why: 'is in both words, so it is not new.' } : { name: capFirst(third), why: `is in neither word. Listen again to ${old}, and then the next word.` } }, alsoRight: [] };
+  },
+  // Beats heard out of order, and the word they make once they are put in order, among three words with the same number of beats.
+  'rz-mixed': (rng) => {
+    const all = [...Object.entries(QR4_WHOLE), ...QR4_APART.map((w) => [w, qr4Beats(w)])]; const w = pick(rng, all); const [word, beats] = w; const mixed = pick(rng, qr4Mixes(beats));
+    const others = all.filter((x) => x !== w && x[1].length === beats.length); const near = others.filter((x) => x[1].some((b) => beats.includes(b))); const first = near.length ? pick(rng, near) : pick(rng, others); const second = pick(rng, others.filter((x) => x !== first)); const three = shuffle(rng, [w, first, second]);
+    return { type: 'choice', story: `Here are three words. ${three.map((x) => `${capFirst(x[0])}.`).join(' ')} Now listen to these mixed-up beats. ${capFirst(mixed.join(', '))}.`, keyStory: `Listen. ${capFirst(mixed.join(', '))}.`, printedStory: 'Listen to the words and the mixed-up beats.', prompt: 'Put the beats in order. Which word do they make?', choices: three.map((x) => qr4Tile(x[0])), answer: qr4Tile(word), aboutWords: [word],
+      explain: `${capFirst(mixed.join(', '))}. Put them in order. ${capFirst(beats.join(', '))}. They make ${word}.`, visual: null, explainVisual: qr4Shown(word),
+      whyNot: Object.fromEntries([first, second].map((x) => [qr4Tile(x[0]), { name: capFirst(x[0]), why: `starts with ${x[1][0]}, and you did not hear ${x[1][0]}.` }])), alsoRight: [] };
+  },
+  // Yes or no: one beat taken from a word of two, and whether the beat named is the one that is left.
+  'rz-yesno': (rng) => {
+    const whole = pick(rng, Object.keys(QR4_WORDS)); const i = randInt(rng, 0, 1); const gone = QR4_WORDS[whole][i]; const left = QR4_WORDS[whole][1 - i]; const yes = rng() < 0.5;
+    return { type: 'choice', story: null, prompt: `Take ${gone} away from ${whole}. Is ${yes ? left : gone} left?`, printed: 'One beat goes away. Is the beat you hear left?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [whole],
+      explain: `${yes ? 'Yes' : 'No'}. Take ${gone} away from ${whole}, and ${left} is left.`, visual: null, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${left} is gone, and you took only ${gone} away.` } } : { Yes: { name: 'Yes', why: `would mean ${gone} is still there, and ${gone} is the beat you took away.` } }, alsoRight: [] };
   },
 });
 
@@ -58337,46 +58590,6 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: `Listen. ${capFirst(choices.map(qr3Word).join(', '))}. Two end the same way.`, printedStory: 'Listen to the three words. Two end the same way.', prompt: 'Which one ends differently?', choices, answer: odd[0],
       explain: `${capFirst(wo)} ends with ${odd[1]}. ${capFirst(wa)} and ${wb} end with ${a[1]}.`, visual: null, explainVisual: null,
       whyNot: Object.fromEntries([a, b].map((x) => [x[0], { name: `The ${qr3Word(x[0])}`, why: `ends with ${x[1]}, and so does one more. Say each word slowly.` }])), alsoRight: [], ...qr3Keys([wa, wb, wo]) };
-  },
-});
-Object.assign(GENERATORS, {
-// Rhymes. Each family is a set of words that end the same way. rimeOf gives the ending a child listens for, from the
-// vowel on (cat ends with at), and every explanation names it, so a child who misses hears why (pass JV).
-  'rr-does-rhyme': (rng) => {
-    const fam = pick(rng, RHYME_FAMILIES); const [a, b] = shuffle(rng, fam).slice(0, 2);
-    const yes = randInt(rng, 0, 1) === 1;
-    const c = yes ? b : pick(rng, pick(rng, RHYME_FAMILIES.filter((f) => f !== fam)));
-    return { type: 'choice', story: `${capFirst(a)}. ${capFirst(c)}.`, prompt: 'Do they rhyme?', choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? `${capFirst(a)} and ${c} both end with ${rimeOf(a)}, so they rhyme.` : `${capFirst(a)} ends with ${rimeOf(a)} and ${c} ends with ${rimeOf(c)}, so they do not rhyme.`, visual: { kind: 'letters', text: `${a} ${c}` }, explainVisual: null };
-  },
-  'rr-pick-rhyme': (rng) => {
-    const fam = pick(rng, RHYME_FAMILIES); const [a, b] = shuffle(rng, fam).slice(0, 2);
-    const others = shuffle(rng, RHYME_FAMILIES.filter((f) => f !== fam)).slice(0, 2).map((f) => pick(rng, f));
-    return { type: 'choice', story: `${capWord(a)}.`, prompt: `Which word rhymes with ${a}?`, choices: shuffle(rng, [b, ...others]), answer: b,
-      explain: `${capFirst(a)} and ${b} both end with ${rimeOf(a)}, so they rhyme.`, visual: { kind: 'letters', text: a }, explainVisual: null };
-  },
-  'rr-odd-rhyme': (rng) => {
-    const fam = pick(rng, RHYME_FAMILIES); const [a, b] = shuffle(rng, fam).slice(0, 2);
-    const odd = pick(rng, pick(rng, RHYME_FAMILIES.filter((f) => f !== fam)));
-    return { type: 'choice', story: 'Two of these rhyme.', prompt: 'Which one does not?', choices: shuffle(rng, [a, b, odd]), answer: odd,
-      explain: `${capFirst(a)} and ${b} both end with ${rimeOf(a)}. ${capFirst(odd)} ends with ${rimeOf(odd)}, so it does not rhyme with them.`, visual: null, explainVisual: null };
-  },
-  'rr-same-end': (rng) => {
-    const fam = pick(rng, RHYME_FAMILIES);
-    const a = pick(rng, fam.filter((w) => !/^[aeiou]/.test(w)));   // a word with a start of its own, never "Up ends with up"
-    const b = pick(rng, fam.filter((w) => w !== a));
-    const ending = rimeOf(a);
-    const others = shuffle(rng, RHYME_FAMILIES.filter((f) => f !== fam)).slice(0, 2).map((f) => pick(rng, f));
-    return { type: 'choice', story: `${capFirst(a)} ends with ${ending}.`, prompt: `Which word also ends with ${ending}?`, choices: shuffle(rng, [b, ...others]), answer: b,
-      explain: `${capFirst(b)} ends with ${ending} too, so ${a} and ${b} rhyme.`, visual: { kind: 'letters', text: a }, explainVisual: null };
-  },
-  'rr-which-two': (rng) => {
-    const fam = pick(rng, RHYME_FAMILIES); const [a, b] = shuffle(rng, fam).slice(0, 2);
-    const odd = pick(rng, pick(rng, RHYME_FAMILIES.filter((f) => f !== fam)));
-    const pair = `${a} and ${b}`;
-    const wrong1 = `${a} and ${odd}`; const wrong2 = `${b} and ${odd}`;
-    return { type: 'choice', story: `${capFirst(a)}, ${b}, ${odd}.`, prompt: 'Which two rhyme?', choices: shuffle(rng, [pair, wrong1, wrong2]), answer: pair,
-      explain: `${capFirst(a)} and ${b} both end with ${rimeOf(a)}, so they rhyme.`, visual: null, explainVisual: null };
   },
 });
 

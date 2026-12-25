@@ -302,7 +302,9 @@ const nearIn = (text, moduleId) => { if (!NEAR_PAIRS_LESSONS.has(moduleId)) retu
   return NS_PAIRS.filter(([a, b]) => has(a) || has(b)).map(([a, b]) => [a, b, has(a), has(b)]); };
 const nearSaid = (text, moduleId) => nearIn(text, moduleId).map(([a, b, hasA, hasB]) => (hasA && hasB ? ' Say ' + a + ' and ' + b + ' clearly, each start crisp, since the child tells the two words apart by ear.' : ' Say ' + (hasA ? a : b) + ' clearly, its start crisp, so it never sounds like ' + (hasA ? b : a) + '.')).join('');
 const BEAT_NOTES = { um: ' Um is its first beat, never a hesitation.', bah: ' Bah is its first beat, never a sigh.' };
-const beatsSaid = (text) => Object.entries(BEAT_RUNS).filter(([run]) => new RegExp('\\b' + run + '\\b', 'i').test(String(text))).map(([run, word]) => ' The beats ' + run + ' are ' + word + ' said slowly, each beat even and a little word of its own.' + (BEAT_NOTES[run.split(', ')[0]] || '')).join('');
+// Since pass QR a run can be a piece of a longer one (but, ter inside but, ter, fly: Take a beat away), so a run inside a longer run of the
+// same line is not described a second time.
+const beatsSaid = (text) => Object.entries(BEAT_RUNS).filter(([run]) => new RegExp('\\b' + run + '\\b', 'i').test(String(text))).filter(([run], i, all) => !all.some(([other]) => other !== run && (', ' + other + ',').includes(', ' + run + ','))).map(([run, word]) => ' The beats ' + run + ' are ' + word + ' said slowly, each beat even and a little word of its own.' + (BEAT_NOTES[run.split(', ')[0]] || '')).join('');
 // A capital a story uses as something other than a letter, by its picture serial (the third read): Elijah's name clapped in beats,
 // E. Li. Jah., whose E starts his name and is not the letter.
 export const BEATS_NOT_LETTERS = { S302: ['E'] };

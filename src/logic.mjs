@@ -10553,35 +10553,49 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.6 in part (19 TAC §112.2, Adopted 2021: identify and record observable physical properties of objects, including shape, color, texture, and material, and generate ways to classify objects; this lesson teaches telling a thing\'s shape, color, texture and material and sorting by each, and its last line asks a child to find two ways of sorting real toys with a grown-up; it leaves out observing real things and recording what a child finds) and NGSS 2-PS1-1 in part (plan and conduct an investigation to describe and classify different kinds of materials by their observable properties, which NGSS places in grade 2; this lesson teaches describing and classifying materials by what is seen and felt, and leaves out planning and conducting the investigation).'],
     generators: ['sk-made-of', 'sk-how-sorted', 'sk-two-clues', 'sk-join-pile', 'sk-which-word'],
   },
+  // Magnets, rebuilt in pass QR (engineer S3, from reader KRC's section 7) around the standard's own word, predict. A child guesses from three
+  // things: what the thing is made of, how far away the magnet is, and which ends of two magnets face each other. Two metals a magnet leaves
+  // alone, a penny and foil, stand beside the steel it pulls, and a magnet at work is read as pulling or pushing from what moves. The safety
+  // line's words are the grade 2 Magnets lesson's. Every drawing is in src/ui.jsx (QRS3Bar, QRS3Reach, QRS3Two and QRS3Job).
   {
     id: 'magnets-k',
-    order: 7,
+    order: 4,
     title: 'Magnets',
-    tagline: 'What a magnet pulls, and how magnets push and pull',
+    tagline: 'Guess what a magnet will do, and why',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.7): a magnet pulls things made of iron or steel (a steel paper clip, a steel
-      // nail) and not wood, cloth, or a penny, which is metal without iron; two magnets pull together one way and push
-      // apart the other; a fridge magnet pulls through paper to the steel door; and magnets never go in a mouth. It says the
-      // same things in the same words as the grade 2 Magnets lesson, so a child hears one voice.
-      paragraphs: ['A magnet can pull some things toward it, even before it touches them. Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel is mostly iron. A magnet pulls iron and steel. A nail is steel too, so a magnet pulls a nail.', 'A magnet does not pull this rock, a block of wood or a sock. None of them is made of iron or steel. A magnet does not pull every metal either. A penny is metal, but it has no iron in it, so a magnet does not pull a penny.', 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap. Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door. Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.'],
-      keyIdea: 'A magnet pulls things made of iron or steel, like a paper clip or a nail, and not wood, cloth or a penny. Two magnets pull together one way and push apart the other way.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'clip' }, caption: 'A magnet pulls a paper clip. The paper clip is steel, and steel is mostly iron.' },
+      paragraphs: [
+        'A magnet can pull some things toward it, even before it touches them. It pulls things made of iron or steel, and steel is mostly iron. A nail, a screw and a soup can are all steel.',
+        'A magnet does not pull wood, cloth or rock. It does not pull every metal, either. A penny and a sheet of foil are metal, and they have no iron or steel in them.',
+        'A magnet\'s pull is strong up close and weak far away, and it can go right through paper. That is how a magnet holds your drawing on a steel fridge door.',
+        'A magnet has two ends. When two different ends face each other, the magnets pull together. When two ends that are the same face each other, they push apart. Turn one magnet around, and you can change a push into a pull.',
+        'Magnets never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.',
+      ],
+      keyIdea: 'A magnet pulls things made of iron or steel, and not wood, cloth or a penny. Two magnets pull together one way and push apart the other way.',
+      example: { kind: 'icon', name: 'magnet~near-clip', caption: 'The magnet is near the paper clip. The clip is steel, so it will jump to the magnet.' },
       script: [
         { say: 'This is a magnet. A magnet can pull some things toward it, even before it touches them.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'Hold a magnet near a paper clip, and the paper clip jumps to the magnet. The paper clip is made of steel, and steel is mostly iron. A magnet pulls iron and steel.', show: { kind: 'icon', name: 'clip' } },
-        { say: 'A nail is steel too, so a magnet pulls a nail.', show: { kind: 'icon', name: 'nail' } },
-        { say: 'A magnet does not pull this rock, a block of wood or a sock. None of them is made of iron or steel.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock' }, b: { kind: 'icon', name: 'block~wood' } } },
-        { say: 'A magnet does not pull every metal. This penny is metal, but it has no iron in it, so a magnet does not pull a penny.', show: { kind: 'icon', name: 'penny' } },
-        { say: 'A magnet has two ends. Put two magnets end to end one way, and they pull together with a snap.', show: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'magnet' } } },
-        { say: 'Turn one magnet around, and now they push apart. You can feel the push in your hands. Magnets can pull, and magnets can push.', show: { kind: 'pair', a: { kind: 'icon', name: 'magnet' }, b: { kind: 'icon', name: 'magnet' } } },
-        { say: 'People use magnets to pull and push every day. A magnet on the fridge holds up your drawing, because it pulls through the paper to the steel door.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'Magnets are for pulling and pushing, and they never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.', show: { kind: 'icon', name: 'magnet' } },
-        { say: 'A magnet pulls things made of iron or steel, like a paper clip or a nail. Magnets can pull, and they can push.', show: { kind: 'pair', a: { kind: 'icon', name: 'clip' }, b: { kind: 'icon', name: 'nail' } } },
+        { say: 'Here is a magnet near a paper clip. What will the clip do? Jump to the magnet! The clip is made of steel, and a magnet pulls steel.', show: { kind: 'icon', name: 'magnet~near-clip' } },
+        { say: 'A magnet pulls things made of iron or steel, and steel is mostly iron. This nail is steel. This screw is steel, and so is this soup can.', show: { kind: 'row', items: [{ kind: 'icon', name: 'nail' }, { kind: 'icon', name: 'screw~big' }, { kind: 'icon', name: 'can~soup' }] } },
+        { say: 'Does a magnet pull these scissors? Yes, because the blades are steel. It pulls this fridge door too, because the door is steel.', show: { kind: 'pair', a: { kind: 'icon', name: 'scissors' }, b: { kind: 'icon', name: 'fridge' } } },
+        { say: 'Does a magnet pull this sock? No, and it does not pull a block of wood or a rock. The rock is not made of iron or steel.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'block~wood' }, { kind: 'icon', name: 'rock' }] } },
+        { say: 'Here is a tricky one. This penny is metal and this foil is metal, and a magnet pulls neither one. They have no iron or steel in them.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'foil~sheet' } } },
+        { say: 'Which one will a magnet pull? The nail. Which one will a magnet leave behind? The crayon, because it is made of wax.', show: { kind: 'pair', a: { kind: 'icon', name: 'nail' }, b: { kind: 'icon', name: 'crayon' } } },
+        { say: 'Now this magnet is far from the clip, and far away its pull is weak. What will the clip do? Stay where it is, until the magnet comes closer.', show: { kind: 'icon', name: 'magnet~far-clip' } },
+        { say: 'This time there is paper between the magnet and the clip. What will the clip do? Jump to the magnet! A magnet can pull right through paper.', show: { kind: 'icon', name: 'magnet~paper-clip' } },
+        { say: 'What will the penny do? Stay where it is, even with the magnet close by. It will not push away from the magnet, because only another magnet does that.', show: { kind: 'icon', name: 'magnet~near-penny' } },
+        { say: 'Every magnet has two ends. This magnet has a red end with a dot and a blue end with stripes.', show: { kind: 'icon', name: 'magnet~bar' } },
+        { say: 'What will these two magnets do? Pull together! A red end is facing a blue end, and different ends pull together with a snap. Watch your fingers!', show: { kind: 'icon', name: 'magnets~red-blue' } },
+        { say: 'What will these two magnets do? Push apart! Two red ends are facing each other, and ends that are the same push apart.', show: { kind: 'icon', name: 'magnets~red-red' } },
+        { say: 'Now one of these magnets gets turned around. What will the magnets do? Pull together, because now a red end is facing a blue end.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'magnets~red-red' }, b: { kind: 'icon', name: 'magnets~red-blue' } } },
+        { say: 'Is the magnet pulling or pushing? Pulling! It pulls the steel door of the fridge right through the paper, and that holds the drawing up.', show: { kind: 'icon', name: 'fridge~drawing' } },
+        { say: 'Which picture shows a magnet pushing? The car! The two red ends push apart, so the car rolls away. The crane picks up steel, so its magnet is pulling.', show: { kind: 'pair', a: { kind: 'icon', name: 'car~away' }, b: { kind: 'icon', name: 'crane~scrap' } } },
+        { say: 'Magnets never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.', show: { kind: 'icon', name: 'magnet' } },
+        { say: 'Your turn, with a grown-up. Ask for one big magnet, and hold it near a spoon, a door and a toy. Guess first, and then test it.', show: { kind: 'icon', name: 'magnet~bar' } },
       ],
       pictures: [{ serial: 'P39', step: 1, alt: 'Paper clips jumping up to a red horseshoe magnet, a button and a penny left on the table' }],
     },
-    sources: ['Aligned with Texas TEKS K.7 (describe and predict how a magnet interacts with various materials and how magnets can be used to push or pull) and NGSS 3-PS2-3 (ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other), which NGSS places in grade 3.'],
-    generators: ['sk-magnet-pulls', 'sk-tap-pulled', 'sk-magnet-push', 'sk-magnet-pulls', 'sk-tap-pulled'],
+    sources: ['Aligned with Texas TEKS K.7 (19 TAC §112.2, Adopted 2021: describe and predict how a magnet interacts with various materials and how magnets can be used to push or pull) and NGSS 3-PS2-3 in part (ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other, which NGSS places in grade 3; this lesson teaches what magnets do to things they do not touch, and leaves out a child asking the questions and electric interactions).'],
+    generators: ['sk-magnet-pulls', 'sk-magnet-jump', 'sk-magnet-ends', 'sk-tap-pulled', 'sk-magnet-job'],
   },
   {
     id: 'light-and-shadows',
@@ -29803,41 +29817,6 @@ Object.assign(GENERATORS, {
   // choices, the right one, the reason said after]; a setup line, when there is one, is the fifth item and the question
   // names it with this. Every answer and every picture asked for is spoken in its lesson, which the checks prove.
   // ---------------------------------------------------------------------------------------------------------------,,,,
-  'sk-magnet-pulls': (rng) => {
-    const Q = [['clip', 'Look at the paper clip. Does a magnet pull it?', 'Yes', 'A magnet pulls the paper clip. The paper clip is steel, and steel is mostly iron.'],
-      ['nail', 'Look at the nail. Does a magnet pull it?', 'Yes', 'A magnet pulls the nail. The nail is steel, and steel is mostly iron.'],
-      ['rock', 'Look at the rock. Does a magnet pull it?', 'No', 'A magnet does not pull the rock. The rock is not made of iron or steel.'],
-      ['sock', 'Look at the sock. Does a magnet pull it?', 'No', 'A magnet does not pull the sock. The sock is made of cloth, not iron or steel.'],
-      ['block~wood', 'Look at the block. Does a magnet pull it?', 'No', 'A magnet does not pull the block. The block is made of wood, not iron or steel.'],
-      ['penny', 'Look at the penny. Does a magnet pull it?', 'No', 'A magnet does not pull the penny. A penny is metal, but it has no iron in it, and a magnet pulls iron.'],
-      ['flower', 'Look at the flower. Does a magnet pull it?', 'No', 'A magnet does not pull the flower. A flower is not made of iron or steel.']];
-    const [name, prompt, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: ['Yes', 'No'], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-tap-pulled': (rng) => {
-    const Q = [['Tap what a magnet pulls.', 'clip', 'rock', 'A magnet pulls the paper clip, because it is steel, and steel is mostly iron. The rock is not made of iron or steel.'],
-      ['Tap what a magnet pulls.', 'nail', 'sock', 'A magnet pulls the nail, because it is steel, and steel is mostly iron. A sock is made of cloth.'],
-      ['Tap what a magnet pulls.', 'clip', 'block~wood', 'A magnet pulls the paper clip, because it is steel, and steel is mostly iron. This block is made of wood.'],
-      ['Tap what a magnet pulls.', 'nail', 'penny', 'A magnet pulls the nail, because it is steel, and steel is mostly iron. A penny is metal with no iron in it.'],
-      ['Tap what a magnet does not pull.', 'rock', 'clip', 'A magnet does not pull the rock, because the rock is not made of iron or steel. It pulls the steel paper clip.'],
-      ['Tap what a magnet does not pull.', 'sock', 'nail', 'A magnet does not pull the sock, because it is made of cloth, not iron or steel. It pulls the steel nail.'],
-      ['Tap what a magnet does not pull.', 'penny', 'clip', 'A magnet does not pull the penny. A penny is metal, but it has no iron in it. The paper clip is steel, which is mostly iron.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-magnet-push': (rng) => {
-    const Q = [['Two magnets pull together with a snap. Turn one magnet around. What happens?', ['They push apart', 'They pull harder', 'They melt'], 'They push apart', 'Turn one magnet around, and the two magnets push apart. You can feel the push in your hands.', null],
-      ['What does a magnet pull?', ['Things made of iron or steel', 'Every single thing', 'Only wood'], 'Things made of iron or steel', 'A magnet pulls things made of iron or steel, like a paper clip or a nail.', null],
-      ['What is holding this drawing up?', ['A magnet', 'The wind', 'Water'], 'A magnet', 'A magnet on the fridge holds the drawing up. It pulls through the paper to the steel door.', 'A drawing stays up on the steel fridge door with no tape and no glue.'],
-      ['Can a magnet pull a paper clip through a piece of paper?', ['Yes, it pulls through the paper', 'No, paper stops it'], 'Yes, it pulls through the paper', 'A magnet pulls through paper. That is how a fridge magnet holds up a drawing.', null],
-      ['A magnet can pull. What else can a magnet do?', ['Push', 'Sing', 'Grow'], 'Push', 'Magnets can pull, and magnets can push. Two magnets end to end push apart one way and pull together the other way.', null],
-      ['Where should a magnet never go?', ['In your mouth', 'On the fridge', 'Near a paper clip'], 'In your mouth', 'Magnets are for pulling and pushing, never for your mouth. Keep them out of your mouth and away from babies.', null],
-      ['What is a paper clip made of?', ['Steel, which is mostly iron', 'Wood', 'Cloth'], 'Steel, which is mostly iron', 'A paper clip is made of steel, and steel is mostly iron. That is why a magnet pulls it.', null],
-      ['Does a magnet pull every kind of metal?', ['No, it pulls iron and steel', 'Yes, every metal'], 'No, it pulls iron and steel', 'A magnet does not pull every metal. A penny is metal with no iron in it, so a magnet does not pull it.', null],
-      ['Does a magnet have to touch a paper clip to pull it?', ['No, it pulls from a little way off', 'Yes, it must touch it'], 'No, it pulls from a little way off', 'A magnet can pull a paper clip toward it even before it touches it. The paper clip jumps to the magnet.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
   'sk-makes-light': (rng) => {
     const Q = [['Tap what makes light.', 'sun', 'rock', null, 'The sun makes light. A rock makes no light of its own.'],
       ['Tap what makes light.', 'flashlight', 'cup', null, 'A flashlight makes light when you click it on. A cup makes no light.'],
@@ -30369,8 +30348,8 @@ const QRS3_STEPS = [
   ['clay~tray', 'Somebody shapes clay into a pot.', 'Bake it until it is hard', { 'Plant it in a field': ['Planting', 'is for seeds, and a pot will not grow.'], 'Put it in water': ['Water', 'would make the clay soft and squishy all over again.'] }],
   ['clay~tray', 'Somebody shapes clay into a bowl.', 'Bake it until it is hard', { 'Pour soup in it': ['The soup', 'has to wait, because this bowl is still soft and wet.'], 'Melt it until it is runny': ['Melting it', 'is how we make glass, and this is clay.'] }],
   ['sand~tray', 'People melt sand until it is runny like honey.', 'Shape it and let it cool', { 'Plant the seeds in it': ['Planting', 'needs soil, and melted sand is much too hot.'], 'Pick it up with your hands': ['Touching it', 'is never safe, because melted sand is much too hot.'] }],
-  ['soil~tray', 'A farmer digs up the soil to make it loose.', 'Plant the seeds', { 'Pick the carrots': ['Picking them', 'comes at the end, after the carrots have grown.'], 'Pack it down flat': ['Packing it', 'would make it hard again, and roots like loose ground.'] }],
-  ['soil~tray', 'A farmer plants the seeds in the soil.', 'Water them', { 'Pick the carrots': ['Picking them', 'comes at the end, after the carrots have grown.'], 'Dig them up again': ['Digging', 'would stop them, because seeds need to stay in the ground.'] }],
+  ['soil~tray', 'A farmer digs up the soil to make it loose.', 'Plant the seeds', { 'Pick the carrots': ['Picking carrots', 'comes at the end, after the carrots have grown.'], 'Pack it down flat': ['Packing it', 'would make it hard again, and roots like loose ground.'] }],
+  ['soil~tray', 'A farmer plants the seeds in the soil.', 'Water them', { 'Pick the carrots': ['Picking carrots', 'comes at the end, after the carrots have grown.'], 'Dig them up again': ['Digging', 'would stop them, because seeds need to stay in the ground.'] }],
   ['sand~tray', 'You pack wet sand in a bucket.', 'Turn the bucket over', { 'Bake it until it is hard': ['Baking', 'is what we do with clay, and this castle is for today.'], 'Melt it until it is runny': ['Melting it', 'is how people make glass, in a very hot oven.'] }],
   ['water~wash', 'You rub soap on your wet hands.', 'Rinse off the soap', { 'Eat your snack': ['The snack', 'has to wait, because your hands are still soapy.'], 'Dry them on a towel': ['Drying', 'comes after, or the soap would get all over the towel.'] }],
 ];
@@ -30412,6 +30391,71 @@ const QRS3_EARTH_NAMES = { 'rocks~tray': 'tray of big gray rocks', 'gravel~tray'
   'wall~use': 'wall in the grass', 'step~use': 'step under a door', 'driveway~use': 'driveway in front of a house', 'road~use': 'road cut open, with a car on top', 'garden~use': 'garden with three carrots', 'field~use': 'field of corn', 'bricks~use': 'stack of red bricks', 'pot~use': 'flower pot', 'bowl~use': 'brown bowl', 'castle~use': 'castle with a red flag', 'glass~use': 'drinking glass', 'window~use': 'window',
   'water~drink': 'cup filling at the tap', 'water~wash': 'soapy hands under the tap', 'water~cook': 'pot of noodles steaming', 'water~hose': 'hose spraying a fire', 'water~boat': 'boat on the waves' };
 // ==== end of pass QR, engineer S3, part 3 ====
+// ==== pass QR, engineer S3, part 4 ====
+// Magnets' banks (pass QR, engineer S3). What a magnet pulls: each thing's drawing, what a child calls it, whether it has iron or steel in it, and
+// why, said after the noun. The six it pulls are all steel, and two of the eight it leaves alone are metal, so shiny is never the whole answer.
+const QRS3_PULLED = [
+  ['clip', 'paper clip', true, 'is made of steel'], ['nail', 'nail', true, 'is made of steel'], ['screw~big', 'screw', true, 'is made of steel'], ['can~soup', 'soup can', true, 'is made of steel'], ['scissors', 'pair of scissors', true, 'has steel blades'], ['fridge', 'fridge door', true, 'is made of steel'],
+  ['penny', 'penny', false, 'is metal without any iron or steel'], ['foil~sheet', 'foil', false, 'is metal without any iron or steel'], ['sock', 'sock', false, 'is made of cloth'], ['block~wood', 'block', false, 'is made of wood'], ['crayon', 'crayon', false, 'is made of wax'], ['rock', 'rock', false, 'is not made of iron or steel'], ['cup~glass', 'cup', false, 'is made of glass'], ['spoon~wood', 'spoon', false, 'is made of wood'],
+];
+// A thing in front of a magnet: how the magnet is held (near, far, or with paper between), the thing, and whether it will jump.
+const QRS3_JUMPS = [['near', 'clip'], ['near', 'nail'], ['near', 'screw'], ['paper', 'clip'], ['paper', 'nail'], ['paper', 'screw'], ['near', 'sock'], ['near', 'penny'], ['near', 'crayon'], ['paper', 'penny'], ['paper', 'crayon'], ['far', 'clip'], ['far', 'nail'], ['far', 'screw']].map(([how, what]) => ({ how, what, steel: /clip|nail|screw/.test(what), jumps: how !== 'far' && /clip|nail|screw/.test(what) }));
+const QRS3_NO_IRON = { sock: 'cloth', penny: 'metal without any iron or steel', crayon: 'wax' };
+// Eight magnets at work: four pull and four push, each with what is happening in the picture.
+const QRS3_MAGNET_JOBS = [
+  ['fridge~drawing', 'pull', 'This magnet holds a drawing on a steel fridge door.', 'It pulls the steel door, right through the paper.'], ['pole~fish', 'pull', 'A magnet on a string picks up a toy fish.', 'The fish has a steel clip, and the magnet pulls it up.'],
+  ['crane~scrap', 'pull', 'A crane picks up old steel with a big magnet.', 'The magnet pulls the steel up off the ground.'], ['cupboard~shut', 'pull', 'A little magnet keeps a cupboard door shut.', 'The magnet pulls the steel plate on the other door.'],
+  ['car~away', 'push', 'Two red ends face each other, and the toy car rolls away.', 'Ends that are the same push apart.'], ['boat~away', 'push', 'Two red ends face each other, and the toy boat floats away.', 'Ends that are the same push apart.'],
+  ['train~away', 'push', 'Two blue ends face each other, and the red train car rolls away.', 'Ends that are the same push apart.'], ['ring~float', 'push', 'One magnet ring floats up above another one.', 'The bottom ring pushes the top ring up.'],
+];
+Object.assign(GENERATORS, {
+  // Does a magnet pull it? Yes half the time; the reason says what the thing is made of.
+  'sk-magnet-pulls': (rng) => {
+    const yes = rng() < 0.5; const [look, called, , made] = pick(rng, QRS3_PULLED.filter((t) => t[2] === yes)); const answer = yes ? 'Yes' : 'No'; const other = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: null, prompt: `Does a magnet pull this ${called}?`, choices: ['Yes', 'No'], answer, aboutWords: [look], visual: { kind: 'icon', name: look }, explainVisual: null,
+      explain: yes ? `A magnet pulls this ${called}, because it ${made}.` : `A magnet does not pull this ${called}. It ${made}.`, whyNot: { [other]: { name: other, why: `does not fit, because this ${called} ${made}.` } }, alsoRight: [] };
+  },
+  // Three things in front of one magnet: one it pulls beside two it does not, or one it leaves behind beside two it pulls.
+  'sk-tap-pulled': (rng) => {
+    const pull = rng() < 0.5; const t = pick(rng, QRS3_PULLED.filter((x) => x[2] === pull)); const others = shuffle(rng, QRS3_PULLED.filter((x) => x[2] !== pull)).slice(0, 2); const choices = shuffle(rng, [t, ...others]).map((x) => `icon:${x[0]}`); const answer = `icon:${t[0]}`;
+    return { type: 'choice', story: null, prompt: pull ? 'Which one will a magnet pull?' : 'Which one will a magnet leave behind?', choices, answer, sideBySide: true, aboutWords: [t[0]], visual: null, explainVisual: null,
+      explain: pull ? `A magnet pulls this ${t[1]}, because it ${t[3]}.` : `A magnet leaves this ${t[1]} behind. It ${t[3]}.`, whyNot: p3WhyNot(choices, answer, (c) => { const x = others.find((o) => `icon:${o[0]}` === c); return { name: `This ${x[1]}`, why: pull ? `${x[3]}.` : `${x[3]}, so the magnet would pick it up.` }; }), alsoRight: [] };
+  },
+  // Near, far, or with paper between: what will the thing do? Half the time it jumps.
+  'sk-magnet-jump': (rng) => {
+    const jumps = rng() < 0.5; const t = pick(rng, QRS3_JUMPS.filter((j) => j.jumps === jumps)); const [jump, stay, away] = ['Jump to the magnet', 'Stay where it is', 'Push away from the magnet'];
+    const answer = jumps ? jump : stay; const choices = shuffle(rng, [jump, stay, away]);
+    const why = { [jump]: t.steel ? 'needs the magnet to be close, and it is far away.' : `needs iron or steel, and this ${t.what} is ${QRS3_NO_IRON[t.what]}.`, [stay]: `would mean no pull, and this ${t.what} is steel with a magnet close by.`, [away]: 'is something only another magnet does.' };
+    return { type: 'choice', story: { near: `The magnet is near the ${t.what}.`, far: `The magnet is far from the ${t.what}.`, paper: `There is paper between the magnet and the ${t.what}.` }[t.how], prompt: `What will the ${t.what} do?`, choices, answer, aboutWords: [`jump ${t.how} ${t.what}`], visual: { kind: 'icon', name: `magnet~${t.how}-${t.what}` }, explainVisual: null,
+      explain: jumps ? `The ${t.what} will jump to the magnet. It is made of steel, and the magnet is close${t.how === 'paper' ? ' enough to pull right through the paper' : ''}.` : t.steel ? `The ${t.what} will stay where it is. It is steel, and the magnet is too far away to pull it.` : `The ${t.what} will stay where it is. It is ${QRS3_NO_IRON[t.what]}, so a magnet cannot pull it.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: { [jump]: 'Jumping', [stay]: 'Staying', [away]: 'Pushing away' }[c], why: why[c] })), alsoRight: [] };
+  },
+  // Two magnets, end to end: different ends pull together, and ends that are the same push apart. Half the time one magnet is turned around
+  // first, so the answer is the other way from the picture.
+  'sk-magnet-ends': (rng) => {
+    const ends = pick(rng, ['red-blue', 'blue-red', 'red-red', 'blue-blue']); const up = rng() < 0.5 ? 'up-' : ''; const turned = rng() < 0.5; const [a, b] = ends.split('-'); const pull = (a !== b) !== turned;
+    const [together, apart, none] = ['Pull together', 'Push apart', 'Nothing at all']; const answer = pull ? together : apart; const choices = shuffle(rng, [together, apart, none]); const after = turned ? 'after the turn ' : '';
+    return { type: 'choice', story: turned ? 'Look at these two magnets. Now one of them gets turned around.' : null, prompt: turned ? 'What will the magnets do?' : 'What will these two magnets do?', choices, answer, aboutWords: [`ends ${turned ? 'turned ' : ''}${up}${ends}`], visual: { kind: 'icon', name: `magnets~${up}${ends}` }, explainVisual: null,
+      explain: pull ? `${turned ? 'After the turn, a' : 'A'} red end is facing a blue end. Different ends pull together.` : `${turned ? 'After the turn, two' : 'Two'} ${a === b ? a : 'matching'} ends are facing each other. Ends that are the same push apart.`.replace(/two (?:red|blue) ends/, turned ? 'two matching ends' : '$&'),
+      whyNot: p3WhyNot(choices, answer, (c) => (c === together ? { name: 'Pulling', why: `is for two different ends, and ${after}these ends are the same.` } : c === apart ? { name: 'Pushing', why: `is for two ends that are the same, and ${after}these ends are different.` } : { name: c, why: 'does not fit, because two magnets this close always do something.' })), alsoRight: [] };
+  },
+  // A magnet at work: is it pulling or pushing? Asked of one picture, and asked among three.
+  'sk-magnet-job': (rng) => {
+    const pull = rng() < 0.5; const [look, , story, says] = pick(rng, QRS3_MAGNET_JOBS.filter((j) => (j[1] === 'pull') === pull)); const word = pull ? 'Pulling' : 'Pushing';
+    if (rng() < 0.5) {
+      const other = pull ? 'Pushing' : 'Pulling';
+      return { type: 'choice', story, prompt: 'Is the magnet pulling or pushing?', choices: ['Pulling', 'Pushing'], answer: word, aboutWords: [`job ${look}`], visual: { kind: 'icon', name: look }, explainVisual: null, explain: `${word}! ${says}`, whyNot: { [other]: { name: other, why: pull ? 'would move things apart, and here the magnet holds on.' : 'would bring things together, and here they move apart.' } }, alsoRight: [] };
+    }
+    const others = shuffle(rng, QRS3_MAGNET_JOBS.filter((j) => (j[1] === 'pull') !== pull)).slice(0, 2).map((j) => `icon:${j[0]}`); const answer = `icon:${look}`; const choices = shuffle(rng, [answer, ...others]);
+    return { type: 'choice', story: null, prompt: `Which picture shows a magnet ${word.toLowerCase()}?`, choices, answer, sideBySide: true, aboutWords: [`job ${look}`], visual: null, explainVisual: null, explain: `${story} ${says}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: `shows something a magnet ${pull ? 'moves away' : 'holds on to'}, and we want ${word.toLowerCase()}.` })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each magnet drawing: what the picture shows, never what the magnet will do.
+const QRS3_MAGNET_NAMES = { 'can~soup': 'soup can', 'screw~big': 'screw', 'foil~sheet': 'crumpled sheet of foil', 'magnet~bar': 'magnet with a red end and a blue end', ...Object.fromEntries(QRS3_JUMPS.map((j) => [`magnet~${j.how}-${j.what}`, { near: `magnet near a ${j.what}`, far: `magnet far from a ${j.what}`, paper: `magnet, a sheet of paper and a ${j.what}` }[j.how]])),
+  ...Object.fromEntries(['red-blue', 'blue-red', 'red-red', 'blue-blue'].flatMap((e) => { const [a, b] = e.split('-'); return [[`magnets~${e}`, `two magnets side by side, a ${a} end facing a ${b} end`], [`magnets~up-${e}`, `two magnets, one above the other, a ${a} end facing a ${b} end`]]; })),
+  'fridge~drawing': 'drawing on a fridge', 'pole~fish': 'toy fish on a string, going up', 'crane~scrap': 'crane with old steel, going up', 'cupboard~shut': 'cupboard with its door shut', 'ring~float': 'one ring up above another', 'car~away': 'toy car rolling away', 'boat~away': 'toy boat floating away', 'train~away': 'red train car rolling away' };
+// ==== end of pass QR, engineer S3, part 4 ====
 // What each early color is like, so an explanation ties a color back to the thing its lesson named (pass JP).
 // Listen and Point (pass LS): the six animals the app can draw that make a sound a small child knows, each said in the lesson.
 const P3_ANIMAL_SOUNDS = [['cat', 'meow'], ['duck', 'quack'], ['bee', 'buzz'], ['frog', 'ribbit'], ['owl', 'hoot'], ['bear', 'growl']];
@@ -61025,7 +61069,7 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   // the can are named by what they are, the steps' own pictures.
   'paper~chart': 'big paper on an easel', 'pot~soil': 'pot of soil', 'can~water': 'watering can' };
 // Kindergarten science's own drawings (pass QR, engineer S3) are named beside their banks, from the same tables.
-Object.assign(LOOK_NAMES, QRS3_SORT_NAMES, QRS3_ROCK_NAMES, QRS3_EARTH_NAMES);
+Object.assign(LOOK_NAMES, QRS3_SORT_NAMES, QRS3_ROCK_NAMES, QRS3_EARTH_NAMES, QRS3_MAGNET_NAMES);
 // The words a drawing prints (pass NR, round one's screen read), line by line as the drawing sets them: the one table the drawings
 // (ICON_LOOKS in src/ui.jsx, and the word card) read their words from, and the one the rules test reads to hold that no question prints a
 // word a drawing on its screen prints (the note's I love you was on the note and on the answer's button, a third of p4-print-tells, and on

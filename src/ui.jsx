@@ -2114,7 +2114,79 @@ const QRS3_USE_ART = {
 function QRS3Use({ kind, dk }) {
   return <g><rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />{QRS3_USE_ART[kind]}</g>;
 }
+// Magnets (pass QR, engineer S3). QRS3Bar draws a bar magnet with two ends told apart by color and by mark: a red end with a white dot and a blue
+// end with white stripes, so nothing rests on color alone. QRS3Reach draws a magnet with a thing near it, far from it, or with a sheet of paper
+// between them; QRS3Two draws two magnets end to end, side to side or one above the other; and QRS3Job draws eight magnets at work, with an
+// arrow for the way the thing moves. All sit on one kind of card, paper-light inside in both themes.
+function QRS3Bar({ x, y, w = 40, h = 20, ends = 'red-blue', r = 0 }) {
+  const [a, b] = ends.split('-'); const half = (color, left) => <g><rect x={left} y="0" width={w / 2} height={h} fill={color === 'red' ? '#D9473B' : '#2F66A8'} />{color === 'red' ? <circle cx={left + w / 4} cy={h / 2} r={h / 5} fill="#FFFFFF" /> : <path d={`M${left + w / 8} ${h * 0.3} H${left + (3 * w) / 8} M${left + w / 8} ${h * 0.7} H${left + (3 * w) / 8}`} stroke="#FFFFFF" strokeWidth={h / 7} strokeLinecap="round" />}</g>;
+  return <g transform={`translate(${x} ${y}) rotate(${r} ${w / 2} ${h / 2})`}>{half(a, 0)}{half(b, w / 2)}<rect x="0" y="0" width={w} height={h} rx="2" fill="none" stroke="#24291F" strokeWidth="2.4" /></g>;
+}
+const QRS3_CARD = (dk) => <rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />;
+const QRS3_ARROW = (d, tip) => <g fill="none" stroke="#1F7A4D" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /><path d={tip} /></g>;
+// A screw, a soup can and a sheet of foil, crumpled at its edge, each as big as the clip and the nail beside it.
+const QRS3_CAN = <g><path d="M24 18 V82 Q50 94 76 82 V18" fill="#C3CBD0" stroke="#4F5A60" strokeWidth="3" /><path d="M24 30 Q50 42 76 30 V70 Q50 82 24 70 Z" fill="#D9473B" stroke="#7E241B" strokeWidth="2.6" /><ellipse cx="50" cy="18" rx="26" ry="8" fill="#E3E9EC" stroke="#4F5A60" strokeWidth="3" /><path d="M36 56 Q38 66 50 67 Q62 66 64 56 Z" fill="#FFFFFF" stroke="#7E241B" strokeWidth="2" /><path d="M45 52 Q42 47 46 43 M54 52 Q51 47 55 43" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" /></g>;
+const QRS3_SCREW = (edge) => <g fill="#C3CBD0" stroke={edge} strokeWidth="3" strokeLinejoin="round"><path d="M32 12 H68 L58 28 H42 Z" /><path d="M43 28 H57 L55 74 L50 90 L45 74 Z" /><path d="M39 40 L61 34 M39 52 L61 46 M40 64 L60 58 M42 76 L58 70" fill="none" strokeWidth="4" strokeLinecap="round" /><path d="M44 12 V18 H56 V12" fill="#4F5A60" stroke="none" /></g>;
+const QRS3_FOIL = (edge) => <g><path d="M12 22 L24 16 L38 22 L54 15 L70 21 L88 16 L84 34 L90 50 L84 66 L88 84 L72 80 L56 86 L40 80 L26 86 L10 80 L16 64 L10 48 L17 34 Z" fill="#CBD3D8" stroke={edge} strokeWidth="3" strokeLinejoin="round" /><path d="M24 30 L44 46 L36 66 M52 26 L62 44 L82 48 M56 78 L60 60 L46 50" fill="none" stroke="#7E8A92" strokeWidth="2.6" strokeLinejoin="round" /><path d="M28 24 L40 34 M66 28 L76 38 M30 72 L42 62" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" /></g>;
+// The thing a magnet is held near, drawn small: an older drawing, or the screw above.
+const QRS3_NEAR_THING = (what, x, y) => (what === 'screw' ? <g transform={`translate(${x} ${y}) scale(0.46)`}>{QRS3_SCREW('#4F5A60')}</g> : pp6uiIcon(what, x, y, 0.46));
+function QRS3Reach({ how, what, dk }) {
+  const at = { near: 45, far: 56, paper: 51 }[how];
+  return <g>{QRS3_CARD(dk)}<path d="M4 76 H96 V88 Q96 96 88 96 H12 Q4 96 4 88 Z" fill="#DDC39A" /><QRS3Bar x={how === 'far' ? 4 : 6} y="38" w={how === 'far' ? 34 : 42} h="24" ends="blue-red" />{how === 'paper' && <rect x="49" y="16" width="5" height="60" fill="#FFFFFF" stroke="#5C6770" strokeWidth="2.4" />}{QRS3_NEAR_THING(what, at, 27)}</g>;
+}
+function QRS3Two({ ends, up, dk }) {
+  const [a, b] = ends.split('-'); const other = { red: 'blue', blue: 'red' };
+  const pair = <g><QRS3Bar x="6" y="40" w={40} h="21" ends={`${other[a]}-${a}`} /><QRS3Bar x="54" y="40" w={40} h="21" ends={`${b}-${other[b]}`} /></g>;
+  return <g>{QRS3_CARD(dk)}{up ? <g transform="rotate(90 50 50)">{pair}</g> : pair}</g>;
+}
+const QRS3_CAR = (x) => <g><path d={`M${x} 66 V56 H${x + 8} L${x + 13} 46 H${x + 25} L${x + 30} 56 H${x + 36} V66 Z`} fill="#6AA0DA" stroke="#2A5488" strokeWidth="2.6" strokeLinejoin="round" /><circle cx={x + 9} cy="67" r="5" fill="#24291F" /><circle cx={x + 28} cy="67" r="5" fill="#24291F" /></g>;
+const QRS3_JOB_ART = {
+  fridge: <g><rect x="14" y="6" width="72" height="88" rx="6" fill="#C3CBD0" stroke="#4F5A60" strokeWidth="3" /><path d="M78 40 V62" stroke="#4F5A60" strokeWidth="5" strokeLinecap="round" /><rect x="24" y="24" width="44" height="54" fill="#FFFFFF" stroke="#5C6770" strokeWidth="2.4" /><circle cx="46" cy="50" r="10" fill="#F2C14E" stroke="#94741A" strokeWidth="2.4" /><path d="M46 34 V37 M46 63 V66 M30 50 H33 M59 50 H62 M35 39 L37 41 M55 59 L57 61 M57 39 L55 41 M37 59 L35 61" stroke="#94741A" strokeWidth="3" strokeLinecap="round" /><rect x="40" y="18" width="12" height="12" rx="2" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /></g>,
+  fish: <g><path d="M10 14 L56 8" stroke="#8B5A2B" strokeWidth="5" strokeLinecap="round" /><path d="M56 8 V34" stroke="#24291F" strokeWidth="2.4" /><rect x="48" y="34" width="16" height="12" rx="2" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /><path d="M56 48 Q74 50 74 66 Q74 80 56 84 Q38 80 38 66 Q38 50 56 48 Z" fill="#F2A33A" stroke="#8A4F12" strokeWidth="2.6" /><path d="M42 80 L28 92 L46 92 Z" fill="#F2A33A" stroke="#8A4F12" strokeWidth="2.6" strokeLinejoin="round" /><circle cx="62" cy="62" r="3.4" fill="#24291F" /><path d="M50 50 H62" stroke="#4F5A60" strokeWidth="5" strokeLinecap="round" />{QRS3_ARROW('M84 70 V44', 'M77 52 L84 43 L91 52')}</g>,
+  crane: <g><path d="M8 92 H38 M20 92 V12 H72" fill="none" stroke="#C99A2E" strokeWidth="6" /><path d="M64 12 V32" stroke="#24291F" strokeWidth="3" /><path d="M46 32 H82 V42 H46 Z" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /><path d="M46 45 L60 43 L64 52 L52 56 Z M66 44 L82 45 L76 56 L68 54 Z M56 58 L72 57 L70 68 L60 68 Z" fill="#AEB7BD" stroke="#4F5A60" strokeWidth="2.4" strokeLinejoin="round" />{QRS3_ARROW('M88 84 V60', 'M81 68 L88 59 L95 68')}</g>,
+  cupboard: <g><rect x="12" y="12" width="76" height="76" rx="3" fill="#DDAE72" stroke="#6E4420" strokeWidth="3" /><path d="M50 12 V88" stroke="#6E4420" strokeWidth="3" /><circle cx="42" cy="54" r="3.6" fill="#6E4420" /><circle cx="58" cy="54" r="3.6" fill="#6E4420" /><rect x="38" y="18" width="10" height="12" fill="#D9473B" stroke="#24291F" strokeWidth="2.4" /><rect x="52" y="18" width="10" height="12" fill="#C3CBD0" stroke="#24291F" strokeWidth="2.4" />{QRS3_ARROW('M20 40 H38', 'M31 33 L39 40 L31 47')}</g>,
+  ring: <g><path d="M50 10 V84" stroke="#8B5A2B" strokeWidth="6" strokeLinecap="round" /><path d="M22 90 H78" stroke="#8B5A2B" strokeWidth="7" strokeLinecap="round" /><rect x="26" y="70" width="48" height="14" rx="6" fill="#D9473B" stroke="#24291F" strokeWidth="2.6" /><rect x="26" y="34" width="48" height="14" rx="6" fill="#D9473B" stroke="#24291F" strokeWidth="2.6" />{QRS3_ARROW('M86 64 V40', 'M79 48 L86 39 L93 48')}</g>,
+  car: <g><QRS3Bar x="4" y="50" w={24} h="14" ends="blue-red" /><path d="M4 74 H96" stroke="#5C6770" strokeWidth="4" />{QRS3_CAR(42)}<rect x="37" y="51" width="8" height="12" fill="#D9473B" stroke="#24291F" strokeWidth="2.2" />{QRS3_ARROW('M50 30 H78', 'M70 23 L79 30 L70 37')}</g>,
+  boat: <g><path d="M4 66 Q14 60 24 66 T44 66 T64 66 T84 66 T96 66 V88 H4 Z" fill="#7DB9E6" stroke="#2A5488" strokeWidth="2.4" /><QRS3Bar x="4" y="46" w={24} h="14" ends="blue-red" /><path d="M42 54 H88 L80 70 H50 Z" fill="#F2C14E" stroke="#7A5E12" strokeWidth="2.6" strokeLinejoin="round" /><rect x="36" y="47" width="8" height="12" fill="#D9473B" stroke="#24291F" strokeWidth="2.2" /><path d="M66 54 V26 L82 46 H66" fill="#FFFFFF" stroke="#4A3B2C" strokeWidth="2.6" strokeLinejoin="round" />{QRS3_ARROW('M26 24 H52', 'M44 17 L53 24 L44 31')}</g>,
+  train: <g><path d="M4 76 H96" stroke="#5C6770" strokeWidth="4" /><path d="M6 68 V38 H20 V50 H34 V68 Z" fill="#2F7F6E" stroke="#184A3E" strokeWidth="2.6" strokeLinejoin="round" /><rect x="33" y="54" width="6" height="11" fill="#2F66A8" stroke="#24291F" strokeWidth="2.2" /><rect x="60" y="46" width="30" height="22" rx="2" fill="#D9473B" stroke="#7E241B" strokeWidth="2.6" /><rect x="55" y="54" width="6" height="11" fill="#2F66A8" stroke="#24291F" strokeWidth="2.2" />{QRS3_DOTS([[13, 70], [27, 70], [67, 70], [83, 70]], 5.5, '#24291F')}{QRS3_ARROW('M56 28 H84', 'M76 21 L85 28 L76 35')}</g>,
+};
+const QRS3Job = ({ kind, dk }) => <g>{QRS3_CARD(dk)}{QRS3_JOB_ART[kind]}</g>;
 const ICON_LOOKS = {
+  // Magnets' things, magnets and jobs (pass QR, engineer S3), drawn by QRS3Bar, QRS3Reach, QRS3Two and QRS3Job, above.
+  'can~soup': () => QRS3_CAN,
+  'screw~big': ({ dk }) => QRS3_SCREW(dk ? '#E3E9EC' : '#4F5A60'),
+  'foil~sheet': ({ dk }) => QRS3_FOIL(dk ? '#E3E9EC' : '#4F5A60'),
+  'magnet~bar': ({ dk }) => <g>{QRS3_CARD(dk)}<QRS3Bar x="10" y="30" w={80} h="40" ends="red-blue" /></g>,
+  'magnet~near-clip': ({ dk }) => <QRS3Reach how="near" what="clip" dk={dk} />,
+  'magnet~near-nail': ({ dk }) => <QRS3Reach how="near" what="nail" dk={dk} />,
+  'magnet~near-screw': ({ dk }) => <QRS3Reach how="near" what="screw" dk={dk} />,
+  'magnet~near-sock': ({ dk }) => <QRS3Reach how="near" what="sock" dk={dk} />,
+  'magnet~near-penny': ({ dk }) => <QRS3Reach how="near" what="penny" dk={dk} />,
+  'magnet~near-crayon': ({ dk }) => <QRS3Reach how="near" what="crayon" dk={dk} />,
+  'magnet~far-clip': ({ dk }) => <QRS3Reach how="far" what="clip" dk={dk} />,
+  'magnet~far-nail': ({ dk }) => <QRS3Reach how="far" what="nail" dk={dk} />,
+  'magnet~far-screw': ({ dk }) => <QRS3Reach how="far" what="screw" dk={dk} />,
+  'magnet~paper-clip': ({ dk }) => <QRS3Reach how="paper" what="clip" dk={dk} />,
+  'magnet~paper-nail': ({ dk }) => <QRS3Reach how="paper" what="nail" dk={dk} />,
+  'magnet~paper-screw': ({ dk }) => <QRS3Reach how="paper" what="screw" dk={dk} />,
+  'magnet~paper-penny': ({ dk }) => <QRS3Reach how="paper" what="penny" dk={dk} />,
+  'magnet~paper-crayon': ({ dk }) => <QRS3Reach how="paper" what="crayon" dk={dk} />,
+  'magnets~red-blue': ({ dk }) => <QRS3Two ends="red-blue" dk={dk} />,
+  'magnets~up-red-blue': ({ dk }) => <QRS3Two ends="red-blue" up dk={dk} />,
+  'magnets~blue-red': ({ dk }) => <QRS3Two ends="blue-red" dk={dk} />,
+  'magnets~up-blue-red': ({ dk }) => <QRS3Two ends="blue-red" up dk={dk} />,
+  'magnets~red-red': ({ dk }) => <QRS3Two ends="red-red" dk={dk} />,
+  'magnets~up-red-red': ({ dk }) => <QRS3Two ends="red-red" up dk={dk} />,
+  'magnets~blue-blue': ({ dk }) => <QRS3Two ends="blue-blue" dk={dk} />,
+  'magnets~up-blue-blue': ({ dk }) => <QRS3Two ends="blue-blue" up dk={dk} />,
+  'fridge~drawing': ({ dk }) => <QRS3Job kind="fridge" dk={dk} />,
+  'pole~fish': ({ dk }) => <QRS3Job kind="fish" dk={dk} />,
+  'crane~scrap': ({ dk }) => <QRS3Job kind="crane" dk={dk} />,
+  'cupboard~shut': ({ dk }) => <QRS3Job kind="cupboard" dk={dk} />,
+  'ring~float': ({ dk }) => <QRS3Job kind="ring" dk={dk} />,
+  'car~away': ({ dk }) => <QRS3Job kind="car" dk={dk} />,
+  'boat~away': ({ dk }) => <QRS3Job kind="boat" dk={dk} />,
+  'train~away': ({ dk }) => <QRS3Job kind="train" dk={dk} />,
   // Using rocks, soil and water's trays and its uses (pass QR, engineer S3), drawn by QRS3Earth and QRS3Use, above.
   'rocks~tray': ({ dk }) => <QRS3Earth kind="rocks" dk={dk} />,
   'gravel~tray': ({ dk }) => <QRS3Earth kind="gravel" dk={dk} />,

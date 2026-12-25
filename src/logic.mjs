@@ -11197,49 +11197,77 @@ function K_SCIENCE_MODULES() { return [
     id: 'day-and-night',
     order: 6,
     title: 'Day and night',
-    tagline: 'The sun and the moon',
+    tagline: 'They take turns, because the Earth turns',
     lesson: {
-      // Full standard (pass JY): for a pre-reader the spoken script is the lesson. It says what makes the sky bright, why the moon
-      // shines (sunlight bounces off it), why the stars hide in the day, and that day and night take turns, the pattern TEKS K.9A
-      // asks a child to predict, which three questions now ask.
-      paragraphs: ['In the day the sun shines, and its light makes the sky bright. Never look right at the sun, because it can hurt your eyes. At night the sky is dark, and we often see the moon and the stars.', 'The moon does not make its own light. It shines because sunlight bounces off it. The stars are in the sky in the day too, but the bright sun hides them.', 'Day and night come from the Earth turning, like a ball spinning on a finger. The side facing the sun has day, and the side turned away has night. They take turns again and again, so after night comes day, and after day comes night.'],
-      keyIdea: 'The sun lights the day, and at night the sky is dark. Day and night take turns because the Earth turns.',
-      example: { kind: 'daynight', caption: 'The side facing the sun has day. The side facing away has night. The Earth turns.', formula: 'the Earth turns' },
+      // Rebuilt in pass QR (engineer S1, from reader KRC's report; TEKS K.9A and K.9B). In plain terms: pre-K teaches what is in the sky and that day
+      // and night take turns; here a child follows the sun through one day, tells what comes next and what came before, and learns why: our side
+      // of the Earth turns to face the sun and turns away again. In every picture the sun comes up by the house and goes down by the tree, so
+      // a morning is never taken for an evening. P349 paints Inara and her grandpa on the first line.
+      paragraphs: ['In the morning the sun comes up, low in the sky. In the middle of the day it is high. In the evening it goes down, low on the other side of the sky, and then night comes. The four come in the same order every day. Never look right at the sun, because it can hurt your eyes.', 'Day and night take turns because the Earth turns. The Earth is a giant ball, and it turns all the way around once every day. The side facing the sun has day, and the side away from the sun has night. The sun does not go out at night. It shines on the other side of the Earth.', 'A bright sky tells us it is day, and a dark sky tells us it is night. The moon can be up in the day too. It makes no light of its own, and it shines with light from the sun. The other stars are still up there in the day, but the sun\'s bright light hides them. A cloud is made of tiny drops of water, and it can hide the sun for a while.'],
+      keyIdea: 'Day and night take turns, in the same order, because the Earth turns. The side facing the sun has day, and the side away from the sun has night.',
+      example: { kind: 'skylab', show: 'globe.l.0.turn', caption: 'The house is on the side of the Earth facing the sun, so it is day there. The Earth keeps turning, and night comes.' },
       script: [
-        { say: 'This is the sun. In the day it shines, and its light makes the sky bright. Never look right at the sun, because it can hurt your eyes.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'This is the moon. At night the sky is dark, and we often see the moon and the stars.', show: { kind: 'icon', name: 'moon' } },
-        { say: 'The moon does not make its own light. The moon shines because sunlight bounces off it.', show: { kind: 'icon', name: 'moon' } },
-        { say: 'This is a star. Stars are in the sky in the day too, but the bright sun hides them.', show: { kind: 'icon', name: 'star' } },
-        { say: 'The Earth turns like a ball spinning on a finger. The side facing the sun has day, and the side facing away has night.', show: { kind: 'daynight' } },
-        { say: 'So day and night take turns. After night comes day, and after day comes night, again and again.', show: { kind: 'daynight' } },
+        { say: 'Good morning! Inara and her grandpa look out of the window. The sun is coming up by the house, low in the sky, and the sky gets bright.', show: { kind: 'skylab', show: 'time.morning' } },
+        { say: 'Never look right at the sun, because it can hurt your eyes. Sunglasses are not enough. We can look at the sun in a picture.', show: { kind: 'sky', show: 'sun' } },
+        { say: 'In the middle of the day, the sun is high in the sky.', show: { kind: 'skylab', show: 'time.midday' } },
+        { say: 'In the evening the sun goes down, low by the tree. That is the other side of the sky from where it came up.', show: { kind: 'skylab', show: 'time.evening' } },
+        { say: 'Then the sky gets dark, and night comes. We see the stars, and often the moon.', show: { kind: 'skylab', show: 'time.night' } },
+        { say: 'Morning, the middle of the day, evening, night, and then morning comes again! They come in the same order every day, so we can tell what comes next.', show: { kind: 'skylab', show: 'times' } },
+        { say: 'Look at the sky now. It is evening, and the sun is going down. What comes next? Night! And after night, morning comes.', show: { kind: 'pair', a: { kind: 'skylab', show: 'time.evening' }, b: { kind: 'skylab', show: 'time.night' } } },
+        { say: 'Now go back. It is the middle of the day. What came right before this? Morning! Listen. Something comes first, then night, then morning. What comes first? Evening.', show: { kind: 'pair', a: { kind: 'skylab', show: 'time.morning' }, b: { kind: 'skylab', show: 'time.midday' } } },
+        { say: 'Is it day or night in this picture? The moon is up, but look at the sky. It is bright, so it is day! Some days we see the moon with the sun and a cloud.', show: { kind: 'sky', show: 'day-moon' } },
+        { say: 'What does this sky show, day or night? The sky is dark, so it is night. The moon is a big ball of rock. It makes no light of its own, and it shines with light from the sun.', show: { kind: 'sky', show: 'night-full' } },
+        { say: 'Why do day and night take turns? Because the Earth turns! The Earth is a giant ball, and it turns all the way around once every day. The sun shines on it from far away, and a little house turns with it.', show: { kind: 'skylab', show: 'globe.l.0.turn' } },
+        { say: 'Look at the little house on the Earth. We drew it big so you can find it. It is on the side facing the sun. Is it day or night at the house? Day!', show: { kind: 'skylab', show: 'globe.l.1' } },
+        { say: 'The Earth turns halfway around. Is it day or night at the house then? Night! Now the house is on the side away from the sun. The sun did not go out. The Earth turned the house away from it.', show: { kind: 'pair', a: { kind: 'skylab', show: 'globe.l.0' }, b: { kind: 'skylab', show: 'globe.l.6' } } },
+        { say: 'It looks as if the sun moves across the sky. But it is the Earth that turns, and the house rides along, and so do we!', show: { kind: 'skylab', show: 'globe.l.11.turn' } },
+        { say: 'Listen to a riddle. It is up there all day, but the sun\'s bright light hides it. Which one is it? A star! The sun is the star closest to us. The other stars are far, far away, so they look tiny.', show: { kind: 'sky', show: 'row.sun.stars' } },
+        { say: 'Here is another riddle. It can hide the sun for a while, and then the wind blows it on. Which one is it? A cloud! A cloud is made of tiny drops of water, and rain can fall from it.', show: { kind: 'sky', show: 'row.moon-full.cloud' } },
+        { say: 'Does the sun go out at night? No! It shines on the other side of the Earth. Does the Earth turn all the way around every day? Yes! That is why the house has day, and then night.', show: { kind: 'skylab', show: 'globe.r.6.turn' } },
+        { say: 'Now you try, with your grown-up. Look out at the sky in the morning, and look again at night, before bed. What changed? Never look right at the sun!', show: { kind: 'pair', a: { kind: 'skylab', show: 'time.morning' }, b: { kind: 'skylab', show: 'time.night' } } },
       ],
+      pictures: [{ serial: 'P349', step: 0, alt: 'A girl of about five with long straight dark brown hair in one low braid over her shoulder and light brown skin in a mint-green pajama top, standing at a wide window beside her grandpa, a man with thick gray hair, a gray mustache and light brown skin in a burgundy robe, both looking down at a garden with a small white house and one round green tree under a pale pink and blue morning sky, the sun itself hidden behind the house' }],
     },
-    sources: ['Aligned with Texas TEKS K.9A (identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon and the stars, and when each is seen, and leaves out clouds, a child observing the real sky and drawing what is in it). NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted).'],
-    generators: ['sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night'],
+    sources: ['Aligned with Texas TEKS K.9A (19 TAC 112.2, Adopted 2021: identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon, the stars and clouds and when each is seen, and leaves out the child\'s own observing, describing and drawing of the real sky). That the Earth turns is a step past kindergarten\'s standard: Texas places it in grade 5. NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted), in part, by pictures rather than the child\'s own observations.'],
+    generators: ['sk-day-or-night', 'qrs1-day-next', 'sk-tap-sky', 'qrs1-day-house', 'qrs1-day-yesno'],
   },
   {
     id: 'kinds-of-weather',
     order: 8,
     title: 'Kinds of weather',
-    tagline: 'Sun, rain, snow',
+    tagline: 'A chart, a pattern, and air on the move',
     lesson: {
-      // Full standard (pass JY): weather words with their causes (rain and snow fall from the clouds), wind as moving air (TEKS
-      // K.10C), weather changing day to day and with the seasons (K.10B), and dressing for it, which its questions ask.
-      paragraphs: ['Weather is what the sky and the air are doing today. When the sun is out, the day is sunny. When rain falls from the clouds, the day is rainy. If you hear thunder, go inside with a grown-up right away, because lightning can hurt you. When it is very cold, snow can fall from the clouds instead, and the day is snowy.', 'Wind is air that moves. We cannot see the wind, but we can see what it does, like blowing leaves or making a ribbon dance.', 'Weather changes from day to day, and over the year it changes with the seasons. Winter brings colder days and summer brings hotter ones, so we dress for the weather, a warm coat for snow, a raincoat for rain and a sun hat for a sunny day.'],
-      keyIdea: 'Weather is what the sky and the air are doing today. It changes from day to day and with the seasons.',
-      example: { kind: 'icon', name: 'rain', caption: 'Rain falls from the clouds. It is rainy.' },
+      // Rebuilt in pass QR (engineer S1, from reader KRC's report; TEKS K.10B and K.10C). In plain terms: pre-K 3 names the five kinds of weather and what to
+      // wear, and pre-K 4 the seasons; here the weather is written down day by day, and the chart is read for how many, which more, what came the
+      // next day and which week was winter's; and wind is air that moves, with things a child can see for proof that air is there. Every chart is
+      // a week in one token (skylab chart), and every count is read from it. P350 paints Koa at the class's window on the first line; P25 keeps
+      // its line, the ribbon in the wind.
+      paragraphs: ['Weather is what the sky and the air outside are doing. It can be sunny, cloudy, rainy, windy or snowy, and it changes from day to day. When we put it on a chart each day, we can count the days and see which weather came the most.', 'Weather changes with the seasons too. In many places winter brings cold days, and some places get snow. Summer brings hot days with lots of sun.', 'Air is all around us, inside and outside. We cannot see it, but it fills a bag, a ball and a bubble. Wind is air that moves. It spins a pinwheel, fills a windsock and makes a ribbon dance. If you hear thunder, go inside with a grown-up right away, because lightning can hurt you.'],
+      keyIdea: 'Weather changes from day to day and with the seasons, and a chart helps us see how. Air is all around us, and wind is air that moves.',
+      example: { kind: 'skylab', show: 'chart.sunny.sunny.rainy.cloudy.sunny', caption: 'This week had three sunny days, one rainy day and one cloudy day.' },
       script: [
-        { say: 'Weather is what the sky and the air are doing today. When the sun is out, the day is sunny.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'When rain falls from the clouds, the day is rainy. If you hear thunder, go inside with a grown-up right away, because lightning can hurt you.', show: { kind: 'icon', name: 'rain' } },
-        { say: 'When it is very cold, snow can fall from the clouds instead, and the day is snowy.', show: { kind: 'icon', name: 'snow' } },
-        { say: 'Wind is air that moves. You cannot see the wind, but you can see it blow leaves and make a ribbon dance.', show: { kind: 'icon', name: 'wind' } },
-        { say: 'Weather changes from day to day, and with the seasons. Winter brings colder days, sometimes with snow, and summer brings hotter days with lots of sun.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'sun' } } },
-        { say: 'We dress for the weather, a warm coat for snow, a sun hat for a sunny day, and a raincoat for rain.', show: { kind: 'flow', steps: ['warm coat', 'sun hat', 'raincoat'] } },
+        { say: 'Koa has a job at school. Each day he looks out of the window, sees what the weather is, and puts one picture on the class\'s weather chart.', show: { kind: 'skylab', show: 'chart.sunny.none.none.none.none' } },
+        { say: 'Weather is what the sky and the air outside are doing. These pictures say sunny, cloudy, rainy, windy and snowy.', show: { kind: 'skylab', show: 'signs' } },
+        { say: 'Here is our chart for the whole week. Monday was sunny. Tuesday was sunny. Wednesday was rainy. Thursday was cloudy. Friday was sunny.', show: { kind: 'skylab', show: 'chart.sunny.sunny.rainy.cloudy.sunny' } },
+        { say: 'How many sunny days did we have? Touch them and count on the chart. One, two, three. Three! How many snowy days did we have? Zero.', show: { kind: 'skylab', show: 'chart.sunny.sunny.rainy.cloudy.sunny' } },
+        { say: 'Which did we have more of on this chart, sunny days or rainy days? Sunny days, since three is more than one. Which did we have fewer of? Rainy days.', show: { kind: 'skylab', show: 'chart.sunny.sunny.rainy.cloudy.sunny' } },
+        { say: 'Look at the day with a box around it on the chart. What was the weather the next day? Go one day past the box. Rainy!', show: { kind: 'skylab', show: 'chart.sunny.sunny.rainy.cloudy.sunny.at2' } },
+        { say: 'Now look at the two days with a box around them. What did the weather do? First it was rainy, and the next day it was cloudy, so it changed. When two days match on the chart, it stayed the same.', show: { kind: 'skylab', show: 'chart.sunny.sunny.rainy.cloudy.sunny.at34' } },
+        { say: 'Weather changes with the seasons too. In many places winter brings cold days, and some places get snow. Summer brings hot days with lots of sun.', show: { kind: 'pair', full: true, a: { kind: 'weather', show: 'winter-snow' }, b: { kind: 'weather', show: 'summer' } } },
+        { say: 'Here are two weeks in a place with snowy winters. Which week was most likely in winter? The week with the snowy days! Which week was most likely in summer? The week with lots of sunny days.', show: { kind: 'pair', stack: true, a: { kind: 'skylab', show: 'chart.snowy.cloudy.snowy.snowy.windy' }, b: { kind: 'skylab', show: 'chart.sunny.sunny.rainy.sunny.sunny' } } },
+        { say: 'Air is all around us, inside and outside. We cannot see it. Wave your hand fast by your cheek. Do you feel that? That is air!', show: { kind: 'skylab', show: 'hand' } },
+        { say: 'Blow through a straw into a cup of water, and bubbles come up. Each bubble has air inside. This paper bag is puffed up, so it has lots of air inside too.', show: { kind: 'pair', a: { kind: 'skylab', show: 'air.cup.full' }, b: { kind: 'skylab', show: 'air.bag.full' } } },
+        { say: 'Wind is air that moves. We cannot see the wind, but we can see what it does. It spins a pinwheel, it fills a windsock, and it makes a ribbon dance.', show: { kind: 'skylab', show: 'winds' } },
+        { say: 'Which picture shows that the wind is blowing? This windsock is full and points to the side, so the wind is blowing. Which picture shows no wind? This windsock hangs straight down. A flag does that too.', show: { kind: 'pair', a: { kind: 'skylab', show: 'wind.windsock.on' }, b: { kind: 'skylab', show: 'wind.windsock.off' } } },
+        { say: 'Look at each beach ball. Which one has lots of air inside? The round one! Which one needs more air? The flat one.', show: { kind: 'pair', a: { kind: 'skylab', show: 'air.ball.full' }, b: { kind: 'skylab', show: 'air.ball.flat' } } },
+        { say: 'If you hear thunder, go inside with a grown-up right away, because lightning can hurt you. Stay inside until your grown-up says the storm has passed.', show: { kind: 'skylab', show: 'storm' } },
+        { say: 'Is there air in the room with you? Yes! Air is all around us. Is the weather the same every day? No! Look at the chart. It changes.', show: { kind: 'skylab', show: 'chart.windy.cloudy.rainy.rainy.sunny' } },
+        { say: 'Now you try, with your grown-up. Look out of a window each day this week, and draw the weather on a chart of your own. Which weather came the most?', show: { kind: 'skylab', show: 'chart.none.none.none.none.none' } },
       ],
-      pictures: [{ serial: 'P25', step: 3, alt: 'A ribbon dancing in the wind on a windy day' }],
+      pictures: [{ serial: 'P350', step: 0, alt: 'A boy of about five with thick wavy dark brown hair to his ears and golden brown skin in an orange t-shirt and blue shorts, standing at a big classroom window and looking out at a sunny yard with green grass, holding up one square card with a yellow sun drawn on it, a paper weather chart with five empty squares in a row on the wall beside him' }, { serial: 'P25', step: 11, alt: 'A ribbon dancing in the wind on a windy day' }],
     },
-    sources: ['Aligned with Texas TEKS K.10B in part (observe and describe weather changes from day to day and over seasons; this lesson teaches describing the weather and how it changes, and leaves out a child observing the real weather from day to day) and K.10C in part (identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon; this lesson teaches that wind is moving air, which blows leaves and makes a ribbon dance, and leaves out demonstrating it with a windsock, a pinwheel or a ribbon), and NGSS K-ESS2-1 (use and share observations of local weather conditions to describe patterns over time).'],
-    generators: ['sk-which-weather', 'sk-tap-weather', 'sk-which-weather', 'sk-tap-weather', 'sk-what-to-wear'],
+    sources: ['Aligned with Texas TEKS K.10B in part (19 TAC 112.2, Adopted 2021: observe and describe weather changes from day to day and over seasons; this lesson teaches reading a week\'s weather on a chart, day by day, and telling a winter week from a summer week, and leaves out the child\'s own observing and describing of the real weather, which its last line asks for with a grown-up) and K.10C in part (identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon; this lesson teaches the evidence, air felt on a cheek and seen in a bubble, a bag and a ball, and what a windsock, a pinwheel and a ribbon show, and leaves out the child\'s own demonstrating with them), and NGSS K-ESS2-1 in part (use and share observations of local weather conditions to describe patterns over time; this lesson reads patterns from a chart, and leaves out the child\'s own local observations and sharing them).'],
+    generators: ['qrs1-wx-count', 'qrs1-wx-more', 'qrs1-wx-after', 'qrs1-wx-season', 'qrs1-wx-air', 'qrs1-wx-yesno'],
   },
   {
     id: 'living-or-not',
@@ -11403,28 +11431,38 @@ function K_SCIENCE_MODULES() { return [
     title: 'Light and shadows',
     tagline: 'Seeing needs light, and a shadow is where the light cannot go',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.8A and K.8B): things that make light; nothing can be seen with no light at
-      // all; a little light shows shapes but turns colors gray, and lots of light shows them bright (the eye's color cells
-      // need light, so dim light truly looks gray); light goes through a window and a glass of water and is blocked by a
-      // book, a wall and a hand, and the dark shape behind the thing that blocks it is a shadow, on the side away from the light.
-      paragraphs: ['Light comes from the sun. It comes from a lamp, a flashlight and a candle too. These things make light. You can only see things when there is light. Shut the closet door so no light gets in, and you cannot see your shoes at all. Click a flashlight on, and there they are.', 'A little light shows a little. With just a little light, your red ball looks dim and gray. With lots of light from a lamp, it looks bright and red.', 'Light goes through some things. It goes through a window, and through clear water in a glass. Light is blocked by other things. It cannot go through a book, a wall or your hand.', 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow. Your shadow is the shape of you. A shadow is always on the side away from the light. Stand with the sun behind you, and your shadow is in front of you, where you can see it. Never look right at the sun. Hold your hand in front of a flashlight, and a hand shadow shows on the wall. Never shine a flashlight in anyone\'s eyes.'],
-      keyIdea: 'You can only see things when there is light. Light goes through a window but not through a book or your hand, and the dark shape behind the thing that blocks it is a shadow.',
-      example: { kind: 'icon', name: 'shadow', caption: 'The sun shines on the child. The child blocks the light, and that makes a shadow on the ground.' },
+      // Rebuilt in pass QR (engineer S1, from reader KRC's report; TEKS K.8A and K.8B). In plain terms: we see a thing only when light lands on
+      // it and comes to our eyes, some things that look bright make no light, how much light a thing lets through decides its shadow, and a
+      // shadow tells where the light is. Pre-K's two shadow lessons go from the light to the shadow; this one predicts the wall before the
+      // light is on it, and goes from the shadow back to the sun. The pictures are the skylab kind (qrs1Read) and Shadow play's shade kind.
+      // P348 paints Odessa and her aunt at the dark closet on the first line; P40 keeps its line, the hand that makes a bunny.
+      paragraphs: ['We see a thing only when light lands on it and comes to our eyes. With no light at all, we see nothing, however long we wait. With a little light, things look dim and gray. With lots of light, we see their colors.', 'The sun, a lamp, a flashlight, a firefly and a tablet that is on make their own light. The moon, a mirror and a window can look bright, but they make no light of their own.', 'Light goes through a clear lid. Only some of it goes through wax paper, so its shadow is pale. A book blocks the light, so its shadow is dark. A shadow falls on the side away from the light. Never look right at the sun, and never shine a flashlight in anyone\'s eyes.'],
+      keyIdea: 'We see a thing only when light lands on it. A shadow is the dark place where a thing blocks the light, on the side away from the light.',
+      example: { kind: 'skylab', show: 'test.book.wall', caption: 'The book blocks the light, so there is a dark shadow on the wall.' },
       script: [
-        { say: 'Light comes from the sun. It comes from a lamp, a flashlight and a candle too. These things make light.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'flashlight' } } },
-        { say: 'You can only see things when there is light. Shut the closet door so no light gets in, and you cannot see your shoes at all. Click a flashlight on, and there they are.', show: { kind: 'icon', name: 'flashlight' } },
-        { say: 'A little light shows a little. With just a little light, this red ball looks dim and gray. With lots of light from a lamp, it looks bright and red.', show: { kind: 'pair', a: { kind: 'icon', name: 'lamp' }, b: { kind: 'icon', name: 'ball' } } },
-        { say: 'Light goes through some things. It goes through this window, and through clear water in this glass.', show: { kind: 'pair', a: { kind: 'icon', name: 'window' }, b: { kind: 'icon', name: 'glass' } } },
-        { say: 'Light is blocked by other things. It cannot go through this book, a wall or your hand.', show: { kind: 'icon', name: 'book' } },
-        { say: 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow. Your shadow is the shape of you.', show: { kind: 'icon', name: 'shadow' } },
-        { say: 'A shadow is always on the side away from the light. Stand with the sun behind you, and your shadow is in front of you, where you can see it. Never look right at the sun.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'shadow' } } },
-        { say: 'Hold your hand in front of a flashlight, and a hand shadow shows on the wall. Bend two fingers up for ears, and now it is a bunny. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'icon', name: 'flashlight' } },
-        { say: 'You see things only when there is light. Light goes through a window, but not through you, and that makes your shadow.', show: { kind: 'icon', name: 'shadow' } },
+        { say: 'Odessa\'s red ball rolled into the back of the closet, and it is dark in there! What does she need to find her ball? Light!', show: { kind: 'skylab', show: 'see.ball.little' } },
+        { say: 'Our eyes do not make light. Light goes from the lamp to the ball, and then from the ball to our eyes. That is how we see it.', show: { kind: 'skylab', show: 'eye' } },
+        { say: 'The closet door is shut tight, and no light gets in at all. Which picture shows the ball now? This one, all dark! With no light at all, we see nothing, however long we wait.', show: { kind: 'skylab', show: 'see.ball.none' } },
+        { say: 'With just a little light, the ball looks dim and gray. With lots of light, the ball looks bright and red. A boot or a truck does that too.', show: { kind: 'pair', a: { kind: 'skylab', show: 'see.ball.little' }, b: { kind: 'skylab', show: 'see.ball.lots' } } },
+        { say: 'Some things make their own light. The sun does, and so do a lamp, a flashlight, a firefly, and a tablet when it is on.', show: { kind: 'pair', stack: true, a: { kind: 'skylab', show: 'row.sun.lamp.firefly' }, b: { kind: 'skylab', show: 'row.flashlight.screen' } } },
+        { say: 'Some things look bright, but they make no light of their own. The moon shines with light from the sun, a mirror bounces light, and a window lets light in.', show: { kind: 'skylab', show: 'row.moon.mirror.window' } },
+        { say: 'Which one makes its own light, the mirror, the lamp or the rock? The lamp! Which one makes no light of its own? The mirror, and the rock too.', show: { kind: 'skylab', show: 'row.mirror.lamp.rock' } },
+        { say: 'It is night, and the room is all dark. Which one could help you see, the flashlight or the book? The flashlight, because it makes light.', show: { kind: 'skylab', show: 'row.flashlight.book' } },
+        { say: 'Now for a test. The flashlight shines on a clear lid. The light goes right through, and the wall stays bright. Never shine a flashlight in anyone\'s eyes.', show: { kind: 'skylab', show: 'test.lid.wall' } },
+        { say: 'Now the flashlight shines on a book. The book blocks the light, and the dark shape on the wall is its shadow.', show: { kind: 'skylab', show: 'test.book.wall' } },
+        { say: 'Now the flashlight shines on wax paper. Only some of the light gets through, so the shadow is pale. Tissue paper does that too.', show: { kind: 'skylab', show: 'test.waxpaper.wall' } },
+        { say: 'The flashlight shines on cardboard. Which picture shows the wall behind it? What will the wall look like? It will have a dark shadow, because cardboard blocks the light.', show: { kind: 'pair', a: { kind: 'skylab', show: 'test.cardboard.ask' }, b: { kind: 'skylab', show: 'wall.cardboard.dark' } } },
+        { say: 'Which one lets light through, the clear tray, the wooden board or the plate? The tray! We can see through it. Which one blocks the light? The board does, and so does the plate.', show: { kind: 'skylab', show: 'row.tray.board.plate' } },
+        { say: 'A pale shadow shows on the wall behind one of these. Which one is it, the tissue paper, the lid or the book? The tissue paper, because it lets only some light through.', show: { kind: 'skylab', show: 'row.tissue.lid.book' } },
+        { say: 'Your hand blocks light too. Hold it in front of a flashlight, bend two fingers up for ears, and the shadow on the wall is a bunny!', show: { kind: 'shade', show: 'onwall.bunny' } },
+        { say: 'A shadow falls on the side away from the light. Outside, stand with the sun behind you, and your shadow is in front of you. Never look right at the sun, because it can hurt your eyes.', show: { kind: 'shade', show: 'sun.bear.low.left' } },
+        { say: 'Look at the tree and its long shadow. Which picture shows where the sun is? The one with a low sun, on the side away from the shadow. When the sun is high, the shadow is short.', show: { kind: 'pair', stack: true, a: { kind: 'shade', show: 'cast.tree.right.low', size: 170 }, b: { kind: 'shade', show: 'sky.low.left', size: 170 } } },
+        { say: 'Now you try, with your grown-up. Shine a flashlight at a wall, and hold up some paper, a book and a clear lid, one at a time. Guess what the wall will look like first!', show: { kind: 'skylab', show: 'row.flashlight.book.lid' } },
       ],
-      pictures: [{ serial: 'P40', step: 7, alt: 'A hand in front of a flashlight making a bunny shadow on the wall' }],
+      pictures: [{ serial: 'P348', step: 0, alt: 'A girl of about five with chin-length wavy black hair held back by a wide yellow headband and warm brown skin in a coral-pink sweatshirt and gray pants, kneeling at the open door of a dark closet beside her aunt, a woman with short curly brown hair and warm brown skin in a navy blue cardigan, the aunt pointing a glowing flashlight at the floor at the back of the closet, where the light lands on one round red ball' }, { serial: 'P40', step: 14, alt: 'A hand in front of a flashlight making a bunny shadow on the wall' }],
     },
-    sources: ['Aligned with Texas TEKS K.8A (communicate the idea that objects can only be seen when a light source is present and compare the effects of different amounts of light on the appearance of objects) and K.8B in part (demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows; this lesson teaches that light goes through a window and clear water, and that a book, a wall or a hand blocks it and makes a shadow, and leaves out demonstrating it with a light), and NGSS 1-PS4-2 (make observations to construct an evidence-based account that objects can be seen only when illuminated) and 1-PS4-3 (plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light), which NGSS places in grade 1.'],
-    generators: ['sk-makes-light', 'sk-see-in-dark', 'sk-light-through', 'sk-shadow', 'sk-light-through'],
+    sources: ['Aligned with Texas TEKS K.8A (19 TAC 112.2, Adopted 2021: communicate the idea that objects can only be seen when a light source is present and compare the effects of different amounts of light on the appearance of objects) and K.8B in part (demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows; this lesson teaches that light goes through a clear lid, that some of it goes through wax paper and that a book blocks it and makes a shadow, and leaves out the child\'s own demonstrating and explaining with a flashlight, which its last line asks for with a grown-up), and NGSS 1-PS4-2 (make observations to construct an evidence-based account that objects can be seen only when illuminated) and 1-PS4-3 (plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light), each in part, by pictures of the tests rather than the child\'s own, which NGSS places in grade 1.'],
+    generators: ['sk-makes-light', 'sk-see-in-dark', 'sk-light-through', 'qrs1-light-wall', 'sk-shadow', 'qrs1-light-yesno'],
   },
   // Looking at rocks, rebuilt in pass QR (engineer S3, from reader KRC's section 9). It sorts rocks by the four properties the standard names,
   // two words at a time. The new idea: a rock can tell you where it has been. A river rolls a rock for years and wears its edges away, so it
@@ -30536,50 +30574,6 @@ const LETTER_NOT = { A: 'has two slanted sides and a bar across the middle', B: 
 // M both come to points; B, C, D and S all curve.
 const LETTER_LOOK_ALIKE = { A: ['M'], B: ['D', 'S'], C: ['B', 'D', 'S'], D: ['B', 'C', 'S'], E: [], M: ['A'], S: ['B', 'C', 'D'] };
 Object.assign(GENERATORS, {
-  'sk-day-or-night': (rng) => {
-    // Full standard (pass JY): every scene is answered by the lesson's clues (the sun makes the sky bright, a dark sky means
-    // night, and the moon can be up in the day too), and three ask what comes next, the pattern TEKS K.9A asks a child to predict.
-    const Q = [
-      ['When do we see the sun shining, in the day or at night?', 'Day', 'sun', 'We see the sun shining in the day, and its light makes the sky bright.'],
-      ['It is dark, and the stars are out. Is it day or night?', 'Night', null, 'A dark sky with stars means it is night. In the day the bright sun hides the stars.'],
-      ['The moon is out, and the sky is dark. Is it day or night?', 'Night', 'moon', 'A dark sky means it is night. The moon can be up in the day too, so the dark sky is the clue.'],
-      ['The sun is shining. Is it day or night?', 'Day', 'sun', 'The sun is shining, so it is day. Its light makes the sky bright.'],
-      ['The sky is bright. Is it day or night?', 'Day', null, 'The sky is bright because the sun is shining, so it is day.'],
-      ['The sky is dark. Is it day or night?', 'Night', null, 'A dark sky means our side of the Earth has turned away from the sun, so it is night.'],
-      ['The sky is bright, and the sun is up. Is it day or night?', 'Day', 'sun', 'The sun is up, and its light makes the sky bright, so it is day.'],
-      ['You see the moon in a dark sky. Is it day or night?', 'Night', 'moon', 'A dark sky means it is night. The moon can be up in the day too, so the dark sky is the clue.'],
-      ['It was night, and now the sun is coming up. What comes next, day or night?', 'Day', 'sun', 'After night comes day. The Earth turns, and our side turns to face the sun.'],
-      ['The sun is going down, and the sky is getting dark. What comes next, day or night?', 'Night', null, 'After day comes night. The Earth turns, and our side turns away from the sun.'],
-      ['Day and night take turns. What comes after night?', 'Day', null, 'Day and night take turns, so after night comes day.'],
-    ];
-    const [prompt, answer, icon, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: ['Day', 'Night'], answer, explain, visual: icon ? { kind: 'icon', name: icon } : null, explainVisual: null };
-  },
-
-  'sk-tap-sky': (rng) => {
-    // More examples (pass HT, Mikey): tap the sun or the moon by name or by when it shines. Explanations give the reason (pass JY).
-    const [prompt, sun] = pick(rng, [['Tap the sun.', true], ['Tap the moon.', false], ['Tap what makes the day bright.', true], ['Tap what shines at night.', false]]);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, ['icon:sun', 'icon:moon']), answer: sun ? 'icon:sun' : 'icon:moon',
-      explain: sun ? 'This is the sun. It shines in the day, and its light makes the sky bright.' : 'This is the moon. We often see it at night, shining with sunlight that bounces off it.', visual: null, explainVisual: null };
-  },
-
-  'sk-which-weather': (rng) => {
-    // Full standard (pass JY): the question shows the weather without naming it, so the child reads the picture.
-    const w = pick(rng, ['sun', 'rain', 'snow']); const word = { sun: 'Sunny', rain: 'Rainy', snow: 'Snowy' };
-    const prompt = pick(rng, ['What is the weather in this picture?', 'What kind of day does this picture show?']);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, ['Sunny', 'Rainy', 'Snowy']), answer: word[w],
-      explain: { sun: 'The sun is out and shining, so it is sunny.', rain: 'Rain is falling from the clouds, so it is rainy.', snow: 'Snow is falling from the clouds, so it is snowy.' }[w], visual: { kind: 'icon', name: w }, explainVisual: null };
-  },
-  'sk-tap-weather': (rng) => {
-    const w = pick(rng, ['sun', 'rain', 'snow']); const others = ['sun', 'rain', 'snow'].filter((x) => x !== w);
-    return { type: 'choice', story: null, prompt: `Tap the ${w}.`, choices: shuffle(rng, [`icon:${w}`, ...others.map((x) => `icon:${x}`)]), answer: `icon:${w}`,
-      explain: { sun: 'This is the sun. When it is out, the day is sunny.', rain: 'This is the rain. It falls from the clouds on a rainy day.', snow: 'This is the snow. It falls from the clouds when it is very cold.' }[w], visual: null, explainVisual: null };
-  },
-  'sk-what-to-wear': (rng) => {
-    const w = pick(rng, ['rain', 'snow', 'sun']); const right = { rain: 'A raincoat', snow: 'A warm coat', sun: 'A sun hat' }[w];
-    return { type: 'choice', story: null, prompt: `It is ${w === 'sun' ? 'sunny and hot' : w === 'rain' ? 'raining' : 'snowing'} outside. What should you wear?`, choices: shuffle(rng, ['A raincoat', 'A warm coat', 'A sun hat']), answer: right,
-      explain: { rain: 'A raincoat keeps the rain off, so you stay dry.', snow: 'Snow means it is very cold, and a warm coat keeps you warm.', sun: 'A sun hat shades your face from the hot sun.' }[w], visual: { kind: 'icon', name: w }, explainVisual: null };
-  },
   'sk-living-or-not': (rng) => {
     // Full standard (pass JY): living things need things, grow, and make young; the old test (it does not eat) was untrue of plants.
     const WHY = { plant: 'A plant needs water, air and sunlight, it grows, and it makes seeds. It is living.', tree: 'A tree needs water, air and sunlight, it grows, and it makes seeds that grow into new trees. It is living.', bird: 'A bird needs food, water and air, it grows, and it lays eggs that hatch into baby birds. It is living.', fish: 'A fish needs food and water, it grows, and it lays eggs that hatch into baby fish. It is living.', rock: 'A rock needs no food or water, it does not grow, and it never has babies. It is not living.', ice: 'Ice is frozen water. It needs no food, and it never has babies, so it is not living.' };
@@ -30617,50 +30611,6 @@ Object.assign(GENERATORS, {
   // choices, the right one, the reason said after]; a setup line, when there is one, is the fifth item and the question
   // names it with this. Every answer and every picture asked for is spoken in its lesson, which the checks prove.
   // ---------------------------------------------------------------------------------------------------------------,,,,
-  'sk-makes-light': (rng) => {
-    const Q = [['Tap what makes light.', 'sun', 'rock', null, 'The sun makes light. A rock makes no light of its own.'],
-      ['Tap what makes light.', 'flashlight', 'cup', null, 'A flashlight makes light when you click it on. A cup makes no light.'],
-      ['Tap what makes light.', 'lamp', 'book', null, 'A lamp makes light. A book makes no light, so you need light to read it.'],
-      ['Look at the lamp. Does it make light?', 'lamp', null, ['Yes', 'No'], 'A lamp makes light. Turn it on, and the room is bright.'],
-      ['Look at the rock. Does it make light?', 'rock', null, ['Yes', 'No'], 'A rock makes no light of its own. You can only see it when light from the sun or a lamp shines on it.'],
-      ['Look at the fire. Does it make light?', 'fire', null, ['Yes', 'No'], 'Fire makes light. A candle flame is a small fire, and it lights up a dark room.'],
-      ['Look at the flashlight. Does it make light?', 'flashlight', null, ['Yes', 'No'], 'A flashlight makes light when you click it on.']];
-    const [prompt, yes, no, yn, explain] = pick(rng, Q);
-    if (yn) { const answer = /rock/.test(prompt) ? 'No' : 'Yes'; return { type: 'choice', story: null, prompt, choices: ['Yes', 'No'], answer, explain, visual: { kind: 'icon', name: yes }, explainVisual: null }; }
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-see-in-dark': (rng) => {
-    const Q = [['The closet door is shut, and no light gets in. The flashlight is off.', 'Can you see your shoes in this closet?', ['No, not at all', 'Yes, a little', 'Yes, in color'], 'No, not at all', 'With no light at all, you cannot see your shoes. You can only see things when there is light.'],
-      ['The closet door is shut, but now the flashlight is on.', 'Can you see your shoes in this closet now?', ['Yes, the light shows them', 'No, it is still dark', 'Only on Mondays'], 'Yes, the light shows them', 'The flashlight makes light, and the light shows your shoes. You can only see things when there is light.'],
-      [null, 'With only a little light, how does a red ball look?', ['Dim and gray', 'Bright and red', 'Bigger'], 'Dim and gray', 'With just a little light, a red ball looks dim and gray. A little light shows a little.'],
-      [null, 'With lots of light, how does a red ball look?', ['Bright and red', 'Dim and gray', 'Smaller'], 'Bright and red', 'With lots of light, the ball looks bright and red. Lots of light shows its color.'],
-      [null, 'What do you need to see anything at all?', ['Light', 'A hat', 'Wind'], 'Light', 'You can only see things when there is light. In the dark you see nothing at all.'],
-      ['It is night, the lamp is off, and no light gets into the room.', 'Can you see the colors of your toys in this room?', ['No, not at all', 'Yes, every color'], 'No, not at all', 'With no light, you cannot see your toys or their colors. Turn on the lamp, and there they are.']];
-    const [story, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-light-through': (rng) => {
-    const Q = [['window', 'Look at the window. Does light go through it?', ['Yes', 'No'], 'Yes', 'Light goes through a window. That is why the room is bright on a sunny day.', null],
-      ['glass', 'Look at the glass of water. Does light go through it?', ['Yes', 'No'], 'Yes', 'Light goes through a glass and through the clear water in it.', null],
-      ['book', 'Look at the book. Does light go through it?', ['Yes', 'No'], 'No', 'Light cannot go through a book. The book blocks the light, and there is a shadow behind it.', null],
-      ['rock', 'Look at the rock. Does light go through it?', ['Yes', 'No'], 'No', 'Light cannot go through a rock. The rock blocks the light and makes a shadow.', null],
-      [null, 'Tap what light goes through.', null, 'icon:window', 'Light goes through the window. It cannot go through the book, which blocks it.', ['icon:window', 'icon:book']],
-      [null, 'Tap what light goes through.', null, 'icon:glass', 'Light goes through the glass and the clear water in it. It cannot go through the rock.', ['icon:glass', 'icon:rock']],
-      [null, 'Tap what blocks the light.', null, 'icon:book', 'The book blocks the light, so there is a shadow behind it. Light goes right through the window.', ['icon:book', 'icon:window']]];
-    const [name, prompt, choices, answer, explain, pics] = pick(rng, Q);
-    if (pics) return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...pics]), answer, explain, visual: null, explainVisual: null };
-    return { type: 'choice', story: null, prompt, choices: [...choices], answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-shadow': (rng) => {
-    const Q = [['What is a shadow?', ['A dark shape where the light is blocked', 'A kind of light', 'A puddle'], 'A dark shape where the light is blocked', 'A shadow is the dark shape behind something that blocks the light.', null],
-      ['What shape is the shadow on the wall?', ['The shape of your hand', 'A circle', 'No shape at all'], 'The shape of your hand', 'Your hand blocks the light, so the shadow on the wall is the shape of your hand.', 'Your hand is in front of a flashlight.'],
-      ['Where is your shadow?', ['In front of you', 'Behind you', 'Up in the sky'], 'In front of you', 'A shadow is always on the side away from the light. With the sun behind you, your shadow is in front of you.', 'The sun is behind you.'],
-      ['Can you have a shadow in a dark room with no light?', ['No, a shadow needs light', 'Yes, always'], 'No, a shadow needs light', 'A shadow is where something blocks the light. With no light, there is nothing to block, so there is no shadow.', null],
-      ['What makes a shadow?', ['Something blocking the light', 'Water', 'More light'], 'Something blocking the light', 'When something blocks the light, there is a dark shape behind it. That dark shape is a shadow.', null],
-      ['Which side of the tree is its shadow on?', ['The side away from the sun', 'The side facing the sun', 'The top'], 'The side away from the sun', 'A shadow is always on the side away from the light, so the shadow is on the side of the tree away from the sun.', 'The sun shines on a tree.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
   // Grade 1 science (pass KV, full standard): every explanation gives the reason, and the banks grew to seven or more
   // different questions per lesson, drawn from what the script says.
   's1-when-sun': (rng) => {
@@ -50246,6 +50196,291 @@ Object.assign(GENERATORS, {
   'p3-wx-which': (rng) => on2Which(rng), 'p3-wx-wear': (rng) => on2Wear(rng), 'p3-wx-change': (rng) => on2Change(rng), 'p3-wx-day': (rng) => on2Day3(rng), 'p3-wx-yesno': (rng) => on2YesNo3(rng),
   'p4-wx-next': (rng) => on2NextSeason(rng), 'p4-wx-season': (rng) => on2Season(rng), 'p4-wx-day': (rng) => on2Day4(rng), 'p4-wx-change': (rng) => on2Change(rng), 'p4-wx-yesno': (rng) => on2YesNo4(rng),
 });
+// Kindergarten's light, sky and weather (pass QR, engineer S1: Light and shadows, Day and night, and Kinds of weather, rebuilt from reader KRC's
+// report). In plain terms: every new picture of the three lessons is a token of one kind, skylab, read here (qrs1Read) and laid out here where a
+// place or a size is part of the answer, so the drawing, the answer and every reason come from the same tables; QRS1Look in src/ui.jsx draws them.
+// A token names a picture:
+//   thing.lamp                         one thing alone; row.lamp.mirror.book, two to four things side by side
+//   see.ball.none / .little / .lots    a thing in a closet with no light, a little light, or lots of light
+//   eye                                the way light goes: from the lamp to the ball, and from the ball to our eyes
+//   test.book.ask / test.book.wall     a flashlight shining at a thing, its wall behind a question mark, or shown
+//   wall.book.bright / .pale / .dark   the wall behind a thing: bright, with its pale shadow, or with its dark shadow
+//   time.morning / .midday / .evening / .night, and times, the four in order
+//   globe.l.0 (and .turn)              the Earth seen from above its north pole, the sun on its left (l) or right (r), and a little house on it, so
+//                                      many twelfths of a turn past the side that faces the sun; turn adds the arrow that shows which way it turns
+//   chart.sunny.sunny.rainy.cloudy.sunny, and .at2 or .at23 for a box around one day or two days side by side; none is a day not filled in yet
+//   sign.rainy, signs                  a weather picture from the chart, and all five
+//   wind.windsock.on / .off, winds     a thing the wind moves, blowing or still, and three of them blowing
+//   air.bag.full / .flat               a bag, a beach ball or a cup of water with air in it, or without
+//   hand, storm                        a hand waving; lightning over a house
+const qrs1Own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+const qrs1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// The things of Light and shadows. makes: it makes its own light. lets: how much of a flashlight's light goes through it, all, some or none.
+// why: why a thing with no light of its own is not the one that makes light; when: why a thing that makes light does not make none; dark: why
+// it cannot help in a dark room.
+export const QRS1_THINGS = {
+  sun: { name: 'the sun', heard: 'sun', makes: true, when: 'makes so much light that it lights the whole day.' },
+  lamp: { name: 'the lamp', heard: 'lamps?', makes: true, when: 'makes light when somebody turns it on.' },
+  flashlight: { name: 'the flashlight', heard: 'flashlights?', makes: true, when: 'makes light when somebody clicks it on.' },
+  firefly: { name: 'the firefly', heard: 'firefl(?:y|ies)', makes: true, when: 'is a little beetle that glows with light it makes itself.' },
+  screen: { name: 'the tablet', heard: 'tablets?', makes: true, when: 'has a screen that glows with light when it is on.' },
+  moon: { name: 'the moon', heard: 'moon', makes: false, why: 'only bounces light that lands on it, and it makes none.' },
+  mirror: { name: 'the mirror', heard: 'mirrors?', makes: false, why: 'only bounces back light that lands on it.', dark: 'only bounces light, and in this dark room there is none to bounce.' },
+  window: { name: 'the window', heard: 'windows?', makes: false, lets: 'all', why: 'lets light in from outside, and it makes none.' },
+  ball: { name: 'the ball', heard: 'balls?', makes: false, why: 'makes no light. We see it when light lands on it.', dark: 'makes no light, so we could not see the ball in the dark either.' },
+  rock: { name: 'the rock', heard: 'rocks?', makes: false, why: 'makes no light. We see it when light lands on it.', dark: 'makes no light, so we could not see the rock in the dark either.' },
+  book: { name: 'the book', heard: 'books?', makes: false, lets: 'none', why: 'makes no light. We need light to see its pages.', dark: 'makes no light, and we could not see its pages in the dark.' },
+  lid: { name: 'the clear lid', heard: 'lids?', lets: 'all' },
+  tray: { name: 'the clear tray', heard: 'trays?', lets: 'all' },
+  waxpaper: { name: 'the wax paper', heard: 'wax paper', lets: 'some' },
+  tissue: { name: 'the tissue paper', heard: 'tissue paper', lets: 'some' },
+  cardboard: { name: 'the cardboard', heard: 'cardboard', lets: 'none' },
+  board: { name: 'the wooden board', heard: 'boards?', lets: 'none' },
+  plate: { name: 'the plate', heard: 'plates?', lets: 'none' },
+};
+const qrs1Which = (test) => Object.keys(QRS1_THINGS).filter((k) => test(QRS1_THINGS[k]));
+export const QRS1_MAKES = qrs1Which((t) => t.makes === true);
+export const QRS1_NO_LIGHT = qrs1Which((t) => t.makes === false);
+// The things that stand in the flashlight's light, by how much of it goes through; a window is a part of a room, so it is never one of them.
+export const QRS1_SHEETS = { all: ['lid', 'tray'], some: ['waxpaper', 'tissue'], none: ['book', 'cardboard', 'board', 'plate'] };
+const QRS1_LETS = Object.fromEntries(Object.entries(QRS1_SHEETS).flatMap(([k, xs]) => xs.map((x) => [x, k])));
+const QRS1_WALL = { all: 'bright', some: 'pale', none: 'dark' };
+const QRS1_SEEN = { ball: { name: 'ball', color: 'red' }, boot: { name: 'boot', color: 'yellow' }, truck: { name: 'truck', color: 'blue' } };
+const QRS1_LIGHTS = ['none', 'little', 'lots'];
+// The day's four times in order, round and round, each with what its picture shows: the sun low by the house, high, low by the tree, or stars.
+export const QRS1_TIMES = ['morning', 'midday', 'evening', 'night'];
+const QRS1_TIME = { morning: 'morning', midday: 'the middle of the day', evening: 'evening', night: 'night' };
+export const QRS1_WX = ['sunny', 'cloudy', 'rainy', 'windy', 'snowy'];
+export const QRS1_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const QRS1_WIND = { pinwheel: ['is not turning, so no wind is pushing it.', 'is spinning, so moving air is pushing it.'], windsock: ['hangs straight down, so no wind is filling it.', 'is full and points to the side, so moving air is filling it.'],
+  ribbon: ['hangs straight down, so no wind is moving it.', 'streams out to the side, so moving air is pushing it.'], flag: ['hangs straight down, so no wind is moving it.', 'flies out to the side, so moving air is pushing it.'] };
+const QRS1_AIR = { bag: ['paper bag', 'is flat, so it has hardly any air inside.', 'is puffed up, so it already has lots of air inside.'], ball: ['beach ball', 'is flat and saggy, so it has hardly any air inside.', 'is round and firm, so it already has lots of air inside.'], cup: ['cup of water', '', ''] };
+// A token read into its parts, or null for one nothing draws.
+export const qrs1Read = (token) => { const p = String(token).split('.'); const [k, a, b] = p; const n = p.length;
+  if (['eye', 'times', 'signs', 'winds', 'hand', 'storm'].includes(k) && n === 1) return { k };
+  if (k === 'thing' && n === 2 && qrs1Own(QRS1_THINGS, a)) return { k: 'row', ts: [a], one: true };
+  if (k === 'row' && n >= 3 && n <= 5 && p.slice(1).every((t) => qrs1Own(QRS1_THINGS, t)) && new Set(p.slice(1)).size === n - 1) return { k, ts: p.slice(1) };
+  if (k === 'see' && n === 3 && qrs1Own(QRS1_SEEN, a) && QRS1_LIGHTS.includes(b)) return { k, t: a, light: b };
+  if (k === 'test' && n === 3 && qrs1Own(QRS1_LETS, a) && ['ask', 'wall'].includes(b)) return { k, t: a, ask: b === 'ask', shade: QRS1_WALL[QRS1_LETS[a]] };
+  if (k === 'wall' && n === 3 && qrs1Own(QRS1_LETS, a) && Object.values(QRS1_WALL).includes(b)) return { k, t: a, shade: b };
+  if (k === 'time' && n === 2 && QRS1_TIMES.includes(a)) return { k, at: a };
+  if (k === 'globe' && (n === 3 || (n === 4 && p[3] === 'turn')) && ['l', 'r'].includes(a) && /^(?:\d|1[01])$/.test(b)) return { k, sun: a, turn: Number(b), arrow: n === 4 };
+  if (k === 'chart' && (n === 6 || n === 7) && p.slice(1, 6).every((w) => w === 'none' || QRS1_WX.includes(w))) { if (n === 6) return { k, days: p.slice(1), at: null };
+    const m = /^at([1-5])([2-5])?$/.exec(p[6]); if (!m || (m[2] && Number(m[2]) !== Number(m[1]) + 1)) return null; return { k, days: p.slice(1, 6), at: m[2] ? [Number(m[1]) - 1, Number(m[2]) - 1] : [Number(m[1]) - 1] }; }
+  if (k === 'sign' && n === 2 && QRS1_WX.includes(a)) return { k, w: a };
+  if (k === 'wind' && n === 3 && qrs1Own(QRS1_WIND, a) && ['on', 'off'].includes(b)) return { k, t: a, on: b === 'on' };
+  if (k === 'air' && n === 3 && qrs1Own(QRS1_AIR, a) && ['full', 'flat'].includes(b)) return { k, t: a, full: b === 'full' };
+  return null; };
+export const qrs1Of = (c) => { const m = /^skylab:([a-z0-9.]+)$/.exec(String(c)); return m && qrs1Read(m[1]) ? m[1] : null; };
+// Is it day at the little house? Day on the half of the Earth that faces the sun, night on the other half; the edge between them, a quarter of a
+// turn either way, is never asked.
+export const qrs1Day = (turn) => { const t = ((turn % 12) + 12) % 12; return t === 3 || t === 9 ? null : t < 3 || t > 9; };
+// The Earth and its house laid out: the sun at one side, the Earth in the middle, the house on its edge, turned so it stands straight out from the
+// ground, going the way the Earth turns seen from above the north pole (against a clock's hands).
+export const qrs1Globe = (token) => { const s = qrs1Read(token); if (!s || s.k !== 'globe') return null; const cx = s.sun === 'l' ? 128 : 92; const cy = 75; const r = 44; const deg = (s.sun === 'l' ? 180 : 0) + 30 * s.turn; const a = (deg * Math.PI) / 180;
+  return { w: 220, h: 150, cx, cy, r, sun: s.sun === 'l' ? [14, 75] : [206, 75], sunR: 26, house: [cx + r * Math.cos(a), cy - r * Math.sin(a)], tilt: 90 - deg, day: qrs1Day(s.turn), arrow: s.arrow }; };
+// A thing in the flashlight's light, laid out by Shadow play's own room (om5Scene's empty lit wall) and the same rays: the thing stands between the
+// flashlight and the wall, and its shadow is its own shape made bigger, as bigger as the flashlight's distance to the wall over its distance to the
+// thing. Each thing's shape is its corners, x across from its middle and y up from the floor.
+const qrs1Oval = (cx, cy, rx, ry) => Array.from({ length: 28 }, (_, i) => { const a = (2 * Math.PI * i) / 28; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+const qrs1Box = (w, h) => [[-w / 2, 3], [w / 2, 3], [w / 2, 3 + h], [-w / 2, 3 + h]];
+const QRS1_SHAPE = { lid: qrs1Oval(0, 21, 18, 18), tray: qrs1Box(42, 28), waxpaper: qrs1Box(32, 38), tissue: qrs1Box(38, 34), book: qrs1Box(28, 38), cardboard: qrs1Box(40, 32), board: qrs1Box(24, 40), plate: qrs1Oval(0, 21, 18, 18) };
+export const qrs1Test = (token) => { const s = qrs1Read(token); if (!s || s.k !== 'test') return null; const room = om5Scene('wall.none.on'); const o = [30, 110]; const X0 = 100; const z = OM5_WALL.mid; const g = om5Grow('mid');
+  const at = ([x, y]) => om5P(X0 + x, y, z, o).map(om5R); const cast = ([x, y]) => om5P(X0 + g * x, g * y, 0, o).map(om5R);
+  return { w: room.w, h: room.h, room: room.pieces, thing: QRS1_SHAPE[s.t].map(at), foot: [at([-9, 0]), at([9, 0]), at([6, 4]), at([-6, 4])], shadow: s.ask || s.shade === 'bright' ? null : QRS1_SHAPE[s.t].map(cast), ask: s.ask, shade: s.shade }; };
+export const qrs1Wall = (token) => { const s = qrs1Read(token); if (!s || s.k !== 'wall') return null; const k = 1.5; return { w: 110, h: 100, shape: s.shade === 'bright' ? null : QRS1_SHAPE[s.t].map(([x, y]) => [om5R(55 + k * x), om5R(86 - k * y)]), shade: s.shade }; };
+// A chart's days, for the banks and the tests: how many days of a kind of weather it shows.
+export const qrs1Count = (days, w) => days.filter((d) => d === w).length;
+// A picture said as its lines say it (describeChoice, and a screen reader).
+const QRS1_SHADE_SAID = { bright: 'the bright wall, with no dark shape on it', pale: 'the wall with a pale shadow', dark: 'the wall with a dark shadow' };
+const QRS1_WIND_SAID = { pinwheel: ['the pinwheel, still', 'the pinwheel, spinning'], windsock: ['the windsock, hanging down', 'the windsock, full and pointing to the side'], ribbon: ['the ribbon, hanging down', 'the ribbon, streaming to the side'], flag: ['the flag, hanging down', 'the flag, flying to the side'] };
+const QRS1_AIR_SAID = { bag: ['the flat paper bag', 'the puffed-up paper bag'], ball: ['the flat beach ball', 'the round beach ball'], cup: ['the cup of water with a straw', 'the cup of water with a straw and bubbles'] };
+const QRS1_TIME_SAID = { morning: 'the morning, with the sun low by the house', midday: 'the middle of the day, with the sun high', evening: 'the evening, with the sun low by the tree', night: 'the night, with the moon and the stars' };
+export const qrs1Said = (c) => { const tok = qrs1Of(c); if (!tok) return null; const s = qrs1Read(tok);
+  if (s.k === 'row') return s.ts.map((t) => QRS1_THINGS[t].name).join(', ');
+  if (s.k === 'see') return s.light === 'none' ? 'the picture that is all dark' : s.light === 'little' ? `the ${QRS1_SEEN[s.t].name}, dim and gray` : `the ${QRS1_SEEN[s.t].name}, bright and ${QRS1_SEEN[s.t].color}`;
+  if (s.k === 'eye') return 'light going from the lamp to the ball, and from the ball to an eye';
+  if (s.k === 'test') return `the flashlight shining on ${QRS1_THINGS[s.t].name}` + (s.ask ? ', the wall behind it covered' : `, and ${QRS1_SHADE_SAID[s.shade]}`);
+  if (s.k === 'wall') return QRS1_SHADE_SAID[s.shade];
+  if (s.k === 'time') return QRS1_TIME_SAID[s.at];
+  if (s.k === 'times') return 'the morning, the middle of the day, the evening and the night, in order';
+  if (s.k === 'globe') return 'the sun shining on the Earth, with a little house on the Earth';
+  if (s.k === 'chart') return `a weather chart: ${s.days.map((d, i) => `${QRS1_DAYS[i]} ${d === 'none' ? 'not filled in' : d}`).join(', ')}` + (s.at ? `, with a box around ${s.at.map((i) => QRS1_DAYS[i]).join(' and ')}` : '');
+  if (s.k === 'sign') return `the ${s.w} picture`;
+  if (s.k === 'signs') return 'the sunny, cloudy, rainy, windy and snowy pictures';
+  if (s.k === 'wind') return QRS1_WIND_SAID[s.t][s.on ? 1 : 0];
+  if (s.k === 'winds') return 'a pinwheel spinning, a windsock full of air and a ribbon streaming';
+  if (s.k === 'air') return QRS1_AIR_SAID[s.t][s.full ? 1 : 0];
+  return s.k === 'hand' ? 'a hand waving' : 'lightning in a dark sky over a house'; };
+// The words a lesson line names a picture's things by (the scripts test's rule that a line names every picture it shows), each as a pattern.
+export const qrs1Nouns = (v) => { const s = v && typeof v.show === 'string' ? qrs1Read(v.show) : null; if (!s) return [];
+  if (s.k === 'row') return s.ts.map((t) => QRS1_THINGS[t].heard); if (s.k === 'see') return s.light === 'none' ? [] : [QRS1_SEEN[s.t].name]; if (s.k === 'eye') return ['lamp', 'ball', 'eyes?'];
+  if (s.k === 'test') return ['flashlight', QRS1_THINGS[s.t].heard]; if (s.k === 'wall') return ['wall']; if (s.k === 'time') return [s.at === 'midday' ? 'middle of the day' : s.at]; if (s.k === 'times') return ['morning', 'middle of the day', 'evening', 'night'];
+  if (s.k === 'globe') return ['sun', 'Earth|it turns', 'house']; if (s.k === 'chart') return ['chart|weeks?']; if (s.k === 'sign') return [s.w]; if (s.k === 'signs') return [...QRS1_WX];
+  if (s.k === 'wind') return [s.t]; if (s.k === 'winds') return ['pinwheel', 'windsock', 'ribbon']; if (s.k === 'air') return [{ bag: 'bag', ball: 'ball', cup: 'cup' }[s.t]]; return s.k === 'hand' ? ['hand'] : ['lightning']; };
+// The banks. Every answer is read from the tables above or from the chart dealt, never written per question but in the yes or no rows and the
+// riddles; each reason says why the tapped choice is wrong, by its own look or its own fact, and never names the answer.
+const qrs1Look = (show) => ({ kind: 'skylab', show });
+const qrs1Q = (rng, { story = null, prompt, answer, wrong, explain, visual = null, about, row = false, order = null }) => ({ type: 'choice', story, prompt, choices: order || shuffle(rng, [answer, ...wrong.map(([c]) => c)]), answer, explain, visual, explainVisual: null,
+  whyNot: Object.fromEntries(wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [], aboutWords: about, ...(row ? { sideBySide: true } : {}) });
+const qrs1YesNo = (rng, rows, tag) => { const [prompt, yes, explain, why, about, show = null] = pick(rng, rows); const answer = yes ? 'Yes' : 'No'; const other = yes ? 'No' : 'Yes';
+  return qrs1Q(rng, { prompt, answer, wrong: [[other, other, why]], explain: `${answer}. ${explain}`, visual: show, about: [`${tag} ${about}`] }); };
+// Which one makes its own light? Which one makes no light of its own? And, in a dark room at night, which one could help you see? The moon, the
+// mirror and the window all look bright and make no light, so a child who goes by bright is caught.
+const qrs1Thing = (t) => `skylab:thing.${t}`; const qrs1Name = (t) => qrs1Cap(QRS1_THINGS[t].name);
+function qrs1Source(rng) { const x = rng();
+  if (x < 0.4) { const a = pick(rng, QRS1_MAKES); const w = shuffle(rng, QRS1_NO_LIGHT).slice(0, 2);
+    return qrs1Q(rng, { prompt: 'Which one makes its own light?', answer: qrs1Thing(a), wrong: w.map((t) => [qrs1Thing(t), qrs1Name(t), QRS1_THINGS[t].why]), explain: `${qrs1Name(a)}. It ${QRS1_THINGS[a].when}`, about: [`qrs1 light ${a}`], row: true }); }
+  if (x < 0.75) { const a = pick(rng, QRS1_NO_LIGHT); const w = shuffle(rng, QRS1_MAKES).slice(0, 2);
+    return qrs1Q(rng, { prompt: 'Which one makes no light of its own?', answer: qrs1Thing(a), wrong: w.map((t) => [qrs1Thing(t), qrs1Name(t), QRS1_THINGS[t].when]), explain: `${qrs1Name(a)}. It ${QRS1_THINGS[a].why}`, about: [`qrs1 light ${a}`], row: true }); }
+  const a = pick(rng, ['lamp', 'flashlight', 'screen']); const w = shuffle(rng, ['mirror', 'ball', 'rock', 'book']).slice(0, 2);
+  return qrs1Q(rng, { story: 'It is night, and the room is all dark.', prompt: 'Which one could help you see?', answer: qrs1Thing(a), wrong: w.map((t) => [qrs1Thing(t), qrs1Name(t), QRS1_THINGS[t].dark]), explain: `${qrs1Name(a)}. It makes light, and light lets us see.`, about: [`qrs1 light ${a}`], row: true }); }
+// How a thing looks with no light, a little light or lots of light. All three looks stand on every screen, each the answer a third of the time.
+const QRS1_LIGHT_SAY = { none: ['The closet door is shut tight, and no light gets in at all.', 'Click! The lamp goes off, and the room has no light at all.'], little: ['The closet door is open just a crack, and a little light gets in.', 'The lamp is off, and just a little light comes from the hall.'],
+  lots: ['The closet door is open wide, and lots of light gets in.', 'Click! The lamp goes on, and lots of light fills the room.'] };
+const QRS1_LIGHT_SO = { none: 'With no light at all, we see nothing.', little: 'With only a little light, we see its shape, and its color looks gray.', lots: 'With lots of light, we see its shape and its color.' };
+function qrs1See(rng) { const t = pick(rng, Object.keys(QRS1_SEEN)); const light = pick(rng, QRS1_LIGHTS); const T = QRS1_SEEN[t]; const tile = (l) => `skylab:see.${t}.${l}`; const name = { none: 'The all-dark picture', little: `The dim, gray ${T.name}`, lots: `The bright, ${T.color} ${T.name}` };
+  const why = { none: 'is what we see with no light, and here some light gets in.', little: light === 'none' ? 'still needs a little light, and here there is none.' : 'is how it looks with only a little light, and here there is lots.', lots: light === 'none' ? 'needs lots of light, and here there is none.' : 'needs lots of light, and here there is only a little.' };
+  return qrs1Q(rng, { story: pick(rng, QRS1_LIGHT_SAY[light]), prompt: `Which picture shows the ${T.name} now?`, answer: tile(light), wrong: QRS1_LIGHTS.filter((l) => l !== light).map((l) => [tile(l), name[l], why[l]]), explain: `${name[light]}. ${QRS1_LIGHT_SO[light]}`, about: [`qrs1 see ${light}`], row: true }); }
+// Which one lets light through, or blocks it; and, told only what the wall behind it looks like, which one it was. The second is the first turned
+// round, from what we see back to what did it.
+const QRS1_THROUGH_WHY = { all: 'lets the light go right through. We can see through it.', none: 'blocks the light. We cannot see through it.' };
+const QRS1_BEHIND_WHY = { all: 'lets the light through, so the wall would stay bright.', some: 'lets some light through, so its shadow would be pale.', none: 'blocks the light, so its shadow would be dark.' };
+const QRS1_BEHIND_SAY = { all: 'the wall behind it stays bright', some: 'a pale shadow shows on the wall behind it', none: 'a dark shadow shows on the wall behind it' };
+const QRS1_BEHIND_SO = { all: 'It lets the light go right through, so the wall stays bright.', some: 'It lets only some of the light through, so its shadow is pale.', none: 'It blocks the light, so its shadow is dark.' };
+function qrs1Through(rng) { const x = rng(); const clear = [...QRS1_SHEETS.all, 'window'];
+  if (x < 0.4) { const through = x < 0.2; const a = pick(rng, through ? clear : QRS1_SHEETS.none); const w = shuffle(rng, through ? QRS1_SHEETS.none : clear).slice(0, 2);
+    return qrs1Q(rng, { prompt: through ? 'Which one lets light through?' : 'Which one blocks the light?', answer: qrs1Thing(a), wrong: w.map((t) => [qrs1Thing(t), qrs1Name(t), QRS1_THROUGH_WHY[QRS1_THINGS[t].lets]]), explain: `${qrs1Name(a)}. It ${QRS1_THROUGH_WHY[QRS1_THINGS[a].lets]}`, about: [`qrs1 through ${a}`], row: true }); }
+  const k = pick(rng, ['all', 'some', 'none']); const three = Object.fromEntries(Object.entries(QRS1_SHEETS).map(([l, xs]) => [l, pick(rng, xs)])); const a = three[k];
+  return qrs1Q(rng, { story: `The flashlight shines on one of these, and ${QRS1_BEHIND_SAY[k]}.`, prompt: 'Which one is it?', answer: qrs1Thing(a), wrong: Object.entries(three).filter(([l]) => l !== k).map(([l, t]) => [qrs1Thing(t), qrs1Name(t), QRS1_BEHIND_WHY[l]]), explain: `${qrs1Name(a)}. ${QRS1_BEHIND_SO[k]}`, about: [`qrs1 behind ${k}`], row: true }); }
+// The flashlight shines on a thing, and the wall behind it is covered: which wall will it be? Each kind of wall is the answer a third of the time.
+const QRS1_WALL_NAME = { bright: 'The bright wall', pale: 'The pale shadow', dark: 'The dark shadow' };
+const qrs1WallWhy = (shade, lets, n) => (shade === 'bright' ? (lets === 'some' ? 'needs all the light to get through, and only some does.' : `needs the light to get through, and ${n} blocks it.`)
+  : shade === 'pale' ? (lets === 'all' ? 'needs some of the light to be stopped, and here it all goes through.' : `needs some light to get through, and ${n} lets none through.`)
+    : lets === 'all' ? `needs ${n} to block the light, and the light goes right through.` : `needs ${n} to block all the light, and some gets through.`);
+function qrs1WallQ(rng) { const lets = pick(rng, ['all', 'some', 'none']); const t = pick(rng, QRS1_SHEETS[lets]); const n = QRS1_THINGS[t].name; const right = QRS1_WALL[lets]; const tile = (s) => `skylab:wall.${t}.${s}`;
+  const [story, prompt] = pick(rng, [[`The flashlight shines on ${n}.`, 'Which picture shows the wall behind it?'], [`Odessa stands ${n} in the flashlight's light.`, 'What will the wall behind it look like?']]);
+  return qrs1Q(rng, { story, prompt, answer: tile(right), wrong: Object.values(QRS1_WALL).filter((s) => s !== right).map((s) => [tile(s), QRS1_WALL_NAME[s], qrs1WallWhy(s, lets, n)]), explain: `${QRS1_WALL_NAME[right]}. ${qrs1Cap(n)} ${lets === 'all' ? 'lets the light go right through.' : lets === 'some' ? 'lets only some of the light through.' : 'blocks the light.'}`, visual: qrs1Look(`test.${t}.ask`), about: [`qrs1 wall ${lets}`], row: true }); }
+// A shadow drawn on the grass: where is the sun? Pre-K 4 goes from the sun to the shadow; here the child goes from the shadow back to the sun, by
+// its side and by its length. The answer and two others of the four suns (low or high, on either side) stand on the screen, and the pair left out
+// changes, so the sun most like the other two is no better than a guess.
+function qrs1Sun(rng) { const t = pick(rng, [...OM5_TOYS, 'tree']); const side = pick(rng, ['left', 'right']); const el = pick(rng, ['low', 'high']); const away = om5Other(side); const flip = el === 'low' ? 'high' : 'low'; const tile = (e, s) => `shade:sky.${e}.${s}`; const T = om5Name(t);
+  const three = pick(rng, [[[el, side], [flip, away]], [[flip, away], [flip, side]], [[el, side], [flip, side]]]);   // the shadow falls to side, so the sun is away
+  const why = ([e, s]) => (s === side ? ['This sun', `is on the same side as the shadow, and a shadow falls away from the light.`] : [`This ${e} sun`, e === 'low' ? 'would make a long shadow, and this shadow is short.' : 'would make a short shadow, and this shadow is long.']);
+  return qrs1Q(rng, { story: `Look at the ${T} and its shadow.`, prompt: 'Which picture shows where the sun is?', answer: tile(el, away), wrong: three.map((p) => [tile(...p), ...why(p)]), explain: `The sun is ${el}, on the side away from the shadow. A ${el} sun makes a ${el === 'low' ? 'long' : 'short'} shadow.`, visual: { kind: 'shade', show: `cast.${t}.${side}.${el}` }, about: [`qrs1 sun ${el} ${side}`], row: false }); }
+// Yes or no about light, in pairs that share their words, half of them Yes.
+export const QRS1_LIGHT_YESNO = [
+  ['Do our eyes make light to see with?', false, 'We see when light lands on a thing and comes to our eyes.', 'would mean our eyes make light, but light has to come to them.', 'eyes'],
+  ['Do our eyes need light to see?', true, 'With no light at all, we see nothing.', 'would mean our eyes work with no light, but then we see nothing.', 'eyes'],
+  ['If we wait long enough, can we see a ball with no light at all?', false, 'With no light at all, we see nothing, however long we wait.', 'would mean waiting helps, but with no light we never see it.', 'wait'],
+  ['Can we see a ball when just a little light gets in?', true, 'With a little light, it looks dim and gray.', 'would mean a little light shows nothing, but it shows the ball, dim and gray.', 'wait'],
+  ['Does a mirror make its own light?', false, 'A mirror only bounces back light that lands on it.', 'would mean a mirror makes light, but it only bounces light that lands on it.', 'own'],
+  ['Does a firefly make its own light?', true, 'A firefly glows with light it makes itself.', 'would mean a firefly makes no light, but it glows with light it makes itself.', 'own'],
+  ['Can we have a shadow with no light?', false, 'With no light, there is nothing to block, so there is no shadow.', 'would mean a shadow needs no light, but with no light there is nothing to block.', 'need'],
+  ['Does a shadow need light?', true, 'A shadow is the dark place where a thing blocks the light.', 'would mean a shadow needs no light, but a shadow is where light is blocked.', 'need'],
+  ['Does wax paper make a shadow as dark as cardboard does?', false, 'Wax paper lets some light through, so its shadow is pale.', 'would mean the shadows match, but wax paper lets some light through.', 'wax'],
+  ['Does cardboard make a darker shadow than wax paper does?', true, 'Cardboard blocks the light, and wax paper lets some through.', 'would mean cardboard is not darker, but it blocks light that wax paper lets through.', 'wax'],
+  ['Does a shadow fall on the same side as the sun?', false, 'A shadow falls on the side away from the light.', 'would mean the shadow is toward the sun, but it falls on the other side.', 'side'],
+  ['Does a shadow fall on the side away from the sun?', true, 'A shadow is always on the side away from the light.', 'would mean the shadow is toward the sun, but it falls away from the light.', 'side'],
+  ['Is it safe to look right at the sun?', false, 'It can hurt your eyes. Look at your shadow instead.', 'would mean it is safe, but looking right at the sun can hurt your eyes.', 'safe'],
+  ['Is it safe to look at your shadow on a sunny day?', true, 'A shadow is dark, and it cannot hurt your eyes.', 'would mean a shadow is not safe to see, but it cannot hurt your eyes.', 'safe'],
+];
+// Is it day or night here? A sky with no words about it: half are day and half night, and the moon is up in half of each, so the moon tells nothing.
+const QRS1_DAY_SKIES = { true: [['sky', 'day-moon'], ['sky', 'day-moon'], ['sky', 'day'], ['skylab', 'time.midday']], false: [['sky', 'night-full'], ['sky', 'night-half'], ['sky', 'night'], ['sky', 'night']] };
+function qrs1DayOrNight(rng) { const day = rng() < 0.5; const [kind, show] = pick(rng, QRS1_DAY_SKIES[day]); const moon = /moon|full|half/.test(show); const prompt = pick(rng, ['Is it day or night in this picture?', 'What does this sky show, day or night?']);
+  return qrs1Q(rng, { prompt, answer: day ? 'Day' : 'Night', order: ['Day', 'Night'], wrong: [day ? ['Night', 'Night', moon ? 'has a dark sky, and this sky is bright, even with the moon up.' : 'has a dark sky, and this sky is bright.'] : ['Day', 'Day', 'has a bright sky, and this sky is dark.']],
+    explain: day ? `Day. The sky is bright, because the sun is lighting it.${moon ? ' The moon can be up in the day too.' : ''}` : 'Night. The sky is dark, because our side of the Earth has turned away from the sun.', visual: { kind, show }, about: [`qrs1 dn ${day} ${moon}`] }); }
+// What comes next, and what comes right before: a picture of a time of day, or two times heard, and the other three times to tap. A wrong tile is told
+// by where it does come, and one two steps away by that, so no reason says the time that is asked for.
+const qrs1Turn = (at, by) => QRS1_TIMES[(QRS1_TIMES.indexOf(at) + by + 4) % 4];
+const qrs1TimeName = (t) => qrs1Cap(QRS1_TIME[t]);
+function qrs1Next(rng) { const at = pick(rng, QRS1_TIMES); const next = rng() < 0.5; const heard = rng() < 0.5; const step = next ? 1 : -1; const answer = qrs1Turn(at, step); const tile = (t) => `skylab:time.${t}`; const now = QRS1_TIME[at];
+  const why = (t) => (t === qrs1Turn(at, 2) ? `comes ${next ? 'later' : 'earlier'}. One other time of day is in between.` : next ? `comes right before ${now}, not right after it.` : `comes right after ${now}, not right before it.`);
+  const story = !heard ? (next ? 'Look at the sky now.' : 'Look at the sky here.') : next ? `Listen. ${qrs1TimeName(qrs1Turn(at, -1))}, then ${now}.` : `Listen. Something comes first, then ${now}, then ${QRS1_TIME[qrs1Turn(at, 1)]}.`;
+  const left = QRS1_TIMES.filter((t) => t !== answer && t !== at);
+  return qrs1Q(rng, { story, prompt: heard ? (next ? 'What comes next?' : 'What comes first?') : next ? 'What comes next?' : 'What came right before this?', answer: tile(answer), wrong: left.map((t) => [tile(t), qrs1TimeName(t), why(t)]), explain: `${qrs1TimeName(answer)}. ${next ? `Right after ${now} comes ${QRS1_TIME[answer]}` : `Right before ${now} comes ${QRS1_TIME[answer]}`}, every day.`, visual: heard ? null : qrs1Look(`time.${at}`), about: [`qrs1 next ${answer}`], row: true }); }
+// A riddle about a thing in the sky. The moon is one of three shapes. Each thing is the answer a quarter of the time, and each reason is that thing's own
+// fact against the riddle's words.
+const QRS1_RIDDLES = [
+  { a: 'sun', say: 'When it is up, the whole sky is bright.', so: 'Its light makes the whole sky bright.', not: { moon: 'can be up in a dark sky.', stars: 'show in a dark sky.', cloud: 'can float by in a dark sky too.' } },
+  { a: 'sun', say: 'The moon shines with light from it.', so: 'The moon makes no light of its own, and it shines with light from the sun.', not: { stars: 'are too far away to light up the moon.', cloud: 'makes no light at all.' } },
+  { a: 'moon', say: 'It looks bright at night, but it makes no light of its own.', so: 'It shines with light from the sun.', not: { sun: 'makes its own light.', stars: 'make their own light, far away.' } },
+  { a: 'moon', say: 'We see it at night, and some days it is up in the bright sky too.', so: 'We often see the moon at night, and sometimes in the day.', not: { sun: 'is never up in our sky at night.', stars: 'are hidden by the sun\'s light in the day.' } },
+  { a: 'cloud', say: 'It can hide the sun for a while, and then the wind blows it on.', so: 'It can float in front of the sun and hide it for a while.', not: { stars: 'are far out in space, where the wind cannot push them.', moon: 'is far out in space, where the wind cannot push it.' } },
+  { a: 'cloud', say: 'It floats by in the day and at night, and rain can fall from it.', so: 'It is made of tiny drops of water, and rain can fall from it.', not: { sun: 'is a star, and no rain falls from it.', stars: 'are far out in space, and no rain falls from them.', moon: 'is a big ball of rock, and no rain falls from it.' } },
+  { a: 'stars', say: 'It is up there all day, but the sun\'s bright light hides it.', so: 'The other stars are still up there in the day, and the sun\'s bright light hides them.', not: { cloud: 'floats low, in front of the sun.', moon: 'is not always hidden, since we see it on some days.' } },
+  { a: 'stars', say: 'It looks tiny, because it is so far away.', so: 'The other stars are far, far away, so they look like tiny dots of light.', not: { sun: 'looks big, because it is the star closest to us.', moon: 'looks much bigger, because it is much closer.', cloud: 'floats close to us, much lower than the moon.' } },
+];
+const QRS1_SKY_NAME = { sun: 'The sun', moon: 'The moon', cloud: 'A cloud', stars: 'The stars' };
+function qrs1Riddle(rng) { const a = pick(rng, ['sun', 'moon', 'cloud', 'stars']); const r = pick(rng, QRS1_RIDDLES.filter((x) => x.a === a)); const tile = (t) => (t === 'moon' ? `sky:${pick(rng, ['moon-full', 'moon-half', 'moon-thin'])}` : `sky:${t}`); const w = shuffle(rng, Object.keys(r.not)).slice(0, 2);
+  return qrs1Q(rng, { story: `Listen to a riddle. ${r.say}`, prompt: 'Which one is it?', answer: tile(a), wrong: w.map((t) => [tile(t), QRS1_SKY_NAME[t], r.not[t]]), explain: `${a === 'stars' ? 'A star' : QRS1_SKY_NAME[a]}. ${r.so}`, about: [`qrs1 riddle ${a}`], row: true }); }
+// The little house on the turning Earth: is it day or night there now, or after the Earth turns halfway around? The picture alone tells the first and
+// tells the second wrong, so a child has to turn the Earth in the mind.
+function qrs1House(rng) { const day = rng() < 0.5; const half = rng() < 0.5; const turn = pick(rng, day ? [0, 1, 11] : [5, 6, 7]); const sun = pick(rng, ['l', 'r']); const then = half ? !day : day; const wrong = then ? 'Night' : 'Day';
+  return qrs1Q(rng, { story: half ? 'The Earth turns halfway around.' : 'Look at the little house on the Earth.', prompt: half ? 'Is it day or night at the house then?' : 'Is it day or night at the house?', answer: then ? 'Day' : 'Night', order: ['Day', 'Night'],
+    wrong: [[wrong, wrong, half ? (then ? 'is there now, but halfway around, the house faces the sun.' : 'is there now, but halfway around, the house faces away from the sun.') : then ? 'needs the house to face away from the sun, and it faces the sun.' : 'needs the house to face the sun, and it faces away.']],
+    explain: `${then ? 'Day' : 'Night'}. ${half ? 'Halfway around, the' : 'The'} house is on the side ${then ? 'facing the sun' : 'away from the sun'}.`, visual: qrs1Look(`globe.${sun}.${turn}`), about: [`qrs1 house ${half} ${day}`] }); }
+export const QRS1_DAY_YESNO = [
+  ['Does the sun go out at night?', false, 'The sun still shines at night, on the other side of the Earth.', 'would mean the sun stops shining, but it shines on the other side of the Earth.', 'sunout'],
+  ['When it is night here, is it day on the other side of the Earth?', true, 'The sun is always shining on one side of the Earth.', 'would mean both sides are dark, but the sun always shines on one side.', 'sunout'],
+  ['Does the Earth stand still?', false, 'The Earth turns all the way around once every day.', 'would mean the Earth does not move, but it turns around once every day.', 'still'],
+  ['Does the Earth turn all the way around every day?', true, 'It turns once each day, so day and night take turns.', 'would mean the Earth does not turn, but it turns around once each day.', 'still'],
+  ['Does night come right after morning?', false, 'The middle of the day comes right after morning.', 'would mean night follows morning, but the day and the evening come in between.', 'order'],
+  ['Does night come right after evening?', true, 'In the evening the sun goes down, and then night comes.', 'would mean night does not follow evening, but when the sun goes down, night comes.', 'order'],
+  ['Is the moon up only at night?', false, 'Sometimes we see the moon in the day too.', 'would mean the moon never shows in the day, but sometimes it does.', 'moonday'],
+  ['Can the moon be up in the day?', true, 'Some days the moon is up in the bright sky.', 'would mean the moon is only up at night, but some days we see it.', 'moonday'],
+  ['Do the other stars go away in the day?', false, 'They are still up there. The sun\'s bright light hides them.', 'would mean the stars are gone, but the sun\'s bright light only hides them.', 'stars'],
+  ['Are the other stars still up there in the day?', true, 'The sun\'s bright light hides them, so we cannot see them.', 'would mean the stars are gone, but they are only hidden by the sun\'s light.', 'stars'],
+  ['Is a cloud dry and soft like a pillow?', false, 'A cloud is made of tiny drops of water.', 'would mean a cloud is dry, but it is made of tiny drops of water.', 'cloud'],
+  ['Can a cloud hide the sun for a while?', true, 'A cloud can float in front of the sun, and then float on.', 'would mean a cloud never hides the sun, but it can float in front of it.', 'cloud'],
+  ['Are sunglasses enough to look right at the sun?', false, 'Never look right at the sun, not even with sunglasses on.', 'would mean sunglasses keep us safe, but the sun can still hurt our eyes.', 'glasses'],
+  ['Can looking right at the sun hurt your eyes?', true, 'The sun is so bright that it can hurt your eyes.', 'would mean looking at the sun is safe, but it can hurt your eyes.', 'glasses'],
+];
+// A week's chart dealt day by day, and the banks that read it. Two kinds of weather never tie where the question asks which came more, and a number
+// asked for stands anywhere in its three.
+const qrs1Chart = (days, at = '') => `chart.${days.join('.')}${at}`;
+const qrs1Fill = (rng, need, from) => { const days = Object.entries(need).flatMap(([w, n]) => Array.from({ length: n }, () => w)); while (days.length < 5) days.push(pick(rng, from)); return shuffle(rng, days); };
+const QRS1_NUM = ['zero', 'one', 'two', 'three', 'four', 'five']; const qrs1Times = (n) => (n === 0 ? 'did not come at all' : n === 1 ? 'came once' : n === 2 ? 'came twice' : `came ${QRS1_NUM[n]} times`);
+function qrs1CountQ(rng) { const w = pick(rng, QRS1_WX); const n = pick(rng, [0, 1, 1, 2, 2, 3, 3, 4]); const days = qrs1Fill(rng, { [w]: n }, QRS1_WX.filter((x) => x !== w)); const lo = pick(rng, [[0], [0, 0, 1], [0, 1, 2], [1, 2, 3], [2]][n]); const three = [lo, lo + 1, lo + 2];
+  return qrs1Q(rng, { story: 'Look at our weather chart.', prompt: `How many ${w} days did we have?`, answer: String(n), order: three.map(String), wrong: three.filter((x) => x !== n).map((x) => [String(x), qrs1Cap(QRS1_NUM[x]), x > n ? `is too many. Touch each ${w} day once as you count.` : `is not enough. Keep looking, and touch every ${w} day.`]),
+    explain: n === 0 ? `Zero. No day on this chart is ${w}.` : `${qrs1Cap(QRS1_NUM[n])}. ${qrs1Cap(w)} weather ${qrs1Times(n)} this week.`, visual: qrs1Look(qrs1Chart(days)), about: [`qrs1 count ${w}`], row: true }); }
+function qrs1More(rng) { const [a, b] = shuffle(rng, QRS1_WX); const [x, y] = pick(rng, [[2, 1], [3, 1], [3, 2], [4, 1]]); const days = qrs1Fill(rng, { [a]: x, [b]: y }, QRS1_WX.filter((w) => w !== a && w !== b)); const more = rng() < 0.5; const right = more ? a : b; const other = more ? b : a; const [rn, on] = more ? [x, y] : [y, x];
+  return qrs1Q(rng, { story: 'Look at our weather chart.', prompt: `Which did we have ${more ? 'more' : 'fewer'} of?`, answer: `skylab:sign.${right}`, wrong: [[`skylab:sign.${other}`, `${qrs1Cap(other)} weather`, `${qrs1Times(on)}, and the other one ${qrs1Times(rn)}.`]], explain: `${qrs1Cap(right)} days. ${qrs1Cap(right)} weather ${qrs1Times(rn)}, and ${other} weather ${qrs1Times(on)}.`, visual: qrs1Look(qrs1Chart(days)), about: [`qrs1 more ${right}`], row: true }); }
+// The day after the one with a box around it, and what the weather did over two days side by side. The two are alike as often as not.
+function qrs1After(rng) { if (rng() < 0.5) { const i = randInt(rng, 0, 3); const days = Array.from({ length: 5 }, () => pick(rng, QRS1_WX)); const changed = rng() < 0.5; days[i + 1] = changed ? pick(rng, QRS1_WX.filter((w) => w !== days[i])) : days[i]; const [a, b] = [days[i], days[i + 1]];
+    return qrs1Q(rng, { story: 'Look at the two days with a box around them.', prompt: 'What did the weather do?', answer: changed ? 'It changed' : 'It stayed the same', wrong: [changed ? ['It stayed the same', 'It stayed the same', 'would need two days that match, and these two are different.'] : ['It changed', 'It changed', 'would need two different days, and these two match.']],
+      explain: changed ? `It changed. First it was ${a}, and the next day it was ${b}.` : `It stayed the same. It was ${a}, and the next day it was ${a} too.`, visual: qrs1Look(qrs1Chart(days, `.at${i + 1}${i + 2}`)), about: [`qrs1 change ${changed}`] }); }
+  const i = randInt(rng, 0, 3); const days = Array.from({ length: 5 }, () => pick(rng, QRS1_WX)); const a = days[i + 1]; const near = shuffle(rng, [...new Set([days[i], ...(i ? [days[i - 1]] : [])])].filter((w) => w !== a)); const rest = shuffle(rng, QRS1_WX.filter((w) => w !== a && !near.includes(w))); const w2 = [...near, ...rest].slice(0, 2);
+  const why = (w) => (w === days[i] ? 'is the day in the box. Now go one day past it.' : i && w === days[i - 1] ? 'is the day before the box. Go the other way.' : days.includes(w) ? 'came on another day, not the one right after the box.' : 'is not on this chart at all.');
+  return qrs1Q(rng, { story: 'Look at the day with a box around it.', prompt: 'What was the weather the next day?', answer: `skylab:sign.${a}`, wrong: w2.map((w) => [`skylab:sign.${w}`, `${qrs1Cap(w)} weather`, why(w)]), explain: `${qrs1Cap(a)}. The next day is one day past the box.`, visual: qrs1Look(qrs1Chart(days, `.at${i + 1}`)), about: [`qrs1 after ${a}`], row: true }); }
+// Two weeks in one place, one from winter and one from summer: which is which? Snow is never said to come everywhere: the setup says this place has it.
+function qrs1Season(rng) { const winter = rng() < 0.5; const cold = qrs1Chart(qrs1Fill(rng, { snowy: randInt(rng, 2, 3), cloudy: 1 }, ['cloudy', 'windy', 'snowy'])); const hot = qrs1Chart(qrs1Fill(rng, { sunny: randInt(rng, 3, 4) }, ['rainy', 'windy', 'cloudy'])); const [r, o] = winter ? [cold, hot] : [hot, cold];
+  return qrs1Q(rng, { story: 'Here are two weeks in a place with snowy winters.', prompt: `Which week was most likely in ${winter ? 'winter' : 'summer'}?`, answer: `skylab:${r}`, wrong: [[`skylab:${o}`, 'This week', winter ? 'has lots of sunny days and no snowy ones.' : 'has snowy days, and snow falls only when it is very cold.']],
+    explain: winter ? 'This week has snowy days, and winter is the cold season.' : 'This week has lots of sunny days and no snow, and summer is the hot season.', about: [`qrs1 season ${winter}`] }); }
+// What moving air does, and what air inside a thing does: the same thing with and without it, side by side, each the answer half the time.
+function qrs1AirQ(rng) { if (rng() < 0.6) { const t = pick(rng, Object.keys(QRS1_WIND)); const on = rng() < 0.5; const tile = (o) => `skylab:wind.${t}.${o ? 'on' : 'off'}`;
+    return qrs1Q(rng, { prompt: on ? 'Which picture shows that the wind is blowing?' : 'Which picture shows no wind?', answer: tile(on), wrong: [[tile(!on), `This ${t}`, QRS1_WIND[t][on ? 0 : 1]]], explain: `This ${t} ${QRS1_WIND[t][on ? 1 : 0]}`, about: [`qrs1 wind ${t}`], row: true }); }
+  const t = pick(rng, ['bag', 'ball']); const full = rng() < 0.5; const tile = (f) => `skylab:air.${t}.${f ? 'full' : 'flat'}`; const [name, flat, puffed] = QRS1_AIR[t];
+  return qrs1Q(rng, { story: `Look at each ${name}.`, prompt: full ? 'Which one has lots of air inside?' : 'Which one needs more air?', answer: tile(full), wrong: [[tile(!full), `This ${name}`, full ? flat : puffed]], explain: `This ${name} ${(full ? puffed : flat).replace('already ', '')}`, about: [`qrs1 air ${t}`], row: true }); }
+export const QRS1_WX_YESNO = [
+  ['Can we see the air around us?', false, 'We cannot see air, but we can feel it move.', 'would mean we can see air, but we can only feel it and see what it moves.', 'see'],
+  ['Can we feel the air when it moves?', true, 'Moving air is wind, and we feel it push.', 'would mean we never feel air, but we feel wind, and wind is moving air.', 'see'],
+  ['Is there air only outside?', false, 'Air is all around us, inside and outside.', 'would mean there is no air inside, but air is all around us, in every room.', 'where'],
+  ['Is there air in the room with you?', true, 'Air is all around us, inside and outside.', 'would mean the room has no air, but air is all around us.', 'where'],
+  ['Is a bubble in a cup of water empty?', false, 'A bubble in water has air inside.', 'would mean nothing is in the bubble, but it has air inside.', 'bubble'],
+  ['Is there air inside a bubble in water?', true, 'You blow in air, and it goes up as a bubble.', 'would mean no air is in the bubble, but blowing puts air in it.', 'bubble'],
+  ['Does a windsock hang down in a strong wind?', false, 'A strong wind fills the windsock and lifts it.', 'would mean the wind does not fill the windsock, but a strong wind fills and lifts it.', 'sock'],
+  ['Does a windsock fill up in a strong wind?', true, 'Wind is moving air, and it fills the windsock.', 'would mean the windsock stays empty, but moving air fills it.', 'sock'],
+  ['Is the weather the same every day?', false, 'The weather changes from day to day.', 'would mean the weather never changes, but it changes from day to day.', 'same'],
+  ['Can the weather change from one day to the next?', true, 'One day can be sunny, and the next can be rainy.', 'would mean the weather never changes, but a sunny day can come before a rainy one.', 'same'],
+  ['When you hear thunder, do you stay outside?', false, 'Go inside with a grown-up right away, because lightning can hurt you.', 'would mean outside is safe, but where there is thunder, there is lightning.', 'storm'],
+  ['When you hear thunder, do you go inside right away?', true, 'Where there is thunder, there is lightning, and it can hurt you.', 'would mean you stay out, but thunder means lightning is near, and it can hurt you.', 'storm'],
+];
+Object.assign(GENERATORS, {
+  'sk-makes-light': (rng) => qrs1Source(rng), 'sk-see-in-dark': (rng) => qrs1See(rng), 'sk-light-through': (rng) => qrs1Through(rng), 'qrs1-light-wall': (rng) => qrs1WallQ(rng), 'sk-shadow': (rng) => qrs1Sun(rng), 'qrs1-light-yesno': (rng) => qrs1YesNo(rng, QRS1_LIGHT_YESNO, 'qrs1 lyn'),
+  'sk-day-or-night': (rng) => qrs1DayOrNight(rng), 'qrs1-day-next': (rng) => qrs1Next(rng), 'sk-tap-sky': (rng) => qrs1Riddle(rng), 'qrs1-day-house': (rng) => qrs1House(rng), 'qrs1-day-yesno': (rng) => qrs1YesNo(rng, QRS1_DAY_YESNO, 'qrs1 dyn'),
+  'qrs1-wx-count': (rng) => qrs1CountQ(rng), 'qrs1-wx-more': (rng) => qrs1More(rng), 'qrs1-wx-after': (rng) => qrs1After(rng), 'qrs1-wx-season': (rng) => qrs1Season(rng), 'qrs1-wx-air': (rng) => qrs1AirQ(rng), 'qrs1-wx-yesno': (rng) => qrs1YesNo(rng, QRS1_WX_YESNO, 'qrs1 wyn'),
+});
 // Tools help us look (pre-K 3) and The right science tool (pre-K 4): the tables, the pictures and the banks (pass OO, engineer EA1; TEA's
 // 2027 recommendations, PK3 and PK4 VI.A.1). In plain terms: a tool helps us find something out, and each tool answers a question of its
 // own. OO1_TOOLS is the one table of the tools: what each is called, what it does (does, as a line says it: a ruler shows how long a thing
@@ -63569,6 +63804,8 @@ export function describeChoice(choice, q = null) {
   const inFrame = /^tenframe:(\d+)$/.exec(raw); if (inFrame) return `the ten frame with ${inFrame[1]} dots`;
   // Ribbons and towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting), said as a child sees them (qq8Said).
   const laidSaid = qq8Said(raw); if (laidSaid) return laidSaid;
+  // Kindergarten's light, sky and weather (pass QR): a skylab picture is said as its lesson says it, the ball, dim and gray, or the windsock, full.
+  const labSaid = qrs1Said(raw); if (labSaid) return labSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

@@ -1106,6 +1106,7 @@ export const COURSES = [
     title: 'Me and my community',
     audience: 'Kindergarten',
     readAloud: true,
+    linear: false,   // each lesson opens after the ones it names in requires, by its idea: the globe before Columbus, voting before elected leaders (pass QT)
     modules: KINDER_CIVICS_MODULES(),
   },
   {
@@ -23859,7 +23860,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Here is a new trouble. Children bump on their trikes! The teacher says, from now on, all the trikes go the same way. That made a new rule, and it has a reason too.', show: { kind: 'serve', show: 'act.trikes' } },
         { say: 'Now you try, with your grown-up. Name one rule at your home, maybe about toys or about washing hands. Why do you have it? What could happen without it?', show: { kind: 'serve', show: 'rule.toys+rule.wash' } },
       ],
-      pictures: [{ serial: 'P388', step: 0, alt: 'A girl of about five with two short black braids and deep brown skin in a yellow raincoat, holding her grandfather\'s hand on a sidewalk at a street corner, her grandfather a tall man with short gray hair and a brown sweater, a small blue car stopped beside a red eight-sided stop sign on a pole' }],
+      pictures: [{ serial: 'P386', step: 0, alt: 'A girl of about five with two short black braids and deep brown skin in a yellow raincoat, holding her grandfather\'s hand on a sidewalk at a street corner, her grandfather a tall man with short gray hair and a brown sweater, a small blue car stopped beside a red eight-sided stop sign on a pole' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.10C (explain the purpose for having rules at home, school, and in the community), and NCSS Theme VI (Power, Authority, and Governance).'],
     generators: ['ck-why-rule', 'ck-rule-fix', 'ck-rule-or-not', 'ck-rule-who', 'ck-enforce'],
@@ -23869,7 +23870,7 @@ function KINDER_CIVICS_MODULES() { return [
     order: 4,
     title: 'Needs first',
     tagline: 'How a family chooses what to buy',
-    requires: ['jobs-people-do'],
+    requires: [],
     lesson: {
       // Pass QT (engineer CB; 19 TAC §113.1, Adopted 2026, K.7B and K.7D). In plain terms: pre-K 4's What people need names the four needs. This
       // lesson is about choosing. The money for the week cannot buy everything, so needs come first, and a want is bought only when every need is
@@ -23899,7 +23900,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'So that is how a family chooses. First they pay for the needs, like water and a home. If money is left, they can choose a want, like this ball.', show: { kind: 'hearth', show: 'buy.glass+buy.house+buy.ball' } },
         { say: 'Now you try, with your grown-up. Look around the kitchen, and find one need, like water or bread. Then tell about a want that can wait.', show: { kind: 'hearth', show: 'buy.glass+buy.bread' } },
       ],
-      pictures: [{ serial: 'P392', step: 0, alt: 'A boy of about five with short curly dark brown hair and brown skin in a lime-green hoodie, sitting at a kitchen table with his dad beside him, a man with curly dark brown hair, a short beard and brown skin in a gray shirt, both looking at a clear glass jar of coins, with a loaf of bread, a glass of water and a warm purple coat on the table' }],
+      pictures: [{ serial: 'P390', step: 0, alt: 'A boy of about five with short curly dark brown hair and brown skin in a lime-green hoodie, sitting at a kitchen table with his dad beside him, a man with curly dark brown hair, a short beard and brown skin in a gray shirt, both looking at a clear glass jar of coins, with a loaf of bread, a glass of water and a warm purple coat on the table' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.7B (identify examples of wants and needs) and K.7D (describe how people choose what goods and services to buy, including important family decisions to purchase food and water as a need instead of toys and snacks as wants), and NCSS Theme VII (Production, Distribution, and Consumption).'],
     generators: ['ck-need-sort', 'ck-need-which', 'ck-need-first', 'ck-need-next', 'ck-need-time'],
@@ -23909,7 +23910,7 @@ function KINDER_CIVICS_MODULES() { return [
     order: 7,
     title: 'Days we remember',
     tagline: 'Five holidays, and why we keep them',
-    requires: ['our-pledges'],
+    requires: ['our-two-flags'],
     lesson: {
       // Rebuilt in pass QT (engineer CD; reader KRD's lesson 3). Its flag half moved into Our two flags, and its holiday half grew into this lesson,
       // with K.13C, which no lesson taught: Veterans Day thanks everyone who served, and Memorial Day remembers those who died serving. The step up
@@ -23920,7 +23921,7 @@ function KINDER_CIVICS_MODULES() { return [
         'Veterans Day, November 11, thanks everyone who served in the military. Memorial Day, in May, remembers the people who died serving our country. People honor them by saying thank you for your service, going to parades and flying the American flag.'],
       keyIdea: 'A holiday is a day to remember something together. Veterans Day thanks people who served, and Memorial Day remembers people who died serving.',
       example: { kind: 'civic', show: 'day.july', caption: 'Fireworks for Independence Day, our country\'s birthday.' },
-      pictures: [{ serial: 'P398', step: 16, alt: 'A small girl with straight black hair to her chin and light brown skin in an orange cardigan, handing a card with a plain red heart on it to an older woman with short white hair and light brown skin in a blue jacket, on a front porch with a potted fern, both smiling' }],
+      pictures: [{ serial: 'P395', step: 16, alt: 'A small girl with straight black hair to her chin and light brown skin in an orange cardigan, handing a card with a plain red heart on it to an older woman with short white hair and light brown skin in a blue jacket, on a front porch with a potted fern, both smiling' }],
       script: [
         { say: 'Anneke looks at a calendar. Some days are holidays, days to remember something together. Some have fireworks, and some have a big meal. Why do we keep each one?', show: { kind: 'civic', show: 'day.july+day.thanks' } },
         { say: 'This is Independence Day, July 4, and it has parades and fireworks. What is Independence Day for? Our country\'s birthday!', show: { kind: 'civic', show: 'day.july' } },
@@ -23976,7 +23977,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'So a military member serves now, a veteran served before, and an elected official, like the mayor, was chosen by voting. Every one of them helps us.', show: { kind: 'serve', show: 'who.military.a+who.veteran.b+who.mayor.a' } },
         { say: 'Now you try, with your grown-up. Do you know a police officer, a firefighter or a veteran? Ask what the job is like, or draw a thank you card together.', show: { kind: 'serve', show: 'who.police.a+who.fire.b+who.veteran.a' } },
       ],
-      pictures: [{ serial: 'P389', step: 4, alt: 'A boy of about five with straight brown hair and light brown skin in a green striped t-shirt, sitting on a porch swing beside his grandfather, a man with short white hair in a plain dark navy cap and a gray jacket, both looking at an open photo album on the grandfather\'s knees, one photo in it showing a gray ship at sea' }, { serial: 'P390', step: 8, alt: 'A mayor, a woman of about fifty with short curly black hair and deep brown skin in a purple jacket with a round gold medal on a chain, standing at a table with three other grown-ups, all four looking at a small model of a park with little green trees and a gray road' }],
+      pictures: [{ serial: 'P387', step: 4, alt: 'A boy of about five with straight brown hair and light brown skin in a green striped t-shirt, sitting on a porch swing beside his grandfather, a man with short white hair in a plain dark navy cap and a gray jacket, both looking at an open photo album on the grandfather\'s knees, one photo in it showing a gray ship at sea' }, { serial: 'P388', step: 8, alt: 'A mayor, a woman of about fifty with short curly black hair and deep brown skin in a purple jacket with a round gold medal on a chain, standing at a table with three other grown-ups, all four looking at a small model of a park with little green trees and a gray road' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.13A (identify police officers, firefighters, military members, veterans, and elected officials as community helpers), K.13B (describe how police officers, firefighters, military members, veterans, and elected officials help people in the community), 1.14D (explain why people have jobs, including to earn money, care for the family, and contribute to the community) and 1.14E (identify jobs in the local community, including teacher, business owner, and truck driver), and NCSS Theme VII (Production, Distribution, and Consumption).'],
     generators: ['ck-serve-who', 'ck-serve-how', 'ck-serve-story', 'ck-why-work', 'ck-serve-yesno'],
@@ -24014,7 +24015,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'One person, one vote. That is how a class can choose, and a town, and a whole country.', show: { kind: 'serve', show: 'vote.hands+vote.booth' } },
         { say: 'Now you try, with your grown-up. Vote on a game to play with your family. Give everyone a paper for a ballot, put them all in a box, and count them together.', show: { kind: 'serve', show: 'vote.paper+vote.box' } },
       ],
-      pictures: [{ serial: 'P391', step: 6, alt: 'A girl of about five with long straight black hair and light tan skin in a red cardigan, dropping a folded white paper into a cardboard box with a slot in its top on a classroom table, two friends waiting behind her, a boy with curly red hair and a girl with short brown hair, each holding a folded white paper' }],
+      pictures: [{ serial: 'P389', step: 6, alt: 'A girl of about five with long straight black hair and light tan skin in a red cardigan, dropping a folded white paper into a cardboard box with a slot in its top on a classroom table, two friends waiting behind her, a boy with curly red hair and a girl with short brown hair, each holding a folded white paper' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.9D in part (use voting as a method for decision making and recognize that voting is a right, responsibility, and privilege of American citizenship; this lesson teaches how a vote ends, what a vote can decide, and voting as a right, responsibility, and privilege of citizens, and leaves out the child taking a vote, which the last line asks for with a grown-up), and NCSS Theme X (Civic Ideals and Practices).'],
     generators: ['ck-more-votes', 'ck-vote-next', 'ck-vote-words', 'ck-vote-on', 'ck-vote-who'],
@@ -24024,7 +24025,7 @@ function KINDER_CIVICS_MODULES() { return [
     order: 5,
     title: 'Our two flags and what they stand for',
     tagline: 'Fifty stars, thirteen stripes and one lone star',
-    requires: ['needs-and-wants'],
+    requires: [],
     lesson: {
       // Rebuilt in pass QT (engineer CD; reader KRD's lesson 6, which joins the flag half of the old Our flag and holidays). The step up from pre-K
       // 4's Two flags and a promise: there a child tells the flags apart, and here the parts have meanings, the flags have a rule for one pole and
@@ -24035,7 +24036,7 @@ function KINDER_CIVICS_MODULES() { return [
         'Both flags are red, white and blue. On one pole, the United States flag goes on top. On two poles, both flags fly at the same height.'],
       keyIdea: 'Fifty stars for fifty states, and thirteen stripes for the first colonies. The United States flag stands for freedom, and the Texas flag shows Texas pride.',
       example: { kind: 'civic', show: 'one.both', caption: 'Look at both flags. Fifty stars for the country, and one lone star for Texas.' },
-      pictures: [{ serial: 'P396', step: 16, alt: 'A small boy with short curly black hair and brown skin in a yellow raincoat, standing on a wet sidewalk and pointing up at something above the picture, out of view, his grandfather with a gray beard and brown skin in a dark green sweater standing right beside him, both looking up and smiling' }],
+      pictures: [{ serial: 'P393', step: 16, alt: 'A small boy with short curly black hair and brown skin in a yellow raincoat, standing on a wet sidewalk and pointing up at something above the picture, out of view, his grandfather with a gray beard and brown skin in a dark green sweater standing right beside him, both looking up and smiling' }],
       script: [
         { say: 'Dashiell sees two flags at his school. Many stars, the United States flag. One star, the Texas flag! What does each part stand for?', show: { kind: 'civic', show: 'us+tx' } },
         { say: 'Count the stars on the United States flag by tens. Ten, twenty, thirty, forty, fifty! Fifty stars, one for each of our fifty states.', show: { kind: 'civic', show: 'us' } },
@@ -24064,7 +24065,7 @@ function KINDER_CIVICS_MODULES() { return [
     order: 8,
     title: 'Three people who shaped Texas',
     tagline: 'Austin, Navarro and Houston',
-    requires: ['our-flag-and-holidays'],
+    requires: ['our-two-flags'],
     lesson: {
       // Rebuilt in pass QT (engineer CD; the third part of reader KRD's split of People who shaped Texas and America, whose Washington and Columbus
       // have lessons of their own now). Three Texans, each by what he did, and what Texas was, in order, on three maps. Austin stays beside Navarro
@@ -24075,7 +24076,7 @@ function KINDER_CIVICS_MODULES() { return [
         'Sam Houston was the general of the Texas army. His army won in 1836, and Texas was free from Mexico. The people chose him to be president of their new country. Almost ten years later, Texas became one of our fifty states.'],
       keyIdea: 'Austin brought families, Navarro welcomed settlers and spoke up for Tejanos, and Houston led the army. Texas was part of Mexico, then its own country, then a state.',
       example: { kind: 'civic', show: 'tex.mexico+tex.own+tex.state', caption: 'Part of Mexico, then its own country, then a state.' },
-      pictures: [{ serial: 'P45', step: 2, alt: 'Stephen F. Austin beside a log cabin and a field, settlers arriving in wagons' }, { serial: 'P48', step: 7, alt: 'José Antonio Navarro at a desk with a quill and papers, the paper that made Texas its own country' }, { serial: 'P401', step: 15, alt: 'A small boy with a flat top of black hair and medium brown skin in a red and white striped shirt, standing on a street corner and pointing up at a blank green street sign on a post, his mother with long wavy black hair and medium brown skin in a denim dress standing right beside him and holding his other hand' }],
+      pictures: [{ serial: 'P45', step: 2, alt: 'Stephen F. Austin beside a log cabin and a field, settlers arriving in wagons' }, { serial: 'P48', step: 7, alt: 'José Antonio Navarro at a desk with a quill and papers, the paper that made Texas its own country' }, { serial: 'P398', step: 15, alt: 'A small boy with a flat top of black hair and medium brown skin in a red and white striped shirt, standing on a street corner and pointing up at a blank green street sign on a post, his mother with long wavy black hair and medium brown skin in a denim dress standing right beside him and holding his other hand' }],
       script: [
         { say: 'Severin sees names on a map of Texas. Austin! Houston! Those cities have the names of real people. What did they do?', show: { kind: 'civic', show: 'map.tx' } },
         { say: 'Long ago, Texas was part of Mexico. See, Texas and Mexico are one color on this map.', show: { kind: 'civic', show: 'tex.mexico' } },
@@ -24108,7 +24109,7 @@ function KINDER_CIVICS_MODULES() { return [
       // Rebuilt in pass QT (engineer CD; reader KRD's lesson 8). Both pledges stand word for word (4 U.S.C. 4, and Texas Government Code 3100.101 as
       // amended in 2007), each last on its own line, where pre-K 4's Two flags and a promise and the rules test read them. The step up: every hard
       // word has a meaning, tried on a small thing a child knows, and a pledge has parts one can forget. A child stands if able, and that some
-      // families choose not to say the pledges is said as their choice. P397 stands on the turn, and P49, the
+      // families choose not to say the pledges is said as their choice. P394 stands on the turn, and P49, the
       // older painting, on the first line, whose words name both flags.
       paragraphs: ['A pledge is a promise said out loud. We have a pledge to the United States flag and a pledge to the Texas flag. Here is the Pledge of Allegiance to the United States flag. I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all.',
         'Allegiance means being loyal. The Republic is our country, where the people choose their leaders. Indivisible means it cannot be split apart. Liberty means being free, and justice means being fair.',
@@ -24116,7 +24117,7 @@ function KINDER_CIVICS_MODULES() { return [
         'When we say a pledge, we stand if we are able, face the flag, and put our right hand over our heart. Some families choose not to say the pledges, and that is their choice. The words still tell us what the flags stand for.'],
       keyIdea: 'A pledge is a promise said out loud. One pledge is to the flag of the United States, and one is to the flag of Texas.',
       example: { kind: 'civic', show: 'vow.us.ready', caption: 'Face the flag, put your right hand over your heart, and say the words.' },
-      pictures: [{ serial: 'P49', step: 0, alt: 'A small child standing with a hand over the heart, facing the United States flag and the Texas flag' }, { serial: 'P397', step: 17, alt: 'A girl with two short brown braids and light tan skin in a purple sweater, sitting at a kitchen table and talking, one hand open as she explains something, her father with short brown hair and light tan skin in a plaid shirt sitting right beside her and listening with a warm smile' }],
+      pictures: [{ serial: 'P49', step: 0, alt: 'A small child standing with a hand over the heart, facing the United States flag and the Texas flag' }, { serial: 'P394', step: 17, alt: 'A girl with two short brown braids and light tan skin in a purple sweater, sitting at a kitchen table and talking, one hand open as she explains something, her father with short brown hair and light tan skin in a plaid shirt sitting right beside her and listening with a warm smile' }],
       script: [
         { say: 'A pledge is a promise said out loud. We have a pledge to the United States flag and a pledge to the Texas flag.', show: { kind: 'civic', show: 'us+tx' } },
         { say: 'Here is the Pledge of Allegiance to the United States flag. I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all.', show: { kind: 'civic', show: 'us' } },
@@ -24143,7 +24144,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'near-far-left-right',
-    order: 9,
+    order: 10,
     title: 'Over, under, near and far',
     tagline: 'Words that tell where a thing is',
     lesson: {
@@ -24170,14 +24171,14 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'The shoe is nowhere near. It is far from the bench, way out in the grass.', show: { kind: 'atlas', show: 'bench.far.shoe' } },
         { say: 'Now you try, with your grown-up. Hide a teddy bear or another toy, and tell where it is with two words, like under and left. Can your grown-up find it? Then trade places.', show: { kind: 'atlas', show: 'thing.teddy' } },
       ],
-      pictures: [{ serial: 'P404', step: 0, alt: 'A girl of about five with two short blond braids and fair skin in a green jacket, standing on a park path with one hand flat on top of her bare head and looking around, her grandpa beside her, a man with a white beard and a brown coat' }, { serial: 'P50', step: 5, alt: 'A white cup beside a leafy tree in front, and a small house far away up a path with a brown teddy bear on its step' }],
+      pictures: [{ serial: 'P401', step: 0, alt: 'A girl of about five with two short blond braids and fair skin in a green jacket, standing on a park path with one hand flat on top of her bare head and looking around, her grandpa beside her, a man with a white beard and a brown coat' }, { serial: 'P50', step: 5, alt: 'A white cup beside a leafy tree in front, and a small house far away up a path with a brown teddy bear on its step' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.2D (describe relative location using the spatial terms near and far) and 113.1(b)(8)(A) (use spatial terms, including over, under, near, far, left, and right, to describe relative location), and NCSS Theme III (People, Places, and Environments).'],
     generators: ['ck-where-is', 'ck-tap-side', 'ck-near-far', 'ck-two-words', 'ck-where-word'],
   },
   {
     id: 'maps-and-globes',
-    order: 10,
+    order: 11,
     title: 'Maps and globes',
     tagline: 'A map has a key, and a globe is a model of the whole Earth',
     requires: ['near-far-left-right'],
@@ -24206,14 +24207,14 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with cities like Austin.', show: { kind: 'atlas', show: 'globe.a.tx+dot.austin' } },
         { say: 'Now you try, with your grown-up. Draw a map of your room from above. Use a shape for your bed and another shape for the door, and make a key that tells what each shape stands for.', show: { kind: 'atlas', show: 'look.map' } },
       ],
-      pictures: [{ serial: 'P405', step: 0, alt: 'A boy of about six with short black hair and warm tan skin in a red and white striped shirt, standing on a sidewalk in a small town and holding one side of an open paper map while his dad holds the other side, a man with short black hair and a blue shirt, both looking at the map' }, { serial: 'P53', step: 1, alt: 'A bird high over a town, the town seen from above like a map' }, { serial: 'P52', step: 9, alt: 'A globe beside a ball, both round' }],
+      pictures: [{ serial: 'P402', step: 0, alt: 'A boy of about six with short black hair and warm tan skin in a red and white striped shirt, standing on a sidewalk in a small town and holding one side of an open paper map while his dad holds the other side, a man with short black hair and a blue shirt, both looking at the map' }, { serial: 'P53', step: 1, alt: 'A bird high over a town, the town seen from above like a map' }, { serial: 'P52', step: 9, alt: 'A globe beside a ball, both round' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(8)(B) in part (identify and use geographic tools to determine location as they examine places from the past; this lesson teaches the map and the globe as tools for finding a place, and leaves out places from the past) and 113.1(b)(9)(B) in part (recognize and apply basic map elements such as titles, labels, symbols, and legends in the study of historic events; this lesson teaches a map\'s symbols and reading them by its legend, which it calls a key, and leaves out titles, labels and the study of historic events), and NCSS Theme III (People, Places, and Environments).'],
     generators: ['ck-map-what', 'ck-map-path', 'ck-map-cross', 'ck-tap-map', 'ck-globe-land'],
   },
   {
     id: 'find-texas-on-the-globe',
-    order: 11,
+    order: 12,
     title: 'Find Texas on the globe',
     tagline: 'Continents, the ocean between them, and the piece where we live',
     requires: ['maps-and-globes'],
@@ -24241,14 +24242,14 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Texas looks small on the globe, and it looks small on a map of so much land. The star shows where it is.', show: { kind: 'atlas', show: 'globe.a.tx+flat.tx' } },
         { say: 'Now you try, with your grown-up. Find a globe or a map of the world. Put one finger on Texas and one finger on Europe. What is the name of the ocean in between?', show: { kind: 'atlas', show: 'globe.a.0' } },
       ],
-      pictures: [{ serial: 'P402', step: 0, alt: 'A girl of about five with long wavy black hair and brown skin in a turquoise t-shirt, standing at a round wooden table and touching a globe on its stand with one finger, an open envelope with a folded letter beside the globe, her mom right beside her, a woman with black hair in a low bun and a plum blouse' }, { serial: 'P51', step: 15, alt: 'A globe on its stand, the Americas facing out, blue water and green land' }],
+      pictures: [{ serial: 'P399', step: 0, alt: 'A girl of about five with long wavy black hair and brown skin in a turquoise t-shirt, standing at a round wooden table and touching a globe on its stand with one finger, an open envelope with a folded letter beside the globe, her mom right beside her, a woman with black hair in a low bun and a plum blouse' }, { serial: 'P51', step: 15, alt: 'A globe on its stand, the Americas facing out, blue water and green land' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.2A (define a continent as a large piece of land on Earth and locate a continent on a map), K.2B (identify North America as the continent where we live) and K.2C (locate, on a globe and a map, Europe, the Atlantic Ocean, North America, and Texas), and NCSS Theme III (People, Places, and Environments). The shapes of the land are Natural Earth\'s public domain maps.'],
     generators: ['ck-globe-star', 'ck-globe-on', 'ck-globe-match', 'ck-continent', 'ck-gold-part'],
   },
   {
     id: 'community-city-state-country',
-    order: 12,
+    order: 14,
     title: 'My community, city, state and country',
     tagline: 'Each place is inside a bigger one',
     requires: ['find-texas-on-the-globe'],
@@ -24276,14 +24277,14 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Now Aveline can say where she lives, from small to big. She lives in the city of Austin, in the state of Texas, in the United States.', show: { kind: 'atlas', show: 'dot.austin+gold.near.tx+gold.near.us' } },
         { say: 'Now you try, with your grown-up. Say the name of your city or town, then your state, then your country. What is one thing the people in your community do together, like planting a garden?', show: { kind: 'atlas', show: 'group.garden' } },
       ],
-      pictures: [{ serial: 'P403', step: 0, alt: 'A girl of about six with short curly brown hair and light brown skin in yellow overalls, kneeling at a raised garden bed and setting a small green plant into the soil, three neighbors around the bed helping, a gray-haired man with a watering can, a tall woman with a trowel and a boy of about nine holding another small plant' }],
+      pictures: [{ serial: 'P400', step: 0, alt: 'A girl of about six with short curly brown hair and light brown skin in yellow overalls, kneeling at a raised garden bed and setting a small green plant into the soil, three neighbors around the bed helping, a gray-haired man with a watering can, a tall woman with a trowel and a boy of about nine holding another small plant' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.10A (define community as a group of people who live and work together) and K.10B (distinguish among the terms community, city, state, and country), and NCSS Theme III (People, Places, and Environments). The shapes of the land are Natural Earth\'s public domain maps.'],
     generators: ['ck-community', 'ck-place-kind', 'ck-place-name', 'ck-place-show', 'ck-place-inside'],
   },
   {
     id: 'land-water-and-weather',
-    order: 13,
+    order: 15,
     title: 'Land, water and weather where we live',
     tagline: 'Look at the land and the weather, and you can tell how people live there',
     requires: ['maps-and-globes'],
@@ -24314,17 +24315,17 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'By the sea, in the snow or in the desert, it is the same idea. Every place has its own land, water and weather, and where you live shapes how you live.', show: { kind: 'atlas', show: 'land.sea+land.snow+land.desert' } },
         { say: 'Now you try, with your grown-up. Look out a window at a house or a building. Is its roof steep or flat? What are its walls made of? Talk about why somebody built it that way.', show: { kind: 'atlas', show: 'home.steep' } },
       ],
-      pictures: [{ serial: 'P406', step: 0, alt: 'A boy of about five with curly dark brown hair and deep brown skin in an orange sweater, sitting at a kitchen table with three picture postcards laid in a row in front of him, one of a blue sea, one of a snowy forest and one of a yellow desert with a cactus, his grandma right beside him, a woman with short gray hair and deep brown skin in a violet dress' }, { serial: 'P55', step: 2, alt: 'A wooden house on tall legs by the sea, high water passing under it' }, { serial: 'P54', step: 11, alt: 'Flat plains, green hills and a tall gray mountain in one landscape' }],
+      pictures: [{ serial: 'P403', step: 0, alt: 'A boy of about five with curly dark brown hair and deep brown skin in an orange sweater, sitting at a kitchen table with three picture postcards laid in a row in front of him, one of a blue sea, one of a snowy forest and one of a yellow desert with a cactus, his grandma right beside him, a woman with short gray hair and deep brown skin in a violet dress' }, { serial: 'P55', step: 2, alt: 'A wooden house on tall legs by the sea, high water passing under it' }, { serial: 'P54', step: 11, alt: 'Flat plains, green hills and a tall gray mountain in one landscape' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(8)(C) in part (identify physical characteristics of place to explain how geographic locations influenced human characteristics; this lesson teaches how the land, the water and the weather of a place today shape its houses, clothes and food, and leaves out places from the past), and NCSS Theme III (People, Places, and Environments). The shapes of the land are Natural Earth\'s public domain maps.'],
     generators: ['ck-live-there', 'ck-live-yesno', 'ck-live-why', 'ck-tap-place', 'ck-land-water'],
   },
   {
     id: 'families-and-traditions',
-    order: 14,
+    order: 16,
     title: 'Families alike and different',
     tagline: 'What families do again and again, and kind words for a new way',
-    requires: ['needs-and-wants'],
+    requires: [],
     lesson: {
       // Pass QT (engineer CB; reader KRD's words on who is in a family). In plain terms: pre-K 4's How families celebrate finds what two families do
       // the same and differently on one day. This lesson says what makes a doing a tradition (again and again, never one time), why it matters,
@@ -24356,17 +24357,17 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Which words could hurt a friend? Nestor never tells her, that is silly. He never tells her, our way is better. Some words that hurt are not even true, like you are doing it wrong, or nobody does that. No family\'s way is the best way.', show: { kind: 'hearth', show: 'life.ask' } },
         { say: 'Now you try, with your grown-up. Name one thing your family does again and again. When do you do it, and who comes?', show: { kind: 'hearth', show: 'fam.two+fam.aunt' } },
       ],
-      pictures: [{ serial: 'P393', step: 0, alt: 'Two families standing side by side in a sunny park and waving, the family on the left a boy of about five with straight black hair and light tan skin in a red sweater with his grandma, a woman with short silver hair and light tan skin in a navy dress, and the family on the right a girl of about five with two dark brown braids and dark brown skin in a yellow raincoat with her mom and her uncle, a woman with long braids and a tall man with a shaved head, both with dark brown skin and in blue shirts' }, { serial: 'P56', step: 1, alt: 'Families of many shapes together at a park, a child with a mom and a dad, one with a grandmother, one with one parent and three siblings, and one with an aunt' }, { serial: 'P57', step: 9, alt: 'A family lighting candles together at a table, young and old' }],
+      pictures: [{ serial: 'P391', step: 0, alt: 'Two families standing side by side in a sunny park and waving, the family on the left a boy of about five with straight black hair and light tan skin in a red sweater with his grandma, a woman with short silver hair and light tan skin in a navy dress, and the family on the right a girl of about five with two dark brown braids and dark brown skin in a yellow raincoat with her mom and her uncle, a woman with long braids and a tall man with a shaved head, both with dark brown skin and in blue shirts' }, { serial: 'P56', step: 1, alt: 'Families of many shapes together at a park, a child with a mom and a dad, one with a grandmother, one with one parent and three siblings, and one with an aunt' }, { serial: 'P57', step: 9, alt: 'A family lighting candles together at a table, young and old' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(E) in part (practice civil discourse by taking turns speaking, listening respectfully while others share ideas, and expressing disagreement using kind words, recognizing that working together and following rules helps communities function; this lesson teaches choosing kind words when another family does something a different way, and leaves out taking turns speaking, listening while others share ideas, and working together and following rules), and NCSS Theme I (Culture). No other expectation of the Texas TEKS for Social Studies (Adopted 2026) for kindergarten matches this lesson.'],
     generators: ['ck-fam-again', 'ck-fam-alike', 'ck-fam-both', 'ck-fam-when', 'ck-fam-kind'],
   },
   {
     id: 'tools-that-help',
-    order: 15,
+    order: 17,
     title: 'Technology at home and school',
     tagline: 'The job stays the same, and the tool changes',
-    requires: ['jobs-people-do'],
+    requires: [],
     lesson: {
       // Pass QT (engineer CB; Adopted 2026, 113.1(b)(6)(D) in part). In plain terms: pre-K 4's Tools that help us learn picks the tool for a job.
       // This lesson looks back in time: the job stays the same, and the tool changes. The child finds the tool that did a job long ago or does it
@@ -24400,14 +24401,14 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'So every tool does a job. Without our tools, many things would take much longer! When you see a tool, old or new, ask what job it does. A fridge and a block of ice look so different, and they do the same job.', show: { kind: 'hearth', show: 'tool.fridge+tool.ice' } },
         { say: 'Now you try, with your grown-up. Pick one tool at home, like a lamp or a broom. What job does it do? How did people do that job long ago?', show: { kind: 'hearth', show: 'tool.lamp+tool.broom' } },
       ],
-      pictures: [{ serial: 'P58', step: 0, alt: 'A kitchen with a refrigerator, a stove, a washing machine and a phone on the counter' }, { serial: 'P394', step: 4, alt: 'A kitchen of long ago with a wooden icebox standing open, one big clear block of ice on its top shelf and a bottle of milk and a dish of butter on the shelf below' }, { serial: 'P59', step: 5, alt: 'Clothes being washed by hand in a tub beside a modern washing machine' }],
+      pictures: [{ serial: 'P58', step: 0, alt: 'A kitchen with a refrigerator, a stove, a washing machine and a phone on the counter' }, { serial: 'P392', step: 4, alt: 'A kitchen of long ago with a wooden icebox standing open, one big clear block of ice on its top shelf and a bottle of milk and a dish of butter on the shelf below' }, { serial: 'P59', step: 5, alt: 'Clothes being washed by hand in a tub beside a modern washing machine' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(D) in part (answer a question about first, the past by pointing to or describing information from a story, image, or artifact shared in class; this lesson teaches answering questions about how people did a job long ago by tapping a picture, and leaves out describing it and artifacts shared in class), and NCSS Theme VIII (Science, Technology, and Society). No other expectation of the Texas TEKS for Social Studies (Adopted 2026) for kindergarten matches this lesson.'],
     generators: ['ck-tech-job', 'ck-tech-then', 'ck-tech-longer', 'ck-tech-power', 'ck-tech-screen'],
   },
   {
     id: 'george-washington',
-    order: 14,
+    order: 9,
     title: 'George Washington',
     tagline: 'A boy, a general, and the first president',
     requires: ['our-two-flags'],
@@ -24421,7 +24422,7 @@ function KINDER_CIVICS_MODULES() { return [
         'Then the people chose him to be the first president of the United States. People call him the Father of Our Country, because he led the army, helped the states join into one country, and was its first president. Our capital city, Washington, D.C., is named after him, and the president lives and works there in the White House today.'],
       keyIdea: 'George Washington was a boy in Virginia, then a general, and then the first president. He helped our country begin.',
       example: { kind: 'civic', show: 'gw.boy+gw.general+gw.president', caption: 'First a boy, next a general, last the first president.' },
-      pictures: [{ serial: 'P46', step: 6, alt: 'George Washington in his blue and buff uniform, from his best known portrait' }, { serial: 'P399', step: 15, alt: 'A small boy with sandy blond hair and freckled fair skin in a striped green shirt, holding a big silver coin up to the window light between two fingers and looking at it closely, his grandmother with gray hair in a bun and fair skin in a red cardigan sitting right beside him on the window seat' }],
+      pictures: [{ serial: 'P46', step: 6, alt: 'George Washington in his blue and buff uniform, from his best known portrait' }, { serial: 'P396', step: 15, alt: 'A small boy with sandy blond hair and freckled fair skin in a striped green shirt, holding a big silver coin up to the window light between two fingers and looking at it closely, his grandmother with gray hair in a bun and fair skin in a red cardigan sitting right beside him on the window seat' }],
       script: [
         { say: 'Lazlo finds a quarter. A man\'s face is on most quarters and on the one dollar bill. It is George Washington! He lived long ago, before cars and before phones. Who was he?', show: { kind: 'icon', name: 'quarter' } },
         { say: 'George Washington was born in Virginia, by the ocean. It was a colony then, and it is a state now.', show: { kind: 'civic', show: 'map.va' } },
@@ -24446,10 +24447,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'columbus-crosses-the-ocean',
-    order: 15,
+    order: 13,
     title: 'Columbus crosses the ocean',
     tagline: 'Three ships, one wide ocean, and people already there',
-    requires: ['maps-and-globes'],
+    requires: ['find-texas-on-the-globe'],
     lesson: {
       // New in pass QT (engineer CD; the second part of reader KRD's split; 19 TAC 113.1, K.3A). It asks for Maps and globes first, since its story is
       // told on a map. The step past the old lesson's one line: the trip in order, the way there and the way back on a map, and the Taíno, who
@@ -24460,7 +24461,7 @@ function KINDER_CIVICS_MODULES() { return [
         'The islands were not empty. The Taíno people lived there, with their own homes, farms and words. We still use one of their words, hammock. After Columbus, people from Europe came to the Americas too, and for the people already there it was often very hard.'],
       keyIdea: 'In 1492 Columbus sailed west from Spain, across the Atlantic Ocean, and reached the Americas. People already lived there.',
       example: { kind: 'civic', show: 'sea.go', caption: 'West from Spain, across the Atlantic Ocean, to the Americas.' },
-      pictures: [{ serial: 'P47', step: 6, alt: 'Christopher Columbus\'s three wooden sailing ships on the ocean, land in sight' }, { serial: 'P400', step: 14, alt: 'A small girl with a high puff of black hair and dark brown skin in a teal dress, resting one finger on a big round globe on a low table, her mother with short twists and dark brown skin in a white blouse kneeling right beside her and looking at the same spot' }],
+      pictures: [{ serial: 'P47', step: 6, alt: 'Christopher Columbus\'s three wooden sailing ships on the ocean, land in sight' }, { serial: 'P397', step: 14, alt: 'A small girl with a high puff of black hair and dark brown skin in a teal dress, resting one finger on a big round globe on a low table, her mother with short twists and dark brown skin in a white blouse kneeling right beside her and looking at the same spot' }],
       script: [
         { say: 'Rosamund spins a globe. So much of it is blue, and the blue is water! Once, three ships crossed one of those oceans.', show: { kind: 'icon', name: 'globe' } },
         { say: 'This map shows the Atlantic Ocean. What is the water between Europe and the Americas? The Atlantic Ocean!', show: { kind: 'civic', show: 'sea.map' } },
@@ -25939,7 +25940,7 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'one.ball+one.kite', caption: 'Oriana wants the ball and the kite. If she picks the kite, she gives up the ball.',
         another: ['Before you choose, ask two questions. Which one will I still be glad about tomorrow? What will I give up?',
           { text: 'A little of each can be a good choice. One apple and one muffin gives up less than you might think!', visual: { kind: 'money', show: 'two.apple.muffin' } }] },
-      pictures: [{ serial: 'P407', step: 1, alt: 'A girl of about five with two short dark brown braids and warm brown skin in a yellow jacket, standing at a toy shop counter and looking at one red and yellow ball and one blue and yellow kite set side by side, her grandpa right beside her, a man with short white hair and warm brown skin in a gray sweater, one loaf of bread in the cloth bag on his arm' }],
+      pictures: [{ serial: 'P404', step: 1, alt: 'A girl of about five with two short dark brown braids and warm brown skin in a yellow jacket, standing at a toy shop counter and looking at one red and yellow ball and one blue and yellow kite set side by side, her grandpa right beside her, a man with short white hair and warm brown skin in a gray sweater, one loaf of bread in the cloth bag on his arm' }],
       script: [
         { say: 'Oriana goes to town with her grandpa. First they buy bread, because food is a need, something we must have to live.', show: { kind: 'money', show: 'one.bread' } },
         { say: 'There is money for one more thing. Oriana sees a ball and a kite, and she wants both!', show: { kind: 'money', show: 'one.ball+one.kite' } },
@@ -25977,7 +25978,7 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'paid.baker+gift.card', caption: 'The baker works for her pay, so it is income. The coins in the card are a gift.',
         another: ['A grandma can give a gift, and a grandma can pay for a job too. If you sweep her steps for pay, that money is income!',
           { text: 'The baker pays the barber for a haircut. Now the barber can buy bread, and the money goes back to the baker.', visual: { kind: 'money', show: 'job.baker+job.barber' } }] },
-      pictures: [{ serial: 'P408', step: 0, alt: 'A woman with black hair tied up under a white baker\'s cap and light brown skin in a white apron, setting a wooden tray of round loaves of bread on a counter in a small bakery, her son right beside her, a boy of about five with short black hair and light brown skin in a green sweater, a dark blue early morning sky outside the window' }],
+      pictures: [{ serial: 'P405', step: 0, alt: 'A woman with black hair tied up under a white baker\'s cap and light brown skin in a white apron, setting a wooden tray of round loaves of bread on a counter in a small bakery, her son right beside her, a boy of about five with short black hair and light brown skin in a green sweater, a dark blue early morning sky outside the window' }],
       script: [
         { say: 'Isidro\'s mom is a baker. She gets up before the sun to bake bread for the town.', show: { kind: 'money', show: 'job.baker' } },
         { say: 'People pay the baker, because baking bread is work they want done. Money you earn by working is called income.', show: { kind: 'money', show: 'paid.baker' } },
@@ -26017,7 +26018,7 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'jar.2+jar.4+jar.6', caption: 'Two coins every week. After three weeks, there are six.',
         another: ['Tape a picture of what you are saving for on the front of the jar. It helps you wait.',
           { text: 'A deposit makes the money in a bank go up, and a withdrawal makes it go down.', visual: { kind: 'money', show: 'bank.into+bank.outof' } }] },
-      pictures: [{ serial: 'P409', step: 2, alt: 'A girl of about five with long wavy black hair and light tan skin in a coral t-shirt, sitting at a kitchen table and holding one coin just above the open top of a big clear glass jar, a few coins at the bottom of the jar, her mom sitting right beside her, a woman with long black hair and light tan skin in a blue blouse' }],
+      pictures: [{ serial: 'P406', step: 2, alt: 'A girl of about five with long wavy black hair and light tan skin in a coral t-shirt, sitting at a kitchen table and holding one coin just above the open top of a big clear glass jar, a few coins at the bottom of the jar, her mom sitting right beside her, a woman with long black hair and light tan skin in a blue blouse' }],
       script: [
         { say: 'Marisela has three coins. What could she do with them? She can spend them now, save them for later, or share them with somebody who needs help.', show: { kind: 'money', show: 'coins.3' } },
         { say: 'Is this spending, saving or sharing? She pays for bread at the store, so this is spending. Spending means using money now.', show: { kind: 'money', show: 'use.spend' } },
@@ -26055,7 +26056,7 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'kid.a.puzzle.ball+kid.b.ball.puzzle', caption: 'Each one has what the other one wants, so they can trade.',
         another: ['If you do not want to trade, say no, thank you. A fair trade is one that both people want.',
           { text: 'A big coin is worth five small coins, so start at five and count on. Five, six, seven!', visual: { kind: 'money', show: 'mix.1.2' } }] },
-      pictures: [{ serial: 'P410', step: 6, alt: 'A small town street with three places to buy things in a row, a wooden farm stand piled with tomatoes, corn and pumpkins, a small bakery store with a striped awning and bread in its window, and an ice cream cart under a pink and white umbrella, one smiling seller at each one, a woman with deep brown skin at the stand, a man with light brown skin in the store doorway and a woman with fair skin at the cart' }],
+      pictures: [{ serial: 'P407', step: 6, alt: 'A small town street with three places to buy things in a row, a wooden farm stand piled with tomatoes, corn and pumpkins, a small bakery store with a striped awning and bread in its window, and an ice cream cart under a pink and white umbrella, one smiling seller at each one, a woman with deep brown skin at the stand, a man with light brown skin in the store doorway and a woman with fair skin at the cart' }],
       script: [
         { say: 'A trade is a swap, giving something to get something in return. One friend gives a puzzle and gets a ball.', show: { kind: 'money', show: 'swap.puzzle.ball' } },
         { say: 'This is Emeric. He has a puzzle in his hands, but he is thinking about a ball, because that is what he wants.', show: { kind: 'money', show: 'kid.a.puzzle.ball' } },
@@ -27083,7 +27084,7 @@ function AGRIK_MODULES() { return [
         { say: 'People eat the seeds of the corn. A cow can eat the whole corn plant, even the leaves and the stem. Farmers grow food for animals too.', show: { kind: 'farm', show: 'food.corn+one.cow' } },
         { say: 'Now you try, with your grown-up. Look at the plants on your plate, like a carrot or an apple. Say which part of a plant each food is, and tell how you know.', show: { kind: 'farm', show: 'food.carrot+food.apple' } },
       ],
-      pictures: [{ serial: 'P384', step: 0, alt: 'A girl of about five with long black braids and deep brown skin in a yellow t-shirt, standing at a kitchen table and holding one carrot with a leafy green top, her dad standing right beside her, a man with short black hair and deep brown skin in a green apron, a big empty blue soup pot, a white bowl of red beans and one ear of yellow corn on the table' }],
+      pictures: [{ serial: 'P382', step: 0, alt: 'A girl of about five with long black braids and deep brown skin in a yellow t-shirt, standing at a kitchen table and holding one carrot with a leafy green top, her dad standing right beside her, a man with short black hair and deep brown skin in a green apron, a big empty blue soup pot, a white bowl of red beans and one ear of yellow corn on the table' }],
     },
     sources: ['Aligned with Texas TEKS Science, Kindergarten, 19 TAC 112.2 (Adopted 2021), 112.2(b)(13)(A) in part (identify the structures of plants, including roots, stems, leaves, flowers, and fruits; this lesson teaches which of them a food is, with flower buds and seeds, and leaves out finding them on a whole plant, which Science teaches), and with the National Agricultural Literacy Outcomes, kindergarten to grade 2, T2.K-2.c (identify examples of feed/food products eaten by animals and people). The part of a plant each food is follows Illinois Extension (Dig It) and the University of Minnesota\'s horticulture textbook.'],
     generators: ['agk-eat-part', 'agk-eat-same', 'agk-eat-where', 'agk-eat-made', 'agk-eat-yesno'],
@@ -27120,7 +27121,7 @@ function AGRIK_MODULES() { return [
         { say: 'After the harvest the field is empty, and the farmer starts the plan over. She digs up the soil again, and she plants new seeds.', show: { kind: 'farm', show: 'job.pick+job.loosen+job.plant' } },
         { say: 'Now you try, with your grown-up. Find a plant that someone takes care of, in a pot, a yard or a park. See if it needs water, and look for weeds beside it. Then decide which job it needs today.', show: { kind: 'farm', show: 'job.water+job.weed' } },
       ],
-      pictures: [{ serial: 'P385', step: 0, alt: 'A boy of about six with short light brown hair and fair skin in a blue jacket, standing at the edge of a farm field and pointing at straight rows of short green corn plants, his aunt standing right beside him, a woman with a long brown ponytail in a tan sun hat and green overalls, two black and white cows eating grass behind a wooden fence on the other side' }],
+      pictures: [{ serial: 'P383', step: 0, alt: 'A boy of about six with short light brown hair and fair skin in a blue jacket, standing at the edge of a farm field and pointing at straight rows of short green corn plants, his aunt standing right beside him, a woman with a long brown ponytail in a tan sun hat and green overalls, two black and white cows eating grass behind a wooden fence on the other side' }],
     },
     sources: ['Aligned with Texas TEKS Science, Kindergarten, 19 TAC 112.2 (Adopted 2021), 112.2(b)(12)(A) in part (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow; this lesson teaches water and space, by what a farmer does about them, and leaves out air, sunlight and nutrients, which Science teaches) and 112.2(b)(13)(C) in part (identify and record the changes from seed, seedling, plant, flower, and fruit in a simple plant life cycle; this lesson teaches flower, small fruit and ripe fruit, and leaves out the earlier changes and recording them), and with the National Agricultural Literacy Outcomes, kindergarten to grade 2, T1.K-2.a (describe how farmers/ranchers use land to grow crops and support livestock), T1.K-2.b in part (describe the importance of soil and water in raising crops and livestock; this lesson teaches it for crops, and leaves out livestock) and T2.K-2.a in part (explain how farmers/ranchers work with the lifecycle of plants and animals (planting/breeding) to harvest a crop; this lesson teaches it for plants, and leaves out animals and breeding).'],
     generators: ['agk-grow-next', 'agk-grow-fix', 'agk-grow-ripe', 'agk-grow-count', 'agk-grow-yesno'],
@@ -27157,7 +27158,7 @@ function AGRIK_MODULES() { return [
         { say: 'And when you are done touching an animal, wash your hands with soap and water right away. Do it before you eat, every time.', show: { kind: 'farm', show: 'job.wash' } },
         { say: 'Now you try, with your grown-up. Find something from a farm animal at home, like milk, an egg or a wool sock. Then tell its story, from the cow, the hen or the sheep to you.', show: { kind: 'farm', show: 'one.cow+one.hen+one.sheep' } },
       ],
-      pictures: [{ serial: 'P386', step: 0, alt: 'A girl of about five with curly red hair and freckled fair skin in a purple jacket, standing a step back from a closed wooden farm gate with both hands at her sides, her grandma standing right beside her, a woman with short gray hair in a red cardigan, a black and white cow, a white sheep and a brown hen standing in the grass behind the gate' }],
+      pictures: [{ serial: 'P384', step: 0, alt: 'A girl of about five with curly red hair and freckled fair skin in a purple jacket, standing a step back from a closed wooden farm gate with both hands at her sides, her grandma standing right beside her, a woman with short gray hair in a red cardigan, a black and white cow, a white sheep and a brown hen standing in the grass behind the gate' }],
     },
     sources: ['Aligned with the National Agricultural Literacy Outcomes, kindergarten to grade 2, T2.K-2.b in part (identify animals involved in agricultural production and their uses (i.e., work, meat, dairy, eggs); this lesson teaches work, dairy, eggs, wool and honey, and leaves out meat) and T3.K-2.b in part (recognize that agriculture provides our most basic necessities: food, fiber (fabric or clothing), energy, and shelter; this lesson teaches food and fiber, and leaves out energy and shelter), and with Texas TEKS Science, Kindergarten, 19 TAC 112.2 (Adopted 2021), 112.2(b)(12)(B) in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches water, food and a safe place to sleep, by what a farmer gives, and leaves out air and space, which Science teaches). The visit lines follow the Centers for Disease Control and Prevention (CDC): "Wash your hands right after touching animals or anything in the areas where they live, roam, or eat," and "Do not let children stand behind animals."'],
     generators: ['agk-give-who', 'agk-give-next', 'agk-care-job', 'agk-visit-next', 'agk-give-yesno'],
@@ -27194,7 +27195,7 @@ function AGRIK_MODULES() { return [
         { say: 'Which picture shows plants that a farmer planted? The corn does, and so do the cabbages and the apple trees, because they stand in straight rows. Which picture shows plants that nobody planted? The flowers and the dandelion came up here and there, wherever a seed fell.', show: { kind: 'farm', show: 'grew.corn+grew.cabbages+grew.orchard+grew.flowers+grew.dandelion' } },
         { say: 'Now you try, with your grown-up. Look at the sky today. If you were the farmer, would you cut the hay, water the plants or mend the tools? Say why.', show: { kind: 'farm', show: 'job.hay+job.water+job.mend' } },
       ],
-      pictures: [{ serial: 'P387', step: 1, alt: 'A boy of about six with short curly black hair and brown skin in an orange sweater, standing in front of a red barn and looking up at the sky, his grandmother standing right beside him, a woman with gray hair in a bun, brown skin and blue overalls, one hand raised to shade her eyes, half the sky clear and pale blue and half of it covered by gray rain clouds' }],
+      pictures: [{ serial: 'P385', step: 1, alt: 'A boy of about six with short curly black hair and brown skin in an orange sweater, standing in front of a red barn and looking up at the sky, his grandmother standing right beside him, a woman with gray hair in a bun, brown skin and blue overalls, one hand raised to shade her eyes, half the sky clear and pale blue and half of it covered by gray rain clouds' }],
     },
     sources: ['Aligned with the National Agricultural Literacy Outcomes, kindergarten to grade 2, T1.K-2.d in part (provide examples of how weather patterns affect plant and animal growth for food; this lesson teaches how one day\'s weather picks a farmer\'s work, and leaves out weather over a season), T2.K-2.f (identify the types of plants and animals found on farms and compare with plants and animals found in wild landscapes), T4.K-2.b in part (recognize and identify examples of simple tools and machines used in agricultural settings; this lesson teaches six farm tools, and leaves out levers, screws, pulleys and gears), T5.K-2.a (discuss what a farmer does), T5.K-2.e (identify the people and careers involved from production to consumption of agricultural products) and T5.K-2.f (trace the sources of agricultural products (plant or animal) used daily), and with Texas TEKS Science, Kindergarten, 19 TAC 112.2 (Adopted 2021), 112.2(b)(12)(A) in part (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow; this lesson teaches water, from the rain or from a farmer, and leaves out the rest) and 112.2(b)(12)(B) in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches water and food, and leaves out air, space and shelter).'],
     generators: ['agk-day-sky', 'agk-day-tool', 'agk-day-road', 'agk-day-wild', 'agk-day-yesno'],

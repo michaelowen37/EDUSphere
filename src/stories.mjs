@@ -16513,6 +16513,9 @@ export const COLOR_PAGES = {
   'find-the-plant-parts': ['D465', 'A tall tomato plant with round tomatoes, star-shaped flowers and big leaves in a garden bed, its roots spreading out in the soil below, a pumpkin on its long vine beside it and an apple tree with a thick trunk behind a picket fence, drawn as an outline to color'],
   'what-is-that-part-for': ['D466', 'A big elephant holding a leafy branch in its curled trunk, an owl gripping a tree limb with its feet, a crab with two open claws on a flat rock, and a frog at the edge of a pond with its long tongue out toward a small round fly, drawn as an outline to color'],
   'a-plant-diary': ['D467', 'Four big round flowerpots in a row on a striped windowsill, a tiny two-leaf seedling in the first, a short leafy bean plant in the second, a taller bean plant with open flowers in the third and a bean plant with long pods in the last, a sun outside the window, drawn as an outline to color'],
+  // Coloring pages of the two new History lessons (pass QT, engineer CE): the globe with a letter and an airplane, and a corner of a town. No people.
+  'find-texas-on-the-globe': ['D507', 'A big round globe on its stand on a table, the shapes of North America, South America and the Atlantic Ocean on it, a toy airplane with stripes beside it, an open envelope and a cup with two pencils, drawn as an outline to color'],
+  'community-city-state-country': ['D508', 'A street corner in a town with a small shop with a striped awning, a tall apartment house with flower pots in its windows, a raised garden bed full of big leafy plants, a watering can, a bench and a big round tree, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

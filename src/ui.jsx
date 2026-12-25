@@ -1968,15 +1968,89 @@ const classPaper = (dk) => <rect x="6" y="6" width="88" height="88" rx="5" fill=
 // The words are lines that spell nothing, as Hold a book's pages are, each line two words with a gap in the middle, all the same length, so
 // only the dot tells where we are: before a line's first word, in the gap at its middle, or past its last word. at is [which line, start,
 // middle or end]; sweep draws the way back instead, from the end of the top line to the start of the next.
-const QR6_DOT_X = { start: 28, middle: 50, end: 72 };
+const QR6_DOT_X = { start: 25, middle: 50, end: 75 };
 function QR6Page({ dk, lines, at = null, sweep = false }) {
   const y = (n) => 10 + (80 * n) / (lines + 1);
   return <g><rect x="16" y="6" width="68" height="88" rx="4" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />
-    {Array.from({ length: lines }, (_, i) => i + 1).map((n) => [[37, 42], [58, 63]].map(([a, b]) => <line key={`${n}-${a}`} x1={a} y1={y(n)} x2={b} y2={y(n)} stroke="#5C6770" strokeWidth="4.5" strokeLinecap="round" />))}
+    {Array.from({ length: lines }, (_, i) => i + 1).map((n) => [[34.5, 41], [59, 65.5]].map(([a, b]) => <line key={`${n}-${a}`} x1={a} y1={y(n)} x2={b} y2={y(n)} stroke="#5C6770" strokeWidth="5" strokeLinecap="round" />))}
     {at && <circle cx={QR6_DOT_X[at[1]]} cy={y(at[0])} r="5.5" fill="#D9473B" />}
-    {sweep && <g><path d={`M72 ${y(1)} Q76 ${y(1) + 10} 66 ${y(1) + 10} H34 Q27 ${y(1) + 10} 27 ${y(2) - 6}`} fill="none" stroke="#C0392B" strokeWidth="3.6" strokeLinecap="round" /><path d={`M20.5 ${y(2) - 7} L27 ${y(2) + 2} L33.5 ${y(2) - 7} Z`} fill="#C0392B" stroke="#C0392B" strokeWidth="1.5" strokeLinejoin="round" /></g>}</g>;
+    {sweep && <g><path d={`M72 ${y(1)} Q78 ${y(1) + 10} 68 ${y(1) + 10} H32 Q25 ${y(1) + 10} 25 ${y(2) - 6}`} fill="none" stroke="#C0392B" strokeWidth="3.6" strokeLinecap="round" /><path d={`M19.5 ${y(2) - 6} L25 ${y(2) + 3} L30.5 ${y(2) - 6} Z`} fill="#C0392B" stroke="#C0392B" strokeWidth="1.5" strokeLinejoin="round" /></g>}</g>;
 }
+// The three books of The parts of a book (pass QR, engineer L6), each drawn four ways by QR6Book: closed from its front, with its title on a
+// gold band and a big picture; closed from its back, its spine now on the other side, a few small lines of words and no title; open at its
+// title page, the title again, large, with two names under it and the inside of the cover beside it; and open at a story page, with a
+// picture and lots of words. The words are lines that spell nothing. The kite is PAGE_THINGS', and the duck and the moon are drawn here.
+const QR6_BOOK_ART = {
+  kite: PAGE_THINGS.kite,
+  duck: <g><path d="M20 58 Q22 82 50 82 Q80 82 84 54 Q70 62 58 56 Z" fill="#F2C14E" stroke="#94741A" strokeWidth="4" strokeLinejoin="round" /><circle cx="42" cy="38" r="17" fill="#F2C14E" stroke="#94741A" strokeWidth="4" /><path d="M26 38 L8 43 L26 48 Z" fill="#E8833A" stroke="#9A4A14" strokeWidth="3" strokeLinejoin="round" /><circle cx="37" cy="34" r="3.6" fill="#24291F" /></g>,
+  moon: <g><rect x="0" y="0" width="100" height="100" rx="8" fill="#24416B" /><path d="M58 16 A35 35 0 1 0 84 66 A28 28 0 0 1 58 16 Z" fill="#F7E3A1" stroke="#C9A94C" strokeWidth="3" strokeLinejoin="round" />{[[74, 28], [84, 46], [20, 18]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.6" fill="#FFFFFF" />)}</g>,
+};
+const QR6_BOOK_COLORS = { kite: ['#3F6FA8', '#2F5580', '#A9C6EA', '#244A75'], duck: ['#2F7F6E', '#23614F', '#9ADBC9', '#184A3E'], moon: ['#8A4F9E', '#6B3A7C', '#DDB5EA', '#4E2760'] };
+const qr6Bars = (rows, w, c = '#5C6770') => rows.map(([a, b, y]) => <line key={`${a}-${y}`} x1={a} y1={y} x2={b} y2={y} stroke={c} strokeWidth={w} strokeLinecap="round" />);
+function QR6Book({ dk, art, part }) {
+  const [fill, spine, edgeDk, edgeLt] = QR6_BOOK_COLORS[art]; const edge = dk ? edgeDk : edgeLt; const paper = dk ? '#C9D3CE' : '#6F7A76';
+  const picture = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k}) translate(-50 -50)`}>{QR6_BOOK_ART[art]}</g>;
+  if (part === 'front') return <g><rect x="18" y="5" width="64" height="90" rx="5" fill={fill} stroke={edge} strokeWidth="3" /><rect x="19.5" y="6.5" width="8" height="87" fill={spine} /><rect x="33" y="12" width="43" height="16" rx="2" fill="#F7D774" />{qr6Bars([[39, 50, 20], [58, 70, 20]], 5, '#3A3F3A')}<rect x="32" y="34" width="45" height="53" rx="3" fill="#EAF4FB" />{picture(54.5, 60.5, 0.42)}</g>;
+  if (part === 'back') return <g><rect x="18" y="5" width="64" height="90" rx="5" fill={fill} stroke={edge} strokeWidth="3" /><rect x="72.5" y="6.5" width="8" height="87" fill={spine} /><rect x="25" y="28" width="41" height="32" rx="2" fill="#FFFDF5" />{qr6Bars([[31, 40, 36], [47, 59, 36], [31, 45, 44], [52, 59, 44], [31, 38, 52], [45, 53, 52]], 2.6)}<rect x="46" y="74" width="20" height="13" fill="#FFFFFF" />{[49, 52, 54.5, 58, 61, 63].map((x) => <line key={x} x1={x} y1="76" x2={x} y2="85" stroke="#24291F" strokeWidth="1.3" />)}</g>;
+  const right = <path d="M50 24 Q72 16 94 22 V80 Q72 74 50 82 Z" fill="#FFFDF5" stroke={paper} strokeWidth="2.6" strokeLinejoin="round" />;
+  if (part === 'title') return <g><path d="M50 24 Q28 16 6 22 V80 Q28 74 50 82 Z" fill={fill} stroke={edge} strokeWidth="3" strokeLinejoin="round" />{right}{qr6Bars([[60, 69, 36], [77, 86, 36]], 5, '#3A3F3A')}{qr6Bars([[64, 71, 58], [76, 83, 58], [65, 72, 67], [77, 82, 67]], 2.4)}</g>;
+  return <g><path d="M50 24 Q28 16 6 22 V80 Q28 74 50 82 Z" fill="#FFFDF5" stroke={paper} strokeWidth="2.6" strokeLinejoin="round" /><rect x="11" y="27" width="34" height="44" rx="2" fill="#EAF4FB" />{picture(28, 49, 0.32)}{right}{qr6Bars([[56, 66, 33], [73, 88, 33], [56, 71, 42], [78, 88, 42], [56, 63, 51], [70, 88, 51], [56, 74, 60], [81, 88, 60], [56, 65, 69], [72, 82, 69]], 2.6)}</g>;
+}
+// The pictures of What a word means (pass QR, engineer L6): each new word's thing, and beside it the same kind of thing without the word (a
+// door open a little and a door shut), drawn alike so that only the word tells them apart. Each outline is light on the dark theme's tiles.
+const qr6Drop = (x, y, k = 1) => <path key={`${x}-${y}`} d={`M${x} ${y - 7 * k} Q${x + 5 * k} ${y} ${x} ${y + 4 * k} Q${x - 5 * k} ${y} ${x} ${y - 7 * k} Z`} fill="#7FC4E6" stroke="#2B6C93" strokeWidth="1.6" strokeLinejoin="round" />;
+// A wooden door in its frame: shut, or open a little, its free edge toward us and the light of the next room in the gap.
+function QR6Door({ dk, gold, gap }) { const edge = dk ? '#E2B97A' : '#6E4A26'; const wood = dk ? '#BC8650' : '#A9743F'; return <g><rect x="22" y="6" width="56" height="88" rx="2" fill={gap ? '#FFE9A8' : wood} stroke={edge} strokeWidth="4" />
+  {gap ? <g><path d="M24 9 L62 4 L62 98 L24 91 Z" fill={wood} stroke={edge} strokeWidth="3" strokeLinejoin="round" /><path d="M31 18 L55 15.5 L55 45 L31 45 Z M31 54 L55 54.5 L55 86 L31 82 Z" fill="none" stroke="#6E4A26" strokeWidth="2" opacity="0.6" /><circle cx="56.5" cy="50" r="3.4" fill={gold} stroke="#8A6A1F" strokeWidth="1.2" /></g>
+    : <g><path d="M32 16 H68 V45 H32 Z M32 54 H68 V85 H32 Z" fill="none" stroke="#6E4A26" strokeWidth="2" opacity="0.6" /><circle cx="71" cy="50" r="3.4" fill={gold} stroke="#8A6A1F" strokeWidth="1.2" /></g>}</g>; }
+// One flower twice: standing tall with its petals out, and with its stem bent over, its head and its petals hanging down.
+function QR6Flower({ dk, droop }) { const green = dk ? '#7CC79A' : '#2F6B4C'; const petal = dk ? '#E98B75' : '#C9503C'; const edge = dk ? '#F6C1B3' : '#7E2A1B';
+  return droop ? <g><path d="M42 94 C42 66 34 30 54 24 Q70 20 72 42" fill="none" stroke={green} strokeWidth="5" strokeLinecap="round" /><path d="M41 74 Q24 74 20 92 Q36 90 41 78 Z M42 62 Q58 64 60 82 Q46 78 42 67 Z" fill={green} />{[-34, -12, 12, 34].map((a) => <ellipse key={a} cx="72" cy="64" rx="6.5" ry="15" fill={petal} stroke={edge} strokeWidth="1.8" transform={`rotate(${a} 72 48)`} />)}<ellipse cx="72" cy="48" rx="10" ry="7" fill="#C9962E" stroke="#7A5A1A" strokeWidth="1.8" /></g>
+    : <g><path d="M50 94 V40" fill="none" stroke={green} strokeWidth="5" strokeLinecap="round" /><path d="M50 78 Q34 76 24 58 Q42 58 50 72 Z M50 70 Q66 68 76 50 Q58 50 50 64 Z" fill={green} />{[0, 60, 120, 180, 240, 300].map((a) => <ellipse key={a} cx="50" cy="13" rx="8" ry="11.5" fill={petal} stroke={edge} strokeWidth="1.8" transform={`rotate(${a} 50 28)`} />)}<circle cx="50" cy="28" r="8.5" fill="#F2C14E" stroke="#94741A" strokeWidth="1.8" /></g>; }
+// A cookie with bites out of its edge, each bite [the middle of it round the edge, how wide], worked out from the circle so no bite is painted over.
+function QR6Cookie({ dk, bites }) { const at = (a, r = 39) => [50 + r * Math.cos(a * Math.PI / 180), 50 + r * Math.sin(a * Math.PI / 180)].map((v) => Math.round(v * 10) / 10).join(' ');
+  const d = bites.map(([m, w], i) => { const next = bites[(i + 1) % bites.length][0] - bites[(i + 1) % bites.length][1] + (i === bites.length - 1 ? 360 : 0); const r = Math.round(39 * Math.sin(w * Math.PI / 180) * 10.6) / 10; return `${i ? '' : `M${at(m - w)} `}A${r} ${r} 0 0 0 ${at(m + w)} A39 39 0 ${next - (m + w) > 180 ? 1 : 0} 1 ${at(next)}`; }).join(' ');
+  return <g><path d={`${d} Z`} fill="#D9A25F" stroke={dk ? '#F3D3A4' : '#7A4B1D'} strokeWidth="3" strokeLinejoin="round" />{[[34, 38], [56, 60], [36, 64], [52, 42], [28, 52], [46, 76]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4.6" fill="#5A3416" />)}</g>; }
+// A pumpkin beside the same small dog, very big or small, so a child sees its size by the dog.
+function QR6Pumpkin({ dk, x, y, k }) { const edge = dk ? '#FFD0A0' : '#8A3F0C'; return <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-3 -29 Q-4 -40 6 -42 L9 -37 Q3 -36 4 -28 Z" fill="#5C8A3A" stroke={dk ? '#BFE0A0' : '#36541F'} strokeWidth={2 / k} /><ellipse cx="0" cy="0" rx="40" ry="30" fill="#E8833A" stroke={edge} strokeWidth={3 / k} />{[13, 27].map((rx) => <ellipse key={rx} cx="0" cy="0" rx={rx} ry="30" fill="none" stroke="#B35A17" strokeWidth={2 / k} />)}</g>; }
+// A picture in a wooden frame, hung on a nail: level, or tipped to one side.
+function QR6Frame({ dk, turn }) { const edge = dk ? '#F0CFA0' : '#5E3D1C'; return <g transform={turn ? 'translate(4 2) scale(0.88)' : undefined}><g transform={`rotate(${turn} 50 14)`}><path d="M24 36 L50 14 L76 36" fill="none" stroke={dk ? '#C9D3CE' : '#5C6770'} strokeWidth="2.4" strokeLinejoin="round" /><rect x="14" y="36" width="72" height="52" rx="2" fill="#B07A43" stroke={edge} strokeWidth="3" /><rect x="22" y="44" width="56" height="36" fill="#CFE7F7" stroke="#5E3D1C" strokeWidth="1.6" /><path d="M23 79 V70 Q36 56 50 68 Q62 58 77 70 V79 Z" fill="#7DB56E" /><circle cx="66" cy="53" r="5" fill="#F2C14E" /></g><circle cx="50" cy="13" r="3.6" fill={dk ? '#C9D3CE' : '#4A5259'} /></g>; }
 const ICON_LOOKS = {
+  // What a word means' pictures (pass QR, engineer L6). The other halves of three pairs are the app's own yarn, boat, nest and dog.
+  'door~gap': ({ dk, gold }) => <QR6Door dk={dk} gold={gold} gap />,
+  'door~shut': ({ dk, gold }) => <QR6Door dk={dk} gold={gold} />,
+  'flower~droop': ({ dk }) => <QR6Flower dk={dk} droop />,
+  'flower~tall': ({ dk }) => <QR6Flower dk={dk} />,
+  // The app's bird up on a fence, and down on the grass.
+  'bird~perch': ({ dk }) => { const wood = dk ? '#C99660' : '#A9743F'; const edge = dk ? '#F0CFA0' : '#5E3D1C'; return <g>{[16, 42, 68].map((x) => <path key={x} d={`M${x} 96 V62 L${x + 8} 54 L${x + 16} 62 V96 Z`} fill={wood} stroke={edge} strokeWidth="2.6" strokeLinejoin="round" />)}<rect x="6" y="70" width="88" height="9" rx="2" fill={wood} stroke={edge} strokeWidth="2.6" /><path d="M47 44 V54 M53 44 V54" stroke={dk ? '#F2C14E' : '#7A5A1A'} strokeWidth="2.6" strokeLinecap="round" />{pp6uiIcon('bird', -2, -14, 0.96)}</g>; },
+  'bird~ground': ({ dk }) => <g><path d="M4 84 Q50 78 96 84 V96 H4 Z" fill="#7DB56E" stroke={dk ? '#BFE0A0' : '#3E6B34'} strokeWidth="2.6" strokeLinejoin="round" /><path d="M14 84 L18 76 L22 83 M78 83 L82 75 L86 83" fill="none" stroke={dk ? '#BFE0A0' : '#3E6B34'} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /><path d="M47 74 V84 M53 74 V84" stroke={dk ? '#F2C14E' : '#7A5A1A'} strokeWidth="2.6" strokeLinecap="round" />{pp6uiIcon('bird', -2, 14, 0.96)}</g>,
+  'cookie~nibble': ({ dk }) => <QR6Cookie dk={dk} bites={[[-68, 8], [-50, 8], [-32, 8], [-14, 8], [4, 8]]} />,
+  'cookie~bite': ({ dk }) => <QR6Cookie dk={dk} bites={[[-32, 38]]} />,
+  // The app's dog soaked through: wet fur in points over his eyes, water running off his ears and a puddle under him.
+  'dog~drenched': ({ dk }) => <g><ellipse cx="50" cy="90" rx="42" ry="7" fill="#7FC4E6" stroke={dk ? '#BFE6F7' : '#2B6C93'} strokeWidth="2.2" />{pp6uiIcon('dog', 9, -8, 0.82)}<path d="M34 20 L38 31 L43 19 L49 32 L55 19 L60 31 L65 20 Q50 10 34 20 Z" fill="#8A5A2E" stroke={dk ? '#D9B48A' : '#5E3A1C'} strokeWidth="1.6" strokeLinejoin="round" />{[[18, 62], [28, 74], [12, 78], [81, 62], [72, 75], [88, 78], [50, 78], [62, 80], [39, 79], [16, 14], [84, 14], [50, 8]].map(([x, y]) => qr6Drop(x, y, 0.95))}</g>,
+  // One long string of yarn looping over and under itself every which way, with no ball left.
+  'yarn~tangle': ({ dk }) => { const d = 'M6 30 C30 4 62 18 48 44 S10 66 26 82 S70 78 60 52 S24 20 44 14 S92 26 82 48 S36 46 34 62 S62 96 78 80 S88 58 66 62 S14 52 14 40 S70 34 74 20 S96 78 94 92'; return <g fill="none" strokeLinecap="round" strokeLinejoin="round"><path d={d} stroke={dk ? '#F0C6E8' : '#5E2A57'} strokeWidth="6.4" /><path d={d} stroke="#B565A7" strokeWidth="3" /></g>; },
+  'pumpkin~giant': ({ dk }) => <g><QR6Pumpkin dk={dk} x={42} y={54} k={0.98} />{pp6uiIcon('dog~sit', 62, 60, 0.38)}</g>,
+  'pumpkin~little': ({ dk }) => <g><QR6Pumpkin dk={dk} x={34} y={87} k={0.32} />{pp6uiIcon('dog~sit', 48, 60, 0.38)}</g>,
+  // Logs side by side on a river, tied together with rope, flat on top.
+  'raft~river': ({ dk }) => { const edge = dk ? '#F0CFA0' : '#5E3D1C'; const wave = dk ? '#8EC5EA' : '#3B78B8'; return <g>{[34, 44, 54, 64].map((y) => <g key={y}><rect x="10" y={y} width="80" height="11" rx="5.5" fill="#B07A43" stroke={edge} strokeWidth="2.4" /><ellipse cx="15.5" cy={y + 5.5} rx="3" ry="4" fill="#E9C793" /></g>)}{[28, 72].map((x) => <path key={x} d={`M${x} 33 V76 M${x + 5} 33 V76`} stroke="#F3E3BE" strokeWidth="3" />)}<path d="M4 84 Q15 78 27 84 T50 84 T73 84 T96 84 M12 93 Q23 87 35 93 T58 93 T81 93" fill="none" stroke={wave} strokeWidth="3.6" strokeLinecap="round" /></g>; },
+  // The ground cut away: grass on top, a hole going down, and a prairie dog at home in the room it dug.
+  'burrow~home': ({ dk }) => <g><rect x="5" y="26" width="90" height="70" rx="4" fill="#A9743F" stroke={dk ? '#F0CFA0' : '#5E3D1C'} strokeWidth="2.6" /><path d="M5 30 V24 Q50 17 95 24 V30 Z" fill="#7DB56E" stroke={dk ? '#BFE0A0' : '#3E6B34'} strokeWidth="2.4" strokeLinejoin="round" /><path d="M17 20 H33 Q33 42 46 50 Q62 46 76 52 Q88 62 82 78 Q70 90 46 86 Q32 82 33 66 Q17 48 17 20 Z" fill="#3E2714" /><path d="M46 84 Q44 58 58 56 Q72 58 70 84 Z" fill="#D9AE74" /><circle cx="50" cy="58" r="3.4" fill="#B98848" /><circle cx="66" cy="58" r="3.4" fill="#B98848" /><circle cx="53.5" cy="64" r="2" fill="#24291F" /><circle cx="62.5" cy="64" r="2" fill="#24291F" /><ellipse cx="58" cy="69" rx="2.6" ry="1.9" fill="#24291F" /><path d="M54 77 L56 81 M62 77 L60 81" stroke="#8A5F2B" strokeWidth="2" strokeLinecap="round" /></g>,
+  'frame~tilt': ({ dk }) => <QR6Frame dk={dk} turn={-15} />,
+  'frame~level': ({ dk }) => <QR6Frame dk={dk} turn={0} />,
+  // The parts of a book's three books, each four ways (pass QR, engineer L6; QR6Book, above).
+  'book~kite-front': ({ dk }) => <QR6Book dk={dk} art="kite" part="front" />,
+  'book~kite-back': ({ dk }) => <QR6Book dk={dk} art="kite" part="back" />,
+  'book~kite-title': ({ dk }) => <QR6Book dk={dk} art="kite" part="title" />,
+  'book~kite-story': ({ dk }) => <QR6Book dk={dk} art="kite" part="story" />,
+  'book~duck-front': ({ dk }) => <QR6Book dk={dk} art="duck" part="front" />,
+  'book~duck-back': ({ dk }) => <QR6Book dk={dk} art="duck" part="back" />,
+  'book~duck-title': ({ dk }) => <QR6Book dk={dk} art="duck" part="title" />,
+  'book~duck-story': ({ dk }) => <QR6Book dk={dk} art="duck" part="story" />,
+  'book~moon-front': ({ dk }) => <QR6Book dk={dk} art="moon" part="front" />,
+  'book~moon-back': ({ dk }) => <QR6Book dk={dk} art="moon" part="back" />,
+  'book~moon-title': ({ dk }) => <QR6Book dk={dk} art="moon" part="title" />,
+  'book~moon-story': ({ dk }) => <QR6Book dk={dk} art="moon" part="story" />,
   // Which way we read's pages (pass QR, engineer L6): where we are on a page, by its dot, and the sweep back to the next line. What each one is
   // asked about, and the answer, is QR6_DOTS in logic.mjs, and the rules test's qr6 block holds the two together.
   'page~two-start-two': ({ dk }) => <QR6Page dk={dk} lines={2} at={[2, 'start']} />,

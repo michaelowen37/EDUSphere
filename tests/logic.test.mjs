@@ -39093,6 +39093,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
 // the card and its caption together. Listed apart, a list that may only shrink: sh-ch-th, whose caption names each pair's anchor
 // word ("Shell, chair, thumb.", pass KU's design: the pair's sound said by a word that starts with it) under "ship chip thin".
 // Planted: the card as it stood, caught; "rab bit" under the same caption, passed.
+// Nine cards at least since pass QS: Washing hands' card of words (between the fingers) went with its rebuild, and its example is a picture now.
 { await (async () => {
   const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']); const gradeOf = new Map(L.COURSES.map((c) => [c.id, c.grade]));
   const ANCHOR_CAPTIONS = ['sh-ch-th example'];
@@ -39108,7 +39109,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const shrunk = ANCHOR_CAPTIONS.filter((k) => !listedNow.includes(k));
   const plant = unsaid({ kind: 'letters', text: 'gar den' }, 'Rab. Bit. Rabbit.'); const fine = unsaid({ kind: 'letters', text: 'rab bit' }, 'Rab. Bit. Rabbit.');
   ok(`every early lesson's example card of lowercase words shows only words its caption says, but ${ANCHOR_CAPTIONS.length} listed card that may only shrink (pass ON; ${cards} cards; "gar den" under "Rab. Bit. Rabbit." planted, caught; "rab bit" passed)`,
-    off.length === 0 && shrunk.length === 0 && cards >= 10 && plant.length === 2 && fine.length === 0, [...off, ...shrunk.map((k) => `${k} says its card's words now: take it off ANCHOR_CAPTIONS`)].slice(0, 6).join(' | '));
+    off.length === 0 && shrunk.length === 0 && cards >= 9 && plant.length === 2 && fine.length === 0, [...off, ...shrunk.map((k) => `${k} says its card's words now: take it off ANCHOR_CAPTIONS`)].slice(0, 6).join(' | '));
 })(); }
 // The smallest number is never called the biggest (pass ON's second fix round; the accuracy read A2 found g6-order-negatives'
 // reason saying "the biggest negative comes first" for the smallest number, which is the one farthest below zero). No question

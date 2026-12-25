@@ -15931,6 +15931,8 @@ export const COLOR_PAGES = {
   'count-to-100': ['D442', 'A girl standing on a school rug beside a big wall chart of empty squares, a shelf with three books and a plant in a pot on the other side of her, drawn as an outline to color'],
   // Heavier and holds more's coloring page (pass QQ, engineer KC8): a balance with a rock and a feather, a tall vase and a short tub, and a bucket.
   'heavier-and-holds-more': ['D443', 'A classroom table with a two-pan balance, a big round rock in the low pan and one feather in the high pan, a tall thin vase and a short wide tub beside it, a bucket with a handle on the floor, a window with a striped curtain and a shelf of plain boxes behind'],
+  // Moving every day's coloring page (pass QS, engineer H2): things to move with. No people.
+  'moving-every-day': ['D495', 'A big striped ball, a jump rope with two handles in a loop on the grass, a small bicycle with a bell and a helmet hanging on it, and a climbing frame with five bars beside a tree, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -23448,55 +23448,143 @@ function HEALTHK_MODULES() { return [
     id: 'sleep-k',
     order: 3,
     title: 'Sleep',
-    tagline: 'When your body grows',
+    tagline: 'A night in boxes, and the morning after it',
     requires: ['brushing-teeth'],
     lesson: {
-      // Full standard (pass KB): a spoken script of its own; what sleep does, how much, the bedtime steps, what keeps a body
-      // awake, and daily play, the other habit TEKS K.7B names.
-      paragraphs: ['Sleep is when your body grows and rests, and your brain sorts out what you learned today. Kids your age need about ten to twelve hours of sleep each night.', 'Without enough sleep you feel grumpy and forget things. A tired brain drops things, and a rested one remembers.', 'The same quiet steps each night tell your body it is time, like a bath, a book, then bed. Bright screens and big snacks keep your body awake, and moving and playing every day helps you sleep well.'],
-      keyIdea: 'About ten to twelve hours of sleep, with the same quiet steps each night.',
-      example: { kind: 'flow', steps: ['bath', 'book', 'bed', 'sleep'], caption: 'The same steps each night, and your body knows what comes next.',
-        another: ['Your brain is like a desk. All day, papers pile up, and at night, while you sleep, your brain files them away. Skip the sleep and the desk is a mess in the morning.',
-          { text: 'A phone charges overnight, and so do you. Wake up at fifty percent and the whole day runs slow.', visual: { kind: 'letters', text: 'charge to 100' } },
-          'Grumpy in the morning is often a body that did not get enough sleep.'] },
+      // Rebuilt in pass QS (engineer H2, from reader KRC's draft, better where it could be). In plain terms: a night is drawn as twelve boxes, one an
+      // hour, with a moon in each hour asleep, so a child counts the sleep instead of taking a number on trust, tells the morning from the
+      // night and the night from the morning, reads a bedtime in order, and sorts what helps a body sleep from what wakes it up. Ten to
+      // twelve hours sits inside what the American Academy of Sleep Medicine says for both of a kindergartner's ages (ten to thirteen at
+      // three to five, naps counted, and nine to twelve at six to twelve). Rosalba is new to the app. Every answer is read from the QSH2 block.
+      paragraphs: ['While you sleep, your body rests and grows, and your brain sorts out what you learned today. A child your age needs about ten to twelve hours of sleep every night.',
+        'After a long night you wake up full of energy. After a short one you feel tired and grumpy, and it is hard to remember things, so a morning can tell you about the night before it.',
+        'A bedtime routine is the same quiet steps, in the same order, every night. Your family\'s steps may be different from another family\'s, and that is fine.',
+        'A dark room, a bath and a quiet story help a body get ready for sleep. A tablet, a TV and a loud drum wake it up, so turn screens off an hour before bed.'],
+      keyIdea: 'You need about ten to twelve hours of sleep every night. The same quiet steps help, and the morning shows how the night went.',
+      example: { kind: 'well', show: 'night.11', caption: 'Eleven moon boxes are eleven hours asleep, and that is enough.' },
+      // P370 paints Rosalba asleep, on the first line (docs/ART-REQUESTS.md). Until it is painted, the line's drawing shows.
+      pictures: [{ serial: 'P370', step: 0, alt: 'A girl of about five with short auburn curls and light brown skin in mint-green pajamas, asleep on her side in a small wooden bed under a purple quilt, a dark blue window with a thin moon behind her' }],
       script: [
-        { say: 'Sleep is when your body grows and rests, and your brain sorts out what you learned today.', show: null },
-        { say: 'Kids your age need about ten to twelve hours of sleep each night.', show: null },
-        { say: 'Without enough sleep, you feel grumpy and forget things. A rested brain remembers.', show: null },
-        { say: 'The same quiet steps every night tell your body it is time to sleep, like a bath, a book, then bed.', show: { kind: 'flow', steps: ['bath', 'book', 'bed', 'sleep'] } },
-        { say: 'Bright screens and big snacks keep your body awake, so put them away before bed.', show: null },
-        { say: 'Moving and playing every day helps you sleep well too.', show: null },
+        { say: 'Rosalba is asleep in her bed. She looks still, but her body is busy! While she sleeps, her body rests and grows, and her brain sorts out what she learned today.', show: { kind: 'well', show: 'rosalba.sleep' } },
+        { say: 'Here is Rosalba\'s night. Each box is one hour, and a box with a moon is an hour asleep. Count the moon boxes with me, and you get eleven hours.', show: { kind: 'well', show: 'night.11' } },
+        { say: 'A child your age needs about ten to twelve hours of sleep every night. That is more than a grown-up needs, because you are still growing.', show: { kind: 'well', show: 'night.12' } },
+        // The night kind, its four ways.
+        { say: 'Which night has enough sleep? The one with ten moon boxes, ten whole hours of rest. Which night is too short? The one with only six hours asleep, where the lamp stayed on and on.', show: { kind: 'well', show: 'night.10+night.6' } },
+        { say: 'Which night has the most sleep? The one where all twelve boxes have a moon. Which night has the least sleep? The one with five, because it has the fewest moon boxes of the three.', show: { kind: 'well', show: 'night.5+night.12+night.8' } },
+        { say: 'After a long night, Rosalba is wide awake and full of energy. It is easier for her to listen, to learn and to be kind.', show: { kind: 'well', show: 'rosalba.rested' } },
+        { say: 'After a short night, she is tired and grumpy, and it is hard for her to remember things.', show: { kind: 'well', show: 'rosalba.tired' } },
+        // The morning kind, both ways.
+        { say: 'Rosalba slept only six hours. Which picture shows her in the morning? The one where she is tired. Eleven hours would give her the wide awake one.', show: { kind: 'well', show: 'night.6+rosalba.tired+rosalba.rested' } },
+        { say: 'So a morning can tell you about a night! Rosalba yawns and rubs her eyes. Which night fits this morning? The short one, with only five hours asleep.', show: { kind: 'well', show: 'rosalba.tired+night.5+night.11' } },
+        // The order kind, both ways.
+        { say: 'A bedtime routine helps sleep come. That means the same quiet steps, in the same order, every night. Rosalba has a bath, puts on pajamas, brushes her teeth and hears a story.', show: { kind: 'well', show: 'step.bath+step.pajamas+step.teeth+step.story' } },
+        { say: 'Which step comes right after the bath? The pajamas. Which step comes right before the story? Brushing teeth.', show: { kind: 'well', show: 'step.bath+step.pajamas+step.teeth+step.story' } },
+        { say: 'Your family\'s steps may be different, and that is fine. Some families put toys away first, some sing a song, and almost everybody ends with lights out.', show: { kind: 'well', show: 'step.toys+step.song+step.lights' } },
+        // The help kind, both ways.
+        { say: 'Which one helps a body get ready for sleep? The dark room does, because it tells your body that it is night. A small night light is fine, and a quiet story helps, too.', show: { kind: 'well', show: 'dark+step.story' } },
+        { say: 'Which one wakes a body up? The tablet does, because its bright light and its games keep a brain busy. So does the TV. Turn screens off an hour before bed.', show: { kind: 'well', show: 'tablet+tv' } },
+        { say: 'A loud drum and a game of chase wake a body up, too, so they are for the day. Moving in the day even helps you sleep at night!', show: { kind: 'well', show: 'drum+chase' } },
+        { say: 'Go to bed at about the same time every night, and your body learns when to feel sleepy. Some nights, sleep takes a while to come. Rest, breathe slowly, and tell a grown-up if you feel scared or sick.', show: { kind: 'well', show: 'rosalba.sleep' } },
+        { say: 'Now you try, with your grown-up. Do you have a bath, pajamas or a story? Say all of your own bedtime steps in order, from the very first one to lights out, and then count how many hours you slept last night.', show: { kind: 'well', show: 'step.bath+step.pajamas+step.story' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.7B (identify habits that help individuals stay healthy such as getting the proper amount of sleep and daily physical activity), NHES 1.2.1 (identify that healthy behaviors impact personal health), and American Academy of Sleep Medicine guidance for children.'],
-    generators: ['hk-sleep', 'hk-sleep', 'hk-sleep', 'hk-sleep', 'hk-sleep'],
+    sources: ['Aligned with Texas TEKS for Health Education, Kindergarten (19 TAC §115.12, Adopted 2020), K.7B (identify habits that help individuals stay healthy such as getting the proper amount of sleep and daily physical activity), in part, since this lesson teaches the proper amount of sleep and Moving every day teaches daily physical activity, and with the National Health Education Standards, third edition (SHAPE America, 2024), 1.2.4 (Describe health-promoting behaviors.), in part, since the child picks the behaviors that help sleep and tells them to a grown-up, which the app cannot hear. The hours follow the American Academy of Sleep Medicine, the routine and the hour without screens follow the American Academy of Pediatrics (healthychildren.org, Healthy Sleep Habits, updated August 7, 2026), and growing during sleep follows the National Heart, Lung, and Blood Institute.'],
+    generators: ['hk-sleep-night', 'hk-sleep-morning', 'hk-sleep-order', 'hk-sleep-help', 'hk-sleep-yesno'],
+  },
+  {
+    id: 'moving-every-day',
+    order: 12,
+    title: 'Moving every day',
+    tagline: 'Little pieces of moving add up',
+    requires: [],
+    lesson: {
+      // New in pass QS (engineer H2; reader KRC's H-E: TEKS K.7B names daily physical activity beside sleep, and Sleep gave it one line). In plain
+      // terms: pre-K felt a heart beat fast; here a day is drawn in four pieces, each moving or sitting still, and the child adds the moving pieces
+      // up, fills an empty one, finds which moves work arms and which work legs, and finds a move for a rainy day. The facts are the CDC's
+      // (Child Activity, updated December 4, 2025; Health Benefits of Physical Activity for Children, March 10, 2026): active through the day at three
+      // to five, an hour or more a day from six, and stronger muscles and bones. Sitting is never called bad, nobody's size is named, no question
+      // asks what the child's own body can do, and a friend moves in her wheelchair. Dashiell is new to the app.
+      paragraphs: ['Every body needs to move every day. If you are five, move lots of times, from morning to night. When you are six, you need an hour or more of moving every day.',
+        'You do not have to do it all at once. Little pieces of moving add up, a run in the morning, a dance after lunch and a game of ball before supper.',
+        'Moving makes a body strong. Your heart is a muscle, and it gets stronger when you run and dance. Climbing and pulling help your muscles, and jumping helps your bones.',
+        'Some moves work your arms the most and some work your legs. On a rainy day there are moves for inside, so a rainy day does not have to be a sitting day.'],
+      keyIdea: 'Move every day. Little pieces of moving add up, and different moves make different parts of you strong.',
+      example: { kind: 'well', show: 'day.run.read.dance.kick', caption: 'Four pieces of a day. Three of them are moving.' },
+      pictures: [{ serial: 'P371', step: 0, alt: 'A boy of about five with a round puff of black hair and deep brown skin in a turquoise t-shirt and gray shorts, running across a grassy park with both arms bent, a wide path and two trees behind him' }],
+      script: [
+        { say: 'Dashiell runs all the way across the park. His heart beats fast, he breathes hard, and he feels warm. That is what moving a lot feels like!', show: { kind: 'well', show: 'dashiell.run' } },
+        { say: 'Every body needs to move every day. If you are five, jump, dance and play lots of times, from morning to night. When you are six, you need an hour or more of moving every day.', show: { kind: 'well', show: 'dashiell.jump+dashiell.dance' } },
+        { say: 'You do not have to do it all at once! Here is Dashiell\'s day in four pieces. He runs, he reads a book, he dances and he kicks a ball, so three of the pieces are moving.', show: { kind: 'well', show: 'day.run.read.dance.kick' } },
+        // The day kind, both ways.
+        { say: 'Little pieces add up. Which day has more moving in it? The one where Dashiell runs, jumps and kicks a ball, because that makes three moving pieces. Which day has less moving in it? The other one.', show: { kind: 'well', show: 'day.run.tv.jump.kick+day.read.dance.tablet.tv' } },
+        { say: 'Reading a book, looking at a tablet and watching TV are sitting still. A rest with a book feels good. But a body that sits still all day misses its moving.', show: { kind: 'well', show: 'dashiell.read+dashiell.tablet+dashiell.tv' } },
+        // The add kind, both ways.
+        { say: 'One piece of this day is empty. Which one adds more moving? Jumping does! Which one gives his body a rest? Reading a book does, because he sits still, and his legs can rest after all that running and climbing.', show: { kind: 'well', show: 'day.run.gap.climb.tv+dashiell.jump+dashiell.read' } },
+        { say: 'Moving makes a body strong. Your heart is a muscle, and it gets stronger when you run, dance or ride a bike.', show: { kind: 'well', show: 'heart+dashiell.run+dashiell.bike' } },
+        { say: 'Your arms, your legs and your back have muscles, too. They get stronger when you climb, push and pull.', show: { kind: 'well', show: 'muscle+dashiell.climb' } },
+        { say: 'Even your bones get stronger! Each time Dashiell jumps and lands, his bones feel a push, and that helps them grow strong.', show: { kind: 'well', show: 'bone+dashiell.jump' } },
+        // The work kind, both ways.
+        { say: 'Some moves work your arms the most. Dashiell hangs from a bar, he pulls a rope, and his friend rolls her wheelchair fast. Arms do the hard part each time.', show: { kind: 'well', show: 'dashiell.hang+dashiell.pull+pal.roll' } },
+        { say: 'Other moves work your legs the most, like running, jumping and kicking a ball.', show: { kind: 'well', show: 'dashiell.run+dashiell.jump+dashiell.kick' } },
+        { say: 'Which move works arms the most? Pulling the rope does, hand over hand. Which move works legs the most? Kicking the ball does, because one leg swings hard and the other one holds you up. Do some of both, and all your muscles get a turn!', show: { kind: 'well', show: 'dashiell.pull+dashiell.kick' } },
+        // The where kind, both ways.
+        { say: 'It is raining hard, so Dashiell stays inside. Which move can he do now? He can dance, stretch up tall or hop like a frog! A rainy day does not have to be a sitting day.', show: { kind: 'well', show: 'dashiell.dance+dashiell.stretch+dashiell.hop' } },
+        { say: 'Which move waits for another day? Riding a bike does, because it needs a path outside. Climbing at the playground waits, and so does kicking a ball in the park.', show: { kind: 'well', show: 'dashiell.bike+dashiell.climb+dashiell.kick' } },
+        { say: 'Each body moves in its own way. His friend dances in her wheelchair, with her arms up high, and her heart beats fast, too.', show: { kind: 'well', show: 'pal.dance' } },
+        { say: 'After a lot of moving, drink some water and rest. Dashiell sits down with a book, and his heart slows down again.', show: { kind: 'well', show: 'water+dashiell.read' } },
+        { say: 'Now you try, with your grown-up. Think about today. When did you move, and when did you sit still? Then pick one more moving piece, like a dance, and do it together!', show: { kind: 'well', show: 'dashiell.dance' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Kindergarten (19 TAC §115.12, Adopted 2020), K.7B (identify habits that help individuals stay healthy such as getting the proper amount of sleep and daily physical activity), in part, since this lesson teaches daily physical activity and Sleep teaches the proper amount of sleep, and with the National Health Education Standards, third edition (SHAPE America, 2024), 1.2.4 (Describe health-promoting behaviors.), in part, since the child picks the behaviors that keep a body moving and tells them to a grown-up, which the app cannot hear. How much to move, and what moving does for a heart, muscles and bones, follow the CDC and the Physical Activity Guidelines for Americans, 2nd edition.'],
+    generators: ['hk-move-day', 'hk-move-add', 'hk-move-work', 'hk-move-where', 'hk-move-yesno'],
   },
   {
     id: 'my-plate',
     order: 4,
     title: 'My plate',
-    tagline: 'Half fruits and vegetables',
+    tagline: 'Five food groups, and a snack that fills a gap',
     requires: ['sleep-k'],
     lesson: {
-      // Full standard (pass KB): a spoken script of its own; the body is mostly water (TEKS K.6A), the foods that help it grow,
-      // fruits and vegetables, dairy and protein, which K.6C requires by name (dairy was never named), and healthy snacks (K.6D).
-      paragraphs: ['Your body is mostly water, so drink water every day. Water is the best drink, and milk is good too.', 'Fill half your plate with fruits and vegetables, like an apple, a carrot, peas or broccoli. Different colors bring different good things your body needs, so eat a rainbow.', 'Foods that help your body grow are fruits and vegetables, dairy like milk, yogurt and cheese, and protein like eggs, beans and chicken. Grains like bread and rice give you energy.', 'A healthy snack is an apple or a carrot. Sweets and soda are mostly sugar, so they are for sometimes, not every day.'],
-      keyIdea: 'Fill half your plate with fruits and vegetables, eat dairy and protein to grow, and drink water.',
-      example: { kind: 'bar', parts: 4, shaded: 2, caption: 'A plate in four parts, two for fruits and vegetables, one for grains and one for protein.',
-        another: ['Think of a rainbow on the plate. Red tomatoes, orange carrots, green peas, purple grapes. Each color brings something different.',
-          { text: 'A plate is like a pizza cut in four, two slices of vegetables and fruit, one of grains and one of protein. Same idea, every meal.', visual: { kind: 'bar', parts: 4, shaded: 2 } },
-          'Sweets are for sometimes, not for every day. Water is for every day.'] },
+      // Rebuilt in pass QS (engineer H2, from reader KRC's draft). In plain terms: pre-K gave each food one big job; here a child looks at a whole
+      // plate for its five groups, finds the one it is missing, and picks the food or the snack that fills the gap. The old line, half the plate, is
+      // gone: the government's Dietary Guidelines for Americans, 2025 to 2030, came with a new picture and no plate cut in parts, so the lesson says
+      // to eat a lot of vegetables and fruits in many colors, which the old guidance and the new both say. Those guidelines name the five groups.
+      // No food is called good or bad: some are for any day and some are sometimes foods. No family's food, no diet and no body is judged. Emeric is
+      // new to the app. Beans are named as a protein food and never asked beside a vegetable.
+      paragraphs: ['Food gives your body what it needs to grow, play and think. There are five food groups, vegetables, fruits, grains, protein and dairy, and no one food can do it all.',
+        'Eat a lot of vegetables and fruits, in many colors. Bread, rice and tortillas are grains, and they give you energy. Protein foods, like chicken, fish, eggs and beans, help you grow, and so does dairy, like milk, yogurt and cheese.',
+        'A plate does not need all five groups at every meal. A snack can fill the gap later in the day. Cookies, candy, chips and soda have a lot of sugar or salt, so they are sometimes foods.',
+        'Your body is mostly water. You lose some all day, when you sweat, when you breathe and when you go to the bathroom, so drink water every day to put it back.'],
+      keyIdea: 'Look for five food groups, vegetables, fruits, grains, protein and dairy. A snack can fill a gap, and your body needs water every day.',
+      example: { kind: 'well', show: 'plate.broccoli.apple.rice.chicken.cheese', caption: 'All five groups on one plate.' },
+      pictures: [{ serial: 'P372', step: 0, alt: 'A boy of about five with straight dark blond hair and light skin in a rust-orange sweater, standing at a kitchen counter and putting a red apple beside rice and broccoli on a round plate, his aunt right beside him, a woman with a long dark blond ponytail in a gray blouse, holding a pitcher of water' }],
       script: [
-        { say: 'Your body is mostly water, so drink water every day, a cup at a time.', show: { kind: 'icon', name: 'cup' } },
-        { say: 'Fill half your plate with fruits and vegetables, like an apple, a carrot, peas or broccoli.', show: { kind: 'bar', parts: 4, shaded: 2 } },
-        { say: 'Different colors bring different good things your body needs, so eat a rainbow.', show: null },
-        { say: 'Foods that help your body grow are fruits and vegetables, dairy like milk, yogurt and cheese, and protein like eggs, beans and chicken.', show: null },
-        { say: 'Grains like bread and rice give you energy too.', show: null },
-        { say: 'A healthy snack is an apple or a carrot. Sweets and soda are for sometimes, not every day.', show: null },
+        { say: 'Emeric and his aunt put lunch on a plate. Food gives your body what it needs to grow, play and think, and no one food can do it all.', show: { kind: 'well', show: 'plate.broccoli.apple.rice.egg' } },
+        { say: 'So we look for five food groups. The first one is vegetables, like a carrot, broccoli and green beans.', show: { kind: 'well', show: 'carrot+broccoli+greenbeans' } },
+        { say: 'The next group is fruits, like an apple, a banana and an orange. Eat a lot of vegetables and fruits, and pick many colors, because each color brings something your body can use.', show: { kind: 'well', show: 'apple+banana+orange' } },
+        { say: 'Grains are the third group. Bread, rice and a tortilla are grains, and they give you energy to run and play.', show: { kind: 'well', show: 'bread+rice+tortilla' } },
+        { say: 'The fourth group is protein. Chicken, fish, an egg and beans are protein foods, and they help your body grow and build muscles.', show: { kind: 'well', show: 'chicken+fish+egg+beans' } },
+        { say: 'The last group is dairy. Milk, yogurt and cheese are dairy foods, and they help your body build strong bones and teeth. Some children drink soy milk instead.', show: { kind: 'well', show: 'milk+yogurt+cheese' } },
+        // The group kind, both ways.
+        { say: 'Which one is a dairy food? The cheese, because it is made from milk. Which one is a protein food? The fish, because protein foods help you grow and build muscles. And which one is a grain? The bread.', show: { kind: 'well', show: 'cheese+fish+bread' } },
+        { say: 'Which one is a vegetable? The carrot, crunchy and orange from top to tip. Which one is a fruit? The apple is, and so is the banana next to it. So two of these are fruits. Which one is not? The carrot, because a carrot is a vegetable.', show: { kind: 'well', show: 'apple+carrot+banana' } },
+        // The all kind, both ways.
+        { say: 'Look for the groups on this plate. Broccoli, an apple, rice, chicken and cheese. Does this plate have all five groups? Yes! Is a group missing from this plate? No!', show: { kind: 'well', show: 'plate.broccoli.apple.rice.chicken.cheese' } },
+        // The gap kind.
+        { say: 'This plate has a carrot, a banana, bread and fish. A group is missing. Which food adds the missing group? The yogurt does, because nothing on the plate is dairy yet.', show: { kind: 'well', show: 'plate.carrot.banana.bread.fish+yogurt' } },
+        { say: 'You do not need all five groups at every meal. Some foods make some children sick, and families eat in many ways, so a grown-up helps you choose. A plate of rice, beans and an orange has three groups already!', show: { kind: 'well', show: 'plate.rice.beans.orange' } },
+        // The snack kind, both ways.
+        { say: 'A snack is a little food between meals, and it can fill a gap. Which one helps a body grow? The yogurt does, because it is dairy. An apple would help, too, but a cookie does little to help you grow.', show: { kind: 'well', show: 'yogurt+cookie+apple' } },
+        { say: 'Which one is a sometimes food? The candy is, and so are a cookie, chips and soda. They taste good, but they have a lot of sugar or salt and do little to help you grow. So they are for some days, and not for every day.', show: { kind: 'well', show: 'cookie+candy+chips+soda' } },
+        // The water kind, its three ways.
+        { say: 'Now for water! Which picture shows how much of a body is water? This one, because your body is mostly water. More than half of you is water, and the rest is bones, muscles and more.', show: { kind: 'well', show: 'body.stand.most' } },
+        { say: 'You lose water when you sweat, when you breathe and when you go to the bathroom. Which one is losing the most water? Emeric is, when he runs on a hot day and the sweat drips off him! Which one is losing the least water? The one with the book.', show: { kind: 'well', show: 'emeric.run+emeric.read' } },
+        { say: 'So drink water every day, to put back what you lost. Water is the best drink when you are thirsty, and milk is a good one, too.', show: { kind: 'well', show: 'water+milk' } },
+        { say: 'Now you try, with your grown-up. Look at your next plate. Which food groups are on it, and which one is missing? Then pick a snack, like a banana, that fills the gap.', show: { kind: 'well', show: 'plate.bread.egg.milk+banana' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.6A (demonstrate an understanding that the human body is composed mostly of water and explain the importance of drinking water daily), K.6C (identify types of foods that help the body grow, including fruits and vegetables, dairy, and protein) and K.6D (identify healthy and unhealthy snack choices), NHES 7.2.1 in part (demonstrate healthy practices and behaviors to maintain or improve personal health; this lesson teaches drinking water, filling half a plate with fruits and vegetables and choosing healthy snacks, and leaves out demonstrating them), and USDA MyPlate guidance.'],
-    generators: ['hk-plate', 'hk-plate', 'hk-plate', 'hk-plate', 'hk-plate'],
+    sources: ['Aligned with Texas TEKS for Health Education, Kindergarten (19 TAC §115.12, Adopted 2020), K.6A (demonstrate an understanding that the human body is composed mostly of water and explain the importance of drinking water daily), in part, since the lesson teaches both and the child explains them to a grown-up, which the app cannot hear, K.6C (identify types of foods that help the body grow, including fruits and vegetables, dairy, and protein) and K.6D (identify healthy and unhealthy snack choices), where the lesson says a snack that helps a body grow and a sometimes food, and with the National Health Education Standards, third edition (SHAPE America, 2024), 7.2.1 (Identify practices and behaviors that support health and well-being of self and others.), in part, since the lesson teaches eating from five food groups and drinking water, which support the child\'s own health, and leaves out the health of others. The five food groups, many colors of vegetables and fruits, and water as the drink to choose follow the Dietary Guidelines for Americans, 2025 to 2030 (USDA and HHS), how much of a body is water follows the U.S. Geological Survey, and water and milk as the drinks for children follow the American Academy of Pediatrics.'],
+    generators: ['hk-plate-group', 'hk-plate-gap', 'hk-plate-all', 'hk-plate-snack', 'hk-plate-water'],
   },
   {
     id: 'health-helpers',
@@ -36123,31 +36211,6 @@ Object.assign(GENERATORS, {
       ['What likes to live on teeth that are not brushed?', ['germs that make holes', 'butterflies', 'nothing'], 'germs that make holes', 'Germs eat the sugar left on teeth and make tiny holes called cavities. Brushing sweeps them away.'],
       ['How much toothpaste should you use?', ['a dab the size of a pea', 'the whole tube', 'none at all'], 'a dab the size of a pea', 'A dab of fluoride toothpaste the size of a pea is enough to clean every tooth.'],
       ['Which sides of each tooth should you brush?', ['the front, the back and the chewing side', 'only the front', 'only the tongue'], 'the front, the back and the chewing side', 'Brush the front, the back and the chewing side of every tooth, because germs hide on every side.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'hk-sleep': (rng) => {
-    // Full standard (pass KB): explanations say why; daily play joins from the lesson (TEKS K.7B).
-    const Q = [['What is a good last step before sleep?', ['a story in bed', 'a video game', 'a big dinner'], 'a story in bed', 'A quiet story in bed tells your body it is time to sleep. A video game or a big dinner keeps it awake.'],
-      ['Sleep is when your body does what?', ['grows', 'shrinks', 'nothing'], 'grows', 'Your body grows and rests while you sleep, and your brain sorts out what you learned.'],
-      ['About how many hours of sleep do kids your age need each night?', ['ten to twelve', 'two', 'twenty'], 'ten to twelve', 'Kids your age need about ten to twelve hours of sleep each night.'],
-      ['What happens when you do not sleep enough?', ['you feel grumpy and forget things', 'you get taller', 'nothing'], 'you feel grumpy and forget things', 'Without enough sleep you feel grumpy and forget things. A rested brain remembers.'],
-      ['What helps you fall asleep?', ['the same quiet routine each night', 'a bright screen', 'a big snack'], 'the same quiet routine each night', 'The same quiet steps each night, like a bath, a book, then bed, tell your body it is time to sleep.'],
-      ['Besides a bedtime routine, what helps you sleep well?', ['moving and playing every day', 'a bright screen in bed', 'a big snack at bedtime'], 'moving and playing every day', 'Moving and playing every day helps your body sleep well at night.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'hk-plate': (rng) => {
-    // Full standard (pass KB): explanations say why; dairy, a healthy snack and the body being mostly water join from the lesson
-    // (TEKS K.6A, K.6C, K.6D).
-    const Q = [['Which is a fruit?', ['an apple', 'a cookie', 'bread'], 'an apple', 'An apple is a fruit. Fruits grow on plants, and many have seeds inside, like apples, grapes and berries.'],
-      ['When should we have sweets?', ['sometimes', 'at every meal', 'all day long'], 'sometimes', 'Sweets are for sometimes, not every day, because they are mostly sugar.'],
-      ['Which should fill half your plate?', ['fruits and vegetables', 'candy', 'nothing'], 'fruits and vegetables', 'Fruits and vegetables fill half your plate, with grains and protein in the other half.'],
-      ['Which is a vegetable?', ['a carrot', 'a cookie', 'a cracker'], 'a carrot', 'A carrot is a vegetable. Carrots, peas, broccoli and spinach are parts of plants we eat.'],
-      ['What should you drink most?', ['water', 'soda', 'juice all day'], 'water', 'Drink water most of the time, because your body is mostly water. Milk is good too, and soda is mostly sugar.'],
-      ['Which food is dairy?', ['yogurt', 'an apple', 'rice'], 'yogurt', 'Yogurt is dairy, like milk and cheese. Dairy is one of the foods that help your body grow.'],
-      ['Which is a healthy snack?', ['an apple', 'a candy bar', 'a can of soda'], 'an apple', 'An apple is a healthy snack. Candy and soda are mostly sugar, so they are for sometimes.'],
-      ['Your body is mostly made of what?', ['water', 'sugar', 'sand'], 'water', 'Your body is mostly water, so you need to drink water every day.']];
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
@@ -51759,6 +51822,178 @@ Object.assign(GENERATORS, {
   'p4-moves-tune': (rng) => pp5Tune(rng), 'p4-moves-thing': (rng) => pp5Thing(rng), 'p4-moves-dancer': (rng) => pp5Dancer(rng), 'p4-moves-both': (rng) => pp5Both(rng), 'p4-moves-yesno': (rng) => pp5YesNo(rng, pp5Set4(rng), ['tune', 'thing', 'dancer', 'both']),
 });
 
+// ---- Sleep, moving every day and food for kindergarten (pass QS, engineer H2: Sleep, Moving every day and My plate). In plain terms: every
+// picture those lessons and their questions show is a token this block reads and names, and the screen (QSH2Well, kind well, in src/ui.jsx)
+// only draws it. Pre-K taught what a tired body feels, the big job of each food and a heart that beats fast. Here a child reads a night in
+// boxes, one box an hour, and works out the morning from the night and the night from the morning; adds up the moving pieces of a day; and
+// looks for the food group a plate is missing. No food and no body is called good or bad. The tokens:
+//   night.11                          a night of twelve hours in boxes, a moon for each hour asleep and a lamp for each hour awake
+//   step.bath, dark, tablet, drum     a step of a bedtime, and what helps a body sleep or wakes it up
+//   rosalba.tired, dashiell.run       somebody sleeping, waking, moving or sitting
+//   day.run.read.dance.gap            a day in four pieces, gap for the empty one
+//   apple, plate.rice.egg.carrot      a food, or a plate with three to five foods on it
+//   body.stand.most                   a body with water in it, up to its knees (low), past its middle (most) or to the top (full)
+//   heart, muscle, bone               the parts that moving makes strong
+const qsh2Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const qsh2T = (t) => `well:${t}`; const qsh2Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const qsh2List = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const QSH2_COUNT = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+// The steps of a bedtime, in an order a family could do them. A routine is any four of them in this order.
+export const QSH2_STEP = { toys: 'putting toys away', bath: 'the bath', pajamas: 'the pajamas', teeth: 'brushing teeth', story: 'the story', song: 'the song', lights: 'lights out' };
+// What helps a body get ready for sleep, and what wakes it up, each with its reason (the American Academy of Pediatrics' and the American
+// Academy of Sleep Medicine's advice: a quiet routine, a dark room, and screens off an hour before bed).
+export const QSH2_CALM = { 'step.story': ['The story', 'is quiet, so it helps a body slow down.'], 'step.song': ['The song', 'is soft and slow, so it helps a body slow down.'], 'step.bath': ['The bath', 'is warm and quiet, so it helps a body slow down.'], dark: ['The dark room', 'tells a body that it is night.'] };
+export const QSH2_WAKE = { tablet: ['The tablet', 'has a bright light and games, so it keeps a brain busy.'], tv: ['The TV', 'is bright and loud, so it keeps a brain busy.'], drum: ['The drum', 'is loud, so it keeps a body awake.'], chase: ['Playing chase', 'makes a heart beat fast, so it keeps a body awake.'] };
+const QSH2_THING = { dark: 'the dark room', tablet: 'the tablet', tv: 'the TV', drum: 'the drum', chase: 'playing chase', heart: 'a heart', muscle: 'a strong muscle', bone: 'a bone' };
+// What somebody does: the word for it, whether it is moving, which part it works the most, and whether it is done inside or outside.
+export const QSH2_ACT = {
+  run: { ing: 'running', moves: true, part: 'legs' }, jump: { ing: 'jumping', moves: true, part: 'legs' }, kick: { ing: 'kicking a ball', moves: true, part: 'legs', out: 'needs a big park to roll in' },
+  hang: { ing: 'hanging from a bar', moves: true, part: 'arms' }, pull: { ing: 'pulling a rope', moves: true, part: 'arms' }, roll: { ing: 'rolling a wheelchair', moves: true, part: 'arms' },
+  climb: { ing: 'climbing at the playground', moves: true, out: 'happens at the playground' }, bike: { ing: 'riding a bike', moves: true, out: 'needs a path outside' },
+  dance: { ing: 'dancing', moves: true, room: true }, stretch: { ing: 'stretching up tall', moves: true, room: true }, hop: { ing: 'hopping like a frog', moves: true, room: true },
+  read: { ing: 'reading a book' }, tablet: { ing: 'looking at a tablet' }, tv: { ing: 'watching TV' }, sleep: { ing: 'asleep' }, tired: { ing: 'tired and grumpy' }, rested: { ing: 'wide awake and smiling' },
+};
+const QSH2_WHO = { rosalba: ['Rosalba', ['sleep', 'tired', 'rested']], dashiell: ['Dashiell', ['run', 'jump', 'kick', 'hang', 'pull', 'climb', 'bike', 'dance', 'stretch', 'hop', 'read', 'tablet', 'tv']], emeric: ['Emeric', ['run', 'dance', 'kick', 'bike', 'read', 'tv', 'sleep']], pal: ['a friend', ['roll', 'dance']] };
+const QSH2_MOVES = ['run', 'jump', 'kick', 'climb', 'dance']; const QSH2_SITS = ['read', 'tablet', 'tv'];
+// The foods: the word, the words a sentence starts with, the group, and why a sometimes food is one. Beans are a protein food here and are
+// left out where a vegetable is asked for, since the government's older plate counted them in both groups.
+export const QSH2_FOOD = {
+  carrot: { word: 'carrot', a: 'A carrot', group: 'vegetable' }, broccoli: { word: 'broccoli', a: 'Broccoli', group: 'vegetable' }, greenbeans: { word: 'green beans', a: 'Green beans', group: 'vegetable', many: true },
+  apple: { word: 'apple', a: 'An apple', group: 'fruit' }, banana: { word: 'banana', a: 'A banana', group: 'fruit' }, orange: { word: 'orange', a: 'An orange', group: 'fruit' },
+  bread: { word: 'bread', a: 'Bread', group: 'grain' }, rice: { word: 'rice', a: 'Rice', group: 'grain' }, tortilla: { word: 'tortilla', a: 'A tortilla', group: 'grain' },
+  chicken: { word: 'chicken', a: 'Chicken', group: 'protein' }, fish: { word: 'fish', a: 'Fish', group: 'protein' }, egg: { word: 'egg', a: 'An egg', group: 'protein' }, beans: { word: 'beans', a: 'Beans', group: 'protein', many: true },
+  milk: { word: 'milk', a: 'Milk', group: 'dairy' }, yogurt: { word: 'yogurt', a: 'Yogurt', group: 'dairy' }, cheese: { word: 'cheese', a: 'Cheese', group: 'dairy' },
+  cookie: { word: 'cookie', a: 'A cookie', group: 'sometimes', has: 'a lot of sugar' }, candy: { word: 'candy', a: 'Candy', group: 'sometimes', has: 'a lot of sugar' }, chips: { word: 'chips', a: 'Chips', group: 'sometimes', has: 'a lot of salt', many: true }, soda: { word: 'soda', a: 'Soda', group: 'sometimes', has: 'a lot of sugar' },
+  water: { word: 'water', a: 'Water', group: 'drink' },
+};
+// The five food groups: what one food of it is, what some are, and the group's own name.
+export const QSH2_GROUP = { vegetable: ['a vegetable', 'vegetables', 'vegetables'], fruit: ['a fruit', 'fruits', 'fruits'], grain: ['a grain', 'grains', 'grains'], protein: ['a protein food', 'protein foods', 'protein'], dairy: ['a dairy food', 'dairy foods', 'dairy'] };
+const QSH2_GROUPS = Object.keys(QSH2_GROUP); const qsh2In = (g) => Object.keys(QSH2_FOOD).filter((f) => QSH2_FOOD[f].group === g);
+const qsh2Kind = (f) => `${QSH2_FOOD[f].many ? 'are' : 'is'} ${QSH2_GROUP[QSH2_FOOD[f].group][QSH2_FOOD[f].many ? 1 : 0]}`;
+const QSH2_BODY = { stand: 'a body', up: 'a body with its arms up', wheels: 'a body in a wheelchair' }; const QSH2_FULL = { low: 'only up to its knees', most: 'more than half full', full: 'full to the very top' };
+// One token read, or null for a picture the screen does not draw.
+export const qsh2Read = (tok) => { const [a, ...r] = String(tok).split('.'); const b = r[0];
+  if (a === 'night') return r.length === 1 && /^(?:[4-9]|1[0-2])$/.test(b) ? { kind: 'night', hours: Number(b) } : null;
+  if (a === 'step') return r.length === 1 && qsh2Has(QSH2_STEP, b) ? { kind: 'step', t: b } : null;
+  if (a === 'day') return r.length === 4 && r.every((x) => x === 'gap' || QSH2_MOVES.includes(x) || QSH2_SITS.includes(x)) ? { kind: 'day', pieces: r, moves: r.filter((x) => QSH2_MOVES.includes(x)).length } : null;
+  if (a === 'plate') return r.length >= 3 && r.length <= 5 && r.every((x) => qsh2Has(QSH2_FOOD, x) && QSH2_GROUPS.includes(QSH2_FOOD[x].group)) && new Set(r).size === r.length ? { kind: 'plate', foods: r } : null;
+  if (a === 'body') return r.length === 2 && qsh2Has(QSH2_BODY, b) && qsh2Has(QSH2_FULL, r[1]) ? { kind: 'body', pose: b, full: r[1] } : null;
+  if (qsh2Has(QSH2_WHO, a)) return r.length === 1 && QSH2_WHO[a][1].includes(b) ? { kind: 'who', who: a, act: b } : null;
+  if (r.length) return null; return qsh2Has(QSH2_FOOD, a) ? { kind: 'food', t: a } : qsh2Has(QSH2_THING, a) ? { kind: 'thing', t: a } : null; };
+// A whole picture: one box, or up to four side by side.
+export const qsh2Of = (c) => { const m = /^well:([a-z0-9.]+(?:\+[a-z0-9.]+){0,3})$/.exec(String(c)); return m && m[1].split('+').every(qsh2Read) ? m[1] : null; };
+export const qsh2Tokens = (v) => { const s = v && typeof v.show === 'string' ? qsh2Of(qsh2T(v.show)) : null; return s ? s.split('+') : []; };
+// A picture said as the lessons say it (describeChoice, and a screen reader).
+export const qsh2Name = (tok) => { const f = qsh2Read(tok); if (!f) return null;
+  if (f.kind === 'night') return `a night with ${QSH2_COUNT[f.hours]} hours asleep`; if (f.kind === 'step') return QSH2_STEP[f.t]; if (f.kind === 'thing') return QSH2_THING[f.t];
+  if (f.kind === 'day') return `a day with ${qsh2List(f.pieces.map((x) => (x === 'gap' ? 'an empty piece' : QSH2_ACT[x].ing)))}`;
+  if (f.kind === 'plate') return `a plate with ${qsh2List(f.foods.map((x) => QSH2_FOOD[x].word))}`; if (f.kind === 'food') return `the ${QSH2_FOOD[f.t].word}`;
+  if (f.kind === 'body') return `${QSH2_BODY[f.pose]}, with water ${QSH2_FULL[f.full]}`; return `${QSH2_WHO[f.who][0]} ${QSH2_ACT[f.act].ing}`; };
+export const qsh2Said = (c) => { const tok = qsh2Of(c); return tok ? qsh2List(tok.split('+').map(qsh2Name)) : null; };
+// The words a lesson line must say to name a picture it shows, one pattern a word (the scripts test).
+const QSH2_HEARD = { run: 'runs?|running|ran', jump: 'jump', kick: 'kick', hang: 'hang', pull: 'pull', roll: 'roll', climb: 'climb', bike: 'bike', dance: 'danc', stretch: 'stretch', hop: 'hop', read: 'reads?|reading|book', tablet: 'tablet', tv: 'TV', sleep: 'asleep|sleep', tired: 'tired|yawn', rested: 'wide awake|energy', toys: 'toys', bath: 'bath', pajamas: 'pajamas', teeth: 'teeth', story: 'story', song: 'song', lights: 'lights out', dark: 'dark room', drum: 'drum', chase: 'chase', heart: 'heart', muscle: 'muscles?', bone: 'bones?' };
+export const qsh2Heard = (tok) => { const f = qsh2Read(tok); if (!f) return []; if (f.kind === 'night') return ['hours?|night']; if (f.kind === 'day') return ['days?']; if (f.kind === 'plate') return ['plate']; if (f.kind === 'body') return ['body', 'water'];
+  if (f.kind === 'food') return [QSH2_FOOD[f.t].word]; if (f.kind === 'who') return [...(f.who === 'pal' ? ['friend|wheelchair'] : []), QSH2_HEARD[f.act]]; return [QSH2_HEARD[f.t]]; };
+
+// The banks. Every answer is read from the tables above, never written per question, and every reason after a wrong tap says what the tapped
+// one is or does against this question, in the lesson's own words.
+const qsh2Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.show ? { kind: 'well', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const qsh2Two = (rng, xs, n = 2) => shuffle(rng, xs).slice(0, n);
+// Yes or no: each fact is asked twice, once as it is and once turned round, over one picture, so neither the picture nor the fact tells.
+const qsh2Rows = (rng, rows) => { const [key, show, y, n] = pick(rng, rows); const yes = rng() < 0.5; const [prompt, explain, why] = yes ? y : n; return qsh2Ask(rng, { prompt, yes, show, key: `qsh2 ${key}`, explain: `${yes ? 'Yes' : 'No'}. ${explain}`, why }); };
+
+// Sleep. A night is told in moon boxes. Ten, eleven and twelve hours are enough and eight or fewer are too few for a child of five or six (the
+// American Academy of Sleep Medicine: ten to thirteen hours at three to five, naps counted, and nine to twelve at six to twelve), so nine,
+// enough at six and not at five, is never asked about.
+const QSH2_LONG = [10, 11, 12]; const QSH2_SHORT = [4, 5, 6, 7, 8]; const qsh2N = (h) => qsh2T(`night.${h}`); const qsh2H = (h) => `${QSH2_COUNT[h]} hours`;
+function qsh2Night(rng) { const k = rng();
+  if (k < 0.36) { const a = pick(rng, QSH2_LONG); return qsh2Ask(rng, { prompt: 'Which night has enough sleep?', answer: qsh2N(a), key: `qsh2 night enough ${a}`, explain: `This night has ${qsh2H(a)} asleep, and you need about ten to twelve.`, wrong: qsh2Two(rng, QSH2_SHORT).map((h) => [qsh2N(h), 'This night', `has only ${QSH2_COUNT[h]} moon boxes, and you need about ten to twelve hours.`]) }); }
+  if (k < 0.72) { const a = pick(rng, QSH2_SHORT); return qsh2Ask(rng, { prompt: 'Which night is too short?', answer: qsh2N(a), key: `qsh2 night short ${a}`, explain: `This night has only ${qsh2H(a)} asleep, and you need about ten to twelve.`, wrong: qsh2Two(rng, QSH2_LONG).map((h) => [qsh2N(h), 'This night', `has ${QSH2_COUNT[h]} moon boxes, and that is enough sleep.`]) }); }
+  const most = rng() < 0.5; const hs = qsh2Two(rng, [4, 5, 6, 7, 8, 9, 10, 11, 12], 3).sort((x, y) => (most ? y - x : x - y)); const a = hs[0];
+  return qsh2Ask(rng, { prompt: `Which night has the ${most ? 'most' : 'least'} sleep?`, answer: qsh2N(a), key: `qsh2 night ${most} ${a}`, explain: `This night has ${qsh2H(a)} asleep, the ${most ? 'most' : 'least'} of the three.`, wrong: hs.slice(1).map((h) => [qsh2N(h), 'This night', `has ${QSH2_COUNT[h]} moon boxes, and another night has ${most ? 'more' : 'fewer'}.`]) }); }
+// From the night to the morning, and from the morning back to the night.
+function qsh2Morning(rng) { const long = rng() < 0.5; const a = pick(rng, long ? QSH2_LONG : QSH2_SHORT); const b = pick(rng, long ? QSH2_SHORT : QSH2_LONG); const face = (l) => qsh2T(`rosalba.${l ? 'rested' : 'tired'}`);
+  if (rng() < 0.5) return qsh2Ask(rng, { story: `Rosalba slept ${long ? '' : 'only '}${qsh2H(a)}.`, prompt: 'Which picture shows her in the morning?', answer: face(long), key: `qsh2 morning ${a}`, explain: long ? 'She slept long enough, so she wakes up with energy.' : 'Her night was too short, so she is tired and grumpy.', wrong: [[face(!long), 'Rosalba', long ? 'is tired and grumpy here, and that comes after a short night.' : 'is full of energy here, and that comes after a long night.']] });
+  return qsh2Ask(rng, { prompt: 'Which night fits this morning?', show: `rosalba.${long ? 'rested' : 'tired'}`, answer: qsh2N(a), key: `qsh2 night ${long} ${a}`, explain: long ? 'She is full of energy, so her night was long enough.' : 'She is tired and grumpy, so her night was too short.', wrong: [[qsh2N(b), 'This night', long ? `has only ${QSH2_COUNT[b]} moon boxes, and she would wake up tired.` : `has ${QSH2_COUNT[b]} moon boxes, and she would wake up with energy.`]] }); }
+// Four steps of a bedtime in a row: the one right after, or the one right before.
+function qsh2Order(rng) { const all = Object.keys(QSH2_STEP); const row = qsh2Two(rng, all, 4).sort((x, y) => all.indexOf(x) - all.indexOf(y)); const after = rng() < 0.5; const i = after ? pick(rng, [0, 1, 2]) : pick(rng, [1, 2, 3]); const j = after ? i + 1 : i - 1; const it = QSH2_STEP[row[i]];
+  const where = (n) => { const d = n - i; return `comes ${d === 1 ? 'right after' : d === -1 ? 'right before' : d > 0 ? 'much later than' : 'long before'} ${it}.`; };
+  return qsh2Ask(rng, { story: 'Here is Rosalba\'s bedtime, step by step.', prompt: `Which step comes right ${after ? 'after' : 'before'} ${it}?`, show: row.map((s) => `step.${s}`).join('+'), answer: qsh2T(`step.${row[j]}`), key: `qsh2 order ${row[i]} ${after}`, explain: `${qsh2Cap(QSH2_STEP[row[j]])} comes right ${after ? 'after' : 'before'} ${it}.`,
+    wrong: row.map((s, n) => [s, n]).filter(([, n]) => n !== i && n !== j).map(([s, n]) => [qsh2T(`step.${s}`), qsh2Cap(QSH2_STEP[s]), where(n)]) }); }
+// What helps a body get ready for sleep, or what wakes it up.
+const QSH2_EVE = ['It is almost bedtime at Rosalba\'s house.', 'Rosalba wants to fall asleep soon.'];
+function qsh2Help(rng) { const calm = rng() < 0.5; const [good, bad] = calm ? [QSH2_CALM, QSH2_WAKE] : [QSH2_WAKE, QSH2_CALM]; const a = pick(rng, Object.keys(good));
+  return qsh2Ask(rng, { story: pick(rng, QSH2_EVE), prompt: calm ? 'Which one helps a body get ready for sleep?' : 'Which one wakes a body up?', answer: qsh2T(a), key: `qsh2 help ${a}`, explain: good[a].join(' '), wrong: qsh2Two(rng, Object.keys(bad)).map((t) => [qsh2T(t), ...bad[t]]) }); }
+const QSH2_SLEEP_YN = [
+  ['grow', 'rosalba.sleep', ['Does your body grow while you sleep?', 'Your body rests and grows while you sleep.', 'would mean you do not grow while you sleep, but your body grows then.'], ['Does your body stop growing while you sleep?', 'Your body keeps growing while you sleep.', 'would mean sleep stops you from growing, but sleep helps your body grow.']],
+  ['brain', 'rosalba.sleep', ['Does your brain sort out your day while you sleep?', 'It sorts out what you learned.', 'would mean your brain does not sort while you sleep, but it does.'], ['Does your brain do nothing while you sleep?', 'It sorts out what you learned.', 'would mean your brain does nothing at night, but it sorts out your day.']],
+  ['time', 'step.lights', ['Is about the same bedtime every night a good plan?', 'Your body learns when to feel sleepy.', 'would mean the same bedtime does not help, but your body learns when to feel sleepy.'], ['Is a different bedtime every night a good plan?', 'About the same time each night helps your body.', 'would mean a different bedtime each night helps, but your body cannot learn when to feel sleepy.']],
+  ['need', 'night.11', ['Does a child need more sleep than a grown-up?', 'You are growing, and you need about ten to twelve hours.', 'would mean a grown-up needs as much sleep, but a child needs more.'], ['Does a child need less sleep than a grown-up?', 'You are growing, so you need more.', 'would mean a grown-up needs more sleep, but a child needs the most.']],
+  ['screens', 'tablet', ['Should screens be off an hour before bed?', 'Bright screens keep a brain busy.', 'would mean screens before bed help you sleep, but they keep a brain busy.'], ['Is a bright tablet a good last step before bed?', 'A bright screen keeps a brain busy.', 'would mean a bright tablet helps you sleep, but it keeps a brain busy.']],
+  ['moving', 'chase', ['Does moving in the day help you sleep at night?', 'A body that moved all day is ready to rest.', 'would mean moving in the day does not help you sleep, but it does.'], ['Does moving in the day keep you awake all night?', 'Moving in the day helps you sleep.', 'would mean moving in the day stops your sleep, but it helps you sleep.']],
+  ['short', 'night.6', ['Does a short night make it hard to remember things?', 'A tired brain has a hard time remembering.', 'would mean a short night is fine for remembering, but a tired brain forgets things.'], ['Does a short night give you lots of energy?', 'A short night makes you tired and grumpy.', 'would mean a short night gives you energy, but it makes you tired.']],
+];
+
+// Moving every day. A day is four pieces, each moving or sitting, and the pieces add up (the CDC: three to five, active through the day; six and
+// older, an hour or more a day). Which move works arms or legs the most, which day moves more, which piece to add, and a move for inside.
+const QSH2_WORK = { legs: ['run', 'jump', 'kick'], arms: ['hang', 'pull', 'roll'] }; const qsh2Mover = (a) => qsh2T(a === 'roll' ? 'pal.roll' : `dashiell.${a}`);
+function qsh2Work(rng) { const p = rng() < 0.5 ? 'arms' : 'legs'; const o = p === 'arms' ? 'legs' : 'arms'; const a = pick(rng, QSH2_WORK[p]); const told = rng() < 0.5;
+  return qsh2Ask(rng, { story: told ? `Dashiell worked his ${o} hard yesterday. Today it is his ${p}' turn.` : null, prompt: `Which move works ${p} the most?`, answer: qsh2Mover(a), key: `qsh2 work ${a}`, explain: `${qsh2Cap(QSH2_ACT[a].ing)} works ${p} the most.`, wrong: qsh2Two(rng, QSH2_WORK[o]).map((x) => [qsh2Mover(x), qsh2Cap(QSH2_ACT[x].ing), `works ${o} the most, and we want a move for ${p}.`]) }); }
+const qsh2Pieces = (rng, n, of = 4) => shuffle(rng, [...qsh2Two(rng, QSH2_MOVES, n), ...Array.from({ length: of - n }, () => pick(rng, QSH2_SITS))]);
+const qsh2Piece = (n) => `${QSH2_COUNT[n]} moving piece${n === 1 ? '' : 's'}`;
+function qsh2Day(rng) { const more = rng() < 0.5; const [lo, hi] = pick(rng, [[1, 2], [1, 3], [2, 3], [2, 4], [1, 4], [3, 4]]); const [x, y] = more ? [hi, lo] : [lo, hi]; const A = qsh2Pieces(rng, x).join('.'); const B = qsh2Pieces(rng, y).join('.');
+  return qsh2Ask(rng, { prompt: `Which day has ${more ? 'more' : 'less'} moving in it?`, answer: qsh2T(`day.${A}`), key: `qsh2 day ${A}`, explain: `This day has ${qsh2Piece(x)}, and the other day has ${QSH2_COUNT[y]}.`, wrong: [[qsh2T(`day.${B}`), 'This day', `has ${qsh2Piece(y)}, and the other day has ${more ? 'more' : 'fewer'}.`]] }); }
+function qsh2Add(rng) { const move = rng() < 0.5; const n = pick(rng, [1, 2]); const row = qsh2Pieces(rng, n, 3); const i = pick(rng, [0, 1, 2, 3]); const day = [...row.slice(0, i), 'gap', ...row.slice(i)]; const left = QSH2_MOVES.filter((m) => !row.includes(m)); const a = pick(rng, move ? left : QSH2_SITS);
+  return qsh2Ask(rng, { story: 'One piece of Dashiell\'s day is empty.', prompt: move ? 'Which one adds more moving?' : 'Which one gives his body a rest?', show: `day.${day.join('.')}`, answer: qsh2T(`dashiell.${a}`), key: `qsh2 add ${a}`, explain: `${qsh2Cap(QSH2_ACT[a].ing)} is ${move ? 'moving, so his day has one more moving piece' : 'sitting still, so his body rests'}.`,
+    wrong: (move ? qsh2Two(rng, QSH2_SITS) : qsh2Two(rng, left)).map((x) => [qsh2T(`dashiell.${x}`), qsh2Cap(QSH2_ACT[x].ing), move ? 'is sitting still, so it adds no moving to his day.' : 'is moving, and we want a rest for his body.']) }); }
+const QSH2_IN = [['It is raining hard, so Dashiell stays inside.', 'rain'], ['There is thunder outside, so Dashiell stays inside.', 'thunder'], ['It is dark outside, so Dashiell stays inside.', 'dark']];
+function qsh2Where(rng) { const inside = rng() < 0.5; const ins = Object.keys(QSH2_ACT).filter((a) => QSH2_ACT[a].room); const outs = Object.keys(QSH2_ACT).filter((a) => QSH2_ACT[a].out); const [story] = pick(rng, QSH2_IN); const a = pick(rng, inside ? ins : outs);
+  return qsh2Ask(rng, { story, prompt: inside ? 'Which move can he do now?' : 'Which move waits for another day?', answer: qsh2T(`dashiell.${a}`), key: `qsh2 where ${a}`, explain: inside ? `${qsh2Cap(QSH2_ACT[a].ing)} fits in a room, with a little space around him.` : `${qsh2Cap(QSH2_ACT[a].ing)} ${QSH2_ACT[a].out}, so it waits.`,
+    wrong: qsh2Two(rng, inside ? outs : ins).map((x) => [qsh2T(`dashiell.${x}`), qsh2Cap(QSH2_ACT[x].ing), inside ? `${QSH2_ACT[x].out}, and he is inside now.` : 'fits in a room, so he can do it now.']) }); }
+const QSH2_MOVE_YN = [
+  ['pieces', 'day.run.read.dance.tv', ['Can moving come in little pieces all day?', 'Little pieces add up.', 'would mean little pieces of moving do not count, but they all add up.'], ['Does moving have to come all at once?', 'Little pieces add up all day.', 'would mean moving must come all at once, but little pieces add up.']],
+  ['heart', 'heart', ['Does your heart get stronger when you move a lot?', 'Your heart is a muscle, and moving makes it strong.', 'would mean moving does not help your heart, but a heart is a muscle.'], ['Does your heart get stronger when you sit all day?', 'Moving makes your heart strong, and sitting does not.', 'would mean sitting makes a heart strong, but moving is what does it.']],
+  ['bones', 'bone', ['Do jumping and landing help your bones?', 'Each landing helps your bones grow strong.', 'would mean jumping does not help bones, but each landing makes them stronger.'], ['Does sitting still build strong bones?', 'Moves like jumping build strong bones.', 'would mean sitting builds bones, but moves like jumping do that.']],
+  ['every', 'dashiell.run', ['Does your body need to move every day?', 'Every day is a moving day.', 'would mean some days need no moving, but a body needs it every day.'], ['Is moving just one day a week enough?', 'Your body needs to move every day.', 'would mean one day of moving is enough, but a body needs it every day.']],
+  ['rain', 'dashiell.hop', ['Is there a way to move on a rainy day?', 'You can dance, stretch or hop inside.', 'would mean rain stops all moving, but there are moves for inside.'], ['Does a rainy day have to be a sitting day?', 'You can dance, stretch or hop inside.', 'would mean a rainy day is only for sitting, but there are moves for inside.']],
+  ['own', 'pal.dance', ['Does each body move in its own way?', 'One friend runs, and one friend dances in her wheelchair.', 'would mean bodies all move alike, but each body has its own way.'], ['Does every body have to move the same way?', 'Each body moves in its own way.', 'would mean there is just one way to move, but each body has its own.']],
+  ['fast', 'dashiell.run', ['Do you breathe faster when you run a lot?', 'You breathe hard, and your heart beats fast.', 'would mean running does not change how you breathe, but you breathe hard.'], ['Does your heart slow down when you run a lot?', 'Your heart beats fast when you run.', 'would mean running makes a heart slow, but it beats fast then.']],
+];
+
+// My plate. Five food groups, as the lesson names them (the Dietary Guidelines for Americans, 2025 to 2030, list the same five).
+function qsh2Group(rng) { const g = pick(rng, QSH2_GROUPS); const G = QSH2_GROUP[g]; const from = (x) => pick(rng, qsh2In(x).filter((f) => f !== 'beans'));
+  if (rng() < 0.6) { const a = g === 'protein' && rng() < 0.25 ? 'beans' : from(g); const others = qsh2Two(rng, QSH2_GROUPS.filter((x) => x !== g && !(a === 'beans' && x === 'vegetable')));
+    return qsh2Ask(rng, { prompt: `Which one is ${G[0]}?`, answer: qsh2T(a), key: `qsh2 group ${a}`, explain: `${QSH2_FOOD[a].a} ${qsh2Kind(a)}.`, wrong: others.map((x) => { const f = x === 'protein' && g !== 'vegetable' && rng() < 0.25 ? 'beans' : from(x); return [qsh2T(f), QSH2_FOOD[f].a, `${qsh2Kind(f)}, and we want ${G[0]}.`]; }) }); }
+  const a = from(pick(rng, QSH2_GROUPS.filter((x) => x !== g))); const two = qsh2Two(rng, qsh2In(g).filter((f) => f !== 'beans'));
+  return qsh2Ask(rng, { story: `Two of these are ${G[1]}.`, prompt: 'Which one is not?', answer: qsh2T(a), key: `qsh2 odd ${g} ${a}`, explain: `${QSH2_FOOD[a].a} ${qsh2Kind(a)}, and the others are ${G[1]}.`, wrong: two.map((f) => [qsh2T(f), QSH2_FOOD[f].a, `${qsh2Kind(f)}, and we want the one that is not.`]) }); }
+// A plate with four groups on it: the food that adds the one it is missing. Beans stay off, since they could be read as a vegetable.
+const qsh2Of1 = (rng, g, not = []) => pick(rng, qsh2In(g).filter((f) => f !== 'beans' && !not.includes(f)));
+function qsh2Gap(rng) { const [miss, ...have] = shuffle(rng, QSH2_GROUPS); const on = have.map((g) => qsh2Of1(rng, g)); const a = qsh2Of1(rng, miss);
+  return qsh2Ask(rng, { story: 'A group is missing from this plate.', prompt: 'Which food adds the missing group?', show: `plate.${on.join('.')}`, answer: qsh2T(a), key: `qsh2 gap ${miss}`, explain: `${QSH2_FOOD[a].a} ${qsh2Kind(a)}, and the plate had no ${QSH2_GROUP[miss][2]}.`,
+    wrong: qsh2Two(rng, have).map((g) => { const f = qsh2Of1(rng, g, on); const x = on.find((y) => QSH2_FOOD[y].group === g); return [qsh2T(f), QSH2_FOOD[f].a, `${qsh2Kind(f)}, and the plate has the ${QSH2_FOOD[x].word} for that group already.`]; }) }); }
+// Five foods on a plate, from all five groups, or from four with one group there twice.
+function qsh2All(rng) { const all = rng() < 0.5; const [miss, twice, ...rest] = shuffle(rng, QSH2_GROUPS); const one = qsh2Of1(rng, twice); const on = shuffle(rng, [one, ...rest.map((g) => qsh2Of1(rng, g)), all ? qsh2Of1(rng, miss) : qsh2Of1(rng, twice, [one])]); const asksAll = rng() < 0.5; const yes = asksAll === all; const no = QSH2_GROUP[miss][2]; const pair = `the ${QSH2_FOOD[one].word} and the ${QSH2_FOOD[on.find((f) => f !== one && QSH2_FOOD[f].group === twice) || one].word}`;
+  return qsh2Ask(rng, { prompt: asksAll ? 'Does this plate have all five groups?' : 'Is a group missing from this plate?', yes, show: `plate.${on.join('.')}`, key: `qsh2 all ${asksAll} ${all}`, explain: `${yes ? 'Yes' : 'No'}. ${all ? 'It has vegetables, fruits, grains, protein and dairy.' : `It has five foods, but ${pair} are in one group, so there is no ${no}.`}`,
+    why: all ? (asksAll ? 'would mean a group is missing from the plate, but all five are here.' : 'would mean a group is missing, but vegetables, fruits, grains, protein and dairy are here.') : asksAll ? `would mean all five groups are here, but the plate has no ${no}.` : `would mean no group is missing, but the plate has no ${no}.` }); }
+// A snack that helps a body grow, or a sometimes food.
+const QSH2_SNACK = ['apple', 'banana', 'orange', 'carrot', 'yogurt', 'cheese', 'egg']; const QSH2_SOME = ['cookie', 'candy', 'chips', 'soda']; const QSH2_WHEN = ['Emeric wants a snack after school.', 'Emeric is hungry before supper.'];
+function qsh2Snack(rng) { const grow = rng() < 0.6; const a = pick(rng, grow ? QSH2_SNACK : QSH2_SOME); const F = QSH2_FOOD[a];
+  return qsh2Ask(rng, { story: pick(rng, QSH2_WHEN), prompt: grow ? 'Which one helps a body grow?' : 'Which one is a sometimes food?', answer: qsh2T(a), key: `qsh2 snack ${a}`, explain: grow ? `${F.a} ${qsh2Kind(a)}, and it helps a body grow.` : `${F.a} ${F.many ? 'have' : 'has'} ${F.has}, so ${F.many ? 'they are' : 'it is'} for sometimes.`,
+    wrong: qsh2Two(rng, grow ? QSH2_SOME : QSH2_SNACK).map((f) => { const X = QSH2_FOOD[f]; return [qsh2T(f), X.a, grow ? `${X.many ? 'have' : 'has'} ${X.has}, and ${X.many ? 'they do' : 'it does'} little to help a body grow.` : `${qsh2Kind(f)}, so it fits any day.`]; }) }); }
+// Water: how much of a body it is, and who is losing the most of it, or the least.
+const QSH2_SWEAT = ['run', 'kick', 'bike', 'dance']; const QSH2_STILL = ['read', 'tv', 'sleep'];
+function qsh2Water(rng) { const k = rng();
+  if (k < 0.2) { const p = pick(rng, Object.keys(QSH2_BODY)); return qsh2Ask(rng, { prompt: 'Which picture shows how much of a body is water?', answer: qsh2T(`body.${p}.most`), key: 'qsh2 water much', explain: 'More than half of a body is water.', wrong: [[qsh2T(`body.${p}.low`), 'This one', 'has water only up to its knees, and a body holds much more.'], [qsh2T(`body.${p}.full`), 'This one', 'is all water, and a body has bones and muscles, too.']] }); }
+  const most = k < 0.65; const a = pick(rng, most ? QSH2_SWEAT : QSH2_STILL); return qsh2Ask(rng, { story: 'It is a hot day.', prompt: `Which one is losing the ${most ? 'most' : 'least'} water?`, answer: qsh2T(`emeric.${a}`), key: `qsh2 water ${a}`, explain: `Emeric is ${QSH2_ACT[a].ing}, so he ${most ? 'sweats a lot' : 'hardly sweats'}.`,
+    wrong: qsh2Two(rng, most ? QSH2_STILL : QSH2_SWEAT).map((x) => [qsh2T(`emeric.${x}`), 'Emeric', `is ${QSH2_ACT[x].ing} here, so he ${most ? 'hardly sweats' : 'sweats a lot'}.`]) }); }
+Object.assign(GENERATORS, {
+  'hk-sleep-night': (rng) => qsh2Night(rng), 'hk-sleep-morning': (rng) => qsh2Morning(rng), 'hk-sleep-order': (rng) => qsh2Order(rng), 'hk-sleep-help': (rng) => qsh2Help(rng), 'hk-sleep-yesno': (rng) => qsh2Rows(rng, QSH2_SLEEP_YN),
+  'hk-move-day': (rng) => qsh2Day(rng), 'hk-move-add': (rng) => qsh2Add(rng), 'hk-move-work': (rng) => qsh2Work(rng), 'hk-move-where': (rng) => qsh2Where(rng), 'hk-move-yesno': (rng) => qsh2Rows(rng, QSH2_MOVE_YN),
+  'hk-plate-group': (rng) => qsh2Group(rng), 'hk-plate-gap': (rng) => qsh2Gap(rng), 'hk-plate-all': (rng) => qsh2All(rng), 'hk-plate-snack': (rng) => qsh2Snack(rng), 'hk-plate-water': (rng) => qsh2Water(rng),
+});
+
 // ---- Food, moving and a body (pass PP, engineer PC3: Food that helps me grow, pre-K 3, and Good food and moving every day, pre-K 4; TEA's
 // 2027 recommendations, IX.C.3; the lead's brief, engineer PC3's words). In plain terms: pre-K 3 listens to a body (a rumbly tummy, a dry mouth,
 // wiggly legs, heavy eyes) and finds what helps it, food, water, a ball to play with or a bed, and names fruits, vegetables and grains. Pre-K 4 gives
@@ -60788,6 +61023,8 @@ export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
   // Pass QQ: a group past ten by its parts, a full ten frame and 4 more, never by its number, which is what the question asks.
   const teensSaid = qq4Said(raw); if (teensSaid) return teensSaid;
+  // Pass QS (engineer H2): a night, a step, somebody moving, a food or a plate, in the lessons' own words.
+  const wellSaid = qsh2Said(raw); if (wellSaid) return wellSaid;
   // An end mark by its name (pass NK, End marks, and grade 1's Read the sentence), since a screen reader may read a lone mark as nothing.
   if (Object.prototype.hasOwnProperty.call(END4_MARKS, raw)) return 'the ' + END4_MARKS[raw];
   // Since pass NK (Small letters and End marks): a letter whose other size is among the choices, which are all letters, is said big or

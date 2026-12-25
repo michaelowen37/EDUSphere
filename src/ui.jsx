@@ -1964,7 +1964,38 @@ const miniCow = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k}) tra
 const miniFish = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k}) translate(-50 -50)`}><path d="M70 50l18-14v28z" fill="#2F66A8" /><ellipse cx="46" cy="50" rx="28" ry="16" fill="#5B95D2" stroke="#2F66A8" strokeWidth="3" /><circle cx="32" cy="46" r="3.5" fill="#FFFFFF" /><circle cx="33" cy="46" r="1.6" fill="#1A1A1A" /></g>;
 // The class drawings' paper, as Draw and tell's drawings wear it, and the part of a drawing that sits inside it.
 const classPaper = (dk) => <rect x="6" y="6" width="88" height="88" rx="5" fill="#FFFDF5" stroke={dk ? '#E9EEF0' : '#6F7A76'} strokeWidth="3" />;
+// A page of two, three or four lines with a red dot where we are on it, or an arrow (pass QR, engineer L6: kindergarten's Which way we read).
+// The words are lines that spell nothing, as Hold a book's pages are, each line two words with a gap in the middle, all the same length, so
+// only the dot tells where we are: before a line's first word, in the gap at its middle, or past its last word. at is [which line, start,
+// middle or end]; sweep draws the way back instead, from the end of the top line to the start of the next.
+const QR6_DOT_X = { start: 28, middle: 50, end: 72 };
+function QR6Page({ dk, lines, at = null, sweep = false }) {
+  const y = (n) => 10 + (80 * n) / (lines + 1);
+  return <g><rect x="16" y="6" width="68" height="88" rx="4" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />
+    {Array.from({ length: lines }, (_, i) => i + 1).map((n) => [[37, 42], [58, 63]].map(([a, b]) => <line key={`${n}-${a}`} x1={a} y1={y(n)} x2={b} y2={y(n)} stroke="#5C6770" strokeWidth="4.5" strokeLinecap="round" />))}
+    {at && <circle cx={QR6_DOT_X[at[1]]} cy={y(at[0])} r="5.5" fill="#D9473B" />}
+    {sweep && <g><path d={`M72 ${y(1)} Q76 ${y(1) + 10} 66 ${y(1) + 10} H34 Q27 ${y(1) + 10} 27 ${y(2) - 6}`} fill="none" stroke="#C0392B" strokeWidth="3.6" strokeLinecap="round" /><path d={`M20.5 ${y(2) - 7} L27 ${y(2) + 2} L33.5 ${y(2) - 7} Z`} fill="#C0392B" stroke="#C0392B" strokeWidth="1.5" strokeLinejoin="round" /></g>}</g>;
+}
 const ICON_LOOKS = {
+  // Which way we read's pages (pass QR, engineer L6): where we are on a page, by its dot, and the sweep back to the next line. What each one is
+  // asked about, and the answer, is QR6_DOTS in logic.mjs, and the rules test's qr6 block holds the two together.
+  'page~two-start-two': ({ dk }) => <QR6Page dk={dk} lines={2} at={[2, 'start']} />,
+  'page~two-end-one': ({ dk }) => <QR6Page dk={dk} lines={2} at={[1, 'end']} />,
+  'page~two-end-two': ({ dk }) => <QR6Page dk={dk} lines={2} at={[2, 'end']} />,
+  'page~three-start-one': ({ dk }) => <QR6Page dk={dk} lines={3} at={[1, 'start']} />,
+  'page~three-start-two': ({ dk }) => <QR6Page dk={dk} lines={3} at={[2, 'start']} />,
+  'page~three-start-three': ({ dk }) => <QR6Page dk={dk} lines={3} at={[3, 'start']} />,
+  'page~three-middle-three': ({ dk }) => <QR6Page dk={dk} lines={3} at={[3, 'middle']} />,
+  'page~three-end-one': ({ dk }) => <QR6Page dk={dk} lines={3} at={[1, 'end']} />,
+  'page~three-end-two': ({ dk }) => <QR6Page dk={dk} lines={3} at={[2, 'end']} />,
+  'page~three-end-three': ({ dk }) => <QR6Page dk={dk} lines={3} at={[3, 'end']} />,
+  'page~four-middle-three': ({ dk }) => <QR6Page dk={dk} lines={4} at={[3, 'middle']} />,
+  'page~four-start-four': ({ dk }) => <QR6Page dk={dk} lines={4} at={[4, 'start']} />,
+  'page~four-end-one': ({ dk }) => <QR6Page dk={dk} lines={4} at={[1, 'end']} />,
+  'page~four-end-two': ({ dk }) => <QR6Page dk={dk} lines={4} at={[2, 'end']} />,
+  'page~four-end-three': ({ dk }) => <QR6Page dk={dk} lines={4} at={[3, 'end']} />,
+  'page~four-end-four': ({ dk }) => <QR6Page dk={dk} lines={4} at={[4, 'end']} />,
+  'page~sweep': ({ dk }) => <QR6Page dk={dk} lines={3} sweep />,
   // The little brown bat asleep in the day (pass OD, Learn it from a book's lines 4 and 9): hanging upside down by its feet from a wooden
   // beam, its wings folded around its furry body, its head at the bottom with its ears pointing down and its eyes closed, and no mouth,
   // since an upside-down smile reads as a frown. A look of the bat (bat~asleep), so a screen reader hears a sleeping bat.

@@ -5129,28 +5129,48 @@ function LETTER_MODULES() { return [
     sources: ['Aligned with TEKS K.2B.ii (using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words) and K.2A.viii (blending spoken phonemes to form one-syllable words) and CCSS RF.K.3 and RF.K.2.D.'],
     generators: ['rd-blend', 'rd-first-sound', 'rd-last-sound', 'rd-middle-sound', 'rd-which-word'],
   },
+  // Which way we read, rebuilt in pass QR (engineer L6, from reader KRA's section 12). Pre-K 4 has the book's right way up, two lines and the
+  // step down to the next one. Kindergarten's own ground is the word: it can be long or short, a letter is not a word unless it is I or a, a
+  // space goes between words and never inside one, and a whole page is read to its end, three lines and then the page turned. Every line of
+  // print a question asks about is silent (a print: tile never speaks), so a child finds the word on the page and never by ear, and each way a
+  // bank asks is modeled on a line in the bank's own words (QR6_COUNT and the tables beside it, below).
   {
     id: 'which-way-we-read',
     order: 10,
     title: 'Which way we read',
-    tagline: 'Left to right, top to bottom',
+    tagline: 'Words, spaces and lines',
     requires: ['letter-names'],
     lesson: {
-      paragraphs: ['In English, we read from left to right. The first word in a line is the one on the left, and the last word is the one on the right. A space sits between each word and the next, so you can tell where one word ends and count how many there are.', 'Letters inside a word go left to right too, so in A B C, A comes first and C comes last. When a line ends, we go back to the left and down to the next line, and keep reading from there.', 'Reading the other way scrambles the words, so the cat sat would come out sat cat the, which makes no sense.'],
-      keyIdea: 'Start on the left. Go right. Then go back to the left and down to the next line.',
-      example: { kind: 'letters', text: 'the cat sat', caption: 'The comes first, then cat, then sat.' },
+      paragraphs: [
+        'In English, we read a line from left to right, from its first word to its last. When the line ends, we go back left and down a line, and at the end of the last line we turn the page.',
+        'A space sits between one word and the next, so you can count the words in a line. A word can be long, like butterfly, or as short as one letter, like a. It is still one word.',
+        'Most letters are not words by themselves. B is just one letter, and bed is one word, with its letters side by side. The letters I and a are special, because each can be a whole word.',
+        'A space never goes inside a word. When a space is in the wrong place, or missing, the words are hard to read.',
+      ],
+      keyIdea: 'Read to the right. Then go back left and down a line. A space sits between one word and the next.',
+      example: { kind: 'print', text: 'up in a tree', caption: 'Up, in, a, tree. Four words, with a space between one and the next.' },
       script: [
-        { say: 'In English, we read from left to right. So in the cat sat, the comes first, because it is on the left.', show: { kind: 'letters', text: 'the cat sat' } },
-        { say: 'Then we move right. After the comes cat, and after cat comes sat, the last word, on the right.', show: { kind: 'letters', text: 'the cat sat' } },
-        { say: 'A space sits between each word and the next. Count the words, the, cat and sat, and you get three.', show: { kind: 'letters', text: 'the cat sat' } },
-        { say: 'Letters go the same way. In A B C, A comes first, on the left, and C comes last.', show: { kind: 'letters', text: 'A B C' } },
-        { say: 'Reading the other way scrambles the words. Sat cat the does not make sense, so in English, always start on the left.', show: { kind: 'letters', text: 'sat cat the' } },
-        { say: 'When a line ends, we go back to the left and down to the next line, and keep reading.', show: null },
-        { say: 'Start on the left, go right, then go back to the left and down to the next line.', show: null },
+        { say: 'In English, we read a line from left to right, from its first word to its last. Follow along from the left while I read this one, up in a tree.', show: { kind: 'print', text: 'up in a tree' } },
+        { say: 'A space sits between one word and the next. How many words are in this line? Count with me, up, in, a, tree. Four words!', show: { kind: 'print', text: 'up in a tree' } },
+        { say: 'A word can be long or short. Butterfly is one long word, and a is one short word, so this line has just two words.', show: { kind: 'print', text: 'a butterfly' } },
+        { say: 'Which one is just one letter? The letter B, all alone, and B by itself does not say a word. Which one is just one word? Bed, since its letters sit side by side with no space.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'B' }, b: { kind: 'print', text: 'bed' } } },
+        { say: 'Which one is two words? My hat, because there is a space in the middle of it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'bed' }, b: { kind: 'print', text: 'my hat' } } },
+        { say: 'The letters I and a are special, because each one can be a whole word all by itself. I see a bug has both of them.', show: { kind: 'print', text: 'I see a bug' } },
+        { say: 'Which word do we read first? My, on the left. Which word do we read right after the first word? Old.', show: { kind: 'print', text: 'my old red hat' } },
+        { say: 'Which word do we read last? Hat, the one on the right, with nothing after it. And which word do we read right before the last word? Red.', show: { kind: 'print', text: 'my old red hat' } },
+        { say: 'A space goes between words, and never inside one. Here is a big dog, two times. Which one has its spaces in the right places? The top one! The bottom one has a space inside the word big.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a big dog' }, b: { kind: 'print', text: 'a b ig dog' } } },
+        { say: 'What if a space is missing? Then two words get stuck together, and that is hard to read.', show: { kind: 'print', text: 'abig dog' } },
+        { say: 'A page can have lots of lines. We read the top line, then the middle line, and then the bottom line. A red kite, up in the sky, on a windy day.', show: { kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a red kite' }, b: { kind: 'print', text: 'up in the sky' } }, b: { kind: 'print', text: 'on a windy day' } } },
+        { say: 'The top line on this page is done, and there is another one below. What do we do next? Go back left and down, the way the arrow goes.', show: { kind: 'icon', name: 'page~sweep' } },
+        { say: 'We read to the end of the top line, a red kite. Which word do we read next? Up, the first word on the middle line!', show: { kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a red kite' }, b: { kind: 'print', text: 'up in the sky' } }, b: { kind: 'print', text: 'on a windy day' } } },
+        { say: 'This dot shows where we are on the page. What do we do next? We are at the start of a line, so we read to the right.', show: { kind: 'icon', name: 'page~three-start-two' } },
+        { say: 'Now the dot is at the end of the last line, and there are no more lines. What do we do next? Turn the page!', show: { kind: 'icon', name: 'page~three-end-three' } },
+        { say: 'So we read to the right, go back left and down, and turn the page when its last line ends.', show: { kind: 'icon', name: 'page~sweep' } },
+        { say: 'Your turn, with a grown-up. Open a book and pick one line. Count its words together, and hunt for the longest one.', show: { kind: 'icon', name: 'book~cover' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2D.ii in part (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep; this lesson teaches that reading moves from left to right, and then back to the left and down to the next line, and leaves out holding a book right side up and turning its pages) and K.2D.iii (recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries) and CCSS RF.K.1.A.'],
-    generators: ['rw-first', 'rw-last', 'rw-next', 'rw-count-words', 'rw-which-way'],
+    sources: ['Aligned with Texas TEKS K.2D.iii (19 TAC §110.2, Adopted 2017: recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries), K.2D.iv (recognizing the difference between a letter and a printed word) and K.2D.ii in part (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep; this lesson teaches reading from left to right and top to bottom with the sweep back, and turning the page after its last line, and leaves out holding a book right side up, which pre-K 4\'s Which way we read teaches, and turning the pages of a real book) and Common Core RF.K.1.A (follow words from left to right, top to bottom, and page by page) and RF.K.1.C (understand that words are separated by spaces in print).'],
+    generators: ['rw-count-words', 'rw-order', 'rw-sweep', 'rw-letter-or-word', 'rw-spaces', 'rw-what-next'],
   },
   {
     id: 'word-meanings',
@@ -56983,33 +57003,106 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Which way we read. A line of three or four short words; the child says which comes first.
-const READ_LINES = [['the', 'cat', 'sat'], ['I', 'see', 'a', 'dog'], ['we', 'can', 'run'], ['my', 'red', 'hat'], ['big', 'fish', 'swim'], ['go', 'up', 'the', 'hill']];
+// Which way we read, rebuilt in pass QR (engineer L6): six banks, one for each thing the lesson teaches. Every line a question asks about is
+// printed and never read aloud, and so is every tile (a print: tile), so a child finds the word on the page; a line stays all small letters,
+// with no mark at its end, so a capital or a period never gives a place away. The reasons read the tapped word by where it sits, never by the
+// answer. The rules test's qr6 block works each answer out again from the printed line alone.
+const qr6Print = (t) => `print:${t}`;
+const qr6Why = (why, name = 'That one') => ({ name, why });
+// How many words: five lines for each count, long and short, so the longest line on the screen is often the one with the fewest words.
+const QR6_COUNT = {
+  2: ['a grasshopper', 'enormous elephants', 'my umbrella', 'up there', 'grasshoppers jump'],
+  3: ['my red hat', 'on the bus', 'one little caterpillar', 'a happy dinosaur', 'we can run'],
+  4: ['on top of it', 'a cup of milk', 'the end of summer', 'I see a frog', 'two very big butterflies'],
+  5: ['a cat on the mat', 'a hat for my dog', 'up to the big hill', 'two birds in the tree', 'she can go up it'],
+};
+// First, last, right after the first and right before the last: twelve lines of four different words. No reason says a word of these lines.
+const QR6_LINES = ['we saw two frogs', 'her big dog ran', 'our bird sat down', 'she got new shoes', 'our cat can jump', 'fish swim very fast', 'he ate his plum', 'they sing every night', 'put down your coat', 'we made hot soup', 'my kite flew away', 'some ducks were loud'];
+const QR6_PLACES = [
+  { ask: 'first', at: 0, say: 'We start on the left, so we read this word first.', why: { 1: 'has a word before it, on its left.', 2: 'has words before it, on its left.', 3: 'is at the end of the line, so we read it last.' } },
+  { ask: 'last', at: 3, say: 'It is at the end of the line, on the right, so we read it last.', why: { 0: 'is at the start of the line, so we read it first.', 1: 'has words after it, on its right.', 2: 'has a word after it, on its right.' } },
+  { ask: 'right after the first word', at: 1, say: 'We read the first word, and then the word just to its right.', why: { 0: 'is the first word. Look at the one just to its right.', 2: 'comes too late. Look nearer to the start.', 3: 'is at the end of the line. Look nearer to the start.' } },
+  { ask: 'right before the last word', at: 2, say: 'It is just to the left of the last word, so we read it right before.', why: { 0: 'is at the start of the line. Look nearer to the end.', 1: 'comes too soon. Look nearer to the end.', 3: 'is the last word. Look at the one just to its left.' } },
+];
+// Three lines on a page, and what is read when one of the first two ends. Every word a question offers differs from the other two.
+const QR6_PAGES = [['six gray geese', 'flew over us', 'toward the lake'], ['two green frogs', 'sat by the pond', 'in the rain'], ['the little boat', 'went over waves', 'near an island'], ['my old bike', 'has new wheels', 'and a bell'], ['one big bear', 'took her nap', 'under tall trees'], ['the brown dog', 'ran very fast', 'after his ball'], ['we baked bread', 'round and warm', 'then everyone ate'], ['a tiny seed', 'grew every day', 'into this flower']];
+const qr6Page = ([a, b, c]) => ({ kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'print', text: a }, b: { kind: 'print', text: b } }, b: { kind: 'print', text: c } });
+// A letter, one word and two words. The letters are capitals that are no word alone (never I or A), and one word is often longer than the two.
+const QR6_LETTERS = ['B', 'D', 'G', 'K', 'M', 'R', 'S', 'T'];
+const QR6_ONE = ['elephant', 'sun', 'dinosaur', 'caterpillar', 'frog', 'umbrella', 'fish', 'pancake'];
+const QR6_TWO = ['a cat', 'the bus', 'red ball', 'big tree', 'hot soup', 'my dog', 'blue bugs', 'her book'];
+const QR6_KINDS = [
+  { ask: 'Which one is just one letter?', kind: 'letter', say: 'This is a letter, all by itself.' },
+  { ask: 'Which one is just one word?', kind: 'word', say: 'Its letters sit side by side with no space, so it is one word.' },
+  { ask: 'Which one is two words?', kind: 'two', say: 'There is a space in the middle, so it is two words.' },
+];
+const QR6_KIND_WHY = {
+  letter: { word: 'is a letter, and that letter is not a word by itself.', two: 'is a letter, all by itself.' },
+  word: { letter: 'has lots of letters, side by side.', two: 'has no space in it, so it is just one.' },
+  two: { letter: 'has lots of letters, and a space too.', word: 'has a space in it. Count what is on each side.' },
+};
+// Spaces in the right places: each phrase, the phrase with one space missing, and the phrase with a space inside a word, two ways. No piece a
+// space breaks off is a word of its own. A question shows the right one with two wrong ones of any kind, so its number of spaces, or its
+// length, never picks it: it has the most spaces, the fewest or the middle number, equally often.
+const QR6_SPACED = [['my red hat', 'myred hat', 'my r ed hat', 'm y red hat'], ['a big bus', 'abig bus', 'a bi g bus', 'a big bu s'], ['two wet dogs', 'two wetdogs', 'two w et dogs', 'tw o wet dogs'], ['on the bed', 'onthe bed', 'on th e bed', 'on the b ed'], ['he can jump', 'hecan jump', 'he can ju mp', 'he ca n jump'], ['we see birds', 'we seebirds', 'we see bi rds', 'we s ee birds'], ['her new kite', 'hernew kite', 'her n ew kite', 'her new ki te'], ['up the tree', 'up thetree', 'up the tr ee', 'up th e tree'], ['a hot day', 'ahot day', 'a h ot day', 'a hot da y'], ['my best friend', 'mybest friend', 'my b est friend', 'my best frie nd'], ['six green frogs', 'six greenfrogs', 'six gr een frogs', 'six green fro gs'], ['run to me', 'runto me', 'r un to me', 'run to m e']];
+// What to do next: a page of two, three or four lines with a dot on it (page~three-end-two is the end of line two of three, drawn in ui.jsx's
+// ICON_LOOKS). A dot at a line's start or middle: read on. At a line's end: back and down, or, at the last line's end, turn the page. The dot
+// stands on a last line, and at a line's end, for more than one answer, so neither tells alone.
+const QR6_DOTS = {
+  right: ['two-start-two', 'three-start-one', 'three-start-three', 'four-middle-three', 'four-start-four', 'three-middle-three'],
+  sweep: ['two-end-one', 'three-end-one', 'three-end-two', 'four-end-one', 'four-end-two', 'four-end-three'],
+  turn: ['two-end-two', 'three-end-three', 'four-end-four'],
+};
+const QR6_DO = { right: 'Read to the right', sweep: 'Go back left and down', turn: 'Turn the page' };
+const QR6_DO_NAME = { right: 'Reading to the right', sweep: 'Going back left', turn: 'Turning the page' };
+const QR6_DO_SAY = { right: 'This line is not done yet, so we keep reading to the right.', sweep: 'This line is done, and there is another one below. So we go back left and down.', turn: 'That was the last line on the page, so we turn the page.' };
+const QR6_DO_WHY = {
+  right: { sweep: 'comes at the end of a line, and we are not there yet.', turn: 'comes after the last line ends, and we are not there yet.' },
+  sweep: { right: 'works until a line ends, and this line is done.', turn: 'comes after the last line ends, and there is more to read here.' },
+  turn: { right: 'works until a line ends, and this line is done.', sweep: 'needs another line below, and this one is the last.' },
+};
 Object.assign(GENERATORS, {
-  'rw-first': (rng) => {
-    const line = pick(rng, READ_LINES);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: 'Which word do we read first?', choices: shuffle(rng, [...new Set(line)]), answer: line[0],
-      explain: `In English, we start reading on the left, so the first word is ${line[0]}.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
-  },
-  'rw-last': (rng) => {
-    const line = pick(rng, READ_LINES);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: 'Which word do we read last?', choices: shuffle(rng, [...new Set(line)]), answer: line[line.length - 1],
-      explain: `In English, we read toward the right, so the last word in the line is ${line[line.length - 1]}.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
-  },
-  'rw-next': (rng) => {
-    const line = pick(rng, READ_LINES); const i = randInt(rng, 0, line.length - 2);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: `Which word comes right after the word ${line[i]}?`, choices: shuffle(rng, [...new Set(line)].filter((w) => w !== line[i])), answer: line[i + 1],
-      explain: `After ${line[i]} comes ${line[i + 1]}, because in English we read to the right.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
-  },
   'rw-count-words': (rng) => {
-    const line = pick(rng, READ_LINES);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: 'How many words are in this line?', choices: ['3', '4', '5'], answer: String(line.length),
-      explain: `Count the words from left to right, ${line.join(', ')}. That makes ${NUMBER_NAMES[line.length]} words.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
+    const n = pick(rng, [2, 3, 4, 5]); const line = pick(rng, QR6_COUNT[n]); const words = line.split(' '); const long = words.some((w) => w.length > 6); const choices = ['2', '3', '4', '5'];
+    return { type: 'choice', story: 'Look at this line.', prompt: 'How many words are in this line?', choices, answer: String(n), aboutWords: [`${n} words`],
+      explain: `Count the words, ${words.join(', ')}. That makes ${NUMBER_NAMES[n]} words.`, visual: { kind: 'print', text: line }, explainVisual: null,
+      whyNot: p3WhyNot(choices, String(n), (c) => qr6Why(Number(c) === n - 1 ? 'is how many spaces there are. Count the words, not the spaces.' : Number(c) < n ? 'is too few. Point to each word as you count.' : long ? 'is too many. A long word is still just one word.' : 'is too many. Count each word just once.', capFirst(NUMBER_NAMES[Number(c)]))), alsoRight: [] };
   },
-  'rw-which-way': (rng) => {
-    const yes = randInt(rng, 0, 1) === 1;
-    return { type: 'choice', story: yes ? 'In English, we read from left to right, A then B then C.' : 'In English, we read from right to left, C then B then A.', prompt: 'Is this right?', choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? 'In English, we read from left to right, so A comes first, then B, then C. This is right.' : 'In English, we read from left to right, not right to left, so A comes first and C comes last.', visual: { kind: 'letters', text: 'A B C' }, explainVisual: null };
+  'rw-order': (rng) => {
+    const line = pick(rng, QR6_LINES); const words = line.split(' '); const p = pick(rng, QR6_PLACES);
+    const others = shuffle(rng, [0, 1, 2, 3].filter((i) => i !== p.at)).slice(0, 2); const choices = shuffle(rng, [p.at, ...others]).map((i) => qr6Print(words[i])); const answer = qr6Print(words[p.at]);
+    return { type: 'choice', story: 'Look at this line.', prompt: `Which word do we read ${p.ask}?`, choices, answer, aboutWords: [`${p.ask} word`],
+      explain: p.say, visual: { kind: 'print', text: line }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(p.why[words.indexOf(c.slice(6))], `The word ${c.slice(6)}`)), alsoRight: [] };
+  },
+  'rw-sweep': (rng) => {
+    const page = pick(rng, QR6_PAGES); const i = randInt(rng, 0, 1); const now = page[i].split(' '); const next = page[i + 1].split(' ');
+    const last = next[next.length - 1]; const choices = shuffle(rng, [next[0], last, now[0]]).map(qr6Print); const answer = qr6Print(next[0]);
+    return { type: 'choice', story: `We read to the end of the ${i ? 'middle' : 'top'} line.`, prompt: 'Which word do we read next?', choices, answer, aboutWords: ['next line'],
+      explain: 'We go back left and down a line, so we read the first word on that line.', visual: qr6Page(page), explainVisual: null,
+      whyNot: { [qr6Print(last)]: qr6Why('is at the end of its line. Go back to the left first.', `The word ${last}`), [qr6Print(now[0])]: qr6Why('starts the line we just read. Go down to the next one.', `The word ${now[0]}`) }, alsoRight: [] };
+  },
+  'rw-letter-or-word': (rng) => {
+    const tiles = { letter: pick(rng, QR6_LETTERS), word: pick(rng, QR6_ONE), two: pick(rng, QR6_TWO) }; const k = pick(rng, QR6_KINDS);
+    const choices = shuffle(rng, Object.values(tiles)).map(qr6Print); const answer = qr6Print(tiles[k.kind]);
+    return { type: 'choice', story: null, prompt: k.ask, choices, answer, aboutWords: [k.kind === 'two' ? 'two words' : `one ${k.kind}`],
+      explain: k.say, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(QR6_KIND_WHY[Object.keys(tiles).find((t) => tiles[t] === c.slice(6))][k.kind])), alsoRight: [] };
+  },
+  'rw-spaces': (rng) => {
+    const [right, joined, splitA, splitB] = pick(rng, QR6_SPACED);
+    const wrong = pick(rng, [[joined, right.replace(/ /g, '')], [joined, pick(rng, [splitA, splitB])], [splitA, splitB]]);
+    const choices = shuffle(rng, [right, ...wrong]).map(qr6Print); const answer = qr6Print(right);
+    return { type: 'choice', story: `Listen. ${capFirst(right)}.`, printedStory: 'Listen, and look at the writing.', unvoicedStory: UNVOICED_SPACING, prompt: 'Which one has its spaces in the right places?', choices, answer, aboutWords: ['spaces'],
+      explain: 'There is a space between one word and the next, and never inside a word.', visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(c === qr6Print(joined) ? 'has two words stuck together, with a space missing.' : !c.includes(' ') ? 'has no spaces at all, so its words run together.' : 'has a space inside a word, so that word is broken in two.')), alsoRight: [] };
+  },
+  'rw-what-next': (rng) => {
+    const act = pick(rng, Object.keys(QR6_DOTS)); const page = pick(rng, QR6_DOTS[act]); const choices = shuffle(rng, Object.values(QR6_DO));
+    const actOf = (c) => Object.keys(QR6_DO).find((a) => QR6_DO[a] === c);
+    return { type: 'choice', story: 'This dot shows where we are on the page.', prompt: 'What do we do next?', choices, answer: QR6_DO[act], aboutWords: [act === 'turn' ? 'end of a page' : act === 'sweep' ? 'end of a line' : 'still on a line'],
+      explain: QR6_DO_SAY[act], visual: { kind: 'icon', name: `page~${page}` }, explainVisual: null,
+      whyNot: p3WhyNot(choices, QR6_DO[act], (c) => qr6Why(QR6_DO_WHY[act][actOf(c)], QR6_DO_NAME[actOf(c)])), alsoRight: [] };
   },
 });
 
@@ -60750,6 +60843,25 @@ export const DRAWING_NAMES = { outside: 'drawing of the sun and a ball', rain: '
 // Since pass NR the things with words of Words all around us and Print tells us something, each named as the lead's design names it: the
 // milk carton, the cubby with Sam's name, the shop's door, the crayon box, the note, and the note that says I like dogs.
 export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a name and a sun at the top', 'book~back': 'book with no name and no picture', 'book~down': 'book with its sun at the bottom', 'page~start': 'page with a dot at the top', 'page~end': 'page with a dot at the bottom', 'arrow~down': 'arrow pointing down',
+  // Which way we read's pages (pass QR, engineer L6), each by its lines and where its dot is, which is what a child looks at and never what
+  // to do next, and the page whose arrow goes back.
+  'page~two-start-two': 'page of two lines with a dot at the start of line two',
+  'page~two-end-one': 'page of two lines with a dot at the end of line one',
+  'page~two-end-two': 'page of two lines with a dot at the end of line two',
+  'page~three-start-one': 'page of three lines with a dot at the start of line one',
+  'page~three-start-two': 'page of three lines with a dot at the start of line two',
+  'page~three-start-three': 'page of three lines with a dot at the start of line three',
+  'page~three-middle-three': 'page of three lines with a dot at the middle of line three',
+  'page~three-end-one': 'page of three lines with a dot at the end of line one',
+  'page~three-end-two': 'page of three lines with a dot at the end of line two',
+  'page~three-end-three': 'page of three lines with a dot at the end of line three',
+  'page~four-middle-three': 'page of four lines with a dot at the middle of line three',
+  'page~four-start-four': 'page of four lines with a dot at the start of line four',
+  'page~four-end-one': 'page of four lines with a dot at the end of line one',
+  'page~four-end-two': 'page of four lines with a dot at the end of line two',
+  'page~four-end-three': 'page of four lines with a dot at the end of line three',
+  'page~four-end-four': 'page of four lines with a dot at the end of line four',
+  'page~sweep': 'page with an arrow from the end of one line to the start of the next',
   'milk~carton': 'milk carton', 'cubby~name': 'cubby with Sam\'s name', 'door~open': 'shop\'s door', 'box~crayons': 'crayon box', 'note~love': 'note', 'note~dogs': 'note that says I like dogs',
   // Since round three's screen read (pass NR): That reminds me!'s line 2 draws three clouds in a day sky, and a screen reader says so.
   'cloud~three': 'three clouds in the sky',

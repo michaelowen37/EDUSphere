@@ -61,7 +61,7 @@
 // and More small letters' four join, 66 in all, and their two yes-or-no kinds hide, 30 hiding kinds; their cards hold the question, as
 // Small letters' does, so 26 still ask.
 // Since pass NS (Mikey's answer "Q122 - A") Print tells us something's what this print tells us joins, 67 in all, the card's one bank that
-// asks no letters question: a hiding kind (one of 45 since pass QR), its card saying its question and listing its three answers in the buttons' order, its
+// asks no letters question: a hiding kind (one of 50 since pass QR), its card saying its question and listing its three answers in the buttons' order, its
 // picture hidden until Ready and its buttons numbered after it, as the which-sound kinds' are; its card holds the question, so 26 still
 // ask. Since then every heard card's line after its list is read too, worked out here from the question: each button's sound again where
 // the question shows a letter, each button's answer again where it shows a picture with print.
@@ -283,7 +283,7 @@ for (const theme of ['light', 'dark']) {
   await page.close();
 }
 // Check answer above the fold after Ready (pass NI's round one screen read): on a 375 by 667 phone, in both themes, as a child the educator
-// added sees the question (no Walkthrough Mode tab), every one of the banks on the list (44 in pass NI, 58 in pass NK, 66 in pass NL, 67 in pass NS, 68 since pass OD, with Draw and write about a story's letter, 100 since pass QR, with kindergarten's Letters lessons) at seeds 1 to 6 is shown with no voice, Ready is tapped, and
+// added sees the question (no Walkthrough Mode tab), every one of the banks on the list (44 in pass NI, 58 in pass NK, 66 in pass NL, 67 in pass NS, 68 since pass OD, with Draw and write about a story's letter, 109 since pass QR, with kindergarten's Letters lessons) at seeds 1 to 6 is shown with no voice, Ready is tapped, and
 // Check answer must end above the fold, its bottom read with the test page's own margin taken off (the fold check reads the same with a
 // voice). Near miss: Show the words again put back between the answers and Check answer, where round one had it, on Write it by its
 // sounds' word kind at seed 2, caught.

@@ -1341,7 +1341,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.13D', text: 'Identify ways that young plants resemble the parent plant.', moduleIds: ['a-plant-diary'] },
       { framework: 'CCSS', code: 'NGSS 2-PS1-1', text: 'Plan and conduct an investigation to describe and classify different kinds of materials by their observable properties.', moduleIds: ['sort-by-looks'] },
       { framework: 'CCSS', code: 'NGSS 3-PS2-3', text: 'Ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other.', moduleIds: ['magnets-k'] },
-      { framework: 'CCSS', code: 'NGSS 1-PS4-2', text: 'Make observations to construct an evidence-based account that objects can be seen only when illuminated.', moduleIds: ['light-and-shadows'] },
+      { framework: 'CCSS', code: 'NGSS 1-PS4-2', text: 'Make observations to construct an evidence-based account that objects in darkness can be seen only when illuminated.', moduleIds: ['light-and-shadows'] },
       { framework: 'CCSS', code: 'NGSS 1-PS4-3', text: 'Plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light.', moduleIds: ['light-and-shadows'] },
       { framework: 'CCSS', code: 'NGSS K-ESS2-1', text: 'Use and share observations of local weather conditions to describe patterns over time.', moduleIds: ['kinds-of-weather'] },
       { framework: 'CCSS', code: 'NGSS K-LS1-1', text: 'Use observations to describe patterns of what plants and animals (including humans) need to survive.', moduleIds: ['living-or-not', 'what-plants-need', 'animal-needs'] },

@@ -57884,7 +57884,7 @@ Object.assign(GENERATORS, {
     const heard = pick(rng, said); const out = pick(rng, [ALPHABET[i - 1], ALPHABET[i + 5]].filter(Boolean));
     return { type: 'choice', story: `Keiko says some letters. ${said.join(', ')}.`, printedStory: 'Listen to Keiko say some letters.', prompt: 'Which letter did she skip?', choices: shuffle(rng, [x, heard, out]), answer: x,
       explain: `Keiko skipped ${x}, which goes between ${run[k - 1]} and ${run[k + 1]}.`, visual: null, explainVisual: { kind: 'letters', text: run.split('').join(' ') },
-      whyNot: { [heard]: { name: `The letter ${heard}`, why: 'is one Keiko said. Listen for the place where she jumps.' }, [out]: { name: `The letter ${out}`, why: `comes ${out < run ? 'before' : 'after'} all the letters Keiko said. Listen for a jump in the middle.` } },
+      whyNot: { [heard]: { name: `The letter ${heard}`, why: 'is one Keiko said. Listen for the place where she jumps.' }, [out]: { name: `The letter ${out}`, why: `comes ${out < run ? 'before' : 'after'} all the letters Keiko said. Listen for the jump in the middle.` } },
       alsoRight: [], aboutWords: [`letter ${x}`], asksFirstOf: [run[k - 1] + x, x + run[k + 1]], saysFirstOf: qr1Doors(run) };
   },
   // The first or the last letter of a printed word, among the word's own letters, so finding a letter that is in the word is not enough.
@@ -57954,8 +57954,9 @@ const QR1_B = {
     q: { circle: 'has a circle', line: 'has a line that hangs down', order: 'has its circle first', dot: 'has no dot' },
   },
   near: { b: ['d', 'p'], d: ['b', 'q'], j: ['l', 'd'], l: ['j', 'b'], p: ['q', 'l'], q: ['p', 'j'] },
-  // No word here is shown with a big I beside a small l: a big I and a small l are the same mark on a screen (EARMARKS A37).
-  words: [['big', 'dig', 'pig'], ['bug', 'dug', 'jug'], ['bad', 'dad', 'pad'], ['leg', 'beg', 'peg'], ['log', 'dog', 'jog'], ['lot', 'dot', 'pot'], ['led', 'bed', 'red'], ['quit', 'suit', 'quiz'], ['jam', 'jab', 'jar']],
+  // No word here is shown with a big I beside a small l: a big I and a small l are the same mark on a screen (EARMARKS A37). And none is the
+  // word big, which the question itself says (Here is a word in big letters).
+  words: [['dig', 'pig', 'dip'], ['bug', 'dug', 'jug'], ['bad', 'dad', 'pad'], ['leg', 'beg', 'peg'], ['bog', 'dog', 'log'], ['lot', 'dot', 'pot'], ['led', 'bed', 'red'], ['quit', 'suit', 'quiz'], ['jam', 'jab', 'jar']],
   starts: { b: ['bed', 'bug', 'bus'], d: ['dog', 'dig', 'dot'], j: ['jet', 'job', 'jug'], l: ['leg', 'lip', 'lid'], p: ['pig', 'pup', 'pot'], q: ['quit', 'quiz', 'quilt'] },
 };
 // The six kinds of a big and small lesson, from its table. Only the first names a letter, so only it needs the voice or the grown-up's card.
@@ -57965,7 +57966,7 @@ const QR1_B = {
 //   - same: a big and a small letter side by side, and whether they are the same letter, half the time each.
 //   - same-word: a whole word in big letters, and the same word in small letters among two that differ from it by a letter or two.
 //   - word-start: a big letter shown and not named, and the word that starts with its small letter; where a word has that letter later on,
-//     such a word is one of the wrong ones, so finding the letter somewhere is not enough.
+//     such a word is one of the wrong ones, so finding the letter somewhere is not enough, and the other starts with its nearest letter.
 function qr1CaseBanks(cfg, tag) {
   const { letters, look, riddle, has, near } = cfg;
   const threes = letters.flatMap((a, i) => letters.slice(i + 1).flatMap((b, j) => letters.slice(i + j + 2).map((c) => [a, b, c])));
@@ -57973,7 +57974,11 @@ function qr1CaseBanks(cfg, tag) {
   // Every screen of three with each of its letters asked in turn, so each letter shown is the right one a third of the time.
   const asked = (screens) => screens.flatMap((three) => three.map((x) => [x, three.filter((y) => y !== x)]));
   const BY_EAR = asked(threes.filter((three) => !anyTwo(three, qr1Alike)));
-  const BY_LOOK = asked(threes.filter((three) => anyTwo(three, (x, y) => near[x].includes(y))));
+  // By look alone two letters easy to take for each other are always there; and twice more for each letter with its very nearest one, so a
+  // child who mixes up b and d meets them together more often than not (every letter is the right one a third of the time still, since
+  // each is the nearest of exactly one other).
+  const BY_LOOK = [...asked(threes.filter((three) => anyTwo(three, (x, y) => near[x].includes(y)))),
+    ...[1, 2].flatMap(() => letters.flatMap((x) => letters.filter((y) => y !== x && y !== near[x][0]).map((y) => [x, [near[x][0], y]])))];
   const WORDS = cfg.words.flatMap((three) => three.map((w) => [w, three.filter((y) => y !== w)]));
   const ALL_STARTS = letters.flatMap((x) => cfg.starts[x]);
   const big = (x) => x.toUpperCase(); const key = (x) => `letter ${x}`;
@@ -58015,7 +58020,7 @@ function qr1CaseBanks(cfg, tag) {
   };
   const wordStart = (rng) => {
     const x = pick(rng, letters); const w = pick(rng, cfg.starts[x]); const clear = (y) => cfg.starts[y].filter((o) => !o.includes(x));
-    const later = ALL_STARTS.filter((o) => o[0] !== x && o.includes(x)); const [y1, y2] = shuffle(rng, near[x]);
+    const later = ALL_STARTS.filter((o) => o[0] !== x && o.includes(x)); const [y1, y2] = near[x];
     const one = pick(rng, later.length ? later : clear(y2)); const two = pick(rng, clear(y1).filter((o) => o !== one));
     const others = [one, two];
     return { type: 'choice', story: 'Here is a big letter.', prompt: 'Which word starts with its small letter?', choices: shuffle(rng, [w, ...others]).map((o) => `print:${o}`), answer: `print:${w}`,

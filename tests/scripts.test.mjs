@@ -16,7 +16,7 @@ const fragments = []; const mismatches = [];
 // Lines whose start-with words wait for their grade's pass (EARMARKS A27): pre-K 4's Big letters says apple starts with A over
 // the letter A alone, and kindergarten's Letter names says Jam starts with J over JAM with nothing lit. The list may only shrink,
 // and a line fixed comes off it.
-const START_WAITS = ['letter-names 4']; const startWaited = [];   // Big letters' apple has a line of its own since pass MM
+const START_WAITS = []; const startWaited = [];   // kindergarten's jam is shown with its J lit since pass QR (engineer L1), so none waits; Big letters' apple has a line of its own since pass MM
 // Drawn things inside a pair or a row that older lessons' lines never name (pass MQ; EARMARKS A49): each waits by module and name
 // until its course's review names it or shows what the line says. The list may only shrink. Since round two's lesson read it holds
 // the lone icon too, and the lines that open with an instruction word (Two steps' and Three steps' cups, spoons and chair on "Listen
@@ -404,8 +404,9 @@ const namesBad = new Set();
 // Since pass MO (the proof of round one's checks: Two ideas with its triangle line removed passed, since the lesson's paragraphs
 // still named the triangle) a read-aloud lesson with a spoken script is read by what the child hears, the script alone, since its
 // paragraphs never reach a pre-reader (CLAUDE.md, spoken lessons). HEARD_WAITS lists the lessons whose script waits for their
-// grade's review (EARMARKS A44); the list may only shrink, and a lesson fixed comes off it.
-const HEARD_WAITS = ['big-and-small-letters']; const heardWaited = new Set();
+// grade's review (EARMARKS A44); the list may only shrink, and a lesson fixed comes off it. Kindergarten's Big and small letters, the
+// last on it, says every letter it asks since pass QR (engineer L1), so it is empty.
+const HEARD_WAITS = []; const heardWaited = new Set();
 for (const id of reviewedIds) { const m = L.getModule(id); if (!m) continue;
   const course = L.COURSES.find((c) => c.modules.some((x) => x.id === id)); const heard = !!(course && course.readAloud && (m.lesson.script || []).length);
   const oldRaw = [...m.lesson.paragraphs, m.lesson.keyIdea, (m.lesson.example || {}).caption || '', ...L.readAloudScript(m).map((s) => s.say)].join(' ');

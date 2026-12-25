@@ -61,6 +61,7 @@ const KINDS = ['icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid',
   'tray', 'tenframe',   // since pass QQ (engineer KC1): a tray of dots, or an empty one, and a ten frame, on an answer tile
   'skylab',   // since pass QR (engineer S1): a thing and its light, a wall, a time of day, a weather chart or picture, or a thing the wind moves, on an answer tile
   'lay', 'sorted',   // since pass QQ (engineer KC8): two ribbons, two towers, or shapes sorted into trays, on an answer tile
+  'world',   // since pass QR (engineer S4): Test a push's to Get ready for the weather's pushes, roofs, animals, places, clues and weather
   'move'];   // since pass ON (engineer E1): a thing still or moving, pushed, pulled or stopped far or close, on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft

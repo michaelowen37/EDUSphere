@@ -165,6 +165,9 @@ const PICTURE_NAMES = {
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line
+  // names every picture it shows, by the word or two that tell it (qrs4Heard).
+  world: { every: true, unnamed: (h, said) => L.qrs4Tokens(h).filter((t) => !L.qrs4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qrs4Name(t)) },
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).

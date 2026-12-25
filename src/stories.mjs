@@ -16182,6 +16182,13 @@ export const COLOR_PAGES = {
   'little-word-at-the-end': ['D465', 'A fox sitting in a big open box beside a striped chair, a round ball on the floor and a cake with dots on a small table, drawn as an outline to color'],
   'wait-for-the-last-sound': ['D466', 'A goat standing by a wooden fence under a big round moon, a boat tied up on a small pond behind it, flowers in the grass, drawn as an outline to color'],
   'words-with-a-job': ['D467', 'A boy tiptoeing between two tall trees, a bird on a branch above him and a turtle below him in the grass, a striped kite high in the sky, drawn as an outline to color'],
+  // Coloring pages of the five new science lessons (pass QR, engineer S4): a ramp and a truck, a blanket roof, a forest home, a beaver's dam, and
+  // what gets us ready for rain. No people.
+  'test-a-push': ['D468', 'A wide wooden ramp made from a board leaning on a block, a big toy truck rolling down it, a flag on a pole at the end of the floor, and a big round ball with stripes beside a plump pillow, drawn as an outline to color'],
+  'make-some-shade': ['D469', 'A big striped blanket held up on four poles like a roof, a teddy bear sitting under it on a round mat, a tall glass of water beside the bear, two big flowers in the grass and a round sun above, drawn as an outline to color'],
+  'a-place-to-live': ['D470', 'A squirrel holding a nut on the branch of a big tree with a round hole in its trunk, a bear at the opening of a rocky den, a stream running past and a bush with big round berries, drawn as an outline to color'],
+  'who-changed-this-place': ['D471', 'A beaver sitting on a dam of thick sticks across a stream, a bird\'s nest with two eggs on a branch above it, and a spider web with a small spider between two bushes, drawn as an outline to color'],
+  'get-ready-for-weather': ['D472', 'A big rain cloud with fat raindrops over a small house, a pair of rain boots and an umbrella by the door, a coat on a hook and a flashlight on a small table, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

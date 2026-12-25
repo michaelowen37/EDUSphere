@@ -1324,7 +1324,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.10C', text: 'Identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon.', moduleIds: ['kinds-of-weather'] },
       { framework: 'TEKS', code: 'K.5G', text: 'Describe how factors or conditions can cause objects, organisms, and systems to either change or stay the same.', moduleIds: ['hot-and-cold'] },
       { framework: 'TEKS', code: 'K.12A', text: 'Observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow.', moduleIds: ['what-plants-need'] },
-      { framework: 'TEKS', code: 'K.12B', text: 'Observe and identify the dependence of animals on air, water, food, space, and shelter.', moduleIds: ['living-or-not'] },
+      { framework: 'TEKS', code: 'K.12B', text: 'Observe and identify the dependence of animals on air, water, food, space, and shelter.', moduleIds: ['living-or-not', 'a-place-to-live'] },
       // Earmark E1 (pass KK): the six codes no module taught, each read in 19 TAC 112.2 (Adopted 2021). K.6, K.7 and K.11
       // are single expectations in the published text, so they take no letter.
       { framework: 'TEKS', code: 'K.6', text: 'Identify and record observable physical properties of objects, including shape, color, texture, and material, and generate ways to classify objects.', moduleIds: ['sort-by-looks'] },
@@ -1340,8 +1340,16 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'NGSS K-ESS2-1', text: 'Use and share observations of local weather conditions to describe patterns over time.', moduleIds: ['kinds-of-weather'] },
       { framework: 'CCSS', code: 'NGSS K-LS1-1', text: 'Use observations to describe patterns of what plants and animals (including humans) need to survive.', moduleIds: ['living-or-not', 'what-plants-need', 'animal-needs'] },
       { framework: 'CCSS', code: 'NGSS K-PS3-1', text: "Make observations to determine the effect of sunlight on Earth's surface.", moduleIds: ['hot-and-cold'] },
-      // Pass QR: what makes shade, and that shade is cooler; the designing and the building of a shade are left out (EARMARKS E51).
-      { framework: 'CCSS', code: 'NGSS K-PS3-2', text: 'Use tools and materials to design and build a structure that will reduce the warming effect of sunlight on an area.', moduleIds: ['hot-and-cold'] },
+      // Pass QR (engineer S4): the seven kindergarten expectations of the Next Generation Science Standards no lesson taught before pass QR, each read in the
+      // National Academies Press's copy of the standards and taught in part, as each lesson's citation says.
+      { framework: 'CCSS', code: 'NGSS K-PS2-1', text: 'Plan and conduct an investigation to compare the effects of different strengths or different directions of pushes and pulls on the motion of an object.', moduleIds: ['test-a-push'] },
+      { framework: 'CCSS', code: 'NGSS K-PS2-2', text: 'Analyze data to determine if a design solution works as intended to change the speed or direction of an object with a push or a pull.', moduleIds: ['test-a-push'] },
+      // What makes shade, and that shade is cooler (Hot and cold), then planning, testing and mending one (Make some shade); the building is left out (E56).
+      { framework: 'CCSS', code: 'NGSS K-PS3-2', text: 'Use tools and materials to design and build a structure that will reduce the warming effect of sunlight on an area.', moduleIds: ['hot-and-cold', 'make-some-shade'] },
+      { framework: 'CCSS', code: 'NGSS K-ESS2-2', text: 'Construct an argument supported by evidence for how plants and animals (including humans) can change the environment to meet their needs.', moduleIds: ['who-changed-this-place'] },
+      { framework: 'CCSS', code: 'NGSS K-ESS3-1', text: 'Use a model to represent the relationship between the needs of different plants or animals (including humans) and the places they live.', moduleIds: ['a-place-to-live'] },
+      { framework: 'CCSS', code: 'NGSS K-ESS3-2', text: 'Ask questions to obtain information about the purpose of weather forecasting to prepare for, and respond to, severe weather.', moduleIds: ['get-ready-for-weather'] },
+      { framework: 'CCSS', code: 'NGSS K-ESS3-3', text: 'Communicate solutions that will reduce the impact of humans on the land, water, air, and/or other living things in the local environment.', moduleIds: ['who-changed-this-place'] },
     ],
   },
   {

@@ -23848,7 +23848,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'We raise a hand before we talk, so everyone can be heard. Without that rule, everybody talks at once, and nobody can hear a thing.', show: { kind: 'serve', show: 'rule.hand+trouble.hand' } },
         { say: 'We wait for a turn at the slide, so everyone gets a turn. Without that rule, some friends never get to slide. That is not fair!', show: { kind: 'serve', show: 'rule.turn+trouble.turn' } },
         { say: 'Home has rules too. We put our toys away, so nobody steps on them. We wash our hands before we eat, so germs stay out of our food.', show: { kind: 'serve', show: 'rule.toys+rule.wash' } },
-        { say: 'A germ is a living thing too small to see, and some germs make us sick. These hands are muddy, so what helps before lunch? Washing them!', show: { kind: 'serve', show: 'trouble.wash+rule.wash' } },
+        { say: 'Germs are tiny, too small to see, and some germs can make us sick. These hands are muddy, so what helps before lunch? Washing them!', show: { kind: 'serve', show: 'trouble.wash+rule.wash' } },
         { say: 'So rules do two jobs. They keep us safe, like the stop sign, and they make things fair, like a turn at the slide.', show: { kind: 'serve', show: 'rule.stop+rule.turn' } },
         { say: 'Uh oh! Toys are all over the floor, and Grandpa almost trips. Which rule helps here? We put our toys away.', show: { kind: 'serve', show: 'trouble.toys+rule.toys' } },
         { say: 'Listen. Wash your hands before you eat. Is this a rule? Yes, because it tells us what to do. Now listen again, because this one is different. My hands are cold. Is this a rule? No, it tells how hands feel, and not what to do.', show: { kind: 'serve', show: 'rule.wash' } },
@@ -23959,13 +23959,13 @@ function KINDER_CIVICS_MODULES() { return [
       keyIdea: 'Police officers, firefighters, military members, veterans and elected officials help our town and our country. People work to earn money, to take care of a family and to help the town.',
       example: { kind: 'serve', show: 'who.military.b+who.veteran.a', caption: 'A military member serves now. A veteran served before, and is done.' },
       script: [
-        { say: 'Bertrand\'s town has lots of helpers. A police officer makes sure drivers follow the rules of the road. A firefighter puts out fires.', show: { kind: 'serve', show: 'who.police.b+who.fire.a' } },
+        { say: 'Percival\'s town has lots of helpers. A police officer makes sure drivers follow the rules of the road. A firefighter puts out fires.', show: { kind: 'serve', show: 'who.police.b+who.fire.a' } },
         { say: 'Who makes this street safe for children? A police officer stops the cars. And who helps at this house? A firefighter sprays water on the fire until it is out.', show: { kind: 'serve', show: 'help.police+help.fire' } },
         { say: 'Which helper serves in the military now? This one, a military member. The Army, the Navy and the Air Force are all parts of our military.', show: { kind: 'serve', show: 'who.military.b' } },
         { say: 'How does this helper help? Military members help keep our whole country safe. And after a big flood, they bring people food and clean water.', show: { kind: 'serve', show: 'who.military.a+help.military' } },
-        { say: 'This is Bertrand\'s grandpa. He was in the Navy long ago, so he is a veteran. A veteran is a person who served in the military before and is done now.', show: { kind: 'serve', show: 'who.veteran.a' } },
+        { say: 'This is Percival\'s grandpa. He was in the Navy long ago, so he is a veteran. A veteran is a person who served in the military before and is done now.', show: { kind: 'serve', show: 'who.veteran.a' } },
         { say: 'Which helper served in the military before, and is done now? This one is a veteran too! A veteran can be a man or a woman, old or young.', show: { kind: 'serve', show: 'who.veteran.b' } },
-        { say: 'Is this helper done serving in the military? Yes. So today this veteran visits Bertrand\'s class and tells the children what it was like to live on a ship, far from home.', show: { kind: 'serve', show: 'help.veteran' } },
+        { say: 'Is this helper done serving in the military? Yes. So today this veteran visits Percival\'s class and tells the children what it was like to live on a ship, far from home.', show: { kind: 'serve', show: 'help.veteran' } },
         { say: 'Who leads the town? The mayor does. The people chose the mayor by voting, and a leader the people vote for is called an elected official.', show: { kind: 'serve', show: 'who.mayor.b' } },
         { say: 'Which helper does this job? The mayor. The mayor meets with the town\'s other leaders, and together they choose what to build and what to fix, like a road or a park.', show: { kind: 'serve', show: 'help.mayor' } },
         { say: 'Did the people choose this helper by voting? Yes, they voted for the mayor. How about the firefighter? No, a firefighter learns to do the job and gets hired.', show: { kind: 'serve', show: 'who.mayor.a+who.fire.b' } },
@@ -24038,7 +24038,7 @@ function KINDER_CIVICS_MODULES() { return [
       example: { kind: 'civic', show: 'one.both', caption: 'Look at both flags. Fifty stars for the country, and one lone star for Texas.' },
       pictures: [{ serial: 'P393', step: 16, alt: 'A small boy with short curly black hair and brown skin in a yellow raincoat, standing on a wet sidewalk and pointing up at something above the picture, out of view, his grandfather with a gray beard and brown skin in a dark green sweater standing right beside him, both looking up and smiling' }],
       script: [
-        { say: 'Dashiell sees two flags at his school. Many stars, the United States flag. One star, the Texas flag! What does each part stand for?', show: { kind: 'civic', show: 'us+tx' } },
+        { say: 'Selim sees two flags at his school. Many stars, the United States flag. One star, the Texas flag! What does each part stand for?', show: { kind: 'civic', show: 'us+tx' } },
         { say: 'Count the stars on the United States flag by tens. Ten, twenty, thirty, forty, fifty! Fifty stars, one for each of our fifty states.', show: { kind: 'civic', show: 'us' } },
         { say: 'Here is a map of our country. Texas is one of the fifty states, so one of those fifty stars is for Texas.', show: { kind: 'civic', show: 'map.tx' } },
         { say: 'Now look at a piece with stripes. The United States flag has thirteen stripes, for the thirteen colonies that became our first states. A colony is a place ruled by a country far away.', show: { kind: 'civic', show: 'bit.stripes' } },
@@ -24062,10 +24062,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'people-who-shaped-us',
-    order: 8,
+    order: 9,
     title: 'Three people who shaped Texas',
     tagline: 'Austin, Navarro and Houston',
-    requires: ['our-two-flags'],
+    requires: ['george-washington'],
     lesson: {
       // Rebuilt in pass QT (engineer CD; the third part of reader KRD's split of People who shaped Texas and America, whose Washington and Columbus
       // have lessons of their own now). Three Texans, each by what he did, and what Texas was, in order, on three maps. Austin stays beside Navarro
@@ -24190,18 +24190,18 @@ function KINDER_CIVICS_MODULES() { return [
       keyIdea: 'A map is a drawing of a place from above, and its key tells what the shapes stand for. A globe is a round model of the whole Earth.',
       example: { kind: 'atlas', show: 'town.sytc.0+key.school.store.house', caption: 'The key tells what each shape on the map stands for.' },
       script: [
-        { say: 'Emre and his dad are in a town they have never seen before. How will they find their way? They have a map.', show: { kind: 'atlas', show: 'look.map' } },
+        { say: 'Demir and his dad are in a town they have never seen before. How will they find their way? They have a map.', show: { kind: 'atlas', show: 'look.map' } },
         { say: 'A map is a drawing of a place from above, the way a bird would see it.', show: { kind: 'atlas', show: 'town.sytc.0' } },
-        { say: 'On this map, the blue part is a river, and a bridge goes over it. The star shows where Emre is.', show: { kind: 'atlas', show: 'town.sytc.0' } },
+        { say: 'On this map, the blue part is a river, and a bridge goes over it. The star shows where Demir is.', show: { kind: 'atlas', show: 'town.sytc.0' } },
         { say: 'What are the shapes for? Each one stands for a real place, and the key tells which. Here the square stands for the school, the triangle for the store and the circle for the house.', show: { kind: 'atlas', show: 'town.sytc.0+key.school.store.house' } },
         { say: 'What does the triangle stand for on this map? Look for the triangle in the key. The store is right next to it.', show: { kind: 'atlas', show: 'town.sytc.0+key.school.store.house' } },
         { say: 'This is another town, and its key is different. Now the triangle stands for the park, the square for the library and the circle for the school. So look at the key every time!', show: { kind: 'atlas', show: 'town.ctys.0+key.library.park.school' } },
-        { say: 'Emre starts at the star and follows the dots. Where does he go? The dots go to the square, and in the key that is the library.', show: { kind: 'atlas', show: 'town.ctys.s+key.library.park.school' } },
+        { say: 'Demir starts at the star and follows the dots. Where does he go? The dots go to the square, and in the key that is the library.', show: { kind: 'atlas', show: 'town.ctys.s+key.library.park.school' } },
         { say: 'Does he cross the river to get to the school? Yes. The star is on one side of the river, the circle is on the other side, and the key says the circle is the school.', show: { kind: 'atlas', show: 'town.ctsy.0+key.house.park.school' } },
         { say: 'Is the park on his side of the river? In the key, the triangle is the park, and it is on the same side as the star. So yes, he can walk there and never cross the river.', show: { kind: 'atlas', show: 'town.ctsy.0+key.house.park.school' } },
         { say: 'A globe is a round model of the whole Earth. The Earth is round like a ball, and so is the globe.', show: { kind: 'atlas', show: 'look.globe' } },
         { say: 'You can spin a globe to see every side of the Earth. Here is one side of the globe, and here is another.', show: { kind: 'atlas', show: 'globe.a.0+globe.b.0' } },
-        { say: 'Emre puts a star on the globe. Is the star on water or on land? It is on water, because blue on a globe is water.', show: { kind: 'atlas', show: 'globe.a.atl1' } },
+        { say: 'Demir puts a star on the globe. Is the star on water or on land? It is on water, because blue on a globe is water.', show: { kind: 'atlas', show: 'globe.a.atl1' } },
         { say: 'Now the star is on land. This globe shows all the land in green.', show: { kind: 'atlas', show: 'globe.b.land2' } },
         { say: 'Which one shows the whole Earth? The globe. Which one shows the way to the store? The map, with its roads and its river. And which one was made with a camera? The photo, and it shows how the store looks from the street, with its door.', show: { kind: 'atlas', show: 'look.globe+look.map+look.photo' } },
         { say: 'Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with cities like Austin.', show: { kind: 'atlas', show: 'globe.a.tx+dot.austin' } },
@@ -24225,7 +24225,7 @@ function KINDER_CIVICS_MODULES() { return [
       keyIdea: 'A continent is a very large piece of land. We live in North America, the Atlantic Ocean is between us and Europe, and Texas is one piece of our continent.',
       example: { kind: 'atlas', show: 'gold.flat.na', caption: 'North America, the continent where we live, is in gold.' },
       script: [
-        { say: 'Kavya has a letter from her aunt, and it came from Europe. Where is that? She gets out the globe to see.', show: { kind: 'atlas', show: 'look.globe' } },
+        { say: 'Nandini has a letter from her aunt, and it came from Europe. Where is that? She gets out the globe to see.', show: { kind: 'atlas', show: 'look.globe' } },
         { say: 'A continent is a very large piece of land on Earth. The gold part is a continent, and its name is North America. It is the continent where we live.', show: { kind: 'atlas', show: 'gold.flat.na' } },
         { say: 'A globe and a map show the same places. Here is North America on the globe, and here is North America on the map.', show: { kind: 'atlas', show: 'gold.a.na+gold.flat.na' } },
         { say: 'This gold part is Europe, another continent. Her aunt lives here.', show: { kind: 'atlas', show: 'gold.a.eu+gold.flat.eu' } },
@@ -24340,20 +24340,20 @@ function KINDER_CIVICS_MODULES() { return [
       keyIdea: 'A tradition is something a family does again and again. Families do things in different ways, and every family needs food, sleep and love.',
       example: { kind: 'hearth', show: 'do.pancakes+do.candle', caption: 'Pancakes every Saturday are one family\'s tradition. Candles every winter are another\'s.' },
       script: [
-        { say: 'This is Nestor\'s family, and this is Ulla\'s family. A family is people who love and care for each other.', show: { kind: 'hearth', show: 'fam.nestor+fam.ulla' } },
+        { say: 'This is Nestor\'s family, and this is Xiomara\'s family. A family is people who love and care for each other.', show: { kind: 'hearth', show: 'fam.nestor+fam.xiomara' } },
         { say: 'Some children live with a mom and a dad, some with one parent, and some with grandparents. Some live with other grown-ups who love and care for them, like an aunt, a stepdad or a foster family. All of these are families!', show: { kind: 'hearth', show: 'fam.two+fam.one+fam.grand+fam.aunt' } },
         { say: 'Families can be different. Some speak Spanish at home, and some speak English, Vietnamese, Arabic or another language. Some talk in sign language, with their hands.', show: { kind: 'hearth', show: 'life.speak+life.sign' } },
         { say: 'Some families go to a church, a synagogue, a mosque or a temple. Some pray at home, and some do not belong to a religion. Each family decides.', show: { kind: 'hearth', show: 'fam.grand+fam.nestor' } },
         { say: 'Families are alike, too. Every family needs food, sleep and people who love them.', show: { kind: 'hearth', show: 'buy.meal+life.sleep+life.love' } },
         { say: 'One family lives in an apartment. The other family lives in a house. Are they alike in this way, or different? Different! But both families need sleep every night, so in that way they are alike.', show: { kind: 'hearth', show: 'buy.apartment+buy.house' } },
         { say: 'Every Saturday morning, Nestor\'s family makes pancakes. They made them last Saturday, and they will make them again next Saturday. That is a tradition, something a family does again and again.', show: { kind: 'hearth', show: 'do.pancakes' } },
-        { say: 'One time, Ulla\'s family made pancakes, too, when a friend came over. Is this a tradition? No, because they never made them again. Did this happen just one time? Yes!', show: { kind: 'hearth', show: 'do.pancakes' } },
-        { say: 'On Friday nights, Ulla\'s family plays a game, and on Wednesday nights, they read a story. It is Friday night. What will they do now? They will play a game, because a tradition helps us know what is coming!', show: { kind: 'hearth', show: 'do.game+do.story' } },
+        { say: 'One time, Xiomara\'s family made pancakes, too, when a friend came over. Is this a tradition? No, because they never made them again. Did this happen just one time? Yes!', show: { kind: 'hearth', show: 'do.pancakes' } },
+        { say: 'On Friday nights, Xiomara\'s family plays a game, and on Wednesday nights, they read a story. It is Friday night. What will they do now? They will play a game, because a tradition helps us know what is coming!', show: { kind: 'hearth', show: 'do.game+do.story' } },
         { say: 'Some traditions come once a year. In the spring, Nestor\'s family plants flowers, and in the summer they have a picnic. They take a long walk in the fall, and they light candles in the winter.', show: { kind: 'hearth', show: 'do.plant+do.picnic+do.walk+do.candle' } },
         { say: 'Why do traditions matter? Nestor\'s grandma sings him a song at bedtime, and her own grandma sang it to her. A tradition helps us remember our family, and it helps us feel that we belong.', show: { kind: 'hearth', show: 'do.song' } },
-        { say: 'On Sunday, Nestor\'s family makes soup with a grandma. On Sunday, Ulla\'s family plays a game with an uncle. What is the same for both families? The day! Both families picked Sunday to be together.', show: { kind: 'hearth', show: 'do.soup+do.game' } },
-        { say: 'On Monday, both families read a story. A cousin comes to Nestor\'s home, and an aunt comes to Ulla\'s. What is different for the two families? Who comes! What they do is the same.', show: { kind: 'hearth', show: 'do.story' } },
-        { say: 'Nestor eats a new soup at Ulla\'s home. Which words are kind? He can say, tell me about it! He can ask her, may I try it with you? Or he can ask, what do you like best about it? If his family makes soup in a different way, he can say, our family does it another way.', show: { kind: 'hearth', show: 'life.ask+do.soup' } },
+        { say: 'On Sunday, Nestor\'s family makes soup with a grandma. On Sunday, Xiomara\'s family plays a game with an uncle. What is the same for both families? The day! Both families picked Sunday to be together.', show: { kind: 'hearth', show: 'do.soup+do.game' } },
+        { say: 'On Monday, both families read a story. A cousin comes to Nestor\'s home, and an aunt comes to Xiomara\'s. What is different for the two families? Who comes! What they do is the same.', show: { kind: 'hearth', show: 'do.story' } },
+        { say: 'Nestor eats a new soup at Xiomara\'s home. Which words are kind? He can say, tell me about it! He can ask her, may I try it with you? Or he can ask, what do you like best about it? If his family makes soup in a different way, he can say, our family does it another way.', show: { kind: 'hearth', show: 'life.ask+do.soup' } },
         { say: 'Which words could hurt a friend? Nestor never tells her, that is silly. He never tells her, our way is better. Some words that hurt are not even true, like you are doing it wrong, or nobody does that. No family\'s way is the best way.', show: { kind: 'hearth', show: 'life.ask' } },
         { say: 'Now you try, with your grown-up. Name one thing your family does again and again. When do you do it, and who comes?', show: { kind: 'hearth', show: 'fam.two+fam.aunt' } },
       ],
@@ -24408,7 +24408,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'george-washington',
-    order: 9,
+    order: 8,
     title: 'George Washington',
     tagline: 'A boy, a general, and the first president',
     requires: ['our-two-flags'],
@@ -24464,7 +24464,7 @@ function KINDER_CIVICS_MODULES() { return [
       pictures: [{ serial: 'P47', step: 6, alt: 'Christopher Columbus\'s three wooden sailing ships on the ocean, land in sight' }, { serial: 'P397', step: 14, alt: 'A small girl with a high puff of black hair and dark brown skin in a teal dress, resting one finger on a big round globe on a low table, her mother with short twists and dark brown skin in a white blouse kneeling right beside her and looking at the same spot' }],
       script: [
         { say: 'Rosamund spins a globe. So much of it is blue, and the blue is water! Once, three ships crossed one of those oceans.', show: { kind: 'icon', name: 'globe' } },
-        { say: 'This map shows the Atlantic Ocean. What is the water between Europe and the Americas? The Atlantic Ocean!', show: { kind: 'civic', show: 'sea.map' } },
+        { say: 'This map shows the Atlantic Ocean. North America and South America together are called the Americas. What is the water between Europe and the Americas? The Atlantic Ocean!', show: { kind: 'civic', show: 'sea.map' } },
         { say: 'Christopher Columbus was a sailor. In 1492 his trip began in Spain. Where is the star on this map? On Spain, the orange land in Europe.', show: { kind: 'civic', show: 'sea.spain' } },
         { say: 'Where did Columbus think he was going? To Asia. Other ships went down along Africa to get there. He wanted a new way.', show: { kind: 'civic', show: 'sea.south' } },
         { say: 'Columbus sailed west. On this map, west is to the left. The arrow goes from Spain, across the ocean, to the Americas.', show: { kind: 'civic', show: 'sea.go' } },
@@ -26059,15 +26059,15 @@ function ECONK_MODULES() { return [
       pictures: [{ serial: 'P407', step: 6, alt: 'A small town street with three places to buy things in a row, a wooden farm stand piled with tomatoes, corn and pumpkins, a small bakery store with a striped awning and bread in its window, and an ice cream cart under a pink and white umbrella, one smiling seller at each one, a woman with deep brown skin at the stand, a man with light brown skin in the store doorway and a woman with fair skin at the cart' }],
       script: [
         { say: 'A trade is a swap, giving something to get something in return. One friend gives a puzzle and gets a ball.', show: { kind: 'money', show: 'swap.puzzle.ball' } },
-        { say: 'This is Emeric. He has a puzzle in his hands, but he is thinking about a ball, because that is what he wants.', show: { kind: 'money', show: 'kid.a.puzzle.ball' } },
+        { say: 'This is Orhan. He has a puzzle in his hands, but he is thinking about a ball, because that is what he wants.', show: { kind: 'money', show: 'kid.a.puzzle.ball' } },
         { say: 'Who will trade with him? This friend will! She has a ball, and she wants a puzzle, so both of them are glad.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.b.ball.puzzle' } },
-        { say: 'This friend has a ball too, but he wants a kite, and Emeric has only a puzzle. They cannot trade.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.c.ball.kite' } },
+        { say: 'This friend has a ball too, but he wants a kite, and Orhan has only a puzzle. They cannot trade.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.c.ball.kite' } },
         { say: 'And this friend wants the puzzle, but all she has is a toy car, not a ball. A trade works only when each one wants what the other has.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.d.toycar.puzzle' } },
         { say: 'Finding just the right friend can take all day. That is why people use money, because everyone takes coins!', show: { kind: 'money', show: 'coins.6' } },
         { say: 'Which one is a market? The farm stand. A market is any place where people buy and sell, so a store is a market, and an ice cream cart is one too.', show: { kind: 'money', show: 'place.farm+place.store+place.cart' } },
         { say: 'Which one is not a market? The library, because it lends books, and people bring them back. A park is a place to play, so it is not a market.', show: { kind: 'money', show: 'place.library+place.park' } },
         { say: 'The price is how much a thing costs. Count the coins under the ball. Its price is four coins.', show: { kind: 'money', show: 'tag.ball.4' } },
-        { say: 'Emeric has six coins, and he buys the ball. How many coins are left? Six take away four is two.', show: { kind: 'money', show: 'coins.6+tag.ball.4' } },
+        { say: 'Orhan has six coins, and he buys the ball. How many coins are left? Six take away four is two.', show: { kind: 'money', show: 'coins.6+tag.ball.4' } },
         { say: 'Does he have enough money for the kite? No. He has six coins, and the kite costs eight. Does he need more money? Yes, or he can choose something else.', show: { kind: 'money', show: 'coins.6+tag.kite.8' } },
         { say: 'Some coins are worth more than others. Here, a big coin is worth five small coins, just as one nickel is worth five pennies.', show: { kind: 'money', show: 'mix.1.0+coins.5' } },
         { say: 'How many small coins are these worth? The big coin is five, so start there and count on. Six, seven! They are worth seven small coins in all.', show: { kind: 'money', show: 'mix.1.2' } },
@@ -26230,18 +26230,18 @@ function qtecMore(rng) { const cost = randInt(rng, 4, 10); const need = randInt(
   const sum = (x) => (have + x === need ? 'is not enough. Count up from the coins in the jar.' : `more would make ${qtecN(have + x)}, and the ${QTEC_THING[t]} costs ${qtecN(cost)}.`);
   return qtecNumber(rng, need, [[have, 'is how many are in the jar now.'], [cost, 'is the whole price, and some coins are in the jar already.'], [need + 1, sum(need + 1)], [need - 1, sum(need - 1)], [need + 2, sum(need + 2)]], { story: `Marisela is saving for the ${QTEC_THING[t]}.`, prompt: 'How many more coins does she need?', show: `tag.${t}.${cost}+jar.${have}`, key: `qtec more ${cost} ${have}`, explain: `Count up from ${qtecN(have)} to ${qtecN(cost)}. That is ${qtecN(need)} more.` }); }
 
-// Trading and markets. Who will trade? The one who has what Emeric wants, and wants what he has. Each wrong friend has only half of it, or
+// Trading and markets. Who will trade? The one who has what Orhan wants, and wants what he has. Each wrong friend has only half of it, or
 // has the same toy he has.
 function qtecTrade(rng) { const [has, wants, x, y] = shuffle(rng, [...QTEC_TOYS]); const T = (t) => `the ${QTEC_THING[t]}`; const [k, l, m] = shuffle(rng, ['b', 'c', 'd']);
-  const half = [[`${wants}.${x}`, `has ${T(wants)}, but wants ${T(x)}, and Emeric has no ${QTEC_THING[x]}.`], [`${y}.${has}`, `wants ${T(has)}, but has no ${QTEC_THING[wants]} to give.`], [`${has}.${wants}`, `has ${T(has)} already, and wants just what Emeric wants.`]]; const r = rng(); const foils = r < 0.6 ? [half[0], half[1]] : r < 0.8 ? [half[0], half[2]] : [half[1], half[2]];
-  return qtecAsk(rng, { story: `Emeric has ${T(has)}, and he wants ${T(wants)}.`, prompt: 'Who will trade with him?', show: `kid.a.${has}.${wants}`, answer: qtecT(`kid.${k}.${wants}.${has}`), key: `qtec trade ${has} ${wants}`, explain: `This friend has ${T(wants)} and wants ${T(has)}, so both of them are glad to trade.`, wrong: foils.map(([t, why], i) => [qtecT(`kid.${[l, m][i]}.${t}`), 'This friend', why]) }); }
+  const half = [[`${wants}.${x}`, `has ${T(wants)}, but wants ${T(x)}, and Orhan has no ${QTEC_THING[x]}.`], [`${y}.${has}`, `wants ${T(has)}, but has no ${QTEC_THING[wants]} to give.`], [`${has}.${wants}`, `has ${T(has)} already, and wants just what Orhan wants.`]]; const r = rng(); const foils = r < 0.6 ? [half[0], half[1]] : r < 0.8 ? [half[0], half[2]] : [half[1], half[2]];
+  return qtecAsk(rng, { story: `Orhan has ${T(has)}, and he wants ${T(wants)}.`, prompt: 'Who will trade with him?', show: `kid.a.${has}.${wants}`, answer: qtecT(`kid.${k}.${wants}.${has}`), key: `qtec trade ${has} ${wants}`, explain: `This friend has ${T(wants)} and wants ${T(has)}, so both of them are glad to trade.`, wrong: foils.map(([t, why], i) => [qtecT(`kid.${[l, m][i]}.${t}`), 'This friend', why]) }); }
 // Which one is a market, and which is not? Any place where people buy and sell.
 export const QTEC_PLACES = { store: 'sells bread', farm: 'sells vegetables', cart: 'sells ice cream', shoes: 'sells shoes', park: 'is a place to play, and nobody sells things there.', library: 'lends books, and people bring them back.', fire: 'is where firefighters work, and nobody shops there.' }; const QTEC_MARKETS = ['store', 'farm', 'cart', 'shoes']; const QTEC_NOT_MARKETS = ['park', 'library', 'fire'];
 function qtecMarket(rng) { const is = rng() < 0.5; const p = pick(rng, is ? QTEC_MARKETS : QTEC_NOT_MARKETS); const foils = qtecSome(rng, is ? QTEC_NOT_MARKETS : QTEC_MARKETS, 2); const N = (x) => qtecCap(QTEC_LISTS.place[x]);
   return qtecAsk(rng, { prompt: is ? 'Which one is a market?' : 'Which one is not a market?', answer: qtecT(`place.${p}`), key: `qtec market ${p}`, explain: is ? `${N(p)} ${QTEC_PLACES[p]}, and people buy there. So it is a market.` : `${N(p)} ${QTEC_PLACES[p]}`, wrong: foils.map((x) => [qtecT(`place.${x}`), N(x), is ? QTEC_PLACES[x] : `${QTEC_PLACES[x]}, and people come to buy.`]) }); }
 // How many coins are left after he pays? The coins he has, and the price under the toy.
 function qtecLeft(rng) { const price = randInt(rng, 1, 7); const left = randInt(rng, 1, Math.min(5, 10 - price)); const have = price + left; if (price === left) return qtecLeft(rng); const t = pick(rng, QTEC_TOYS);
-  return qtecNumber(rng, left, [[price, 'is the price, and he pays those coins away.'], [have, 'is how many he had before he paid.'], [left + 1, `is a coin too many. He had ${qtecN(have)}, and he paid ${qtecN(price)}.`], [left - 1, `is a coin too few. He had ${qtecN(have)}, and he paid ${qtecN(price)}.`]], { story: `Emeric has ${qtecCoins(have)}, and he buys the ${QTEC_THING[t]}.`, prompt: 'How many coins are left?', show: `coins.${have}+tag.${t}.${price}`, key: `qtec left ${have} ${price}`, explain: `${qtecCap(qtecN(have))} take away ${qtecN(price)} is ${qtecN(left)}.` }); }
+  return qtecNumber(rng, left, [[price, 'is the price, and he pays those coins away.'], [have, 'is how many he had before he paid.'], [left + 1, `is a coin too many. He had ${qtecN(have)}, and he paid ${qtecN(price)}.`], [left - 1, `is a coin too few. He had ${qtecN(have)}, and he paid ${qtecN(price)}.`]], { story: `Orhan has ${qtecCoins(have)}, and he buys the ${QTEC_THING[t]}.`, prompt: 'How many coins are left?', show: `coins.${have}+tag.${t}.${price}`, key: `qtec left ${have} ${price}`, explain: `${qtecCap(qtecN(have))} take away ${qtecN(price)} is ${qtecN(left)}.` }); }
 // One big coin is worth five small ones: how much are these worth, or which coins pay the price?
 const QTEC_MIXES = [[1, 1], [1, 2], [1, 3], [1, 4], [2, 0], [2, 1], [2, 2], [2, 3]]; const qtecWorth = ([b, s]) => 5 * b + s;
 function qtecBig(rng) { if (rng() < 0.55) { const [b, s] = pick(rng, QTEC_MIXES); const v = 5 * b + s; const pool = [[b + s, 'counts a big coin as one, and a big coin is worth five.'], [v + 1, 'is a coin too many. Start at the big coin, and count on.'], [v - 1, 'is a coin too few. Start at the big coin, and count on.']]; if (s) pool.push([5 * b, `is ${b === 1 ? 'the big coin' : 'the two big coins'} alone. Add the small ones too.`]); else pool.push([5, 'is one big coin alone, and there are two.']);
@@ -26250,7 +26250,7 @@ function qtecBig(rng) { if (rng() < 0.55) { const [b, s] = pick(rng, QTEC_MIXES)
   return qtecAsk(rng, { story: 'A big coin is worth five small coins.', prompt: `Which coins pay for the ${QTEC_THING[t]}?`, show: `tag.${t}.${v}`, answer: qtecT(`mix.${m.join('.')}`), key: `qtec big ${v}`, explain: `The ${QTEC_THING[t]} costs ${qtecN(v)}, and these coins are worth ${qtecN(v)}.`, wrong: foils.map((x) => [qtecT(`mix.${x.join('.')}`), 'These coins', `are worth ${qtecN(qtecWorth(x))}, and the ${QTEC_THING[t]} costs ${qtecN(v)}.`]) }); }
 // Does he have enough money? One coin short, just enough, or over, asked two ways so each is Yes half the time.
 function qtecEnough(rng) { const enough = rng() < 0.5; const price = randInt(rng, 2, 9); const have = enough ? price + pick(rng, [0, 0, 1, 2]) : price - pick(rng, [1, 1, 2]); if (have < 1 || have > 10) return qtecEnough(rng); const t = pick(rng, QTEC_TOYS); const first = rng() < 0.5; const yes = first === enough;
-  const is = `the price is ${qtecN(price)}, and he has ${qtecN(have)}`; return qtecAsk(rng, { story: `Emeric wants to buy the ${QTEC_THING[t]} with these coins.`, prompt: first ? 'Does he have enough money?' : 'Does he need more money?', show: `coins.${have}+tag.${t}.${price}`, yes, key: `qtec enough ${have} ${price}`, explain: `${yes ? 'Yes' : 'No'}. ${qtecCap(is)}. ${enough ? (have === price ? 'That is just enough.' : 'He can pay, with some left.') : 'He can save more, or choose something else.'}`, why: `would mean he has ${enough ? 'too few' : 'enough'} coins, but ${is}.` }); }
+  const is = `the price is ${qtecN(price)}, and he has ${qtecN(have)}`; return qtecAsk(rng, { story: `Orhan wants to buy the ${QTEC_THING[t]} with these coins.`, prompt: first ? 'Does he have enough money?' : 'Does he need more money?', show: `coins.${have}+tag.${t}.${price}`, yes, key: `qtec enough ${have} ${price}`, explain: `${yes ? 'Yes' : 'No'}. ${qtecCap(is)}. ${enough ? (have === price ? 'That is just enough.' : 'He can pay, with some left.') : 'He can save more, or choose something else.'}`, why: `would mean he has ${enough ? 'too few' : 'enough'} coins, but ${is}.` }); }
 // Economics and personal finance for the 3 to 5 band (2026-09-29, pass FW), at grade 3. Texas codes are the personal
 // financial literacy strands of the mathematics TEKS for grades 3, 4 and 5 (§111.5(b)(9), §111.6(b)(10), §111.7(b)(10)),
 // read from the published text; the national framework is the CEE Voluntary National Content Standards in Economics.
@@ -53916,7 +53916,7 @@ const QTCD_DAY_YN = [
   { k: 'birthday', a: 'Is this our country\'s birthday?', b: 'Is this a meal for giving thanks?', yes: 'day.july', no: 'day.thanks', sayYes: 'Fireworks and a flag are for Independence Day, our country\'s birthday.', sayNo: 'A big meal to share is for Thanksgiving.', whyA: ['would mean it is not our country\'s birthday, but look at the fireworks.', 'would mean it is our country\'s birthday, but people share a meal.'], whyB: ['would mean it is not a meal, but look at the full table.', 'would mean it is a meal, but we see fireworks.'] },
   { k: 'served', a: 'Is this child thanking a veteran?', b: 'Are these flags for people who died serving?', yes: 'day.vets', no: 'day.mem', sayYes: 'The child says thank you to a veteran, a person who served.', sayNo: 'Little flags stand by the stones on Memorial Day.', whyA: ['would mean nobody thanks a veteran, but the child does.', 'would mean a child thanks a veteran, but we see stones and flags.'], whyB: ['would mean the flags are for something else, but they stand by the stones.', 'would mean we see flags by stones, but a child gives a flower.'] },
   { k: 'march', a: 'Are these people marching for fairness?', b: 'Is this a parade for the military?', yes: 'day.king', no: 'honor.parade', sayYes: 'People march together, the way they did with Dr. King.', sayNo: 'The people in the parade wear the military\'s green, and one plays a drum.', whyA: ['would mean they do not march for fairness, but they hold hands under a heart.', 'would mean they march for fairness, but this parade is for the military.'], whyB: ['would mean it is not a parade, but look at the flag and the drum.', 'would mean it is a military parade, but they hold hands under a heart.'] },
-  { k: 'honor', a: 'Is this a way to honor the military?', b: 'Is this just for fun?', yes: 'honor.flag', no: 'ball', sayYes: 'Flying the American flag is one way to honor them.', sayNo: 'A ball game is just for fun.', whyA: ['would mean it does not honor the military, but the flag flies for them.', 'would mean it honors the military, but it is a ball game.'], whyB: ['would mean it is not just for fun, but it is a ball game.', 'would mean it is just for fun, but the flag honors the military.'] },
+  { k: 'honor', a: 'Is this a way to honor the military?', b: 'Is this a game, just for fun?', yes: 'honor.flag', no: 'ball', sayYes: 'Flying the American flag is one way to honor them.', sayNo: 'A ball game is just for fun.', whyA: ['would mean it does not honor the military, but the flag flies for them.', 'would mean it honors the military, but it is a ball game.'], whyB: ['would mean it is not just for fun, but it is a ball game.', 'would mean it is just for fun, but the flag honors the military.'] },
 ];
 
 // ---- George Washington. Three times of his life in order, the places on a map, and why people remember him.
@@ -65780,8 +65780,8 @@ const QTCB_TOOL = { fridge: 'the fridge', stove: 'the stove', washer: 'the washe
 const QTCB_NAMES = {
   buy: { ...Object.fromEntries(Object.entries(QTCB_BUY).map(([k, r]) => [k, r.name])), apartment: 'the apartment' }, do: Object.fromEntries(Object.entries(QTCB_DO).map(([k, r]) => [k, r.name])), tool: QTCB_TOOL,
   paid: Object.fromEntries(['glass', 'meal', 'bread', 'coat', 'shoes', 'house'].map((k) => [k, `${QTCB_BUY[k].name}, with a check mark`])), jar: { some: 'the jar with coins in it', none: 'the empty jar' },
-  fam: { nestor: 'Nestor\'s family', ulla: 'Ulla\'s family', two: 'a mom, a dad and a child', one: 'a dad and his two children', grand: 'a grandma, a grandpa and a child', aunt: 'an aunt and a child' },
-  life: { sleep: 'a child asleep', love: 'a hug', speak: 'two people talking', sign: 'two people talking in sign language', ask: 'Nestor and Ulla talking' },
+  fam: { nestor: 'Nestor\'s family', xiomara: 'Xiomara\'s family', two: 'a mom, a dad and a child', one: 'a dad and his two children', grand: 'a grandma, a grandpa and a child', aunt: 'an aunt and a child' },
+  life: { sleep: 'a child asleep', love: 'a hug', speak: 'two people talking', sign: 'two people talking in sign language', ask: 'Nestor and Xiomara talking' },
 };
 const QTCB_HEARD = { 'buy.meal': 'food', 'buy.coat': 'coat|clothing', 'buy.house': 'home|house', 'buy.roof': 'roof', 'buy.heater': 'heater', 'buy.carousel': 'merry-go-round', 'paid.meal': 'food', 'paid.house': 'home', 'jar.some': 'jar', 'jar.none': 'jar is empty', 'do.pancakes': 'pancakes', 'do.soup': 'soup', 'do.game': 'game', 'do.story': 'story', 'do.plant': 'flowers', 'do.walk': 'walk', 'life.sleep': 'sleep', 'life.love': 'love', 'life.speak': 'speak', 'life.sign': 'sign language', 'life.ask': 'Nestor|words', 'tool.ice': 'ice', 'tool.horse': 'horse' };
 const qtcbHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -65826,7 +65826,7 @@ function qtcbTime(rng) { const w = pick(rng, ['kite', 'ball', 'toycar', 'puzzle'
     why: `would mean ${time ? `${x} has to wait` : `it is time to buy ${x}`}, but ${fact}.` }); }
 
 // Families alike and different. Is this a tradition? The same doing is told once or again and again, so the picture never tells.
-const QTCB_KIDS = ['Nestor', 'Ulla'];
+const QTCB_KIDS = ['Nestor', 'Xiomara'];
 function qtcbAgain(rng) { const k = pick(rng, Object.keys(QTCB_DO)); const r = QTCB_DO[k]; const who = `${pick(rng, QTCB_KIDS)}'s family`; const again = rng() < 0.5; const ask = rng() < 0.6; const yes = ask === again; const v = rng() < 0.5;
   const story = again ? (v ? `${r.every}, ${who} ${r.does}.` : `${qtcbCap(who)} ${r.did} ${r.last}. They will do it again ${r.next}.`) : v ? `One time, ${who} ${r.did}.` : `${qtcbCap(who)} ${r.did} one day, and they never did it again.`;
   return qtcbAsk(rng, { story, prompt: ask ? 'Is this a tradition?' : 'Did this happen just one time?', show: `do.${k}`, yes, key: `qtcb again ${k} ${again}`, explain: `${yes ? 'Yes' : 'No'}. ${again ? 'The family does it again and again, so it is a tradition.' : 'It happened just one time, and a tradition happens again and again.'}`,
@@ -65836,7 +65836,7 @@ const QTCB_WAYS = { talk: [['speaks Spanish at home', 'speak Spanish at home'], 
   live: [['lives in an apartment', 'live in an apartment'], ['lives in a house', 'live in a house'], ['lives in a mobile home', 'live in a mobile home']], many: [['has one child', 'have one child'], ['has four children', 'have four children']], eat: [['makes soup on Sunday', 'make soup on Sunday'], ['makes pancakes on Sunday', 'make pancakes on Sunday']],
   need: [['needs sleep every night', 'need sleep every night']], need2: [['needs food every day', 'need food every day']], need3: [['needs people who love them', 'need people who love them']] };
 function qtcbAlike(rng) { const same = rng() < 0.5; const way = pick(rng, Object.keys(QTCB_WAYS).filter((w) => same || QTCB_WAYS[w].length > 1)); const [a, b] = same ? Array(2).fill(pick(rng, QTCB_WAYS[way])) : qtcbSome(rng, QTCB_WAYS[way], 2);
-  return qtcbAsk(rng, { story: `One family ${a[0]}. The other family ${b[0]}.`, prompt: 'Are they alike in this way, or different?', show: 'fam.nestor+fam.ulla', answer: same ? 'Alike' : 'Different', fixed: ['Alike', 'Different'], key: `qtcb alike ${way} ${same}`, explain: same ? `Alike. Both families ${a[1]}.` : `Different. One family ${a[0]}, and the other ${b[0]}.`,
+  return qtcbAsk(rng, { story: `One family ${a[0]}. The other family ${b[0]}.`, prompt: 'Are they alike in this way, or different?', show: 'fam.nestor+fam.xiomara', answer: same ? 'Alike' : 'Different', fixed: ['Alike', 'Different'], key: `qtcb alike ${way} ${same}`, explain: same ? `Alike. Both families ${a[1]}.` : `Different. One family ${a[0]}, and the other ${b[0]}.`,
     wrong: [same ? ['Different', 'Different', `would mean they do not match, but both families ${a[1]}.`] : ['Alike', 'Alike', `would mean they match, but one ${a[0]}, and one ${b[0]}.`]] }); }
 // What is the same for both families, and what is different? A day, a thing to do and a person who comes, and only one of the three is
 // what the question asks for.
@@ -65853,7 +65853,7 @@ function qtcbWhen(rng) { const days = rng() < 0.5; const pool = Object.keys(QTCB
 // Which words are kind, and which could hurt a friend? Four of each, met in front of a friend's new way of doing things.
 const QTCB_KIND = [['May I try it with you?', 'Asking to try it', 'shows you want to learn about it.'], ['Tell me about it!', 'Asking to hear more', 'shows you care about a friend.'], ['Our family does it another way.', 'Saying you do it another way', 'is true, and it puts nobody down.'], ['What do you like best about it?', 'Asking what a friend likes', 'lets a friend share something happy.']];
 const QTCB_HURT = [['That is silly.', 'Calling it silly', 'could make a friend feel sad.'], ['Our way is better.', 'Saying our way is better', 'puts a friend\'s family down.'], ['You are doing it wrong.', 'Saying it is wrong', 'is not true, since each family has its own way.'], ['Nobody does that.', 'Saying nobody does that', 'is not true, since your friend\'s family does it.']];
-const QTCB_MEET = ['Nestor eats a new soup at Ulla\'s home.', 'Ulla hears Nestor\'s family sing a song she does not know.', 'Ulla\'s family lights candles, and Nestor\'s family does not.', 'Nestor\'s family plays a game Ulla has never seen.'];
+const QTCB_MEET = ['Nestor eats a new soup at Xiomara\'s home.', 'Xiomara hears Nestor\'s family sing a song she does not know.', 'Xiomara\'s family lights candles, and Nestor\'s family does not.', 'Nestor\'s family plays a game Xiomara has never seen.'];
 function qtcbKind(rng) { const kind = rng() < 0.5; const [yes, no] = kind ? [QTCB_KIND, QTCB_HURT] : [QTCB_HURT, QTCB_KIND]; const a = pick(rng, yes);
   return qtcbAsk(rng, { story: pick(rng, QTCB_MEET), prompt: kind ? 'Which words are kind?' : 'Which words could hurt a friend?', show: 'life.ask', answer: a[0], key: `qtcb kind ${a[0]}`, explain: `${a[1]} ${a[2]}`, wrong: qtcbSome(rng, no, 2) }); }
 
@@ -66602,12 +66602,12 @@ function qtceTells(rng) { const t = pick(rng, ['hat', 'ball', 'book', 'shoe', 't
 const qtceTown = (rng) => ({ lots: shuffle(rng, ['s', 't', 'c', 'y']).join(''), key: qtceSome(rng, Object.keys(QTCE_LISTS.real), 3) }); const qtceMarks = (key) => ({ s: key[0], t: key[1], c: key[2] }); const qtceReal = (r) => qtceT(`real.${r}`);
 function qtceKey(rng) { const { lots, key } = qtceTown(rng); const by = qtceMarks(key); const m = pick(rng, ['s', 't', 'c']); return qtceAsk(rng, { prompt: `What does the ${QTCE_SHAPE[m]} stand for on this map?`, show: `town.${lots}.0+key.${key.join('.')}`, answer: qtceReal(by[m]), key: `qtce key ${m}`, explain: `The key shows ${qtceTheReal(by[m])} next to the ${QTCE_SHAPE[m]}.`,
   wrong: ['s', 't', 'c'].filter((k) => k !== m).map((k) => [qtceReal(by[k]), qtceCap(qtceTheReal(by[k])), `is next to the ${QTCE_SHAPE[k]} in the key, not next to the ${QTCE_SHAPE[m]}.`]) }); }
-// Where does Emre go? The dots go from the star to a shape, and the key says what the shape stands for.
-function qtcePath(rng) { const { lots, key } = qtceTown(rng); const by = qtceMarks(key); const m = pick(rng, ['s', 't', 'c']); return qtceAsk(rng, { story: 'Emre starts at the star and follows the dots.', prompt: 'Where does he go?', show: `town.${lots}.${m}+key.${key.join('.')}`, answer: qtceReal(by[m]), key: `qtce path ${by[m]}`, explain: `The dots go to the ${QTCE_SHAPE[m]}, and in the key that is ${qtceTheReal(by[m])}.`,
+// Where does Demir go? The dots go from the star to a shape, and the key says what the shape stands for.
+function qtcePath(rng) { const { lots, key } = qtceTown(rng); const by = qtceMarks(key); const m = pick(rng, ['s', 't', 'c']); return qtceAsk(rng, { story: 'Demir starts at the star and follows the dots.', prompt: 'Where does he go?', show: `town.${lots}.${m}+key.${key.join('.')}`, answer: qtceReal(by[m]), key: `qtce path ${by[m]}`, explain: `The dots go to the ${QTCE_SHAPE[m]}, and in the key that is ${qtceTheReal(by[m])}.`,
   wrong: ['s', 't', 'c'].filter((k) => k !== m).map((k) => [qtceReal(by[k]), qtceCap(qtceTheReal(by[k])), `is the ${QTCE_SHAPE[k]}, and the dots do not go to that shape.`]) }); }
 // Does he cross the river to get to the store? The store's shape may be on the star's side of the river or across it, asked both ways.
 function qtceCross(rng) { const { lots, key } = qtceTown(rng); const by = qtceMarks(key); const same = rng() < 0.5; const ms = ['s', 't', 'c'].filter((k) => qtceBank(lots, k, 'y') === same); const m = pick(rng, ms); const P = qtceTheReal(by[m]); const ask = rng() < 0.5; const yes = ask !== same;
-  return qtceAsk(rng, { story: 'Emre starts at the star.', prompt: ask ? `Does he cross the river to get to ${P}?` : `Is ${P} on his side of the river?`, show: `town.${lots}.0+key.${key.join('.')}`, yes, key: `qtce cross ${by[m]}`, explain: `${yes ? 'Yes' : 'No'}. ${qtceCap(P)} is the ${QTCE_SHAPE[m]}, and it is ${same ? 'on the same side of the river as the star' : 'across the river from the star'}.`,
+  return qtceAsk(rng, { story: 'Demir starts at the star.', prompt: ask ? `Does he cross the river to get to ${P}?` : `Is ${P} on his side of the river?`, show: `town.${lots}.0+key.${key.join('.')}`, yes, key: `qtce cross ${by[m]}`, explain: `${yes ? 'Yes' : 'No'}. ${qtceCap(P)} is the ${QTCE_SHAPE[m]}, and it is ${same ? 'on the same side of the river as the star' : 'across the river from the star'}.`,
     why: ask ? (same ? 'would mean the river is in the way, but the star and the ' + QTCE_SHAPE[m] + ' share a side.' : 'would mean the river is not in the way, but the ' + QTCE_SHAPE[m] + ' is across it.') : (same ? 'would mean the river is in between, but the star and the ' + QTCE_SHAPE[m] + ' share a side.' : 'would mean no river is in between, but the ' + QTCE_SHAPE[m] + ' is across it.') }); }
 // Which one does this job, the map of the town, the globe or the photo? Each job with what the other two show instead.
 const QTCE_JOBS = [
@@ -66624,7 +66624,7 @@ const QTCE_JOBS = [
 function qtceJob(rng) { const [ans, prompt, why, explain] = pick(rng, QTCE_JOBS); return qtceAsk(rng, { prompt, answer: qtceT(`look.${ans}`), key: `qtce job ${ans}`, explain, wrong: ['map', 'globe', 'photo'].filter((k) => k !== ans).map((k) => [qtceT(`look.${k}`), { map: 'The map', globe: 'The globe', photo: 'The photo' }[k], why[k]]) }); }
 // Is the star on water or on land? A star on either side of the globe.
 const QTCE_WET = [['a', 'na1'], ['a', 'na3'], ['a', 'sa1'], ['a', 'af1'], ['b', 'land1'], ['b', 'land2'], ['b', 'land3'], ['a', 'atl1'], ['a', 'atl2'], ['a', 'atl3'], ['b', 'water1'], ['b', 'water2'], ['b', 'water3'], ['b', 'water4']];
-function qtceWet(rng) { const wet = rng() < 0.5; const [v, s] = pick(rng, QTCE_WET.filter(([, x]) => /^(?:atl|water)/.test(x) === wet)); return qtceAsk(rng, { story: 'Emre puts a star on the globe.', prompt: 'Is the star on water or on land?', show: `globe.${v}.${s}`, answer: wet ? 'On water' : 'On land', key: `qtce wet ${v} ${wet}`, explain: wet ? 'The star is on the blue part, and blue on a globe is water.' : 'The star is on the green part, and green on this globe is land.',
+function qtceWet(rng) { const wet = rng() < 0.5; const [v, s] = pick(rng, QTCE_WET.filter(([, x]) => /^(?:atl|water)/.test(x) === wet)); return qtceAsk(rng, { story: 'Demir puts a star on the globe.', prompt: 'Is the star on water or on land?', show: `globe.${v}.${s}`, answer: wet ? 'On water' : 'On land', key: `qtce wet ${v} ${wet}`, explain: wet ? 'The star is on the blue part, and blue on a globe is water.' : 'The star is on the green part, and green on this globe is land.',
   wrong: [wet ? ['On land', 'Land', 'is the green part of this globe, and there is no green under the star.'] : ['On water', 'Water', 'is the blue part of the globe, and there is no blue under the star.']] }); }
 
 // Find Texas on the globe. Which star is on Europe? Three pictures of one kind, all globes or all flat maps, each with its star on a place.

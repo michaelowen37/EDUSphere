@@ -8006,7 +8006,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     const cards = !stack && [first, second].every((v) => v && v.kind === 'icon') && ([first, second].every((v) => QRS3_CARD_LOOK.test(v.name)) || [first, second].some((v) => /^pile~/.test(v.name)));
     const scenes = !stack && [first, second].every((v) => v && v.kind === 'skylab'); const full = !!visual.full || pours || cards || scenes;
     const carded = (v) => (cards && !v.size && QRS3_CARD_LOOK.test(v.name) ? { ...v, size: 132 } : v);
-    const poured = (v, other) => (pours ? { ...v, beside: other.pour } : v);
+    const poured = (v, other) => (pours ? { ...v, beside: other.pour } : carded(v));
     // A number a lesson teaches a child to write or read, beside its group (big, pass QQ's screen read), draws large and whole: at 85 percent
     // of 44 pixels it stood about 27 tall beside a tray four times its height, though "this is how we write one" is what the line teaches.
     const shrinkOf = (v) => !(stack || v.step || full || v.big);
@@ -8040,7 +8040,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
       return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : full ? '50%' : '46%', ...(full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
     // A pair whose two halves stand on one floor (align: 'end', pass OD's round one screen read: What the book told us's mothers and
     // babies) sets them at the row's foot, so a baby drawn smaller stands beside its mother rather than floating at her middle.
-    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : heaps ? (first && first.size && shortPhone() ? 10 : 28) : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(carded(first), second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(carded(second), first)), first)), first), 1)}</div>;
+    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : heaps ? (first && first.size && shortPhone() ? 10 : 28) : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
     // Writings shown together are fitted together (pass NF, EARMARKS A102): a pair whose pictures are all prints, a stacked pair inside it
     // too, is one group (PrintFitGroup), each print fitted to its own room as before and all of them then drawn at the smallest of those
     // sizes, the size the longest needs, so a line that compares writings draws them at one size. Spaces between words' line 7 drew Brown
@@ -20782,8 +20782,9 @@ function EduSphereScreens() {
     const sumFour = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c)));
     // Three of kindergarten science's things, rocks, piles or trays in a row (QRS3_ROOMY) are drawn larger than a lone icon, and with ten pixels
     // a side each stood 12 pixels to the right of its tile's middle, over its edge, and past it on a 320-pixel phone (found by the tile edges
-    // check in pass QR), so their tiles take three a side too, and each drawing is held to its tile's inside.
-    const snugTiles = sumFour || (!!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 3 && !!rowTileColumns(q) && q.choices.some((c) => /^icon:/.test(String(c)) && QRS3_ROOMY.test(String(c).slice(5))));
+    // check in pass QR), so their tiles take three a side too, and each drawing is held to its tile's inside. Their scenes (world:, bio:, nature: and skylab:) do as
+    // well: three in a row drew 50 pixels wide on that phone, a ring around a monkey's ear ten, and now 64.
+    const snugTiles = sumFour || (!!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 3 && !!rowTileColumns(q) && q.choices.some((c) => /^(?:world|bio|nature|skylab):/.test(String(c)) || (/^icon:/.test(String(c)) && QRS3_ROOMY.test(String(c).slice(5)))));
     // Three whole scenes to pick from with no picture above them (pass ON, engineer M1: Push and pull's told bank, and the weather and season
     // questions). In plain terms: three in one row drew each scene 76 pixels wide on a phone, a pushing hand about eight, small for a
     // three-year-old to tell from a pulling one; so two stand above and the third under them, each 130 wide, and Check answer still ends

@@ -23829,47 +23829,39 @@ function KINDER_CIVICS_MODULES() { return [
   {
     id: 'rules-and-helpers',
     order: 1,
-    title: 'Rules and helpers',
-    tagline: 'Rules keep us safe, and helpers keep us going',
+    title: 'Rules at home, at school and in town',
+    tagline: 'Every rule has a reason',
     lesson: {
-      // Full standard (pass JZ): rules keep us safe and make things fair (TEKS K.7A, K.7B), grown-ups help us follow them (K.8A),
-      // the five helpers its questions ask about, and the good choices its questions ask, each said aloud before it is asked.
-      paragraphs: ['A rule tells us what to do. Rules keep us safe, like stopping at a red light to let the other cars go and walking in the hall so nobody bumps or falls. Rules also make things fair, like waiting our turn.', 'Grown-ups help us follow rules, like a parent at home, a teacher at school and a police officer in town. When a rule is broken, the grown-up in charge enforces it, which means making sure the rule is followed. A teacher reminds you of the rule, stops the unsafe thing, and may give a consequence, like sitting out of the game for a minute.', 'Helpers do jobs for everyone. A firefighter puts out fires, a doctor helps when you are sick, a teacher helps you learn, a mail carrier brings letters and packages, and a police officer keeps people safe on the street. We help too, with good choices like listening when someone talks, throwing away the wrapper when we finish a snack and helping a friend pick up dropped crayons. Talking over someone means they cannot be heard, leaving a wrapper on the floor makes a mess for someone else to clean up, and walking away leaves a friend to pick up every crayon alone. So we listen, we throw away the wrapper, and we help pick up the crayons.'],
-      keyIdea: 'Rules keep us safe and make things fair. Helpers do jobs for everyone.',
-      example: { kind: 'sign', text: 'STOP', color: '#D9534F', caption: 'A red sign means stop. Rules keep everyone safe.', formula: 'STOP' },
+      // Pass QT (engineer CA): pre-K 4's Remember the rules and Taking turns say what the rules are. This one says why each rule is there, what
+      // can happen without it, which rule mends a trouble, and what a grown-up in charge can do: say the rule again, give a consequence, or make
+      // a new rule (TEKS K.10C). The helpers moved to Helpers who serve.
+      paragraphs: ['A rule tells us what to do, and every rule has a reason. Cars stop at the stop sign so cars do not crash. We walk in the hall so nobody trips and falls, and we raise a hand before we talk so everyone can be heard.', 'Home has rules too. We put our toys away so nobody steps on them, and we wash our hands before we eat so germs stay out of our food. Some rules keep us safe. Other rules, like waiting for a turn at the slide, make things fair.', 'The grown-up in charge makes sure the rules are followed, and that is called enforcing a rule. At school it is the teacher, on the school bus it is the driver, at the pool it is the lifeguard, and on the street it is a police officer. At home it is a grown-up who takes care of you.', 'When somebody breaks a rule, the grown-up often says the rule again first. If it happens again, there may be a consequence, like sitting out of the game for one minute. A new trouble can need a new rule, and that rule has a reason too.'],
+      keyIdea: 'Every rule has a reason. Rules keep us safe and make things fair, at home, at school and in town.',
+      example: { kind: 'serve', show: 'rule.stop+trouble.stop', caption: 'Cars stop at the stop sign so cars do not crash. That is the reason for the rule.' },
       script: [
-        { say: 'Stop at the sign. That is a rule. A rule tells us what to do.', show: { kind: 'letters', text: 'STOP' } },
-        // Since pass OB (engineer C, EARMARKS A200), in plain terms: each of the lesson's four banks has its kind of question asked on a line
-        // in the bank's own words, its answer after it (why we walk in the hall, what it means to enforce a rule, who puts out fires, what
-        // the good choice is when someone is talking), and the last line is new: it says why each wrong choice of the good choice question
-        // is not a good choice, which no line had said.
-        { say: 'Rules keep us safe. Why do we walk in the hall? So nobody bumps or falls. We stop at a red light to let the other cars go.', show: { kind: 'sign', text: 'STOP', color: '#D9534F' } },
-        { say: 'Rules make things fair, too. We wait our turn so it is fair for everyone.', show: null },
-        { say: 'Grown-ups help us follow the rules, like a parent at home, a teacher at school and a police officer in town.', show: null },
-        // Earmark E3, pass KM (TEKS K.8B): how an authority figure enforces a rule, in a five-year-old's words.
-        { say: 'When a rule is broken, the grown-up in charge enforces it. What does it mean to enforce a rule? To make sure the rule is followed. A teacher reminds you of the rule, stops the unsafe thing, and may give a consequence, like sitting out of the game for a minute.', show: null },
-        { say: 'Helpers do jobs for everyone. Who puts out fires? A firefighter puts out the fire.', show: { kind: 'icon', name: 'fire' } },
-        { say: 'A doctor helps when you are sick, a teacher helps you learn, a mail carrier brings letters and packages, and a police officer keeps people safe on the street.', show: null },
-        // Since round one's lesson read of pass NZ (its item 10) this line says what the good choice question it shares with pre-K 4's
-        // Taking turns asks (ck-good-choice): the wrapper when you finish a snack and a friend's dropped crayons, where it said trash and
-        // something.
-        // Since pass OB's fix round (fix engineer FC; round one's lesson read, its MF4, and code read, its SC10), in plain terms: the
-        // question this line asks, what the good choice is when someone is talking, is answered by listening alone, and each other good
-        // choice follows in a sentence of its own with its own moment (when we finish a snack, when a friend drops their crayons), as
-        // the question asks it. The answer had been one list of all three, two of them not about talking.
-        { say: 'We help too, with good choices. What is the good choice when someone is talking? We listen when someone talks. When we finish a snack, we throw away the wrapper. And when a friend drops their crayons, we help pick them up.', show: null },
-        { say: 'Talking over someone means they cannot be heard. Leaving a wrapper on the floor makes a mess for someone else to clean up. Walking away leaves a friend to pick up every crayon alone.', show: null },
-        // Since pass OB's fix round (fix engineer FX; round one's screen read, its SHOULD CONSIDER 1), in plain terms: the lesson ends on what
-        // to do. After the line above says why each wrong choice is not a good one, this last line (line 10, counting from 1) names the three
-        // good choices again, in the words line 8 says them, so the last thing a five-year-old hears before the star is what to do. Moving the
-        // line above before line 8,
-        // as round one's read proposed, would have parted "We help too" from the helpers it follows and said three wrong choices with nothing
-        // to frame them, so line 8 keeps its place.
-        { say: 'So we listen, we throw away the wrapper, and we help pick up the crayons. Those are good choices!', show: null },
+        { say: 'Lourdes walks to school with her grandpa. At the corner, a car stops at the stop sign. That is a rule! A rule tells us what to do.', show: { kind: 'serve', show: 'rule.stop' } },
+        { say: 'Why do cars stop at the stop sign? So cars do not crash. Without that rule, two cars could bump right here. Every rule has a reason.', show: { kind: 'serve', show: 'rule.stop+trouble.stop' } },
+        { say: 'At school, we walk in the hall. Why do we walk in the hall? So nobody trips and falls.', show: { kind: 'serve', show: 'rule.hall' } },
+        { say: 'We walk in the hall. What can happen without this rule? Somebody runs, and then somebody falls down.', show: { kind: 'serve', show: 'rule.hall+trouble.hall' } },
+        { say: 'We raise a hand before we talk, so everyone can be heard. Without that rule, everybody talks at once, and nobody can hear a thing.', show: { kind: 'serve', show: 'rule.hand+trouble.hand' } },
+        { say: 'We wait for a turn at the slide, so everyone gets a turn. Without that rule, some friends never get to slide. That is not fair!', show: { kind: 'serve', show: 'rule.turn+trouble.turn' } },
+        { say: 'Home has rules too. We put our toys away, so nobody steps on them. We wash our hands before we eat, so germs stay out of our food.', show: { kind: 'serve', show: 'rule.toys+rule.wash' } },
+        { say: 'A germ is a living thing too small to see, and some germs make us sick. These hands are muddy, so what helps before lunch? Washing them!', show: { kind: 'serve', show: 'trouble.wash+rule.wash' } },
+        { say: 'So rules do two jobs. They keep us safe, like the stop sign, and they make things fair, like a turn at the slide.', show: { kind: 'serve', show: 'rule.stop+rule.turn' } },
+        { say: 'Uh oh! Toys are all over the floor, and Grandpa almost trips. Which rule helps here? We put our toys away.', show: { kind: 'serve', show: 'trouble.toys+rule.toys' } },
+        { say: 'Listen. Wash your hands before you eat. Is this a rule? Yes, because it tells us what to do. Now listen again, because this one is different. My hands are cold. Is this a rule? No, it tells how hands feel, and not what to do.', show: { kind: 'serve', show: 'rule.wash' } },
+        { say: 'Who makes sure the rules are followed? The grown-up in charge does, so in class it is the teacher, and on the school bus it is the driver.', show: { kind: 'serve', show: 'charge.teacher+charge.bus' } },
+        { say: 'At the pool it is the lifeguard, and on the street it is a police officer. At home it is a grown-up who takes care of you.', show: { kind: 'serve', show: 'charge.guard+charge.police+charge.home' } },
+        { say: 'What does enforce mean? It means to make sure a rule is followed. The teacher enforces the rules in class, and enforce is our new word.', show: { kind: 'serve', show: 'charge.teacher' } },
+        { say: 'A boy runs in the hall, so the teacher tells him, we walk in the hall. What did the grown-up do? The teacher said the rule again, and often that is all it takes.', show: { kind: 'serve', show: 'trouble.hall+charge.teacher' } },
+        { say: 'Later he runs again, so he sits out of the game for one minute. What is a consequence? It is what happens after a rule is broken. The teacher gave a consequence.', show: { kind: 'serve', show: 'act.out' } },
+        { say: 'Here is a new trouble. Children bump on their trikes! The teacher says, from now on, all the trikes go the same way. That made a new rule, and it has a reason too.', show: { kind: 'serve', show: 'act.trikes' } },
+        { say: 'Now you try, with your grown-up. Name one rule at your home, maybe about toys or about washing hands. Why do you have it? What could happen without it?', show: { kind: 'serve', show: 'rule.toys+rule.wash' } },
       ],
+      pictures: [{ serial: 'P388', step: 0, alt: 'A girl and her grandfather waiting on a sidewalk at a corner while a car stops at a red stop sign' }],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.10C (explain the purpose for having rules at home, school, and in the community), K.13A in part (identify police officers, firefighters, military members, veterans, and elected officials as community helpers; this lesson teaches police officers and firefighters, and leaves out military members, veterans and elected officials) and K.13B in part (describe how police officers, firefighters, military members, veterans, and elected officials help people in the community; this lesson teaches how police officers and firefighters help, and leaves out military members, veterans and elected officials), and NCSS Theme VI (Power, Authority, and Governance).'],
-    generators: ['ck-why-rule', 'ck-which-helper', 'ck-good-choice', 'ck-enforce', 'ck-why-rule'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.10C (explain the purpose for having rules at home, school, and in the community), and NCSS Theme VI (Power, Authority, and Governance).'],
+    generators: ['ck-why-rule', 'ck-rule-fix', 'ck-rule-or-not', 'ck-rule-who', 'ck-enforce'],
   },
   {
     id: 'needs-and-wants',
@@ -23923,57 +23915,77 @@ function KINDER_CIVICS_MODULES() { return [
   {
     id: 'jobs-people-do',
     order: 4,
-    title: 'Jobs people do',
-    tagline: 'Why grown-ups go to work',
+    title: 'Helpers who serve',
+    tagline: 'Our town, our country, and why people work',
     requires: ['our-flag-and-holidays'],
     lesson: {
-      // Full standard (pass JZ): why people work (TEKS K.6B), jobs at home, at school and in town (K.6A), and every tool its
-      // questions ask about, the mail truck included, which the old lesson never said.
-      paragraphs: ['Grown-ups go to work to earn money, and that money pays for needs, like food, clothes and a home. Many jobs help other people too.', 'Every job has its tools. A firefighter puts out fires with water from a hose, a doctor helps when you are sick and listens to your heart with a stethoscope, a teacher writes on a whiteboard, and a mail carrier often drives a mail truck and brings letters and packages.', 'Jobs happen in town, at school and at home. A police officer keeps people safe on the street in town, a teacher helps you learn at school, and at home a family cooks, cleans and cares for one another.'],
-      keyIdea: 'People work to earn money for needs, and many jobs help others too. Every job has its tools.',
-      example: { kind: 'icon', name: 'fire', caption: 'A firefighter puts out fires with water from a hose.' },
+      // Pass QT (engineer CA): pre-K 4's Helpers all around knows a police officer and a firefighter by their tools. This one meets the three
+      // helpers the Texas standard adds, a military member, a veteran and an elected official (TEKS K.13A, K.13B), says how each one helps, and
+      // gives three reasons people work (TEKS 1.14D, 1.14E). A veteran may be a man or a woman, old or young, so each helper is drawn two ways.
+      paragraphs: ['A police officer makes sure drivers follow the rules of the road, and a firefighter puts out fires. Those are helpers in a town, and there are more. A military member serves in the military now, in the Army, the Navy or the Air Force. Military members help keep our whole country safe, and after a big flood they bring people food and clean water.', 'A veteran is a person who served in the military before and is done now. Veterans can be men or women, old or young. Many of them visit schools and tell children what it was like to serve.', 'An elected official is a leader the people choose by voting. A mayor is an elected official who leads a town or a city. The mayor and the town\'s other leaders choose what to build and what to fix, like a park or a road.', 'People work for good reasons. A job earns money, it helps take care of a family, and it helps the town. A teacher helps children learn, a truck driver brings food to the stores, and a business owner runs a shop.'],
+      keyIdea: 'Police officers, firefighters, military members, veterans and elected officials help our town and our country. People work to earn money, to take care of a family and to help the town.',
+      example: { kind: 'serve', show: 'who.military.b+who.veteran.a', caption: 'A military member serves now. A veteran served before, and is done.' },
       script: [
-        // Since pass OB (engineer C, EARMARKS A200), in plain terms: each of the lesson's three banks has its kind of question asked on a
-        // line in the bank's own words, its answer after it (why grown-ups go to work, who uses a hose, who helps you when you are sick).
-        // Since pass OB's fix round (fix engineer FC; round one's lesson read, its SC15) the first line says needs once, the answer and its
-        // examples in one sentence, where it said "To earn money for needs. That money pays for needs".
-        { say: 'Why do grown-ups go to work? To earn money for needs, like food and a home.', show: null },
-        // Since round one's lesson read of pass NZ (its item 10) lines 2 to 4 say what the which helper question asks of each helper (it is
-        // shared with pre-K 4's Helpers all around and Rules and helpers): a firefighter puts out fires, a doctor helps when you are sick and
-        // a police officer keeps people safe on the street, where they had said fights the fire, only the stethoscope, and keeps people safe.
-        { say: 'Many jobs help other people too. Who uses a hose? A firefighter puts out fires with water from a hose.', show: { kind: 'icon', name: 'fire' } },
-        // Since pass NZ a teacher helps you learn here too, the words the which helper question asks the teacher by (pre-K 4's and Rules and
-        // helpers' own), where this lesson's lines had only said what a teacher writes on.
-        { say: 'Who helps you when you are sick? A doctor helps when you are sick, and listens to your heart with a stethoscope. A teacher helps you learn, and writes on a whiteboard.', show: null },
-        { say: 'A mail carrier often drives a mail truck and brings letters and packages. A police officer keeps people safe on the street.', show: null },
-        { say: 'There are jobs at home too, like cooking and cleaning, and jobs at school, like teaching. Every job has its tools.', show: null },
+        { say: 'Bertrand\'s town has lots of helpers. A police officer makes sure drivers follow the rules of the road. A firefighter puts out fires.', show: { kind: 'serve', show: 'who.police.b+who.fire.a' } },
+        { say: 'Who makes this street safe for children? A police officer stops the cars. And who helps at this house? A firefighter sprays water on the fire until it is out.', show: { kind: 'serve', show: 'help.police+help.fire' } },
+        { say: 'Which helper serves in the military now? This one, a military member. The Army, the Navy and the Air Force are all parts of our military.', show: { kind: 'serve', show: 'who.military.b' } },
+        { say: 'How does this helper help? Military members help keep our whole country safe. And after a big flood, they bring people food and clean water.', show: { kind: 'serve', show: 'who.military.a+help.military' } },
+        { say: 'This is Bertrand\'s grandpa. He was in the Navy long ago, so he is a veteran. A veteran is a person who served in the military before and is done now.', show: { kind: 'serve', show: 'who.veteran.a' } },
+        { say: 'Which helper served in the military before, and is done now? This one is a veteran too! A veteran can be a man or a woman, old or young.', show: { kind: 'serve', show: 'who.veteran.b' } },
+        { say: 'Today the veteran visits Bertrand\'s class. He tells the children what it was like to live on a ship, far from home.', show: { kind: 'serve', show: 'help.veteran' } },
+        { say: 'Who leads the town? The mayor does. The people chose the mayor by voting, and a leader the people vote for is called an elected official.', show: { kind: 'serve', show: 'who.mayor.b' } },
+        { say: 'Which helper does this job? The mayor. The mayor meets with the town\'s other leaders, and together they choose what to build and what to fix, like a road or a park.', show: { kind: 'serve', show: 'help.mayor' } },
+        { say: 'Did the people choose this helper by voting? Yes, they voted for the mayor. How about the firefighter? No, a firefighter learns to do the job and gets hired.', show: { kind: 'serve', show: 'who.mayor.a+who.fire.b' } },
+        { say: 'Here is a riddle. This grown-up flew planes for the Air Force long ago and grows tomatoes now. Which helper is this? A veteran, because the flying was long ago.', show: { kind: 'serve', show: 'who.veteran.a' } },
+        { say: 'Here is one more. This grown-up works on a Navy ship right now. Which helper is this? A military member, who still serves.', show: { kind: 'serve', show: 'who.military.b' } },
+        { say: 'Lots of people have other jobs in a town. A teacher helps children learn, a truck driver brings food to the stores, and a business owner runs a shop.', show: { kind: 'serve', show: 'job.teacher+job.driver+job.owner' } },
+        { say: 'Why do people work? One reason is to earn money. Another reason is to take care of a family, and one more is to help the town.', show: { kind: 'serve', show: 'why.money+why.family+why.town' } },
+        { say: 'Listen. The truck driver gets paid on Friday. Which reason to work is this? To earn money! A job often has all three reasons at once.', show: { kind: 'serve', show: 'job.driver+why.money' } },
+        { say: 'So a military member serves now, a veteran served before, and an elected official, like the mayor, was chosen by voting. Every one of them helps us.', show: { kind: 'serve', show: 'who.military.a+who.veteran.b+who.mayor.a' } },
+        { say: 'Now you try, with your grown-up. Do you know a police officer, a firefighter or a veteran? Ask what the job is like, or draw a thank you card together.', show: { kind: 'serve', show: 'who.police.a+who.fire.b+who.veteran.a' } },
       ],
+      pictures: [{ serial: 'P389', step: 4, alt: 'A boy on a porch beside his grandfather, a veteran in a plain dark cap, looking at a photo album together' }, { serial: 'P390', step: 8, alt: 'A mayor and three other town leaders around a table, looking at a model of a park with small trees and a road' }],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.13A in part (identify police officers, firefighters, military members, veterans, and elected officials as community helpers; this lesson teaches police officers and firefighters, and leaves out military members, veterans and elected officials), K.13B in part (describe how police officers, firefighters, military members, veterans, and elected officials help people in the community; this lesson teaches how police officers and firefighters help, and leaves out military members, veterans and elected officials), 1.14D in part (explain why people have jobs, including to earn money, care for the family, and contribute to the community; this lesson teaches earning money for needs and helping other people as reasons to work, and leaves out caring for the family as a reason) and 1.14E in part (identify jobs in the local community, including teacher, business owner, and truck driver; this lesson teaches the teacher\'s job among others, and leaves out the business owner and the truck driver), and NCSS Theme VII (Production, Distribution, and Consumption).'],
-    generators: ['ck-job-tool', 'ck-why-work', 'ck-which-helper', 'ck-job-tool', 'ck-why-work'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.13A (identify police officers, firefighters, military members, veterans, and elected officials as community helpers), K.13B (describe how police officers, firefighters, military members, veterans, and elected officials help people in the community), 1.14D (explain why people have jobs, including to earn money, care for the family, and contribute to the community) and 1.14E (identify jobs in the local community, including teacher, business owner, and truck driver), and NCSS Theme VII (Production, Distribution, and Consumption).'],
+    generators: ['ck-serve-who', 'ck-serve-how', 'ck-serve-story', 'ck-why-work', 'ck-serve-yesno'],
   },
   {
     id: 'voting-in-class',
     order: 5,
-    title: 'Voting in class',
-    tagline: 'Everyone gets one vote, and more wins',
+    title: 'We vote',
+    tagline: 'In class, in town and in our country',
     requires: ['jobs-people-do'],
     lesson: {
-      // Full standard (pass JZ): one vote each so it is fair, count the votes, the choice with more wins, and everyone goes with
-      // it (TEKS K.9C, K.15A). Its example showed four dots captioned five votes.
-      paragraphs: ['When a class has to choose, it can vote. Everyone gets one vote, so it is fair, and nobody votes twice.', 'Count the votes for each choice. The choice with more votes wins, so five votes for the story beat three votes for the song.', 'Everyone goes with the choice that wins, even the people who voted for something else. Their choice can have a turn next time.'],
-      keyIdea: 'Everyone gets one vote. The choice with more votes wins.',
-      example: { kind: 'dots', count: 5, caption: 'Five votes for the story.' },
+      // Pass QT (engineer CA): pre-K 4's Our class votes says one vote each and more votes win. This one ends a vote every way it can end (a
+      // winner, a tie, votes still to come), says what a vote cannot choose, and takes voting out of the classroom: a ballot, a citizen who is
+      // eighteen or older, and voting as a right, a responsibility and a privilege (TEKS K.9D).
+      paragraphs: ['When a class votes, each friend gets one vote, and the side with more votes wins. If both sides have the same number of votes, it is a tie, and nobody has won yet. In this class, a tie means they vote one more time. If somebody has not voted, everyone waits for the last votes.', 'Some votes are a show of hands. In a secret vote, each voter marks a ballot, a paper that nobody else has to see.', 'A vote is good for picking what we like, such as which game to play or which song to sing. A vote cannot change what is true, like what two and two make, and it cannot change whose coat it is.', 'Grown-ups vote for leaders, like the mayor of a town and the president of our country. The voters are citizens who are eighteen or older. A citizen is a member of a country. Voting is a right, something the law lets a citizen do. It is a responsibility, a job that is yours to do. And it is a privilege, a special chance to be glad of.'],
+      keyIdea: 'A vote picks one thing for the whole group. In our country, citizens who are eighteen or older vote for leaders. Voting is a right, a responsibility and a privilege.',
+      example: { kind: 'serve', show: 'tally.park11.farm8', caption: 'Eleven votes for the park and eight for the farm. The park won.' },
       script: [
-        { say: 'When a class has to choose, it can vote. Everyone gets one vote, so it is fair.', show: null },
-        { say: 'Count these five dots. Five children voted for the story.', show: { kind: 'dots', count: 5 } },
-        { say: 'Count these three dots. Three children voted for the song.', show: { kind: 'dots', count: 3 } },
-        { say: 'Five is more than three, so the story wins. The choice with more votes wins.', show: { kind: 'pair', a: { kind: 'dots', count: 5 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'Nobody votes twice, and everyone goes with the choice that wins. The song can have a turn next time.', show: null },
+        { say: 'Hortense\'s class can take one trip, and there are two places to pick from, the park and the farm. The class votes, and each friend gets one vote.', show: { kind: 'serve', show: 'thing.park+thing.farm' } },
+        { say: 'Count the dots, because each dot is one vote. How did this vote end? The park won, because eleven votes for the park is more than eight votes for the farm.', show: { kind: 'serve', show: 'tally.park11.farm8' } },
+        { say: 'Everybody has voted. What happens next? Everyone goes with the one that won. Hortense voted for the farm, so she says, maybe next time!', show: { kind: 'serve', show: 'tally.park11.farm8' } },
+        { say: 'Next they vote on what to paint, the whale or the rocket. Nine votes and nine votes! It was a tie. What is a tie? It is the same number of votes, so nobody has won.', show: { kind: 'serve', show: 'tally.whale9.rocket9' } },
+        { say: 'After a tie, this class votes one more time. And if a friend is still thinking? Then they wait for the last votes, even when one side is ahead.', show: { kind: 'serve', show: 'tally.whale7.rocket6' } },
+        { say: 'Some votes are a show of hands, where everybody can see. Other votes are secret, and for those you mark a ballot.', show: { kind: 'serve', show: 'vote.hands+vote.paper' } },
+        { say: 'What is a ballot? It is a paper you mark to vote. Fold it, drop it in the box, and nobody else has to know how you voted.', show: { kind: 'serve', show: 'vote.paper+vote.box' } },
+        { say: 'Which one can the class vote on? Which game to play! They can vote on which song to sing, where to go on a trip, how to decorate the door, or what to name the class fish.', show: { kind: 'serve', show: 'vote.hands' } },
+        { say: 'Which one is not up for a vote? Whose coat this is! A vote cannot change who owns a thing. It cannot change what is true either, like what two and two make, which hand is your left, or how many days are in a week.', show: { kind: 'serve', show: 'own.coat' } },
+        { say: 'And a class cannot vote away the rules that keep us safe, like if cars must stop at the sign, or if we wash our hands before lunch.', show: { kind: 'serve', show: 'rule.stop+rule.wash' } },
+        { say: 'Grown-ups vote too. They mark a ballot to choose leaders, like the mayor of a town and the president of our country.', show: { kind: 'serve', show: 'vote.booth' } },
+        { say: 'In our country, those voters are citizens who are eighteen or older. What is a citizen? A citizen is a member of a country.', show: { kind: 'serve', show: 'vote.booth' } },
+        { say: 'This citizen is seventeen. Can this citizen vote for the president? No, not yet, because seventeen is less than eighteen. A year later, the answer is yes!', show: { kind: 'serve', show: 'age.17+age.18' } },
+        { say: 'Some grown-ups in our town are citizens of another country. They help here in many other ways.', show: { kind: 'serve', show: 'why.town' } },
+        { say: 'What is a right? It is something the law lets you do. For a grown-up citizen, voting is a right. What is a responsibility? It is a job that is yours to do, and voting is one of those too.', show: { kind: 'serve', show: 'vote.booth+vote.box' } },
+        { say: 'What is a privilege? It is a special chance to be glad of, and voting is that as well. Now a riddle! Six votes for the park, and six for the farm. Which word fits? A tie.', show: { kind: 'serve', show: 'tally.park6.farm6' } },
+        { say: 'One person, one vote. That is how a class can choose, and a town, and a whole country.', show: { kind: 'serve', show: 'vote.hands+vote.booth' } },
+        { say: 'Now you try, with your grown-up. Vote on a game to play with your family. Give everyone a paper for a ballot, put them all in a box, and count them together.', show: { kind: 'serve', show: 'vote.paper+vote.box' } },
       ],
+      pictures: [{ serial: 'P391', step: 6, alt: 'A girl dropping a folded white paper into a cardboard box with a slot on a classroom table, two friends waiting behind her' }],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.9D in part (use voting as a method for decision making and recognize that voting is a right, responsibility, and privilege of American citizenship; this lesson teaches voting as a fair way for a class to choose, and leaves out taking a vote, and voting as a right, responsibility, and privilege of American citizenship), and NCSS Theme X (Civic Ideals and Practices).'],
-    generators: ['ck-more-votes', 'ck-one-vote-each', 'ck-more-votes', 'ck-more-votes', 'ck-one-vote-each'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.9D in part (use voting as a method for decision making and recognize that voting is a right, responsibility, and privilege of American citizenship; this lesson teaches how a vote ends, what a vote can decide, and voting as a right, responsibility, and privilege of citizens, and leaves out the child taking a vote, which the last line asks for with a grown-up), and NCSS Theme X (Civic Ideals and Practices).'],
+    generators: ['ck-more-votes', 'ck-vote-next', 'ck-vote-words', 'ck-vote-on', 'ck-vote-who'],
   },
   {
     id: 'our-two-flags',
@@ -45906,9 +45918,6 @@ Object.assign(GENERATORS, {
 // said "learn your letters" until round two's read, letters being the lesson's mail word, beside "Who helps you learn at school?"), so Helpers all around's rounds, which deal both, never ask one job twice while they can.
 const CIV_HELPERS = [['Who puts out fires?', 'Firefighter', 'puts out fires'], ['Who helps you when you are sick?', 'Doctor', 'helps when sick'], ['Who helps you learn at school?', 'Teacher', 'helps you learn'], ['Who brings letters and packages to your home?', 'Mail carrier', 'brings the mail'], ['Who keeps people safe on the street?', 'Police officer', 'keeps the street safe']];
 const CIV_HELPER_NAMES = CIV_HELPERS.map((h) => h[1]);
-// Each rule carries the wrong reasons it may offer (pass PP). Until then each question's wrong answers were the other rules' reasons, so
-// "So nobody bumps or falls" was marked wrong for a red light, where it is true. A wrong reason here can fit no part of its own rule.
-const CIV_RULE_WHYS = [['Why do we stop at a red light?', 'To let the other cars go', ['So the room stays clean', 'So everyone can hear']], ['Why do we wait our turn?', 'So it is fair for everyone', ['So the room stays clean', 'So our hands stay dry']], ['Why do we walk in the hall?', 'So nobody bumps or falls', ['To let the other cars go', 'So the crayons stay sharp']]];
 // Each good choice carries its own reason (pass JS), so the explanation says why it helps.
 const CIV_GOOD_CHOICES = [['A friend drops their crayons.', 'Help pick them up', 'Walk away', 'Helping pick them up is the good choice, because it helps your friend.'], ['Someone is talking.', 'Listen', 'Talk over them', 'Listening is the good choice, because it shows you care what they say.'], ['You finish your snack.', 'Throw away the wrapper', 'Leave it on the floor', 'Throwing away the wrapper is the good choice, because it keeps the room clean for everyone.']];
 // Why each wrong good-choice answer does not fit, and one more good choice (pass ML, More Info; true in kindergarten too). Since pass
@@ -46800,27 +46809,11 @@ Object.assign(GENERATORS, {
   'ck-which-flag': (rng) => { const tx = randInt(rng, 0, 1) === 1;
     return { type: 'choice', story: tx ? 'A flag with one big star.' : 'A flag with 50 stars.', prompt: 'Which flag is this?', choices: ['The Texas flag', 'The United States flag'], answer: tx ? 'The Texas flag' : 'The United States flag', explain: tx ? 'One big star means the Texas flag, the flag of our state. Texas is called the Lone Star State.' : 'Fifty stars means the United States flag, one star for each state.', visual: null, explainVisual: null }; },
   'ck-lone-star': (rng) => ({ type: 'choice', story: null, prompt: 'How many stars does the Texas flag have?', choices: shuffle(rng, ['One', 'Fifty', 'Thirteen']), answer: 'One', explain: 'The Texas flag has one big star. That is why Texas is called the Lone Star State.', visual: null, explainVisual: null }),
-  'ck-more-votes': (rng) => { let a = randInt(rng, 1, 6); let b = randInt(rng, 1, 6); if (a === b) b = a === 6 ? 5 : a + 1;
-    return { type: 'choice', story: 'The first group is votes for the story. The second is votes for the song.', prompt: 'Tap the one with more votes.', choices: [`dots:${a}`, `dots:${b}`], answer: `dots:${Math.max(a, b)}`, explain: `${Math.max(a, b)} votes are more than ${Math.min(a, b)}, so the ${a > b ? 'story' : 'song'} wins.`, visual: null, explainVisual: null }; },
-  // Voting (pass JZ): one vote each, why voting twice is not fair, which choice wins, and going with the result (TEKS K.9C, K.15A).
-  'ck-one-vote-each': (rng) => { const c = pick(rng, [
-      ['The class is voting.', 'How many votes does each person get?', ['One', 'As many as they want'], 'One', 'Everyone gets one vote. That is what makes it fair.'],
-      ['The class is voting on a game, and one child wants to vote three times.', 'Is this fair?', ['Yes', 'No'], 'No', 'It is not fair. Everyone gets just one vote, so every vote counts the same.'],
-      ['Nine children vote for the story and seven vote for the song.', 'Which one wins this vote?', ['The story', 'The song'], 'The story', 'Nine is more than seven, so the story wins. The choice with more votes wins.'],
-      ['The vote is over, and the story won.', 'After this vote, what should the children who voted for the song do?', ['Go with the story', 'Keep arguing'], 'Go with the story', 'Everyone goes with the choice that wins. The song can have a turn next time.'],
-    ]);
-    return { type: 'choice', story: c[0], prompt: c[1], choices: shuffle(rng, c[2]), answer: c[3], explain: c[4], visual: null, explainVisual: null }; },
   'ck-job-tool': (rng) => { const c = pick(rng, [['Who uses a hose?', 'Firefighter'], ['Who uses a stethoscope?', 'Doctor'], ['Who writes on a whiteboard?', 'Teacher'], ['Who drives a mail truck?', 'Mail carrier']]);
     const choices = helperChoices(rng, c[1], c[0]);
     // Its key since pass OB (helperAsk, beside helperChoices).
     return { type: 'choice', story: null, prompt: c[0], choices, answer: c[1], explain: CIV_TOOL_WHY[c[1]], visual: null, explainVisual: null, asksFirstOf: [helperAsk(c[0])],
       whyNot: p3WhyNot(choices, c[1], (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: [CIV_HELPER_WHY[c[1]]] }; },
-  'ck-why-work': (rng) => { const c = pick(rng, [
-      ['Why do grown-ups go to work?', 'To earn money for needs', ['Because school is closed', 'To stay away from home'], 'Grown-ups work to earn money, and that money pays for needs like food, clothes and a home.'],
-      ['Why do people have jobs?', 'To earn money and help others', ['Because it is Monday', 'To get out of the rain'], 'People work to earn money for their needs, and many jobs help other people too.'],
-      ['What does the money from work pay for first?', 'Needs, like food and a home', ['Only toys', 'Nothing at all'], 'Money from work pays for needs first, like food, clothes and a home. Wants can wait.'],
-    ]);
-    return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, [c[1], ...c[2]]), answer: c[1], explain: c[3], visual: null, explainVisual: null }; },
   // ---------------------------------------------------------------------------------------------------------------
   // Kindergarten social studies banks for earmark E3, part one (pass KM): how a rule is enforced (K.8B), the four
   // historical figures (K.2), the two pledges (K.9B), where things are (K.3A and K.3B) and maps and globes (K.3C). Each
@@ -46933,16 +46926,6 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  'ck-enforce': (rng) => {
-    const Q = [['What does it mean to enforce a rule?', ['To make sure the rule is followed', 'To break the rule', 'To forget the rule'], 'To make sure the rule is followed', 'To enforce a rule means to make sure the rule is followed. The grown-up in charge does that.', null],
-      ['What does a teacher do when a rule is broken?', ['Reminds you of the rule and stops the unsafe thing', 'Ignores it', 'Breaks the rule too'], 'Reminds you of the rule and stops the unsafe thing', 'A teacher enforces the rule. She reminds you of it, stops the unsafe thing, and may give a consequence.', null],
-      ['What is a consequence?', ['What happens after a rule is broken, like sitting out for a minute', 'A new toy', 'A kind of rule'], 'What happens after a rule is broken, like sitting out for a minute', 'A consequence is what happens after a rule is broken, like sitting out of the game for a minute.', null],
-      ['Who enforces the rules at home?', ['A parent', 'The cat', 'A mail carrier'], 'A parent', 'A parent is the grown-up in charge at home, so a parent enforces the rules there.', null],
-      ['Who makes sure drivers follow the rules on the street?', ['A police officer', 'A baker', 'A fish'], 'A police officer', 'A police officer keeps people safe on the street and makes sure drivers follow the rules.', null],
-      ['What does the teacher do first?', ['Reminds him of the rule', 'Runs too', 'Goes home'], 'Reminds him of the rule', 'A teacher enforces the rule by reminding him of it and stopping the unsafe running.', 'A boy runs in the hall, where the rule is to walk.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
   'ck-figure': (rng) => {
     const NAMES = ['George Washington', 'Christopher Columbus', 'Stephen F. Austin', 'José Antonio Navarro'];
     const Q = [['Who was the first president of the United States?', 'George Washington', 'George Washington led the army that won our country\'s freedom, and then the people chose him to be the first president.'],
@@ -47049,8 +47032,6 @@ Object.assign(GENERATORS, {
     const [prompt, yes, no, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
   },
-  'ck-why-rule': (rng) => { const c = pick(rng, CIV_RULE_WHYS); const others = c[2];
-    return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, [c[1], ...others]), answer: c[1], explain: `We ${c[0].replace(/^Why do we /, '').replace(/\?$/, '')} ${c[1].charAt(0).toLowerCase() + c[1].slice(1)}.`, visual: null, explainVisual: null }; },
   // The job a question asks is also the job its explanation tells (saysFirstOf and asksFirstOf, the round's one-way key, read both ways
   // here since the helper scene question carries the same job), so a later question that asks it again is drawn again (pass NZ).
   'ck-which-helper': (rng) => { const c = pick(rng, CIV_HELPERS); const choices = helperChoices(rng, c[1], c[0]);
@@ -64629,6 +64610,171 @@ Object.assign(GENERATORS, {
   'sk-cast-read': (rng) => qrs4CastRead(rng), 'sk-cast-pack': (rng) => qrs4CastPack(rng), 'sk-cast-act': (rng) => qrs4CastAct(rng), 'sk-cast-ask': (rng) => qrs4CastAsk(rng), 'sk-cast-safe': (rng) => qrs4CastSafe(rng),
 });
 
+// ---- Rules, helpers who serve, and voting (pass QT, engineer CA: Rules at home, at school and in town; Helpers who serve; We vote). In plain
+// terms: the pictures of three kindergarten lessons and the questions they ask. A picture is one kind, serve, read here (qtcaRead) and drawn
+// by QTCAServe in src/ui.jsx: rule.hall is two children walking in a hall, trouble.hall what can happen without that rule, who.veteran.b one
+// of two veterans, tally.park11.farm8 a vote with eleven dots for the park and eight for the farm, age.17 a birthday cake that says 17. Every
+// answer and every reason after a wrong tap is worked out from the tables below, never written for one question.
+export const QTCA_LISTS = {
+  rule: { hall: 'walking in the hall', stop: 'a car stopping at the stop sign', hand: 'raising a hand to talk', turn: 'waiting for a turn at the slide', toys: 'putting the toys away', wash: 'washing hands' },
+  trouble: { hall: 'a child falling down in the hall', stop: 'two cars bumping', hand: 'everybody talking at once', turn: 'friends who never get to slide', toys: 'toys all over the floor', wash: 'muddy hands and a sandwich' },
+  charge: { home: 'a grown-up at home', teacher: 'the teacher', bus: 'the bus driver', guard: 'the lifeguard', police: 'the police officer' },
+  act: { out: 'a child sitting out of the game', trikes: 'trikes all going the same way' },
+  who: { police: 'the police officer', fire: 'the firefighter', military: 'the military member', veteran: 'the veteran', mayor: 'the mayor' },
+  help: { police: 'stopping the cars so children can cross', fire: 'spraying water on a fire', military: 'bringing water and food in a flood', veteran: 'telling a class about serving', mayor: 'choosing where a park and a road will go' },
+  job: { teacher: 'the teacher', driver: 'the truck driver', owner: 'the business owner' },
+  why: { money: 'money from a job', family: 'a grown-up taking care of a family', town: 'neighbors in a town' },
+  thing: { park: 'the park', farm: 'the farm', whale: 'the whale', rocket: 'the rocket' },
+  vote: { hands: 'a show of hands', paper: 'a child marking a ballot', box: 'a ballot going in the box', booth: 'a grown-up voting' },
+  own: { coat: 'a coat on its hook' },
+};
+const qtcaHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const QTCA_SETS = [['park', 'farm'], ['whale', 'rocket']];   // the two votes the class takes: a trip, and what to paint
+// What a token says, as plain facts, or null for one the screen does not draw. A vote holds one to twelve dots a side.
+export const qtcaRead = (tok) => { const p = String(tok).split('.'); const [kind, t] = p;
+  if (kind === 'who') return p.length === 3 && qtcaHas(QTCA_LISTS.who, t) && ['a', 'b'].includes(p[2]) ? { kind, t, look: p[2] } : null;
+  if (qtcaHas(QTCA_LISTS, kind)) return p.length === 2 && qtcaHas(QTCA_LISTS[kind], t) ? { kind, t } : null;
+  if (kind === 'age') return p.length === 2 && /^[1-9]\d?$/.test(t) ? { kind, n: Number(t) } : null;
+  if (kind === 'tally') { const a = /^([a-z]+)(\d{1,2})$/.exec(t || ''); const b = /^([a-z]+)(\d{1,2})$/.exec(p[2] || ''); if (p.length !== 3 || !a || !b) return null; const n = Number(a[2]); const m = Number(b[2]);
+    return QTCA_SETS.some((s) => s.includes(a[1]) && s.includes(b[1])) && a[1] !== b[1] && n > 0 && m > 0 && n <= 12 && m <= 12 ? { kind, a: a[1], n, b: b[1], m } : null; }
+  return null; };
+// A choice or a picture's token when every box of it is one the screen draws, one to three boxes, or null.
+export const qtcaOf = (c) => { const m = /^serve:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtcaRead) ? m[1] : null; };
+// One box said as the lessons say it (describeChoice, and a screen reader).
+export const qtcaName = (tok) => { const f = qtcaRead(tok); if (!f) return null; if (f.kind === 'age') return `a birthday cake for ${f.n}`;
+  if (f.kind === 'tally') return `${f.n} votes for ${QTCA_LISTS.thing[f.a]} and ${f.m} votes for ${QTCA_LISTS.thing[f.b]}`; return QTCA_LISTS[f.kind][f.t]; };
+export const qtcaSaid = (c) => { const tok = qtcaOf(c); if (!tok) return null; const xs = tok.split('+').map(qtcaName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a box by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const QTCA_HEARD = { rule: { hall: ['walk', 'hall'], stop: ['stop'], hand: ['hand', 'talk'], turn: ['turn', 'slide'], toys: ['toys'], wash: ['wash', 'hands'] }, trouble: { hall: ['runs', 'hall'], stop: ['cars', 'bump'], hand: ['talks at once'], turn: ['never get to slide'], toys: ['toys', 'floor'], wash: ['muddy'] },
+  charge: { home: ['home', 'grown-up'], teacher: ['teacher'], bus: ['bus', 'driver'], guard: ['lifeguard'], police: ['police officer'] }, act: { out: ['sits out'], trikes: ['trikes', 'same way'] }, who: { police: ['police officer'], fire: ['firefighter'], military: ['military member'], veteran: ['veteran'], mayor: ['mayor'] },
+  help: { police: ['stops the cars'], fire: ['water', 'fire'], military: ['flood', 'water'], veteran: ['veteran', 'class'], mayor: ['mayor', 'park', 'road'] }, job: { teacher: ['teacher'], driver: ['truck driver'], owner: ['business owner'] }, why: { money: ['money|paid'], family: ['family'], town: ['town'] },
+  thing: { park: ['park'], farm: ['farm'], whale: ['whale'], rocket: ['rocket'] }, vote: { hands: ['show of hands|vote'], paper: ['ballot'], box: ['box|vot'], booth: ['grown-up|voters|country'] }, own: { coat: ['coat'] } };
+export const qtcaHeard = (tok) => { const f = qtcaRead(tok); return f.kind === 'age' ? ['seventeen|eighteen'] : f.kind === 'tally' ? ['votes?|side'] : QTCA_HEARD[f.kind][f.t]; };
+export const qtcaTokens = (v) => { const s = v && typeof v.show === 'string' ? qtcaOf(`serve:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// What the banks share: a token as a choice, some of a list, and one question made from its parts, each wrong choice with the name and the
+// reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qtcaT = (t) => `serve:${t}`; const qtcaCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtcaSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qtcaLook = (rng) => pick(rng, ['a', 'b']);
+const qtcaAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.show ? { kind: 'serve', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// The six rules, each with why we have it, what a tap on its reason, its trouble or its rule hears where it does not fit, two moments that
+// need it, and the only other rules it may stand beside. A rule whose reason could fit is never beside it: a child trips over toys and in a
+// hall, a raised hand and a slide both give turns, and a stop sign gives each car a turn too.
+export const QTCA_RULES = {
+  hall: { ask: 'Why do we walk in the hall?', so: 'So nobody trips and falls', we: 'we walk in the hall', without: 'when people run in the hall.', does: 'helps in the hall, and nobody is in a hall here.', foils: ['hand', 'turn', 'wash'], says: ['Two children run to lunch, and one falls down.', 'Somebody runs around the corner by the art room and trips.'], fix: 'We walk in the hall, so nobody trips and falls.' },
+  stop: { ask: 'Why do cars stop at the stop sign?', so: 'So cars do not crash', we: 'cars stop at the stop sign', without: 'when cars do not stop at the sign.', does: 'is for cars on the street, and no cars are here.', foils: ['hand', 'wash', 'toys'], says: ['Two cars get to the corner, and they almost bump.', 'A car rolls right past the corner, in front of another car.'], fix: 'Cars stop at the stop sign, so cars do not crash.' },
+  hand: { ask: 'Why do we raise a hand before we talk?', so: 'So everyone can be heard', we: 'we raise a hand before we talk', without: 'when nobody raises a hand first.', does: 'is for talking in class, and talking is not the trouble here.', foils: ['hall', 'stop', 'toys', 'wash'], says: ['Everybody in class talks at once.', 'Six friends shout out the answer together.'], fix: 'We raise a hand before we talk, so everyone can be heard.' },
+  turn: { ask: 'Why do we wait for a turn at the slide?', so: 'So everyone gets a turn', we: 'we wait at the slide', without: 'when nobody waits at the slide.', does: 'is for the slide, and nobody is at the slide here.', foils: ['stop', 'toys', 'wash'], says: ['One child slides again and again, and two friends never do.', 'Everybody wants the slide first, and some friends get left out.'], fix: 'We wait for a turn at the slide, so everyone gets a turn.' },
+  toys: { ask: 'Why do we put our toys away?', so: 'So nobody steps on them', we: 'we put our toys away', without: 'when toys stay on the floor.', does: 'is for toys on the floor, and no toys are here.', foils: ['hand', 'turn', 'wash'], says: ['Grandpa almost trips on a toy truck.', 'A foot lands on a hard little block. Ouch!'], fix: 'We put our toys away, so nobody steps on them.' },
+  wash: { ask: 'Why do we wash our hands before we eat?', so: 'So germs stay out of our food', we: 'we wash our hands before we eat', without: 'when hands stay dirty.', does: 'is for dirty hands, and dirty hands are not the trouble here.', foils: ['hall', 'stop', 'hand', 'toys', 'turn'], says: ['Lunch is ready, and these hands are muddy.', 'It is time to eat, and somebody just dug in the dirt.'], fix: 'We wash our hands before we eat, so germs stay out of our food.' },
+};
+// Why do we have this rule? Half the time three reasons in words, and half the time three pictures of what can happen without it.
+function qtcaWhyRule(rng) { const k = pick(rng, Object.keys(QTCA_RULES)); const r = QTCA_RULES[k]; const foils = qtcaSome(rng, r.foils, 2);
+  if (rng() < 0.5) return qtcaAsk(rng, { prompt: r.ask, show: `rule.${k}`, answer: r.so, key: `qtca rule ${k} so`, explain: r.fix, wrong: foils.map((x) => [QTCA_RULES[x].so, 'That', `is why ${QTCA_RULES[x].we}.`]) });
+  return qtcaAsk(rng, { story: `${qtcaCap(r.we)}.`, prompt: 'What can happen without this rule?', show: `rule.${k}`, answer: qtcaT(`trouble.${k}`), key: `qtca rule ${k} without`, explain: r.fix, wrong: foils.map((x) => [qtcaT(`trouble.${x}`), 'This', `can happen ${QTCA_RULES[x].without}`]) }); }
+// Which rule helps here? One trouble, heard and seen, and three rules.
+function qtcaRuleFix(rng) { const k = pick(rng, Object.keys(QTCA_RULES)); const r = QTCA_RULES[k];
+  return qtcaAsk(rng, { story: pick(rng, r.says), prompt: 'Which rule helps here?', show: `trouble.${k}`, answer: qtcaT(`rule.${k}`), key: `qtca fix ${k}`, explain: r.fix, wrong: qtcaSome(rng, r.foils, 2).map((x) => [qtcaT(`rule.${x}`), 'This rule', QTCA_RULES[x].does]) }); }
+// Is this a rule? Eight sentences that tell us what to do, and eight about the very same things that only tell about them.
+export const QTCA_SAYINGS = [['Walk in the hall.', 'The hall is long and very quiet.', 'the hall'], ['Cars stop at the stop sign.', 'The stop sign is red, with eight sides.', 'the stop sign'], ['Wash your hands before you eat.', 'My hands are cold this morning.', 'cold hands'], ['Put the toys back in the box.', 'The toys in the box are new.', 'the toys'],
+  ['Raise your hand before you talk.', 'Her hand is as big as mine.', 'her hand'], ['Wait for your turn at the slide.', 'The slide is tall and shiny.', 'the slide'], ['Wear your helmet when you ride a bike.', 'My helmet is blue, and my bike is too.', 'a helmet'], ['Use a quiet voice in the library.', 'The library has many books.', 'the library']];
+function qtcaRuleOrNot(rng) { const [rule, tells, thing] = pick(rng, QTCA_SAYINGS); const yes = rng() < 0.5;
+  return qtcaAsk(rng, { story: `Listen. ${yes ? rule : tells}`, prompt: 'Is this a rule?', yes, key: `qtca saying ${thing} ${yes}`, explain: yes ? 'Yes. It tells us what to do, so it is a rule.' : `No. It only tells about ${thing}. It does not tell us what to do.`, why: yes ? 'would mean this is not a rule, but it tells us what to do.' : `would mean this rule tells us what to do, but it only tells about ${thing}.` }); }
+// Who makes sure the rules are followed? Five places and the grown-up in charge of each. Two who can be in charge of one place at once are
+// never set together: a parent beside a pool, a teacher on a bus, a bus driver on the street.
+export const QTCA_CHARGE = { home: { at: 'at home', says: ['At home, it is time to put the toys away.', 'At home, everybody washes up before supper.'], not: [] }, teacher: { at: 'in class', says: ['The class lines up and walks to lunch.', 'In class, everybody raises a hand to talk.'], not: ['bus'] }, bus: { at: 'on the school bus', says: ['On the school bus, everybody sits down.', 'The school bus is rolling, and somebody stands up.'], not: ['teacher', 'police'] },
+  guard: { at: 'at the pool', says: ['Children are swimming in the pool.', 'Somebody runs on the wet floor beside the pool.'], not: ['home'] }, police: { at: 'out on the street', says: ['On the street, a car goes too fast.', 'A car rolls right past a stop sign on the street.'], not: ['bus'] } };
+function qtcaRuleWho(rng) { const k = pick(rng, Object.keys(QTCA_CHARGE)); const r = QTCA_CHARGE[k]; const N = (x) => qtcaCap(QTCA_LISTS.charge[x]);
+  return qtcaAsk(rng, { story: pick(rng, r.says), prompt: 'Who makes sure the rules are followed?', answer: qtcaT(`charge.${k}`), key: `qtca charge ${k}`, explain: k === 'home' ? 'A grown-up who takes care of you is in charge at home.' : `${N(k)} is in charge ${r.at}.`, wrong: qtcaSome(rng, Object.keys(QTCA_CHARGE).filter((x) => x !== k && !r.not.includes(x)), 2).map((x) => [qtcaT(`charge.${x}`), N(x), `is in charge ${x === 'home' ? 'there' : QTCA_CHARGE[x].at}, and this is somewhere else.`]) }); }
+// Two words, and three things a grown-up in charge can do: say the rule again, give a consequence, or make a new rule.
+export const QTCA_DEEDS = {
+  said: { a: 'Said the rule again', explain: 'The grown-up only said the rule again, and often that is all it takes.', says: ['A boy runs in the hall. The teacher tells him, we walk in the hall.', 'A girl calls out in class. The teacher tells her, raise your hand first.', 'A child stands up on the bus. The driver says, remember, we sit down on the bus.'] },
+  gave: { a: 'Gave a consequence', explain: 'It happened after a rule was broken, so it was a consequence.', says: ['A boy keeps running in the hall, so he sits out of the game for one minute.', 'A girl splashes after the lifeguard says stop, so she gets out of the pool for five minutes.', 'A child keeps drawing on the table, so he has to clean it.'] },
+  made: { a: 'Made a new rule', explain: 'Nobody had this rule before, so the grown-up made a new one.', says: ['Children bump on their trikes. The teacher says, from now on, all the trikes go the same way.', 'Crayons keep getting lost. Mom says, from now on, crayons go back in the can.', 'Two friends both want the swing. The teacher says, from now on, a turn is ten pushes.'] },
+};
+const QTCA_DEED_WHY = { 'said gave': 'would be only words, and here something happened afterward.', 'said made': 'would be the same old words, and nobody had heard this before.', 'gave said': 'would mean something happened to the child afterward, and here there were only words.', 'gave made': 'is for one child who does not listen, and this is for everybody.', 'made said': 'would be something nobody had heard before, and the children knew this already.', 'made gave': 'would tell everybody something for next time, and this was for one child.' };
+export const QTCA_MEANS = { enforce: ['What does enforce mean?', 'To make sure a rule is followed', 'To enforce a rule is to make sure it is followed.', [['To make up a new rule', 'is what we do for a new trouble. Enforce is about a rule we have.'], ['To let a rule be broken', 'would mean nobody follows it, and then a rule cannot help us.']]], consequence: ['What is a consequence?', 'What happens after a rule is broken', 'A consequence is what happens after a rule is broken, like sitting out of the game for one minute.', [['The person who makes the rules', 'is a grown-up in charge, and a consequence is not a person.'], ['The reason we have a rule', 'comes first, before anybody does anything wrong.']]] };
+function qtcaEnforce(rng) { if (rng() < 0.3) { const k = pick(rng, Object.keys(QTCA_MEANS)); const [prompt, answer, explain, wrong] = QTCA_MEANS[k]; return qtcaAsk(rng, { prompt, answer, key: `qtca means ${k}`, explain, wrong: wrong.map(([c, why]) => [c, 'That', why]) }); }
+  const k = pick(rng, Object.keys(QTCA_DEEDS)); const r = QTCA_DEEDS[k]; return qtcaAsk(rng, { story: pick(rng, r.says), prompt: 'What did the grown-up do?', answer: r.a, key: `qtca deed ${k}`, explain: r.explain, wrong: Object.keys(QTCA_DEEDS).filter((x) => x !== k).map((x) => [QTCA_DEEDS[x].a, 'That', QTCA_DEED_WHY[`${x} ${k}`]]) }); }
+
+// The five helpers: two ways to ask for each, what each does, and two riddles. A police officer is never asked about by voting, since a
+// Texas sheriff is elected, and a flood scene is never offered against a veteran, since many veterans help after a flood too.
+export const QTCA_HELPERS = {
+  police: { asks: ['Which helper makes sure drivers follow the rules of the road?', 'Which helper stops a car that goes too fast?'], does: 'makes sure drivers follow the rules of the road.', job: 'a police officer stopping cars', says: ['This grown-up stops a car that went too fast by the school.', 'This grown-up helps after two cars bump, and sends the other cars around them.'], a: 'A police officer' },
+  fire: { asks: ['Which helper puts out fires?', 'Which helper sprays water on a burning house?'], does: 'puts out fires.', job: 'a firefighter at a fire', says: ['This grown-up climbs a ladder into the smoke to help a family get out.', 'This grown-up rides to a burning barn and sprays it with water.'], a: 'A firefighter' },
+  military: { asks: ['Which helper serves in the military now?', 'Which helper is in the Army, the Navy or the Air Force today?'], does: 'serves in the military now.', job: 'a military member in a flood', says: ['This grown-up works on a Navy ship right now, far out at sea.', 'This grown-up wears an Army uniform to work every day.'], a: 'A military member' },
+  veteran: { asks: ['Which helper served in the military before, and is done now?', 'Which helper is done serving in the military?'], does: 'served in the military before and is done now.', job: 'a veteran visiting a class', says: ['This grown-up flew planes for the Air Force long ago and grows tomatoes now.', 'This grown-up left the Navy last year and is a nurse now.'], a: 'A veteran' },
+  mayor: { asks: ['Which helper leads the town?', 'Which helper did the people choose by voting?'], does: 'is the leader the people chose by voting.', job: 'a mayor planning with other leaders', says: ['The people voted, and now this grown-up leads the town.', 'This grown-up meets with the town\'s other leaders to choose what to fix first.'], a: 'The mayor' },
+};
+const QTCA_FIVE = Object.keys(QTCA_HELPERS); const qtcaN = (k) => qtcaCap(QTCA_LISTS.who[k]);
+// What a wrong helper hears: what that one does, and for the pair a child mixes up most, now against before.
+const qtcaNotThis = (x, k) => (x === 'military' && k === 'veteran' ? 'still serves now, and this one is about a job that is over.' : x === 'veteran' && k === 'military' ? 'is done serving, and this one is about right now.' : QTCA_HELPERS[x].does);
+function qtcaServeWho(rng) { const k = pick(rng, QTCA_FIVE); const r = QTCA_HELPERS[k]; const tile = (x) => qtcaT(`who.${x}.${qtcaLook(rng)}`); const first = k === 'military' ? ['veteran'] : k === 'veteran' ? ['military'] : []; const foils = [...first, ...qtcaSome(rng, QTCA_FIVE.filter((x) => x !== k && !first.includes(x)), 2 - first.length)];
+  return qtcaAsk(rng, { prompt: pick(rng, r.asks), answer: tile(k), key: `qtca who ${k}`, explain: `${qtcaN(k)} ${r.does}`, wrong: foils.map((x) => [tile(x), qtcaN(x), qtcaNotThis(x, k)]) }); }
+// How does this helper help? and which helper does this job? The same five jobs, asked from each end.
+function qtcaServeHow(rng) { const k = pick(rng, QTCA_FIVE); const near = { military: 'veteran', veteran: 'military' }[k]; const foils = qtcaSome(rng, QTCA_FIVE.filter((x) => x !== k && x !== near), 2); const say = { police: 'A police officer stops the cars so children can cross.', fire: 'A firefighter sprays water on the fire until it is out.', military: 'Military members bring food and clean water after a big flood.', veteran: 'This veteran tells a class what it was like to serve.', mayor: 'The mayor and the town\'s other leaders choose what to build and what to fix.' }[k];
+  if (rng() < 0.5) return qtcaAsk(rng, { story: `This is ${k === 'mayor' ? 'the' : 'a'} ${QTCA_LISTS.who[k].slice(4)}.`, prompt: 'How does this helper help?', show: `who.${k}.${qtcaLook(rng)}`, answer: qtcaT(`help.${k}`), key: `qtca how ${k}`, explain: say, wrong: foils.map((x) => [qtcaT(`help.${x}`), 'This picture', `shows ${QTCA_HELPERS[x].job}, and that is a different job.`]) });
+  return qtcaAsk(rng, { prompt: 'Which helper does this job?', show: `help.${k}`, answer: qtcaT(`who.${k}.${qtcaLook(rng)}`), key: `qtca job ${k}`, explain: say, wrong: foils.map((x) => [qtcaT(`who.${x}.${qtcaLook(rng)}`), qtcaN(x), `${QTCA_HELPERS[x].does.replace(/\.$/, '')}, and that is a different job.`]) }); }
+// A riddle about one grown-up: which helper is this?
+function qtcaServeStory(rng) { const k = pick(rng, QTCA_FIVE); const r = QTCA_HELPERS[k]; const tile = (x) => qtcaT(`who.${x}.${qtcaLook(rng)}`); const first = k === 'military' ? ['veteran'] : k === 'veteran' ? ['military'] : []; const foils = [...first, ...qtcaSome(rng, QTCA_FIVE.filter((x) => x !== k && !first.includes(x)), 2 - first.length)];
+  return qtcaAsk(rng, { story: pick(rng, r.says), prompt: 'Which helper is this?', answer: tile(k), key: `qtca riddle ${k}`, explain: `${r.a} ${r.does}`, wrong: foils.map((x) => [tile(x), qtcaN(x), qtcaNotThis(x, k)]) }); }
+// Why people work: a teacher, a truck driver and a business owner, each with three reasons, one told at a time.
+export const QTCA_WORK = { money: { a: 'To earn money', about: 'is about getting paid', fit: 'Getting paid is earning money.' }, family: { a: 'To take care of a family', about: 'is about the people at home', fit: 'The job helps take care of the people at home.' }, town: { a: 'To help the town', about: 'is about making life better for the neighbors', fit: 'The job helps other people who live there.' } };
+export const QTCA_WORKERS = { teacher: { money: 'The teacher gets paid at the end of the month.', family: 'The teacher works so the baby at home has all she needs.', town: 'The teacher helps every child on the street learn to read.' }, driver: { money: 'The truck driver gets paid on Friday.', family: 'The truck driver works so his children have a warm place to sleep.', town: 'The truck driver brings food to the stores, so the neighbors can eat.' }, owner: { money: 'People pay the business owner for the bread they buy.', family: 'The business owner works so her mom and dad have what they need.', town: 'The business owner keeps the shop open late in a storm, so nobody runs out of milk.' } };
+function qtcaWhyWork(rng) { const w = pick(rng, Object.keys(QTCA_WORKERS)); const k = pick(rng, Object.keys(QTCA_WORK));
+  return qtcaAsk(rng, { story: QTCA_WORKERS[w][k], prompt: 'Which reason to work is this?', show: `job.${w}`, answer: QTCA_WORK[k].a, key: `qtca work ${k}`, explain: `${QTCA_WORK[k].a}. ${QTCA_WORK[k].fit}`, wrong: Object.keys(QTCA_WORK).filter((x) => x !== k).map((x) => [QTCA_WORK[x].a, 'That reason', `${QTCA_WORK[x].about}, and this story does not tell about that.`]) }); }
+// Six yes or no questions, each over a helper it is true of half the time: [the question, true of, not true of, what No would mean, what Yes
+// would mean].
+export const QTCA_YESNO = [
+  { k: 'vote', ask: 'Did the people choose this helper by voting?', yes: 'mayor', no: ['fire', 'military'], ifNo: 'nobody voted for this helper', ifYes: 'people voted for this helper', but: { mayor: 'the people voted for the mayor', fire: 'a firefighter learns the job and gets hired', military: 'a military member signs up to serve' } },
+  { k: 'now', ask: 'Does this helper serve in the military now?', yes: 'military', no: ['veteran'], ifNo: 'this helper is done', ifYes: 'this helper still serves', but: { military: 'a military member serves now', veteran: 'a veteran is done serving' } },
+  { k: 'done', ask: 'Is this helper done serving in the military?', yes: 'veteran', no: ['military'], ifNo: 'this helper still serves', ifYes: 'the job is over', but: { veteran: 'a veteran served before', military: 'a military member serves now' } },
+  { k: 'lead', ask: 'Does this helper lead a town?', yes: 'mayor', no: ['police'], ifNo: 'this helper has some other job', ifYes: 'this helper leads the town', but: { mayor: 'a mayor leads a town', police: 'a police officer has a different job' } },
+  { k: 'fires', ask: 'Does this helper put out fires?', yes: 'fire', no: ['mayor', 'police'], ifNo: 'somebody else puts out fires', ifYes: 'this helper puts out fires', but: { fire: 'putting out fires is a firefighter\'s job', mayor: 'a mayor leads a town', police: 'a police officer works to keep the roads safe' } },
+  { k: 'road', ask: 'Does this helper make sure drivers follow the rules?', yes: 'police', no: ['fire', 'mayor'], ifNo: 'this helper does not watch the drivers', ifYes: 'this helper watches the drivers', but: { police: 'a police officer does watch the drivers', fire: 'a firefighter puts out fires', mayor: 'a mayor leads a town' } },
+];
+function qtcaServeYes(rng) { const r = pick(rng, QTCA_YESNO); const yes = rng() < 0.5; const who = yes ? r.yes : pick(rng, r.no);
+  return qtcaAsk(rng, { prompt: r.ask, show: `who.${who}.${qtcaLook(rng)}`, yes, key: `qtca yes ${r.k} ${who}`, explain: `${yes ? 'Yes' : 'No'}. ${qtcaCap(r.but[who])}.`, why: `would mean ${yes ? r.ifNo : r.ifYes}, but ${r.but[who]}.` }); }
+
+// How a vote ends: one side ahead, the other, or a tie. The two counts are five to twelve and close, so a child counts, and a tie comes one
+// time in three.
+const qtcaCounts = (rng, end) => { const n = randInt(rng, 6, 12); if (end === 'tie') return [n, n]; const m = Math.max(5, n - randInt(rng, 1, 3)); return end === 'a' ? [n, m] : [m, n]; };
+const QTCA_NUM = { 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven', 12: 'twelve' }; const qtcaWon = (k) => `${qtcaCap(QTCA_LISTS.thing[k])} won`; const QTCA_TIE = 'It was a tie';
+function qtcaMoreVotes(rng) { const [a, b] = pick(rng, QTCA_SETS); const end = pick(rng, ['a', 'b', 'tie']); const [n, m] = qtcaCounts(rng, end); const answer = end === 'tie' ? QTCA_TIE : qtcaWon(end === 'a' ? a : b); const num = (x) => QTCA_NUM[x];
+  const why = { [qtcaWon(a)]: end === 'tie' ? `would mean it has more dots, and both sides have ${num(n)}.` : 'would mean it has more dots, and it has fewer.', [qtcaWon(b)]: end === 'tie' ? `would mean it has more dots, and both sides have ${num(n)}.` : 'would mean it has more dots, and it has fewer.', [QTCA_TIE]: `would need the same number, and ${num(n)} is not the same as ${num(m)}.` };
+  return qtcaAsk(rng, { story: 'Each dot is one vote.', prompt: 'How did this vote end?', show: `tally.${a}${n}.${b}${m}`, answer, key: `qtca end ${end} ${a}`, explain: end === 'tie' ? `It was a tie, since both sides have ${num(n)} votes.` : `${answer}, because ${num(Math.max(n, m))} is more than ${num(Math.min(n, m))}.`, wrong: [qtcaWon(a), qtcaWon(b), QTCA_TIE].filter((x) => x !== answer).map((x) => [x, 'That', why[x]]) }); }
+// What happens next? The count is on the picture, and the setup says if every vote is in, so both are needed.
+export const QTCA_NEXT = { won: 'Go with the one that won', tie: 'Vote one more time', wait: 'Wait for the last votes' };
+const QTCA_IN = ['Everybody in the class has voted.', 'Every ballot is in the box.']; const QTCA_OUT = ['Two friends have not voted yet.', 'Three friends are still marking a ballot.'];
+const QTCA_NEXT_WHY = { 'won tie': 'would need one side ahead, and both sides are the same.', 'won wait': 'comes when everybody is done, and some friends are not.', 'tie won': 'is what this class does after a tie, and these two sides are not the same.', 'tie wait': 'is for after a tie, and this count is not over yet.', 'wait won': 'would be for friends who are not done, and everybody is done here.', 'wait tie': 'would be for friends who are not done, and everybody is done here.' };
+function qtcaVoteNext(rng) { const k = pick(rng, Object.keys(QTCA_NEXT)); const [a, b] = pick(rng, QTCA_SETS); const end = k === 'tie' ? 'tie' : k === 'won' ? pick(rng, ['a', 'b']) : pick(rng, ['a', 'b', 'tie']); const [n, m] = qtcaCounts(rng, end);
+  return qtcaAsk(rng, { story: pick(rng, k === 'wait' ? QTCA_OUT : QTCA_IN), prompt: 'What happens next?', show: `tally.${a}${n}.${b}${m}`, answer: QTCA_NEXT[k], key: `qtca next ${k}`, explain: { won: 'Every vote is in, and one side has more, so everyone goes with the one that won.', tie: 'Every vote is in, and both sides are the same. After a tie, this class votes one more time.', wait: 'The vote is not over until everybody has voted, so they wait.' }[k], wrong: Object.keys(QTCA_NEXT).filter((x) => x !== k).map((x) => [QTCA_NEXT[x], 'That', QTCA_NEXT_WHY[`${x} ${k}`]]) }); }
+// Six words, each asked by its meaning and by a moment it fits. A right and a privilege are never set together, since the law lets both.
+export const QTCA_WORDS = { ballot: { a: 'A ballot', is: 'A paper you mark to vote', says: 'Hortense marks a paper with her choice and folds it.' }, tie: { a: 'A tie', is: 'The same number of votes', says: 'Six votes for the park, and six for the farm.' }, citizen: { a: 'A citizen', is: 'A member of a country', says: 'Grandma is a member of our country.' },
+  right: { a: 'A right', is: 'Something the law lets you do', says: 'The law lets a grown-up citizen vote.' }, responsibility: { a: 'A responsibility', is: 'A job that is yours to do', says: 'Feeding the class fish is his job today, and he does it.' }, privilege: { a: 'A privilege', is: 'A special chance to be glad of', says: 'Not everybody gets this special chance, and she is glad.' } };
+function qtcaVoteWords(rng) { const ks = Object.keys(QTCA_WORDS); const k = pick(rng, ks); const near = { right: 'privilege', privilege: 'right' }[k]; let foils = qtcaSome(rng, ks.filter((x) => x !== k && x !== near), 2); if (foils.includes('right') && foils.includes('privilege')) foils = [foils[0], pick(rng, ks.filter((x) => x !== k && x !== 'right' && x !== 'privilege'))]; const r = QTCA_WORDS[k]; const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  if (rng() < 0.5) return qtcaAsk(rng, { prompt: `What is ${low(r.a)}?`, answer: r.is, key: `qtca word ${k} is`, explain: `${r.a} is ${low(r.is)}.`, wrong: foils.map((x) => [QTCA_WORDS[x].is, 'That', `is what ${low(QTCA_WORDS[x].a)} is.`]) });
+  return qtcaAsk(rng, { story: r.says, prompt: 'Which word fits?', answer: r.a, key: `qtca word ${k} fits`, explain: `${r.a} is ${low(r.is)}.`, wrong: foils.map((x) => [QTCA_WORDS[x].a, QTCA_WORDS[x].a, `is ${low(QTCA_WORDS[x].is)}.`]) }); }
+// Which one can the class vote on? A vote picks what a class likes, and never what is true, who owns a thing, or a rule that keeps us safe.
+export const QTCA_UP = { game: 'Which game to play', song: 'Which song to sing', trip: 'Where to go on a trip', door: 'How to decorate the door', fish: 'What to name the class fish' };
+export const QTCA_NOT_UP = { coat: ['Whose coat this is', 'belongs to one child, and a vote cannot change that.'], sum: ['What two and two make', 'is always four, and a vote cannot change that.'], left: ['Which hand is your left', 'stays the same however anybody votes.'], week: ['How many days are in a week', 'is always seven, and a vote cannot change that.'], wash: ['If we wash our hands', 'is about keeping germs away, and a vote cannot stop germs.'], stop: ['If cars must stop at the sign', 'is a rule that keeps us safe on the street.'] };
+const QTCA_LIKE = { game: 'A class can pick any game it likes.', song: 'A class can pick any song it likes.', trip: 'A class can pick the place it likes best.', door: 'A class can pick the way it likes best.', fish: 'A class can pick any name it likes.' };
+const QTCA_NOT_NAME = { coat: 'The coat', sum: 'That answer', left: 'Your left hand', week: 'That number', wash: 'That one', stop: 'That one' };
+function qtcaVoteOn(rng) { const up = rng() < 0.5; const some = (o, n) => qtcaSome(rng, Object.keys(o), n);
+  if (up) { const [k] = some(QTCA_UP, 1); return qtcaAsk(rng, { prompt: 'Which one can the class vote on?', answer: QTCA_UP[k], key: `qtca up ${k}`, explain: QTCA_LIKE[k], wrong: some(QTCA_NOT_UP, 2).map((x) => [QTCA_NOT_UP[x][0], QTCA_NOT_NAME[x], QTCA_NOT_UP[x][1]]) }); }
+  const [k] = some(QTCA_NOT_UP, 1); return qtcaAsk(rng, { prompt: 'Which one is not up for a vote?', answer: QTCA_NOT_UP[k][0], key: `qtca not up ${k}`, explain: `${QTCA_NOT_UP[k][0]} is not up for a vote. ${QTCA_NOT_NAME[k]} ${QTCA_NOT_UP[k][1]}`, wrong: some(QTCA_UP, 2).map((x) => [QTCA_UP[x], 'That', `is something the class can choose. ${QTCA_LIKE[x]}`]) }); }
+// Can this citizen vote for a leader? Eighteen is old enough, and seventeen is not yet.
+export const QTCA_AGES = { 5: 'five', 9: 'nine', 12: 'twelve', 16: 'sixteen', 17: 'seventeen', 18: 'eighteen', 19: 'nineteen', 20: 'twenty', 40: 'forty', 70: 'seventy' };
+function qtcaVoteWho(rng) { const yes = rng() < 0.5; const n = Number(pick(rng, Object.keys(QTCA_AGES).filter((x) => (Number(x) >= 18) === yes))); const w = QTCA_AGES[n]; const old = n === 18 ? 'eighteen is old enough' : yes ? `${w} is more than eighteen` : `${w} is less than eighteen`;
+  return qtcaAsk(rng, { story: `This citizen is ${w}.`, prompt: `Can this citizen vote for the ${pick(rng, ['president', 'mayor'])}?`, show: `age.${n}`, yes, key: `qtca age ${n}`, explain: `${yes ? 'Yes' : 'No, not yet'}. A voter is a citizen who is eighteen or older, and ${old}.`, why: `would mean this citizen is ${yes ? 'too young' : 'old enough'} to vote, but ${old}.` }); }
+Object.assign(GENERATORS, {
+  'ck-why-rule': (rng) => qtcaWhyRule(rng), 'ck-rule-fix': (rng) => qtcaRuleFix(rng), 'ck-rule-or-not': (rng) => qtcaRuleOrNot(rng), 'ck-rule-who': (rng) => qtcaRuleWho(rng), 'ck-enforce': (rng) => qtcaEnforce(rng),
+  'ck-serve-who': (rng) => qtcaServeWho(rng), 'ck-serve-how': (rng) => qtcaServeHow(rng), 'ck-serve-story': (rng) => qtcaServeStory(rng), 'ck-why-work': (rng) => qtcaWhyWork(rng), 'ck-serve-yesno': (rng) => qtcaServeYes(rng),
+  'ck-more-votes': (rng) => qtcaMoreVotes(rng), 'ck-vote-next': (rng) => qtcaVoteNext(rng), 'ck-vote-words': (rng) => qtcaVoteWords(rng), 'ck-vote-on': (rng) => qtcaVoteOn(rng), 'ck-vote-who': (rng) => qtcaVoteWho(rng),
+});
+
 // Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
@@ -64705,6 +64851,8 @@ export function describeChoice(choice, q = null) {
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
+  // Rules, helpers who serve, and a vote (pass QT, engineer CA), said by qtcaSaid.
+  const serveSaid = qtcaSaid(raw); if (serveSaid) return serveSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
   // A plant with a part in color, a page of a plant diary, or an animal with a ring around a part (pass QR, engineer S5), as its lesson says it.

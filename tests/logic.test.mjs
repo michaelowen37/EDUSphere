@@ -34,6 +34,57 @@ const csTokenOf = (v) => (v && v.kind === 'shape' ? (v.variant ? `shape:${v.name
 const ok = (label, cond, detail = '') => { console.log((cond ? 'PASS' : 'FAIL') + ' - ' + label + (cond ? '' : '  ' + detail)); cond ? pass++ : fail++; peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); };
 const val = (s) => { const [n, d] = s.split('/').map(Number); return n / d; }; // independent fraction value
 
+// Kindergarten's Rules and helpers and Jobs people do as pass QR left them (pass QT, engineer CA), word for word but their comments and
+// sources. In plain terms: pass QT rebuilt both lessons with new lines and new questions, and several checks of passes NZ to OB below prove
+// themselves on the old ones: they read each old line, take back what those passes had fixed, and must catch it. The old lessons are kept
+// here so each of those checks still reads what it read and catches what it caught; the two banks they shared with pre-K 4 (ck-good-choice
+// and ck-which-helper) are still asked there. The lessons a child meets now are held by the block that begins with qtcat, near the end.
+const QTCA_WAS = {
+'rules-and-helpers': {
+  id: 'rules-and-helpers',
+  order: 1,
+  title: 'Rules and helpers',
+  tagline: 'Rules keep us safe, and helpers keep us going',
+  lesson: {
+    paragraphs: ['A rule tells us what to do. Rules keep us safe, like stopping at a red light to let the other cars go and walking in the hall so nobody bumps or falls. Rules also make things fair, like waiting our turn.', 'Grown-ups help us follow rules, like a parent at home, a teacher at school and a police officer in town. When a rule is broken, the grown-up in charge enforces it, which means making sure the rule is followed. A teacher reminds you of the rule, stops the unsafe thing, and may give a consequence, like sitting out of the game for a minute.', 'Helpers do jobs for everyone. A firefighter puts out fires, a doctor helps when you are sick, a teacher helps you learn, a mail carrier brings letters and packages, and a police officer keeps people safe on the street. We help too, with good choices like listening when someone talks, throwing away the wrapper when we finish a snack and helping a friend pick up dropped crayons. Talking over someone means they cannot be heard, leaving a wrapper on the floor makes a mess for someone else to clean up, and walking away leaves a friend to pick up every crayon alone. So we listen, we throw away the wrapper, and we help pick up the crayons.'],
+    keyIdea: 'Rules keep us safe and make things fair. Helpers do jobs for everyone.',
+    example: { kind: 'sign', text: 'STOP', color: '#D9534F', caption: 'A red sign means stop. Rules keep everyone safe.', formula: 'STOP' },
+    script: [
+      { say: 'Stop at the sign. That is a rule. A rule tells us what to do.', show: { kind: 'letters', text: 'STOP' } },
+      { say: 'Rules keep us safe. Why do we walk in the hall? So nobody bumps or falls. We stop at a red light to let the other cars go.', show: { kind: 'sign', text: 'STOP', color: '#D9534F' } },
+      { say: 'Rules make things fair, too. We wait our turn so it is fair for everyone.', show: null },
+      { say: 'Grown-ups help us follow the rules, like a parent at home, a teacher at school and a police officer in town.', show: null },
+      { say: 'When a rule is broken, the grown-up in charge enforces it. What does it mean to enforce a rule? To make sure the rule is followed. A teacher reminds you of the rule, stops the unsafe thing, and may give a consequence, like sitting out of the game for a minute.', show: null },
+      { say: 'Helpers do jobs for everyone. Who puts out fires? A firefighter puts out the fire.', show: { kind: 'icon', name: 'fire' } },
+      { say: 'A doctor helps when you are sick, a teacher helps you learn, a mail carrier brings letters and packages, and a police officer keeps people safe on the street.', show: null },
+      { say: 'We help too, with good choices. What is the good choice when someone is talking? We listen when someone talks. When we finish a snack, we throw away the wrapper. And when a friend drops their crayons, we help pick them up.', show: null },
+      { say: 'Talking over someone means they cannot be heard. Leaving a wrapper on the floor makes a mess for someone else to clean up. Walking away leaves a friend to pick up every crayon alone.', show: null },
+      { say: 'So we listen, we throw away the wrapper, and we help pick up the crayons. Those are good choices!', show: null },
+    ],
+  },
+  generators: ['ck-why-rule', 'ck-which-helper', 'ck-good-choice', 'ck-enforce', 'ck-why-rule'],
+},
+'jobs-people-do': {
+  id: 'jobs-people-do',
+  order: 4,
+  title: 'Jobs people do',
+  tagline: 'Why grown-ups go to work',
+  lesson: {
+    paragraphs: ['Grown-ups go to work to earn money, and that money pays for needs, like food, clothes and a home. Many jobs help other people too.', 'Every job has its tools. A firefighter puts out fires with water from a hose, a doctor helps when you are sick and listens to your heart with a stethoscope, a teacher writes on a whiteboard, and a mail carrier often drives a mail truck and brings letters and packages.', 'Jobs happen in town, at school and at home. A police officer keeps people safe on the street in town, a teacher helps you learn at school, and at home a family cooks, cleans and cares for one another.'],
+    keyIdea: 'People work to earn money for needs, and many jobs help others too. Every job has its tools.',
+    example: { kind: 'icon', name: 'fire', caption: 'A firefighter puts out fires with water from a hose.' },
+    script: [
+      { say: 'Why do grown-ups go to work? To earn money for needs, like food and a home.', show: null },
+      { say: 'Many jobs help other people too. Who uses a hose? A firefighter puts out fires with water from a hose.', show: { kind: 'icon', name: 'fire' } },
+      { say: 'Who helps you when you are sick? A doctor helps when you are sick, and listens to your heart with a stethoscope. A teacher helps you learn, and writes on a whiteboard.', show: null },
+      { say: 'A mail carrier often drives a mail truck and brings letters and packages. A police officer keeps people safe on the street.', show: null },
+      { say: 'There are jobs at home too, like cooking and cleaning, and jobs at school, like teaching. Every job has its tools.', show: null },
+    ],
+  },
+  generators: ['ck-job-tool', 'ck-why-work', 'ck-which-helper', 'ck-job-tool', 'ck-why-work'],
+} };
+const qtcaWasDealing = (g) => Object.values(QTCA_WAS).filter((m) => m.generators.includes(g));
+
 // ---- 1. Every generator produces valid, correct questions across many seeds ----
 const whenAnswers = new Map(); // event story -> the years it has been answered with, across every course
 // The parts of a picture that only lay it out (pass MA): a frame, a snap, a gap, a stack and a cell size in pixels, taken out
@@ -11276,6 +11327,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // Places outdoors, things and bins (pass OO, engineer EB2), by oo7Of.
     else if (q.visual && q.visual.kind === 'care') { if (!(typeof q.visual.show === 'string' && L.oo7Of(`care:${q.visual.show}`))) problems.push('a care picture the screen cannot draw'); }
     // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4), by qrs4Of.
+    else if (q.visual && q.visual.kind === 'serve') { if (!(typeof q.visual.show === 'string' && L.qtcaOf(`serve:${q.visual.show}`))) problems.push('a serve picture the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'world') { if (!(typeof q.visual.show === 'string' && L.qrs4Of(`world:${q.visual.show}`))) problems.push('a world picture the screen cannot draw'); }
     // Plant parts, plant diaries and animal parts (pass QR, engineer S5), by qrs5Of.
     else if (q.visual && q.visual.kind === 'bio') { if (!(typeof q.visual.show === 'string' && L.qrs5Of(`bio:${q.visual.show}`))) problems.push('a plant or animal picture the screen cannot draw'); }
@@ -12309,7 +12361,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'hc-earlier') { const [a, b] = q.story.match(/\d+/g).map(Number); if (q.answer !== `${Math.max(a, b)} BC`) problems.push('earlier wrong'); }
     if (genId === 'hc-which-decade') { const y = Number(q.story.match(/\d+/)[0]); if (Number(q.answer) !== Math.floor(y / 10) * 10) problems.push('decade wrong'); }
     if (genId === 'c2-blocks-walked') { const [a, b] = q.story.match(/\d+/g).map(Number); if (Number(q.answer) !== a + b) problems.push('blocks wrong'); }
-    if (genId === 'ck-more-votes') { const [a, b] = q.choices.map((c) => Number(c.split(':')[1])); if (q.answer !== `dots:${Math.max(a, b)}` || a === b) problems.push('more votes wrong'); }
+    // Since pass QT (engineer CA) the two counts stand on the picture and a vote can end in a tie, so the winner is counted again from it.
+    if (genId === 'ck-more-votes') { const t = /^tally\.([a-z]+)(\d+)\.([a-z]+)(\d+)$/.exec((q.visual || {}).show || ''); const [n, m] = t ? [Number(t[2]), Number(t[4])] : [0, 0]; if (!t || q.answer !== (n === m ? 'It was a tie' : `The ${n > m ? t[1] : t[3]} won`)) problems.push('more votes wrong'); }
     if (genId === 'c2-weeks-to-save') { const [price, per] = q.story.match(/\d+/g).map(Number); if (Number(q.answer) !== price / per) problems.push('weeks to save wrong'); }
     // Kindergarten to grade 3 civics, re-derived from the story
     if (genId === 'c2-vote-winner') { const [a, b] = q.story.match(/\d+/g).map(Number); if (q.answer !== (a > b ? 'Pizza' : 'Tacos')) problems.push('vote winner wrong'); }
@@ -13868,7 +13921,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
 // Quick Reviews, as tools/blind-read.mjs builds them; a planted bank's rounds 300 of each).
 { await (async () => { const gen = (g, n = 2000) => Array.from({ length: n }, (_, i) => L.generateQuestion(g, i + 1));
   const MODS = ['please-and-thank-you', 'taking-turns', 'play-with-a-plan', 'helpers-all-around', 'play-together', 'help-a-friend', 'feelings-show', 'good-friend', 'talk-about-it', 'rules-and-helpers', 'jobs-people-do'];
-  const MOD = Object.fromEntries(MODS.map((id) => [id, L.getModule(id)]));
+  const MOD = Object.fromEntries(MODS.map((id) => [id, QTCA_WAS[id] || L.getModule(id)]));   // kindergarten's two as they were (pass QT)
   const linesOf = (m) => m.lesson.script.map((l) => l.say);
   // The live banks' questions, made once; a planted bank's are made afresh while its plant stands.
   const LIVE_QS = {}; const live = (g) => (LIVE_QS[g] = LIVE_QS[g] || gen(g));
@@ -13915,7 +13968,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const THINGS = { slide: /\bslide\b/i, swing: /\bswing/i, book: /\bbook\b/i, 'red crayon': /\bred crayon\b/i, 'box of blocks': /\bbox of blocks\b|\bblocks\b/i, 'box of crayons': /\bbox of crayons\b|\bcrayons\b/i, ball: /\bball\b/i, crackers: /\bcrackers?\b/i, bowl: /\bbowl\b/i, drum: /\bdrum\b/i, tower: /\btower\b/i };
   const thingsOf = (q) => Object.keys(THINGS).filter((t) => THINGS[t].test(`${q.story || ''} ${q.prompt || ''}`));
   const TURN_BANKS = ['pk-turn-choice', 'pk-turn-or-share', 'pk-while-waiting'];
-  const dealers = (g) => L.MODULES.filter((m) => m.generators.includes(g));
+  const dealers = (g) => [...L.MODULES.filter((m) => m.generators.includes(g)), ...qtcaWasDealing(g)];   // and the two old lessons kept above (pass QT)
   const unsaidThings = (lessonLines) => TURN_BANKS.flatMap((g) => dealers(g).flatMap((m) => { const text = (lessonLines[m.id] || linesOf(m)).join(' ');
     return [...new Set(live(g).flatMap(thingsOf))].filter((t) => !THINGS[t].test(text) || (t === 'box of blocks' && !/\bbox of blocks\b/i.test(text)) || (t === 'box of crayons' && !/\bbox of crayons\b/i.test(text))).map((t) => `${m.id}: ${g} names ${t}`); }));
   const thingless = TURN_BANKS.flatMap((g) => [...new Set(live(g).filter((q) => thingsOf(q).length === 0).map((q) => `${g}: ${q.story || ''} ${q.prompt}`))]);
@@ -14116,7 +14169,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
 // it must pass, so a later change that brings one back fails here.
 { await (async () => { const gen = (g, n = 2000) => Array.from({ length: n }, (_, i) => L.generateQuestion(g, i + 1));
   const linesOf = (m) => m.lesson.script.map((l) => l.say);
-  const dealers = (g) => L.MODULES.filter((m) => m.generators.includes(g));
+  const dealers = (g) => [...L.MODULES.filter((m) => m.generators.includes(g)), ...qtcaWasDealing(g)];   // and the two old lessons kept above (pass QT)
   const sentencesIn = (t) => String(t || '').split(/(?<=[.!?])\s+/);
   // A planted lesson: its lines' words, and its paragraphs, with each [now, was] pair put back as round one read it (each found once).
   const backTo = (texts, pairs) => { let t = texts.join('\n'); for (const [now, was] of pairs) { if (t.split(now).length !== 2) return null; t = t.replace(now, was); } return t.split('\n'); };
@@ -14250,7 +14303,9 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const perDose = (cores) => ['ck-which-helper', 'ck-job-tool', 'pk-helper-where', 'pk-helper-scene'].map((g) => cores.reduce((n, c) => n + c.filter((q) => q.genId === g).length, 0) / cores.length).join(' ');
   const shareNow = perDose(haa.doses.slice(0, 500)); const shareBare = withUnkeyed(['ck-which-helper', 'pk-helper-scene'], () => perDose(roundsOf(HAA, 500).doses));
   const sig = (r) => ['first', 'later', 'doses'].map((k) => r[k].map((c) => c.map((q) => `${q.genId}|${q.prompt}`).join(';')).join('\n')).join('\n\n');
-  const kinderSame = ['rules-and-helpers', 'jobs-people-do'].every((mid) => sig(roundsOf(mid, 300)) === withUnkeyed(['ck-which-helper'], () => sig(roundsOf(mid, 300))));
+  // Since pass QT (engineer CA) no kindergarten lesson deals the which helper question, so its keys can change no round there; pre-K 4's one
+  // lesson is its only one, and the sameness of rounds is still read on a lesson that deals none of these banks.
+  const kinderSame = L.MODULES.filter((m) => m.generators.includes('ck-which-helper')).map((m) => m.id).join() === HAA && ['rules-and-helpers', 'jobs-people-do'].every((mid) => sig(roundsOf(mid, 300)) === withUnkeyed(['ck-which-helper'], () => sig(roundsOf(mid, 300))));
   ok(`Helpers all around asks no helper's job twice in a round while it can (some job twice in ${twiceNow.join(', ')} of 1,500 first rounds, later rounds and Quick Reviews; in a triple dose, which asks all five of the which helper question's jobs, in ${dosesTwice.toLocaleString('en-US')} of 1,500 since pass OB's keys, 1,098 before), every bank asked in every dose (${shareNow} a dose, where without the keys ${shareBare}), and kindergarten's two lessons dealt question for question as without the keys; planted, each bank's key taken out alone (${keyPlants.join(' and ')} rounds of 1,000 asking a job twice), caught`,
     twiceNow.every((n) => n === 0) && dosesTwice === 0 && shareNow.split(' ').every((v) => Number(v) >= 2.9) && kinderSame && keyPlants.every((n) => n > 0), JSON.stringify({ twiceNow, dosesTwice, shareNow, shareBare, kinderSame, keyPlants }));
 
@@ -14349,7 +14404,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
 //      of Helpers all around ask no job twice.
 { await (async () => { const gen = (g, n = 2000) => Array.from({ length: n }, (_, i) => L.generateQuestion(g, i + 1));
   const linesOf = (m) => m.lesson.script.map((l) => l.say);
-  const dealers = (g) => L.MODULES.filter((m) => m.generators.includes(g));
+  const dealers = (g) => [...L.MODULES.filter((m) => m.generators.includes(g)), ...qtcaWasDealing(g)];   // and the two old lessons kept above (pass QT)
   const sentencesIn = (t) => String(t || '').split(/(?<=[.!?])\s+/);
   // A bank made to return changed questions while a plant runs, put back however it ends.
   const planted = (g, wrap, read) => { const keep = L.GENERATORS[g]; L.GENERATORS[g] = wrap(keep); try { return read(); } finally { L.GENERATORS[g] = keep; } };
@@ -14400,7 +14455,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   //    question, or its question where it has no setup), with its answer after it in the same line (the lesson brief's item 31; RULES-AUDIT's
   //    row on a lesson that models every kind its banks ask). Plants: the lines with every such question taken out, as pass NZ left them,
   //    each lesson and bank caught; and two near misses, a question at a line's end with no answer after it, and the answer before it.
-  const KIND_BANKS = ['pk3-magic-word', 'ck-good-choice', 'pk-whose-turn', 'pk-while-waiting', 'p4-play-plan', 'p4-play-part', 'p4-plan-yesno', 'p4-plan-together', 'p4-plan-what', 'ck-which-helper', 'ck-job-tool', 'pk-helper-where', 'pk-helper-scene', 'ck-why-rule', 'ck-enforce', 'ck-why-work'];
+  const KIND_BANKS = ['pk3-magic-word', 'ck-good-choice', 'pk-whose-turn', 'pk-while-waiting', 'p4-play-plan', 'p4-play-part', 'p4-plan-yesno', 'p4-plan-together', 'p4-plan-what', 'ck-which-helper', 'ck-job-tool', 'pk-helper-where', 'pk-helper-scene'];   // kindergarten's three (ck-why-rule, ck-enforce, ck-why-work) are held by qtcat since pass QT, which rebuilt them
   const answerWords = (a) => String(/^[a-z]+:/.test(a) ? L.describeChoice(a).replace(/^the /i, '') : a).toLowerCase();
   // Every question and answer a bank asks, each pair once (a question can have more than one answer, as the waiting question's three).
   const asksOf = (g) => [...new Set(gen(g, 400).map((q) => JSON.stringify([[q.story, q.prompt].filter(Boolean).join(' '), q.answer])))].map((x) => JSON.parse(x));
@@ -14546,8 +14601,8 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
     'big-and-small': ['triangles and squares'], 'one-and-two': ['circles, squares and triangles'], 'more-or-fewer': ['three triangles and three squares'], 'big-and-little': ['squares and triangles too'], 'count-to-3': ['circles, squares and triangles'],
     'connect-the-dots': ['like a triangle or a square'], 'big-bigger-biggest': ['Squares and triangles can be small'], 'yellow-and-green': ['A strawberry is red, and the sky on a clear day is blue'] };
   const paraMissing = (paraOf) => Object.entries(OB_PARA_SAYS).flatMap(([mid, says]) => says.filter((w) => !paraOf(mid).includes(w)).map((w) => `${mid}: ${w}`));
-  const paraNow = paraMissing((mid) => L.getModule(mid).lesson.paragraphs.join(' '));
-  const paraPlant = paraMissing((mid) => OB_PARA_SAYS[mid].reduce((t, w) => t.split(w).join(''), L.getModule(mid).lesson.paragraphs.join(' ')));
+  const paraNow = paraMissing((mid) => (QTCA_WAS[mid] || L.getModule(mid)).lesson.paragraphs.join(' '));
+  const paraPlant = paraMissing((mid) => OB_PARA_SAYS[mid].reduce((t, w) => t.split(w).join(''), (QTCA_WAS[mid] || L.getModule(mid)).lesson.paragraphs.join(' ')));
   const paraSaid = Object.values(OB_PARA_SAYS).flat().length;
   ok(`each of the ${Object.keys(OB_PARA_SAYS).length} lessons this work gave new words says them in its paragraphs too (${paraSaid} by the test's own table); planted, the paragraphs without them (${paraPlant.length} missing), caught`,
     paraNow.length === 0 && paraPlant.length === paraSaid, JSON.stringify({ paraNow }));
@@ -14581,7 +14636,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
 { await (async () => { const { STORIES: FC_STORIES } = await import('../src/stories.mjs');
   const gen = (g, n = 400) => Array.from({ length: n }, (_, i) => L.generateQuestion(g, i + 1));
   const linesOf = (m) => m.lesson.script.map((l) => l.say);
-  const dealers = (g) => L.MODULES.filter((m) => m.generators.includes(g));
+  const dealers = (g) => [...L.MODULES.filter((m) => m.generators.includes(g)), ...qtcaWasDealing(g)];   // and the two old lessons kept above (pass QT)
   const sentencesIn = (t) => String(t || '').split(/(?<=[.!?])\s+/);
 
   // 1. The test's own table: each question the two banks ask, by its words, and the words of its own answer, which no other question of
@@ -14696,7 +14751,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   //    in its bank's words (engineer C's block, check 2, holds the answer after the question). A pin on this one line: a word said twice
   //    in other words is the lesson brief's to read. Plant: the line as round one read it, caught.
   const needsIn = (s) => (String(s).match(/\bneeds\b/gi) || []).length;
-  const jpd0 = linesOf(L.getModule('jobs-people-do'))[0];
+  const jpd0 = linesOf(QTCA_WAS['jobs-people-do'])[0];
   const R1_JPD0 = 'Why do grown-ups go to work? To earn money for needs. That money pays for needs, like food and a home.';
   ok(`Jobs people do's first line says needs once (${needsIn(jpd0)}) and answers why grown-ups go to work with to earn money for needs; planted, the line as round one read it (${needsIn(R1_JPD0)} times), caught`,
     needsIn(jpd0) === 1 && /^Why do grown-ups go to work\? To earn money for needs\b/.test(jpd0) && needsIn(R1_JPD0) === 2, jpd0);
@@ -14735,7 +14790,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const NOT_KIND = /\bnot (?:kind|okay|a good choice)\b|\bcannot be heard\b|\bmakes? a mess\b|\bleaves? a friend\b|\bnothing to play with\b|\bcan hurt\b/i;
   const endFaults = (id, lines) => { const last = lines[lines.length - 1] || '';
     return [...ENDS_KIND[id].filter((re) => !re.test(last)).map((re) => `${id}: its last line does not say ${re.source}`), ...sentencesIn(last).filter((x) => NOT_KIND.test(x)).map((x) => `${id}: its last line says "${x}"`)]; };
-  const pt = linesOf(L.getModule('please-and-thank-you')); const rh = linesOf(L.getModule('rules-and-helpers'));
+  const pt = linesOf(L.getModule('please-and-thank-you')); const rh = linesOf(QTCA_WAS['rules-and-helpers']);
   const now = [...endFaults('please-and-thank-you', pt), ...endFaults('rules-and-helpers', rh)];
   // Moved, not copied: the keeping and hiding line right before the last, and the sharing line said once.
   const keepBefore = /^Keeping all the blocks, or hiding the box of crayons, is not kind\./.test(pt[pt.length - 2] || '') && pt.filter((l) => /^Friends can share a box of blocks and a box of crayons/.test(l)).length === 1;
@@ -14744,7 +14799,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const addedNot = endFaults('please-and-thank-you', [...pt.slice(0, -1), `${pt[pt.length - 1]} Hiding them is not kind.`]);
   const noKind = endFaults('rules-and-helpers', [...rh.slice(0, -1), 'Those are good choices!']);
   // Rules and helpers' paragraphs say its last line's first sentence, and without it they do not.
-  const rhParas = L.getModule('rules-and-helpers').lesson.paragraphs.join(' '); const rhSays = sentencesIn(rh[rh.length - 1])[0];
+  const rhParas = QTCA_WAS['rules-and-helpers'].lesson.paragraphs.join(' '); const rhSays = sentencesIn(rh[rh.length - 1])[0];
   ok(`Please and thank you and Rules and helpers end on what to do: each last line says the kind choice its lines teach and calls nothing not kind, Please and thank you's keeping and hiding line comes right before it, and Rules and helpers' paragraphs say its last line (pass OB's fix round, fix engineer FX; round one's screen read, its SHOULD CONSIDER 1; planted, both lessons' lines as round one read them (${r1.length} faults), and a not-kind sentence added and a last line naming no kind choice, each caught alone)`,
     now.length === 0 && keepBefore && r1.some((f) => f.startsWith('please-and-thank-you')) && r1.some((f) => f.startsWith('rules-and-helpers')) && addedNot.length === 1 && /Hiding them is not kind/.test(addedNot[0]) && noKind.length === 3 && noKind.every((f) => /does not say/.test(f))
       && !!rhSays && rhParas.includes(rhSays) && !rhParas.split(rhSays).join('').includes(rhSays), JSON.stringify({ now, keepBefore, r1, addedNot, noKind, rhSays }));
@@ -15928,7 +15983,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const keysHeld = MODS.every((m) => keyHeld(m, L.getModule(m).lesson)) && !keyHeld('rules-at-school', { ...L.getModule('rules-at-school').lesson, keyIdea: 'Rules keep us safe at school. When you forget, a grown-up reminds you, and you can stop and fix it.' });
   // 8. Kindergarten's sentences stay kindergarten's, and pre-K 4 says no sentence of pre-K 3 again (a sentence of four words or more).
   const flat = (t) => String(t).toLowerCase().replace(/[^a-z ]+/g, '').replace(/\s+/g, ' ').trim();
-  const K = L.getModule('rules-and-helpers'); const kSentences = new Set([...K.lesson.script.map((l) => l.say), ...K.lesson.paragraphs].flatMap(sentencesOf).map(flat));
+  const K = [L.getModule('rules-and-helpers'), QTCA_WAS['rules-and-helpers']]; const kSentences = new Set(K.flatMap((m) => [...m.lesson.script.map((l) => l.say), ...m.lesson.paragraphs]).flatMap(sentencesOf).map(flat));
   const kShared = (script) => script.flatMap((l) => sentencesOf(l.say)).filter((x) => kSentences.has(flat(x)));
   const p3Sentences = new Set(scriptOf('rules-at-school').flatMap((l) => sentencesOf(l.say)).map(flat).filter((x) => x.split(' ').length >= 4));
   const yearShared = (script) => script.flatMap((l) => sentencesOf(l.say)).filter((x) => p3Sentences.has(flat(x)));
@@ -21080,7 +21135,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // (row:red.blue.red.blue), and since pass OJ (engineer E1) a container drawn full, empty or part full (fill:cup-full, hold:glass-spill),
   // and since pass OK (engineer E1) a thing to weigh or a balance with two things on it (weigh:rock, scale:box.rock.right), and since pass OM
   // (engineer E1) a thing of a day or a sky (day:lunch, day:morning1), and since pass OM (engineer E2) a picture graph (graph:dog3.pig2), and (engineer E3) a story picture (sum:duck2.in1), and since pass ON (engineer E2) the weather (weather:rainy), and since pass OO (engineer EA1) a science tool (tool:ruler), and since pass OO (engineer EA2) a thing seen closely (seen:leaf-holes), and since pass OO (engineer EA3) a try (tryit:ball.new), and since pass OO (engineer EA5) a pet, a plant, a need or a shelter (needs:den), and since pass OO (engineer EC4) a flag, a pledge or a thing to vote on (civic:us), as in the tool.
-  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(world|bio|lay|sorted|skylab|friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|nature|earth|care|civic|music|dance|active|doit|fuel|craft|making|handy|safely|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;   // place since pass OO (engineer EC3), made since pass PP (engineer PA2), dance since pass PP (engineer PB2), fuel since pass PP (engineer PC3)
+  const wordy = (a) => typeof a === 'string' && !/\d/.test(a) && a.trim().split(/\s+/).length <= 3 && !STOP.has(a.toLowerCase().replace(/[.!]$/, '')) && !/^(serve|world|bio|lay|sorted|skylab|friendart|learntool|dots|shape|item|pic|art|icon|swatch|letters|solid|face|sticks|where|row|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|nature|earth|care|civic|music|dance|active|doit|fuel|craft|making|handy|safely|fix|folk|shop|stage|place|made):/.test(a) && a.length > 1;   // place since pass OO (engineer EC3), made since pass PP (engineer PA2), dance since pass PP (engineer PB2), fuel since pass PP (engineer PC3)
   const untaught = (m) => { const ex = m.lesson.example || {}; const taught = [...m.lesson.paragraphs, m.lesson.keyIdea, ex.caption || '', ex.formula || '', ex.text || '', ...(m.lesson.script || []).map((x) => x.say)].join(' ').toLowerCase();
     for (const g of new Set(m.generators)) for (let seed = 1; seed <= 40; seed++) { const q = L.generateQuestion(g, seed); if (q.type !== 'choice' || !wordy(q.answer)) continue; const a = String(q.answer).toLowerCase().replace(/[.!]$/, ''); if (!taught.includes(a) && !`${q.story || ''} ${q.prompt || ''}`.toLowerCase().includes(a)) return true; } return false; };
   const flagged = L.MODULES.filter((m) => L.getCourse(m.courseId).subject !== 'Reading' && untaught(m)); const history = flagged.filter((m) => ['History', 'Science'].includes(L.getCourse(m.courseId).subject));

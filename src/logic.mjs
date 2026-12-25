@@ -23874,26 +23874,42 @@ function KINDER_CIVICS_MODULES() { return [
   {
     id: 'needs-and-wants',
     order: 2,
-    title: 'Needs and wants',
-    tagline: 'What we must have and what we would like',
+    title: 'Needs first',
+    tagline: 'How a family chooses what to buy',
     requires: ['rules-and-helpers'],
     lesson: {
-      // Full standard (pass JZ): food, clothing and shelter (TEKS K.5A), a need against a want (K.5B), and how families meet them
-      // (K.5C). An apple is a need because it is food, and candy is a want because the body does not need it.
-      paragraphs: ['A need is something you must have to live. Food, water, clothes and a home are needs, so an apple to eat and a warm coat for the cold are needs too.', 'A want is something you would like but can live without, like a toy car, a video game, a balloon or candy. Candy tastes good, but your body does not need it.', 'Families pay for needs first, with money grown-ups earn at work, and then for wants when there is money left. Needs come first, and wants can wait.'],
-      keyIdea: 'A need is something you must have to live. A want is something you would like. Needs come first.',
-      example: { kind: 'icon', name: 'cup', caption: 'A cup of water. Water is a need.' },
+      // Pass QT (engineer CB; 19 TAC §113.1, Adopted 2026, K.7B and K.7D). In plain terms: pre-K 4's What people need names the four needs. This
+      // lesson is about choosing. The money for the week cannot buy everything, so needs come first, and a want is bought only when every need is
+      // paid for and money is left. Work people pay for can be a need (a roof fixed) or a want (a puppet show). A family whose money runs out is
+      // said kindly. Every line shows what it names, drawn by QTCBHearth in src/ui.jsx, and every answer is read from the QTCB tables.
+      paragraphs: ['A need is something we must have to live and grow, like water, food, clothing and a safe home. A want is something we would like but can live without, like a kite or a sweet treat.',
+        'Families pay for things, and they pay for work, too. Fixing a leaky roof is a need, because a home must stay dry. A puppet show is a want.',
+        'The money for a week cannot buy everything, so families choose. They pay for needs first. When every need is paid for and money is left, they can choose a want.',
+        'Some weeks no money is left, and then the want waits. That can happen in any family.'],
+      keyIdea: 'Needs come first, and wants can wait. A family buys a want when the needs are paid for and there is money left.',
+      example: { kind: 'hearth', show: 'buy.bread+buy.kite', caption: 'Bread is a need, so it comes first. The kite is a want, so it can wait.' },
       script: [
-        { say: 'A drop of water. Water is a need. You must have it to live.', show: { kind: 'icon', name: 'drop' } },
-        { say: 'Food, clothes and a home are needs too. An apple is food, and a warm coat keeps you warm.', show: null },
-        { say: 'A want is something you would like but can live without. A toy car is a want.', show: null },
-        { say: 'Candy is a want too. It tastes good, but your body does not need it.', show: null },
-        { say: 'Families pay for needs first, like food and a home, and then for wants when there is money left.', show: null },
-        { say: 'So needs come first, and wants can wait.', show: null },
+        { say: 'Umberto and his dad plan what to buy each week. Water, food, clothing and a safe home are needs, because we must have them to live and grow.', show: { kind: 'hearth', show: 'buy.glass+buy.meal+buy.coat+buy.house' } },
+        { say: 'A want is something we would like but can live without. This ball and this toy car are wants. Everyone wants things, and that is fine!', show: { kind: 'hearth', show: 'buy.ball+buy.toycar' } },
+        { say: 'This is bread. Is this a need or a want? A need, because bread is food! And this is a kite. It is a want, since we can live and grow without it.', show: { kind: 'hearth', show: 'buy.bread+buy.kite' } },
+        { say: 'Food is a need, and hot soup is food. A sweet treat, like a cookie, is a want. It tastes good, but our body can grow without it.', show: { kind: 'hearth', show: 'buy.soup+buy.cookie' } },
+        { say: 'Families pay for work, too. One worker fixes the leaky roof, and another worker fixes the broken heater. That work is a need, because a home must stay dry and warm.', show: { kind: 'hearth', show: 'buy.roof+buy.heater' } },
+        { say: 'Some work is just for fun. A family can pay for a merry-go-round ride or a puppet show. Those are wants!', show: { kind: 'hearth', show: 'buy.carousel+buy.show' } },
+        { say: 'Which one is a need? The shoes, because they keep our feet safe. Which one is a want? The board game, because it is fun, and we can live without it.', show: { kind: 'hearth', show: 'buy.shoes+buy.game' } },
+        { say: 'Dad keeps the money for the week in a jar. It cannot buy everything, so the family has to choose. When the jar has coins, they can buy one more thing.', show: { kind: 'hearth', show: 'jar.some' } },
+        { say: 'Umberto\'s coat is too small, and the puzzle looks fun. Dad has money for one thing this week. Which one comes first? The coat, because needs come first!', show: { kind: 'hearth', show: 'buy.coat+buy.puzzle' } },
+        { say: 'The bread is all gone, and the puppet show is today. Which one can wait? The show can wait, even when it is only today, because the family needs food.', show: { kind: 'hearth', show: 'buy.bread+buy.show' } },
+        { say: 'The check marks show that the food and the home are paid for. What should they pay for next? The shoes, because that need is still missing.', show: { kind: 'hearth', show: 'paid.meal+paid.house+buy.shoes' } },
+        { say: 'Now all the needs are paid for, and the jar still has coins. Is it time to buy the kite? Yes! Umberto picks it out, and Dad counts the coins.', show: { kind: 'hearth', show: 'jar.some+buy.kite' } },
+        { say: 'The next week, the jar is empty after the needs. Does the kite wait for now? Yes, and waiting is hard, and that can happen in any family.', show: { kind: 'hearth', show: 'jar.none+buy.kite' } },
+        { say: 'What if the jar has coins, but the family still needs food? Is it time to buy the toy car? No, because the food comes first.', show: { kind: 'hearth', show: 'jar.some+buy.toycar+buy.meal' } },
+        { say: 'So that is how a family chooses. First they pay for the needs, like water and a home. If money is left, they can choose a want, like this ball.', show: { kind: 'hearth', show: 'buy.glass+buy.house+buy.ball' } },
+        { say: 'Now you try, with your grown-up. Look around the kitchen, and find one need, like water or bread. Then tell about a want that can wait.', show: { kind: 'hearth', show: 'buy.glass+buy.bread' } },
       ],
+      pictures: [{ serial: 'P392', step: 0, alt: 'A boy of about five with short curly dark brown hair and brown skin in a lime-green hoodie, sitting at a kitchen table with his dad beside him, a man with curly dark brown hair, a short beard and brown skin in a gray shirt, both looking at a clear glass jar of coins, with a loaf of bread, a glass of water and a warm purple coat on the table' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.7B (identify examples of wants and needs) and K.7D (describe how people choose what goods and services to buy, including important family decisions to purchase food and water as a need instead of toys and snacks as wants), and NCSS Theme VII (Production, Distribution, and Consumption).'],
-    generators: ['ck-need-or-want', 'ck-need-or-want', 'ck-which-is-need', 'ck-need-or-want', 'ck-which-is-need'],
+    generators: ['ck-need-sort', 'ck-need-which', 'ck-need-first', 'ck-need-next', 'ck-need-time'],
   },
   {
     id: 'our-flag-and-holidays',
@@ -24147,61 +24163,87 @@ function KINDER_CIVICS_MODULES() { return [
     id: 'families-and-traditions',
     order: 12,
     title: 'Families alike and different',
-    tagline: 'Who is in a family, what a family believes, and the things a family does again and again',
+    tagline: 'What families do again and again, and kind words for a new way',
     requires: ['needs-and-wants'],
     lesson: {
-      // Earmark E3 part two, pass KN (TEKS K.10, similarities and differences among individuals such as kinship and religion,
-      // and K.11A and K.11B, the importance of family traditions and comparing traditions among families): families of many
-      // shapes, religion and language as things families decide, what everyone shares, what a tradition is and why it
-      // matters, and two families' traditions compared with respect.
-      paragraphs: ['People are different in some ways and alike in others. One difference is kinship, which means who is in your family. Some children live with a mom and a dad, some with one parent, some with grandparents, and some have many brothers and sisters or none at all. Families come in many shapes, and all of these are families.', 'Another difference is religion. Some families go to a church, a synagogue, a mosque or a temple. Some pray at home, and some do not belong to a religion. Each family decides. Some families speak Spanish at home, some English, and some both. We are alike too. Everyone needs food, sleep and someone who loves them, and everyone laughs and everyone gets sad sometimes.', 'A tradition is something a family does the same way again and again, like pancakes on Sunday, a song at bedtime, candles on a holiday or a piñata on a birthday. Traditions matter because they connect us to our family and to the people who came before us, and they help us feel we belong.', 'Families have different traditions. One family eats tamales on a winter holiday, and another lights a candle each night for eight nights. One family has a birthday pancake, and another has a piñata. Both families gather together, and both traditions are special. When you see a tradition that is new to you, ask about it, and share one of yours.'],
-      keyIdea: 'Families come in many shapes and believe different things, and everyone needs food, sleep and love. A tradition is something a family does again and again, and it helps us feel we belong.',
-      example: { kind: 'icon', name: 'candle', caption: 'Candles on a holiday are one family\'s tradition. Another family has a different one.' },
+      // Pass QT (engineer CB; reader KRD's words on who is in a family). In plain terms: pre-K 4's How families celebrate finds what two families do
+      // the same and differently on one day. This lesson says what makes a doing a tradition (again and again, never one time), why it matters,
+      // how to pick out the one thing that is the same or different among three, and which words are kind when a friend's way is new. No family,
+      // faith, home or language is the usual one: each is said beside others, and the questions deal them at random. Whether to name two moms or
+      // two dads is Mikey's to choose (EARMARKS E76). That traditions carry who we are from one generation to the next is the review of fifty
+      // years of research by Fiese and others (American Psychological Association, 2002).
+      paragraphs: ['A family is people who love and care for each other. Families come in many shapes. A child may live with a mom and a dad, one parent, grandparents, an aunt, a stepdad or a foster family.',
+        'Families speak different languages, live in different homes and believe different things. Some go to a church, a synagogue, a mosque or a temple, some pray at home, and some do not belong to a religion. Each family decides. Every family is alike in this way: everyone needs food, sleep and love.',
+        'A tradition is something a family does again and again, like pancakes every Saturday or a picnic every summer. Something that happens one time is not a tradition. Traditions help us remember our family and feel that we belong.',
+        'When a friend\'s way is new to you, use kind words. You can say, tell me about it! No family\'s way is the best way.'],
+      keyIdea: 'A tradition is something a family does again and again. Families do things in different ways, and every family needs food, sleep and love.',
+      example: { kind: 'hearth', show: 'do.pancakes+do.candle', caption: 'Pancakes every Saturday are one family\'s tradition. Candles every winter are another\'s.' },
       script: [
-        { say: 'People are different in some ways and alike in others. One difference is kinship, which means who is in your family.', show: null },
-        { say: 'Some children live with a mom and a dad, some with one parent, some with grandparents, and some have many brothers and sisters or none at all. Families come in many shapes, and all of these are families.', show: null },
-        { say: 'Another difference is religion. Some families go to a church, a synagogue, a mosque or a temple. Some pray at home, and some do not belong to a religion. Each family decides.', show: null },
-        { say: 'Some families speak Spanish at home, some English, and some both. We are alike too. Everyone needs food, sleep and someone who loves them, and everyone laughs and everyone gets sad sometimes.', show: { kind: 'flow', steps: ['food', 'sleep', 'love'] } },
-        { say: 'A tradition is something a family does the same way again and again, like pancakes on Sunday, a song at bedtime, a candle on a holiday or a cake with candles on a birthday.', show: { kind: 'pair', a: { kind: 'icon', name: 'candle' }, b: { kind: 'icon', name: 'cake' } } },
-        { say: 'Traditions matter because they connect us to our family and to the people who came before us, and they help us feel we belong. A candle lit every year says we are still here, together.', show: { kind: 'icon', name: 'candle' } },
-        { say: 'Families have different traditions. One family eats tamales on a winter holiday, and another lights a candle each night for eight nights. One family has a birthday pancake, and another has a piñata.', show: { kind: 'pair', a: { kind: 'icon', name: 'candle' }, b: { kind: 'icon', name: 'cake' } } },
-        { say: 'Both families gather together, and both traditions are special. When you see a tradition that is new to you, ask about it, and share one of yours.', show: null },
-        { say: 'Families come in many shapes and believe different things, and everyone needs food, sleep and love. A tradition is something a family does again and again, and it helps us feel we belong.', show: { kind: 'flow', steps: ['alike', 'different', 'traditions'] } },
+        { say: 'This is Nestor\'s family, and this is Ulla\'s family. A family is people who love and care for each other.', show: { kind: 'hearth', show: 'fam.nestor+fam.ulla' } },
+        { say: 'Some children live with a mom and a dad, some with one parent, and some with grandparents. Some live with other grown-ups who love and care for them, like an aunt, a stepdad or a foster family. All of these are families!', show: { kind: 'hearth', show: 'fam.two+fam.one+fam.grand+fam.aunt' } },
+        { say: 'Families can be different. Some speak Spanish at home, and some speak English, Vietnamese, Arabic or another language. Some talk in sign language, with their hands.', show: { kind: 'hearth', show: 'life.speak+life.sign' } },
+        { say: 'Some families go to a church, a synagogue, a mosque or a temple. Some pray at home, and some do not belong to a religion. Each family decides.', show: { kind: 'hearth', show: 'fam.grand+fam.nestor' } },
+        { say: 'Families are alike, too. Every family needs food, sleep and people who love them.', show: { kind: 'hearth', show: 'buy.meal+life.sleep+life.love' } },
+        { say: 'One family lives in an apartment. The other family lives in a house. Are they alike in this way, or different? Different! But both families need sleep every night, so in that way they are alike.', show: { kind: 'hearth', show: 'buy.apartment+buy.house' } },
+        { say: 'Every Saturday morning, Nestor\'s family makes pancakes. They made them last Saturday, and they will make them again next Saturday. That is a tradition, something a family does again and again.', show: { kind: 'hearth', show: 'do.pancakes' } },
+        { say: 'One time, Ulla\'s family made pancakes, too, and everyone loved them. Is this a tradition? No, because they never made them again. Did this happen just one time? Yes!', show: { kind: 'hearth', show: 'do.pancakes' } },
+        { say: 'On Friday nights, Ulla\'s family plays a game, and on Wednesday nights, they read a story. It is Friday night. What will they do now? They will play a game, because a tradition helps us know what is coming!', show: { kind: 'hearth', show: 'do.game+do.story' } },
+        { say: 'Some traditions come once a year. In the spring, Nestor\'s family plants flowers, and in the summer they have a picnic. They take a long walk in the fall, and they light candles in the winter.', show: { kind: 'hearth', show: 'do.plant+do.picnic+do.walk+do.candle' } },
+        { say: 'Why do traditions matter? Nestor\'s grandma sings him a song at bedtime, and her own grandma sang it to her. A tradition helps us remember our family, and it helps us feel that we belong.', show: { kind: 'hearth', show: 'do.song' } },
+        { say: 'On Sunday, Nestor\'s family makes soup with a grandma. On Sunday, Ulla\'s family plays a game with an uncle. What is the same for both families? The day! Both families picked Sunday to be together.', show: { kind: 'hearth', show: 'do.soup+do.game' } },
+        { say: 'On Monday, both families read a story. A cousin comes to Nestor\'s home, and an aunt comes to Ulla\'s. What is different for the two families? Who comes! What they do is the same.', show: { kind: 'hearth', show: 'do.story' } },
+        { say: 'Nestor eats a new soup at Ulla\'s home. Which words are kind? He can say, tell me about it! He can ask her, may I try it with you? Or he can ask, what do you like best about it? If his family makes soup in a different way, he can say, our family does it another way.', show: { kind: 'hearth', show: 'life.ask+do.soup' } },
+        { say: 'Which words could hurt a friend? Nestor never tells her, that is silly. He never tells her, our way is better. Some words that hurt are not even true, like you are doing it wrong, or nobody does that. No family\'s way is the best way.', show: { kind: 'hearth', show: 'life.ask' } },
+        { say: 'Now you try, with your grown-up. Name one thing your family does again and again. When do you do it, and who comes?', show: { kind: 'hearth', show: 'fam.two+fam.aunt' } },
       ],
-      pictures: [{ serial: 'P56', step: 1, alt: 'Families of many shapes together at a park, a child with two parents, one with a grandmother, one with one parent and three siblings' }, { serial: 'P57', step: 5, alt: 'A family lighting candles together at a table, young and old' }],
+      pictures: [{ serial: 'P393', step: 0, alt: 'Two families standing side by side in a sunny park and waving, on the left a boy of about five with straight black hair and light tan skin in a red sweater with his grandma, a woman with short silver hair and light tan skin in a navy dress, and on the right a girl of about five with two dark brown braids and dark brown skin in a yellow raincoat with her mom and her uncle, a woman with long braids and a tall man with a shaved head, both with dark brown skin and in blue shirts' }, { serial: 'P56', step: 1, alt: 'Families of many shapes together at a park, a child with a mom and a dad, one with a grandmother, one with one parent and three siblings, and one with an aunt' }, { serial: 'P57', step: 9, alt: 'A family lighting candles together at a table, young and old' }],
     },
-    sources: ['Aligned with NCSS Theme I (Culture). No expectation of the Texas TEKS for Social Studies (Adopted 2026) matches this lesson.'],
-    generators: ['ck-alike-different', 'ck-tradition', 'ck-alike-different', 'ck-tradition', 'ck-compare-traditions'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(E) in part (practice civil discourse by taking turns speaking, listening respectfully while others share ideas, and expressing disagreement using kind words, recognizing that working together and following rules helps communities function; this lesson teaches choosing kind words when another family does something a different way, and leaves out taking turns speaking, listening while others share ideas, and working together and following rules), and NCSS Theme I (Culture). No other expectation of the Texas TEKS for Social Studies (Adopted 2026) for kindergarten matches this lesson.'],
+    generators: ['ck-fam-again', 'ck-fam-alike', 'ck-fam-both', 'ck-fam-when', 'ck-fam-kind'],
   },
   {
     id: 'tools-that-help',
     order: 13,
     title: 'Technology at home and school',
-    tagline: 'Things people make to do a job, and what life would be like without them',
+    tagline: 'The job stays the same, and the tool changes',
     requires: ['jobs-people-do'],
     lesson: {
-      // Earmark E3 part two, pass KN (TEKS K.12A, examples of technology used in the home and school, K.12B, how technology
-      // helps accomplish specific tasks and meet people's needs, and K.12C, how life might be different without modern
-      // technology): technology as anything people make to do a job, old and new; each example with the task it does and the
-      // need it meets; life without it; and screens as a tool to put away and play, in the spirit of Arthur Brooks's advice.
-      paragraphs: ['Technology is anything people make to do a job better. Some technology is old and simple, like a pencil, a spoon or a wheel. Some is new, such as a phone or a tablet. At home, a refrigerator keeps food cold so it does not spoil, a stove cooks, and a washing machine washes the clothes. A phone lets you talk to someone far away, and a car goes much faster than feet.', 'At school there are lights, a clock, a pencil sharpener and a computer. A tablet shows lessons, like this one. Each one does a job and meets a need. The refrigerator and the stove meet the need for food. A heater keeps a house warm, which is part of shelter. Lights let us see at night.', 'Without modern technology, life would be different. People washed clothes by hand in a tub, kept food cold with blocks of ice, walked or rode a horse, wrote letters that took weeks to arrive, and lit candles at night. You could still live, but many things would take much longer.', 'Technology is a tool, and a tool is for a job. A screen is good for a lesson or a call to Grandma, and then it is good to put it away and go play outside.'],
-      keyIdea: 'Technology is anything people make to do a job better. Each one meets a need, and without it many things would take much longer.',
-      example: { kind: 'icon', name: 'fridge', caption: 'A refrigerator keeps food cold so it does not spoil. That meets the need for food.' },
+      // Pass QT (engineer CB; Adopted 2026, 113.1(b)(6)(D) in part). In plain terms: pre-K 4's Tools that help us learn picks the tool for a job.
+      // This lesson looks back in time: the job stays the same, and the tool changes. The child finds the tool that did a job long ago or does it
+      // now, tells which way takes longer, tells what works with no power, and sees that a screen is a tool too, put away when its job is done.
+      // Facts read December 25, 2026: a block of ice cooled the icebox's shelves (National Park Service, The icebox); laundry was a full day of
+      // work (Laundry in the 19th Century, ppfv.org); mail to California took three weeks and more (USPS, Overland Mail to
+      // California in the 1850s); children wrote on slates and wiped them clean (National Park Service, Fort Scott); people cooked on the hearth
+      // before stoves (Centre County Historical Society, What's Cooking); candles gave light before electricity (History.com, on things found in colonial homes).
+      paragraphs: ['Technology is the tools people make to do a job. A fridge keeps food cold, a washer washes clothes, and a phone lets us talk with someone far away. A pencil is technology, too.',
+        'Long ago, people had the same jobs to do, and they used other tools. They kept food cold with a block of ice, washed clothes in a tub, saw at night with a candle, and sent a letter that could take weeks.',
+        'A new tool often does the job faster. Many new tools need power, so they stop when the power is out. A broom, a pencil and a book still work.',
+        'A tablet is a tool, too. When its job is done, put it away and go play.'],
+      keyIdea: 'People make tools to do a job. The job stays the same, and the tool changes.',
+      example: { kind: 'hearth', show: 'tool.ice+tool.fridge', caption: 'A block of ice kept food cold long ago. A fridge does the same job now.' },
       script: [
-        { say: 'Technology is anything people make to do a job better. Some technology is old and simple, like this pencil, a spoon or a wheel. Some is new, such as a phone or a tablet.', show: { kind: 'icon', name: 'pencil' } },
-        { say: 'At home, a refrigerator keeps food cold so it does not spoil. A fridge is a refrigerator.', show: { kind: 'icon', name: 'fridge' } },
-        { say: 'A stove cooks, and a washing machine washes the clothes. This washer does in an hour what took a whole morning by hand.', show: { kind: 'icon', name: 'washer' } },
-        { say: 'A phone lets you talk to someone far away, and a car goes much faster than feet.', show: { kind: 'icon', name: 'phone' } },
-        { say: 'At school there are lights, a clock, a pencil sharpener and a computer. A tablet shows lessons, like this one.', show: { kind: 'icon', name: 'tablet' } },
-        { say: 'Each one does a job and meets a need. The refrigerator and the stove meet the need for food. A heater keeps a house warm, which is part of shelter. A lamp lets us see at night.', show: { kind: 'pair', a: { kind: 'icon', name: 'fridge' }, b: { kind: 'icon', name: 'lamp' } } },
-        { say: 'Without modern technology, life would be different. People washed clothes by hand in a tub, kept food cold with blocks of ice, walked or rode a horse, wrote letters that took weeks to arrive, and lit candles at night.', show: { kind: 'pair', a: { kind: 'icon', name: 'ice' }, b: { kind: 'icon', name: 'candle' } } },
-        { say: 'You could still live without it, but many things would take much longer.', show: null },
-        { say: 'Technology is a tool, and a tool is for a job. A screen is good for a lesson or a call to Grandma, and then it is good to put it away and go play outside.', show: { kind: 'pair', a: { kind: 'icon', name: 'tablet' }, b: { kind: 'icon', name: 'ball' } } },
+        { say: 'Maddox visits his great-grandma, and her kitchen is full of tools. People made each one to do a job, and that is what technology is! A fridge is a refrigerator. A stove gets hot, and a washer spins.', show: { kind: 'hearth', show: 'tool.fridge+tool.stove+tool.washer' } },
+        { say: 'Which one keeps food cold? The fridge, so the milk does not spoil. The stove has another job. It cooks food.', show: { kind: 'hearth', show: 'tool.fridge+tool.stove' } },
+        { say: 'This shirt has mud on it. Which one helps? The washer, because it washes clothes, and that is its job! A lamp helps us see at night, and a vacuum cleans the floor.', show: { kind: 'hearth', show: 'tool.washer+tool.lamp+tool.vacuum' } },
+        { say: 'A phone lets us talk with someone far away, and a car takes us across town. At school, a whiteboard lets us write and wipe it clean.', show: { kind: 'hearth', show: 'tool.phone+tool.car+tool.board' } },
+        { say: 'Long ago, homes had no fridge, but food still had to stay cold. People kept it in a box with a big block of ice. The job was the same!', show: { kind: 'hearth', show: 'tool.ice+tool.fridge' } },
+        { say: 'We wash clothes with a washer now. What did people use for this job long ago? A tub! They washed each shirt by hand.', show: { kind: 'hearth', show: 'tool.washer+tool.tub' } },
+        { say: 'People saw at night this way long ago, with a candle. What does the same job now? The lamp! The job stays the same, and the tool changes.', show: { kind: 'hearth', show: 'tool.candle+tool.lamp' } },
+        { say: 'Before stoves, people cooked food over a fire. Before cars, a horse pulled a wagon to town.', show: { kind: 'hearth', show: 'tool.fire+tool.horse' } },
+        { say: 'Before phones, people wrote a letter, and it could travel for weeks. At school, children wrote on a slate and wiped it clean.', show: { kind: 'hearth', show: 'tool.letter+tool.slate' } },
+        { say: 'People swept with a broom long before anyone had a vacuum. We still use brooms today! An old tool can be a good tool.', show: { kind: 'hearth', show: 'tool.broom+tool.vacuum' } },
+        { say: 'Why do people make new tools? Often, a new tool does the job faster. Which way is faster? The washer, because it spins by itself! Which way takes longer? The tub, because washing by hand could take a whole day.', show: { kind: 'hearth', show: 'tool.tub+tool.washer' } },
+        { say: 'Boom! A storm comes, and the power is out. Which one stops working? The lamp, because it plugs into the wall. The fridge, the washer and the vacuum stop, too. Look for the cords!', show: { kind: 'hearth', show: 'tool.lamp+tool.fridge+tool.washer+tool.vacuum' } },
+        { say: 'Which one still works? The broom, because it has no cord and needs no power! A pencil and a book still work, too.', show: { kind: 'hearth', show: 'tool.broom+tool.pencil+tool.book' } },
+        { say: 'A tablet is a tool, too, and Maddox talks to Great-Grandma on the tablet. Is the tablet doing a job here? Yes, it helps them talk!', show: { kind: 'hearth', show: 'tool.tablet' } },
+        { say: 'Now the call is over, and the tablet is still on. Is it time to put the tablet away? Yes, because the job is done. Maddox goes outside to play with a ball.', show: { kind: 'hearth', show: 'tool.tablet+buy.ball' } },
+        { say: 'So every tool does a job. When you see a tool, old or new, ask what job it does. A fridge and a block of ice look so different, and they do the same job.', show: { kind: 'hearth', show: 'tool.fridge+tool.ice' } },
+        { say: 'Now you try, with your grown-up. Pick one tool at home, like a lamp or a broom. What job does it do? How did people do that job long ago?', show: { kind: 'hearth', show: 'tool.lamp+tool.broom' } },
       ],
-      pictures: [{ serial: 'P58', step: 1, alt: 'A kitchen with a refrigerator, a stove, a washing machine and a phone on the counter' }, { serial: 'P59', step: 6, alt: 'Clothes being washed by hand in a tub beside a modern washing machine' }],
+      pictures: [{ serial: 'P58', step: 0, alt: 'A kitchen with a refrigerator, a stove, a washing machine and a phone on the counter' }, { serial: 'P394', step: 4, alt: 'A kitchen of long ago with a wooden icebox standing open, one big clear block of ice on its top shelf and a bottle of milk and a dish of butter on the shelf below' }, { serial: 'P59', step: 5, alt: 'Clothes being washed by hand in a tub beside a modern washing machine' }],
     },
-    sources: ['Aligned with NCSS Theme VIII (Science, Technology, and Society). No expectation of the Texas TEKS for Social Studies (Adopted 2026) matches this lesson.'],
-    generators: ['ck-tech-does', 'ck-tap-tech', 'ck-without-tech', 'ck-tech-does', 'ck-tap-tech'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(D) in part (answer a question about first, the past by pointing to or describing information from a story, image, or artifact shared in class; this lesson has the child answer questions about how people did a job long ago by tapping a picture, and leaves out describing it and artifacts shared in class), and NCSS Theme VIII (Science, Technology, and Society). No other expectation of the Texas TEKS for Social Studies (Adopted 2026) for kindergarten matches this lesson.'],
+    generators: ['ck-tech-job', 'ck-tech-then', 'ck-tech-longer', 'ck-tech-power', 'ck-tech-screen'],
   },
 ]; }
 
@@ -45915,7 +45957,6 @@ const CIV_GOOD_CHOICES = [['A friend drops their crayons.', 'Help pick them up',
 // MO's round seven a row whose lessons give no other good choice for that moment has none (set the table and put away your toys
 // answered another moment than the dropped crayons and the snack, and neither lesson says taking turns to talk).
 const CIV_GOOD_NOT = { 'Walk away': ['Walking away', 'leaves your friend to pick up every crayon alone.', null], 'Talk over them': ['Talking over them', 'means they cannot be heard, so it does not show you care.', null], 'Leave it on the floor': ['Leaving it on the floor', 'makes a mess that someone else has to clean up.', null] };
-const CIV_NEED_WANT = [['Water', 'Need'], ['A home', 'Need'], ['A warm coat', 'Need'], ['An apple', 'Need'], ['A toy car', 'Want'], ['Candy', 'Want'], ['A video game', 'Want'], ['A balloon', 'Want']];
 const CIV_FLAG_COUNTS = [['How many stars are on our flag?', 50], ['How many stripes are on our flag?', 13]];
 const CIV_HOLIDAYS = [['Which holiday do we celebrate on July 4?', 'Independence Day', "July 4 is Independence Day, our country's birthday, when many people watch parades and fireworks."], ['Which November holiday is for giving thanks?', 'Thanksgiving', 'Thanksgiving comes in November. It is a day for giving thanks and sharing a meal.'], ['Which holiday comes on the third Monday of January?', 'Martin Luther King Jr. Day', 'Martin Luther King Jr. Day is the third Monday of January. It honors Dr. King, who worked so that people of every color would be treated fairly.']];
 // Why each answer is right, in the kindergarten lessons' own words (pass JZ): an explanation says what a helper does or why a
@@ -45926,7 +45967,6 @@ const CIV_HOLIDAYS = [['Which holiday do we celebrate on July 4?', 'Independence
 // rounds and Quick Reviews.
 const CIV_HELPER_WHY = { Firefighter: 'A firefighter puts out fires and helps keep people safe.', Doctor: 'A doctor helps sick people get well.', Teacher: 'A teacher helps you learn at school.', 'Mail carrier': 'A mail carrier brings letters and packages to every home.', 'Police officer': 'A police officer keeps people safe on the street.' };
 const CIV_TOOL_WHY = { Firefighter: 'A firefighter sprays water from a hose to put out fires.', Doctor: 'A doctor uses a stethoscope to listen to your heart and lungs.', Teacher: 'A teacher writes on a whiteboard so the whole class can see.', 'Mail carrier': 'A mail carrier often drives a mail truck full of letters and packages.' };
-const CIV_NEED_WHY = { Water: 'Water is a need. Your body must have water to live.', 'A home': 'A home is a need. It keeps you safe, dry and warm.', 'A warm coat': 'A warm coat is a need. Clothes keep you warm when it is cold.', 'An apple': 'An apple is food, and food is a need. Your body must have food to live and grow.', 'A toy car': 'A toy car is a want. It is fun, but you can live without it.', Candy: 'Candy is a want. It tastes good, but your body does not need it.', 'A video game': 'A video game is a want. It is fun, but you can live without it.', 'A balloon': 'A balloon is a want. It is fun, but you can live without it.' }; // whole questions, each with its own explanation (pass ID)
 const CIV_LEADERS = [['Who leads a city?', 'Mayor'], ['Who leads a state?', 'Governor'], ['Who leads the whole country?', 'President']];
 const CIV_WORKPLACES = [['Who works in the White House?', 'President'], ['Who works in the state capitol in Austin?', 'Governor'], ['Who works at city hall?', 'Mayor']];
 const CIV_GOOD_SERVICE = [['Bread', 'Good'], ['Shoes', 'Good'], ['A toy', 'Good'], ['A haircut', 'Service'], ['A bus ride', 'Service'], ['A visit to the doctor', 'Service']];
@@ -46867,72 +46907,6 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  'ck-alike-different': (rng) => {
-    const Q = [['What does kinship mean?', ['Who is in your family', 'What you eat', 'Where you live'], 'Who is in your family', 'Kinship means who is in your family. Families come in many shapes.', null],
-      ['Which is a way people can be different?', ['The language they speak at home', 'Needing sleep', 'Needing food'], 'The language they speak at home', 'Some families speak Spanish at home, some English, and some both. Everyone needs food and sleep.', null],
-      ['Which is a way everyone is alike?', ['Everyone needs food and sleep', 'Everyone has a brother', 'Everyone goes to a temple'], 'Everyone needs food and sleep', 'Everyone needs food, sleep and someone who loves them, and everyone laughs and gets sad sometimes.', null],
-      ['A family does not belong to a religion. Is that still a family?', ['Yes, each family decides', 'No'], 'Yes, each family decides', 'Some families belong to a religion and some do not. Each family decides, and every one is a family.', null],
-      ['Which is a family?', ['All of these', 'Only a mom, a dad and children', 'Only a big family'], 'All of these', 'Families come in many shapes, with one parent, two, or grandparents, and every shape is a family.', 'One child lives with a grandmother. Another lives with a mom and a dad. Another lives with one parent and three brothers.'],
-      ['Where do some families go to pray?', ['A church, a synagogue, a mosque or a temple', 'A grocery store', 'A bus stop'], 'A church, a synagogue, a mosque or a temple', 'Some families go to a church, a synagogue, a mosque or a temple, and some pray at home.', null],
-      ['What does everyone do sometimes?', ['Laugh, and get sad', 'Sled', 'Speak French'], 'Laugh, and get sad', 'Everyone laughs, and everyone gets sad sometimes. That is one way we are all alike.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-tradition': (rng) => {
-    const Q = [['What is a tradition?', ['Something a family does the same way again and again', 'A kind of food', 'A new toy'], 'Something a family does the same way again and again', 'A tradition is something a family does the same way again and again, like pancakes on Sunday.', null],
-      ['Why do traditions matter?', ['They help us feel we belong', 'They cost money', 'They are loud'], 'They help us feel we belong', 'Traditions connect us to our family and to the people who came before us, and they help us feel we belong.', null],
-      ['Which one is a tradition?', ['A song at bedtime every night', 'A sneeze', 'A rainy day'], 'A song at bedtime every night', 'A song at bedtime every night is a tradition, something a family does again and again.', null],
-      ['Who do traditions connect us to?', ['Our family and the people who came before us', 'Strangers', 'Nobody'], 'Our family and the people who came before us', 'Traditions connect us to our family and to the people who came before us.', null],
-      ['Is this a tradition?', ['Yes, they do it the same way again and again', 'No, it only happened once'], 'Yes, they do it the same way again and again', 'Pancakes every Sunday is something the family does the same way again and again, so it is a tradition.', 'Every Sunday morning a family makes pancakes together.'],
-      ['What should you do when you see a tradition that is new to you?', ['Ask about it, and share one of yours', 'Laugh at it', 'Say it is silly'], 'Ask about it, and share one of yours', 'When you see a tradition that is new to you, ask about it, and share one of yours.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-compare-traditions': (rng) => {
-    const Q = [['How are these two families alike?', ['Both gather for a holiday tradition', 'Both eat the same food', 'Both do nothing'], 'Both gather for a holiday tradition', 'The traditions are different, but both families gather, and both traditions are special.', 'One family eats tamales on a winter holiday. Another family lights a candle each night for eight nights.'],
-      ['How are these two families different?', ['One has a pancake and one has a piñata', 'One has a birthday and one does not', 'They are not different'], 'One has a pancake and one has a piñata', 'The birthdays are alike, and the traditions are different, a pancake for one family and a piñata for the other.', 'One family has a birthday pancake. Another family has a piñata on a birthday.'],
-      ['Can two families have different traditions and both be right?', ['Yes, both traditions are special', 'No, only one can be right'], 'Yes, both traditions are special', 'Families have different traditions, and both are special. Each family decides.', null],
-      ['Which family has a tradition?', ['Both families', 'Only the first family', 'Only the second family'], 'Both families', 'Both families do something the same way again and again, so both have a tradition.', 'One family sings a song at bedtime every night. Another family reads a story every night.'],
-      ['Which is the same for both families?', ['Both families gather together', 'Both light candles', 'Both eat tamales'], 'Both families gather together', 'The traditions are different, but both families gather together.', 'One family lights candles on a holiday. Another family hangs lights outside.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-tech-does': (rng) => {
-    const Q = [['What is technology?', ['Anything people make to do a job better', 'Only phones', 'Only things that plug in'], 'Anything people make to do a job better', 'Technology is anything people make to do a job better. A pencil is technology, and so is a phone.', null],
-      ['What does a refrigerator do?', ['Keeps food cold so it does not spoil', 'Washes clothes', 'Lights the room'], 'Keeps food cold so it does not spoil', 'A refrigerator keeps food cold so it does not spoil. That meets the need for food.', null],
-      ['What does a washing machine do?', ['Washes the clothes', 'Cooks dinner', 'Keeps food cold'], 'Washes the clothes', 'A washing machine washes the clothes, in an hour instead of a whole morning by hand.', null],
-      ['What does a phone let you do?', ['Talk to someone far away', 'Cook', 'Wash clothes'], 'Talk to someone far away', 'A phone lets you talk to someone far away.', null],
-      ['Which need do the refrigerator and the stove meet?', ['Food', 'Shelter', 'Clothes'], 'Food', 'The refrigerator and the stove meet the need for food.', null],
-      ['A heater keeps a house warm. Which need is that part of?', ['Shelter', 'Food', 'Play'], 'Shelter', 'A heater keeps a house warm, which is part of shelter.', null],
-      ['Which of these is old, simple technology?', ['A pencil', 'A tablet', 'A phone'], 'A pencil', 'A pencil is old, simple technology. People made it to do a job better, writing.', null],
-      ['What is a screen good for?', ['A lesson or a call, and then put it away and play', 'All day, every day', 'Nothing'], 'A lesson or a call, and then put it away and play', 'A screen is good for a lesson or a call to Grandma, and then it is good to put it away and go play outside.', null],
-      ['Which is technology you find at school?', ['A pencil sharpener', 'A cloud', 'A puddle'], 'A pencil sharpener', 'At school there are lights, a clock, a pencil sharpener and a computer. People made each one to do a job.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-tap-tech': (rng) => {
-    const Q = [['Tap what keeps food cold.', 'fridge', 'washer', 'The refrigerator keeps food cold so it does not spoil. The washing machine washes clothes.'],
-      ['Tap what washes the clothes.', 'washer', 'fridge', 'The washing machine washes the clothes. The refrigerator keeps food cold.'],
-      ['Tap what lets you talk to someone far away.', 'phone', 'pencil', 'A phone lets you talk to someone far away. A pencil is for writing.'],
-      ['Tap what shows a lesson like this one.', 'tablet', 'fridge', 'A tablet shows lessons, like this one. A refrigerator keeps food cold.'],
-      ['Tap the old, simple technology.', 'pencil', 'tablet', 'A pencil is old, simple technology. A tablet is new.'],
-      ['Tap what lets us see at night.', 'lamp', 'washer', 'A lamp lets us see at night. The washing machine washes clothes.'],
-      ['Tap what people used for light before lamps.', 'candle', 'phone', 'Before lamps, people lit candles at night.'],
-      ['Tap what kept food cold before refrigerators.', 'ice', 'candle', 'Before refrigerators, people kept food cold with blocks of ice.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'ck-without-tech': (rng) => {
-    const Q = [['How did people wash clothes before washing machines?', ['By hand in a tub', 'They never washed them', 'With a phone'], 'By hand in a tub', 'Before washing machines, people washed clothes by hand in a tub, and it took a whole morning.', null],
-      ['How did people keep food cold before refrigerators?', ['With blocks of ice', 'With a stove', 'They could not'], 'With blocks of ice', 'Before refrigerators, people kept food cold with blocks of ice.', null],
-      ['How did people get places before cars?', ['They walked or rode a horse', 'They flew', 'They stayed home forever'], 'They walked or rode a horse', 'Before cars, people walked or rode a horse, and a trip took much longer.', null],
-      ['How long could a letter take before phones?', ['Weeks', 'One second', 'One minute'], 'Weeks', 'Before phones, people wrote letters that took weeks to arrive.', null],
-      ['What did people use for light at night before lamps?', ['Candles', 'Phones', 'The sun'], 'Candles', 'Before lamps, people lit candles at night.', null],
-      ['Could people live without modern technology?', ['Yes, but many things would take much longer', 'No, not at all'], 'Yes, but many things would take much longer', 'You could still live without modern technology, but many things would take much longer.', null],
-      ['What would be different for this family?', ['Washing would take a whole morning by hand', 'The clothes would wash themselves', 'Nothing'], 'Washing would take a whole morning by hand', 'Without a washing machine, washing clothes by hand in a tub takes a whole morning.', 'A family has no washing machine.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
   'ck-enforce': (rng) => {
     const Q = [['What does it mean to enforce a rule?', ['To make sure the rule is followed', 'To break the rule', 'To forget the rule'], 'To make sure the rule is followed', 'To enforce a rule means to make sure the rule is followed. The grown-up in charge does that.', null],
       ['What does a teacher do when a rule is broken?', ['Reminds you of the rule and stops the unsafe thing', 'Ignores it', 'Breaks the rule too'], 'Reminds you of the rule and stops the unsafe thing', 'A teacher enforces the rule. She reminds you of it, stops the unsafe thing, and may give a consequence.', null],
@@ -47060,9 +47034,6 @@ Object.assign(GENERATORS, {
   'ck-good-choice': (rng) => { const c = pick(rng, CIV_GOOD_CHOICES); const choices = shuffle(rng, [c[1], c[2]]);
     return { type: 'choice', story: null, prompt: `What is the good choice when ${c[0].charAt(0).toLowerCase()}${c[0].slice(1).replace(/\.$/, '')}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, c[1], (w) => ({ name: CIV_GOOD_NOT[w][0], why: CIV_GOOD_NOT[w][1] })), alsoRight: CIV_GOOD_NOT[c[2]][2] ? [CIV_GOOD_NOT[c[2]][2]] : [] }; },
-  'ck-need-or-want': (rng) => { const c = pick(rng, CIV_NEED_WANT); return { type: 'choice', story: null, prompt: `Is ${c[0].charAt(0).toLowerCase() + c[0].slice(1)} a need or a want?`, choices: ['Need', 'Want'], answer: c[1], explain: CIV_NEED_WHY[c[0]], visual: null, explainVisual: null }; },
-  'ck-which-is-need': (rng) => { const need = pick(rng, CIV_NEED_WANT.filter((x) => x[1] === 'Need'))[0]; const wants = shuffle(rng, CIV_NEED_WANT.filter((x) => x[1] === 'Want')).slice(0, 2).map((x) => x[0]);
-    return { type: 'choice', story: null, prompt: 'Which one is a need?', choices: shuffle(rng, [need, ...wants]), answer: need, explain: `${CIV_NEED_WHY[need]} The other two are wants, nice to have but not needed to live.`, visual: null, explainVisual: null }; },
   'ck-flag-count': (rng) => { const c = pick(rng, CIV_FLAG_COUNTS); return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, ['50', '13', '10']), answer: String(c[1]), explain: c[1] === 50 ? 'Our flag has 50 stars, one for each of the 50 states.' : 'Our flag has 13 stripes, for the 13 colonies that became our first states.', visual: null, explainVisual: null }; },
   'ck-not-on-flag': (rng) => { const odd = pick(rng, ['green', 'yellow']); return { type: 'choice', story: null, prompt: 'Which color is not on our flag?', choices: shuffle(rng, [`swatch:${odd}`, 'swatch:red', 'swatch:blue']), answer: `swatch:${odd}`, explain: `Our flag is red, white and blue. There is no ${odd} on it.`, visual: null, explainVisual: null }; },
   'ck-holiday': (rng) => { const c = pick(rng, CIV_HOLIDAYS); return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, CIV_HOLIDAYS.map((x) => x[1])), answer: c[1], explain: c[2], visual: null, explainVisual: null }; },
@@ -64628,6 +64599,161 @@ Object.assign(GENERATORS, {
   'sk-change-who': (rng) => qrs4ChangeWho(rng), 'sk-change-why': (rng) => qrs4ChangeWhy(rng), 'sk-change-clue': (rng) => qrs4ChangeClue(rng), 'sk-change-help': (rng) => qrs4ChangeHelp(rng), 'sk-change-yesno': (rng) => qrs4ChangeYes(rng),
   'sk-cast-read': (rng) => qrs4CastRead(rng), 'sk-cast-pack': (rng) => qrs4CastPack(rng), 'sk-cast-act': (rng) => qrs4CastAct(rng), 'sk-cast-ask': (rng) => qrs4CastAsk(rng), 'sk-cast-safe': (rng) => qrs4CastSafe(rng),
 });
+// ---- Needs first, Families alike and different, and Technology at home and school (pass QT, engineer CB). In plain terms: three of
+// kindergarten's community lessons, each a step past the pre-K 4 lesson on the same idea. Every picture they show is a token of one kind,
+// hearth, read here (qtcbRead) and drawn by QTCBHearth in src/ui.jsx: buy.coat is the warm coat, paid.coat the coat with a check mark beside
+// it, do.soup a family's pot of soup, tool.tub the washtub. A line may set up to four side by side (hearth:buy.glass+buy.coat). Every answer
+// and every reason after a wrong tap is worked out from the tables below, never written for one question.
+// What a family buys: the need it meets (home, food, water or clothing) or none, its name, and why it is a need or a want.
+export const QTCB_BUY = {
+  glass: { need: 'water', name: 'the water', this: 'This is water.', why: 'is something our body must have to live.', now: 'The water bottles are empty.' },
+  meal: { need: 'food', name: 'the food', this: 'This is a plate of food.', why: 'is something our body must have to grow.', now: 'The kitchen shelves are empty.' },
+  bread: { need: 'food', name: 'the bread', this: 'This is bread.', why: 'is food, and our body must have food.', now: 'The bread is all gone.' },
+  soup: { need: 'food', name: 'the soup', this: 'This is hot soup.', why: 'is food, and our body must have food.', now: 'There is no soup left for supper.' },
+  coat: { need: 'clothing', name: 'the coat', this: 'This is a warm coat.', why: 'is clothing, and it keeps a body warm in the cold.', now: 'Umberto\'s coat is too small.' },
+  shoes: { need: 'clothing', name: 'the shoes', this: 'These are shoes.', why: 'are clothing, and they keep our feet safe.', now: 'Umberto\'s shoes are too small.' },
+  house: { need: 'home', name: 'the home', this: 'This is a home.', why: 'is a safe place to live, and everyone must have one.' },
+  roof: { need: 'home', work: true, name: 'fixing the roof', this: 'This worker fixes a leaky roof.', why: 'keeps the home dry, and everyone must have a safe home.', now: 'Rain drips in through the roof.' },
+  heater: { need: 'home', work: true, name: 'fixing the heater', this: 'This worker fixes a broken heater.', why: 'keeps the home warm, and everyone must have a safe home.', now: 'The heater broke, and the home is cold.' },
+  kite: { name: 'the kite', this: 'This is a kite.', now: 'The kite looks fun.' }, ball: { name: 'the ball', this: 'This is a ball.', now: 'The ball is bright and new.' },
+  toycar: { name: 'the toy car', this: 'This is a toy car.', now: 'The toy car goes very fast.' }, puzzle: { name: 'the puzzle', this: 'This is a puzzle.', now: 'The puzzle looks fun.' }, game: { name: 'the board game', this: 'This is a board game.', now: 'The board game is new.' },
+  cookie: { name: 'the cookie', this: 'This is a cookie.', why: 'is a sweet treat, and our body can grow without it.', now: 'The cookie smells sweet.' },
+  carousel: { work: true, name: 'the merry-go-round ride', this: 'This is a merry-go-round ride.', now: 'The merry-go-round is in town today.' }, show: { work: true, name: 'the puppet show', this: 'This is a puppet show.', now: 'The puppet show is today.' },
+};
+// What a family does, once or again and again: when, said four ways, and the doing said four ways.
+export const QTCB_DO = {
+  pancakes: { name: 'the pancakes', every: 'Every Saturday morning', on: 'On Saturday mornings', now: 'It is Saturday morning.', of: 'Saturday morning', last: 'last Saturday and the Saturday before', next: 'next Saturday', does: 'makes pancakes', did: 'made pancakes', do: 'make pancakes', doing: 'making pancakes', day: true },
+  soup: { name: 'the pot of soup', every: 'Every Sunday', on: 'On Sundays', now: 'It is Sunday.', of: 'Sunday', last: 'last Sunday and the Sunday before', next: 'next Sunday', does: 'makes soup', did: 'made soup', do: 'make soup', doing: 'making soup', day: true },
+  game: { name: 'the board game', every: 'Every Friday night', on: 'On Friday nights', now: 'It is Friday night.', of: 'Friday night', last: 'last Friday and the Friday before', next: 'next Friday', does: 'plays a game', did: 'played a game', do: 'play a game', doing: 'playing a game', day: true },
+  story: { name: 'the story book', every: 'Every Wednesday night', on: 'On Wednesday nights', now: 'It is Wednesday night.', of: 'Wednesday night', last: 'last Wednesday and the Wednesday before', next: 'next Wednesday', does: 'reads a story', did: 'read a story', do: 'read a story', doing: 'reading a story', day: true },
+  plant: { name: 'planting flowers', every: 'Every spring', on: 'In the spring', now: 'It is spring.', of: 'spring', last: 'last spring and the spring before', next: 'next spring', does: 'plants flowers', did: 'planted flowers', do: 'plant flowers' },
+  picnic: { name: 'the picnic', every: 'Every summer', on: 'In the summer', now: 'It is summer.', of: 'summer', last: 'last summer and the summer before', next: 'next summer', does: 'has a picnic', did: 'had a picnic', do: 'have a picnic' },
+  walk: { name: 'the long walk', every: 'Every fall', on: 'In the fall', now: 'It is fall.', of: 'fall', last: 'last fall and the fall before', next: 'next fall', does: 'takes a long walk', did: 'took a long walk', do: 'take a long walk' },
+  candle: { name: 'the candles', every: 'Every winter', on: 'In the winter', now: 'It is winter.', of: 'winter', last: 'last winter and the winter before', next: 'next winter', does: 'lights candles', did: 'lit candles', do: 'light candles' },
+  song: { name: 'the song', every: 'Every night at bedtime', last: 'last night and the night before', next: 'tonight', does: 'sings a song', did: 'sang a song', do: 'sing a song', doing: 'singing a song' },
+};
+// Eight jobs, the tool people use now and the one they used long ago, and what each tool must never stand beside: a phone gives light and
+// a call may bring a ride, a fire gives light, a horse carried letters, and a letter is written too, so those would be fair answers.
+export const QTCB_JOBS = {
+  cold: { now: 'fridge', old: 'ice', does: 'keeps food cold', did: 'kept food cold', long: 'People kept food cold this way long ago.', today: 'We keep food cold this way now.', need: 'The milk must not get warm.', not: [] },
+  cook: { now: 'stove', old: 'fire', does: 'cooks food', did: 'cooked food', long: 'People cooked food this way long ago.', today: 'We cook food this way now.', need: 'The rice is not cooked yet.', not: ['candle'] },
+  wash: { now: 'washer', old: 'tub', does: 'washes clothes', did: 'washed clothes', long: 'People washed clothes this way long ago.', today: 'We wash clothes this way now.', need: 'The shirt has mud on it.', not: [] },
+  light: { now: 'lamp', old: 'candle', does: 'helps us see at night', did: 'gave light at night', long: 'People saw at night this way long ago.', today: 'We see at night this way now.', need: 'It is dark, and Maddox wants to read.', not: ['fire', 'phone'] },
+  far: { now: 'phone', old: 'letter', does: 'lets us talk with someone far away', did: 'took words to someone far away', long: 'People sent words far away like this long ago.', today: 'We talk with someone far away like this now.', need: 'Maddox wants to hear a friend who is far away.', not: ['car', 'horse', 'slate'] },
+  go: { now: 'car', old: 'horse', does: 'takes us across town', did: 'took people to town', long: 'People went to town this way long ago.', today: 'We go to town this way now.', need: 'The library is far across town.', not: ['phone'] },
+  write: { now: 'board', old: 'slate', does: 'lets us write and wipe it clean', did: 'let children write and wipe it clean', long: 'Children wrote at school this way long ago.', today: 'Children write at school this way now.', need: 'The teacher wants to write a word and wipe it away.', not: ['phone', 'letter'] },
+  floor: { now: 'vacuum', old: 'broom', does: 'cleans the floor', did: 'swept the floor', long: 'People cleaned the floor this way long ago.', today: 'We clean the floor this way now.', need: 'There are crumbs all over the rug.', not: [] },
+};
+const QTCB_TOOL = { fridge: 'the fridge', stove: 'the stove', washer: 'the washer', lamp: 'the lamp', phone: 'the phone', car: 'the car', board: 'the whiteboard', vacuum: 'the vacuum', tablet: 'the tablet', ice: 'the block of ice', fire: 'the fire', tub: 'the tub', candle: 'the candle', letter: 'the letter', horse: 'the horse and wagon', slate: 'the slate', broom: 'the broom', pencil: 'the pencil', book: 'the book' };
+// Every picture's name by its token, and the word a line must say when it shows it, where that is not the name itself.
+const QTCB_NAMES = {
+  buy: { ...Object.fromEntries(Object.entries(QTCB_BUY).map(([k, r]) => [k, r.name])), apartment: 'the apartment' }, do: Object.fromEntries(Object.entries(QTCB_DO).map(([k, r]) => [k, r.name])), tool: QTCB_TOOL,
+  paid: Object.fromEntries(['glass', 'meal', 'bread', 'coat', 'shoes', 'house'].map((k) => [k, `${QTCB_BUY[k].name}, with a check mark`])), jar: { some: 'the jar with coins in it', none: 'the empty jar' },
+  fam: { nestor: 'Nestor\'s family', ulla: 'Ulla\'s family', two: 'a mom, a dad and a child', one: 'a dad and his two children', grand: 'a grandma, a grandpa and a child', aunt: 'an aunt and a child' },
+  life: { sleep: 'a child asleep', love: 'a hug', speak: 'two people talking', sign: 'two people talking in sign language', ask: 'Nestor and Ulla talking' },
+};
+const QTCB_HEARD = { 'buy.meal': 'food', 'buy.coat': 'coat|clothing', 'buy.house': 'home|house', 'buy.roof': 'roof', 'buy.heater': 'heater', 'buy.carousel': 'merry-go-round', 'paid.meal': 'food', 'paid.house': 'home', 'jar.some': 'jar', 'jar.none': 'jar is empty', 'do.pancakes': 'pancakes', 'do.soup': 'soup', 'do.game': 'game', 'do.story': 'story', 'do.plant': 'flowers', 'do.walk': 'walk', 'life.sleep': 'sleep', 'life.love': 'love', 'life.speak': 'speak', 'life.sign': 'sign language', 'life.ask': 'Nestor|words', 'tool.ice': 'ice', 'tool.horse': 'horse' };
+const qtcbHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// A token as its two parts, or null for one the screen does not draw.
+export const qtcbRead = (tok) => { const p = String(tok).split('.'); return p.length === 2 && qtcbHas(QTCB_NAMES, p[0]) && qtcbHas(QTCB_NAMES[p[0]], p[1]) ? { kind: p[0], t: p[1] } : null; };
+export const qtcbOf = (c) => { const m = /^hearth:([a-z.]+(?:\+[a-z.]+){0,3})$/.exec(String(c)); return m && m[1].split('+').every(qtcbRead) ? m[1] : null; };
+export const qtcbName = (tok) => { const f = qtcbRead(tok); return f ? QTCB_NAMES[f.kind][f.t] : null; };
+export const qtcbSaid = (c) => { const tok = qtcbOf(c); if (!tok) return null; const xs = tok.split('+').map(qtcbName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qtcbTokens = (v) => { const s = v && typeof v.show === 'string' ? qtcbOf(`hearth:${v.show}`) : null; return s ? s.split('+') : []; };
+export const qtcbHeard = (tok) => { const f = qtcbRead(tok); if (!f) return null; if (qtcbHas(QTCB_HEARD, tok)) return QTCB_HEARD[tok]; if (f.kind === 'fam') return 'famil(?:y|ies)'; return QTCB_NAMES[f.kind][f.t].replace(/^the /, '').replace(/, with a check mark$/, ''); };
+
+// What the banks share: a token as a choice, a name that opens a sentence, and one question made from its parts, its wrong choices each
+// with the name and the reason a child hears after tapping it. A yes or no has one wrong word, so it has one reason.
+const qtcbT = (t) => `hearth:${t}`; const qtcbCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtcbSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qtcbAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes !== undefined ? yesNo(rng) : o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.show ? { kind: 'hearth', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const QTCB_NEEDS = Object.keys(QTCB_BUY).filter((k) => QTCB_BUY[k].need); const QTCB_WANTS = Object.keys(QTCB_BUY).filter((k) => !QTCB_BUY[k].need);
+const qtcbIs = (k) => QTCB_BUY[k].why || 'is fun, and we can live without it.'; const qtcbThe = (k) => qtcbCap(QTCB_BUY[k].name); const qtcbBuy = (k) => [qtcbT(`buy.${k}`), qtcbThe(k), qtcbIs(k)];
+
+// Needs first. A need or a want? One thing, or one worker's job, and two buttons that never change places.
+function qtcbSort(rng) { const need = rng() < 0.5; const k = pick(rng, need ? QTCB_NEEDS : QTCB_WANTS); const say = `${qtcbThe(k)} ${qtcbIs(k)}`;
+  return qtcbAsk(rng, { story: QTCB_BUY[k].this, prompt: 'Is this a need or a want?', show: `buy.${k}`, answer: need ? 'Need' : 'Want', fixed: ['Need', 'Want'], key: `qtcb sort ${k}`, explain: `${need ? 'A need' : 'A want'}. ${say}`, wrong: [need ? ['Want', 'A want', `can wait. ${say}`] : ['Need', 'A need', `comes first. ${say}`]] }); }
+// Which one is a need, and which is a want? One of the asked kind beside two of the other.
+function qtcbWhich(rng) { const need = rng() < 0.5; const [yes, no] = need ? [QTCB_NEEDS, QTCB_WANTS] : [QTCB_WANTS, QTCB_NEEDS]; const a = pick(rng, yes);
+  return qtcbAsk(rng, { prompt: need ? 'Which one is a need?' : 'Which one is a want?', answer: qtcbT(`buy.${a}`), key: `qtcb which ${a}`, explain: `${qtcbThe(a)} ${qtcbIs(a)}`, wrong: qtcbSome(rng, no, 2).map(qtcbBuy) }); }
+// Which one comes first, and which can wait? A small story tells why the family thinks of each, and there is money for one. A want that is
+// here only today still waits, so hurry never tells.
+function qtcbFirst(rng) { const n = pick(rng, QTCB_NEEDS.filter((k) => QTCB_BUY[k].now)); const w = pick(rng, QTCB_WANTS); const first = rng() < 0.5; const [a, b] = first ? [n, w] : [w, n]; const two = shuffle(rng, [QTCB_BUY[n].now, QTCB_BUY[w].now]);
+  return qtcbAsk(rng, { story: `${two.join(' ')} There is money for one thing.`, prompt: first ? 'Which one comes first?' : 'Which one can wait?', answer: qtcbT(`buy.${a}`), key: `qtcb first ${a}`, explain: `${qtcbThe(a)} ${qtcbIs(a)} ${first ? 'Needs come first.' : 'Wants can wait.'}`, wrong: [qtcbBuy(b)] }); }
+// What should they pay for next? Two needs wear a check mark. Of the three choices one is paid for already, one is a want, and one is a
+// need that is still missing.
+const QTCB_KINDS = { water: ['glass'], food: ['meal', 'bread'], clothing: ['coat', 'shoes'], home: ['house'] };
+function qtcbNext(rng) { const [g1, g2, g3] = shuffle(rng, Object.keys(QTCB_KINDS)); const [p1, p2, a] = [g1, g2, g3].map((g) => pick(rng, QTCB_KINDS[g])); const w = pick(rng, QTCB_WANTS); const had = pick(rng, [p1, p2]);
+  return qtcbAsk(rng, { story: 'The check marks show what is paid for.', prompt: 'What should they pay for next?', show: `paid.${p1}+paid.${p2}`, answer: qtcbT(`buy.${a}`), key: `qtcb next ${a}`, explain: `${qtcbThe(a)} ${qtcbIs(a)} That need was still missing.`,
+    wrong: [[qtcbT(`buy.${had}`), qtcbThe(had), `${had === 'shoes' ? 'have' : 'has'} a check mark, so the family paid for ${had === 'shoes' ? 'them' : 'it'} already.`], [qtcbT(`buy.${w}`), qtcbThe(w), 'is a want, and one need is still missing.']] }); }
+// Is it time to buy the kite? Only when every need is paid for and the jar has coins in it, so neither the story nor the jar alone tells.
+const QTCB_LEFT = { glass: 'water', meal: 'food', coat: 'a coat', shoes: 'shoes' };
+function qtcbTime(rng) { const w = pick(rng, ['kite', 'ball', 'toycar', 'puzzle', 'game']); const x = QTCB_BUY[w].name; const time = rng() < 0.5; const buy = rng() < 0.5; const still = pick(rng, Object.keys(QTCB_LEFT));
+  const [paid, jar] = time ? [true, 'some'] : pick(rng, [[true, 'none'], [true, 'none'], [false, 'some'], [false, 'some'], [false, 'none']]); const fact = time ? 'the jar has coins left' : !paid ? `the family still needs ${QTCB_LEFT[still]}` : 'the jar is empty'; const yes = buy === time;
+  return qtcbAsk(rng, { story: paid ? 'All the needs are paid for.' : `The family still needs ${QTCB_LEFT[still]}.`, prompt: buy ? `Is it time to buy ${x}?` : `Does ${x} wait for now?`, show: `jar.${jar}+buy.${w}`, yes, key: `qtcb time ${w} ${time}`, explain: `${yes ? 'Yes' : 'No'}. ${time ? 'The needs are paid for, and the jar has coins left.' : paid ? `The jar is empty, so ${x} waits.` : `Needs come first, and the family still needs ${QTCB_LEFT[still]}.`}`,
+    why: `would mean ${time ? `${x} has to wait` : `it is time to buy ${x}`}, but ${fact}.` }); }
+
+// Families alike and different. Is this a tradition? The same doing is told once or again and again, so the picture never tells.
+const QTCB_KIDS = ['Nestor', 'Ulla'];
+function qtcbAgain(rng) { const k = pick(rng, Object.keys(QTCB_DO)); const r = QTCB_DO[k]; const who = `${pick(rng, QTCB_KIDS)}'s family`; const again = rng() < 0.5; const ask = rng() < 0.6; const yes = ask === again; const v = rng() < 0.5;
+  const story = again ? (v ? `${r.every}, ${who} ${r.does}.` : `${qtcbCap(who)} ${r.did} ${r.last}. They will do it again ${r.next}.`) : v ? `One time, ${who} ${r.did}.` : `${qtcbCap(who)} ${r.did} one day, and they never did it again.`;
+  return qtcbAsk(rng, { story, prompt: ask ? 'Is this a tradition?' : 'Did this happen just one time?', show: `do.${k}`, yes, key: `qtcb again ${k} ${again}`, explain: `${yes ? 'Yes' : 'No'}. ${again ? 'The family does it again and again, so it is a tradition.' : 'It happened just one time, and a tradition happens again and again.'}`,
+    why: ask ? (again ? 'would mean it is not a tradition, but they do it again and again.' : 'would mean it is a tradition, but it did not happen again.') : again ? 'would mean it happened just one time, but they do it again and again.' : 'would mean it happened more than one time, but they never did it again.' }); }
+// Alike or different? Two families told one after the other: each row says one family's way, both families' way, and a short form.
+const QTCB_WAYS = { talk: [['speaks Spanish at home', 'speak Spanish at home'], ['speaks English at home', 'speak English at home'], ['speaks Vietnamese at home', 'speak Vietnamese at home'], ['speaks Arabic at home', 'speak Arabic at home'], ['talks in sign language', 'talk in sign language']],
+  live: [['lives in an apartment', 'live in an apartment'], ['lives in a house', 'live in a house'], ['lives in a mobile home', 'live in a mobile home']], many: [['has one child', 'have one child'], ['has four children', 'have four children']], eat: [['makes soup on Sunday', 'make soup on Sunday'], ['makes pancakes on Sunday', 'make pancakes on Sunday']],
+  need: [['needs sleep every night', 'need sleep every night']], need2: [['needs food every day', 'need food every day']], need3: [['needs people who love them', 'need people who love them']] };
+function qtcbAlike(rng) { const same = rng() < 0.5; const way = pick(rng, Object.keys(QTCB_WAYS).filter((w) => same || QTCB_WAYS[w].length > 1)); const [a, b] = same ? Array(2).fill(pick(rng, QTCB_WAYS[way])) : qtcbSome(rng, QTCB_WAYS[way], 2);
+  return qtcbAsk(rng, { story: `One family ${a[0]}. The other family ${b[0]}.`, prompt: 'Are they alike in this way, or different?', show: 'fam.nestor+fam.ulla', answer: same ? 'Alike' : 'Different', fixed: ['Alike', 'Different'], key: `qtcb alike ${way} ${same}`, explain: same ? `Alike. Both families ${a[1]}.` : `Different. One family ${a[0]}, and the other ${b[0]}.`,
+    wrong: [same ? ['Different', 'Different', `would mean they do not match, but both families ${a[1]}.`] : ['Alike', 'Alike', `would mean they match, but one ${a[0]}, and one ${b[0]}.`]] }); }
+// What is the same for both families, and what is different? A day, a thing to do and a person who comes, and only one of the three is
+// what the question asks for.
+const QTCB_PARTS = ['The day', 'What they do', 'Who comes'];
+function qtcbBoth(rng) { const same = rng() < 0.5; const odd = pick(rng, QTCB_PARTS); const match = (p) => (p === odd) === same; const two = (xs, p) => (match(p) ? Array(2).fill(pick(rng, xs)) : qtcbSome(rng, xs, 2));
+  const day = two(['Sunday', 'Monday', 'Tuesday', 'Thursday'], 'The day'); const did = two(['pancakes', 'soup', 'game', 'story', 'song'], 'What they do'); const who = two(['a grandma', 'an uncle', 'a cousin', 'an aunt', 'a grandpa'], 'Who comes'); const kids = shuffle(rng, QTCB_KIDS);
+  const say = { 'The day': day, 'What they do': did.map((k) => QTCB_DO[k].doing), 'Who comes': who };
+  return qtcbAsk(rng, { story: kids.map((n, i) => `On ${day[i]}, ${n}'s family ${QTCB_DO[did[i]].does} with ${who[i]}.`).join(' '), prompt: same ? 'What is the same for both families?' : 'What is different for the two families?', show: `do.${did[0]}+do.${did[1]}`, answer: odd, key: `qtcb both ${odd} ${same}`,
+    explain: same ? `${odd} is the same. It is ${say[odd][0]} for both families.` : `${odd} is different. It is ${say[odd][0]} for one family and ${say[odd][1]} for the other.`, wrong: QTCB_PARTS.filter((p) => p !== odd).map((p) => [p, p, same ? `is ${say[p][0]} for one family and ${say[p][1]} for the other.` : `is ${say[p][0]} for both families.`]) }); }
+// What will they do now? Two traditions and their two times, and then the time it is. The third picture is of something the story never told.
+function qtcbWhen(rng) { const days = rng() < 0.5; const pool = Object.keys(QTCB_DO).filter((k) => QTCB_DO[k].now && !!QTCB_DO[k].day === days); const off = Object.keys(QTCB_DO).filter((k) => QTCB_DO[k].now && !!QTCB_DO[k].day !== days); const [a, b] = qtcbSome(rng, pool, 2); const c = pick(rng, off); const R = QTCB_DO; const who = pick(rng, QTCB_KIDS); const [x, y] = shuffle(rng, [a, b]);
+  return qtcbAsk(rng, { story: `${R[x].on}, ${who}'s family ${R[x].does}. ${R[y].on}, they ${R[y].do}. ${R[a].now}`, prompt: 'What will they do now?', answer: qtcbT(`do.${a}`), key: `qtcb when ${a}`, explain: `They will ${R[a].do}, because ${R[a].now.replace(/^It/, 'it')}`,
+    wrong: [[qtcbT(`do.${b}`), qtcbCap(R[b].name), `${/s$/.test(R[b].name) && b !== 'plant' ? 'are' : 'is'} for ${R[b].of}, and this is ${R[a].of}.`], [qtcbT(`do.${c}`), qtcbCap(R[c].name), `${/s$/.test(R[c].name) && c !== 'plant' ? 'are' : 'is'} not in this story, so listen again.`]] }); }
+// Which words are kind, and which could hurt a friend? Four of each, met in front of a friend's new way of doing things.
+const QTCB_KIND = [['May I try it with you?', 'Asking to try it', 'shows you want to learn about it.'], ['Tell me about it!', 'Asking to hear more', 'shows you care about a friend.'], ['Our family does it another way.', 'Saying you do it another way', 'is true, and it puts nobody down.'], ['What do you like best about it?', 'Asking what a friend likes', 'lets a friend share something happy.']];
+const QTCB_HURT = [['That is silly.', 'Calling it silly', 'could make a friend feel sad.'], ['Our way is better.', 'Saying our way is better', 'puts a friend\'s family down.'], ['You are doing it wrong.', 'Saying it is wrong', 'is not true, since each family has its own way.'], ['Nobody does that.', 'Saying nobody does that', 'is not true, since your friend\'s family does it.']];
+const QTCB_MEET = ['Nestor eats a new soup at Ulla\'s home.', 'Ulla hears Nestor\'s family sing a song she does not know.', 'Ulla\'s family lights candles, and Nestor\'s family does not.', 'Nestor\'s family plays a game Ulla has never seen.'];
+function qtcbKind(rng) { const kind = rng() < 0.5; const [yes, no] = kind ? [QTCB_KIND, QTCB_HURT] : [QTCB_HURT, QTCB_KIND]; const a = pick(rng, yes);
+  return qtcbAsk(rng, { story: pick(rng, QTCB_MEET), prompt: kind ? 'Which words are kind?' : 'Which words could hurt a friend?', show: 'life.ask', answer: a[0], key: `qtcb kind ${a[0]}`, explain: `${a[1]} ${a[2]}`, wrong: qtcbSome(rng, no, 2) }); }
+
+// Technology at home and school. Which one does this job? Asked by the job, or by what went wrong.
+const qtcbTool = (t) => qtcbCap(QTCB_TOOL[t]); const qtcbJobOf = (side, t) => Object.values(QTCB_JOBS).find((r) => r[side] === t);
+const qtcbFoils = (rng, side, r, n) => qtcbSome(rng, Object.values(QTCB_JOBS).map((x) => x[side]).filter((t) => t !== r[side] && !r.not.includes(t)), n);
+function qtcbJob(rng) { const j = pick(rng, Object.keys(QTCB_JOBS)); const r = QTCB_JOBS[j]; const straight = rng() < 0.5;
+  return qtcbAsk(rng, { story: straight ? null : r.need, prompt: straight ? `Which one ${r.does}?` : 'Which one helps?', answer: qtcbT(`tool.${r.now}`), key: `qtcb job ${j}`, explain: `${qtcbTool(r.now)} ${r.does}.`, wrong: qtcbFoils(rng, 'now', r, 2).map((t) => [qtcbT(`tool.${t}`), qtcbTool(t), `${qtcbJobOf('now', t).does}, and that is another job.`]) }); }
+// The same job, long ago and now. One tool is shown, and the child finds the other one that did or does its job.
+function qtcbThen(rng) { const j = pick(rng, Object.keys(QTCB_JOBS)); const r = QTCB_JOBS[j]; const back = rng() < 0.5; const [from, to] = back ? ['now', 'old'] : ['old', 'now']; const tells = back ? 'did' : 'does';
+  return qtcbAsk(rng, { story: back ? r.today : r.long, prompt: back ? 'What did people use for this job long ago?' : 'What does the same job now?', show: `tool.${r[from]}`, answer: qtcbT(`tool.${r[to]}`), key: `qtcb then ${j}`, explain: `${qtcbTool(r[to])} ${r[tells]}. The job is the same, and the tool changed.`,
+    wrong: qtcbFoils(rng, to, r, 2).map((t) => [qtcbT(`tool.${t}`), qtcbTool(t), `${qtcbJobOf(to, t)[tells]}, and that is another job.`]) }); }
+// Which way takes longer, and which is faster? Four jobs where the difference is plain, each tool with its own reason.
+const QTCB_SPEED = { wash: { says: ['There is a pile of dirty clothes.', 'Every shirt has mud on it.'], old: 'means scrubbing each shirt by hand.', now: 'spins by itself, so the job is done sooner.' }, far: { says: ['Maddox has news for a friend far away.', 'A friend far away has a birthday today.'], old: 'travels for days before it gets there.', now: 'lets a friend hear you right away.' },
+  go: { says: ['The family wants to go to the next town.', 'The family has a long way to go.'], old: 'goes slowly, so the trip takes much more time.', now: 'goes much faster than a horse can walk.' }, cook: { says: ['It is time to cook the rice.', 'Everyone is hungry for hot soup.'], old: 'has to be built before anyone can cook.', now: 'gets hot soon, with no fire to build.' } };
+function qtcbLonger(rng) { const j = pick(rng, Object.keys(QTCB_SPEED)); const s = QTCB_SPEED[j]; const slow = rng() < 0.5; const [a, b] = slow ? ['old', 'now'] : ['now', 'old']; const t = QTCB_JOBS[j];
+  return qtcbAsk(rng, { story: pick(rng, s.says), prompt: slow ? 'Which way takes longer?' : 'Which way is faster?', answer: qtcbT(`tool.${t[a]}`), key: `qtcb longer ${j} ${slow}`, explain: `${qtcbTool(t[a])} ${s[a]}`, wrong: [[qtcbT(`tool.${t[b]}`), qtcbTool(t[b]), s[b]]] }); }
+// The power is out. What stops, and what still works? The ones that plug in are drawn with their cords.
+const QTCB_CORD = ['fridge', 'washer', 'lamp', 'vacuum']; const QTCB_FREE = ['broom', 'pencil', 'book', 'tub', 'slate'];
+function qtcbPower(rng) { const works = rng() < 0.5; const [yes, no] = works ? [QTCB_FREE, QTCB_CORD] : [QTCB_CORD, QTCB_FREE]; const a = pick(rng, yes); const why = (t) => (QTCB_CORD.includes(t) ? 'plugs into the wall, so it needs power.' : 'has no cord, so it needs no power.');
+  return qtcbAsk(rng, { story: pick(rng, ['A storm came, and the power is out.', 'The lights went out all over town.']), prompt: works ? 'Which one still works?' : 'Which one stops working?', answer: qtcbT(`tool.${a}`), key: `qtcb power ${a}`, explain: `${qtcbTool(a)} ${why(a)}`, wrong: qtcbSome(rng, no, 2).map((t) => [qtcbT(`tool.${t}`), qtcbTool(t), why(t)]) }); }
+// Is the tablet doing a job here, or is it time to put it away? A tool is for a job, so when the job is done the screen goes off.
+const QTCB_SCREEN = [['Maddox talks to Great-Grandma on the tablet.', 'it helps them talk', 'The call is over, and the tablet is still on.', 'the call is over'], ['The tablet shows Dad and Maddox how to fold a paper boat.', 'it shows them how to fold', 'The paper boat is all folded. The tablet is still on.', 'the boat is all folded'], ['Maddox does a reading lesson on the tablet.', 'it is teaching him to read', 'The reading lesson is over. Nobody turned the tablet off.', 'the lesson is over'], ['Mom looks at a map on the tablet to find the park.', 'it is showing the way', 'The family is at the park, and the map is still on the tablet.', 'they found the park']];
+function qtcbScreen(rng) { const r = pick(rng, QTCB_SCREEN); const busy = rng() < 0.5; const ask = rng() < 0.5; const yes = ask === busy; const fact = busy ? r[1] : r[3];
+  return qtcbAsk(rng, { story: busy ? r[0] : r[2], prompt: ask ? 'Is the tablet doing a job here?' : 'Is it time to put the tablet away?', show: 'tool.tablet', yes, key: `qtcb screen ${QTCB_SCREEN.indexOf(r)} ${busy}`, explain: `${yes ? 'Yes' : 'No'}. ${busy ? 'The tablet has a job right now' : 'The job is done'}, because ${fact}.`,
+    why: busy ? `would mean the tablet has no job, but ${fact}.` : `would mean the tablet still has a job, but ${fact}.` }); }
+Object.assign(GENERATORS, {
+  'ck-need-sort': (rng) => qtcbSort(rng), 'ck-need-which': (rng) => qtcbWhich(rng), 'ck-need-first': (rng) => qtcbFirst(rng), 'ck-need-next': (rng) => qtcbNext(rng), 'ck-need-time': (rng) => qtcbTime(rng),
+  'ck-fam-again': (rng) => qtcbAgain(rng), 'ck-fam-alike': (rng) => qtcbAlike(rng), 'ck-fam-both': (rng) => qtcbBoth(rng), 'ck-fam-when': (rng) => qtcbWhen(rng), 'ck-fam-kind': (rng) => qtcbKind(rng),
+  'ck-tech-job': (rng) => qtcbJob(rng), 'ck-tech-then': (rng) => qtcbThen(rng), 'ck-tech-longer': (rng) => qtcbLonger(rng), 'ck-tech-power': (rng) => qtcbPower(rng), 'ck-tech-screen': (rng) => qtcbScreen(rng),
+});
 
 // Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 export function describeChoice(choice, q = null) {
@@ -64707,6 +64833,8 @@ export function describeChoice(choice, q = null) {
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
+  // A thing a family buys, a family, a tradition or a tool of now or long ago (pass QT, engineer CB), said as its lines say it (qtcbSaid).
+  const hearthSaid = qtcbSaid(raw); if (hearthSaid) return hearthSaid;
   // A plant with a part in color, a page of a plant diary, or an animal with a ring around a part (pass QR, engineer S5), as its lesson says it.
   const bioSaid = qrs5Said(raw); if (bioSaid) return bioSaid;
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our

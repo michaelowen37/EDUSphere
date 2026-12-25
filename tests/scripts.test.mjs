@@ -164,12 +164,12 @@ const PICTURE_NAMES = {
   needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
   // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1): a line names every one its picture shows.
   earth: { every: true, unnamed: (h, said) => L.oo6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo6Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo6Name(t)) },
-  // Places outdoors, things and bins (pass OO, engineer EB2: Care for the outdoors and Use it again): a line names every picture it shows, by
-  // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
-  // test's truth judge reads (oo7tLesson).
   // Helpers, portions, emergencies, belts, bubbles, places, tools and medicines (pass QS, engineer H3: kindergarten Health's seven lessons on
   // staying safe and well): a line names every picture it shows, by the word that tells it (qsh3Heard).
   guard: { every: true, unnamed: (h, said) => L.qsh3Tokens(h).filter((t) => !L.qsh3Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qsh3Name(t)) },
+  // Places outdoors, things and bins (pass OO, engineer EB2: Care for the outdoors and Use it again): a line names every picture it shows, by
+  // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
+  // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
   // What a family buys, families and what they do, and tools of now and long ago (pass QT, engineer CB): a line names every picture it shows,
   // by the word that tells it (qtcbHeard).
@@ -187,10 +187,14 @@ const PICTURE_NAMES = {
   // instruments): a line names every picture it shows, by the word that tells it (qtsaHeard). The grown-up of a lesson's last line is the
   // child's own, and is named there as your grown-up.
   studio: { every: true, unnamed: (h, said) => L.qtsaTokens(h).filter((t) => !L.qtsaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtsaName(t)) },
+  // Rules, helpers who serve and votes (pass QT, engineer CA: Rules at home, at school and in town to We vote): a line names every picture it
+  // shows, by the word or two that tell it (qtcaHeard).
+  serve: { every: true, unnamed: (h, said) => L.qtcaTokens(h).filter((t) => !L.qtcaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtcaName(t)) },
+  // Senses, shapes in the dark, faces, friends, reasons and shares (pass QT, engineer PS: My brain and my senses to Fair shares): a line names
+  // every picture it shows, by the word or two that tell it (qtpsHeard).
+  mind: { every: true, unnamed: (h, said) => L.qtpsTokens(h).filter((t) => !L.qtpsHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtpsName(t)) },
   // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line
   // names every picture it shows, by the word or two that tell it (qrs4Heard).
-  serve: { every: true, unnamed: (h, said) => L.qtcaTokens(h).filter((t) => !L.qtcaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtcaName(t)) },
-  mind: { every: true, unnamed: (h, said) => L.qtpsTokens(h).filter((t) => !L.qtpsHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtpsName(t)) },
   world: { every: true, unnamed: (h, said) => L.qrs4Tokens(h).filter((t) => !L.qrs4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qrs4Name(t)) },
   // Plant parts, plant diaries and animal parts (pass QR, engineer S5: Find the parts of a plant to A plant's life, page by page): a line names
   // every picture it shows, by the words that tell it (qrs5Heard).

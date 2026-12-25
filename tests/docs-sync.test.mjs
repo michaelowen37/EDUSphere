@@ -45,7 +45,9 @@ const OH_CLAUDE = { manual: "CLAUDE.md lines as pass OG left them, before pass O
 const ohBlock = (histText, which) => { const o = `<!-- ${OH_CLAUDE[which]}: begin -->\n`; const ia = histText.indexOf(o); const ib = histText.indexOf(`\n<!-- ${OH_CLAUDE[which]}: end -->`); return ia >= 0 && ib > ia ? histText.slice(ia + o.length, ib) : ''; };
 const OH_TIMES = [["`./check.sh`, which takes about four hours,", "`./check.sh`, which takes about three hours,"],
   ["about four hours (245 minutes in pass OF's run)", "about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run)"],
-  ["it takes about four hours (245 minutes in pass OF's run and 254 in pass OG's;", "it takes about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run;"]];
+  ["it takes about four hours (245 minutes in pass OF's run and 254 in pass OG's;", "it takes about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run;"],
+  // Since pass QR a pass's run is started in lanes (tools/check-lanes.mjs); the older checks read part two's start command without them.
+  ["./check.sh --lanes 3 > /tmp/check.log", "./check.sh > /tmp/check.log"]];
 const asOGTimes = (text) => OH_TIMES.reduce((s, [now, was]) => s.split(now).join(was), text);
 // Since pass OL (Mikey's answer to Q158, "Q158 - A": in build mode check.sh runs once, whole, at a pass's end, with the ten-minute
 // pre-check after the first build) two of those time lines, CLAUDE.md's reading order and Commands lines, say when check.sh runs in
@@ -1460,7 +1462,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     && auditMoved.includes("Changed in pass NQ, at Mikey's word (his answers to Q112 to Q116), each saying so,") && auditMoved.includes("Corrected in pass NQ, under Mikey's answer to Q85, each saying so,")
     && /^- The read-along, sentence by sentence \(pass NO, /.test(line) && auditMoved.includes("Changed in pass NQ, under Mikey's standing word of pass NG on CLAUDE.md: part three's read-along line")
     && part3.includes('the reason after a wrong tap wears no faint and no mark on its clay strip, where none could be seen (since pass NQ, Mikey\'s answer to Q112, "Q112 - C"), the green strip keeping its faint') && plants.every(Boolean)
-    && /^- Running check\.sh \(2026-09-28\): [^\n]*setsid nohup bash -c '\.\/check\.sh > /.test(runLine) && part2.includes("setsid nohup bash -c 'CHECK_TIMES_FILE=<the project>/docs/CHECK-TIMES.md ./check.sh > /tmp/check.log 2>&1;")
+    && /^- Running check\.sh \(2026-09-28\): [^\n]*setsid nohup bash -c '\.\/check\.sh > /.test(runLine) && asOGTimes(part2).includes("setsid nohup bash -c 'CHECK_TIMES_FILE=<the project>/docs/CHECK-TIMES.md ./check.sh > /tmp/check.log 2>&1;")
     && asOGTimes(part2).includes("- Running check.sh (2026-09-28): it takes about three hours (187 minutes in pass NP's final run and 191 in pass NQ's mid-pass run;") && part2.includes("names the project's step-times file, or records no step times; EARMARKS L20)")
     && auditMoved.includes("and part two's line Running check.sh (2026-09-28) starts check.sh with CHECK_TIMES_FILE naming the project's step-times file, docs/CHECK-TIMES.md")
     && mdLines.split('\n').filter(Boolean).length === 4 && mdLines.startsWith('Then `src/logic.mjs`, then `src/ui.jsx`, then the tests.') && mdLines.includes('\n- Backups (2026-09-20): `autoBackup(reason)` runs on sign-out, first sign-in of the day and course finish,')

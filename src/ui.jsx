@@ -6953,8 +6953,8 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
       return (
         <p style={{ fontSize: lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: 6, margin: '6px 0', textAlign: 'center', color: B.green }}>
           {words.map((w, wi) => {
-            const at = visual.highlight === 'first' ? 0 : w.toLowerCase().lastIndexOf(visual.highlight.toLowerCase());
-            const len = visual.highlight === 'first' ? 1 : visual.highlight.length;
+            const at = visual.highlight === 'first' ? 0 : visual.highlight === 'last' ? w.length - 1 : w.toLowerCase().lastIndexOf(visual.highlight.toLowerCase());
+            const len = visual.highlight === 'first' || visual.highlight === 'last' ? 1 : visual.highlight.length;
             const before = at >= 0 ? w.slice(0, at) : w; const hot = at >= 0 ? w.slice(at, at + len) : ''; const after = at >= 0 ? w.slice(at + len) : '';
             return (
               <span key={`${animKey}-${wi}`} style={{ display: 'inline-block', marginRight: wi < words.length - 1 ? 18 : 0 }}>

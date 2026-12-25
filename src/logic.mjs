@@ -1918,6 +1918,8 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   'rsl-letter', 'rsl-finish', 'rsl-left',
   // Vowel sounds' missing vowel, and its yes or no, which hides its letter.
   'vk-finish', 'vk-middle',
+  // Since pass QR (L3) kindergarten's Ending sounds' last letter, which with no voice prints its word above the letters.
+  'sk-last-sound',
   ...GROWN_UP_CARD_OTHER]);
 // The letters questions waiting on Mikey's word. Pass NG's eight letter-name kinds waited here on Q96 until his answer in pass NH
 // ("Q96 - A") moved them to the card's list; the rules test holds every letters bank of a read-aloud course to the card's list or this
@@ -5142,24 +5144,35 @@ function LETTER_MODULES() { return [
     id: 'beginning-sounds',
     order: 12,
     title: 'Beginning sounds',
-    tagline: 'Which picture starts with it?',
+    tagline: 'Words that start the same way',
     requires: ['letter-sounds'],
     lesson: {
-      paragraphs: ['Every word starts with a sound, and that sound usually tells you its first letter. Bear starts with buh, so bear starts with B.', 'Say the picture\'s name slowly and listen to the start. Fish and frog both start with fff, so both start with F.'],
-      keyIdea: 'Say the name. Hear the first sound. Match it to the letter.',
-      example: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'cat' }, caption: 'Bear starts with B. Cat starts with C.' },
+      // Rebuilt in pass QR (reader KRA's design, engineer L3): words that start the same way, by ear, as K.2A.ii says. The letters left it, since
+      // the letter sounds lessons before it hold them. The step up from pre-K 4 is the group (which one joins it, which of four does not fit,
+      // what sound it shares) and the whole sentence that starts one way, which one changed word breaks and the right next word keeps going.
+      paragraphs: ['Words that start the same way make a group. Sun, sock and soap all start with sss, so they go together. Duck starts with duh, so it does not fit with them.', 'A whole sentence can start one way too. In big bears bounce balls, every word starts with buh. Change balls to toys, and just one word starts another way, so listen to every word.'],
+      keyIdea: 'Say each word slowly, and listen to how it starts. Words that start with the same sound go together.',
+      example: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'bee' }, caption: 'Bear and bee both start with buh.' },
       script: [
-        { say: 'Say a picture\'s name slowly and listen to the first sound. Bear and bee both start with buh, so they start with B.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'bee' } } },
-        { say: 'Cat starts with C, and fox starts with F.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'pic', name: 'fox' } } },
-        { say: 'Fish and frog both start with fff, so they start with F too.', show: { kind: 'pair', a: { kind: 'pic', name: 'fish' }, b: { kind: 'pic', name: 'frog' } } },
-        { say: 'Duck starts with D. Say it slowly, and you hear duh at the start.', show: { kind: 'pic', name: 'duck' } },
-        { say: 'Rabbit starts with R, and snail starts with S.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'snail' } } },
-        { say: 'Turtle starts with T. Whale starts with W.', show: { kind: 'pair', a: { kind: 'pic', name: 'turtle' }, b: { kind: 'pic', name: 'whale' } } },
-        { say: 'When you hear a letter, think of its sound. Then find the picture whose name starts with that sound.', show: null },
+        { say: 'Say bear, bee and ball slowly, and listen to how each one starts. All three start with buh, and so do bus, bed and book.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'bear' }, { kind: 'pic', name: 'bee' }, { kind: 'icon', name: 'ball' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'book' }] } } },
+        { say: 'Words that start the same way make a group. Fish, fox, fan and feather are a group, because they all start with fff.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'fish' }, { kind: 'pic', name: 'fox' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'fan' }, { kind: 'icon', name: 'feather' }] } } },
+        { say: 'Listen. Sun. Sock. They start the same way. Which one starts the same way too? Pie, soap, or net? Soap does, because soap starts with sss, like sun and sock.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'sock' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pie' }, { kind: 'icon', name: 'soap' }, { kind: 'icon', name: 'net' }] } } },
+        { say: 'Now listen for the one that does not fit. Moon, map, duck, milk. Three start the same way. Which one starts differently? Duck does, because duck starts with duh, and the other three start with mmm.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'map' }] }, b: { kind: 'row', items: [{ kind: 'pic', name: 'duck' }, { kind: 'icon', name: 'milk' }] } } },
+        { say: 'Your turn. Listen. Cat, cup, cake, hen. Three start the same way. Which one starts differently?', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'cup' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'hen' }] } }, voices: [['Which one starts differently?', 'ask', 'turn']] },
+        { say: 'It is the hen. Hen starts with huh, and cat, cup and cake start with cuh, and so do coat and key.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'cake' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'key' }, { kind: 'icon', name: 'hen' }] } } },
+        { say: 'Now find the sound a group shares. Dog, duck, door. What sound starts all three words? Say them slowly, and you hear it. All three start with duh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'pic', name: 'duck' }, { kind: 'icon', name: 'door' }] } },
+        { say: 'Your turn. Turtle, table, tie. Say them slowly. What sound starts all three words?', show: { kind: 'row', items: [{ kind: 'pic', name: 'turtle' }, { kind: 'icon', name: 'table' }, { kind: 'icon', name: 'tie' }] }, voices: [['What sound starts all three words?', 'ask', 'turn']] },
+        { say: 'Did you say tuh? Turtle, table and tie all start with tuh. Net, nest and nail are a group too, and they start with nnn.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'turtle' }, { kind: 'icon', name: 'table' }, { kind: 'icon', name: 'tie' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'net' }, { kind: 'icon', name: 'nest' }, { kind: 'icon', name: 'nail' }] } } },
+        { say: 'A whole sentence can start one way. Listen. Big bears bounce balls. Do all the words start the same way? Yes. Every word starts with buh!', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'icon', name: 'ball' } } },
+        { say: 'Just one word can change it. Listen. Big bears bounce toys. Do all the words start the same way? No, because toys starts with tuh, so listen to every word.', show: { kind: 'pic', name: 'bear' } },
+        { say: 'You can keep a line going. Listen to this one. Pig\'s perfect, pink. Which word comes next, so every word starts the same way? Pencil does. Pig\'s perfect, pink pencil! Pie works too, because pig, pencil and pie all start with puh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'pie' }] } },
+        { say: 'Your turn. Listen to this line. Hen\'s huge, heavy. Which word comes next, so every word starts the same way, hat or map?', show: { kind: 'row', items: [{ kind: 'icon', name: 'hen' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'map' }] }, voices: [['Which word comes next, so every word starts the same way, hat or map?', 'ask', 'turn']] },
+        { say: 'Hat comes next. Hen\'s huge, heavy hat! House and heart fit too, because they start with huh.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'hen' }, { kind: 'icon', name: 'hat' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'house' }, { kind: 'icon', name: 'heart' }] } } },
+        { say: 'Say each word slowly, and listen to how it starts. Then try this with a grown-up. Start with funny fox, and make a silly sentence where every word starts with fff.', show: { kind: 'pic', name: 'fox' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2B.i (identifying and matching the common sounds that letters represent) and K.2A.ii (recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound) and CCSS RF.K.3.a.'],
-    generators: ['sk-first-sound', 'sk-first-sound', 'sk-first-sound', 'sk-first-sound', 'sk-first-sound'],
+    sources: ['Aligned with Texas TEKS K.2A.ii (19 TAC §110.2, Adopted 2017: recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds in three-phoneme words; this lesson teaches hearing the first sound that a group of words shares, and leaves out the middle and last sounds and the child saying the sounds).'],
+    generators: ['sk-same-start', 'sk-odd-start', 'sk-what-sound', 'sk-sentence', 'sk-next-word'],
   },
   {
     id: 'ending-sounds',
@@ -5168,20 +5181,32 @@ function LETTER_MODULES() { return [
     tagline: 'The sound at the end',
     requires: ['beginning-sounds'],
     lesson: {
-      paragraphs: ['Words end with a sound too. Say cat slowly and listen to the very end. The last sound is tuh, so cat ends with T.', 'Bus ends with sss, sun and fan end with nnn, dog ends with guh, cup ends with puh, and bed ends with duh. The first sound starts a word, and the last sound ends it.'],
-      keyIdea: 'Say it slowly. The last sound you hear is the ending sound.',
-      example: { kind: 'letters', text: 'cat', highlight: 't', caption: 'Cat ends with T.' },
+      // Rebuilt in pass QR (reader KRA's design, engineer L3). The step up from pre-K 4, whose words are taken apart sound by sound, is the last
+      // sound and its letter over eight sounds, the place of a sound (nnn starts net and ends hen), and words that end the same way and do not
+      // rhyme (cup and map), so the ear has to find the last sound itself and never the rhyme.
+      paragraphs: ['Words end with a sound too. Say cat slowly, and listen to the very end. The last sound is tuh, and T makes that sound, so cat ends with T.', 'The same sound can start one word and end another. Net starts with nnn, and hen ends with nnn. Words can also end the same way and not rhyme, like cup and map, which both end with puh.'],
+      keyIdea: 'Say the word slowly. The last sound you hear is the ending sound.',
+      example: { kind: 'letters', text: 'cat', highlight: 'last', caption: 'Cat ends with T.' },
       script: [
-        { say: 'Words end with a sound too. Say cat slowly and listen to the very end. The last sound is tuh, so cat ends with T.', show: { kind: 'letters', text: 'cat', highlight: 't' } },
-        { say: 'Bus ends with sss, a hiss like a snake, so bus ends with S.', show: { kind: 'letters', text: 'bus', highlight: 's' } },
-        { say: 'Sun and fan both end with nnn, so they both end with N.', show: { kind: 'letters', text: 'sun fan' } },
-        { say: 'Dog ends with guh, the sound G makes, and cup ends with puh, the sound P makes.', show: { kind: 'letters', text: 'dog cup' } },
-        { say: 'Bed ends with duh, the sound D makes, and hat ends with tuh, just like cat.', show: { kind: 'letters', text: 'bed hat' } },
-        { say: 'The first sound starts a word, and the last sound ends it. Say a word slowly, like cat, to hear both.', show: { kind: 'letters', text: 'cat' } },
+        { say: 'Words end with a sound too. Say cat slowly, and listen to the very end. The last sound is tuh, and T makes that sound, so cat ends with T.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'cat', highlight: 'last' }, b: { kind: 'pic', name: 'cat' } } },
+        { say: 'Bus ends with sss, the sound S makes. Sun ends with nnn, the sound N makes.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'bus sun', highlight: 'last' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'sun' }] } } },
+        { say: 'Dog ends with guh, the sound G makes. Cup ends with puh, the sound P makes.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'dog cup', highlight: 'last' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'cup' }] } } },
+        { say: 'Bed ends with duh, the sound D makes. Ball ends with lll, the sound L makes.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'bed ball', highlight: 'last' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'ball' }] } } },
+        { say: 'Book ends with cuh, the sound K makes. Duck and milk end with cuh too.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'book duck milk', highlight: 'last' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'book' }, { kind: 'pic', name: 'duck' }, { kind: 'icon', name: 'milk' }] } } },
+        { say: 'Your turn. This is a pig. Say pig slowly. What sound does pig end with?', show: { kind: 'icon', name: 'pig' }, voices: [['What sound does pig end with?', 'ask', 'turn']] },
+        { say: 'Did you say guh? Pig ends with guh. Which letter makes the last sound in pig? G does.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'pig', highlight: 'last' }, b: { kind: 'icon', name: 'pig' } } },
+        { say: 'The same sound can start one word and end another. Net starts with nnn, and hen ends with nnn, so listen for the place.', show: { kind: 'pair', a: { kind: 'icon', name: 'net' }, b: { kind: 'icon', name: 'hen' } } },
+        { say: 'Does net end with nnn? No. Nnn is at the start of net, and tuh is at the end.', show: { kind: 'icon', name: 'net' } },
+        { say: 'Words can end the same way and not rhyme. Listen. Cup. Which one ends the same way as cup? Map, cat, or bird? Cat only starts like cup. Map does it, because map ends with puh, just like cup.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cup' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'map' }, { kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'bird' }] } } },
+        { say: 'Now listen to three. Boat, hat, book. Two end the same way. Which one ends differently? Book does. It starts like boat, but it ends with cuh, and boat and hat end with tuh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'book' }] } },
+        { say: 'Your turn. Listen. Bird, hill, cloud. Two end the same way. Which one ends differently?', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'hill' }, { kind: 'icon', name: 'cloud' }] }, voices: [['Which one ends differently?', 'ask', 'turn']] },
+        { say: 'It is the hill. Hill ends with lll, and bird and cloud end with duh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'cloud' }, { kind: 'icon', name: 'hill' }] } },
+        { say: 'The first sound starts a word, and the last sound ends it. Say sock slowly, and hear sss at the start and cuh at the end.', show: { kind: 'icon', name: 'sock' } },
+        { say: 'Now play with a grown-up. Take turns saying a word slowly, like moon, soap or house, and tell its very last sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'soap' }, { kind: 'icon', name: 'house' }] } },
       ],
     },
-    sources: ['Aligned with TEKS K.2A.x in part (segmenting spoken one-syllable words into individual phonemes; this lesson teaches hearing the last sound of a spoken one-syllable word, and leaves out the word\'s other sounds and saying its sounds one by one) and CCSS RF.K.2.d.'],
-    generators: ['sk-last-sound', 'sk-last-sound', 'sk-last-sound', 'sk-last-sound', 'sk-last-sound'],
+    sources: ['Aligned with Texas TEKS K.2A.x in part (19 TAC §110.2, Adopted 2017: segmenting spoken one-syllable words into individual phonemes; this lesson teaches hearing the last sound of a spoken one-syllable word, and leaves out the word\'s other sounds and the child saying its sounds one by one), K.2B.i in part (identifying and matching the common sounds that letters represent; this lesson matches eight last sounds to their letters, D, G, K, L, N, P, S and T, and leaves out the other letters) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds in three-phoneme words; this lesson teaches hearing the final sound and telling it from the first, and leaves out the middle sound and the child saying the sounds).'],
+    generators: ['sk-last-sound', 'sk-last-heard', 'sk-same-end', 'sk-ends-with', 'sk-odd-end'],
   },
   {
     id: 'rhymes',
@@ -30708,23 +30733,6 @@ Object.assign(GENERATORS, {
       explain: `${capFirst(want[1])} came ${word}. That is the ${want[0]}.`, visual: null, explainVisual: { kind: 'pic', name: want[0] },
       whyNot: p3WhyNot(choices, `pic:${want[0]}`, (t) => { const x = three.find((y) => `pic:${y[0]}` === t); const place = x === a ? 'first' : x === b ? 'second' : 'last'; return { name: `The ${x[0]}`, why: `says ${x[1]}, and ${x[1]} came ${place}, not ${word}.` }; }),
       alsoRight: [`If you hear ${x1[1]}, then ${x2[1]}, then ${x3[1]}, the ${x2[0]} came second and the ${x3[0]} came last.`] }; },
-  'sk-last-sound': (rng) => {
-    const WORDS = [['cat', 'T', 'pic:cat'], ['bus', 'S', 'icon:bus'], ['sun', 'N', 'icon:sun'], ['dog', 'G', 'icon:dog'], ['cup', 'P', 'icon:cup'], ['hat', 'T', 'icon:hat'], ['bed', 'D', 'icon:bed'], ['fan', 'N', 'icon:fan']];
-    const [word, letter] = pick(rng, WORDS); const others = shuffle(rng, ['B', 'D', 'G', 'M', 'N', 'P', 'S', 'T'].filter((x) => x !== letter)).slice(0, 2);
-    const SAYS = { T: 'tuh', S: 'sss', N: 'nnn', G: 'guh', P: 'puh', D: 'duh' };   // the sound each ending letter makes (pass JU)
-    return { type: 'choice', story: null, prompt: `Listen to the end of ${word}. Which letter makes the last sound?`, choices: shuffle(rng, [letter, ...others]), answer: letter,
-      explain: `${word.charAt(0).toUpperCase() + word.slice(1)} ends with ${SAYS[letter]}, the sound ${letter} makes.`, visual: null, explainVisual: null };
-  },
-  'sk-first-sound': (rng) => {
-    const PICS = [['bear', 'B'], ['bee', 'B'], ['cat', 'C'], ['duck', 'D'], ['fox', 'F'], ['fish', 'F'], ['frog', 'F'], ['rabbit', 'R'], ['snail', 'S'], ['turtle', 'T'], ['whale', 'W']];
-    // The question says each picture's name, in the buttons' order, since a child who calls the rabbit a bunny hears buh (pass PP).
-    // The owl is out: it does not start with the sound O makes in this course, the start of octopus.
-    // Two first sounds a child can take for each other never stand together: duck and turtle (duh, tuh), rabbit and whale (rrr, wuh).
-    const close = { D: 'T', T: 'D', R: 'W', W: 'R' };
-    const [animal, letter] = pick(rng, PICS); const [other] = pick(rng, PICS.filter((x) => x[1] !== letter && x[1] !== close[letter])); const two = shuffle(rng, [animal, other]);
-    return { type: 'choice', story: null, prompt: `Tap the picture that starts with ${letter}. Is it the ${two[0]}, or the ${two[1]}?`, choices: two.map((x) => `pic:${x}`), answer: `pic:${animal}`,
-      explain: `${animal.charAt(0).toUpperCase() + animal.slice(1)} starts with ${letter}.`, visual: null, explainVisual: { kind: 'pic', name: animal } };
-  },
   'p3-animal-sound': (rng) => {
     const SOUNDS = P3_ANIMAL_SOUNDS;
     const [animal, sound] = pick(rng, SOUNDS); const [other] = pick(rng, SOUNDS.filter((x) => x[0] !== animal));
@@ -58192,6 +58200,145 @@ function otherLetters(rng, howMany, exclude) {
   while (out.length < howMany && guard++ < 100) { const L = ALPHABET[randInt(rng, 0, 25)]; if (L !== exclude && !out.includes(L)) out.push(L); }
   return out;
 }
+// Kindergarten's Beginning sounds and Ending sounds (pass QR, engineer L3; qr3). In plain terms: every question here is heard. The voice
+// says the words and each picture's name in the buttons' order, since the name a child gives a picture decides its first and last sound
+// (a rabbit called a bunny starts with buh), and the screen prints none of those words while the voice can speak. A picture stays quiet
+// when it is tapped. Two sounds a child can take for each other (tuh and duh, puh and buh, cuh and guh, sss and zzz, mmm and nnn, lll and
+// rrr, ND_NEAR) are never set side by side in one question.
+//
+// The words that start with each sound, each a picture its lesson names and draws. Huh is the device voice's own sound, so it is never one
+// of the sounds to tap and hear, where every other sound is the app's.
+const QR3_START = { buh: ['pic:bear', 'pic:bee', 'icon:ball', 'icon:bus', 'icon:bed', 'icon:book'], fff: ['pic:fish', 'pic:fox', 'icon:fan', 'icon:feather'], sss: ['icon:sun', 'icon:sock', 'icon:soap'], mmm: ['icon:moon', 'icon:map', 'icon:milk'],
+  duh: ['icon:dog', 'pic:duck', 'icon:door'], cuh: ['pic:cat', 'icon:cup', 'icon:cake', 'icon:coat', 'icon:key'], huh: ['icon:hat', 'icon:hen', 'icon:house', 'icon:heart'], tuh: ['pic:turtle', 'icon:table', 'icon:tie'], nnn: ['icon:net', 'icon:nest', 'icon:nail'], puh: ['icon:pig', 'icon:pencil', 'icon:pie'] };
+const qr3Word = (t) => t.split(':')[1];
+const qr3Show = (t) => ({ kind: t.split(':')[0], name: qr3Word(t) });
+const qr3Near = (a, b) => ND_NEAR.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+// Some sounds out of a list, none the same as or near a sound already in the question, nor near each other.
+function qr3Far(rng, pool, n, used) {
+  const out = []; for (const s of shuffle(rng, pool)) if (out.length < n && [...used, ...out].every((x) => x !== s && !qr3Near(x, s))) out.push(s);
+  return out;
+}
+// Words in a row: Sun, sock and soap. Sun. Sock. And the pictures a question offers, said in the buttons' order: Soap, map, or bed?
+const qr3List = (ws) => capFirst(ws.slice(0, -1).join(', ')) + ' and ' + ws[ws.length - 1];
+const qr3Said = (ws) => ws.map((w) => capFirst(w) + '.').join(' ');
+const qr3Or = (ws) => capFirst(ws.slice(0, -1).join(', ')) + ', or ' + ws[ws.length - 1] + '?';
+// The echo rule's keys (buildAttempt): about, the words a question asks, so a round asks about a word once while it can; and the words whose
+// sound its explanation or a reason tells, so a later question does not ask what an earlier one said.
+const qr3Keys = (about, told = []) => ({ aboutWords: about.map((w) => 'qr3 ' + w), saysFirstOf: [...about, ...told].map((w) => 'qr3 ' + w), asksFirstOf: about.map((w) => 'qr3 ' + w) });
+// The sentences that start one way: the sentence, its sound, and two ways to change one word of it, each with the word changed in and the sound
+// that word starts with. The changed word can stand first, in the middle or last, and nearly every word is heard in a Yes and in a No, so no one
+// word and no one place answers the question.
+export const QR3_SENTENCES = [
+  ['Big bears bounce balls', 'buh', ['Ten bears bounce balls', 'ten', 'tuh'], ['Big bears bounce toys', 'toys', 'tuh']],
+  ['Ten tiny turtles toss toys', 'tuh', ['Ten tiny pigs toss toys', 'pigs', 'puh'], ['Ten tiny turtles find toys', 'find', 'fff']],
+  ['Funny fish find food', 'fff', ['Pink fish find food', 'pink', 'puh'], ['Funny fish make food', 'make', 'mmm']],
+  ['Pink pigs pick peas', 'puh', ['Pink pigs find peas', 'find', 'fff'], ['Funny pigs pick peas', 'funny', 'fff']],
+  ['Many mice make muffins', 'mmm', ['Ten mice make muffins', 'ten', 'tuh'], ['Many mice make food', 'food', 'fff']],
+  ['Seven seals sing songs', 'sss', ['Happy seals sing songs', 'happy', 'huh'], ['Seven seals make songs', 'make', 'mmm']],
+  ['Happy hens hide hats', 'huh', ['Happy hens find hats', 'find', 'fff'], ['Happy hens hide toys', 'toys', 'tuh']],
+  ['Dizzy ducks dig dirt', 'duh', ['Happy ducks dig dirt', 'happy', 'huh'], ['Dizzy pigs dig dirt', 'pigs', 'puh']],
+  ['Cool cats carry cups', 'cuh', ['Ten cats carry cups', 'ten', 'tuh'], ['Cool cats carry peas', 'peas', 'puh']],
+  ['Little lions like lemons', 'lll', ['Little lions pick lemons', 'pick', 'puh'], ['Funny lions like lemons', 'funny', 'fff']],
+  ['Red rabbits run races', 'rrr', ['Red hens run races', 'hens', 'huh'], ['Big rabbits run races', 'big', 'buh']],
+];
+// The lines to keep going: the start of the line, its sound, and the pictures that can come next, each a word that starts the same way.
+export const QR3_LINES = [["Bear's big, beautiful", 'buh', ['icon:ball', 'icon:bed', 'icon:bus', 'icon:book']], ["Fox's funny, fuzzy", 'fff', ['icon:fan', 'icon:feather']], ["Seal's soft, silly", 'sss', ['icon:sock', 'icon:soap']], ["Mom's muddy, messy", 'mmm', ['icon:map']], ["Duck's dusty, dirty", 'duh', ['icon:door']],
+  ["Cat's cool, colorful", 'cuh', ['icon:cup', 'icon:cake', 'icon:coat', 'icon:key']], ["Hen's huge, heavy", 'huh', ['icon:hat', 'icon:house', 'icon:heart']], ["Turtle's tiny, tidy", 'tuh', ['icon:table', 'icon:tie']], ["Nana's nice, new", 'nnn', ['icon:net', 'icon:nest', 'icon:nail']], ["Pig's perfect, pink", 'puh', ['icon:pencil', 'icon:pie']]];
+Object.assign(GENERATORS, {
+  // Two words that start the same way, and the picture that joins their group beside two that do not.
+  'sk-same-start': (rng) => {
+    const s = pick(rng, Object.keys(QR3_START)); const [a, b, c] = shuffle(rng, QR3_START[s]); const others = qr3Far(rng, Object.keys(QR3_START), 2, [s]).map((x) => [pick(rng, QR3_START[x]), x]);
+    const choices = shuffle(rng, [c, ...others.map((o) => o[0])]); const [wa, wb, wc] = [a, b, c].map(qr3Word);
+    return { type: 'choice', story: `Listen. ${qr3Said([wa, wb])} They start the same way.`, printedStory: 'Listen to the two words. They start the same way.', prompt: `Which one starts the same way too? ${qr3Or(choices.map(qr3Word))}`, printed: 'Which one starts the same way too?', choices, answer: c,
+      explain: `${qr3List([wa, wb, wc])} all start with ${s}.`, visual: { kind: 'row', items: [a, b].map((t) => ({ ...qr3Show(t), size: 72 })) }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map(([t, x]) => [t, { name: `The ${qr3Word(t)}`, why: `starts with ${x}, and ${wa} and ${wb} do not.` }])), alsoRight: [], ...qr3Keys([wa, wb, wc], others.map(([t]) => qr3Word(t))) };
+  },
+  // Four words, three of one group and one that does not fit.
+  'sk-odd-start': (rng) => {
+    const s = pick(rng, Object.keys(QR3_START)); const three = shuffle(rng, QR3_START[s]).slice(0, 3); const x = qr3Far(rng, Object.keys(QR3_START), 1, [s])[0]; const odd = pick(rng, QR3_START[x]);
+    const choices = shuffle(rng, [odd, ...three]); const ws = three.map(qr3Word);
+    return { type: 'choice', story: `Listen. ${capFirst(choices.map(qr3Word).join(', '))}. Three start the same way.`, printedStory: 'Listen to the four words. Three start the same way.', prompt: 'Which one starts differently?', choices, answer: odd,
+      explain: `${capFirst(qr3Word(odd))} starts with ${x}. ${qr3List(ws)} start with ${s}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(three.map((t) => [t, { name: `The ${qr3Word(t)}`, why: `starts with ${s}, and so do two more.` }])), alsoRight: [], ...qr3Keys([...ws, qr3Word(odd)]) };
+  },
+  // Three words of one group, and the sound that starts them all, among three sounds to tap and hear.
+  'sk-what-sound': (rng) => {
+    const own = Object.keys(QR3_START).filter((x) => x !== 'huh'); const s = pick(rng, own); const three = shuffle(rng, QR3_START[s]).slice(0, 3); const ws = three.map(qr3Word); const others = qr3Far(rng, own, 2, [s]); const like = others.map((x) => qr3Word(pick(rng, QR3_START[x])));
+    return { type: 'choice', story: `Listen. ${qr3Said(ws)}`, printedStory: 'Listen to the three words.', prompt: 'What sound starts all three words?', printed: 'Tap to hear each sound. Which one starts all three words?', choices: shuffle(rng, [s, ...others]), answer: s, heardChoices: true,
+      explain: `${qr3List(ws)} all start with ${s}.`, visual: { kind: 'row', items: three.map((t) => ({ ...qr3Show(t), size: 72 })) }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((x, i) => [x, { name: capFirst(x), why: `starts ${like[i]}, not ${ws[i]}. Say ${ws[i]} slowly, and listen to how it starts.` }])), alsoRight: [], ...qr3Keys(ws, like) };
+  },
+  // A whole sentence, and whether every word of it starts the same way: half the time it does, and half the time one word was changed.
+  'sk-sentence': (rng) => {
+    const [good, s, ...changed] = pick(rng, QR3_SENTENCES); const yes = rng() < 0.5; const [said, odd, x] = yes ? [good] : pick(rng, changed); const ws = good.toLowerCase().split(' '); const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: `Listen. ${said}.`, printedStory: 'Listen to every word.', prompt: 'Do all the words start the same way?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: yes ? `Yes. ${good}. Every word starts with ${s}.` : `No. ${capFirst(odd)} starts with ${x}, and the other words start with ${s}.`, visual: null, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean one word starts differently, but ${ws[ws.length - 2]}, ${ws[ws.length - 1]} and the rest start with ${s}.` : `would mean every word starts with ${s}, but ${odd} starts with ${x}.` } }, alsoRight: [], aboutWords: [`qr3 sentence ${s}`] };
+  },
+  // The start of a line whose words all start one way, and the picture whose name keeps it going.
+  'sk-next-word': (rng) => {
+    const [line, s, fits] = pick(rng, QR3_LINES); const right = pick(rng, fits); const others = qr3Far(rng, Object.keys(QR3_START), 2, [s]).map((x) => [pick(rng, QR3_START[x]), x]); const choices = shuffle(rng, [right, ...others.map((o) => o[0])]); const w = qr3Word(right);
+    return { type: 'choice', story: `Listen to this line. ${line}.`, printedStory: 'Listen to the start of a line.', prompt: `Which word comes next, so every word starts the same way? ${qr3Or(choices.map(qr3Word))}`, printed: 'Which word comes next, so every word starts the same way?', choices, answer: right,
+      explain: `${line} ${w}! Every word starts with ${s}.`, visual: null, explainVisual: qr3Show(right),
+      whyNot: Object.fromEntries(others.map(([t, x]) => [t, { name: `The ${qr3Word(t)}`, why: `starts with ${x}, and the words in the line start with ${s}.` }])), alsoRight: [], ...qr3Keys([w], others.map(([t]) => qr3Word(t))) };
+  },
+});
+// Ending sounds' words, each a picture its lesson names and draws: its last sound, its first sound, and the part from its vowel on, so no
+// question about its ending can be answered by a rhyme. House is asked by ear alone, since its last letter in print is an e.
+export const QR3_ENDS = [['pic:cat', 'tuh', 'cuh', 'at'], ['icon:hat', 'tuh', 'huh', 'at'], ['icon:net', 'tuh', 'nnn', 'et'], ['icon:boat', 'tuh', 'buh', 'oat'], ['icon:bus', 'sss', 'buh', 'us'], ['icon:house', 'sss', 'huh', 'ouse'],
+  ['icon:sun', 'nnn', 'sss', 'un'], ['icon:moon', 'nnn', 'mmm', 'oon'], ['icon:hen', 'nnn', 'huh', 'en'], ['icon:dog', 'guh', 'duh', 'og'], ['icon:pig', 'guh', 'puh', 'ig'], ['icon:cup', 'puh', 'cuh', 'up'], ['icon:map', 'puh', 'mmm', 'ap'], ['icon:soap', 'puh', 'sss', 'oap'],
+  ['icon:bed', 'duh', 'buh', 'ed'], ['icon:bird', 'duh', 'buh', 'ird'], ['icon:cloud', 'duh', 'cuh', 'oud'], ['icon:ball', 'lll', 'buh', 'all'], ['icon:hill', 'lll', 'huh', 'ill'], ['icon:book', 'cuh', 'buh', 'ook'], ['pic:duck', 'cuh', 'duh', 'uck'], ['icon:milk', 'cuh', 'mmm', 'ilk'], ['icon:sock', 'cuh', 'sss', 'ock']];
+const QR3_LAST_LETTER = { tuh: 'T', sss: 'S', nnn: 'N', guh: 'G', puh: 'P', duh: 'D', lll: 'L', cuh: 'K' };
+const QR3_LAST = Object.keys(QR3_LAST_LETTER);
+// A word's first sound when it can stand beside its last one as a sound to tap: the app's own, and not near the last (moon's mmm and nnn are).
+const qr3FirstOf = ([, end, first]) => (first !== 'huh' && !qr3Near(first, end) ? first : null);
+// A word that starts the way another does and ends differently, the trap for a child who listens to the start.
+const qr3Trap = (rng, row, used) => { const m = QR3_ENDS.filter((x) => x[0] !== row[0] && x[2] === row[2] && used.every((u) => u !== x[1] && !qr3Near(u, x[1]))); return m.length ? pick(rng, m) : null; };
+const qr3EndsWith = (rng, used) => { const s = qr3Far(rng, QR3_LAST, 1, used)[0]; return pick(rng, QR3_ENDS.filter((x) => x[1] === s)); };
+Object.assign(GENERATORS, {
+  // A word heard and its picture, and the letter that makes its last sound among three. The word is never printed, since its last letter is the
+  // answer. The letter for its first sound is offered whenever it can be, so a child has to listen to the end.
+  'sk-last-sound': (rng) => {
+    const row = pick(rng, QR3_ENDS.filter((x) => x[0] !== 'icon:house')); const [t, end] = row; const w = qr3Word(t); const first = qr3FirstOf(row); const start = first ? [[w[0].toUpperCase(), first]] : [];
+    const others = [...start, ...qr3Far(rng, QR3_LAST, 2 - start.length, [end, ...start.map((x) => x[1])]).map((s) => [QR3_LAST_LETTER[s], s])]; const answer = QR3_LAST_LETTER[end];
+    return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `Which letter makes the last sound in ${w}?`, printed: 'Which letter makes the last sound in this word?', choices: shuffle(rng, [answer, ...others.map((o) => o[0])]), answer,
+      explain: `${capFirst(w)} ends with ${end}, the sound ${answer} makes.`, visual: { ...qr3Show(t), size: 72 }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map(([l, s]) => [l, { name: `The letter ${l}`, why: s === first ? `makes ${s}, the sound at the start of ${w}. Listen to the very end.` : `makes ${s}. Say ${w} slowly, and listen to the very end.` }])), alsoRight: [], ...qr3Keys([w]) };
+  },
+  // A word heard and its picture, and its last sound among three sounds to tap and hear, its first sound one of them whenever it can be.
+  'sk-last-heard': (rng) => {
+    const row = pick(rng, QR3_ENDS); const [t, end] = row; const w = qr3Word(t); const first = qr3FirstOf(row); const others = [...(first ? [first] : []), ...qr3Far(rng, QR3_LAST, first ? 1 : 2, [end, ...(first ? [first] : [])])]; const like = others.map((s) => (s === first ? null : qr3Word(pick(rng, QR3_ENDS.filter((x) => x[1] === s))[0])));
+    return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `What sound does ${w} end with?`, printed: 'Tap to hear each sound. Which one does the word end with?', choices: shuffle(rng, [end, ...others]), answer: end, heardChoices: true,
+      explain: `${capFirst(w)} ends with ${end}.`, visual: { ...qr3Show(t), size: 72 }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((s, i) => [s, { name: capFirst(s), why: s === first ? `is at the start of ${w}. Listen to the very end.` : `ends ${like[i]}, not ${w}. Say ${w} slowly, and listen to the very end.` }])), alsoRight: [], ...qr3Keys([w], like.filter(Boolean)) };
+  },
+  // A word heard and its picture, and which of three pictures ends the same way: never a rhyme, and beside it a word that starts the same way
+  // whenever there is one.
+  'sk-same-end': (rng) => {
+    const row = pick(rng, QR3_ENDS); const [t, end, first, rime] = row; const w = qr3Word(t); const twin = pick(rng, QR3_ENDS.filter((x) => x[1] === end && x[0] !== t && x[3] !== rime));
+    const trap = qr3Trap(rng, row, [end]); const others = trap ? [trap] : []; while (others.length < 2) others.push(qr3EndsWith(rng, [end, ...others.map((o) => o[1])]));
+    const choices = shuffle(rng, [twin, ...others].map((x) => x[0]));
+    return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `Which one ends the same way as ${w}? ${qr3Or(choices.map(qr3Word))}`, printed: 'Which one ends the same way as this word?', choices, answer: twin[0],
+      explain: `${capFirst(w)} and ${qr3Word(twin[0])} both end with ${end}.`, visual: { ...qr3Show(t), size: 72 }, explainVisual: null,
+      whyNot: Object.fromEntries(others.map((x) => [x[0], { name: `The ${qr3Word(x[0])}`, why: x[2] === first ? `starts like ${w}, but it ends with ${x[1]}, and ${w} does not.` : `ends with ${x[1]}, and ${w} does not.` }])), alsoRight: [], ...qr3Keys([w, qr3Word(twin[0])], others.map((x) => qr3Word(x[0]))) };
+  },
+  // A word heard and its picture, and whether it ends with a sound heard. Half the questions are Yes, and half the Nos ask the sound the word
+  // starts with, so a child has to tell the end from the start.
+  'sk-ends-with': (rng) => {
+    const row = pick(rng, QR3_ENDS); const [t, end] = row; const w = qr3Word(t); const first = qr3FirstOf(row); const yes = rng() < 0.5; const said = yes ? end : first && rng() < 0.6 ? first : qr3Far(rng, QR3_LAST, 1, [end, ...(first ? [first] : [])])[0]; const wrong = yes ? 'No' : 'Yes';
+    return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `Does ${w} end with ${said}?`, printed: 'Does the word end with the sound you hear?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: yes ? `Yes. ${capFirst(w)} ends with ${end}.` : said === first ? `No. ${capFirst(w)} starts with ${said}. It ends with ${end}.` : `No. ${capFirst(w)} ends with ${end}, not ${said}.`, visual: { ...qr3Show(t), size: 72 }, explainVisual: null,
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${w} ends another way, but its last sound is ${end}.` : said === first ? `would mean ${said} is at the end of ${w}, but it is at the start.` : `would mean the last sound of ${w} is ${said}, but it is ${end}.` } }, alsoRight: [], ...qr3Keys([w]) };
+  },
+  // Three pictures, two that end the same way and never rhyme, and one that ends differently and often starts the way one of the two does.
+  'sk-odd-end': (rng) => {
+    const a = pick(rng, QR3_ENDS); const b = pick(rng, QR3_ENDS.filter((x) => x[1] === a[1] && x[0] !== a[0] && x[3] !== a[3])); const odd = (rng() < 0.6 && qr3Trap(rng, a, [a[1]])) || qr3EndsWith(rng, [a[1]]);
+    const choices = shuffle(rng, [a, b, odd].map((x) => x[0])); const [wa, wb, wo] = [a, b, odd].map((x) => qr3Word(x[0]));
+    return { type: 'choice', story: `Listen. ${capFirst(choices.map(qr3Word).join(', '))}. Two end the same way.`, printedStory: 'Listen to the three words. Two end the same way.', prompt: 'Which one ends differently?', choices, answer: odd[0],
+      explain: `${capFirst(wo)} ends with ${odd[1]}. ${capFirst(wa)} and ${wb} end with ${a[1]}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries([a, b].map((x) => [x[0], { name: `The ${qr3Word(x[0])}`, why: `ends with ${x[1]}, and so does one more. Say each word slowly.` }])), alsoRight: [], ...qr3Keys([wa, wb, wo]) };
+  },
+});
 Object.assign(GENERATORS, {
 // Rhymes. Each family is a set of words that end the same way. rimeOf gives the ending a child listens for, from the
 // vowel on (cat ends with at), and every explanation names it, so a child who misses hears why (pass JV).
@@ -77199,7 +77346,8 @@ export function youngVoiceOn({ screen, readAloud, youngLearner }) { return !!((r
 // by its sounds join them (Claude's design, by the reason Mikey kept in Q88 and Q89): the first teaches four more letters' sounds, and the
 // second the letters for a word's first and last sounds (bus ends with sss), where one sound must sound like one. Since pass QR (engineer
 // L2) kindergarten's letter sounds lessons join them, for the letters lessons' own reason.
-export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'letter-sounds', 'letter-sounds-more', 'letter-sounds-last'];
+export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
+  'beginning-sounds', 'ending-sounds'];   // pass QR (L3): each asks about one sound, so one sound sounds like one
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }
 export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
   if (screen === 'practice') return !!genId && oneBreathGenerators().includes(genId);

@@ -24023,7 +24023,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Is this the right way to fly two flags on one pole? No! The Texas flag is on top here, so someone should fix it.', show: { kind: 'civic', show: 'poles.tx' } },
         { say: 'Two poles are different. Are both flags at the same height? Yes, and that is the way they should fly.', show: { kind: 'civic', show: 'poles.level' } },
         { say: 'Here, one flag is higher than the other. On these two poles the Texas flag is higher, and on those poles the United States flag is higher. Bring them to the same height!', show: { kind: 'civic', show: 'poles.txhigh+poles.ushigh' } },
-        { say: 'How many? Fifty stars, thirteen stripes, and one lone star for Texas. Now you know what they all stand for.', show: { kind: 'civic', show: 'us+tx' } },
+        { say: 'How many? The United States flag has fifty stars and thirteen stripes. The Texas flag has one lone star.', show: { kind: 'civic', show: 'us+tx' } },
         { say: 'Now you try, with your grown-up. Look for a flag when you go out. Tell what its stars and stripes stand for. If two flags share a pole, which one is on top?', show: null },
       ],
     },
@@ -24081,7 +24081,7 @@ function KINDER_CIVICS_MODULES() { return [
       // word has a meaning, tried on a small thing a child knows, and a pledge has parts one can forget. A child stands if able, and that some
       // families choose not to say the pledges is said as their choice. P397 stands on the turn, and P49, the
       // older painting, on the first line, whose words name both flags.
-      paragraphs: ['A pledge is a promise you say out loud. We have a pledge to the United States flag and a pledge to the Texas flag. Here is the Pledge of Allegiance to the United States flag. I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all.',
+      paragraphs: ['A pledge is a promise said out loud. We have a pledge to the United States flag and a pledge to the Texas flag. Here is the Pledge of Allegiance to the United States flag. I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all.',
         'Allegiance means being loyal. The Republic is our country, where the people choose their leaders. Indivisible means it cannot be split apart. Liberty means being free, and justice means being fair.',
         'Here is the Pledge to the Texas Flag. Honor the Texas flag; I pledge allegiance to thee, Texas, one state under God, one and indivisible. Thee is an old word for you. Saying it shows we are proud of Texas, and it is one way to be a good citizen.',
         'When we say a pledge, we stand if we are able, face the flag, and put our right hand over our heart. Some families choose not to say the pledges, and that is their choice. The words still tell us what the flags stand for.'],
@@ -24089,7 +24089,7 @@ function KINDER_CIVICS_MODULES() { return [
       example: { kind: 'civic', show: 'vow.us.ready', caption: 'Face the flag, put your right hand over your heart, and say the words.' },
       pictures: [{ serial: 'P49', step: 0, alt: 'A small child standing with a hand over the heart, facing the United States flag and the Texas flag' }, { serial: 'P397', step: 17, alt: 'A girl with two short brown braids and light tan skin in a purple sweater, sitting at a kitchen table and talking, one hand open as she explains something, her father with short brown hair and light tan skin in a plaid shirt sitting right beside her and listening with a warm smile' }],
       script: [
-        { say: 'A pledge is a promise you say out loud. We have a pledge to the United States flag and a pledge to the Texas flag.', show: { kind: 'civic', show: 'us+tx' } },
+        { say: 'A pledge is a promise said out loud. We have a pledge to the United States flag and a pledge to the Texas flag.', show: { kind: 'civic', show: 'us+tx' } },
         { say: 'Here is the Pledge of Allegiance to the United States flag. I pledge allegiance to the Flag of the United States of America, and to the Republic for which it stands, one Nation under God, indivisible, with liberty and justice for all.', show: { kind: 'civic', show: 'us' } },
         { say: 'Those are big words! What does allegiance mean? Being loyal. Loyal people stand by their country, on easy days and on hard days. That is a promise to the United States flag.', show: { kind: 'civic', show: 'us.pole' } },
         { say: 'What is the Republic? Our country, where the people choose their leaders. What does indivisible mean? It cannot be split apart. Fifty states hold together as one country.', show: { kind: 'civic', show: 'map.all' } },
@@ -24327,7 +24327,7 @@ function KINDER_CIVICS_MODULES() { return [
         { say: 'Last, they reached an island in the Americas. Columbus thought it was near Asia. It was not.', show: { kind: 'civic', show: 'sea.reach' } },
         { say: 'Were the islands empty? No! The Taíno people already lived there. They had homes, farms and words of their own.', show: { kind: 'civic', show: 'sea.isle' } },
         { say: 'We still use a word from the people who lived there, in these homes. A bed that hangs up and swings is a hammock!', show: { kind: 'civic', show: 'sea.isle' } },
-        { say: 'Later, more people from Europe came. What was it often like for the Taíno people then? It was very hard, and many lost their homes. We tell that part of the story too.', show: { kind: 'civic', show: 'sea.isle' } },
+        { say: 'Later, more people from Europe came. What was it often like for the Taíno people on the islands? It was very hard, and many lost their homes. We tell that part of the story too.', show: { kind: 'civic', show: 'sea.isle' } },
         { say: 'Put the trip in order. Which picture shows what happened first? The ships leaving Spain. What came next? The wide ocean. And last? The island.', show: { kind: 'civic', show: 'sea.leave+sea.sail+sea.reach' } },
         { say: 'Which map shows how Columbus sailed to the Americas? The arrow that goes west. Which map shows the ships going home? The arrow that ends in Spain. And one arrow goes down along Africa, a way he did not go.', show: { kind: 'civic', show: 'sea.go+sea.home+sea.south' } },
         { say: 'Is the star on Spain? Yes, on the first map. Next it is on the Atlantic Ocean, and then on the Americas. That is his whole trip.', show: { kind: 'civic', show: 'sea.spain+sea.ocean+sea.land' } },

@@ -183,6 +183,10 @@ const PICTURE_NAMES = {
   // A little juice stand (pass QT, engineer BU: Earning money to Borrow, lend and make): a line names every picture it shows, by the word or two
   // that tell it (qtbuHeard).
   stall: { every: true, unnamed: (h, said) => L.qtbuTokens(h).filter((t) => !L.qtbuHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtbuName(t)) },
+  // Listening, steps, lines, pictures, beats and instruments (pass QT, engineer SA: Listening with my brain and body to Voices and
+  // instruments): a line names every picture it shows, by the word that tells it (qtsaHeard). The grown-up of a lesson's last line is the
+  // child's own, and is named there as your grown-up.
+  studio: { every: true, unnamed: (h, said) => L.qtsaTokens(h).filter((t) => !L.qtsaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtsaName(t)) },
   // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line
   // names every picture it shows, by the word or two that tell it (qrs4Heard).
   serve: { every: true, unnamed: (h, said) => L.qtcaTokens(h).filter((t) => !L.qtcaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtcaName(t)) },

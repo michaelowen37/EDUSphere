@@ -70,6 +70,7 @@ const KINDS = ['coder',   // since pass QS (engineer T1): Tell and show's, First
   'atlas',   // since pass QT (engineer CE): Over, under, near and far's to Land, water and weather's places, maps, globes and houses
   'money',   // since pass QT (engineer EC): Needs, wants and choices' to Trading and markets' coins, jars, banks, stores and workers
   'mind',   // since pass QT (engineer PS): My brain and my senses to Fair shares' senses, dark shapes, faces, plans, friends, reasons and shares
+  'studio',   // since pass QT (engineer SA): kindergarten Speech's and Art's children, steps, lines, pictures, beats and instruments
   'world',   // since pass QR (engineer S4): Test a push's to Get ready for the weather's pushes, roofs, animals, places, clues and weather
   'bio',   // since pass QR (engineer S5): a plant with a part in color, a page of a plant diary, or an animal with a ring around a part
   'clean',   // since pass QS (engineer H1): Washing hands', Brushing teeth's and How germs travel's steps, places, teeth and things

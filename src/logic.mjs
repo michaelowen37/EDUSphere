@@ -1218,7 +1218,7 @@ export const COURSES = [
     modules: TECH9_MODULES(),
   },
   // ---------------------------------------------------------------------------------------------------------------
-  // Speech for kindergarten to grade 2 (2026-09-30, pass GT). In plain terms: this is the course card the app shows on
+  // Speech for kindergarten to grade 2 (2026-09-30, pass GT; its lessons rebuilt in pass QT). In plain terms: this is the course card the app shows on
   // the kindergarten shelf. It is read aloud (questions are spoken and answers tapped), free (the K storefront), and an
   // elective. Its four lessons live in SPEECHK_MODULES() further down; this entry only names the course and points at them.
   // ---------------------------------------------------------------------------------------------------------------
@@ -26543,136 +26543,287 @@ function COLLEGE_TECH_MODULES() { return [
     generators: ['tc-recursion', 'tc-recursion', 'tc-recursion', 'tc-recursion', 'tc-recursion'],
   },
 ]; }
-// Art and music appreciation for the K to 2 band (2026-09-29, pass GE): four spoken lessons, two for looking and two for
-// listening, each answer said in its lesson first. Texas codes are §117.102 (Art, Kindergarten) and §117.103 (Music,
-// Kindergarten), both Adopted 2013, read from TEA's own text; the national framework is the National Core Arts Standards.
+// Art and music appreciation for the K to 2 band (2026-09-29, pass GE), rebuilt for kindergarten in pass QT (engineer SA, from KRB's sections 21
+// to 24; until then each lesson dealt one table of questions in words, and most lines showed nothing). Five spoken lessons, a picture on every
+// line and five banks of five kinds in each: Lines, shapes and forms and the new Colors, patterns and balance were one lesson of seven big ideas.
+// Texas codes are the fine arts TEKS for kindergarten (19 TAC §117.102 art and §117.103 music, read from the published text); the national
+// framework is the National Core Arts Standards. No question ever marks a child's own feeling about a picture wrong.
 function ARTSK_MODULES() { return [
+  // The new idea: a line is a path that moves, it makes a shape when it comes home, and a form is thick enough to hold.
   {
     id: 'lines-shapes-and-colors',
     order: 1,
-    title: 'Lines, shapes and colors',
-    tagline: 'The pieces every picture is made of',
+    title: 'Lines, shapes and forms',
+    tagline: 'Follow a line and see where it goes',
     requires: [],
     lesson: {
-      paragraphs: ['Every picture is made of lines, shapes and colors. A line can be straight, curved or a zigzag. A shape is a line that closes, like a circle, a square or a triangle. A form is a shape with thickness, like a ball or a box, that you could hold in your hand.', 'Red, yellow and blue are the three colors painters start with, called the primary colors. Mix two and you get a new one. Red and yellow make orange, blue and yellow make green, and red and blue make purple.', 'Some colors feel warm, like red, orange and yellow, the colors of the sun. Some feel cool, like blue, green and purple, the colors of water. Texture is how a thing would feel, rough like bark or smooth like glass. A pattern is something that repeats, like stripes. Balance is when the two sides of a picture feel even, like a seesaw with the same weight on each end.', 'Lines, shapes, colors, form, texture, pattern and balance. Look at any picture and you can find them all.'],
-      // Full standard, pass KJ: a spoken script of its own (it read its paragraphs over one picture of word boxes); form and
-      // balance taught, since 117.102(b)(1)(B) names them with "including" and the lesson had neither; red, yellow and blue
-      // said as the colors painters start with (light mixes differently, which later grades meet); warm and cool painted (P36).
+      paragraphs: [
+        'A line is the path a crayon leaves when it moves. It can be straight, curved or a zigzag, and you can find all three in any room.',
+        'When a line comes all the way back to its start, it closes and makes a shape. A shape is flat. A form is thick, like a ball or a box, so you could hold it in your hand.',
+        'Texture is how a thing feels when you touch it, rough like bark or smooth like glass. An artist can draw texture with nothing but little lines.'],
+      keyIdea: 'A line is a path. When it closes, it makes a shape, and a shape is flat. A form is thick, and texture is how a thing feels.',
+      example: { kind: 'studio', show: 'path.open1+path.shut1', caption: 'One line has a gap, and one comes back to its start. Only the one that closes makes a shape.',
+        another: ['Take a walk with your eyes. A road is a line, a hill is a curve, and the teeth of a saw are a zigzag. The world is full of lines!',
+          { text: 'Lots of short, scratchy lines look rough. Leave a shape empty, and it looks smooth.', visual: { kind: 'studio', show: 'mark.rough+mark.smooth' } }] },
+      pictures: [{ serial: 'P420', step: 10, alt: 'A girl of about five with long blond hair and fair skin in blue overalls, pressing her open hand flat on the brown bark of a thick old tree, deep cracks and bumps in the bark, her grandpa right beside her with his hand on the bark too, a man with white hair and fair skin in a green sweater' }],
       script: [
-        { say: 'Every picture is made of lines, shapes and colors. A line can be straight, curved or a zigzag.', show: null },
-        { say: 'A shape is a line that closes, like a circle, a square or a triangle.', show: { kind: 'shape', name: 'circle' } },
-        { say: 'A form is a shape with thickness, like a ball or a box, that you could hold in your hand.', show: { kind: 'solid', name: 'sphere' } },
-        { say: 'Red, yellow and blue are the three colors painters start with, called the primary colors. Mix two and you get a new one.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'swatch', colour: 'yellow' } } },
-        { say: 'Red and yellow make orange, blue and yellow make green, and red and blue make purple.', show: { kind: 'flow', steps: ['red and yellow, orange', 'blue and yellow, green', 'red and blue, purple'] } },
-        { say: 'Some colors feel warm, like red, orange and yellow, the colors of the sun. Some feel cool, like blue, green and purple, the colors of water.', show: null },
-        { say: 'Texture is how a thing would feel, rough like bark or smooth like glass.', show: null },
-        { say: 'A pattern is something that repeats, like stripes. Balance is when the two sides of a picture feel even, like a seesaw with the same weight on each end.', show: null },
-        { say: 'Lines, shapes, colors, form, texture, pattern and balance. Look at any picture and you can find them all.', show: null },
+        { say: 'Kirsi holds a crayon on her paper and moves it along. The path it leaves is a line. This line is curved!', show: { kind: 'studio', show: 'line.curved2' } },
+        { say: 'A curved line bends, like a rainbow or the top of a hill.', show: { kind: 'studio', show: 'edge.rainbow+edge.hill' } },
+        { say: 'A straight line never bends or turns, like the edge of a table or the side of a door.', show: { kind: 'studio', show: 'edge.table+edge.door' } },
+        { say: 'Which one is the zigzag line? Look for sharp corners. A straight line and a curved line have none, and a zigzag has plenty.', show: { kind: 'studio', show: 'line.straight1+line.curved1+line.zigzag1' } },
+        { say: 'Ulises finds lines in things. He runs his finger along the thick part of this lightning. Which kind of line is the thick part? A zigzag!', show: { kind: 'studio', show: 'edge.lightning' } },
+        { say: 'Now the crayon takes a long trip and comes all the way back to its start. The line closes, and it makes a shape.', show: { kind: 'studio', show: 'path.shut1' } },
+        { say: 'Does this line make a shape? No, because there is a gap, and a line has to close to make a shape. An ant could walk right in!', show: { kind: 'studio', show: 'path.open1' } },
+        { say: 'A shape is flat. You can draw a circle or a square on paper, and you cannot pick it up.', show: { kind: 'studio', show: 'form.circle+form.square' } },
+        { say: 'A form is thick. A ball and a box are forms, because you could hold them in your hand.', show: { kind: 'studio', show: 'form.ball+form.box' } },
+        { say: 'Is this a shape or a form? A circle is a shape, because it is flat. A ball is just as round, and it is a form, because you could pick it up and roll it.', show: { kind: 'studio', show: 'form.circle+form.ball' } },
+        { say: 'Texture is how a thing feels when you touch it. Would this feel rough or smooth? Bark has cracks and bumps, so it feels rough.', show: { kind: 'studio', show: 'feel.bark' } },
+        { say: 'A drinking glass has no bumps at all, so it feels smooth. A stone wall feels rough.', show: { kind: 'studio', show: 'feel.glass+feel.wall' } },
+        { say: 'Artists can draw texture too. Lots of short lines look rough, and an empty shape looks smooth.', show: { kind: 'studio', show: 'mark.rough+mark.smooth' } },
+        { say: 'Now you try, with your grown-up. Find something straight, something curved and a zigzag, right where you are. Zigzags like to hide!', show: { kind: 'studio', show: 'line.straight2+line.curved3+line.zigzag2' } },
       ],
-      pictures: [{ serial: 'P36', step: 5, alt: 'A sunset in warm reds, oranges and yellows beside a lake in cool blues, greens and purples' }],
-      keyIdea: 'Lines, shapes and colors make every picture, with form, texture, pattern and balance. Red, yellow and blue mix into orange, green and purple. Warm colors feel like sun, cool colors like water.',
-      example: { kind: 'flow', steps: ['red and yellow', 'orange'], caption: 'Two primary colors mixed make a new one.',
-        another: ['Take a walk with your eyes. The road is a straight line, a hill is a curve, a roof is a zigzag or a triangle. The world is drawn with the same lines a picture is.',
-          { text: 'Warm and cool are feelings, not temperatures. A red room feels busy and bright, and a blue room feels calm. Painters choose colors the way you choose a coat.', visual: { kind: 'flow', steps: ['warm, busy and bright', 'cool, calm'] } },
-          'A picture with everything piled on one side feels like it might tip over. Put something on the other side, and it feels even. That is balance.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(A) in part (gather information from subjects in the environment using the senses; this lesson teaches the lines, shapes, colors and textures to look for in the things around us, and leaves out gathering them from real things with the senses) and 117.102(b)(1)(B) (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment), and the National Core Arts Standards, VA:Re7.2.Ka (describe what an image represents).'],
-    generators: ['ak-lines', 'ak-lines', 'ak-lines', 'ak-lines', 'ak-lines'],
+    sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(A) in part (gather information from subjects in the environment using the senses; this lesson teaches finding lines, shapes, forms and textures in pictures of real things, and leaves out gathering it from real things with the senses) and 117.102(b)(1)(B) in part (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment; this lesson teaches line, shape, form and texture, found in pictures of real things, and leaves out color, repetition/pattern and balance, which Colors, patterns and balance teaches), and the National Core Arts Standards, VA:Re7.2.Ka in part (describe what an image represents; this lesson teaches which thing a picture shows by its lines, and leaves out describing a whole image).'],
+    generators: ['ak-tap-line', 'ak-line-in-thing', 'ak-shape-or-form', 'ak-closed', 'ak-texture'],
   },
+  // The new idea: two primary colors make a new one, and balance means both sides look just as heavy to your eyes.
   {
-    id: 'what-a-picture-says',
+    id: 'colors-patterns-and-balance',
     order: 2,
-    title: 'What a picture says',
-    tagline: 'A picture shows something, and it makes you feel something',
+    title: 'Colors, patterns and balance',
+    tagline: 'Mix it, repeat it, and keep it from leaning',
     requires: ['lines-shapes-and-colors'],
     lesson: {
-      paragraphs: ['A picture shows something, like a cat, a house or a storm. That is its subject. A picture also makes you feel something. Bright colors and curved lines can feel happy, and dark colors and sharp zigzags can feel stormy.', 'Two people can look at the same picture and feel different things. Both are right.', 'Art is not only in museums. It is on a cup, a quilt, a street sign, a birthday card and the wall of a building. People make art to show what they love and to make plain things beautiful.', 'When you look at a picture, ask two questions. What does it show? How does it make me feel? Then say your idea out loud, and listen to a friend say theirs.'],
-      // Full standard, pass KJ: a spoken script; the same cat drawn two ways gets a painting (P37), since the feeling a color
-      // and a line give is the lesson; why people make art is asked.
+      paragraphs: [
+        'Red, yellow and blue are the three colors painters start with, and they are called the primary colors. Mix any two, and you get a new one.',
+        'Some colors feel warm, like fire and sun, and some feel cool, like deep water and shade. A pattern is one bit that comes again and again.',
+        'A picture is balanced when both sides look just as heavy. They do not have to match! Two small circles can balance one big one.'],
+      keyIdea: 'Two primary colors make a new one. A pattern repeats. A picture is balanced when both sides look just as heavy to your eyes.',
+      example: { kind: 'studio', show: 'paint.blue+paint.yellow+paint.green', caption: 'Blue and yellow go in, and green comes out. No green paint needed!',
+        another: ['Look for patterns on your clothes. Stripe, space, stripe, space is a pattern, and so is dot, dot, star, dot, dot, star.',
+          { text: 'Put everything on one side, and the picture looks as if it might tip over. Add something to the other side, and it feels steady again.', visual: { kind: 'studio', show: 'bal.Q.o+bal.Q.qq' } }] },
+      pictures: [{ serial: 'P36', step: 6, alt: 'A sunset in warm reds, oranges and yellows beside a lake in cool blues, greens and purples' }],
       script: [
-        { say: 'A picture shows something, like a cat, a house or a storm. That is its subject.', show: null },
-        { say: 'A picture also makes you feel something. Bright colors and curved lines can feel happy, and dark colors and sharp zigzags can feel stormy.', show: null },
-        { say: 'Two people can look at the same picture and feel different things. Both are right.', show: null },
-        { say: 'Art is not only in museums. It is on a cup, a quilt, a street sign, a birthday card and the wall of a building.', show: { kind: 'icon', name: 'cup' } },
-        { say: 'People make art to show what they love and to make plain things beautiful.', show: null },
-        { say: 'When you look at a picture, ask two questions. What does it show? How does it make me feel?', show: { kind: 'flow', steps: ['what does it show?', 'how does it feel?'] } },
-        { say: 'Then say your idea out loud, and listen to a friend say theirs.', show: null },
+        { say: 'Mireya has three jars of paint, red, yellow and blue. Painters start with these three, and they are called the primary colors.', show: { kind: 'studio', show: 'paint.red+paint.yellow+paint.blue' } },
+        { say: 'Mix two primary colors, and something new happens. Red and yellow make orange!', show: { kind: 'studio', show: 'paint.red+paint.yellow+paint.orange' } },
+        { say: 'What color do these two make? Blue and yellow make green, the color of new leaves.', show: { kind: 'studio', show: 'paint.blue+paint.yellow+paint.green' } },
+        { say: 'Red and blue make purple, so three small jars can give you six different colors.', show: { kind: 'studio', show: 'paint.red+paint.blue+paint.purple' } },
+        { say: 'Mireya has yellow paint, and she wants green. Which color does she add? Blue. More yellow would still be yellow, and red would make orange.', show: { kind: 'studio', show: 'paint.yellow+paint.green' } },
+        { say: 'Red, orange and yellow are the warm colors, the colors of fire and sun. This whole hill is painted in warm colors.', show: { kind: 'studio', show: 'warm.hill' } },
+        { say: 'Blue, green and purple are the cool colors, like deep water and shade. Are these colors warm or cool? It is the same hill, and now it is cool.', show: { kind: 'studio', show: 'cool.hill' } },
+        { say: 'Is this a pattern? Circle, square, circle, square. Yes, because one bit comes again and again.', show: { kind: 'studio', show: 'pat.cscscs' } },
+        { say: 'What about circle, triangle, square, square, circle, square? Nothing comes back in the same order, so it is not a pattern.', show: { kind: 'studio', show: 'pat.ctsscs' } },
+        { say: 'Which picture is balanced? This one, because both sides look just as heavy to your eyes. It would sit still on a seesaw.', show: { kind: 'studio', show: 'bal.B.B' } },
+        { say: 'This picture leans. It has one big circle on one side and one small circle on the other.', show: { kind: 'studio', show: 'bal.B.b' } },
+        { say: 'Here is a surprise. The two sides do not have to match! Two small circles take up as much room as the big one, so this picture is balanced too.', show: { kind: 'studio', show: 'bal.B.bb' } },
+        { say: 'Mireya put a big square on one side. Which one goes on the empty side to balance it? Another big square would work, and so would two small ones.', show: { kind: 'studio', show: 'bal.Q.o+piece.Q+piece.qq' } },
+        { say: 'Now you try, with your grown-up. Put three things on a plate or a tray so that it looks balanced. Then move one, and watch it lean.', show: { kind: 'studio', show: 'kid.g.think' } },
       ],
-      pictures: [{ serial: 'P37', step: 1, alt: 'The same cat drawn twice, once in bright yellow with curved lines and once in dark gray with sharp zigzags' }],
-      keyIdea: 'A picture has a subject, what it shows, and a feeling. Art is everywhere, and two people can see it differently.',
-      example: { kind: 'flow', steps: ['look', 'what does it show?', 'how does it feel?', 'say your idea'], caption: 'Two questions open any picture.',
-        another: ['A museum is a house for pictures, but the first gallery a child visits is the fridge door, and the rules are the same. Look, and say what you see.',
-          { text: 'The same cat drawn in yellow with round lines and in gray with sharp lines is the same subject and two different feelings.', visual: { kind: 'flow', steps: ['same subject', 'two feelings'] } },
-          'A cup does not need a bird on it. Someone wanted one there, and that is art in everyday life.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts 117.102(b)(3)(A) (identify simple subjects expressed in artworks), 117.102(b)(3)(C) (identify the uses of art in everyday life) and 117.102(b)(4)(B) in part (express ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers; this lesson teaches two questions to ask of a picture, what it shows and how it makes you feel, and leaves out saying one\'s ideas about the artworks of a collection), and the National Core Arts Standards, VA:Re7.1.Ka (identify uses of art within one\'s personal environment), VA:Re7.2.Ka (describe what an image represents) and VA:Re8.1.Ka (interpret art by identifying subject matter and describing relevant details).'],
-    generators: ['ak-picture', 'ak-picture', 'ak-picture', 'ak-picture', 'ak-picture'],
+    sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(B) in part (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment; this lesson teaches color, repetition/pattern and balance, and leaves out line, shape, texture and form, which Lines, shapes and forms teaches), and the National Core Arts Standards, VA:Re7.2.Ka in part (describe what an image represents; this lesson teaches what color, pattern and balance do in a picture, and leaves out describing a whole image).'],
+    generators: ['ak-mix', 'ak-warm-cool', 'ak-pattern', 'ak-balance', 'ak-make-balance'],
   },
+  // The new idea: you can point to what a picture shows, and how it makes you feel is your own answer, so nobody can call it wrong.
+  {
+    id: 'what-a-picture-says',
+    order: 3,
+    title: 'What a picture says',
+    tagline: 'One answer you can point to, and one that is all yours',
+    requires: ['colors-patterns-and-balance'],
+    lesson: {
+      paragraphs: [
+        'What a picture is mostly about is called its subject. The subject is usually big and near the front, and you can point to it.',
+        'A picture can also make you feel something. Two people can look at the same picture and feel different things, and both are right. A feeling belongs to the one who feels it.',
+        'People make art for many reasons. It can say something kind, tell a story, help us remember somebody, or make a plain thing pretty.'],
+      keyIdea: 'Ask a picture two questions. What does it show? You can point to that. How does it make me feel? That answer is your own.',
+      example: { kind: 'studio', show: 'mood.bright+mood.dark', caption: 'One cat, two ways. The subject is the same, and the feeling may not be.',
+        another: ['Art does not live only in museums. It is on cups, quilts and street corners, and maybe on your fridge right now.',
+          { text: 'Before you say what you think of a picture, look for as long as it takes to breathe five times. You will see something you missed!', visual: { kind: 'studio', show: 'pict.bird.tree' } }] },
+      pictures: [{ serial: 'P37', step: 4, alt: 'The same cat drawn twice, once in bright yellow with curved lines and once in dark gray with sharp zigzags' }, { serial: 'P421', step: 10, alt: 'A woman with red-brown hair in a bun and fair skin in a gray apron, sitting at a table and painting small blue birds around a plain white cup with a thin brush, her nephew sitting right beside her and watching closely, a boy of about five with short red-brown hair and fair skin in a dark blue sweater, one more plain white cup on the table' }],
+      script: [
+        { say: 'Every picture shows something, and what it is mostly about is called its subject. What is the subject of this picture? A cat!', show: { kind: 'studio', show: 'pict.cat.house' } },
+        { say: 'Did you spot the little house, far away behind the cat? It is there, but it is not the subject, because the subject is usually big and near the front.', show: { kind: 'studio', show: 'pict.cat.house' } },
+        { say: 'A subject can be almost anything, a flower, a bird, or a house. Look for the one that takes up the most room.', show: { kind: 'studio', show: 'pict.flower.tree+pict.bird.house+pict.house.boat' } },
+        { say: 'Which picture\'s subject is a boat? The first one, because its boat is big and near the front. The other one is mostly about a tree.', show: { kind: 'studio', show: 'pict.boat.tree+pict.tree.boat' } },
+        { say: 'A picture can make you feel something too. Here is one cat in bright yellow with round lines, and here it is in dark gray with zigzags.', show: { kind: 'studio', show: 'mood.bright+mood.dark' } },
+        { say: 'Tevita says the gray cat feels spooky. Kirsi says it feels sleepy, like nighttime. Who is right? Both of them! A feeling belongs to the one who feels it.', show: { kind: 'studio', show: 'mood.dark' } },
+        { say: 'Now Tevita says the yellow picture shows a cat, and Kirsi says it shows a boat. Who is right this time? Only Tevita, because you can point to the cat.', show: { kind: 'studio', show: 'mood.bright' } },
+        { say: 'So a picture has two questions for you. What does it show? You can point to that answer, and so can everybody else who looks. How does it make me feel? Only you know that one, Efrain, and nobody can call it wrong.', show: { kind: 'studio', show: 'kid.e.think' } },
+        { say: 'Kirsi looks at a picture and says, it makes me want to dance. Which question did she answer? How does it make me feel? The dancing is in Kirsi, and not in the picture.', show: { kind: 'studio', show: 'kid.k.talk' } },
+        { say: 'Art is not only in museums. It is on a cup, a quilt, and the wall of a building.', show: { kind: 'studio', show: 'use.mug+use.quilt+use.wall' } },
+        { say: 'Why did they make this art? Somebody painted birds on a plain cup, to make a plain thing pretty.', show: { kind: 'studio', show: 'use.plain+use.mug' } },
+        { say: 'A birthday card is made to say something kind. Some art is made to remember somebody, and some is made to tell a story.', show: { kind: 'studio', show: 'use.card' } },
+        { say: 'Now you try, with your grown-up. Find one picture where you are, and both of you answer the two questions. Did you feel the same thing?', show: { kind: 'studio', show: 'kid.g.think' } },
+      ],
+    },
+    sources: ['Aligned with TEKS Fine Arts 117.102(b)(3)(A) in part (identify simple subjects expressed in artworks; this lesson teaches the subject of a picture, by what is big and near the front, and leaves out artworks made by artists, since its pictures are drawn by the app), 117.102(b)(3)(C) (identify the uses of art in everyday life) and 117.102(b)(4)(B) in part (express ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers; this lesson teaches that a picture answers two questions, what it shows and how it makes you feel, and leaves out saying one\'s ideas about the artworks of a collection), and the National Core Arts Standards, VA:Re7.1.Ka in part (identify uses of art within one\'s personal environment; this lesson teaches places art is found, such as cups, quilts and cards, and leaves out finding them in the child\'s own places), VA:Re7.2.Ka (describe what an image represents) and VA:Re8.1.Ka in part (interpret art by identifying subject matter and describing relevant details; this lesson teaches the subject of a picture and what shows it, and leaves out describing details aloud).'],
+    generators: ['ak-subject', 'ak-tap-subject', 'ak-which-question', 'ak-who-is-right', 'ak-why-art'],
+  },
+  // The new idea: the beat stays the same while the rhythm changes, and you can read them both from a row of pictures.
   {
     id: 'beat-and-sound',
-    order: 3,
+    order: 4,
     title: 'Beat and sound',
-    tagline: 'The steady beat, the rhythm on top, and how sounds differ',
+    tagline: 'One stays the same, and one likes to change',
     requires: ['what-a-picture-says'],
     lesson: {
-      paragraphs: ['Put a hand on your heart. That steady thump is a beat. Music has a steady beat too, and you can clap it, tap it or march to it, always the same.', 'Rhythm is different. Rhythm is the pattern of long and short sounds on top of the beat, like the words of a song. Clap your name. Some claps are quick and some are slow. That is rhythm. In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', 'Sounds can be fast or slow, loud or soft, high or low. A small bird sings high, and a big drum sounds low. A lullaby is soft and slow, and a marching song is loud and steady. Between the sounds there is silence, and silence is part of music too.', 'The steady beat, the rhythm on top, fast and slow, loud and soft, high and low, and silence in between. Listen for each one.'],
-      // Full standard, pass KJ: a spoken script; rhythm said as the pattern of long and short sounds (the words of a song are
-      // one example); the semicolons and colons are gone from the example; the bank grows from six questions to eleven.
+      paragraphs: [
+        'A steady beat keeps going the same, like a clock. You can clap it, tap it or march to it. We can draw it as a row of dots with even spaces.',
+        'Rhythm is the pattern of long and short sounds that rides on top of the beat. We can draw it as long bars and short bars, and then anybody can read it.',
+        'A song can change how fast it is, how loud it is, and how high it is. How high or low a sound is, is called its pitch.'],
+      keyIdea: 'The beat stays the same, and the rhythm is long and short. Songs can be fast or slow, loud or soft, and high or low.',
+      example: { kind: 'studio', show: 'beat.xxxx+sound.lssl', caption: 'The dots are a beat, all the same. The bars are a rhythm, long, short, short, long.',
+        another: ['Walk across the room and say your own name at every step. Your feet keep the beat, and your name is the rhythm!',
+          { text: 'The big thing often makes the lower sound. Try it with two pots, a little one and a big one, and a wooden spoon.', visual: { kind: 'studio', show: 'snd.littlebell+snd.bigbell' } }] },
+      pictures: [{ serial: 'P422', step: 0, alt: 'A girl of about five with black hair in a bun and light tan skin in a yellow t-shirt, standing on the grass with one hand flat on her chest and pink cheeks after jumping, her mom right beside her with a hand flat on her own chest, a woman with long black hair and light tan skin in a white t-shirt' }],
       script: [
-        { say: 'Put a hand on your heart. That steady thump is a beat.', show: null },
-        { say: 'Music has a steady beat too, and you can clap it, tap it or march to it, always the same.', show: { kind: 'flow', steps: ['tap', 'tap', 'tap', 'tap'] } },
-        { say: 'Rhythm is different. Rhythm is the pattern of long and short sounds on top of the beat, like the words of a song.', show: null },
-        { say: 'Clap your name. Some claps are quick and some are slow. That is rhythm.', show: null },
-        // Pass MY: the beats a reading lesson claps in a word are its rhythm here (round one's lesson check).
-        { say: 'In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm.', show: null },
-        { say: 'Sounds can be fast or slow, loud or soft, high or low. A small bird sings high, and a big drum sounds low.', show: { kind: 'icon', name: 'bird' } },
-        { say: 'A lullaby is soft and slow, and a marching song is loud and steady.', show: null },
-        { say: 'Between the sounds there is silence, and silence is part of music too.', show: null },
-        { say: 'The steady beat, the rhythm on top, fast and slow, loud and soft, high and low, and silence in between. Listen for each one.', show: null },
+        { say: 'Mireya jumps ten times, and then she puts a hand on her chest. Thump, thump, thump! That is a beat, and you have one too.', show: { kind: 'studio', show: 'kid.m.jump' } },
+        { say: 'Music has a beat too. A steady beat keeps going the same, like a clock. Clap one time for every dot here.', show: { kind: 'studio', show: 'beat.xxxx' } },
+        { say: 'Is this a steady beat? No. Two dots sit close together, and then there is a big space. Your claps would trip over it.', show: { kind: 'studio', show: 'beat.xxooxx' } },
+        { say: 'Rhythm is different. Rhythm is the pattern of long and short sounds in a song. A long bar is a long sound, and a short bar is a short one.', show: { kind: 'studio', show: 'sound.lssl' } },
+        { say: 'Which one goes long, short, short, long? The first row does. The other goes short, long, long, short.', show: { kind: 'studio', show: 'sound.lssl+sound.slls' } },
+        { say: 'Does this show a beat or a rhythm? The even dots show a beat, because they are all the same. The long and short bars show a rhythm.', show: { kind: 'studio', show: 'beat.xxxx+sound.sls' } },
+        { say: 'In reading, we clap the beats in a word. Rab, bit. Music people call that the rhythm of the word, two short claps.', show: { kind: 'studio', show: 'sound.ss' } },
+        { say: 'A song can change while it goes along. First the dots sit far apart, and then they come close together. What changed? How fast it is.', show: { kind: 'studio', show: 'beat.xoxox+beat.xxxxx' } },
+        { say: 'A lullaby for a baby is soft, and a big drum in a parade is loud. That tells how loud it is.', show: { kind: 'studio', show: 'snd.baby+snd.drum' } },
+        { say: 'How high it is can change too. A small bird sings high, and a big drum sounds low. How high or low a sound is, is called its pitch.', show: { kind: 'studio', show: 'snd.bird+snd.drum' } },
+        { say: 'Which one sounds higher, the little bell or the big bell? The little bell. Which one sounds lower? The big one, down in its belly.', show: { kind: 'studio', show: 'snd.littlebell+snd.bigbell' } },
+        { say: 'Music has silence in it too. Mireya claps, stops, and claps again, and the quiet in the middle is part of the song.', show: { kind: 'studio', show: 'kid.m.clap' } },
+        { say: 'Now you try, with your grown-up. Your grown-up claps a steady beat, and you clap your name on top of it. Then trade!', show: { kind: 'studio', show: 'kid.g.clap' } },
       ],
-      keyIdea: 'The steady beat is the same every time, and the rhythm is the pattern of long and short sounds on top. Sounds can be fast or slow, loud or soft, high or low.',
-      example: { kind: 'flow', steps: ['beat, tap, tap, tap, tap', 'rhythm, clap your name'], caption: 'The beat stays steady, and the rhythm follows the words.',
-        another: ['A clock ticks a steady beat. A song sung over the ticking has a rhythm. The tick never changes, and the song does.',
-          { text: 'Loud and soft are about how big a sound is. Fast and slow are about speed. High and low are about pitch. A small bird is high, and a truck is low and loud.', visual: { kind: 'flow', steps: ['a small bird, high', 'a big drum, low'] } },
-          'The quiet after the last note is part of the song. A good audience waits in it before clapping.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts 117.103(b)(1)(D) in part (identify same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches the words for a beat and a rhythm, high and low, loud and soft, and fast and slow, with sounds a child knows as examples, and leaves out hearing them in a musical performance), 117.103(b)(4)(B) in part (identify steady beat in musical performances; this lesson teaches what a steady beat is, and how it differs from a rhythm, and leaves out hearing it in a musical performance) and 117.103(b)(4)(C) in part (compare same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches the words for a beat and a rhythm, high and low, loud and soft, and fast and slow, with sounds a child knows as examples, and leaves out comparing them in a musical performance that is heard), and the National Core Arts Standards, MU:Re7.2.Ka (with guidance, demonstrate how a specific music concept (such as beat or melodic direction) is used in music) and MU:Re8.1.Ka (with guidance, demonstrate awareness of expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent).'],
-    generators: ['ak-beat', 'ak-beat', 'ak-beat', 'ak-beat', 'ak-beat'],
+    sources: ['Aligned with TEKS Fine Arts 117.103(b)(1)(D) in part (identify same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches telling them apart from pictures and from words, and leaves out hearing them in a musical performance), 117.103(b)(1)(E) in part (identify beat, rhythm, and simple two-tone or three-tone melodies using iconic representation; this lesson teaches reading beat and rhythm from dots and bars, and leaves out melodies), 117.103(b)(4)(B) in part (identify steady beat in musical performances; this lesson teaches a steady beat, seen in a row of dots, and leaves out hearing it in a musical performance) and 117.103(b)(4)(C) in part (compare same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches comparing them in pictures and in words, and leaves out comparing them in a musical performance that is heard), and the National Core Arts Standards, MU:Re7.2.Ka in part (with guidance, demonstrate how a specific music concept (such as beat or melodic direction) is used in music; this lesson teaches what beat, rhythm and pitch are, and leaves out demonstrating it) and MU:Re8.1.Ka in part (with guidance, demonstrate awareness of expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent; this lesson teaches fast and slow, loud and soft, and leaves out what a creator or a performer meant by them).'],
+    generators: ['ak-read-rhythm', 'ak-beat-or-rhythm', 'ak-steady', 'ak-what-changed', 'ak-high-low'],
   },
+  // The new idea: one person has five voices, and what a player does to an instrument tells its family.
   {
     id: 'voices-and-instruments',
-    order: 4,
+    order: 5,
     title: 'Voices and instruments',
-    tagline: 'Five voices, three families, and how to listen',
+    tagline: 'Five voices, and three ways to make an instrument sing',
     requires: ['beat-and-sound'],
     lesson: {
-      paragraphs: ['You have five voices. A singing voice. A speaking voice. A whispering voice. A calling voice, for across the yard. And an inner voice, the one you hear only inside your head. A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and often lower.', 'Instruments come in families, and each family makes its sound a different way. String instruments, like a guitar or a violin, have strings you pluck or bow. Wind instruments, like a flute or a trumpet, sound when you blow. Flutes are woodwinds and trumpets are brass, and both are wind instruments. Percussion instruments, like a drum or a shaker, sound when you hit or shake them.', 'Every family has its own sound, and you can tell them apart with your eyes closed.', 'People sing songs and play music games everywhere, rhymes, folk songs and songs for holidays. When someone plays for you, be a good audience. Sit quietly, put your brain on the music, and clap at the end.'],
-      // Full standard, pass KJ: a spoken script; woodwinds and brass named inside the wind family, so the three families do not
-      // have to be unlearned; a grown-up's voice is fuller and heavier, and often lower (timbre, 117.103(b)(1)(B)); the audience rule says what the
-      // listening lesson says (your brain on the music); colons gone; the painting P10 sits on the families line.
+      paragraphs: [
+        'You have five voices. A speaking voice is for somebody near, a whispering voice is for somebody very near, and a calling voice reaches far away. A singing voice moves up and down, and an inner voice stays in your head.',
+        'Instruments come in families, and each family makes its sound its own way. Strings are plucked or bowed, winds are blown, and percussion is hit or shaken.',
+        'A good audience listens, and claps at the end. Some players want you to clap along, so watch them and do what they ask.'],
+      keyIdea: 'You have a voice for every place. What a player does, plucks, blows or shakes, tells an instrument\'s family.',
+      example: { kind: 'studio', show: 'inst.violin+inst.flute+inst.tambourine', caption: 'Bow it, blow it, shake it! Three families, three ways to make a sound.',
+        another: ['Flutes are woodwinds, and trumpets and tubas are brass. Both are winds, because your breath does the work.',
+          { text: 'A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and it is often lower. Sing one line each, and listen for it.', visual: { kind: 'studio', show: 'kid.g.sing+kid.e.sing' } }] },
+      pictures: [{ serial: 'P10', step: 7, alt: 'Strings, wind and percussion instruments' }],
       script: [
-        { say: 'You have five voices. A singing voice, a speaking voice, and a whispering voice.', show: { kind: 'flow', steps: ['singing', 'speaking', 'whispering'] } },
-        { say: 'A calling voice, for across the yard. And an inner voice, the one you hear only inside your head.', show: { kind: 'flow', steps: ['calling', 'inner'] } },
-        { say: 'A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and often lower.', show: null },
-        { say: 'Instruments come in families, and each family makes its sound a different way.', show: null },
-        { say: 'String instruments, like a guitar or a violin, have strings you pluck or bow.', show: null },
-        { say: 'Wind instruments, like a flute or a trumpet, sound when you blow. Flutes are woodwinds and trumpets are brass, and both are wind instruments.', show: null },
-        { say: 'Percussion instruments, like a drum or a shaker, sound when you hit or shake them.', show: null },
-        { say: 'Every family has its own sound, and you can tell them apart with your eyes closed.', show: null },
-        { say: 'People sing songs and play music games everywhere, rhymes, folk songs and songs for holidays.', show: null },
-        { say: 'When someone plays for you, be a good audience. Sit quietly, put your brain on the music, and clap at the end.', show: null },
+        { say: 'Efrain has five voices, and so do you. This is a speaking voice. Hello, friend.', show: { kind: 'studio', show: 'kid.e.talk' } },
+        { say: 'A baby is asleep, so Efrain uses his whispering voice. Hello, friend.', voices: [['Hello, friend.', 'whisper']], show: { kind: 'studio', show: 'kid.e.whisper+snd.baby' } },
+        { say: 'His friend is far across the yard, so Efrain uses his calling voice. Hello, friend!', voices: [['Hello, friend!', 'outside']], show: { kind: 'studio', show: 'kid.e.call' } },
+        { say: 'A singing voice holds its sounds long and moves up and down. Efrain sings in the car, at parties and in the bath.', show: { kind: 'studio', show: 'kid.e.sing' } },
+        { say: 'His inner voice stays inside his head. Efrain says hello in there, and nobody hears it. Try it!', show: { kind: 'studio', show: 'kid.e.inner' } },
+        { say: 'Which voice fits? Efrain is at a play, and he has to tell his aunt something. A whispering voice, because she is close and the play goes on.', show: { kind: 'studio', show: 'kid.e.whisper' } },
+        { say: 'A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and it is often lower. A voice like Efrain\'s sounds light and bright.', show: { kind: 'studio', show: 'kid.g.sing+kid.e.sing' } },
+        { say: 'Instruments come in families. A guitar, a flute and a drum each make their sound in a different way.', show: { kind: 'studio', show: 'inst.guitar+inst.flute+inst.drum' } },
+        { say: 'Which one has strings to pluck or bow? You pluck a guitar and a harp with your fingers, and you pull a bow across a violin. They are the strings.', show: { kind: 'studio', show: 'inst.guitar+inst.harp+inst.violin' } },
+        { say: 'Which one do you blow? A flute, a trumpet and a tuba are all winds, because your breath makes the sound.', show: { kind: 'studio', show: 'inst.flute+inst.trumpet+inst.tuba' } },
+        { say: 'Which one do you hit or shake? A drum, a shaker or a tambourine, and that family has a long name, percussion.', show: { kind: 'studio', show: 'inst.drum+inst.shaker+inst.tambourine' } },
+        { say: 'Which family is the harp in? Strings. And which one is in the same family as the harp, the violin or the tuba? The violin, because it has strings too.', show: { kind: 'studio', show: 'inst.harp+inst.violin+inst.tuba' } },
+        { say: 'People everywhere sing songs and play music games, old rhymes, folk songs and songs for the seasons. When somebody plays, is Efrain being a good audience? Yes, he listens, and he claps at the end.', show: { kind: 'studio', show: 'kid.e.clap' } },
+        { say: 'Now you try, with your grown-up. Say good night in four voices, and then say it in your inner voice. Can your grown-up tell which one was missing?', show: { kind: 'studio', show: 'kid.g.stand' } },
       ],
-      pictures: [{ serial: 'P10', alt: 'Strings, wind and percussion instruments', step: 3 }],
-      keyIdea: 'Five voices, singing, speaking, whispering, calling and inner. Three instrument families, strings, wind and percussion, each with its own sound. A good audience listens and claps at the end.',
-      example: { kind: 'flow', steps: ['strings, pluck or bow', 'wind, blow', 'percussion, hit or shake'], caption: 'Each family makes its sound a different way.',
-        another: ['Try the five voices on one word. Sing hello, say hello, whisper hello, call hello across the room, and think hello without a sound. Same word, five voices.',
-          { text: 'A family of instruments is like a family of people. Each one is different, but you can hear that they belong together.', visual: { kind: 'flow', steps: ['one family', 'different voices', 'the same sound'] } },
-          'Clapping at the end says thank you to the people who played.'] },
     },
-    sources: ['Aligned with TEKS Fine Arts 117.103(b)(1)(A) (identify the differences between the five voices, including singing, speaking, inner, whispering, and calling voices), 117.103(b)(1)(B) (identify the timbre of adult and child singing voices), 117.103(b)(1)(C) (identify the timbre of instrument families), 117.103(b)(3)(A) in part (sing songs and play musical games, including rhymes, folk music, and seasonal music; this lesson teaches that people everywhere sing rhymes, folk songs and songs for holidays and play music games, and leaves out singing a song and playing a musical game) and 117.103(b)(4)(A) in part (identify and demonstrate appropriate audience behavior during live or recorded performances; this lesson teaches how a good audience sits quietly, listens and claps at the end, and leaves out demonstrating it at a performance), and the National Core Arts Standards, MU:Re7.2.Ka (with guidance, demonstrate how a specific music concept (such as beat or melodic direction) is used in music).'],
-    generators: ['ak-voices', 'ak-voices', 'ak-voices', 'ak-voices', 'ak-voices'],
+    sources: ['Aligned with TEKS Fine Arts 117.103(b)(1)(A) (identify the differences between the five voices, including singing, speaking, inner, whispering, and calling voices), 117.103(b)(1)(B) in part (identify the timbre of adult and child singing voices; this lesson teaches how a grown-up\'s and a child\'s singing voices differ, in words, and leaves out hearing the timbre), 117.103(b)(1)(C) in part (identify the timbre of instrument families; this lesson teaches the three families, by how each is played, and leaves out hearing the timbre), 117.103(b)(3)(A) in part (sing songs and play musical games, including rhymes, folk music, and seasonal music; this lesson teaches that people everywhere sing songs and play music games, and leaves out singing a song and playing a musical game) and 117.103(b)(4)(A) in part (identify and demonstrate appropriate audience behavior during live or recorded performances; this lesson teaches what a good audience does, and leaves out demonstrating it at a performance), and the National Core Arts Standards, MU:Re7.2.Ka in part (with guidance, demonstrate how a specific music concept (such as beat or melodic direction) is used in music; this lesson teaches how voices and instruments make their sounds, and leaves out demonstrating it).'],
+    generators: ['ak-which-voice', 'ak-family', 'ak-how-played', 'ak-same-family', 'ak-audience'],
   },
 ]; }
+// Lines, shapes and forms. Which one is the zigzag? Three drawn lines, each kind in three drawings of its own.
+const QTSA_LINES = { straight: ['A straight line', 'never bends or turns.'], curved: ['A curved line', 'bends, and it has no sharp corners.'], zigzag: ['A zigzag line', 'goes back and forth, with sharp corners.'] };
+function qtsaTapLine(rng) { const ks = Object.keys(QTSA_LINES); const k = pick(rng, ks); const T = (x) => qtsaT(`line.${x}${randInt(rng, 1, 3)}`); return qtsaAsk(rng, { prompt: `Which one is the ${k} line?`, answer: T(k), key: `qtsa line ${k}`, explain: `This line ${QTSA_LINES[k][1]}`, wrong: ks.filter((x) => x !== k).map((x) => [T(x), 'This line', QTSA_LINES[x][1]]) }); }
+// Which kind of line is the thick part? A real thing with one edge drawn thick, and the three kinds to match it to.
+export const QTSA_EDGES = { straight: ['table', 'door', 'ladder', 'ruler'], curved: ['rainbow', 'hill', 'bowl', 'moon'], zigzag: ['lightning', 'saw', 'crown', 'peaks'] };
+const QTSA_EDGE_WHY = { straight: { curved: 'bends, and this part does not bend at all.', zigzag: 'has sharp corners, and this part has none.' }, curved: { straight: 'never bends, and this part bends all the way.', zigzag: 'has sharp corners, and this part has none.' }, zigzag: { straight: 'never turns, and this part turns again and again.', curved: 'has no sharp corners, and this part has some.' } };
+function qtsaEdge(rng) { const k = pick(rng, Object.keys(QTSA_EDGES)); const t = pick(rng, QTSA_EDGES[k]); return qtsaAsk(rng, { prompt: 'Which kind of line is the thick part?', show: `edge.${t}`, answer: qtsaT(`line.${k}1`), key: `qtsa edge ${t}`, explain: `The thick part is ${QTSA_LISTS.edge[t]}. It ${QTSA_LINES[k][1]}`, wrong: Object.keys(QTSA_EDGES).filter((x) => x !== k).map((x) => [qtsaT(`line.${x}1`), QTSA_LINES[x][0], QTSA_EDGE_WHY[k][x]]) }); }
+// Is this a shape or a form? Four flat ones and four thick ones.
+const QTSA_FLAT = ['circle', 'square', 'triangle', 'star']; const QTSA_THICK = ['ball', 'box', 'cone', 'can'];
+function qtsaForm(rng) { const flat = rng() < 0.5; const t = pick(rng, flat ? QTSA_FLAT : QTSA_THICK); const [yes, no] = flat ? ['A shape', 'A form'] : ['A form', 'A shape']; return qtsaAsk(rng, { prompt: 'Is this a shape or a form?', show: `form.${t}`, answer: yes, key: `qtsa form ${t}`, explain: flat ? `The ${t} is flat, so it is a shape.` : `The ${t} is thick, and you could hold it, so it is a form.`, wrong: [[no, no, flat ? 'is thick enough to hold, and this one is flat.' : 'is flat, and you could hold this one in your hand.']] }); }
+// Does this line make a shape? Five lines that come back to their start, and five with a gap, some of them small.
+function qtsaClosed(rng) { const yes = rng() < 0.5; const n = randInt(rng, 1, 5); return qtsaAsk(rng, { prompt: 'Does this line make a shape?', show: `path.${yes ? 'shut' : 'open'}${n}`, yes, key: `qtsa path ${yes} ${n}`, explain: yes ? 'Yes. It comes all the way back to its start, so it closes.' : 'No. There is a gap, so it never comes back to its start.', why: yes ? 'would mean the line has a gap, but it comes all the way back.' : 'would mean the line comes back to its start, but there is a gap.' }); }
+// Would this feel rough or smooth? Five of each, every one a thing with one fair answer.
+export const QTSA_FEELS = { rough: { bark: 'cracks and bumps', pinecone: 'pointy scales', wall: 'bumpy stones', rope: 'scratchy twists', sandpaper: 'tiny scratchy grains' }, smooth: { glass: 'no bumps at all', spoon: 'no bumps at all', plate: 'a slippery top', apple: 'slippery skin', window: 'no bumps at all' } };
+function qtsaFeel(rng) { const k = pick(rng, Object.keys(QTSA_FEELS)); const t = pick(rng, Object.keys(QTSA_FEELS[k])); const has = `${QTSA_LISTS.feel[t].replace(/^an? (?:drinking |metal |dinner |tree )?|^tree /, '')} has ${QTSA_FEELS[k][t]}`; const [yes, no] = k === 'rough' ? ['Rough', 'Smooth'] : ['Smooth', 'Rough']; return qtsaAsk(rng, { prompt: 'Would this feel rough or smooth?', show: `feel.${t}`, answer: yes, key: `qtsa feel ${t}`, explain: `${/^(?:bark|sandpaper)/.test(has) ? qtsaCap(has) : `The ${has}`}, so it feels ${k}.`, wrong: [[no, no, k === 'rough' ? `would slide under your finger, and this has ${QTSA_FEELS[k][t]}.` : `would be bumpy or scratchy, and this has ${QTSA_FEELS[k][t]}.`]] }); }
+
+// Colors, patterns and balance. What color do these two make, and which one does she add? Paint only: three colors that painters start with,
+// and the three they make. Every wrong color hears what it would need, or what the paint would turn into.
+const QTSA_MIXES = { orange: ['red', 'yellow'], green: ['blue', 'yellow'], purple: ['red', 'blue'] }; const QTSA_PRIMARY = ['red', 'yellow', 'blue']; const qtsaMade = (a, b) => Object.keys(QTSA_MIXES).find((k) => QTSA_MIXES[k].includes(a) && QTSA_MIXES[k].includes(b));
+function qtsaMix(rng) { const ks = Object.keys(QTSA_MIXES); const k = pick(rng, ks); const two = shuffle(rng, [...QTSA_MIXES[k]]); const gone = QTSA_PRIMARY.find((c) => !two.includes(c)); const sw = (c) => `swatch:${c}`;
+  if (rng() < 0.4) return qtsaAsk(rng, { prompt: 'What color do these two make?', show: `paint.${two[0]}+paint.${two[1]}`, answer: sw(k), key: `qtsa mix ${k}`, explain: `${qtsaCap(two[0])} and ${two[1]} make ${k}.`, wrong: ks.filter((x) => x !== k).map((x) => [sw(x), qtsaCap(x), `needs ${gone}, and there is no ${gone} here.`]) });
+  const [has, add] = two; return qtsaAsk(rng, { story: `Mireya has ${has} paint, and she wants ${k}.`, prompt: 'Which color does she add?', show: `paint.${has}`, answer: sw(add), key: `qtsa add ${has} ${k}`, explain: `${qtsaCap(has)} and ${add} make ${k}.`, wrong: [[sw(has), qtsaCap(has), `is what she has. More of it is still ${has}.`], [sw(gone), qtsaCap(gone), `with ${has} would make ${qtsaMade(has, gone)}.`]] }); }
+// Warm or cool? One color, or the same four pictures painted both ways, so what a picture shows never tells.
+const QTSA_WARM = ['red', 'orange', 'yellow']; const QTSA_COOL = ['blue', 'green', 'purple'];
+function qtsaWarm(rng) { const warm = rng() < 0.5; const one = rng() < 0.5; const [yes, no] = warm ? ['Warm', 'Cool'] : ['Cool', 'Warm']; const c = pick(rng, warm ? QTSA_WARM : QTSA_COOL); const t = pick(rng, Object.keys(QTSA_LISTS.warm)); const like = warm ? 'fire and sun' : 'deep water and shade';
+  return qtsaAsk(rng, { prompt: one ? 'Is this color warm or cool?' : 'Are these colors warm or cool?', show: one ? `paint.${c}` : `${warm ? 'warm' : 'cool'}.${t}`, answer: yes, key: `qtsa warm ${one ? c : `${warm} ${t}`}`, explain: one ? `${qtsaCap(c)} is one of the ${yes.toLowerCase()} colors.` : `These are the colors of ${like}, so they are ${yes.toLowerCase()}.`, wrong: [[no, no, one ? `colors are ${(warm ? QTSA_COOL : QTSA_WARM).slice(0, 2).join(', ')} and ${(warm ? QTSA_COOL : QTSA_WARM)[2]}.` : `colors are the ones in ${warm ? 'deep water and shade' : 'fire and sun'}, and there are none here.`]] }); }
+// Is this a pattern? A bit that comes again and again, or a row where nothing does.
+export const QTSA_ROWS = { yes: { cscscs: 2, tctctc: 2, stst: 2, cctcct: 3, sscssc: 3, cstcst: 3, tsctsc: 3, csscss: 3 }, no: ['ctsscs', 'ctctst', 'cttscs', 'cscsst', 'tctssc', 'sctctt', 'sstcst', 'csstts'] };
+function qtsaPattern(rng) { const yes = rng() < 0.5; const row = pick(rng, yes ? Object.keys(QTSA_ROWS.yes) : QTSA_ROWS.no); const bit = yes ? [...row.slice(0, QTSA_ROWS.yes[row])].map((c) => QTSA_SHAPES[c]).join(', ') : '';
+  return qtsaAsk(rng, { prompt: 'Is this a pattern?', show: `pat.${row}`, yes, key: `qtsa pat ${row}`, explain: yes ? `Yes. ${qtsaCap(bit)} comes again and again.` : 'No. Nothing here comes again and again.', why: yes ? `would mean nothing repeats, but ${bit} comes again and again.` : 'would mean one bit comes again and again, but nothing here does.' }); }
+// Which picture is balanced? A big shape is drawn with just the room of two small ones, so two small ones can balance it, and both sides alike is
+// not the only answer. A leaning picture hears what is on its two sides.
+const QTSA_EVEN = ['B.B', 'Q.Q', 'b.b', 'q.q', 'B.bb', 'bb.B', 'Q.qq', 'qq.Q', 'bb.bb', 'qq.qq']; const QTSA_LEAN = ['B.b', 'b.B', 'Q.q', 'q.Q', 'B.o', 'o.B', 'Q.o', 'o.Q', 'bb.b', 'b.bb', 'q.qq', 'qq.q', 'bb.o', 'o.qq'];
+function qtsaBalance(rng) { const a = pick(rng, QTSA_EVEN); const two = qtsaSome(rng, QTSA_LEAN, 2); const side = (t) => t.split('.').map(qtsaSide); return qtsaAsk(rng, { prompt: 'Which picture is balanced?', answer: qtsaT(`bal.${a}`), key: `qtsa bal ${a}`, explain: `It has ${side(a)[0]} on one side and ${side(a)[1]} on the other, so both sides look just as heavy.`, wrong: two.map((t) => [qtsaT(`bal.${t}`), 'This picture', `leans. It has ${side(t).join(' against ')}.`]) }); }
+// Which piece makes it balanced? One side is full and one is empty.
+function qtsaPiece(rng) { const s = pick(rng, ['b', 'q']); const S = s.toUpperCase(); const [has, right, wrong] = pick(rng, [[S, S, [s, s + s + s]], [S, s + s, [s, s + s + s]], [s + s, S, [s, s + s + s]], [s + s, s + s, [s, s + s + s]], [s, s, [S, s + s]], [s, s, [s + s, s + s + s]]]); const P = (x) => qtsaT(`piece.${x}`); const many = (x) => (/^..+$/.test(x) ? 'look' : 'looks');
+  return qtsaAsk(rng, { prompt: 'Which one goes on the empty side to balance it?', show: `bal.${has}.o`, answer: P(right), key: `qtsa piece ${has} ${right}`, explain: `${qtsaCap(qtsaSide(right))} ${many(right)} just as heavy as ${qtsaSide(has)}.`, wrong: wrong.map((x) => [P(x), qtsaCap(qtsaSide(x)), `${many(x)} too ${qtsaWeigh(x) > qtsaWeigh(has) ? 'heavy' : 'light'} for that. The picture would lean.`]) }); }
+
+// What a picture says. What is its subject? The thing that is big and near the front, never the small one far behind it.
+const qtsaA = (s) => qtsaCap(qtsaAn(QTSA_SUBJECTS[s]));
+function qtsaSubject(rng) { const [big, small, none] = qtsaSome(rng, Object.keys(QTSA_SUBJECTS), 3); return qtsaAsk(rng, { prompt: 'What is the subject of this picture?', show: `pict.${big}.${small}`, answer: qtsaA(big), key: `qtsa subject ${big} ${small}`, explain: `The ${big} is big and near the front, so it is the subject.`, wrong: [[qtsaA(small), qtsaA(small), 'is there, but it is small and far away.'], [qtsaA(none), qtsaA(none), 'is nowhere in this picture. Look at what is big and near the front.']] }); }
+// Which picture's subject is the one named? In one wrong picture that thing is there too, small and far away.
+function qtsaTapSubject(rng) { const [s, x, y] = qtsaSome(rng, Object.keys(QTSA_SUBJECTS), 3); const T = (a, b) => qtsaT(`pict.${a}.${b}`); const far = pick(rng, [x, y]); return qtsaAsk(rng, { prompt: `Which picture's subject is a ${s}?`, answer: T(s, far), key: `qtsa tap subject ${s} ${far}`, explain: `The ${s} is big and near the front, so this picture is mostly about it.`, wrong: [[T(x, s), 'This picture', `has a ${s} far away, but it is mostly about the ${x}.`], [T(y, x), 'This picture', `is mostly about a ${y}. There is no ${s} here.`]] }); }
+// Which question did she answer? What a picture shows, or how it makes her feel. The words feel and show are never in what she says, and a
+// face in the picture can be happy or sad, which is something it shows.
+export const QTSA_SAID = [['show', 'There is a boat on a lake.'], ['show', 'I see two birds in a tree.'], ['show', 'The boy in it is crying.'], ['show', 'A cat is asleep on a red chair.'], ['show', 'There is snow on the roof.'], ['show', 'I see a girl with a big smile.'], ['feel', 'It makes me want to dance.'], ['feel', 'I am a little scared when I look at it.'], ['feel', 'It makes me miss my cousin.'], ['feel', 'I get sleepy when I look at it.'], ['feel', 'It makes me laugh.'], ['feel', 'I want to look at it all day, because it is so calm.']];
+const QTSA_TWOQ = { show: 'What does it show?', feel: 'How does it make me feel?' };
+function qtsaQuestion(rng) { const k = pick(rng, ['show', 'feel']); const o = k === 'show' ? 'feel' : 'show'; const r = pick(rng, QTSA_SAID.filter((x) => x[0] === k)); const [N, she] = qtsaWho(pick(rng, ['k', 'u', 'm', 't', 'e'])); return qtsaAsk(rng, { story: `${N} looks at a picture and says, ${/^I /.test(r[1]) ? r[1] : r[1].charAt(0).toLowerCase() + r[1].slice(1)}`, prompt: `Which question did ${she} answer?`, answer: QTSA_TWOQ[k], key: `qtsa said ${QTSA_SAID.indexOf(r)}`, explain: k === 'show' ? 'Anybody could point to that in the picture, so it tells what the picture shows.' : `That is about ${N}, so it tells how the picture makes ${qtsaWho(Object.keys(QTSA_KIDS).find((w) => qtsaWho(w)[0] === N))[3]} feel.`, wrong: [[QTSA_TWOQ[o], 'That one', k === 'show' ? 'asks about the one who is looking, and this tells about things in the picture.' : 'asks what is in the picture, and this tells about the one who is looking.']] }); }
+// Who is right? Two children say how a picture feels to them, and both are right; or they say what it shows, and only one of them is.
+export const QTSA_FEELINGS = [['calm', 'lonely'], ['spooky', 'cozy'], ['happy', 'silly'], ['sad', 'quiet'], ['exciting', 'scary']];
+function qtsaRight(rng) { const [w1, w2] = qtsaSome(rng, ['k', 'u', 'm', 't', 'e'], 2); const [A, B] = [qtsaWho(w1)[0], qtsaWho(w2)[0]]; const [big, small, none] = qtsaSome(rng, Object.keys(QTSA_SUBJECTS), 3); const k = pick(rng, ['both', 'first', 'last']); const show = `pict.${big}.${small}`; const prompt = 'Who is right?'; const BOTH = 'Both of them';
+  if (k === 'both') { const f = shuffle(rng, [...pick(rng, QTSA_FEELINGS)]); return qtsaAsk(rng, { story: `${A} says this picture feels ${f[0]}. ${B} says it feels ${f[1]}.`, prompt, show, answer: BOTH, key: `qtsa right both ${[...f].sort().join(' ')} ${big}`, explain: 'A feeling belongs to the one who feels it, so two different feelings can both be right.', wrong: [[A, A, `is right that it feels ${f[0]} to ${qtsaWho(w1)[3]}, but what about ${B}?`], [B, B, `is right that it feels ${f[1]} to ${qtsaWho(w2)[3]}, but what about ${A}?`]] }); }
+  const [yes, no] = k === 'first' ? [A, B] : [B, A]; const say = (n) => `a ${n === yes ? big : none}`; return qtsaAsk(rng, { story: `${A} says this picture shows ${say(A)}. ${B} says it shows ${say(B)}.`, prompt, show, answer: yes, key: `qtsa right ${k} ${big} ${none}`, explain: `You can point to the ${big}. There is no ${none} here.`, wrong: [[no, no, `said ${none}, and there is no ${none} to point to.`], [BOTH, BOTH, `would mean there is a ${none} here too, and nobody could point to one.`]] }); }
+// Why was this art made? Four reasons, three small stories each.
+const QTSA_WHYS = { kind: ['To say something kind', 'is for a person who will open it, and nobody is being told something here.'], remember: ['To remember somebody', 'is about a person who is missed or far away, and there is none here.'], story: ['To tell a story', 'shows first one event and then another, and this does not.'], plain: ['To make a plain thing pretty', 'starts with a plain thing we use, and there is none here.'] };
+export const QTSA_MADE = [['kind', 'The class draws a big card for a friend who is sick.'], ['kind', 'Efrain paints flowers on paper and gives it to his bus driver, to thank her.'], ['kind', 'A girl draws a cake with candles and mails it to her cousin for his birthday.'], ['remember', 'A family has a painting of Great-Grandma on the wall, so the little ones will know her face.'], ['remember', 'A town makes a statue of a doctor who helped people there long ago.'], ['remember', 'A boy draws the friend who moved away, and keeps the drawing by his bed.'], ['story', 'A girl draws six pictures in a row. A bear loses his hat, looks for it, and finds it.'], ['story', 'On a long wall, a painter shows a boat leaving, then a storm, and then the boat home again.'], ['story', 'A boy makes a little book of drawings about a snail who runs a race.'], ['plain', 'Efrain\'s aunt paints blue birds around a white bowl.'], ['plain', 'A man carves leaves into the back of a wooden chair.'], ['plain', 'The class paints bright dots on the gray trash cans at the park.']];
+function qtsaWhyArt(rng) { const k = pick(rng, Object.keys(QTSA_WHYS)); const r = pick(rng, QTSA_MADE.filter((x) => x[0] === k)); const wrong = qtsaSome(rng, Object.keys(QTSA_WHYS).filter((x) => x !== k), 2); return qtsaAsk(rng, { story: r[1], prompt: 'Why did they make this art?', answer: QTSA_WHYS[k][0], key: `qtsa made ${QTSA_MADE.indexOf(r)}`, explain: { kind: 'Somebody will open it and hear something kind.', remember: 'It helps people keep somebody in mind.', story: 'Things happen in it, one after another.', plain: 'It was a plain thing before, and now it is lovely to look at.' }[k], wrong: wrong.map((x) => [QTSA_WHYS[x][0], 'That reason', QTSA_WHYS[x][1]]) }); }
+
+// Beat and sound. Which row goes long, short, short, long? The rows are bars, long and short, and every row has four sounds, so counting never tells.
+const QTSA_FOURS = ['lssl', 'slls', 'llss', 'ssll', 'lsls', 'slsl', 'lsss', 'sssl', 'llls', 'slll'];
+function qtsaReadRow(rng) { const [a, b, c] = qtsaSome(rng, QTSA_FOURS, 3); return qtsaAsk(rng, { prompt: `Which one goes ${qtsaLongShort(a)}?`, answer: qtsaT(`sound.${a}`), key: `qtsa row ${a}`, explain: 'A long bar is a long sound, and a short bar is a short one. Say it and point to each bar.', wrong: [b, c].map((r) => [qtsaT(`sound.${r}`), 'This one', `goes ${qtsaLongShort(r)}.`]) }); }
+// Does this show a beat or a rhythm? Even dots, or bars that are long and short.
+function qtsaBeatOr(rng) { const beat = rng() < 0.5; const tok = beat ? `beat.${pick(rng, ['xxxx', 'xxxxx', 'xxxxxx', 'xoxox', 'xoxoxox', 'xxxxxxx'])}` : `sound.${pick(rng, ['lssl', 'slls', 'lsl', 'sls', 'lsls', 'ssl', 'lss'])}`; const [yes, no] = beat ? ['A beat', 'A rhythm'] : ['A rhythm', 'A beat'];
+  return qtsaAsk(rng, { prompt: 'Does this show a beat or a rhythm?', show: tok, answer: yes, key: `qtsa beat or ${tok}`, explain: beat ? 'Every dot and every space is the same, so this is a beat.' : 'Some sounds are long and some are short, so this is a rhythm.', wrong: [[no, no, beat ? 'has long and short sounds, and these are all the same.' : 'stays the same all the way, and these are long and short.']] }); }
+// Is this a steady beat? The spaces are all the same, near or far apart, or one of them is not.
+export const QTSA_STEADY = { yes: ['xxxx', 'xxxxx', 'xxxxxx', 'xoxox', 'xoxoxox', 'xooxoox', 'xxxxxxx'], no: ['xxoxx', 'xoxxx', 'xxxoox', 'xxooxx', 'xooxxx', 'xxoxxox', 'xoxxoox', 'xxxxoox'] };
+function qtsaSteady(rng) { const yes = rng() < 0.5; const row = pick(rng, QTSA_STEADY[yes ? 'yes' : 'no']); return qtsaAsk(rng, { prompt: 'Is this a steady beat?', show: `beat.${row}`, yes, key: `qtsa steady ${row}`, explain: yes ? 'Yes. Every space is the same size, so the beat is steady.' : 'No. The spaces are not all the same size, so it is not steady.', why: yes ? 'would mean the spaces are different sizes, but every one is the same.' : 'would mean every space is the same size, but some are bigger.' }); }
+// What changed in the song? How fast, how loud or how high. Every scene tells one change and says the other two did not happen, or could not.
+const QTSA_CHANGE = { fast: ['How fast it is', 'tells whether the beats come quickly or slowly, and they kept the same speed.'], loud: ['How loud it is', 'tells whether it is loud or soft, and that stayed the same.'], high: ['How high it is', 'tells whether the notes are high or low, and that stayed the same.'] };
+export const QTSA_SONGS = [['fast', 'The marchers were strolling. Now the drummer hurries, and their feet have to hurry too.'], ['fast', 'The song starts out sleepy. Then the beats come closer together, and everybody has to clap quicker.'], ['fast', 'They sing the train song again and again, quicker each time, until nobody can keep up.'], ['fast', 'At the end, the singer slows down, and each beat waits a little longer.'], ['loud', 'The baby falls asleep, so Dad sings the same song in almost a whisper.'], ['loud', 'One child hums the tune. Then the whole class joins in, and you can hear it down the hall.'], ['loud', 'Mireya taps the drum with one finger, and then she bangs it with both hands.'], ['loud', 'A band marches away down the street, and the same song gets softer and softer.'], ['high', 'Grandpa hums the tune way down low, and then Grandma hums it up high, just as softly.'], ['high', 'The flute climbs up and up, like somebody going up the stairs.'], ['high', 'Dad sings a line in his low voice, and Mireya answers him way up high.'], ['high', 'Ulises plays the low notes on the piano, and then he slides over to the high ones.']];
+function qtsaChanged(rng) { const k = pick(rng, Object.keys(QTSA_CHANGE)); const r = pick(rng, QTSA_SONGS.filter((x) => x[0] === k)); return qtsaAsk(rng, { story: r[1], prompt: 'What changed?', answer: QTSA_CHANGE[k][0], key: `qtsa changed ${QTSA_SONGS.indexOf(r)}`, explain: { fast: 'The beats came at a new speed.', loud: 'It got louder or softer.', high: 'The pitch moved up or down.' }[k], wrong: Object.keys(QTSA_CHANGE).filter((x) => x !== k).map((x) => [QTSA_CHANGE[x][0], QTSA_CHANGE[x][0], QTSA_CHANGE[x][1]]) }); }
+// Which one sounds higher, or lower? Seven pairs, each a small thing and a big one of its own kind, asked both ways.
+export const QTSA_PITCH = [['bird', 'drum'], ['littlebell', 'bigbell'], ['mouse', 'cow'], ['whistle', 'ship'], ['kitten', 'lion'], ['flute', 'tuba'], ['bird', 'cow'], ['whistle', 'drum']];
+function qtsaPitch(rng) { const [hi, lo] = pick(rng, QTSA_PITCH); const up = rng() < 0.5; const [yes, no] = up ? [hi, lo] : [lo, hi]; const n = (t) => qtsaCap(QTSA_LISTS.snd[t]); return qtsaAsk(rng, { prompt: up ? 'Which one sounds higher?' : 'Which one sounds lower?', answer: qtsaT(`snd.${yes}`), key: `qtsa pitch ${hi} ${lo} ${up}`, explain: `${n(hi)} has a high pitch, and ${QTSA_LISTS.snd[lo]} has a low one.`, wrong: [[qtsaT(`snd.${no}`), n(no), up ? 'makes a deep sound, way down low.' : 'makes a thin sound, way up high.']] }); }
+
+// Voices and instruments. Which voice fits? Five voices, three small scenes each. The pictures show how each voice is made, and the voice names
+// each one after a tap.
+const QTSA_VOICES = { talk: ['speaking', 'is for talking to somebody who is near you.'], whisper: ['whispering', 'is so quiet that only somebody close by can hear it.'], call: ['calling', 'is big, to reach somebody far away.'], sing: ['singing', 'holds the sounds long and moves up and down.'], inner: ['inner', 'stays in your head, so nobody else can hear it.'] };
+export const QTSA_VOICE_FOR = [['talk', 'Efrain is telling a friend who sits beside him about his day.', 'His friend is near, and nobody is asleep.'], ['talk', 'Efrain answers the teacher when she asks how old he is.', 'She is near, and she wants to hear his answer.'], ['talk', 'Efrain asks the man behind the lunch counter for soup.', 'The man is near, and he needs to hear every word.'], ['whisper', 'The baby is asleep beside Efrain, and he has to tell Dad something.', 'Dad can hear a whisper, and the baby will sleep on.'], ['whisper', 'The play has started, and Efrain needs to tell his aunt that he lost his ticket.', 'A whisper reaches his aunt and leaves the play alone.'], ['whisper', 'Efrain has a secret for one friend, and lots of children are close by.', 'Only the friend will hear a whisper.'], ['call', 'Efrain\'s sister is way across the field, and it is time to go home.', 'She is far away, so his voice has to be big.'], ['call', 'The dog has run to the far end of the beach, and Efrain wants him back.', 'The dog is far away, so his voice has to be big.'], ['call', 'Grandma is up on the hill, and Efrain is down at the gate with her lunch.', 'She is far away, so his voice has to be big.'], ['sing', 'Everybody has a candle and a cake, and the tune is about to begin.', 'A tune needs a voice that moves up and down.'], ['sing', 'Dad starts a song in the car, and Efrain knows the tune.', 'A tune needs a voice that moves up and down.'], ['sing', 'The class stands up to do the clapping song with its tune.', 'A tune needs a voice that moves up and down.'], ['inner', 'Efrain reads a sign to himself, and no sound comes out.', 'No sound came out, so the words are in his head.'], ['inner', 'Efrain counts his steps, and his lips never move.', 'His lips never move, so the numbers are in his head.'], ['inner', 'Efrain thinks of a wish and keeps it all to himself.', 'Nobody hears it, so the wish is in his head.']];
+function qtsaVoice(rng) { const k = pick(rng, Object.keys(QTSA_VOICES)); const r = pick(rng, QTSA_VOICE_FOR.filter((x) => x[0] === k)); const wrong = qtsaSome(rng, Object.keys(QTSA_VOICES).filter((x) => x !== k), 2); const n = (x) => `His ${QTSA_VOICES[x][0]} voice`;
+  return qtsaAsk(rng, { story: r[1], prompt: 'Which voice fits?', answer: qtsaT(`kid.e.${k}`), key: `qtsa voice ${QTSA_VOICE_FOR.indexOf(r)}`, explain: `${n(k)}. ${r[2]}`, wrong: wrong.map((x) => [qtsaT(`kid.e.${x}`), n(x), QTSA_VOICES[x][1]]) }); }
+// The instrument families: the strings, the winds and the percussion, told by what a player does.
+export const QTSA_FAMILY = { strings: ['guitar', 'violin', 'harp'], winds: ['flute', 'trumpet', 'tuba'], percussion: ['drum', 'shaker', 'tambourine'] }; const QTSA_FAMILY_SAYS = { strings: ['Strings', 'have strings to pluck or bow', 'has strings'], winds: ['Winds', 'have a place to blow', 'has a place to blow'], percussion: ['Percussion', 'is hit or shaken', 'is hit or shaken'] };
+const qtsaInst = (t) => `The ${t}`;
+function qtsaFamily(rng) { const k = pick(rng, Object.keys(QTSA_FAMILY)); const t = pick(rng, QTSA_FAMILY[k]); return qtsaAsk(rng, { prompt: `Which family is the ${t} in?`, show: `inst.${t}`, answer: QTSA_FAMILY_SAYS[k][0], key: `qtsa family ${t}`, explain: `${qtsaInst(t)} ${QTSA_FAMILY_SAYS[k][2]}, so it is ${k === 'percussion' ? 'percussion' : `one of the ${k}`}.`, wrong: Object.keys(QTSA_FAMILY).filter((x) => x !== k).map((x) => [QTSA_FAMILY_SAYS[x][0], QTSA_FAMILY_SAYS[x][0], `${QTSA_FAMILY_SAYS[x][1]}. Look at how a ${t} makes its sound.`]) }); }
+export const QTSA_PLAYED = { strings: ['Which one has strings to pluck or bow?'], winds: ['Which one do you blow?'], percussion: ['Which one do you hit or shake?'] };
+function qtsaPlayed(rng) { const k = pick(rng, Object.keys(QTSA_FAMILY)); const t = Object.fromEntries(Object.keys(QTSA_FAMILY).map((x) => [x, pick(rng, QTSA_FAMILY[x])])); return qtsaAsk(rng, { prompt: QTSA_PLAYED[k][0], answer: qtsaT(`inst.${t[k]}`), key: `qtsa played ${t[k]}`, explain: `${qtsaInst(t[k])} ${QTSA_FAMILY_SAYS[k][2]}.`, wrong: Object.keys(t).filter((x) => x !== k).map((x) => [qtsaT(`inst.${t[x]}`), qtsaInst(t[x]), `${QTSA_FAMILY_SAYS[x][2]}, and it makes its sound that way.`]) }); }
+function qtsaSame(rng) { const k = pick(rng, Object.keys(QTSA_FAMILY)); const [t, mate] = qtsaSome(rng, QTSA_FAMILY[k], 2); const [x, y] = Object.keys(QTSA_FAMILY).filter((f) => f !== k); const wrong = [pick(rng, QTSA_FAMILY[x]), pick(rng, QTSA_FAMILY[y])]; return qtsaAsk(rng, { prompt: `Which one is in the same family as the ${t}?`, show: `inst.${t}`, answer: qtsaT(`inst.${mate}`), key: `qtsa same ${t} ${mate}`, explain: `The ${t} and the ${mate} both ${{ strings: 'have strings', winds: 'need somebody to blow', percussion: 'are hit or shaken' }[k]}.`, wrong: wrong.map((w, i) => [qtsaT(`inst.${w}`), qtsaInst(w), `${QTSA_FAMILY_SAYS[[x, y][i]][2]}, and a ${t} does not make its sound that way.`]) }); }
+// Is he being a good audience? Clapping is right at the end and when the players ask, and not in the middle of a soft song.
+export const QTSA_AUDIENCE = [[true, 'The song is over, and Efrain claps for the players.', 'the song was over'], [true, 'The singer says, clap along with me, and Efrain claps along.', 'the singer asked them to clap'], [true, 'Efrain does not like the song much, and he listens quietly so that others can hear.', 'he let everyone else hear'], [true, 'Efrain has to cough, so he covers his mouth and turns away.', 'he kept it as quiet as he could'], [true, 'The drummer waves for everybody to dance, and Efrain gets up and dances.', 'the drummer asked them to dance'], [false, 'A girl is playing a soft song, and Efrain tells a joke out loud.', 'his joke covers up the soft song'], [false, 'The violin is still playing, and Efrain runs back and forth in front of it.', 'people cannot watch or listen'], [false, 'A boy plays a wrong note, and Efrain laughs at him.', 'laughing at somebody can hurt'], [false, 'The singer asks everybody to listen to one quiet part, and Efrain claps through it.', 'she asked them to listen'], [false, 'The song is over and everybody claps, and Efrain shouts that his was better.', 'the players worked hard for them']];
+function qtsaAudience(rng) { const yes = rng() < 0.5; const r = pick(rng, QTSA_AUDIENCE.filter((x) => x[0] === yes)); return qtsaAsk(rng, { story: r[1], prompt: 'Is Efrain being a good audience?', show: 'kid.e.stand', yes, key: `qtsa audience ${QTSA_AUDIENCE.indexOf(r)}`, explain: `${yes ? 'Yes' : 'No'}, because ${r[2]}.`, why: `would mean he is ${yes ? 'bothering somebody' : 'a kind listener'}, but ${r[2]}.` }); }
 // Art and music appreciation for the 3 to 5 band (2026-09-29, pass GF), at grade 3, beside the grade 3 art course and the
 // grade 4 music course, so it takes the ground they leave: the principles of design, art across time and place, the
 // instrument families and musical forms, and listening with a purpose. Texas codes are §117.111 (Art, Grade 3) and
@@ -29057,55 +29208,51 @@ function PHIL3_MODULES() { return [
     generators: ['p3-fair', 'p3-fair', 'p3-fair', 'p3-fair', 'p3-fair'],
   },
 ]; }
-// -----------------------------------------------------------------------------------------------------------------
-// SPEECHK_MODULES: the four lessons of the kindergarten speech course (2026-09-30, pass GT; full standard, pass KD).
-// In plain terms: each object below is one lesson a five-year-old hears read aloud. `script` is what the child hears, one
-// line at a time with the picture beside it, so for a pre-reader the script is the lesson; `paragraphs` say the same for a
-// grown-up reading along, `keyIdea` is the takeaway, `example` gives the pictures and the extra examples shown after a
-// miss, `sources` names the Texas standard the lesson meets (the kindergarten oral language strand, read in 19 TAC
-// §110.2(b)(1)) and the national standard beside it, and `generators` lists the question banks below.
-// The course sits above the Texas minimum at Mikey's direction: Texas has no kindergarten speech course of its own.
-// Pass KD: listening is taught as brain and body, since people listen in different ways (Social Thinking retired the
-// narrower whole body listening); the end of a word is taught by the words its last sound tells apart, because a voice
-// reads a clipped word such as "do" as another word; greetings, turns in a talk and feelings are said the way the
-// standards and a kind teacher would say them.
-// -----------------------------------------------------------------------------------------------------------------
+// Speech for kindergarten to grade 2 (2026-09-30, pass GT), rebuilt for kindergarten in pass QT (engineer SA, from KRB's sections 17 to 20; until
+// then each lesson dealt one table of questions whose wrong choices were mostly jokes, and most lines showed nothing). Four spoken lessons, a
+// picture on every line, five banks of five kinds in each, and every bank has the child listen or choose words, never say a rule back. `sources`
+// names the Texas standard each lesson meets (the kindergarten oral language strand, 19 TAC §110.2(b)(1), read from the published text), each in
+// part, because no question can hear a child speak.
 function SPEECHK_MODULES() { return [
+  // The new idea: listening happens in your brain, so what a body looks like does not tell. You know you listened when you can say it back.
   {
     id: 'my-listening-body',
     order: 1,
     title: 'Listening with my brain and body',
-    tagline: 'Your brain listens, and your body helps',
+    tagline: 'Hear it, think about it, and say it back',
     requires: [],
     lesson: {
-      paragraphs: ['Your ears hear every sound in the room, a fan humming, a chair scraping, a dog barking far away. Listening is more than hearing. When you listen, your brain picks out the words the person is saying and thinks about them, not about lunch.', 'Your body helps your brain listen. Turn toward the person who is talking, so you can hear them well and they can see you are listening. Keep your mouth quiet until it is your turn to talk, and keep your hands and feet to yourself, so your friends can listen too.', 'Children listen in different ways. Some listen best looking at the person\'s face, some listen best looking down, and some listen best holding something soft in their hands. Every one of them is listening when the brain is on the words.', 'If you do not understand, ask. You can say, what does that mean? Or, can you say it again, please? Asking is not rude. Asking is how listeners get it right.', 'When someone asks you a question, answer with more than one word, so they know what you mean. Not just yes, but yes, I saw the red bird.', 'After a story, try saying it back. What happened first? What happened last? If you can say it back, your brain was listening.'],
-      // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture of word boxes). It taught
-      // whole body listening as fixed rules, eyes on the speaker and hands and feet still, and a question marked looking at
-      // the floor wrong. Truesdale, who named whole body listening in 1990, calls it a tool, not a rule, and wrote that its
-      // eye-contact part should be changed or dropped for autistic children; Social Thinking, its publisher, now teaches it
-      // as listening with brain and body, because some people listen best moving, looking away or fidgeting. So the brain
-      // is the listener here, the body helps, and children listen in different ways (painting P26).
+      paragraphs: [
+        'Listening is more than hearing. When you listen, your brain picks out the words and thinks about them. Your body can help, and bodies help in different ways.',
+        'Some children look at the person who is talking, some look down, and some watch hands that sign. You cannot tell who is listening by looking, but you can tell when somebody says it back!',
+        'If you did not hear, ask to hear it again. If a word is new, ask what it means. Good listeners ask, because a guess can be wrong.'],
+      keyIdea: 'Listening means your brain is on the words. When you can say them back, you know you listened. When you are not sure, ask.',
+      example: { kind: 'studio', show: 'kid.b.think', caption: 'Benicio looks down, and he can say every word back. He was listening.',
+        another: ['Hearing is easy, and listening takes work. You can hear a whole story and not know one thing that happened in it.',
+          { text: 'Every question asks for its own kind of answer. Where wants a place, when wants a time, and who wants a person.', visual: { kind: 'studio', show: 'kid.x.ask' } }] },
+      pictures: [{ serial: 'P26', step: 3, alt: 'Children on a rug listening to their teacher in different ways' }],
       script: [
-        { say: 'Your ears hear every sound in the room, a fan, a chair, a dog far away.', show: { kind: 'icon', name: 'dog' } },
-        { say: 'Listening is more than hearing. When you listen, your brain picks out the words and thinks about them.', show: { kind: 'flow', steps: ['ears hear the words', 'your brain thinks about them'] } },
-        { say: 'Your body helps your brain listen. Turn toward the person who is talking.', show: null },
-        { say: 'Keep your mouth quiet until it is your turn. Keep your hands and feet to yourself, so your friends can listen too.', show: { kind: 'flow', steps: ['turn toward the person', 'quiet mouth', 'hands to yourself'] } },
-        { say: 'Children listen in different ways. Some look at the person\'s face, some look down, and some hold something soft.', show: null },
-        { say: 'Every one of them is listening, because their brains are on the words.', show: null },
-        { say: 'If you do not understand, ask. You can say, can you say it again, please?', show: null },
-        { say: 'Answer a question with more than one word. Not just yes, but yes, I saw the red bird.', show: { kind: 'icon', name: 'bird' } },
-        { say: 'After a story, say what happened first and what happened last. Then you know your brain was listening.', show: { kind: 'flow', steps: ['what happened first', 'what happened last'] } },
+        { say: 'Benicio hears a chair, a door and a dog far away. His ears hear every sound in the room.', show: { kind: 'row', items: [{ kind: 'icon', name: 'chair' }, { kind: 'icon', name: 'door' }, { kind: 'icon', name: 'dog' }] } },
+        { say: 'Listening is more than hearing! When Benicio listens, his brain picks out the words and thinks about them.', show: { kind: 'studio', show: 'kid.b.think' } },
+        { say: 'Your body can help your brain. When Amparo talks, Benicio turns toward her, and he keeps his hands and his voice quiet.', show: { kind: 'studio', show: 'kid.a.talk+kid.b.turn' } },
+        { say: 'Children listen in different ways. Amparo looks right at you, Benicio looks down, and Roshan holds something soft. Every one of them can be listening.', show: { kind: 'studio', show: 'kid.a.turn+kid.b.down+kid.r.soft' } },
+        { say: 'Xiomara listens with her eyes. She watches the teacher\'s hands sign, and she thinks about each sign.', show: { kind: 'studio', show: 'kid.g.sign+kid.x.stand' } },
+        { say: 'Is Benicio listening? He looks down, but the story is in his mind, so yes, he is. What if he looks right at you and thinks about lunch? Then the answer is no.', show: { kind: 'studio', show: 'kid.b.down' } },
+        { say: 'Children leave things all over! There is a yellow cup on a table, a green kite by a tree, and a book and a coat by the door. That is a lot to listen for.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'kite' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'coat' }] } },
+        { say: 'Listen, and see what stays in your head. Amparo left a red hat on a chair, and Roshan left a blue ball under a bed. What did Roshan leave? A blue ball, if you were listening!', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'ball' }] } },
+        { say: 'Where did Roshan leave it? Under a bed, where nobody will look. What color is the thing Amparo left? Red, because the hat was the red one and the ball was the blue one.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'hat' }] } },
+        { say: 'Which one says it back right? The red hat is on a chair, because every part of that is just what you heard. If you say the red hat is on a bed, you changed the place.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'chair' }] } },
+        { say: 'A truck goes by, so loud that Xiomara does not hear one word the teacher says. What can Xiomara say? Can you say it again, please?', voices: [['Can you say it again, please?', 'ask']], show: { kind: 'studio', show: 'kid.x.ask' } },
+        { say: 'What if one word is new to Roshan? He can ask, what does that word mean? And if a part was left out, he asks for that part, like, where does it go?', show: { kind: 'studio', show: 'kid.r.ask' } },
+        { say: 'Asking is not rude. A guess can be wrong, and asking is how Benicio gets it right.', show: { kind: 'studio', show: 'kid.b.ask+kid.g.stand' } },
+        { say: 'Somebody asks Amparo, where did you go? Which answer fits? We went to the pond. That one does, because it tells a place. We went after lunch is true too, but it tells a time.', show: { kind: 'studio', show: 'kid.a.talk' } },
+        { say: 'Now you try, with your grown-up. Listen to one thing that happened today, and then say it back with every part the same.', show: { kind: 'studio', show: 'kid.g.talk' } },
       ],
-      pictures: [{ serial: 'P26', step: 4, alt: 'Children on a rug listening to their teacher in different ways' }],
-      keyIdea: 'Your ears hear sounds, and your brain listens by thinking about the words. Turn toward the person, keep your hands to yourself, ask when you do not understand, and answer with more than one word.',
-      example: { kind: 'flow', steps: ['ears hear', 'brain thinks', 'body helps'], caption: 'Your brain listens, and your body helps.',
-        another: ['Your teacher says, get your coat. If you did not hear it, ask. Can you say it again, please? Then you will get your coat and not your hat.',
-          { text: 'Did you like the story? Not just yes. Yes, I liked the part with the boat. That answer tells the person what you mean.', visual: { kind: 'flow', steps: ['a question', 'more than one word', 'a real answer'] } },
-          'Mia listens best looking down at her shoes. Her brain is on the words, so Mia is listening.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(A) in part (listen actively and ask questions to understand information and answer questions using multi-word responses; this lesson teaches how the brain and the body listen, asking when you do not understand, and answering with more than one word, and leaves out asking and answering aloud), and the Common Core State Standards for English Language Arts, SL.K.1.a (follow agreed-upon rules for discussions (e.g., listening to others and taking turns speaking about the topics and texts under discussion)), SL.K.2 (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood) and SL.K.3 (ask and answer questions in order to seek help, get information, or clarify something that is not understood). Listening with brain and body follows Social Thinking\'s update of whole body listening (Truesdale, 1990).'],
-    generators: ['spk-listen', 'spk-listen', 'spk-listen', 'spk-listen', 'spk-listen'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(A) in part (listen actively and ask questions to understand information and answer questions using multi-word responses; this lesson teaches listening and asking to understand, and which words answer a question, and leaves out asking and answering aloud), and the Common Core State Standards for English Language Arts, SL.K.1.a in part (follow agreed-upon rules for discussions (e.g., listening to others and taking turns speaking about the topics and texts under discussion); this lesson teaches that children listen in different ways, and that you ask when you did not hear, and leaves out taking turns), SL.K.2 in part (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood; this lesson teaches what was left, where and what color, and what to say when you did not understand, and leaves out asking and answering aloud) and SL.K.3 in part (ask and answer questions in order to seek help, get information, or clarify something that is not understood; this lesson teaches which question to ask for what you missed, and leaves out asking and answering aloud). Listening with brain and body follows Social Thinking\'s update of whole body listening (Truesdale, 1990).'],
+    generators: ['spk-hear-detail', 'spk-say-it-back', 'spk-what-to-ask', 'spk-is-listening', 'spk-answer-fits'],
   },
+  // The new idea: some steps cannot come before another, and the first one you hear is not always the first one you do.
   {
     id: 'first-then-do',
     order: 2,
@@ -29113,96 +29260,285 @@ function SPEECHK_MODULES() { return [
     tagline: 'Hear the steps, say them back, then do them in order',
     requires: ['my-listening-body'],
     lesson: {
-      paragraphs: ['Directions often come in steps. We say first, then, last, and the order matters. First get a cup. Then fill it with water. Last, put it on the table. You cannot fill a cup before you have one, so getting the cup comes first.', 'Before you start, say the steps back. Cup, water, table. Saying them back helps you hold them in your head, and if you heard one wrong, the grown-up can fix it before you begin.', 'Hold up one finger for each step. Three steps make three fingers. If you forget a step, it is fine to ask. Then do the steps in order, first things first and last things last.', 'You can give directions too. Give a friend two steps. First, get the ball. Then, roll it to me. Say the steps in order, and ask your friend to say them back to you.'],
-      // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture). It gains the reason the
-      // order matters, a finger for each step to hold them in mind, and asking when a step is forgotten (SL.K.3); its colons
-      // are gone (Say it back: hands, sit, eat).
+      paragraphs: [
+        'Directions often come in steps, and the order matters. You cannot fill a cup that you do not have yet, so getting the cup has to come first.',
+        'Say the steps back before you start. It helps your brain hold them, and a grown-up can fix a slip while it is still small.',
+        'Listen for before, after and last. The first step you hear is not always the first one you do!'],
+      keyIdea: 'Some steps have to come first. Say the steps back, listen for before and after, and then do them in order.',
+      example: { kind: 'studio', show: 'act.sock+act.shoe', caption: 'Socks and then shoes. Try it the other way, and you will have very funny feet.',
+        another: ['Some steps do not mind. You can put on your hat and then your mittens, or your mittens and then your hat.',
+          { text: 'Before you open the paint, put on an old shirt. The paint is said first, and the shirt still comes first.', visual: { kind: 'studio', show: 'act.lid' } }] },
+      pictures: [{ serial: 'P417', step: 12, alt: 'Two boys of about five on a grassy playground, one with short black hair and brown skin in a purple t-shirt pointing at one red ball lying in the grass, the other with short brown hair and fair skin in a teal sweatshirt walking toward the ball, their teacher standing a few steps behind them, a woman with gray hair in a bun and a pink blouse' }],
       script: [
-        { say: 'Directions often come in steps. We say first, then, last, and the order matters.', show: { kind: 'flow', steps: ['first', 'then', 'last'] } },
-        { say: 'First get a cup. Then fill it with water. Last, put it on the table.', show: { kind: 'icon', name: 'cup' } },
-        { say: 'You cannot fill a cup before you have one, so getting the cup comes first.', show: null },
-        { say: 'Before you start, say the steps back. Cup, water, table.', show: { kind: 'flow', steps: ['cup', 'water', 'table'] } },
-        { say: 'Saying them back helps you hold them in your head. If you heard one wrong, the grown-up can fix it.', show: null },
-        { say: 'Hold up one finger for each step. Three steps make three fingers.', show: { kind: 'dots', count: 3 } },
-        { say: 'If you forget a step, it is fine to ask. Then do the steps in order.', show: null },
-        { say: 'You can give directions too. Give a friend two steps. First, get the ball. Then, roll it to me.', show: { kind: 'flow', steps: ['first, get the ball', 'then, roll it to me'] } },
-        { say: 'Now ask your friend to say them back to you.', show: null },
+        { say: 'Directions tell you what to do, one step at a time. Listen. Get a cup, fill it with water, and put it on the table.', show: { kind: 'studio', show: 'act.cup+act.fill+act.set' } },
+        { say: 'Which one has to come first, getting the cup or the water? The cup, because water needs something to go in. Which one has to wait? The water!', show: { kind: 'studio', show: 'act.cup+act.fill' } },
+        { say: 'Socks and shoes are like that too. The socks go on first, because a shoe goes over a sock.', show: { kind: 'studio', show: 'act.sock+act.shoe' } },
+        { say: 'Put on your coat, get your bag, and close the door. What comes first? The coat does, so nobody goes out in the cold without one. What comes right after the coat? The bag, and then the door.', show: { kind: 'row', items: [{ kind: 'icon', name: 'coat', step: 1 }, { kind: 'icon', name: 'bag', step: 2 }, { kind: 'icon', name: 'door', step: 3 }] } },
+        { say: 'Hold up one finger for each step you hear. Three steps, three fingers!', show: { kind: 'fingers', count: 3 } },
+        { say: 'Before he starts, Roshan says the steps back. Coat, bag, door! Saying them back helps his brain hold on to every one of them until he is done.', show: { kind: 'studio', show: 'kid.r.talk' } },
+        { say: 'Did Roshan say the steps back right? Yes, every step is there, in the same order. What if he says coat, door, bag? Then the answer is no, because the bag comes before the door, and he traded them.', show: { kind: 'studio', show: 'kid.r.think' } },
+        { say: 'Here is another kind of slip, and it happens to everybody. Roshan says coat, door. Which step did he leave out? The bag, so his teacher can remind him now, before he goes out without it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'door' }] } },
+        { say: 'Now listen for a tricky word. Before you ring the bell, tap the drum. What comes right before the bell? The drum does, even though you heard about the bell first!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drum', step: 1 }, { kind: 'icon', name: 'bell', step: 2 }] } },
+        { say: 'After can turn things around too. Open your book after you push in your chair. What comes last? The book, even though you heard about it first.', show: { kind: 'row', items: [{ kind: 'icon', name: 'chair', step: 1 }, { kind: 'icon', name: 'book', step: 2 }] } },
+        { say: 'Tap them in the order you do them. Tap the apple last. First tap the cup, and then tap the ball. That is cup, ball, apple!', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup', step: 1 }, { kind: 'icon', name: 'ball', step: 2 }, { kind: 'icon', name: 'apple', step: 3 }] } },
+        { say: 'If a step slips out of your head, ask. Roshan says, can you tell me the last step again, please? That is much better than a guess.', show: { kind: 'studio', show: 'kid.r.ask' } },
+        { say: 'You can give directions too. Roshan tells Benicio, first get the ball, and then roll it to me. Benicio says it back, and off he goes.', show: { kind: 'studio', show: 'kid.r.talk+kid.b.think' } },
+        { say: 'Now you try, with your grown-up. Give three steps to do in this room, and have your grown-up say them back before they start.', show: { kind: 'studio', show: 'kid.g.think' } },
       ],
-      keyIdea: 'Directions come in steps, and the order matters. Say the steps back before you start, hold up a finger for each one, ask if you forget one, and do them in order.',
-      example: { kind: 'flow', steps: ['hear the steps', 'say them back', 'do them in order'], caption: 'Hear the steps, say them back, then do them.',
-        another: ['First, wash your hands. Then, sit down. Last, eat. Say it back. Hands, sit, eat.',
-          { text: 'Two steps for a friend. First, get the crayons. Then, put them on the table. Now you say it. If your friend says table first, fix it together.', visual: { kind: 'flow', steps: ['first', 'then', 'say it back'] } },
-          'Saying the steps back is like putting them in your pocket. They are there when you need them.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(B) in part (restate and follow oral directions that involve a short, related sequence of actions; this lesson teaches counting the steps of a direction, saying them back and doing them in order, and leaves out restating and following directions oneself), and the Common Core State Standards for English Language Arts, SL.K.2 (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood) and SL.K.3 (ask and answer questions in order to seek help, get information, or clarify something that is not understood).'],
-    generators: ['spk-steps', 'spk-steps', 'spk-steps', 'spk-steps', 'spk-steps'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(B) in part (restate and follow oral directions that involve a short, related sequence of actions; this lesson teaches following three steps in order, before and after included, and telling a right saying back from a slip, and leaves out restating them aloud and doing them with the body), and the Common Core State Standards for English Language Arts, SL.K.2 in part (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood; this lesson teaches which step comes first, next and last, and leaves out asking and answering aloud) and SL.K.3 in part (ask and answer questions in order to seek help, get information, or clarify something that is not understood; this lesson teaches asking for a step that slipped away, and leaves out asking and answering aloud).'],
+    generators: ['spk-do-steps', 'spk-which-step', 'spk-said-back', 'spk-left-out', 'spk-must-first'],
   },
+  // The new idea: details make a picture in your friend's head, and a clear voice carries it there.
   {
     id: 'my-clear-voice',
     order: 3,
     title: 'My clear voice',
-    tagline: 'Loud enough, slow enough, and every word to its end',
+    tagline: 'Put a picture in your friend\'s head',
     requires: ['first-then-do'],
     lesson: {
-      paragraphs: ['When you tell something, talk so every friend can hear. Talk to the friend at the back of the room, because if that friend can hear you, everyone can. Loud enough is not a shout.', 'Talk slowly enough for your friends to follow. Their brains need time to think about each word.', 'Say every sound, right to the end of each word. Cat, cap and can all start the same way, and only the last sound tells your friend which word you mean.', 'Speak in whole sentences, and give a telling three parts. Say what it is, what it is like, and why you like it. This is my dog. He is brown and he likes to dig. I like him because he is funny.', 'A picture helps your friends see what you mean. Draw your dog and hold the drawing up when you talk about him. Then put it down and face your friends, because they are the ones you are talking to.'],
-      // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture). It taught whole words
-      // with clipped ones (dog, not do; jump, not jum), which a voice reads as other words, and funny, not fun, where fun is
-      // a word too; it now gives the reason the end of a word matters (cat, cap and can start the same). The second part of
-      // a telling is what it is like, which fits any thing a child describes (it said what it does).
+      paragraphs: [
+        'You have a picture in your head, and your friend cannot see it. Words can carry it over! Details do the most work, because they tell what a thing is like.',
+        'Talk so the friend at the back can hear you, and slowly enough to think about. Some sounds are still hard to say when you are five, and that is all right.',
+        'Here is one good way to tell about a thing. Say what it is, say what it is like, and say why you like it.'],
+      keyIdea: 'Details put a picture in your friend\'s head. Say what it is, what it is like, and why you like it, in a voice your friends can hear.',
+      example: { kind: 'studio', show: 'look.kite.stripes.moon', caption: 'My kite has stripes, and there is a moon on it. Now your friend can see it too.',
+        another: ['Louder is not always clearer. If your words run together, a louder voice just makes a louder tangle!',
+          { text: 'A drawing can show what words have a hard time showing. Hold it up, and then look at your friends while you talk.', visual: { kind: 'studio', show: 'kid.x.show' } }] },
+      pictures: [{ serial: 'P418', step: 0, alt: 'A girl of about five with short curly black hair and deep brown skin in a green t-shirt, standing at the front of a classroom and telling her class something, four children sitting on a rug in front of her, one more boy sitting on a small chair at the back of the room, leaning forward and smiling because he can hear her, her teacher sitting on a low stool right beside her' }],
       script: [
-        { say: 'When you tell something, talk to the friend at the back of the room.', show: null },
-        { say: 'If the friend at the back can hear you, everyone can. Loud enough is not a shout.', show: null },
-        { say: 'Talk slowly, so your friends have time to think about each word.', show: null },
-        { say: 'Say every sound, right to the end of each word.', show: null },
-        { say: 'Cat, cap and can all start the same way. The last sound tells your friend which word you mean.', show: { kind: 'letters', text: 'cat cap can' } },
-        { say: 'Speak in whole sentences. A good telling has three parts.', show: null },
-        { say: 'Say what it is, what it is like, and why you like it.', show: { kind: 'flow', steps: ['what it is', 'what it is like', 'why I like it'] } },
-        { say: 'This is my dog. He is brown and he likes to dig. I like him because he is funny.', show: { kind: 'icon', name: 'dog' } },
-        { say: 'A picture helps your friends see what you mean. Hold up your drawing, then put it down and face your friends.', show: null },
+        { say: 'Xiomara has something to tell the class. She talks to the friend at the back of the room, so that everyone can hear.', show: { kind: 'studio', show: 'spot.room' } },
+        { say: 'The friend at the back cannot hear. What can help? Xiomara can talk a little louder, and that is not the same as a shout.', show: { kind: 'studio', show: 'kid.x.talk' } },
+        { say: 'What if her words run together? Then Xiomara can talk a little slower, so that Amparo has time to think about each one.', show: { kind: 'studio', show: 'kid.x.talk+kid.a.think' } },
+        { say: 'Say each word all the way to its end. Cat and cap start the same, and only the last sound is different.', show: { kind: 'pair', a: { kind: 'icon', name: 'cat' }, b: { kind: 'studio', show: 'look.cap.plain.none' } } },
+        { say: 'Some sounds are still hard to say when you are five. That is all right, Roshan! Your mouth is still learning them.', show: { kind: 'studio', show: 'kid.r.stand' } },
+        { say: 'If Roshan\'s words get stuck, he can take his time. Good listeners like Amparo wait, and they keep on listening.', show: { kind: 'studio', show: 'kid.r.talk+kid.a.stand' } },
+        { say: 'Which one is a whole sentence? The dog dug a hole. That is a whole sentence, because it tells what the dog did. Which one is not finished yet? The big brown dog with the long tail. It is longer, and we are still waiting to hear about the dog!', show: { kind: 'icon', name: 'dog' } },
+        { say: 'Here is one good way to tell about a thing, in three parts. Say what it is, say what it is like, and say why you like it.', show: { kind: 'fingers', count: 3 } },
+        { say: 'Amparo says, this is my cap. Which part is this? What it is, because it gives the name of the thing. Then she says it has stripes and a star, and that is what it is like.', show: { kind: 'studio', show: 'look.cap.stripes.star' } },
+        { say: 'I like it because my aunt made it, says Amparo. Which part is that? Why I like it, because it gives a reason.', show: { kind: 'studio', show: 'kid.a.show' } },
+        { say: 'Benicio says, this is my kite, and I like it because it goes so high. Which part did he leave out? What it is like. We cannot see his kite in our heads yet.', show: { kind: 'studio', show: 'look.kite.plain.none' } },
+        { say: 'So he adds two details. My kite has dots, and there is a moon on it. Which kite is it? You need both details to find it.', show: { kind: 'studio', show: 'look.kite.dots.star+look.kite.dots.moon+look.kite.stripes.moon' } },
+        { say: 'Some things are hard to picture. Xiomara made up a monster, so she can hold up a drawing of it, and then look at her friends while she talks.', show: { kind: 'studio', show: 'kid.x.show' } },
+        { say: 'Now you try, with your grown-up. Tell about one thing in this room without saying its name, and give two details. Can your grown-up find it?', show: { kind: 'studio', show: 'kid.g.think' } },
       ],
-      keyIdea: 'Talk loud enough for the friend at the back and slowly enough to follow. Say every sound to the end of each word. Tell what it is, what it is like, and why you like it.',
-      example: { kind: 'flow', steps: ['what it is', 'what it is like', 'why I like it'], caption: 'Three parts of a telling.',
-        another: ['This is my cat. She is gray and she sleeps in the sun. I like her because she is soft. Three parts, and everyone can hear.',
-          { text: 'Talk to the friend at the back. If the back friend can hear you, everyone can.', visual: { kind: 'flow', steps: ['the back friend', 'loud enough', 'everyone hears'] } },
-          'Dog, doll and dot start the same way. Say each word to the end, and your friend knows which one you mean.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(C) in part (share information and ideas by speaking audibly and clearly using the conventions of language; this lesson teaches speaking loudly enough, slowly enough and to the end of each word, in whole sentences, and leaves out speaking aloud), and the Common Core State Standards for English Language Arts, SL.K.4 (describe familiar people, places, things, and events and, with prompting and support, provide additional detail), SL.K.5 (add drawings or other visual displays to descriptions as desired to provide additional detail) and SL.K.6 (speak audibly and express thoughts, feelings, and ideas clearly).'],
-    generators: ['spk-voice', 'spk-voice', 'spk-voice', 'spk-voice', 'spk-voice'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(C) in part (share information and ideas by speaking audibly and clearly using the conventions of language; this lesson teaches talking so the friend at the back can hear, slowly, in whole sentences, and leaves out speaking aloud), and the Common Core State Standards for English Language Arts, SL.K.4 in part (describe familiar people, places, things, and events and, with prompting and support, provide additional detail; this lesson teaches which details tell one thing from another, and three parts of telling, and leaves out describing aloud), SL.K.5 in part (add drawings or other visual displays to descriptions as desired to provide additional detail; this lesson teaches when a drawing helps, and leaves out making the drawing) and SL.K.6 in part (speak audibly and express thoughts, feelings, and ideas clearly; this lesson teaches what makes a voice clear, and whole sentences, and leaves out speaking aloud). Some English sounds settle after five (McLeod and Crowe, 2018).'],
+    generators: ['spk-which-thing', 'spk-whole-sentence', 'spk-which-part', 'spk-part-left-out', 'spk-what-can-help'],
   },
+  // The new idea: a talk keeps going when what you say hooks on to what your friend just said. Each class agrees on its own way to take turns.
   {
     id: 'my-turn-and-kind-words',
     order: 4,
     title: 'My turn and kind words',
-    tagline: 'One talker at a time, a hand up for a turn, and words that are kind',
+    tagline: 'Hook your words on to your friend\'s words',
     requires: ['my-clear-voice'],
     lesson: {
-      paragraphs: ['In a group, one person talks at a time, and everyone else listens. If everyone talked at once, nobody could hear anybody. To ask for a turn, put your hand up and wait. Your turn will come, and that is fair.', 'Talking with one friend takes turns too. Your friend says something, you answer, and then you ask something back. I have a dog. What is your dog\'s name? Back and forth, the talk keeps going.', 'When you see someone, say hello or good morning, and when you go, say goodbye. When a new child joins your class, say hello and tell your name. Hello, my name is Ava.', 'Kind words help us play and work together. Say please and thank you, and say excuse me when you need to go past someone.', 'Say what you need or want in words. I need help with my zipper. I want a turn with the truck, please. It is okay to feel upset, and your words still tell people what you need, so they can help.'],
-      // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture). Kind words open doors
-      // was an idiom a five-year-old may take literally, and words worked better than crying, with a waaa among the
-      // answers, which treated crying as wrong; it is okay to feel upset, and words tell people what you need. Greetings
-      // now include good morning and goodbye (TEKS (b)(1)(E)), and a talk with a friend goes back and forth (SL.K.1.b).
+      paragraphs: [
+        'A good talk goes back and forth. Your friend says something, and you hook your words on to it. A question about what they just said works almost every time!',
+        'In a group, one person talks at a time, and each class agrees on its own way to ask for a turn. When your turn comes, stay on what the group is talking about.',
+        'Say what you need in words, even when you feel upset. People cannot see inside your head, and most of them would like to help.'],
+      keyIdea: 'Take turns, and hook your words on to what your friend just said. Say what you need, and people can help.',
+      example: { kind: 'studio', show: 'kid.a.talk+kid.b.ask', caption: 'Amparo says, we got a puppy! Benicio asks, what is your puppy\'s name? Now she has more to tell.',
+        another: ['You do not have to know a lot about puppies to talk about one. You only have to wonder something, and then ask it.',
+          { text: 'Kind words each have their own job. Excuse me helps you get by, thank you is for help, and goodbye is for going.', visual: { kind: 'studio', show: 'kid.x.hand' } }] },
+      pictures: [{ serial: 'P419', step: 8, alt: 'A girl of about five with long black hair and light brown skin in an orange sweater, waving hello to a new child in the doorway of a classroom, a girl of about five with short curly black hair and deep brown skin in a green coat, holding her dad\'s hand, a tall man with short black hair and deep brown skin in a blue shirt' }],
       script: [
-        { say: 'In a group, one person talks at a time, and everyone else listens.', show: null },
-        { say: 'If everyone talked at once, nobody could hear anybody.', show: null },
-        { say: 'To ask for a turn, put your hand up and wait. Your turn will come.', show: { kind: 'flow', steps: ['one talker', 'hand up', 'my turn'] } },
-        { say: 'Talking with a friend takes turns too. Your friend says something, and you answer.', show: null },
-        { say: 'Then ask something back. I have a dog. What is your dog\'s name?', show: { kind: 'icon', name: 'dog' } },
-        { say: 'When you see someone, say hello or good morning. When you go, say goodbye.', show: null },
-        { say: 'When a new child joins your class, say hello and tell your name. Hello, my name is Ava.', show: null },
-        { say: 'Kind words help us play together. Say please, thank you, and excuse me when you need to go past someone.', show: null },
-        { say: 'Say what you need in words. I need help with my zipper.', show: null },
-        { say: 'It is okay to feel upset. Your words still tell people what you need, so they can help.', show: null },
+        { say: 'In a group, one person talks at a time. If Amparo, Benicio and Roshan all talked at once, what would you hear? Nothing but noise!', show: { kind: 'studio', show: 'kid.a.talk+kid.b.stand+kid.r.stand' } },
+        { say: 'Each class agrees on a way to ask for a turn. In Benicio\'s class you put your hand up and wait, and in Xiomara\'s class you hold the talking stone when you talk.', show: { kind: 'studio', show: 'kid.b.hand+kid.x.stone' } },
+        { say: 'Benicio visits Xiomara\'s class, and he puts his hand up and talks. Did Benicio keep the class\'s rule? No, because he was not holding the stone, and that is the way her class does it. Now he knows!', show: { kind: 'studio', show: 'kid.b.hand' } },
+        { say: 'When your turn comes, stay on the topic. One friend tells about a cat, and one tells about a fish. Which one stays on the topic, a dog or a drum? A dog, because they are talking about animals.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cat' }, { kind: 'icon', name: 'fish' }, { kind: 'icon', name: 'dog' }] } },
+        { say: 'Here is the secret of a good talk. Listen to what your friend just said, and hook your words on to it.', show: { kind: 'studio', show: 'spot.hook' } },
+        { say: 'Amparo tells Benicio, we got a puppy! Which one keeps the talk going, what is your puppy\'s name, or, I have a blue truck? The question about the puppy does, because now she has more to tell.', show: { kind: 'studio', show: 'kid.a.talk+kid.b.ask' } },
+        { say: 'What if Benicio says, do you like my new shoes? Then Amparo\'s puppy is forgotten. And if he just says, oh, okay, the talk stops.', show: { kind: 'studio', show: 'kid.a.stand+kid.b.talk' } },
+        { say: 'Look at what is happening, and ask, which words fit? Good morning is for the start of the day, and goodbye is for when you go. Amparo knows them both.', show: { kind: 'studio', show: 'kid.a.hand' } },
+        { say: 'When a new child like Xiomara joins your class, say hello and tell your name. Hello, my name is Amparo. What is yours?', show: { kind: 'studio', show: 'kid.a.hand+kid.x.stand' } },
+        { say: 'Excuse me, please, helps you get past somebody. Thank you is for when somebody helps. And if you bump Roshan, say, I am sorry, are you okay?', show: { kind: 'studio', show: 'kid.r.stand' } },
+        { say: 'Say what you need, and people can help. Roshan pulls and pulls, and still his coat will not close. Which words tell what Roshan needs? Can you help me with my zipper, please?', show: { kind: 'icon', name: 'coat' } },
+        { say: 'May I have the next turn, please? That works better than grabbing, because now your friend knows just what you want.', show: { kind: 'icon', name: 'truck' } },
+        { say: 'It is all right to feel upset. Xiomara can cry a little and still say, it is too loud for me in here. Her words tell people how to help.', show: { kind: 'studio', show: 'kid.x.sad' } },
+        { say: 'Now you try, with your grown-up. Your grown-up tells you one thing, and you ask a question about it. How long can you two keep the talk going?', show: { kind: 'studio', show: 'kid.g.talk' } },
       ],
-      keyIdea: 'One talker at a time, and a hand up for a turn. In a talk, answer and then ask something back. Say hello, good morning, goodbye and your name, say please, thank you and excuse me, and say what you need in words.',
-      example: { kind: 'flow', steps: ['one talker', 'hand up', 'my turn'], caption: 'How a group takes turns.',
-        another: ['Hello, my name is Ava. That is how you meet someone. Then they know your name, and you can be friends.',
-          { text: 'I want a turn with the truck, please. Those are words, and grabbing the truck is not. Words tell Ben what you want, so he can give you a turn.', visual: { kind: 'flow', steps: ['I want a turn', 'Ben hears it', 'a turn'] } },
-          'Your friend says, I like the slide. You can ask something back. How many times did you go down? Back and forth, the talk keeps going.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(D) in part (work collaboratively with others by following agreed-upon rules for discussion, including taking turns; this lesson teaches taking turns in a group, one voice at a time, and leaves out working with others) and 110.2(b)(1)(E) in part (develop social communication such as introducing himself/herself, using common greetings, and expressing needs and wants; this lesson teaches the words for greeting, meeting someone new, asking and saying what you need, and leaves out saying them to someone), and the Common Core State Standards for English Language Arts, SL.K.1 (participate in collaborative conversations with diverse partners about kindergarten topics and texts with peers and adults in small and larger groups), SL.K.1.a (follow agreed-upon rules for discussions (e.g., listening to others and taking turns speaking about the topics and texts under discussion)) and SL.K.1.b (continue a conversation through multiple exchanges).'],
-    generators: ['spk-turns', 'spk-turns', 'spk-turns', 'spk-turns', 'spk-turns'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(D) in part (work collaboratively with others by following agreed-upon rules for discussion, including taking turns; this lesson teaches that each class agrees on its own way to take turns, and staying on the topic, and leaves out working with others) and 110.2(b)(1)(E) in part (develop social communication such as introducing himself/herself, using common greetings, and expressing needs and wants; this lesson teaches which words greet, tell your name, thank and tell a need, and leaves out saying them to someone), and the Common Core State Standards for English Language Arts, SL.K.1 in part (participate in collaborative conversations with diverse partners about kindergarten topics and texts with peers and adults in small and larger groups; this lesson teaches which words keep a talk going, and leaves out talking with partners), SL.K.1.a in part (follow agreed-upon rules for discussions (e.g., listening to others and taking turns speaking about the topics and texts under discussion); this lesson teaches whose turn it is under each class\'s rule, and leaves out the discussion itself) and SL.K.1.b in part (continue a conversation through multiple exchanges; this lesson teaches which words keep a talk going, back and forth, and leaves out talking aloud).'],
+    generators: ['spk-which-words', 'spk-keep-going', 'spk-on-topic', 'spk-turn', 'spk-need'],
   },
 ]; }
+// ---- Speech and Art for kindergarten, rebuilt (pass QT, engineer SA): speech-k's four lessons, and arts-k's four with one new one, Colors,
+// patterns and balance. In plain terms: until this pass each lesson dealt one table of questions, and most lines showed nothing or printed
+// words. Now a child listens and uses what was heard, and looks and uses what is seen. Every picture is a token of one kind, studio, read here
+// (qtsaRead) and drawn by QTSAStudio in src/ui.jsx: kid.b.down is Benicio looking down, look.cap.dots.star a cap with dots and a star, sound.ls
+// a long sound and a short one. A line may set up to three side by side (studio:kid.a.talk+kid.b.think). Every answer and every reason after a
+// wrong tap is worked out from the tables below, never written for one question.
+export const QTSA_KIDS = { b: ['Benicio', 'he', 'his', 'him'], a: ['Amparo', 'she', 'her', 'her'], r: ['Roshan', 'he', 'his', 'him'], x: ['Xiomara', 'she', 'her', 'her'], k: ['Kirsi', 'she', 'her', 'her'], u: ['Ulises', 'he', 'his', 'him'], m: ['Mireya', 'she', 'her', 'her'], t: ['Tevita', 'he', 'his', 'him'], e: ['Efrain', 'he', 'his', 'him'], g: ['the teacher', 'she', 'her', 'her'] };
+const QTSA_POSES = { stand: '', turn: 'turning to look', down: 'looking down', soft: 'holding a soft bear', think: 'thinking', hand: 'with a hand up', ask: 'asking a question', talk: 'talking', show: 'holding up a drawing', stone: 'holding a stone', sad: 'feeling upset', call: 'calling', whisper: 'whispering', sing: 'singing', inner: 'with a quiet mouth and a voice inside', clap: 'clapping', sign: 'signing with both hands', jump: 'with a hand on the chest' };
+const QTSA_LISTS = {
+  act: { sock: 'putting on the socks', shoe: 'putting on the shoes', open: 'opening the door', go: 'walking through the door', lid: 'opening the paint', dip: 'dipping the brush', cup: 'getting the cup', fill: 'filling the cup', set: 'putting the cup on the table', peel: 'peeling the banana', bite: 'eating the banana', crack: 'cracking the egg', cook: 'cooking the egg', paste: 'putting on the toothpaste', teeth: 'brushing the teeth', dig: 'digging the hole', seed: 'dropping in the seed', climb: 'climbing the ladder', slide: 'going down the slide', box: 'opening the box', toy: 'taking out the toy' },
+  spot: { room: 'a child talking to a friend at the back of the room', hook: 'two speech bubbles hooked together' },
+  line: { straight1: 'a straight line', straight2: 'a straight line', straight3: 'a straight line', curved1: 'a curved line', curved2: 'a curved line', curved3: 'a curved line', zigzag1: 'a zigzag line', zigzag2: 'a zigzag line', zigzag3: 'a zigzag line' },
+  edge: { table: 'the edge of a table', door: 'the side of a door', ladder: 'the side of a ladder', ruler: 'the edge of a ruler', rainbow: 'a rainbow', hill: 'the top of a hill', bowl: 'the bottom of a bowl', moon: 'the edge of the moon', lightning: 'lightning', saw: 'the teeth of a saw', crown: 'the top of a crown', peaks: 'the tops of the mountains' },
+  path: { open1: 'a line that does not close', open2: 'a line that does not close', open3: 'a line that does not close', open4: 'a line that does not close', open5: 'a line that does not close', shut1: 'a line that closes', shut2: 'a line that closes', shut3: 'a line that closes', shut4: 'a line that closes', shut5: 'a line that closes' },
+  form: { circle: 'a flat circle', square: 'a flat square', triangle: 'a flat triangle', star: 'a flat star', ball: 'a ball', box: 'a box', cone: 'a cone', can: 'a can' },
+  feel: { bark: 'tree bark', pinecone: 'a pinecone', wall: 'a stone wall', rope: 'a rope', sandpaper: 'sandpaper', glass: 'a drinking glass', spoon: 'a metal spoon', plate: 'a dinner plate', apple: 'an apple', window: 'a window' },
+  mark: { rough: 'a drawing that looks rough', smooth: 'a drawing that looks smooth' },
+  paint: { red: 'red paint', yellow: 'yellow paint', blue: 'blue paint', orange: 'orange paint', green: 'green paint', purple: 'purple paint' },
+  warm: { hill: 'a hill in warm colors', boat: 'a boat in warm colors', house: 'a house in warm colors', tree: 'a tree in warm colors' },
+  cool: { hill: 'a hill in cool colors', boat: 'a boat in cool colors', house: 'a house in cool colors', tree: 'a tree in cool colors' },
+  mood: { bright: 'a cat in bright yellow with round lines', dark: 'a cat in dark gray with zigzag lines' },
+  use: { mug: 'a cup with birds painted on it', plain: 'a plain cup', card: 'a birthday card', quilt: 'a quilt', wall: 'a picture on the wall of a building' },
+  snd: { bird: 'a small bird', drum: 'a big drum', littlebell: 'a little bell', bigbell: 'a big bell', mouse: 'a mouse', cow: 'a cow', whistle: 'a whistle', ship: 'a big ship\'s horn', kitten: 'a kitten', lion: 'a lion', flute: 'a flute', tuba: 'a tuba', baby: 'a baby asleep' },
+  inst: { guitar: 'a guitar', violin: 'a violin', harp: 'a harp', flute: 'a flute', trumpet: 'a trumpet', tuba: 'a tuba', drum: 'a drum', shaker: 'a shaker', tambourine: 'a tambourine' } };
+export const QTSA_LOOKS = { cap: 'cap', bag: 'bag', kite: 'kite', mug: 'cup', shirt: 'shirt' }; const QTSA_WEAVE = { stripes: 'stripes', dots: 'dots', plain: '' }; const QTSA_BADGE = { star: 'a star', heart: 'a heart', moon: 'a moon', none: '' };
+export const QTSA_SUBJECTS = { cat: 'cat', house: 'house', boat: 'boat', tree: 'tree', flower: 'flower', bird: 'bird' };
+const QTSA_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const qtsaHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const qtsaCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtsaAn = (w) => `${/^[aeiou]/.test(w) ? 'an' : 'a'} ${w}`;
+const qtsaWeigh = (s) => [...s].reduce((n, c) => n + (c === 'B' || c === 'Q' ? 2 : 1), 0); // how heavy one side of a picture looks: a big shape is two small ones
+// One picture's token read into its parts, or null where nothing would be drawn.
+export const qtsaRead = (tok) => { const [kind, ...p] = String(tok).split('.');
+  if (qtsaHas(QTSA_LISTS, kind)) return p.length === 1 && qtsaHas(QTSA_LISTS[kind], p[0]) ? { kind, t: p[0] } : null;
+  if (kind === 'kid') return p.length === 2 && qtsaHas(QTSA_KIDS, p[0]) && qtsaHas(QTSA_POSES, p[1]) ? { kind, who: p[0], pose: p[1] } : null;
+  if (kind === 'look') return p.length === 3 && qtsaHas(QTSA_LOOKS, p[0]) && qtsaHas(QTSA_WEAVE, p[1]) && qtsaHas(QTSA_BADGE, p[2]) ? { kind, t: p[0], weave: p[1], badge: p[2] } : null;
+  if (kind === 'pat') return p.length === 1 && /^[cst]{4,6}$/.test(p[0]) ? { kind, row: p[0] } : null; // circles, squares and triangles in a row
+  if (kind === 'bal') return p.length === 2 && p.every((s) => /^(?:[BQ]|[bq]{1,3}|o)$/.test(s)) && p.some((s) => s !== 'o') ? { kind, l: p[0], r: p[1] } : null; // a picture's two sides: B and Q big, b and q small, o empty
+  if (kind === 'piece') return p.length === 1 && /^(?:[BQ]|[bq]{1,3})$/.test(p[0]) ? { kind, s: p[0] } : null;
+  if (kind === 'pict') return p.length === 2 && p.every((s) => qtsaHas(QTSA_SUBJECTS, s)) && p[0] !== p[1] ? { kind, big: p[0], small: p[1] } : null; // a framed picture: big in front, small far behind
+  if (kind === 'beat') return p.length === 1 && /^[xo]{4,8}$/.test(p[0]) && /^x.*x$/.test(p[0]) ? { kind, row: p[0] } : null; // x a beat, o an empty place
+  if (kind === 'sound') return p.length === 1 && /^[ls]{2,5}$/.test(p[0]) ? { kind, row: p[0] } : null; // long and short sounds, as bars
+  return null; };
+export const qtsaOf = (c) => { const m = /^studio:([a-zA-Z0-9.]+(?:\+[a-zA-Z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtsaRead) ? m[1] : null; };
+export const qtsaLongShort = (row) => [...row].map((c) => (c === 'l' ? 'long' : 'short')).join(', '); // a rhythm's row of bars, read aloud
+const QTSA_SHAPES = { c: 'circle', s: 'square', t: 'triangle' };
+const qtsaSide = (s) => (s === 'o' ? 'nothing' : /^[BQ]$/.test(s) ? `one big ${s === 'B' ? 'circle' : 'square'}` : `${QTSA_NUM[s.length]} small ${s[0] === 'b' ? 'circle' : 'square'}${s.length > 1 ? 's' : ''}`);
+// One picture said as the lessons say it (describeChoice, and a screen reader). The two sides of a picture and a row of bars are told as they look.
+export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
+  return { kid: () => `${QTSA_KIDS[f.who][0]}${QTSA_POSES[f.pose] ? ` ${QTSA_POSES[f.pose]}` : ''}`,
+    look: () => { const w = [QTSA_WEAVE[f.weave], QTSA_BADGE[f.badge]].filter(Boolean).join(' and '); return `the ${QTSA_LOOKS[f.t]}${w ? ` with ${w}` : ''}`; },
+    pat: () => [...f.row].map((c) => QTSA_SHAPES[c]).join(', '), bal: () => `a picture with ${qtsaSide(f.l)} on one side and ${qtsaSide(f.r)} on the other`, piece: () => qtsaSide(f.s),
+    pict: () => `a picture with a big ${QTSA_SUBJECTS[f.big]} in front and a small ${QTSA_SUBJECTS[f.small]} far away`,
+    beat: () => (/o/.test(f.row) ? 'a row of dots with uneven spaces' : 'a row of even dots'), sound: () => qtsaLongShort(f.row) }[f.kind](); };
+export const qtsaSaid = (c) => { const tok = qtsaOf(c); if (!tok) return null; const xs = tok.split('+').map(qtsaName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qtsaTokens = (v) => { const s = v && typeof v.show === 'string' ? qtsaOf(`studio:${v.show}`) : null; return s ? s.split('+') : []; };
+// The words a lesson line names each picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const QTSA_HEARD = { act: { sock: 'socks?', shoe: 'shoes?', open: 'door', go: 'walk', lid: 'paint', dip: 'brush', cup: 'cup', fill: 'water', set: 'table', peel: 'peel', bite: 'eat', crack: 'crack', cook: 'cook', paste: 'toothpaste', teeth: 'brush', dig: 'hole', seed: 'seed', climb: 'ladder', slide: 'slide', box: 'box', toy: 'toy' }, spot: { room: 'back of the room|at the back', hook: 'hook' }, mood: { bright: 'yellow', dark: 'gray' }, use: { mug: 'cup', plain: 'cup', card: 'card', quilt: 'quilt', wall: 'wall' }, mark: { rough: 'rough', smooth: 'smooth' }, snd: { littlebell: 'little bell', bigbell: 'big bell', ship: 'ship', baby: 'baby|lullaby' } };
+export const qtsaHeard = (tok) => { const f = qtsaRead(tok); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own];
+  if (f.kind === 'kid') return [f.who === 'g' ? 'teacher|grown-up|hands' : QTSA_KIDS[f.who][0]];
+  if (f.kind === 'line') return [f.t.replace(/\d$/, '')]; if (f.kind === 'path') return [/^open/.test(f.t) ? 'open|gap|does not close|not come back|still a line' : 'clos|shape']; if (f.kind === 'form') return [{ ball: 'ball', box: 'box', can: 'can', cone: 'cone' }[f.t] || f.t]; if (f.kind === 'edge') return [{ table: 'table', door: 'door', hill: 'hill', peaks: 'mountain', moon: 'moon' }[f.t] || f.t];
+  if (f.kind === 'feel') return [{ wall: 'wall', glass: 'glass' }[f.t] || f.t]; if (f.kind === 'warm' || f.kind === 'cool') return [f.kind]; if (qtsaHas(QTSA_LISTS, f.kind)) return [f.t];
+  return { look: () => [QTSA_LOOKS[f.t]], pat: () => [...new Set(f.row)].map((c) => QTSA_SHAPES[c]), bal: () => ['balance|side'], piece: () => [/[BQ]/.test(f.s) ? 'big' : 'small'], pict: () => [QTSA_SUBJECTS[f.big]], beat: () => ['beat|steady|silence|dots'], sound: () => ['rhythm|long|short|claps?'] }[f.kind](); };
+
+// What the banks share: a token as a choice, some at random from a list, and one question made from its parts, its wrong choices each with the
+// name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qtsaT = (t) => `studio:${t}`; const qtsaSome = (rng, xs, n) => shuffle(rng, [...xs]).slice(0, n); const qtsaWho = (w) => QTSA_KIDS[w];
+const qtsaAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.see || (o.show ? { kind: 'studio', show: o.show } : null), explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// Listening with my brain and body. What did he leave, where, and what color is it? Two children in one tale, each with a thing, a place and a
+// color, so the first thing said, the last thing said and the picture alone are each right only sometimes.
+export const QTSA_LEFT = { hat: 'hat', ball: 'ball', book: 'book', cup: 'cup', kite: 'kite', coat: 'coat' }; const QTSA_WHERE = { chair: 'on a chair', bed: 'under a bed', tree: 'by a tree', table: 'on a table', door: 'by a door' }; const QTSA_HUES = ['red', 'blue', 'yellow', 'green'];
+function qtsaHear(rng) { const [who, two] = qtsaSome(rng, ['b', 'a', 'r', 'x'], 2); const t = qtsaSome(rng, Object.keys(QTSA_LEFT), 3); const p = qtsaSome(rng, Object.keys(QTSA_WHERE), 3); const c = qtsaSome(rng, QTSA_HUES, 3); const name = (w) => qtsaWho(w)[0];
+  const part = (w, i) => `${name(w)} left a ${c[i]} ${QTSA_LEFT[t[i]]} ${QTSA_WHERE[p[i]]}`; const first = rng() < 0.5; const ask = pick(rng, ['what', 'where', 'color']);
+  const made = { what: [t, (x) => `icon:${x}`, `What did ${name(who)} leave?`, (x) => `The ${QTSA_LEFT[x]}`], where: [p, (x) => `icon:${x}`, `Where did ${name(who)} leave it?`, (x) => qtsaCap(QTSA_WHERE[x])], color: [c, (x) => `swatch:${x}`, `What color is the thing ${name(who)} left?`, (x) => qtsaCap(x)] }[ask];
+  const [xs, tile, prompt, say] = made; const other = `is for what ${name(two)} left. Listen for the words about ${name(who)}.`;
+  return qtsaAsk(rng, { story: first ? `${part(who, 0)}, and ${part(two, 1)}.` : `${part(two, 1)}, and ${part(who, 0)}.`, prompt, answer: tile(xs[0]), key: `qtsa hear ${ask} ${who} ${xs[0]}`, explain: `${part(who, 0)}.`, wrong: [[tile(xs[1]), say(xs[1]), other], [tile(xs[2]), say(xs[2]), 'was never said. Say the words back in your head.']] }); }
+// Which one says it back right? One small tale and three ways to say it back. A wrong one has the color or the place wrong, or both, so the
+// one that is most like the others is not always the right one.
+export const QTSA_BACK = [['put', 'cup', 'on the table', 'on the chair'], ['hid', 'ball', 'under the bed', 'behind the door'], ['found', 'hat', 'by the slide', 'in the car'], ['dropped', 'crayon', 'in the bag', 'on the steps'], ['hung', 'coat', 'on the hook', 'on the fence'], ['left', 'book', 'at school', 'at the park']];
+function qtsaBack(rng) { const r = pick(rng, QTSA_BACK); const flip = rng() < 0.5; const p = flip ? r[3] : r[2]; const q = flip ? r[2] : r[3]; const [c, d] = qtsaSome(rng, QTSA_HUES, 2); const who = pick(rng, ['b', 'a', 'r', 'x']); const [N, she] = qtsaWho(who); const say = (x, y) => `The ${x} ${r[1]} is ${y}.`;
+  const bad = { color: [say(d, p), 'That one', 'changes the color. Say it back with every part the same.'], place: [say(c, q), 'That one', 'changes the place. Say it back with every part the same.'], both: [say(d, q), 'That one', 'changes the color, and it changes the place too.'] }; const two = pick(rng, [['color', 'place'], ['color', 'both'], ['place', 'both'], ['color', 'both'], ['place', 'both']]);
+  return qtsaAsk(rng, { story: `${N} ${r[0]} the ${c} ${r[1]} ${p}.`, prompt: 'Which one says it back right?', answer: say(c, p), key: `qtsa back ${r[1]} ${c} ${p}`, explain: `The ${r[1]} is ${c}, and ${she} ${r[0]} it ${p}. Every part matches.`, wrong: two.map((k) => bad[k]) }); }
+// What can she say? The words were not heard, one word is new, or a part was left out, and each asks for something of its own.
+const QTSA_AGAIN = 'Can you say it again, please?'; const QTSA_MEAN = 'What does that word mean?';
+export const QTSA_ASKS = [['again', 'r', 'A truck goes by while the teacher talks, and Roshan does not hear her.'], ['again', 'a', 'The room is noisy, and Amparo cannot make out what her friend said.'], ['again', 'b', 'Grandpa talks very softly, and Benicio does not catch a word.'], ['again', 'x', 'Xiomara was thinking about lunch, and she missed what the teacher said.'],
+  ['mean', 'x', 'The teacher says the pond is shallow. Xiomara heard every word, but shallow is new to her.'], ['mean', 'b', 'The book says the bear is enormous. Benicio has never met that word before.'], ['mean', 'a', 'Mom says the bread is stale. Amparo hears her well, but stale is a new word.'], ['mean', 'r', 'His coach tells him to pause. Roshan does not know what a pause is.'],
+  ['Where does it go?', 'r', 'Dad hands Roshan a box and says, please put this away. Roshan has not seen that box before.'], ['Which one would you like?', 'a', 'The teacher says, bring me a book, please. Amparo looks up, and there are twenty books.'], ['When are we going?', 'b', 'Grandma says, we are going to the park. Benicio wants to know if he has time to eat first.'], ['Who is it for?', 'x', 'Her aunt says, please set out one more plate. Xiomara did not know that anyone was coming.']];
+const QTSA_ASK_WHY = { [QTSA_AGAIN]: 'helps if you did not hear, and this time everything came through.', [QTSA_MEAN]: 'is for a word you do not know, and no new word is the trouble here.', 'Where does it go?': 'asks for a place, and no place was left out here.', 'Which one would you like?': 'asks somebody to choose, and nobody is choosing here.', 'When are we going?': 'asks for a time, and nobody is going anywhere here.', 'Who is it for?': 'asks about a person, and no person was left out here.' };
+function qtsaWhatToAsk(rng) { const k = pick(rng, ['again', 'mean', 'part']); const parts = QTSA_ASKS.filter((r) => /\?$/.test(r[0])); const r = pick(rng, k === 'part' ? parts : QTSA_ASKS.filter((x) => x[0] === k)); const [N, she] = qtsaWho(r[1]); const right = k === 'again' ? QTSA_AGAIN : k === 'mean' ? QTSA_MEAN : r[0];
+  const wrong = [QTSA_AGAIN, QTSA_MEAN, ...(k === 'part' ? [] : [pick(rng, parts)[0]])].filter((x) => x !== right);
+  return qtsaAsk(rng, { story: r[2], prompt: `What can ${N} say?`, answer: right, key: `qtsa ask ${QTSA_ASKS.indexOf(r)}`, explain: k === 'again' ? `${N} did not hear, so ${she} asks to hear it again.` : k === 'mean' ? `One word is new, so ${N} asks what it means.` : `A part was left out, so ${N} asks for that part.`, wrong: wrong.map((x) => [x, 'That one', QTSA_ASK_WHY[x]]) }); }
+// Is she listening? The body and the brain pull apart, so looking still or looking right at someone never tells. The picture never tells either.
+export const QTSA_MINDS = [[true, 'b', 'Benicio looks down at his shoes, and he is thinking about the story.', 'the story is in his mind'], [true, 'a', 'Amparo holds a soft bear, and she can see the pond in the story in her head.', 'the story is in her mind'], [true, 'r', 'Roshan rocks in his seat, and he is thinking about what his friend is telling him.', 'his friend\'s words are in his mind'], [true, 'x', 'Xiomara watches the teacher\'s hands sign, and she thinks about what each sign means.', 'the signs are in her mind'], [true, 'a', 'Amparo looks out the window, and she is thinking about what Dad just said.', 'Dad\'s words are in her mind'], [true, 'b', 'Benicio shuts his eyes to picture the bear that the teacher is telling about.', 'the bear is in his mind'],
+  [false, 'b', 'Benicio looks right at the teacher, and he is thinking about lunch.', 'lunch is in his mind'], [false, 'a', 'Amparo sits very still, and she is thinking about her new kite.', 'a kite is in her mind'], [false, 'r', 'Roshan nods at his friend, and he is thinking about a game.', 'a game is in his mind'], [false, 'x', 'Xiomara looks at the teacher\'s hands as they sign, and she is thinking about her birthday.', 'her birthday is in her mind'], [false, 'a', 'Amparo turns toward Dad and smiles, and she is thinking about her tooth.', 'her tooth is in her mind'], [false, 'r', 'Roshan keeps his hands and his voice quiet, and he is thinking about the slide.', 'the slide is in his mind']];
+function qtsaMind(rng) { const yes = rng() < 0.5; const r = pick(rng, QTSA_MINDS.filter((x) => x[0] === yes)); const N = qtsaWho(r[1])[0]; const his = qtsaWho(r[1])[2]; return qtsaAsk(rng, { story: r[2], prompt: `Is ${N} listening?`, show: `kid.${r[1]}.stand`, yes, key: `qtsa mind ${QTSA_MINDS.indexOf(r)}`, explain: `${yes ? 'Yes' : 'No'}, because ${r[3]}.`, why: `would mean ${his} brain is ${yes ? 'on something else' : 'on the words'}, but ${r[3]}.` }); }
+// Which answer fits? Four trips, each with a place, a time, a person and a thing seen. Every answer here is true, and only one answers what was asked.
+export const QTSA_TRIPS = [{ where: 'We went to the pond.', when: 'We went after lunch.', who: 'I went with my aunt.', what: 'I saw a green frog.' }, { where: 'We went to the farm.', when: 'We went in the morning.', who: 'I went with my class.', what: 'I saw a brown goat.' }, { where: 'We went to the library.', when: 'We went on Monday.', who: 'I went with Grandpa.', what: 'I saw a book about trains.' }, { where: 'We went to the beach.', when: 'We went last summer.', who: 'I went with my cousins.', what: 'I saw a tiny crab.' }];
+const QTSA_WH = { where: ['Where did you go?', 'tells a place'], when: ['When did you go?', 'tells a time'], who: ['Who did you go with?', 'names a person'], what: ['What did you see?', 'names something to look at'] };
+function qtsaFits(rng) { const i = randInt(rng, 0, QTSA_TRIPS.length - 1); const T = QTSA_TRIPS[i]; const [k, x, y] = qtsaSome(rng, Object.keys(QTSA_WH), 3); const N = pick(rng, ['Benicio', 'Amparo', 'Roshan', 'Xiomara']);
+  return qtsaAsk(rng, { story: `Somebody asks ${N}, ${QTSA_WH[k][0].charAt(0).toLowerCase() + QTSA_WH[k][0].slice(1)}`, prompt: 'Which answer fits?', answer: T[k], key: `qtsa fits ${i} ${k}`, explain: `The question asks ${k === 'who' ? 'who' : k}, and this answer ${QTSA_WH[k][1]}.`, wrong: [x, y].map((w) => [T[w], 'That one', `${QTSA_WH[w][1]}, and that is not what the question asks.`]) }); }
+
+// First, then, do it. The steps the bank questions are built from: what is said, the thing it is done with, and its icon.
+export const QTSA_STEPS = { coat: 'put on your coat', bag: 'get your bag', door: 'close the door', bell: 'ring the bell', drum: 'tap the drum', ball: 'bounce the ball', book: 'open your book', apple: 'wash the apple', cup: 'fill the cup', chair: 'push in your chair', shoe: 'tie your shoe' }; const qtsaI = (t) => `icon:${t}`;
+// Tap them in the order they are done. Three of the four ways to say it name the steps out of order (tap this one last, before you tap this
+// one, after you tap that one), so a child who taps them as they are heard goes wrong.
+function qtsaDoSteps(rng) { const [a, b, c, ...others] = qtsaSome(rng, Object.keys(QTSA_STEPS), 5); const said = pick(rng, [[`Tap the ${c} last. First tap the ${a}, and then tap the ${b}.`, 'last'], [`Before you tap the ${b}, tap the ${a}. Then tap the ${c}.`, 'before'], [`Tap the ${b} after you tap the ${a}. Tap the ${c} last.`, 'after'], [`First tap the ${a}, then tap the ${b}, and tap the ${c} last.`, 'plain']]);
+  return { ...stepsQuestion(rng, { story: said[0], prompt: 'Tap them in the order you do them.', steps: [a, b, c].map(qtsaI), others: others.map(qtsaI), explain: `The ${a} comes first, then the ${b}, and the ${c} comes last.` }), aboutWords: [`qtsa steps ${said[1]} ${a} ${b} ${c}`] }; }
+// What comes first, last, right after or right before? Half the time the steps are told out of order, with before.
+function qtsaWhich(rng) { const [a, b, c, z] = qtsaSome(rng, Object.keys(QTSA_STEPS), 4); const S = (t) => QTSA_STEPS[t]; const plain = rng() < 0.5; const ask = pick(rng, ['first', 'after', 'before', 'last']); const at = { first: [a, b, c], after: [b, c, z], before: [b, a, z], last: [c, a, b] }[ask];
+  const spot = { [a]: 'is the first step', [b]: 'is the step in the middle', [c]: 'is the last step', [z]: 'is not one of these steps' }; const want = { first: 'this question asks what comes first', last: 'this question asks what comes last', after: `this question asks what comes right after the ${a}`, before: `this question asks what comes right before the ${c}` }[ask];
+  return qtsaAsk(rng, { story: plain ? `${qtsaCap(S(a))}, ${S(b)}, and ${S(c)}.` : `Before you ${S(b)}, ${S(a)}. Last, ${S(c)}.`, prompt: { first: 'What comes first?', last: 'What comes last?', after: `What comes right after the ${a}?`, before: `What comes right before the ${c}?` }[ask], answer: qtsaI(at[0]), key: `qtsa which ${ask} ${plain} ${a} ${b} ${c}`, explain: `The ${a} is first, the ${b} is next, and the ${c} is last.`,
+    wrong: at.slice(1).map((t) => [qtsaI(t), `The ${t}`, t === z ? `${spot[t]}.` : `${spot[t]}, and ${want}.`]) }); }
+// Did he say the steps back right? A slip trades two steps, or changes one, as real slips do; a step left out is the next bank's.
+function qtsaSaidBack(rng) { const [a, b, c, z] = qtsaSome(rng, Object.keys(QTSA_STEPS), 4); const yes = rng() < 0.5; const slip = pick(rng, ['late', 'early', 'other']); const at = randInt(rng, 0, 2); const back = yes ? [a, b, c] : slip === 'late' ? [a, c, b] : slip === 'early' ? [b, a, c] : [a, b, c].map((x, i) => (i === at ? z : x));
+  const fault = slip === 'late' ? `the ${b} comes before the ${c}` : slip === 'early' ? `the ${a} comes before the ${b}` : `the ${z} is not one of the steps`; const S = (t) => QTSA_STEPS[t];
+  return qtsaAsk(rng, { story: `${qtsaCap(S(a))}, ${S(b)}, and ${S(c)}. Roshan says, ${back.join(', ')}.`, prompt: 'Did Roshan say the steps back right?', show: 'kid.r.talk', yes, key: `qtsa back steps ${a} ${b} ${c} ${back.join(' ')}`, explain: yes ? 'Yes. Every step is there, in the same order.' : `No, because ${fault}.`, why: `would mean ${yes ? 'something changed, but every step is there, in the same order' : `nothing changed, but ${fault}`}.` }); }
+// Which step did he leave out? The two he did say are the wrong choices, and the one missing is the first, the next or the last a third each.
+function qtsaLeftOut(rng) { const xs = qtsaSome(rng, Object.keys(QTSA_STEPS), 3); const gone = randInt(rng, 0, 2); const said = xs.filter((_, i) => i !== gone); const S = (t) => QTSA_STEPS[t];
+  return qtsaAsk(rng, { story: `${qtsaCap(S(xs[0]))}, ${S(xs[1])}, and ${S(xs[2])}. Roshan says, ${said.join(', ')}.`, prompt: 'Which step did he leave out?', answer: qtsaI(xs[gone]), key: `qtsa left ${xs.join(' ')} ${gone}`, explain: `The steps are ${xs[0]}, ${xs[1]}, ${xs[2]}. He never said ${xs[gone]}.`, wrong: said.map((t) => [qtsaI(t), `The ${t}`, 'is a step he did say. Listen for the one that is missing.']) }); }
+// Which one has to come first? Ten pairs, each with a reason the first cannot wait. Asked both ways, so the one that starts is not always right.
+export const QTSA_MUST = [['sock', 'shoe', 'a shoe goes on over a sock'], ['open', 'go', 'nobody can walk through a closed door'], ['lid', 'dip', 'the paint is under the lid'], ['cup', 'fill', 'water needs a cup to go in'], ['peel', 'bite', 'the banana is inside its peel'], ['crack', 'cook', 'the egg is inside its shell'], ['paste', 'teeth', 'the brush needs toothpaste on it'], ['dig', 'seed', 'the seed goes in the hole'], ['climb', 'slide', 'the slide starts at the top'], ['box', 'toy', 'the toy is inside the box']];
+function qtsaMust(rng) { const [a, b, why] = pick(rng, QTSA_MUST); const first = rng() < 0.5; const [yes, no] = first ? [a, b] : [b, a]; const T = (t) => qtsaT(`act.${t}`); const n = (t) => qtsaCap(QTSA_LISTS.act[t]);
+  return qtsaAsk(rng, { prompt: first ? 'Which one has to come first?' : 'Which one has to wait?', answer: T(yes), key: `qtsa must ${a} ${first}`, explain: `${n(a)} comes first, because ${why}.`, wrong: [[T(no), n(no), first ? `has to wait, because ${why}.` : `cannot wait, because ${why}.`]] }); }
+
+// My clear voice. Which one is she telling about? Each wrong picture fits one of her two details, so both have to be heard. The details are a
+// weave and a badge, never a color, so no child has to tell colors apart.
+function qtsaThing(rng) { const [who, t] = [pick(rng, ['b', 'a', 'r', 'x']), pick(rng, Object.keys(QTSA_LOOKS))]; const [N] = qtsaWho(who); const [w, w2] = qtsaSome(rng, ['stripes', 'dots'], 2); const [m, m2] = qtsaSome(rng, ['star', 'heart', 'moon'], 2); const T = (a, b) => qtsaT(`look.${t}.${a}.${b}`); const thing = QTSA_LOOKS[t]; const flip = rng() < 0.5;
+  return qtsaAsk(rng, { story: flip ? `${N} says, my ${thing} has ${QTSA_BADGE[m]} on it, and it has ${w}.` : `${N} says, my ${thing} has ${w}, and there is ${QTSA_BADGE[m]} on it.`, prompt: `Which ${thing} is it?`, answer: T(w, m), key: `qtsa thing ${t} ${w} ${m}`, explain: `This ${thing} has ${w}, and it has ${QTSA_BADGE[m]}. Both details fit.`,
+    wrong: [[T(w2, m), 'This one', `has ${QTSA_BADGE[m]}, but it does not have ${w}.`], [T(w, m2), 'This one', `has ${w}, but it does not have ${QTSA_BADGE[m]}.`]] }); }
+// Which one is a whole sentence, or which one is not finished yet? Asked both ways, so neither line is always the right one, and the whole one
+// is the shorter one half the time, so long never means whole.
+export const QTSA_WHOLE = [['The dog dug a hole.', 'The big brown dog with the long tail.', 'dog'], ['My kite flew away.', 'My new kite with the dots and the moon.', 'kite'], ['The soup is hot.', 'A big warm pot of soup on the table.', 'soup'], ['The baby is asleep.', 'The tiny baby in the little blue bed.', 'baby'], ['My tooth fell out!', 'My wiggly tooth right at the front.', 'tooth'], ['The little frog jumped into the pond.', 'A little green frog.', 'frog'], ['My aunt planted ten bean seeds today.', 'My funny aunt Rosa.', 'aunt'], ['The bus stops by my house every day.', 'The long yellow bus.', 'bus'], ['The smooth stone sank to the bottom of the pond.', 'A smooth gray stone.', 'stone'], ['My hat blew off and landed in the pond.', 'My favorite red hat.', 'hat']];
+function qtsaWhole(rng) { const [whole, part, it] = pick(rng, QTSA_WHOLE); const w = rng() < 0.5; const done = `because it tells us something about the ${it}.`;
+  return qtsaAsk(rng, { prompt: w ? 'Which one is a whole sentence?' : 'Which one is not finished yet?', answer: w ? whole : part, key: `qtsa whole ${it} ${w}`, explain: w ? `It is finished, ${done}` : `We are still waiting to hear about the ${it}.`,
+    wrong: [w ? [part, 'That one', `is not finished yet. We are still waiting to hear about the ${it}.`] : [whole, 'That one', `is finished, ${done}`]] }); }
+// The three parts of one good way to tell: what it is, what it is like, and why I like it. Which part is this, and which part is left out?
+export const QTSA_TELLS = [['a', 'This is my cap.', 'It has stripes and a star.', 'I like it because my aunt made it.'], ['b', 'This is my kite.', 'It is red, with a long tail.', 'I like it because it goes higher than our house.'], ['r', 'This is my drum.', 'It is round, and it booms.', 'It is fun, because everyone can march to it.'], ['x', 'This is my turtle.', 'She is slow and very small.', 'I love her because she eats out of my hand.'], ['a', 'This is a quilt.', 'It is soft, with little squares.', 'I like it because Grandma and I read under it.'], ['b', 'This is lentil soup.', 'It is hot, and it smells good.', 'I like it because Dad and I cook it together.'], ['r', 'This is a snail.', 'It is wet, and its shell curls.', 'I like it because it carries its own house.'], ['x', 'These are my boots.', 'They are yellow and shiny.', 'I like them because I can jump in puddles.']];
+const QTSA_PARTS = ['What it is', 'What it is like', 'Why I like it']; const QTSA_PART_WHY = ['gives the name of the thing, and this line does not name it for us.', 'tells how a thing looks, sounds or feels, and this line does not.', 'gives a reason, and there is no reason in this line.'];
+function qtsaPart(rng) { const i = randInt(rng, 0, QTSA_TELLS.length - 1); const k = randInt(rng, 0, 2); const r = QTSA_TELLS[i]; const N = qtsaWho(r[0])[0];
+  return qtsaAsk(rng, { story: `${N} says, ${/^I /.test(r[k + 1]) ? r[k + 1] : r[k + 1].charAt(0).toLowerCase() + r[k + 1].slice(1)}`, prompt: 'Which part is this?', answer: QTSA_PARTS[k], key: `qtsa part ${i} ${k}`, explain: ['It names the thing, so it tells what it is.', 'It tells how the thing looks, sounds or feels.', 'It gives a reason, so it tells why.'][k], wrong: [0, 1, 2].filter((x) => x !== k).map((x) => [QTSA_PARTS[x], QTSA_PARTS[x], QTSA_PART_WHY[x]]) }); }
+function qtsaPartOut(rng) { const i = randInt(rng, 0, QTSA_TELLS.length - 1); const k = randInt(rng, 0, 2); const r = QTSA_TELLS[i]; const [N, she] = qtsaWho(r[0]); const told = [0, 1, 2].filter((x) => x !== k);
+  return qtsaAsk(rng, { story: `${N} tells the class. ${told.map((x) => r[x + 1]).join(' ')}`, prompt: `Which part did ${she} leave out?`, answer: QTSA_PARTS[k], key: `qtsa out ${i} ${k}`, explain: ['Nobody knows what the thing is yet.', 'Nobody knows what it is like yet.', `Nobody knows why ${she} likes it yet.`][k], wrong: told.map((x) => [QTSA_PARTS[x], QTSA_PARTS[x], x === 0 ? `was told. ${qtsaCap(she)} named the thing.` : x === 1 ? `was told. ${qtsaCap(she)} said how it looks, sounds or feels.` : `was told. ${qtsaCap(she)} gave a reason.`]) }); }
+// What can help? Friends cannot hear, or the words go by too fast, or nobody can picture the thing. No scene says louder, slower or drawing.
+const QTSA_HELPS = { loud: 'Talk a little louder', slow: 'Talk a little slower', draw: 'Hold up a drawing' };
+export const QTSA_TROUBLE = { loud: [['x', 'Xiomara tells the class about her cat. The friend at the back leans in and shakes his head.'], ['b', 'A fan is humming. The friends in front hear Benicio, and the friends in back do not.'], ['a', 'Amparo is outside, and Roshan is way across the yard. He sees her lips move, but no words reach him.'], ['r', 'Roshan talks down into his shirt. The teacher cups a hand behind her ear.']], slow: [['b', 'Everyone hears Benicio, but he tells his whole day in one breath, and nobody can keep up.'], ['r', 'Roshan tells how to play a game. His words all run together, and his friends get lost.'], ['x', 'Xiomara is so excited that her words tumble out. Her friends hear her and still ask, what happened?'], ['a', 'Amparo tells five things at top speed. By the end, her friends have missed the first four.']], draw: [['a', 'Amparo tells about a machine she made up. Her friends hear every word, and they wonder what shape it is.'], ['x', 'Xiomara says her monster has arms in a strange place. Her friends ask, where are they?'], ['b', 'Benicio tells about the fins on his fish. His friends hear him well, but they cannot picture them.'], ['r', 'Roshan tells about a house he would build for ants. His friends ask, what would it look like?']] };
+function qtsaHelp(rng) { const k = pick(rng, Object.keys(QTSA_TROUBLE)); const r = pick(rng, QTSA_TROUBLE[k]); const why = { loud: 'helps when friends cannot hear, and these friends can hear.', slow: 'helps when words go by too fast, and that is not the trouble here.', draw: 'helps when friends cannot picture a thing, and that is not the trouble here.' };
+  return qtsaAsk(rng, { story: r[1], prompt: 'What can help?', answer: QTSA_HELPS[k], key: `qtsa help ${k} ${QTSA_TROUBLE[k].indexOf(r)}`, explain: { loud: 'Friends cannot listen to words they cannot hear.', slow: 'Friends need time to think about each word.', draw: 'A drawing shows what words have a hard time showing.' }[k], wrong: Object.keys(QTSA_HELPS).filter((x) => x !== k).map((x) => [QTSA_HELPS[x], QTSA_HELPS[x], why[x]]) }); }
+
+// My turn and kind words. Which words fit? A small scene and three kind things to say, each right in a scene of its own; words that would also
+// fit a scene are never dealt beside its answer (QTSA_CLASH).
+const QTSA_KIND = { pass: ['Excuse me, please.', 'is for getting past somebody, and nobody is in the way here.'], thank: ['Thank you!', 'is for when somebody helps or gives, and nobody has done that yet.'], bye: ['Goodbye!', 'is for leaving, and nobody is leaving here.'], morning: ['Good morning!', 'is for seeing somebody at the start of the day.'], name: ['Hello, my name is Amparo.', 'is for meeting somebody new, and nobody is new here.'], sorry: ['I am sorry. Are you okay?', 'is for when you hurt or bump somebody, and nobody is hurt here.'] };
+export const QTSA_SCENES = [['pass', 'Two friends are standing in the doorway, and Amparo needs to get through.', 'to get past'], ['pass', 'The bus is full, and Amparo has to squeeze by a man to reach the door.', 'to get past'], ['thank', 'Roshan picks up the crayons that Amparo dropped.', 'to thank him'], ['thank', 'Her aunt sets a warm bowl of soup in front of Amparo.', 'to thank her'], ['thank', 'Benicio lets Amparo use his umbrella in the rain.', 'to thank him'], ['bye', 'School is over, and Amparo waves to her friends from the gate.', 'to say she is going'], ['bye', 'The visit is done, and Grandpa is getting on the train.', 'to say goodbye as he goes'], ['morning', 'The sun is up, and Amparo walks into class for the day.', 'to greet her friends'], ['morning', 'Amparo wakes up, and her dad is in the kitchen.', 'to greet him'], ['name', 'A new boy sits beside Amparo, and he does not know anybody.', 'to tell him who she is'], ['name', 'Amparo meets a girl at the park for the very first time.', 'to tell her who she is'], ['sorry', 'Amparo bumps into a friend, and he falls down.', 'to see if he is all right'], ['sorry', 'Amparo steps on her friend\'s foot by accident.', 'to see if she is all right']];
+const QTSA_CLASH = { pass: ['sorry'], thank: ['morning'], bye: ['thank', 'morning'], morning: ['name', 'bye'], name: ['morning'], sorry: ['pass'] };
+function qtsaKind(rng) { const k = pick(rng, Object.keys(QTSA_KIND)); const r = pick(rng, QTSA_SCENES.filter((x) => x[0] === k)); const wrong = qtsaSome(rng, Object.keys(QTSA_KIND).filter((x) => x !== k && !QTSA_CLASH[k].includes(x)), 2);
+  return qtsaAsk(rng, { story: r[1], prompt: 'Which words fit?', answer: QTSA_KIND[k][0], key: `qtsa kind ${QTSA_SCENES.indexOf(r)}`, explain: `Amparo says this ${r[2]}.`, wrong: wrong.map((x) => [QTSA_KIND[x][0], 'That one', QTSA_KIND[x][1]]) }); }
+// Which one keeps the talk going? The right one asks about what the friend just said. One wrong one is always the right question for
+// another friend's news (each talk lists the ones that cannot fit it), so no question is right by itself; the other asks or tells about something
+// else, or ends the talk.
+export const QTSA_TALKS = [['We got a puppy!', 'What is your puppy\'s name?', 'a puppy', [1, 4, 8]], ['My aunt took me to the lake.', 'Did you swim there?', 'the lake', [0, 5, 8]], ['I lost a tooth last night.', 'Did it hurt when it came out?', 'a tooth', [0, 1, 3]], ['We are moving to a new house.', 'Will you have your own room?', 'a new house', [2, 5, 8]], ['I made soup with my grandma.', 'What did you put in it?', 'soup', [1, 2, 8]], ['My brother broke his arm.', 'How did he do that?', 'a broken arm', [3, 4, 6]], ['I saw a fox on my street!', 'Did it run away from you?', 'a fox', [3, 4, 7]], ['I learned to ride a bike.', 'Who helped you learn?', 'a bike', [2, 3, 4]], ['My beans are growing.', 'How tall are they now?', 'beans', [1, 6, 7]]];
+const QTSA_OFF = [['Do you like my new shoes?', 'shoes'], ['Can we eat lunch now?', 'lunch'], ['What color is my coat?', 'a coat']]; const QTSA_OFF_SAY = [['I have a blue truck.', 'a truck'], ['I can count to fifty.', 'counting'], ['My chair is squeaky.', 'a chair']]; const QTSA_STOP = ['Oh. Okay.', 'I know that already.', 'That is nice. Bye!'];
+function qtsaKeepOn(rng) { const i = randInt(rng, 0, QTSA_TALKS.length - 1); const [said, right, it, others] = QTSA_TALKS[i]; const o = QTSA_TALKS[pick(rng, others)]; const q = pick(rng, QTSA_OFF); const s = pick(rng, QTSA_OFF_SAY); const e = pick(rng, QTSA_STOP); const bad = { other: [o[1], 'That one', `asks about ${o[2]}, and your friend is telling about ${it}.`], ask: [q[0], 'That one', `asks about ${q[1]}, and your friend is telling about ${it}.`], tell: [s[0], 'That one', `tells about ${s[1]}, and your friend is telling about ${it}.`], stop: [e, 'That one', 'stops the talk, because your friend has nothing to answer.'] };
+  return qtsaAsk(rng, { story: `Your friend says, ${/^I /.test(said) ? said : said.charAt(0).toLowerCase() + said.slice(1)}`, prompt: 'Which one keeps the talk going?', answer: right, key: `qtsa talk ${i}`, explain: `It asks about ${it}, so your friend has more to tell.`, wrong: ['other', pick(rng, ['ask', 'tell', 'stop'])].map((k) => bad[k]) }); }
+// What stays on the topic? Two friends each tell about one thing, and nobody names what the two have in common, so the child has to hear it.
+export const QTSA_TOPICS = { food: ['something to eat', ['apple', 'banana', 'pizza', 'bread']], ride: ['something to ride in', ['bus', 'boat', 'car', 'train']], wear: ['something to wear', ['hat', 'coat', 'sock', 'shoe']], music: ['something to make music with', ['drum', 'bell', 'guitar', 'flute']], pets: ['an animal', ['cat', 'dog', 'fish', 'rabbit']] };
+function qtsaTopic(rng) { const [k, x, y] = qtsaSome(rng, Object.keys(QTSA_TOPICS), 3); const [a, b, c] = qtsaSome(rng, QTSA_TOPICS[k][1], 3); const no = [x, y].map((g) => [pick(rng, QTSA_TOPICS[g][1]), g]); const an = (t) => (t === 'bread' ? 'bread' : qtsaAn(t)); const it = QTSA_TOPICS[k][0].replace(/^something/, 'things').replace(/^an animal$/, 'animals');
+  return qtsaAsk(rng, { story: `The class is talking. One friend tells about ${an(a)}, and one tells about ${an(b)}.`, prompt: 'Which one stays on the topic?', answer: qtsaI(c), key: `qtsa topic ${k} ${[a, b].sort().join(' ')}`, explain: `They are all talking about ${it}, and ${an(c)} fits.`, wrong: no.map(([t, g]) => [qtsaI(t), qtsaCap(an(t)), `is ${QTSA_TOPICS[g][0]}, and nobody is talking about that.`]) }); }
+// Did he keep the class's rule? Each class agrees on its own way to ask for a turn, so a hand up is right in one class and not in another.
+export const QTSA_RULES = [['hand', 'In this class, you put your hand up and wait to be called.', true, 'b', 'Benicio puts his hand up and waits. When the teacher calls on him, he tells his idea.', 'he put his hand up and waited'], ['hand', 'In this class, you put your hand up and wait to be called.', false, 'r', 'Roshan puts his hand up, and he starts talking right away.', 'he did not wait to be called'], ['hand', 'In this class, you put your hand up and wait to be called.', false, 'x', 'Xiomara has a wonderful idea, and she says it while Benicio is talking.', 'Benicio was still talking'], ['stone', 'In this class, you talk when you are holding the talking stone.', true, 'x', 'Xiomara waits until the stone comes to her, and then she talks.', 'she was holding the stone'], ['stone', 'In this class, you talk when you are holding the talking stone.', false, 'b', 'Benicio puts his hand up and talks, and Roshan is holding the stone.', 'Roshan had the stone'], ['stone', 'In this class, you talk when you are holding the talking stone.', true, 'r', 'Roshan finishes, hands the stone to Amparo, and listens to her.', 'he passed the stone on when he was done'],
+  ['name', 'In this class, the teacher says your name when it is your turn.', true, 'b', 'The teacher says Benicio, and Benicio tells about his weekend.', 'the teacher said his name'], ['name', 'In this class, the teacher says your name when it is your turn.', false, 'x', 'The teacher says Roshan, and Xiomara talks first.', 'the teacher said Roshan, not Xiomara'], ['name', 'In this class, the teacher says your name when it is your turn.', false, 'r', 'Roshan is tired of waiting, so he talks before anybody says his name.', 'nobody had said his name'], ['circle', 'In this class, turns go around the circle, one after another.', true, 'x', 'The boy beside Xiomara finishes. She is next, so she talks.', 'she was next in the circle'], ['circle', 'In this class, turns go around the circle, one after another.', false, 'b', 'Three friends are ahead of Benicio, and he talks now.', 'three friends were ahead of him'], ['circle', 'In this class, turns go around the circle, one after another.', true, 'r', 'Two friends are ahead of Roshan. He holds on to his idea until they have talked.', 'he waited for the friends ahead of him']];
+function qtsaRule(rng) { const yes = rng() < 0.5; const r = pick(rng, QTSA_RULES.filter((x) => x[2] === yes)); const N = qtsaWho(r[3])[0]; return qtsaAsk(rng, { story: `${r[1]} ${r[4]}`, prompt: `Did ${N} keep the class's rule?`, show: `kid.${r[3]}.talk`, yes, key: `qtsa rule ${QTSA_RULES.indexOf(r)}`, explain: `${yes ? 'Yes' : 'No'}, because ${r[5]}.`, why: `would mean ${N} ${yes ? 'broke' : 'kept'} the class's rule, but ${r[5]}.` }); }
+// Which words tell what he needs? The scene never says the words of the answer, and every choice is polite and is what somebody needs somewhere.
+export const QTSA_NEEDS = [['r', 'Roshan pulls and pulls, and his coat will not close.', 'Can you help me with my zipper, please?', 'asks for help with a zipper'], ['b', 'The book Benicio wants is way up on the top shelf.', 'Can you get that down for me, please?', 'asks for something up out of reach'], ['x', 'Xiomara ran all through recess, and her mouth is dry.', 'May I have some water, please?', 'asks for a drink'], ['a', 'Amparo has one mitten on, and she has looked everywhere for the other.', 'Can you help me look for it, please?', 'asks for help to find something'], ['b', 'Benicio has a new game, and he cannot tell what to do with the pieces.', 'Can you show me how to play, please?', 'asks how to do something'], ['r', 'Roshan does not feel well, and he has a hand on his belly.', 'My stomach hurts. Can you help me?', 'says that something hurts'], ['x', 'A friend has had the swing for a long time, and Xiomara would like it.', 'May I have the next turn, please?', 'asks for a turn'], ['a', 'Everyone is shouting inside, and Amparo has her hands over her ears.', 'It is too loud for me. Can I sit over there?', 'asks for a quieter place']];
+function qtsaNeed(rng) { const r = pick(rng, QTSA_NEEDS); const N = qtsaWho(r[0])[0]; const wrong = qtsaSome(rng, QTSA_NEEDS.filter((x) => x !== r), 2); const fits = `${r[3]}, and that is what ${N} needs`;
+  return qtsaAsk(rng, { story: r[1], prompt: `Which words tell what ${N} needs?`, answer: r[2], key: `qtsa need ${QTSA_NEEDS.indexOf(r)}`, explain: `It ${fits}.`, wrong: wrong.map((x) => [x[2], 'That one', `${x[3]}, and that is not the trouble here.`]) }); }
 // Psychology for the K to 2 band (2026-09-30, pass GP; its four lessons rebuilt in pass QT, engineer PS, each with five banks of its own and
 // drawings of its own), above the Texas minimum and read aloud: the brain and the five
 // senses, remembering, feelings with names and a way to calm down, and friends, in the words of a five-year-old. The Texas
@@ -36020,70 +36356,27 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  // ---------------------------------------------------------------------------------------------------------------
-  // Kindergarten speech question banks (2026-09-30, pass GT; full standard, pass KD). In plain terms: each bank is a list
-  // of quick-check questions for one lesson. Every question is [what is asked, the three answers to tap, the right one,
-  // the reason said after, and sometimes a setup line said before the question]. `pick` chooses one at random and
-  // `shuffle` mixes the three answers, so the right answer moves around. Every right answer is said in the lesson's
-  // spoken script first, and every reason is a whole sentence a child can hear after a miss.
-  // ---------------------------------------------------------------------------------------------------------------
-  'spk-listen': (rng) => {
-    const Q = [['Which part of you thinks about the words?', ['your brain', 'your feet', 'your elbows'], 'your brain', 'Your brain thinks about the words. Your ears hear the sounds, and your brain is what listens.'],
-      ['Your ears hear a fan, a chair and a dog. What does your brain do when you listen?', ['picks out the words', 'goes to sleep', 'thinks about lunch'], 'picks out the words', 'When you listen, your brain picks out the words and thinks about them, not about lunch.'],
-      ['Who do you turn toward when you listen?', ['the person who is talking', 'the door', 'the window'], 'the person who is talking', 'Turn toward the person who is talking. Then you hear them well, and they can see you are listening.'],
-      ['What do you do with your hands while a friend talks?', ['keep them to yourself', 'poke a friend', 'take a friend\'s toy'], 'keep them to yourself', 'Keep your hands to yourself, so your friends can listen too.'],
-      ['Is Mia listening?', ['yes, her brain is on the words', 'no, she has to look up', 'no, listening is only for ears'], 'yes, her brain is on the words', 'Mia is listening. Children listen in different ways, and her brain is on the words.', 'Mia looks down at her shoes while her teacher talks, and her brain is thinking about the words.'],
-      ['If you do not understand, what do you do?', ['ask', 'hide', 'guess'], 'ask', 'When you do not understand, ask. Asking is not rude, and it is how listeners get it right.'],
-      ['What can you say when you did not hear?', ['can you say it again, please?', 'go away', 'nothing at all'], 'can you say it again, please?', 'Can you say it again, please? Then the person says it again, and you get it right.'],
-      ['Someone asks you a question. How many words do you answer with?', ['more than one', 'just one', 'none'], 'more than one', 'Answer with more than one word, so the person knows what you mean. Yes, I saw the red bird.'],
-      ['You can say what happened first and last in a story. What does that show?', ['your brain was listening', 'the story was too long', 'you were sleepy'], 'your brain was listening', 'Saying the story back shows your brain was on the words, so you were listening.']];
-    const [prompt, choices, answer, explain, setup] = pick(rng, Q);
-    return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'spk-steps': (rng) => {
-    const Q = [['Directions often come in what?', ['steps', 'colors', 'songs'], 'steps', 'Directions come in steps, first, then, last, and the order matters.'],
-      ['Before you do the steps, what do you do?', ['say them back', 'run', 'sing'], 'say them back', 'Say the steps back first. It helps you hold them in your head.'],
-      ['What do you do first?', ['get a cup', 'put it on the table', 'fill it with water'], 'get a cup', 'Get a cup first, because you cannot fill a cup before you have one.', 'First get a cup. Then fill it with water. Last, put it on the table.'],
-      ['What do you do last?', ['put it on the table', 'get a cup', 'fill it with water'], 'put it on the table', 'Put the cup on the table last, once it is full of water.', 'First get a cup. Then fill it with water. Last, put it on the table.'],
-      ['Why do you say the steps back?', ['to hold them in your head', 'to make them longer', 'to skip one'], 'to hold them in your head', 'Saying them back helps you hold the steps in your head, and a grown-up can fix one you heard wrong.'],
-      ['If you heard a step wrong, who can fix it?', ['the grown-up', 'nobody', 'the table'], 'the grown-up', 'When you say the steps back, the grown-up hears them and can fix one before you begin.'],
-      ['How many steps are in these directions?', ['three', 'two', 'five'], 'three', 'Wash, sit, eat. One finger for each step makes three fingers.', 'First, wash your hands. Then, sit down. Last, eat.'],
-      ['How many steps are in these directions?', ['two', 'three', 'ten'], 'two', 'Get the ball, then roll it. One finger for each step makes two fingers.', 'First, get the ball. Then, roll it to me.'],
-      ['You forgot a step. What can you do?', ['ask', 'make one up', 'skip it'], 'ask', 'It is fine to ask. You can say, can you say the steps again, please?'],
-      ['When you give directions, what words do you use?', ['first, then, last', 'big, small', 'red, blue'], 'first, then, last', 'First, then and last put the steps in order, so your friend knows what comes when.']];
-    const [prompt, choices, answer, explain, setup] = pick(rng, Q);
-    return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'spk-voice': (rng) => {
-    const Q = [['How loud do you talk when you tell something?', ['loud enough for the friend at the back', 'as quiet as a mouse', 'as loud as you can shout'], 'loud enough for the friend at the back', 'If the friend at the back can hear you, everyone can. Loud enough is not a shout.'],
-      ['How fast do you talk?', ['slowly enough to follow', 'as fast as you can', 'not at all'], 'slowly enough to follow', 'Talk slowly, so your friends have time to think about each word.'],
-      ['Cat, cap and can start the same way. What tells them apart?', ['the last sound', 'the first sound', 'how loud you say it'], 'the last sound', 'Only the last sound is different, so say every word right to the end.'],
-      ['How much of a word do you say?', ['every sound, right to the end', 'just the start', 'only the middle'], 'every sound, right to the end', 'Say every sound, right to the end of each word, so your friend knows which word you mean.'],
-      ['A good telling has how many parts?', ['three', 'ten', 'one'], 'three', 'A good telling has three parts. Say what it is, what it is like, and why you like it.'],
-      ['What part comes next?', ['why you like him', 'his shoe size', 'the end'], 'why you like him', 'Next, say why you like him. I like him because he is funny.', 'This is my dog. He is brown and he likes to dig.'],
-      ['Which part of a telling is this line?', ['what it is', 'why you like it', 'what it is like'], 'what it is', 'That line says what it is, a dog. Next comes what it is like, such as he is brown.', 'This is my dog.'],
-      ['After you hold up your picture, who do you face?', ['your friends', 'the wall', 'the door'], 'your friends', 'Face your friends, because they are the ones you are talking to.'],
-      ['Why does a picture help when you tell something?', ['it shows what you mean', 'it makes you quiet', 'it ends the telling'], 'it shows what you mean', 'A picture helps your friends see what you mean.'],
-      ['How do you speak when you tell something?', ['in whole sentences', 'with one word', 'with no words'], 'in whole sentences', 'Speak in whole sentences, like this is my dog, so your friends know what you mean.']];
-    const [prompt, choices, answer, explain, setup] = pick(rng, Q);
-    return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'spk-turns': (rng) => {
-    const Q = [['In a group, how many people talk at a time?', ['one', 'everyone', 'two'], 'one', 'One person talks, and everyone else listens. If everyone talked at once, nobody could hear anybody.'],
-      ['You want a turn to talk in a group. What do you do?', ['put your hand up and wait', 'shout', 'talk over your friend'], 'put your hand up and wait', 'Put your hand up and wait. Your turn will come, and that is fair.'],
-      ['Why does a group talk one at a time?', ['so everyone can hear', 'so nobody talks', 'so it gets loud'], 'so everyone can hear', 'When one person talks at a time, everyone can hear. If everyone talked at once, nobody could hear anybody.'],
-      ['What could you say back?', ['What is your dog\'s name?', 'Go away.', 'I am not listening.'], 'What is your dog\'s name?', 'Ask something back, like what is your dog\'s name? Then the talk keeps going, back and forth.', 'Your friend says, I have a dog.'],
-      ['What can Ava say to meet him?', ['Hello, my name is Ava.', 'Give me that.', 'Nothing at all.'], 'Hello, my name is Ava.', 'Say hello and tell your name. Then the new boy knows who Ava is, and they can be friends.', 'A new boy comes to Ava\'s class.'],
-      ['What can you say when you see someone in the morning?', ['good morning', 'goodbye', 'mine'], 'good morning', 'Good morning is a greeting, a kind way to say hello when the day starts.'],
-      ['What do you say when you leave?', ['goodbye', 'hello', 'excuse me'], 'goodbye', 'Say goodbye when you go. You say hello when you see someone.'],
-      ['What do you say to go past someone?', ['excuse me', 'move', 'nothing'], 'excuse me', 'Say excuse me when you need to go past. It is a kind way to ask.'],
-      ['What do you say?', ['I want a turn with the truck, please', 'nothing, just grab it', 'mine'], 'I want a turn with the truck, please', 'Say it in words. Ben can hear what you want, and he can give you a turn when he is done.', 'Ben has the truck, and you want a turn.'],
-      ['What do you say?', ['I need help with my zipper', 'nothing', 'I want the truck'], 'I need help with my zipper', 'Say what you need in words. Then people know what you need, and they can help.', 'Your zipper is stuck.'],
-      ['You feel upset. What can your words still do?', ['tell people what you need', 'make you invisible', 'nothing at all'], 'tell people what you need', 'It is okay to feel upset. Your words still tell people what you need, so they can help.'],
-      ['Which is a kind word?', ['please', 'mine', 'move'], 'please', 'Please is a kind word. Kind words help us play together.']];
-    const [prompt, choices, answer, explain, setup] = pick(rng, Q);
-    return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Speech for kindergarten (pass QT, engineer SA): twenty banks, five a lesson, each worked out beside the lessons (the qtsa block).
+  'spk-hear-detail': (rng) => qtsaHear(rng),
+  'spk-say-it-back': (rng) => qtsaBack(rng),
+  'spk-what-to-ask': (rng) => qtsaWhatToAsk(rng),
+  'spk-is-listening': (rng) => qtsaMind(rng),
+  'spk-answer-fits': (rng) => qtsaFits(rng),
+  'spk-do-steps': (rng) => qtsaDoSteps(rng),
+  'spk-which-step': (rng) => qtsaWhich(rng),
+  'spk-said-back': (rng) => qtsaSaidBack(rng),
+  'spk-left-out': (rng) => qtsaLeftOut(rng),
+  'spk-must-first': (rng) => qtsaMust(rng),
+  'spk-which-thing': (rng) => qtsaThing(rng),
+  'spk-whole-sentence': (rng) => qtsaWhole(rng),
+  'spk-which-part': (rng) => qtsaPart(rng),
+  'spk-part-left-out': (rng) => qtsaPartOut(rng),
+  'spk-what-can-help': (rng) => qtsaHelp(rng),
+  'spk-which-words': (rng) => qtsaKind(rng),
+  'spk-keep-going': (rng) => qtsaKeepOn(rng),
+  'spk-on-topic': (rng) => qtsaTopic(rng),
+  'spk-turn': (rng) => qtsaRule(rng),
+  'spk-need': (rng) => qtsaNeed(rng),
   // Psychology, grades 3 to 5 (2026-09-29, pass GO): every answer is said in its lesson first.
   'py3-brain': (rng) => {
     const Q = [['A brain keeps growing and changing until a person is about how old?', ['twenty-five', 'ten', 'five', 'sixty'], 'twenty-five', 'It is not finished.'],
@@ -37844,68 +38137,32 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  // Art and music appreciation, K to 2 (2026-09-29, pass GE): spoken questions with tapped answers, every answer said in its lesson first.
-  'ak-lines': (rng) => {
-    // Full standard, pass KJ: every answer is spoken in the lesson, every explanation gives the reason, and a setup line
-    // (the fifth item) carries the situation a question needs.
-    const Q = [['A line that closes makes what?', ['a shape', 'a color', 'a pattern'], 'a shape', 'A shape is a line that closes, like a circle, a square or a triangle.'],
-      ['Which line goes back and forth with sharp corners?', ['a zigzag', 'a straight line', 'a curve'], 'a zigzag', 'A zigzag goes back and forth with sharp corners. A curve bends smoothly, and a straight line does not bend.'],
-      ['A shape with thickness, like a ball or a box, is called what?', ['a form', 'a line', 'a pattern'], 'a form', 'A form is a shape with thickness, like a ball or a box, that you could hold in your hand.'],
-      ['Which are the three colors painters start with?', ['red, yellow and blue', 'green, orange and purple', 'black, white and gray'], 'red, yellow and blue', 'Red, yellow and blue are the primary colors, the three colors painters start with. Mixing two makes a new one.'],
-      ['Red and yellow mixed make what?', ['orange', 'green', 'purple'], 'orange', 'Red and yellow make orange, bright as a pumpkin.'],
-      ['Blue and yellow mixed make what?', ['green', 'purple', 'orange'], 'green', 'Blue and yellow make green, the color of leaves.'],
-      ['Red and blue mixed make what?', ['purple', 'green', 'orange'], 'purple', 'Red and blue make purple, the color a painter uses for the sky at night.'],
-      ['Which color feels warm, like the sun?', ['red', 'blue', 'green'], 'red', 'Red, orange and yellow are the warm colors, the colors of the sun.'],
-      ['Which color feels cool, like water?', ['blue', 'red', 'orange'], 'blue', 'Blue, green and purple are the cool colors, the colors of water.'],
-      ['How a thing would feel, rough or smooth, is called what?', ['texture', 'color', 'a line'], 'texture', 'Texture is how a thing would feel, rough like bark or smooth like glass.'],
-      ['Stripe, stripe, stripe. What is this?', ['a pattern', 'a texture', 'a shape'], 'a pattern', 'A pattern is something that repeats, like stripes.'],
-      ['What do we call it when the two sides of a picture feel even?', ['balance', 'texture', 'a zigzag'], 'balance', 'Balance is when the two sides of a picture feel even, like a seesaw with the same weight on each end.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ak-picture': (rng) => {
-    const Q = [['What a picture shows is called its what?', ['subject', 'pattern', 'beat'], 'subject', 'A cat, a house or a storm. What a picture shows is its subject.'],
-      ['Two people feel different things about one picture. Who is right?', ['both', 'the older one', 'nobody'], 'both', 'Two people can look at the same picture and feel different things. Both are right.'],
-      ['Where can you find art besides a museum?', ['on a cup', 'only in a book', 'nowhere'], 'on a cup', 'Art can be on a cup, a quilt, a street sign, a birthday card or a wall.'],
-      ['What are the two questions to ask a picture?', ['what does it show, how does it feel', 'how big, how old', 'who paid, who sold'], 'what does it show, how does it feel', 'Ask what it shows and how it makes you feel. Those two questions open any picture.'],
-      ['Why do people make art?', ['to show what they love and make plain things beautiful', 'to hide things', 'only to make money'], 'to show what they love and make plain things beautiful', 'People make art to show what they love and to make plain things beautiful, like a bird on a cup.'],
-      ['What is its subject?', ['a boat on a river', 'a cat', 'a storm'], 'a boat on a river', 'The subject is what the picture shows, a boat on a river. How it feels can be different for each person.', 'A picture shows a boat alone on a wide river.'],
-      ['After you say your idea about a picture, what do you do?', ['listen to a friend say theirs', 'walk away', 'say it again louder'], 'listen to a friend say theirs', 'Say your idea out loud, and then listen to a friend say theirs. Both of you can be right.'],
-      ['Is a street sign with a painted bird art?', ['yes, art is on signs and cups too', 'no, only museums have art', 'only if it is big'], 'yes, art is on signs and cups too', 'Art is not only in museums. It is on a cup, a quilt, a street sign, a birthday card and the wall of a building.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ak-beat': (rng) => {
-    const Q = [['Tap, tap, tap, tap, always the same. What is this?', ['the steady beat', 'the rhythm', 'silence'], 'the steady beat', 'A steady beat is the same every time, like your heart while you sit still.'],
-      ['Your heart goes thump, thump, thump at the same pace. What is that?', ['a steady beat', 'a rhythm', 'a lullaby'], 'a steady beat', 'A steady beat is the same every time. Music has one too, and you can clap it or march to it.'],
-      ['The pattern of long and short sounds on top of the beat is called what?', ['rhythm', 'pitch', 'beat'], 'rhythm', 'Rhythm is the pattern of long and short sounds on top of the beat, like the words of a song. Clap your name, quick and slow.'],
-      ['Is a small bird\'s song high or low?', ['high', 'low'], 'high', 'A small bird sings high, and a big drum sounds low.'],
-      ['Is a big drum\'s sound high or low?', ['low', 'high'], 'low', 'A big drum sounds low, and a small bird sings high.'],
-      ['What is a lullaby like?', ['soft and slow', 'loud and fast', 'high and loud'], 'soft and slow', 'A lullaby is soft and slow, so a baby can fall asleep to it.'],
-      ['Which is loud and steady?', ['a marching song', 'a lullaby', 'a whisper'], 'a marching song', 'A marching song is loud and steady, so you can march to its beat.'],
-      ['Which pair is about speed?', ['fast and slow', 'loud and soft', 'high and low'], 'fast and slow', 'Fast and slow are about speed. Loud and soft are about how big a sound is, and high and low are about pitch.'],
-      ['The quiet between the sounds is called what?', ['silence', 'rhythm', 'a pattern'], 'silence', 'Between the sounds there is silence, and silence is part of music too.'],
-      ['Where is silence in music?', ['between the sounds', 'nowhere', 'only at the start'], 'between the sounds', 'Between the sounds there is silence, and silence is part of music too.'],
-      ['When you march to music, what are you following?', ['the steady beat', 'the silence', 'the words'], 'the steady beat', 'You march to the steady beat, which stays the same the whole song.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ak-voices': (rng) => {
-    const Q = [['Which voice do you use to sing?', ['a singing voice', 'a whispering voice', 'an inner voice'], 'a singing voice', 'A singing voice is one of your five voices. Grown-ups have one too, fuller and heavier than a child\'s.'],
-      ['Which voice do you use across the yard?', ['a calling voice', 'an inner voice', 'a whispering voice'], 'a calling voice', 'A calling voice is for across the yard, loud enough to reach a friend far away.'],
-      ['Which voice do you hear only inside your head?', ['an inner voice', 'a singing voice', 'a calling voice'], 'an inner voice', 'The inner voice is the one you hear only inside your head. Nobody else can hear it.'],
-      ['How does a grown-up\'s singing voice sound next to a child\'s?', ['fuller and heavier', 'lighter and brighter', 'just the same'], 'fuller and heavier', 'A grown-up\'s singing voice sounds fuller and heavier than a child\'s, and often lower.'],
-      ['A guitar belongs to which family?', ['string instruments', 'wind instruments', 'percussion instruments'], 'string instruments', 'String instruments, like a guitar or a violin, have strings you pluck or bow.'],
-      ['A violin belongs to which family?', ['string instruments', 'wind instruments', 'percussion instruments'], 'string instruments', 'A violin has strings you bow, so it is a string instrument.'],
-      ['A flute sounds when you do what?', ['blow', 'shake it', 'hit it'], 'blow', 'Wind instruments, like a flute or a trumpet, sound when you blow. A flute is a woodwind.'],
-      ['A drum belongs to which family?', ['percussion instruments', 'string instruments', 'wind instruments'], 'percussion instruments', 'Percussion instruments, like a drum or a shaker, sound when you hit or shake them.'],
-      ['A shaker sounds when you do what?', ['shake', 'blow', 'pluck'], 'shake', 'Percussion instruments, like a drum or a shaker, sound when you hit or shake them.'],
-      ['Can you tell the instrument families apart with your eyes closed?', ['yes, each family has its own sound', 'no, never', 'only strings'], 'yes, each family has its own sound', 'Every family has its own sound, and you can tell them apart with your eyes closed.'],
-      ['Where do people sing songs and play music games?', ['everywhere', 'only in a music room', 'nowhere'], 'everywhere', 'People sing songs and play music games everywhere, rhymes, folk songs and songs for holidays.'],
-      ['What does a good audience do at the end?', ['clap', 'shout', 'leave'], 'clap', 'Sit quietly, put your brain on the music, and clap at the end. Clapping says thank you.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Art and music for kindergarten (pass QT, engineer SA): twenty-five banks, five a lesson, each worked out beside the lessons (the qtsa block).
+  'ak-tap-line': (rng) => qtsaTapLine(rng),
+  'ak-line-in-thing': (rng) => qtsaEdge(rng),
+  'ak-shape-or-form': (rng) => qtsaForm(rng),
+  'ak-closed': (rng) => qtsaClosed(rng),
+  'ak-texture': (rng) => qtsaFeel(rng),
+  'ak-mix': (rng) => qtsaMix(rng),
+  'ak-warm-cool': (rng) => qtsaWarm(rng),
+  'ak-pattern': (rng) => qtsaPattern(rng),
+  'ak-balance': (rng) => qtsaBalance(rng),
+  'ak-make-balance': (rng) => qtsaPiece(rng),
+  'ak-subject': (rng) => qtsaSubject(rng),
+  'ak-tap-subject': (rng) => qtsaTapSubject(rng),
+  'ak-which-question': (rng) => qtsaQuestion(rng),
+  'ak-who-is-right': (rng) => qtsaRight(rng),
+  'ak-why-art': (rng) => qtsaWhyArt(rng),
+  'ak-read-rhythm': (rng) => qtsaReadRow(rng),
+  'ak-beat-or-rhythm': (rng) => qtsaBeatOr(rng),
+  'ak-steady': (rng) => qtsaSteady(rng),
+  'ak-what-changed': (rng) => qtsaChanged(rng),
+  'ak-high-low': (rng) => qtsaPitch(rng),
+  'ak-which-voice': (rng) => qtsaVoice(rng),
+  'ak-family': (rng) => qtsaFamily(rng),
+  'ak-how-played': (rng) => qtsaPlayed(rng),
+  'ak-same-family': (rng) => qtsaSame(rng),
+  'ak-audience': (rng) => qtsaAudience(rng),
   // Art and music appreciation, grades 3 to 5 (2026-09-29, pass GF): every answer is said in its lesson first.
   'a3-principles': (rng) => {
     const Q = [['The part of a picture your eye goes to first is called what?', ['emphasis', 'repetition', 'proportion', 'unity'], 'emphasis', 'Emphasis is the focal point, where the artist wants you to look first.'],
@@ -67289,6 +67546,8 @@ export function describeChoice(choice, q = null) {
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.
   const mindSaid = qtpsSaid(raw); if (mindSaid) return mindSaid;
+  // The studio pictures (pass QT, engineer SA): a child listening, a step, a line, a picture's two sides or an instrument, said by its name.
+  const studioSaid = qtsaSaid(raw); if (studioSaid) return studioSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
   // A thing a family buys, a family, a tradition or a tool of now or long ago (pass QT, engineer CB), said as its lines say it (qtcbSaid).

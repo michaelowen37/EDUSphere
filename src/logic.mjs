@@ -6136,6 +6136,46 @@ function LETTER_MODULES() { return [
 
 // Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
 function WRITINGK_MODULES() { return [
+  // Who, and what they do (pass QU, engineer C). A sentence has two halves, somebody and what somebody does. The one new thing: a who that is six words
+  // long is still only half of a sentence, and The dog digs is a whole one. The s that means more than one is on the who, never on what they do.
+  {
+    id: 'who-and-does',
+    order: 2,
+    title: 'Who, and what they do',
+    tagline: 'The two parts every sentence needs',
+    requires: [],
+    lesson: {
+      paragraphs: [
+        'Every sentence has two parts. One part says who, or what, it is about. The other part says what they do.',
+        'The number of words does not matter. The two little green frogs is a lot of words, but nobody has done anything yet. The dog digs is short, and it is a whole sentence.',
+      ],
+      keyIdea: 'A sentence needs a who, and what they do.',
+      example: { kind: 'jot', show: 'one.dog+act.dig', caption: 'The dog digs.' },
+      pictures: [{ serial: 'P438', alt: 'A dog digging a hole in a garden while a girl holding a flowerpot watches and laughs.', step: 0 }],
+      script: [
+        { say: 'A sentence has two parts. One part says who. The other part says what they do. The frog hops! Who? The frog. What does it do? It hops.', show: { kind: 'jot', show: 'one.frog+act.hop' } },
+        { say: 'Let us build one. Tap who, then tap what they do. The dog, digs. The dog digs! Now it is a sentence.', show: { kind: 'jot', show: 'one.dog+act.dig' } },
+        { say: 'Here are three cards for what somebody does. This one hops. This one sleeps. This one swims.', show: { kind: 'jot', show: 'act.hop+act.sleep+act.swim' } },
+        { say: 'Here are three more. This one sings, this one reads, and this one paints.', show: { kind: 'jot', show: 'act.sing+act.read+act.paint' } },
+        { say: 'Listen for who does it. Next to the bear, the duck sings. Who sings? The duck! The bear is only close by. So tap the duck, and then tap sings.', show: { kind: 'jot', show: 'one.bear+do.duck.sing' } },
+        { say: 'Now listen to this. The two little green frogs. What is missing? You heard a lot of words, but what do the frogs do? Nobody said! What they do is missing.', show: { kind: 'jot', show: 'pair.frog' } },
+        { say: 'Here is another one. Swims in the pond. Swims, yes, but who? Nobody said! Who is missing.', show: { kind: 'jot', show: 'act.swim' } },
+        { say: 'And this one. The dog digs. Who? The dog. What does it do? It digs. Nothing is missing, and it is only three words long.', show: { kind: 'jot', show: 'do.dog.dig' } },
+        { say: 'The bear. Which one finishes the sentence? In the morning only tells when. And the cat tells who else. Reads a funny book tells what the bear does, so that one finishes it!', show: { kind: 'jot', show: 'do.bear.read' } },
+        { say: 'Sleeps all night. Which one can start the sentence? Very fast tells how. On a rug tells where. The cat tells who, so that one can start it. The cat sleeps all night.', show: { kind: 'jot', show: 'do.cat.sleep' } },
+        { say: 'The who can be anybody, or any thing. The baby sleeps. My sister sings. The bus stops.', show: { kind: 'jot', show: 'act.sleep+act.sing+one.bus' } },
+        { say: 'Now listen to the end of the who. The frog hops. That is one frog. The frogs hop. That is more than one frog! The s on frogs tells you.', show: { kind: 'jot', show: 'do.frog.hop+two.frog.hop' } },
+        { say: 'Here is a tricky one. The cat sleeps. You hear an s on sleeps, but it is still one cat. Only an s on the who means more than one. The cats sleep.', show: { kind: 'jot', show: 'do.cat.sleep+two.cat.sleep' } },
+        { say: 'Some words end with that sound and still mean just one. Nose, bus, dress, house, rose, mouse, goose. You have just one nose!', show: { kind: 'jot', show: 'one.bus' } },
+        { say: 'Toes, keys, socks, eyes, bees, trees, cats, cups. Which word means more than one? They all do! One sock, two socks.', show: { kind: 'jot', show: 'one.sock+pair.sock' } },
+        { say: 'Say box, boxes. Clap it! Boxes gets a whole new beat. So do buses, dishes, dresses, roses, glasses, brushes, foxes, peaches and noses.', show: { kind: 'jot', show: 'one.box+pair.box' } },
+        { say: 'Now say cup, cups. One clap, and one clap. No new beat! Key, hat, sock, bed, book, tree, dog and spoon are like that too.', show: { kind: 'jot', show: 'one.cup+pair.cup' } },
+        { say: 'Your turn, with a grown-up. You say who, like the baby, or the big red bus. Your grown-up says what it does. Then trade. You just made a sentence together!', show: { kind: 'jot', show: 'one.bus+act.sleep' } },
+      ],
+    },
+    sources: ['Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i, K.10D.ii and K.10D.iii in part (edit drafts with adult assistance using standard English conventions, including complete sentences, verbs, and singular and plural nouns: taught with sentences heard and pictures; the child\'s own written draft is not checked here)', 'Common Core State Standards for English Language Arts, Kindergarten L.K.1.B and L.K.1.F in part (use frequently occurring nouns and verbs; produce and expand complete sentences in shared language activities: sentences are chosen and built; the ones a child says are said to a grown-up) and L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/: heard and picked; saying them is for a grown-up to hear)'],
+    generators: ['quc-who-missing', 'quc-who-finish', 'quc-who-picture', 'quc-who-build', 'quc-who-more', 'quc-who-beat'],
+  },
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.
@@ -66502,6 +66542,109 @@ Object.assign(GENERATORS, {
   'sk-change-who': (rng) => qrs4ChangeWho(rng), 'sk-change-why': (rng) => qrs4ChangeWhy(rng), 'sk-change-clue': (rng) => qrs4ChangeClue(rng), 'sk-change-help': (rng) => qrs4ChangeHelp(rng), 'sk-change-yesno': (rng) => qrs4ChangeYes(rng),
   'sk-cast-read': (rng) => qrs4CastRead(rng), 'sk-cast-pack': (rng) => qrs4CastPack(rng), 'sk-cast-act': (rng) => qrs4CastAct(rng), 'sk-cast-ask': (rng) => qrs4CastAsk(rng), 'sk-cast-safe': (rng) => qrs4CastSafe(rng),
 });
+// ---- Sentences and little words (pass QU, engineer C: Who, and what they do, Little words, big jobs, and Check my sentence). In plain terms: this
+// is the one place the pictures of the first two lessons are named and read (kind jot, drawn by QUCJot in src/ui.jsx). do.frog.hop is one
+// frog hopping and two.frog.hop is two; one.bear and pair.cup are an animal or a thing just there, one or two of it; act.hop is a card for what
+// somebody does; at.frog.to.log is an animal and a place; kid.tilda, kid.emmet and kid.both are the two children, and mid.kite is both of them with a
+// kite between them; is.hat.tiny.wet is a thing two words tell about. Every answer and every reason below is worked out from these names.
+export const QUC_WHO = ['frog', 'cat', 'dog', 'duck', 'bear'];
+export const QUC_ACTS = { hop: 'hops', sleep: 'sleeps', dig: 'digs', swim: 'swims', sing: 'sings', read: 'reads', paint: 'paints' };
+export const QUC_WHERE = { log: ['on', 'in', 'by', 'to', 'from'], box: ['on', 'in', 'by', 'to', 'from'], table: ['on', 'under', 'by'] };
+export const QUC_THINGS = ['bus', 'sock', 'box', 'cup', 'plate', 'key'];
+export const QUC_SHARE = ['kite', 'hat', 'ball', 'drum', 'book', 'boat'];
+export const QUC_IS = ['ball', 'hat', 'cup', 'sock', 'kite']; export const QUC_SIZES = ['tiny', 'big']; export const QUC_LOOKS = ['striped', 'spotted', 'wet'];
+const qucIn = (xs, x) => (Array.isArray(xs) ? xs.includes(x) : Object.prototype.hasOwnProperty.call(xs, x));
+export const qucRead = (tok) => { const p = String(tok).split('.'); const [k, a, b, c] = p; const n = p.length;
+  if ((k === 'do' || k === 'two') && n === 3) return qucIn(QUC_WHO, a) && qucIn(QUC_ACTS, b) ? { kind: 'do', who: a, act: b, n: k === 'two' ? 2 : 1 } : null;
+  if ((k === 'one' || k === 'pair') && n === 2) return qucIn(QUC_WHO, a) || qucIn(QUC_THINGS, a) ? { kind: 'still', who: a, n: k === 'pair' ? 2 : 1 } : null;
+  if (k === 'act' && n === 2) return qucIn(QUC_ACTS, a) ? { kind: 'act', act: a } : null;
+  if (k === 'at' && n === 4) return qucIn(QUC_WHO, a) && qucIn(QUC_WHERE, c) && QUC_WHERE[c].includes(b) ? { kind: 'at', who: a, rel: b, t: c } : null;
+  if (k === 'kid' && n === 2) return ['tilda', 'emmet', 'both'].includes(a) ? { kind: 'kid', who: a } : null;
+  if (k === 'mid' && n === 2) return qucIn(QUC_SHARE, a) ? { kind: 'mid', t: a } : null;
+  return k === 'is' && n === 4 && qucIn(QUC_IS, a) && qucIn(QUC_SIZES, b) && qucIn(QUC_LOOKS, c) ? { kind: 'is', t: a, size: b, look: c } : null; };
+export const qucOf = (c) => { const m = /^jot:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qucRead) ? m[1] : null; };
+export const qucTokens = (v) => { const s = v && typeof v.show === 'string' ? qucOf(`jot:${v.show}`) : null; return s ? s.split('+') : []; };
+const QUC_MANY = { box: 'boxes', bus: 'buses' }; const qucMany = (w) => QUC_MANY[w] || `${w}s`;
+const QUC_ING = { hop: 'hopping', sleep: 'sleeping', dig: 'digging', swim: 'swimming', sing: 'singing', read: 'reading', paint: 'painting' };
+const qucTokSaid = (tok) => { const f = qucRead(tok); if (!f) return null;
+  if (f.kind === 'do') return f.n === 2 ? `two ${qucMany(f.who)} ${QUC_ING[f.act]}` : `one ${f.who} ${QUC_ING[f.act]}`;
+  if (f.kind === 'still') return f.n === 2 ? `two ${qucMany(f.who)}` : `one ${f.who}`;
+  if (f.kind === 'act') return `the card for ${QUC_ACTS[f.act]}`;
+  if (f.kind === 'at') return ['to', 'from'].includes(f.rel) ? `the ${f.who} jumping ${f.rel} the ${f.t}` : `the ${f.who} ${f.rel} the ${f.t}`;
+  if (f.kind === 'kid') return { tilda: 'Tilda', emmet: 'Emmet', both: 'Tilda and Emmet' }[f.who];
+  return f.kind === 'mid' ? `Tilda and Emmet with a ${f.t} between them` : `a ${f.size} ${f.look} ${f.t}`; };
+export const qucSaid = (c) => { const s = qucOf(c); if (!s) return null; const xs = s.split('+').map(qucTokSaid); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line has to say when it shows a picture.
+export const qucHeard = (tok) => { const f = qucRead(tok); return !f ? [] : f.kind === 'do' ? [f.who, f.act] : f.kind === 'still' ? [f.who] : f.kind === 'act' ? [f.act] : f.kind === 'at' ? [f.who, f.rel, f.t] : f.kind === 'kid' ? (f.who === 'both' ? ['Tilda', 'Emmet'] : [f.who]) : f.kind === 'mid' ? [f.t] : [f.t, f.size, f.look]; };
+
+// One question, dealt (pass QU, engineer C): a prompt, its answer, a reason for every wrong tap, and the one thing it asks about (key), so a round
+// asks each once. heard is for choices the voice says; listen is what is printed in place of a story that is only heard.
+const qucAsk = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
+  choices: o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [o.key], explain: o.explain, visual: o.show || null, explainVisual: null, ...(o.unvoiced ? { unvoicedStory: o.unvoiced } : null),
+  whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
+const qucCap = (s) => `${s[0].toUpperCase()}${s.slice(1)}`; const qucSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qucA = (w) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
+const qucJot = (tok) => ({ kind: 'jot', show: tok });
+
+// Who, and what they do. Halves of sentences, short and long: who it is, what they do, and whole sentences in their two parts.
+export const QUC_HALF = {
+  who: ['the cat', 'my little sister', 'the two little green frogs', 'a big brown bear', 'Grandpa and the baby', 'the yellow bus', 'my funny old dog', 'the horse in the barn', 'the girl in the red hat', 'a duck', 'the duck and the goose', 'my teacher'],
+  does: ['swims in the pond', 'sleeps all night', 'digs a very deep hole', 'reads a funny book', 'hops over the log', 'sings', 'paints a big red barn', 'runs up the hill', 'eats an apple', 'jumps', 'rides on the bus', 'climbs up to the very top'],
+  whole: [['the dog', 'digs'], ['the baby', 'sleeps'], ['Grandpa', 'sings a song'], ['my sister', 'rides on the bus'], ['the frog', 'hops'], ['the bear', 'eats a fish'], ['the big gray cat', 'runs up the tree'], ['the birds', 'fly'], ['the horse', 'eats grass'], ['my teacher', 'reads to us'], ['the duck', 'swims'], ['the bus', 'stops']],
+};
+const QUC_PARTS = ['Who', 'What they do', 'Nothing']; const QUC_LISTEN = 'Listen to the words.';
+// Who can do what, each in a short way and a longer one, and the words that only tell when, where, how or who else, short and long too.
+export const QUC_FIN = [['the bear', 'reads', 'reads a very funny book'], ['my sister', 'rides', 'rides a shiny red bike'], ['the baby', 'sleeps', 'sleeps all night'], ['the dog', 'digs', 'digs a big hole'], ['Grandpa', 'sings', 'sings a silly song'], ['the duck', 'swims', 'swims in the pond'], ['the frog', 'hops', 'hops over the big log'], ['the cat', 'climbs', 'climbs up the tall tree'], ['my teacher', 'paints', 'paints a picture'], ['the bird', 'flies', 'flies back to its nest']];
+export const QUC_EXTRA = { when: [['in the morning', 'before the sun comes up'], ['after lunch', 'after a big lunch']], where: [['on a rug', 'on the soft blue rug'], ['by the door', 'by the big front door']], how: [['very fast', 'as fast as can be'], ['softly', 'very, very softly']] };
+export const QUC_ELSE = [['and the cat', 'and the little black cat'], ['and a goat', 'and a goat with a bell'], ['and the pig', 'and the pig in the mud']];
+const QUC_BOTH = ['the big fluffy cat with the long tail', 'the baby', 'my funny little sister', 'Grandpa', 'the brown horse in the barn', 'a dog', 'the boy with the red hat', 'our old gray dog'];
+// A word that ends with the s sound and means just one, and what we say for two; and words that mean more than one, with their one.
+export const QUC_ONE_S = { nose: 'noses', bus: 'buses', dress: 'dresses', house: 'houses', rose: 'roses', mouse: 'mice', goose: 'geese' };
+export const QUC_MANY_S = { toes: 'toe', keys: 'key', socks: 'sock', eyes: 'eye', bees: 'bee', trees: 'tree', cats: 'cat', cups: 'cup' };
+export const QUC_BEAT = { box: 'boxes', bus: 'buses', dish: 'dishes', dress: 'dresses', rose: 'roses', glass: 'glasses', brush: 'brushes', fox: 'foxes', peach: 'peaches', nose: 'noses' };
+export const QUC_NOBEAT = ['cup', 'key', 'hat', 'sock', 'bed', 'book', 'tree', 'dog', 'spoon'];
+Object.assign(GENERATORS, {
+  // Some words heard, long or short: is the who missing, is what they do missing, or is nothing missing? A third of them each.
+  'quc-who-missing': (rng) => {
+    const k = randInt(rng, 0, 2); const w = pick(rng, k === 2 ? QUC_HALF.whole : k ? QUC_HALF.who : QUC_HALF.does); const said = k === 2 ? w.join(' ') : w;
+    const wrong = k === 2 ? [['Who', 'You did hear who.', `It was ${w[0]}.`], ['What they do', 'You did hear what they do.', `The word was ${w[1].split(' ')[0]}.`]]
+      : k ? [['Who', 'You did hear who.', `It was ${w}.`], ['Nothing', 'Something is missing.', 'Ask who it is. Then ask what they do.']] : [['What they do', 'You did hear what they do.', `The word was ${w.split(' ')[0]}.`], ['Nothing', 'Something is missing.', 'Ask who it is. Then ask what they do.']];
+    return qucAsk(rng, { story: `Listen. ${qucCap(said)}.`, listen: QUC_LISTEN, prompt: 'What is missing?', heard: true, fixed: QUC_PARTS, answer: QUC_PARTS[k], wrong, key: `quc half ${said}`,
+      explain: k === 2 ? `Who? ${qucCap(w[0])}. What they do? ${qucCap(w[1])}. It has both parts.` : k ? `We know who, ${w}. Nobody said what they do.` : `We know what they do. Nobody said who ${w}.` });
+  },
+  // One half heard, and three ways to go on, each of them short or long, so how long it is never tells.
+  'quc-who-finish': (rng) => {
+    const [who, short, long] = pick(rng, QUC_FIN); const ls = (xs) => pick(rng, xs); const kinds = qucSome(rng, Object.keys(QUC_EXTRA), 2); const ex = kinds.map((h) => [ls(pick(rng, QUC_EXTRA[h])), h]);
+    if (rng() < 0.5) { const answer = qucCap(ls([short, long])); const other = qucCap(ls(pick(rng, QUC_ELSE.filter(([e]) => !who.endsWith(e.split(' ').pop()))))); const [e, h] = ex[0];
+      return qucAsk(rng, { story: `Here is the start. ${qucCap(who)}.`, listen: 'Listen to the start.', prompt: 'Which one finishes the sentence?', heard: true, answer, wrong: [[qucCap(e), 'That one', `only tells ${h}. Listen for what they do.`], [other, 'That one', 'tells who else. Listen for what they do.']], key: `quc finish ${who}`, explain: `${qucCap(who)} ${answer.toLowerCase()}. Now we know what they do.` }); }
+    const answer = qucCap(ls(QUC_BOTH)); return qucAsk(rng, { story: `Here is the end. ${qucCap(long)}.`, listen: 'Listen to the end.', prompt: 'Which one can start the sentence?', heard: true, answer, wrong: ex.map(([e, h]) => [qucCap(e), 'That one', `only tells ${h}. Listen for who it is.`]), key: `quc start ${long}`, explain: `${answer} ${long}. Now we know who.` });
+  },
+  // A sentence heard, and three pictures out of four: two animals, one or two of each, all doing the same thing. Any of the three can be the one.
+  'quc-who-picture': (rng) => {
+    const [a, b] = qucSome(rng, QUC_WHO, 2); const act = pick(rng, Object.keys(QUC_ACTS)); const all = [[a, 1], [a, 2], [b, 1], [b, 2]]; const three = qucSome(rng, all, 3); const [who, n] = three[0]; const tok = ([w, m]) => `jot:${m === 2 ? 'two' : 'do'}.${w}.${act}`;
+    const said = n === 2 ? `The ${qucMany(who)} ${act}.` : `The ${who} ${QUC_ACTS[act]}.`;
+    return qucAsk(rng, { story: `Listen. ${said}`, listen: 'Listen to the sentence.', prompt: 'Which picture goes with the sentence?', answer: tok(three[0]), key: `quc picture ${who} ${n}`, explain: said,
+      wrong: three.slice(1).map(([w, m]) => [tok([w, m]), m === 2 ? `Those are ${qucMany(w)}.` : `That is one ${w}.`, w !== who ? 'Listen again for who it is.' : `Listen to the end of the who. Is it ${who}, or ${qucMany(who)}?`]) });
+  },
+  // Build it: who, and then what they do. Another animal is close by in every sentence, sometimes first and sometimes last.
+  'quc-who-build': (rng) => {
+    const [w, o] = qucSome(rng, QUC_WHO, 2); const [a, x] = qucSome(rng, Object.keys(QUC_ACTS), 2); const near = pick(rng, ['Next to', 'Close to', 'Beside']); const does = QUC_ACTS[a];
+    const story = pick(rng, [`${near} the ${o}, the ${w} ${does}.`, `The ${w} ${does} ${near.toLowerCase()} the ${o}.`]);
+    return { printedStory: 'Listen to the sentence.', ...stepsQuestion(rng, { story, prompt: 'Tap who, then tap what they do.', steps: [`jot:one.${w}`, `jot:act.${a}`], others: [`jot:one.${o}`, `jot:act.${x}`], explain: `Who? The ${w}. What does it do? It ${does}.` }), aboutWords: [`quc build ${w} ${a}`] };
+  },
+  // Words that all end with the s sound: which one means more than one, or which one means just one?
+  'quc-who-more': (rng) => {
+    const more = rng() < 0.5; const ones = qucSome(rng, Object.keys(QUC_ONE_S), more ? 2 : 1); const manys = qucSome(rng, Object.keys(QUC_MANY_S), more ? 1 : 2); const answer = more ? manys[0] : ones[0];
+    return qucAsk(rng, { prompt: more ? 'Which word means more than one?' : 'Which word means just one?', heard: true, answer, key: `quc more ${answer}`, explain: more ? `One ${QUC_MANY_S[answer]}, two ${answer}.` : `One ${answer}, two ${QUC_ONE_S[answer]}.`,
+      wrong: more ? ones.map((w) => [w, `${qucCap(w)} is just one.`, `For two, we say ${QUC_ONE_S[w]}.`]) : manys.map((w) => [w, `${qucCap(w)} is more than one.`, `For just one, we say ${QUC_MANY_S[w]}.`]) });
+  },
+  // Say two of each: which word gets a whole new beat, or which one is still just one clap?
+  'quc-who-beat': (rng) => {
+    const beat = rng() < 0.5; const yes = qucSome(rng, Object.keys(QUC_BEAT), beat ? 1 : 2); const no = qucSome(rng, QUC_NOBEAT, beat ? 2 : 1); const answer = beat ? yes[0] : no[0];
+    return qucAsk(rng, { story: 'Say each word for just one. Then say it for two.', prompt: beat ? 'Which word gets a whole new beat?' : 'Which word gets no new beat?', heard: true, answer, key: `quc beat ${answer}`, explain: beat ? `One ${answer}, two ${QUC_BEAT[answer]}. That is a new beat.` : `One ${answer}, two ${answer}s. One clap, and one clap.`,
+      wrong: beat ? no.map((w) => [w, `One ${w}, two ${w}s.`, 'Clap both. Did you clap any more times?']) : yes.map((w) => [w, `One ${w}, two ${QUC_BEAT[w]}.`, 'Clap both. Did you clap one more time?']) });
+  },
+});
+
 // ---- Needs first, Families alike and different, and Technology at home and school (pass QT, engineer CB). In plain terms: three of
 // kindergarten's community lessons, each a step past the pre-K 4 lesson on the same idea. Every picture they show is a token of one kind,
 // hearth, read here (qtcbRead) and drawn by QTCBHearth in src/ui.jsx: buy.coat is the warm coat, paid.coat the coat with a check mark beside
@@ -67576,6 +67719,8 @@ export function describeChoice(choice, q = null) {
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.
   const mindSaid = qtpsSaid(raw); if (mindSaid) return mindSaid;
+  // Kindergarten's first writing lessons (pass QU, engineer C): an animal doing something, a place, a child, or a thing, said by qucSaid.
+  const jotSaid = qucSaid(raw); if (jotSaid) return jotSaid;
   // The studio pictures (pass QT, engineer SA): a child listening, a step, a line, a picture's two sides or an instrument, said by its name.
   const studioSaid = qtsaSaid(raw); if (studioSaid) return studioSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.

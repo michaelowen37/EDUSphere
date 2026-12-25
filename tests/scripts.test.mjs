@@ -63,6 +63,7 @@ const FRIEND_OR_ANIMALS = /\b(?:friends?|animals)\b/;
 // The number words by value, zero to ten, for the parts below (pass OE, engineer E4).
 const OE4_WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const PICTURE_NAMES = {
+  jot: { every: true, unnamed: (h, said) => L.qucTokens(h).flatMap((t) => L.qucHeard(t)).filter((w) => !new RegExp(`\\b(?:${w})`, 'i').test(said)) },   // who, what they do, where, a child, or a thing and its two words (pass QU)
   // Parts of a computer, steps, patterns, loops and a robot's paths (pass QS, engineer T1: Tell and show, First, next, then, last, and Do it
   // again): a line names every picture it shows, by the word or two that tell it (qst1Heard).
   coder: { every: true, unnamed: (h, said) => L.qst1Tokens(h).filter((t) => !L.qst1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qst1Name(t)) },

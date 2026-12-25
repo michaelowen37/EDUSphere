@@ -11284,6 +11284,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     else if (q.visual && q.visual.kind === 'bio') { if (!(typeof q.visual.show === 'string' && L.qrs5Of(`bio:${q.visual.show}`))) problems.push('a plant or animal picture the screen cannot draw'); }
     // Washing, brushing and how germs travel (pass QS, engineer H1), by qsh1Of.
     else if (q.visual && q.visual.kind === 'clean') { if (!(typeof q.visual.show === 'string' && L.qsh1Of(`clean:${q.visual.show}`))) problems.push('a health picture the screen cannot draw'); }
+    // A night in boxes, a day in pieces, a plate and a body of water (pass QS, engineer H2), by qsh2Of.
+    else if (q.visual && q.visual.kind === 'well') { if (!(typeof q.visual.show === 'string' && L.qsh2Of(`well:${q.visual.show}`))) problems.push('a health picture the screen cannot draw'); }
     // Safety, owners, data, keys and design (pass QS, engineer T2), by qst2Of.
     else if (q.visual && q.visual.kind === 'desk') { if (!(typeof q.visual.show === 'string' && L.qst2Of(`desk:${q.visual.show}`))) problems.push('a desk picture the screen cannot draw'); }
     // A friend's art, and the tools that help us learn (pass PP, engineer PA3), by pp3ArtOf and pp3ToolOf.

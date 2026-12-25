@@ -14588,7 +14588,7 @@ function PREK_MODULES() { return [
   // thirsty, so a lunch of many kinds does more jobs than a lunch of one kind, however much is on it. And moving has a job too: a heart that
   // beats fast when we move gets stronger, which a child can feel with a hand. Every food does more than one job, which line 2 says, so a
   // question always asks for the big job, by the words the lines give it. No food is called good or bad beside another, no plate is cut in
-  // parts (the government's plate gave way to a new picture in January 2026, and kindergarten's My plate still says half a plate), nothing is
+  // parts (the government's plate gave way to a new picture in January 2026, and kindergarten's My plate stopped saying half a plate in pass QS), nothing is
   // said of anybody's size, no nut is named, and beans and vegetables are cooked soft. Every answer is read from the PP9 block (PP9_FOOD,
   // PP9_JOB, PP9_ACT), never written per question. Colette, a new name in the early years, and her dad are in the painting, P314, on the first
   // line; her friend, who uses a wheelchair, moves and rests too. Line 17, the turn, shows no picture; every other line shows what it names

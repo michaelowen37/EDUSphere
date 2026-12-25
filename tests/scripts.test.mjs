@@ -171,6 +171,7 @@ const PICTURE_NAMES = {
   // Plant parts, plant diaries and animal parts (pass QR, engineer S5: Find the parts of a plant to A plant's life, page by page): a line names
   // every picture it shows, by the words that tell it (qrs5Heard).
   bio: { every: true, unnamed: (h, said) => L.qrs5Tokens(h).filter((t) => !L.qrs5Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qrs5Name(t)) },
+  farm: { every: true, unnamed: (h, said) => L.qsa1Tokens(h).filter((t) => !L.qsa1Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qsa1Name(t)) },
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).

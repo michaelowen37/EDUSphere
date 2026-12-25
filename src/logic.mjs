@@ -28139,37 +28139,42 @@ function SPEECHK_MODULES() { return [
     sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(B) in part (restate and follow oral directions that involve a short, related sequence of actions; this lesson teaches following three steps in order, before and after included, and telling a right saying back from a slip, and leaves out restating them aloud and doing them with the body), and the Common Core State Standards for English Language Arts, SL.K.2 in part (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood; this lesson teaches which step comes first, next and last, and leaves out asking and answering aloud) and SL.K.3 in part (ask and answer questions in order to seek help, get information, or clarify something that is not understood; this lesson teaches asking for a step that slipped away, and leaves out asking and answering aloud).'],
     generators: ['spk-do-steps', 'spk-which-step', 'spk-said-back', 'spk-left-out', 'spk-must-first'],
   },
+  // The new idea: details make a picture in your friend's head, and a clear voice carries it there.
   {
     id: 'my-clear-voice',
     order: 3,
     title: 'My clear voice',
-    tagline: 'Loud enough, slow enough, and every word to its end',
+    tagline: 'Put a picture in your friend\'s head',
     requires: ['first-then-do'],
     lesson: {
-      paragraphs: ['When you tell something, talk so every friend can hear. Talk to the friend at the back of the room, because if that friend can hear you, everyone can. Loud enough is not a shout.', 'Talk slowly enough for your friends to follow. Their brains need time to think about each word.', 'Say every sound, right to the end of each word. Cat, cap and can all start the same way, and only the last sound tells your friend which word you mean.', 'Speak in whole sentences, and give a telling three parts. Say what it is, what it is like, and why you like it. This is my dog. He is brown and he likes to dig. I like him because he is funny.', 'A picture helps your friends see what you mean. Draw your dog and hold the drawing up when you talk about him. Then put it down and face your friends, because they are the ones you are talking to.'],
-      // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture). It taught whole words
-      // with clipped ones (dog, not do; jump, not jum), which a voice reads as other words, and funny, not fun, where fun is
-      // a word too; it now gives the reason the end of a word matters (cat, cap and can start the same). The second part of
-      // a telling is what it is like, which fits any thing a child describes (it said what it does).
+      paragraphs: [
+        'You have a picture in your head, and your friend cannot see it. Words can carry it over! Details do the most work, because they tell what a thing is like.',
+        'Talk so the friend at the back can hear you, and slowly enough to think about. Some sounds are still hard to say when you are five, and that is all right.',
+        'Here is one good way to tell about a thing. Say what it is, say what it is like, and say why you like it.'],
+      keyIdea: 'Details put a picture in your friend\'s head. Say what it is, what it is like, and why you like it, in a voice your friends can hear.',
+      example: { kind: 'studio', show: 'look.kite.stripes.moon', caption: 'My kite has stripes, and there is a moon on it. Now your friend can see it too.',
+        another: ['Louder is not always clearer. If your words run together, a louder voice just makes a louder tangle!',
+          { text: 'A drawing can show what words have a hard time showing. Hold it up, and then look at your friends while you talk.', visual: { kind: 'studio', show: 'kid.x.show' } }] },
+      pictures: [{ serial: 'P422', step: 0, alt: 'A girl of about five with short curly black hair and deep brown skin in a green t-shirt, standing at the front of a classroom and telling her class something, four children sitting on a rug in front of her, one more boy sitting on a small chair at the back of the room, leaning forward and smiling because he can hear her, her teacher sitting on a low stool right beside her' }],
       script: [
-        { say: 'When you tell something, talk to the friend at the back of the room.', show: null },
-        { say: 'If the friend at the back can hear you, everyone can. Loud enough is not a shout.', show: null },
-        { say: 'Talk slowly, so your friends have time to think about each word.', show: null },
-        { say: 'Say every sound, right to the end of each word.', show: null },
-        { say: 'Cat, cap and can all start the same way. The last sound tells your friend which word you mean.', show: { kind: 'letters', text: 'cat cap can' } },
-        { say: 'Speak in whole sentences. A good telling has three parts.', show: null },
-        { say: 'Say what it is, what it is like, and why you like it.', show: { kind: 'flow', steps: ['what it is', 'what it is like', 'why I like it'] } },
-        { say: 'This is my dog. He is brown and he likes to dig. I like him because he is funny.', show: { kind: 'icon', name: 'dog' } },
-        { say: 'A picture helps your friends see what you mean. Hold up your drawing, then put it down and face your friends.', show: null },
+        { say: 'Xiomara has something to tell the class. She talks to the friend at the back of the room, so that everyone can hear.', show: { kind: 'studio', show: 'spot.room' } },
+        { say: 'The friend at the back cannot hear. What can help? Xiomara can talk a little louder, and that is not the same as a shout.', show: { kind: 'studio', show: 'kid.x.talk' } },
+        { say: 'What if her words run together? Then Xiomara can talk a little slower, so that Amparo has time to think about each one.', show: { kind: 'studio', show: 'kid.x.talk+kid.a.think' } },
+        { say: 'Say each word all the way to its end. Cat and cap start the same, and only the last sound is different.', show: { kind: 'pair', a: { kind: 'icon', name: 'cat' }, b: { kind: 'studio', show: 'look.cap.plain.none' } } },
+        { say: 'Some sounds are still hard to say when you are five. That is all right, Roshan! Your mouth is still learning them.', show: { kind: 'studio', show: 'kid.r.stand' } },
+        { say: 'If Roshan\'s words get stuck, he can take his time. Good listeners like Amparo wait, and they keep on listening.', show: { kind: 'studio', show: 'kid.r.talk+kid.a.stand' } },
+        { say: 'Which one is a whole sentence? The dog dug a hole. That is a whole sentence, because it tells what the dog did. Which one is not finished yet? The big brown dog with the long tail. It is longer, and we are still waiting to hear about the dog!', show: { kind: 'icon', name: 'dog' } },
+        { say: 'Here is one good way to tell about a thing, in three parts. Say what it is, say what it is like, and say why you like it.', show: { kind: 'fingers', count: 3 } },
+        { say: 'Amparo says, this is my cap. Which part is this? What it is, because it gives the name of the thing. Then she says it has stripes and a star, and that is what it is like.', show: { kind: 'studio', show: 'look.cap.stripes.star' } },
+        { say: 'I like it because my aunt made it, says Amparo. Which part is that? Why I like it, because it gives a reason.', show: { kind: 'studio', show: 'kid.a.show' } },
+        { say: 'Benicio says, this is my kite, and I like it because it goes so high. Which part did he leave out? What it is like. We cannot see his kite in our heads yet.', show: { kind: 'studio', show: 'look.kite.plain.none' } },
+        { say: 'So he adds two details. My kite has dots, and there is a moon on it. Which kite is it? You need both details to find it.', show: { kind: 'studio', show: 'look.kite.dots.star+look.kite.dots.moon+look.kite.stripes.moon' } },
+        { say: 'Some things are hard to picture. Xiomara made up a monster, so she can hold up a drawing of it, and then look at her friends while she talks.', show: { kind: 'studio', show: 'kid.x.show' } },
+        { say: 'Now you try, with your grown-up. Tell about one thing in this room without saying its name, and give two details. Can your grown-up find it?', show: { kind: 'studio', show: 'kid.g.think' } },
       ],
-      keyIdea: 'Talk loud enough for the friend at the back and slowly enough to follow. Say every sound to the end of each word. Tell what it is, what it is like, and why you like it.',
-      example: { kind: 'flow', steps: ['what it is', 'what it is like', 'why I like it'], caption: 'Three parts of a telling.',
-        another: ['This is my cat. She is gray and she sleeps in the sun. I like her because she is soft. Three parts, and everyone can hear.',
-          { text: 'Talk to the friend at the back. If the back friend can hear you, everyone can.', visual: { kind: 'flow', steps: ['the back friend', 'loud enough', 'everyone hears'] } },
-          'Dog, doll and dot start the same way. Say each word to the end, and your friend knows which one you mean.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(C) in part (share information and ideas by speaking audibly and clearly using the conventions of language; this lesson teaches speaking loudly enough, slowly enough and to the end of each word, in whole sentences, and leaves out speaking aloud), and the Common Core State Standards for English Language Arts, SL.K.4 (describe familiar people, places, things, and events and, with prompting and support, provide additional detail), SL.K.5 (add drawings or other visual displays to descriptions as desired to provide additional detail) and SL.K.6 (speak audibly and express thoughts, feelings, and ideas clearly).'],
-    generators: ['spk-voice', 'spk-voice', 'spk-voice', 'spk-voice', 'spk-voice'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(C) in part (share information and ideas by speaking audibly and clearly using the conventions of language; this lesson teaches talking so the friend at the back can hear, slowly, in whole sentences, and leaves out speaking aloud), and the Common Core State Standards for English Language Arts, SL.K.4 in part (describe familiar people, places, things, and events and, with prompting and support, provide additional detail; this lesson teaches which details tell one thing from another, and three parts of telling, and leaves out describing aloud), SL.K.5 in part (add drawings or other visual displays to descriptions as desired to provide additional detail; this lesson teaches when a drawing helps, and leaves out making the drawing) and SL.K.6 in part (speak audibly and express thoughts, feelings, and ideas clearly; this lesson teaches what makes a voice clear, and whole sentences, and leaves out speaking aloud). Some English sounds settle after five (McLeod and Crowe, 2018).'],
+    generators: ['spk-which-thing', 'spk-whole-sentence', 'spk-which-part', 'spk-part-left-out', 'spk-what-can-help'],
   },
   {
     id: 'my-turn-and-kind-words',
@@ -28329,6 +28334,30 @@ function qtsaLeftOut(rng) { const xs = qtsaSome(rng, Object.keys(QTSA_STEPS), 3)
 export const QTSA_MUST = [['sock', 'shoe', 'a shoe goes on over a sock'], ['open', 'go', 'nobody can walk through a closed door'], ['lid', 'dip', 'the paint is under the lid'], ['cup', 'fill', 'water needs a cup to go in'], ['peel', 'bite', 'the banana is inside its peel'], ['crack', 'cook', 'the egg is inside its shell'], ['paste', 'teeth', 'the brush needs toothpaste on it'], ['dig', 'seed', 'the seed goes in the hole'], ['climb', 'slide', 'the slide starts at the top'], ['box', 'toy', 'the toy is inside the box']];
 function qtsaMust(rng) { const [a, b, why] = pick(rng, QTSA_MUST); const first = rng() < 0.5; const [yes, no] = first ? [a, b] : [b, a]; const T = (t) => qtsaT(`act.${t}`); const n = (t) => qtsaCap(QTSA_LISTS.act[t]);
   return qtsaAsk(rng, { prompt: first ? 'Which one has to come first?' : 'Which one has to wait?', answer: T(yes), key: `qtsa must ${a} ${first}`, explain: `${n(a)} comes first, because ${why}.`, wrong: [[T(no), n(no), first ? `has to wait, because ${why}.` : `cannot wait, because ${why}.`]] }); }
+
+// My clear voice. Which one is she telling about? Each wrong picture fits one of her two details, so both have to be heard. The details are a
+// weave and a badge, never a color, so no child has to tell colors apart.
+function qtsaThing(rng) { const [who, t] = [pick(rng, ['b', 'a', 'r', 'x']), pick(rng, Object.keys(QTSA_LOOKS))]; const [N] = qtsaWho(who); const [w, w2] = qtsaSome(rng, ['stripes', 'dots'], 2); const [m, m2] = qtsaSome(rng, ['star', 'heart', 'moon'], 2); const T = (a, b) => qtsaT(`look.${t}.${a}.${b}`); const thing = QTSA_LOOKS[t]; const flip = rng() < 0.5;
+  return qtsaAsk(rng, { story: flip ? `${N} says, my ${thing} has ${QTSA_BADGE[m]} on it, and it has ${w}.` : `${N} says, my ${thing} has ${w}, and there is ${QTSA_BADGE[m]} on it.`, prompt: `Which ${thing} is it?`, answer: T(w, m), key: `qtsa thing ${t} ${w} ${m}`, explain: `This ${thing} has ${w}, and it has ${QTSA_BADGE[m]}. Both details fit.`,
+    wrong: [[T(w2, m), 'This one', `has ${QTSA_BADGE[m]}, but it does not have ${w}.`], [T(w, m2), 'This one', `has ${w}, but it does not have ${QTSA_BADGE[m]}.`]] }); }
+// Which one is a whole sentence, or which one is not finished yet? Asked both ways, so neither line is always the right one, and the whole one
+// is the shorter one half the time, so long never means whole.
+export const QTSA_WHOLE = [['The dog dug a hole.', 'The big brown dog with the long tail.', 'dog'], ['My kite flew away.', 'My new kite with the dots and the moon.', 'kite'], ['The soup is hot.', 'A big warm pot of soup on the table.', 'soup'], ['The baby is asleep.', 'The tiny baby in the little blue bed.', 'baby'], ['My tooth fell out!', 'My wiggly tooth right at the front.', 'tooth'], ['The little frog jumped into the pond.', 'A little green frog.', 'frog'], ['My aunt planted ten bean seeds today.', 'My funny aunt Rosa.', 'aunt'], ['The bus stops by my house every day.', 'The long yellow bus.', 'bus'], ['The smooth stone sank to the bottom of the pond.', 'A smooth gray stone.', 'stone'], ['My hat blew off and landed in the pond.', 'My favorite red hat.', 'hat']];
+function qtsaWhole(rng) { const [whole, part, it] = pick(rng, QTSA_WHOLE); const w = rng() < 0.5; const done = `because it tells us something about the ${it}.`;
+  return qtsaAsk(rng, { prompt: w ? 'Which one is a whole sentence?' : 'Which one is not finished yet?', answer: w ? whole : part, key: `qtsa whole ${it} ${w}`, explain: w ? `It is finished, ${done}` : `We are still waiting to hear about the ${it}.`,
+    wrong: [w ? [part, 'That one', `is not finished yet. We are still waiting to hear about the ${it}.`] : [whole, 'That one', `is finished, ${done}`]] }); }
+// The three parts of one good way to tell: what it is, what it is like, and why I like it. Which part is this, and which part is left out?
+export const QTSA_TELLS = [['a', 'This is my cap.', 'It has stripes and a star.', 'I like it because my aunt made it.'], ['b', 'This is my kite.', 'It is red, with a long tail.', 'I like it because it goes higher than our house.'], ['r', 'This is my drum.', 'It is round, and it booms.', 'It is fun, because everyone can march to it.'], ['x', 'This is my turtle.', 'She is slow and very small.', 'I love her because she eats out of my hand.'], ['a', 'This is a quilt.', 'It is soft, with little squares.', 'I like it because Grandma and I read under it.'], ['b', 'This is lentil soup.', 'It is hot, and it smells good.', 'I like it because Dad and I cook it together.'], ['r', 'This is a snail.', 'It is wet, and its shell curls.', 'I like it because it carries its own house.'], ['x', 'These are my boots.', 'They are yellow and shiny.', 'I like them because I can jump in puddles.']];
+const QTSA_PARTS = ['What it is', 'What it is like', 'Why I like it']; const QTSA_PART_WHY = ['gives the name of the thing, and this line does not name it for us.', 'tells how a thing looks, sounds or feels, and this line does not.', 'gives a reason, and there is no reason in this line.'];
+function qtsaPart(rng) { const i = randInt(rng, 0, QTSA_TELLS.length - 1); const k = randInt(rng, 0, 2); const r = QTSA_TELLS[i]; const N = qtsaWho(r[0])[0];
+  return qtsaAsk(rng, { story: `${N} says, ${/^I /.test(r[k + 1]) ? r[k + 1] : r[k + 1].charAt(0).toLowerCase() + r[k + 1].slice(1)}`, prompt: 'Which part is this?', answer: QTSA_PARTS[k], key: `qtsa part ${i} ${k}`, explain: ['It names the thing, so it tells what it is.', 'It tells how the thing looks, sounds or feels.', 'It gives a reason, so it tells why.'][k], wrong: [0, 1, 2].filter((x) => x !== k).map((x) => [QTSA_PARTS[x], QTSA_PARTS[x], QTSA_PART_WHY[x]]) }); }
+function qtsaPartOut(rng) { const i = randInt(rng, 0, QTSA_TELLS.length - 1); const k = randInt(rng, 0, 2); const r = QTSA_TELLS[i]; const [N, she] = qtsaWho(r[0]); const told = [0, 1, 2].filter((x) => x !== k);
+  return qtsaAsk(rng, { story: `${N} tells the class. ${told.map((x) => r[x + 1]).join(' ')}`, prompt: `Which part did ${she} leave out?`, answer: QTSA_PARTS[k], key: `qtsa out ${i} ${k}`, explain: ['Nobody knows what the thing is yet.', 'Nobody knows what it is like yet.', `Nobody knows why ${she} likes it yet.`][k], wrong: told.map((x) => [QTSA_PARTS[x], QTSA_PARTS[x], x === 0 ? `was told. ${qtsaCap(she)} named the thing.` : x === 1 ? `was told. ${qtsaCap(she)} said how it looks, sounds or feels.` : `was told. ${qtsaCap(she)} gave a reason.`]) }); }
+// What can help? Friends cannot hear, or the words go by too fast, or nobody can picture the thing. No scene says louder, slower or drawing.
+const QTSA_HELPS = { loud: 'Talk a little louder', slow: 'Talk a little slower', draw: 'Hold up a drawing' };
+export const QTSA_TROUBLE = { loud: [['x', 'Xiomara tells the class about her cat. The friend at the back leans in and shakes his head.'], ['b', 'A fan is humming. The friends in front hear Benicio, and the friends in back do not.'], ['a', 'Amparo is outside, and Roshan is way across the yard. He sees her lips move, but no words reach him.'], ['r', 'Roshan talks down into his shirt. The teacher cups a hand behind her ear.']], slow: [['b', 'Everyone hears Benicio, but he tells his whole day in one breath, and nobody can keep up.'], ['r', 'Roshan tells how to play a game. His words all run together, and his friends get lost.'], ['x', 'Xiomara is so excited that her words tumble out. Her friends hear her and still ask, what happened?'], ['a', 'Amparo tells five things at top speed. By the end, her friends have missed the first four.']], draw: [['a', 'Amparo tells about a machine she made up. Her friends hear every word, and they wonder what shape it is.'], ['x', 'Xiomara says her monster has arms in a strange place. Her friends ask, where are they?'], ['b', 'Benicio tells about the fins on his fish. His friends hear him well, but they cannot picture them.'], ['r', 'Roshan tells about a house he would build for ants. His friends ask, what would it look like?']] };
+function qtsaHelp(rng) { const k = pick(rng, Object.keys(QTSA_TROUBLE)); const r = pick(rng, QTSA_TROUBLE[k]); const why = { loud: 'helps when friends cannot hear, and these friends can hear.', slow: 'helps when words go by too fast, and that is not the trouble here.', draw: 'helps when friends cannot picture a thing, and that is not the trouble here.' };
+  return qtsaAsk(rng, { story: r[1], prompt: 'What can help?', answer: QTSA_HELPS[k], key: `qtsa help ${k} ${QTSA_TROUBLE[k].indexOf(r)}`, explain: { loud: 'Friends cannot listen to words they cannot hear.', slow: 'Friends need time to think about each word.', draw: 'A drawing shows what words have a hard time showing.' }[k], wrong: Object.keys(QTSA_HELPS).filter((x) => x !== k).map((x) => [QTSA_HELPS[x], QTSA_HELPS[x], why[x]]) }); }
 // Psychology for the K to 2 band (2026-09-30, pass GP), above the Texas minimum and read aloud: the brain and the five
 // senses, remembering, feelings with names and a way to calm down, and friends, in the words of a five-year-old. The Texas
 // column carries the mental health and wellness strands of Health Education, Kindergarten (§115.12, Adopted 2020), read
@@ -35057,20 +35086,11 @@ Object.assign(GENERATORS, {
   'spk-said-back': (rng) => qtsaSaidBack(rng),
   'spk-left-out': (rng) => qtsaLeftOut(rng),
   'spk-must-first': (rng) => qtsaMust(rng),
-  'spk-voice': (rng) => {
-    const Q = [['How loud do you talk when you tell something?', ['loud enough for the friend at the back', 'as quiet as a mouse', 'as loud as you can shout'], 'loud enough for the friend at the back', 'If the friend at the back can hear you, everyone can. Loud enough is not a shout.'],
-      ['How fast do you talk?', ['slowly enough to follow', 'as fast as you can', 'not at all'], 'slowly enough to follow', 'Talk slowly, so your friends have time to think about each word.'],
-      ['Cat, cap and can start the same way. What tells them apart?', ['the last sound', 'the first sound', 'how loud you say it'], 'the last sound', 'Only the last sound is different, so say every word right to the end.'],
-      ['How much of a word do you say?', ['every sound, right to the end', 'just the start', 'only the middle'], 'every sound, right to the end', 'Say every sound, right to the end of each word, so your friend knows which word you mean.'],
-      ['A good telling has how many parts?', ['three', 'ten', 'one'], 'three', 'A good telling has three parts. Say what it is, what it is like, and why you like it.'],
-      ['What part comes next?', ['why you like him', 'his shoe size', 'the end'], 'why you like him', 'Next, say why you like him. I like him because he is funny.', 'This is my dog. He is brown and he likes to dig.'],
-      ['Which part of a telling is this line?', ['what it is', 'why you like it', 'what it is like'], 'what it is', 'That line says what it is, a dog. Next comes what it is like, such as he is brown.', 'This is my dog.'],
-      ['After you hold up your picture, who do you face?', ['your friends', 'the wall', 'the door'], 'your friends', 'Face your friends, because they are the ones you are talking to.'],
-      ['Why does a picture help when you tell something?', ['it shows what you mean', 'it makes you quiet', 'it ends the telling'], 'it shows what you mean', 'A picture helps your friends see what you mean.'],
-      ['How do you speak when you tell something?', ['in whole sentences', 'with one word', 'with no words'], 'in whole sentences', 'Speak in whole sentences, like this is my dog, so your friends know what you mean.']];
-    const [prompt, choices, answer, explain, setup] = pick(rng, Q);
-    return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  'spk-which-thing': (rng) => qtsaThing(rng),
+  'spk-whole-sentence': (rng) => qtsaWhole(rng),
+  'spk-which-part': (rng) => qtsaPart(rng),
+  'spk-part-left-out': (rng) => qtsaPartOut(rng),
+  'spk-what-can-help': (rng) => qtsaHelp(rng),
   'spk-turns': (rng) => {
     const Q = [['In a group, how many people talk at a time?', ['one', 'everyone', 'two'], 'one', 'One person talks, and everyone else listens. If everyone talked at once, nobody could hear anybody.'],
       ['You want a turn to talk in a group. What do you do?', ['put your hand up and wait', 'shout', 'talk over your friend'], 'put your hand up and wait', 'Put your hand up and wait. Your turn will come, and that is fair.'],

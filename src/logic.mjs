@@ -11297,11 +11297,11 @@ function K_SCIENCE_MODULES() { return [
         { say: 'Some things move, and still they are not living. A toy car rolls when you push it. A wagon rolls when you pull it. They never eat, and they never grow.', show: { kind: 'nature', show: 'toycar+wagon' } },
         { say: 'A cloud and a kite are up high, and they move across the sky. Are they living? No! The wind blows them. They need no food, and they never have babies.', show: { kind: 'nature', show: 'cloud+kite' } },
         { say: 'Some things only look alive. A toy dog looks like a dog, and a teddy bear looks like a bear. But toys never eat and never grow, so they are not living.', show: { kind: 'nature', show: 'toydog+teddy' } },
-        { say: 'And some living things are very quiet. A snail can sit as still as a rock. But it eats leaves, it grows, and snails lay eggs. The snail is living.', show: { kind: 'nature', show: 'snail+rock' } },
+        { say: 'And some living things are very quiet. A snail can sit as still as a rock. But it needs food, so it eats leaves. It grows, and snails lay eggs. The snail is living.', show: { kind: 'nature', show: 'snail+rock' } },
         { say: 'A seed is small, and it stays still like a tiny pebble. Is it living? Yes! A tiny new plant is inside the seed. Give it water, and it grows.', show: { kind: 'nature', show: 'seed' } },
         { say: 'Which one is living, the bird or the block? The bird! It eats and it grows. Which one is not living? The block! It never eats, never drinks and never grows.', show: { kind: 'nature', show: 'bird+block' } },
         { say: 'The tree is living. How do we know? It is tall, and it is green, but a tower can be tall, and a sock can be green. We know because it needs water, and it grows.', show: { kind: 'nature', show: 'tree' } },
-        { say: 'The block is not living. How do we know? It is small, and it stays still, but a chick is small, and a tree stays still. We know because it never grows, and it needs no food.', show: { kind: 'nature', show: 'block' } },
+        { say: 'The block is not living. How do we know? It is small, and it stays still, but a chick is small, and a tree stays still. We know because it never grows, it needs no food, and it needs no water.', show: { kind: 'nature', show: 'block' } },
         { say: 'You are living too, and so is this chick! You both eat, drink, breathe and grow. You need air to breathe, and so does every animal.', show: { kind: 'nature', show: 'child+chick' } },
         { say: 'You may know four needs of an animal, air, water, food and shelter. Here is one more, space! A bear needs all five.', show: { kind: 'nature', show: 'five.bear.all' } },
         { say: 'Space is room to move around. A bear walks a long way to find its food, so it needs lots of space. In a tiny pen, it could not do that.', show: { kind: 'nature', show: 'bear.roam' } },
@@ -11461,8 +11461,8 @@ function K_SCIENCE_MODULES() { return [
         { say: 'What will the penny do? Stay where it is, even with the magnet close by. It will not push away, because only another magnet does that.', show: { kind: 'icon', name: 'magnet~near-penny' } },
         { say: 'A magnet has two ends. This magnet has a red end with a dot and a blue end with stripes.', show: { kind: 'icon', name: 'magnet~bar' } },
         { say: 'What will these two magnets do? Pull together! A red end is facing a blue end, and different ends pull together with a snap. Watch your fingers!', show: { kind: 'icon', name: 'magnets~red-blue' } },
-        { say: 'Uh-oh, two red ends are facing each other this time. What will these two magnets do? Push apart! Ends that are the same always push apart.', show: { kind: 'icon', name: 'magnets~red-red' } },
-        { say: 'Now one of these magnets gets turned around. What will the magnets do? Pull together, because now a red end is facing a blue end.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'magnets~red-red' }, b: { kind: 'icon', name: 'magnets~red-blue' } } },
+        { say: 'Uh-oh, two red ends are facing each other this time. What will these two magnets do? Push apart, so hold one of them still! What will the other magnet do? Push away from the magnet in your hand, because ends that are the same always push apart.', show: { kind: 'icon', name: 'magnets~red-red' } },
+        { say: 'Now one of these magnets gets turned around. What will the magnets do? Pull together, because now a red end is facing a blue end. Carry one across the room, and then they do nothing at all.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'magnets~red-red' }, b: { kind: 'icon', name: 'magnets~red-blue' } } },
         { say: 'Is the magnet pulling or pushing? Pulling! It pulls the steel door of the fridge right through the paper, and that holds the drawing up.', show: { kind: 'icon', name: 'fridge~drawing' } },
         { say: 'Which picture shows a magnet pushing? The car! The two red ends push apart, so the car rolls away. The crane picks up steel, so its magnet is pulling.', show: { kind: 'pair', a: { kind: 'icon', name: 'car~away' }, b: { kind: 'icon', name: 'crane~scrap' } } },
         { say: 'Magnets never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.', show: { kind: 'icon', name: 'magnet' } },
@@ -11509,7 +11509,7 @@ function K_SCIENCE_MODULES() { return [
       ],
       pictures: [{ serial: 'P348', step: 0, alt: 'A girl of about five with chin-length wavy black hair held back by a wide yellow headband and warm brown skin in a coral-pink sweatshirt and gray pants, kneeling at the open door of a dark closet beside her aunt, a woman with short curly brown hair and warm brown skin in a navy blue cardigan, the aunt pointing a glowing flashlight at the floor at the back of the closet, where the light lands on one round red ball' }, { serial: 'P40', step: 14, alt: 'A hand in front of a flashlight making a bunny shadow on the wall' }],
     },
-    sources: ['Aligned with Texas TEKS (19 TAC §112.2, Adopted 2021) K.8A (communicate the idea that objects can only be seen when a light source is present and compare the effects of different amounts of light on the appearance of objects) and K.8B in part (demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows; this lesson teaches that light goes through a clear lid, that some of it goes through wax paper and that a book blocks it and makes a shadow, and leaves out the child\'s own demonstrating and explaining with a flashlight, which its last line asks for with a grown-up), and NGSS 1-PS4-2 in part (make observations to construct an evidence-based account that objects can be seen only when illuminated; this lesson teaches by pictures that nothing is seen with no light, and leaves out the child\'s own observing) and 1-PS4-3 in part (plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light; this lesson shows such a test in pictures, and leaves out the child\'s own planning and doing of it), which NGSS places in grade 1.'],
+    sources: ['Aligned with Texas TEKS (19 TAC §112.2, Adopted 2021) K.8A (communicate the idea that objects can only be seen when a light source is present and compare the effects of different amounts of light on the appearance of objects) and K.8B in part (demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows; this lesson teaches that light goes through a clear lid, that some of it goes through wax paper and that a book blocks it and makes a shadow, and leaves out the child\'s own demonstrating and explaining with a flashlight, which its last line asks for with a grown-up), and NGSS 1-PS4-2 in part (make observations to construct an evidence-based account that objects in darkness can be seen only when illuminated; this lesson teaches by pictures that nothing is seen with no light, and leaves out the child\'s own observing) and 1-PS4-3 in part (plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light; this lesson shows such a test in pictures, and leaves out the child\'s own planning and doing of it), which NGSS places in grade 1.'],
     generators: ['sk-makes-light', 'sk-see-in-dark', 'sk-light-through', 'qrs1-light-wall', 'sk-shadow', 'qrs1-light-yesno'],
   },
   // Looking at rocks, rebuilt in pass QR (engineer S3, from reader KRC's section 9). It sorts rocks by the four properties the standard names,
@@ -11584,7 +11584,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'What is this bowl made from? Clay! Somebody shaped it with their hands, and then it was baked.', show: { kind: 'icon', name: 'bowl~use' } },
         { say: 'Sand is mostly tiny bits of rock, and it pours right through your fingers. Pack wet sand in a bucket, turn the bucket over, and there is your castle.', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'castle~use' } } },
         { say: 'Here is a surprise. People melt sand until it is runny like honey. What comes next? Shape it and let it cool, and now it is glass!', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'glass~use' } } },
-        { say: 'What is this wall made from? Rocks. What is the glass in this window made from? Sand, the very same stuff you pack into a castle at the beach.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'window~use' } } },
+        { say: 'Which one is made from rocks? The wall! What is the glass in this window made from? Sand, the very same stuff you pack into a castle at the beach.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'window~use' } } },
         { say: 'Clean water is for drinking and for cooking noodles. We wash our hands with water too. First rub on the soap and count to twenty, and then rinse off the soap.', show: { kind: 'row', items: [{ kind: 'icon', name: 'water~drink' }, { kind: 'icon', name: 'water~cook' }, { kind: 'icon', name: 'water~wash' }] } },
         { say: 'Which one is another way to use water? Boats float on it. Firefighters spray water from a hose to put out a fire, and that is a job for grown-ups.', show: { kind: 'pair', a: { kind: 'icon', name: 'water~boat' }, b: { kind: 'icon', name: 'water~hose' } } },
         { say: 'Listen. It is sticky, and we can shape it like dough. Which one is it? Clay! Water is too runny to shape.', show: { kind: 'pair', a: { kind: 'icon', name: 'clay~tray' }, b: { kind: 'icon', name: 'water~tray' } } },
@@ -11860,7 +11860,7 @@ function K_SCIENCE_MODULES() { return [
       // Pass QR (engineer S5): TEKS K.13C and K.13D, which only the elective On the farm taught. Pre-K 4 put a sunflower's seed and sprout in order.
       // This one reads a diary of a whole plant's life, five pages long, finds what changed from page to page, and says why a seed never
       // grows into another kind of plant: a young plant has its parent's kind of leaves.
-      paragraphs: ['A plant diary has one page for each big change. First there is a seed in the soil. Next a seedling comes up, which you may call a sprout. The seedling grows new leaves and turns into a plant, the flowers open, and last of all the fruit grows.', 'The fruit has new seeds inside, so the story can start over. A seed grows into the same kind of plant it came from, even when a bird drops it far away in another garden.', 'The parent is the plant that made the seed. A young plant looks a lot like its parent, because it grows the same kind of leaves. A young corn plant has long, thin leaves, and a young pine tree has needles.', 'A young plant is different from its parent too. It is shorter, it has fewer leaves, and it has no flowers or fruit yet. A seedling\'s first two leaves are plain, and the leaves that look like the parent\'s come next.'],
+      paragraphs: ['A plant diary has one page for each big change. First there is a seed in the soil. Next a seedling comes up, which you may call a sprout. The seedling grows new leaves and turns into a plant, the flowers open, and last of all the fruit grows.', 'The fruit has new seeds inside, so the story can start over. A seed grows into the same kind of plant it came from, even when a bird drops it far away in another garden.', 'The parent is the plant that made the seed. A young plant looks a lot like its parent, because it grows the same kind of leaves. A young corn plant has long, thin leaves, and a young pine tree has needles.', 'A young plant is different from its parent too. It is shorter, it has fewer leaves, and it has no flowers or fruit yet. A pumpkin seedling\'s first two leaves are plain, and the leaves that look like the parent\'s come next.'],
       keyIdea: 'Seed, seedling, plant, flower, fruit. The fruit holds new seeds, and each seed grows into the same kind of plant as its parent.',
       example: { kind: 'bio', show: 'at.pumpkin.seed+at.pumpkin.seedling+at.pumpkin.plant+at.pumpkin.flower+at.pumpkin.fruit', caption: 'One pumpkin plant\'s life, from the seed to the fruit.' },
       script: [
@@ -31333,7 +31333,7 @@ Object.assign(GENERATORS, {
   // What a rock's shape and feel tell about where it has been, asked from the rock and from the story.
   'sk-rock-story': (rng) => {
     const rolled = rng() < 0.5;
-    if (rng() < 0.5) {
+    if (rng() < 0.6) {
       const t = pick(rng, rolled ? QRS3_ROLLED : QRS3_BROKE); const others = shuffle(rng, rolled ? QRS3_BROKE : QRS3_ROLLED).slice(0, 2); const choices = shuffle(rng, [t, ...others]).map((r) => r.tile);
       return { type: 'choice', story: null, prompt: rolled ? 'Which rock did a river most likely roll for years?' : 'Which rock most likely broke off a bigger rock?', choices, answer: t.tile, sideBySide: true, aboutWords: [`story ${t.name}`], visual: null, explainVisual: null,
         explain: rolled ? 'This rock is smooth and round. The river rolled it and rolled it until its sharp edges wore away.' : 'This rock is rough and pointy. Its sharp edges are still there from the day it broke off.',
@@ -31372,13 +31372,16 @@ const QRS3_JOBS = [
   ['Which one do we wash our hands with?', 'water', ['sand', 'soil', 'clay'], 'would make your hands dirty.', 'We wash our hands with water, and it rinses off the soap.'],
   ['Which one do firefighters spray on a fire?', 'water', ['clay', 'rocks', 'gravel'], 'would not spray out of a hose.', 'Firefighters spray water from a hose to put out a fire.'],
 ];
-// What each made thing is made from, the words that ask for it, and the words that cannot be right.
+// What each made thing is made from, the words that ask for it, and the words that cannot be right. Sand is never offered for the bricks, whose
+// clay may hold some, and rocks never for a thing made from sand, since sand is tiny bits of rock.
 const QRS3_MADE = [
-  ['wall~use', 'this wall', 'Rocks', ['Clay', 'Wood', 'Cloth']], ['step~use', 'this step', 'Rocks', ['Clay', 'Wood', 'Cloth']], ['driveway~use', 'this driveway', 'Rocks', ['Clay', 'Wood', 'Cloth']],
-  ['bricks~use', 'each of these bricks', 'Clay', ['Rocks', 'Wood', 'Cloth']], ['pot~use', 'this pot', 'Clay', ['Rocks', 'Wood', 'Cloth']], ['bowl~use', 'this bowl', 'Clay', ['Rocks', 'Wood', 'Cloth']],
+  ['wall~use', 'this wall', 'Rocks', ['Clay', 'Sand', 'Wood', 'Cloth']], ['step~use', 'this step', 'Rocks', ['Clay', 'Sand', 'Wood', 'Cloth']], ['driveway~use', 'this driveway', 'Rocks', ['Clay', 'Sand', 'Wood', 'Cloth']],
+  ['bricks~use', 'each of these bricks', 'Clay', ['Rocks', 'Wood', 'Cloth']], ['pot~use', 'this pot', 'Clay', ['Rocks', 'Sand', 'Wood', 'Cloth']], ['bowl~use', 'this bowl', 'Clay', ['Rocks', 'Sand', 'Wood', 'Cloth']],
   ['castle~use', 'this castle', 'Sand', ['Clay', 'Wood', 'Cloth']], ['glass~use', 'this glass', 'Sand', ['Clay', 'Wood', 'Cloth']], ['window~use', 'the glass in this window', 'Sand', ['Clay', 'Wood', 'Cloth']],
 ];
-const QRS3_MADE_WHY = { Rocks: 'are too hard to shape into something like this.', Clay: 'turns into bricks, bowls and pots, and this is not one of those.', Wood: 'comes from a tree, and this did not come from a tree.', Cloth: 'is soft and bends, and this is not like that.' };
+// The same question asked the other way: for each word, the pictures that are right, and the ones that can stand beside them.
+const QRS3_MADE_PICK = { Rocks: [['wall~use', 'step~use', 'driveway~use'], ['pot~use', 'bowl~use', 'bricks~use']], Clay: [['pot~use', 'bowl~use', 'bricks~use'], ['wall~use', 'step~use', 'driveway~use', 'castle~use', 'glass~use']], Sand: [['castle~use', 'glass~use'], ['wall~use', 'step~use', 'driveway~use', 'pot~use', 'bowl~use']] };
+const QRS3_MADE_WHY = { Rocks: 'are too hard to shape into something like this.', Clay: 'turns into bricks, bowls and pots, and this is not one of those.', Sand: 'turns into castles and glass, and this is not one of those.', Wood: 'comes from a tree, and this did not come from a tree.', Cloth: 'is soft and bends, and this is not like that.' };
 const QRS3_MADE_SAYS = { Rocks: 'We build with rocks because they are hard and heavy.', Clay: 'Somebody shaped the clay, and then it was baked until it was hard.', Sand: { 'castle~use': 'Wet sand packs into a bucket and holds its shape.', 'glass~use': 'People melted the sand, and it cooled into glass.', 'window~use': 'People melted the sand, and it cooled into glass.' } };
 // The ways we use each one. Clay is a kind of soil, so bricks and pots are ways to use soil, and they are never a wrong answer for it.
 const QRS3_WAYS_TO_USE = { rocks: ['wall~use', 'step~use', 'driveway~use', 'road~use'], soil: ['garden~use', 'field~use', 'bricks~use', 'pot~use'], water: ['water~drink', 'water~wash', 'water~cook', 'water~hose', 'water~boat'] };
@@ -31394,16 +31397,19 @@ const QRS3_RIDDLES = [
   ['water', 'It is wet, and boats float on it.', ['sand', 'clay', 'soil']], ['water', 'It falls from the clouds as rain.', ['sand', 'clay', 'soil']],
 ];
 // What comes next: how something is made or grown, one step at a time. Each wrong step belongs to another job or comes later, and says so
-// (what a child hears it called, then why it does not come next).
+// (what a child hears it called, then why it does not come next). A step is dealt by its answer, so baking, right in three rows, is right one time in
+// six (it was three in eight, and a child who always tapped it was right half the time), and most steps that are right in one row are wrong in another.
 const QRS3_STEPS = [
   ['clay~tray', 'People dig up clay and shape it into bricks.', 'Bake it until it is hard', { 'Melt it until it is runny': ['Melting it', 'is how we make glass, and this is clay.'], 'Put it in water': ['Water', 'would make the clay soft and squishy all over again.'] }],
   ['clay~tray', 'Somebody shapes clay into a pot.', 'Bake it until it is hard', { 'Plant it in a field': ['Planting', 'is for seeds, and a pot will not grow.'], 'Put it in water': ['Water', 'would make the clay soft and squishy all over again.'] }],
   ['clay~tray', 'Somebody shapes clay into a bowl.', 'Bake it until it is hard', { 'Pour soup in it': ['The soup', 'has to wait, because this bowl is still soft and wet.'], 'Melt it until it is runny': ['Melting it', 'is how we make glass, and this is clay.'] }],
-  ['sand~tray', 'People melt sand until it is runny like honey.', 'Shape it and let it cool', { 'Plant the seeds in it': ['Planting', 'needs soil, and melted sand is much too hot.'], 'Pick it up with your hands': ['Touching it', 'is never safe, because melted sand is much too hot.'] }],
-  ['soil~tray', 'A farmer digs up the soil to make it loose.', 'Plant the seeds', { 'Pick the carrots': ['Picking carrots', 'comes at the end, after the carrots have grown.'], 'Pack it down flat': ['Packing it', 'would make it hard again, and roots like loose ground.'] }],
+  ['sand~tray', 'People melt sand until it is runny like honey.', 'Shape it and let it cool', { 'Bake it until it is hard': ['Baking', 'is what we do with clay, and this sand is very hot already.'], 'Pick it up with your hands': ['Touching it', 'is never safe, because melted sand is much too hot.'] }],
+  ['soil~tray', 'A farmer digs up the soil to make it loose.', 'Plant the seeds', { 'Pick the carrots': ['Picking carrots', 'comes at the end, after the carrots have grown.'], 'Pack it down flat': ['Packing it', 'would make it hard again, and roots like loose ground.'], 'Water them': ['Watering', 'has to wait, because there is nothing in the ground to water yet.'] }],
   ['soil~tray', 'A farmer plants the seeds in the soil.', 'Water them', { 'Pick the carrots': ['Picking carrots', 'comes at the end, after the carrots have grown.'], 'Dig them up again': ['Digging', 'would stop them, because seeds need to stay in the ground.'] }],
-  ['sand~tray', 'You pack wet sand in a bucket.', 'Turn the bucket over', { 'Bake it until it is hard': ['Baking', 'is what we do with clay, and this castle is for today.'], 'Melt it until it is runny': ['Melting it', 'is how people make glass, in a very hot oven.'] }],
-  ['water~wash', 'You wet your hands with water, and then you rub on soap.', 'Rinse off the soap', { 'Eat your snack': ['The snack', 'has to wait, because your hands are still soapy.'], 'Dry them on a towel': ['Drying', 'comes after, or the soap would get all over the towel.'] }],
+  ['sand~tray', 'You pack wet sand in a bucket.', 'Turn the bucket over', { 'Bake it until it is hard': ['Baking', 'is what we do with clay, and this castle is for today.'], 'Melt it until it is runny': ['Melting it', 'is how people make glass, in a very hot oven.'], 'Spread it out': ['Spreading it', 'is for a driveway, and this sand is for a castle.'], 'Shape it and let it cool': ['Cooling it', 'is for hot glass, and this sand is not hot.'] }],
+  ['gravel~tray', 'A truck dumps a big heap of gravel for a driveway.', 'Spread it out', { 'Bake it until it is hard': ['Baking', 'is what we do with clay, and gravel is hard already.'], 'Stack it up': ['Stacking', 'is for big rocks, and little rocks would slide right down.'], 'Plant the seeds': ['Planting', 'is for soil, and gravel is lots of little rocks.'], 'Turn the bucket over': ['A bucket', 'is for a castle at the beach, and this is a driveway.'] }],
+  ['water~tray', 'You wet your hands with water.', 'Rub on the soap', { 'Rinse off the soap': ['Rinsing', 'comes at the end, after the soap has done its work.'], 'Dry them on a towel': ['Drying', 'comes at the very end, when your hands are clean.'] }],
+  ['water~wash', 'You wet your hands with water, and then you rub on soap.', 'Rinse off the soap', { 'Eat your snack': ['The snack', 'has to wait, because your hands are still soapy.'], 'Dry them on a towel': ['Drying', 'comes after, or the soap would get all over the towel.'], 'Rub on the soap': ['Rubbing', 'is done already, and your hands are all soapy now.'] }],
 ];
 Object.assign(GENERATORS, {
   // Which one does the job? Three trays, and only one can do it.
@@ -31412,8 +31418,14 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices, answer, sideBySide: true, aboutWords: [`job ${prompt}`], visual: null, explainVisual: null, explain: says, alsoRight: [],
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(QRS3_EARTH_OF(c)), why: why.replace(/^does /, QRS3_EARTH_OF(c) === 'rocks' ? 'do ' : 'does ').replace(/^is /, QRS3_EARTH_OF(c) === 'rocks' ? 'are ' : 'is ').replace(/\bits\b/, QRS3_EARTH_OF(c) === 'rocks' ? 'their' : 'its') })) };
   },
-  // A made thing, and the word for what it is made from.
+  // A made thing, and the word for what it is made from; or the word, and which of three made things it is (pass QR: asked one way only, a
+  // child who always tapped Sand was right more than half the time, since Sand was never a wrong choice).
   'sk-made-from': (rng) => {
+    if (rng() < 0.5) {
+      const what = pick(rng, Object.keys(QRS3_MADE_PICK)); const mine = QRS3_MADE_PICK[what]; const right = pick(rng, mine[0]); const choices = shuffle(rng, [right, ...shuffle(rng, mine[1]).slice(0, 2)]).map((x) => `icon:${x}`); const answer = `icon:${right}`; const row = (c) => QRS3_MADE.find((x) => `icon:${x[0]}` === c); const says = QRS3_MADE_SAYS[what];
+      return { type: 'choice', story: null, prompt: `Which one is made from ${what.toLowerCase()}?`, choices, answer, sideBySide: true, aboutWords: [right], visual: null, explainVisual: null, explain: `${capFirst(row(answer)[1])}! ${typeof says === 'string' ? says : says[right]}`, alsoRight: [],
+        whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(row(c)[1]), why: `is made from ${row(c)[2].toLowerCase()}, and we want ${what.toLowerCase()}.` })) };
+    }
     const [look, called, answer, no] = pick(rng, QRS3_MADE); const choices = shuffle(rng, [answer, ...shuffle(rng, no).slice(0, 2)]); const says = QRS3_MADE_SAYS[answer];
     return { type: 'choice', story: null, prompt: `What is ${called} made from?`, choices, answer, aboutWords: [look], visual: { kind: 'icon', name: look }, explainVisual: null, explain: typeof says === 'string' ? `${answer}! ${says}` : `${answer}! ${says[look]}`,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: QRS3_MADE_WHY[c] })), alsoRight: [] };
@@ -31433,7 +31445,7 @@ Object.assign(GENERATORS, {
   },
   // What comes next when somebody makes something or grows something.
   'sk-earth-steps': (rng) => {
-    const [look, story, answer, no] = pick(rng, QRS3_STEPS); const choices = shuffle(rng, [answer, ...Object.keys(no)]);
+    const next = pick(rng, [...new Set(QRS3_STEPS.map((r) => r[2]))]); const [look, story, answer, no] = pick(rng, QRS3_STEPS.filter((r) => r[2] === next)); const choices = shuffle(rng, [answer, ...shuffle(rng, Object.keys(no)).slice(0, 2)]);
     return { type: 'choice', story, prompt: 'What comes next?', choices, answer, aboutWords: [`step ${story}`], visual: { kind: 'icon', name: look }, explainVisual: null, explain: `${story} Next, ${answer[0].toLowerCase()}${answer.slice(1)}.`,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: no[c][0], why: no[c][1] })), alsoRight: [] };
   },
@@ -31473,20 +31485,33 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt: pull ? 'Which one will a magnet pull?' : 'Which one will a magnet leave behind?', choices, answer, sideBySide: true, aboutWords: [t[0]], visual: null, explainVisual: null,
       explain: pull ? `A magnet pulls this ${t[1]}, because it ${t[3]}.` : `A magnet leaves this ${t[1]} behind. It ${t[3]}.`, whyNot: p3WhyNot(choices, answer, (c) => { const x = others.find((o) => `icon:${o[0]}` === c); return { name: `This ${x[1]}`, why: pull ? `${x[3]}.` : `${x[3]}, so the magnet would pick it up.` }; }), alsoRight: [] };
   },
-  // Near, far, or with paper between: what will the thing do? Half the time it jumps.
+  // Near, far, or with paper between: what will the thing do? It jumps, stays or pushes away, one time in three each (pass QR: nothing pushed
+  // away before, and a child who always tapped Stay was right half the time). Only another magnet pushes away, and only when the ends that face
+  // each other are the same; when they are different it jumps, so another magnet alone does not tell the answer.
   'sk-magnet-jump': (rng) => {
-    const jumps = rng() < 0.5; const t = pick(rng, QRS3_JUMPS.filter((j) => j.jumps === jumps)); const [jump, stay, away] = ['Jump to the magnet', 'Stay where it is', 'Push away from the magnet'];
-    const answer = jumps ? jump : stay; const choices = shuffle(rng, [jump, stay, away]);
+    const [jump, stay, away] = ['Jump to the magnet', 'Stay where it is', 'Push away from the magnet']; const answer = pick(rng, [jump, stay, away]); const choices = shuffle(rng, [jump, stay, away]); const names = { [jump]: 'Jumping', [stay]: 'Staying', [away]: 'Pushing away' };
+    if (answer === away || (answer === jump && rng() < 0.4)) {
+      const ends = pick(rng, answer === away ? ['red-red', 'blue-blue'] : ['red-blue', 'blue-red']); const [a] = ends.split('-'); const why = { [jump]: 'is for two different ends, and these two ends are the same.', [stay]: 'does not fit, because two magnets this close always do something.', [away]: 'is for two ends that are the same, and these ends are different.' };
+      return { type: 'choice', story: 'Here are two magnets, and somebody holds one of them still.', prompt: 'What will the other magnet do?', choices, answer, aboutWords: [`ends ${ends}`], visual: { kind: 'icon', name: `magnets~${ends}` }, explainVisual: null,
+        explain: answer === away ? `The other magnet will push away. Two ${a} ends are facing each other, and ends that are the same push apart.` : 'The other magnet will jump to the magnet. A red end is facing a blue end, and different ends pull together.', whyNot: p3WhyNot(choices, answer, (c) => ({ name: names[c], why: why[c] })), alsoRight: [] };
+    }
+    const jumps = answer === jump; const t = pick(rng, QRS3_JUMPS.filter((j) => j.jumps === jumps));
     const why = { [jump]: t.steel ? 'needs the magnet to be close, and it is far away.' : `needs iron or steel, and this ${t.what} is ${QRS3_NO_IRON[t.what]}.`, [stay]: `would mean no pull, and this ${t.what} is steel with a magnet close by.`, [away]: 'is something only another magnet does.' };
     return { type: 'choice', story: { near: `The magnet is near the ${t.what}.`, far: `The magnet is far from the ${t.what}.`, paper: `There is paper between the magnet and the ${t.what}.` }[t.how], prompt: `What will the ${t.what} do?`, choices, answer, aboutWords: [`jump ${t.how} ${t.what}`], visual: { kind: 'icon', name: `magnet~${t.how}-${t.what}` }, explainVisual: null,
       explain: jumps ? `The ${t.what} will jump to the magnet. It is made of steel, and the magnet is close${t.how === 'paper' ? ' enough to pull right through the paper' : ''}.` : t.steel ? `The ${t.what} will stay where it is. It is steel, and the magnet is too far away to pull it.` : `The ${t.what} will stay where it is. It is ${QRS3_NO_IRON[t.what]}, so a magnet cannot pull it.`,
-      whyNot: p3WhyNot(choices, answer, (c) => ({ name: { [jump]: 'Jumping', [stay]: 'Staying', [away]: 'Pushing away' }[c], why: why[c] })), alsoRight: [] };
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: names[c], why: why[c] })), alsoRight: [] };
   },
-  // Two magnets, end to end: different ends pull together, and ends that are the same push apart. Half the time one magnet is turned around
-  // first, so the answer is the other way from the picture.
+  // Two magnets, end to end: different ends pull together, ends that are the same push apart, and far apart they do nothing at all, one time in
+  // three each (pass QR: Nothing at all was never right before). Half the pulls and pushes turn one magnet around first, so the answer is the other
+  // way from the picture; the far one is carried across the room, so there too the picture shows them before.
   'sk-magnet-ends': (rng) => {
-    const ends = pick(rng, ['red-blue', 'blue-red', 'red-red', 'blue-blue']); const up = rng() < 0.5 ? 'up-' : ''; const turned = rng() < 0.5; const [a, b] = ends.split('-'); const pull = (a !== b) !== turned;
-    const [together, apart, none] = ['Pull together', 'Push apart', 'Nothing at all']; const answer = pull ? together : apart; const choices = shuffle(rng, [together, apart, none]); const after = turned ? 'after the turn ' : '';
+    const [together, apart, none] = ['Pull together', 'Push apart', 'Nothing at all']; const answer = pick(rng, [together, apart, none]); const choices = shuffle(rng, [together, apart, none]); const up = rng() < 0.5 ? 'up-' : '';
+    if (answer === none) {
+      const ends = pick(rng, ['red-blue', 'blue-red', 'red-red', 'blue-blue']);
+      return { type: 'choice', story: 'Look at these two magnets. Now one of them gets carried all the way across the room.', prompt: 'What will the magnets do?', choices, answer, aboutWords: [`ends far ${up}${ends}`], visual: { kind: 'icon', name: `magnets~${up}${ends}` }, explainVisual: null, explain: 'Nothing at all. A pull or a push is weak far away, and these magnets are too far apart now.',
+        whyNot: p3WhyNot(choices, answer, (c) => ({ name: c === together ? 'Pulling' : 'Pushing', why: 'only works up close, and now these magnets are far apart.' })), alsoRight: [] };
+    }
+    const pull = answer === together; const turned = rng() < 0.5; const ends = pick(rng, pull !== turned ? ['red-blue', 'blue-red'] : ['red-red', 'blue-blue']); const [a, b] = ends.split('-'); const after = turned ? 'after the turn ' : '';
     return { type: 'choice', story: turned ? 'Look at these two magnets. Now one of them gets turned around.' : null, prompt: turned ? 'What will the magnets do?' : 'What will these two magnets do?', choices, answer, aboutWords: [`ends ${turned ? 'turned ' : ''}${up}${ends}`], visual: { kind: 'icon', name: `magnets~${up}${ends}` }, explainVisual: null,
       explain: pull ? `${turned ? 'After the turn, a' : 'A'} red end is facing a blue end. Different ends pull together.` : `${turned ? 'After the turn, two' : 'Two'} ${a === b ? a : 'matching'} ends are facing each other. Ends that are the same push apart.`,
       whyNot: p3WhyNot(choices, answer, (c) => (c === together ? { name: 'Pulling', why: `is for two different ends, and ${after}these ends are the same.` } : c === apart ? { name: 'Pushing', why: `is for two ends that are the same, and ${after}these ends are different.` } : { name: c, why: 'does not fit, because two magnets this close always do something.' })), alsoRight: [] };
@@ -50505,8 +50530,9 @@ Object.assign(GENERATORS, {
 //   wind.windsock.on / .off, winds     a thing the wind moves, blowing or still, and three of them blowing
 //   air.bag.full / .flat               a bag, a beach ball or a cup of water with air in it, or without
 //   hand, storm                        a hand waving; lightning over a house
-const qrs1Own = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
-const qrs1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// Whether a table has a name of its own, so a word like constructor, which every table answers to, is never taken for a picture's name. The five
+// engineers of pass QR's science each wrote this, and the first letter's capital (capFirst); since the code read they share these two.
+const hasOwnName = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 // The things of Light and shadows. makes: it makes its own light. lets: how much of a flashlight's light goes through it, all, some or none.
 // why: why a thing with no light of its own is not the one that makes light; when: why a thing that makes light does not make none; dark: why
 // it cannot help in a dark room.
@@ -50550,18 +50576,18 @@ const QRS1_AIR = { bag: ['paper bag', 'is flat, so it has hardly any air inside.
 // A token read into its parts, or null for one nothing draws.
 export const qrs1Read = (token) => { const p = String(token).split('.'); const [k, a, b] = p; const n = p.length;
   if (['eye', 'times', 'signs', 'winds', 'hand', 'storm'].includes(k) && n === 1) return { k };
-  if (k === 'thing' && n === 2 && qrs1Own(QRS1_THINGS, a)) return { k: 'row', ts: [a], one: true };
-  if (k === 'row' && n >= 3 && n <= 5 && p.slice(1).every((t) => qrs1Own(QRS1_THINGS, t)) && new Set(p.slice(1)).size === n - 1) return { k, ts: p.slice(1) };
-  if (k === 'see' && n === 3 && qrs1Own(QRS1_SEEN, a) && QRS1_LIGHTS.includes(b)) return { k, t: a, light: b };
-  if (k === 'test' && n === 3 && qrs1Own(QRS1_LETS, a) && ['ask', 'wall'].includes(b)) return { k, t: a, ask: b === 'ask', shade: QRS1_WALL[QRS1_LETS[a]] };
-  if (k === 'wall' && n === 3 && qrs1Own(QRS1_LETS, a) && Object.values(QRS1_WALL).includes(b)) return { k, t: a, shade: b };
+  if (k === 'thing' && n === 2 && hasOwnName(QRS1_THINGS, a)) return { k: 'row', ts: [a], one: true };
+  if (k === 'row' && n >= 3 && n <= 5 && p.slice(1).every((t) => hasOwnName(QRS1_THINGS, t)) && new Set(p.slice(1)).size === n - 1) return { k, ts: p.slice(1) };
+  if (k === 'see' && n === 3 && hasOwnName(QRS1_SEEN, a) && QRS1_LIGHTS.includes(b)) return { k, t: a, light: b };
+  if (k === 'test' && n === 3 && hasOwnName(QRS1_LETS, a) && ['ask', 'wall'].includes(b)) return { k, t: a, ask: b === 'ask', shade: QRS1_WALL[QRS1_LETS[a]] };
+  if (k === 'wall' && n === 3 && hasOwnName(QRS1_LETS, a) && Object.values(QRS1_WALL).includes(b)) return { k, t: a, shade: b };
   if (k === 'time' && n === 2 && QRS1_TIMES.includes(a)) return { k, at: a };
   if (k === 'globe' && (n === 3 || (n === 4 && p[3] === 'turn')) && ['l', 'r'].includes(a) && /^(?:\d|1[01])$/.test(b)) return { k, sun: a, turn: Number(b), arrow: n === 4 };
   if (k === 'chart' && (n === 6 || n === 7) && p.slice(1, 6).every((w) => w === 'none' || QRS1_WX.includes(w))) { if (n === 6) return { k, days: p.slice(1), at: null };
     const m = /^at([1-5])([2-5])?$/.exec(p[6]); if (!m || (m[2] && Number(m[2]) !== Number(m[1]) + 1)) return null; return { k, days: p.slice(1, 6), at: m[2] ? [Number(m[1]) - 1, Number(m[2]) - 1] : [Number(m[1]) - 1] }; }
   if (k === 'sign' && n === 2 && QRS1_WX.includes(a)) return { k, w: a };
-  if (k === 'wind' && n === 3 && qrs1Own(QRS1_WIND, a) && ['on', 'off'].includes(b)) return { k, t: a, on: b === 'on' };
-  if (k === 'air' && n === 3 && qrs1Own(QRS1_AIR, a) && ['full', 'flat'].includes(b)) return { k, t: a, full: b === 'full' };
+  if (k === 'wind' && n === 3 && hasOwnName(QRS1_WIND, a) && ['on', 'off'].includes(b)) return { k, t: a, on: b === 'on' };
+  if (k === 'air' && n === 3 && hasOwnName(QRS1_AIR, a) && ['full', 'flat'].includes(b)) return { k, t: a, full: b === 'full' };
   return null; };
 export const qrs1Of = (c) => { const m = /^skylab:([a-z0-9.]+)$/.exec(String(c)); return m && qrs1Read(m[1]) ? m[1] : null; };
 // Is it day at the little house? Day on the half of the Earth that faces the sun, night on the other half; the edge between them, a quarter of a
@@ -50617,7 +50643,7 @@ const qrs1YesNo = (rng, rows, tag) => { const [prompt, yes, explain, why, about,
   return qrs1Q(rng, { prompt, answer, wrong: [[other, other, why]], explain: `${answer}. ${explain}`, visual: show, about: [`${tag} ${about}`] }); };
 // Which one makes its own light? Which one makes no light of its own? And, in a dark room at night, which one could help you see? The moon, the
 // mirror and the window all look bright and make no light, so a child who goes by bright is caught.
-const qrs1Thing = (t) => `skylab:thing.${t}`; const qrs1Name = (t) => qrs1Cap(QRS1_THINGS[t].name);
+const qrs1Thing = (t) => `skylab:thing.${t}`; const qrs1Name = (t) => capFirst(QRS1_THINGS[t].name);
 function qrs1Source(rng) { const x = rng();
   if (x < 0.4) { const a = pick(rng, QRS1_MAKES); const w = shuffle(rng, QRS1_NO_LIGHT).slice(0, 2);
     return qrs1Q(rng, { prompt: 'Which one makes its own light?', answer: qrs1Thing(a), wrong: w.map((t) => [qrs1Thing(t), qrs1Name(t), QRS1_THINGS[t].why]), explain: `${qrs1Name(a)}. It ${QRS1_THINGS[a].when}`, about: [`qrs1 light ${a}`], row: true }); }
@@ -50650,7 +50676,7 @@ const qrs1WallWhy = (shade, lets, n) => (shade === 'bright' ? (lets === 'some' ?
     : lets === 'all' ? `needs ${n} to block the light, and the light goes right through.` : `needs ${n} to block all the light, and some gets through.`);
 function qrs1WallQ(rng) { const lets = pick(rng, ['all', 'some', 'none']); const t = pick(rng, QRS1_SHEETS[lets]); const n = QRS1_THINGS[t].name; const right = QRS1_WALL[lets]; const tile = (s) => `skylab:wall.${t}.${s}`;
   const [story, prompt] = pick(rng, [[`The flashlight shines on ${n}.`, 'Which picture shows the wall behind it?'], [`Odessa stands ${n} in the flashlight's light.`, 'What will the wall behind it look like?']]);
-  return qrs1Q(rng, { story, prompt, answer: tile(right), wrong: Object.values(QRS1_WALL).filter((s) => s !== right).map((s) => [tile(s), QRS1_WALL_NAME[s], qrs1WallWhy(s, lets, n)]), explain: `${QRS1_WALL_NAME[right]}. ${qrs1Cap(n)} ${lets === 'all' ? 'lets the light go right through.' : lets === 'some' ? 'lets only some of the light through.' : 'blocks the light.'}`, visual: qrs1Look(`test.${t}.ask`), about: [`qrs1 wall ${lets}`], row: true }); }
+  return qrs1Q(rng, { story, prompt, answer: tile(right), wrong: Object.values(QRS1_WALL).filter((s) => s !== right).map((s) => [tile(s), QRS1_WALL_NAME[s], qrs1WallWhy(s, lets, n)]), explain: `${QRS1_WALL_NAME[right]}. ${capFirst(n)} ${lets === 'all' ? 'lets the light go right through.' : lets === 'some' ? 'lets only some of the light through.' : 'blocks the light.'}`, visual: qrs1Look(`test.${t}.ask`), about: [`qrs1 wall ${lets}`], row: true }); }
 // A shadow drawn on the grass: where is the sun? Pre-K 4 goes from the sun to the shadow; here the child goes from the shadow back to the sun, by
 // its side and by its length. The answer and two others of the four suns (low or high, on either side) stand on the screen, and the pair left out
 // changes, so the sun most like the other two is no better than a guess.
@@ -50683,7 +50709,7 @@ function qrs1DayOrNight(rng) { const day = rng() < 0.5; const [kind, show] = pic
 // What comes next, and what comes right before: a picture of a time of day, or two times heard, and the other three times to tap. A wrong tile is told
 // by where it does come, and one two steps away by that, so no reason says the time that is asked for.
 const qrs1Turn = (at, by) => QRS1_TIMES[(QRS1_TIMES.indexOf(at) + by + 4) % 4];
-const qrs1TimeName = (t) => qrs1Cap(QRS1_TIME[t]);
+const qrs1TimeName = (t) => capFirst(QRS1_TIME[t]);
 function qrs1Next(rng) { const at = pick(rng, QRS1_TIMES); const next = rng() < 0.5; const heard = rng() < 0.5; const step = next ? 1 : -1; const answer = qrs1Turn(at, step); const tile = (t) => `skylab:time.${t}`; const now = QRS1_TIME[at];
   const why = (t) => (t === qrs1Turn(at, 2) ? `comes ${next ? 'later' : 'earlier'}. One other time of day is in between.` : next ? `comes right before ${now}, not right after it.` : `comes right after ${now}, not right before it.`);
   const story = !heard ? (next ? 'Look at the sky now.' : 'Look at the sky here.') : next ? `Listen. ${qrs1TimeName(qrs1Turn(at, -1))}, then ${now}.` : `Listen. Something comes first, then ${now}, then ${QRS1_TIME[qrs1Turn(at, 1)]}.`;
@@ -50732,17 +50758,17 @@ const qrs1Chart = (days, at = '') => `chart.${days.join('.')}${at}`;
 const qrs1Fill = (rng, need, from) => { const days = Object.entries(need).flatMap(([w, n]) => Array.from({ length: n }, () => w)); while (days.length < 5) days.push(pick(rng, from)); return shuffle(rng, days); };
 const QRS1_NUM = ['zero', 'one', 'two', 'three', 'four', 'five']; const qrs1Times = (n) => (n === 0 ? 'did not come at all' : n === 1 ? 'came once' : n === 2 ? 'came twice' : `came ${QRS1_NUM[n]} times`);
 function qrs1CountQ(rng) { const w = pick(rng, QRS1_WX); const n = pick(rng, [0, 1, 1, 2, 2, 3, 3, 4]); const days = qrs1Fill(rng, { [w]: n }, QRS1_WX.filter((x) => x !== w)); const lo = pick(rng, [[0], [0, 0, 1], [0, 1, 2], [1, 2, 3], [2]][n]); const three = [lo, lo + 1, lo + 2];
-  return qrs1Q(rng, { story: 'Look at our weather chart.', prompt: `How many ${w} days did we have?`, answer: String(n), order: three.map(String), wrong: three.filter((x) => x !== n).map((x) => [String(x), qrs1Cap(QRS1_NUM[x]), x > n ? `is too many. Touch each ${w} day once as you count.` : `is not enough. Keep looking, and touch every ${w} day.`]),
-    explain: n === 0 ? `Zero. No day on this chart is ${w}.` : `${qrs1Cap(QRS1_NUM[n])}. ${qrs1Cap(w)} weather ${qrs1Times(n)} this week.`, visual: qrs1Look(qrs1Chart(days)), about: [`qrs1 count ${w}`], row: true }); }
+  return qrs1Q(rng, { story: 'Look at our weather chart.', prompt: `How many ${w} days did we have?`, answer: String(n), order: three.map(String), wrong: three.filter((x) => x !== n).map((x) => [String(x), capFirst(QRS1_NUM[x]), x > n ? `is too many. Touch each ${w} day once as you count.` : `is not enough. Keep looking, and touch every ${w} day.`]),
+    explain: n === 0 ? `Zero. No day on this chart is ${w}.` : `${capFirst(QRS1_NUM[n])}. ${capFirst(w)} weather ${qrs1Times(n)} this week.`, visual: qrs1Look(qrs1Chart(days)), about: [`qrs1 count ${w}`], row: true }); }
 function qrs1More(rng) { const [a, b] = shuffle(rng, QRS1_WX); const [x, y] = pick(rng, [[2, 1], [3, 1], [3, 2], [4, 1]]); const days = qrs1Fill(rng, { [a]: x, [b]: y }, QRS1_WX.filter((w) => w !== a && w !== b)); const more = rng() < 0.5; const right = more ? a : b; const other = more ? b : a; const [rn, on] = more ? [x, y] : [y, x];
-  return qrs1Q(rng, { story: 'Look at our weather chart.', prompt: `Which did we have ${more ? 'more' : 'fewer'} of?`, answer: `skylab:sign.${right}`, wrong: [[`skylab:sign.${other}`, `${qrs1Cap(other)} weather`, `${qrs1Times(on)}, and the other one ${qrs1Times(rn)}.`]], explain: `${qrs1Cap(right)} days. ${qrs1Cap(right)} weather ${qrs1Times(rn)}, and ${other} weather ${qrs1Times(on)}.`, visual: qrs1Look(qrs1Chart(days)), about: [`qrs1 more ${right}`], row: true }); }
+  return qrs1Q(rng, { story: 'Look at our weather chart.', prompt: `Which did we have ${more ? 'more' : 'fewer'} of?`, answer: `skylab:sign.${right}`, wrong: [[`skylab:sign.${other}`, `${capFirst(other)} weather`, `${qrs1Times(on)}, and the other one ${qrs1Times(rn)}.`]], explain: `${capFirst(right)} days. ${capFirst(right)} weather ${qrs1Times(rn)}, and ${other} weather ${qrs1Times(on)}.`, visual: qrs1Look(qrs1Chart(days)), about: [`qrs1 more ${right}`], row: true }); }
 // The day after the one with a box around it, and what the weather did over two days side by side. The two are alike as often as not.
 function qrs1After(rng) { if (rng() < 0.5) { const i = randInt(rng, 0, 3); const days = Array.from({ length: 5 }, () => pick(rng, QRS1_WX)); const changed = rng() < 0.5; days[i + 1] = changed ? pick(rng, QRS1_WX.filter((w) => w !== days[i])) : days[i]; const [a, b] = [days[i], days[i + 1]];
     return qrs1Q(rng, { story: 'Look at the two days with a box around them.', prompt: 'What did the weather do?', answer: changed ? 'It changed' : 'It stayed the same', wrong: [changed ? ['It stayed the same', 'It stayed the same', 'would need two days that match, and these two are different.'] : ['It changed', 'It changed', 'would need two different days, and these two match.']],
       explain: changed ? `It changed. First it was ${a}, and the next day it was ${b}.` : `It stayed the same. It was ${a}, and the next day it was ${a} too.`, visual: qrs1Look(qrs1Chart(days, `.at${i + 1}${i + 2}`)), about: [`qrs1 change ${changed}`] }); }
   const i = randInt(rng, 0, 3); const days = Array.from({ length: 5 }, () => pick(rng, QRS1_WX)); const a = days[i + 1]; const near = shuffle(rng, [...new Set([days[i], ...(i ? [days[i - 1]] : [])])].filter((w) => w !== a)); const rest = shuffle(rng, QRS1_WX.filter((w) => w !== a && !near.includes(w))); const w2 = [...near, ...rest].slice(0, 2);
   const why = (w) => (w === days[i] ? 'is the day in the box. Now go one day past it.' : i && w === days[i - 1] ? 'is the day before the box. Go the other way.' : days.includes(w) ? 'came on another day, not the one right after the box.' : 'is not on this chart at all.');
-  return qrs1Q(rng, { story: 'Look at the day with a box around it.', prompt: 'What was the weather the next day?', answer: `skylab:sign.${a}`, wrong: w2.map((w) => [`skylab:sign.${w}`, `${qrs1Cap(w)} weather`, why(w)]), explain: `${qrs1Cap(a)}. The next day is one day past the box.`, visual: qrs1Look(qrs1Chart(days, `.at${i + 1}`)), about: [`qrs1 after ${a}`], row: true }); }
+  return qrs1Q(rng, { story: 'Look at the day with a box around it.', prompt: 'What was the weather the next day?', answer: `skylab:sign.${a}`, wrong: w2.map((w) => [`skylab:sign.${w}`, `${capFirst(w)} weather`, why(w)]), explain: `${capFirst(a)}. The next day is one day past the box.`, visual: qrs1Look(qrs1Chart(days, `.at${i + 1}`)), about: [`qrs1 after ${a}`], row: true }); }
 // Two weeks in one place, one from winter and one from summer: which is which? Snow is never said to come everywhere: the setup says this place has it.
 function qrs1Season(rng) { const winter = rng() < 0.5; const cold = qrs1Chart(qrs1Fill(rng, { snowy: randInt(rng, 2, 3), cloudy: 1 }, ['cloudy', 'windy', 'snowy'])); const hot = qrs1Chart(qrs1Fill(rng, { sunny: randInt(rng, 3, 4) }, ['rainy', 'windy', 'cloudy'])); const [r, o] = winter ? [cold, hot] : [hot, cold];
   return qrs1Q(rng, { story: 'Here are two weeks in a place with snowy winters.', prompt: `Which week was most likely in ${winter ? 'winter' : 'summer'}?`, answer: `skylab:${r}`, wrong: [[`skylab:${o}`, 'This week', winter ? 'has lots of sunny days and no snowy ones.' : 'has snowy days, and snow falls only when it is very cold.']],
@@ -52028,13 +52054,12 @@ export const QRS5_BODY = {
   monkey: { hand: ['grab', 'hold a banana', 'holds a banana', 'hand', 'grabbing', 'move'], ear: ['hear', 'hear', 'hears', 'ear', 'hearing'], eye: ['see', 'see', 'sees', 'eyes', 'seeing'] },
   frog: { tongue: ['grab', 'catch a bug', 'catches a bug', 'tongue', 'grabbing'], ear: ['hear', 'hear', 'hears', 'ear', 'hearing'], eye: ['see', 'see', 'sees', 'eye', 'seeing'], legs: ['move', 'jump', 'jumps', 'back legs', 'jumping'] },
   duck: { bill: ['grab', 'pick up food', 'picks up food', 'bill', 'grabbing'], feet: ['move', 'swim', 'swims', 'feet', 'swimming'], wing: ['move', 'fly', 'flies', 'wing', 'flying'], eye: ['see', 'see', 'sees', 'eye', 'seeing'] } };
-const qrs5Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 // What a token says, as plain facts, or null for one the screen does not draw.
 export const qrs5Read = (tok) => { const [kind, t, x, ...rest] = String(tok).split('.'); if (rest.length) return null; if (kind === 'gap') return t === undefined ? { kind } : null;
-  const one = { whole: QRS5_PLANTS, cut: QRS5_CUT, young: QRS5_KIN, old: QRS5_KIN, one: QRS5_BODY }[kind]; if (one) return x === undefined && t && qrs5Has(one, t) ? { kind, t } : null;
-  if (kind === 'part') return qrs5Has(QRS5_PLANTS, t || '') && QRS5_PLANTS[t][1].includes(x) ? { kind, t, x } : null;
+  const one = { whole: QRS5_PLANTS, cut: QRS5_CUT, young: QRS5_KIN, old: QRS5_KIN, one: QRS5_BODY }[kind]; if (one) return x === undefined && t && hasOwnName(one, t) ? { kind, t } : null;
+  if (kind === 'part') return hasOwnName(QRS5_PLANTS, t || '') && QRS5_PLANTS[t][1].includes(x) ? { kind, t, x } : null;
   if (kind === 'at') return QRS5_DIARY.includes(t) && QRS5_STEPS.includes(x) ? { kind, t, x } : null;
-  if (kind === 'ring') return qrs5Has(QRS5_BODY, t || '') && x && qrs5Has(QRS5_BODY[t], x) ? { kind, t, x } : null; return null; };
+  if (kind === 'ring') return hasOwnName(QRS5_BODY, t || '') && x && hasOwnName(QRS5_BODY[t], x) ? { kind, t, x } : null; return null; };
 // A choice or a picture's token when every box of it is one the screen draws, one to five boxes, or null.
 export const qrs5Of = (c) => { const m = /^bio:([a-z.]+(?:\+[a-z.]+){0,4})$/.exec(String(c)); return m && m[1].split('+').every(qrs5Read) ? m[1] : null; };
 // One box said as the lessons say it (describeChoice, and a screen reader).
@@ -52051,7 +52076,7 @@ export const qrs5Tokens = (v) => { const s = v && typeof v.show === 'string' ? q
 
 // What the banks share: a token as a choice, some of a list, and one question made from its parts, its wrong choices each with the name and
 // the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
-const qrs5T = (t) => `bio:${t}`; const qrs5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qrs5Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qrs5T = (t) => `bio:${t}`; const qrs5Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
 const qrs5Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: o.about,
   explain: o.explain, visual: o.show ? { kind: 'bio', show: o.show } : null, explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
@@ -52092,7 +52117,7 @@ function qrs5Use(rng) { const r = pick(rng, QRS5_RINGS.filter((x) => Object.keys
 // Which part does the same job? A trunk and a claw look nothing alike, and both grab.
 function qrs5Job(rng) { const job = pick(rng, ['grab', 'grab', 'hear', 'move']); const own = QRS5_RINGS.filter((x) => qrs5B(x)[0] === job); const r = pick(rng, own); const a = pick(rng, own.filter((x) => x[0] !== r[0])); const [f1, f2] = (() => { const pool = shuffle(rng, QRS5_RINGS.filter((x) => qrs5B(x)[0] !== job && qrs5B(x)[5] !== job && qrs5B(x)[0] !== qrs5B(r)[5] && x[0] !== r[0] && x[0] !== a[0])); const one = pool[0]; return [one, pool.find((x) => x[0] !== one[0] && qrs5B(x)[0] !== qrs5B(one)[0])]; })();
   const who = (x) => `the ${x[0]}'s ${qrs5B(x)[3]}`; return qrs5Ask(rng, { story: `Look at the ring around ${who(r)}.`, prompt: 'Which part does the same job?', show: `ring.${r.join('.')}`, answer: qrs5Ring(a), about: [`qrs5 body ${r.join(' ')}`, `qrs5 body ${a.join(' ')}`], explain: `Both parts are for ${QRS5_JOBS[job][1]}. The ${a[0]} ${qrs5B(a)[2]} with its ${qrs5B(a)[3]}.`,
-    wrong: [f1, f2].map((x) => [qrs5Ring(x), qrs5Cap(who(x)), `${qrs5Many(qrs5B(x)[3]) ? 'are' : 'is'} for ${qrs5B(x)[4]}, and the part up above is for ${QRS5_JOBS[job][1]}.`]) }); }
+    wrong: [f1, f2].map((x) => [qrs5Ring(x), capFirst(who(x)), `${qrs5Many(qrs5B(x)[3]) ? 'are' : 'is'} for ${qrs5B(x)[4]}, and the part up above is for ${QRS5_JOBS[job][1]}.`]) }); }
 // What is this part for? The job said in one word.
 function qrs5For(rng) { const r = pick(rng, QRS5_RINGS); const [job, , says, name, , also] = qrs5B(r); const foils = qrs5Some(rng, Object.keys(QRS5_JOBS).filter((j) => j !== job && j !== also), 2);
   return qrs5Ask(rng, { story: `Look at the ${r[0]}.`, prompt: 'What is this part for?', show: `ring.${r.join('.')}`, answer: QRS5_JOBS[job][0], about: [`qrs5 body ${r.join(' ')}`], explain: `${QRS5_JOBS[job][0]}. The ${r[0]} ${says} with its ${name}.`, wrong: foils.map((j) => [QRS5_JOBS[j][0], QRS5_JOBS[j][0], `is a job for ${QRS5_JOBS[j][2]}, and the ring is around its ${name}.`]) }); }
@@ -52430,11 +52455,10 @@ export const QRS2_LOOKS = {
 };
 // The five needs of an animal and the five needs of a plant, in the order a chart of six squares shows them, who it is in the first square.
 export const QRS2_FIVE = { bear: ['air', 'water', 'food', 'space', 'shelter'], plant: ['water', 'light', 'air', 'soil', 'space'], sunflower: ['water', 'light', 'air', 'soil', 'space'], tree: ['water', 'light', 'air', 'soil', 'space'] };
-const qrs2Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 // A picture's token read, or null for one the screen does not draw. A chart is five.tree.all, or five.tree.space with space's square empty.
 export const qrs2Read = (token) => { const s = String(token); const w = (t) => (/^bear\.roam$|^slide$|^(?:cube|cat|cup|bench|towel|stone)\./.test(t) ? 140 : 100);
-  if (qrs2Has(QRS2_LOOKS, s)) return { t: s, w: w(s), h: 100, back: /^need\.|^help\.|^(?:campfire|candle|stove|soup|cocoa|ice|puddle|snowman|icepop|snowcone|tray)/.test(s) ? 'plain' : /^plant\./.test(s) ? 'room' : 'grass' };
-  const [five, who, gap, more] = s.split('.'); if (five !== 'five' || more !== undefined || !qrs2Has(QRS2_FIVE, who) || !(gap === 'all' || QRS2_FIVE[who].includes(gap))) return null;
+  if (hasOwnName(QRS2_LOOKS, s)) return { t: s, w: w(s), h: 100, back: /^need\.|^help\.|^(?:campfire|candle|stove|soup|cocoa|ice|puddle|snowman|icepop|snowcone|tray)/.test(s) ? 'plain' : /^plant\./.test(s) ? 'room' : 'grass' };
+  const [five, who, gap, more] = s.split('.'); if (five !== 'five' || more !== undefined || !hasOwnName(QRS2_FIVE, who) || !(gap === 'all' || QRS2_FIVE[who].includes(gap))) return null;
   return { t: s, w: 300, h: 200, back: 'plain', who, cells: [who, ...QRS2_FIVE[who].map((n) => (n === gap ? 'gap' : `need.${n}`))], missing: gap === 'all' ? null : gap }; };
 // The pictures of a line, one to four, or null when any of them is not one the screen draws.
 export const qrs2Shown = (show) => { const parts = String(show || '').split('+'); const all = parts.map(qrs2Read); return parts.length <= 4 && all.every(Boolean) && (all.length === 1 || all.every((p) => !p.cells)) ? all : null; };
@@ -52442,7 +52466,7 @@ export const qrs2Of = (c) => { const m = /^nature:([a-z.+]+)$/.exec(String(c)); 
 const qrs2And = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 // A picture said in words (describeChoice, and a screen reader), and the words a lesson line must say to show it.
 export const qrs2Said = (c) => { const tok = qrs2Of(c); if (!tok) return null; return qrs2And(qrs2Shown(tok).map((p) => (p.cells ? `${QRS2_LOOKS[p.who][0]}, with ${qrs2And(p.cells.slice(1).map((x) => (x === 'gap' ? 'an empty space' : QRS2_LOOKS[x][0].split(',')[0])))}` : QRS2_LOOKS[p.t][0]))); };
-export const qrs2Heard = (t) => (qrs2Has(QRS2_LOOKS, t) ? QRS2_LOOKS[t][1] : null);
+export const qrs2Heard = (t) => (hasOwnName(QRS2_LOOKS, t) ? QRS2_LOOKS[t][1] : null);
 export const qrs2Nouns = (v) => (qrs2Shown(v && v.show) || []).flatMap((p) => (p.cells ? p.cells.filter((x) => x !== 'gap') : [p.t]));
 
 const qrs2T = (t) => `nature:${t}`;
@@ -52472,18 +52496,27 @@ function qrs2Sort(rng) { const live = rng() < 0.5; const t = pick(rng, qrs2Livin
 export const QRS2_PAIRS = [['dog', 'toydog'], ['bear', 'teddy'], ['snail', 'rock'], ['seed', 'rock'], ['bird', 'kite'], ['tree', 'cloud'], ['tree', 'kite'], ['sunflower', 'wagon'], ['plant', 'toycar'], ['plant', 'block'], ['child', 'teddy'], ['chick', 'toydog'], ['snail', 'wagon'], ['sunflower', 'cloud'], ['seed', 'toycar'], ['chick', 'block']];
 function qrs2Which(rng) { const live = rng() < 0.5; const want = pick(rng, qrs2Living(live)); const [a, b] = pick(rng, QRS2_PAIRS.filter((p) => p.includes(want))); const other = want === a ? b : a;
   return qrs2Ask(rng, { prompt: live ? 'Which one is living?' : 'Which one is not living?', answer: qrs2T(want), about: [want, other], explain: `${qrs2The(want)}. It ${QRS2_ALIVE[want][1]}`, wrong: [[qrs2T(other), qrs2The(other), QRS2_ALIVE[other][1]]] }); }
-// How do we know? Three short reasons, all of them true of the picture; only one tells that it is living, or not. After a wrong tap the child
-// hears something else with the same look that is the other way: a cloud moves too, and it is not living.
+// How do we know? Three short reasons: one that tells, one look that is true of the picture and tells nothing, and one that would tell but is
+// not true of it (the dog never grows). So no reason is right every time it is offered, and the right one is not the longest (pass QR; "It
+// grows." was never wrong before, and a child who always tapped it was right half the time). After the look a child hears something else with
+// that look that is the other way: a cloud moves too, and it is not living.
 export const QRS2_HOW = { dog: ['It moves.', 'It is brown.'], bird: ['It moves.', 'It is blue.'], bear: ['It is big.', 'It is brown.'], snail: ['It moves.', 'It is small.'], chick: ['It is small.', 'It is yellow.'], tree: ['It is tall.', 'It is green.'], sunflower: ['It is tall.', 'It is yellow.'], plant: ['It is green.', 'It is small.'], seed: ['It is small.', 'It stays still.'],
-  rock: ['It stays still.', 'It is gray.'], toycar: ['It moves.', 'It is small.'], wagon: ['It moves.', 'It is red.'], cloud: ['It moves.', 'It is up high.'], kite: ['It moves.', 'It is up high.'], toydog: ['It stays still.', 'It is small.'], teddy: ['It stays still.', 'It is brown.'], block: ['It stays still.', 'It is small.'] };
+  rock: ['It stays very still.', 'It is gray.'], toycar: ['It can move around.', 'It is small.'], wagon: ['It can move around.', 'It is red.'], cloud: ['It can move around.', 'It is up in the sky.'], kite: ['It can move around.', 'It is up in the sky.'], toydog: ['It stays very still.', 'It is small.'], teddy: ['It stays very still.', 'It is brown.'], block: ['It stays very still.', 'It is small.'] };
 // The other thing with that look: first one that is not living (said of a living thing), then one that is living (said of a thing that is not).
-export const QRS2_TOO = { 'It moves.': [['A cloud', 'moves too'], ['A dog', 'moves too']], 'It is brown.': [['A teddy bear', 'can be brown too'], ['A dog', 'can be brown too']], 'It is blue.': [['A block', 'can be blue too'], null], 'It is big.': [['A rock', 'can be big too'], null], 'It is small.': [['A toy car', 'is small too'], ['A chick', 'is small too']], 'It is yellow.': [['A kite', 'can be yellow too'], null],
-  'It is tall.': [['A tower of blocks', 'can be tall too'], null], 'It is green.': [['A sock', 'can be green too'], null], 'It stays still.': [['A rock', 'stays still too'], ['A tree', 'stays still too']], 'It is gray.': [null, ['A snail', 'can be gray too']], 'It is red.': [null, ['A flower', 'can be red too']], 'It is up high.': [null, ['A bird', 'can be up high too']] };
-const QRS2_TELLS = { 'It grows.': (n) => `Living things grow, and ${n} grows.`, 'It needs water.': (n) => `Living things need water, and ${n} needs it.`, 'It never grows.': (n) => `Living things grow, and ${n} never grows.`, 'It needs no food.': (n) => `Living things need food, and ${n} needs none.` };
-function qrs2How(rng) { const live = rng() < 0.5; const t = pick(rng, qrs2Living(live).filter((x) => qrs2Has(QRS2_HOW, x))); const n = QRS2_LOOKS[t][0];
-  const right = pick(rng, live ? ['It grows.', 'It needs water.'] : t === 'cloud' ? ['It needs no food.'] : ['It never grows.', 'It needs no food.']);
-  return qrs2Ask(rng, { prompt: `${capFirst(n)} is ${live ? 'living' : 'not living'}. How do we know?`, show: t, answer: right, about: [t], explain: `${right} ${QRS2_TELLS[right](n)}`,
-    wrong: QRS2_HOW[t].map((c) => { const [who, does] = QRS2_TOO[c][live ? 0 : 1]; return [c, who, `${does}, and it is ${live ? 'not living' : 'living'}.`]; }) }); }
+export const QRS2_TOO = { 'It moves.': [['A cloud', 'moves too'], null], 'It can move around.': [null, ['A dog', 'can move around too']], 'It stays very still.': [null, ['A tree', 'stays very still too']], 'It is brown.': [['A teddy bear', 'can be brown too'], ['A dog', 'can be brown too']], 'It is blue.': [['A block', 'can be blue too'], null], 'It is big.': [['A rock', 'can be big too'], null], 'It is small.': [['A toy car', 'is small too'], ['A chick', 'is small too']], 'It is yellow.': [['A kite', 'can be yellow too'], null],
+  'It is tall.': [['A tower of blocks', 'can be tall too'], null], 'It is green.': [['A sock', 'can be green too'], null], 'It stays still.': [['A rock', 'stays still too'], null], 'It is gray.': [null, ['A snail', 'can be gray too']], 'It is red.': [null, ['A flower', 'can be red too']], 'It is up in the sky.': [null, ['A bird', 'can be up in the sky too']] };
+// Each reason that tells: what is said when it is right, and what is said of a thing it is not true of.
+const QRS2_TELLS = { 'It grows.': [(n) => `Living things grow, and ${n} grows.`, 'stays the same size, so that is not true.'], 'It needs water.': [(n) => `Living things need water, and ${n} needs it.`, 'does not drink, so that is not true.'], 'It needs food.': [(n) => `Living things need food, and ${n} needs it.`, 'does not eat, so that is not true.'],
+  'It never grows.': [(n) => `Living things grow, and ${n} never grows.`, 'gets bigger and bigger, so that is not true.'], 'It needs no water.': [(n) => `Living things need water, and ${n} needs none.`, 'has to drink, so that is not true.'], 'It needs no food.': [(n) => `Living things need food, and ${n} needs none.`, 'has to eat, so that is not true.'] };
+// The reasons that are true of a thing and tell, and the ones that are not true of it. A plant is asked nothing about food, since it makes its
+// own; a cloud only about food, since a cloud can get bigger and is made of water. A reason written twice is dealt twice as often.
+const qrs2True = (t) => (t === 'cloud' ? ['It needs no food.'] : !QRS2_ALIVE[t][0] ? ['It never grows.', 'It never grows.', 'It needs no food.', 'It needs no water.', 'It needs no water.'] : ['tree', 'sunflower', 'plant', 'seed'].includes(t) ? ['It grows.', 'It needs water.'] : ['It grows.', 'It needs water.', 'It needs food.']);
+const qrs2False = (t) => (t === 'cloud' ? ['It needs food.'] : !QRS2_ALIVE[t][0] ? ['It grows.', 'It grows.', 'It needs water.', 'It needs water.', 'It needs food.'] : ['tree', 'sunflower', 'plant', 'seed'].includes(t) ? ['It never grows.', 'It needs no water.'] : ['It never grows.', 'It needs no water.', 'It needs no food.', 'It needs no food.']);
+const qrs2On = (c) => /grows|water|food/.exec(c)[0];
+function qrs2How(rng) { const live = rng() < 0.5; const t = pick(rng, qrs2Living(live).filter((x) => hasOwnName(QRS2_HOW, x))); const n = QRS2_LOOKS[t][0];
+  const right = pick(rng, qrs2True(t)); const untrue = pick(rng, qrs2False(t).filter((c) => t === 'cloud' || qrs2On(c) !== qrs2On(right))); const look = pick(rng, QRS2_HOW[t]); const [who, does] = QRS2_TOO[look][live ? 0 : 1];
+  return qrs2Ask(rng, { prompt: `${capFirst(n)} is ${live ? 'living' : 'not living'}. How do we know?`, show: t, answer: right, about: [t], explain: `${right} ${QRS2_TELLS[right][0](n)}`,
+    wrong: [[look, who, `${does}, and it is ${live ? 'not living' : 'living'}.`], [untrue, capFirst(n), t === 'seed' && untrue === 'It never grows.' ? 'turns into a whole new plant, so that is not true.' : QRS2_TELLS[untrue][1]]] }); }
 // An animal's five needs, each met in a short true story (TEKS K.12B). A row is the need, who it is, the story, the question, what the
 // animal is doing (said after a wrong tap, never naming the need), the explanation, and the wrong needs that no child could find in the story too.
 export const QRS2_NEEDS = [
@@ -52532,11 +52565,12 @@ export const QRS2_LIVE_YN = [
 // What a plant needs. What each need does, said after a wrong tap; a plant's food is what it makes with sunlight, so nutrients are never called food.
 const QRS2_JOB = { water: ['Water', 'is what the roots drink up.'], light: ['Sunlight', 'comes from the sun and helps the leaves make food.'], air: ['Air', 'is all around, and the leaves take it in.'], soil: ['Soil', 'holds nutrients, and roots grow down in it.'], space: ['Space', 'is room for a plant to grow.'] };
 // What does this plant need more of? The plant shows it: a drooping plant over dry soil, a pale, thin one, or too many in one pot. Three
-// times in four a short story says what happened first, never naming the need.
+// times in four a short story says what happened first, never naming the need. The crowded pot always has its story, and it says that water
+// and light are there already, since the lesson says a crowded plant gets less of both, and only space may be the answer (pass QR).
 export const QRS2_MORE = {
   dry: ['water', 'What does this plant need more of?', [null, 'It has not rained for many days.', 'The watering can was empty all week.', 'Everyone went away on a trip, and the soil got dry.'], 'The soil is dry, and the plant droops.', { light: 'is what a pale, thin plant needs, and this plant is drooping.', space: 'is what crowded plants need, and this plant has the whole pot.' }],
   pale: ['light', 'What does this plant need more of?', [null, 'A big box stands in front of the window.', 'This plant lives in a corner where it is almost dark.', 'The curtains were closed for many days.'], 'The plant is pale, and it grew long and thin, reaching for the light.', { water: 'is what a drooping plant needs, and the soil here is wet.', space: 'is what crowded plants need, and this plant has the whole pot.' }],
-  crowd: ['space', 'What do these plants need more of?', [null, 'A whole handful of seeds went into one little pot.', 'The roots are all tangled up in one little pot.', 'Each plant bumps into the plant beside it.'], 'The plants are crowded, and each one needs room for its roots and its leaves.', { water: 'is what a drooping plant needs, and the soil here is wet.', light: 'is what a pale, thin plant needs, and these plants are green.' }],
+  crowd: ['space', 'What do these plants need more of?', ['We water these plants every day, and the light is bright. But a whole handful of seeds went into one little pot.', 'These plants stand by a sunny window, and the soil is wet. But the roots are all tangled up.', 'We give these plants lots of water and lots of light. But each one bumps into the plant beside it.'], 'The plants are crowded, and each one needs room for its roots and its leaves.', { water: 'is what a drooping plant needs, and the soil here is wet.', light: 'is what a pale, thin plant needs, and these plants are green.' }],
 };
 function qrs2More(rng) { const how = pick(rng, Object.keys(QRS2_MORE)); const [need, prompt, stories, say, why] = QRS2_MORE[how]; const story = pick(rng, stories);
   return qrs2Ask(rng, { story: story ? `Listen. ${story}` : null, prompt, show: `plant.${how}`, answer: qrs2T(`need.${need}`), about: [`plant ${how}`, `more ${need}`], explain: `${QRS2_JOB[need][0]}. ${say}`, wrong: Object.entries(why).map(([t, w]) => [qrs2T(`need.${t}`), QRS2_JOB[t][0], w]) }); }
@@ -52544,7 +52578,8 @@ function qrs2More(rng) { const how = pick(rng, Object.keys(QRS2_MORE)); const [n
 function qrs2Missing(rng) { const who = pick(rng, ['plant', 'sunflower', 'tree']); const gone = pick(rng, QRS2_FIVE[who]);
   return qrs2Ask(rng, { prompt: `Which need of the ${who} is missing?`, show: `five.${who}.${gone}`, answer: qrs2T(`need.${gone}`), about: [`missing ${gone}`], explain: `${QRS2_JOB[gone][0]}. The other four needs are here, and the ${who} needs all five.`, wrong: shuffle(rng, QRS2_FIVE[who].filter((x) => x !== gone)).slice(0, 2).map((x) => [qrs2T(`need.${x}`), QRS2_JOB[x][0], 'has a picture in the chart, so it is not missing.']) }); }
 // What each need does. A row is the question, the need, the explanation, and the wrong needs that could not be right too: a plant uses
-// air and water to make its food as well, so neither is offered beside the sunlight there.
+// air and water to make its food as well, so neither is offered beside the sunlight there. Space is asked for by its name, never as what a
+// plant far from the others gets more of, since such a plant gets more water, light and nutrients too, as the lesson says (pass QR, the accuracy read).
 export const QRS2_DOES = [
   ['What do the roots drink up?', 'water', 'Roots drink up water from the soil.', ['light', 'air', 'space']],
   ['What do the leaves use to make food for the plant?', 'light', 'Leaves use the light of the sun to make food.', ['soil', 'space']],
@@ -52554,10 +52589,10 @@ export const QRS2_DOES = [
   ['What comes from the sun?', 'light', 'Sunlight shines on the leaves.', ['water', 'air', 'soil']],
   ['What falls on a garden when it rains?', 'water', 'Rain is water, and it soaks into the soil.', ['light', 'air', 'soil']],
   ['What do we give a plant with a watering can?', 'water', 'We pour water on the soil, and the roots drink it up.', ['light', 'air', 'space']],
-  ['A farmer plants the seeds far apart. What does each plant get more of?', 'space', 'Far apart, each plant has room to grow.', ['air', 'soil']],
+  ['A farmer leaves room between the seeds. What is that room called?', 'space', 'Farmers leave it so the plants are not crowded.', ['water', 'light']],
   ['What can a plant not get in a dark closet?', 'light', 'No sunlight comes into a dark closet.', ['soil', 'space']],
   ['What do the roots of most plants grow down into?', 'soil', 'Most plants grow in soil.', ['light', 'air']],
-  ['The wind blows. What is moving around the leaves?', 'air', 'Wind is air that moves, and the leaves take air in.', ['light', 'soil']],
+  ['The wind blows. What is moving around the leaves?', 'air', 'Wind is air that moves, and the leaves take air in.', ['light', 'soil', 'water']],
 ];
 function qrs2Does(rng) { const [prompt, need, say, foils] = pick(rng, QRS2_DOES); return qrs2Ask(rng, { prompt, answer: qrs2T(`need.${need}`), about: [`does ${need}`], explain: `${QRS2_JOB[need][0]}. ${say}`, wrong: shuffle(rng, foils).slice(0, 2).map((x) => [qrs2T(`need.${x}`), ...QRS2_JOB[x]]) }); }
 // Which plant? Two plants side by side, one thing different: what each has had, or what will come of it. A row is the story, the question, the
@@ -52644,7 +52679,7 @@ export const QRS2_HELP = [
   ['A cat naps behind this, and the sunlight still warms the cat.', 'Which one is it?', 'window', 'The glass is clear, so the sunlight goes right through.', 'through'],
 ];
 // Why the tapped one does not help, by what the question wants.
-const QRS2_HELP_WHY = { shade: { window: 'lets the sunlight go right through, so it makes no shade.', mittens: 'are for a cold day. They hold in the warmth of your hands.' }, grow: { umbrella: 'can make shade, but an umbrella never grows.', window: 'lets the sunlight go right through, and a window never grows.' }, warm: { umbrella: 'makes shade, and shade is cooler.', hat: 'makes shade for a face, and shade is cooler.', window: 'is not something you can put on.' }, through: { umbrella: 'blocks the sunlight, and that makes shade.', tree: 'has leaves that block the sunlight, and that makes shade.', hat: 'blocks the sunlight, and that makes shade.' } };
+const QRS2_HELP_WHY = { shade: { window: 'lets the sunlight go right through, so it makes no shade.', mittens: 'are for a cold day. They hold in the warmth of your hands.' }, grow: { umbrella: 'can make shade, but an umbrella never grows.', coat: 'is something you wear, and a coat never grows.', window: 'lets the sunlight go right through, and a window never grows.' }, warm: { umbrella: 'makes shade, and shade is cooler.', hat: 'makes shade for a face, and shade is cooler.', window: 'is not something you can put on.' }, through: { umbrella: 'blocks the sunlight, and that makes shade.', coat: 'is thick, so it blocks the sunlight.', tree: 'has leaves that block the sunlight, and that makes shade.', hat: 'blocks the sunlight, and that makes shade.' } };
 function qrs2Help(rng) { const [story, prompt, right, say, want] = pick(rng, QRS2_HELP); return qrs2Ask(rng, { story: story ? `Listen. ${story}` : null, prompt, answer: qrs2T(`help.${right}`), about: [`help ${want} ${right}`], explain: say, wrong: shuffle(rng, Object.keys(QRS2_HELP_WHY[want])).slice(0, 2).map((x) => [qrs2T(`help.${x}`), QRS2_HELPS[x], QRS2_HELP_WHY[want][x]]) }); }
 export const QRS2_HEAT_YN = [
   ['Does sunlight warm the ground?', true, 'stone.sun', 'yn ground', 'Sunlight warms what it shines on.', 'would mean the ground in the sun stays cold, and the light warms it.'],
@@ -64428,26 +64463,25 @@ const QRS4_LEFT = { big: 'lots of ice left', mid: 'some ice left', small: 'just 
 // Where a pushed thing stops on its box, 0 the red line and 5 the last mark; and where the ball or the circle of an aim is, l3 to r3.
 export const qrs4StopAt = (d) => 12 + 14.5 * d;
 export const qrs4AimAt = (p) => 50 + (p[0] === 'l' ? -1 : 1) * (2 + 12 * Number(p[1]));
-const qrs4Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const qrs4Try1 = (s) => (/^[hg][btx][fr]$/.test(s) ? { push: s[0] === 'h' ? 'hard' : 'gentle', thing: QRS4_THING[s[1]], on: s[2] === 'r' ? 'rug' : 'floor' } : null);
 // What a token says, as plain facts, or null for one that says nothing the screen draws.
 export const qrs4Read = (tok) => { const p = String(tok).split('.'); const [kind] = p; const t = p.slice(1).join('.'); const thing = Object.values(QRS4_THING).includes(p[1]);
-  if (qrs4Has(QRS4_LISTS, kind)) return qrs4Has(QRS4_LISTS[kind], t) ? { kind, t } : null;
+  if (hasOwnName(QRS4_LISTS, kind)) return hasOwnName(QRS4_LISTS[kind], t) ? { kind, t } : null;
   if (kind === 'stop') return thing && /^[0-5]$/.test(p[2]) && p.length === 3 ? { kind, thing: p[1], d: Number(p[2]) } : null;
-  if (kind === 'way' || kind === 'tug' || kind === 'goal') return thing && qrs4Has(QRS4_SIDE, p[2]) && p.length === 3 ? { kind, thing: p[1], side: p[2] } : null;
+  if (kind === 'way' || kind === 'tug' || kind === 'goal') return thing && hasOwnName(QRS4_SIDE, p[2]) && p.length === 3 ? { kind, thing: p[1], side: p[2] } : null;
   if (kind === 'fair') { const a = qrs4Try1(p[1]); const b = qrs4Try1(p[2]); return a && b && p.length === 3 ? { kind, a, b } : null; }
   if (kind === 'plan') return ['turn', 'ramp', 'stop'].includes(p[1]) && ['yes', 'no'].includes(p[2]) && p.length === 3 ? { kind, build: p[1], end: p[2] } : null;
   if (kind === 'aim') return /^[lr][123]$/.test(p[1]) && /^[lr][123]$/.test(p[2]) && p.length === 3 ? { kind, circle: p[1], ball: p[2] } : null;
-  if (kind === 'sunny') return qrs4Has(QRS4_SUN, p[1]) && qrs4Has(QRS4_YARD, p[2]) && p.length === 3 ? { kind, sun: p[1], thing: p[2] } : null;
-  if (kind === 'board') return qrs4Has(QRS4_SUN, p[1]) && qrs4Has(QRS4_YARD, p[2]) && p.length === 3 ? { kind, at: p[1], thing: p[2] } : null;
-  if (kind === 'draw' || kind === 'shady') return qrs4Has(QRS4_SUN, p[1]) && qrs4Has(QRS4_SUN, p[2]) && qrs4Has(QRS4_YARD, p[3]) && p.length === 4 && (kind === 'draw' || p[1] === p[2]) ? { kind, sun: p[1], at: p[2], thing: p[3] } : null;
-  if (kind === 'left') return ['red', 'blue', 'yellow'].includes(p[1]) && qrs4Has(QRS4_LEFT, p[2]) && p.length === 3 ? { kind, color: p[1], size: p[2] } : null;
-  if (kind === 'cast') return p.length === 4 && p.slice(1).every((d) => qrs4Has(QRS4_LISTS.day, d)) ? { kind, days: p.slice(1) } : null;
+  if (kind === 'sunny') return hasOwnName(QRS4_SUN, p[1]) && hasOwnName(QRS4_YARD, p[2]) && p.length === 3 ? { kind, sun: p[1], thing: p[2] } : null;
+  if (kind === 'board') return hasOwnName(QRS4_SUN, p[1]) && hasOwnName(QRS4_YARD, p[2]) && p.length === 3 ? { kind, at: p[1], thing: p[2] } : null;
+  if (kind === 'draw' || kind === 'shady') return hasOwnName(QRS4_SUN, p[1]) && hasOwnName(QRS4_SUN, p[2]) && hasOwnName(QRS4_YARD, p[3]) && p.length === 4 && (kind === 'draw' || p[1] === p[2]) ? { kind, sun: p[1], at: p[2], thing: p[3] } : null;
+  if (kind === 'left') return ['red', 'blue', 'yellow'].includes(p[1]) && hasOwnName(QRS4_LEFT, p[2]) && p.length === 3 ? { kind, color: p[1], size: p[2] } : null;
+  if (kind === 'cast') return p.length === 4 && p.slice(1).every((d) => hasOwnName(QRS4_LISTS.day, d)) ? { kind, days: p.slice(1) } : null;
   return null; };
 // A choice or a picture's token when every box of it is one the screen draws, one to three boxes, or null.
 export const qrs4Of = (c) => { const m = /^world:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qrs4Read) ? m[1] : null; };
 // One box said as the lessons say it (describeChoice, and a screen reader).
-export const qrs4Name = (tok) => { const f = qrs4Read(tok); if (!f) return null; if (qrs4Has(QRS4_LISTS, f.kind)) return QRS4_LISTS[f.kind][f.t];
+export const qrs4Name = (tok) => { const f = qrs4Read(tok); if (!f) return null; if (hasOwnName(QRS4_LISTS, f.kind)) return QRS4_LISTS[f.kind][f.t];
   const tried = (x) => `a ${x.push === 'hard' ? 'hard' : 'gentle'} push on the ${x.thing}, on the ${x.on}`;
   if (f.kind === 'stop') return `the ${f.thing} ${QRS4_MARK[f.d]}`;
   if (f.kind === 'way') return `a hand pushing the ${f.thing} from ${QRS4_SIDE[f.side]}`;
@@ -64468,13 +64502,13 @@ export const qrs4Said = (c) => { const tok = qrs4Of(c); if (!tok) return null; c
 const QRS4_HEARD = { 'uses.zebra.space': ['zebra', 'space'], 'uses.whale.space': ['whale', 'space'], 'uses.bison.space': ['bison', 'space'], 'uses.whale.air': ['whale', 'air'], 'uses.turtle.air': ['turtle', 'air'], 'uses.bear.water': ['bear', 'drink'], 'uses.rabbit.water': ['rabbit', 'drink'], 'uses.bird.water': ['bird', 'drink'], 'uses.squirrel.food': ['squirrel', 'eats?'], 'uses.rabbit.food': ['rabbit', 'eats?'], 'uses.bird.food': ['bird', 'eats?'], 'uses.bear.shelter': ['bear', 'den'], 'uses.squirrel.shelter': ['squirrel', 'hole'], 'uses.rabbit.shelter': ['rabbit', 'burrow'], 'thing.hole': ['hole'], 'made.nuts': ['nuts'], 'made.crack': ['sidewalk'], 'made.branch': ['branch'], 'made.snow': ['snow'],
   'clue.stump': ['stump'], 'clue.tracks': ['tracks'], 'clue.shells': ['shells'], 'clue.prints': ['shoe prints'], 'hurt.trash': ['trash', 'pond'], 'hurt.smoke': ['smoke'], 'hurt.flowers': ['flowers'], 'hurt.trees': ['trees'], 'hurt.hose': ['hose'], 'help.bin': ['trash can'], 'help.walk': ['walk'], 'help.path': ['path'], 'help.plant': ['plant'], 'help.off': ['turn', 'off'], 'day.sun': ['sunny'], 'day.rain': ['rain'], 'day.wind': ['wind'], 'day.snow': ['snow'], 'day.storm': ['(?:thunder)?storm'], 'day.hot': ['hot'], 'get.toys': ['toys'], 'get.coat': ['coat'], 'get.bottle': ['water'], 'get.boots': ['boots'], 'look.window': ['window'], 'look.chart': ['chart'],
   'safe.tree': ['tree'], 'safe.pool': ['pool'], 'safe.field': ['field'], 'act.low': ['low'], 'act.back': ['water', 'back'], 'act.shade': ['shade'], 'act.warm': ['warm', 'inside'], 'stuff.wrap': ['wrap'], 'roof.blanket': ['shade'], 'prob.wind': ['wind', 'blanket'], 'prob.hole': ['hole'], 'prob.sag': ['low'], 'prob.moved': ['shade', 'moved'], 'fix.clip': ['clips?'], 'fix.pole': ['pole'], 'fix.move': ['moves?', 'bear'] };
-export const qrs4Heard = (tok) => { const f = qrs4Read(tok); if (qrs4Has(QRS4_HEARD, tok)) return QRS4_HEARD[tok]; if (qrs4Has(QRS4_LISTS, f.kind)) return [QRS4_LISTS[f.kind][f.t].replace(/^the /, '')];
+export const qrs4Heard = (tok) => { const f = qrs4Read(tok); if (hasOwnName(QRS4_HEARD, tok)) return QRS4_HEARD[tok]; if (hasOwnName(QRS4_LISTS, f.kind)) return [QRS4_LISTS[f.kind][f.t].replace(/^the /, '')];
   return { stop: [f.thing], way: ['push', f.thing], tug: ['pull', f.thing], goal: ['basket', f.thing], fair: ['test|changes?'], plan: [f.build === 'turn' ? 'block' : f.build === 'ramp' ? 'ramp' : 'pillow'], aim: ['ball', 'circle'], sunny: ['sun', f.thing], board: ['board'], shady: ['board', f.thing], draw: ['plan'], left: ['roof', 'ice'], cast: ['forecast'] }[f.kind]; };
 export const qrs4Tokens = (v) => { const s = v && typeof v.show === 'string' ? qrs4Of(`world:${v.show}`) : null; return s ? s.split('+') : []; };
 
 // What the banks share: a token as a choice, a list picked by weight, some of a list, and one question made from its parts, its wrong
 // choices each with the name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
-const qrs4T = (t) => `world:${t}`; const qrs4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qrs4The = (tok) => qrs4Cap(qrs4Name(tok));
+const qrs4T = (t) => `world:${t}`; const qrs4The = (tok) => capFirst(qrs4Name(tok));
 const qrs4Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
 const qrs4Weighed = (rng, rows, w) => { const tot = rows.reduce((s, r) => s + w(r), 0); let x = rng() * tot; for (const r of rows) { x -= w(r); if (x < 0) return r; } return rows[rows.length - 1]; };
 const qrs4Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
@@ -64567,7 +64601,7 @@ const qrs4In = (p) => `${p === 'pond' ? 'at' : 'in'} the ${p === 'grass' ? 'gras
 function qrs4HomeWho(rng) { const p = pick(rng, Object.keys(QRS4_LISTS.at)); const ans = pick(rng, Object.keys(QRS4_LIVES).filter((a) => QRS4_LIVES[a] === p)); const foils = qrs4Some(rng, Object.keys(QRS4_NOT).filter((a) => QRS4_NOT[a][p]), 2);
   return qrs4Ask(rng, { story: `This is ${qrs4Pl(p)}.`, prompt: 'Which one finds what it needs here?', show: `at.${p}`, answer: qrs4T(`one.${ans}`), key: `qrs4 lives ${ans}`, across: acrossBanks('who', ['yes'], [`${ans} ${p}`]), explain: `The ${ans} ${QRS4_GETS[ans]}.`, wrong: foils.map((a) => [qrs4T(`one.${a}`), `The ${a}`, `cannot live here, because ${qrs4Pl(p)} ${QRS4_NOT[a][p]}.`]) }); }
 function qrs4HomeWhere(rng) { const a = pick(rng, Object.keys(QRS4_LIVES)); const p = QRS4_LIVES[a]; const foils = qrs4Some(rng, Object.keys(QRS4_NOT[a]), 2);
-  return qrs4Ask(rng, { prompt: `Where does the ${a} find what it needs?`, show: `one.${a}`, answer: qrs4T(`at.${p}`), key: `qrs4 lives ${a}`, across: acrossBanks('where', ['yes'], [`${a} ${p}`]), explain: `The ${a} ${QRS4_GETS[a]}.`, wrong: foils.map((x) => [qrs4T(`at.${x}`), qrs4Cap(qrs4Pl(x)), `${QRS4_NOT[a][x]}.`]) }); }
+  return qrs4Ask(rng, { prompt: `Where does the ${a} find what it needs?`, show: `one.${a}`, answer: qrs4T(`at.${p}`), key: `qrs4 lives ${a}`, across: acrossBanks('where', ['yes'], [`${a} ${p}`]), explain: `The ${a} ${QRS4_GETS[a]}.`, wrong: foils.map((x) => [qrs4T(`at.${x}`), capFirst(qrs4Pl(x)), `${QRS4_NOT[a][x]}.`]) }); }
 // Which need does this picture show? A word never stands beside a picture that shows it too: grass where zebras have room, water round a whale.
 export const QRS4_NEEDS = { water: 'Water', food: 'Food', shelter: 'Shelter', space: 'Space', air: 'Air' };
 const QRS4_ALSO = { 'zebra.space': ['food'], 'bison.space': ['food'], 'whale.space': ['water'], 'whale.air': ['water', 'space'], 'turtle.air': ['water', 'space'] };
@@ -64582,7 +64616,7 @@ function qrs4HomeMissing(rng) { const a = pick(rng, Object.keys(QRS4_KITS)); con
     wrong: Object.keys(kit).filter((n) => n !== miss).map((n) => [qrs4T(`thing.${kit[n]}`), N(n), `${is(n)} its ${n}, and this ${a} has ${n} already.`]) }); }
 // Can this one find what it needs there? The right place half the time, asked two ways.
 function qrs4HomeYes(rng) { const a = pick(rng, Object.keys(QRS4_LIVES)); const right = rng() < 0.5; const p = right ? QRS4_LIVES[a] : pick(rng, Object.keys(QRS4_NOT[a])); const first = rng() < 0.5; const yes = first === right;
-  return qrs4Ask(rng, { prompt: first ? `Can this ${a} find what it needs ${qrs4In(p)}?` : `Is ${qrs4Pl(p)} the wrong place for this ${a}?`, show: `one.${a}+at.${p}`, yes, key: `qrs4 can ${a} ${p}`, across: acrossBanks('yes', ['who', 'where'], [`${a} ${p}`], [`${a} ${QRS4_LIVES[a]}`]), explain: `${yes ? 'Yes' : 'No'}. ${right ? `The ${a} ${QRS4_GETS[a]}.` : `${qrs4Cap(qrs4Pl(p))} ${QRS4_NOT[a][p]}.`}`,
+  return qrs4Ask(rng, { prompt: first ? `Can this ${a} find what it needs ${qrs4In(p)}?` : `Is ${qrs4Pl(p)} the wrong place for this ${a}?`, show: `one.${a}+at.${p}`, yes, key: `qrs4 can ${a} ${p}`, across: acrossBanks('yes', ['who', 'where'], [`${a} ${p}`], [`${a} ${QRS4_LIVES[a]}`]), explain: `${yes ? 'Yes' : 'No'}. ${right ? `The ${a} ${QRS4_GETS[a]}.` : `${capFirst(qrs4Pl(p))} ${QRS4_NOT[a][p]}.`}`,
     why: `would mean ${first ? `it ${right ? 'cannot find' : 'finds'} what it needs` : `this is ${right ? 'the wrong' : 'a good'} place`}, but ${right ? `the ${a} lives well here` : `${qrs4Pl(p)} ${QRS4_NOT[a][p]}`}.` }); }
 
 // Who changed this place? What each living thing made, what it is for, and what each one is known for. A wrong choice that could really have
@@ -64592,7 +64626,7 @@ const QRS4_KNOWN = { beaver: 'builds dams with sticks, and this is not a dam.', 
 const QRS4_DID = { dam: 'a beaver built this dam', nest: 'a bird built this nest', web: 'a spider spun this web', burrow: 'a rabbit dug this burrow', nuts: 'a squirrel hid these nuts', crack: 'the roots of a tree cracked this sidewalk', garden: 'people planted this garden', house: 'people built this house', puddle: 'the rain made this puddle', branch: 'the wind broke this branch', snow: 'this snow fell from the clouds' };
 const QRS4_LIVING = Object.keys(QRS4_MADE_BY).filter((k) => QRS4_LISTS.one[QRS4_MADE_BY[k].by]);
 function qrs4ChangeWho(rng) { const k = qrs4Weighed(rng, QRS4_LIVING, (x) => (x === 'garden' || x === 'house' ? 0.6 : 1)); const r = QRS4_MADE_BY[k]; const foils = qrs4Some(rng, Object.keys(QRS4_KNOWN).filter((a) => a !== r.by && !r.not.includes(a)), 2);
-  return qrs4Ask(rng, { story: 'Somebody changed this place.', prompt: 'Who did it?', show: `made.${k}`, answer: qrs4T(`one.${r.by}`), key: `qrs4 who ${k}`, across: acrossBanks('who', ['yes'], [k]), explain: `${qrs4Cap(QRS4_DID[k])}.`, wrong: foils.map((a) => [qrs4T(`one.${a}`), a === 'people' ? 'People' : `The ${a}`, QRS4_KNOWN[a]]) }); }
+  return qrs4Ask(rng, { story: 'Somebody changed this place.', prompt: 'Who did it?', show: `made.${k}`, answer: qrs4T(`one.${r.by}`), key: `qrs4 who ${k}`, across: acrossBanks('who', ['yes'], [k]), explain: `${capFirst(QRS4_DID[k])}.`, wrong: foils.map((a) => [qrs4T(`one.${a}`), a === 'people' ? 'People' : `The ${a}`, QRS4_KNOWN[a]]) }); }
 // What does the change give the one who made it? The beaver's dam holds water as well, so Water is never offered beside it.
 const QRS4_GIVES = [
   { k: 'dam', ask: 'What does the dam give the beaver?', a: 'A safe place', say: 'The dam makes a deep pond, and the beaver is safe in deep water.', not: { Food: 'comes from trees, since a beaver eats bark, and this is a dam.' }, w: 1 },
@@ -64616,12 +64650,12 @@ function qrs4ChangeHelp(rng) { const k = pick(rng, Object.keys(QRS4_MEND)); cons
   return qrs4Ask(rng, { story: 'People changed this place, and it needs our help.', prompt: rng() < 0.5 ? 'Which plan helps this place?' : 'What can people do to help here?', show: `hurt.${k}`, answer: qrs4T(`help.${r.ans}`), key: `qrs4 help ${k}`, explain: r.good, wrong: foils.map((x) => [qrs4T(`help.${x}`), qrs4The(`help.${x}`), QRS4_MEND_FOR[x]]) }); }
 // Did a living thing do this, or did the weather? Each picture asked both ways, half of them the weather's.
 function qrs4ChangeYes(rng) { const living = rng() < 0.5; const k = pick(rng, living ? QRS4_LIVING : ['puddle', 'branch', 'snow']); const first = rng() < 0.5; const yes = first === living;
-  return qrs4Ask(rng, { prompt: first ? 'Did a living thing do this?' : 'Did the weather do this?', show: `made.${k}`, yes, key: `qrs4 did ${k}`, across: acrossBanks('yes', living ? ['who'] : [], [k]), explain: `${yes ? 'Yes' : 'No'}. ${qrs4Cap(QRS4_DID[k])}.`, why: `would mean ${first ? `${yes ? 'no' : 'a'} living thing did this` : `the weather ${yes ? 'did not do this' : 'did this'}`}, but ${QRS4_DID[k]}.` }); }
+  return qrs4Ask(rng, { prompt: first ? 'Did a living thing do this?' : 'Did the weather do this?', show: `made.${k}`, yes, key: `qrs4 did ${k}`, across: acrossBanks('yes', living ? ['who'] : [], [k]), explain: `${yes ? 'Yes' : 'No'}. ${capFirst(QRS4_DID[k])}.`, why: `would mean ${first ? `${yes ? 'no' : 'a'} living thing did this` : `the weather ${yes ? 'did not do this' : 'did this'}`}, but ${QRS4_DID[k]}.` }); }
 
 // Get ready for the weather. What will the weather be tomorrow? The forecast's own three days are the choices, so only the right box tells.
 const QRS4_WHEN = [['today', 'What is the weather today?', 'one dot'], ['tomorrow', 'What will the weather be tomorrow?', 'two dots'], ['the day after tomorrow', 'What will the weather be the day after tomorrow?', 'three dots']];
 function qrs4CastRead(rng) { const days = qrs4Some(rng, ['sun', 'rain', 'wind', 'snow', 'storm'], 3); const i = qrs4Weighed(rng, [0, 1, 2], (x) => (x ? 2 : 1)); const [when, ask, dots] = QRS4_WHEN[i];
-  return qrs4Ask(rng, { story: 'This is the forecast.', prompt: ask, show: `cast.${days.join('.')}`, answer: qrs4T(`day.${days[i]}`), key: `qrs4 cast ${when} ${days[i]}`, explain: `Find ${dots}. The forecast says ${QRS4_LISTS.day[days[i]]} ${when}.`, wrong: days.map((d, j) => [d, j]).filter(([, j]) => j !== i).map(([d, j]) => [qrs4T(`day.${d}`), qrs4Cap(QRS4_LISTS.day[d]), `has ${QRS4_WHEN[j][2]}, so it is the weather ${j === 0 ? 'today' : j === 1 ? 'for the next day' : 'two days from now'}.`]) }); }
+  return qrs4Ask(rng, { story: 'This is the forecast.', prompt: ask, show: `cast.${days.join('.')}`, answer: qrs4T(`day.${days[i]}`), key: `qrs4 cast ${when} ${days[i]}`, explain: `Find ${dots}. The forecast says ${QRS4_LISTS.day[days[i]]} ${when}.`, wrong: days.map((d, j) => [d, j]).filter(([, j]) => j !== i).map(([d, j]) => [qrs4T(`day.${d}`), capFirst(QRS4_LISTS.day[d]), `has ${QRS4_WHEN[j][2]}, so it is the weather ${j === 0 ? 'today' : j === 1 ? 'for the next day' : 'two days from now'}.`]) }); }
 // What gets them ready? Only a thing that would be no help at all stands beside the right one.
 const QRS4_PACK = { rain: { ans: 'boots', foils: ['flashlight', 'bottle'], says: ['Rain is coming tomorrow, and Benedict walks to school.', 'The forecast says rain, and there will be puddles.'], good: 'Rain boots keep his feet dry.' }, wind: { ans: 'toys', foils: ['bottle', 'boots'], says: ['Strong wind is coming, and the toys are outside.', 'The forecast says wind, and the yard is full of toys.'], good: 'Inside, the toys cannot blow away.' },
   snow: { ans: 'coat', foils: ['bottle', 'toys'], says: ['Snow is coming tomorrow, and it will be cold.', 'The forecast says snow and a very cold day.'], good: 'A warm coat keeps him warm in the cold.' }, hot: { ans: 'bottle', foils: ['flashlight', 'coat', 'boots'], says: ['A very hot day is coming tomorrow.', 'The forecast says sun, and it will be very hot.'], good: 'On a hot day we drink lots of water.' }, storm: { ans: 'flashlight', foils: ['coat', 'boots'], says: ['A thunderstorm is coming tonight, and the lights may go out.', 'The forecast says a storm, and it may turn the lights out.'], good: 'With a flashlight we can see when the lights go out.' } };
@@ -64637,13 +64671,13 @@ function qrs4CastAct(rng) { const k = pick(rng, Object.keys(QRS4_SAFELY)); const
 // Which question can it answer? A forecast tells about days to come, a look out the window about now, and yesterday's chart about a day
 // that is over. The three questions are about one kind of weather, so only the when tells.
 const QRS4_QUESTIONS = { rain: ['Will it rain tomorrow?', 'Is it raining now?', 'Did it rain yesterday?'], snow: ['Will it snow tomorrow?', 'Is it snowing now?', 'Did it snow yesterday?'], wind: ['Will it be windy tomorrow?', 'Is it windy now?', 'Was it windy yesterday?'], storm: ['Will a storm come tomorrow?', 'Is a storm here now?', 'Did a storm come yesterday?'] };
-const QRS4_TELLS = [['the forecast', 'cast.sun.rain.wind', 'A forecast tells about days to come.', 'a forecast'], ['a look out the window', 'look.window', 'Out the window we see the weather that is here now.', 'a window'], ['the chart of past days', 'look.chart', 'The chart shows the weather on days that are over.', 'this chart']]; const QRS4_ABOUT = ['a day still to come', 'this very minute', 'a day that is over'];
+const QRS4_TELLS = [['the forecast', 'cast.sun.rain.wind', 'A forecast tells what weather is coming. Only a look outside shows this very minute.', 'a forecast'], ['a look out the window', 'look.window', 'Out the window we see the weather that is here now.', 'a window'], ['the chart of past days', 'look.chart', 'The chart shows the weather on days that are over.', 'this chart']]; const QRS4_ABOUT = ['a day still to come', 'this very minute', 'a day that is over'];
 function qrs4CastAsk(rng) { const w = pick(rng, Object.keys(QRS4_QUESTIONS)); const i = randInt(rng, 0, 2); const qs = QRS4_QUESTIONS[w]; const [what, show, good, short] = QRS4_TELLS[i];
   return qrs4Ask(rng, { prompt: `Which question can ${what} answer?`, show, answer: qs[i], key: `qrs4 asks ${w} ${i}`, explain: `${qs[i]} ${good}`, wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [qs[j], 'This question', `asks about ${QRS4_ABOUT[j]}, and ${short} is not for that.`]) }); }
 // Is this a safe place when we hear thunder? A building or a closed car is, and a tree, water, an open field or a slide is not.
 export const QRS4_THUNDER = { house: ['house', true, 'its walls and roof keep us safe'], school: ['school', true, 'its walls and roof keep us safe'], car: ['car', true, 'its hard roof and shut windows keep us safe'], bus: ['bus', true, 'its hard roof and shut windows keep us safe'], tree: ['tree', false, 'lightning can hit a tall tree'], pool: ['pool', false, 'lightning can hit water'], field: ['open field', false, 'nothing keeps lightning away in an open field'], slide: ['slide', false, 'nothing keeps lightning away on a slide'] };
 function qrs4CastSafe(rng) { const good = rng() < 0.5; const k = pick(rng, Object.keys(QRS4_THUNDER).filter((x) => QRS4_THUNDER[x][1] === good)); const why = QRS4_THUNDER[k][2]; const first = rng() < 0.5; const yes = first === good;
-  return qrs4Ask(rng, { story: 'Benedict hears thunder.', prompt: first ? 'Is this a safe place?' : 'Should he leave this place?', show: `safe.${k}`, yes, key: `qrs4 thunder ${k}`, explain: `${yes ? 'Yes' : 'No'}. ${good ? `This is a ${QRS4_THUNDER[k][0]}, and ${why}` : qrs4Cap(why)}.`, why: `would mean this place is ${good ? 'not safe' : 'safe'}, but ${why}.` }); }
+  return qrs4Ask(rng, { story: 'Benedict hears thunder.', prompt: first ? 'Is this a safe place?' : 'Should he leave this place?', show: `safe.${k}`, yes, key: `qrs4 thunder ${k}`, explain: `${yes ? 'Yes' : 'No'}. ${good ? `This is a ${QRS4_THUNDER[k][0]}, and ${why}` : capFirst(why)}.`, why: `would mean this place is ${good ? 'not safe' : 'safe'}, but ${why}.` }); }
 Object.assign(GENERATORS, {
   'sk-push-how': (rng) => qrs4PushHow(rng), 'sk-push-way': (rng) => qrs4PushWay(rng), 'sk-push-fair': (rng) => qrs4PushFair(rng), 'sk-push-worked': (rng) => qrs4PushWorked(rng), 'sk-push-next': (rng) => qrs4PushNext(rng),
   'sk-shade-roof': (rng) => qrs4ShadeRoof(rng), 'sk-shade-where': (rng) => qrs4ShadeWhere(rng), 'sk-shade-ice': (rng) => qrs4ShadeIce(rng), 'sk-shade-fix': (rng) => qrs4ShadeFix(rng), 'sk-shade-plan': (rng) => qrs4ShadePlan(rng),
@@ -80237,7 +80271,7 @@ export const EXPERIMENTS = {
     { title: 'Shadow puppets', ask: 'What makes a shadow?', do: 'A flashlight, a wall, your hands.', see: 'Something in the way of the light makes a shadow.' },
     { title: 'Sorting by color', ask: 'Which pile does it go in?', do: 'A bowl of big colored blocks, sorted into piles by color.', see: 'Things can be grouped by what they look like.' },
     { title: 'Fizzing colors', ask: 'What happens when they meet?', do: 'With a grown-up right beside you, drip colored vinegar onto baking soda on a tray with a plastic dropper. Keep your hands away from your eyes, and wash them when you finish.', see: 'It fizzes. Two things met and made a gas.' },
-    { title: 'Bird watching', ask: 'Who lives outside?', do: 'Sit quietly with a grown-up by a closed window, or outside together, for five minutes. Count what moves.', see: 'Living things are everywhere when you are still enough to notice.' },
+    { title: 'Bird watching', ask: 'Who lives outside?', do: 'Sit quietly with a grown-up by a closed window, or outside together, for five minutes. Count every bird, bug and squirrel.', see: 'Living things are everywhere when you are still enough to notice.' },
     { title: "Shadow tag", ask: "Can you catch your shadow?", do: "Go outside with a grown-up on a sunny day, in a yard or a park away from the street. Try to step on your own shadow, then a friend's.", see: "A shadow moves when you move and stretches when the sun is low." },
     { title: "Bubble breath", ask: "What is inside a bubble?", do: "Dip a wand in soapy water and blow slowly, then fast. Blow out, never sip.", see: "Air. Slow breath makes big bubbles; fast breath makes many small ones." },
     { title: "Magnet hunt", ask: "What will the magnet stick to?", do: "Carry a big fridge magnet around the room. Try a spoon, a door, a book and a soup can.", see: "It sticks to some metal things and nothing else." },
@@ -80290,7 +80324,7 @@ export const EXPERIMENTS = {
     { title: "Ice fishing", ask: "Can you lift an ice cube with a string?", do: "A string laid on an ice cube in water. Sprinkle salt on it. Wait a minute.", see: "The salt melts and refreezes the ice around the string. Lift." },
     { title: "Flashlight day and night", tell: "Grab a ball for the Earth and a flashlight for the sun, then turn off the room lights. Shine the flashlight at the ball and turn the ball slowly. Watch how one side is always lit and the other side is always dark, and how a spot on the ball goes from day to night and back just by turning. That's all a day is: the Earth spinning past the sun.", ask: "Why is it dark at night?", do: "A ball for the Earth, a flashlight for the sun. Turn the ball slowly.", see: "One side is lit and one is dark; turning is what changes them.", moduleId: "day-and-night" },
     { title: "Weather window", tell: "Pick one window and look out of it every morning for a week, then draw what the sky is doing in a little box each day. By Friday you'll have a row of drawings, and no two are quite the same. Sun, cloud, rain, wind: the weather changes, and your drawings prove it.", ask: "What is the weather doing?", do: "Look out the same window every morning for a week and draw it.", see: "Sun, cloud, rain, wind: the weather changes and the drawings show it.", moduleId: "kinds-of-weather" },
-    { title: "Alive or not", tell: "Put a plant, a rock, a toy and a snail on a tray with a damp paper towel, and watch for a while. The snail creeps about, but the plant is slow, so check it again in a few days. It grows and leans toward the window, while the rock and the toy never change. Living things grow and need food or water, even when they are slow and still. Wash your hands after you touch the snail.", ask: "Which things are alive?", do: "Put a plant, a rock, a toy and a snail on a tray. Watch the snail for a while, and check the plant again in a few days.", see: "The snail moves and the plant grows. The rock and the toy do nothing.", moduleId: "living-or-not" },
+    { title: "Alive or not", tell: "Put a plant, a rock, a toy and a snail on a tray with a damp paper towel and a piece of lettuce, and watch for a while. Moving does not tell, since a toy car moves too, so look for eating and growing. The snail may nibble the lettuce, but the plant is slow, so check it again in a few days. It grows and leans toward the window, while the rock and the toy never change. Living things grow and need food or water, even when they are slow and still. Wash your hands after you touch the snail.", ask: "Which things are alive?", do: "Put a plant, a rock, a toy and a snail on a tray, with a piece of lettuce for the snail. Watch the snail for a while, and check the plant again in a few days.", see: "The snail eats and the plant grows. The rock and the toy never do.", moduleId: "living-or-not" },
     { title: "Bean in the cupboard", tell: "Plant two beans in two pots, water them both, and put one on the windowsill and one in a dark cupboard. Check them every day. The windowsill bean grows green and sturdy; the cupboard bean comes up pale and stringy, reaching for light it can't find. Plants need light as well as water, and the cupboard bean will tell you so.", ask: "What does a plant need?", do: "Two bean pots: one on the windowsill, one in a dark cupboard, both watered.", see: "The dark one grows pale and thin. Plants need light as well as water.", moduleId: "what-plants-need" },
     { title: "Two cups", tell: "Ask a grown-up for one cup of warm water and one of ice water, set them side by side, and touch both every ten minutes. The warm one cools and the cold one warms until, after a while, they feel the same. Hot things cool down and cold things warm up until everything matches the room.", ask: "Which cools and which warms?", do: "A cup of warm water and a cup of ice water side by side. Touch both every ten minutes.", see: "Both end up like the room. Hot cools down; cold warms up.", moduleId: "hot-and-cold" },
   ],

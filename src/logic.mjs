@@ -10656,6 +10656,190 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.11 (observe and generate examples of practical uses for rocks, soil, and water).'],
     generators: ['sk-earth-uses', 'sk-tap-earth', 'sk-earth-uses', 'sk-water-uses', 'sk-tap-earth'],
   },
+  {
+    id: 'test-a-push',
+    order: 11,
+    title: 'Test a push',
+    tagline: 'Where a thing stops tells how hard it was pushed',
+    lesson: {
+      // Pass QR (engineer S4): pre-K 4's Push and pull told a hard push from a gentle one and a push from a pull. This one measures the push by
+      // where the thing stops, changes one thing at a time so a test is fair, and looks at whether a plan did what it was meant to do.
+      paragraphs: ['Push a ball gently, and it stops close to you. Push the same ball harder, and it goes farther before it stops. So where a thing stops tells you how hard it was pushed.', 'A push moves a thing away from the hand, and a pull brings it toward the hand. A push from the far side and a pull from the near side can both send a box to the same basket.', 'To find out whether a harder push goes farther, change the push and nothing else. Use the same ball on the same floor each time. That is a fair test. If the push and the floor both change, you cannot tell which one made the difference.', 'A plan can change where a thing goes or how fast it gets there. A block can turn a ball, a tall ramp can speed a truck up, and a big pillow can stop a ball. When a plan does not work, change it and try once more.'],
+      keyIdea: 'A harder push sends a thing farther. A test is fair when you change only one thing, and a plan that does not work can be changed and tried again.',
+      example: { kind: 'nature', show: 'stop.ball.1+stop.ball.4', caption: 'The same ball on the same floor. The harder push sent it farther.' },
+      script: [
+        { say: 'Tobias has a ball, a toy truck and a box, and he wants to find out about pushes. He starts each one at the red line.', show: { kind: 'nature', show: 'stop.ball.0+stop.truck.0+stop.box.0' } },
+        { say: 'First he gives the ball a gentle push. It stops close to the line.', show: { kind: 'nature', show: 'stop.ball.1' } },
+        { say: 'Now he pushes the same ball harder, and it goes farther before it stops. Where a thing stops tells us how hard it was pushed.', show: { kind: 'nature', show: 'stop.ball.1+stop.ball.4' } },
+        { say: 'Tobias pushed the box three times. Which box got the hardest push? This last one, because it stopped farthest from the line. Which box got the gentlest push? The one in the middle, since it stopped closest.', show: { kind: 'nature', show: 'stop.box.3+stop.box.1+stop.box.5' } },
+        { say: 'Look at the first truck. Which truck got a harder push than this one? The last truck, because it went farther from the line. Which truck got a gentler push than this one? The middle truck did.', show: { kind: 'nature', show: 'stop.truck.3+stop.truck.2+stop.truck.5' } },
+        { say: 'Tobias wants the box in the basket. Which one sends the box to the basket? A push from the far side does, since a push moves a box away from the hand.', show: { kind: 'nature', show: 'goal.box.r+way.box.l' } },
+        { say: 'A pull works too. It brings the box toward the hand, so he pulls from the side where the basket is.', show: { kind: 'nature', show: 'goal.box.r+tug.box.r' } },
+        { say: 'Does a harder push make a thing go farther? Tobias makes a fair test. He changes the push and nothing else, so it is the same ball on the same floor both times.', show: { kind: 'nature', show: 'fair.gbf.hbf' } },
+        { say: 'This test is not fair. He changed the push, and he changed the floor to a rug as well, so he cannot tell which one did it.', show: { kind: 'nature', show: 'fair.gbf.hbr' } },
+        { say: 'Tobias wonders if a rug slows a ball down. Which test is fair now? This one is, because only the floor changes.', show: { kind: 'nature', show: 'fair.hbf.hbr' } },
+        { say: 'Does the ball go farther than the truck? For that test, the thing he pushes changes. The push and the floor stay the same.', show: { kind: 'nature', show: 'fair.hbf.htf' } },
+        { say: 'Tobias has a plan. He sets a block on the floor to turn the ball into the basket. Did his plan work? No, the ball turned, but it missed. Then he moves the block, and the ball goes in.', show: { kind: 'nature', show: 'plan.turn.no+plan.turn.yes' } },
+        { say: 'Next he builds a ramp to send the truck to the flag. The low ramp is too slow, and the truck stops too soon. Does he need to change his plan? Yes. A taller ramp makes the truck go faster, and it gets there.', show: { kind: 'nature', show: 'plan.ramp.no+plan.ramp.yes' } },
+        { say: 'A pillow can stop a ball. The ball rolls right over this small pillow, but the big pillow stops it, and the flowers are safe.', show: { kind: 'nature', show: 'plan.stop.no+plan.stop.yes' } },
+        { say: 'Now Tobias wants the ball to stop in the blue circle. What push should he try next? The ball stopped too soon, so he tries a harder push.', show: { kind: 'nature', show: 'aim.r3.r1' } },
+        { say: 'Here the ball went past the circle, so he tries a gentler push. And here the circle is on the other side of the line, so he tries a push the other way.', show: { kind: 'nature', show: 'aim.r1.r3+aim.l2.r2' } },
+        { say: 'Now you try, with your grown-up. Roll a ball gently on the floor, and then roll it harder. Where does it stop each time? Tell what you changed and what you kept the same.', show: { kind: 'nature', show: 'stop.ball.2+stop.ball.5' } },
+      ],
+      pictures: [{ serial: 'P357', step: 0, alt: 'A boy kneeling on a wood floor behind a strip of red tape, about to push a red ball, a blue toy truck and a cardboard box beside him' }],
+    },
+    sources: ['Aligned with NGSS K-PS2-1 in part (plan and conduct an investigation to compare the effects of different strengths or different directions of pushes and pulls on the motion of an object; this lesson teaches comparing them and what makes a test fair, and leaves out the child planning and conducting an investigation) and K-PS2-2 in part (analyze data to determine if a design solution works as intended to change the speed or direction of an object with a push or a pull; this lesson teaches telling from a picture of what happened whether a plan worked, and leaves out the child gathering data). The 2021 Texas kindergarten science standards name pushes and pulls only for magnets (TEKS K.7), which Magnets teaches.'],
+    generators: ['sk-push-how', 'sk-push-way', 'sk-push-fair', 'sk-push-worked', 'sk-push-next'],
+  },
+  {
+    id: 'make-some-shade',
+    order: 12,
+    title: 'Make some shade',
+    tagline: 'Put something between the sun and the spot, and test it',
+    requires: ['light-and-shadows', 'hot-and-cold'],
+    lesson: {
+      // Pass QR (engineer S4): light-and-shadows tells what blocks light. This one uses it: a roof that blocks light has to stand between the sun
+      // and the spot, ice tells how well it works, and a roof that goes wrong can be mended.
+      paragraphs: ['Shade is a spot where something blocks the light of the sun. Less sunlight falls there, so the ground in the shade stays cooler than the ground in the sun.', 'A blanket, cardboard, a thick towel and an umbrella block the light, so they make good shade. Clear wrap, a net and a fence with gaps let light through.', 'The roof has to be in the right spot, between the sun and the thing you want to shade. When the sun is low, a board stands on the side the sun is on. When the sun is high, the board goes overhead.', 'Test a roof with ice. Put the same ice under each roof and wait the same time. The roof with the most ice left kept the most sun out. If a roof blows, leaks light or sinks, find the trouble first and then mend it.'],
+      keyIdea: 'Shade is made by something that blocks light, standing between the sun and the spot. Test it, find what went wrong, and mend it.',
+      example: { kind: 'nature', show: 'sunny.l.bear+shady.l.l.bear', caption: 'The sun is low on one side, so the board stands on that side.' },
+      script: [
+        { say: 'Nalani plays outside with her toy bear. The sun is high and hot, so she wants to make some shade for the bear.', show: { kind: 'nature', show: 'sunny.o.bear' } },
+        { say: 'Shade is a spot where something blocks the light of the sun. Less sunlight gets in, so the ground there stays cooler.', show: { kind: 'nature', show: 'roof.blanket' } },
+        { say: 'What makes a good roof? A blanket blocks the light. So does cardboard, and so does a thick towel.', show: { kind: 'nature', show: 'stuff.blanket+stuff.card+stuff.towel' } },
+        { say: 'Which one makes good shade? The umbrella does, because it blocks the light. The clear wrap does not, since light comes right through it.', show: { kind: 'nature', show: 'stuff.umbrella+stuff.wrap' } },
+        { say: 'Which one lets light through? The net does, because it is full of holes. A fence has gaps, and light comes through those too.', show: { kind: 'nature', show: 'stuff.net+stuff.fence' } },
+        { say: 'Even a good roof has to be in the right spot. Look where the sun is. It is low, on one side, so the board stands on that side, between the sun and the bear.', show: { kind: 'nature', show: 'sunny.l.bear+shady.l.l.bear' } },
+        { say: 'Here the sun is low on the other side. Which board makes shade for the ice? The board on the other side does.', show: { kind: 'nature', show: 'sunny.r.ice+shady.r.r.ice' } },
+        { say: 'Now the sun is high above the lunch. A board beside it would not help, so this board goes up over the lunch, like a roof.', show: { kind: 'nature', show: 'sunny.o.lunch+shady.o.o.lunch' } },
+        { say: 'Nalani draws a plan before she builds. Will the bear be in the shade? Yes, because the board is between the sun and the bear.', show: { kind: 'nature', show: 'draw.r.r.bear' } },
+        { say: 'Look at this plan. Will the sun shine on the flower? Yes, it will. The board is on the wrong side, and a plan on paper is easy to change.', show: { kind: 'nature', show: 'draw.l.r.flower' } },
+        { say: 'Which roof is best? Nalani tests them with ice. She puts the same ice under each roof, and she waits.', show: { kind: 'nature', show: 'left.red.big+left.blue.big+left.yellow.big' } },
+        { say: 'Sunlight melts the ice. Which roof made the best shade? The yellow roof, because it has the most ice left. Which roof let the most light through? The blue one, with just a little ice left.', show: { kind: 'nature', show: 'left.red.mid+left.blue.small+left.yellow.big' } },
+        { say: 'Now look at just the red roof. Which roof made better shade than this one? The yellow roof, since it has more ice left at the end. Which roof let more light through than this one? The blue roof.', show: { kind: 'nature', show: 'left.red.mid+left.blue.small+left.yellow.big' } },
+        { say: 'Sometimes a roof goes wrong, and here the wind lifts the blanket. What will help here? Clips will, because they hold the blanket tight on the poles.', show: { kind: 'nature', show: 'prob.wind+fix.clip' } },
+        { say: 'This blanket has a hole, and the sun shines in. A patch covers the hole.', show: { kind: 'nature', show: 'prob.hole+fix.patch' } },
+        { say: 'Here the blanket hangs too low, right on the bear. A tall pole in the middle holds it up.', show: { kind: 'nature', show: 'prob.sag+fix.pole' } },
+        { say: 'Shade does not stay in one spot all day. The shade has moved, and now the sun shines on the bear, so Nalani moves the bear into the shade.', show: { kind: 'nature', show: 'prob.moved+fix.move' } },
+        { say: 'Now you try, with your grown-up. Put a blanket over two chairs in the sun, and wait. Let your grown-up feel the ground first. Then you feel it, in the sun and in the shade. Which is cooler? Never look right at the sun.', show: { kind: 'nature', show: 'roof.blanket' } },
+      ],
+      pictures: [{ serial: 'P358', step: 0, alt: 'A girl in a sunny yard looking at her toy bear on the grass, a folded blanket and four wooden poles beside her' }],
+    },
+    sources: ['Aligned with NGSS K-PS3-2 in part (use tools and materials to design and build a structure that will reduce the warming effect of sunlight on an area; this lesson teaches which materials block sunlight, where a structure has to stand, and how to test and mend one, and leaves out the child building one, which the last line asks for with a grown-up).'],
+    generators: ['sk-shade-roof', 'sk-shade-where', 'sk-shade-ice', 'sk-shade-fix', 'sk-shade-plan'],
+  },
+  {
+    id: 'a-place-to-live',
+    order: 13,
+    title: 'The right place to live',
+    tagline: 'Air, water, food, space and shelter, all in one place',
+    requires: ['living-or-not'],
+    lesson: {
+      // Pass QR (engineer S4): TEKS K.12B whole but for the child's own watching, and NGSS K-ESS3-1. living-or-not says what living things need.
+      // This one names all five needs and matches each living thing to the place that has them.
+      paragraphs: ['An animal needs five things from the place it lives: air, water, food, space and shelter. Shelter is a safe, dry spot to rest. Space is room to live and move. Even a whale needs air, and it comes up to the top of the water to breathe.', 'Different places give different things. A duck and a frog find what they need at a pond. An octopus and a whale need the salty ocean, and a squirrel and a bear find food and shelter in a forest.', 'A desert is dry, so it suits a lizard and a cactus. A grassland has miles of grass, so it feeds zebras in Africa and bison in North America.', 'A place is a good home only when nothing is missing. If a bear has air, water, food and space, it still needs shelter.'],
+      keyIdea: 'Animals need air, water, food, space and shelter. Each kind lives in a place that has all five.',
+      example: { kind: 'nature', show: 'one.octopus+at.ocean', caption: 'The octopus finds salty water, food and shelter in the ocean.' },
+      script: [
+        { say: 'Hakeem has a book about places where animals live. This is a forest, this is a desert, and this is the ocean. What makes a place a good home?', show: { kind: 'nature', show: 'at.forest+at.desert+at.ocean' } },
+        { say: 'A home has to give an animal what it needs. Every animal needs water. The bear drinks, the rabbit drinks, and the bird drinks too.', show: { kind: 'nature', show: 'uses.bear.water+uses.rabbit.water+uses.bird.water' } },
+        { say: 'Every animal needs food. The squirrel eats a nut, the rabbit eats grass, and the bird eats a worm.', show: { kind: 'nature', show: 'uses.squirrel.food+uses.rabbit.food+uses.bird.food' } },
+        { say: 'Shelter is a safe, dry spot to rest. A bear sleeps in a den. A squirrel has a hole in a tree, and a rabbit has a burrow under the ground.', show: { kind: 'nature', show: 'uses.bear.shelter+uses.squirrel.shelter+uses.rabbit.shelter' } },
+        { say: 'Space is room to live and move. Zebras and bison need lots of space to find grass, and a whale needs lots of ocean.', show: { kind: 'nature', show: 'uses.zebra.space+uses.bison.space+uses.whale.space' } },
+        { say: 'Which need does this picture show? Air. A whale and a sea turtle live in the water, but they come up to the top to breathe air.', show: { kind: 'nature', show: 'uses.whale.air+uses.turtle.air' } },
+        { say: 'This is a pond. Which one finds what it needs here? The duck does, and so does the frog, which has to keep its skin wet.', show: { kind: 'nature', show: 'at.pond+one.duck+one.frog' } },
+        { say: 'The ocean is deep and salty. An octopus and a whale find what they need here.', show: { kind: 'nature', show: 'at.ocean+one.octopus+one.whale' } },
+        { say: 'In the forest, a squirrel finds nuts and a hole in a tree. A bear finds berries and a den.', show: { kind: 'nature', show: 'at.forest+one.squirrel+one.bear' } },
+        { say: 'A desert gets very little rain. This lizard likes warm, dry ground. Plants need the right place too, and a cactus can hold water inside.', show: { kind: 'nature', show: 'at.desert+one.lizard+one.cactus' } },
+        { say: 'A grassland has grass to eat and lots of room to run. Zebras live in grasslands in Africa, and bison live in grasslands in North America.', show: { kind: 'nature', show: 'at.grass+one.zebra+one.bison' } },
+        { say: 'Where does the octopus find what it needs? In the ocean, because an octopus needs salty water.', show: { kind: 'nature', show: 'one.octopus+at.ocean' } },
+        { say: 'Can this whale find what it needs at the pond? No, because a pond is much too small for a whale.', show: { kind: 'nature', show: 'one.whale+at.pond' } },
+        { say: 'Is the ocean the wrong place for this zebra? Yes, it is. The ocean has no grass to eat.', show: { kind: 'nature', show: 'one.zebra+at.ocean' } },
+        { say: 'A home needs all five: air, water, food, space and shelter. This bear has a stream for water and berries for food. What does it still need? Shelter, so it needs a den.', show: { kind: 'nature', show: 'thing.stream+thing.berries+thing.den' } },
+        { say: 'This squirrel eats nuts, and the hole in the tree is its shelter.', show: { kind: 'nature', show: 'one.squirrel+thing.nuts+thing.hole' } },
+        { say: 'This rabbit eats grass, and its shelter is a burrow. Now it needs water, and a stream has that.', show: { kind: 'nature', show: 'one.rabbit+thing.greens+thing.burrow' } },
+        { say: 'Now you try, with your grown-up. Look out a window for a bird or a squirrel. What is it doing? See if you can tell where it eats, where it drinks and where it is safe.', show: { kind: 'nature', show: 'uses.bird.food+uses.squirrel.food' } },
+      ],
+      pictures: [{ serial: 'P359', step: 0, alt: 'A boy lying on a rug with a big picture book open to a painting of a forest beside a stream' }],
+    },
+    sources: ['Aligned with Texas TEKS K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches all five by name and by picture, and leaves out observing real animals, which the last line asks for with a grown-up) and NGSS K-ESS3-1 in part (use a model to represent the relationship between the needs of different plants or animals (including humans) and the places they live; this lesson teaches the relationship with animals and a cactus, and leaves out humans and the child making a model).'],
+    generators: ['sk-home-who', 'sk-home-where', 'sk-home-need', 'sk-home-missing', 'sk-home-yesno'],
+  },
+  {
+    id: 'who-changed-this-place',
+    order: 14,
+    title: 'Who changed this place?',
+    tagline: 'Living things change a place, and they leave clues',
+    requires: ['a-place-to-live'],
+    lesson: {
+      // Pass QR (engineer S4): pre-K's Care for the outdoors and Use it again said how to care for a place. This one says why animals, plants and
+      // people change a place, tells who did it from a clue, and matches a plan to the trouble it mends.
+      paragraphs: ['Living things change a place to get what they need. A beaver builds a dam that makes deep, safe water. A bird builds a nest, a spider spins a web to catch food, and the roots of a tree can crack a sidewalk as they reach for water.', 'Weather changes places too. Rain makes a puddle, wind breaks a branch, and snow falls on the ground. A puddle is not alive and does not need anything.', 'A clue can prove who was here. A stump with tooth marks shows a beaver cut the tree, and long, thin toe tracks show a bird walked by.', 'People change places more than any animal does. Some changes hurt a place, so we choose a plan that fits the trouble: trash in the can, walking instead of driving, feet on the path, a new tree, and the hose turned off.'],
+      keyIdea: 'Animals, plants and people change a place to get what they need. A clue tells who did it, and people can choose a change that helps.',
+      example: { kind: 'nature', show: 'one.beaver+made.dam', caption: 'A beaver built this dam from sticks and mud.' },
+      script: [
+        { say: 'Lucinda is walking by the stream with her uncle. Somebody changed this place with a pile of sticks and mud, and now there is a dam. Who did it?', show: { kind: 'nature', show: 'made.dam' } },
+        { say: 'A beaver did it. A beaver cuts down trees with its teeth and builds a dam from the wood. What does the dam give the beaver? A safe place, because the water behind it gets deep.', show: { kind: 'nature', show: 'one.beaver+made.dam' } },
+        { say: 'A bird built this nest. What does the nest give the bird? A safe place for its eggs, up high in a tree.', show: { kind: 'nature', show: 'one.bird+made.nest' } },
+        { say: 'A spider spun this web, and bugs stick to it. What does the web give the spider? Food, because it eats the bugs.', show: { kind: 'nature', show: 'one.spider+made.web' } },
+        { say: 'This rabbit dug a burrow in the hill, where it can hide and sleep. That is a safe place too.', show: { kind: 'nature', show: 'one.rabbit+made.burrow' } },
+        { say: 'A squirrel hid these nuts in the ground. What do the nuts give the squirrel? Food for the winter. It forgets where some of them are, and then a new tree may grow.', show: { kind: 'nature', show: 'one.squirrel+made.nuts' } },
+        { say: 'Plants change places too. Did a living thing do this? Yes, a tree cracked this sidewalk with its roots as it grew. What do the roots give the tree? Water, which they take in from the soil.', show: { kind: 'nature', show: 'one.tree+made.crack' } },
+        { say: 'People change places more than any animal does. We build a house to be safe, and we plant a garden for food.', show: { kind: 'nature', show: 'one.people+made.house+made.garden' } },
+        { say: 'Did the weather do this? Yes, it did. Rain made the puddle, wind broke the branch, and the snow fell from the clouds.', show: { kind: 'nature', show: 'made.puddle+made.branch+made.snow' } },
+        { say: 'How can we be sure who was here? We look for a clue. Lucinda says a beaver came by, and she has to show it. Which clue shows she is right? This stump, because it has tooth marks all around it.', show: { kind: 'nature', show: 'clue.stump' } },
+        { say: 'These tracks have long, thin toes, so a bird walked by. Somebody bit these nut shells open, and that was a squirrel.', show: { kind: 'nature', show: 'clue.tracks+clue.shells' } },
+        { say: 'Shoe prints mean a person came by. And a web is a clue that a spider was here.', show: { kind: 'nature', show: 'clue.prints+clue.web' } },
+        { say: 'Some changes hurt a place, and people left trash in this pond. Which plan helps this place? Putting the trash in the trash can does, so the ducks and the fish stay safe.', show: { kind: 'nature', show: 'hurt.trash+help.bin' } },
+        { say: 'Smoke from cars makes the air dirty. When we go somewhere close, we can walk, and walking makes no smoke.', show: { kind: 'nature', show: 'hurt.smoke+help.walk' } },
+        { say: 'Somebody stepped on these flowers. What can people do to help here? Stay on the path.', show: { kind: 'nature', show: 'hurt.flowers+help.path' } },
+        { say: 'People cut these trees down for wood, and the birds lost their homes. We can plant new trees.', show: { kind: 'nature', show: 'hurt.trees+help.plant' } },
+        { say: 'This hose was left running, and clean water is going to waste. We turn it off.', show: { kind: 'nature', show: 'hurt.hose+help.off' } },
+        { say: 'Now you try, with your grown-up. Walk outside and find one thing that somebody changed. Who did it, and how do you know? Look closely, and leave every nest and every web right where it is.', show: { kind: 'nature', show: 'made.nest+made.web' } },
+      ],
+      pictures: [{ serial: 'P360', step: 0, alt: 'A girl and her uncle on a stream bank, looking at a beaver dam of sticks and mud across the water' }],
+    },
+    sources: ['Aligned with NGSS K-ESS2-2 in part (construct an argument supported by evidence for how plants and animals (including humans) can change the environment to meet their needs; this lesson teaches the changes, what each is for, and the clue that shows who made one, and leaves out the child making the argument) and K-ESS3-3 in part (communicate solutions that will reduce the impact of humans on the land, water, air, and/or other living things in the local environment; this lesson teaches a solution for each of the four, and leaves out the child communicating one).'],
+    generators: ['sk-change-who', 'sk-change-why', 'sk-change-clue', 'sk-change-help', 'sk-change-yesno'],
+  },
+  {
+    id: 'get-ready-for-weather',
+    order: 15,
+    title: 'Get ready for the weather',
+    tagline: 'A forecast tells what is coming, so we can get ready',
+    requires: ['kinds-of-weather'],
+    lesson: {
+      // Pass QR (engineer S4): kinds-of-weather names the weather that is here. This one reads a forecast, asks the question a forecast can answer,
+      // and gives one safe thing to do for each kind of severe weather. The safety lines are the National Weather Service's: go inside when you
+      // hear thunder and stay in for thirty minutes after the last of it, a small room low down for a tornado, and never into moving water.
+      paragraphs: ['A forecast tells what weather is coming. In this one, one dot is today, two dots are tomorrow, and three dots are the day after tomorrow. A look out the window tells about the weather now, and a chart tells about days that are over.', 'When we know what is coming, we can get ready. Rain boots are for rain, a warm coat is for snow, and lots of water is for a very hot day. Before a strong wind we bring the toys inside, and before a storm we find a flashlight.', 'Thunder means lightning is close enough to hurt someone. Go inside a house or a school, or get in a car or a bus with its windows shut. Leave the pool, the slide, the open field and the tall tree. Stay in until thirty minutes after the last thunder.', 'Each kind of dangerous weather has its own safe thing to do. For a tornado, go to a small room down low, away from windows. Stay back from water that covers a road. Rest in the shade on a very hot day, and stay warm inside in a snowstorm.'],
+      keyIdea: 'A forecast tells what is coming so we can get ready. When you hear thunder, go inside, and stay with a grown-up.',
+      example: { kind: 'nature', show: 'cast.sun.storm.rain', caption: 'One dot is today, two dots are tomorrow, and three dots are the day after tomorrow.' },
+      script: [
+        { say: 'Benedict and his mom look at the forecast. A forecast tells us what weather is coming, so we can get ready for it.', show: { kind: 'nature', show: 'cast.sun.storm.rain' } },
+        { say: 'Count the dots on the forecast. One dot is today, two dots are tomorrow, and three dots are the day after tomorrow. What is the weather today? Find one dot, and it is a sunny day.', show: { kind: 'nature', show: 'cast.sun.snow.rain+day.sun' } },
+        { say: 'What will the weather be tomorrow? Find two dots on the forecast, and it is a snowy day. What will the weather be the day after tomorrow? Three dots, so that day has rain.', show: { kind: 'nature', show: 'cast.sun.snow.rain+day.snow+day.rain' } },
+        { say: 'Which question can the forecast answer? Will it rain tomorrow? A forecast can tell us that, because it is about days to come.', show: { kind: 'nature', show: 'cast.sun.rain.wind' } },
+        { say: 'Which question can a look out the window answer? Is it raining now? The window shows the weather that is here this very minute.', show: { kind: 'nature', show: 'look.window' } },
+        { say: 'Which question can the chart of past days answer? Did it rain yesterday? That day is over, so we look for it on the chart.', show: { kind: 'nature', show: 'look.chart' } },
+        { say: 'Rain is coming tomorrow, and there will be puddles. What gets them ready? Rain boots do, because they keep feet dry.', show: { kind: 'nature', show: 'day.rain+get.boots' } },
+        { say: 'A strong wind can blow things away. When the forecast says wind, Benedict and his mom bring the toys inside.', show: { kind: 'nature', show: 'day.wind+get.toys' } },
+        { say: 'For a day with snow, we need a warm coat. For a very hot day, we need lots of water.', show: { kind: 'nature', show: 'day.snow+get.coat+get.bottle' } },
+        { say: 'A thunderstorm may turn the lights out, so we find a flashlight before it starts.', show: { kind: 'nature', show: 'day.storm+get.flashlight' } },
+        { say: 'When you hear thunder, lightning is close enough to hurt you, so go inside right away. Is this a safe place? Yes, a house is safe, and so is a school.', show: { kind: 'nature', show: 'safe.house+safe.school' } },
+        { say: 'No house close by? A car or a bus is safe too, with a hard roof and the windows shut.', show: { kind: 'nature', show: 'safe.car+safe.bus' } },
+        { say: 'Lightning can hit a tall tree, so never wait under one. Benedict hears thunder in an open field. Should he leave this place? Yes, because nothing there keeps lightning away.', show: { kind: 'nature', show: 'safe.tree+safe.field' } },
+        { say: 'Get out of a pool, and get off a slide. Go in with a grown-up, and stay in until thirty minutes after the last thunder.', show: { kind: 'nature', show: 'safe.pool+safe.slide' } },
+        { say: 'A tornado is a strong wind that spins. What do they do to stay safe? They go to a small room down low, away from the windows, and a grown-up goes with them.', show: { kind: 'nature', show: 'day.wind+act.low' } },
+        { say: 'Too much rain can cover a road with water. The water moves fast, so we stay back from it, and we never walk in.', show: { kind: 'nature', show: 'day.rain+act.back' } },
+        { say: 'On a very hot day, we rest in the shade and drink water. In a big snowstorm, we stay warm inside.', show: { kind: 'nature', show: 'day.hot+act.shade+act.warm' } },
+        { say: 'Now you try, with your grown-up. Look at a real forecast together. What is coming tomorrow, and what will you get ready?', show: { kind: 'nature', show: 'cast.sun.wind.storm' } },
+      ],
+      pictures: [{ serial: 'P361', step: 0, alt: 'A boy and his mom at a kitchen table, looking at a weather forecast of three small pictures on a tablet' }],
+    },
+    sources: ['Aligned with NGSS K-ESS3-2 in part (ask questions to obtain information about the purpose of weather forecasting to prepare for, and respond to, severe weather; this lesson teaches what a forecast is for, which question it answers and what to do in each kind of severe weather, and leaves out the child asking questions of their own). Safety advice from the National Weather Service, on lightning, tornadoes, floods, heat and winter storms.'],
+    generators: ['sk-cast-read', 'sk-cast-pack', 'sk-cast-act', 'sk-cast-ask', 'sk-cast-safe'],
+  },
 ]; }
 
 function GRADE1_SCIENCE_MODULES() { return [
@@ -60784,6 +60968,263 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
 // On an answer tile these drawings draw at a drawing's size (choiceFace in src/ui.jsx), so their words read at a phone's size too.
 export const DRAWN_WORDS = { word: ['cat'], 'sign~stop': ['STOP'], 'milk~carton': ['MILK'], 'cubby~name': ['Sam'], 'door~open': ['OPEN'], 'box~crayons': ['CRAYONS'], 'note~love': ['I love', 'you'], 'note~dogs': ['I like', 'dogs'] };
 // Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
+// ---- Five new science lessons (pass QR, engineer S4): Test a push, Make some shade, The right place to live, Who changed this place? and
+// Get ready for the weather. In plain terms: each teaches a kindergarten standard no lesson taught. Every picture they show is a token of
+// one kind, nature, read here (qrs4Read) and drawn by QRS4Nature in src/ui.jsx: stop.ball.4 is the ball that stopped at the fourth mark,
+// at.pond a pond, cast.sun.rain.wind a forecast of three days. A lesson line may set two or three side by side (nature:at.pond+one.duck).
+// Every answer and every reason after a wrong tap is worked out from the tables below, never written for one question.
+const QRS4_LISTS = {
+  one: { duck: 'the duck', frog: 'the frog', squirrel: 'the squirrel', bear: 'the bear', lizard: 'the lizard', cactus: 'the cactus', octopus: 'the octopus', whale: 'the whale', zebra: 'the zebra', bison: 'the bison', rabbit: 'the rabbit', bird: 'the bird', beaver: 'the beaver', spider: 'the spider', tree: 'the tree', people: 'people' },
+  at: { pond: 'the pond', forest: 'the forest', desert: 'the desert', ocean: 'the ocean', grass: 'the grassland' },
+  uses: { 'bear.water': 'a bear drinking', 'rabbit.water': 'a rabbit drinking', 'bird.water': 'a bird drinking', 'squirrel.food': 'a squirrel eating a nut', 'rabbit.food': 'a rabbit eating grass', 'bird.food': 'a bird eating a worm', 'bear.shelter': 'a bear asleep in its den', 'squirrel.shelter': 'a squirrel in a hole in a tree', 'rabbit.shelter': 'a rabbit asleep in its burrow', 'zebra.space': 'zebras far apart in the grassland', 'whale.space': 'a whale with lots of ocean around it', 'bison.space': 'bison far apart in the grassland', 'whale.air': 'a whale at the top of the water, breathing', 'turtle.air': 'a sea turtle with its head out of the water' },
+  thing: { den: 'the den', hole: 'the hole in the tree', burrow: 'the burrow', berries: 'the berries', nuts: 'the nuts', greens: 'the grass', stream: 'the stream' },
+  made: { dam: 'the dam', nest: 'the nest', web: 'the web', burrow: 'the burrow', nuts: 'the nuts hidden in the ground', crack: 'the cracked sidewalk', garden: 'the garden', house: 'the house', puddle: 'the puddle', branch: 'the broken branch', snow: 'the snow on the ground' },
+  clue: { stump: 'the stump', tracks: 'the tracks', shells: 'the nut shells', prints: 'the shoe prints', web: 'the web' },
+  hurt: { trash: 'the pond with trash in it', smoke: 'the road with smoke from the cars', flowers: 'the flowers somebody stepped on', trees: 'the place where the trees were cut down', hose: 'the hose left running' },
+  help: { bin: 'putting trash in the trash can', walk: 'walking together', path: 'staying on the path', plant: 'planting a new tree', off: 'turning the water off' },
+  day: { sun: 'a sunny day', rain: 'a rainy day', wind: 'a windy day', snow: 'a snowy day', storm: 'a thunderstorm', hot: 'a very hot day' },
+  get: { toys: 'bringing the toys inside', coat: 'the warm coat', flashlight: 'the flashlight', bottle: 'the bottle of water', boots: 'the rain boots' },
+  look: { window: 'a look out the window', chart: 'the weather chart' },
+  safe: { house: 'the house', school: 'the school', car: 'the car', bus: 'the bus', tree: 'under the tree', pool: 'in the pool', field: 'the open field', slide: 'the slide' },
+  act: { low: 'getting down low in a small room', back: 'staying back from the water', shade: 'resting in the shade', warm: 'staying warm inside' },
+  stuff: { blanket: 'the blanket', card: 'the cardboard', towel: 'the towel', umbrella: 'the umbrella', wrap: 'the clear wrap', net: 'the net', fence: 'the fence' },
+  roof: { blanket: 'the shade under the blanket' },
+  prob: { wind: 'the blanket blowing in the wind', hole: 'the blanket with a hole in it', sag: 'the blanket hanging too low', moved: 'the shade beside the bear' },
+  fix: { clip: 'the clips', patch: 'the patch', pole: 'the tall pole', move: 'moving the bear into the shade' },
+};
+const QRS4_THING = { b: 'ball', t: 'truck', x: 'box' }; const QRS4_SIDE = { l: 'one side', r: 'the other side', u: 'the top', d: 'the bottom' }; const QRS4_FLIP = { l: 'r', r: 'l', u: 'd', d: 'u' };
+const QRS4_SUN = { l: 'low on one side', o: 'high up', r: 'low on the other side' }; const QRS4_YARD = { bear: 'bear', ice: 'ice', lunch: 'lunch', flower: 'flower' }; const QRS4_MARK = ['at the line', 'at the first mark', 'at the second mark', 'at the third mark', 'at the fourth mark', 'at the last mark'];
+const QRS4_LEFT = { big: 'lots of ice left', mid: 'some ice left', small: 'just a little ice left' };
+// Where a pushed thing stops on its box, 0 the red line and 5 the last mark; and where the ball or the circle of an aim is, l3 to r3.
+export const qrs4StopAt = (d) => 12 + 14.5 * d;
+export const qrs4AimAt = (p) => 50 + (p[0] === 'l' ? -1 : 1) * (2 + 12 * Number(p[1]));
+const qrs4Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const qrs4Try1 = (s) => (/^[hg][btx][fr]$/.test(s) ? { push: s[0] === 'h' ? 'hard' : 'gentle', thing: QRS4_THING[s[1]], on: s[2] === 'r' ? 'rug' : 'floor' } : null);
+// What a token says, as plain facts, or null for one that says nothing the screen draws.
+export const qrs4Read = (tok) => { const p = String(tok).split('.'); const [kind] = p; const t = p.slice(1).join('.'); const thing = Object.values(QRS4_THING).includes(p[1]);
+  if (qrs4Has(QRS4_LISTS, kind)) return qrs4Has(QRS4_LISTS[kind], t) ? { kind, t } : null;
+  if (kind === 'stop') return thing && /^[0-5]$/.test(p[2]) && p.length === 3 ? { kind, thing: p[1], d: Number(p[2]) } : null;
+  if (kind === 'way' || kind === 'tug' || kind === 'goal') return thing && qrs4Has(QRS4_SIDE, p[2]) && p.length === 3 ? { kind, thing: p[1], side: p[2] } : null;
+  if (kind === 'fair') { const a = qrs4Try1(p[1]); const b = qrs4Try1(p[2]); return a && b && p.length === 3 ? { kind, a, b } : null; }
+  if (kind === 'plan') return ['turn', 'ramp', 'stop'].includes(p[1]) && ['yes', 'no'].includes(p[2]) && p.length === 3 ? { kind, build: p[1], end: p[2] } : null;
+  if (kind === 'aim') return /^[lr][123]$/.test(p[1]) && /^[lr][123]$/.test(p[2]) && p.length === 3 ? { kind, circle: p[1], ball: p[2] } : null;
+  if (kind === 'sunny') return qrs4Has(QRS4_SUN, p[1]) && qrs4Has(QRS4_YARD, p[2]) && p.length === 3 ? { kind, sun: p[1], thing: p[2] } : null;
+  if (kind === 'board') return qrs4Has(QRS4_SUN, p[1]) && qrs4Has(QRS4_YARD, p[2]) && p.length === 3 ? { kind, at: p[1], thing: p[2] } : null;
+  if (kind === 'draw' || kind === 'shady') return qrs4Has(QRS4_SUN, p[1]) && qrs4Has(QRS4_SUN, p[2]) && qrs4Has(QRS4_YARD, p[3]) && p.length === 4 && (kind === 'draw' || p[1] === p[2]) ? { kind, sun: p[1], at: p[2], thing: p[3] } : null;
+  if (kind === 'left') return ['red', 'blue', 'yellow'].includes(p[1]) && qrs4Has(QRS4_LEFT, p[2]) && p.length === 3 ? { kind, color: p[1], size: p[2] } : null;
+  if (kind === 'cast') return p.length === 4 && p.slice(1).every((d) => qrs4Has(QRS4_LISTS.day, d)) ? { kind, days: p.slice(1) } : null;
+  return null; };
+// A choice or a picture's token when every box of it is one the screen draws, one to three boxes, or null.
+export const qrs4Of = (c) => { const m = /^nature:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qrs4Read) ? m[1] : null; };
+// One box said as the lessons say it (describeChoice, and a screen reader).
+export const qrs4Name = (tok) => { const f = qrs4Read(tok); if (!f) return null; if (qrs4Has(QRS4_LISTS, f.kind)) return QRS4_LISTS[f.kind][f.t];
+  const tried = (x) => `a ${x.push === 'hard' ? 'hard' : 'gentle'} push on the ${x.thing}, on the ${x.on}`;
+  if (f.kind === 'stop') return `the ${f.thing} ${QRS4_MARK[f.d]}`;
+  if (f.kind === 'way') return `a hand pushing the ${f.thing} from ${QRS4_SIDE[f.side]}`;
+  if (f.kind === 'tug') return `a hand pulling the ${f.thing} from ${QRS4_SIDE[f.side]}`;
+  if (f.kind === 'goal') return `the ${f.thing}, and the basket at ${QRS4_SIDE[f.side]}`;
+  if (f.kind === 'fair') return `a test, first ${tried(f.a)}, and then ${tried(f.b)}`;
+  if (f.kind === 'plan') return { turn: { yes: 'the ball turning at the block and going in the basket', no: 'the ball turning at the block and missing the basket' }, ramp: { yes: 'the truck rolling down a tall ramp to the flag', no: 'the truck stopping before the flag' }, stop: { yes: 'the big pillow stopping the ball', no: 'the ball rolling over the small pillow into the flowers' } }[f.build][f.end];
+  if (f.kind === 'aim') return f.circle[0] !== f.ball[0] ? 'the ball on one side of the line, and the circle on the other' : f.circle === f.ball ? 'the ball in the circle' : Number(f.ball[1]) < Number(f.circle[1]) ? 'the ball stopped before the circle' : 'the ball gone past the circle';
+  if (f.kind === 'sunny') return `the ${QRS4_YARD[f.thing]} in the sun, and the sun ${QRS4_SUN[f.sun]}`;
+  const board = (at) => (at === 'o' ? 'over' : at === 'l' ? 'on one side of' : 'on the other side of');
+  if (f.kind === 'board') return `the board ${board(f.at)} the ${QRS4_YARD[f.thing]}`;
+  if (f.kind === 'shady') return `the board ${board(f.at)} the ${QRS4_YARD[f.thing]}, and the ${QRS4_YARD[f.thing]} in the shade`;
+  if (f.kind === 'draw') return `a plan on paper, with the sun ${QRS4_SUN[f.sun]} and the board ${board(f.at)} the ${QRS4_YARD[f.thing]}`;
+  if (f.kind === 'left') return `the ${f.color} roof, with ${QRS4_LEFT[f.size]}`;
+  return `a forecast, ${QRS4_LISTS.day[f.days[0]]} today, ${QRS4_LISTS.day[f.days[1]]} tomorrow and ${QRS4_LISTS.day[f.days[2]]} the day after tomorrow`; };
+export const qrs4Said = (c) => { const tok = qrs4Of(c); if (!tok) return null; const xs = tok.split('+').map(qrs4Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a box by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const QRS4_HEARD = { 'uses.zebra.space': ['zebra', 'space'], 'uses.whale.space': ['whale', 'space'], 'uses.bison.space': ['bison', 'space'], 'uses.whale.air': ['whale', 'air'], 'uses.turtle.air': ['turtle', 'air'], 'uses.bear.water': ['bear', 'drink'], 'uses.rabbit.water': ['rabbit', 'drink'], 'uses.bird.water': ['bird', 'drink'], 'uses.squirrel.food': ['squirrel', 'eats?'], 'uses.rabbit.food': ['rabbit', 'eats?'], 'uses.bird.food': ['bird', 'eats?'], 'uses.bear.shelter': ['bear', 'den'], 'uses.squirrel.shelter': ['squirrel', 'hole'], 'uses.rabbit.shelter': ['rabbit', 'burrow'], 'thing.hole': ['hole'], 'made.nuts': ['nuts'], 'made.crack': ['sidewalk'], 'made.branch': ['branch'], 'made.snow': ['snow'],
+  'clue.stump': ['stump'], 'clue.tracks': ['tracks'], 'clue.shells': ['shells'], 'clue.prints': ['shoe prints'], 'hurt.trash': ['trash', 'pond'], 'hurt.smoke': ['smoke'], 'hurt.flowers': ['flowers'], 'hurt.trees': ['trees'], 'hurt.hose': ['hose'], 'help.bin': ['trash can'], 'help.walk': ['walk'], 'help.path': ['path'], 'help.plant': ['plant'], 'help.off': ['turn', 'off'], 'day.sun': ['sunny'], 'day.rain': ['rain'], 'day.wind': ['wind'], 'day.snow': ['snow'], 'day.storm': ['(?:thunder)?storm'], 'day.hot': ['hot'], 'get.toys': ['toys'], 'get.coat': ['coat'], 'get.bottle': ['water'], 'get.boots': ['boots'], 'look.window': ['window'], 'look.chart': ['chart'],
+  'safe.tree': ['tree'], 'safe.pool': ['pool'], 'safe.field': ['field'], 'act.low': ['low'], 'act.back': ['water', 'back'], 'act.shade': ['shade'], 'act.warm': ['warm', 'inside'], 'stuff.wrap': ['wrap'], 'roof.blanket': ['shade'], 'prob.wind': ['wind', 'blanket'], 'prob.hole': ['hole'], 'prob.sag': ['low'], 'prob.moved': ['shade', 'moved'], 'fix.clip': ['clips?'], 'fix.pole': ['pole'], 'fix.move': ['moves?', 'bear'] };
+export const qrs4Heard = (tok) => { const f = qrs4Read(tok); if (qrs4Has(QRS4_HEARD, tok)) return QRS4_HEARD[tok]; if (qrs4Has(QRS4_LISTS, f.kind)) return [QRS4_LISTS[f.kind][f.t].replace(/^the /, '')];
+  return { stop: [f.thing], way: ['push', f.thing], tug: ['pull', f.thing], goal: ['basket', f.thing], fair: ['test|changes?'], plan: [f.build === 'turn' ? 'block' : f.build === 'ramp' ? 'ramp' : 'pillow'], aim: ['ball', 'circle'], sunny: ['sun', f.thing], board: ['board'], shady: ['board', f.thing], draw: ['plan'], left: ['roof', 'ice'], cast: ['forecast'] }[f.kind]; };
+export const qrs4Tokens = (v) => { const s = v && typeof v.show === 'string' ? qrs4Of(`nature:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// What the banks share: a token as a choice, a list picked by weight, some of a list, and one question made from its parts, its wrong
+// choices each with the name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qrs4T = (t) => `nature:${t}`; const qrs4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qrs4The = (tok) => qrs4Cap(qrs4Name(tok));
+const qrs4Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qrs4Weighed = (rng, rows, w) => { const tot = rows.reduce((s, r) => s + w(r), 0); let x = rng() * tot; for (const r of rows) { x -= w(r); if (x < 0) return r; } return rows[rows.length - 1]; };
+const qrs4Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
+  explain: o.explain, visual: o.show ? { kind: 'nature', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// Test a push. Which one got the hardest push, the gentlest, or a harder or gentler push than this one? One thing pushed on one floor, so
+// where it stopped tells how hard the push was: the farther from the red line, the harder. Never two at one mark.
+function qrs4PushHow(rng) { const t = pick(rng, Object.values(QRS4_THING)); const hard = rng() < 0.5; const tok = (d) => qrs4T(`stop.${t}.${d}`);
+  if (rng() < 0.5) { const ds = qrs4Some(rng, [1, 2, 3, 4, 5], 3); const ans = hard ? Math.max(...ds) : Math.min(...ds);
+    return qrs4Ask(rng, { story: `Tobias pushed the ${t} three times on one floor.`, prompt: `Which ${t} got the ${hard ? 'hardest' : 'gentlest'} push?`, answer: tok(ans), key: `qrs4 how ${t} ${hard ? 'hardest' : 'gentlest'}`,
+      explain: hard ? `It stopped farthest from the red line, so its push was the hardest.` : `It stopped closest to the red line, so its push was the gentlest.`,
+      wrong: ds.filter((d) => d !== ans).map((d) => [tok(d), `This ${t}`, hard ? 'did not go the farthest, so another push was harder.' : 'did not stop the closest, so another push was gentler.']) }); }
+  const mid = pick(rng, [2, 3, 4]); const near = randInt(rng, 1, mid - 1); const far = randInt(rng, mid + 1, 5); const [ans, no] = hard ? [far, near] : [near, far];
+  return qrs4Ask(rng, { story: `Look where this ${t} stopped.`, prompt: `Which ${t} got a ${hard ? 'harder' : 'gentler'} push than this one?`, show: `stop.${t}.${mid}`, answer: tok(ans), key: `qrs4 how ${t} ${hard ? 'harder' : 'gentler'} than`,
+    explain: hard ? `It stopped farther from the red line, so its push was harder.` : `It stopped closer to the red line, so its push was gentler.`, wrong: [[tok(no), `This ${t}`, hard ? 'stopped closer to the red line, so its push was not as hard.' : 'went farther from the red line, so its push was not as gentle.']] }); }
+// Which one sends it to the basket? A push from the far side, or a pull from the basket's side. The same hand's side with the other move
+// always stands beside the right one, so the side of the hand never tells. A ball has no string and is only pushed; a truck rolls one way
+// and back, never sideways.
+function qrs4PushWay(rng) { const t = qrs4Weighed(rng, ['ball', 'box', 'truck'], (x) => (x === 'box' ? 3 : 2)); const side = pick(rng, t === 'truck' ? ['l', 'r'] : ['l', 'r', 'u', 'd']); const far = QRS4_FLIP[side]; const off = Object.keys(QRS4_FLIP).filter((s) => s !== side && s !== far); const push = t === 'ball' || rng() < 0.5; const tok = (move, s) => qrs4T(`${move}.${t}.${s}`);
+  const ans = push ? tok('way', far) : tok('tug', side); const say = { away: `sends the ${t} away from the basket.`, off: `sends the ${t} to the side, and the basket is not there.` };
+  const foils = t === 'ball' ? [['way', side, 'away'], ['way', pick(rng, off), 'off']] : push ? [['tug', far, 'away'], pick(rng, t === 'truck' ? [['way', side, 'away']] : [['way', side, 'away'], ['way', pick(rng, off), 'off'], ['tug', pick(rng, off), 'off']])] : [['way', side, 'away'], pick(rng, t === 'truck' ? [['tug', far, 'away']] : [['tug', far, 'away'], ['tug', pick(rng, off), 'off'], ['way', pick(rng, off), 'off']])];
+  return qrs4Ask(rng, { story: `Tobias wants the ${t} in the basket.`, prompt: `Which one sends the ${t} to the basket?`, show: `goal.${t}.${side}`, answer: ans, key: `qrs4 way ${t} ${push ? 'push' : 'pull'}`, explain: push ? `A push moves the ${t} away from the hand, and that is where the basket is.` : `A pull brings the ${t} toward the hand, and that is where the basket is.`,
+    wrong: foils.map(([m, s, w]) => [tok(m, s), m === 'way' ? 'This push' : 'This pull', say[w]]) }); }
+// Which test is fair? Two tries in each picture, and only what Tobias wonders about may change between them. The other test changes one
+// more thing some of the time, and some of the time only a different thing, so the count of changes alone never tells.
+const QRS4_WONDER = { push: 'Tobias wonders if a harder push makes a thing go farther.', on: 'Tobias wonders if a rug slows a thing down.' }; const QRS4_CHANGES = { push: 'push', on: 'floor', thing: 'thing he pushes' };
+const qrs4Code = (x) => `${x.push === 'hard' ? 'h' : 'g'}${Object.keys(QRS4_THING).find((k) => QRS4_THING[k] === x.thing)}${x.on === 'rug' ? 'r' : 'f'}`;
+export const qrs4Changed = (f) => ['push', 'thing', 'on'].filter((k) => f.a[k] !== f.b[k]);
+function qrs4PushFair(rng) { const want = pick(rng, ['push', 'on', 'thing']); const things = shuffle(rng, Object.values(QRS4_THING)); const base = { push: pick(rng, ['hard', 'gentle']), thing: things[0], on: pick(rng, ['floor', 'rug']) };
+  const swap = { push: base.push === 'hard' ? 'gentle' : 'hard', thing: things[1], on: base.on === 'floor' ? 'rug' : 'floor' }; const extra = pick(rng, ['push', 'on', 'thing'].filter((k) => k !== want)); const both = rng() < 0.4;
+  const pair = (b) => { const two = rng() < 0.5 ? [base, b] : [b, base]; return qrs4T(`fair.${two.map(qrs4Code).join('.')}`); };
+  const good = pair({ ...base, [want]: swap[want] }); const bad = pair(both ? { ...base, [want]: swap[want], [extra]: swap[extra] } : { ...base, [extra]: swap[extra] });
+  const [p, q] = ['ball', 'truck', 'box'].filter((t) => t === things[0] || t === things[1]); return qrs4Ask(rng, { story: want === 'thing' ? `Tobias wonders if the ${p} goes farther than the ${q}.` : QRS4_WONDER[want], prompt: 'Which test is fair?', answer: good, key: `qrs4 fair ${want} ${want === 'thing' ? `${p} ${q}` : things[0]}`,
+    explain: `Only the ${QRS4_CHANGES[want]} changes, and the rest stays the same, so the test is fair.`, wrong: [[bad, 'This test', both ? `changes the ${QRS4_CHANGES[want]} and the ${QRS4_CHANGES[extra]}, so he cannot tell which one did it.` : `changes the ${QRS4_CHANGES[extra]}, and that is not what he wonders about.`]] }); }
+// Did his plan work? A block that turns the ball, a ramp that speeds the truck up and a pillow that stops the ball, each asked two ways
+// over what happened, so each question and each picture is Yes half the time.
+const QRS4_PLANS = { turn: { story: 'Tobias wants the block to turn the ball into the basket.', yes: 'The ball turned and went in the basket.', no: 'The ball turned, but it missed the basket.', didYes: 'the ball went in the basket', didNo: 'the ball missed the basket' },
+  ramp: { story: 'Tobias wants the ramp to send the truck to the flag.', yes: 'The truck rolled all the way to the flag.', no: 'The truck stopped before it got to the flag.', didYes: 'the truck got to the flag', didNo: 'the truck stopped before the flag' },
+  stop: { story: 'Tobias wants the pillow to stop the ball.', yes: 'The pillow stopped the ball, and the flowers are safe.', no: 'The ball rolled over the pillow and into the flowers.', didYes: 'the pillow stopped the ball', didNo: 'the ball rolled over the pillow' } };
+function qrs4PushWorked(rng) { const b = pick(rng, Object.keys(QRS4_PLANS)); const r = QRS4_PLANS[b]; const end = pick(rng, ['yes', 'no']); const first = rng() < 0.5; const yes = first === (end === 'yes'); const did = end === 'yes' ? r.didYes : r.didNo;
+  return qrs4Ask(rng, { story: r.story, prompt: first ? 'Did his plan work?' : 'Does he need to change his plan?', show: `plan.${b}.${end}`, yes, key: `qrs4 plan ${b} ${end}`, explain: `${yes ? 'Yes' : 'No'}. ${end === 'yes' ? r.yes : r.no}`,
+    why: first ? `would mean the plan ${yes ? 'did not work' : 'worked'}, but ${did}.` : `would mean the plan ${yes ? 'worked' : 'did not work'}, but ${did}.` }); }
+// What push should he try next? The ball should stop in the blue circle, and it stopped too soon, too far, or on the wrong side.
+const QRS4_PUSHES = ['A harder push', 'A gentler push', 'A push the other way'];
+export const qrs4NextPush = (f) => (f.circle[0] !== f.ball[0] ? QRS4_PUSHES[2] : Number(f.ball[1]) < Number(f.circle[1]) ? QRS4_PUSHES[0] : QRS4_PUSHES[1]);
+function qrs4PushNext(rng) { const want = pick(rng, QRS4_PUSHES); const s = pick(rng, ['l', 'r']); const [near, far] = pick(rng, [[1, 2], [1, 3], [2, 3]]); const c = want === QRS4_PUSHES[0] ? [s + far, s + near] : want === QRS4_PUSHES[1] ? [s + near, s + far] : (() => { const n = randInt(rng, 1, 3); return [s + n, QRS4_FLIP[s] + n]; })();
+  const why = { [QRS4_PUSHES[0]]: { [QRS4_PUSHES[1]]: 'would send the ball even farther, and it went past the circle already.', [QRS4_PUSHES[2]]: 'would send the ball farther from the circle.' }, [QRS4_PUSHES[1]]: { [QRS4_PUSHES[0]]: 'would stop the ball even sooner, and it is not at the circle yet.', [QRS4_PUSHES[2]]: 'would still send the ball away from the circle.' }, [QRS4_PUSHES[2]]: { [QRS4_PUSHES[0]]: 'would send the ball across the line, and the circle is not there.', [QRS4_PUSHES[1]]: 'would send the ball across the line, and the circle is not there.' } };
+  return qrs4Ask(rng, { story: 'Tobias wants the ball to stop in the blue circle.', prompt: 'What push should he try next?', show: `aim.${c.join('.')}`, answer: want, key: `qrs4 next ${want}`, explain: { [QRS4_PUSHES[0]]: 'A harder push. The ball stopped too soon, and a harder push sends it farther.', [QRS4_PUSHES[1]]: 'A gentler push. The ball went too far, and a gentler push stops it sooner.', [QRS4_PUSHES[2]]: 'A push the other way. The circle is on the other side of the line.' }[want],
+    wrong: QRS4_PUSHES.filter((x) => x !== want).map((x) => [x, x, why[x][want]]) }); }
+
+// Make some shade. Which one makes good shade, and which one lets light through? One that blocks light beside two that do not, or one that
+// lets light through beside two that block it.
+export const QRS4_BLOCKS = { blanket: true, card: true, towel: true, umbrella: true, wrap: false, net: false, fence: false };
+const QRS4_LETS = { wrap: 'lets the light come right through it.', net: 'has holes, so light comes through.', fence: 'has gaps, so light comes through.' };
+function qrs4ShadeRoof(rng) { const good = rng() < 0.5; const ks = Object.keys(QRS4_BLOCKS); const ans = pick(rng, ks.filter((k) => QRS4_BLOCKS[k] === good)); const foils = qrs4Some(rng, ks.filter((k) => QRS4_BLOCKS[k] !== good), 2); const N = (k) => qrs4The(`stuff.${k}`);
+  return qrs4Ask(rng, { story: pick(rng, ['Nalani needs a roof for her bear.', 'Nalani needs a roof for the lunch.']), prompt: good ? 'Which one makes good shade?' : 'Which one lets light through?', answer: qrs4T(`stuff.${ans}`), key: `qrs4 roof ${ans}`, explain: good ? `${N(ans)} blocks the light, so it makes good shade.` : `${N(ans)} ${QRS4_LETS[ans]}`,
+    wrong: foils.map((k) => [qrs4T(`stuff.${k}`), N(k), good ? QRS4_LETS[k] : 'blocks the light, so it makes good shade.']) }); }
+// Where does the board shade the bear? Between the sun and the bear: on the sun's own side when it is low, and overhead when it is high.
+const qrs4Y = (k) => `the ${QRS4_YARD[k]}`;
+function qrs4ShadeWhere(rng) { const sun = pick(rng, ['l', 'o', 'r']); const t = pick(rng, Object.keys(QRS4_YARD)); const x = qrs4Y(t);
+  return qrs4Ask(rng, { story: 'Look where the sun is.', prompt: `Which board makes shade for ${x}?`, show: `sunny.${sun}.${t}`, answer: qrs4T(`board.${sun}.${t}`), key: `qrs4 where ${sun} ${t}`, explain: sun === 'o' ? `The sun is high, so the board goes over ${x}, between it and the sun.` : `The sun is low, so the board stands on the sun's side, between it and ${x}.`,
+    wrong: ['l', 'o', 'r'].filter((p) => p !== sun).map((p) => [qrs4T(`board.${p}.${t}`), 'This board', p === 'o' ? `is up over ${x}, but this sun shines in from the side.` : sun === 'o' ? `stands beside ${x}, but this sun shines down from above.` : `is on the side away from the sun, so the sun still shines on ${x}.`]) }); }
+// Which roof worked best? The same ice under each roof for the same time, so the ice that is left tells how much sun came through.
+const QRS4_ICE = { big: 3, mid: 2, small: 1 };
+function qrs4ShadeIce(rng) { const best = rng() < 0.5; const [a, b, c] = shuffle(rng, ['red', 'blue', 'yellow']); const tok = (k, s) => `left.${k}.${s}`; const story = 'Nalani put the same ice under each roof, and she waited.';
+  const row = pick(rng, [['big', 'mid', 'small'], ['big', 'mid'], ['mid', 'small']]); const [top, ...rest] = best ? row : [...row].reverse();
+  if (rng() < 0.5) return qrs4Ask(rng, { story, prompt: best ? 'Which roof made the best shade?' : 'Which roof let the most light through?', answer: qrs4T(tok(a, top)), key: `qrs4 ice ${best} ${a}`, explain: best ? 'It has the most ice left, so it kept the most sun out.' : 'It has the least ice left, so the most light came through.',
+    wrong: rest.map((s, i) => [qrs4T(tok([b, c][i], s)), `The ${[b, c][i]} roof`, best ? 'has less ice left than another one, so more sun came in.' : 'has more ice left than another one, so less light came through.']) });
+  return qrs4Ask(rng, { story, prompt: best ? 'Which roof made better shade than this one?' : 'Which roof let more light through than this one?', show: tok(a, 'mid'), answer: qrs4T(tok(b, best ? 'big' : 'small')), key: `qrs4 ice than ${best} ${b}`, explain: best ? 'It has more ice left, so it kept more sun out.' : 'It has less ice left, so more light came through.',
+    wrong: [[qrs4T(tok(c, best ? 'small' : 'big')), `The ${c} roof`, best ? 'has less ice left than this one, so more sun came in.' : 'has more ice left than this one, so it kept more light out.']] }); }
+// What should Nalani do? One thing went wrong, and one thing mends it. Moving the bear is never offered beside a hole or a low blanket,
+// since a bear could be moved from under those as well.
+const QRS4_MENDS = { wind: { ans: 'clip', says: ['The wind lifts the blanket.', 'The blanket flaps up in the wind.'], good: 'Clips hold the blanket on the poles, so the wind cannot lift it.' }, hole: { ans: 'patch', says: ['The sun shines in at a hole.', 'The blanket has a hole, and light comes in.'], good: 'A patch covers the hole, so the light stays out.' },
+  sag: { ans: 'pole', says: ['The blanket hangs too low.', 'The blanket sinks down onto the bear.'], good: 'A tall pole in the middle holds the blanket up.' }, moved: { ans: 'move', says: ['The shade moved, and the bear is in the sun.', 'It is later now, and the sun shines on the bear.'], good: 'The shade moved, so she moves the bear into it.' } };
+const QRS4_MEND_WHY = { clip: 'hold a blanket still in the wind, but no wind is blowing here.', patch: 'covers a hole, but this blanket has no hole.', pole: 'holds up a low blanket, but this blanket is not low.', move: 'will not help, because the blanket makes no shade in this wind.' };
+const QRS4_MEND_SETS = [['clip', 'patch', 'pole'], ['clip', 'patch', 'pole'], ['clip', 'pole', 'move'], ['clip', 'patch', 'move']];
+function qrs4ShadeFix(rng) { const set = pick(rng, QRS4_MEND_SETS); const p = pick(rng, Object.keys(QRS4_MENDS).filter((k) => set.includes(QRS4_MENDS[k].ans) && !(set.includes('move') && (k === 'hole' || k === 'sag')))); const r = QRS4_MENDS[p];
+  return qrs4Ask(rng, { story: pick(rng, r.says), prompt: 'What will help here?', show: `prob.${p}`, answer: qrs4T(`fix.${r.ans}`), key: `qrs4 fix ${p}`, explain: r.good, wrong: set.filter((x) => x !== r.ans).map((x) => [qrs4T(`fix.${x}`), { clip: 'Clips', patch: 'A patch', pole: 'A tall pole', move: 'Moving the bear' }[x], QRS4_MEND_WHY[x]]) }); }
+// Will the bear be in the shade? Nalani's plan on paper, right half the time, asked two ways.
+function qrs4ShadePlan(rng) { const t = pick(rng, Object.keys(QRS4_YARD)); const x = qrs4Y(t); const sun = pick(rng, ['l', 'o', 'r']); const works = rng() < 0.5; const at = works ? sun : pick(rng, ['l', 'o', 'r'].filter((p) => p !== sun)); const first = rng() < 0.5; const yes = first === works; const said = works ? 'the board blocks the sun' : 'the board is in the wrong spot';
+  return qrs4Ask(rng, { story: 'Nalani draws a plan.', prompt: first ? `Will ${x} be in the shade?` : `Will the sun shine on ${x}?`, show: `draw.${sun}.${at}.${t}`, yes, key: `qrs4 plan ${works} ${t}`, explain: `${yes ? 'Yes' : 'No'}. ${works ? `The board blocks the sun, so ${x} is in the shade.` : `The board is not in the way, so the sun shines on ${x}.`}`,
+    why: `would mean ${first === yes ? `the sun shines on ${x}` : `${x} is in the shade`}, but ${said}.` }); }
+
+// The right place to live. Who lives in each place, the places each could never live (never one that is only unlikely), and why not, said of
+// the place. A sea bear, a sea duck or a wood bison is real, so those pairs are never asked.
+export const QRS4_LIVES = { duck: 'pond', frog: 'pond', squirrel: 'forest', bear: 'forest', lizard: 'desert', cactus: 'desert', octopus: 'ocean', whale: 'ocean', zebra: 'grass', bison: 'grass' };
+const QRS4_NOT = { duck: { desert: 'has no water to swim in' }, frog: { ocean: 'is too salty for a frog', desert: 'is too dry for wet frog skin' }, squirrel: { ocean: 'has no trees or nuts', grass: 'has few trees and few nuts' }, bear: { ocean: 'has no dry den and no berries' }, lizard: { ocean: 'has no dry, sunny ground' },
+  cactus: { ocean: 'is wet and salty', pond: 'is too wet for a cactus', forest: 'is too shady and wet' }, octopus: { pond: 'has no salty water', desert: 'has no salty water', forest: 'has no salty water', grass: 'has no salty water' }, whale: { pond: 'is much too small for a whale', desert: 'has no deep water', forest: 'has no deep water', grass: 'has no deep water' },
+  zebra: { ocean: 'has no grass to eat', pond: 'has no wide land to run on', forest: 'has no wide, grassy land' }, bison: { ocean: 'has no grass to eat' } };
+const QRS4_GETS = { duck: 'swims in the pond, and it finds food there', frog: 'keeps its skin wet at the pond, and it eats bugs there', squirrel: 'finds nuts and a safe hole in the forest trees', bear: 'finds berries and a den in the forest', lizard: 'finds warm, dry ground and bugs in the desert', cactus: 'gets lots of sun in the desert, and it holds water inside', octopus: 'finds salty water and crabs to eat in the ocean', whale: 'finds deep water, food and lots of space in the ocean', zebra: 'finds grass to eat and room to run in the grassland', bison: 'finds grass to eat and lots of space in the grassland' };
+const qrs4In = (p) => `${p === 'pond' ? 'at' : 'in'} the ${p === 'grass' ? 'grassland' : p}`; const qrs4Pl = (p) => QRS4_LISTS.at[p];
+function qrs4HomeWho(rng) { const p = pick(rng, Object.keys(QRS4_LISTS.at)); const ans = pick(rng, Object.keys(QRS4_LIVES).filter((a) => QRS4_LIVES[a] === p)); const foils = qrs4Some(rng, Object.keys(QRS4_NOT).filter((a) => QRS4_NOT[a][p]), 2);
+  return qrs4Ask(rng, { story: `This is ${qrs4Pl(p)}.`, prompt: 'Which one finds what it needs here?', show: `at.${p}`, answer: qrs4T(`one.${ans}`), key: `qrs4 lives ${ans}`, across: acrossBanks('who', ['yes'], [`${ans} ${p}`]), explain: `The ${ans} ${QRS4_GETS[ans]}.`, wrong: foils.map((a) => [qrs4T(`one.${a}`), `The ${a}`, `cannot live here, because ${qrs4Pl(p)} ${QRS4_NOT[a][p]}.`]) }); }
+function qrs4HomeWhere(rng) { const a = pick(rng, Object.keys(QRS4_LIVES)); const p = QRS4_LIVES[a]; const foils = qrs4Some(rng, Object.keys(QRS4_NOT[a]), 2);
+  return qrs4Ask(rng, { prompt: `Where does the ${a} find what it needs?`, show: `one.${a}`, answer: qrs4T(`at.${p}`), key: `qrs4 lives ${a}`, across: acrossBanks('where', ['yes'], [`${a} ${p}`]), explain: `The ${a} ${QRS4_GETS[a]}.`, wrong: foils.map((x) => [qrs4T(`at.${x}`), qrs4Cap(qrs4Pl(x)), `${QRS4_NOT[a][x]}.`]) }); }
+// Which need does this picture show? A word never stands beside a picture that shows it too: grass where zebras have room, water round a whale.
+export const QRS4_NEEDS = { water: 'Water', food: 'Food', shelter: 'Shelter', space: 'Space', air: 'Air' };
+const QRS4_ALSO = { 'zebra.space': ['food'], 'bison.space': ['food'], 'whale.space': ['water'], 'whale.air': ['water', 'space'], 'turtle.air': ['water', 'space'] };
+const QRS4_NEED_SAY = { water: (a) => `The ${a} drinks, and every animal needs water.`, food: (a) => `The ${a} eats, and every animal needs food.`, shelter: (a) => `The ${a} rests in a safe, dry spot, and that is shelter.`, space: (a) => `The ${a} has lots of room, and that is space.`, air: (a) => `The ${a} comes up to breathe, and what it breathes is air.` };
+const QRS4_NEED_WHY = { water: (a) => `is what an animal drinks, but this ${a} is not drinking.`, food: (a) => `is what an animal eats, but this ${a} is not eating.`, shelter: (a) => `is a safe, dry spot to rest, but this ${a} is out in the open.`, space: (a, n) => (n === 'shelter' ? `is lots of room to move, but this ${a} is in a small spot.` : `is lots of room to move, but this ${a} stays in one spot.`), air: (a) => `is what an animal breathes, but this picture is not about breathing.` };
+function qrs4HomeNeed(rng) { const n = pick(rng, Object.keys(QRS4_NEEDS)); const u = pick(rng, Object.keys(QRS4_LISTS.uses).filter((k) => k.endsWith(`.${n}`))); const a = { turtle: 'sea turtle' }[u.split('.')[0]] || u.split('.')[0]; const foils = qrs4Some(rng, Object.keys(QRS4_NEEDS).filter((k) => k !== n && !(QRS4_ALSO[u] || []).includes(k)), 2);
+  return qrs4Ask(rng, { story: `Look at this ${a}.`, prompt: 'Which need does this picture show?', show: `uses.${u}`, answer: QRS4_NEEDS[n], key: `qrs4 need ${u}`, explain: `${QRS4_NEEDS[n]}. ${QRS4_NEED_SAY[n](a)}`, wrong: foils.map((k) => [QRS4_NEEDS[k], QRS4_NEEDS[k], QRS4_NEED_WHY[k](a, n)]) }); }
+// What does it still need? Four of the five needs are said, and the child finds the one that is missing.
+const QRS4_KITS = { bear: { food: 'berries', shelter: 'den', water: 'stream' }, squirrel: { food: 'nuts', shelter: 'hole', water: 'stream' }, rabbit: { food: 'greens', shelter: 'burrow', water: 'stream' } };
+function qrs4HomeMissing(rng) { const a = pick(rng, Object.keys(QRS4_KITS)); const kit = QRS4_KITS[a]; const miss = pick(rng, Object.keys(kit)); const has = ['air', 'water', 'food', 'space', 'shelter'].filter((n) => n !== miss); const N = (n) => qrs4The(`thing.${kit[n]}`); const is = (n) => (n !== 'shelter' && /(?:ies|nuts)$/.test(kit[n]) ? 'are' : 'is');
+  return qrs4Ask(rng, { story: `This ${a} has ${has.slice(0, -1).join(', ')} and ${has[3]}.`, prompt: 'What does it still need?', show: `one.${a}`, answer: qrs4T(`thing.${kit[miss]}`), key: `qrs4 missing ${a} ${miss}`, explain: `${N(miss)}. The ${a} still needs ${miss}, and ${qrs4Name(`thing.${kit[miss]}`)} ${is(miss)} its ${miss}.`,
+    wrong: Object.keys(kit).filter((n) => n !== miss).map((n) => [qrs4T(`thing.${kit[n]}`), N(n), `${is(n)} its ${n}, and this ${a} has ${n} already.`]) }); }
+// Can this one find what it needs there? The right place half the time, asked two ways.
+function qrs4HomeYes(rng) { const a = pick(rng, Object.keys(QRS4_LIVES)); const right = rng() < 0.5; const p = right ? QRS4_LIVES[a] : pick(rng, Object.keys(QRS4_NOT[a])); const first = rng() < 0.5; const yes = first === right;
+  return qrs4Ask(rng, { prompt: first ? `Can this ${a} find what it needs ${qrs4In(p)}?` : `Is ${qrs4Pl(p)} the wrong place for this ${a}?`, show: `one.${a}+at.${p}`, yes, key: `qrs4 can ${a} ${p}`, across: acrossBanks('yes', ['who', 'where'], [`${a} ${p}`], [`${a} ${QRS4_LIVES[a]}`]), explain: `${yes ? 'Yes' : 'No'}. ${right ? `The ${a} ${QRS4_GETS[a]}.` : `${qrs4Cap(qrs4Pl(p))} ${QRS4_NOT[a][p]}.`}`,
+    why: `would mean ${first ? `it ${right ? 'cannot find' : 'finds'} what it needs` : `this is ${right ? 'the wrong' : 'a good'} place`}, but ${right ? `the ${a} lives well here` : `${qrs4Pl(p)} ${QRS4_NOT[a][p]}`}.` }); }
+
+// Who changed this place? What each living thing made, what it is for, and what each one is known for. A wrong choice that could really have
+// done it is never offered (people build dams, squirrels build nests, birds hide nuts, beavers dig burrows): not.
+export const QRS4_MADE_BY = { dam: { by: 'beaver', not: ['people'] }, nest: { by: 'bird', not: ['squirrel'] }, web: { by: 'spider', not: [] }, burrow: { by: 'rabbit', not: ['squirrel', 'beaver', 'people', 'spider', 'bird'] }, nuts: { by: 'squirrel', not: ['bird', 'people', 'rabbit'] }, crack: { by: 'tree', not: ['people'] }, garden: { by: 'people', not: [] }, house: { by: 'people', not: [] }, puddle: { by: 'rain' }, branch: { by: 'wind' }, snow: { by: 'snow' } };
+const QRS4_KNOWN = { beaver: 'builds dams with sticks, and this is not a dam.', bird: 'builds a nest, and this is not a nest.', spider: 'spins a web, and this is not a web.', rabbit: 'digs a burrow, and this is not a burrow.', squirrel: 'hides nuts in the ground, and no nuts are here.', tree: 'can push with its roots, and no roots are here.', people: 'build houses and plant gardens, and this is not one of those.' };
+const QRS4_DID = { dam: 'a beaver built this dam', nest: 'a bird built this nest', web: 'a spider spun this web', burrow: 'a rabbit dug this burrow', nuts: 'a squirrel hid these nuts', crack: 'the roots of a tree cracked this sidewalk', garden: 'people planted this garden', house: 'people built this house', puddle: 'the rain made this puddle', branch: 'the wind broke this branch', snow: 'this snow fell from the clouds' };
+const QRS4_LIVING = Object.keys(QRS4_MADE_BY).filter((k) => QRS4_LISTS.one[QRS4_MADE_BY[k].by]);
+function qrs4ChangeWho(rng) { const k = qrs4Weighed(rng, QRS4_LIVING, (x) => (x === 'garden' || x === 'house' ? 0.6 : 1)); const r = QRS4_MADE_BY[k]; const foils = qrs4Some(rng, Object.keys(QRS4_KNOWN).filter((a) => a !== r.by && !r.not.includes(a)), 2);
+  return qrs4Ask(rng, { story: 'Somebody changed this place.', prompt: 'Who did it?', show: `made.${k}`, answer: qrs4T(`one.${r.by}`), key: `qrs4 who ${k}`, across: acrossBanks('who', ['yes'], [k]), explain: `${qrs4Cap(QRS4_DID[k])}.`, wrong: foils.map((a) => [qrs4T(`one.${a}`), a === 'people' ? 'People' : `The ${a}`, QRS4_KNOWN[a]]) }); }
+// What does the change give the one who made it? The beaver's dam holds water as well, so Water is never offered beside it.
+const QRS4_GIVES = [
+  { k: 'dam', ask: 'What does the dam give the beaver?', a: 'A safe place', say: 'The dam makes a deep pond, and the beaver is safe in deep water.', not: { Food: 'comes from trees, since a beaver eats bark, and this is a dam.' }, w: 1 },
+  { k: 'nest', ask: 'What does the nest give the bird?', a: 'A safe place', say: 'The nest is up high, and it keeps the eggs safe.', not: { Food: 'is what a bird goes out to find, and no food is in this nest.', Water: 'runs right out of a nest, so a bird does not drink there.' }, w: 1 },
+  { k: 'web', ask: 'What does the web give the spider?', a: 'Food', say: 'Bugs stick to the web, and the spider eats them.', not: { Water: 'is not why it spins, because a web is made to catch things.', 'A safe place': 'is not why it spins, because a web is out in the open.' }, w: 1.4 },
+  { k: 'burrow', ask: 'What does the burrow give the rabbit?', a: 'A safe place', say: 'The rabbit hides and sleeps under the ground.', not: { Food: 'grows up on top of the ground, where the rabbit eats grass.', Water: 'would make the burrow wet, and a rabbit needs it dry.' }, w: 1 },
+  { k: 'nuts', ask: 'What do the nuts give the squirrel?', a: 'Food', say: 'The squirrel digs the nuts up and eats them in winter.', not: { Water: 'is not in these nuts, because nuts are dry.', 'A safe place': 'is a hole in a tree, and this is only a spot full of nuts.' }, w: 1.4 },
+  { k: 'crack', ask: 'What do the roots give the tree?', a: 'Water', say: 'Roots grow through the soil and take in water for the tree.', not: { Food: 'is made up in the leaves of a tree, not down in the soil.', 'A safe place': 'is not what it needs, because a tree cannot hide.' }, w: 3 },
+  { k: 'garden', ask: 'What does the garden give people?', a: 'Food', say: 'People grow carrots here, and they eat them.', not: { Water: 'goes into a garden to make it grow, and people drink from a cup.', 'A safe place': 'has walls and a roof, and a garden has none.' }, w: 1.2 },
+  { k: 'house', ask: 'What does the house give people?', a: 'A safe place', say: 'A house keeps people warm, dry and safe.', not: { Food: 'comes from a farm or a garden, and nobody eats a house.', Water: 'stays outside, because the roof keeps the rain off.' }, w: 0.8 }];
+function qrs4ChangeWhy(rng) { const r = qrs4Weighed(rng, QRS4_GIVES, (x) => x.w);
+  return qrs4Ask(rng, { prompt: r.ask, show: `made.${r.k}`, answer: r.a, key: `qrs4 gives ${r.k}`, across: {}, explain: `${r.a}. ${r.say}`, wrong: Object.keys(r.not).map((c) => [c, c, r.not[c]]) }); }
+// Which clue shows she is right? Lucinda says who was here, and a clue that only that one leaves proves it.
+const QRS4_LEFT_BY = { stump: ['a beaver', 'A beaver bites through a tree with its big front teeth.', 'has tooth marks, and only a beaver cuts a tree that way.'], tracks: ['a bird', 'A bird has long, thin toes, and its feet make these tracks.', 'have long, thin toes, and those are the feet of a bird.'], shells: ['a squirrel', 'A squirrel bites nuts open, and it drops the shells.', 'come from a nut that somebody bit open to eat.'], prints: ['a person', 'A person wears shoes, and shoes make these prints.', 'come from shoes, and only people wear those.'], web: ['a spider', 'A spider spins a web, and nobody else does.', 'is spun from thin silk, and only a spider does that.'] };
+function qrs4ChangeClue(rng) { const ks = Object.keys(QRS4_LEFT_BY); const k = pick(rng, ks); const [who, good] = QRS4_LEFT_BY[k]; const foils = qrs4Some(rng, ks.filter((x) => x !== k), 2);
+  return qrs4Ask(rng, { story: rng() < 0.5 ? `Lucinda says ${who} was here.` : `Lucinda thinks ${who} came by.`, prompt: 'Which clue shows she is right?', answer: qrs4T(`clue.${k}`), key: `qrs4 clue ${k}`, explain: good, wrong: foils.map((x) => [qrs4T(`clue.${x}`), qrs4The(`clue.${x}`), QRS4_LEFT_BY[x][2]]) }); }
+// Which plan helps this place? Each plan mends one trouble. Planting is never offered beside smoke or hurt flowers, since it helps there too.
+export const QRS4_MEND = { trash: { ans: 'bin', not: [], good: 'Trash in the trash can stays out of the pond, so the animals there are safe.' }, smoke: { ans: 'walk', not: ['plant'], good: 'Walking makes no smoke, so the air stays cleaner.' }, flowers: { ans: 'path', not: ['plant'], good: 'Feet stay on the path, so the flowers can grow.' }, trees: { ans: 'plant', not: [], good: 'A new tree grows, and one day birds can live in it.' }, hose: { ans: 'off', not: [], good: 'Turning the hose off saves clean water.' } };
+const QRS4_MEND_FOR = { bin: 'is for trash, and there is no trash here.', walk: 'makes less smoke, and there is no smoke here.', path: 'keeps feet off flowers, and nobody stepped on flowers here.', plant: 'puts back trees that were cut, and no trees were cut here.', off: 'saves water, and no water is running here.' };
+function qrs4ChangeHelp(rng) { const k = pick(rng, Object.keys(QRS4_MEND)); const r = QRS4_MEND[k]; const foils = qrs4Some(rng, Object.keys(QRS4_MEND_FOR).filter((x) => x !== r.ans && !r.not.includes(x)), 2);
+  return qrs4Ask(rng, { story: 'People changed this place, and it needs our help.', prompt: rng() < 0.5 ? 'Which plan helps this place?' : 'What can people do to help here?', show: `hurt.${k}`, answer: qrs4T(`help.${r.ans}`), key: `qrs4 help ${k}`, explain: r.good, wrong: foils.map((x) => [qrs4T(`help.${x}`), qrs4The(`help.${x}`), QRS4_MEND_FOR[x]]) }); }
+// Did a living thing do this, or did the weather? Each picture asked both ways, half of them the weather's.
+function qrs4ChangeYes(rng) { const living = rng() < 0.5; const k = pick(rng, living ? QRS4_LIVING : ['puddle', 'branch', 'snow']); const first = rng() < 0.5; const yes = first === living;
+  return qrs4Ask(rng, { prompt: first ? 'Did a living thing do this?' : 'Did the weather do this?', show: `made.${k}`, yes, key: `qrs4 did ${k}`, across: acrossBanks('yes', living ? ['who'] : [], [k]), explain: `${yes ? 'Yes' : 'No'}. ${qrs4Cap(QRS4_DID[k])}.`, why: `would mean ${first ? `${yes ? 'no' : 'a'} living thing did this` : `the weather ${yes ? 'did not do this' : 'did this'}`}, but ${QRS4_DID[k]}.` }); }
+
+// Get ready for the weather. What will the weather be tomorrow? The forecast's own three days are the choices, so only the right box tells.
+const QRS4_WHEN = [['today', 'What is the weather today?', 'one dot'], ['tomorrow', 'What will the weather be tomorrow?', 'two dots'], ['the day after tomorrow', 'What will the weather be the day after tomorrow?', 'three dots']];
+function qrs4CastRead(rng) { const days = qrs4Some(rng, ['sun', 'rain', 'wind', 'snow', 'storm'], 3); const i = qrs4Weighed(rng, [0, 1, 2], (x) => (x ? 2 : 1)); const [when, ask, dots] = QRS4_WHEN[i];
+  return qrs4Ask(rng, { story: 'This is the forecast.', prompt: ask, show: `cast.${days.join('.')}`, answer: qrs4T(`day.${days[i]}`), key: `qrs4 cast ${when} ${days[i]}`, explain: `Find ${dots}. The forecast says ${QRS4_LISTS.day[days[i]]} ${when}.`, wrong: days.map((d, j) => [d, j]).filter(([, j]) => j !== i).map(([d, j]) => [qrs4T(`day.${d}`), qrs4Cap(QRS4_LISTS.day[d]), `has ${QRS4_WHEN[j][2]}, so it is the weather ${j === 0 ? 'today' : j === 1 ? 'for the next day' : 'two days from now'}.`]) }); }
+// What gets them ready? Only a thing that would be no help at all stands beside the right one.
+const QRS4_PACK = { rain: { ans: 'boots', foils: ['flashlight', 'bottle'], says: ['Rain is coming tomorrow, and Benedict walks to school.', 'The forecast says rain, and there will be puddles.'], good: 'Rain boots keep his feet dry.' }, wind: { ans: 'toys', foils: ['bottle', 'boots'], says: ['Strong wind is coming, and the toys are outside.', 'The forecast says wind, and the yard is full of toys.'], good: 'Inside, the toys cannot blow away.' },
+  snow: { ans: 'coat', foils: ['bottle', 'toys'], says: ['Snow is coming tomorrow, and it will be cold.', 'The forecast says snow and a very cold day.'], good: 'A warm coat keeps him warm in the cold.' }, hot: { ans: 'bottle', foils: ['flashlight', 'coat', 'boots'], says: ['A very hot day is coming tomorrow.', 'The forecast says sun, and it will be very hot.'], good: 'On a hot day we drink lots of water.' }, storm: { ans: 'flashlight', foils: ['coat', 'boots'], says: ['A thunderstorm is coming tonight, and the lights may go out.', 'The forecast says a storm, and it may turn the lights out.'], good: 'With a flashlight we can see when the lights go out.' } };
+const QRS4_PACK_WHY = { boots: { wind: 'keep feet dry, and no rain is coming.', hot: 'keep feet dry, and no rain is coming.', storm: 'keep feet dry outside, but in a storm they stay inside.' }, bottle: { rain: 'is for a hot day, and it keeps nobody dry.', wind: 'is for a hot day, and it stops no wind.', snow: 'is for a hot day, and no hot day is coming.' }, coat: { hot: 'keeps us warm, and we are too warm on a hot day.', storm: 'keeps us warm outside, but in a storm they stay inside.' }, flashlight: { rain: 'is for the dark, and it keeps nobody dry.', hot: 'is for the dark, and it cools nobody down.' }, toys: { snow: 'keeps toys from blowing away, and it warms nobody up.' } };
+function qrs4CastPack(rng) { const k = pick(rng, Object.keys(QRS4_PACK)); const r = QRS4_PACK[k]; const foils = qrs4Some(rng, r.foils, 2);
+  return qrs4Ask(rng, { story: pick(rng, r.says), prompt: 'What gets them ready?', show: `day.${k}`, answer: qrs4T(`get.${r.ans}`), key: `qrs4 pack ${k}`, explain: r.good, wrong: foils.map((x) => [qrs4T(`get.${x}`), qrs4The(`get.${x}`), QRS4_PACK_WHY[x][k]]) }); }
+// What do they do? Four kinds of dangerous weather, and the safe thing to do in each, with a grown-up.
+const QRS4_SAFELY = { low: { show: 'storm', sets: [['back', 'shade']], says: ['The grown-ups say a tornado may come.', 'A siren sounds, because a tornado may be close.'], good: 'They go to a small room down low, away from the windows.' }, back: { show: 'rain', sets: [['low', 'shade'], ['low', 'warm'], ['shade', 'warm']], says: ['So much rain fell that water covers the road.', 'It rained all night, and the road is under water.'], good: 'They stay back, because moving water can sweep people away.' },
+  shade: { show: 'hot', sets: [['warm', 'back'], ['low', 'back']], says: ['It is very hot outside, and Benedict feels tired.', 'The sun is so hot that everybody is sweating.'], good: 'They rest in the shade and drink water.' }, warm: { show: 'snow', sets: [['shade', 'back'], ['shade', 'back']], says: ['A big snowstorm is here, and the wind is icy.', 'Snow falls so fast that nobody can see far.'], good: 'They stay inside and keep warm until the storm is over.' } };
+const QRS4_SAFELY_WHY = { low: 'is for a tornado, and no tornado is coming here.', back: 'is for deep water on a road, and there is none here.', shade: 'is for the hot sun, and no hot sun is out here.', warm: 'is for snow and cold, and there is no snow here.' };
+function qrs4CastAct(rng) { const k = pick(rng, Object.keys(QRS4_SAFELY)); const r = QRS4_SAFELY[k]; const foils = pick(rng, r.sets);
+  return qrs4Ask(rng, { story: pick(rng, r.says), prompt: 'What do they do to stay safe?', show: `day.${r.show}`, answer: qrs4T(`act.${k}`), key: `qrs4 act ${k}`, explain: r.good, wrong: foils.map((x) => [qrs4T(`act.${x}`), qrs4The(`act.${x}`), QRS4_SAFELY_WHY[x]]) }); }
+// Which question can it answer? A forecast tells about days to come, a look out the window about now, and yesterday's chart about a day
+// that is over. The three questions are about one kind of weather, so only the when tells.
+const QRS4_QUESTIONS = { rain: ['Will it rain tomorrow?', 'Is it raining now?', 'Did it rain yesterday?'], snow: ['Will it snow tomorrow?', 'Is it snowing now?', 'Did it snow yesterday?'], wind: ['Will it be windy tomorrow?', 'Is it windy now?', 'Was it windy yesterday?'], storm: ['Will a storm come tomorrow?', 'Is a storm here now?', 'Did a storm come yesterday?'] };
+const QRS4_TELLS = [['the forecast', 'cast.sun.rain.wind', 'A forecast tells about days to come.', 'a forecast'], ['a look out the window', 'look.window', 'Out the window we see the weather that is here now.', 'a window'], ['the chart of past days', 'look.chart', 'The chart shows the weather on days that are over.', 'this chart']]; const QRS4_ABOUT = ['a day still to come', 'this very minute', 'a day that is over'];
+function qrs4CastAsk(rng) { const w = pick(rng, Object.keys(QRS4_QUESTIONS)); const i = randInt(rng, 0, 2); const qs = QRS4_QUESTIONS[w]; const [what, show, good, short] = QRS4_TELLS[i];
+  return qrs4Ask(rng, { prompt: `Which question can ${what} answer?`, show, answer: qs[i], key: `qrs4 asks ${w} ${i}`, explain: `${qs[i]} ${good}`, wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [qs[j], 'This question', `asks about ${QRS4_ABOUT[j]}, and ${short} is not for that.`]) }); }
+// Is this a safe place when we hear thunder? A building or a closed car is, and a tree, water, an open field or a slide is not.
+export const QRS4_THUNDER = { house: ['house', true, 'its walls and roof keep us safe'], school: ['school', true, 'its walls and roof keep us safe'], car: ['car', true, 'its hard roof and shut windows keep us safe'], bus: ['bus', true, 'its hard roof and shut windows keep us safe'], tree: ['tree', false, 'lightning can hit a tall tree'], pool: ['pool', false, 'lightning can hit water'], field: ['open field', false, 'nothing keeps lightning away in an open field'], slide: ['slide', false, 'nothing keeps lightning away on a slide'] };
+function qrs4CastSafe(rng) { const good = rng() < 0.5; const k = pick(rng, Object.keys(QRS4_THUNDER).filter((x) => QRS4_THUNDER[x][1] === good)); const why = QRS4_THUNDER[k][2]; const first = rng() < 0.5; const yes = first === good;
+  return qrs4Ask(rng, { story: 'Benedict hears thunder.', prompt: first ? 'Is this a safe place?' : 'Should he leave this place?', show: `safe.${k}`, yes, key: `qrs4 thunder ${k}`, explain: `${yes ? 'Yes' : 'No'}. ${good ? `This is a ${QRS4_THUNDER[k][0]}, and ${why}` : qrs4Cap(why)}.`, why: `would mean this place is ${good ? 'not safe' : 'safe'}, but ${why}.` }); }
+Object.assign(GENERATORS, {
+  'sk-push-how': (rng) => qrs4PushHow(rng), 'sk-push-way': (rng) => qrs4PushWay(rng), 'sk-push-fair': (rng) => qrs4PushFair(rng), 'sk-push-worked': (rng) => qrs4PushWorked(rng), 'sk-push-next': (rng) => qrs4PushNext(rng),
+  'sk-shade-roof': (rng) => qrs4ShadeRoof(rng), 'sk-shade-where': (rng) => qrs4ShadeWhere(rng), 'sk-shade-ice': (rng) => qrs4ShadeIce(rng), 'sk-shade-fix': (rng) => qrs4ShadeFix(rng), 'sk-shade-plan': (rng) => qrs4ShadePlan(rng),
+  'sk-home-who': (rng) => qrs4HomeWho(rng), 'sk-home-where': (rng) => qrs4HomeWhere(rng), 'sk-home-need': (rng) => qrs4HomeNeed(rng), 'sk-home-missing': (rng) => qrs4HomeMissing(rng), 'sk-home-yesno': (rng) => qrs4HomeYes(rng),
+  'sk-change-who': (rng) => qrs4ChangeWho(rng), 'sk-change-why': (rng) => qrs4ChangeWhy(rng), 'sk-change-clue': (rng) => qrs4ChangeClue(rng), 'sk-change-help': (rng) => qrs4ChangeHelp(rng), 'sk-change-yesno': (rng) => qrs4ChangeYes(rng),
+  'sk-cast-read': (rng) => qrs4CastRead(rng), 'sk-cast-pack': (rng) => qrs4CastPack(rng), 'sk-cast-act': (rng) => qrs4CastAct(rng), 'sk-cast-ask': (rng) => qrs4CastAsk(rng), 'sk-cast-safe': (rng) => qrs4CastSafe(rng),
+});
+
 export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
   // Pass QQ: a group past ten by its parts, a full ten frame and 4 more, never by its number, which is what the question asks.
@@ -60856,6 +61297,8 @@ export function describeChoice(choice, q = null) {
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
+  // The nature pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
+  const natureSaid = qrs4Said(raw); if (natureSaid) return natureSaid;
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;

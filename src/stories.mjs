@@ -15931,6 +15931,13 @@ export const COLOR_PAGES = {
   'count-to-100': ['D442', 'A girl standing on a school rug beside a big wall chart of empty squares, a shelf with three books and a plant in a pot on the other side of her, drawn as an outline to color'],
   // Heavier and holds more's coloring page (pass QQ, engineer KC8): a balance with a rock and a feather, a tall vase and a short tub, and a bucket.
   'heavier-and-holds-more': ['D443', 'A classroom table with a two-pan balance, a big round rock in the low pan and one feather in the high pan, a tall thin vase and a short wide tub beside it, a bucket with a handle on the floor, a window with a striped curtain and a shelf of plain boxes behind'],
+  // Coloring pages of the five new science lessons (pass QR, engineer S4): a ramp and a truck, a blanket roof, a forest home, a beaver's dam, and
+  // what gets us ready for rain. No people.
+  'test-a-push': ['D468', 'A wide wooden ramp made from a board leaning on a block, a big toy truck rolling down it, a flag on a pole at the end of the floor, and a big round ball with stripes beside a plump pillow, drawn as an outline to color'],
+  'make-some-shade': ['D469', 'A big striped blanket held up on four poles like a roof, a teddy bear sitting under it on a round mat, a tall glass of water beside the bear, two big flowers in the grass and a round sun above, drawn as an outline to color'],
+  'a-place-to-live': ['D470', 'A squirrel holding a nut on the branch of a big tree with a round hole in its trunk, a bear at the opening of a rocky den, a stream running past and a bush with big round berries, drawn as an outline to color'],
+  'who-changed-this-place': ['D471', 'A beaver sitting on a dam of thick sticks across a stream, a bird\'s nest with two eggs on a branch above it, and a spider web with a small spider between two bushes, drawn as an outline to color'],
+  'get-ready-for-weather': ['D472', 'A big rain cloud with fat raindrops over a small house, a pair of rain boots and an umbrella by the door, a coat on a hook and a flashlight on a small table, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

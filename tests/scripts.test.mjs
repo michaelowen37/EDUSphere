@@ -190,6 +190,9 @@ const PICTURE_NAMES = {
   // Rules, helpers who serve and votes (pass QT, engineer CA: Rules at home, at school and in town to We vote): a line names every picture it
   // shows, by the word or two that tell it (qtcaHeard).
   serve: { every: true, unnamed: (h, said) => L.qtcaTokens(h).filter((t) => !L.qtcaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtcaName(t)) },
+  // Animals, places by day and at night, and a tale's trouble, try and fix (pass QU, engineer A: kindergarten's story lessons): a line names every
+  // picture it shows, by the word or two that tell it (quaHeard).
+  tale: { every: true, unnamed: (h, said) => L.quaTokens(h).filter((t) => !L.quaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.quaTokName(t)) },
   // Senses, shapes in the dark, faces, friends, reasons and shares (pass QT, engineer PS: My brain and my senses to Fair shares): a line names
   // every picture it shows, by the word or two that tell it (qtpsHeard).
   mind: { every: true, unnamed: (h, said) => L.qtpsTokens(h).filter((t) => !L.qtpsHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtpsName(t)) },

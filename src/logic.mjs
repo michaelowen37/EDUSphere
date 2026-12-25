@@ -4917,7 +4917,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'letter-sounds',
-    order: 3,
+    order: 9,
     title: 'Letter sounds',
     tagline: 'What each letter says',
     requires: ['big-and-small-letters'],
@@ -4938,7 +4938,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'beginning-sounds',
-    order: 4,
+    order: 12,
     title: 'Beginning sounds',
     tagline: 'Which picture starts with it?',
     requires: ['letter-sounds'],
@@ -4961,7 +4961,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'ending-sounds',
-    order: 5,
+    order: 13,
     title: 'Ending sounds',
     tagline: 'The sound at the end',
     requires: ['beginning-sounds'],
@@ -4983,7 +4983,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'rhymes',
-    order: 4,
+    order: 14,
     title: 'Rhymes',
     tagline: 'Words that sound alike',
     requires: ['letter-sounds'],
@@ -5005,7 +5005,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'tracing-letters',
-    order: 5,
+    order: 4,
     title: 'Tracing letters',
     tagline: 'Draw them with your finger',
     requires: ['letter-names'],
@@ -5022,16 +5022,17 @@ function LETTER_MODULES() { return [
         { say: 'E is a line down, then three lines across, at the top, the middle and the bottom.', show: { kind: 'trace', text: 'E' } },
         { say: 'F is like E without the bottom line, so it has one line down and two lines across.', show: { kind: 'trace', text: 'F' } },
         { say: 'O goes around. Start at the top, go around to the left, and come back to the dot.', show: { kind: 'trace', text: 'O' } },
-        { say: 'C goes around too, but it stops before it closes, like a cookie with a bite out of it.', show: { kind: 'trace', text: 'C' } },
-        { say: 'Start at the dot every time, so your letters come out the same way again and again.', show: null },
+        { say: 'C goes around too, but it stops before it closes.', show: { kind: 'trace', text: 'C' } },
+        { say: 'Lift your finger when one line ends, and start the next line at its own dot. Do it the same way every time, and your hand learns the letter.', show: { kind: 'trace', text: 'H' } },
+        { say: 'Your turn, with a grown-up. Draw one of these letters in the air with your finger, and ask which letter it is.', show: { kind: 'trace', text: 'T' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the capital letters L, T, I, H, E, F, O and C over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-easy', 'rt-trace-easy', 'rt-trace-round', 'rt-trace-first', 'rt-trace-first'],
   },
   {
     id: 'tracing-small-letters',
-    order: 6,
+    order: 18,
     title: 'Tracing small letters',
     tagline: 'The little ones',
     requires: ['tracing-letters'],
@@ -5041,7 +5042,7 @@ function LETTER_MODULES() { return [
       keyIdea: 'Most small letters sit low, and a few reach up tall. Start at the dot.',
       example: { kind: 'trace', text: 'l', caption: 'One tall line, straight down. That is small l.' },
       script: [
-        { say: 'Most small letters sit low, but small l reaches up tall. It is one line, straight down.', show: { kind: 'trace', text: 'l' } },
+        { say: 'Most small letters sit low, but small l reaches up tall. It is one line, straight down, and it looks just like big I.', show: { kind: 'trace', text: 'l' } },
         { say: 'Small i is a short line down, then a dot on top.', show: { kind: 'trace', text: 'i' } },
         { say: 'Small t reaches up too. Go down, then make a short line across.', show: { kind: 'trace', text: 't' } },
         { say: 'Small o is a little circle. Start at the top and go around to the left.', show: { kind: 'trace', text: 'o' } },
@@ -5050,18 +5051,19 @@ function LETTER_MODULES() { return [
         { say: 'Small x is two slanted lines that cross in the middle.', show: { kind: 'trace', text: 'x' } },
         { say: 'Small n is a line down, then a hump that goes over and down.', show: { kind: 'trace', text: 'n' } },
         { say: 'Small u goes down, curves around the bottom and up, then makes a short line down.', show: { kind: 'trace', text: 'u' } },
-        { say: 'Start at the dot, follow the arrow, and keep the short letters low on the line.', show: null },
+        { say: 'Start at the dot, follow the arrow, and keep the short letters low on the line.', show: { kind: 'trace', text: 'n' } },
+        { say: 'Your turn, with a grown-up. Find a small o in a book, and trace it with your finger. Start at the top and go around to the left.', show: { kind: 'trace', text: 'o' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the small letters l, i, t, o, c, v, x, n and u over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-small-easy', 'rt-trace-small-easy', 'rt-trace-small-round', 'rt-trace-small-round', 'rt-trace-small-any'],
   },
   {
     id: 'tracing-more-letters',
-    order: 7,
+    order: 6,
     title: 'More letters to trace',
     tagline: 'Zigzags and crosses',
-    requires: ['tracing-small-letters'],
+    requires: ['trace-slant-letters'],
     needsTouch: true,
     lesson: {
       paragraphs: ['Some letters zigzag, with lines that slant one way and then the other. Z, W and M zigzag. Other letters have lines that cross or meet in the middle, like X, Y and K.', 'These letters take more than one line, so lift your finger when a line ends and start the next one at its own dot. Each slant goes the way its arrow points.'],
@@ -5070,19 +5072,20 @@ function LETTER_MODULES() { return [
       script: [
         { say: 'Some letters zigzag. Z goes across the top, slants down to the left, then goes across the bottom.', show: { kind: 'trace', text: 'Z' } },
         { say: 'W zigzags too. Slant down, up, down and up again, like two V shapes side by side.', show: { kind: 'trace', text: 'W' } },
-        { say: 'M starts with a line straight down. Then go back to the top, slant down to the middle, slant up and go straight down.', show: { kind: 'trace', text: 'M' } },
+        { say: 'M starts the way N does, with a line straight down. Then go back to the top, slant down to the middle, slant up and go straight down.', show: { kind: 'trace', text: 'M' } },
         { say: 'Some letters cross. X is two slanted lines that cross in the middle.', show: { kind: 'trace', text: 'X' } },
         { say: 'Y is two slants that meet in the middle, then one line straight down.', show: { kind: 'trace', text: 'Y' } },
         { say: 'K is a line down, then two slants that meet it in the middle, one coming in and one going out.', show: { kind: 'trace', text: 'K' } },
-        { say: 'Lift your finger between lines, and start each new line at its own dot.', show: null },
+        { say: 'Lift your finger between lines, and start each new line at its own dot.', show: { kind: 'trace', text: 'K' } },
+        { say: 'Your turn. Put one arm across the other to make a big X. Your arms slant, and they cross in the middle.', show: { kind: 'trace', text: 'X' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the capital letters Z, W, M, X, Y and K over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-more', 'rt-trace-more', 'rt-trace-mixed', 'rt-trace-more', 'rt-trace-mixed'],
   },
   {
     id: 'syllables',
-    order: 8,
+    order: 15,
     title: 'Clapping syllables',
     tagline: 'The beats in a word',
     requires: ['rhymes'],
@@ -5105,7 +5108,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'sounding-out',
-    order: 9,
+    order: 23,
     title: 'Sounding out words',
     tagline: 'Three sounds make a word',
     requires: ['letter-sounds'],
@@ -5131,7 +5134,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'which-way-we-read',
-    order: 10,
+    order: 26,
     title: 'Which way we read',
     tagline: 'Left to right, top to bottom',
     requires: ['letter-names'],
@@ -5154,7 +5157,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'word-meanings',
-    order: 11,
+    order: 28,
     title: 'What a word means',
     tagline: 'Pictures tell you',
     requires: ['sounding-out'],
@@ -5180,10 +5183,10 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'trace-slant-letters',
-    order: 12,
+    order: 5,
     title: 'Trace V, A and N',
     tagline: 'Slanted lines',
-    requires: ['tracing-more-letters'],
+    requires: ['tracing-letters'],
     needsTouch: true,
     lesson: {
       paragraphs: ['Some letters are made of slanted lines, lines that lean like the side of a slide. V, A and N all have slants.', 'V slants down to a point at the bottom, then slants back up. A slants down two ways from its top point and gets a bar across the middle. N goes straight down, then slants down from the top and goes straight up.'],
@@ -5193,18 +5196,19 @@ function LETTER_MODULES() { return [
         { say: 'Some letters lean. V slants down to a point, then slants back up.', show: { kind: 'trace', text: 'V' } },
         { say: 'A starts at its top point. Slant down to the left, go back to the top, slant down to the right, then make a bar across.', show: { kind: 'trace', text: 'A' } },
         { say: 'N starts with a line straight down. Then go back to the top, slant down, and go straight up.', show: { kind: 'trace', text: 'N' } },
-        { say: 'Start at the dot and follow each slant the way the arrow points.', show: null },
+        { say: 'Start at the dot and follow each slant the way the arrow points.', show: { kind: 'trace', text: 'A' } },
+        { say: 'Your turn. Hold up two fingers and spread them apart. Look, your fingers made a V!', show: { kind: 'trace', text: 'V' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the capital letters V, A and N over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['pk-trace-van', 'pk-trace-van', 'pk-trace-van', 'pk-trace-van', 'pk-trace-van'],
   },
   {
     id: 'tracing-bump-capitals',
-    order: 13,
+    order: 7,
     title: 'Trace B, D, P and R',
     tagline: 'A line down, then bumps',
-    requires: ['tracing-more-letters'],
+    requires: ['tracing-letters'],
     needsTouch: true,
     lesson: {
       // Earmark E6, pass KS (TEKS K.2E): the four capitals built from a line down and a bump or two.
@@ -5215,19 +5219,20 @@ function LETTER_MODULES() { return [
         { say: 'Four capital letters start with a line straight down, and then they grow bumps. D is a line down, then from the top one big bump around to the bottom.', show: { kind: 'trace', text: 'D' } },
         { say: 'P is a line down, then from the top a bump out to the middle. The bump swings out to the right and comes back in to the line.', show: { kind: 'trace', text: 'P' } },
         { say: 'B is a line down, then from the top a bump out to the middle, and a bigger bump out to the bottom. Two bumps, the small one on top.', show: { kind: 'trace', text: 'B' } },
-        { say: 'R starts the same as P, a line down and a bump out to the middle, then a slant goes down to the corner, a leg for the letter to stand on.', show: { kind: 'trace', text: 'R' } },
-        { say: 'Line down first, lift your finger, then go back to the top dot for the bump. Start at the dot and follow the arrow.', show: null },
+        { say: 'R starts the same as P, a line down and a bump out to the middle. Then a slant goes down to the corner, a leg for the letter to stand on.', show: { kind: 'trace', text: 'R' } },
+        { say: 'Line down first, lift your finger, then go back to the top dot for the bump. Start at the dot and follow the arrow.', show: { kind: 'trace', text: 'D' } },
+        { say: 'Your turn, with a grown-up. Draw B, D, P or R on your grown-up\'s hand with one finger, and see if they can tell which letter it is.', show: { kind: 'letters', text: 'B D P R' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the capital letters B, D, P and R over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-bumps', 'rt-trace-bumps', 'rt-trace-bumps', 'rt-trace-bumps', 'rt-trace-bumps'],
   },
   {
     id: 'tracing-curve-capitals',
-    order: 14,
+    order: 8,
     title: 'Trace G, J, S, U and Q',
     tagline: 'Letters that curve',
-    requires: ['tracing-bump-capitals'],
+    requires: ['tracing-letters'],
     needsTouch: true,
     lesson: {
       // Earmark E6, pass KS (TEKS K.2E): the capitals built from curves, each said the way its strokes draw it.
@@ -5240,15 +5245,17 @@ function LETTER_MODULES() { return [
         { say: 'U goes down, curves around the bottom and comes back up, with no corners.', show: { kind: 'trace', text: 'U' } },
         { say: 'J is a line down that curls to the left at the bottom.', show: { kind: 'trace', text: 'J' } },
         { say: 'S curves around to the left, then around to the right, winding the way a snake does. Slow down where the line bends.', show: { kind: 'trace', text: 'S' } },
-        { say: 'A curve has no corners, so keep your finger moving smoothly. Start at the dot and follow the arrow.', show: null },
+        { say: 'See how the snake winds? S winds the same way, one curve and then the other, with no corners.', show: { kind: 'pair', a: { kind: 'letters', text: 'S' }, b: { kind: 'icon', name: 'snake' } } },
+        { say: 'A curve has no corners, so keep your finger moving smoothly. Start at the dot and follow the arrow.', show: { kind: 'trace', text: 'G' } },
+        { say: 'Your turn. Draw a big S in the air with your whole arm, slowly, with no corners.', show: { kind: 'trace', text: 'S' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the capital letters G, J, S, U and Q over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-curves', 'rt-trace-curves', 'rt-trace-curves', 'rt-trace-curves', 'rt-trace-curves'],
   },
   {
     id: 'tracing-small-circles',
-    order: 15,
+    order: 19,
     title: 'Trace a, d, g and q',
     tagline: 'A little circle, then a line',
     requires: ['tracing-small-letters'],
@@ -5260,47 +5267,51 @@ function LETTER_MODULES() { return [
       example: { kind: 'trace', text: 'a', caption: 'A little circle, then a short line down the right side. That is small a.' },
       script: [
         { say: 'Four small letters start with a little circle, like small o. This circle starts on its right side, where the line will go. Small a is a little circle, then a short line down its right side.', show: { kind: 'trace', text: 'a' } },
+        { say: 'In books, small a often has a little roof. When we write it, it is a circle and a short line.', show: { kind: 'letters', text: 'a' } },
         { say: 'Small d is a little circle, then a tall line down its right side. The line reaches up high, like small l.', show: { kind: 'trace', text: 'd' } },
         { say: 'Small g is a little circle, then a line down past the bottom that curls to the left.', show: { kind: 'trace', text: 'g' } },
         { say: 'Small q is a little circle, then a line down past the bottom with a little flick.', show: { kind: 'trace', text: 'q' } },
-        { say: 'Circle first. Start at the dot on the right side, go up and around to the left, and come back. Lift your finger, then make the line. Follow the arrow.', show: null },
+        { say: 'Circle first. Start at the dot on the right side, go up and around to the left, and come back. Lift your finger, then make the line. Follow the arrow.', show: { kind: 'trace', text: 'q' } },
+        { say: 'Your turn. Draw small d in the air with your finger, and say it as you go. Circle, then a tall line.', show: { kind: 'trace', text: 'd' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the small letters a, d, g and q over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-small-circles', 'rt-trace-small-circles', 'rt-trace-small-circles', 'rt-trace-small-circles', 'rt-trace-small-circles'],
   },
   {
     id: 'tracing-small-bumps',
-    order: 16,
+    order: 20,
     title: 'Trace b, p, e and f',
     tagline: 'A line, then a bump or a curl',
     requires: ['tracing-small-circles'],
     needsTouch: true,
     lesson: {
       // Earmark E6, pass KS (TEKS K.2E): b and p as a line with a bump, e and f as curls.
-      paragraphs: ['Small b is a tall line down, then from the middle a bump out to the right. Small p is a line down past the bottom, then from the top a bump out to the right. The bump is on the same side for both, so look at the line. In b the line reaches up high, and in p it reaches down low.', 'Small e is a short line across the middle, then up and around to the left, stopping near the bottom. Small f curls over at the top, goes down, then has a short line across.', 'Line first, lift, then the bump. For e, the short line comes first. For f, the curl comes first.'],
+      paragraphs: ['Small b is a tall line down, then from the middle a bump out to the right. Small p is a line down past the bottom, then from the top a bump out to the right. The bump is on the same side for both, so look at the line. In b the line reaches up high, and in p it reaches down low. Small b and small d look like twins, so watch what comes first. For b it is the tall line, and for d it is the little circle.', 'Small e is a short line across the middle, then up and around to the left, stopping near the bottom. Small f curls over at the top, goes down, then has a short line across.', 'Line first, lift, then the bump. For e, the short line comes first. For f, the curl comes first.'],
       keyIdea: 'b is a tall line with a bump, and p is a low line with a bump. e is a short line then a curl around, and f is a curl over then a line down with a bar.',
       example: { kind: 'trace', text: 'b', caption: 'A tall line down, then from the middle a bump out to the right. That is small b.' },
       script: [
         { say: 'Small b is a tall line down, then from the middle a bump out to the right.', show: { kind: 'trace', text: 'b' } },
         { say: 'Small p is a line down past the bottom, then from the top a bump out to the right. The bump is on the same side as b, so look at the line. In b it reaches up high, and in p it reaches down low.', show: { kind: 'trace', text: 'p' } },
+        { say: 'Small b and small d look like twins. For b, the tall line comes first, then the bump. For d, the little circle comes first, then the tall line.', show: { kind: 'letters', text: 'b   d' } },
         { say: 'Small e is a short line across the middle, then up and around to the left, stopping near the bottom.', show: { kind: 'trace', text: 'e' } },
         { say: 'Small f curls over at the top, goes down, then has a short line across.', show: { kind: 'trace', text: 'f' } },
-        { say: 'Line first, lift, then the bump. For e, the short line comes first, and for f, the curl comes first. Start at the dot and follow the arrow.', show: null },
+        { say: 'Line first, lift, then the bump. For e, the short line comes first, and for f, the curl comes first. Start at the dot and follow the arrow.', show: { kind: 'trace', text: 'f' } },
+        { say: 'Your turn, with a grown-up. Draw small b in the air, then small d, and say which part you drew first each time.', show: { kind: 'letters', text: 'b   d' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the small letters b, p, e and f over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-small-bumps', 'rt-trace-small-bumps', 'rt-trace-small-bumps', 'rt-trace-small-bumps', 'rt-trace-small-bumps'],
   },
   {
     id: 'tracing-small-curls',
-    order: 17,
+    order: 21,
     title: 'Trace s, j and y',
     tagline: 'Three more small letters',
-    requires: ['tracing-small-bumps'],
+    requires: ['tracing-curve-capitals'],
     needsTouch: true,
     lesson: {
-      // Earmark E6, pass KS (TEKS K.2E): three more small letters. Small h, k, m, r, w and z are traced in grade 1 until kindergarten has a lesson for them (pass PP).
+      // Earmark E6, pass KS (TEKS K.2E): three more small letters. The six after them, h, k, m, r, w and z, are the next lesson's (trace-small-tall, pass QR).
       paragraphs: ['Small s curves around to the left, then around to the right, winding the way a snake does, the same as big S, only small. Small j is a line down past the bottom that curls to the left, then a dot on top, like small i with a tail.', 'Small y is a short slant down, then a long slant that meets it and keeps going, down below the line, like the tail on g.', 'Now you can trace every big letter and twenty small ones. Six small letters are still to come. Start at the dot and follow the arrow.'],
       keyIdea: 's winds like a snake, and j is i with a curling tail. The letter y is a short slant, then a long slant that meets it and goes below the line.',
       example: { kind: 'trace', text: 'y', caption: 'A short slant down, then a long slant that meets it and goes below the line. That is small y.' },
@@ -5308,11 +5319,50 @@ function LETTER_MODULES() { return [
         { say: 'Small s curves around to the left, then around to the right, winding the way a snake does, the same as big S, only small.', show: { kind: 'trace', text: 's' } },
         { say: 'Small j is a line down past the bottom that curls to the left, then a dot on top, like small i with a tail.', show: { kind: 'trace', text: 'j' } },
         { say: 'Small y is a short slant down, then a long slant that meets it and keeps going, down below the line.', show: { kind: 'trace', text: 'y' } },
-        { say: 'Now you can trace every big letter and twenty small ones. Six small letters are still to come. Start at the dot and follow the arrow.', show: null },
+        { say: 'Now you can trace every big letter and twenty small ones. Six small letters are still to come. Start at the dot and follow the arrow.', show: { kind: 'trace', text: 'y' } },
+        { say: 'Your turn. Draw small s in the air with your finger, and wind it like the snake.', show: { kind: 'pair', a: { kind: 'letters', text: 's' }, b: { kind: 'icon', name: 'snake' } } },
       ],
     },
-    sources: ['Aligned with TEKS K.2E (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality) and CCSS L.K.1.A (print many upper- and lowercase letters).'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the small letters s, j and y over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
     generators: ['rt-trace-small-curls', 'rt-trace-small-curls', 'rt-trace-small-curls', 'rt-trace-small-curls', 'rt-trace-small-curls'],
+  },
+  // Trace h, k, m, r, w and z (pass QR, EARMARKS E16, TEKS K.2E): the last six small letters, which until then were traced only in grade 1. The
+  // lesson's idea is that a new letter is an old letter with one change: small n with a tall line is h, with one more hump m, with its hump
+  // stopped early r; small l with two slants is k; two v's side by side are w; and z is big Z made small. So a child learns the parts of a
+  // letter (its line, its humps, its slants), not only the path. Three slots trace, two of the six letters each, with grade 1's banks, and two
+  // ask about the parts: which letter is made this way, and which letter it is after one change (the QR7 tables, below TRACE_LETTERS).
+  {
+    id: 'trace-small-tall',
+    order: 22,
+    title: 'Trace h, k, m, r, w and z',
+    tagline: 'New letters from old ones',
+    requires: ['tracing-small-letters'],
+    needsTouch: true,
+    lesson: {
+      paragraphs: ['Most new letters are a letter you know with one change. Small n is a short line with one hump. Make its line tall, and it is small h. Add one more hump, and it is small m. Stop its hump early, and it is small r, a short line with a little hook.', 'Small l is a tall line. Add two slants, one in and one out, and it is small k. Small v is two slants that meet in a point at the bottom, and two of them side by side make small w, four slants in a zigzag. Small z looks like big Z, only smaller.', 'Start at the dot, follow the arrow, and look at the parts. The line, the humps and the slants tell you which letter it is.'],
+      keyIdea: 'A new letter is often an old letter with one change. Look at its line, its humps and its slants.',
+      example: { kind: 'trace', text: 'h', caption: 'A tall line down, then up, over the hump and down. That is small h.' },
+      script: [
+        { say: 'Six small letters are left to trace, h, k, m, r, w and z. Most of them are a letter you know with one change.', show: { kind: 'letters', text: 'h k m r w z' } },
+        { say: 'This is small n, a short line with one hump. You know how to make it.', show: { kind: 'trace', text: 'n' } },
+        { say: 'Make its short line tall. Which small letter is it now? Small h! Go down the tall line, then from the middle go up, over the hump and down.', show: { kind: 'trace', text: 'h' } },
+        { say: 'Small h is a tall line with one hump. Small n has a short line, so the line tells you which one it is.', show: { kind: 'letters', text: 'h   n' } },
+        { say: 'Here is small n again. Add one more hump, and it is small m, a short line with two humps. Go down, then up and over one hump, and up and over the next.', show: { kind: 'trace', text: 'm' } },
+        { say: 'Small n can change one more way. Stop its hump early, and it is small r, a short line with a little hook. Go down, then up and over, and stop.', show: { kind: 'trace', text: 'r' } },
+        { say: 'Let\'s count the humps. Small r has only a hook, small n has one hump, and small m has two.', show: { kind: 'letters', text: 'r   n   m' } },
+        { say: 'This is small l, a tall line and nothing more. Add two slants, one in and one out, and it is small k.', show: { kind: 'letters', text: 'l   k' } },
+        { say: 'Small k is a tall line with two slants. Go down the tall line. Then slant in to meet it, and slant out to the bottom.', show: { kind: 'trace', text: 'k' } },
+        { say: 'This is small v, two slants that meet in a point at the bottom. Add another v right beside it, and it is small w.', show: { kind: 'letters', text: 'v   w' } },
+        { say: 'Small w is four slants in a zigzag. Slant down, up, down and up, all in one line.', show: { kind: 'trace', text: 'w' } },
+        { say: 'Small m and small w can look alike. Small m has humps, and humps are round. Small w has slants, and slants are straight.', show: { kind: 'letters', text: 'm   w' } },
+        { say: 'Small z looks like big Z, only smaller. It is a line across, a slant, and a line across, and the slant goes down to the left.', show: { kind: 'trace', text: 'z' } },
+        { say: 'A change can go the other way, too. Take one hump away from small m, and it is small n. Keep just half of small w, and it is small v.', show: { kind: 'letters', text: 'm   n   w   v' } },
+        { say: 'You can trace every letter now, big and small. Start at the dot and follow the arrow.', show: { kind: 'trace', text: 'k' } },
+        { say: 'Your turn, with a grown-up. Draw small n in the air with your finger. Then make one change, and ask which small letter it is now.', show: { kind: 'trace', text: 'n' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2E in part (develop handwriting by accurately forming all uppercase and lowercase letters using appropriate directionality; this lesson teaches tracing the small letters h, k, m, r, w and z over a model, each line in its direction, and leaves out the other letters and writing a letter with no model) and Common Core L.K.1.A in part (print many upper- and lowercase letters; this lesson teaches tracing the same letters, and leaves out printing them with no model).'],
+    generators: ['r1-trace-tall', 'r1-trace-bumps', 'r1-trace-zigzag', 'qr7-made-of', 'qr7-one-change'],
   },
 ]; }
 
@@ -57183,7 +57233,7 @@ export const TRACE_LETTERS = {
 const TRACE_EASY = ['L', 'T', 'I', 'H', 'E', 'F'];
 const TRACE_MEDIUM = ['V', 'A', 'N', 'M'];
 const TRACE_ANY = Object.keys(TRACE_LETTERS).filter((k) => k.length === 1 && /[A-Z]/.test(k));
-const TRACE_MORE = ['K', 'W', 'X', 'Y', 'Z'];
+const TRACE_MORE = ['K', 'M', 'W', 'X', 'Y', 'Z'];   // M since pass QR: only two of its lesson's five slots could trace it, so a round could miss it
 // Tracing families (pass JV): each kindergarten tracing lesson traces every letter its questions ask, one family at a time.
 const TRACE_ROUND = ['O', 'C'];
 const TRACE_FIRST = [...TRACE_EASY, ...TRACE_ROUND];
@@ -57642,7 +57692,7 @@ Object.assign(GENERATORS, {
     return { type: 'trace', traceKind: 'dots', story: null, prompt: `Connect the dots to make a ${name}.`, choices: [], answer: name,
       explain: `That makes a ${name}. Start at 1 and go in order.`, visual: null, explainVisual: null };
   },
-  'rt-trace-mixed': traceQuestion([...TRACE_MORE, 'M']),   // zigzags and crosses, the letters its lesson traces (pass JV)
+  'rt-trace-mixed': traceQuestion(TRACE_MORE),   // the same six letters since pass QR; the id stays, since saved rounds name it
   'rt-trace-small-easy': traceQuestion(TRACE_SMALL_EASY),
   'rt-trace-bumps': traceQuestion(TRACE_BUMPS),
   'rt-trace-curves': traceQuestion(TRACE_CURVES),
@@ -57655,6 +57705,52 @@ Object.assign(GENERATORS, {
   'r1-trace-bumps': traceQuestion(TRACE_SMALL_BUMPS),
   'r1-trace-zigzag': traceQuestion(TRACE_SMALL_ZIGZAG),
   'r1-trace-any-small': traceQuestion(TRACE_SMALL_MORE),
+});
+// Pass QR: the parts of a small letter (Trace h, k, m, r, w and z, trace-small-tall). In plain terms: the lesson says each letter by its parts,
+// its line, its humps and its slants, and shows that a new letter is an old one with one change. Two banks ask about that, beside the lesson's
+// three tracing banks, so a child thinks about how a letter is made as well as following its path.
+// QR7_PARTS is each letter's parts, in the lesson's own words.
+const QR7_PARTS = {
+  h: 'a tall line with one hump', n: 'a short line with one hump', m: 'a short line with two humps', r: 'a short line with a little hook',
+  k: 'a tall line with two slants', w: 'four slants in a zigzag', v: 'two slants that meet in a point at the bottom', z: 'a line across, a slant, and a line across',
+};
+// Which letter is made of these parts. For each letter asked, the three that may stand beside it, each with the reason heard after a tap on it:
+// that letter's own parts against the parts the question names. The right letter is never said.
+const QR7_MADE = {
+  h: { n: 'has a short line, and we want a tall one.', k: 'has slants, and we want a hump.', m: 'has a short line and two humps.' },
+  n: { h: 'has a tall line, and we want a short one.', m: 'has two humps, and we want just one.', r: 'has only a hook, and we want a whole hump.' },
+  m: { n: 'has just one hump, and we want two.', h: 'has a tall line and just one hump.', w: 'has slants, and we want humps.' },
+  r: { n: 'has a whole hump, and we want a little hook.', m: 'has two whole humps, and we want a little hook.', k: 'has a tall line, and we want a short one.' },
+  k: { h: 'has a hump, and we want slants.', r: 'has a short line and a hook, and no slants.', v: 'has two slants, and no tall line.' },
+  w: { v: 'has just two slants, and we want four.', z: 'has just one slant, and we want four.', m: 'has round humps, and we want slants.' },
+  v: { w: 'has four slants, and we want just two.', z: 'has just one slant, and we want two.', k: 'has a tall line, and we want only slants.' },
+  z: { w: 'has four slants, and no line across.', v: 'has two slants, and no line across.', r: 'has a hook, and no line across.' },
+};
+// One change: the letter the child starts with, the change, the letter it makes, and the three letters that may stand beside it, each with its
+// reason. The letter it starts from is never a choice, and small z is in none, since no one change here makes it.
+const QR7_CHANGES = [
+  { from: 'n', to: 'h', change: 'Make its short line tall.', not: { m: 'has two humps, and we did not add a hump.', r: 'has a short line, and we made the line tall.', k: 'has slants, and we kept the hump.' } },
+  { from: 'n', to: 'm', change: 'Add one more hump.', not: { h: 'has a tall line, and we kept the line short.', r: 'has only a hook, and we added a hump.', w: 'has slants, and we added a hump.' } },
+  { from: 'n', to: 'r', change: 'Stop its hump early, so it is only a hook.', not: { h: 'has a tall line, and we kept the line short.', m: 'has two humps, and we stopped the hump early.', v: 'has slants, and we kept the short line.' } },
+  { from: 'h', to: 'n', change: 'Make its tall line short.', not: { m: 'has two humps, and we did not add a hump.', r: 'has only a hook, and we kept the whole hump.', k: 'has a tall line, and we made the line short.' } },
+  { from: 'm', to: 'n', change: 'Take one hump away.', not: { h: 'has a tall line, and we kept the line short.', r: 'has only a hook, and we kept one whole hump.', w: 'has slants, and we kept a hump.' } },
+  { from: 'r', to: 'n', change: 'Keep its hook going, over and all the way down.', not: { m: 'has two humps, and one hook makes just one.', h: 'has a tall line, and we kept the line short.', v: 'has slants, and we kept the short line.' } },
+  { from: 'v', to: 'w', change: 'Add another v right beside it.', not: { m: 'has round humps, and we added straight slants.', n: 'has a hump, and we added only slants.', k: 'has a tall line, and we added only slants.' } },
+  { from: 'w', to: 'v', change: 'Keep just half of it.', not: { m: 'has round humps, and small w has only slants.', n: 'has a hump, and small w has only slants.', k: 'has a tall line, and small w has only slants.' } },
+  { from: 'l', to: 'h', change: 'Add one hump, starting from the middle.', not: { n: 'has a short line, and we kept the line tall.', r: 'has a short line, and we kept the line tall.', k: 'has slants, and we added a hump.' } },
+  { from: 'l', to: 'k', change: 'Add two slants, one in and one out.', not: { h: 'has a hump, and we added slants.', v: 'has no tall line, and we kept the tall line.', w: 'has no tall line, and we kept the tall line.' } },
+];
+// A letter's parts as a sentence: Small h is a tall line with one hump.
+const qr7Says = (x) => `Small ${x} is ${QR7_PARTS[x]}.`;
+// Two of the three wrong letters, and the reason for each that is dealt.
+const qr7Deal = (rng, answer, not) => { const choices = shuffle(rng, [answer, ...shuffle(rng, Object.keys(not)).slice(0, 2)]); return { choices, answer, whyNot: p3WhyNot(choices, answer, (x) => ({ name: `Small ${x}`, why: not[x] })), alsoRight: [] }; };
+Object.assign(GENERATORS, {
+  // Which small letter is a tall line with one hump?
+  'qr7-made-of': (rng) => { const x = pick(rng, Object.keys(QR7_PARTS));
+    return { type: 'choice', story: null, prompt: `Which small letter is ${QR7_PARTS[x]}?`, ...qr7Deal(rng, x, QR7_MADE[x]), explain: qr7Says(x), visual: null, explainVisual: { kind: 'letters', text: x } }; },
+  // This is small n. Make its short line tall. Which small letter is it now?
+  'qr7-one-change': (rng) => { const c = pick(rng, QR7_CHANGES);
+    return { type: 'choice', story: `This is small ${c.from}. ${c.change}`, prompt: 'Which small letter is it now?', ...qr7Deal(rng, c.to, c.not), explain: `It is small ${c.to} now. ${qr7Says(c.to)}`, visual: { kind: 'letters', text: c.from }, explainVisual: { kind: 'letters', text: `${c.from}   ${c.to}` } }; },
 });
 // Words a kindergartener knows, each starting with one clear consonant sound.
 const SOUND_WORDS = [
@@ -76826,7 +76922,7 @@ export function encouragementFor(events, moduleId, mastered) {
     const p = deriveProgress(events).perModule[moduleId];
     if (p && p.passed && !p.mastered) {
       const inCourse0 = MODULES.filter((m) => m.courseId === mod.courseId).sort((a, b) => a.order - b.order);
-      const next0 = inCourse0.find((m) => m.order === mod.order + 1);
+      const next0 = inCourse0[inCourse0.findIndex((m) => m.id === mod.id) + 1];   // the next in the course's order, though a number be skipped (pass QR)
       const opened = next0 ? `**${next0.title}** is open now.` : 'That was the last module in this course.';
       const first = `You passed **${lowerTitle(mod.title)}!** Way to go!`;
       const later = 'Come back on another day and pass it again to earn the star. Doing it again after a gap is the real test of whether it stuck.';
@@ -76837,7 +76933,7 @@ export function encouragementFor(events, moduleId, mastered) {
   const course = getCourse(mod.courseId);
   const progress = deriveProgress(events);
   const inCourse = MODULES.filter((m) => m.courseId === mod.courseId).sort((a, b) => a.order - b.order);
-  const next = inCourse.find((m) => m.order === mod.order + 1);
+  const next = inCourse[inCourse.findIndex((m) => m.id === mod.id) + 1];
   const courseDone = inCourse.every((m) => progress.masteredIds.includes(m.id));
   if (!mastered) {
     const p = progress.perModule[moduleId];

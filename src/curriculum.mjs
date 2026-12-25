@@ -4773,7 +4773,7 @@ export const CURRICULUM = [
   },
   {
     grade: 'K', subject: 'Health', status: 'ready',
-    source: 'Texas Essential Knowledge and Skills, Health Education, Kindergarten (§115.12, Adopted 2020); national guidance from the CDC, the American Dental Association and USDA MyPlate, shown in the Common Core column.',
+    source: 'Texas Essential Knowledge and Skills, Health Education, Kindergarten (§115.12, Adopted 2020); the National Health Education Standards, third edition (SHAPE America, 2024), and national guidance from the CDC, the American Dental Association and USDA MyPlate, shown in the Common Core column.',
     standards: [
       { framework: 'TEKS', code: 'K.2B', text: 'Identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth.', moduleIds: ['washing-hands', 'brushing-teeth'] },
       { framework: 'TEKS', code: 'K.2A', text: 'Name people who can provide health care guidance such as parents, family members, other trusted adults, teachers, and health care professionals.', moduleIds: ['health-helpers'] },   // earmark E4 part one (pass KO)
@@ -4802,8 +4802,18 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.13A', text: 'Discuss the proper usage of medications.', moduleIds: ['medicines-and-harmful-things'] },
       { framework: 'TEKS', code: 'K.13B', text: 'Discuss the harmful effects of alcohol, tobacco, and drugs on physical health.', moduleIds: ['medicines-and-harmful-things'] },
       { framework: 'TEKS', code: 'K.14', text: 'Identify refusal skills and how to get help from a parent or another trusted adult in unsafe situations involving the use or misuse of alcohol, tobacco, and other drugs.', moduleIds: ['medicines-and-harmful-things'] },
-      { framework: 'CCSS', code: 'NHES 1.2.1', text: 'Identify that healthy behaviors impact personal health.', moduleIds: ['washing-hands', 'brushing-teeth', 'sleep-k', 'health-helpers', 'portions-and-allergies', 'emergencies-and-helmets', 'my-space-and-my-no', 'about-bullying', 'safe-play-and-my-address', 'medicines-and-harmful-things'] },
-      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Demonstrate healthy practices and behaviors to maintain or improve personal health.', moduleIds: ['my-plate'] },
+      { framework: 'CCSS', code: 'NHES 1.2.1', text: 'Identify that healthy behaviors impact personal health.', moduleIds: ['washing-hands', 'brushing-teeth', 'sleep-k'] },
+      // Pass QS (engineer H3): the third edition's own words (SHAPE America, 2024) for the seven lessons on staying safe and well; each line says in part where a child would have to demonstrate or explain it.
+      { framework: 'CCSS', code: 'NHES 1.2.3', text: 'Identify ways to prevent or reduce risks for illnesses and injuries.', moduleIds: ['health-helpers', 'portions-and-allergies', 'emergencies-and-helmets', 'safe-play-and-my-address', 'medicines-and-harmful-things'] },
+      { framework: 'CCSS', code: 'NHES 1.2.7', text: 'Explain when it is important to seek health care.', moduleIds: ['health-helpers'] },
+      { framework: 'CCSS', code: 'NHES 3.2.1', text: 'Identify characteristics of trusted adults and other individuals who support health and well-being.', moduleIds: ['my-space-and-my-no'] },
+      { framework: 'CCSS', code: 'NHES 3.2.2', text: 'Demonstrate when and how to seek help from others at home, at school, or in the community.', moduleIds: ['emergencies-and-helmets'] },
+      { framework: 'CCSS', code: 'NHES 3.2.3', text: 'Locate school and community health helpers.', moduleIds: ['health-helpers'] },
+      { framework: 'CCSS', code: 'NHES 4.2.3', text: 'Demonstrate communication skills and strategies to use if uncomfortable, unsafe, or harmed.', moduleIds: ['my-space-and-my-no', 'medicines-and-harmful-things'] },
+      { framework: 'CCSS', code: 'NHES 4.2.4', text: 'Recognize ways to communicate and respect the boundaries of self and others.', moduleIds: ['my-space-and-my-no'] },
+      { framework: 'CCSS', code: 'NHES 4.2.5', text: 'Demonstrate ways to show kindness and compassion.', moduleIds: ['about-bullying'] },
+      { framework: 'CCSS', code: 'NHES 8.2.2', text: 'Identify a variety of ways to support others in making health-promoting choices.', moduleIds: ['about-bullying'] },
+      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Identify practices and behaviors that support health and well-being of self and others.', moduleIds: ['my-plate', 'portions-and-allergies'] },
     ],
   },
   {

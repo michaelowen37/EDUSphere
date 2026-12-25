@@ -14455,7 +14455,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   //    question, or its question where it has no setup), with its answer after it in the same line (the lesson brief's item 31; RULES-AUDIT's
   //    row on a lesson that models every kind its banks ask). Plants: the lines with every such question taken out, as pass NZ left them,
   //    each lesson and bank caught; and two near misses, a question at a line's end with no answer after it, and the answer before it.
-  const KIND_BANKS = ['pk3-magic-word', 'ck-good-choice', 'pk-whose-turn', 'pk-while-waiting', 'p4-play-plan', 'p4-play-part', 'p4-plan-yesno', 'p4-plan-together', 'p4-plan-what', 'ck-which-helper', 'ck-job-tool', 'pk-helper-where', 'pk-helper-scene'];   // kindergarten's three (ck-why-rule, ck-enforce, ck-why-work) are held by qtcat since pass QT, which rebuilt them
+  const KIND_BANKS = ['pk3-magic-word', 'ck-good-choice', 'pk-whose-turn', 'pk-while-waiting', 'p4-play-plan', 'p4-play-part', 'p4-plan-yesno', 'p4-plan-together', 'p4-plan-what', 'ck-which-helper', 'ck-job-tool', 'pk-helper-where', 'pk-helper-scene'];   // kindergarten's three (ck-why-rule, ck-enforce, ck-why-work) are held by qtcat since pass QT, which rebuilt them, so 17 pairs of a lesson and a bank are read here where 20 were
   const answerWords = (a) => String(/^[a-z]+:/.test(a) ? L.describeChoice(a).replace(/^the /i, '') : a).toLowerCase();
   // Every question and answer a bank asks, each pair once (a question can have more than one answer, as the waiting question's three).
   const asksOf = (g) => [...new Set(gen(g, 400).map((q) => JSON.stringify([[q.story, q.prompt].filter(Boolean).join(' '), q.answer])))].map((x) => JSON.parse(x));
@@ -14468,7 +14468,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const kindNow = kindUnasked(linesOf); const kindNZ = kindUnasked(unasked);
   const magic = ASKS['pk3-magic-word'][0]; const nearEnd = askedIn(`Practice it. ${magic[0]}`, [magic]); const nearBefore = askedIn(`${magic[1]}! ${magic[0]}`, [magic]);
   ok(`each kind of question A200 names is asked on a line of every lesson that deals its bank, in the bank's own words with its answer after it (${pairs.length} lessons and banks, ${KIND_BANKS.length} banks); planted, the lines with those questions taken out (${kindNZ.length} unasked), each caught, and a question with no answer after it and one after its answer, each caught`,
-    kindNow.length === 0 && kindNZ.length === pairs.length && pairs.length >= 20 && !nearEnd && !nearBefore, JSON.stringify({ kindNow, kindNZ: kindNZ.length, nearEnd, nearBefore }));
+    kindNow.length === 0 && kindNZ.length === pairs.length && pairs.length >= 17 && !nearEnd && !nearBefore, JSON.stringify({ kindNow, kindNZ: kindNZ.length, nearEnd, nearBefore }));
 
   // 3. Words no line says (A201): a shape word in any pre-K bank (the scan found eight lessons, more than the record's pre-K 3), alike and
   //    animal in a matching lesson's banks, and strawberry and sky in Yellow and green's, each said in its own lesson's lines or not heard.

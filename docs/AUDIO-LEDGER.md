@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 23561 clips, 2,989,516 characters in all; the longest clip is 754 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 402 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-25 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 25875 clips, 3,205,802 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 423 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 19002 | 1,973,463 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 21316 | 2,189,749 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -29,9 +29,9 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 Mikey, opening pass MW: "I'm not reviewing any more audio for now since it's kind of pointless.  Makes more sense to review it after Eleven Labs.  Just be sure to add emphasis tags and descriptions within the audio ledger for Eleven.  It will be easier to test later within the artifact instead of opening several browsers and hunting down sounds." So the ledger now carries everything the recordings need, and the listening happens later, in the app itself, once the clips are made.
 
 - **Descriptions.** Every row's description column says in plain words what the clip should sound like: the voice for its age, the way a say-it-together saying is said, the voice a lesson shows, the sounds in it, the words to stress. It is for whoever makes the clip and for the listening in the app; Eleven is sent the text column of every row, and a sound effect's text is the prompt that describes the sound, while its description says what to listen for and is never sent.
-- **Emphasis.** Eleven v4 reads capitals as emphasis (ElevenLabs' best practices: "Capitalization increases emphasis"). A lesson line asks for it where the app's own voice draws a word out inside a longer sentence (each word of a list that starts or ends alike: "DOG, LOG and FOG all end with "/ɑɡ/"."), on the say-it-together game's word in the sentence that names it ("Our word is RED."), and on a word a lesson says strong ("I want the RED circle, not the blue one."); a letter named as a letter is its capital, which Eleven is expected to say by its name (undocumented, so each such clip is heard before use), and the letter A, which a voice can read as the word a, is its name in the phonetic alphabet, "/eɪ/", wherever it is not the article; a story names its letters in its description. 174 lesson clips ask for a stressed word, a line's stress list among them (since round one, the words that change in the pass's four lessons: two DOGS, KICKED). The screen never shows the capitals of a list word, the say-along's word, a stressed word or a letter; a word said strong is in capitals on the screen too, as the lesson writes it.
-- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 284 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
-- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 284 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
+- **Emphasis.** Eleven v4 reads capitals as emphasis (ElevenLabs' best practices: "Capitalization increases emphasis"). A lesson line asks for it where the app's own voice draws a word out inside a longer sentence (each word of a list that starts or ends alike: "DOG, LOG and FOG all end with "/ɑɡ/"."), on the say-it-together game's word in the sentence that names it ("Our word is RED."), and on a word a lesson says strong ("I want the RED circle, not the blue one."); a letter named as a letter is its capital, which Eleven is expected to say by its name (undocumented, so each such clip is heard before use), and the letter A, which a voice can read as the word a, is its name in the phonetic alphabet, "/eɪ/", wherever it is not the article; a story names its letters in its description. 184 lesson clips ask for a stressed word, a line's stress list among them (since round one, the words that change in the pass's four lessons: two DOGS, KICKED). The screen never shows the capitals of a list word, the say-along's word, a stressed word or a letter; a word said strong is in capitals on the screen too, as the lesson writes it.
+- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 438 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
+- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 438 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
 - **The app's own sounds.** Each sound the app makes itself today has a row of its own, below: what Eleven is asked for, and what to listen for when picking a take.
 
 ## The app's own sounds
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 19255 | 2,005,163 |
+| Pre-K to grade 2 | 21569 | 2,221,449 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -102,9 +102,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 864 |
-| story | 5984 |
-| lesson line | 15316 |
+| story title | 885 |
+| story | 6131 |
+| lesson line | 17462 |
 | long story title | 107 |
 | long story | 870 |
 | next long story title | 4 |
@@ -142,7 +142,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S23-1: [a rooster crowing at dawn] Every morning the rooster crowed, and every morning the sun came up. [proud, a little pompous] The rooster was sure he was the one doing it. One crow from him, and up came the sun.
 - S23-2: [softly] Then one morning he slept in. He was so tired from a long day. [sleepy] He tucked his beak under his wing and did not wake up.
 - S23-3: When he finally opened his eyes, the sun was already high in the sky. [surprised] It had come up without him! The rooster could hardly believe it.
-- S23-4: The sun did not need the rooster at all. [calm, explaining] Our Earth turns slowly, like a big ball spinning on a finger. That slow turning is what makes day and night.
+- S23-4: The sun did not need the rooster at all. [calm, explaining] Our Earth is a giant ball, and it turns all the way around once every day. That turning is what makes day and night.
 - S23-5: [slowly] When your side of the Earth turns to face the sun, it is day. When it turns away, it is night, [softly, in wonder] and that is when you can see the stars.
 - S23-6: [a rooster crowing] The rooster crowed anyway the next morning, [amused] just in case. But now he knew the truth. Day and night come from the Earth turning, not from a rooster.
 - S23-7: [slowly, warmly] The sun lights the day. At night the sky is dark. Day and night are the Earth turning.
@@ -172,14 +172,14 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S89-1: [gentle] A bean seed went into a pot of soil, and Mia pushed it down with her thumb. Every morning after that, it got a drink of water.
 - S89-2: [delighted] One day a green sprout came up, and then a leaf, and then two. Mia checked on it every single morning.
 - S89-3: [slowly] The little plant began to lean. It leaned toward the window, toward the sun, a bit more every day.
-- S89-4: [a cupboard door closing] Mia moved the pot into a dark cupboard, just to see what would happen. [worried] A week later the plant drooped, and its leaves had gone pale.
-- S89-5: Back it went to the windowsill, with water and sun. [relieved] In a few days it stood up again and turned green.
-- S89-6: [thoughtful] The plant drank water and soaked up sunlight. Take one away and it drooped, but give it both and it grew.
+- S89-4: [a cupboard door closing] Mia moved the pot into a dark cupboard, just to see what would happen. [worried] A week later its leaves had gone pale, and its stem had grown long and thin.
+- S89-5: Back it went to the windowsill, with water and sun. [relieved] In a few days its leaves turned green again.
+- S89-6: [thoughtful] The plant drank water and soaked up sunlight. Take the sunlight away and it turned pale, but give it both and it grew.
 - S89-7: [slowly, warmly] A plant needs water, sunlight, air, nutrients from the soil, and room to grow.
 
 ### Two cups (S92, hot-and-cold)
 
-- S92-1: The cocoa was hot, so hot that steam came curling up from the cup. [blowing gently] Sam had to blow on it, and wait, and blow on it again.
+- S92-1: The cocoa was hot, so hot that steam came curling up from the cup. [gently] Dad set it on the table, and Sam stayed back and waited for it to cool.
 - S92-2: [shivering] The snow cone was cold. It made his teeth hurt and his hands wet, so he ate it fast.
 - S92-3: He left half the cocoa on the table, with half the snow cone right next to it. [footsteps running off] Then he ran off to play.
 - S92-4: [curious] When he came back, the cocoa was not hot anymore. It was only warm, and by supper it was not even that.
@@ -214,7 +214,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3654-3: Omar pulled the blanket up. [calling out] Mom! he called. [a light switch clicking on] Mom came in and turned on the lamp. [relieved] The room was bright, and the rug was red again.
 - S3654-4: The dark shape was still there, but now Omar could see what made it. It was his coat on its hook. The hall light had hit the coat, and the coat had blocked it. The dark shape was its shadow.
 - S3654-5: Mom held her hand up in front of the lamp. A hand shadow sat on the wall. [playful] She bent two fingers, and the hand turned into a bunny with tall ears. [laughing] Omar laughed and made a dog.
-- S3654-6: [quietly] When Mom turned off the lamp, the shadows went too. No light, no shadows, and no colors either. [sleepy] Omar closed his eyes and slept.
+- S3654-6: [quietly] Then Mom turned off both lights, and the shadows went too. No light, no shadows, and no colors either. [sleepy] Omar closed his eyes and slept.
 - S3654-7: [slowly, warmly] You see things only when there is light. Where something blocks the light, there is a shadow.
 
 ### Priya's rocks (S3659, kinds-of-rocks)
@@ -222,7 +222,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3659-1: [a river murmuring] Priya and Grandma walked by the river with a bag, and Priya kept bending down. She found a gray pebble, a flat white rock and a speckled one with pink spots. [a little out of breath] The bag got heavy fast.
 - S3659-2: [rocks tumbling onto a table] At home she tipped the rocks onto the table. They were all so different. [wondering] How could she put them in rows?
 - S3659-3: First she sorted by color, gray, white and brown. The speckled rock had three colors and fit nowhere, so it got a pile of its own.
-- S3659-4: Next she sorted by size, from tiny pebbles up to the one that filled her hand. After that came shape, round ones here and flat ones there. [pleased] Three ways to sort, and the rocks fit every time.
+- S3659-4: Next she sorted by size, from tiny pebbles up to the one that filled her hand. After that came shape, round ones here and flat ones there. [pleased] Three ways to sort!
 - S3659-5: She rubbed a river pebble, smooth as an egg. [curious] Why is it so smooth? she asked. The river did it, said Grandma. Water rolled it against other rocks for years and years, until every bump wore away.
 - S3659-6: Priya lined her rocks up on the shelf, smooth ones in front and rough ones behind. [proud] The speckled rock sat in the middle.
 - S3659-7: [slowly, warmly] Look at the size of a rock, its shape, its color and how it feels, and you can sort it.
@@ -462,9 +462,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3779-1: Dario liked small o. It was just a circle, around to the left and back to the dot. The other small letters looked harder.
 - S3779-2: [marker squeaking] Watch this, said Miss Fox, and she drew a small o with a short line on its right. Now it is small a, she said, and Dario blinked, because it was o with one line.
 - S3779-3: She drew another o and gave it a tall line, up high. That is d, she said. Then an o with a line that went down past the bottom and curled left. That is g.
-- S3779-4: And q, said Miss Fox, is an o with a line past the bottom and a little flick. Four letters, and every one starts as small o.
-- S3779-5: Dario drew a row of circles. Then he added a short line, a tall line, a curl and a flick. The circles turned into a, d, g and q, one after another.
-- S3779-6: [delighted] They are cousins, said Dario. Small o is the one who came first. He wrote the whole family across the top of his page.
+- S3779-4: And q, said Miss Fox, is an o with a line past the bottom and a little flick. Every one starts with a little circle, like small o. [gently] Start it on the right side, where the line will go.
+- S3779-5: [playful] Dario drew a row of circles. Then he added a short line, a tall line, a curl and a flick. The circles turned into a, d, g and q.
+- S3779-6: [proud] They are cousins, said Dario, and he wrote the whole family across his page.
 - S3779-7: [slowly, warmly] Small a, d, g and q all start with a little circle. Then comes the line, short, tall, curling or with a flick.
 
 ### The bump on the right (S3784, tracing-small-bumps)
@@ -474,7 +474,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3784-3: In p the line reaches down low, under the floor. Imani drew a tall line and a bump, and there was b. She drew a low line and a bump, and there was p.
 - S3784-4: Small e is different, said Miss Fox. Start with a short line across the middle. Then go up and around to the left, and stop near the bottom.
 - S3784-5: And f curls over at the top, comes down, and gets a short line across. Imani drew an e and an f, and then she drew them again, because they felt good.
-- S3784-6: [satisfied] She fixed her pig, with the bump on the right. Then she wrote big and bed and fed, and every bump was where it belonged.
+- S3784-6: [proud] She fixed her pig, with the bump on the right. Then she wrote bed. For b the tall line came first, and for d the little circle came first.
 - S3784-7: [slowly, warmly] The bump goes on the right. Look at the line, up high for b and down low for p.
 
 ### The last three (S3789, tracing-small-curls)
@@ -2102,10 +2102,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S281-1: [curious] Mia had two cards. One said G and one said g, and they did not look alike at all. One was tall, [playful] and one had a tail like a monkey.
 - S281-2: She was sure they were two different letters, because two cards meant two letters. [gently] Her teacher shook her head.
 - S281-3: Her teacher pointed at the big G and asked its name, and Mia said gee. Then her teacher pointed at the small g, and Mia said gee again.
-- S281-4: [delighted] Same name, so the same letter, just in different clothes. One was dressed up tall, and one was dressed down small.
-- S281-5: Mia tried more cards. Big B and small b were both called bee. Big D and small d were both called dee, and every pair had one name.
+- S281-4: [warmly] Same name, so the same letter! They only had different shapes, a big one and a small one.
+- S281-5: [playful] Mia tried more cards. Big A and small a were both called ay. Big M and small m were both called em, and every pair had one name.
 - S281-6: She lined them up with the big letters on top and the small ones underneath. [proud] Twenty-six pairs and fifty-two cards made one alphabet.
-- S281-7: [slowly, warmly] Big and small are the same letter. One is dressed up. One is not.
+- S281-7: [slowly, warmly] Every letter has a big shape and a small shape, and both have the same name.
 
 ### Buh for ball (S284, letter-sounds)
 
@@ -2114,7 +2114,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S284-3: He felt his lips pop right at the start. [a soft lip pop] Buh. That was it, and that was the sound.
 - S284-4: B was the letter and buh was the sound. [slowly, stressing each first sound] Ball started with buh, and so did bat, and so did bug.
 - S284-5: [playground sounds] Leo looked around the playground. Bus was buh, bird was buh, and bench was buh! [delighted] The whole place was full of buh.
-- S284-6: He found seven things that started with buh before recess ended. [a ball bouncing] He bounced the ball on every one of them.
+- S284-6: He found seven things that started with buh before recess ended. [a ball bouncing] He bounced his ball once for every one of them.
 - S284-7: [slowly, warmly] Letters make sounds. The first sound of a word usually tells you its first letter.
 
 ### What starts with mmm (S287, beginning-sounds)
@@ -2124,18 +2124,18 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S287-3: Then she saw her mitten on the dresser and said it slowly. [slowly, humming the m] Mmm-itten. Her lips closed, and they hummed.
 - S287-4: [delighted] Mmm! That was it. Mitten started with mmm, so she held it up high.
 - S287-5: What else? She looked out the window and saw the moon. [slowly, humming] Mmm-oon. Under the bed she found a toy mouse. [slowly, humming] Mmm-ouse.
-- S287-6: Mitten, moon, mouse, three things that started with mmm. [humming] She hummed it all through dinner. Milk! Meat! Mmm.
-- S287-7: [slowly, warmly] Say the name. Hear the first sound. Match it to the letter.
+- S287-6: [proud] Mitten, moon and mouse made a group, because they all started with mmm. [playful] At dinner Ana made a whole sentence start that way. My mouse makes muffins!
+- S287-7: [slowly, warmly] Say each word slowly, and listen to how it starts.
 
 ### Cat, hat, bat (S290, rhymes)
 
 - S290-1: [softly, a bedtime voice] At bedtime Rosa heard a rhyme about a cat that sat on a hat. [giggling] She giggled, because cat and hat sounded like twins.
 - S290-2: [puzzled] Why did they sound alike? The starts were different, cuh and huh, not the same at all.
-- S290-3: [slowly] The ends were the same, at and at. Then a bat flew into the rhyme, and there was at again. Three words with one ending.
-- S290-4: [warmly] That was what made them rhyme, the same ending sound. Rosa listened for it after that.
+- S290-3: [thoughtful] The last parts were the same, at and at. [playful] Then a bat flew into the rhyme, and there was at again. Three words shared one last part.
+- S290-4: [warmly] That was what made them rhyme. From the middle to the end, they sounded the same. Rosa listened for it after that.
 - S290-5: [playful, rhythmic] Mom read on. The dog on a log, og and og! A frog on the log, og! [clapping] Rosa clapped every time.
 - S290-6: [delighted] Then she made up rhymes of her own. Cat, hat, bat, mat, sat, rat! [softly] She was still going when the light went out.
-- S290-7: [slowly, warmly] Words rhyme when their last parts sound the same, like cat and hat. Listen to the end of each word.
+- S290-7: [slowly, warmly] Words rhyme when their last parts sound the same, like cat and hat. Say the words out loud, and listen from the middle to the end.
 
 ### The T on the window (S293, tracing-letters)
 
@@ -2145,7 +2145,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S293-4: Diego put his finger on the dot. [slowly] Down the middle, lift, then across the top. [delighted] A T, dripping a little!
 - S293-5: [playful] He made another one next to it. Then he made an L, down and across the bottom, and an I, which was just down.
 - S293-6: By the time the fog cleared, the window was full of letters. [softly, a little wistful] Then the sun came out, and they all faded away.
-- S293-7: [slowly, warmly] Start at the dot. Follow the arrow. Lift your finger between lines.
+- S293-7: [slowly, warmly] Lift your finger when one line ends, and start the next line at its own dot.
 
 ### The small c sits low (S296, tracing-small-letters)
 
@@ -2169,13 +2169,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Clap your name (S302, syllables)
 
-- S302-1: [clapping in a circle] Ben clapped his name, Ben, in one clap. Maya clapped hers, Ma, ya, in two. [unsure] Then it was Elijah's turn, and he was not sure.
-- S302-2: He said his name fast, and it came out as one blur. [puzzled] How many claps was a blur?
-- S302-3: Say it slowly, said the teacher. [slowly, clapping each beat] E. Li. Jah. Clap, clap, clap. Three beats had been hiding in there the whole time.
-- S302-4: Elijah clapped it, E, li, jah, [delighted] and that made three! [proud] He grinned, and then he clapped it again, louder.
-- S302-5: They went around the circle. Sam was one clap, and Rosa was two, Ro, sa. Then a girl with a long name clapped four, [clapping four beats] Ma, ri, an, na!
-- S302-6: [playful, clapping] Then they clapped other words. Apple was ap, ple, and banana was ba, na, na. Every word had beats inside it.
-- S302-7: [slowly, warmly] Say the word slowly and clap once for each beat.
+- S302-1: [clapping in a circle] Ben clapped his name in one clap. Maya clapped hers in two. Ma, ya. [unsure] Then it was Elijah's turn, and he was not sure.
+- S302-2: He said his name fast, and it came out as one blur. [puzzled] How many claps could anyone hear in a blur?
+- S302-3: Say it slowly this time, said the teacher. [slowly, clapping each beat] E. Li. Jah. Clap, clap, clap. Three beats had been hiding in there the whole time.
+- S302-4: Elijah clapped it himself, one beat at a time. [slowly, clapping each beat] E, li, jah, [delighted] and that made three! [proud] He grinned, and then he clapped it again, louder.
+- S302-5: They went around the circle. Sam was one clap, and Rosa was two. Ro, sa. Then a girl with a long name clapped four. [clapping four beats] Ma, ri, an, na!
+- S302-6: [playful, clapping] After that they clapped lots of other words, too, like apple and banana. App, pull. Bah, nan, nuh. [warmly] Every word had beats inside it, just like a name.
+- S302-7: [slowly, warmly] Say the word slowly and clap once for each beat. A beat has a grown-up name. It is called a syllable.
 
 ### The word on the door (S305, sounding-out)
 
@@ -2185,7 +2185,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S305-4: [slowly, then faster] Ana said them slowly, then faster and faster, until the sounds ran together. [excited] Cat! She said it again, louder. Cat!
 - S305-5: [a door creaking open] She opened the door, [a cat meowing] and there was the cat, sitting on the mat and looking up at her.
 - S305-6: Ana went looking for more doors. The next one had D, O and G on it. She sounded them out the same way, [delighted] and out came dog! [amused] There was no dog behind that door, but she read it anyway.
-- S305-7: [slowly, warmly] Say each letter sound in order. Then say the sounds fast together to hear the word.
+- S305-7: [slowly, warmly] Say the sounds of the letters in order, and the word says itself! Say the sounds fast, with no stops between them.
 
 ### Which way the finger goes (S308, which-way-we-read)
 
@@ -2197,19 +2197,19 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S308-6: [proud] He read the whole page, and then the next one. His finger knew the way now, even with his eyes closed.
 - S308-7: [slowly, warmly] In English, start on the left. Go right. Then go back to the left and down to the next line.
 
-### The card and the picture (S311, word-meanings)
+### The door was ajar (S311, word-meanings)
 
-- S311-1: [curious] Nia had a card that said dog. On the table were three pictures, a dog, a sun and a fish. Where did the card go?
-- S311-2: She put it on the sun. Her teacher smiled and shook her head. [gently] Not that one.
-- S311-3: So Nia said the word out loud. [slowly] Dog. She looked for the dog, and there it was, ears and a tail. [pleased] The card went on the dog.
-- S311-4: [thoughtful] Then came sun. She said it, and looked for something round and yellow. There it was, so the card went on the sun.
-- S311-5: Then fish, with its fins and scales. There. [delighted] Three cards on three pictures, all of them matched.
-- S311-6: [proud] Her teacher gave her more cards, cat, hat and cup. Nia said each word and found each picture, and she did not miss again.
-- S311-7: [slowly, warmly] A picture can show what a word means. Check that the word and the picture name the same thing.
+- S311-1: [warmly] Grandpa was reading Nia a story. The door was ajar, he read, and Nia put her hand on the page. [puzzled] Ajar? She did not know that word.
+- S311-2: [calmly] Grandpa waited while Nia looked at the picture. [slowly] The door was not shut, and it was not wide open. It was open just a little.
+- S311-3: [curious] Then she listened to the next words. A kitten squeezed in through the gap, read Grandpa. [thoughtful] A gap! So there was a little space.
+- S311-4: [in a bright, quick voice] I think ajar means open a little, said Nia. [thoughtful] Then she checked her guess. Could a kitten squeeze past a door that was open a little? [pleased] Yes, so her guess made sense.
+- S311-5: [playful] After the story, Nia went hunting. The closet door was shut, and the front door was shut. But her own bedroom door was open just a little. [delighted] Ajar! said Nia.
+- S311-6: [softly] That night Grandpa asked, door shut or door open? [warmly] Ajar, please, said Nia, and the hall light came in through the gap.
+- S311-7: [slowly, warmly] So when a book has a new word, look at the picture, listen to the words around it, and check your guess.
 
 ### Slants in the sand (S314, trace-slant-letters)
 
-- S314-1: [waves rolling in] Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. He drew a line straight down and a line straight across. Every letter he knew was made of those two.
+- S314-1: [waves rolling in] Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. Jamal drew a line straight down and a line straight across. He knew lots of letters made of those two.
 - S314-2: His sister asked for a V. Jamal tried straight down and then straight across, but that was not a V. [giggles] That was an L.
 - S314-3: [helpful] Slant, she said. Down a slant, then up a slant. Jamal tried it, and there was a point at the bottom. [delighted] A V!
 - S314-4: Then came an A, two slants down from one point and a line across the middle. [playful] It looked like a tent with a bar.
@@ -2590,7 +2590,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S1172-3: [very slowly] Caaat. There it was, a little tuh at the very end. His tongue tapped behind his teeth to make it.
 - S1172-4: Then came bus. Busss. The last sound was sss, a hiss like a snake.
 - S1172-5: [slowly, stressing the last sounds] Then dog, with guh at the end. After that came cup, and his lips popped on the puh at the very end.
-- S1172-6: Sam said every word in the kitchen slowly. Pan ended in nnn, spoon ended in nnn, and fork ended in kuh. [proud] He found every ending.
+- S1172-6: [slowly] Slowly, slowly, Sam said every word he could find in the kitchen. Pan ended in nnn, and fork ended in cuh, but noodles had nnn right at the start. [surprised] So the same sound could start one word and end another!
 - S1172-7: [slowly, warmly] Say the word slowly. The last sound is the ending sound.
 
 ### Wesley and the hug (S4229, my-body-my-space)
@@ -4000,6 +4000,216 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4807-5: [calmly] Anselm looked from the jug to the pot. [in a quick, bright voice, amazed] My jug is taller, he said, but your pot has more room inside. Your pot holds more!
 - S4807-6: [calmly] So they filled the pot to the top, and it was heavy. [warmly] Grandpa took one handle and Anselm took the other, and they carried it across the yard together. The tomato plants got a long drink.
 - S4807-7: [slowly, warmly] Taller does not always hold more. Pouring tells which holds more.
+
+### The letter that turned around (S4812, big-and-small-more)
+
+- S4812-1: [calmly] Phineas turned his cup around on the table. Its handle faced the other way, and it was still a cup. He turned his shoe around, and it was still a shoe.
+- S4812-2: [curious] Then he picked up the small b he had cut out of red paper. It had a tall line, and then a circle. He turned it over to face the other way.
+- S4812-3: [warmly] What a nice small d, said Grandma. [calmly] Phineas frowned. [in a bright, quick voice, upset] It is not a d, he said. I made a b!
+- S4812-4: [puzzled] He turned the paper letter back, and it was b. He turned it over again, and it was d. One piece of paper had two names. How could that be?
+- S4812-5: [pause] [slowly] Phineas put his finger on the tall line. When the line came first, the letter was b, and when the circle came first, it was d. [delighted] The line told him!
+- S4812-6: [proud] So he glued his b onto the lid of his bug box, with the tall line first. Now it could not turn around and change its name.
+- S4812-7: [slowly, warmly] A cup is still a cup when it faces the other way. Letters are not like that. Where the line goes tells you which one it is.
+
+### Two hooks (S4817, letter-sounds-more)
+
+- S4817-1: [calmly] It was the first cold day, and the hall had a new row of hooks. Each hook had one letter above it. [warmly] Find the first letter of your name, said the teacher.
+- S4817-2: [calmly] Calla said her name slowly, and it started with cuh. Her cousin Kelvin said his name, and it started with cuh too. [excited] They ran for the same hook.
+- S4817-3: [calmly] The hook had a C above it. [in a bright, quick voice, sure of herself] C says cuh, said Calla, so this hook is mine. [in a bright, quick voice, upset] But my name starts with cuh too! said Kelvin.
+- S4817-4: [pause] [curious] Then Kelvin looked down at his lunch bag, and his name was on it. Its first letter was a tall line with two slants. It was not a C at all. It was a K.
+- S4817-5: [calmly] He looked down the row, and there was a hook with a K above it. [in a bright, quick voice, surprised] They look different, he said, and they say the same sound!
+- S4817-6: [warmly] Calla hung her coat under the C, and Kelvin hung his coat under the K. Then they said both names again, just to hear the cuh.
+- S4817-7: [slowly, warmly] C and K do not look the same, but they say the same sound. Your ears find the sound, and your eyes find the letter.
+
+### The buzz hunt (S4822, letter-sounds-last)
+
+- S4822-1: [calmly] Marit pulled up the zipper on her coat, and it went zzz. [in a low, warm voice] Put a hand on your throat, said her dad, and say zzz. [delighted] She did, and her throat buzzed like a bee.
+- S4822-2: [in a low, warm voice] Now say sss, said Dad. [calmly] Marit hissed like a snake, but her throat did not buzz at all. [surprised] It was only air.
+- S4822-3: [excited] Marit wanted more buzzes. Out the window she saw a van, and she said vvv. Her throat buzzed! [calmly] Then she said fff, like the start of fan, and the buzz was gone.
+- S4822-4: [calmly] At bedtime Dad read a book about a fox. Marit kept a hand on her throat, and she waited for the letter X to start a word.
+- S4822-5: [pause] [puzzled] No word started with it. [slowly] Then Dad said fox slowly, and Marit heard it at the very end, cuh-sss. [delighted] X had been there the whole time, waiting at the end!
+- S4822-6: [softly] Marit fell asleep with one hand on her throat. [in a small, sleepy voice] Zzz, she said, [softly] and it buzzed one last time.
+- S4822-7: [slowly, warmly] V and Z both buzz. Most letters like to start a word, and X likes to end one.
+
+### Hot cocoa (S4827, vowel-sounds-k)
+
+- S4827-1: [warmly] Ozan and his aunt had a cocoa stand at the winter fair. The sign needed one more word, and Ozan got to paint it. [cheerfully] Hot, said his aunt. Hot cocoa.
+- S4827-2: [calmly] Ozan painted an H, and at the end he painted a T. The middle was empty, and it needed a vowel. [curious] Which one went there?
+- S4827-3: [thoughtful] He tried an A in his head, and that made hat. [in a bright, quick voice, laughing] Hat cocoa! Nobody wants to drink a hat, he said.
+- S4827-4: [playful] He tried a U, and that made hut. Hut cocoa sounded like cocoa for a very small house.
+- S4827-5: [pause] [slowly] So Ozan said hot very slowly, and he listened to the middle. It was the sound at the start of octopus. [proud] He painted a big round O.
+- S4827-6: [warmly] His aunt poured the first cup for a man with cold hands. It is hot, just like the sign says, the man told them. [calmly] Ozan looked at his O and grinned.
+- S4827-7: [slowly, warmly] Change the vowel, and you change the word! The vowel in the middle makes the word.
+
+### Boat, house (S4832, take-a-beat-away)
+
+- S4832-1: [warmly] Grandpa kept his rowboat in a little shed by the lake. [in a low, gentle voice] This is my boathouse, he said. [slowly] Yoko said the word slowly, to feel its beats. Boat, house. It had two beats, just like doghouse.
+- S4832-2: [curious] Then something big came floating by. It had windows, a door and a flowerpot, and a family waved from its porch. [in a bright, quick voice, curious] What is that? asked Yoko.
+- S4832-3: [in a low, gentle voice] A houseboat, said Grandpa, [calmly] and Yoko blinked. [pause] [surprised] House, boat. Those were the same two beats! Somebody had put them the other way around.
+- S4832-4: [in a bright, quick voice, thoughtful] So a boathouse is a house for boats, she said, and a houseboat is a boat you can live on. [calmly] Grandpa nodded.
+- S4832-5: [playful] Yoko played with beats all afternoon. She took boat away from boathouse, and house was left. She changed boat to bird, and she made birdhouse.
+- S4832-6: [softly] That night the sunlight was gone, and the lake turned silver. Yoko changed one more beat. [in a bright, quick voice, whispering] Moonlight, she whispered.
+- S4832-7: [slowly, warmly] You can take a beat away from a word. You can change a beat, too. Order matters.
+
+### One change (S4837, trace-small-tall)
+
+- S4837-1: [calmly] Six small cards on the letter wall were still empty. Miss Fox gave Liesl a lump of clay. [warmly] Roll some ropes, she said, and make me a small n.
+- S4837-2: [calmly] Liesl made a short line with one hump. Then her elbow bumped the line, and the clay stretched up tall. [in a bright, quick voice, upset] Oh no, she said.
+- S4837-3: [pause] [surprised] But it was not a mess, because now it was a tall line with one hump. [delighted] That is small h, said Liesl, and one little change had made a whole new letter!
+- S4837-4: [curious] What else could change? She made a new n and gave it one more hump, and there was m. She made another n and stopped its hump early, and there was r.
+- S4837-5: [playful] She rolled a tall line and gave it two slants for k. Two small v shapes, side by side, made w. Then she made a little Z, and that was small z.
+- S4837-6: [proud] Miss Fox handed her six cards. Liesl drew h, k, m, r, w and z, and she pinned them up. Now every card was full.
+- S4837-7: [slowly, warmly] Most of these small letters are a letter you know with one change. You can trace every letter now, big and small.
+
+### Fog at the pond (S4842, four-sound-words)
+
+- S4842-1: [calmly] A wooden sign stood beside the path, and Alaric wanted to read it all by himself. He said the sounds of the first word. [slowly] Fff, the octopus sound, guh. [in a bright, quick voice] Fog!
+- S4842-2: [puzzled] Fog? Alaric looked around. The sun was bright, and the sky was blue. There was no fog anywhere, so why would a sign say fog?
+- S4842-3: [calmly] His mom knew, but she did not tell him. [in a soft, kind voice] Read it once more, she said, and give every letter a turn.
+- S4842-4: [pause] [slowly] Alaric put his finger under the first letter. Fff. He slid it along, and there was a letter he had skipped. [surprised] Rrr! It stood right beside the f.
+- S4842-5: [slowly] Fff, rrr, the octopus sound, guh. [in a bright, quick voice, delighted] Frog! [calmly] And just then something green went plop into the pond.
+- S4842-6: [playful] Alaric read the sign to every duck they passed. [in a bright, quick voice, proud] Frog pond, he told them. [warmly] One little letter had turned the fog into a frog.
+- S4842-7: [slowly, warmly] Two letters stand side by side, and each one keeps its own sound. So slow down, and say the sound of every letter.
+
+### One letter at a time (S4847, change-a-letter)
+
+- S4847-1: [calmly] Three letter cards lay on the rug, c, a and t. [in a bright, quick voice] Cat, read Goldie. [calmly] Her brother Imre took away the c and put down an h. [in a lower, teasing voice] Your turn to read, he said.
+- S4847-2: [slowly] Goldie started to sound out the whole word. Then she stopped, [surprised] because only the first letter was new! The rest still said at. [in a bright, quick voice, proud] Hat, she said.
+- S4847-3: [calmly] Now it was her turn to change one. She swapped the h for a b. [in a lower, teasing voice] Bat, read Imre. [calmly] He changed the last letter, and bat turned into bag.
+- S4847-4: [pause] [curious] Goldie looked hard at the middle. She pulled out the a, and she pushed in a u. [excited] Bug! they both shouted.
+- S4847-5: [playful] Imre changed the g to an s, and the bug turned into a bus. Then Goldie took the b away, and nothing else. [in a bright, quick voice, delighted] Us, she read. That is you and me!
+- S4847-6: [warmly] They had made seven words, and they had moved only one card each time. Cat, hat, bat, bag, bug, bus, us.
+- S4847-7: [slowly, warmly] Change just one letter, and a word turns into a new word! You don't have to start over.
+
+### The book with no name (S4852, parts-of-a-book)
+
+- S4852-1: [warmly] Thora and Vidal made a book about a lost mitten. Thora wrote the words, and Vidal drew the pictures. [proud] Then they put it on the class shelf for everyone to read.
+- S4852-2: [calmly] At story time the teacher held it up. [warmly] What a nice book, he said. Who made it? [calmly] He looked at the front, and it had a picture of a mitten and nothing else.
+- S4852-3: [puzzled] He opened it, and the story began on the very first page. This book has no name, he said, and I cannot tell who made it.
+- S4852-4: [pause] [excited] Thora and Vidal looked at each other. They knew what was missing! [calmly] They carried the book back to their table.
+- S4852-5: [calmly] On the front cover Thora wrote the title, The Lost Mitten. Then they put in a new page, right inside the cover. [proud] This was the title page. It had the title again, and two names under it.
+- S4852-6: [in a bright, quick voice, proud] Thora is the author, Vidal told the class, because she wrote the words. [in a bright, quick voice, proud] And Vidal is the illustrator, said Thora, because he made the pictures.
+- S4852-7: [slowly, warmly] A book tells you about itself before its story starts. The title is the book's name.
+
+### The word on every page (S4857, words-by-sight)
+
+- S4857-1: [warmly] Grandpa's old picture book smelled like dust and apples. Sigrid opened it on his lap. [in a small voice] So many words! She did not know where to start.
+- S4857-2: [gently] Start small, said Grandpa, and he pointed at one little word, t, h, e. That word says the. [curious] Can you find it again?
+- S4857-3: [excited] Sigrid hunted down the page, and there it was, beside the hen. There it was again, by the barn! [calmly] Once it began with a big T, and it was still the.
+- S4857-4: [pause] [puzzled] Then her finger stopped on a word that looked nearly right. Is this one? she asked. [gently] That says they, said Grandpa, and it only looks a little like it. Look at every letter.
+- S4857-5: [calmly] She turned the page, and the next, and the next. [delighted] Every page had one! Soon she did not hunt at all. She saw the word, and she knew it.
+- S4857-6: [warmly] That night Grandpa read the story aloud. Each time he came to that word, he stopped, and Sigrid read it for him. [proud] The hen, the barn, and at the very last, the end!
+- S4857-7: [slowly, warmly] Some little words are in almost every book. When you know them the moment you see them, reading gets easy!
+
+### The note on the door (S4862, spell-a-word)
+
+- S4862-1: [excited] Keanu had big news for his sister, and she was still at school. [calmly] So he got some paper and a pencil. He would write her a note!
+- S4862-2: [slowly] He said the first word slowly. Cat. Then he wrote a letter for each sound, c, a, t. [pleased] That one was easy.
+- S4862-3: [curious] The next word was the hard one. Was. Keanu heard zzz at the end of it, so he wrote the letter z.
+- S4862-4: [pause] [calmly] Then he wrote in, and after that he wrote bed. [slowly] Buh, the elephant sound, duh, so b, e, d. [proud] Three sounds, three letters!
+- S4862-5: [warmly] His sister came home and found the note on her door. [in a bright, quick voice] Cat was in bed, she read, and she could read every word! [excited] Then she ran to look.
+- S4862-6: [laughing] There was the cat, asleep on her pillow. [gently] Then she showed Keanu one small thing. You hear zzz at the end of was, but we write the letter s. [calmly] Keanu fixed it with his pencil.
+- S4862-7: [slowly, warmly] When you spell, you take your pencil and turn sounds into letters! Some words have a part to know by heart.
+
+### Where is the moon? (S4867, picture-dictionary)
+
+- S4867-1: [proud] Fenella made a picture dictionary out of folded paper. Each page had one letter at the top, and the pages went in ABC order.
+- S4867-2: [calmly] Her friend Osric wanted to see the moon she drew. He found the sun on the S page. [in a bright, quick voice] The moon goes with the sun, he said, so it must be right here.
+- S4867-3: [surprised] But beside the sun was a sock! [puzzled] Osric looked all over the page, and he found a sock, a sun and a star. No moon at all.
+- S4867-4: [pause] [gently] Say the word, said Fenella, and ask which letter it starts with. [slowly] Moon, said Osric. Mmm. [excited] It starts with the letter m!
+- S4867-5: [calmly] M comes before S, so Osric turned back, past R, past P, past N. [delighted] There was the M page, and there was the moon, with a map and a cup of milk.
+- S4867-6: [warmly] Beside the moon were its letters, m, o, o, n. Now I can spell it too, said Osric. [playful] And he drew a mouse for the M page.
+- S4867-7: [slowly, warmly] To find a word, ask which letter it starts with. Things that go together can be on pages far apart.
+
+### The parrot who traded a word (S4872, words-in-what-we-say)
+
+- S4872-1: [warmly] Lavinia's grandma had a green parrot. It said back everything it heard, [playful] but it always got one word wrong.
+- S4872-2: [in a bright, quick voice] The cat sleeps, said Lavinia. [in a squawky voice] The hat sleeps, said the parrot, and Lavinia giggled. [curious] Which word did it trade? Cat had come out, and hat had gone in, and nothing else had changed.
+- S4872-3: [calmly] She tried a longer one, a butterfly landed. [in a squawky voice] A butterfly danced! said the parrot. [slowly] Lavinia held up a finger for each word, a, butterfly, danced.
+- S4872-4: [pause] [puzzled] Only three fingers, when butterfly felt so long? But, ter, fly. [gently] It has three beats, said Grandma, but it is one word, the name of one thing.
+- S4872-5: [calmly] So Lavinia said her longest sentence yet, nice and slowly. My kitten naps in the box. [in a squawky voice] My kitten naps in the sock! said the parrot.
+- S4872-6: [delighted] Only the last word had changed, and every other word stayed where it was. [playful] Six words, said Lavinia, and one silly bird.
+- S4872-7: [slowly, warmly] A word can be long and still be just one word. Count the words, and not the beats.
+
+### Look in the box (S4877, little-word-at-the-end)
+
+- S4877-1: [calmly] Zebedee could not find his toy ox. [in a soft, kind voice] Look in the box, said Mom, [slowly] and Zebedee stopped. Box, he said slowly. Buh, ox. [excited] My ox is in the word box!
+- S4877-2: [warmly] The ox was in the real box too, under a ball. [curious] Zebedee held the ball and listened hard. Buh, all. Ball had a little word at the end, too.
+- S4877-3: [playful] Now he could not stop. He rolled the ball to the wall. Wuh, all, wall! Then he stood up as tall as he could. Tuh, all, tall!
+- S4877-4: [pause] [calmly] He set his toy goat in a toy boat. [slowly] Guh, oat. Buh, oat. [delighted] The same little word was in both of them.
+- S4877-5: [calmly] Then Mom gave him a riddle. [in a soft, kind voice] I start like ball, and I end like fox. What am I? [excited] Zebedee thought about it, buh, ox, and he shouted, a box!
+- S4877-6: [softly] He set the ox back in the box, and he whispered to it. [in a whisper] You were hiding in there all along.
+- S4877-7: [slowly, warmly] Here is a secret. Lots of words have a little word at the end.
+
+### Go! (S4882, wait-for-the-last-sound)
+
+- S4882-1: [warmly] Grandma had a game for the yard. [in a low, warm voice] I will say the sounds of a word, she said. You run and touch the thing. [slowly] Ready? Guh, oh.
+- S4882-2: [in a small, eager voice] Go! shouted Ephraim, and off he ran, all the way to the fence. [puzzled] He stood there and wondered what he was to touch. [laughing] Grandma was laughing.
+- S4882-3: [in a low, warm voice, laughing] You ran off too soon, she called. But wait, here comes one more sound. [slowly] Guh, oh, tuh. [in a bright, quick voice, surprised] Goat! cried Ephraim. [calmly] The wooden goat sat on the step, right beside her.
+- S4882-4: [pause] [calmly] He ran back, touched it and asked for one more. [in a low, warm voice, slowly] Mmm, ooh, said Grandma. [quietly] Ephraim wanted to say moo, but he held on tight and waited.
+- S4882-5: [in a low, warm voice, slowly] Nnn, said Grandma. [in a bright, quick voice, delighted] Moon! said Ephraim. [calmly] There it was, pale in the afternoon sky. [playful] He pointed up at it, since nobody can touch the moon.
+- S4882-6: [in a low, warm voice] Last one, said Grandma. [slowly] Rrr, oh. [calmly] Ephraim did not move a toe until he heard puh. [excited] Rope! He grabbed the jump rope, and he won.
+- S4882-7: [slowly, warmly] So hold on to every sound until the last one comes. The last sound tells you which one.
+
+### The mixed-up treasure hunt (S4887, words-with-a-job)
+
+- S4887-1: [playful] Grandpa hid a treasure, and he told Rosalind how to find it. But he told it all mixed up!
+- S4887-2: [in a low, playful voice, slowly] Before you look below the bench, he said, hop to the kitchen door. After you look below the bench, tiptoe to the tree.
+- S4887-3: [excited] Rosalind ran straight to the tree. [puzzled] Nothing was there! She came back with her hands on her hips. Grandpa only smiled.
+- S4887-4: [pause] [curious] So she thought about his words. Before and after tell what comes when. [slowly] First the door, next the bench, and the tree last.
+- S4887-5: [calmly] She hopped to the kitchen door, and a spoon hung on the knob. Below the bench sat a jar of honey. [in a whisper] She took them both and tiptoed to the tree.
+- S4887-6: [delighted] There sat Grandpa now, with warm bread on a plate. The treasure was a picnic! [warmly] It was sweet, and it was very sticky.
+- S4887-7: [slowly, warmly] Every word has a job. Some words tell what comes when, like first, next and last.
+
+### Too soft, too hard (S4892, test-a-push)
+
+- S4892-1: [warmly] Bertram and Kalinda sat on the kitchen floor, far apart. [in a bright, quick voice] Roll it right to me, said Kalinda. [calmly] Bertram gave the ball a gentle push.
+- S4892-2: [disappointed] It stopped halfway. Too soft! [excited] He fetched it and pushed again, as hard as he could. The ball shot past Kalinda and bumped the door.
+- S4892-3: [puzzled] Bertram frowned. One push was too gentle, and one was too hard. [curious] But Kalinda was pointing at the floor. Look where it stopped each time, she said.
+- S4892-4: [pause] [slowly] Close for the gentle push, and far for the hard one. So Bertram tried a push in between. [delighted] The ball rolled, and slowed, and stopped at her knees.
+- S4892-5: [playful] Now me, said Kalinda, and she scooted onto the rug. [in a bright, quick voice] Not fair! said Bertram. Change the floor and the push, and we can't tell which one did it.
+- S4892-6: [calmly] So she came back to the bare floor, and she pushed in between. The ball stopped at Bertram's toes. [warmly] They rolled it back and forth until supper.
+- S4892-7: [slowly, warmly] Where a thing stops tells us how hard it was pushed.
+
+### Who moved the lion? (S4897, make-some-shade)
+
+- S4897-1: [warmly] It was a hot morning. Isidore put a blanket over two chairs in the yard and set his toy lion under it. [pleased] Mom felt the ground there and said it was nice and cool.
+- S4897-2: [calmly] Isidore felt it too. The blanket blocked the light of the sun, so the lion sat in the shade. He went in for lunch.
+- S4897-3: [surprised] After lunch he came back, and the lion was in the bright sun! Its mane was warm. [in a bright, quick voice, puzzled] Who moved my lion? he asked, [calmly] but nobody had touched it.
+- S4897-4: [pause] [curious] Then he saw the shade. It was still there, but it lay on the grass beside the chairs now. [slowly] The shade had moved, and the lion had not.
+- S4897-5: [gently] Mom knew why. The sun was in a new part of the sky, so the shade fell in a new place.
+- S4897-6: [calmly] Isidore could move the chairs, or he could move the lion. He picked up the lion and set it down in the shade. [delighted] Cool again!
+- S4897-7: [slowly, warmly] Shade does not stay in one spot all day. Shade is a spot where something blocks the light of the sun.
+
+### The frog on the sidewalk (S4902, a-place-to-live)
+
+- S4902-1: [calmly] Quintus and his dad found a little frog on the hot sidewalk. [softly] It sat very still, and its skin looked dull and dry.
+- S4902-2: [in a bright, quick voice] It needs a home, said Quintus, and it can live in my shoe box! [warmly] He would give it a blanket.
+- S4902-3: [gently] Dad shook his head. What does a frog need? he asked, and Quintus counted on his fingers. [slowly] Air, water, food, space and shelter.
+- S4902-4: [pause] [slowly] The box had air. But it had no water, and a frog has to keep its skin wet. [sadly] It had no food for a frog and no room to hop.
+- S4902-5: [curious] Where was a place with all five? Quintus thought of the pond at the end of the street. [calmly] Dad scooped the frog up gently on a big wet leaf, and they walked there together.
+- S4902-6: [softly] At the edge of the pond, the frog sat for one blink. [delighted] Then, plop! It was gone under the lily pads, wet all over, and home.
+- S4902-7: [slowly, warmly] A home has to give an animal what it needs. A home needs all five: air, water, food, space and shelter.
+
+### The path under the water (S4907, who-changed-this-place)
+
+- S4907-1: [warmly] Alasdair and his grandma walked to the stream every week. [surprised] Today the path stopped, and it went right under the water!
+- S4907-2: [in a bright, quick voice] It was the rain, said Alasdair, since rain makes puddles. [calmly] But Grandma looked around. It had not rained all week, and the grass was dry.
+- S4907-3: [curious] Then who did it? They walked along the bank and looked for a clue. [excited] Alasdair found a stump with tooth marks all around it.
+- S4907-4: [pause] [calmly] A little way on, a pile of sticks and mud lay across the stream. Water stood deep behind it. [surprised] A dam! And somebody with teeth had built it.
+- S4907-5: [in a whisper] A beaver, whispered Grandma. It cuts down trees with its teeth. Behind its dam the water gets deep, and that makes a safe place for it.
+- S4907-6: [softly] They stayed back and watched. Something brown slid across the water with a stick. [warmly] Alasdair grinned. They would need a new path, and he did not mind at all.
+- S4907-7: [slowly, warmly] How can we be sure who was here? We look for a clue.
+
+### The picnic plan (S4912, get-ready-for-weather)
+
+- S4912-1: [warmly] Tomorrow was picnic day. Dorothea had packed the basket herself. [calmly] Then Dad looked at the forecast, and it showed a thunderstorm for tomorrow.
+- S4912-2: [sadly] Dorothea's chin shook. [in a small, sad voice] But the sky is sunny, she said. [in a low, warm voice] It is sunny now, said Dad, but a forecast tells us what is coming.
+- S4912-3: [calmly] So they made a plan. If the day stayed dry, they would eat in the yard. If they heard thunder, they would go inside right away. [proud] Dorothea found the flashlight, just in case.
+- S4912-4: [pause] [warmly] The next day they spread the blanket on the grass. They had just opened the basket when the sky rumbled, far off. [surprised] Thunder!
+- S4912-5: [excited] In they ran, basket and all. Rain drummed on the roof, and then the lights went out. [delighted] Dorothea clicked on the flashlight. They ate their picnic on the rug, in a circle of light.
+- S4912-6: [calmly] When the thunder stopped, Dorothea wanted to go back out. [in a low, warm voice] Not yet, said Dad. [calmly] They waited thirty minutes after the last thunder. [warmly] Then the yard was theirs again.
+- S4912-7: [slowly, warmly] A forecast tells us what weather is coming, so we can get ready for it.
 
 ### The glitter (S1226, washing-hands)
 

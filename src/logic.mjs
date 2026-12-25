@@ -64825,16 +64825,16 @@ function qtceFitYes(rng) { const fits = rng() < 0.5; const p = pick(rng, Object.
   return qtceAsk(rng, { prompt: ask ? 'Does this house fit this place?' : 'Do people here need a different house?', show: `land.${p}+home.${h}`, yes, key: `qtce fits ${p}`, explain: `${yes ? 'Yes' : 'No'}. ${fits ? F.good : `This house ${bad}`}`, why: `would mean this house ${fits ? `does not fit, but ${good}` : `fits, but ${badly}`}.` }); }
 // Why do people here build, dress and eat the way they do? Every wrong choice is the right reason for something else.
 const QTCE_WHY = [
-  ['home.stilts', 'Why does this house stand on tall legs?', 'So high water goes under it', 'why a house by the sea stands on tall legs', ['slide', 'cool', 'rock']],
-  ['home.steep', 'Why is this roof so steep?', 'So snow slides off', 'why a roof is steep where it snows', ['water', 'cool', 'rock', 'fish']],
-  ['home.thick', 'Why are these walls so thick?', 'To stay cool inside', 'why a desert house has thick walls', ['water', 'slide', 'fish']],
-  ['home.stone', 'Why do people here build with limestone?', 'The rock is close by', 'why people in the hills build with limestone', ['water', 'slide', 'fish']],
-  ['land.snow', 'Why do people here wear thick coats?', 'To keep warm', 'why people wear thick coats in the snow', ['water', 'rock', 'sun', 'dry']],
-  ['land.desert', 'Why do people here wear big hats?', 'To keep the hot sun off', 'why people wear big hats in the desert', ['water', 'slide', 'fish', 'warm']],
-  ['land.sea', 'Why do people here eat a lot of fish?', 'The sea is close by', 'why people by the sea eat fish', ['slide', 'sun', 'warm', 'dry']],
-  ['land.desert', 'Why do people here save water?', 'Very little rain falls', 'why people save water in the desert', ['slide', 'warm', 'fish', 'rock']],
+  ['home.stilts', 'Why does this house stand on tall legs?', 'So high water goes under it', 'why a house by the sea stands on tall legs', ['slide', 'cool', 'rock'], 'High water goes under a house on tall legs, and the floor stays dry.'],
+  ['home.steep', 'Why is this roof so steep?', 'So snow slides off', 'why a roof is steep where it snows', ['water', 'cool', 'rock', 'fish'], 'Snow slides off a steep roof, so it does not pile up.'],
+  ['home.thick', 'Why are these walls so thick?', 'To stay cool inside', 'why a desert house has thick walls', ['water', 'slide', 'fish'], 'Thick walls keep the hot sun out, so it stays cool inside.'],
+  ['home.stone', 'Why do people here build with limestone?', 'The rock is close by', 'why people in the hills build with limestone', ['water', 'slide', 'fish'], 'Limestone is all through these hills, so the rock is close by.'],
+  ['land.snow', 'Why do people here wear thick coats?', 'To keep warm', 'why people wear thick coats in the snow', ['water', 'rock', 'sun', 'dry'], 'It is cold where it snows, and a thick coat keeps you warm.'],
+  ['land.desert', 'Why do people here wear big hats?', 'To keep the hot sun off', 'why people wear big hats in the desert', ['water', 'slide', 'fish', 'warm'], 'The sun is hot in the desert, and a big hat keeps it off your face.'],
+  ['land.sea', 'Why do people here eat a lot of fish?', 'The sea is close by', 'why people by the sea eat fish', ['slide', 'sun', 'warm', 'dry'], 'The sea is close by, so there are lots of fish to catch.'],
+  ['land.desert', 'Why do people here save water?', 'Very little rain falls', 'why people save water in the desert', ['slide', 'warm', 'fish', 'rock'], 'Very little rain falls in a desert, so people are careful with water.'],
 ]; const QTCE_WHY_OF = { water: 0, slide: 1, cool: 2, rock: 3, warm: 4, sun: 5, fish: 6, dry: 7 };
-function qtceWhy(rng) { const r = pick(rng, QTCE_WHY); const wrong = qtceSome(rng, r[4], 2).map((k) => QTCE_WHY[QTCE_WHY_OF[k]]); return qtceAsk(rng, { prompt: r[1], show: r[0], answer: r[2], key: `qtce why ${r[2]}`, explain: `${r[2]}. That is ${r[3]}.`, wrong: wrong.map((w) => [w[2], 'Those words', `tell ${w[3]}.`]) }); }
+function qtceWhy(rng) { const r = pick(rng, QTCE_WHY); const wrong = qtceSome(rng, r[4], 2).map((k) => QTCE_WHY[QTCE_WHY_OF[k]]); return qtceAsk(rng, { prompt: r[1], show: r[0], answer: r[2], key: `qtce why ${r[2]}`, explain: r[5], wrong: wrong.map((w) => [w[2], 'Those words', `tell ${w[3]}.`]) }); }
 // Which place is it? Two things a postcard says about the place, and three pictures.
 const QTCE_CARDS = { sea: ['People go out in boats to catch fish.', 'Some houses stand on tall legs.', 'Children jump in the waves.'], snow: ['Children ride sleds.', 'The roofs are steep.', 'People wear thick coats.'], desert: ['Hardly any rain falls.', 'There is sand all around, and no water.', 'The walls of the house are thick.'], hills: ['Many houses are made of limestone.', 'Green land goes up and down.', 'Cool spring water comes out of the rock.'] };
 const QTCE_CARD_WHY = { sea: 'has the sea beside it, with big waves.', snow: 'has deep snow on the ground.', desert: 'is hot, dry and sandy.', hills: 'has green land that goes up and down.' };

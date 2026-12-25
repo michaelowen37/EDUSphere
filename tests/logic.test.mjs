@@ -38480,7 +38480,7 @@ const PP6T_OUTCOMES = { a3: 'engages in pretend play by imitating actions, roles
   // app cannot show it, since only one of the two is left, so this reads the source: every quoted name before a bank's function, in the table
   // itself and in each block that adds to it. Names that a maker builds from a prefix (MADE) are not written out, so they are not read here.
   // wr- joined them with test fixer T4: the writing ladder's banks, made one a lesson from its lesson's own id, and no id is given twice.
-  const MADE = /^(?:wr|k5|k10|pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy)-/;
+  const MADE = /^(?:wr|k5|k10|pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy|bs|bm)-/;   // bs- and bm- since pass QR, kindergarten's big and small letters (qr1CaseBanks)
   const BANK = /(?:^\s*|[{,]\s*)(['"])([a-z0-9][a-z0-9-]*)\1\s*:\s*(?=\(\s*\w*\s*\)\s*=>|\w+\s*=>|function\b|[A-Za-z_]\w*(?:\([^()]*\))?\s*(?:,|$|\}))/g;
   const read = (text) => { const at = new Map(); let inside = false; text.split('\n').forEach((line, i) => { if (/^(?:export const GENERATORS = |Object\.assign\(GENERATORS, )\{/.test(line)) inside = true;
     if (inside) for (const m of line.replace(/^\s*\/\/.*/, '').matchAll(BANK)) at.set(m[2], [...(at.get(m[2]) || []), i + 1]); if (/^\}\)?;/.test(line) || /^Object\.assign.*\}\);\s*$/.test(line)) inside = false; }); return at; };

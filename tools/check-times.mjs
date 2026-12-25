@@ -23,7 +23,8 @@
 //                                                      record, keeps its finished steps before <step>, or refuses (exit 2)
 // The record is check.sh's own: a line "began" (since pass NX with the copy's folder), a line "step" for each step as it ends (its
 // name, seconds, limit, its command's exit code where run timed it, whether check.sh failed it, and its summary line), a line
-// "resumed" for each time check.sh --from took the run up again (pass NX), and a line "ended" with the total seconds and the
+// "resumed" for each time check.sh --from took the run up again (pass NX), in a run in lanes a line "lanes" and a line "clock" after each
+// step (pass QR, tools/check-lanes.mjs), and a line "ended" with the total seconds and the
 // verdict, the fields split by tabs. tests/docs-sync.test.mjs runs check.sh's helpers and this writer on a fake run, a killed run
 // resumed by --from among them, and tests/floor-guard.test.mjs reads the file with parseTimes.
 //
@@ -86,24 +87,31 @@ export function statusOf(code, failedByCheck) {
 // measured in each part (the steps before the last resume, each earlier resume's rebuild, and the last part's own seconds), never
 // the clock from began to ended, which holds the time the machine was down, and its note names each resume.
 export function readRecord(text) {
-  const run = { began: '', ended: '', minutes: null, about: false, verdict: '', note: '', steps: [] }; const resumes = []; let total = null;
+  const run = { began: '', ended: '', minutes: null, about: false, verdict: '', note: '', steps: [] }; const resumes = []; let total = null; let lanes = null;
   for (const line of String(text).split('\n')) {
     const f = line.split('\t');
     if (f[0] === 'began') run.began = f[2] || '';
     else if (f[0] === 'step' && f.length >= 7) {
       const seconds = Number(f[2]); const limit = f[3] === '' ? null : Number(f[3]);
       run.steps.push({ name: f[1], seconds: Number.isFinite(seconds) ? seconds : null, limit: Number.isFinite(limit) ? limit : null, status: statusOf(f[4], f[5] === '1'), summary: f.slice(6).join(' ') });
-    } else if (f[0] === 'resumed') resumes.push({ date: f[2] || '', from: f[3] || '', seconds: Number(f[4]) || 0, status: f[5] || '', made: f[6] || '', kept: run.steps.length });
+    } else if (f[0] === 'resumed') resumes.push({ date: f[2] || '', from: f[3] || '', seconds: Number(f[4]) || 0, status: f[5] || '', made: f[6] || '', kept: f[7] ? Number(f[7]) : run.steps.length });
+    // Since pass QR a run in lanes says so: how many lanes, the seconds its parts before this one took, and how many steps ran alone.
+    else if (f[0] === 'lanes') lanes = { n: Number(f[1]), before: Number(f[2]) || 0, alone: Number(f[3]) || 0 };
     else if (f[0] === 'ended') { run.ended = f[2] || ''; total = Number(f[3]); run.minutes = Number.isFinite(total) ? Math.round(total / 60) : null; run.verdict = f.slice(4).join(' ').trim(); }
   }
   if (!run.began || !run.ended || !run.verdict) throw new Error('the record has no began line, ended line or verdict: check.sh writes all three');
+  // In lanes the steps overlap, so their seconds never add up to the run's: each part's own clock does (the lanes line's seconds).
+  if (lanes) {
+    if (Number.isFinite(total)) run.minutes = Math.round((lanes.before + total) / 60);
+    run.note = `Run in ${lanes.n} lanes by check.sh --lanes (pass QR), ${lanes.alone} of its browser steps alone after them: the steps overlap, so their seconds add up to more than the minutes.`;
+  }
   if (resumes.length && Number.isFinite(total)) {
     const last = resumes[resumes.length - 1];
     const before = run.steps.slice(0, last.kept).reduce((n, s) => n + (s.seconds || 0), 0) + resumes.slice(0, -1).reduce((n, r) => n + r.seconds, 0);
-    run.minutes = Math.round((before + total) / 60);
+    if (!lanes) run.minutes = Math.round((before + total) / 60);
     const made = (r) => (r.made ? `, ${r.made} made again first in ${r.seconds} second${r.seconds === 1 ? '' : 's'}${r.status === 'failed' ? ', and that failed' : ''}` : '');
-    const parts = resumes.map((r, i) => `${i ? 'again ' : ''}at ${r.date} from ${r.from} (${r.kept} step${r.kept === 1 ? '' : 's'} kept from before it${made(r)})`);
-    run.note = `Resumed by check.sh --from after the run was killed, ${parts.join(', and ')}: each kept step is the killed run's, as it ended, and the minutes are the seconds each part measured.`;
+    const parts = resumes.map((r, i) => `${i ? 'again ' : ''}at ${r.date} from ${r.from} (${r.kept} step${r.kept === 1 ? '' : 's'} kept from ${lanes ? 'its record' : 'before it'}${made(r)})`);
+    run.note = `${lanes ? run.note + ' ' : ''}Resumed by check.sh --from after the run was killed, ${parts.join(', and ')}: each kept step is the killed run's, as it ended, and the minutes are the seconds each part measured.`;
   }
   return run;
 }
@@ -147,6 +155,9 @@ export function resumePlan(recordText, steps, from, copy) {
   if ((began[3] || '') !== copy) return { error: began[3] ? `the record is the run on ${began[3]}, not this copy (${copy}): resume it there` : 'the record names no copy (check.sh names its copy there since pass NX), so it cannot be told from another copy\'s run' };
   const ended = f.find((x) => x[0] === 'ended');
   if (ended) return { error: `the run that began ${began[2]} ended, its verdict ${ended.slice(4).join(' ')}: --from resumes only a run killed before its end` };
+  // A run in lanes (pass QR) finishes its steps out of order, so its record is read by tools/check-lanes.mjs, never here.
+  const inLanes = f.find((x) => x[0] === 'lanes');
+  if (inLanes) return { error: `the run was in lanes, so it is resumed in lanes: ./check.sh --lanes ${inLanes[1]} --from unfinished` };
   const recorded = f.filter((x) => x[0] === 'step').map((x) => x[1]);
   const wrong = recorded.findIndex((name, i) => !steps[i] || steps[i].name !== name);
   if (wrong >= 0) return { error: `the record's step ${wrong + 1} is "${recorded[wrong]}", where check.sh's is ${steps[wrong] ? `"${steps[wrong].name}"` : 'none'}: the record is not this check.sh's run, in its order` };
@@ -165,11 +176,13 @@ export function resumePlan(recordText, steps, from, copy) {
 
 // The notes check.sh prints before its verdict (slow_file: a step stopped at its limit, or one past two thirds of it) that a resumed
 // run keeps: a note is its step's by the step's name in run, and is kept only when that step is kept, so a step run again is noted
-// once, by its new run; a note of no step's name is kept.
+// once, by its new run; a note of no step's name is kept. In lanes (pass QR) the steps kept are not the first ones, so the third value
+// may be a function that says whether the step at a place is kept.
 export function keptNotes(slowText, steps, fromIndex) {
+  const kept = typeof fromIndex === 'function' ? fromIndex : (i) => i < fromIndex;
   return String(slowText || '').split('\n').filter((l) => l.length).filter((line) => {
     const i = steps.findIndex((s) => s.run && (line.startsWith(`NOTE: ${s.run} took `) || line.startsWith(`TIMEOUT: ${s.run} was stopped `)));
-    return i < 0 || i < fromIndex; });
+    return i < 0 || kept(i); });
 }
 
 // docs/CHECK-TIMES.md as runs (newest first) and the folded table. A file whose run headings the parser cannot all read is an

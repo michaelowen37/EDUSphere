@@ -43,7 +43,8 @@ const VOICE = () => {
 };
 // The test page as a phone loads it: with the viewport line the real page has (tools/build-site.mjs), since a phone lays a page
 // out without one at 980 pixels and scales it down (round one's screen check: the phone section had not been a phone layout).
-const PHONE_PAGE = new URL('./out/page-phone.html', import.meta.url);
+// Its own name since pass QR: the layout sweep writes page-phone.html, and in check.sh's lanes (tools/check-lanes.mjs) the two steps can run at once.
+const PHONE_PAGE = new URL('./out/page-phone-intro.html', import.meta.url);
 mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
 writeFileSync(PHONE_PAGE, readFileSync(new URL('./page.html', import.meta.url), 'utf8').replace('<head>', '<head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'));
 // An educator, one early-years student, signed in as her (as tests/e2e/play-and-read.mjs does).

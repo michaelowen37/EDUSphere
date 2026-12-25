@@ -1506,7 +1506,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.2C', text: 'Demonstrate and apply spelling knowledge by: (i) spelling words with VC, CVC, and CCVC; (ii) spelling words using sound-spelling patterns; and (iii) spelling high-frequency words from a research-based list.', moduleIds: ['spell-a-word'] },
       { framework: 'TEKS', code: 'K.2D.i', text: 'Identifying the front cover, back cover, and title page of a book.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.2D.iv', text: 'Recognizing the difference between a letter and a printed word.', moduleIds: [] },
-      { framework: 'TEKS', code: 'K.3A', text: 'Use a resource such as a picture dictionary or digital resource to find words.', moduleIds: [] },
+      { framework: 'TEKS', code: 'K.3A', text: 'Use a resource such as a picture dictionary or digital resource to find words.', moduleIds: ['picture-dictionary'] },
       { framework: 'TEKS', code: 'K.4', text: 'Self-select text and interact independently with text for increasing periods of time.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.5A', text: 'Establish purpose for reading assigned and self-selected texts with adult assistance.', moduleIds: [] },
       { framework: 'TEKS', code: 'K.5B', text: 'Generate questions about text before, during, and after reading to deepen understanding and gain information with adult assistance.', moduleIds: [] },

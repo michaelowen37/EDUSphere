@@ -5396,6 +5396,42 @@ function LETTER_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2C in part (demonstrate and apply spelling knowledge by: (i) spelling words with VC, CVC, and CCVC; (ii) spelling words using sound-spelling patterns; and (iii) spelling high-frequency words from a research-based list; this lesson teaches choosing and ordering the letters of words like up, sun and frog, the three ways to write the sound cuh, and the letters by heart in twelve words of the Texas Education Agency\'s High-Frequency Word List, and leaves out the child writing the words, which the app cannot see) and Common Core L.K.2.D in part (spell simple words phonetically, drawing on knowledge of sound-letter relationships; this lesson teaches it with letters to choose, and leaves out the child\'s own writing).'],
     generators: ['qr8-spell-order', 'qr8-spell-next', 'qr8-spell-count', 'qr8-spell-cuh', 'qr8-spell-heart'],
   },
+  // A picture dictionary (pass QR, engineer L8; reader KRA's G9, item 7). The idea is where a word lives: a dictionary goes by the first
+  // letter of a word, in ABC order, and never by what goes together, so a child can walk right to any word. Its pages are drawn by QR8Page in
+  // ui.jsx, each with two of QR8_PAGES' words; the words on a drawn page are lines that spell nothing, as the app's other book pages have.
+  {
+    id: 'picture-dictionary',
+    order: 31,
+    title: 'A picture dictionary',
+    tagline: 'Every word has its own page',
+    requires: ['beginning-sounds'],
+    lesson: {
+      paragraphs: ['A picture dictionary is a book of words. Each word has a picture beside it, so it can show you what a word means and how to spell it.', 'The pages go in ABC order. To find a word, ask which letter it starts with. If that letter comes after the page you are on, turn ahead. If it comes before, turn back.', 'A dictionary does not put things together because they go together. Cat and dog are both pets, but cat is on the C page and dog is on the D page. Some dictionaries are on a tablet or a computer, where you type a word\'s first letters to find it.'],
+      keyIdea: 'Every word is on the page of its first letter, and the pages go in ABC order.',
+      example: { kind: 'icon', name: 'page~abc-g', caption: 'This is the G page of a picture dictionary, with a goat and a guitar on it.' },
+      script: [
+        { say: 'How do you spell whale? What does an otter look like? A picture dictionary can tell you both!', show: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'icon', name: 'otter' }] } },
+        { say: 'Here is one page of a picture dictionary, the C page. Every word on it starts with the letter c, like cow and cup, and each word has a picture. Cat is a C word too.', show: { kind: 'icon', name: 'page~abc-c' } },
+        { say: 'The pages go in ABC order. The A page comes first, with ant and apple. The Z page comes last, with zebra.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ant' }, { kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'zebra' }] } },
+        { say: 'To find a word, ask which letter it starts with. Moon starts with the letter m, so moon is on the M page, with map and milk.', show: { kind: 'pair', a: { kind: 'icon', name: 'moon' }, b: { kind: 'icon', name: 'page~abc-m' } } },
+        { say: 'The book is open at the G page, with goat and guitar, and we want the word moon. What do we do? M comes after G, so we turn ahead.', show: { kind: 'icon', name: 'page~abc-g' } },
+        { say: 'Now it is open at the T page, with tree and tie, and we want the word fox. What do we do? F comes before T, so we turn back.', show: { kind: 'icon', name: 'page~abc-t' } },
+        { say: 'Here is the H page, with hat and hen, and we want the word house. House starts with the letter h, so we stay on this page and look for it.', show: { kind: 'icon', name: 'page~abc-h' } },
+        { say: 'Things that go together can be on pages far apart. Here is the D page, with dog and door. Duck is a D word too, but cat is not here!', show: { kind: 'icon', name: 'page~abc-d' } },
+        { say: 'Which one is on the same page as sun, the moon or the sock? The moon goes with the sun up in the sky, but sun and sock both start with the letter s.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'sun' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'sock' }] } } },
+        { say: 'Which one comes first in the dictionary, the hat, the bee or the turtle? The bee, because B comes before H and T. And which one comes last? The turtle.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'pic', name: 'bee' }, { kind: 'pic', name: 'turtle' }] } },
+        { say: 'Which one goes between cat and goat in the dictionary, the fish or the owl? The fish, because F is after C and before G.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'goat' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'fish' }, { kind: 'pic', name: 'owl' }] } } },
+        { say: 'When you find your word, look beside its picture. The letters are right there, o, w, l. Now you can spell owl!', show: { kind: 'pair', a: { kind: 'pic', name: 'owl' }, b: { kind: 'print', text: 'owl' } } },
+        { say: 'Can a picture dictionary help you find out what time it is? No, you need a clock to tell the time. This book helps you with words.', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'Some dictionaries are on a tablet or a computer. Ask a grown-up first, and then type the first letters of your word to find it.', show: { kind: 'icon', name: 'tablet' } },
+        { say: 'Your turn. The book is open at the M page, with map and milk, and we want the word bed. Do we turn ahead, or turn back?', show: { kind: 'pair', a: { kind: 'icon', name: 'bed' }, b: { kind: 'icon', name: 'page~abc-m' } }, voices: [['Do we turn ahead, or turn back?', 'ask', 'turn']] },
+        { say: 'Did you say turn back? Bed starts with the letter b, and B comes before M. Here is the B page, with ball and bed!', show: { kind: 'icon', name: 'page~abc-b' } },
+        { say: 'Get some paper and a pencil, and make a picture dictionary with a grown-up. Fold the paper, write one letter on each page, and draw a thing that starts with it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'paper~blank' }, { kind: 'icon', name: 'pencil' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3A in part (use a resource such as a picture dictionary or digital resource to find words; this lesson teaches finding a word\'s page by its first letter and what a picture dictionary can and cannot tell you, and leaves out the child using a real dictionary or digital resource, which the app cannot see).'],
+    generators: ['qr8-dict-turn', 'qr8-dict-same', 'qr8-dict-order', 'qr8-dict-between', 'qr8-dict-help'],
+  },
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.
@@ -57220,6 +57256,62 @@ Object.assign(GENERATORS, {
   },
 });
 
+// A picture dictionary. The two words drawn on each page the lesson shows (QR8Page in ui.jsx draws them), and all the words the banks deal,
+// each a thing the app draws and a child names one way, by its first letter.
+export const QR8_PAGES = { b: ['ball', 'bed'], c: ['cow', 'cup'], d: ['dog', 'door'], f: ['fan', 'fish'], g: ['goat', 'guitar'], h: ['hat', 'hen'], m: ['map', 'milk'], o: ['octopus', 'otter'], s: ['sun', 'sock'], t: ['tree', 'tie'] };
+const QR8_WORDS = ['ant', 'apple', 'ball', 'bed', 'bee', 'cat', 'cow', 'cup', 'dog', 'door', 'duck', 'fan', 'fish', 'fox', 'goat', 'guitar', 'hat', 'hen', 'house', 'lamp', 'log', 'map', 'milk', 'moon', 'nest', 'net', 'octopus', 'otter', 'owl', 'pig', 'pencil', 'sock', 'sun', 'soap', 'tie', 'tree', 'turtle', 'van', 'whale', 'zebra'];
+const qr8At = (w) => w.charCodeAt(0) - 97;
+// Words that go together and live on different pages: what a child who thinks a dictionary sorts by kind would tap.
+const QR8_KIN = { sun: 'moon', moon: 'sun', cat: 'dog', dog: 'cat', cow: 'milk', milk: 'cow', fish: 'octopus', octopus: 'fish', hat: 'tie', tie: 'hat', sock: 'hat', owl: 'tree', tree: 'owl', goat: 'cow', duck: 'hen', hen: 'duck', house: 'door', door: 'house', fox: 'dog', bed: 'lamp', lamp: 'bed', bee: 'ant', ant: 'bee', otter: 'fish', apple: 'tree', nest: 'owl' };
+// What a picture dictionary can and cannot help with: the end of the question, the answer, and what is true of it.
+const QR8_HELP = [
+  ['spell whale', 'Yes', 'the letters of whale are beside its picture'], ['spell octopus', 'Yes', 'the letters of octopus are beside its picture'], ['find out how to write turtle', 'Yes', 'the letters of turtle are beside its picture'], ['find out what a goat looks like', 'Yes', 'the G page has a picture of a goat'],
+  ['see what an otter looks like', 'Yes', 'the O page has a picture of an otter'], ['find a word that starts with the letter z', 'Yes', 'the Z page has the word zebra'], ['find a word that starts with the letter d', 'Yes', 'the D page has the word dog'], ['see what a guitar is', 'Yes', 'the G page has a picture of a guitar'],
+  ['find out what time it is', 'No', 'you need a clock to tell the time'], ['find out how hot it is today', 'No', 'a book cannot feel how hot it is'], ['find your lost sock', 'No', 'you need to look around your room for your sock'], ['see what your friend is doing', 'No', 'you need to ask your friend for that'],
+  ['see who is at the door', 'No', 'you need to look at the door for that'], ['find out how old a friend is', 'No', 'you need to ask your friend for that'], ['find out what is for lunch', 'No', 'you need to ask a grown-up about lunch'], ['see a dog run', 'No', 'a picture of a dog stays still']];
+Object.assign(GENERATORS, {
+  // An open page and a word wanted: ahead, back or stay, each a third of the time. A word on its own page is never one of the two drawn there,
+  // so staying is found by its first letter and not by its picture.
+  'qr8-dict-turn': (rng) => {
+    const act = pick(rng, ['ahead', 'back', 'stay']); const drawn = Object.values(QR8_PAGES).flat(); const fits = (l) => QR8_WORDS.filter((w) => { const d = qr8At(w) - qr8At(l); return act === 'stay' ? d === 0 && !drawn.includes(w) : act === 'ahead' ? d >= 2 : d <= -2; });
+    const l = pick(rng, Object.keys(QR8_PAGES).filter((x) => fits(x).length)); const w = pick(rng, fits(l)); const L = l.toUpperCase(); const x = w[0]; const says = { ahead: 'Turn ahead', back: 'Turn back', stay: 'Stay on this page' };
+    const why = act === 'stay' ? (() => ({ why: `takes us away from the ${L} page, and ${w} starts with the letter ${x}.` })) : ((a) => ({ why: a === 'stay' ? `works for words that start with the letter ${l}, and ${w} does not.` : `takes us to letters ${a === 'ahead' ? 'after' : 'before'} ${L}, and ${w} starts with the letter ${x}.` }));
+    const names = { ahead: 'Turning ahead', back: 'Turning back', stay: 'Staying here' };
+    return { type: 'choice', story: `The book is open at the ${L} page, and we want the word ${w}.`, printedStory: `The book is open at the ${L} page. Listen to the word we want.`, prompt: 'What do we do?', printed: 'What do we do?', choices: shuffle(rng, Object.values(says)), answer: says[act], aboutWords: [w],
+      explain: act === 'stay' ? `${capFirst(w)} starts with the letter ${x}, so it is on this page.` : `${capFirst(w)} starts with the letter ${x}, and ${x.toUpperCase()} comes ${act === 'ahead' ? 'after' : 'before'} ${L}, so we turn ${act}.`, visual: { kind: 'icon', name: `page~abc-${l}` }, explainVisual: null,
+      whyNot: Object.fromEntries(Object.keys(says).filter((a) => a !== act).map((a) => [says[a], { name: names[a], ...why(a) }])), alsoRight: [] };
+  },
+  // Three pictures named: one on the word's own page, one that goes with it and lives on another page, and one more.
+  'qr8-dict-same': (rng) => {
+    const w = pick(rng, Object.keys(QR8_KIN)); const kin = QR8_KIN[w]; const same = pick(rng, QR8_WORDS.filter((x) => x !== w && x[0] === w[0])); const other = pick(rng, QR8_WORDS.filter((x) => x[0] !== w[0] && x[0] !== kin[0] && QR8_KIN[x] !== w)); const shown = shuffle(rng, [same, kin, other]);
+    return { type: 'choice', story: `Here is a picture. ${capFirst(w)}. Now listen to these three. ${ncNames(shown)}`, keyStory: `Here is a picture. ${capFirst(w)}.`, printedStory: 'Look at the picture, and listen to the names.', prompt: `Which one is on the same page as ${w}?`, printed: 'Which one is on the same page as this picture?', choices: shown.map(qr8Tok), answer: qr8Tok(same), aboutWords: [w],
+      explain: `${capFirst(w)} and ${same} both start with the letter ${w[0]}, so both are on the ${w[0].toUpperCase()} page.`, visual: qr8Show(w), explainVisual: { kind: 'pair', a: qr8Show(w), b: qr8Show(same) },
+      whyNot: { [qr8Tok(kin)]: { name: `The ${kin}`, why: `can go with the ${w}, but it starts with the letter ${kin[0]}.` }, [qr8Tok(other)]: { name: `The ${other}`, why: `starts with the letter ${other[0]}, so it is on another page.` } }, alsoRight: [] };
+  },
+  // Three words by the order of their first letters, the first one or the last.
+  'qr8-dict-order': (rng) => {
+    const first = rng() < 0.5; const three = []; while (three.length < 3) { const w = pick(rng, QR8_WORDS); if (!three.some((x) => Math.abs(qr8At(x) - qr8At(w)) < 2)) three.push(w); }
+    const sorted = [...three].sort((a, b) => qr8At(a) - qr8At(b)); const right = first ? sorted[0] : sorted[2];
+    return { type: 'choice', story: `Listen to these three. ${ncNames(three)}`, printedStory: 'Listen to these three.', prompt: `Which one comes ${first ? 'first' : 'last'} in the dictionary?`, choices: three.map(qr8Tok), answer: qr8Tok(right), aboutWords: [right],
+      explain: `${sorted.map((w) => w[0].toUpperCase()).join(', ')}. That is their ABC order, so the ${right} comes ${first ? 'first' : 'last'}.`, visual: null, explainVisual: { kind: 'row', items: sorted.map(qr8Show) },
+      whyNot: Object.fromEntries(three.filter((w) => w !== right).map((w) => [qr8Tok(w), { name: `The ${w}`, why: `starts with the letter ${w[0]}, and another one here starts closer to ${first ? 'A' : 'Z'}.` }])), alsoRight: [] };
+  },
+  // Two words in the book with room between their pages, and the one of three that goes there.
+  'qr8-dict-between': (rng) => {
+    let a; let b; let inside = []; while (!inside.length) { a = pick(rng, QR8_WORDS); b = pick(rng, QR8_WORDS); const gap = qr8At(b) - qr8At(a); inside = gap >= 2 && gap <= 9 ? QR8_WORDS.filter((w) => qr8At(w) > qr8At(a) && qr8At(w) < qr8At(b)) : []; if (QR8_WORDS.filter((w) => qr8At(w) < qr8At(a) || qr8At(w) > qr8At(b)).length < 4) inside = []; }
+    const x = pick(rng, inside); const out = shuffle(rng, QR8_WORDS.filter((w) => qr8At(w) < qr8At(a) || qr8At(w) > qr8At(b))); const wrong = [out[0], out.find((w) => w[0] !== out[0][0])]; const shown = shuffle(rng, [x, ...wrong]);
+    return { type: 'choice', story: `Here are two pictures. ${ncNames([a, b])} Now listen to these three. ${ncNames(shown)}`, keyStory: `Here are two pictures. ${ncNames([a, b])}`, printedStory: 'Look at the two pictures, and listen to the names.', prompt: `Which one goes between ${a} and ${b} in the dictionary?`, printed: 'Which one goes between them in the dictionary?', choices: shown.map(qr8Tok), answer: qr8Tok(x), aboutWords: [x],
+      explain: `${[a, x, b].map((w) => w[0].toUpperCase()).join(', ')}. That is ABC order, so the ${x} goes between them.`, visual: { kind: 'pair', a: qr8Show(a), b: qr8Show(b) }, explainVisual: { kind: 'row', items: [a, x, b].map(qr8Show) },
+      whyNot: Object.fromEntries(wrong.map((w) => [qr8Tok(w), { name: `The ${w}`, why: qr8At(w) < qr8At(a) ? `starts with the letter ${w[0]}, and that comes before ${a[0].toUpperCase()}.` : `starts with the letter ${w[0]}, and that comes after ${b[0].toUpperCase()}.` }])), alsoRight: [] };
+  },
+  'qr8-dict-help': (rng) => {
+    const yes = rng() < 0.5; const [what, answer, fact] = pick(rng, QR8_HELP.filter((r) => (r[1] === 'Yes') === yes));
+    return { type: 'choice', story: null, prompt: `Can a picture dictionary help you ${what}?`, choices: yesNo(rng), answer, aboutWords: [what],
+      explain: yes ? `Yes. ${capFirst(fact)}.` : `No. ${capFirst(fact)}.`, visual: null, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean the dictionary cannot help, but ${fact}.` } } : { Yes: { name: 'Yes', why: `would mean the dictionary can help, but ${fact}.` } }, alsoRight: [] };
+  },
+});
+
 // Which way we read. A line of three or four short words; the child says which comes first.
 const READ_LINES = [['the', 'cat', 'sat'], ['I', 'see', 'a', 'dog'], ['we', 'can', 'run'], ['my', 'red', 'hat'], ['big', 'fish', 'swim'], ['go', 'up', 'the', 'hill']];
 Object.assign(GENERATORS, {
@@ -61004,6 +61096,8 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   // Since pass OC: the three pages of a picture book in I like books! and Pick a book, each named by its place and never by a thing on it
   // (a question asks what is or is not in its picture), and the three books of Pick a book, each named by what its front shows, the thing
   // a child who loves it picks it by.
+  // Since pass QR (engineer L8): the pages of a picture dictionary, each named by its letter, as its lines and questions name it.
+  'page~abc-b': 'B page of a picture dictionary', 'page~abc-c': 'C page of a picture dictionary', 'page~abc-d': 'D page of a picture dictionary', 'page~abc-f': 'F page of a picture dictionary', 'page~abc-g': 'G page of a picture dictionary', 'page~abc-h': 'H page of a picture dictionary', 'page~abc-m': 'M page of a picture dictionary', 'page~abc-o': 'O page of a picture dictionary', 'page~abc-s': 'S page of a picture dictionary', 'page~abc-t': 'T page of a picture dictionary',
   'page~park': 'page with a picture of a park', 'page~sea': 'page with a picture of the sea', 'page~sky': 'page with a picture of the sky',
   'book~truck': 'book with a truck on its front', 'book~dog': 'book with a dog on its front', 'book~sea': 'book with the sea on its front',
   // Since pass OD (engineer E3): the class's thank-you note in We write together, named by the bus drawn on it, and the three pages of the

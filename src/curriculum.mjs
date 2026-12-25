@@ -1340,6 +1340,8 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'NGSS K-ESS2-1', text: 'Use and share observations of local weather conditions to describe patterns over time.', moduleIds: ['kinds-of-weather'] },
       { framework: 'CCSS', code: 'NGSS K-LS1-1', text: 'Use observations to describe patterns of what plants and animals (including humans) need to survive.', moduleIds: ['living-or-not', 'what-plants-need', 'animal-needs'] },
       { framework: 'CCSS', code: 'NGSS K-PS3-1', text: "Make observations to determine the effect of sunlight on Earth's surface.", moduleIds: ['hot-and-cold'] },
+      // Pass QR: what makes shade, and that shade is cooler; the designing and the building of a shade are left out (EARMARKS E51).
+      { framework: 'CCSS', code: 'NGSS K-PS3-2', text: 'Use tools and materials to design and build a structure that will reduce the warming effect of sunlight on an area.', moduleIds: ['hot-and-cold'] },
     ],
   },
   {

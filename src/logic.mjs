@@ -10455,8 +10455,8 @@ function K_SCIENCE_MODULES() { return [
       paragraphs: ['Ask three things to tell if something is living. Does it need food, water or air? Does it grow? Can its kind make more of its own kind? A dog needs all three, it grew from a puppy, and dogs can have puppies. A rock does none of that.', 'Moving does not tell. A toy car and a cloud move, and they are not living. A tree and a seed stay still, and they are living. A plant uses the light to make its own food.', 'An animal needs air to breathe, water to drink, food to eat, space to move around and shelter, a safe place to live.'],
       keyIdea: 'Living things need food, water and air, they grow, and they make more of their own kind. A thing can move and not be living, and a thing can stay still and be living.',
       example: { kind: 'nature', show: 'tree+toycar', caption: 'The tree stays in one place, and it is living. The toy car moves, and it is not.' },
-      // P351 paints a real puppy nose to nose with a toy dog, on the line that names a toy dog and a dog (docs/ART-REQUESTS.md).
-      pictures: [{ serial: 'P351', step: 7, alt: 'A small brown puppy with floppy ears sniffing a yellow and red toy dog on wheels that stands on a soft blue rug' }],
+      // P351 paints a real puppy nose to nose with a toy dog, a teddy bear beside them, on the line that names both toys (docs/ART-REQUESTS.md).
+      pictures: [{ serial: 'P351', step: 7, alt: 'A small brown puppy with floppy ears sniffing a yellow and red toy dog on wheels, with a teddy bear sitting beside them on a soft blue rug' }],
       script: [
         { say: 'The dog is living, and the rock is not. How can we tell? We ask three things. Does it need food, water or air? Does it grow? Can its kind make more of its own kind?', show: { kind: 'nature', show: 'dog+rock' } },
         { say: 'The dog needs food, water and air. It grew up from a puppy. And dogs can have puppies, more dogs! That is three times yes, so the dog is living.', show: { kind: 'life', show: 'row.puppy.dog' } },

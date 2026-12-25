@@ -98,7 +98,8 @@ export function judgePlans(plans, saved = savedExpectations()) {
 // a row could name a lesson whose line never says the code. The courses, where given, bring in the lessons that stand on no Texas row.
 //
 // Every code one line cites, in order: its code, the words in the parentheses after it (null when it is named bare), whether it says
-// "in part", and how many codes share those words ("(A) to (D) (marketing, ...)" is one description for four codes).
+// "in part", how many codes share those words ("(A) to (D) (marketing, ...)" is one description for four codes), and the subject the line
+// last named before it ("TEKS Social Studies (Adopted 2026) K.7B", since pass QT).
 const CITED = /(?<![\w.(])(?:\d{3}\.\d+(?:\([a-e]\)(?:\(\w+\))*)|(?:K|[1-8]|A|2A|G|P|E[1-4]|Bio|Chem|Phys|ESS)\.\d{1,2}(?:[A-Z](?:\.[ivx]+)?)?(?:\([A-Z]\))?)(?![\w(]|\.\w)/g;
 export function citations(line) {
   const t = String(line); const out = []; let from = 0;
@@ -108,7 +109,7 @@ export function citations(line) {
     if (/\([A-Z]\)$/.test(m[0])) { const stem = m[0].slice(0, -3); let last = m[0].slice(-2, -1);
       for (let s; (s = /^(,? to |,? and |, )\(([A-Z])\)/.exec(t.slice(at)));) { if (s[1].endsWith('to ')) for (let c = last.charCodeAt(0) + 1; c <= s[2].charCodeAt(0); c += 1) group.push(`${stem}(${String.fromCharCode(c)})`); else group.push(`${stem}(${s[2]})`); last = s[2]; at += s[0].length; } }
     const q = /^( in part)? \(/.exec(t.slice(at)); let quote = null; if (q) { const i = at + q[0].length - 1; const e = closing(i); quote = t.slice(i + 1, e); at = e + 1; }
-    group.forEach((code) => out.push({ code, quote, part: !!(q && q[1]), group: group.length })); from = at; } }
+    group.forEach((code) => out.push({ code, quote, part: !!(q && q[1]), group: group.length, subject: (t.slice(0, m.index).match(/TEKS [A-Z]\w+(?: Studies)?/g) || ['']).pop().slice(5) })); from = at; } }
 
 // A standard's words with their first letter and their ending set aside, the two things a quote may change.
 export const bareWords = (w) => { let t = String(w).replace(/\s+/g, ' ').trim(); for (let m; (m = t.match(/(;\s*and|;|,|\.)$/)); ) t = t.slice(0, -m[0].length).trimEnd(); return t.charAt(0).toLowerCase() + t.slice(1); };
@@ -124,7 +125,9 @@ export function lineProblems(plans, lineOf, courses = [], saved = savedExpectati
   for (const c of courses) { const own = plans.filter((p) => p.grade === c.grade && p.subject === c.subject).flatMap((p) => p.standards.filter((r) => r.framework === 'TEKS').map((r) => (teksKey(p.subject, r.code) || '').split('|')[0])).filter(Boolean);
     for (const m of c.modules) if (own.length && !lessons.has(m.id)) lessons.set(m.id, { rows: new Map(), subjects: new Set([c.subject]), own: new Set(own) }); }
   for (const [id, { rows, subjects, own }] of lessons) { const said = new Map(); const sections = own || new Set([...rows.keys()].map((k) => k.split('|')[0]));
-    for (const c of citations(lineOf(id))) { const short = c.code.replace(/^(\w+\.\d+)\(([A-Z])\)$/, '$1$2'); const keys = [...subjects].map((s) => teksKey(s, short)).filter((k) => k && saved.has(k)); const key = keys.find((k) => rows.has(k)) || keys[0]; if (!key) continue;
+    // Social studies' K.7B, wants and needs, is not math's K.7B, comparing two objects: a code the line puts under Social Studies is
+    // left to that subject's own check (pass QT; Needs, wants and choices cites both subjects).
+    for (const c of citations(lineOf(id))) { if (c.subject === 'Social Studies') continue; const short = c.code.replace(/^(\w+\.\d+)\(([A-Z])\)$/, '$1$2'); const keys = [...subjects].map((s) => teksKey(s, short)).filter((k) => k && saved.has(k)); const key = keys.find((k) => rows.has(k)) || keys[0]; if (!key) continue;
       if (!rows.has(key)) { if (keys.some((k) => sections.has(k.split('|')[0]))) problems.push({ id, code: c.code, what: `cites ${c.code}, and no row of it names this lesson` }); continue; }
       const off = wrongSubsection(c.code, saved.get(key)); if (off) problems.push({ id, code: c.code, what: `cites ${c.code} in ${off}` }); if (!said.has(key)) said.set(key, c); }
     for (const [key, code] of rows) { const c = said.get(key); const tea = saved.get(key).words; if (!c) { problems.push({ id, code, what: `is on the row of ${code}, and its line does not cite it` }); continue; }

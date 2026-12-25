@@ -41014,7 +41014,7 @@ const qtectFits = (q) => { const P = q.prompt; const S = q.story || ''; const v 
   if (P === 'How many coins are left?') return said(/has ([a-z]+) coin/) === Number(v[0][1]) && S.includes(`buys the ${Object.keys(QTECT_THING).find((k) => QTECT_THING[k] === v[1][1])}`) ? num(Number(v[0][1]) - Number(v[1][2])) : null;
   if (P === 'How many small coins are these worth?') return num(worth(v[0]));
   if (/^Which coins pay for the [a-z ]+\?$/.test(P)) return by((p) => p[0] === 'mix' && worth(p) === Number(v[0][2]));
-  if (/^Does he (?:have enough money for the [a-z ]+|need more money)\?$/.test(P)) { const c = v.find((p) => p[0] === 'coins' || p[0] === 'mix'); const t = v.find((p) => p[0] === 'tag'); if (!c || !t) return null; const has = c[0] === 'mix' ? worth(c) : Number(c[1]); return yn((has >= Number(t[2])) === /enough/.test(P)); }
+  if (/^Does he (?:have enough money|need more money)\?$/.test(P)) { const c = v.find((p) => p[0] === 'coins' || p[0] === 'mix'); const t = v.find((p) => p[0] === 'tag'); if (!c || !t) return null; const has = c[0] === 'mix' ? worth(c) : Number(c[1]); return yn((has >= Number(t[2])) === /enough/.test(P)); }
   return null; };
 // What is wrong with one question, or null: its answer, its choices, its pictures and each wrong tap's reason.
 const qtectFault = (q) => { if (q.visual && !L.qtecOf(`money:${q.visual.show}`)) return 'a picture that is not drawn'; const fits = qtectFits(q); if (!fits) return `the judge cannot read it: ${q.story} ${q.prompt}`; if (fits.length !== 1 || fits[0] !== q.answer) return `the judge says ${fits.join(' and ') || 'none'}, the bank ${q.answer}: ${q.story} ${q.prompt}`; const yn = q.choices.includes('Yes');

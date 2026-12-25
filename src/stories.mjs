@@ -12135,7 +12135,7 @@ STORIES['trace-small-tall'] = {
   alt: 'A girl at a classroom table rolling a rope of clay, her teacher beside her, a wall of letter cards behind them',
   words: [
     'Six small cards on the letter wall were still empty. Miss Fox gave Liesl a lump of clay. Roll some ropes, she said, and make me a small n.',
-    'Liesl made a short line with one hump, and that was n. Then her elbow bumped the line, and the clay stretched up tall. Oh no, she said.',
+    'Liesl made a short line with one hump. Then her elbow bumped the line, and the clay stretched up tall. Oh no, she said.',
     'But it was not a mess. It was a tall line with one hump. That is small h, said Liesl, and one little change had made a whole new letter!',
     'What else could change? She made a new n and gave it one more hump, and there was m. She made another n and stopped its hump early, and there was r.',
     'She rolled a tall line and gave it two slants for k. She set two small v shapes side by side for w. Then she made a little Z, and that was small z.',
@@ -12144,7 +12144,7 @@ STORIES['trace-small-tall'] = {
   ],
   audio: [
     '[calmly] Six small cards on the letter wall were still empty. Miss Fox gave Liesl a lump of clay. [warmly] Roll some ropes, she said, and make me a small n.',
-    '[calmly] Liesl made a short line with one hump, and that was n. Then her elbow bumped the line, and the clay stretched up tall. [in a bright, quick voice, upset] Oh no, she said.',
+    '[calmly] Liesl made a short line with one hump. Then her elbow bumped the line, and the clay stretched up tall. [in a bright, quick voice, upset] Oh no, she said.',
     '[pause] [surprised] But it was not a mess. It was a tall line with one hump. [delighted] That is small h, said Liesl, and one little change had made a whole new letter!',
     '[curious] What else could change? She made a new n and gave it one more hump, and there was m. She made another n and stopped its hump early, and there was r.',
     '[playful] She rolled a tall line and gave it two slants for k. She set two small v shapes side by side for w. Then she made a little Z, and that was small z.',

@@ -39,6 +39,19 @@ function articleFor(numberText) {
   return 'a';
 }
 
+// Since pass QR: a pre-reader's question may ask and then say its choices out loud ("Which one starts the same way too? Nest, hen, or cake?").
+// Its last sentence is whole when it names every choice on the screen and nothing else, after a question of its own.
+function namesChoices(q, lastSentence) {
+  const names = lastSentence.toLowerCase().replace(/[?.!]/g, '').split(/,\s*(?:or\s+)?|\s+or\s+/).map((n) => n.trim()).filter(Boolean);
+  const shown = (q.choices || []).map((c) => words(c).toLowerCase());
+  return names.length >= 2 && names.length === shown.length && shown.every((c) => names.some((n) => c.includes(n))) && /\?\s/.test(String(q.prompt));
+}
+// Since pass QR: a question about a little word the child hears may end on that word ("Which word says and?", "right before the?"), where
+// its printed twin says the word you hear instead.
+function asksHeardWord(q) {
+  return !!q.printed && q.printed !== q.prompt && /\b(?:word says|word comes right (?:before|after)|the little word) \w+\?$/.test(String(q.prompt));
+}
+
 // Every slip the checks can see in one question, as short names; an empty list means nothing mechanical was found.
 export function wordingFlags(q) {
   const flags = [];
@@ -46,9 +59,9 @@ export function wordingFlags(q) {
   const lastSentence = prompt.split(/(?<=[.?!])(?<!\b(?:Mr|Mrs|Ms|Dr|Jr)\.)(?<!\b[A-Z][a-z]+[ \u00A0][A-Z]\.)(?<!\b[A-Z]\. [A-Z]\.)(?!(?<=(?:^|[\s("“])[A-Z]\.)\s+[A-Z]\.(?:\s|$))\s+(?=[A-Z0-9"'(])/).pop().trim();   // a title before a name never ends one (pass MN)
   const lastWords = lastSentence.replace(/[?.!,;:]/g, ' ').trim().split(/\s+/).filter(Boolean);
   const wholeAsk = lastWords.length >= 3 && /\b(what|how|where|whom|why)\?$/i.test(lastSentence);
-  if (q.type !== 'writing' && q.type !== 'trace' && /\?$/.test(lastSentence) && !/=/.test(prompt) && !wholeAsk && lastWords.length <= 4 && !VERBS.test(lastSentence) && !/^(who|what|which|where|when|why|how)\b/i.test(lastSentence)) flags.push('fragment');
+  if (q.type !== 'writing' && q.type !== 'trace' && /\?$/.test(lastSentence) && !/=/.test(prompt) && !wholeAsk && lastWords.length <= 4 && !namesChoices(q, lastSentence) && !VERBS.test(lastSentence) && !/^(who|what|which|where|when|why|how)\b/i.test(lastSentence)) flags.push('fragment');
   if (q.type !== 'writing' && /\b(is|are)\?$/.test(lastSentence) && !/^(who|what|which|where|when|why|how|is|are|do|does|can)\b/i.test(lastSentence)) flags.push('trailing');
-  if (q.type !== 'writing' && TRAILING.test(prompt) && !/\bthe word \w+\?$/.test(prompt)) flags.push('trailing');
+  if (q.type !== 'writing' && TRAILING.test(prompt) && !/\bthe word \w+\?$/.test(prompt) && !asksHeardWord(q)) flags.push('trailing');
   if (q.type !== 'writing' && q.type !== 'trace' && !/[?]/.test(prompt) && !/=/.test(prompt) && !/\.\.\.$/.test(prompt.trim()) && !IMPERATIVE.test(prompt.trim()) && !IMPERATIVE.test(lastSentence)) flags.push('no-question');
   if (q.story && !/\bthe word that\b/i.test(prompt) && /\bthat\b(?! (is|was|are|were|has|have|had|can|could|will|would|makes|made|means|shows|show|helps|uses|lets|keeps|says|tells|people|you|they|we|it)\b)/i.test(prompt) && !/\bthat\b/i.test(prompt.replace(/\b(so|such|now|and|but) that\b/gi, ''))) flags.push('that-with-setup');
   if (q.story && !/\bthe word that\?$/i.test(prompt) && /^(what|which|how|why|who|where|when|is|are|does|do|can)\b[^.]*\bthat\?$/i.test(prompt)) flags.push('that-with-setup');
@@ -69,7 +82,7 @@ export function wordingFlags(q) {
   for (const m of allText.matchAll(/\b(a|an) (\d[\d,]*)\b/gi)) if (m[1].toLowerCase() !== articleFor(m[2])) { flags.push(`article-${m[1]}-${m[2]}`); break; }
   // A or an by sound (pass IC): a owl, an cat. Words that start with a vowel letter but a consonant sound (a one, a unit,
   // a European) and the silent-h words (an hour, an honest) are left alone.
-  const aVowel = allText.match(/(?<!([Ss]mall|[Bb]ig|[Ll]etter|[Cc]apital|[Ll]owercase) )\ba ([aeiou][a-z]*)/); // small a and big A are letters, not articles
+  const aVowel = allText.match(/(?<!([Ss]mall|[Bb]ig|[Ll]etter|[Cc]apital|[Ll]owercase|\b[a-z],) )\ba ([aeiou][a-z]*)/); // small a and big A are letters, not articles, and so is an a in a list of letters (l, a and m, pass QR)
   if (aVowel && !/^(one|once|uni|use|usu|uti|ure|uro|eu|ewe|uk)/.test(aVowel[2])) flags.push(`article-a-${aVowel[2]}`);
   // A sentence that opens with A before a vowel word (A ice) is the same slip; A and B, A is, and other letter talk are not.
   const capA = allText.match(/(?:^|[.?!] )A ([aeiou][a-z]+)/);

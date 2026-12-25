@@ -5039,7 +5039,7 @@ function LETTER_MODULES() { return [
         { say: 'P is quick too. It says puh, like the start of pig and plant.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'P p' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'icon', name: 'plant' }] } } },
         { say: 'B says buh, like the start of bed and bus.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'B b' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'bus' }] } } },
         { say: 'D says duh, like the start of dog and duck.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'D d' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'pic', name: 'duck' }] } } },
-        { say: 'Can you hold a letter\'s sound for a long time? Try F. Yes, fff goes on as long as you have breath. Now try D. No, duh is over right away.', show: { kind: 'letters', text: 'F   D' } },
+        { say: 'Can you hold a letter\'s sound for a long time? First try F. Yes, fff goes on as long as you have breath. Now try D. No, duh is over right away.', show: { kind: 'letters', text: 'F   D' } },
         { say: 'Your turn. Look at N, and say its sound. Can you hold it for a long time?', show: { kind: 'letters', text: 'N n' }, voices: [['Can you hold it for a long time?', 'ask', 'turn']] },
         { say: 'Yes, nnn goes on and on. And when I ask you to tap the letter that says sss, look for S, big or small.', show: { kind: 'letters', text: 'N   S s' } },
         { say: 'A sound can be at the start of a word or at the end. Say net slowly. N says nnn, and that is at the start. T says tuh, and that is at the end.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'net' }, b: { kind: 'print', text: 'net' } } },
@@ -5116,7 +5116,7 @@ function LETTER_MODULES() { return [
         { say: 'This word is box, and now the end is missing. Box ends with cuh-sss, and X says cuh-sss, so the missing letter is x.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'box' }, b: { kind: 'print', text: 'bo_' } } },
         { say: 'Letters you know already can end a word too. Quilt ends with tuh, so T goes there. Zipper ends with rrr, so R goes there. Yarn ends with nnn, so N goes there.', show: { kind: 'row', items: [{ kind: 'icon', name: 'quilt' }, { kind: 'icon', name: 'zipper' }, { kind: 'icon', name: 'yarn' }] } },
         { say: 'These two letters start two of the words. Zipper, queen, volcano. Z starts zipper, and V starts volcano, so the queen is left over.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'z   v' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'zipper' }, { kind: 'icon', name: 'queen' }, { kind: 'icon', name: 'volcano' }] } } },
-        { say: 'Here are three words in print. Which one says yarn? Yarn starts with yuh, and Y says yuh, so look for the word that starts with y.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'yarn' }, b: { kind: 'print', text: 'barn  darn  yarn' } } },
+        { say: 'Here are three words in print. Which one says yarn? Yarn starts with yuh, and Y says yuh, so look for the word that starts with y.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'yarn' }, b: { kind: 'print', text: 'barn darn yarn' } } },
         { say: 'Your turn. Say fox slowly, and listen to its end. Which letter is there, the letter Z or the letter X?', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fox' }, b: { kind: 'letters', text: 'Z   X' } }, voices: [['Which letter is there, the letter Z or the letter X?', 'ask', 'turn']] },
         { say: 'It is X. Fox ends with cuh-sss. Most letters like to start a word, and X likes to end one.', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fox' }, b: { kind: 'print', text: 'fox' } } },
         { say: 'V and Z buzz, Q brings U along, and X waits at the end. Say van, zebra and fox with a hand on your throat, and feel for the buzz at the start.', show: { kind: 'row', items: [{ kind: 'icon', name: 'van' }, { kind: 'icon', name: 'zebra' }, { kind: 'pic', name: 'fox' }] } },
@@ -5136,7 +5136,7 @@ function LETTER_MODULES() { return [
     lesson: {
       paragraphs: ['Five letters are vowels. They are A, E, I, O and U. Most small words have one in the middle, and it is the part you can hold the longest.', 'Change the vowel, and you change the word. Hat, hot and hut start alike and end alike, and only the middle tells them apart. A vowel can say other sounds too, and those come in later lessons.'],
       keyIdea: 'The vowel in the middle makes the word. Change it, and you have a new word.',
-      example: { kind: 'letters', text: 'hat  hot  hut', caption: 'Hat, hot, hut. Only the middle letter changes.' },
+      example: { kind: 'letters', text: 'hat   hot   hut', caption: 'Hat, hot, hut. Only the middle letter changes.' },
       script: [
         { say: 'Five letters are called vowels, and you will find one in the middle of most small words. They are the letters A, E, I, O and U.', show: { kind: 'letters', text: 'A E I O U' } },
         { say: 'The letter A says the sound at the start of apple. Hear it in the middle of cat, hat and map.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'a' }, b: { kind: 'icon', name: 'apple' } }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'map' }] } } },
@@ -5144,7 +5144,7 @@ function LETTER_MODULES() { return [
         { say: 'The letter I says the sound at the start of igloo. Hear it in the middle of pig, fish and hill.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'i' }, b: { kind: 'icon', name: 'igloo' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'pic', name: 'fish' }, { kind: 'icon', name: 'hill~plain' }] } } },
         { say: 'The letter O says the sound at the start of octopus. Hear it in the middle of box, fox and sock.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'o' }, b: { kind: 'icon', name: 'octopus' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'box' }, { kind: 'pic', name: 'fox' }, { kind: 'icon', name: 'sock' }] } } },
         { say: 'The letter U says the sound at the start of umbrella. Hear it in the middle of sun, cup and duck.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'u' }, b: { kind: 'icon', name: 'umbrella' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'cup' }, { kind: 'pic', name: 'duck' }] } } },
-        { say: 'Watch the middle. Hat. Hot. Hut. Change the vowel, and you change the word!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'hat' }, b: { kind: 'print', text: 'hat  hot  hut' } } },
+        { say: 'Watch the middle. Hat. Hot. Hut. Change the vowel, and you change the word!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'hat' }, b: { kind: 'print', text: 'hat hot hut' } } },
         { say: 'This word is cup, and its vowel is missing. Cup has umbrella\'s first sound in the middle, so the missing letter is U.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cup' }, b: { kind: 'print', text: 'c_p' } } },
         { say: 'Your turn. Say fish slowly, and listen to the middle. Which letter is there, the letter I or the letter O?', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fish' }, b: { kind: 'letters', text: 'i   o' } }, voices: [['Which letter is there, the letter I or the letter O?', 'ask', 'turn']] },
         { say: 'It is the letter I. Fish has igloo\'s first sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fish' }, b: { kind: 'print', text: 'fish' } } },
@@ -5153,7 +5153,7 @@ function LETTER_MODULES() { return [
         { say: 'Is the sound the letter O says in the middle of duck? No. Duck has umbrella\'s first sound in the middle, and that is the letter U.', show: { kind: 'pair', a: { kind: 'letters', text: 'O' }, b: { kind: 'pic', name: 'duck' } } },
         { say: 'Your turn. Is the sound the letter A says in the middle of map?', show: { kind: 'pair', a: { kind: 'letters', text: 'A' }, b: { kind: 'icon', name: 'map' } }, voices: [['Is the sound the letter A says in the middle of map?', 'ask', 'turn']] },
         { say: 'Yes! Map has apple\'s first sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'map' }, b: { kind: 'print', text: 'map' } } },
-        { say: 'These words start alike and end alike. Which one says net? Listen to the middle, and look for the word with the letter E there.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'net' }, b: { kind: 'print', text: 'nut  net  not' } } },
+        { say: 'These words start alike and end alike. Which one says net? Listen to the middle, and look for the word with the letter E there.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'net' }, b: { kind: 'print', text: 'nut net not' } } },
         { say: 'The vowel in the middle makes the word. Say pig, box and cup slowly with a grown-up, and find each middle sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'icon', name: 'box' }, { kind: 'icon', name: 'cup' }] } },
       ],
     },
@@ -5242,7 +5242,7 @@ function LETTER_MODULES() { return [
       // alike and stop alike, and still do not rhyme. A rhyme then does a job. It finishes a line, and it solves a riddle.
       paragraphs: ['Two words rhyme when they sound the same from their middle to their end. Cat and hat rhyme. Only their starts are different, cuh in cat and huh in hat, and that is how rhymes work.', 'One sound in common is not enough. Cat and coat start the same way, and they stop the same way too, with tuh, but their middles are different. They do not rhyme.', 'A rhyme can help you guess a word before you hear it. The frog sat on a... log! And a riddle can ask for two things at once, a word that rhymes and a word that fits the clue.'],
       keyIdea: 'Words rhyme when their last parts sound the same, like cat and hat. Say both words, and listen to more than the very last sound.',
-      example: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'hat' }, caption: 'Cat and hat sound the same at the end, so they rhyme.' },
+      example: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'icon', name: 'log' }, caption: 'Frog and log sound the same at the end, so they rhyme.' },
       script: [
         { say: 'Cat. Hat. Listen to how they end. Cat and hat sound the same at the end, so they rhyme.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'hat' } } },
         { say: 'They start with different sounds, cuh in cat and huh in hat. That is fine, because a rhyme is about the last part of a word.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'hat' } } },
@@ -5254,7 +5254,7 @@ function LETTER_MODULES() { return [
         { say: 'Now listen closely. Cat. Coat. Do they rhyme? No! They start the same way, and both stop with tuh, but their middles are different.', stress: ['No!'], show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'icon', name: 'coat' } } },
         { say: 'So say the words out loud, and listen from the middle to the end. Which one rhymes with whale, the bee or the snail? Snail does!', show: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'pic', name: 'bee' }, { kind: 'pic', name: 'snail' }] } },
         { say: 'Which one does not rhyme with the others? Boat. Moon. Goat. Boat and goat rhyme, so it is moon.', show: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'goat' }] } },
-        { say: 'A rhyme can finish a line. The frog sat on a... chair, or log? Which word makes it rhyme? Log, because frog and log rhyme.', show: { kind: 'row', items: [{ kind: 'pic', name: 'frog' }, { kind: 'icon', name: 'chair' }, { kind: 'icon', name: 'log' }] } },
+        { say: 'A rhyme can finish a line. The frog sat on a chair. The frog sat on a log. Which line rhymes? The one with log, because frog and log rhyme.', show: { kind: 'row', items: [{ kind: 'pic', name: 'frog' }, { kind: 'icon', name: 'chair' }, { kind: 'icon', name: 'log' }] } },
         { say: 'Here is a riddle. I rhyme with cat, and you can wear me. What am I?', show: { kind: 'pic', name: 'cat' } },
         { say: 'A bat rhymes with cat, but nobody wears a bat. You can wear a coat, but coat does not rhyme. I am a hat!', show: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'hat' }] } },
         { say: 'Your turn. Say a word that rhymes with bee.', show: { kind: 'pic', name: 'bee' }, voices: [['Say a word that rhymes with bee.', 'tell', 'turn']] },
@@ -5359,7 +5359,7 @@ function LETTER_MODULES() { return [
       // Each beat is written the way a voice says it as a little word of its own, and every run of beats is a sentence of its own.
       paragraphs: ['A word is made of beats. Say a word slowly, and clap once for each beat. Cat has one beat, rabbit has two, and banana has three. A grown-up calls a beat a syllable, so banana has three syllables.', 'Beats are for your ears, not your eyes. A whale is huge, and its name has just one beat. A caterpillar is tiny, and its name has four!', 'Every beat has its place. In rabbit, rab comes first and bit comes last. In banana, there is one more beat in the middle.'],
       keyIdea: 'Say the word slowly, and clap once for each beat. A beat is called a syllable, and every beat has its place in the word.',
-      example: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'dots', count: 2, frame: 2 }, caption: 'Rabbit. Rab, bit. Two beats, so two claps.' },
+      example: { kind: 'pair', a: { kind: 'icon', name: 'banana' }, b: { kind: 'dots', count: 3, frame: 3 }, caption: 'Banana. Bah, nan, nuh. Three beats, so three claps.' },
       script: [
         { say: 'Words have beats. Cat. Say it slowly, and it is still one beat, so cat gets one clap.', show: { kind: 'pair', a: { kind: 'pic', name: 'cat' }, b: { kind: 'dots', count: 1, frame: 2 } } },
         { say: 'Rabbit. Rab, bit. That is two beats, so rabbit gets two claps.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'dots', count: 2, frame: 2 } } },
@@ -5876,7 +5876,7 @@ function LETTER_MODULES() { return [
         { say: 'Look at every letter. Which word says was? This one starts with s, so it says saw. The other one starts with w, and it says was.', show: { kind: 'print', text: 'saw was' } },
         { say: 'Which word can you sound out all the way, can or his? Can! And which word has a tricky part? His, because its s says zzz.', show: { kind: 'print', text: 'can his' } },
         { say: 'Listen to this line. We can go to bed. Which word is missing? You can read we, go, to and bed, so the missing word is can.', show: { kind: 'print', text: 'we ___ go to bed' } },
-        { say: 'Listen. He has a cat. Which line says that? The top line starts with she, so it is the bottom one.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'she has a cat' }, b: { kind: 'print', text: 'he has a cat' } } },
+        { say: 'Listen. He has a cat. Which line says what you heard? The top line starts with she, so it is the bottom one.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'she has a cat' }, b: { kind: 'print', text: 'he has a cat' } } },
         { say: 'How many times do you see the word the? Two times! It can start with a big T or a small t. And watch out for they, which only looks a little like it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The cat and the' }, b: { kind: 'print', text: 'dog are wet. They nap.' } } },
         { say: 'Your turn. Read this line, one word at a time.', show: { kind: 'print', text: 'he is in the van' }, voices: [['Read this line, one word at a time.', 'tell', 'turn']] },
         { say: 'Did you say, he is in the van? You knew some words by sight, and you sounded out the rest!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'van' }, b: { kind: 'print', text: 'he is in the van' } } },
@@ -5898,7 +5898,7 @@ function LETTER_MODULES() { return [
     lesson: {
       paragraphs: ['Reading turns letters into sounds, and spelling turns sounds into letters. Say a word slowly, write a letter for each sound, and keep them in order. Sun has three sounds, so it has three letters, s, u and n.', 'The sound cuh can be written more than one way, and the next letter helps you choose. The letter c almost always comes before a, o and u, as in cat, and the letter k comes before e and i, as in king. At the end of a short word, right after the vowel, we often write both letters, c and k, as in duck.', 'Some words have a part you cannot get by ear, and you learn it by heart. Was sounds like it ends with zzz, but we write the letter s.'],
       keyIdea: 'Say the word slowly, and write a letter for each sound, in order. Learn the tricky parts by heart.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' }, caption: 'Sun has three sounds, sss, the umbrella sound and nnn, so we write three letters.' },
+      example: { kind: 'pair', a: { kind: 'icon', name: 'bed' }, b: { kind: 'letters', text: 'b e d' }, caption: 'Bed has three sounds, buh, the elephant sound and duh, so we write three letters.' },
       pictures: [{ serial: 'P342', step: 0, alt: 'A boy of about five with straight light brown hair to his eyebrows and fair freckled skin in a grass-green sweater, sitting at a kitchen table and drawing one long pencil line on a big blank sheet of paper, his older brother sitting beside him and watching, a boy of about twelve with straight light brown hair combed to one side and fair freckled skin in a rust-orange shirt, both smiling' }],
       script: [
         { say: 'When you read, you turn letters into sounds. When you spell, you take your pencil and go the other way, and turn sounds into letters!', show: { kind: 'icon', name: 'pencil' } },
@@ -6110,7 +6110,7 @@ function LETTER_MODULES() { return [
         { say: 'Listen to three words, one for each dot. Soft, dig, last. Which word tells something you do? Dig! Which word tells how something feels? Soft. Which word tells what comes when? Last.', show: { kind: 'dots', count: 3 } },
         { say: 'Here are three more, one for each dot. Left, green, beach. Which word tells which way to go? Left. Which word names a color? Green. Which word names a place? Beach.', show: { kind: 'dots', count: 3 } },
         { say: 'Listen. Red, blue, green. Which word belongs with them, circle, purple or bumpy? Purple! Purple names a color too, like a crayon that is red, blue or green.', show: { kind: 'icon', name: 'crayon' } },
-        { say: 'Which word fits at the end? The soup is too thick, so take the spoon and... stir, hop, or purple? Stir! You can hop, but not with a spoon.', show: { kind: 'icon', name: 'spoon' } },
+        { say: 'Which word fits at the end? The soup is too thick. With the spoon, do you stir, hop, or purple? Stir! You can hop, but not with a spoon.', show: { kind: 'icon', name: 'spoon' } },
         { say: 'Now you try, with your grown-up, or with your grandpa. Say words like forward, backward, hop and tiptoe, and see if he can do them. Then trade.', show: { kind: 'icon', name: 'grandpa' } },
       ],
     },
@@ -11775,7 +11775,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'On a very hot day, we rest in the shade and drink water. In a big snowstorm, we stay warm inside.', show: { kind: 'world', show: 'day.hot+act.shade+act.warm' } },
         { say: 'Now you try, with your grown-up. Look at a real forecast together. What is coming tomorrow, and what will you get ready?', show: { kind: 'world', show: 'cast.sun.wind.storm' } },
       ],
-      pictures: [{ serial: 'P361', step: 0, alt: 'A boy of about five with straight red hair and fair skin in a navy-blue striped shirt, sitting at a kitchen table with his mom right beside him, a woman with red hair in a bun and a white blouse, both looking at a tablet that shows three square pictures in a row, a sun, a gray storm cloud and a rain cloud' }],
+      pictures: [{ serial: 'P361', step: 0, alt: 'A boy of about five with straight red hair and fair skin in a navy-blue striped shirt, sitting at a kitchen table with his mom right beside him, a woman with red hair in a bun and a white blouse, both looking at a forecast on a tablet, three square pictures in a row, a sun, a gray storm cloud and a rain cloud' }],
     },
     sources: ['Aligned with NGSS K-ESS3-2 in part (ask questions to obtain information about the purpose of weather forecasting to prepare for, and respond to, severe weather; this lesson teaches what a forecast is for, which question it answers and what to do in each kind of severe weather, and leaves out the child asking questions of their own). Safety advice from the National Weather Service, on lightning, tornadoes, floods, heat and winter storms.'],
     generators: ['sk-cast-read', 'sk-cast-pack', 'sk-cast-act', 'sk-cast-ask', 'sk-cast-safe'],
@@ -31440,7 +31440,7 @@ Object.assign(GENERATORS, {
   // What comes next when somebody makes something or grows something.
   'sk-earth-steps': (rng) => {
     const [look, story, answer, no] = pick(rng, QRS3_STEPS); const choices = shuffle(rng, [answer, ...Object.keys(no)]);
-    return { type: 'choice', story, prompt: 'What comes next?', choices, answer, aboutWords: [`step ${story}`], visual: { kind: 'icon', name: look }, explainVisual: null, explain: `${story} Next: ${answer[0].toLowerCase()}${answer.slice(1)}.`,
+    return { type: 'choice', story, prompt: 'What comes next?', choices, answer, aboutWords: [`step ${story}`], visual: { kind: 'icon', name: look }, explainVisual: null, explain: `${story} Next, ${answer[0].toLowerCase()}${answer.slice(1)}.`,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: no[c][0], why: no[c][1] })), alsoRight: [] };
   },
 });
@@ -59634,7 +59634,7 @@ Object.assign(GENERATORS, {
   // A line heard, and the three lines that are a word apart.
   'qr8-sight-line': (rng) => {
     const three = pick(rng, QR8_TRIPLES); const line = pick(rng, three); const wrong = three.filter((x) => x !== line); const off = (o) => o.split(' ').findIndex((x, i) => x !== line.split(' ')[i]);
-    return { type: 'choice', story: `Listen. ${capFirst(line)}.`, printedStory: 'Listen.', prompt: 'Which line says that?', printed: 'Which line says that?', choices: shuffle(rng, three).map(qr8Print), answer: qr8Print(line), aboutWords: [line],
+    return { type: 'choice', story: `Listen. ${capFirst(line)}.`, printedStory: 'Listen.', prompt: 'Which line says what you heard?', printed: 'Which line says what you heard?', choices: shuffle(rng, three).map(qr8Print), answer: qr8Print(line), aboutWords: [line],
       explain: `This line says, ${line}.`, visual: null, explainVisual: { kind: 'print', text: line },
       whyNot: Object.fromEntries(wrong.map((o) => { const x = o.split(' ')[off(o)]; return [qr8Print(o), { name: 'That line', why: `says ${x}, and you hear ${line.split(' ')[off(o)]} there.`, printedWhy: `says ${x}, and that is not what you hear.` }]; })), alsoRight: [] };
   },
@@ -59776,7 +59776,8 @@ Object.assign(GENERATORS, {
   // Somebody reads the word shown and loses a letter: which one? The voice says what he said, and each wrong letter is one that can be heard in it.
   'qr5-four-lost': (rng) => {
     const [w, said, lost] = pick(rng, QR5_LOST); const kept = [...new Set(w.split('').filter((c) => c !== lost && !QR5_VOWEL.test(c)))]; const wrong = kept.length > 1 ? kept.slice(0, 2) : [...kept, qr5VowelOf(w)];
-    return { type: 'choice', story: `Farid reads this word and says ${said}.`, printedStory: 'Farid reads this word. Listen to what he says.', prompt: 'Which letter did he lose?', printed: 'Which letter did he lose?', choices: shuffle(rng, [lost, ...wrong]), answer: lost, aboutWords: [[w, said].sort().join('-')],
+    const tiles = shuffle(rng, [lost, ...wrong]); if ([w, said].includes(tiles.join(''))) tiles.reverse();   // the buttons never spell the word he said (t, e, n for ten)
+    return { type: 'choice', story: `Farid reads this word and says ${said}.`, printedStory: 'Farid reads this word. Listen to what he says.', prompt: 'Which letter did he lose?', printed: 'Which letter did he lose?', choices: tiles, answer: lost, aboutWords: [[w, said].sort().join('-')],
       explain: `He said ${said}, with no ${qr5Sound(lost)}${lost === 't' && w === 'tent' ? ' at the end' : ''}. The word is ${w}, so he lost the letter ${lost}.`, visual: qr5Spaced(w), explainVisual: null,
       whyNot: qr5Whys(wrong, (o) => o, (o) => ({ name: `The letter ${o}`, why: `says ${qr5Sound(o)}, and you can hear that sound in ${said}.`, printedWhy: `says ${qr5Sound(o)}, and you can hear that sound in what he said.` })), alsoRight: [] };
   },
@@ -76750,7 +76751,7 @@ export const WONDER = [
       { voice: 'A scientist', says: 'My dad and I had a big soft ball, and we stood in the yard and bounced it back and forth. Nobody was on the other team. We counted each catch out loud. The first time we got to four, and then I dropped it. The next time we got to nine. By the end of the afternoon our best count was twelve catches in a row. Nobody had won, and still I wanted to keep going. I wanted to see whether we could get to thirteen. Technically, we were playing against our own number. It gave us something to beat, and nobody had to lose. We got to fifteen on the day my mom joined in.' },
       { voice: 'An artist', says: 'My sister and I had one big sheet of paper and one pencil. She drew a line, and then she passed the pencil to me. I drew a line that touched hers, and I passed it back. Neither of us said what we were making. Her lines looked like wheels, and my lines looked like wings. When the paper was full, we had a dragon that was also a bus. Nobody had won, and nobody had planned it. I think the fun was the surprise, since neither of us could have drawn it alone. We colored our dragon bus in together. My mom hung it in the hall, where we could both see it.' },
       { voice: 'A grandparent of faith', says: 'My grandmother kept a puzzle on a tray by the window, and we worked on it after supper. It had a picture of a harbor with many small boats. Some evenings we fitted only three or four pieces. Neither of us was trying to beat the other one. When one puzzle piece was left, she held it out to me. I put my hand on hers, and we pressed it in together. We both cheered, and she clapped her hands. I believe that finishing side by side is its own kind of winning. Nobody had to lose for us to feel glad. My grandmother slid the tray under her bed, so we could look at it again.' },
-      { voice: 'A skeptic', says: 'My cousin told me that games with no winner were the best kind. I wanted to try that for myself. So my grandpa and I tried a race with no finish line. We ran side by side across the field until we were out of breath. It was fun to run, and nobody felt bad at the end. But I kept looking for a line to cross, and there was none. I missed the moment of winning, and I told my grandpa so. He said that it was fine to like that moment. I think I like both kinds of games, on different days. The next day we raced to the gate, and he let me count us down.' },
+      { voice: 'A skeptic', says: 'My cousin told me that games with no winner were the best kind. I wanted to try that for myself. So my grandpa and I tried a race with no finish line. We ran side by side across the field until we were out of breath. It was fun to run, and nobody felt bad at the end. But I kept looking for the finish line, and there was none. I missed the moment of winning, and I told my grandpa so. He said that it was fine to like that moment. I think I like both kinds of games, on different days. The next day we raced to the gate, and he let me count us down.' },
     ],
     closing: 'What game do you like that nobody wins? Play it with a grown-up.',
   },
@@ -76832,7 +76833,7 @@ export const WONDER = [
       { voice: 'A grandparent of faith', says: 'I wrote my grandmother a note when I had only just learned my letters. Half of the words were spelled in ways that nobody had seen before. She read it slowly, with her finger under each word. Then she folded it and put it inside her prayer book. I asked her whether my words were wrong. She said that a few letters could be fixed some other day. I believe she read the love in that note before she read the letters. It was still in her prayer book the next time I looked.' },
       { voice: 'A skeptic', says: 'I made a sign for my lemonade stand, and my grandpa helped me tape it to the table. I had written the word lemonade with only five letters. My grandpa read the sign with no trouble, because he knew what was in the jug. Then a new neighbor walked by and stopped. She asked me what the word on my sign said. I think a word spelled my own way worked only for people who already knew. For everybody else, it was a puzzle. I asked my grandpa for the missing letters, and then she bought a cup.' },
     ],
-    closing: 'Write a word your own way, and ask a grown-up to read it.',
+    closing: 'Write a word your own way, and ask a grown-up to read it. What did they say?',
   },
   // Pass QR (writer WL2), for A picture dictionary: the lesson puts words in ABC order, where things that go together can be far apart. This asks
   // whether there is one best way to put things in order, and no answer is the right one. Each voice has a point of its own: the best order depends on
@@ -76859,7 +76860,7 @@ export const WONDER = [
       { voice: 'A grandparent of faith', says: 'My grandmother set the table the same way every evening. The candle went down first, then the bread, and then the plates. I asked her once why she never changed the order. She said that her own mother had done it that way, and that it helped her to feel thankful. I believe her order was a quiet way to say thanks before we ate. It was not the fastest way to set a table. My cousin put the plates down first, and supper was just as good. But I liked to carry the candle for her.' },
       { voice: 'A skeptic', says: 'Somebody told me that ABC order was the best order of all. I wanted to see that for myself. So my grandpa and I lined up my toy farm animals by their first letters. The calf and the cow stood near each other, and that was fine. But the hen ended up far away from her chicks, and the lamb stood a long way from the sheep. I think ABC order was good for finding a name, and not so good for families. My grandpa said that it was a fair test. We put the babies back beside their mothers.' },
     ],
-    closing: 'Put three toys in order with a grown-up. Then find a new order for them.',
+    closing: 'Put three toys in order with a grown-up. Can you find a new order for them?',
   },
   // Pass QR (writer WL2), for Hear every word: the lesson takes a sentence apart into its words. This asks whether a parrot that says hello knows what
   // hello means, and no answer is the right one. Each voice has a point of its own: a count of when the parrot said it, which is a clue and not an
@@ -76913,7 +76914,7 @@ export const WONDER = [
       { voice: 'A grandparent of faith', says: 'My grandmother walked all around the house looking for her glasses. She looked on the table and beside her chair. I followed her and looked too. Then I saw them, pushed up on top of her own head. We both laughed until she had to sit down. She said that the things we wanted were sometimes closer than we thought. I believe a blessing can sit that close, and wait to be noticed. That evening she named three good things at supper that had been there all day. One of them was me.' },
       { voice: 'A skeptic', says: 'I could not find my ball in the yard, and I was sure that somebody had taken it. I told my grandpa so. He did not say yes, and he did not say no. He asked me to look one more time, slowly, before I decided. I looked along the fence and under the bush. Then I looked down, and the ball was beside my own foot in the long grass. I think I had made up my mind before I had finished looking. Nobody had taken anything at all. I checked near my feet first after that.' },
     ],
-    closing: 'Next time something is lost, look near your own feet first, nice and slowly.',
+    closing: 'Next time something is lost, look near your own feet first. What might you find there?',
   },
   // Pass QR (writer WL2), for Wait for the last sound: the lesson has a word that sounds done too soon (go, then goat). This asks whether you can know
   // what half a picture will be, and no answer is the right one. Each voice has a point of its own: each new line leaves fewer things it could be; the
@@ -77021,7 +77022,7 @@ export const WONDER = [
       { voice: 'A grandparent of faith', says: 'My grandmother was busy from the morning until the evening. She cooked and she mended, and she was never still. Her face changed all day long, too. It was sleepy at breakfast and stern when the milk spilled. But she kissed the top of my head in the morning, at noon and again at night. It was the same kiss every time. I believe her love stayed the same all day long, under everything else that changed. I counted on it the way I counted on the floor. She said that she had learned it from her own grandmother.' },
       { voice: 'A skeptic', says: 'People kept telling me that everything changed. I wanted to find one thing that did not. So I counted my toes at breakfast, and my grandpa watched me do it. There were ten of them. I counted them again after my nap, and there were ten. At bedtime I counted them one last time, very slowly, in case one had gone. There were still ten of them. I think some things did stay the same all day, and I had checked one of them myself. My grandpa said that he would count his own, just to be safe. He had ten as well.' },
     ],
-    closing: 'Pick one thing in your room. Look at it in the morning, and again at bedtime.',
+    closing: 'Pick one thing in your room. Look at it in the morning, and again at bedtime. Does it look the same?',
   },
   // Pass QR (writer WL2), for The right place to live: the lesson says a home has to give an animal all five needs. This asks whether taking home a
   // frog you love is the kind thing to do, and no answer is the right one. Each voice has a point of its own: love was not on the list of what a frog

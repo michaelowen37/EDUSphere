@@ -1838,7 +1838,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // and since pass NL the small letters banks, built by one factory for each lesson (smallLetterBanks: p4-sml- for Small letters, p4-kpuy- for
   // Almost the same, p4-eirt- for More small letters), each factory's tag written once, since a second call with one tag would replace the
   // first's banks with no error, as a key written twice would.
-  const BUILT = /^(?:pl-(?:hear|lines)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)|^(?:bs|bm)-(?:tap|riddle|big|same|same-word)$/;   // since pass QR kindergarten's Big and small letters and Small letters that look alike (qr1CaseBanks)
+  const BUILT = /^(?:pl-(?:hear|lines)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)|^(?:bs|bm)-(?:tap|riddle|big|same|same-word|word-start)$/;   // since pass QR kindergarten's Big and small letters and Small letters that look alike (qr1CaseBanks)
   const factoryTags = (t) => [...t.matchAll(/\b(?:shapeBanks|smallLetterBanks|qr1CaseBanks)\([A-Z][A-Z0-9_]*, '([a-z0-9-]+)'\)/g)].map((m) => m[1]);
   const deriveBlock = rules.slice(rules.indexOf('const PREK_DERIVE = {'), rules.indexOf('\n};', rules.indexOf('const PREK_DERIVE = {')));
   // Since pass NF (round one's code read) a derivation key is read wherever it stands on a line, as a generator key is: PREK_DERIVE writes

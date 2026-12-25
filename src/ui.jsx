@@ -9663,12 +9663,15 @@ const ROW_PICTURE = /^(?:serve|hearth|atlas|money|stall|mind|studio|world|nature
 // Since pass QQ (test fixer U2) a graph over answers two lines long (its question says short; a graph over short
 // answers fits, and its spoons read faint any smaller), the shape whose tracing is asked about (its gold start dot) and a pair above four answers in words (the
 // coin beside a penny) shrink so too: the first two put Check answer under the fold, 9 and 39 pixels, and the third ended a pixel above it.
-const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4);
+// Since pass QT's screen read (SQ1) a small picture over three whole sentences (A house is a place where food is kept.) shrinks as well: the
+// fridge and the kite of I wonder put Check answer at 712 and 684 on a 375 by 667 phone.
+const LONG_ICON = (q) => q.visual.kind === 'icon' && q.choices.length >= 3 && q.choices.every((c) => String(c).length > 32);
+const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4) || LONG_ICON(q);
 // Since pass QT's screen read (SQ1) a health or a technology scene over three answers in words, some of them two lines long, shrinks more: it put
-// Check answer as low as 722 on a 375 by 667 phone (What does Fernanda say?, Why do we get out first?, What does this key do?). The keyboard keeps
+// Check answer as low as 722 on a 375 by 667 phone (What does Fernanda say?, Why do we get out first?, What does this key do?; a mind scene, What can you do now?, at 675). The keyboard keeps
 // more of its size than the other scenes, since the child looks for one key on it.
-const UNDER_WORDS = { guard: 0.58, desk: 0.62 };
-const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : q.choices.length >= 3 && UNDER_WORDS[q.visual.kind] ? (/^kb/.test(String(q.visual.show)) ? 0.66 : UNDER_WORDS[q.visual.kind]) : q.visual.kind === 'world' && /^uses\.[a-z]+\.[a-z]+$/.test(String(q.visual.show)) ? 0.74 : SHORT_PICTURES) : null);   // an animal at a need since pass QR's screen read: three needs under it put Check answer 11 pixels under the fold
+const UNDER_WORDS = { guard: 0.58, desk: 0.62, mind: 0.7 };
+const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : LONG_ICON(q) ? 0.5 : q.choices.length >= 3 && UNDER_WORDS[q.visual.kind] ? (/^kb/.test(String(q.visual.show)) ? 0.66 : UNDER_WORDS[q.visual.kind]) : q.visual.kind === 'world' && /^uses\.[a-z]+\.[a-z]+$/.test(String(q.visual.show)) ? 0.74 : SHORT_PICTURES) : null);   // an animal at a need since pass QR's screen read: three needs under it put Check answer 11 pixels under the fold
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels

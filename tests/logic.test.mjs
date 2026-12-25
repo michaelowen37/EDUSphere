@@ -41718,6 +41718,26 @@ const qst2tForm = (p) => p.toLowerCase().replace(/\b(?:asking questions|brainsto
   ok('each of the five technology lessons has ten to eighteen lines, a picture named on every one, its turn last, one yes or no bank, every question asked on a line and every answer said (pass QS)', bad.length === 0, bad.slice(0, 40).join(' | '));
   ok('desk pictures read only what is drawn (pass QS)', ['desk:info.secret', 'desk:kb.q', 'desk:days.sun.rain.sun', 'desk:tower.red.red.blue', 'desk:info.name+', 'desk:info', 'desk:info.name+info.name+info.name+info.name', 'desk:info.toString'].every((c) => L.qst2Of(c) === null) && Object.entries(L.QST2_LISTS || {}).every(([k, o]) => Object.keys(o).every((t) => !!L.qst2Name(`${k}.${t}`) && L.qst2Heard(`${k}.${t}`).length > 0)), 'a near miss was read');
 })(); }
+// What the screen read of five kindergarten courses found and mended (pass QT, SQ1: health, technology, farming, psychology and philosophy).
+// In plain terms: a child's first wrong tap in any of their 165 banks hears why that answer does not fit, never the bare "Not that one."
+// (What does Cornelius say? heard it six times in ten, because the reasons used a word of the right answer and were held back); the row of
+// blocks she counts has as many blocks as the words say; and the small pictures of two banks stand side by side, not one to a wide bar.
+{ await (async () => {
+  const BARE = 'Not that one. Have another try.'; const banks = ['health-k', 'tech-k', 'agriculture-k', 'psychology-k', 'philosophy-k'].flatMap((c) => L.getCourse(c).modules.flatMap((m) => m.generators));
+  let taps = 0; const held = [];
+  for (const g of banks) for (let s = 1; s <= 200; s++) { const q = L.generateQuestion(g, s); if (!Array.isArray(q.choices) || q.type === 'order') continue; for (const c of q.choices) { if (c === q.answer) continue; taps += 1; if (L.preReaderWrongWords(q, c, [c]) === BARE) held.push(`${g} ${s} ${c}`); } }
+  ok(`every first wrong tap in the ${banks.length} banks of five kindergarten courses hears its reason (pass QT, SQ1: ${taps} taps)`, banks.length === 165 && taps > 30000 && held.length === 0, `${held.length}: ${held.slice(0, 12).join(' | ')}`);
+  // Plant: the reason as it was, he feels sick beside the answer I do not feel well, is held back.
+  const sick = Array.from({ length: 200 }, (_, i) => L.generateQuestion('hk-medicine-say', i + 1)).find((q) => /do not feel well/.test(q.answer)); const w = sick.choices.find((c) => c !== sick.answer);
+  ok('the reason What does Cornelius say? had, he feels sick, is held back, so the check above would name it (pass QT, SQ1)', L.preReaderWrongWords({ ...sick, whyNot: { ...sick.whyNot, [w]: { name: 'That', why: 'is for another time, and he feels sick.' } } }, w, [w]) === BARE);
+  // The blocks she counts: as many in the drawing as the words say (four stood under "there are six blocks").
+  const art = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const row = (src) => { const m = /'check\.count': \(sw\) => <g>\{qtpsBack\(sw\)\}\{\[([\d, ]+)\]\.map/.exec(src); return m ? m[1].split(',').length : 0; };
+  const says = L.getModule('because-k').lesson.script.find((l) => /check\.count/.test(JSON.stringify(l.show || {}))); const said = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'].findIndex((n) => says.say.includes(`there are ${n} blocks`));
+  ok('she counts as many blocks as the words say in Because (pass QT, SQ1)', said === 6 && row(art) === said && row(art.replace('[10, 26, 42, 58, 74, 90].map((x, i) => <g key={x}><rect', '[20, 40, 60, 80].map((x, i) => <g key={x}><rect')) === 4, `${said} said, ${row(art)} drawn`);
+  // Two banks of small pictures say sideBySide, whatever is dealt.
+  const wide = []; for (const g of ['pk-wonder-hole', 'tk-collect']) for (let s = 1; s <= 200; s++) { const q = L.generateQuestion(g, s); if (q.choices.every((c) => /^(?:icon|pic|item):/.test(String(c))) && !q.sideBySide) wide.push(`${g} ${s}`); }
+  ok('the small pictures of I wonder and What is data stand side by side (pass QT, SQ1)', wide.length === 0, wide.slice(0, 6).join(', '));
+})(); }
 // Three kindergarten civics lessons hold their rules (pass QT, engineer CA: Rules at home, at school and in town, Helpers who serve, and We
 // vote). In plain terms: this block works out every question's answer a second time from its words and its picture and its own small lists
 // of facts, never from the lessons' tables, and fails when the two disagree, when a second choice also fits, when a wrong tap has no reason

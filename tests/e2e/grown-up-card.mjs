@@ -61,7 +61,7 @@
 // and More small letters' four join, 66 in all, and their two yes-or-no kinds hide, 30 hiding kinds; their cards hold the question, as
 // Small letters' does, so 26 still ask.
 // Since pass NS (Mikey's answer "Q122 - A") Print tells us something's what this print tells us joins, 67 in all, the card's one bank that
-// asks no letters question: a hiding kind (one of 46 since pass QR), its card saying its question and listing its three answers in the buttons' order, its
+// asks no letters question: a hiding kind (one of 45 since pass QR), its card saying its question and listing its three answers in the buttons' order, its
 // picture hidden until Ready and its buttons numbered after it, as the which-sound kinds' are; its card holds the question, so 26 still
 // ask. Since then every heard card's line after its list is read too, worked out here from the question: each button's sound again where
 // the question shows a letter, each button's answer again where it shows a picture with print.
@@ -234,7 +234,7 @@ for (const theme of ['light', 'dark']) {
   // 100 banks since pass QR, the thirty-two of kindergarten's rebuilt Letters lessons added; 68 since pass OD, Draw and write about a story's p4-daws-letter added (its pin after Ready below was raised then and this one
   // missed, so the browser run on the pass's frozen copy failed here, in both themes, with no fault in the banks).
   ok(`${theme}: before Ready each of the ${banks.length} banks shows the grown-up's card with its words and no answers or Check answer, at seeds 1 and 2 (Q91 (a); Q96 (a); Q98 (a); since pass NS, Q122 (a), Print tells us something's what this print tells us)`, faults.before.length === 0 && banks.length === 100, faults.before.slice(0, 3));
-  ok(`${theme}: in the kinds whose picture or letter hides (${hidden} questions), the card stands alone before Ready and with the words again, and after Ready the picture and the question show with no setup line but the four kinds' own (Q97 (a); Q98 (a))`, faults.alone.length === 0 && hidden === 2 * L.GROWN_UP_CARD_HIDES.size && hidden === 2 * 46, faults.alone.slice(0, 3));
+  ok(`${theme}: in the kinds whose picture or letter hides (${hidden} questions), the card stands alone before Ready and with the words again, and after Ready the picture and the question show with no setup line but the four kinds' own (Q97 (a); Q98 (a))`, faults.alone.length === 0 && hidden === 2 * L.GROWN_UP_CARD_HIDES.size && hidden === 2 * 45, faults.alone.slice(0, 3));
   ok(`${theme}: Ready shows the answers under the same print, with Show the words again, and no word the card added prints beside them`, faults.after.length === 0, faults.after.slice(0, 3));
   ok(`${theme}: a which-sound card lists its sounds in the buttons' order, and since pass NS the print card its answers, and their buttons show their numbers, never a sound or an answer`, faults.numbers.length === 0, faults.numbers.slice(0, 3));
   ok(`${theme}: Show the words again brings the card back and hides the answers`, faults.again.length === 0, faults.again.slice(0, 3));

@@ -1895,7 +1895,7 @@ export function questionReadParts(q, shown = null) {
 // Since pass QR (engineer L5) four more that show no letter of their own and would print a word above printed words to choose from, or
 // above its picture: the two that ask which word says a picture's name, which letter changed, and which word is left.
 export const GROWN_UP_CARD_OTHER = new Set(['p4-print-tells',
-  'rd-find-word', 'qr5-four-find', 'qr5-change-which', 'qr5-change-away']);
+  'rd-find-word', 'rd-find-rhyme', 'qr5-four-find', 'qr5-change-which', 'qr5-change-away']);
 export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-ls-first', 'p3-ls-yesno', 'p3-look-name',
   'p4-name-letter', 'p4-name-sound', 'p4-name-first', 'p4-name-yesno', 'p4-end-letter', 'p4-end-sound', 'p4-end-first', 'p4-end-yesno',
   'p4-soe-letter', 'p4-soe-sound', 'p4-soe-first', 'p4-soe-yesno', 'p4-wbs-first', 'p4-wbs-last', 'p4-wbs-yesno',
@@ -1925,7 +1925,7 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   'sk-last-sound',
   // Since pass QR (engineer L5) the letters questions of Sounding out words, Four sounds in a word and Change a letter: with no voice each
   // would print the word, or the pictures' names, beside the very letters that spell it, so a child could match the shapes.
-  'rd-blend', 'rd-end-sound', 'rd-middle-sound', 'rd-is-it', 'qr5-four-read', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno',
+  'rd-blend', 'rd-end-sound', 'rd-is-it', 'qr5-four-read', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno',
   'qr5-change-picture', 'qr5-change-letter', 'qr5-change-add',
   ...GROWN_UP_CARD_OTHER]);
 // The letters questions waiting on Mikey's word. Pass NG's eight letter-name kinds waited here on Q96 until his answer in pass NH
@@ -2008,7 +2008,7 @@ export const GROWN_UP_CARD_HIDES = new Map([
   ['vk-middle', cardWithoutLetter],
   // Since pass QR (engineer L5) the eleven kinds of kindergarten's sounding out lessons that show letters: while the card says the word, the
   // names or the change, the letters hide, and after Ready the question prints beside them.
-  ...['rd-blend', 'rd-end-sound', 'rd-middle-sound', 'rd-is-it', 'qr5-four-read', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno',
+  ...['rd-blend', 'rd-end-sound', 'rd-is-it', 'qr5-four-read', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno',
     'qr5-change-picture', 'qr5-change-letter', 'qr5-change-add'].map((g) => [g, (q) => String(q.story)]),
 ]);
 // The kinds whose setup names no letter and points at what Ready shows, so it prints after Ready, above it: the sign word kind's (pass NH)
@@ -5424,34 +5424,34 @@ function LETTER_MODULES() { return [
     order: 23,
     title: 'Sounding out words',
     tagline: 'Three sounds make a word',
-    requires: ['letter-sounds'],
+    requires: ['vowel-sounds-k'],
     lesson: {
-      paragraphs: ['A short word is a few sounds in a row, and each letter stands for one sound. Say the sounds in order, s, u and n, and you hear the word. That is how you read a word nobody has read to you.', 'The letters a, e, i, o and u are called vowels, and lots of short words have one in the middle. A says the sound at the start of apple, e the start of egg, i the start of igloo, o the start of octopus and u the start of up.', 'Read every letter, all the way to the end. Hat, hen and hot all start the same way, and map and mop differ only in the middle.'],
+      paragraphs: ['A short word is a few sounds in a row, and each letter stands for one sound. Say the sounds in order, s, u and n, and you hear the word. That is how you read a word nobody has read to you.', 'The letters a, e, i, o and u are called vowels, and lots of short words have one in the middle. A says the sound at the start of apple, e the start of elephant, i the start of igloo, o the start of octopus and u the start of umbrella.', 'Read every letter, all the way to the end. Hat, hen and hot all start the same way, and map and mop differ only in the middle.'],
       keyIdea: 'Say the sound of each letter in order. Then say the sounds fast together, and you hear the word.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' }, caption: 'Sss, the up sound, nnn. Sun!' },
+      example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' }, caption: 'Sss, the umbrella sound, nnn. Sun!' },
       script: [
         { say: 'Here is a secret about words. Say the sounds of the letters in order, and the word says itself!', show: { kind: 'letters', text: 's u n' } },
-        { say: 'This word has three letters. S says sss, u says the sound at the start of up, and n says nnn.', show: { kind: 'letters', text: 's u n' } },
-        { say: 'Now say the three sounds fast, with no stops between them. Sss, the up sound, nnn. Sun!', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' } } },
-        { say: 'The letters a, e, i, o and u are called vowels. Lots of short words have a vowel in the middle.', show: { kind: 'letters', text: 'a e i o u' } },
+        { say: 'This word has three letters. S says sss, u says the sound at the start of umbrella, and n says nnn.', show: { kind: 'letters', text: 's u n' } },
+        { say: 'Now say the three sounds fast, with no stops between them. Sss, the umbrella sound, nnn. Sun!', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' } } },
+        { say: 'You know the vowels, a, e, i, o and u. Here are their sounds again, in the middle of words you will read.', show: { kind: 'letters', text: 'a e i o u' } },
         { say: 'A says the sound at the start of apple. Cat, hat, bat, fan, van and map all have the apple sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'bat' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'fan' }, { kind: 'icon', name: 'van' }, { kind: 'icon', name: 'map' }] } } },
-        { say: 'E says the sound at the start of egg. Bed, hen, net and web have the egg sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'hen' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'net' }, { kind: 'icon', name: 'web' }] } } },
+        { say: 'E says the sound at the start of elephant. Bed, hen, net and web have the elephant sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'hen' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'net' }, { kind: 'icon', name: 'web' }] } } },
         { say: 'I says the sound at the start of igloo. Pig, wig and bib have the igloo sound in the middle.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'icon', name: 'wig' }, { kind: 'icon', name: 'bib' }] } },
         { say: 'O says the sound at the start of octopus. Dog, log, pot and mop have the octopus sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'log' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pot' }, { kind: 'icon', name: 'mop' }] } } },
-        { say: 'U says the sound at the start of up. Sun, bus, cup, rug and tub have the up sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'cup' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'rug' }, { kind: 'icon', name: 'tub' }] } } },
-        { say: 'Now read with me. Huh, the egg sound, nnn. Which picture do these letters spell, the hat, the hen or the net? They spell hen.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'h e n' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'hen' }, { kind: 'icon', name: 'net' }] } } },
+        { say: 'U says the sound at the start of umbrella. Sun, bus, cup, rug and tub have the umbrella sound in the middle.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'cup' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'rug' }, { kind: 'icon', name: 'tub' }] } } },
+        { say: 'Now read with me. Huh, the elephant sound, nnn. Which picture do these letters spell, the hat, the hen or the net? They spell hen.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'h e n' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'hen' }, { kind: 'icon', name: 'net' }] } } },
         { say: 'Read all the way to the end. Hat starts with huh, just like hen, but hat ends with tuh.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat' }, b: { kind: 'letters', text: 'h a t' } } },
         { say: 'This is a map. Which word says map? One word has the octopus sound in the middle, so it says mop. The other word says map.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'map' }, b: { kind: 'print', text: 'mop map' } } },
         { say: 'Here is a pig, and its word has a letter missing. Which letter is missing? Pig starts with puh, so it is the letter p.', show: { kind: 'pair', a: { kind: 'icon', name: 'pig' }, b: { kind: 'letters', text: '_ i g' } } },
-        { say: 'Now the middle letter is missing. Bus has the up sound in the middle, so the missing letter is u.', show: { kind: 'pair', a: { kind: 'icon', name: 'bus' }, b: { kind: 'letters', text: 'b _ s' } } },
-        { say: 'Some words have just two letters, like at, it, in, on, up and us. Does this word say up? The up sound, sss. No, this word says us.', show: { kind: 'letters', text: 'u s' } },
+        { say: 'Now use your ears and your eyes. Listen to this word. Red. Which word rhymes with red? Read them both. One says web, and one says bed. Red and bed rhyme.', show: { kind: 'print', text: 'web bed' } },
+        { say: 'Some words have just two letters, like at, it, in, on, up and us. Does this word say up? The umbrella sound, sss. No, this word says us.', show: { kind: 'letters', text: 'u s' } },
         { say: 'Your turn. Say the three sounds, and then say them fast to make a word.', show: { kind: 'letters', text: 'm o p' }, voices: [['Say the three sounds, and then say them fast to make a word.', 'tell', 'turn']] },
         { say: 'Did you say mop? Mmm, the octopus sound, puh. Mop!', show: { kind: 'pair', a: { kind: 'icon', name: 'mop' }, b: { kind: 'letters', text: 'm o p' } } },
         { say: 'Now you can read a word that nobody has read to you. Ask a grown-up to write a short word, like dog or bed, and read it to them.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'bed' }] } },
       ],
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.ii in part (using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words; this lesson teaches VC words, like up, and CVC words, like sun, and leaves out CCVC and CVCC words, which Four sounds in a word teaches) and Common Core RF.K.2.D in part (isolate and pronounce the initial, medial vowel, and final sounds (phonemes) in three-phoneme (consonant-vowel-consonant, or CVC) words; this lesson teaches finding the letter for each of those sounds, and leaves out the child saying each sound alone, which the app cannot hear) and RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
-    generators: ['rd-blend', 'rd-find-word', 'rd-end-sound', 'rd-middle-sound', 'rd-is-it'],
+    generators: ['rd-blend', 'rd-find-word', 'rd-end-sound', 'rd-find-rhyme', 'rd-is-it'],
   },
   // Four sounds in a word (pass QR, engineer L5; reader KRA's G9, item 4). Two letters side by side at the start of a word (frog) or at its
   // end (nest) each keep a sound of their own. The step new readers miss is a lost letter, frog read as fog, so the lesson teaches the loss itself,
@@ -5471,12 +5471,12 @@ function LETTER_MODULES() { return [
         { say: 'The letters f and r stand side by side, and each one keeps its own sound, fff and then rrr.', show: { kind: 'letters', text: 'f r' } },
         { say: 'Don\'t lose a letter! With no rrr, frog turns into fog.', show: { kind: 'letters', text: 'frog   fog' } },
         { say: 'Clip, drop, flag, drum, crab and sled all start with two letters side by side.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'clip' }, { kind: 'icon', name: 'drop' }, { kind: 'icon', name: 'flag' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'crab' }, { kind: 'icon', name: 'sled' }] } } },
-        { say: 'Now look at the end of a word. This is a nest. Nnn, the egg sound, sss, tuh. Nest!', show: { kind: 'pair', a: { kind: 'icon', name: 'nest' }, b: { kind: 'letters', text: 'n e s t' } } },
+        { say: 'Now look at the end of a word. This is a nest. Nnn, the elephant sound, sss, tuh. Nest!', show: { kind: 'pair', a: { kind: 'icon', name: 'nest' }, b: { kind: 'letters', text: 'n e s t' } } },
         { say: 'The letters s and t stand side by side at the end, and each one keeps its own sound. With no sss, nest turns into net.', show: { kind: 'pair', a: { kind: 'icon', name: 'nest' }, b: { kind: 'icon', name: 'net' } } },
         { say: 'Lamp, belt, milk, list, tent and hand all end with two letters side by side.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'belt' }, { kind: 'icon', name: 'milk' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'tent' }, { kind: 'icon', name: 'hand' }] } } },
         { say: 'Which picture do these letters spell, the clip, the crab or the desk? Cuh, lll, the igloo sound, puh. They spell clip.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'c l i p' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'clip' }, { kind: 'icon', name: 'crab' }, { kind: 'icon', name: 'desk' }] } } },
         { say: 'This is a twig. Which word says twig? One word has no tuh at the start, so it says wig. The other word says twig.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'twig' }, b: { kind: 'print', text: 'wig twig' } } },
-        { say: 'Here is a belt, and its word has a letter missing. Which letter is missing? Buh, the egg sound, lll, tuh. It is the letter l.', show: { kind: 'pair', a: { kind: 'icon', name: 'belt' }, b: { kind: 'letters', text: 'b e _ t' } } },
+        { say: 'Here is a belt, and its word has a letter missing. Which letter is missing? Buh, the elephant sound, lll, tuh. It is the letter l.', show: { kind: 'pair', a: { kind: 'icon', name: 'belt' }, b: { kind: 'letters', text: 'b e _ t' } } },
         { say: 'Farid reads this word and says cab. Which letter did he lose? He lost the letter r. The word is crab.', show: { kind: 'pair', a: { kind: 'icon', name: 'crab' }, b: { kind: 'letters', text: 'c r a b' } } },
         { say: 'Lots of readers lose a letter. Lamp turns into lap, hand turns into had, list turns into lit, and belt turns into bet.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'hand' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'belt' }] } } },
         { say: 'It can happen at the start or at the end. Clip turns into lip, sled turns into led, and tent turns into ten.', show: { kind: 'row', items: [{ kind: 'icon', name: 'clip' }, { kind: 'icon', name: 'sled' }, { kind: 'icon', name: 'tent' }] } },
@@ -5512,10 +5512,10 @@ function LETTER_MODULES() { return [
         { say: 'Bag turns into bug when the middle letter changes, and pan turns into pen.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bag' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pan' }, { kind: 'icon', name: 'pen' }] } } },
         { say: 'Bat turns into bag. Which letter changed, the first letter, the middle letter or the last letter? The last letter, because bat ends with tuh and bag ends with guh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'bag' }] } },
         { say: 'Bus turns into bug when the last letter changes, and cat turns into can.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'can' }] } } },
-        { say: 'This word says net. Change one letter, and make it say nut. Which new letter do we need? Nut has the up sound in the middle, so we need the letter u.', show: { kind: 'pair', a: { kind: 'letters', text: 'n e t' }, b: { kind: 'icon', name: 'nut' } } },
+        { say: 'This word says net. Change one letter, and make it say nut. Which new letter do we need? Nut has the umbrella sound in the middle, so we need the letter u.', show: { kind: 'pair', a: { kind: 'letters', text: 'n e t' }, b: { kind: 'icon', name: 'nut' } } },
         { say: 'You can add a letter too. This word says up. Put the letter c at the start, and now it says cup. The same way, at turns into hat, and an turns into fan.', show: { kind: 'pair', a: { kind: 'letters', text: 'u p' }, b: { kind: 'icon', name: 'cup' } } },
         { say: 'Put the letter t at the end of ten, and it says tent. Put the letter c at the start of lip, and it says clip.', show: { kind: 'row', items: [{ kind: 'icon', name: 'tent' }, { kind: 'icon', name: 'clip' }] } },
-        { say: 'You can take a letter away. This is a bus. Take away its first letter. Which word is left? The up sound, sss. Us!', show: { kind: 'pair', a: { kind: 'icon', name: 'bus' }, b: { kind: 'letters', text: 'u s' } } },
+        { say: 'You can take a letter away. This is a bus. Take away its first letter. Which word is left? The umbrella sound, sss. Us!', show: { kind: 'pair', a: { kind: 'icon', name: 'bus' }, b: { kind: 'letters', text: 'u s' } } },
         { say: 'Twig turns into wig when its first letter goes away, and sled turns into led.', show: { kind: 'row', items: [{ kind: 'icon', name: 'twig' }, { kind: 'icon', name: 'wig' }, { kind: 'icon', name: 'sled' }] } },
         { say: 'Your turn. This word says log. Change the letter l to the letter d, and read the new word.', show: { kind: 'letters', text: 'l o g' }, voices: [['Change the letter l to the letter d, and read the new word.', 'tell', 'turn']] },
         { say: 'Did you say dog? Duh, the octopus sound, guh. Dog!', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'letters', text: 'd o g' } } },
@@ -57633,7 +57633,8 @@ Object.assign(GENERATORS, {
 // Sounds, written so a voice says the sound and never the letter's name (pass JV): a voice reads a lone letter as its
 // name, and see, ay, tee never blends into cat. A consonant is written as its sound; a vowel by the word it starts.
 const CONSONANT_SOUND = { b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', j: 'juh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', w: 'wuh' };
-const VOWEL_ANCHOR = { a: 'apple', e: 'egg', i: 'igloo', o: 'octopus', u: 'up' };
+// The vowels' five words are Vowel sounds' own, said the same in every lesson after it (pass QR).
+const VOWEL_ANCHOR = { a: 'apple', e: 'elephant', i: 'igloo', o: 'octopus', u: 'umbrella' };
 const CVC_WORDS = ['cat', 'dog', 'sun', 'hat', 'pig', 'bed', 'cup', 'map', 'net', 'top', 'bus', 'fan', 'hen', 'jam', 'log', 'mud', 'pen', 'red', 'sit', 'wig'];
 // What Sounding out words, Four sounds in a word and Change a letter share (pass QR, engineer L5). In plain terms: every word here is spelled
 // the way it sounds, one letter for one sound, so a letter's sound, the run of a word's sounds and what sets two words apart are all worked
@@ -57646,7 +57647,7 @@ const QR5_VOWEL = /[aeiou]/;
 // A letter's sound in words a voice can say: a consonant as its sound, a vowel by the word it starts (the apple sound).
 const QR5_CONSONANTS = { ...CONSONANT_SOUND, k: 'cuh', v: 'vvv' };
 const qr5Sound = (ch) => (VOWEL_ANCHOR[ch] ? `the ${VOWEL_ANCHOR[ch]} sound` : QR5_CONSONANTS[ch]);
-// A word's sounds in order: "sss, the up sound, nnn".
+// A word's sounds in order: "sss, the umbrella sound, nnn".
 const qr5Run = (w) => w.split('').map(qr5Sound).join(', ');
 const qr5VowelOf = (w) => w.match(QR5_VOWEL)[0];
 const qr5Last = (w) => w[w.length - 1];
@@ -57690,8 +57691,8 @@ function qr5Read(rng, words) {
 }
 // A picture named, and the printed word that says it among three quiet tiles, the wrong ones a letter or two away. Half the time, where it can
 // be, the second wrong word is near the first one and not the right one (cat, hat, hot), so the right word is not always the one most like the others.
-function qr5Find(rng, near) {
-  const w = pick(rng, Object.keys(near)); const hop = near[w].find((x) => near[x]); const next = hop && rng() < 0.6 ? near[hop].filter((x) => x !== w && !near[w].includes(x)) : []; const wrong = next.length ? [hop, pick(rng, next)] : near[w]; const tok = (x) => `print:${x}`;
+function qr5Find(rng, near, words = Object.keys(near)) {
+  const w = pick(rng, words); const hop = near[w].find((x) => near[x]); const next = hop && rng() < 0.6 ? near[hop].filter((x) => x !== w && !near[w].includes(x)) : []; const wrong = next.length ? [hop, pick(rng, next)] : near[w]; const tok = (x) => `print:${x}`;
   return { type: 'choice', story: `Here is a picture. ${capFirst(w)}.`, printedStory: 'Look at the picture, and listen.', prompt: `Which word says ${w}?`, printed: 'Which word says its name?', choices: shuffle(rng, [w, ...wrong]).map(tok), answer: tok(w), aboutWords: [w],
     explain: `${capFirst(qr5Run(w))}. That word says ${w}.`, visual: qr5Show(w), explainVisual: { kind: 'pair', a: qr5Show(w), b: qr5Spaced(w) }, whyNot: qr5Whys(wrong, tok, (o) => qr5WordWhy(o, w)), alsoRight: [] };
 }
@@ -57715,23 +57716,34 @@ function qr5SaysIt(rng, pairs) {
 // allows it, one that differs in the middle, so all three letters count.
 const QR5_THREE = { cat: ['hat', 'cut'], hat: ['bat', 'hot'], bat: ['bag', 'bit'], fan: ['van', 'fun'], van: ['ran', 'vet'], map: ['man', 'mop'], bed: ['red', 'bad'], hen: ['ten', 'hot'], net: ['wet', 'not'], web: ['wet', 'wag'], pig: ['dig', 'peg'], wig: ['win', 'wag'], bib: ['rib', 'big'],
   dog: ['log', 'dig'], log: ['lot', 'leg'], pot: ['hot', 'pet'], mop: ['top', 'map'], sun: ['run', 'sub'], bus: ['bun', 'bat'], cup: ['cut', 'cap'], rug: ['run', 'rag'], tub: ['tug', 'tab'] };
+// The words Letter sounds, its two sister lessons and Vowel sounds ask about in the same two ways (a letter missing, and the printed word that says
+// the picture), so Sounding out words asks its own (pass QR, the join).
+const QR5_SEEN = { missing: ['cat', 'hat', 'fan', 'van', 'map', 'bed', 'hen', 'net', 'pig', 'dog', 'log', 'sun', 'bus', 'cup'], written: ['cat', 'hat', 'van', 'bed', 'hen', 'net', 'pig', 'log', 'cup'] };
+const qr5New = (kind) => Object.keys(QR5_THREE).filter((w) => !QR5_SEEN[kind].includes(w));
+// Each word to read, and the words heard that rhyme with it, none of them a word of the lesson, so no other word on a tile rhymes too.
+const QR5_RHYMES = [['cat', ['sat', 'mat']], ['fan', ['ran', 'man']], ['map', ['cap', 'nap']], ['bed', ['red']], ['net', ['wet', 'pet']], ['hen', ['ten', 'men']], ['pig', ['dig', 'big']], ['dog', ['fog', 'hog']], ['pot', ['hot', 'dot']], ['mop', ['top', 'hop']], ['sun', ['run', 'fun']], ['cup', ['pup']], ['rug', ['hug', 'mug']], ['tub', ['cub', 'rub']]];
 // The pairs of words a yes or no sets side by side, one letter apart, each word one the lesson says. None is it, in, on, at or an, since "Does this word say it?" can be heard two ways.
 const QR5_PAIRS3 = [['cat', 'hat'], ['hat', 'bat'], ['fan', 'van'], ['map', 'mop'], ['pig', 'wig'], ['dog', 'log'], ['up', 'us']];
 Object.assign(GENERATORS, {
-  // Sounding out words' five kinds (rebuilt in pass QR; EARMARKS A16). rd-find-word and rd-is-it are new, and rd-first-sound, rd-last-sound
-  // and rd-which-word are retired: each printed the word it asked about, so its answer could be matched by shape with no sound read.
+  // Sounding out words' five kinds (rebuilt in pass QR; EARMARKS A16). rd-find-word, rd-find-rhyme and rd-is-it are new, and
+  // rd-first-sound, rd-last-sound and rd-which-word are retired: each printed the word it asked about, so its answer could be matched by shape with no sound read.
   'rd-blend': (rng) => qr5Read(rng, Object.keys(QR5_THREE)),
-  'rd-find-word': (rng) => qr5Find(rng, QR5_THREE),
+  'rd-find-word': (rng) => qr5Find(rng, QR5_THREE, qr5New('written')),
   // The first or the last letter missing: the wrong ones are the letter at the word's other end half the time, and letters far in sound.
   'rd-end-sound': (rng) => {
-    const w = pick(rng, Object.keys(QR5_THREE)); const at = w === 'bib' ? 0 : rng() < 0.5 ? 0 : 2; const x = w[at]; const other = w[2 - at];
+    const w = pick(rng, qr5New('missing')); const at = w === 'bib' ? 0 : rng() < 0.5 ? 0 : 2; const x = w[at]; const other = w[2 - at];
     const pool = shuffle(rng, [...new Set(Object.keys(QR5_THREE).map((v) => v[at]))].filter((c) => !qr5Has(w, c) && qr5Clear(c, x)));
     const one = other !== x && qr5Clear(other, x) && rng() < 0.5 ? other : pool.shift(); return qr5Missing(rng, w, at, [one, pool.find((c) => qr5Clear(c, one))]);
   },
-  // The middle letter missing, a vowel among three. Hen never stands beside i, nor a before n beside e, since many people say those two alike there.
-  'rd-middle-sound': (rng) => {
-    const w = pick(rng, Object.keys(QR5_THREE)); const close = w[2] === 'n' ? { e: 'i', a: 'e' }[w[1]] : null;
-    return qr5Missing(rng, w, 1, shuffle(rng, ['a', 'e', 'i', 'o', 'u'].filter((v) => v !== w[1] && v !== close)).slice(0, 2));
+  // A word heard and never printed, and which of three printed words rhymes with it (pass QR, the join, in place of rd-middle-sound, the word
+  // with its vowel missing, which Vowel sounds' vk-finish asks). The child has to read each word and listen to it. One wrong word starts the way
+  // the word heard starts, wherever there is one, and the other shares the right word's vowel or its last sound, so one letter is not enough.
+  'rd-find-rhyme': (rng) => {
+    const [w, heards] = pick(rng, QR5_RHYMES); const heard = pick(rng, heards); const rime = (x) => x.slice(1); const rest = Object.keys(QR5_THREE).filter((x) => rime(x) !== rime(w));
+    const start = rest.filter((x) => x[0] === heard[0]); const one = pick(rng, start.length ? start : rest); const left = rest.filter((x) => x !== one); const ends = left.filter((x) => qr5Last(x) === qr5Last(w)); const vowel = left.filter((x) => qr5VowelOf(x) === qr5VowelOf(w)); const wrong = [one, pick(rng, ends.length && (rng() < 0.6 || !vowel.length) ? ends : vowel)]; const tok = (x) => `print:${x}`;
+    const why = (o) => { const end = qr5Last(o) !== qr5Last(w); const [a, b] = end ? [qr5Last(o), qr5Last(w)] : [qr5VowelOf(o), qr5VowelOf(w)]; const verb = end ? 'ends with' : 'has'; const say = `${verb} ${qr5Sound(a)}, and WORD ${verb} ${qr5Sound(b)}.`; return { name: 'That word', why: say.replace('WORD', heard), printedWhy: say.replace('WORD', 'the word you hear') }; };
+    return { type: 'choice', story: `Listen to this word. ${capFirst(heard)}.`, printedStory: 'Listen to the word, and read each one.', prompt: `Which word rhymes with ${heard}?`, printed: 'Which word rhymes with the word you hear?', choices: shuffle(rng, [w, ...wrong]).map(tok), answer: tok(w), aboutWords: [w],
+      explain: `${capFirst(qr5Run(w))}. That word says ${w}, and ${w} rhymes with ${heard}.`, visual: null, explainVisual: { kind: 'pair', a: qr5Show(w), b: qr5Spaced(w) }, whyNot: qr5Whys(wrong, tok, why), alsoRight: [] };
   },
   'rd-is-it': (rng) => qr5SaysIt(rng, QR5_PAIRS3),
 });

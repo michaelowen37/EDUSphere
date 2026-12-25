@@ -16,8 +16,8 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 
 | Lesson | Its grade, course | Nearest, and why it is not claimed |
 |---|---|---|
-| Families alike and different (families-and-traditions) | K, civics-k | The 2026 kindergarten standards dropped family customs |
-| Technology at home and school (tools-that-help) | K, civics-k | No kindergarten technology expectation in 2026 |
+| Families alike and different (families-and-traditions) | K, civics-k | The 2026 kindergarten standards dropped family customs. Since pass QT it teaches kind words for a family that does something in another way, so it cites 113.1(b)(6)(E) in part, the kind words alone (EARMARKS E76) |
+| Technology at home and school (tools-that-help) | K, civics-k | No kindergarten technology expectation in 2026. Since pass QT the child answers questions about the past from pictures of long-ago tools, so it cites 113.1(b)(6)(D) in part, answering from a picture (EARMARKS E77) |
 | Saving for a goal (saving-for-a-goal) | 2, civics-2 | 113.26(d)(9)(D) and ECON.17B are high school's; grade 2 math's 2.11B is the nearest and is math's |
 | People among people (people-among-people) | 9, psychology-9 | The 2026 psychology course lists no social psychology expectation the lesson teaches |
 

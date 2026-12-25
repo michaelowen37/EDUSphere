@@ -6136,6 +6136,89 @@ function LETTER_MODULES() { return [
 
 // Kindergarten's Stories and True Books (pass QU): the lessons of the course stories-k, each in its engineer's own block.
 function STORIESK_MODULES() { return [
+  // ---- Poems, and pictures made of words (pass QU, engineer D): two lessons on what an author's words do to the ear and to the mind.
+  // Poems you can tap to. Kindergarten's Rhymes asks whether two words rhyme, and Clapping syllables counts the beats in one word. The new
+  // idea: a poem is a pattern in time. Its rhymes sit at the ends of its lines, and its strong beats come back evenly, so a line of seven
+  // words and a line of five can take the same four taps, and a line with words squeezed in loses the beat though it still rhymes. The
+  // drum and the dots light on each strong beat as the voice says it (QUD_POEMS holds the lines, qudBeatsIn finds them in what is said).
+  {
+    id: 'rhyme-and-beat',
+    order: 9,   // its place in pass QU's plan of the course
+    title: 'Poems you can tap to',
+    tagline: 'A rhyme at the end, and a beat',
+    requires: ['rhymes', 'syllables'],
+    requiresWhy: 'Poems you can tap to builds on Rhymes and on Clapping syllables, since a child who hears a rhyme and claps a word is ready to hear both of them in a whole poem.',
+    lesson: {
+      paragraphs: [
+        'Lots of poems play with sounds. The words at the ends of the lines can rhyme, like dock and clock, and your ear waits for the second one.',
+        'A poem can have a beat too. Some parts are strong, and the little words hurry by in between. Tap your knee on every strong part, and your taps come evenly.',
+        'If somebody squeezes too many words into a line, you can feel it. Your taps pile up. Two lines that take the same number of taps sound like they belong together.',
+      ],
+      keyIdea: 'In a poem, words at the ends of the lines can rhyme, and the strong beats keep coming back. Tap them, and count your taps.',
+      example: { kind: 'verse', show: 'row.hick1+row.hick2', caption: 'Hickory, dickory, dock, the mouse ran up the clock. One dot for each strong beat, three and three.' },
+      pictures: [{ serial: 'P442', alt: 'A girl with curly dark brown hair in two puffs and deep brown skin in a turquoise shirt sitting cross-legged on a rug, laughing, both hands patting her knees, and her grandma with short silver hair and deep brown skin beside her, patting her knees too', step: 0 }],
+      script: [
+        { say: 'Here is an old rhyme. Hickory, dickory, dock, the mouse ran up the clock. Tap your foot! The drum lights up when a part is strong, so watch it while you hear the old rhyme again. Hickory, dickory, dock, the mouse ran up the clock.', show: { kind: 'verse', show: 'drum' } },
+        { say: 'Which two words rhyme? Dock and clock! Each of them sits at the end of a line, and that is where a poem likes to put its rhymes.', show: { kind: 'verse', show: 'row.hick1+row.hick2' } },
+        { say: 'Now tap your knee on the strong beats. Hickory, dickory, dock. You tapped three times, and there is one dot for every tap.', show: { kind: 'verse', show: 'row.hick1' } },
+        { say: 'A strong beat is a part that your voice says a little louder. The mouse ran up the clock. Which word gets a strong beat? Mouse does, and so do up and clock. Little words like the and a hurry by, and you do not tap on them.', show: { kind: 'verse', show: 'row.hick2' } },
+        { say: 'How many strong beats are in this line? A duck in the rain. Two dots light up, one for duck and one for rain.', show: { kind: 'verse', show: 'row.duck1' } },
+        { say: 'This line comes from an old rhyme about two children and a bucket. Jack and Jill went up the hill. Tap it, and you get four strong beats, one more than the mouse had when he ran up the clock!', show: { kind: 'verse', show: 'row.jack1' } },
+        { say: 'Here comes a surprise. One, two, buckle my shoe. That line has only five words, and Jack and Jill\'s line had seven. Jack and Jill went up the hill. The dots show four taps for both!', show: { kind: 'verse', show: 'row.one1+row.jack1' } },
+        { say: 'So we do not count the words. We count the strong beats, and in a poem they come back again and again, like the taps on a drum.', show: { kind: 'verse', show: 'drum' } },
+        { say: 'A poem starts, a duck in the rain. Which line comes next? Is watching a train. That line has two strong beats, the same as the first one, and train rhymes with rain. It fits both ways!', show: { kind: 'verse', show: 'row.duck1+row.duck2' } },
+        { say: 'What if the duck is watching a bus? A duck in the rain is watching a bus. The dots still line up, but bus and rain do not rhyme.', show: { kind: 'verse', show: 'row.duck1+row.duckmiss' } },
+        { say: 'Now somebody squeezes in more words. A duck in the rain is watching the people and puppies and boxes and bikes on a train. Does the second line keep the beat? No! It rhymes, but look at all those dots, six of them under only two!', show: { kind: 'verse', show: 'row.duck1+row.ducklong' } },
+        { say: 'Try another one, all about snow. The snow on the hill is quiet and still. Does the second line keep the beat? Yes!', show: { kind: 'verse', show: 'row.snow1+row.snow2' } },
+        { say: 'You can say the same thing two ways. A crab with a plate is hungry and late. The crab missed lunch, so he brought his own dish. Which one sounds like a poem? The first one, because it rhymes and you can tap the drum to it.', show: { kind: 'verse', show: 'drum' } },
+        { say: 'Which one sounds like somebody just telling you? The one about lunch and a dish. Nothing in it rhymes, and the drum has no even beat to play. Some poems do not rhyme at all, but every poem in this lesson does.', show: { kind: 'verse', show: 'drum' } },
+        { say: 'This time, say it with me, and tap along with the dots. Twinkle, twinkle, little star, how I wonder what you are.', show: { kind: 'verse', show: 'row.twin1+row.twin2' } },
+        { say: 'Your turn, with a grown-up. Pick a rhyme that you both know, and tap the strong beats on the table like a drum. Then make up a line together, about a cat in a hat or a bug on a rug.', show: { kind: 'verse', show: 'drum' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.8B in part (discuss rhyme and rhythm in nursery rhymes and a variety of poems; this lesson teaches hearing the rhyme at the ends of two lines, tapping and counting the strong beats of a line, and telling a line that keeps the beat from one that does not, in nursery rhymes and short poems, and leaves out the discussing, which its turn gives to a child and a grown-up), and with Common Core RL.K.5 in part (recognize common types of texts (e.g., storybooks, poems); this lesson teaches recognizing a poem by its rhyme and its beat, and leaves out storybooks and the other types).'],
+    generators: ['qud-rhyme-pair', 'qud-count-beats', 'qud-strong-word', 'qud-next-line', 'qud-keeps-beat', 'qud-poem-or-told'],
+  },
+  // A picture in your mind. Pre-K looks at a picture to help a story along; here there is no picture until the child makes one. The new idea: an
+  // author's words paint it, so one changed word changes it, and a picture can also go missing, and each way of losing it has its own way
+  // back: hear it again, look at the page, ask about a word, or think about what you know. Every drawing is built from the same words
+  // the voice says (QUD_SCENES), so the answer is worked out from the words, and the four tiles differ in two things only.
+  {
+    id: 'picture-in-your-mind',
+    order: 5,
+    title: 'A picture in your mind',
+    tagline: 'Words can paint it',
+    lesson: {
+      paragraphs: [
+        'You can see a story with your eyes closed. The author\'s words tell you that a house is tall, or that its door is red, and your mind paints it.',
+        'Each word does a bit of the painting. A cat that crept is low and quiet, and a cat that stomped is not. Change one word, and the picture changes too.',
+        'Sometimes the picture goes away. A truck roars by, or a word is brand new to you. Stop right there and get it back, because the rest of the story needs it.',
+      ],
+      keyIdea: 'An author\'s words paint a picture in your mind. When the picture goes missing, stop and get it back.',
+      example: { kind: 'verse', show: 'house.low.red.pond', caption: 'A low house with a red door beside a pond. The words said it, and your mind painted it.' },
+      pictures: [{ serial: 'P443', alt: 'A boy with straight black hair and light tan skin in a mustard yellow sweater lying on his back on a big blue pillow, his eyes closed and a small smile on his face, and his dad with short black hair and light tan skin in a gray shirt sitting beside him, reading to him from an open book', step: 0 }],
+      script: [
+        { say: 'Close your eyes and listen. Once there was a low house with a red door beside a pond. Did you see it? Nobody showed you a picture, so your mind made one! Open your eyes, and here is a low house with a red door beside a pond.', show: { kind: 'verse', show: 'house.low.red.pond' } },
+        { say: 'The author\'s words painted it. Low told you how high to make the house, red told you about the door, and pond put some water next to it.', show: { kind: 'verse', show: 'house.low.red.pond' } },
+        { say: 'Here is a new one. Once there was a tall house with a red door beside a tree. Which picture fits the words? Both doors are red, and both houses have a tree, so it is the word tall that tells you. It is the second one, because you can see how high that roof goes!', show: { kind: 'verse', show: 'house.low.red.tree+house.tall.red.tree' } },
+        { say: 'Now you see the picture first. Which words fit this picture? You could say, a creature with one eye, spots and two horns. You looked, and you found the words for it.', show: { kind: 'verse', show: 'beast.one.spots.horns' } },
+        { say: 'One word can do a lot. A steep hill with a tree on top. Now the author changes one word, and it is a round hill with a tree on top. The tree stayed, and the hill is not the same at all!', show: { kind: 'verse', show: 'hill.steep.tree.sun+hill.round.tree.sun' } },
+        { say: 'The way somebody moves can paint a picture too. The cat crept across the rug. It is low, slow and quiet, and tiptoed would paint nearly the same thing.', show: { kind: 'verse', show: 'cat.creep' } },
+        { say: 'The first cat crept, but listen to this. The cat stomped across the rug. Which picture is it now? The second one, where a paw comes down so hard that you can almost hear it. A cat that clomped is just as loud.', show: { kind: 'verse', show: 'cat.creep+cat.stomp' } },
+        { say: 'A cat that raced or dashed is running fast along the floor. A cat that jumped or leaped is up in the air. Every one of them got across the rug, but what a different picture each word makes!', show: { kind: 'verse', show: 'cat.race+cat.leap' } },
+        { say: 'Listen for the words that help you see. The muddy dog sat on the striped rug. Which word helps you see the dog? Muddy does. Striped is about the rug, and sat tells you what the dog did.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'As the story goes on, your picture can change. A yellow boat with a striped sail floats on calm water. Then the wind blows, and it is on wild water.', show: { kind: 'verse', show: 'boat.yellow.striped.calm+boat.yellow.striped.wild' } },
+        { say: 'But sometimes the picture goes away. A truck roars by, and you miss what the bear found. How do you get your picture back? Stop, and hear that part again.', show: { kind: 'icon', name: 'truck' } },
+        { say: 'Maybe a word is new to you. The king was famished, and you have never heard of famished. Hearing it again gives you the same strange word, so put the book down and ask what the word means. Somebody will say, very, very hungry!', show: { kind: 'icon', name: 'book' } },
+        { say: 'The words may tell you that a duck has a funny hat, and never tell you how it looks. Then look at the picture on the page. The one who drew it had to decide.', show: { kind: 'icon', name: 'hat' } },
+        { say: 'And some things are never said at all. She left her ice in the sun, and she came back sad. Think about what you know. Ice melts in the sun, so now you can see the puddle.', show: { kind: 'icon', name: 'sun' } },
+        { say: 'Here is one more way to tell that your picture has gone wrong. It was a dark night, with the moon up high. The children played in the hot sunshine. Does the next part fit your picture? No, so stop, go back, and listen for what you missed.', show: { kind: 'icon', name: 'moon' } },
+        { say: 'Your turn, with a grown-up. Shut your eyes while your grown-up reads one page of a book to you. Say what you see. Then open your eyes, and look at the picture together.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5D in part (create mental images to deepen understanding with adult assistance; this lesson teaches making a picture in the mind out of an author\'s words and finding the drawing that fits it, and leaves out telling or drawing the child\'s own, which its turn asks and nothing checks), K.5I (monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down with adult assistance) and K.9D in part (discuss with adult assistance how the author uses words that help the reader visualize; this lesson teaches which words help you see a thing and what one changed word does, and leaves out the discussing, which its turn gives to a child and a grown-up), and with Common Core RL.K.4 in part (ask and answer questions about unknown words in a text; this lesson teaches that a new word is the time to ask, and leaves out answering what a word means) and L.K.5.D in part (distinguish shades of meaning among verbs describing the same general action (e.g., walk, march, strut, prance) by acting out the meanings; this lesson teaches telling crept, stomped, raced and leaped apart by their pictures, and leaves out acting them out).'],
+    generators: ['qud-see-which', 'qud-see-change', 'qud-see-words', 'qud-see-helps', 'qud-see-lost', 'qud-see-fits'],
+  },
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.
@@ -60484,6 +60567,205 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---- Poems you can tap to, and A picture in your mind (pass QU, engineer D). In plain terms: this is every poem the first lesson uses. Each line
+// is written with a ^ before every strong part, so the number of strong beats, the dots drawn and the moment each one lights are all read
+// from the line itself. a and b are a poem's two lines; miss keeps the beat of b and does not rhyme; long rhymes and has far too many beats;
+// told says about the same thing with no rhyme and no beat. ends are the two words that rhyme, and mids one word from inside each line.
+// Hickory, dickory, dock and Twinkle, twinkle, little star are old rhymes; the others were written for the app.
+export const QUD_POEMS = {
+  hick: { a: '^Hickory, ^dickory, ^dock', b: 'the ^mouse ran ^up the ^clock', miss: 'the ^mouse ran ^up the ^wall', long: 'the ^mouse and his ^sister and ^all of his ^cousins ran ^up to the ^top of the ^clock', told: 'A mouse went to see what time it was.', ends: ['dock', 'clock'], mids: ['dickory', 'mouse'], join: ',' },
+  twin: { a: '^Twinkle, ^twinkle, ^little ^star', b: '^how I ^wonder ^what you ^are', miss: '^how I ^wonder ^where you ^live', long: '^how I ^sit by the ^window and ^wonder and ^wonder ^what in the ^world you ^are', told: 'I see a light in the sky, and I want to know more about it.', ends: ['star', 'are'], mids: ['little', 'wonder'], join: ',' },
+  cat: { a: 'A ^cat in the ^sun', b: 'ate ^half of my ^bun', miss: 'ate ^half of my ^cake', long: 'ate ^half of the ^sandwich I ^made for my ^grandma and ^all of my ^bun', told: 'A cat got warm outside, and then it took a bite of my lunch.', ends: ['sun', 'bun'], mids: ['cat', 'half'] },
+  moon: { a: 'The ^moon is a^wake', b: 'and ^looks at the ^lake', miss: 'and ^looks at the ^town', long: 'and ^looks at the ^ducks and the ^boats and the ^fish in the ^lake', told: 'The moon is up tonight, and it shines on the water.', ends: ['awake', 'lake'], mids: ['moon', 'looks'] },
+  snow: { a: 'The ^snow on the ^hill', b: 'is ^quiet and ^still', miss: 'is ^quiet and ^cold', long: 'is ^quiet and ^cold and as ^white as a ^pillow and ^sleepy and ^still', told: 'It snowed on our street, and nobody made a sound.', ends: ['hill', 'still'], mids: ['snow', 'quiet'] },
+  bug: { a: 'A ^bug in a ^shoe', b: 'is ^looking for ^you', miss: 'is ^looking for ^crumbs', long: 'is ^looking in ^all of the ^rooms of the ^house and the ^garden for ^you', told: 'I found a bug in my boot, and I think it wants a friend.', ends: ['shoe', 'you'], mids: ['bug', 'looking'] },
+  duck: { a: 'A ^duck in the ^rain', b: 'is ^watching a ^train', miss: 'is ^watching a ^bus', long: 'is ^watching the ^people and ^puppies and ^boxes and ^bikes on a ^train', told: 'A duck got wet, and it stood there while the cars went by.', ends: ['rain', 'train'], mids: ['duck', 'watching'] },
+  crab: { a: 'A ^crab with a ^plate', b: 'is ^hungry and ^late', miss: 'is ^hungry and ^mad', long: 'is ^hungry and ^thirsty and ^sleepy and ^grumpy and ^terribly ^late', told: 'The crab missed lunch, so he brought his own dish.', ends: ['plate', 'late'], mids: ['crab', 'hungry'] },
+  shoe: { a: 'The ^mouse has a ^boat and a ^shoe', b: 'and ^paints them a ^beautiful ^blue', miss: 'and ^paints them a ^beautiful ^red', long: 'and ^paints them with ^brushes and ^feathers and ^sponges a ^beautiful ^blue', told: 'A mouse got some new things, and she made them all the same color.', ends: ['shoe', 'blue'], mids: ['mouse', 'paints'] },
+  hat: { a: 'The ^bear took a ^bath with his ^hat', b: 'and ^sat in the ^tub with a ^cat', miss: 'and ^sat in the ^tub with a ^frog', long: 'and ^sat in the ^bubbles with ^ducklings and ^boats and a ^sponge and a ^cat', told: 'The bear got clean, and he forgot to take off his cap.', ends: ['hat', 'cat'], mids: ['bear', 'tub'] },
+  snail: { a: 'A ^snail on the ^side of a ^wall', b: 'is ^slow, and he ^never will ^fall', miss: 'is ^slow, and he ^never will ^stop', long: 'is ^slow, and he ^sticks to the ^bricks with ^all of his ^foot, so he ^never will ^fall', told: 'A snail went up the house, and he took his time.', ends: ['wall', 'fall'], mids: ['snail', 'slow'] },
+  goat: { a: 'The ^cow took a ^ride in a ^boat', b: 'and ^waved to a ^duck and a ^goat', miss: 'and ^waved to a ^duck and a ^pig', long: 'and ^waved to a ^duck and a ^dog and a ^pig and a ^hen and a ^goat', told: 'The cow went out on the water, and she said hello to everybody.', ends: ['boat', 'goat'], mids: ['cow', 'duck'] },
+  race: { a: 'The ^fox and the ^frog had a ^race', b: 'and ^stopped for a ^snack at my ^place', miss: 'and ^stopped for a ^snack at my ^school', long: 'and ^stopped for some ^soup and some ^bread and some ^milk and a ^snack at my ^place', told: 'The fox and the frog ran all day, and they came to my house to eat.', ends: ['race', 'place'], mids: ['fox', 'snack'] },
+  king: { a: 'The ^king has a ^mouse in his ^bed', b: 'who ^borrowed the ^crown from his ^head', miss: 'who ^borrowed the ^crown from his ^chair', long: 'who ^borrowed his ^socks and his ^spoon and his ^crown from the ^top of his ^head', told: 'There is a mouse in the king\'s room, and it took what he likes to wear.', ends: ['bed', 'head'], mids: ['king', 'crown'] },
+  shell: { a: 'A ^dog with a ^drum and a ^cat with a ^bell', b: 'are ^singing a ^song to a ^crab in a ^shell', miss: 'are ^singing a ^song to a ^crab in a ^hole', long: 'are ^singing a ^song to a ^crab and his ^mother and ^father and ^sister who ^live in a ^shell', told: 'A dog and a cat made some noise, and a crab had to listen to all of it.', ends: ['bell', 'shell'], mids: ['drum', 'song'] },
+  ant: { a: 'The ^ant and the ^bug and the ^bird in the ^tree', b: 'are ^waiting and ^waiting and ^waiting for ^me', miss: 'are ^waiting and ^waiting and ^waiting for ^lunch', long: 'are ^waiting for ^crumbs from the ^cookies and ^muffins and ^cake that were ^baked and then ^given to ^me', told: 'Some bugs and a bird sat up high, and they hoped I would come out.', ends: ['tree', 'me'], mids: ['bird', 'waiting'] },
+  coat: { a: 'My ^socks and my ^shoes and my ^hat and my ^coat', b: 'are ^packed in a ^box for a ^trip with a ^goat', miss: 'are ^packed in a ^box for a ^trip with a ^bear', long: 'are ^packed in a ^box with my ^book and my ^blanket and ^ready to ^go on a ^trip with a ^goat', told: 'I put my clothes in a bag, because we are going to a farm.', ends: ['coat', 'goat'], mids: ['shoes', 'box'] },
+  floor: { a: '^Rain on the ^window and ^rain on the ^door', b: '^rain in my ^boots and a ^frog on the ^floor', miss: '^rain in my ^boots and a ^frog on the ^rug', long: '^rain in my ^boots and my ^hat and my ^pockets, and ^mud on the ^rug and a ^frog on the ^floor', told: 'It was wet outside today, and a frog came into the house.', ends: ['door', 'floor'], mids: ['window', 'boots'] },
+  cake: { a: 'The ^king had a ^cake that was ^tall as a ^tree', b: 'and ^cut me a ^slice that was ^bigger than ^me', miss: 'and ^cut me a ^slice that was ^big as a ^bed', long: 'and ^cut me a ^slice with a ^candle and ^frosting and ^berries on ^top that was ^bigger than ^me', told: 'The king had a big birthday, and he shared his dessert with everybody.', ends: ['tree', 'me'], mids: ['cake', 'slice'] },
+};
+// Every line by a name of its own, duck1 for a poem's first line, duck2, duckmiss and ducklong, with six more lines of old rhymes for tapping.
+export const QUD_LINES = { ...Object.fromEntries(Object.entries(QUD_POEMS).flatMap(([k, p]) => [[`${k}1`, p.a], [`${k}2`, p.b], [`${k}miss`, p.miss], [`${k}long`, p.long]])),
+  jack1: '^Jack and ^Jill went ^up the ^hill', one1: '^One, ^two, ^buckle my ^shoe', one3: '^Three, ^four, ^shut the ^door', one7: '^Seven, ^eight, ^lay them ^straight', spider1: 'The ^itsy ^bitsy ^spider', spider2: 'went ^up the ^water ^spout', away1: '^Rain, ^rain, ^go a^way' };
+const qudPlain = (line) => line.replace(/\^/g, ''); const qudUp = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const qudBeats = (id) => (QUD_LINES[id].match(/\^/g) || []).length;
+export const qudLine = (id) => `${qudUp(qudPlain(QUD_LINES[id]))}.`;
+export const qudStrong = (id) => QUD_LINES[id].split(/\s+/).filter((w) => w.includes('^')).map((w) => w.replace(/[^A-Za-z]/g, '').toLowerCase());
+const qudWeak = (id) => QUD_LINES[id].split(/\s+/).filter((w) => !w.includes('^')).map((w) => w.replace(/[^A-Za-z]/g, '').toLowerCase());
+const qudBoth = (p, b = p.b) => `${qudUp(qudPlain(p.a))}${p.join || ''} ${qudPlain(b)}.`;
+// Where the strong beats are in something the voice says. In plain terms: the words said are read one by one; wherever they are the words of a
+// poem's line, each strong part of that line is given the place of its first letter in the text (at) and its number in the line (k). The
+// longest line that fits wins, so a line that begins another is never taken for it. The screens light a dot or a drum from this.
+const QUD_WORDS = Object.entries(QUD_LINES).map(([id, l]) => ({ id, words: l.split(/\s+/).map((w) => ({ w: w.replace(/[^A-Za-z]/g, '').toLowerCase(), beat: w.includes('^') ? w.replace(/[^A-Za-z^]/g, '').indexOf('^') : -1 })) })).sort((a, b) => b.words.length - a.words.length);
+export function qudBeatsIn(text) {
+  const said = [...String(text || '').matchAll(/[A-Za-z']+/g)].map((m) => ({ w: m[0].toLowerCase(), at: m.index })); const out = [];
+  for (let i = 0; i < said.length; i++) { const hit = QUD_WORDS.find((l) => l.words.length <= said.length - i && l.words.every((x, j) => said[i + j].w === x.w)); if (!hit) continue;
+    let k = 0; hit.words.forEach((x, j) => { if (x.beat >= 0) { out.push({ line: hit.id, k, at: said[i + j].at + x.beat, word: said[i + j].at }); k += 1; } }); i += hit.words.length - 1; }
+  return out;
+}
+// About how long after a line begins the voice reaches each place in it, in milliseconds, for a voice that does not say where it is: a quarter of a
+// second and a little more for each group of vowels, and a short rest at a comma or a stop. The screens stretch it to the voice's own pace.
+const QUD_BEAT_MS = 270;
+export const qudMsTo = (text, at) => { const t = String(text).slice(0, at).toLowerCase(); return Math.round((t.replace(/e\b/g, (e, i) => (/[^aeiouy]$/.test(t.slice(0, i)) && /[aeiouy]/.test((/[a-z]*$/.exec(t.slice(0, i)) || [''])[0]) ? '' : e)).match(/[aeiouy]+/g) || []).length * QUD_BEAT_MS + (t.match(/[,.!?]/g) || []).length * 200); };
+
+// The pictures words can paint. Each picture is made of three parts, and each part is one of two things, with the words that say it, the words a
+// reason uses (is) and what to listen for (hear). A picture's name lists its parts, as house.tall.red.pond. The cat has one part, how it moves.
+export const QUD_SCENES = {
+  house: { noun: 'house', parts: [{ tall: ['tall', 'is tall'], low: ['low', 'is low'], hear: 'how high the house is' }, { red: ['with a red door', 'has a red door'], blue: ['with a blue door', 'has a blue door'], hear: 'the color of the door' }, { pond: ['beside a pond', 'is beside a pond'], tree: ['beside a tree', 'is beside a tree'], hear: 'what is beside the house' }] },
+  hill: { noun: 'hill', parts: [{ steep: ['steep', 'is steep'], round: ['round', 'is round'], hear: 'the shape of the hill' }, { tree: ['with a tree on top', 'has a tree on top'], flag: ['with a flag on top', 'has a flag on top'], hear: 'what is on top' }, { sun: ['under the sun', 'is under the sun'], moon: ['under the moon', 'is under the moon'], hear: 'what is up in the sky' }] },
+  boat: { noun: 'boat', parts: [{ yellow: ['yellow', 'is yellow'], green: ['green', 'is green'], hear: 'the color of the boat' }, { striped: ['with a striped sail', 'has a striped sail'], plain: ['with a plain sail', 'has a plain sail'], hear: 'the kind of sail' }, { calm: ['on calm water', 'is on calm water'], wild: ['on wild water', 'is on wild water'], hear: 'how the water is' }] },
+  beast: { noun: 'creature', parts: [{ one: ['one eye', 'has one eye'], three: ['three eyes', 'has three eyes'], hear: 'what is on its face' }, { spots: ['spots', 'has spots'], stripes: ['stripes', 'has stripes'], hear: 'what is on its fur' }, { horns: ['two horns', 'has two horns'], ears: ['two ears', 'has two ears'], hear: 'what is on its head' }] },
+};
+// Four ways a cat can go across a rug: two words for each, and what the picture shows.
+export const QUD_MOVES = { creep: { words: ['crept', 'tiptoed'], is: 'is low and quiet' }, stomp: { words: ['stomped', 'clomped'], is: 'puts its paw down hard' }, race: { words: ['raced', 'dashed'], is: 'is running along the floor' }, leap: { words: ['leaped', 'jumped'], is: 'is up in the air' } };
+const qudOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const qudVals = (s, i) => Object.keys(QUD_SCENES[s].parts[i]).filter((v) => v !== 'hear');
+// Reads one name of a picture: a drum, a number of beats, a line's row of dots, a scene or the cat; null for a name nothing draws.
+export const qudRead = (tok) => { const p = String(tok).split('.'); const [a, b] = p;
+  if (a === 'drum') return p.length === 1 ? { kind: 'drum' } : null; if (a === 'beats') return p.length === 2 && /^[1-6]$/.test(b) ? { kind: 'beats', n: Number(b) } : null;
+  if (a === 'row') return p.length === 2 && qudOwn(QUD_LINES, b) ? { kind: 'row', line: b, n: qudBeats(b) } : null; if (a === 'cat') return p.length === 2 && qudOwn(QUD_MOVES, b) ? { kind: 'cat', move: b } : null;
+  return qudOwn(QUD_SCENES, a) && p.length === 4 && p.slice(1).every((v, i) => qudVals(a, i).includes(v)) ? { kind: 'scene', scene: a, vals: p.slice(1) } : null; };
+export const qudOfVerse = (c) => { const m = /^verse:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); if (!m) return null; const fs = m[1].split('+').map(qudRead); return fs.every(Boolean) && (fs.every((f) => f.kind === 'row') || fs.every((f) => f.kind !== 'row')) ? m[1] : null; };
+const QUD_NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+// The words for a picture: all three parts, or only the ones named (which), as in a tall house with a red door.
+const qudWords = (s, vals, which = [0, 1, 2]) => { const P = QUD_SCENES[s].parts; const at = (i) => P[i][vals[i]][0]; const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  return s === 'beast' ? `a creature with ${list(which.map(at))}` : `a ${which.includes(0) ? `${at(0)} ` : ''}${QUD_SCENES[s].noun} ${which.filter((i) => i > 0).map(at).join(' ')}`.trim(); };
+const qudName = (tok) => { const f = qudRead(tok); return !f ? null : f.kind === 'drum' ? 'a drum' : f.kind === 'beats' ? `${QUD_NUMBER[f.n]} ${f.n === 1 ? 'dot' : 'dots'}` : f.kind === 'row' ? `${QUD_NUMBER[f.n]} dots, one for each strong beat` : f.kind === 'cat' ? `a cat that ${QUD_MOVES[f.move].is}` : qudWords(f.scene, f.vals); };
+export const qudSaid = (c) => { const tok = qudOfVerse(c); if (!tok) return null; const xs = tok.split('+').map(qudName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qudTokens = (v) => { const s = v && typeof v.show === 'string' ? qudOfVerse(`verse:${v.show}`) : null; return s ? s.split('+') : []; };
+// The words a lesson line has to say when it shows a picture: the drum, the taps or dots, every part of a scene, or the way the cat moves.
+export const qudHeard = (tok) => { const f = qudRead(tok); return !f ? [] : f.kind === 'drum' ? ['drum'] : f.kind === 'row' || f.kind === 'beats' ? ['dot|tap'] : f.kind === 'cat' ? [QUD_MOVES[f.move].words.join('|')] : [QUD_SCENES[f.scene].noun]; };
+
+// One question from its parts. heard: the choices are said aloud, and printed only where there is no voice. listen: what is printed in place of the
+// words the child listens to. wrong: each wrong choice, the name it is called by after a tap, and why it is wrong.
+const qudSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qudPic = (tok) => `verse:${tok}`; const qudShow = (show) => ({ kind: 'verse', show });
+const qudAsk = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
+  choices: o.yes !== undefined ? yesNo(rng) : o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], explain: o.explain, visual: o.show || null, explainVisual: o.after || null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const QUD_KEYS = Object.keys(QUD_POEMS); const QUD_LISTEN = 'Listen to the poem.';
+// The lines to tap, by their strong beats, so two, three and four come up equally often.
+const QUD_TAPS = [2, 3, 4].map((n) => Object.keys(QUD_LINES).filter((id) => !/(?:miss|long)$/.test(id) && qudBeats(id) === n));
+// The little words a line can hurry by, said alone without turning into a letter's name (a is left out).
+const QUD_LITTLE = ['the', 'and', 'in', 'on', 'to', 'my', 'for', 'with', 'from', 'at', 'of'];
+const qudPoemOf = (id) => id.replace(/[1-7]$/, '');
+// The strong words of a line, said as a list: mouse, up and clock.
+const qudList = (ws) => `${ws.slice(0, -1).join(', ')} and ${ws[ws.length - 1]}`;
+Object.assign(GENERATORS, {
+  // A poem heard, and the two of its words that rhyme, which are the ends of its lines: three pairs, all of them words of the poem.
+  'qud-rhyme-pair': (rng) => {
+    const k = pick(rng, QUD_KEYS); const p = QUD_POEMS[k]; const [e1, e2] = p.ends; const pair = (x, y) => { const [a, b] = rng() < 0.5 ? [x, y] : [y, x]; return `${qudUp(a)} and ${b}`; }; const no = 'are both in the poem, but they do not sound the same at the end.';
+    return qudAsk(rng, { story: `Listen. ${qudBoth(p)}`, listen: QUD_LISTEN, prompt: 'Which two words rhyme?', heard: true, show: qudShow('drum'), answer: pair(e1, e2), wrong: [pair(p.mids[0], e2), pair(e1, p.mids[1])].map((c) => [c, c, no]), key: `poem ${k}`, explain: `${qudUp(e1)} and ${e2} rhyme, and each one ends a line.`, after: qudShow(`row.${k}1+row.${k}2`) });
+  },
+  // One line, and its strong beats to tap and count. The drum lights on each one as the voice says the line.
+  'qud-count-beats': (rng) => {
+    const n = randInt(rng, 2, 4); const id = pick(rng, QUD_TAPS[n - 2]);
+    return qudAsk(rng, { story: `Tap along. ${qudLine(id)}`, listen: 'Tap along with the drum.', prompt: 'How many strong beats are in this line?', show: qudShow('drum'), fixed: [2, 3, 4].map((x) => qudPic(`beats.${x}`)), answer: qudPic(`beats.${n}`),
+      wrong: [2, 3, 4].filter((x) => x !== n).map((x) => [qudPic(`beats.${x}`), `${qudUp(QUD_NUMBER[x])} dots`, x > n ? 'are too many. Tap only on the parts your voice says louder.' : 'are not enough. Say the line slowly, and tap every loud part.']), key: `poem ${qudPoemOf(id)}`,
+      explain: `${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}, so there are ${QUD_NUMBER[n]}.`, after: qudShow(`row.${id}`) });
+  },
+  // One line, and a word in it that gets a strong beat. The wrong ones are a little word from the line, and a strong word this line does not have.
+  'qud-strong-word': (rng) => {
+    const id = pick(rng, QUD_TAPS.flat().filter((x) => qudWeak(x).some((w) => QUD_LITTLE.includes(w)))); const plain = (w) => !['how', 'what', 'are', 'you', 'me'].includes(w); const answer = pick(rng, qudStrong(id).filter(plain)); const weak = pick(rng, qudWeak(id).filter((w) => QUD_LITTLE.includes(w))); const all = [...qudStrong(id), ...qudWeak(id)];
+    const other = pick(rng, QUD_KEYS.flatMap((k) => [...QUD_POEMS[k].ends, ...QUD_POEMS[k].mids]).filter((w) => plain(w) && !all.includes(w)));
+    return qudAsk(rng, { story: `Tap along. ${qudLine(id)}`, listen: 'Tap along with the drum.', prompt: 'Which word gets a strong beat?', heard: true, show: qudShow('drum'), answer, wrong: [[weak, qudUp(weak), 'is a little word here, and it hurries by between the taps.'], [other, qudUp(other), 'is not in this line. Listen to the line one more time.']], key: `poem ${qudPoemOf(id)}`,
+      explain: `${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}.`, after: qudShow(`row.${id}`) });
+  },
+  // A poem's first line, and the line that comes next: it has to rhyme and keep the beat. A long poem offers two lines, so there is less to hold.
+  'qud-next-line': (rng) => {
+    const k = pick(rng, QUD_KEYS); const p = QUD_POEMS[k]; const line = (x) => `${qudUp(qudPlain(p[x]))}.`; const end = qudStrong(`${k}miss`).slice(-1)[0];
+    const two = [[line('miss'), 'That line', `keeps the beat, but ${end} does not rhyme with ${p.ends[0]}.`], [line('long'), 'That line', `rhymes with ${p.ends[0]}, but it has far too many strong beats.`]];
+    return qudAsk(rng, { story: `The poem starts, ${qudPlain(p.a)}.`, listen: 'Listen to how the poem starts.', prompt: 'Which line comes next?', heard: true, show: qudShow('drum'), answer: line('b'), wrong: qudBeats(`${k}1`) < 3 ? two : [pick(rng, two)], key: `poem ${k}`, explain: `${qudBoth(p)} It rhymes, and it keeps the beat.`, after: qudShow(`row.${k}1+row.${k}2`) });
+  },
+  // Two lines heard: does the second one keep the beat of the first, or did somebody squeeze in more words? Both kinds rhyme.
+  'qud-keeps-beat': (rng) => {
+    const yes = rng() < 0.5; const k = pick(rng, QUD_KEYS); const p = QUD_POEMS[k]; const id = yes ? `${k}2` : `${k}long`; const [m, n] = [qudBeats(`${k}1`), qudBeats(id)];
+    return qudAsk(rng, { story: `Listen. ${qudLine(`${k}1`)} ${qudLine(id)}`, listen: 'Listen to the two lines.', prompt: 'Does the second line keep the beat?', show: qudShow('drum'), yes, why: yes ? 'would fit a line with words squeezed in. Tap both lines one more time.' : 'would fit a line as short as the first one. Tap both lines one more time.', key: `poem ${k}`,
+      explain: yes ? `Yes. You tap ${QUD_NUMBER[m]} times, and then ${QUD_NUMBER[n]} times again.` : `No. The first line takes ${QUD_NUMBER[m]} taps, and the second one takes ${QUD_NUMBER[n]}.`, after: qudShow(`row.${k}1+row.${id}`) });
+  },
+  // The same thing said as a poem and just told: which one is which, by ear.
+  'qud-poem-or-told': (rng) => {
+    const k = pick(rng, QUD_KEYS); const p = QUD_POEMS[k]; const poem = rng() < 0.5; const [a, b] = poem ? [qudBoth(p), p.told] : [p.told, qudBoth(p)];
+    return qudAsk(rng, { prompt: poem ? 'Which one sounds like a poem?' : 'Which one sounds like somebody just telling you?', heard: true, show: qudShow('drum'), answer: a, wrong: [[b, 'That one', poem ? 'does not rhyme, and there is no even beat to tap.' : `has ${p.ends[0]} and ${p.ends[1]} in it, and you can tap along.`]], key: `poem ${k}`,
+      explain: poem ? `${qudUp(p.ends[0])} and ${p.ends[1]} rhyme, and you can tap the beat.` : 'It only tells you what happened. Nothing rhymes, and there is no even beat.' });
+  },
+});
+
+// A picture in your mind. Which four pictures stand together: two parts change and the third stays, so every picture is as much like the others as
+// any other is, and nobody can find the answer by looking for the odd one.
+const qudOther = (s, i, v) => qudVals(s, i).find((x) => x !== v); const qudTok = (s, vals) => `${s}.${vals.join('.')}`;
+const qudFour = (rng, s) => { const vals = [0, 1, 2].map((i) => pick(rng, qudVals(s, i))); const [i, j] = qudSome(rng, [0, 1, 2], 2).sort(); const flip = (...at) => vals.map((v, x) => (at.includes(x) ? qudOther(s, x, v) : v)); return { vals, i, j, flip, all: [vals, flip(i), flip(j), flip(i, j)] }; };
+// Why a picture does not fit the words: the first part that is different, by what the picture has, and what to listen for.
+const qudWhy = (s, got, want) => { const i = got.findIndex((v, x) => v !== want[x]); const P = QUD_SCENES[s].parts[i]; return `${P[got[i]][1]}. Listen again for ${P.hear}.`; };
+const QUD_OPEN = ['Once there was', 'Far away there was', 'One day we saw', 'In my story there is'];
+// What a dog, a hen and others can be, what they did, and what a thing can be, for the word that helps you see.
+const QUD_WHO = ['dog', 'hen', 'goat', 'bear', 'pig', 'duck']; const QUD_WHO_IS = ['muddy', 'tiny', 'shaggy', 'spotted', 'skinny']; const QUD_DID = [['sat', 'on'], ['slept', 'on'], ['danced', 'on'], ['stood', 'on']];
+const QUD_ON = ['rug', 'bench', 'wagon', 'pillow', 'box']; const QUD_ON_IS = ['striped', 'rusty', 'crooked', 'purple', 'broken'];
+// How a picture goes missing. Each one has one way back that works (way), and one that sounds right and does not (not), with why.
+export const QUD_WAYS = { hear: 'Hear that part again', ask: 'Ask what the word means', look: 'Look at the picture on the page', think: 'Think about what you know' };
+const QUD_ASK_NOT = ['ask', 'is for a brand new one, and this story had none.']; const QUD_AGAIN = ['hear', 'gives you the very same strange sound one more time.']; const QUD_NEVER = ['hear', 'does not help, because the words never say it.'];
+export const QUD_LOST = [
+  ['A truck roars by, and you miss what the bear found.', 'hear', ['think', 'cannot tell you what you missed.']], ['You are looking out the window, and you miss what the pig said.', 'hear', ['think', 'cannot tell you what you missed.']], ['Your brother sneezes just when the owl tells her secret.', 'hear', QUD_ASK_NOT], ['You almost fall asleep, and now a goat is in the story. How did he get there?', 'hear', QUD_ASK_NOT], ['The phone rings, and you miss how the hen got out of the barn.', 'hear', ['think', 'cannot tell you what you missed.']],
+  ['The king was famished. You have never heard of famished.', 'ask', QUD_AGAIN], ['The path was perilous. You have never heard of perilous.', 'ask', QUD_AGAIN], ['The frog began to bellow. You have never heard of bellow.', 'ask', QUD_AGAIN], ['The bear felt drowsy. You have never heard of drowsy.', 'ask', QUD_AGAIN], ['The goat was stubborn. You have never heard of stubborn.', 'ask', QUD_AGAIN],
+  ['The duck wears a funny hat. The words never say how it looks.', 'look', QUD_NEVER], ['The girl flies a kite. The words never say what color it is.', 'look', QUD_NEVER], ['They find a strange machine. The words never say what shape it is.', 'look', QUD_ASK_NOT], ['The pig builds a house. The words never say how big it is.', 'look', QUD_NEVER], ['A new animal comes to the farm. The words never say which one.', 'look', QUD_ASK_NOT],
+  ['She left her ice in the sun, and she came back sad. The words never say why.', 'think', QUD_NEVER], ['He saw a bee on the flower, and he pulled his hand back fast. The words never say why.', 'think', QUD_NEVER], ['Grandpa looked at the dark clouds, and he went back for his umbrella. The words never say why.', 'think', QUD_ASK_NOT], ['The snow was deep, so she put on her thick boots. The words never say why.', 'think', QUD_ASK_NOT], ['The baby was asleep, so everybody whispered. The words never say why.', 'think', QUD_NEVER],
+];
+const QUD_STAY = [['Turn the page fast', 'leaves the hole right where it is.'], ['Just pretend you know', 'leaves the hole right where it is.'], ['Pick a new book', 'gives up on this one.']];
+// A picture so far, two next parts that fit it and two that do not, each with what it would need, or what it shows.
+export const QUD_FITS = [
+  { so: 'It was a dark night, with the moon up high.', yes: ['An owl called from the barn.', 'Everybody in the house was asleep.'], no: [['The children played in the hot sunshine.', 'sunshine'], ['The sun was right over the roof.', 'the sun up']], is: 'a dark night' },
+  { so: 'The snow came up to the window.', yes: ['She pulled on her warm mittens.', 'He made a snowman by the door.'], no: [['They swam in the warm lake all day.', 'a hot day'], ['The grass was green and dry.', 'bare ground']], is: 'deep snow' },
+  { so: 'It rained and rained all afternoon.', yes: ['Her boots were full of water.', 'He held his umbrella up high.'], no: [['The road was dry and dusty.', 'dry weather'], ['There was not one cloud in the sky.', 'a clear sky']], is: 'lots of rain' },
+  { so: 'The boy sat all alone in his little boat.', yes: ['Water splashed over the side.', 'He dipped his hand in the lake.'], no: [['The other children sat next to him.', 'other children'], ['He ran down the street.', 'the boy on land']], is: 'just one boy in a boat' },
+  { so: 'The kitchen was very quiet.', yes: ['You could hear the clock tick.', 'Nobody said a word.'], no: [['Pans crashed, and the baby yelled.', 'lots of noise'], ['Three dogs barked at the door.', 'lots of noise']], is: 'a quiet kitchen' },
+  { so: 'The old house was empty.', yes: ['There was dust on the floor.', 'Their steps echoed in the big rooms.'], no: [['A family was eating dinner there.', 'people living there'], ['Every chair had somebody in it.', 'people and chairs']], is: 'an empty house' },
+  { so: 'The tiny mouse stood next to the bear.', yes: ['She had to look way up.', 'His paw was bigger than she was.'], no: [['She looked down at the top of his head.', 'a giant mouse'], ['She picked him up and carried him.', 'a giant mouse']], is: 'a tiny mouse' },
+  { so: 'The hen was at the very top of the ladder.', yes: ['She could see the whole farm.', 'The pig looked tiny, far below.'], no: [['She looked up at the pig\'s feet.', 'the hen down low'], ['She was under the table.', 'the hen down low']], is: 'a hen up high' },
+  { so: 'The bus was full, with no seat left.', yes: ['He had to stand and hold on.', 'Bags and elbows were everywhere.'], no: [['She had the whole bus to herself.', 'an empty bus'], ['He put his feet up on the empty seats.', 'empty seats']], is: 'a full bus' },
+  { so: 'The dog had just rolled in the mud.', yes: ['He left brown spots on the rug.', 'Mom ran the water for a bath.'], no: [['His white fur was clean and shiny.', 'a clean dog'], ['There was no dirt on him at all.', 'a clean dog']], is: 'a muddy dog' },
+];
+Object.assign(GENERATORS, {
+  // The words, and four pictures that differ in two things: the one that fits them.
+  'qud-see-which': (rng) => {
+    const s = pick(rng, Object.keys(QUD_SCENES)); const { vals, all } = qudFour(rng, s); const open = pick(rng, QUD_OPEN);
+    return qudAsk(rng, { story: `Listen. ${open} ${qudWords(s, vals)}.`, listen: 'Listen, and make a picture in your mind.', prompt: 'Which picture fits the words?', answer: qudPic(qudTok(s, vals)), wrong: all.slice(1).map((v) => [qudPic(qudTok(s, v)), 'This one', qudWhy(s, v, vals)]), key: `see ${s} ${vals.join(' ')}`, explain: `Your mind painted ${qudWords(s, vals)}.` });
+  },
+  // One word of the words is changed, and so is the picture. Half the time it is how the cat goes across the rug.
+  'qud-see-change': (rng) => {
+    if (rng() < 0.5) { const [a, b] = qudSome(rng, Object.keys(QUD_MOVES), 2); const [w1, w2] = [a, b].map((m) => pick(rng, QUD_MOVES[m].words)); const pic = (m) => qudPic(`cat.${m}`);
+      return qudAsk(rng, { story: `The cat ${w1} across the rug. Now the author changes one word. The cat ${w2} across the rug.`, listen: 'Listen for the word that changes.', prompt: 'Which picture is it now?', answer: pic(b), wrong: Object.keys(QUD_MOVES).filter((m) => m !== b).map((m) => [pic(m), 'This cat', `${QUD_MOVES[m].is}. ${m === a ? 'That was before the word changed.' : `That is not a cat that ${w2}.`}`]), key: `cat ${b}`, explain: `The cat ${w2}, so now it ${QUD_MOVES[b].is}.` }); }
+    const s = pick(rng, ['house', 'hill', 'boat']); const { vals, i, j, flip, all } = qudFour(rng, s); const now = flip(i); const which = [i, j].sort();
+    return qudAsk(rng, { story: `${qudUp(qudWords(s, vals, which))}. Now the author changes one word. ${qudUp(qudWords(s, now, which))}.`, listen: 'Listen for the word that changes.', prompt: 'Which picture is it now?', answer: qudPic(qudTok(s, now)), wrong: all.filter((v) => v.join() !== now.join()).map((v) => [qudPic(qudTok(s, v)), 'This one', v.join() === vals.join() ? `${QUD_SCENES[s].parts[i][v[i]][1]}. That was before the word changed.` : qudWhy(s, v, now)]), key: `change ${s} ${now[i]}`, explain: `Only one word changed, and now it ${QUD_SCENES[s].parts[i][now[i]][1]}.` });
+  },
+  // A picture, and three sets of words said: the ones that fit it. The three are three of a square of four, so no set stands out.
+  'qud-see-words': (rng) => {
+    const s = pick(rng, Object.keys(QUD_SCENES)); const { vals, i, j, all } = qudFour(rng, s); const say = (v) => `${qudUp(qudWords(s, v, [i, j]))}.`; const no = qudSome(rng, all.slice(1), 2);
+    return qudAsk(rng, { prompt: 'Which words fit this picture?', heard: true, show: { ...qudShow(qudTok(s, vals)), size: 150 }, answer: say(vals), wrong: no.map((v) => { const x = v[i] !== vals[i] ? i : j; return [say(v), 'Those words', `do not fit. Look again at ${QUD_SCENES[s].parts[x].hear}.`]; }), key: `see ${s} ${vals.join(' ')}`, explain: `The picture shows ${qudWords(s, vals)}.` });
+  },
+  // One sentence with two words that paint, one for who and one for what they are on, and a word for what they did.
+  'qud-see-helps': (rng) => {
+    const who = pick(rng, QUD_WHO); const a = pick(rng, QUD_WHO_IS); const [did, on] = pick(rng, QUD_DID); const thing = pick(rng, QUD_ON); const b = pick(rng, QUD_ON_IS); const first = rng() < 0.5; const [answer, other, noun, else_] = first ? [a, b, who, thing] : [b, a, thing, who];
+    return qudAsk(rng, { story: `Listen. The ${a} ${who} ${did} ${on} the ${b} ${thing}.`, listen: 'Listen, and make a picture in your mind.', prompt: `Which word helps you see the ${noun}?`, heard: true, answer, wrong: [[other, qudUp(other), `helps you see the ${else_}. Think about how the ${noun} looks.`], [did, qudUp(did), `tells what the ${who} did. It does not tell how the ${noun} looks.`]], key: `helps ${answer}`, explain: `The ${noun} is ${answer}, so ${answer} helps you see it.` });
+  },
+  // A picture goes missing, and there is one way back that works.
+  'qud-see-lost': (rng) => {
+    const [story, way, [no, why]] = pick(rng, QUD_LOST); const stay = pick(rng, QUD_STAY);
+    return qudAsk(rng, { story: `You are listening to a story. ${story}`, prompt: 'How do you get your picture back?', heard: true, answer: QUD_WAYS[way], wrong: [[QUD_WAYS[no], 'That one', why], [stay[0], 'That one', stay[1]]], key: `lost ${story}`, explain: { hear: 'You missed a part, so stop and hear it one more time.', ask: 'A word was new to you, so stop and ask about it.', look: 'The words never say how it looks, and the drawing can show you.', think: 'The words leave it for you to work out, and you know enough to do it.' }[way] });
+  },
+  // A picture so far and the next part, which fits it or does not.
+  'qud-see-fits': (rng) => {
+    const yes = rng() < 0.5; const f = pick(rng, QUD_FITS); const n = pick(rng, yes ? f.yes : f.no); const next = yes ? n : n[0];
+    return qudAsk(rng, { story: `${f.so} ${next}`, listen: 'Listen, and keep your picture in your mind.', prompt: 'Does the next part fit your picture?', yes, why: yes ? `would be right if the two parts could not both be true. Here they can.` : `would need ${n[1]}, and the first part does not say that.`, key: `fits ${f.is}`, explain: yes ? 'Yes. Both parts can go in one picture.' : `No. The first part says ${f.is}. Go back and listen again.` });
+  },
+});
+
 const capWord = (w) => w[0].toUpperCase() + w.slice(1);
 // Rhymes (rebuilt in pass QR, engineer L4). In plain terms: every bank had printed its words, and the two that rhymed always shared their
 // last two letters, so matching letters answered all of them. Now each word is a picture named aloud and none is printed while the voice can
@@ -67576,6 +67858,8 @@ export function describeChoice(choice, q = null) {
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.
   const mindSaid = qtpsSaid(raw); if (mindSaid) return mindSaid;
+  // A poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D), said by qudSaid.
+  const verseSaid = qudSaid(raw); if (verseSaid) return verseSaid;
   // The studio pictures (pass QT, engineer SA): a child listening, a step, a line, a picture's two sides or an instrument, said by its name.
   const studioSaid = qtsaSaid(raw); if (studioSaid) return studioSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.

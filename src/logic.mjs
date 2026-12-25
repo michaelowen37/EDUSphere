@@ -10493,7 +10493,7 @@ function K_SCIENCE_MODULES() { return [
     order: 7,
     title: 'Hot and cold',
     tagline: 'Sun, fire, ice, snow',
-    requires: ['light-and-shadows'],   // the lesson before it since pass QR's order (it was kinds-of-weather, which comes after it now)
+    requires: ['light-and-shadows'],   // sun and shade follows shadows, since pass QR's order (it was kinds-of-weather, which comes after it now)
     lesson: {
       // Full standard (pass JY): why the sun warms us, why we keep away from hot things, and that hot things cool and cold things
       // warm until they match the room, the idea its story turns on and the lesson never said.

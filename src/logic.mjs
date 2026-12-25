@@ -11790,7 +11790,7 @@ function K_SCIENCE_MODULES() { return [
       keyIdea: 'Roots are down in the soil, leaves grow from the stem, a flower has petals, and a fruit has the seeds inside. That is true on every plant with those parts.',
       example: { kind: 'bio', show: 'part.tomato.stem+part.apple.stem', caption: 'A thin green stem and a thick brown trunk are the same part. The leaves grow from both.' },
       script: [
-        { say: 'Rosalind looks at a tomato plant with her grandpa. In this drawing the ground is cut open, so she can see the whole plant, even the part that hides in the soil.', show: { kind: 'bio', show: 'whole.tomato' } },
+        { say: 'Philomena looks at a tomato plant with her grandpa. In this drawing the ground is cut open, so she can see the whole plant, even the part that hides in the soil.', show: { kind: 'bio', show: 'whole.tomato' } },
         { say: 'These are the roots of the tomato plant. They grow down in the soil, and they hold on so the wind cannot blow the plant away.', show: { kind: 'bio', show: 'part.tomato.root' } },
         { say: 'This part of the tomato plant is the stem. The leaves and the flowers all grow from it.', show: { kind: 'bio', show: 'part.tomato.stem' } },
         { say: 'Here are the leaves of the tomato plant. A leaf is flat and thin, and it catches the light.', show: { kind: 'bio', show: 'part.tomato.leaf' } },
@@ -11861,10 +11861,10 @@ function K_SCIENCE_MODULES() { return [
       keyIdea: 'Seed, seedling, plant, flower, fruit. The fruit holds new seeds, and each seed grows into the same kind of plant as its parent.',
       example: { kind: 'bio', show: 'at.pumpkin.seed+at.pumpkin.seedling+at.pumpkin.plant+at.pumpkin.flower+at.pumpkin.fruit', caption: 'One pumpkin plant\'s life, from the seed to the fruit.' },
       script: [
-        { say: 'Isidro and his grandma plant a pumpkin seed. He wants to remember everything that happens to it, so he draws a plant diary. Here is page one, the seed down in the soil.', show: { kind: 'bio', show: 'at.pumpkin.seed' } },
+        { say: 'Casimir and his grandma plant a pumpkin seed. He wants to remember everything that happens to it, so he draws a plant diary. Here is page one, the seed down in the soil.', show: { kind: 'bio', show: 'at.pumpkin.seed' } },
         { say: 'Look, something changed! The seed opened, a root went down, and a seedling came up. You may call it a sprout. A scientist calls it a seedling.', show: { kind: 'bio', show: 'at.pumpkin.seed+at.pumpkin.seedling' } },
         { say: 'What changed from the first page to the second? New leaves grew, and the seedling got a longer stem. Now it is a plant with big, wide leaves.', show: { kind: 'bio', show: 'at.pumpkin.seedling+at.pumpkin.plant' } },
-        { say: 'Many days go by, and Isidro draws again. The flowers opened! The plant still has its leaves, and now it has petals too.', show: { kind: 'bio', show: 'at.pumpkin.plant+at.pumpkin.flower' } },
+        { say: 'Many days go by, and Casimir draws again. The flowers opened! The plant still has its leaves, and now it has petals too.', show: { kind: 'bio', show: 'at.pumpkin.plant+at.pumpkin.flower' } },
         { say: 'On the last page, the flower is gone. Fruit grew where the flower was, and it is a big orange pumpkin.', show: { kind: 'bio', show: 'at.pumpkin.flower+at.pumpkin.fruit' } },
         { say: 'Here is the whole diary. Seed, seedling, plant, flower, fruit. Every pumpkin plant goes in that order, and so do tomato plants and bean plants.', show: { kind: 'bio', show: 'at.pumpkin.seed+at.pumpkin.seedling+at.pumpkin.plant+at.pumpkin.flower+at.pumpkin.fruit' } },
         { say: 'Oh no, a page fell out of the bean diary! Which page is missing? The seedling comes before it, and the flowers come after it. So it is the plant with leaves and no flowers.', show: { kind: 'bio', show: 'at.bean.seedling+gap+at.bean.flower' } },
@@ -52134,7 +52134,7 @@ function qrs5Change(rng) { const t = pick(rng, QRS5_DIARY); const i = randInt(rn
 // What will grow from that seed? The kind of plant the seed came from, never the plants it lands beside.
 const QRS5_PATCH = { tomato: ['a tomato seed', 'the tomato patch'], pumpkin: ['a pumpkin seed', 'the pumpkin patch'], bean: ['a bean seed', 'the bean patch'], apple: ['an apple seed', 'the apple trees'] };
 function qrs5Seed(rng) { const [k, q, z] = qrs5Some(rng, Object.keys(QRS5_PATCH), 3); const [seed] = QRS5_PATCH[k]; const [, near] = QRS5_PATCH[q]; const by = k === 'apple' || q === 'apple' ? 'near' : 'in';
-  return qrs5Ask(rng, { story: rng() < 0.5 ? `Listen. A bird drops ${seed} ${by} ${near}.` : `Listen. Isidro plants ${seed} beside ${near}.`, prompt: 'What will grow from that seed?', answer: qrs5T(`whole.${k}`), about: [`qrs5 seed ${k}`], explain: `A seed grows into the kind of plant it came from, no matter where it lands.`,
+  return qrs5Ask(rng, { story: rng() < 0.5 ? `Listen. A bird drops ${seed} ${by} ${near}.` : `Listen. Casimir plants ${seed} beside ${near}.`, prompt: 'What will grow from that seed?', answer: qrs5T(`whole.${k}`), about: [`qrs5 seed ${k}`], explain: `A seed grows into the kind of plant it came from, no matter where it lands.`,
     wrong: [[qrs5T(`whole.${q}`), `The ${QRS5_PLANTS[q][0]}`, 'grows close by, but that seed did not come from one.'], [qrs5T(`whole.${z}`), `The ${QRS5_PLANTS[z][0]}`, `grows from ${QRS5_PATCH[z][0]}, and that seed was a different kind.`]] }); }
 // Which young plant came from this parent, and which plant is this young one's parent? Told by the leaves, never by the size.
 function qrs5Match(rng) { const [k, ...foils] = qrs5Some(rng, Object.keys(QRS5_KIN), 3); const down = rng() < 0.5; const [from, to] = down ? ['old', 'young'] : ['young', 'old']; const L = (x) => QRS5_KIN[x][1];

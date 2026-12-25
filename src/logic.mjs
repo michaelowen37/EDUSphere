@@ -1895,7 +1895,7 @@ export function questionReadParts(q, shown = null) {
 export const GROWN_UP_CARD_OTHER = new Set(['p4-print-tells',
   // Since pass QR (engineer L8) the banks of Words we know by sight and Spell a word that say a word or a line and show no letter alone: their
   // print would tell the word heard, or leave the question with nothing to go on.
-  'qr8-sight-find', 'qr8-sight-missing', 'qr8-sight-count', 'qr8-sight-line']);
+  'qr8-sight-find', 'qr8-sight-missing', 'qr8-sight-count', 'qr8-sight-line', 'qr8-spell-order', 'qr8-spell-count', 'qr8-spell-cuh']);
 export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-ls-first', 'p3-ls-yesno', 'p3-look-name',
   'p4-name-letter', 'p4-name-sound', 'p4-name-first', 'p4-name-yesno', 'p4-end-letter', 'p4-end-sound', 'p4-end-first', 'p4-end-yesno',
   'p4-soe-letter', 'p4-soe-sound', 'p4-soe-first', 'p4-soe-yesno', 'p4-wbs-first', 'p4-wbs-last', 'p4-wbs-yesno',
@@ -1909,6 +1909,8 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   // Since pass OD (engineer E2) Draw and write about a story's letter for a word's first sound beside a drawing (68), a letters bank
   // that prints the word with no voice, so its card says the whole question, as Write it by its sounds' first letter's does.
   'p4-daws-letter',
+  // Since pass QR (engineer L8) Spell a word's two banks that ask for a letter.
+  'qr8-spell-next', 'qr8-spell-heart',
   ...GROWN_UP_CARD_OTHER]);
 // The letters questions waiting on Mikey's word. Pass NG's eight letter-name kinds waited here on Q96 until his answer in pass NH
 // ("Q96 - A") moved them to the card's list; the rules test holds every letters bank of a read-aloud course to the card's list or this
@@ -1984,7 +1986,7 @@ export const GROWN_UP_CARD_HIDES = new Map([
   ['p4-print-tells', (q) => String(q.prompt)],
   // Since pass QR (engineer L8) the kinds that print a word or a line with something missing, or the lines to look through: what is printed
   // hides while the card says the word or the line heard, so the two are never matched by their shapes, and after Ready the question prints.
-  ['qr8-sight-count', (q) => String(q.prompt)], ...['qr8-sight-missing'].map((g) => [g, (q) => String(q.story)]),
+  ['qr8-sight-count', (q) => String(q.prompt)], ...['qr8-sight-missing', 'qr8-spell-cuh', 'qr8-spell-next', 'qr8-spell-heart'].map((g) => [g, (q) => String(q.story)]),
 ]);
 // The kinds whose setup names no letter and points at what Ready shows, so it prints after Ready, above it: the sign word kind's (pass NH)
 // and Write it by its sounds' word kind's (pass NI), each with that setup and what the card's first line tells the grown-up to read the
@@ -5357,6 +5359,42 @@ function LETTER_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2B.iv in part (identifying and reading at least 25 high-frequency words from a research-based list; this lesson teaches 32 high-frequency words, found by their print and read inside a line, and leaves out the child reading them out loud, which the app cannot hear) and Common Core RF.K.3.C in part (read common high-frequency words by sight (e.g., the, of, to, you, she, my, is, are, do, does); this lesson teaches every word of that list but does, and leaves out the child reading them out loud). The words are from the first hundred of the Texas Education Agency\'s High-Frequency Word List (2021, created by Devin Kearns), which says it "is based on an analysis of four databases containing common English words."'],
     generators: ['qr8-sight-find', 'qr8-sight-missing', 'qr8-sight-count', 'qr8-sight-tricky', 'qr8-sight-line'],
+  },
+  // Spell a word (pass QR, engineer L8; reader KRA's G9, item 7). Spelling is reading turned around: a word heard, a letter written for each
+  // sound, in order. Two ideas go past that and are the lesson's own: one sound can be written more than one way, and the next letter tells
+  // which (c before a, o and u, k before e and i, c and k together at the end), and some words keep a part to know by heart (was).
+  {
+    id: 'spell-a-word',
+    order: 30,
+    title: 'Spell a word',
+    tagline: 'A letter for every sound',
+    requires: ['words-by-sight'],
+    lesson: {
+      paragraphs: ['Reading turns letters into sounds, and spelling turns sounds into letters. Say a word slowly, write a letter for each sound, and keep them in order. Sun has three sounds, so it has three letters, s, u and n.', 'The sound cuh can be written more than one way, and the next letter helps you choose. The letter c almost always comes before a, o and u, as in cat, and the letter k comes before e and i, as in king. At the end of a short word, right after the vowel, we often write both letters, c and k, as in duck.', 'Some words have a part you cannot get by ear, and you learn it by heart. Was sounds like it ends with zzz, but we write the letter s.'],
+      keyIdea: 'Say the word slowly, and write a letter for each sound, in order. Learn the tricky parts by heart.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' }, caption: 'Sun has three sounds, sss, the up sound and nnn, so we write three letters.' },
+      script: [
+        { say: 'When you read, you turn letters into sounds. When you spell, you take your pencil and go the other way, and turn sounds into letters!', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'Let\'s spell sun. Say it slowly. Sss, the up sound, nnn. Now write a letter for each sound, s, u, n.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' } } },
+        { say: 'Listen to this word. Frog. How many letters do we need to write it? Put up a finger for each sound. Fff, rrr, the octopus sound, guh. We need four letters.', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'letters', text: 'f r o g' } } },
+        { say: 'Up has just two sounds, so it needs two letters. Cat has three.', show: { kind: 'letters', text: 'up   cat' } },
+        { say: 'The order counts. We have the letters e, n and t. Put them in order to spell net. Which one spells it? The bottom one, because net starts with nnn and ends with tuh.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'net' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'ten' }, b: { kind: 'print', text: 'net' } } } },
+        { say: 'Magnus is writing clip. He has the letters c and l so far. Which letter does he write next? Cuh, lll, the igloo sound. He writes the letter i.', show: { kind: 'pair', a: { kind: 'icon', name: 'clip' }, b: { kind: 'letters', text: 'c l' } } },
+        { say: 'Some sounds can be written more than one way. Cat and king both start with cuh, but cat starts with the letter c, and king starts with the letter k.', show: { kind: 'print', text: 'cat king' } },
+        { say: 'The next letter helps you choose. The letter c almost always comes before a, o and u. Cat, can, cow, coat, cup, cut.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'cat can cow' }, b: { kind: 'print', text: 'coat cup cut' } } },
+        { say: 'The letter k comes before e and i. Key, king, kite, kid, kiss, kitten.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'key king kite' }, b: { kind: 'print', text: 'kid kiss kitten' } } },
+        { say: 'At the end of a short word, right after the vowel, c and k often stand together and say just one cuh. Duck, sock, rock, truck, back, neck.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'duck sock rock' }, b: { kind: 'print', text: 'truck back neck' } } },
+        { say: 'Listen to this word. Kite. How do we write its cuh sound? Look at the next letter. It is i, so we write the letter k.', show: { kind: 'pair', a: { kind: 'icon', name: 'kite' }, b: { kind: 'print', text: '_ite' } } },
+        { say: 'Some words have a part to know by heart. This word should say was. Which letter goes in its gap? You hear zzz, but we write the letter s.', show: { kind: 'print', text: 'wa_' } },
+        { say: 'Is, his, has and as end with the letter s, too. Of ends with the letter f, and my ends with the letter y.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'is his has as' }, b: { kind: 'print', text: 'of my' } } },
+        { say: 'To, do and from have the letter o in them, what has the letter a, and the ends with the letter e. Your ears can\'t tell you that, so learn it by heart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'to do from' }, b: { kind: 'print', text: 'what the' } } },
+        { say: 'Your turn. Get some paper and a pencil. Say bed slowly, and write a letter for each sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'bed' }] }, voices: [['Say bed slowly, and write a letter for each sound.', 'tell', 'turn']] },
+        { say: 'Did you write b, e, d? Buh, the egg sound, duh. Bed!', show: { kind: 'pair', a: { kind: 'icon', name: 'bed' }, b: { kind: 'letters', text: 'b e d' } } },
+        { say: 'Play with a grown-up. They say a short word, like log or bus, and you write it. Then read it back, and check every letter.', show: { kind: 'row', items: [{ kind: 'icon', name: 'log' }, { kind: 'icon', name: 'bus' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2C in part (demonstrate and apply spelling knowledge by: (i) spelling words with VC, CVC, and CCVC; (ii) spelling words using sound-spelling patterns; and (iii) spelling high-frequency words from a research-based list; this lesson teaches choosing and ordering the letters of words like up, sun and frog, the three ways to write the sound cuh, and the letters by heart in twelve words of the Texas Education Agency\'s High-Frequency Word List, and leaves out the child writing the words, which the app cannot see) and Common Core L.K.2.D in part (spell simple words phonetically, drawing on knowledge of sound-letter relationships; this lesson teaches it with letters to choose, and leaves out the child\'s own writing).'],
+    generators: ['qr8-spell-order', 'qr8-spell-next', 'qr8-spell-count', 'qr8-spell-cuh', 'qr8-spell-heart'],
   },
 ]; }
 
@@ -57120,6 +57158,68 @@ Object.assign(GENERATORS, {
   },
 });
 
+// Spell a word. The drawn words, each spelled the way it sounds, with the same letters in two other orders: one that starts wrong and one
+// that starts right wherever it can. An order may be a word of its own (ten, sub), since the picture and the voice both say which is meant.
+const QR8_ORDERS = { cat: ['tac', 'cta'], hat: ['tah', 'hta'], map: ['pam', 'mpa'], bed: ['deb', 'bde'], hen: ['neh', 'hne'], net: ['ten', 'nte'], pig: ['gip', 'pgi'], log: ['gol', 'lgo'], bus: ['sub', 'bsu'], sun: ['nus', 'snu'], fan: ['naf', 'fna'], van: ['nav', 'vna'], cup: ['puc', 'cpu'],
+  frog: ['rfog', 'forg'], clip: ['lcip', 'cilp'], lamp: ['alpm', 'lapm'], milk: ['imlk', 'mikl'], belt: ['eblt', 'betl'] };
+// Why an order does not spell the word, at the first letter where the two part ways: it starts with the wrong sound, or a sound comes too soon.
+function qr8OrderWhy(o, w) {
+  const i = o.split('').findIndex((c, k) => c !== w[k]);
+  const say = (said) => (i === 0 ? `starts with ${QR8_SOUND[o[0]]}, and ${said} starts with ${QR8_SOUND[w[0]]}.` : `has ${QR8_SOUND[o[i]]} too soon. In ${said}, that sound comes later.`);
+  return { name: 'That one', why: say(w), printedWhy: say('the word you hear') };
+}
+// Words by how many sounds they have, one letter for each.
+const QR8_COUNTED = { 2: ['up', 'us', 'at', 'an', 'if', 'am'], 3: ['cat', 'sun', 'pig', 'bed', 'log', 'van'], 4: ['frog', 'clip', 'nest', 'lamp', 'milk', 'belt'] };
+// The three ways to write cuh, each with the words the lesson's lines say. gap is the word with the sound left out.
+const QR8_CUH = { c: ['cat', 'can', 'cow', 'coat', 'cup', 'cut'], k: ['key', 'king', 'kite', 'kid', 'kiss', 'kitten'], ck: ['duck', 'sock', 'rock', 'truck', 'back', 'neck'] };
+const QR8_CUH_NAME = { c: 'The letter c', k: 'The letter k', ck: 'C and k together' };
+// Words with a part to know by heart: the word with that letter gone, the word, a sentence that says it, the letter, and the letter a child
+// writes by ear.
+const QR8_HEART = [['wa_', 'was', 'The dog was wet.', 's', 'z'], ['i_', 'is', 'The sun is hot.', 's', 'z'], ['hi_', 'his', 'That is his hat.', 's', 'z'], ['ha_', 'has', 'She has a cat.', 's', 'z'], ['a_', 'as', 'It is as big as a bus.', 's', 'z'],
+  ['o_', 'of', 'A cup of milk.', 'f', 'v'], ['_f', 'of', 'A cup of milk.', 'o', 'u'], ['t_', 'to', 'We go to bed.', 'o', 'u'], ['d_', 'do', 'What do you see?', 'o', 'u'], ['fr_m', 'from', 'It is from Mom.', 'o', 'u'], ['m_', 'my', 'That is my hat.', 'y', 'i'], ['th_', 'the', 'I see the moon.', 'e', 'u'], ['wh_t', 'what', 'What do you see?', 'a', 'u'], ['w_s', 'was', 'The dog was wet.', 'a', 'u']];
+Object.assign(GENERATORS, {
+  // The word's own letters in three orders.
+  'qr8-spell-order': (rng) => {
+    const w = pick(rng, Object.keys(QR8_ORDERS)); const wrong = QR8_ORDERS[w]; const told = `We have ${qr8Letters(w.split('').sort())}.`;
+    return { type: 'choice', story: `${told} Put them in order to spell ${w}.`, printedStory: 'Put its letters in order.', prompt: 'Which one spells it?', printed: 'Which one spells it?', choices: shuffle(rng, [w, ...wrong]).map(qr8Print), answer: qr8Print(w), aboutWords: [w],
+      explain: `${capFirst(w)}. ${capFirst(w.split('').map((c) => QR8_SOUND[c]).join(', '))}. The letters go in that order.`, visual: qr8Show(w), explainVisual: { kind: 'pair', a: qr8Show(w), b: { kind: 'letters', text: w.split('').join(' ') } }, whyNot: Object.fromEntries(wrong.map((o) => [qr8Print(o), qr8OrderWhy(o, w)])), alsoRight: [] };
+  },
+  // A word half written: the next letter among one that is written, one that comes later and one the word has no sound for, two of the three.
+  'qr8-spell-next': (rng) => {
+    const w = pick(rng, ['up', 'us', ...Object.keys(QR8_ORDERS)]); const at = randInt(rng, 1, w.length - 1); const x = w[at]; const done = w.slice(0, at).split('');
+    const later = w.slice(at + 1).split('').filter((c) => qr8Far(c, x)); const back = done.filter((c) => qr8Far(c, x)); const none = 'abcdefghilmnoprstu'.split('').filter((c) => !w.split('').some((y) => QR8_SOUND[y] === QR8_SOUND[c]) && qr8Far(c, x) && QR8_VOWEL.test(c) === QR8_VOWEL.test(x));
+    const pool = shuffle(rng, [later.length ? pick(rng, later) : null, back.length ? pick(rng, back) : null, pick(rng, none)].filter(Boolean)); const wrong = pool.slice(0, 2); while (wrong.length < 2) wrong.push(pick(rng, none.filter((c) => !wrong.includes(c))));
+    const why = (o) => { const say = (said) => (done.includes(o) ? `says ${QR8_SOUND[o]}, and Magnus wrote that letter already.` : w.includes(o) ? `says ${QR8_SOUND[o]}, and that sound comes later in ${said}.` : `says ${QR8_SOUND[o]}, and ${said} does not have that sound.`); return { name: `The letter ${o}`, why: say(w), printedWhy: say('the word') }; };
+    // The three letters never spell the word, or another the question says, on the buttons.
+    const tiles = shuffle(rng, [x, ...wrong]); if (` ${w} has the far `.includes(` ${tiles.join('')} `)) tiles.reverse();
+    return { type: 'choice', story: `Magnus is writing ${w}. He has ${qr8Letters(done)} so far.`, printedStory: 'Magnus is writing the word you hear. Look at what he has so far.', prompt: 'Which letter does he write next?', printed: 'Which letter does he write next?', choices: tiles, answer: x, aboutWords: [w],
+      explain: `${capFirst(w)}. After ${QR8_SOUND[done[done.length - 1]]} comes ${QR8_SOUND[x]}, so he writes the letter ${x}.`, visual: w.length === 2 ? { kind: 'letters', text: done.join(' ') } : { kind: 'pair', a: qr8Show(w), b: { kind: 'letters', text: done.join(' ') } }, explainVisual: { kind: 'letters', text: w.split('').join(' ') },
+      whyNot: Object.fromEntries(wrong.map((o) => [o, why(o)])), alsoRight: [] };
+  },
+  // A word heard and not shown: a letter for each of its sounds.
+  'qr8-spell-count': (rng) => {
+    const n = randInt(rng, 2, 4); const w = pick(rng, QR8_COUNTED[n]); const choices = ['2', '3', '4'];
+    return { type: 'choice', story: `Listen to this word. ${capFirst(w)}.`, printedStory: 'Listen to this word.', prompt: 'How many letters do we need to write it?', printed: 'How many letters do we need to write it?', choices, answer: String(n), aboutWords: [w],
+      explain: `${capFirst(w)}. ${capFirst(w.split('').map((c) => QR8_SOUND[c]).join(', '))}. That is ${NUMBER_NAMES[n]} sounds, so we need ${NUMBER_NAMES[n]} letters.`, visual: null, explainVisual: { kind: 'letters', text: w.split('').join(' ') },
+      whyNot: p3WhyNot(choices, String(n), (c) => { const say = (a, b) => (Number(c) < n ? `is too few. Say ${a} slowly, and put up a finger for each sound.` : `is too many. ${b} does not have that many sounds.`); return { name: capFirst(NUMBER_NAMES[Number(c)]), why: say(w, capFirst(w)), printedWhy: say('the word', 'The word') }; }), alsoRight: [] };
+  },
+  // Cuh written with c, k or both, told by the next letter or by standing last. Each way is right a third of the time.
+  'qr8-spell-cuh': (rng) => {
+    const right = pick(rng, ['c', 'k', 'ck']); const w = pick(rng, QR8_CUH[right]); const end = right === 'ck'; const next = end ? null : w[1]; const gap = end ? `${w.slice(0, -2)}_` : `_${w.slice(1)}`; const wrong = ['c', 'k', 'ck'].filter((x) => x !== right);
+    const why = { c: `comes before a, o and u, and here ${end ? 'no letter comes next' : `the next letter is ${next}`}.`, k: `comes before e and i, and here ${end ? 'no letter comes next' : `the next letter is ${next}`}.`, ck: 'go at the end of a word, and this sound is at the start.' };
+    return { type: 'choice', story: `Listen to this word. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: 'How do we write its cuh sound?', printed: 'How do we write its cuh sound?', choices: shuffle(rng, ['c', 'k', 'ck']).map(qr8Print), answer: qr8Print(right), aboutWords: [w],
+      explain: end ? `${capFirst(w)}. The sound is at the end, right after the vowel, so we write c and k together.` : `${capFirst(w)}. The next letter is ${next}, so we write the letter ${right}.`, visual: { kind: 'print', text: gap }, explainVisual: { kind: 'print', text: w },
+      whyNot: Object.fromEntries(wrong.map((o) => [qr8Print(o), { name: QR8_CUH_NAME[o], why: why[o] }])), alsoRight: [] };
+  },
+  // The letter a child cannot get by ear, beside the one the ear would write.
+  'qr8-spell-heart': (rng) => {
+    const [gap, w, line, right, ear] = pick(rng, QR8_HEART); const vowel = QR8_VOWEL.test(ear); const other = pick(rng, (vowel ? (w === 'what' || w === 'was' || w === 'from' || w === 'of' ? ['e', 'i'] : ['a', 'e', 'i']) : ['b', 'l', 'm', 'p', 'g', 't']).filter((c) => c !== right && c !== ear && !w.includes(c)));
+    const why = (o) => { if (o === ear) return { name: `The letter ${o}`, why: 'is a good guess by ear, but we learn this part by heart.' }; const say = (said) => `says ${QR8_SOUND[o]}, and ${said} does not have that sound.`; return { name: `The letter ${o}`, why: say(w), printedWhy: say('this word') }; };
+    return { type: 'choice', story: `This word should say ${w}. ${line}`, printedStory: 'Listen, and look at this word.', prompt: 'Which letter goes in its gap?', printed: 'Which letter goes in its gap?', choices: shuffle(rng, [right, ear, other]), answer: right, aboutWords: [w],
+      explain: `We write the letter ${right} in ${w}, and we know that part by heart.`, visual: { kind: 'print', text: gap }, explainVisual: { kind: 'print', text: w }, whyNot: Object.fromEntries([ear, other].map((o) => [o, why(o)])), alsoRight: [] };
+  },
+});
+
 // Which way we read. A line of three or four short words; the child says which comes first.
 const READ_LINES = [['the', 'cat', 'sat'], ['I', 'see', 'a', 'dog'], ['we', 'can', 'run'], ['my', 'red', 'hat'], ['big', 'fish', 'swim'], ['go', 'up', 'the', 'hill']];
 Object.assign(GENERATORS, {
@@ -76694,7 +76794,7 @@ export function youngVoiceOn({ screen, readAloud, youngLearner }) { return !!((r
 // a hiss in two breaths there sounds like a letter that says its sound twice. Since pass NE pre-K 4's Start or end of the name and Write it
 // by its sounds join them (Claude's design, by the reason Mikey kept in Q88 and Q89): the first teaches four more letters' sounds, and the
 // second the letters for a word's first and last sounds (bus ends with sss), where one sound must sound like one.
-export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'words-by-sight'];
+export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'words-by-sight', 'spell-a-word'];
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }
 export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
   if (screen === 'practice') return !!genId && oneBreathGenerators().includes(genId);

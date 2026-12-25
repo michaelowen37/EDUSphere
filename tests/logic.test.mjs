@@ -41019,6 +41019,24 @@ const qrs4tForm = (p) => p.toLowerCase().replace(/\b(?:ball|truck|box)\b/g, 'THI
   const flat = (q) => /(?:^|[.] )What [^.?]*[.]/.test(`${q.story} ${q.explain}`) || /says, what [^.?]*[.]/.test(q.explain); const deals = Array.from({ length: 1500 }, (_, i) => L.generateQuestion('qr8-sight-missing', i + 1)); const asks = deals.filter((q) => / What can we get/.test(q.story));
   ok('a heard line that asks a question ends as a question (the cold read, pass QR; planted)', asks.length > 40 && !deals.some(flat) && flat({ story: 'Listen to this line. What can we get.', explain: '' }) && flat({ story: '', explain: 'The line says, what can we get. So we need the word we.' }), String(asks.length));
 })(); }
+// The screen read of pass QR, letters-k. In plain terms: two or more whole words side by side are print, a word apart from the next (drawn as spaced
+// letters, "cat hat" and "frog fog" ran together or wrapped inside a word); a word spelled out beside its picture stays on one line, by the
+// screen's own rule; the belt a child reads is the one worn, never the car's; and a question that shows two rows of things, or two words of a
+// dictionary, stands its answers in one row, where one under another put Check answer 52 to 100 pixels under a short phone's fold.
+{ await (async () => {
+  const each = (v, f) => { if (!v || typeof v !== 'object') return; f(v); [v.a, v.b, ...(v.items || [])].forEach((x) => each(x, f)); };
+  const mods = L.getCourse('letters-k').modules; const names = (re, v) => { const out = []; each(v, (x) => { if (re(x)) out.push(x.text || x.name); }); return out; };
+  const words = (x) => x.kind === 'letters' && !x.highlight && !x.line && String(x.text).trim().split(/ +/).filter((w) => w.length > 1).length > 1;
+  const carBelt = (x) => x.kind === 'icon' && x.name === 'belt';
+  const shown = mods.flatMap((m) => [m.lesson.example, ...m.lesson.script.map((l) => l.show)]); const run = shown.flatMap((v) => names(words, v)); const car = shown.flatMap((v) => names(carBelt, v));
+  const deals = mods.flatMap((m) => [...new Set(m.generators)].flatMap((g) => Array.from({ length: 40 }, (_, i) => L.generateQuestion(g, i + 1)))); const carAsked = deals.filter((q) => (q.choices || []).includes('icon:belt') || [q.visual, q.explainVisual].some((v) => names(carBelt, v).length));
+  const plant = names(words, { kind: 'pair', a: { kind: 'letters', text: 'frog   fog' }, b: { kind: 'print', text: 'cat hat' } }).join() + names(carBelt, { kind: 'row', items: [{ kind: 'icon', name: 'belt' }, { kind: 'icon', name: 'belt~waist' }] }).join();
+  ok('kindergarten letters: whole words side by side are print, and the belt is the one a child wears (pass QR; planted)', shown.length > 500 && deals.length > 5000 && !run.length && !car.length && !carAsked.length && plant === 'frog   fogbelt', JSON.stringify({ run, car, carAsked: carAsked.length, plant, shown: shown.length, deals: deals.length }));
+  const row = ['qr9-job-where', 'qr9-job-move', 'qr8-dict-between'].filter((g) => !Array.from({ length: 60 }, (_, i) => L.generateQuestion(g, i + 1)).every((q) => q.sideBySide === true && q.choices.length === 3));
+  const ui = (await import('node:fs')).readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const rule = ui.match(/const spelled = \(v, more\) => .*?;\n/); const spelled = rule ? new Function(`${rule[0]} return spelled;`)() : null;
+  const said = spelled ? ['f r o g', 'b e _ t', 'c a t', 'p _ t', 'a n', 'A B C D', 'frog'].map((text) => [true, false].map((more) => Number(spelled({ kind: 'letters', text }, more))).join('')).join() : '';
+  ok('two rows of things and two words of a dictionary stand their answers in one row, and a word spelled beside its picture keeps to one line (pass QR)', !row.length && said === '10,10,01,01,01,00,00' && /spelled\(visual\.a, true\) \|\| spelled\(visual\.b, true\)/.test(ui) && /spelled\(v, false\) \? \{ \.\.\.v, whole: true \}/.test(ui), JSON.stringify({ row, said }));
+})(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

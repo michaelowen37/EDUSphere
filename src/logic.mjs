@@ -5136,7 +5136,7 @@ function LETTER_MODULES() { return [
     lesson: {
       paragraphs: ['Five letters are vowels. They are A, E, I, O and U. Most small words have one in the middle, and it is the part you can hold the longest.', 'Change the vowel, and you change the word. Hat, hot and hut start alike and end alike, and only the middle tells them apart. A vowel can say other sounds too, and those come in later lessons.'],
       keyIdea: 'The vowel in the middle makes the word. Change it, and you have a new word.',
-      example: { kind: 'letters', text: 'hat   hot   hut', caption: 'Hat, hot, hut. Only the middle letter changes.' },
+      example: { kind: 'print', text: 'hat hot hut', caption: 'Hat, hot, hut. Only the middle letter changes.' },
       script: [
         { say: 'Five letters are called vowels, and you will find one in the middle of most small words. They are the letters A, E, I, O and U.', show: { kind: 'letters', text: 'A E I O U' } },
         { say: 'The letter A says the sound at the start of apple. Hear it in the middle of cat, hat and map.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'a' }, b: { kind: 'icon', name: 'apple' } }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'map' }] } } },

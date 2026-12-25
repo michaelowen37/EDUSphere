@@ -72663,6 +72663,250 @@ export const WONDER = [
     closing: 'What looked heavy to you, and was light? What looked light, and was heavy?',
   },
   // End of pass QQ (writer WQ), Wonder questions.
+  // Pass QR (writer WL), for Small letters that look alike: the lesson turns a cup, which stays a cup, and a small b, which turns into d. This asks why letters are
+  // like that, and no answer is the right one. Each voice has a point of its own: the way a thing faces can matter even when its name
+  // stays (shoes on the wrong feet); b and d seen as a pair that look at each other; a way to make each letter that people agreed on, so
+  // a note written in one house is read in another; and a test of the claim, since o and x stay themselves in a mirror. Cares: Dad is in
+  // the kitchen, Mom beside the crayons, and Grandpa holds the mirror. Its lesson: big-and-small-more.
+  {
+    id: 'w-early-letter-turned-around',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'Turn a cup around, and it is still a cup. Turn a small b around, and it is a d. Why do you think letters are like that?',
+    options: ['People chose it', 'Letters are special', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My shoes went on the wrong feet. Still shoes, but they pinched! Technically, which way a thing faced did matter sometimes.' },
+      { voice: 'An artist says', says: 'I drew b and d face to face, like two friends talking. I think b and d are a pair, looking at each other.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother stitched her name on a towel. From the back, it was all turned around! I believe people agreed which side to read.' },
+      { voice: 'A skeptic says', says: 'I held letters up to a mirror with Grandpa. Small o stayed o, and x stayed x! I think only some letters change.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning I put my shoes on the wrong feet, just to see what would happen. My dad watched me walk across the kitchen. They were still my shoes, and they still had the same name. But they pinched my toes, and I walked like a duck. So I started to test other things. I turned my cup around, and it worked just the same. I turned my shirt around, and the pocket ended up on my back. Technically, the way a thing faced did matter sometimes, even when its name stayed put. A letter just went one step more, and it changed its name too. My dad helped me swap my shoes back before school.' },
+      { voice: 'An artist', says: 'I had a box of crayons and a big sheet of paper on the floor. I drew a small b in red, and I drew a small d in blue beside it. Their round parts almost touched in the middle. To my eyes they looked like two friends who were talking, face to face. So I gave each one a tiny smile. My mom asked me which one was which. I told her that b looked toward d, and d looked back at b. I think they are a pair, and each one is looking at the other. After that I did not mind them so much. I drew p and q next, and they looked like two friends hanging by their knees.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother stitched her name on a kitchen towel with green thread. I sat beside her and watched the needle go in and out. When she was done, I turned the towel over. Her name was there on the back too, but every letter was turned around. I asked her which side was the right one. She said that people long ago had agreed on one way to make each letter. That way a note written in one house could be read in another. I believe people agreed which side to read, and that it was a kind of gift to us. My grandmother hung the towel with its front side out, where everyone could see her name.' },
+      { voice: 'A skeptic', says: 'People told me that letters changed when they turned around. I wanted to know whether it was true of all of them. So my grandpa held a little mirror, and I held up my letter cards one by one. Small b turned into d in the mirror, just as people said. Then I held up small o, and it was still o. Small x was still x as well. I went through the whole pile, and I made two heaps on the rug. One heap was for letters that changed, and one was for letters that stayed the same. I think only some letters change, so the rule was smaller than I had been told. My grandpa said that he had never checked.' },
+    ],
+    closing: 'Find a small b in a book with a grown-up. Which way is it looking?',
+  },
+  // Pass QR (writer WL), for More letter sounds: the lesson says C and K look different and say the same sound. This asks why we have both, and no answer
+  // is the right one: no voice says where the two letters came from. Each voice has a point of its own: a pattern found on the kitchen
+  // shelf, K before i and e, which is not a reason, and which kale breaks; one sound that gets two looks; room in the world for two that
+  // do one job (two bakers on one street); and a test by ear, which could not tell them apart, so only the eyes can. Cares: Dad sorts the
+  // boxes with him, Mom taped the paper down, Grandmother walks with her, and Grandpa sits on the porch step. Its lesson: letter-sounds-more.
+  {
+    id: 'w-early-two-letters-one-sound',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'C and K look different, but they say the same sound. Why do you think we have both?',
+    options: ['To make more words', 'It just happened', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I sorted food box words. Corn had C, and kiwi had K. Technically, I found a pattern, not a reason.' },
+      { voice: 'An artist says', says: 'I painted C like a curled cat and K with kicking legs. One sound, two looks! I think both are nice to have.' },
+      { voice: 'A grandparent of faith says', says: 'Our street had two bakers with the same good bread. Grandmother visited both. I believe two can share one job.' },
+      { voice: 'A skeptic says', says: 'Eyes shut, I guessed C or K while Grandpa said words. Half were wrong! Only my eyes can tell them apart, I think.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I lined up the boxes and cans from our kitchen shelf. I was hunting for words that started with the cuh sound. We put the C words on one side of the table, and we put the K words on the other. Corn, carrot and cocoa all began with C. Kiwi and ketchup began with K. Then I looked at the second letter of each word. The K words had an i or an e next, and the C words had an a or an o. Technically, I had found a pattern, though I had not found a reason. Then my dad set down a bag of kale, and it broke my pattern. We ate the kiwi while I thought about that.' },
+      { voice: 'An artist', says: 'I had a fat brush and two pots of paint, and my mom had taped paper to the table. I painted a big C in orange. It came out soft and round, like our cat when she curled up to sleep. Then I painted a K in purple. It had a straight back and two legs that kicked out. They did not look like the same family at all. But when I said their sound out loud, it was the very same sound. I think both of them are nice to have. The sound got to wear two different looks, a soft one and a kicking one. I painted a cat and a kite to go with them.' },
+      { voice: 'A grandparent of faith', says: 'On our street there were two bakers, and their shops stood almost side by side. Both of them made the same round brown bread. I asked my grandmother why one street needed two of them. She said that she did not know how it had come to be. She said that each baker had come from a different town a long time before, and that both had stayed. Some days she bought her bread from the first shop, and some days from the second. She greeted both bakers by name. I believe there is room in the world for two who do one job. My grandmother gave me the warm end of the loaf on the walk home.' },
+      { voice: 'A skeptic', says: 'My teacher said that C and K made the same sound. I wanted to hear that for myself. So I sat on the porch step with my grandpa, and I shut my eyes. He said a word, and I guessed whether it began with C or with K. He said cat, and I guessed K. He said kite, and I guessed C. By the end I had half of them wrong, and I was only guessing. I think my ears could not tell the two letters apart at all. Only my eyes could do it, when I saw the word written down. My grandpa wrote the words on a paper bag, and then I could sort every one.' },
+    ],
+    closing: 'Say cat and kite with a grown-up. Can your ears tell which letter starts each one?',
+  },
+  // Pass QR (writer WL), for The last letter sounds: the lesson has a child feel zzz buzz with a hand on the throat. This asks whether a thing can be real
+  // when it cannot be seen, and no answer is the right one. Each voice has a point of its own: the wind is known by what it does (a
+  // paper pinwheel); a song is real because it moved her feet; some real things are only felt, said of a quiet thanks before a meal,
+  // which the next voice does not explain; and touching is one more way to check (a throat and a radio). Cares: Dad is on the back step
+  // and on the walk, Mom is cooking beside her, and Grandpa holds the radio. Its lesson: letter-sounds-last.
+  {
+    id: 'w-early-real-but-not-seen',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'Say zzz with a hand on your throat. You can feel the buzz, but you cannot see it. Can a thing be real if you cannot see it?',
+    options: ['Yes, I can feel it', 'I want to see it', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad gave me a paper pinwheel. The wind was nowhere to see, but my pinwheel spun. Technically, the wind showed in what it did.' },
+      { voice: 'An artist says', says: 'Mom hummed while she cooked. Her song had no shape I could draw, but my feet danced. I think her song was real.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother closed her eyes and said a quiet thanks. Her face went soft. I believe a real thing can be only felt.' },
+      { voice: 'A skeptic says', says: 'I felt zzz on my own throat. Then I felt Grandpa\'s radio buzz, too. I think touching is one more way to check.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad folded a pinwheel for me out of blue paper, and he pinned it to a stick. We took it out to the back step. I held it up, and nothing happened at first. Then the pinwheel began to spin, faster and faster. I looked all around for the thing that was pushing it. I could not see anything there at all. My dad said that it was the wind. I could not see the wind, but I could see the pinwheel spin and the leaves shake. Technically, I saw what the wind did, and that was how I knew it was there. I held my pinwheel up at every corner on our walk.' },
+      { voice: 'An artist', says: 'My mom hummed when she cooked our supper. She did not know that she was doing it. I sat under the kitchen table with my crayons and listened. I could not see her song anywhere in the room. It had no color, and it had no shape that I could draw. But my feet began to tap on the floor, and soon they were dancing. Something had made them move, and it was not me. I think her song was real, because it got into my feet. I tried to draw it anyway, as a long yellow line that went up and down. My mom put my yellow song on the door of the fridge.' },
+      { voice: 'A grandparent of faith', says: 'Before we ate, my grandmother closed her eyes and said a quiet thanks. I kept one eye open to watch her. I wanted to see where the thanks went. I saw nothing leave the table, and I saw nothing come back. But her face went soft, and her shoulders came down. She looked the way I felt after a long drink of water. I asked her what she had felt, and she said that she felt held. I believe some real things are only felt, and that they are no smaller for it. My grandmother passed me the bread, and I tried closing both my eyes the next night.' },
+      { voice: 'A skeptic', says: 'I said zzz with my hand on my throat, and I felt a buzz. I liked it, and I wanted to find out what else buzzed that way. So I went looking for other buzzes with my grandpa. He let me rest my hand on his little radio while it played. The radio buzzed under my fingers, and it buzzed harder when the music got loud. Then I put my hand back on my own throat and said zzz again. The two buzzes felt alike. I think touching was one more way to check, when my eyes had nothing to look at. After that we checked the washing machine, and it buzzed the most of all.' },
+    ],
+    closing: 'What can you feel but not see? Tell a grown-up one thing.',
+  },
+  // Pass QR (writer WL), for Vowel sounds: the lesson changes one vowel, and hat turns into hot and hut. This asks whether a small thing can make a big
+  // change, and no answer is the right one. Each voice has a point of its own: the smallest thing can bother the most (a pebble in a
+  // shoe); one dot of white wakes a painted bird; one kind word is never small to the one who hears it; and a test that finds it depends
+  // on which small thing it is (a sock moved, a bottom block pulled). Cares: Dad is on the walk to the park, Mom is at the kitchen table,
+  // Grandmother walks next door with her, and Grandpa builds the tower with him. Its lesson: vowel-sounds-k.
+  {
+    id: 'w-early-one-small-change',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'Hat. Hot. Hut. One little sound changes the whole word. Can a small thing make a big change?',
+    options: ['Yes, it can', 'Only sometimes', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A tiny pebble got in my shoe. I limped to the park gate beside Dad. Technically, the smallest thing bothered me most.' },
+      { voice: 'An artist says', says: 'I put one white dot in my painted bird\'s eye. It looked awake! I think one dot can wake a whole picture.' },
+      { voice: 'A grandparent of faith says', says: 'A new family moved in next door. Grandmother said one word, welcome. They smiled all day. I believe one kind word is never small.' },
+      { voice: 'A skeptic says', says: 'I moved one sock in my drawer. Nothing changed! One block under my tower made it fall. I think it depends.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I were walking to the park, and something began to poke my foot. I tried to forget about it, and I could not. I limped past the bakery and past the mailbox. By the time we got to the park gate, I was hopping. My dad sat me on a bench and took off my shoe. A pebble fell out, and it was smaller than a pea. I could hardly believe that it had been the whole trouble. Technically, the smallest thing in my shoe had bothered me the most. I put the pebble in my pocket to show my mom. After that I shook out my shoes every morning before I put them on.' },
+      { voice: 'An artist', says: 'I painted a bird on a big sheet of paper at our kitchen table. I gave it gray feathers and a round black eye. It looked flat to me, like a bird cut out of cloth. I did not know what was wrong with it. Then my mom showed me a trick with the very tip of the brush. I put one tiny dot of white in the eye of my bird. All at once it looked awake, and it seemed to look back at me. I had changed one dot, and nothing else. I think one dot can wake up a whole picture. I put white dots in the eyes of every animal that I painted that week.' },
+      { voice: 'A grandparent of faith', says: 'A new family moved into the house beside ours, and nobody on the street knew them yet. Their boxes sat on the grass all morning. My grandmother walked over with me, and she had nothing in her hands. She said one word to them, and the word was welcome. The mother put down her box and smiled. The children smiled too, and soon one of them was showing me his turtle. It had taken my grandmother one breath to say it. I believe one kind word is never a small thing to the one who hears it. That evening the new family brought us a plate of sweet rolls.' },
+      { voice: 'A skeptic', says: 'I had heard that small things could make big changes, and I wanted to test it. First I moved one sock from the front of my drawer to the back. Nothing happened at all, and nobody even noticed. Then I built a tall tower of blocks with my grandpa. I slid out one block from the very bottom. The whole tower came down across the rug. Both of them were small changes, and only one had mattered. I think it depends on which small thing it is. A bottom block sat under everything, and a sock at the back sat under nothing. My grandpa and I built the tower again, and I pulled a block from the top.' },
+    ],
+    closing: 'What is one small thing that changed your day? Tell a grown-up about it.',
+  },
+  // Pass QR (writer WL), for Take a beat away: the lesson says order matters: houseboat and boathouse are the same beats in two orders. This asks whether
+  // order matters in a day, and no answer is the right one. Each voice has a point of its own: some things only work in one order and
+  // some in any (socks will not go over shoes); a new order makes an old thing feel new (pancakes for supper); a thank you fits
+  // anywhere; and some orders are only habits, found by asking why (coat before hat). Cares: Dad helps with the shoes, Mom cooks,
+  // and Grandmother and Grandpa are beside them. Its lesson: take-a-beat-away.
+  {
+    id: 'w-early-order-of-the-day',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'A houseboat and a boathouse are not the same. Order matters in a word! Does order matter in a day, too?',
+    options: ['Yes, it matters', 'Any order is fine', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'First I tied my shoes. Then my socks would not go over them! Technically, some things only worked in one order.' },
+      { voice: 'An artist says', says: 'One night Mom made pancakes for supper. Breakfast in the dark felt like a party! I think changing the order made it new.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother said thanks before we ate and again after. Both times felt right. I believe thank you belongs anywhere in the day.' },
+      { voice: 'A skeptic says', says: 'I asked Grandpa why coats go on before hats. He had no idea! I think some orders are just habits.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning I wanted to get dressed in a new order. I put my shoes on first, and I tied them with my dad\'s help. Then I picked up my socks. I pulled and I pulled, and a sock would not go over a shoe. My dad did not say a word, but he was smiling. So I tried the other things that I did each morning. I could brush my hair before breakfast or after it, and both ways worked. I could not pour the milk before I had a bowl. Technically, some things only worked in one order, and some worked in any order. I took my shoes off, and I started again with the socks.' },
+      { voice: 'An artist', says: 'One night my mom looked into the cupboard and laughed. She said that we were having breakfast for supper. She made pancakes while the window was dark, and I set out the syrup. I had eaten pancakes many times in the morning. That night they tasted like a party, and I ate them in my pajamas. Nothing about the pancakes had changed, and only their place in the day was new. I think a new order can make an old thing feel new. I asked if we could have supper for breakfast next. My mom said that soup at sunrise did not sound as good, and we both laughed.' },
+      { voice: 'A grandparent of faith', says: 'At my grandmother\'s table we said thank you before we ate. Then, when the plates were empty, she said thank you one more time. I asked her why we did not just say it once. She said that the first one was for the hope of the meal. The second one was for the meal itself, now that we were full. I thought about which one should come first, and I could not choose. Both of them felt right in their own place. I believe a thank you fits anywhere in a day, at the start or at the end. My grandmother let me say the second one by myself that night.' },
+      { voice: 'A skeptic', says: 'Every winter morning my grandpa put on his coat, and then he put on his hat. He did it the same way each time. I asked him why the coat had to come first. He stopped with one arm in a sleeve, and he said that he did not know. So we tried it the other way around. He put his hat on first, and then his coat, and he was just as warm. Washing my hands before I ate was different, because that order had a reason. I think some orders are only habits, and some are there to help. I liked to ask which kind each one was. My grandpa wore his hat first all that week.' },
+    ],
+    closing: 'What do you do first each morning? Could it come last? Ask a grown-up.',
+  },
+  // Pass QR (writer WL), for Trace h, k, m, r, w and z: the lesson makes each new letter from an old one with one change. This asks whether anything is all
+  // new, and no answer is the right one. Each voice has a point of its own: a new truck is old parts in a new order, and he wonders
+  // what the parts are made of; new is how a thing feels the first time (green from blue and yellow); each person is new, even with a
+  // chin from somebody else; and he could only mix old things, though maybe somebody else could do more. Cares: Dad turns the screws
+  // and the boy only holds the cup, Mom gives her the plate, and Grandpa sits at the table with him. Its lesson: trace-small-tall.
+  {
+    id: 'w-early-new-from-old',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'Small h is small n with a tall line. A new letter came from an old one! Is anything all new, or is it made from old things?',
+    options: ['Made from old things', 'Some things are all new', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I opened my broken toy truck. Inside were wheels and rods, like my old one. Technically, the new truck had old parts.' },
+      { voice: 'An artist says', says: 'I stirred blue paint into yellow. Green came, and I had never made it before! I think new is how the first time feels.' },
+      { voice: 'A grandparent of faith says', says: 'My baby cousin had Grandmother\'s chin. But her laugh was nobody else\'s. I believe each person is new, even with old parts.' },
+      { voice: 'A skeptic says', says: 'I drew an animal nobody had seen. It had duck feet and bird wings! I think I can only mix old things.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'The wheel came off my new toy truck, and my dad said that we could look inside. He turned the little screws with his screwdriver, and he kept them in a cup on the shelf. Inside the truck I found two rods, four wheels and a spring. I had seen every one of those before. My old truck had the same wheels on the same kind of rod. Only the shape of the red shell on top was different. Technically, my new truck was made of old parts in a new order. I wondered what the parts themselves were made of. My dad put the wheel back on, and the truck rolled just as well as before.' },
+      { voice: 'An artist', says: 'I had a pot of blue paint and a pot of yellow, and my mom gave me a clean plate. I put a spoon of each one on the plate. Then I stirred them together with my brush. Green came creeping out of the middle. I knew that green was an old color, since grass had always been green. But I had never made it with my own hands before. It felt as new to me as a present. I think new is how a thing feels the first time, even when it is old to everyone else. I painted a whole field with my green. My mom said that it was the greenest field she had seen.' },
+      { voice: 'A grandparent of faith', says: 'My aunt brought her new baby to our house, and everyone leaned over the blanket. My grandmother looked for a long time. She said that the baby had her own chin and my aunt\'s dark hair. I looked for the old parts too, and I found my own ears. Then the baby laughed for the first time that day. It was a funny, hiccupping laugh, and nobody in our family laughed that way. My grandmother said that the laugh was the baby\'s own. I believe each person is new, even with a chin and ears from somebody else. My grandmother let me hold the baby\'s foot.' },
+      { voice: 'A skeptic', says: 'I wanted to draw an animal that nobody had ever seen. I sat at the table beside my grandpa, and I thought hard. First I gave it the feet of a duck. Then I gave it the wings of a bird and the long neck of a giraffe. I held it up, and my grandpa asked what the new parts were. I looked at it again, and I could not find one. Every part had come from an animal that I knew. I think I only knew how to mix old things in a new way. Maybe somebody else could think of a part that was all new. I named my animal a duckaffe, and I hung it by my bed.' },
+    ],
+    closing: 'Look at one new thing with a grown-up. What old things is it made from?',
+  },
+  // Pass QR (writer WL), for Four sounds in a word: the lesson reads words nobody says aloud, stop and frog among them. This asks who is talking when a child
+  // reads a sign, and no answer is the right one. Each voice has a point of its own: a mark can talk for the one who left it (paper
+  // arrows in a finding game); each sign has a voice of its own, in the look of its letters; love can wait on paper (a letter kept in a
+  // tin); and a sign only tells what was true when somebody put it up (an open sign on a locked door). Cares: Dad keeps the time in the
+  // yard, Mom walks to the market with her, and Grandpa walks to the shop with him. Its lesson: four-sound-words.
+  {
+    id: 'w-early-who-talks-on-a-sign',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'A sign has words on it, and nobody is standing there. Who do you think is talking when you read a sign?',
+    options: ['The one who wrote it', 'The sign itself', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I hid and left paper arrows for my sister. She found me! Technically, my arrows talked for me while I hid.' },
+      { voice: 'An artist says', says: 'The bakery sign had fat, curly letters. The stop sign had hard, straight ones. I think each sign has a voice of its own.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kept a letter from her own mother. She read it aloud. I believe paper can keep love for a long time.' },
+      { voice: 'A skeptic says', says: 'A shop sign said open. Grandpa and I pulled, and the door was locked! I think a sign tells what was true before.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My sister and I played a finding game in our yard, and my dad kept the time. I cut five arrows out of paper. I laid them on the grass, one after another, and then I hid behind the shed. I did not make a sound. My sister followed the first arrow to the second, and the second to the third. She found me before my dad had counted to twenty. I had told her where to go, and I had not been there to say it. Technically, my arrows talked for me when I was not there. A sign seemed to work the same way for whoever had made it. Next it was my turn to follow her arrows.' },
+      { voice: 'An artist', says: 'On the walk to the market with my mom, I liked to look at the signs. I could not read many of the words yet. I looked at the shapes of the letters, and those said plenty. The bakery sign had fat, curly letters the color of butter. It seemed to speak in a soft, sweet voice. The stop sign had hard, straight letters, white on red. It seemed to speak in a short, loud voice. I think each sign has a voice of its own, and somebody chose that voice with care. At home I made a sign for my door. I gave it wobbly green letters, so that it would sound friendly.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept one letter in a tin box on her shelf. Her own mother had written it to her from far away. The paper was soft at the folds, and the ink had turned brown. One rainy afternoon she took it out and read it to me. Her voice changed while she read, and it grew slower and warmer. It was almost as if another person were in the room with us. I asked her who was talking, and she said that it was her mother. I believe love can wait on paper for a very long time. My grandmother folded the letter along its old lines, and she let me close the tin.' },
+      { voice: 'A skeptic', says: 'My grandpa and I walked to the little shop on the corner for bread. A sign in the window said open, and my grandpa read it out loud. He pulled on the door, and the door did not move. The shop was dark inside, and it was locked. I looked at the sign again, and it still said open. Somebody had hung it there in the morning, and then had gone home without turning it. I think a sign only tells what was true when somebody put it up. It could not look around and change its mind. We came back after lunch, and that time the sign and the door agreed.' },
+    ],
+    closing: 'Find a sign on a walk with a grown-up. Who do you think put it there?',
+  },
+  // Pass QR (writer WL), for Change a letter: the lesson ends on a game of turns, changing one letter of cat. This asks whether a game is still fun if
+  // nobody wins, and no answer is the right one. Each voice has a point of its own: with no winner they played against their own
+  // number (catches of a big soft ball); the fun was the surprise of what two made by turns; finishing side by side is its own kind of
+  // winning; and he tried it, liked it, and missed winning, so he likes both kinds. Cares: Dad is in the yard, Mom hangs the picture,
+  // and Grandpa runs beside him. Its lesson: change-a-letter.
+  {
+    id: 'w-early-game-with-no-winner',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'Two friends take turns changing one letter. Cat, hat, bat! Nobody wins. Is a game still fun if nobody wins?',
+    options: ['Yes, still fun', 'I like to win', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I bounced a big ball back and forth. We counted twelve catches, then tried for more. Technically, we played against our number.' },
+      { voice: 'An artist says', says: 'My sister drew a line, and then I drew a line. It turned into a dragon bus! I think the fun was the surprise.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother and I put in the last puzzle piece together. We both cheered! I believe finishing side by side is a kind of winning.' },
+      { voice: 'A skeptic says', says: 'Grandpa and I raced with no finish line. It was fun, but I missed winning! I think I like both kinds of games.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I had a big soft ball, and we stood in the yard and bounced it back and forth. Nobody was on the other team. We counted each catch out loud. The first time we got to four, and then I dropped it. The next time we got to nine. By the end of the afternoon our best count was twelve catches in a row. Nobody had won, and still I wanted to keep going. I wanted to see whether we could get to thirteen. Technically, we were playing against our own number. It gave us something to beat, and nobody had to lose. We got to fifteen on the day my mom joined in.' },
+      { voice: 'An artist', says: 'My sister and I had one big sheet of paper and one pencil. She drew a line, and then she passed the pencil to me. I drew a line that touched hers, and I passed it back. Neither of us said what we were making. Her lines looked like wheels, and my lines looked like wings. When the paper was full, we had a dragon that was also a bus. Nobody had won, and nobody had planned it. I think the fun was the surprise, since neither of us could have drawn it alone. We colored our dragon bus in together. My mom hung it in the hall, where we could both see it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept a puzzle on a tray by the window, and we worked on it after supper. It had a picture of a harbor with many small boats. Some evenings we fitted only three or four pieces. Neither of us was trying to beat the other one. When one puzzle piece was left, she held it out to me. I put my hand on hers, and we pressed it in together. We both cheered, and she clapped her hands. I believe that finishing side by side is its own kind of winning. Nobody had to lose for us to feel glad. My grandmother slid the tray under her bed, so we could look at it again.' },
+      { voice: 'A skeptic', says: 'My cousin told me that games with no winner were the best kind. I wanted to try that for myself. So my grandpa and I tried a race with no finish line. We ran side by side across the field until we were out of breath. It was fun to run, and nobody felt bad at the end. But I kept looking for a line to cross, and there was none. I missed the moment of winning, and I told my grandpa so. He said that it was fine to like that moment. I think I like both kinds of games, on different days. The next day we raced to the gate, and he let me count us down.' },
+    ],
+    closing: 'What game do you like that nobody wins? Play it with a grown-up.',
+  },
+  // Pass QR (writer WL), for The parts of a book: the lesson names the author, who writes the words, and the illustrator, who makes the pictures. This asks
+  // which tells more of the story, and no answer is the right one. Each voice has a point of its own: each told him things the other
+  // did not (the words covered, then the pictures); pictures left room for her to help tell it; a story lives in the telling, with no
+  // book at all; and the two can say different things, so he checks both (a very good dog with a sock). Cares: Dad reads at bedtime,
+  // Mom looks at the book with her, Grandmother tells from her chair, and Grandpa reads on the sofa. Its lesson: parts-of-a-book.
+  {
+    id: 'w-early-words-or-pictures',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'An author writes the words. An illustrator makes the pictures. Which do you think tells more of the story?',
+    options: ['The words', 'The pictures', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad covered the words, and I told the story from the pictures. Then we swapped. Technically, each one told things the other did not.' },
+      { voice: 'An artist says', says: 'My best book had pictures and no words. I told it a new way each night. I think pictures let me help tell it.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother told stories in the dark, holding no book. I saw them in my head. I believe a story lives in the telling.' },
+      { voice: 'A skeptic says', says: 'The words said the dog was good. The picture showed him taking a sock! I think I have to check both.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I tried a test with my bear book at bedtime. First he covered the words with his hand, and I told the story from the pictures. I could see the bear, the rain and a red boat. I could not tell what the bear wanted, or why he was out in the rain. Then we swapped, and my dad read the words while I shut my eyes. Now I knew that the bear was looking for his lost hat. But I could not see how small the boat was. Technically, each one told me things that the other one did not. We read it a third time with both.' },
+      { voice: 'An artist', says: 'My best book had a picture on every page and no words at all. It was about a girl who followed a red kite across a town. My mom and I looked at it every night for a week. On the first night I said that the girl was chasing the kite. On the next night I said that the kite was leading her to a party. The pictures let me choose, and they never told me that I was wrong. I think pictures left room for me to help tell the story. A page of words had already made up its mind. I told my mom a new ending on the last night, and she liked it best.' },
+      { voice: 'A grandparent of faith', says: 'When the lights were out, my grandmother told me stories from her chair. She had no book in her hands, and there was nothing for me to look at. She told me about a goat that crossed a river on a windy day. I could see the goat as clearly as I could see my own hands by day. I could see the gray water and the far bank. Nobody had written those words down, and nobody had drawn that goat. I believe a story lives in the telling, and in the one who listens. Words on a page and pictures were two good ways to keep it. My grandmother told that story again whenever I asked.' },
+      { voice: 'A skeptic', says: 'My brother had a book about a dog, and I looked at it on the sofa beside my grandpa. He read the words out loud to me. The words said that the dog was a very good dog all day long. But the picture showed the dog running off with a sock in his mouth. On the next page the words said that he sat still. The picture showed him digging a hole in the garden. I asked my grandpa which one was telling the truth. He said that the book was having fun with us. I think I had to check both, since each could say a different thing. I looked hard at the pictures in every book after that.' },
+    ],
+    closing: 'Open a book with a grown-up. Cover the words. What do the pictures tell you?',
+  },
+  // End of pass QR (writer WL), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

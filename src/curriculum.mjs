@@ -1333,6 +1333,12 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.8B', text: 'Demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows.', moduleIds: ['light-and-shadows'] },
       { framework: 'TEKS', code: 'K.10A', text: 'Describe and classify rocks by the observable properties of size, shape, color, and texture.', moduleIds: ['kinds-of-rocks'] },
       { framework: 'TEKS', code: 'K.11', text: 'Observe and generate examples of practical uses for rocks, soil, and water.', moduleIds: ['rocks-soil-and-water'] },
+      // Pass QR (engineer S5): the four codes only the elective On the farm taught, each read in 19 TAC 112.2 (Adopted 2021) and taught in part,
+      // as each lesson's citation says.
+      { framework: 'TEKS', code: 'K.13A', text: 'Identify the structures of plants, including roots, stems, leaves, flowers, and fruits.', moduleIds: ['find-the-plant-parts'] },
+      { framework: 'TEKS', code: 'K.13B', text: 'Identify the different structures that animals have that allow them to interact with their environment such as seeing, hearing, moving, and grasping objects.', moduleIds: ['what-is-that-part-for'] },
+      { framework: 'TEKS', code: 'K.13C', text: 'Identify and record the changes from seed, seedling, plant, flower, and fruit in a simple plant life cycle.', moduleIds: ['a-plant-diary'] },
+      { framework: 'TEKS', code: 'K.13D', text: 'Identify ways that young plants resemble the parent plant.', moduleIds: ['a-plant-diary'] },
       { framework: 'CCSS', code: 'NGSS 2-PS1-1', text: 'Plan and conduct an investigation to describe and classify different kinds of materials by their observable properties.', moduleIds: ['sort-by-looks'] },
       { framework: 'CCSS', code: 'NGSS 3-PS2-3', text: 'Ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other.', moduleIds: ['magnets-k'] },
       { framework: 'CCSS', code: 'NGSS 1-PS4-2', text: 'Make observations to construct an evidence-based account that objects can be seen only when illuminated.', moduleIds: ['light-and-shadows'] },

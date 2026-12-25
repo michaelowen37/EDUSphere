@@ -11777,6 +11777,113 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with NGSS K-ESS3-2 in part (ask questions to obtain information about the purpose of weather forecasting to prepare for, and respond to, severe weather; this lesson teaches what a forecast is for, which question it answers and what to do in each kind of severe weather, and leaves out the child asking questions of their own). Safety advice from the National Weather Service, on lightning, tornadoes, floods, heat and winter storms.'],
     generators: ['sk-cast-read', 'sk-cast-pack', 'sk-cast-act', 'sk-cast-ask', 'sk-cast-safe'],
   },
+  {
+    id: 'find-the-plant-parts',
+    order: 16,
+    title: 'Find the parts of a plant',
+    tagline: 'A root, a stem, a leaf, a flower and a fruit, on any plant',
+    requires: ['what-plants-need'],
+    lesson: {
+      // Pass QR (engineer S5): TEKS K.13A, which only the elective On the farm taught. What a plant needs says what the roots and leaves take in.
+      // This one tells each part by one mark a child can look for on any plant, so a trunk is a stem and a bean pod is a fruit.
+      paragraphs: ['Most plants have the same five parts, even when they look nothing alike. The roots grow down in the soil and hold the plant there. The stem is the part that the leaves and the flowers grow from.', 'Leaves are flat and thin, and they catch the light. A flower has petals. When the flower is done, a fruit grows in its place, and the fruit has the seeds inside.', 'Look for the mark and not the shape. The trunk of an apple tree is hard and brown, but the leaves grow from it, so it is a stem. A pumpkin\'s stem lies on the ground. A bean pod is not sweet at all, and it is still a fruit, because the seeds are inside.', 'A plant does not have every part all the time. A young tomato plant has no flowers yet. Later the flowers open, and later still there is fruit.'],
+      keyIdea: 'Roots are down in the soil, leaves grow from the stem, a flower has petals, and a fruit has the seeds inside. That is true on every plant with those parts.',
+      example: { kind: 'bio', show: 'part.tomato.stem+part.apple.stem', caption: 'A thin green stem and a thick brown trunk are the same part. The leaves grow from both.' },
+      script: [
+        { say: 'Rosalind looks at a tomato plant with her grandpa. In this drawing the ground is cut open, so she can see the whole plant, even the part that hides in the soil.', show: { kind: 'bio', show: 'whole.tomato' } },
+        { say: 'These are the roots of the tomato plant. They grow down in the soil, and they hold on so the wind cannot blow the plant away.', show: { kind: 'bio', show: 'part.tomato.root' } },
+        { say: 'This part of the tomato plant is the stem. The leaves and the flowers all grow from it.', show: { kind: 'bio', show: 'part.tomato.stem' } },
+        { say: 'Here are the leaves of the tomato plant. A leaf is flat and thin, and it catches the light.', show: { kind: 'bio', show: 'part.tomato.leaf' } },
+        { say: 'The tomato plant has yellow flowers. A flower has petals, and bees come to it for food. When the flower is done, a fruit grows in its place.', show: { kind: 'bio', show: 'part.tomato.flower' } },
+        { say: 'And this is the fruit of the tomato plant! What makes it a fruit? The seeds are inside. Look at the tomato that a grown-up cut open.', show: { kind: 'bio', show: 'part.tomato.fruit+cut.tomato' } },
+        { say: 'Which picture shows the stem of the apple tree? It is hard and brown, and people call it the trunk. But the leaves grow from it, so the trunk is a stem.', show: { kind: 'bio', show: 'part.apple.stem' } },
+        { say: 'A pumpkin plant has a stem too. It lies down on the ground like a long green rope, and big, wide leaves grow from it.', show: { kind: 'bio', show: 'part.pumpkin.stem' } },
+        { say: 'Leaves come in many shapes. A pumpkin leaf is wide and round, a bean plant has small leaves in threes, and a sunflower has leaves like hearts. They are all flat and thin.', show: { kind: 'bio', show: 'part.pumpkin.leaf+part.bean.leaf+part.sunflower.leaf' } },
+        { say: 'Here is a surprise. The pod on a bean plant is a fruit! It is not sweet, and it is not round. But the seeds are inside, so it is a fruit.', show: { kind: 'bio', show: 'part.bean.fruit+cut.bean' } },
+        { say: 'A carrot is a surprise too. It is fat and orange, and we can eat it. Is the part in color a fruit? No, it has no seeds inside. It is a root, down in the soil.', show: { kind: 'bio', show: 'part.carrot.root' } },
+        { say: 'Look at the part in color on the pumpkin plant. Which picture shows the same part on the sunflower? This one, because both are flowers, and both have petals.', show: { kind: 'bio', show: 'part.pumpkin.flower+part.sunflower.flower' } },
+        { say: 'Listen to the riddle. When you pull up a weed, I come out last, with soil all over me. Which part am I? The roots of the bean plant!', show: { kind: 'bio', show: 'part.bean.root' } },
+        { say: 'One plant can look different on different days. Which tomato plant has no flowers and no fruit yet? The first one, with only leaves. Which tomato plant has flowers but no fruit yet? The one with yellow petals.', show: { kind: 'bio', show: 'at.tomato.plant+at.tomato.flower' } },
+        { say: 'Which tomato plant has fruit but no flowers? The first one! Its flowers are gone, and tomatoes grew in their place. Which tomato plant has flowers and fruit? The other one has both at the same time.', show: { kind: 'bio', show: 'at.tomato.fruit+whole.tomato' } },
+        { say: 'Now you try, with your grown-up. Find a plant outside or in a pot, even one much smaller than this sunflower, and point to its stem and its leaves. Where are the roots? Look with your eyes, and never put a plant you find in your mouth.', show: { kind: 'bio', show: 'whole.sunflower' } },
+      ],
+      pictures: [{ serial: 'P363', step: 0, alt: 'A girl and her grandfather kneeling beside a tomato plant in a garden bed, looking at it closely' }],
+    },
+    sources: ['Aligned with Texas TEKS Science, Kindergarten, 19 TAC 112.2 (Adopted 2021), K.13A in part (identify the structures of plants, including roots, stems, leaves, flowers, and fruits; this lesson teaches all five on six plants, in drawings, and leaves out identifying them on a real plant, which its last line asks for with a grown-up).'],
+    generators: ['sk-parts-find', 'sk-parts-same', 'sk-parts-riddle', 'sk-parts-has', 'sk-parts-yesno'],
+  },
+  {
+    id: 'what-is-that-part-for',
+    order: 17,
+    title: 'What is that part for?',
+    tagline: 'Animals see, hear, move and grab with very different parts',
+    requires: ['living-or-not'],
+    lesson: {
+      // Pass QR (engineer S5): TEKS K.13B, which only the elective On the farm taught. The idea is that one job can be done by parts that look nothing
+      // alike, a trunk, a claw and a sticky tongue, so a child asks what a part does and not what it looks like.
+      paragraphs: ['An animal\'s body has parts, and each part does a job. Eyes are for seeing, and ears are for hearing. Legs, wings and tails are for moving. Other parts are for grabbing something and holding on to it, so it does not get away.', 'Different animals can do the same job with very different parts. An elephant grabs with its trunk, a crab with its claws, an owl with its feet and a frog with its sticky tongue. You grab with your hands.', 'Some parts are hard to spot. A frog\'s ear is a flat circle behind its eye. An owl has ears too, and feathers cover them.', 'Where a part sits can help an animal. A rabbit\'s eyes are on the sides of its head, so it can see almost all the way around. A crab\'s eyes stand up on stalks.'],
+      keyIdea: 'Animals see, hear, move and grab with different parts. To find out what a part is for, ask what the animal does with it.',
+      example: { kind: 'bio', show: 'ring.elephant.trunk+ring.crab.claw+ring.frog.tongue', caption: 'A trunk, a claw and a tongue look nothing alike, and all three are for grabbing.' },
+      script: [
+        { say: 'Lorenzo picks up his toy with his hands. How does an elephant pick up a branch? It has no hands! He wants to find out.', show: { kind: 'bio', show: 'one.elephant' } },
+        { say: 'Which part does the elephant use to pick up a branch? Its trunk! A trunk is a long nose, and it is strong enough to grab and hold.', show: { kind: 'bio', show: 'ring.elephant.trunk' } },
+        { say: 'A body has parts for four jobs. Look at the monkey. Its eyes are for seeing, its ear is for hearing, and its hand is for grabbing. It has hands a lot like yours.', show: { kind: 'bio', show: 'ring.monkey.eye+ring.monkey.ear+ring.monkey.hand' } },
+        { say: 'The fourth job is moving. A rabbit hops on its strong back legs, a duck swims with its wide, flat feet, and a fish swims with its tail and no legs at all.', show: { kind: 'bio', show: 'ring.rabbit.legs+ring.duck.feet+ring.fish.tail' } },
+        { say: 'Look at the owl. What is this part for? Moving! The owl pushes the air down with its wing, and it flies.', show: { kind: 'bio', show: 'ring.owl.wing' } },
+        { say: 'Now look for parts that grab. The crab has two claws, and they open and shut to hold its food.', show: { kind: 'bio', show: 'ring.crab.claw' } },
+        { say: 'An owl grabs with its feet. It can hold on to a branch for hours, even while it sleeps.', show: { kind: 'bio', show: 'ring.owl.feet' } },
+        { say: 'And a frog grabs with its tongue! The tongue is long and sticky. It flips out fast to catch a bug.', show: { kind: 'bio', show: 'ring.frog.tongue' } },
+        { say: 'Look at the ring around the elephant\'s trunk. Which part does the same job? The crab\'s claw! They look nothing alike, but both are for grabbing. The fish\'s tail is for swimming.', show: { kind: 'bio', show: 'ring.elephant.trunk+ring.crab.claw+ring.fish.tail' } },
+        { say: 'Ears can look very different too. The rabbit has long ears that stand up, and the elephant has a big, flat ear on each side. Both are for hearing.', show: { kind: 'bio', show: 'ring.rabbit.ear+ring.elephant.ear' } },
+        { say: 'Where is the frog\'s ear? It is this flat circle behind its eye. Is this part for hearing? Yes! The frog hears with it.', show: { kind: 'bio', show: 'ring.frog.ear' } },
+        { say: 'You cannot see an owl\'s ears at all. They are hidden under its feathers, but the owl can still hear a tiny mouse.', show: { kind: 'bio', show: 'one.owl' } },
+        { say: 'Now look at where the eyes are. The rabbit\'s eye is on the side of its head, so it can see almost all the way around. The crab\'s eyes are up on stalks.', show: { kind: 'bio', show: 'ring.rabbit.eye+ring.crab.eye' } },
+        { say: 'Some animals move in a funny way. A crab walks sideways on its legs, and a frog jumps far with its long back legs.', show: { kind: 'bio', show: 'ring.crab.legs+ring.frog.legs' } },
+        { say: 'This duck has two parts for moving. It swims with its feet, and it flies with its wing. Is its bill for moving? No, the duck picks up food with it.', show: { kind: 'bio', show: 'ring.duck.feet+ring.duck.wing+ring.duck.bill' } },
+        { say: 'Now you try, with your grown-up. Sit down on the floor, and pick up a sock with your toes, the way an owl grabs with its feet. Then tell which part you use to see, and which part you use to hear.', show: { kind: 'bio', show: 'ring.owl.feet' } },
+      ],
+      pictures: [{ serial: 'P364', step: 0, alt: 'A boy at a park bench holding a toy block in his hands and looking at a picture of an elephant holding a branch with its trunk' }],
+    },
+    sources: ['Aligned with Texas TEKS Science, Kindergarten, 19 TAC 112.2 (Adopted 2021), K.13B in part (identify the different structures that animals have that allow them to interact with their environment such as seeing, hearing, moving, and grasping objects; this lesson teaches parts for all four on eight animals, in drawings, and leaves out identifying them on a real animal).'],
+    generators: ['sk-body-use', 'sk-body-job', 'sk-body-for', 'sk-body-who', 'sk-body-yesno'],
+  },
+  {
+    id: 'a-plant-diary',
+    order: 18,
+    title: 'A plant\'s life, page by page',
+    tagline: 'Seed, seedling, plant, flower, fruit, and then new seeds of the same kind',
+    requires: ['find-the-plant-parts'],
+    lesson: {
+      // Pass QR (engineer S5): TEKS K.13C and K.13D, which only the elective On the farm taught. Pre-K 4 put a sunflower's seed and sprout in order.
+      // This one reads a diary of a whole plant's life, five pages long, finds what changed from page to page, and says why a seed never
+      // grows into another kind of plant: a young plant has its parent's kind of leaves.
+      paragraphs: ['A plant diary has one page for each big change. First there is a seed in the soil. Next a seedling comes up, which you may call a sprout. The seedling grows new leaves and turns into a plant, the flowers open, and last of all the fruit grows.', 'The fruit has new seeds inside, so the story can start over. A seed grows into the same kind of plant it came from, even when a bird drops it far away in another garden.', 'The parent is the plant that made the seed. A young plant looks a lot like its parent, because it grows the same kind of leaves. A young corn plant has long, thin leaves, and a young pine tree has needles.', 'A young plant is different from its parent too. It is shorter, it has fewer leaves, and it has no flowers or fruit yet. A seedling\'s first two leaves are plain, and the leaves that look like the parent\'s come next.'],
+      keyIdea: 'Seed, seedling, plant, flower, fruit. The fruit holds new seeds, and each seed grows into the same kind of plant as its parent.',
+      example: { kind: 'bio', show: 'at.pumpkin.seed+at.pumpkin.seedling+at.pumpkin.plant+at.pumpkin.flower+at.pumpkin.fruit', caption: 'One pumpkin plant\'s life, from the seed to the fruit.' },
+      script: [
+        { say: 'Isidro and his grandma plant a pumpkin seed. He wants to remember everything that happens to it, so he draws a plant diary. Here is page one, the seed down in the soil.', show: { kind: 'bio', show: 'at.pumpkin.seed' } },
+        { say: 'Look, something changed! The seed opened, a root went down, and a seedling came up. You may call it a sprout. A scientist calls it a seedling.', show: { kind: 'bio', show: 'at.pumpkin.seed+at.pumpkin.seedling' } },
+        { say: 'What changed from the first page to the second? New leaves grew, and the seedling got a longer stem. Now it is a plant with big, wide leaves.', show: { kind: 'bio', show: 'at.pumpkin.seedling+at.pumpkin.plant' } },
+        { say: 'Many days go by, and Isidro draws again. The flowers opened! The plant still has its leaves, and now it has petals too.', show: { kind: 'bio', show: 'at.pumpkin.plant+at.pumpkin.flower' } },
+        { say: 'On the last page, the flower is gone. Fruit grew where the flower was, and it is a big orange pumpkin.', show: { kind: 'bio', show: 'at.pumpkin.flower+at.pumpkin.fruit' } },
+        { say: 'Here is the whole diary. Seed, seedling, plant, flower, fruit. Every pumpkin plant goes in that order, and so do tomato plants and bean plants.', show: { kind: 'bio', show: 'at.pumpkin.seed+at.pumpkin.seedling+at.pumpkin.plant+at.pumpkin.flower+at.pumpkin.fruit' } },
+        { say: 'Oh no, a page fell out of the bean diary! Which page is missing? The seedling comes before it, and the flowers come after it. So it is the plant with leaves and no flowers.', show: { kind: 'bio', show: 'at.bean.seedling+gap+at.bean.flower' } },
+        { say: 'And what is inside the fruit? New seeds! When we plant the seeds from this pumpkin, the whole story starts over.', show: { kind: 'bio', show: 'cut.pumpkin' } },
+        { say: 'Listen. A bird drops a tomato seed in the pumpkin patch. What will grow from that seed? A tomato plant! A seed grows into the kind of plant it came from, no matter where it lands.', show: { kind: 'bio', show: 'cut.tomato+whole.tomato' } },
+        { say: 'So an apple seed grows into an apple tree, and a bean seed grows into a bean plant.', show: { kind: 'bio', show: 'whole.apple+whole.bean' } },
+        { say: 'The plant that made the seed is called the parent. This is a young corn plant beside its parent, a big corn plant. Both have long, thin leaves.', show: { kind: 'bio', show: 'young.corn+old.corn' } },
+        { say: 'This parent is a pine tree, and its leaves are thin, sharp needles. Which young plant came from it? The young pine tree, because it has needles too.', show: { kind: 'bio', show: 'old.pine+young.pine' } },
+        { say: 'Here is a young plant with leaves like stars. Which plant is its parent? The big maple tree. Look at the kind of leaves, and never at the size.', show: { kind: 'bio', show: 'young.maple+old.maple' } },
+        { say: 'Could the young plant come from the big plant? No! The young sunflower has leaves like hearts, and the big bean plant has leaves in threes.', show: { kind: 'bio', show: 'young.sunflower+old.bean' } },
+        { say: 'Do the two plants have different kinds of leaves? No, both have leaves like hearts. But the young sunflower is shorter, and it has no flower yet.', show: { kind: 'bio', show: 'young.sunflower+old.sunflower' } },
+        { say: 'A young bean plant is small, and its leaves come in threes already. One day it will have flowers and bean pods, just like its parent.', show: { kind: 'bio', show: 'young.bean+old.bean' } },
+        { say: 'Now you try, with your grown-up. Put a dry bean in a wet paper towel, inside a clear cup, and look at it every day. Draw a new page each time something changes, from the seed to the seedling. That bean is for planting, not for eating.', show: { kind: 'bio', show: 'at.bean.seed+at.bean.seedling' } },
+      ],
+      pictures: [{ serial: 'P365', step: 0, alt: 'A boy and his grandmother at an outdoor table, the boy drawing a seed on a blank page beside a small pot of soil' }, { serial: 'P366', step: 11, alt: 'A small young pine tree growing beside a tall pine tree in a sunny woods' }],
+    },
+    sources: ['Aligned with Texas TEKS Science, Kindergarten, 19 TAC 112.2 (Adopted 2021), K.13C in part (identify and record the changes from seed, seedling, plant, flower, and fruit in a simple plant life cycle; this lesson teaches all five in order and how a diary records them, and leaves out the child recording them, which its last line asks for with a grown-up) and K.13D in part (identify ways that young plants resemble the parent plant; this lesson teaches it by their leaves, in drawings of five kinds of plant, and leaves out identifying it on real plants).'],
+    generators: ['sk-diary-gap', 'sk-diary-change', 'sk-diary-seed', 'sk-diary-young', 'sk-diary-yesno'],
+  },
 ]; }
 
 function GRADE1_SCIENCE_MODULES() { return [
@@ -51902,6 +52009,146 @@ Object.assign(GENERATORS, {
   'p3-grow-into': (rng) => oo4Into(rng), 'p3-grow-from': (rng) => oo4From(rng), 'p3-grow-who': (rng) => oo4Who(rng), 'p3-grow-told': (rng) => oo4Told(rng), 'p3-grow-yesno': (rng) => oo4YesNo3(rng),
   'p4-life-next': (rng) => oo4Beside(rng, false), 'p4-life-before': (rng) => oo4Beside(rng, true), 'p4-life-first': (rng) => oo4First(rng), 'p4-life-young': (rng) => oo4Young(rng), 'p4-life-yesno': (rng) => oo4YesNo4(rng),
 });
+
+// ---- Three new science lessons (pass QR, engineer S5): Find the parts of a plant, What is that part for? and A plant's life, page by page.
+// In plain terms: they teach TEKS K.13A to K.13D, which only the elective On the farm taught. Every picture they show is a token of one kind,
+// bio, read here (qrs5Read) and drawn by QRS5Bio in src/ui.jsx: part.tomato.root is a tomato plant with its roots in color and the rest gray,
+// ring.owl.wing an owl with a ring around its wing, at.bean.flower the page of a bean plant's diary where its flowers open, young.pine a
+// young pine tree and old.pine its parent. A line may set up to five side by side (bio:part.tomato.root+part.apple.root). Every answer and
+// every reason after a wrong tap is worked out from the tables below, never written for one question.
+export const QRS5_STEPS = ['seed', 'seedling', 'plant', 'flower', 'fruit'];
+export const QRS5_PLANTS = { tomato: ['tomato plant', ['root', 'stem', 'leaf', 'flower', 'fruit']], pumpkin: ['pumpkin plant', ['root', 'stem', 'leaf', 'flower', 'fruit']], bean: ['bean plant', ['root', 'stem', 'leaf', 'flower', 'fruit']], apple: ['apple tree', ['root', 'stem', 'leaf', 'fruit']], sunflower: ['sunflower', ['root', 'stem', 'leaf', 'flower']], carrot: ['carrot plant', ['root', 'leaf']] };
+const QRS5_DIARY = ['tomato', 'pumpkin', 'bean']; const QRS5_CUT = { tomato: 'a tomato cut open', pumpkin: 'a pumpkin cut open', bean: 'a bean pod opened', apple: 'an apple cut open' };
+// Five kinds of plant told by their leaves, for a young one and its parent.
+export const QRS5_KIN = { corn: ['corn plant', 'long, thin leaves'], pine: ['pine tree', 'needles'], maple: ['maple tree', 'leaves like stars'], bean: ['bean plant', 'leaves in threes'], sunflower: ['sunflower', 'leaves like hearts'] };
+// Eight animals and what each of their parts is for: the job (see, hear, move or grab), what the animal uses it to do, the same said of the
+// animal, what the part is called, and what it is for in one word. also names a job the part could fairly be said to do as well (a monkey
+// climbs with its hands, and an owl walks on its feet), which no question calls wrong.
+export const QRS5_BODY = {
+  elephant: { trunk: ['grab', 'pick up a branch', 'picks up a branch', 'trunk', 'grabbing'], ear: ['hear', 'hear', 'hears', 'ear', 'hearing'], eye: ['see', 'see', 'sees', 'eye', 'seeing'], legs: ['move', 'walk', 'walks', 'legs', 'walking'] },
+  owl: { feet: ['grab', 'hold on to a branch', 'holds on to a branch', 'feet', 'grabbing', 'move'], wing: ['move', 'fly', 'flies', 'wing', 'flying'], eye: ['see', 'see', 'sees', 'eyes', 'seeing'] },
+  rabbit: { ear: ['hear', 'hear', 'hears', 'ears', 'hearing'], eye: ['see', 'see', 'sees', 'eye', 'seeing'], legs: ['move', 'hop', 'hops', 'back legs', 'hopping'] },
+  crab: { claw: ['grab', 'hold its food', 'holds its food', 'claw', 'grabbing'], eye: ['see', 'see', 'sees', 'eyes', 'seeing'], legs: ['move', 'walk', 'walks', 'legs', 'walking'] },
+  fish: { tail: ['move', 'swim', 'swims', 'tail', 'swimming'], eye: ['see', 'see', 'sees', 'eye', 'seeing'] },
+  monkey: { hand: ['grab', 'hold a banana', 'holds a banana', 'hand', 'grabbing', 'move'], ear: ['hear', 'hear', 'hears', 'ear', 'hearing'], eye: ['see', 'see', 'sees', 'eyes', 'seeing'] },
+  frog: { tongue: ['grab', 'catch a bug', 'catches a bug', 'tongue', 'grabbing'], ear: ['hear', 'hear', 'hears', 'ear', 'hearing'], eye: ['see', 'see', 'sees', 'eye', 'seeing'], legs: ['move', 'jump', 'jumps', 'back legs', 'jumping'] },
+  duck: { bill: ['grab', 'pick up food', 'picks up food', 'bill', 'grabbing'], feet: ['move', 'swim', 'swims', 'feet', 'swimming'], wing: ['move', 'fly', 'flies', 'wing', 'flying'], eye: ['see', 'see', 'sees', 'eye', 'seeing'] } };
+const qrs5Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// What a token says, as plain facts, or null for one the screen does not draw.
+export const qrs5Read = (tok) => { const [kind, t, x, ...rest] = String(tok).split('.'); if (rest.length) return null; if (kind === 'gap') return t === undefined ? { kind } : null;
+  const one = { whole: QRS5_PLANTS, cut: QRS5_CUT, young: QRS5_KIN, old: QRS5_KIN, one: QRS5_BODY }[kind]; if (one) return x === undefined && t && qrs5Has(one, t) ? { kind, t } : null;
+  if (kind === 'part') return qrs5Has(QRS5_PLANTS, t || '') && QRS5_PLANTS[t][1].includes(x) ? { kind, t, x } : null;
+  if (kind === 'at') return QRS5_DIARY.includes(t) && QRS5_STEPS.includes(x) ? { kind, t, x } : null;
+  if (kind === 'ring') return qrs5Has(QRS5_BODY, t || '') && x && qrs5Has(QRS5_BODY[t], x) ? { kind, t, x } : null; return null; };
+// A choice or a picture's token when every box of it is one the screen draws, one to five boxes, or null.
+export const qrs5Of = (c) => { const m = /^bio:([a-z.]+(?:\+[a-z.]+){0,4})$/.exec(String(c)); return m && m[1].split('+').every(qrs5Read) ? m[1] : null; };
+// One box said as the lessons say it (describeChoice, and a screen reader).
+const QRS5_PART = { root: 'the roots', stem: 'the stem', leaf: 'the leaves', flower: 'the flower', fruit: 'the fruit' };
+export const qrs5Name = (tok) => { const f = qrs5Read(tok); if (!f) return null; const { kind, t, x } = f;
+  if (kind === 'gap') return 'an empty page'; if (kind === 'cut') return QRS5_CUT[t]; if (kind === 'one') return `the ${t}`; if (kind === 'ring') return `the ${t} with a ring around its ${QRS5_BODY[t][x][3]}`;
+  if (kind === 'young') return `a young ${QRS5_KIN[t][0]}`; if (kind === 'old') return `a grown ${QRS5_KIN[t][0]}`; if (kind === 'whole') return `the whole ${QRS5_PLANTS[t][0]}`; if (kind === 'part') return `the ${QRS5_PLANTS[t][0]} with ${QRS5_PART[x]} in color`;
+  return { seed: `a ${t} seed in the soil`, seedling: `a ${t} seedling`, plant: `a ${t} plant with leaves`, flower: `a ${t} plant with flowers`, fruit: `a ${t} plant with fruit` }[x]; };
+export const qrs5Said = (c) => { const tok = qrs5Of(c); if (!tok) return null; const xs = tok.split('+').map(qrs5Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a box by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+export const qrs5Heard = (tok) => { const { kind, t, x } = qrs5Read(tok); if (kind === 'gap') return ['missing']; if (kind === 'one') return [t]; if (kind === 'ring') return [t, { eye: 'eyes?', ear: 'ears?', wing: 'wings?', claw: 'claws?', hand: 'hands?', legs: 'legs' }[x] || x]; if (kind === 'cut') return [`${t}s?`, 'seeds?'];
+  if (kind === 'young') return ['young', t]; if (kind === 'old') return [t]; if (kind === 'whole') return [t]; if (kind === 'part') return [t, { root: 'roots?', stem: 'stem', leaf: 'leaves|leaf', flower: 'flowers?', fruit: 'fruit' }[x]]; return [{ flower: 'flowers?', plant: 'plant|leaves' }[x] || x]; };
+export const qrs5Tokens = (v) => { const s = v && typeof v.show === 'string' ? qrs5Of(`bio:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// What the banks share: a token as a choice, some of a list, and one question made from its parts, its wrong choices each with the name and
+// the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qrs5T = (t) => `bio:${t}`; const qrs5Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qrs5Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qrs5Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: o.about,
+  explain: o.explain, visual: o.show ? { kind: 'bio', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// Find the parts of a plant. The one mark that tells each part on any plant (a trunk is a stem, since the leaves grow from it, and a pod is a
+// fruit, since it has the seeds), and the same mark said as a rule.
+export const QRS5_MARK = { root: 'is down in the soil', stem: 'has leaves growing from it', leaf: 'is flat and thin', flower: 'has petals', fruit: 'has seeds inside' };
+const QRS5_RULE = { root: 'the roots grow down in the soil', stem: 'leaves grow from the stem', leaf: 'the leaves are flat and thin', flower: 'a flower has petals', fruit: 'a fruit has seeds inside' };
+const QRS5_FOUND = { root: 'The roots grow down in the soil, and they hold the plant there.', stem: 'The leaves and the flowers all grow from the stem.', leaf: 'The leaves are flat and thin, and they catch the light.', flower: 'The flower has petals, and a fruit grows from it later.', fruit: 'The fruit has the seeds inside.' };
+const qrs5Parts = (t) => QRS5_PLANTS[t][1]; const qrs5Full = Object.keys(QRS5_PLANTS).filter((t) => qrs5Parts(t).length > 3);
+// Which picture shows the stem of the apple tree? One plant three times, a different part in color each time.
+function qrs5Find(rng) { const t = pick(rng, qrs5Full); const p = pick(rng, qrs5Parts(t)); const foils = qrs5Some(rng, qrs5Parts(t).filter((x) => x !== p), 2);
+  return qrs5Ask(rng, { prompt: `Which picture shows ${QRS5_PART[p]} of the ${QRS5_PLANTS[t][0]}?`, answer: qrs5T(`part.${t}.${p}`), about: [`qrs5 part ${t} ${p}`], explain: p === 'stem' && t === 'apple' ? 'The trunk is the stem of the tree. The leaves and the apples all grow from it.' : QRS5_FOUND[p], wrong: foils.map((x) => [qrs5T(`part.${t}.${x}`), 'This part', `${QRS5_MARK[x]}, and ${QRS5_RULE[p]}.`]) }); }
+// Which picture shows the same part on another plant? A part is told by its mark and not by its looks.
+function qrs5Same(rng) { const p = pick(rng, Object.keys(QRS5_MARK)); const [a, b] = (() => { const to = pick(rng, qrs5Full.filter((t) => qrs5Parts(t).includes(p))); return [pick(rng, Object.keys(QRS5_PLANTS).filter((t) => t !== to && qrs5Parts(t).includes(p))), to]; })(); const foils = qrs5Some(rng, qrs5Parts(b).filter((x) => x !== p), 2);
+  return qrs5Ask(rng, { story: `Look at the part in color on the ${QRS5_PLANTS[a][0]}.`, prompt: `Which picture shows the same part on the ${QRS5_PLANTS[b][0]}?`, show: `part.${a}.${p}`, answer: qrs5T(`part.${b}.${p}`), about: [`qrs5 part ${b} ${p}`, `qrs5 part ${a} ${p}`], explain: `Both parts are ${{ root: 'roots', stem: 'stems', leaf: 'leaves', flower: 'flowers', fruit: 'fruits' }[p]}. ${QRS5_FOUND[p]}`,
+    wrong: foils.map((x) => [qrs5T(`part.${b}.${x}`), 'This part', `${QRS5_MARK[x]}, and the part up above ${QRS5_MARK[p]}.`]) }); }
+// Which part am I? A riddle in the part's own words, and three parts of one plant.
+export const QRS5_RIDDLES = { root: ['I am under the ground, and I hold on so the wind cannot blow the plant away.', 'When you pull up a weed, I come out last, with soil all over me.'], stem: ['I hold the leaves and the flowers, and they all grow from me.', 'On a tree I am hard and brown, and people call me the trunk.'], leaf: ['I am flat and thin, and I catch the light.', 'I grow from the stem, and I am green and as thin as paper.'], flower: ['I have petals, and bees come to me for food.', 'I open first, and a fruit grows in my place later.'], fruit: ['Look inside me, and you will find the seeds.', 'I grow where a flower was, and I keep the seeds safe.'] };
+function qrs5Riddle(rng) { const t = pick(rng, QRS5_DIARY); const p = pick(rng, Object.keys(QRS5_RIDDLES)); const foils = qrs5Some(rng, qrs5Parts(t).filter((x) => x !== p), 2);
+  return qrs5Ask(rng, { story: `Listen to the riddle. ${pick(rng, QRS5_RIDDLES[p])}`, prompt: 'Which part am I?', answer: qrs5T(`part.${t}.${p}`), about: [`qrs5 part ${t} ${p}`], explain: QRS5_FOUND[p], wrong: foils.map((x) => [qrs5T(`part.${t}.${x}`), 'This part', `${QRS5_MARK[x]}, but the riddle's part ${QRS5_MARK[p]}.`]) }); }
+// Which plant has flowers but no fruit yet? One plant at three times, read for two parts at once.
+const QRS5_HAS = { plant: ['no flowers and no fruit yet', false, false], flower: ['flowers but no fruit yet', true, false], fruit: ['fruit but no flowers', false, true], both: ['flowers and fruit', true, true] };
+function qrs5HasBank(rng) { const t = pick(rng, QRS5_DIARY); const [a, ...foils] = qrs5Some(rng, Object.keys(QRS5_HAS), 3); const [say, fl, fr] = QRS5_HAS[a]; const tok = (k) => qrs5T(k === 'both' ? `whole.${t}` : `at.${t}.${k}`);
+  return qrs5Ask(rng, { prompt: `Which ${t} plant has ${say}?`, answer: tok(a), about: [`qrs5 has ${t} ${a}`], explain: { plant: 'This plant has roots, a stem and leaves. Its flowers will come later.', flower: 'Its flowers are open, and the fruit will grow later.', fruit: 'Its flowers are gone, and fruit grew in their place.', both: 'It has flowers and fruit at the same time.' }[a],
+    wrong: foils.map((k) => [tok(k), 'This plant', QRS5_HAS[k][1] !== fl ? (fl ? 'has no flowers on it.' : 'has flowers on it.') : fr ? 'has no fruit on it.' : 'has fruit on it already.']) }); }
+// Is the part in color a stem? Each picture and each part is Yes half the time.
+const QRS5_A = { root: 'a root', stem: 'a stem', leaf: 'a leaf', flower: 'a flower', fruit: 'a fruit' };
+function qrs5PartYes(rng) { const t = pick(rng, Object.keys(QRS5_PLANTS)); const p = pick(rng, qrs5Parts(t)); const yes = rng() < 0.5; const asked = yes ? p : pick(rng, Object.keys(QRS5_A).filter((x) => x !== p));
+  return qrs5Ask(rng, { story: `Look at the ${QRS5_PLANTS[t][0]}.`, prompt: `Is the part in color ${QRS5_A[asked]}?`, show: `part.${t}.${p}`, yes, about: [`qrs5 part ${t} ${p}`], explain: `${yes ? 'Yes' : 'No'}. This part ${QRS5_MARK[p]}, so it is ${QRS5_A[p]}.`, why: `would mean it is ${yes ? 'not ' : ''}${QRS5_A[asked]}, but it ${QRS5_MARK[p]}.` }); }
+
+// What is that part for? Four jobs, and the words for them.
+const QRS5_JOBS = { see: ['Seeing', 'seeing', 'eyes'], hear: ['Hearing', 'hearing', 'ears'], move: ['Moving', 'moving', 'legs, wings and tails'], grab: ['Grabbing', 'grabbing', 'hands, claws and trunks'] };
+const QRS5_RINGS = Object.keys(QRS5_BODY).flatMap((a) => Object.keys(QRS5_BODY[a]).map((p) => [a, p])); const qrs5B = ([a, p]) => QRS5_BODY[a][p]; const qrs5Many = (n) => /(?:s|feet)$/.test(n); const qrs5Ring = ([a, p]) => qrs5T(`ring.${a}.${p}`);
+// Which part does the frog use to catch a bug? One animal, a ring around a different part each time (the fish shows two parts, so it is left out).
+function qrs5Use(rng) { const r = pick(rng, QRS5_RINGS.filter((x) => Object.keys(QRS5_BODY[x[0]]).length > 2)); const [, does, says, name] = qrs5B(r); const foils = qrs5Some(rng, QRS5_RINGS.filter((x) => x[0] === r[0] && x !== r), 2);
+  return qrs5Ask(rng, { prompt: `Which part does the ${r[0]} use to ${does}?`, answer: qrs5Ring(r), about: [`qrs5 body ${r.join(' ')}`], explain: `The ${r[0]} ${says} with its ${name}.`, wrong: foils.map((x) => { const n = qrs5B(x)[3]; return [qrs5Ring(x), qrs5Many(n) ? 'These' : 'This', `${qrs5Many(n) ? 'are' : 'is'} its ${n}, and the ${r[0]} uses ${qrs5Many(n) ? 'them' : 'it'} for ${qrs5B(x)[4]}.`]; }) }); }
+// Which part does the same job? A trunk and a claw look nothing alike, and both grab.
+function qrs5Job(rng) { const job = pick(rng, ['grab', 'grab', 'hear', 'move']); const own = QRS5_RINGS.filter((x) => qrs5B(x)[0] === job); const r = pick(rng, own); const a = pick(rng, own.filter((x) => x[0] !== r[0])); const [f1, f2] = (() => { const pool = shuffle(rng, QRS5_RINGS.filter((x) => qrs5B(x)[0] !== job && qrs5B(x)[5] !== job && qrs5B(x)[0] !== qrs5B(r)[5] && x[0] !== r[0] && x[0] !== a[0])); const one = pool[0]; return [one, pool.find((x) => x[0] !== one[0] && qrs5B(x)[0] !== qrs5B(one)[0])]; })();
+  const who = (x) => `the ${x[0]}'s ${qrs5B(x)[3]}`; return qrs5Ask(rng, { story: `Look at the ring around ${who(r)}.`, prompt: 'Which part does the same job?', show: `ring.${r.join('.')}`, answer: qrs5Ring(a), about: [`qrs5 body ${r.join(' ')}`, `qrs5 body ${a.join(' ')}`], explain: `Both parts are for ${QRS5_JOBS[job][1]}. The ${a[0]} ${qrs5B(a)[2]} with its ${qrs5B(a)[3]}.`,
+    wrong: [f1, f2].map((x) => [qrs5Ring(x), qrs5Cap(who(x)), `${qrs5Many(qrs5B(x)[3]) ? 'are' : 'is'} for ${qrs5B(x)[4]}, and the part up above is for ${QRS5_JOBS[job][1]}.`]) }); }
+// What is this part for? The job said in one word.
+function qrs5For(rng) { const r = pick(rng, QRS5_RINGS); const [job, , says, name, , also] = qrs5B(r); const foils = qrs5Some(rng, Object.keys(QRS5_JOBS).filter((j) => j !== job && j !== also), 2);
+  return qrs5Ask(rng, { story: `Look at the ${r[0]}.`, prompt: 'What is this part for?', show: `ring.${r.join('.')}`, answer: QRS5_JOBS[job][0], about: [`qrs5 body ${r.join(' ')}`], explain: `${QRS5_JOBS[job][0]}. The ${r[0]} ${says} with its ${name}.`, wrong: foils.map((j) => [QRS5_JOBS[j][0], QRS5_JOBS[j][0], `is a job for ${QRS5_JOBS[j][2]}, and the ring is around its ${name}.`]) }); }
+// Which animal grabs with its tongue? How each animal does each job, and the questions, each with the animals that would be fair answers too
+// left out (an owl has claws on its feet, and a duck hears under its feathers).
+export const QRS5_HOW = {
+  elephant: { grab: 'grabs with its trunk', move: 'walks on four thick legs', hear: 'has big, flat ears' }, owl: { grab: 'grabs with its feet', move: 'flies with its wings', see: 'has eyes on the front of its face' }, rabbit: { grab: 'picks up food with its mouth', move: 'hops on its back legs', hear: 'has long ears that stand up', see: 'has eyes on the sides of its head' },
+  crab: { grab: 'grabs with its claws', move: 'walks on eight legs', see: 'has eyes up on stalks' }, fish: { grab: 'picks up food with its mouth', move: 'swims with its tail' }, monkey: { grab: 'grabs with its hands', move: 'runs and climbs', hear: 'has round ears on its head', see: 'has eyes on the front of its face' }, frog: { grab: 'grabs with its tongue', move: 'jumps with its back legs' }, duck: { grab: 'picks up food with its bill', move: 'swims with its feet' } };
+export const QRS5_WHO = [
+  ['Which animal grabs with its tongue?', 'frog', 'grab', ['elephant', 'owl', 'crab', 'monkey', 'duck'], 'The frog flips out its sticky tongue and catches a bug.'], ['Which animal hears with the flat circle behind its eye?', 'frog', 'hear', ['elephant', 'rabbit', 'monkey'], 'The flat circle is the frog\'s ear.'],
+  ['Which animal grabs with two claws?', 'crab', 'grab', ['elephant', 'fish', 'monkey', 'duck', 'frog'], 'The crab opens and shuts its claws to hold its food.'], ['Which animal has eyes up on stalks?', 'crab', 'see', ['owl', 'rabbit', 'monkey'], 'The crab\'s eyes stand up high on two stalks.'], ['Which animal walks sideways?', 'crab', 'move', ['elephant', 'rabbit', 'owl', 'duck'], 'The crab walks sideways on its legs.'],
+  ['Which animal grabs with its feet?', 'owl', 'grab', ['elephant', 'crab', 'fish', 'duck', 'frog'], 'The owl holds on to a branch with its feet.'], ['Which animal has ears hidden under its feathers?', 'owl', 'hear', ['elephant', 'rabbit', 'monkey'], 'The owl has ears, and feathers cover them.'],
+  ['Which animal grabs with a long nose?', 'elephant', 'grab', ['owl', 'crab', 'monkey', 'frog', 'duck'], 'An elephant\'s trunk is a long nose, and it can pick things up.'], ['Which animal grabs with hands a lot like yours?', 'monkey', 'grab', ['elephant', 'crab', 'fish', 'duck', 'owl'], 'The monkey has hands with fingers, just as you do.'],
+  ['Which animal swims with no legs at all?', 'fish', 'move', ['frog', 'duck', 'crab'], 'The fish has a tail and no legs, and it swims.'], ['Which animal swims with wide, flat feet?', 'duck', 'move', ['fish', 'owl', 'rabbit', 'elephant'], 'The duck\'s wide, flat feet push the water back.'], ['Which animal can see almost all the way around?', 'rabbit', 'see', ['owl', 'monkey'], 'A rabbit\'s eyes are on the sides of its head, so it can see almost all the way around.']];
+function qrs5Who(rng) { const a = pick(rng, [...new Set(QRS5_WHO.map((r) => r[1]))]); const [prompt, , job, others, explain] = pick(rng, QRS5_WHO.filter((r) => r[1] === a)); const foils = qrs5Some(rng, others, 2);
+  return qrs5Ask(rng, { prompt, answer: qrs5T(`one.${a}`), about: [`qrs5 who ${a} ${job}`], explain, wrong: foils.map((x) => [qrs5T(`one.${x}`), `The ${x}`, `${QRS5_HOW[x][job]}.`]) }); }
+// Is this part for hearing? Each part is Yes half the time.
+function qrs5BodyYes(rng) { const r = pick(rng, QRS5_RINGS); const [job, , says, name, , also] = qrs5B(r); const yes = rng() < 0.5; const asked = yes ? job : pick(rng, Object.keys(QRS5_JOBS).filter((j) => j !== job && j !== also)); const word = QRS5_JOBS[asked][1]; const many = qrs5Many(name);
+  return qrs5Ask(rng, { story: `Look at the ${r[0]}.`, prompt: `Is this part for ${word}?`, show: `ring.${r.join('.')}`, yes, about: [`qrs5 body ${r.join(' ')}`], explain: `${yes ? 'Yes' : 'No'}. The ${r[0]} ${says} with its ${name}.`, why: `would mean it is ${yes ? 'not ' : ''}for ${word}, but the ${r[0]} ${says} with ${many ? 'them' : 'it'}.` }); }
+
+// A plant's life, page by page. Which page is missing? Three pages of a diary with one gone, and the three pages of that life not shown, so
+// no page can be ruled out by seeing it: only the order tells.
+const QRS5_PAGE = { seed: 'the seed', seedling: 'the seedling', plant: 'the plant with leaves', flower: 'the flowers', fruit: 'the fruit' };
+const QRS5_TURN = { seed: 'It all starts with a seed in the soil.', seedling: 'The seedling comes up from the seed, and later it grows more leaves.', plant: 'The seedling grows into a plant with leaves, before the flowers open.', flower: 'The flowers open on the plant, before the fruit grows.', fruit: 'The fruit grows last, after the flowers.' };
+export const qrs5GapWhy = (w, shown, gap) => { const at = (s) => QRS5_STEPS.indexOf(s); const lo = at(shown[0]); const hi = at(shown[1]); const g = at(gap); const x = at(w); return x > hi && (g < hi || x === g) ? `comes later, after ${QRS5_PAGE[shown[1]]}.` : x < lo && (g > lo || x === g) ? `comes earlier, before ${QRS5_PAGE[shown[0]]}.` : x > g ? 'comes too late, and another page goes before it.' : 'comes too early, and another page goes after it.'; };
+function qrs5Gap3(rng) { const t = pick(rng, QRS5_DIARY); const s = randInt(rng, 0, 2); const g = randInt(rng, 0, 2); const three = QRS5_STEPS.slice(s, s + 3); const gap = three[g]; const shown = three.filter((x) => x !== gap); const tok = (x) => `at.${t}.${x}`;
+  return qrs5Ask(rng, { story: `Look at this ${t} diary. One page fell out.`, prompt: 'Which page is missing?', show: three.map((x) => (x === gap ? 'gap' : tok(x))).join('+'), answer: qrs5T(tok(gap)), about: [`qrs5 gap ${t} ${gap}`], explain: QRS5_TURN[gap], wrong: QRS5_STEPS.filter((x) => !three.includes(x)).map((x) => [qrs5T(tok(x)), 'This page', qrs5GapWhy(x, shown, gap)]) }); }
+// What changed? Two pages, one right after the other.
+export const QRS5_CHANGES = ['A seedling came up', 'New leaves grew', 'The flowers opened', 'Fruit grew'];
+const QRS5_CHANGED = ['The seed opened, a root went down, and a seedling came up.', 'The seedling grew new leaves and a longer stem.', 'The plant has the same leaves, and now it has flowers too.', 'The flowers are gone, and fruit grew in their place.'];
+const qrs5ChangeWhy = (i, j) => (j === 0 ? `happened before, because the ${i === 1 ? 'seedling' : 'plant'} is up on the first page.` : j === 1 ? 'would show more leaves on the second page, and the leaves are the same.' : j === 2 ? (i === 3 ? 'happened before, because the flowers are on the first page.' : 'would show petals on the second page, and there are none.') : 'would show fruit on the second page, and there is none.');
+function qrs5Change(rng) { const t = pick(rng, QRS5_DIARY); const i = randInt(rng, 0, 3); const foils = qrs5Some(rng, [0, 1, 2, 3].filter((j) => j !== i && !(i === 0 && j === 1)), 2);
+  return qrs5Ask(rng, { story: `These two pages come from a ${t} diary.`, prompt: 'What changed from the first page to the second?', show: `at.${t}.${QRS5_STEPS[i]}+at.${t}.${QRS5_STEPS[i + 1]}`, answer: QRS5_CHANGES[i], about: [`qrs5 change ${t} ${i}`], explain: `${QRS5_CHANGES[i]}. ${QRS5_CHANGED[i]}`, wrong: foils.map((j) => [QRS5_CHANGES[j], 'This', qrs5ChangeWhy(i, j)]) }); }
+// What will grow from that seed? The kind of plant the seed came from, never the plants it lands beside.
+const QRS5_PATCH = { tomato: ['a tomato seed', 'the tomato patch'], pumpkin: ['a pumpkin seed', 'the pumpkin patch'], bean: ['a bean seed', 'the bean patch'], apple: ['an apple seed', 'the apple trees'] };
+function qrs5Seed(rng) { const [k, q, z] = qrs5Some(rng, Object.keys(QRS5_PATCH), 3); const [seed] = QRS5_PATCH[k]; const [, near] = QRS5_PATCH[q]; const by = k === 'apple' || q === 'apple' ? 'near' : 'in';
+  return qrs5Ask(rng, { story: rng() < 0.5 ? `Listen. A bird drops ${seed} ${by} ${near}.` : `Listen. Isidro plants ${seed} beside ${near}.`, prompt: 'What will grow from that seed?', answer: qrs5T(`whole.${k}`), about: [`qrs5 seed ${k}`], explain: `A seed grows into the kind of plant it came from, no matter where it lands.`,
+    wrong: [[qrs5T(`whole.${q}`), `The ${QRS5_PLANTS[q][0]}`, 'grows close by, but that seed did not come from one.'], [qrs5T(`whole.${z}`), `The ${QRS5_PLANTS[z][0]}`, `grows from ${QRS5_PATCH[z][0]}, and that seed was a different kind.`]] }); }
+// Which young plant came from this parent, and which plant is this young one's parent? Told by the leaves, never by the size.
+function qrs5Match(rng) { const [k, ...foils] = qrs5Some(rng, Object.keys(QRS5_KIN), 3); const down = rng() < 0.5; const [from, to] = down ? ['old', 'young'] : ['young', 'old']; const L = (x) => QRS5_KIN[x][1];
+  return qrs5Ask(rng, { story: down ? 'This is the parent plant.' : 'This is a young plant.', prompt: down ? 'Which young plant came from it?' : 'Which plant is its parent?', show: `${from}.${k}`, answer: qrs5T(`${to}.${k}`), about: [`qrs5 kin ${k}`], explain: `Both plants have ${L(k)}. The young one is just smaller.`, wrong: foils.map((x) => [qrs5T(`${to}.${x}`), 'This plant', `has ${L(x)}, and the plant up above has ${L(k)}.`]) }); }
+// Could this young plant come from this big one? Do they have different kinds of leaves? The same picture is Yes to one and No to the other.
+function qrs5KinYes(rng) { const [x, z] = qrs5Some(rng, Object.keys(QRS5_KIN), 2); const same = rng() < 0.5; const y = same ? x : z; const L = (k) => QRS5_KIN[k][1]; const first = rng() < 0.5; const yes = first === same;
+  return qrs5Ask(rng, { story: 'Here is a young plant beside a big plant.', prompt: first ? 'Could the young plant come from the big plant?' : 'Do the two plants have different kinds of leaves?', show: `young.${x}+old.${y}`, yes, about: [`qrs5 kin ${x}`, `qrs5 kin ${y}`], explain: `${yes ? 'Yes' : 'No'}. ${same ? `Both plants have ${L(x)}.` : `The young plant has ${L(x)}, and the big plant has ${L(y)}.`}`,
+    why: first ? (same ? `would mean the two plants are different kinds, but both have ${L(x)}.` : `would mean it came from the big one, but the big one has ${L(y)}.`) : same ? `would mean the leaves are different, but both have ${L(x)}.` : `would mean the leaves are the same kind, but only the big plant has ${L(y)}.` }); }
+Object.assign(GENERATORS, {
+  'sk-parts-find': (rng) => qrs5Find(rng), 'sk-parts-same': (rng) => qrs5Same(rng), 'sk-parts-riddle': (rng) => qrs5Riddle(rng), 'sk-parts-has': (rng) => qrs5HasBank(rng), 'sk-parts-yesno': (rng) => qrs5PartYes(rng),
+  'sk-body-use': (rng) => qrs5Use(rng), 'sk-body-job': (rng) => qrs5Job(rng), 'sk-body-for': (rng) => qrs5For(rng), 'sk-body-who': (rng) => qrs5Who(rng), 'sk-body-yesno': (rng) => qrs5BodyYes(rng),
+  'sk-diary-gap': (rng) => qrs5Gap3(rng), 'sk-diary-change': (rng) => qrs5Change(rng), 'sk-diary-seed': (rng) => qrs5Seed(rng), 'sk-diary-young': (rng) => qrs5Match(rng), 'sk-diary-yesno': (rng) => qrs5KinYes(rng),
+});
+
 // ---- Caring for plants and animals, and what living things need (pass OO, engineer EA5: Care for a living thing, pre-K 3, and What living
 // things need, pre-K 4; TEA's 2027 recommendations, VI.C.3; the lead's brief, engineer EA5's words). In plain terms: a dog, a cat, a rabbit
 // and a potted plant that live with people and need their help, each drawn with what it has and what it lacks (a full or an empty bowl, wet
@@ -64475,6 +64722,8 @@ export function describeChoice(choice, q = null) {
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
+  // A plant with a part in color, a page of a plant diary, or an animal with a ring around a part (pass QR, engineer S5), as its lesson says it.
+  const bioSaid = qrs5Said(raw); if (bioSaid) return bioSaid;
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;

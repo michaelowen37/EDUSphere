@@ -7707,7 +7707,7 @@ const PREK_DERIVE = {
   //    and an own property of Object is no mark. Plants: the old grid rule and the old letter rule, each caught. Since pass NM's round three a
   //    print choice's noun is its question's (one noun for a question's print choices, so none names the answer), held by the print-name
   //    check, so print choices are read there and not here.
-  const NINE = ['r-tap-letter', 'r-after', 'r-before', 'r-first-letter', 'rs-word-starts', 'rs-letter-for-sound', 'r-match-small', 'r-match-big', 's9-pair-letter'];
+  const NINE = ['r-tap-letter', 'r-after', 'r-before', 'rs-word-starts', 'rs-letter-for-sound', 's9-pair-letter'];   // six since pass QR: r-match-small and r-match-big retired, and r-first-letter asks among the word's own three letters
   const fours = (g) => gen(g, 40).filter((x) => x && (x.choices || []).length === 4 && x.choices.every((c) => /^[A-Za-z]$/.test(String(c))));
   // Since pass NL every small letters lesson's tap offers a letter in both sizes, Almost the same's and More small letters' as Small letters'.
   const gridOk = taps.every((x) => L.lettersInBothSizes(x.choices)) && ['p4-kpuy-tap', 'p4-eirt-tap'].every((g) => gen(g, 200).every((x) => L.lettersInBothSizes(x.choices))) && NINE.every((g) => fours(g).length > 0 && fours(g).every((x) => !L.lettersInBothSizes(x.choices)));
@@ -7719,7 +7719,7 @@ const PREK_DERIVE = {
   const oldRule = (c, x) => { const raw = String(c).replace(/#\d+$/, ''); const cs = x.choices.map(String); return /^[A-Za-z]$/.test(raw) && cs.some((d) => /^[a-z]$/.test(d)) && cs.some((d) => /^[A-Z]$/.test(d)) ? (raw === raw.toUpperCase() ? 'big ' : 'small ') + raw : L.describeChoice(c, x); };
   const descChanged = []; const oldReached = new Set();
   for (const g of olderBanks) for (const x of gen(g, 40)) { if (!x || !Array.isArray(x.choices)) continue; for (const c of x.choices) { if (/^print:/.test(String(c))) continue; if (L.describeChoice(c, x) !== L.describeChoice(c)) descChanged.push(g + ' ' + c); if (oldRule(c, x) !== L.describeChoice(c)) oldReached.add(g); } }
-  ok('the two-by-two grid reads lettersInBothSizes, true for Small letters\' tap (and since pass NL Almost the same\'s and More small letters\') and for none of the nine older banks of four single letters, the screen code uses it and draws three marks at 48, and a screen reader hears every older bank\'s choices alike with the question or without it, a print choice aside, named by its question since pass NM (' + olderBanks.length + ' banks at seeds 1 to 40; the old grid rule and the old letter rule, which reached ' + oldReached.size + ' older banks, planted, caught)',
+  ok('the two-by-two grid reads lettersInBothSizes, true for Small letters\' tap (and since pass NL Almost the same\'s and More small letters\') and for none of the ' + NINE.length + ' older banks of four single letters, the screen code uses it and draws three marks at 48, and a screen reader hears every older bank\'s choices alike with the question or without it, a print choice aside, named by its question since pass NM (' + olderBanks.length + ' banks at seeds 1 to 40; the old grid rule and the old letter rule, which reached ' + oldReached.size + ' older banks, planted, caught)',
     gridOk && gridPlant && pinned && descChanged.length === 0 && oldReached.size >= 6 && ['rw-first', 'rw-last', 'p4-wyn-first'].every((g) => oldReached.has(g)) && L.describeChoice('constructor') === 'constructor' && L.describeChoice('toString') === 'toString', descChanged.slice(0, 4).join(' | '));
 })(); }
 // Round two's screen read of pass NK's second wave: End marks' sentences drawn on one line, the tap's two sizes side by side, the start bank's
@@ -11178,10 +11178,10 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'r-tap-letter' && q.answer !== q.prompt.match(/letter ([A-Z])/)[1]) problems.push('tap-letter answer mismatch');
     if (genId === 'r-after' && q.answer !== AZ[AZ.indexOf(q.prompt.match(/after ([A-Z])/)[1]) + 1]) problems.push('after is not the next letter');
     if (genId === 'r-before' && q.answer !== AZ[AZ.indexOf(q.prompt.match(/before ([A-Z])/)[1]) - 1]) problems.push('before is not the previous letter');
-    if (genId === 'r-first-letter' && q.answer !== q.story.match(/word ([A-Z]+)/)[1][0]) problems.push('first letter wrong');
-    if (genId === 'r-count-letters' && Number(q.answer) !== q.story.match(/word ([A-Z]+)/)[1].length) problems.push('letter count wrong');
-    if (genId === 'r-match-small' && q.answer !== q.story.match(/big ([A-Z])/)[1].toLowerCase()) problems.push('small letter mismatch');
-    if (genId === 'r-match-big' && q.answer !== q.story.match(/small ([a-z])/)[1].toUpperCase()) problems.push('big letter mismatch');
+    // Since pass QR (engineer L1) the first or last letter and the count are read off the word shown, which the words never say; the
+    // two big and small lessons' banks, and the skipped letter, are judged whole in the block qr1t below.
+    if (genId === 'r-first-letter' && q.answer !== (/first/.test(q.prompt) ? q.visual.text[0] : q.visual.text.slice(-1))) problems.push('first or last letter wrong');
+    if (genId === 'r-count-letters' && Number(q.answer) !== q.visual.text.length) problems.push('letter count wrong');
     // Independent re-derivation for the kindergarten number-sense questions, from the words alone
     const words = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
     const firstWord = (t) => words[(t || '').trim().split(/\s+/)[0].toLowerCase()];
@@ -12690,7 +12690,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // with the reason the one answer is the lesson, or wait by name for their course's review (EARMARKS A31). Both lists only fall.
 { await (async () => { const inCourse = new Set(L.COURSES.flatMap((c) => c.modules.flatMap((m) => (L.MODULES.find((x) => x.id === m.id) || { generators: [] }).generators)));
   const SAME_KEPT = { 'p3-help-grownup': 'Very First Steps\' one answer for every hard moment is the lesson: get a grown-up' };
-  const SAME_WAITING = ['s1-living-needs', 'gc-same-mean', 's3-what-stops-it', 's6-remove-a-link', 's9-closer-relative', 's11-steady-speed', 's12-single-day', 's12-where-elements', 'c3-vote-winner', 'ml1-why-differ', 'r-count-letters'];
+  const SAME_WAITING = ['s1-living-needs', 'gc-same-mean', 's3-what-stops-it', 's6-remove-a-link', 's9-closer-relative', 's11-steady-speed', 's12-single-day', 's12-where-elements', 'c3-vote-winner', 'ml1-why-differ'];   // r-count-letters off since pass QR: its words now have two to five letters
   const placed = []; const leaning = []; const same = []; let banks = 0;
   for (const g of Object.keys(L.GENERATORS)) { if (!inCourse.has(g)) continue;
     const at = new Map(); const keys = new Set(); const answers = new Set(); let n = 0; let most = 0;
@@ -21519,9 +21519,9 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   // capital and master Big Letters knowing no name). Over 300 seeds of every read-aloud choice bank, what printedQuestion prints
   // with a voice holds no lone capital that is the answer, and a Yes or No question about a shown letter prints no lone capital
   // at all. Kept with its reason: Which word do we read first?, whose answer I is a word of the sentence it shows. Waiting by
-  // name for kindergarten's review: Letters' three. Both lists only fall.
+  // name for kindergarten's review: Letters' three, one since pass QR. Both lists only fall.
   { const KEPT = { 'rw-first': 'the answer I is a word of the shown sentence, read in order, not a letter found by its name' };
-    const WAITING = ['r-tap-letter', 'r-match-big', 'rw-which-way'];
+    const WAITING = ['rw-which-way'];   // since pass QR (engineer L1) Letter names' tap hides its letter, and r-match-big is retired
     const gens = new Set(L.COURSES.filter((c) => c.readAloud).flatMap((c) => c.modules.flatMap((m) => (L.MODULES.find((x) => x.id === m.id) || { generators: [] }).generators)));
     const leaks = new Set(); let read = 0;
     for (const g of gens) for (let s = 1; s <= 300; s++) { const q = L.generateQuestion(g, s); if (q.type !== 'choice') continue; read += 1;
@@ -23997,7 +23997,9 @@ const moreRightProblems = (L) => { const r = {};
     'p4-print-tells',
     // Since pass OD (engineer E2), Draw and write about a story's letter for a word's first sound beside a drawing, a card that says the
     // whole question, as Write it by its sounds' first letter's does.
-    'p4-daws-letter'];
+    'p4-daws-letter',
+    // Since pass QR (engineer L1), kindergarten's letter named, letter skipped and small letter named in both big and small lessons.
+    'r-tap-letter', 'r-skip-letter', 'bs-tap', 'bm-tap'];
   // (Since pass NI, Q, V and Y's three kinds that show their letter join their twins: its yes or no, its which-sound and its picture kind.
   // Since pass NK, A, E and I's and O and U's ten banks join the list, and their two kinds that show their letter hide it: the picture kind
   // as its twins do, and the yes or no, whose card says a word where its twins' say a sound, "Listen to this word. Ant.", a group of its own.
@@ -24013,7 +24015,7 @@ const moreRightProblems = (L) => { const r = {};
   const wordSetup = (q) => (/^(These two letters are for the first sound and the last sound of a word\.) Now listen to these /.exec(q.story) || [])[1] || null;
   const hiding = Object.values(HIDES).flat();
   const lessons = ['letters-and-sounds', 'look-and-write', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word',
-    'a-and-b', 'big-letters', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'q-v-and-y', 'a-e-and-i', 'o-and-u', 'small-letters', 'almost-the-same', 'more-small-letters', 'print-tells-us', 'draw-and-write-story'];
+    'a-and-b', 'big-letters', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'q-v-and-y', 'a-e-and-i', 'o-and-u', 'small-letters', 'almost-the-same', 'more-small-letters', 'print-tells-us', 'draw-and-write-story', 'letter-names', 'big-and-small-letters', 'big-and-small-more'];
   const banks = [...new Set(lessons.flatMap((id) => L.getModule(id).generators))];
   const words = (t) => String(t || '').toLowerCase().match(/[a-z']+/g) || [];
   // Words that only point or join (since pass NI "that", from the picture kinds' "the sound that J says", which after Ready reads "the sound
@@ -24038,7 +24040,7 @@ const moreRightProblems = (L) => { const r = {};
     return null; };
   const faults = (list, cardOf, besideOf, upOf = (q) => L.cardQuestion(q, true)) => {
     const out = [];
-    if (JSON.stringify([...list].sort()) !== JSON.stringify([...WANT].sort())) out.push('the list is not the 68');
+    if (JSON.stringify([...list].sort()) !== JSON.stringify([...WANT].sort())) out.push('the list is not the 72');
     // Since pass OD (engineer E2) every bank on the list is one this block reads, so a bank whose lesson is not on the lessons list below
     // cannot sit on the card's list unread (its lesson left off, planted, caught by the undo-alone run).
     for (const g of list) if (!banks.includes(g)) out.push(`${g}: on the list, its lesson unread`);
@@ -24116,8 +24118,8 @@ const moreRightProblems = (L) => { const r = {};
     faults(L.GROWN_UP_CARD_BANKS, L.grownUpCard, (q) => L.printedQuestion(q, false)).length > 0,
     faults(L.GROWN_UP_CARD_BANKS, (q) => { const c = L.grownUpCard(q); return c && { ...c, sounds: null }; }, L.cardQuestion).some((f) => /the sounds/.test(f)),
     // (Since pass NI the bank added is Look and write's real letter, since the picture banks are on the list.)
-    faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-look-real']), L.grownUpCard, L.cardQuestion).some((f) => /not the 68/.test(f)),
-    faults(new Set([...L.GROWN_UP_CARD_BANKS].filter((g) => g !== 'p4-wbs-first')), L.grownUpCard, L.cardQuestion).some((f) => /not the 68|off the list/.test(f)),
+    faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-look-real']), L.grownUpCard, L.cardQuestion).some((f) => /not the 72/.test(f)),
+    faults(new Set([...L.GROWN_UP_CARD_BANKS].filter((g) => g !== 'p4-wbs-first')), L.grownUpCard, L.cardQuestion).some((f) => /not the 72|off the list/.test(f)),
     // Since pass NS (Q122 (a)): the print card after Ready with the voiced frame, its line after the list saying sound, and the card that
     // does not hide its picture.
     faults(L.GROWN_UP_CARD_BANKS, L.grownUpCard, (q) => (HIDES.heard.includes(q.genId) ? { story: null, prompt: q.printed } : L.cardQuestion(q))).some((f) => /p4-print-tells s\d+: after Ready the print/.test(f)),
@@ -24155,7 +24157,7 @@ const moreRightProblems = (L) => { const r = {};
   // The hiding kinds whose card stops before the question (twelve in pass NH, twenty-two since pass NI, twenty-six since pass NK) ask the grown-up to read it after
   // Ready (every seed is read above).
   const askers = [...L.GROWN_UP_CARD_BANKS].filter((g) => L.grownUpCard(L.generateQuestion(g, 1)).asks).sort();
-  ok(`with no voice, the 68 banks on the grown-up's card's list (the 67 letters banks, since pass OD Draw and write about a story's letter among them, and, since pass NS at Mikey's answer to Q122, Print tells us something's what this print tells us) show it, its words the whole question and a which-sound card's sounds in the buttons' order, and print beside the answers what a device with a voice prints, naming and leaning no answer; thirty-one kinds hide their picture or letter while the card is up, each card's words worked out here from its question, nothing printed above it, only the question after Ready (and two kinds' setups) and none of the voice's words lost, and the twenty-six whose card stops before the question telling the grown-up to read it after Ready, the sign word card the words above the sign, and the ten picture cards, since pass NI's round one screen read, after their names to read the question (the two letters' word card, the words above the letters) and point to each picture and say its name again; no other bank of the twenty lessons has a card (Q91 (a), pass NG; Q96 (a) and Q97 (a), pass NH; Q98 (a) and Q, V and Y, pass NI; A, E and I, O and U and Small letters, pass NK, whose yes or no's card says its whole question, as Big letters' does; since pass NS, Q122 (a), the print card, a hiding kind whose card says its question and lists its answers, its buttons numbered, its line after the list saying to read the question first since round one's code and screen reads; twenty-four near misses caught)`, real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_BANKS.size === 68 /* 68 since pass OD, Draw and write about a story's letter */ && L.GROWN_UP_CARD_HIDES.size === hiding.length && hiding.length === 31 && JSON.stringify(askers) === JSON.stringify(hiding.filter((g) => !HIDES.sign.includes(g) && !HIDES.small.includes(g) && !HIDES.heard.includes(g)).sort()), `${real.slice(0, 6).join(' | ')}; plants ${plants}; askers ${askers.length}`);
+  ok(`with no voice, the 72 banks on the grown-up's card's list (the 71 letters banks, since pass QR kindergarten's four asked by ear, since pass OD Draw and write about a story's letter among them, and, since pass NS at Mikey's answer to Q122, Print tells us something's what this print tells us) show it, its words the whole question and a which-sound card's sounds in the buttons' order, and print beside the answers what a device with a voice prints, naming and leaning no answer; thirty-one kinds hide their picture or letter while the card is up, each card's words worked out here from its question, nothing printed above it, only the question after Ready (and two kinds' setups) and none of the voice's words lost, and the twenty-six whose card stops before the question telling the grown-up to read it after Ready, the sign word card the words above the sign, and the ten picture cards, since pass NI's round one screen read, after their names to read the question (the two letters' word card, the words above the letters) and point to each picture and say its name again; no other bank of the twenty lessons has a card (Q91 (a), pass NG; Q96 (a) and Q97 (a), pass NH; Q98 (a) and Q, V and Y, pass NI; A, E and I, O and U and Small letters, pass NK, whose yes or no's card says its whole question, as Big letters' does; since pass NS, Q122 (a), the print card, a hiding kind whose card says its question and lists its answers, its buttons numbered, its line after the list saying to read the question first since round one's code and screen reads; twenty-four near misses caught)`, real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_BANKS.size === 68 /* 68 since pass OD, Draw and write about a story's letter */ && L.GROWN_UP_CARD_HIDES.size === hiding.length && hiding.length === 31 && JSON.stringify(askers) === JSON.stringify(hiding.filter((g) => !HIDES.sign.includes(g) && !HIDES.small.includes(g) && !HIDES.heard.includes(g)).sort()), `${real.slice(0, 6).join(' | ')}; plants ${plants}; askers ${askers.length}`);
 })(); }
 // Every letters bank read (pass NG, round one's code read: a new letters bank joining the card was kept by memory alone). Every bank of
 // every read-aloud course is read at seeds 1 to 60: one that asks a letters question (isLettersQuestion: single letters, sounds the voice
@@ -24191,7 +24193,7 @@ const moreRightProblems = (L) => { const r = {};
     faults(new Set([...L.GROWN_UP_CARD_BANKS, 'p3-feel-moment']), L.GROWN_UP_CARD_WAITING).some((f) => /p3-feel-moment: on the card's list, not a letters bank/.test(f)),
     faults(L.GROWN_UP_CARD_BANKS, L.GROWN_UP_CARD_WAITING, new Set([...L.GROWN_UP_CARD_OTHER, 'p4-name-letter'])).some((f) => /p4-name-letter: named as the card's other kind, a letters bank/.test(f))];
   ok(`every letters bank of a read-aloud course that prints differently with no voice (${lettersBanks.length}, the picture banks beside a letter among them) is on the grown-up's card's list (${L.GROWN_UP_CARD_BANKS.size}, the ${L.GROWN_UP_CARD_OTHER.size} that asks no letters question named on GROWN_UP_CARD_OTHER since pass NS, Q122 (a)) or waits on a question of Mikey's (${L.GROWN_UP_CARD_WAITING.size}; the seven picture banks waited on Q98 until pass NI), never both (pass NG, round one's code read; since pass NH, Q96 (a), and its round one code read; since pass NI, Q98 (a); seven near misses caught)`,
-    real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_OTHER.size === 1 && L.GROWN_UP_CARD_BANKS.size === lettersBanks.length + L.GROWN_UP_CARD_OTHER.size && lettersBanks.length === 67 /* 67 since pass OD, Draw and write about a story's letter; 66 since pass NL, Almost the same's and More small letters' four each that name a letter; 58 since pass NK's second wave, Small letters' four */ && L.GROWN_UP_CARD_WAITING.size === 0, `${real.slice(0, 6).join(' | ')}; plants ${plants}; ${lettersBanks.length}`); })(); }
+    real.length === 0 && plants.every(Boolean) && L.GROWN_UP_CARD_OTHER.size === 1 && L.GROWN_UP_CARD_BANKS.size === lettersBanks.length + L.GROWN_UP_CARD_OTHER.size && lettersBanks.length === 71 /* 71 since pass QR, kindergarten's four asked by ear (engineer L1); 67 since pass OD, Draw and write about a story's letter; 66 since pass NL, Almost the same's and More small letters' four each that name a letter; 58 since pass NK's second wave, Small letters' four */ && L.GROWN_UP_CARD_WAITING.size === 0, `${real.slice(0, 6).join(' | ')}; plants ${plants}; ${lettersBanks.length}`); })(); }
 // The join's and the serif runs' reach (pass NG, round two's code read): the reason after a wrong tap goes through keepLoneCapitals and ellsIn
 // with a voice as well as without, so the banks whose reasons they change are counted, every read-aloud bank at seeds 1 to 60 and every
 // wrong answer, the reason a voiced device prints: 41 banks gain a no-break space before a lone letter (27 in the seven letters lessons,
@@ -38780,7 +38782,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     ['hk-hands', openBad, { choices: ['every part', 'only the palms', 'only the thumbs'], answer: 'every part' }], ['hk-say-no', openBad, { choices: ['Check first with the grown-up who is taking care of you', 'Go, since you know her', 'Go, but only for a minute'], answer: 'Check first with the grown-up who is taking care of you' }],
     ['rm-match-picture', kindBad, { choices: ['circle', 'ball', 'cone'], answer: 'ball' }], ['rm-pick-word', kindBad, { choices: ['shape:square', 'solid:cube', 'solid:cone'], answer: 'solid:cube' }],
     ['rm-does-match', matchBad, { story: 'The word says ball.', visual: { kind: 'shape', name: 'circle' } }],
-    ['r-match-small', twinBad, { choices: ['i', 'l', 'a', 'b'], answer: 'i' }], ['r-match-big', twinBad, { choices: ['L', 'I', 'A', 'B'], answer: 'L' }]];
+    ['bm-tap', twinBad, { choices: ['i', 'l', 'a'], answer: 'l' }], ['bm-big', twinBad, { choices: ['L', 'I', 'A'], answer: 'L' }]];   // r-match-small and r-match-big until pass QR
   const unfair = BANKS.flatMap(([g, bad]) => ask(g).filter(bad).slice(0, 1).map((q) => `${g}: ${q.prompt} ${q.choices.join(', ')}`));
   const unplanted = BANKS.filter(([, bad, plant]) => !bad(plant)).map(([g]) => g);
   ok(`kindergarten's letter, first sound, word, shape, big and small letter and rule banks have one fair answer, and four more never tell theirs (pass PP; ${new Set(BANKS.map((b) => b[0])).size} banks at 300 seeds; ${BANKS.length} old screens planted, each caught)`,
@@ -39555,6 +39557,169 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   ok(`no lesson a child hears, and none of its ${banks.length} question banks, says a word a program left behind (pass QQ, FQ4; a reason named Undefined planted)`, banks.length > 0 && left.length === 0 && textsOf({ whyNot: { 11: { name: 'Undefined', why: 'is too many.' } } }).some((t) => LEFT.test(t)) && !LEFT.test('Banana. Bah, nan, nuh.'), left.slice(0, 5).join(' | '));
   ok('no traced shape and neither shape lesson counts a finger\'s turns (pass QQ, FQ4; the old words planted)', turned.length === 0 && TURNS.test('It slides down from the top, goes across the bottom and goes back up, turning at three corners.') && !TURNS.test('It has three corners, counting the one at the dot.'), turned.slice(0, 4).join(' | '));
   ok(`a number sentence on a button is said with plus, minus and equals in every lesson read aloud (pass QQ, FQ4; ${sentences} read)`, sentences > 0 && signs.length === 0 && L.qq5Aloud('9 \u2212 4 = 5') === 'nine minus four equals five' && badSign('3 + 4 \u2212 7') === null, [...new Set(signs)].slice(0, 5).join(' | '));
+})(); }
+// Kindergarten's Letter names, Big and small letters and Small letters that look alike (pass QR, engineer L1; qr1t). In plain terms: every
+// answer, and every sentence of every reason and explanation, is worked out again here from the alphabet, from the word shown, or from this
+// test's own table of how the twelve small letters look (SHAPE), never from the lesson's tables; a sentence no pattern reads fails. Parts:
+//   1. one right answer a question, and it is the judge's;   2. a true reason for every wrong tap, 18 words at most, never naming the answer;
+//   3. what is heard prints no letter it asks, what is about print is silent, and letters that sound or look the same never meet;
+//   4. the blind habits stay near luck, bank by bank, and in rounds the children who know half of a rule do not pass often;
+//   5. a triple dose never repeats a question, and an earlier card seldom tells a later one's answer;
+//   6. every line is true, has its picture, asks each kind in its bank's words, and says every letter asked.
+// Each part has a plant.
+{ await (async () => {
+  const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; const at = (x) => AZ.indexOf(x);
+  const LESSONS = { 'letter-names': ['r-tap-letter', 'r-after', 'r-before', 'r-skip-letter', 'r-first-letter', 'r-count-letters'], 'big-and-small-letters': ['bs-tap', 'bs-riddle', 'bs-big', 'bs-same', 'bs-same-word', 'bs-word-start'], 'big-and-small-more': ['bm-tap', 'bm-riddle', 'bm-big', 'bm-same', 'bm-same-word', 'bm-word-start'] };
+  const BANKS = Object.values(LESSONS).flat(); const SEEDS = 1200;
+  const ask = Object.fromEntries(BANKS.map((g) => [g, Array.from({ length: SEEDS }, (_, i) => L.generateQuestion(g, i + 1))]));
+  // How each small letter looks, as print shows it: how high it stands, its humps, whether it has a circle or a round part, a line beside
+  // the circle (tall or hanging, before or after it), a dot, a curl at its top, and a line across.
+  const SHAPE = {
+    a: { height: 'short', humps: 0, round: true, side: 'after', line: 'short' }, f: { height: 'tall', humps: 0, curlTop: true, across: true }, g: { height: 'low', humps: 0, round: true, side: 'after', line: 'low', tail: true },
+    h: { height: 'tall', humps: 1, line: 'tall' }, m: { height: 'short', humps: 2 }, n: { height: 'short', humps: 1 },
+    b: { height: 'tall', humps: 0, round: true, side: 'before', line: 'tall' }, d: { height: 'tall', humps: 0, round: true, side: 'after', line: 'tall' }, p: { height: 'low', humps: 0, round: true, side: 'before', line: 'low' }, q: { height: 'low', humps: 0, round: true, side: 'after', line: 'low' },
+    l: { height: 'tall', humps: 0, line: 'tall', bare: true }, j: { height: 'low', humps: 0, line: 'low', dot: true, curlEnd: true },
+  };
+  // One claim about a letter's look, in the words the lessons, the riddles and the reasons use, read against SHAPE; null for words it cannot read.
+  const CLAIMS = [
+    [/^(?:is|am) short$/, (s) => s.height === 'short'], [/^(?:is|am) tall$/, (s) => s.height === 'tall'], [/^hangs? down low$/, (s) => s.height === 'low'], [/^has? no humps$/, (s) => s.humps === 0], [/^(?:has |have )?(?:a tall line and one hump)$/, (s) => s.humps === 1 && s.line === 'tall'],
+    [/^(?:has |have )?just one hump$/, (s) => s.humps === 1], [/^(?:has |have )?two humps$/, (s) => s.humps === 2], [/^(?:has |have )?a round part$/, (s) => !!s.round && s.line !== 'tall'], [/^has no round part$/, (s) => !s.round],
+    [/^(?:has |have )?a round part and a line on its right side$/, (s) => !!s.round && s.side === 'after' && s.line === 'short'], [/^(?:has |have )?a round part and a tail that hangs down$/, (s) => !!s.round && !!s.tail], [/^has a tail$/, (s) => !!s.tail], [/^has no tail$/, (s) => !s.tail], [/^a tail that hangs down$/, (s) => !!s.tail],
+    [/^(?:has )?a curl at (?:its|my) top$/, (s) => !!s.curlTop], [/^has no curl at its top$/, (s) => !s.curlTop], [/^is tall, with a curl at its top(?: and a short line across)?$/, (s) => s.height === 'tall' && !!s.curlTop && !!s.across], [/^am tall, with a curl at my top and a short line across$/, (s) => s.height === 'tall' && !!s.curlTop && !!s.across],
+    [/^am tall, with just one hump$/, (s) => s.height === 'tall' && s.humps === 1], [/^am short, with two humps$/, (s) => s.height === 'short' && s.humps === 2], [/^am short, with just one hump$/, (s) => s.height === 'short' && s.humps === 1],
+    [/^(?:has |have )?a circle$/, (s) => !!s.round], [/^has no circle$/, (s) => !s.round], [/^(?:has )?a tall line$/, (s) => s.line === 'tall'], [/^(?:has )?a line that hangs down$/, (s) => s.line === 'low'], [/^has its line first$/, (s) => s.side === 'before'], [/^has its circle first$/, (s) => s.side === 'after' && !!s.round],
+    [/^(?:has |have )?a tall line, and then a circle$/, (s) => s.line === 'tall' && s.side === 'before'], [/^(?:has |have )?a circle, and then a tall line$/, (s) => s.line === 'tall' && s.side === 'after' && !!s.round], [/^(?:has |have )?a line that hangs down, and then a circle$/, (s) => s.line === 'low' && s.side === 'before'], [/^(?:has |have )?a circle, and then a line that hangs down$/, (s) => s.line === 'low' && s.side === 'after' && !!s.round],
+    [/^(?:has )?a dot on top$/, (s) => !!s.dot], [/^has no dot$/, (s) => !s.dot], [/^hangs? down and curls?, with a dot on top$/, (s) => !!s.dot && !!s.curlEnd && s.height === 'low'], [/^is one tall line$/, (s) => !!s.bare], [/^am one tall line, and nothing more$/, (s) => !!s.bare], [/^nothing more$/, (s) => !!s.bare],
+  ];
+  const look = (x, words) => { const hit = CLAIMS.filter(([re]) => re.test(words)); return hit.length && SHAPE[x] ? hit.every(([, f]) => f(SHAPE[x])) : null; };
+  const word = (c) => String(c).replace(/^print:/, ''); const riddleParts = (t) => t.replace(/\.$/, '').split('. ').map((s) => s.replace(/^I /, ''));
+  const inWord = (q) => q.visual.text.toLowerCase();
+
+  // 1. The judges: each says whether one choice is right, from the question as a child meets it.
+  const small = { tap: (q, c) => q.prompt === `Tap small ${c}.`, riddle: (q, c) => riddleParts(q.story).every((p) => look(c, p) === true), big: (q, c) => c === q.visual.text.toUpperCase() && q.visual.text !== c,
+    same: (q, c) => { const [X, y] = q.visual.text.split(/ +/); return X !== X.toLowerCase() && y !== y.toUpperCase() && c === (X.toLowerCase() === y ? 'Yes' : 'No'); }, 'same-word': (q, c) => /^[A-Z]+$/.test(q.visual.text) && word(c) === inWord(q), 'word-start': (q, c) => word(c)[0] === inWord(q) && q.visual.text.length === 1 };
+  const RIGHT = { 'r-tap-letter': (q, c) => q.prompt === `Tap the letter ${c}.`, 'r-after': (q, c) => at(c) === at(/after ([A-Z])\?/.exec(q.prompt)[1]) + 1 && q.visual.text.replace(/ /g, '') === AZ.slice(Math.max(0, at(c) - 3), at(c)) + '?', 'r-before': (q, c) => { const x = /just before ([A-Z])\?/.exec(q.prompt)[1]; return at(c) === at(x) - 1 && q.visual.text === `? ${x}`; },
+    'r-skip-letter': (q, c) => { const said = /^Keiko says some letters\. ((?:[A-Z], )+[A-Z])\.$/.exec(q.story)[1].split(', ').map(at); const gone = []; for (let i = said[0]; i <= said[said.length - 1]; i++) if (!said.includes(i)) gone.push(AZ[i]); return gone.length === 1 && c === gone[0] && said.every((v, i) => !i || v > said[i - 1]); },
+    'r-first-letter': (q, c) => c === (/\bfirst letter\b/.test(q.prompt) ? q.visual.text[0] : q.visual.text.slice(-1)), 'r-count-letters': (q, c) => Number(c) === q.visual.text.length,
+    ...Object.fromEntries(['bs', 'bm'].flatMap((t) => Object.entries(small).map(([k, f]) => [`${t}-${k}`, f]))) };
+  const wrongOf = (g, q) => { const right = q.choices.filter((c) => RIGHT[g](q, c)); return right.length !== 1 || right[0] !== q.answer || new Set(q.choices).size !== q.choices.length; };
+  const off = BANKS.flatMap((g) => ask[g].filter((q) => wrongOf(g, q)).slice(0, 1).map((q) => `${g}: ${q.story || ''} ${q.prompt} ${q.choices.join(', ')} -> ${q.answer}`));
+  const offPlants = BANKS.filter((g) => !wrongOf(g, { ...ask[g][0], answer: ask[g][0].choices.find((c) => c !== ask[g][0].answer) }));
+  const pools = Object.fromEntries(BANKS.map((g) => [g, new Set(ask[g].map((q) => L.questionKey(q))).size]));
+  ok(`each question of kindergarten's three letter lessons has one right answer, worked out from the alphabet, the word shown and the letters' own shapes (${BANKS.length} banks at ${SEEDS} seeds, ${Object.values(pools).reduce((a, b) => a + b, 0)} different questions; a wrong answer planted in each is caught)`, !off.length && !offPlants.length && Object.values(LESSONS).every((bs) => bs.every((g) => pools[g] >= 6) && bs.reduce((n, g) => n + pools[g], 0) >= 60), [...off, ...offPlants, JSON.stringify(pools)].slice(0, 4).join(' | '));
+
+  // 2. The reasons and the explanations, sentence by sentence. t is the choice tapped (the answer, for an explanation).
+  const NUM = { Two: 2, Three: 3, Four: 4, Five: 5, two: 2, three: 3, four: 4, five: 5 };
+  const firstApart = (q, t) => [...word(t)].findIndex((c, i) => c !== inWord(q)[i]);
+  const READ = [
+    [/^That is the letter ([A-Z])$/, (m, q, t) => m[1] === t], [/^This is ([A-Z])$/, (m, q, t) => m[1] === t], [/^It comes right after ([A-Z])$/, (m, q, t) => at(t) === at(m[1]) + 1], [/^This is A, the first letter of the alphabet$/, (m, q, t) => t === 'A'],
+    [/^The letter ([A-Z]) comes (later|before ([A-Z]))$/, (m, q, t) => m[1] === t && /after/.test(q.prompt) && (m[2] === 'later' ? at(t) > at(q.answer) : at(t) < at(m[3]) && m[3] === /after ([A-Z])/.exec(q.prompt)[1])], [/^Say the letters up to ([A-Z]), and stop at the very next one$/, (m, q) => /after/.test(q.prompt) && at(m[1]) === at(q.answer) - 1], [/^After means the very next letter you say$/, (m, q) => /after/.test(q.prompt)],
+    [/^The letter ([A-Z]) comes (earlier|after ([A-Z]))$/, (m, q, t) => m[1] === t && /before/.test(q.prompt) && (m[2] === 'earlier' ? at(t) < at(q.answer) : at(t) > at(m[3]) && m[3] === /before ([A-Z])/.exec(q.prompt)[1])], [/^Say the letters up to ([A-Z]), and catch the one just before it$/, (m, q) => /before/.test(q.prompt) && at(m[1]) === at(q.answer) + 1], [/^Before means the letter you say just ahead of it$/, (m, q) => /before/.test(q.prompt)],
+    [/^([A-Z]), then ([A-Z])$/, (m, q, t) => at(m[2]) === at(m[1]) + 1 && m.includes(t)], [/^([A-Z]) comes (after|just before) ([A-Z])$/, (m, q, t) => m[1] === t && at(m[1]) - at(m[3]) === (m[2] === 'after' ? 1 : -1)],
+    [/^The letter ([A-Z]) is one Keiko said$/, (m, q, t) => m[1] === t && new RegExp(`[ ,]${t}[.,]`).test(q.story)], [/^Listen for the place where she jumps$/, () => true], [/^Listen for the jump in the middle$/, () => true], [/^The letter ([A-Z]) comes (before|after) all the letters Keiko said$/, (m, q, t) => m[1] === t && [...q.story.matchAll(/\b([A-Z])(?=[,.])/g)].every((x) => (m[2] === 'before') === (at(t) < at(x[1])))], [/^Keiko skipped ([A-Z]), which goes between ([A-Z]) and ([A-Z])$/, (m, q, t) => m[1] === t && at(m[2]) === at(t) - 1 && at(m[3]) === at(t) + 1],
+    [/^The letter ([A-Z]) is (at the start|at the end|in the middle) of this word$/, (m, q, t) => { const i = q.visual.text.indexOf(t); const n = q.visual.text.length; return m[1] === t && (m[2] === 'at the start' ? i === 0 : m[2] === 'at the end' ? i === n - 1 : i > 0 && i < n - 1); }], [/^Look at the (start|end)$/, (m, q) => (m[1] === 'start') === /first/.test(q.prompt)], [/^([A-Z]) is the (first|last) letter$/, (m, q, t) => m[1] === t && q.visual.text.at(m[2] === 'first' ? 0 : -1) === t], [/^The word is ([a-z]+)$/, (m, q) => m[1] === inWord(q)],
+    [/^(Two|Three|Four|Five) is (not enough|too many)$/, (m, q, t) => NUM[m[1]] === Number(t) && (m[2] === 'too many') === (Number(t) > q.visual.text.length) && Number(t) !== q.visual.text.length], [/^Touch each letter, and say one number for each$/, () => true], [/^((?:[A-Z], )+[A-Z])$/, (m, q) => m[1].replace(/, /g, '') === q.visual.text], [/^That is (two|three|four|five) letters, and the word is ([a-z]+)$/, (m, q) => NUM[m[1]] === q.visual.text.length && m[2] === inWord(q)],
+    [/^That is small ([a-z])$/, (m, q, t) => m[1] === t], [/^This is small ([a-z])$/, (m, q, t) => m[1] === t], [/^It is small ([a-z])$/, (m, q, t) => m[1] === t], [/^It ((?:has|is|hangs) .+)$/, (m, q, t) => look(t, m[1])], [/^Small ([a-z]) ((?:has|is|hangs) .+)$/, (m, q, t) => m[1] === t && look(t, m[2])],
+    // What the riddle says is one of its own phrases, and the letter tapped does not have it.
+    [/^The riddle says, (.+)$/, (m, q, t) => q.story.toLowerCase().includes(m[1].toLowerCase()) && look(t, m[1].replace(/^I /, '')) === false && look(q.answer, m[1].replace(/^I /, '')) === true],
+    [/^Big ([A-Z]) goes with small ([a-z]), which (.+)$/, (m, q, t) => m[1] === t && m[2] === t.toLowerCase() && look(m[2], m[3])], [/^This is small ([a-z]), and big ([A-Z]) goes with it$/, (m, q, t) => m[2] === t && m[1] === t.toLowerCase() && q.visual.text === m[1]], [/^They have the same name$/, () => true],
+    [/^(?:Yes|No) would mean (the same letter, with one name|two different letters)$/, (m, q, t) => t !== q.answer && (m[1][0] === 'the same'[0] && m[1].startsWith('the same')) === (t === 'Yes')], [/^Big ([A-Z]) and small ([a-z]) have (two names|the same name)$/, (m, q) => q.visual.text.replace(/ +/, ' ') === `${m[1]} ${m[2]}` && (m[1].toLowerCase() === m[2]) === (m[3] === 'the same name')],
+    [/^(Yes|No)$/, (m, q, t) => m[1] === t && t === q.answer], [/^This is big ([A-Z]) and small ([a-z])$/, (m, q) => q.visual.text.replace(/ +/, ' ') === `${m[1]} ${m[2]}`], [/^They are two different letters$/, (m, q) => q.answer === 'No'], [/^Big ([A-Z]) and small ([a-z]) are the same letter(?:, with the same name)?$/, (m, q) => m[1].toLowerCase() === m[2] && q.visual.text[0] === m[1]],
+    [/^That word (starts|ends) with small ([a-z])$/, (m, q, t) => word(t).at(m[1] === 'starts' ? 0 : -1) === m[2] && (q.visual.text.length === 1 ? m[2] !== inWord(q) : inWord(q).at(m[1] === 'starts' ? 0 : -1) !== m[2])], [/^The word in big letters (starts|ends) with ([A-Z])$/, (m, q, t) => q.visual.text.at(m[1] === 'starts' ? 0 : -1) === m[2] && firstApart(q, t) === (m[1] === 'starts' ? 0 : inWord(q).length - 1)],
+    [/^That word has small ([a-z]) in the middle$/, (m, q, t) => { const i = firstApart(q, t); return i > 0 && i < inWord(q).length - 1 && word(t)[i] === m[1]; }], [/^The word in big letters has ([A-Z]) there$/, (m, q, t) => q.visual.text[firstApart(q, t)] === m[1]], [/^Look at just the first letter of each word$/, (m, q) => /starts with/.test(q.prompt)],
+    [/^This is ([a-z]+), in big letters and in small letters$/, (m, q) => m[1] === inWord(q)], [/^([A-Z][a-z]+) starts with small ([a-z])$/, (m, q, t) => m[1].toLowerCase() === word(t) && word(t)[0] === m[2]],
+  ];
+  const truth = (q, t, text) => String(text).split(/(?<=[.!?])\s+/).map((s) => s.replace(/[.!?]$/, '')).flatMap((s) => { const hit = READ.filter(([re]) => re.test(s)); return hit.length && hit.some(([re, f]) => f(re.exec(s), q, t) === true) ? [] : [`${hit.length ? 'false' : 'unread'}: ${s}`]; });
+  const said = (e) => `${e.name} ${e.why}`;
+  const reasonFaults = (g, q) => q.choices.filter((c) => c !== q.answer).flatMap((c) => { const e = (q.whyNot || {})[c]; if (!e) return [`${g}: no reason for ${c}`]; const text = said(e); const out = truth(q, c, text).map((f) => `${g} ${f}`);
+    if (text.split(/\s+/).length > 18) out.push(`${g}: ${text} runs long`);
+    // The answer is never named: a letter by itself, a word, or a count; a yes or no has only one other answer.
+    const a = word(q.answer); const named = /^[A-Z]$/.test(a) ? new RegExp(`\\b${a}\\b`).test(text.slice(1)) : /^[a-z]$/.test(a) ? new RegExp(`small ${a}\\b`).test(text) : /^\d$/.test(a) ? new RegExp(`\\b${Object.keys(NUM).find((k) => NUM[k] === Number(a) && k === k.toLowerCase())}\\b`, 'i').test(text) : !['Yes', 'No'].includes(a) && new RegExp(`\\b${a}\\b`, 'i').test(text);
+    if (named) out.push(`${g}: ${text} names the answer`); if (L.preReaderWrongWords && L.preReaderWrongWords(q, c, [c]) === 'Not that one. Have another try.') out.push(`${g}: ${text} is held back`); return out; });
+  const badReasons = BANKS.flatMap((g) => ask[g].flatMap((q) => [...reasonFaults(g, q), ...truth(q, q.answer, q.explain).map((f) => `${g} explains ${f}`)]).slice(0, 2));
+  const withWhy = (g, find, why) => { for (const q of ask[g]) for (const c of q.choices) if (c !== q.answer && find(q, c)) return { ...q, whyNot: { ...q.whyNot, [c]: { ...q.whyNot[c], why } } }; return null; };
+  const reasonPlants = [withWhy('bs-riddle', (q, c) => c === 'h', 'has two humps. The riddle says, just one hump.'), withWhy('bm-riddle', (q, c) => c === 'd', 'has its line first. The riddle says, a circle.'), withWhy('bm-big', (q, c) => c === 'B', 'goes with small b, which has a circle, and then a tall line.'), withWhy('r-after', (q, c) => c > q.answer, 'comes earlier. After means the very next letter you say.'), withWhy('bs-same-word', () => true, 'starts with small z. The word in big letters starts with H.'), withWhy('r-count-letters', (q, c) => c === '5', 'is not enough. Touch each letter, and say one number for each.')];
+  ok(`every wrong tap in the three letter lessons hears why, and every reason and explanation is true of what the child tapped, sees and heard, in 18 words at most, never naming the answer (${BANKS.length} banks at ${SEEDS} seeds; six false reasons planted, each caught)`, !badReasons.length && reasonPlants.every((q) => q && reasonFaults(q.genId, q).length > 0), [...badReasons, reasonPlants.map((q) => !!q && reasonFaults(q.genId, q).length)].slice(0, 5).join(' | '));
+
+  // 3. Heard and printed. The four kinds asked by ear print no letter they say, and carry the grown-up's card; every other kind prints the
+  // same with a voice and without, and says nothing the picture asks (the word shown, or the letter shown).
+  const EAR = ['r-tap-letter', 'r-skip-letter', 'bs-tap', 'bm-tap']; const ALIKE = ['BCDEGPTVZ', 'AHJK', 'IY', 'QUW', 'MN', 'FSX'];
+  const alike = (x, y) => x !== y && ALIKE.some((s) => s.includes(x.toUpperCase()) && s.includes(y.toUpperCase()));
+  const heardFault = (g, q) => { const words = `${q.story || ''} ${q.prompt}`; const shown = q.visual ? q.visual.text : '';
+    if (EAR.includes(g)) { const p = `${q.printedStory || q.story || ''} ${q.printed || q.prompt}`; if (/\b(?!I\b)[A-Z]\b|small [a-z]\b(?! )/.test(p.replace(/^[A-Z]\w*/, '')) || q.visual) return 'prints its letter'; if (!L.GROWN_UP_CARD_BANKS.has(g)) return 'no card'; }
+    else { if (q.printed || q.printedStory) return 'prints other words'; if (!/^r-(?:after|before)$/.test(g) && shown && (new RegExp(`\\b${shown}\\b`, shown.length > 1 ? 'i' : '').test(words) || /\b(?:big|small) [a-zA-Z]\b/.test(words))) return 'says what it shows'; }
+    if (/-tap(?:-letter)?$/.test(g) && q.choices.some((c) => alike(c, q.answer))) return 'two names that sound alike'; if (/^b[sm]-tap$/.test(g) && q.choices.some((c) => q.choices.some((d) => alike(c, d)))) return 'two names that sound alike';
+    const seen = [...q.choices.map(word), shown].join(' '); if (/\bI\b/.test(seen) && /\bl\b/.test(seen)) return 'a big I beside a small l'; return null; };
+  const badHeard = BANKS.flatMap((g) => ask[g].map((q) => [q, heardFault(g, q)]).filter(([, f]) => f).slice(0, 1).map(([q, f]) => `${g}: ${f}, ${q.prompt} ${q.choices.join(' ')}`));
+  const heardPlants = [heardFault('r-tap-letter', { ...ask['r-tap-letter'][0], printed: undefined }), heardFault('bs-tap', { ...ask['bs-tap'][0], choices: ['m', 'n', 'f'], answer: 'm' }), heardFault('r-tap-letter', { ...ask['r-tap-letter'][0], choices: ['B', 'D', 'M', 'S'], answer: 'B' }), heardFault('bm-big', { ...ask['bm-big'][0], choices: ['L', 'I', 'B'], visual: { kind: 'letters', text: 'l' } }), heardFault('bs-same-word', { ...ask['bs-same-word'][0], prompt: `Which one is ${ask['bs-same-word'][0].visual.text.toLowerCase()}?` })];
+  ok(`a letter asked by its name is heard and never printed, with no other name that sounds like it, a question about print never says what it shows, and a big I never stands beside a small l (${EAR.length} heard banks and ${BANKS.length - EAR.length} silent ones; five near misses caught)`, !badHeard.length && heardPlants.every(Boolean), [...badHeard, JSON.stringify(heardPlants)].slice(0, 4).join(' | '));
+
+  // 4. The blind habits. Each names a choice without the lesson; its share right is held within a margin of luck, one in how many choices.
+  const luck = (g) => 1 / ask[g][0].choices.length; const share = (qs, f) => qs.filter((q) => f(q) === q.answer).length / qs.length;
+  const sorted = (q) => [...q.choices].sort(); const HABITS = { 'the first button': (q) => q.choices[0], 'the last button': (q) => q.choices[q.choices.length - 1], 'the first in the alphabet': (q) => sorted(q)[0], 'the last in the alphabet': (q) => sorted(q)[q.choices.length - 1] };
+  // The best guess from one thing alone: which choice a child would come to favor, whatever is asked (the choice's own share of being right
+  // when it stands on the screen), and for a yes or no the big or the small letter shown.
+  const favorite = (qs) => { const n = {}; for (const q of qs) for (const c of q.choices) { n[c] = n[c] || [0, 0]; n[c][0] += 1; if (c === q.answer) n[c][1] += 1; } return (q) => [...q.choices].sort((a, b) => n[b][1] / n[b][0] - n[a][1] / n[a][0])[0]; };
+  const byShown = (qs, part) => { const n = {}; for (const q of qs) { const k = part(q); n[k] = n[k] || { Yes: 0, No: 0 }; n[k][q.answer] += 1; } return (q) => (n[part(q)].Yes >= n[part(q)].No ? 'Yes' : 'No'); };
+  const SKIPPED = { 'r-skip-letter': ['the first in the alphabet', 'the last in the alphabet'] };   // the letter outside the run is always an end, so an end is a worse guess there, never a better one
+  const habitFaults = (g, qs) => { const out = []; const most = (n, v, room = 0.11) => { if (v > luck(g) + room) out.push(`${g}: ${n} ${Math.round(v * 1000) / 10}%`); };
+    for (const [n, f] of Object.entries(HABITS)) if (!(SKIPPED[g] || []).includes(n)) most(n, share(qs, f)); if (!/^r-(?:count|first)/.test(g)) most('one favorite choice', share(qs, favorite(qs)), 0.17);
+    if (/-same$/.test(g)) { most('the big letter alone', share(qs, byShown(qs, (q) => q.visual.text[0])), 0.1); most('the small letter alone', share(qs, byShown(qs, (q) => q.visual.text.slice(-1))), 0.1); } return out; };
+  const habits = BANKS.flatMap((g) => habitFaults(g, ask[g]));
+  const lean = [habitFaults('bs-same', ask['bs-same'].filter((q) => !(q.answer === 'No' && /[gnm]$/.test(q.visual.text)))), habitFaults('r-after', ask['r-after'].map((q) => ({ ...q, choices: [q.answer, ...q.choices.filter((c) => c !== q.answer)] }))), habitFaults('bs-tap', ask['bs-tap'].filter((q) => 'mf'.includes(q.answer)))].map((x) => x.length);
+  ok('no blind habit passes a bank of the three letter lessons: a place, an end of the alphabet, a favorite choice, or one letter of a pair (three lopsided banks planted, each caught)', !habits.length && lean.every(Boolean), [...habits, lean].slice(0, 8).join(' | '));
+
+  // The children who know part of a lesson, each with a bound on the first rounds it passes; the rest of their answers are right. A child who
+  // misses one kind whole passes every round, here as in every lesson that does not hold each kind (four right of five; EARMARKS L60), so
+  // only children who miss more than one kind are read.
+  const nth = (q, list) => list[(q.seed || 0) % list.length]; const TWIN = { b: 'd', d: 'b', p: 'q', q: 'p' }; const guess = (q) => q.choices[0];
+  // One of the choices that starts, or is, any letter of a set the child cannot tell apart, when the answer is one of them.
+  const mixed = (set) => (q) => { const head = (c) => word(c)[0].toLowerCase(); if (['Yes', 'No'].includes(q.answer)) { const [X, y] = q.visual.text.toLowerCase().split(/ +/); return X === y || (set(X) && set(X) === set(y)) ? 'Yes' : 'No'; } const k = set(head(q.answer)); return k ? nth(q, q.choices.filter((c) => set(head(c)) === k)) : q.answer; };
+  const all = (id, f) => Object.fromEntries(LESSONS[id].map((g) => [g, f]));
+  const CHILDREN = {
+    'letter-names': { 'knows every name and no order': Object.fromEntries(['r-after', 'r-before', 'r-skip-letter'].map((g) => [g, guess])), 'knows the order and nothing of words': Object.fromEntries(['r-first-letter', 'r-count-letters'].map((g) => [g, guess])), 'guesses': all('letter-names', guess) },
+    'big-and-small-letters': { 'mixes up h, m and n': all('big-and-small-letters', mixed((x) => ('hmn'.includes(x) ? 'humps' : ''))), 'knows small letters and no big ones': Object.fromEntries(['bs-big', 'bs-same', 'bs-same-word', 'bs-word-start'].map((g) => [g, guess])) },
+    'big-and-small-more': { 'mixes up b with d, and p with q': all('big-and-small-more', mixed((x) => ('bd'.includes(x) ? 'tall' : 'pq'.includes(x) ? 'low' : ''))), 'mixes up all of b, d, p and q': all('big-and-small-more', mixed((x) => ('bdpq'.includes(x) ? 'ring' : ''))) },
+  };
+  // The bounds, in percent of first rounds passed, each a few points over its reading (the readings print on the line below).
+  const BOUNDS = { 'knows every name and no order': 40, 'knows the order and nothing of words': 69, guesses: 5, 'mixes up h, m and n': 70, 'knows small letters and no big ones': 30, 'mixes up b with d, and p with q': 77, 'mixes up all of b, d, p and q': 53 };
+  const ROUNDS = 1000; const passes = (id, habit) => { let n = 0; for (let s = 1; s <= ROUNDS; s++) { const r = L.buildAttempt(id, s, []); if (r.core.filter((q) => (habit[q.genId] ? habit[q.genId](q) : q.answer) === q.answer).length >= 4) n += 1; } return Math.round((n / ROUNDS) * 1000) / 10; };
+  const reads = Object.fromEntries(Object.entries(CHILDREN).flatMap(([id, kids]) => Object.entries(kids).map(([who, habit]) => [who, passes(id, habit)])));
+  const over = Object.keys(reads).filter((who) => !(who in BOUNDS) || reads[who] > BOUNDS[who]); const knows = Object.keys(LESSONS).every((id) => passes(id, {}) === 100) && passes('big-and-small-more', { 'bm-tap': guess }) > 60;
+  ok(`a child who knows part of one of the three letter lessons passes a first round no oftener than its bound, and a child who knows it all passes every one (${Object.entries(reads).map(([w, v]) => `${w} ${v}%`).join(', ')})`, !over.length && knows, over.join(' | '));
+
+  // 5. Rounds. A triple dose is fifteen different questions, and a card seldom tells the answer of a later one: a next-door pair said or
+  // shown before the question that asks for it. The rounds without the one-way keys are the plant.
+  const pairsSaid = (q) => { const run = q.genId === 'r-skip-letter' ? q.explainVisual.text.replace(/ /g, '') : q.genId === 'r-after' ? q.visual.text.replace(/[ ?]/g, '') + q.answer : q.genId === 'r-before' ? q.answer + q.visual.text.slice(-1) : q.genId === 'r-tap-letter' && q.answer !== 'A' ? AZ[at(q.answer) - 1] + q.answer : ''; return [...run].slice(1).map((c, i) => run[i] + c); };
+  const pairsAsked = (q) => (q.genId === 'r-after' ? [AZ[at(q.answer) - 1] + q.answer] : q.genId === 'r-before' ? [q.answer + AZ[at(q.answer) + 1]] : []);
+  const told = (dose) => { let n = 0; for (let s = 1; s <= 300; s++) { const seen = new Set(); let hit = false; for (const q of L.buildAttempt('letter-names', s, [], { dose }).core) { if (pairsAsked(q).some((p) => seen.has(p))) hit = true; pairsSaid(q).forEach((p) => seen.add(p)); } if (hit) n += 1; } return n / 3; };
+  const short = []; for (const id of Object.keys(LESSONS)) for (let s = 1; s <= 150; s++) { const core = L.buildAttempt(id, s, [], { dose: 3 }).core; if (core.length !== 15 || new Set(core.map((q) => L.questionKey(q))).size !== 15) short.push(`${id} s${s}: ${core.length}`); }
+  const toldOnce = told(1); const toldThrice = told(3); const keep = {}; for (const g of LESSONS['letter-names']) { keep[g] = L.GENERATORS[g]; L.GENERATORS[g] = (rng) => ({ ...keep[g](rng), saysFirstOf: [], asksFirstOf: [], aboutWords: [] }); } const plain = told(3); for (const g of Object.keys(keep)) L.GENERATORS[g] = keep[g];
+  ok(`a triple dose of each letter lesson is fifteen different questions, and a card tells a later one's answer in few rounds of Letter names (${toldOnce.toFixed(1)}% of first rounds, ${toldThrice.toFixed(1)}% of triple doses; ${plain.toFixed(1)}% with the keys taken off, planted)`, !short.length && toldOnce <= 1 && toldThrice <= 12 && plain > toldThrice + 10, short.slice(0, 3).join(' | '));
+
+  // 6. The lessons: 14 to 18 lines, each with a picture; the last a turn with a book; every kind's question asked on a line in its bank's
+  // words; every letter asked said by its name and size; and every claim about a small letter's look true by SHAPE.
+  const ASKS = { 'letter-names': [/Tap the letter W\./, /What letter comes after Q\?/, /What letter comes just before N\?/, /Keiko says some letters\..*Which letter did she skip\?/, /\bfirst letter of this word\b/, /\blast letter\b/, /How many letters are in this word\?/],
+    'big-and-small-letters': [/Tap small g\./, /Which small letter am I\?/, /Which big letter goes with this small letter\?/, /Are these the same letter\?/, /Here is a word in big letters\. Which one is the same word in small letters\?/, /Here is a big letter, F\. Which word starts with its small letter\?/], 'big-and-small-more': [/Tap small j\./, /Which small letter am I\?/, /Which big letter goes with this small letter\?/, /Are these the same letter\?/, /Here is a word in big letters\. Which one is the same word in small letters\?/, /Here is a big letter, P\. Which word starts with its small letter\?/] };
+  const lineFaults = (id, script) => { const out = []; const all = script.map((l) => l.say).join(' '); if (script.length < 14 || script.length > 18) out.push(`${id}: ${script.length} lines`); if (script.some((l) => !l.show)) out.push(`${id}: a line with no picture`);
+    const last = script[script.length - 1]; if (!/^Your turn\..*\bbook with a grown-up\b/.test(last.say) || !(last.voices || []).some((v) => v[2] === 'turn')) out.push(`${id}: no turn at its end`);
+    for (const re of ASKS[id]) if (!script.some((l) => re.test(l.say))) out.push(`${id}: ${re} on no line`);
+    if (id === 'letter-names') { for (const x of AZ) if (!new RegExp(`\\b${x}\\b`).test(all)) out.push(`${id}: ${x} never said`); return out; }
+    for (const x of new Set(LESSONS[id].slice(0, 3).flatMap((g) => ask[g].map((q) => q.answer.toLowerCase())))) if (!all.includes(`big ${x.toUpperCase()} and small ${x}.`)) out.push(`${id}: big and small ${x} never shown together`);
+    for (const l of script) for (const s of l.say.split(/(?<=[.!?])\s+/)) for (const m of s.replace(/[.!?]$/, '').matchAll(/(?:^|, and |[.] )[Ss]mall ([a-z]) ((?:has|is|hangs) .+?)(?=, and small |$)/g)) { const claim = look(m[1], m[2]); if (claim === false || claim === null) out.push(`${id}: small ${m[1]} ${m[2]} (${claim})`); } return out; };
+  const scripts = Object.fromEntries(Object.keys(LESSONS).map((id) => [id, L.getModule(id).lesson.script])); const badLines = Object.entries(scripts).flatMap(([id, s]) => lineFaults(id, s));
+  const swapLine = (id, from, to) => lineFaults(id, scripts[id].map((l) => ({ ...l, say: l.say.replace(from, to) }))).length > 0;
+  const linePlants = [swapLine('big-and-small-letters', 'Small n has just one hump', 'Small n has two humps'), swapLine('big-and-small-more', 'Small d has a circle, and then a tall line', 'Small d has a tall line, and then a circle'), swapLine('letter-names', /Which letter did she skip\?/, ''), swapLine('letter-names', /\bX, /, ''), lineFaults('big-and-small-more', scripts['big-and-small-more'].slice(0, -1)).length > 0];
+  const banksAsListed = Object.entries(LESSONS).every(([id, bs]) => L.getModule(id).generators.join() === bs.join());
+  // The way a letter faces is the third lesson's new idea, on a line of its own beside a real cup; and small a is heard by its name.
+  const turned = scripts['big-and-small-more'].some((l) => /still a cup\b.*\bsmall b faces the other way\b.*\bsmall d\b/.test(l.say) && l.show.kind === 'pair' && l.show.a.name === 'cup' && l.show.b.text === 'b   d');
+  const heardA = L.speechPieces ? L.speechPieces('Tap small a. Small a has a tail and a small amount.').map((x) => x.text).join(' ') : 'Tap small A. Small A has a tail and a small amount.';
+  ok(`the three letter lessons say every letter they ask, ask each kind on a line in its bank's words, end with a turn in a book, and say only true things of a letter's look (${Object.values(scripts).map((s) => s.length).join(', ')} lines; five broken scripts planted, each caught)`, !badLines.length && linePlants.every(Boolean) && banksAsListed && turned, [...badLines, linePlants.join(), banksAsListed, turned].slice(0, 5).join(' | '));
+  ok('small a is handed to the voice as small A, the letter\'s name, and never the little word a', /\bsmall A\b.*\bSmall A has a tail and a small amount\b/.test(heardA), heardA);
+  // The citations quote the 2017 standard's and the Common Core's own words, each in part, and name what they leave out.
+  const TEKS = /^K\.2D\.v\t(.+?);? ?(?:and)?$/m.exec(readFileSync(new URL('../docs/standards/tea-teks-elar-k-8-2017.txt', import.meta.url), 'utf8'))[1].replace(/;$/, '');
+  const cited = Object.keys(LESSONS).every((id) => { const s = L.getModule(id).sources[0]; return s.includes(`K.2D.v in part (19 TAC §110.2, Adopted 2017: ${TEKS}; `) && s.includes('RF.K.1.d in part (recognize and name all upper- and lowercase letters of the alphabet; ') && (s.match(/\bleaves\b/g) || []).length === 2; });
+  ok('the three letter lessons quote K.2D.v and RF.K.1.d in their own words, in part, and say what each leaves out', cited && TEKS === 'identifying all uppercase and lowercase letters', TEKS);
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }

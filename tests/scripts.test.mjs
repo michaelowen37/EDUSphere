@@ -165,6 +165,10 @@ const PICTURE_NAMES = {
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // Listening, steps, lines, pictures, beats and instruments (pass QT, engineer SA: Listening with my brain and body to Voices and
+  // instruments): a line names every picture it shows, by the word that tells it (qtsaHeard). The grown-up of a lesson's last line is the
+  // child's own, and is named there as your grown-up.
+  studio: { every: true, unnamed: (h, said) => L.qtsaTokens(h).filter((t) => !L.qtsaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtsaName(t)) },
   // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line
   // names every picture it shows, by the word or two that tell it (qrs4Heard).
   world: { every: true, unnamed: (h, said) => L.qrs4Tokens(h).filter((t) => !L.qrs4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qrs4Name(t)) },

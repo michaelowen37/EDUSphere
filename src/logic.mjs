@@ -66786,6 +66786,8 @@ Object.assign(GENERATORS, {
 export const QUC_LINES = [
   { text: 'The cat is wet.', word: 'wet', near: [] }, { text: 'My dog is big.', word: 'big', near: ['bag', 'bug'] }, { text: 'My hat is red.', word: 'red', near: ['rid', 'rod'] }, { text: 'We can go to bed.', word: 'bed', near: ['bad', 'bud'] },
   { text: 'The van is hot.', word: 'hot', near: ['hat', 'hit'] }, { text: 'You can get a cup.', word: 'cup', near: ['cap', 'cub'] }, { text: 'She is at the top.', word: 'top', near: ['tap', 'tip'] }, { text: 'I can hug my cat.', word: 'cat', near: ['cut', 'cot'] },
+  { text: 'My cap is red.', word: 'cap', near: ['cup', 'cub'] }, { text: 'He can dig.', word: 'dig', near: ['dog', 'dug'] }, { text: 'The bag is hot.', word: 'bag', near: ['big', 'bug'] },
+  { text: 'You can tap it.', word: 'tap', near: ['top', 'tip'] }, { text: 'The pin is on my hat.', word: 'pin', near: ['pen', 'pan'] }, { text: 'It is a bad cut.', word: 'cut', near: ['cat', 'cot'] },
   { text: 'He has a red pen.', word: 'pen', near: ['pan', 'pin'] }, { text: 'They have a big dog.', word: 'dog', near: ['dig', 'dug'] },
   { text: 'The hat is from Deb.', word: 'hat', near: ['hit', 'hot'], name: 'Deb' }, { text: 'The pen is from Viv.', word: 'pen', near: ['pan', 'pin'], name: 'Viv' }, { text: 'My dog is Max.', word: 'dog', near: ['dig', 'dug'], name: 'Max' }, { text: 'The bug is on Ben.', word: 'bug', near: ['big', 'bag'], name: 'Ben' },
   { text: 'We can go to Kim.', word: 'can', near: [], name: 'Kim' }, { text: 'I can get Meg a cup.', word: 'cup', near: ['cap', 'cub'], name: 'Meg' }, { text: 'He and Gil are wet.', word: 'wet', near: [], name: 'Gil' }, { text: 'The map is from Sam.', word: 'map', near: ['mop', 'nap'], name: 'Sam' },

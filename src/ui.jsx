@@ -1935,7 +1935,7 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
   // drawing larger inside the same box, its ink's middle at the box's middle, for a thing with no words on a print question's tile
   // (PRINT_TILE_GROW, which choiceFace reads); the box, and so the tile, keeps its size.
   const drawn = grow ? <g data-print-grow="" transform={`translate(50 50) scale(${grow[0]}) translate(-50 -${grow[1]})`}>{shown}</g> : shown;
-  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={pictureLookName(look ? `${base}~${look}` : base)} style={{ display: 'block', margin: '0 auto' }}>{drawn}</svg>;
+  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={pictureLookName(look ? `${base}~${look}` : base)} style={{ display: 'block', margin: '0 auto', ...(tile && look && QRS3_ROOMY.test(name) ? { maxWidth: '100%', height: 'auto' } : null) }}>{drawn}</svg>;
 }
 // Another look of an icon, named after a tilde (pass MP), as a shape's look is (shape:triangle~thin): block~wood is the wooden block
 // of the material and magnet lessons, its grain on every face; baby~asleep (pass MV) is the baby asleep, for the lines that say a baby
@@ -2230,7 +2230,7 @@ function QRS3Bar({ x, y, w = 40, h = 20, ends = 'red-blue', r = 0 }) {
 const QRS3_CARD = (dk) => <rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />;
 const QRS3_ARROW = (d, tip) => <g fill="none" stroke="#1F7A4D" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /><path d={tip} /></g>;
 // A screw, a soup can and a sheet of foil, crumpled at its edge, each as big as the clip and the nail beside it.
-const QRS3_CAN = <g><path d="M24 18 V82 Q50 94 76 82 V18" fill="#C3CBD0" stroke="#4F5A60" strokeWidth="3" /><path d="M24 30 Q50 42 76 30 V70 Q50 82 24 70 Z" fill="#D9473B" stroke="#7E241B" strokeWidth="2.6" /><ellipse cx="50" cy="18" rx="26" ry="8" fill="#E3E9EC" stroke="#4F5A60" strokeWidth="3" /><path d="M36 56 Q38 66 50 67 Q62 66 64 56 Z" fill="#FFFFFF" stroke="#7E241B" strokeWidth="2" /><path d="M45 52 Q42 47 46 43 M54 52 Q51 47 55 43" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" /></g>;
+const qrs3Can = (dk) => <g><path d="M24 18 V82 Q50 94 76 82 V18" fill="#C3CBD0" stroke={dk ? '#E3E9EC' : '#4F5A60'} strokeWidth="3" /><path d="M24 30 Q50 42 76 30 V70 Q50 82 24 70 Z" fill="#D9473B" stroke={dk ? '#F6B3A5' : '#7E241B'} strokeWidth="2.6" /><ellipse cx="50" cy="18" rx="26" ry="8" fill="#E3E9EC" stroke={dk ? '#8A979E' : '#4F5A60'} strokeWidth="3" /><path d="M36 56 Q38 66 50 67 Q62 66 64 56 Z" fill="#FFFFFF" stroke="#7E241B" strokeWidth="2" /><path d="M45 52 Q42 47 46 43 M54 52 Q51 47 55 43" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" /></g>;
 const QRS3_SCREW = (edge) => <g fill="#C3CBD0" stroke={edge} strokeWidth="3" strokeLinejoin="round"><path d="M32 12 H68 L58 28 H42 Z" /><path d="M43 28 H57 L55 74 L50 90 L45 74 Z" /><path d="M39 40 L61 34 M39 52 L61 46 M40 64 L60 58 M42 76 L58 70" fill="none" strokeWidth="4" strokeLinecap="round" /><path d="M44 12 V18 H56 V12" fill="#4F5A60" stroke="none" /></g>;
 const QRS3_FOIL = (edge) => <g><path d="M12 22 L24 16 L38 22 L54 15 L70 21 L88 16 L84 34 L90 50 L84 66 L88 84 L72 80 L56 86 L40 80 L26 86 L10 80 L16 64 L10 48 L17 34 Z" fill="#CBD3D8" stroke={edge} strokeWidth="3" strokeLinejoin="round" /><path d="M24 30 L44 46 L36 66 M52 26 L62 44 L82 48 M56 78 L60 60 L46 50" fill="none" stroke="#7E8A92" strokeWidth="2.6" strokeLinejoin="round" /><path d="M28 24 L40 34 M66 28 L76 38 M30 72 L42 62" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" /></g>;
 // The thing a magnet is held near, drawn small: an older drawing, or the screw above.
@@ -2312,7 +2312,7 @@ const ICON_LOOKS = {
   'page~four-end-four': ({ dk }) => <QR6Page dk={dk} lines={4} at={[4, 'end']} />,
   'page~sweep': ({ dk }) => <QR6Page dk={dk} lines={3} sweep />,
   // Magnets' things, magnets and jobs (pass QR, engineer S3), drawn by QRS3Bar, QRS3Reach, QRS3Two and QRS3Job, above.
-  'can~soup': () => QRS3_CAN,
+  'can~soup': ({ dk }) => qrs3Can(dk),   // a pale edge on a dark tile (the tile edges check, pass QR)
   'screw~big': ({ dk }) => QRS3_SCREW(dk ? '#E3E9EC' : '#4F5A60'),
   'foil~sheet': ({ dk }) => QRS3_FOIL(dk ? '#E3E9EC' : '#4F5A60'),
   'magnet~bar': ({ dk }) => <g>{QRS3_CARD(dk)}<QRS3Bar x="10" y="30" w={80} h="40" ends="red-blue" /></g>,
@@ -20780,6 +20780,10 @@ function EduSphereScreens() {
     // following. At the old 245 and ten pixels a side a 320 by 568 phone drew the place 99 wide in a tile of 123, the gray birds about 11
     // pixels each; now about 113, and 139 at 375 (127 before).
     const sumFour = !!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every((c) => /^sum:[a-z]+\d$/.test(String(c)));
+    // Three of kindergarten science's things, rocks, piles or trays in a row (QRS3_ROOMY) are drawn larger than a lone icon, and with ten pixels
+    // a side each stood 12 pixels to the right of its tile's middle, over its edge, and past it on a 320-pixel phone (found by the tile edges
+    // check in pass QR), so their tiles take three a side too, and each drawing is held to its tile's inside.
+    const snugTiles = sumFour || (!!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 3 && !!rowTileColumns(q) && q.choices.some((c) => /^icon:/.test(String(c)) && QRS3_ROOMY.test(String(c).slice(5))));
     // Three whole scenes to pick from with no picture above them (pass ON, engineer M1: Push and pull's told bank, and the weather and season
     // questions). In plain terms: three in one row drew each scene 76 pixels wide on a phone, a pushing hand about eight, small for a
     // three-year-old to tell from a pulling one; so two stand above and the third under them, each 130 wide, and Check answer still ends
@@ -21014,7 +21018,7 @@ function EduSphereScreens() {
                   // A word answer says itself for a child who cannot read; a picture answer never does, because naming it would
                   // hand over the answer, nor, since pass MC, a single letter (choiceSpeaks reads only the choice, never which one is right).
                   <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(qq5Aloud(c), q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
-                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
+                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : snugTiles ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${snugTiles ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
                     {heard ? <HeardChoice text={heard} /> : cardNumber ? <span data-card-number={cardNumber} style={{ fontSize: 28, fontWeight: 700 }}>{cardNumber}</span> : face}
                     {standIn && <ReplaceNote pal={C} style={{ right: 8, bottom: 5 }} />}
                   </button>

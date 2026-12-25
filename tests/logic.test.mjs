@@ -6345,7 +6345,8 @@ const PREK_DERIVE = {
       choiceRoom: ["data-cue-room={wordsRoom ? '' : undefined} ", ''],
       // Since pass OM's fix round (round one's OPA-SS1, fix engineer FXA) the four make tiles (sumFour) take three pixels a side, so the
       // pin reads the branch beside the cue's room; its old text is still the cue's room taken out.
-      choicePad: ["${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'}", "${sumFour ? '3px' : '10px'}"],
+      // Since pass QR three of kindergarten science's things in a row take three a side as well (snugTiles, which reads sumFour).
+      choicePad: ["${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : snugTiles ? '3px' : '10px'}", "${snugTiles ? '3px' : '10px'}"],
       cueKey: ['watch={`${questionKey}-${q.genId}-pick`} />}', 'watch={`${qIndex}-${q.genId}-pick`} />}'],
       lessonFont: ['}, [lineKey, style && style.fontSize, style && style.lineHeight]);', '}, [lineKey]);'],
       keys: ["(window.__eduSoundKeys = window.__eduSoundKeys || []).push(`${sound}${slow ? '-slow' : ''}${once ? '-once' : ''}`);", ''],

@@ -5525,54 +5525,131 @@ function LETTER_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.2B.iii (19 TAC §110.2, Adopted 2017: recognizing that new words are created when letters are changed, added, or deleted such as it - pit - tip - tap) and Common Core RF.K.2.E in part (add or substitute individual sounds in simple, one-syllable words to make new words; this lesson teaches finding the new word a changed or added letter makes, and leaves out the child saying it, which the app cannot hear) and RF.K.3.D (distinguish between similarly spelled words by identifying the sounds of the letters that differ).'],
     generators: ['qr5-change-picture', 'qr5-change-which', 'qr5-change-letter', 'qr5-change-add', 'qr5-change-away'],
   },
+  // Which way we read, rebuilt in pass QR (engineer L6, from reader KRA's section 12). Pre-K 4 has the book's right way up, two lines and the
+  // step down to the next one. Kindergarten's own ground is the word: it can be long or short, a letter is not a word unless it is I or a, a
+  // space goes between words and never inside one, and a whole page is read to its end, three lines and then the page turned. Every line of
+  // print a question asks about is silent (a print: tile never speaks), so a child finds the word on the page and never by ear, and each way a
+  // bank asks is modeled on a line in the bank's own words (QR6_COUNT and the tables beside it, below).
   {
     id: 'which-way-we-read',
     order: 26,
     title: 'Which way we read',
-    tagline: 'Left to right, top to bottom',
+    tagline: 'Words, spaces and lines',
     requires: ['letter-names'],
     lesson: {
-      paragraphs: ['In English, we read from left to right. The first word in a line is the one on the left, and the last word is the one on the right. A space sits between each word and the next, so you can tell where one word ends and count how many there are.', 'Letters inside a word go left to right too, so in A B C, A comes first and C comes last. When a line ends, we go back to the left and down to the next line, and keep reading from there.', 'Reading the other way scrambles the words, so the cat sat would come out sat cat the, which makes no sense.'],
-      keyIdea: 'Start on the left. Go right. Then go back to the left and down to the next line.',
-      example: { kind: 'letters', text: 'the cat sat', caption: 'The comes first, then cat, then sat.' },
+      paragraphs: [
+        'In English, we read a line from left to right, from its first word to its last. When the line ends, we go back left and down a line, and at the end of the last line we turn the page.',
+        'A space sits between one word and the next, so you can count the words in a line. A word can be long, like butterfly, or as short as one letter, like a. It is still one word.',
+        'Most letters are not words by themselves. B is just one letter, and bed is one word, with its letters side by side. The letters I and a are special, because each can be a whole word.',
+        'A space never goes inside a word. When a space is in the wrong place, or missing, the words are hard to read.',
+      ],
+      keyIdea: 'Read to the right. Then go back left and down a line. A space sits between one word and the next.',
+      example: { kind: 'print', text: 'up in a tree', caption: 'Up, in, a, tree. Four words, with a space between one and the next.' },
       script: [
-        { say: 'In English, we read from left to right. So in the cat sat, the comes first, because it is on the left.', show: { kind: 'letters', text: 'the cat sat' } },
-        { say: 'Then we move right. After the comes cat, and after cat comes sat, the last word, on the right.', show: { kind: 'letters', text: 'the cat sat' } },
-        { say: 'A space sits between each word and the next. Count the words, the, cat and sat, and you get three.', show: { kind: 'letters', text: 'the cat sat' } },
-        { say: 'Letters go the same way. In A B C, A comes first, on the left, and C comes last.', show: { kind: 'letters', text: 'A B C' } },
-        { say: 'Reading the other way scrambles the words. Sat cat the does not make sense, so in English, always start on the left.', show: { kind: 'letters', text: 'sat cat the' } },
-        { say: 'When a line ends, we go back to the left and down to the next line, and keep reading.', show: null },
-        { say: 'Start on the left, go right, then go back to the left and down to the next line.', show: null },
+        { say: 'In English, we read a line from left to right, from its first word to its last. Follow along from the left while I read this one, up in a tree.', show: { kind: 'print', text: 'up in a tree' } },
+        { say: 'A space sits between one word and the next. How many words are in this line? Count with me, up, in, a, tree. Four words!', show: { kind: 'print', text: 'up in a tree' } },
+        { say: 'A word can be long or short. Butterfly is one long word, and a is one short word, so this line has just two words.', show: { kind: 'print', text: 'a butterfly' } },
+        { say: 'Which one is just one letter? The letter B, all alone, and B by itself is not a word. Which one is just one word? Bed, since its letters sit side by side with no space.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'B' }, b: { kind: 'print', text: 'bed' } } },
+        { say: 'Which one is two words? My hat, because there is a space in the middle of it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'bed' }, b: { kind: 'print', text: 'my hat' } } },
+        { say: 'The letters I and a are special, because each one can be a whole word all by itself. I see a bug has both of them.', show: { kind: 'print', text: 'I see a bug' } },
+        { say: 'Which word do we read first? My, on the left. Which word do we read right after the first word? Old.', show: { kind: 'print', text: 'my old red hat' } },
+        { say: 'Which word do we read last? Hat, the one on the right, with nothing after it. Which word do we read right before the last word? Red.', show: { kind: 'print', text: 'my old red hat' } },
+        { say: 'A space goes between words, and never inside one. Here is a big dog, two times. Which one has its spaces in the right places? The top one! The bottom one has a space inside the word big.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a big dog' }, b: { kind: 'print', text: 'a b ig dog' } } },
+        { say: 'What if a space is missing? Then two words get stuck together, and that is hard to read.', show: { kind: 'print', text: 'abig dog' } },
+        { say: 'A page can have lots of lines. We read the top line, then the middle line, and then the bottom line. A red kite, up in the sky, on a windy day.', show: { kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a red kite' }, b: { kind: 'print', text: 'up in the sky' } }, b: { kind: 'print', text: 'on a windy day' } } },
+        { say: 'The top line on this page is done, and there is another one below. What do we do next? Go back left and down, the way the arrow goes.', show: { kind: 'icon', name: 'page~sweep' } },
+        { say: 'We read to the end of the top line, a red kite. Which word do we read next? Up, the first word on the middle line!', show: { kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a red kite' }, b: { kind: 'print', text: 'up in the sky' } }, b: { kind: 'print', text: 'on a windy day' } } },
+        { say: 'This dot shows where we are on the page. What do we do next? We are at the start of a line, so we read to the right.', show: { kind: 'icon', name: 'page~three-start-two' } },
+        { say: 'Now the dot is at the end of the last line, and there are no more lines. What do we do next? Turn the page!', show: { kind: 'icon', name: 'page~three-end-three' } },
+        { say: 'So we read to the right, go back left and down, and turn the page when its last line ends.', show: { kind: 'icon', name: 'page~sweep' } },
+        { say: 'Your turn, with a grown-up. Open a book and pick one line. Count its words together, and hunt for the longest one.', show: { kind: 'icon', name: 'book~cover' } },
       ],
     },
-    sources: ['Aligned with TEKS K.2D.ii in part (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep; this lesson teaches that reading moves from left to right, and then back to the left and down to the next line, and leaves out holding a book right side up and turning its pages) and K.2D.iii (recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries) and CCSS RF.K.1.A.'],
-    generators: ['rw-first', 'rw-last', 'rw-next', 'rw-count-words', 'rw-which-way'],
+    sources: ['Aligned with Texas TEKS K.2D.iii (19 TAC §110.2, Adopted 2017: recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries), K.2D.iv (recognizing the difference between a letter and a printed word) and K.2D.ii in part (holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep; this lesson teaches reading from left to right and top to bottom with the sweep back, and turning the page after its last line, and leaves out holding a book right side up, which pre-K 4\'s Which way we read teaches, and turning the pages of a real book) and Common Core RF.K.1.A (follow words from left to right, top to bottom, and page by page) and RF.K.1.C (understand that words are separated by spaces in print).'],
+    generators: ['rw-count-words', 'rw-order', 'rw-sweep', 'rw-letter-or-word', 'rw-spaces', 'rw-what-next'],
   },
+  // The parts of a book (new in pass QR, engineer L6, K.2D.i). Pre-K knows a book's front from its back. The new idea here: a book tells you
+  // about itself before its story starts. Its title is in two places, on the front cover and again on the title page inside, and the title
+  // page names the people who made it, the author, who wrote the words, and the illustrator, who made the pictures, who can be one person.
+  // Each book is drawn four ways (QR6_PARTS): closed from the front and from the back, open at its title page, and open at a story page, so
+  // a question can ask for a part beside the parts a child mixes it up with.
+  {
+    id: 'parts-of-a-book',
+    order: 27,   // its place in pass QR's plan; engineer L7 writes the course's order whole
+    title: 'The parts of a book',
+    tagline: 'Covers and the title page',
+    requires: ['which-way-we-read'],
+    lesson: {
+      paragraphs: [
+        'A book tells you about itself before its story starts. The front cover is on the outside, and it shows the title, which is the book\'s name.',
+        'Open the front cover, and near the start you find the title page. It has the title again, and the names of the people who made the book. After the title page comes the story.',
+        'The author writes the words. The illustrator makes the pictures. Sometimes two people share the jobs, and sometimes one person does both.',
+        'The back cover is on the outside too, and it comes last. It often has a few words that tell what the book is about.',
+      ],
+      keyIdea: 'The front cover comes first, and the back cover comes last. The title page is inside, and it says who made the book.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'book~kite-front' }, b: { kind: 'icon', name: 'book~kite-title' }, caption: 'A book\'s front cover, and its title page inside.' },
+      script: [
+        { say: 'A book tells you about itself before its story starts. Let\'s meet the parts of this book, one at a time.', show: { kind: 'icon', name: 'book~kite-front' } },
+        { say: 'What part of the book is this? The front cover! It is on the outside, with the title and a big picture.', show: { kind: 'icon', name: 'book~kite-front' } },
+        { say: 'The title is the book\'s name. This title says, Red Kite.', show: { kind: 'print', text: 'Red Kite' } },
+        { say: 'Turn the book over, and this is the back cover. It has no title on this book, just a few small words that tell what the book is about.', show: { kind: 'icon', name: 'book~kite-back' } },
+        { say: 'Now open the book. This is the title page. It has the title again, and under it are the names of the people who made the book.', show: { kind: 'icon', name: 'book~kite-title' } },
+        { say: 'Which one is the title page? The open book! The closed one shows us the front cover, and the title page is inside.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~kite-front' }, b: { kind: 'icon', name: 'book~kite-title' } } },
+        { say: 'So a book has its title in two places, on the outside and on the inside. The front cover says Red Kite. Which title is on the title page? Red Kite!', show: { kind: 'print', text: 'Red Kite' } },
+        { say: 'Whose names are on the title page? One is the author, the person who writes the words. An author can use a pencil, a pen or a computer.', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'The other one is the illustrator, the person who makes the pictures. An illustrator can draw them with a crayon, paint them, or cut them out of paper.', show: { kind: 'icon', name: 'crayon' } },
+        { say: 'One person can do both jobs. Lupita wrote a book about a kite, and she drew the pictures too. Is Lupita the author, the illustrator, or both? Both!', show: { kind: 'icon', name: 'book~kite-front' } },
+        { say: 'After the title page comes the story. This is a story page of the book, with a picture and lots of words to read.', show: { kind: 'icon', name: 'book~kite-story' } },
+        { say: 'Which one comes first? The front cover. Which one comes right after the front cover? In this book, the title page.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~kite-front' }, b: { kind: 'icon', name: 'book~kite-title' } } },
+        { say: 'Which one comes right before the back cover? The story page. Which one comes last? The back cover, when the whole book is done.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~kite-story' }, b: { kind: 'icon', name: 'book~kite-back' } } },
+        { say: 'Your turn, with a grown-up. Pick a book, and find its front cover, its back cover and its title page. Then ask, who made this book?', show: { kind: 'icon', name: 'book~kite-front' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2D.i (19 TAC §110.2, Adopted 2017: identifying the front cover, back cover, and title page of a book) and Common Core RI.K.5 (identify the front cover, back cover, and title page of a book) and RI.K.6 in part (name the author and illustrator of a text and define the role of each in presenting the ideas or information in a text; this lesson teaches what an author and an illustrator each do, and leaves out naming them for a real book, which its turn asks a child to do with a grown-up).'],
+    generators: ['bp-which-part', 'bp-name-part', 'bp-same-title', 'bp-who-made-it', 'bp-what-order'],
+  },
+  // What a word means, rebuilt in pass QR (engineer L6, from KRA's section 13), so it teaches what K.3B says: a new word's meaning found from a
+  // picture and from the words around it, and then checked. The shapes and number words it asked went back to math. The new idea: a word you do
+  // not know is a puzzle with clues, so look, listen, and try your guess to see if it makes sense. The ten words are new to the app's younger
+  // lessons (QR6_WORDS), and each is drawn beside its near miss, the same thing in another state (a door open a little, a door shut), so a
+  // child needs the word and not only the thing it is about. Each meaning was read against Merriam-Webster's entry in engineer L6's words.
   {
     id: 'word-meanings',
     order: 28,
     title: 'What a word means',
-    tagline: 'Pictures tell you',
+    tagline: 'Hunt for clues',
     requires: ['sounding-out'],
     lesson: {
-      paragraphs: ['Many words name something, and a picture can show what a word names. When you meet a new word, look at the picture for a clue. If the word says circle and the picture shows a round shape with no corners, the word and the picture match.', 'Some words name flat shapes. A square has four sides that are all the same length, a triangle has three sides and three corners, and a long rectangle has four sides, two long and two short.', 'Some words name solid things. A ball is round all over, a box has six flat sides like a block, a can has two flat ends and one curved side, and a cone is round at one end and comes to a point.', 'Number words tell how many. One, two, three, four, five and six each name a count, so three dots go with the word three.'],
-      keyIdea: 'A picture can show what a word means. Check that the word and the picture name the same thing.',
-      example: { kind: 'shape', name: 'circle', size: 'small', caption: 'Circle. The picture shows a circle.' },
+      paragraphs: [
+        'Sometimes a book says a word you do not know. That word is a puzzle, and you can hunt for clues.',
+        'The first clue is the picture. If the book says the door was ajar, look at the door. It is open a little, so ajar means open a little.',
+        'The next clue is in the words around it. The dog was drenched, and water dripped off his ears, so drenched means wet all over.',
+        'Then check your guess. Try the new word in a sentence, and ask if it makes sense. A new word can fit other things too, since a garage door can be ajar as well as this one.',
+      ],
+      keyIdea: 'When a word is new, look at the picture, listen to the words around it, and check your guess.',
+      example: { kind: 'icon', name: 'door~gap', caption: 'Ajar means open a little.' },
       script: [
-        { say: 'Circle. This picture shows a circle, round with no corners. The word and the picture match.', show: { kind: 'shape', name: 'circle' } },
-        { say: 'A square has four sides that are all the same length.', show: { kind: 'shape', name: 'square' } },
-        { say: 'A triangle has three sides and three corners.', show: { kind: 'shape', name: 'triangle' } },
-        { say: 'A long rectangle has four sides, two long and two short.', show: { kind: 'shape', name: 'rectangle' } },
-        { say: 'Some words name solid things. A ball is round all over.', show: { kind: 'solid', name: 'sphere' } },
-        { say: 'A box has six flat sides, like a block.', show: { kind: 'solid', name: 'cube' } },
-        { say: 'A can has two flat ends and one curved side.', show: { kind: 'solid', name: 'cylinder' } },
-        { say: 'A cone is round at one end and comes to a point, like an ice cream cone.', show: { kind: 'solid', name: 'cone' } },
-        { say: 'Number words tell how many. Three dots go with the word three.', show: { kind: 'dots', count: 3 } },
-        { say: 'Read the word, look at the picture, and check that they name the same thing.', show: null },
+        { say: 'Sometimes a book says a word you do not know. Be a word detective, and hunt for clues!', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'The first clue is the picture. The book says, the door was ajar. What does ajar mean? Look, this door is open a little, so ajar means open a little.', show: { kind: 'icon', name: 'door~gap' } },
+        { say: 'Is this door ajar? No, because it is shut all the way.', show: { kind: 'icon', name: 'door~shut' } },
+        { say: 'Which one is wilted? The flower that hangs its head! Wilted means droopy, and a flower can droop when it needs water.', show: { kind: 'pair', a: { kind: 'icon', name: 'flower~droop' }, b: { kind: 'icon', name: 'flower~tall' } } },
+        { say: 'The bird perched on the fence. Perched means sat up high on something.', show: { kind: 'icon', name: 'bird~perch' } },
+        { say: 'A mouse nibbled this cookie. Nibbled means ate with tiny bites, so most of the cookie is still here.', show: { kind: 'icon', name: 'cookie~nibble' } },
+        { say: 'The next clue is in the words around it. Listen to this, the dog was drenched, and water dripped off his ears.', show: { kind: 'icon', name: 'dog~drenched' } },
+        { say: 'Which words help tell you what drenched means? Water dripped off his ears! So the dog is wet all over, and that is what drenched means.', show: { kind: 'icon', name: 'dog~drenched' } },
+        { say: 'The yarn got tangled. Tangled means twisted up in knots, so nobody can knit with it yet.', show: { kind: 'icon', name: 'yarn~tangle' } },
+        { say: 'The pumpkin was gigantic. Gigantic means very, very big, and this pumpkin is bigger than a dog!', show: { kind: 'icon', name: 'pumpkin~giant' } },
+        { say: 'They floated on a raft. What is a raft? It is a flat boat, made of logs tied together with rope. Who could use a raft? A family crossing a pond!', show: { kind: 'icon', name: 'raft~river' } },
+        { say: 'Look, a prairie dog ran down into its burrow. A burrow is a hole an animal digs to live in. Who else could live in a burrow? A rabbit!', show: { kind: 'icon', name: 'burrow~home' } },
+        { say: 'The frame was crooked. Crooked means not straight, so one side hangs lower than the other.', show: { kind: 'icon', name: 'frame~tilt' } },
+        { say: 'Now check your guess. Which one makes sense? The door was ajar, so a kitten squeezed through the gap. Yes, that makes sense, because there is a little gap.', show: { kind: 'icon', name: 'door~gap' } },
+        { say: 'A new word can fit other things too. What else could be ajar? A garage door could, because it opens and shuts. A rock could not!', show: { kind: 'icon', name: 'door~gap' } },
+        { say: 'So when a book has a new word, look at the picture, listen to the words around it, and check your guess.', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'Your turn, with a grown-up. Listen to a book, and stop at a new word. Hunt for clues, and say what you think it means.', show: { kind: 'icon', name: 'book~cover' } },
       ],
     },
-    sources: ['Aligned with TEKS K.3B (use illustrations and texts the student is able to read or hear to learn or clarify word meanings) and K.3C in part (identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations; this lesson teaches words that name shapes and solid things, and leaves out words for actions, directions, positions, sequences, colors, textures and locations) and CCSS RI.K.7.'],
-    generators: ['rm-match-picture', 'rm-pick-word', 'rm-does-match', 'rm-count-word', 'rm-shape-word'],
+    sources: ['Aligned with Texas TEKS K.3B (19 TAC §110.2, Adopted 2017: use illustrations and texts the student is able to read or hear to learn or clarify word meanings) and Common Core RI.K.4 in part (with prompting and support, ask and answer questions about unknown words in a text; this lesson teaches answering them, and leaves out the child asking, which its turn invites) and L.K.5.C (identify real-life connections between words and their use).'],
+    generators: ['wm-find', 'wm-meaning', 'wm-clue', 'wm-makes-sense', 'wm-what-else'],
   },
   {
     id: 'trace-slant-letters',
@@ -57742,84 +57819,312 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Which way we read. A line of three or four short words; the child says which comes first.
-const READ_LINES = [['the', 'cat', 'sat'], ['I', 'see', 'a', 'dog'], ['we', 'can', 'run'], ['my', 'red', 'hat'], ['big', 'fish', 'swim'], ['go', 'up', 'the', 'hill']];
+// Which way we read, rebuilt in pass QR (engineer L6): six banks, one for each thing the lesson teaches. Every line a question asks about is
+// printed and never read aloud, and so is every tile (a print: tile), so a child finds the word on the page; a line stays all small letters,
+// with no mark at its end, so a capital or a period never gives a place away. The reasons read the tapped word by where it sits, never by the
+// answer. The rules test's qr6 block works each answer out again from the printed line alone.
+const qr6Print = (t) => `print:${t}`;
+const qr6Why = (why, name = 'That one') => ({ name, why });
+// How many words: five lines for each count, long and short, so the longest line on the screen is often the one with the fewest words.
+const QR6_COUNT = {
+  2: ['a grasshopper', 'enormous elephants', 'my umbrella', 'up there', 'grasshoppers jump'],
+  3: ['my red hat', 'on the bus', 'one little caterpillar', 'a happy dinosaur', 'we can run'],
+  4: ['on top of it', 'a cup of milk', 'the end of summer', 'I see a frog', 'two very big butterflies'],
+  5: ['a cat on the mat', 'a hat for my dog', 'up to the big hill', 'two birds in the tree', 'she can go up it'],
+};
+// First, last, right after the first and right before the last: twelve lines of four different words. No reason says a word of these lines.
+const QR6_LINES = ['we saw two frogs', 'her big dog ran', 'our bird sat down', 'she got new shoes', 'our cat can jump', 'fish swim very fast', 'he ate his plum', 'they sing every night', 'put down your coat', 'we made hot soup', 'my kite flew away', 'some ducks were loud'];
+const QR6_PLACES = [
+  { ask: 'first', at: 0, say: 'We start on the left, so we read this word first.', why: { 1: 'has a word before it, on its left.', 2: 'has words before it, on its left.', 3: 'is at the end of the line, so we read it last.' } },
+  { ask: 'last', at: 3, say: 'It is at the end of the line, on the right, so we read it last.', why: { 0: 'is at the start of the line, so we read it first.', 1: 'has words after it, on its right.', 2: 'has a word after it, on its right.' } },
+  { ask: 'right after the first word', at: 1, say: 'We read the first word, and then the word just to its right.', why: { 0: 'is the first word. Look at the one just to its right.', 2: 'comes too late. Look nearer to the start.', 3: 'is at the end of the line. Look nearer to the start.' } },
+  { ask: 'right before the last word', at: 2, say: 'It is just to the left of the last word, so we read it right before.', why: { 0: 'is at the start of the line. Look nearer to the end.', 1: 'comes too soon. Look nearer to the end.', 3: 'is the last word. Look at the one just to its left.' } },
+];
+// Three lines on a page, and what is read when one of the first two ends. Every word a question offers differs from the other two.
+const QR6_PAGES = [['six gray geese', 'flew over us', 'toward the lake'], ['two green frogs', 'sat by the pond', 'in the rain'], ['the little boat', 'went over waves', 'near an island'], ['my old bike', 'has new wheels', 'and a bell'], ['one big bear', 'took her nap', 'under tall trees'], ['the brown dog', 'ran very fast', 'after his ball'], ['we baked bread', 'round and warm', 'then everyone ate'], ['a tiny seed', 'grew every day', 'into this flower']];
+const qr6Page = ([a, b, c]) => ({ kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'print', text: a }, b: { kind: 'print', text: b } }, b: { kind: 'print', text: c } });
+// A letter, one word and two words. The letters are capitals that are no word alone (never I or A), and one word is often longer than the two.
+const QR6_LETTERS = ['B', 'D', 'G', 'K', 'M', 'R', 'S', 'T'];
+const QR6_ONE = ['elephant', 'sun', 'dinosaur', 'caterpillar', 'frog', 'umbrella', 'fish', 'pancake'];
+const QR6_TWO = ['a cat', 'the bus', 'red ball', 'big tree', 'hot soup', 'my dog', 'blue bugs', 'her book'];
+const QR6_KINDS = [
+  { ask: 'Which one is just one letter?', kind: 'letter', say: 'This is a letter, all by itself.' },
+  { ask: 'Which one is just one word?', kind: 'word', say: 'Its letters sit side by side with no space, so it is one word.' },
+  { ask: 'Which one is two words?', kind: 'two', say: 'There is a space in the middle, so it is two words.' },
+];
+const QR6_KIND_WHY = {
+  letter: { word: 'is a letter, and that letter is not a word by itself.', two: 'is a letter, all by itself.' },
+  word: { letter: 'has lots of letters, side by side.', two: 'has no space in it, so it is just one.' },
+  two: { letter: 'has lots of letters, and a space too.', word: 'has a space in it. Count what is on each side.' },
+};
+// Spaces in the right places: each phrase, the phrase with one space missing, and the phrase with a space inside a word, two ways. No piece a
+// space breaks off is a word of its own. A question shows the right one with two wrong ones of any kind, so its number of spaces, or its
+// length, never picks it: it has the most spaces, the fewest or the middle number, equally often.
+const QR6_SPACED = [['my red hat', 'myred hat', 'my r ed hat', 'm y red hat'], ['a big bus', 'abig bus', 'a bi g bus', 'a big bu s'], ['two wet dogs', 'two wetdogs', 'two w et dogs', 'tw o wet dogs'], ['on the bed', 'onthe bed', 'on th e bed', 'on the b ed'], ['he can jump', 'hecan jump', 'he can ju mp', 'he ca n jump'], ['we see birds', 'we seebirds', 'we see bi rds', 'we s ee birds'], ['her new kite', 'hernew kite', 'her n ew kite', 'her new ki te'], ['up the tree', 'up thetree', 'up the tr ee', 'up th e tree'], ['a hot day', 'ahot day', 'a h ot day', 'a hot da y'], ['my best friend', 'mybest friend', 'my b est friend', 'my best frie nd'], ['six green frogs', 'six greenfrogs', 'six gr een frogs', 'six green fro gs'], ['run to me', 'runto me', 'r un to me', 'run to m e']];
+// What to do next: a page of two, three or four lines with a dot on it (page~three-end-two is the end of line two of three, drawn in ui.jsx's
+// ICON_LOOKS). A dot at a line's start or middle: read on. At a line's end: back and down, or, at the last line's end, turn the page. The dot
+// stands on a last line, and at a line's end, for more than one answer, so neither tells alone.
+const QR6_DOTS = {
+  right: ['two-start-two', 'three-start-one', 'three-start-three', 'four-middle-three', 'four-start-four', 'three-middle-three'],
+  sweep: ['two-end-one', 'three-end-one', 'three-end-two', 'four-end-one', 'four-end-two', 'four-end-three'],
+  turn: ['two-end-two', 'three-end-three', 'four-end-four'],
+};
+const QR6_DO = { right: 'Read to the right', sweep: 'Go back left and down', turn: 'Turn the page' };
+const QR6_DO_NAME = { right: 'Reading to the right', sweep: 'Going back left', turn: 'Turning the page' };
+const QR6_DO_SAY = { right: 'This line is not done yet, so we keep reading to the right.', sweep: 'This line is done, and there is another one below. So we go back left and down.', turn: 'That was the last line on the page, so we turn the page.' };
+const QR6_DO_WHY = {
+  right: { sweep: 'comes at the end of a line, and we are not there yet.', turn: 'comes after the last line ends, and we are not there yet.' },
+  sweep: { right: 'works until a line ends, and this line is done.', turn: 'comes after the last line ends, and there is more to read here.' },
+  turn: { right: 'works until a line ends, and this line is done.', sweep: 'needs another line below, and this one is the last.' },
+};
 Object.assign(GENERATORS, {
-  'rw-first': (rng) => {
-    const line = pick(rng, READ_LINES);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: 'Which word do we read first?', choices: shuffle(rng, [...new Set(line)]), answer: line[0],
-      explain: `In English, we start reading on the left, so the first word is ${line[0]}.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
-  },
-  'rw-last': (rng) => {
-    const line = pick(rng, READ_LINES);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: 'Which word do we read last?', choices: shuffle(rng, [...new Set(line)]), answer: line[line.length - 1],
-      explain: `In English, we read toward the right, so the last word in the line is ${line[line.length - 1]}.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
-  },
-  'rw-next': (rng) => {
-    const line = pick(rng, READ_LINES); const i = randInt(rng, 0, line.length - 2);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: `Which word comes right after the word ${line[i]}?`, choices: shuffle(rng, [...new Set(line)].filter((w) => w !== line[i])), answer: line[i + 1],
-      explain: `After ${line[i]} comes ${line[i + 1]}, because in English we read to the right.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
-  },
   'rw-count-words': (rng) => {
-    const line = pick(rng, READ_LINES);
-    return { type: 'choice', story: `${line.join(' ')}`, prompt: 'How many words are in this line?', choices: ['3', '4', '5'], answer: String(line.length),
-      explain: `Count the words from left to right, ${line.join(', ')}. That makes ${NUMBER_NAMES[line.length]} words.`, visual: { kind: 'letters', text: line.join(' ') }, explainVisual: null };
+    const n = pick(rng, [2, 3, 4, 5]); const line = pick(rng, QR6_COUNT[n]); const words = line.split(' '); const long = words.some((w) => w.length > 6); const choices = ['2', '3', '4', '5'];
+    return { type: 'choice', story: 'Look at this line.', prompt: 'How many words are in this line?', choices, answer: String(n), aboutWords: [`${n} words`],
+      explain: `Count the words, ${words.join(', ')}. That makes ${NUMBER_NAMES[n]} words.`, visual: { kind: 'print', text: line }, explainVisual: null,
+      whyNot: p3WhyNot(choices, String(n), (c) => qr6Why(Number(c) === n - 1 ? 'is how many spaces there are. Count the words, not the spaces.' : Number(c) < n ? 'is too few. Point to each word as you count.' : long ? 'is too many. A long word is still just one word.' : 'is too many. Count each word just once.', capFirst(NUMBER_NAMES[Number(c)]))), alsoRight: [] };
   },
-  'rw-which-way': (rng) => {
-    const yes = randInt(rng, 0, 1) === 1;
-    return { type: 'choice', story: yes ? 'In English, we read from left to right, A then B then C.' : 'In English, we read from right to left, C then B then A.', prompt: 'Is this right?', choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? 'In English, we read from left to right, so A comes first, then B, then C. This is right.' : 'In English, we read from left to right, not right to left, so A comes first and C comes last.', visual: { kind: 'letters', text: 'A B C' }, explainVisual: null };
+  'rw-order': (rng) => {
+    const line = pick(rng, QR6_LINES); const words = line.split(' '); const p = pick(rng, QR6_PLACES);
+    const others = shuffle(rng, [0, 1, 2, 3].filter((i) => i !== p.at)).slice(0, 2); const choices = shuffle(rng, [p.at, ...others]).map((i) => qr6Print(words[i])); const answer = qr6Print(words[p.at]);
+    return { type: 'choice', story: 'Look at this line.', prompt: `Which word do we read ${p.ask}?`, choices, answer, aboutWords: [`${p.ask} word`],
+      explain: p.say, visual: { kind: 'print', text: line }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(p.why[words.indexOf(c.slice(6))], `The word ${c.slice(6)}`)), alsoRight: [] };
+  },
+  'rw-sweep': (rng) => {
+    const page = pick(rng, QR6_PAGES); const i = randInt(rng, 0, 1); const now = page[i].split(' '); const next = page[i + 1].split(' ');
+    const last = next[next.length - 1]; const choices = shuffle(rng, [next[0], last, now[0]]).map(qr6Print); const answer = qr6Print(next[0]);
+    return { type: 'choice', story: `We read to the end of the ${i ? 'middle' : 'top'} line.`, prompt: 'Which word do we read next?', choices, answer, aboutWords: [`after the ${i ? 'middle' : 'top'} line`],
+      explain: 'We go back left and down a line, so we read the first word on that line.', visual: qr6Page(page), explainVisual: null,
+      whyNot: { [qr6Print(last)]: qr6Why('is at the end of its line. Go back to the left first.', `The word ${last}`), [qr6Print(now[0])]: qr6Why('starts the line we just read. Go down to the next one.', `The word ${now[0]}`) }, alsoRight: [] };
+  },
+  'rw-letter-or-word': (rng) => {
+    const tiles = { letter: pick(rng, QR6_LETTERS), word: pick(rng, QR6_ONE), two: pick(rng, QR6_TWO) }; const k = pick(rng, QR6_KINDS);
+    const choices = shuffle(rng, Object.values(tiles)).map(qr6Print); const answer = qr6Print(tiles[k.kind]);
+    return { type: 'choice', story: null, prompt: k.ask, choices, answer, aboutWords: [k.kind === 'two' ? 'two words' : `one ${k.kind}`],
+      explain: k.say, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(QR6_KIND_WHY[Object.keys(tiles).find((t) => tiles[t] === c.slice(6))][k.kind])), alsoRight: [] };
+  },
+  'rw-spaces': (rng) => {
+    const [right, joined, splitA, splitB] = pick(rng, QR6_SPACED);
+    const kind = pick(rng, ['missing', 'missing and inside', 'inside']); const wrong = { missing: [joined, right.replace(/ /g, '')], 'missing and inside': [joined, pick(rng, [splitA, splitB])], inside: [splitA, splitB] }[kind];
+    const choices = shuffle(rng, [right, ...wrong]).map(qr6Print); const answer = qr6Print(right);
+    return { type: 'choice', story: `Listen. ${capFirst(right)}.`, printedStory: 'Listen, and look at the writing.', unvoicedStory: UNVOICED_SPACING, prompt: 'Which one has its spaces in the right places?', choices, answer, aboutWords: [`spaces ${kind}`],
+      explain: 'There is a space between one word and the next, and never inside a word.', visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(c === qr6Print(joined) ? 'has two words stuck together, with a space missing.' : !c.includes(' ') ? 'has no spaces at all, so its words run together.' : 'has a space inside a word, so that word is broken in two.')), alsoRight: [] };
+  },
+  'rw-what-next': (rng) => {
+    const act = pick(rng, Object.keys(QR6_DOTS)); const page = pick(rng, QR6_DOTS[act]); const choices = shuffle(rng, Object.values(QR6_DO));
+    const actOf = (c) => Object.keys(QR6_DO).find((a) => QR6_DO[a] === c);
+    return { type: 'choice', story: 'This dot shows where we are on the page.', prompt: 'What do we do next?', choices, answer: QR6_DO[act], aboutWords: [act === 'turn' ? 'end of a page' : act === 'sweep' ? 'end of a line' : 'still on a line'],
+      explain: QR6_DO_SAY[act], visual: { kind: 'icon', name: `page~${page}` }, explainVisual: null,
+      whyNot: p3WhyNot(choices, QR6_DO[act], (c) => qr6Why(QR6_DO_WHY[act][actOf(c)], QR6_DO_NAME[actOf(c)])), alsoRight: [] };
   },
 });
 
-// Word meanings from pictures. The pictures are the shapes and counts the child already knows.
-// A square is a rectangle too (TEKS K.6A; the app's rule since pass JW), so the word rectangle and a drawn square are never set
-// against each other, the one asked and the other offered, where both would be right (round three, pass MO: What a word means and
-// grade 1's Read the word did). A long rectangle beside the word square is a fair wrong choice, since it is not a square.
-function rectangleWordOnSquare(word, drawn) { return word === 'rectangle' && drawn === 'square'; }
-const MEANING_ITEMS = [
-  { word: 'circle', visual: { kind: 'shape', name: 'circle' } }, { word: 'square', visual: { kind: 'shape', name: 'square' } },
-  { word: 'triangle', visual: { kind: 'shape', name: 'triangle' } }, { word: 'rectangle', visual: { kind: 'shape', name: 'rectangle' } },
-  { word: 'ball', visual: { kind: 'solid', name: 'sphere' } }, { word: 'box', visual: { kind: 'solid', name: 'cube' } },
-  { word: 'can', visual: { kind: 'solid', name: 'cylinder' } }, { word: 'cone', visual: { kind: 'solid', name: 'cone' } },
-];
-// The wrong words and pictures beside a meaning word: its own kind only, a flat shape beside flat shapes and a solid beside solids
-// (pass PP: a circle beside a ball, or a square beside a box, let two answers be fair).
-const meaningOthers = (it) => MEANING_ITEMS.filter((x) => x.word !== it.word && x.visual.kind === it.visual.kind);
-const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six'];
-// What each meaning word looks like, so every explanation gives the reason the picture fits (pass JV).
-const MEANING_HOW = { circle: 'It is round, with no corners', square: 'It has four sides that are all the same length', triangle: 'It has three sides and three corners', rectangle: 'It has four sides, two long and two short', ball: 'It is round all over', box: 'It has six flat sides', can: 'It has two flat ends and one curved side', cone: 'It is round at one end and comes to a point' };
-const NUMBER_NAMES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];   // by value, so five is at 5
+// The parts of a book (new in pass QR, engineer L6). Three books, each drawn four ways (book~kite-front and the rest, QR6Book in ui.jsx).
+// QR6_PARTS says each part's name, where it sits from the front of the book to the back, and whether it is on the outside.
+const QR6_BOOKS = ['kite', 'duck', 'moon'];
+const QR6_PARTS = {
+  front: { said: 'The front cover', at: 0, outside: true, say: 'It is on the outside, with the title and a big picture.' },
+  title: { said: 'The title page', at: 1, outside: false, say: 'It is inside, with the title again and the names of the people who made the book.' },
+  story: { said: 'A story page', at: 2, outside: false, say: 'It is inside, with a picture and lots of words to read.' },
+  back: { said: 'The back cover', at: 3, outside: true, say: 'It is on the outside, and we see it last.' },
+};
+const qr6Book = (book, part) => `icon:book~${book}-${part}`;
+const qr6PartOf = (c) => String(c).split('-').pop();
+// Why a tapped part is not the part asked for, by picture (which part) and by name (what part is this).
+function qr6PartWhy(tapped, asked) {
+  if (tapped === 'story' && asked === 'title') return 'is part of the story, with lots of words to read.';
+  if (QR6_PARTS[tapped].outside && !QR6_PARTS[asked].outside) return 'is on the outside, and we need to open the book.';
+  if (!QR6_PARTS[tapped].outside) return 'is inside the book, and we need the outside.';
+  return tapped === 'front' ? 'has a big picture, and we see it before we open the book.' : 'is what we see when the whole book is done.';
+}
+function qr6NameWhy(tapped, shown) {
+  const open = !QR6_PARTS[shown].outside;
+  if (QR6_PARTS[tapped].outside) return open ? 'is on the outside, and this book is open.' : tapped === 'front' ? 'has the title and a big picture on it.' : 'comes last, on the other side of the book.';
+  if (!open) return 'is inside, and this book is closed.';
+  return tapped === 'title' ? 'has the title and the names of the people who made the book.' : 'has a picture and lots of words to read.';
+}
+// The order of the parts. A real book can have other pages between them, so each question offers only the parts its pictures show.
+const QR6_ORDER = [{ part: 'front', ask: 'Which one comes first?' }, { part: 'title', ask: 'Which one comes right after the front cover?' }, { part: 'story', ask: 'Which one comes right before the back cover?' }, { part: 'back', ask: 'Which one comes last?' }];
+const QR6_ORDER_WHY = {
+  front: { title: 'is the front cover itself, on the outside.', other: 'comes at the very start of the book.' },
+  title: { story: 'comes earlier, and it tells who made the book.', other: 'is inside, so there is something on each side of it.' },
+  story: { title: 'comes later, when we are reading along.', other: 'is inside, so there is something on each side of it.' },
+  back: { story: 'is the back cover itself, on the outside.', other: 'comes at the very end of the book.' },
+};
+// The same title in two places. Each title has a word that can change to one that looks like it, and a second word that can too, so a wrong
+// title has one or both changed; which two wrong ones are shown changes, so the title most like the others is right only a third of the time.
+const QR6_TITLES = [['The Lost', 'The Last', 'Hat', 'Cat'], ['Moon', 'Noon', 'Night', 'Light'], ['Duck', 'Luck', 'Day', 'Bay'], ['Snow', 'Slow', 'Fox', 'Box'], ['Big', 'Dig', 'Boat', 'Goat'], ['A Blue', 'A Glue', 'Bug', 'Rug'], ['Frog', 'From', 'Pond', 'Bond'], ['Ten', 'Tan', 'Bears', 'Pears'], ['My Red', 'My Bed', 'Sled', 'Shed'], ['Hot', 'Hat', 'Soup', 'Soap'], ['Old', 'Odd', 'Barn', 'Yarn'], ['The Wet', 'The Pet', 'Pig', 'Wig']];
+// Who made it: the names are new to the app and none is like another. The two jobs are told of two people, in either order, or of one person
+// with a second person who only reads the book, so two names never mean two jobs.
+const QR6_MAKERS = ['Leopold', 'Winifred', 'Ottoline', 'Ignatius', 'Perla', 'Rafferty', 'Clementine'];
+const QR6_TOPICS = ['a bear', 'a train', 'the moon', 'a lost sock', 'a tiny frog', 'the sea'];
+const QR6_DRAWS = ['drew', 'painted'];
 Object.assign(GENERATORS, {
-  'rm-match-picture': (rng) => {
-    const it = pick(rng, MEANING_ITEMS);
-    const others = shuffle(rng, meaningOthers(it).filter((x) => !rectangleWordOnSquare(x.word, it.word))).slice(0, 2);
-    return { type: 'choice', story: null, prompt: 'Which word goes with the picture?', choices: shuffle(rng, [it.word, ...others.map((x) => x.word)]), answer: it.word,
-      explain: `${MEANING_HOW[it.word]}, so the word is ${it.word}.`, visual: it.visual, explainVisual: null };
+  'bp-which-part': (rng) => {
+    const book = pick(rng, QR6_BOOKS); const part = pick(rng, ['front', 'title', 'back']);
+    const others = part === 'title' ? ['story', pick(rng, ['front', 'back'])] : [part === 'front' ? 'back' : 'front', pick(rng, ['title', 'story'])];
+    const choices = shuffle(rng, [part, ...others]).map((p) => qr6Book(book, p)); const answer = qr6Book(book, part);
+    return { type: 'choice', story: 'Here are three pictures of one book.', prompt: `Which one is ${QR6_PARTS[part].said.toLowerCase()}?`, choices, answer, aboutWords: [QR6_PARTS[part].said.toLowerCase()],
+      explain: `This is ${QR6_PARTS[part].said.toLowerCase()}. ${QR6_PARTS[part].say}`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(qr6PartWhy(qr6PartOf(c), part))), alsoRight: [] };
   },
-  'rm-pick-word': (rng) => {
-    const it = pick(rng, MEANING_ITEMS);
-    const others = shuffle(rng, meaningOthers(it).filter((x) => !rectangleWordOnSquare(it.word, x.word))).slice(0, 2);
-    const key = (x) => `${x.visual.kind}:${x.visual.name}`;
-    return { type: 'choice', story: `The word is ${it.word}.`, prompt: 'Tap the picture that matches.', choices: shuffle(rng, [it, ...others].map(key)), answer: key(it),
-      explain: `This is ${aOrAn(it.word)} ${it.word}. ${MEANING_HOW[it.word]}.`, visual: null, explainVisual: null };
+  'bp-name-part': (rng) => {
+    const book = pick(rng, QR6_BOOKS); const part = pick(rng, Object.keys(QR6_PARTS)); const answer = QR6_PARTS[part].said;
+    const near = { front: 'back', back: 'front', title: 'story', story: 'title' }[part]; const third = pick(rng, Object.keys(QR6_PARTS).filter((p) => p !== part && p !== near));
+    const choices = shuffle(rng, [part, near, third]).map((p) => QR6_PARTS[p].said);
+    return { type: 'choice', story: null, prompt: 'What part of the book is this?', choices, answer, aboutWords: [answer.toLowerCase()],
+      explain: `This is ${answer[0].toLowerCase()}${answer.slice(1)}. ${QR6_PARTS[part].say}`, visual: { kind: 'icon', name: `book~${book}-${part}` }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(qr6NameWhy(Object.keys(QR6_PARTS).find((p) => QR6_PARTS[p].said === c), part), c)), alsoRight: [] };
   },
-  'rm-does-match': (rng) => {
-    const it = pick(rng, MEANING_ITEMS); const yes = randInt(rng, 0, 1) === 1;
-    // A drawn square matches the word rectangle (a square is a rectangle too), so it is never the picture that does not match.
-    const shown = yes ? it : pick(rng, meaningOthers(it).filter((x) => !rectangleWordOnSquare(it.word, x.word)));
-    return { type: 'choice', story: `The word says ${it.word}.`, prompt: 'Does the picture match?', choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? `The word says ${it.word}, and the picture shows ${aOrAn(it.word)} ${it.word}, so they match.` : `The word says ${it.word}, but the picture shows ${aOrAn(shown.word)} ${shown.word}, so they do not match.`, visual: shown.visual, explainVisual: null };
+  'bp-same-title': (rng) => {
+    const [a, a2, b, b2] = pick(rng, QR6_TITLES); const right = `${a} ${b}`; const both = `${a2} ${b2}`;
+    const wrong = shuffle(rng, [`${a2} ${b}`, `${a} ${b2}`, both]).slice(0, 2); const choices = shuffle(rng, [right, ...wrong]).map(qr6Print); const answer = qr6Print(right);
+    return { type: 'choice', story: 'This title is on the front cover.', prompt: 'Which title is on the title page?', choices, answer, aboutWords: [`title ${wrong.includes(both) ? (wrong.includes(`${a2} ${b}`) ? 'start' : 'end') : 'both'}`],
+      explain: 'A book has the same title on its front cover and on its title page, so the words match.', visual: { kind: 'print', text: right }, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(c === qr6Print(both) ? 'does not match. More than one of its words is different.' : 'is close. Look again, and check every letter.', 'That title')), alsoRight: [] };
   },
-  'rm-count-word': (rng) => {
-    const n = randInt(rng, 1, 6); const howMany = n === 1 ? 'There is one' : `There are ${NUMBER_WORDS[n - 1]}`;
-    return { type: 'choice', story: null, prompt: 'Which word tells how many?', choices: shuffle(rng, distinctCounts(rng, 3, 6, n).map((c) => NUMBER_WORDS[c - 1])), answer: NUMBER_WORDS[n - 1],
-      explain: `Count the dots, ${countUp(n).toLowerCase()}. ${howMany}, so the word is ${NUMBER_WORDS[n - 1]}.`, visual: { kind: 'dots', count: n }, explainVisual: null };
+  'bp-who-made-it': (rng) => {
+    const job = pick(rng, ['author', 'illustrator', 'both']); const [one, two] = shuffle(rng, QR6_MAKERS); const about = pick(rng, QR6_TOPICS); const drew = pick(rng, QR6_DRAWS); const wordsFirst = rng() < 0.5;
+    const doer = job === 'both' ? one : null; const writer = doer || (job === 'author' ? one : two); const artist = doer || (job === 'illustrator' ? one : two);
+    const story = doer ? (wordsFirst ? `${one} wrote the words of a book about ${about}, and then ${one} ${drew} the pictures. ${two} loves to read it.` : `${two} loves a book about ${about}. ${one} ${drew} its pictures, and ${one} wrote its words.`)
+      : wordsFirst ? `${writer} wrote the words of a book about ${about}. ${artist} ${drew} the pictures.` : `${artist} ${drew} the pictures for a book about ${about}. ${writer} wrote the words.`;
+    const answer = { author: 'The author', illustrator: 'The illustrator', both: 'Both' }[job]; const choices = ['The author', 'The illustrator', 'Both'];
+    const say = { author: `${one} wrote the words, so ${one} is the author.`, illustrator: `${one} ${drew} the pictures, so ${one} is the illustrator.`, both: `${one} wrote the words and ${drew} the pictures, so ${one} is both.` }[job];
+    const why = (c) => c === 'Both' ? `would mean ${one} ${job === 'author' ? 'made the pictures' : 'wrote the words'} too.` : job === 'both' ? `${c === 'The author' ? 'writes the words' : 'makes the pictures'}, and ${one} did one more job.` : c === 'The author' ? `writes the words, and ${two} did that.` : `makes the pictures, and ${two} did that.`;
+    return { type: 'choice', story, prompt: `Is ${one} the author, the illustrator, or both?`, choices, answer, aboutWords: [job === 'both' ? 'both jobs' : job],
+      explain: say, visual: null, explainVisual: null, whyNot: p3WhyNot(choices, answer, (c) => qr6Why(why(c), c)), alsoRight: [] };
   },
-  'rm-shape-word': (rng) => {
-    const it = pick(rng, MEANING_ITEMS.slice(0, 4));
-    return { type: 'choice', story: `Read the word ${it.word}.`, prompt: 'Tap that shape.', choices: shuffle(rng, [it, ...shuffle(rng, MEANING_ITEMS.slice(0, 4).filter((x) => x.word !== it.word && !rectangleWordOnSquare(it.word, x.word))).slice(0, 2)].map((x) => `shape:${x.visual.name}`)), answer: `shape:${it.visual.name}`,
-      explain: `${MEANING_HOW[it.word]}, so this is the ${it.word}.`, visual: null, explainVisual: null };
+  'bp-what-order': (rng) => {
+    const book = pick(rng, QR6_BOOKS); const o = pick(rng, QR6_ORDER); const others = shuffle(rng, Object.keys(QR6_PARTS).filter((p) => p !== o.part)).slice(0, 2);
+    const choices = shuffle(rng, [o.part, ...others]).map((p) => qr6Book(book, p)); const answer = qr6Book(book, o.part);
+    return { type: 'choice', story: 'Here are three pictures of one book.', prompt: o.ask, choices, answer, aboutWords: [`${QR6_PARTS[o.part].said.toLowerCase()} in order`],
+      explain: { front: 'The front cover comes first, before we open the book.', title: 'The title page comes near the start, before the story.', story: 'A story page is inside, and the back cover comes after it.', back: 'The back cover comes last, when the book is done.' }[o.part], visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => { const w = QR6_ORDER_WHY[qr6PartOf(c)]; return qr6Why(w[o.part] || w.other); }), alsoRight: [] };
+  },
+});
+
+// A square is a rectangle too (TEKS K.6A; the app's rule since pass JW), so the word rectangle and a drawn square are never set
+// against each other, the one asked and the other offered, where both would be right (round three, pass MO; since pass QR
+// only grade 1's Read the word asks it). A long rectangle beside the word square is a fair wrong choice, since it is not a square.
+function rectangleWordOnSquare(word, drawn) { return word === 'rectangle' && drawn === 'square'; }
+// Two lists of number words other lessons read: by place, one first (NUMBER_WORDS), and by value, zero first (NUMBER_NAMES).
+const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six'];
+const NUMBER_NAMES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];   // by value, so five is at 5
+
+// What a word means, rebuilt in pass QR (engineer L6). QR6_WORDS holds everything the five banks say about each of the ten words, so a word's
+// picture, its meaning and its reasons can be read, and checked, in one place:
+//   means: the meaning, as the lesson says it, and wrong: other meanings a child could guess, each with what in the picture says no.
+//   yes and no: its picture, and the same kind of thing without it (a door open a little, a door shut), with why the second one is not it.
+//   says: sentences with the word. shows: what a picture of it is, said when it is tapped for another word. apart: words whose pictures could
+//   be argued to show this word too (a drooping stem is not straight), so they never stand beside it.
+//   clue: a short story whose words give the meaning away in one sentence and not in the others, each with what it does tell.
+//   sense: a sentence that makes sense with the word, and two that do not. else: other things the word fits, and things it does not.
+const QR6_WORDS = {
+  ajar: { ask: 'Which one is ajar?', what: 'What does ajar mean?', means: 'Open a little', shows: 'shows something ajar, and that means open a little.', apart: [],
+    says: ['The door was ajar.', 'Someone left the door ajar.'], yes: 'door~gap', no: 'door~shut', noWhy: 'is shut all the way.',
+    wrong: { 'Shut tight': 'does not fit, because we can see past the door.', Broken: 'does not fit, because the door is all in one piece.', 'Painted green': 'names a color, and this door is brown.' },
+    clue: { word: 'The gate was ajar.', clue: 'A puppy slipped in through the gap.', x: { 'It was painted white, with a blue number nine.': 'its color', 'Roses grew beside it.': 'what grew there' } },
+    sense: ['The door was ajar, so a kitten got in.', { 'The door was ajar, so no air could get in.': 'an ajar door lets air in', 'The door was ajar, and it was locked tight.': 'a locked door is shut all the way' }],
+    elseAsk: 'What else could be ajar?', fits: ['A gate', 'A window'], unfit: { 'A banana': 'does not open and shut the way a door does.', 'A spoon': 'has no part that opens.', 'A puddle': 'has nothing to swing or slide.' } },
+  wilted: { ask: 'Which one is wilted?', what: 'What does wilted mean?', means: 'Droopy', shows: 'shows something wilted, and that means droopy.', apart: ['drenched'],
+    says: ['The flower was wilted.', 'By lunch, the flower looked wilted.'], yes: 'flower~droop', no: 'flower~tall', noWhy: 'stands up straight, and its petals do too.',
+    wrong: { 'Growing taller': 'does not fit, because the flower hangs its head.', 'Brand new': 'does not fit, because its petals hang down and look tired.', 'Very prickly': 'does not fit, because this flower has no sharp parts.' },
+    clue: { word: 'The tulips were wilted.', clue: 'Their heads hung down low.', x: { 'They were pink, with a little yellow inside.': 'their color', 'Grandpa planted them.': 'who planted them' } },
+    sense: ['The flower was wilted, so I gave it a drink of water.', { 'The flower was wilted, so it stood up tall.': 'a wilted flower hangs its head', 'The flower was wilted, and it looked fresh and new.': 'a wilted flower looks tired' }],
+    elseAsk: 'What else could be wilted?', fits: ['A leaf', 'A rose'], unfit: { 'A rock': 'is hard, so it never droops.', 'A spoon': 'is hard metal, so it never droops.', 'A cup': 'is not a plant, so it never needs a drink.' } },
+  perched: { ask: 'Which one is perched?', what: 'What does perched mean?', means: 'Sat up high on something', shows: 'shows something perched, and that means it sat up high.', apart: [],
+    says: ['The bird perched on the fence.', 'A bird perched here all morning.'], yes: 'bird~perch', no: 'bird~ground', noWhy: 'is down on the grass.',
+    wrong: { 'Flew far away': 'does not fit, because the bird is still here.', 'Splashed in a puddle': 'does not fit, because there is no water here.', 'Fell fast asleep': 'does not fit, because its eye is open.' },
+    clue: { word: 'An owl perched in the barn.', clue: 'It sat way up on a beam.', x: { 'The barn was red, with a bright green roof.': 'the barn\'s color', 'Hay covered the floor.': 'what was on the floor' } },
+    sense: ['The bird perched on top of the roof.', { 'The bird perched at the bottom of the lake.': 'a perched bird is up high', 'The bird perched, and it flew and flew all day.': 'a perched bird is sitting still' }],
+    elseAsk: 'What else could be perched?', fits: ['An owl on a branch', 'A cat on a wall'], unfit: { 'A fish in a pond': 'is down in the water.', 'A worm under the dirt': 'is down low, in the ground.', 'A turtle on the road': 'is down low, on flat ground.' } },
+  nibbled: { ask: 'Which one was nibbled?', what: 'What does nibbled mean?', means: 'Ate with tiny bites', shows: 'shows something nibbled, and that means eaten with tiny bites.', apart: [],
+    says: ['A mouse nibbled the cookie.', 'Something nibbled this cookie.'], yes: 'cookie~nibble', no: 'cookie~bite', noWhy: 'is missing one huge bite.',
+    wrong: { 'Gulped it all down': 'does not fit, because most of the cookie is left.', 'Baked in an oven': 'is about making a cookie. Look at the marks on its edge.', 'Dropped on the floor': 'does not tell what made the marks on its edge.' },
+    clue: { word: 'The rabbit nibbled a carrot.', clue: 'It took one tiny bite, and then another tiny bite.', x: { 'The carrot was orange.': 'the carrot\'s color', 'It was almost lunchtime.': 'the time' } },
+    sense: ['I nibbled my toast, so most of it was left.', { 'I nibbled my toast, and it was gone in one bite.': 'one bite is not enough to nibble', 'I nibbled my toast with my elbow.': 'we nibble with our teeth' }],
+    elseAsk: 'What else could be nibbled?', fits: ['A leaf', 'Some cheese'], unfit: { 'A puddle': 'is water, and nobody bites water.', 'A rock': 'is too hard to bite.', 'A cloud': 'is too high up, and it is not food.' } },
+  drenched: { ask: 'Which one is drenched?', what: 'What does drenched mean?', means: 'Wet all over', shows: 'shows something drenched, and that means wet all over.', apart: ['raft'],
+    says: ['The dog was drenched.', 'Our dog came home drenched.'], yes: 'dog~drenched', no: 'dog', noWhy: 'has a dry coat, with no drops of water.',
+    wrong: { 'Very sleepy': 'does not fit, because his eyes are wide open.', 'Covered in mud': 'does not fit, because those are drops of water.', 'Ready to play': 'does not tell what is on his fur.' },
+    clue: { word: 'The cat was drenched.', clue: 'Water ran off her tail.', x: { 'Her name was Plum, like the fruit on our tree.': 'her name', 'It was a Tuesday.': 'the day' } },
+    sense: ['My coat got drenched, so we hung it up to dry.', { 'My coat got drenched, and there was not one drop on it.': 'a drenched coat is wet all over', 'My coat got drenched in the hot sunshine.': 'sunshine does not get a coat wet' }],
+    elseAsk: 'What else could be drenched?', fits: ['A boy in the rain', 'A towel in a puddle'], unfit: { 'A cat in the sun': 'is warm and dry.', 'A book on a shelf': 'is dry, with no water near it.', 'A shirt in a drawer': 'is folded up and dry.' } },
+  tangled: { ask: 'Which one is tangled?', what: 'What does tangled mean?', means: 'Twisted up in knots', shows: 'shows something tangled, and that means twisted up in knots.', apart: [],
+    says: ['The yarn got tangled.', 'Look at this tangled yarn.'], yes: 'yarn~tangle', no: 'yarn', noWhy: 'is rolled up neatly in a ball.',
+    wrong: { 'Rolled in a neat ball': 'does not fit, because this yarn goes every which way.', 'Cut into bits': 'does not fit, because the yarn is still one long string.', 'Sewn into a hat': 'does not fit, because nobody could wear this.' },
+    clue: { word: 'The kite string got tangled.', clue: 'It took an hour to pull all the knots out.', x: { 'The kite looked like a fish.': 'how the kite looked', 'The wind was warm.': 'about the wind' } },
+    sense: ['My hair was tangled, so we brushed out the knots.', { 'My hair was tangled, so the comb slid right through.': 'tangled hair stops a comb', 'My hair was tangled, and it was perfectly smooth.': 'smooth hair is not twisted up' }],
+    elseAsk: 'What else could be tangled?', fits: ['A long rope', 'Long hair'], unfit: { 'A plate': 'is stiff, so it cannot twist.', 'A rock': 'is hard, so it cannot twist.', 'A door': 'does not bend or twist.' } },
+  gigantic: { ask: 'Which one is gigantic?', what: 'What does gigantic mean?', means: 'Very, very big', shows: 'shows something gigantic, and that means very, very big.', apart: ['raft', 'ajar', 'burrow', 'crooked'],
+    says: ['The pumpkin was gigantic.', 'We grew a gigantic pumpkin.'], yes: 'pumpkin~giant', no: 'pumpkin~little', noWhy: 'is smaller than the dog.',
+    wrong: { 'Round and orange': 'is true of small pumpkins too, so it is not the clue.', 'Hard to see': 'does not fit, because we can see it right away.', 'Good to eat': 'is about how it tastes. Look at the dog beside it.' },
+    clue: { word: 'The snowman was gigantic.', clue: 'We stood on a ladder to put on his hat.', x: { 'His nose was a carrot.': 'about his nose', 'We made him on Saturday.': 'the day' } },
+    sense: ['The box was gigantic, so four grown-ups had to lift it.', { 'The box was gigantic, so it fit in my pocket.': 'a gigantic box is too big for a pocket', 'The box was gigantic, so nobody could see it.': 'a gigantic box is easy to see' }],
+    elseAsk: 'What else could be gigantic?', fits: ['A whale', 'A mountain'], unfit: { 'An ant': 'is so tiny that it can hide under a leaf.', 'A ladybug': 'is tiny enough to sit on your finger.', 'A pea': 'is small enough to sit on a spoon.' } },
+  raft: { ask: 'Which one is a raft?', what: 'What is a raft?', means: 'A flat boat made of logs', shows: 'shows a raft, and that is a flat boat made of logs.', apart: ['drenched'],
+    says: ['They floated on a raft.', 'The raft went down the river.'], yes: 'raft~river', no: 'boat', noWhy: 'has sails and tall sides.',
+    wrong: { 'A bridge over the water': 'does not fit, because a bridge stays in one place.', 'A house by a lake': 'does not fit, because there are no walls or doors here.', 'A kind of fish': 'does not fit, because this has no tail or fins.' },
+    clue: { word: 'We rode on a raft.', clue: 'We tied logs together to make it float.', x: { 'We wore yellow hats, and red boots to match.': 'what we wore', 'The sun was out.': 'about the weather' } },
+    sense: ['The raft floated across the pond.', { 'The raft rolled down the street.': 'a raft has no wheels', 'The raft flew over the clouds.': 'a raft has no wings' }],
+    elseAsk: 'Who could use a raft?', fits: ['Someone crossing a lake', 'Someone on a wide river'], unfit: { 'Someone climbing a tree': 'is up in the air, and a raft needs water.', 'Someone crossing a street': 'is on dry land, and a raft needs water.', 'Someone riding a bike': 'is on wheels, and a raft needs water.' } },
+  burrow: { ask: 'Which one is a burrow?', what: 'What is a burrow?', means: 'A hole an animal digs to live in', shows: 'shows a burrow, and that is a hole an animal digs to live in.', apart: [],
+    says: ['The prairie dog ran into its burrow.', 'Something lives in this burrow.'], yes: 'burrow~home', no: 'nest', noWhy: 'is made of twigs, and it holds eggs.',
+    wrong: { 'A nest of twigs': 'does not fit, because there are no twigs here.', 'A tall tree': 'does not fit, because this goes down, not up.', 'A wooden fence': 'does not fit, because nothing here is made of wood.' },
+    clue: { word: 'The mole was in its burrow.', clue: 'It dug that hole with its big front paws.', x: { 'Its fur was gray.': 'its color', 'It likes to eat worms.': 'what it eats' } },
+    sense: ['The rabbit hid down in its burrow, under the ground.', { 'The rabbit climbed a tree to get to its burrow.': 'a burrow is dug in the dirt', 'The rabbit carried its burrow in its mouth.': 'nobody can carry a hole' }],
+    elseAsk: 'Who else could live in a burrow?', fits: ['A mole', 'A groundhog'], unfit: { 'A whale': 'lives in the sea, and never digs a hole.', 'A robin': 'builds its home up high, out of twigs and grass.', 'A goldfish': 'lives in water, and has no paws to dig.' } },
+  crooked: { ask: 'Which one is crooked?', what: 'What does crooked mean?', means: 'Not straight', shows: 'shows something crooked, and that means not straight.', apart: ['wilted', 'tangled', 'ajar'],
+    says: ['The frame was crooked.', 'The frame on the wall hung crooked.'], yes: 'frame~tilt', no: 'frame~level', noWhy: 'hangs with both of its sides just as high.',
+    wrong: { 'Very dusty': 'does not fit, because the frame looks clean.', 'Painted blue': 'names a color. Look at how the frame hangs.', 'Full of holes': 'does not fit, because the frame is all in one piece.' },
+    clue: { word: 'Our fence was crooked.', clue: 'Its posts leaned this way and that way.', x: { 'It was made of wood from an old barn.': 'what it was made of', 'A goat lived behind it.': 'who lived there' } },
+    sense: ['The sign was crooked, so we fixed it.', { 'The sign was crooked, so it hung perfectly straight.': 'a crooked sign leans to one side', 'The sign was crooked, and both sides were just as high.': 'one side of a crooked sign hangs lower' }],
+    elseAsk: 'What else could be crooked?', fits: ['A bent nail', 'A winding road'], unfit: { 'A new ruler': 'has straight edges, so we can draw lines.', 'A flagpole': 'stands up straight and tall.', 'A new pencil': 'is long and straight.' } },
+};
+const QR6_WORD_LIST = Object.keys(QR6_WORDS);
+// What a thing of its own is, said when its picture is tapped for the word gigantic: a plain size reason, since none of them is big.
+const QR6_SMALL = { wilted: 'is a flower, small enough to hold.', perched: 'is a small bird.', nibbled: 'is a cookie, small enough to hold.', drenched: 'is a dog, small enough to sit in a tub.', tangled: 'is a little yarn, small enough to hold.' };
+// A word's meaning in a sentence of its own: Ajar means open a little. A raft is a flat boat made of logs.
+const QR6_NOUNS = ['raft', 'burrow'];
+const qr6Low = (s) => s[0].toLowerCase() + s.slice(1);
+const qr6Says = (word) => QR6_NOUNS.includes(word) ? `a ${word} is ${qr6Low(QR6_WORDS[word].means)}` : `${word} means ${qr6Low(QR6_WORDS[word].means)}`;
+const qr6Clash = (a, b) => QR6_WORDS[a].apart.includes(b);
+Object.assign(GENERATORS, {
+  'wm-find': (rng) => {
+    const word = pick(rng, QR6_WORD_LIST); const w = QR6_WORDS[word]; const other = pick(rng, QR6_WORD_LIST.filter((o) => o !== word && !qr6Clash(word, o)));
+    const answer = `icon:${w.yes}`; const near = `icon:${w.no}`; const far = `icon:${QR6_WORDS[other].yes}`;
+    return { type: 'choice', story: null, prompt: w.ask, choices: shuffle(rng, [answer, near, far]), answer, aboutWords: [word],
+      explain: `This one fits. ${capFirst(qr6Says(word))}.`, visual: null, explainVisual: null,
+      whyNot: { [near]: qr6Why(w.noWhy), [far]: qr6Why(word === 'gigantic' ? QR6_SMALL[other] : QR6_WORDS[other].shows) }, alsoRight: [] };
+  },
+  'wm-meaning': (rng) => {
+    const word = pick(rng, QR6_WORD_LIST); const w = QR6_WORDS[word]; const choices = shuffle(rng, [w.means, ...shuffle(rng, Object.keys(w.wrong)).slice(0, 2)]);
+    return { type: 'choice', story: pick(rng, w.says), prompt: w.what, choices, answer: w.means, aboutWords: [word],
+      explain: `The picture is the clue. ${capFirst(qr6Says(word))}.`, visual: { kind: 'icon', name: w.yes }, explainVisual: null,
+      whyNot: p3WhyNot(choices, w.means, (c) => qr6Why(w.wrong[c], c)), alsoRight: [] };
+  },
+  'wm-clue': (rng) => {
+    const word = pick(rng, QR6_WORD_LIST); const { word: line, clue, x } = QR6_WORDS[word].clue; const [x1, x2] = shuffle(rng, Object.keys(x)); const tells = (c) => x[c];
+    const story = [line, ...pick(rng, [[clue, x1, x2], [x1, clue, x2], [x1, x2, clue]])]; const choices = shuffle(rng, [clue, x1, x2]);
+    const ofA = QR6_NOUNS.includes(word);
+    return { type: 'choice', story: `Listen. ${story.join(' ')}`, prompt: `Which words help tell you what ${ofA ? `a ${word} is` : `${word} means`}?`, choices, answer: clue, heardChoices: true, aboutWords: [word],
+      explain: `Those words are the clue. ${capFirst(qr6Says(word))}.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, clue, (c) => qr6Why(`tell ${tells(c)}, not what ${ofA ? `a ${word} is` : `${word} means`}.`, 'Those words')), alsoRight: [] };
+  },
+  'wm-makes-sense': (rng) => {
+    const word = pick(rng, QR6_WORD_LIST); const [right, bad] = QR6_WORDS[word].sense; const choices = shuffle(rng, [right, ...Object.keys(bad)]);
+    return { type: 'choice', story: `Listen for the word ${word}.`, prompt: 'Which one makes sense?', choices, answer: right, heardChoices: true, aboutWords: [word],
+      explain: `That one makes sense, because ${qr6Says(word)}.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, right, (c) => qr6Why(`does not make sense, because ${bad[c]}.`)), alsoRight: [] };
+  },
+  'wm-what-else': (rng) => {
+    const word = pick(rng, QR6_WORD_LIST); const w = QR6_WORDS[word]; const answer = pick(rng, w.fits); const choices = shuffle(rng, [answer, ...shuffle(rng, Object.keys(w.unfit)).slice(0, 2)]);
+    return { type: 'choice', story: null, prompt: w.elseAsk, choices, answer, aboutWords: [word],
+      explain: `${capFirst(qr6Says(word))}, so ${word === 'raft' ? `${qr6Low(answer)} could use one` : word === 'burrow' ? `${qr6Low(answer)} could live in one` : `it fits ${qr6Low(answer)} too`}.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (c) => qr6Why(w.unfit[c], c)), alsoRight: [] };
   },
 });
 
@@ -61995,6 +62300,37 @@ export const DRAWING_NAMES = { outside: 'drawing of the sun and a ball', rain: '
 // Since pass NR the things with words of Words all around us and Print tells us something, each named as the lead's design names it: the
 // milk carton, the cubby with Sam's name, the shop's door, the crayon box, the note, and the note that says I like dogs.
 export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a name and a sun at the top', 'book~back': 'book with no name and no picture', 'book~down': 'book with its sun at the bottom', 'page~start': 'page with a dot at the top', 'page~end': 'page with a dot at the bottom', 'arrow~down': 'arrow pointing down',
+  // Which way we read's pages (pass QR, engineer L6), each by its lines and where its dot is, which is what a child looks at and never what
+  // to do next, and the page whose arrow goes back.
+  'page~two-start-two': 'page of two lines with a dot at the start of line two',
+  'page~two-end-one': 'page of two lines with a dot at the end of line one',
+  'page~two-end-two': 'page of two lines with a dot at the end of line two',
+  'page~three-start-one': 'page of three lines with a dot at the start of line one',
+  'page~three-start-two': 'page of three lines with a dot at the start of line two',
+  'page~three-start-three': 'page of three lines with a dot at the start of line three',
+  'page~three-middle-three': 'page of three lines with a dot at the middle of line three',
+  'page~three-end-one': 'page of three lines with a dot at the end of line one',
+  'page~three-end-two': 'page of three lines with a dot at the end of line two',
+  'page~three-end-three': 'page of three lines with a dot at the end of line three',
+  'page~four-middle-three': 'page of four lines with a dot at the middle of line three',
+  'page~four-start-four': 'page of four lines with a dot at the start of line four',
+  'page~four-end-one': 'page of four lines with a dot at the end of line one',
+  'page~four-end-two': 'page of four lines with a dot at the end of line two',
+  'page~four-end-three': 'page of four lines with a dot at the end of line three',
+  'page~four-end-four': 'page of four lines with a dot at the end of line four',
+  'page~sweep': 'page with an arrow from the end of one line to the start of the next',
+  // The parts of a book's three books (pass QR, engineer L6), each named by what its drawing shows and never by the part's own name.
+  'book~kite-front': 'closed book with big words and a big picture of a kite', 'book~kite-back': 'closed book with a few small words and no picture',
+  'book~kite-title': 'open book with a few big words, two names and no picture', 'book~kite-story': 'open book with a picture of a kite and lots of words',
+  'book~duck-front': 'closed book with big words and a big picture of a duck', 'book~duck-back': 'closed book with a few small words and no picture',
+  'book~duck-title': 'open book with a few big words, two names and no picture', 'book~duck-story': 'open book with a picture of a duck and lots of words',
+  'book~moon-front': 'closed book with big words and a big picture of a moon', 'book~moon-back': 'closed book with a few small words and no picture',
+  'book~moon-title': 'open book with a few big words, two names and no picture', 'book~moon-story': 'open book with a picture of a moon and lots of words',
+  // What a word means' pictures (pass QR, engineer L6), each by what it shows, never by the new word a question asks about.
+  'door~gap': 'door with a small gap at its edge', 'door~shut': 'door with no gap', 'flower~droop': 'flower with its head hanging down', 'flower~tall': 'flower standing up tall',
+  'bird~perch': 'bird up on a fence', 'bird~ground': 'bird down on the grass', 'cookie~nibble': 'cookie with tiny bites in its edge', 'cookie~bite': 'cookie with one huge bite in it',
+  'dog~drenched': 'dog with water dripping off him', 'yarn~tangle': 'yarn all in knots', 'pumpkin~giant': 'pumpkin bigger than the dog beside it', 'pumpkin~little': 'pumpkin smaller than the dog beside it',
+  'raft~river': 'flat boat made of logs', 'burrow~home': 'prairie dog in a hole under the ground', 'frame~tilt': 'picture frame hanging with one side lower', 'frame~level': 'picture frame hanging level',
   'milk~carton': 'milk carton', 'cubby~name': 'cubby with Sam\'s name', 'door~open': 'shop\'s door', 'box~crayons': 'crayon box', 'note~love': 'note', 'note~dogs': 'note that says I like dogs',
   // Since round three's screen read (pass NR): That reminds me!'s line 2 draws three clouds in a day sky, and a screen reader says so.
   'cloud~three': 'three clouds in the sky',
@@ -77806,9 +78142,9 @@ export function youngVoiceOn({ screen, readAloud, youngLearner }) { return !!((r
 // second the letters for a word's first and last sounds (bus ends with sss), where one sound must sound like one. Since pass QR (engineer
 // L2) kindergarten's letter sounds lessons join them, for the letters lessons' own reason.
 export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
-  'beginning-sounds', 'ending-sounds',
+  'beginning-sounds', 'ending-sounds',   // pass QR (L3): each asks about one sound, so one sound sounds like one
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
-  'sounding-out', 'four-sound-words', 'change-a-letter'];   // pass QR (L3): each asks about one sound, so one sound sounds like one
+  'sounding-out', 'four-sound-words', 'change-a-letter'];
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }
 export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
   if (screen === 'practice') return !!genId && oneBreathGenerators().includes(genId);

@@ -7782,7 +7782,7 @@ const PREK_DERIVE = {
   const descChanged = []; const oldReached = new Set();
   for (const g of olderBanks) for (const x of gen(g, 40)) { if (!x || !Array.isArray(x.choices)) continue; for (const c of x.choices) { if (/^print:/.test(String(c))) continue; if (L.describeChoice(c, x) !== L.describeChoice(c)) descChanged.push(g + ' ' + c); if (oldRule(c, x) !== L.describeChoice(c)) oldReached.add(g); } }
   ok('the two-by-two grid reads lettersInBothSizes, true for Small letters\' tap (and since pass NL Almost the same\'s and More small letters\') and for none of the ' + NINE.length + ' older banks of four single letters, the screen code uses it and draws three marks at 48, and a screen reader hears every older bank\'s choices alike with the question or without it, a print choice aside, named by its question since pass NM (' + olderBanks.length + ' banks at seeds 1 to 40; the old grid rule and the old letter rule, which reached ' + oldReached.size + ' older banks, planted, caught)',
-    gridOk && gridPlant && pinned && descChanged.length === 0 && oldReached.size >= 6 && ['rw-first', 'rw-last', 'p4-wyn-first'].every((g) => oldReached.has(g)) && L.describeChoice('constructor') === 'constructor' && L.describeChoice('toString') === 'toString', descChanged.slice(0, 4).join(' | '));
+    gridOk && gridPlant && pinned && descChanged.length === 0 && oldReached.size >= 4 && oldReached.has('p4-wyn-first') && L.describeChoice('constructor') === 'constructor' && L.describeChoice('toString') === 'toString', descChanged.slice(0, 4).join(' | '));
 })(); }
 // Round two's screen read of pass NK's second wave: End marks' sentences drawn on one line, the tap's two sizes side by side, the start bank's
 // two writings drawn bold and fitted together, and the same-shape banks printed without "Here is a shape.", each with a plant.
@@ -11941,17 +11941,10 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // the word heard and the change told, by qr5tRight.
     if (QR5T_BANKS.includes(genId) && qr5tRight(q) !== q.answer) problems.push('sounding out answer wrong');
     const lineWords = (t) => t.trim().split(/\s+/);
-    if (genId === 'rw-first' && q.answer !== lineWords(q.story)[0]) problems.push('first word wrong');
-    if (genId === 'rw-last' && q.answer !== lineWords(q.story).slice(-1)[0]) problems.push('last word wrong');
-    if (genId === 'rw-next') { const ws = lineWords(q.story); const after = q.prompt.match(/after the word (\w+)\?/)[1]; /* pass IB: right after the word the? */ if (q.answer !== ws[ws.indexOf(after) + 1]) problems.push('next word wrong'); }
-    if (genId === 'rw-count-words' && Number(q.answer) !== lineWords(q.story).length) problems.push('word count wrong');
-    if (genId === 'rw-which-way' && q.answer !== (/left to right/.test(q.story) ? 'Yes' : 'No')) problems.push('which way wrong');
-    const PIC_WORD = { circle: 'circle', square: 'square', triangle: 'triangle', rectangle: 'rectangle', sphere: 'ball', cube: 'box', cylinder: 'can', cone: 'cone' };
-    if (genId === 'rm-match-picture' && q.answer !== PIC_WORD[q.visual.name]) problems.push('picture word wrong');
-    if (genId === 'rm-pick-word' && PIC_WORD[q.answer.split(':')[1]] !== q.story.match(/word is (\w+)/)[1]) problems.push('picked picture wrong');
-    if (genId === 'rm-does-match' && q.answer !== (PIC_WORD[q.visual.name] === q.story.match(/says (\w+)/)[1] ? 'Yes' : 'No')) problems.push('does-match wrong');
-    if (genId === 'rm-count-word' && ['one', 'two', 'three', 'four', 'five', 'six'].indexOf(q.answer) + 1 !== q.visual.count) problems.push('count word wrong');
-    if (genId === 'rm-shape-word' && q.answer !== `shape:${q.story.match(/word:? (\w+)/)[1]}`) problems.push('shape word wrong');
+    // Which way we read (rebuilt in pass QR): the count, the place and the next line, each from the printed lines alone; the qr6 block reads the rest.
+    if (genId === 'rw-count-words' && Number(q.answer) !== lineWords(q.visual.text).length) problems.push('word count wrong');
+    if (genId === 'rw-order') { const ws = lineWords(q.visual.text); const at = { 'Which word do we read first?': 0, 'Which word do we read last?': ws.length - 1, 'Which word do we read right after the first word?': 1, 'Which word do we read right before the last word?': ws.length - 2 }[q.prompt]; if (q.answer !== `print:${ws[at]}`) problems.push('word order wrong'); }
+    if (genId === 'rw-sweep') { const page = [q.visual.a.a.text, q.visual.a.b.text, q.visual.b.text]; if (q.answer !== `print:${lineWords(page[/top/.test(q.story) ? 1 : 2])[0]}`) problems.push('next line wrong'); }
     // Grade 3 multiplication, division, and adding to 1,000: redone from the numbers in the words
     const allInts = text.match(/\d+/g) ? text.match(/\d+/g).map(Number) : [];
     if (genId === 'mu-groups-total' && Number(q.answer) !== allInts[0] * allInts[1]) problems.push('groups total wrong');
@@ -12764,7 +12757,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
   // A bank whose answer leans to one place (round two's code check, pass MM): 70 percent of the time with two choices, or 55
   // with three or more, lets a child who always taps that place pass most rounds. Those found wait by name for their course's
   // review (EARMARKS A31), and the list only falls.
-  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'so1-special', 'h1-fair-yes-no', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'eq1-meaning', 'rw-count-words'];
+  const LEANING_WAITING = ['s1-undo', 'f1-still', 's1-need-or-not', 'so1-special', 'h1-fair-yes-no', 'sk-living-or-not', 's9-shows-trait', 's7-which-shows', 'eq1-meaning'];
   const newLean = leaning.filter((g) => !LEANING_WAITING.includes(g)); const leanGone = LEANING_WAITING.filter((g) => !leaning.includes(g));
   ok(`no choice bank leans to one place, 70 percent of the time with two choices or 55 with more, but the ${LEANING_WAITING.length} that wait for their course's review; the list only falls`, newLean.length === 0 && leanGone.length === 0, `leaning, not listed: ${newLean.join(', ')}; listed, no longer leaning: ${leanGone.join(', ')}`);
   const unlisted = same.filter((g) => !SAME_KEPT[g] && !SAME_WAITING.includes(g)); const stale = [...Object.keys(SAME_KEPT), ...SAME_WAITING].filter((g) => !same.includes(g));
@@ -21579,10 +21572,10 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   // game check: "Is this the letter M?" over the big M, and "Tap the letter E." over E, S and B, let a child match the printed
   // capital and master Big Letters knowing no name). Over 300 seeds of every read-aloud choice bank, what printedQuestion prints
   // with a voice holds no lone capital that is the answer, and a Yes or No question about a shown letter prints no lone capital
-  // at all. Kept with its reason: Which word do we read first?, whose answer I is a word of the sentence it shows. Waiting by
-  // name for kindergarten's review: Letters' three, one since pass QR. Both lists only fall.
-  { const KEPT = { 'rw-first': 'the answer I is a word of the shown sentence, read in order, not a letter found by its name' };
-    const WAITING = ['rw-which-way'];   // since pass QR (engineer L1) Letter names' tap hides its letter, and r-match-big is retired
+  // at all. None is kept since pass QR, whose Which way we read prints its tiles and never says them, and none waits: Letter names' tap
+  // hides its letter, and r-match-big and rw-which-way are retired. Both lists only fall.
+  { const KEPT = {};
+    const WAITING = [];
     const gens = new Set(L.COURSES.filter((c) => c.readAloud).flatMap((c) => c.modules.flatMap((m) => (L.MODULES.find((x) => x.id === m.id) || { generators: [] }).generators)));
     const leaks = new Set(); let read = 0;
     for (const g of gens) for (let s = 1; s <= 300; s++) { const q = L.generateQuestion(g, s); if (q.type !== 'choice') continue; read += 1;
@@ -38810,7 +38803,6 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     ['beginning-sounds', 'listen to how it starts', 'that sound tells you its first letter', /that sound tells you its first letter/],
     ['tracing-letters', 'Letters are made of lines and curves.', 'Every letter is made of a few lines.', /Every letter is made of a few lines/],
     ['syllables', 'El, uh, funt', 'el, e and phant', /\be and phant/],
-    ['word-meanings', 'two flat ends and one curved side', 'round ends and straight sides', /round ends and straight sides/],
     ['tracing-small-circles', 'Start at the dot on the right side, go up and around to the left', 'starting near the top and going around to the left', /starting near the top|same circle as small o/],
     ['tracing-small-curls', 'every big letter and twenty small ones', 'every letter, big and small', /every letter, big and small|last small letters/i],
     ['tracing-small-curls', 'a long slant that meets it', 'a long slant that crosses it', /crosses it|crossed by/],
@@ -38836,9 +38828,6 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const CLOSE = [['M', 'N'], ['T', 'D'], ['P', 'B']]; const TAUGHT = 'BDFMNPST';
   const soundBad = (q) => { const cs = q.choices.map((c) => String(c).toUpperCase()); return cs.some((c) => !TAUGHT.includes(c)) || CLOSE.some((p) => p.every((x) => cs.includes(x))); };   // in either size since pass QR
   const nameOf = (c) => String(c).split(':')[1];
-  const FLAT = ['circle', 'square', 'triangle', 'rectangle']; const flat = (c) => FLAT.includes(String(c).replace(/^[a-z]+:/, ''));
-  const kindBad = (q) => q.choices.some((c) => flat(c) !== flat(q.answer));
-  const matchBad = (q) => flat(q.visual.name) !== flat(/says (\w+)/.exec(q.story)[1]);
   const twinBad = (q) => ['I', 'L'].includes(q.answer.toUpperCase()) && ['I', 'L'].every((x) => q.choices.some((c) => c.toUpperCase() === x));
   const ruleBad = (q) => /red light/.test(q.prompt) && q.choices.includes('So nobody bumps or falls');
   const knowBad = (q) => /square\.$/.test(q.story) && q.choices.includes('It has four sides and four square corners');   // the rectangle's proof is true of a square too
@@ -38849,12 +38838,10 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
     ['sk-see-in-dark', echoBad, { story: 'The closet door is shut, and no light gets in. The flashlight is off.', prompt: 'Can you see your shoes in this closet?', choices: ['No, there is no light', 'Yes, a little', 'Yes, in color'], answer: 'No, there is no light' }],
     ['hk-bullying', echoBad, { story: null, prompt: 'Someone bumps you once by accident. Is that bullying?', choices: ['No, it was an accident', 'Yes, it is bullying'], answer: 'No, it was an accident' }],
     ['hk-hands', openBad, { choices: ['every part', 'only the palms', 'only the thumbs'], answer: 'every part' }], ['hk-say-no', openBad, { choices: ['Check first with the grown-up who is taking care of you', 'Go, since you know her', 'Go, but only for a minute'], answer: 'Check first with the grown-up who is taking care of you' }],
-    ['rm-match-picture', kindBad, { choices: ['circle', 'ball', 'cone'], answer: 'ball' }], ['rm-pick-word', kindBad, { choices: ['shape:square', 'solid:cube', 'solid:cone'], answer: 'solid:cube' }],
-    ['rm-does-match', matchBad, { story: 'The word says ball.', visual: { kind: 'shape', name: 'circle' } }],
     ['bm-tap', twinBad, { choices: ['i', 'l', 'a'], answer: 'l' }], ['bm-big', twinBad, { choices: ['L', 'I', 'A'], answer: 'L' }]];   // r-match-small and r-match-big until pass QR
   const unfair = BANKS.flatMap(([g, bad]) => ask(g).filter(bad).slice(0, 1).map((q) => `${g}: ${q.prompt} ${q.choices.join(', ')}`));
   const unplanted = BANKS.filter(([, bad, plant]) => !bad(plant)).map(([g]) => g);
-  ok(`kindergarten's letter, word, shape, big and small letter and rule banks have one fair answer, and four more never tell theirs (pass PP; ${new Set(BANKS.map((b) => b[0])).size} banks at 300 seeds; ${BANKS.length} old screens planted, each caught)`,
+  ok(`kindergarten's letter, shape, big and small letter and rule banks have one fair answer, and four more never tell theirs (pass PP; ${new Set(BANKS.map((b) => b[0])).size} banks at 300 seeds; ${BANKS.length} old screens planted, each caught)`,
     unfair.length === 0 && unplanted.length === 0, [...unfair, ...unplanted.map((g) => `plant not caught in ${g}`)].slice(0, 6).join(' | '));
 })(); }
 // Kindergarten's tracing lessons and the Letters course's order (pass QR, engineer L7; qr7t). In plain terms: Trace h, k, m, r, w and z says that
@@ -40190,6 +40177,128 @@ for (const cfg of qr4tLessons) { await (async () => {
   ok('the three sounding out lessons cite the 2017 TEKS with its edition and stand on its rows in kindergarten\'s plan (pass QR, L5; a missing row planted)', ids('K.2B.ii').includes('sounding-out') && ids('K.2B.ii').includes('four-sound-words') && ids('K.2B.iii').join() === 'change-a-letter' && !ids('K.2A.viii').includes('sounding-out') && ids('K.2Z').length === 0
     && ['RF.K.2.E'].every((c) => ids(c).join() === 'change-a-letter') && Object.keys(QR5T_LESSONS).every((id) => src(id).includes('19 TAC §110.2, Adopted 2017') && ids('RF.K.3.D').includes(id))
     && citeOk('sounding-out', 'K.2B.ii', 'using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words', true) && citeOk('four-sound-words', 'K.2B.ii', 'using letter-sound relationships to decode, including VC, CVC, CCVC, and CVCC words', true) && citeOk('change-a-letter', 'K.2B.iii', 'recognizing that new words are created when letters are changed, added, or deleted such as it - pit - tip - tap', false), JSON.stringify([ids('K.2B.ii'), ids('K.2B.iii'), ids('RF.K.3.D')]));
+})(); }
+// Which way we read, The parts of a book and What a word means hold their rules (pass QR, engineer L6; qr6t). In plain terms: every answer is
+// worked out again here from what the child sees and hears and from this test's own tables, never the lessons'. The parts, each with a plant:
+//   1. one right answer a question, the judge's; a reason for every wrong tap, 18 words at most, true of what was tapped where a line or a
+//      page can tell (its place, its spaces, its count), never naming the answer;
+//   2. ten to eighteen lines, a picture on each, the last a turn with a grown-up, every way of asking on a line, every new word's meaning told;
+//   3. the blind habits (the first button, the longest and the shortest tile, the most and the fewest spaces, the longest line has the most
+//      words, the open book, a dot low on the page means turn it) pass no more rounds than their bound;
+//   4. a triple dose's fifteen questions are all different, and no bank takes more turns than its bound;
+//   5. a printed line a question asks about is never in the words read aloud, unless the question says it on purpose (the spaces bank);
+//   6. every picture is drawn, named by what it shows and never by the word asked; each page's dot stands where its name says;
+//   7. the three citations' words are the standard's own, and what is left out is said.
+{ await (async () => {
+  const words = (t) => String(t).split(' '); const tile = (c) => String(c).replace(/^print:/, ''); const N = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5 };
+  const PLACE = { 'Which word do we read first?': 0, 'Which word do we read last?': -1, 'Which word do we read right after the first word?': 1, 'Which word do we read right before the last word?': -2 };
+  const KIND = { 'Which one is just one letter?': (t) => t.length === 1, 'Which one is just one word?': (t) => t.length > 1 && !t.includes(' '), 'Which one is two words?': (t) => words(t).length === 2 };
+  // This test's own table of the ten words: the picture that shows it, its meaning, the words that give it away in a story, and what it fits.
+  const T = {
+    ajar: ['door~gap', 'Open a little', /slipped in through the gap/, /got in\.$/, ['A gate', 'A window']],
+    wilted: ['flower~droop', 'Droopy', /heads hung down/, /drink of water/, ['A leaf', 'A rose']],
+    perched: ['bird~perch', 'Sat up high on something', /sat way up/, /top of the roof/, ['An owl on a branch', 'A cat on a wall']],
+    nibbled: ['cookie~nibble', 'Ate with tiny bites', /tiny bite/, /most of it was left/, ['A leaf', 'Some cheese']],
+    drenched: ['dog~drenched', 'Wet all over', /Water ran off/, /hung it up to dry/, ['A boy in the rain', 'A towel in a puddle']],
+    tangled: ['yarn~tangle', 'Twisted up in knots', /knots out/, /brushed out the knots/, ['A long rope', 'Long hair']],
+    gigantic: ['pumpkin~giant', 'Very, very big', /stood on a ladder/, /four grown-ups/, ['A whale', 'A mountain']],
+    raft: ['raft~river', 'A flat boat made of logs', /tied logs together/, /floated/, ['Someone crossing a lake', 'Someone on a wide river']],
+    burrow: ['burrow~home', 'A hole an animal digs to live in', /dug that hole/, /under the ground/, ['A mole', 'A groundhog']],
+    crooked: ['frame~tilt', 'Not straight', /leaned this way/, /we fixed it/, ['A bent nail', 'A winding road']] };
+  const asksOf = (t) => Object.keys(T).find((w) => new RegExp(`\\b${w}\\b`).test(t)); const only = (q, fn) => { const fair = q.choices.filter(fn); return fair.length === 1 ? fair[0] : null; };
+  const PART = { 'the front cover': 'front', 'the back cover': 'back', 'the title page': 'title', 'a story page': 'story' };
+  const ORDER = { 'Which one comes first?': 'front', 'Which one comes right after the front cover?': 'title', 'Which one comes right before the back cover?': 'story', 'Which one comes last?': 'back' };
+  // Where a page's dot is, read from its name, and what a reader does there.
+  const DO = (name) => { const m = /^page~(two|three|four)-(start|middle|end)-(one|two|three|four)$/.exec(name); return m ? (m[2] !== 'end' ? 'Read to the right' : N[m[3]] < N[m[1]] ? 'Go back left and down' : 'Turn the page') : null; };
+  const JUDGE = {
+    'rw-count-words': (q) => String(words(q.visual.text).length),
+    'rw-order': (q) => { const w = words(q.visual.text); const at = PLACE[q.prompt]; return new Set(w).size === w.length ? `print:${w.at(at)}` : null; },
+    'rw-sweep': (q) => { const page = [q.visual.a.a.text, q.visual.a.b.text, q.visual.b.text].map(words); const now = /end of the top line/.test(q.story) ? 0 : /end of the middle line/.test(q.story) ? 1 : -9; return q.prompt === 'Which word do we read next?' && page[now + 1] ? `print:${page[now + 1][0]}` : null; },
+    'rw-letter-or-word': (q) => only(q, (c) => KIND[q.prompt](tile(c)) && !/^(?:I|a|A)$/.test(tile(c))),
+    'rw-spaces': (q) => only(q, (c) => `Listen. ${tile(c)}.`.toLowerCase() === q.story.toLowerCase()),
+    'rw-what-next': (q) => DO(q.visual.name),
+    'bp-which-part': (q) => only(q, (c) => c.endsWith(`-${PART[/^Which one is (.+)\?$/.exec(q.prompt)[1]]}`)),
+    'bp-name-part': (q) => only(q, (c) => PART[c.toLowerCase()] === q.visual.name.split('-')[1]),
+    'bp-same-title': (q) => only(q, (c) => tile(c) === q.visual.text),
+    'bp-who-made-it': (q) => { const who = /^Is (\w+) the/.exec(q.prompt)[1]; const did = (re) => new RegExp(`\\b${who} ${re}`).test(q.story); const wrote = did('wrote'); const drew = did('(?:drew|painted)'); return wrote && drew ? 'Both' : wrote ? 'The author' : drew ? 'The illustrator' : null; },
+    'bp-what-order': (q) => only(q, (c) => c.endsWith(`-${ORDER[q.prompt]}`)),
+    'wm-find': (q) => only(q, (c) => c === `icon:${T[asksOf(q.prompt)][0]}`),
+    'wm-meaning': (q) => (q.visual.name === T[asksOf(q.prompt)][0] && asksOf(q.story) === asksOf(q.prompt) ? only(q, (c) => c === T[asksOf(q.prompt)][1]) : null),
+    'wm-clue': (q) => (asksOf(q.story) === asksOf(q.prompt) && q.choices.every((c) => q.story.includes(c)) ? only(q, (c) => T[asksOf(q.prompt)][2].test(c)) : null),
+    'wm-makes-sense': (q) => (q.choices.every((c) => asksOf(c) === asksOf(q.story)) ? only(q, (c) => T[asksOf(q.story)][3].test(c)) : null),
+    'wm-what-else': (q) => only(q, (c) => T[asksOf(q.prompt)][4].includes(c)) };
+  // Whether a reason about a printed tile is true of the tile tapped: null when it says nothing a tile can check.
+  const TRUE = (g, q, c, why) => { const t = tile(c); const n = q.visual && q.visual.kind === 'print' ? words(q.visual.text) : []; const at = n.indexOf(t);
+    if (g === 'rw-count-words') { const k = Number(c); return /how many spaces/.test(why) ? k === n.length - 1 : /too few/.test(why) ? k < n.length : /too many/.test(why) && k > n.length && (!/long word/.test(why) || n.some((w) => w.length > 6)); }
+    if (g === 'rw-order') return at < 0 ? false : /^is at the start/.test(why) || /^is the first word/.test(why) ? at === 0 : /^is at the end/.test(why) || /^is the last word/.test(why) ? at === 3 : /^has (?:a word|words) before/.test(why) ? at > 0 && /words/.test(why.slice(0, 9)) === at > 1 : /^has (?:a word|words) after/.test(why) ? at < 3 && /words/.test(why.slice(0, 9)) === at < 2 : /^comes too late/.test(why) ? at === 2 && /after/.test(q.prompt) : /^comes too soon/.test(why) && at === 1 && /before/.test(q.prompt);
+    if (g === 'rw-letter-or-word') return /^is a letter/.test(why) ? t.length === 1 : /^has no space/.test(why) ? !t.includes(' ') && t.length > 1 : /^has lots of letters, side/.test(why) ? !t.includes(' ') && t.length > 2 : t.includes(' ');
+    if (g === 'rw-spaces') { const right = words(tile(q.answer)); const got = words(t); return /^has two words stuck/.test(why) ? got.length === 2 : /no spaces at all/.test(why) ? got.length === 1 : got.length === right.length + 1; }
+    if (g === 'rw-sweep') return /^is at the end of its line/.test(why) ? [q.visual.a.b.text, q.visual.b.text].some((l) => l.endsWith(` ${t}`)) : words(/top/.test(q.story) ? q.visual.a.a.text : q.visual.a.b.text)[0] === t;
+    if (g === 'bp-same-title') { const off = words(t).filter((w, i) => w !== words(q.visual.text)[i]).length; return /More than one/.test(why) ? off > 1 : off === 1; }
+    return true; };
+  const wrongIn = (g, q) => { const out = []; if (new Set(q.choices).size !== q.choices.length || !q.choices.includes(q.answer)) out.push('choices'); const j = JUDGE[g](q); if (j !== q.answer) out.push(`answer ${q.answer}, worked out ${j}`);
+    if (!Array.isArray(q.aboutWords) || !q.aboutWords.length) out.push('no key'); if (!q.explain) out.push('no explanation');
+    for (const c of q.choices) if (c !== q.answer) { const w = (q.whyNot || {})[c]; if (!w || !w.name || !w.why) { out.push(`no reason for ${c}`); continue; } const said = `${w.name} ${w.why}`;
+      if (said.split(/\s+/).length > 18) out.push(`long: ${said}`); if (/\u2014|undefined|but it is/.test(said) || !/^[A-Z]/.test(w.name) || !/^[a-z]/.test(w.why) || !/\.$/.test(w.why)) out.push(`form: ${said}`); if (L.whyNotNamesAnswer(q, c)) out.push(`names the answer ${q.answer}: ${said}`); if (!TRUE(g, q, c, w.why)) out.push(`not true of ${c}: ${said}`); }
+    // 5. What is read aloud never holds the printed line.
+    const heard = `${q.story || ''} ${q.prompt}`.toLowerCase(); const lines = q.visual && q.visual.kind === 'print' ? [q.visual.text] : q.visual && q.visual.kind === 'pair' ? [q.visual.a.a.text, q.visual.a.b.text, q.visual.b.text] : []; if (lines.some((l) => heard.includes(l.toLowerCase()))) out.push('the printed line is read aloud');
+    return out; };
+  const { roundsOf } = await import('../tools/blind-read.mjs'); const { sentencesOf, flowFlags, crossBreakRuns, crossBreakEven } = await import('../tools/story-flow.mjs'); const pct = (v) => Math.round(v * 1000) / 10;
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const TEKS = readFileSync(new URL('../docs/standards/tea-teks-elar-k-8-2017.txt', import.meta.url), 'utf8').replace(/\s+/g, ' ');
+  const by = (q, f, best) => { const v = q.choices.map((c) => f(tile(c))); const m = best(...v); return q.choices[v.indexOf(m)]; }; const spaces = (t) => words(t).length;
+  const lesson = (id, cfg) => { const mod = L.getModule(id); const ls = mod.lesson.script; const bad = []; const missed = [];
+    const qs = Object.fromEntries(mod.generators.map((g) => [g, Array.from({ length: 800 }, (_, i) => L.generateQuestion(g, i + 1))]));
+    for (const g of mod.generators) for (const q of qs[g]) { const w = wrongIn(g, q); if (w.length && bad.length < 8) bad.push(`${g}: "${q.story || ''} ${q.prompt}" ${w[0]}`); }
+    for (const [name, g, fn] of cfg.plants) { const q = qs[g].map(fn).find(Boolean); if (!q || !wrongIn(g, q).length) missed.push(name); }
+    // 2. The lines.
+    const all = ls.map((l) => l.say).join(' '); const ask = (list) => new Set(list.flatMap((l) => sentencesOf(l.say).filter((s) => /\?$/.test(s)).map(cfg.shape))); const ways = new Set(mod.generators.flatMap((g) => qs[g].map((q) => cfg.shape(q.prompt)))); const on = ask(ls);
+    bad.push(...[...ways].filter((w) => !on.has(w)).map((w) => `never modeled: ${w}`)); { const w0 = [...ways][0]; if (ask(ls.filter((l) => !sentencesOf(l.say).some((s) => cfg.shape(s) === w0))).has(w0)) missed.push('a line taken away'); }
+    if (ls.length < 10 || ls.length > 18) bad.push(`${ls.length} lines`); if (ls.some((l) => !l.show)) bad.push('a line with no picture'); if (!/^Your turn, with a grown-up\b/.test(ls.at(-1).say)) bad.push('no turn with a grown-up'); if (/\u2014/.test(all)) bad.push('an em dash');
+    const flow = (texts) => [...texts.flatMap((t) => flowFlags(t).flags), ...crossBreakRuns([...texts, '']), ...crossBreakEven([...texts, ''])]; if (flow(ls.map((l) => l.say)).length) bad.push(`lines do not flow: ${JSON.stringify(flow(ls.map((l) => l.say))).slice(0, 120)}`); if (flow(mod.lesson.paragraphs).length) bad.push('paragraphs do not flow');
+    bad.push(...cfg.says.filter((s) => !all.includes(s)).map((s) => `never said: ${s}`));
+    // 3 and 4. The rounds as built.
+    const R = roundsOf(L, id, 500); const rounds = [...R.first, ...R.later]; const pass = (fn) => rounds.filter((r) => r.filter((q) => fn(q) === q.answer).length >= 0.8 * r.length).length / rounds.length;
+    const habits = cfg.habits.map(([n, fn, lim]) => ({ n, lim, v: pass(fn) })); bad.push(...habits.filter((h) => h.v > h.lim).map((h) => `${h.n} passes ${pct(h.v)} percent of rounds`)); if (pass((q) => q.answer) !== 1) missed.push('the child who knows');
+    const same = (r) => new Set(r.map((q) => L.questionKey(q))).size < r.length; const short = R.dose.filter((r) => r.length !== 15 || same(r)).length; if (short) bad.push(`a triple dose repeats or runs short (${short} of ${R.dose.length})`); if (!same([rounds[0][0], rounds[0][0]])) missed.push('a question twice');
+    const turns = mod.generators.map((g) => [g, R.dose.flat().filter((q) => q.genId === g).length / R.dose.length]); bad.push(...turns.filter(([, v]) => v > cfg.most).map(([g, v]) => `${g} takes ${v.toFixed(1)} turns of a triple dose`));
+    // 6. The pictures.
+    const icons = new Set([...ls.map((l) => l.show), mod.lesson.example, ...Object.values(qs).flat().flatMap((q) => [q.visual, ...q.choices.filter((c) => /^icon:/.test(c)).map((c) => ({ kind: 'icon', name: c.slice(5) }))])].filter(Boolean).flatMap((v) => (v.kind === 'pair' ? [v.a, v.b] : [v])).filter((v) => v.kind === 'icon').map((v) => v.name));
+    const named = (n) => !n.includes('~') || (UI.includes(`'${n}': (`) && typeof L.LOOK_NAMES[n] === 'string'); bad.push(...[...icons].filter((n) => !named(n)).map((n) => `not drawn or not named: ${n}`)); if (named('page~five-end-five')) missed.push('a look nobody drew');
+    const tells = (names) => cfg.secret.filter(([n, re]) => re.test(names[n])).map(([n]) => n); bad.push(...tells(L.LOOK_NAMES).map((n) => `${n}'s name tells its answer`)); if (cfg.secret.length && !tells({ ...L.LOOK_NAMES, [cfg.secret[0][0]]: cfg.tell }).length) missed.push('a name that tells');
+    // 7. The citation.
+    const src = mod.sources.join(' '); bad.push(...cfg.quotes.filter((x) => !src.includes(x) || !TEKS.includes(x)).map((x) => `not the standard's words: ${x}`)); if (/ in part \(/.test(src) !== /leaves out/.test(src)) bad.push('in part, and nothing left out');
+    return { ok: !bad.length && !missed.length, n: mod.generators.length * 800, info: `${habits.map((h) => `${h.n} ${pct(h.v)} of ${pct(h.lim)}`).join(', ')}; turns of a triple dose ${turns.map(([g, v]) => `${g} ${v.toFixed(1)}`).join(', ')}`, note: JSON.stringify({ bad: bad.slice(0, 8), missed }) }; };
+  const plain = (p) => p; const first = ['the first button', (q) => q.choices[0], 0.09]; const long = ['the longest', (q) => by(q, (t) => t.length, Math.max), 0.16]; const brief = ['the shortest', (q) => by(q, (t) => t.length, Math.min), 0.12];
+  const why = (q, re, w) => { const c = q.choices.find((x) => x !== q.answer && re.test(q.whyNot[x].why)); return c ? { ...q, whyNot: { ...q.whyNot, [c]: { ...q.whyNot[c], why: w } } } : null; };
+  const A = lesson('which-way-we-read', { shape: plain, most: 4, says: ['from left to right', 'A space goes between words, and never inside one', 'In English'],
+    quotes: ['recognizing that sentences are comprised of words separated by spaces and recognizing word boundaries', 'recognizing the difference between a letter and a printed word', 'holding a book right side up, turning pages correctly, and knowing that reading moves from top to bottom and left to right with return sweep'],
+    secret: [['page~two-end-two', /turn|last|next/], ['page~three-end-one', /back|down|next/]], tell: 'page to turn next',
+    habits: [first, long, brief, ['the longest line has the most words', (q) => (q.visual && q.visual.kind === 'print' && q.choices.includes('5') ? (q.visual.text.length > 15 ? '5' : q.visual.text.length > 11 ? '3' : '2') : by(q, spaces, Math.max)), 0.12], ['the fewest spaces', (q) => by(q, spaces, Math.min), 0.12],
+      ['a dot low on the page turns it', (q) => { const m = /^page~(\w+)-\w+-(\w+)$/.exec((q.visual || {}).name || ''); return m ? (m[1] === m[2] ? 'Turn the page' : 'Go back left and down') : q.choices[0]; }, 0.12]],
+    plants: [['a word more', 'rw-count-words', (q) => ({ ...q, visual: { ...q.visual, text: `${q.visual.text} too` } })], ['another place asked', 'rw-order', (q) => ({ ...q, prompt: q.prompt === 'Which word do we read last?' ? 'Which word do we read first?' : 'Which word do we read last?' })], ['the line below', 'rw-sweep', (q) => (/top/.test(q.story) ? { ...q, story: q.story.replace('top', 'middle') } : null)],
+      ['the word I as a letter', 'rw-letter-or-word', (q) => (q.answer.length === 7 ? { ...q, choices: q.choices.map((c) => (c === q.answer ? 'print:I' : c)), answer: 'print:I' } : null)], ['another sentence heard', 'rw-spaces', (q) => ({ ...q, story: 'Listen. A red kite.' })], ['the dot at the start', 'rw-what-next', (q) => (/-end-/.test(q.visual.name) ? { ...q, visual: { ...q.visual, name: q.visual.name.replace('end', 'start') } } : null)],
+      ['a false place', 'rw-order', (q) => why(q, /^comes too late/, 'comes too soon. Look nearer to the end.')], ['a false count', 'rw-count-words', (q) => why(q, /too many/, 'is too few. Point to each word as you count.')], ['the line read aloud', 'rw-order', (q) => ({ ...q, story: `This line says, ${q.visual.text}.` })]] });
+  ok(`Which way we read holds its rules (pass QR, engineer L6): ${A.n} questions, each answer and reason worked out again; ${A.info}`, A.ok, A.note);
+  // Each page's dot is drawn where its name says: the lines and the place in its drawing are read from the screen code.
+  const dots = [...UI.matchAll(/'page~(two|three|four)-(start|middle|end)-(one|two|three|four)': \(\{ dk \}\) => <QR6Page dk=\{dk\} lines=\{(\d)\} at=\{\[(\d), '(\w+)'\]\} \/>/g)]; const dotOk = (m) => N[m[1]] === +m[4] && N[m[3]] === +m[5] && m[2] === m[6] && L.LOOK_NAMES[`page~${m[1]}-${m[2]}-${m[3]}`] === `page of ${m[1]} lines with a dot at the ${m[2]} of line ${m[3]}`;
+  ok(`every page's dot is drawn and named where its key says (${dots.length} pages; a dot on another line, planted)`, dots.length === 16 && dots.every(dotOk) && !dotOk([...dots[0].slice(0, 5), '9', dots[0][6]]), dots.filter((m) => !dotOk(m)).map((m) => m[0]).slice(0, 3).join(' | '));
+  const B = lesson('parts-of-a-book', { most: 4.5, says: ['the person who writes the words', 'the person who makes the pictures', 'One person can do both jobs'], shape: (p) => p.replace(/^Is \w+ the/, 'Is NAME the').replace(/^Which one is the (?:front cover|back cover|title page)\?$/, 'Which one is the PART?'),
+    quotes: ['identifying the front cover, back cover, and title page of a book'], secret: ['kite', 'duck', 'moon'].flatMap((b) => [[`book~${b}-front`, /cover|front/], [`book~${b}-back`, /cover|back\b/], [`book~${b}-title`, /title/], [`book~${b}-story`, /story/]]), tell: 'front cover of a book',
+    habits: [first, long, brief, ['the open book', (q) => q.choices.find((c) => /-title$/.test(c)) || q.choices.find((c) => /page$/.test(c)) || q.choices[0], 0.12], ['two people, one job each', (q) => (q.choices.includes('Both') ? (new Set(q.story.match(/\b[A-Z][a-z]{4,}\b/g)).size > 1 ? 'The author' : 'Both') : q.choices[0]), 0.08],
+      ['the title most like the others', (q) => (q.choices[0].startsWith('print:') ? q.choices.map((c) => [c, q.choices.reduce((n, d) => n + words(tile(d)).filter((w, i) => w === words(tile(c))[i]).length, 0)]).sort((x, y) => y[1] - x[1])[0][0] : q.choices[0]), 0.08]],
+    plants: [['another part asked', 'bp-which-part', (q) => ({ ...q, prompt: /back/.test(q.prompt) ? 'Which one is the front cover?' : 'Which one is the back cover?' })], ['another part shown', 'bp-name-part', (q) => ({ ...q, visual: { ...q.visual, name: q.visual.name.replace(/-\w+$/, (x) => (x === '-back' ? '-front' : '-back')) } })], ['another title', 'bp-same-title', (q) => ({ ...q, visual: { ...q.visual, text: 'Red Kite' } })],
+      ['the other one asked', 'bp-who-made-it', (q) => (q.answer === 'The author' ? { ...q, story: q.story.replace('wrote', 'drew') } : null)], ['another place asked', 'bp-what-order', (q) => ({ ...q, prompt: q.prompt === 'Which one comes last?' ? 'Which one comes first?' : 'Which one comes last?' })], ['a false difference', 'bp-same-title', (q) => why(q, /is close/, 'does not match. More than one of its words is different.')], ['a reason naming the answer', 'bp-who-made-it', (q) => (q.answer === 'Both' ? { ...q, prompt: q.prompt.replace(', or both', ''), whyNot: { ...q.whyNot, 'The author': { name: 'The author', why: 'is not it, since one person did both jobs.' } } } : null)]] });
+  ok(`The parts of a book holds its rules (pass QR, engineer L6): ${B.n} questions, each answer and reason worked out again; ${B.info}`, B.ok, B.note);
+  const C = lesson('word-meanings', { most: 4.5, says: ['ajar means open a little', 'Wilted means droopy', 'Perched means sat up high on something', 'Nibbled means ate with tiny bites', 'the dog is wet all over', 'Tangled means twisted up in knots', 'Gigantic means very, very big', 'a flat boat, made of logs', 'A burrow is a hole an animal digs to live in', 'Crooked means not straight'],
+    shape: (p) => p.replace(/ else\b/, '').replace(/^Which (?:one|door|flower) (?:is|was) (?:an? )?\w+\?$/, 'Which one is WORD?').replace(/^What does \w+ mean\?$/, 'What does WORD mean?').replace(/^What is a \w+\?$/, 'What is a WORD?').replace(/^Which words help tell you what .+\?$/, 'Which words help?').replace(/^What could be \w+\?$/, 'What could be WORD?').replace(/^Who could (?:use|live in) a \w+\?$/, 'Who could?'),
+    quotes: ['use illustrations and texts the student is able to read or hear to learn or clarify word meanings'], secret: Object.entries(T).map(([w, [n]]) => [n, new RegExp(`\\b${w}\\b`)]), tell: 'door that is ajar',
+    habits: [first, long, brief, ['the last words heard', (q) => (q.heardChoices ? q.choices.find((c) => q.story.endsWith(c)) || q.choices[2] : q.choices[2]), 0.08]],
+    plants: [['another word asked', 'wm-find', (q) => ({ ...q, prompt: q.prompt === 'Which one is a raft?' ? 'Which one is crooked?' : 'Which one is a raft?' })], ['another picture', 'wm-meaning', (q) => ({ ...q, visual: { ...q.visual, name: 'door~shut' } })], ['no clue in the story', 'wm-clue', (q) => ({ ...q, story: q.story.replace(q.answer, '') })], ['a sentence that makes no sense', 'wm-makes-sense', (q) => ({ ...q, answer: q.choices.find((c) => c !== q.answer) })], ['a second thing it fits', 'wm-what-else', (q) => (/ajar/.test(q.prompt) ? { ...q, choices: ['A gate', 'A window'] } : null)], ['a long reason', 'wm-what-else', (q) => { const c = q.choices.find((x) => x !== q.answer); return { ...q, whyNot: { ...q.whyNot, [c]: { name: c, why: 'is not one of the many things in the world that we could ever say this word about at all.' } } }; }]] });
+  ok(`What a word means holds its rules (pass QR, engineer L6): ${C.n} questions, each answer and reason worked out again; ${C.info}`, C.ok, C.note);
+  // No picture beside a word's own could be argued to show it too: a drooping stem is not straight, and the wet dog's puddle is not the raft's river.
+  const CLASH = { wilted: ['drenched'], drenched: ['raft'], raft: ['drenched'], crooked: ['wilted', 'tangled', 'ajar'], gigantic: ['raft', 'ajar', 'burrow', 'crooked'] };
+  const clashOf = (q) => (CLASH[asksOf(q.prompt)] || []).filter((w) => q.choices.includes(`icon:${T[w][0]}`)); const clash = Array.from({ length: 2000 }, (_, i) => L.generateQuestion('wm-find', i + 1)).flatMap(clashOf);
+  ok('no picture in Which one is wilted? and its kin could be argued to show the word too (a drooping flower beside crooked, planted)', clash.length === 0 && clashOf({ prompt: 'Which one is crooked?', choices: ['icon:frame~tilt', 'icon:flower~droop'] }).length === 1, [...new Set(clash)].join(', '));
 })(); }
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }

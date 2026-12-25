@@ -28826,7 +28826,7 @@ function PSY9_MODULES() { return [
     generators: ['ps-social', 'ps-social', 'ps-social', 'ps-social', 'ps-social'],
   },
 ]; }
-// Philosophy for the K to 2 band (2026-09-29, pass GL), in the philosophy-for-children tradition and read aloud: wondering,
+// Philosophy for the K to 2 band (2026-09-29, pass GL; its four lessons rebuilt in pass QT, engineer PS), in the philosophy-for-children tradition and read aloud: wondering,
 // the because that makes a reason, taking turns to talk, and fair shares, each in the words of a five-year-old. The Texas
 // column carries the College and Career Readiness Standards, Cross-Disciplinary Standards, as the other philosophy courses
 // do; the national column carries the Common Core kindergarten standards for conversation and opinion.
@@ -28835,63 +28835,77 @@ function PHILK_MODULES() { return [
     id: 'i-wonder',
     order: 1,
     title: 'I wonder',
-    tagline: 'Some questions you find out, and some you think about',
+    tagline: 'Some questions you find out, some you think about, and but what about helps with both',
     requires: [],
     lesson: {
-      paragraphs: ['Why is the sky blue? Someone can tell you, or you can look it up, and then you know. That is a finding question.', 'What makes a good friend? Nobody can just tell you the answer. You have to think about it, and so does everyone else. That is a wondering question.', 'When someone says a word, you can ask, what do you mean? A toy is a thing you play with. But what about a stick? You play with it, so is a stick a toy? Asking but what about finds a hole in an idea, and fixing the hole makes the idea better.', 'More than two thousand years ago, in a city called Athens, a man named Socrates asked wondering questions all day. He is famous for it. Socrates wrote nothing down, so his student Plato wrote his questions down, and that is why we still have them. You can wonder too.'],
-      // Full standard, pass KF: a spoken script of its own (it read its paragraphs over one picture of word boxes); finding and
-      // wondering questions each get a line that says what makes them so; Socrates placed in time and in Athens, and Plato is his
-      // student, not his friend (Socrates wrote nothing; Plato and Xenophon wrote him down).
+      // Pass QT (engineer PS): the lesson told a finding question from a wondering one. Now a child also picks how to find out, and uses
+      // but what about on small ideas: one thing that finds the hole, and a better idea after it. Socrates in Athens, more than two thousand
+      // years ago (469 to 399 BCE), wrote nothing; Plato, his student, wrote the conversations we have.
+      paragraphs: ['How many legs does a spider have? Somebody can look and count, and then you know. That is a finding question. You can look and count, ask the person who knows, or look it up with a grown-up.', 'What makes something fair? Nobody can just hand you the answer. You think about it and talk about it, and so does everyone else. That is a wondering question.', 'Somebody says, everything that flies is a bird. But what about a butterfly? It flies, and it is not a bird, so the idea has a hole in it. A bird is an animal with feathers. That idea is better, because the hole is gone.', 'When a word is not clear, ask, what do you mean? A toy is a thing you play with. But what about a stick? You play with it, so is a stick a toy? People still wonder.', 'More than two thousand years ago, in a city called Athens, a man named Socrates asked wondering questions all day. He is famous for it. Socrates wrote nothing down, so his student Plato wrote his questions down, and that is why we still have them. You can wonder too.'],
       script: [
-        { say: 'Why is the sky blue? Someone can tell you, or you can look it up, and then you know.', show: null },
-        { say: 'That is a finding question. A finding question has an answer you can find.', show: { kind: 'letters', text: 'finding' } },
-        { say: 'What makes a good friend? Nobody can just tell you the answer. You have to think about it.', show: null },
-        { say: 'That is a wondering question. A wondering question you think about, and so does everyone else.', show: { kind: 'letters', text: 'wondering' } },
-        { say: 'When someone says a word, you can ask, what do you mean? A toy is a thing you play with.', show: null },
-        { say: 'But what about a stick? You play with it, so is a stick a toy?', show: null },
-        { say: 'Asking but what about finds a hole in an idea, and fixing the hole makes the idea better.', show: { kind: 'flow', steps: ['a toy is a thing you play with', 'but what about a stick?', 'the idea gets better'] } },
-        { say: 'More than two thousand years ago, in a city called Athens, a man named Socrates asked wondering questions all day.', show: null },
-        { say: 'Socrates wrote nothing down. His student Plato wrote his questions down, and that is why we still have them. You can wonder too.', show: null },
+        { say: 'Fenwick asks, how many legs does an ant have? Somebody can look and count, and then you know. That is a finding question.', show: { kind: 'mind', show: 'ask.find' } },
+        { say: 'Then he asks, what makes a friend a good friend? Nobody can just hand you the answer. You think about it, and so does everyone else.', show: { kind: 'mind', show: 'ask.think' } },
+        { say: 'Which kind of question is that? A wondering question. What do ducks eat, and where do they go at night? Those are finding questions, because you can find out.', show: { kind: 'mind', show: 'ask.think+ask.find' } },
+        { say: 'How many doors does this room have? What can he do? Look and count. If he wants to know how big the moon is, he can look it up with a grown-up.', show: { kind: 'mind', show: 'ask.find' } },
+        { say: 'What game does his mom like best in the whole world? What can he do? Ask that one person, because she knows!', show: { kind: 'mind', show: 'ask.mean' } },
+        { say: 'Can a plain gray rock be beautiful, just like a flower? What can he do? Think and talk about it. You may think yes, and I may think no.', show: { kind: 'mind', show: 'ask.think' } },
+        { say: 'Now listen to this idea. Everything that flies is a bird. Which one finds a hole in that idea? A butterfly! It flies, and it is not a bird.', show: { kind: 'icon', name: 'butterfly' } },
+        { say: 'A robin flies, and it is a bird, so it fits the idea. A fish does not fly, so the idea says nothing about it.', show: { kind: 'pair', a: { kind: 'icon', name: 'robin' }, b: { kind: 'icon', name: 'fish' } } },
+        { say: 'Which idea is better now? A bird is an animal with feathers. A robin has feathers and a butterfly has none, so that hole is gone.', show: { kind: 'pair', a: { kind: 'icon', name: 'robin' }, b: { kind: 'icon', name: 'butterfly' } } },
+        { say: 'A toy is a thing you play with. But what about a stick? You play with it, so is a stick a toy? Hm. People still wonder about that one.', show: { kind: 'mind', show: 'ask.stick' } },
+        { say: 'Your friend\'s idea has a hole in it, and you see the hole. What can you ask? But what about that? Say it kindly, because it helps the idea get better.', show: { kind: 'mind', show: 'ask.mean' } },
+        { say: 'When a word is not clear, ask, what do you mean? And when nobody knows yet, ask, how can we find out?', show: { kind: 'mind', show: 'ask.mean+ask.find' } },
+        { say: 'Who asked wondering questions all day, long ago? Socrates did. Which city did Socrates live in? Athens, more than two thousand years ago.', show: { kind: 'mind', show: 'ask.socrates' } },
+        { say: 'Socrates wrote nothing down. Who wrote those questions down? His student did, and his name was Plato.', show: { kind: 'mind', show: 'ask.plato' } },
+        { say: 'A finding question has an answer you can find. A wondering question you think about.', show: { kind: 'mind', show: 'ask.find+ask.think' } },
+        { say: 'Now you try, with your grown-up. Say, everything in the kitchen is food. Can they find a hole? Then the two of you make that idea better, together.', show: { kind: 'mind', show: 'ask.find' } },
       ],
-      keyIdea: 'A finding question has an answer you can find. A wondering question you think about. Ask what do you mean, and but what about, and the idea gets better.',
-      example: { kind: 'flow', steps: ['a toy is a thing you play with', 'but what about a stick?', 'the idea gets better'], caption: 'But what about finds a hole, and the hole helps.',
-        another: ['Is a hot dog a sandwich? Say what a sandwich is first. Then see if the hot dog fits.',
-          { text: 'Two people can wonder about the same thing and think different things. Both of them are thinking, and talking about it helps them both.', visual: { kind: 'flow', steps: ['I wonder', 'you wonder', 'we talk'] } },
-          'Socrates did not write his questions down. His student Plato did. That is why we still have them.'] },
+      pictures: [{ serial: 'P414', step: 9, alt: 'A boy of about five with wavy light brown hair and light skin with freckles, in a yellow raincoat, holding up a long smooth stick in a park and looking at it with his head tilted, wondering' }],
+      keyIdea: 'A finding question has an answer you can find. A wondering question you think about. Ask, but what about that? It finds a hole, and then the idea can get better.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'robin' }, b: { kind: 'icon', name: 'butterfly' }, caption: 'Everything that flies is a bird. But what about a butterfly?',
+        another: ['Is a hot dog a sandwich? Say what a sandwich is first. Then see if the hot dog fits.', 'Two people can wonder about the same thing and think different things. Both of them are thinking, and talking about it helps them both.', 'Socrates did not write his questions down. His student Plato did. That is why we still have them.'] },
     },
-    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.A.1 in part (engage in scholarly inquiry and dialogue; this lesson teaches telling a finding question from a wondering question, and asking what do you mean and but what about, and leaves out taking part in a dialogue), and the Common Core State Standards for English Language Arts, SL.K.3 (ask and answer questions in order to seek help, get information, or clarify something that is not understood).'],
-    generators: ['pk-wonder', 'pk-wonder', 'pk-wonder', 'pk-wonder', 'pk-wonder'],
+    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.A.1 in part (engage in scholarly inquiry and dialogue; this lesson teaches telling a finding question from a wondering question, choosing a way to find out, and asking what do you mean and but what about, and leaves out taking part in a dialogue), and the Common Core State Standards for English Language Arts, SL.K.3 in part (ask and answer questions in order to seek help, get information, or clarify something that is not understood; this lesson teaches which question to ask and when, and leaves out the child asking it out loud).'],
+    generators: ['pk-wonder', 'pk-wonder-how', 'pk-wonder-hole', 'pk-wonder-better', 'pk-wonder-say'],
   },
   {
     id: 'because-k',
     order: 2,
     title: 'Because',
-    tagline: 'A reason comes after because, and it has to be about the thing',
+    tagline: 'A reason is about the thing, and it is true, so go and look',
     requires: ['i-wonder'],
     lesson: {
-      paragraphs: ['A reason is what comes after because. We should go outside, because the sun is out. That is a reason, because it is about going outside, and it is true.', 'We should go outside, because my shirt is blue. That is not a reason. It is not about going outside at all. A reason has to be about the thing.', 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why. Because I said so is an order, not a reason. Some orders keep you safe, like stop, when a car is coming. When a grown-up you trust says stop, stop first, and ask for the reason after. A reason is about the thing, and it is true.', 'A great question is how do you know? Then you go and look. If you can see it or count it, you can point to it, and other people can check it too.'],
-      // Full standard, pass KF: a spoken script; a reason is about the thing and true, said with its reason each time; how do you
-      // know leads to looking, and what you can point to, other people can check. An order is no reason, yet a child still stops at a
-      // trusted grown-up's stop (pass PP); it never says to follow any grown-up's order, since My space and my no teaches when to say no.
+      // Pass QT (engineer PS): the lesson taught that a reason is about the thing. The step is that it has to be true as well, so a child goes
+      // and looks, and picks the way to check. An order is no reason, yet a child still stops at a trusted grown-up's stop (pass PP); it never
+      // says to follow any grown-up's order, since My space and my no teaches when to say no.
+      paragraphs: ['A reason is what comes after because. We should go outside, because the sun is out. That is a reason, because it is about going outside, and it is true.', 'We should go outside, because my shirt is blue. That is not a reason. It is not about going outside at all. A reason has to be about the thing.', 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why. Because I said so is an order, not a reason. Some orders keep you safe, like stop, when a car is coming. When a grown-up you trust says stop, stop first, and ask for the reason after.', 'A reason has to be true, too. A great question is how do you know? Then you go and look. Look out the window, count them, look inside, hold one in each hand, or put them side by side. Other people can check it too.'],
       script: [
-        { say: 'A reason is what comes after because. We should go outside, because the sun is out.', show: { kind: 'flow', steps: ['we should go outside', 'because', 'the sun is out'] } },
-        { say: 'That is a reason, because it is about going outside, and it is true. The sun is out.', show: { kind: 'icon', name: 'sun' } },
-        { say: 'We should go outside, because my shirt is blue. That is not a reason, because it is not about going outside at all.', show: null },
-        { say: 'A reason has to be about the thing.', show: null },
-        { say: 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why.', show: { kind: 'letters', text: 'because' } },
-        { say: 'Because I said so is an order, not a reason. Some orders keep you safe, like stop, when a car is coming. When a grown-up you trust says stop, stop first, and ask for the reason after.', show: null },
-        { say: 'A reason is about the thing, and it is true.', show: null },
-        { say: 'A great question is how do you know? Then you go and look.', show: null },
-        { say: 'If you can see it or count it, you can point to it, and other people can check it too.', show: { kind: 'flow', steps: ['how do you know?', 'go and look', 'now we know'] } },
+        { say: 'Benedetta says, let us eat outside, because the sun is out. What comes after because is a reason.', show: { kind: 'mind', show: 'why.reason' } },
+        { say: 'Let us eat outside, because my shirt is blue. Is that a reason? No. A blue shirt has nothing to do with it. A reason has to be about the thing.', show: { kind: 'mind', show: 'why.shirt' } },
+        { say: 'When you want everyone to go along, because I want to is only a wish. It does not tell the others why.', show: { kind: 'mind', show: 'why.wish' } },
+        { say: 'Because I said so is an order. It tells people what to do, and it gives no reason.', show: { kind: 'mind', show: 'why.order' } },
+        { say: 'Which one is a reason? Because the sun is out, since that one tells everybody why. Which one is only a wish? Because I want to, since it is about one person. Which one is an order? Because I said so.', show: { kind: 'mind', show: 'why.reason+why.wish+why.order' } },
+        { say: 'Here is something new. A reason has to be true, too, so go and look! We can swim, she says, because it is sunny. Is her reason true? It is true.', show: { kind: 'mind', show: 'see.sun' } },
+        { say: 'The next day she says the same thing. Go and look. Is her reason true? It is not true, because today there is rain on the window.', show: { kind: 'mind', show: 'see.rain' } },
+        { say: 'She says the jar is full. This one is full, so it is true. This one is empty, so it is not true.', show: { kind: 'mind', show: 'see.full+see.empty' } },
+        { say: 'Is the dog asleep or awake? Is the slide wet, or is it dry enough to slide on? You do not have to guess, because you can go and look.', show: { kind: 'pair', stack: true, a: { kind: 'mind', show: 'see.asleep+see.awake' }, b: { kind: 'mind', show: 'see.wet+see.clean' } } },
+        { say: 'Dry soil is light, and the plant droops. Here the soil is wet, and the plant stands up.', show: { kind: 'mind', show: 'see.dry+see.green' } },
+        { say: 'How do you know? That is a great question to ask. Benedetta says it is snowing, and she has not looked yet. How can she check? Look out the window.', show: { kind: 'mind', show: 'check.window' } },
+        { say: 'She says there are six blocks, and she can count them. She says her hat is down in this box. How can she check? Look inside.', show: { kind: 'mind', show: 'check.count+check.inside' } },
+        { say: 'Which one is heavier, the apple or the rock? Hold one in each hand. Which ribbon is longer? Put them side by side, and then other people can check it too.', show: { kind: 'mind', show: 'check.hands+check.beside' } },
+        { say: 'Some orders keep you safe. When a grown-up you trust says stop, stop first, and ask for the reason after.', show: { kind: 'mind', show: 'check.car' } },
+        { say: 'What do you do when a truck is coming, and your aunt says stop? Do it now, and ask why after.', show: { kind: 'mind', show: 'check.car' } },
+        { say: 'A friend says, stand on one foot, because I said so. That is an order, and nobody is in danger. What do you do? Ask why first.', show: { kind: 'mind', show: 'why.order' } },
+        { say: 'A reason is what comes after because. It has to be about the thing, and it has to be true. When you do not know, go and look.', show: { kind: 'mind', show: 'ask.find' } },
+        { say: 'Now you try, with your grown-up. Look out the window. Say what you should wear, and say because. Is your reason true?', show: { kind: 'mind', show: 'check.window' } },
       ],
-      keyIdea: 'A reason comes after because and is about the thing, and it is true. A wish and an order are not reasons. Ask how do you know, then go and look.',
-      example: { kind: 'flow', steps: ['we should go outside', 'because', 'the sun is out'], caption: 'A reason that is about the thing.',
-        another: ['Try it with a snack. I want an apple, because I am hungry. That is a reason. I want an apple, because it is Tuesday. That one is silly, because Tuesday has nothing to do with apples.',
-          { text: 'How do you know is a kind question when you really want to find out. It is not a mean one.', visual: { kind: 'flow', steps: ['how do you know?', 'let us look', 'now we know'] } },
-          'A reason another person can check is the best kind. Is the sun out? Look out the window.'] },
+      pictures: [{ serial: 'P415', step: 6, alt: 'A girl of about five with two black puffs of hair and brown skin in a swimsuit with a towel around her neck, looking out of a big window at rain running down the glass, her mouth open in surprise' }],
+      keyIdea: 'A reason comes after because. It is about the thing, and it is true. A wish and an order are not reasons. Ask, how do you know? Then go and look.',
+      example: { kind: 'mind', show: 'see.sun+see.rain', caption: 'We can swim, because it is sunny. Go and look. Is it true?',
+        another: ['Try it with a snack. I want an apple, because I am hungry. That is a reason. I want an apple, because it is Tuesday. That one is silly, because Tuesday has nothing to do with apples.', 'How do you know is a kind question when you really want to find out. It is not a mean one.', 'A reason another person can check is the best kind. Is the sun out? Look out the window.'] },
     },
-    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.1 (consider arguments and conclusions of self and others).'],
-    generators: ['pk-because', 'pk-because', 'pk-because', 'pk-because', 'pk-because'],
+    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.1 (consider arguments and conclusions of self and others), which a kindergartner meets as one claim and one because, asking if the reason is about the thing and if it is true.'],
+    generators: ['pk-because', 'pk-because-kind', 'pk-because-true', 'pk-because-check', 'pk-because-order'],
   },
   {
     id: 'my-turn-your-turn',
@@ -28900,58 +28914,73 @@ function PHILK_MODULES() { return [
     tagline: 'One voice at a time, say it back, and you can change your mind',
     requires: ['because-k'],
     lesson: {
-      paragraphs: ['When we talk about a wondering question, we take turns, one voice at a time. When it is your turn, you talk. When it is not your turn, you listen, and your brain thinks about the words. A talking stick helps. Whoever holds the stick talks, and everyone else listens.', 'To show you listened, say it back. You think the class pet should be a fish. If your friend says yes, that is it, you understood.', 'You can think an idea is wrong and still like your friend. Say I do not agree with that reason. Do not say you are silly. Talk about the idea, not the friend.', 'If your friend gives a better reason, you can change your mind. That is brave, and it is how we learn. It is not losing. Loud is not the same as right. A quiet reason is still a reason.'],
-      // Full standard, pass KF: a spoken script; listening is the brain on the words, as the listening lesson now teaches (it said
-      // with your ears and your eyes); the colon in the talking stick line is gone; changing your mind is how we learn.
+      // Pass QT (engineer PS): pre-K takes turns to talk. Here a child says a friend's idea back with its reason, disagrees with the idea in
+      // kind words, and tells a reason worth changing a mind for from a loud one. The new Texas skill 113.1(b)(6)(E) asks for this much:
+      // taking turns speaking, listening while others share ideas, and expressing disagreement using kind words.
+      paragraphs: ['When we talk about a wondering question, we take turns, one voice at a time. A talking stick helps. Whoever holds the stick talks, and everyone else listens. When you listen, your brain thinks about the words.', 'To show you listened, say it back, the idea and the reason. You think we should get a fish, because it is quiet. If your friend says yes, that is it, you understood.', 'You can think an idea is wrong and still like your friend. To disagree is to think something else. Say, I do not agree, and say why, and never say, you are silly. Talk about the idea, not the friend.', 'If your friend gives a better reason, you can change your mind. That is brave, and it is how we learn. It is not losing. Loud is not the same as right. A quiet reason is still a reason.'],
       script: [
-        { say: 'When we talk about a wondering question, we take turns, one voice at a time.', show: { kind: 'flow', steps: ['my turn', 'your turn'] } },
-        { say: 'When it is your turn, you talk. When it is not your turn, you listen, and your brain thinks about the words.', show: null },
-        { say: 'A talking stick helps. Whoever holds the stick talks, and everyone else listens.', show: null },
-        { say: 'To show you listened, say it back. You think the class pet should be a fish.', show: { kind: 'icon', name: 'fish' } },
-        { say: 'If your friend says yes, that is it, you understood.', show: null },
-        { say: 'You can think an idea is wrong and still like your friend. Say I do not agree with that reason.', show: null },
-        { say: 'Do not say you are silly. Talk about the idea, not the friend.', show: null },
-        { say: 'If your friend gives a better reason, you can change your mind. That is brave, and it is how we learn. It is not losing.', show: { kind: 'flow', steps: ['a better reason', 'change your mind', 'brave'] } },
-        { say: 'Loud is not the same as right. A quiet reason is still a reason.', show: null },
+        { say: 'You know how to put your hand up for a turn. Here is another way. Whoever holds the talking stick talks, and everyone else listens.', show: { kind: 'mind', show: 'talk.hold' } },
+        { say: 'Four friends sit in a row. One wears a green cap, one has orange bows, one has a purple hat, and one wears blue glasses.', show: { kind: 'pair', stack: true, a: { kind: 'mind', show: 'kid.green+kid.orange' }, b: { kind: 'mind', show: 'kid.purple+kid.blue' } } },
+        { say: 'Who talks now? The child with orange bows, because she has the stick. Who talks next? Look at the arrow, and find the child in the purple hat.', show: { kind: 'mind', show: 'ring.1.r' } },
+        { say: 'Now the stick goes the other way. Who talks next? The child in the green cap.', show: { kind: 'mind', show: 'ring.1.l' } },
+        { say: 'Listening is a job for your brain. It thinks about the words, so you can say the idea back.', show: { kind: 'mind', show: 'talk.back' } },
+        { say: 'Thomasina says, let us walk, because it is sunny. Which one says it back? You think we should walk, because it is sunny.', show: { kind: 'mind', show: 'talk.back' } },
+        { say: 'Which one shows you listened? The one with her idea and her reason, both. If she says, yes, that is it, you understood.', show: { kind: 'mind', show: 'talk.back' } },
+        { say: 'You can think an idea is wrong and still like your friend. To disagree is to think something else, and it is okay.', show: { kind: 'mind', show: 'talk.idea' } },
+        { say: 'I think that game is too long. Is that about the idea, or about the friend? About the idea.', show: { kind: 'mind', show: 'talk.idea' } },
+        { say: 'You are no fun. Is that about the idea, or about the friend? About the friend, and it can hurt. Talk about the idea, not the friend.', show: { kind: 'mind', show: 'talk.idea' } },
+        { say: 'Baptiste has an idea. Let us read the long book, he says. What can you say? I do not agree, because lunch is soon. Which one is kind and gives a reason? That one!', show: { kind: 'mind', show: 'talk.back' } },
+        { say: 'Thomasina shows you that the paint is dry, so you do not have to wait. Is that a good reason to change your mind? Yes!', show: { kind: 'mind', show: 'talk.change' } },
+        { say: 'It is brave to change your mind, and it is how we learn. It is not losing.', show: { kind: 'mind', show: 'talk.change' } },
+        { say: 'Baptiste yells his idea. Is that a good reason to change your mind? No. Loud is not the same as right, and a quiet reason is still a reason.', show: { kind: 'mind', show: 'talk.loud' } },
+        { say: 'Some friends wait and wait, and never get a word in. Pass the stick to them, and ask what they think.', show: { kind: 'mind', show: 'talk.hold' } },
+        { say: 'One voice at a time. Say the idea back before you answer. And if a friend has a better reason, you can change your mind.', show: { kind: 'mind', show: 'talk.back+talk.change' } },
+        { say: 'Now you try, with your grown-up. A spoon can be your talking stick. Ask, what is the best pet, and why? Then say their idea back before you tell them yours.', show: { kind: 'mind', show: 'talk.hold' } },
       ],
-      keyIdea: 'One voice at a time. Say it back. Talk about the idea, not the friend. Changing your mind for a better reason is brave, and it is how we learn.',
-      example: { kind: 'flow', steps: ['my turn', 'your turn', 'say it back', 'yes, that is it'], caption: 'A talk where everyone gets heard.',
-        another: ['A talking stick helps. Whoever holds the stick talks. Everyone else listens. Then the stick moves on.',
-          { text: 'Loud is not the same as right. A quiet reason is still a reason.', visual: { kind: 'flow', steps: ['a quiet reason', 'a loud reason', 'the same reason'] } },
-          'The quiet friend gets a turn too. Ask them what they think.'] },
+      pictures: [{ serial: 'P416', step: 4, alt: 'Two children of about five on a rug, a girl with straight black hair and light brown skin holding a stick painted with stars and talking, and a boy with short red hair and pale skin leaning in and listening to her' }],
+      keyIdea: 'One voice at a time. Say it back before you answer. Talk about the idea, not the friend. And if a friend has a better reason, you can change your mind.',
+      example: { kind: 'mind', show: 'talk.hold+talk.back+talk.change', caption: 'She talks, you say it back, and you can change your mind.',
+        another: ['A talking stick helps. Whoever holds the stick talks, everyone else listens, and then the stick moves on.', 'Loud is not the same as right. A quiet reason is still a reason.', 'The quiet friend gets a turn too. Ask them what they think.'] },
     },
-    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.A.2 in part (accept constructive criticism and revise personal views when valid evidence warrants; this lesson teaches that a better reason is a good cause to change your mind, and leaves out taking criticism and changing a view of one\'s own) and I.E.2 in part (work collaboratively; this lesson teaches taking turns, listening and saying an idea back, and leaves out working with others), and the Common Core State Standards for English Language Arts, SL.K.1 (participate in collaborative conversations with diverse partners about kindergarten topics and texts with peers and adults in small and larger groups) and SL.K.6 (speak audibly and express thoughts, feelings, and ideas clearly).'],
-    generators: ['pk-turns', 'pk-turns', 'pk-turns', 'pk-turns', 'pk-turns'],
+    sources: ['Aligned with TEKS Social Studies (Adopted 2026) 113.1(b)(6)(E) in part (practice civil discourse by taking turns speaking, listening respectfully while others share ideas, and expressing disagreement using kind words, recognizing that working together and following rules helps communities function; this lesson teaches taking turns, saying an idea back, and kind words for disagreeing, and leaves out practicing it with other people, which its last line starts with a grown-up, and how rules help a community), the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.A.2 in part (accept constructive criticism and revise personal views when valid evidence warrants; this lesson teaches that a better reason is a good cause to change your mind, and leaves out taking criticism and changing a view of one\'s own) and I.E.2 in part (work collaboratively; this lesson teaches taking turns, listening and saying an idea back, and leaves out working with others), and the Common Core State Standards for English Language Arts, SL.K.1 in part (participate in collaborative conversations with diverse partners about kindergarten topics and texts with peers and adults in small and larger groups; this lesson teaches the rules for a talk, and leaves out taking part in one).'],
+    generators: ['pk-turns', 'pk-turns-back', 'pk-turns-about', 'pk-turns-mind', 'pk-turns-kind'],
   },
   {
     id: 'fair-shares',
     order: 4,
     title: 'Fair shares',
-    tagline: 'The same for everyone, or more for the one who needs it, and a test for both',
+    tagline: 'The same for each, the one who needs it, or turns',
     requires: ['my-turn-your-turn'],
     lesson: {
-      paragraphs: ['Four cookies and two children. Fair is two each, the same for everyone. That is equal shares.', 'One child fell down and has a hurt knee. The ice pack goes to that child first. That is fair too, by need, and everyone can hear the reason.', 'On the swing, we take turns, and every turn is the same size. That is fair for a swing, because there is only one swing and the turns can be equal.', 'A rule can have an exception, but the exception needs a reason everyone can hear. A hurt knee is a reason. Wanting it is not a reason.', 'Here is a test for any rule. Would you like it if it were you? If not, the rule needs another look. And when you cut the cake, the cutter picks last, so the cutter makes every piece a good one and the pieces come out even.'],
-      // Full standard, pass KF: a spoken script; equal shares get a painting (P29) and the cookies are counted; fair by need
-      // comes with its condition (everyone can hear the reason); the cutter picks last comes with its reason.
+      // Pass QT (engineer PS): pre-K shares by dealing one each. This one picks which kind of fair fits (the same for each, the one who needs
+      // it, or turns), tries a rule on by trading places with the child it leaves out, and makes the cutter pick last, with its reason.
+      paragraphs: ['Four cookies and two children. Fair is two each, the same for everyone. That is equal shares.', 'One child fell down and has a hurt knee. The ice pack goes to that child first. That is fair too, by need, and everyone can hear the reason.', 'On the swing, we take turns, and every turn is the same size. That is fair for a swing, because there is only one swing and the turns can be equal.', 'A rule can have an exception, but the exception needs a reason everyone can hear. A hurt knee is a reason. Wanting it is not a reason.', 'Here is a test for any rule. Trade places in your head. Would you like it if it were you, waiting and left out? If not, the rule needs another look. And when you cut the cake, the cutter picks last, so the cutter makes every piece a good one and the pieces come out even.'],
       script: [
-        { say: 'Four cookies and two children. Fair is two each, the same for everyone.', show: { kind: 'dots', count: 4 } },
-        { say: 'Two each is equal shares, the same for everyone.', show: { kind: 'flow', steps: ['four cookies', 'two children', 'two each'] } },
-        { say: 'One child fell down and has a hurt knee. The ice pack goes to that child first.', show: { kind: 'icon', name: 'ice' } },
-        { say: 'That is fair too, by need, and everyone can hear the reason.', show: null },
-        { say: 'On the swing, we take turns, and every turn is the same size. That is fair for a swing.', show: null },
-        { say: 'A rule can have an exception, but the exception needs a reason everyone can hear. A hurt knee is a reason. Wanting it is not a reason.', show: null },
-        { say: 'Here is a test for any rule. Would you like it if it were you? If not, the rule needs another look.', show: { kind: 'flow', steps: ['a rule', 'would you like it if it were you?', 'if not, look again'] } },
-        { say: 'When you cut the cake, the cutter picks last. So the cutter makes every piece a good one, and the pieces come out even.', show: { kind: 'flow', steps: ['one cuts', 'others pick', 'the cutter takes the last'] } },
+        { say: 'Four cookies and two children. Which one shows equal shares? This one, with two cookies each, because it is the same for everyone.', show: { kind: 'mind', show: 'plates.c.2.2' } },
+        { say: 'Here one child has three cookies, and the other child has one. Those shares are not equal.', show: { kind: 'mind', show: 'plates.c.3.1' } },
+        { say: 'Six star stickers and three children. Which way is fair here? Give each child the same, because there is enough to share.', show: { kind: 'mind', show: 'plates.s.2.2.2' } },
+        { say: 'One child fell down and has a hurt knee, and there is one ice pack. Which way is fair here? Give it to the one who needs it.', show: { kind: 'mind', show: 'fair.ice' } },
+        { say: 'One child cannot reach the shelf, so the stool goes to her. That is fair too, and everyone can hear the reason.', show: { kind: 'mind', show: 'fair.stool' } },
+        { say: 'One swing, and two children who love to swing. Which way is fair here? Take turns with it, and make every turn the same size.', show: { kind: 'mind', show: 'fair.swing' } },
+        { say: 'So there are three ways to be fair. The cookies are the same for each child, the ice pack goes to the hurt knee, and the swing goes by turns.', show: { kind: 'mind', show: 'plates.c.2.2+fair.ice+fair.swing' } },
+        { say: 'A boy with a cast goes to the front of the line. Is that a fair reason to go first? Yes. It is hard for him to stand.', show: { kind: 'mind', show: 'fair.cast' } },
+        { say: 'A boy goes first, because he yells the loudest. Is that a fair reason to go first? No. The quiet child is waiting too.', show: { kind: 'mind', show: 'talk.loud' } },
+        { say: 'A rule says, only children with hats get juice. Who would not like that rule? The child with no hat.', show: { kind: 'mind', show: 'fit.plain.hat.tall+fit.plain.none.tall' } },
+        { say: 'Here is a test for any rule, tall or short, stripes or no stripes. Would you like it if it were you? If not, it needs another look.', show: { kind: 'mind', show: 'fit.stripes.none.tall+fit.plain.none.short' } },
+        { say: 'Araminta cuts a cake for two. Uh-oh, this cut makes one big piece and one small piece.', show: { kind: 'mind', show: 'cut.cake.left' } },
+        { say: 'Her cousin picks first, and he takes the big piece. Which piece is left for her? The small piece.', show: { kind: 'mind', show: 'piece.cake.small' } },
+        { say: 'Next time she knows that the cutter picks last. Which way should she cut it? She cuts her cake into two even pieces, so the last piece is a good one.', show: { kind: 'mind', show: 'cut.cake.even' } },
+        { say: 'It works for a sandwich, a pizza, and a lump of clay. Two even pieces!', show: { kind: 'mind', show: 'cut.sandwich.even+cut.pizza.even+cut.clay.even' } },
+        { say: 'Equal shares are fair. More for the one who needs it is fair too. And when you cut the cake, the cutter picks last.', show: { kind: 'mind', show: 'cut.cake.even' } },
+        { say: 'Now you try, with your grown-up. You break a cracker in two, and they pick first. Did the pieces come out even?', show: { kind: 'mind', show: 'fair.pick' } },
       ],
       pictures: [{ serial: 'P29', step: 0, alt: 'Four cookies shared two and two between two children' }],
-      keyIdea: 'Equal shares are fair. More for the one who needs it is fair too, when everyone can hear the reason. Ask would you like it if it were you. The cutter picks last.',
-      example: { kind: 'flow', steps: ['four cookies', 'two children', 'two each'], caption: 'Equal shares.',
-        another: ['A hurt knee gets the ice pack first. Nobody says that is unfair, because everyone can hear the reason.',
-          { text: 'The cutter picks last is a very old trick. It still works, because the cutter wants every piece to be a good one.', visual: { kind: 'flow', steps: ['one cuts', 'others pick', 'the cutter takes the last'] } },
-          'Would you like it if it were you is a question you can ask about any rule, at home or at school.'] },
+      keyIdea: 'Equal shares are fair. More for the one who needs it is fair too, when everyone can hear the reason. Ask, would you like it if it were you? The cutter picks last.',
+      example: { kind: 'mind', show: 'cut.cake.even', caption: 'The cutter picks last, so the pieces come out even.',
+        another: ['A hurt knee gets the ice pack first. Nobody says that is unfair, because everyone can hear the reason.', 'The cutter picks last is a very old trick. It still works, because the cutter wants every piece to be a good one.', 'Would you like it if it were you is a question you can ask about any rule, at home or at school.'] },
     },
-    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.2 in part (construct well-reasoned arguments to explain phenomena, validate conjectures, or support positions; this lesson teaches equal shares, shares by need, and the reason an exception needs, and leaves out building an argument of one\'s own).'],
-    generators: ['pk-fair', 'pk-fair', 'pk-fair', 'pk-fair', 'pk-fair'],
+    sources: ['Aligned with the Texas College and Career Readiness Standards, Cross-Disciplinary Standards I.B.2 in part (construct well-reasoned arguments to explain phenomena, validate conjectures, or support positions; this lesson teaches equal shares, shares by need, taking turns, and the reason an exception needs, and leaves out building an argument of one\'s own).'],
+    generators: ['pk-fair', 'pk-fair-way', 'pk-fair-first', 'pk-fair-test', 'pk-fair-cut'],
   },
 ]; }
 // Philosophy for the 3 to 5 band (2026-09-29, pass GK), in the philosophy-for-children tradition: wonder questions
@@ -29174,7 +29203,8 @@ function SPEECHK_MODULES() { return [
     generators: ['spk-turns', 'spk-turns', 'spk-turns', 'spk-turns', 'spk-turns'],
   },
 ]; }
-// Psychology for the K to 2 band (2026-09-30, pass GP), above the Texas minimum and read aloud: the brain and the five
+// Psychology for the K to 2 band (2026-09-30, pass GP; its four lessons rebuilt in pass QT, engineer PS, each with five banks of its own and
+// drawings of its own), above the Texas minimum and read aloud: the brain and the five
 // senses, remembering, feelings with names and a way to calm down, and friends, in the words of a five-year-old. The Texas
 // column carries the mental health and wellness strands of Health Education, Kindergarten (§115.12, Adopted 2020), read
 // from the published text; the national column carries the CASEL framework's five competencies.
@@ -29183,130 +29213,156 @@ function PSYK_MODULES() { return [
     id: 'my-brain-and-senses',
     order: 1,
     title: 'My brain and my senses',
-    tagline: 'The brain is the boss, and the senses tell it what is out there',
+    tagline: 'The senses tell, the brain decides, and you can look again',
     requires: [],
     lesson: {
-      paragraphs: ['Inside your head is your brain, and it is the boss of you. It moves your legs, it picks your words, and it makes your dreams at night.', 'Your brain gets its news from five senses. Your eyes see, your ears hear, your nose smells, your tongue tastes, and your skin feels. Your body has a few more ways of knowing things, like feeling when you are upside down, but these five are the ones we name.', 'The senses tell, and the brain decides what the news means. In the dark, the brain can guess wrong. A coat on a hook can look like a monster. Turn on the light, look again, and it is a coat.', 'A brain needs sleep to work well. A child your age needs about ten to twelve hours of sleep each night. A tired brain gets grumpy and forgets things, and sleep helps it remember what it learned. Moving and playing every day is good for your brain, and it helps you sleep at night.'],
-      // Full standard, pass KE: a spoken script of its own (it read its paragraphs over one picture of word boxes); the five
-      // senses named one by one, with the honest note that the body has more; the brain's wrong guess in the dark gets a
-      // painting (P27) and a way out (turn on the light, look again); sleep hours from the AASM (ten to thirteen at three to
-      // five, nine to twelve at six to twelve, so ten to twelve for a kindergartner); daily play, which 115.12(b)(7)(B) names.
+      // Pass QT (engineer PS): pre-K 4's All my senses uses one sense at a time on things at hand. This one sends the news to the brain, which
+      // decides what it means and can guess wrong in the dark, so a child has something to do about a scary shape (TEKS Health 115.12(b)(1)
+      // asks both ways, what a part does and which part does it; 115.12(b)(7)(B) is sleep and daily play). Sleep hours: the AASM's ten to
+      // thirteen at three to five and nine to twelve at six to twelve, so ten to twelve at five or six.
+      paragraphs: ['Inside your head is your brain, and it is the boss of you. It moves your legs, picks your words, and makes your dreams at night.', 'Your brain gets its news from five senses. Your eyes see, your ears hear, your nose smells, your tongue tastes, and your skin feels. Your body has a few more ways of knowing things, like feeling when you are upside down, but these five are the ones we name.', 'The senses tell, and the brain decides what the news means. In the dark, the brain can guess wrong, and a coat on a hook can look like somebody tall. Turn on the light and look again. If you still feel scared, call a grown-up you trust.', 'A brain needs sleep to work well. A child your age needs about ten to twelve hours of sleep every night. A tired brain gets grumpy, forgets things, and guesses wrong more. Moving and playing every day is good for your brain, and it helps you sleep at night.'],
       script: [
-        { say: 'Inside your head is your brain, and it is the boss of you. It moves your legs, picks your words, and makes your dreams.', show: null },
-        { say: 'Your brain gets its news from five senses. Your eyes see, and your ears hear.', show: { kind: 'flow', steps: ['eyes see', 'ears hear'] } },
-        { say: 'Your nose smells, your tongue tastes, and your skin feels.', show: { kind: 'flow', steps: ['nose smells', 'tongue tastes', 'skin feels'] } },
-        { say: 'Smell a flower. That is your nose telling your brain, and your brain deciding it is nice.', show: { kind: 'icon', name: 'flower' } },
-        { say: 'Your body has a few more ways of knowing things, like feeling when you are upside down, but these five are the ones we name.', show: null },
-        { say: 'The senses tell, and the brain decides what the news means. In the dark, the brain can guess wrong.', show: null },
-        { say: 'A coat on a hook can look like a monster. Turn on the light, look again, and it is a coat.', show: null },
-        { say: 'A brain needs sleep to work well. A child your age needs about ten to twelve hours of sleep each night.', show: { kind: 'letters', text: 'sleep' } },
-        { say: 'A tired brain gets grumpy and forgets things. Sleep helps it remember what it learned.', show: null },
-        { say: 'Moving and playing every day is good for your brain, and it helps you sleep at night.', show: null },
+        { say: 'Inside your head is your brain, and it is the boss of you. It moves your legs, picks your words, and makes your dreams at night.', show: { kind: 'mind', show: 'part.brain' } },
+        { say: 'What do your eyes do? They see the light, the door, and the dog. What do your ears do? They hear it when the dog barks.', show: { kind: 'mind', show: 'part.eyes+part.ears' } },
+        { say: 'Your nose can smell, your tongue can taste, and your skin can feel. That makes five senses!', show: { kind: 'mind', show: 'part.nose+part.tongue+part.skin' } },
+        { say: 'Which part do you smell with? That is your nose, right in the middle of your face. Which part do you hear with? Your ears.', show: { kind: 'mind', show: 'part.nose+part.ears' } },
+        { say: 'It is night. A clock ticks in another room, tick, tock, tick, tock. Which part tells your brain about it? Your ears, because a clock makes a sound.', show: { kind: 'mind', show: 'part.ears' } },
+        { say: 'Wilhelmina is in bed. Phew! A skunk is walking by outside, and she sees nothing, and she hears nothing. Which part tells her brain about it? Her nose.', show: { kind: 'mind', show: 'part.nose' } },
+        { say: 'The senses tell, and the brain decides what the news means. In the dark, the brain can guess wrong. There is a tall shape by the door!', show: { kind: 'mind', show: 'dark.coat' } },
+        { say: 'What can you do now? Turn on the light and look again. What was it? It was only a coat on a hook.', show: { kind: 'mind', show: 'light.coat' } },
+        { say: 'Wilhelmina sees a shape at the window, a lump on the chair, and a shape up on the shelf.', show: { kind: 'mind', show: 'dark.branch+dark.clothes+dark.teddy' } },
+        { say: 'The light goes on. What were they? The branch of a tree, a pile of clothes, and a teddy bear.', show: { kind: 'mind', show: 'light.branch+light.clothes+light.teddy' } },
+        { say: 'And who is that in the corner, with such wild hair? Look again. It is a plant in a pot!', show: { kind: 'mind', show: 'dark.plant+light.plant' } },
+        { say: 'You looked, and you still feel scared. What can you do now? Call a grown-up you trust, and they can look again with you.', show: { kind: 'mind', show: 'act.call' } },
+        { say: 'Wilhelmina feels fine now. What can she do? Lie down and go back to sleep. Children her age need about ten to twelve hours every night.', show: { kind: 'mind', show: 'act.sleep' } },
+        { say: 'While she sleeps, her brain keeps what it learned today. Does this help her brain? Yes.', show: { kind: 'mind', show: 'act.sleep' } },
+        { say: 'One night Wilhelmina is up very late. Does this help her brain? No. A tired brain is grumpy, it forgets things, and it guesses wrong more.', show: { kind: 'mind', show: 'act.late' } },
+        { say: 'Does sitting with a screen all day help her brain? No. Running and playing every day does, and it helps her sleep too.', show: { kind: 'mind', show: 'act.screen+act.play' } },
+        { say: 'The senses tell, and the brain decides what the news means. In the dark, the brain can guess wrong, and sleep helps it get things right.', show: { kind: 'mind', show: 'part.brain' } },
+        { say: 'Now you try, with your grown-up. Close your eyes and sit very still for a minute. What news do your ears tell your brain? What about your nose, and your skin?', show: { kind: 'mind', show: 'part.ears+part.nose+part.skin' } },
       ],
-      pictures: [{ serial: 'P27', step: 6, alt: 'A coat on a hook in a dark room that looks like a monster' }],
-      keyIdea: 'Your brain is the boss, and five senses tell it what is out there. The brain can guess wrong in the dark, so look again. Sleep and play every day help it work.',
-      example: { kind: 'flow', steps: ['eyes see a shape', 'the brain decides', 'a coat, not a monster'], caption: 'The senses tell, and the brain decides.',
-        another: ['Close your eyes and listen. Your ears are still working, and your brain is still getting news.',
-          { text: 'A tired brain is like a toy with a low battery. It still goes, but slowly. Sleep is how it charges.', visual: { kind: 'flow', steps: ['ten hours of sleep', 'a charged brain', 'a good day'] } },
-          'Smell a flower. That is your nose telling your brain, and your brain deciding it is nice.'] },
+      pictures: [{ serial: 'P27', step: 6, alt: 'A coat on a hook in a dark room that looks like a tall shape by the door' }],
+      keyIdea: 'Five senses tell your brain the news, and your brain decides what it means. It can guess wrong in the dark, so turn on the light and look again. Sleep and play every day help it work.',
+      example: { kind: 'mind', show: 'dark.coat+light.coat', caption: 'A tall shape in the dark, and the same thing with the light on. It was a coat.',
+        another: ['Close your eyes and listen. Your ears are still working, and your brain is still getting news.', 'A tired brain is like a toy with a low battery. It still goes, but slowly. Sleep is how it charges.', 'A shape has a place. The one by the door was a coat. What is by your door at night?'] },
     },
     sources: ['Aligned with TEKS Health Education 115.12(b)(1) (name the five senses) and 115.12(b)(7)(B) (identify habits that help individuals stay healthy such as getting the proper amount of sleep and daily physical activity), and the CASEL framework, Self-awareness (the abilities to understand one\'s own emotions, thoughts, and values and how they influence behavior across contexts).'],
-    generators: ['pyk-brain', 'pyk-brain', 'pyk-brain', 'pyk-brain', 'pyk-brain'],
+    generators: ['pyk-sense-does', 'pyk-sense-tells', 'pyk-what-was-it', 'pyk-look-again', 'pyk-brain'],
   },
   {
     id: 'remember-it',
     order: 2,
     title: 'Remember it',
-    tagline: 'Look, listen, say it again, and a little every day',
+    tagline: 'Say it with your eyes closed, a little every day',
     requires: ['my-brain-and-senses'],
     lesson: {
-      paragraphs: ['To remember something, first look and listen. If your eyes and ears are on something else, it does not go in. Then say it again, out loud. Saying it again helps it stay.', 'Your brain can hold only a few things at a time, so break big things into small pieces. A phone number is ten numbers, and that is too many at once. Three small pieces are easy.', 'A little every day helps. Three numbers today and three tomorrow beats all of them at once. Then close your eyes and say it. If you can say it with your eyes closed, you have it.', 'Your brain forgets, and that is normal. Forgetting just means say it again. A goal is something you decide to do and then work at, a little every day. Knowing your phone number by Friday is a goal, and going to bed on time every night is a goal for your health.'],
-      // Full standard, pass KE: a spoken script; saying it with your eyes closed (remembering it, not rereading it) is the test;
-      // and the lesson now teaches what its citation claims, a goal and a health goal, which it never said before.
+      // Pass QT (engineer PS): the step is how you know that you know. Reading it again feels like knowing; saying it with your eyes closed
+      // shows it, and makes it stronger (retrieval practice, found with preschool children when a cue helps and the answer is checked right
+      // after: Kliegl, Abel and Bauml, 2018), and tries spread over days beat the same tries on one day. A goal is 115.12(b)(4)(B).
+      paragraphs: ['To remember something, first look and listen. If your eyes and ears are on something else, it does not go in. Then say it out loud. Saying it again helps it stay.', 'Your brain can hold only a few new things at a time, so break big things into small pieces. A phone number is ten numbers, and that is a lot at once. Three small pieces are easier.', 'Reading it off the page feels like knowing it. Here is the real test. Close your eyes and say it with no help. If you can, you have it, and doing it makes it stronger.', 'A little every day helps. One try on each of five days beats five tries on one day. Forgetting just means say it again.', 'A goal is something you decide to do and then work at, a little every day. Knowing a phone number by Friday is a goal, and going to bed on time is a goal for your health.'],
       script: [
-        { say: 'To remember something, first look and listen. If your eyes and ears are on something else, it does not go in.', show: null },
-        { say: 'Then say it again, out loud. Saying it again helps it stay.', show: { kind: 'letters', text: 'say it again' } },
-        { say: 'Your brain can hold only a few things at a time. So break big things into small pieces.', show: null },
-        { say: 'A phone number is ten numbers, and that is too many at once. Three small pieces are easy.', show: { kind: 'flow', steps: ['ten numbers', 'three pieces', 'easy'] } },
-        { say: 'A little every day helps. Three numbers today and three tomorrow beats all of them at once.', show: null },
-        { say: 'Then close your eyes and say it. If you can say it with your eyes closed, you have it.', show: null },
-        { say: 'Your brain forgets, and that is normal. Forgetting just means say it again.', show: null },
-        { say: 'A goal is something you decide to do, and then you work at it a little every day. Knowing your phone number by Friday is a goal.', show: { kind: 'flow', steps: ['decide', 'a little every day', 'done'] } },
-        { say: 'Going to bed on time every night is a goal for your health.', show: null },
+        { say: 'Nehemiah wants to call his grandma all by himself. Her phone number has ten numbers, and that is a lot at once.', show: { kind: 'mind', show: 'card.ten' } },
+        { say: 'What does he do first? He looks and listens while Grandma says it. If his ears are on something else, it does not go in.', show: { kind: 'mind', show: 'step.look' } },
+        { say: 'What does he do next? He says it out loud, three times in a row. Saying it again helps it stay.', show: { kind: 'mind', show: 'step.say' } },
+        { say: 'A brain holds only a few new things at a time. So he cuts the card into three small pieces, and he learns one piece first.', show: { kind: 'mind', show: 'card.pieces' } },
+        { say: 'Nehemiah reads his piece off the page. Does he have it yet? No, not yet, because the page is still helping him.', show: { kind: 'mind', show: 'step.page' } },
+        { say: 'What does he do next? He closes his eyes and says it with no help. Does he have it yet? Yes!', show: { kind: 'mind', show: 'step.closed' } },
+        { say: 'Reading it off the page only feels like knowing. Saying it with your eyes closed shows you that you know it, and it makes it stronger.', show: { kind: 'mind', show: 'step.page+step.closed' } },
+        { say: 'In the morning, the middle piece is gone! That is normal. He takes one look at the card, turns it over, and tries again.', show: { kind: 'mind', show: 'card.gap' } },
+        { say: 'What does he do next? He comes back to it tomorrow, and the day after that. A little every day helps.', show: { kind: 'mind', show: 'step.again' } },
+        { say: 'Each dot is one try. Which plan helps it stay longer? This one, with one try on each of five days.', show: { kind: 'mind', show: 'week.1.1.1.1.1' } },
+        { say: 'Which plan is all at once? This one, with all five tries on one day. By the next week, a lot of it slips away.', show: { kind: 'mind', show: 'week.0.0.5.0.0' } },
+        { say: 'One time, a song slipped away from him. Why did it not stay? Maybe he was not listening, or it was too much at once, like ten numbers in one gulp.', show: { kind: 'mind', show: 'card.ten' } },
+        { say: 'Or maybe he never came back to it. Or he always peeked, and read every word off the page.', show: { kind: 'mind', show: 'step.page' } },
+        { say: 'A goal is something you decide to do, and then you work at it. Which one is a goal? I will know all ten numbers by Friday.', show: { kind: 'mind', show: 'card.ten' } },
+        { say: 'Some goals are for your body. Which goal is for your health? I will go to bed on time.', show: { kind: 'mind', show: 'act.sleep' } },
+        { say: 'On Friday, Nehemiah says all three pieces with his eyes closed, and he calls Grandma. Guess who this is, he says!', show: { kind: 'mind', show: 'step.phone' } },
+        { say: 'A little every day helps, one try at a time. And forgetting just means say it again.', show: { kind: 'mind', show: 'week.1.1.1.1.1' } },
+        { say: 'Now you try, with your grown-up. Learn one line of a song. Say it out loud, close your eyes and say it, and sing it again tomorrow.', show: { kind: 'mind', show: 'step.say+step.closed+step.again' } },
       ],
-      keyIdea: 'Look and listen first, then say it again out loud. Break big things into small pieces, and learn a little every day. Forgetting is normal. A goal is something you decide to do and work at.',
-      example: { kind: 'flow', steps: ['look and listen', 'say it again', 'a little every day'], caption: 'How remembering works.',
-        another: ['Close your eyes and say it. If you can say it, you have it.',
-          { text: 'A phone number is ten numbers. That is too many at once. Three small pieces are easy.', visual: { kind: 'flow', steps: ['ten numbers', 'three pieces', 'easy'] } },
-          'Forgetting is not bad. It just means say it again.'] },
+      pictures: [{ serial: 'P412', step: 5, alt: 'A boy of about five with short curly black hair and dark brown skin in an orange shirt, sitting on a kitchen stool with his eyes closed and one finger up, saying something out loud, a small white card turned face down on the table in front of him' }],
+      keyIdea: 'Look and listen, then say it out loud. Close your eyes and say it with no help. That shows you know it, and it makes it stronger. A little every day helps, and forgetting just means say it again.',
+      example: { kind: 'mind', show: 'step.page+step.closed', caption: 'Reading it off the page feels like knowing. Saying it with your eyes closed shows it.',
+        another: ['Close your eyes and say it. If you can say it, you have it.', 'A phone number is ten numbers, and that is a lot at once. Three small pieces are easier.', 'Forgetting is not bad. It just means say it again.'] },
     },
     sources: ['Aligned with TEKS Health Education 115.12(b)(4)(B) (discuss the meaning of goals and identify at least one health-related goal), and the CASEL framework, Self-management (the abilities to manage one\'s emotions, thoughts, and behaviors effectively in different situations and to achieve goals and aspirations).'],
-    generators: ['pyk-memory', 'pyk-memory', 'pyk-memory', 'pyk-memory', 'pyk-memory'],
+    generators: ['pyk-memory', 'pyk-got-it', 'pyk-why-lost', 'pyk-plan', 'pyk-goal'],
   },
   {
     id: 'my-feelings',
     order: 3,
     title: 'My feelings',
-    tagline: 'Every feeling has a name, and naming it helps',
+    tagline: 'Every feeling has a name, and a feeling is not a fact',
     requires: ['remember-it'],
     lesson: {
-      paragraphs: ['Feelings come and go. Happy, sad, angry, scared, surprised, calm. Every feeling has a name, and every feeling is okay to have. Feelings are signals. Scared says be careful. Angry says that is not fair. Sad says I miss it.', 'Your body gives you clues about which feeling it is. Angry can feel hot, with tight hands. Scared can feel shaky, with a fast heart. Happy feels light and bouncy.', 'When a big feeling comes, say its name. I am angry. I am scared. Saying the name can make the feeling a little smaller. Then calm your body. Breathe in slow while you count to four, and breathe out slow while you count to four. You can also count to ten, or ask someone you love for a hug.', 'A feeling is not a fact. You can feel scared and still be safe. Say the name, calm your body, and then decide what to do. Telling a grown-up you trust about a big feeling is smart, because they can help.'],
-      // Full standard, pass KE: a spoken script; the six feelings get a painting (P28); the body's clues come before the names
-      // (hot and tight, shaky with a fast heart), since 115.12(b)(3)(A) asks a child to identify their own feelings; naming a
-      // feeling "can make it a little smaller" (affect labeling, Torre and Lieberman 2018, mostly in adults); every feeling is okay to have.
+      // Pass QT (engineer PS): pre-K 4 names feelings and picks a calm way. This one reads a feeling, from the face, from the body and from what
+      // it says, and then keeps it apart from a fact, so scared is listened to and not simply obeyed. Naming a feeling "can make it a little
+      // smaller" (affect labeling, Torre and Lieberman 2018, mostly in adults). A child who is not sure is told to go to a grown-up.
+      paragraphs: ['Feelings come and go. Happy, sad, angry, scared, surprised, calm. Every feeling has a name, and every feeling is okay to have. A face shows it, and your body gives you clues. Angry can feel hot, with tight hands. Scared can feel shaky, with a fast heart. Happy feels light and bouncy.', 'Feelings are signals. Scared says be careful, angry says that is not fair, and sad says I miss it. Happy says more of this, please. Surprised says I did not see that coming, and calm says all is well right now.', 'When a big feeling comes, say its name. Saying the name can make the feeling a little smaller. Then calm your body. Breathe in while you count to four, and breathe out while you count to four. You can also count to ten, or ask someone you love for a hug. When your body is quiet, decide what to do.', 'A feeling is not a fact. A fact is something anyone can check. You can feel scared and still be safe. If you are not sure you are safe, tell a grown-up you trust.'],
       script: [
-        { say: 'Feelings come and go. Happy, sad, angry, scared, surprised, and calm. Every feeling has a name.', show: null },
-        { say: 'Every feeling is okay to have. Feelings are signals. Scared says be careful, angry says that is not fair, and sad says I miss it.', show: { kind: 'flow', steps: ['scared says be careful', 'angry says not fair', 'sad says I miss it'] } },
-        { say: 'Your body gives you clues. Angry can feel hot, with tight hands. Scared can feel shaky, with a fast heart.', show: null },
-        { say: 'When a big feeling comes, say its name. I am angry. I am scared.', show: { kind: 'letters', text: 'angry' } },
-        { say: 'Saying the name can make the feeling a little smaller.', show: null },
-        { say: 'Then calm your body. Breathe in slow while you count to four, and breathe out slow while you count to four.', show: { kind: 'flow', steps: ['in, two, three, four', 'out, two, three, four'] } },
-        { say: 'You can also count to ten, or ask someone you love for a hug.', show: null },
-        { say: 'A feeling is not a fact. You can feel scared and still be safe.', show: null },
-        { say: 'Say the name, calm your body, and then decide what to do.', show: { kind: 'flow', steps: ['say its name', 'calm your body', 'then decide'] } },
-        { say: 'Telling a grown-up you trust about a big feeling is smart, because they can help.', show: null },
+        { say: 'Feelings come and go. Happy, sad, angry, scared, surprised, and calm. Every feeling has a name.', show: { kind: 'mind', show: 'face.happy+face.sad+face.angry' } },
+        { say: 'A face can tell you. Which feeling is this? With that great big smile and those pink cheeks, it is happy. Which face is sad? The one with a tear.', show: { kind: 'mind', show: 'face.happy+face.sad' } },
+        { say: 'Angry is another word for mad, and its eyebrows squeeze down. A scared face has its eyes open very wide.', show: { kind: 'mind', show: 'face.angry+face.scared' } },
+        { say: 'A surprised face has a round open mouth. Which face is calm? The one with soft, closed eyes.', show: { kind: 'mind', show: 'face.surprised+face.calm' } },
+        { say: 'Your body gives you clues too. Your cheeks feel hot, and your fists are tight. Which feeling is your body telling you? Angry.', show: { kind: 'mind', show: 'body.angry' } },
+        { say: 'A fast heart and shaky legs are clues for scared. Heavy arms, and a lump in your throat, are clues for sad.', show: { kind: 'mind', show: 'body.scared+body.sad' } },
+        { say: 'Light and bouncy is happy. A gasp and a little jump is surprised. Slow breath and soft hands? That is calm.', show: { kind: 'mind', show: 'body.happy+body.surprised+body.calm' } },
+        { say: 'Every feeling is okay to have, because a feeling is a signal. What does scared say? Be careful, so you slow down and look. What does angry say? That is not fair.', show: { kind: 'mind', show: 'face.scared+face.angry' } },
+        { say: 'Sad says, I miss it. And a feeling says, more of this, please. Which feeling is talking? Happy!', show: { kind: 'mind', show: 'face.sad+face.happy' } },
+        { say: 'Surprised says, I did not see that coming. Calm says, all is well right now.', show: { kind: 'mind', show: 'face.surprised+face.calm' } },
+        { say: 'Crash! Somebody bumps Lachlan\'s puzzle, and it falls on the floor. What does he do first? He says the feeling\'s name out loud. I am angry!', show: { kind: 'mind', show: 'plan.name' } },
+        { say: 'Saying the name can make the feeling a little smaller. What does he do next? He breathes in while he counts to four, and out while he counts to four.', show: { kind: 'mind', show: 'plan.breathe' } },
+        { say: 'If you need more than slow breaths, breathe some more and count to ten, or ask someone you love for a hug.', show: { kind: 'mind', show: 'plan.breathe' } },
+        { say: 'Now his body is quiet, and his hands are soft. What does he do next? He decides. Will you help me find the pieces, he asks, and they do it together.', show: { kind: 'mind', show: 'plan.decide' } },
+        { say: 'I hate this slide! Is that a feeling or a fact? A feeling. This slide has six steps. That is a fact, because anyone can go and count them.', show: { kind: 'mind', show: 'spot.slide' } },
+        { say: 'You can feel scared and still be safe. And if you are not sure you are safe, tell a grown-up you trust.', show: { kind: 'mind', show: 'plan.tell' } },
+        { say: 'Every feeling has a name. Say the name, breathe slow, and then decide what to do.', show: { kind: 'mind', show: 'plan.name+plan.breathe+plan.decide' } },
+        { say: 'Now you try, with your grown-up. Make a happy face, a sad face, or a surprised face, and let them guess the feeling. Then trade!', show: { kind: 'mind', show: 'face.happy+face.sad+face.surprised' } },
       ],
       pictures: [{ serial: 'P28', step: 0, alt: 'Six children showing happy, sad, angry, scared, surprised and calm faces' }],
-      keyIdea: 'Every feeling has a name, and naming it can make it smaller. Then breathe in slow and out slow, or count to ten. A feeling is not a fact, and a grown-up you trust can help.',
-      example: { kind: 'flow', steps: ['a big feeling', 'say its name', 'breathe slow', 'then decide'], caption: 'Name it, calm down, then choose.',
-        another: ['A smoke alarm beeps for burnt toast too. Scared is like that. It is a good alarm that sometimes beeps at toast.',
-          { text: 'Breathe in while you count to four. Breathe out while you count to four. Do it five times, and your body gets quiet.', visual: { kind: 'flow', steps: ['in, two, three, four', 'out, two, three, four', 'quiet'] } },
-          'Telling a grown-up you trust about a big feeling is smart. They have had big feelings too, and they know what helps.'] },
+      keyIdea: 'Every feeling has a name, and your face and body give you clues. Say the name, breathe slow, and then decide what to do. A feeling is not a fact, and a grown-up you trust can help.',
+      example: { kind: 'mind', show: 'plan.name+plan.breathe+plan.decide', caption: 'Say its name, breathe slow, and then decide.',
+        another: ['A smoke alarm beeps for burnt toast too. Scared is like that. It is a good alarm that sometimes beeps at toast.', 'Breathe in while you count to four. Breathe out while you count to four. Do it five times, and your body gets quiet.', 'Telling a grown-up you trust about a big feeling is smart. They have had big feelings too, and they know what helps.'] },
     },
     sources: ['Aligned with TEKS Health Education 115.12(b)(3)(A) (identify their own feelings and emotions) and 115.12(b)(3)(B) in part (describe and practice calming and self-management strategies; this lesson teaches naming the feeling, breathing in and out for four, counting to ten and telling a grown-up, and leaves out practicing them), and the CASEL framework, Self-awareness (the abilities to understand one\'s own emotions, thoughts, and values and how they influence behavior across contexts) and Self-management (the abilities to manage one\'s emotions, thoughts, and behaviors effectively in different situations and to achieve goals and aspirations).'],
-    generators: ['pyk-feelings', 'pyk-feelings', 'pyk-feelings', 'pyk-feelings', 'pyk-feelings'],
+    generators: ['pyk-feelings', 'pyk-feel-body', 'pyk-feel-says', 'pyk-feel-plan', 'pyk-feel-fact'],
   },
   {
     id: 'making-friends',
     order: 4,
     title: 'Making friends',
-    tagline: 'How to say hello, how to be kind, and how to fix a fight',
+    tagline: 'Listen for what they like, and fix a fight with words',
     requires: ['my-feelings'],
     lesson: {
-      paragraphs: ['To make a new friend, say hello and your name. Ask what they like, and ask to play. That is all it takes to start.', 'Friends can change what you do. A good friend helps you be kind and brave. If a friend wants you to be mean, you can say no, and still be friends.', 'Good friends tell the truth, say please and thank you, take turns, and keep their promises. Those are the things that make people trust you.', 'Friends fight sometimes. To fix it, say what you feel and what you want. I felt sad when you took the ball, and I want a turn. Then listen, because your friend has feelings too. If you hurt someone, say sorry.', 'Everyone is different. Some friends learn in a different way or need more time, and every friend is treated with kindness and respect.'],
-      // Full standard, pass KE: a spoken script; the truth, kindness, reliability and respect of 115.12(b)(4)(A) in a child's
-      // words (tell the truth, take turns, keep promises, and that is what makes people trust you); saying no and still being
-      // friends; sorry after a hurt; and 115.12(b)(5) said plainly, friends who learn differently or need more time are
-      // treated with the same kindness and respect.
+      // Pass QT (engineer PS): pre-K 4 says hello, asks to play and waits. This one listens for what a friend likes and answers it, sorts a kind
+      // push from a mean one, and mends a fight with both halves of the sentence, what I feel and what I want. 115.12(b)(5) is a friend who needs
+      // more time, one who reads by touch and one who talks by pointing, each treated as able. A secret that feels bad goes to a grown-up.
+      paragraphs: ['To make a new friend, say hello and your name. Ask what they like, and then listen. If they like trains, ask, do you want to build a train track? Those words show you listened.', 'Friends can change what you do. A good friend helps you be kind and brave. If a friend wants you to be mean, you can say no, and still be friends.', 'Good friends tell the truth, take turns, keep their promises, and say sorry when somebody gets hurt. Those are the things that make people trust you. One kind of promise is different. If a secret feels bad, tell a grown-up you trust.', 'Friends fight sometimes. To fix it, say what you feel and what you want. I felt sad when you took the ball. I want a turn, please. Then listen, because your friend has feelings too.', 'Everyone is different. Some friends need more time, some read with their fingers, and some talk by pointing at pictures. Every friend is treated with kindness and respect.'],
       script: [
-        { say: 'To make a new friend, say hello and your name. Ask what they like, and ask to play.', show: { kind: 'flow', steps: ['hello, my name is', 'what do you like?', 'want to play?'] } },
-        { say: 'Friends can change what you do. A good friend helps you be kind and brave.', show: null },
-        { say: 'If a friend wants you to be mean, you can say no, and still be friends.', show: null },
-        { say: 'Good friends tell the truth, say please and thank you, take turns, and keep their promises.', show: { kind: 'flow', steps: ['tell the truth', 'take turns', 'keep promises'] } },
-        { say: 'Those are the things that make people trust you.', show: null },
-        { say: 'Friends fight sometimes. To fix it, say what you feel and what you want.', show: null },
-        { say: 'I felt sad when you took the ball, and I want a turn. Then listen, because your friend has feelings too.', show: { kind: 'flow', steps: ['I felt', 'when you', 'and I want'] } },
-        { say: 'If you hurt someone, say sorry.', show: { kind: 'letters', text: 'sorry' } },
-        { say: 'Everyone is different. Some friends learn in a different way or need more time, and every friend is treated with kindness and respect.', show: null },
+        { say: 'You know how to say hello and your name. What comes next? Ask what they like, and then listen.', show: { kind: 'mind', show: 'pal.listen' } },
+        { say: 'Zachariah tells you he likes trains. Which one shows you listened? Do you want to build a train track?', show: { kind: 'mind', show: 'pal.like' } },
+        { say: 'Now you have a way to play. And if he says, not now? That is okay. Ask him later, or build a track with somebody else.', show: { kind: 'mind', show: 'pal.invite' } },
+        { say: 'Friends can change what you do. A friend says, let us wave to the new girl. What can you say? Yes, let us do it!', show: { kind: 'mind', show: 'pal.ask' } },
+        { say: 'A friend says, let us throw Tam\'s shoes over the fence. What can you say? No, that is not kind. You can say no and still be friends.', show: { kind: 'mind', show: 'pal.shoes' } },
+        { say: 'Oluchi snaps your crayon by accident, and she says, I did that. What is this friend doing? Telling the truth.', show: { kind: 'mind', show: 'pal.truth' } },
+        { say: 'She said she would bring your book on Monday, and here it is! What is this friend doing? Keeping a promise.', show: { kind: 'mind', show: 'pal.promise' } },
+        { say: 'She swings, and then she pushes you on the swing. That is taking turns. We trust a friend who does all these things.', show: { kind: 'mind', show: 'pal.turns' } },
+        { say: 'One kind of promise is different. If a secret feels bad inside, do not keep it. Tell a grown-up you trust.', show: { kind: 'mind', show: 'plan.tell' } },
+        { say: 'Even good friends fight. Zachariah took the ball, and you were not done with it! Which words can mend the fight? Listen.', show: { kind: 'mind', show: 'pal.fight' } },
+        { say: 'I felt sad when you took the ball. I want a turn, please. Which one tells what you feel and what you want? Those words do both.', show: { kind: 'mind', show: 'pal.words' } },
+        { say: 'Then listen, because your friend has feelings too. If somebody got hurt, saying sorry helps.', show: { kind: 'mind', show: 'pal.listen+pal.sorry' } },
+        { say: 'Everyone is different. Nadir needs more time to find his words. What can you do? Wait, and listen until he is done.', show: { kind: 'mind', show: 'pal.wait' } },
+        { say: 'Some friends read with their fingers, and some talk by pointing at pictures. What can you do? Find out what helps them, and do that.', show: { kind: 'mind', show: 'pal.dots+pal.board' } },
+        { say: 'Say hello and your name. Be kind, tell the truth, and take turns. When you fight, say what you feel and what you want.', show: { kind: 'mind', show: 'pal.words' } },
+        { say: 'Now you try, with your grown-up. Say, I felt, and then say, I want. Tell about something from today, and then listen to theirs.', show: { kind: 'mind', show: 'pal.words+pal.listen' } },
       ],
-      keyIdea: 'Say hello and your name, and ask to play. A good friend helps you be kind and brave. Tell the truth, take turns and keep promises. Fix a fight by saying what you feel and what you want, then listen.',
-      example: { kind: 'flow', steps: ['hello, my name is', 'what do you like?', 'want to play?'], caption: 'Three steps to a new friend.',
-        another: ['A fight fixed with words is over in a minute. A fight fixed with pushing lasts all week.',
-          { text: 'I felt sad when you took the ball, and I want a turn. That sentence works on the playground and at home.', visual: { kind: 'flow', steps: ['I felt', 'when you', 'and I want'] } },
-          'Everyone learns in their own way and at their own speed. Kind is the same for everyone.'] },
+      pictures: [{ serial: 'P413', step: 10, alt: 'Two children of about five on a playground, a girl with two brown braids and light skin in a green shirt with one hand on her chest, talking, and a boy with short black hair and brown skin in a red shirt, holding a yellow ball and listening to her' }],
+      keyIdea: 'Ask what a friend likes, and listen. You can say no to a mean idea and still be friends. Mend a fight by saying what you feel and what you want, and then listen.',
+      example: { kind: 'mind', show: 'pal.fight+pal.words', caption: 'I felt sad when you took the ball. I want a turn, please.',
+        another: ['Tell what you feel, and your friend knows what is wrong. Tell what you want, and your friend knows how to help.', 'If you hurt someone, say sorry, and ask what would help.', 'Everyone learns in their own way and at their own speed. Kind is the same for everyone.'] },
     },
-    sources: ['Aligned with TEKS Health Education 115.12(b)(3)(C) (discuss how friends can influence a person\'s behavior), 115.12(b)(3)(D) in part (demonstrate skills for making new acquaintances; this lesson teaches saying hello and your name, asking what someone likes, and asking to play, and leaves out demonstrating it with someone new), 115.12(b)(3)(E) in part (demonstrate respect and communicate appropriately with individuals; this lesson teaches kindness and respect for everyone, and the words friends use, and leaves out demonstrating them with other people), 115.12(b)(3)(F) in part (identify and practice ways to solve conflicts with a friend; this lesson teaches saying what you feel and what you want, listening, and saying sorry, and leaves out practicing them with a friend), 115.12(b)(4)(A) (describe positive social skills and personal qualities such as truth, kindness, reliability, and respectfulness) and 115.12(b)(5) (discuss how to treat peers with different learning needs with dignity), and the CASEL framework, Social awareness (the abilities to understand the perspectives of and empathize with others, including those from diverse backgrounds, cultures, and contexts) and Relationship skills (the abilities to establish and maintain healthy and supportive relationships and to effectively navigate settings with diverse individuals and groups).'],
-    generators: ['pyk-friends', 'pyk-friends', 'pyk-friends', 'pyk-friends', 'pyk-friends'],
+    sources: ['Aligned with TEKS Health Education 115.12(b)(3)(C) (discuss how friends can influence a person\'s behavior), 115.12(b)(3)(D) in part (demonstrate skills for making new acquaintances; this lesson teaches saying hello and your name, asking what someone likes, and asking to play about it, and leaves out demonstrating it with someone new), 115.12(b)(3)(E) in part (demonstrate respect and communicate appropriately with individuals; this lesson teaches kindness and respect for everyone, and the words friends use, and leaves out demonstrating them with other people), 115.12(b)(3)(F) in part (identify and practice ways to solve conflicts with a friend; this lesson teaches saying what you feel and what you want, listening, and saying sorry, and leaves out practicing them with a friend), 115.12(b)(4)(A) (describe positive social skills and personal qualities such as truth, kindness, reliability, and respectfulness) and 115.12(b)(5) (discuss how to treat peers with different learning needs with dignity), and the CASEL framework, Social awareness (the abilities to understand the perspectives of and empathize with others, including those from diverse backgrounds, cultures, and contexts) and Relationship skills (the abilities to establish and maintain healthy and supportive relationships and to effectively navigate settings with diverse individuals and groups).'],
+    generators: ['pyk-friends', 'pyk-friend-push', 'pyk-friend-trust', 'pyk-friend-fix', 'pyk-friend-wait'],
   },
 ]; }
 // Psychology for the 3 to 5 band (2026-09-29, pass GO), above the Texas minimum at Mikey's direction: the brain and the
@@ -36037,134 +36093,6 @@ Object.assign(GENERATORS, {
       ['Which is a kind word?', ['please', 'mine', 'move'], 'please', 'Please is a kind word. Kind words help us play together.']];
     const [prompt, choices, answer, explain, setup] = pick(rng, Q);
     return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  // Psychology, K to 2 (2026-09-30, pass GP): spoken questions with tapped answers, every answer said in its lesson first.
-  'pyk-brain': (rng) => {
-    // Full standard, pass KE: every answer is spoken in the lesson, every explanation gives the reason, and a setup line
-    // (the fifth item) carries the situation a question needs.
-    const Q = [['Which part of you picks your words and moves your legs?', ['your brain', 'your hair', 'your elbow'], 'your brain', 'Your brain is the boss. It moves your legs, picks your words, and makes your dreams.'],
-      ['How many senses does your brain get its news from?', ['five', 'two', 'ten'], 'five', 'Five senses. Your eyes, ears, nose, tongue and skin send your brain the news.'],
-      ['What do your ears do?', ['hear', 'see', 'taste'], 'hear', 'Your ears hear. They send the sounds to your brain, and your brain decides what they mean.'],
-      ['What does your tongue do?', ['tastes', 'hears', 'smells'], 'tastes', 'Your tongue tastes. Your nose smells, and your skin feels.'],
-      ['What does your skin do?', ['feels', 'sees', 'tastes'], 'feels', 'Your skin feels, like the soft fur of a puppy or the cold of ice.'],
-      ['Which part of you makes sense of the news from your eyes and ears?', ['your brain', 'your nose', 'your feet'], 'your brain', 'The senses tell, and the brain decides. Your eyes see a shape, and your brain decides what it is.'],
-      ['In the dark, a coat on a hook can look like what?', ['a monster', 'a cake', 'a friend'], 'a monster', 'In the dark your brain can guess wrong, so the coat can look like a monster. Turn on the light, look again, and it is a coat.'],
-      ['What can you do?', ['turn on the light and look again', 'hide under the bed all night', 'shout at it'], 'turn on the light and look again', 'Turn on the light and look again. With more light, your eyes send better news, and your brain can see what it really is.', 'In the dark, something by the door looks like a monster.'],
-      ['About how many hours of sleep does a child your age need?', ['ten to twelve', 'two', 'twenty'], 'ten to twelve', 'About ten to twelve hours each night. A tired brain gets grumpy and forgets things.'],
-      ['What does sleep help your brain do?', ['remember what it learned', 'see in the dark', 'smell better'], 'remember what it learned', 'Sleep helps your brain remember what it learned, and a rested brain is not grumpy.'],
-      ['What else is good for your brain every day?', ['moving and playing', 'staying very still', 'skipping sleep'], 'moving and playing', 'Moving and playing every day is good for your brain, and it helps you sleep at night.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'pyk-memory': (rng) => {
-    const Q = [['To remember something, what do you do first?', ['look and listen', 'look at the TV', 'run around'], 'look and listen', 'Look and listen first. If your eyes and ears are on something else, it does not go in.'],
-      ['What helps a memory stay?', ['saying it again', 'forgetting it', 'looking away'], 'saying it again', 'Saying it again, out loud, helps it stay.'],
-      ['How many things can your brain hold at a time?', ['only a few', 'a thousand', 'none'], 'only a few', 'Only a few things at a time. That is why we break big things into small pieces.'],
-      ['How do you learn a phone number?', ['in three small pieces', 'all ten numbers at once', 'backwards'], 'in three small pieces', 'Ten numbers is too many at once. Three small pieces are easy to hold in your head.'],
-      ['Three numbers today and three tomorrow beats what?', ['all of them at once', 'a nap', 'nothing'], 'all of them at once', 'A little every day beats all at once, because your brain keeps more that way.'],
-      ['How do you know you have it?', ['you can say it with your eyes closed', 'you read it one more time', 'you write it very big'], 'you can say it with your eyes closed', 'Close your eyes and say it. If you can say it with your eyes closed, you have it.'],
-      ['Your brain forgets. Is that normal?', ['yes, it just means say it again', 'no, never', 'only on Mondays'], 'yes, it just means say it again', 'Forgetting is normal. It just means say it again.'],
-      ['What is a goal?', ['something you decide to do and work at', 'a kind of hat', 'a long nap'], 'something you decide to do and work at', 'A goal is something you decide to do, and then you work at it a little every day.'],
-      ['Which is a goal for your health?', ['going to bed on time every night', 'staying up all night', 'skipping breakfast'], 'going to bed on time every night', 'Going to bed on time every night is a goal for your health, because your brain needs sleep to work well.'],
-      ['What do you call this?', ['a goal', 'a mistake', 'a game'], 'a goal', 'Knowing her phone number by Friday is a goal. She decided to do it, and she works at it a little every day.', 'Mina wants to know her phone number by Friday.'],
-      ['You forgot the middle piece of your number. What do you do?', ['say it again', 'give up', 'learn a different number'], 'say it again', 'Forgetting is normal. Say it again, a little every day, and it comes back.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'pyk-feelings': (rng) => {
-    const Q = [['When a big feeling comes, what do you do first?', ['say its name', 'throw something', 'hit someone'], 'say its name', 'Say its name first, like I am angry. Saying the name can make the feeling a little smaller.'],
-      ['After you name a big feeling, what do you do?', ['breathe in slow and out slow', 'eat candy', 'jump on the couch'], 'breathe in slow and out slow', 'Calm your body. Breathe in slow and out slow, count to ten, or ask someone you love for a hug.'],
-      ['Scared says what?', ['be careful', 'eat lunch', 'time to play'], 'be careful', 'Scared is a signal. It says be careful.'],
-      ['Angry says what?', ['that is not fair', 'I am hungry', 'time for bed'], 'that is not fair', 'Angry is a signal too. It says that is not fair.'],
-      ['Sad says what?', ['I miss it', 'be careful', 'let us play'], 'I miss it', 'Sad is a signal. It says I miss it, like when a friend moves away.'],
-      ['Which feeling is this?', ['angry', 'calm', 'happy'], 'angry', 'Hot and tight are clues for angry. Say its name, and then calm your body.', 'Your face feels hot and your hands are tight.'],
-      ['Which feeling is this?', ['scared', 'calm', 'happy'], 'scared', 'Shaky, with a fast heart, is a clue for scared. Scared says be careful.', 'Your heart is going fast and your legs feel shaky.'],
-      ['Is a feeling a fact?', ['no, you can feel scared and still be safe', 'yes, always', 'only at night'], 'no, you can feel scared and still be safe', 'A feeling is not a fact. You can feel scared and still be safe.'],
-      ['Is it okay to feel sad?', ['yes, every feeling is okay to have', 'no, never', 'only babies feel sad'], 'yes, every feeling is okay to have', 'Every feeling is okay to have. Sad is a signal that says I miss it.'],
-      ['Telling a grown-up you trust about a big feeling is what?', ['smart', 'weak', 'silly'], 'smart', 'It is smart, because a grown-up you trust can help.'],
-      ['After you say the name and calm your body, what comes next?', ['decide what to do', 'go back to shouting', 'nothing'], 'decide what to do', 'Say the name, calm your body, and then decide what to do.'],
-      ['Breathe in slow while you count to what?', ['four', 'one hundred', 'zero'], 'four', 'Breathe in while you count to four, and out while you count to four. Do it a few times, and your body gets quiet.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'pyk-friends': (rng) => {
-    const Q = [['To make a new friend, what do you say first?', ['hello and your name', 'give me that', 'go away'], 'hello and your name', 'Say hello and your name first. Then ask what they like, and ask to play.'],
-      ['After you say your name, what can you ask?', ['what they like', 'how old their shoes are', 'why are you here'], 'what they like', 'Ask what they like, and then ask to play. That is how a new friend starts.'],
-      ['A good friend helps you be what?', ['kind and brave', 'mean', 'loud'], 'kind and brave', 'A good friend helps you be kind and brave.'],
-      ['What can you say?', ['no, that is mean to the kids waiting', 'okay, if you say so', 'let us push to the front'], 'no, that is mean to the kids waiting', 'You can say no and still be friends. Skipping the line is mean to the kids who are waiting.', 'A friend says, let us skip the lunch line.'],
-      ['Which is a thing good friends do?', ['take turns', 'lie', 'grab'], 'take turns', 'Good friends take turns, tell the truth, and keep their promises. That is what makes people trust you.'],
-      ['Good friends tell the truth and keep their what?', ['promises', 'toys', 'hats'], 'promises', 'Good friends keep their promises, and that makes people trust them.'],
-      ['To fix a fight, what do you say?', ['what you feel and what you want', 'you are bad', 'nothing'], 'what you feel and what you want', 'Say what you feel and what you want. I felt sad when you took the ball, and I want a turn.'],
-      ['After you say what you feel, what do you do?', ['listen', 'shout', 'grab the ball'], 'listen', 'Listen, because your friend has feelings too. Then you both know what the other one wants.'],
-      ['If you hurt someone, what do you say?', ['sorry', 'nothing', 'it was not me'], 'sorry', 'If you hurt someone, say sorry. It helps fix the fight.'],
-      ['How do you treat her?', ['with kindness and respect', 'with a frown', 'by leaving her out'], 'with kindness and respect', 'Everyone is different, and every friend is treated with kindness and respect. Some friends need more time, and that is fine.', 'Rosa learns words more slowly than the rest of the class.'],
-      ['Everyone is different. How is everyone treated?', ['with kindness and respect', 'with a frown', 'with a push'], 'with kindness and respect', 'Everyone is treated with kindness and respect, because kind is the same for everyone.'],
-      ['What is a good way to fix it?', ['say what you feel and what you want', 'push Kai', 'take the ball and run'], 'say what you feel and what you want', 'Say I felt sad when you grabbed the ball, and I want a turn. Then listen to Kai.', 'You and Kai both want the ball, and you yell.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  // Philosophy, K to 2 (2026-09-29, pass GL): spoken questions with tapped answers, every answer said in its lesson first.
-  'pk-wonder': (rng) => {
-    // Full standard, pass KF: every answer is spoken in the lesson, every explanation gives the reason, and a setup line
-    // (the fifth item) carries the situation a question needs.
-    const Q = [['Why is the sky blue? What kind of question is this?', ['a finding question', 'a wish', 'a wondering question'], 'a finding question', 'It is a finding question. Someone can tell you the answer, or you can look it up, and then you know.'],
-      ['What makes a good friend? What kind of question is this?', ['a wondering question', 'an order', 'a finding question'], 'a wondering question', 'It is a wondering question. Nobody can just tell you the answer, so you think about it.'],
-      ['What kind of question has an answer you can find?', ['a finding question', 'a wondering question', 'a silly question'], 'a finding question', 'A finding question has an answer you can find. Someone can tell you, or you can look it up.'],
-      ['How many legs does a dog have? What kind of question is this?', ['a finding question', 'a wondering question', 'a wish'], 'a finding question', 'You can find out by looking at a dog. A dog has four legs, so it is a finding question.'],
-      ['Is it ever okay to tell a lie? What kind of question is this?', ['a wondering question', 'a finding question', 'an order'], 'a wondering question', 'Nobody can look up the answer. You have to think about it, so it is a wondering question.'],
-      ['When someone says a word, what can you ask?', ['what do you mean?', 'who cares?', 'what time is it?'], 'what do you mean?', 'Ask what do you mean? Then you both know which idea you are talking about.'],
-      ['What can you ask about a stick?', ['but what about a stick?', 'how much is it?', 'is it blue?'], 'but what about a stick?', 'Ask but what about a stick? You play with a stick, so the idea of a toy has a hole in it, and fixing the hole makes the idea better.', 'A toy is a thing you play with.'],
-      ['What does asking but what about do to an idea?', ['finds a hole, and the idea gets better', 'makes it disappear', 'makes it bigger'], 'finds a hole, and the idea gets better', 'Asking but what about finds a hole in an idea, and fixing the hole makes the idea better.'],
-      ['Who asked wondering questions all day, long ago in Athens?', ['Socrates', 'a robot', 'a king'], 'Socrates', 'Socrates did, more than two thousand years ago, and he is famous for it.'],
-      ['Who wrote down the questions Socrates asked?', ['Plato', 'nobody', 'a bird'], 'Plato', 'His student Plato wrote them down, because Socrates wrote nothing down himself. That is why we still have them.'],
-      ['Did Socrates write his questions down himself?', ['no, his student Plato did', 'yes, in a big book', 'yes, on the wall'], 'no, his student Plato did', 'Socrates wrote nothing down. His student Plato wrote his questions down, and that is why we still have them.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'pk-because': (rng) => {
-    const Q = [['A reason comes after which word?', ['because', 'maybe', 'hello'], 'because', 'A reason comes after because. We should go outside, because the sun is out.'],
-      ['Is this a reason?', ['yes, it is about going outside and it is true', 'no, it is a wish', 'no, it is an order'], 'yes, it is about going outside and it is true', 'It is a reason. It is about going outside, and it is true, so anyone can check it by looking out the window.', 'We should go outside, because the sun is out.'],
-      ['Is this a reason?', ['no, it is not about going outside', 'yes', 'only on Tuesday'], 'no, it is not about going outside', 'A reason has to be about the thing. A blue shirt has nothing to do with going outside.', 'We should go outside, because my shirt is blue.'],
-      ['Is this a reason?', ['yes, it is about the apple and it is true', 'no, it is silly', 'no, it is an order'], 'yes, it is about the apple and it is true', 'It is a reason. Being hungry is about wanting food, and it is true.', 'I want an apple, because I am hungry.'],
-      ['Is this a reason?', ['no, Tuesday has nothing to do with apples', 'yes', 'only if it is sunny'], 'no, Tuesday has nothing to do with apples', 'It is silly, because Tuesday has nothing to do with apples. A reason has to be about the thing.', 'I want an apple, because it is Tuesday.'],
-      ['You want everyone to go outside. You say, because I want to. What is that?', ['only a wish', 'a reason', 'a question'], 'only a wish', 'It is only a wish. It does not tell the others why they should go outside too.'],
-      ['Because I said so is what?', ['an order', 'a reason', 'a song'], 'an order', 'Because I said so is an order, not a reason. Some orders keep you safe, so when a grown-up you trust says stop, stop first, and ask for the reason after.'],
-      ['A reason has to be about the thing, and it has to be what?', ['true', 'loud', 'long'], 'true', 'A reason is about the thing, and it is true. If it is not true, it cannot hold the idea up.'],
-      ['What is a great question when you are not sure?', ['how do you know?', 'is it lunch?', 'who is first?'], 'how do you know?', 'Ask how do you know? Then you go and look for yourself.'],
-      ['You do not know if it will rain. What do you do?', ['go and look', 'guess and shout', 'say it will'], 'go and look', 'Go and look. If you can see it, you can point to it, and other people can check it too.'],
-      ['Why is a reason other people can check the best kind?', ['they can see it too', 'it is longer', 'it is louder'], 'they can see it too', 'If you can see it or count it, you can point to it, and other people can check it too.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'pk-turns': (rng) => {
-    const Q = [['When we talk about a wondering question, how many voices at a time?', ['one', 'two', 'all'], 'one', 'One voice at a time, so everyone can hear each idea.'],
-      ['When it is not your turn, what do you do?', ['listen', 'shout', 'talk anyway'], 'listen', 'When it is not your turn, you listen, and your brain thinks about the words.'],
-      ['Whoever holds the talking stick does what?', ['talks', 'hides', 'runs'], 'talks', 'Whoever holds the stick talks, and everyone else listens. Then the stick moves on.'],
-      ['To show you listened, what do you do?', ['say it back', 'say nothing', 'sing'], 'say it back', 'Say it back. You think the class pet should be a fish. If your friend says yes, that is it, you understood.'],
-      ['You think an idea is wrong. What do you say?', ['I do not agree with that reason', 'you are silly', 'go away'], 'I do not agree with that reason', 'Say I do not agree with that reason. Talk about the idea, not the friend.'],
-      ['Is this about the idea or about the friend?', ['about the friend', 'about the idea', 'about the stick'], 'about the friend', 'You are silly is about the friend, not the idea. Talk about the idea, like I do not agree with that reason.', 'Your friend says, you are silly.'],
-      ['Your friend gives a better reason. Changing your mind is what?', ['brave', 'losing', 'silly'], 'brave', 'Changing your mind for a better reason is brave, and it is how we learn. It is not losing.'],
-      ['A quiet reason is still what?', ['a reason', 'a whisper', 'nothing'], 'a reason', 'A quiet reason is still a reason. Loud is not the same as right.'],
-      ['Is loud the same as right?', ['no, a quiet reason is still a reason', 'yes, always', 'only outside'], 'no, a quiet reason is still a reason', 'Loud is not the same as right. A quiet reason is still a reason.'],
-      ['Can you think an idea is wrong and still like your friend?', ['yes, talk about the idea, not the friend', 'no, never', 'only on Fridays'], 'yes, talk about the idea, not the friend', 'Yes. You can think an idea is wrong and still like your friend. Talk about the idea, not the friend.'],
-      ['Why is changing your mind for a better reason not losing?', ['it is how we learn', 'because nobody saw', 'because reasons do not matter'], 'it is how we learn', 'Changing your mind for a better reason is how we learn, so it is brave, not losing.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'pk-fair': (rng) => {
-    const Q = [['Four cookies and two children. What is fair?', ['two each', 'four for one', 'none'], 'two each', 'Two each is fair. Equal shares means the same for everyone.'],
-      ['What are equal shares?', ['the same for everyone', 'more for the biggest', 'more for the loudest'], 'the same for everyone', 'Equal shares are the same for everyone, like two cookies each.'],
-      ['One child has a hurt knee. Who gets the ice pack first?', ['the child with the hurt knee', 'the loudest', 'the oldest'], 'the child with the hurt knee', 'The child with the hurt knee gets it first. More for the one who needs it is fair too, and everyone can hear the reason.'],
-      ['More for the one who needs it is fair when what?', ['everyone can hear the reason', 'nobody is looking', 'it is a secret'], 'everyone can hear the reason', 'It is fair by need when everyone can hear the reason, like a hurt knee.'],
-      ['On the swing, how is it fair?', ['we take turns', 'the biggest swings', 'nobody swings'], 'we take turns', 'We take turns, and every turn is the same size, because there is only one swing.'],
-      ['A rule has an exception. What does the exception need?', ['a reason everyone can hear', 'a secret', 'a shout'], 'a reason everyone can hear', 'An exception needs a reason everyone can hear, so everyone knows why the rule bends.'],
-      ['Is this a reason for an exception?', ['no, wanting it is not a reason', 'yes, wanting is enough', 'yes, if he shouts'], 'no, wanting it is not a reason', 'Wanting it is not a reason. A hurt knee is a reason, because everyone can hear why.', 'Ben wants to go first on the swing, because he wants to.'],
-      ['What test can you ask about any rule?', ['would you like it if it were you?', 'is it big?', 'is it red?'], 'would you like it if it were you?', 'Ask would you like it if it were you? If not, the rule needs another look.'],
-      ['When you cut the cake, who picks last?', ['the cutter', 'the tallest', 'the first one'], 'the cutter', 'The cutter picks last, so the cutter makes every piece a good one.'],
-      ['Why does the cutter cut even pieces?', ['the cutter picks last', 'the knife is sharp', 'the cake is round'], 'the cutter picks last', 'The cutter picks last, so the cutter wants every piece to be a good one, and the pieces come out even.'],
-      ['Would you like it if it were you, and you were the shortest?', ['no, so the rule needs another look', 'yes, rules are rules', 'only if it is sunny'], 'no, so the rule needs another look', 'If you would not like it, the rule needs another look. A rule should work for everyone.', 'A rule says the tallest child always goes first.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   // Psychology, grades 3 to 5 (2026-09-29, pass GO): every answer is said in its lesson first.
   'py3-brain': (rng) => {
@@ -65630,6 +65558,415 @@ Object.assign(GENERATORS, {
   'tk-loop-next': (rng) => qst1Next(rng), 'tk-loop-part': (rng) => qst1Part(rng), 'tk-loop-same': (rng) => qst1Same(rng), 'tk-loop-stop': (rng) => qst1Stop(rng), 'tk-loop-path': (rng) => qst1Path(rng),
 });
 
+// ---- Me and my mind, and I wonder (pass QT, engineer PS): kindergarten's four psychology lessons and four philosophy lessons. In plain
+// terms: the pictures of the eight lessons and the questions they ask. A picture is one kind, mind, read here (qtpsRead) and drawn by
+// QTPSMind in src/ui.jsx: part.nose is a nose, dark.coat a dark shape by a door and light.coat the same shape with the light on, face.calm a
+// calm face, week.1.1.1.1.1 five days with one try on each, ring.2.r four children in a row with the talking stick at the third, going
+// right, plates.c.3.1 one plate with three cookies and one with one. Each picture has its name and the words a lesson line says for it.
+// Every answer, and every reason after a wrong tap, is worked out from the tables below, never written for one question alone.
+export const QTPS_LISTS = {
+  part: { brain: ['the brain', 'brain'], eyes: ['the eyes', 'eyes'], ears: ['the ears', 'ears'], nose: ['the nose', 'nose'], tongue: ['the tongue', 'tongue'], skin: ['the skin on an arm', 'skin'] },
+  dark: { coat: ['a tall dark shape by the door', 'shape', 'door'], branch: ['a dark shape at the window', 'window'], clothes: ['a dark lump on a chair', 'lump', 'chair'], teddy: ['a dark shape on a shelf', 'shelf'], plant: ['a dark shape in the corner', 'corner'] },
+  light: { coat: ['a coat on a hook', 'coat'], branch: ['a branch at the window', 'branch'], clothes: ['clothes on a chair', 'clothes'], teddy: ['a teddy bear on a shelf', 'teddy bear'], plant: ['a tall plant in a pot', 'plant'] },
+  act: { sleep: ['a child asleep in bed', 'sleep|bed'], play: ['a child running and playing', 'play'], late: ['a child up very late', 'up very late|too late'], screen: ['a child sitting with a screen', 'screen'], call: ['a grown-up holding a child\'s hand', 'grown-up'] },
+  card: { ten: ['a card with ten numbers', 'ten numbers'], pieces: ['a card cut into three pieces', 'three', 'pieces'], gap: ['a card with its middle piece gone', 'middle piece'] },
+  step: { look: ['looking and listening', 'looks and listens'], say: ['saying it out loud', 'out loud'], closed: ['saying it with closed eyes', 'eyes closed|closes his eyes|close your eyes'], again: ['coming back to it the next day', 'tomorrow'], page: ['reading it off a page', 'off the page'], phone: ['a child on the phone', 'calls'] },
+  face: { happy: ['the happy face', 'happy'], sad: ['the sad face', 'sad'], angry: ['the angry face', 'angry'], scared: ['the scared face', 'scared'], surprised: ['the surprised face', 'surprised'], calm: ['the calm face', 'calm'] },
+  body: { happy: ['a child who feels light and bouncy', 'happy', 'bouncy'], sad: ['a child who feels heavy', 'sad', 'heavy'], angry: ['a child who feels hot and tight', 'angry', 'tight'], scared: ['a child who feels shaky', 'scared', 'shaky'], surprised: ['a child who jumps', 'surprised', 'jump'], calm: ['a child who feels slow and soft', 'calm', 'slow'] },
+  plan: { name: ['saying the feeling\'s name', 'name'], breathe: ['taking slow breaths', 'breathe'], decide: ['deciding what to do', 'decide'], tell: ['telling a grown-up', 'grown-up'] },
+  spot: { slide: ['a tall slide', 'slide'] },
+  pal: { like: ['one child telling another about trains', 'trains'], invite: ['two children building a track', 'track'], ask: ['two children waving to a new girl', 'new girl'], shoes: ['a child with bare feet and hidden shoes', 'shoes'], truth: ['a child holding a broken crayon', 'crayon'], promise: ['a child bringing back a book', 'book'], turns: ['one child pushing another on a swing', 'swing'], fight: ['two children pulling one ball', 'ball'], words: ['a child saying how she feels', 'felt|feel'], listen: ['a child listening to a friend', 'listen'], wait: ['a child waiting for a friend\'s words', 'wait'], sorry: ['a child saying sorry', 'sorry'], dots: ['a child reading raised dots with his fingers', 'fingers'], board: ['a child pointing at a picture board', 'point'] },
+  ask: { find: ['looking closely with a magnifying glass', 'find|look'], think: ['two children thinking', 'think|wonder'], stick: ['a child playing with a stick', 'stick'], socrates: ['Socrates, asking a question', 'Socrates'], plato: ['Plato, writing on a scroll', 'Plato'], mean: ['a child asking a friend a question', 'mean|ask'] },
+  why: { reason: ['a reason, the sun', 'sun'], wish: ['a wish, a star', 'wish'], order: ['an order, a pointing finger', 'order'], shirt: ['a blue shirt', 'shirt'] },
+  see: { sun: ['a sunny window', 'sunny|sun is out'], rain: ['a rainy window', 'rain'], full: ['a full cookie jar', 'full'], empty: ['an empty cookie jar', 'empty'], asleep: ['a dog asleep', 'asleep'], awake: ['a dog awake', 'awake'], dry: ['a plant that droops in dry soil', 'dry'], green: ['a plant standing up in wet soil', 'soil is wet'], wet: ['a wet slide', 'wet'], clean: ['a dry slide', 'dry'] },
+  check: { window: ['looking out the window', 'window'], count: ['counting', 'count'], inside: ['looking inside a box', 'inside'], hands: ['one thing in each hand', 'each hand'], beside: ['two ribbons side by side', 'side by side'], car: ['a child stopping at the curb', 'stop'] },
+  talk: { hold: ['a child holding the talking stick', 'talking stick|the stick'], back: ['a child saying an idea back', 'back|idea'], idea: ['two friends with two ideas', 'friend'], change: ['a child with a new idea', 'change'], loud: ['a loud child and a quiet child', 'loud', 'quiet'] },
+  kid: { green: ['the child in the green cap', 'cap'], orange: ['the child with orange bows', 'bows'], purple: ['the child in the purple hat', 'hat'], blue: ['the child with blue glasses', 'glasses'] },
+  fair: { ice: ['an ice pack on a hurt knee', 'knee'], swing: ['one child on a swing and one waiting', 'swing'], stool: ['a short child at a high shelf with one stool', 'stool'], pick: ['two children and one cracker in two pieces', 'cracker'], cast: ['a boy with a cast on his leg', 'cast'] },
+};
+const qtpsHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const QTPS_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; const qtpsCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const QTPS_CUTS = { cake: 'cake', sandwich: 'sandwich', pizza: 'pizza', melon: 'watermelon', clay: 'clay' };
+const QTPS_SNACK = { c: 'cookies', s: 'star stickers' };
+// What a token says, as plain facts, or null for one the screen does not draw.
+export const qtpsRead = (tok) => { const p = String(tok).split('.'); const [kind, t] = p; let m;
+  if (qtpsHas(QTPS_LISTS, kind)) return p.length === 2 && qtpsHas(QTPS_LISTS[kind], t) ? { kind, t } : null;
+  if (kind === 'week') { const d = p.slice(1).map(Number); return p.length === 6 && p.slice(1).every((x) => /^[0-5]$/.test(x)) && d.some(Boolean) ? { kind, days: d } : null; }
+  if ((m = /^ring\.([0-3])\.([lr])$/.exec(tok))) return { kind, at: Number(m[1]), step: m[2] === 'r' ? 1 : -1 };
+  if ((m = /^fit\.(stripes|plain)\.(hat|none)\.(tall|short)$/.exec(tok))) return { kind, shirt: m[1], hat: m[2], size: m[3] };
+  if ((m = /^plates\.([cs])\.([0-9])\.([0-9])(?:\.([0-9]))?$/.exec(tok))) return { kind, of: m[1], n: m.slice(2).filter((x) => x !== undefined).map(Number) };
+  if ((m = /^cut\.([a-z]+)\.(even|left|right)$/.exec(tok)) && qtpsHas(QTPS_CUTS, m[1])) return { kind, t: m[1], how: m[2] };
+  if ((m = /^piece\.([a-z]+)\.(big|small)$/.exec(tok)) && qtpsHas(QTPS_CUTS, m[1])) return { kind, t: m[1], size: m[2] };
+  return null; };
+// A choice or a picture's token when every box of it is one the screen draws, one to three boxes, or null.
+export const qtpsOf = (c) => { const m = /^mind:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtpsRead) ? m[1] : null; };
+// One box said as the lessons say it (describeChoice, and a screen reader).
+export const qtpsName = (tok) => { const f = qtpsRead(tok); if (!f) return null; const days = f.days && f.days.filter(Boolean);
+  if (f.kind === 'week') return days.length === 1 ? `a week with ${QTPS_NUM[days[0]]} tries all on day ${QTPS_NUM[f.days.findIndex(Boolean) + 1]}` : `a week with one try on day ${f.days.map((n, i) => (n ? QTPS_NUM[i + 1] : null)).filter(Boolean).join(', ')}`;
+  if (f.kind === 'ring') return 'four children in a row, passing the talking stick';
+  if (f.kind === 'fit') return `a ${f.size} child in a ${f.shirt === 'stripes' ? 'striped' : 'plain'} shirt with ${f.hat === 'hat' ? 'a hat' : 'no hat'}`;
+  if (f.kind === 'plates') return `plates with ${f.n.slice(0, -1).map((n) => QTPS_NUM[n]).join(', ')} and ${QTPS_NUM[f.n[f.n.length - 1]]} ${QTPS_SNACK[f.of]}`;
+  if (f.kind === 'cut') return `${QTPS_CUTS[f.t]} cut into ${f.how === 'even' ? 'two even pieces' : f.how === 'left' ? 'a small piece and then a big piece' : 'a big piece and then a small piece'}`;
+  if (f.kind === 'piece') return `the ${f.size} piece of ${QTPS_CUTS[f.t]}`; return QTPS_LISTS[f.kind][f.t][0]; };
+export const qtpsSaid = (c) => { const tok = qtpsOf(c); if (!tok) return null; const xs = tok.split('+').map(qtpsName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a box by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+export const qtpsHeard = (tok) => { const f = qtpsRead(tok); return f.kind === 'week' ? ['tries|try', 'days?'] : f.kind === 'ring' ? ['stick'] : f.kind === 'fit' ? [f.hat === 'hat' ? 'hats?' : 'tall|short|stripes|hats?'] : f.kind === 'plates' ? [QTPS_SNACK[f.of]] : f.kind === 'cut' ? [QTPS_CUTS[f.t], 'cut|even'] : f.kind === 'piece' ? ['piece'] : QTPS_LISTS[f.kind][f.t].slice(1); };
+export const qtpsTokens = (v) => { const s = v && typeof v.show === 'string' ? qtpsOf(`mind:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// What the banks share: a token as a choice, some of a list, and one question made from its parts, each wrong choice with the name and the
+// reason a child hears after tapping it. show is one of this kind's tokens, or an icon (icon:fish).
+const qtpsT = (t) => `mind:${t}`; const qtpsSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qtpsAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [`qtps ${o.key}`],
+  explain: o.explain, visual: !o.show ? null : /^icon:/.test(o.show) ? { kind: 'icon', name: o.show.slice(5) } : { kind: 'mind', show: o.show }, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: `would mean ${o.why}` } }, alsoRight: [] });
+
+// My brain and my senses. The five senses: what each part does, the news only it can bring, and why another part would miss that news.
+export const QTPS_SENSES = {
+  eyes: { does: 'See', doing: 'Seeing', ask: 'What do your eyes do?', with: 'Which part do you see with?', be: 'Your eyes', miss: 'see, and this news can reach you with your eyes closed.', news: ['A rainbow is up in the sky.', 'The moon came out tonight.', 'A tiny boat is far out on the lake.'] },
+  ears: { does: 'Hear', doing: 'Hearing', ask: 'What do your ears do?', with: 'Which part do you hear with?', be: 'Your ears', miss: 'hear, and this news makes no sound.', news: ['A bell rings in another room.', 'A dog barks far away in the dark.', 'Somebody hums behind you.'] },
+  nose: { does: 'Smell', doing: 'Smelling', ask: 'What does your nose do?', with: 'Which part do you smell with?', be: 'Your nose', miss: 'smells, and this news has no smell.', news: ['There is a skunk outside in the dark.', 'Bread is baking in another room.', 'Somebody burned the toast downstairs.'] },
+  tongue: { does: 'Taste', doing: 'Tasting', ask: 'What does your tongue do?', with: 'Which part do you taste with?', be: 'Your tongue', miss: 'tastes, and nothing here is in your mouth.', news: ['The lemonade is sour.', 'The soup is much too salty.', 'This grape is sweet.'] },
+  skin: { does: 'Feel', doing: 'Feeling soft, cold and wet', ask: 'What does your skin do?', with: 'Which part do you feel with?', be: 'Your skin', miss: 'feels what touches you, and this does not touch you.', news: ['The bath water is warm.', 'A feather tickles your arm.', 'The sidewalk is hot under your bare feet.'] },
+};
+const QTPS_FIVE = Object.keys(QTPS_SENSES); const qtpsBe = (k) => (/s$/.test(k) ? 'are' : 'is');
+function qtpsSenseDoes(rng) { const k = pick(rng, QTPS_FIVE); const r = QTPS_SENSES[k]; const foils = qtpsSome(rng, QTPS_FIVE.filter((x) => x !== k), 2); const S = (x) => QTPS_SENSES[x]; const explain = `${r.be} ${r.does.toLowerCase()}${/s$/.test(k) ? '' : 's'}, and ${k === 'eyes' || k === 'ears' ? 'they send' : 'it sends'} the news to your brain.`;
+  if (rng() < 0.5) return qtpsAsk(rng, { prompt: r.ask, show: `part.${k}`, answer: r.does, key: `sense ${k}`, explain, wrong: foils.map((x) => [S(x).does, S(x).doing, `is the job of your ${x}.`]) });
+  return qtpsAsk(rng, { prompt: r.with, answer: qtpsT(`part.${k}`), key: `sense ${k}`, explain, wrong: foils.map((x) => [qtpsT(`part.${x}`), S(x).be, `${qtpsBe(x)} for ${S(x).doing.toLowerCase()}.`]) }); }
+// A nose may catch a food's smell and skin is on a tongue too, so a taste's wrong tiles are the eyes and the ears.
+function qtpsSenseTells(rng) { const k = pick(rng, QTPS_FIVE); const r = QTPS_SENSES[k]; const foils = k === 'tongue' ? ['eyes', 'ears'] : qtpsSome(rng, QTPS_FIVE.filter((x) => x !== k), 2);
+  return qtpsAsk(rng, { story: pick(rng, r.news), prompt: 'Which part tells your brain about it?', answer: qtpsT(`part.${k}`), key: `news ${k}`, explain: `You ${r.does.toLowerCase()} it, so your ${k} ${/s$/.test(k) ? 'tell' : 'tells'} your brain. The other parts would miss this news.`, wrong: foils.map((x) => [qtpsT(`part.${x}`), QTPS_SENSES[x].be, QTPS_SENSES[x].miss]) }); }
+// Five shapes in the dark, where each one is, what it seems to be, and what it turns out to be when the light goes on.
+export const QTPS_SHAPES = {
+  coat: { at: 'by the door', was: 'a coat on a hook', seems: ['Somebody tall seems to stand by the door.', 'A shape by the door has wide shoulders and no feet.'] },
+  branch: { at: 'at the window', was: 'the branch of a tree', seems: ['Long thin fingers seem to tap at the window.', 'A shape at the window waves its arms in the wind.'] },
+  clothes: { at: 'on the chair', was: 'a pile of clothes', seems: ['A big round lump seems to sit on the chair.', 'A shape on the chair looks like a sleeping bear.'] },
+  teddy: { at: 'on the shelf', was: 'a teddy bear', seems: ['Somebody small with round ears seems to look down from the shelf.', 'A shape on the shelf has two round ears.'] },
+  plant: { at: 'in the corner', was: 'a plant in a pot', seems: ['Somebody with wild hair seems to stand in the corner.', 'A shape in the corner has hair that points every way.'] },
+};
+const QTPS_DARK = Object.keys(QTPS_SHAPES);
+function qtpsWhatWasIt(rng) { const k = pick(rng, QTPS_DARK); const r = QTPS_SHAPES[k]; const foils = qtpsSome(rng, QTPS_DARK.filter((x) => x !== k), 2);
+  return qtpsAsk(rng, { story: `${pick(rng, r.seems)} The light goes on.`, prompt: 'What was it?', show: `dark.${k}`, answer: qtpsT(`light.${k}`), key: `shape ${k}`, explain: `It was only ${r.was}. The eyes saw a real shape, and the brain made a wrong guess in the dark.`, wrong: foils.map((x) => [qtpsT(`light.${x}`), qtpsCap(QTPS_SHAPES[x].was), `would be ${QTPS_SHAPES[x].at}, and this shape is ${r.at}.`]) }); }
+// What to do about a shape in the dark, by how far you have come: not looked yet, looked and still scared, or looked and sure. Calling a
+// grown-up is right at any time, so it is never offered as a wrong choice.
+export const QTPS_LOOK = { light: 'Turn on the light and look again', call: 'Call a grown-up you trust', sleep: 'Lie down and go back to sleep', guess: 'Keep guessing in the dark', awake: 'Stay awake and watch it all night' };
+const QTPS_LOOK_WHY = { light: ['The light', 'is on already, and you have had your second look.'], sleep: ['Sleep', 'is easier when you know what the shape is.'], guess: ['Guessing', 'gives your brain no new news about the shape.'], awake: ['Staying awake', 'makes your brain tired, and a tired brain guesses wrong more.'] };
+function qtpsLookAgain(rng) { const s = pick(rng, ['light', 'call', 'sleep']); const k = pick(rng, QTPS_DARK); const r = QTPS_SHAPES[k]; const foils = { light: ['guess', 'sleep'], call: ['guess', 'awake'], sleep: ['light', 'awake'] }[s];
+  const story = { light: `You see a dark shape ${r.at}, and a lamp is right beside you.`, call: `The light is on, and it was only ${r.was}. You still feel scared.`, sleep: `The light is on, and it was only ${r.was}. You feel fine now.` }[s];
+  const explain = { light: 'Turn on the light and look again. More light gives your eyes better news.', call: 'Call a grown-up you trust. They can look with you and stay until you feel better.', sleep: 'You looked, you know what it was, and you feel fine. Now your brain can rest.' }[s];
+  return qtpsAsk(rng, { story, prompt: 'What can you do now?', show: `${s === 'light' ? 'dark' : 'light'}.${k}`, answer: QTPS_LOOK[s], key: `look ${s}`, explain, wrong: foils.map((x) => [QTPS_LOOK[x], ...QTPS_LOOK_WHY[x]]) }); }
+// What helps a brain, and what does not: sleep and play against a very late night and a day of only screens.
+export const QTPS_HELPS = [
+  ['sleep', true, 'Wilhelmina sleeps eleven hours tonight.', 'eleven hours is too much for her brain, but children need about ten to twelve.', 'Yes. About ten to twelve hours of sleep helps her brain keep what it learned.'],
+  ['sleep', true, 'Wilhelmina goes to bed on time, even when the show is good.', 'sleep does nothing for her brain, but a rested brain remembers more.', 'Yes. A rested brain remembers more, and it is not so grumpy.'],
+  ['sleep', true, 'Wilhelmina learned a song today, and now she sleeps.', 'her brain stops working in her sleep, but it is busy keeping that song.', 'Yes. While she sleeps, her brain keeps what it learned.'],
+  ['play', true, 'Wilhelmina plays tag outside after lunch.', 'only sitting helps a brain, but running helps it too.', 'Yes. Moving and playing every day is good for her brain.'],
+  ['play', true, 'Wilhelmina dances and plays every single day.', 'moving is bad for her brain, but moving helps it and helps her sleep.', 'Yes. Moving every day helps her brain, and it helps her sleep at night.'],
+  ['late', false, 'Wilhelmina stays up very late to see one more show.', 'a tired brain works well, but it gets grumpy and forgets things.', 'No. She will be tired tomorrow, and a tired brain gets grumpy and forgets things.'],
+  ['late', false, 'Wilhelmina plays under her blanket and is up very late.', 'her brain can skip its rest, but a tired brain forgets things.', 'No. Playing is good in the day. At night her brain needs its sleep.'],
+  ['late', false, 'Wilhelmina sleeps only four hours tonight.', 'four hours is plenty, but a child her age needs ten to twelve.', 'No. Four hours is much too little. She needs about ten to twelve.'],
+  ['screen', false, 'Wilhelmina sits with a screen all day long.', 'a day with no moving is fine, but her brain needs her to move.', 'No. A whole day of sitting leaves out the moving and playing her brain needs.'],
+  ['screen', false, 'Wilhelmina skips playing for a screen, day after day.', 'she can skip moving, but her brain needs it every day.', 'No. Moving and playing every day is good for her brain, so she should not skip it.'],
+];
+function qtpsBrainHelp(rng) { const i = randInt(rng, 0, QTPS_HELPS.length - 1); const [show, yes, story, why, explain] = QTPS_HELPS[i]; return qtpsAsk(rng, { story, prompt: 'Does this help her brain?', show: `act.${show}`, yes, key: `help ${i}`, explain, why }); }
+
+// Remember it. The four steps in order, for four things to learn, with what a tap on each step hears before its time and after it.
+export const QTPS_STEPS = ['look', 'say', 'closed', 'again'];
+const QTPS_LEARN = [['a rhyme about a duck', 'the rhyme'], ['a poem about a frog', 'the poem'], ['a phone number', 'the number'], ['his lines for the class play', 'his lines']];
+const QTPS_DONE = [() => 'He has not started yet.', (it) => `He looked and listened while Grandma said ${it}.`, (it) => `He has said ${it} out loud, over and over.`, (it) => `Today he said ${it} with his eyes closed.`];
+const QTPS_STEP_WHY = { look: ['Looking and listening', '', 'is done already, so there is something new to do.'], say: ['Saying it out loud', 'needs something to say, and nothing has gone in yet.', 'is done already, so there is something new to do.'], closed: ['Closing his eyes', 'is a test, and he is not ready for a test yet.', 'is done already, so there is something new to do.'], again: ['Coming back tomorrow', 'is a good plan for later. There is more to do today.', ''] };
+const QTPS_STEP_SAY = { look: 'First he looks and listens, so it can go in.', say: 'Next he says it out loud, because saying it again helps it stay.', closed: 'Next he closes his eyes and says it with no help. That shows if he has it.', again: 'Next he comes back tomorrow and says it again, so it does not slip away.' };
+function qtpsRememberStep(rng) { const s = randInt(rng, 0, 3); const [thing, it] = pick(rng, QTPS_LEARN); const k = QTPS_STEPS[s]; const foils = qtpsSome(rng, QTPS_STEPS.filter((x) => x !== k), 2);
+  return qtpsAsk(rng, { story: `Nehemiah wants to learn ${thing}. ${QTPS_DONE[s](it)}`, prompt: s ? 'What does he do next?' : 'What does he do first?', answer: qtpsT(`step.${k}`), key: `step ${k}`, explain: QTPS_STEP_SAY[k], wrong: foils.map((x) => [qtpsT(`step.${x}`), QTPS_STEP_WHY[x][0], QTPS_STEP_WHY[x][QTPS_STEPS.indexOf(x) > s ? 1 : 2]]) }); }
+// Does he have it yet? Only saying it with no help shows it; reading it, singing along and peeking feel like knowing and are not.
+export const QTPS_GOT = [
+  [true, 'Nehemiah closes his eyes and says the whole poem.', 'he still needs the page, but he says the poem with closed eyes.', 'Yes. He said the whole poem with nothing to look at.'],
+  [true, 'Nehemiah sings the whole song in the bath, all by himself.', 'somebody had to help, but he sang it all by himself.', 'Yes. There was no page and no helper, and he sang it all.'],
+  [true, 'Nehemiah turns the paper over and says every word.', 'he still needs the paper, but he says every word without it.', 'Yes. The words were in his brain, not on the paper.'],
+  [true, 'Nehemiah puts the card in a drawer and says all three pieces.', 'he still needs the card, but the card is shut in the drawer.', 'Yes. The card is away, and he can still say all three pieces.'],
+  [true, 'Nehemiah tells the poem to Grandpa on a walk, with no book.', 'he needs the book to say the poem, but the book stayed home.', 'Yes. He said the poem on a walk with no book to look at.'],
+  [false, 'Nehemiah reads the poem off the page three times.', 'reading a poem is knowing it, but the page is still helping him.', 'Not yet. The page is still helping. He can close his eyes and try.'],
+  [false, 'Nehemiah sings along, but only while the song is playing.', 'he can sing it alone, but he stops when the song stops.', 'Not yet. The song is still helping. He can try it with the music off.'],
+  [false, 'Nehemiah says his lines, and he peeks at the paper when he gets stuck.', 'he knows every line, but he has to peek at the paper.', 'Not yet, because he still has to peek. A few more tries will help.'],
+  [false, 'Dad whispers each word, and Nehemiah says it after him.', 'he knows the words himself, but Dad is whispering each word first.', 'Not yet. Dad is doing the remembering. Nehemiah can try it with no help.'],
+  [false, 'Nehemiah says the number while he looks at the card.', 'the number is in his brain, but he is looking at the card.', 'Not yet. The card is still helping. He can turn it over and try.'],
+];
+function qtpsGotIt(rng) { const i = randInt(rng, 0, QTPS_GOT.length - 1); const [yes, story, why, explain] = QTPS_GOT[i]; return qtpsAsk(rng, { story, prompt: 'Does he have it yet?', yes, key: `got ${i}`, explain, why }); }
+// Why did it not stay? Four things that go wrong, each told by three small stories.
+export const QTPS_LOST = {
+  look: { a: 'He was not listening', says: ['He played with his trucks while Grandma said the poem.', 'The TV was on, and he watched it while Dad sang the song.', 'He looked out the window while Mom said the number.'], name: 'Not listening', why: 'would mean he was busy with something else, and this story does not say that.', fix: 'If your eyes and ears are on something else, it does not go in.' },
+  much: { a: 'It was too much at once', says: ['He tried to learn all ten numbers in one big gulp.', 'He tried to learn all nine parts of the song in one try.', 'He tried to learn twenty new names in one minute.'], name: 'Too much at once', why: 'would mean he took a great big pile, and he did not.', fix: 'A brain holds only a few new things at a time, so small pieces work better.' },
+  again: { a: 'He never came back to it', says: ['He said the poem one time and went off to play for good.', 'He sang the song on Monday and did not sing it again all month.', 'He said the number one time, a long, long time ago.'], name: 'Never coming back', why: 'would mean he did it one time and stopped, and he did not.', fix: 'A little every day helps it stay, and one time is not enough.' },
+  peek: { a: 'He always peeked', says: ['He read the poem off the page every day and never closed his eyes.', 'He sang every day with the words in his hand.', 'He looked at the card every time and never put it away.'], name: 'Peeking', why: 'would mean the words were in front of him every time, and they were not.', fix: 'Saying it with no help is what makes it strong.' },
+};
+function qtpsWhyLost(rng) { const ks = Object.keys(QTPS_LOST); const k = pick(rng, ks); const r = QTPS_LOST[k]; const foils = qtpsSome(rng, ks.filter((x) => x !== k), 2);
+  return qtpsAsk(rng, { story: pick(rng, r.says), prompt: 'Why did it not stay?', answer: r.a, key: `lost ${k}`, explain: r.fix, wrong: foils.map((x) => [QTPS_LOST[x].a, QTPS_LOST[x].name, QTPS_LOST[x].why]) }); }
+// Two plans with the same number of tries, spread over days or all on one day.
+const QTPS_SPREAD = { 3: ['1.0.1.0.1', '1.1.0.1.0', '0.1.0.1.1'], 4: ['1.1.1.1.0', '0.1.1.1.1', '1.1.0.1.1', '1.0.1.1.1'], 5: ['1.1.1.1.1'] };
+const qtpsHeap = (n, d) => [0, 1, 2, 3, 4].map((x) => (x === d ? n : 0)).join('.');
+function qtpsPlan(rng) { const n = pick(rng, [3, 4, 5]); const [d1, d2] = qtpsSome(rng, [0, 1, 2, 3, 4], 2); const w = QTPS_NUM[n]; const heap = (d) => qtpsT(`week.${qtpsHeap(n, d)}`); const flat = (s) => qtpsT(`week.${s}`); const key = `plan ${n}`; const story = 'Each dot is one try.';
+  if (n === 5 || rng() < 0.5) return qtpsAsk(rng, { story, prompt: 'Which plan helps it stay longer?', answer: flat(pick(rng, QTPS_SPREAD[n])), key, explain: `A little on ${w} days beats ${w} tries on one day, because the brain has to go and find it again each day.`, wrong: [d1, d2].map((d) => [heap(d), 'This plan', `puts all ${w} tries on one day.`]) });
+  const two = qtpsSome(rng, QTPS_SPREAD[n], 2); return qtpsAsk(rng, { story, prompt: 'Which plan is all at once?', answer: heap(d1), key, explain: `All ${w} dots are on one day, so that plan is all at once. A little every day helps more.`, wrong: two.map((s) => [flat(s), 'This plan', `spreads its tries over ${w} days.`]) }); }
+// What a goal is: something you decide to do and work at. Two near misses: a thing that comes by itself, and a wish.
+export const QTPS_GOALS = { learn: ['I will learn to tie my shoes.', 'I will learn to whistle.', 'I will know the whole song by Friday.', 'I will learn to count to one hundred.', 'I will learn to write my name.'], health: ['I will go to bed on time.', 'I will brush my teeth every night.', 'I will play outside every day.', 'I will wash my hands before I eat.', 'I will drink water with my lunch.'] };
+export const QTPS_NOT_GOALS = { comes: { says: ['I will turn six years old in May.', 'It will be Saturday in two more days.', 'It will get dark outside tonight, like always.'], why: 'comes all by itself, and nobody has to work at it.' }, wish: { says: ['I wish I had a pony of my very own.', 'I wish it would snow.', 'I wish I could fly up over the houses.'], why: 'is a wish, and wishing is not working at it.' }, past: { says: ['I lost a tooth last week, and it hurt a bit.', 'We had soup and crackers for lunch.', 'I saw a red bird today.'], why: 'happened already, so there is nothing left to work at.' } };
+function qtpsGoal(rng) { const body = rng() < 0.5; const answer = pick(rng, body ? QTPS_GOALS.health : QTPS_GOALS[pick(rng, ['learn', 'health'])]);
+  if (body) return qtpsAsk(rng, { prompt: 'Which goal is for your health?', answer, key: `goal ${answer}`, explain: 'That goal helps your body stay healthy, and you can work at it a little every day.', wrong: qtpsSome(rng, QTPS_GOALS.learn, 2).map((c) => [c, 'That goal', 'is a good one, and it is for learning something new.']) });
+  return qtpsAsk(rng, { prompt: 'Which one is a goal?', answer, key: `goal ${answer}`, explain: 'A goal is something you decide to do, and then you work at it, a little every day.', wrong: qtpsSome(rng, Object.keys(QTPS_NOT_GOALS), 2).map((x) => [pick(rng, QTPS_NOT_GOALS[x].says), 'That one', QTPS_NOT_GOALS[x].why]) }); }
+
+// My feelings. Six feelings, each with its face's one sign, two clues from the body, and what the feeling says. Two faces a child could take
+// for each other are never on one screen (near): happy and calm both smile, and scared and surprised both have wide eyes.
+export const QTPS_FEEL = {
+  happy: { near: 'calm', sign: 'a big smile', says: 'More of this, please', clues: ['You feel light and bouncy, and you want to skip.', 'You feel warm inside, and your feet want to dance.'], not: 'feels light and bouncy' },
+  sad: { near: 'calm', sign: 'a tear', says: 'I miss it', clues: ['You feel heavy, with a lump in your throat.', 'Your eyes sting, and your arms feel heavy.'], not: 'feels heavy, with a lump in your throat' },
+  angry: { near: '', sign: 'eyebrows that squeeze down', says: 'That is not fair', clues: ['Your face feels hot, and your hands are tight.', 'Your teeth press together, and you feel hot all over.'], not: 'feels hot and tight' },
+  scared: { near: 'surprised', sign: 'eyes open very wide', says: 'Be careful', clues: ['Your heart goes fast, and your legs feel shaky.', 'You feel cold and shaky, and you want to hold a hand.'], not: 'feels shaky, with a fast heart' },
+  surprised: { near: 'scared', sign: 'a round open mouth', says: 'I did not see that coming', clues: ['You gasp, and you give one little jump.', 'You jump, and then your mouth stays open.'], not: 'makes you gasp and jump' },
+  calm: { near: 'happy', sign: 'soft, closed eyes', says: 'All is well right now', clues: ['You breathe slowly, and your hands are soft.', 'Your shoulders are loose, and your breath is slow.'], not: 'feels slow and soft' },
+};
+const QTPS_SIX = Object.keys(QTPS_FEEL); const qtpsApart = (a, b) => QTPS_FEEL[a].near !== b && QTPS_FEEL[b].near !== a; const qtpsFace = (k) => qtpsT(`face.${k}`);
+const qtpsFoils = (rng, k) => { const [a, ...rest] = shuffle(rng, QTPS_SIX.filter((x) => x !== k && qtpsApart(x, k))); return [a, rest.find((x) => qtpsApart(x, a))]; };
+function qtpsFeelFace(rng) { const k = pick(rng, QTPS_SIX); const r = QTPS_FEEL[k]; const foils = qtpsFoils(rng, k);
+  if (rng() < 0.5) return qtpsAsk(rng, { prompt: 'Which feeling is this?', show: `face.${k}`, answer: qtpsCap(k), key: `face ${k}`, explain: `This face is ${k}. Look for ${r.sign}.`, wrong: foils.map((x) => [qtpsCap(x), qtpsCap(x), `would show ${QTPS_FEEL[x].sign}, and this face does not.`]) });
+  return qtpsAsk(rng, { prompt: `Which face is ${k}?`, answer: qtpsFace(k), key: `face ${k}`, explain: `The ${k} face has ${r.sign}.`, wrong: foils.map((x) => [qtpsFace(x), 'This face', `has ${QTPS_FEEL[x].sign}, so it is ${x}.`]) }); }
+function qtpsFeelBody(rng) { const k = pick(rng, QTPS_SIX); const r = QTPS_FEEL[k]; const foils = qtpsFoils(rng, k);
+  return qtpsAsk(rng, { story: pick(rng, r.clues), prompt: 'Which feeling is your body telling you?', answer: qtpsFace(k), key: `body ${k}`, explain: `Those are clues for ${k}. When you know the clues, you can say the feeling's name.`, wrong: foils.map((x) => [qtpsFace(x), qtpsCap(x), `${QTPS_FEEL[x].not}, and these clues are different.`]) }); }
+function qtpsFeelSays(rng) { const k = pick(rng, QTPS_SIX); const r = QTPS_FEEL[k]; const foils = qtpsFoils(rng, k);
+  if (rng() < 0.5) return qtpsAsk(rng, { prompt: `What does ${k} say?`, show: `face.${k}`, answer: r.says, key: `says ${k}`, explain: `${qtpsCap(k)} is a signal. It says, ${r.says.charAt(0) === 'I' ? r.says : r.says.toLowerCase()}.`, wrong: foils.map((x) => [QTPS_FEEL[x].says, 'Those words', `are what ${x} says.`]) });
+  return qtpsAsk(rng, { story: `A feeling says, ${r.says.charAt(0) === 'I' ? r.says : r.says.toLowerCase()}.`, prompt: 'Which feeling is talking?', answer: qtpsFace(k), key: `says ${k}`, explain: `That is ${k} talking. A feeling is a signal, and you can listen to it.`, wrong: foils.map((x) => [qtpsFace(x), qtpsCap(x), `says, ${QTPS_FEEL[x].says.charAt(0) === 'I' ? QTPS_FEEL[x].says : QTPS_FEEL[x].says.toLowerCase()}.`]) }); }
+// The plan for a big feeling, in order: say its name, breathe slowly, then decide what to do.
+export const QTPS_PLAN = ['name', 'breathe', 'decide'];
+export const QTPS_BIG = [['His baby cousin knocked his tower down.', 'I am angry'], ['His best friend moved to a new town.', 'I am sad'], ['A loud alarm rang at school, just for practice.', 'I am scared'], ['Somebody took his seat on the bus.', 'I am mad'], ['His kite got stuck in a tree.', 'I am sad and mad']];
+const QTPS_PLAN_WHY = { name: ['The name', '', 'has been said already, so there is something new to do.'], breathe: ['Slow breaths', 'will help in a moment. Something quick goes before them.', 'are done already, and his body is quiet now.'], decide: ['Deciding', 'goes better with a quiet body, and his is not quiet yet.', ''] };
+function qtpsFeelPlan(rng) { const s = randInt(rng, 0, 2); const [what, say] = pick(rng, QTPS_BIG); const k = QTPS_PLAN[s];
+  return qtpsAsk(rng, { story: `${what} ${['A big feeling comes.', `Lachlan says, ${say}!`, `Lachlan says, ${say}. Then he breathes slowly until his body is quiet.`][s]}`, prompt: s ? 'What does he do next?' : 'What does he do first?', answer: qtpsT(`plan.${k}`), key: `plan step ${k}`,
+    explain: ['Say its name first. Saying the name can make the feeling a little smaller.', 'Next he calms his body. He breathes in while he counts to four, and out while he counts to four.', 'Now that his body is calm, he can decide what to do.'][s], wrong: QTPS_PLAN.filter((x) => x !== k).map((x) => [qtpsT(`plan.${x}`), QTPS_PLAN_WHY[x][0], QTPS_PLAN_WHY[x][QTPS_PLAN.indexOf(x) > s ? 1 : 2]]) }); }
+// A feeling or a fact: the same thing told both ways.
+export const QTPS_FACTS = [['The slide is scary.', 'The slide has six steps.'], ['That big dog makes me nervous.', 'That big dog has brown fur.'], ['I am so mad at this tower.', 'This tower has ten blocks.'], ['This song makes me happy.', 'This song has three verses.'], ['I miss my grandma so much.', 'My grandma lives in Dallas.'], ['Thunder is awful.', 'Thunder is loud.']];
+function qtpsFeelFact(rng) { const [feel, fact] = pick(rng, QTPS_FACTS); const isFeel = rng() < 0.5; const key = `fact ${feel}`; const story = `Listen. ${isFeel ? feel : fact}`; const prompt = 'Is that a feeling or a fact?';
+  return qtpsAsk(rng, { story, prompt, answer: isFeel ? 'A feeling' : 'A fact', key, explain: isFeel ? 'That tells how somebody feels inside. It is a real feeling, and it is still not a fact.' : 'That is a fact. Anyone can go and check it, no matter how they feel.', wrong: [isFeel ? ['A fact', 'This', 'cannot be checked by looking or counting. Somebody else may feel another way.'] : ['A feeling', 'This', 'can be checked by anyone, and it stays the same however you feel.']] }); }
+
+// Making friends. Which words show you listened, what to say to a push, what a trusted friend does, how to mend a fight, and a friend who
+// needs something different.
+export const QTPS_LIKES = [['trains', 'Do you want to build a train track?'], ['dinosaurs', 'Can we be dinosaurs and stomp around?'], ['drawing', 'Do you want to draw with my chalk?'], ['soccer', 'Do you want to kick the ball with me?'], ['bugs', 'Can we look for beetles by the tree?'], ['cooking', 'Do you want to make mud soup with me?'], ['puzzles', 'Can we do the big puzzle together?'], ['jumping', 'Do you want to hop like frogs with me?']];
+function qtpsFriendListen(rng) { const [r, a, b] = qtpsSome(rng, QTPS_LIKES, 3); return qtpsAsk(rng, { story: `Zachariah tells you he likes ${r[0]}.`, prompt: 'Which one shows you listened?', answer: r[1], key: `likes ${r[0]}`, explain: `He told you he likes ${r[0]}, and those words are about ${r[0]}. Now you have a way to play.`, wrong: [a, b].map((x) => [x[1], 'Those words', `are for somebody who likes ${x[0]}, and he did not say that.`]) }); }
+export const QTPS_PUSH = [
+  [true, 'Let us ask the new girl to play.', 'leave the new girl with nobody to play with.', 'Yes! A friend who helps you be kind is a good friend.'],
+  [true, 'Let us help pick up the blocks.', 'leave a big mess for somebody else.', 'Yes! Two friends make a quick job of it.'],
+  [true, 'Let us share our crayons with Tam.', 'leave Tam with nothing to draw with.', 'Yes! Sharing is a good idea from a good friend.'],
+  [true, 'Let us tell Tam we broke his boat.', 'keep the truth from Tam.', 'Yes! It takes a brave friend to tell the truth.'],
+  [true, 'Let us walk with Tam, since he is slow today.', 'leave Tam to walk alone.', 'Yes! Tam will be glad to have you both beside him.'],
+  [false, 'Let us hide Tam\'s shoes.', 'leave Tam with bare feet.', 'Say no. You can say no to a mean idea and still be friends.'],
+  [false, 'Let us laugh at the new boy\'s hat.', 'make the new boy feel sad.', 'Say no. You can say no and still be friends.'],
+  [false, 'Let us skip ahead of everybody in the lunch line.', 'be unfair to everybody who is waiting.', 'Say no. The others have been waiting for their turn.'],
+  [false, 'Let us tell Tam he cannot play.', 'leave Tam out and make him sad.', 'Say no. Then ask Tam to play with you both.'],
+  [false, 'Let us say Tam broke it, and not us.', 'tell a lie about Tam.', 'Say no. Good friends tell the truth, even when it is hard.'],
+];
+export const QTPS_PUSH_SAY = { true: 'Yes, let us do it!', false: 'No, that is not kind.' };
+function qtpsFriendPush(rng) { const i = randInt(rng, 0, QTPS_PUSH.length - 1); const [good, idea, would, explain] = QTPS_PUSH[i];
+  return qtpsAsk(rng, { story: `A friend says, ${idea.charAt(0).toLowerCase()}${idea.slice(1)}`, prompt: 'What can you say?', answer: QTPS_PUSH_SAY[good], key: `push ${i}`, explain, wrong: [[QTPS_PUSH_SAY[!good], good ? 'Saying no' : 'Saying yes', `would ${would}`]] }); }
+export const QTPS_TRUST = {
+  truth: { a: 'Telling the truth', says: ['Oluchi breaks your crayon. She comes to you and says, I broke it.', 'Oluchi did not feed the class fish, and she says so.', 'You ask who spilled the paint, and Oluchi says, it was me.'], name: 'Telling the truth', why: 'is about saying what really happened, and nobody asks that here.' },
+  promise: { a: 'Keeping a promise', says: ['Oluchi said she would bring your book back today, and here it is.', 'Oluchi said she would save you a seat, and she did.', 'Oluchi said she would teach you her game today, and now she does.'], name: 'Keeping a promise', why: 'means doing what she said she would do, and she never said she would here.' },
+  turns: { a: 'Taking turns', says: ['Oluchi swings for a while, and then she pushes you.', 'Oluchi draws with the gold crayon, and then she hands it to you.', 'You pick the first game, and Oluchi picks the next one.'], name: 'Taking turns', why: 'needs one thing that two children both use, first one and then the other.' },
+  sorry: { a: 'Saying sorry', says: ['Oluchi bumps you hard by accident. She stops and says, I am sorry.', 'Oluchi said something mean. Later she says, I am sorry I said that.', 'Oluchi steps on your picture by accident, and she says, I am so sorry.'], name: 'Saying sorry', why: 'comes after somebody gets hurt, and nobody is hurt here.' },
+};
+function qtpsFriendTrust(rng) { const ks = Object.keys(QTPS_TRUST); const k = pick(rng, ks); const r = QTPS_TRUST[k]; const foils = qtpsSome(rng, k === 'truth' || k === 'sorry' ? ['promise', 'turns'] : ks.filter((x) => x !== k), 2);   // sorry is a true thing to say, so the two are never set against each other
+  return qtpsAsk(rng, { story: pick(rng, r.says), prompt: 'What is this friend doing?', answer: r.a, key: `trust ${k}`, explain: { truth: 'She tells what really happened. That is telling the truth, and it makes people trust her.', promise: 'She does what she said she would do. That is keeping a promise.', turns: 'First one and then the other. That is taking turns, and it is fair to both of you.', sorry: 'Somebody got hurt, and she says sorry. It helps to mend things.' }[k], wrong: foils.map((x) => [QTPS_TRUST[x].a, QTPS_TRUST[x].name, QTPS_TRUST[x].why]) }); }
+// Mending a fight: what happened, the words that tell both what you feel and what you want, and three ways to leave one of them out.
+export const QTPS_FIGHTS = [
+  ['Zachariah took the ball you were using.', 'I felt sad when you took the ball. I want a turn, please.', 'I felt sad when you took the ball, and I am still sad right now.', 'I want the ball, and I want it right now.'],
+  ['Zachariah sat in the seat you saved for Tam.', 'I felt mad when you sat there. I want Tam to sit by me.', 'I felt mad when you sat there, and I am still mad.', 'Get up right now, because I want that seat for Tam and not for you.'],
+  ['Zachariah laughed when you fell down.', 'I felt hurt when you laughed. I want you to help me up.', 'I felt hurt when you laughed, and my knee hurts a lot as well.', 'Stop that, and help me get up.'],
+  ['Zachariah painted on your picture.', 'I felt upset when you did that. I want to paint it myself.', 'I felt upset when you did that.', 'Put that brush down right now, and give me a new piece of paper.'],
+  ['Zachariah started the game without you.', 'I felt left out. I want to play in the next game.', 'I felt left out, and I did not like it one little bit.', 'Stop the game, and start it all over.'],
+  ['Zachariah shouted in your ear.', 'I felt scared when you shouted. I want you to talk softly.', 'I felt scared, and my heart went fast.', 'Go over there to the wall, and do not shout by me any more today.'],
+];
+const QTPS_NAMES = ['You are mean, and you always do that to me!', 'You are the worst, and I will never play with you!', 'You are a bad friend, and everybody says so!'];
+function qtpsFriendFix(rng) { const i = randInt(rng, 0, QTPS_FIGHTS.length - 1); const [what, both, feel, want] = QTPS_FIGHTS[i]; const foils = qtpsSome(rng, [[feel, 'Those words', 'tell what you feel, and they leave out what would help.'], [want, 'Those words', 'tell what you want, and they leave out how you feel.'], [pick(rng, QTPS_NAMES), 'Those words', 'say something bad about your friend, and they do not mend a fight.']], 2); const ask = rng() < 0.5;
+  return qtpsAsk(rng, { story: what, prompt: ask ? 'Which one tells what you feel and what you want?' : 'Which words can mend the fight?', answer: both, key: `fight ${i}`, explain: 'Those words tell what you feel and what you want. Then you listen, because your friend has feelings too.', wrong: foils }); }
+export const QTPS_WAIT = [
+  ['Nadir needs more time to find his words.', 'Wait, and listen until he is done', [['Say the words for him, to be quick', 'Saying them for him', 'takes his turn away, and they may not be his words.'], ['Talk to somebody else while he thinks', 'Turning away', 'tells him that his words do not matter.']]],
+  ['Nadir talks by pointing at pictures on a board.', 'Watch what he points to, and answer', [['Move the board out of the way', 'Moving the board', 'takes away the way he talks.'], ['Play next to him and say nothing', 'Saying nothing', 'leaves him with no answer, and he just told you something.']]],
+  ['Nadir reads with his fingers, from dots on the page.', 'Sit close and listen to him read', [['Tell him to use his eyes like you', 'Telling him that', 'is not kind. His fingers read the dots very well.'], ['Pull the book over to your side', 'Pulling the book', 'stops his reading, since his fingers need the page.']]],
+  ['Nadir wears big headphones when the room is loud.', 'Ask if he wants to play somewhere quiet', [['Pull them off to talk to him', 'Pulling them off', 'would hurt, because loud noises are hard for him.'], ['Shout, so he can hear you better in there', 'Shouting', 'makes a loud room even louder for him.']]],
+  ['Nadir counts with blocks, and you count in your head.', 'Say, your way works too', [['Say, blocks are for babies', 'Those words', 'are not kind. Lots of good counters use blocks.'], ['Hide the blocks, so he learns', 'Hiding the blocks', 'takes away the way he counts.']]],
+  ['Nadir learns new games slowly.', 'Show him one part at a time', [['Pick somebody faster', 'Picking somebody faster', 'leaves him out, and he only needs a little time.'], ['Do all his turns for him', 'Doing his turns', 'means he never gets to learn the game.']]],
+  ['Nadir uses a wheelchair, and the game is up on the hill.', 'Move the game to a flat place', [['Tell him to watch from down there', 'Watching from below', 'leaves him out of the game.'], ['Push his chair without asking him', 'Pushing with no asking', 'is not respectful. His chair is his own space.']]],
+  ['Nadir can hear only a little.', 'Look at him when you talk', [['Whisper it behind him', 'Whispering behind him', 'means he cannot hear you or see your mouth.'], ['Say, never mind', 'Those words', 'leave him out, and he wants to know too.']]],
+];
+function qtpsFriendWait(rng) { const i = randInt(rng, 0, QTPS_WAIT.length - 1); const [what, a, wrong] = QTPS_WAIT[i]; return qtpsAsk(rng, { story: what, prompt: 'What can you do?', answer: a, key: `wait ${i}`, explain: 'Everyone is different, and every friend is treated with kindness and respect.', wrong }); }
+
+// I wonder. Two lists of questions, four ways to go after an answer, and nine small ideas, each with the one thing that finds its hole.
+export const QTPS_FIND = ['How many legs does a spider have?', 'What do cows eat?', 'How tall is that tree?', 'What time does the library open?', 'How many steps go up to our door?', 'Which weighs more, a cat or a shoe?', 'What is inside a walnut?', 'Where do ducks sleep?'];
+export const QTPS_WONDER = ['What makes something fair?', 'Is it better to be brave or to be kind?', 'What makes a toy a toy?', 'What makes something beautiful?', 'Is it ever right to break a promise?', 'What makes a day a good day?', 'Can a robot be your friend?', 'When are you all grown up?'];
+function qtpsWonderKind(rng) { const find = rng() < 0.5; const s = pick(rng, find ? QTPS_FIND : QTPS_WONDER); const A = 'A finding question'; const B = 'A wondering question';
+  return qtpsAsk(rng, { story: `Listen. ${s}`, prompt: 'Which kind of question is that?', answer: find ? A : B, key: `kind ${s}`, explain: find ? 'You can find that out by looking or by asking, and then you know. It is a finding question.' : 'Nobody can just hand you the answer. You think about it, and so does everyone else.', wrong: [find ? [B, 'Wondering', 'is for questions no one can settle, and somebody can find this one out.'] : [A, 'Finding out', 'will not settle this one. People can look all day and still think different things.']] }); }
+export const QTPS_HOW = {
+  count: { a: 'Look and count', says: ['How many windows does this room have?', 'How many wheels are on that truck?', 'How many crayons are in this box?'], explain: 'You can see it, so look and count. Then you know.' },
+  ask: { a: 'Ask that one person', says: ['What did my teacher eat for breakfast?', 'What is Grandpa\'s favorite song?', 'Why does my friend look sad today?'], explain: 'One person knows, so ask that one person, and listen to the answer.' },
+  book: { a: 'Look it up with a grown-up', says: ['How long does an elephant sleep?', 'How deep is the ocean?', 'What did dinosaurs eat?'], explain: 'Somebody has studied it, so look it up with a grown-up.' },
+  think: { a: 'Think and talk about it', says: ['What makes something fair?', 'Is it better to be brave or to be kind?', 'What makes a toy a toy?'], explain: 'It is a wondering question. Think about it, talk about it, and think some more.' },
+};
+const QTPS_HOW_WHY = { count: { name: 'Counting', ask: 'cannot help, since there is nothing here to count.', book: 'cannot help, since you do not have it here in front of you.', think: 'cannot help, since there is nothing here to count.' }, ask: { name: 'Asking one person', count: 'is not needed, since you can see the answer yourself.', book: 'will not do, since this is not about one person.', think: 'will not settle it, since each person may think something else.' }, book: { name: 'Looking it up', count: 'will not work, since no book is about this one right here.', ask: 'will not work, since no book is about that one person today.', think: 'will not settle it, since books do not all agree on this.' }, think: { name: 'Thinking', count: 'will not tell you a number you can go and see.', ask: 'will not tell you about somebody else for sure.', book: 'will not tell you, but somebody has studied this already.' } };
+function qtpsWonderHow(rng) { const ks = Object.keys(QTPS_HOW); const k = pick(rng, ks); const r = QTPS_HOW[k]; const foils = qtpsSome(rng, ks.filter((x) => x !== k), 2);
+  return qtpsAsk(rng, { story: `Fenwick asks, ${r.says[0] && pick(rng, r.says).replace(/^./, (c) => c.toLowerCase())}`, prompt: 'What can he do?', answer: r.a, key: `how ${k}`, explain: r.explain, wrong: foils.map((x) => [QTPS_HOW[x].a, QTPS_HOW_WHY[x].name, QTPS_HOW_WHY[x][k]]) }); }
+// Each idea: the thing that finds its hole and why, two things that find none (each fits the idea, or the idea says nothing about it), the
+// better idea, and two that keep the same hole or fall into another.
+export const QTPS_IDEAS = {
+  pet: { idea: 'All of the pets in the world have fur.', hole: ['fish', 'A fish can be a pet, and it has no fur.'], no: [['dog', 'has fur, so it fits the idea.'], ['tree', 'is not a pet, so the idea says nothing about it.']], better: 'A pet is an animal you keep and take care of.', worse: [['A pet is an animal with soft, soft fur to hug.', 'still leaves out the fish.'], ['A pet is any animal in the water.', 'lets in the fish and leaves out every dog.']] },
+  bird: { idea: 'Everything that flies is a bird.', hole: ['butterfly', 'A butterfly flies, and it is not a bird.'], no: [['robin', 'flies and is a bird, so it fits the idea.'], ['fish', 'does not fly, so the idea says nothing about it.']], better: 'A bird is an animal with feathers.', worse: [['A bird is anything with wings.', 'still lets in the butterfly.'], ['A bird is anything up in the sky.', 'still lets in the butterfly, and the moon too.']] },
+  ball: { idea: 'Everything round is a ball.', hole: ['pizza', 'A pizza is round, and it is not a ball.'], no: [['ball', 'is round and is a ball, so it fits the idea.'], ['box', 'is not round, so the idea says nothing about it.']], better: 'A ball is a round toy you can roll.', worse: [['A ball is anything round and flat.', 'is just what a pizza is.'], ['A ball is anything round you hold.', 'still lets in the pizza.']] },
+  dog: { idea: 'Everything with four legs is a dog.', hole: ['table', 'A table has four legs, and it is not a dog.'], no: [['dog', 'has four legs and is a dog, so it fits the idea.'], ['duck', 'has two legs, so the idea says nothing about it.']], better: 'A dog is an animal that barks.', worse: [['A dog is anything with strong legs.', 'still lets in the table.'], ['A dog is anything you find at home.', 'still lets in the table.']] },
+  hat: { idea: 'Everything you wear is a hat.', hole: ['shoe', 'You wear a shoe, and it is not a hat.'], no: [['hat', 'is a thing you wear and it is a hat, so it fits.'], ['pizza', 'is not a thing you wear, so the idea says nothing about it.']], better: 'A hat is a thing you wear on your head.', worse: [['A hat is a thing you wear when you go out.', 'still lets in the shoe.'], ['A hat is a thing that comes in many sizes.', 'still lets in the shoe.']] },
+  cloud: { idea: 'Everything in the sky is a cloud.', hole: ['kite', 'A kite is in the sky, and it is not a cloud.'], no: [['cloud', 'is in the sky and is a cloud, so it fits the idea.'], ['house', 'is not in the sky, so the idea says nothing about it.']], better: 'A cloud is lots of tiny drops of water.', worse: [['A cloud is anything the wind can move.', 'still lets in the kite.'], ['A cloud is anything way up over us.', 'still lets in the kite.']] },
+  house: { idea: 'Everything with a door is a house.', hole: ['fridge', 'A fridge has a door, and it is not a house.'], no: [['house', 'has a door and is a house, so it fits the idea.'], ['tree', 'has no door, so the idea says nothing about it.']], better: 'A house is a place where people live.', worse: [['A house is a big box with a light inside.', 'still lets in the fridge.'], ['A house is a place where food is kept.', 'still lets in the fridge.']] },
+  ice: { idea: 'Everything cold is ice.', hole: ['milk', 'Milk can be cold, and it is not ice.'], no: [['ice', 'is cold and is ice, so it fits the idea.'], ['fire', 'is not cold, so the idea says nothing about it.']], better: 'Ice is water that froze hard.', worse: [['Ice is anything cold and wet.', 'still lets in the milk.'], ['Ice is anything from the fridge.', 'still lets in the milk.']] },
+};
+const QTPS_IDEA = Object.keys(QTPS_IDEAS); const qtpsLow = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+function qtpsWonderHole(rng) { const k = pick(rng, QTPS_IDEA); const r = QTPS_IDEAS[k]; return qtpsAsk(rng, { story: `Somebody says, ${qtpsLow(r.idea)}`, prompt: 'Which one finds a hole in that idea?', answer: `icon:${r.hole[0]}`, key: `hole ${k}`, explain: `${r.hole[1]} So the idea has a hole in it.`, wrong: r.no.map(([t, why]) => [`icon:${t}`, `The ${t}`, why]) }); }
+function qtpsWonderBetter(rng) { const k = pick(rng, QTPS_IDEA); const r = QTPS_IDEAS[k]; const n = r.hole[0]; return qtpsAsk(rng, { story: `Somebody says, ${qtpsLow(r.idea)} But what about a ${n === 'milk' ? 'cup of milk' : n}?`, prompt: 'Which idea is better now?', show: `icon:${n}`, answer: r.better, key: `better ${k}`, explain: `That idea has no hole where the ${n} was. Asking but what about made it better.`, wrong: r.worse.map(([c, why]) => [c, 'That idea', why]) }); }
+export const QTPS_SAY = {
+  mean: { a: 'What do you mean?', says: ['Your friend says, this game is bonkers. You do not know that word.', 'Your sister says, be good today. You are not sure what she means by good.', 'Your cousin says, meet me later, and you cannot tell when later is.', 'A boy says, that song is weird. You want to know what weird is to him.'], name: 'Asking what somebody means', why: 'helps when a word is not clear, and these words are clear.', explain: 'Ask, what do you mean? Then you both have the same idea in mind.' },
+  hole: { a: 'But what about that?', says: ['Your friend says, all pets have fur. You think of a goldfish.', 'Your brother says, all toys come from a store. You think of your stick.', 'A girl says, everything that flies is a bird. You think of a bee.', 'Your uncle says, everything round is a ball. You think of a pizza.'], name: 'Asking but what about', why: 'helps when an idea has a hole, and nobody gave an idea here.', explain: 'Ask, but what about that? It finds the hole, and then the idea can get better.' },
+  find: { a: 'How can we find out?', says: ['You and your friend want to know how long a snail sleeps. Nobody knows.', 'You both want to know how deep the pond is. Nobody can say.', 'You and Grandma want to know what worms eat, and she is not sure.', 'The class wants to know which seed is the biggest. Nobody has looked yet.'], name: 'Asking how to find out', why: 'helps when nobody knows yet, and that is not the trouble here.', explain: 'It is a finding question, so ask, how can we find out? Then go and look.' },
+};
+export const QTPS_ATHENS = [['Who asked wondering questions all day, long ago?', 'Socrates', 'Socrates did, more than two thousand years ago. He is famous for it.'], ['Who wrote those questions down?', 'Plato', 'Plato did. He was a student, and he wrote down what his teacher asked.'], ['Which city did Socrates live in?', 'Athens', 'He lived in Athens, more than two thousand years ago.']];
+const QTPS_ATHENS_WHY = { Socrates: 'asked the questions and wrote nothing down.', Plato: 'was the student, and he wrote the questions down.', Athens: 'is a city, not a person.' };
+function qtpsWonderSay(rng) { if (rng() < 0.2) { const [prompt, answer, explain] = pick(rng, QTPS_ATHENS); return qtpsAsk(rng, { prompt, answer, key: `athens ${answer}`, explain, wrong: ['Socrates', 'Plato', 'Athens'].filter((x) => x !== answer).map((x) => [x, x, answer === 'Athens' ? 'is a person, not a city.' : QTPS_ATHENS_WHY[x]]) }); }
+  const ks = Object.keys(QTPS_SAY); const k = pick(rng, ks); const r = QTPS_SAY[k]; return qtpsAsk(rng, { story: pick(rng, r.says), prompt: 'What can you ask?', answer: r.a, key: `ask ${k}`, explain: r.explain, wrong: ks.filter((x) => x !== k).map((x) => [QTPS_SAY[x].a, QTPS_SAY[x].name, QTPS_SAY[x].why]) }); }
+
+// Because. Eight things somebody wants, each with a because that is about the thing and one that is about something else.
+export const QTPS_BECAUSE = [
+  ['We should wear coats', 'it is cold', 'my coat has a zipper', 'cold has nothing to do with coats, but coats keep us warm.', 'a zipper tells why we need coats, but a zipper is not the cold.'],
+  ['We should be quiet', 'the baby is asleep', 'my name is short', 'a sleeping baby is not why, but noise can wake a baby.', 'a short name is why we should be quiet, but it is not about noise.'],
+  ['We should take the umbrella', 'it is raining', 'it is Tuesday', 'rain is not why, but an umbrella is made for rain.', 'Tuesday is why we take an umbrella, but Tuesday does not make us wet.'],
+  ['We should wash this apple', 'it rolled in the mud', 'I am five', 'mud is not why, but washing takes the mud off.', 'being five is why we wash it, but five does not make an apple dirty.'],
+  ['We should walk here', 'the floor is wet', 'my shoes are new', 'a wet floor is not why, but people slip on a wet floor.', 'new shoes are why we walk, but the floor is the thing to watch.'],
+  ['The plant needs water', 'its soil is dry', 'its pot is green', 'dry soil is not why, but a plant drinks from its soil.', 'a green pot makes it thirsty, but a pot of any color can be dry.'],
+  ['Let us carry the box together', 'it is heavy', 'it is brown', 'heavy is not why, but two can lift more than one.', 'brown is why we need two, but a brown box can be light.'],
+  ['We should go inside', 'there is thunder', 'I have a sister', 'thunder is not why, but thunder means go inside.', 'a sister is why, but she has nothing to do with going inside.'],
+];
+function qtpsBecauseFit(rng) { const i = randInt(rng, 0, QTPS_BECAUSE.length - 1); const [claim, real, off, whyYes, whyNo] = QTPS_BECAUSE[i]; const yes = rng() < 0.5;
+  return qtpsAsk(rng, { story: `${claim}, because ${yes ? real : off}.`, prompt: 'Is that a reason?', yes, key: `because ${i}`, explain: yes ? `Yes. It is about the thing, so it tells us why.` : `No. It comes after because, and it is still not about the thing. A better one is, because ${real}.`, why: yes ? whyYes : whyNo }); }
+export const QTPS_CLAIMS = [['We should go outside.', 'Because the sun is out'], ['We should read the bear book.', 'Because we all like bears'], ['We should clean up now.', 'Because lunch is coming'], ['We should sing the frog song.', 'Because we all know it'], ['We should build it on the rug.', 'Because the rug is flat']];
+function qtpsBecauseKind(rng) { const [claim, real] = pick(rng, QTPS_CLAIMS); const k = pick(rng, ['reason', 'wish', 'order']); const long = /sun|lunch/.test(real); const tile = { reason: real, wish: `Because I ${long ? 'really ' : ''}want to${long ? ' so much' : ''}`, order: `Because I said so${long ? ', and that is that' : ''}` };
+  const why = { reason: 'tells everybody why, so it does more than that.', wish: 'tells what one person wants, and it does not tell the others why.', order: 'tells people what to do, and it does not tell them why.' };
+  return qtpsAsk(rng, { story: `Benedetta says, ${qtpsLow(claim)}`, prompt: { reason: 'Which one is a reason?', wish: 'Which one is only a wish?', order: 'Which one is an order?' }[k], answer: tile[k], key: `sort ${k} ${claim}`, explain: { reason: 'That one is a reason. It is about the thing, and it tells everybody why.', wish: 'That one is only a wish. It does not tell the others why.', order: 'That one is an order. It tells people what to do, and it gives no reason.' }[k], wrong: Object.keys(tile).filter((x) => x !== k).map((x) => [tile[x], 'That one', why[x]]) }); }
+// Go and look: a because, and a picture that shows if it is true. Each pair of pictures is the same place both ways.
+export const QTPS_TRUE = [
+  ['sun', 'rain', 'Let us play outside, because it is sunny.', 'Let us take the umbrella, because it is raining.', 'the window shows sun', 'the window shows rain'],
+  ['full', 'empty', 'We can all have a cookie, because the jar is full.', 'We should bake more, because the jar is empty.', 'the jar is full', 'the jar is empty'],
+  ['asleep', 'awake', 'We should whisper, because the dog is asleep.', 'We can play ball now, because the dog is awake.', 'the dog is asleep', 'the dog is awake'],
+  ['dry', 'green', 'The plant needs water, because its soil is dry.', 'The plant can wait, because its soil is wet.', 'the soil is dry', 'the soil is wet'],
+  ['wet', 'clean', 'We should wait to slide, because the slide is wet.', 'We can slide now, because the slide is dry.', 'the slide is wet', 'the slide is dry'],
+];
+function qtpsBecauseTrue(rng) { const r = pick(rng, QTPS_TRUE); const side = randInt(rng, 0, 1); const says = randInt(rng, 0, 1); const T = 'It is true'; const F = 'It is not true'; const yes = side === says;
+  return qtpsAsk(rng, { story: `Benedetta says, ${qtpsLow(r[2 + says])}`, prompt: 'Go and look. Is her reason true?', show: `see.${r[side]}`, answer: yes ? T : F, key: `true ${r[0]}`, explain: yes ? `Look, ${r[4 + side]}. Her reason is about the thing, and it is true.` : `Look, ${r[4 + side]}. Her because does not match, so it cannot hold her idea up.`, wrong: [yes ? [F, 'Not true', `would mean she got it wrong, but look again, ${r[4 + side]}.`] : [T, 'True', `would mean the picture matches her words, but look again, ${r[4 + side]}.`]] }); }
+export const QTPS_CHECK = {
+  window: { a: 'Look out the window', says: ['It stopped snowing.', 'The school bus is here.', 'There is a rainbow outside.'], name: 'Looking out', why: 'shows what is outside, and this is not outside.' },
+  count: { a: 'Count them', says: ['We have ten chairs.', 'There are more spoons than cups.', 'Everybody got two crackers.'], name: 'Counting', why: 'tells how many, and nobody asked how many.' },
+  inside: { a: 'Look inside', says: ['The lunch box is empty.', 'My mitten is in that bag.', 'There is a mouse in the box.'], name: 'Looking inside', why: 'is for a thing you can open, and there is nothing to open here.' },
+  hands: { a: 'Hold one in each hand', says: ['The rock is heavier than the apple.', 'The book weighs more than the shoe.', 'This potato is heavier than that one.'], name: 'Holding both', why: 'tells which one is heavier, and this is not about heavy.' },
+  beside: { a: 'Put them side by side', says: ['My ribbon is longer than yours.', 'This stick is shorter than that one.', 'The red pencil is the long one.'], name: 'Putting them side by side', why: 'tells which one is longer, and this is not about long or short.' },
+};
+function qtpsBecauseCheck(rng) { const ks = Object.keys(QTPS_CHECK); const k = pick(rng, ks); const r = QTPS_CHECK[k]; const foils = qtpsSome(rng, ks.filter((x) => x !== k), 2);
+  return qtpsAsk(rng, { story: `Benedetta says, ${pick(rng, r.says).replace(/^(?:It|The|There|We|Everybody|This)\b/, (w) => w.toLowerCase()).replace(/^My/, 'my')}`, prompt: 'How can she check?', answer: qtpsT(`check.${k}`), key: `check ${k}`, explain: `${{ window: 'She can look out the window', count: 'She can count them', inside: 'She can look inside', hands: 'She can hold one in each hand', beside: 'She can put them side by side' }[k]}. Then she knows, and other people can check it too.`, wrong: foils.map((x) => [qtpsT(`check.${x}`), QTPS_CHECK[x].name, QTPS_CHECK[x].why]) }); }
+export const QTPS_ORDERS = [
+  [true, 'Your dad says, stop, because a car is coming fast!', 'a car does not wait.'], [true, 'Your teacher says, freeze, there is broken glass on the floor!', 'the glass is right by your feet.'], [true, 'Your grandma says, hands off, that pan is hot!', 'a hot pan burns fast.'], [true, 'The lifeguard says, everybody out, I hear thunder!', 'thunder means you get out right away.'], [true, 'Your mom says, stay back, that dog is growling!', 'a growling dog may bite.'],
+  [false, 'A friend says, you have to be the baby, because I said so.', 'play the baby'], [false, 'A friend says, give me your red crayon, because I said so.', 'give up your crayon'], [false, 'A girl says, nobody can use the swing, because I said so.', 'stay off the swing'], [false, 'Your cousin says, you always pick last, because I said so.', 'pick last every time'], [false, 'A boy says, hop all the way to lunch, because I said so.', 'hop to lunch'],
+];
+export const QTPS_ORDER_SAY = { true: 'Do it now, and ask why after', false: 'Ask why first' };
+function qtpsBecauseOrder(rng) { const i = randInt(rng, 0, QTPS_ORDERS.length - 1); const [now, story, why] = QTPS_ORDERS[i];
+  return qtpsAsk(rng, { story, prompt: 'What do you do?', answer: QTPS_ORDER_SAY[now], key: `order ${i}`, explain: now ? `Do it right away, because ${why} Then ask for the reason.` : 'There is no danger here, so ask why first. A friend can give you a reason.', wrong: [now ? [QTPS_ORDER_SAY.false, 'Asking first', `takes time, and ${why}`] : [QTPS_ORDER_SAY.true, 'Doing it now', `is for danger, and nobody gets hurt if you do not ${why}.`]] }); }
+
+// My turn, your turn. Four children in a row and one talking stick: who talks now, and who is next the way the arrow goes.
+export const QTPS_ROW = ['green', 'orange', 'purple', 'blue'];
+function qtpsTurnStick(rng) { const next = rng() < 0.5; const r = rng() < 0.5; const at = next ? (r ? randInt(rng, 0, 2) : randInt(rng, 1, 3)) : randInt(rng, 0, 3); const to = next ? at + (r ? 1 : -1) : at; const k = QTPS_ROW[to];
+  const foils = next ? [QTPS_ROW[at], ...qtpsSome(rng, QTPS_ROW.filter((x, i) => i !== at && i !== to), 1)] : qtpsSome(rng, QTPS_ROW.filter((x) => x !== k), 2);
+  return qtpsAsk(rng, { story: next ? 'The stick goes the way the arrow points.' : null, prompt: next ? 'Who talks next?' : 'Who talks now?', show: `ring.${at}.${r ? 'r' : 'l'}`, answer: qtpsT(`kid.${k}`), key: `stick ${next ? 'next' : 'now'} ${at}`, explain: `${qtpsCap(QTPS_LISTS.kid[k][0])} ${next ? 'gets the stick next, and everyone else listens.' : 'holds the stick, so that child talks, and everyone else listens.'}`, wrong: foils.map((x) => [qtpsT(`kid.${x}`), 'This child', x === QTPS_ROW[at] ? 'is talking now, and the stick is about to move on.' : next ? 'has a place farther away in the row.' : 'has no stick, so it is time to listen.']) }); }
+// Saying an idea back: the friend's idea with its reason, the same idea with another reason, and an idea of your own.
+export const QTPS_BACK = [
+  ['Get a fish, because a fish is quiet', 'You think we should get a fish, because it is quiet.', 'You think we should get a fish, because it is pretty.', 'I think we should get a rabbit, because it is soft.'],
+  ['Read outside, because it is warm today', 'You think we should read outside, because it is warm.', 'You think we should read outside, because it is loud.', 'I think we should read inside, because I like the rug.'],
+  ['Plant beans, because they grow fast', 'You think we should plant beans, because they grow fast.', 'You think we should plant beans, because they taste good.', 'I think we should plant corn, because it gets so tall.'],
+  ['Name the bear Button, because of its round nose', 'You think Button is a good name, because its nose is round.', 'You think Button is a good name, because its coat is blue.', 'I think Honey is a good name, because bears like honey.'],
+  ['Eat first, because we are all hungry', 'You think we should eat first, because we are hungry.', 'You think we should eat first, because it will rain.', 'I think we should play first, because I am not hungry.'],
+  ['Paint the sign yellow, because yellow is easy to see', 'You think the sign should be yellow, so people can see it.', 'You think the sign should be yellow, since we have no red.', 'I think the sign should be green, because I like green.'],
+];
+function qtpsTurnBack(rng) { const i = randInt(rng, 0, QTPS_BACK.length - 1); const [says, back, changed, own] = QTPS_BACK[i]; const who = rng() < 0.5;
+  return qtpsAsk(rng, { story: `Thomasina says, ${qtpsLow(says)}.`, prompt: who ? 'Which one says it back?' : 'Which one shows you listened?', answer: back, key: `back ${i}`, explain: 'Those words give her idea and her reason. If she says, yes, that is it, you understood.', wrong: [[changed, 'Those words', 'give her idea, but she gave a different reason.'], [own, 'Those words', 'tell your own idea, and hers comes first.']] }); }
+export const QTPS_ABOUT = { idea: ['I do not agree with that reason.', 'A rabbit may not like all the noise.', 'That plan would take us too long.', 'I think blue is hard to see at night.', 'Your reason is about cats, not dogs.', 'That game needs more people.'], friend: ['You are silly.', 'You never have good ideas.', 'You talk funny.', 'You are too little to know.', 'You are just a baby.', 'You always spoil it.'] };
+function qtpsTurnAbout(rng) { const idea = rng() < 0.5; const s = pick(rng, QTPS_ABOUT[idea ? 'idea' : 'friend']); const A = 'About the idea'; const B = 'About the friend';
+  return qtpsAsk(rng, { story: `Listen. ${s}`, prompt: 'Is that about the idea, or about the friend?', answer: idea ? A : B, key: `about ${s}`, explain: idea ? 'That is about the idea. You can think an idea is wrong and still like your friend.' : 'That is about the friend, and it can hurt. Talk about the idea, not the friend.', wrong: [idea ? [B, 'About the friend', 'would say something about who they are, and nobody did that.'] : [A, 'About the idea', 'would tell what is wrong with a plan, and these words are about a person.']] }); }
+export const QTPS_MIND = [
+  [true, 'You wanted a dog. Baptiste says a fish needs less room, and your room is small.', 'room does not matter, but a pet needs a home that fits.', 'Yes. That is a reason about the thing, and it is true.'],
+  [true, 'You wanted to play outside. Baptiste shows you the rain.', 'rain changes nothing, but you can see the rain yourself.', 'Yes. He showed you something true that you did not know.'],
+  [true, 'You said there are six chairs. Thomasina counts them, and there are seven.', 'your first number was right, but she counted seven chairs.', 'Yes. She counted, and you can count them too.'],
+  [true, 'You wanted the tall tower. Baptiste shows you it falls every time.', 'it does not matter that it falls, but he showed you it does.', 'Yes. You saw it with your own eyes.'],
+  [true, 'You want soup now. Thomasina says it is much too hot, and you see the steam.', 'hot soup is fine, but hot soup can burn you.', 'Yes. Her reason is about the soup, and you can see the steam too.'],
+  [false, 'Thomasina yells her idea at you again, much louder.', 'loud words are better words, but she gave no new reason.', 'No. Loud is not the same as right.'],
+  [false, 'Baptiste tells you, everybody likes me best.', 'being liked is a reason, but it is not about the idea.', 'No. It is not about the idea at all.'],
+  [false, 'Thomasina says, change your mind or I will be mad.', 'being mad is a reason, but it does not make her idea better.', 'No. A feeling is real, but it is not a reason for the idea.'],
+  [false, 'Baptiste says, I am taller than you.', 'taller children have better ideas, but tall is not about ideas.', 'No. Tall has nothing to do with it.'],
+  [false, 'Baptiste tells you the same thing ten times.', 'ten times is better than one, but it is the same words each time.', 'No. Saying it again does not make a new reason.'],
+];
+function qtpsTurnMind(rng) { const i = randInt(rng, 0, QTPS_MIND.length - 1); const [yes, story, why, explain] = QTPS_MIND[i]; return qtpsAsk(rng, { story, prompt: 'Is that a good reason to change your mind?', yes, key: `mind ${i}`, explain, why }); }
+export const QTPS_KIND = [
+  ['Let us get a rabbit, because it is soft', 'I do not agree, because a rabbit can be shy.', 'That is the silliest pet I ever heard of.', 'Fine, get what you like. I do not care what pet it is.'],
+  ['Let us play in the mud, because it is fun', 'I do not agree, because we have our good shoes on.', 'You always pick the messiest thing there ever was.', 'Oh all right, whatever you say, I guess.'],
+  ['Let us go last, because it is quiet then', 'I do not agree, because the food will be cold.', 'You are so slow, and now we will all be slow.', 'I do not care when we go, so you just pick for us.'],
+  ['Let us use red paint, because red is bright', 'I do not agree, because red looks like stop.', 'Only babies like red, and you are a baby.', 'Paint it any color. It is all the same to me.'],
+  ['Let us sing it fast, because fast is funny', 'I do not agree, because we trip on the words.', 'You sing badly, fast or slow, each and every time.', 'Sing it how you like. I am not listening.'],
+  ['Let us skip the clean up, because we are tired', 'I do not agree, because we need the floor.', 'You are lazy, and you never want to help us.', 'Do what you want. I will just sit over here and wait.'],
+];
+function qtpsTurnKind(rng) { const i = randInt(rng, 0, QTPS_KIND.length - 1); const [says, good, mean, none] = QTPS_KIND[i]; const two = rng() < 0.5;
+  return qtpsAsk(rng, { story: `Baptiste says, ${qtpsLow(says)}. You think that idea is wrong.`, prompt: two ? 'What can you say?' : 'Which one is kind and gives a reason?', answer: good, key: `kindly ${i}`, explain: 'You say you do not agree, and you say why. That is about the idea, and it is kind to your friend.', wrong: [[mean, 'Those words', 'are about your friend, and they can hurt.'], [none, 'Those words', 'hide what you think, and they give no reason.']] }); }
+
+// Fair shares. Equal shares counted on the plates, which kind of fair fits, a fair reason to go first, a rule tried on for size, and the cake.
+const QTPS_EVEN = { 2: [2, 4, 6, 8], 3: [3, 6, 9] };
+export const qtpsShares = (total, kids) => { const out = []; if (kids === 2) { for (let a = total; a >= 0; a--) if (a <= 9) out.push([a, total - a]); } else for (let a = 0; a <= total; a++) for (let b = 0; a + b <= total; b++) out.push([a, b, total - a - b]); return out.filter((p) => new Set(p).size > 1 && p.every((n) => n <= 5)); };
+function qtpsFairShare(rng) { const kids = pick(rng, [2, 3]); const total = pick(rng, QTPS_EVEN[kids]); const of = pick(rng, ['c', 's']); const each = total / kids; const tile = (p) => qtpsT(`plates.${of}.${p.join('.')}`); const foils = qtpsSome(rng, qtpsShares(total, kids), 2);
+  return qtpsAsk(rng, { story: `${qtpsCap(QTPS_NUM[total])} ${QTPS_SNACK[of]} and ${QTPS_NUM[kids]} children.`, prompt: 'Which one shows equal shares?', answer: tile(Array(kids).fill(each)), key: `share ${total} ${kids}`, explain: `Each child has ${QTPS_NUM[each]}. Equal shares are the same for everyone.`, wrong: foils.map((p) => [tile(p), 'This one', `gives one child ${QTPS_NUM[Math.max(...p)]} and another child ${p.includes(0) ? 'none' : QTPS_NUM[Math.min(...p)]}.`]) }); }
+export const QTPS_WAYS = {
+  same: { a: 'Give each child the same', says: ['Nine crackers, and three hungry children.', 'Eight stickers, and two sisters who like stickers.', 'Ten blocks, and two children who are building.', 'Six strawberries, and three friends at snack time.'], name: 'Giving each the same', why: 'cannot work, since there is only one.', explain: 'There is enough to share, so give each child the same.' },
+  need: { a: 'Give it to the one who needs it', says: ['One bandage, and one of the two children has a cut.', 'One stool, and one of the two children cannot reach the sink.', 'One dry coat, and one of the two children got soaked.', 'One seat up front, and one of the two children cannot see the board.'], name: 'Giving it to one child', why: 'leaves somebody out, and nobody here needs it more.', explain: 'One child needs it more, and everyone can hear the reason.' },
+  turns: { a: 'Take turns with it', says: ['One swing, and two children who want to swing.', 'One drum, and two children who want to play it.', 'One big puppet, and two children who want to use it.', 'One trike, and two children who want to ride.'], name: 'Taking turns', why: { same: 'is for one thing you cannot split, and these can be shared out.', need: 'would make a child in trouble wait.' }, explain: 'There is only one, and both want it, so take turns, and make every turn the same size.' },
+};
+function qtpsFairWay(rng) { const ks = Object.keys(QTPS_WAYS); const k = pick(rng, ks); const r = QTPS_WAYS[k]; return qtpsAsk(rng, { story: pick(rng, r.says), prompt: 'Which way is fair here?', answer: r.a, key: `way ${k}`, explain: r.explain, wrong: ks.filter((x) => x !== k).map((x) => [QTPS_WAYS[x].a, QTPS_WAYS[x].name, typeof QTPS_WAYS[x].why === 'string' ? QTPS_WAYS[x].why : QTPS_WAYS[x].why[k]]) }); }
+export const QTPS_FIRST = [
+  [true, 'A girl goes to the sink first, because her nose is bleeding.', 'a bleeding nose can wait, but she needs the sink first.', 'Yes. Everyone can hear that reason, and she needs the sink.'],
+  [true, 'A boy gets on the bus first, because he has a cast on his leg.', 'the cast does not matter, but he needs more time to get on.', 'Yes. He needs more time, and everyone can hear why.'],
+  [true, 'A girl goes first on the slide, because she has not had one turn yet.', 'no turns at all is fine, but the others had theirs already.', 'Yes. The others had a turn, and she had none.'],
+  [true, 'A boy sits up front first, because he cannot see from the back.', 'he can see from any seat, but he cannot see from the back.', 'Yes. He needs the front seat, and everyone can hear why.'],
+  [true, 'A girl goes first at the sink, because she has paint in her eye.', 'paint in an eye can wait, but it needs water right away.', 'Yes. She needs the water most, so she goes first.'],
+  [false, 'A boy sits up front first, because he shouts the loudest.', 'the loudest voice should win, but loud is not a need.', 'No. Loud is not a reason everyone would take.'],
+  [false, 'A girl gets on the bus first, because she wants to.', 'wanting is enough, but everybody in the line wants to.', 'No. Everybody wants to go first. Wanting it is not a reason.'],
+  [false, 'A boy goes first, because he is the tallest.', 'the tallest child needs more, but tall is not a need.', 'No. A tall child can wait as well as a short one.'],
+  [false, 'A girl goes first, because she has new shoes.', 'new shoes earn a first turn, but shoes have nothing to do with it.', 'No. New shoes have nothing to do with whose turn it is.'],
+  [false, 'A boy goes first, because he pushed his way to the front.', 'pushing is fair, but it takes a turn from everybody else.', 'No. Pushing takes a turn away from everybody who waited.'],
+];
+function qtpsFairFirst(rng) { const i = randInt(rng, 0, QTPS_FIRST.length - 1); const [yes, story, why, explain] = QTPS_FIRST[i]; return qtpsAsk(rng, { story, prompt: 'Is that a fair reason to go first?', yes, key: `first ${i}`, explain, why }); }
+// A rule that lets in only some: hats, stripes, or a size. The child it leaves out is the one who would not like it.
+export const QTPS_RULES = [['hat', 'hat', 'children with hats', 'has a hat'], ['hat', 'none', 'children with no hat', 'has no hat'], ['shirt', 'stripes', 'children in stripes', 'wears stripes'], ['shirt', 'plain', 'children with no stripes', 'has no stripes'], ['size', 'tall', 'tall children', 'is tall'], ['size', 'short', 'short children', 'is short']];
+const QTPS_FIT = { shirt: ['stripes', 'plain'], hat: ['hat', 'none'], size: ['tall', 'short'] }; const QTPS_PRIZE = ['get a snack', 'can use the slide', 'can pick a book'];
+function qtpsFairTest(rng) { const [part, val, who, has] = pick(rng, QTPS_RULES); const other = QTPS_FIT[part].find((x) => x !== val); const kid = (v, a, b) => { const o = { [part]: v }; const [p, q] = Object.keys(QTPS_FIT).filter((x) => x !== part); o[p] = QTPS_FIT[p][a]; o[q] = QTPS_FIT[q][b]; return qtpsT(`fit.${o.shirt}.${o.hat}.${o.size}`); };
+  const a = randInt(rng, 0, 1); const b = randInt(rng, 0, 1); const answer = kid(other, a, b); const no = QTPS_RULES.find((r) => r[0] === part && r[1] === other)[3];
+  return qtpsAsk(rng, { story: `A rule says, only ${who} ${pick(rng, QTPS_PRIZE)}.`, prompt: 'Who would not like that rule?', answer, key: `rule ${part} ${val}`, explain: `This child ${no}, so the rule leaves this child out. Would you like it if it were you? Then the rule needs another look.`, wrong: [[a, 1 - b], [1 - a, b]].map(([x, y]) => [kid(val, x, y), 'This child', `${has}, so the rule lets this child in.`]) }); }
+export const QTPS_CUTTER = Object.keys(QTPS_CUTS);
+function qtpsFairCut(rng) { const t = pick(rng, QTPS_CUTTER); const n = QTPS_CUTS[t]; const cut = (h) => qtpsT(`cut.${t}.${h}`); const key = `cut ${t}`;
+  if (rng() < 0.5) return qtpsAsk(rng, { story: `Araminta cuts the ${n}, and she picks last.`, prompt: 'Which way should she cut it?', answer: cut('even'), key, explain: 'Two even pieces. Then the last piece is as good as the first one.', wrong: ['left', 'right'].map((h) => [cut(h), 'This cut', 'makes one small piece, and the small one would be left for her.']) });
+  const h = pick(rng, ['left', 'right']); return qtpsAsk(rng, { story: 'Her cousin picks first, and he takes the big piece.', prompt: 'Which piece is left for her?', show: `cut.${t}.${h}`, answer: qtpsT(`piece.${t}.small`), key, explain: 'The small piece is left. That is why the cutter makes the pieces even next time.', wrong: [[qtpsT(`piece.${t}.big`), 'That piece', 'is the one he picked, so it is gone.']] }); }
+Object.assign(GENERATORS, {
+  'pyk-sense-does': (rng) => qtpsSenseDoes(rng), 'pyk-sense-tells': (rng) => qtpsSenseTells(rng), 'pyk-what-was-it': (rng) => qtpsWhatWasIt(rng), 'pyk-look-again': (rng) => qtpsLookAgain(rng), 'pyk-brain': (rng) => qtpsBrainHelp(rng),
+  'pyk-memory': (rng) => qtpsRememberStep(rng), 'pyk-got-it': (rng) => qtpsGotIt(rng), 'pyk-why-lost': (rng) => qtpsWhyLost(rng), 'pyk-plan': (rng) => qtpsPlan(rng), 'pyk-goal': (rng) => qtpsGoal(rng),
+  'pyk-feelings': (rng) => qtpsFeelFace(rng), 'pyk-feel-body': (rng) => qtpsFeelBody(rng), 'pyk-feel-says': (rng) => qtpsFeelSays(rng), 'pyk-feel-plan': (rng) => qtpsFeelPlan(rng), 'pyk-feel-fact': (rng) => qtpsFeelFact(rng),
+  'pyk-friends': (rng) => qtpsFriendListen(rng), 'pyk-friend-push': (rng) => qtpsFriendPush(rng), 'pyk-friend-trust': (rng) => qtpsFriendTrust(rng), 'pyk-friend-fix': (rng) => qtpsFriendFix(rng), 'pyk-friend-wait': (rng) => qtpsFriendWait(rng),
+  'pk-wonder': (rng) => qtpsWonderKind(rng), 'pk-wonder-how': (rng) => qtpsWonderHow(rng), 'pk-wonder-hole': (rng) => qtpsWonderHole(rng), 'pk-wonder-better': (rng) => qtpsWonderBetter(rng), 'pk-wonder-say': (rng) => qtpsWonderSay(rng),
+  'pk-because': (rng) => qtpsBecauseFit(rng), 'pk-because-kind': (rng) => qtpsBecauseKind(rng), 'pk-because-true': (rng) => qtpsBecauseTrue(rng), 'pk-because-check': (rng) => qtpsBecauseCheck(rng), 'pk-because-order': (rng) => qtpsBecauseOrder(rng),
+  'pk-turns': (rng) => qtpsTurnStick(rng), 'pk-turns-back': (rng) => qtpsTurnBack(rng), 'pk-turns-about': (rng) => qtpsTurnAbout(rng), 'pk-turns-mind': (rng) => qtpsTurnMind(rng), 'pk-turns-kind': (rng) => qtpsTurnKind(rng),
+  'pk-fair': (rng) => qtpsFairShare(rng), 'pk-fair-way': (rng) => qtpsFairWay(rng), 'pk-fair-first': (rng) => qtpsFairFirst(rng), 'pk-fair-test': (rng) => qtpsFairTest(rng), 'pk-fair-cut': (rng) => qtpsFairCut(rng),
+});
+
 // ---- Five new science lessons (pass QR, engineer S4): Test a push, Make some shade, The right place to live, Who changed this place? and
 // Get ready for the weather. In plain terms: each teaches a kindergarten standard no lesson taught. Every picture they show is a token of
 // one kind, world, read here (qrs4Read) and drawn by QRS4World in src/ui.jsx: stop.ball.4 is the ball that stopped at the fourth mark,
@@ -66954,6 +67291,8 @@ export function describeChoice(choice, q = null) {
   const serveSaid = qtcaSaid(raw); if (serveSaid) return serveSaid;
   // The money pictures (pass QT, engineer EC): a thing and its price, a jar of coins, a worker, a gift or a market, said by its name.
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
+  // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.
+  const mindSaid = qtpsSaid(raw); if (mindSaid) return mindSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
   // A thing a family buys, a family, a tradition or a tool of now or long ago (pass QT, engineer CB), said as its lines say it (qtcbSaid).

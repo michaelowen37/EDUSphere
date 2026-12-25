@@ -10612,33 +10612,48 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.8A (communicate the idea that objects can only be seen when a light source is present and compare the effects of different amounts of light on the appearance of objects) and K.8B in part (demonstrate and explain that light travels through some objects and is blocked by other objects, creating shadows; this lesson teaches that light goes through a window and clear water, and that a book, a wall or a hand blocks it and makes a shadow, and leaves out demonstrating it with a light), and NGSS 1-PS4-2 (make observations to construct an evidence-based account that objects can be seen only when illuminated) and 1-PS4-3 (plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light), which NGSS places in grade 1.'],
     generators: ['sk-makes-light', 'sk-see-in-dark', 'sk-light-through', 'sk-shadow', 'sk-light-through'],
   },
+  // Looking at rocks, rebuilt in pass QR (engineer S3, from reader KRC's section 9). It sorts rocks by the four properties the standard names,
+  // two words at a time. The new idea: a rock can tell you where it has been. A river rolls a rock for years and wears its edges away, so it
+  // is smooth and round; a rock that broke off a bigger one still has its sharp edges. Every rock is drawn beside the same small ladybug, so
+  // its size shows on any screen (QRS3Rock in src/ui.jsx), and QRS3_ROCKS, below, holds what each one is like.
   {
     id: 'kinds-of-rocks',
-    order: 9,
+    order: 2,
     title: 'Looking at rocks',
-    tagline: 'Big or small, round or flat, smooth or rough',
+    tagline: 'Big or little, round or flat, smooth or rough',
     requires: ['sort-by-looks'],
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.10A): rocks sorted by the four properties the standard names, size (a
-      // pebble, a boulder), shape (round, flat, pointy), color (gray, brown, white, speckled) and texture (a river pebble is
-      // smooth because water rolled it against other rocks for a very long time; many rocks are rough and bumpy).
-      paragraphs: ['Rocks are everywhere, in the yard, by the river and under the soil. With a grown-up, pick one up and look closely. Rocks come in many sizes. A pebble is a tiny rock you can hold between two fingers. A boulder is a rock so big that you could climb on it.', 'Rocks come in many shapes. Some are round, some are flat, and some have pointy corners. Rocks come in many colors too. Some are gray, some are brown or white, and some are speckled, with spots of many colors.', 'Touch a rock to feel its texture. A river pebble is smooth, because water rolled it against other rocks for a very long time. Many rocks are rough and bumpy.', 'We can sort rocks by size, by shape, by color or by how they feel. Put the smooth rocks in one pile and the rough rocks in another.'],
-      keyIdea: 'Rocks come in many sizes, shapes, colors and textures. A pebble is tiny and a boulder is huge, a river pebble is smooth, and we can sort rocks by any of those.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'boulder' }, caption: 'A pebble is a tiny rock. A boulder is a huge one.' },
-      script: [
-        { say: 'Rocks are everywhere, in the yard, by the river and under the soil. With a grown-up, pick up a rock and look closely.', show: { kind: 'icon', name: 'rock' } },
-        { say: 'Rocks come in many sizes. A pebble is a tiny rock you can hold between two fingers.', show: { kind: 'icon', name: 'pebble' } },
-        { say: 'A boulder is a rock so big that you could climb on it.', show: { kind: 'icon', name: 'boulder' } },
-        { say: 'Rocks come in many shapes. This pebble is round, this rock is flat, and some rocks have pointy corners.', show: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'flatrock' } } },
-        { say: 'Rocks come in many colors. Some are gray, some are brown or white, and this one is speckled, with spots of many colors.', show: { kind: 'icon', name: 'speckled' } },
-        { say: 'Touch a rock to feel its texture. This river pebble is smooth, because water rolled it against other rocks for a very long time. This rock is rough and bumpy.', show: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'rock' } } },
-        { say: 'We can sort rocks by size, by shape, by color or by how they feel. Put the smooth pebble in one pile and the rough rock in another.', show: { kind: 'pair', a: { kind: 'icon', name: 'pebble' }, b: { kind: 'icon', name: 'rock' } } },
-        { say: 'Look at the size of a rock, its shape, its color and how it feels, and you can sort it.', show: { kind: 'flow', steps: ['size', 'shape', 'color', 'feel'] } },
+      paragraphs: [
+        'Rocks come in lots of sizes, shapes, colors and textures. A little one is called a pebble, and one that is bigger than you are is called a boulder.',
+        'You can tell about a rock with words. It is big or little, it is round, flat or pointy, it has a color, and it feels smooth or rough. Then you can sort a pile of rocks by any one of those.',
+        'A rock can tell you where it has been, too. A river rolls its rocks along, and they bump into each other until their sharp edges wear away. That takes years, and it leaves them smooth and round.',
+        'A rock that is rough and pointy most likely broke off a bigger rock. Its sharp edges are still there.',
       ],
-      pictures: [{ serial: 'P41', step: 0, alt: 'Rocks of many sizes, shapes and colors spread on a table, a speckled pink one among them' }],
+      keyIdea: 'Sort rocks by size, shape, color or texture. A smooth, round rock was most likely rolled by a river, and a rough, pointy one most likely broke off a bigger rock.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-gray-smooth' }, b: { kind: 'icon', name: 'rock~big-pointy-gray-rough' }, caption: 'This rock is round and smooth. This rock is pointy and rough.' },
+      script: [
+        { say: 'Rocks come in lots of sizes, shapes, colors and textures. Let\'s look at each rock and say what it is like.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-brown-smooth' }, { kind: 'icon', name: 'rock~big-pointy-gray-rough' }, { kind: 'icon', name: 'rock~big-flat-white-smooth' }] } },
+        { say: 'Start with size. This rock is little. Look at the ladybug beside it, and you can tell how little it is.', show: { kind: 'icon', name: 'rock~little-round-gray-smooth' } },
+        { say: 'This rock is big, so the same ladybug looks tiny now.', show: { kind: 'icon', name: 'rock~big-round-gray-smooth' } },
+        { say: 'A rock that is bigger than you are is called a boulder. Only climb on one with a grown-up right there.', show: { kind: 'icon', name: 'boulder' } },
+        { say: 'A little rock like this is called a pebble. Pebbles are for looking at, and never for putting in your mouth.', show: { kind: 'icon', name: 'pebble' } },
+        { say: 'Rocks have shapes. This rock is round, this one is flat, and this one is pointy.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-white-smooth' }, { kind: 'icon', name: 'rock~big-flat-brown-smooth' }, { kind: 'icon', name: 'rock~big-pointy-white-rough' }] } },
+        { say: 'Rocks have colors. This rock is brown, this one is white, and this one is speckled, which means it is covered with little spots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-brown-smooth' }, { kind: 'icon', name: 'rock~big-round-white-smooth' }, { kind: 'icon', name: 'rock~big-round-speckled-smooth' }] } },
+        { say: 'Rocks have textures too, and texture is how something feels. This rock is smooth, and this one is rough, with cracks and bumps all over it.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-brown-smooth' }, b: { kind: 'icon', name: 'rock~big-round-brown-rough' } } },
+        { say: 'Which rock is flat and gray? This one! The other rock is flat too, and its color is brown.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-flat-gray-rough' }, b: { kind: 'icon', name: 'rock~big-flat-brown-smooth' } } },
+        { say: 'Which words tell about this rock? Little, pointy and speckled. All three words have to be right.', show: { kind: 'icon', name: 'rock~little-pointy-speckled-rough' } },
+        { say: 'How were these rocks sorted? By size! The big rocks are all in this pile, and the little ones are in that pile.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~big-rock' }, b: { kind: 'icon', name: 'pile~little-rock' } } },
+        { say: 'How were these rocks sorted? By texture! This pile is all smooth, and that pile is all rough. We can sort rocks by shape or by color, too.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~smooth-rock' }, b: { kind: 'icon', name: 'pile~rough-rock' } } },
+        { say: 'These piles are sorted by shape. Which pile does this rock go in? The rock is pointy, so it goes in the pile of pointy rocks.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-pointy-white-rough' }, b: { kind: 'icon', name: 'pile~pointy-rock' } } },
+        { say: 'A rock can even tell you where it has been. What most likely happened to this rock? A river rolled it for years, and all that bumping wore its sharp edges away.', show: { kind: 'icon', name: 'rock~big-round-gray-smooth' } },
+        { say: 'What most likely happened to this rock? It broke off a bigger rock. That is why it is rough, and why its edges are still sharp.', show: { kind: 'icon', name: 'rock~big-pointy-gray-rough' } },
+        { say: 'Which rock did a river most likely roll for years? The smooth, round one. Which rock most likely broke off a bigger rock? The rough, pointy one.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-white-smooth' }, b: { kind: 'icon', name: 'rock~big-pointy-brown-rough' } } },
+        { say: 'Your turn. With a grown-up, pick up a rock as big as your hand. Tell its size, shape, color and texture, and guess where it has been.', show: { kind: 'icon', name: 'rock~big-flat-speckled-rough' } },
+      ],
+      pictures: [{ serial: 'P41', step: 0, alt: 'Rocks of many sizes, shapes and colors spread on a table, a speckled pink one among them' }, { serial: 'P355', step: 13, alt: 'Smooth, round rocks on the bank of a river, with a child and a grown-up beside them' }],
     },
-    sources: ['Aligned with Texas TEKS K.10A (describe and classify rocks by the observable properties of size, shape, color, and texture).'],
-    generators: ['sk-which-rock', 'sk-tap-rock', 'sk-rock-feel', 'sk-rocks-sorted', 'sk-which-rock'],
+    sources: ['Aligned with Texas TEKS K.10A (19 TAC §112.2, Adopted 2021: describe and classify rocks by the observable properties of size, shape, color, and texture).'],
+    generators: ['sk-tap-rock', 'sk-rocks-sorted', 'sk-rock-words', 'sk-rock-pile', 'sk-rock-story'],
   },
   {
     id: 'rocks-soil-and-water',
@@ -29855,47 +29870,6 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  'sk-which-rock': (rng) => {
-    const Q = [['Which rock is tiny, small enough to hold between two fingers?', ['A pebble', 'A boulder'], 'A pebble', 'A pebble is a tiny rock you can hold between two fingers.', null],
-      ['Which rock is so big that you could climb on it?', ['A boulder', 'A pebble'], 'A boulder', 'A boulder is a rock so big that you could climb on it.', null],
-      ['Why is a river pebble so smooth?', ['Water rolled it against other rocks', 'Someone painted it', 'It is soft'], 'Water rolled it against other rocks', 'A river pebble is smooth because water rolled it against other rocks for a very long time, and the bumps wore away.', null],
-      ['What is a speckled rock?', ['A rock with spots of many colors', 'A soft rock', 'A round rock'], 'A rock with spots of many colors', 'A speckled rock has spots of many colors. That is its color.', null],
-      ['Name one shape a rock can be.', ['Round', 'Wet', 'Loud'], 'Round', 'Rocks come in many shapes. Some are round, some are flat, and some have pointy corners.', null],
-      ['What do you feel when you touch a rock?', ['Its texture, smooth or rough', 'Its color', 'Its name'], 'Its texture, smooth or rough', 'Touch a rock to feel its texture. A river pebble is smooth, and many rocks are rough and bumpy.', null],
-      ['Which is a way to sort rocks?', ['By size', 'By smell', 'By sound'], 'By size', 'We can sort rocks by size, by shape, by color or by how they feel.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-tap-rock': (rng) => {
-    const Q = [['Tap the pebble.', 'pebble', 'boulder', 'The pebble is the tiny rock. The boulder is the huge one.'],
-      ['Tap the boulder.', 'boulder', 'pebble', 'The boulder is the huge rock, big enough to climb on. The pebble is tiny.'],
-      ['Tap the flat rock.', 'flatrock', 'pebble', 'This rock is flat. The pebble is round.'],
-      ['Tap the round rock.', 'pebble', 'flatrock', 'The pebble is round. The other rock is flat.'],
-      ['Tap the speckled rock.', 'speckled', 'pebble', 'The speckled rock has spots of many colors. The pebble is plain gray.'],
-      ['Tap the smaller rock.', 'pebble', 'boulder', 'The pebble is smaller. A boulder is a rock so big that you could climb on it.'],
-      ['Tap the bigger rock.', 'boulder', 'pebble', 'The boulder is bigger. A pebble is a tiny rock you can hold between two fingers.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-rock-feel': (rng) => {
-    const Q = [['pebble', 'Look at the river pebble. Is it smooth or rough?', 'Smooth', 'A river pebble is smooth. Water rolled it against other rocks for a very long time.'],
-      ['rock', 'Look at the rock. Is it smooth or rough?', 'Rough', 'This rock is rough and bumpy. Rough is how it feels, its texture.'],
-      ['speckled', 'Look at the speckled rock. What color is it?', 'Spotted, with many colors', 'A speckled rock is spotted, with spots of many colors.'],
-      ['boulder', 'Look at the boulder. Is it big or tiny?', 'Big', 'A boulder is a rock so big that you could climb on it.'],
-      ['pebble', 'Look at the pebble. Is it big or tiny?', 'Tiny', 'A pebble is a tiny rock you can hold between two fingers.']];
-    const [name, prompt, answer, explain] = pick(rng, Q);
-    const choices = /smooth or rough/.test(prompt) ? ['Smooth', 'Rough'] : /big or tiny/.test(prompt) ? ['Big', 'Tiny'] : shuffle(rng, ['Spotted, with many colors', 'Plain gray', 'Plain white']);
-    return { type: 'choice', story: null, prompt, choices, answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'sk-rocks-sorted': (rng) => {
-    const Q = [['The gray rocks are in one pile, and the white rocks are in another.', 'How were these rocks sorted?', ['By color', 'By size', 'By shape'], 'By color', 'One pile is gray and the other is white, so the rocks were sorted by color.'],
-      ['The smooth rocks are in one pile, and the rough rocks are in another.', 'How were these rocks sorted?', ['By how they feel', 'By color', 'By size'], 'By how they feel', 'Smooth and rough are how a rock feels, its texture, so the rocks were sorted by how they feel.'],
-      ['The tiny pebbles are in one pile, and the big rocks are in another.', 'How were these rocks sorted?', ['By size', 'By color', 'By how they feel'], 'By size', 'Tiny pebbles in one pile and big rocks in another is sorting by size.'],
-      ['The round rocks are in one pile, and the flat rocks are in another.', 'How were these rocks sorted?', ['By shape', 'By color', 'By size'], 'By shape', 'Round and flat are shapes, so the rocks were sorted by shape.'],
-      ['Three speckled rocks are in one pile, and three plain gray rocks are in another.', 'How were these rocks sorted?', ['By color', 'By size', 'By shape'], 'By color', 'Speckled and plain gray are colors, so the rocks were sorted by color.']];
-    const [story, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
   'sk-earth-uses': (rng) => {
     const Q = [['What is a stone wall made of?', ['Rocks', 'Water', 'Cloth'], 'Rocks', 'A stone wall is rocks stacked up. We build with rocks.', null],
       ['What are bricks made from?', ['Clay, a kind of soil', 'Water', 'Snow'], 'Clay, a kind of soil', 'Bricks are made from clay, a sticky kind of soil, shaped and baked hard.', null],
@@ -30264,6 +30238,111 @@ const QRS3_SEEN = { wood: (t) => `${t.color} ${t.noun} with wavy lines`, metal: 
 const qrs3Seen = (name) => (QRS3_PLAIN[name] ? { feather: 'feather', teddy: 'teddy bear', log: 'log', rock: 'rock', bricks: 'stack of bricks', apple: 'red apple' }[name] : QRS3_SEEN[qrs3Thing(name).stuff](qrs3Thing(name)));
 const QRS3_SORT_NAMES = Object.fromEntries([...QRS3_THINGS.map((t) => [t.look, qrs3Seen(t.look)]), ...Object.keys(QRS3_PILE_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_PILE_HAS[p].map((n) => `${/^[aeiou]/.test(qrs3Seen(n)) ? 'an' : 'a'} ${qrs3Seen(n)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
 // ==== end of pass QR, engineer S3, part 1 ====
+// ==== pass QR, engineer S3, part 2 ====
+// Looking at rocks' banks (pass QR, engineer S3). Every rock is one of QRS3_ROCKS, and its look's four words say its size, its shape, its color
+// and its texture, so every answer is worked out from the drawing's own name.
+const QRS3_ROCKS = [
+  'big-round-gray-smooth', 'big-round-brown-smooth', 'big-round-white-smooth', 'big-round-speckled-smooth', 'big-round-brown-rough',
+  'little-round-gray-smooth', 'little-round-brown-smooth', 'little-round-white-smooth', 'little-round-speckled-smooth', 'little-round-gray-rough',
+  'little-round-white-rough', 'big-flat-gray-smooth', 'big-flat-brown-smooth', 'big-flat-white-smooth', 'big-flat-gray-rough',
+  'big-flat-speckled-rough', 'little-flat-gray-smooth', 'little-flat-speckled-smooth', 'little-flat-white-smooth', 'little-flat-brown-rough',
+  'little-flat-gray-rough', 'big-pointy-gray-rough', 'big-pointy-brown-rough', 'big-pointy-white-rough', 'big-pointy-speckled-rough',
+  'big-pointy-white-smooth', 'little-pointy-gray-rough', 'little-pointy-brown-rough', 'little-pointy-white-rough', 'little-pointy-speckled-rough',
+  'little-pointy-gray-smooth',
+];
+const qrs3Rock = (name) => { const [size, shape, color, feel] = name.split('-'); return { name, size, shape, color, feel, tile: `icon:rock~${name}` }; };
+const QRS3_ROCK_LIST = QRS3_ROCKS.map(qrs3Rock);
+// Each pile of rocks and its three (QRS3_ROCK_PILES in src/ui.jsx draws the same). Two piles for each size, shape, color and
+// texture, with no rock in both, so any rock can be asked about beside a pile it is not in already.
+const QRS3_ROCK_HAS = {
+  'big-rock': ['big-round-gray-smooth', 'big-flat-speckled-rough', 'big-pointy-brown-rough'],
+  'big-ones': ['big-round-brown-rough', 'big-flat-white-smooth', 'big-pointy-gray-rough'],
+  'little-rock': ['little-round-white-rough', 'little-flat-gray-smooth', 'little-pointy-brown-rough'],
+  'little-ones': ['little-round-speckled-smooth', 'little-flat-brown-rough', 'little-pointy-gray-smooth'],
+  'round-rock': ['big-round-white-smooth', 'little-round-gray-rough', 'little-round-brown-smooth'],
+  'round-ones': ['big-round-brown-rough', 'little-round-speckled-smooth', 'big-round-gray-smooth'],
+  'flat-rock': ['big-flat-gray-rough', 'little-flat-speckled-smooth', 'big-flat-brown-smooth'],
+  'flat-ones': ['little-flat-brown-rough', 'big-flat-white-smooth', 'little-flat-gray-smooth'],
+  'pointy-rock': ['big-pointy-brown-rough', 'little-pointy-gray-smooth', 'little-pointy-white-rough'],
+  'pointy-ones': ['big-pointy-white-smooth', 'little-pointy-speckled-rough', 'big-pointy-gray-rough'],
+  'gray-rock': ['big-pointy-gray-rough', 'little-round-gray-smooth', 'little-flat-gray-rough'],
+  'brown-rock': ['big-round-brown-smooth', 'little-pointy-brown-rough', 'little-flat-brown-rough'],
+  'white-rock': ['big-pointy-white-rough', 'little-round-white-smooth', 'big-flat-white-smooth'],
+  'speckled-rock': ['big-flat-speckled-rough', 'little-pointy-speckled-rough', 'little-round-speckled-smooth'],
+  'gray-ones': ['big-flat-gray-smooth', 'little-pointy-gray-rough', 'big-round-gray-smooth'],
+  'brown-ones': ['big-flat-brown-smooth', 'little-round-brown-smooth', 'big-pointy-brown-rough'],
+  'white-ones': ['little-flat-white-smooth', 'big-pointy-white-smooth', 'little-round-white-rough'],
+  'speckled-ones': ['big-round-speckled-smooth', 'little-flat-speckled-smooth', 'big-pointy-speckled-rough'],
+  'smooth-rock': ['big-round-white-smooth', 'little-flat-gray-smooth', 'little-round-brown-smooth'],
+  'smooth-ones': ['big-flat-brown-smooth', 'little-round-gray-smooth', 'little-flat-speckled-smooth'],
+  'rough-rock': ['big-pointy-gray-rough', 'little-flat-brown-rough', 'little-round-white-rough'],
+  'rough-ones': ['big-flat-speckled-rough', 'little-pointy-gray-rough', 'big-round-brown-rough'],
+};
+// The four ways to sort rocks: what a child hears, the word in a sentence, and what a way would have done when it was not the one used.
+const QRS3_ROCK_WAYS = { size: { says: 'By size', part: 'size', would: 'would put the big rocks together, and big and little are mixed here.' }, shape: { says: 'By shape', part: 'shape', would: 'would put the same shapes together, and these shapes are mixed.' }, color: { says: 'By color', part: 'color', would: 'would make each pile all one color, and these colors are mixed.' }, feel: { says: 'By texture', part: 'texture', would: 'would put the rocks that feel alike together, and these are mixed.' } };
+const qrs3RocksShare = (pile, way) => { const has = QRS3_ROCK_HAS[pile].map((n) => qrs3Rock(n)[way]); return has.every((h) => h === has[0]) ? has[0] : null; };
+// Every pair of piles sorted in one way only: both piles share it, they differ in it, and neither pile shares anything else.
+const QRS3_ROCK_PAIRS = Object.keys(QRS3_ROCK_HAS).flatMap((a) => Object.keys(QRS3_ROCK_HAS).filter((b) => b !== a).flatMap((b) => {
+  const both = Object.keys(QRS3_ROCK_WAYS).filter((w) => qrs3RocksShare(a, w) || qrs3RocksShare(b, w)); const [w] = both;
+  return both.length === 1 && qrs3RocksShare(a, w) && qrs3RocksShare(b, w) && qrs3RocksShare(a, w) !== qrs3RocksShare(b, w) && !QRS3_ROCK_HAS[a].some((r) => QRS3_ROCK_HAS[b].includes(r)) ? [{ a, b, way: w }] : [];
+}));
+// The rocks whose look tells their story plainly: smooth and round, rolled by a river; rough and pointy, broken off a bigger rock.
+const QRS3_ROLLED = QRS3_ROCK_LIST.filter((r) => r.shape === 'round' && r.feel === 'smooth'); const QRS3_BROKE = QRS3_ROCK_LIST.filter((r) => r.shape === 'pointy' && r.feel === 'rough');
+Object.assign(GENERATORS, {
+  // Which rock is flat and gray? Two words at once: one rock has both, and each of the others has just one.
+  'sk-tap-rock': (rng) => {
+    const t = pick(rng, QRS3_ROCK_LIST); const [one, two] = shuffle(rng, ['size', 'shape', 'color', 'feel']).slice(0, 2).sort((a, b) => ['size', 'shape', 'feel', 'color'].indexOf(a) - ['size', 'shape', 'feel', 'color'].indexOf(b));
+    const first = pick(rng, QRS3_ROCK_LIST.filter((r) => r[one] === t[one] && r[two] !== t[two])); const second = pick(rng, QRS3_ROCK_LIST.filter((r) => r[one] !== t[one] && r[two] === t[two]));
+    const choices = shuffle(rng, [t, first, second]).map((r) => r.tile);
+    return { type: 'choice', story: null, prompt: `Which rock is ${t[one]} and ${t[two]}?`, choices, answer: t.tile, sideBySide: true, aboutWords: [`tap ${t[one]} ${t[two]}`], visual: null, explainVisual: null,
+      explain: `This rock is ${t[one]}, and it is ${t[two]} too.`, whyNot: p3WhyNot(choices, t.tile, (c) => ({ name: 'This rock', why: c === first.tile ? `is ${t[one]}, and it is not ${t[two]}.` : `is ${t[two]}, and it is not ${t[one]}.` })), alsoRight: [] };
+  },
+  // Two piles of rocks sorted in one way; the way comes first, so each of the four is asked as often.
+  'sk-rocks-sorted': (rng) => {
+    const way = pick(rng, Object.keys(QRS3_ROCK_WAYS)); const p = pick(rng, QRS3_ROCK_PAIRS.filter((x) => x.way === way));
+    const choices = shuffle(rng, [way, ...shuffle(rng, Object.keys(QRS3_ROCK_WAYS).filter((w) => w !== way)).slice(0, 2)]).map((w) => QRS3_ROCK_WAYS[w].says); const answer = QRS3_ROCK_WAYS[way].says;
+    return { type: 'choice', story: null, prompt: 'How were these rocks sorted?', choices, answer, aboutWords: [`sorted ${[p.a, p.b].sort().join(' ')}`], visual: { kind: 'pair', a: { kind: 'icon', name: `pile~${p.a}` }, b: { kind: 'icon', name: `pile~${p.b}` } }, explainVisual: null,
+      explain: `They were sorted ${answer[0].toLowerCase()}${answer.slice(1)}. The rocks in one pile are all ${qrs3RocksShare(p.a, way)}, and the rocks in the other pile are all ${qrs3RocksShare(p.b, way)}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: Object.values(QRS3_ROCK_WAYS).find((w) => w.says === c).would })), alsoRight: [] };
+  },
+  // Three words about one rock, all three right in one choice and one word wrong in each of the others.
+  'sk-rock-words': (rng) => {
+    const t = pick(rng, QRS3_ROCK_LIST); const drop = pick(rng, ['size', 'feel']); const ways = [drop === 'size' ? 'feel' : 'size', 'shape', 'color'];
+    const say = (r) => `${capFirst(r[ways[0]])}, ${r[ways[1]]} and ${r[ways[2]]}`; const all = { size: ['big', 'little'], feel: ['smooth', 'rough'], shape: ['round', 'flat', 'pointy'], color: ['gray', 'brown', 'white', 'speckled'] };
+    const wrongs = shuffle(rng, ways).slice(0, 2).map((w) => ({ w, r: { ...t, [w]: pick(rng, all[w].filter((v) => v !== t[w])) } }));
+    const choices = shuffle(rng, [say(t), ...wrongs.map((x) => say(x.r))]); const answer = say(t);
+    return { type: 'choice', story: null, prompt: 'Which words tell about this rock?', choices, answer, aboutWords: [`words ${t.name}`], visual: { kind: 'icon', name: `rock~${t.name}` }, explainVisual: null,
+      explain: `This rock is ${answer[0].toLowerCase()}${answer.slice(1)}.`, whyNot: p3WhyNot(choices, answer, (c) => { const x = wrongs.find((y) => say(y.r) === c); return { name: 'These words', why: `have ${x.r[x.w]} in them, and this rock is not ${x.r[x.w]}.` }; }), alsoRight: [] };
+  },
+  // The piles are sorted already, and the way is said aloud: which pile does one more rock go in?
+  'sk-rock-pile': (rng) => {
+    const way = pick(rng, Object.keys(QRS3_ROCK_WAYS)); const t = pick(rng, QRS3_ROCK_LIST); const kinds = shuffle(rng, [...new Set(QRS3_ROCK_LIST.map((r) => r[way]))].filter((v) => v !== t[way])).slice(0, 2);
+    const piles = [t[way], ...kinds].map((v) => pick(rng, Object.keys(QRS3_ROCK_HAS).filter((p) => qrs3RocksShare(p, way) === v && !QRS3_ROCK_HAS[p].includes(t.name)))); const holds = Object.fromEntries(piles.map((p) => [`icon:pile~${p}`, qrs3RocksShare(p, way)]));
+    const choices = shuffle(rng, Object.keys(holds)); const answer = `icon:pile~${piles[0]}`;
+    return { type: 'choice', story: `These piles are sorted by ${QRS3_ROCK_WAYS[way].part}.`, prompt: 'Which pile does this rock go in?', choices, answer, sideBySide: true, aboutWords: [`pile ${t.name}`], visual: { kind: 'icon', name: `rock~${t.name}` }, explainVisual: null,
+      explain: `This rock is ${t[way]}, so it goes in the pile of ${t[way]} rocks.`, whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This pile', why: `has ${holds[c]} rocks, and this rock is not ${holds[c]}.` })), alsoRight: [] };
+  },
+  // What a rock's shape and feel tell about where it has been, asked from the rock and from the story.
+  'sk-rock-story': (rng) => {
+    const rolled = rng() < 0.5;
+    if (rng() < 0.5) {
+      const t = pick(rng, rolled ? QRS3_ROLLED : QRS3_BROKE); const others = shuffle(rng, rolled ? QRS3_BROKE : QRS3_ROLLED).slice(0, 2); const choices = shuffle(rng, [t, ...others]).map((r) => r.tile);
+      return { type: 'choice', story: null, prompt: rolled ? 'Which rock did a river most likely roll for years?' : 'Which rock most likely broke off a bigger rock?', choices, answer: t.tile, sideBySide: true, aboutWords: [`story ${t.name}`], visual: null, explainVisual: null,
+        explain: rolled ? 'This rock is smooth and round. The river rolled it and rolled it until its sharp edges wore away.' : 'This rock is rough and pointy. Its sharp edges are still there from the day it broke off.',
+        whyNot: p3WhyNot(choices, t.tile, () => ({ name: 'This rock', why: rolled ? 'still has sharp edges, and a river would wear them away.' : 'has no sharp edges left, so something wore them away.' })), alsoRight: [] };
+    }
+    const t = pick(rng, rolled ? QRS3_ROLLED : QRS3_BROKE); const [river, broke, sun, seed] = ['A river rolled it for years', 'It broke off a bigger rock', 'It melted in the sun', 'It grew from a seed'];
+    const silly = pick(rng, [sun, seed]); const choices = shuffle(rng, [river, broke, silly]); const answer = rolled ? river : broke;
+    const why = { [river]: 'would wear its sharp edges away, and this rock still has them.', [broke]: 'would leave sharp edges, and this rock has none.', [sun]: 'is not right, because sunshine is not hot enough to melt a rock.', [seed]: 'is how a plant starts, and a rock is not a plant.' };
+    return { type: 'choice', story: null, prompt: 'What most likely happened to this rock?', choices, answer, aboutWords: [`story ${t.name}`], visual: { kind: 'icon', name: `rock~${t.name}` }, explainVisual: null,
+      explain: rolled ? 'A river rolled it for years, and that wore its sharp edges away. Now it is smooth and round.' : 'It broke off a bigger rock, so it is rough and pointy, and its edges are still sharp.',
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c === river ? 'A river' : c === broke ? 'Breaking off' : c, why: why[c] })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each rock and each pile of rocks: only what the picture shows.
+const QRS3_ROCK_SEEN = (r) => `${r.size} ${r.shape} ${r.color} rock${r.feel === 'rough' ? ' with cracks' : ' with a shine'}`;
+const QRS3_ROCK_NAMES = Object.fromEntries([...QRS3_ROCK_LIST.map((r) => [`rock~${r.name}`, QRS3_ROCK_SEEN(r)]), ...Object.keys(QRS3_ROCK_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_ROCK_HAS[p].map((n) => `a ${QRS3_ROCK_SEEN(qrs3Rock(n))}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
+// ==== end of pass QR, engineer S3, part 2 ====
 // What each early color is like, so an explanation ties a color back to the thing its lesson named (pass JP).
 // Listen and Point (pass LS): the six animals the app can draw that make a sound a small child knows, each said in the lesson.
 const P3_ANIMAL_SOUNDS = [['cat', 'meow'], ['duck', 'quack'], ['bee', 'buzz'], ['frog', 'ribbit'], ['owl', 'hoot'], ['bear', 'growl']];
@@ -60877,7 +60956,7 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   // the can are named by what they are, the steps' own pictures.
   'paper~chart': 'big paper on an easel', 'pot~soil': 'pot of soil', 'can~water': 'watering can' };
 // Kindergarten science's own drawings (pass QR, engineer S3) are named beside their banks, from the same tables.
-Object.assign(LOOK_NAMES, QRS3_SORT_NAMES);
+Object.assign(LOOK_NAMES, QRS3_SORT_NAMES, QRS3_ROCK_NAMES);
 // The words a drawing prints (pass NR, round one's screen read), line by line as the drawing sets them: the one table the drawings
 // (ICON_LOOKS in src/ui.jsx, and the word card) read their words from, and the one the rules test reads to hold that no question prints a
 // word a drawing on its screen prints (the note's I love you was on the note and on the answer's button, a third of p4-print-tells, and on

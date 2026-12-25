@@ -2026,7 +2026,109 @@ function QRS3Pile({ kind, dk, uid }) {
   const spots = [[5, 6], [49, 6], [27, 49]];
   return <g><rect x="2" y="2" width="96" height="96" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" />{QRS3_PILES[kind].map((look, i) => (look.includes('~') ? <g key={look} transform={`translate(${spots[i][0]} ${spots[i][1]}) scale(0.46)`}><QRS3Thing look={look} dk={false} uid={`${uid}p${i}`} /></g> : pp6uiIcon(look, spots[i][0] - 1, spots[i][1] - 1, 0.48)))}</g>;
 }
+// The rocks of kindergarten's Looking at rocks (pass QR, engineer S3), each drawn by QRS3Rock from its look's four words: its size, its shape, its
+// color and its texture. A ladybug, always the same size, stands beside every rock, so a picture on a screen still says how big the rock is. A
+// smooth rock has a soft shine, a rough one has cracks and chips, and a speckled one has spots of three colors.
+const QRS3_ROCK_INKS = { gray: ['#A9B0AC', '#4E5652', '#DDE3E0'], brown: ['#BC8C60', '#5E3F22', '#EDD0AC'], white: ['#F6F4EC', '#6B6A60', '#FFFFFF'], speckled: ['#E6D2C8', '#6A4A42', '#F3E2DB'] };
+const QRS3_ROCK_SHAPES = { round: 'M12 60 Q8 28 42 22 Q80 18 88 46 Q94 80 58 84 Q18 86 12 60 Z', flat: 'M4 66 Q8 52 48 50 Q92 50 97 64 Q94 84 52 84 Q8 84 4 66 Z', pointy: 'M8 84 L22 42 L38 52 L56 8 L72 40 L82 36 L94 84 Z' };
+const QRS3_ROCK_MARKS = {
+  round: { smooth: 'M26 46 Q32 34 46 32', rough: 'M30 34 L40 44 L34 56 L44 66 M62 28 L58 42 L70 50 L66 64 M22 64 L30 70 M76 62 L70 74 M50 50 L55 57' },
+  flat: { smooth: 'M20 62 Q32 57 50 57', rough: 'M22 56 L32 64 L28 74 M46 54 L52 66 L46 78 M70 54 L66 66 L76 74 M84 60 L82 70 M12 68 L18 74' },
+  pointy: { smooth: 'M53 28 L45 52 M30 58 L25 70', rough: 'M56 10 L52 34 L62 50 L54 66 L60 82 M24 46 L32 62 L26 76 M80 42 L74 58 L82 72 M42 58 L46 70' },
+};
+const QRS3_LADYBUG = (dk) => <g><circle cx="-6.5" cy="0" r="3.2" fill="#24291F" stroke={dk ? '#E9EEF0' : 'none'} strokeWidth="1" /><ellipse cx="0" cy="0" rx="6.5" ry="5.5" fill="#D9473B" stroke={dk ? '#F6B3A5' : '#7E241B'} strokeWidth="1.4" /><path d="M0 -5.5 V5.5" stroke="#24291F" strokeWidth="1.2" />{[[-3, -1.5], [3, -1.5], [-2.6, 2.4], [2.6, 2.4]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="1.2" fill="#24291F" />)}</g>;
+function QRS3Rock({ look, dk, piled = false }) {
+  const [size, shape, color, feel] = look.split('-'); const [fill, lightEdge, darkEdge] = QRS3_ROCK_INKS[color]; const d = QRS3_ROCK_SHAPES[shape]; const mark = QRS3_ROCK_MARKS[shape][feel]; const k = size === 'big' ? 1 : piled ? 0.62 : 0.5;
+  const spots = { round: [[30, 60], [44, 46], [58, 66], [70, 44], [74, 64], [46, 74], [56, 32]], flat: [[18, 70], [34, 62], [48, 74], [62, 60], [76, 72], [86, 64]], pointy: [[24, 62], [38, 72], [52, 46], [56, 24], [66, 62], [80, 58], [72, 76]] }[shape];
+  return <g><g transform={size === 'big' ? undefined : piled ? 'translate(19 26) scale(0.62)' : 'translate(20 44) scale(0.5)'}><path d={d} fill={fill} stroke={dk ? darkEdge : lightEdge} strokeWidth={3.5 / k} strokeLinejoin="round" />
+    {color === 'speckled' && spots.map(([x, y], i) => <circle key={x} cx={x} cy={y} r={k === 1 ? 4 : 5} fill={['#B0506B', '#3A3A3A', '#7A5A4C'][i % 3]} />)}
+    {feel === 'smooth' ? <path d={mark} fill="none" stroke={color === 'white' ? '#B9B7A8' : '#FFFFFF'} strokeWidth="7" strokeLinecap="round" opacity="0.9" /> : <path d={mark} fill="none" stroke={lightEdge} strokeWidth={k === 1 ? 2.8 : 4} strokeLinecap="round" strokeLinejoin="round" />}</g>
+    {!piled && <g transform={`translate(${size === 'big' ? 88 : 82} 89)`}>{QRS3_LADYBUG(dk)}</g>}</g>;
+}
+// A pile of three rocks on a tray, light inside in both themes, with one ladybug in the corner of the tray. QRS3_ROCK_PILES holds the same three as QRS3_ROCK_HAS in logic.mjs.
+const QRS3_ROCK_PILES = {
+  'big-rock': ['big-round-gray-smooth', 'big-flat-speckled-rough', 'big-pointy-brown-rough'],
+  'big-ones': ['big-round-brown-rough', 'big-flat-white-smooth', 'big-pointy-gray-rough'],
+  'little-rock': ['little-round-white-rough', 'little-flat-gray-smooth', 'little-pointy-brown-rough'],
+  'little-ones': ['little-round-speckled-smooth', 'little-flat-brown-rough', 'little-pointy-gray-smooth'],
+  'round-rock': ['big-round-white-smooth', 'little-round-gray-rough', 'little-round-brown-smooth'],
+  'round-ones': ['big-round-brown-rough', 'little-round-speckled-smooth', 'big-round-gray-smooth'],
+  'flat-rock': ['big-flat-gray-rough', 'little-flat-speckled-smooth', 'big-flat-brown-smooth'],
+  'flat-ones': ['little-flat-brown-rough', 'big-flat-white-smooth', 'little-flat-gray-smooth'],
+  'pointy-rock': ['big-pointy-brown-rough', 'little-pointy-gray-smooth', 'little-pointy-white-rough'],
+  'pointy-ones': ['big-pointy-white-smooth', 'little-pointy-speckled-rough', 'big-pointy-gray-rough'],
+  'gray-rock': ['big-pointy-gray-rough', 'little-round-gray-smooth', 'little-flat-gray-rough'],
+  'brown-rock': ['big-round-brown-smooth', 'little-pointy-brown-rough', 'little-flat-brown-rough'],
+  'white-rock': ['big-pointy-white-rough', 'little-round-white-smooth', 'big-flat-white-smooth'],
+  'speckled-rock': ['big-flat-speckled-rough', 'little-pointy-speckled-rough', 'little-round-speckled-smooth'],
+  'gray-ones': ['big-flat-gray-smooth', 'little-pointy-gray-rough', 'big-round-gray-smooth'],
+  'brown-ones': ['big-flat-brown-smooth', 'little-round-brown-smooth', 'big-pointy-brown-rough'],
+  'white-ones': ['little-flat-white-smooth', 'big-pointy-white-smooth', 'little-round-white-rough'],
+  'speckled-ones': ['big-round-speckled-smooth', 'little-flat-speckled-smooth', 'big-pointy-speckled-rough'],
+  'smooth-rock': ['big-round-white-smooth', 'little-flat-gray-smooth', 'little-round-brown-smooth'],
+  'smooth-ones': ['big-flat-brown-smooth', 'little-round-gray-smooth', 'little-flat-speckled-smooth'],
+  'rough-rock': ['big-pointy-gray-rough', 'little-flat-brown-rough', 'little-round-white-rough'],
+  'rough-ones': ['big-flat-speckled-rough', 'little-pointy-gray-rough', 'big-round-brown-rough'],
+};
+function QRS3RockPile({ kind, dk }) {
+  const spots = [[4, 5], [50, 5], [27, 49]];
+  return <g><rect x="2" y="2" width="96" height="96" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" />{QRS3_ROCK_PILES[kind].map((look, i) => <g key={look} transform={`translate(${spots[i][0]} ${spots[i][1]}) scale(0.46)`}><QRS3Rock look={look} dk={false} piled /></g>)}<g transform="translate(20 85)">{QRS3_LADYBUG(false)}</g></g>;
+}
 const ICON_LOOKS = {
+  // Looking at rocks' rocks and piles (pass QR, engineer S3), drawn from their own words by QRS3Rock and QRS3RockPile, above.
+  'rock~big-round-gray-smooth': ({ dk }) => <QRS3Rock look="big-round-gray-smooth" dk={dk} />,
+  'rock~big-round-brown-smooth': ({ dk }) => <QRS3Rock look="big-round-brown-smooth" dk={dk} />,
+  'rock~big-round-white-smooth': ({ dk }) => <QRS3Rock look="big-round-white-smooth" dk={dk} />,
+  'rock~big-round-speckled-smooth': ({ dk }) => <QRS3Rock look="big-round-speckled-smooth" dk={dk} />,
+  'rock~big-round-brown-rough': ({ dk }) => <QRS3Rock look="big-round-brown-rough" dk={dk} />,
+  'rock~little-round-gray-smooth': ({ dk }) => <QRS3Rock look="little-round-gray-smooth" dk={dk} />,
+  'rock~little-round-brown-smooth': ({ dk }) => <QRS3Rock look="little-round-brown-smooth" dk={dk} />,
+  'rock~little-round-white-smooth': ({ dk }) => <QRS3Rock look="little-round-white-smooth" dk={dk} />,
+  'rock~little-round-speckled-smooth': ({ dk }) => <QRS3Rock look="little-round-speckled-smooth" dk={dk} />,
+  'rock~little-round-gray-rough': ({ dk }) => <QRS3Rock look="little-round-gray-rough" dk={dk} />,
+  'rock~little-round-white-rough': ({ dk }) => <QRS3Rock look="little-round-white-rough" dk={dk} />,
+  'rock~big-flat-gray-smooth': ({ dk }) => <QRS3Rock look="big-flat-gray-smooth" dk={dk} />,
+  'rock~big-flat-brown-smooth': ({ dk }) => <QRS3Rock look="big-flat-brown-smooth" dk={dk} />,
+  'rock~big-flat-white-smooth': ({ dk }) => <QRS3Rock look="big-flat-white-smooth" dk={dk} />,
+  'rock~big-flat-gray-rough': ({ dk }) => <QRS3Rock look="big-flat-gray-rough" dk={dk} />,
+  'rock~big-flat-speckled-rough': ({ dk }) => <QRS3Rock look="big-flat-speckled-rough" dk={dk} />,
+  'rock~little-flat-gray-smooth': ({ dk }) => <QRS3Rock look="little-flat-gray-smooth" dk={dk} />,
+  'rock~little-flat-speckled-smooth': ({ dk }) => <QRS3Rock look="little-flat-speckled-smooth" dk={dk} />,
+  'rock~little-flat-white-smooth': ({ dk }) => <QRS3Rock look="little-flat-white-smooth" dk={dk} />,
+  'rock~little-flat-brown-rough': ({ dk }) => <QRS3Rock look="little-flat-brown-rough" dk={dk} />,
+  'rock~little-flat-gray-rough': ({ dk }) => <QRS3Rock look="little-flat-gray-rough" dk={dk} />,
+  'rock~big-pointy-gray-rough': ({ dk }) => <QRS3Rock look="big-pointy-gray-rough" dk={dk} />,
+  'rock~big-pointy-brown-rough': ({ dk }) => <QRS3Rock look="big-pointy-brown-rough" dk={dk} />,
+  'rock~big-pointy-white-rough': ({ dk }) => <QRS3Rock look="big-pointy-white-rough" dk={dk} />,
+  'rock~big-pointy-speckled-rough': ({ dk }) => <QRS3Rock look="big-pointy-speckled-rough" dk={dk} />,
+  'rock~big-pointy-white-smooth': ({ dk }) => <QRS3Rock look="big-pointy-white-smooth" dk={dk} />,
+  'rock~little-pointy-gray-rough': ({ dk }) => <QRS3Rock look="little-pointy-gray-rough" dk={dk} />,
+  'rock~little-pointy-brown-rough': ({ dk }) => <QRS3Rock look="little-pointy-brown-rough" dk={dk} />,
+  'rock~little-pointy-white-rough': ({ dk }) => <QRS3Rock look="little-pointy-white-rough" dk={dk} />,
+  'rock~little-pointy-speckled-rough': ({ dk }) => <QRS3Rock look="little-pointy-speckled-rough" dk={dk} />,
+  'rock~little-pointy-gray-smooth': ({ dk }) => <QRS3Rock look="little-pointy-gray-smooth" dk={dk} />,
+  'pile~big-rock': ({ dk }) => <QRS3RockPile kind="big-rock" dk={dk} />,
+  'pile~big-ones': ({ dk }) => <QRS3RockPile kind="big-ones" dk={dk} />,
+  'pile~little-rock': ({ dk }) => <QRS3RockPile kind="little-rock" dk={dk} />,
+  'pile~little-ones': ({ dk }) => <QRS3RockPile kind="little-ones" dk={dk} />,
+  'pile~round-rock': ({ dk }) => <QRS3RockPile kind="round-rock" dk={dk} />,
+  'pile~round-ones': ({ dk }) => <QRS3RockPile kind="round-ones" dk={dk} />,
+  'pile~flat-rock': ({ dk }) => <QRS3RockPile kind="flat-rock" dk={dk} />,
+  'pile~flat-ones': ({ dk }) => <QRS3RockPile kind="flat-ones" dk={dk} />,
+  'pile~pointy-rock': ({ dk }) => <QRS3RockPile kind="pointy-rock" dk={dk} />,
+  'pile~pointy-ones': ({ dk }) => <QRS3RockPile kind="pointy-ones" dk={dk} />,
+  'pile~gray-rock': ({ dk }) => <QRS3RockPile kind="gray-rock" dk={dk} />,
+  'pile~brown-rock': ({ dk }) => <QRS3RockPile kind="brown-rock" dk={dk} />,
+  'pile~white-rock': ({ dk }) => <QRS3RockPile kind="white-rock" dk={dk} />,
+  'pile~speckled-rock': ({ dk }) => <QRS3RockPile kind="speckled-rock" dk={dk} />,
+  'pile~gray-ones': ({ dk }) => <QRS3RockPile kind="gray-ones" dk={dk} />,
+  'pile~brown-ones': ({ dk }) => <QRS3RockPile kind="brown-ones" dk={dk} />,
+  'pile~white-ones': ({ dk }) => <QRS3RockPile kind="white-ones" dk={dk} />,
+  'pile~speckled-ones': ({ dk }) => <QRS3RockPile kind="speckled-ones" dk={dk} />,
+  'pile~smooth-rock': ({ dk }) => <QRS3RockPile kind="smooth-rock" dk={dk} />,
+  'pile~smooth-ones': ({ dk }) => <QRS3RockPile kind="smooth-ones" dk={dk} />,
+  'pile~rough-rock': ({ dk }) => <QRS3RockPile kind="rough-rock" dk={dk} />,
+  'pile~rough-ones': ({ dk }) => <QRS3RockPile kind="rough-ones" dk={dk} />,
   // Sorting things' things and its piles (pass QR, engineer S3), each drawn from its own words by QRS3Thing and QRS3Pile, above.
   'ball~blue-cloth': ({ dk, uid }) => <QRS3Thing look="ball~blue-cloth" dk={dk} uid={uid} />,
   'ball~blue-wood': ({ dk, uid }) => <QRS3Thing look="ball~blue-wood" dk={dk} uid={uid} />,

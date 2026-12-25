@@ -41132,10 +41132,10 @@ const qtpstFits = (q) => { const P = q.prompt; const S = q.story || ''; const v 
   if (/^Which (?:one tells what you feel and what you want|words can mend the fight)\?$/.test(P)) return cs.filter((c) => /I felt/.test(c) && /I want/.test(c));
   if (P === 'What can you do?') return has(/^Wait, and|^Watch what|^Sit close|^Ask if|your way works|one part at a time|flat place|^Look at him/);
   const wonder = /fair|better to be|toy a toy|beautiful|ever right|good day|robot|grown up/;
-  if (P === 'Which kind of question is that?') return [wonder.test(S) ? 'A wondering question' : 'A finding question'];
+  if (P === 'Which kind of question is it?') return [wonder.test(S) ? 'A wondering question' : 'A finding question'];
   if (P === 'What can he do?') return has(wonder.test(S) ? /^Think/ : /this room|that truck|this box/.test(S) ? /^Look and count/ : /elephant|ocean|dinosaurs/.test(S) ? /^Look it up/ : /my teacher|grandpa|my friend/i.test(S) ? /^Ask/ : /never/);
-  if (P === 'Which one finds a hole in that idea?') { const r = QTPST_HOLE.find(([re]) => re.test(S)); return r ? cs.filter((c) => c === `icon:${r[1]}`) : null; }
-  if (P === 'Which idea is better now?') { const r = QTPST_HOLE.find(([re]) => re.test(S)); return r && q.visual.name === r[1] && S.includes(r[1]) ? has(r[2]) : null; }
+  if (P === 'Which one finds a hole in that idea?') { const r = QTPST_HOLE.find(([re]) => re.test(S)); return r ? cs.filter((c) => c.replace('~plain', '') === `icon:${r[1]}`) : null; }
+  if (P === 'Which idea is better now?') { const r = QTPST_HOLE.find(([re]) => re.test(S)); return r && q.visual.name.replace('~plain', '') === r[1] && S.includes(r[1]) ? has(r[2]) : null; }
   if (P === 'What can you ask?') return has(/You think of/.test(S) ? /^But what about/ : /do not know that word|not sure what she means|cannot tell when|what weird is/.test(S) ? /^What do you mean/ : /Nobody|not sure\.$/.test(S) ? /^How can we/ : /never/);
   if (/long ago\?$|wrote? those questions down|did Socrates live/.test(P)) return [/city/.test(P) ? 'Athens' : /wrote/.test(P) ? 'Plato' : 'Socrates'];
   if (P === 'Is that a reason?') return yn(/because (?:it is cold|the baby is asleep|it is raining|it rolled in the mud|the floor is wet|its soil is dry|it is heavy|there is thunder)\.$/.test(S));

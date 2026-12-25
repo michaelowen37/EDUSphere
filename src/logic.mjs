@@ -24623,55 +24623,78 @@ function HEALTHK_MODULES() { return [
     id: 'washing-hands',
     order: 1,
     title: 'Washing hands',
-    tagline: 'Soap, water, count to twenty',
+    tagline: 'Five steps, four places, and a count to twenty',
     requires: [],
     lesson: {
-      // Full standard (pass KB): a spoken script of its own (it read its paragraphs aloud), when to wash (before eating, after the
-      // bathroom, after blowing your nose), how, and why soap works, with every explanation giving its reason (TEKS K.2B, K.2C).
-      paragraphs: ['Germs are tiny, too small to see, and some of them can make you sick. They ride along on your hands, so wash your hands before eating, after the bathroom, and after you blow your nose.', 'Wet your hands, add soap, and scrub while you count to twenty. Scrub every part of your hands, the palms and the backs, between the fingers and under the nails, because germs hide there. Then rinse and dry.', 'Soap lifts the germs off your skin, and the water carries them down the drain. Clean hands keep germs off your food and out of your mouth.'],
-      keyIdea: 'Wash with soap before eating and after the bathroom. Scrub while you count to twenty.',
-      example: { kind: 'flow', steps: ['wet', 'soap', 'scrub to twenty', 'rinse', 'dry'], caption: 'Five steps, and the germs go down the drain.',
-        another: ['Put a little glitter on your hands and wash with water only. Some stays. Now wash with soap, and it goes. Germs are like glitter you cannot see.',
-          { text: 'Between the fingers is where germs hide, like crumbs in the cracks of a couch. Scrub there on purpose.', visual: { kind: 'letters', text: 'between the fingers' } },
-          'Sing the birthday song twice while you scrub. That is about twenty seconds, every time.'] },
+      // Pass QS (engineer H1): pre-K taught when to wash. This one teaches what each of the five steps does, the four places a quick wash misses,
+      // and why the count goes to twenty. The steps, the places, the twenty seconds and the times to wash are the CDC's (About Handwashing). The
+      // example a paragraph gave of glitter is now the story's alone.
+      paragraphs: ['Germs are tiny, too small to see, and some of them can make you sick. They ride on your hands to your food, your eyes, your nose and your mouth. So wash before you eat, after the bathroom, after you pet an animal, and after you cough, sneeze or blow your nose.', 'Washing has five steps, and each step has a job. Water gets your hands wet and ready. Soap helps lift the germs off your skin, and scrubbing rubs them loose. Rinsing carries the soap and the germs down the drain, and a clean towel takes the water off.', 'Scrub every part of your hands, the palms and the backs, between the fingers and under the nails, because germs hide there. Count slowly to twenty while you scrub, since soap needs time to work.', 'When there is no sink, a grown-up can give you hand sanitizer. Soap and water are best.'],
+      keyIdea: 'Wet, soap, scrub, rinse, dry. Scrub all four places while you count slowly to twenty.',
+      example: { kind: 'clean', show: 'step.wet+step.soap+step.scrub', caption: 'First wet, then soap, then scrub. Rinsing and drying come after.' },
       script: [
-        { say: 'Germs are tiny, too small to see. Some germs can make you sick, and they ride along on your hands.', show: null },
-        { say: 'So wash your hands before eating, after the bathroom, and after you blow your nose.', show: null },
-        { say: 'Wet your hands, add soap, and scrub while you count to twenty. Then rinse, and dry.', show: { kind: 'flow', steps: ['wet', 'soap', 'scrub to twenty', 'rinse', 'dry'] } },
-        { say: 'Scrub every part of your hands, the palms and the backs, between the fingers and under the nails, because germs hide there.', show: null },
-        { say: 'Soap lifts the germs off your skin, and drops of water carry them down the drain.', show: { kind: 'icon', name: 'drop' } },
-        { say: 'Clean hands keep germs off your food and out of your mouth.', show: null },
+        { say: 'Oksana comes in from the yard, and her hands look clean. Look through the pretend glass, though! Her hands have germs, and germs are too small to see with just our eyes.', show: { kind: 'handy', show: 'germhands' } },
+        { say: 'Some germs can make us sick. They ride on our hands to our food, or to an eye, a nose or a mouth, and that is how they get in.', show: { kind: 'clean', show: 'path.face' } },
+        { say: 'When do we wash? Before a snack, after the bathroom, and after we pet a dog or any other animal. We wash after we cough, sneeze or blow our nose, too.', show: { kind: 'handy', show: 'row.snack.toilet.dog.intissue' } },
+        { say: 'Washing has five steps, and each step has a job to do. Which step gets the hands ready for soap? Wetting them, with clean running water!', show: { kind: 'clean', show: 'step.wet' } },
+        { say: 'Which step helps lift the germs off the skin? Soap does! When she rubs with water and no soap, is that as good as soap and water? No, because more germs stay behind.', show: { kind: 'clean', show: 'step.soap' } },
+        { say: 'Now rub your hands together and make lots of bubbles. Which step rubs the germs loose? Scrubbing!', show: { kind: 'clean', show: 'step.scrub' } },
+        { say: 'Which step carries the germs down the drain? Rinsing, because the running water takes the bubbles away, and the germs go with them.', show: { kind: 'clean', show: 'step.rinse' } },
+        { say: 'Which step takes the water off? Drying, and we use a clean towel, since a dirty one can put germs back.', show: { kind: 'clean', show: 'step.dry' } },
+        { say: 'Say the steps in order with Oksana, and tell me, which step comes first? Wetting! Now she puts on soap, so which step comes right after that? Scrubbing does. And which step comes right before that? Wetting does.', show: { kind: 'clean', show: 'step.wet+step.soap+step.scrub' } },
+        { say: 'Listen. Oksana wets her hands, puts on soap, scrubs and rinses. Which step is missing? Drying! So her hands drip on the floor, and which step did she skip? The same one, and of all five steps, which step comes last? Drying!', show: { kind: 'clean', show: 'step.rinse+step.dry' } },
+        { say: 'We scrub every part of our hands. The palms are the inside of the hand, and the backs are the outside.', show: { kind: 'clean', show: 'scrub.palms+scrub.backs' } },
+        { say: 'Germs hide between the fingers, and they hide under the nails. Which picture shows scrubbing between the fingers? The first one! A quick wash misses both of these places.', show: { kind: 'clean', show: 'scrub.between+scrub.nails' } },
+        { say: 'The glass shows germs that are still there. Which scrub gets these germs? Scrubbing under the nails, because that is right where they are.', show: { kind: 'clean', show: 'left.nails+scrub.nails' } },
+        { say: 'Listen. Oksana scrubs her palms, the backs of her hands and under her nails. Which place did she miss? Between her fingers!', show: { kind: 'clean', show: 'scrub.palms+scrub.backs+scrub.nails' } },
+        { say: 'Soap needs time to work, so we count slowly to twenty. Each dot is one count. What comes next? Keep scrubbing, since some boxes are empty. How many more counts are left? Count the empty boxes, and there are three.', show: { kind: 'clean', show: 'count.17' } },
+        { say: 'Now every box has a dot, and that is twenty. What comes next? Rinse!', show: { kind: 'clean', show: 'count.20' } },
+        { say: 'No sink? A grown-up can give you hand sanitizer, and you rub it in until your hands are dry. If a sink is near, soap and water are best.', show: { kind: 'clean', show: 'thing.pump' } },
+        { say: 'Now you try, with your grown-up. Wash your hands, and count slowly to twenty out loud. Did you get your palms, the backs, between your fingers and under your nails?', show: { kind: 'clean', show: 'scrub.palms+scrub.backs+scrub.between+scrub.nails' } },
       ],
+      pictures: [{ serial: 'P367', step: 0, alt: 'A girl standing on a step stool at a bathroom sink, looking at her two open hands, her dad beside her holding a clean towel' }],
     },
-    sources: ['Aligned with Texas TEKS K.2B (identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth) and K.2C (discuss ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization), NHES 1.2.1 (identify that healthy behaviors impact personal health), and CDC handwashing guidance.'],
-    generators: ['hk-hands', 'hk-hands', 'hk-hands', 'hk-hands', 'hk-hands'],
+    sources: ['Aligned with Texas TEKS K.2B in part (identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth; this lesson teaches hand washing, and brushing teeth is Brushing teeth\'s) and K.2C in part (discuss ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization; this lesson teaches how hands carry germs and how washing stops them, while the other ways germs travel are How germs travel\'s and immunization is People who help us stay healthy\'s), the National Health Education Standards, 2024 edition (SHAPE America), 1.2.3 (Identify ways to prevent or reduce risks for illnesses and injuries.), in part, since it teaches illness and not injuries, and the CDC\'s About Handwashing (the five steps, the backs of the hands, between the fingers and under the nails, at least 20 seconds, the times to wash, and hand sanitizer with at least 60 percent alcohol when there is no soap and water).'],
+    generators: ['hk-wash-order', 'hk-wash-place', 'hk-wash-job', 'hk-wash-count', 'hk-wash-yesno'],
   },
   {
     id: 'brushing-teeth',
     order: 2,
     title: 'Brushing teeth',
-    tagline: 'Two times, two minutes',
+    tagline: 'Three sides, two minutes, two times a day',
     requires: [],
     lesson: {
-      // Full standard (pass KB): a spoken script of its own; why night brushing matters (less spit while you sleep), a dab of
-      // toothpaste the size of a pea, a grown-up's help, and spitting out the toothpaste (TEKS K.2B).
-      paragraphs: ['Germs in your mouth eat the sugar left on your teeth, and they can make tiny holes called cavities. Brushing sweeps the sugar and the germs away.', 'Brush two times a day, in the morning and at night, for two minutes each time. Use a dab of fluoride toothpaste the size of a pea, brush the fronts, the backs and the chewing sides of every tooth, and spit out the toothpaste when you are done. A grown-up helps you brush, to reach every tooth.', 'Brushing at night matters most, because your mouth makes less spit while you sleep and germs have all night to work. Water is the best drink for your teeth, since it rinses sugar away.'],
-      keyIdea: 'Brush two times a day for two minutes, every side of every tooth.',
-      example: { kind: 'flow', steps: ['fronts', 'backs', 'chewing sides', 'spit'], caption: 'Around the mouth in two minutes, every side of every tooth.',
-        another: ['Your teeth are like a fence with a picket for every tooth. Paint every picket on both sides, or the unpainted ones rot.',
-          { text: 'Two minutes feels long, so split it into thirty seconds for each corner of your mouth, top right, top left, bottom left and bottom right.', visual: { kind: 'flow', steps: ['top right', 'top left', 'bottom left', 'bottom right'] } },
-          'Morning brushing cleans up after breakfast. Night brushing matters most, because germs have all night to work.'] },
+      // Pass QS (engineer H1): pre-K taught when to brush and how big the dab is. This one teaches why: sugar, then germs and their acid, then a
+      // hole, and the three sides of a tooth a brush has to reach. The facts are the American Dental Association's (two times a day, two minutes, the
+      // inner, outer and chewing surfaces), the American Academy of Pediatrics' (the pea, a grown-up's help until about eight, spit and do not rinse)
+      // and the National Institute of Dental and Craniofacial Research's (germs use sugar to make acid; less spit during sleep).
+      paragraphs: ['Germs live in every mouth, and they eat the sugar that food leaves on your teeth. Then they make acid. Acid wears a tooth away a little at a time, until there is a tiny hole called a cavity.', 'Brushing sweeps the sugar and the germs away. A tooth has three sides to brush: the front, by your lips, the back, by your tongue, and the top, where you chew. Brush two times a day, in the morning and at night, for two minutes each time.', 'Use a dab of fluoride toothpaste the size of a pea. A grown-up helps you brush, to reach every tooth. Spit the toothpaste out when you are done, and do not rinse with water right away, so the fluoride stays on your teeth.', 'Water is the best drink between meals, because it leaves no sugar behind. Juice, soda and lemonade all leave sugar on your teeth.'],
+      keyIdea: 'Sugar feeds germs, and germs make acid that can put a hole in a tooth. Brush all three sides, two minutes, two times a day.',
+      example: { kind: 'clean', show: 'tooth.sugar+tooth.germs+tooth.hole', caption: 'Sugar, then germs, then a hole. A brush can stop it at the start.' },
       script: [
-        { say: 'Germs in your mouth eat the sugar left on your teeth, and they can make tiny holes called cavities.', show: null },
-        { say: 'Brushing sweeps the sugar and the germs away. Brush two times a day, in the morning and at night.', show: null },
-        { say: 'Brush for two minutes, with a dab of fluoride toothpaste the size of a pea. A grown-up helps you brush, to reach every tooth.', show: null },
-        { say: 'Brush the fronts, the backs and the chewing sides of every tooth, then spit out the toothpaste.', show: { kind: 'flow', steps: ['fronts', 'backs', 'chewing sides', 'spit'] } },
-        { say: 'Brushing at night matters most. Your mouth makes less spit while you sleep, so germs have all night to work.', show: null },
-        { say: 'Water is the best drink for your teeth. A cup of water rinses sugar away.', show: { kind: 'icon', name: 'cup' } },
+        { say: 'Manolo has strong teeth. They bite and chew his food, and they help him talk and smile. What could hurt a tooth that strong?', show: { kind: 'clean', show: 'tooth.clean' } },
+        { say: 'He eats a cookie, and it leaves sugar on his tooth. What comes next, if nobody brushes? Germs come to eat the sugar!', show: { kind: 'clean', show: 'tooth.sugar+tooth.germs' } },
+        { say: 'Germs live in every mouth, and we need a pretend glass to see them. When germs eat sugar, they make acid, and the acid wears the tooth away a little at a time.', show: { kind: 'clean', show: 'tooth.germs' } },
+        { say: 'After a long, long time, what can come next? A hole. A hole in a tooth is called a cavity, and only a dentist can fix it. What came right before this? The germs and their acid.', show: { kind: 'clean', show: 'tooth.hole+thing.dentist' } },
+        { say: 'So Manolo eats a cookie, and then he brushes. What comes next? His tooth is clean, because the brush sweeps the sugar and the germs away.', show: { kind: 'clean', show: 'tooth.sugar+tooth.clean' } },
+        { say: 'A tooth has three sides to brush. The front is by the lips, and the back is by the tongue. The top is where we chew.', show: { kind: 'clean', show: 'brush.front.l+brush.back.l+brush.top.l' } },
+        { say: 'Food is stuck on this tooth. Which brush gets to it? The one on the back, by the tongue!', show: { kind: 'clean', show: 'food.back.l+brush.back.l' } },
+        { say: 'This tooth faces the other way, so look for the lips. Which brush cleans the front of the tooth? This one does. It cleans the side by the lips.', show: { kind: 'clean', show: 'brush.front.r' } },
+        { say: 'Listen. Manolo brushes the fronts and the backs of his teeth. Which side did he miss? The top, where he chews!', show: { kind: 'clean', show: 'brush.top.r' } },
+        { say: 'Which brush has no toothpaste yet? The first one, so it has no fluoride either. Which brush has the right dab? The one with toothpaste as big as a pea, and its fluoride helps keep holes out of teeth.', show: { kind: 'clean', show: 'dab.none+dab.pea' } },
+        { say: 'Manolo squeezed and squeezed the tube, so which brush is his? This one, with a stripe that is far too long. Which brush has too much toothpaste? The same one!', show: { kind: 'clean', show: 'dab.long' } },
+        { say: 'He brushes for two minutes, about as long as one song, and each ring is one minute. Only one ring is full here, so does he keep brushing? Yes! When both rings are full, is he all done brushing? Yes, he is.', show: { kind: 'clean', show: 'ring.2+ring.4' } },
+        { say: 'Then he spits the toothpaste out, and he does not swallow it. He does not rinse with water right away, so the fluoride stays on his teeth.', show: { kind: 'handy', show: 'spit' } },
+        { say: 'A grown-up helps you brush until you are about eight, because the teeth at the back are hard to reach.', show: { kind: 'clean', show: 'thing.helper' } },
+        { say: 'He brushes two times a day, in the morning and at night. Never skip the night! A mouth makes less spit while we sleep, and spit helps wash the teeth.', show: { kind: 'handy', show: 'row.morning.night' } },
+        { say: 'Which drink leaves no sugar on his teeth? Water, from a cup, a bottle or a fountain. So which drink is best for his teeth between meals? Water again!', show: { kind: 'clean', show: 'drink.cup+drink.bottle+drink.fountain' } },
+        { say: 'Which drink leaves sugar on his teeth? Juice does, soda does, and lemonade does too.', show: { kind: 'clean', show: 'drink.juice+drink.soda+drink.lemonade' } },
+        { say: 'Now you try, with your grown-up. Tonight, brush the front, the back and the top of every tooth. Can you brush for one whole song?', show: { kind: 'clean', show: 'brush.front.l+brush.back.l+brush.top.l' } },
       ],
+      pictures: [{ serial: 'P368', step: 0, alt: 'A boy at a bathroom sink opening his mouth wide in front of a mirror, a toothbrush in his hand, his mom beside him' }],
     },
-    sources: ['Aligned with Texas TEKS K.2B (identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth), NHES 1.2.1 (identify that healthy behaviors impact personal health), American Dental Association guidance, and American Academy of Pediatrics guidance on a grown-up\'s help and the pea-sized amount of fluoride toothpaste.'],
-    generators: ['hk-teeth', 'hk-teeth', 'hk-teeth', 'hk-teeth', 'hk-teeth'],
+    sources: ['Aligned with Texas TEKS K.2B in part (identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth; this lesson teaches brushing teeth, and hand washing is Washing hands\'), the National Health Education Standards, 2024 edition (SHAPE America), 1.2.4 (Describe health-promoting behaviors.), in part, since the lesson describes the behavior and the child picks it by a tap and does not describe it aloud, the American Dental Association (brushing twice a day for two minutes with a fluoride toothpaste, on the inner, outer and chewing surfaces; the sugars in fruit juice and sweetened drinks and tooth decay), the American Academy of Pediatrics\' Toothbrushing Tips for Young Children (a pea-sized amount of fluoride toothpaste, help until about eight years old, and spitting without rinsing), and the National Institute of Dental and Craniofacial Research\'s The Tooth Decay Process (germs that use sugar to make acid, a cavity, and less saliva during sleep).'],
+    generators: ['hk-teeth-side', 'hk-teeth-dab', 'hk-teeth-hole', 'hk-teeth-drink', 'hk-teeth-yesno'],
   },
   {
     id: 'sleep-k',
@@ -24963,6 +24986,42 @@ function HEALTHK_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS for Health Education, Kindergarten (19 TAC §115.12, Adopted 2020), K.13A in part (discuss the proper usage of medications; this lesson teaches the proper usage, and the discussing is left to the child and a grown-up), K.13B in part (discuss the harmful effects of alcohol, tobacco, and drugs on physical health; this lesson teaches the effects, and the discussing is left to the child and a grown-up) and K.14 (identify refusal skills and how to get help from a parent or another trusted adult in unsafe situations involving the use or misuse of alcohol, tobacco, and other drugs), and with the National Health Education Standards, third edition (SHAPE America, 2024), 1.2.3 (Identify ways to prevent or reduce risks for illnesses and injuries.) and 4.2.3 (Demonstrate communication skills and strategies to use if uncomfortable, unsafe, or harmed.), in part, since the lesson teaches the words and leaves out demonstrating them. Giving and keeping medicine follows the American Academy of Pediatrics and Poison Help. The facts about smoking and vapes follow the CDC, alcohol follows the National Institute on Alcohol Abuse and Alcoholism, and drugs follow the National Institute on Drug Abuse.'],
     generators: ['hk-medicine', 'hk-not-for-kids', 'hk-medicine-next', 'hk-medicine-say', 'hk-medicine-why'],
+  },
+  {
+    id: 'how-germs-travel',
+    order: 12,
+    title: 'How germs travel',
+    tagline: 'Follow the path, and stop it',
+    requires: ['washing-hands'],
+    lesson: {
+      // Pass QS (engineer H1), new: no kindergarten lesson said how a cough reaches another child (reader KRC's gap). Pre-K 3 taught which sneeze is the
+      // good one. This one follows the germs, hand to thing to hand to eye, says which things they can be on now, and picks what stops them at each
+      // step. The facts are the CDC's (Healthy Habits: Coughing and Sneezing; Preventing Seasonal Flu). Nobody is blamed for being sick.
+      paragraphs: ['Germs travel in two ways. They travel through the air, when someone coughs, sneezes or talks close to your face. They travel by touch, too, when a hand carries them.', 'By touch, germs follow a path. A child coughs into his hand and opens a door, and the germs go onto the knob. Another child opens the same door, and now the germs are on her hand. If she rubs her eye, they get in.', 'You can stop the germs at any step. Cough or sneeze into a tissue, or into your elbow, and put the used tissue in the trash. Wash your hands with soap. Drink from a cup of your own, and stay home when you have a fever.', 'Being sick is not your fault. Everybody gets sick sometimes.'],
+      keyIdea: 'Germs travel through the air and by touch. Cover, throw away, wash, and the path stops.',
+      example: { kind: 'clean', show: 'path.cough+path.his.ball+path.hers.ball+path.face', caption: 'His cough, his hand on the ball, her hand on the ball, and her eye. That is the path.' },
+      script: [
+        { say: 'Yannick is sick with a cold. It is not his fault, since everybody gets sick sometimes. How could his germs get to his friend Tilda?', show: { kind: 'clean', show: 'do.home' } },
+        { say: 'He sneezes, and nothing covers his nose. How do the germs travel here? Through the air! Tiny drops fly out, and Tilda can breathe them in.', show: { kind: 'clean', show: 'path.air' } },
+        { say: 'Germs can go through the air when we talk or laugh, too, if we are close to a face.', show: { kind: 'clean', show: 'path.talk' } },
+        { say: 'Here is the other way. Germs are on the marker, and Tilda draws with it. How do the germs get to Tilda? By touch, because her hand carries them.', show: { kind: 'clean', show: 'path.hers.marker' } },
+        { say: 'Let us follow one cough, step by step. Yannick coughs into his hand. Then he opens the door, and the germs go onto the knob.', show: { kind: 'clean', show: 'path.cough+path.his.knob' } },
+        { say: 'Tilda opens the same door, and now the germs from the knob are on her hand. She rubs her eye, and in they go!', show: { kind: 'clean', show: 'path.hers.knob+path.face' } },
+        { say: 'Look at the middle picture, his hand on the ball. What comes right after this? Her hand on the ball, since she picks it up next. What comes right before this? The cough into his hand, because germs do not skip a step.', show: { kind: 'clean', show: 'path.cough+path.his.ball+path.hers.ball' } },
+        { say: 'A truck, a ball or a doorknob can look clean, and germs can still ride from his hand to her hand.', show: { kind: 'clean', show: 'path.his.truck+path.hers.truck' } },
+        { say: 'Listen. Yannick coughs into his hand. He picks up the block, and he does not touch the marker. Which one can have his germs now? The block!', show: { kind: 'clean', show: 'thing.block+thing.marker' } },
+        { say: 'Now he washes his hands with soap, and then he picks up the cup. Did his germs get on the cup? No, because he washed them off first.', show: { kind: 'clean', show: 'do.wash+thing.cup' } },
+        { say: 'A sneeze is coming, so what stops the germs here? A tissue! With no tissue near, he uses his elbow, since an elbow does not open doors.', show: { kind: 'clean', show: 'do.tissue+do.elbow' } },
+        { say: 'Listen. Yannick coughs into his elbow, and then he picks up the book with his hand. Did his germs stay off the book? Yes, because they went on his sleeve.', show: { kind: 'clean', show: 'do.elbow+thing.book' } },
+        { say: 'The used tissue goes in the trash, so nobody else touches it. Then he washes his hands right away.', show: { kind: 'clean', show: 'do.trash+do.wash' } },
+        { say: 'Tilda asks for a sip of his water. A cup of her own stops the germs here.', show: { kind: 'clean', show: 'do.cup' } },
+        { say: 'When he has a fever, he stays home and rests, and his germs stay away from the class. His grown-up says when he is well enough to go back.', show: { kind: 'clean', show: 'do.home' } },
+        { say: 'Now you try, with your grown-up. Pretend to cough into your elbow. Then look for things that many hands touch, like a ball, a truck or a book. How would you stop the germs?', show: { kind: 'clean', show: 'thing.ball+thing.truck+thing.book' } },
+      ],
+      pictures: [{ serial: 'P369', step: 0, alt: 'A boy in a classroom sneezing into his elbow, a girl beside him holding out a box of tissues' }],
+    },
+    sources: ['Aligned with Texas TEKS K.2C in part (discuss ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization; this lesson teaches two ways germs travel, through the air and by touch, and how to stop them at each step, while immunization is People who help us stay healthy\'s), the National Health Education Standards, 2024 edition (SHAPE America), 1.2.3 (Identify ways to prevent or reduce risks for illnesses and injuries.), in part, since it teaches illness and not injuries, and 7.2.1 (Identify practices and behaviors that support health and well-being of self and others.), in part, since it teaches the ones that keep germs from others, and the CDC\'s Healthy Habits: Coughing and Sneezing (how germs spread, a tissue or the elbow and not the hands, the tissue in the trash and hands washed right away) and Preventing Seasonal Flu (staying home with a fever; not touching the eyes, nose and mouth).'],
+    generators: ['hk-germ-path', 'hk-germ-touch', 'hk-germ-way', 'hk-germ-stop', 'hk-germ-yesno'],
   },
 ]; }
 function HEALTH4_MODULES() { return [
@@ -37558,31 +37617,6 @@ Object.assign(GENERATORS, {
   },
   // The banks of kindergarten Health's seven lessons on staying safe and well (pass QS, engineer H3), read from their tables: QSH3_BANKS.
   ...QSH3_BANKS,
-  'hk-hands': (rng) => {
-    // Full standard (pass KB): every explanation says why, and two questions join from the lesson (after blowing your nose,
-    // and why hands can look clean and still carry germs).
-    const Q = [['What should you use besides water to wash your hands?', ['soap', 'sand', 'nothing'], 'soap', 'Use soap. Water alone slides off, but soap lifts the germs off your skin so the water can wash them away.'],
-      ['After the bathroom, what comes next?', ['wash your hands', 'go play', 'eat a snack'], 'wash your hands', 'Wash your hands every time you use the bathroom, so the germs do not come with you.'],
-      ['When should you wash your hands?', ['before eating', 'never', 'only on Sundays'], 'before eating', 'Wash before eating, so the germs on your hands do not get on your food.'],
-      ['How long should you scrub with soap?', ['while you count to twenty', 'one second', 'all afternoon'], 'while you count to twenty', 'Scrub while you count to twenty. That gives the soap time to lift the germs off.'],
-      ['How much of your hands should you scrub?', ['every part', 'half of them', 'one thumb'], 'every part', 'Scrub every part of your hands. Germs hide on the backs, between the fingers and under the nails too.'],
-      ['You just blew your nose. What should you do next?', ['wash your hands', 'touch your snack', 'rub your eyes'], 'wash your hands', 'Wash your hands after you blow your nose, so the germs do not spread to other things.'],
-      ['Why can hands look clean and still have germs?', ['germs are too small to see', 'germs are made of paint', 'clean hands never have germs'], 'germs are too small to see', 'Germs are too small to see, so hands can look clean and still carry them. That is why we wash.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'hk-teeth': (rng) => {
-    // Full standard (pass KB): explanations say why; how much toothpaste and which sides of a tooth join from the lesson.
-    const Q = [['Which drink is best for your teeth?', ['water', 'soda', 'juice all day'], 'water', 'Water is the best drink for your teeth. It rinses sugar away, while soda and juice leave sugar for the germs.'],
-      ['When is the most important brushing?', ['at night', 'at noon', 'before lunch'], 'at night', 'Brushing at night matters most, because your mouth makes less spit while you sleep and germs have all night to work.'],
-      ['How many times a day should you brush your teeth?', ['two', 'zero', 'ten'], 'two', 'Brush two times a day, in the morning and at night, so germs never have long to work.'],
-      ['How long should you brush?', ['two minutes', 'five seconds', 'an hour'], 'two minutes', 'Brush for two minutes. That is long enough to reach every side of every tooth.'],
-      ['What likes to live on teeth that are not brushed?', ['germs that make holes', 'butterflies', 'nothing'], 'germs that make holes', 'Germs eat the sugar left on teeth and make tiny holes called cavities. Brushing sweeps them away.'],
-      ['How much toothpaste should you use?', ['a dab the size of a pea', 'the whole tube', 'none at all'], 'a dab the size of a pea', 'A dab of fluoride toothpaste the size of a pea is enough to clean every tooth.'],
-      ['Which sides of each tooth should you brush?', ['the front, the back and the chewing side', 'only the front', 'only the tongue'], 'the front, the back and the chewing side', 'Brush the front, the back and the chewing side of every tooth, because germs hide on every side.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
   'hk-sleep': (rng) => {
     // Full standard (pass KB): explanations say why; daily play joins from the lesson (TEKS K.7B).
     const Q = [['What is a good last step before sleep?', ['a story in bed', 'a video game', 'a big dinner'], 'a story in bed', 'A quiet story in bed tells your body it is time to sleep. A video game or a big dinner keeps it awake.'],
@@ -64783,6 +64817,199 @@ Object.assign(GENERATORS, {
   'sk-cast-read': (rng) => qrs4CastRead(rng), 'sk-cast-pack': (rng) => qrs4CastPack(rng), 'sk-cast-act': (rng) => qrs4CastAct(rng), 'sk-cast-ask': (rng) => qrs4CastAsk(rng), 'sk-cast-safe': (rng) => qrs4CastSafe(rng),
 });
 
+// ---- Three health lessons (pass QS, engineer H1): Washing hands and Brushing teeth, rebuilt, and How germs travel, new. In plain terms:
+// pre-K taught when to wash, when to brush and which sneeze is the good one. These teach why each step works. Every picture is a token of
+// one kind, clean, read here (qsh1Read) and drawn by QSH1Clean in src/ui.jsx: step.rinse is rinsing hands, left.nails is a hand with germs
+// still under its nails, count.14 is fourteen dots in two frames of ten, brush.back.l is a brush at the back of a tooth, and path.his.ball is
+// Yannick's hand on the ball. A lesson line may set up to four side by side (clean:step.wet+step.soap). Every answer and every reason after a
+// wrong tap is worked out from the tables below, never written for one question. The facts are the CDC's (About Handwashing; Coughing and
+// Sneezing; Preventing Seasonal Flu), the American Dental Association's, the American Academy of Pediatrics' and the National Institute of
+// Dental and Craniofacial Research's, each named in its lesson's sources.
+const QSH1_LISTS = {
+  step: { wet: 'wetting the hands', soap: 'putting on soap', scrub: 'scrubbing', rinse: 'rinsing', dry: 'drying' },
+  scrub: { palms: 'scrubbing the palms', backs: 'scrubbing the backs of the hands', between: 'scrubbing between the fingers', nails: 'scrubbing under the nails' },
+  left: { palms: 'germs on the palm', backs: 'germs on the back of the hand', between: 'germs between the fingers', nails: 'germs under the nails' },
+  tooth: { clean: 'a clean tooth', sugar: 'a tooth with sugar on it', germs: 'a tooth with germs on it', hole: 'a tooth with a hole in it' },
+  brush: { 'front.l': 'a brush on the front of the tooth', 'back.l': 'a brush on the back of the tooth', 'top.l': 'a brush on the top of the tooth', 'front.r': 'a brush on the front of the tooth', 'back.r': 'a brush on the back of the tooth', 'top.r': 'a brush on the top of the tooth' },
+  food: { 'front.l': 'food on the front of the tooth', 'back.l': 'food on the back of the tooth', 'top.l': 'food on the top of the tooth', 'front.r': 'food on the front of the tooth', 'back.r': 'food on the back of the tooth', 'top.r': 'food on the top of the tooth' },
+  dab: { none: 'a brush with no toothpaste', pea: 'a brush with toothpaste the size of a pea', long: 'a brush with a long stripe of toothpaste' },
+  ring: { 1: 'half of one ring full', 2: 'one ring full', 3: 'one ring and a half full', 4: 'both rings full' },
+  drink: { cup: 'a cup of water', bottle: 'a bottle of water', fountain: 'water from a fountain', juice: 'orange juice', soda: 'soda', lemonade: 'lemonade' },
+  path: { cough: 'a cough into his hand', 'his.knob': 'his hand on the doorknob', 'hers.knob': 'her hand on the doorknob', 'his.ball': 'his hand on the ball', 'hers.ball': 'her hand on the ball', 'his.marker': 'his hand on the marker', 'hers.marker': 'her hand on the marker', 'his.truck': 'his hand on the truck', 'hers.truck': 'her hand on the truck', face: 'her finger rubbing her eye', air: 'a sneeze in the air', talk: 'two children talking close together' },
+  thing: { ball: 'the ball', truck: 'the truck', book: 'the book', marker: 'the marker', cup: 'the cup', block: 'the block', pump: 'hand sanitizer', dentist: 'the dentist', helper: 'a grown-up helping a child brush' },
+  do: { elbow: 'a sneeze into his elbow', tissue: 'a sneeze into a tissue', trash: 'the tissue in the trash', wash: 'washing hands with soap', home: 'resting at home', cup: 'two cups, one for each' },
+};
+const qsh1Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// A token read into its kind and its thing, or null for one the screen does not draw.
+export const qsh1Read = (tok) => { const p = String(tok).split('.'); const kind = p[0]; const t = p.slice(1).join('.'); if (kind === 'count') return /^(?:[1-9]|1\d|20)$/.test(t) ? { kind, t, n: Number(t) } : null; return qsh1Has(QSH1_LISTS, kind) && qsh1Has(QSH1_LISTS[kind], t) ? { kind, t } : null; };
+export const qsh1Of = (c) => { const m = /^clean:([a-z0-9.]+(?:\+[a-z0-9.]+){0,3})$/.exec(String(c)); return m && m[1].split('+').every(qsh1Read) ? m[1] : null; };
+export const qsh1Tokens = (v) => (v && v.kind === 'clean' && qsh1Of(`clean:${v.show}`) ? v.show.split('+') : []);
+export const qsh1Name = (tok) => { const f = qsh1Read(tok); return !f ? null : f.kind === 'count' ? `${f.n} dots in twenty boxes` : QSH1_LISTS[f.kind][f.t]; };
+export const qsh1Said = (c) => { const m = qsh1Of(c); if (!m) return null; const all = m.split('+').map(qsh1Name); return all.length === 1 ? all[0] : `${all.slice(0, -1).join(', ')} and ${all[all.length - 1]}`; };
+// The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows).
+const QSH1_HEARD = { 'step.wet': ['wet'], 'step.soap': ['soap'], 'step.scrub': ['scrub'], 'step.rinse': ['rins'], 'step.dry': ['dry'], 'scrub.palms': ['palm'], 'scrub.backs': ['back'], 'scrub.between': ['between'], 'scrub.nails': ['nails'], 'left.palms': ['germs', 'palm'], 'left.backs': ['germs', 'back'], 'left.between': ['germs', 'between'], 'left.nails': ['germs', 'nails'],
+  'tooth.clean': ['tooth|teeth'], 'tooth.sugar': ['sugar'], 'tooth.germs': ['germs'], 'tooth.hole': ['hole'], 'dab.none': ['no toothpaste'], 'dab.pea': ['pea'], 'dab.long': ['stripe'], 'drink.cup': ['cup'], 'drink.bottle': ['bottle'], 'drink.fountain': ['fountain'], 'drink.juice': ['juice'], 'drink.soda': ['soda'], 'drink.lemonade': ['lemonade'],
+  'path.cough': ['cough'], 'path.face': ['eye'], 'path.air': ['sneeze'], 'path.talk': ['talk'], 'thing.pump': ['sanitizer'], 'thing.dentist': ['dentist'], 'thing.helper': ['grown-up', 'help'], 'do.elbow': ['elbow'], 'do.tissue': ['tissue'], 'do.trash': ['trash'], 'do.wash': ['wash'], 'do.home': ['home|sick'], 'do.cup': ['cup'] };
+export const qsh1Heard = (tok) => { const f = qsh1Read(tok); if (qsh1Has(QSH1_HEARD, tok)) return QSH1_HEARD[tok]; if (f.kind === 'count') return ['dot']; if (f.kind === 'ring') return ['ring']; if (f.kind === 'brush' || f.kind === 'food') return [f.t.split('.')[0], ...(f.kind === 'food' ? ['food'] : [])]; if (f.kind === 'path') return ['hand|opens|picks', f.t.split('.')[1]]; return [f.t]; };
+
+// The banks' shared parts: a picture tile's name, one question put together, and the choice of a few from a list.
+const qsh1T = (t) => `clean:${t}`;
+const qsh1Ask = (rng, o) => { const yn = o.yes !== undefined; const answer = yn ? (o.yes ? 'Yes' : 'No') : o.answer;
+  return { type: 'choice', story: o.story || null, prompt: o.prompt, choices: yn ? yesNo(rng) : shuffle(rng, [answer, ...o.wrong.map(([c]) => c)]), answer, aboutWords: [o.key], ...o.across, explain: o.explain, visual: o.show ? { kind: 'clean', show: o.show } : null, explainVisual: null,
+    whyNot: yn ? { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: `would mean ${o.why}` } } : Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] }; };
+const qsh1Some = (rng, list, n) => shuffle(rng, list).slice(0, n);
+
+// Washing hands. The five steps in order, what Oksana does in each, and what a wrong tile's step is called.
+export const QSH1_STEPS = [['wet', 'wets her hands', 'Wetting'], ['soap', 'puts on soap', 'Soap'], ['scrub', 'scrubs', 'Scrubbing'], ['rinse', 'rinses', 'Rinsing'], ['dry', 'dries her hands', 'Drying']];
+const qsh1Join = (l) => `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`;
+const qsh1Step = (i) => qsh1T(`step.${QSH1_STEPS[i][0]}`);
+// Which step comes right after that, right before that, first or last? And four steps told, with one missing, which is asked nearly half the time.
+function qsh1Order(rng) { const at = [0, 1, 2, 3, 4]; const W = QSH1_STEPS; const say = W.map((s) => s[2]);
+  if (rng() < 0.4) { const i = pick(rng, at); const told = at.filter((j) => j !== i);
+    return qsh1Ask(rng, { story: `Listen. Oksana ${qsh1Join(told.map((j) => W[j][1]))}.`, prompt: 'Which step is missing?', answer: qsh1Step(i), key: `qsh1 step ${i}`, explain: `${say[i]} is missing. The five steps are wet, soap, scrub, rinse and dry.`, wrong: qsh1Some(rng, told, 2).map((j) => [qsh1Step(j), say[j], `is not missing, since she ${W[j][1]}.`]) }); }
+  if (rng() < 0.25) { const last = rng() < 0.5; const i = last ? 4 : 0; return qsh1Ask(rng, { story: 'Oksana washes her hands.', prompt: `Which step comes ${last ? 'last' : 'first'}?`, answer: qsh1Step(i), key: `qsh1 step ${i}`, explain: last ? 'Drying comes last, when the soap and the germs are gone.' : 'Wetting comes first, so the soap can make bubbles.',
+    wrong: qsh1Some(rng, at.filter((j) => j !== i), 2).map((j) => [qsh1Step(j), say[j], last ? 'comes earlier, and another step comes after it.' : 'comes later, and another step comes before it.']) }); }
+  const after = rng() < 0.5; const s = after ? pick(rng, [0, 1, 2, 3]) : pick(rng, [1, 2, 3, 4]); const i = after ? s + 1 : s - 1;
+  return qsh1Ask(rng, { story: `Oksana ${W[s][1]}.`, prompt: `Which step comes right ${after ? 'after' : 'before'} that?`, show: `step.${W[s][0]}`, answer: qsh1Step(i), key: `qsh1 step ${i}`, explain: `${say[i]} comes right ${after ? 'after' : 'before'} she ${W[s][1]}.`,
+    wrong: qsh1Some(rng, at.filter((j) => j !== i && j !== s), 2).map((j) => [qsh1Step(j), say[j], after ? (j < s ? `comes before she ${W[s][1]}, not after.` : 'comes later, since another step goes in between.') : (j > s ? `comes after she ${W[s][1]}, not before.` : 'comes earlier, since another step goes in between.')]) }); }
+// Four places on a hand (the CDC's backs, between the fingers and under the nails, and the palms), what each scrub reaches, and how a story says it.
+export const QSH1_PLACES = { palms: ['the palms', 'the inside of the hand', 'her palms'], backs: ['the backs of the hands', 'the outside of the hand', 'the backs of her hands'], between: ['between the fingers', 'the sides of the fingers', 'between her fingers'], nails: ['under the nails', 'the tips of the fingers', 'under her nails'] };
+function qsh1Place(rng) { const all = Object.keys(QSH1_PLACES); const [p, a, b, c] = shuffle(rng, all); const P = QSH1_PLACES[p]; const r = rng(); const tile = (k) => qsh1T(`scrub.${k}`); const key = `qsh1 place ${p}`;
+  if (r < 0.3) return qsh1Ask(rng, { story: 'The pretend glass shows germs that are still there.', prompt: 'Which scrub gets these germs?', show: `left.${p}`, answer: tile(p), key, explain: `The germs are ${/^the/.test(P[0]) ? 'on ' : ''}${P[0]}, so she scrubs there.`, wrong: [a, b].map((k) => [tile(k), 'This scrub', `reaches ${QSH1_PLACES[k][1]}, and no germs show there.`]) });
+  if (r < 0.55) return qsh1Ask(rng, { prompt: `Which picture shows scrubbing ${P[0]}?`, answer: tile(p), key, explain: `This one reaches ${P[1]}.`, wrong: [a, b].map((k) => [tile(k), 'This picture', `shows a scrub that reaches ${QSH1_PLACES[k][1]}.`]) });
+  return qsh1Ask(rng, { story: `Listen. Oksana scrubs ${qsh1Join([a, b, c].map((k) => QSH1_PLACES[k][2]))}.`, prompt: 'Which place did she miss?', answer: tile(p), key, explain: `She missed ${/^the/.test(P[0]) ? P[2] : `the spots ${P[2]}`}, and germs can hide there.`, wrong: qsh1Some(rng, [a, b, c], 2).map((k) => [tile(k), 'This place', `is done, since she scrubbed ${QSH1_PLACES[k][2]}.`]) }); }
+// What each step is for, and what happens when a step is skipped: the words asked, the card, and why each other step offered does not fit.
+export const QSH1_JOBS = {
+  wet: { ask: 'Which step gets the hands ready for soap?', say: 'Wetting the hands gets them ready for soap.', not: { rinse: 'comes after the soap, not before it.', dry: 'comes at the very end.', scrub: 'needs the soap on already.' },
+    clue: 'Listen. The soap sits on her dry hands, and it makes no bubbles.', why: 'Her hands were never wet, so the soap makes no bubbles.', no: { soap: 'is done, since it sits on her hands.', dry: 'is no help, since her hands are dry already.' } },
+  soap: { ask: 'Which step helps lift the germs off the skin?', say: 'Soap helps lift the germs off the skin.', not: { wet: 'is only water, and many germs hold on.', dry: 'takes off the water at the end.' },
+    clue: 'Listen. She rubs her wet hands for a long time, and there are no bubbles at all.', why: 'No soap means no bubbles.', no: { wet: 'is done, since her hands are wet.', scrub: 'is done, since she rubs for a long time.' } },
+  scrub: { ask: 'Which step rubs the germs loose?', say: 'Scrubbing rubs the germs loose.', not: { wet: 'only puts water on the hands.', dry: 'comes when the germs are gone.', rinse: 'carries germs away after they are loose.' },
+    clue: 'Listen. She puts on soap, and she rinses it off right away. The germs never came loose.', why: 'Nothing rubbed the germs, so they never came loose.', no: { soap: 'is done, since she put it on.', rinse: 'is done, and it came too soon.' } },
+  rinse: { ask: 'Which step carries the germs down the drain?', say: 'The running water carries the soap and the germs down the drain.', not: { soap: 'helps lift the germs, and they are still on the hands.', scrub: 'rubs the germs loose, and they are still in the bubbles.', dry: 'comes when the water is turned off.' },
+    clue: 'Listen. Her hands are all dry now, but they feel slippery with soap.', why: 'The soap is still on, since no water washed it away.', no: { soap: 'is done, since her hands feel slippery with it.', dry: 'is done, since her hands are all dry.' } },
+  dry: { ask: 'Which step takes the water off?', say: 'Drying takes the water off with a clean towel.', not: { wet: 'puts water on the hands.', rinse: 'puts more water on the hands.', soap: 'puts soap on the hands.' },
+    clue: 'Listen. Her hands are clean, and no soap is left. They drip on the floor.', why: 'Her wet hands drip, since no towel took the water off.', no: { rinse: 'is done, since no soap is left.', scrub: 'is done, since her hands are clean.' } },
+};
+function qsh1Job(rng) { const s = pick(rng, Object.keys(QSH1_JOBS)); const J = QSH1_JOBS[s]; const clue = rng() < 0.5; const not = clue ? J.no : J.not; const name = (k) => QSH1_STEPS.find((x) => x[0] === k)[2];
+  return qsh1Ask(rng, { story: clue ? J.clue : null, prompt: clue ? 'Which step did she skip?' : J.ask, answer: qsh1T(`step.${s}`), key: `qsh1 step ${QSH1_STEPS.findIndex((x) => x[0] === s)}`, explain: clue ? `${name(s)}. ${J.why}` : J.say, wrong: qsh1Some(rng, Object.keys(not), 2).map((k) => [qsh1T(`step.${k}`), name(k), not[k]]) }); }
+// Counting to twenty while the soap works: one dot for each count in two frames of ten. Keep scrubbing, or rinse? And how many counts are left,
+// worked out as twenty less the dots.
+const QSH1_WHO = ['Oksana', 'Oksana\'s dad', 'Oksana\'s friend', 'Oksana\'s teacher'];
+function qsh1Count(rng) { const who = pick(rng, QSH1_WHO); const story = `${who} scrubs and counts to twenty. Each dot is one count.`;
+  if (rng() < 0.45) { const left = 1 + randInt(rng, 0, 4); const n = 20 - left; const others = qsh1Some(rng, [1, 2, 3, 4, 5].filter((x) => x !== left), 2);
+    return qsh1Ask(rng, { story, prompt: 'How many more counts are left?', show: `count.${n}`, answer: String(left), key: `qsh1 count ${n}`, explain: `${left === 1 ? 'One box is' : `${capFirst(NUMBER_NAMES[left])} boxes are`} empty, so ${NUMBER_NAMES[left]} more ${left === 1 ? 'count gets' : 'counts get'} to twenty.`, wrong: others.map((x) => [String(x), capFirst(NUMBER_NAMES[x]), x > left ? 'is too many, since not that many boxes are empty.' : 'is too few, since more boxes than that are empty.']) }); }
+  const done = rng() < 0.5; const n = done ? 20 : randInt(rng, 8, 19); const keep = 'Keep scrubbing'; const rinse = 'Rinse';
+  return qsh1Ask(rng, { story, prompt: 'What comes next?', show: `count.${n}`, answer: done ? rinse : keep, key: `qsh1 count ${n}`, explain: done ? 'Rinse. Every box has a dot, and that is twenty.' : 'Keep scrubbing. Some boxes are still empty, so it is not twenty yet.', wrong: [done ? [keep, keep, 'is for when boxes are empty, and every box has a dot.'] : [rinse, rinse, 'comes at twenty, and some boxes are still empty.']] }); }
+// Yes or no about washing, in pairs, seven of each: the story, the question, the picture, the answer, the card, and what the other answer would mean.
+export const QSH1_WASH_YESNO = [
+  ['Oksana\'s hands look clean.', 'Can they still have germs?', null, true, 'Germs are too small to see, so clean-looking hands can have them.', 'clean-looking hands have no germs, but germs are too small to see.'],
+  [null, 'Can we see germs with just our eyes?', null, false, 'Germs are too small to see with just our eyes.', 'we see germs on our hands, but they are much too small.'],
+  ['Oksana rubs her hands under the water, with no soap.', 'Is that as good as soap and water?', 'step.wet', false, 'Water alone leaves more germs behind, and soap helps lift them off.', 'soap does nothing, but soap helps lift the germs off.'],
+  ['Oksana rubs soap all over her hands.', 'Does the soap help lift the germs off?', 'step.soap', true, 'Soap helps lift germs off the skin, and water carries them away.', 'soap does nothing, but it helps lift germs off the skin.'],
+  ['Oksana scrubs for just one second.', 'Is that long enough?', 'step.scrub', false, 'One second is too short. She counts slowly to twenty.', 'one second is long enough, but soap needs more time than that.'],
+  ['Oksana scrubs and counts slowly all the way to twenty.', 'Is that long enough?', 'step.scrub', true, 'Counting slowly to twenty gives the soap time to work.', 'twenty is not long enough, but it gives the soap time to work.'],
+  ['Oksana blows her nose, and a snack comes next.', 'Does she wash her hands now?', null, true, 'She washes after she blows her nose, and before she eats too.', 'she goes on without a wash, but germs can ride to her snack.'],
+  ['Oksana washes and dries her hands, and then she sits down to eat.', 'Does she wash her hands again before she eats?', 'step.dry', false, 'Her hands are clean already, so she can eat.', 'her hands need a wash again, but she just washed them.'],
+  ['The class is on a walk, and there is no sink. Her teacher has hand sanitizer.', 'Can hand sanitizer help here?', 'thing.pump', true, 'With no soap and water near, a grown-up can give her hand sanitizer.', 'hand sanitizer is no help, but there is no sink near.'],
+  ['Oksana is next to a sink with soap, and she sees hand sanitizer too.', 'Is hand sanitizer the best choice here?', 'thing.pump', false, 'Soap and water work best, and she is next to a sink.', 'hand sanitizer beats a sink, but soap and water work best.'],
+  ['Oksana scrubs her palms and nothing else.', 'Did she get all the places?', 'scrub.palms', false, 'She missed the backs, between the fingers and under the nails.', 'she got all the places, but she only scrubbed her palms.'],
+  ['Oksana scrubs all four places on her hands.', 'Did she get under her nails?', null, true, 'Under the nails is one of the four places.', 'she missed her nails, but they are one of the four places.'],
+  ['Oksana pets a goat at the farm.', 'Does she wash her hands now?', null, true, 'We wash our hands after we touch an animal.', 'she goes on without a wash, but animals can have germs too.'],
+  ['Oksana dries her clean hands on a dirty towel.', 'Is that a good towel for her hands?', 'step.dry', false, 'A dirty towel can put germs back on her hands.', 'a dirty towel is good, but it can put germs back on.'],
+];
+// One row of a yes or no table asked, a Yes and a No equally often.
+const qsh1YesNoRow = (rng, rows, tag) => { const yes = rng() < 0.5; const [story, prompt, show, , say, why] = pick(rng, rows.filter((r) => r[3] === yes)); return qsh1Ask(rng, { story, prompt, show, yes, key: `qsh1 ${tag} ${prompt}`, explain: `${yes ? 'Yes' : 'No'}. ${say}`, why }); };
+
+// Brushing teeth. Three sides of a tooth, seen from beside it: the lips in front, the tongue behind, the top where we chew. A tooth may face either
+// way, so a child reads the lips and the tongue, never left or right. where is what each side is next to.
+export const QSH1_SIDES = { front: ['the front', 'by the lips', 'the fronts'], back: ['the back', 'by the tongue', 'the backs'], top: ['the top', 'where we chew', 'the tops'] };
+function qsh1Side(rng) { const [s, a, b] = shuffle(rng, Object.keys(QSH1_SIDES)); const o = pick(rng, ['l', 'r']); const S = QSH1_SIDES[s]; const tile = (k) => qsh1T(`brush.${k}.${o}`); const r = rng(); const key = `qsh1 side ${s}`;
+  if (r < 0.35) return qsh1Ask(rng, { story: 'Food is stuck on this tooth.', prompt: 'Which brush gets to it?', show: `food.${s}.${o}`, answer: tile(s), key, explain: `The food is on ${S[0]}, ${S[1]}.`, wrong: [a, b].map((k) => [tile(k), 'This brush', `is ${QSH1_SIDES[k][1]}, and no food is there.`]) });
+  if (r < 0.65) { const words = rng() < 0.5; return qsh1Ask(rng, { prompt: words ? `Which brush cleans the side ${S[1]}?` : `Which brush cleans ${S[0]} of the tooth?`, answer: tile(s), key, explain: `This brush is on ${S[0]}, ${S[1]}.`, wrong: [a, b].map((k) => [tile(k), 'This brush', `is ${QSH1_SIDES[k][1]}, so it cleans another side.`]) }); }
+  return qsh1Ask(rng, { story: `Listen. Manolo brushes ${QSH1_SIDES[a][2]} and ${QSH1_SIDES[b][2]} of his teeth.`, prompt: 'Which side did he miss?', answer: tile(s), key, explain: `He missed ${S[2]}, ${S[1]}.`, wrong: [a, b].map((k) => [tile(k), 'This side', `is done, since he brushed ${QSH1_SIDES[k][2]}.`]) }); }
+// Three brushes, and which one has the right dab, too much or none: each way to ask, its card, and why each other brush does not fit it.
+export const QSH1_DABS = {
+  pea: { asks: [[null, 'Which brush has the right dab?'], ['Manolo is five, and it is time to brush.', 'Which brush has the right dab?'], ['His mom puts on toothpaste as big as a pea.', 'Which brush is his?'], ['Manolo has enough fluoride on his brush, and not too much.', 'Which brush is his?']], say: 'A dab the size of a pea is just right.', not: { none: 'has no toothpaste, so it has no fluoride.', long: 'has a long stripe, and that is too much.' } },
+  long: { asks: [[null, 'Which brush has too much toothpaste?'], ['Manolo squeezed and squeezed the tube.', 'Which brush is his?'], ['Toothpaste is falling off one of the brushes.', 'Which brush has too much toothpaste?']], say: 'The long stripe is more than a child needs.', not: { none: 'has no toothpaste on it at all.', pea: 'has just a little dab on it.' } },
+  none: { asks: [[null, 'Which brush has no toothpaste yet?'], ['Manolo took a clean brush from the cup, and he did not open the tube.', 'Which brush is his?'], ['One brush is not ready, since it has no fluoride on it.', 'Which brush has no toothpaste yet?']], say: 'This brush still needs a dab of toothpaste.', not: { pea: 'has a little dab on it already.', long: 'has a long stripe on it already.' } },
+};
+function qsh1Dab(rng) { const d = pick(rng, Object.keys(QSH1_DABS)); const D = QSH1_DABS[d]; const [story, prompt] = pick(rng, D.asks);
+  return qsh1Ask(rng, { story, prompt, answer: qsh1T(`dab.${d}`), key: `qsh1 dab ${d}`, explain: D.say, wrong: Object.keys(D.not).map((k) => [qsh1T(`dab.${k}`), 'This brush', D.not[k]]) }); }
+// How a hole starts, one step at a time: sugar, then germs, then a hole, and a brush that stops it. Each row: the picture shown, the story, the
+// question, the tooth that comes next, its card, and why each other tooth does not. Every tooth is right in at least two rows.
+export const QSH1_DECAY = [
+  ['sugar', ['Manolo eats a cookie, and nobody brushes the sugar away.', 'Manolo drinks juice at bedtime, and he does not brush.', 'Manolo sips lemonade all day long, and he does not brush.'], 'What comes next?', 'germs', 'Germs come to eat the sugar.', { clean: 'needs a brush, and nobody brushed this one.', hole: 'comes much later, after a long time.' }],
+  ['sugar', ['Manolo eats a cookie, and then he brushes every side.', 'Manolo drinks juice, and then he brushes every side.', 'Manolo eats jam on toast, and then he brushes every side.'], 'What comes next?', 'clean', 'The brush takes the sugar away.', { germs: 'comes when the sugar stays, and he brushed it away.', hole: 'comes after a long time with no brushing.' }],
+  ['germs', ['The germs keep making acid, and nobody brushes for a long, long time.', 'Night after night, nobody brushes the germs away.', 'The acid wears the tooth away, a little at a time.'], 'What can come next?', 'hole', 'Acid wears the tooth away until there is a hole.', { clean: 'needs a brush, and nobody brushed this one.', sugar: 'came first, before the germs made acid.' }],
+  ['germs', ['Now Manolo brushes every side for two minutes.', 'It is night, and Manolo brushes with his mom.'], 'What comes next?', 'clean', 'Brushing sweeps the germs and the sugar away.', { hole: 'comes after a long time with no brushing.', sugar: 'was there before the germs, and he brushed it away.' }],
+  ['hole', ['This tooth has a cavity.', 'The dentist found this hole in a tooth.'], 'What came right before this?', 'germs', 'Germs made acid, and the acid made the hole.', { sugar: 'came earlier, and something ate it first.', clean: 'was there at the start, before the sugar.' }],
+  ['germs', ['Germs came to eat on this tooth.', 'Germs are eating here, and they make acid.'], 'What came right before this?', 'sugar', 'The sugar came first, and the germs came to eat it.', { hole: 'comes later, after a long time.', clean: 'was there at the start, before he ate anything sweet.' }],
+];
+function qsh1Decay(rng) { const [show, stories, prompt, t, say, not] = pick(rng, QSH1_DECAY); const name = { clean: 'The clean tooth', sugar: 'The tooth with sugar', germs: 'The tooth with germs', hole: 'The tooth with a hole' };
+  return qsh1Ask(rng, { story: pick(rng, stories), prompt, show: `tooth.${show}`, answer: qsh1T(`tooth.${t}`), key: `qsh1 tooth ${show} ${t}`, explain: say, wrong: Object.keys(not).map((k) => [qsh1T(`tooth.${k}`), name[k], not[k]]) }); }
+// Three waters and three sweet drinks: which one leaves sugar on teeth, and which leaves none.
+export const QSH1_DRINKS = { water: { cup: 'a cup of water', bottle: 'a bottle of water', fountain: 'water from a fountain' }, sweet: { juice: 'orange juice', soda: 'soda', lemonade: 'lemonade' } };
+const QSH1_DRINK_ASK = { water: [[null, 'Which drink leaves no sugar on his teeth?'], ['Manolo is thirsty between meals.', 'Which drink is best for his teeth?'], ['Manolo brushed his teeth for the night, and now he is thirsty.', 'Which drink leaves no sugar on his teeth?']], sweet: [[null, 'Which drink leaves sugar on his teeth?'], ['Manolo wants to know what germs like to eat.', 'Which drink leaves sugar on his teeth?']] };
+function qsh1Drink(rng) { const k = pick(rng, ['water', 'sweet']); const x = k === 'water' ? 'sweet' : 'water'; const d = pick(rng, Object.keys(QSH1_DRINKS[k])); const [story, prompt] = pick(rng, QSH1_DRINK_ASK[k]);
+  return qsh1Ask(rng, { story, prompt, answer: qsh1T(`drink.${d}`), key: `qsh1 drink ${d}`, explain: k === 'water' ? 'Water has no sugar in it.' : `${capFirst(QSH1_DRINKS.sweet[d])} has sugar in it, and germs eat sugar.`, wrong: qsh1Some(rng, Object.keys(QSH1_DRINKS[x]), 2).map((w) => [qsh1T(`drink.${w}`), capFirst(QSH1_DRINKS[x][w]), k === 'water' ? 'has sugar in it, and the sugar stays on his teeth.' : 'has no sugar in it.']) }); }
+// Yes or no about brushing: two rings that fill as two minutes pass (six in ten), worked out from the ring shown, and facts in pairs.
+export const QSH1_TEETH_YESNO = [
+  [null, 'Is a cavity a hole in a tooth?', 'tooth.hole', true, 'A cavity is a hole in a tooth.', 'a cavity is something else, but it is a hole in a tooth.'],
+  ['This tooth has a hole in it.', 'Can brushing fill the hole up again?', 'tooth.hole', false, 'Only a dentist can fix a hole in a tooth.', 'a brush can fill a hole, but only a dentist can.'],
+  ['Manolo spits out his toothpaste.', 'Does he rinse with water right away?', null, false, 'He waits, so the fluoride stays on his teeth.', 'he rinses with water, but that washes the fluoride off.'],
+  ['Manolo has toothpaste in his mouth, and he is done brushing.', 'Does he spit it out?', null, true, 'He spits the toothpaste out, and he does not swallow it.', 'he does not spit, but toothpaste is not for swallowing.'],
+  ['Manolo is five years old.', 'Does a grown-up help him brush?', 'thing.helper', true, 'A grown-up helps until a child is about eight.', 'nobody helps him brush, but the back teeth are hard to reach.'],
+  ['Manolo brushed this morning, and now it is bedtime.', 'Is he done brushing for today?', null, false, 'He brushes two times a day, and one time is left.', 'he is done for today, but he brushes two times a day.'],
+];
+const QSH1_RING_HAS = { 1: 'one ring is only half full', 2: 'only one ring is full', 3: 'one ring is not full yet', 4: 'both rings are full' };
+function qsh1TeethYesNo(rng) { if (rng() < 0.45) return qsh1YesNoRow(rng, QSH1_TEETH_YESNO, 'teeth'); const yes = rng() < 0.5; const keep = rng() < 0.5; const n = yes === keep ? pick(rng, [1, 2, 3]) : 4; const has = QSH1_RING_HAS[n];
+  return qsh1Ask(rng, { story: 'Manolo brushes for two minutes. Each ring is one minute.', prompt: keep ? 'Does he keep brushing?' : 'Is he all done brushing?', show: `ring.${n}`, yes, key: `qsh1 ring ${n}`, explain: `${yes ? 'Yes' : 'No'}. ${capFirst(has)}.`, why: `${keep === yes ? 'he is all done brushing' : 'he keeps brushing'}, but ${has}.` }); }
+
+// How germs travel. The path of one cough, four steps long, over four things two children both touch. The three pictures other than the one shown
+// are always the choices, so the next or the last step is told by its place on the path and by nothing else.
+export const QSH1_PATH = ['cough', 'his', 'hers', 'face'];
+const QSH1_ON = { knob: ['the doorknob', 'opens the door'], ball: ['the ball', 'picks up the ball'], marker: ['the marker', 'draws with the marker'], truck: ['the truck', 'rolls the truck'] };
+const QSH1_PATH_NAME = { cough: 'The cough', his: 'His hand', hers: 'Her hand', face: 'Rubbing her eye' };
+function qsh1Path(rng) { const on = pick(rng, Object.keys(QSH1_ON)); const tok = (i) => (i === 0 || i === 3 ? `path.${QSH1_PATH[i]}` : `path.${QSH1_PATH[i]}.${on}`); const after = rng() < 0.5; const s = after ? randInt(rng, 0, 2) : randInt(rng, 1, 3); const t = after ? s + 1 : s - 1;
+  const say = ['The path starts when he coughs into his hand.', `The germs go from his hand onto ${QSH1_ON[on][0]}.`, `The germs go from ${QSH1_ON[on][0]} onto her hand.`, 'The germs go from her hand into her eye.'][t];
+  return qsh1Ask(rng, { story: `Follow the germs from Yannick to ${QSH1_ON[on][0]} and on to Tilda.`, prompt: `What comes right ${after ? 'after' : 'before'} this?`, show: tok(s), answer: qsh1T(tok(t)), key: `qsh1 path ${on} ${t}`, explain: say,
+    wrong: [0, 1, 2, 3].filter((i) => i !== s && i !== t).map((i) => [qsh1T(tok(i)), QSH1_PATH_NAME[QSH1_PATH[i]], after ? (i < s ? 'comes before this picture, not after it.' : 'comes later, since the germs do not skip a step.') : (i > s ? 'comes after this picture, not before it.' : 'comes earlier, since the germs do not skip a step.')]) }); }
+// Which thing can have his germs now? Told three ways: one thing touched and two not; one touched before a wash and one after; and one that
+// Tilda touched after she opened the door he opened.
+export const QSH1_THINGS = ['ball', 'truck', 'book', 'marker', 'cup', 'block'];
+function qsh1Touch(rng) { const [a, b, c] = shuffle(rng, QSH1_THINGS); const T = (x) => `the ${x}`; const r = rng(); const flip = rng() < 0.5; const tile = (x) => qsh1T(`thing.${x}`); let story; let say; let why;
+  if (r < 0.4) { story = flip ? `Yannick coughs into his hand. He does not touch the ${b} or the ${c}. He picks up the ${a}.` : `Yannick coughs into his hand. He picks up the ${a}. He does not touch the ${b} or the ${c}.`; say = `The ${a}. The germs went from his hand onto it.`; why = { [b]: 'was not touched, so no germs went onto it.', [c]: 'was not touched, so no germs went onto it.' }; }
+  else if (r < 0.75) { story = flip ? `Yannick coughs into his hand and picks up the ${a}. Then he washes his hands with soap, and he picks up the ${b}. Nobody touches the ${c}.` : `Nobody touches the ${c}. Yannick coughs into his hand and picks up the ${a}. Then he washes his hands with soap, and he picks up the ${b}.`; say = `The ${a}. He picked it up before he washed the germs off.`; why = { [b]: 'came after the wash, when his hands were clean.', [c]: 'was not touched, so no germs went onto it.' }; }
+  else { story = flip ? `Yannick coughs into his hand and opens the door. Next Tilda opens the door, and she picks up the ${a}. Nobody touches the ${b} or the ${c}.` : `Nobody touches the ${b} or the ${c}. Yannick coughs into his hand and opens the door. Next Tilda opens the door, and she picks up the ${a}.`; say = `The ${a}. The germs went from the door to her hand, and then onto it.`; why = { [b]: 'was not touched, so no germs went onto it.', [c]: 'was not touched, so no germs went onto it.' }; }
+  return qsh1Ask(rng, { story: `Listen. ${story}`, prompt: 'Which one can have his germs now?', answer: tile(a), key: `qsh1 touch ${a}`, explain: say, wrong: [b, c].map((x) => [tile(x), capFirst(T(x)), why[x]]) }); }
+// Through the air, or by touch? Each way with its stories and its pictures, and asked in two ways.
+export const QSH1_WAYS = {
+  'Through the air': { rows: [['Yannick sneezes, and nothing covers his nose.', 'path.air'], ['Yannick coughs, and nothing covers his mouth.', 'path.air'], ['Yannick has a cold, and he talks close to Tilda\'s face.', 'path.talk'], ['Yannick has a cold, and he laughs close to Tilda\'s face.', 'path.talk']], say: 'Through the air. Tiny drops fly out, and Tilda can breathe them in.', why: 'means a hand carries the germs, and no hand does that here.' },
+  'By touch': { rows: [['Germs are on the doorknob, and Tilda opens the door.', 'path.hers.knob'], ['Germs are on the ball, and Tilda picks it up.', 'path.hers.ball'], ['Germs are on the marker, and Tilda draws with it.', 'path.hers.marker'], ['Germs are on Tilda\'s fingers, and she rubs her eye.', 'path.face']], say: 'By touch. Her hand carries the germs.', why: 'is for a cough, a sneeze or a talk, and nobody does that here.' },
+};
+function qsh1Way(rng) { const w = pick(rng, Object.keys(QSH1_WAYS)); const x = Object.keys(QSH1_WAYS).find((k) => k !== w); const [story, show] = pick(rng, QSH1_WAYS[w].rows);
+  return qsh1Ask(rng, { story, prompt: pick(rng, ['How do the germs travel here?', 'How do the germs get to Tilda?']), show, answer: w, key: `qsh1 way ${show}`, explain: QSH1_WAYS[w].say, wrong: [[x, x, QSH1_WAYS[w].why]] }); }
+// What stops the germs here? Six moments on the path, the one thing that stops them there, and why each other thing offered does not.
+export const QSH1_STOPS = {
+  elbow: { stories: ['Yannick feels fine, but dust makes a sneeze come. He has no tissue.', 'Yannick feels fine, but a cough is coming while he holds a book. He has no tissue.'], say: 'His elbow catches the germs, and an elbow does not open doors.', not: { trash: 'is for a used tissue, and he has no tissue.', cup: 'is for sharing a drink, and nobody is drinking here.', wash: 'comes after, and it cannot catch this one.', home: 'is for a fever, and he feels fine.' } },
+  tissue: { stories: ['Yannick feels fine, but dust makes a sneeze come. A box of tissues is right here.', 'Yannick feels fine, but dust tickles his nose. He reaches into the tissue box.'], say: 'The tissue catches the germs, and then it goes in the trash.', not: { cup: 'is for sharing a drink, and nobody is drinking here.', wash: 'comes after, and it cannot catch this one.', trash: 'is for a used one, and he did not sneeze yet.', home: 'is for a fever, and he feels fine.' } },
+  trash: { stories: ['Yannick blew his nose, and the used tissue is on the table.', 'Yannick sneezed into a tissue, and he is still holding it.'], say: 'The used tissue goes in the trash, so nobody touches it.', not: { elbow: 'catches a sneeze, and the sneeze is over.', cup: 'is for sharing a drink, and nobody is drinking here.' } },
+  wash: { stories: ['Yannick sneezed into his hands, and now it is snack time.', 'Yannick put his tissue in the trash, and germs are on his fingers.'], say: 'Soap and water wash the germs off his hands.', not: { elbow: 'catches a sneeze, and the sneeze is over.', cup: 'keeps mouths apart, and these germs are on his hands.', tissue: 'catches a sneeze, and the sneeze is over.' } },
+  home: { stories: ['Yannick wakes up with a fever and a bad cough, and it is a school day.', 'Yannick feels hot and sick this morning, before school.'], say: 'He rests at home, so his germs stay away from the class.', not: { trash: 'is for a used tissue, and one tissue does not fix a fever.', cup: 'helps with a drink, and his cough can still reach the class.' } },
+  cup: { stories: ['Yannick has a cold, and Tilda asks for a sip of his water.', 'Tilda is thirsty, and only Yannick\'s cup is on the table.'], say: 'With a cup of her own, she does not drink his germs.', not: { trash: 'is for a used tissue, and nobody has one here.', elbow: 'catches a sneeze, and nobody is sneezing here.', tissue: 'catches a sneeze, and nobody is sneezing here.' } },
+};
+const QSH1_STOP_NAME = { elbow: 'His elbow', tissue: 'A tissue', trash: 'The trash', wash: 'Washing', home: 'Staying home', cup: 'A cup for each' };
+function qsh1Stop(rng) { const s = pick(rng, Object.keys(QSH1_STOPS)); const S = QSH1_STOPS[s]; const i = randInt(rng, 0, 1);
+  return qsh1Ask(rng, { story: S.stories[i], prompt: 'What stops the germs here?', answer: qsh1T(`do.${s}`), key: `qsh1 stop ${s}`, explain: S.say, wrong: qsh1Some(rng, Object.keys(S.not), 2).map((k) => [qsh1T(`do.${k}`), QSH1_STOP_NAME[k], S.not[k]]) }); }
+// Yes or no: a cough into the hand, into the elbow, or into the hand and then a wash, before he picks a thing up; asked both ways round.
+function qsh1GermYesNo(rng) { const x = pick(rng, QSH1_THINGS); const yes = rng() < 0.5; const on = rng() < 0.5; const got = yes === on; const how = got ? 'hand' : pick(rng, ['elbow', 'wash']);
+  const story = { hand: `Yannick coughs into his hand. Then he picks up the ${x}.`, elbow: `Yannick coughs into his elbow. Then he picks up the ${x} with his hand.`, wash: `Yannick coughs into his hand, and he washes it with soap. Then he picks up the ${x}.` }[how]; const has = { hand: 'the germs were on his hand', elbow: 'the germs went on his sleeve', wash: 'he washed the germs off first' }[how];
+  return qsh1Ask(rng, { story, prompt: on ? `Did his germs get on the ${x}?` : `Did his germs stay off the ${x}?`, show: `thing.${x}`, yes, key: `qsh1 yesno ${how}`, explain: `${yes ? 'Yes' : 'No'}. ${capFirst(has)}.`, why: `${got ? 'his germs stayed off' : 'his germs got on'} the ${x}, but ${has}.` }); }
+Object.assign(GENERATORS, { 'hk-wash-order': qsh1Order, 'hk-wash-place': qsh1Place, 'hk-wash-job': qsh1Job, 'hk-wash-count': qsh1Count, 'hk-wash-yesno': (rng) => qsh1YesNoRow(rng, QSH1_WASH_YESNO, 'wash'),
+  'hk-teeth-side': qsh1Side, 'hk-teeth-dab': qsh1Dab, 'hk-teeth-hole': qsh1Decay, 'hk-teeth-drink': qsh1Drink, 'hk-teeth-yesno': qsh1TeethYesNo,
+  'hk-germ-path': qsh1Path, 'hk-germ-touch': qsh1Touch, 'hk-germ-way': qsh1Way, 'hk-germ-stop': qsh1Stop, 'hk-germ-yesno': qsh1GermYesNo });
+
 export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
   // Pass QQ: a group past ten by its parts, a full ten frame and 4 more, never by its number, which is what the question asks.
@@ -64865,6 +65092,8 @@ export function describeChoice(choice, q = null) {
   // A helper, a portion of food beside a hand, an emergency, a belt, a place to play, a thing that can cut or a medicine (pass QS, engineer H3),
   // said by qsh3Said: the school nurse, a portion of rice beside his fist, the helmet tipped back.
   const guardSaid = qsh3Said(raw); if (guardSaid) return guardSaid;
+  // The clean and healthy pictures (pass QS, engineer H1): a washing step, a place germs hide, a brush on a tooth or a germ's way, said by its name.
+  const cleanSaid = qsh1Said(raw); if (cleanSaid) return cleanSaid;
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;

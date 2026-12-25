@@ -4777,7 +4777,7 @@ export const CURRICULUM = [
     standards: [
       { framework: 'TEKS', code: 'K.2B', text: 'Identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth.', moduleIds: ['washing-hands', 'brushing-teeth'] },
       { framework: 'TEKS', code: 'K.2A', text: 'Name people who can provide health care guidance such as parents, family members, other trusted adults, teachers, and health care professionals.', moduleIds: ['health-helpers'] },   // earmark E4 part one (pass KO)
-      { framework: 'TEKS', code: 'K.2C', text: 'Discuss ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization.', moduleIds: ['washing-hands', 'health-helpers'] },   // immunization joined in pass KO
+      { framework: 'TEKS', code: 'K.2C', text: 'Discuss ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization.', moduleIds: ['washing-hands', 'how-germs-travel', 'health-helpers'] },   // immunization joined in pass KO; a cough and a touched thing in pass QS
       { framework: 'TEKS', code: 'K.2D', text: 'Identify head lice and biting insects that may cause illness and their proper removal and care.', moduleIds: ['health-helpers'] },
       { framework: 'TEKS', code: 'K.7B', text: 'Identify habits that help individuals stay healthy such as getting the proper amount of sleep and daily physical activity.', moduleIds: ['sleep-k'] },
       { framework: 'TEKS', code: 'K.6A', text: 'Demonstrate an understanding that the human body is composed mostly of water and explain the importance of drinking water daily.', moduleIds: ['my-plate'] },
@@ -4802,9 +4802,10 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.13A', text: 'Discuss the proper usage of medications.', moduleIds: ['medicines-and-harmful-things'] },
       { framework: 'TEKS', code: 'K.13B', text: 'Discuss the harmful effects of alcohol, tobacco, and drugs on physical health.', moduleIds: ['medicines-and-harmful-things'] },
       { framework: 'TEKS', code: 'K.14', text: 'Identify refusal skills and how to get help from a parent or another trusted adult in unsafe situations involving the use or misuse of alcohol, tobacco, and other drugs.', moduleIds: ['medicines-and-harmful-things'] },
-      { framework: 'CCSS', code: 'NHES 1.2.1', text: 'Identify that healthy behaviors impact personal health.', moduleIds: ['washing-hands', 'brushing-teeth', 'sleep-k'] },
-      // Pass QS (engineer H3): the third edition's own words (SHAPE America, 2024) for the seven lessons on staying safe and well; each line says in part where a child would have to demonstrate or explain it.
-      { framework: 'CCSS', code: 'NHES 1.2.3', text: 'Identify ways to prevent or reduce risks for illnesses and injuries.', moduleIds: ['health-helpers', 'portions-and-allergies', 'emergencies-and-helmets', 'safe-play-and-my-address', 'medicines-and-harmful-things'] },
+      // Pass QS: kindergarten Health in the third edition's own numbers and words (SHAPE America, 2024; earmark A4). Each lesson's own line says in
+      // part where a child would have to demonstrate, describe or explain it, which the app cannot hear or see.
+      { framework: 'CCSS', code: 'NHES 1.2.3', text: 'Identify ways to prevent or reduce risks for illnesses and injuries.', moduleIds: ['washing-hands', 'how-germs-travel', 'health-helpers', 'portions-and-allergies', 'emergencies-and-helmets', 'safe-play-and-my-address', 'medicines-and-harmful-things'] },
+      { framework: 'CCSS', code: 'NHES 1.2.4', text: 'Describe health-promoting behaviors.', moduleIds: ['brushing-teeth', 'sleep-k'] },
       { framework: 'CCSS', code: 'NHES 1.2.7', text: 'Explain when it is important to seek health care.', moduleIds: ['health-helpers'] },
       { framework: 'CCSS', code: 'NHES 3.2.1', text: 'Identify characteristics of trusted adults and other individuals who support health and well-being.', moduleIds: ['my-space-and-my-no'] },
       { framework: 'CCSS', code: 'NHES 3.2.2', text: 'Demonstrate when and how to seek help from others at home, at school, or in the community.', moduleIds: ['emergencies-and-helmets'] },
@@ -4812,8 +4813,8 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'NHES 4.2.3', text: 'Demonstrate communication skills and strategies to use if uncomfortable, unsafe, or harmed.', moduleIds: ['my-space-and-my-no', 'medicines-and-harmful-things'] },
       { framework: 'CCSS', code: 'NHES 4.2.4', text: 'Recognize ways to communicate and respect the boundaries of self and others.', moduleIds: ['my-space-and-my-no'] },
       { framework: 'CCSS', code: 'NHES 4.2.5', text: 'Demonstrate ways to show kindness and compassion.', moduleIds: ['about-bullying'] },
+      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Identify practices and behaviors that support health and well-being of self and others.', moduleIds: ['how-germs-travel', 'my-plate', 'portions-and-allergies'] },
       { framework: 'CCSS', code: 'NHES 8.2.2', text: 'Identify a variety of ways to support others in making health-promoting choices.', moduleIds: ['about-bullying'] },
-      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Identify practices and behaviors that support health and well-being of self and others.', moduleIds: ['my-plate', 'portions-and-allergies'] },
     ],
   },
   {

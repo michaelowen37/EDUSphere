@@ -16499,6 +16499,8 @@ export const COLOR_PAGES = {
   'find-the-plant-parts': ['D491', 'A tall tomato plant with round tomatoes, star-shaped flowers and big leaves in a garden bed, its roots spreading out in the soil below, a pumpkin on its long vine beside it and an apple tree with a thick trunk behind a picket fence, drawn as an outline to color'],
   'what-is-that-part-for': ['D492', 'A big elephant holding a leafy branch in its curled trunk, an owl gripping a tree limb with its feet, a crab with two open claws on a flat rock, and a frog at the edge of a pond with its long tongue out toward a small round fly, drawn as an outline to color'],
   'a-plant-diary': ['D493', 'Four big round flowerpots in a row on a striped windowsill, a tiny two-leaf seedling in the first, a short leafy bean plant in the second, a taller bean plant with open flowers in the third and a bean plant with long pods in the last, a sun outside the window, drawn as an outline to color'],
+  // How germs travel's coloring page (pass QS, engineer H1): the things in a classroom a germ can sit on, and what stops it.
+  'how-germs-travel': ['D494', 'A classroom table with a big box of tissues with one tissue standing up out of it, a fat marker and a cup beside it, a round trash can with stripes on the floor, a door with a big round doorknob, and a sink with a bottle of soap by the wall, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

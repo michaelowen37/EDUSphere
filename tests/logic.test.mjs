@@ -42421,6 +42421,34 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   const through = (src) => /const lettersDrawn = [^;]*?letterSpacing: 6 \* ch\.length, lineHeight: 0, verticalAlign: 'middle', pointerEvents: 'none' \}/.test(src);
   ok('the gap between two letters lets a tap through to the answer under it (pass QR; the old gap, planted, caught)', through(ui) && !through(ui.replace("verticalAlign: 'middle', pointerEvents: 'none' }", "verticalAlign: 'middle' }")));
 })(); }
+// Pass QT's screen read of kindergarten's civics, money, speaking and art lessons (reader SQ2): what a child sees must say what the voice
+// says, big enough to see on a phone. Each check also runs on the fault the read found, planted back, and must catch it.
+{ await (async () => { const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const mods = L.COURSES.filter((c) => ['civics-k', 'econ-k', 'business-k', 'speech-k', 'arts-k'].includes(c.id)).flatMap((c) => c.modules);
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+  // Every picture of somebody being paid draws three coins, so a line beside one that names a number of coins says three.
+  const paysWrong = (lines) => lines.filter(({ say, show }) => show && show.kind === 'money' && /(?:^|\+)paid\./.test(show.show || '') && [...say.matchAll(/pays \w+ (\w+) coins?/g)].some((m) => NUM[m[1]] !== 3)).map((x) => x.say);
+  const lines = mods.flatMap((m) => m.lesson.script || []);
+  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 34 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
+    && paysWrong([{ say: 'Isidro washes his aunt\'s car with her, and she pays him two coins.', show: { kind: 'money', show: 'paid.wash' } }]).length === 1, paysWrong(lines).join(' | '));
+  // Three things a child listened for stand in one row, so none of them waits under the fold.
+  const heard = ['spk-hear-detail', 'spk-which-step', 'spk-left-out', 'spk-on-topic']; const stacked = (qs) => qs.filter((q) => q.choices.length === 3 && q.choices.every((c) => /^(?:icon|swatch):/.test(c)) && !q.sideBySide).length;
+  const asked = heard.flatMap((g) => Array.from({ length: 60 }, (_, i) => L.GENERATORS[g](L.makeRng(i + 1))));
+  ok('SQ2: the things a child listened for stand in one row on every screen, and the same screens without the mark are caught', stacked(asked) === 0 && stacked(asked.map(({ sideBySide, ...q }) => q)) > 100, `${stacked(asked)} stacked`);
+  // The drawn answers of these courses take the narrow padding three pictures in a row need, or each is drawn a sixth smaller.
+  const roomy = (text) => ['atlas', 'serve', 'civic', 'hearth', 'money', 'stall', 'studio'].filter((k) => !new RegExp(`const snugTiles = [^\\n]*\\(\\?:[a-z|]*\\b${k}\\b`).test(text));
+  ok('SQ2: three drawn answers in a row take the narrow padding in all seven kinds of picture, and the list without them is caught', roomy(ui).length === 0 && roomy(ui.replace('|atlas|serve|civic|hearth|money|stall|studio):', '):')).length === 7, roomy(ui).join(' '));
+  // The orange of Spain is small on the map, so the star that marks it is smaller still and the color shows round it.
+  const star = (text) => Number((/qtcduiStar\(QTCD_ON\.sea\(at\)\[0\], QTCD_ON\.sea\(at\)\[1\], ([\d.]+)/.exec(text) || [])[1]);
+  ok('SQ2: the star on the ocean map leaves orange Spain showing round it', star(ui) > 3 && star(ui) <= 5 && star(ui.replace('QTCD_ON.sea(at)[1], 4.8', 'QTCD_ON.sea(at)[1], 7.5')) > 5, String(star(ui)));
+  // The birthday cake's candles are its age, never four candles beside a number.
+  ok('SQ2: a birthday cake\'s candles are the digits of its age', /f\.kind === 'age'\) return <g>\{plain\}\{\[\.\.\.String\(f\.n\)\]/.test(ui) && !/f\.kind === 'age'\) return <g>\{plain\}\{\[28, 43, 57, 72\]/.test(ui));
+  // Two prices stand over the coins that pay them, so a coin is wide enough to count on a phone.
+  ok('SQ2: two prices with the coins to pay them stand the prices over the coins', /const pay = !tile && toks\.length === 3/.test(ui) && L.GENERATORS['ek-both'] !== undefined && Array.from({ length: 40 }, (_, i) => L.GENERATORS['ek-both'](L.makeRng(i + 1))).every((q) => /^tag\.[a-z]+\.\d+\+tag\.[a-z]+\.\d+\+coins\.\d+$/.test(q.visual.show)));
+  // A piece on a tile is drawn at the scale of the board it goes on, so the one that matches looks the same size.
+  const boards = Array.from({ length: 40 }, (_, i) => L.GENERATORS['ak-make-balance'](L.makeRng(i + 1)));
+  ok('SQ2: the board to balance is drawn at its pieces\' own scale', boards.every((q) => q.visual.size === 136) && /qtsaBits\(f\.s, 50, 50, alone \? 1\.28 : 1, e\)/.test(ui));
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

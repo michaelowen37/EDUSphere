@@ -1913,7 +1913,7 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   // Since pass OD (engineer E2) Draw and write about a story's letter for a word's first sound beside a drawing (68), a letters bank
   // that prints the word with no voice, so its card says the whole question, as Write it by its sounds' first letter's does.
   'p4-daws-letter',
-  // Since pass QR (engineer L1) kindergarten's four letters banks asked by ear (with the lessons below, 100): the letter named in Letter names, the letters said with
+  // Since pass QR (engineer L1) kindergarten's four letters banks asked by ear (with the lessons below, 109): the letter named in Letter names, the letters said with
   // one skipped, and the small letter named in Big and small letters and in Small letters that look alike. Each card says the whole question.
   'r-tap-letter', 'r-skip-letter', 'bs-tap', 'bm-tap',
   // Since pass QR (engineer L2) kindergarten's Letter sounds: the letter for a sound, a word's missing letter, and the picture that ends
@@ -2012,7 +2012,7 @@ export const GROWN_UP_CARD_HIDES = new Map([
   ['rsm-left', cardNamesHeard], ['rsl-left', cardNamesHeard],
   // Vowel sounds' yes or no says the word alone, as A, E and I's does.
   ['vk-middle', cardWithoutLetter],
-  // Since pass QR (engineer L5) the eleven kinds of kindergarten's sounding out lessons that show letters: while the card says the word, the
+  // Since pass QR (engineer L5) the ten kinds of kindergarten's sounding out lessons that show letters: while the card says the word, the
   // names or the change, the letters hide, and after Ready the question prints beside them.
   ...['rd-blend', 'rd-end-sound', 'rd-is-it', 'qr5-four-read', 'qr5-four-missing', 'qr5-four-lost', 'qr5-four-yesno',
     'qr5-change-picture', 'qr5-change-letter', 'qr5-change-add'].map((g) => [g, (q) => String(q.story)]),
@@ -30910,12 +30910,6 @@ const LETTER_NOT = { A: 'has two slanted sides and a bar across the middle', B: 
 // M both come to points; B, C, D and S all curve.
 const LETTER_LOOK_ALIKE = { A: ['M'], B: ['D', 'S'], C: ['B', 'D', 'S'], D: ['B', 'C', 'S'], E: [], M: ['A'], S: ['B', 'C', 'D'] };
 Object.assign(GENERATORS, {
-  // ---------------------------------------------------------------------------------------------------------------
-  // Kindergarten science banks for earmark E1 (pass KK): sorting by properties (K.6), magnets (K.7), light and shadows
-  // (K.8A and K.8B), kinds of rocks (K.10A) and uses of rocks, soil and water (K.11). Each entry is [what is asked, the
-  // choices, the right one, the reason said after]; a setup line, when there is one, is the fifth item and the question
-  // names it with this. Every answer and every picture asked for is spoken in its lesson, which the checks prove.
-  // ---------------------------------------------------------------------------------------------------------------,,,,
   // Grade 1 science (pass KV, full standard): every explanation gives the reason, and the banks grew to seven or more
   // different questions per lesson, drawn from what the script says.
   's1-when-sun': (rng) => {
@@ -31413,7 +31407,7 @@ Object.assign(GENERATORS, {
   'sk-earth-uses': (rng) => {
     const [prompt, right, no, why, says] = pick(rng, QRS3_JOBS); const choices = shuffle(rng, [right, ...shuffle(rng, no).slice(0, 2)]).map(QRS3_EARTH_TILE); const answer = QRS3_EARTH_TILE(right);
     return { type: 'choice', story: null, prompt, choices, answer, sideBySide: true, aboutWords: [`job ${prompt}`], visual: null, explainVisual: null, explain: says, alsoRight: [],
-      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(QRS3_EARTH_OF(c)), why: why.replace(/^does /, QRS3_EARTH_OF(c) === 'rocks' ? 'do ' : 'does ').replace(/^is /, QRS3_EARTH_OF(c) === 'rocks' ? 'are ' : 'is ') })) };
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(QRS3_EARTH_OF(c)), why: why.replace(/^does /, QRS3_EARTH_OF(c) === 'rocks' ? 'do ' : 'does ').replace(/^is /, QRS3_EARTH_OF(c) === 'rocks' ? 'are ' : 'is ').replace(/\bits\b/, QRS3_EARTH_OF(c) === 'rocks' ? 'their' : 'its') })) };
   },
   // A made thing, and the word for what it is made from.
   'sk-made-from': (rng) => {
@@ -31491,7 +31485,7 @@ Object.assign(GENERATORS, {
     const ends = pick(rng, ['red-blue', 'blue-red', 'red-red', 'blue-blue']); const up = rng() < 0.5 ? 'up-' : ''; const turned = rng() < 0.5; const [a, b] = ends.split('-'); const pull = (a !== b) !== turned;
     const [together, apart, none] = ['Pull together', 'Push apart', 'Nothing at all']; const answer = pull ? together : apart; const choices = shuffle(rng, [together, apart, none]); const after = turned ? 'after the turn ' : '';
     return { type: 'choice', story: turned ? 'Look at these two magnets. Now one of them gets turned around.' : null, prompt: turned ? 'What will the magnets do?' : 'What will these two magnets do?', choices, answer, aboutWords: [`ends ${turned ? 'turned ' : ''}${up}${ends}`], visual: { kind: 'icon', name: `magnets~${up}${ends}` }, explainVisual: null,
-      explain: pull ? `${turned ? 'After the turn, a' : 'A'} red end is facing a blue end. Different ends pull together.` : `${turned ? 'After the turn, two' : 'Two'} ${a === b ? a : 'matching'} ends are facing each other. Ends that are the same push apart.`.replace(/two (?:red|blue) ends/, turned ? 'two matching ends' : '$&'),
+      explain: pull ? `${turned ? 'After the turn, a' : 'A'} red end is facing a blue end. Different ends pull together.` : `${turned ? 'After the turn, two' : 'Two'} ${a === b ? a : 'matching'} ends are facing each other. Ends that are the same push apart.`,
       whyNot: p3WhyNot(choices, answer, (c) => (c === together ? { name: 'Pulling', why: `is for two different ends, and ${after}these ends are the same.` } : c === apart ? { name: 'Pushing', why: `is for two ends that are the same, and ${after}these ends are different.` } : { name: c, why: 'does not fit, because two magnets this close always do something.' })), alsoRight: [] };
   },
   // A magnet at work: is it pulling or pushing? Asked of one picture, and asked among three.
@@ -49484,7 +49478,7 @@ const om5Frame = (pts, w, h) => { const xs = pts.map(([x]) => x); const ys = pts
 const om5Shift = (piece, [dx, dy]) => (piece.what === 'shadow' ? { ...piece, polys: piece.polys.map((poly) => poly.map(([x, y]) => [om5R(x - dx), om5R(y - dy)])) }
   : { ...piece, parts: piece.parts.map((p) => ({ ...p, pts: p.pts.map(([x, y]) => [om5R(x - dx), om5R(y - dy)]) })) });
 // A tile or a picture said as its lines say it (describeChoice, and a screen reader): the toy cat; the cat's shadow; the cat's big,
-// middle-sized or small shadow; the empty wall; the cat with its shadow on the left; the tree with its long shadow; the sun low in the sky.
+// middle-sized or small shadow; the empty wall; the cat with its shadow on the left; the tree with its long shadow on the right; the sun low in the sky, on the left.
 const OM5_SIZE_SAID = { near: 'big', mid: 'middle-sized', far: 'small' };
 export const om5Name = (t) => (om5Has(t) ? OM5_THINGS[t].name : t);
 export const om5Of = (c) => { const m = /^shade:([a-z.]+)$/.exec(String(c)); return m && om5Read(m[1]) ? m[1] : null; };
@@ -49494,8 +49488,8 @@ export const om5Said = (c) => { const tok = om5Of(c); if (!tok) return null; con
   if (s.kind === 'onwall') return !s.t ? 'the empty wall' : s.sized ? `the ${T}'s ${OM5_SIZE_SAID[s.d]} shadow` : `the ${T}'s shadow`;
   if (s.kind === 'wall') return `the flashlight ${s.on ? 'on' : 'off'}` + (s.t ? ` and the ${T}` : '');
   if (s.kind === 'lamp') return `the lamp ${s.on ? 'on' : 'off'} beside the ${T}`;
-  if (s.kind === 'cast') return s.how === 'lamp' ? `the ${T} with its shadow on the ${s.side}` : `the ${T} with its ${s.how === 'low' ? 'long' : 'short'} shadow`;
-  if (s.kind === 'sky') return `the sun ${s.el} in the sky`;
+  if (s.kind === 'cast') return s.how === 'lamp' ? `the ${T} with its shadow on the ${s.side}` : `the ${T} with its ${s.how === 'low' ? 'long' : 'short'} shadow on the ${s.side}`;
+  if (s.kind === 'sky') return `the sun ${s.el} in the sky, on the ${s.side}`;   // its side since pass QR: Light and shadows offers both sides on one screen
   return `the sun ${s.el} in the sky and the ${T} with its shadow`; };
 // The words a lesson line names a picture's things by (the scripts test's rule that a line names every picture it shows): each thing by its
 // own word (the teddy bear as bear), the light by its own (a flashlight, a lamp, the sun), and a shadow drawn alone as a shadow.
@@ -50584,8 +50578,6 @@ export const qrs1Test = (token) => { const s = qrs1Read(token); if (!s || s.k !=
   const at = ([x, y]) => om5P(X0 + x, y, z, o).map(om5R); const cast = ([x, y]) => om5P(X0 + g * x, g * y, 0, o).map(om5R);
   return { w: room.w, h: room.h, room: room.pieces, thing: QRS1_SHAPE[s.t].map(at), foot: [at([-9, 0]), at([9, 0]), at([6, 4]), at([-6, 4])], shadow: s.ask || s.shade === 'bright' ? null : QRS1_SHAPE[s.t].map(cast), ask: s.ask, shade: s.shade }; };
 export const qrs1Wall = (token) => { const s = qrs1Read(token); if (!s || s.k !== 'wall') return null; const k = 1.5; return { w: 110, h: 100, shape: s.shade === 'bright' ? null : QRS1_SHAPE[s.t].map(([x, y]) => [om5R(55 + k * x), om5R(86 - k * y)]), shade: s.shade }; };
-// A chart's days, for the banks and the tests: how many days of a kind of weather it shows.
-export const qrs1Count = (days, w) => days.filter((d) => d === w).length;
 // A picture said as its lines say it (describeChoice, and a screen reader).
 const QRS1_SHADE_SAID = { bright: 'the bright wall, with no dark shape on it', pale: 'the wall with a pale shadow', dark: 'the wall with a dark shadow' };
 const QRS1_WIND_SAID = { pinwheel: ['the pinwheel, still', 'the pinwheel, spinning'], windsock: ['the windsock, hanging down', 'the windsock, full and pointing to the side'], ribbon: ['the ribbon, hanging down', 'the ribbon, streaming to the side'], flag: ['the flag, hanging down', 'the flag, flying to the side'] };
@@ -52448,7 +52440,7 @@ const qrs2And = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join('
 // A picture said in words (describeChoice, and a screen reader), and the words a lesson line must say to show it.
 export const qrs2Said = (c) => { const tok = qrs2Of(c); if (!tok) return null; return qrs2And(qrs2Shown(tok).map((p) => (p.cells ? `${QRS2_LOOKS[p.who][0]}, with ${qrs2And(p.cells.slice(1).map((x) => (x === 'gap' ? 'an empty space' : QRS2_LOOKS[x][0].split(',')[0])))}` : QRS2_LOOKS[p.t][0]))); };
 export const qrs2Heard = (t) => (qrs2Has(QRS2_LOOKS, t) ? QRS2_LOOKS[t][1] : null);
-export const qrs2Nouns = (v) => (qrs2Shown(v && v.show) || []).flatMap((p) => (p.cells ? p.cells.filter((x) => x !== 'gap').map((x) => (x === 'need.soil' ? 'need.soil' : x)) : [p.t]));
+export const qrs2Nouns = (v) => (qrs2Shown(v && v.show) || []).flatMap((p) => (p.cells ? p.cells.filter((x) => x !== 'gap') : [p.t]));
 
 const qrs2T = (t) => `nature:${t}`;
 // One question. o.wrong lists each wrong choice with the words that say why; a yes or no says why of its other button. about is the echo
@@ -52546,8 +52538,8 @@ export const QRS2_MORE = {
 function qrs2More(rng) { const how = pick(rng, Object.keys(QRS2_MORE)); const [need, prompt, stories, say, why] = QRS2_MORE[how]; const story = pick(rng, stories);
   return qrs2Ask(rng, { story: story ? `Listen. ${story}` : null, prompt, show: `plant.${how}`, answer: qrs2T(`need.${need}`), about: [`plant ${how}`, `more ${need}`], explain: `${QRS2_JOB[need][0]}. ${say}`, wrong: Object.entries(why).map(([t, w]) => [qrs2T(`need.${t}`), QRS2_JOB[t][0], w]) }); }
 // Which need is missing? A chart of five needs with one square empty, for a little plant, a sunflower and a tree.
-function qrs2Missing(rng) { const who = pick(rng, ['plant', 'sunflower', 'tree']); const gone = pick(rng, QRS2_FIVE[who]); const n = who === 'plant' ? 'plant' : who;
-  return qrs2Ask(rng, { prompt: `Which need of the ${n} is missing?`, show: `five.${who}.${gone}`, answer: qrs2T(`need.${gone}`), about: [`missing ${gone}`], explain: `${QRS2_JOB[gone][0]}. The other four needs are here, and the ${n} needs all five.`, wrong: shuffle(rng, QRS2_FIVE[who].filter((x) => x !== gone)).slice(0, 2).map((x) => [qrs2T(`need.${x}`), QRS2_JOB[x][0], 'has a picture in the chart, so it is not missing.']) }); }
+function qrs2Missing(rng) { const who = pick(rng, ['plant', 'sunflower', 'tree']); const gone = pick(rng, QRS2_FIVE[who]); 
+  return qrs2Ask(rng, { prompt: `Which need of the ${who} is missing?`, show: `five.${who}.${gone}`, answer: qrs2T(`need.${gone}`), about: [`missing ${gone}`], explain: `${QRS2_JOB[gone][0]}. The other four needs are here, and the ${who} needs all five.`, wrong: shuffle(rng, QRS2_FIVE[who].filter((x) => x !== gone)).slice(0, 2).map((x) => [qrs2T(`need.${x}`), QRS2_JOB[x][0], 'has a picture in the chart, so it is not missing.']) }); }
 // What each need does. A row is the question, the need, the explanation, and the wrong needs that could not be right too: a plant uses
 // air and water to make its food as well, so neither is offered beside the sunlight there.
 export const QRS2_DOES = [
@@ -59279,7 +59271,7 @@ Object.assign(GENERATORS, {
   'rr-odd-rhyme': (rng) => {
     const fam = pick(rng, QR4_RHYMES.filter((f) => f.length === 3)); const close = [...new Set(fam.flatMap(qr4Close))]; const odd = pick(rng, rng() < 0.6 ? close : QR4_RHYMES.filter((f) => f !== fam).flat()); const four = shuffle(rng, [...fam, odd]);
     return { type: 'choice', story: `Listen. ${qr4Said(four)}`, printedStory: 'Listen to the four words.', prompt: 'Which one does not rhyme with the others?', choices: four.map(qr4Pic), answer: qr4Pic(odd), aboutWords: [qr4Key(fam)],
-      explain: `${capFirst(fam[0][0])}, ${fam[1][0]} and ${fam[2][0]} all rhyme. ${capFirst(odd[0])} does not sound like them at the end.`, visual: null, explainVisual: qr4Pic1(odd),
+      explain: `${capFirst(fam[0][0])}, ${fam[1][0]} and ${fam[2][0]} all rhyme. ${capFirst(odd[0])} ${QR4_ENDS[odd[0]][1] === QR4_ENDS[fam[0][0]][1] ? 'has only the very last sound the same, and a rhyme needs more than that.' : 'does not sound like them at the end.'}`, visual: null, explainVisual: qr4Pic1(odd),
       whyNot: Object.fromEntries(fam.map((x) => [qr4Pic(x), { name: capFirst(x[0]), why: 'rhymes with two of the others. Say all four out loud, and listen to the ends.' }])), alsoRight: [] };
   },
   // A line with its last word left off, and the word that makes it rhyme, beside one that makes just as much sense.
@@ -59546,11 +59538,9 @@ Object.assign(GENERATORS, {
 
 // ---------- Pass QR, engineer L8 (qr8): Words we know by sight, Spell a word and A picture dictionary (kindergarten's Letters) ----------
 // What the three lessons share. A letter's sound is written the way a voice can say it: a consonant as its sound, a vowel by the word it
-// starts (the umbrella sound). QR8_FAR keeps apart, as wrong letters, letters that sound close or that a child turns around.
+// starts (the umbrella sound). qr5Clear, above, keeps apart, as wrong letters, letters that sound close or that a child turns around.
 const QR8_SOUND = { a: 'the apple sound', e: 'the elephant sound', i: 'the igloo sound', o: 'the octopus sound', u: 'the umbrella sound', b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', k: 'cuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', z: 'zzz' };
 const QR8_VOWEL = /[aeiou]/;
-const QR8_CLOSE = ['bdp', 'td', 'cgk', 'fv', 'mn', 'sz', 'lr', 'rw'];
-const qr8Far = (a, b) => a !== b && !QR8_CLOSE.some((g) => g.includes(a) && g.includes(b));
 const qr8Print = (t) => `print:${t}`;
 // The things drawn as sign-in animals; every other drawn word is an icon.
 const QR8_PICS = new Set(['bee', 'cat', 'duck', 'fox', 'frog', 'owl', 'turtle', 'whale']);
@@ -59666,7 +59656,7 @@ Object.assign(GENERATORS, {
   // A word half written: the next letter among one that is written, one that comes later and one the word has no sound for, two of the three.
   'qr8-spell-next': (rng) => {
     const w = pick(rng, ['up', 'us', ...Object.keys(QR8_ORDERS)]); const at = randInt(rng, 1, w.length - 1); const x = w[at]; const done = w.slice(0, at).split('');
-    const later = w.slice(at + 1).split('').filter((c) => qr8Far(c, x)); const back = done.filter((c) => qr8Far(c, x)); const none = 'abcdefghilmnoprstu'.split('').filter((c) => !w.split('').some((y) => QR8_SOUND[y] === QR8_SOUND[c]) && qr8Far(c, x) && QR8_VOWEL.test(c) === QR8_VOWEL.test(x));
+    const later = w.slice(at + 1).split('').filter((c) => qr5Clear(c, x)); const back = done.filter((c) => qr5Clear(c, x)); const none = 'abcdefghilmnoprstu'.split('').filter((c) => !w.split('').some((y) => QR8_SOUND[y] === QR8_SOUND[c]) && qr5Clear(c, x) && QR8_VOWEL.test(c) === QR8_VOWEL.test(x));
     const pool = shuffle(rng, [later.length ? pick(rng, later) : null, back.length ? pick(rng, back) : null, pick(rng, none)].filter(Boolean)); const wrong = pool.slice(0, 2); while (wrong.length < 2) wrong.push(pick(rng, none.filter((c) => !wrong.includes(c))));
     const why = (o) => { const say = (said) => (done.includes(o) ? `says ${QR8_SOUND[o]}, and Magnus wrote that letter already.` : w.includes(o) ? `says ${QR8_SOUND[o]}, and that sound comes later in ${said}.` : `says ${QR8_SOUND[o]}, and ${said} does not have that sound.`); return { name: `The letter ${o}`, why: say(w), printedWhy: say('the word') }; };
     // The three letters never spell the word, or another the question says, on the buttons.
@@ -61017,12 +61007,6 @@ const RHYME_FAMILIES = [
   ['pig', 'wig', 'dig', 'big'], ['hen', 'pen', 'ten', 'men'], ['cup', 'pup', 'up'],
   ['bed', 'red', 'fed'], ['top', 'hop', 'mop', 'pop'],
 ];
-function otherLetters(rng, howMany, exclude) {
-  const out = [];
-  let guard = 0;
-  while (out.length < howMany && guard++ < 100) { const L = ALPHABET[randInt(rng, 0, 25)]; if (L !== exclude && !out.includes(L)) out.push(L); }
-  return out;
-}
 // Kindergarten's Beginning sounds and Ending sounds (pass QR, engineer L3; qr3). In plain terms: every question here is heard. The voice
 // says the words and each picture's name in the buttons' order, since the name a child gives a picture decides its first and last sound
 // (a rabbit called a bunny starts with buh), and the screen prints none of those words while the voice can speak. A picture stays quiet
@@ -64387,7 +64371,6 @@ Object.assign(LOOK_NAMES, QRS3_SORT_NAMES, QRS3_ROCK_NAMES, QRS3_EARTH_NAMES, QR
 // the note's tile and in the printed question, a third of p4-print-which, so a child who matched letter shapes needed no print read).
 // On an answer tile these drawings draw at a drawing's size (choiceFace in src/ui.jsx), so their words read at a phone's size too.
 export const DRAWN_WORDS = { word: ['cat'], 'sign~stop': ['STOP'], 'milk~carton': ['MILK'], 'cubby~name': ['Sam'], 'door~open': ['OPEN'], 'box~crayons': ['CRAYONS'], 'note~love': ['I love', 'you'], 'note~dogs': ['I like', 'dogs'] };
-// Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 // ---- Five new science lessons (pass QR, engineer S4): Test a push, Make some shade, The right place to live, Who changed this place? and
 // Get ready for the weather. In plain terms: each teaches a kindergarten standard no lesson taught. Every picture they show is a token of
 // one kind, world, read here (qrs4Read) and drawn by QRS4World in src/ui.jsx: stop.ball.4 is the ball that stopped at the fourth mark,
@@ -64493,7 +64476,6 @@ function qrs4PushWay(rng) { const t = qrs4Weighed(rng, ['ball', 'box', 'truck'],
 // more thing some of the time, and some of the time only a different thing, so the count of changes alone never tells.
 const QRS4_WONDER = { push: 'Osei wonders if a harder push makes a thing go farther.', on: 'Osei wonders if a rug slows a thing down.' }; const QRS4_CHANGES = { push: 'push', on: 'floor', thing: 'thing he pushes' };
 const qrs4Code = (x) => `${x.push === 'hard' ? 'h' : 'g'}${Object.keys(QRS4_THING).find((k) => QRS4_THING[k] === x.thing)}${x.on === 'rug' ? 'r' : 'f'}`;
-export const qrs4Changed = (f) => ['push', 'thing', 'on'].filter((k) => f.a[k] !== f.b[k]);
 function qrs4PushFair(rng) { const want = pick(rng, ['push', 'on', 'thing']); const things = shuffle(rng, Object.values(QRS4_THING)); const base = { push: pick(rng, ['hard', 'gentle']), thing: things[0], on: pick(rng, ['floor', 'rug']) };
   const swap = { push: base.push === 'hard' ? 'gentle' : 'hard', thing: things[1], on: base.on === 'floor' ? 'rug' : 'floor' }; const extra = pick(rng, ['push', 'on', 'thing'].filter((k) => k !== want)); const both = rng() < 0.4;
   const pair = (b) => { const two = rng() < 0.5 ? [base, b] : [b, base]; return qrs4T(`fair.${two.map(qrs4Code).join('.')}`); };
@@ -64510,7 +64492,6 @@ function qrs4PushWorked(rng) { const b = pick(rng, Object.keys(QRS4_PLANS)); con
     why: first ? `would mean the plan ${yes ? 'did not work' : 'worked'}, but ${did}.` : `would mean the plan ${yes ? 'worked' : 'did not work'}, but ${did}.` }); }
 // What push should he try next? The ball should stop in the blue circle, and it stopped too soon, too far, or on the wrong side.
 const QRS4_PUSHES = ['A harder push', 'A gentler push', 'A push the other way'];
-export const qrs4NextPush = (f) => (f.circle[0] !== f.ball[0] ? QRS4_PUSHES[2] : Number(f.ball[1]) < Number(f.circle[1]) ? QRS4_PUSHES[0] : QRS4_PUSHES[1]);
 function qrs4PushNext(rng) { const want = pick(rng, QRS4_PUSHES); const s = pick(rng, ['l', 'r']); const [near, far] = pick(rng, [[1, 2], [1, 3], [2, 3]]); const c = want === QRS4_PUSHES[0] ? [s + far, s + near] : want === QRS4_PUSHES[1] ? [s + near, s + far] : (() => { const n = randInt(rng, 1, 3); return [s + n, QRS4_FLIP[s] + n]; })();
   const why = { [QRS4_PUSHES[0]]: { [QRS4_PUSHES[1]]: 'would send the ball even farther, and it went past the circle already.', [QRS4_PUSHES[2]]: 'would send the ball farther from the circle.' }, [QRS4_PUSHES[1]]: { [QRS4_PUSHES[0]]: 'would stop the ball even sooner, and it is not at the circle yet.', [QRS4_PUSHES[2]]: 'would still send the ball away from the circle.' }, [QRS4_PUSHES[2]]: { [QRS4_PUSHES[0]]: 'would send the ball across the line, and the circle is not there.', [QRS4_PUSHES[1]]: 'would send the ball across the line, and the circle is not there.' } };
   return qrs4Ask(rng, { story: 'Osei wants the ball to stop in the blue circle.', prompt: 'What push should he try next?', show: `aim.${c.join('.')}`, answer: want, key: `qrs4 next ${want}`, explain: { [QRS4_PUSHES[0]]: 'A harder push. The ball stopped too soon, and a harder push sends it farther.', [QRS4_PUSHES[1]]: 'A gentler push. The ball went too far, and a gentler push stops it sooner.', [QRS4_PUSHES[2]]: 'A push the other way. The circle is on the other side of the line.' }[want],
@@ -64529,7 +64510,6 @@ function qrs4ShadeWhere(rng) { const sun = pick(rng, ['l', 'o', 'r']); const t =
   return qrs4Ask(rng, { story: 'Look where the sun is.', prompt: `Which board makes shade for ${x}?`, show: `sunny.${sun}.${t}`, answer: qrs4T(`board.${sun}.${t}`), key: `qrs4 where ${sun} ${t}`, explain: sun === 'o' ? `The sun is high, so the board goes over ${x}, between it and the sun.` : `The sun is low, so the board stands on the sun's side, between it and ${x}.`,
     wrong: ['l', 'o', 'r'].filter((p) => p !== sun).map((p) => [qrs4T(`board.${p}.${t}`), 'This board', p === 'o' ? `is up over ${x}, but this sun shines in from the side.` : sun === 'o' ? `stands beside ${x}, but this sun shines down from above.` : `is on the side away from the sun, so the sun still shines on ${x}.`]) }); }
 // Which roof worked best? The same ice under each roof for the same time, so the ice that is left tells how much sun came through.
-const QRS4_ICE = { big: 3, mid: 2, small: 1 };
 function qrs4ShadeIce(rng) { const best = rng() < 0.5; const [a, b, c] = shuffle(rng, ['red', 'blue', 'yellow']); const tok = (k, s) => `left.${k}.${s}`; const story = 'Nalani put the same ice under each roof, and she waited.';
   const row = pick(rng, [['big', 'mid', 'small'], ['big', 'mid'], ['mid', 'small']]); const [top, ...rest] = best ? row : [...row].reverse();
   if (rng() < 0.5) return qrs4Ask(rng, { story, prompt: best ? 'Which roof made the best shade?' : 'Which roof let the most light through?', answer: qrs4T(tok(a, top)), key: `qrs4 ice ${best} ${a}`, explain: best ? 'It has the most ice left, so it kept the most sun out.' : 'It has the least ice left, so the most light came through.',
@@ -64645,6 +64625,7 @@ Object.assign(GENERATORS, {
   'sk-cast-read': (rng) => qrs4CastRead(rng), 'sk-cast-pack': (rng) => qrs4CastPack(rng), 'sk-cast-act': (rng) => qrs4CastAct(rng), 'sk-cast-ask': (rng) => qrs4CastAsk(rng), 'sk-cast-safe': (rng) => qrs4CastSafe(rng),
 });
 
+// Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
   // Pass QQ: a group past ten by its parts, a full ten frame and 4 more, never by its number, which is what the question asks.
@@ -64689,7 +64670,7 @@ export function describeChoice(choice, q = null) {
   // the beach ball, the block, the present, the drum, the can, the party hat, the play cone.
   const realSaid = om4Said(raw); if (realSaid) return realSaid;
   // A toy, a shadow, a wall or a scene of light and shadows (pass OM, engineer E5: Shadow play and Where shadows fall), said as its lines say it
-  // (om5Said): the toy cat, the cat's shadow, the cat's big shadow, the empty wall, the cat with its shadow on the left, the tree with its long shadow.
+  // (om5Said): the toy cat, the cat's shadow, the cat's big shadow, the empty wall, the cat with its shadow on the left, the tree with its long shadow on the right.
   const shadeSaid = om5Said(raw); if (shadeSaid) return shadeSaid;
   // The sun, the moon, a cloud, the stars, or a day or night sky (pass OM, engineer E6: Look up at the sky and Sun, moon, clouds and stars),
   // said as its lines say it (om6Said): the sun, the round moon, the moon, a thin curve, the night sky, dark, with the stars.

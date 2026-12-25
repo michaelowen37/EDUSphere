@@ -333,7 +333,7 @@ for (const mod of L.MODULES) {
       // A highlight lights the same part of every word (the at in cat and hat), or, since pass MC, one letter among single letters
       // when the line names it (This is the letter H, over A and H), so the voice and the gold letter point at the same shape.
       const oneLetter = words.every((w) => w.length === 1) && words.filter((w) => w === show.highlight).length === 1 && new RegExp(`\\bletter ${show.highlight}\\b`).test(line.say);
-      if (show.highlight && show.highlight !== 'first' && !oneLetter && !words.every((w) => w.toLowerCase().includes(show.highlight.toLowerCase()))) mismatches.push(`${mod.id}: highlight "${show.highlight}" is not in every word of "${show.text}"`);
+      if (show.highlight && !['first', 'last'].includes(show.highlight) && !oneLetter && !words.every((w) => w.toLowerCase().includes(show.highlight.toLowerCase()))) mismatches.push(`${mod.id}: highlight "${show.highlight}" is not in every word of "${show.text}"`);
     }
     if (show.kind === 'trace') {
       const t = show.text; const def = L.TRACE_LETTERS[t];

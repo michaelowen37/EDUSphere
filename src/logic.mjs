@@ -5141,7 +5141,7 @@ function LETTER_MODULES() { return [
         { say: 'Five letters are called vowels, and you will find one in the middle of most small words. They are the letters A, E, I, O and U.', show: { kind: 'letters', text: 'A E I O U' } },
         { say: 'The letter A says the sound at the start of apple. Hear it in the middle of cat, hat and map.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'a' }, b: { kind: 'icon', name: 'apple' } }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'map' }] } } },
         { say: 'The letter E says the sound at the start of elephant. Hear it in the middle of bed, net and nest.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'e' }, b: { kind: 'icon', name: 'elephant' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'net' }, { kind: 'icon', name: 'nest' }] } } },
-        { say: 'The letter I says the sound at the start of igloo. Hear it in the middle of pig, fish and hill.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'i' }, b: { kind: 'icon', name: 'igloo' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'pic', name: 'fish' }, { kind: 'icon', name: 'hill' }] } } },
+        { say: 'The letter I says the sound at the start of igloo. Hear it in the middle of pig, fish and hill.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'i' }, b: { kind: 'icon', name: 'igloo' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'pic', name: 'fish' }, { kind: 'icon', name: 'hill~plain' }] } } },
         { say: 'The letter O says the sound at the start of octopus. Hear it in the middle of box, fox and sock.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'o' }, b: { kind: 'icon', name: 'octopus' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'box' }, { kind: 'pic', name: 'fox' }, { kind: 'icon', name: 'sock' }] } } },
         { say: 'The letter U says the sound at the start of umbrella. Hear it in the middle of sun, cup and duck.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'letters', text: 'u' }, b: { kind: 'icon', name: 'umbrella' } }, b: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'cup' }, { kind: 'pic', name: 'duck' }] } } },
         { say: 'Watch the middle. Hat. Hot. Hut. Change the vowel, and you change the word!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'hat' }, b: { kind: 'print', text: 'hat  hot  hut' } } },
@@ -5219,8 +5219,8 @@ function LETTER_MODULES() { return [
         { say: 'Does net end with nnn? No. Nnn is at the start of net, and tuh is at the end.', show: { kind: 'icon', name: 'net' } },
         { say: 'Two words can sound different in the middle and still end the same way. Listen. Cup. Which one ends the same way as cup? Map, cat, or bird? Cat only starts like cup. Map does it, because map ends with puh, just like cup.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cup' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'map' }, { kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'bird' }] } } },
         { say: 'Now listen to three. Boat, hat, book. Two end the same way. Which one ends differently? Book does. It starts like boat, but it ends with cuh, and boat and hat end with tuh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'book' }] } },
-        { say: 'Your turn. Listen. Bird, hill, cloud. Two end the same way. Which one ends differently?', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'hill' }, { kind: 'icon', name: 'cloud' }] }, voices: [['Which one ends differently?', 'ask', 'turn']] },
-        { say: 'It is the hill. Hill ends with lll, and bird and cloud end with duh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'cloud' }, { kind: 'icon', name: 'hill' }] } },
+        { say: 'Your turn. Listen. Bird, hill, cloud. Two end the same way. Which one ends differently?', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'hill~plain' }, { kind: 'icon', name: 'cloud' }] }, voices: [['Which one ends differently?', 'ask', 'turn']] },
+        { say: 'It is the hill. Hill ends with lll, and bird and cloud end with duh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'cloud' }, { kind: 'icon', name: 'hill~plain' }] } },
         { say: 'The first sound starts a word, and the last sound ends it. Say sock slowly, and hear sss at the start and cuh at the end.', show: { kind: 'icon', name: 'sock' } },
         { say: 'Now play with a grown-up. Take turns saying a word slowly, like moon, soap or house, and tell its very last sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'soap' }, { kind: 'icon', name: 'house' }] } },
       ],
@@ -60810,8 +60810,8 @@ const qr2ByLetter = (a, b) => qr2Clear(QR2_SAYS[a], QR2_SAYS[b]);
 const qr2Others = (rng, x, pool, n) => pick(rng, qr2Sets(x, pool, n + 1, qr2ByLetter)).slice(1);
 // A word's picture, as an answer and as a drawing. The animals the app paints as pics, everything else an icon.
 const QR2_PICS = ['cat', 'fish', 'duck', 'fox', 'turtle', 'rabbit'];
-const qr2Tok = (w) => (QR2_PICS.includes(w) ? 'pic:' : 'icon:') + w;
-const qr2Show = (w) => ({ kind: QR2_PICS.includes(w) ? 'pic' : 'icon', name: w });
+const qr2Tok = (w) => (QR2_PICS.includes(w) ? 'pic:' : 'icon:') + (w === 'hill' ? 'hill~plain' : w);
+const qr2Show = (w) => ({ kind: QR2_PICS.includes(w) ? 'pic' : 'icon', name: w === 'hill' ? 'hill~plain' : w });   // the hill alone: the older drawing has a ball, a tree and a house on it
 const qr2Big = (x) => x.toUpperCase();
 // Every word a list holds, with its letter; and one of them drawn letter first, so a letter with more words is asked about no more often.
 const qr2Rows = (words) => Object.entries(words).flatMap(([x, ws]) => ws.map((w) => [x, w]));
@@ -61033,8 +61033,8 @@ function otherLetters(rng, howMany, exclude) {
 // of the sounds to tap and hear, where every other sound is the app's.
 const QR3_START = { buh: ['pic:bear', 'pic:bee', 'icon:ball', 'icon:bus', 'icon:bed', 'icon:book'], fff: ['pic:fish', 'pic:fox', 'icon:fan', 'icon:feather'], sss: ['icon:sun', 'icon:sock', 'icon:soap'], mmm: ['icon:moon', 'icon:map', 'icon:milk'],
   duh: ['icon:dog', 'pic:duck', 'icon:door'], cuh: ['pic:cat', 'icon:cup', 'icon:cake', 'icon:coat', 'icon:key'], huh: ['icon:hat', 'icon:hen', 'icon:house', 'icon:heart'], tuh: ['pic:turtle', 'icon:table', 'icon:tie'], nnn: ['icon:net', 'icon:nest', 'icon:nail'], puh: ['icon:pig', 'icon:pencil', 'icon:pie'] };
-const qr3Word = (t) => t.split(':')[1];
-const qr3Show = (t) => ({ kind: t.split(':')[0], name: qr3Word(t) });
+const qr3Word = (t) => t.split(':')[1].split('~')[0];   // hill~plain is the hill alone, said as hill
+const qr3Show = (t) => ({ kind: t.split(':')[0], name: t.split(':')[1] });
 const qr3Near = (a, b) => ND_NEAR.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
 // Some sounds out of a list, none the same as or near a sound already in the question, nor near each other.
 function qr3Far(rng, pool, n, used) {
@@ -61110,7 +61110,7 @@ Object.assign(GENERATORS, {
 // question about its ending can be answered by a rhyme. House is asked by ear alone, since its last letter in print is an e.
 export const QR3_ENDS = [['pic:cat', 'tuh', 'cuh', 'at'], ['icon:hat', 'tuh', 'huh', 'at'], ['icon:net', 'tuh', 'nnn', 'et'], ['icon:boat', 'tuh', 'buh', 'oat'], ['icon:bus', 'sss', 'buh', 'us'], ['icon:house', 'sss', 'huh', 'ouse'],
   ['icon:sun', 'nnn', 'sss', 'un'], ['icon:moon', 'nnn', 'mmm', 'oon'], ['icon:hen', 'nnn', 'huh', 'en'], ['icon:dog', 'guh', 'duh', 'og'], ['icon:pig', 'guh', 'puh', 'ig'], ['icon:cup', 'puh', 'cuh', 'up'], ['icon:map', 'puh', 'mmm', 'ap'], ['icon:soap', 'puh', 'sss', 'oap'],
-  ['icon:bed', 'duh', 'buh', 'ed'], ['icon:bird', 'duh', 'buh', 'ird'], ['icon:cloud', 'duh', 'cuh', 'oud'], ['icon:ball', 'lll', 'buh', 'all'], ['icon:hill', 'lll', 'huh', 'ill'], ['icon:book', 'cuh', 'buh', 'ook'], ['pic:duck', 'cuh', 'duh', 'uck'], ['icon:milk', 'cuh', 'mmm', 'ilk'], ['icon:sock', 'cuh', 'sss', 'ock']];
+  ['icon:bed', 'duh', 'buh', 'ed'], ['icon:bird', 'duh', 'buh', 'ird'], ['icon:cloud', 'duh', 'cuh', 'oud'], ['icon:ball', 'lll', 'buh', 'all'], ['icon:hill~plain', 'lll', 'huh', 'ill'], ['icon:book', 'cuh', 'buh', 'ook'], ['pic:duck', 'cuh', 'duh', 'uck'], ['icon:milk', 'cuh', 'mmm', 'ilk'], ['icon:sock', 'cuh', 'sss', 'ock']];
 const QR3_LAST_LETTER = { tuh: 'T', sss: 'S', nnn: 'N', guh: 'G', puh: 'P', duh: 'D', lll: 'L', cuh: 'K' };
 const QR3_LAST = Object.keys(QR3_LAST_LETTER);
 // A word's first sound when it can stand beside its last one as a sound to tap: the app's own, and not near the last (moon's mmm and nnn are).

@@ -57227,7 +57227,7 @@ Object.assign(GENERATORS, {
     const pool = shuffle(rng, [later.length ? pick(rng, later) : null, back.length ? pick(rng, back) : null, pick(rng, none)].filter(Boolean)); const wrong = pool.slice(0, 2); while (wrong.length < 2) wrong.push(pick(rng, none.filter((c) => !wrong.includes(c))));
     const why = (o) => { const say = (said) => (done.includes(o) ? `says ${QR8_SOUND[o]}, and Magnus wrote that letter already.` : w.includes(o) ? `says ${QR8_SOUND[o]}, and that sound comes later in ${said}.` : `says ${QR8_SOUND[o]}, and ${said} does not have that sound.`); return { name: `The letter ${o}`, why: say(w), printedWhy: say('the word') }; };
     // The three letters never spell the word, or another the question says, on the buttons.
-    const tiles = shuffle(rng, [x, ...wrong]); if (` ${w} has the far `.includes(` ${tiles.join('')} `)) tiles.reverse();
+    const tiles = shuffle(rng, [x, ...wrong]); if (` ${w} has the far and `.includes(` ${tiles.join('')} `)) tiles.reverse();
     return { type: 'choice', story: `Magnus is writing ${w}. He has ${qr8Letters(done)} so far.`, printedStory: 'Magnus is writing the word you hear. Look at what he has so far.', prompt: 'Which letter does he write next?', printed: 'Which letter does he write next?', choices: tiles, answer: x, aboutWords: [w],
       explain: `${capFirst(w)}. After ${QR8_SOUND[done[done.length - 1]]} comes ${QR8_SOUND[x]}, so he writes the letter ${x}.`, visual: w.length === 2 ? { kind: 'letters', text: done.join(' ') } : { kind: 'pair', a: qr8Show(w), b: { kind: 'letters', text: done.join(' ') } }, explainVisual: { kind: 'letters', text: w.split('').join(' ') },
       whyNot: Object.fromEntries(wrong.map((o) => [o, why(o)])), alsoRight: [] };

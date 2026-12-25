@@ -57125,8 +57125,8 @@ function qr5SaysIt(rng, pairs) {
 // allows it, one that differs in the middle, so all three letters count.
 const QR5_THREE = { cat: ['hat', 'cut'], hat: ['bat', 'hot'], bat: ['bag', 'bit'], fan: ['van', 'fun'], van: ['ran', 'vet'], map: ['man', 'mop'], bed: ['red', 'bad'], hen: ['ten', 'hot'], net: ['wet', 'not'], web: ['wet', 'wag'], pig: ['dig', 'peg'], wig: ['win', 'wag'], bib: ['rib', 'big'],
   dog: ['log', 'dig'], log: ['lot', 'leg'], pot: ['hot', 'pet'], mop: ['top', 'map'], sun: ['run', 'sub'], bus: ['bun', 'bat'], cup: ['cut', 'cap'], rug: ['run', 'rag'], tub: ['tug', 'tab'] };
-// The pairs of words a yes or no sets side by side, one letter apart, each word one the lesson says.
-const QR5_PAIRS3 = [['cat', 'hat'], ['hat', 'bat'], ['fan', 'van'], ['map', 'mop'], ['pig', 'wig'], ['dog', 'log'], ['at', 'it'], ['in', 'on'], ['up', 'us']];
+// The pairs of words a yes or no sets side by side, one letter apart, each word one the lesson says. None is it, in, on, at or an, since "Does this word say it?" can be heard two ways.
+const QR5_PAIRS3 = [['cat', 'hat'], ['hat', 'bat'], ['fan', 'van'], ['map', 'mop'], ['pig', 'wig'], ['dog', 'log'], ['up', 'us']];
 Object.assign(GENERATORS, {
   // Sounding out words' five kinds (rebuilt in pass QR; EARMARKS A16). rd-find-word and rd-is-it are new, and rd-first-sound, rd-last-sound
   // and rd-which-word are retired: each printed the word it asked about, so its answer could be matched by shape with no sound read.

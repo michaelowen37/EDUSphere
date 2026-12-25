@@ -1216,7 +1216,7 @@ export const COURSES = [
     modules: TECH9_MODULES(),
   },
   // ---------------------------------------------------------------------------------------------------------------
-  // Speech for kindergarten to grade 2 (2026-09-30, pass GT). In plain terms: this is the course card the app shows on
+  // Speech for kindergarten to grade 2 (2026-09-30, pass GT; its lessons rebuilt in pass QT). In plain terms: this is the course card the app shows on
   // the kindergarten shelf. It is read aloud (questions are spoken and answers tapped), free (the K storefront), and an
   // elective. Its four lessons live in SPEECHK_MODULES() further down; this entry only names the course and points at them.
   // ---------------------------------------------------------------------------------------------------------------
@@ -28058,54 +28058,49 @@ function PHIL3_MODULES() { return [
     generators: ['p3-fair', 'p3-fair', 'p3-fair', 'p3-fair', 'p3-fair'],
   },
 ]; }
-// -----------------------------------------------------------------------------------------------------------------
-// SPEECHK_MODULES: the four lessons of the kindergarten speech course (2026-09-30, pass GT; full standard, pass KD).
-// In plain terms: each object below is one lesson a five-year-old hears read aloud. `script` is what the child hears, one
-// line at a time with the picture beside it, so for a pre-reader the script is the lesson; `paragraphs` say the same for a
-// grown-up reading along, `keyIdea` is the takeaway, `example` gives the pictures and the extra examples shown after a
-// miss, `sources` names the Texas standard the lesson meets (the kindergarten oral language strand, read in 19 TAC
-// §110.2(b)(1)) and the national standard beside it, and `generators` lists the question banks below.
-// The course sits above the Texas minimum at Mikey's direction: Texas has no kindergarten speech course of its own.
-// Pass KD: listening is taught as brain and body, since people listen in different ways (Social Thinking retired the
-// narrower whole body listening); the end of a word is taught by the words its last sound tells apart, because a voice
-// reads a clipped word such as "do" as another word; greetings, turns in a talk and feelings are said the way the
-// standards and a kind teacher would say them.
-// -----------------------------------------------------------------------------------------------------------------
+// Speech for kindergarten to grade 2 (2026-09-30, pass GT), rebuilt for kindergarten in pass QT (engineer SA, from KRB's sections 17 to 20; until
+// then each lesson dealt one table of questions whose wrong choices were mostly jokes, and most lines showed nothing). Four spoken lessons, a
+// picture on every line, five banks of five kinds in each, and every bank has the child listen or choose words, never say a rule back. `sources`
+// names the Texas standard each lesson meets (the kindergarten oral language strand, 19 TAC §110.2(b)(1), read from the published text), each in
+// part, because no question can hear a child speak.
 function SPEECHK_MODULES() { return [
+  // The new idea: listening happens in your brain, so what a body looks like does not tell. You know you listened when you can say it back.
   {
     id: 'my-listening-body',
     order: 1,
     title: 'Listening with my brain and body',
-    tagline: 'Your brain listens, and your body helps',
+    tagline: 'Hear it, think about it, and say it back',
     requires: [],
     lesson: {
-      paragraphs: ['Your ears hear every sound in the room, a fan humming, a chair scraping, a dog barking far away. Listening is more than hearing. When you listen, your brain picks out the words the person is saying and thinks about them, not about lunch.', 'Your body helps your brain listen. Turn toward the person who is talking, so you can hear them well and they can see you are listening. Keep your mouth quiet until it is your turn to talk, and keep your hands and feet to yourself, so your friends can listen too.', 'Children listen in different ways. Some listen best looking at the person\'s face, some listen best looking down, and some listen best holding something soft in their hands. Every one of them is listening when the brain is on the words.', 'If you do not understand, ask. You can say, what does that mean? Or, can you say it again, please? Asking is not rude. Asking is how listeners get it right.', 'When someone asks you a question, answer with more than one word, so they know what you mean. Not just yes, but yes, I saw the red bird.', 'After a story, try saying it back. What happened first? What happened last? If you can say it back, your brain was listening.'],
-      // Full standard (pass KD): a spoken script of its own (it read its paragraphs over one picture of word boxes). It taught
-      // whole body listening as fixed rules, eyes on the speaker and hands and feet still, and a question marked looking at
-      // the floor wrong. Truesdale, who named whole body listening in 1990, calls it a tool, not a rule, and wrote that its
-      // eye-contact part should be changed or dropped for autistic children; Social Thinking, its publisher, now teaches it
-      // as listening with brain and body, because some people listen best moving, looking away or fidgeting. So the brain
-      // is the listener here, the body helps, and children listen in different ways (painting P26).
+      paragraphs: [
+        'Listening is more than hearing. When you listen, your brain picks out the words and thinks about them. Your body can help, and bodies help in different ways.',
+        'Some children look at the person who is talking, some look down, and some watch hands that sign. You cannot tell who is listening by looking, but you can tell when somebody says it back!',
+        'If you did not hear, ask to hear it again. If a word is new, ask what it means. Good listeners ask, because a guess can be wrong.'],
+      keyIdea: 'Listening means your brain is on the words. When you can say them back, you know you listened. When you are not sure, ask.',
+      example: { kind: 'studio', show: 'kid.b.think', caption: 'Benicio looks down, and he can say every word back. He was listening.',
+        another: ['Hearing is easy, and listening takes work. You can hear a whole story and not know one thing that happened in it.',
+          { text: 'Every question asks for its own kind of answer. Where wants a place, when wants a time, and who wants a person.', visual: { kind: 'studio', show: 'kid.x.ask' } }] },
+      pictures: [{ serial: 'P26', step: 3, alt: 'Children on a rug listening to their teacher in different ways' }],
       script: [
-        { say: 'Your ears hear every sound in the room, a fan, a chair, a dog far away.', show: { kind: 'icon', name: 'dog' } },
-        { say: 'Listening is more than hearing. When you listen, your brain picks out the words and thinks about them.', show: { kind: 'flow', steps: ['ears hear the words', 'your brain thinks about them'] } },
-        { say: 'Your body helps your brain listen. Turn toward the person who is talking.', show: null },
-        { say: 'Keep your mouth quiet until it is your turn. Keep your hands and feet to yourself, so your friends can listen too.', show: { kind: 'flow', steps: ['turn toward the person', 'quiet mouth', 'hands to yourself'] } },
-        { say: 'Children listen in different ways. Some look at the person\'s face, some look down, and some hold something soft.', show: null },
-        { say: 'Every one of them is listening, because their brains are on the words.', show: null },
-        { say: 'If you do not understand, ask. You can say, can you say it again, please?', show: null },
-        { say: 'Answer a question with more than one word. Not just yes, but yes, I saw the red bird.', show: { kind: 'icon', name: 'bird' } },
-        { say: 'After a story, say what happened first and what happened last. Then you know your brain was listening.', show: { kind: 'flow', steps: ['what happened first', 'what happened last'] } },
+        { say: 'Benicio hears a chair, a door and a dog far away. His ears hear every sound in the room.', show: { kind: 'row', items: [{ kind: 'icon', name: 'chair' }, { kind: 'icon', name: 'door' }, { kind: 'icon', name: 'dog' }] } },
+        { say: 'Listening is more than hearing! When Benicio listens, his brain picks out the words and thinks about them.', show: { kind: 'studio', show: 'kid.b.think' } },
+        { say: 'Your body can help your brain. When Amparo talks, Benicio turns toward her, and he keeps his hands and his voice quiet.', show: { kind: 'studio', show: 'kid.a.talk+kid.b.turn' } },
+        { say: 'Children listen in different ways. Amparo looks right at you, Benicio looks down, and Roshan holds something soft. Every one of them can be listening.', show: { kind: 'studio', show: 'kid.a.turn+kid.b.down+kid.r.soft' } },
+        { say: 'Xiomara listens with her eyes. She watches the teacher\'s hands sign, and she thinks about each sign.', show: { kind: 'studio', show: 'kid.g.sign+kid.x.stand' } },
+        { say: 'Is Benicio listening? He looks down, but the story is in his mind, so yes, he is. What if he looks right at you and thinks about lunch? Then the answer is no.', show: { kind: 'studio', show: 'kid.b.down' } },
+        { say: 'Children leave things all over! There is a yellow cup on a table, a green kite by a tree, and a book and a coat by the door. That is a lot to listen for.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'kite' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'coat' }] } },
+        { say: 'Listen, and see what stays in your head. Amparo left a red hat on a chair, and Roshan left a blue ball under a bed. What did Roshan leave? A blue ball, if you were listening!', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'ball' }] } },
+        { say: 'Where did Roshan leave it? Under a bed, where nobody will look. What color is the thing Amparo left? Red, because the hat was the red one and the ball was the blue one.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'hat' }] } },
+        { say: 'Which one says it back right? The red hat is on a chair, because every part of that is just what you heard. If you say the red hat is on a bed, you changed the place.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'chair' }] } },
+        { say: 'A truck goes by, so loud that Xiomara does not hear one word the teacher says. What can Xiomara say? Can you say it again, please?', voices: [['Can you say it again, please?', 'ask']], show: { kind: 'studio', show: 'kid.x.ask' } },
+        { say: 'What if one word is new to Roshan? He can ask, what does that word mean? And if a part was left out, he asks for that part, like, where does it go?', show: { kind: 'studio', show: 'kid.r.ask' } },
+        { say: 'Asking is not rude. A guess can be wrong, and asking is how Benicio gets it right.', show: { kind: 'studio', show: 'kid.b.ask+kid.g.stand' } },
+        { say: 'Somebody asks Amparo, where did you go? Which answer fits? We went to the pond. That one does, because it tells a place. We went after lunch is true too, but it tells a time.', show: { kind: 'studio', show: 'kid.a.talk' } },
+        { say: 'Now you try, with your grown-up. Listen to one thing that happened today, and then say it back with every part the same.', show: { kind: 'studio', show: 'kid.g.talk' } },
       ],
-      pictures: [{ serial: 'P26', step: 4, alt: 'Children on a rug listening to their teacher in different ways' }],
-      keyIdea: 'Your ears hear sounds, and your brain listens by thinking about the words. Turn toward the person, keep your hands to yourself, ask when you do not understand, and answer with more than one word.',
-      example: { kind: 'flow', steps: ['ears hear', 'brain thinks', 'body helps'], caption: 'Your brain listens, and your body helps.',
-        another: ['Your teacher says, get your coat. If you did not hear it, ask. Can you say it again, please? Then you will get your coat and not your hat.',
-          { text: 'Did you like the story? Not just yes. Yes, I liked the part with the boat. That answer tells the person what you mean.', visual: { kind: 'flow', steps: ['a question', 'more than one word', 'a real answer'] } },
-          'Mia listens best looking down at her shoes. Her brain is on the words, so Mia is listening.'] },
     },
-    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(A) in part (listen actively and ask questions to understand information and answer questions using multi-word responses; this lesson teaches how the brain and the body listen, asking when you do not understand, and answering with more than one word, and leaves out asking and answering aloud), and the Common Core State Standards for English Language Arts, SL.K.1.a (follow agreed-upon rules for discussions (e.g., listening to others and taking turns speaking about the topics and texts under discussion)), SL.K.2 (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood) and SL.K.3 (ask and answer questions in order to seek help, get information, or clarify something that is not understood). Listening with brain and body follows Social Thinking\'s update of whole body listening (Truesdale, 1990).'],
-    generators: ['spk-listen', 'spk-listen', 'spk-listen', 'spk-listen', 'spk-listen'],
+    sources: ['Aligned with TEKS English Language Arts and Reading 110.2(b)(1)(A) in part (listen actively and ask questions to understand information and answer questions using multi-word responses; this lesson teaches listening and asking to understand, and which words answer a question, and leaves out asking and answering aloud), and the Common Core State Standards for English Language Arts, SL.K.1.a in part (follow agreed-upon rules for discussions (e.g., listening to others and taking turns speaking about the topics and texts under discussion); this lesson teaches that children listen in different ways, and that you ask when you did not hear, and leaves out taking turns), SL.K.2 in part (confirm understanding of a text read aloud or information presented orally or through other media by asking and answering questions about key details and requesting clarification if something is not understood; this lesson teaches what was left, where and what color, and what to say when you did not understand, and leaves out asking and answering aloud) and SL.K.3 in part (ask and answer questions in order to seek help, get information, or clarify something that is not understood; this lesson teaches which question to ask for what you missed, and leaves out asking and answering aloud). Listening with brain and body follows Social Thinking\'s update of whole body listening (Truesdale, 1990).'],
+    generators: ['spk-hear-detail', 'spk-say-it-back', 'spk-what-to-ask', 'spk-is-listening', 'spk-answer-fits'],
   },
   {
     id: 'first-then-do',
@@ -28204,6 +28199,107 @@ function SPEECHK_MODULES() { return [
     generators: ['spk-turns', 'spk-turns', 'spk-turns', 'spk-turns', 'spk-turns'],
   },
 ]; }
+// ---- Speech and Art for kindergarten, rebuilt (pass QT, engineer SA): speech-k's four lessons, and arts-k's four with one new one, Colors,
+// patterns and balance. In plain terms: until this pass each lesson dealt one table of questions, and most lines showed nothing or printed
+// words. Now a child listens and uses what was heard, and looks and uses what is seen. Every picture is a token of one kind, studio, read here
+// (qtsaRead) and drawn by QTSAStudio in src/ui.jsx: kid.b.down is Benicio looking down, look.cap.dots.star a cap with dots and a star, sound.ls
+// a long sound and a short one. A line may set up to three side by side (studio:kid.a.talk+kid.b.think). Every answer and every reason after a
+// wrong tap is worked out from the tables below, never written for one question.
+export const QTSA_KIDS = { b: ['Benicio', 'he', 'his', 'him'], a: ['Amparo', 'she', 'her', 'her'], r: ['Roshan', 'he', 'his', 'him'], x: ['Xiomara', 'she', 'her', 'her'], k: ['Kirsi', 'she', 'her', 'her'], u: ['Ulises', 'he', 'his', 'him'], m: ['Mireya', 'she', 'her', 'her'], t: ['Tevita', 'he', 'his', 'him'], e: ['Efrain', 'he', 'his', 'him'], g: ['the teacher', 'she', 'her', 'her'] };
+const QTSA_POSES = { stand: '', turn: 'turning to look', down: 'looking down', soft: 'holding a soft bear', think: 'thinking', hand: 'with a hand up', ask: 'asking a question', talk: 'talking', show: 'holding up a drawing', stone: 'holding a stone', sad: 'feeling upset', call: 'calling', whisper: 'whispering', sing: 'singing', inner: 'with a quiet mouth and a voice inside', clap: 'clapping', sign: 'signing with both hands', jump: 'with a hand on the chest' };
+const QTSA_LISTS = {
+  act: { sock: 'putting on the socks', shoe: 'putting on the shoes', open: 'opening the door', go: 'walking through the door', lid: 'opening the paint', dip: 'dipping the brush', cup: 'getting the cup', fill: 'filling the cup', set: 'putting the cup on the table', peel: 'peeling the banana', bite: 'eating the banana', crack: 'cracking the egg', cook: 'cooking the egg', paste: 'putting on the toothpaste', teeth: 'brushing the teeth', dig: 'digging the hole', seed: 'dropping in the seed', climb: 'climbing the ladder', slide: 'going down the slide', box: 'opening the box', toy: 'taking out the toy' },
+  spot: { room: 'a child talking to a friend at the back of the room', hook: 'two speech bubbles hooked together' },
+  line: { straight1: 'a straight line', straight2: 'a straight line', straight3: 'a straight line', curved1: 'a curved line', curved2: 'a curved line', curved3: 'a curved line', zigzag1: 'a zigzag line', zigzag2: 'a zigzag line', zigzag3: 'a zigzag line' },
+  edge: { table: 'the edge of a table', door: 'the side of a door', ladder: 'the side of a ladder', ruler: 'the edge of a ruler', rainbow: 'a rainbow', hill: 'the top of a hill', bowl: 'the bottom of a bowl', moon: 'the edge of the moon', lightning: 'lightning', saw: 'the teeth of a saw', crown: 'the top of a crown', peaks: 'the tops of the mountains' },
+  path: { open1: 'a line that does not close', open2: 'a line that does not close', open3: 'a line that does not close', open4: 'a line that does not close', open5: 'a line that does not close', shut1: 'a line that closes', shut2: 'a line that closes', shut3: 'a line that closes', shut4: 'a line that closes', shut5: 'a line that closes' },
+  form: { circle: 'a flat circle', square: 'a flat square', triangle: 'a flat triangle', star: 'a flat star', ball: 'a ball', box: 'a box', cone: 'a cone', can: 'a can' },
+  feel: { bark: 'tree bark', pinecone: 'a pinecone', wall: 'a stone wall', rope: 'a rope', sandpaper: 'sandpaper', glass: 'a drinking glass', spoon: 'a metal spoon', plate: 'a dinner plate', apple: 'an apple', window: 'a window' },
+  mark: { rough: 'a drawing that looks rough', smooth: 'a drawing that looks smooth' },
+  paint: { red: 'red paint', yellow: 'yellow paint', blue: 'blue paint', orange: 'orange paint', green: 'green paint', purple: 'purple paint' },
+  warm: { hill: 'a hill in warm colors', boat: 'a boat in warm colors', house: 'a house in warm colors', tree: 'a tree in warm colors' },
+  cool: { hill: 'a hill in cool colors', boat: 'a boat in cool colors', house: 'a house in cool colors', tree: 'a tree in cool colors' },
+  mood: { bright: 'a cat in bright yellow with round lines', dark: 'a cat in dark gray with zigzag lines' },
+  use: { mug: 'a cup with birds painted on it', plain: 'a plain cup', card: 'a birthday card', quilt: 'a quilt', wall: 'a picture on the wall of a building' },
+  snd: { bird: 'a small bird', drum: 'a big drum', littlebell: 'a little bell', bigbell: 'a big bell', mouse: 'a mouse', cow: 'a cow', whistle: 'a whistle', ship: 'a big ship\'s horn', kitten: 'a kitten', lion: 'a lion', flute: 'a flute', tuba: 'a tuba', baby: 'a baby asleep' },
+  inst: { guitar: 'a guitar', violin: 'a violin', harp: 'a harp', flute: 'a flute', trumpet: 'a trumpet', tuba: 'a tuba', drum: 'a drum', shaker: 'a shaker', tambourine: 'a tambourine' } };
+export const QTSA_LOOKS = { cap: 'cap', bag: 'bag', kite: 'kite', mug: 'cup', shirt: 'shirt' }; const QTSA_WEAVE = { stripes: 'stripes', dots: 'dots', plain: '' }; const QTSA_BADGE = { star: 'a star', heart: 'a heart', moon: 'a moon', none: '' };
+export const QTSA_SUBJECTS = { cat: 'cat', house: 'house', boat: 'boat', tree: 'tree', flower: 'flower', bird: 'bird' };
+const QTSA_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const qtsaHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const qtsaCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtsaAn = (w) => `${/^[aeiou]/.test(w) ? 'an' : 'a'} ${w}`;
+const qtsaWeigh = (s) => [...s].reduce((n, c) => n + (c === 'B' || c === 'Q' ? 2 : 1), 0); // how heavy one side of a picture looks: a big shape is two small ones
+// One picture's token read into its parts, or null where nothing would be drawn.
+export const qtsaRead = (tok) => { const [kind, ...p] = String(tok).split('.');
+  if (qtsaHas(QTSA_LISTS, kind)) return p.length === 1 && qtsaHas(QTSA_LISTS[kind], p[0]) ? { kind, t: p[0] } : null;
+  if (kind === 'kid') return p.length === 2 && qtsaHas(QTSA_KIDS, p[0]) && qtsaHas(QTSA_POSES, p[1]) ? { kind, who: p[0], pose: p[1] } : null;
+  if (kind === 'look') return p.length === 3 && qtsaHas(QTSA_LOOKS, p[0]) && qtsaHas(QTSA_WEAVE, p[1]) && qtsaHas(QTSA_BADGE, p[2]) ? { kind, t: p[0], weave: p[1], badge: p[2] } : null;
+  if (kind === 'pat') return p.length === 1 && /^[cst]{4,6}$/.test(p[0]) ? { kind, row: p[0] } : null; // circles, squares and triangles in a row
+  if (kind === 'bal') return p.length === 2 && p.every((s) => /^(?:[BQ]|[bq]{1,3}|o)$/.test(s)) && p.some((s) => s !== 'o') ? { kind, l: p[0], r: p[1] } : null; // a picture's two sides: B and Q big, b and q small, o empty
+  if (kind === 'piece') return p.length === 1 && /^(?:[BQ]|[bq]{1,3})$/.test(p[0]) ? { kind, s: p[0] } : null;
+  if (kind === 'pict') return p.length === 2 && p.every((s) => qtsaHas(QTSA_SUBJECTS, s)) && p[0] !== p[1] ? { kind, big: p[0], small: p[1] } : null; // a framed picture: big in front, small far behind
+  if (kind === 'beat') return p.length === 1 && /^[xo]{4,8}$/.test(p[0]) && /^x.*x$/.test(p[0]) ? { kind, row: p[0] } : null; // x a beat, o an empty place
+  if (kind === 'sound') return p.length === 1 && /^[ls]{2,5}$/.test(p[0]) ? { kind, row: p[0] } : null; // long and short sounds, as bars
+  return null; };
+export const qtsaOf = (c) => { const m = /^studio:([a-zA-Z0-9.]+(?:\+[a-zA-Z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtsaRead) ? m[1] : null; };
+export const qtsaLongShort = (row) => [...row].map((c) => (c === 'l' ? 'long' : 'short')).join(', '); // a rhythm's row of bars, read aloud
+const QTSA_SHAPES = { c: 'circle', s: 'square', t: 'triangle' };
+const qtsaSide = (s) => (s === 'o' ? 'nothing' : /^[BQ]$/.test(s) ? `one big ${s === 'B' ? 'circle' : 'square'}` : `${QTSA_NUM[s.length]} small ${s[0] === 'b' ? 'circle' : 'square'}${s.length > 1 ? 's' : ''}`);
+// One picture said as the lessons say it (describeChoice, and a screen reader). The two sides of a picture and a row of bars are told as they look.
+export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
+  return { kid: () => `${QTSA_KIDS[f.who][0]}${QTSA_POSES[f.pose] ? ` ${QTSA_POSES[f.pose]}` : ''}`,
+    look: () => { const w = [QTSA_WEAVE[f.weave], QTSA_BADGE[f.badge]].filter(Boolean).join(' and '); return `the ${QTSA_LOOKS[f.t]}${w ? ` with ${w}` : ''}`; },
+    pat: () => [...f.row].map((c) => QTSA_SHAPES[c]).join(', '), bal: () => `a picture with ${qtsaSide(f.l)} on one side and ${qtsaSide(f.r)} on the other`, piece: () => qtsaSide(f.s),
+    pict: () => `a picture with a big ${QTSA_SUBJECTS[f.big]} in front and a small ${QTSA_SUBJECTS[f.small]} far away`,
+    beat: () => (/o/.test(f.row) ? 'a row of dots with uneven spaces' : 'a row of even dots'), sound: () => qtsaLongShort(f.row) }[f.kind](); };
+export const qtsaSaid = (c) => { const tok = qtsaOf(c); if (!tok) return null; const xs = tok.split('+').map(qtsaName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qtsaTokens = (v) => { const s = v && typeof v.show === 'string' ? qtsaOf(`studio:${v.show}`) : null; return s ? s.split('+') : []; };
+// The words a lesson line names each picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const QTSA_HEARD = { act: { sock: 'socks?', shoe: 'shoes?', open: 'door', go: 'walk', lid: 'paint', dip: 'brush', cup: 'cup', fill: 'water', set: 'table', peel: 'peel', bite: 'eat', crack: 'crack', cook: 'cook', paste: 'toothpaste', teeth: 'brush', dig: 'hole', seed: 'seed', climb: 'ladder', slide: 'slide', box: 'box', toy: 'toy' }, spot: { room: 'back of the room|at the back', hook: 'hook' }, mood: { bright: 'yellow', dark: 'gray' }, use: { mug: 'cup', plain: 'cup', card: 'card', quilt: 'quilt', wall: 'wall' }, mark: { rough: 'rough', smooth: 'smooth' }, snd: { littlebell: 'little bell', bigbell: 'big bell', ship: 'ship', baby: 'baby|lullaby' } };
+export const qtsaHeard = (tok) => { const f = qtsaRead(tok); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own];
+  if (f.kind === 'kid') return [f.who === 'g' ? 'teacher|grown-up|hands' : QTSA_KIDS[f.who][0]];
+  if (f.kind === 'line') return [f.t.replace(/\d$/, '')]; if (f.kind === 'path') return [/^open/.test(f.t) ? 'open|gap|does not close|not come back|still a line' : 'clos|shape']; if (f.kind === 'form') return [{ ball: 'ball', box: 'box', can: 'can', cone: 'cone' }[f.t] || f.t]; if (f.kind === 'edge') return [{ table: 'table', door: 'door', hill: 'hill', peaks: 'mountain', moon: 'moon' }[f.t] || f.t];
+  if (f.kind === 'feel') return [{ wall: 'wall', glass: 'glass' }[f.t] || f.t]; if (f.kind === 'warm' || f.kind === 'cool') return [f.kind]; if (qtsaHas(QTSA_LISTS, f.kind)) return [f.t];
+  return { look: () => [QTSA_LOOKS[f.t]], pat: () => [...new Set(f.row)].map((c) => QTSA_SHAPES[c]), bal: () => ['balance|side'], piece: () => [/[BQ]/.test(f.s) ? 'big' : 'small'], pict: () => [QTSA_SUBJECTS[f.big]], beat: () => ['beat|steady|silence|dots'], sound: () => ['rhythm|long|short|claps?'] }[f.kind](); };
+
+// What the banks share: a token as a choice, some at random from a list, and one question made from its parts, its wrong choices each with the
+// name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qtsaT = (t) => `studio:${t}`; const qtsaSome = (rng, xs, n) => shuffle(rng, [...xs]).slice(0, n); const qtsaWho = (w) => QTSA_KIDS[w];
+const qtsaAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.see || (o.show ? { kind: 'studio', show: o.show } : null), explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// Listening with my brain and body. What did he leave, where, and what color is it? Two children in one tale, each with a thing, a place and a
+// color, so the first thing said, the last thing said and the picture alone are each right only sometimes.
+export const QTSA_LEFT = { hat: 'hat', ball: 'ball', book: 'book', cup: 'cup', kite: 'kite', coat: 'coat' }; const QTSA_WHERE = { chair: 'on a chair', bed: 'under a bed', tree: 'by a tree', table: 'on a table', door: 'by a door' }; const QTSA_HUES = ['red', 'blue', 'yellow', 'green'];
+function qtsaHear(rng) { const [who, two] = qtsaSome(rng, ['b', 'a', 'r', 'x'], 2); const t = qtsaSome(rng, Object.keys(QTSA_LEFT), 3); const p = qtsaSome(rng, Object.keys(QTSA_WHERE), 3); const c = qtsaSome(rng, QTSA_HUES, 3); const name = (w) => qtsaWho(w)[0];
+  const part = (w, i) => `${name(w)} left a ${c[i]} ${QTSA_LEFT[t[i]]} ${QTSA_WHERE[p[i]]}`; const first = rng() < 0.5; const ask = pick(rng, ['what', 'where', 'color']);
+  const made = { what: [t, (x) => `icon:${x}`, `What did ${name(who)} leave?`, (x) => `The ${QTSA_LEFT[x]}`], where: [p, (x) => `icon:${x}`, `Where did ${name(who)} leave it?`, (x) => qtsaCap(QTSA_WHERE[x])], color: [c, (x) => `swatch:${x}`, `What color is the thing ${name(who)} left?`, (x) => qtsaCap(x)] }[ask];
+  const [xs, tile, prompt, say] = made; const other = `is for what ${name(two)} left. Listen for the words about ${name(who)}.`;
+  return qtsaAsk(rng, { story: first ? `${part(who, 0)}, and ${part(two, 1)}.` : `${part(two, 1)}, and ${part(who, 0)}.`, prompt, answer: tile(xs[0]), key: `qtsa hear ${ask} ${who} ${xs[0]}`, explain: `${part(who, 0)}.`, wrong: [[tile(xs[1]), say(xs[1]), other], [tile(xs[2]), say(xs[2]), 'was never said. Say the words back in your head.']] }); }
+// Which one says it back right? One small tale and three ways to say it back. A wrong one has the color or the place wrong, or both, so the
+// one that is most like the others is not always the right one.
+export const QTSA_BACK = [['put', 'cup', 'on the table', 'on the chair'], ['hid', 'ball', 'under the bed', 'behind the door'], ['found', 'hat', 'by the slide', 'in the car'], ['dropped', 'crayon', 'in the bag', 'on the steps'], ['hung', 'coat', 'on the hook', 'on the fence'], ['left', 'book', 'at school', 'at the park']];
+function qtsaBack(rng) { const r = pick(rng, QTSA_BACK); const flip = rng() < 0.5; const p = flip ? r[3] : r[2]; const q = flip ? r[2] : r[3]; const [c, d] = qtsaSome(rng, QTSA_HUES, 2); const who = pick(rng, ['b', 'a', 'r', 'x']); const [N, she] = qtsaWho(who); const say = (x, y) => `The ${x} ${r[1]} is ${y}.`;
+  const bad = { color: [say(d, p), 'That one', 'changes the color. Say it back with every part the same.'], place: [say(c, q), 'That one', 'changes the place. Say it back with every part the same.'], both: [say(d, q), 'That one', 'changes the color, and it changes the place too.'] }; const two = pick(rng, [['color', 'place'], ['color', 'both'], ['place', 'both'], ['color', 'both'], ['place', 'both']]);
+  return qtsaAsk(rng, { story: `${N} ${r[0]} the ${c} ${r[1]} ${p}.`, prompt: 'Which one says it back right?', answer: say(c, p), key: `qtsa back ${r[1]} ${c} ${p}`, explain: `The ${r[1]} is ${c}, and ${she} ${r[0]} it ${p}. Every part matches.`, wrong: two.map((k) => bad[k]) }); }
+// What can she say? The words were not heard, one word is new, or a part was left out, and each asks for something of its own.
+const QTSA_AGAIN = 'Can you say it again, please?'; const QTSA_MEAN = 'What does that word mean?';
+export const QTSA_ASKS = [['again', 'r', 'A truck goes by while the teacher talks, and Roshan does not hear her.'], ['again', 'a', 'The room is noisy, and Amparo cannot make out what her friend said.'], ['again', 'b', 'Grandpa talks very softly, and Benicio does not catch a word.'], ['again', 'x', 'Xiomara was thinking about lunch, and she missed what the teacher said.'],
+  ['mean', 'x', 'The teacher says the pond is shallow. Xiomara heard every word, but shallow is new to her.'], ['mean', 'b', 'The book says the bear is enormous. Benicio has never met that word before.'], ['mean', 'a', 'Mom says the bread is stale. Amparo hears her well, but stale is a new word.'], ['mean', 'r', 'His coach tells him to pause. Roshan does not know what a pause is.'],
+  ['Where does it go?', 'r', 'Dad hands Roshan a box and says, please put this away. Roshan has not seen that box before.'], ['Which one would you like?', 'a', 'The teacher says, bring me a book, please. Amparo looks up, and there are twenty books.'], ['When are we going?', 'b', 'Grandma says, we are going to the park. Benicio wants to know if he has time to eat first.'], ['Who is it for?', 'x', 'Her aunt says, please set out one more plate. Xiomara did not know that anyone was coming.']];
+const QTSA_ASK_WHY = { [QTSA_AGAIN]: 'helps if you did not hear, and this time everything came through.', [QTSA_MEAN]: 'is for a word you do not know, and no new word is the trouble here.', 'Where does it go?': 'asks for a place, and no place was left out here.', 'Which one would you like?': 'asks somebody to choose, and nobody is choosing here.', 'When are we going?': 'asks for a time, and nobody is going anywhere here.', 'Who is it for?': 'asks about a person, and no person was left out here.' };
+function qtsaWhatToAsk(rng) { const k = pick(rng, ['again', 'mean', 'part']); const parts = QTSA_ASKS.filter((r) => /\?$/.test(r[0])); const r = pick(rng, k === 'part' ? parts : QTSA_ASKS.filter((x) => x[0] === k)); const [N, she] = qtsaWho(r[1]); const right = k === 'again' ? QTSA_AGAIN : k === 'mean' ? QTSA_MEAN : r[0];
+  const wrong = [QTSA_AGAIN, QTSA_MEAN, ...(k === 'part' ? [] : [pick(rng, parts)[0]])].filter((x) => x !== right);
+  return qtsaAsk(rng, { story: r[2], prompt: `What can ${N} say?`, answer: right, key: `qtsa ask ${QTSA_ASKS.indexOf(r)}`, explain: k === 'again' ? `${N} did not hear, so ${she} asks to hear it again.` : k === 'mean' ? `One word is new, so ${N} asks what it means.` : `A part was left out, so ${N} asks for that part.`, wrong: wrong.map((x) => [x, 'That one', QTSA_ASK_WHY[x]]) }); }
+// Is she listening? The body and the brain pull apart, so looking still or looking right at someone never tells. The picture never tells either.
+export const QTSA_MINDS = [[true, 'b', 'Benicio looks down at his shoes, and he is thinking about the story.', 'the story is in his mind'], [true, 'a', 'Amparo holds a soft bear, and she can see the pond in the story in her head.', 'the story is in her mind'], [true, 'r', 'Roshan rocks in his seat, and he is thinking about what his friend is telling him.', 'his friend\'s words are in his mind'], [true, 'x', 'Xiomara watches the teacher\'s hands sign, and she thinks about what each sign means.', 'the signs are in her mind'], [true, 'a', 'Amparo looks out the window, and she is thinking about what Dad just said.', 'Dad\'s words are in her mind'], [true, 'b', 'Benicio shuts his eyes to picture the bear that the teacher is telling about.', 'the bear is in his mind'],
+  [false, 'b', 'Benicio looks right at the teacher, and he is thinking about lunch.', 'lunch is in his mind'], [false, 'a', 'Amparo sits very still, and she is thinking about her new kite.', 'a kite is in her mind'], [false, 'r', 'Roshan nods at his friend, and he is thinking about a game.', 'a game is in his mind'], [false, 'x', 'Xiomara looks at the teacher\'s hands as they sign, and she is thinking about her birthday.', 'her birthday is in her mind'], [false, 'a', 'Amparo turns toward Dad and smiles, and she is thinking about her tooth.', 'her tooth is in her mind'], [false, 'r', 'Roshan keeps his hands and his voice quiet, and he is thinking about the slide.', 'the slide is in his mind']];
+function qtsaMind(rng) { const yes = rng() < 0.5; const r = pick(rng, QTSA_MINDS.filter((x) => x[0] === yes)); const N = qtsaWho(r[1])[0]; const his = qtsaWho(r[1])[2]; return qtsaAsk(rng, { story: r[2], prompt: `Is ${N} listening?`, show: `kid.${r[1]}.stand`, yes, key: `qtsa mind ${QTSA_MINDS.indexOf(r)}`, explain: `${yes ? 'Yes' : 'No'}, because ${r[3]}.`, why: `would mean ${his} brain is ${yes ? 'on something else' : 'on the words'}, but ${r[3]}.` }); }
+// Which answer fits? Four trips, each with a place, a time, a person and a thing seen. Every answer here is true, and only one answers what was asked.
+export const QTSA_TRIPS = [{ where: 'We went to the pond.', when: 'We went after lunch.', who: 'I went with my aunt.', what: 'I saw a green frog.' }, { where: 'We went to the farm.', when: 'We went in the morning.', who: 'I went with my class.', what: 'I saw a brown goat.' }, { where: 'We went to the library.', when: 'We went on Monday.', who: 'I went with Grandpa.', what: 'I saw a book about trains.' }, { where: 'We went to the beach.', when: 'We went last summer.', who: 'I went with my cousins.', what: 'I saw a tiny crab.' }];
+const QTSA_WH = { where: ['Where did you go?', 'tells a place'], when: ['When did you go?', 'tells a time'], who: ['Who did you go with?', 'names a person'], what: ['What did you see?', 'names something to look at'] };
+function qtsaFits(rng) { const i = randInt(rng, 0, QTSA_TRIPS.length - 1); const T = QTSA_TRIPS[i]; const [k, x, y] = qtsaSome(rng, Object.keys(QTSA_WH), 3); const N = pick(rng, ['Benicio', 'Amparo', 'Roshan', 'Xiomara']);
+  return qtsaAsk(rng, { story: `Somebody asks ${N}, ${QTSA_WH[k][0].charAt(0).toLowerCase() + QTSA_WH[k][0].slice(1)}`, prompt: 'Which answer fits?', answer: T[k], key: `qtsa fits ${i} ${k}`, explain: `The question asks ${k === 'who' ? 'who' : k}, and this answer ${QTSA_WH[k][1]}.`, wrong: [x, y].map((w) => [T[w], 'That one', `${QTSA_WH[w][1]}, and that is not what the question asks.`]) }); }
 // Psychology for the K to 2 band (2026-09-30, pass GP), above the Texas minimum and read aloud: the brain and the five
 // senses, remembering, feelings with names and a way to calm down, and friends, in the words of a five-year-old. The Texas
 // column carries the mental health and wellness strands of Health Education, Kindergarten (§115.12, Adopted 2020), read
@@ -34921,26 +35017,12 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  // ---------------------------------------------------------------------------------------------------------------
-  // Kindergarten speech question banks (2026-09-30, pass GT; full standard, pass KD). In plain terms: each bank is a list
-  // of quick-check questions for one lesson. Every question is [what is asked, the three answers to tap, the right one,
-  // the reason said after, and sometimes a setup line said before the question]. `pick` chooses one at random and
-  // `shuffle` mixes the three answers, so the right answer moves around. Every right answer is said in the lesson's
-  // spoken script first, and every reason is a whole sentence a child can hear after a miss.
-  // ---------------------------------------------------------------------------------------------------------------
-  'spk-listen': (rng) => {
-    const Q = [['Which part of you thinks about the words?', ['your brain', 'your feet', 'your elbows'], 'your brain', 'Your brain thinks about the words. Your ears hear the sounds, and your brain is what listens.'],
-      ['Your ears hear a fan, a chair and a dog. What does your brain do when you listen?', ['picks out the words', 'goes to sleep', 'thinks about lunch'], 'picks out the words', 'When you listen, your brain picks out the words and thinks about them, not about lunch.'],
-      ['Who do you turn toward when you listen?', ['the person who is talking', 'the door', 'the window'], 'the person who is talking', 'Turn toward the person who is talking. Then you hear them well, and they can see you are listening.'],
-      ['What do you do with your hands while a friend talks?', ['keep them to yourself', 'poke a friend', 'take a friend\'s toy'], 'keep them to yourself', 'Keep your hands to yourself, so your friends can listen too.'],
-      ['Is Mia listening?', ['yes, her brain is on the words', 'no, she has to look up', 'no, listening is only for ears'], 'yes, her brain is on the words', 'Mia is listening. Children listen in different ways, and her brain is on the words.', 'Mia looks down at her shoes while her teacher talks, and her brain is thinking about the words.'],
-      ['If you do not understand, what do you do?', ['ask', 'hide', 'guess'], 'ask', 'When you do not understand, ask. Asking is not rude, and it is how listeners get it right.'],
-      ['What can you say when you did not hear?', ['can you say it again, please?', 'go away', 'nothing at all'], 'can you say it again, please?', 'Can you say it again, please? Then the person says it again, and you get it right.'],
-      ['Someone asks you a question. How many words do you answer with?', ['more than one', 'just one', 'none'], 'more than one', 'Answer with more than one word, so the person knows what you mean. Yes, I saw the red bird.'],
-      ['You can say what happened first and last in a story. What does that show?', ['your brain was listening', 'the story was too long', 'you were sleepy'], 'your brain was listening', 'Saying the story back shows your brain was on the words, so you were listening.']];
-    const [prompt, choices, answer, explain, setup] = pick(rng, Q);
-    return { type: 'choice', story: setup || null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Speech for kindergarten (pass QT, engineer SA): twenty banks, five a lesson, each worked out beside the lessons (the qtsa block).
+  'spk-hear-detail': (rng) => qtsaHear(rng),
+  'spk-say-it-back': (rng) => qtsaBack(rng),
+  'spk-what-to-ask': (rng) => qtsaWhatToAsk(rng),
+  'spk-is-listening': (rng) => qtsaMind(rng),
+  'spk-answer-fits': (rng) => qtsaFits(rng),
   'spk-steps': (rng) => {
     const Q = [['Directions often come in what?', ['steps', 'colors', 'songs'], 'steps', 'Directions come in steps, first, then, last, and the order matters.'],
       ['Before you do the steps, what do you do?', ['say them back', 'run', 'sing'], 'say them back', 'Say the steps back first. It helps you hold them in your head.'],
@@ -64762,6 +64844,8 @@ export function describeChoice(choice, q = null) {
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
+  // The studio pictures (pass QT, engineer SA): a child listening, a step, a line, a picture's two sides or an instrument, said by its name.
+  const studioSaid = qtsaSaid(raw); if (studioSaid) return studioSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
   // A plant with a part in color, a page of a plant diary, or an animal with a ring around a part (pass QR, engineer S5), as its lesson says it.

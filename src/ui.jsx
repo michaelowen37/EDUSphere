@@ -14353,6 +14353,7 @@ function PairPicFace({ token, card = 88 }) {
   // filled 45 percent of it), keeping the phone's look on an 88-pixel card.
   const k = card / 88; const [kind, name] = token.split(':');
   if (kind === 'pic') return <StudentPicture name={name} size={Math.round(70 * k)} />;
+  if (kind === 'jot') return <QUCJot show={name} size={Math.round(78 * k)} paper />;   // Little Word Pairs (pass QU)
   if (kind === 'shape') return <ShapePic name={name} size={Math.round(58 * k)} color={B.green} />;
   return <SolidPic name={name} size={Math.round(64 * k)} color={B.green} />;
 }
@@ -14392,7 +14393,7 @@ function PairsGame({ game, round, demo = false }) {
     <div className="edu-game-box" style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 12 }}>
       <div ref={gridRef} className={`edu-pairs-grid${cols === 3 ? ' edu-pairs-three' : ''}${game.deck ? ' edu-pairs-text' : ''}`} data-pairs-cards={game.pics ? cards.join(',') : undefined} data-pairs-miss={game.pics && miss ? up.join(',') : undefined} style={{ display: 'grid', gap: 10 }}>
         {cards.map((ic, i) => { const shown = up.includes(i) || found.includes(i); return (
-          <button key={i} type="button" data-demo-tap={demo && (i === demoNext) ? '' : undefined} onClick={() => flip(i)} aria-label={shown ? (typeof ic === 'string' ? (game.pics ? ic.split(':')[1] : ic) : ic.text) : 'Card'} className="edu-press"
+          <button key={i} type="button" data-demo-tap={demo && (i === demoNext) ? '' : undefined} onClick={() => flip(i)} aria-label={shown ? (typeof ic === 'string' ? (game.pics ? (/^jot:/.test(ic) ? describeChoice(ic) : ic.split(':')[1]) : ic) : ic.text) : 'Card'} className="edu-press"
             style={{ aspectRatio: '1 / 1', minWidth: 0, minHeight: 64, borderRadius: 12, border: `${game.pics && shown && (found.includes(i) || (miss && up.includes(i))) ? 3 : 2}px ${game.pics && miss && up.includes(i) ? 'dashed' : 'solid'} ${!shown ? B.ink : game.pics && miss && up.includes(i) ? B.clay : game.pics && found.includes(i) ? B.gold : B.green}`, background: shown ? '#FFFFFF' : B.greenSoft, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, overflowWrap: 'anywhere' }}>
             {shown ? (typeof ic === 'string' ? (game.pics ? <PairPicFace token={ic} card={cardW} /> : <IconPic name={ic} size={60} />) : <span lang="en" style={{ fontFamily: FONT, fontSize: Math.max(...ic.text.split(/\s+/).map((w) => w.length)) > 9 ? 12 : ic.text.length > 10 ? 13 : 16, fontWeight: 700, color: B.ink, padding: 2, textAlign: 'center', lineHeight: 1.2, overflowWrap: 'anywhere', hyphens: 'auto', WebkitHyphens: 'auto', minWidth: 0, maxWidth: '100%' }}>{ic.text}</span>) : <span style={{ width: 26, height: 26, borderRadius: 13, background: B.green, opacity: 0.35 }} />}
           </button>); })}

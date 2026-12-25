@@ -25848,9 +25848,46 @@ function ARTSK_MODULES() { return [
     sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(A) in part (gather information from subjects in the environment using the senses; this lesson teaches finding lines, shapes, forms and textures in pictures of real things, and leaves out gathering it from real things with the senses) and 117.102(b)(1)(B) in part (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment; this lesson teaches line, shape, form and texture, found in pictures of real things, and leaves out color, repetition/pattern and balance, which Colors, patterns and balance teaches), and the National Core Arts Standards, VA:Re7.2.Ka in part (describe what an image represents; this lesson teaches which thing a picture shows by its lines, and leaves out describing a whole image).'],
     generators: ['ak-tap-line', 'ak-line-in-thing', 'ak-shape-or-form', 'ak-closed', 'ak-texture'],
   },
+  // The new idea: two primary colors make a new one, and balance means both sides look just as heavy to your eyes.
+  {
+    id: 'colors-patterns-and-balance',
+    order: 2,
+    title: 'Colors, patterns and balance',
+    tagline: 'Mix it, repeat it, and keep it from leaning',
+    requires: ['lines-shapes-and-colors'],
+    lesson: {
+      paragraphs: [
+        'Red, yellow and blue are the three colors painters start with, and they are called the primary colors. Mix any two, and you get a new one.',
+        'Some colors feel warm, like fire and sun, and some feel cool, like deep water and shade. A pattern is one bit that comes again and again.',
+        'A picture is balanced when both sides look just as heavy. They do not have to match! Two small circles can balance one big one.'],
+      keyIdea: 'Two primary colors make a new one. A pattern repeats. A picture is balanced when both sides look just as heavy to your eyes.',
+      example: { kind: 'studio', show: 'paint.blue+paint.yellow+paint.green', caption: 'Blue and yellow go in, and green comes out. No green paint needed!',
+        another: ['Look for patterns on your clothes. Stripe, space, stripe, space is a pattern, and so is dot, dot, star, dot, dot, star.',
+          { text: 'Put everything on one side, and the picture looks as if it might tip over. Add something to the other side, and it feels steady again.', visual: { kind: 'studio', show: 'bal.Q.o+bal.Q.qq' } }] },
+      pictures: [{ serial: 'P36', step: 6, alt: 'A sunset in warm reds, oranges and yellows beside a lake in cool blues, greens and purples' }],
+      script: [
+        { say: 'Mireya has three jars of paint, red, yellow and blue. Painters start with these three, and they are called the primary colors.', show: { kind: 'studio', show: 'paint.red+paint.yellow+paint.blue' } },
+        { say: 'Mix two primary colors, and something new happens. Red and yellow make orange!', show: { kind: 'studio', show: 'paint.red+paint.yellow+paint.orange' } },
+        { say: 'What color do these two make? Blue and yellow make green, the color of new leaves.', show: { kind: 'studio', show: 'paint.blue+paint.yellow+paint.green' } },
+        { say: 'Red and blue make purple, so three small jars can give you six different colors.', show: { kind: 'studio', show: 'paint.red+paint.blue+paint.purple' } },
+        { say: 'Mireya has yellow paint, and she wants green. Which color does she add? Blue. More yellow would still be yellow, and red would make orange.', show: { kind: 'studio', show: 'paint.yellow+paint.green' } },
+        { say: 'Red, orange and yellow are the warm colors, the colors of fire and sun. This whole hill is painted in warm colors.', show: { kind: 'studio', show: 'warm.hill' } },
+        { say: 'Blue, green and purple are the cool colors, like deep water and shade. Are these colors warm or cool? It is the same hill, and now it is cool.', show: { kind: 'studio', show: 'cool.hill' } },
+        { say: 'Is this a pattern? Circle, square, circle, square. Yes, because one bit comes again and again.', show: { kind: 'studio', show: 'pat.cscscs' } },
+        { say: 'What about circle, triangle, square, square, circle, square? Nothing comes back in the same order, so it is not a pattern.', show: { kind: 'studio', show: 'pat.ctsscs' } },
+        { say: 'Which picture is balanced? This one, because both sides look just as heavy to your eyes. It would sit still on a seesaw.', show: { kind: 'studio', show: 'bal.B.B' } },
+        { say: 'This picture leans. It has one big circle on one side and one small circle on the other.', show: { kind: 'studio', show: 'bal.B.b' } },
+        { say: 'Here is a surprise. The two sides do not have to match! Two small circles take up as much room as the big one, so this picture is balanced too.', show: { kind: 'studio', show: 'bal.B.bb' } },
+        { say: 'Mireya put a big square on one side. Which one goes on the empty side to balance it? Another big square would work, and so would two small ones.', show: { kind: 'studio', show: 'bal.Q.o+piece.Q+piece.qq' } },
+        { say: 'Now you try, with your grown-up. Put three things on a plate or a tray so that it looks balanced. Then move one, and watch it lean.', show: { kind: 'studio', show: 'kid.g.think' } },
+      ],
+    },
+    sources: ['Aligned with TEKS Fine Arts 117.102(b)(1)(B) in part (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including repetition/pattern and balance, in the environment; this lesson teaches color, repetition/pattern and balance, and leaves out line, shape, texture and form, which Lines, shapes and forms teaches), and the National Core Arts Standards, VA:Re7.2.Ka in part (describe what an image represents; this lesson teaches what color, pattern and balance do in a picture, and leaves out describing a whole image).'],
+    generators: ['ak-mix', 'ak-warm-cool', 'ak-pattern', 'ak-balance', 'ak-make-balance'],
+  },
   {
     id: 'what-a-picture-says',
-    order: 2,
+    order: 3,
     title: 'What a picture says',
     tagline: 'A picture shows something, and it makes you feel something',
     requires: ['lines-shapes-and-colors'],
@@ -25879,7 +25916,7 @@ function ARTSK_MODULES() { return [
   },
   {
     id: 'beat-and-sound',
-    order: 3,
+    order: 4,
     title: 'Beat and sound',
     tagline: 'The steady beat, the rhythm on top, and how sounds differ',
     requires: ['what-a-picture-says'],
@@ -25910,7 +25947,7 @@ function ARTSK_MODULES() { return [
   },
   {
     id: 'voices-and-instruments',
-    order: 4,
+    order: 5,
     title: 'Voices and instruments',
     tagline: 'Five voices, three families, and how to listen',
     requires: ['beat-and-sound'],
@@ -25957,6 +25994,28 @@ function qtsaClosed(rng) { const yes = rng() < 0.5; const n = randInt(rng, 1, 5)
 // Would this feel rough or smooth? Five of each, every one a thing with one fair answer.
 export const QTSA_FEELS = { rough: { bark: 'cracks and bumps', pinecone: 'pointy scales', wall: 'bumpy stones', rope: 'scratchy twists', sandpaper: 'tiny scratchy grains' }, smooth: { glass: 'no bumps at all', spoon: 'no bumps at all', plate: 'a slippery top', apple: 'slippery skin', window: 'no bumps at all' } };
 function qtsaFeel(rng) { const k = pick(rng, Object.keys(QTSA_FEELS)); const t = pick(rng, Object.keys(QTSA_FEELS[k])); const has = `${QTSA_LISTS.feel[t].replace(/^an? (?:drinking |metal |dinner |tree )?|^tree /, '')} has ${QTSA_FEELS[k][t]}`; const [yes, no] = k === 'rough' ? ['Rough', 'Smooth'] : ['Smooth', 'Rough']; return qtsaAsk(rng, { prompt: 'Would this feel rough or smooth?', show: `feel.${t}`, answer: yes, key: `qtsa feel ${t}`, explain: `${/^(?:bark|sandpaper)/.test(has) ? qtsaCap(has) : `The ${has}`}, so it feels ${k}.`, wrong: [[no, no, k === 'rough' ? `would slide under your finger, and this has ${QTSA_FEELS[k][t]}.` : `would be bumpy or scratchy, and this has ${QTSA_FEELS[k][t]}.`]] }); }
+
+// Colors, patterns and balance. What color do these two make, and which one does she add? Paint only: three colors that painters start with,
+// and the three they make. Every wrong color hears what it would need, or what the paint would turn into.
+const QTSA_MIXES = { orange: ['red', 'yellow'], green: ['blue', 'yellow'], purple: ['red', 'blue'] }; const QTSA_PRIMARY = ['red', 'yellow', 'blue']; const qtsaMade = (a, b) => Object.keys(QTSA_MIXES).find((k) => QTSA_MIXES[k].includes(a) && QTSA_MIXES[k].includes(b));
+function qtsaMix(rng) { const ks = Object.keys(QTSA_MIXES); const k = pick(rng, ks); const two = shuffle(rng, [...QTSA_MIXES[k]]); const gone = QTSA_PRIMARY.find((c) => !two.includes(c)); const sw = (c) => `swatch:${c}`;
+  if (rng() < 0.4) return qtsaAsk(rng, { prompt: 'What color do these two make?', show: `paint.${two[0]}+paint.${two[1]}`, answer: sw(k), key: `qtsa mix ${k}`, explain: `${qtsaCap(two[0])} and ${two[1]} make ${k}.`, wrong: ks.filter((x) => x !== k).map((x) => [sw(x), qtsaCap(x), `needs ${gone}, and there is no ${gone} here.`]) });
+  const [has, add] = two; return qtsaAsk(rng, { story: `Mireya has ${has} paint, and she wants ${k}.`, prompt: 'Which color does she add?', show: `paint.${has}`, answer: sw(add), key: `qtsa add ${has} ${k}`, explain: `${qtsaCap(has)} and ${add} make ${k}.`, wrong: [[sw(has), qtsaCap(has), `is what she has. More of it is still ${has}.`], [sw(gone), qtsaCap(gone), `with ${has} would make ${qtsaMade(has, gone)}.`]] }); }
+// Warm or cool? One color, or the same four pictures painted both ways, so what a picture shows never tells.
+const QTSA_WARM = ['red', 'orange', 'yellow']; const QTSA_COOL = ['blue', 'green', 'purple'];
+function qtsaWarm(rng) { const warm = rng() < 0.5; const one = rng() < 0.5; const [yes, no] = warm ? ['Warm', 'Cool'] : ['Cool', 'Warm']; const c = pick(rng, warm ? QTSA_WARM : QTSA_COOL); const t = pick(rng, Object.keys(QTSA_LISTS.warm)); const like = warm ? 'fire and sun' : 'deep water and shade';
+  return qtsaAsk(rng, { prompt: one ? 'Is this color warm or cool?' : 'Are these colors warm or cool?', show: one ? `paint.${c}` : `${warm ? 'warm' : 'cool'}.${t}`, answer: yes, key: `qtsa warm ${one ? c : `${warm} ${t}`}`, explain: one ? `${qtsaCap(c)} is one of the ${yes.toLowerCase()} colors.` : `These are the colors of ${like}, so they are ${yes.toLowerCase()}.`, wrong: [[no, no, one ? `colors are ${(warm ? QTSA_COOL : QTSA_WARM).slice(0, 2).join(', ')} and ${(warm ? QTSA_COOL : QTSA_WARM)[2]}.` : `colors are the ones in ${warm ? 'deep water and shade' : 'fire and sun'}, and there are none here.`]] }); }
+// Is this a pattern? A bit that comes again and again, or a row where nothing does.
+export const QTSA_ROWS = { yes: { cscscs: 2, tctctc: 2, stst: 2, cctcct: 3, sscssc: 3, cstcst: 3, tsctsc: 3, csscss: 3 }, no: ['ctsscs', 'ctctst', 'cttscs', 'cscsst', 'tctssc', 'sctctt', 'sstcst', 'csstts'] };
+function qtsaPattern(rng) { const yes = rng() < 0.5; const row = pick(rng, yes ? Object.keys(QTSA_ROWS.yes) : QTSA_ROWS.no); const bit = yes ? [...row.slice(0, QTSA_ROWS.yes[row])].map((c) => QTSA_SHAPES[c]).join(', ') : '';
+  return qtsaAsk(rng, { prompt: 'Is this a pattern?', show: `pat.${row}`, yes, key: `qtsa pat ${row}`, explain: yes ? `Yes. ${qtsaCap(bit)} comes again and again.` : 'No. Nothing here comes again and again.', why: yes ? `would mean nothing repeats, but ${bit} comes again and again.` : 'would mean one bit comes again and again, but nothing here does.' }); }
+// Which picture is balanced? A big shape is drawn with just the room of two small ones, so two small ones can balance it, and both sides alike is
+// not the only answer. A leaning picture hears what is on its two sides.
+const QTSA_EVEN = ['B.B', 'Q.Q', 'b.b', 'q.q', 'B.bb', 'bb.B', 'Q.qq', 'qq.Q', 'bb.bb', 'qq.qq']; const QTSA_LEAN = ['B.b', 'b.B', 'Q.q', 'q.Q', 'B.o', 'o.B', 'Q.o', 'o.Q', 'bb.b', 'b.bb', 'q.qq', 'qq.q', 'bb.o', 'o.qq'];
+function qtsaBalance(rng) { const a = pick(rng, QTSA_EVEN); const two = qtsaSome(rng, QTSA_LEAN, 2); const side = (t) => t.split('.').map(qtsaSide); return qtsaAsk(rng, { prompt: 'Which picture is balanced?', answer: qtsaT(`bal.${a}`), key: `qtsa bal ${a}`, explain: `It has ${side(a)[0]} on one side and ${side(a)[1]} on the other, so both sides look just as heavy.`, wrong: two.map((t) => [qtsaT(`bal.${t}`), 'This picture', `leans. It has ${side(t).join(' against ')}.`]) }); }
+// Which piece makes it balanced? One side is full and one is empty.
+function qtsaPiece(rng) { const s = pick(rng, ['b', 'q']); const S = s.toUpperCase(); const [has, right, wrong] = pick(rng, [[S, S, [s, s + s + s]], [S, s + s, [s, s + s + s]], [s + s, S, [s, s + s + s]], [s + s, s + s, [s, s + s + s]], [s, s, [S, s + s]], [s, s, [s + s, s + s + s]]]); const P = (x) => qtsaT(`piece.${x}`); const many = (x) => (/^..+$/.test(x) ? 'look' : 'looks');
+  return qtsaAsk(rng, { prompt: 'Which one goes on the empty side to balance it?', show: `bal.${has}.o`, answer: P(right), key: `qtsa piece ${has} ${right}`, explain: `${qtsaCap(qtsaSide(right))} ${many(right)} just as heavy as ${qtsaSide(has)}.`, wrong: wrong.map((x) => [P(x), qtsaCap(qtsaSide(x)), `${many(x)} too ${qtsaWeigh(x) > qtsaWeigh(has) ? 'heavy' : 'light'} for that. The picture would lean.`]) }); }
 // Art and music appreciation for the 3 to 5 band (2026-09-29, pass GF), at grade 3, beside the grade 3 art course and the
 // grade 4 music course, so it takes the ground they leave: the principles of design, art across time and place, the
 // instrument families and musical forms, and listening with a purpose. Texas codes are §117.111 (Art, Grade 3) and
@@ -37161,6 +37220,11 @@ Object.assign(GENERATORS, {
   'ak-shape-or-form': (rng) => qtsaForm(rng),
   'ak-closed': (rng) => qtsaClosed(rng),
   'ak-texture': (rng) => qtsaFeel(rng),
+  'ak-mix': (rng) => qtsaMix(rng),
+  'ak-warm-cool': (rng) => qtsaWarm(rng),
+  'ak-pattern': (rng) => qtsaPattern(rng),
+  'ak-balance': (rng) => qtsaBalance(rng),
+  'ak-make-balance': (rng) => qtsaPiece(rng),
   'ak-picture': (rng) => {
     const Q = [['What a picture shows is called its what?', ['subject', 'pattern', 'beat'], 'subject', 'A cat, a house or a storm. What a picture shows is its subject.'],
       ['Two people feel different things about one picture. Who is right?', ['both', 'the older one', 'nobody'], 'both', 'Two people can look at the same picture and feel different things. Both are right.'],

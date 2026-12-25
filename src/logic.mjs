@@ -28244,7 +28244,7 @@ function BIZK_MODULES() { return [
   {
     id: 'wants-and-needs-k',
     order: 2,
-    title: 'Wants and needs',
+    title: 'What a stand needs',
     tagline: 'What a stand needs, what it costs, and the price',
     requires: ['earning-money-k'],
     lesson: {

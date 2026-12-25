@@ -1911,6 +1911,8 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   'rs-letter-for-sound', 'rs-finish', 'rs-pick-picture',
   // More letter sounds: the same two, two words over their letters, and the word two letters leave over, which hides them.
   'rsm-letter', 'rsm-finish', 'rsm-same', 'rsm-left',
+  // The last letter sounds' three of those.
+  'rsl-letter', 'rsl-finish', 'rsl-left',
   ...GROWN_UP_CARD_OTHER]);
 // The letters questions waiting on Mikey's word. Pass NG's eight letter-name kinds waited here on Q96 until his answer in pass NH
 // ("Q96 - A") moved them to the card's list; the rules test holds every letters bank of a read-aloud course to the card's list or this
@@ -1987,7 +1989,7 @@ export const GROWN_UP_CARD_HIDES = new Map([
   // Since pass QR (engineer L2), kindergarten's Letter sounds' picture kind, as its pre-K twins.
   ['rs-pick-picture', cardWithoutLetter],
   // And the word two letters leave over, as Write it by its sounds' word kind: the names alone, then the letters and what they are for.
-  ['rsm-left', cardNamesHeard],
+  ['rsm-left', cardNamesHeard], ['rsl-left', cardNamesHeard],
 ]);
 // The kinds whose setup names no letter and points at what Ready shows, so it prints after Ready, above it: the sign word kind's (pass NH)
 // and Write it by its sounds' word kind's (pass NI), each with that setup and what the card's first line tells the grown-up to read the
@@ -1997,6 +1999,7 @@ export const CARD_SETUP_AFTER_READY = new Map([
   ['p4-wbs-word', { setup: (q) => String(q.story).replace(/ Now listen to these .*$/, ''), above: 'letters' }],
   // Since pass QR (engineer L2) the word two letters leave over: "These two letters start two of the words."
   ['rsm-left', { setup: (q) => String(q.story).replace(/ Now listen to these .*$/, ''), above: 'letters' }],
+  ['rsl-left', { setup: (q) => String(q.story).replace(/ Now listen to these .*$/, ''), above: 'letters' }],
 ]);
 // The question a hiding kind prints after Ready, for the grown-up to read aloud: a which-sound question's in Q97's words, any other
 // the question a device with a voice prints, but since pass NS (Q122 (a)) a heard kind that shows no letter, Print tells us something's,
@@ -4997,6 +5000,40 @@ function LETTER_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS K.2B.i in part (19 TAC §110.2, Adopted 2017: identifying and matching the common sounds that letters represent; this lesson teaches the sounds of C, G, H, J, K, L, R and W, and leaves the other letters\' sounds, and the second sounds of C and G, to other lessons) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences; this lesson teaches knowing the primary sound of eight consonants by ear and in print, and leaves out the other consonants and the child saying the sounds).'],
     generators: ['rsm-letter', 'rsm-finish', 'rsm-same', 'rsm-left', 'rsm-written'],
+  },
+  {
+    id: 'letter-sounds-last',
+    order: 11,
+    title: 'The last letter sounds',
+    tagline: 'V, Y, Z, Q and X',
+    requires: ['letter-sounds-more'],
+    // New in pass QR (reader KRA's plan, engineer L2). The step up from pre-K 4's Q, V and Y: V and Z buzz in the throat, where F and S are
+    // only air, so a child can feel two sounds apart that sound close; Q brings U along in print; and X is listened for at a word's end.
+    lesson: {
+      paragraphs: ['V says vvv, Y says yuh, Z says zzz, Q says kwuh and X says cuh-sss. X is the odd one, because you hear its sound at the end of words like box and fox.', 'V and F can be hard to tell apart, and so can Z and S. Put a hand on your throat. Vvv and zzz make it buzz, and fff and sss are only air.'],
+      keyIdea: 'V and Z buzz in your throat. F and S are only air.',
+      example: { kind: 'letters', text: 'V   Z', caption: 'V says vvv, like van. Z says zzz, like zebra.' },
+      script: [
+        { say: 'Five letters are waiting for you. V says vvv, like the start of van and volcano.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'V v' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'van' }, { kind: 'icon', name: 'volcano' }] } } },
+        { say: 'Y says yuh, like the start of yo-yo and yarn.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'Y y' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'yo-yo' }, { kind: 'icon', name: 'yarn' }] } } },
+        { say: 'Z says zzz, like the start of zebra and zipper.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'Z z' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'zebra' }, { kind: 'icon', name: 'zipper' }] } } },
+        { say: 'Q says kwuh, like the start of queen and quilt. When you see Q in a word, its friend U is almost always right beside it.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'Q q' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'queen' }, { kind: 'icon', name: 'quilt' }] } } },
+        { say: 'X is different, so listen for it at the end. Box and fox end with cuh-sss, and X says cuh-sss.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'X x' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'box' }, { kind: 'pic', name: 'fox' }] } } },
+        { say: 'Put your hand on your throat, and say vvv. Does it buzz? Yes. Say zzz, and it buzzes too. V and Z both buzz.', show: { kind: 'letters', text: 'V   Z' } },
+        { say: 'Now say fff and sss. Does it buzz? No, because F and S are only air.', show: { kind: 'letters', text: 'F   S' } },
+        { say: 'Your turn. Put your hand on your throat, and say zzz, and then sss. Which one buzzes?', show: { kind: 'letters', text: 'Z   S' }, voices: [['Which one buzzes?', 'ask', 'turn']] },
+        { say: 'Zzz buzzes, so that one is Z. When I ask you to tap the letter that says yuh, look for Y, big or small.', show: { kind: 'letters', text: 'Z   Y y' } },
+        { say: 'This word is van, and one of its letters is missing. Van starts with vvv, and V says vvv, so the missing letter is v.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'van' }, b: { kind: 'print', text: '_an' } } },
+        { say: 'This word is box, and now the end is missing. Box ends with cuh-sss, and X says cuh-sss, so the missing letter is x.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'box' }, b: { kind: 'print', text: 'bo_' } } },
+        { say: 'These two letters start two of the words. Zipper, queen, volcano. Z starts zipper, and V starts volcano, so the queen is left over.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'z   v' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'zipper' }, { kind: 'icon', name: 'queen' }, { kind: 'icon', name: 'volcano' }] } } },
+        { say: 'Here are three words in print. Which one says yarn? Yarn starts with yuh, and Y says yuh, so look for the word that starts with y.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'yarn' }, b: { kind: 'print', text: 'barn  darn  yarn' } } },
+        { say: 'Your turn. Say fox slowly, and listen to its end. Which letter is there, the letter Z or the letter X?', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fox' }, b: { kind: 'letters', text: 'Z   X' } }, voices: [['Which letter is there, the letter Z or the letter X?', 'ask', 'turn']] },
+        { say: 'It is X. Fox ends with cuh-sss. Most letters like to start a word, and X likes to end one.', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fox' }, b: { kind: 'print', text: 'fox' } } },
+        { say: 'V and Z buzz, Q brings U along, and X waits at the end. Say van, zebra and box with a grown-up, and feel which starts with a buzz in your throat.', show: { kind: 'row', items: [{ kind: 'icon', name: 'van' }, { kind: 'icon', name: 'zebra' }, { kind: 'icon', name: 'box' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2B.i in part (19 TAC §110.2, Adopted 2017: identifying and matching the common sounds that letters represent; this lesson teaches the sounds of Q, V, X, Y and Z, and leaves the vowels, and Y\'s sounds as a vowel, to other lessons) and Common Core RF.K.3.A in part (demonstrate basic knowledge of one-to-one letter-sound correspondences; this lesson teaches knowing the primary sound of five consonants by ear and in print, and leaves out the other consonants and the child saying the sounds).'],
+    generators: ['rsl-letter', 'rsl-finish', 'rsl-buzz', 'rsl-left', 'rsl-written'],
   },
   {
     id: 'beginning-sounds',
@@ -57857,6 +57894,32 @@ Object.assign(GENERATORS, {
   'rsm-left': (rng) => qr2LeftOver(rng, QR2_TWO, QR2_TWO_LEFT),
   'rsm-written': (rng) => qr2Written(rng, QR2_TWO_WRITTEN),
 });
+// The last letter sounds: V, Y, Z and Q at a word's start, and X, which these words end with.
+const QR2_THREE = { v: ['van', 'volcano'], y: ['yo-yo', 'yarn'], z: ['zebra', 'zipper'], q: ['queen', 'quilt'] };
+const QR2_THREE_POOL = ['v', 'y', 'z', 'q', 'x'];
+// Ends to find: X's two words, and four whose last letter an earlier lesson taught, so a gap at the end is not always X's.
+const QR2_THREE_ENDS = { x: ['box', 'fox'], n: ['van', 'yarn'], t: ['quilt'], r: ['zipper'] };
+// The letter bank draws Q and X two times to the others' three, since the two are never on one screen (kwuh and cuh-sss are close).
+const QR2_THREE_WEIGHT = ['v', 'v', 'v', 'y', 'y', 'y', 'z', 'z', 'z', 'q', 'q', 'x', 'x'];
+// One written word among three: the others differ at the start, or at the end for a word whose own letter is X.
+const QR2_THREE_WRITTEN = { van: ['ran', 'can', 'man', 'tan'], yarn: ['barn', 'darn'], quilt: ['built', 'tilt'], queen: ['green', 'seen', 'teen'], zipper: ['dipper', 'ripper'], fox: ['fog', 'for'], box: ['bog', 'bob'] };
+Object.assign(GENERATORS, {
+  // The letter for a sound, among four, keyed to its word V, Y, Z, Q or X.
+  'rsl-letter': (rng) => qr2LetterFor(rng, QR2_THREE_POOL, QR2_THREE_WEIGHT),
+  // The letter missing from a word's start, or half the time from its end. A question is keyed to its word alone, since five letters
+  // could not fill a round if each were asked about once.
+  'rsl-finish': (rng) => { const start = rng() < 0.5; const [x, w] = qr2Row(rng, start ? QR2_THREE : QR2_THREE_ENDS, start ? undefined : [...'xxxnnttrr']); return qr2Missing(rng, [w, x, start ? 'start' : 'end'], [...QR2_THREE_POOL, 'n', 't', 'r'], (v) => [v]); },
+  // The lesson's one yes or no: whether a letter's sound buzzes in the throat (V and Z) or is only air (F and S, from Letter sounds). It
+  // shows the letter and says no sound, so the child says it, a hand on the throat.
+  'rsl-buzz': (rng) => {
+    const x = pick(rng, ['v', 'z', 'f', 's']); const s = QR2_SAYS[x]; const yes = x === 'v' || x === 'z'; const X = qr2Big(x);
+    return { type: 'choice', story: 'Put your hand on your throat, and say this letter\'s sound.', prompt: 'Does it buzz?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: ['letter ' + x],
+      explain: yes ? `Yes. ${X} says ${s}, and your throat buzzes.` : `No. ${X} says ${s}, and that is only air.`, visual: { kind: 'letters', text: rng() < 0.5 ? X : x }, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean it is only air, but ${X} says ${s}, and that makes your throat buzz.` } } : { Yes: { name: 'Yes', why: `would mean your throat buzzes, but ${X} says ${s}, and that is only air.` } }, alsoRight: [] };
+  },
+  'rsl-left': (rng) => qr2LeftOver(rng, QR2_THREE),
+  'rsl-written': (rng) => qr2Written(rng, QR2_THREE_WRITTEN),
+});
 // Families of words that end the same way. Every word is one a child can say.
 // The ending a child listens for in a rhyme: the vowel and everything after it (cat gives at, up gives up). Pass JV.
 function rimeOf(word) { const w = String(word); const i = w.search(/[aeiou]/); return i < 0 ? w : w.slice(i); }
@@ -76710,7 +76773,7 @@ export function youngVoiceOn({ screen, readAloud, youngLearner }) { return !!((r
 // by its sounds join them (Claude's design, by the reason Mikey kept in Q88 and Q89): the first teaches four more letters' sounds, and the
 // second the letters for a word's first and last sounds (bus ends with sss), where one sound must sound like one. Since pass QR (engineer
 // L2) kindergarten's letter sounds lessons join them, for the letters lessons' own reason.
-export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'letter-sounds', 'letter-sounds-more'];
+export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'letter-sounds', 'letter-sounds-more', 'letter-sounds-last'];
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }
 export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
   if (screen === 'practice') return !!genId && oneBreathGenerators().includes(genId);

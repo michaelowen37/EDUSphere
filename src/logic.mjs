@@ -10395,7 +10395,7 @@ function PREK3_READING_MODULES() { return [
 function K_SCIENCE_MODULES() { return [
   {
     id: 'day-and-night',
-    order: 1,
+    order: 6,
     title: 'Day and night',
     tagline: 'The sun and the moon',
     lesson: {
@@ -10414,12 +10414,12 @@ function K_SCIENCE_MODULES() { return [
         { say: 'So day and night take turns. After night comes day, and after day comes night, again and again.', show: { kind: 'daynight' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.9A (identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon and the stars, and when each is seen, and leaves out clouds and drawing what is in the sky). NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted).'],
+    sources: ['Aligned with Texas TEKS K.9A (identify, describe, and predict the patterns of day and night and their observable characteristics) and K.9B in part (observe, describe, and illustrate the Sun, Moon, stars, and objects in the sky such as clouds; this lesson teaches the Sun, the Moon and the stars, and when each is seen, and leaves out clouds, a child observing the real sky and drawing what is in it). NGSS places the sun, moon and stars in grade 1, 1-ESS1-1 (use observations of the sun, moon, and stars to describe patterns that can be predicted).'],
     generators: ['sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night', 'sk-tap-sky', 'sk-day-or-night'],
   },
   {
     id: 'kinds-of-weather',
-    order: 2,
+    order: 8,
     title: 'Kinds of weather',
     tagline: 'Sun, rain, snow',
     lesson: {
@@ -10438,12 +10438,12 @@ function K_SCIENCE_MODULES() { return [
       ],
       pictures: [{ serial: 'P25', step: 3, alt: 'A ribbon dancing in the wind on a windy day' }],
     },
-    sources: ['Aligned with Texas TEKS K.10B (observe and describe weather changes from day to day and over seasons) and K.10C in part (identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon; this lesson teaches that wind is moving air, which blows leaves and makes a ribbon dance, and leaves out demonstrating it with a windsock, a pinwheel or a ribbon), and NGSS K-ESS2-1 (use and share observations of local weather conditions to describe patterns over time).'],
+    sources: ['Aligned with Texas TEKS K.10B in part (observe and describe weather changes from day to day and over seasons; this lesson teaches describing the weather and how it changes, and leaves out a child observing the real weather from day to day) and K.10C in part (identify evidence that supports the idea that air is all around us and demonstrate that wind is moving air using items such as a windsock, pinwheel, or ribbon; this lesson teaches that wind is moving air, which blows leaves and makes a ribbon dance, and leaves out demonstrating it with a windsock, a pinwheel or a ribbon), and NGSS K-ESS2-1 (use and share observations of local weather conditions to describe patterns over time).'],
     generators: ['sk-which-weather', 'sk-tap-weather', 'sk-which-weather', 'sk-tap-weather', 'sk-what-to-wear'],
   },
   {
     id: 'living-or-not',
-    order: 3,
+    order: 9,
     title: 'Living or not living',
     tagline: 'What grows and what does not',
     lesson: {
@@ -10461,12 +10461,12 @@ function K_SCIENCE_MODULES() { return [
         { say: 'A tree is living too. Living things need water and food or sunlight, they grow, and they make young.', show: { kind: 'icon', name: 'tree' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches that a fish or a bird needs food and water, as one sign that it is living, and leaves out air, space and shelter), since the 2021 kindergarten standards tell what is alive by its basic needs, and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
+    sources: ['Aligned with Texas TEKS K.12B in part (observe and identify the dependence of animals on air, water, food, space, and shelter; this lesson teaches that a fish or a bird needs food and water, as one sign that it is living, and leaves out air, space and shelter, and a child observing real animals), since the 2021 kindergarten standards tell what is alive by its basic needs, and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
     generators: ['sk-living-or-not', 'sk-tap-living', 'sk-living-or-not', 'sk-tap-not-living', 'sk-living-or-not'],
   },
   {
     id: 'what-plants-need',
-    order: 4,
+    order: 10,
     title: 'What a plant needs',
     tagline: 'Water, sun, air, soil and space',
     lesson: {
@@ -10485,15 +10485,15 @@ function K_SCIENCE_MODULES() { return [
       ],
       pictures: [{ serial: 'P24', step: 3, alt: 'A bean plant in a clear pot, its roots spreading through the soil' }],
     },
-    sources: ['Aligned with Texas TEKS K.12A (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow) and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
+    sources: ['Aligned with Texas TEKS K.12A in part (observe and identify the dependence of plants on air, sunlight, water, nutrients in the soil, and space to grow; this lesson teaches all five needs, and leaves out a child observing real plants) and NGSS K-LS1-1, use observations to describe patterns of what plants and animals (including humans) need to survive.'],
     generators: ['sk-plant-needs', 'sk-plant-needs', 'sk-tap-plant-need', 'sk-plant-needs', 'sk-tap-plant-need'],
   },
   {
     id: 'hot-and-cold',
-    order: 5,
+    order: 7,
     title: 'Hot and cold',
     tagline: 'Sun, fire, ice, snow',
-    requires: ['kinds-of-weather'],
+    requires: ['light-and-shadows'],   // the lesson before it since pass QR's order (it was kinds-of-weather, which comes after it now)
     lesson: {
       // Full standard (pass JY): why the sun warms us, why we keep away from hot things, and that hot things cool and cold things
       // warm until they match the room, the idea its story turns on and the lesson never said.
@@ -10523,7 +10523,7 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       paragraphs: [
         'Sorting is putting things in piles, so that the things in a pile belong together. You can sort by color, by shape, by texture or by material.',
-        'Texture is how something feels. A log is rough, a glass cup is smooth, and a sock is soft.',
+        'Texture is how something feels. A log is rough, a glass cup is smooth, and a sock is soft, so you could tell them apart with your eyes shut.',
         'Material is what a thing is made of, and you can look for a sign. Wood has lines in it, and you can see through a glass cup. Metal is hard and shiny, paper has folds, and cloth often has stitches.',
         'One pile can belong together in two ways. A pile of red balls is all red and all round too, so it matters how you sort. Mix up the same toys, and you can sort them all over again in a new way.',
       ],
@@ -10534,7 +10534,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'How were these piles sorted? By color! Everything in this pile is red, and everything in that pile is yellow.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red' }, b: { kind: 'icon', name: 'pile~yellow' } } },
         { say: 'How were these piles sorted? By shape! This pile has round things, and that pile has stars, and their colors are all mixed up.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~round' }, b: { kind: 'icon', name: 'pile~star' } } },
         { say: 'Texture is how something feels. A log is rough, because its bark is full of bumps, and a sock is soft. A glass cup is smooth, with no bumps at all.', show: { kind: 'row', items: [{ kind: 'icon', name: 'log' }, { kind: 'icon', name: 'sock~red-cloth' }, { kind: 'icon', name: 'cup~glass' }] } },
-        { say: 'The material is what a thing is made of. This cup is made of wood. Can you see the lines? Those lines were in the tree.', show: { kind: 'icon', name: 'cup~wood' } },
+        { say: 'The material is what a thing is made of. This cup is made of wood, and you can see its lines. The tree had them first!', show: { kind: 'icon', name: 'cup~wood' } },
         { say: 'Here is another cup, and it is made of metal. Metal is hard and shiny, and it can feel cool in your hand.', show: { kind: 'icon', name: 'cup~metal' } },
         { say: 'This cup is made of glass, so we can see the red stick right through it. Glass can break, so ask a grown-up before you pick it up.', show: { kind: 'icon', name: 'cup~glass' } },
         { say: 'What is each cup made of? Wood, metal and glass. All three have the same shape, and each one is a different material.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup~wood' }, { kind: 'icon', name: 'cup~metal' }, { kind: 'icon', name: 'cup~glass' }] } },
@@ -10542,7 +10542,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'Listen. It is round, and it is made of wood. Which one is it? The ball! The square is made of wood too, and it is not round.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball~yellow-wood' }, b: { kind: 'icon', name: 'square~red-wood' } } },
         { say: 'Lots of words can tell about one thing. This ball is blue, and it is round, and it is cloth. Which word tells its material? Cloth. Which word tells its shape? Round.', show: { kind: 'icon', name: 'ball~blue-cloth' } },
         { say: 'This plate is blue and smooth, and it is glass. Which word tells its color? Blue. Which word tells its texture? Smooth.', show: { kind: 'icon', name: 'plate~blue-glass' } },
-        { say: 'This pile is sorted by color. Which one goes in it? The star, because it is red like the rest.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red-round' }, b: { kind: 'icon', name: 'star~red-cloth' } } },
+        { say: 'Look closely, because this pile is sorted by color. Which one goes in it? The star, because it is red like the rest.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red-round' }, b: { kind: 'icon', name: 'star~red-cloth' } } },
         { say: 'Here is the same pile again, and now it is sorted by shape. Which one goes in it? The ball! It is blue, and it is round like the rest.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~red-round' }, b: { kind: 'icon', name: 'ball~blue-cloth' } } },
         { say: 'How were these piles sorted? By material! Everything in this pile is made of wood, and everything in that pile is made of metal.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~wood' }, b: { kind: 'icon', name: 'pile~metal' } } },
         { say: 'How were these piles sorted? By texture! The things in this pile are soft, and the things in that pile are rough.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~soft' }, b: { kind: 'icon', name: 'pile~rough' } } },
@@ -10581,11 +10581,11 @@ function K_SCIENCE_MODULES() { return [
         { say: 'Here is a tricky one. This penny is metal and this foil is metal, and a magnet pulls neither one. They have no iron or steel in them.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'foil~sheet' } } },
         { say: 'Which one will a magnet pull? The nail. Which one will a magnet leave behind? The crayon, because it is made of wax.', show: { kind: 'pair', a: { kind: 'icon', name: 'nail' }, b: { kind: 'icon', name: 'crayon' } } },
         { say: 'Now this magnet is far from the clip, and far away its pull is weak. What will the clip do? Stay where it is, until the magnet comes closer.', show: { kind: 'icon', name: 'magnet~far-clip' } },
-        { say: 'This time there is paper between the magnet and the clip. What will the clip do? Jump to the magnet! A magnet can pull right through paper.', show: { kind: 'icon', name: 'magnet~paper-clip' } },
-        { say: 'What will the penny do? Stay where it is, even with the magnet close by. It will not push away from the magnet, because only another magnet does that.', show: { kind: 'icon', name: 'magnet~near-penny' } },
+        { say: 'This time there is paper between the magnet and the clip. What will the clip do? Jump to the magnet! A magnet can pull right through a sheet of paper, as long as the clip is close.', show: { kind: 'icon', name: 'magnet~paper-clip' } },
+        { say: 'What will the penny do? Stay where it is, even with the magnet close by. It will not push away, because only another magnet does that.', show: { kind: 'icon', name: 'magnet~near-penny' } },
         { say: 'Every magnet has two ends. This magnet has a red end with a dot and a blue end with stripes.', show: { kind: 'icon', name: 'magnet~bar' } },
         { say: 'What will these two magnets do? Pull together! A red end is facing a blue end, and different ends pull together with a snap. Watch your fingers!', show: { kind: 'icon', name: 'magnets~red-blue' } },
-        { say: 'What will these two magnets do? Push apart! Two red ends are facing each other, and ends that are the same push apart.', show: { kind: 'icon', name: 'magnets~red-red' } },
+        { say: 'Uh-oh, two red ends are facing each other this time. What will these two magnets do? Push apart! Ends that are the same always push apart.', show: { kind: 'icon', name: 'magnets~red-red' } },
         { say: 'Now one of these magnets gets turned around. What will the magnets do? Pull together, because now a red end is facing a blue end.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'magnets~red-red' }, b: { kind: 'icon', name: 'magnets~red-blue' } } },
         { say: 'Is the magnet pulling or pushing? Pulling! It pulls the steel door of the fridge right through the paper, and that holds the drawing up.', show: { kind: 'icon', name: 'fridge~drawing' } },
         { say: 'Which picture shows a magnet pushing? The car! The two red ends push apart, so the car rolls away. The crane picks up steel, so its magnet is pulling.', show: { kind: 'pair', a: { kind: 'icon', name: 'car~away' }, b: { kind: 'icon', name: 'crane~scrap' } } },
@@ -10599,7 +10599,7 @@ function K_SCIENCE_MODULES() { return [
   },
   {
     id: 'light-and-shadows',
-    order: 8,
+    order: 5,
     title: 'Light and shadows',
     tagline: 'Seeing needs light, and a shadow is where the light cannot go',
     lesson: {
@@ -10648,21 +10648,21 @@ function K_SCIENCE_MODULES() { return [
       script: [
         { say: 'Rocks come in lots of sizes, shapes, colors and textures. Let\'s look at each rock and say what it is like.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-brown-smooth' }, { kind: 'icon', name: 'rock~big-pointy-gray-rough' }, { kind: 'icon', name: 'rock~big-flat-white-smooth' }] } },
         { say: 'Start with size. This rock is little. Look at the ladybug beside it, and you can tell how little it is.', show: { kind: 'icon', name: 'rock~little-round-gray-smooth' } },
-        { say: 'This rock is big, so the same ladybug looks tiny now.', show: { kind: 'icon', name: 'rock~big-round-gray-smooth' } },
-        { say: 'A rock that is bigger than you are is called a boulder. Only climb on one with a grown-up right there.', show: { kind: 'icon', name: 'boulder' } },
-        { say: 'A little rock like this is called a pebble. Pebbles are for looking at, and never for putting in your mouth.', show: { kind: 'icon', name: 'pebble' } },
+        { say: 'This rock is big! Now the same ladybug looks tiny.', show: { kind: 'icon', name: 'rock~big-round-gray-smooth' } },
+        { say: 'A rock that is bigger than you are is called a boulder. Only climb on one with a grown-up right there to help you.', show: { kind: 'icon', name: 'boulder' } },
+        { say: 'A little rock like this is called a pebble. Pebbles are nice to look at and to hold, and they are never for putting in your mouth.', show: { kind: 'icon', name: 'pebble' } },
         { say: 'Rocks have shapes. This rock is round, this one is flat, and this one is pointy.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-white-smooth' }, { kind: 'icon', name: 'rock~big-flat-brown-smooth' }, { kind: 'icon', name: 'rock~big-pointy-white-rough' }] } },
         { say: 'Rocks have colors. This rock is brown, this one is white, and this one is speckled, which means it is covered with little spots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rock~big-round-brown-smooth' }, { kind: 'icon', name: 'rock~big-round-white-smooth' }, { kind: 'icon', name: 'rock~big-round-speckled-smooth' }] } },
         { say: 'Rocks have textures too, and texture is how something feels. This rock is smooth, and this one is rough, with cracks and bumps all over it.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-brown-smooth' }, b: { kind: 'icon', name: 'rock~big-round-brown-rough' } } },
         { say: 'Which rock is flat and gray? This one! The other rock is flat too, and its color is brown.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-flat-gray-rough' }, b: { kind: 'icon', name: 'rock~big-flat-brown-smooth' } } },
-        { say: 'Which words tell about this rock? Little, pointy and speckled. All three words have to be right.', show: { kind: 'icon', name: 'rock~little-pointy-speckled-rough' } },
+        { say: 'Which words tell about this rock? Little, pointy and speckled. All three words have to be right, or we try again.', show: { kind: 'icon', name: 'rock~little-pointy-speckled-rough' } },
         { say: 'How were these rocks sorted? By size! The big rocks are all in this pile, and the little ones are in that pile.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~big-rock' }, b: { kind: 'icon', name: 'pile~little-rock' } } },
         { say: 'How were these rocks sorted? By texture! This pile is all smooth, and that pile is all rough. We can sort rocks by shape or by color, too.', show: { kind: 'pair', a: { kind: 'icon', name: 'pile~smooth-rock' }, b: { kind: 'icon', name: 'pile~rough-rock' } } },
         { say: 'These piles are sorted by shape. Which pile does this rock go in? The rock is pointy, so it goes in the pile of pointy rocks.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-pointy-white-rough' }, b: { kind: 'icon', name: 'pile~pointy-rock' } } },
         { say: 'A rock can even tell you where it has been. What most likely happened to this rock? A river rolled it for years, and all that bumping wore its sharp edges away.', show: { kind: 'icon', name: 'rock~big-round-gray-smooth' } },
         { say: 'What most likely happened to this rock? It broke off a bigger rock. That is why it is rough, and why its edges are still sharp.', show: { kind: 'icon', name: 'rock~big-pointy-gray-rough' } },
         { say: 'Which rock did a river most likely roll for years? The smooth, round one. Which rock most likely broke off a bigger rock? The rough, pointy one.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock~big-round-white-smooth' }, b: { kind: 'icon', name: 'rock~big-pointy-brown-rough' } } },
-        { say: 'Your turn. With a grown-up, pick up a rock as big as your hand. Tell its size, shape, color and texture, and guess where it has been.', show: { kind: 'icon', name: 'rock~big-flat-speckled-rough' } },
+        { say: 'Your turn, with a grown-up. Pick up a rock as big as your hand. Tell its size, shape, color and texture, and guess where it has been.', show: { kind: 'icon', name: 'rock~big-flat-speckled-rough' } },
       ],
       pictures: [{ serial: 'P41', step: 0, alt: 'Rocks of many sizes, shapes and colors spread on a table, a speckled pink one among them' }, { serial: 'P355', step: 13, alt: 'Smooth, round rocks on the bank of a river, with a child and a grown-up beside them' }],
     },
@@ -10692,14 +10692,14 @@ function K_SCIENCE_MODULES() { return [
         { say: 'Gravel is lots of little rocks. We spread it out to make a driveway, and it crunches when a car drives over it.', show: { kind: 'pair', a: { kind: 'icon', name: 'gravel~tray' }, b: { kind: 'icon', name: 'driveway~use' } } },
         { say: 'Look at the wall. Here is one way we use rocks. Which one is another way? The road! Crushed rock is under most roads, and it helps to hold them up.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'road~use' } } },
         { say: 'Soil is dark and crumbly. Worms live in it, and roots grow down in it. That is how we get carrots from a garden and corn from a field.', show: { kind: 'row', items: [{ kind: 'icon', name: 'soil~tray' }, { kind: 'icon', name: 'garden~use' }, { kind: 'icon', name: 'field~use' }] } },
-        { say: 'A farmer digs up the soil to make it loose. What comes next? Plant the seeds. And after that? Water them, so they can start to grow.', show: { kind: 'icon', name: 'soil~tray' } },
+        { say: 'A farmer digs up the soil to make it loose. What comes next? Plant the seeds. Water them after that, because every seed needs a drink before it can grow.', show: { kind: 'icon', name: 'soil~tray' } },
         { say: 'People can change what the Earth gives them. Clay is a sticky kind of soil, and we can shape it like dough.', show: { kind: 'icon', name: 'clay~tray' } },
         { say: 'People dig up clay and shape it into bricks or a pot. What comes next? Bake it until it is hard, in an oven much hotter than yours.', show: { kind: 'row', items: [{ kind: 'icon', name: 'clay~tray' }, { kind: 'icon', name: 'bricks~use' }, { kind: 'icon', name: 'pot~use' }] } },
         { say: 'What is this bowl made from? Clay! Somebody shaped it with their hands, and then it was baked.', show: { kind: 'icon', name: 'bowl~use' } },
         { say: 'Sand is mostly tiny bits of rock, and it pours right through your fingers. Pack wet sand in a bucket, turn the bucket over, and there is your castle.', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'castle~use' } } },
         { say: 'Here is a surprise. People melt sand until it is runny like honey. What comes next? Shape it and let it cool, and now it is glass!', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'glass~use' } } },
-        { say: 'What is this wall made from? Rocks. And what is the glass in this window made from? Sand, just like a castle at the beach.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'window~use' } } },
-        { say: 'Clean water is for drinking and for cooking noodles. We wash our hands with water too. Rub on the soap, and then rinse off the soap.', show: { kind: 'row', items: [{ kind: 'icon', name: 'water~drink' }, { kind: 'icon', name: 'water~cook' }, { kind: 'icon', name: 'water~wash' }] } },
+        { say: 'What is this wall made from? Rocks. What is the glass in this window made from? Sand, the very same stuff you pack into a castle at the beach.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'window~use' } } },
+        { say: 'Clean water is for drinking and for cooking noodles. We wash our hands with water too. First rub on the soap and count to twenty, and then rinse off the soap.', show: { kind: 'row', items: [{ kind: 'icon', name: 'water~drink' }, { kind: 'icon', name: 'water~cook' }, { kind: 'icon', name: 'water~wash' }] } },
         { say: 'Which one is another way to use water? Boats float on it. Firefighters spray water from a hose to put out a fire, and that is a job for grown-ups.', show: { kind: 'pair', a: { kind: 'icon', name: 'water~boat' }, b: { kind: 'icon', name: 'water~hose' } } },
         { say: 'Listen. It is sticky, and we can shape it like dough. Which one is it? Clay! Water is too runny to shape.', show: { kind: 'pair', a: { kind: 'icon', name: 'clay~tray' }, b: { kind: 'icon', name: 'water~tray' } } },
         { say: 'Which one do we stack up to build a wall? Rocks! A pile of sand would slide right down.', show: { kind: 'pair', a: { kind: 'icon', name: 'rocks~tray' }, b: { kind: 'icon', name: 'sand~tray' } } },
@@ -30454,7 +30454,7 @@ Object.assign(GENERATORS, {
 // What a screen reader says for each magnet drawing: what the picture shows, never what the magnet will do.
 const QRS3_MAGNET_NAMES = { 'can~soup': 'soup can', 'screw~big': 'screw', 'foil~sheet': 'crumpled sheet of foil', 'magnet~bar': 'magnet with a red end and a blue end', ...Object.fromEntries(QRS3_JUMPS.map((j) => [`magnet~${j.how}-${j.what}`, { near: `magnet near a ${j.what}`, far: `magnet far from a ${j.what}`, paper: `magnet, a sheet of paper and a ${j.what}` }[j.how]])),
   ...Object.fromEntries(['red-blue', 'blue-red', 'red-red', 'blue-blue'].flatMap((e) => { const [a, b] = e.split('-'); return [[`magnets~${e}`, `two magnets side by side, a ${a} end facing a ${b} end`], [`magnets~up-${e}`, `two magnets, one above the other, a ${a} end facing a ${b} end`]]; })),
-  'fridge~drawing': 'drawing on a fridge', 'pole~fish': 'toy fish on a string, going up', 'crane~scrap': 'crane with old steel, going up', 'cupboard~shut': 'cupboard with its door shut', 'ring~float': 'one ring up above another', 'car~away': 'toy car rolling away', 'boat~away': 'toy boat floating away', 'train~away': 'red train car rolling away' };
+  'fridge~drawing': 'drawing on a fridge', 'pole~fish': 'toy fish on a string', 'crane~scrap': 'crane lifting old cans and car parts', 'cupboard~shut': 'cupboard with its door shut', 'ring~float': 'one ring up above another', 'car~away': 'toy car rolling away', 'boat~away': 'toy boat floating away', 'train~away': 'red train car rolling away' };
 // ==== end of pass QR, engineer S3, part 4 ====
 // What each early color is like, so an explanation ties a color back to the thing its lesson named (pass JP).
 // Listen and Point (pass LS): the six animals the app can draw that make a sound a small child knows, each said in the lesson.

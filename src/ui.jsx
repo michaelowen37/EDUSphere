@@ -890,8 +890,12 @@ function SavedWorkNote({ text, onDone }) {
   );
 }
 
+// Kindergarten science's piles, rocks, trays, uses and magnets hold more than one small thing each, so on an answer tile they are drawn a little
+// larger than a lone icon, still inside three tiles in a row on a small phone (pass QR, engineer S3; QRS3_ROOMY names them by their looks).
+const QRS3_ROOMY = /^(?:pile~|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
 function IconPic({ name, size = 90, tile = false, grow = null }) {
   const [base, look] = String(name).split('#')[0].split('~');
+  if (tile && look && QRS3_ROOMY.test(name)) size = Math.round(size * 1.28);
   // A unique id for this drawing's clip paths (the people's coats and faces, pass MR), so two of one person on a page never share one.
   const uid = useId().replace(/:/g, '');
   const gold = C.gold; const green = C.green; const grey = '#8A9086'; const blue = '#4A86C5'; const red = '#C9573E'; const brown = '#8B5A2B';

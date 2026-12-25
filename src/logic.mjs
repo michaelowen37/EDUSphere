@@ -29433,7 +29433,7 @@ export const qtsaHeard = (tok) => { const f = qtsaRead(tok); const own = QTSA_HE
 // name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
 const qtsaT = (t) => `studio:${t}`; const qtsaSome = (rng, xs, n) => shuffle(rng, [...xs]).slice(0, n); const qtsaWho = (w) => QTSA_KIDS[w];
 const qtsaAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
-  explain: o.explain, visual: o.see || (o.show ? { kind: 'studio', show: o.show } : null), explainVisual: null,
+  explain: o.explain, ...(o.yes === undefined && [o.answer, ...o.wrong.map(([c]) => c)].every((c) => /^(?:icon|swatch):/.test(c)) ? { sideBySide: true } : null), visual: o.see || (o.show ? { kind: 'studio', show: o.show } : null), explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 
 // Listening with my brain and body. What did he leave, where, and what color is it? Two children in one tale, each with a thing and a

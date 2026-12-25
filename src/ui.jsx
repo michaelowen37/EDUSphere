@@ -2520,7 +2520,7 @@ const ICON_LOOKS = {
   // the car's seat belt, which the safety lessons show.
   'belt~waist': ({ dk }) => (
     <g>
-      <path d="M8 46 Q10 24 50 24 Q90 24 92 46 L92 54 Q88 36 50 36 Q12 36 8 54 Z" fill={dk ? '#8A5A2E' : '#6B4423'} stroke={dk ? '#D9A66C' : '#4A2E17'} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M8 46 Q10 24 50 24 Q90 24 92 46 L92 54 Q88 36 50 36 Q12 36 8 54 Z" fill={dk ? '#BB8247' : '#6B4423'} stroke={dk ? '#D9A66C' : '#4A2E17'} strokeWidth="3" strokeLinejoin="round" />
       <path d="M8 46 Q14 62 50 62 Q86 62 92 46 L92 62 Q86 80 50 80 Q14 80 8 62 Z" fill="#A5672F" stroke={dk ? '#D9A66C' : '#4A2E17'} strokeWidth="3" strokeLinejoin="round" />
       <circle cx="73" cy="68" r="2.4" fill="#3A2412" /><circle cx="82" cy="64.5" r="2.4" fill="#3A2412" />
       <rect x="36" y="56" width="28" height="30" rx="5" fill="none" stroke="#5A3F0C" strokeWidth="8" />

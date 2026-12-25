@@ -4942,7 +4942,7 @@ function LETTER_MODULES() { return [
         { say: 'You can go back a step, too. What letter comes just before N? M does, because you say M and then N.', show: { kind: 'letters', text: 'M N' } },
         // The way to find a letter one is not sure of, which every order bank's reasons send the child back to.
         { say: 'If you are not sure, start at a letter you know. To find what comes after T, say Q, R, S, T, and the next one is U.', show: { kind: 'letters', text: 'Q R S T U' } },
-        { say: 'Keiko says some letters. A, B, D, E. Which letter did she skip? She skipped C, which goes between B and D.', show: { kind: 'letters', text: 'A B C D E', highlight: 'C' } },
+        { say: 'Keiko says some letters. A, B, D, E. Which letter did she skip? She skipped C, which goes between B and D.', show: { kind: 'letters', text: 'A B C D E' } },
         { say: 'Can you find a letter when you hear its name? Tap the letter W. Here it is, beside H and R.', show: { kind: 'letters', text: 'H R W', highlight: 'W' } },
         { say: 'A word is letters in a row. Jam starts with J, so J is the first letter of this word.', show: { kind: 'letters', text: 'JAM', highlight: 'first' } },
         { say: 'The last letter of jam is M, because M is at the end of this word.', show: { kind: 'letters', text: 'JAM', highlight: 'M' } },

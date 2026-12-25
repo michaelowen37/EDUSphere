@@ -91,8 +91,10 @@ const heardWords = (q) => { const shown = seenIn(q.visual); const printed = word
   return [...new Set(words(q.story).filter((x) => !printed.includes(x) && !shown.includes(x) && !FRAME.has(x)))]; };
 // Since pass QR: the words three kinds' reasons say in their own fixed sentence, whatever the question, which the card happens to say too
 // (seeds 1 to 60 read, each reason beside its answers). "The letter f says fff" and the card's "This word says cat"; "still has its first
-// letter, so nothing was taken away" and the card's "Take away its first letter"; "that is not what you hear" and the line's own "You are
-// so hot", where all three answers start with you. None of them tells one answer from another.
+// letter, so nothing was taken away" and the card's "Take away its first letter"; "that is not what you hear" (and the question's own
+// "Which line says what you heard?") and the line's own "You are so hot", where all three answers start with you. None of them tells one
+// answer from another. And every reason ends "Have another try.", which is read off first (Spell a word's card says "the letters we have").
+const REASON_TAIL = / Have another try\.$/;
 const REASON_SAYS = { 'qr5-change-letter': ['says'], 'qr5-change-away': ['away', 'first', 'last'], 'qr8-sight-line': ['you'] };
 const flat = (t) => String(t || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -185,7 +187,7 @@ for (const theme of ['light', 'dark']) {
     // What the voice would have said that a device with a voice never prints: the words of the whole setup that its printed setup
     // leaves out, less the letter the question shows in its own picture and the words that only frame a sentence (the sound to
     // hear, the word or the name to hear). A which-sound question's own sounds are its choices, read by the numbers check.
-    const added = heardWords(q);
+    const added = heardWords(q); const own = Object.hasOwn(REASON_SAYS, g) ? REASON_SAYS[g] : [];
     const where = `${g} s${seed}`;
     await show(page, g, seed);
     // Before Ready: the card and its words, no answers, no Check answer, Ready above the fold, every word readable.
@@ -222,7 +224,7 @@ for (const theme of ['light', 'dark']) {
     // After Ready a hiding kind shows its picture and its question alone, with no setup line.
     // (The sign word kind prints its setup after Ready, since round one's code read in pass NH: its words name no letter and point at the sign.)
     if (card.hides && (!s.picture === !!q.visual || (s.setup === null ? null : flat(s.setup)) !== (want.story ? flat(want.story) : null))) faults.alone.push({ where, step: 'after Ready', picture: s.picture, setup: s.setup });
-    if (added.some((x) => words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
+    if (added.some((x) => !own.includes(x) && words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
     if (card.sounds && (s.choices.some((c, i) => c.number !== String(i + 1) || c.face !== String(i + 1)) || s.choices.some((c) => card.sounds.includes(c.face)))) faults.numbers.push({ where, faces: s.choices.map((c) => c.face) });
     if (card.sounds && new Set(s.numberTops).size !== 1) faults.row.push({ where, tops: s.numberTops });
     if (s.focused !== `choice:${q.choices[0]}`) faults.focus.push({ where, step: 'after Ready', focused: s.focused });
@@ -243,8 +245,7 @@ for (const theme of ['light', 'dark']) {
     // leaves one), so only there may the reason not print a word the card added; it is always shown. Since pass NI the reason may name the
     // picture tapped (a picture kind's card said the pictures' names), which points at no answer still open.
     const tapped = words(q.whyNot && q.whyNot[wrong] ? q.whyNot[wrong].name : '');
-    const own = Object.hasOwn(REASON_SAYS, g) ? REASON_SAYS[g] : [];
-    if (!s.feedback || (q.choices.length >= 3 && added.some((x) => !tapped.includes(x) && !own.includes(x) && words(s.feedback).includes(x)))) faults.reason.push({ where, feedback: flat(s.feedback), added });
+    if (!s.feedback || (q.choices.length >= 3 && added.some((x) => !tapped.includes(x) && !own.includes(x) && words(flat(s.feedback).replace(REASON_TAIL, '')).includes(x)))) faults.reason.push({ where, feedback: flat(s.feedback), added });
     if (!lonesHeld(s.feedback)) faults.reason.push({ where, lone: s.feedback });
     { const want2 = ellsIn(s.feedback); const got = s.ells.map((e) => e.t); if (want2.length) ellReasons += 1; if (JSON.stringify(got) !== JSON.stringify(want2) || s.ells.some((e) => !e.serif)) faults.ells.push({ where, step: 'reason', want: want2, got: s.ells }); }
     if (s.card) faults.together.push({ where, step: 'after a wrong tap' });

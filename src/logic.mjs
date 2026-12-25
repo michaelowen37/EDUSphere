@@ -27496,7 +27496,7 @@ function BIZK_MODULES() { return [
         { say: 'People need food, water, clothing and a home. A stand has needs of its own! Calista is going to sell juice, so she needs oranges.', show: { kind: 'stall', show: 'one.orange' } },
         { say: 'She needs cups too. Nobody wants juice poured into their hands!', show: { kind: 'stall', show: 'one.cups' } },
         { say: 'Calista would love some balloons for the stand. They would look nice, but she can sell juice without them, so balloons are a want.', show: { kind: 'stall', show: 'one.balloon' } },
-        { say: 'Which one must the juice stand have? The oranges. Which one can the juice stand do without? The balloons, or a string of flags, or pretty lights.', show: { kind: 'stall', show: 'one.balloon+one.flags+one.lights' } },
+        { say: 'Which one must the juice stand have? The oranges. Which one can the juice stand do without? The balloons, or a string of flags, or pretty lights.', show: { kind: 'stall', show: 'one.orange+one.balloon+one.flags' } },
         { say: 'Other stands need other things. A painting stand must have paint and paper, and a bike wash must have a sponge and a bucket.', show: { kind: 'stall', show: 'one.paint+one.paper+one.bucket' } },
         { say: 'The oranges are four coins, and the cups are two. How many coins does it cost to make the juice? Four and two make six, so six coins is the cost.', show: { kind: 'stall', show: 'tag.orange.4+tag.cups.2' } },
         { say: 'The cost comes first. Calista has to spend six coins before the stand earns even one!', show: { kind: 'stall', show: 'out.6' } },

@@ -16507,6 +16507,9 @@ export const COLOR_PAGES = {
   // Kindergarten social studies (pass QT, engineer CD): George Washington and Columbus have lessons of their own, each with its page.
   'george-washington': ['D504', 'General George Washington in a long coat and a three-cornered hat, sitting on a big horse in a snowy camp, two pointed tents and a small campfire behind him, bare trees and a rail fence with snow on it, drawn as an outline to color'],
   'columbus-crosses-the-ocean': ['D505', 'Three wooden sailing ships with big square sails crossing a wavy ocean, a small island with palm trees far ahead, seabirds over the ships, two fish jumping and a big sun with striped clouds, drawn as an outline to color'],
+  // Coloring pages of the two new History lessons (pass QT, engineer CE): the globe with a letter and an airplane, and a corner of a town. No people.
+  'find-texas-on-the-globe': ['D507', 'A big round globe on its stand on a table, the shapes of North America, South America and the Atlantic Ocean on it, a toy airplane with stripes beside it, an open envelope and a cup with two pencils, drawn as an outline to color'],
+  'community-city-state-country': ['D508', 'A street corner in a town with a small shop with a striped awning, a tall apartment house with flower pots in its windows, a raised garden bed full of big leafy plants, a watering can, a bench and a big round tree, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

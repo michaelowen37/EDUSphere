@@ -23866,10 +23866,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'needs-and-wants',
-    order: 2,
+    order: 4,
     title: 'Needs first',
     tagline: 'How a family chooses what to buy',
-    requires: ['rules-and-helpers'],
+    requires: ['jobs-people-do'],
     lesson: {
       // Pass QT (engineer CB; 19 TAC §113.1, Adopted 2026, K.7B and K.7D). In plain terms: pre-K 4's What people need names the four needs. This
       // lesson is about choosing. The money for the week cannot buy everything, so needs come first, and a want is bought only when every need is
@@ -23906,10 +23906,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'our-flag-and-holidays',
-    order: 3,
+    order: 7,
     title: 'Days we remember',
     tagline: 'Five holidays, and why we keep them',
-    requires: ['needs-and-wants'],
+    requires: ['our-pledges'],
     lesson: {
       // Rebuilt in pass QT (engineer CD; reader KRD's lesson 3). Its flag half moved into Our two flags, and its holiday half grew into this lesson,
       // with K.13C, which no lesson taught: Veterans Day thanks everyone who served, and Memorial Day remembers those who died serving. The step up
@@ -23946,10 +23946,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'jobs-people-do',
-    order: 4,
+    order: 3,
     title: 'Helpers who serve',
     tagline: 'Our town, our country, and why people work',
-    requires: ['our-flag-and-holidays'],
+    requires: ['voting-in-class'],
     lesson: {
       // Pass QT (engineer CA): pre-K 4's Helpers all around knows a police officer and a firefighter by their tools. This one meets the three
       // helpers the Texas standard adds, a military member, a veteran and an elected official (TEKS K.13A, K.13B), says how each one helps, and
@@ -23983,10 +23983,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'voting-in-class',
-    order: 5,
+    order: 2,
     title: 'We vote',
     tagline: 'In class, in town and in our country',
-    requires: ['jobs-people-do'],
+    requires: ['rules-and-helpers'],
     lesson: {
       // Pass QT (engineer CA): pre-K 4's Our class votes says one vote each and more votes win. This one ends a vote every way it can end (a
       // winner, a tie, votes still to come), says what a vote cannot choose, and takes voting out of the classroom: a ballot, a citizen who is
@@ -24021,10 +24021,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'our-two-flags',
-    order: 6,
+    order: 5,
     title: 'Our two flags and what they stand for',
     tagline: 'Fifty stars, thirteen stripes and one lone star',
-    requires: ['voting-in-class'],
+    requires: ['needs-and-wants'],
     lesson: {
       // Rebuilt in pass QT (engineer CD; reader KRD's lesson 6, which joins the flag half of the old Our flag and holidays). The step up from pre-K
       // 4's Two flags and a promise: there a child tells the flags apart, and here the parts have meanings, the flags have a rule for one pole and
@@ -24061,10 +24061,10 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'people-who-shaped-us',
-    order: 7,
+    order: 8,
     title: 'Three people who shaped Texas',
     tagline: 'Austin, Navarro and Houston',
-    requires: ['our-two-flags'],
+    requires: ['our-flag-and-holidays'],
     lesson: {
       // Rebuilt in pass QT (engineer CD; the third part of reader KRD's split of People who shaped Texas and America, whose Washington and Columbus
       // have lessons of their own now). Three Texans, each by what he did, and what Texas was, in order, on three maps. Austin stays beside Navarro
@@ -24100,7 +24100,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'our-pledges',
-    order: 8,
+    order: 6,
     title: 'The two pledges',
     tagline: 'Words we say to our flags, and what they mean',
     requires: ['our-two-flags'],
@@ -24147,91 +24147,181 @@ function KINDER_CIVICS_MODULES() { return [
     title: 'Over, under, near and far',
     tagline: 'Words that tell where a thing is',
     lesson: {
-      // Earmark E3, pass KM (TEKS K.3A, spatial terms including over, under, near, far, left and right, and K.3B, places on the
-      // school campus and their relative locations): each word shown on a picture, left and right from the child's own
-      // hands, and the school's places told from the front door.
-      paragraphs: ['Words like over, under, near, far, left and right tell where a thing is. A bird can be over a table, which means above it, higher up. A cat can be under the table, lower down.', 'Near means close. A ball near a tree is right beside it. Far means a long way off, like a house far from the tree, way up a hill.', 'Left and right are the two sides. Hold up your hands. Your left hand is on your left side, and your right hand is on your right side. In a picture, a ball can be on the left and a block on the right.', 'We use these words at school. The library is near the front door. The playground is far from the front door, at the back. The gym is on the left of the hall, and the office is on the right. To tell someone where something is, pick a thing they know and say where yours is from it. The lunch room is near the gym. The ball is under the bench.'],
-      keyIdea: 'Over and under, near and far, left and right. Those words tell where a thing is.',
-      example: { kind: 'icon', name: 'table', caption: 'The bird is over the table. The cat is under the table.' },
+      // Pass QT (engineer CE; the lesson was pass KM's): pre-K 4 says the words over, under, next to and between. This one tells near and far from
+      // one place and then from another, so the same cup is both, puts two words together to find one thing out of four, and sorts words that tell a
+      // place from words that only tell about a thing.
+      paragraphs: ['Some words tell where a thing is. Over means up above, and under means down below. A bee can be over a bridge while a bird is under it.', 'Left and right are the two sides. Hold up both hands and look at the backs of them, with your thumbs out. The hand that makes a letter L is your left hand, so that is your left side.', 'Near means close by, and far means a long way off. It depends on where you start from. A cup beside the tree is near the tree, and the same cup is far from the house.', 'Two words together can find one thing out of many, such as under the bridge and on the left. Words like it was a gift tell about a thing, but they do not tell where it is.'],
+      keyIdea: 'Over, under, near, far, left and right tell where a thing is. Near and far depend on the place you start from.',
+      example: { kind: 'atlas', show: 'yard.l.cup.teddy', caption: 'The cup is near the tree, and it is far from the house.' },
       script: [
-        { say: 'Where is the ball? Words like over, under, near, far, left and right tell where a thing is.', show: { kind: 'icon', name: 'ball' } },
-        { say: 'This bird is over the table, and this cat is under the table. Over means higher up, and under means lower down.', show: { kind: 'icon', name: 'table' } },
-        { say: 'Near means close. This ball is near the tree, right beside it. Far means a long way off. The house is far from the tree, way up the hill.', show: { kind: 'icon', name: 'hill' } },
-        { say: 'Left and right are the two sides. Hold up your hands. Your left hand is on your left side, and your right hand is on your right side.', show: null },
-        { say: 'In this picture the ball is on the left and the block is on the right.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'block' } } },
-        { say: 'We use these words at school. The library is near the front door. The playground is far from the front door, at the back. The gym is on the left of the hall, and the office is on the right.', show: { kind: 'map', region: 'town', spots: [[22, 84, 'front door'], [36, 70, 'library'], [60, 40, 'gym'], [100, 40, 'office'], [130, 14, 'playground']] } },
-        { say: 'To tell someone where something is, pick a thing they know and say where yours is from it. The lunch room is near the gym. The ball is under the bench.', show: null },
-        { say: 'Over and under, near and far, left and right. Those words tell where a thing is.', show: { kind: 'flow', steps: ['over', 'under', 'near', 'far', 'left', 'right'] } },
+        { say: 'Imelda lost her hat at the park. Where is it? Some words tell where a thing is, and those are the words that can help her.', show: { kind: 'atlas', show: 'thing.hat' } },
+        { say: 'The bird flies over the bridge, up above it. The butterfly is under the bridge, down below it.', show: { kind: 'atlas', show: 'bridge.bird.x.x.butterfly' } },
+        { say: 'Where is the bee now? Over the bridge, buzzing along high above it. And where is the balloon? It got loose from somebody, so it floats under the bridge, close to the water.', show: { kind: 'atlas', show: 'bridge.x.bee.balloon.x' } },
+        { say: 'Hold up both hands and look at the backs of them, with your thumbs out. The hand that makes a letter L is your left hand. The other one is your right hand.', show: { kind: 'atlas', show: 'hands.both' } },
+        { say: 'Left and right are the two sides. Which one is on the left side of the tree? The drum is. Which one is on the right side of the tree? The ball.', show: { kind: 'atlas', show: 'side.drum.ball' } },
+        { say: 'Near means close by, and far means a long way off. Which one is near the tree? The cup. Which one is far from the tree? The teddy bear, way over by the house.', show: { kind: 'atlas', show: 'yard.l.cup.teddy' } },
+        { say: 'Nothing moved, but now start from the house. Which one is near the house? The teddy bear. And which one is far from the house? The cup! So near and far depend on the place you start from.', show: { kind: 'atlas', show: 'yard.l.cup.teddy' } },
+        { say: 'This time the shoe is near the tree and far from the house. The book is near the house and far from the tree.', show: { kind: 'atlas', show: 'yard.r.shoe.book' } },
+        { say: 'Two words can find one thing out of four. Which one is over the bridge, on the left? The bee and the bird are both over it, but only the bee is on the left.', show: { kind: 'atlas', show: 'bridge.bee.bird.butterfly.balloon' } },
+        { say: 'Which one is under the bridge, on the right? Look under it first, and then look right. The balloon is there, and the butterfly is on the left.', show: { kind: 'atlas', show: 'bridge.bee.bird.butterfly.balloon' } },
+        { say: 'Can you tell me about your hat, her grandpa asks. It was a gift, Imelda says, and it is brand new. It is my favorite! All of that is true, but none of it tells where the hat is.', show: { kind: 'atlas', show: 'thing.hat' } },
+        { say: 'Which one tells where the hat is? It is under the bench. Those words tell a place, so now she can find it.', show: { kind: 'atlas', show: 'bench.under.hat' } },
+        { say: 'Where is the ball? It is on the left side of the bench. And the drum? It is on the right side of the bench.', show: { kind: 'atlas', show: 'bench.left.ball+bench.right.drum' } },
+        { say: 'The shoe is nowhere near. It is far from the bench, way out in the grass.', show: { kind: 'atlas', show: 'bench.far.shoe' } },
+        { say: 'Now you try, with your grown-up. Hide a teddy bear or another toy, and tell where it is with two words, like under and left. Can your grown-up find it? Then trade places.', show: { kind: 'atlas', show: 'thing.teddy' } },
       ],
-      pictures: [{ serial: 'P50', step: 2, alt: 'A ball beside a tree in a field, a house far away up a hill behind' }],
+      pictures: [{ serial: 'P404', step: 0, alt: 'A girl of about five with two short blond braids and fair skin in a green jacket, standing on a park path with one hand flat on top of her bare head and looking around, her grandpa beside her, a man with a white beard and a brown coat' }, { serial: 'P50', step: 5, alt: 'A white cup beside a leafy tree in front, and a small house far away up a path with a brown teddy bear on its step' }],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.2D (describe relative location using the spatial terms near and far) and 113.1(b)(8)(A) (use spatial terms, including over, under, near, far, left, and right, to describe relative location), and NCSS Theme III (People, Places, and Environments).'],
-    generators: ['ck-where-is', 'ck-tap-side', 'ck-where-word', 'ck-where-is', 'ck-tap-side'],
+    generators: ['ck-where-is', 'ck-tap-side', 'ck-near-far', 'ck-two-words', 'ck-where-word'],
   },
   {
     id: 'maps-and-globes',
     order: 10,
     title: 'Maps and globes',
-    tagline: 'A drawing of a place from above, and a model of the whole Earth',
+    tagline: 'A map has a key, and a globe is a model of the whole Earth',
     requires: ['near-far-left-right'],
     lesson: {
-      // Earmark E3, pass KM (TEKS K.3C, identify and use geographic tools that aid in determining location, including maps
-      // and globes, and K.14D, create and interpret visuals, including pictures and maps): what a map is, what its marks
-      // stand for, how to follow one, what a globe is and why a flat map of the world cannot be exact, and drawing a map.
-      paragraphs: ['A map is a drawing of a place as if you looked down on it from above, like a bird. A map of a school shows the building, the office and the playground. On a map, little pictures and colors stand for real things. A blue line is a river. A green patch is a park. A small square can be a house.', 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side. The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', 'Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with its towns. You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.'],
-      keyIdea: 'A map is a drawing of a place from above. A globe is a round model of the whole Earth.',
-      example: { kind: 'icon', name: 'globe', caption: 'A globe is a round model of the whole Earth. Blue is the water, and green and brown are the land.' },
+      // Pass QT (engineer CE; the lesson was pass KM's): pre-K 4 finds things on a map of one room, where every mark looks like its thing. Here the marks
+      // are plain shapes that stand for other places on every map, so the child reads the key, follows a path, sees what a river does to a trip, and
+      // tells which job a map, a globe or a photo does.
+      paragraphs: ['A map is a drawing of a place from above, the way a bird would see it. Little shapes on a map stand for real places, and the key tells what each shape stands for. Another map can use the same shapes for other places, so look at the key every time.', 'To use a map, find where you are, and then follow the way to where you want to go. If a river is in between, you have to cross it at the bridge.', 'A globe is a round model of the whole Earth, the planet we live on. Blue on a globe is water, and on ours green is land. Spin it, and you can see every side.', 'A photo shows how a place looks, a map shows the way, and a globe shows the whole Earth. Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with cities like Austin.'],
+      keyIdea: 'A map is a drawing of a place from above, and its key tells what the shapes stand for. A globe is a round model of the whole Earth.',
+      example: { kind: 'atlas', show: 'town.sytc.0+key.school.store.house', caption: 'The key tells what each shape on the map stands for.' },
       script: [
-        { say: 'A map is a drawing of a place as if you looked down on it from above, like a bird. This map shows a school. The big box is the building, the small box is the office, and the far corner is the playground.', show: { kind: 'map', region: 'town', spots: [[50, 50, 'school'], [96, 70, 'office'], [130, 18, 'playground']] } },
-        { say: 'On a map, little pictures and colors stand for real things. A blue line is a river. A green patch is a park. A small square can be a house.', show: { kind: 'icon', name: 'map' } },
-        { say: 'A map helps you find your way. Put your finger on where you are, find where you want to go, and follow the path between them.', show: { kind: 'icon', name: 'map' } },
-        { say: 'A globe is a round model of the whole Earth, the planet we live on. Blue is the water, and green and brown are the land. Spin it, and you can see every side.', show: { kind: 'icon', name: 'globe' } },
-        { say: 'The Earth is round like a ball, so a flat map of the whole world cannot show it exactly. A globe shows the real shape, and a map is easier to carry and to hang on a wall.', show: { kind: 'pair', a: { kind: 'icon', name: 'globe' }, b: { kind: 'icon', name: 'ball' } } },
-        { say: 'Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with its towns.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [78, 76, 'San Antonio']] } },
-        { say: 'You can make a map too. Draw your room from above, a square for your bed and a circle for the rug, and now someone can find your bed without you.', show: { kind: 'icon', name: 'map' } },
-        { say: 'A map is a drawing of a place from above. A globe is a round model of the whole Earth.', show: { kind: 'pair', a: { kind: 'icon', name: 'map' }, b: { kind: 'icon', name: 'globe' } } },
+        { say: 'Emre and his dad are in a town they have never seen before. How will they find their way? They have a map.', show: { kind: 'atlas', show: 'look.map' } },
+        { say: 'A map is a drawing of a place from above, the way a bird would see it.', show: { kind: 'atlas', show: 'town.sytc.0' } },
+        { say: 'On this map, the blue part is a river, and a bridge goes over it. The star shows where Emre is.', show: { kind: 'atlas', show: 'town.sytc.0' } },
+        { say: 'What are the shapes for? Each one stands for a real place, and the key tells which. Here the square stands for the school, the triangle for the store and the circle for the house.', show: { kind: 'atlas', show: 'town.sytc.0+key.school.store.house' } },
+        { say: 'What does the triangle stand for on this map? Look for the triangle in the key. The store is right next to it.', show: { kind: 'atlas', show: 'town.sytc.0+key.school.store.house' } },
+        { say: 'This is another town, and its key is different. Now the triangle stands for the park, the square for the library and the circle for the school. So look at the key every time!', show: { kind: 'atlas', show: 'town.ctys.0+key.library.park.school' } },
+        { say: 'Emre starts at the star and follows the dots. Where does he go? The dots go to the square, and in the key that is the library.', show: { kind: 'atlas', show: 'town.ctys.s+key.library.park.school' } },
+        { say: 'Does he cross the river to get to the school? Yes. The star is on one side of the river, the circle is on the other side, and the key says the circle is the school.', show: { kind: 'atlas', show: 'town.ctsy.0+key.house.park.school' } },
+        { say: 'Is the park on his side of the river? In the key, the triangle is the park, and it is on the same side as the star. So yes, he can walk there and never cross the river.', show: { kind: 'atlas', show: 'town.ctsy.0+key.house.park.school' } },
+        { say: 'A globe is a round model of the whole Earth. The Earth is round like a ball, and so is the globe.', show: { kind: 'atlas', show: 'look.globe' } },
+        { say: 'You can spin a globe to see every side of the Earth. Here is one side of the globe, and here is another.', show: { kind: 'atlas', show: 'globe.a.0+globe.b.0' } },
+        { say: 'Emre puts a star on the globe. Is the star on water or on land? It is on water, because blue on a globe is water.', show: { kind: 'atlas', show: 'globe.a.atl1' } },
+        { say: 'Now the star is on land. This globe shows all the land in green.', show: { kind: 'atlas', show: 'globe.b.land2' } },
+        { say: 'Which one shows the whole Earth? The globe. Which one shows the way to the store? The map, with its roads and its river. And which one was made with a camera? The photo, and it shows how the store looks from the street, with its door.', show: { kind: 'atlas', show: 'look.globe+look.map+look.photo' } },
+        { say: 'Texas is on the globe, but it looks small there, and your street is too small to see at all. A map of Texas shows Texas big, with cities like Austin.', show: { kind: 'atlas', show: 'globe.a.tx+dot.austin' } },
+        { say: 'Now you try, with your grown-up. Draw a map of your room from above. Use a shape for your bed and another shape for the door, and make a key that tells what each shape stands for.', show: { kind: 'atlas', show: 'look.map' } },
       ],
-      pictures: [{ serial: 'P53', step: 0, alt: 'A bird high over a town, the roofs, roads and park seen from above like a map' }, { serial: 'P51', step: 3, alt: 'A globe on its stand, blue oceans and green and brown land, the Americas facing out' }, { serial: 'P52', step: 4, alt: 'A globe beside a ball, both round' }],
+      pictures: [{ serial: 'P405', step: 0, alt: 'A boy of about six with short black hair and warm tan skin in a red and white striped shirt, standing on a sidewalk in a small town and holding one side of an open paper map while his dad holds the other side, a man with short black hair and a blue shirt, both looking at the map' }, { serial: 'P53', step: 1, alt: 'A bird high over a town, the town seen from above like a map' }, { serial: 'P52', step: 9, alt: 'A globe beside a ball, both round' }],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(8)(B) in part (identify and use geographic tools to determine location as they examine places from the past; this lesson teaches the map and the globe as tools for finding a place, and leaves out places from the past) and 113.1(b)(9)(B) in part (recognize and apply basic map elements such as titles, labels, symbols, and legends in the study of historic events; this lesson teaches the colors and small pictures a map uses for real things, and leaves out titles, labels and legends, and the study of historic events), and NCSS Theme III (People, Places, and Environments).'],
-    generators: ['ck-map-what', 'ck-tap-map', 'ck-map-what', 'ck-tap-map', 'ck-map-what'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(8)(B) in part (identify and use geographic tools to determine location as they examine places from the past; this lesson teaches the map and the globe as tools for finding a place, and leaves out places from the past) and 113.1(b)(9)(B) in part (recognize and apply basic map elements such as titles, labels, symbols, and legends in the study of historic events; this lesson teaches a map\'s symbols and reading them by its legend, which it calls a key, and leaves out titles, labels and the study of historic events), and NCSS Theme III (People, Places, and Environments).'],
+    generators: ['ck-map-what', 'ck-map-path', 'ck-map-cross', 'ck-tap-map', 'ck-globe-land'],
+  },
+  {
+    id: 'find-texas-on-the-globe',
+    order: 11,
+    title: 'Find Texas on the globe',
+    tagline: 'Continents, the ocean between them, and the piece where we live',
+    requires: ['maps-and-globes'],
+    lesson: {
+      // Pass QT (engineer CE), new, for K.2A, K.2B and K.2C, which no lesson taught: what a continent is, North America as ours, Europe and the Atlantic
+      // Ocean between, each found on a globe and on a flat map, and Texas as one piece of a continent. The shapes are Natural Earth's outlines.
+      paragraphs: ['A continent is a very large piece of land on Earth. North America is the continent where we live. Europe is another continent, and so are South America and Africa.', 'The Atlantic Ocean is the water between North America and Europe. A plane has to fly over all that water to get from one to the other.', 'A globe and a flat map show the same places. Find the star on the globe, and you can find the same place on the map.', 'Texas is not a continent. It is one state in the United States, and the United States is one country in North America. On a map Texas is near the bottom of our country, right by the water.'],
+      keyIdea: 'A continent is a very large piece of land. We live in North America, the Atlantic Ocean is between us and Europe, and Texas is one piece of our continent.',
+      example: { kind: 'atlas', show: 'gold.flat.na', caption: 'North America, the continent where we live, is in gold.' },
+      script: [
+        { say: 'Kavya has a letter from her aunt, and it came from Europe. Where is that? She gets out the globe to see.', show: { kind: 'atlas', show: 'look.globe' } },
+        { say: 'A continent is a very large piece of land on Earth. The gold part is a continent, and its name is North America. It is the continent where we live.', show: { kind: 'atlas', show: 'gold.flat.na' } },
+        { say: 'A globe and a map show the same places. Here is North America on the globe, and here is North America on the map.', show: { kind: 'atlas', show: 'gold.a.na+gold.flat.na' } },
+        { say: 'This gold part is Europe, another continent. Her aunt lives here.', show: { kind: 'atlas', show: 'gold.a.eu+gold.flat.eu' } },
+        { say: 'What is the star on? It is on the Atlantic Ocean, the water between North America and Europe. The letter had to fly over all of it.', show: { kind: 'atlas', show: 'flat.atl1' } },
+        { say: 'South America is a continent too, right below ours. And this wide one is Africa.', show: { kind: 'atlas', show: 'gold.flat.sa+gold.flat.af' } },
+        { say: 'Which star is on Europe? The second one. The first star is on North America, and the last star is on the Atlantic Ocean.', show: { kind: 'atlas', show: 'flat.na2+flat.eu3+flat.atl3' } },
+        { say: 'Look at the star on the globe. Which map has its star in the same place? This one does, since both of them have a star on Europe.', show: { kind: 'atlas', show: 'globe.a.eu1+flat.eu1' } },
+        { say: 'Where is Texas? This gold part is Texas, near the bottom of our country and right by the water.', show: { kind: 'atlas', show: 'gold.near.tx' } },
+        { say: 'Is the gold part a whole continent? No, Texas is just one piece of North America. A continent is much bigger than that.', show: { kind: 'atlas', show: 'gold.near.tx' } },
+        { say: 'Is the gold part just one piece of a continent? No. Now all of North America is gold, so it is a whole continent.', show: { kind: 'atlas', show: 'gold.near.na' } },
+        { say: 'Which one shows Texas in gold? Not these. This gold part is California, along the ocean, and way up here by Canada is Montana.', show: { kind: 'atlas', show: 'gold.near.cali+gold.near.mont' } },
+        { say: 'Which one shows the United States in gold? This one does. The United States is our whole country, and Texas is part of it.', show: { kind: 'atlas', show: 'gold.near.us' } },
+        { say: 'Which one shows all of North America in gold? This one, with Canada at the top and Mexico at the bottom.', show: { kind: 'atlas', show: 'gold.near.na' } },
+        { say: 'Texas looks small on the globe, and it looks small on a map of so much land. The star shows where it is.', show: { kind: 'atlas', show: 'globe.a.tx+flat.tx' } },
+        { say: 'Now you try, with your grown-up. Find a globe or a map of the world. Put one finger on Texas and one finger on Europe. What is the name of the ocean in between?', show: { kind: 'atlas', show: 'globe.a.0' } },
+      ],
+      pictures: [{ serial: 'P402', step: 0, alt: 'A girl of about five with long wavy black hair and brown skin in a turquoise t-shirt, standing at a round wooden table and touching a globe on its stand with one finger, an open envelope with a folded letter beside the globe, her mom right beside her, a woman with black hair in a low bun and a plum blouse' }, { serial: 'P51', step: 15, alt: 'A globe on its stand, the Americas facing out, blue water and green land' }],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.2A (define a continent as a large piece of land on Earth and locate a continent on a map), K.2B (identify North America as the continent where we live) and K.2C (locate, on a globe and a map, Europe, the Atlantic Ocean, North America, and Texas), and NCSS Theme III (People, Places, and Environments). The shapes of the land are Natural Earth\'s public domain maps.'],
+    generators: ['ck-globe-star', 'ck-globe-on', 'ck-globe-match', 'ck-continent', 'ck-gold-part'],
+  },
+  {
+    id: 'community-city-state-country',
+    order: 12,
+    title: 'My community, city, state and country',
+    tagline: 'Each place is inside a bigger one',
+    requires: ['find-texas-on-the-globe'],
+    lesson: {
+      // Pass QT (engineer CE), new, for K.10A, which no lesson taught, and K.10B, which only a grade 1 lesson taught in part: a community is people, not
+      // a spot on a map, and a city, a state and a country fit one inside the next, so a child can say where they live from small to big.
+      paragraphs: ['A community is a group of people who live and work together. Neighbors who plant a garden are a community, and so is a school class.', 'A city has lots of streets and buildings, and many communities live in it. Austin, Dallas, Houston and San Antonio are cities in Texas.', 'A state has many cities and towns in it. Texas is a state, and so are Florida and California. A country is bigger still. Our country, the United States, has fifty states.', 'Canada and Mexico are countries too, and they are our neighbors. So you live in a community, the community is in a city or a town, that is in a state, and the state is in a country.'],
+      keyIdea: 'A community is a group of people who live and work together. A city is inside a state, and a state is inside a country.',
+      example: { kind: 'atlas', show: 'city.view+gold.near.tx+gold.near.us', caption: 'A city is the smallest of the three, and a country is the biggest.' },
+      script: [
+        { say: 'Aveline and her neighbors are planting a garden together. A community is a group of people who live and work together, so this is a community.', show: { kind: 'atlas', show: 'group.garden' } },
+        { say: 'Which one shows a community? This one does, because these people are cleaning up the park together. And which one does not show a community? The mountains, since there are no people in that picture at all.', show: { kind: 'atlas', show: 'group.clean+land.mountains' } },
+        { say: 'A school class can be a community too. So can the people who buy and sell food at a market.', show: { kind: 'atlas', show: 'group.class+group.market' } },
+        { say: 'Many communities can live in one city. A city has lots of streets and buildings close together.', show: { kind: 'atlas', show: 'city.view' } },
+        { say: 'What is Austin? A city, and it is in Texas. The dot shows where.', show: { kind: 'atlas', show: 'dot.austin' } },
+        { say: 'Dallas, Houston and San Antonio are cities in Texas too.', show: { kind: 'atlas', show: 'dot.dallas+dot.houston+dot.antonio' } },
+        { say: 'What is Texas? A state. A state has many cities and towns inside of it.', show: { kind: 'atlas', show: 'gold.near.tx' } },
+        { say: 'Is Austin inside Texas? Yes, it is just one part of Texas. Is Texas inside Austin? No, Texas is much too big for that.', show: { kind: 'atlas', show: 'dot.austin' } },
+        { say: 'Florida is a state, and so is California. There are fifty states in our country!', show: { kind: 'atlas', show: 'gold.near.fla+gold.near.cali' } },
+        { say: 'What is the United States? A country. It is our country, and all fifty states are part of it.', show: { kind: 'atlas', show: 'gold.near.us' } },
+        { say: 'Is Texas bigger than the United States? No, Texas is just one part of our country.', show: { kind: 'atlas', show: 'gold.near.tx' } },
+        { say: 'Canada and Mexico are countries too. Each one is next to ours.', show: { kind: 'atlas', show: 'gold.near.canada+gold.near.mexico' } },
+        { say: 'Which one shows a state? The one in the middle does, and that is Texas. Which one is the biggest? The United States, because a country is bigger than any city or state in it. And which one is the smallest? The city.', show: { kind: 'atlas', show: 'city.view+gold.near.tx+gold.near.us' } },
+        { say: 'Listen to three names, Dallas, California and Canada. Which one is a city? Dallas is, while California is a state and Canada is a country.', show: { kind: 'atlas', show: 'dot.dallas+gold.near.cali+gold.near.canada' } },
+        { say: 'Now Aveline can say where she lives, from small to big. She lives in the city of Austin, in the state of Texas, in the United States.', show: { kind: 'atlas', show: 'dot.austin+gold.near.tx+gold.near.us' } },
+        { say: 'Now you try, with your grown-up. Say the name of your city or town, then your state, then your country. What is one thing the people in your community do together, like planting a garden?', show: { kind: 'atlas', show: 'group.garden' } },
+      ],
+      pictures: [{ serial: 'P403', step: 0, alt: 'A girl of about six with short curly brown hair and light brown skin in yellow overalls, kneeling at a raised garden bed and setting a small green plant into the soil, three neighbors around the bed helping, a gray-haired man with a watering can, a tall woman with a trowel and a boy of about nine holding another small plant' }],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.10A (define community as a group of people who live and work together) and K.10B (distinguish among the terms community, city, state, and country), and NCSS Theme III (People, Places, and Environments). The shapes of the land are Natural Earth\'s public domain maps.'],
+    generators: ['ck-community', 'ck-place-kind', 'ck-place-name', 'ck-place-show', 'ck-place-inside'],
   },
   {
     id: 'land-water-and-weather',
-    order: 11,
+    order: 13,
     title: 'Land, water and weather where we live',
-    tagline: 'Every place has its own land, water and weather, and that shapes how people live there',
+    tagline: 'Look at the land and the weather, and you can tell how people live there',
     requires: ['maps-and-globes'],
     lesson: {
-      // Earmark E3 part two, pass KN (TEKS K.4A, physical characteristics of place such as landforms, bodies of water,
-      // Earth's resources and weather, and K.4B, how geographic location influences human characteristics of place such as
-      // shelter, clothing, food and activities): flat land, hills and mountains; a river, a lake and the sea; the resources
-      // around us; hot and snowy places; and how people by the sea, in the snow, in the desert and in the Texas Hill Country
-      // build, dress, eat and play. Texas facts checked (the Hill Country and the Colorado River at Austin, the plains, the
-      // coast, the Guadalupe Mountains in the far west, Texas limestone houses).
-      paragraphs: ['Every place has land and water of its own. Some land is flat, like the plains. Some land has hills, and some has mountains, which are so high that snow can sit on top. A river is water that moves along, a lake is still water with land all around it, and the sea, also called the ocean, is huge and salty.', 'The Earth gives every place resources, things people use. Soil for farms, trees for wood, rocks for building, and water to drink. Every place has weather too. Some places are hot most of the year, and some get snow every winter.', 'Where you live shapes how you live, so people build, dress, eat and play by where they live. By the sea, people fish, eat fish, swim and sail, and some houses stand on tall legs called stilts, so high water goes under them. In a snowy place, people wear thick coats, hats and boots, roofs are steep so the snow slides off, and children sled.', 'In a hot, dry desert, people wear light clothes and hats, houses have thick walls that stay cool, water is precious, and a cactus grows well, because it keeps water inside its thick stem. Here in Texas, Austin sits at the edge of the Hill Country, with hills, springs and the Colorado River running through, and many houses are built of the limestone rock from the hills. Texas has flat plains too, a long sea coast, and mountains far in the west.'],
-      keyIdea: 'Every place has its own land, water, resources and weather. Where people live shapes their houses, their clothes, their food and what they do.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'mountain' }, b: { kind: 'icon', name: 'river' }, caption: 'A mountain is high land. A river is water that moves along.' },
+      // Pass QT (engineer CE; the lesson was pass KN's): pre-K 4 names a hill, a mountain, a river, a lake and the ocean. This one asks what they do to
+      // the people who live beside them: a house, a coat, a hat and a dinner each have a reason in the land, the water or the weather. Texas facts: the
+      // Texas Almanac (Physical Regions). Thick walls, tall legs and steep roofs: adobe's slow warming, the flood rules for coast houses, snow on a roof.
+      paragraphs: ['You know hills, mountains, rivers and the ocean. Now look at how people live beside them. Every place has its own land, water and weather, and people build, dress and eat to fit the place.', 'By the sea, some houses stand on tall legs, so high water goes under them, and many people eat fish. In a snowy place, some roofs are steep, so snow slides off, and people wear thick coats.', 'A desert is hot and dry. Very little rain falls, so water is precious, and a cactus grows well, because it keeps water inside its thick stem. Some houses there have thick walls that keep them cool.', 'Texas has many kinds of land. There are mountains far in the west, flat plains near the top, a long sea coast, and hills full of limestone near the middle. Austin sits at the edge of the Hill Country, and many houses there are built of limestone.'],
+      keyIdea: 'Every place has its own land, water and weather. People build, dress and eat to fit the place where they live.',
+      example: { kind: 'atlas', show: 'land.sea+home.stilts', caption: 'Some houses by the sea stand on tall legs, so high water goes under them.' },
       script: [
-        { say: 'Every place has land and water of its own. Some land is flat, like the plains. Some land has hills, and some has mountains, so high that snow can sit on top.', show: { kind: 'pair', a: { kind: 'icon', name: 'hill' }, b: { kind: 'icon', name: 'mountain' } } },
-        { say: 'A river is water that moves along. A lake is still water with land all around it.', show: { kind: 'pair', a: { kind: 'icon', name: 'river' }, b: { kind: 'icon', name: 'lake' } } },
-        { say: 'The sea, also called the ocean, is huge and salty, and it goes on farther than you can see. Texas has a long sea coast.', show: { kind: 'icon', name: 'ocean' } },
-        { say: 'The Earth gives every place resources, things people use. Soil for farms, trees for wood, rocks for building, and water to drink.', show: { kind: 'flow', steps: ['soil', 'trees', 'rocks', 'water'] } },
-        { say: 'Every place has weather too. Some places are hot most of the year, and some get snow every winter.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'snow' } } },
-        { say: 'Where you live shapes how you live, so people build, dress, eat and play by where they live. By the sea, people fish, eat fish, swim and sail, and some houses stand on tall legs called stilts, so high water goes under them.', show: { kind: 'pair', a: { kind: 'icon', name: 'ocean' }, b: { kind: 'icon', name: 'fish' } } },
-        { say: 'In a snowy place, people wear a thick coat, a hat and boots, roofs are steep so the snow slides off, and children sled.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'coat' } } },
-        { say: 'In a hot, dry desert, people wear light clothes and hats, houses have thick walls that stay cool, water is precious, and a cactus grows well, because it keeps water inside its thick stem.', show: { kind: 'icon', name: 'cactus' } },
-        { say: 'Here in Texas, Austin sits at the edge of the Hill Country, with hills, springs and the Colorado River running through, and many houses are built of limestone rock from the hills. Texas has flat plains too, a long sea coast, and mountains far in the west.', show: { kind: 'map', region: 'texas', spots: [[88, 62, 'Austin'], [120, 80, 'coast'], [14, 56, 'mountains']] } },
-        { say: 'Every place has its own land, water, resources and weather, and where people live shapes their houses, their clothes, their food and what they do.', show: { kind: 'flow', steps: ['land', 'water', 'weather', 'how we live'] } },
+        { say: 'Fintan has three cousins, and they all send him postcards. One lives by the sea, one lives where it snows, and one lives in the desert.', show: { kind: 'atlas', show: 'land.sea+land.snow+land.desert' } },
+        { say: 'By the sea, people go out in boats to catch fish, and they eat a lot of it, because the sea is close by. But in a big storm, the water can get very high.', show: { kind: 'atlas', show: 'land.sea' } },
+        { say: 'Why does this house stand on tall legs? So high water goes under it, and the people inside stay dry.', show: { kind: 'atlas', show: 'home.stilts' } },
+        { say: 'In a snowy place, children ride sleds, and people wear thick coats to keep warm. Why is this roof so steep? So snow slides off. If the roof were flat, heavy snow would pile up on it.', show: { kind: 'atlas', show: 'land.snow+home.steep' } },
+        { say: 'The desert is hot and dry. People wear big hats to keep the hot sun off. Very little rain falls, so water is precious, and a cactus grows well, because it keeps water inside its thick stem.', show: { kind: 'atlas', show: 'land.desert' } },
+        { say: 'Why are these walls so thick? To stay cool inside. The sun needs a long time to warm up a thick wall.', show: { kind: 'atlas', show: 'home.thick' } },
+        { say: 'Here in the hills there is a pale rock called limestone. Why do people here build with limestone? The rock is close by.', show: { kind: 'atlas', show: 'land.hills+home.stone' } },
+        { say: 'Heavy snow falls here. Which house fits this place? The house with the steep roof, so the snow slides off.', show: { kind: 'atlas', show: 'land.snow+home.steep' } },
+        { say: 'Does this house fit this place? No. It has thick walls, but it sits low on the ground by the sea, and high water could come in.', show: { kind: 'atlas', show: 'land.sea+home.thick' } },
+        { say: 'Do people here need a different house? No, this one is just right for the desert, with walls that keep the heat out.', show: { kind: 'atlas', show: 'land.desert+home.thick' } },
+        { say: 'Fintan reads a postcard, and it says that children ride sleds and the roofs are steep. Which place is it? It is the snowy place.', show: { kind: 'atlas', show: 'land.snow' } },
+        { say: 'Texas is so big that it has many kinds of land. There are flat plains, green hills and even tall mountains.', show: { kind: 'atlas', show: 'land.plains+land.hills+land.mountains' } },
+        { say: 'What is the land like at the star? Far in the west, there are mountains.', show: { kind: 'atlas', show: 'texas.mountains1+land.mountains' } },
+        { say: 'Near the top of Texas, by this star, the land is flat. Flat land is called plains.', show: { kind: 'atlas', show: 'texas.plains1+land.plains' } },
+        { say: 'And this star is on the coast, where Texas meets the sea.', show: { kind: 'atlas', show: 'texas.sea2+land.sea' } },
+        { say: 'Here the star is near the middle, and there are hills. Austin sits at the edge of the Hill Country, and many houses there are made of limestone.', show: { kind: 'atlas', show: 'texas.hills1+land.hills' } },
+        { say: 'By the sea, in the snow or in the desert, it is the same idea. Every place has its own land, water and weather, and where you live shapes how you live.', show: { kind: 'atlas', show: 'land.sea+land.snow+land.desert' } },
+        { say: 'Now you try, with your grown-up. Look out a window at a house or a building. Is its roof steep or flat? What are its walls made of? Talk about why somebody built it that way.', show: { kind: 'atlas', show: 'home.steep' } },
       ],
-      pictures: [{ serial: 'P54', step: 0, alt: 'Flat plains, green hills and a snow-topped mountain in one landscape' }, { serial: 'P55', step: 5, alt: 'A house on stilts by the sea beside a snowy house with a steep roof' }],
+      pictures: [{ serial: 'P406', step: 0, alt: 'A boy of about five with curly dark brown hair and deep brown skin in an orange sweater, sitting at a kitchen table with three picture postcards laid in a row in front of him, one of a blue sea, one of a snowy forest and one of a yellow desert with a cactus, his grandma right beside him, a woman with short gray hair and deep brown skin in a violet dress' }, { serial: 'P55', step: 2, alt: 'A wooden house on tall legs by the sea, high water passing under it' }, { serial: 'P54', step: 11, alt: 'Flat plains, green hills and a tall gray mountain in one landscape' }],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(8)(C) (identify physical characteristics of place to explain how geographic locations influenced human characteristics), and NCSS Theme III (People, Places, and Environments).'],
-    generators: ['ck-land-water', 'ck-tap-place', 'ck-live-there', 'ck-land-water', 'ck-live-there'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(8)(C) in part (identify physical characteristics of place to explain how geographic locations influenced human characteristics; this lesson teaches how the land, the water and the weather of a place today shape its houses, clothes and food, and leaves out places from the past), and NCSS Theme III (People, Places, and Environments). The shapes of the land are Natural Earth\'s public domain maps.'],
+    generators: ['ck-live-there', 'ck-live-yesno', 'ck-live-why', 'ck-tap-place', 'ck-land-water'],
   },
   {
     id: 'families-and-traditions',
-    order: 12,
+    order: 14,
     title: 'Families alike and different',
     tagline: 'What families do again and again, and kind words for a new way',
     requires: ['needs-and-wants'],
@@ -24273,7 +24363,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'tools-that-help',
-    order: 13,
+    order: 15,
     title: 'Technology at home and school',
     tagline: 'The job stays the same, and the tool changes',
     requires: ['jobs-people-do'],
@@ -47101,104 +47191,9 @@ Object.assign(GENERATORS, {
       whyNot: p3WhyNot(choices, c[1], (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: [CIV_HELPER_WHY[c[1]]] }; },
   // ---------------------------------------------------------------------------------------------------------------
   // Kindergarten social studies banks for earmark E3, part one (pass KM): how a rule is enforced (K.8B), the four
-  // historical figures (K.2), the two pledges (K.9B), where things are (K.3A and K.3B) and maps and globes (K.3C). Each
-  // entry is [what is asked, the choices, the right one, the reason said after], with a setup as the fifth item.
+  // historical figures (K.2) and the two pledges (K.9B). Each entry is [what is asked, the choices, the right one, the reason
+  // said after], with a setup as the fifth item. The banks on where things are and on maps moved in pass QT (qtceWhere and after).
   // ---------------------------------------------------------------------------------------------------------------
-  // Kindergarten social studies banks for earmark E3, part two (pass KN): places (K.4A and K.4B), families and traditions
-  // (K.10, K.11A and K.11B) and technology (K.12A to K.12C).
-  'ck-land-water': (rng) => {
-    const Q = [['What is a river?', ['Water that moves along', 'Still water with land all around', 'Very high land'], 'Water that moves along', 'A river is water that moves along. A lake is still water with land all around it.', null],
-      ['What is a lake?', ['Still water with land all around it', 'Water that moves along', 'Huge salty water'], 'Still water with land all around it', 'A lake is still water with land all around it.', null],
-      ['What is the sea like?', ['Huge and salty', 'Small and sweet', 'Dry and sandy'], 'Huge and salty', 'The sea is huge and salty, and it goes on farther than you can see.', null],
-      ['Which land is so high that snow can sit on top?', ['A mountain', 'A plain', 'A lake'], 'A mountain', 'A mountain is land so high that snow can sit on top. Plains are flat.', null],
-      ['What is flat land called?', ['Plains', 'Mountains', 'The sea'], 'Plains', 'Flat land is called the plains. Texas has flat plains.', null],
-      ['Which is a resource the Earth gives a place?', ['Soil for farms', 'A toy', 'A song'], 'Soil for farms', 'The Earth gives every place resources, like soil for farms, trees for wood, rocks for building and water to drink.', null],
-      ['What do trees give people?', ['Wood', 'Salt', 'Snow'], 'Wood', 'Trees are a resource. They give people wood.', null],
-      ['What river runs through Austin?', ['The Colorado River', 'The sea', 'A lake'], 'The Colorado River', 'Austin sits at the edge of the Hill Country, with the Colorado River running through it.', null],
-      ['Where does Texas have mountains?', ['Far in the west', 'In Austin', 'On the coast'], 'Far in the west', 'Texas has mountains far in the west, flat plains, and a long sea coast.', null],
-      ['What are many Austin houses built of?', ['Limestone rock from the hills', 'Snow', 'Sand'], 'Limestone rock from the hills', 'Many houses in Austin are built of limestone rock from the hills of the Hill Country.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-tap-place': (rng) => {
-    const Q = [['Tap the mountain.', 'mountain', 'lake', 'The mountain is the high land with snow on top. The other picture is a lake.'],
-      ['Tap the river.', 'river', 'mountain', 'The river is the water that moves along. The other picture is a mountain.'],
-      ['Tap the lake.', 'lake', 'river', 'The lake is still water with land all around it. The river moves along.'],
-      ['Tap the sea.', 'ocean', 'lake', 'The sea is huge and salty, with waves. The lake is small, with land all around.'],
-      ['Tap the water that moves along.', 'river', 'lake', 'A river is water that moves along. A lake is still.'],
-      ['Tap the plant that keeps water inside its thick stem.', 'cactus', 'tree', 'A cactus keeps water inside its thick stem, so it grows well in a hot, dry desert.'],
-      ['Tap what people wear in a snowy place.', 'coat', 'cactus', 'In a snowy place people wear a thick coat, with a hat and boots. A cactus is a plant that grows in a hot, dry desert.'],
-      ['Tap the high land.', 'mountain', 'river', 'A mountain is high land. A river is water that moves along.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'ck-live-there': (rng) => {
-    const Q = [['What do people by the sea often do?', ['Fish, swim and sail', 'Sled', 'Grow cactus'], 'Fish, swim and sail', 'By the sea, people fish, eat fish, swim and sail.', null],
-      ['Why do some houses by the sea stand on stilts?', ['So high water goes under them', 'To be closer to the sun', 'Because stilts are pretty'], 'So high water goes under them', 'Some houses by the sea stand on tall legs called stilts, so high water goes under them.', null],
-      ['Why are roofs steep in a snowy place?', ['So the snow slides off', 'To look tall', 'To catch rain'], 'So the snow slides off', 'In a snowy place, roofs are steep so the snow slides off.', null],
-      ['What do people wear in a snowy place?', ['A thick coat, a hat and boots', 'Light clothes and sandals', 'A swimsuit'], 'A thick coat, a hat and boots', 'In a snowy place, people wear a thick coat, a hat and boots.', null],
-      ['Why do desert houses have thick walls?', ['The thick walls stay cool', 'To keep the snow out', 'To hold fish'], 'The thick walls stay cool', 'In a hot, dry desert, houses have thick walls that stay cool.', null],
-      ['What is precious in a desert?', ['Water', 'Sand', 'Sun'], 'Water', 'In a hot, dry desert very little rain falls, so water is precious.', null],
-      ['What do children do for fun there?', ['Sled', 'Swim in the sea', 'Pick cactus'], 'Sled', 'In a snowy place, children sled.', 'A family lives where snow falls every winter.'],
-      ['What do people eat a lot of there?', ['Fish', 'Snow', 'Cactus'], 'Fish', 'By the sea, people fish and eat fish.', 'A family lives in a town by the sea.'],
-      ['What shapes how people build, dress, eat and play?', ['Where they live', 'The day of the week', 'Their shoes'], 'Where they live', 'Where you live shapes how you live, from the house to the clothes to the food.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-where-is': (rng) => {
-    const Q = [['table', 'Look at the picture. Where is the bird?', ['Over the table', 'Under the table'], 'Over the table', 'The bird is over the table, higher up. Over means above it.'],
-      ['table', 'Look at the picture. Where is the cat?', ['Under the table', 'Over the table'], 'Under the table', 'The cat is under the table, lower down. Under means below it.'],
-      ['hill', 'Look at the picture. Where is the ball?', ['Near the tree', 'Far from the tree'], 'Near the tree', 'The ball is near the tree, right beside it. Near means close.'],
-      ['hill', 'Look at the picture. Where is the house?', ['Far from the tree', 'Near the tree'], 'Far from the tree', 'The house is far from the tree, way up the hill. Far means a long way off.'],
-      ['table', 'Look at the picture. Which one is higher up?', ['The bird', 'The cat'], 'The bird', 'The bird is over the table, so it is higher up. The cat is under it.'],
-      ['hill', 'Look at the picture. Which one is a long way off?', ['The house', 'The ball'], 'The house', 'The house is far from the tree, a long way off up the hill. The ball is near.']];
-    // Each entry lists its answer first, so the choices are shuffled (pass MM: until then the answer was always the first button).
-    const [name, prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, choices), answer, explain, visual: { kind: 'icon', name }, explainVisual: null };
-  },
-  'ck-tap-side': (rng) => {
-    // The two pictures are shown in this order, so left is the first choice and right is the second.
-    const [a, b] = shuffle(rng, ['ball', 'block', 'teddy', 'cup']).slice(0, 2); const left = randInt(rng, 0, 1) === 1;
-    const NAME = { ball: 'ball', block: 'block', teddy: 'teddy bear', cup: 'cup' };
-    return { type: 'choice', story: null, prompt: left ? 'Tap the picture on the left.' : 'Tap the picture on the right.', choices: [`icon:${a}`, `icon:${b}`], answer: `icon:${left ? a : b}`,
-      explain: left ? `The ${NAME[a]} is on the left, the side your left hand is on. The ${NAME[b]} is on the right.` : `The ${NAME[b]} is on the right, the side your right hand is on. The ${NAME[a]} is on the left.`, visual: null, explainVisual: null };
-  },
-  'ck-where-word': (rng) => {
-    const Q = [['Which word means higher up, above something?', ['Over', 'Under', 'Far'], 'Over', 'Over means higher up, above something, like a bird over a table.', null],
-      ['Which word means lower down, below something?', ['Under', 'Over', 'Near'], 'Under', 'Under means lower down, below something, like a cat under a table.', null],
-      ['Which word means close?', ['Near', 'Far', 'Left'], 'Near', 'Near means close, like a ball right beside a tree.', null],
-      ['Which word means a long way off?', ['Far', 'Near', 'Under'], 'Far', 'Far means a long way off, like a house way up a hill.', null],
-      ['Is the library near the front door or far from it?', ['Near', 'Far'], 'Near', 'The library is right beside the front door, so it is near.', 'The library is right beside the front door.'],
-      ['Is the playground near the front door or far from it?', ['Far', 'Near'], 'Far', 'The playground is at the back, a long way from the front door, so it is far.', 'The playground is at the back, a long way from the front door.'],
-      ['Which hand is on your left side?', ['Your left hand', 'Your right hand'], 'Your left hand', 'Your left hand is on your left side, and your right hand is on your right side.', null],
-      ['Which one tells where the ball is?', ['The ball is under the bench', 'The ball is red', 'The ball is mine'], 'The ball is under the bench', 'Pick a thing they know and say where yours is from it, like the ball is under the bench. Red tells its color, not where it is.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-map-what': (rng) => {
-    const Q = [['What is a map?', ['A drawing of a place from above', 'A round ball', 'A kind of bird'], 'A drawing of a place from above', 'A map is a drawing of a place as if you looked down on it from above, like a bird.', null],
-      ['What is a globe?', ['A round model of the whole Earth', 'A flat drawing of a school', 'A kind of ball to throw'], 'A round model of the whole Earth', 'A globe is a round model of the whole Earth, the planet we live on.', null],
-      ['On a map, what does a blue line usually stand for?', ['A river', 'A road', 'A house'], 'A river', 'On a map, a blue line is a river. Little pictures and colors stand for real things.', null],
-      ['Which shows the real round shape of the Earth?', ['A globe', 'A map', 'A book'], 'A globe', 'The Earth is round like a ball, and a globe shows that real shape.', null],
-      ['Which is easier to carry and to hang on a wall?', ['A map', 'A globe'], 'A map', 'A map is flat, so it is easier to carry and to hang on a wall. A globe shows the real shape.', null],
-      ['What planet do we live on?', ['Earth', 'The moon', 'The sun'], 'Earth', 'We live on the Earth, and a globe is a round model of it.', null],
-      ['What have you made?', ['A map', 'A globe', 'A story'], 'A map', 'A drawing of a place from above is a map, even a map of your room.', 'You draw your room from above, with a square for your bed and a circle for the rug.'],
-      ['On a globe, what is blue?', ['The water', 'The land', 'The sky'], 'The water', 'On a globe, blue is the water, and green and brown are the land.', null],
-      ['How do you use a map to find your way?', ['Put your finger where you are and follow the path to where you want to go', 'Spin it', 'Fold it up'], 'Put your finger where you are and follow the path to where you want to go', 'Put your finger on where you are, find where you want to go, and follow the path between them.', null],
-      ['On a map, what can a green patch stand for?', ['A park', 'A river', 'A car'], 'A park', 'On a map, a green patch is a park, and a blue line is a river.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'ck-tap-map': (rng) => {
-    const Q = [['Tap the globe.', 'globe', 'map', 'The globe is the round model of the whole Earth. The flat drawing is a map.'],
-      ['Tap the map.', 'map', 'globe', 'The map is the flat drawing of a place from above. The round one is a globe.'],
-      ['Tap the one that shows the real round shape of the Earth.', 'globe', 'map', 'The globe shows the real round shape of the Earth.'],
-      ['Tap the one you could hang on a wall.', 'map', 'globe', 'A map is flat, so you can hang it on a wall. A globe is round.'],
-      ['Tap the one you can spin to see every side.', 'globe', 'map', 'A globe spins, so you can see every side of the Earth.'],
-      ['Tap the drawing of a place from above.', 'map', 'globe', 'A map is a drawing of a place from above, like a bird sees it.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
   // The job a question asks is also the job its explanation tells (saysFirstOf and asksFirstOf, the round's one-way key, read both ways
   // here since the helper scene question carries the same job), so a later question that asks it again is drawn again (pass NZ).
   'ck-which-helper': (rng) => { const c = pick(rng, CIV_HELPERS); const choices = helperChoices(rng, c[1], c[0]);
@@ -66336,6 +66331,235 @@ Object.assign(GENERATORS, {
   'ck-more-votes': (rng) => qtcaMoreVotes(rng), 'ck-vote-next': (rng) => qtcaVoteNext(rng), 'ck-vote-words': (rng) => qtcaVoteWords(rng), 'ck-vote-on': (rng) => qtcaVoteOn(rng), 'ck-vote-who': (rng) => qtcaVoteWho(rng),
 });
 
+// ---- Where things are, and where we are (pass QT, engineer CE): Over, under, near and far, Maps and globes, Find Texas on the globe, My
+// community, city, state and country, and Land, water and weather where we live. In plain terms: five lessons that go from a bench in a park
+// out to the whole Earth and back. Every picture they show is a token of one kind, atlas, read here (qtceRead) and drawn by QTCEAtlas in
+// src/ui.jsx: bridge.bee.x.x.cup is a bee over a bridge on the left and a cup under it on the right, globe.a.eu1 is a globe with a star on
+// Europe. A line may set two or three side by side with a plus. Every answer and every reason after a wrong tap comes from the tables below.
+// The land itself, as outlines on a box a hundred wide: the globe turned to the Atlantic Ocean (a) and to the other side (b), the flat map of the
+// world's Atlantic half, North America up close with its countries and four states, and Texas. Worked out once from Natural Earth's public
+// domain maps (naturalearthdata.com, 1:110m and 1:50m), so no coast here was drawn by eye.
+export const QTCE_LAND = {
+  a: { na: 'M52.6 12.3L50.4 12.2L50.4 12.9L48.3 12.8L45.9 14.3L46.8 14.8L45.9 14.9L47.9 16L48 18.2L49.1 18.9L48.3 18.7L48.1 19.4L49.2 19.3L48.1 20.9L48.7 23.2L49.9 25L51.3 25.6L52.7 21.9L56.8 18.4L55.7 18.6L55.6 17.9L56.7 18.1L55.5 17.3L56.1 17.3L55.5 16.7L56 16L53.7 13.2L54.1 12.5L51.8 12.7ZM48.6 12.4L45.2 12.5L45.8 12.9L42.9 14.3L44.8 14.7ZM45.5 32.7L46.3 31.5L43.9 34.3L46 35L46.6 34.4L47.2 35.2L47.1 33.3ZM27.9 12.9L20.4 23.6L19.8 24.2L20.3 23L15.3 28.6L12.5 38.6L12.6 43.6L14.1 35.8L14 48.9L16.8 52.8L17.9 52.9L19.4 55.5L21.5 56.9L23.6 61.4L25.5 62.9L26.5 61.9L27.3 63.5L27.3 61.9L24.9 61.6L23.8 60L24.3 56.3L21 54.6L23 50.7L21.1 50.4L20.1 51.7L18.3 51.5L17.7 50.6L17.5 47.4L19 43.8L21.3 42.9L23 44.2L23.9 43.5L26.5 44.7L27.7 49.2L28.4 44.2L32.6 41.9L32.5 39.7L33.1 39.1L32.8 40.6L34.7 38.2L37.1 38L37.5 36.4L40.8 35.7L39.8 36.2L40 37L43.5 35.5L43.2 34.7L42.5 35.5L41.6 35.5L41 35L41.2 32.7L37.6 34L40.7 31.9L43.9 32.3L46.2 31.1L46.3 30.2L43.9 27.8L43.5 25L41.9 26.2L41.8 24.2L39.6 22.6L37.9 24.9L37.9 26.6L36 27.5L35.8 29.1L34.8 29.8L35.2 26.9L32.5 24.3L32.7 22.8L34.7 21.3L38.8 19.5L40.2 19.6L41 18.5L40.4 17.8L38.7 19L39.5 15.9L38.1 17.4L36.8 18.1L37.2 17.3L35.9 17.3L35.9 16.3L34.5 16.6L34.1 15.8L34.9 13L33.4 12.3L36.1 9.3L35.4 8.4L31.3 9.9L30.6 9.4L27.6 11.6L26.1 11.3L25.9 12.1L28.4 12.1L27.1 12.5ZM44.7 18.7L42.3 17L42.7 16L41.5 16.4L42.1 15.8L40 17L42 18.1L42.7 19.6L41.6 21.1L40.4 20.9L40.1 21.6L41.1 21.5L43.3 23.8L42.8 22.5L43.8 23.4L44.1 23L43.7 21L44.7 22L45.7 20.9L44.1 19.5ZM36.4 16.7L38.6 14.3L37.4 14.8L38.1 14.1L37.2 13.4L34.7 15.5L36.1 16.1ZM38 13.3L37.9 12.2L35.5 13.4L36 13.6ZM34.9 56.2L31.6 54.5L32 55.6L30.5 55.6L32.6 56.6ZM26.7 50.6L25.5 50.4L24.3 50.9L26.4 50.9L29 53.5L28.5 53.8L30.9 54.3Z', sa: 'M40.1 94.5L39.5 94.2L40.5 93.8L39.4 93.3L41 92.8L39.8 92.2L43.9 91.8L44.4 91.3L43.1 90.3L46.2 90.7L49.4 88.4L50.3 86.7L55.2 85.1L57.3 79.9L60.1 77.1L60.1 74.8L56.4 73.4L52.7 73.4L52.5 72.7L50.1 72L49.5 72.5L49.5 71.8L47.8 71.4L48.4 70.3L47.3 68.5L42.7 67L38.5 63.2L39.2 63L34.4 62.5L33.2 61L32.1 61.7L31.7 63.1L32.2 60.7L29.6 61.1L27.6 62.6L27.7 66.1L25 68.9L25.8 70.2L24.8 71.3L24.9 72.3L29.1 78.7L33.4 81.7L34.6 88.5L34.2 90.1L35.1 91.9L35.8 91.9L35.3 92.7Z', eu: 'M72.3 37.8L75.2 39L76.5 37.8L76.1 32.2L77.3 31.4L77.5 30L81.5 31.3L82.6 32.4L81.7 30.6L82.2 30.4L78.8 29.4L78.1 28.2L81.7 29.1L85 31.5L83.1 29.2L83.2 26.7L81 23.4L81.5 23L82.6 23.8L81.6 22.5L81.2 20.9L82.2 22.6L83.4 22.6L84.5 21.6L79.2 17.4L77.6 14.3L71.5 11.3L65.9 9.9L68.2 12.1L66.8 12L68.6 12.6L70.2 14.4L68 14L68.7 13.5L67.6 12.6L64.4 13.2L67.3 20.3L69.3 22L70.1 21.7L69.9 20.8L73.1 22.3L71.1 19L67.8 16L68.2 15.6L71 18.3L71.8 18.4L72.4 17.2L72.3 18.7L74.6 21L74 23.2L73.2 23.7L71 21.7L70.8 22.4L72.7 24.5L72 25.4L72.4 27.8L71.4 28.7L72 29.4L70.9 29.9L73.3 31L74.1 33L71 34.6ZM69.1 26.1L70.1 29.1L71.8 27.6L71.2 26.1L68.2 24.9L66.9 23.3L66.3 23.5L67.7 25.7ZM67.5 28.2L68.5 27.8L67.3 25.9L66.8 27.2ZM58.6 22.1L60.9 21.2L60.1 20L57.6 20.7Z', af: 'M90.9 71.1L94.9 60L95.9 47.8L95.6 43.7L95.3 41.8L95.1 40.8L95 40.3L94.9 39.9L95.2 41.9L89 31.4L88.5 33.4L86.2 34.3L86.6 36.8L82.5 36.8L81.5 34.4L78.1 37L77 38.9L75 39.3L74.2 42.3L74.8 44.4L72.8 48.2L72 52L73.1 54.8L72.5 57.7L73.4 59.5L76.5 62.3L78.8 63.3L83 61.6L86.2 58.7L87.1 59.7L88.2 58.5L88.9 59.3L88.5 62.6L89.6 64.4L89.7 68L87.6 74.9L84.9 80Z', as: 'M33.6 8L42.2 5.3L50.6 4.6L54.2 5.2L54.8 5.5L53.5 5.6L54.5 6.2L65.4 8.2L66.1 8.6L61.7 8L65.4 8.7L65 9.5L71.5 11.3L74 12.4L77 13.9L77 13.9L79.9 18L81.4 18.8L80.9 17.5L86 22L86.2 23.1L84.1 21.1L84.4 21.7L83.3 22.5L84.7 23.8L83.8 25.2L84.2 28.7L85.7 30L86.7 27.5L93.4 36.8L94.9 40.6L92.1 31.4L87 22.6L80.1 15.3L71.9 9.6L62.6 5.8L52.2 4.1L41.1 4.9L35.7 6.4L34.3 7.2L36 6.8L35.9 7.2Z' },
+  b: { na: 'M37.4 5.8L38.1 5.6L37 5.9L40.9 5.1L43.9 4.9L46.8 4.4L46.1 4.4L47.9 4.1L49.1 4L48.8 4L48.7 4L48.7 4L48.6 4L48.5 4L48.4 4L48.4 4L48.3 4L48.3 4L48.2 4L48.2 4L48.2 4L48.2 4L48.1 4L48.1 4L48.1 4L48 4L48 4L48 4L47.9 4L47.9 4L47.6 4.1L47.2 4.1L46.9 4.1L46.8 4.1L46.6 4.1L46.2 4.2L46.2 4.2L46.2 4.2L46.1 4.2L46 4.2L45.8 4.2L45.8 4.2L45.7 4.2L45.4 4.2L44.7 4.3L44.3 4.3L44.3 4.4L44.3 4.4L44.2 4.4L44.2 4.4L44 4.4L44 4.4L43.6 4.4L43.4 4.5L43.4 4.5L43.4 4.5L43.4 4.5L43.4 4.5L43.3 4.5L43.3 4.5L43.3 4.5L43.2 4.5L43.2 4.5L43.1 4.5L43.1 4.5L43 4.5L43 4.5L42.9 4.6L42.9 4.6L42.4 4.6L42.2 4.7L42 4.7L42 4.7L42 4.7L42 4.7L42 4.7L41.9 4.7L41.9 4.7L41.8 4.7L41.7 4.8L41.6 4.8L40.9 4.9L40.6 5L40.7 5L40.5 5L40.5 5L40.5 5L40.4 5L40.4 5L40.4 5L40.1 5.1L40.1 5.1L40 5.1L39.9 5.1L39.8 5.1L39.8 5.2L39.7 5.2L39.7 5.2L39.7 5.2L39.4 5.2L39.1 5.3L38.9 5.4L38.7 5.4L38.3 5.5L38.2 5.5L38.2 5.5L38.2 5.5L38.2 5.5L38.2 5.5L38.1 5.6L38.1 5.6L37.9 5.6L37.6 5.7L37.4 5.8L37.3 5.8ZM63.9 6.2L73.7 10.9L73.1 10.4L76.7 12.9L74.4 11.1L70.8 9L72.4 9.8L71.4 9.3L69.8 8.5L67.6 7.5Z', eu: 'M42.9 8.1L39.4 9.2L39 9.7L39.7 9.9ZM15.1 20.1L17.1 18.4L13.9 23.1L15.2 22.1L16.3 19.9L17.9 18.1L13.9 24.6L14 25L15.7 22.5L17.5 22.1L20.4 19.6L19.9 21.3L21.2 20.3L22.7 20.1L21 21.5L22.6 24.8L26.8 19L28.4 18.6L31.3 19.7L39.1 10.6L35.3 10.9L36 10L34.5 11L31.9 11.5L33.2 10.2L33.5 10.7L34.9 10.3L35.5 8.2L28.5 9.9L24 13.3L29.1 10.6L31.8 9.8L27.9 11.7L27.5 12.2L28.3 12.6L22.9 14.1L23.4 13.3L25.4 12L25 12.1L20.9 14.4Z', af: 'M16.7 74.2L15.1 65.3L13.6 68.6L14.6 72.3L16.2 74.4ZM4.1 46.4L4.3 54.9L5.9 63.2L9.2 71.3L13.3 77.3L10.7 69L11.8 66.1L9.9 59.2L10.3 56.8L14.2 51.8L16.1 46.8L12.5 47.1L11.4 42.2L12.3 33.7L13.1 30.8L12.8 32.6L14.1 30L12.6 29.6L12.1 27.2L10.8 28.6L13.5 22L7.1 33.4Z', as: 'M77.8 64.1L79.8 64.3L80.1 59.3L78 58.9L76.6 60.4L75.7 58.5L73.4 59L75.5 59.7L74.3 60.3L75 61.2L75.4 60.7L78.1 61.7L78.5 63.1ZM74.3 30.1L73.5 26.5L72.4 25.9L73 28L72.4 29.1L71.9 28.8L71.8 30.2L70.2 30.5L68.9 32.3L69.7 33.6L70.4 33.5L70.4 32.2L69.7 31.7L71.8 30.9L72.4 31.7ZM30.9 19.7L28.4 18.6L25.4 20.1L25.4 21.6L27 21.6L24.9 23L24.6 25.3L25.3 24.7L25.3 25.6L24.1 26L23.5 28.2L21.8 27.3L23.3 25.7L23.2 24.5L22.5 24.7L21.2 22.5L20.1 24.1L18.7 22.7L15.9 23.5L14.8 25.5L16.9 26.5L13.1 32.4L12.6 45.3L19.1 43.2L22.5 39.7L21.3 37.9L21.6 36.2L19.8 37.7L18.7 37.5L19 36.1L18.4 36.8L18.3 34.4L19.1 32.5L20.2 35.6L21.8 35.6L22 36.8L24.1 37.7L27 37.9L28.8 41.7L30.3 41.5L30.3 45.8L32.6 52.5L34.4 50.7L35.1 46.3L39.9 43.2L40.4 42.2L43.7 41.3L45.7 45L45.5 46.7L46.4 47L47.8 46L48.1 46.7L49 50.4L48.7 53.4L50.1 54.4L51.1 57.4L53.4 58.5L52.7 55.7L49.4 52.2L50.1 48.9L54 51.6L54.1 52.7L57.2 49.4L56.8 47.3L54.4 43.7L56.3 42.1L57.8 43.2L58 42.3L61.6 41.1L63.4 39.5L65 35.3L62.4 31.7L64.1 30L61.8 29.8L61 28.6L62.8 27.2L62.9 28.7L65.2 28L65.1 29.1L66.6 29.8L66.9 31.6L68.3 31L66.3 27.7L67.9 25L69.1 24.8L69.6 21.2L68.2 18.3L65.3 17.8L65.9 15.1L69.3 14.2L68.4 13L69.6 13.2L69.1 12L70.9 15.3L74.2 18.3L73.4 15.8L70.7 13.2L71.7 12.7L71 11L68 8.7L68.4 9.1L65.3 8.6L64.8 8.8L65.7 9.3L64.1 9.5L58.8 9.2L59.4 9.7L57.9 10.2L55.9 9.3L52 9.3L52.7 8.6L50.7 8.1L45.7 9.4L45.4 10.1L44 10.2L44.2 9.6L42.7 11.6L41.1 12.2L42.5 11.3L43.3 9.4L41 11.3L39.9 10.3L39.1 10.9ZM73.4 25.1L73.9 24L73.4 23.3L71.5 22.9L72.1 25.6L72.5 24.8ZM70.5 20.4L71.2 20.5L68.2 17.5L71.4 22.6L71.4 22L71.9 22.4ZM70.2 53.6L70.1 51.2L69.5 50.9L69.5 51.5L67 53.2L68.3 52.5L68.8 53.8L69.6 54.2L69.9 52.8ZM69.6 57.5L65.8 58.5L64.8 61.2L65.2 63.2L66 63.3L66.4 61L66.8 62.5L68 62.9L66.9 60.4L68.2 59.3L66.4 60L65.9 58.8L68.5 58.6ZM66.5 47.5L66.5 44.1L65.4 44.2L65.3 47.1L65.7 47.9L68.3 48.8L68.1 47.8ZM65 58.3L63.7 56.6L65 54.8L63.1 53.7L60.3 56.9L57.2 58.4L58.2 61.7L62.8 62.3L64.1 58.5ZM62.3 65.7L54.8 64.1L54.3 64.8ZM54.5 61.4L51.3 57.9L48 55.4L46.2 55.2L51.1 61.7L53.8 64.1L54.6 64.1ZM34.3 53.6L35.3 54.1L35.7 53.1L34.6 51.2Z', oc: 'M83.8 61.2L80.1 59.3L79.8 64.3L80.7 64.2L82.1 62.7L83.6 64.2L85 64.2L83.5 62.2ZM61.7 83.3L70.4 80.5L71.8 80.9L72.2 82.1L73.7 80.8L72.5 82.2L73.5 81.6L73.6 83.4L75.8 83.5L80.7 79.1L83.2 74.4L82.5 71.6L81.5 70.9L81.6 68.1L80.9 68L80.5 65.3L78.3 70.6L75.8 69.2L76.8 66.8L74.2 66.6L72 69.7L69.3 69.4L65.4 73.6L60.4 75.8L60.4 75.3L59.7 77.1L60.1 78.2L59.5 78.2L60.6 81.4L59.9 82.9Z' },
+  flat: { na: 'M11.2 22.4L12.6 22.6L13.8 23.8L12.7 23.6ZM11.8 22.2L8.3 17L5.3 15.9L1.5 14.9L0 15.9L0 6.6L7 8.1L11.4 6.6L12.6 7.5L13.3 6.9L13.4 7.6L14.9 7.2L18.8 8.5L18.1 9L21.4 9.4L21.8 8.3L22.8 8.2L25.3 9.2L27.3 8.4L28.1 9.5L29 7.9L27.9 7L28.5 5.2L29.8 5.8L31 8.5L31.7 7.7L32.3 8.3L32.6 9.6L33.6 7.2L35.1 7.4L35.7 9.7L33.5 10.2L29.6 13.9L28.8 16.4L30.1 17.8L35.3 19.2L36.5 22L37.2 21L36.5 19.5L38.3 18.2L37.2 16.5L37.8 15.7L37.4 13.7L39.7 13.6L41.9 14.7L42.9 16.9L44.5 15.3L45.9 18.3L48.3 19.6L49.1 21.3L46.9 22.6L43.5 22.6L41.1 24.9L44.2 23.3L44.5 25.3L45.2 25.6L46.1 25.5L46.6 24.8L47 25.5L44.1 27L43.7 26.5L44.6 25.9L43.2 26L41.3 27.3L41.7 28.2L38.8 29.6L39 30.2L38.6 30.9L38.4 29.8L38.7 31.9L35.8 34.3L36.3 37.9L34.5 35.2L33.1 34.9L29.2 35.3L27.4 36.6L27.1 39.4L28.2 41.3L30.5 41.3L31.1 40.2L32.8 39.9L31.8 42.9L34.7 43.2L34.7 45.8L35.7 46.7L37.5 46.4L37.8 47.3L36.9 46.6L36 47.5L33.5 46.1L32.6 44.3L24.2 41.6L18.3 34.1L21.1 39L19.7 38.1L13.3 29.1L13.2 24L14.3 24.7L14.1 23.5L12.7 22.5ZM25.5 7L24.8 8.2L22.9 7.8L19.1 8.4L17 7.1L19.6 6.7L16.7 6.5L17.6 5.8L15.9 5.6L18.1 3.9L18.4 4.5L20.9 4.2L21.8 5.5L22.1 3.9ZM18 3.7L14 6.2L12.5 5.3L13.6 3.5L13.1 2.9ZM18.9 2.8L19.9 2L16.8 1.9L18 0.6L20.4 1.6L21.3 1.6L21.1 0.2L23 1.1L22.8 2.1ZM17.5 0L14.8 1.2L14.1 1L15.2 0ZM36.4 12.6L32.7 12.7L33.4 10.9ZM27.8 4.6L26.9 5.9L24.7 4.3L25.8 4.5L25.2 3.8L25.9 3.3L27.4 3.4L27.1 4.2ZM28.1 4.2L28.9 3L31 3.3L29 5.1ZM27.5 0.3L30.4 0.2L31.7 1.5L35.9 1.4L36.5 2.2L31.4 2.6ZM24.7 1.5L24.7 0.7L27.2 0.8L27 2.1ZM40 40.8L42.3 41.7L40.9 42L39.3 41.6L40.5 41.4ZM35.3 39L39.4 40.7L37.6 40.8L35.5 39.3L33.9 39.7ZM49.8 23.1L50.5 25L49.9 24.3L47.3 24.4L49 21.7L48.5 22.9ZM42.3 6.6L43.2 7.8L42.3 8.2L45.9 9.9L44.8 11.5L42.7 10.4L44.4 12.8L44.3 13.4L42.3 12.5L43.7 14L39.1 11.8L37.2 11.9L39.6 11.1L40.3 9.5L37.9 7.3L31.9 6.7L31.1 4.9L32.1 3.6L33.4 3.4L33.5 4.6L35.3 3.4L36.1 5.1L37.6 4.4ZM68.5 0L66.8 0.4L67.8 1L67.4 2L68 2.9L65.9 3.9L66.5 5L65.2 4.8L66.8 6.4L64.8 5.7L64.4 6.8L66.5 6.9L57.4 11.1L55.5 15.5L54.8 15.5L53 14.9L51.2 12.6L50 9.6L51.6 7.1L49.6 7.4L49.8 6.3L51.4 6.5L49 5.5L49.6 4.6L47.6 1.6L42.4 1L40.9 0ZM31.4 0.1L37.6 0.2L36.2 0.9Z', sa: 'M44.2 83L40.5 82.9L39.2 81.7L41.1 82.6L42.4 81.5ZM42.6 81.3L40.9 82.4L39.1 81.3L38.7 78.8L39.5 77.7L38.7 77.5L40.3 74.7L39.4 75.3L40.9 68.8L41.5 60.9L38.5 58.9L35.7 53.7L36.6 52.6L36 52.4L36.4 50.9L38 49.3L37.8 46.8L40.8 44.8L40.8 46.5L41.7 44.9L42.6 45.7L45.9 45.7L48.4 48.1L51.4 49.1L51.9 51.3L57.3 52.8L59.6 53.9L60 55.1L58 58.1L56.8 62.9L53.3 64.5L50.1 69.9L47.7 69.6L48.6 71.1L48 72.2L45.7 72.6L45.8 73.7L44.2 73.9L45.1 74.9L43.1 76.8L43.9 77.9L42.1 80.2Z', eu: 'M73.5 31.1L73.2 27.4L77.4 26.7L77.5 25.5L75.7 23.7L77.3 23.7L77.1 23L82.4 20.4L82.6 17.7L83.6 17.3L83.2 19L83.8 20L88.4 19.7L89.4 17.5L90.7 17.8L90.3 16.2L93.3 15.5L90 15.7L89.2 15L89.3 13L91.4 11.4L90.6 10.6L87.4 13.4L87 14.5L87.9 15.5L86.4 18.5L84.9 19L83.5 16L82.5 16.8L81.1 16.6L80.7 14L85.8 9.1L88.1 7.2L92.8 5.9L94.4 6.6L93.8 6.9L94.3 7.5L99.5 9.4L98.1 10.6L95.4 10.1L97.4 12.5L97.5 11.4L98.7 11.9L100 10.3L100 27.2L97.2 26L98.5 24.6L96.3 25.3L97 26L95.8 26.5L95 25.9L95.5 25.4L94.1 25.1L92.7 28L89.9 29.1L90.6 30.7L89.8 31.4L88.3 28.2L85 25.6L84.7 26.7L87.8 29.1L86.9 29L86.5 30.5L86.2 29.2L82.8 26.5L79.7 27.3L77 31.3L75.1 31.6ZM73.8 19.5L75.2 19.6L75 20.6L72.9 21.6ZM75.5 19.3L75.1 17.2L76.6 16.6L76 17.4L77.1 17.3L76.5 18.6L79 20.9L78.9 21.9L75.1 22.7L76.3 21.8L75.4 21.4L76.6 20ZM66.8 12L65.6 11.6L66.6 11.4L65.5 11L65.8 10.4L70.6 10.2L71 11.4L68.4 12.7L66.3 12.4Z', af: 'M74 49L68.9 43.5L69.7 41.7L69.3 39.7L75 31.8L77 32.2L83.1 30.9L83.9 31.1L83.5 33L88.1 35L89.3 33.5L93.2 34.7L96 34.5L95.9 36.4L95 35.2L95.2 35.9L97.6 41.5L100 44.1L100 51.8L98.3 54.3L99.4 59L96.2 61.7L96.6 64.1L95.1 65L93.8 68L91.6 69.6L87.7 69.8L84.3 60.8L85.3 56.9L82.7 51.8L83.2 49.7L82.6 48.8L81.2 49L79.5 48Z', as: 'M99.9 41.9L96.2 36.3L97 31.3L92.5 31.3L91.8 29.6L92.3 29L95.6 28L99.2 28.6L99.8 28L98.9 27.1L100 27.2Z', tx: 'M22.6 34.1L24.5 34L24.5 31.4L26 31.4L26 32.5L29.2 33.1L29.4 34.5L29.2 35.3L27.5 36.4L27.3 37.5L26.6 37.2L25.5 35.5L24 35.6Z', us: 'M14.1 23.5L28.7 23.2L30.4 24.1L32.1 23.9L35.1 25.9L35.1 28.2L39.1 26.1L40.9 26.1L42.1 24.5L42.8 24.8L43.2 26.2L41.6 27L41.2 27.8L41.7 28.2L39.7 28.7L40.7 28.7L39.6 28.8L39.1 29.9L38.8 29.6L39 30.2L38.6 30.9L38.4 29.8L38 30.3L38.7 31.9L35.8 34.3L36.3 37.9L34.5 35.2L33.1 34.9L31.5 35.1L31.6 35.6L28.8 35.5L27.5 36.4L27.3 37.5L25.5 35.5L24 35.6L22.7 34.2L20.3 34.4L17.1 33.7L15.3 32.5L13.3 29.1L13.2 23.9L14.3 24.7ZM6.5 16.4L7.6 15.7L10.4 19.1L9.4 18.9L8.3 17L6.4 16.7L5.3 15.9L1.5 14.9L0 15.9L0 6.6L4.7 7.3L4.7 15.3Z' },
+  near: { na: 'M16.8 29.9L17.7 30.6L18.4 32.7L20.4 34L19.3 30.3L17.1 28.6ZM15.4 21.4L15.2 25.1L15.6 25.2L15.4 23.6L16.6 22ZM6.2 7.2L4.6 6.6L4 7.8L6 7.8ZM0.3 6.2L5.6 6L7 5.6L7.2 4.6L11.3 3.9L8.1 6L11.1 6.7L11.8 5.7L12.7 6L13.5 8.5L15.5 10.8L15.9 13.1L18.2 15.1L17.5 19.8L18.2 21.4L17.8 25.1L18.7 26.3L18 28.8L19.5 30.2L21.4 33.4L21.3 34.9L20.6 36.7L20.6 34.9L19 34.1L18.3 38.8L16.1 43.1L14.9 47.2L15 49.8L17 58.2L19.6 60L20.9 62.1L22.4 68.5L24.1 70.6L23.3 71.9L22.6 71.7L26.3 75.4L26.2 77.6L28.9 80.2L29.2 81.3L30.2 80.8L29.2 78.9L28.5 78.7L27.4 74.5L23.8 67.8L24.1 65L26.2 66.5L27 70.5L30.9 75.4L30.8 76.9L35.5 82.2L36.6 84.5L36.3 85.9L35.8 86L36.1 86.9L39.3 89.8L50.7 94.4L53.9 93.5L59.8 96.7L64.4 97.5L66.1 97.1L66.4 97.6L65.8 97.8L69.1 100L72.8 100L72.3 99.2L73.1 94.6L72.7 93.2L70 92.4L63.5 93.4L64.4 92.3L64.3 89.1L65.1 89.4L65.3 87.2L66.5 85.1L66.1 84L60.9 85.4L60.2 88.2L59.2 89L54.3 90.4L51.8 89.3L49.7 86.4L48.6 83.5L49.8 77.8L49.2 77.8L49.8 77.8L49.4 75.2L50.6 73.7L54.8 71.2L58.1 71.1L60.4 71.9L61.8 71.5L61.1 70L61.7 69.7L65.9 69.1L67.9 70.2L69.3 69.2L71.2 70.6L71.6 72.6L73.7 75.7L74.7 76.6L75.9 76.4L76 73.5L73.4 68.6L73 66.2L76.3 61.3L78.9 59L79.5 57.5L77.9 53.7L76.9 53.4L77.8 53.4L77.3 51.6L78.6 53.5L78.6 54.8L79.3 52.5L78.2 50.8L79.3 51.5L79.7 48.1L82 47.1L79.9 47.7L84 45.2L83.9 44.7L83.4 44.4L83.8 45L83.3 45.1L82.6 44.3L82.7 41.8L85.5 38.7L85.1 38.3L87.9 36.9L86.6 38.9L87.2 40.3L88 40.1L92.1 33.7L91.2 33.4L90.5 32.3L90.4 34.6L88.9 35.6L87.2 35.3L85.3 32.7L85.8 31.2L84.5 30.8L83.2 31.5L81.6 33.7L80.7 36.4L79.9 37L82.6 29.7L88.5 27.1L90.5 22.2L89.4 20.5L88 20.3L87 19.2L84.7 19.3L82 18.5L81.7 17.4L76.5 13.4L76.5 16.3L75.8 17.6L74 16.9L72.3 13.7L70.9 14L68.2 12.6L67.7 13.2L65.5 13.1L65 13.6L66.9 17.4L66.4 19.3L67.8 20.3L69.3 22.6L68.4 25.2L67.1 26.3L69.2 29.6L69.1 31.4L68.4 32.1L66.5 30.9L65.3 29.1L64.5 26L61.8 26.2L55.7 23.4L54.5 23.8L53.4 21.1L52.1 20.8L52.1 18.9L53.1 15.7L54 14.3L54.9 14L55.4 12.3L56.8 11.5L57.7 7.9L59.4 7.9L60.5 6.6L59.6 3.5L58.6 2.9L56.8 2.8L57.2 4.5L56.5 7.1L54.8 4L54.1 5.3L53.9 3.7L52.8 3.4L53.2 2.7L52.3 1L51 0.1L50.3 2.9L51.7 4.5L50.6 7.3L50.6 5.8L49.6 5.3L49 5.5L49 6.5L47 6.6L45.2 5.9L44.2 4.6L43 4.7L42.4 5.2L43 5.9L42.1 6.6L41.6 5.6L39.2 5.6L38.2 5L39.3 4.5L38.7 3.5L35.1 1L33.9 1.4L34.4 0.3L33.1 1L33 0L4.3 0L2.9 1.2L4.1 1.7L3.7 3.1L5.3 3.6L3.2 4.8L0 5ZM38.5 0.1L38.1 0.8L41.1 1.7L38.1 1.7L38.4 3L39.6 3.6L39.7 4.3L44.5 4L46.6 4.9L46.5 3.7L47.5 3.6L47.6 3L45.8 1.3L45.7 0ZM60.7 14.7L61.2 14.6L61.9 13.3L60.8 13.4ZM61.7 12.3L62.9 11.7L57.9 9.2L58.1 12L57.6 12.8L58.6 12.6L59 13.5L60.5 11.5ZM49.3 2.8L48.3 4L49.1 4.7L50.5 5L50.8 4.4ZM48 0L49.2 1.1L50.2 0ZM80.5 86.6L82.3 87.4L83.8 86.7L82.6 86.2ZM97.1 81.7L97.3 82.3L99.5 81L98.4 80.9ZM94 81.3L91.5 81.2L88 82.2L87.7 82.8L88.7 82.7L89.5 83.8L86.5 84.7L86.4 85.3L87.3 85.5L89.6 84.5L91.2 85.1L92.1 83.4L95.1 82.7L95.5 81.9L94 81.8ZM84.1 81.5L79.5 80.1L78.1 80.6L75.9 79.9L73.4 80.2L71.1 81.3L69.3 83L70.8 82.8L72.7 81.2L74.2 81L73.7 81.5L79.2 81.7L80.2 82.9L81.9 83L81 84.2L85.3 83L86.4 82.1L84 82ZM79 76.8L80.1 78L80.5 77.8L79.6 75.6ZM87.4 35L89 35.1L89.5 33.9L87.8 34.5L87.1 33.9ZM93.7 26L91.9 25.4L91.7 26.2L91.2 22.9L90.8 23L90.6 29.4L91.2 29.6L91.3 30.8L94 29.3L95 29.1L94.8 30.2L95.4 30L95.6 28L96.5 29.4L97.6 29L97.2 27.5L95.8 26L95.4 26.6L95 25.4L93.8 25.4ZM84.6 29.6L87.3 29.9L87.7 29.6L86.3 29.1ZM64 4.3L62.8 4.4L63.3 6L64.2 5.2ZM53.8 0.3L54 1L54.8 0.9L54.3 1.7L54.9 2.2L59.4 2.6L60.5 1.7L62.6 2.8L62.4 3.3L65.5 4.4L66.3 8L63.7 8.9L63.6 10.1L64.4 10.5L66.3 9.8L66.1 9.3L69.9 11.2L74.1 11.5L70.9 9.4L74.3 10L74 8.9L72.7 7.6L69.9 6.4L69.5 5.5L70.2 5.1L73.1 6.3L72.6 3.2L71.7 3.5L70.1 2.5L67.1 2.2L67.8 1.1L66.5 0ZM76.2 0L81.6 4.3L83.8 5.2L79.1 0Z', sa: 'M100 92.9L97.4 94L96.2 93.1L95.1 93.4L94.5 92.6L94.3 93.9L92.4 95.1L93.1 96.5L92.2 98L91.5 97.1L92.1 96L91.5 94.7L92.4 94.2L92.7 93.3L91.6 93.1L89.2 95.7L86.9 96.6L86.1 97.5L85.9 99.3L84.9 100L90.9 100L100 96.9Z', us: 'M41.1 37.4L31.1 35.9L21.4 33.4L20.6 36.7L20.6 34.9L19 34.1L18.3 38.8L16.1 43.1L14.9 47.2L15 49.8L17 58.2L19.6 60L21 63L24.4 63.5L29.3 66.8L33.3 67.4L33.4 66.7L36 67L39.5 71.6L40.7 72.2L41.7 70.9L44 71.7L46.8 76.9L49.2 77.8L49.8 77.8L49.8 74.5L53.5 71.6L55.7 71L58.1 71.1L59.3 71.9L61.5 71.7L61.1 70L65.9 69.1L67.9 70.2L69.9 69.3L71.8 71.4L71.6 72.6L73.7 75.7L74.7 76.6L75.9 76.4L76 73.5L73.4 68.6L73 66.2L76.3 61.3L78.9 59L79.5 57.5L77.9 53.7L76.9 53.4L77.8 53.4L77.3 51.6L78.6 53.5L78.6 54.8L79.3 52.5L78.2 50.8L79.3 51.5L79.7 48.1L82 47.1L79.9 47.7L84 45.2L83.9 44.7L83.4 44.4L83.8 45L83.3 45.1L82.6 44.3L82.7 41.8L85.5 38.7L84.1 37.6L83.2 35.4L81.5 35.3L81.1 39.1L80.4 40.1L76.6 41.3L75 44.2L72.7 44.7L72.2 45.1L72.7 46.1L68.5 49L67.8 48.4L68.6 45.6L67.5 42.7L64.4 40.4L60 38.5L59 39.1L56.2 39.1L53.1 38.3L52.5 37.1L52.1 37.8ZM4.6 6.6L4 7.8L5 7.9L6 7.8L6.2 7.2ZM0.3 6.2L5.6 6L7 5.6L7.2 4.6L11.3 3.9L8.1 6L11.1 6.7L11.8 5.7L12.7 6L13.5 8.5L15.5 10.8L15.9 13.1L18.2 15.1L17.5 19.8L18.2 21.4L19 20.9L19.5 19.9L18.6 18.3L18.7 12.1L16.5 12.7L16.5 10.5L15.6 9.3L23.2 0L4.3 0L2.9 1.2L4.1 1.7L3.7 3.1L5.3 3.6L3.2 4.8L0 5Z', mexico: 'M24.4 63.5L21 63L22.4 68.5L24.1 70.6L23.3 71.9L22.6 71.7L26.3 75.4L26.2 77.6L28.9 80.2L29.2 81.3L30.2 80.8L29.2 78.9L28.5 78.7L27.4 74.5L23.8 67.8L24.1 65L26.2 66.5L27 70.5L30.9 75.4L30.8 76.9L35.5 82.2L36.6 84.5L36.3 85.9L35.8 86L36.1 86.9L39.3 89.8L50.7 94.4L53.9 93.5L55.2 93.8L58.1 95.9L58.8 93.5L60.9 93.3L59.2 91.6L60 91.5L59.9 90.6L63.5 90.2L64 89.2L65.1 89.4L65.3 87.2L66.5 85.1L66.1 84L60.9 85.4L60.2 88.2L59.2 89L54.3 90.4L51.8 89.3L49.7 86.4L48.6 83.5L49.8 77.8L46.8 76.9L44 71.7L41.7 70.9L40.7 72.2L38.7 71L38 69.1L36 67L33.4 66.7L33.3 67.4L29.3 66.8Z', canada: 'M23.2 0L15.6 9.3L16.5 10.5L16.5 12.7L18.7 12.1L18.6 18.3L19.5 19.9L17.8 22.2L18.3 23.8L17.8 25.1L18.7 26.3L18 28.8L19.5 30.2L21.3 33.4L37.4 37L49.7 37.8L52.1 37.8L52.5 37.1L53.1 38.3L56.2 39.1L59 39.1L60 38.5L64.4 40.4L67.5 42.7L68.6 45.6L67.8 48.4L68.5 49L72.7 46.1L72.2 45.1L72.7 44.7L75 44.2L76.6 41.3L80.4 40.1L81.1 39.1L81.5 35.3L83.2 35.4L84.1 37.6L85.1 38.3L87.9 36.9L86.6 38.9L87.2 40.3L88 40.1L91.3 35.3L92.1 33.7L91.2 33.4L90.5 32.3L90.4 34.6L88.9 35.6L87.2 35.3L85.3 32.7L85.8 31.2L84.5 30.8L83.2 31.5L81.6 33.7L80.7 36.4L79.9 37L82.6 29.7L88.5 27.1L90.5 22.2L89.4 20.5L88 20.3L87 19.2L84.7 19.3L82 18.5L81.7 17.4L76.5 13.4L76.5 16.3L75.8 17.6L74 16.9L72.3 13.7L70.9 14L68.2 12.6L67.7 13.2L65.5 13.1L65 13.6L66.9 17.4L66.4 19.3L67.8 20.3L69.3 22.6L68.4 25.2L67.1 26.3L69.2 29.6L69.1 31.4L68.4 32.1L66.5 30.9L65.3 29.1L64.5 26L61.8 26.2L55.7 23.4L54.5 23.8L53.4 21.1L52.1 20.8L52.1 18.9L53.1 15.7L54 14.3L54.9 14L55.4 12.3L56.5 12.1L57.2 10.9L57.7 7.9L59.4 7.9L60.5 6.6L59.6 3.5L58.6 2.9L56.8 2.8L57.2 4.5L56.5 7.1L54.8 4L54.1 5.3L53.9 3.7L52.8 3.4L53.2 2.7L52.3 1L51 0.1L50.3 2.9L51.7 4.5L50.6 7.3L50.6 5.8L49.6 5.3L49 5.5L49 6.5L47 6.6L45.2 5.9L44.2 4.6L43 4.7L42.4 5.2L43 5.9L42.1 6.6L41.6 5.6L39.2 5.6L38.2 5L39.3 4.5L38.7 3.5L35.1 1L33.9 1.4L34.4 0.3L33.1 1L33 0ZM60.4 14.3L61.2 14.6L61.9 13.3L60.8 13.4ZM91.3 23.4L90.8 23L90.4 25.1L90.6 29.4L91.2 29.6L91.3 30.8L94 29.3L95 29.1L94.8 30.2L95.4 30L95.6 28L96.5 29.4L97.6 29L97.2 27.5L95.8 26L95.4 26.6L95 25.4L92.7 26.1L92.7 25.4L91.9 25.4L91.7 26.2ZM62.9 11.7L57.9 9.2L58.1 12L57.6 12.8L58.6 12.6L59 13.5L60.5 11.5L62.3 12.3ZM53.8 0.3L54 1L54.8 0.9L54.3 1.7L54.9 2.2L59.4 2.6L60.5 1.7L62.6 2.8L62.4 3.3L65.5 4.4L66.3 8L63.7 8.9L63.6 10.1L64.4 10.5L66.3 9.8L66.1 9.3L69.9 11.2L74.1 11.5L70.9 9.4L74.3 10L74 8.9L72.7 7.6L69.9 6.4L69.5 5.5L70.2 5.1L73.1 6.3L72.6 3.2L71.7 3.5L70.1 2.5L67.1 2.2L67.8 1.1L66.5 0ZM16.6 22L15.4 21.4L14.9 22.6L15.6 25.2L15.4 23.6ZM20.4 34L19.3 30.3L17.1 28.6L16.8 29.9L17.7 30.6L18.4 32.7ZM38.5 0.1L38.1 0.8L41.1 1.7L38.1 1.7L38.4 3L39.6 3.6L39.7 4.3L44.5 4L46.6 4.9L46.5 3.7L47.5 3.6L47.6 3L45.8 1.3L45.7 0ZM48 0L49.2 1.1L50.2 0ZM64.2 5.2L64 4.3L62.8 4.4L63.3 6ZM50.5 3.8L49.3 2.8L48.3 4L50.5 5ZM84.6 29.6L85.8 29.9L87.7 29.6L86.3 29.1ZM87.1 33.9L87.4 35L89 35.1L89.5 33.9L87.8 34.5Z', tx: 'M35.8 66.6L38 69.1L38.7 71L39.5 71.6L40.7 72.2L41.7 70.9L42.9 71L44 71.7L46.1 74.9L46.8 76.9L49.2 77.8L49.8 77.8L49.4 76.4L49.8 74.5L53.5 71.6L54.8 71.2L55 70.5L55.2 68.8L54.4 67.4L54.4 64.6L52.6 64L49.8 64.3L46.3 63.2L45.7 62.9L45.8 59.5L41.6 59.3L41.1 67.1Z', cali: 'M25.2 59.5L19.6 51.1L21 46.1L16 44.5L14.9 47.2L15.3 48.3L15 49.8L16 52.2L17 58.2L19.6 60L20.9 62.1L21 63L21.8 63.1L24.6 63.5L24.6 62.3L25.6 61Z', fla: 'M64.2 69.5L65.9 69.1L67.9 70.2L69.3 69.2L69.9 69.3L71.8 71.4L71.6 72.6L73.7 75.7L74.7 76.6L75.9 76.4L76 73.5L73 67.4L72.2 67.5L72.1 68.3L68.1 68.3L67.8 67.8L64 68.4Z', mont: 'M41.9 37.5L28.6 35.4L28.2 37.2L29 39.5L29.6 39.8L28.9 41.6L29.7 41.5L30.4 44.1L32.3 43.7L32.6 44.2L32.8 43.3L41.3 44.3Z' },
+  texas: { land: 'M66.6 100.2L70 90.8L68.4 79.9L70.3 75.3L74.9 71.3L80.1 68.6L85.7 63.6L88.5 62.1L95.8 60.5L100.2 61.9L100.2 -0.1L-0.1 -0.2L-0.2 100.1Z', tx: 'M82.6 27.7L88.3 30.8L90.4 30.9L90.4 43L91.7 44.6L93.8 50.4L92.5 54.2L92.6 57.7L91 60L91.4 61L85.6 63.4L87.2 62.1L85.5 62.1L85.7 60.5L83.8 60.9L84.7 63.5L82.2 66.6L78.3 69.2L75.8 70.4L77.3 69.2L74.8 69L74.3 69.5L73.1 68.6L73.8 70.4L74.5 70.6L72.8 71.5L72.2 70.9L71.7 72.6L69.6 73L69.7 73.7L70.4 73.4L70.2 74.3L69.5 75.1L67.8 75.4L68.7 76.7L67.7 79.4L65.5 78.4L66.1 79.7L67.4 80.1L67 82.2L67.8 86L69.7 89.5L68.3 90.8L65.3 89.4L62.2 88.9L56.6 86.3L54.3 81.5L54 77.7L48.7 71.6L45.6 64.9L41.5 60.6L35 59.6L32.4 61.3L31.6 64.4L30.1 66L28.9 66.4L27.8 65.8L21.3 61.9L19.9 59.7L17.9 54L9.7 47.3L6.2 43L30.2 43L30.4 7.9L50.7 7.9L50.7 22.8L52.8 24.2L54.6 24.3L54.9 23.8L56.3 25.7L61 26.8L63.3 26.3L64.5 28.3L66.4 27.5L68 28.7L69.4 28.3L69.7 29.4L71.1 27.8L72.4 28.5L73.3 28.1L75.2 29.6L77.7 28.3L80 27.8L81.5 28.4Z' },
+};
+// Where a star can stand: on the globe turned to a and on the flat map (the same place on both), on the globe turned to b, and on Texas; and
+// each city's dot. The rules test reads the outlines above and finds each star on the land, or the water, its name says.
+export const QTCE_SPOTS = {
+  a: { na: [[24.8, 30.0], [27.7, 22.4], [25.5, 35.8]], eu: [[75.6, 25.8], [76.9, 22.1], [79.6, 26.4]], sa: [[42.1, 76.7], [39.4, 82.5], [48.4, 79.6]], af: [[85.4, 46.0], [91.1, 50.1], [82.5, 51.2]], atl: [[54.0, 45.9], [61.8, 54.0], [55.6, 36.3]], tx: [[19.5, 40.4]] },
+  flat: { na: [[26.0, 25.5], [21.9, 18.6], [30.2, 29.3]], eu: [[84.4, 22.8], [90.6, 21.4], [88.5, 25.5]], sa: [[47.9, 55.4], [45.8, 60.7], [52.1, 57.5]], af: [[82.3, 39.6], [87.5, 45.0], [78.1, 41.8]], atl: [[56.2, 33.4], [61.5, 39.6], [58.3, 26.1]], tx: [[26.6, 34.4]] },
+  b: { land: [[50.0, 32.0], [73.3, 76.2], [35.4, 41.5], [54.6, 18.5]], water: [[31.2, 70.0], [84.1, 40.1], [50.0, 82.0], [24.0, 49.9]] },
+  texas: { mountains: [[18.0, 43.8], [22.7, 53.1], [28.7, 62.5]], plains: [[37.3, 19.6], [38.7, 30.5], [44.0, 14.9]], sea: [[67.6, 76.9], [82.7, 64.8], [68.0, 86.6]], hills: [[58.0, 56.2], [53.3, 57.8], [61.3, 51.6]] },
+  dot: { austin: [65.7, 56.5], dallas: [72.0, 36.9], houston: [81.5, 60.4], antonio: [60.7, 63.1] },
+};
+const QTCE_LISTS = {
+  thing: { bird: 'the bird', butterfly: 'the butterfly', bee: 'the bee', balloon: 'the balloon', ball: 'the ball', drum: 'the drum', teddy: 'the teddy bear', cup: 'the cup', shoe: 'the shoe', hat: 'the hat', book: 'the book' },
+  real: { house: 'the house', school: 'the school', store: 'the store', park: 'the park', library: 'the library' },
+  look: { map: 'the map of the town', globe: 'the globe', photo: 'the photo of the store' },
+  land: { sea: 'the place by the sea', snow: 'the snowy place', desert: 'the desert', hills: 'the hills', mountains: 'the mountains', plains: 'the flat plains' },
+  home: { stilts: 'the house on tall legs', steep: 'the house with the steep roof', thick: 'the house with thick walls', stone: 'the house made of limestone' },
+  group: { garden: 'neighbors planting a garden together', clean: 'people cleaning the park together', class: 'a school class working together', market: 'people buying and selling at a market' },
+  hands: { both: 'two hands with the thumbs out, the left one making a letter L' }, city: { view: 'a city' },
+  dot: { austin: 'a map of Texas with a dot on Austin', dallas: 'a map of Texas with a dot on Dallas', houston: 'a map of Texas with a dot on Houston', antonio: 'a map of Texas with a dot on San Antonio' },
+};
+const QTCE_FLY = ['bird', 'butterfly', 'bee', 'balloon']; const QTCE_TOYS = ['ball', 'drum', 'teddy', 'cup', 'shoe', 'book'];
+const QTCE_LAND_NAME = { na: 'North America', eu: 'Europe', sa: 'South America', af: 'Africa', atl: 'the Atlantic Ocean', tx: 'Texas', land: 'land', water: 'water', us: 'the United States', canada: 'Canada', mexico: 'Mexico', cali: 'California', fla: 'Florida', mont: 'Montana' };
+const QTCE_GOLD = { a: ['na', 'sa', 'eu', 'af'], flat: ['na', 'sa', 'eu', 'af', 'tx', 'us'], near: ['na', 'us', 'canada', 'mexico', 'tx', 'cali', 'fla', 'mont'] };
+const QTCE_SHAPE = { s: 'square', t: 'triangle', c: 'circle' }; const QTCE_LOTS = ['nw', 'ne', 'sw', 'se'];
+const qtceHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const qtceSpot = (view, s) => { const m = /^([a-z]+?)([1-9])?$/.exec(s || ''); const list = m && qtceHas(QTCE_SPOTS[view], m[1]) ? QTCE_SPOTS[view][m[1]] : null; const i = m && m[2] ? Number(m[2]) - 1 : 0; return list && list[i] && (m[2] || list.length === 1) ? { on: m[1], at: list[i] } : null; };
+// What a token says, as plain facts, or null for one that says nothing the screen draws.
+export const qtceRead = (tok) => { const p = String(tok).split('.'); const [kind] = p; const [, x, y, z] = p; const n = p.length; const thing = (t) => qtceHas(QTCE_LISTS.thing, t);
+  if (qtceHas(QTCE_LISTS, kind)) return n === 2 && qtceHas(QTCE_LISTS[kind], x) ? { kind, t: x } : null;
+  if (kind === 'bridge') { const ts = p.slice(1); return n === 5 && ts.every((t) => t === 'x' || QTCE_FLY.includes(t)) && ts.some((t) => t !== 'x') && new Set(ts.filter((t) => t !== 'x')).size === ts.filter((t) => t !== 'x').length ? { kind, ol: x, or: y, ul: z, ur: p[4] } : null; }
+  if (kind === 'side') return n === 3 && thing(x) && thing(y) && x !== y ? { kind, left: x, right: y } : null;
+  if (kind === 'yard') return n === 4 && ['l', 'r'].includes(x) && thing(y) && thing(z) && y !== z ? { kind, tree: x, byTree: y, byHouse: z } : null;
+  if (kind === 'bench') return n === 3 && ['under', 'left', 'right', 'far'].includes(x) && thing(y) ? { kind, where: x, thing: y } : null;
+  if (kind === 'town') return n === 3 && x.split('').sort().join('') === 'csty' && /^[0stc]$/.test(y) ? { kind, lots: x, go: y === '0' ? null : y } : null;
+  if (kind === 'key') return n === 4 && new Set(p.slice(1)).size === 3 && p.slice(1).every((t) => qtceHas(QTCE_LISTS.real, t)) ? { kind, s: x, t: y, c: z } : null;
+  if (kind === 'globe') { if (n !== 3 || !['a', 'b'].includes(x)) return null; if (y === '0') return { kind, view: x, star: null }; const s = qtceSpot(x, y); return s ? { kind, view: x, star: s } : null; }
+  if (kind === 'flat') { const s = qtceSpot('flat', x); return n === 2 && s ? { kind, view: 'flat', star: s } : null; }
+  if (kind === 'gold') return n === 3 && qtceHas(QTCE_GOLD, x) && QTCE_GOLD[x].includes(y) ? { kind, view: x, on: y } : null;
+  if (kind === 'texas') { const s = qtceSpot('texas', x); return n === 2 && s ? { kind, star: s } : null; }
+  return null; };
+// A choice or a picture's token when every box of it is one the screen draws, one to three boxes, or null.
+export const qtceOf = (c) => { const m = /^atlas:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtceRead) ? m[1] : null; };
+// Which place each shape of a town's map stands for, by its key, and whether two lots stand on one side of the river.
+const QTCE_WHERE = { under: 'under the bench', left: 'on the left side of the bench', right: 'on the right side of the bench', far: 'far from the bench' };
+export const qtceBank = (lots, a, b) => (lots.indexOf(a) % 2 === lots.indexOf(b) % 2);
+// One box said as the lessons say it (describeChoice, and a screen reader).
+export const qtceName = (tok) => { const f = qtceRead(tok); if (!f) return null; if (qtceHas(QTCE_LISTS, f.kind)) return QTCE_LISTS[f.kind][f.t]; const T = (t) => QTCE_LISTS.thing[t]; const cat = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  if (f.kind === 'bridge') return cat([[f.ol, 'over the bridge on the left'], [f.or, 'over the bridge on the right'], [f.ul, 'under the bridge on the left'], [f.ur, 'under the bridge on the right']].filter(([t]) => t !== 'x').map(([t, w]) => `${T(t)} ${w}`));
+  if (f.kind === 'side') return `${T(f.left)} on the left side of a tree and ${T(f.right)} on the right side`;
+  if (f.kind === 'yard') return `${T(f.byTree)} beside a tree and ${T(f.byHouse)} beside a house far away`;
+  if (f.kind === 'bench') return `${T(f.thing)} ${QTCE_WHERE[f.where]}`;
+  if (f.kind === 'town') return `a map of a town with a river, a bridge, a star and three shapes${f.go ? `, and dots from the star to the ${QTCE_SHAPE[f.go]}` : ''}`;
+  if (f.kind === 'key') return `a key, a square for ${qtceTheReal(f.s)}, a triangle for ${qtceTheReal(f.t)} and a circle for ${qtceTheReal(f.c)}`;
+  if (f.kind === 'gold') return `a ${f.view === 'a' ? 'globe' : 'map'} with ${QTCE_LAND_NAME[f.on]} in gold`;
+  if (f.kind === 'texas') return `a map of Texas with a star ${{ mountains: 'far in the west', plains: 'near the top', sea: 'on the coast', hills: 'near the middle' }[f.star.on]}`;
+  const thingOf = f.kind === 'flat' ? 'a flat map of the world' : 'a globe'; return f.star ? `${thingOf} with a star on ${QTCE_LAND_NAME[f.star.on]}` : thingOf; };
+const qtceTheReal = (r) => QTCE_LISTS.real[r];
+export const qtceSaid = (c) => { const tok = qtceOf(c); if (!tok) return null; const xs = tok.split('+').map(qtceName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The words a lesson line names a box by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+export const qtceHeard = (tok) => { const f = qtceRead(tok); const w = { teddy: 'teddy' }; const T = (t) => w[t] || t; const L = { sea: 'sea', snow: 'snow', desert: 'desert', hills: 'hills', mountains: 'mountains', plains: 'plains', stilts: 'legs', steep: 'roof', thick: 'walls', stone: 'rock', garden: 'garden', clean: 'park', class: 'class', market: 'market', map: 'map', globe: 'globe', photo: 'photo', both: 'hands', view: 'city', antonio: 'San Antonio' };
+  if (qtceHas(QTCE_LISTS, f.kind)) return [L[f.t] || T(f.t)];
+  return { bridge: ['bridge', [f.ol, f.or, f.ul, f.ur].filter((t) => t && t !== 'x').join('|')], side: ['tree', T(f.left), T(f.right)], yard: ['tree|house', T(f.byTree), T(f.byHouse)], bench: ['bench|hat', T(f.thing)], town: ['map|dots|river|star|shapes|town'], key: ['key|stands? for'], globe: [f.star ? 'star|globe' : 'globe'], flat: [f.star ? 'star|Atlantic' : 'map'], gold: [QTCE_LAND_NAME[f.on] ? QTCE_LAND_NAME[f.on].replace(/^the /, '') : ''], texas: ['star'] }[f.kind]; };
+export const qtceTokens = (v) => { const s = v && typeof v.show === 'string' ? qtceOf(`atlas:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// What the banks share: a token as a choice, some of a list, and one question made from its parts, its wrong choices each with the name and
+// the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qtceT = (t) => `atlas:${t}`; const qtceCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qtceSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qtceThe = (t) => qtceCap(QTCE_LISTS.thing[t]);
+const qtceAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.show ? { kind: 'atlas', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// Over, under, near and far. Where is the bee? Two things that fly, one over the bridge and one under it, on any side, and one is asked.
+function qtceWhere(rng) { const [a, b] = qtceSome(rng, QTCE_FLY, 2); const l1 = rng() < 0.5; const l2 = rng() < 0.5; const up = rng() < 0.5; const [o, u] = up ? [a, b] : [b, a];
+  return qtceAsk(rng, { prompt: `Where is ${QTCE_LISTS.thing[a]}?`, show: `bridge.${l1 ? `${o}.x` : `x.${o}`}.${l2 ? `${u}.x` : `x.${u}`}`, answer: up ? 'Over the bridge' : 'Under the bridge', key: `qtce where ${a}`, explain: `${qtceThe(a)} is ${up ? 'over the bridge, up above it' : 'under the bridge, down below it'}.`,
+    wrong: [up ? ['Under the bridge', 'Under the bridge', `means down below it, but the ${a} is up above.`] : ['Over the bridge', 'Over the bridge', `means up above it, but the ${a} is down below.`]] }); }
+// Which one is on the left side of the tree? One thing on each side of it, and either side is asked.
+function qtceSide(rng) { const [l, r] = qtceSome(rng, QTCE_TOYS, 2); const left = rng() < 0.5; const [yes, no] = left ? [l, r] : [r, l]; const tok = (t) => qtceT(`thing.${t}`);
+  return qtceAsk(rng, { prompt: `Which one is on the ${left ? 'left' : 'right'} side of the tree?`, show: `side.${l}.${r}`, answer: tok(yes), key: `qtce side ${[l, r].sort().join(' ')}`, explain: `${qtceThe(yes)} is on the ${left ? 'left' : 'right'} side, the side your ${left ? 'left' : 'right'} hand is on.`, wrong: [[tok(no), qtceThe(no), `is on the ${left ? 'right' : 'left'} side, the side your ${left ? 'right' : 'left'} hand is on.`]] }); }
+// Which one is near the house, or far from it, or near the tree, or far from the tree? The same two things answer all four, so a child has to
+// hear which place it is told from.
+function qtceNear(rng) { const [t, h] = qtceSome(rng, QTCE_TOYS, 2); const from = pick(rng, ['tree', 'house']); const near = rng() < 0.5; const yes = (from === 'tree') === near ? t : h; const no = yes === t ? h : t; const tok = (x) => qtceT(`thing.${x}`);
+  return qtceAsk(rng, { prompt: `Which one is ${near ? 'near' : 'far from'} the ${from}?`, show: `yard.${pick(rng, ['l', 'r'])}.${t}.${h}`, answer: tok(yes), key: `qtce near ${[t, h].sort().join(' ')}`, explain: near ? `${qtceThe(yes)} is near the ${from}, close by it.` : `${qtceThe(yes)} is far from the ${from}, a long way off.`, wrong: [[tok(no), qtceThe(no), near ? `is a long way off from the ${from}.` : `is close by the ${from}, not a long way off.`]] }); }
+// Which one is over the bridge, on the left? Four things, and two of the three offered fit only one of the two words.
+function qtceTwo(rng) { const ts = shuffle(rng, QTCE_FLY); const i = randInt(rng, 0, 3); const up = i < 2; const left = i % 2 === 0; const row = ts[i ^ 1]; const col = ts[i ^ 2]; const tok = (x) => qtceT(`thing.${x}`); const w = (u) => (u ? 'over' : 'under'); const s = (l) => (l ? 'left' : 'right');
+  return qtceAsk(rng, { prompt: `Which one is ${w(up)} the bridge, on the ${s(left)}?`, show: `bridge.${ts.join('.')}`, answer: tok(ts[i]), key: `qtce two ${w(up)} ${s(left)}`, explain: `${qtceThe(ts[i])} is ${w(up)} the bridge, and it is on the ${s(left)}.`,
+    wrong: [[tok(row), qtceThe(row), `is ${w(up)} the bridge, but on the ${s(!left)}.`], [tok(col), qtceThe(col), `is on the ${s(left)}, but ${w(!up)} the bridge.`]] }); }
+// Which one tells where the hat is? One tells the place in the picture, one tells another place, and one tells something true that is no place.
+const QTCE_TELL = { under: ['It is under the bench.', 'under the bench'], left: ['It is on the left side of the bench.', 'the left side'], right: ['It is on the right side of the bench.', 'the right side'], far: ['It is far from the bench.', 'far from the bench'] };
+const QTCE_NOT_PLACE = ['It was a gift.', 'It is brand new.', 'It is my favorite.'];
+function qtceTells(rng) { const t = pick(rng, ['hat', 'ball', 'book', 'shoe', 'teddy', 'cup']); const at = pick(rng, ['under', 'under', 'under', 'under', 'under', 'left', 'left', 'left', 'left', 'left', 'right', 'right', 'right', 'right', 'far', 'far', 'far', 'far']); const other = pick(rng, Object.keys(QTCE_TELL).filter((k) => k !== at && !(at === 'far' && k === 'right') && !(at === 'right' && k === 'far'))); const talk = pick(rng, QTCE_NOT_PLACE); const T = QTCE_LISTS.thing[t]; const noun = T.replace(/^the /, '');
+  return qtceAsk(rng, { prompt: `Which one tells where ${T} is?`, show: `bench.${at}.${t}`, answer: QTCE_TELL[at][0], key: `qtce tells ${t}`, explain: `${QTCE_TELL[at][0]} Those words tell a place, and the ${noun} is right there.`, wrong: [[QTCE_TELL[other][0], 'These words', `say ${QTCE_TELL[other][1]}, and there is no ${noun} there.`], [talk, 'These words', `tell about the ${noun}, but they do not say a place.`]] }); }
+
+// Maps and globes. What does the square stand for on this map? A town's map and its key, whose shapes stand for other places each time, so
+// the key has to be read.
+const qtceTown = (rng) => ({ lots: shuffle(rng, ['s', 't', 'c', 'y']).join(''), key: qtceSome(rng, Object.keys(QTCE_LISTS.real), 3) }); const qtceMarks = (key) => ({ s: key[0], t: key[1], c: key[2] }); const qtceReal = (r) => qtceT(`real.${r}`);
+function qtceKey(rng) { const { lots, key } = qtceTown(rng); const by = qtceMarks(key); const m = pick(rng, ['s', 't', 'c']); return qtceAsk(rng, { prompt: `What does the ${QTCE_SHAPE[m]} stand for on this map?`, show: `town.${lots}.0+key.${key.join('.')}`, answer: qtceReal(by[m]), key: `qtce key ${m}`, explain: `The key shows ${qtceTheReal(by[m])} next to the ${QTCE_SHAPE[m]}.`,
+  wrong: ['s', 't', 'c'].filter((k) => k !== m).map((k) => [qtceReal(by[k]), qtceCap(qtceTheReal(by[k])), `is next to the ${QTCE_SHAPE[k]} in the key, not next to the ${QTCE_SHAPE[m]}.`]) }); }
+// Where does Emre go? The dots go from the star to a shape, and the key says what the shape stands for.
+function qtcePath(rng) { const { lots, key } = qtceTown(rng); const by = qtceMarks(key); const m = pick(rng, ['s', 't', 'c']); return qtceAsk(rng, { story: 'Emre starts at the star and follows the dots.', prompt: 'Where does he go?', show: `town.${lots}.${m}+key.${key.join('.')}`, answer: qtceReal(by[m]), key: `qtce path ${by[m]}`, explain: `The dots go to the ${QTCE_SHAPE[m]}, and in the key that is ${qtceTheReal(by[m])}.`,
+  wrong: ['s', 't', 'c'].filter((k) => k !== m).map((k) => [qtceReal(by[k]), qtceCap(qtceTheReal(by[k])), `is the ${QTCE_SHAPE[k]}, and the dots do not go to that shape.`]) }); }
+// Does he cross the river to get to the store? The store's shape may be on the star's side of the river or across it, asked both ways.
+function qtceCross(rng) { const { lots, key } = qtceTown(rng); const by = qtceMarks(key); const same = rng() < 0.5; const ms = ['s', 't', 'c'].filter((k) => qtceBank(lots, k, 'y') === same); const m = pick(rng, ms); const P = qtceTheReal(by[m]); const ask = rng() < 0.5; const yes = ask !== same;
+  return qtceAsk(rng, { story: 'Emre starts at the star.', prompt: ask ? `Does he cross the river to get to ${P}?` : `Is ${P} on his side of the river?`, show: `town.${lots}.0+key.${key.join('.')}`, yes, key: `qtce cross ${by[m]}`, explain: `${yes ? 'Yes' : 'No'}. ${qtceCap(P)} is the ${QTCE_SHAPE[m]}, and it is ${same ? 'on the same side of the river as the star' : 'across the river from the star'}.`,
+    why: ask ? (same ? 'would mean the river is in the way, but the star and the ' + QTCE_SHAPE[m] + ' share a side.' : 'would mean the river is not in the way, but the ' + QTCE_SHAPE[m] + ' is across it.') : (same ? 'would mean the river is in between, but the star and the ' + QTCE_SHAPE[m] + ' share a side.' : 'would mean no river is in between, but the ' + QTCE_SHAPE[m] + ' is across it.') }); }
+// Which one does this job, the map of the town, the globe or the photo? Each job with what the other two show instead.
+const QTCE_JOBS = [
+  ['map', 'Which one shows the way to the store?', { globe: 'is too small to show one street or one store.', photo: 'shows the store, but it does not show how to get there.' }, 'The map shows the roads, the river and the store, so it shows the way.'],
+  ['map', 'Which one shows a town from above?', { globe: 'shows all the land and water of the Earth, not one town.', photo: 'was taken from the street, not from up high.' }, 'The map shows the town the way a bird sees it.'],
+  ['map', 'Which one uses little shapes for places?', { globe: 'shows the land in its own shape, with no little marks for places.', photo: 'shows the store just as it looks, with no little marks.' }, 'On the map, each little shape stands for a place, and a key tells which.'],
+  ['globe', 'Which one shows the whole Earth?', { map: 'shows just one town.', photo: 'shows just one store.' }, 'The globe is a model of the whole Earth.'],
+  ['globe', 'Which one is round like the Earth?', { map: 'is flat, and the Earth is not flat.', photo: 'is flat, and the Earth is not flat.' }, 'The Earth is round, and so is the globe.'],
+  ['globe', 'Which one can you spin to see every side?', { map: 'is flat, so spinning it does not show another side of the Earth.', photo: 'is flat, so spinning it does not show another side of the Earth.' }, 'The globe spins on its stand, and every side of the Earth comes around.'],
+  ['photo', 'Which one shows how the store looks from the street?', { map: 'shows the store as a little shape, seen from above.', globe: 'is too small to show one store.' }, 'The photo shows the front of the store, the way you see it from the street.'],
+  ['photo', 'Which one was made with a camera?', { map: 'was drawn, with shapes for places.', globe: 'is a round model that somebody built and painted.' }, 'A camera took the photo.'],
+  ['photo', 'Which one shows a door you could walk in?', { map: 'shows roofs and roads from above, so no door shows.', globe: 'shows land and water, and a door is much too small.' }, 'The photo shows the real store, with its door.'],
+];
+function qtceJob(rng) { const [ans, prompt, why, explain] = pick(rng, QTCE_JOBS); return qtceAsk(rng, { prompt, answer: qtceT(`look.${ans}`), key: `qtce job ${ans}`, explain, wrong: ['map', 'globe', 'photo'].filter((k) => k !== ans).map((k) => [qtceT(`look.${k}`), { map: 'The map', globe: 'The globe', photo: 'The photo' }[k], why[k]]) }); }
+// Is the star on water or on land? A star on either side of the globe.
+const QTCE_WET = [['a', 'na1'], ['a', 'na3'], ['a', 'sa1'], ['a', 'af1'], ['b', 'land1'], ['b', 'land2'], ['b', 'land3'], ['a', 'atl1'], ['a', 'atl2'], ['a', 'atl3'], ['b', 'water1'], ['b', 'water2'], ['b', 'water3'], ['b', 'water4']];
+function qtceWet(rng) { const wet = rng() < 0.5; const [v, s] = pick(rng, QTCE_WET.filter(([, x]) => /^(?:atl|water)/.test(x) === wet)); return qtceAsk(rng, { story: 'Emre puts a star on the globe.', prompt: 'Is the star on water or on land?', show: `globe.${v}.${s}`, answer: wet ? 'On water' : 'On land', key: `qtce wet ${v} ${wet}`, explain: wet ? 'The star is on the blue part, and blue on a globe is water.' : 'The star is on the green part, and green on this globe is land.',
+  wrong: [wet ? ['On land', 'Land', 'is the green part of this globe, and there is no green under the star.'] : ['On water', 'Water', 'is the blue part of the globe, and there is no blue under the star.']] }); }
+
+// Find Texas on the globe. Which star is on Europe? Three pictures of one kind, all globes or all flat maps, each with its star on a place.
+const QTCE_NAMED = ['na', 'eu', 'atl']; const QTCE_STARS = ['na', 'eu', 'atl', 'sa', 'af']; const qtceView = (v, s) => qtceT(v === 'a' ? `globe.a.${s}` : `flat.${s}`);
+function qtceStar(rng) { const v = pick(rng, ['a', 'flat']); const ans = pick(rng, [...QTCE_NAMED, ...QTCE_STARS]); const wrong = qtceSome(rng, QTCE_STARS.filter((k) => k !== ans), 2); const tok = (k) => qtceView(v, `${k}${randInt(rng, 1, 3)}`);
+  return qtceAsk(rng, { prompt: `Which star is on ${QTCE_LAND_NAME[ans]}?`, answer: tok(ans), key: `qtce star ${ans}`, explain: { na: 'This star is on North America, the continent where we live.', eu: 'This star is on Europe, across the Atlantic Ocean from us.', atl: 'This star is on the Atlantic Ocean, the water between North America and Europe.', sa: 'This star is on South America, the continent right below ours.', af: 'This star is on Africa, a wide continent across the water.' }[ans], wrong: wrong.map((k) => [tok(k), 'This star', k === 'atl' ? 'is on water, and the question asks for a piece of land.' : `is on ${QTCE_LAND_NAME[k]}, ${{ na: 'the land where we live', eu: 'a continent across the water', sa: 'the continent below ours', af: 'a wide continent across the water' }[k]}.`]) }); }
+// What is the star on? The same places, named from the picture.
+const QTCE_ON = { na: 'North America', eu: 'Europe', atl: 'The Atlantic Ocean' };
+function qtceOn(rng) { const v = pick(rng, ['a', 'flat']); const ans = pick(rng, QTCE_NAMED); const why = { na: ans === 'atl' ? 'is land, but this star is on the water.' : 'is on the left, where we live, and this star is on the right.', eu: ans === 'atl' ? 'is land, but this star is on the water.' : 'is on the right, across the water, and this star is on the left.', atl: 'is water, but this star is on land.' };
+  return qtceAsk(rng, { prompt: 'What is the star on?', show: qtceView(v, `${ans}${randInt(rng, 1, 3)}`).slice(6), answer: QTCE_ON[ans], key: `qtce on ${ans}`, explain: { na: 'The star is on North America, the continent where we live.', eu: 'The star is on Europe, a continent across the Atlantic Ocean.', atl: 'The star is on the Atlantic Ocean, the water between North America and Europe.' }[ans], wrong: QTCE_NAMED.filter((k) => k !== ans).map((k) => [QTCE_ON[k], QTCE_ON[k], why[k]]) }); }
+// Which map has its star in the same place? A globe with a star, and three flat maps.
+function qtceMatch(rng) { const ans = pick(rng, QTCE_STARS); const i = randInt(rng, 1, 3); const wrong = qtceSome(rng, QTCE_STARS.filter((k) => k !== ans), 2); return qtceAsk(rng, { story: 'Look at the star on the globe.', prompt: 'Which map has its star in the same place?', show: `globe.a.${ans}${i}`, answer: qtceT(`flat.${ans}${i}`), key: `qtce match ${ans}`, explain: `The globe and this map both have a star on ${QTCE_LAND_NAME[ans]}.`,
+  wrong: wrong.map((k) => [qtceT(`flat.${k}${randInt(rng, 1, 3)}`), 'This star', `is on ${QTCE_LAND_NAME[k]}, and the star on the globe is on ${ans === 'atl' ? 'water' : k === 'atl' ? 'land' : 'another piece of land'}.`]) }); }
+// Is the gold part a whole continent, or just one piece of one?
+const QTCE_WHOLE = [['a', 'na'], ['a', 'sa'], ['a', 'af'], ['flat', 'na'], ['flat', 'sa'], ['flat', 'eu'], ['flat', 'af'], ['near', 'na'], ['near', 'na']]; const QTCE_PIECE = [['flat', 'tx'], ['flat', 'us'], ['near', 'us'], ['near', 'tx'], ['near', 'cali'], ['near', 'fla'], ['near', 'mont'], ['near', 'canada']];
+function qtceWhole(rng) { const whole = rng() < 0.5; const [v, k] = pick(rng, whole ? QTCE_WHOLE : QTCE_PIECE); const ask = rng() < 0.5; const yes = ask === whole; const N = QTCE_LAND_NAME[k]; return qtceAsk(rng, { prompt: ask ? 'Is the gold part a whole continent?' : 'Is the gold part just one piece of a continent?', show: `gold.${v}.${k}`, yes, key: `qtce whole ${k}`, explain: whole ? `${yes ? 'Yes' : 'No'}. The gold part is all of ${N}, and that is a whole continent.` : `${yes ? 'Yes' : 'No'}. The gold part is ${N}, just one piece of North America.`,
+  why: whole ? `would mean only a piece is gold, but all of ${N} is gold.` : `would mean a whole continent is gold, but ${N} is just one piece.` }); }
+// Which one shows Texas in gold? One part of one map or of the globe, beside two others of the same map; Texas is asked most,
+// and it stands beside the answer whenever it is not asked, so tapping Texas every time does not work.
+const QTCE_ASKED = [...['tx', 'tx', 'tx', 'us', 'us', 'na', 'canada', 'mexico'].map((k) => ['near', k]), ...['na', 'eu', 'sa', 'af'].map((k) => ['flat', k]), ...['na', 'eu', 'sa', 'af'].map((k) => ['a', k])];
+const QTCE_GOLD_WHY = { cali: 'is California, along the ocean on the left.', mont: 'is Montana, way up by Canada.', canada: 'is Canada, up at the top.', mexico: 'is Mexico, down at the bottom.', eu: 'is Europe, across the Atlantic Ocean.', sa: 'is South America, the continent below ours.', af: 'is Africa, a wide continent across the water.' };
+const QTCE_GOLD_IS = { tx: 'Texas is near the bottom of our country, right by the water.', us: 'The United States is our whole country, and Texas is part of it.', canada: 'Canada is at the top, next to our country.', mexico: 'Mexico is at the bottom, next to our country.', eu: 'Europe is a continent across the Atlantic Ocean.', sa: 'South America is the continent right below ours.', af: 'Africa is a wide continent across the water.' };
+function qtceGoldAsk(rng) { const [v, ans] = pick(rng, QTCE_ASKED); const near = v === 'near'; const pool = !near ? QTCE_GOLD.a : ans === 'na' ? ['tx', 'us', 'canada', 'mexico', 'cali'] : ans === 'us' ? ['na', 'tx', 'canada', 'mexico'] : ans === 'tx' ? ['cali', 'mont', 'us', 'na', 'mexico'] : ['us', 'na', 'tx', 'cali', ans === 'canada' ? 'mexico' : 'canada']; const wrong = near && ans !== 'tx' ? shuffle(rng, ['tx', pick(rng, pool.filter((k) => k !== ans && k !== 'tx'))]) : qtceSome(rng, pool.filter((k) => k !== ans), 2); const tok = (k) => qtceT(`gold.${v}.${k}`);
+  const say = { ...QTCE_GOLD_WHY, us: ans === 'na' ? 'leaves out Canada and Mexico, and they are in North America too.' : 'is our whole country, the United States.', na: near ? 'is a whole continent, with three big countries in it.' : 'is North America, the continent where we live.', tx: 'is Texas, just one of the fifty states.' };
+  return qtceAsk(rng, { prompt: `Which one shows ${ans === 'na' && near ? 'all of ' : ''}${QTCE_LAND_NAME[ans]} in gold?`, answer: tok(ans), key: `qtce gold ${ans}`, explain: QTCE_GOLD_IS[ans] || (near ? 'North America is our whole continent, with Canada and Mexico in it too.' : 'North America is the continent where we live.'), wrong: wrong.map((k) => [tok(k), 'This gold part', say[k]]) }); }
+
+// My community, city, state and country. What is Austin? A city, a state or a country.
+const QTCE_KIND = { austin: 'city', dallas: 'city', houston: 'city', antonio: 'city', tx: 'state', fla: 'state', cali: 'state', us: 'country', canada: 'country', mexico: 'country' }; const QTCE_CALLED = { austin: 'Austin', dallas: 'Dallas', houston: 'Houston', antonio: 'San Antonio', ...QTCE_LAND_NAME };
+const qtceShown = (k) => (QTCE_KIND[k] === 'city' ? `dot.${k}` : `gold.near.${k}`); const qtceOfKind = (kind) => Object.keys(QTCE_KIND).filter((k) => QTCE_KIND[k] === kind); const QTCE_A = { city: 'A city', state: 'A state', country: 'A country' };
+function qtceKind(rng) { const kind = pick(rng, ['city', 'state', 'country']); const k = pick(rng, qtceOfKind(kind)); const N = QTCE_CALLED[k]; const why = { city: { state: `is much bigger, and ${N} is just one place inside of it.`, country: `is bigger still, and ${N} is just one place inside of it.` }, state: { city: `is much smaller than ${N}, with its buildings close together.`, country: `is much bigger, and ${N} is just one part of it.` }, country: { city: `is much smaller than ${N}, with its buildings close together.`, state: `is just one part, and ${N} is bigger than that.` } }[kind];
+  return qtceAsk(rng, { prompt: `What is ${N}?`, show: qtceShown(k), answer: QTCE_A[kind], key: `qtce kind ${k}`, explain: { city: `${N} is a city in the state of Texas.`, state: `${N} is a state, one of fifty in the United States.`, country: `${qtceCap(N)} is a country on the continent of North America.` }[kind], wrong: Object.keys(why).map((w) => [QTCE_A[w], QTCE_A[w], why[w]]) }); }
+// Which one is a city? The same places by their names alone.
+function qtceWhich(rng) { const kind = pick(rng, ['city', 'state', 'country']); const ks = ['city', 'state', 'country'].map((x) => [x, pick(rng, qtceOfKind(x))]); const say = (k) => qtceCap(QTCE_CALLED[k]); const ans = ks.find(([x]) => x === kind)[1];
+  return qtceAsk(rng, { prompt: `Which one is a ${kind}?`, answer: say(ans), key: `qtce which ${kind}`, explain: `${say(ans)} is a ${kind}.`, wrong: ks.filter(([x]) => x !== kind).map(([x, k]) => [say(k), say(k), { city: 'is a city, a place full of streets and buildings.', state: 'is a state, one part of our country.', country: 'is a country, with its own states or parts.' }[x]]) }); }
+// Which one shows a state? A city seen from up high, a state and a country, and which is the biggest or the smallest.
+// Florida's gold is too thin to see on a tile, so only Texas and California stand for a state here.
+function qtceShows(rng) { const st = pick(rng, ['tx', 'cali']); const nation = pick(rng, ['us', 'us', 'canada', 'mexico']); const by = { city: 'city.view', state: `gold.near.${st}`, country: `gold.near.${nation}` }; const ask = pick(rng, ['city', 'state', 'country', 'biggest', 'smallest']); const kind = ask === 'biggest' ? 'country' : ask === 'smallest' ? 'city' : ask; const size = ask !== kind; const Nst = QTCE_CALLED[st]; const Nn = QTCE_CALLED[nation];
+  const why = size ? { city: 'is a city, and many cities fit inside a state.', state: ask === 'biggest' ? `is ${Nst}, just one part of a country.` : `is ${Nst}, with many cities inside of it.`, country: `is ${Nn}, and it is bigger than any city.` } : { city: 'shows streets and buildings close together, and it is much smaller than that.', state: `is ${Nst}, just one part of a country.`, country: `is all of ${Nn}, with ${nation === 'canada' ? 'its own parts' : 'many states'} inside of it.` };
+  return qtceAsk(rng, { prompt: size ? `Which one is the ${ask}?` : `Which one shows a ${kind}?`, answer: qtceT(by[kind]), key: `qtce shows ${ask}`, explain: size ? (ask === 'biggest' ? `A country is the biggest of the three, and this one is ${Nn}.` : 'A city is the smallest of the three, and many cities fit inside a state.') : { city: 'A city has lots of streets and buildings close together.', state: `The gold part is ${Nst}, and ${Nst} is a state.`, country: `The gold part is ${Nn}, and that is a country.` }[kind], wrong: ['city', 'state', 'country'].filter((x) => x !== kind).map((x) => [qtceT(by[x]), x === 'city' ? 'This picture' : 'This gold part', why[x]]) }); }
+// Is Austin inside Texas? Asked both ways round, and as which is bigger, so the names alone never tell.
+const QTCE_IN = [['austin', 'tx'], ['dallas', 'tx'], ['houston', 'tx'], ['antonio', 'tx'], ['tx', 'us'], ['fla', 'us'], ['cali', 'us']];
+function qtceInside(rng) { const [a, b] = pick(rng, QTCE_IN); const yes = rng() < 0.5; const size = rng() < 0.5; const [A, B] = [QTCE_CALLED[a], QTCE_CALLED[b]]; const [x, y] = size === yes ? [B, A] : [A, B]; return qtceAsk(rng, { prompt: size ? `Is ${x} bigger than ${y}?` : `Is ${x} inside ${y}?`, show: qtceShown(a), yes, key: `qtce inside ${a}`, explain: `${yes ? 'Yes' : 'No'}. ${A} is just one part of ${B}.`,
+  why: size ? `would mean ${A} is the bigger one, but ${A} is just one part of ${B}.` : yes ? `would mean ${A} is not inside ${B}, but ${A} is one part of it.` : `would mean ${B} is the smaller one, but ${A} is just one part of it.` }); }
+// Which one shows a community, and which one does not? People who live and work together beside a place with nobody in it, two pictures, so
+// only the words tell which is asked.
+const QTCE_DOING = { garden: 'are planting a garden', clean: 'are cleaning up the park', class: 'are learning', market: 'are buying and selling food' }; const QTCE_EMPTY = ['mountains', 'desert', 'plains', 'hills'];
+function qtceGroup(rng) { const some = rng() < 0.5; const g = pick(rng, Object.keys(QTCE_DOING)); const e = pick(rng, QTCE_EMPTY); const [G, E] = [qtceT(`group.${g}`), qtceT(`land.${e}`)];
+  return qtceAsk(rng, some ? { prompt: 'Which one shows a community?', answer: G, key: `qtce group ${g}`, explain: `These people ${QTCE_DOING[g]} together, and a community lives and works together.`, wrong: [[E, 'This place', 'has no people in it, living and working together.']] }
+    : { prompt: 'Which one does not show a community?', answer: E, key: `qtce nobody ${e}`, explain: 'There are no people in this picture, and a community is a group of people.', wrong: [[G, 'These people', `${QTCE_DOING[g]} together, so they are a community.`]] }); }
+
+// Land, water and weather where we live. Which house fits this place? Each house with the place it is made for, the wrong ones for a place, and
+// why. A stone house could stand in most places, so it is only wrong by the sea, where it sits low; and thick walls are never offered in the
+// hills, since they would be right there too.
+const QTCE_FITS = { sea: { home: 'stilts', good: 'The tall legs hold the house up, so high water goes under it.', no: { steep: 'sits low on the ground, and high water could come in.', thick: 'sits low on the ground, and high water could come in.', stone: 'sits low on the ground, and high water could come in.' } },
+  snow: { home: 'steep', good: 'The roof is steep, so snow slides off.', no: { stilts: 'has a flat roof, and heavy snow would pile up on it.', thick: 'has a flat roof, and heavy snow would pile up on it.' } },
+  desert: { home: 'thick', good: 'The thick walls keep the hot sun out, so it stays cool inside.', no: { stilts: 'stands up high for deep water, and hardly any rain falls here.', steep: 'has a steep roof for lots of snow, and this place is hot.' } },
+  hills: { home: 'stone', good: 'These hills are full of limestone, so people build with it.', no: { stilts: 'stands up high for deep water, and these hills are high and dry.', steep: 'has a steep roof for lots of snow, and these hills are warm.' } } };
+const qtceHome = (h) => qtceT(`home.${h}`); const qtcePlace = (p) => qtceT(`land.${p}`);
+// What Fintan's cousin writes about the place, one line of three.
+const QTCE_LINES = { sea: ['In big storms, the water here gets very high.', 'Big waves come close to the houses here.', 'People here go out in boats to catch fish.'], snow: ['Heavy snow falls here.', 'Children ride sleds here.', 'It is cold here, and people wear thick coats.'], desert: ['The sun is very hot here.', 'Hardly any rain falls here.', 'There is sand all around here.'], hills: ['There is limestone all through the ground here.', 'The rock in these hills is pale.', 'People here cut limestone out of the hills.'] };
+// The hills are asked half as often, since only the sea offers a stone house as a wrong one.
+function qtceFit(rng) { const p = pick(rng, ['sea', 'sea', 'snow', 'snow', 'desert', 'desert', 'hills']); const F = QTCE_FITS[p]; const wrong = qtceSome(rng, Object.keys(F.no), 2); return qtceAsk(rng, { story: pick(rng, QTCE_LINES[p]), prompt: 'Which house fits this place?', show: `land.${p}`, answer: qtceHome(F.home), key: `qtce fit ${p}`, explain: F.good, wrong: wrong.map((h) => [qtceHome(h), 'This house', F.no[h]]) }); }
+// Does this house fit this place? A place and a house side by side, asked two ways.
+function qtceFitYes(rng) { const fits = rng() < 0.5; const p = pick(rng, Object.keys(QTCE_FITS)); const F = QTCE_FITS[p]; const h = fits ? F.home : pick(rng, Object.keys(F.no)); const ask = rng() < 0.5; const yes = ask === fits; const bad = F.no[h]; const good = { sea: 'its tall legs keep it above high water', snow: 'its steep roof lets snow slide off', desert: 'its thick walls keep it cool', hills: 'the rock for its walls is close by' }[p]; const badly = { sea: 'high water could come in', snow: 'snow would pile up on the roof', desert: h === 'stilts' ? 'the desert has no deep water' : 'the desert has no deep snow', hills: h === 'stilts' ? 'the hills have no deep water' : 'the hills have no deep snow' }[p];
+  return qtceAsk(rng, { prompt: ask ? 'Does this house fit this place?' : 'Do people here need a different house?', show: `land.${p}+home.${h}`, yes, key: `qtce fits ${p}`, explain: `${yes ? 'Yes' : 'No'}. ${fits ? F.good : `This house ${bad}`}`, why: `would mean this house ${fits ? `does not fit, but ${good}` : `fits, but ${badly}`}.` }); }
+// Why do people here build, dress and eat the way they do? Every wrong choice is the right reason for something else.
+const QTCE_WHY = [
+  ['home.stilts', 'Why does this house stand on tall legs?', 'So high water goes under it', 'why a house by the sea stands on tall legs', ['slide', 'cool', 'rock'], 'High water goes under a house on tall legs, and the floor stays dry.'],
+  ['home.steep', 'Why is this roof so steep?', 'So snow slides off', 'why a roof is steep where it snows', ['water', 'cool', 'rock', 'fish'], 'Snow slides off a steep roof, so it does not pile up.'],
+  ['home.thick', 'Why are these walls so thick?', 'To stay cool inside', 'why a desert house has thick walls', ['water', 'slide', 'fish'], 'Thick walls keep the hot sun out, so it stays cool inside.'],
+  ['home.stone', 'Why do people here build with limestone?', 'The rock is close by', 'why people in the hills build with limestone', ['water', 'slide', 'fish'], 'Limestone is all through these hills, so the rock is close by.'],
+  ['land.snow', 'Why do people here wear thick coats?', 'To keep warm', 'why people wear thick coats in the snow', ['water', 'rock', 'sun', 'dry'], 'It is cold where it snows, and a thick coat keeps you warm.'],
+  ['land.desert', 'Why do people here wear big hats?', 'To keep the hot sun off', 'why people wear big hats in the desert', ['water', 'slide', 'fish', 'warm'], 'The sun is hot in the desert, and a big hat keeps it off your face.'],
+  ['land.sea', 'Why do people here eat a lot of fish?', 'The sea is close by', 'why people by the sea eat fish', ['slide', 'sun', 'warm', 'dry'], 'The sea is close by, so there are lots of fish to catch.'],
+  ['land.desert', 'Why do people here save water?', 'Very little rain falls', 'why people save water in the desert', ['slide', 'warm', 'fish', 'rock'], 'Very little rain falls in a desert, so people are careful with water.'],
+]; const QTCE_WHY_OF = { water: 0, slide: 1, cool: 2, rock: 3, warm: 4, sun: 5, fish: 6, dry: 7 };
+function qtceWhy(rng) { const r = pick(rng, QTCE_WHY); const wrong = qtceSome(rng, r[4], 2).map((k) => QTCE_WHY[QTCE_WHY_OF[k]]); return qtceAsk(rng, { prompt: r[1], show: r[0], answer: r[2], key: `qtce why ${r[2]}`, explain: r[5], wrong: wrong.map((w) => [w[2], 'Those words', `tell ${w[3]}.`]) }); }
+// Which place is it? Two things a postcard says about the place, and three pictures.
+const QTCE_CARDS = { sea: ['People go out in boats to catch fish.', 'Some houses stand on tall legs.', 'Children jump in the waves.'], snow: ['Children ride sleds.', 'The roofs are steep.', 'People wear thick coats.'], desert: ['Hardly any rain falls.', 'There is sand all around, and no water.', 'The walls of the house are thick.'], hills: ['Many houses are made of limestone.', 'Green land goes up and down.', 'Cool spring water comes out of the rock.'] };
+const QTCE_CARD_WHY = { sea: 'has the sea beside it, with big waves.', snow: 'has deep snow on the ground.', desert: 'is hot, dry and sandy.', hills: 'has green land that goes up and down.' };
+function qtceCard(rng) { const p = pick(rng, Object.keys(QTCE_CARDS)); const two = qtceSome(rng, [0, 1, 2], 2).sort(); const wrong = qtceSome(rng, Object.keys(QTCE_CARDS).filter((k) => k !== p), 2); const card = two.map((i) => QTCE_CARDS[p][i]).join(' '); return qtceAsk(rng, { story: `Fintan reads a postcard. ${card}`, prompt: 'Which place is it?', answer: qtcePlace(p), key: `qtce card ${p}`, explain: { sea: 'It is the place by the sea, with fish, waves and houses on tall legs.', snow: 'It is the snowy place, with sleds, thick coats and steep roofs.', desert: 'It is the desert, where hardly any rain falls and thick walls keep a house cool.', hills: 'It is the place in the hills, where people build with limestone.' }[p],
+  wrong: wrong.map((k) => [qtcePlace(k), 'This place', QTCE_CARD_WHY[k].replace(/\.$/, ', and the postcard does not say that.')]) }); }
+// What is the land like at the star? A star on a map of Texas: mountains far in the west, flat plains near the top, the sea along the coast
+// and hills near the middle.
+const QTCE_TX_AT = { mountains: 'are far in the west of Texas, over on the left.', plains: 'are up near the top of Texas.', sea: 'is along the edge of Texas, where the land meets the water.', hills: 'are near the middle of Texas.' };
+function qtceTexas(rng) { const p = pick(rng, Object.keys(QTCE_TX_AT)); const wrong = qtceSome(rng, Object.keys(QTCE_TX_AT).filter((k) => k !== p), 2); return qtceAsk(rng, { story: 'The star shows a place in Texas.', prompt: 'What is the land like at the star?', show: `texas.${p}${randInt(rng, 1, 3)}`, answer: qtcePlace(p), key: `qtce texas ${p}`, explain: { mountains: 'Far in the west, Texas has mountains.', plains: 'Near the top of Texas, the land is flat, and flat land is called plains.', sea: 'Here the land meets the sea, and that is called the coast.', hills: 'Near the middle, Texas has hills full of limestone.' }[p],
+  wrong: wrong.map((k) => [qtcePlace(k), { mountains: 'The mountains', plains: 'The flat plains', sea: 'The sea', hills: 'These hills' }[k], QTCE_TX_AT[k]]) }); }
+Object.assign(GENERATORS, {
+  'ck-where-is': (rng) => qtceWhere(rng), 'ck-tap-side': (rng) => qtceSide(rng), 'ck-near-far': (rng) => qtceNear(rng), 'ck-two-words': (rng) => qtceTwo(rng), 'ck-where-word': (rng) => qtceTells(rng),
+  'ck-map-what': (rng) => qtceKey(rng), 'ck-map-path': (rng) => qtcePath(rng), 'ck-map-cross': (rng) => qtceCross(rng), 'ck-tap-map': (rng) => qtceJob(rng), 'ck-globe-land': (rng) => qtceWet(rng),
+  'ck-globe-star': (rng) => qtceStar(rng), 'ck-globe-on': (rng) => qtceOn(rng), 'ck-globe-match': (rng) => qtceMatch(rng), 'ck-continent': (rng) => qtceWhole(rng), 'ck-gold-part': (rng) => qtceGoldAsk(rng),
+  'ck-place-kind': (rng) => qtceKind(rng), 'ck-place-name': (rng) => qtceWhich(rng), 'ck-place-show': (rng) => qtceShows(rng), 'ck-place-inside': (rng) => qtceInside(rng), 'ck-community': (rng) => qtceGroup(rng),
+  'ck-live-there': (rng) => qtceFit(rng), 'ck-live-yesno': (rng) => qtceFitYes(rng), 'ck-live-why': (rng) => qtceWhy(rng), 'ck-tap-place': (rng) => qtceCard(rng), 'ck-land-water': (rng) => qtceTexas(rng),
+});
+
 // Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
@@ -66420,6 +66644,8 @@ export function describeChoice(choice, q = null) {
   const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
   // A thing a family buys, a family, a tradition or a tool of now or long ago (pass QT, engineer CB), said as its lines say it (qtcbSaid).
   const hearthSaid = qtcbSaid(raw); if (hearthSaid) return hearthSaid;
+  // A bridge, a bench, a town's map, the globe, a piece of land, a house or a community (pass QT, engineer CE), said by its name.
+  const atlasSaid = qtceSaid(raw); if (atlasSaid) return atlasSaid;
   // A plant with a part in color, a page of a plant diary, or an animal with a ring around a part (pass QR, engineer S5), as its lesson says it.
   const bioSaid = qrs5Said(raw); if (bioSaid) return bioSaid;
   // A helper, a portion of food beside a hand, an emergency, a belt, a place to play, a thing that can cut or a medicine (pass QS, engineer H3),

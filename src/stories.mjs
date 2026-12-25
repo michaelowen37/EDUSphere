@@ -11997,27 +11997,27 @@ STORIES['heavier-and-holds-more'] = {
   ],
 };
 // The letter that turned around (big-and-small-more, pass QR, writer WL): a cup and a shoe stay themselves when they turn around, and a red paper b does not: it turns into d, and the
-// tall line tells which. Tavish is a one-off of this story.
+// tall line tells which. Phineas is a one-off of this story.
 STORIES['big-and-small-more'] = {
   about: 'a cup, a shoe and a red paper letter that changed its name when it turned around',
   more: [{ serial: 'S4813', after: 1, alt: 'The boy holding up a small letter b cut out of red paper, a tall line with a circle beside it' }, { serial: 'S4814', after: 2, alt: 'Grandma pointing at the red paper letter on the table, the boy frowning' }, { serial: 'S4815', after: 4, alt: 'The boy with one finger on the tall line of the red paper letter' }, { serial: 'S4816', after: 5, alt: 'The boy pressing the red paper letter onto the lid of a box, Grandma smiling beside him' }],
   title: 'The letter that turned around', art: 'S4812', cast: [],
   alt: 'A boy at a kitchen table turning a cup around with both hands, one shoe on the floor by his chair, his grandma watching',
   words: [
-    'Tavish turned his cup around on the table. Its handle faced the other way, and it was still a cup. He turned his shoe around, and it was still a shoe.',
+    'Phineas turned his cup around on the table. Its handle faced the other way, and it was still a cup. He turned his shoe around, and it was still a shoe.',
     'Then he picked up the small b he had cut out of red paper. It had a tall line, and then a circle. He turned it over to face the other way.',
-    'What a nice small d, said Grandma. Tavish frowned. It is not a d, he said. I made a b!',
+    'What a nice small d, said Grandma. Phineas frowned. It is not a d, he said. I made a b!',
     'He turned the paper letter back, and it was b. He turned it over again, and it was d. One piece of paper had two names. How could that be?',
-    'Tavish put his finger on the tall line. When the line came first, the letter was b. When the circle came first, it was d. The line told him which one it was!',
+    'Phineas put his finger on the tall line. When the line came first, the letter was b. When the circle came first, it was d. The line told him which one it was!',
     'So he glued his b onto the lid of his bug box, with the tall line first. Now it could not turn around and change its name.',
     'A cup is still a cup when it faces the other way. Letters are not like that. Where the line goes tells you which one it is.',
   ],
   audio: [
-    '[calmly] Tavish turned his cup around on the table. Its handle faced the other way, and it was still a cup. He turned his shoe around, and it was still a shoe.',
+    '[calmly] Phineas turned his cup around on the table. Its handle faced the other way, and it was still a cup. He turned his shoe around, and it was still a shoe.',
     '[curious] Then he picked up the small b he had cut out of red paper. It had a tall line, and then a circle. He turned it over to face the other way.',
-    '[warmly] What a nice small d, said Grandma. [calmly] Tavish frowned. [in a bright, quick voice, upset] It is not a d, he said. I made a b!',
+    '[warmly] What a nice small d, said Grandma. [calmly] Phineas frowned. [in a bright, quick voice, upset] It is not a d, he said. I made a b!',
     '[puzzled] He turned the paper letter back, and it was b. He turned it over again, and it was d. One piece of paper had two names. How could that be?',
-    '[pause] [slowly] Tavish put his finger on the tall line. When the line came first, the letter was b. When the circle came first, it was d. [delighted] The line told him which one it was!',
+    '[pause] [slowly] Phineas put his finger on the tall line. When the line came first, the letter was b. When the circle came first, it was d. [delighted] The line told him which one it was!',
     '[proud] So he glued his b onto the lid of his bug box, with the tall line first. Now it could not turn around and change its name.',
     '[slowly, warmly] A cup is still a cup when it faces the other way. Letters are not like that. Where the line goes tells you which one it is.',
   ],
@@ -12075,54 +12075,54 @@ STORIES['letter-sounds-last'] = {
   ],
 };
 // Hot cocoa (vowel-sounds-k, pass QR, writer WL): a sign with H and T and an empty middle: A would make hat cocoa and U would make hut cocoa, and the boy
-// listens to the middle of hot. Fenn is a one-off of this story.
+// listens to the middle of hot. Ozan is a one-off of this story.
 STORIES['vowel-sounds-k'] = {
   about: 'a cocoa stand, a sign with an empty middle, and the one vowel that makes the word',
   more: [{ serial: 'S4828', after: 1, alt: 'The boy with his paintbrush up, looking at the empty middle of the sign' }, { serial: 'S4829', after: 2, alt: 'The boy laughing, a thought cloud above him showing a hat full of cocoa' }, { serial: 'S4830', after: 4, alt: 'The boy painting one big round O in the middle of the sign' }, { serial: 'S4831', after: 5, alt: 'The aunt handing a steaming cup to a man with cold hands, the boy grinning beside the sign' }],
   title: 'Hot cocoa', art: 'S4827', cast: [],
   alt: 'A boy and his aunt at a little cocoa stand at a winter fair, the boy holding a paintbrush in front of a blank sign',
   words: [
-    'Fenn and his aunt had a cocoa stand at the winter fair. The sign needed one more word, and Fenn got to paint it. Hot, said his aunt. Hot cocoa.',
-    'Fenn painted an H, and at the end he painted a T. The middle was empty, and it needed a vowel. Which one went there?',
+    'Ozan and his aunt had a cocoa stand at the winter fair. The sign needed one more word, and Ozan got to paint it. Hot, said his aunt. Hot cocoa.',
+    'Ozan painted an H, and at the end he painted a T. The middle was empty, and it needed a vowel. Which one went there?',
     'He tried an A in his head, and that made hat. Hat cocoa! Nobody wants to drink a hat, he said.',
     'He tried a U, and that made hut. Hut cocoa sounded like cocoa for a very small house.',
-    'So Fenn said hot very slowly, and he listened to the middle. It was the sound at the start of octopus. He painted a big round O.',
-    'His aunt poured the first cup for a man with cold hands. It is hot, just like the sign says, the man told them. Fenn looked at his O and grinned.',
+    'So Ozan said hot very slowly, and he listened to the middle. It was the sound at the start of octopus. He painted a big round O.',
+    'His aunt poured the first cup for a man with cold hands. It is hot, just like the sign says, the man told them. Ozan looked at his O and grinned.',
     'Change the vowel, and you change the word! The vowel in the middle makes the word.',
   ],
   audio: [
-    '[warmly] Fenn and his aunt had a cocoa stand at the winter fair. The sign needed one more word, and Fenn got to paint it. [cheerfully] Hot, said his aunt. Hot cocoa.',
-    '[calmly] Fenn painted an H, and at the end he painted a T. The middle was empty, and it needed a vowel. [curious] Which one went there?',
+    '[warmly] Ozan and his aunt had a cocoa stand at the winter fair. The sign needed one more word, and Ozan got to paint it. [cheerfully] Hot, said his aunt. Hot cocoa.',
+    '[calmly] Ozan painted an H, and at the end he painted a T. The middle was empty, and it needed a vowel. [curious] Which one went there?',
     '[thoughtful] He tried an A in his head, and that made hat. [in a bright, quick voice, laughing] Hat cocoa! Nobody wants to drink a hat, he said.',
     '[playful] He tried a U, and that made hut. Hut cocoa sounded like cocoa for a very small house.',
-    '[pause] [slowly] So Fenn said hot very slowly, and he listened to the middle. It was the sound at the start of octopus. [proud] He painted a big round O.',
-    '[warmly] His aunt poured the first cup for a man with cold hands. It is hot, just like the sign says, the man told them. [calmly] Fenn looked at his O and grinned.',
+    '[pause] [slowly] So Ozan said hot very slowly, and he listened to the middle. It was the sound at the start of octopus. [proud] He painted a big round O.',
+    '[warmly] His aunt poured the first cup for a man with cold hands. It is hot, just like the sign says, the man told them. [calmly] Ozan looked at his O and grinned.',
     '[slowly, warmly] Change the vowel, and you change the word! The vowel in the middle makes the word.',
   ],
 };
 // Boat, house (take-a-beat-away, pass QR, writer WL): a boathouse and a houseboat, the same two beats in two orders, and a girl who takes a beat away and trades
-// one all afternoon. Edda is a one-off of this story.
+// one all afternoon. Yoko is a one-off of this story.
 STORIES['take-a-beat-away'] = {
   about: 'a boathouse, a houseboat, and a girl who finds the same two beats in both',
   more: [{ serial: 'S4833', after: 1, alt: 'A houseboat with windows, a door and a flowerpot floating by, a family waving from its porch' }, { serial: 'S4834', after: 2, alt: 'The girl pointing at the houseboat with her mouth open, her grandpa smiling' }, { serial: 'S4835', after: 4, alt: 'The girl looking up at a birdhouse on a post beside the shed, her grandpa beside her' }, { serial: 'S4836', after: 5, alt: 'The girl and her grandpa on the dock at night, moonlight on the lake' }],
   title: 'Boat, house', art: 'S4832', cast: [],
   alt: 'A girl and her grandpa on a dock beside a little wooden shed with a rowboat inside it, a lake behind them',
   words: [
-    'Grandpa kept his rowboat in a little shed by the lake. This is my boathouse, he said. Edda said the word slowly. Boat, house. It had two beats.',
-    'Then something big came floating by. It had windows, a door and a flowerpot, and a family waved from its porch. What is that? asked Edda.',
-    'A houseboat, said Grandpa. Edda blinked. House, boat. Those were the same two beats! Somebody had put them the other way around.',
+    'Grandpa kept his rowboat in a little shed by the lake. This is my boathouse, he said. Yoko said the word slowly. Boat, house. It had two beats.',
+    'Then something big came floating by. It had windows, a door and a flowerpot, and a family waved from its porch. What is that? asked Yoko.',
+    'A houseboat, said Grandpa. Yoko blinked. House, boat. Those were the same two beats! Somebody had put them the other way around.',
     'So a boathouse is a house for boats, she said, and a houseboat is a boat you can live on. Grandpa nodded.',
-    'Edda played with beats all afternoon. She took boat away from boathouse, and house was left. She changed boat to bird, and she made birdhouse.',
-    'That night the sunlight was gone, and the lake turned silver. Edda changed one more beat. Moonlight, she whispered.',
+    'Yoko played with beats all afternoon. She took boat away from boathouse, and house was left. She changed boat to bird, and she made birdhouse.',
+    'That night the sunlight was gone, and the lake turned silver. Yoko changed one more beat. Moonlight, she whispered.',
     'You can take a beat away from a word. You can change a beat, too. Order matters.',
   ],
   audio: [
-    '[warmly] Grandpa kept his rowboat in a little shed by the lake. This is my boathouse, he said. [slowly] Edda said the word slowly. Boat, house. It had two beats.',
-    '[curious] Then something big came floating by. It had windows, a door and a flowerpot, and a family waved from its porch. [in a bright, quick voice, curious] What is that? asked Edda.',
-    '[warmly] A houseboat, said Grandpa. [surprised] Edda blinked. House, boat. Those were the same two beats! Somebody had put them the other way around.',
+    '[warmly] Grandpa kept his rowboat in a little shed by the lake. This is my boathouse, he said. [slowly] Yoko said the word slowly. Boat, house. It had two beats.',
+    '[curious] Then something big came floating by. It had windows, a door and a flowerpot, and a family waved from its porch. [in a bright, quick voice, curious] What is that? asked Yoko.',
+    '[warmly] A houseboat, said Grandpa. [surprised] Yoko blinked. House, boat. Those were the same two beats! Somebody had put them the other way around.',
     '[thoughtful] So a boathouse is a house for boats, she said, and a houseboat is a boat you can live on. [calmly] Grandpa nodded.',
-    '[playful] Edda played with beats all afternoon. She took boat away from boathouse, and house was left. She changed boat to bird, and she made birdhouse.',
-    '[softly] That night the sunlight was gone, and the lake turned silver. Edda changed one more beat. [in a whisper] Moonlight, she whispered.',
+    '[playful] Yoko played with beats all afternoon. She took boat away from boathouse, and house was left. She changed boat to bird, and she made birdhouse.',
+    '[softly] That night the sunlight was gone, and the lake turned silver. Yoko changed one more beat. [in a whisper] Moonlight, she whispered.',
     '[slowly, warmly] You can take a beat away from a word. You can change a beat, too. Order matters.',
   ],
 };
@@ -12152,7 +12152,7 @@ STORIES['trace-small-tall'] = {
     '[slowly, warmly] Six small letters were left. Most of them are a letter you know with one change. You can trace every letter now, big and small.',
   ],
 };
-// Fog at the pond (four-sound-words, pass QR, writer WL): a boy reads frog as fog on a sunny day, looks for the fog, and finds the letter he skipped. Xavi is a
+// Fog at the pond (four-sound-words, pass QR, writer WL): a boy reads frog as fog on a sunny day, looks for the fog, and finds the letter he skipped. Alaric is a
 // one-off of this story.
 STORIES['four-sound-words'] = {
   about: 'a sign by a pond, a boy who reads fog on a sunny day, and the letter he skipped',
@@ -12160,21 +12160,21 @@ STORIES['four-sound-words'] = {
   title: 'Fog at the pond', art: 'S4842', cast: [],
   alt: 'A boy and his mom on a path beside a pond, the boy pointing up at a wooden sign on a post',
   words: [
-    'A wooden sign stood beside the path, and Xavi wanted to read it all by himself. He said the sounds of the first word. Fff, the octopus sound, guh. Fog!',
-    'Fog? Xavi looked around. The sun was bright, and the sky was blue. There was no fog anywhere. Why would a sign say fog?',
+    'A wooden sign stood beside the path, and Alaric wanted to read it all by himself. He said the sounds of the first word. Fff, the octopus sound, guh. Fog!',
+    'Fog? Alaric looked around. The sun was bright, and the sky was blue. There was no fog anywhere. Why would a sign say fog?',
     'His mom did not tell him. Read it once more, she said, and give every letter a turn.',
-    'Xavi put his finger under the first letter. Fff. He slid it along, and there was a letter he had skipped. Rrr! It stood right beside the f.',
+    'Alaric put his finger under the first letter. Fff. He slid it along, and there was a letter he had skipped. Rrr! It stood right beside the f.',
     'Fff, rrr, the octopus sound, guh. Frog! And just then something green went plop into the pond.',
-    'Xavi read the sign to every duck they passed. Frog pond, he told them. One little letter had turned the fog into a frog.',
+    'Alaric read the sign to every duck they passed. Frog pond, he told them. One little letter had turned the fog into a frog.',
     'Two letters stand side by side, and each one keeps its own sound. So slow down, and say the sound of every letter.',
   ],
   audio: [
-    '[calmly] A wooden sign stood beside the path, and Xavi wanted to read it all by himself. He said the sounds of the first word. [slowly] Fff, the octopus sound, guh. [in a bright, quick voice] Fog!',
-    '[puzzled] Fog? Xavi looked around. The sun was bright, and the sky was blue. There was no fog anywhere. Why would a sign say fog?',
+    '[calmly] A wooden sign stood beside the path, and Alaric wanted to read it all by himself. He said the sounds of the first word. [slowly] Fff, the octopus sound, guh. [in a bright, quick voice] Fog!',
+    '[puzzled] Fog? Alaric looked around. The sun was bright, and the sky was blue. There was no fog anywhere. Why would a sign say fog?',
     '[warmly] His mom did not tell him. Read it once more, she said, and give every letter a turn.',
-    '[slowly] Xavi put his finger under the first letter. Fff. He slid it along, and there was a letter he had skipped. [surprised] Rrr! It stood right beside the f.',
+    '[slowly] Alaric put his finger under the first letter. Fff. He slid it along, and there was a letter he had skipped. [surprised] Rrr! It stood right beside the f.',
     '[slowly] Fff, rrr, the octopus sound, guh. [delighted] Frog! And just then something green went plop into the pond.',
-    '[playful] Xavi read the sign to every duck they passed. Frog pond, he told them. [warmly] One little letter had turned the fog into a frog.',
+    '[playful] Alaric read the sign to every duck they passed. Frog pond, he told them. [warmly] One little letter had turned the fog into a frog.',
     '[slowly, warmly] Two letters stand side by side, and each one keeps its own sound. So slow down, and say the sound of every letter.',
   ],
 };
@@ -12205,28 +12205,28 @@ STORIES['change-a-letter'] = {
   ],
 };
 // The book with no name (parts-of-a-book, pass QR, writer WL): two friends make a book and leave off its title and their names, so their teacher cannot tell who made it;
-// they add the title and a title page. Ulla and Tomasz are one-offs of this story.
+// they add the title and a title page. Thora and Vidal are one-offs of this story.
 STORIES['parts-of-a-book'] = {
   about: 'a book two friends made, a teacher who cannot tell who made it, and the page they left out',
   more: [{ serial: 'S4853', after: 1, alt: 'A teacher on a chair holding up the paper book, a mitten drawn on its front, the children on the rug' }, { serial: 'S4854', after: 2, alt: 'The teacher with the book open in his hands, looking puzzled' }, { serial: 'S4855', after: 4, alt: 'The girl writing on the front cover of the book, the boy sliding a new page inside it' }, { serial: 'S4856', after: 5, alt: 'The girl and the boy standing in front of the class, holding up their book together' }],
   title: 'The book with no name', art: 'S4852', cast: [],
   alt: 'A girl and a boy at a classroom table making a paper book, the girl with a pencil and the boy with a crayon',
   words: [
-    'Ulla and Tomasz made a book about a lost mitten. Ulla wrote the words, and Tomasz drew the pictures. They put it on the class shelf.',
+    'Thora and Vidal made a book about a lost mitten. Thora wrote the words, and Vidal drew the pictures. They put it on the class shelf.',
     'At story time the teacher held it up. What a nice book, he said. Who made it? He looked at the front, and it had a picture of a mitten and nothing else.',
     'He opened it, and the story began on the very first page. This book has no name, he said, and I cannot tell who made it.',
-    'Ulla and Tomasz looked at each other. They knew what was missing! They carried the book back to their table.',
-    'On the front cover Ulla wrote the title, The Lost Mitten. Then they put in a new page, right inside the cover. It was a title page, with the title again and two names under it.',
-    'Ulla is the author, Tomasz told the class, because she wrote the words. And Tomasz is the illustrator, said Ulla, because he made the pictures.',
+    'Thora and Vidal looked at each other. They knew what was missing! They carried the book back to their table.',
+    'On the front cover Thora wrote the title, The Lost Mitten. Then they put in a new page, right inside the cover. It was a title page, with the title again and two names under it.',
+    'Thora is the author, Vidal told the class, because she wrote the words. And Vidal is the illustrator, said Thora, because he made the pictures.',
     'A book tells you about itself before its story starts. The title is the book\'s name.',
   ],
   audio: [
-    '[warmly] Ulla and Tomasz made a book about a lost mitten. Ulla wrote the words, and Tomasz drew the pictures. [proud] They put it on the class shelf.',
+    '[warmly] Thora and Vidal made a book about a lost mitten. Thora wrote the words, and Vidal drew the pictures. [proud] They put it on the class shelf.',
     '[calmly] At story time the teacher held it up. [warmly] What a nice book, he said. Who made it? [calmly] He looked at the front, and it had a picture of a mitten and nothing else.',
     '[puzzled] He opened it, and the story began on the very first page. This book has no name, he said, and I cannot tell who made it.',
-    '[pause] [excited] Ulla and Tomasz looked at each other. They knew what was missing! [calmly] They carried the book back to their table.',
-    '[calmly] On the front cover Ulla wrote the title, The Lost Mitten. Then they put in a new page, right inside the cover. [proud] It was a title page, with the title again and two names under it.',
-    '[in a bright, quick voice, proud] Ulla is the author, Tomasz told the class, because she wrote the words. [in a bright, quick voice, proud] And Tomasz is the illustrator, said Ulla, because he made the pictures.',
+    '[pause] [excited] Thora and Vidal looked at each other. They knew what was missing! [calmly] They carried the book back to their table.',
+    '[calmly] On the front cover Thora wrote the title, The Lost Mitten. Then they put in a new page, right inside the cover. [proud] It was a title page, with the title again and two names under it.',
+    '[in a bright, quick voice, proud] Thora is the author, Vidal told the class, because she wrote the words. [in a bright, quick voice, proud] And Vidal is the illustrator, said Thora, because he made the pictures.',
     '[slowly, warmly] A book tells you about itself before its story starts. The title is the book\'s name.',
   ],
 };

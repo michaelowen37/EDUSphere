@@ -10583,7 +10583,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'Now this magnet is far from the clip, and far away its pull is weak. What will the clip do? Stay where it is, until the magnet comes closer.', show: { kind: 'icon', name: 'magnet~far-clip' } },
         { say: 'This time there is paper between the magnet and the clip. What will the clip do? Jump to the magnet! A magnet can pull right through a sheet of paper, as long as the clip is close.', show: { kind: 'icon', name: 'magnet~paper-clip' } },
         { say: 'What will the penny do? Stay where it is, even with the magnet close by. It will not push away, because only another magnet does that.', show: { kind: 'icon', name: 'magnet~near-penny' } },
-        { say: 'Every magnet has two ends. This magnet has a red end with a dot and a blue end with stripes.', show: { kind: 'icon', name: 'magnet~bar' } },
+        { say: 'A magnet has two ends. This magnet has a red end with a dot and a blue end with stripes.', show: { kind: 'icon', name: 'magnet~bar' } },
         { say: 'What will these two magnets do? Pull together! A red end is facing a blue end, and different ends pull together with a snap. Watch your fingers!', show: { kind: 'icon', name: 'magnets~red-blue' } },
         { say: 'Uh-oh, two red ends are facing each other this time. What will these two magnets do? Push apart! Ends that are the same always push apart.', show: { kind: 'icon', name: 'magnets~red-red' } },
         { say: 'Now one of these magnets gets turned around. What will the magnets do? Pull together, because now a red end is facing a blue end.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'magnets~red-red' }, b: { kind: 'icon', name: 'magnets~red-blue' } } },

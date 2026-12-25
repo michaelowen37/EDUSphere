@@ -1432,7 +1432,7 @@ export const COURSES = [
     audience: 'Kindergarten to grade 2',
     readAloud: true, // the K to 2 band: questions are spoken and answers tapped
     elective: true,
-    keywords: ['business', 'money', 'jobs', 'income', 'saving', 'sharing', 'bank', 'elective'],
+    keywords: ['business', 'money', 'income', 'price', 'cost', 'profit', 'saving', 'sharing', 'borrowing', 'elective'],
     modules: BIZK_MODULES(),
   },
   // ---------------------------------------------------------------------------------------------------------------
@@ -27429,130 +27429,332 @@ function BIZC_MODULES() { return [
   },
 ]; }
 // -----------------------------------------------------------------------------------------------------------------
-// BIZK_MODULES: the four lessons of the kindergarten to grade 2 business course (2026-10-01, pass HH).
-// In plain terms: each object is one lesson, written in short sentences to be read aloud. `sources` names the Texas
-// mathematics personal financial literacy expectations for kindergarten, grade 1 and grade 2 that the lesson meets, with
-// the national economics standard beside them, and `generators` the question banks below that make the quick checks.
+// BIZK_MODULES: the four lessons of the kindergarten business course (2026-10-01, pass HH), rebuilt in pass QT (engineer BU, from KRD's sections
+// 18 to 21; until then each lesson dealt one table of questions, showed mostly words and taught economics' four lessons over again). One little
+// juice stand from the first idea to closing time, a picture on every line and five banks of five kinds. The kindergarten economics course
+// is about a family and a town, and none of its questions are here. `sources` names the Texas mathematics personal financial literacy
+// expectations each lesson meets (§111.2(b)(9), §111.3(b)(9) and §111.4(b)(11), read from the published text) with the national standard.
 // -----------------------------------------------------------------------------------------------------------------
 function BIZK_MODULES() { return [
+  // The new idea: a stand earns by selling what other people want, not what its owner likes, so a good business starts by asking.
   {
     id: 'earning-money-k',
     order: 1,
     title: 'Earning money',
-    tagline: 'People work at jobs to earn money, and a gift is not the same as pay',
+    tagline: 'A stand earns by selling what other people want',
     requires: [],
     lesson: {
-      paragraphs: ['People work at jobs to earn money. Money you earn by working is called income. A baker earns income by baking bread, and a nurse earns income by caring for sick people. People pay for work they want done, and that is why a job earns income.', 'Jobs need skills. A baker has to measure and to get up early. A bus driver has to drive with care and know the way. You can learn skills like these, one at a time, and they grow with practice.', 'Not all money is income. When your grandma gives you money for your birthday, that money is a gift. You did not work for it. Income is earned, and a gift is given.'],
-      // Full standard, pass KI: a spoken script of its own (it read its paragraphs over one picture of word boxes); why a job
-      // earns income (people pay for work they want done); skills grow with practice; the bank grows from five questions.
+      paragraphs: [
+        'A stand earns money only when somebody buys. So before you make a thing to sell, ask other people what they want. It may not be the thing you like best!',
+        'What people want can change with the day. They want cold juice when it is hot, and warm mittens when it snows. A stand also has to go where the people are.',
+        'Money you earn by selling or by working is called income. A coin that somebody gives you for luck is a gift, so it is not income.'],
+      keyIdea: 'Ask what other people want, and sell that. The money a stand earns by selling is called income.',
+      example: { kind: 'stall', show: 'want.juice.6+want.sunhat.3+want.drum.1', caption: 'Each face is one neighbor. Six want juice, so the stand sells juice.',
+        another: ['Calista likes drums best. Her neighbors like juice best, and they are the ones who pay.',
+          { text: 'Go where the people are. Five people walking by could mean five cups of juice, and a bird never pays for one.', visual: { kind: 'stall', show: 'spot.5.1' } }] },
+      pictures: [{ serial: 'P411', step: 2, alt: 'A girl of about six with curly auburn hair in two pigtails and freckled fair skin in a green striped shirt, standing on a sunny sidewalk and holding up a drawing of a cup of orange juice to a smiling neighbor, a woman with gray hair and deep brown skin in a purple dress, while her uncle, a man with a short auburn beard in a white shirt, stands right beside the girl' }],
       script: [
-        { say: 'People work at jobs to earn money. Money you earn by working is called income.', show: { kind: 'letters', text: 'income' } },
-        { say: 'A baker earns income by baking bread, and a nurse earns income by caring for sick people.', show: null },
-        { say: 'People pay for work they want done. That is why a job earns income.', show: null },
-        { say: 'Jobs need skills. A baker has to measure and to get up early.', show: null },
-        { say: 'A bus driver has to drive with care and know the way.', show: { kind: 'icon', name: 'bus' } },
-        { say: 'You can learn skills like these, one at a time, and they grow with practice.', show: null },
-        { say: 'Not all money is income. When your grandma gives you money for your birthday, that money is a gift.', show: null },
-        { say: 'You did not work for it. Income is earned, and a gift is given.', show: { kind: 'flow', steps: ['a job, income', 'a birthday card, a gift'] } },
+        { say: 'Calista wants to earn some money, so she and her uncle plan a little stand. It is empty right now. What could she sell?', show: { kind: 'stall', show: 'stand.empty' } },
+        { say: 'Calista loves drums. She would sell drums all day long, but nobody on her street is looking for a drum.', show: { kind: 'stall', show: 'one.drum' } },
+        { say: 'A stand earns money only when somebody buys. So before she makes anything, she asks her neighbors what they want.', show: { kind: 'stall', show: 'step.ask' } },
+        { say: 'Each face here is one neighbor, and every neighbor picked one thing. What do the most neighbors want? Juice, because it has more faces than the sun hat or the drum.', show: { kind: 'stall', show: 'want.juice.6+want.sunhat.3+want.drum.1' } },
+        { say: 'What do the fewest neighbors want? The poor drum, with only one face. Even the sun hat has three.', show: { kind: 'stall', show: 'want.sunhat.3+want.drum.1' } },
+        { say: 'What should the stand sell? Juice, because that is what the most neighbors want, even though Calista still likes the drum best.', show: { kind: 'stall', show: 'one.juice+one.drum' } },
+        { say: 'What will people want to buy today? It is hot and sunny, so cold juice is just right.', show: { kind: 'stall', show: 'sky.hot+one.juice' } },
+        { say: 'On a rainy day they would want an umbrella or a pair of rain boots instead, and when it snows they would want warm mittens.', show: { kind: 'stall', show: 'sky.rain+one.umbrella+one.boots' } },
+        { say: 'Where should the stand go? Look for the spot with the most people, because each of them might stop for juice. Birds are nice, but a bird never buys a thing.', show: { kind: 'stall', show: 'spot.5.1+spot.2.4' } },
+        { say: 'Where would the stand sell the least? In the spot with only two people, even with all of those birds.', show: { kind: 'stall', show: 'spot.2.4' } },
+        { say: 'Open at last! A neighbor pays three coins for a cup of juice. Did the stand earn money? Yes, it did. Money you earn by selling or by working is called income.', show: { kind: 'stall', show: 'sold.juice.1.3' } },
+        { say: 'Next, Calista gets thirsty and drinks a cup of juice herself. Did the stand earn money? No. It tasted good, but nobody paid.', show: { kind: 'stall', show: 'act.sip' } },
+        { say: 'Then her uncle drops in a coin for luck, and he takes no juice. That coin is a gift, so the stand did not earn it.', show: { kind: 'stall', show: 'act.luck' } },
+        { say: 'Three neighbors buy juice, and each cup is three coins. How many coins does the stand earn? Count all the coins under the cups. The stand earns nine!', show: { kind: 'stall', show: 'sold.juice.3.3' } },
+        { say: 'Selling things is not the only way to earn. Some stands do a job for people, like washing a bike with a big, soapy sponge.', show: { kind: 'stall', show: 'one.bike+one.sponge' } },
+        { say: 'Now you try, with your grown-up. Ask the people at home what they would like to buy on a hot day. What do the most people want?', show: { kind: 'stall', show: 'step.ask' } },
       ],
-      keyIdea: 'Money you earn by working is income, because people pay for work they want done. Jobs need skills, and skills grow with practice. A gift of money is not income.',
-      example: { kind: 'flow', steps: ['do a job', 'earn money', 'that money is income'], caption: 'How people earn income.',
-        another: ['A dog walker earns income for each walk. The dog\'s owner pays for the work.',
-          { text: 'Five dollars from a job is income. Five dollars in a birthday card is a gift. The money looks the same, and where it came from is different.', visual: { kind: 'flow', steps: ['a job', 'income'] } },
-          'A firefighter, a teacher and a farmer all earn income, because people pay for the work they do.'] },
     },
-    sources: ['Aligned with TEKS Mathematics 111.2(b)(9)(A) (identify ways to earn income), 111.2(b)(9)(B) (differentiate between money received as income and money received as gifts), 111.2(b)(9)(C) (list simple skills required for jobs) and 111.3(b)(9)(A) (define money earned as income), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 8 (Labor and Income).'],
-    generators: ['bzk-earn', 'bzk-earn', 'bzk-earn', 'bzk-earn', 'bzk-earn'],
+    sources: ['Aligned with Texas TEKS Mathematics K.9(A) (identify ways to earn income), K.9(B) (differentiate between money received as income and money received as gifts) and 1.9(A) (define money earned as income), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 4 (Markets) and 8 (Labor and Income).'],
+    generators: ['bzk-sell-today', 'bzk-most-want', 'bzk-best-spot', 'bzk-did-earn', 'bzk-coins-earned'],
   },
+  // The new idea: a stand spends money before it earns any, so a price has to bring in more than the thing cost to make.
   {
     id: 'wants-and-needs-k',
     order: 2,
     title: 'Wants and needs',
-    tagline: 'Needs keep us alive and well, wants are nice to have, and income pays for both',
+    tagline: 'What a stand needs, what it costs, and the price',
     requires: ['earning-money-k'],
     lesson: {
-      paragraphs: ['A need is something we must have to live and be well. Food, water, a home and warm clothes are needs.', 'A want is something nice to have. A new toy, a kite and a game are wants. We can live without them, and wanting things is fine. Everyone wants things.', 'Families use income to buy goods, like food and shoes, and services, like a haircut. A good is a thing you can hold, and a service is a thing someone does for you. Money runs out before wants do, so families buy needs first. If money is left, the family chooses which wants to buy, so milk and bread come before a treat.'],
-      // Full standard, pass KI: a spoken script; needs and wants painted (P34); a good and a service each said with its
-      // reason, as Needs, wants, work and saving says it; why needs come first (money runs out before wants do); wanting is fine.
+      paragraphs: [
+        'People need food, water, clothing and a home. A stand has needs too! A juice stand cannot sell juice without oranges and cups. Balloons would be nice, but it can sell juice without them, so they are a want.',
+        'What the stand has to pay is called the cost, and the cost comes first. Calista buys the oranges before she sells a single cup.',
+        'A price that is less than the cost loses money. A price that is the same as the cost comes out even. When the price is more than the cost, some money is left over, and that is called profit.'],
+      keyIdea: 'A stand pays the cost first. Profit is the money left over after the cost is paid.',
+      example: { kind: 'stall', show: 'out.6+in.9', caption: 'The stand spent six coins and took in nine. Three coins are left over, and that is the profit.',
+        another: ['Try this with any stand. Ask what it cannot open without, and buy that first.',
+          { text: 'Add the parts to find the cost. Oranges for four coins and cups for two coins cost six coins in all.', visual: { kind: 'stall', show: 'tag.orange.4+tag.cups.2' } }] },
+      pictures: [{ serial: 'P412', step: 0, alt: 'A girl of about six with curly auburn hair in two pigtails and freckled fair skin in a green striped shirt, choosing oranges from a wooden bin at a fruit market and putting them in a cloth bag, her uncle right beside her holding the bag open, a man with a short auburn beard in a white shirt' }],
       script: [
-        { say: 'A need is something we must have to live and be well. Food, water, a home and warm clothes are needs.', show: { kind: 'flow', steps: ['food', 'water', 'a home', 'warm clothes'] } },
-        { say: 'A want is something nice to have. A new toy, a kite and a game are wants.', show: { kind: 'flow', steps: ['a toy', 'a kite', 'a game'] } },
-        { say: 'We can live without them, and wanting things is fine. Everyone wants things.', show: null },
-        { say: 'Families use income to buy goods, like food and shoes, and services, like a haircut.', show: null },
-        { say: 'A good is a thing you can hold, and a service is a thing someone does for you.', show: null },
-        { say: 'Money runs out before wants do, so families buy needs first.', show: null },
-        { say: 'If money is left, the family chooses which wants to buy, so milk and bread come before a treat.', show: null },
+        { say: 'People need food, water, clothing and a home. A stand has needs of its own! Calista is going to sell juice, so she needs oranges.', show: { kind: 'stall', show: 'one.orange' } },
+        { say: 'She needs cups too. Nobody wants juice poured into their hands!', show: { kind: 'stall', show: 'one.cups' } },
+        { say: 'Calista would love some balloons for the stand. They would look nice, but she can sell juice without them, so balloons are a want.', show: { kind: 'stall', show: 'one.balloon' } },
+        { say: 'Which one must the juice stand have? The oranges. Which one can the juice stand do without? The balloons, or a string of flags, or pretty lights.', show: { kind: 'stall', show: 'one.balloon+one.flags+one.lights' } },
+        { say: 'Other stands need other things. A painting stand must have paint and paper, and a bike wash must have a sponge and a bucket.', show: { kind: 'stall', show: 'one.paint+one.paper+one.bucket' } },
+        { say: 'The oranges are four coins, and the cups are two. How many coins does it cost to make the juice? Four and two make six, so six coins is the cost.', show: { kind: 'stall', show: 'tag.orange.4+tag.cups.2' } },
+        { say: 'The cost comes first. Calista has to spend six coins before the stand earns even one!', show: { kind: 'stall', show: 'out.6' } },
+        { say: 'Which one happens first? She buys a big bag of oranges from the farmer. Which one happens next? She squeezes them, and then she can sell the juice.', show: { kind: 'stall', show: 'step.buy+step.squeeze+step.sell' } },
+        { say: 'Which one happens last? She asked her neighbors long ago, and she sells juice all day. Counting the coins comes last, when the stand is closed.', show: { kind: 'stall', show: 'step.ask+step.sell+step.count' } },
+        { say: 'Now she needs a price. Making one cup of juice costs two coins. Which price loses money? One coin, because that is less than the cost.', show: { kind: 'stall', show: 'out.2+tag.juice.1' } },
+        { say: 'Which price comes out even? Two coins, the same as the cost of the juice. Nothing is lost, and nothing is left over.', show: { kind: 'stall', show: 'out.2+tag.juice.2' } },
+        { say: 'Which price makes a profit? Three coins, because then one coin is left over. Profit is the money left after the cost of the juice is paid.', show: { kind: 'stall', show: 'out.2+tag.juice.3' } },
+        { say: 'Today the stand spent six coins and took in nine. Did the stand make a profit? Yes, because nine is more than six.', show: { kind: 'stall', show: 'out.6+in.9' } },
+        { say: 'On a slow, rainy day it spent six coins and took in only three. Did the stand lose money? Yes, it did. That happens, even to a good stand, and tomorrow is a new day.', show: { kind: 'stall', show: 'out.6+in.3' } },
+        { say: 'What if it spends six coins and takes in six? Then it comes out even, with no profit and nothing lost.', show: { kind: 'stall', show: 'out.6+in.6' } },
+        { say: 'Now you try, with your grown-up. Pretend you have a sandwich stand. What must you buy first, and what could you do without?', show: { kind: 'stall', show: 'stand.empty' } },
       ],
-      pictures: [{ serial: 'P34', step: 0, alt: 'Two lists on a fridge, needs with food, water, a coat and a home, and wants with a kite, a game and a puppy' }],
-      keyIdea: 'A need is something we must have, like food and a home. A want is nice to have. Income pays for needs first, then for some wants, because money runs out before wants do.',
-      example: { kind: 'flow', steps: ['income', 'needs first', 'then some wants'], caption: 'How a family spends its money.',
-        another: ['Shoes are a need. Shoes with lights in them are nice, and the lights are a want.',
-          { text: 'A family has twenty dollars. Milk and bread come first. If money is left, they can choose a treat.', visual: { kind: 'flow', steps: ['milk and bread', 'a treat'] } },
-          'Wanting things is fine. Everyone wants things. The needs just come first.'] },
     },
-    sources: ['Aligned with TEKS Mathematics 111.2(b)(9)(D) (distinguish between wants and needs and identify income as a source to meet one\'s wants and needs) and 111.3(b)(9)(B) (identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 1 (Scarcity and Allocation).'],
-    generators: ['bzk-wants', 'bzk-wants', 'bzk-wants', 'bzk-wants', 'bzk-wants'],
+    sources: ['Aligned with Texas TEKS Mathematics 2.11(F) in part (differentiate between producers and consumers and calculate the cost to produce a simple item; this lesson teaches the cost to produce a simple item, and leaves out producers and consumers, which Borrow, lend and make teaches), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 5 (Business Decisions and Market Structure).'],
+    generators: ['bzk-must-have', 'bzk-cost-to-make', 'bzk-what-first', 'bzk-which-price', 'bzk-made-profit'],
   },
+  // The new idea: the money a stand earns has jobs to do, and tomorrow's oranges come first, or there is no stand tomorrow.
   {
     id: 'save-spend-share-k',
     order: 3,
     title: 'Save, spend and share',
-    tagline: 'Saving instead of spending, money that adds up week by week, the bank, and giving',
+    tagline: 'Tomorrow comes first, and then there is some to spend and some to share',
     requires: ['wants-and-needs-k'],
     lesson: {
-      paragraphs: ['When you get money, you can spend it now or save it for later. Saving is a choice instead of spending, and it adds up.', 'Save one dollar each week, and after five weeks you have five dollars. A bank keeps money safe for lots of people. Putting money in the bank is a deposit. Taking money out is a withdrawal.', 'You can also share. Some people give money to help others. A food bank gives food to families who need it, and an animal shelter cares for animals with no home. Giving to help others is called charity.'],
-      // Full standard, pass KI: a spoken script; a food bank and an animal shelter each said for what it does, with a painting
-      // (P35); a bank keeps money safe for lots of people; the listed questions grow beside the computed sums.
+      paragraphs: [
+        'If you spend every coin tonight, there is nothing to open the stand with tomorrow. So a stand saves some of its money first. A coin you save is a coin you cannot spend tonight.',
+        'Calista uses three jars. The stand jar buys oranges and cups. Her own jar buys something fun, and the helping jar helps other people. Giving to help others is called charity.',
+        'You can share more than money. You can share something you made, or you can share your time.'],
+      keyIdea: 'Save for tomorrow first, then spend some and share some. You can share money, something you made, or your time.',
+      example: { kind: 'stall', show: 'jar.stand.2+jar.me.2+jar.help.2', caption: 'Six coins, three jars, and two coins in each jar.',
+        another: ['Writing down what the stand earns every day helps Calista plan. When rain is coming, she buys fewer oranges.',
+          { text: 'The stand jar has seven coins, and oranges cost four. The stand can open tomorrow!', visual: { kind: 'stall', show: 'jar.stand.7+tag.orange.4' } }] },
+      pictures: [{ serial: 'P413', step: 4, alt: 'A girl of about six with curly auburn hair in two pigtails and freckled fair skin in a green striped shirt, kneeling on a chair at a kitchen table in the evening and setting three clear glass jars in a row, one with a picture of an orange taped to it, one with a picture of a kite and one with a picture of a heart, her uncle sitting right beside her, a man with a short auburn beard in a white shirt' }],
       script: [
-        { say: 'When you get money, you can spend it now or save it for later.', show: { kind: 'flow', steps: ['spend now', 'save for later'] } },
-        { say: 'Saving is a choice instead of spending, and it adds up.', show: null },
-        { say: 'Save one dollar each week, and after five weeks you have five dollars.', show: { kind: 'flow', steps: ['one', 'two', 'three', 'four', 'five'] } },
-        { say: 'A bank keeps money safe for lots of people. Putting money in the bank is a deposit.', show: null },
-        { say: 'Taking money out of the bank is a withdrawal.', show: null },
-        { say: 'You can also share. Some people give money to help others.', show: null },
-        { say: 'A food bank gives food to families who need it, and an animal shelter cares for animals with no home.', show: null },
-        { say: 'Giving to help others is called charity.', show: null },
+        { say: 'The stand is closed for the night, and there are nine coins to take home. What should Calista do with them?', show: { kind: 'stall', show: 'coins.9' } },
+        { say: 'Suppose she spends every coin tonight. What will the stand look like tomorrow? Empty! With no money for oranges, there is no juice to sell.', show: { kind: 'stall', show: 'stand.empty' } },
+        { say: 'So she thinks about tomorrow first. The stand jar has seven coins, and the oranges cost four. That is enough, so tomorrow the stand will be open, with juice to sell.', show: { kind: 'stall', show: 'jar.stand.7+tag.orange.4+stand.open' } },
+        { say: 'Saving means keeping money for later. A coin she saves in the stand jar is a coin she cannot spend tonight.', show: { kind: 'stall', show: 'jar.stand.4' } },
+        { say: 'Calista sets out three jars. One is for the stand, one is for her own fun, and one is for helping other people.', show: { kind: 'stall', show: 'jar.stand.0+jar.me.0+jar.help.0' } },
+        { say: 'Which jar pays for this? She needs more cups for the juice, so the money comes from the stand jar.', show: { kind: 'stall', show: 'jar.stand.4+one.cups' } },
+        { say: 'A kite is just for fun, so her own jar pays for that.', show: { kind: 'stall', show: 'jar.me.3+one.kite' } },
+        { say: 'The animal shelter needs food for its dogs. That comes from the helping jar. Giving to help others is called charity.', show: { kind: 'stall', show: 'jar.help.3+one.dogfood' } },
+        { say: 'One night six coins go in three jars, with the same number in each. How many coins go in each jar? Deal them out one at a time, and every jar gets two.', show: { kind: 'stall', show: 'coins.6+jars.3' } },
+        { say: 'Every night she writes down what the stand earned. Which day earned the most? The sunny day, with eight coins. The cloudy day had five, and the rainy day had two.', show: { kind: 'stall', show: 'day.sun.8+day.cloud.5+day.rain.2' } },
+        { say: 'Which day earned the least? The rainy day. So when rain is coming, Calista buys fewer oranges!', show: { kind: 'stall', show: 'day.rain.2' } },
+        { say: 'Money is not the only thing to share. What is she sharing here? She gives a tired runner a cup of juice for free, so she is sharing something she made.', show: { kind: 'stall', show: 'give.made' } },
+        { say: 'What is she sharing now? She spends the whole morning picking up trash in the park, so she is sharing her time.', show: { kind: 'stall', show: 'give.time' } },
+        { say: 'And when she puts coins in the box at the animal shelter, she is sharing her money.', show: { kind: 'stall', show: 'give.money' } },
+        { say: 'Now you try, with your grown-up. Set out three cups, and deal nine crayons into them, the same number in each. How many crayons go in each cup?', show: { kind: 'stall', show: 'one.cups' } },
       ],
-      pictures: [{ serial: 'P35', step: 6, alt: 'Volunteers at a food bank handing bags of food to families' }],
-      keyIdea: 'You can spend, save or share money. Saving adds up over time. Putting money in a bank is a deposit, and taking it out is a withdrawal. Giving to help others is charity.',
-      example: { kind: 'flow', steps: ['save one dollar a week', 'five weeks go by', 'five dollars saved'], caption: 'Saving adds up.',
-        another: ['Three jars help, one to spend, one to save and one to share.',
-          { text: 'Put ten dollars in the bank. That is a deposit. Take out four dollars. That is a withdrawal, and six dollars are still there.', visual: { kind: 'flow', steps: ['deposit ten dollars', 'withdraw four dollars', 'six dollars left'] } },
-          'A food bank gives food to families who need it. A dollar in the share jar can help fill a bag.'] },
     },
-    sources: ['Aligned with TEKS Mathematics 111.3(b)(9)(C) (distinguish between spending and saving), 111.3(b)(9)(D) (consider charitable giving), 111.4(b)(11)(A) (calculate how money saved can accumulate into a larger amount over time), 111.4(b)(11)(B) (explain that saving is an alternative to spending) and 111.4(b)(11)(C) (distinguish between a deposit and a withdrawal), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 14 (Banks, Interest Rates, and Financial Markets).'],
-    generators: ['bzk-save', 'bzk-save', 'bzk-save', 'bzk-save', 'bzk-save'],
+    sources: ['Aligned with Texas TEKS Mathematics 1.9(C) (distinguish between spending and saving), 1.9(D) (consider charitable giving) and 2.11(B) (explain that saving is an alternative to spending), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 1 (Scarcity and Allocation).'],
+    generators: ['bzk-which-jar', 'bzk-same-in-each', 'bzk-best-day', 'bzk-how-share', 'bzk-tomorrow'],
   },
+  // The new idea: you can borrow only what you can give back, and one person can be a consumer in the morning and a producer in the afternoon.
   {
     id: 'borrow-and-make-k',
     order: 4,
     title: 'Borrow, lend and make',
-    tagline: 'Borrowing and lending with care, and the people who make things and the people who buy them',
+    tagline: 'Borrow what you can give back, and see who makes and who buys',
     requires: ['save-spend-share-k'],
     lesson: {
-      paragraphs: ['To borrow is to use something that belongs to someone else and give it back. When you borrow well, you give it back on time and in good shape. If you lose it or break it, tell the owner, say sorry, and help make it right. People lend again to someone who takes care.', 'To lend is to let someone use your things. Before you lend, think about what could go well and what could go wrong. A friend may give it back late, or not at all, so lend what you can do without for a while.', 'People who make things, or do work for others, are producers. People who buy and use things are consumers. To find what something costs to make, add up the cost of each part. A bookmark made from paper that costs two dollars and a ribbon that costs one dollar costs three dollars to make.'],
-      // Full standard, pass KI: a spoken script; why borrowing well matters (people keep lending to you); a rule for lending
-      // (lend what you can do without for a while); producers and consumers with the cost of a thing counted on screen.
+      paragraphs: [
+        'To borrow is to use a thing that belongs to someone else, and then give it back. You can borrow a table or a pitcher. An orange gets used up, so you have to buy it.',
+        'Give a borrowed thing back on time, clean and in good shape. If you lose it or break it, tell the owner, say sorry, and help make it right. People lend again to someone who takes care.',
+        'A producer grows things, makes things or does work for other people. A consumer buys things and uses them. You can be both on the same day!'],
+      keyIdea: 'Borrow only what you can give back, and take care of it. A producer makes things, and a consumer buys and uses them.',
+      example: { kind: 'stall', show: 'who.farmer+who.calista', caption: 'The farmer grows the oranges, so he is the producer. Calista buys them, so she is the consumer.',
+        another: ['Before you lend a thing, think about when you will need it. If it comes back after that, you can say no kindly.',
+          { text: 'A library book is a thing you borrow too. Read it, keep it dry, and take it back on time.', visual: null }] },
+      pictures: [{ serial: 'P414', step: 16, alt: 'A girl of about six with curly auburn hair in two pigtails and freckled fair skin in a green striped shirt, on a front porch at sunset, handing a clean glass pitcher back to a smiling neighbor, a woman with gray hair and deep brown skin in a purple dress, while her uncle, a man with a short auburn beard in a white shirt, carries a small folding table right behind the girl' }],
       script: [
-        { say: 'To borrow is to use something that belongs to someone else and give it back.', show: null },
-        { say: 'When you borrow well, you give it back on time and in good shape.', show: { kind: 'flow', steps: ['borrow it', 'take care of it', 'give it back on time'] } },
-        { say: 'If you lose it or break it, tell the owner, say sorry, and help make it right. People lend again to someone who takes care.', show: null },
-        { say: 'To lend is to let someone use your things. Before you lend, think about what could go well and what could go wrong.', show: null },
-        { say: 'A friend may give it back late, or not at all, so lend what you can do without for a while.', show: null },
-        { say: 'People who make things, or do work for others, are producers. People who buy and use things are consumers.', show: { kind: 'flow', steps: ['producers make', 'consumers buy and use'] } },
-        { say: 'To find what something costs to make, add up the cost of each part.', show: null },
-        { say: 'A bookmark made from paper that costs two dollars and a ribbon that costs one dollar costs three dollars to make.', show: { kind: 'flow', steps: ['paper, two dollars', 'ribbon, one dollar', 'a bookmark, three dollars'] } },
+        { say: 'Calista\'s stand needs a table, but a table costs a lot. What can she do? She can borrow one! To borrow is to use a thing that belongs to someone else, and then give it back.', show: { kind: 'stall', show: 'one.table' } },
+        { say: 'Which one can she borrow and give back? The pitcher, and not the orange. She pours from a pitcher all day, and at night it is still a pitcher.', show: { kind: 'stall', show: 'one.pitcher+one.orange' } },
+        { say: 'Which one gets used up? The orange. After she squeezes it, there is no orange to give back, so the stand has to buy its oranges.', show: { kind: 'stall', show: 'one.orange' } },
+        { say: 'Soap gets used up too, and so do paint and paper cups.', show: { kind: 'stall', show: 'one.soap+one.paint+one.cups' } },
+        { say: 'A neighbor lends Calista her pitcher. To lend is to let someone use your thing for a while.', show: { kind: 'stall', show: 'one.pitcher' } },
+        { say: 'At closing time, which one is ready to go back? This pitcher is. It is clean and in good shape, just the way it came.', show: { kind: 'stall', show: 'kept.pitcher.clean' } },
+        { say: 'Which one needs a wash first? This pitcher does, because it is sticky with juice.', show: { kind: 'stall', show: 'kept.pitcher.dirty' } },
+        { say: 'Which one does she have to say sorry for? The broken pitcher. If you lose it or break it, tell the owner, say sorry, and help make it right. People lend again to someone who takes care.', show: { kind: 'stall', show: 'kept.pitcher.broken' } },
+        { say: 'Lending your umbrella helps a friend, and that feels good. It has a cost too, because you cannot use the umbrella while it is gone.', show: { kind: 'stall', show: 'one.umbrella' } },
+        { say: 'A friend wants the umbrella until tonight, and Calista needs it tomorrow. Can she lend it this time? Yes, because it comes back before she needs it.', show: { kind: 'stall', show: 'one.umbrella' } },
+        { say: 'Another friend wants the bucket until next week, but Calista needs it tomorrow. Can she lend it this time? No. She can say so kindly, and that is all right.', show: { kind: 'stall', show: 'one.bucket' } },
+        { say: 'This farmer grows oranges, and Calista buys them. Who is the producer? The farmer. A producer grows things, makes things or does work for other people.', show: { kind: 'stall', show: 'who.farmer+who.calista' } },
+        { say: 'Who is the consumer? Calista is, because a consumer buys things and uses them.', show: { kind: 'stall', show: 'who.calista' } },
+        { say: 'After lunch Calista makes juice, and the barber buys a cup. Now Calista is the producer! She was a consumer in the morning, and she is a producer in the afternoon.', show: { kind: 'stall', show: 'who.calista+who.barber' } },
+        { say: 'Each cup takes two oranges, and she has six. How many cups of juice can she make? Count the oranges by twos. Two, four, six, so she can make three cups.', show: { kind: 'stall', show: 'lots.orange.6' } },
+        { say: 'How many paper hats could she make? If each hat takes two sheets of paper and she has four sheets, she can make two hats.', show: { kind: 'stall', show: 'lots.paper.4' } },
+        { say: 'The stand is closed. The clean pitcher goes back, and so does the table. Calista may borrow them again any time!', show: { kind: 'stall', show: 'kept.pitcher.clean+kept.table.clean' } },
+        { say: 'Now you try, with your grown-up. Think of the baker who baked your bread, and think of you at breakfast. Who is the producer, and who is the consumer?', show: { kind: 'stall', show: 'who.baker' } },
       ],
-      keyIdea: 'Borrow well by giving it back on time and in good shape. Think before you lend. Producers make things, consumers buy and use them, and a thing costs what its parts add up to.',
-      example: { kind: 'flow', steps: ['paper, two dollars', 'ribbon, one dollar', 'a bookmark, three dollars'], caption: 'The cost to make a bookmark.',
-        another: ['A baker is a producer. The family that buys her bread is a consumer.',
-          { text: 'You borrow a library book. You read it, keep it dry and bring it back by the due date. That is borrowing well.', visual: { kind: 'flow', steps: ['borrow it', 'take care of it', 'give it back on time'] } },
-          'Before you lend your scooter, ask what could go wrong. If you need it tomorrow, lend something else.'] },
     },
-    sources: ['Aligned with TEKS Mathematics 111.4(b)(11)(D) (identify examples of borrowing and distinguish between responsible and irresponsible borrowing), 111.4(b)(11)(E) (identify examples of lending and use concepts of benefits and costs to evaluate lending decisions) and 111.4(b)(11)(F) (differentiate between producers and consumers and calculate the cost to produce a simple item), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 5 (Business Decisions and Market Structure) and 14 (Banks, Interest Rates, and Financial Markets).'],
-    generators: ['bzk-make', 'bzk-make', 'bzk-make', 'bzk-make', 'bzk-make'],
+    sources: ['Aligned with Texas TEKS Mathematics 2.11(D) (identify examples of borrowing and distinguish between responsible and irresponsible borrowing), 2.11(E) (identify examples of lending and use concepts of benefits and costs to evaluate lending decisions) and 2.11(F) in part (differentiate between producers and consumers and calculate the cost to produce a simple item; this lesson teaches producers and consumers, and leaves out the cost, which Wants and needs teaches), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 3 (Specialization and Exchange).'],
+    generators: ['bzk-can-borrow', 'bzk-give-back', 'bzk-can-lend', 'bzk-who-makes', 'bzk-how-many-make'],
   },
 ]; }
+// ---- Business for kindergarten, rebuilt (pass QT, engineer BU): Earning money, Wants and needs, Save, spend and share, and Borrow, lend and
+// make. In plain terms: four lessons about one little juice stand, from the first idea to closing time, each with one new idea: a stand sells
+// what other people want; it pays the cost before it earns a coin; tomorrow's oranges come before tonight's fun; and we can borrow only what
+// we can give back. Every picture is a token of one kind, stall, read here (qtbuRead) and drawn by QTBUStall in src/ui.jsx: tag.orange.4 is
+// oranges with four coins under them, spot.5.1 a street with five people and one bird. A line may set up to three side by side
+// (stall:out.6+in.9). Every answer, number and reason after a wrong tap is worked out from the tables below, never written for one question.
+const QTBU_THING = { juice: 'juice', sunhat: 'sun hat', umbrella: 'umbrella', mittens: 'mittens', soup: 'soup', coat: 'coat', boots: 'rain boots', drum: 'drum', kite: 'kite', puzzle: 'puzzle', orange: 'oranges', cups: 'cups', balloon: 'balloons', flags: 'flags', lights: 'lights', sponge: 'sponge', bucket: 'bucket', paint: 'paint', paper: 'paper', soap: 'soap', table: 'table', pitcher: 'pitcher', chair: 'chair', painting: 'painting', bike: 'bike', dogfood: 'dog food' };
+const QTBU_LISTS = {
+  stand: { open: 'the stand with juice to sell', empty: 'the stand with nothing to sell' },
+  sky: { hot: 'a hot, sunny day', rain: 'a rainy day', snow: 'a snowy day' },
+  step: { ask: 'asking a neighbor', buy: 'buying the oranges', squeeze: 'squeezing the oranges', sell: 'selling the juice', count: 'counting the coins' },
+  act: { sip: 'Calista drinking juice', luck: 'a hand dropping in a coin' },
+  give: { money: 'money in the shelter\'s box', made: 'a cup of juice for a runner', time: 'time spent picking up trash' },
+  who: { calista: 'Calista', farmer: 'the farmer', baker: 'the baker', barber: 'the barber' },
+};
+const QTBU_KEPT = ['pitcher', 'table', 'umbrella', 'bucket']; const QTBU_STATES = { clean: 'clean', dirty: 'sticky', broken: 'broken' }; const QTBU_JARS = { stand: 'the stand jar', me: 'Calista\'s own jar', help: 'the helping jar' }; const QTBU_DAYS = { sun: 'the sunny day', cloud: 'the cloudy day', rain: 'the rainy day' }; const QTBU_LOTS = { orange: ['orange', 'oranges'], paper: ['sheet of paper', 'sheets of paper'] };
+const QTBU_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen'];
+const qtbuHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const qtbuN = (n) => QTBU_NUM[n]; const qtbuCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const qtbuCoins = (n) => `${qtbuN(n)} ${n === 1 ? 'coin' : 'coins'}`; const qtbuPeople = (n) => `${qtbuN(n)} ${n === 1 ? 'person' : 'people'}`;
+// One picture's token read into its parts, or null where nothing would be drawn: the counts stay inside what each drawing holds.
+export const qtbuRead = (tok) => { const [kind, ...p] = String(tok).split('.'); const n = (s, lo, hi) => (/^\d{1,2}$/.test(s || '') && Number(s) >= lo && Number(s) <= hi ? Number(s) : null); const thing = (t) => qtbuHas(QTBU_THING, t); const num = (i, lo, hi) => n(p[i], lo, hi) !== null;
+  if (qtbuHas(QTBU_LISTS, kind)) return p.length === 1 && qtbuHas(QTBU_LISTS[kind], p[0]) ? { kind, t: p[0] } : null;
+  if (kind === 'one') return p.length === 1 && thing(p[0]) ? { kind, t: p[0] } : null;
+  if (kind === 'tag') return p.length === 2 && thing(p[0]) && num(1, 1, 10) ? { kind, t: p[0], n: Number(p[1]) } : null;
+  if (kind === 'want') return p.length === 2 && thing(p[0]) && num(1, 1, 6) ? { kind, t: p[0], n: Number(p[1]) } : null;
+  if (kind === 'sold') return p.length === 3 && ['juice', 'sunhat'].includes(p[0]) && num(1, 1, 4) && num(2, 1, 3) ? { kind, t: p[0], n: Number(p[1]), each: Number(p[2]) } : null;
+  if (kind === 'spot') return p.length === 2 && num(0, 1, 5) && num(1, 0, 5) ? { kind, n: Number(p[0]), birds: Number(p[1]) } : null;
+  if (kind === 'coins') return p.length === 1 && num(0, 1, 12) ? { kind, n: Number(p[0]) } : null;
+  if (kind === 'out' || kind === 'in') return p.length === 1 && num(0, 1, 10) ? { kind, n: Number(p[0]) } : null;
+  if (kind === 'jar') return p.length === 2 && qtbuHas(QTBU_JARS, p[0]) && num(1, 0, 9) ? { kind, t: p[0], n: Number(p[1]) } : null;
+  if (kind === 'jars') return p.length === 1 && num(0, 2, 3) ? { kind, n: Number(p[0]) } : null;
+  if (kind === 'day') return p.length === 2 && qtbuHas(QTBU_DAYS, p[0]) && num(1, 1, 9) ? { kind, t: p[0], n: Number(p[1]) } : null;
+  if (kind === 'kept') return p.length === 2 && QTBU_KEPT.includes(p[0]) && qtbuHas(QTBU_STATES, p[1]) ? { kind, t: p[0], how: p[1] } : null;
+  if (kind === 'lots') return p.length === 2 && qtbuHas(QTBU_LOTS, p[0]) && num(1, 2, 12) ? { kind, t: p[0], n: Number(p[1]) } : null;
+  return null; };
+export const qtbuOf = (c) => { const m = /^stall:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtbuRead) ? m[1] : null; };
+// One picture said as the lessons say it (describeChoice, and a screen reader).
+export const qtbuName = (tok) => { const f = qtbuRead(tok); if (!f) return null; if (qtbuHas(QTBU_LISTS, f.kind)) return QTBU_LISTS[f.kind][f.t]; const the = `the ${QTBU_THING[f.t]}`;
+  return { one: () => the, tag: () => `${the}, with ${qtbuCoins(f.n)} under ${qtbuMany(f.t) ? 'them' : 'it'}`, want: () => `${the}, with ${qtbuN(f.n)} ${f.n === 1 ? 'face' : 'faces'}`, sold: () => `${qtbuN(f.n)} ${qtbuSoldName(f.t, f.n)}, with ${qtbuCoins(f.each)} under each`,
+    spot: () => `a spot with ${qtbuPeople(f.n)}${f.birds ? ` and ${qtbuN(f.birds)} ${f.birds === 1 ? 'bird' : 'birds'}` : ''}`, coins: () => qtbuCoins(f.n), out: () => `${qtbuCoins(f.n)} spent`, in: () => `${qtbuCoins(f.n)} taken in`, jar: () => `${QTBU_JARS[f.t]}${f.n ? ` with ${qtbuCoins(f.n)}` : ', empty'}`, jars: () => `${qtbuN(f.n)} empty jars`,
+    day: () => `${QTBU_DAYS[f.t]} with ${qtbuCoins(f.n)}`, kept: () => `the ${QTBU_STATES[f.how]} ${QTBU_THING[f.t]}`, lots: () => `${qtbuN(f.n)} ${QTBU_LOTS[f.t][1]}` }[f.kind](); };
+const qtbuMany = (t) => /s$/.test(QTBU_THING[t]); const qtbuSoldName = (t, n) => (t === 'juice' ? (n === 1 ? 'cup of juice' : 'cups of juice') : n === 1 ? 'sun hat' : 'sun hats');
+export const qtbuSaid = (c) => { const tok = qtbuOf(c); if (!tok) return null; const xs = tok.split('+').map(qtbuName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qtbuTokens = (v) => { const s = v && typeof v.show === 'string' ? qtbuOf(`stall:${v.show}`) : null; return s ? s.split('+') : []; };
+// The words a lesson line names each picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const QTBU_HEARD = { stand: { open: ['stand', 'open'], empty: ['stand'] }, sky: { hot: ['sunny'], rain: ['rainy'], snow: ['snow'] }, step: { ask: ['asks?|asked'], buy: ['buys?'], squeeze: ['squeez'], sell: ['sells?'], count: ['count'] }, act: { sip: ['drinks'], luck: ['drops in a coin'] }, give: { money: ['coins'], made: ['juice'], time: ['time'] }, who: { calista: ['Calista'], farmer: ['farmer'], baker: ['baker'], barber: ['barber'] }, jar: { stand: ['stand'], me: ['own'], help: ['help'] } };
+export const qtbuHeard = (tok) => { const f = qtbuRead(tok); const own = QTBU_HEARD[f.kind] && QTBU_HEARD[f.kind][f.t]; if (own) return own; const w = (t) => (t === 'dogfood' ? 'food for its dogs' : t === 'boots' ? 'boots' : QTBU_THING[t].replace(/s$/, ''));
+  return { one: () => [w(f.t)], tag: () => [w(f.t)], want: () => [w(f.t), 'faces?'], sold: () => [w(f.t), 'coins'], spot: () => (f.birds ? ['people', 'birds?'] : ['people']), coins: () => ['coins'], out: () => ['spen[dt]s?|costs?'], in: () => ['took in|takes in'], jars: () => ['jars'], day: () => [{ sun: 'sunny', cloud: 'cloudy', rain: 'rainy' }[f.t]], kept: () => [QTBU_THING[f.t]], lots: () => [f.t === 'paper' ? 'paper' : 'oranges'] }[f.kind](); };
+
+// What the banks share: a token as a choice, some at random from a list, and one question made from its parts, its wrong choices each with the
+// name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qtbuT = (t) => `stall:${t}`; const qtbuSome = (rng, xs, n) => shuffle(rng, [...xs]).slice(0, n); const qtbuThe = (t) => `The ${QTBU_THING[t]}`; const qtbuIs = (t) => (qtbuMany(t) ? 'are' : 'is');
+const qtbuAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.show ? { kind: 'stall', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+// A number question: the right number and two wrong ones, each with the reason that says what the tapped number is.
+const qtbuNumber = (rng, ans, pool, o) => { const seen = new Set([ans]); const wrong = shuffle(rng, pool).filter(([n]) => n > 0 && n <= 15 && !seen.has(n) && seen.add(n)).slice(0, 2); return qtbuAsk(rng, { ...o, answer: String(ans), wrong: wrong.map(([n, why]) => [String(n), qtbuCap(qtbuN(n)), why]) }); };
+// Three different numbers from lo to hi, smallest first.
+const qtbuThree = (rng, lo, hi) => qtbuSome(rng, Array.from({ length: hi - lo + 1 }, (_, i) => lo + i), 3).sort((a, b) => a - b);
+
+// Earning money. What will people want to buy today? The weather tells. A wrong thing is one nobody needs in this weather, and a thing that
+// could sell on both days (soup in the rain, boots in the snow) never stands as a wrong one there; an umbrella makes shade as well as it
+// keeps rain off, so no question deals one.
+export const QTBU_SKIES = {
+  hot: { says: ['The sun is out, and it is very hot.', 'It is the hottest day of the whole summer.', 'The street is hot, and there is no shade.'], sells: ['juice', 'sunhat'], not: ['mittens', 'soup', 'coat', 'boots'], now: 'today is hot' },
+  rain: { says: ['It is warm out, and rain is pouring down.', 'Warm rain falls, and there are puddles all over.', 'It is a warm summer day, and the rain will not stop.'], sells: ['boots'], not: ['sunhat', 'mittens', 'coat'], now: 'today is warm and wet' },
+  snow: { says: ['It is snowing, and the wind is cold.', 'Snow covers the street, and everyone shivers.', 'It is an icy winter morning.'], sells: ['mittens', 'soup', 'coat'], not: ['sunhat', 'juice'], now: 'today is very cold' } };
+const QTBU_FOR = { juice: 'is a cold drink', sunhat: 'keeps the hot sun off', boots: 'keep feet dry in puddles', mittens: 'are for cold hands', soup: 'warms up a cold person', coat: 'is for cold days' };
+function qtbuToday(rng) { const k = pick(rng, Object.keys(QTBU_SKIES)); const S = QTBU_SKIES[k]; const i = randInt(rng, 0, S.says.length - 1); const t = pick(rng, S.sells);
+  return qtbuAsk(rng, { story: S.says[i], prompt: 'What will people want to buy today?', show: `sky.${k}`, answer: qtbuT(`one.${t}`), key: `qtbu sky ${k} ${t}`, explain: `${qtbuThe(t)} ${QTBU_FOR[t]}, and ${S.now}.`, wrong: qtbuSome(rng, S.not, 2).map((w) => [qtbuT(`one.${w}`), qtbuThe(w), `${QTBU_FOR[w]}, and ${S.now}.`]) }); }
+// What do the most neighbors want, and what do the fewest? And what should the stand sell, when Calista herself likes another thing best?
+const QTBU_ASKED = ['juice', 'sunhat', 'drum', 'puzzle', 'soup', 'kite'];
+function qtbuWant(rng) { const [lo, mid, hi] = qtbuThree(rng, 1, 6); const [a, b, c] = qtbuSome(rng, QTBU_ASKED, 3); const row = [[a, lo], [b, mid], [c, hi]]; const n = Object.fromEntries(row); const k = pick(rng, ['most', 'fewest', 'sell']); const ans = k === 'fewest' ? a : c; const likes = pick(rng, [a, b]); const faces = (t) => `${qtbuN(n[t])} ${n[t] === 1 ? 'face' : 'faces'}`;
+  return qtbuAsk(rng, { story: k === 'sell' ? `Each face is a neighbor. Calista likes the ${QTBU_THING[likes]} best.` : 'Each face is a neighbor, and every neighbor picked one thing.', prompt: { most: 'What do the most neighbors want?', fewest: 'What do the fewest neighbors want?', sell: 'What should the stand sell?' }[k], show: shuffle(rng, row).map(([t, x]) => `want.${t}.${x}`).join('+'), answer: qtbuT(`one.${ans}`), key: `qtbu want ${lo} ${mid} ${hi} ${ans}`,
+    explain: k === 'fewest' ? `${qtbuThe(ans)} has only ${faces(ans)}.` : `${qtbuThe(ans)} has ${faces(ans)}, so the most neighbors want it.`,
+    wrong: [a, b, c].filter((t) => t !== ans).map((t) => [qtbuT(`one.${t}`), qtbuThe(t), k === 'sell' && t === likes ? `is what Calista likes best, but only ${faces(t)} ${n[t] === 1 ? 'wants' : 'want'} it.` : `has ${faces(t)}, and another thing has ${k === 'fewest' ? 'fewer' : 'more'}.`]) }); }
+// Where should the stand go? People buy, and birds do not, so the busiest picture is not always the best spot.
+function qtbuSpot(rng) { const ps = qtbuThree(rng, 1, 5); const most = rng() < 0.5; const ans = most ? ps[2] : ps[0]; const bs = most ? [randInt(rng, 2, 5), randInt(rng, 1, 4), randInt(rng, 0, 1)] : [randInt(rng, 3, 5), randInt(rng, 0, 2), randInt(rng, 0, 1)]; const spots = ps.map((p, i) => [p, bs[i]]); const tok = ([p, b]) => qtbuT(`spot.${p}.${b}`);
+  return qtbuAsk(rng, { story: 'Calista wants to sell juice.', prompt: most ? 'Where should the stand go?' : 'Where would the stand sell the least?', answer: tok(spots.find(([p]) => p === ans)), key: `qtbu spot ${ps.join(' ')} ${most}`, explain: `This spot has ${most ? 'the most' : 'the fewest'} people, and birds do not buy juice.`,
+    wrong: spots.filter(([p]) => p !== ans).map((s) => [tok(s), 'This spot', most ? `has only ${qtbuPeople(s[0])}, and another spot has more.` : `has ${qtbuPeople(s[0])}, and another spot has fewer.`]) }); }
+// Did the stand earn money? Only when somebody paid the stand for a thing or a job. Coins that go out, a gift for luck, a free cup and a
+// neighbor who only looks do not count, so the word coins or pays tells nothing alone.
+export const QTBU_EARNS = [
+  ['y', 'A boy hands over three coins and takes a cup of juice.', 'a boy bought a cup of juice'], ['y', 'The mail carrier buys two cups of juice on her way down the street.', 'the mail carrier bought juice'], ['y', 'A neighbor wants a sun hat, and he pays four coins for it.', 'a neighbor bought a sun hat'], ['y', 'Calista washes a bike, and its owner pays the stand two coins.', 'the stand was paid for a job'], ['y', 'Two friends put their coins together and buy one cup of juice.', 'two friends bought juice'], ['y', 'Grandpa stops by, and he pays for his juice like everybody else.', 'Grandpa paid for his juice'], ['y', 'The bus driver drinks a cup of juice, and she pays for it.', 'the bus driver paid for her juice'], ['y', 'A girl gives the stand five coins for a painting.', 'a girl bought a painting'],
+  ['n', 'Calista pays three coins at the store for more cups.', 'those coins went out to the store'], ['n', 'A neighbor asks the price, smiles, and walks on by.', 'the neighbor did not buy a thing'], ['n', 'Her uncle drinks a cup of juice, and it is free for him.', 'her uncle\'s cup was free'], ['n', 'A friend drops in two coins for luck and takes no juice.', 'the two coins were a gift'], ['n', 'Nobody comes all morning, because it is raining.', 'nobody came to buy'], ['n', 'Calista buys oranges from the farmer.', 'she paid the farmer'], ['n', 'A cup of juice tips over before anyone can buy it.', 'nobody paid for the juice that spilled'], ['n', 'Grandma gives Calista four coins for her birthday.', 'the four coins were a gift']];
+function qtbuEarned(rng) { const yes = rng() < 0.5; const r = pick(rng, QTBU_EARNS.filter(([k]) => (k === 'y') === yes)); const i = QTBU_EARNS.indexOf(r);
+  return qtbuAsk(rng, { story: r[1], prompt: 'Did the stand earn money?', show: 'stand.open', yes, key: `qtbu earn ${i}`, explain: `${yes ? 'Yes' : 'No'}. ${qtbuCap(r[2])}.`, why: `would mean ${yes ? 'nobody paid' : 'somebody paid'} the stand, but ${r[2]}.` }); }
+// How many coins does the stand earn? Some cups or hats, and the coins paid for each drawn under it, so every coin can be counted.
+function qtbuEarns(rng) { const t = pick(rng, ['juice', 'sunhat']); const n = randInt(rng, 2, 4); const each = randInt(rng, 1, 3); const total = n * each; const it = t === 'juice' ? 'cup' : 'hat';
+  const pool = [[total + each, `coins would pay for ${qtbuN(n + 1)} ${it}s, and that is one ${it} too many.`], [total - each, `${total - each === 1 ? 'coin' : 'coins'} would pay for only ${qtbuN(n - 1)} ${it}${n === 2 ? '' : 's'}, and that is one ${it} too few.`]]; if (n !== total) pool.push([n, `is how many ${it}s there are, not how many coins.`]); if (each > 1 && n + each !== total) pool.push([n + each, `is ${qtbuN(n)} and ${qtbuN(each)} put together. Count the coins under every ${it}.`]);
+  return qtbuNumber(rng, total, pool, { story: `${qtbuCap(qtbuN(n))} neighbors each buy ${t === 'juice' ? 'a cup of juice' : 'a sun hat'}.`, prompt: 'How many coins does the stand earn?', show: `sold.${t}.${n}.${each}`, key: `qtbu earns ${n} ${each}`, explain: `${qtbuCap(qtbuCoins(each))} for each ${it} ${each === 1 ? 'makes' : 'make'} ${qtbuCoins(total)} in all.` }); }
+
+// Wants and needs. Which one must this stand have, and which one can it do without? Three stands, what each cannot work without, and three
+// pretty things any stand can open without.
+export const QTBU_STANDS = { juice: { said: 'juice stand', must: ['orange', 'cups'], does: 'sells juice' }, painting: { said: 'painting stand', must: ['paint', 'paper'], does: 'sells paintings' }, bike: { said: 'bike wash', must: ['sponge', 'bucket'], does: 'washes bikes' } };
+const QTBU_EXTRAS = ['balloon', 'flags', 'lights']; const QTBU_USE = { orange: 'the juice comes from them', cups: 'they hold the juice', paint: 'it makes the picture', paper: 'the picture goes on it', sponge: 'it scrubs the bike', bucket: 'it holds the soapy water' };
+function qtbuMust(rng) { const k = pick(rng, Object.keys(QTBU_STANDS)); const S = QTBU_STANDS[k]; const must = rng() < 0.5; const extra = pick(rng, QTBU_EXTRAS); const prompt = must ? `Which one must the ${S.said} have?` : `Which one can the ${S.said} do without?`;
+  if (!must) return qtbuAsk(rng, { prompt, answer: qtbuT(`one.${extra}`), key: `qtbu without ${k} ${extra}`, explain: `${qtbuThe(extra)} look pretty, but the stand can open without them.`, wrong: S.must.map((t) => [qtbuT(`one.${t}`), qtbuThe(t), `${qtbuIs(t)} a must, because ${QTBU_USE[t]}.`]) });
+  const need = pick(rng, S.must); const other = pick(rng, Object.keys(QTBU_STANDS).filter((x) => x !== k)); const odd = pick(rng, QTBU_STANDS[other].must);
+  return qtbuAsk(rng, { prompt, answer: qtbuT(`one.${need}`), key: `qtbu must ${k} ${need}`, explain: `${qtbuThe(need)} ${qtbuIs(need)} a must, because ${QTBU_USE[need]}.`, wrong: [[qtbuT(`one.${extra}`), qtbuThe(extra), 'look pretty, but the stand can open without them.'], [qtbuT(`one.${odd}`), qtbuThe(odd), `${qtbuMany(odd) ? 'go' : 'goes'} with a stand that ${QTBU_STANDS[other].does}.`]] }); }
+// How many coins does it cost to make? Two parts, each with its coins under it. A wrong number is one part alone, or a coin off.
+const QTBU_MADE = { juice: ['orange', 'cups', 'juice'], painting: ['paint', 'paper', 'painting'] };
+function qtbuCost(rng) { const k = pick(rng, Object.keys(QTBU_MADE)); const [x, y, it] = QTBU_MADE[k]; const a = randInt(rng, 1, 5); const b = randInt(rng, 1, 5); const sum = a + b; const alone = (n, t, o) => [n, `pays for the ${QTBU_THING[t]} alone. Add the ${QTBU_THING[o]} too.`];
+  return qtbuNumber(rng, sum, [alone(a, x, y), alone(b, y, x), [sum + 1, 'is a coin too many. Count again.'], [sum - 1, 'is a coin too few. Count again.']], { story: `Calista needs ${QTBU_THING[x]} and ${QTBU_THING[y]}.`, prompt: `How many coins does it cost to make the ${it}?`, show: shuffle(rng, [`tag.${x}.${a}`, `tag.${y}.${b}`]).join('+'), key: `qtbu cost ${Math.min(a, b)} ${Math.max(a, b)}`, explain: `${qtbuCap(qtbuN(a))} and ${qtbuN(b)} make ${qtbuN(sum)}, so the cost is ${qtbuCoins(sum)}.` }); }
+// Which one happens first, which one last, and which one next? The five steps of the stand's day, in the order they must go.
+export const QTBU_STEPS = ['ask', 'buy', 'squeeze', 'sell', 'count'];
+const QTBU_NOT_FIRST = { buy: 'costs money, so she finds out what people want before that.', squeeze: 'cannot start until she has some oranges.', sell: 'cannot start until there is juice to sell.', count: 'waits until there are coins to count.' }; const QTBU_NOT_LAST = { ask: 'helps her plan, so there is much more to do after that.', buy: 'comes early, because the oranges are not juice yet.', squeeze: 'makes juice, and nobody has paid for it yet.', sell: 'brings in coins, and she still has to see how many.' };
+function qtbuFirst(rng) { const name = (s) => qtbuCap(QTBU_LISTS.step[s]); const at = (s) => QTBU_STEPS.indexOf(s); const k = pick(rng, ['first', 'last', 'next', 'next']);
+  if (k === 'next') { const i = randInt(rng, 0, 3); const now = QTBU_STEPS[i]; const ans = QTBU_STEPS[i + 1]; return qtbuAsk(rng, { story: `Calista is done ${QTBU_LISTS.step[now]}.`, prompt: 'Which one happens next?', show: `step.${now}`, answer: qtbuT(`step.${ans}`), key: `qtbu step ${ans} next`, explain: `${name(ans)} comes right after ${QTBU_LISTS.step[now]}.`, wrong: qtbuSome(rng, QTBU_STEPS.filter((s) => s !== now && s !== ans), 2).map((s) => [qtbuT(`step.${s}`), name(s), at(s) < i ? 'is done already, earlier in the day.' : QTBU_NOT_FIRST[s]]) }); }
+  const three = qtbuSome(rng, QTBU_STEPS, 3).sort((a, b) => at(a) - at(b)); const ans = k === 'first' ? three[0] : three[2];
+  return qtbuAsk(rng, { story: 'Calista has a busy day at the stand.', prompt: k === 'first' ? 'Which one happens first?' : 'Which one happens last?', answer: qtbuT(`step.${ans}`), key: `qtbu step ${ans} ${k}`, explain: `${name(ans)} comes ${k === 'first' ? 'before' : 'after'} the other two.`, wrong: three.filter((s) => s !== ans).map((s) => [qtbuT(`step.${s}`), name(s), (k === 'first' ? QTBU_NOT_FIRST : QTBU_NOT_LAST)[s]]) }); }
+// Which price loses money, comes out even, or makes a profit? One price under the cost, one the same and one over it stand in every question.
+function qtbuPrice(rng) { const t = pick(rng, ['juice', 'painting']); const cost = randInt(rng, 2, 6); const low = randInt(rng, 1, cost - 1); const high = cost + randInt(rng, 1, 2); const k = pick(rng, ['low', 'even', 'high']); const n = { low, even: cost, high }; const why = { low: 'is less than the cost, so some money is lost.', even: 'is the same as the cost, so nothing is lost and nothing is left over.', high: 'is more than the cost, so there is money left over.' };
+  return qtbuAsk(rng, { story: `Making one ${t === 'juice' ? 'cup of juice' : 'painting'} costs ${qtbuCoins(cost)}.`, prompt: { low: 'Which price loses money?', even: 'Which price comes out even?', high: 'Which price makes a profit?' }[k], show: `out.${cost}`, answer: qtbuT(`tag.${t}.${n[k]}`), key: `qtbu price ${cost} ${k}`, explain: `${qtbuCap(qtbuCoins(n[k]))} ${why[k]}`, wrong: Object.keys(n).filter((x) => x !== k).map((x) => [qtbuT(`tag.${t}.${n[x]}`), qtbuCap(qtbuCoins(n[x])), why[x]]) }); }
+// Did the stand make a profit, and did it lose money? What it spent beside what it took in. Coming out even is No to both.
+function qtbuProfit(rng) { const profit = rng() < 0.5; const yes = rng() < 0.5; const even = !yes && rng() < 0.3; const up = profit === yes; const a = randInt(rng, 2, 8); const d = randInt(rng, 1, 4); const [spent, took] = even ? [a, a] : up ? [a, Math.min(10, a + d)] : [Math.min(10, a + d), a];
+  const that = even ? `it spent ${qtbuCoins(spent)} and took in ${qtbuN(took)} too` : `it spent ${qtbuCoins(spent)} and took in ${qtbuN(took)}`; return qtbuAsk(rng, { story: `The stand spent ${qtbuCoins(spent)} today, and it took in ${qtbuN(took)}.`, prompt: profit ? 'Did the stand make a profit?' : 'Did the stand lose money?', show: `out.${spent}+in.${took}`, yes, key: `qtbu profit ${spent} ${took}`,
+    explain: `${yes ? 'Yes' : 'No'}. ${qtbuCap(that)}${even ? ', so it came out even' : `, and ${qtbuN(took)} is ${took > spent ? 'more' : 'less'} than ${qtbuN(spent)}`}.`, why: `would mean it took in ${yes ? (profit ? 'no more than' : 'no less than') : profit ? 'more than' : 'less than'} it spent, but ${even ? 'both are the same' : `${qtbuN(took)} is ${took > spent ? 'more' : 'less'} than ${qtbuN(spent)}`}.` }); }
+
+// Save, spend and share. Which jar pays for this? The stand's own things, Calista's fun, or help for other people.
+export const QTBU_PAYS = { stand: ['The stand needs more cups for the juice.', 'All of the oranges are gone, and tomorrow is a stand day.', 'The stand\'s table needs a new cloth.', 'Calista needs a sign, so people can find the stand.', 'The juice pitcher needs a new lid.'], me: ['Calista wants a kite to fly in the park.', 'She sees a puzzle that she would love to do.', 'Calista wants to ride the merry-go-round.', 'She would like a muffin for a treat.', 'Calista wants a new toy car.'], help: ['The animal shelter needs blankets for its cats.', 'A neighbor\'s house had a fire, and the family needs new things.', 'The food pantry needs soup for hungry families.', 'The town is planting trees for everyone, and it needs coins.', 'The fire station collects coins to buy coats for children who need one.'] };
+const QTBU_PAYS_WHY = { stand: ['The stand jar', 'is for things the stand uses, and the stand will not use this.', 'The stand uses this, so the stand jar pays.'], me: ['Her own jar', 'is for things Calista does for fun, and this is not for her fun.', 'This is for Calista\'s own fun, so her own jar pays.'], help: ['The helping jar', 'is for people or animals who need help, and nobody here does.', 'This helps somebody else, so the helping jar pays.'] };
+function qtbuJar(rng) { const k = pick(rng, Object.keys(QTBU_PAYS)); const i = randInt(rng, 0, 4); return qtbuAsk(rng, { story: QTBU_PAYS[k][i], prompt: 'Which jar pays for this?', answer: qtbuT(`jar.${k}.3`), key: `qtbu pays ${k} ${i}`, explain: QTBU_PAYS_WHY[k][2], wrong: Object.keys(QTBU_PAYS).filter((x) => x !== k).map((x) => [qtbuT(`jar.${x}.3`), QTBU_PAYS_WHY[x][0], QTBU_PAYS_WHY[x][1]]) }); }
+// How many coins go in each jar, when every jar gets the same? A wrong number is told by how many coins it would take.
+const QTBU_DEALS = [[2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [3, 1], [3, 2], [3, 3], [3, 4]];
+function qtbuEach(rng) { const [jars, each] = pick(rng, QTBU_DEALS); const total = jars * each; const near = [each - 1, each + 1, each + 2].map((k) => [k, k < each ? 'in each jar would leave some coins over.' : `in each jar would take ${qtbuN(k * jars)} coins, and she has ${qtbuN(total)}.`]); return qtbuNumber(rng, each, [...near, [total, 'is all of the coins, and they do not all go in the same jar.']], { story: `Calista has ${qtbuCoins(total)} for ${qtbuN(jars)} jars, with the same number in each.`, prompt: 'How many coins go in each jar?', show: `coins.${total}+jars.${jars}`, key: `qtbu each ${jars} ${each}`, explain: `${qtbuCap(qtbuCoins(each))} in each of ${qtbuN(jars)} jars ${each === 1 ? 'makes' : 'make'} ${qtbuN(total)}.` }); }
+// Which day earned the most, or the least? Any weather can be the best day here, so the coins have to be counted.
+function qtbuDay(rng) { const ns = qtbuThree(rng, 1, 9); const days = shuffle(rng, Object.keys(QTBU_DAYS)); const most = rng() < 0.5; const at = most ? 2 : 0; const tok = (i) => qtbuT(`day.${days[i]}.${ns[i]}`); const name = (i) => qtbuCap(QTBU_DAYS[days[i]]);
+  return qtbuAsk(rng, { story: 'Calista wrote down what the stand earned each day.', prompt: most ? 'Which day earned the most?' : 'Which day earned the least?', answer: tok(at), key: `qtbu day ${ns.join(' ')} ${most}`, explain: `${name(at)} earned ${qtbuCoins(ns[at])}, the ${most ? 'most' : 'least'} of the three.`, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [tok(i), name(i), `earned ${qtbuCoins(ns[i])}, and another day earned ${most ? 'more' : 'fewer'}.`]) }); }
+// What is she sharing? Money, something she made, or her time.
+export const QTBU_SHARES = { money: ['Calista puts four coins in the box at the animal shelter.', 'She empties her helping jar for the food pantry.', 'Calista drops two coins in a can to help plant trees.', 'She sends five coins to help fix the playground.'], made: ['Calista gives the last cup of juice to a runner, for free.', 'She paints a picture for a friend who is sick.', 'Calista and her uncle bake muffins for a new neighbor.', 'She folds a paper hat for her little cousin.'], time: ['Calista picks up trash in the park all morning.', 'She plays with her baby cousin so her aunt can rest.', 'Calista walks slowly to school with a friend who hurt her foot.', 'She stays after school to help her teacher put books away.'] };
+const QTBU_SHARES_WHY = { money: ['Her money', 'means coins, and she gives no coins here.', 'She gives coins, so she is sharing money.'], made: ['Something she made', 'is a thing like juice or a picture, and she does not give one here.', 'She made this herself, so she is sharing something she made.'], time: ['Her time', 'means she stays and helps, and here she gives something away.', 'She stays and helps, so she is sharing her time.'] };
+function qtbuShare(rng) { const k = pick(rng, Object.keys(QTBU_SHARES)); const i = randInt(rng, 0, 3); return qtbuAsk(rng, { story: QTBU_SHARES[k][i], prompt: 'What is she sharing?', answer: qtbuT(`give.${k}`), key: `qtbu share ${k} ${i}`, explain: QTBU_SHARES_WHY[k][2], wrong: Object.keys(QTBU_SHARES).filter((x) => x !== k).map((x) => [qtbuT(`give.${x}`), QTBU_SHARES_WHY[x][0], QTBU_SHARES_WHY[x][1]]) }); }
+// What will the stand look like tomorrow? Told by what she does with the coins tonight, or shown as the stand jar beside what oranges cost.
+export const QTBU_NIGHTS = [['open', 'Calista buys tomorrow\'s oranges before she buys a toy.', 'the oranges are bought'], ['open', 'She saves some coins, and her uncle takes them to buy oranges.', 'there are oranges to squeeze'], ['open', 'Calista wants a new kite, but she buys oranges for the stand instead.', 'there are oranges to squeeze'], ['open', 'She spends a little on a treat and keeps plenty for oranges.', 'she kept enough for oranges'], ['empty', 'Calista spends every coin on toys, and the oranges are all gone.', 'no oranges are left, and no coins to buy more'], ['empty', 'She gives all of her coins away and keeps none for oranges.', 'she kept no coins for oranges'], ['empty', 'Calista forgets to buy oranges, and there are none at home.', 'there are no oranges at home'], ['empty', 'She buys balloons and flags with all the orange money.', 'the orange money is spent']];
+function qtbuNight(rng) { const open = rng() < 0.5; const answer = qtbuT(`stand.${open ? 'open' : 'empty'}`); const no = qtbuT(`stand.${open ? 'empty' : 'open'}`); const name = 'This stand'; const prompt = 'What will the stand look like tomorrow?';
+  if (rng() < 0.5) { const r = pick(rng, QTBU_NIGHTS.filter(([k]) => (k === 'open') === open)); return qtbuAsk(rng, { story: r[1], prompt, answer, key: `qtbu night ${QTBU_NIGHTS.indexOf(r)}`, explain: `${qtbuCap(r[2])}, so the stand has ${open ? 'juice' : 'nothing'} to sell.`, wrong: [[no, name, `has ${open ? 'nothing' : 'juice'} to sell, but ${r[2]}.`]] }); }
+  const cost = randInt(rng, 2, 7); const have = open ? cost + randInt(rng, 0, 2) : cost - randInt(rng, 1, Math.min(2, cost - 1)); return qtbuAsk(rng, { story: `The stand jar has ${qtbuCoins(have)}. Tomorrow's oranges cost ${qtbuN(cost)}.`, prompt, show: `jar.stand.${have}+tag.orange.${cost}`, answer, key: `qtbu night ${have} ${cost}`, explain: `${qtbuCap(qtbuCoins(have))} ${have === 1 ? 'is' : 'are'} ${open ? 'enough' : 'not enough'} for oranges that cost ${qtbuN(cost)}.`, wrong: [[no, name, `has ${open ? 'nothing' : 'juice'} to sell, but ${qtbuCoins(have)} ${open ? 'will' : 'will not'} pay for oranges that cost ${qtbuN(cost)}.`]] }); }
+
+// Borrow, lend and make. Which one can she borrow and give back, and which one gets used up? You can borrow only what is still there after.
+export const QTBU_LASTS = ['table', 'pitcher', 'chair', 'bucket', 'umbrella']; export const QTBU_GONE = { orange: 'get squeezed, and then there are no oranges to give back.', cups: 'are paper, and each one is used one time.', paint: 'goes on the picture, and it will not go back in the jar.', paper: 'gets painted on, and then it is not plain paper any more.', soap: 'washes away, a little more every time.' };
+function qtbuBorrow(rng) { const back = rng() < 0.5; const still = (t) => `${qtbuIs(t)} still here when the stand closes.`; const [ans, wrong] = back ? [pick(rng, QTBU_LASTS), qtbuSome(rng, Object.keys(QTBU_GONE), 2)] : [pick(rng, Object.keys(QTBU_GONE)), qtbuSome(rng, QTBU_LASTS, 2)];
+  return qtbuAsk(rng, { prompt: back ? 'Which one can she borrow and give back?' : 'Which one gets used up?', answer: qtbuT(`one.${ans}`), key: `qtbu borrow ${ans}`, explain: `${qtbuThe(ans)} ${back ? still(ans) : QTBU_GONE[ans]}`, wrong: wrong.map((t) => [qtbuT(`one.${t}`), qtbuThe(t), back ? QTBU_GONE[t] : still(t)]) }); }
+// Which one is ready to go back? The same borrowed thing three ways: clean, sticky and broken.
+const QTBU_BACK = { clean: ['Which one is ready to go back?', 'is clean and in good shape.', 'It is clean and in good shape, so it is ready to go back.'], dirty: ['Which one needs a wash first?', 'is sticky with juice.', 'It is sticky with juice, so she washes it first.'], broken: ['Which one does she have to say sorry for?', 'is broken.', 'It broke, so she tells the owner, says sorry, and helps make it right.'] };
+function qtbuBack(rng) { const t = pick(rng, QTBU_KEPT); const k = pick(rng, Object.keys(QTBU_BACK)); const why = { clean: { dirty: 'is sticky, and that is not how she got it.', broken: 'is broken, and that is not how she got it.' }, dirty: { clean: 'has no juice on it at all.', broken: 'has a bigger trouble, and a wash will not help.' }, broken: { clean: 'is in good shape, just as she got it.', dirty: 'is only sticky, and soap and water will help that.' } };
+  return qtbuAsk(rng, { story: `Calista borrowed a neighbor's ${QTBU_THING[t]}.`, prompt: QTBU_BACK[k][0], answer: qtbuT(`kept.${t}.${k}`), key: `qtbu back ${t} ${k}`, explain: QTBU_BACK[k][2], wrong: Object.keys(QTBU_BACK).filter((x) => x !== k).map((x) => [qtbuT(`kept.${t}.${x}`), 'This one', why[k][x]]) }); }
+// Can she lend it this time? Yes, when it comes back before she needs it. Every time word stands in a Yes and in a No, and either half of the
+// story can come first, so no word tells the answer.
+export const QTBU_WHEN = ['this afternoon', 'tonight', 'tomorrow', 'next week', 'next month']; const QTBU_LEND = [['tonight', 'this afternoon'], ['tomorrow', 'tonight'], ['next week', 'tomorrow'], ['next month', 'next week'], ['tonight', 'tomorrow'], ['tomorrow', 'next week'], ['this afternoon', 'tonight'], ['next week', 'next month']]; const QTBU_LENT = ['bucket', 'umbrella', 'chair', 'sunhat', 'drum'];
+function qtbuLend(rng) { const [until, need] = pick(rng, QTBU_LEND); const t = pick(rng, QTBU_LENT); const it = QTBU_THING[t]; const yes = QTBU_WHEN.indexOf(until) < QTBU_WHEN.indexOf(need);
+  return qtbuAsk(rng, { story: rng() < 0.5 ? `A friend wants Calista's ${it} until ${until}. Calista needs it ${need}.` : `Calista needs her ${it} ${need}. A friend wants it until ${until}.`, prompt: 'Can she lend it this time?', show: `one.${t}`, yes, key: `qtbu lend ${until} ${need}`, explain: yes ? `Yes. It comes back ${until}, before she needs it.` : `No. It comes back ${until}, and that is too late.`, why: yes ? `would mean it is late, but it comes back ${until}, before she needs it.` : `would mean it is on time, but it comes back ${until}, after she needs it.` }); }
+// Who is the producer, and who is the consumer? Four people who each make one thing and buy the others', so nobody is always one of the two.
+export const QTBU_FOLK = { calista: ['Calista', 'she', 'juice', 'makes juice'], farmer: ['the farmer', 'he', 'oranges', 'grows oranges'], baker: ['the baker', 'she', 'bread', 'bakes bread'], barber: ['the barber', 'he', 'a haircut', 'cuts hair'] };
+function qtbuWho(rng) { const [m, b, o] = qtbuSome(rng, Object.keys(QTBU_FOLK), 3); const M = QTBU_FOLK[m]; const B = QTBU_FOLK[b]; const cap = (k) => qtbuCap(QTBU_FOLK[k][0]); const prod = rng() < 0.5; const ans = prod ? m : b; const other = prod ? b : m;
+  return qtbuAsk(rng, { story: rng() < 0.5 ? `${cap(m)} ${M[3]}, and ${B[0]} buys ${M[2] === 'a haircut' ? 'a haircut' : 'some'}.` : `${cap(b)} buys ${M[2]} from ${M[0]}.`, prompt: prod ? 'Who is the producer?' : 'Who is the consumer?', answer: qtbuT(`who.${ans}`), key: `qtbu who ${m} ${b}`, explain: prod ? `${cap(m)} ${M[3]}, so ${M[1]} is the producer.` : `${cap(b)} buys ${M[2]}, so ${B[1]} is the consumer.`,
+    wrong: [[qtbuT(`who.${other}`), cap(other), prod ? `is the one who buys ${M[2]} here.` : `is the one who ${M[3]} here.`], [qtbuT(`who.${o}`), cap(o), 'does not make or buy a thing in this story.']] }); }
+// How many can she make? So many oranges or sheets of paper, and so many for each one.
+const QTBU_MAKES = [[2, 2], [2, 3], [2, 4], [2, 5], [3, 2], [3, 3], [3, 4]];
+function qtbuMake(rng) { const t = pick(rng, ['orange', 'paper']); const [per, k] = pick(rng, QTBU_MAKES); const total = per * k; const one = t === 'orange' ? 'cup' : 'hat'; const [, many] = QTBU_LOTS[t]; const takes = `${one === 'cup' ? 'cups' : 'hats'}`; const short = t === 'orange' ? 'oranges' : 'sheets';
+  return qtbuNumber(rng, k, [[total, `is how many ${short} she has.`], [per, `is how many ${short} one ${one} takes.`], [k + 1, `${takes} would take ${qtbuN((k + 1) * per)} ${short}, and she has ${qtbuN(total)}.`], [k - 1, `${k === 2 ? one : takes} would leave enough ${short} for one more.`]].filter(([n]) => n !== k), { story: `Each ${one === 'cup' ? 'cup' : 'paper hat'} takes ${qtbuN(per)} ${many}, and Calista has ${qtbuN(total)}.`, prompt: t === 'orange' ? 'How many cups of juice can she make?' : 'How many paper hats could she make?', show: `lots.${t}.${total}`, key: `qtbu make ${per} ${k}`, explain: `Count ${qtbuN(per)} for each ${one}, and she can make ${qtbuN(k)}.` }); }
 // -----------------------------------------------------------------------------------------------------------------
 // BIZ9_MODULES: the four lessons of the high school business course (2026-09-30, pass HD).
 // In plain terms: each object is one lesson. `paragraphs` is the lesson text, `keyIdea` the one-sentence takeaway,
@@ -36390,78 +36592,27 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  // ---------------------------------------------------------------------------------------------------------------
-  // Kindergarten to grade 2 business question banks (2026-10-01, pass HH). In plain terms: short spoken questions with
-  // three answers to tap. The saving bank and the making bank each build one sum from small numbers chosen on the spot
-  // (dollars saved over a few weeks, and the cost of a bookmark's parts), so those answers are computed, never typed.
-  // ---------------------------------------------------------------------------------------------------------------
-  'bzk-earn': (rng) => {
-    // Full standard, pass KI: every answer is spoken in the lesson, every explanation gives the reason, and a setup line
-    // (the fifth item) carries the situation a question needs.
-    const Q = [['Money you earn by working is called what?', ['income', 'a gift', 'a toy'], 'income', 'Money you earn by working is income. People pay for work they want done.'],
-      ['How does a baker earn money?', ['baking bread', 'sleeping late', 'playing games'], 'baking bread', 'A baker earns income by baking bread. That is the baker\'s job, and people pay for the bread.'],
-      ['How does a nurse earn income?', ['caring for sick people', 'baking bread', 'driving a bus'], 'caring for sick people', 'A nurse earns income by caring for sick people. That is work people want done.'],
-      ['Why does a job earn income?', ['people pay for work they want done', 'money grows on jobs', 'because it is Monday'], 'people pay for work they want done', 'People pay for work they want done, like bread baked or sick people cared for.'],
-      ['What skill does a baker need?', ['to measure', 'to swim', 'to fly'], 'to measure', 'A baker needs to measure, and to get up early. Too much salt spoils a loaf.'],
-      ['What does a bus driver need to know?', ['the way', 'how to bake', 'how to swim'], 'the way', 'A bus driver has to drive with care and know the way.'],
-      ['How do skills grow?', ['with practice', 'by wishing', 'by sleeping'], 'with practice', 'Skills grow with practice, one at a time.'],
-      ['Grandma gives you money for your birthday. What is it?', ['a gift', 'income', 'a job'], 'a gift', 'It is a gift. You did not work for it, so it is not income.'],
-      ['Why do people work at jobs?', ['to earn money', 'to get a gift', 'to sleep'], 'to earn money', 'People work at jobs to earn money, and that money is income.'],
-      ['What is the pay called?', ['income', 'a gift', 'a want'], 'income', 'The pay is income, because she earned it by working.', 'Nia\'s mom bakes bread at a shop, and the shop pays her.'],
-      ['Income is earned, and a gift is what?', ['given', 'earned', 'lost'], 'given', 'Income is earned by working, and a gift is given, like birthday money from Grandma.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'bzk-wants': (rng) => {
-    const Q = [['Which one is a need?', ['water', 'a kite', 'a game'], 'water', 'Water is a need. We must have it to live and be well.'],
-      ['Is food a need or a want?', ['a need', 'a want', 'a gift'], 'a need', 'Food is a need. We must have food to live.'],
-      ['Is a new toy a need or a want?', ['a want', 'a need', 'a job'], 'a want', 'A new toy is a want. It is nice to have, but we can live without it.'],
-      ['Which one is a want?', ['a kite', 'a home', 'food'], 'a kite', 'A kite is a want. We can live without a kite, and wanting one is fine.'],
-      ['What do families buy first?', ['needs', 'wants', 'games'], 'needs', 'Families buy needs first, because money runs out before wants do. Then they choose some wants.'],
-      ['Why do families buy needs first?', ['money runs out before wants do', 'needs are more fun', 'stores say so'], 'money runs out before wants do', 'Money runs out before wants do, so the needs come first and the wants wait.'],
-      ['Is it okay to want things?', ['yes, everyone wants things', 'no, never', 'only on birthdays'], 'yes, everyone wants things', 'Wanting things is fine. Everyone wants things. The needs just come first.'],
-      ['A haircut is which kind of thing?', ['a service', 'a good', 'a gift'], 'a service', 'A haircut is a service, a thing someone does for you. Food and shoes are goods.'],
-      ['Shoes are which kind of thing?', ['a good', 'a service', 'a job'], 'a good', 'Shoes are a good, a thing you can hold. A haircut is a service.'],
-      ['What pays for needs and wants?', ['income', 'a kite', 'a game'], 'income', 'Families use income to buy goods and services, needs first and then some wants.'],
-      ['What comes first, milk and bread or a treat?', ['milk and bread', 'a treat', 'neither'], 'milk and bread', 'Milk and bread are needs, so they come first. If money is left, the family can choose a treat.', 'A family has money for the week.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'bzk-save': (rng) => {
-    const dollars = (n) => `${n} ${n === 1 ? 'dollar' : 'dollars'}`;
-    if (rng() < 0.5) {
-      const each = pick(rng, [1, 2]); const weeks = randInt(rng, 2, 5); const ans = each * weeks;
-      return { type: 'choice', story: `You save ${each === 1 ? 'one dollar' : 'two dollars'} each week.`, prompt: `How much will you have after ${weeks} weeks?`, choices: shuffle(rng, [ans, ans + each, ans - each].filter((v, i, a) => a.indexOf(v) === i && v > 0).slice(0, 3).map(dollars)), answer: dollars(ans), explain: `${Array.from({ length: weeks }, () => each).join(' + ')} = ${ans} dollars, one week at a time. Saving adds up.`, visual: null, explainVisual: null };
-    }
-    const Q = [['When you get money, what are your two choices?', ['spend it now or save it for later', 'hide it or lose it', 'eat it or wear it'], 'spend it now or save it for later', 'You can spend it now or save it for later. Saving is a choice instead of spending.'],
-      ['What keeps money safe for lots of people?', ['a bank', 'the sidewalk', 'a pocket with a hole'], 'a bank', 'A bank keeps money safe for lots of people. Putting money in is a deposit.'],
-      ['Putting money in the bank is called what?', ['a deposit', 'a withdrawal', 'a gift'], 'a deposit', 'Putting money in is a deposit. Taking it out is a withdrawal.'],
-      ['Taking money out of the bank is called what?', ['a withdrawal', 'a deposit', 'a job'], 'a withdrawal', 'Taking money out is a withdrawal. Putting it in is a deposit.'],
-      ['Giving to help others is called what?', ['charity', 'income', 'a loan'], 'charity', 'Giving to help others is called charity, like giving to a food bank or an animal shelter.'],
-      ['What does a food bank do?', ['gives food to families who need it', 'keeps money safe', 'sells kites'], 'gives food to families who need it', 'A food bank gives food to families who need it. Giving to it is charity.'],
-      ['What does an animal shelter do?', ['cares for animals with no home', 'bakes bread', 'keeps money'], 'cares for animals with no home', 'An animal shelter cares for animals with no home, and gifts of money help it buy their food.'],
-      ['Does saved money add up?', ['yes, a little every week adds up', 'no, it stays the same', 'only in a bank'], 'yes, a little every week adds up', 'Saving adds up. One dollar each week is five dollars after five weeks.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'bzk-make': (rng) => {
-    const dollars = (n) => `${n} ${n === 1 ? 'dollar' : 'dollars'}`;
-    if (rng() < 0.45) {
-      const paper = randInt(rng, 1, 4); const ribbon = randInt(rng, 1, 3); const ans = paper + ribbon;
-      return { type: 'choice', story: `Paper costs ${dollars(paper)}. Ribbon costs ${dollars(ribbon)}.`, prompt: 'What does the bookmark cost to make?', choices: shuffle(rng, [ans, ans + 1, Math.max(paper, ribbon)].filter((v, i, a) => a.indexOf(v) === i).slice(0, 3).map(dollars)), answer: dollars(ans), explain: `Add up the cost of each part. The paper plus the ribbon is ${ans} dollars.`, visual: null, explainVisual: null };
-    }
-    const Q = [['To borrow is to do what?', ['use something and give it back', 'keep something forever', 'buy something'], 'use something and give it back', 'To borrow is to use something that belongs to someone else and give it back.'],
-      ['How do you borrow well?', ['give it back on time', 'keep it forever', 'lose it'], 'give it back on time', 'Give it back on time, and in good shape. Then people keep lending to you.'],
-      ['You lose a friend\'s marker. What do you do?', ['tell your friend and say sorry', 'hide it and say nothing', 'say it was not you'], 'tell your friend and say sorry', 'Tell your friend, say sorry, and help make it right. People lend again to someone who takes care.'],
-      ['Letting someone use your things is to do what?', ['lend', 'spend', 'borrow'], 'lend', 'To lend is to let someone use your things. Think first about what could go well and what could go wrong.'],
-      ['What do you think about before you lend?', ['what could go well and what could go wrong', 'how old your shoes are', 'nothing at all'], 'what could go well and what could go wrong', 'Before you lend, think about what could go well and what could go wrong. A friend may give it back late.'],
-      ['People who make things are called what?', ['producers', 'consumers', 'bankers'], 'producers', 'People who make things are producers. A baker is a producer.'],
-      ['People who buy and use things are called what?', ['consumers', 'producers', 'farmers'], 'consumers', 'People who buy and use things are consumers. You are a consumer when you buy bread.'],
-      ['How do you find what something costs to make?', ['add up the cost of each part', 'guess a big number', 'ask the consumer'], 'add up the cost of each part', 'Add up the cost of each part. Paper plus ribbon is the cost of a bookmark.'],
-      ['Ben makes bookmarks and his neighbors buy them. Who is the producer?', ['Ben', 'the neighbors', 'the ribbon'], 'Ben', 'Ben is the producer, because he makes the bookmarks. The neighbors are the consumers.']];
-    const [prompt, choices, answer, explain, story = null] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Business for kindergarten (pass QT, engineer BU): twenty banks, five a lesson, each worked out beside the lessons (the qtbu block).
+  'bzk-sell-today': (rng) => qtbuToday(rng),
+  'bzk-most-want': (rng) => qtbuWant(rng),
+  'bzk-best-spot': (rng) => qtbuSpot(rng),
+  'bzk-did-earn': (rng) => qtbuEarned(rng),
+  'bzk-coins-earned': (rng) => qtbuEarns(rng),
+  'bzk-must-have': (rng) => qtbuMust(rng),
+  'bzk-cost-to-make': (rng) => qtbuCost(rng),
+  'bzk-what-first': (rng) => qtbuFirst(rng),
+  'bzk-which-price': (rng) => qtbuPrice(rng),
+  'bzk-made-profit': (rng) => qtbuProfit(rng),
+  'bzk-which-jar': (rng) => qtbuJar(rng),
+  'bzk-same-in-each': (rng) => qtbuEach(rng),
+  'bzk-best-day': (rng) => qtbuDay(rng),
+  'bzk-how-share': (rng) => qtbuShare(rng),
+  'bzk-tomorrow': (rng) => qtbuNight(rng),
+  'bzk-can-borrow': (rng) => qtbuBorrow(rng),
+  'bzk-give-back': (rng) => qtbuBack(rng),
+  'bzk-can-lend': (rng) => qtbuLend(rng),
+  'bzk-who-makes': (rng) => qtbuWho(rng),
+  'bzk-how-many-make': (rng) => qtbuMake(rng),
   // ---------------------------------------------------------------------------------------------------------------
   // Business question banks (2026-09-30, pass HD). In plain terms: each bank is a list of quick-check questions for one
   // lesson, [what is asked, the four answers, the right one, one line said after]; `pick` chooses one and `shuffle`
@@ -64818,6 +64969,8 @@ export function describeChoice(choice, q = null) {
   const laidSaid = qq8Said(raw); if (laidSaid) return laidSaid;
   // Kindergarten's light, sky and weather (pass QR): a skylab picture is said as its lesson says it, the ball, dim and gray, or the windsock, full.
   const labSaid = qrs1Said(raw); if (labSaid) return labSaid;
+  // The stand's pictures (pass QT, engineer BU): a thing and its price, a jar, a day, a spot on the street or a worker, said by its name.
+  const stallSaid = qtbuSaid(raw); if (stallSaid) return stallSaid;
   const m = /^dots:(\d+)$/.exec(raw);
   if (m) return `the group with ${m[1]}`;
   // A group of two parts (pass OE, engineer E4), named by both parts' counts and colors, as its picture draws them.

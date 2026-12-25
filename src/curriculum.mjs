@@ -4748,7 +4748,7 @@ export const CURRICULUM = [
     standards: [
       { framework: 'TEKS', code: 'K.2B', text: 'Identify personal hygiene and health habits that help individuals stay healthy such as hand washing and brushing teeth.', moduleIds: ['washing-hands', 'brushing-teeth'] },
       { framework: 'TEKS', code: 'K.2A', text: 'Name people who can provide health care guidance such as parents, family members, other trusted adults, teachers, and health care professionals.', moduleIds: ['health-helpers'] },   // earmark E4 part one (pass KO)
-      { framework: 'TEKS', code: 'K.2C', text: 'Discuss ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization.', moduleIds: ['washing-hands', 'health-helpers'] },   // immunization joined in pass KO
+      { framework: 'TEKS', code: 'K.2C', text: 'Discuss ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization.', moduleIds: ['washing-hands', 'how-germs-travel', 'health-helpers'] },   // immunization joined in pass KO; a cough and a touched thing in pass QS
       { framework: 'TEKS', code: 'K.2D', text: 'Identify head lice and biting insects that may cause illness and their proper removal and care.', moduleIds: ['health-helpers'] },
       { framework: 'TEKS', code: 'K.7B', text: 'Identify habits that help individuals stay healthy such as getting the proper amount of sleep and daily physical activity.', moduleIds: ['sleep-k'] },
       { framework: 'TEKS', code: 'K.6A', text: 'Demonstrate an understanding that the human body is composed mostly of water and explain the importance of drinking water daily.', moduleIds: ['my-plate'] },
@@ -4773,8 +4773,11 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.13A', text: 'Discuss the proper usage of medications.', moduleIds: ['medicines-and-harmful-things'] },
       { framework: 'TEKS', code: 'K.13B', text: 'Discuss the harmful effects of alcohol, tobacco, and drugs on physical health.', moduleIds: ['medicines-and-harmful-things'] },
       { framework: 'TEKS', code: 'K.14', text: 'Identify refusal skills and how to get help from a parent or another trusted adult in unsafe situations involving the use or misuse of alcohol, tobacco, and other drugs.', moduleIds: ['medicines-and-harmful-things'] },
-      { framework: 'CCSS', code: 'NHES 1.2.1', text: 'Identify that healthy behaviors impact personal health.', moduleIds: ['washing-hands', 'brushing-teeth', 'sleep-k', 'health-helpers', 'portions-and-allergies', 'emergencies-and-helmets', 'my-space-and-my-no', 'about-bullying', 'safe-play-and-my-address', 'medicines-and-harmful-things'] },
-      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Demonstrate healthy practices and behaviors to maintain or improve personal health.', moduleIds: ['my-plate'] },
+      { framework: 'CCSS', code: 'NHES 1.2.1', text: 'Identify that healthy behaviors impact personal health.', moduleIds: ['sleep-k', 'health-helpers', 'portions-and-allergies', 'emergencies-and-helmets', 'my-space-and-my-no', 'about-bullying', 'safe-play-and-my-address', 'medicines-and-harmful-things'] },
+      // Pass QS (engineer H1): the 2024 edition's numbers and words (earmark A4); the row above keeps the 2007 edition's until its lessons are read.
+      { framework: 'CCSS', code: 'NHES 1.2.3', text: 'Identify ways to prevent or reduce risks for illnesses and injuries.', moduleIds: ['washing-hands', 'how-germs-travel'] },
+      { framework: 'CCSS', code: 'NHES 1.2.4', text: 'Describe health-promoting behaviors.', moduleIds: ['brushing-teeth'] },
+      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Identify practices and behaviors that support health and well-being of self and others.', moduleIds: ['how-germs-travel', 'my-plate'] },
     ],
   },
   {

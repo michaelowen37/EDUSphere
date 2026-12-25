@@ -10666,25 +10666,25 @@ function K_SCIENCE_MODULES() { return [
       // where the thing stops, changes one thing at a time so a test is fair, and looks at whether a plan did what it was meant to do.
       paragraphs: ['Push a ball gently, and it stops close to you. Push the same ball harder, and it goes farther before it stops. So where a thing stops tells you how hard it was pushed.', 'A push moves a thing away from the hand, and a pull brings it toward the hand. A push from the far side and a pull from the near side can both send a box to the same basket.', 'To find out whether a harder push goes farther, change the push and nothing else. Use the same ball on the same floor each time. That is a fair test. If the push and the floor both change, you cannot tell which one made the difference.', 'A plan can change where a thing goes or how fast it gets there. A block can turn a ball, a tall ramp can speed a truck up, and a big pillow can stop a ball. When a plan does not work, change it and try once more.'],
       keyIdea: 'A harder push sends a thing farther. A test is fair when you change only one thing, and a plan that does not work can be changed and tried again.',
-      example: { kind: 'nature', show: 'stop.ball.1+stop.ball.4', caption: 'The same ball on the same floor. The harder push sent it farther.' },
+      example: { kind: 'world', show: 'stop.ball.1+stop.ball.4', caption: 'The same ball on the same floor. The harder push sent it farther.' },
       script: [
-        { say: 'Tobias has a ball, a toy truck and a box, and he wants to find out about pushes. He starts each one at the red line.', show: { kind: 'nature', show: 'stop.ball.0+stop.truck.0+stop.box.0' } },
-        { say: 'First he gives the ball a gentle push. It stops close to the line.', show: { kind: 'nature', show: 'stop.ball.1' } },
-        { say: 'Now he pushes the same ball harder, and it goes farther before it stops. Where a thing stops tells us how hard it was pushed.', show: { kind: 'nature', show: 'stop.ball.1+stop.ball.4' } },
-        { say: 'Tobias pushed the box three times. Which box got the hardest push? This last one, because it stopped farthest from the line. Which box got the gentlest push? The one in the middle, since it stopped closest.', show: { kind: 'nature', show: 'stop.box.3+stop.box.1+stop.box.5' } },
-        { say: 'Look at the first truck. Which truck got a harder push than this one? The last truck, because it went farther from the line. Which truck got a gentler push than this one? The middle truck did.', show: { kind: 'nature', show: 'stop.truck.3+stop.truck.2+stop.truck.5' } },
-        { say: 'Tobias wants the box in the basket. Which one sends the box to the basket? A push from the far side does, since a push moves a box away from the hand.', show: { kind: 'nature', show: 'goal.box.r+way.box.l' } },
-        { say: 'A pull works too. It brings the box toward the hand, so he pulls from the side where the basket is.', show: { kind: 'nature', show: 'goal.box.r+tug.box.r' } },
-        { say: 'Does a harder push make a thing go farther? Tobias makes a fair test. He changes the push and nothing else, so it is the same ball on the same floor both times.', show: { kind: 'nature', show: 'fair.gbf.hbf' } },
-        { say: 'This test is not fair. He changed the push, and he changed the floor to a rug as well, so he cannot tell which one did it.', show: { kind: 'nature', show: 'fair.gbf.hbr' } },
-        { say: 'Tobias wonders if a rug slows a ball down. Which test is fair now? This one is, because only the floor changes.', show: { kind: 'nature', show: 'fair.hbf.hbr' } },
-        { say: 'Does the ball go farther than the truck? For that test, the thing he pushes changes. The push and the floor stay the same.', show: { kind: 'nature', show: 'fair.hbf.htf' } },
-        { say: 'Tobias has a plan. He sets a block on the floor to turn the ball into the basket. Did his plan work? No, the ball turned, but it missed. Then he moves the block, and the ball goes in.', show: { kind: 'nature', show: 'plan.turn.no+plan.turn.yes' } },
-        { say: 'Next he builds a ramp to send the truck to the flag. The low ramp is too slow, and the truck stops too soon. Does he need to change his plan? Yes. A taller ramp makes the truck go faster, and it gets there.', show: { kind: 'nature', show: 'plan.ramp.no+plan.ramp.yes' } },
-        { say: 'A pillow can stop a ball. The ball rolls right over this small pillow, but the big pillow stops it, and the flowers are safe.', show: { kind: 'nature', show: 'plan.stop.no+plan.stop.yes' } },
-        { say: 'Now Tobias wants the ball to stop in the blue circle. What push should he try next? The ball stopped too soon, so he tries a harder push.', show: { kind: 'nature', show: 'aim.r3.r1' } },
-        { say: 'Here the ball went past the circle, so he tries a gentler push. And here the circle is on the other side of the line, so he tries a push the other way.', show: { kind: 'nature', show: 'aim.r1.r3+aim.l2.r2' } },
-        { say: 'Now you try, with your grown-up. Roll a ball gently on the floor, and then roll it harder. Where does it stop each time? Tell what you changed and what you kept the same.', show: { kind: 'nature', show: 'stop.ball.2+stop.ball.5' } },
+        { say: 'Tobias has a ball, a toy truck and a box, and he wants to find out about pushes. He starts each one at the red line.', show: { kind: 'world', show: 'stop.ball.0+stop.truck.0+stop.box.0' } },
+        { say: 'First he gives the ball a gentle push. It stops close to the line.', show: { kind: 'world', show: 'stop.ball.1' } },
+        { say: 'Now he pushes the same ball harder, and it goes farther before it stops. Where a thing stops tells us how hard it was pushed.', show: { kind: 'world', show: 'stop.ball.1+stop.ball.4' } },
+        { say: 'Tobias pushed the box three times. Which box got the hardest push? This last one, because it stopped farthest from the line. Which box got the gentlest push? The one in the middle, since it stopped closest.', show: { kind: 'world', show: 'stop.box.3+stop.box.1+stop.box.5' } },
+        { say: 'Look at the first truck. Which truck got a harder push than this one? The last truck, because it went farther from the line. Which truck got a gentler push than this one? The middle truck did.', show: { kind: 'world', show: 'stop.truck.3+stop.truck.2+stop.truck.5' } },
+        { say: 'Tobias wants the box in the basket. Which one sends the box to the basket? A push from the far side does, since a push moves a box away from the hand.', show: { kind: 'world', show: 'goal.box.r+way.box.l' } },
+        { say: 'A pull works too. It brings the box toward the hand, so he pulls from the side where the basket is.', show: { kind: 'world', show: 'goal.box.r+tug.box.r' } },
+        { say: 'Does a harder push make a thing go farther? Tobias makes a fair test. He changes the push and nothing else, so it is the same ball on the same floor both times.', show: { kind: 'world', show: 'fair.gbf.hbf' } },
+        { say: 'This test is not fair. He changed the push, and he changed the floor to a rug as well, so he cannot tell which one did it.', show: { kind: 'world', show: 'fair.gbf.hbr' } },
+        { say: 'Tobias wonders if a rug slows a ball down. Which test is fair now? This one is, because only the floor changes.', show: { kind: 'world', show: 'fair.hbf.hbr' } },
+        { say: 'Does the ball go farther than the truck? For that test, the thing he pushes changes. The push and the floor stay the same.', show: { kind: 'world', show: 'fair.hbf.htf' } },
+        { say: 'Tobias has a plan. He sets a block on the floor to turn the ball into the basket. Did his plan work? No, the ball turned, but it missed. Then he moves the block, and the ball goes in.', show: { kind: 'world', show: 'plan.turn.no+plan.turn.yes' } },
+        { say: 'Next he builds a ramp to send the truck to the flag. The low ramp is too slow, and the truck stops too soon. Does he need to change his plan? Yes. A taller ramp makes the truck go faster, and it gets there.', show: { kind: 'world', show: 'plan.ramp.no+plan.ramp.yes' } },
+        { say: 'A pillow can stop a ball. The ball rolls right over this small pillow, but the big pillow stops it, and the flowers are safe.', show: { kind: 'world', show: 'plan.stop.no+plan.stop.yes' } },
+        { say: 'Now Tobias wants the ball to stop in the blue circle. What push should he try next? The ball stopped too soon, so he tries a harder push.', show: { kind: 'world', show: 'aim.r3.r1' } },
+        { say: 'Here the ball went past the circle, so he tries a gentler push. And here the circle is on the other side of the line, so he tries a push the other way.', show: { kind: 'world', show: 'aim.r1.r3+aim.l2.r2' } },
+        { say: 'Now you try, with your grown-up. Roll a ball gently on the floor, and then roll it harder. Where does it stop each time? Tell what you changed and what you kept the same.', show: { kind: 'world', show: 'stop.ball.2+stop.ball.5' } },
       ],
       pictures: [{ serial: 'P357', step: 0, alt: 'A boy kneeling on a wood floor behind a strip of red tape, about to push a red ball, a blue toy truck and a cardboard box beside him' }],
     },
@@ -10702,26 +10702,26 @@ function K_SCIENCE_MODULES() { return [
       // and the spot, ice tells how well it works, and a roof that goes wrong can be mended.
       paragraphs: ['Shade is a spot where something blocks the light of the sun. Less sunlight falls there, so the ground in the shade stays cooler than the ground in the sun.', 'A blanket, cardboard, a thick towel and an umbrella block the light, so they make good shade. Clear wrap, a net and a fence with gaps let light through.', 'The roof has to be in the right spot, between the sun and the thing you want to shade. When the sun is low, a board stands on the side the sun is on. When the sun is high, the board goes overhead.', 'Test a roof with ice. Put the same ice under each roof and wait the same time. The roof with the most ice left kept the most sun out. If a roof blows, leaks light or sinks, find the trouble first and then mend it.'],
       keyIdea: 'Shade is made by something that blocks light, standing between the sun and the spot. Test it, find what went wrong, and mend it.',
-      example: { kind: 'nature', show: 'sunny.l.bear+shady.l.l.bear', caption: 'The sun is low on one side, so the board stands on that side.' },
+      example: { kind: 'world', show: 'sunny.l.bear+shady.l.l.bear', caption: 'The sun is low on one side, so the board stands on that side.' },
       script: [
-        { say: 'Nalani plays outside with her toy bear. The sun is high and hot, so she wants to make some shade for the bear.', show: { kind: 'nature', show: 'sunny.o.bear' } },
-        { say: 'Shade is a spot where something blocks the light of the sun. Less sunlight gets in, so the ground there stays cooler.', show: { kind: 'nature', show: 'roof.blanket' } },
-        { say: 'What makes a good roof? A blanket blocks the light. So does cardboard, and so does a thick towel.', show: { kind: 'nature', show: 'stuff.blanket+stuff.card+stuff.towel' } },
-        { say: 'Which one makes good shade? The umbrella does, because it blocks the light. The clear wrap does not, since light comes right through it.', show: { kind: 'nature', show: 'stuff.umbrella+stuff.wrap' } },
-        { say: 'Which one lets light through? The net does, because it is full of holes. A fence has gaps, and light comes through those too.', show: { kind: 'nature', show: 'stuff.net+stuff.fence' } },
-        { say: 'Even a good roof has to be in the right spot. Look where the sun is. It is low, on one side, so the board stands on that side, between the sun and the bear.', show: { kind: 'nature', show: 'sunny.l.bear+shady.l.l.bear' } },
-        { say: 'Here the sun is low on the other side. Which board makes shade for the ice? The board on the other side does.', show: { kind: 'nature', show: 'sunny.r.ice+shady.r.r.ice' } },
-        { say: 'Now the sun is high above the lunch. A board beside it would not help, so this board goes up over the lunch, like a roof.', show: { kind: 'nature', show: 'sunny.o.lunch+shady.o.o.lunch' } },
-        { say: 'Nalani draws a plan before she builds. Will the bear be in the shade? Yes, because the board is between the sun and the bear.', show: { kind: 'nature', show: 'draw.r.r.bear' } },
-        { say: 'Look at this plan. Will the sun shine on the flower? Yes, it will. The board is on the wrong side, and a plan on paper is easy to change.', show: { kind: 'nature', show: 'draw.l.r.flower' } },
-        { say: 'Which roof is best? Nalani tests them with ice. She puts the same ice under each roof, and she waits.', show: { kind: 'nature', show: 'left.red.big+left.blue.big+left.yellow.big' } },
-        { say: 'Sunlight melts the ice. Which roof made the best shade? The yellow roof, because it has the most ice left. Which roof let the most light through? The blue one, with just a little ice left.', show: { kind: 'nature', show: 'left.red.mid+left.blue.small+left.yellow.big' } },
-        { say: 'Now look at just the red roof. Which roof made better shade than this one? The yellow roof, since it has more ice left at the end. Which roof let more light through than this one? The blue roof.', show: { kind: 'nature', show: 'left.red.mid+left.blue.small+left.yellow.big' } },
-        { say: 'Sometimes a roof goes wrong, and here the wind lifts the blanket. What will help here? Clips will, because they hold the blanket tight on the poles.', show: { kind: 'nature', show: 'prob.wind+fix.clip' } },
-        { say: 'This blanket has a hole, and the sun shines in. A patch covers the hole.', show: { kind: 'nature', show: 'prob.hole+fix.patch' } },
-        { say: 'Here the blanket hangs too low, right on the bear. A tall pole in the middle holds it up.', show: { kind: 'nature', show: 'prob.sag+fix.pole' } },
-        { say: 'Shade does not stay in one spot all day. The shade has moved, and now the sun shines on the bear, so Nalani moves the bear into the shade.', show: { kind: 'nature', show: 'prob.moved+fix.move' } },
-        { say: 'Now you try, with your grown-up. Put a blanket over two chairs in the sun, and wait. Let your grown-up feel the ground first. Then you feel it, in the sun and in the shade. Which is cooler? Never look right at the sun.', show: { kind: 'nature', show: 'roof.blanket' } },
+        { say: 'Nalani plays outside with her toy bear. The sun is high and hot, so she wants to make some shade for the bear.', show: { kind: 'world', show: 'sunny.o.bear' } },
+        { say: 'Shade is a spot where something blocks the light of the sun. Less sunlight gets in, so the ground there stays cooler.', show: { kind: 'world', show: 'roof.blanket' } },
+        { say: 'What makes a good roof? A blanket blocks the light. So does cardboard, and so does a thick towel.', show: { kind: 'world', show: 'stuff.blanket+stuff.card+stuff.towel' } },
+        { say: 'Which one makes good shade? The umbrella does, because it blocks the light. The clear wrap does not, since light comes right through it.', show: { kind: 'world', show: 'stuff.umbrella+stuff.wrap' } },
+        { say: 'Which one lets light through? The net does, because it is full of holes. A fence has gaps, and light comes through those too.', show: { kind: 'world', show: 'stuff.net+stuff.fence' } },
+        { say: 'Even a good roof has to be in the right spot. Look where the sun is. It is low, on one side, so the board stands on that side, between the sun and the bear.', show: { kind: 'world', show: 'sunny.l.bear+shady.l.l.bear' } },
+        { say: 'Here the sun is low on the other side. Which board makes shade for the ice? The board on the other side does.', show: { kind: 'world', show: 'sunny.r.ice+shady.r.r.ice' } },
+        { say: 'Now the sun is high above the lunch. A board beside it would not help, so this board goes up over the lunch, like a roof.', show: { kind: 'world', show: 'sunny.o.lunch+shady.o.o.lunch' } },
+        { say: 'Nalani draws a plan before she builds. Will the bear be in the shade? Yes, because the board is between the sun and the bear.', show: { kind: 'world', show: 'draw.r.r.bear' } },
+        { say: 'Look at this plan. Will the sun shine on the flower? Yes, it will. The board is on the wrong side, and a plan on paper is easy to change.', show: { kind: 'world', show: 'draw.l.r.flower' } },
+        { say: 'Which roof is best? Nalani tests them with ice. She puts the same ice under each roof, and she waits.', show: { kind: 'world', show: 'left.red.big+left.blue.big+left.yellow.big' } },
+        { say: 'Sunlight melts the ice. Which roof made the best shade? The yellow roof, because it has the most ice left. Which roof let the most light through? The blue one, with just a little ice left.', show: { kind: 'world', show: 'left.red.mid+left.blue.small+left.yellow.big' } },
+        { say: 'Now look at just the red roof. Which roof made better shade than this one? The yellow roof, since it has more ice left at the end. Which roof let more light through than this one? The blue roof.', show: { kind: 'world', show: 'left.red.mid+left.blue.small+left.yellow.big' } },
+        { say: 'Sometimes a roof goes wrong, and here the wind lifts the blanket. What will help here? Clips will, because they hold the blanket tight on the poles.', show: { kind: 'world', show: 'prob.wind+fix.clip' } },
+        { say: 'This blanket has a hole, and the sun shines in. A patch covers the hole.', show: { kind: 'world', show: 'prob.hole+fix.patch' } },
+        { say: 'Here the blanket hangs too low, right on the bear. A tall pole in the middle holds it up.', show: { kind: 'world', show: 'prob.sag+fix.pole' } },
+        { say: 'Shade does not stay in one spot all day. The shade has moved, and now the sun shines on the bear, so Nalani moves the bear into the shade.', show: { kind: 'world', show: 'prob.moved+fix.move' } },
+        { say: 'Now you try, with your grown-up. Put a blanket over two chairs in the sun, and wait. Let your grown-up feel the ground first. Then you feel it, in the sun and in the shade. Which is cooler? Never look right at the sun.', show: { kind: 'world', show: 'roof.blanket' } },
       ],
       pictures: [{ serial: 'P358', step: 0, alt: 'A girl in a sunny yard looking at her toy bear on the grass, a folded blanket and four wooden poles beside her' }],
     },
@@ -10739,26 +10739,26 @@ function K_SCIENCE_MODULES() { return [
       // This one names all five needs and matches each living thing to the place that has them.
       paragraphs: ['An animal needs five things from the place it lives: air, water, food, space and shelter. Shelter is a safe, dry spot to rest. Space is room to live and move. Even a whale needs air, and it comes up to the top of the water to breathe.', 'Different places give different things. A duck and a frog find what they need at a pond. An octopus and a whale need the salty ocean, and a squirrel and a bear find food and shelter in a forest.', 'A desert is dry, so it suits a lizard and a cactus. A grassland has miles of grass, so it feeds zebras in Africa and bison in North America.', 'A place is a good home only when nothing is missing. If a bear has air, water, food and space, it still needs shelter.'],
       keyIdea: 'Animals need air, water, food, space and shelter. Each kind lives in a place that has all five.',
-      example: { kind: 'nature', show: 'one.octopus+at.ocean', caption: 'The octopus finds salty water, food and shelter in the ocean.' },
+      example: { kind: 'world', show: 'one.octopus+at.ocean', caption: 'The octopus finds salty water, food and shelter in the ocean.' },
       script: [
-        { say: 'Hakeem has a book about places where animals live. This is a forest, this is a desert, and this is the ocean. What makes a place a good home?', show: { kind: 'nature', show: 'at.forest+at.desert+at.ocean' } },
-        { say: 'A home has to give an animal what it needs. Every animal needs water. The bear drinks, the rabbit drinks, and the bird drinks too.', show: { kind: 'nature', show: 'uses.bear.water+uses.rabbit.water+uses.bird.water' } },
-        { say: 'Every animal needs food. The squirrel eats a nut, the rabbit eats grass, and the bird eats a worm.', show: { kind: 'nature', show: 'uses.squirrel.food+uses.rabbit.food+uses.bird.food' } },
-        { say: 'Shelter is a safe, dry spot to rest. A bear sleeps in a den. A squirrel has a hole in a tree, and a rabbit has a burrow under the ground.', show: { kind: 'nature', show: 'uses.bear.shelter+uses.squirrel.shelter+uses.rabbit.shelter' } },
-        { say: 'Space is room to live and move. Zebras and bison need lots of space to find grass, and a whale needs lots of ocean.', show: { kind: 'nature', show: 'uses.zebra.space+uses.bison.space+uses.whale.space' } },
-        { say: 'Which need does this picture show? Air. A whale and a sea turtle live in the water, but they come up to the top to breathe air.', show: { kind: 'nature', show: 'uses.whale.air+uses.turtle.air' } },
-        { say: 'This is a pond. Which one finds what it needs here? The duck does, and so does the frog, which has to keep its skin wet.', show: { kind: 'nature', show: 'at.pond+one.duck+one.frog' } },
-        { say: 'The ocean is deep and salty. An octopus and a whale find what they need here.', show: { kind: 'nature', show: 'at.ocean+one.octopus+one.whale' } },
-        { say: 'In the forest, a squirrel finds nuts and a hole in a tree. A bear finds berries and a den.', show: { kind: 'nature', show: 'at.forest+one.squirrel+one.bear' } },
-        { say: 'A desert gets very little rain. This lizard likes warm, dry ground. Plants need the right place too, and a cactus can hold water inside.', show: { kind: 'nature', show: 'at.desert+one.lizard+one.cactus' } },
-        { say: 'A grassland has grass to eat and lots of room to run. Zebras live in grasslands in Africa, and bison live in grasslands in North America.', show: { kind: 'nature', show: 'at.grass+one.zebra+one.bison' } },
-        { say: 'Where does the octopus find what it needs? In the ocean, because an octopus needs salty water.', show: { kind: 'nature', show: 'one.octopus+at.ocean' } },
-        { say: 'Can this whale find what it needs at the pond? No, because a pond is much too small for a whale.', show: { kind: 'nature', show: 'one.whale+at.pond' } },
-        { say: 'Is the ocean the wrong place for this zebra? Yes, it is. The ocean has no grass to eat.', show: { kind: 'nature', show: 'one.zebra+at.ocean' } },
-        { say: 'A home needs all five: air, water, food, space and shelter. This bear has a stream for water and berries for food. What does it still need? Shelter, so it needs a den.', show: { kind: 'nature', show: 'thing.stream+thing.berries+thing.den' } },
-        { say: 'This squirrel eats nuts, and the hole in the tree is its shelter.', show: { kind: 'nature', show: 'one.squirrel+thing.nuts+thing.hole' } },
-        { say: 'This rabbit eats grass, and its shelter is a burrow. Now it needs water, and a stream has that.', show: { kind: 'nature', show: 'one.rabbit+thing.greens+thing.burrow' } },
-        { say: 'Now you try, with your grown-up. Look out a window for a bird or a squirrel. What is it doing? See if you can tell where it eats, where it drinks and where it is safe.', show: { kind: 'nature', show: 'uses.bird.food+uses.squirrel.food' } },
+        { say: 'Hakeem has a book about places where animals live. This is a forest, this is a desert, and this is the ocean. What makes a place a good home?', show: { kind: 'world', show: 'at.forest+at.desert+at.ocean' } },
+        { say: 'A home has to give an animal what it needs. Every animal needs water. The bear drinks, the rabbit drinks, and the bird drinks too.', show: { kind: 'world', show: 'uses.bear.water+uses.rabbit.water+uses.bird.water' } },
+        { say: 'Every animal needs food. The squirrel eats a nut, the rabbit eats grass, and the bird eats a worm.', show: { kind: 'world', show: 'uses.squirrel.food+uses.rabbit.food+uses.bird.food' } },
+        { say: 'Shelter is a safe, dry spot to rest. A bear sleeps in a den. A squirrel has a hole in a tree, and a rabbit has a burrow under the ground.', show: { kind: 'world', show: 'uses.bear.shelter+uses.squirrel.shelter+uses.rabbit.shelter' } },
+        { say: 'Space is room to live and move. Zebras and bison need lots of space to find grass, and a whale needs lots of ocean.', show: { kind: 'world', show: 'uses.zebra.space+uses.bison.space+uses.whale.space' } },
+        { say: 'Which need does this picture show? Air. A whale and a sea turtle live in the water, but they come up to the top to breathe air.', show: { kind: 'world', show: 'uses.whale.air+uses.turtle.air' } },
+        { say: 'This is a pond. Which one finds what it needs here? The duck does, and so does the frog, which has to keep its skin wet.', show: { kind: 'world', show: 'at.pond+one.duck+one.frog' } },
+        { say: 'The ocean is deep and salty. An octopus and a whale find what they need here.', show: { kind: 'world', show: 'at.ocean+one.octopus+one.whale' } },
+        { say: 'In the forest, a squirrel finds nuts and a hole in a tree. A bear finds berries and a den.', show: { kind: 'world', show: 'at.forest+one.squirrel+one.bear' } },
+        { say: 'A desert gets very little rain. This lizard likes warm, dry ground. Plants need the right place too, and a cactus can hold water inside.', show: { kind: 'world', show: 'at.desert+one.lizard+one.cactus' } },
+        { say: 'A grassland has grass to eat and lots of room to run. Zebras live in grasslands in Africa, and bison live in grasslands in North America.', show: { kind: 'world', show: 'at.grass+one.zebra+one.bison' } },
+        { say: 'Where does the octopus find what it needs? In the ocean, because an octopus needs salty water.', show: { kind: 'world', show: 'one.octopus+at.ocean' } },
+        { say: 'Can this whale find what it needs at the pond? No, because a pond is much too small for a whale.', show: { kind: 'world', show: 'one.whale+at.pond' } },
+        { say: 'Is the ocean the wrong place for this zebra? Yes, it is. The ocean has no grass to eat.', show: { kind: 'world', show: 'one.zebra+at.ocean' } },
+        { say: 'A home needs all five: air, water, food, space and shelter. This bear has a stream for water and berries for food. What does it still need? Shelter, so it needs a den.', show: { kind: 'world', show: 'thing.stream+thing.berries+thing.den' } },
+        { say: 'This squirrel eats nuts, and the hole in the tree is its shelter.', show: { kind: 'world', show: 'one.squirrel+thing.nuts+thing.hole' } },
+        { say: 'This rabbit eats grass, and its shelter is a burrow. Now it needs water, and a stream has that.', show: { kind: 'world', show: 'one.rabbit+thing.greens+thing.burrow' } },
+        { say: 'Now you try, with your grown-up. Look out a window for a bird or a squirrel. What is it doing? See if you can tell where it eats, where it drinks and where it is safe.', show: { kind: 'world', show: 'uses.bird.food+uses.squirrel.food' } },
       ],
       pictures: [{ serial: 'P359', step: 0, alt: 'A boy lying on a rug with a big picture book open to a painting of a forest beside a stream' }],
     },
@@ -10776,26 +10776,26 @@ function K_SCIENCE_MODULES() { return [
       // people change a place, tells who did it from a clue, and matches a plan to the trouble it mends.
       paragraphs: ['Living things change a place to get what they need. A beaver builds a dam that makes deep, safe water. A bird builds a nest, a spider spins a web to catch food, and the roots of a tree can crack a sidewalk as they reach for water.', 'Weather changes places too. Rain makes a puddle, wind breaks a branch, and snow falls on the ground. A puddle is not alive and does not need anything.', 'A clue can prove who was here. A stump with tooth marks shows a beaver cut the tree, and long, thin toe tracks show a bird walked by.', 'People change places more than any animal does. Some changes hurt a place, so we choose a plan that fits the trouble: trash in the can, walking instead of driving, feet on the path, a new tree, and the hose turned off.'],
       keyIdea: 'Animals, plants and people change a place to get what they need. A clue tells who did it, and people can choose a change that helps.',
-      example: { kind: 'nature', show: 'one.beaver+made.dam', caption: 'A beaver built this dam from sticks and mud.' },
+      example: { kind: 'world', show: 'one.beaver+made.dam', caption: 'A beaver built this dam from sticks and mud.' },
       script: [
-        { say: 'Lucinda is walking by the stream with her uncle. Somebody changed this place with a pile of sticks and mud, and now there is a dam. Who did it?', show: { kind: 'nature', show: 'made.dam' } },
-        { say: 'A beaver did it. A beaver cuts down trees with its teeth and builds a dam from the wood. What does the dam give the beaver? A safe place, because the water behind it gets deep.', show: { kind: 'nature', show: 'one.beaver+made.dam' } },
-        { say: 'A bird built this nest. What does the nest give the bird? A safe place for its eggs, up high in a tree.', show: { kind: 'nature', show: 'one.bird+made.nest' } },
-        { say: 'A spider spun this web, and bugs stick to it. What does the web give the spider? Food, because it eats the bugs.', show: { kind: 'nature', show: 'one.spider+made.web' } },
-        { say: 'This rabbit dug a burrow in the hill, where it can hide and sleep. That is a safe place too.', show: { kind: 'nature', show: 'one.rabbit+made.burrow' } },
-        { say: 'A squirrel hid these nuts in the ground. What do the nuts give the squirrel? Food for the winter. It forgets where some of them are, and then a new tree may grow.', show: { kind: 'nature', show: 'one.squirrel+made.nuts' } },
-        { say: 'Plants change places too. Did a living thing do this? Yes, a tree cracked this sidewalk with its roots as it grew. What do the roots give the tree? Water, which they take in from the soil.', show: { kind: 'nature', show: 'one.tree+made.crack' } },
-        { say: 'People change places more than any animal does. We build a house to be safe, and we plant a garden for food.', show: { kind: 'nature', show: 'one.people+made.house+made.garden' } },
-        { say: 'Did the weather do this? Yes, it did. Rain made the puddle, wind broke the branch, and the snow fell from the clouds.', show: { kind: 'nature', show: 'made.puddle+made.branch+made.snow' } },
-        { say: 'How can we be sure who was here? We look for a clue. Lucinda says a beaver came by, and she has to show it. Which clue shows she is right? This stump, because it has tooth marks all around it.', show: { kind: 'nature', show: 'clue.stump' } },
-        { say: 'These tracks have long, thin toes, so a bird walked by. Somebody bit these nut shells open, and that was a squirrel.', show: { kind: 'nature', show: 'clue.tracks+clue.shells' } },
-        { say: 'Shoe prints mean a person came by. And a web is a clue that a spider was here.', show: { kind: 'nature', show: 'clue.prints+clue.web' } },
-        { say: 'Some changes hurt a place, and people left trash in this pond. Which plan helps this place? Putting the trash in the trash can does, so the ducks and the fish stay safe.', show: { kind: 'nature', show: 'hurt.trash+help.bin' } },
-        { say: 'Smoke from cars makes the air dirty. When we go somewhere close, we can walk, and walking makes no smoke.', show: { kind: 'nature', show: 'hurt.smoke+help.walk' } },
-        { say: 'Somebody stepped on these flowers. What can people do to help here? Stay on the path.', show: { kind: 'nature', show: 'hurt.flowers+help.path' } },
-        { say: 'People cut these trees down for wood, and the birds lost their homes. We can plant new trees.', show: { kind: 'nature', show: 'hurt.trees+help.plant' } },
-        { say: 'This hose was left running, and clean water is going to waste. We turn it off.', show: { kind: 'nature', show: 'hurt.hose+help.off' } },
-        { say: 'Now you try, with your grown-up. Walk outside and find one thing that somebody changed. Who did it, and how do you know? Look closely, and leave every nest and every web right where it is.', show: { kind: 'nature', show: 'made.nest+made.web' } },
+        { say: 'Lucinda is walking by the stream with her uncle. Somebody changed this place with a pile of sticks and mud, and now there is a dam. Who did it?', show: { kind: 'world', show: 'made.dam' } },
+        { say: 'A beaver did it. A beaver cuts down trees with its teeth and builds a dam from the wood. What does the dam give the beaver? A safe place, because the water behind it gets deep.', show: { kind: 'world', show: 'one.beaver+made.dam' } },
+        { say: 'A bird built this nest. What does the nest give the bird? A safe place for its eggs, up high in a tree.', show: { kind: 'world', show: 'one.bird+made.nest' } },
+        { say: 'A spider spun this web, and bugs stick to it. What does the web give the spider? Food, because it eats the bugs.', show: { kind: 'world', show: 'one.spider+made.web' } },
+        { say: 'This rabbit dug a burrow in the hill, where it can hide and sleep. That is a safe place too.', show: { kind: 'world', show: 'one.rabbit+made.burrow' } },
+        { say: 'A squirrel hid these nuts in the ground. What do the nuts give the squirrel? Food for the winter. It forgets where some of them are, and then a new tree may grow.', show: { kind: 'world', show: 'one.squirrel+made.nuts' } },
+        { say: 'Plants change places too. Did a living thing do this? Yes, a tree cracked this sidewalk with its roots as it grew. What do the roots give the tree? Water, which they take in from the soil.', show: { kind: 'world', show: 'one.tree+made.crack' } },
+        { say: 'People change places more than any animal does. We build a house to be safe, and we plant a garden for food.', show: { kind: 'world', show: 'one.people+made.house+made.garden' } },
+        { say: 'Did the weather do this? Yes, it did. Rain made the puddle, wind broke the branch, and the snow fell from the clouds.', show: { kind: 'world', show: 'made.puddle+made.branch+made.snow' } },
+        { say: 'How can we be sure who was here? We look for a clue. Lucinda says a beaver came by, and she has to show it. Which clue shows she is right? This stump, because it has tooth marks all around it.', show: { kind: 'world', show: 'clue.stump' } },
+        { say: 'These tracks have long, thin toes, so a bird walked by. Somebody bit these nut shells open, and that was a squirrel.', show: { kind: 'world', show: 'clue.tracks+clue.shells' } },
+        { say: 'Shoe prints mean a person came by. And a web is a clue that a spider was here.', show: { kind: 'world', show: 'clue.prints+clue.web' } },
+        { say: 'Some changes hurt a place, and people left trash in this pond. Which plan helps this place? Putting the trash in the trash can does, so the ducks and the fish stay safe.', show: { kind: 'world', show: 'hurt.trash+help.bin' } },
+        { say: 'Smoke from cars makes the air dirty. When we go somewhere close, we can walk, and walking makes no smoke.', show: { kind: 'world', show: 'hurt.smoke+help.walk' } },
+        { say: 'Somebody stepped on these flowers. What can people do to help here? Stay on the path.', show: { kind: 'world', show: 'hurt.flowers+help.path' } },
+        { say: 'People cut these trees down for wood, and the birds lost their homes. We can plant new trees.', show: { kind: 'world', show: 'hurt.trees+help.plant' } },
+        { say: 'This hose was left running, and clean water is going to waste. We turn it off.', show: { kind: 'world', show: 'hurt.hose+help.off' } },
+        { say: 'Now you try, with your grown-up. Walk outside and find one thing that somebody changed. Who did it, and how do you know? Look closely, and leave every nest and every web right where it is.', show: { kind: 'world', show: 'made.nest+made.web' } },
       ],
       pictures: [{ serial: 'P360', step: 0, alt: 'A girl and her uncle on a stream bank, looking at a beaver dam of sticks and mud across the water' }],
     },
@@ -10814,26 +10814,26 @@ function K_SCIENCE_MODULES() { return [
       // hear thunder and stay in for thirty minutes after the last of it, a small room low down for a tornado, and never into moving water.
       paragraphs: ['A forecast tells what weather is coming. In this one, one dot is today, two dots are tomorrow, and three dots are the day after tomorrow. A look out the window tells about the weather now, and a chart tells about days that are over.', 'When we know what is coming, we can get ready. Rain boots are for rain, a warm coat is for snow, and lots of water is for a very hot day. Before a strong wind we bring the toys inside, and before a storm we find a flashlight.', 'Thunder means lightning is close enough to hurt someone. Go inside a house or a school, or get in a car or a bus with its windows shut. Leave the pool, the slide, the open field and the tall tree. Stay in until thirty minutes after the last thunder.', 'Each kind of dangerous weather has its own safe thing to do. For a tornado, go to a small room down low, away from windows. Stay back from water that covers a road. Rest in the shade on a very hot day, and stay warm inside in a snowstorm.'],
       keyIdea: 'A forecast tells what is coming so we can get ready. When you hear thunder, go inside, and stay with a grown-up.',
-      example: { kind: 'nature', show: 'cast.sun.storm.rain', caption: 'One dot is today, two dots are tomorrow, and three dots are the day after tomorrow.' },
+      example: { kind: 'world', show: 'cast.sun.storm.rain', caption: 'One dot is today, two dots are tomorrow, and three dots are the day after tomorrow.' },
       script: [
-        { say: 'Benedict and his mom look at the forecast. A forecast tells us what weather is coming, so we can get ready for it.', show: { kind: 'nature', show: 'cast.sun.storm.rain' } },
-        { say: 'Count the dots on the forecast. One dot is today, two dots are tomorrow, and three dots are the day after tomorrow. What is the weather today? Find one dot, and it is a sunny day.', show: { kind: 'nature', show: 'cast.sun.snow.rain+day.sun' } },
-        { say: 'What will the weather be tomorrow? Find two dots on the forecast, and it is a snowy day. What will the weather be the day after tomorrow? Three dots, so that day has rain.', show: { kind: 'nature', show: 'cast.sun.snow.rain+day.snow+day.rain' } },
-        { say: 'Which question can the forecast answer? Will it rain tomorrow? A forecast can tell us that, because it is about days to come.', show: { kind: 'nature', show: 'cast.sun.rain.wind' } },
-        { say: 'Which question can a look out the window answer? Is it raining now? The window shows the weather that is here this very minute.', show: { kind: 'nature', show: 'look.window' } },
-        { say: 'Which question can the chart of past days answer? Did it rain yesterday? That day is over, so we look for it on the chart.', show: { kind: 'nature', show: 'look.chart' } },
-        { say: 'Rain is coming tomorrow, and there will be puddles. What gets them ready? Rain boots do, because they keep feet dry.', show: { kind: 'nature', show: 'day.rain+get.boots' } },
-        { say: 'A strong wind can blow things away. When the forecast says wind, Benedict and his mom bring the toys inside.', show: { kind: 'nature', show: 'day.wind+get.toys' } },
-        { say: 'For a day with snow, we need a warm coat. For a very hot day, we need lots of water.', show: { kind: 'nature', show: 'day.snow+get.coat+get.bottle' } },
-        { say: 'A thunderstorm may turn the lights out, so we find a flashlight before it starts.', show: { kind: 'nature', show: 'day.storm+get.flashlight' } },
-        { say: 'When you hear thunder, lightning is close enough to hurt you, so go inside right away. Is this a safe place? Yes, a house is safe, and so is a school.', show: { kind: 'nature', show: 'safe.house+safe.school' } },
-        { say: 'No house close by? A car or a bus is safe too, with a hard roof and the windows shut.', show: { kind: 'nature', show: 'safe.car+safe.bus' } },
-        { say: 'Lightning can hit a tall tree, so never wait under one. Benedict hears thunder in an open field. Should he leave this place? Yes, because nothing there keeps lightning away.', show: { kind: 'nature', show: 'safe.tree+safe.field' } },
-        { say: 'Get out of a pool, and get off a slide. Go in with a grown-up, and stay in until thirty minutes after the last thunder.', show: { kind: 'nature', show: 'safe.pool+safe.slide' } },
-        { say: 'A tornado is a strong wind that spins. What do they do to stay safe? They go to a small room down low, away from the windows, and a grown-up goes with them.', show: { kind: 'nature', show: 'day.wind+act.low' } },
-        { say: 'Too much rain can cover a road with water. The water moves fast, so we stay back from it, and we never walk in.', show: { kind: 'nature', show: 'day.rain+act.back' } },
-        { say: 'On a very hot day, we rest in the shade and drink water. In a big snowstorm, we stay warm inside.', show: { kind: 'nature', show: 'day.hot+act.shade+act.warm' } },
-        { say: 'Now you try, with your grown-up. Look at a real forecast together. What is coming tomorrow, and what will you get ready?', show: { kind: 'nature', show: 'cast.sun.wind.storm' } },
+        { say: 'Benedict and his mom look at the forecast. A forecast tells us what weather is coming, so we can get ready for it.', show: { kind: 'world', show: 'cast.sun.storm.rain' } },
+        { say: 'Count the dots on the forecast. One dot is today, two dots are tomorrow, and three dots are the day after tomorrow. What is the weather today? Find one dot, and it is a sunny day.', show: { kind: 'world', show: 'cast.sun.snow.rain+day.sun' } },
+        { say: 'What will the weather be tomorrow? Find two dots on the forecast, and it is a snowy day. What will the weather be the day after tomorrow? Three dots, so that day has rain.', show: { kind: 'world', show: 'cast.sun.snow.rain+day.snow+day.rain' } },
+        { say: 'Which question can the forecast answer? Will it rain tomorrow? A forecast can tell us that, because it is about days to come.', show: { kind: 'world', show: 'cast.sun.rain.wind' } },
+        { say: 'Which question can a look out the window answer? Is it raining now? The window shows the weather that is here this very minute.', show: { kind: 'world', show: 'look.window' } },
+        { say: 'Which question can the chart of past days answer? Did it rain yesterday? That day is over, so we look for it on the chart.', show: { kind: 'world', show: 'look.chart' } },
+        { say: 'Rain is coming tomorrow, and there will be puddles. What gets them ready? Rain boots do, because they keep feet dry.', show: { kind: 'world', show: 'day.rain+get.boots' } },
+        { say: 'A strong wind can blow things away. When the forecast says wind, Benedict and his mom bring the toys inside.', show: { kind: 'world', show: 'day.wind+get.toys' } },
+        { say: 'For a day with snow, we need a warm coat. For a very hot day, we need lots of water.', show: { kind: 'world', show: 'day.snow+get.coat+get.bottle' } },
+        { say: 'A thunderstorm may turn the lights out, so we find a flashlight before it starts.', show: { kind: 'world', show: 'day.storm+get.flashlight' } },
+        { say: 'When you hear thunder, lightning is close enough to hurt you, so go inside right away. Is this a safe place? Yes, a house is safe, and so is a school.', show: { kind: 'world', show: 'safe.house+safe.school' } },
+        { say: 'No house close by? A car or a bus is safe too, with a hard roof and the windows shut.', show: { kind: 'world', show: 'safe.car+safe.bus' } },
+        { say: 'Lightning can hit a tall tree, so never wait under one. Benedict hears thunder in an open field. Should he leave this place? Yes, because nothing there keeps lightning away.', show: { kind: 'world', show: 'safe.tree+safe.field' } },
+        { say: 'Get out of a pool, and get off a slide. Go in with a grown-up, and stay in until thirty minutes after the last thunder.', show: { kind: 'world', show: 'safe.pool+safe.slide' } },
+        { say: 'A tornado is a strong wind that spins. What do they do to stay safe? They go to a small room down low, away from the windows, and a grown-up goes with them.', show: { kind: 'world', show: 'day.wind+act.low' } },
+        { say: 'Too much rain can cover a road with water. The water moves fast, so we stay back from it, and we never walk in.', show: { kind: 'world', show: 'day.rain+act.back' } },
+        { say: 'On a very hot day, we rest in the shade and drink water. In a big snowstorm, we stay warm inside.', show: { kind: 'world', show: 'day.hot+act.shade+act.warm' } },
+        { say: 'Now you try, with your grown-up. Look at a real forecast together. What is coming tomorrow, and what will you get ready?', show: { kind: 'world', show: 'cast.sun.wind.storm' } },
       ],
       pictures: [{ serial: 'P361', step: 0, alt: 'A boy and his mom at a kitchen table, looking at a weather forecast of three small pictures on a tablet' }],
     },
@@ -60970,8 +60970,8 @@ export const DRAWN_WORDS = { word: ['cat'], 'sign~stop': ['STOP'], 'milk~carton'
 // Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 // ---- Five new science lessons (pass QR, engineer S4): Test a push, Make some shade, The right place to live, Who changed this place? and
 // Get ready for the weather. In plain terms: each teaches a kindergarten standard no lesson taught. Every picture they show is a token of
-// one kind, nature, read here (qrs4Read) and drawn by QRS4Nature in src/ui.jsx: stop.ball.4 is the ball that stopped at the fourth mark,
-// at.pond a pond, cast.sun.rain.wind a forecast of three days. A lesson line may set two or three side by side (nature:at.pond+one.duck).
+// one kind, world, read here (qrs4Read) and drawn by QRS4World in src/ui.jsx: stop.ball.4 is the ball that stopped at the fourth mark,
+// at.pond a pond, cast.sun.rain.wind a forecast of three days. A lesson line may set two or three side by side (world:at.pond+one.duck).
 // Every answer and every reason after a wrong tap is worked out from the tables below, never written for one question.
 const QRS4_LISTS = {
   one: { duck: 'the duck', frog: 'the frog', squirrel: 'the squirrel', bear: 'the bear', lizard: 'the lizard', cactus: 'the cactus', octopus: 'the octopus', whale: 'the whale', zebra: 'the zebra', bison: 'the bison', rabbit: 'the rabbit', bird: 'the bird', beaver: 'the beaver', spider: 'the spider', tree: 'the tree', people: 'people' },
@@ -61015,7 +61015,7 @@ export const qrs4Read = (tok) => { const p = String(tok).split('.'); const [kind
   if (kind === 'cast') return p.length === 4 && p.slice(1).every((d) => qrs4Has(QRS4_LISTS.day, d)) ? { kind, days: p.slice(1) } : null;
   return null; };
 // A choice or a picture's token when every box of it is one the screen draws, one to three boxes, or null.
-export const qrs4Of = (c) => { const m = /^nature:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qrs4Read) ? m[1] : null; };
+export const qrs4Of = (c) => { const m = /^world:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qrs4Read) ? m[1] : null; };
 // One box said as the lessons say it (describeChoice, and a screen reader).
 export const qrs4Name = (tok) => { const f = qrs4Read(tok); if (!f) return null; if (qrs4Has(QRS4_LISTS, f.kind)) return QRS4_LISTS[f.kind][f.t];
   const tried = (x) => `a ${x.push === 'hard' ? 'hard' : 'gentle'} push on the ${x.thing}, on the ${x.on}`;
@@ -61040,15 +61040,15 @@ const QRS4_HEARD = { 'uses.zebra.space': ['zebra', 'space'], 'uses.whale.space':
   'safe.tree': ['tree'], 'safe.pool': ['pool'], 'safe.field': ['field'], 'act.low': ['low'], 'act.back': ['water', 'back'], 'act.shade': ['shade'], 'act.warm': ['warm', 'inside'], 'stuff.wrap': ['wrap'], 'roof.blanket': ['shade'], 'prob.wind': ['wind', 'blanket'], 'prob.hole': ['hole'], 'prob.sag': ['low'], 'prob.moved': ['shade', 'moved'], 'fix.clip': ['clips?'], 'fix.pole': ['pole'], 'fix.move': ['moves?', 'bear'] };
 export const qrs4Heard = (tok) => { const f = qrs4Read(tok); if (qrs4Has(QRS4_HEARD, tok)) return QRS4_HEARD[tok]; if (qrs4Has(QRS4_LISTS, f.kind)) return [QRS4_LISTS[f.kind][f.t].replace(/^the /, '')];
   return { stop: [f.thing], way: ['push', f.thing], tug: ['pull', f.thing], goal: ['basket', f.thing], fair: ['test|changes?'], plan: [f.build === 'turn' ? 'block' : f.build === 'ramp' ? 'ramp' : 'pillow'], aim: ['ball', 'circle'], sunny: ['sun', f.thing], board: ['board'], shady: ['board', f.thing], draw: ['plan'], left: ['roof', 'ice'], cast: ['forecast'] }[f.kind]; };
-export const qrs4Tokens = (v) => { const s = v && typeof v.show === 'string' ? qrs4Of(`nature:${v.show}`) : null; return s ? s.split('+') : []; };
+export const qrs4Tokens = (v) => { const s = v && typeof v.show === 'string' ? qrs4Of(`world:${v.show}`) : null; return s ? s.split('+') : []; };
 
 // What the banks share: a token as a choice, a list picked by weight, some of a list, and one question made from its parts, its wrong
 // choices each with the name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
-const qrs4T = (t) => `nature:${t}`; const qrs4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qrs4The = (tok) => qrs4Cap(qrs4Name(tok));
+const qrs4T = (t) => `world:${t}`; const qrs4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qrs4The = (tok) => qrs4Cap(qrs4Name(tok));
 const qrs4Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
 const qrs4Weighed = (rng, rows, w) => { const tot = rows.reduce((s, r) => s + w(r), 0); let x = rng() * tot; for (const r of rows) { x -= w(r); if (x < 0) return r; } return rows[rows.length - 1]; };
 const qrs4Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], ...o.across,
-  explain: o.explain, visual: o.show ? { kind: 'nature', show: o.show } : null, explainVisual: null,
+  explain: o.explain, visual: o.show ? { kind: 'world', show: o.show } : null, explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 
 // Test a push. Which one got the hardest push, the gentlest, or a harder or gentler push than this one? One thing pushed on one floor, so
@@ -61297,8 +61297,8 @@ export function describeChoice(choice, q = null) {
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
-  // The nature pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
-  const natureSaid = qrs4Said(raw); if (natureSaid) return natureSaid;
+  // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.
+  const worldSaid = qrs4Said(raw); if (worldSaid) return worldSaid;
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;

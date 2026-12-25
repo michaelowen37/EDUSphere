@@ -16514,6 +16514,8 @@ export const COLOR_PAGES = {
   'a-true-book': ['D522', 'A big open book on a table with a drawing of an owl on one page and a sunflower on the other, a pair of round glasses and a cup of pencils beside it, drawn as an outline to color'],
   'why-they-wrote-it': ['D523', 'A girl and a grandpa planting a little tree in a park, a squirrel watching from a stump beside them, a watering can on the grass, drawn as an outline to color'],
   'put-it-together': ['D528', 'Two children on a rug, one turning the pages of a big picture book about a frog and one holding a tablet with a frog on it, a real frog in a tank on the shelf behind them, drawn as an outline to color'],
+  'teach-the-steps': ['D536', 'A big shaggy dog in a round tub full of bubbles in a back yard, a bucket, a towel on a chair and a fence with flowers behind, drawn as an outline to color'],
+  'find-out-and-show': ['D537', 'A pond with a duck and three ducklings on it, a frog on a lily pad, tall cattails, and a picnic blanket on the grass with an open sketch pad and two crayons, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

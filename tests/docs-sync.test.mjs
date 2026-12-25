@@ -3191,5 +3191,37 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ok(`docs/RULES-AUDIT-HISTORY.md keeps pass QQ's two blocks: the ${rowsOf(hist, BLOCKS[0]).length} rows corrected under Q85, which the Q85 row names, and INDEPENDENT-CHECKS' count of early questions, each as pass PP left it, found once and in file order, changed and carrying its note once; the pass's ${NEW_ROWS.length} new rows, each once; and CLAUDE.md's two lines on models as they stood until pass PP, word for word in docs/CLAUDE-HISTORY.md and no longer in CLAUDE.md (${PLANTS.length} plants caught)`,
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) }));
 })(); }
+// Pass QR's records (fixer FL): the two rows of RULES-AUDIT on the grown-up's card that kindergarten's Letters lessons made stale were corrected
+// under Mikey's answer to Q85, and INDEPENDENT-CHECKS' line on the same card with them. Each keeps the words pass QQ left in
+// docs/RULES-AUDIT-HISTORY.md's pass QR blocks, carries a note saying which block, and the Q85 row names them. One judge reads the live files and
+// the plants, as pass QQ's does.
+{ await (async () => {
+  const { createHash } = await import('node:crypto'); const readAt = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const hist = readAt('docs/RULES-AUDIT-HISTORY.md'); const audit = readAt('docs/RULES-AUDIT.md'); const icNow = readAt('docs/INDEPENDENT-CHECKS.md');
+  const BLOCKS = [
+    { name: 'RULES-AUDIT rows as pass QQ left them, before pass QR corrected them under Q85, word for word', digest: '59393ab4', tag: 'Q85', file: 'audit', note: "Corrected in place in pass QR, under Mikey's answer to Q85, its pass QQ words in docs/RULES-AUDIT-HISTORY.md's pass QR block for Q85." },
+    { name: 'INDEPENDENT-CHECKS lines as pass QQ left them, before pass QR corrected them, word for word', digest: 'cd2cc370', tag: 'checks', file: 'ic', note: "Corrected in place in pass QR, its pass QQ words in docs/RULES-AUDIT-HISTORY.md's pass QR block for INDEPENDENT-CHECKS." },
+  ];
+  const NAMED = "Corrected in pass QR, under Mikey's answer to Q85, each saying so, their pass QQ words in docs/RULES-AUDIT-HISTORY.md's pass QR block for Q85:";
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8); const count = (t, s) => t.split(s).length - 1;
+  const rowsOf = (h, b) => inside(h, b.name).split('\n').filter(Boolean);
+  const judge = (a, h, ic) => { const faults = [];
+    for (const b of BLOCKS) { const live = b.file === 'audit' ? a : ic; const lines = live.split('\n'); let last = -1;
+      if (dig(inside(h, b.name)) !== b.digest) faults.push(`digest ${b.tag}`); if (count(live, b.note) !== rowsOf(h, b).length) faults.push(`notes ${b.tag}`);
+      for (const r of rowsOf(h, b)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+        if (at.length !== 1) { faults.push(`${b.tag} found ${at.length}: ${r.slice(0, 40)}`); continue; }
+        if (at[0] < last) faults.push(`${b.tag} out of order: ${r.slice(0, 40)}`); last = at[0];
+        if (lines[at[0]] === r) faults.push(`unchanged ${b.tag}`); if (count(lines[at[0]], b.note) !== 1) faults.push(`note ${b.tag}: ${r.slice(0, 40)}`); } }
+    if (!a.includes(NAMED)) faults.push('named'); return faults; };
+  const live = judge(audit, hist, icNow);
+  const flip = (name) => { const b = inside(hist, name); return hist.replace(b, () => b.slice(0, 80) + (b[80] === 'x' ? 'y' : 'x') + b.slice(81)); };
+  const back = (b, now) => { const r = rowsOf(hist, b)[0] || '\u0000'; return now.split('\n').map((l) => (l.startsWith(r.slice(0, 60)) ? r : l)).join('\n'); };
+  const on = (b, change) => (b.file === 'audit' ? [change(audit), hist, icNow] : [audit, hist, change(icNow)]);
+  const PLANTS = [...BLOCKS.map((b) => [`digest ${b.tag}`, audit, flip(b.name), icNow]), ...BLOCKS.map((b) => [`unchanged ${b.tag}`, ...on(b, (now) => back(b, now))]), ...BLOCKS.map((b) => [`note ${b.tag}`, ...on(b, (now) => now.replace(` ${b.note}`, ''))]), ['named', audit.replace(NAMED, ''), hist, icNow]];
+  const plants = PLANTS.map(([want, ...files]) => { const f = judge(...files); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok(`docs/RULES-AUDIT-HISTORY.md keeps pass QR's two blocks: the ${rowsOf(hist, BLOCKS[0]).length} rows corrected under Q85, which the Q85 row names, and INDEPENDENT-CHECKS' line on the grown-up's card, each as pass QQ left it, found once and in file order, changed and carrying its note once (${PLANTS.length} plants caught)`,
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) }));
+})(); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

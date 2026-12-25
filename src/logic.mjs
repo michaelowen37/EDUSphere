@@ -23795,25 +23795,37 @@ function TECHK_MODULES() { return [
     tagline: 'Inputs tell, outputs show',
     requires: [],
     lesson: {
-      paragraphs: ['A computer only does what it is told, and it learns what you want through its inputs. A keyboard, a mouse, a touch screen and a microphone are inputs, the parts you use to tell it things.', 'It shows you things on a screen and plays sounds with a speaker. Those parts are called outputs.', 'You tell, and it shows. Press a key, and a letter appears on the screen. Tap a picture on a touch screen, and a song plays from the speaker. A touch screen does both jobs. When you tap it, it is an input, because you tell with it. When it shows you a picture, it is an output. A speaker is an output, because it shows you, with sound.', 'A computer only does what it is told. The telling parts are inputs. The showing parts are outputs.'],
-      // Full standard (pass KC): a spoken script of its own (it read its paragraphs, each over the same picture). A computer
-      // learns what you want through its inputs, a microphone among them, since most tablets can hear and see.
+      // Rebuilt in pass QS (engineer T1): one question tells every part of a computer apart, does something go in, or does something come out?
+      // It works on a touch screen too, which does both, and it finds the part to check when something is wrong. Hardware and software are said.
+      pictures: [{ serial: 'P377', alt: 'A girl at a low table tapping a tablet with one finger, a computer mouse and a small printer beside it', step: 8 }],
+      paragraphs: ['A computer does what you tell it. To tell it, something has to go in. A keyboard takes in the letters you press, a mouse takes in your clicks, a microphone takes in your voice and a camera takes in a picture. Each of those parts is an input.', 'Then the computer gives something back, and something comes out. A screen shows pictures and words, a speaker plays music out loud, headphones play it just for you, and a printer puts pictures on paper. Each of those parts is an output.', 'A touch screen does both jobs. When you tap it, it is an input. When it shows you a picture, it is an output.', 'The parts you can touch are called hardware. The apps and games that run on a computer are called software, and you cannot hold them in your hand.'],
       script: [
-        { say: 'A computer only does what you tell it. The parts you use to tell it things are called inputs.', show: { kind: 'letters', text: 'input' } },
-        { say: 'A keyboard, a mouse and a touch screen are inputs. A microphone is an input too, because it hears what you say.', show: null },
-        { say: 'The parts that show you things are called outputs. A screen shows pictures, and a speaker plays sounds.', show: { kind: 'letters', text: 'output' } },
-        { say: 'Tap a picture on the screen, and a song plays from the speaker. You tell, and it shows.', show: { kind: 'flow', steps: ['tap the screen', 'the computer works', 'a song plays'] } },
-        { say: 'A touch screen does both jobs. When you tap it, it is an input. When it shows you a picture, it is an output.', show: null },
-        { say: 'So inputs tell the computer, and outputs show you.', show: null },
+        { say: 'Beatriz has a laptop, and her family has a tablet. Both of them are computers. A computer does not know what you want until you tell it.', show: { kind: 'coder', show: 'comp.laptop+comp.tablet' } },
+        { say: 'To tell a computer something, something has to go in. When Beatriz presses a letter on the keyboard, the letter goes in. When she clicks the mouse, the click goes in.', show: { kind: 'coder', show: 'part.keyboard+part.mouse' } },
+        { say: 'A microphone takes in her voice, and a camera takes in a picture. A part that takes something in is called an input.', show: { kind: 'coder', show: 'part.mic+part.camera' } },
+        { say: 'Then the computer gives something back. A screen shows pictures and words, and a printer puts pictures on paper. A part that gives something back is called an output.', show: { kind: 'coder', show: 'part.screen+part.printer' } },
+        { say: 'Sound can come out too. A speaker plays music out loud, so the whole room hears it. Headphones play music just for you.', show: { kind: 'coder', show: 'part.speaker+part.phones' } },
+        { say: 'Is a mouse an input or an output? An input, because when she clicks it, the click goes in to the computer. Is a speaker an input or an output? An output. The music comes out.', show: { kind: 'coder', show: 'part.mouse+part.speaker' } },
+        { say: 'Which one is an output? The printer is, since the paper comes out. The microphone and the camera both take something in.', show: { kind: 'coder', show: 'part.mic+part.printer+part.camera' } },
+        { say: 'Which one is an input? The keyboard, because the letters go in when you type on it. Which one shows you pictures and words? The screen does that job.', show: { kind: 'coder', show: 'part.keyboard+part.screen' } },
+        { say: 'A touch screen does both jobs. Beatriz taps it to pick a song. Right now, is the touch screen an input or an output? An input, because her tap goes in.', show: { kind: 'coder', show: 'part.touch+act.tap' } },
+        { say: 'Now the touch screen shows her a cat, and she only looks at it. That makes it an output, because the picture comes out to her.', show: { kind: 'coder', show: 'act.show' } },
+        { say: 'Follow one tap all the way. Beatriz taps the screen, and the tap goes in. The tablet does its work. Then a song comes out of the speaker.', show: { kind: 'coder', show: 'act.tap+comp.tablet+part.speaker' } },
+        { say: 'Uh-oh! The movie is on, and nobody hears a thing. Which part should she check? The speaker, because that is where the sound comes out.', show: { kind: 'coder', show: 'part.speaker' } },
+        { say: 'Now Beatriz talks, and the computer hears nothing. This time she checks the microphone, since her voice goes in there.', show: { kind: 'coder', show: 'part.mic' } },
+        { say: 'Is this hardware? Yes. You can reach out and touch the mouse, and the parts you can touch are called hardware.', show: { kind: 'coder', show: 'part.mouse' } },
+        { say: 'The apps and games that run on a computer are called software. Here are a game, a painting app and a song app.', show: { kind: 'coder', show: 'app.game+app.paint+app.song' } },
+        { say: 'Is this software? Yes. The painting app runs on a computer, and you cannot hold it in your hand.', show: { kind: 'coder', show: 'app.paint' } },
+        { say: 'Now you try, with your grown-up. Look closely at a tablet, a laptop or a phone. Can you find one place where something goes in, and one place where something comes out?', show: { kind: 'coder', show: 'comp.tablet+comp.laptop' } },
       ],
-      keyIdea: 'Inputs tell a computer. Outputs show you.',
-      example: { kind: 'flow', steps: ['tap the screen', 'the computer works', 'a song plays'], caption: 'You tap, the computer follows its steps, and the speaker plays the song.',
-        another: ['A computer is like a helper who only knows what you tell it. Its inputs are its ears and eyes, the keyboard, the mouse, the touch screen and the microphone. Its outputs are its voice and its hands, the screen and the speaker.',
-          { text: 'A toaster works the same way. The lever you push down is the input. The toast that pops up is the output.', visual: { kind: 'flow', steps: ['push the lever', 'the toaster heats', 'toast pops up'] } },
-          'For any part, ask whether you use it to tell or whether it shows you. Tell is an input, and show is an output.'] },
+      keyIdea: 'An input takes something in. An output gives something back. A touch screen does both.',
+      example: { kind: 'coder', show: 'act.tap+part.speaker', caption: 'The tap goes in, and the song comes out.',
+        another: ['A computer is like a helper who only knows what you tell it. The keyboard, the mouse, the microphone and the camera take things in. The screen, the speaker, the headphones and the printer give things back.',
+          { text: 'A touch screen can do both jobs. The tap goes in, and the picture comes out.', visual: { kind: 'coder', show: 'act.tap+act.show' } },
+          'For any part, ask one question. Does something go in, or does something come out?'] },
     },
-    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(8)(B) (identify basic computer hardware, including a variety of input and output devices, and software using accurate terminology) and CSTA K-12 CS Standards 1A-CS-02.'],
-    generators: ['tk-tell', 'tk-tell', 'tk-tell', 'tk-tell', 'tk-tell'],
+    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(8)(B) (identify basic computer hardware, including a variety of input and output devices, and software using accurate terminology) and CSTA K-12 CS Standards 1A-CS-02 in part (use appropriate terminology in identifying and describing the function of common physical components of computing systems (hardware); this lesson teaches the names of eight parts and what each one does, and leaves out the child describing them in words of their own).'],
+    generators: ['tk-part-kind', 'tk-part-which', 'tk-part-touch', 'tk-part-check', 'tk-part-ware'],
   },
   {
     id: 'first-next-then-last',
@@ -23822,23 +23834,38 @@ function TECHK_MODULES() { return [
     tagline: 'Steps in order',
     requires: ['tell-and-show'],
     lesson: {
-      paragraphs: ['A list of steps in order is called an algorithm. That is a big word for a small idea, first, next, then, last.', 'To make a jam sandwich, first get the bread, next spread the jam, then close the sandwich, last take a bite.', 'Mix up the order and it goes wrong. Bite first, and there is no sandwich yet. Spread the jam last, and it lands on top of your bite.', 'A big job breaks into small steps. Getting dressed is one big job, so put on socks first, then shoes. Shoes first, and the socks will not go on.', 'First, next, then, last. A computer follows its steps the same way, one at a time, in order, and it never skips one.'],
-      // Full standard (pass KC): a spoken script of its own, the sandwich steps shown without colons.
+      // Rebuilt in pass QS (engineer T1): a step has its place because of what it needs, so a child can work an order out instead of learning it
+      // by heart, and can tell which steps may trade places. The child also makes the sequence, with a picture that does not belong left out.
+      pictures: [{ serial: 'P378', alt: 'A boy at a kitchen table spreading jam on a slice of bread, a second slice waiting beside it and his grandma right beside him', step: 1 }],
+      paragraphs: ['A big job is made of small steps. To make a jam sandwich, first get the bread, next spread the jam, then close the sandwich, and last take a bite.', 'Steps in order are called an algorithm. Each step has its place because of what it needs. The jam needs bread under it, and a bite needs a sandwich, so the steps cannot trade places.', 'Some steps can trade places. A hat and a sock can go on in any order, because they go on different parts of you. A sock and a shoe cannot, because the sock goes on under the shoe.', 'A computer follows an algorithm one step at a time, in order, and it never guesses a step that is missing. When a job comes out wrong, find the step that is out of place and fix it. That is called debugging.'],
       script: [
-        { say: 'Steps in order have a name. They are called an algorithm, a big word for a small idea, first, next, then, last.', show: { kind: 'flow', steps: ['first', 'next', 'then', 'last'] } },
-        { say: 'To make a jam sandwich, first get the bread, next spread the jam, then close the sandwich, and last take a bite.', show: { kind: 'flow', steps: ['get the bread', 'spread the jam', 'close it', 'take a bite'] } },
-        { say: 'Mix up the order and it goes wrong. Take a bite first, and there is no sandwich yet.', show: null },
-        { say: 'A big job breaks into small steps. To get dressed, put your socks on first, then your shoes.', show: { kind: 'flow', steps: ['socks', 'shoes'] } },
-        { say: 'A computer follows its steps the same way, one at a time, in order, and it never skips one.', show: null },
+        { say: 'Corwin wants a jam sandwich, and that is a big job. He breaks it into small steps, so he can do one step at a time.', show: { kind: 'coder', show: 'step.shut' } },
+        { say: 'First, he gets the bread. Next, he spreads the jam. Then, he closes the sandwich, and last of all he takes a bite. Those are the steps in order.', show: { kind: 'coder', show: 'steps.bread.jam.shut.bite' } },
+        { say: 'Steps in order have a name of their own, and it is a big word. They are called an algorithm. Can you say it with me? Algorithm!', show: { kind: 'coder', show: 'steps.bread.jam.shut.bite' } },
+        { say: 'How does he know which step goes where? He looks at what each step needs. The jam needs bread under it, and a bite needs a sandwich.', show: { kind: 'coder', show: 'step.bread+step.jam' } },
+        { say: 'Look at the bread in the first picture. What comes right after this step? Spreading the jam does. A bite comes later, because he has to close the sandwich first.', show: { kind: 'coder', show: 'step.bread+step.jam+step.shut+step.bite' } },
+        { say: 'Mailing a card has steps too. Corwin draws the card, and he puts it in the envelope. Then he closes the envelope and drops it in the mailbox. The row shows all four.', show: { kind: 'coder', show: 'steps.draw.tuck.seal.mail' } },
+        { say: 'What comes right before this step, closing the envelope? Putting the card in, because it only goes in while the envelope is open.', show: { kind: 'coder', show: 'step.tuck+step.seal' } },
+        { say: 'Which row is in the right order? The top row. The bottom row has a mix-up, because it closes the envelope before the card is in. Finding a mix-up and fixing it is called debugging.', show: { kind: 'coder', show: 'steps.draw.tuck.seal+steps.draw.seal.tuck' } },
+        { say: 'Which row is an algorithm for a snowman? This one is. The big ball is on the bottom, the middle ball sits on it, and the head goes on top. The hat is last, since it needs a head to sit on.', show: { kind: 'coder', show: 'steps.base.belly.head.cap' } },
+        { say: 'Corwin paints a picture. He opens the paint, he dips the brush, and he paints. When the picture is done, he hangs it up. That is a row of four steps.', show: { kind: 'coder', show: 'steps.open.dip.paint.hang' } },
+        { say: 'One step is missing. Which step goes in the gap? Dipping the brush, because the brush needs paint on it before it can paint.', show: { kind: 'coder', show: 'steps.open.gap.paint.hang+step.dip' } },
+        { say: 'You can make the steps yourself. For a snowman, the big ball comes first, the middle ball comes next, and the head comes last. One picture does not belong in those steps, and that is the jam.', show: { kind: 'coder', show: 'steps.base.belly.head+step.jam' } },
+        { say: 'Some steps can trade places. Can these two trade places, the hat and the sock? Yes. They go on different parts of Corwin, so he can start with either one.', show: { kind: 'coder', show: 'wear.hat+wear.sock' } },
+        { say: 'Does the order matter for these two, the sock and the shoe? Yes. The sock goes on under the shoe. The shirt goes on under the coat, so that order matters too.', show: { kind: 'coder', show: 'wear.sock+wear.shoe+wear.shirt+wear.coat' } },
+        { say: 'The tablecloth goes down first, because everything sits on top of it. After that, the plate, the cup and the spoon can go down in any order.', show: { kind: 'coder', show: 'set.cloth+set.plate+set.cup+set.spoon' } },
+        { say: 'Other steps can trade too. Get the paper or the jam jar whenever you like. Put on the stamp before or after you close the envelope, and give a snowman its arms before or after its hat.', show: { kind: 'coder', show: 'step.paper+step.jar+step.stamp+step.arms' } },
+        { say: 'A computer follows an algorithm the same way. This laptop does one step at a time, in order, and it never guesses a step that is missing.', show: { kind: 'coder', show: 'comp.laptop' } },
+        { say: 'Now you try, with your grown-up. Go and get your toothbrush, and tell the steps for brushing your teeth. What comes first, next, then and last? Could any two trade places?', show: { kind: 'coder', show: 'thing.brush' } },
       ],
-      keyIdea: 'Steps in order, first, next, then, last, are called an algorithm.',
-      example: { kind: 'flow', steps: ['get the bread', 'spread the jam', 'close it', 'take a bite'], caption: 'Four steps in order make a sandwich. The same steps out of order make a mess.',
-        another: ['An algorithm is a recipe. A recipe tells you what to do and in what order, and a cook who skips a step gets a different dinner.',
-          { text: 'Getting dressed is an algorithm too, socks and then shoes. Try it the other way and the shoes are already on when the socks arrive.', visual: { kind: 'flow', steps: ['socks', 'shoes', 'coat', 'out the door'] } },
-          'When a job feels big, break it into small steps and do the first one. A sandwich is four small steps.'] },
+      keyIdea: 'An algorithm is steps in order. Each step has its place because of what it needs.',
+      example: { kind: 'coder', show: 'steps.bread.jam.shut.bite', caption: 'First the bread, next the jam, then close it, last a bite.',
+        another: ['An algorithm is like a recipe. A recipe tells you what to do and in what order, and a cook who skips a step gets a different dinner.',
+          { text: 'A sock and a shoe have one order. A hat can go on before them or after them.', visual: { kind: 'coder', show: 'wear.sock+wear.shoe+wear.hat' } },
+          'When a job feels big, break it into small steps and do the first one. Then ask what the next step needs.'] },
     },
-    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(1)(A) (identify a problem or task such as making a sandwich and break it down (decompose) into smaller pieces) and 126.1(c)(1)(C) (identify algorithms (step-by-step instructions) using a sequential process such as first, next, then, and last), and CSTA K-12 CS Standards 1A-AP-08 and 1A-AP-11.'],
-    generators: ['tk-order', 'tk-order', 'tk-order', 'tk-order', 'tk-order'],
+    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(1)(A) (identify a problem or task such as making a sandwich and break it down (decompose) into smaller pieces) and 126.1(c)(1)(C) (identify algorithms (step-by-step instructions) using a sequential process such as first, next, then, and last), and CSTA K-12 CS Standards 1A-AP-08 in part (model daily processes by creating and following algorithms (sets of step-by-step instructions) to complete tasks; this lesson teaches putting the steps of a daily job in order, and leaves out following them to do the job) and 1A-AP-11 in part (decompose (break down) the steps needed to solve a problem into a precise sequence of instructions; this lesson teaches choosing and ordering the steps of a job from pictures, and leaves out the child thinking of the steps alone).'],
+    generators: ['tk-step-after', 'tk-step-row', 'tk-step-make', 'tk-step-gap', 'tk-step-swap'],
   },
   {
     id: 'do-it-again',
@@ -23847,23 +23874,38 @@ function TECHK_MODULES() { return [
     tagline: 'Patterns and loops',
     requires: ['first-next-then-last'],
     lesson: {
-      paragraphs: ['A pattern is something that repeats, like red, blue, red, blue. When you know the pattern, you can guess what comes next. After blue, red comes again.', 'A computer can repeat steps too. Instead of saying clap, clap, clap, clap, you can say clap four times. Saying a step again and again is called a loop. A pattern is what you see or hear repeat. A loop is how you tell a computer to repeat.', 'A loop needs two things, what to do and how many times. Jump three times. Blink two times.', 'You can write steps for a toy robot the same way. Forward, forward, forward, turn is four steps. Forward three times, then turn, says the same thing in two.', 'A pattern helps you guess what comes next. A loop lets a few words do a lot of work.'],
-      // Full standard (pass KC): a spoken script of its own, with the red and blue of its pattern shown.
+      // Rebuilt in pass QS (engineer T1): find the part that repeats, and you can tell what is coming; name how many times, and one loop does the
+      // work of many steps. The child reads loops, follows one along a line of squares, and makes a sequence of two loops that walks a robot to
+      // its star. Every bank makes its rows, loops and paths on the spot.
+      pictures: [{ serial: 'P379', alt: 'A girl on a rug laying three big arrow cards in a row for a small round robot, a gold paper star at the far end', step: 13 }],
+      paragraphs: ['A pattern has a part that repeats. In red, red, blue, red, red, blue, the part that repeats is red, red, blue. Find that part, and you can tell what comes next before you see it. That is called predicting.', 'A computer can repeat steps too. Clap, clap, clap is three steps. Clap three times says the same thing in a shorter way. Telling a computer to do a step again and again is called a loop.', 'A loop says two things, what to do and how many times. A pattern is what you see or hear repeat. A loop is how you tell a computer to repeat.', 'Two loops in order can walk a robot to a star. First right three times, then up two times. If the loops trade places, the robot bumps into a rock.'],
       script: [
-        { say: 'A pattern is something that repeats, like red, blue, red, blue. After blue, red comes again.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'red' }, b: { kind: 'swatch', colour: 'blue' } } },
-        { say: 'When you know the pattern, you can guess what comes next.', show: null },
-        { say: 'A computer can repeat steps too. Instead of clap, clap, clap, clap, you can say clap four times.', show: null },
-        { say: 'Saying a step again and again is called a loop. A pattern is what you see or hear repeat. A loop is how you tell a computer to repeat. A loop needs two things, what to do and how many times.', show: { kind: 'flow', steps: ['clap four times', 'jump three times', 'blink two times'] } },
-        { say: 'You can tell a toy robot to move forward three times and then turn. That is a loop, and it uses fewer words.', show: null },
+        { say: 'A pattern is a part that repeats, over and over. Red, blue, red, blue, red, blue.', show: { kind: 'coder', show: 'pat.r.b.r.b.r.b' } },
+        { say: 'In this pattern, red comes two times and then blue. Red, red, blue, red, red, blue. Which part repeats? The part that repeats is red, red, blue.', show: { kind: 'coder', show: 'pat.r.r.b.r.r.b+pat.r.r.b' } },
+        { say: 'Three colors can take turns too. Red, blue, yellow, red, blue, yellow, red. What comes next? Blue. The part that repeats is red, blue, yellow, and it has only just started again.', show: { kind: 'coder', show: 'pat.r.b.y.r.b.y.r.gap+piece.b' } },
+        { say: 'Did you see that? You knew what was coming before you saw it. That is called predicting, and a pattern lets you do it. Try it here with yellow, blue, blue.', show: { kind: 'coder', show: 'pat.y.b.b.y.b.gap' } },
+        { say: 'Mireya has a robot, and it knows three moves. It can clap, it can jump, and it can wave.', show: { kind: 'coder', show: 'bot.clap+bot.jump+bot.wave' } },
+        { say: 'Moves make a pattern as well. Clap, clap, jump, clap, clap, jump. The part that repeats is clap, clap, jump, so the next move is a clap.', show: { kind: 'coder', show: 'pat.clap.clap.jump.clap.clap.jump.gap' } },
+        { say: 'Here are three steps for the robot. Clap, clap, clap. There is a shorter way to say that. Clap three times!', show: { kind: 'coder', show: 'moves.clap.clap.clap+loop.clap.3' } },
+        { say: 'Telling a computer to do a step again and again is called a loop. A loop says two things, what to do and how many times. The dots tell how many, so this one says jump two times.', show: { kind: 'coder', show: 'loop.jump.2' } },
+        { say: 'Wave, wave, wave, wave. Which loop says the same thing? Wave four times, because there are four steps in the row.', show: { kind: 'coder', show: 'moves.wave.wave.wave.wave+loop.wave.4' } },
+        { say: 'An arrow is a step too, and it moves the robot one square. What does this loop tell the robot to do, if it says right three times? Right, right, right.', show: { kind: 'coder', show: 'loop.right.3+moves.right.right.right' } },
+        { say: 'A pattern is what you see or hear repeat, like red, yellow, red, yellow. A loop is how you tell a computer to repeat, like clap two times.', show: { kind: 'coder', show: 'pat.r.y.r.y+loop.clap.2' } },
+        { say: 'The robot follows this loop, right two times. Where does the robot stop? Count the squares as it goes, one, two, and it stops at the ball.', show: { kind: 'coder', show: 'strip.r.ball.star.flower+loop.right.2' } },
+        { say: 'The robot can go left as well. Left four times takes it past two squares with things on them, all the way to the ball.', show: { kind: 'coder', show: 'strip.l.flower.star.ball+loop.left.4' } },
+        { say: 'Mireya uses two loops to walk the robot to the star. What does it do first, and what does it do next? First, right three times. Next, up two times, and the robot is at the star!', show: { kind: 'coder', show: 'maze.right3.up2+loop.right.3+loop.up.2' } },
+        { say: 'What if up two times came first? Bump! The robot would hit a rock and never get to the star. Loops are steps, so their order matters.', show: { kind: 'coder', show: 'maze.right3.up2+loop.up.2' } },
+        { say: 'On this path, down comes first. Down three times, and then left two times. When a path goes wrong, change one loop and walk the robot to the star again.', show: { kind: 'coder', show: 'maze.down3.left2+loop.down.3+loop.left.2' } },
+        { say: 'Now you try, with your grown-up. Tell your grown-up a loop, like jump three times. Then trade, and do the loop they tell you.', show: { kind: 'coder', show: 'loop.jump.3' } },
       ],
-      keyIdea: 'A pattern repeats. A loop says do it again, and how many times.',
-      example: { kind: 'flow', steps: ['clap four times', 'jump three times', 'blink two times'], caption: 'Three loops. Each one says what to do and how many times.',
-        another: ['Look at beads on a string, red, blue, red, blue. Cover the string with your hand and you can still say what the next bead is. That is what a pattern gives you.',
-          { text: 'A song has a chorus that comes back after every verse. The singer does not write it out three times, because the page says repeat, the way a loop tells a computer to.', visual: { kind: 'flow', steps: ['verse', 'chorus', 'verse', 'chorus'] } },
-          'Forward, forward, forward, turn is four steps. Forward three times, then turn, is two. Same walk, fewer words.'] },
+      keyIdea: 'A pattern has a part that repeats, so you can tell what comes next. A loop says what to do and how many times.',
+      example: { kind: 'coder', show: 'moves.clap.clap.clap+loop.clap.3', caption: 'Three claps, and one loop that says the same thing. Clap three times.',
+        another: ['Look at a row of blocks, red, red, blue, red, red, blue. Cover the end with your hand, and you can still say what comes next. That is what a pattern gives you.',
+          { text: 'A loop says the same thing in fewer steps. Right, right, right is right three times.', visual: { kind: 'coder', show: 'moves.right.right.right+loop.right.3' } },
+          'A song has a part that comes back again and again. When the singers get to its end, the page says repeat, the way a loop tells a computer to.'] },
     },
-    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(1)(B) (identify simple patterns and make predictions based on the patterns) and 126.1(c)(2) in part (create a sequence of code with or without technology such as solving a maze using drag-and-drop programming or creating step-by-step directions for student movement to a specific location; this lesson teaches what a loop is, a step and how many times, such as a toy robot that moves forward three times and then turns, and leaves out creating a sequence of steps), and CSTA K-12 CS Standards 1A-AP-10.'],
-    generators: ['tk-again', 'tk-again', 'tk-again', 'tk-again', 'tk-again'],
+    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(1)(B) (identify simple patterns and make predictions based on the patterns) and 126.1(c)(2) (create a sequence of code with or without technology such as solving a maze using drag-and-drop programming or creating step-by-step directions for student movement to a specific location), and CSTA K-12 CS Standards 1A-AP-10 in part (develop programs with sequences and simple loops, to express ideas or address a problem; this lesson teaches making a sequence of two loops that walks a robot to a star, and leaves out a program to express an idea of the child\'s own).'],
+    generators: ['tk-loop-next', 'tk-loop-part', 'tk-loop-same', 'tk-loop-stop', 'tk-loop-path'],
   },
   {
     id: 'safe-online-k',
@@ -33180,36 +33222,6 @@ Object.assign(GENERATORS, {
       ['What does the device look through to find an answer?', ['A huge pile of information', 'Your lunch box', 'A tree'], 'A huge pile of information', 'The device looks through a huge pile of information and shows you an answer.', null]];
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-tell': (rng) => {
-    const Q = [['Which part do you use to tell a computer something?', ['a keyboard', 'a speaker', 'a printer'], 'a keyboard', 'You tell with a keyboard, a mouse or a touch screen. Those are inputs.'],
-      ['Which part shows you a picture?', ['a screen', 'a mouse', 'a keyboard'], 'a screen', 'The screen shows you things. It is an output.'],
-      ['What do we call the parts that tell a computer?', ['inputs', 'outputs', 'wheels'], 'inputs', 'Inputs tell. A keyboard, a mouse and a touch screen are inputs.'],
-      ['What do we call the parts that show you things?', ['outputs', 'inputs', 'wheels'], 'outputs', 'Outputs show you. The screen and the speaker are outputs.'],
-      ['Which part plays a sound?', ['a speaker', 'a mouse', 'a keyboard'], 'a speaker', 'The speaker plays sounds. It shows you with sound, so it is an output.'],
-      ['When you tap a touch screen, which kind of part is it?', ['an input', 'an output', 'a wheel'], 'an input', 'Tapping tells the computer something, so the touch screen is working as an input.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-order': (rng) => {
-    const Q = [['What is a list of steps in order called?', ['an algorithm', 'a picture', 'a song'], 'an algorithm', 'A list of steps in order is called an algorithm, like first, next, then, last.'],
-      ['To make a jam sandwich, what do you do first?', ['get the bread', 'take a bite', 'spread the jam'], 'get the bread', 'First get the bread, next spread the jam, then close the sandwich, last take a bite.'],
-      ['Socks or shoes, which go on first?', ['socks', 'shoes'], 'socks', 'Socks go on first, then shoes, because once your shoes are on, the socks cannot go on.'],
-      ['What happens if you take a bite first?', ['there is no sandwich yet', 'the sandwich is done', 'the jam goes away'], 'there is no sandwich yet', 'If you bite first, there is no sandwich yet, so the order matters.'],
-      ['How does a computer follow its steps?', ['one at a time, in order', 'all at once', 'backward'], 'one at a time, in order', 'A computer follows its steps one at a time, in order, and it never skips one.'],
-      ['What word do we say for the step at the end?', ['last', 'first', 'next'], 'last', 'We say first, next, then and last, so last is the step at the end.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'tk-again': (rng) => {
-    const Q = [['Red, blue, red, blue. What comes next?', ['red', 'blue', 'green'], 'red', 'The pattern repeats. After blue, red comes again.'],
-      ['Red, blue, red, blue. What do we call colors that repeat like that?', ['a pattern', 'a story', 'a number'], 'a pattern', 'A pattern is what you see or hear repeat, like red, blue, red, blue.'],
-      ['What do we call telling a computer to do a step again and again?', ['a loop', 'a story', 'a picture'], 'a loop', 'A loop is how you tell a computer to repeat, like clap four times.'],
-      ['A loop needs what to do and what else?', ['how many times', 'a color', 'a friend'], 'how many times', 'A loop needs what to do and how many times, like jump three times.'],
-      ['Which one is a loop?', ['clap four times', 'clap once', 'sit still'], 'clap four times', 'Clap four times says clap, and how many times. That is a loop.'],
-      ['What helps you guess what comes next?', ['a pattern', 'a mouse', 'a bite'], 'a pattern', 'When you know the pattern, you can guess what comes next.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   'tk-safe': (rng) => {
     const Q = [['Who may know your password?', ['a parent or a teacher', 'everyone in class', 'a stranger'], 'a parent or a teacher', 'Only a parent or a teacher may know your password, because it is a secret word.'],
@@ -60783,6 +60795,182 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
 // the note's tile and in the printed question, a third of p4-print-which, so a child who matched letter shapes needed no print read).
 // On an answer tile these drawings draw at a drawing's size (choiceFace in src/ui.jsx), so their words read at a phone's size too.
 export const DRAWN_WORDS = { word: ['cat'], 'sign~stop': ['STOP'], 'milk~carton': ['MILK'], 'cubby~name': ['Sam'], 'door~open': ['OPEN'], 'box~crayons': ['CRAYONS'], 'note~love': ['I love', 'you'], 'note~dogs': ['I like', 'dogs'] };
+// ---- Three technology lessons, rebuilt (pass QS, engineer T1: Tell and show, First, next, then, last, and Do it again). In plain terms:
+// every picture they show is a token of one kind, coder, read here (qst1Read) and drawn by QST1Coder in src/ui.jsx: part.mouse is a mouse,
+// steps.bread.jam.shut a row of three steps, pat.r.r.b.gap a pattern with its next piece missing, loop.clap.3 clap three times, strip.r.2 a
+// robot beside a line of squares, and maze.right3.up2 the squares a robot can walk to its star. A lesson line may set a few side by side
+// (part.keyboard+part.mouse); a row stands on a line of its own. Every answer and every reason after a wrong tap is worked out from the
+// tables below, never written for one question.
+const QST1_LISTS = {
+  comp: { laptop: 'the laptop', tablet: 'the tablet' },
+  part: { keyboard: 'the keyboard', mouse: 'the mouse', mic: 'the microphone', camera: 'the camera', screen: 'the screen', speaker: 'the speaker', printer: 'the printer', phones: 'the headphones', touch: 'the touch screen' },
+  app: { game: 'the game', paint: 'the painting app', song: 'the song app' },
+  act: { tap: 'a finger tapping the screen', show: 'the screen showing a cat' },
+  step: { bread: 'getting the bread', jam: 'spreading the jam', shut: 'closing the sandwich', bite: 'taking a bite', draw: 'drawing the card', tuck: 'putting the card in the envelope', seal: 'closing the envelope', mail: 'dropping the card in the mailbox', base: 'the big ball', belly: 'the middle ball', head: 'the head', cap: 'the hat on the snowman', open: 'opening the paint', dip: 'dipping the brush', paint: 'painting the picture', hang: 'hanging the picture up', jar: 'getting the jam jar', paper: 'getting the paper', stamp: 'putting on the stamp', arms: 'the stick arms' },
+  wear: { sock: 'the sock', shoe: 'the shoe', hat: 'the hat', shirt: 'the shirt', coat: 'the coat' },
+  set: { cloth: 'the tablecloth', plate: 'the plate', cup: 'the cup', spoon: 'the spoon' },
+  thing: { brush: 'the toothbrush' },
+};
+// The four jobs, each a list of steps that stand in one order only, since each step needs the one before it.
+export const QST1_JOBS = { sandwich: ['bread', 'jam', 'shut', 'bite'], card: ['draw', 'tuck', 'seal', 'mail'], snowman: ['base', 'belly', 'head', 'cap'], picture: ['open', 'dip', 'paint', 'hang'] };
+// The pieces of a pattern, three shapes in three colors or a robot's three moves; and the moves a loop can repeat.
+export const QST1_PIECES = { r: 'red', b: 'blue', y: 'yellow', clap: 'clap', jump: 'jump', wave: 'wave' };
+export const QST1_MOVES = ['clap', 'jump', 'wave', 'right', 'left', 'up', 'down'];
+export const QST1_PRIZES = ['ball', 'star', 'flower'];
+const QST1_WAY = { right: [1, 0], left: [-1, 0], up: [0, -1], down: [0, 1] };
+const qst1Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const qst1Leg = (s) => { const m = /^(right|left|up|down)([23])$/.exec(String(s)); return m ? { go: m[1], n: Number(m[2]) } : null; };
+// What a token says, as plain facts, or null for one that says nothing the screen draws.
+export const qst1Read = (tok) => { const p = String(tok).split('.'); const kind = p[0]; const rest = p.slice(1);
+  if (qst1Has(QST1_LISTS, kind)) return rest.length === 1 && qst1Has(QST1_LISTS[kind], rest[0]) ? { kind, t: rest[0] } : null;
+  if (kind === 'steps') return rest.length >= 2 && rest.length <= 4 && rest.filter((x) => x === 'gap').length < 2 && rest.every((x) => x === 'gap' || qst1Has(QST1_LISTS.step, x)) ? { kind, row: rest } : null;
+  if (kind === 'pat') return rest.length >= 2 && rest.length <= 8 && rest.every((x, i) => (x === 'gap' ? i === rest.length - 1 : qst1Has(QST1_PIECES, x))) ? { kind, row: rest } : null;
+  if (kind === 'moves') return rest.length >= 2 && rest.length <= 4 && rest.every((x) => x === rest[0] && QST1_MOVES.includes(x)) ? { kind, row: rest } : null;
+  if (kind === 'piece' || kind === 'bot') return rest.length === 1 && qst1Has(QST1_PIECES, rest[0]) && (kind === 'piece' || rest[0].length > 1) ? { kind, t: rest[0] } : null;
+  if (kind === 'loop') return rest.length === 2 && QST1_MOVES.includes(rest[0]) && /^[234]$/.test(rest[1]) ? { kind, move: rest[0], n: Number(rest[1]) } : null;
+  if (kind === 'at') return rest.length === 1 && QST1_PRIZES.includes(rest[0]) ? { kind, t: rest[0] } : null;
+  if (kind === 'strip') return rest.length === 4 && /^[rl]$/.test(rest[0]) && rest.slice(1).every((x) => QST1_PRIZES.includes(x)) && new Set(rest.slice(1)).size === 3 ? { kind, go: rest[0] === 'r' ? 'right' : 'left', prizes: rest.slice(1) } : null;
+  if (kind === 'maze') { const a = qst1Leg(rest[0]); const b = qst1Leg(rest[1]); return rest.length === 2 && a && b && (QST1_WAY[a.go][0] === 0) !== (QST1_WAY[b.go][0] === 0) ? { kind, legs: [a, b] } : null; }
+  return null; };
+// The squares of a maze, four across and four down: where the robot starts, the squares it can walk and its star.
+export const qst1Maze = (f) => { const [a, b] = f.legs; const from = (go) => (go === 'right' || go === 'down' ? 0 : 3); const h = QST1_WAY[a.go][0] ? a : b; const v = h === a ? b : a; let x = from(h.go); let y = from(v.go); const start = [x, y]; const open = [[x, y]];
+  for (const leg of f.legs) for (let i = 0; i < leg.n; i += 1) { x += QST1_WAY[leg.go][0]; y += QST1_WAY[leg.go][1]; open.push([x, y]); } return { start, open, star: [x, y] }; };
+// A choice or a picture's token when every box of it is one the screen draws, up to four boxes, or null.
+export const qst1Of = (c) => { const m = /^coder:([a-z0-9.]+(?:\+[a-z0-9.]+){0,3})$/.exec(String(c)); return m && m[1].split('+').every(qst1Read) ? m[1] : null; };
+const QST1_TIMES = { 1: 'one time', 2: 'two times', 3: 'three times', 4: 'four times' };
+const qst1Loop = (move, n) => `${move} ${QST1_TIMES[n]}`;
+const qst1List = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+// One box said as the lessons say it (describeChoice, and a screen reader).
+export const qst1Name = (tok) => { const f = qst1Read(tok); if (!f) return null; if (qst1Has(QST1_LISTS, f.kind)) return QST1_LISTS[f.kind][f.t];
+  if (f.kind === 'steps') return `the steps, ${f.row.map((x) => (x === 'gap' ? 'a gap' : QST1_LISTS.step[x])).join(', then ')}`;
+  if (f.kind === 'pat') return f.row.map((x) => (x === 'gap' ? 'and a gap' : QST1_PIECES[x])).join(', ');
+  if (f.kind === 'moves') return `${f.row.length === 2 ? 'two' : f.row.length === 3 ? 'three' : 'four'} steps, ${f.row.join(', ')}`;
+  if (f.kind === 'piece') return f.t === 'r' ? 'the red circle' : f.t === 'b' ? 'the blue square' : f.t === 'y' ? 'the yellow triangle' : `the ${f.t}`;
+  if (f.kind === 'bot') return `the robot, ${{ clap: 'clapping', jump: 'jumping', wave: 'waving' }[f.t]}`;
+  if (f.kind === 'loop') return `the loop, ${qst1Loop(f.move, f.n)}`;
+  if (f.kind === 'at') return `the ${f.t}`;
+  if (f.kind === 'strip') return `the robot, and the ${f.prizes[0]}, the ${f.prizes[1]} and the ${f.prizes[2]} on squares to the ${f.go}`;
+  return `the robot, the squares it can walk, and a star at the end`; };
+export const qst1Said = (c) => { const tok = qst1Of(c); return tok ? qst1List(tok.split('+').map(qst1Name)) : null; };
+// The words a lesson line names a box by (the scripts test's rule that a line names every picture it shows), one pattern a word.
+const QST1_HEARD = { 'act.tap': ['taps?'], 'act.show': ['cat'], 'part.touch': ['touch screen'], 'app.paint': ['painting app'], 'step.bread': ['bread'], 'step.jam': ['jam'], 'step.shut': ['sandwich|clos'], 'step.tuck': ['card in|envelope'], 'step.bite': ['bite'], 'step.dip': ['brush'], 'step.jar': ['jar'], 'step.paper': ['paper'], 'step.stamp': ['stamp'], 'step.arms': ['arms'], 'step.cap': ['hat'], 'part.mic': ['microphone'] };
+export const qst1Heard = (tok) => { const f = qst1Read(tok); if (qst1Has(QST1_HEARD, tok)) return QST1_HEARD[tok]; if (qst1Has(QST1_LISTS, f.kind)) return [QST1_LISTS[f.kind][f.t].replace(/^the /, '')];
+  return { steps: ['step|order|algorithm|row'], pat: f.kind === 'pat' ? [f.row.filter((x) => x !== 'gap').slice(0, 2).map((x) => QST1_PIECES[x]).join(', ')] : [], moves: f.kind === 'moves' ? [f.row[0]] : [], piece: [QST1_PIECES[f.t]], bot: [f.t], loop: f.kind === 'loop' ? [`${qst1Loop(f.move, f.n)}`] : [], at: [f.t], strip: ['robot', 'square'], maze: ['robot', 'star'] }[f.kind]; };
+export const qst1Tokens = (v) => { const s = v && typeof v.show === 'string' ? qst1Of(`coder:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// What the banks share: a token as a choice, and one question made from its parts, its wrong choices each with the name and the reason a
+// child hears after tapping it. A yes or no's reason is for the one wrong word.
+const qst1T = (t) => `coder:${t}`; const qst1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qst1Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qst1Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
+  explain: o.explain, visual: o.show ? { kind: 'coder', show: o.show } : null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// Tell and show. Each part: whether something goes in or comes out, what it does, the job only it does, what Beatriz does with it, and
+// what goes wrong when it stops. `not` names the parts that could also be fairly tapped for that job or that trouble, so none is offered.
+export const QST1_PARTS = {
+  keyboard: { in: true, does: 'takes in the letters you press', job: 'do you type on', use: 'Beatriz presses the letters of her name.', bad: ['Beatriz presses the letters, and no letters come.', 'Beatriz types her name, and the page stays empty.'], not: ['screen'] },
+  mouse: { in: true, does: 'takes in your clicks', job: 'do you move and click', use: 'Beatriz moves the arrow and clicks on a door.', bad: ['Beatriz moves her hand and clicks, and the arrow stays still.', 'Beatriz clicks and clicks, and the arrow never moves.'], not: ['screen'] },
+  mic: { in: true, does: 'takes in your voice', job: 'takes in your voice', use: 'Beatriz says hello to the computer.', bad: ['Beatriz talks, and the computer hears nothing.', 'Beatriz sings to the computer, and none of her song goes in.'], not: ['speaker', 'phones'] },
+  camera: { in: true, does: 'takes in a picture', job: 'takes in a picture', use: 'Beatriz smiles, and the computer takes her photo.', bad: ['Beatriz smiles, and no photo gets taken.', 'Beatriz holds up her drawing for a photo, and the computer cannot see it.'], not: ['screen'] },
+  screen: { in: false, does: 'shows you pictures and words', job: 'shows you pictures and words', use: 'Beatriz watches a movie about whales.', bad: ['The music plays, and Beatriz sees nothing at all.', 'Beatriz hears the story, and all she sees is black.'], not: ['printer', 'camera'] },
+  speaker: { in: false, does: 'plays music out loud', job: 'plays music out loud', use: 'The whole room hears a song.', bad: ['The movie is on, and nobody in the room hears a thing.', 'The song is on, and the whole room is silent.'], not: ['phones', 'mic'] },
+  printer: { in: false, does: 'puts pictures on paper', job: 'puts your picture on paper', use: 'A picture of a fish comes out on paper.', bad: ['Beatriz wants her drawing on paper, and no paper comes out.', 'Beatriz waits for her picture on paper, and the paper stays inside.'], not: ['screen'] },
+  phones: { in: false, does: 'play music just for you', job: 'play music just for you', use: 'Beatriz hears a story, and nobody else does.', bad: ['Beatriz listens by herself, and no sound gets to her ears.', 'Beatriz listens alone, and her ears get no music.'], not: ['speaker', 'mic'] },
+};
+const QST1_IN = Object.keys(QST1_PARTS).filter((k) => QST1_PARTS[k].in); const QST1_OUT = Object.keys(QST1_PARTS).filter((k) => !QST1_PARTS[k].in);
+const qst1The = (k) => qst1Cap(QST1_LISTS.part[k]); const qst1Bare = (k) => QST1_LISTS.part[k].replace(/^the /, '');
+// Is this one an input or an output? With what Beatriz does with it, half the time.
+function qst1Kind(rng) { const k = pick(rng, Object.keys(QST1_PARTS)); const P = QST1_PARTS[k]; const many = k === 'phones'; const thing = many ? 'Headphones' : `A ${qst1Bare(k)}`;
+  return qst1Ask(rng, { story: rng() < 0.5 ? P.use : null, prompt: `${many ? 'Are headphones' : `Is a ${qst1Bare(k)}`} an input or an output?`, show: `part.${k}`, answer: P.in ? 'An input' : 'An output', key: `qst1 part ${k}`,
+    explain: `${P.in ? 'An input' : 'An output'}. ${thing} ${P.does}, so something ${P.in ? 'goes in' : 'comes out'}.`, wrong: [P.in ? ['An output', 'An output', `gives something back to you, but ${many ? 'headphones' : `a ${qst1Bare(k)}`} ${P.does}.`] : ['An input', 'An input', `takes something in from you, but ${many ? 'headphones' : `a ${qst1Bare(k)}`} ${P.does}.`]] }); }
+// Which one does this job, or which one is an input, or an output? Three parts, one that fits.
+function qst1Which(rng) { const job = rng() < 0.5; const k = pick(rng, Object.keys(QST1_PARTS)); const P = QST1_PARTS[k]; const foils = job ? qst1Some(rng, Object.keys(QST1_PARTS).filter((x) => x !== k && !P.not.includes(x)), 2) : qst1Some(rng, P.in ? QST1_OUT : QST1_IN, 2);
+  return qst1Ask(rng, { prompt: job ? (k === 'phones' ? 'Which ones play music just for you?' : `Which one ${P.job}?`) : `Which one is an ${P.in ? 'input' : 'output'}?`, answer: qst1T(`part.${k}`), key: `qst1 part ${k}`, explain: job ? `${qst1The(k)} ${P.does}.` : `${qst1The(k)} ${P.does}, so something ${P.in ? 'goes in' : 'comes out'}.`,
+    wrong: foils.map((x) => [qst1T(`part.${x}`), qst1The(x), job ? `${QST1_PARTS[x].does}, and that is a different job.` : `${QST1_PARTS[x].does}, so something ${P.in ? 'comes out' : 'goes in'} there.`]) }); }
+// The touch screen does both jobs, so what is happening right now tells which. Tapping and showing are said on both sides.
+export const QST1_TOUCH = { in: ['Beatriz taps a drum to hear it play.', 'Beatriz draws a red line with her finger.', 'Beatriz slides her finger to turn the page.', 'The screen shows a door, and Beatriz taps it.', 'The song is over, so Beatriz taps for a new one.', 'Beatriz touches the letters to write her name.'],
+  out: ['The screen shows Beatriz a picture of a cat.', 'The screen shows Beatriz the words of a story.', 'Beatriz is done tapping, and she watches a movie.', 'Beatriz looks to see what time it is.', 'The screen shows Beatriz that rain is coming.', 'Beatriz holds still and reads a page.'] };
+function qst1Touch(rng) { const go = rng() < 0.5 ? 'in' : 'out'; const i = randInt(rng, 0, 5);
+  return qst1Ask(rng, { story: QST1_TOUCH[go][i], prompt: 'Right now, is the touch screen an input or an output?', show: 'part.touch', answer: go === 'in' ? 'An input' : 'An output', key: `qst1 touch ${go} ${i}`, explain: go === 'in' ? 'An input. Her finger tells the computer something, so something goes in.' : 'An output. The screen gives something for her to see, so something comes out.',
+    wrong: [go === 'in' ? ['An output', 'An output', 'gives something back, but right now her finger tells the computer something.'] : ['An input', 'An input', 'takes something in, but right now her fingers are not telling the computer anything.']] }); }
+// Something is wrong. Which part should she check? The part whose own job has stopped.
+function qst1Check(rng) { const k = pick(rng, Object.keys(QST1_PARTS)); const P = QST1_PARTS[k]; const foils = qst1Some(rng, Object.keys(QST1_PARTS).filter((x) => x !== k && !P.not.includes(x)), 2);
+  return qst1Ask(rng, { story: pick(rng, P.bad), prompt: 'Which part should she check?', answer: qst1T(`part.${k}`), key: `qst1 part ${k}`, explain: `${qst1The(k)} ${P.does}, so that is the part to check.`, wrong: foils.map((x) => [qst1T(`part.${x}`), qst1The(x), `${QST1_PARTS[x].does}, and that is not the trouble here.`]) }); }
+// Hardware or software? The same picture is asked about both ways, so neither the picture nor the word tells. Headphones are left out, since these would give the answer away.
+function qst1Ware(rng) { const soft = rng() < 0.5; const k = pick(rng, Object.keys(soft ? QST1_LISTS.app : QST1_PARTS).filter((x) => x !== 'phones')); const askSoft = rng() < 0.5; const yes = soft === askSoft; const name = soft ? QST1_LISTS.app[k] : QST1_LISTS.part[k]; const word = askSoft ? 'software' : 'hardware';
+  const fact = soft ? `${name} runs on a computer, and you cannot hold it in your hand` : `you can reach out and touch ${name}`;
+  return qst1Ask(rng, { prompt: `Is this ${word}?`, show: `${soft ? 'app' : 'part'}.${k}`, yes, key: `qst1 ware ${k}`, explain: `${yes ? 'Yes' : 'No'}. ${qst1Cap(fact)}.`, why: `would mean this is ${yes ? 'not ' : ''}${word}, but ${soft ? `${name} runs on a computer` : fact}.` }); }
+
+// First, next, then, last. How each job is said, and how each step is told, one after another.
+const QST1_JOB = { sandwich: ['Corwin makes a jam sandwich.', 'a jam sandwich'], card: ['Corwin mails a card.', 'mailing a card'], snowman: ['Corwin builds a snowman.', 'a snowman'], picture: ['Corwin paints a picture.', 'painting a picture'] };
+export const QST1_SAY = { bread: 'get the bread', jam: 'spread the jam', shut: 'close the sandwich', bite: 'take a bite', draw: 'draw the card', tuck: 'put the card in the envelope', seal: 'close the envelope', mail: 'drop the card in the mailbox', base: 'roll the big ball', belly: 'add the middle ball', head: 'add the head', cap: 'put on the hat', open: 'open the paint', dip: 'dip the brush', paint: 'paint the picture', hang: 'hang the picture up' };
+const QST1_ING = { bread: 'getting the bread', jam: 'spreading the jam', shut: 'closing the sandwich', bite: 'taking a bite', draw: 'drawing the card', tuck: 'putting the card in the envelope', seal: 'closing the envelope', mail: 'mailing the card', base: 'rolling the big ball', belly: 'adding the middle ball', head: 'adding the head', cap: 'putting on the hat', open: 'opening the paint', dip: 'dipping the brush', paint: 'painting the picture', hang: 'hanging the picture up' };
+// Why a step cannot come until the one before it is done, said of the step.
+export const QST1_NEEDS = { jam: 'The jam needs bread under it.', shut: 'The jam goes in before the sandwich is closed.', bite: 'A bite needs a sandwich to bite.', tuck: 'There has to be a card before it can go in.', seal: 'The card goes in while the envelope is open.', mail: 'The envelope is closed before it goes in the mailbox.', belly: 'The middle ball needs the big ball under it.', head: 'The head needs the middle ball under it.', cap: 'The hat needs a head to sit on.', dip: 'The brush can only dip in open paint.', paint: 'The brush needs paint on it to paint.', hang: 'There has to be a picture before it can hang up.' };
+const qst1Job = (rng) => { const j = pick(rng, Object.keys(QST1_JOBS)); return [j, QST1_JOBS[j]]; };
+// Another job to borrow a step from; never a card's for a picture or a picture's for a card, since somebody could draw or paint on either.
+const qst1Other = (rng, j) => pick(rng, Object.keys(QST1_JOBS).filter((x) => x !== j && !(['card', 'picture'].includes(j) && ['card', 'picture'].includes(x))));
+const qst1Steps = (row) => qst1T(`steps.${row.join('.')}`);
+// What comes right after this step, or right before it? The three tiles are the job's other steps.
+function qst1After(rng) { const [j, S] = qst1Job(rng); const after = rng() < 0.5; const at = after ? randInt(rng, 0, 2) : randInt(rng, 1, 3); const want = after ? at + 1 : at - 1; const need = QST1_NEEDS[S[Math.max(at, want)]];
+  return qst1Ask(rng, { story: QST1_JOB[j][0], prompt: `What comes right ${after ? 'after' : 'before'} this step?`, show: `step.${S[at]}`, answer: qst1T(`step.${S[want]}`), key: `qst1 job ${j}`, explain: `${qst1Cap(QST1_ING[S[want]])} comes right ${after ? 'after' : 'before'} it. ${need}`,
+    wrong: S.map((s, i) => [s, i]).filter(([, i]) => i !== at && i !== want).map(([s, i]) => [qst1T(`step.${s}`), qst1Cap(QST1_ING[s]), after ? (i < at ? 'is done already, before this step.' : 'comes later. Another step has to come first.') : (i > at ? 'comes later, after this step is done.' : 'comes sooner. Another step fits in between.')]) }); }
+// Which row is in the right order? Three rows of the same three steps. A wrong row's reason names the first two steps that are mixed up.
+const QST1_MIX = [[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+export const qst1Mixed = (S, row) => { for (let i = 0; i + 1 < row.length; i += 1) if (S.indexOf(row[i]) > S.indexOf(row[i + 1])) return [row[i], row[i + 1]]; return null; };
+function qst1Row(rng) { const [j, S] = qst1Job(rng); const skip = randInt(rng, 0, 3); const T = S.filter((s, i) => i !== skip); const rows = qst1Some(rng, QST1_MIX, 2).map((m) => m.map((i) => T[i])); const word = rng() < 0.5;
+  return qst1Ask(rng, { story: word ? null : QST1_JOB[j][0], prompt: word ? `Which row is an algorithm for ${QST1_JOB[j][1]}?` : 'Which row is in the right order?', answer: qst1Steps(T), key: `qst1 job ${j}`, explain: `First, ${QST1_SAY[T[0]]}. Next, ${QST1_SAY[T[1]]}. Last, ${QST1_SAY[T[2]]}.`,
+    wrong: rows.map((r) => { const [a, b] = qst1Mixed(S, r); return [qst1Steps(r), 'This row', `has a mix-up. It shows ${QST1_ING[a]} before ${QST1_ING[b]}.`]; }) }); }
+// Tap the steps in order: three steps of a job and one picture from another job, so the child breaks the job down and makes the sequence.
+function qst1Make(rng) { const [j, S] = qst1Job(rng); const skip = randInt(rng, 0, 3); const T = S.filter((s, i) => i !== skip); const other = qst1Other(rng, j); const odd = pick(rng, QST1_JOBS[other]);
+  return { ...stepsQuestion(rng, { story: QST1_JOB[j][0], prompt: 'Tap the steps in order, first, next and last. One picture does not belong.', steps: T.map((s) => qst1T(`step.${s}`)), others: [qst1T(`step.${odd}`)], explain: `First, ${QST1_SAY[T[0]]}. Next, ${QST1_SAY[T[1]]}. Last, ${QST1_SAY[T[2]]}. The other picture is a step for ${QST1_JOB[other][1]}.` }), aboutWords: [`qst1 job ${j}`] }; }
+// Which step goes in the gap? The missing step, a step the row has already, and a step from another job.
+function qst1Gap(rng) { const [j, S] = qst1Job(rng); const at = randInt(rng, 0, 3); const row = S.map((s, i) => (i === at ? 'gap' : s)); const here = pick(rng, S.filter((s, i) => i !== at)); const other = qst1Other(rng, j); const odd = pick(rng, QST1_JOBS[other]);
+  return qst1Ask(rng, { story: QST1_JOB[j][0], prompt: 'One step is missing. Which step goes in the gap?', show: `steps.${row.join('.')}`, answer: qst1T(`step.${S[at]}`), key: `qst1 job ${j}`, explain: `${qst1Cap(QST1_ING[S[at]])} goes there. ${QST1_NEEDS[S[at]] || QST1_NEEDS[S[at + 1]]}`,
+    wrong: [[qst1T(`step.${here}`), qst1Cap(QST1_ING[here]), 'is in this row already.'], [qst1T(`step.${odd}`), qst1Cap(QST1_ING[odd]), `is a step for ${QST1_JOB[other][1]}.`]] }); }
+// Can these two trade places? Pairs that can and pairs that cannot, clothes, the table and the jobs on both sides, asked both ways.
+export const QST1_SWAP = [
+  ['wear.hat', 'wear.sock', true, 'you wear the hat and the sock in different places'], ['wear.hat', 'wear.shoe', true, 'you wear the hat and the shoe in different places'], ['set.plate', 'set.cup', true, 'the plate and the cup have their own spots'], ['set.cup', 'set.spoon', true, 'the cup and the spoon have their own spots'], ['set.plate', 'set.spoon', true, 'the plate and the spoon have their own spots'],
+  ['step.jar', 'step.bread', true, 'you need the jar and the bread, in any order'], ['step.arms', 'step.cap', true, 'the arms and the hat have their own spots'], ['step.paper', 'step.open', true, 'you need the paper and the paint, in any order'], ['step.stamp', 'step.seal', true, 'the front gets the stamp, and the back closes'],
+  ['wear.sock', 'wear.shoe', false, 'the sock goes on under the shoe'], ['wear.shirt', 'wear.coat', false, 'the shirt goes on under the coat'], ['set.cloth', 'set.plate', false, 'the plate sits on top of the tablecloth'], ['set.cloth', 'set.cup', false, 'the cup sits on top of the tablecloth'], ['step.jam', 'step.shut', false, 'the jam goes in before the sandwich is closed'],
+  ['step.shut', 'step.bite', false, 'a bite needs a sandwich to bite'], ['step.belly', 'step.head', false, 'the head needs the middle ball under it'], ['step.tuck', 'step.seal', false, 'the card goes in while the envelope is open'], ['step.dip', 'step.paint', false, 'the brush needs paint on it first']];
+function qst1Swap(rng) { const can = rng() < 0.5; const r = pick(rng, QST1_SWAP.filter((x) => x[2] === can)); const trade = rng() < 0.5; const yes = trade === can; const two = shuffle(rng, [r[0], r[1]]);
+  return qst1Ask(rng, { prompt: trade ? 'Can these two trade places?' : 'Does the order matter for these two?', show: two.join('+'), yes, key: `qst1 swap ${r[0]} ${r[1]}`, explain: `${yes ? 'Yes' : 'No'}. ${qst1Cap(r[3])}.`, why: `would mean ${trade ? `these two can${yes ? 'not' : ''} trade` : `the order ${yes ? 'does not matter' : 'matters'}`}, but ${r[3]}.` }); }
+
+// Do it again. A pattern is made on the spot from a part that repeats and three pieces, so its banks never run short.
+export const QST1_PARTS_OF = { ab: [0, 1], aab: [0, 0, 1], abb: [0, 1, 1], abc: [0, 1, 2] }; const QST1_SETS = [['r', 'b', 'y'], ['clap', 'jump', 'wave']];
+const qst1Pat = (rng) => shuffle(rng, pick(rng, QST1_SETS)); const qst1Unit = (kind, xs) => QST1_PARTS_OF[kind].map((i) => xs[i]); const qst1Over = (unit, n) => Array.from({ length: n }, (_, i) => unit[i % unit.length]); const qst1Loud = (row) => row.map((x) => QST1_PIECES[x]).join(', ');
+const qst1Color = (x) => x.length === 1; const QST1_COUNT = ['no', 'one', 'two', 'three'];
+const qst1Many = (n, x) => `${QST1_COUNT[n]} ${QST1_PIECES[x]}${n === 1 ? '' : 's'}`;
+// What comes next? The part comes at least once whole and the row stops at any place in it. A wrong piece's reason says what that piece does
+// in the part: it is not in the pattern, it has come already this time, or it is too soon for it.
+function qst1Next(rng) { const kind = pick(rng, ['aab', 'abb', 'abc']); const xs = qst1Pat(rng); const unit = qst1Unit(kind, xs); const len = randInt(rng, 5, 7); const row = qst1Over(unit, len); const p = len % 3; const ans = unit[p]; const part = unit.slice(0, p);
+  const why = (t) => { const all = unit.filter((x) => x === t).length; const got = part.filter((x) => x === t).length; return !all ? 'is not in this pattern at all.' : got === all ? `came ${QST1_TIMES[got]} in this part already, and that is all it gets.` : 'comes too soon there. Say the part from its start.'; };
+  return qst1Ask(rng, { prompt: 'What comes next?', show: `pat.${row.join('.')}.gap`, answer: qst1T(`piece.${ans}`), key: `qst1 pat ${[...new Set(unit)].sort().join(' ')}`, explain: `${qst1Cap(QST1_PIECES[ans])} comes next. The part that repeats is ${qst1Loud(unit)}.`, wrong: xs.filter((x) => x !== ans).map((x) => [qst1T(`piece.${x}`), qst1Cap(QST1_PIECES[x]), why(x)]) }); }
+// Which part repeats? The row shows the part two or three times, and two other parts stand beside it, never the same part begun later.
+function qst1Part(rng) { const kind = pick(rng, Object.keys(QST1_PARTS_OF)); const xs = qst1Pat(rng); const unit = qst1Unit(kind, xs); const row = qst1Over(unit, 6); const [a, b, c] = xs; const foils = (kind === 'abc' ? [[a, b], [a, c, b], [a, b, b]] : [[a, b], [a, a, b], [a, b, b], [a, b, c]].filter((u) => u.join() !== unit.join())); const n = (u, x) => u.filter((y) => y === x).length;
+  const why = (u) => { const d = [a, b, c].find((x) => n(u, x) !== n(unit, x)); return d === undefined ? `goes ${qst1Loud(u)}, but the row does not go that way.` : `has ${qst1Many(n(u, d), d)}, but the row has ${n(unit, d) ? `${qst1Many(n(unit, d), d)} each time` : 'none'}.`; };
+  return qst1Ask(rng, { prompt: 'Which part repeats?', show: `pat.${row.join('.')}`, answer: qst1T(`pat.${unit.join('.')}`), key: `qst1 pat ${[...new Set(unit)].sort().join(' ')}`, explain: `${qst1Cap(qst1Loud(unit))}. The row says it again and again.`, wrong: qst1Some(rng, foils, 2).map((u) => [qst1T(`pat.${u.join('.')}`), 'This part', why(u)]) }); }
+// Which loop says the same thing as these steps, and what does this loop tell the robot to do? Three tiles: the right one, the same move a
+// different number of times, and another move the right number of times.
+const qst1Moves = (m, n) => `moves.${Array.from({ length: n }, () => m).join('.')}`;
+function qst1Same(rng) { const m = pick(rng, QST1_MOVES); const n = randInt(rng, 2, 4); const k = pick(rng, [2, 3, 4].filter((x) => x !== n)); const o = pick(rng, QST1_MOVES.filter((x) => x !== m)); const toLoop = rng() < 0.5; const tile = (mv, c) => qst1T(toLoop ? `loop.${mv}.${c}` : qst1Moves(mv, c));
+  return qst1Ask(rng, { prompt: toLoop ? 'Which loop says the same thing?' : 'What does this loop tell the robot to do?', show: toLoop ? qst1Moves(m, n) : `loop.${m}.${n}`, answer: tile(m, n), key: `qst1 loop ${m}`, explain: toLoop ? `${qst1Cap(qst1Loop(m, n))} says it all.` : `${qst1Cap(Array.from({ length: n }, () => m).join(', '))}. That is ${m} ${QST1_TIMES[n]}.`,
+    wrong: toLoop ? [[tile(m, k), 'This loop', `says ${QST1_TIMES[k]}. Count the steps in the row again.`], [tile(o, n), 'This loop', `says ${o}, and no step in the row says ${o}.`]] : [[tile(m, k), 'This row', `has ${QST1_COUNT[k] || 'four'} steps. Count the dots on the loop again.`], [tile(o, n), 'This row', `says ${o}, and the loop does not say ${o}.`]] }); }
+// Where does the robot stop? It follows one loop along a line of squares, with a ball, a star and a flower on the second, third and fourth.
+function qst1Stop(rng) { const n = randInt(rng, 2, 4); const go = pick(rng, ['r', 'l']); const word = go === 'r' ? 'right' : 'left'; const P = shuffle(rng, QST1_PRIZES);
+  return qst1Ask(rng, { story: 'The robot follows this loop.', prompt: 'Where does the robot stop?', show: `strip.${go}.${P.join('.')}+loop.${word}.${n}`, answer: qst1T(`at.${P[n - 2]}`), key: `qst1 stop ${n} ${P[n - 2]}`, explain: `${qst1Cap(word)} ${QST1_TIMES[n]}. Count ${QST1_COUNT[n] || 'four'} squares, and the robot is at the ${P[n - 2]}.`,
+    wrong: P.map((x, i) => [x, i + 2]).filter(([, at]) => at !== n).map(([x, at]) => [qst1T(`at.${x}`), `The ${x}`, at < n ? 'is too close. The robot goes right past it.' : 'is too far. The robot stops before it gets there.']) }); }
+// Tap the loops that walk the robot to its star, in order: the child makes the sequence. Four loops stand on the tiles, each of the maze's two
+// ways two times and three times, and rocks fill every other square, so one pair of loops in one order gets there.
+function qst1Path(rng) { const h = pick(rng, ['right', 'left']); const v = pick(rng, ['up', 'down']); const legs = (rng() < 0.5 ? [h, v] : [v, h]).map((go) => [go, randInt(rng, 2, 3)]); const steps = legs.map(([go, n]) => qst1T(`loop.${go}.${n}`)); const others = legs.map(([go, n]) => qst1T(`loop.${go}.${5 - n}`));
+  return { ...stepsQuestion(rng, { story: 'Walk the robot to the star.', prompt: 'Tap what it does first, and then tap what it does next.', steps, others, explain: `First, ${qst1Loop(...legs[0])}. Next, ${qst1Loop(...legs[1])}. The robot gets to the star.` }), visual: { kind: 'coder', show: `maze.${legs.map(([go, n]) => `${go}${n}`).join('.')}`, size: 140 }, aboutWords: [`qst1 path ${legs.map((l) => l.join('')).join(' ')}`] }; }
+Object.assign(GENERATORS, {
+  'tk-part-kind': qst1Kind, 'tk-part-which': qst1Which, 'tk-part-touch': qst1Touch, 'tk-part-check': qst1Check, 'tk-part-ware': qst1Ware,
+  'tk-step-after': qst1After, 'tk-step-row': qst1Row, 'tk-step-make': qst1Make, 'tk-step-gap': qst1Gap, 'tk-step-swap': qst1Swap,
+  'tk-loop-next': qst1Next, 'tk-loop-part': qst1Part, 'tk-loop-same': qst1Same, 'tk-loop-stop': qst1Stop, 'tk-loop-path': qst1Path,
+});
+
 // Turns a choice like 'dots:4' into words a child can hear: "the group with 4".
 export function describeChoice(choice, q = null) {
   const raw = String(choice).replace(/#\d+$/, '');
@@ -60856,6 +61044,8 @@ export function describeChoice(choice, q = null) {
   // A place outdoors, a thing to care for or a thing used again (pass OO, engineer EB2: Care for the outdoors and Use it again), said as its
   // lines say it (oo7Said): the grass with paper on it, turning the water off, the recycling bin, the garage.
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
+  // Pass QS (engineer T1): a part of a computer, a step of a job, a pattern, a loop or a robot's path, named as the lesson lines say it (qst1Said).
+  const coderSaid = qst1Said(raw); if (coderSaid) return coderSaid;
   // A flag, Kerensa with a pledge or in a quiet time, a thing to vote on or a vote (pass OO, engineer EC4: Two flags and a promise and Our
   // class votes), said as its lines say it (op4Said): the Texas flag, her hand over her heart, five votes for the bear book and three.
   const civicSaid = op4Said(raw); if (civicSaid) return civicSaid;

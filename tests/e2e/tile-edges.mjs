@@ -64,6 +64,7 @@ const KINDS = ['coder',   // since pass QS (engineer T1): Tell and show's, First
   'tray', 'tenframe',   // since pass QQ (engineer KC1): a tray of dots, or an empty one, and a ten frame, on an answer tile
   'skylab',   // since pass QR (engineer S1): a thing and its light, a wall, a time of day, a weather chart or picture, or a thing the wind moves, on an answer tile
   'lay', 'sorted',   // since pass QQ (engineer KC8): two ribbons, two towers, or shapes sorted into trays, on an answer tile
+  'serve',   // since pass QT (engineer CA): Rules at home, at school and in town's to We vote's rules, helpers, workers, votes and ages
   'world',   // since pass QR (engineer S4): Test a push's to Get ready for the weather's pushes, roofs, animals, places, clues and weather
   'bio',   // since pass QR (engineer S5): a plant with a part in color, a page of a plant diary, or an animal with a ring around a part
   'clean',   // since pass QS (engineer H1): Washing hands', Brushing teeth's and How germs travel's steps, places, teeth and things

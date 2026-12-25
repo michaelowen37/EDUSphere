@@ -27,11 +27,11 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 
 | Lesson | Its grade, course | Codes are | 2026 grades and the codes it teaches |
 |---|---|---|---|
-| Rules and helpers (rules-and-helpers) | K, civics-k | own | **K:** K.10C, K.13A (part), K.13B (part) |
+| Rules at home, at school and in town (rules-and-helpers) | K, civics-k | own | **K:** K.10C |
 | Needs and wants (needs-and-wants) | K, civics-k | own | **K:** K.7B, K.7D |
 | Our flag and holidays (our-flag-and-holidays) | K, civics-k | own and others | **K:** K.9A (part); **1:** 1.5A, 1.6A (part), 1.15C |
-| Jobs people do (jobs-people-do) | K, civics-k | own and others | **K:** K.13A (part), K.13B (part); **1:** 1.14D (part), 1.14E (part) |
-| Voting in class (voting-in-class) | K, civics-k | own | **K:** K.9D (part) |
+| Helpers who serve (jobs-people-do) | K, civics-k | own and others | **K:** K.13A, K.13B; **1:** 1.14D, 1.14E |
+| We vote (voting-in-class) | K, civics-k | own | **K:** K.9D (part) |
 | Our two flags (our-two-flags) | K, civics-k | own | **K:** K.9A (part), K.12A (part) |
 | People who shaped Texas and America (people-who-shaped-us) | K, civics-k | own and others | **K:** K.3A (part), K.6C (part); **1:** 1.9A (part) |
 | The two pledges (our-pledges) | K, civics-k | own | **K:** K.9C (part), K.12B (part) |

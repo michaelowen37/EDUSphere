@@ -68,6 +68,7 @@ const KINDS = ['coder',   // since pass QS (engineer T1): Tell and show's, First
   'bio',   // since pass QR (engineer S5): a plant with a part in color, a page of a plant diary, or an animal with a ring around a part
   'clean',   // since pass QS (engineer H1): Washing hands', Brushing teeth's and How germs travel's steps, places, teeth and things
   'desk',   // since pass QS (engineer T2): Safe and kind online's to Ask, plan, build's private things, works, rules, keys, weather and plans
+  'farm',   // since pass QS (engineer A1): a food, a farm animal, a farmer's job, a row of plants or a stop on a food's trip
   'move'];   // since pass ON (engineer E1): a thing still or moving, pushed, pulled or stopped far or close, on an answer tile
 const BAR = 0.95;
 // Each theme's resting, right and wrong tiles, read from the page itself (round one's screen read: typed into the test, a changed greenSoft

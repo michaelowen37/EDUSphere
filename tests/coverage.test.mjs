@@ -844,7 +844,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 {
   const T = await import('../tools/teks-plans.mjs');
   const DONE_HERE = {
-    'writes each letter with a finger': ['K.2E tracing-letters', 'K.2E tracing-small-letters', 'K.2E tracing-more-letters', 'K.2E trace-slant-letters', 'K.2E tracing-bump-capitals', 'K.2E tracing-curve-capitals', 'K.2E tracing-small-circles', 'K.2E tracing-small-bumps', 'K.2E tracing-small-curls', '1.6C drawing-shapes'],
+    'writes each letter with a finger': ['1.6C drawing-shapes'],
     'writes the piece, in the app or on paper': ['4.12C opinion-paragraph', '4.12A narrative-paragraph', '8.11C evidence-paragraph', '8.11C full-essay', '5.12B informational-piece', '5.12C opinion-essay-5', '6.11C argument-with-evidence', '6.11B compare-and-contrast', '6.11A narrative-with-dialogue', 'E2.10C sourced-argument', 'E2.10B reflective-essay', 'E4.10B personal-essay', 'E4.10C letter-to-an-editor', '7.11B summary-and-response', '7.11B explanatory-essay', '7.11C argument-with-a-counterclaim', 'E1.10A narrative-with-a-turn', 'E3.10C synthesis-essay', 'E3.10C op-ed', 'E3.10E literary-argument'],
     'works it out and answers': ['K.2A.vi syllables', '1.3C the-equal-sign', '1.7B measuring-length', '3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
     'is asked to identify or describe, and the verb found is not the learner\'s': ['1.5A sun-moon-patterns', '117.208(c)(5)(B) judging-a-performance'],

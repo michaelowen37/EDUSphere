@@ -72907,6 +72907,329 @@ export const WONDER = [
     closing: 'Open a book with a grown-up. Cover the words. What do the pictures tell you?',
   },
   // End of pass QR (writer WL), Wonder questions.
+  // Pass QR (writer WL2), for Words we know by sight: the lesson has a child know a word the moment it is seen. This asks how we know a face that fast,
+  // and no answer is the right one. Each voice has a point of its own: a face known by its parts (a beard shaved off); the one part she knew best, the
+  // smile; love that learns a person by heart, by the sound of steps; and fast is not always right (a hug for the wrong man in a hat). Cares: Dad is at
+  // breakfast, Mom sits beside her, Grandmother is in her chair, and Grandpa is right behind him at the store. Its lesson: words-by-sight.
+  {
+    id: 'w-early-face-you-know',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'You know your grown-up\'s face the moment you see it. How do you think you know it so fast?',
+    options: ['I saw it a lot', 'I just know', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad shaved his beard off one day, and I stared. Technically, I knew his face by parts, and one part was gone.' },
+      { voice: 'An artist says', says: 'I drew Mom with my eyes shut. The nose went wrong, but the smile was right! I think I knew her smile best.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother knew my steps on the stairs before she saw me. I believe love learns a person by heart.' },
+      { voice: 'A skeptic says', says: 'I ran to hug Grandpa at the store. It was another man in his hat! I think fast is not always right.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning my dad came to breakfast with his beard shaved off. I stared at him over my cereal. He looked like a man I almost knew. Then he said good morning, and his voice was the same as ever. So I looked again, one part at a time. His eyes were the same, and so was the gap in his teeth. Technically, I had known his face by its parts, and one part had gone missing. By lunch the new face was just his face. I had only needed a little time to learn it again.' },
+      { voice: 'An artist', says: 'I wanted to draw my mom without looking at her. So I shut my eyes and held my crayon tight. My mom sat beside me and tried not to laugh. When I opened my eyes, the nose was up by one ear. But the smile was right where it belonged, wide and a little crooked. I think her smile was the part I knew best of all. It was the first thing I looked for when she walked in. I drew her again with my eyes open, and I started with the smile.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother sat in her chair by the window with her sewing. When I came up the stairs, she called my name before I reached the door. She had not turned around at all. I asked her how she knew that it was me. She said that she knew the sound of my feet, two quick steps and a hop. I believe love learns a person by heart, a little more each day. My grandmother knew my steps, my cough and my knock. I tried to learn hers too, and soon I knew her slow, soft walk in the hall.' },
+      { voice: 'A skeptic', says: 'At the store I saw a gray hat like the one my grandpa wore. I ran over and hugged the man around his knees. Then he looked down, and he was not my grandpa at all. My real grandpa was right behind me, laughing into his hand. I had known the hat fast, but I had not looked at the face. I think that knowing fast was not always knowing right. After that I looked twice before I ran. The man in the hat was kind about it, and he waved to us at the door.' },
+    ],
+    closing: 'Shut your eyes and think of a face you love. What do you see first?',
+  },
+  // Pass QR (writer WL2), for Spell a word: the lesson has a child write a letter for each sound. This asks whether a word written your own way is
+  // wrong when a friend can still read it, and no answer is the right one. Each voice has a point of its own: it worked for most of a note and failed
+  // for one word; a word can do its job and be pretty; love read before the letters; and it depends who reads (a sign a new neighbor could not read).
+  // Cares: Dad mails the note, Mom reads the card, Grandmother keeps the note, and Grandpa helps at the lemonade table. Its lesson: spell-a-word.
+  {
+    id: 'w-early-spelled-my-own-way',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'You write a word your own way, and your friend can still read it. Is it wrong?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I wrote my cousin a note my own way. She read most of it, but not one word. Technically, it worked a little.' },
+      { voice: 'An artist says', says: 'I wrote flower with wiggly letters, like petals. Mom could still read it! To my eyes, it was right and pretty.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kept my first note in her prayer book, wrong letters and all. I believe she read the love in it.' },
+      { voice: 'A skeptic says', says: 'My sign said lemonade with only five letters. Grandpa read it fine, but a new neighbor could not. I think the reader matters too.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wrote a note to my cousin, and I spelled every word the way it sounded to me. My dad mailed it for me. A week later she wrote back. She had read most of my note, but she had gotten one word wrong. She thought that I had a new bat, and I had written about my new boat. Technically, my spelling had worked for most of the note and failed for one word. So I asked my dad how boat was spelled. I put it in my next letter, and that time she asked to see the boat.' },
+      { voice: 'An artist', says: 'I made a card for my mom with a big flower on the front. Under it I wrote the word flower in my own way. I left some letters out, and I made the others curl like petals. My mom read it out loud on her first try. To my eyes, the word was pretty, and it had done its job. Then she showed me how the word looked in her garden book. It had more letters than mine did. I liked both of them, and I kept my card just the way it was.' },
+      { voice: 'A grandparent of faith', says: 'I wrote my grandmother a note when I had only just learned my letters. Half of the words were spelled in ways that nobody had seen before. She read it slowly, with her finger under each word. Then she folded it and put it inside her prayer book. I asked her whether my words were wrong. She said that a few letters could be fixed some other day. I believe she read the love in that note before she read the letters. It was still in her prayer book the next time I looked.' },
+      { voice: 'A skeptic', says: 'I made a sign for my lemonade stand, and my grandpa helped me tape it to the table. I had written the word lemonade with only five letters. My grandpa read the sign with no trouble, because he knew what was in the jug. Then a new neighbor walked by and stopped. She asked me what the word on my sign said. I think a word spelled my own way worked only for people who already knew. For everybody else, it was a puzzle. I asked my grandpa for the missing letters, and then she bought a cup.' },
+    ],
+    closing: 'Write a word your own way, and ask a grown-up to read it.',
+  },
+  // Pass QR (writer WL2), for A picture dictionary: the lesson puts words in ABC order, where things that go together can be far apart. This asks
+  // whether there is one best way to put things in order, and no answer is the right one. Each voice has a point of its own: the best order depends on
+  // the job (neat to look at, or quick to find); each order shows something new about the same crayons; an order kept as a way to say thanks; and a
+  // test of ABC order, which is good for finding a name and splits the hen from her chicks. Cares: Dad shelves the books with him, Mom watches the
+  // crayons, Grandmother sets the table, and Grandpa lines up the toy animals with him. Its lesson: picture-dictionary.
+  {
+    id: 'w-early-one-best-order',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'You can put your books away by color, or by size. Is there one best way to put things in order?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I shelved my books two ways. By size looked neat, but finding one was slow. Technically, best depended on the job.' },
+      { voice: 'An artist says', says: 'I lined up my crayons like a rainbow. Then by how much I loved them! I think each order showed a new thing.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother set our table one way every night, the candle first. I believe her order was a way to say thanks.' },
+      { voice: 'A skeptic says', says: 'I lined up toy animals in ABC order with Grandpa. The hen ended up far from her chicks! I think no order fits everything.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I put my books on the shelf from the tallest to the shortest. The shelf looked very neat. Then he asked me to find the one about trains. I had to pull out six books before I found it. So we tried again, and we put books about the same thing together. That time I found the train book right away, but the shelf looked bumpy. Technically, the best order depended on the job that I wanted it to do. One order was good to look at, and the other was good for finding. I kept the bumpy one.' },
+      { voice: 'An artist', says: 'I tipped all my crayons onto the floor, and my mom sat down to watch. First I lined them up like a rainbow, from red to purple. Then I mixed them up and began again. That time I lined them up by how much I loved each one. The stubby blue one came first, because I had used it the most. I think each order showed me something new about the same crayons. The rainbow showed their colors, and the other line showed my own heart. My mom asked which line would go in the box, and I could not choose.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother set the table the same way every evening. The candle went down first, then the bread, and then the plates. I asked her once why she never changed the order. She said that her own mother had done it that way, and that it helped her to feel thankful. I believe her order was a quiet way to say thanks before we ate. It was not the fastest way to set a table. My cousin put the plates down first, and supper was just as good. But I liked to carry the candle for her.' },
+      { voice: 'A skeptic', says: 'Somebody told me that ABC order was the best order of all. I wanted to see that for myself. So my grandpa and I lined up my toy farm animals by their first letters. The calf and the cow stood near each other, and that was fine. But the hen ended up far away from her chicks, and the lamb stood a long way from the sheep. I think ABC order was good for finding a name, and not so good for families. My grandpa said that it was a fair test. We put the babies back beside their mothers.' },
+    ],
+    closing: 'Put three toys in order with a grown-up. Then find a new order for them.',
+  },
+  // Pass QR (writer WL2), for Hear every word: the lesson takes a sentence apart into its words. This asks whether a parrot that says hello knows what
+  // hello means, and no answer is the right one. Each voice has a point of its own: a count of when the parrot said it, which is a clue and not an
+  // answer; the sound under a word carries meaning too (a glad hello and a sad one); a knowing that needs no words (an old dog that leaned on her); and
+  // people can be parrots too (a song sung with no idea what it meant). Cares: Dad takes him to the neighbor's, Mom is with her and the cat,
+  // Grandmother is on the step, and Grandpa listens on the porch. Its lesson: words-in-what-we-say.
+  {
+    id: 'w-early-parrot-says-hello',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'A parrot can learn to say hello. Do you think it knows what hello means?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A neighbor\'s parrot said hello when we came in. It said hello when we left, too! Technically, that was a clue, not an answer.' },
+      { voice: 'An artist says', says: 'I told our cat hello in a sad voice, then a glad one. She came for the glad one! I think sound carries meaning.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother\'s old dog knew no words. But he sat by me when I cried. I believe some knowing needs no words.' },
+      { voice: 'A skeptic says', says: 'I sang every word of a big-kid song. Grandpa asked what it meant. My mouth stayed open! I think people can be parrots too.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'Our neighbor had a gray parrot, and my dad took me to visit it. The parrot said hello when we walked in. I was sure that it knew what the word meant. So I kept a count on my fingers for the whole visit. It said hello when we came in, and it said hello when the kettle whistled. It said hello again when we put on our coats to leave. Technically, that was a clue and not an answer. The parrot used the word at times when people did not. But I could not see inside its head, so I left it as a question.' },
+      { voice: 'An artist', says: 'I liked to play with the way I said things. One day I said hello to our cat in a low, sad voice, and my mom listened. The cat did not even lift her head. Then I said hello in a bright, glad voice, and she trotted over to me. My mom said that the cat did not know the word at all. I think the cat heard something in the sound that was under the word. So a hello had two parts for me after that, the word and the music of it. I wondered whether a parrot had the music, even without the word.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had an old brown dog who did not know a single word. He would not sit when he was told, and he would not come when he was called. One afternoon I fell on the path and scraped my knee. I sat on the step and cried, and my grandmother came out to me. The old dog walked over slowly and leaned his whole side against me. He stayed there until I had stopped. I believe there is a kind of knowing that needs no words at all. My grandmother said a quiet thank you over his head, and she gave him the crust from her bread.' },
+      { voice: 'A skeptic', says: 'I knew every word of a song that the big kids sang on our street. I sang it on the porch for my grandpa, very loudly. When I had finished, he asked me what the song was about. I opened my mouth, and I had no idea. I had the sounds, and I did not have the meaning. I think people could be parrots too, and I was one that day. So I was not sure that I could tell what a parrot did not know. My grandpa told me what the song meant, and then I sang it again.' },
+    ],
+    closing: 'Say hello in a glad voice and in a sleepy voice. Does it still mean hello?',
+  },
+  // Pass QR (writer WL2), for The little word at the end: the lesson finds a word that was inside another word all along. This asks why a thing right
+  // in front of you can be hard to see, and no answer is the right one. Each voice has a point of its own: a thing that matches what is behind it does
+  // not stand out (a red cup on a red towel); looking for the wrong shape (a boot on its side); a good thing can sit that close and wait to be noticed
+  // (glasses on her own head); and making up your mind before you finish looking (a ball nobody took). Cares: Dad helps him look, Mom waits by the
+  // door, Grandmother laughs with her, and Grandpa is in the yard. Its lesson: little-word-at-the-end.
+  {
+    id: 'w-early-right-in-front',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'You look and look for your shoe, and it is right in front of you. Why do you think it was hard to see?',
+    options: ['I looked too fast', 'It looked different', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I hunted for my red cup with Dad. It was on the red towel! Technically, it matched too well to stand out.' },
+      { voice: 'An artist says', says: 'I pictured a tall boot standing up. My boot had tipped over flat! I think I looked for the wrong shape.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother hunted for her glasses, and her own head was wearing them. We laughed! I believe a blessing can sit that close, too.' },
+      { voice: 'A skeptic says', says: 'I said somebody took my ball. Grandpa asked me to look again, slowly. It was by my foot! I think I blamed too fast.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I could not find my red cup anywhere in the kitchen. My dad helped me look in the sink and under the table. Then he pointed at the red towel, and the cup was sitting on top of it. I had looked at that spot three times. So I tried a test, and I set a blue cup on the same towel. I saw the blue one from across the room. Technically, the red cup had matched the towel too well to stand out. My eyes had been working fine. After that I kept my cup on the white shelf.' },
+      { voice: 'An artist', says: 'I was looking for my rain boot by the door, and my mom was waiting. In my head I had a picture of a tall boot that stood up straight. But my boot had tipped over, and it lay on its side under the bench. From there it looked like a flat green shape. My eyes went right past it, again and again. I think I had been looking for the wrong shape. The boot was there, and the picture in my head did not match it. When I let go of the picture, I saw the boot at once.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother walked all around the house looking for her glasses. She looked on the table and beside her chair. I followed her and looked too. Then I saw them, pushed up on top of her own head. We both laughed until she had to sit down. She said that the things we wanted were sometimes closer than we thought. I believe a blessing can sit that close, and wait to be noticed. That evening she named three good things at supper that had been there all day. One of them was me.' },
+      { voice: 'A skeptic', says: 'I could not find my ball in the yard, and I was sure that somebody had taken it. I told my grandpa so. He did not say yes, and he did not say no. He asked me to look one more time, slowly, before I decided. I looked along the fence and under the bush. Then I looked down, and the ball was beside my own foot in the long grass. I think I had made up my mind before I had finished looking. Nobody had taken anything at all. I checked near my feet first after that.' },
+    ],
+    closing: 'Next time something is lost, look near your own feet first, nice and slowly.',
+  },
+  // Pass QR (writer WL2), for Wait for the last sound: the lesson has a word that sounds done too soon (go, then goat). This asks whether you can know
+  // what half a picture will be, and no answer is the right one. Each voice has a point of its own: each new line leaves fewer things it could be; the
+  // one drawing did not know either (a drip that made a giraffe); an end can be known when it has been heard many times before (half a song); and half
+  // is enough for a guess and not for being sure (a birdhouse that was a step stool). Cares: Dad draws, Mom hangs the painting, Grandmother washes the
+  // dishes, and Grandpa builds while he watches from the doorway. Its lesson: wait-for-the-last-sound.
+  {
+    id: 'w-early-half-a-drawing',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'A friend has drawn half a picture. Can you know what it will be before it is done?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad drew a circle. A ball, a sun or a face? Then two ears. Technically, each line left fewer things to guess.' },
+      { voice: 'An artist says', says: 'I started to paint a dog, and a drip made a long neck. It became a giraffe! I think the painter was surprised too.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother hummed half a song from church and stopped. I sang the rest! I believe we can know an end we have heard before.' },
+      { voice: 'A skeptic says', says: 'I guessed Grandpa was building a birdhouse. I was so sure! It was a step stool. I think half is not enough.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad drew a circle on a paper bag, and I shouted that it was a ball. He said that it could be a sun or a face as well. He kept drawing, and he added two small ears. So I changed my guess to a bear. Then he drew long whiskers, and I changed it again. It was a cat in the end. Technically, each new line had left fewer things that it could be. The circle could have been a hundred things, and the whiskers left only a few. We played five more rounds, and I got quicker at changing my mind.' },
+      { voice: 'An artist', says: 'I sat down to paint a dog, and I told my mom so. I made a brown body and four legs. Then I tipped the paper, and a fat drip ran out from its shoulders. I did not wipe it away. I looked at it for a while, and it looked like a long neck. So my dog became a giraffe with spots. I think nobody could have known what that picture would be, and that included me. The picture and I found it out together. My mom hung it on the wall when it was dry.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother hummed while she washed the dishes. One evening she hummed the first half of a song from church, and then she stopped. I sang the rest of it without thinking. She turned around with soap on her hands, and she looked very pleased. I asked her how I had known the end. She said that I had heard that song every week since I was a baby. I believe we can know the end of a thing that we have lived with for a long time. A new song was different, and I had to wait for every note.' },
+      { voice: 'A skeptic', says: 'My grandpa was building something out of wood in the garage, and I watched from the doorway. He had made a small box with a flat top. I told him that it was a birdhouse. I was so sure of it that I went to look for birdseed. When I came back, he had put four short legs on it. It was a step stool, so that I could reach the sink. I think half of a thing was not enough for me to be sure. It was enough for a guess, and a guess was all it was. I stood on the stool that night to brush my teeth.' },
+    ],
+    closing: 'Ask a grown-up to draw one line at a time. How soon can you tell what it is?',
+  },
+  // Pass QR (writer WL2), for Words with a job: the lesson says every word has a job. This asks whether everything has one, and no answer is the right
+  // one. Each voice has a point of its own: a thing can be used without having been given a job (a puddle a bird drank from); being lovely can be
+  // enough (a stone on a shelf); a person is wanted on a day of doing nothing (a sick day, and rest as a job); and a test that ran out of answers (the
+  // squeak in the stair). Cares: Dad sits on the step with him, Mom found the stone with her, Grandmother is baking beside the couch, and Grandpa
+  // answers every question but one. Its lesson: words-with-a-job.
+  {
+    id: 'w-early-does-everything-have-a-job',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['letters-k'],
+    answerMode: 'pick',
+    prompt: 'A spoon has a job, and a word has a job. Does everything have a job?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'What was a puddle for? Dad and I spotted a bird drinking there. Technically, it got used, but nobody gave it a job.' },
+      { voice: 'An artist says', says: 'I kept a smooth gray stone on my shelf. It did nothing at all. I think being lovely can be enough.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother said my job that day was to rest. I believe every one of us is wanted, even when we do nothing.' },
+      { voice: 'A skeptic says', says: 'Grandpa said everything has a job. I asked about the squeak in our stair. No answer! I think not everything is for something.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'After the rain there was a puddle at the end of our path. I asked my dad what a puddle was for. He said that we should watch it and find out. So we sat on the step with our toast. A bird came down and drank from the puddle, and later a dog walked through it. Technically, the puddle had been used twice, but nobody had given it a job. A spoon was made for stirring. The puddle was only there, and the animals found a use for it. I thought those were two different things.' },
+      { voice: 'An artist', says: 'On my shelf I kept a smooth gray stone as big as my hand, which I had found with my mom. It did not hold my papers down, and it did not prop anything up. It only sat there on the shelf. Some mornings I picked it up and turned it over. It was cool, and it had one white line around its middle. I think being lovely was enough for that stone, and it did not need a job. My mom said that the shelf was getting full. I moved my cup, which had a job, to make room for the stone, which had none.' },
+      { voice: 'A grandparent of faith', says: 'One day I was sick, and I lay on the couch under a quilt. Everybody else in the house was busy. My grandmother was baking, and my cousins were sweeping the porch. I told her that I was sorry I had no job that day. She put her floury hand on my head. She said that my job was to rest, and that it was a real one. I believe each of us is wanted, even on a day when we do nothing at all. I fell asleep to the sound of her rolling pin.' },
+      { voice: 'A skeptic', says: 'My grandpa told me that everything had a job to do. I wanted to test that, so I walked around the house and asked about each thing. The door kept the wind out, and the clock told the time. He had a quick answer every time. Then I stepped on the third stair, and it squeaked. I asked him what the job of the squeak was. He thought for a long while, and he said that he did not know. I think some things just happened, with no job at all. We both laughed, and the stair went on squeaking.' },
+    ],
+    closing: 'Look around the room with a grown-up. Can you find a thing with no job?',
+  },
+  // Pass QR (writer WL2), for Test a push: the lesson makes a test fair by changing one thing. This asks whether you can make a race fair when you want
+  // one side to win, and no answer is the right one. Each voice has a point of its own: take your own hands out of the test; wanting is only a feeling,
+  // and the looking has to be honest; fair as a gift given when you want more (she showed where to cut, and her cousin chose first); and a race cannot
+  // be fair until the rule is made first. Cares: Dad lets the cars go, Mom says go, Grandmother holds the knife, and Grandpa rolls the other ball. Its
+  // lesson: test-a-push.
+  {
+    id: 'w-early-fair-race-my-favorite',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'You race two toy cars, and you want the red one to win. Can you still make the race fair?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I wanted my red car to win, so I let Dad do the pushing. Technically, the test was fairer without my hands.' },
+      { voice: 'An artist says', says: 'I hoped my car would win, and my tummy felt tight. I think wanting is okay, if I still watch with honest eyes.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother cut the cake, and my cousin chose first. I believe being fair is a present, even when we want more.' },
+      { voice: 'A skeptic says', says: 'Grandpa and I rolled balls down the hall. I said mine won. We had no end mark! I think fair needs a rule first.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a red car and a green car, and I loved the red one best. I wanted to know which of them rolled farther. The first time, I pushed them both myself, and the red car won. But I had felt my hand push it a little harder. So I asked my dad to let them both go down the same board. He did not care which one won. Technically, the test was fairer when my own hands were out of it. The green car won that time by a long way. I was a little sad, and I was sure of the answer.' },
+      { voice: 'An artist', says: 'My cousin and I raced our cars across the kitchen floor, and my mom was the one who said go. I wanted my red car to win so much that my tummy felt tight. When the cars stopped, they were very close together. For one second I saw the red one in front. Then I knelt down and looked from the side, and the yellow one was ahead by a nose. I think the wanting was fine, and it was just a feeling. But I had to look with honest eyes, even when the feeling pulled at me. I said that yellow had won.' },
+      { voice: 'A grandparent of faith', says: 'My cousin and I both wanted the bigger piece of cake. My grandmother held the knife. She said that I would show her where to cut, and that my cousin would choose first. I pointed to the middle more carefully than I had ever pointed at anything. The two pieces came out almost the same. I believe being fair is a gift that we give, even when we want more for ourselves. My grandmother said a short thanks over the cake, as she did over everything. My cousin took the piece with the cherry, and I did not mind much.' },
+      { voice: 'A skeptic', says: 'My grandpa and I each rolled a ball down the hall. Mine stopped by the door, and his stopped by the rug. I said that mine had won. He asked me how I knew, and I could not tell him. We had never said where the end was. I think a race could not be fair until we had made the rule first. If I picked the end after I saw the balls, I could make myself the winner every time. So we put a shoe down for the end mark, and we rolled again. He won that one fairly.' },
+    ],
+    closing: 'Race two toys with a grown-up. What will you both keep the same?',
+  },
+  // Pass QR (writer WL2), for Make some shade: the lesson says shade does not stay in one spot all day. This asks whether anything stays just the same
+  // all day long, and no answer is the right one. Each voice has a point of its own: a rock stayed the same in its place and shape and changed in its
+  // warmth, so yes for some things and no for others; nothing looks the same, though the paint has not changed (a white wall at three meals); a love
+  // that stayed the same under a face that changed; and a thing counted and found the same (ten toes, three times). Cares: Dad feels the rock first,
+  // Mom looks at the wall with her, Grandmother is with her all day, and Grandpa watches the counting. Its lesson: make-some-shade.
+  {
+    id: 'w-early-same-all-day',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'Shade moves, and the sky changes color. Does anything stay just the same all day long?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I checked my rock at breakfast, lunch and supper with Dad. Same spot, same size! Technically, it only got warmer.' },
+      { voice: 'An artist says', says: 'I watched our white wall with Mom. Pink in the morning, gold at supper! I think nothing looks one way from morning to night.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kissed my head at morning, noon and night. I believe her love stayed the same all day long.' },
+      { voice: 'A skeptic says', says: 'I counted my toes at breakfast and at bedtime with Grandpa. Ten both times! I think a few things stay, and I checked.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I picked a big rock in our yard, and I checked on it three times in one day. My dad came with me each time. At breakfast it sat by the fence, and it was cool and gray. At lunch it was in the same spot, and it was the same size. But my dad felt it first and said that it was warm, and then I felt it too. At supper it had cooled off again. Technically, the rock had stayed the same in its place and its shape, and it had changed in its warmth. So my answer was yes for some things and no for others.' },
+      { voice: 'An artist', says: 'Our kitchen had one white wall, and I thought that white was just white. One day my mom and I looked at it each time we ate. In the morning the wall was a soft pink. At lunch it was so bright that it was almost blue. At supper it turned gold, like the crust of a pie. I think nothing looked the same all day, and that included a plain wall. The paint had not changed at all. The light on it had changed, and the light was what my eyes saw. I wanted to paint all three walls.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother was busy from the morning until the evening. She cooked and she mended, and she was never still. Her face changed all day long, too. It was sleepy at breakfast and stern when the milk spilled. But she kissed the top of my head in the morning, at noon and again at night. It was the same kiss every time. I believe her love stayed the same all day long, under everything else that changed. I counted on it the way I counted on the floor. She said that she had learned it from her own grandmother.' },
+      { voice: 'A skeptic', says: 'People kept telling me that everything changed. I wanted to find one thing that did not. So I counted my toes at breakfast, and my grandpa watched me do it. There were ten of them. I counted them again after my nap, and there were ten. At bedtime I counted them one last time, very slowly, in case one had gone. There were still ten of them. I think some things did stay the same all day, and I had checked one of them myself. My grandpa said that he would count his own, just to be safe. He had ten as well.' },
+    ],
+    closing: 'Pick one thing in your room. Look at it in the morning, and again at bedtime.',
+  },
+  // Pass QR (writer WL2), for The right place to live: the lesson says a home has to give an animal all five needs. This asks whether taking home a
+  // frog you love is the kind thing to do, and no answer is the right one. Each voice has a point of its own: love was not on the list of what a frog
+  // needs; loving a thing and letting it stay (a picked flower that drooped); not ours to keep, ours to care for (birds fed and never caged); and
+  // nobody can ask a frog, so watch where it goes, which one frog cannot settle for all. Cares: Dad makes the list by the pond, Mom brings the cup of
+  // water, Grandmother feeds the birds, and Grandpa stands back with him by the water. Its lesson: a-place-to-live.
+  {
+    id: 'w-early-keep-the-frog',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'You find a little frog, and you love it. Is taking it home the kind thing to do?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad wrote what a frog needs. My room had air and space, but no pond. Technically, love was not on the list.' },
+      { voice: 'An artist says', says: 'I picked a flower for my room, and it drooped by night. I think loving a thing can mean letting it stay.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother fed the birds and never caged one. I believe they were not ours to keep, only ours to care for.' },
+      { voice: 'A skeptic says', says: 'I asked Grandpa how we could know what a frog wants. It cannot say! I think I should watch where it goes.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I found a small frog by the pond, and I wanted to keep it in my room. My dad was with me, and he said that we should make a list first. He wrote down what a frog needed, and we checked my room for each thing. It had air, and it had some space. It had no pond, no wet mud and nothing that a frog would eat. Technically, my love for the frog was not on the list of things it needed. That was hard for me to hear. We watched the frog for a while instead, and then it hopped back into the reeds.' },
+      { voice: 'An artist', says: 'There was a blue flower by our gate, and I loved it more than any other. I picked it and put it on my pillow, so that it would be near me. By the evening its head hung down, and its blue had gone dull. I felt terrible about it. My mom put it in a cup of water, but it did not stand up again. I think I learned that I could love a thing and let it stay where it was. The next day I sat by the gate with my mom and my crayons. I drew the other blue flowers, and I took the drawing home instead.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother put out crumbs for the birds every morning. A small brown one came so close that I could have touched it. I asked her whether we could catch it and keep it in the kitchen. She shook her head, and she was gentle about it. She said that the bird had been made for the sky and the hedge. I believe the birds were not ours to keep, and that they were ours to care for. So we kept the dish full and the cat indoors. The brown bird came back every day that winter, all by its own choice.' },
+      { voice: 'A skeptic', says: 'Everybody had an idea about what the frog wanted. My cousin said that it wanted to come home with us. I asked my grandpa how any of us could know, since a frog could not say. He said that it was a fair question. So he set the frog down in the grass, halfway between my bucket and the pond. We stood back and waited. It sat still for a moment, and then it hopped toward the water. I think watching where it went was the nearest thing to asking it. I was not sure that one frog spoke for all frogs.' },
+    ],
+    closing: 'Think of an animal you love. Where does it find what it needs?',
+  },
+  // Pass QR (writer WL2), for Who changed this place?: the lesson says living things change a place to get what they need. This asks whose place it is
+  // when a beaver's dam wets the path, and no answer is the right one. Each voice has a point of its own: a count of who lived at a pond and who only
+  // visited; a place can be two things at once (ants on a chalk drawing); the earth as lent, with a row left for whoever comes; and a sign tells people
+  // what people agreed, and tells the rabbit nothing. Cares: Dad makes the marks by the pond, Mom sits on the step, Grandmother is in her garden, and
+  // Grandpa reads the sign to him. Its lesson: who-changed-this-place.
+  {
+    id: 'w-early-whose-stream',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'A beaver builds a dam, and now the path is wet. Whose place is it?',
+    options: ['The beaver\'s', 'Everybody\'s', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Who used our pond? Dad marked them down. Ducks, frogs, a turtle and us! Technically, many lived there, and we only visited.' },
+      { voice: 'An artist says', says: 'Ants walked across my chalk picture on our step. I think the step was theirs too. I drew a road for them.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother thanked the garden before she picked a bean. I believe the earth is lent to us, and to the beaver too.' },
+      { voice: 'A skeptic says', says: 'A sign said the field was for play. Grandpa pointed to a rabbit hole. I think the rabbit never read the sign.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I sat by the pond for a whole morning with a pad of paper. I wanted to know who used the place. He made a mark each time I spotted somebody. There were ducks on the water and frogs at the edge. There was one turtle on a log. Two people walked by with a dog, and then there was us. Technically, many animals lived at that pond, and the people only visited. I had always called it our pond. After that morning I called it the pond, and I walked around the frogs.' },
+      { voice: 'An artist', says: 'I drew a big chalk garden on our front step, and my mom sat beside me. Then a line of ants walked right across my flowers. At first I was mad, because the picture was mine. I watched them for a while. They came out of a crack by the door, and they went back into it. I think that step had been their road long before it was my paper. It was their place and mine at the same time. So I drew a chalk road for them, with a little bridge. They did not use it, and I liked it anyway.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a small garden behind her house. Before she picked the first bean of the summer, she stood still and said thank you. I asked her whom she was thanking, since the garden was hers. She said that the garden had only been lent to her for a while. I believe the earth is lent to us, and to the rabbits and the beavers as well. That was why she left the last row for whoever came in the night. In the morning some of the leaves were always nibbled. She did not mind, and she planted that row again each spring.' },
+      { voice: 'A skeptic', says: 'There was a field near our house with a sign at its gate. My grandpa read it to me, and it said that the field was for children to play in. So I thought the matter was settled. Then he showed me a rabbit hole near the fence, with fresh dirt around it. The rabbit had dug its home there, sign or no sign. I think a sign told people what other people had agreed. It did not tell the rabbit anything. So I could not say whose field it was, and I played at the other end.' },
+    ],
+    closing: 'Look out a window with a grown-up. Who else lives in that place?',
+  },
+  // Pass QR (writer WL2), for Get ready for the weather: the lesson gets ready for weather that is still to come. This asks whether it is silly to
+  // carry an umbrella under a sunny sky, and no answer is the right one. Each voice has a point of its own: a count of ten days, two dry ones against
+  // eight tired arms; ready is a good feeling by itself; getting ready as care for somebody not met yet (an extra sandwich); and nobody can carry
+  // something for every maybe, so pick the likely ones. Cares: Dad keeps the count, Mom walks her to the store, Grandmother takes her on the walks, and
+  // Grandpa asks what else might happen. Its lesson: get-ready-for-weather.
+  {
+    id: 'w-early-umbrella-on-a-sunny-day',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'The sky is sunny, and you carry an umbrella just in case. Is that silly?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I kept count for ten days. I carried my umbrella each day, and it rained on two. Technically, it helped twice.' },
+      { voice: 'An artist says', says: 'I wore rain boots on a dry day with Mom. No puddles came! I felt brave anyway. I think ready is a good feeling.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother packed an extra sandwich on every walk. I believe getting ready can be care for someone we have not met.' },
+      { voice: 'A skeptic says', says: 'I packed mittens in summer, just in case. Grandpa asked what else might happen. Snow? A parade? I think nobody can carry everything.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to know whether carrying an umbrella was worth it. So my dad and I kept count for ten days. Every morning I took my umbrella to school, even when the sky was blue. Every evening he asked me whether I had opened it, and he made a mark. On eight of the days it stayed shut, and my arm got tired. On two of the days it rained hard, and I stayed dry. Technically, the umbrella had helped me twice and done nothing eight times. My dad asked whether two dry days were worth eight tired arms. I said yes, but only just.' },
+      { voice: 'An artist', says: 'I had new yellow rain boots, and I wore them on a day with no clouds at all. My mom said that I did not need them. I wore them anyway, all day. There were no puddles on our way to the store, and my feet got warm. But I felt brave in those boots, as if no weather could catch me out. I think being ready was a good feeling all by itself. It did not need the rain to come. On the way home I stamped in the dry leaves, and that was nearly as good.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother never left the house without an extra sandwich in her bag. I asked her who it was for, and she said that she did not know yet. On most of our walks the sandwich came home again. But one afternoon we met a boy who had dropped his lunch in the mud. She had the sandwich out before he had finished telling us. I believe that getting ready is a way to care for somebody we have not met yet. My grandmother thought of each day that way. She packed the next sandwich that same evening.' },
+      { voice: 'A skeptic', says: 'I liked to be ready, so one summer morning I packed my mittens for a walk with my grandpa. I said that it was just in case. He asked me what else might happen, and I began to think. It might rain, or it might get dark. There might be snow, or a parade! Soon I wanted a flashlight, a coat and a very big drum. My bag was too heavy to lift. I think I could not carry something for every maybe. I had to pick the maybes that were likely. I took a hat, and I left the mittens on the stairs.' },
+    ],
+    closing: 'Ask a grown-up what tomorrow may bring. What would you get ready?',
+  },
+  // End of pass QR (writer WL2), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

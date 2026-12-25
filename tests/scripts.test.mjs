@@ -180,6 +180,9 @@ const PICTURE_NAMES = {
   // Choices, earning, saving and trading (pass QT, engineer EC: Needs, wants and choices to Trading and markets): a line names every picture
   // it shows, by the word or two that tell it (qtecHeard).
   money: { every: true, unnamed: (h, said) => L.qtecTokens(h).filter((t) => !L.qtecHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtecName(t)) },
+  // A little juice stand (pass QT, engineer BU: Earning money to Borrow, lend and make): a line names every picture it shows, by the word or two
+  // that tell it (qtbuHeard).
+  stall: { every: true, unnamed: (h, said) => L.qtbuTokens(h).filter((t) => !L.qtbuHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtbuName(t)) },
   // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line
   // names every picture it shows, by the word or two that tell it (qrs4Heard).
   serve: { every: true, unnamed: (h, said) => L.qtcaTokens(h).filter((t) => !L.qtcaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtcaName(t)) },

@@ -49129,7 +49129,7 @@ export const QRS1_THINGS = {
   flashlight: { name: 'the flashlight', heard: 'flashlights?', makes: true, when: 'makes light when somebody clicks it on.' },
   firefly: { name: 'the firefly', heard: 'firefl(?:y|ies)', makes: true, when: 'is a little beetle that glows with light it makes itself.' },
   screen: { name: 'the tablet', heard: 'tablets?', makes: true, when: 'has a screen that glows with light when it is on.' },
-  moon: { name: 'the moon', heard: 'moon', makes: false, why: 'shines with light that comes from the sun.' },
+  moon: { name: 'the moon', heard: 'moon', makes: false, why: 'only bounces light that lands on it, and it makes none.' },
   mirror: { name: 'the mirror', heard: 'mirrors?', makes: false, why: 'only bounces back light that lands on it.', dark: 'only bounces light, and in this dark room there is none to bounce.' },
   window: { name: 'the window', heard: 'windows?', makes: false, lets: 'all', why: 'lets light in from outside, and it makes none.' },
   ball: { name: 'the ball', heard: 'balls?', makes: false, why: 'makes no light. We see it when light lands on it.', dark: 'makes no light, so we could not see the ball in the dark either.' },

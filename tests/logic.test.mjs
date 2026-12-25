@@ -41852,7 +41852,7 @@ const qtcbtFits = (q) => { const P = q.prompt; const S = q.story || ''; const v 
   if ((m = /^(?:Is it time to buy the ([a-z ]+)|Does the ([a-z ]+) wait for now)\?$/.exec(P))) { const word = { kite: 'kite', ball: 'ball', toycar: 'toy car', puzzle: 'puzzle', game: 'board game' }[qtcbtBare(v[1])]; if (word !== (m[1] || m[2])) return null; const time = v[0] === 'jar.some' && !/still needs/.test(S) && /needs are paid for/.test(S); return yn(m[1] ? time : !time); }
   if (/^(?:Is this a tradition|Did this happen just one time)\?$/.test(P)) { const again = /^Every |again next|again tonight/.test(S); const once = /^One time|never did it again/.test(S); const t = qtcbtBare(v[0]); if (again === once || !QTCBT_DOES[t].test(S)) return null; return yn(/tradition/.test(P) === again); }
   if (P === 'Are they alike in this way, or different?') { const x = /^One family (.+?)\. The other family (.+?)\.$/.exec(S); return x ? [x[1] === x[2] ? 'Alike' : 'Different'] : null; }
-  if ((m = /^What is (the same for both families|different for the two families)\?$/.exec(P))) { const x = [...S.matchAll(/On (\w+), \w+'s family (.+?) with (an? \w+)\./g)]; if (x.length !== 2) return null; const same = [1, 2, 3].map((i) => x[0][i] === x[1][i]); const want1 = /same/.test(m[1]); const names = ['The day', 'What they do', 'Who comes']; if (!v.every((t, i) => QTCBT_DOES[qtcbtBare(t)].test(x[i][2]))) return null; return names.filter((n, i) => same[i] === want1); }
+  if ((m = /^What is (the same|different)\?$/.exec(P))) { const x = [...S.matchAll(/On (\w+), \w+'s family (.+?) with (an? \w+)\./g)]; if (x.length !== 2) return null; const same = [1, 2, 3].map((i) => x[0][i] === x[1][i]); const want1 = /same/.test(m[1]); const names = ['The day', 'What they do', 'Who comes']; if (!v.every((t, i) => QTCBT_DOES[qtcbtBare(t)].test(x[i][2]))) return null; return names.filter((n, i) => same[i] === want1); }
   if (P === 'What will they do now?') { const parts = S.split(/(?<=\.) /); if (parts.length !== 3) return null; const now = QTCBT_TIME.find(([re]) => re.test(parts[2])); const told = parts.slice(0, 2).filter((p) => now[0].test(p)); return told.length !== 1 ? null : by((t) => QTCBT_DOES[t].test(told[0])); }
   if (/^Which words (?:are kind|could hurt a friend)\?$/.test(P)) { const hurt = (c) => /silly|better|wrong|Nobody/.test(c); return cs.filter((c) => hurt(c) === /hurt/.test(P)); }
   if (P === 'Which one helps?' || /^Which one (?:keeps|cooks|washes|helps us|lets|takes us|cleans)/.test(P)) { const j = qtcbtJob(P === 'Which one helps?' ? S : P); return j ? by((t) => QTCBT_CAN[t].includes(j)) : null; }
@@ -42443,6 +42443,41 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   const through = (src) => /const lettersDrawn = [^;]*?letterSpacing: 6 \* ch\.length, lineHeight: 0, verticalAlign: 'middle', pointerEvents: 'none' \}/.test(src);
   ok('the gap between two letters lets a tap through to the answer under it (pass QR; the old gap, planted, caught)', through(ui) && !through(ui.replace("verticalAlign: 'middle', pointerEvents: 'none' }", "verticalAlign: 'middle' }")));
 })(); }
+// Pass QT's screen read of kindergarten's civics, money, speaking and art lessons (reader SQ2): what a child sees must say what the voice
+// says, big enough to see on a phone. Each check also runs on the fault the read found, planted back, and must catch it.
+{ await (async () => { const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const mods = L.COURSES.filter((c) => ['civics-k', 'econ-k', 'business-k', 'speech-k', 'arts-k'].includes(c.id)).flatMap((c) => c.modules);
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+  // Every picture of somebody being paid draws three coins, so a line beside one that names a number of coins says three.
+  const paysWrong = (lines) => lines.filter(({ say, show }) => show && show.kind === 'money' && /(?:^|\+)paid\./.test(show.show || '') && [...say.matchAll(/pays \w+ (\w+) coins?/g)].some((m) => NUM[m[1]] !== 3)).map((x) => x.say);
+  const lines = mods.flatMap((m) => m.lesson.script || []);
+  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 34 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
+    && paysWrong([{ say: 'Isidro washes his aunt\'s car with her, and she pays him two coins.', show: { kind: 'money', show: 'paid.wash' } }]).length === 1, paysWrong(lines).join(' | '));
+  // Three things a child listened for stand in one row, so none of them waits under the fold.
+  const heard = ['spk-hear-detail', 'spk-which-step', 'spk-left-out', 'spk-on-topic']; const stacked = (qs) => qs.filter((q) => q.choices.length === 3 && q.choices.every((c) => /^(?:icon|swatch):/.test(c)) && !q.sideBySide).length;
+  const asked = heard.flatMap((g) => Array.from({ length: 60 }, (_, i) => L.GENERATORS[g](L.makeRng(i + 1))));
+  ok('SQ2: the things a child listened for stand in one row on every screen, and the same screens without the mark are caught', stacked(asked) === 0 && stacked(asked.map(({ sideBySide, ...q }) => q)) > 100, `${stacked(asked)} stacked`);
+  // The drawn answers of these courses take the narrow padding three pictures in a row need, or each is drawn a sixth smaller.
+  const roomy = (text) => ['atlas', 'serve', 'civic', 'hearth', 'money', 'stall', 'studio'].filter((k) => !new RegExp(`const snugTiles = [^\\n]*\\(\\?:[a-z|]*\\b${k}\\b`).test(text));
+  ok('SQ2: three drawn answers in a row take the narrow padding in all seven kinds of picture, and the list without them is caught', roomy(ui).length === 0 && roomy(ui.replace('|atlas|serve|civic|hearth|money|stall|studio):', '):')).length === 7, roomy(ui).join(' '));
+  // The orange of Spain is small on the map, so the star that marks it is smaller still and the color shows round it.
+  const star = (text) => Number((/qtcduiStar\(QTCD_ON\.sea\(at\)\[0\], QTCD_ON\.sea\(at\)\[1\], ([\d.]+)/.exec(text) || [])[1]);
+  ok('SQ2: the star on the ocean map leaves orange Spain showing round it', star(ui) > 3 && star(ui) <= 5 && star(ui.replace('QTCD_ON.sea(at)[1], 4.8', 'QTCD_ON.sea(at)[1], 7.5')) > 5, String(star(ui)));
+  // The birthday cake's candles are its age, never four candles beside a number.
+  ok('SQ2: a birthday cake\'s candles are the digits of its age', /f\.kind === 'age'\) return <g>\{plain\}\{\[\.\.\.String\(f\.n\)\]/.test(ui) && !/f\.kind === 'age'\) return <g>\{plain\}\{\[28, 43, 57, 72\]/.test(ui));
+  // Two prices stand over the coins that pay them, so a coin is wide enough to count on a phone.
+  ok('SQ2: two prices with the coins to pay them stand the prices over the coins', /const pay = !tile && toks\.length === 3/.test(ui) && L.GENERATORS['ek-both'] !== undefined && Array.from({ length: 40 }, (_, i) => L.GENERATORS['ek-both'](L.makeRng(i + 1))).every((q) => /^tag\.[a-z]+\.\d+\+tag\.[a-z]+\.\d+\+coins\.\d+$/.test(q.visual.show)));
+  // The pictures of five long questions are drawn smaller, so Check answer stays above the fold of a 375 by 667 phone (it sat as low as 707).
+  const FOLD = { 'ck-fam-both': 220, 'ck-fam-kind': 144, 'ck-why-work': 150, 'ck-where-word': 172, 'ck-live-why': 204 };
+  const big = (make) => Object.keys(FOLD).filter((g) => Array.from({ length: 30 }, (_, i) => make(g, i + 1)).some((q) => !(q.visual.size <= FOLD[g])));
+  const draw = (g, i) => L.GENERATORS[g](L.makeRng(i)); ok('SQ2: the pictures of the five tallest questions leave Check answer above the fold of a short phone, and each at its usual size is caught', big(draw).length === 0 && big((g, i) => { const { size, ...visual } = draw(g, i).visual; return { visual }; }).length === 5, big(draw).join(' '));
+  // What changed in the song: the words after a right tap say which way it went, never both ways at once (it said "It got louder or softer").
+  const vague = (rows) => rows.filter(([kind, , says]) => !{ fast: /^The beats got (?:faster|slower)\.$/, loud: /^It got (?:louder|softer)\.$/, high: /^The pitch went (?:up|down)\.$/ }[kind].test(says)).length;
+  ok('SQ2: each song says which way it changed, and the old words for both ways are caught', L.QTSA_SONGS.length === 12 && vague(L.QTSA_SONGS) === 0 && vague([['loud', '', 'It got louder or softer.']]) === 1);
+  // A piece on a tile is drawn at the scale of the board it goes on, so the one that matches looks the same size.
+  const boards = Array.from({ length: 40 }, (_, i) => L.GENERATORS['ak-make-balance'](L.makeRng(i + 1)));
+  ok('SQ2: the board to balance is drawn at its pieces\' own scale', boards.every((q) => q.visual.size === 136) && /qtsaBits\(f\.s, 50, 50, alone \? 1\.28 : 1, e\)/.test(ui));
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

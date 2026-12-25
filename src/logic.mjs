@@ -11438,7 +11438,7 @@ function K_SCIENCE_MODULES() { return [
     lesson: {
       paragraphs: [
         'A magnet can pull some things toward it, even before it touches them. It pulls things made of iron or steel, and steel is mostly iron. A nail, a screw and a soup can are all steel.',
-        'A magnet does not pull wood, cloth or rock. It does not pull every metal, either. A penny and a sheet of foil are metal, and they have no iron or steel in them.',
+        'A magnet does not pull wood, cloth or rock. It does not pull every metal, either. A penny and a sheet of foil are metal, and neither one is made of iron or steel.',
         'A magnet\'s pull is strong up close and weak far away, and it can go right through paper. That is how a magnet holds your drawing on a steel fridge door.',
         'A magnet has two ends. When two different ends face each other, the magnets pull together. When two ends that are the same face each other, they push apart. Turn one magnet around, and you can change a push into a pull.',
         'Magnets never go in your mouth. Keep them away from babies, who put things in their mouths. If anyone swallows a magnet, tell a grown-up right away.',
@@ -11451,7 +11451,7 @@ function K_SCIENCE_MODULES() { return [
         { say: 'A magnet pulls things made of iron or steel, and steel is mostly iron. This nail is steel. This screw is steel, and so is this soup can.', show: { kind: 'row', items: [{ kind: 'icon', name: 'nail' }, { kind: 'icon', name: 'screw~big' }, { kind: 'icon', name: 'can~soup' }] } },
         { say: 'Does a magnet pull these scissors? Yes, because the blades are steel. It pulls this fridge door too, because the door is steel.', show: { kind: 'pair', a: { kind: 'icon', name: 'scissors' }, b: { kind: 'icon', name: 'fridge' } } },
         { say: 'Does a magnet pull this sock? No, and it does not pull a block of wood or a rock. The rock is not made of iron or steel.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'block~wood' }, { kind: 'icon', name: 'rock' }] } },
-        { say: 'Here is a tricky one. This penny is metal and this foil is metal, and a magnet pulls neither one. They have no iron or steel in them.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'foil~sheet' } } },
+        { say: 'Here is a tricky one. This penny is metal and this foil is metal, and a magnet pulls neither one. Neither one is made of iron or steel.', show: { kind: 'pair', a: { kind: 'icon', name: 'penny' }, b: { kind: 'icon', name: 'foil~sheet' } } },
         { say: 'Which one will a magnet pull? The nail. Which one will a magnet leave behind? The crayon, because it is made of wax.', show: { kind: 'pair', a: { kind: 'icon', name: 'nail' }, b: { kind: 'icon', name: 'crayon' } } },
         { say: 'Now this magnet is far from the clip, and far away its pull is weak. What will the clip do? Stay where it is, until the magnet comes closer.', show: { kind: 'icon', name: 'magnet~far-clip' } },
         { say: 'This time there is paper between the magnet and the clip. What will the clip do? Jump to the magnet! A magnet can pull right through a sheet of paper, as long as the clip is close.', show: { kind: 'icon', name: 'magnet~paper-clip' } },

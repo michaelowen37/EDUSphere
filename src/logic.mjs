@@ -6162,7 +6162,7 @@ function WRITINGK_MODULES() { return [
       pictures: [{ serial: 'P438', alt: 'A brown dog digging a hole in a vegetable garden, soil flying up behind him, while a girl with two short black puffs and dark brown skin in a green shirt laughs beside him, a flowerpot in her hands', step: 1 }],
       script: [
         { say: 'A sentence has two parts, a part that says who and a part that says what they do. The frog hops! The frog is who, and hops is what it does.', show: { kind: 'jot', show: 'one.frog+act.hop' } },
-        { say: 'Tap who, then tap what they do. The dog, then digs, and you have made a whole sentence! The dog digs.', show: { kind: 'jot', show: 'one.dog+act.dig' } },
+        { say: 'Tap who, then tap what they do. The dog, then digs, and you have made a whole sentence! The brown dog digs.', show: { kind: 'jot', show: 'one.dog+act.dig' } },
         { say: 'Here are three cards for what somebody does, hops, sleeps and swims. Which one would you do in a pond?', show: { kind: 'jot', show: 'act.hop+act.sleep+act.swim' } },
         { say: 'Here are three more, sings, reads and paints, and there is a card for digs too.', show: { kind: 'jot', show: 'act.sing+act.read+act.paint' } },
         { say: 'Listen for who does it. Next to the bear, the duck sings. Who sings? The duck does, because the bear is only close by, so tap the duck and then tap sings.', show: { kind: 'jot', show: 'one.bear+do.duck.sing' } },

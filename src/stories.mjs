@@ -15931,6 +15931,10 @@ export const COLOR_PAGES = {
   'count-to-100': ['D442', 'A girl standing on a school rug beside a big wall chart of empty squares, a shelf with three books and a plant in a pot on the other side of her, drawn as an outline to color'],
   // Heavier and holds more's coloring page (pass QQ, engineer KC8): a balance with a rock and a feather, a tall vase and a short tub, and a bucket.
   'heavier-and-holds-more': ['D443', 'A classroom table with a two-pan balance, a big round rock in the low pan and one feather in the high pan, a tall thin vase and a short wide tub beside it, a bucket with a handle on the floor, a window with a striped curtain and a shelf of plain boxes behind'],
+  // Coloring pages of the three new plant and animal lessons (pass QR, engineer S5): a garden, four animals that grab, and a bean's life. No people.
+  'find-the-plant-parts': ['D491', 'A tall tomato plant with round tomatoes, star-shaped flowers and big leaves in a garden bed, its roots spreading out in the soil below, a pumpkin on its long vine beside it and an apple tree with a thick trunk behind a picket fence, drawn as an outline to color'],
+  'what-is-that-part-for': ['D492', 'A big elephant holding a leafy branch in its curled trunk, an owl gripping a tree limb with its feet, a crab with two open claws on a flat rock, and a frog at the edge of a pond with its long tongue out toward a small round fly, drawn as an outline to color'],
+  'a-plant-diary': ['D493', 'Four big round flowerpots in a row on a striped windowsill, a tiny two-leaf seedling in the first, a short leafy bean plant in the second, a taller bean plant with open flowers in the third and a bean plant with long pods in the last, a sun outside the window, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

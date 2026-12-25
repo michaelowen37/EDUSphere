@@ -2812,7 +2812,16 @@ const ICON_LOOKS = {
   // I like books! and Pick a book (pass OC): three pages of a picture book, each with three things to find (BookPage, above), and three
   // books whose fronts show what each is about, a truck, a dog or the sea (BookCover, above).
   // The pages of A picture dictionary (pass QR, engineer L8), one for each letter QR8_PAGES has.
-  'page~abc-b': ({ dk }) => <QR8Page dk={dk} letter="b" />, 'page~abc-c': ({ dk }) => <QR8Page dk={dk} letter="c" />, 'page~abc-d': ({ dk }) => <QR8Page dk={dk} letter="d" />, 'page~abc-f': ({ dk }) => <QR8Page dk={dk} letter="f" />, 'page~abc-g': ({ dk }) => <QR8Page dk={dk} letter="g" />, 'page~abc-h': ({ dk }) => <QR8Page dk={dk} letter="h" />, 'page~abc-m': ({ dk }) => <QR8Page dk={dk} letter="m" />, 'page~abc-o': ({ dk }) => <QR8Page dk={dk} letter="o" />, 'page~abc-s': ({ dk }) => <QR8Page dk={dk} letter="s" />, 'page~abc-t': ({ dk }) => <QR8Page dk={dk} letter="t" />,
+  'page~abc-b': ({ dk }) => <QR8Page dk={dk} letter="b" />,
+  'page~abc-c': ({ dk }) => <QR8Page dk={dk} letter="c" />,
+  'page~abc-d': ({ dk }) => <QR8Page dk={dk} letter="d" />,
+  'page~abc-f': ({ dk }) => <QR8Page dk={dk} letter="f" />,
+  'page~abc-g': ({ dk }) => <QR8Page dk={dk} letter="g" />,
+  'page~abc-h': ({ dk }) => <QR8Page dk={dk} letter="h" />,
+  'page~abc-m': ({ dk }) => <QR8Page dk={dk} letter="m" />,
+  'page~abc-o': ({ dk }) => <QR8Page dk={dk} letter="o" />,
+  'page~abc-s': ({ dk }) => <QR8Page dk={dk} letter="s" />,
+  'page~abc-t': ({ dk }) => <QR8Page dk={dk} letter="t" />,
   'page~park': ({ dk }) => <BookPage dk={dk} scene="park" />,
   'page~sea': ({ dk }) => <BookPage dk={dk} scene="sea" />,
   'page~sky': ({ dk }) => <BookPage dk={dk} scene="sky" />,

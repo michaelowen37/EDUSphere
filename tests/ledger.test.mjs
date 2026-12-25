@@ -508,7 +508,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // copies, are merged (the read finds a story's grade by its lesson), and 1,879 since the merge brought the pass's other eighteen, 90 more:
   // 25 stories and 125 pictures in all, each a pre-K lesson's, from 1,754 (code read CR's F2).
   // 1,910 since pass QQ's kindergarten Counting: 25 short story pictures and 6 of its first long story, 31 more, from 1,879.
-  const NAME_FLOOR = 1910; const hits = []; let read = 0; let readMastery = 0;
+  // 2,015 since pass QR's 21 kindergarten short stories (S4812 to S4916), 105 more, from 1,910.
+  const NAME_FLOOR = 2015; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

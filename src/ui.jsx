@@ -2074,7 +2074,71 @@ function QRS3RockPile({ kind, dk }) {
   const spots = [[4, 5], [50, 5], [27, 49]];
   return <g><rect x="2" y="2" width="96" height="96" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" />{QRS3_ROCK_PILES[kind].map((look, i) => <g key={look} transform={`translate(${spots[i][0]} ${spots[i][1]}) scale(0.46)`}><QRS3Rock look={look} dk={false} piled /></g>)}<g transform="translate(20 85)">{QRS3_LADYBUG(false)}</g></g>;
 }
+// What people use from the Earth (pass QR, engineer S3; Using rocks, soil and water). QRS3Earth draws the six things on one kind of tray, so only
+// what lies on it tells them apart: big rocks, gravel, soil, clay with finger dents, sand and water. QRS3Use draws a use as a small picture on
+// one kind of card: a wall, a step, a driveway, a road, a garden, a field, bricks, a pot, a bowl, a sandcastle, a glass, a window, and five
+// ways to use water. Both are paper-light inside in both themes, so their drawings use one set of colors.
+const QRS3_STONE = { fill: '#A9B0AC', stroke: '#4E5652', strokeWidth: 3, strokeLinejoin: 'round' }; const QRS3_INK = { fill: 'none', stroke: '#4A3B2C', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' };
+const QRS3_DOTS = (list, r, fill) => list.map(([x, y]) => <circle key={`${x}.${y}`} cx={x} cy={y} r={r} fill={fill} />);
+const QRS3_EARTH_ART = {
+  rocks: <g {...QRS3_STONE}><path d="M14 72 L18 50 L36 44 L48 56 L46 74 Z" /><path d="M46 74 L50 52 L68 44 L86 56 L86 74 Z" fill="#C5CAC2" /><path d="M32 46 L40 24 L60 20 L70 40 L52 54 L46 52 Z" fill="#8E9690" /></g>,
+  gravel: <g fill="#B7BDB8" stroke="#4E5652" strokeWidth="2">{[[20, 70], [31, 72], [42, 70], [53, 72], [64, 70], [75, 72], [26, 61], [37, 60], [48, 62], [59, 60], [70, 62], [32, 51], [43, 50], [54, 52], [65, 51], [39, 41], [50, 40], [59, 43], [48, 31]].map(([x, y], i) => <path key={x + y} d={`M${x - 5} ${y + 3} L${x - 3} ${y - 4} L${x + 3} ${y - 5} L${x + 6} ${y + 1} L${x + 2} ${y + 5} Z`} fill={['#B7BDB8', '#8E9690', '#D5D9D2'][i % 3]} />)}</g>,
+  soil: <g><path d="M12 76 Q20 58 30 54 Q38 34 52 36 Q66 36 72 54 Q84 60 88 76 Z" fill="#6B4527" stroke="#3E2613" strokeWidth="3" strokeLinejoin="round" />{QRS3_DOTS([[30, 66], [44, 50], [58, 48], [52, 64], [68, 66], [76, 72], [38, 72]], 2.6, '#A87B4F')}{QRS3_DOTS([[36, 60], [50, 56], [64, 58], [24, 72], [60, 72]], 2.6, '#3E2613')}<path d="M44 68 Q50 62 56 68 T68 66" fill="none" stroke="#D98C86" strokeWidth="4" strokeLinecap="round" /></g>,
+  clay: <g><path d="M18 74 Q12 50 30 42 Q38 28 54 34 Q76 32 80 50 Q90 66 82 76 Z" fill="#C4714A" stroke="#6E3318" strokeWidth="3" strokeLinejoin="round" /><g fill="#9C5230"><ellipse cx="38" cy="50" rx="6" ry="8" transform="rotate(20 38 50)" /><ellipse cx="54" cy="47" rx="6" ry="8" /><ellipse cx="69" cy="53" rx="6" ry="8" transform="rotate(-20 69 53)" /></g><path d="M28 66 Q48 60 72 68" fill="none" stroke="#E39B78" strokeWidth="4" strokeLinecap="round" /></g>,
+  sand: <g><path d="M10 76 Q34 62 50 32 Q66 62 90 76 Z" fill="#EBCB85" stroke="#7D6124" strokeWidth="3" strokeLinejoin="round" />{QRS3_DOTS([[50, 44], [44, 54], [54, 56], [38, 64], [48, 66], [60, 66], [28, 71], [40, 72], [54, 73], [68, 71], [76, 73]], 1.5, '#8F6F2B')}</g>,
+  water: <g><path d="M8 52 Q18 46 29 52 T50 52 T71 52 T92 52 V80 H8 Z" fill="#7DB9E6" stroke="#2A5488" strokeWidth="3" strokeLinejoin="round" /><path d="M22 64 Q29 59 36 64 M52 68 Q60 62 68 68" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" /></g>,
+};
+function QRS3Earth({ kind, dk }) {
+  return <g><rect x="2" y="4" width="96" height="92" rx="16" fill="#FBF6E9" stroke={dk ? '#D9C49A' : '#7A6238'} strokeWidth="3.5" /><clipPath id={`qrs3tub${kind}`}><rect x="10" y="10" width="80" height="78" /></clipPath><g clipPath={`url(#qrs3tub${kind})`}>{QRS3_EARTH_ART[kind]}</g><path d="M8 66 H92 L88 84 Q87 88 82 88 H18 Q13 88 12 84 Z" fill="#8FB59A" stroke="#33553F" strokeWidth="3" strokeLinejoin="round" /></g>;
+}
+const QRS3_WATER_TAP = <g><path d="M30 8 V22 H52 Q60 22 60 32" fill="none" stroke="#5C6770" strokeWidth="9" strokeLinejoin="round" /><path d="M20 10 H40" stroke="#5C6770" strokeWidth="6" strokeLinecap="round" /></g>;
+const QRS3_USE_ART = {
+  wall: <g {...QRS3_STONE}>{[[10, 66, 26], [38, 66, 22], [62, 66, 28], [16, 48, 24], [42, 48, 28], [72, 48, 16], [12, 30, 30], [44, 30, 20], [66, 30, 22]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height="16" rx="6" fill={['#A9B0AC', '#C5CAC2', '#8E9690'][i % 3]} />)}<path d="M4 84 H96" stroke="#4F7A3A" strokeWidth="5" /></g>,
+  step: <g><rect x="28" y="8" width="44" height="54" rx="2" fill="#A9743F" stroke="#4A2F16" strokeWidth="3" /><circle cx="63" cy="38" r="3.4" fill="#F2C14E" /><path d="M14 66 Q16 60 24 60 H78 Q86 61 87 68 L84 78 H18 Z" {...QRS3_STONE} fill="#C5CAC2" /><path d="M30 68 L42 71 M56 66 L70 70" fill="none" stroke="#4E5652" strokeWidth="2.4" /><path d="M4 82 H96" stroke="#4F7A3A" strokeWidth="6" /></g>,
+  driveway: <g><rect x="8" y="10" width="84" height="80" fill="#A8CF8A" /><path d="M34 46 L66 46 L88 90 L12 90 Z" fill="#CDD1CB" stroke="#4E5652" strokeWidth="2.6" />{QRS3_DOTS([[40, 54], [52, 56], [62, 54], [34, 66], [46, 68], [58, 66], [68, 68], [28, 80], [40, 80], [52, 82], [64, 79], [76, 82]], 3.4, '#7C847E')}{QRS3_DOTS([[46, 61], [57, 60], [40, 73], [52, 75], [64, 73], [34, 84], [58, 86], [70, 86]], 2.8, '#4E5652')}<path d="M26 32 L50 13 L74 32 Z" fill="#B5533C" stroke="#5E2416" strokeWidth="2.6" strokeLinejoin="round" /><rect x="32" y="32" width="36" height="15" fill="#F4E3C1" stroke="#5E4A26" strokeWidth="2.6" /></g>,
+  road: <g><path d="M8 28 H92 V46 H8 Z" fill="#3F4650" stroke="#24291F" strokeWidth="2.6" /><path d="M14 37 H28 M40 37 H56 M68 37 H84" stroke="#F7D774" strokeWidth="4" /><rect x="8" y="46" width="84" height="28" fill="#D5D9D2" stroke="#4E5652" strokeWidth="2.6" />{[[16, 54], [27, 60], [38, 53], [49, 61], [60, 54], [71, 60], [82, 54], [18, 67], [38, 68], [60, 68], [80, 68]].map(([x, y]) => <path key={x + y} d={`M${x - 5} ${y + 3} L${x - 2} ${y - 4} L${x + 5} ${y - 2} L${x + 3} ${y + 4} Z`} fill="#8E9690" stroke="#4E5652" strokeWidth="1.8" />)}<rect x="8" y="74" width="84" height="14" fill="#8A5E38" stroke="#3E2613" strokeWidth="2.6" /><path d="M34 26 L38 17 H54 L60 26 Z" fill="#6AA0DA" stroke="#2A5488" strokeWidth="2.4" /><rect x="28" y="20" width="38" height="8" rx="3" fill="#D9473B" stroke="#7E241B" strokeWidth="2.4" />{QRS3_DOTS([[36, 28], [58, 28]], 4, '#24291F')}</g>,
+  garden: <g><rect x="8" y="48" width="84" height="40" fill="#6B4527" stroke="#3E2613" strokeWidth="2.6" />{[24, 50, 76].map((x) => <g key={x}><path d={`M${x - 7} 50 H${x + 7} L${x} 80 Z`} fill="#EE8A3A" stroke="#8A4412" strokeWidth="2.6" strokeLinejoin="round" /><path d={`M${x} 49 Q${x - 14} 36 ${x - 10} 20 M${x} 49 V16 M${x} 49 Q${x + 14} 36 ${x + 10} 20`} fill="none" stroke="#3F7A34" strokeWidth="4.5" strokeLinecap="round" /></g>)}</g>,
+  field: <g><rect x="8" y="66" width="84" height="22" fill="#6B4527" stroke="#3E2613" strokeWidth="2.6" />{[22, 42, 62, 80].map((x) => <g key={x}><path d={`M${x} 68 V16`} stroke="#3F7A34" strokeWidth="4.5" strokeLinecap="round" /><path d={`M${x} 60 Q${x - 12} 52 ${x - 9} 40 M${x} 54 Q${x + 12} 46 ${x + 9} 34`} fill="none" stroke="#3F7A34" strokeWidth="4" strokeLinecap="round" /><ellipse cx={x + 1} cy="30" rx="4.5" ry="10" fill="#F2C14E" stroke="#7A5E12" strokeWidth="2.4" /></g>)}</g>,
+  bricks: <g fill="#CB5F45" stroke="#6E2A18" strokeWidth="3">{[[10, 68, 38], [50, 68, 38], [22, 50, 26], [50, 50, 30], [10, 32, 38], [50, 32, 38]].map(([x, y, w]) => <rect key={x + y} x={x} y={y} width={w} height="16" rx="2" />)}</g>,
+  pot: <g><path d="M24 34 H76 L68 86 H32 Z" fill="#CB7A50" stroke="#6E3318" strokeWidth="3" strokeLinejoin="round" /><rect x="18" y="22" width="64" height="15" rx="4" fill="#D98C63" stroke="#6E3318" strokeWidth="3" /><path d="M36 46 L40 76" stroke="#EDB395" strokeWidth="5" strokeLinecap="round" /></g>,
+  bowl: <g><path d="M10 38 H90 Q86 78 58 80 H42 Q14 78 10 38 Z" fill="#CB7A50" stroke="#6E3318" strokeWidth="3" strokeLinejoin="round" /><ellipse cx="50" cy="38" rx="40" ry="10" fill="#9C5230" stroke="#6E3318" strokeWidth="3" /><path d="M18 54 Q50 66 82 54" fill="none" stroke="#F6E3CF" strokeWidth="4" strokeDasharray="8 6" /></g>,
+  castle: <g><path d="M8 86 Q50 74 92 86 Z" fill="#EBCB85" stroke="#7D6124" strokeWidth="3" /><path d="M16 82 V40 H22 V46 H28 V40 H34 V54 H40 V34 H46 V40 H54 V34 H60 V54 H66 V40 H72 V46 H78 V40 H84 V82 Z" fill="#EBCB85" stroke="#7D6124" strokeWidth="3" strokeLinejoin="round" /><path d="M43 82 V70 Q50 60 57 70 V82 Z" fill="#8F6F2B" /><path d="M50 34 V14 L64 20 L50 26" fill="#D9473B" stroke="#7E241B" strokeWidth="2.6" strokeLinejoin="round" />{QRS3_DOTS([[25, 58], [30, 70], [70, 60], [75, 72], [50, 50], [22, 74], [64, 72]], 1.8, '#8F6F2B')}</g>,
+  glass: <g><path d="M28 14 H72 L66 86 H34 Z" fill="#D6EEF8" stroke="#3F6C82" strokeWidth="3.5" strokeLinejoin="round" /><path d="M38 24 L42 70" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" /></g>,
+  window: <g><rect x="16" y="12" width="68" height="74" fill="#CFEAF7" stroke="#6E4420" strokeWidth="7" /><path d="M50 12 V86 M16 49 H84" stroke="#6E4420" strokeWidth="5" /><path d="M26 34 L38 22 M60 72 L74 58" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" /></g>,
+  drink: <g>{QRS3_WATER_TAP}<path d="M60 36 V60" stroke="#5B9BD5" strokeWidth="7" /><path d="M42 48 H78 L73 88 H47 Z" fill="#E8F5FB" stroke="#3F6C82" strokeWidth="3" strokeLinejoin="round" /><path d="M45 66 H75.5 L73 87 H47.5 Z" fill="#7DB9E6" /></g>,
+  wash: <g>{QRS3_WATER_TAP}<path d="M60 36 V56" stroke="#5B9BD5" strokeWidth="9" /><path d="M10 60 Q34 50 58 58 Q74 58 82 64 Q74 74 54 72 Q30 78 10 76 Z" fill="#C68B5E" stroke="#5E3A1C" strokeWidth="3" strokeLinejoin="round" /><path d="M40 62 Q56 60 70 65" fill="none" stroke="#5E3A1C" strokeWidth="2.4" /><g fill="#FFFFFF" stroke="#5B9BD5" strokeWidth="2">{[[36, 54, 6], [48, 50, 5], [76, 58, 5], [28, 64, 5]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}</g><path d="M50 80 V88 M62 78 V88 M74 74 V84" stroke="#5B9BD5" strokeWidth="4" strokeLinecap="round" /></g>,
+  cook: <g><path d="M16 46 H84 V74 Q84 82 76 82 H24 Q16 82 16 74 Z" fill="#9AA6AE" stroke="#3E474D" strokeWidth="3" /><path d="M16 54 H6 M84 54 H94" stroke="#3E474D" strokeWidth="6" strokeLinecap="round" /><ellipse cx="50" cy="46" rx="34" ry="8" fill="#7DB9E6" stroke="#3E474D" strokeWidth="3" /><path d="M32 46 Q40 40 48 46 T66 46" fill="none" stroke="#F7D774" strokeWidth="4" strokeLinecap="round" /><path d="M36 32 Q30 25 36 18 M52 32 Q46 23 52 14 M68 32 Q62 25 68 18" fill="none" stroke="#7E8A92" strokeWidth="4" strokeLinecap="round" /></g>,
+  hose: <g><path d="M4 88 Q20 88 20 72 L30 60" fill="none" stroke="#2F6B4C" strokeWidth="9" strokeLinecap="round" /><path d="M24 68 L38 52" stroke="#C99A2E" strokeWidth="10" /><path d="M38 52 Q56 22 74 46 M40 54 Q58 34 70 54 M37 49 Q54 12 80 40" fill="none" stroke="#5B9BD5" strokeWidth="4" strokeLinecap="round" /><path d="M62 88 Q52 72 64 58 Q66 66 72 62 Q70 50 78 44 Q92 62 90 74 Q88 86 80 88 Z" fill="#EE7A34" stroke="#8A3212" strokeWidth="3" strokeLinejoin="round" /><path d="M70 88 Q64 78 73 70 Q82 78 78 88 Z" fill="#F7D774" /></g>,
+  boat: <g><path d="M20 56 H80 L70 74 H30 Z" fill="#D9473B" stroke="#7E241B" strokeWidth="3" strokeLinejoin="round" /><path d="M50 56 V12 L76 48 H50 M46 56 V20 L26 48 H46" fill="#FFFFFF" stroke="#4A3B2C" strokeWidth="3" strokeLinejoin="round" /><path d="M6 72 Q17 64 28 72 T50 72 T72 72 T94 72 V88 H6 Z" fill="#7DB9E6" stroke="#2A5488" strokeWidth="3" /></g>,
+};
+function QRS3Use({ kind, dk }) {
+  return <g><rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />{QRS3_USE_ART[kind]}</g>;
+}
 const ICON_LOOKS = {
+  // Using rocks, soil and water's trays and its uses (pass QR, engineer S3), drawn by QRS3Earth and QRS3Use, above.
+  'rocks~tray': ({ dk }) => <QRS3Earth kind="rocks" dk={dk} />,
+  'gravel~tray': ({ dk }) => <QRS3Earth kind="gravel" dk={dk} />,
+  'soil~tray': ({ dk }) => <QRS3Earth kind="soil" dk={dk} />,
+  'clay~tray': ({ dk }) => <QRS3Earth kind="clay" dk={dk} />,
+  'sand~tray': ({ dk }) => <QRS3Earth kind="sand" dk={dk} />,
+  'water~tray': ({ dk }) => <QRS3Earth kind="water" dk={dk} />,
+  'wall~use': ({ dk }) => <QRS3Use kind="wall" dk={dk} />,
+  'step~use': ({ dk }) => <QRS3Use kind="step" dk={dk} />,
+  'driveway~use': ({ dk }) => <QRS3Use kind="driveway" dk={dk} />,
+  'road~use': ({ dk }) => <QRS3Use kind="road" dk={dk} />,
+  'garden~use': ({ dk }) => <QRS3Use kind="garden" dk={dk} />,
+  'field~use': ({ dk }) => <QRS3Use kind="field" dk={dk} />,
+  'bricks~use': ({ dk }) => <QRS3Use kind="bricks" dk={dk} />,
+  'pot~use': ({ dk }) => <QRS3Use kind="pot" dk={dk} />,
+  'bowl~use': ({ dk }) => <QRS3Use kind="bowl" dk={dk} />,
+  'castle~use': ({ dk }) => <QRS3Use kind="castle" dk={dk} />,
+  'glass~use': ({ dk }) => <QRS3Use kind="glass" dk={dk} />,
+  'window~use': ({ dk }) => <QRS3Use kind="window" dk={dk} />,
+  'water~drink': ({ dk }) => <QRS3Use kind="drink" dk={dk} />,
+  'water~wash': ({ dk }) => <QRS3Use kind="wash" dk={dk} />,
+  'water~cook': ({ dk }) => <QRS3Use kind="cook" dk={dk} />,
+  'water~hose': ({ dk }) => <QRS3Use kind="hose" dk={dk} />,
+  'water~boat': ({ dk }) => <QRS3Use kind="boat" dk={dk} />,
   // Looking at rocks' rocks and piles (pass QR, engineer S3), drawn from their own words by QRS3Rock and QRS3RockPile, above.
   'rock~big-round-gray-smooth': ({ dk }) => <QRS3Rock look="big-round-gray-smooth" dk={dk} />,
   'rock~big-round-brown-smooth': ({ dk }) => <QRS3Rock look="big-round-brown-smooth" dk={dk} />,

@@ -10655,34 +10655,46 @@ function K_SCIENCE_MODULES() { return [
     sources: ['Aligned with Texas TEKS K.10A (19 TAC §112.2, Adopted 2021: describe and classify rocks by the observable properties of size, shape, color, and texture).'],
     generators: ['sk-tap-rock', 'sk-rocks-sorted', 'sk-rock-words', 'sk-rock-pile', 'sk-rock-story'],
   },
+  // Using rocks, soil and water, rebuilt in pass QR (engineer S3, from reader KRC's section 10). The new idea: people change what the Earth
+  // gives them, clay into bricks and pots, sand into glass, and one thing has many jobs. Each fact a bank asks is on a line first, and every
+  // picture is one of the trays or the uses drawn in src/ui.jsx (QRS3Earth and QRS3Use). A hot oven, a fire and crushed rock are grown-ups' work.
   {
     id: 'rocks-soil-and-water',
-    order: 10,
+    order: 3,
     title: 'Using rocks, soil and water',
-    tagline: 'The Earth gives us rocks, soil and water, and we use them every day',
+    tagline: 'What we make, grow and do with them',
     lesson: {
-      // Full standard, pass KK (earmark E1, TEKS K.11): practical uses a five-year-old can see. Rocks build a stone wall and a
-      // step, gravel makes a path and crushed rock lies under most roads; soil grows most of the plants we eat, and clay, a sticky soil,
-      // is baked into pots and bricks; water is for drinking, cooking, washing, plants and animals, fires and boats; sand is
-      // tiny bits of rock, and glass is made from melted sand. Every claim was checked.
-      paragraphs: ['Rocks, soil and water come from the Earth, and we use all three every day. We build with rocks. A stone wall is rocks stacked up, and a stone step is one flat rock. Little rocks called gravel make a path or a driveway, and crushed rock is under most roads.', 'Soil is where most plants grow. A carrot grows down in it, and an apple tree stands in it, so farmers need soil to grow plants in their fields. Clay is a sticky kind of soil. People shape clay into pots and bricks and bake them hard.', 'Clean water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths. A plant needs water too, and so does every animal, and a fish lives in it. Firefighters spray water from a hose to put out a fire, and boats float on water.', 'Sand is tiny bits of rock. We build sandcastles with it, and glass is made from sand that was melted and cooled.'],
-      keyIdea: 'We build with rocks, we grow plants in soil, and we drink, cook and wash with water. The Earth gives us all three.',
-      example: { kind: 'flow', steps: ['rocks to build with', 'soil to grow in', 'water to drink'], caption: 'Three things from the Earth that we use every day.' },
-      script: [
-        { say: 'Rocks, soil and water come from the Earth, and we use all three every day.', show: { kind: 'pair', a: { kind: 'icon', name: 'rock' }, b: { kind: 'icon', name: 'drop' } } },
-        { say: 'We build with rocks. This stone wall is rocks stacked up, and a stone step is one flat rock.', show: { kind: 'icon', name: 'wall' } },
-        { say: 'Little rocks called gravel make a path or a driveway, and crushed rock is under most roads.', show: { kind: 'icon', name: 'gravel' } },
-        { say: 'Soil is where most plants grow. A carrot grows down in it, and an apple tree stands in it, so farmers need soil to grow plants in their fields.', show: { kind: 'icon', name: 'soil' } },
-        { say: 'Clay is a sticky kind of soil. People shape clay into pots and bricks and bake them hard.', show: { kind: 'icon', name: 'bricks' } },
-        { say: 'Clean water is for drinking and cooking, and every drop counts. We use water for washing our hands and for baths.', show: { kind: 'icon', name: 'drop' } },
-        { say: 'A plant needs water too, and so does every animal, and a fish lives in it. Firefighters spray water from a hose to put out a fire, and boats float on water.', show: { kind: 'pair', a: { kind: 'icon', name: 'drop' }, b: { kind: 'icon', name: 'fish' } } },
-        { say: 'Sand is tiny bits of rock. We build sandcastles with it, and this glass is made from sand that was melted and cooled.', show: { kind: 'icon', name: 'glass' } },
-        { say: 'Rocks to build with, soil to grow in, and water to drink. The Earth gives us all three.', show: { kind: 'flow', steps: ['rocks', 'soil', 'water'] } },
+      paragraphs: [
+        'Rocks, soil and water all come from the Earth. We build walls and steps with rocks, and gravel, which is lots of little rocks, makes a driveway. Crushed rock is under most roads.',
+        'Farmers plant seeds in soil, and roots grow down in it. Clay is a sticky kind of soil. People shape it into bricks, bowls and pots, and then they bake it in a very hot oven until it is hard.',
+        'Sand is mostly tiny bits of rock. You can build a castle with it, and people melt it to make glass. The window in your room was sand once.',
+        'Clean water is for drinking and cooking, and we wash with water too. Firefighters spray water from a hose to put out a fire, and boats float on it.',
       ],
-      pictures: [{ serial: 'P42', step: 1, alt: 'A low stone wall around a garden bed of dark soil with green sprouts and a watering can beside it' }],
+      keyIdea: 'We use rocks, soil and water every day, and people can change them into something new, like clay into a pot and sand into glass.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'glass~use' }, caption: 'People melt sand to make glass.' },
+      script: [
+        { say: 'Rocks, soil and water all come from the Earth, and people use them every single day.', show: { kind: 'row', items: [{ kind: 'icon', name: 'rocks~tray' }, { kind: 'icon', name: 'soil~tray' }, { kind: 'icon', name: 'water~tray' }] } },
+        { say: 'What do we do with rocks? We stack them up to build a wall, and we lay down one big, flat rock to make a step.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'step~use' } } },
+        { say: 'Gravel is lots of little rocks. We spread it out to make a driveway, and it crunches when a car drives over it.', show: { kind: 'pair', a: { kind: 'icon', name: 'gravel~tray' }, b: { kind: 'icon', name: 'driveway~use' } } },
+        { say: 'Look at the wall. Here is one way we use rocks. Which one is another way? The road! Crushed rock is under most roads, and it helps to hold them up.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'road~use' } } },
+        { say: 'Soil is dark and crumbly. Worms live in it, and roots grow down in it. That is how we get carrots from a garden and corn from a field.', show: { kind: 'row', items: [{ kind: 'icon', name: 'soil~tray' }, { kind: 'icon', name: 'garden~use' }, { kind: 'icon', name: 'field~use' }] } },
+        { say: 'A farmer digs up the soil to make it loose. What comes next? Plant the seeds. And after that? Water them, so they can start to grow.', show: { kind: 'icon', name: 'soil~tray' } },
+        { say: 'People can change what the Earth gives them. Clay is a sticky kind of soil, and we can shape it like dough.', show: { kind: 'icon', name: 'clay~tray' } },
+        { say: 'People dig up clay and shape it into bricks or a pot. What comes next? Bake it until it is hard, in an oven much hotter than yours.', show: { kind: 'row', items: [{ kind: 'icon', name: 'clay~tray' }, { kind: 'icon', name: 'bricks~use' }, { kind: 'icon', name: 'pot~use' }] } },
+        { say: 'What is this bowl made from? Clay! Somebody shaped it with their hands, and then it was baked.', show: { kind: 'icon', name: 'bowl~use' } },
+        { say: 'Sand is mostly tiny bits of rock, and it pours right through your fingers. Pack wet sand in a bucket, turn the bucket over, and there is your castle.', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'castle~use' } } },
+        { say: 'Here is a surprise. People melt sand until it is runny like honey. What comes next? Shape it and let it cool, and now it is glass!', show: { kind: 'pair', a: { kind: 'icon', name: 'sand~tray' }, b: { kind: 'icon', name: 'glass~use' } } },
+        { say: 'What is this wall made from? Rocks. And what is the glass in this window made from? Sand, just like a castle at the beach.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall~use' }, b: { kind: 'icon', name: 'window~use' } } },
+        { say: 'Clean water is for drinking and for cooking noodles. We wash our hands with water too. Rub on the soap, and then rinse off the soap.', show: { kind: 'row', items: [{ kind: 'icon', name: 'water~drink' }, { kind: 'icon', name: 'water~cook' }, { kind: 'icon', name: 'water~wash' }] } },
+        { say: 'Which one is another way to use water? Boats float on it. Firefighters spray water from a hose to put out a fire, and that is a job for grown-ups.', show: { kind: 'pair', a: { kind: 'icon', name: 'water~boat' }, b: { kind: 'icon', name: 'water~hose' } } },
+        { say: 'Listen. It is sticky, and we can shape it like dough. Which one is it? Clay! Water is too runny to shape.', show: { kind: 'pair', a: { kind: 'icon', name: 'clay~tray' }, b: { kind: 'icon', name: 'water~tray' } } },
+        { say: 'Which one do we stack up to build a wall? Rocks! A pile of sand would slide right down.', show: { kind: 'pair', a: { kind: 'icon', name: 'rocks~tray' }, b: { kind: 'icon', name: 'sand~tray' } } },
+        { say: 'Your turn, with a grown-up. Hunt around your home for something made from rocks, clay or sand. You could start with a window!', show: { kind: 'icon', name: 'window~use' } },
+      ],
+      pictures: [{ serial: 'P42', step: 4, alt: 'A low stone wall around a garden bed of dark soil with green sprouts and a watering can beside it' }, { serial: 'P356', step: 7, alt: 'A grown-up shaping a clay pot with wet hands while a child watches' }],
     },
-    sources: ['Aligned with Texas TEKS K.11 (observe and generate examples of practical uses for rocks, soil, and water).'],
-    generators: ['sk-earth-uses', 'sk-tap-earth', 'sk-earth-uses', 'sk-water-uses', 'sk-tap-earth'],
+    sources: ['Aligned with Texas TEKS K.11 in part (19 TAC §112.2, Adopted 2021: observe and generate examples of practical uses for rocks, soil, and water; this lesson teaches practical uses of all three and asks a child for another use of each, and its last line sends a child to find some at home with a grown-up; it leaves out observing real uses and examples a child thinks of alone).'],
+    generators: ['sk-earth-uses', 'sk-made-from', 'sk-earth-another', 'sk-tap-earth', 'sk-earth-steps'],
   },
 ]; }
 
@@ -29870,41 +29882,6 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain, story] = pick(rng, Q);
     return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  'sk-earth-uses': (rng) => {
-    const Q = [['What is a stone wall made of?', ['Rocks', 'Water', 'Cloth'], 'Rocks', 'A stone wall is rocks stacked up. We build with rocks.', null],
-      ['What are bricks made from?', ['Clay, a kind of soil', 'Water', 'Snow'], 'Clay, a kind of soil', 'Bricks are made from clay, a sticky kind of soil, shaped and baked hard.', null],
-      ['What grows in soil?', ['Plants', 'Rocks', 'Clouds'], 'Plants', 'Plants grow in soil. A carrot grows down in it, and an apple tree stands in it.', null],
-      ['What is under most roads?', ['Crushed rock', 'Soft cloth', 'Glass'], 'Crushed rock', 'Crushed rock is under most roads. We build with rocks.', null],
-      ['What is gravel?', ['Little rocks', 'Big rocks', 'Wet soil'], 'Little rocks', 'Gravel is little rocks. It makes a path or a driveway.', null],
-      ['What is sand?', ['Tiny bits of rock', 'Tiny bits of cloth', 'Wet soil'], 'Tiny bits of rock', 'Sand is tiny bits of rock. We build sandcastles with it.', null],
-      ['What is glass made from?', ['Sand that was melted', 'Water', 'Wood'], 'Sand that was melted', 'Glass is made from sand that was melted and cooled. Sand is tiny bits of rock.', null],
-      ['What do the seeds grow in?', ['Soil', 'Rocks', 'Glass'], 'Soil', 'Seeds grow in soil. Farmers need soil for their fields.', 'A farmer plants seeds in a field.'],
-      ['Why does a farmer need soil?', ['To grow plants', 'To drink', 'To build a wall'], 'To grow plants', 'A farmer needs soil to grow plants, because soil is where plants grow.', null],
-      ['What do people make from clay?', ['Pots and bricks', 'Socks', 'Rain'], 'Pots and bricks', 'People shape clay into pots and bricks and bake them hard. Clay is a sticky kind of soil.', null]];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'sk-tap-earth': (rng) => {
-    const Q = [['Tap what plants grow in.', 'soil', 'rock', 'Plants grow in soil. A rock is for building.'],
-      ['Tap what we drink.', 'drop', 'rock', 'We drink water. Nobody drinks a rock.'],
-      ['Tap what a stone wall is made of.', 'rock', 'drop', 'A stone wall is rocks stacked up. We build with rocks.'],
-      ['Tap what a fish lives in.', 'drop', 'soil', 'A fish lives in water. Plants grow in soil.'],
-      ['Tap what farmers need for their fields.', 'soil', 'glass', 'Farmers need soil for their fields, because soil is where plants grow.'],
-      ['Tap what gravel is made of.', 'gravel', 'drop', 'Gravel is little rocks. It makes a path or a driveway.'],
-      ['Tap what is made from clay.', 'bricks', 'drop', 'Bricks are made from clay, a sticky kind of soil, shaped and baked hard.']];
-    const [prompt, yes, no, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [`icon:${yes}`, `icon:${no}`]), answer: `icon:${yes}`, explain, visual: null, explainVisual: null };
-  },
-  'sk-water-uses': (rng) => {
-    const Q = [['Which one is a way we use water?', ['Washing our hands', 'Building a wall', 'Baking a brick'], 'Washing our hands', 'We wash our hands with water. We drink it and cook with it too.', null],
-      ['What do firefighters spray on a fire to put it out?', ['Water', 'Gravel', 'Glass'], 'Water', 'Firefighters spray water from a hose to put out a fire. That is one more way we use water.', null],
-      ['What does a boat float on?', ['Water', 'Soil', 'Rocks'], 'Water', 'Boats float on water.', null],
-      ['Which one needs water?', ['A plant', 'A rock', 'A brick'], 'A plant', 'Plants and animals need water. A rock and a brick need nothing.', null],
-      ['What do we cook with?', ['Water', 'Gravel', 'Sand'], 'Water', 'We cook with water, and we drink it too.', null],
-      ['What is in the watering can?', ['Water', 'Gravel', 'Glass'], 'Water', 'A watering can holds water, and the plants drink it up through their roots.', 'A child waters the garden with a watering can.']];
-    const [prompt, choices, answer, explain, story] = pick(rng, Q);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
   // Grade 1 science (pass KV, full standard): every explanation gives the reason, and the banks grew to seven or more
   // different questions per lesson, drawn from what the script says.
   's1-when-sun': (rng) => {
@@ -30343,6 +30320,98 @@ Object.assign(GENERATORS, {
 const QRS3_ROCK_SEEN = (r) => `${r.size} ${r.shape} ${r.color} rock${r.feel === 'rough' ? ' with cracks' : ' with a shine'}`;
 const QRS3_ROCK_NAMES = Object.fromEntries([...QRS3_ROCK_LIST.map((r) => [`rock~${r.name}`, QRS3_ROCK_SEEN(r)]), ...Object.keys(QRS3_ROCK_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_ROCK_HAS[p].map((n) => `a ${QRS3_ROCK_SEEN(qrs3Rock(n))}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
 // ==== end of pass QR, engineer S3, part 2 ====
+// ==== pass QR, engineer S3, part 3 ====
+// Using rocks, soil and water's banks (pass QR, engineer S3). The six trays a question can ask for, each with what it is good for and what it is
+// like, said as the reason when it is the wrong tap.
+const QRS3_EARTH = { rocks: 'are big, hard and heavy', gravel: 'is lots of little rocks', soil: 'is dark and crumbly', clay: 'is sticky and thick', sand: 'is dry and grainy', water: 'is wet and runny' };
+const QRS3_EARTH_TILE = (m) => `icon:${m}~tray`; const QRS3_EARTH_OF = (c) => /^icon:(\w+)~/.exec(c)[1];
+// Each job: the question, the tray it takes, the trays that cannot do it (never one a person could fairly use too, so clay is never offered
+// against soil, nor sand against a pot), why those cannot, and what is said after the right tap.
+const QRS3_JOBS = [
+  ['Which one do we stack up to build a wall?', 'rocks', ['water', 'sand', 'soil'], 'would not stay stacked up.', 'We stack up rocks to build a wall. They are hard and heavy, so they stay put.'],
+  ['Which one do we lay down flat to make a step?', 'rocks', ['water', 'sand', 'soil'], 'would not hold you up like a step.', 'One big, flat rock makes a step.'],
+  ['Which one do we spread out to make a driveway?', 'gravel', ['water', 'clay', 'rocks'], 'would make a bad driveway.', 'Gravel makes a driveway, and it crunches when a car drives over it.'],
+  ['Which one do farmers plant seeds in?', 'soil', ['rocks', 'gravel', 'water'], 'does not hold roots the way a field does.', 'Farmers plant seeds in soil, and roots grow down in it.'],
+  ['Which one do we need to grow carrots in a garden bed?', 'soil', ['rocks', 'gravel'], 'would be too hard for a carrot to grow down into.', 'Carrots grow down in the soil.'],
+  ['Which one do we bake to make bricks?', 'clay', ['water', 'rocks', 'gravel'], 'cannot be shaped into a brick.', 'People shape clay into bricks, and then they bake it until it is hard.'],
+  ['Which one do we shape into a pot?', 'clay', ['water', 'rocks', 'gravel'], 'will not bend into a pot.', 'Clay is sticky, so we can shape it into a pot.'],
+  ['Which one do we melt to make glass?', 'sand', ['water', 'soil', 'clay'], 'does not turn into glass.', 'People melt sand, and when it cools it is glass.'],
+  ['Which one do we pack into a castle at the beach?', 'sand', ['water', 'rocks', 'gravel'], 'would not pack into a bucket and hold its shape.', 'Wet sand packs into a bucket and makes a castle.'],
+  ['Which one do we cook noodles in?', 'water', ['sand', 'soil', 'gravel'], 'is not something we cook with.', 'We cook noodles in clean water.'],
+  ['Which one do we wash our hands with?', 'water', ['sand', 'soil', 'clay'], 'would make your hands dirty.', 'We wash our hands with water, and it rinses off the soap.'],
+  ['Which one do firefighters spray on a fire?', 'water', ['clay', 'rocks', 'gravel'], 'would not spray out of a hose.', 'Firefighters spray water from a hose to put out a fire.'],
+];
+// What each made thing is made from, the words that ask for it, and the words that cannot be right.
+const QRS3_MADE = [
+  ['wall~use', 'this wall', 'Rocks', ['Clay', 'Wood', 'Cloth']], ['step~use', 'this step', 'Rocks', ['Clay', 'Wood', 'Cloth']], ['driveway~use', 'this driveway', 'Rocks', ['Clay', 'Wood', 'Cloth']],
+  ['bricks~use', 'each brick', 'Clay', ['Rocks', 'Wood', 'Cloth']], ['pot~use', 'this pot', 'Clay', ['Rocks', 'Wood', 'Cloth']], ['bowl~use', 'this bowl', 'Clay', ['Rocks', 'Wood', 'Cloth']],
+  ['castle~use', 'this castle', 'Sand', ['Clay', 'Wood', 'Cloth']], ['glass~use', 'this glass', 'Sand', ['Clay', 'Wood', 'Cloth']], ['window~use', 'the glass in this window', 'Sand', ['Clay', 'Wood', 'Cloth']],
+];
+const QRS3_MADE_WHY = { Rocks: 'are too hard to shape into something like this.', Clay: 'turns into bricks, bowls and pots, and this is not one of those.', Wood: 'comes from a tree, and this did not come from a tree.', Cloth: 'is soft and bends, and this is not like that.' };
+const QRS3_MADE_SAYS = { Rocks: 'We build with rocks because they are hard and heavy.', Clay: 'Somebody shaped the clay, and then it was baked until it was hard.', Sand: { 'castle~use': 'Wet sand packs into a bucket and holds its shape.', 'glass~use': 'People melted the sand, and it cooled into glass.', 'window~use': 'People melted the sand, and it cooled into glass.' } };
+// The ways we use each one. Clay is a kind of soil, so bricks and pots are ways to use soil, and they are never a wrong answer for it.
+const QRS3_WAYS_TO_USE = { rocks: ['wall~use', 'step~use', 'driveway~use', 'road~use'], soil: ['garden~use', 'field~use', 'bricks~use', 'pot~use'], water: ['water~drink', 'water~wash', 'water~cook', 'water~hose', 'water~boat'] };
+const QRS3_USE_SAYS = { 'wall~use': 'We stack up rocks to build a wall.', 'step~use': 'One flat rock makes a step.', 'driveway~use': 'Gravel is little rocks, and it makes a driveway.', 'road~use': 'Crushed rock is under most roads.', 'garden~use': 'Carrots grow in the soil.', 'field~use': 'Corn grows in the soil.', 'bricks~use': 'Clay is a kind of soil, and people bake it into bricks.', 'pot~use': 'Clay is a kind of soil, and people shape it into pots.', 'water~drink': 'We drink clean water.', 'water~wash': 'We wash our hands with water.', 'water~cook': 'We cook with clean water.', 'water~hose': 'Firefighters spray water to put out a fire.', 'water~boat': 'Boats float on water.' };
+const QRS3_NOT_THIS = { rocks: ['soil', 'water'], soil: ['rocks', 'water'], water: ['rocks'] };
+// Riddles: what is said about a tray, the trays that could never fit it, and why not.
+const QRS3_RIDDLES = [
+  ['rocks', 'It is hard and heavy, and we stack it to build a wall.', ['water', 'sand', 'soil']], ['rocks', 'It is too heavy to lift with one finger, and it does not bend.', ['water', 'sand', 'soil']],
+  ['gravel', 'It is lots of little rocks, and it crunches when a car drives over it.', ['water', 'clay', 'soil']], ['gravel', 'It is made of bits as big as your fingertip, and we spread it on a driveway.', ['water', 'clay', 'soil']],
+  ['soil', 'It is dark and crumbly, and worms live in it.', ['rocks', 'water', 'gravel']], ['soil', 'Roots grow down in it, and it gets under your nails when you dig.', ['rocks', 'water', 'gravel']],
+  ['clay', 'It is sticky, and we can shape it like dough.', ['rocks', 'water', 'gravel']], ['clay', 'It is soft and thick, and it gets hard when we bake it.', ['rocks', 'water', 'gravel']],
+  ['sand', 'It is dry, and it pours right through your fingers.', ['rocks', 'clay', 'water']], ['sand', 'It is tiny bits of rock, and there is a lot of it at the beach.', ['rocks', 'clay', 'soil']],
+  ['water', 'It is wet, and boats float on it.', ['sand', 'clay', 'soil']], ['water', 'It falls from the clouds as rain.', ['sand', 'clay', 'soil']],
+];
+// What comes next: how something is made or grown, one step at a time. Each wrong step belongs to another job or comes later, and says so
+// (what a child hears it called, then why it does not come next).
+const QRS3_STEPS = [
+  ['clay~tray', 'People dig up clay and shape it into bricks.', 'Bake it until it is hard', { 'Melt it until it is runny': ['Melting it', 'is how we make glass, and this is clay.'], 'Put it in water': ['Water', 'would make the clay soft and squishy all over again.'] }],
+  ['clay~tray', 'Somebody shapes clay into a pot.', 'Bake it until it is hard', { 'Plant it in a field': ['Planting', 'is for seeds, and a pot will not grow.'], 'Put it in water': ['Water', 'would make the clay soft and squishy all over again.'] }],
+  ['clay~tray', 'Somebody shapes clay into a bowl.', 'Bake it until it is hard', { 'Pour soup in it': ['The soup', 'has to wait, because this bowl is still soft and wet.'], 'Melt it until it is runny': ['Melting it', 'is how we make glass, and this is clay.'] }],
+  ['sand~tray', 'People melt sand until it is runny like honey.', 'Shape it and let it cool', { 'Plant the seeds in it': ['Planting', 'needs soil, and melted sand is much too hot.'], 'Pick it up with your hands': ['Touching it', 'is never safe, because melted sand is much too hot.'] }],
+  ['soil~tray', 'A farmer digs up the soil to make it loose.', 'Plant the seeds', { 'Pick the carrots': ['Picking them', 'comes at the end, after the carrots have grown.'], 'Pack it down flat': ['Packing it', 'would make it hard again, and roots like loose ground.'] }],
+  ['soil~tray', 'A farmer plants the seeds in the soil.', 'Water them', { 'Pick the carrots': ['Picking them', 'comes at the end, after the carrots have grown.'], 'Dig them up again': ['Digging', 'would stop them, because seeds need to stay in the ground.'] }],
+  ['sand~tray', 'You pack wet sand in a bucket.', 'Turn the bucket over', { 'Bake it until it is hard': ['Baking', 'is what we do with clay, and this castle is for today.'], 'Melt it until it is runny': ['Melting it', 'is how people make glass, in a very hot oven.'] }],
+  ['water~wash', 'You rub soap on your wet hands.', 'Rinse off the soap', { 'Eat your snack': ['The snack', 'has to wait, because your hands are still soapy.'], 'Dry them on a towel': ['Drying', 'comes after, or the soap would get all over the towel.'] }],
+];
+Object.assign(GENERATORS, {
+  // Which one does the job? Three trays, and only one can do it.
+  'sk-earth-uses': (rng) => {
+    const [prompt, right, no, why, says] = pick(rng, QRS3_JOBS); const choices = shuffle(rng, [right, ...shuffle(rng, no).slice(0, 2)]).map(QRS3_EARTH_TILE); const answer = QRS3_EARTH_TILE(right);
+    return { type: 'choice', story: null, prompt, choices, answer, sideBySide: true, aboutWords: [`job ${prompt}`], visual: null, explainVisual: null, explain: says, alsoRight: [],
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(QRS3_EARTH_OF(c)), why: why.replace(/^does /, QRS3_EARTH_OF(c) === 'rocks' ? 'do ' : 'does ').replace(/^is /, QRS3_EARTH_OF(c) === 'rocks' ? 'are ' : 'is ') })) };
+  },
+  // A made thing, and the word for what it is made from.
+  'sk-made-from': (rng) => {
+    const [look, called, answer, no] = pick(rng, QRS3_MADE); const choices = shuffle(rng, [answer, ...shuffle(rng, no).slice(0, 2)]); const says = QRS3_MADE_SAYS[answer];
+    return { type: 'choice', story: null, prompt: `What is ${called} made from?`, choices, answer, aboutWords: [look], visual: { kind: 'icon', name: look }, explainVisual: null, explain: typeof says === 'string' ? `${answer}! ${says}` : `${answer}! ${says[look]}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: QRS3_MADE_WHY[c] })), alsoRight: [] };
+  },
+  // One way to use it is shown, and one of three pictures is another way to use the same thing.
+  'sk-earth-another': (rng) => {
+    const what = pick(rng, Object.keys(QRS3_WAYS_TO_USE)); const [shown, right] = shuffle(rng, QRS3_WAYS_TO_USE[what]); const no = shuffle(rng, QRS3_NOT_THIS[what].flatMap((m) => QRS3_WAYS_TO_USE[m])).slice(0, 2);
+    const choices = shuffle(rng, [right, ...no]).map((u) => `icon:${u}`); const answer = `icon:${right}`; const uses = (c) => Object.keys(QRS3_WAYS_TO_USE).find((m) => QRS3_WAYS_TO_USE[m].includes(c.slice(5)));
+    return { type: 'choice', story: `Here is one way we use ${what}.`, prompt: 'Which one is another way?', choices, answer, sideBySide: true, aboutWords: [`way ${what} ${shown}`], visual: { kind: 'icon', name: shown }, explainVisual: null, explain: QRS3_USE_SAYS[right],
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: `shows a way we use ${uses(c)}, and we want ${what}.` })), alsoRight: [] };
+  },
+  // A riddle about what one of the six is like.
+  'sk-tap-earth': (rng) => {
+    const what = pick(rng, Object.keys(QRS3_EARTH)); const [, clue, no] = pick(rng, QRS3_RIDDLES.filter((r) => r[0] === what)); const choices = shuffle(rng, [what, ...shuffle(rng, no).slice(0, 2)]).map(QRS3_EARTH_TILE); const answer = QRS3_EARTH_TILE(what);
+    return { type: 'choice', story: `Listen. ${clue}`, prompt: 'Which one is it?', choices, answer, sideBySide: true, aboutWords: [`riddle ${what}`], visual: null, explainVisual: null, explain: `It is ${what === 'rocks' ? 'a pile of rocks' : what}. ${clue}`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: capFirst(QRS3_EARTH_OF(c)), why: `${QRS3_EARTH[QRS3_EARTH_OF(c)]}, and that does not fit the riddle.` })), alsoRight: [] };
+  },
+  // What comes next when somebody makes something or grows something.
+  'sk-earth-steps': (rng) => {
+    const [look, story, answer, no] = pick(rng, QRS3_STEPS); const choices = shuffle(rng, [answer, ...Object.keys(no)]);
+    return { type: 'choice', story, prompt: 'What comes next?', choices, answer, aboutWords: [`step ${story}`], visual: { kind: 'icon', name: look }, explainVisual: null, explain: `${story} Next: ${answer[0].toLowerCase()}${answer.slice(1)}.`,
+      whyNot: p3WhyNot(choices, answer, (c) => ({ name: no[c][0], why: no[c][1] })), alsoRight: [] };
+  },
+});
+// What a screen reader says for each tray and each use: what the picture shows.
+const QRS3_EARTH_NAMES = { 'rocks~tray': 'tray of big gray rocks', 'gravel~tray': 'tray of little gray stones', 'soil~tray': 'tray of dark brown crumbs with a worm', 'clay~tray': 'tray with a red-brown lump and finger dents', 'sand~tray': 'tray with a yellow heap of tiny grains', 'water~tray': 'tray of blue waves',
+  'wall~use': 'wall in the grass', 'step~use': 'step under a door', 'driveway~use': 'driveway in front of a house', 'road~use': 'road cut open, with a car on top', 'garden~use': 'garden with three carrots', 'field~use': 'field of corn', 'bricks~use': 'stack of red bricks', 'pot~use': 'flower pot', 'bowl~use': 'brown bowl', 'castle~use': 'castle with a red flag', 'glass~use': 'drinking glass', 'window~use': 'window',
+  'water~drink': 'cup filling at the tap', 'water~wash': 'soapy hands under the tap', 'water~cook': 'pot of noodles steaming', 'water~hose': 'hose spraying a fire', 'water~boat': 'boat on the waves' };
+// ==== end of pass QR, engineer S3, part 3 ====
 // What each early color is like, so an explanation ties a color back to the thing its lesson named (pass JP).
 // Listen and Point (pass LS): the six animals the app can draw that make a sound a small child knows, each said in the lesson.
 const P3_ANIMAL_SOUNDS = [['cat', 'meow'], ['duck', 'quack'], ['bee', 'buzz'], ['frog', 'ribbit'], ['owl', 'hoot'], ['bear', 'growl']];
@@ -60956,7 +61025,7 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   // the can are named by what they are, the steps' own pictures.
   'paper~chart': 'big paper on an easel', 'pot~soil': 'pot of soil', 'can~water': 'watering can' };
 // Kindergarten science's own drawings (pass QR, engineer S3) are named beside their banks, from the same tables.
-Object.assign(LOOK_NAMES, QRS3_SORT_NAMES, QRS3_ROCK_NAMES);
+Object.assign(LOOK_NAMES, QRS3_SORT_NAMES, QRS3_ROCK_NAMES, QRS3_EARTH_NAMES);
 // The words a drawing prints (pass NR, round one's screen read), line by line as the drawing sets them: the one table the drawings
 // (ICON_LOOKS in src/ui.jsx, and the word card) read their words from, and the one the rules test reads to hold that no question prints a
 // word a drawing on its screen prints (the note's I love you was on the note and on the answer's button, a third of p4-print-tells, and on

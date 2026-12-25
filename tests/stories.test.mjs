@@ -461,7 +461,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
   };
   // tell-and-show (kindergarten technology) joined in round two, when a sentence of two words stopped counting as an echo.
   const MORAL_WAITING = ['teen-numbers', 'subtracting-to-20', 'writing-numbers', 'quick-looks', 'counting-to-120', 'number-sentences-and-stories', 'solid-shapes-1', 'measuring-length', 'tallies-and-graphs', 'signs-around-town', 'then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'first-then-do', 'seed-to-plant-k', 'farm-animals-k', 'earning-money-k', 'hard-or-soft', 'magnets', 'habitats'];
-  const REVIEWED = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk']);
+  const REVIEWED = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk', 'counting-k']);
   const missed = []; let read = 0;
   for (const c of L.COURSES) { if (!c.readAloud) continue;
     for (const m0 of c.modules) { const m = L.MODULES.find((x) => x.id === m0.id); const s = STORIES[m.id]; if (!s) continue; read += 1;

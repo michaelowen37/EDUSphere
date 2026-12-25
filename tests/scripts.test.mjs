@@ -1653,9 +1653,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const ONE = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y',
     // Since pass QR kindergarten's three consonant sounds lessons, by the same reason (S and F, V and Z).
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
-    // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8), as the rules
+    // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'words-by-sight', 'spell-a-word'];
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
   const oneForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goalOne) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].one);
   const twoForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goal) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].ipa);

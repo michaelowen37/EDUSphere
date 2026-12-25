@@ -5127,7 +5127,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'vowel-sounds-k',
-    order: 17,
+    order: 19,
     title: 'Vowel sounds',
     tagline: 'The letter in the middle of a word',
     requires: ['letter-sounds-last'],
@@ -5294,7 +5294,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'tracing-small-letters',
-    order: 18,
+    order: 20,
     title: 'Tracing small letters',
     tagline: 'The little ones',
     requires: ['tracing-letters'],
@@ -5385,7 +5385,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'take-a-beat-away',
-    order: 16,
+    order: 17,
     title: 'Take a beat away',
     tagline: 'Build words, and change them',
     requires: ['syllables'],
@@ -5430,7 +5430,7 @@ function LETTER_MODULES() { return [
   // at the start of apple), since the app's own short vowels are on trial (EARMARKS A42). Words that end in x wait: x says two sounds.
   {
     id: 'sounding-out',
-    order: 23,
+    order: 26,
     title: 'Sounding out words',
     tagline: 'Three sounds make a word',
     requires: ['vowel-sounds-k'],
@@ -5467,7 +5467,7 @@ function LETTER_MODULES() { return [
   // and one bank gives a word somebody misread and asks which letter he lost. No question shows the stop sign, whose drawing prints its word.
   {
     id: 'four-sound-words',
-    order: 24,
+    order: 27,
     title: 'Four sounds in a word',
     tagline: 'Don\'t lose a letter',
     requires: ['sounding-out'],
@@ -5502,7 +5502,7 @@ function LETTER_MODULES() { return [
   // word the child can read into another one. The new idea: a new word is not read from the start again, since only one sound has changed.
   {
     id: 'change-a-letter',
-    order: 25,
+    order: 28,
     title: 'Change a letter',
     tagline: 'One letter makes a new word',
     requires: ['four-sound-words'],
@@ -5541,7 +5541,7 @@ function LETTER_MODULES() { return [
   // bank asks is modeled on a line in the bank's own words (QR6_COUNT and the tables beside it, below).
   {
     id: 'which-way-we-read',
-    order: 26,
+    order: 29,
     title: 'Which way we read',
     tagline: 'Words, spaces and lines',
     requires: ['letter-names'],
@@ -5584,7 +5584,7 @@ function LETTER_MODULES() { return [
   // a question can ask for a part beside the parts a child mixes it up with.
   {
     id: 'parts-of-a-book',
-    order: 27,   // its place in pass QR's plan; engineer L7 writes the course's order whole
+    order: 30,   // its place in pass QR's plan; engineer L7 writes the course's order whole
     title: 'The parts of a book',
     tagline: 'Covers and the title page',
     requires: ['which-way-we-read'],
@@ -5624,10 +5624,12 @@ function LETTER_MODULES() { return [
   // child needs the word and not only the thing it is about. Each meaning was read against Merriam-Webster's entry in engineer L6's words.
   {
     id: 'word-meanings',
-    order: 28,
+    order: 31,
     title: 'What a word means',
     tagline: 'Hunt for clues',
-    requires: ['sounding-out'],
+    // The parts of a book since pass QR's join: every question here is heard, so sounding out is no longer what it stands on. What it leans on is
+    // a book whose words and pictures tell one story, which is the lesson before it.
+    requires: ['parts-of-a-book'],
     lesson: {
       paragraphs: [
         'Sometimes a book says a word you do not know. That word is a puzzle, and you can hunt for clues.',
@@ -5734,7 +5736,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'tracing-small-circles',
-    order: 19,
+    order: 21,
     title: 'Trace a, d, g and q',
     tagline: 'A little circle, then a line',
     requires: ['tracing-small-letters'],
@@ -5759,7 +5761,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'tracing-small-bumps',
-    order: 20,
+    order: 22,
     title: 'Trace b, p, e and f',
     tagline: 'A line, then a bump or a curl',
     requires: ['tracing-small-circles'],
@@ -5784,7 +5786,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'tracing-small-curls',
-    order: 21,
+    order: 23,
     title: 'Trace s, j and y',
     tagline: 'Three more small letters',
     requires: ['tracing-curve-capitals'],
@@ -5812,7 +5814,7 @@ function LETTER_MODULES() { return [
   // ask about the parts: which letter is made this way, and which letter it is after one change (the QR7 tables, below TRACE_LETTERS).
   {
     id: 'trace-small-tall',
-    order: 22,
+    order: 24,
     title: 'Trace h, k, m, r, w and z',
     tagline: 'New letters from old ones',
     requires: ['tracing-small-letters'],
@@ -5849,7 +5851,7 @@ function LETTER_MODULES() { return [
   // that does something else. No question here shows a picture that tells the word: a child reads the print or misses.
   {
     id: 'words-by-sight',
-    order: 29,
+    order: 33,
     title: 'Words we know by sight',
     tagline: 'Little words that are everywhere',
     requires: ['sounding-out'],
@@ -5865,7 +5867,7 @@ function LETTER_MODULES() { return [
         { say: 'This word says of. It ends with the letter f, but you hear vvv. A cup of milk!', show: { kind: 'pair', a: { kind: 'print', text: 'of' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'milk' }] } } },
         { say: 'In go, no and so, the letter o says its own name. In he, she, we, me and be, the letter e says its own name.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'go no so' }, b: { kind: 'print', text: 'he she we me be' } } },
         { say: 'In to and do, the letter o says something else again. We go to bed. What do you see?', show: { kind: 'print', text: 'to do' } },
-        { say: 'The tricky part can be in the middle, too. In what and from, the middle letter says the up sound.', show: { kind: 'print', text: 'what from' } },
+        { say: 'The tricky part can be in the middle, too. In what and from, the middle letter says the umbrella sound.', show: { kind: 'print', text: 'what from' } },
         { say: 'This is the word we see most of all, the. And two words are just one letter, I and a.', show: { kind: 'print', text: 'the I a' } },
         { say: 'Here are five more to know by heart. My, you, they, are, have. Look at each one, and say it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'my you they' }, b: { kind: 'print', text: 'are have' } } },
         { say: 'Look at every letter. Which word says was? This one starts with s, so it says saw. The other one starts with w, and it says was.', show: { kind: 'print', text: 'saw was' } },
@@ -5886,17 +5888,17 @@ function LETTER_MODULES() { return [
   // which (c before a, o and u, k before e and i, c and k together at the end), and some words keep a part to know by heart (was).
   {
     id: 'spell-a-word',
-    order: 30,
+    order: 34,
     title: 'Spell a word',
     tagline: 'A letter for every sound',
     requires: ['words-by-sight'],
     lesson: {
       paragraphs: ['Reading turns letters into sounds, and spelling turns sounds into letters. Say a word slowly, write a letter for each sound, and keep them in order. Sun has three sounds, so it has three letters, s, u and n.', 'The sound cuh can be written more than one way, and the next letter helps you choose. The letter c almost always comes before a, o and u, as in cat, and the letter k comes before e and i, as in king. At the end of a short word, right after the vowel, we often write both letters, c and k, as in duck.', 'Some words have a part you cannot get by ear, and you learn it by heart. Was sounds like it ends with zzz, but we write the letter s.'],
       keyIdea: 'Say the word slowly, and write a letter for each sound, in order. Learn the tricky parts by heart.',
-      example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' }, caption: 'Sun has three sounds, sss, the up sound and nnn, so we write three letters.' },
+      example: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' }, caption: 'Sun has three sounds, sss, the umbrella sound and nnn, so we write three letters.' },
       script: [
         { say: 'When you read, you turn letters into sounds. When you spell, you take your pencil and go the other way, and turn sounds into letters!', show: { kind: 'icon', name: 'pencil' } },
-        { say: 'Let\'s spell sun. Say it slowly. Sss, the up sound, nnn. Now write a letter for each sound, s, u, n.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' } } },
+        { say: 'Let\'s spell sun. Say it slowly. Sss, the umbrella sound, nnn. Now write a letter for each sound, s, u, n.', show: { kind: 'pair', a: { kind: 'icon', name: 'sun' }, b: { kind: 'letters', text: 's u n' } } },
         { say: 'Listen to this word. Frog. How many letters do we need to write it? Put up a finger for each sound. Fff, rrr, the octopus sound, guh. We need four letters.', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'letters', text: 'f r o g' } } },
         { say: 'Up has just two sounds, so it needs two letters. Cat has three.', show: { kind: 'letters', text: 'up   cat' } },
         { say: 'The order counts. We have the letters e, n and t. Put them in order to spell net. Which one spells it? The bottom one, because net starts with nnn and ends with tuh.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'net' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'ten' }, b: { kind: 'print', text: 'net' } } } },
@@ -5910,7 +5912,7 @@ function LETTER_MODULES() { return [
         { say: 'Is, his, has and as end with the letter s, too. Of ends with the letter f, and my ends with the letter y.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'is his has as' }, b: { kind: 'print', text: 'of my' } } },
         { say: 'To, do and from have the letter o in them, what has the letter a, and the ends with the letter e. Your ears can\'t tell you that, so learn it by heart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'to do from' }, b: { kind: 'print', text: 'what the' } } },
         { say: 'Your turn. Get some paper and a pencil. Say bed slowly, and write a letter for each sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'bed' }] }, voices: [['Say bed slowly, and write a letter for each sound.', 'tell', 'turn']] },
-        { say: 'Did you write b, e, d? Buh, the egg sound, duh. Bed!', show: { kind: 'pair', a: { kind: 'icon', name: 'bed' }, b: { kind: 'letters', text: 'b e d' } } },
+        { say: 'Did you write b, e, d? Buh, the elephant sound, duh. Bed!', show: { kind: 'pair', a: { kind: 'icon', name: 'bed' }, b: { kind: 'letters', text: 'b e d' } } },
         { say: 'Play with a grown-up. They say a short word, like log or bus, and you write it. Then read it back, and check every letter.', show: { kind: 'row', items: [{ kind: 'icon', name: 'log' }, { kind: 'icon', name: 'bus' }] } },
       ],
     },
@@ -5922,7 +5924,7 @@ function LETTER_MODULES() { return [
   // ui.jsx, each with two of QR8_PAGES' words; the words on a drawn page are lines that spell nothing, as the app's other book pages have.
   {
     id: 'picture-dictionary',
-    order: 31,
+    order: 35,
     title: 'A picture dictionary',
     tagline: 'Every word has its own page',
     requires: ['beginning-sounds'],
@@ -5952,6 +5954,163 @@ function LETTER_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3A in part (use a resource such as a picture dictionary or digital resource to find words; this lesson teaches finding a word\'s page by its first letter and what a picture dictionary can and cannot tell you, and leaves out the child using a real dictionary or digital resource, which the app cannot see).'],
     generators: ['qr8-dict-turn', 'qr8-dict-same', 'qr8-dict-order', 'qr8-dict-between', 'qr8-dict-help'],
+  },
+  // Four lessons of what a child hears and says (new in pass QR, engineer L9; the kindergarten read's G9, item 7). None of them shows a letter.
+  {
+    id: 'words-in-what-we-say',
+    order: 16,
+    title: 'Hear every word',
+    tagline: 'Long words, little words, and words that trade places',
+    requires: ['syllables'],
+    requiresWhy: 'Hear every word builds on Clapping syllables, since a child has to know what a beat is before learning that a word with lots of beats is still just one word.',
+    lesson: {
+      // TEKS K.2A.iii. In plain terms: pre-K 4's Count the words claps once for each word, and every word in it has one beat, so a clap for a word
+      // and a clap for a beat never disagree. Here they do. A long word is one word however many beats it has, because a word is a piece of a
+      // sentence that can come out whole and let another word take its place. The child counts words and never beats, tells a word from the start of
+      // a longer one (sun, sunflower), finds a word by its place, hears which one went missing, and trades one word for another.
+      paragraphs: ['When we talk, our words run together, with no stops between them. Say a sentence slowly, and you can hear each word stand by itself.', 'A word can be long and still be just one word. Butterfly has three beats, but it is one word, so count the words and not the beats.', 'You can take a word out of a sentence and put another in its place. The frog jumps in the pond. Put duck in place of frog, and now the duck jumps in the pond!'],
+      keyIdea: 'A sentence is made of words, and each one can come out and let another take its place. A long word is still one word, no matter how many beats it has.',
+      example: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'butterfly' }, b: { kind: 'dots', count: 3 }, caption: 'A butterfly landed. Three words, and one of them is long.' },
+      pictures: [{ serial: 'P344', alt: 'A girl with curly auburn hair in one low puff and freckled light skin in a sky-blue overall dress, sitting on a garden step and holding up three fingers while a yellow butterfly rests on a flower beside her', step: 3 }],
+      script: [
+        { say: 'When we talk, our words run together, with no stops between them. Listen. I can see a frog. Did you hear every word?', show: { kind: 'pic', name: 'frog' } },
+        { say: 'Say it slowly, and each word stands by itself. I, can, see, a, frog. Five words, so here are five dots.', show: { kind: 'dots', count: 5 } },
+        { say: 'A word can be long and still be just one word. Butterfly has three beats, but it is one word, the name of one thing.', show: { kind: 'icon', name: 'butterfly' } },
+        { say: 'Listen. A butterfly landed. How many words are in that sentence? A, butterfly, landed. Three words, so three dots. Count the words, and not the beats.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'butterfly' }, b: { kind: 'dots', count: 3 } } },
+        { say: 'Listen. The sunflower is tall. Is sun a word all by itself in that sentence? No, sun is only the start of sunflower.', show: { kind: 'icon', name: 'sunflower' } },
+        { say: 'Listen. The sun is hot. Is sun a word all by itself in that sentence? Yes! There it stands alone.', show: { kind: 'icon', name: 'sun' } },
+        { say: 'Here is how to find a word. It can come out, and another word can take its place. The frog jumps in the pond. Put duck in place of frog.', show: { kind: 'pair', a: { kind: 'pic', name: 'frog' }, b: { kind: 'pic', name: 'duck' } } },
+        { say: 'What does the sentence say now? The duck jumps in the pond! Frog came out, duck went in, and every other word stayed where it was.', show: { kind: 'pair', a: { kind: 'pic', name: 'duck' }, b: { kind: 'pic', name: 'frog' } } },
+        { say: 'Sometimes a word goes missing. Listen. The big red bus stops. Now listen again. The red bus stops. Which word is gone? Big!', show: { kind: 'icon', name: 'bus' } },
+        { say: 'Every word has its place. I put my hat on the bed. Which word comes first? I. Which word comes last? Bed.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat' }, b: { kind: 'icon', name: 'bed' } } },
+        { say: 'I put my hat on the bed. Which word comes right after my? Hat. Which word comes right before hat? My.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat' }, b: { kind: 'icon', name: 'bed' } } },
+        { say: 'Your turn. My kitten naps in the box. Say it slowly, and hold up one finger for each word.', show: { kind: 'icon', name: 'box' }, voices: [['Say it slowly, and hold up one finger for each word.', 'tell', 'turn']] },
+        { say: 'My, kitten, naps, in, the, box. Six words, so six dots. Kitten has two beats, and it is still one word.', show: { kind: 'dots', count: 6, frame: 6 } },
+        { say: 'Your turn again. The dog ran to the door. Put goat in place of dog, and say the new sentence.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'door' }] }, voices: [['Put goat in place of dog, and say the new sentence.', 'tell', 'turn']] },
+        { say: 'Did you say, the goat ran to the door? Only one word changed, and now it is a story about a goat!', show: { kind: 'pair', a: { kind: 'icon', name: 'goat' }, b: { kind: 'icon', name: 'door' } } },
+        { say: 'Now you try, with your grown-up. One of you says a sentence, like, the cat sleeps, and the other one trades a word to make it silly.', show: { kind: 'pic', name: 'cat' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.iii (identifying the individual words in a spoken sentence).'],
+    generators: ['qr9-say-count', 'qr9-say-place', 'qr9-say-gone', 'qr9-say-swap', 'qr9-say-alone'],
+  },
+  {
+    id: 'little-word-at-the-end',
+    order: 18,
+    title: 'The little word at the end',
+    tagline: 'Put one sound in front, and a new word pops out',
+    requires: ['rhymes'],
+    requiresWhy: 'The little word at the end builds on Rhymes, since words that rhyme share their last part, and here that last part is taken off, said by itself and given a new first part.',
+    lesson: {
+      // TEKS K.2A.vii. In plain terms: pre-K 4's Star and spoon joins a first part to og, at or ig, which are only pieces. Here every last part is
+      // a real little word the device's voice can say, ox in fox, air in chair, eye in pie, so a child has a word to hold on to and one sound to
+      // put in front. The new idea is that a word they know can have a smaller word sitting at its end, whatever the spelling (pie ends with eye).
+      // First parts of two sounds (sss-tuh, tuh-rrr, fff-lll, sss-puh) are the app's own blends. A first part is said as its sound, never a letter.
+      paragraphs: ['Lots of words have a little word at the end. Fox ends with ox. Put fff in front of ox, and you hear fox. Put buh in front of ox, and you hear box.', 'Bear, chair and stair end with air, and boat, goat and coat end with oat. Listen, and never mind how a word is spelled.', 'Some first parts have two sounds said together, like tuh-rrr in treat. Tuh-rrr, eat. Treat!'],
+      keyIdea: 'Lots of words end with a little word. Put a first part in front of it, and say them together, like fff and ox in fox.',
+      example: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'icon', name: 'box' }, caption: 'Fff, ox. Fox. Buh, ox. Box.' },
+      pictures: [{ serial: 'P345', alt: 'A boy with short wavy black hair and golden-brown skin in a mustard-yellow vest over a white shirt, lifting the lid of a big plain cardboard box with a soft toy fox sitting inside it', step: 1 }],
+      script: [
+        { say: 'Here is a secret. Lots of words have a little word at the end. Listen to fox. Fox ends with the little word ox!', show: { kind: 'pic', name: 'fox' } },
+        { say: 'Put fff in front of ox. Fff, ox. Fox! Now put buh in front of ox. Buh, ox. Box!', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'icon', name: 'box' } } },
+        { say: 'All is a little word, too. Buh, all. Ball. Wuh, all. Wall. Tuh, all. Tall.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'wall' } } },
+        { say: 'Here is air. Buh, air. Bear. Chuh, air. Chair. And here is oat. Buh, oat. Boat. Guh, oat. Goat. Cuh, oat. Coat.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'bear' }, { kind: 'icon', name: 'chair' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'coat' }] } } },
+        { say: 'Cuh, ache. Cake. Lll, ache. Lake. Cup and pup end with up. Fan, van and pan end with an.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'lake' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'fan' }, { kind: 'icon', name: 'van' }] } } },
+        { say: 'Pie and tie end with eye. Car and star end with are. Duh, or. Door! Floor ends with or, too. Mmm, eat. Meat! Sss, eat. Seat!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'pie' }, { kind: 'icon', name: 'tie' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'star' }, { kind: 'icon', name: 'door' }] } } },
+        { say: 'Some first parts have two sounds said together. Sss-tuh, air. Stair! Tuh-rrr, eat. Treat! Fff-lll, eye. Fly! We say star the same way. Sss-tuh, are. Star!', stress: ['two sounds'], show: { kind: 'icon', name: 'star' } },
+        { say: 'Which little word do you hear at the end of goat? Take guh off the front, and oat is left. It is oat!', show: { kind: 'icon', name: 'goat' } },
+        { say: 'Here is the little word oat again. What do you put in front of it to make coat? Cuh! Cuh and oat make coat.', show: { kind: 'icon', name: 'coat' } },
+        { say: 'Listen to these parts. Fff, ox. Which one do they make, the fox, the box or the fan? Box ends with ox, but it starts with buh. Fan starts with fff, but it ends with an. It is the fox!', show: { kind: 'row', items: [{ kind: 'pic', name: 'fox' }, { kind: 'icon', name: 'box' }, { kind: 'icon', name: 'fan' }] } },
+        { say: 'Parts can make a word with no picture here, too. Listen. Puh, up. Which word do they make? Pup, a baby dog.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'Here is a riddle. I start like ball, and I end like fox. What am I? Buh, ox. I am a box!', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'pic', name: 'fox' }, { kind: 'icon', name: 'box' }] } },
+        { say: 'Does wall end with the little word all? Yes! Does chair end with the little word eye? No, chair ends with air.', show: { kind: 'pair', a: { kind: 'icon', name: 'wall' }, b: { kind: 'icon', name: 'chair' } } },
+        { say: 'Your turn. Here are two dots, one for each part. Vvv, an. Put them together, and say the word.', show: { kind: 'dots', count: 2, frame: 2 }, voices: [['Put them together, and say the word.', 'tell', 'turn']] },
+        { say: 'Did you say van? Vvv and an make van.', show: { kind: 'icon', name: 'van' } },
+        { say: 'Now you try, with your grown-up. Say the little word all, and put a new sound in front each time. Start with buh, and make ball.', show: { kind: 'icon', name: 'ball' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.vii (blending spoken onsets and rimes to form simple words) and Common Core RF.K.2.C in part (blend and segment onsets and rimes of single-syllable spoken words; this lesson blends them, takes a word\'s first part off to hear the word that is left, and has each one answered by choosing, and leaves out hearing the child say the parts of a word alone).'],
+    generators: ['qr9-end-blend', 'qr9-end-make', 'qr9-end-little', 'qr9-end-front', 'qr9-end-riddle', 'qr9-end-yesno'],
+  },
+  {
+    id: 'wait-for-the-last-sound',
+    order: 25,
+    title: 'Wait for the last sound',
+    tagline: 'Go grows into goat, and moo grows into moon',
+    requires: ['little-word-at-the-end', 'ending-sounds'],
+    requiresWhy: 'Wait for the last sound builds on The little word at the end, which puts two parts together, and on Ending sounds, since it is the last sound that tells which word it is.',
+    lesson: {
+      // TEKS K.2A.viii. In plain terms: pre-K 4's Sound by sound puts two and three sounds together. The step up is holding on to every sound until
+      // the last one comes. A word can sound finished too soon (guh, oh is go, and one more sound makes it goat or goal), two first sounds leave
+      // several words open, and a word of four sounds turns into another when one is lost (spoon, soon). Every vowel is a long one the device's
+      // voice says as a word of its own (oh, eye, ooh: VOWEL_WORDS), since the app's own short vowels are on trial (EARMARKS A42), so words
+      // with a short vowel, like cat, wait (E44). Every hiss is one breath (ONE_BREATH_LESSONS), so each sound counts once.
+      paragraphs: ['Say the sounds of a word one after another, and put them together. Guh, oh. Go! Now add one more sound. Guh, oh, tuh. Goat!', 'So hold on to every sound, and wait for the last one. Guh, oh, tuh is goat, and guh, oh, lll is goal. Only the last sound is different.', 'Some words have four sounds. Sss, puh, ooh, nnn is spoon. Lose the puh, and you say soon.'],
+      keyIdea: 'Hold on to every sound until the last one comes, and then put them together. The last sound can change the word, like goat and goal.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'goat' }, b: { kind: 'dots', count: 3, frame: 3 }, caption: 'Guh, oh, tuh. Goat. Three sounds, three dots.' },
+      pictures: [{ serial: 'P346', alt: 'A small white goat standing on a flat green hill, its front hooves on a low wooden step, a red barn far behind it', step: 1 }],
+      script: [
+        { say: 'Put sounds together, and they make a word. Guh, oh. Go! Go has two sounds, so here are two dots.', show: { kind: 'dots', count: 2, frame: 2 } },
+        { say: 'But wait, here comes one more sound. Guh, oh, tuh. Which word is it now? Goat! Go grows into goat.', show: { kind: 'icon', name: 'goat' } },
+        { say: 'So hold on to every sound until the last one comes. Guh, oh, lll. That one is goal, and guh, oh, tuh is goat.', stress: ['last one'], show: { kind: 'icon', name: 'goat' } },
+        { say: 'Moo grows, too. Mmm, ooh, nnn is moon. Mmm, ooh, sss is moose. The last sound tells you which one.', show: { kind: 'icon', name: 'moon' } },
+        { say: 'Pie grows into pipe or pile, and tie grows into time or tile. Puh, eye, puh. Pipe. Tuh, eye, mmm. Time.', show: { kind: 'pair', a: { kind: 'icon', name: 'pie' }, b: { kind: 'icon', name: 'tie' } } },
+        { say: 'No grows into nose or note, boo grows into boot or boom, and my grows into mice or mile. Nnn, oh, zzz. Nose! Three sounds, so three dots.', show: { kind: 'dots', count: 3, frame: 3 } },
+        { say: 'Which sound comes last in rope? Rrr, oh, puh. Puh comes last! Is it puh at the end of bone? No. Buh, oh, nnn. Nnn comes last in bone.', show: { kind: 'pair', a: { kind: 'icon', name: 'rope' }, b: { kind: 'icon', name: 'bone' } } },
+        { say: 'Listen to two sounds of a word that is not done yet. Buh, oh. Which one could it be, the goat, the boat or the broom? A goat starts with guh, and a broom starts with buh, rrr. It could be the boat!', show: { kind: 'row', items: [{ kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'broom' }] } },
+        { say: 'Some words have four sounds. Listen to all of them. Sss, puh, ooh, nnn. Which word do they make? Spoon! Lose the puh, and you say soon.', stress: ['four sounds'], show: { kind: 'icon', name: 'spoon' } },
+        { say: 'Sss, lll, eye, duh is slide, and not side. Buh, rrr, ooh, mmm is broom, and not room. Did you hear every sound?', show: { kind: 'pair', a: { kind: 'icon', name: 'slide' }, b: { kind: 'icon', name: 'broom' } } },
+        { say: 'Smile has four sounds, and mile has three. Stone is not tone, stool is not tool, ghost is not goat, drive is not dive, and smoke is not soak. Four sounds, four dots.', show: { kind: 'dots', count: 4 } },
+        { say: 'Cuh, oh, mmm. Which one do they make, the comb, the knife or the dime? Nnn, eye, fff is knife, and duh, eye, mmm is dime. It is the comb!', show: { kind: 'row', items: [{ kind: 'icon', name: 'comb' }, { kind: 'icon', name: 'knife' }, { kind: 'icon', name: 'dime' }] } },
+        { say: 'Sss, nnn, oh. Snow. Guh, lll, oh, buh. Globe. Put them together fast, with no stops.', show: { kind: 'pair', a: { kind: 'icon', name: 'snow' }, b: { kind: 'icon', name: 'globe' } } },
+        { say: 'Tuh, oh, sss, tuh. Do the sounds make toe? No, toe stops too soon. Do they make toast? Yes, that is every sound!', show: { kind: 'icon', name: 'toast' } },
+        { say: 'Your turn. Here are three dots, one for each sound. Rrr, oh, puh. Put the sounds together, and say the word.', show: { kind: 'dots', count: 3, frame: 3 }, voices: [['Put the sounds together, and say the word.', 'tell', 'turn']] },
+        { say: 'Did you say rope? Rrr, oh and puh make rope.', show: { kind: 'icon', name: 'rope' } },
+        { say: 'Now you try, with your grown-up. Your grown-up says the sounds of a word, like goat, one at a time. Wait for the last one, and then say the word.', show: { kind: 'icon', name: 'goat' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.2A.viii in part (blending spoken phonemes to form one-syllable words; this lesson blends two, three and four sounds, each word with a long vowel, answered by choosing, and leaves out words with a short vowel, like cat) and Common Core RF.1.2.B in part (orally produce single-syllable words by blending sounds (phonemes), including consonant blends; Common Core asks for it in grade 1, this lesson blends the sounds and has the child choose the word, and leaves out hearing the child say it).'],
+    generators: ['qr9-snd-blend', 'qr9-snd-grow', 'qr9-snd-last', 'qr9-snd-still', 'qr9-snd-four', 'qr9-snd-yesno'],
+  },
+  {
+    id: 'words-with-a-job',
+    order: 32,
+    title: 'Words with a job',
+    tagline: 'What you do, which way, where and when',
+    requires: ['word-meanings'],
+    requiresWhy: 'Words with a job builds on What a word means, since once a child can work out what a word means, the next question is what the word tells you.',
+    lesson: {
+      // TEKS K.3C. In plain terms: pre-K teaches in, on, under and over, first and last, colors and shapes, each in a lesson of its own. The new idea
+      // is that every word has a job, and its job is the question it answers: what do you do, which way, where, when, what is it like, what place.
+      // The child names a word's job, finds the word that belongs with three others, follows two directions in a row, finds a thing between
+      // others, puts a story in order when it is told out of order (before, after), and picks the word that finishes a sentence.
+      paragraphs: ['Every word has a job. Hop, stir, climb, dig and tiptoe tell what you do. Left, right, forward and backward tell which way to go. Above, below and between tell where something is.', 'First, next, last, before and after tell what comes when. Red, blue, green and purple name colors, and circle, square and triangle name shapes. Smooth, bumpy, soft, rough and sticky tell how a thing feels.', 'Some words name places, like kitchen, library, school and beach. When you know a word\'s job, you know when to use it.'],
+      keyIdea: 'Every word has a job. It can tell what you do, which way to go, where something is, what comes when, or what a thing is like.',
+      example: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'bee' }, b: { kind: 'pic', name: 'cat' }, caption: 'The bee is above the cat. The cat is below the bee.' },
+      pictures: [{ serial: 'P347', alt: 'A boy with straight brown hair to his chin and light olive skin in a grass-green raincoat, tiptoeing between two big orange cones on a school blacktop, his arms out to the sides', step: 0 }],
+      script: [
+        { say: 'Every word has a job. Some words tell something you do. You stir with a spoon. You can hop, climb, dig and tiptoe, too.', show: { kind: 'icon', name: 'spoon' } },
+        { say: 'Some words tell which way to go, like an arrow does. Go up, down, left or right. Go forward or backward.', show: { kind: 'icon', name: 'arrow' } },
+        { say: 'Some words tell where something is. The bee is above the cat, and the cat is below the bee. Red, above, hop. Which word tells where something is? Above!', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'bee' }, b: { kind: 'pic', name: 'cat' } } },
+        { say: 'Between means in the middle of two things. Which one is between the cat and the bee? The fox!', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'pic', name: 'fox' }, { kind: 'pic', name: 'bee' }] } },
+        { say: 'Here are the sun, the cup and the hat, and below them are the key, the ball and the book. Which one is right below the cup? The ball. Which one is right above the key? The sun.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'hat' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'key' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'book' }] } } },
+        { say: 'The apple is on the left, and the feather is on the right. Put your finger on the apple. Go right one, and you land on the feather.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'feather' }] } },
+        { say: 'Put your finger on the key. Go up one, and you land on the sun. Then go right one. Where do you land? On the cup, right above the ball!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'cup' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'key' }, { kind: 'icon', name: 'ball' }] } } },
+        { say: 'Some words tell what comes when, like first, next and last. Before and after do that, too. Before Percival ate the apple, he read a book. What did he do first? He read the book!', show: { kind: 'pair', a: { kind: 'icon', name: 'book' }, b: { kind: 'icon', name: 'apple' } } },
+        { say: 'After he ate the apple, he fed the fish. So he read the book, ate the apple and fed the fish. What did he do in the middle? He ate the apple. What did he do last? He fed the fish.', show: { kind: 'row', items: [{ kind: 'icon', name: 'book' }, { kind: 'icon', name: 'apple' }, { kind: 'pic', name: 'fish' }] } },
+        { say: 'Some words name colors, like red, blue, green and purple. A crayon can be any color!', show: { kind: 'icon', name: 'crayon' } },
+        { say: 'Some words name shapes, like circle, square and triangle. Dig, square, soft. Which word names a shape? Square!', show: { kind: 'row', items: [{ kind: 'shape', name: 'circle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'triangle' }] } },
+        { say: 'Some words tell how something feels when you touch it. A feather is soft and smooth. This rock is rough and bumpy. Honey is sticky.', show: { kind: 'pair', a: { kind: 'icon', name: 'feather' }, b: { kind: 'icon', name: 'rock' } } },
+        { say: 'Some words name places, like kitchen, library, school and beach. A library is a place full of books.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Listen to three words, one for each dot. Soft, dig, last. Which word tells something you do? Dig! Which word tells how something feels? Soft. Which word tells what comes when? Last.', show: { kind: 'dots', count: 3 } },
+        { say: 'Here are three more, one for each dot. Left, green, beach. Which word tells which way to go? Left. Which word names a color? Green. Which word names a place? Beach.', show: { kind: 'dots', count: 3 } },
+        { say: 'Listen. Red, blue, green. Which word belongs with them, circle, purple or bumpy? Purple! Purple names a color too, like a crayon that is red, blue or green.', show: { kind: 'icon', name: 'crayon' } },
+        { say: 'Which word fits at the end? The soup is too thick, so take the spoon and... stir, hop, or purple? Stir! You can hop, but not with a spoon.', show: { kind: 'icon', name: 'spoon' } },
+        { say: 'Now you try, with your grown-up, or with your grandpa. Say words like forward, backward, hop and tiptoe, and see if he can do them. Then trade.', show: { kind: 'icon', name: 'grandpa' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3C in part (identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations; this lesson has the child tell what each kind of word names, follow directions, find things by their position, put a story in order and choose the word that finishes a sentence, and leaves out hearing the child use the words in talk of their own) and Common Core L.K.5.A in part (sort common objects into categories (e.g., shapes, foods) to gain a sense of the concepts the categories represent; this lesson sorts words by what they name, and leaves out sorting the objects themselves).'],
+    generators: ['qr9-job-which', 'qr9-job-belong', 'qr9-job-where', 'qr9-job-move', 'qr9-job-when', 'qr9-job-finish'],
   },
 ]; }
 
@@ -57540,6 +57699,290 @@ const QQ3_MATCHED = [['ball', 'teddy'], ['ball', 'dog'], ['spoon', 'cup'], ['hat
 const qq3Thing = (icon) => (icon === 'teddy' ? { icon, one: 'teddy bear', many: 'teddy bears' } : { icon, one: icon, many: `${icon}s` });
 const qq3Things = (rng) => shuffle(rng, pick(rng, QQ3_MATCHED)).map(qq3Thing);
 
+// Hear every word (new in pass QR, engineer L9: TEKS K.2A.iii). In plain terms: the child hears a whole sentence and finds the single words in it.
+// Every question is heard, and while the voice can speak it prints none of the words it asks about. A reason after a wrong tap tells about the
+// tapped word alone (what stands before it, what it still holds), never the answer.
+const qr9Words = (s) => String(s).replace(/[.!?]+$/, '').split(' ');
+const qr9Low = (w) => (w === 'I' ? w : w.toLowerCase());
+const qr9Names = (list) => list.map((w) => `${capFirst(w)}.`).join(' ');
+// Sentences with a long word or two, and how many beats each one has, so a child who counts beats taps the wrong dots.
+const QR9_COUNT = [
+  ['Caterpillars eat leaves.', 6], ['A butterfly landed.', 6], ['The elephant drank.', 5], ['My umbrella broke.', 5], ['Rabbits love carrots.', 5], ['My teacher sings.', 4],
+  ['Dinosaurs were big.', 5], ['The kitten is sleepy.', 6], ['The turtle swam home.', 5], ['We picked an apple.', 5], ['The window is open.', 6], ['My puppy ran fast.', 5],
+  ['I ate a cookie.', 5], ['I can see a rabbit.', 6], ['The baby has a hat.', 6],
+];
+// Sentences whose words are found by their place, no word in one of them twice.
+const QR9_PLACE = ['The brown puppy chased my ball.', 'We ate soup for lunch today.', 'Dad put milk in my cup.', 'Birds sing early in the morning.', 'My sister drew purple flowers.', 'Grandpa reads books to us.', 'Our train goes under bridges.', 'Two shells sat on the beach.'];
+// A sentence and the words that can go missing from it, each leaving a sentence that still makes sense.
+const QR9_GONE = [
+  ['The big yellow duck swam away.', ['big', 'yellow', 'away']], ['My little brother laughed loudly.', ['little', 'loudly']], ['The old gray cat slept outside.', ['old', 'gray', 'outside']], ['I really like hot soup.', ['really', 'hot']],
+  ['A tiny green bug sat there.', ['tiny', 'green', 'there']], ['The children ran home quickly.', ['home', 'quickly']], ['Our dog always barks loudly.', ['always', 'loudly']], ['Today we made warm bread.', ['today', 'warm']],
+];
+// A sentence, the word that comes out, the word that takes its place, and another word of the sentence that has to stay.
+const QR9_SWAP = [
+  ['The frog hops to the pond.', 'frog', 'turtle', 'pond'], ['My puppy ran to the gate.', 'puppy', 'pony', 'gate'], ['We made a cake for Grandpa.', 'cake', 'card', 'Grandpa'], ['The boy waved at the train.', 'boy', 'teacher', 'train'],
+  ['I left my coat on the bus.', 'coat', 'lunchbox', 'bus'], ['The cat hid under the bed.', 'cat', 'kitten', 'bed'], ['She put the spoon in the bowl.', 'spoon', 'carrot', 'bowl'], ['A bird sat on the fence.', 'bird', 'squirrel', 'fence'],
+  ['The baby wants a banana.', 'baby', 'monkey', 'banana'], ['He rode his bike to school.', 'bike', 'scooter', 'school'], ['The truck stopped at the corner.', 'truck', 'tractor', 'corner'], ['I gave my sandwich to Dad.', 'sandwich', 'pear', 'Dad'],
+];
+// A little word, a sentence where it stands alone, a sentence where it is only the start of a longer word, and that longer word.
+const QR9_ALONE = [
+  ['sun', 'The sun is hot.', 'The sunflower is tall.', 'sunflower'], ['cup', 'My cup is blue.', 'A cupcake is sweet.', 'cupcake'], ['star', 'I can see a star.', 'The starfish is orange.', 'starfish'], ['rain', 'The rain is cold.', 'I have a raincoat.', 'raincoat'],
+  ['pan', 'The pan is hot.', 'He ate one pancake.', 'pancake'], ['car', 'Our car is red.', 'The carpet is soft.', 'carpet'], ['pen', 'Her pen fell down.', 'This pencil is new.', 'pencil'], ['ham', 'We had ham for lunch.', 'The hamster is asleep.', 'hamster'],
+  ['bed', 'I made my bed.', 'My bedroom is clean.', 'bedroom'], ['cow', 'The cow says moo.', 'The cowboy rode away.', 'cowboy'], ['foot', 'My foot is wet.', 'They play football.', 'football'], ['ear', 'My ear is cold.', 'I lost an earring.', 'earring'],
+];
+Object.assign(GENERATORS, {
+  // How many words a heard sentence has: a dot for each word, a dot for each beat, or another number of dots.
+  'qr9-say-count': (rng) => {
+    const [s, beats] = pick(rng, QR9_COUNT); const ws = qr9Words(s); const n = ws.length; const other = pick(rng, [3, 4, 5, 6].filter((k) => k !== n && k !== beats)); const choices = shuffle(rng, [n, beats, other].map((k) => `dots:${k}`));
+    return { type: 'choice', story: `Listen. ${s}`, printedStory: 'Listen to the sentence.', prompt: 'How many words are in that sentence?', choices, answer: `dots:${n}`, dotFrame: 6, aboutWords: [s],
+      explain: `${capFirst(ws.map(qr9Low).join(', '))}. That is ${NUMBER_NAMES[n]} words.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, `dots:${n}`, (c) => { const k = p3DotCount(c); return { name: p3DotsName(k), why: k === beats ? 'are for the beats. A long word is still just one word.' : k > n ? 'are too many. Say the sentence slowly, one word at a time.' : 'are not enough. Say the sentence slowly, one word at a time.' }; }), alsoRight: [] };
+  },
+  // One word of a heard sentence, found by its place: first, last, right after a word or right before one (heardChoices).
+  'qr9-say-place': (rng) => {
+    const s = pick(rng, QR9_PLACE); const ws = qr9Words(s).map(qr9Low); const ask = pick(rng, ['first', 'last', 'after', 'before']); const last = ws.length - 1;
+    const k = ask === 'first' ? 0 : ask === 'last' ? last : ask === 'after' ? randInt(rng, 1, last) : randInt(rng, 0, last - 1); const by = ask === 'after' ? k - 1 : ask === 'before' ? k + 1 : null;
+    // The wrong words come from the same sentence, never the word the question names; one stands on the other side of it where there is one.
+    const far = by === null ? null : ask === 'after' ? by - 1 : by + 1; const rest = ws.map((w, i) => i).filter((i) => i !== k && i !== by); const one = far !== null && far >= 0 && far <= last ? far : pick(rng, rest); const two = pick(rng, rest.filter((i) => i !== one));
+    const why = (i) => (ask === 'first' ? 'has a word in front of it, so it does not come first.' : ask === 'last' ? 'has a word behind it, so it does not come last.' : ask === 'after' ? (i < by ? `comes before ${ws[by]}, not after it.` : `comes after ${ws[by]}, but not right after it.`) : i > by ? `comes after ${ws[by]}, not before it.` : `comes before ${ws[by]}, but not right before it.`);
+    return { type: 'choice', story: `Listen. ${s}`, printedStory: 'Listen to the sentence.', prompt: by === null ? `Which word comes ${ask}?` : `Which word comes right ${ask} ${ws[by]}?`, printed: by === null ? `Tap to hear each word. Which word comes ${ask}?` : `Tap to hear each word. Which word comes right ${ask} the one you hear?`,
+      choices: shuffle(rng, [k, one, two]).map((i) => ws[i]), answer: ws[k], heardChoices: true, aboutWords: [s], explain: `${s} ${capFirst(ws[k])} comes ${by === null ? ask : `right ${ask} ${ws[by]}`}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries([one, two].map((i) => [ws[i], { name: capFirst(ws[i]), why: why(i) }])), alsoRight: [] };
+  },
+  // A sentence heard, then heard again with one word gone, and the word that went missing (heardChoices).
+  'qr9-say-gone': (rng) => {
+    const [s, out] = pick(rng, QR9_GONE); const gone = pick(rng, out); const ws = qr9Words(s).map(qr9Low); const left = ws.filter((w) => w !== gone); const again = `${capFirst(left.join(' '))}.`;
+    const [a, b] = shuffle(rng, left.filter((w) => w.length > 2 && !['the', 'our'].includes(w))).slice(0, 2);
+    return { type: 'choice', story: `Listen. ${s} Now listen again. ${again}`, printedStory: 'Listen to the sentence two times.', prompt: 'Which word is gone?', printed: 'Tap to hear each word. Which word is gone the second time?', choices: shuffle(rng, [gone, a, b]), answer: gone, heardChoices: true, aboutWords: [s],
+      explain: `${s} ${again} The word ${gone} is gone.`, visual: null, explainVisual: null, whyNot: Object.fromEntries([a, b].map((w) => [w, { name: capFirst(w), why: 'is there both times. Listen again to the second sentence.' }])), alsoRight: [] };
+  },
+  // One word traded for another: the new sentence, one with the wrong word taken out, and one where nothing came out (heardChoices).
+  'qr9-say-swap': (rng) => {
+    const [s, out, put, stays] = pick(rng, QR9_SWAP); const made = s.replace(out, put); const wrong = s.replace(stays, put); const both = s.replace(out, `${put} ${out}`);
+    return { type: 'choice', story: `Listen. ${s}`, printedStory: 'Listen to the sentence.', prompt: `Put ${put} in place of ${out}. What does the sentence say now?`, printed: 'Trade the word you hear. Tap to hear each one. What does the sentence say now?', choices: shuffle(rng, [made, wrong, both]), answer: made, heardChoices: true, aboutWords: [s],
+      explain: `${made} ${capFirst(out)} came out, and ${put} took its place.`, visual: null, explainVisual: null,
+      whyNot: { [wrong]: { name: 'That sentence', why: `took out ${stays}, and ${out} is the word that has to come out.` }, [both]: { name: 'That sentence', why: `says ${out} and ${put} too, and ${out} has to come out.` } }, alsoRight: [] };
+  },
+  // The one yes or no: whether a little word stands alone in a heard sentence or is only the start of a longer word.
+  'qr9-say-alone': (rng) => {
+    const [w, alone, inside, long] = pick(rng, QR9_ALONE); const yes = rng() < 0.5; const s = yes ? alone : inside;
+    return { type: 'choice', story: `Listen. ${s}`, printedStory: 'Listen to the sentence.', prompt: `Is ${w} a word all by itself in that sentence?`, printed: 'Is the word you hear all by itself in that sentence?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [w],
+      explain: yes ? `Yes. ${s} There ${w} stands alone, a word all by itself.` : `No. ${s} There ${w} is only the start of ${long}.`, visual: null, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${w} is only part of a longer word, but there it stands alone.` } } : { Yes: { name: 'Yes', why: `would mean ${w} stands alone, but there it is only the start of ${long}.` } }, alsoRight: [] };
+  },
+});
+
+// The little word at the end (new in pass QR, engineer L9: TEKS K.2A.vii). In plain terms: each word is a first part, written as the sound the app
+// or the voice makes, and a real little word at its end (ox, air, oat). Its picture's kind stands last, and a word with none is only heard.
+const QR9_ENDS = [
+  ['fox', 'fff', 'ox', 'pic'], ['box', 'buh', 'ox', 'icon'], ['ball', 'buh', 'all', 'icon'], ['wall', 'wuh', 'all', 'icon'], ['tall', 'tuh', 'all'], ['bear', 'buh', 'air', 'pic'], ['chair', 'chuh', 'air', 'icon'], ['stair', 'sss-tuh', 'air'],
+  ['boat', 'buh', 'oat', 'icon'], ['goat', 'guh', 'oat', 'icon'], ['coat', 'cuh', 'oat', 'icon'], ['cake', 'cuh', 'ache', 'icon'], ['lake', 'lll', 'ache', 'icon'], ['cup', 'cuh', 'up', 'icon'], ['pup', 'puh', 'up'],
+  ['fan', 'fff', 'an', 'icon'], ['van', 'vvv', 'an', 'icon'], ['pan', 'puh', 'an'], ['pie', 'puh', 'eye', 'icon'], ['tie', 'tuh', 'eye', 'icon'], ['fly', 'fff-lll', 'eye'], ['car', 'cuh', 'are'], ['star', 'sss-tuh', 'are', 'icon'],
+  ['door', 'duh', 'or', 'icon'], ['floor', 'fff-lll', 'or'], ['meat', 'mmm', 'eat'], ['seat', 'sss', 'eat'], ['treat', 'tuh-rrr', 'eat'],
+];
+const qr9Token = (x) => `${x[3]}:${x[0]}`;
+const qr9Show = (x) => ({ kind: x[3], name: x[0] });
+const qr9Parts = (x) => `${capFirst(x[1])}, ${x[2]}.`;
+// Two sounds that differ only in the voice, or in where a held sound is made, which a small child most often takes for one (as pass NB's note on
+// tuh and duh says): never both on one screen.
+const QR9_NEAR = [['buh', 'puh'], ['duh', 'tuh'], ['guh', 'cuh'], ['fff', 'vvv'], ['mmm', 'nnn'], ['sss', 'zzz'], ['sss-tuh', 'sss-puh']];
+const qr9Near = (a, b) => QR9_NEAR.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+// Two little words far enough apart to ask about side by side: are, or and air all end in the same r, so no two of them are.
+const qr9Apart = (a, b) => a !== b && !(['are', 'or', 'air'].includes(a) && ['are', 'or', 'air'].includes(b));
+// Two words of the same last part and of the same first part as a word, or any others where it has none: the two ways to hear only half of it.
+const qr9HalfRight = (rng, x, from) => { const ok = from.filter((y) => y !== x && !qr9Near(x[1], y[1])); const end = ok.filter((y) => y[2] === x[2]); const start = ok.filter((y) => y[1] === x[1]); const far = ok.filter((y) => y[2] !== x[2]);
+  const one = pick(rng, end.length ? end : far); const next = (start.length ? start : far).filter((y) => y !== one && y[2] !== x[2] && !qr9Near(one[1], y[1])); return [one, pick(rng, next.length ? next : far.filter((y) => y !== one))]; };
+const qr9HalfWhy = (y, x) => (y[2] === x[2] ? `ends with ${y[2]}, but it starts with ${y[1]}, and you heard ${x[1]}.` : y[1] === x[1] ? `starts with ${y[1]}, but it ends with ${y[2]}, and you heard ${x[2]}.` : `starts with ${y[1]} and ends with ${y[2]}, and you did not hear those parts.`);
+Object.assign(GENERATORS, {
+  // Two parts heard, and which of three named pictures they make: one ends the same way, and one starts the same way where there is one.
+  'qr9-end-blend': (rng) => {
+    const drawn = QR9_ENDS.filter((x) => x[3]); const x = pick(rng, drawn); const three = shuffle(rng, [x, ...qr9HalfRight(rng, x, drawn)]);
+    return { type: 'choice', story: `Here are three pictures. ${qr9Names(three.map((y) => y[0]))} Now listen to these parts. ${qr9Parts(x)}`, keyStory: `Listen to these parts. ${qr9Parts(x)}`, printedStory: 'Listen to the words and the parts.', prompt: 'Which one do they make?', printed: 'Which one do the parts make?', choices: three.map(qr9Token), answer: qr9Token(x), aboutWords: [x[0]],
+      explain: `${qr9Parts(x)} Put them together, and they make ${x[0]}.`, visual: null, explainVisual: qr9Show(x), whyNot: Object.fromEntries(three.filter((y) => y !== x).map((y) => [qr9Token(y), { name: `The ${y[0]}`, why: qr9HalfWhy(y, x) }])), alsoRight: [] };
+  },
+  // Two parts heard, and the word they make among three heard words (heardChoices): the words with no picture, and first parts of two sounds.
+  'qr9-end-make': (rng) => {
+    const x = pick(rng, QR9_ENDS.filter((y) => !y[3] || y[1].includes('-'))); const two = qr9HalfRight(rng, x, QR9_ENDS);
+    return { type: 'choice', story: `Listen to these parts. ${qr9Parts(x)}`, printedStory: 'Listen to the parts.', prompt: 'Which word do they make?', printed: 'Tap to hear each word. Which word do the parts make?', choices: shuffle(rng, [x, ...two]).map((y) => y[0]), answer: x[0], heardChoices: true, aboutWords: [x[0]],
+      explain: `${qr9Parts(x)} Put them together, and they make ${x[0]}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(two.map((y) => [y[0], { name: capFirst(y[0]), why: qr9HalfWhy(y, x) }])), alsoRight: [] };
+  },
+  // A word heard, and the little word at its end among three little words (heardChoices).
+  'qr9-end-little': (rng) => {
+    const x = pick(rng, QR9_ENDS); const two = shuffle(rng, QR9_ENDS.filter((y) => qr9Apart(y[2], x[2]))).filter((y, i, l) => l.findIndex((z) => !qr9Apart(z[2], y[2])) === i).slice(0, 2);
+    return { type: 'choice', story: `Listen. ${capFirst(x[0])}.`, printedStory: 'Listen to the word.', prompt: `Which little word do you hear at the end of ${x[0]}?`, printed: 'Tap to hear each one. Which little word is at the end of the word you hear?', choices: shuffle(rng, [x, ...two]).map((y) => y[2]), answer: x[2], heardChoices: true, aboutWords: [x[0]],
+      explain: `Take ${x[1]} off the front of ${x[0]}, and ${x[2]} is left.`, visual: x[3] ? { ...qr9Show(x), size: 72 } : null, explainVisual: null, whyNot: Object.fromEntries(two.map((y) => [y[2], { name: capFirst(y[2]), why: `is at the end of ${y[0]}, and you do not hear it in ${x[0]}.` }])), alsoRight: [] };
+  },
+  // A little word heard, and the first part that makes it into a word asked for, among first parts the app says itself (heardChoices).
+  'qr9-end-front': (rng) => {
+    const own = QR9_ENDS.filter((y) => !['wuh', 'chuh'].includes(y[1])); const x = pick(rng, own); const ok = own.filter((y) => y[1] !== x[1] && !qr9Near(x[1], y[1])); const kin = ok.filter((y) => y[2] === x[2]); const one = pick(rng, kin.length ? kin : ok); const two = pick(rng, ok.filter((y) => y[2] !== x[2] && y[1] !== one[1] && !qr9Near(one[1], y[1])));
+    return { type: 'choice', story: `Here is a little word. ${capFirst(x[2])}.`, printedStory: 'Listen to the little word.', prompt: `What do you put in front of it to make ${x[0]}?`, printed: 'Tap to hear each part. Which one do you put in front to make the word you hear?', choices: shuffle(rng, [x, one, two]).map((y) => y[1]), answer: x[1], heardChoices: true, aboutWords: [x[0]],
+      explain: `${qr9Parts(x)} Put ${x[1]} in front of ${x[2]}, and you make ${x[0]}.`, visual: x[3] ? { ...qr9Show(x), size: 72 } : null, explainVisual: null,
+      whyNot: Object.fromEntries([one, two].map((y) => [y[1], { name: capFirst(y[1]), why: y[2] === x[2] ? `makes ${y[0]} in front of ${y[2]}, not ${x[0]}.` : `is how ${y[0]} starts, not ${x[0]}.` }])), alsoRight: [] };
+  },
+  // A riddle: the word that starts like one word and ends like another, over three named pictures, each wrong one right about one half.
+  'qr9-end-riddle': (rng) => {
+    const drawn = QR9_ENDS.filter((y) => y[3]); const x = pick(rng, drawn.filter((y) => drawn.some((z) => z !== y && z[1] === y[1]) && QR9_ENDS.some((z) => z !== y && z[2] === y[2]))); const a = pick(rng, drawn.filter((y) => y !== x && y[1] === x[1])); const b = pick(rng, QR9_ENDS.filter((y) => y !== x && y[2] === x[2]));
+    const like = (list, not) => { const l = list.filter((y) => y !== not); return l.length ? pick(rng, l) : list[0] || null; }; const s = like(drawn.filter((y) => y !== x && y[1] === x[1]), a); const kin = drawn.filter((y) => y !== x && y[2] === x[2] && !qr9Near(y[1], x[1])); const e = like(kin, b) || pick(rng, drawn.filter((y) => y[1] !== x[1] && y[2] !== x[2] && !qr9Near(y[1], x[1]))); const three = shuffle(rng, [x, s, e]);
+    const why = (y) => (y[1] === x[1] ? `starts the right way, but it ends with ${y[2]}, and ${b[0]} does not.` : y[2] === x[2] ? `ends the right way, but it starts with ${y[1]}, and ${a[0]} does not.` : `starts with ${y[1]}, and ${a[0]} does not.`);
+    return { type: 'choice', story: `Listen. I start like ${a[0]}, and I end like ${b[0]}. Here are three words. ${qr9Names(three.map((y) => y[0]))}`, keyStory: `Listen. I start like ${a[0]}, and I end like ${b[0]}.`, printedStory: 'Listen to the riddle.', prompt: 'What am I?', choices: three.map(qr9Token), answer: qr9Token(x), aboutWords: [x[0]],
+      explain: `${qr9Parts(x)} I am the ${x[0]}! I start like ${a[0]}, and I end like ${b[0]}.`, visual: null, explainVisual: qr9Show(x), whyNot: { [qr9Token(s)]: { name: `The ${s[0]}`, why: why(s) }, [qr9Token(e)]: { name: `The ${e[0]}`, why: why(e) } }, alsoRight: [] };
+  },
+  // The one yes or no: whether a heard word ends with a little word, half the time each.
+  'qr9-end-yesno': (rng) => {
+    const x = pick(rng, QR9_ENDS); const yes = rng() < 0.5; const ask = yes ? x[2] : pick(rng, [...new Set(QR9_ENDS.map((y) => y[2]))].filter((r) => qr9Apart(r, x[2])));
+    return { type: 'choice', story: `Listen. ${capFirst(x[0])}.`, printedStory: 'Listen to the word.', prompt: `Does ${x[0]} end with the little word ${ask}?`, printed: 'Does it end with the little word you hear?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [x[0]],
+      explain: yes ? `Yes. Take ${x[1]} off the front of ${x[0]}, and ${ask} is left.` : `No. Take ${x[1]} off the front of ${x[0]}, and ${x[2]} is left, not ${ask}.`, visual: x[3] ? { ...qr9Show(x), size: 72 } : null, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${ask} is not at the end of ${x[0]}, but ${x[1]} and ${ask} make ${x[0]}.` } } : { Yes: { name: 'Yes', why: `would mean ${x[0]} ends with ${ask}, but it ends with ${x[2]}.` } }, alsoRight: [] };
+  },
+});
+
+// Wait for the last sound (new in pass QR, engineer L9: TEKS K.2A.viii). In plain terms: each word's sounds, one after another, as a voice says them
+// (oh, eye and ooh are words of their own, and the rest are the app's own sounds). The words that have a picture come first; the others are said.
+const QR9_SOUNDS = {
+  goat: 'guh oh tuh', boat: 'buh oh tuh', bone: 'buh oh nnn', broom: 'buh rrr ooh mmm', rope: 'rrr oh puh', moon: 'mmm ooh nnn', spoon: 'sss puh ooh nnn', slide: 'sss lll eye duh', comb: 'cuh oh mmm', knife: 'nnn eye fff', dime: 'duh eye mmm', snow: 'sss nnn oh', globe: 'guh lll oh buh', toast: 'tuh oh sss tuh',
+  goal: 'guh oh lll', moose: 'mmm ooh sss', pipe: 'puh eye puh', pile: 'puh eye lll', time: 'tuh eye mmm', tile: 'tuh eye lll', nose: 'nnn oh zzz', note: 'nnn oh tuh', boot: 'buh ooh tuh', boom: 'buh ooh mmm', mice: 'mmm eye sss', mile: 'mmm eye lll',
+  soon: 'sss ooh nnn', side: 'sss eye duh', room: 'rrr ooh mmm', smile: 'sss mmm eye lll', stone: 'sss tuh oh nnn', tone: 'tuh oh nnn', stool: 'sss tuh ooh lll', tool: 'tuh ooh lll', ghost: 'guh oh sss tuh', drive: 'duh rrr eye vvv', dive: 'duh eye vvv', smoke: 'sss mmm oh cuh', soak: 'sss oh cuh', toe: 'tuh oh',
+  go: 'guh oh', moo: 'mmm ooh', pie: 'puh eye', tie: 'tuh eye', no: 'nnn oh', boo: 'buh ooh', my: 'mmm eye',
+};
+const QR9_DRAWN = ['goat', 'boat', 'bone', 'broom', 'rope', 'moon', 'spoon', 'slide', 'comb', 'knife', 'dime', 'snow', 'globe', 'toast'];
+const qr9Of = (w) => QR9_SOUNDS[w].split(' ');
+const qr9Run = (ss) => `${capFirst(ss.join(', '))}.`;
+// A little word of two sounds, and the two words it grows into with one more.
+const QR9_GROW = [['go', 'goat', 'goal'], ['moo', 'moon', 'moose'], ['pie', 'pipe', 'pile'], ['tie', 'time', 'tile'], ['no', 'nose', 'note'], ['boo', 'boot', 'boom'], ['my', 'mice', 'mile']];
+// A word of four sounds, and the word you say when one of them is lost.
+const QR9_LOST = [['spoon', 'soon'], ['slide', 'side'], ['broom', 'room'], ['smile', 'mile'], ['stone', 'tone'], ['stool', 'tool'], ['ghost', 'goat'], ['drive', 'dive'], ['smoke', 'soak'], ['toast', 'toe']];
+const qr9IconOf = (w) => `icon:${w}`;
+// Why a word is not the one whose sounds were heard, by its own sounds: a sound it leaves out, a first sound that is not the one heard, or its end.
+const qr9NotHeard = (y, ss) => { const s = qr9Of(y); const lost = ss.find((k, i) => ss.slice(0, i + 1).filter((z) => z === k).length > s.filter((z) => z === k).length); const own = s.find((k) => !ss.includes(k));
+  if (s[0] !== ss[0]) return s.length < ss.length && !own ? `leaves out ${lost}, and you heard ${lost}.` : `starts with ${s[0]}, and the first sound you heard is ${ss[0]}.`;
+  return own ? `has ${own} in it, and you did not hear ${own}.` : `leaves out ${lost}, and you heard ${lost}.`; };
+Object.assign(GENERATORS, {
+  // Three or four sounds heard, and the picture they make among three named pictures, the wrong ones sharing a sound or two with it.
+  'qr9-snd-blend': (rng) => {
+    const w = pick(rng, QR9_DRAWN); const ss = qr9Of(w); const kin = shuffle(rng, QR9_DRAWN.filter((y) => y !== w)).map((y) => [y, qr9Of(y).filter((k) => ss.includes(k)).length + (qr9Of(y)[0] === ss[0] ? 1 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]); const two = shuffle(rng, kin).slice(0, 2); const three = shuffle(rng, [w, ...two]);
+    return { type: 'choice', story: `Here are three pictures. ${qr9Names(three)} Now listen to the sounds. ${qr9Run(ss)}`, keyStory: `Listen to the sounds. ${qr9Run(ss)}`, printedStory: 'Listen to the words and the sounds.', prompt: 'Put the sounds together. Which one do they make?', choices: three.map(qr9IconOf), answer: qr9IconOf(w), aboutWords: [w],
+      explain: `${qr9Run(ss)} The sounds make ${w}.`, visual: null, explainVisual: { kind: 'icon', name: w }, whyNot: Object.fromEntries(two.map((y) => [qr9IconOf(y), { name: `The ${y}`, why: qr9NotHeard(y, ss) }])), alsoRight: [] };
+  },
+  // A little word and one more sound: the word it grows into, the little word itself (stopping too soon), and the one with another last sound.
+  'qr9-snd-grow': (rng) => {
+    const f = pick(rng, QR9_GROW); const [w, other] = shuffle(rng, f.slice(1)); const [lastW, lastO] = [w, other].map((y) => qr9Of(y)[2]);
+    return { type: 'choice', story: `Listen. ${qr9Run(qr9Of(f[0]))} ${capFirst(f[0])}. Now here comes one more sound. ${qr9Run(qr9Of(w))}`, printedStory: 'Listen to the little word, and then to all the sounds.', prompt: 'Which word is it now?', printed: 'Tap to hear each word. Which word is it now?', choices: shuffle(rng, [w, other, f[0]]), answer: w, heardChoices: true, aboutWords: [w],
+      explain: `${qr9Run(qr9Of(w))} ${capFirst(f[0])} grows into ${w}.`, visual: null, explainVisual: null, whyNot: { [f[0]]: { name: capFirst(f[0]), why: 'stops too soon. One more sound came after it.' }, [other]: { name: capFirst(other), why: `ends with ${lastO}, and the last sound you heard is ${lastW}.` } }, alsoRight: [] };
+  },
+  // A word heard, and its last sound among three: another word's last sound, the word's own first sound, or a sound it does not have (heardChoices).
+  'qr9-snd-last': (rng) => {
+    const w = pick(rng, [...QR9_GROW.flatMap((f) => f.slice(1)), 'rope', 'bone', 'comb', 'knife', 'dime']); const ss = qr9Of(w); const last = ss[ss.length - 1]; const fits = (k, used) => used.every((u) => u !== k && !qr9Near(u, k)); const f = QR9_GROW.find((g) => g.includes(w)); const mate = f ? f.slice(1).find((y) => y !== w) : null; const out = [];
+    if (mate && fits(qr9Of(mate)[2], [last])) out.push([qr9Of(mate)[2], `is how ${mate} ends, not ${w}.`]); if (fits(ss[0], [last, ...out.map((x) => x[0])])) out.push([ss[0], `is the first sound of ${w}, and this asks for the last one.`]);
+    for (const k of shuffle(rng, ['mmm', 'lll', 'sss', 'puh', 'duh', 'fff'])) if (out.length < 2 && !ss.includes(k) && fits(k, [last, ...out.map((x) => x[0])])) out.push([k, `is not in ${w} at all. Say ${w} slowly.`]);
+    return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `Which sound comes last in ${w}?`, printed: 'Tap to hear each sound. Which sound comes last in the word you hear?', choices: shuffle(rng, [last, ...out.map((x) => x[0])]), answer: last, heardChoices: true, aboutWords: [w],
+      explain: `${qr9Run(ss)} ${capFirst(last)} comes last in ${w}.`, visual: QR9_DRAWN.includes(w) ? { kind: 'icon', name: w, size: 72 } : null, explainVisual: null, whyNot: Object.fromEntries(out.map(([k, why]) => [k, { name: capFirst(k), why }])), alsoRight: [] };
+  },
+  // The first two sounds of a word that is not done yet, and which of three named pictures it could still be: one shares only the first sound,
+  // or only the second, where there is one.
+  'qr9-snd-still': (rng) => {
+    const w = pick(rng, QR9_DRAWN); const [a, b] = qr9Of(w); const no = shuffle(rng, QR9_DRAWN.filter((y) => { const s = qr9Of(y); return !(s[0] === a && s[1] === b); })); const first = no.filter((y) => qr9Of(y)[0] === a); const second = no.filter((y) => qr9Of(y)[1] === b); const one = first[0] || second[0] || no[0]; const two = second.find((y) => y !== one) || no.find((y) => y !== one); const three = shuffle(rng, [w, one, two]);
+    const why = (y) => { const s = qr9Of(y); return s[0] === a ? `starts with ${a} too, but its next sound is ${s[1]}.` : `starts with ${s[0]}, and the first sound you heard is ${a}.`; };
+    return { type: 'choice', story: `Here are three pictures. ${qr9Names(three)} Listen to two sounds of a word that is not done yet. ${qr9Run([a, b])}`, keyStory: `Listen to two sounds of a word that is not done yet. ${qr9Run([a, b])}`, printedStory: 'Listen to the words, and then to two sounds of a word that is not done yet.', prompt: 'Which one could it be?', choices: three.map(qr9IconOf), answer: qr9IconOf(w), aboutWords: [w],
+      explain: `${qr9Run(qr9Of(w))} It could be ${w}, since ${w} starts with ${a} and then ${b}.`, visual: null, explainVisual: { kind: 'icon', name: w }, whyNot: Object.fromEntries([one, two].map((y) => [qr9IconOf(y), { name: `The ${y}`, why: why(y) }])), alsoRight: [] };
+  },
+  // Four sounds heard, and the word they make among three heard words: one that loses a sound, and one with a sound that was not heard.
+  'qr9-snd-four': (rng) => {
+    const [w, lost] = pick(rng, QR9_LOST); const ss = qr9Of(w); const third = pick(rng, QR9_LOST.map((x) => x[0]).filter((y) => y !== w && qr9Of(y).some((k) => !ss.includes(k)) && qr9Of(y).some((k) => ss.includes(k))));
+    return { type: 'choice', story: `Listen to all four sounds. ${qr9Run(ss)}`, printedStory: 'Listen to all four sounds.', prompt: 'Put the sounds together. Which word do they make?', printed: 'Tap to hear each word. Which word do the sounds make?', choices: shuffle(rng, [w, lost, third]), answer: w, heardChoices: true, aboutWords: [w],
+      explain: `${qr9Run(ss)} The sounds make ${w}.`, visual: null, explainVisual: null, whyNot: { [lost]: { name: capFirst(lost), why: qr9NotHeard(lost, ss) }, [third]: { name: capFirst(third), why: qr9NotHeard(third, ss) } }, alsoRight: [] };
+  },
+  // The one yes or no: whether the sounds heard make a word, or that word stops too soon or ends another way.
+  'qr9-snd-yesno': (rng) => {
+    const f = pick(rng, QR9_GROW); const [w, other] = shuffle(rng, f.slice(1)); const yes = rng() < 0.5; const soon = !yes && rng() < 0.5; const ask = yes ? w : soon ? f[0] : other; const ss = qr9Of(w);
+    return { type: 'choice', story: `Listen to the sounds. ${qr9Run(ss)}`, printedStory: 'Listen to the sounds.', prompt: `Do the sounds make ${ask}?`, printed: 'Do the sounds make the word you hear?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [w],
+      explain: yes ? `Yes. ${qr9Run(ss)} The sounds make ${w}.` : `No. ${qr9Run(ss)} The sounds make ${w}, not ${ask}.`, visual: null, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean the sounds do not make ${w}, but they do, with ${ss[2]} at the end.` } } : { Yes: { name: 'Yes', why: soon ? `would mean the word is ${ask}, but one more sound came after that.` : `would mean the word is ${ask}, but ${ask} ends with ${qr9Of(other)[2]}, and you heard ${ss[2]}.` } }, alsoRight: [] };
+  },
+});
+
+// Words with a job (new in pass QR, engineer L9: TEKS K.3C). In plain terms: each job, the question it answers, how one word and three words of it are
+// told about, and its words. Two jobs a word could fairly do at once are never set side by side (a kitchen is a place, and it can tell where;
+// next can tell when and where; left can be what somebody did).
+const QR9_JOBS = {
+  do: ['tells something you do', 'tell things you do', ['hop', 'stir', 'climb', 'dig', 'tiptoe']],
+  way: ['tells which way to go', 'tell which way to go', ['left', 'right', 'forward', 'backward', 'up', 'down']],
+  where: ['tells where something is', 'tell where something is', ['above', 'below', 'between']],
+  when: ['tells what comes when', 'tell what comes when', ['first', 'next', 'last', 'before', 'after']],
+  feel: ['tells how something feels', 'tell how something feels', ['smooth', 'bumpy', 'soft', 'rough', 'sticky']],
+  color: ['names a color', 'name colors', ['red', 'blue', 'green', 'purple']],
+  shape: ['names a shape', 'name shapes', ['circle', 'square', 'triangle']],
+  place: ['names a place', 'name places', ['kitchen', 'library', 'school', 'beach']],
+};
+const QR9_CLASH = [['where', 'way'], ['where', 'when'], ['where', 'place'], ['do', 'way']];
+const qr9Clash = (a, b) => QR9_CLASH.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+const qr9OtherJobs = (rng, job) => { const [one] = shuffle(rng, Object.keys(QR9_JOBS).filter((j) => j !== job && !qr9Clash(j, job))); const [two] = shuffle(rng, Object.keys(QR9_JOBS).filter((j) => j !== job && j !== one && !qr9Clash(j, job) && !qr9Clash(j, one))); return [one, two]; };
+const qr9JobOf = (w) => Object.keys(QR9_JOBS).find((j) => QR9_JOBS[j][2].includes(w));
+// The things on two shelves of three, each a picture the lesson draws and names, and a place's row (0 the top one) and column.
+const QR9_THINGS = ['sun', 'cup', 'hat', 'key', 'ball', 'book', 'apple', 'feather', 'spoon'];
+const qr9Grid = (g) => { const row = (l) => ({ kind: 'row', items: l.map((name) => ({ kind: 'icon', name })) }); return { kind: 'pair', stack: true, a: row(g.slice(0, 3)), b: row(g.slice(3)) }; };
+const QR9_MOVES = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
+const qr9Go = (k, d) => { const r = Math.floor(k / 3) + QR9_MOVES[d][0]; const c = (k % 3) + QR9_MOVES[d][1]; return r < 0 || r > 1 || c < 0 || c > 2 ? null : r * 3 + c; };
+// What somebody did with a thing, for a story told out of order: the thing, and the doing before its name (he read a book, he read the book).
+const QR9_DID = [['book', 'read'], ['apple', 'ate'], ['hat', 'put on'], ['ball', 'rolled'], ['key', 'found'], ['cup', 'washed'], ['spoon', 'dropped'], ['feather', 'picked up']];
+const qr9An = (w) => `${/^[aeiou]/.test(w) ? 'an' : 'a'} ${w}`;
+// A sentence with its last word left off, the word that fits, a word of the same job that does not and why, and a word of another job.
+const QR9_FINISH = [
+  ['The baby is asleep, so on your toes, you...', 'tiptoe', 'hop', 'is something you do, but hopping would wake the baby.', 'purple'], ['The soup is too thick, so take the spoon and...', 'stir', 'climb', 'is something you do, but you cannot climb with a spoon.', 'last'],
+  ['The dog wants to hide its bone in the dirt, so it has to...', 'dig', 'stir', 'is something you do, but stirring does not make a hole.', 'square'], ['The kitten wants to get up the tree, so it has to...', 'climb', 'dig', 'is something you do, but digging would not take it up.', 'smooth'],
+  ['We are at the top of the hill, and the only way to go is...', 'down', 'up', 'is a way to go, but nothing is higher than the top.', 'blue'], ['There is a wall right in front of the car, so it has to go...', 'backward', 'forward', 'is a way to go, but then the car would hit the wall.', 'sticky'],
+  ['This road is full of rocks and holes, so the ride feels...', 'bumpy', 'smooth', 'tells how it feels, but a smooth ride has no bumps.', 'library'], ['I got honey all over my fingers, and now they feel...', 'sticky', 'rough', 'tells how something feels, but honey is not rough.', 'next'],
+  ['The window glass has no bumps at all, so it feels...', 'smooth', 'bumpy', 'tells how it feels, but the glass has no bumps.', 'school'], ['Everyone else already had a turn, so my turn comes...', 'last', 'first', 'tells when, but everyone else already went.', 'soft'],
+  ['Nobody has had a turn yet, and I am at the front of the line, so I go...', 'first', 'last', 'tells when, but the front of the line does not wait.', 'triangle'], ['A wheel is round with no corners, so its shape is a...', 'circle', 'square', 'names a shape, but a square has four corners.', 'beach'],
+  ['This shape has three sides and three corners, so it is a...', 'triangle', 'circle', 'names a shape, but it is round and has no corners.', 'after'], ['The light that tells cars to stop is...', 'red', 'green', 'names a color, but the green light tells cars to go.', 'stir'],
+  ['We want to borrow a book, so we go to the...', 'library', 'beach', 'names a place, but it has sand and waves, not shelves of books.', 'dig'], ['We want to splash in the waves, so we go to the...', 'beach', 'kitchen', 'names a place, but no waves roll into a kitchen.', 'rough'],
+  ['Grandma is cooking our dinner in the...', 'kitchen', 'library', 'names a place, but it is for books, not for cooking.', 'green'], ['We live on the ground, and the clouds float high...', 'above', 'below', 'tells where, but clouds do not float under the ground.', 'hop'],
+];
+Object.assign(GENERATORS, {
+  // Three heard words of three jobs, and the one that does the job asked about (heardChoices).
+  'qr9-job-which': (rng) => {
+    const job = pick(rng, Object.keys(QR9_JOBS)); const words = [job, ...qr9OtherJobs(rng, job)].map((j) => pick(rng, QR9_JOBS[j][2])); const three = shuffle(rng, words);
+    return { type: 'choice', story: `Listen. ${qr9Names(three)}`, keyStory: 'Listen to three words.', printedStory: 'Listen to the three words.', prompt: `Which word ${QR9_JOBS[job][0]}?`, printed: `Tap to hear each word. Which word ${QR9_JOBS[job][0]}?`, choices: three, answer: words[0], heardChoices: true, aboutWords: [job],
+      explain: `${capFirst(words[0])} ${QR9_JOBS[job][0]}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(words.slice(1).map((w) => [w, { name: capFirst(w), why: `${QR9_JOBS[qr9JobOf(w)][0]}, and that is another job.` }])), alsoRight: [] };
+  },
+  // Three heard words that do the same job, and the word that belongs with them (heardChoices); the job is the child's to work out.
+  'qr9-job-belong': (rng) => {
+    const job = pick(rng, Object.keys(QR9_JOBS).filter((j) => QR9_JOBS[j][2].length > 3)); const [right, ...heard] = shuffle(rng, QR9_JOBS[job][2]).slice(0, 4); const two = qr9OtherJobs(rng, job).map((j) => pick(rng, QR9_JOBS[j][2]));
+    return { type: 'choice', story: `Listen. ${capFirst(heard.join(', '))}.`, printedStory: 'Listen to the three words.', prompt: 'Which word belongs with them?', printed: 'Tap to hear each word. Which word belongs with the three you hear?', choices: shuffle(rng, [right, ...two]), answer: right, heardChoices: true, aboutWords: [job],
+      explain: `${capFirst(heard[0])}, ${heard[1]}, ${heard[2]} and ${right} all ${QR9_JOBS[job][1]}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(two.map((w) => [w, { name: capFirst(w), why: `${QR9_JOBS[qr9JobOf(w)][0]}, and those three words ${QR9_JOBS[job][1]}.` }])), alsoRight: [] };
+  },
+  // Six things on two rows, and the one right above, right below or between others.
+  'qr9-job-where': (rng) => {
+    const g = shuffle(rng, QR9_THINGS).slice(0, 6); const ask = pick(rng, ['above', 'below', 'between']); const top = rng() < 0.5; const base = top ? 0 : 3; const col = randInt(rng, 0, 2);
+    const k = ask === 'above' ? col : ask === 'below' ? 3 + col : base + 1; const by = ask === 'above' ? k + 3 : k - 3; const [l, r] = [g[base], g[base + 2]];
+    const near = ask === 'between' ? [(k + 3) % 6, (k + 3) % 6 + pick(rng, [-1, 1])] : [pick(rng, [by - 1, by + 1].filter((i) => Math.floor(i / 3) === Math.floor(by / 3))), pick(rng, [k - 1, k + 1].filter((i) => Math.floor(i / 3) === Math.floor(k / 3)))];
+    const why = (i) => (ask === 'between' ? `is in the other row, so it is not between the ${l} and the ${r}.` : Math.floor(i / 3) === Math.floor(by / 3) ? `is in the same row as the ${g[by]}, so it is beside it, not ${ask} it.` : `is ${ask === 'above' ? 'up' : 'down'} in the other row, but it is not right ${ask} the ${g[by]}.`);
+    return { type: 'choice', story: 'Look at the two rows.', prompt: ask === 'between' ? `Which one is between the ${l} and the ${r}?` : `Which one is right ${ask} the ${g[by]}?`, choices: shuffle(rng, [k, ...near]).map((i) => `icon:${g[i]}`), answer: `icon:${g[k]}`, aboutWords: [`${ask} ${g[k]}`],
+      explain: ask === 'between' ? `The ${g[k]} is between the ${l} and the ${r}, in the middle of the two.` : `The ${g[k]} is right ${ask} the ${g[by]}.`, visual: qr9Grid(g), explainVisual: null, whyNot: Object.fromEntries(near.map((i) => [`icon:${g[i]}`, { name: `The ${g[i]}`, why: why(i) }])), alsoRight: [] };
+  },
+  // Two directions followed on the same two rows, one after the other: the thing they lead to, among where one direction alone would lead.
+  'qr9-job-move': (rng) => {
+    const g = shuffle(rng, QR9_THINGS).slice(0, 6); const from = randInt(rng, 0, 5); const v = from < 3 ? 'down' : 'up'; const side = pick(rng, ['left', 'right'].filter((d) => qr9Go(from, d) !== null)); const [a, b] = shuffle(rng, [v, side]); const one = qr9Go(from, a); const two = qr9Go(from, b); const end = qr9Go(one, b);
+    return { type: 'choice', story: `Put your finger on the ${g[from]}. Go ${a} one, and then go ${b} one.`, prompt: 'Where do you land?', choices: shuffle(rng, [end, one, two]).map((i) => `icon:${g[i]}`), answer: `icon:${g[end]}`, aboutWords: [`from ${g[from]}`],
+      explain: `From the ${g[from]}, go ${a} one to the ${g[one]}, and then ${b} one to the ${g[end]}.`, visual: qr9Grid(g), explainVisual: null,
+      whyNot: { [`icon:${g[one]}`]: { name: `The ${g[one]}`, why: `is where you land when you go ${a} one, and you still have to go ${b}.` }, [`icon:${g[two]}`]: { name: `The ${g[two]}`, why: `is ${b} one from the ${g[from]}, but you have to go ${a} one, too.` } }, alsoRight: [] };
+  },
+  // Three things somebody did, told out of order with before and after: what came first, in the middle or last.
+  'qr9-job-when': (rng) => {
+    const [x, y, z] = shuffle(rng, QR9_DID).slice(0, 3); const lead = rng() < 0.5; const ask = pick(rng, ['first', 'in the middle', 'last']); const did = (e) => `${e[1]} ${qr9An(e[0])}`; const mid = `${y[1]} the ${y[0]}`;
+    const story = lead ? `Before Percival ${mid}, he ${did(x)}. After he ${mid}, he ${did(z)}.` : `After Percival ${mid}, he ${did(z)}. Before he ${mid}, he ${did(x)}.`; const right = { first: x, 'in the middle': y, last: z }[ask]; const three = [x, y, z];
+    const why = (e) => (ask === 'first' ? 'came after something else he did, so it was not first.' : ask === 'last' ? 'came before something else he did, so it was not last.' : e === x ? 'came at the start, with nothing before it.' : 'came at the end, with nothing after it.');
+    return { type: 'choice', story: `Listen. ${story}`, printedStory: 'Listen to the story.', prompt: `What did he do ${ask}?`, choices: shuffle(rng, three).map((e) => `icon:${e[0]}`), answer: `icon:${right[0]}`, aboutWords: [`${ask} ${right[0]}`],
+      explain: `He ${did(x)}, then he ${mid}, and then he ${did(z)}. ${capFirst(ask)}, he ${right[1]} the ${right[0]}.`, visual: null, explainVisual: { kind: 'row', items: three.map((e) => ({ kind: 'icon', name: e[0] })) },
+      whyNot: Object.fromEntries(three.filter((e) => e !== right).map((e) => [`icon:${e[0]}`, { name: `The ${e[0]}`, why: why(e) }])), alsoRight: [] };
+  },
+  // A sentence with its last word left off, and the word that finishes it (heardChoices): one does the same job and does not fit.
+  'qr9-job-finish': (rng) => {
+    const [line, right, same, whySame, far] = pick(rng, QR9_FINISH);
+    return { type: 'choice', story: `Listen. ${line}`, printedStory: 'Listen to the sentence. The word at its end is missing.', prompt: 'Which word fits at the end?', printed: 'Tap to hear each word. Which word fits at the end?', choices: shuffle(rng, [right, same, far]), answer: right, heardChoices: true, aboutWords: [right],
+      explain: `${line.replace(/\.\.\.$/, '')} ${right}.`, visual: null, explainVisual: null, whyNot: { [same]: { name: capFirst(same), why: whySame }, [far]: { name: capFirst(far), why: `${QR9_JOBS[qr9JobOf(far)][0]}, and this needs a word that ${QR9_JOBS[qr9JobOf(right)][0]}.` } }, alsoRight: [] };
+  },
+});
+
 const capWord = (w) => w[0].toUpperCase() + w.slice(1);
 // Rhymes (rebuilt in pass QR, engineer L4). In plain terms: every bank had printed its words, and the two that rhymed always shared their
 // last two letters, so matching letters answered all of them. Now each word is a picture named aloud and none is printed while the voice can
@@ -57869,8 +58312,8 @@ Object.assign(GENERATORS, {
 
 // ---------- Pass QR, engineer L8 (qr8): Words we know by sight, Spell a word and A picture dictionary (kindergarten's Letters) ----------
 // What the three lessons share. A letter's sound is written the way a voice can say it: a consonant as its sound, a vowel by the word it
-// starts (the up sound). QR8_FAR keeps apart, as wrong letters, letters that sound close or that a child turns around.
-const QR8_SOUND = { a: 'the apple sound', e: 'the egg sound', i: 'the igloo sound', o: 'the octopus sound', u: 'the up sound', b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', k: 'cuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', z: 'zzz' };
+// starts (the umbrella sound). QR8_FAR keeps apart, as wrong letters, letters that sound close or that a child turns around.
+const QR8_SOUND = { a: 'the apple sound', e: 'the elephant sound', i: 'the igloo sound', o: 'the octopus sound', u: 'the umbrella sound', b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', k: 'cuh', l: 'lll', m: 'mmm', n: 'nnn', p: 'puh', r: 'rrr', s: 'sss', t: 'tuh', v: 'vvv', w: 'wuh', z: 'zzz' };
 const QR8_VOWEL = /[aeiou]/;
 const QR8_CLOSE = ['bdp', 'td', 'cgk', 'fv', 'mn', 'sz', 'lr', 'rw'];
 const qr8Far = (a, b) => a !== b && !QR8_CLOSE.some((g) => g.includes(a) && g.includes(b));
@@ -57918,7 +58361,7 @@ const QR8_COUNTS = [
 // The words with every letter saying its usual sound, and the words with a tricky part, each with the letter and what it says instead.
 const QR8_EASY = ['in', 'it', 'can', 'not', 'get', 'and'];
 const QR8_TRICKY = { is: ['s', 'says zzz, not sss'], his: ['s', 'says zzz, not sss'], has: ['s', 'says zzz, not sss'], as: ['s', 'says zzz, not sss'], was: ['s', 'says zzz, not sss'], of: ['f', 'says vvv, not fff'], to: ['o', 'does not say the octopus sound'], do: ['o', 'does not say the octopus sound'],
-  go: ['o', 'says its own name'], no: ['o', 'says its own name'], so: ['o', 'says its own name'], he: ['e', 'says its own name'], we: ['e', 'says its own name'], me: ['e', 'says its own name'], be: ['e', 'says its own name'], what: ['a', 'says the up sound'], from: ['o', 'says the up sound'] };
+  go: ['o', 'says its own name'], no: ['o', 'says its own name'], so: ['o', 'says its own name'], he: ['e', 'says its own name'], we: ['e', 'says its own name'], me: ['e', 'says its own name'], be: ['e', 'says its own name'], what: ['a', 'says the umbrella sound'], from: ['o', 'says the umbrella sound'] };
 // Three lines a word apart, any one of which may be the one heard.
 const QR8_TRIPLES = [['he has a cat', 'she has a cat', 'he is a cat'], ['we can get it', 'he can get it', 'we can do it'], ['it is my bed', 'it is his bed', 'it was my bed'], ['I have the map', 'I have a map', 'we have the map'], ['go to the bus', 'get to the bus', 'go to my bus'], ['you are so hot', 'we are so hot', 'you are not hot'], ['she was in bed', 'he was in bed', 'she is in bed'], ['my dog is wet', 'his dog is wet', 'my dog was wet']];
 Object.assign(GENERATORS, {
@@ -78489,7 +78932,8 @@ export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'soun
   'beginning-sounds', 'ending-sounds',   // pass QR (L3): each asks about one sound, so one sound sounds like one
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
   'sounding-out', 'four-sound-words', 'change-a-letter',
-  'words-by-sight', 'spell-a-word'];   // pass QR (engineer L8): their lines say zzz, vvv and sss
+  'words-by-sight', 'spell-a-word',   // pass QR (engineer L8): their lines say zzz, vvv and sss
+  'little-word-at-the-end', 'wait-for-the-last-sound'];   // pass QR (engineer L9): a word's sounds said in a run
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }
 export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
   if (screen === 'practice') return !!genId && oneBreathGenerators().includes(genId);

@@ -15933,6 +15933,11 @@ export const COLOR_PAGES = {
   'heavier-and-holds-more': ['D443', 'A classroom table with a two-pan balance, a big round rock in the low pan and one feather in the high pan, a tall thin vase and a short wide tub beside it, a bucket with a handle on the floor, a window with a striped curtain and a shelf of plain boxes behind'],
   // Take a beat away's coloring page (pass QR, engineer L4): the top block coming off a tower, as a beat comes off a word.
   'take-a-beat-away': ['D447', 'A girl kneeling on a striped rug and lifting the top block off a tower of four big blocks, a toy sailboat and a round ball beside her, a window with spotted curtains behind her, drawn as an outline to color'],
+  // The coloring pages of pass QR's four lessons by engineer L9: a pond to trade words in, a fox in a box, a goat, a boat and a moon, and a boy between two trees.
+  'words-in-what-we-say': ['D464', 'A frog leaping over a pond with lily pads, a duck paddling beside it, tall reeds and a big butterfly above, drawn as an outline to color'],
+  'little-word-at-the-end': ['D465', 'A fox sitting in a big open box beside a striped chair, a round ball on the floor and a cake with dots on a small table, drawn as an outline to color'],
+  'wait-for-the-last-sound': ['D466', 'A goat standing by a wooden fence under a big round moon, a boat tied up on a small pond behind it, flowers in the grass, drawn as an outline to color'],
+  'words-with-a-job': ['D467', 'A boy tiptoeing between two tall trees, a bird on a branch above him and a turtle below him in the grass, a striped kite high in the sky, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

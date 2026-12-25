@@ -25411,7 +25411,7 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'one.ball+one.kite', caption: 'Oriana wants the ball and the kite. If she picks the kite, she gives up the ball.',
         another: ['Before you choose, ask two questions. Which one will I still be glad about tomorrow? What will I give up?',
           { text: 'A little of each can be a good choice. One apple and one muffin gives up less than you might think!', visual: { kind: 'money', show: 'two.apple.muffin' } }] },
-      pictures: [{ serial: 'P407', step: 1, alt: 'P407ALT' }],
+      pictures: [{ serial: 'P407', step: 1, alt: 'A girl of about five with two short dark brown braids and warm brown skin in a yellow jacket, standing at a toy shop counter and looking at one red and yellow ball and one blue and yellow kite set side by side, her grandpa right beside her, a man with short white hair and warm brown skin in a gray sweater, one loaf of bread in the cloth bag on his arm' }],
       script: [
         { say: 'Oriana goes to town with her grandpa. First they buy bread, because food is a need, something we must have to live.', show: { kind: 'money', show: 'one.bread' } },
         { say: 'There is money for one more thing. Oriana sees a ball and a kite, and she wants both!', show: { kind: 'money', show: 'one.ball+one.kite' } },
@@ -25430,7 +25430,7 @@ function ECONK_MODULES() { return [
         { say: 'Now you try, with your grown-up. Would you pick the ball or the kite? Say which one you give up, and tell why.', show: { kind: 'money', show: 'one.ball+one.kite' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.7B (identify examples of wants and needs), TEKS Mathematics K.9(D) in part (distinguish between wants and needs and identify income as a source to meet one\'s wants and needs; this lesson leaves out income, which Earning income teaches) and 1.9(B) in part (identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs; this lesson leaves out income as the means), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 1 (Scarcity and Allocation) and 2 (Decision-Making).'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.7B (identify examples of wants and needs), TEKS Mathematics K.9(D) in part (distinguish between wants and needs and identify income as a source to meet one\'s wants and needs; this lesson leaves out income, which Earning income teaches) and 1.9(B) in part (identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs; this lesson leaves out income as the means), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standards 1 (Scarcity and Allocation) and 2 (Decision-Making) in part (this lesson leaves out weighing one more cost against one more good).'],
     generators: ['ek-give-up', 'ek-not-enough', 'ek-both', 'ek-each', 'ek-sort-two'],
   },
   // The new idea: people pay for work they want done, so money goes around a town. How money came tells income from a gift, never who gave it.
@@ -25449,7 +25449,7 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'paid.baker+gift.card', caption: 'The baker works for her pay, so it is income. The coins in the card are a gift.',
         another: ['A grandma can give a gift, and a grandma can pay for a job too. If you sweep her steps for pay, that money is income!',
           { text: 'The baker pays the barber for a haircut. Now the barber can buy bread, and the money goes back to the baker.', visual: { kind: 'money', show: 'job.baker+job.barber' } }] },
-      pictures: [{ serial: 'P408', step: 6, alt: 'P408ALT' }],
+      pictures: [{ serial: 'P408', step: 0, alt: 'A woman with black hair tied up under a white baker\'s cap and light brown skin in a white apron, setting a wooden tray of round loaves of bread on a counter in a small bakery, her son right beside her, a boy of about five with short black hair and light brown skin in a green sweater, a dark blue early morning sky outside the window' }],
       script: [
         { say: 'Isidro\'s mom is a baker. She gets up before the sun to bake bread for the town.', show: { kind: 'money', show: 'job.baker' } },
         { say: 'People pay the baker, because baking bread is work they want done. Money you earn by working is called income.', show: { kind: 'money', show: 'paid.baker' } },
@@ -25489,12 +25489,12 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'jar.2+jar.4+jar.6', caption: 'Two coins every week. After three weeks, there are six.',
         another: ['Tape a picture of what you are saving for on the front of the jar. It helps you wait.',
           { text: 'A deposit makes the money in a bank go up, and a withdrawal makes it go down.', visual: { kind: 'money', show: 'bank.into+bank.outof' } }] },
-      pictures: [{ serial: 'P409', step: 4, alt: 'P409ALT' }],
+      pictures: [{ serial: 'P409', step: 2, alt: 'A girl of about five with long wavy black hair and light tan skin in a coral t-shirt, sitting at a kitchen table and holding one coin just above the open top of a big clear glass jar, a few coins at the bottom of the jar, her mom sitting right beside her, a woman with long black hair and light tan skin in a blue blouse' }],
       script: [
         { say: 'Marisela has three coins. What could she do with them? She can spend them now, save them for later, or share them with somebody who needs help.', show: { kind: 'money', show: 'coins.3' } },
         { say: 'Is this spending, saving or sharing? She pays for bread at the store, so this is spending. Spending means using money now.', show: { kind: 'money', show: 'use.spend' } },
         { say: 'Saving means keeping money for later. When a coin goes in her jar, she is saving it.', show: { kind: 'money', show: 'use.save' } },
-        { say: 'Sharing means giving money to help somebody else. A food bank is not a bank for money. It gives food to families who need it, and that can be any family.', show: { kind: 'money', show: 'use.share' } },
+        { say: 'Sharing means giving money to help somebody else. A food bank is not a bank for money. It collects food for families who need it, and that can be any family.', show: { kind: 'money', show: 'use.share' } },
         { say: 'Marisela wants a kite that costs six coins, but there are only two in her jar. So she makes a plan. She will save two coins every week.', show: { kind: 'money', show: 'tag.kite.6+jar.2' } },
         { say: 'How many coins are in the jar after three weeks? Count two for each week. Two, four, six!', show: { kind: 'money', show: 'jar.2+jar.4+jar.6' } },
         { say: 'What if she had spent two of those coins on something else? A coin can be spent or saved, but not both. Her jar would have only four, and the kite would have to wait.', show: { kind: 'money', show: 'jar.4+tag.kite.6' } },
@@ -25507,7 +25507,7 @@ function ECONK_MODULES() { return [
         { say: 'Now you try, with your grown-up. What would you like to save for? Find a jar, and put a picture of it on the front.', show: { kind: 'money', show: 'jar.0' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS Mathematics 1.9(C) (distinguish between spending and saving), 1.9(D) (consider charitable giving), 2.11(A) (calculate how money saved can accumulate into a larger amount over time), 2.11(B) (explain that saving is an alternative to spending) and 2.11(C) (distinguish between a deposit and a withdrawal), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 14 (Banks, Interest Rates, and Financial Markets).'],
+    sources: ['Aligned with Texas TEKS Mathematics 1.9(C) (distinguish between spending and saving), 1.9(D) (consider charitable giving), 2.11(A) (calculate how money saved can accumulate into a larger amount over time), 2.11(B) (explain that saving is an alternative to spending) and 2.11(C) (distinguish between a deposit and a withdrawal), and the National Content Standards in K-12 Economics (Council for Economic Education, third edition, 2025), Standard 14 (Banks, Interest Rates, and Financial Markets) in part (this lesson leaves out that a bank lends money and that interest is its price).'],
     generators: ['ek-use-money', 'ek-jar-grows', 'ek-in-or-out', 'ek-bank-now', 'ek-how-many-more'],
   },
   // The new idea: a trade works only when each one wants what the other has, and that is hard to find, so people use money, which everyone
@@ -25527,9 +25527,9 @@ function ECONK_MODULES() { return [
       example: { kind: 'money', show: 'kid.a.puzzle.ball+kid.b.ball.puzzle', caption: 'Each one has what the other one wants, so they can trade.',
         another: ['If you do not want to trade, say no, thank you. A fair trade is one that both people want.',
           { text: 'A big coin is worth five small coins, so start at five and count on. Five, six, seven!', visual: { kind: 'money', show: 'mix.1.2' } }] },
-      pictures: [{ serial: 'P410', step: 6, alt: 'P410ALT' }],
+      pictures: [{ serial: 'P410', step: 6, alt: 'A small town street with three places to buy things in a row, a wooden farm stand piled with tomatoes, corn and pumpkins, a small bakery store with a striped awning and bread in its window, and an ice cream cart under a pink and white umbrella, one smiling seller at each one, a woman with deep brown skin at the stand, a man with light brown skin in the store doorway and a woman with fair skin at the cart' }],
       script: [
-        { say: 'A trade is giving something to get something in return. One friend gives a puzzle and gets a ball.', show: { kind: 'money', show: 'swap.puzzle.ball' } },
+        { say: 'A trade is a swap, giving something to get something in return. One friend gives a puzzle and gets a ball.', show: { kind: 'money', show: 'swap.puzzle.ball' } },
         { say: 'This is Emeric. He has a puzzle in his hands, but he is thinking about a ball, because that is what he wants.', show: { kind: 'money', show: 'kid.a.puzzle.ball' } },
         { say: 'Who will trade with him? This friend will! She has a ball, and she wants a puzzle, so both of them are glad.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.b.ball.puzzle' } },
         { say: 'This friend has a ball too, but he wants a kite, and Emeric has no kite. They cannot trade.', show: { kind: 'money', show: 'kid.a.puzzle.ball+kid.c.ball.kite' } },

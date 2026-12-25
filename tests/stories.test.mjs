@@ -624,7 +624,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
     P359: 'on a rug indoors, the stream a painting in his book (pass QR)',
     P364: 'on a rug indoors, the branch in the trunk of the elephant in his book (pass QR)',
   };
-  const WAITING_K2 = ['S338', 'S380', 'S401', 'S407', 'S434', 'S1644', 'S1681', 'S1718', 'S2891', 'S3765', 'D78', 'D99', 'D114', 'D168', 'D176', 'D212', 'D235', 'P69',
+  const WAITING_K2 = ['S338', 'S380', 'S401', 'S407', 'S434', 'S1644', 'S1681', 'S1718', 'S2891', 'S3765', 'D78', 'D99', 'D114', 'D176', 'D212', 'D235', 'P69',
     // Since round three's alignment read, the rows whose background holds the street, the creek or the beach. Since pass NZ without
     // S1256, the girl at the parade, whose mom stands behind her on the sidewalk in its prompt (EARMARKS A189), and since round one's
     // picture read without S239, whose dad watches from the foot of the ladder, and S1699, singing to her doll at home, 55 in all.

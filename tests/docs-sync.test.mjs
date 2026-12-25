@@ -2675,7 +2675,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const NEW_ROWS = ["| **Domain V's capacity, read (pass OJ,", "| **Fifteen lessons after each reset, in two waves (Mikey's choice of December 14, 2026,",
     "| **What pass OJ learned (Claude's, from the build, the reads and the report-file trial):**"];   // the learned row since the final read's M4
   const ANSWER = '- Q156. Answered in pass OJ (Mikey: "Yes to the Fable read"';
-  const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a Fable reader reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.";
+  // The line as pass PP left it, at Mikey's words of December 24 on models (a reader of its own, on Fable through pass PP and on Opus since); its
+  // words until then are in docs/CLAUDE-HISTORY.md, held by pass QQ's block at the end of this file.
+  const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Fable through pass PP, on Opus since, by the model map below) reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.";
   const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
   const DIGESTS = { [qName]: '22517652', [mName]: '27520174', [kName]: 'ab2a8981', [iName]: 'e4ed4c2f', [cName]: '17adce4d' };
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
@@ -2751,7 +2753,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const CLAUDE_NAMED = "Changed in pass OK, under Mikey's standing word of pass NG on CLAUDE.md, at reader CR's read of pass OJ's CLAUDE changes";
   // Q160's line by its number since pass OL, which recorded Mikey's answer to it ("Q160 - A") in section 11's one-line form.
   const NEW_ROWS = ["| **Domain V's weight, read (pass OK,", '- Q160. '];
-  const MAP_OPEN = '- The model map (since pass NG;'; const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
+  const MAP_OPEN = '- The model map (since pass PP,';   /* since pass NG until pass PP, which changed it at Mikey's words of December 24 (its old words are held by pass QQ's block, below) */ const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
   const DIGESTS = { [kName]: 'eef051a4', [iName]: '0db6483e', [cName]: 'eee72002' };
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
   const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
@@ -2774,7 +2776,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     for (const t of NEW_ROWS) if (lines.filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t.slice(2, 45)}`);
     const [oldMap, oldRule] = inside(ch, cName).split('\n'); const both = [...cl.manual.split('\n'), ...cl.part2.split('\n')];
     const nowMap = cl.manual.split('\n').filter((l) => l.startsWith(MAP_OPEN)); const nowRule = cl.part2.split('\n').filter((l) => l.startsWith(RULES_OPEN));
-    if (!oldMap || both.includes(oldMap) || nowMap.length !== 1 || !nowMap[0].includes('the flow review (every other week since pass OI)')) faults.push('CLAUDE model map line');
+    if (!oldMap || both.includes(oldMap) || nowMap.length !== 1 || !nowMap[0].includes('Opus does everything else')) faults.push('CLAUDE model map line');
     if (!oldRule || both.includes(oldRule) || nowRule.length !== 1 || !nowRule[0].includes("every other week at the reset of the week's usage") || !nowRule[0].includes('December 14, 2026')) faults.push('CLAUDE part2 line');
     return faults; };
   const live = judge(audit, hist, icNow, chist, claude);
@@ -3078,6 +3080,115 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ];
   const plants = PLANTS.map(([want, a, h, ic]) => { const f = judge(a, h, ic); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
   ok(`docs/RULES-AUDIT-HISTORY.md keeps pass OO's two blocks: the ${rowsOf(hist, BLOCKS[0]).length} rows corrected under Q85, which the Q85 row names, and INDEPENDENT-CHECKS' count of time-jumps, each as pass ON left it, found once and in file order, changed and carrying its note once; and the pass's ${NEW_ROWS.length} new rows, each once (${PLANTS.length} plants caught)`,
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) }));
+})(); }
+// Pass PP's records (the pass's records engineer, REC): the rows of RULES-AUDIT the pass's twenty-five lessons and kindergarten's fixes made
+// stale were corrected under Mikey's answer to Q85, INDEPENDENT-CHECKS' count of early questions with them, and the row on the flags changed
+// at his word on the pledge. Each keeps the words pass OO left in docs/RULES-AUDIT-HISTORY.md's pass PP blocks and carries a note saying which
+// block; the Q85 row names them; and the pass's new rows are each there once. One judge reads the live files and the plants, as pass OO's does.
+{ await (async () => {
+  const { createHash } = await import('node:crypto'); const readAt = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const hist = readAt('docs/RULES-AUDIT-HISTORY.md'); const audit = readAt('docs/RULES-AUDIT.md'); const icNow = readAt('docs/INDEPENDENT-CHECKS.md');
+  const BLOCKS = [
+    { name: 'RULES-AUDIT rows as pass OO left them, before pass PP corrected them under Q85, word for word', digest: '006ccef0', tag: 'Q85', file: 'audit', note: "Corrected in place in pass PP, under Mikey's answer to Q85, its pass OO words in docs/RULES-AUDIT-HISTORY.md's pass PP block for Q85." },
+    { name: "RULES-AUDIT rows as pass OO left them, before Mikey's word changed them in pass PP, word for word", digest: 'e38352aa', tag: 'word', file: 'audit', note: "Changed in place in pass PP, at Mikey's word, its pass OO words in docs/RULES-AUDIT-HISTORY.md's pass PP block for his word." },
+    { name: 'INDEPENDENT-CHECKS lines as pass OO left them, before pass PP corrected them, word for word', digest: '0f7b13cb', tag: 'checks', file: 'ic', note: "Corrected in place in pass PP, its pass OO words in docs/RULES-AUDIT-HISTORY.md's pass PP block for INDEPENDENT-CHECKS." },
+  ];
+  const NAMED = "Corrected in pass PP, under Mikey's answer to Q85, each saying so, their pass OO words in docs/RULES-AUDIT-HISTORY.md's pass PP block for Q85:";
+  const NEW_ROWS = [
+    "| **Domain VIII's art, read (pass PP",
+    "| **Friends' art and learning tools (pass PP",
+    "| **Domain VIII's music, dance and pretending, read (pass PP",
+    "| **Domain IX's moving, read (pass PP",
+    "| **Domain IX's food, health and safety, read (pass PP",
+    "| **Health is taught with no calorie target and no talk of weight (pass HM's own line",
+    "| **Kindergarten's facts and safety lines are held true (pass PP",
+    "| **How a pre-K lesson ends (pass PP",
+    "| **No bank id is written twice (pass PP",
+    "| **The whole rules test may run in three line ranges side by side while a pass is being built (pass PP",
+    "| **What pass PP learned",
+  ];
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8); const count = (t, s) => t.split(s).length - 1;
+  const rowsOf = (h, b) => inside(h, b.name).split('\n').filter(Boolean);
+  const judge = (a, h, ic) => { const faults = [];
+    for (const b of BLOCKS) { const live = b.file === 'audit' ? a : ic; const lines = live.split('\n'); let last = -1;
+      if (dig(inside(h, b.name)) !== b.digest) faults.push(`digest ${b.tag}`);
+      if (count(live, b.note) !== rowsOf(h, b).length) faults.push(`notes ${b.tag}`);
+      for (const r of rowsOf(h, b)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+        if (at.length !== 1) { faults.push(`${b.tag} found ${at.length}: ${r.slice(0, 40)}`); continue; }
+        if (at[0] < last) faults.push(`${b.tag} out of order: ${r.slice(0, 40)}`); last = at[0];
+        if (lines[at[0]] === r) faults.push(`unchanged ${b.tag}`); if (count(lines[at[0]], b.note) !== 1) faults.push(`note ${b.tag}: ${r.slice(0, 40)}`); } }
+    if (!a.includes(NAMED)) faults.push('named');
+    for (const t of NEW_ROWS) if (a.split('\n').filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t}`);
+    return faults; };
+  const live = judge(audit, hist, icNow);
+  const flip = (name) => { const b = inside(hist, name); const at = Math.min(80, b.length - 1); return hist.replace(b, () => b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const back = (b, now) => { const r = rowsOf(hist, b)[0] || '\u0000'; return now.split('\n').map((l) => (l.startsWith(r.slice(0, 60)) ? r : l)).join('\n'); };
+  const without = (t) => audit.split('\n').filter((l) => !l.startsWith(t)).join('\n');
+  const on = (b, change) => (b.file === 'audit' ? [change(audit), hist, icNow] : [audit, hist, change(icNow)]);
+  const PLANTS = [
+    ...BLOCKS.map((b) => [`digest ${b.tag}`, audit, flip(b.name), icNow]), ...BLOCKS.map((b) => [`unchanged ${b.tag}`, ...on(b, (now) => back(b, now))]),
+    ...BLOCKS.map((b) => [`note ${b.tag}`, ...on(b, (now) => now.replace(` ${b.note}`, ''))]), ['named', audit.replace(NAMED, ''), hist, icNow],
+    ...NEW_ROWS.map((t) => [`new row: ${t}`, without(t), hist, icNow]),
+  ];
+  const plants = PLANTS.map(([want, a, h, ic]) => { const f = judge(a, h, ic); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok(`docs/RULES-AUDIT-HISTORY.md keeps pass PP's three blocks: the ${rowsOf(hist, BLOCKS[0]).length} rows corrected under Q85, which the Q85 row names, the row on the flags Mikey's word changed, and INDEPENDENT-CHECKS' count of early questions, each as pass OO left it, found once and in file order, changed and carrying its note once; and the pass's ${NEW_ROWS.length} new rows, each once (${PLANTS.length} plants caught)`,
+    live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) }));
+})(); }
+// Pass QQ's records (the pass's records engineer, REC): the rows of RULES-AUDIT that kindergarten's rebuilt Counting and the spelling test's new
+// reader made stale were corrected under Mikey's answer to Q85, and INDEPENDENT-CHECKS' count of early questions with them. Each keeps the words
+// pass PP left in docs/RULES-AUDIT-HISTORY.md's pass QQ blocks and carries a note saying which block; the Q85 row names them; the pass's new
+// rows are each there once; and the two lines of CLAUDE.md that pass PP changed at Mikey's words on models keep their old words in
+// docs/CLAUDE-HISTORY.md. One judge reads the live files and the plants, as pass PP's does.
+{ await (async () => {
+  const { createHash } = await import('node:crypto'); const readAt = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const claudeHist = readAt('docs/CLAUDE-HISTORY.md'); const manual = readAt('CLAUDE.md'); const hist = readAt('docs/RULES-AUDIT-HISTORY.md'); const audit = readAt('docs/RULES-AUDIT.md'); const icNow = readAt('docs/INDEPENDENT-CHECKS.md');
+  const BLOCKS = [
+    { name: 'RULES-AUDIT rows as pass PP left them, before pass QQ corrected them under Q85, word for word', digest: '10a153f2', tag: 'Q85', file: 'audit', note: "Corrected in place in pass QQ, under Mikey's answer to Q85, its pass PP words in docs/RULES-AUDIT-HISTORY.md's pass QQ block for Q85." },
+    { name: 'INDEPENDENT-CHECKS lines as pass PP left them, before pass QQ corrected them, word for word', digest: '099ed8e9', tag: 'checks', file: 'ic', note: "Corrected in place in pass QQ, its pass PP words in docs/RULES-AUDIT-HISTORY.md's pass QQ block for INDEPENDENT-CHECKS." },
+  ];
+  const CLAUDE_OLD = { name: 'CLAUDE.md lines as pass OO left them, before pass PP changed them, word for word', digest: 'd987565f' };
+  const NAMED = "Corrected in pass QQ, under Mikey's answer to Q85, each saying so, their pass PP words in docs/RULES-AUDIT-HISTORY.md's pass QQ block for Q85:";
+  const NEW_ROWS = [
+    "| **Kindergarten's Counting, read (pass QQ",
+    "| **A number is traced the way handwriting programs teach it (pass QQ",
+    "| **Kindergarten Counting's drawings are worked out from their numbers (pass QQ",
+    "| **A lesson on a topic Texas teaches in another grade stays where it is, if it is accurate (Mikey",
+    "| **Every wrong tap in kindergarten's Counting says why, and its reason is true (pass QQ",
+    "| **A trick a child might learn is measured in every bank of a rebuilt lesson (pass QQ",
+    "| **A number sentence on a button is said in words (pass QQ",
+    "| **Two passes may ship as one (pass QQ",
+    "| **What pass QQ learned",
+  ];
+  const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8); const count = (t, s) => t.split(s).length - 1;
+  const rowsOf = (h, b) => inside(h, b.name).split('\n').filter(Boolean);
+  const judge = (a, h, ic, ch = claudeHist, m = manual) => { const faults = [];
+    const kept = inside(ch, CLAUDE_OLD.name); if (dig(kept) !== CLAUDE_OLD.digest || kept.split('\n').length !== 2 || kept.split('\n').some((l) => m.includes(l))) faults.push('CLAUDE lines');
+    for (const b of BLOCKS) { const live = b.file === 'audit' ? a : ic; const lines = live.split('\n'); let last = -1;
+      if (dig(inside(h, b.name)) !== b.digest) faults.push(`digest ${b.tag}`);
+      if (count(live, b.note) !== rowsOf(h, b).length) faults.push(`notes ${b.tag}`);
+      for (const r of rowsOf(h, b)) { const at = lines.map((l, i) => (l.startsWith(r.slice(0, 60)) ? i : -1)).filter((i) => i >= 0);
+        if (at.length !== 1) { faults.push(`${b.tag} found ${at.length}: ${r.slice(0, 40)}`); continue; }
+        if (at[0] < last) faults.push(`${b.tag} out of order: ${r.slice(0, 40)}`); last = at[0];
+        if (lines[at[0]] === r) faults.push(`unchanged ${b.tag}`); if (count(lines[at[0]], b.note) !== 1) faults.push(`note ${b.tag}: ${r.slice(0, 40)}`); } }
+    if (!a.includes(NAMED)) faults.push('named');
+    for (const t of NEW_ROWS) if (a.split('\n').filter((l) => l.startsWith(t)).length !== 1) faults.push(`new row: ${t}`);
+    return faults; };
+  const live = judge(audit, hist, icNow);
+  const flip = (name) => { const b = inside(hist, name); const at = Math.min(80, b.length - 1); return hist.replace(b, () => b.slice(0, at) + (b[at] === 'x' ? 'y' : 'x') + b.slice(at + 1)); };
+  const back = (b, now) => { const r = rowsOf(hist, b)[0] || '\u0000'; return now.split('\n').map((l) => (l.startsWith(r.slice(0, 60)) ? r : l)).join('\n'); };
+  const without = (t) => audit.split('\n').filter((l) => !l.startsWith(t)).join('\n');
+  const on = (b, change) => (b.file === 'audit' ? [change(audit), hist, icNow] : [audit, hist, change(icNow)]);
+  const PLANTS = [
+    ...BLOCKS.map((b) => [`digest ${b.tag}`, audit, flip(b.name), icNow]), ...BLOCKS.map((b) => [`unchanged ${b.tag}`, ...on(b, (now) => back(b, now))]),
+    ...BLOCKS.map((b) => [`note ${b.tag}`, ...on(b, (now) => now.replace(` ${b.note}`, ''))]), ['named', audit.replace(NAMED, ''), hist, icNow],
+    ['CLAUDE lines', audit, hist, icNow, claudeHist.replace(inside(claudeHist, CLAUDE_OLD.name), (x) => x.slice(1))], ['CLAUDE lines', audit, hist, icNow, claudeHist, `${manual}\n${inside(claudeHist, CLAUDE_OLD.name)}`],
+    ...NEW_ROWS.map((t) => [`new row: ${t}`, without(t), hist, icNow]),
+  ];
+  const plants = PLANTS.map(([want, ...files]) => { const f = judge(...files); return f.some((x) => x.startsWith(want)) ? '' : `${want}: ${f.join(' | ') || 'no fault'}`; });
+  ok(`docs/RULES-AUDIT-HISTORY.md keeps pass QQ's two blocks: the ${rowsOf(hist, BLOCKS[0]).length} rows corrected under Q85, which the Q85 row names, and INDEPENDENT-CHECKS' count of early questions, each as pass PP left it, found once and in file order, changed and carrying its note once; the pass's ${NEW_ROWS.length} new rows, each once; and CLAUDE.md's two lines on models as they stood until pass PP, word for word in docs/CLAUDE-HISTORY.md and no longer in CLAUDE.md (${PLANTS.length} plants caught)`,
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) }));
 })(); }
 console.log(`\n${passed} passed, ${failed} failed`);

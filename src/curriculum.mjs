@@ -477,7 +477,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK3.V.A.9', text: 'Child uses objects or pictorial models to represent real world addition problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'TEKS', code: 'PK3.V.A.10', text: 'Child uses objects or pictorial models to represent real world subtraction problems up to 5 with support.', moduleIds: ['one-more-one-fewer'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.6', text: 'Understands addition as adding to and understands subtraction as taking away from.', moduleIds: ['one-more-one-fewer'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water', 'care-for-the-outdoors', 'what-can-we-build-with'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['red-and-blue', 'yellow-and-green', 'shadow-play', 'look-up-at-the-sky', 'push-and-pull', 'what-is-the-weather', 'babies-grow-up', 'care-for-a-living-thing', 'rocks-soil-sand-water', 'care-for-the-outdoors', 'what-can-we-build-with', 'paint-clay-and-crayons'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['red-and-blue', 'yellow-and-green', 'find-the-match', 'match-the-animals', 'tools-help-us-look'] },
       // Pass OM (engineer E2): Our class graph reads a picture graph's data with the voice as the adult assistance and draws a conclusion,
       // which row has more, in part (its 36 to 48 month progression; the child's own simple descriptions of results in talk are the child's own).
@@ -612,11 +612,11 @@ const PREK_TAUGHT = [
       // 36 to 48 month progressions (EARMARKS E12 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
       // lesson's sources say what waits.
       { framework: 'TEKS', code: 'PK3.I.B.1.c', text: 'Child begins to regulate own behavior with adult guidance and assistance.', moduleIds: ['rules-at-school'] },
-      { framework: 'TEKS', code: 'PK3.IX.C.1', text: 'Child demonstrates safe behaviors by following classroom and playground rules with adult guidance.', moduleIds: ['rules-at-school'] },
-      { framework: 'TEKS', code: 'PK3.IX.C.2', text: 'Child follows personal health and hygiene routines with adult support.', moduleIds: ['rules-at-school'] },
+      { framework: 'TEKS', code: 'PK3.IX.C.1', text: 'Child demonstrates safe behaviors by following classroom and playground rules with adult guidance.', moduleIds: ['rules-at-school', 'playground-rules'] },
+      { framework: 'TEKS', code: 'PK3.IX.C.2', text: 'Child follows personal health and hygiene routines with adult support.', moduleIds: ['rules-at-school', 'clean-and-healthy'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['rules-at-school'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['rules-at-school'] },
-      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['rules-at-school'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['rules-at-school', 'clean-and-healthy'] },
     ],
   },
   {
@@ -711,6 +711,42 @@ const PREK_TAUGHT = [
       // Pass OO (engineer EC3): Places at school, five places a school has and what we do in each, in part (recognizing the places of the
       // child's own school is the child's own, which the turn asks for with a grown-up; EARMARKS E12).
       { framework: 'TEKS', code: 'PK3.VII.C.2', text: 'Child begins to recognize familiar places within their school environment.', moduleIds: ['places-at-school'] },
+      // Pass PP (engineer PA1): VIII.A.1 at both ages, in part, by Paint, clay and crayons (what three art materials do under a hand) and Art from
+      // many things (what is glued stays, what is laid down can move), each read in docs/standards/tea-pk3 and tea-pk4-2027-recommended.txt.
+      { framework: 'TEKS', code: 'PK3.VIII.A.1', text: 'Child explores art materials through sensory experiences such as touching, molding, painting, and manipulating.', moduleIds: ['paint-clay-and-crayons'] },
+      // Pass PP (engineer PA2): My picture tells, the outcome read in docs/standards/tea-pk3-2027-recommended.txt and P-ATL 12 on headstart.gov
+      // (docs/standards), held word for word, each in part (making artwork on paper is the child's own, which the turn asks for with a grown-up;
+      // EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VIII.A.2', text: 'Child creates simple artwork that begins to express ideas, feelings, or experiences.', moduleIds: ['my-picture-tells'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.12', text: 'Expresses creativity in thinking and communication.', moduleIds: ['my-picture-tells'] },
+      // Pass PP (engineer PA3): Look at our friends' art, looking slowly from one side to the other, pointing near a picture and saying one thing in
+      // it, told by a tap, in part (the curiosity and the attention are the child's own, which the turn asks for with a grown-up; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VIII.A.3', text: 'Child exhibits curiosity in and pays attention to the creative work of others by looking, pointing, or responding.', moduleIds: ['look-at-our-art'] },
+      // Pass PP (engineer PB1): Sing and shake, how a shaker, a drum, a bell and a voice each make their sound, and playing when the leader
+      // plays and stopping at the leader's hand, each told by a tap, in part (the child's own singing and playing in a music activity, which the
+      // turn asks for with a grown-up, waits; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VIII.B.1', text: 'Child participates in adult-led music activities by singing or playing simple instruments with support.', moduleIds: ['sing-and-shake'] },
+      // Pass PP (engineer PB2): Move to the music, fast music, slow music and music that stops, matched by a way of moving, in part (the
+      // child's own moving and playing, and styles past fast and slow, wait; the turn asks for the first with a grown-up; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.VIII.B.2', text: 'Child responds to different musical styles through movement and play.', moduleIds: ['move-to-the-music'] },
+      // Pass PP (engineer PB3): Let's pretend, one thing standing for another in a game and doing what a worker does, in part (the pretend play
+      // itself is the child's own, which the turn asks for with a grown-up; EARMARKS E12), with Head Start's P-ATL 13 at 36 to 48 months in part.
+      { framework: 'TEKS', code: 'PK3.VIII.C.1', text: 'Child engages in pretend play by imitating actions, roles, or experiences with support.', moduleIds: ['lets-pretend'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.13', text: 'Uses imagination in play and interactions with others.', moduleIds: ['lets-pretend'] },
+      // Pass PP (engineer PC1): Run, jump, climb and pedal, how each of the four moves starts and how it ends, in part (the child's own control
+      // in them is the child's own; EARMARKS E12); and Head Start's P-PMP 6 in part, a helmet, a look before a run, two hands on a ladder and
+      // a grown-up close, by its 36 to 48 month progression.
+      { framework: 'TEKS', code: 'PK3.IX.A.1', text: 'Child demonstrates emerging control of basic skills of running, jumping with both feet, climbing, and pedaling.', moduleIds: ['run-jump-climb'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.6', text: 'Demonstrates knowledge of personal safety practices and routines.', moduleIds: ['run-jump-climb', 'playground-rules'] },
+      // Pass PP (engineer PC2): Do what I do, how to follow a leader's two moves, watching until the end, seeing where the hands go, saying the two
+      // in order and doing them in that order, each told by a tap, in part (the child's own performing of the moves, which the turn asks for
+      // with a grown-up, waits; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.IX.A.2', text: 'Child follows and performs simple movement sequences with support.', moduleIds: ['move-in-order'] },
+      // Pass PP (engineer PC3): Food that helps me grow, a hungry, a thirsty, a wiggly and a sleepy body and what helps each, fruits, vegetables and
+      // grains, and bodies moving and resting, in part (the child's own choosing at a meal and own moving wait; the turn asks for one choice with a
+      // grown-up; EARMARKS E12).
+      { framework: 'TEKS', code: 'PK3.IX.C.3', text: 'Child identifies healthy food choices and physical activities that support well-being.', moduleIds: ['food-that-helps-me-grow'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.5', text: 'Develops knowledge and skills that help promote nutritious food choices and eating habits.', moduleIds: ['food-that-helps-me-grow'] },
       { framework: 'TEKS', code: 'PK3.VII.A.3', text: 'Child shows awareness of daily events and routines such as daily visual schedule and morning and bedtime routines.', moduleIds: ['things-that-happen'] },
       // Pass MV: My voice goes up and down, PK3 II.C.2 (EARMARKS E12, the standards review of Domain II).
       { framework: 'TEKS', code: 'PK3.II.C.2', text: 'Child mimics and begins to use intonation (changes in pitch or stress) in spoken language', moduleIds: ['voice-up-and-down'] },
@@ -885,8 +921,11 @@ const PREK_TAUGHT = [
       { framework: 'CCSS', code: 'ELOF.P-MATH.8', text: 'Measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.', moduleIds: ['same-and-different', 'match-the-water-animals', 'bigger-and-smaller', 'big-bigger-biggest', 'holds-more', 'which-is-heavier'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.9', text: 'Identifies, describes, compares, and composes shapes.', moduleIds: ['match-the-shapes', 'match-the-solids', 'draw-the-shapes', 'any-size-any-turn', 'build-a-shape'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.10', text: 'Explores the positions of objects in space.', moduleIds: ['above-below-between', 'first-and-last'] },
+      // Pass PP (engineer PC4): IX.B.1 in part, by Strong little hands (what each hand does in a job, and four moves; the child's own control and
+      // precision wait), and IX.C.2 at both ages by Clean and healthy and Healthy every day (EARMARKS E12 and E13 and the 2027 map's row IX).
+      { framework: 'TEKS', code: 'PK4.IX.B.1', text: 'Child demonstrates control, coordination, and increasing precision when using small muscles to complete tasks.', moduleIds: ['strong-little-hands'] },
       { framework: 'TEKS', code: 'PK4.IX.B.2', text: 'Child demonstrates control, coordination and increasing precision when completing tasks that require eye-hand coordination.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },
-      { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.3', text: 'Demonstrates increasing control, strength, and coordination of small muscles.', moduleIds: ['first-strokes', 'connect-the-dots', 'draw-the-shapes', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters', 'strong-little-hands'] },
       { framework: 'TEKS', code: 'PK4.II.D.1', text: 'Child understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events.', moduleIds: ['colours', 'big-bigger-biggest', 'which-came-first', 'which-came-second', 'words-go-together', 'helpers-all-around', 'opposites-and-same', 'things-we-do'] },
       { framework: 'TEKS', code: 'PK4.VI.B.1', text: 'Child identifies and compares observable properties of objects such as color, shape, texture, and size.', moduleIds: ['colours', 'same-and-different', 'match-the-things', 'match-the-solids', 'bigger-and-smaller', 'big-bigger-biggest'] },
       { framework: 'TEKS', code: 'PK4.VI.C.1', text: 'Child describes the characteristics of living organisms.', moduleIds: ['match-the-water-animals', 'match-the-land-animals'] },
@@ -940,7 +979,7 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VI.A.3', text: 'Child makes predictions and conducts simple investigations with support.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['guess-then-try'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.5', text: 'Plans and conducts investigations and experiments.', moduleIds: ['guess-then-try', 'plan-build-test'] },
-      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us', 'tools-to-build-with'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.1', text: 'Observes and describes observable phenomena (objects, materials, organisms, and events).', moduleIds: ['colours', 'where-shadows-fall', 'sun-moon-clouds-stars', 'start-stop-turn', 'day-night-seasons', 'how-living-things-change', 'what-living-things-need', 'what-the-earth-gives-us', 'tools-to-build-with', 'art-from-many-things'] },
       { framework: 'CCSS', code: 'ELOF.P-SCI.3', text: 'Compares and categorizes observable phenomena.', moduleIds: ['match-the-vehicles', 'match-the-things', 'match-the-land-animals', 'which-is-heavier', 'the-right-science-tool', 'use-it-again'] },
       // Pass OM (engineer E2): Reading a picture graph reads a graph's data, draws conclusions and communicates a result in a sentence, in part
       // (its 48 to 60 month progression; comparing results to a prediction, new questions or designs, and the child's own communicating wait).
@@ -994,6 +1033,43 @@ const PREK_TAUGHT = [
       { framework: 'TEKS', code: 'PK4.VII.D.1', text: 'Child identifies the United States and Texas flag.', moduleIds: ['our-flags-and-our-promise'] },
       { framework: 'TEKS', code: 'PK4.VII.D.2', text: 'Child recites the Pledge of Allegiance to the United States flag and the Texas flag and observes a moment of silence.', moduleIds: ['our-flags-and-our-promise'] },
       { framework: 'TEKS', code: 'PK4.VII.D.3', text: 'Child engages in voting as a method for group decision-making and solving problems such as choosing a book, game, or snack.', moduleIds: ['our-class-votes'] },
+      { framework: 'TEKS', code: 'PK4.VIII.A.1', text: 'Child uses a variety of art materials such as paint, clay, collage, drawing tools and loose parts for sensory experiences, fine motor development, and exploration.', moduleIds: ['art-from-many-things'] },   // pass PP (engineer PA1), in part
+      // Pass PP (engineer PA2): Make it, then tell about it, the outcome read in docs/standards/tea-pk4-2027-recommended.txt and P-ATL 12 on
+      // headstart.gov (docs/standards), held word for word, each in part (making the artwork, and telling about it aloud, are the child's own,
+      // which the turn asks for with a grown-up; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VIII.A.2', text: 'Child creates and describes artwork inspired by personal ideas, feelings, or experiences as a form of creative self-expression and representation.', moduleIds: ['make-it-and-tell-it'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.12', text: 'Expresses creativity in thinking and communication.', moduleIds: ['make-it-and-tell-it'] },
+      // Pass PP (engineer PA3): Ask about the art, kind words that name a thing in a friend's picture and what to ask the artist, and Tools that
+      // help us learn, seven tools with a screen and with none and the job each does, each read in docs/standards/tea-pk4-2027-recommended.txt and
+      // held word for word, each in part (the appreciation, the talk with an artist and the exploring with a grown-up are the child's own; E13).
+      { framework: 'TEKS', code: 'PK4.VIII.A.3', text: 'Child demonstrates interest in and shows appreciation for the creative work of others by looking, responding, or asking questions.', moduleIds: ['ask-about-the-art'] },
+      { framework: 'TEKS', code: 'PK4.X.A.1', text: 'Child explores how digital and non-digital technology helps people learn and solve problems with adult support.', moduleIds: ['tools-that-help-us-learn'] },
+      // Pass PP (engineer PB1): Copy the beat, a rhythm as sounds and waits in order and a copy that keeps both, over rows of three claps, taps or
+      // shakes and one wait led by a teacher and by a student, said in words and read from a row of pictures, in part (the child's own singing, playing of instruments and
+      // replicating of rhythms, which the turn asks for with a grown-up, waits; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VIII.B.1', text: 'Child participates in adult or student-led music activities including singing, playing musical instruments, and replicating rhythmic patterns.', moduleIds: ['copy-the-beat'] },
+      // Pass PP (engineer PB2): How the music moves, smooth, bouncy, marching and sleepy music and two friends moving like each, in part (the
+      // child's own coordinated moving to real music is the child's own, which the turn asks for with a grown-up; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.VIII.B.2', text: 'Child responds to different musical styles through coordinated movement and play.', moduleIds: ['how-the-music-moves'] },
+      // Pass PP (engineer PB3): Act out our own story, a story made of who, where and what happens and acted out with the body and the face, and
+      // Look it up together, a question answered with a grown-up in a book or on a tablet, each in part (the creating, the acting and the shared
+      // looking up are the child's own, which the turns ask for; EARMARKS E13), with Head Start's P-ATL 13 and P-SCI 4 at 48 to 60 months in part.
+      { framework: 'TEKS', code: 'PK4.VIII.C.1', text: 'Child creates or reenacts stories, feelings, or experiences through pretend play or dramatic representations.', moduleIds: ['act-out-our-story'] },
+      { framework: 'CCSS', code: 'ELOF.P-ATL.13', text: 'Uses imagination in play and interactions with others.', moduleIds: ['act-out-our-story'] },
+      { framework: 'TEKS', code: 'PK4.X.A.2', text: 'Child participates in shared technology experiences to access appropriate information with adult support.', moduleIds: ['look-it-up-together'] },
+      { framework: 'CCSS', code: 'ELOF.P-SCI.4', text: 'Asks a question, gathers information, and makes predictions.', moduleIds: ['look-it-up-together'] },
+      // Pass PP (engineer PC1): Keep your balance, a wide base and a small one, arms, eyes and slow steps, and a hop and a jump, in part (the
+      // child's own coordination and balance, and balance in running, climbing and pedaling, wait; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.IX.A.1', text: 'Child demonstrates coordination and balance while running, jumping, hopping, climbing, and pedaling.', moduleIds: ['balance-and-hop'] },
+      // Pass PP (engineer PC2): One move, then the next, a task as movements in order, each getting the next one ready, over throwing a ball,
+      // putting on a coat and carrying water to a plant, with what happens when one is missed or done too soon, in part (the child's own
+      // performing of the movements, with control, which the turn asks for with a grown-up, waits; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.IX.A.2', text: 'Child performs a sequence of movements to perform tasks with control.', moduleIds: ['one-move-then-the-next'] },
+      // Pass PP (engineer PC3): Good food and moving every day, the big job of each kind of food, a lunch of many kinds, and a heart that beats fast and
+      // gets strong when a body moves, in part (making the choices, at a real meal and in the child's own moving, waits; the turn asks for both with a
+      // grown-up; EARMARKS E13).
+      { framework: 'TEKS', code: 'PK4.IX.C.3', text: 'Child identifies and makes healthy food choices and physical activities that support well-being.', moduleIds: ['good-food-and-moving'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.5', text: 'Develops knowledge and skills that help promote nutritious food choices and eating habits.', moduleIds: ['good-food-and-moving'] },
       // Pass OA (engineer A): pre-K 4's Self-Concept lessons, each code read in docs/standards/tea-pk4-2027-recommended.txt and on
       // headstart.gov (docs/standards), held word for word: I.A.1 whole in My space and your space; I.A.2 and P-SE 9 in part in both
       // lessons (attributes there, preferences in I can, and I am learning); I.A.3 and P-SE 10 in part (the lessons' sources say how).
@@ -1027,12 +1103,15 @@ const PREK_TAUGHT = [
       // their 48 to 60 month progressions (EARMARKS E13 and the 2027 map's rows I and IX), each held word for word to docs/standards; the
       // lesson's sources say what waits.
       { framework: 'TEKS', code: 'PK4.I.B.1.c', text: 'Child regulates own behavior with occasional reminders or assistance from adults.', moduleIds: ['remember-the-rules'] },
-      { framework: 'TEKS', code: 'PK4.IX.C.1', text: 'Child demonstrates safe behaviors by following school-wide and classroom rules.', moduleIds: ['remember-the-rules'] },
-      { framework: 'TEKS', code: 'PK4.IX.C.2', text: 'Child independently follows personal health and hygiene routines with occasional reminders.', moduleIds: ['remember-the-rules'] },
+      { framework: 'TEKS', code: 'PK4.IX.C.1', text: 'Child demonstrates safe behaviors by following school-wide and classroom rules.', moduleIds: ['remember-the-rules', 'safe-all-over-school'] },
+      { framework: 'TEKS', code: 'PK4.IX.C.2', text: 'Child independently follows personal health and hygiene routines with occasional reminders.', moduleIds: ['remember-the-rules', 'healthy-every-day'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.2', text: 'Follows classroom rules and routines with increasing independence.', moduleIds: ['remember-the-rules'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.4', text: 'Manages actions, words, and behavior with increasing independence.', moduleIds: ['remember-the-rules'] },
       { framework: 'CCSS', code: 'ELOF.P-ATL.5', text: 'Demonstrates an increasing ability to control impulses.', moduleIds: ['remember-the-rules'] },
-      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['remember-the-rules'] },
+      { framework: 'CCSS', code: 'ELOF.P-PMP.4', text: 'Demonstrates personal hygiene and self-care skills.', moduleIds: ['remember-the-rules', 'healthy-every-day'] },
+      // Pass PP (engineer PC5): Safe all over school, Head Start's P-PMP 6 in part, basic safety practices with their reasons and a fire drill's steps
+      // with a teacher, by its 48 to 60 month progression (EARMARKS E13), held word for word to docs/standards; the lesson's sources say what waits.
+      { framework: 'CCSS', code: 'ELOF.P-PMP.6', text: 'Demonstrates knowledge of personal safety practices and routines.', moduleIds: ['safe-all-over-school'] },
     ],
   },
   {
@@ -1343,56 +1422,60 @@ export const CURRICULUM = [
     ],
   },
   {
-    grade: 'K', subject: 'Math', status: 'ready', // every TEKS standard has a module; CCSS K.NBT.A.1 (teen numbers as ten and some more) is the one open item
+    grade: 'K', subject: 'Math', status: 'ready', // every TEKS standard has a module, and since pass QQ (Eleven to twenty) CCSS K.NBT.A.1, teen numbers as ten and some more, has one too
     // The map prints the source, so how it was read stays here (pass MS, round one's screen check): read in full in pass KL.
     source: 'Texas Essential Knowledge and Skills, Kindergarten Mathematics (TEKS §111.2, Adopted 2012); Common Core Kindergarten Mathematics',
     standards: [
-      { framework: 'TEKS', code: 'K.2A', text: 'Count forward and backward to at least 20 with and without objects.', moduleIds: ['count-to-5', 'count-to-10', 'one-more-one-less'] },
-      { framework: 'TEKS', code: 'K.2B', text: 'Read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures.', moduleIds: ['tracing-numbers'] },
-      { framework: 'TEKS', code: 'K.2C', text: 'Count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order.', moduleIds: ['count-to-5', 'count-to-10'] },
+      { framework: 'TEKS', code: 'K.2A', text: 'Count forward and backward to at least 20 with and without objects.', moduleIds: ['count-to-5', 'count-to-10', 'one-more-one-less', 'eleven-to-twenty', 'to-twenty-and-back'] },
+      { framework: 'TEKS', code: 'K.2B', text: 'Read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers', 'eleven-to-twenty'] },
+      { framework: 'TEKS', code: 'K.2C', text: 'Count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order.', moduleIds: ['count-to-5', 'count-to-10', 'eleven-to-twenty'] },
       { framework: 'TEKS', code: 'K.2D', text: 'Recognize instantly the quantity of a small group of objects in organized and random arrangements.', moduleIds: ['count-to-5'] },
       { framework: 'TEKS', code: 'K.2E', text: 'Generate a set using concrete and pictorial models that represents a number that is more than, less than, and equal to a given number up to 20.', moduleIds: ['comparing-numbers'] },
-      { framework: 'TEKS', code: 'K.2F', text: 'Generate a number that is one more than or one less than another number up to at least 20.', moduleIds: ['one-more-one-less'] },
-      { framework: 'TEKS', code: 'K.2G', text: 'Compare sets of objects up to at least 20 in each set using comparative language.', moduleIds: ['count-to-10', 'comparing-numbers', 'more-and-fewer-10'] },
-      { framework: 'TEKS', code: 'K.2H', text: 'Use comparative language to describe two numbers up to 20 presented as written numerals.', moduleIds: ['comparing-numbers'] },
-      { framework: 'TEKS', code: 'K.2I', text: 'Compose and decompose numbers up to 10 with objects and pictures.', moduleIds: ['making-ten'] },
+      { framework: 'TEKS', code: 'K.2F', text: 'Generate a number that is one more than or one less than another number up to at least 20.', moduleIds: ['one-more-one-less', 'to-twenty-and-back'] },
+      { framework: 'TEKS', code: 'K.2G', text: 'Compare sets of objects up to at least 20 in each set using comparative language.', moduleIds: ['comparing-numbers', 'more-and-fewer-10', 'to-twenty-and-back'] },
+      { framework: 'TEKS', code: 'K.2H', text: 'Use comparative language to describe two numbers up to 20 presented as written numerals.', moduleIds: ['comparing-numbers', 'to-twenty-and-back'] },
+      { framework: 'TEKS', code: 'K.2I', text: 'Compose and decompose numbers up to 10 with objects and pictures.', moduleIds: ['making-ten', 'ways-to-make-k'] },
       { framework: 'TEKS', code: 'K.3A', text: 'Model the action of joining to represent addition and the action of separating to represent subtraction.', moduleIds: ['joining-and-taking-away'] },
       { framework: 'TEKS', code: 'K.3B', text: 'Solve word problems using objects and drawings to find sums up to 10 and differences within 10.', moduleIds: ['joining-and-taking-away'] },
-      { framework: 'TEKS', code: 'K.3C', text: 'Explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences.', moduleIds: ['joining-and-taking-away'] },
+      { framework: 'TEKS', code: 'K.3C', text: 'Explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences.', moduleIds: ['joining-and-taking-away', 'ways-to-make-k'] },
       { framework: 'TEKS', code: 'K.4', text: 'Identify U.S. coins by name, including pennies, nickels, dimes, and quarters.', moduleIds: ['coins-k'] },   // paragraph (4) is a single expectation, no letter (pass KL)
-      { framework: 'TEKS', code: 'K.5', text: 'Recite numbers up to at least 100 by ones and tens beginning with any given number.', moduleIds: ['counting-by-tens'] },   // paragraph (5) is a single expectation; it was cited as K.5A until pass KL
+      { framework: 'TEKS', code: 'K.5', text: 'Recite numbers up to at least 100 by ones and tens beginning with any given number.', moduleIds: ['counting-by-tens', 'count-to-100'] },   // paragraph (5) is a single expectation; it was cited as K.5A until pass KL
       { framework: 'TEKS', code: 'K.6A', text: 'Identify two-dimensional shapes, including circles, triangles, rectangles, and squares as special rectangles.', moduleIds: ['shapes', 'tracing-shapes'] },
       { framework: 'TEKS', code: 'K.6B', text: 'Identify three-dimensional solids, including cylinders, cones, spheres, and cubes, in the real world.', moduleIds: ['solids'] },
       { framework: 'TEKS', code: 'K.6C', text: 'Identify two-dimensional components of three-dimensional objects.', moduleIds: ['solids'] },
       { framework: 'TEKS', code: 'K.6D', text: 'Identify attributes of two-dimensional shapes using informal and formal geometric language interchangeably.', moduleIds: ['shapes'] },
-      { framework: 'TEKS', code: 'K.6E', text: 'Classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size.', moduleIds: ['shapes'] },
+      { framework: 'TEKS', code: 'K.6E', text: 'Classify and sort a variety of regular and irregular two- and three-dimensional figures regardless of orientation or size.', moduleIds: ['shapes', 'solids'] },
       { framework: 'TEKS', code: 'K.6F', text: 'Create two-dimensional shapes using a variety of materials and drawings.', moduleIds: ['tracing-shapes'] },
-      { framework: 'TEKS', code: 'K.7A', text: 'Give an example of a measurable attribute of a given object, including length, capacity, and weight.', moduleIds: ['longer-and-heavier'] },
-      { framework: 'TEKS', code: 'K.7B', text: 'Compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference.', moduleIds: ['longer-and-heavier'] },
+      { framework: 'TEKS', code: 'K.7A', text: 'Give an example of a measurable attribute of a given object, including length, capacity, and weight.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
+      { framework: 'TEKS', code: 'K.7B', text: 'Compare two objects with a common measurable attribute to see which object has more of/less of the attribute and describe the difference.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
       { framework: 'TEKS', code: 'K.8A', text: 'Collect, sort, and organize data into two or three categories.', moduleIds: ['sorting'] },
       { framework: 'TEKS', code: 'K.8B', text: 'Use data to create real-object and picture graphs.', moduleIds: ['picture-graphs-k'] },
       { framework: 'TEKS', code: 'K.8C', text: 'Draw conclusions from real-object and picture graphs.', moduleIds: ['picture-graphs-k'] },
-      { framework: 'CCSS', code: 'K.CC.A.1', text: 'Count to 100 by ones and by tens.', moduleIds: ['counting-by-tens'] },
-      { framework: 'CCSS', code: 'K.CC.A.2', text: 'Count forward beginning from a given number within the known sequence.', moduleIds: ['one-more-one-less'] },
-      { framework: 'CCSS', code: 'K.CC.A.3', text: 'Write numbers from 0 to 20 and represent a number of objects with a written numeral.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers'] },
-      { framework: 'CCSS', code: 'K.CC.B.4', text: 'Understand the relationship between numbers and quantities; connect counting to cardinality.', moduleIds: ['count-to-5', 'count-to-10'] },
-      { framework: 'CCSS', code: 'K.CC.B.5', text: 'Count to answer how many questions about as many as 20 things.', moduleIds: ['count-to-5', 'count-to-10'] },
-      { framework: 'CCSS', code: 'K.CC.C.6', text: 'Identify whether the number of objects in one group is greater than, less than, or equal to another group.', moduleIds: ['count-to-10', 'comparing-numbers'] },
+      { framework: 'CCSS', code: 'K.CC.A.1', text: 'Count to 100 by ones and by tens.', moduleIds: ['counting-by-tens', 'count-to-100'] },
+      { framework: 'CCSS', code: 'K.CC.A.2', text: 'Count forward beginning from a given number within the known sequence.', moduleIds: ['one-more-one-less', 'to-twenty-and-back', 'count-to-100'] },
+      { framework: 'CCSS', code: 'K.CC.A.3', text: 'Write numbers from 0 to 20 and represent a number of objects with a written numeral.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers', 'eleven-to-twenty'] },
+      { framework: 'CCSS', code: 'K.CC.B.4', text: 'Understand the relationship between numbers and quantities; connect counting to cardinality.', moduleIds: ['count-to-5', 'count-to-10', 'to-twenty-and-back'] },
+      { framework: 'CCSS', code: 'K.CC.B.5', text: 'Count to answer how many questions about as many as 20 things.', moduleIds: ['count-to-5', 'count-to-10', 'eleven-to-twenty'] },
+      { framework: 'CCSS', code: 'K.CC.C.6', text: 'Identify whether the number of objects in one group is greater than, less than, or equal to another group.', moduleIds: ['comparing-numbers', 'more-and-fewer-10', 'to-twenty-and-back'] },
       { framework: 'CCSS', code: 'K.CC.C.7', text: 'Compare two numbers between 1 and 10 presented as written numerals.', moduleIds: ['comparing-numbers'] },
       { framework: 'CCSS', code: 'K.OA.A.1', text: 'Represent addition and subtraction with objects, fingers, drawings, sounds, or acting out situations.', moduleIds: ['joining-and-taking-away'] },
       { framework: 'CCSS', code: 'K.OA.A.2', text: 'Solve addition and subtraction word problems, and add and subtract within 10.', moduleIds: ['joining-and-taking-away'] },
-      { framework: 'CCSS', code: 'K.OA.A.3', text: 'Decompose numbers less than or equal to 10 into pairs in more than one way.', moduleIds: ['making-ten'] },
+      { framework: 'CCSS', code: 'K.OA.A.3', text: 'Decompose numbers less than or equal to 10 into pairs in more than one way.', moduleIds: ['making-ten', 'ways-to-make-k'] },
       { framework: 'CCSS', code: 'K.OA.A.4', text: 'For any number from 1 to 9, find the number that makes 10 when added to the given number.', moduleIds: ['making-ten'] },
-      { framework: 'CCSS', code: 'K.OA.A.5', text: 'Fluently add and subtract within 5.', moduleIds: ['joining-and-taking-away'] },
-      { framework: 'CCSS', code: 'K.NBT.A.1', text: 'Compose and decompose numbers from 11 to 19 into ten ones and some further ones.', moduleIds: [] },
-      { framework: 'CCSS', code: 'K.MD.A.1', text: 'Describe measurable attributes of objects, such as length or weight.', moduleIds: ['longer-and-heavier'] },
-      { framework: 'CCSS', code: 'K.MD.A.2', text: 'Directly compare two objects with a measurable attribute in common.', moduleIds: ['longer-and-heavier'] },
+      { framework: 'CCSS', code: 'K.OA.A.5', text: 'Fluently add and subtract within 5.', moduleIds: [] },   // no lesson asks for the facts within five without counting (pass QQ, EARMARKS E19)
+      { framework: 'CCSS', code: 'K.NBT.A.1', text: 'Compose and decompose numbers from 11 to 19 into ten ones and some further ones.', moduleIds: ['eleven-to-twenty'] },
+      { framework: 'CCSS', code: 'K.MD.A.1', text: 'Describe measurable attributes of objects, such as length or weight.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
+      { framework: 'CCSS', code: 'K.MD.A.2', text: 'Directly compare two objects with a measurable attribute in common.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
       { framework: 'CCSS', code: 'K.MD.B.3', text: 'Classify objects into given categories; count the numbers of objects in each category and sort by count.', moduleIds: ['sorting'] },
       { framework: 'CCSS', code: '1.MD.C.4', text: 'Organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another.', moduleIds: ['picture-graphs-k'] },   // Common Core places graphs in grade 1 (pass KL)
-      { framework: 'CCSS', code: '2.MD.C.8', text: 'Solve word problems involving dollar bills, quarters, dimes, nickels, and pennies, using $ and ¢ symbols appropriately.', moduleIds: ['coins-k'] },   // Common Core places coins in grade 2 (pass KL)
+      // Pass QQ's fix round (fixer FQ3, RQ3's C22): three rows the plan had left out. K.G.B.5 is Tracing shapes' in part (tracing a shape on its line;
+      // building shapes from components and drawing with no line to follow wait, EARMARKS E24). K.G.A.1 and K.G.B.6 have no lesson yet (E25, E26).
+      { framework: 'CCSS', code: 'K.G.A.1', text: 'Describe objects in the environment using names of shapes, and describe the relative positions of these objects using terms such as above, below, beside, in front of, behind, and next to.', moduleIds: [] },
       { framework: 'CCSS', code: 'K.G.A.2', text: 'Correctly name shapes regardless of their orientations or overall size.', moduleIds: ['shapes', 'tracing-shapes'] },
       { framework: 'CCSS', code: 'K.G.A.3', text: 'Identify shapes as two-dimensional or three-dimensional.', moduleIds: ['solids'] },
-      { framework: 'CCSS', code: 'K.G.B.4', text: 'Analyze and compare two- and three-dimensional shapes, describing their similarities and differences.', moduleIds: ['shapes'] },
+      { framework: 'CCSS', code: 'K.G.B.4', text: 'Analyze and compare two- and three-dimensional shapes, describing their similarities and differences.', moduleIds: ['shapes', 'solids'] },
+      { framework: 'CCSS', code: 'K.G.B.5', text: 'Model shapes in the world by building shapes from components (e.g., sticks and clay balls) and drawing shapes.', moduleIds: ['tracing-shapes'] },
+      { framework: 'CCSS', code: 'K.G.B.6', text: 'Compose simple shapes to form larger shapes.', moduleIds: [] },
     ],
   },
   {
@@ -4624,7 +4707,7 @@ export const CURRICULUM = [
   },
   {
     grade: 'K', subject: 'Philosophy', status: 'ready',
-    source: 'Texas has no philosophy standard, so the Texas column carries the Texas College and Career Readiness Standards, Cross-Disciplinary Standards (2009), Key Cognitive Skills, for the philosophy course of the K to 2 band; the national column carries the Common Core State Standards for English Language Arts, kindergarten, for conversation and opinion.',
+    source: 'Texas has no philosophy standard, so the Texas column carries the Texas College and Career Readiness Standards, Cross-Disciplinary Standards (2009), Key Cognitive Skills, for the philosophy course of the K to 2 band; the national column carries the Common Core State Standards for English Language Arts, kindergarten, for conversation.',
     standards: [
       { framework: 'TEKS', code: 'CCRS I.A.1', text: 'Engage in scholarly inquiry and dialogue.', moduleIds: ['i-wonder'] },
       { framework: 'TEKS', code: 'CCRS I.A.2', text: 'Accept constructive criticism and revise personal views when valid evidence warrants.', moduleIds: ['my-turn-your-turn'] },
@@ -4632,7 +4715,6 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'CCRS I.B.2', text: 'Construct well-reasoned arguments to explain phenomena, validate conjectures, or support positions.', moduleIds: ['fair-shares'] },
       { framework: 'TEKS', code: 'CCRS I.E.2', text: 'Work collaboratively.', moduleIds: ['my-turn-your-turn'] },
       { framework: 'CCSS', code: 'SL.K.3', text: 'Ask and answer questions in order to seek help, get information, or clarify something that is not understood.', moduleIds: ['i-wonder'] },
-      { framework: 'CCSS', code: 'W.K.1', text: 'Use a combination of drawing, dictating, and writing to compose opinion pieces in which they tell a reader the topic or the name of the book they are writing about and state an opinion or preference about the topic or book (e.g., My favorite book is...).', moduleIds: ['because-k', 'fair-shares'] },
       { framework: 'CCSS', code: 'SL.K.1', text: 'Participate in collaborative conversations with diverse partners about kindergarten topics and texts with peers and adults in small and larger groups.', moduleIds: ['my-turn-your-turn'] },
       { framework: 'CCSS', code: 'SL.K.6', text: 'Speak audibly and express thoughts, feelings, and ideas clearly.', moduleIds: ['my-turn-your-turn'] },
     ],
@@ -4645,7 +4727,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'Math K.9(A)', text: 'Identify ways to earn income.', moduleIds: ['earning-income'] },
       { framework: 'TEKS', code: 'Math K.9(B)', text: 'Differentiate between money received as income and money received as gifts.', moduleIds: ['earning-income'] },
       { framework: 'TEKS', code: 'Math K.9(C)', text: 'List simple skills required for jobs.', moduleIds: ['earning-income'] },
-      { framework: 'TEKS', code: 'Math 1.9(B)', text: 'Identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs.', moduleIds: ['spending-and-saving', 'trading-and-markets'] },
+      { framework: 'TEKS', code: 'Math 1.9(B)', text: 'Identify income as a means of obtaining goods and services, oftentimes making choices between wants and needs.', moduleIds: ['spending-and-saving'] },
       { framework: 'TEKS', code: 'Math 1.9(C)', text: 'Distinguish between spending and saving.', moduleIds: ['spending-and-saving'] },
       { framework: 'TEKS', code: 'Math 1.9(D)', text: 'Consider charitable giving.', moduleIds: ['spending-and-saving'] },
       { framework: 'TEKS', code: 'Math 2.11(A)', text: 'Calculate how money saved can accumulate into a larger amount over time.', moduleIds: ['spending-and-saving'] },

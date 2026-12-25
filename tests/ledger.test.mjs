@@ -132,8 +132,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   ok('every folded sentence says what the picture is, never what it is not (Google: "Describe what you want, not what you don\'t want")', negative.length === 0, negative.slice(0, 6).join(','));
   // The ledger's own prompts still say what a picture is not in some rows (pass MC counted them when the fold arrived); the number
   // may only fall, and a new row says what the picture is (EARMARKS A13). 92 since pass ML (110 before, when 95 rows said it): First Steps' P17, S1421 and S1433
-  // say what they show. 91 since pass NZ: S1567, whose prompt said "with no dog behind it", says an empty room behind the door (EARMARKS A189).
-  const NOT_PROMPT_LIMIT = 91; const saying = all.filter((r) => saysNot(r[3]));
+  // say what they show. 91 since pass NZ: S1567, whose prompt said "with no dog behind it", says an empty room behind the door (EARMARKS A189). 90 since pass PP, by its count.
+  const NOT_PROMPT_LIMIT = 90; const saying = all.filter((r) => saysNot(r[3]));
   ok(`ledger prompts that say what the picture is not stay at or under ${NOT_PROMPT_LIMIT} and only fall (${saying.length} now)`, saying.length <= NOT_PROMPT_LIMIT && saysNot('A ball, no flowers') === 'no flowers' && saysNot('A ball among plain green leaves') === null, saying.slice(0, 3).map((r) => r[0]).join(','));
   ok('a character-sheet note leaves the folded prompt, and its sheets reach their column when the scene shows a person', noteLeft.length === 0 && sheetsLost.length === 0, [...noteLeft, ...sheetsLost].slice(0, 6).join(','));
   // Hands and skin are said only where a person is drawn: a clock's hands, a fox's face, a cube's flat face, a mother duck or a
@@ -431,7 +431,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
 // Since round one's code read of pass NZ (its MUST FIX 3) the floor is the count the code reads, 4,733 pictures, where 4,700 let the
 // mastery stories' pictures drop out of the read with the check still passing.
 {
-  const STORY_ALT_WAITING = 'S3651 S3652 S3653 S3655 S3656 S3657 S3661 S3662 S3663 S3666 S3667 S3668 S3670 S3671 S3672 S3673 S3675 S3676 S3677 S3678 S3679 S3680 S3681 S3682 S3683 S3685 S3686 S3687 S3688 S3690 S3691 S3692 S3693 S3695 S3696 S3697 S3698 S3699 S3700 S3701 S3702 S3703 S3704 S3705 S3706 S3707 S3708 S3709 S3710 S3711 S3712 S3713 S3715 S3716 S3717 S3718 S3720 S3721 S3722 S3723 S3725 S3726 S3727 S3728 S3730 S3731 S3732 S3733 S3735 S3736 S3737 S3738 S3740 S3741 S3742 S3743 S3745 S3746 S3747 S3748 S3750 S3751 S3752 S3753 S3755 S3756 S3757 S3758 S3760 S3761 S3762 S3763 S3764 S3765 S3766 S3767 S3768 S3769 S3770 S3771 S3772 S3773 S3774 S3775 S3776 S3777 S3778 S3780 S3781 S3782 S3783 S3784 S3785 S3786 S3787 S3788 S3789 S3790 S3791 S3792 S3793 S4075 S4081 CS619 CS622 CS623'.split(' ');
+  const STORY_ALT_WAITING = 'S3651 S3652 S3653 S3655 S3656 S3657 S3661 S3662 S3663 S3666 S3667 S3668 S3670 S3671 S3672 S3673 S3675 S3676 S3677 S3678 S3680 S3681 S3685 S3686 S3687 S3688 S3690 S3691 S3692 S3695 S3696 S3697 S3698 S3700 S3703 S3705 S3706 S3707 S3708 S3709 S3710 S3712 S3713 S3715 S3716 S3717 S3718 S3720 S3721 S3722 S3723 S3725 S3726 S3727 S3728 S3730 S3731 S3732 S3733 S3735 S3736 S3737 S3738 S3740 S3741 S3742 S3747 S3748 S3750 S3751 S3752 S3753 S3755 S3756 S3757 S3758 S3760 S3761 S3762 S3763 S3764 S3765 S3766 S3767 S3768 S3769 S3770 S3771 S3772 S3773 S3775 S3776 S3777 S3778 S3780 S3781 S3782 S3783 S3784 S3785 S3786 S3787 S3788 S3790 S3791 S3792 S4075 S4081 CS619 CS622 CS623'.split(' ');
   const sceneOf = {}; for (const m of ledger.matchAll(/^\| ((?:S|CS)\d+) \| [^|]+ \| ([^|]+) \|/gm)) sceneOf[m[1]] = m[2].trim().replace(/ \(check: .*\)$/, '');
   const pics = [...Object.values(STORIES), ...Object.values(COURSE_STORIES), ...Object.values(MASTERY_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]);
   const differ = pics.filter((p) => sceneOf[p.serial] !== p.alt).map((p) => p.serial);
@@ -458,9 +458,14 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 5,101 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 5,011.
   // 5,126 since pass OO's wave C: writer WC2's five pre-K short stories brought 25 more (S4637 to S4661), five for each story, from
   // 5,101; writer WC1's six (S4607 to S4636) were not in that copy, and 5,156 since the merge brought them, 30 more.
-  const ALT_FLOOR = 5156;
+  // 5,191 since pass PP's writer WB: seven pre-K short stories brought 35 more (S4697 to S4731), five for each story, from 5,156;
+  // and 5,281 since the merge brought the pass's other eighteen, 90 more: 25 stories and 125 pictures (S4662 to S4786) in all, from 5,156 (code
+  // read CR's F1: the floor stands between the 5,267 pictures without the mastery stories' and the 5,291 with them).
+  // 5,312 since pass QQ's kindergarten Counting: five new short stories brought 25 more (S4787 to S4811) and its first long story 6 (CS661 to
+  // CS666), 31 in all, from 5,281: the floor stands between the 5,298 pictures without the mastery stories' and the 5,322 with them.
+  const ALT_FLOOR = 5312;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
-  ok(`a story picture's alt is its ledger scene word for word (${pics.length} read; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
+  ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
 // No build 1 story prompt names a child of its story (pass NZ, EARMARKS A189 and A20: "Ben clapping once", "Elijah looking unsure",
 // "Ana at a second door", "Ben asking Omar for the word", and "my name is Ava", which this check found). In plain terms: Leonardo
@@ -497,7 +502,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,699 since pass OO's eighteen pre-K short stories brought 90 more (S4517 to S4606), five for each story, from pass ON's 1,609.
   // 1,724 since pass OO's wave C: writer WC2's five pre-K short stories (S4637 to S4661), from 1,699, and 1,754 since the merge brought writer WC1's six,
   // 30 more.
-  const NAME_FLOOR = 1754; const hits = []; let read = 0; let readMastery = 0;
+  // 1,789 since pass PP's writer WB: seven pre-K short stories (S4697 to S4731), 35 more, from 1,754, once their lessons, which stand in the engineers'
+  // copies, are merged (the read finds a story's grade by its lesson), and 1,879 since the merge brought the pass's other eighteen, 90 more:
+  // 25 stories and 125 pictures in all, each a pre-K lesson's, from 1,754 (code read CR's F2).
+  // 1,910 since pass QQ's kindergarten Counting: 25 short story pictures and 6 of its first long story, 31 more, from 1,879.
+  const NAME_FLOOR = 1910; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }
@@ -505,7 +514,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const proven = named(syllables, 'Ben clapping once, hands together, imaginative and expressive, storybook style, happy and proud').join() === 'Ben' && syllables.includes('Elijah')
     && named(namesIn(['Then Dad tapped the letter, and Ana said mmm.']), 'Dad tapping the M, saying mmm').length === 0
     && named(namesIn(STORIES['count-to-10'].words), 'Sam back at the bottom, finger on the first step').join() === 'Sam';
-  ok(`no build 1 story prompt names a child of its story (${read} pictures of pre-K 3 to grade 1 read; ${Object.keys(NOT_A_STORY_NAME).length} words a painter understands listed; S303's old prompt caught)`, read >= NAME_FLOOR && read - readMastery < NAME_FLOOR && proven && hits.length === 0, hits.slice(0, 8).join('; '));
+  ok(`no build 1 story prompt names a child of its story (${read} pictures of pre-K 3 to grade 1 read, ${readMastery} of them mastery stories'; ${Object.keys(NOT_A_STORY_NAME).length} words a painter understands listed; S303's old prompt caught)`, read >= NAME_FLOOR && read - readMastery < NAME_FLOOR && proven && hits.length === 0, hits.slice(0, 8).join('; '));
 }
 // Round one's picture fixes of pass NZ hold (round one's lesson read, its items 2 to 5). In plain terms: count-to-10 is the story of ten
 // steps, so no row of it may paint its ladder with another count: each row that shows the ladder counts it exactly where the whole ladder

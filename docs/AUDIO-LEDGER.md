@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 20469 clips, 2,707,001 characters in all; the longest clip is 754 characters and the longest whole story 3,603, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 371 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-24 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 23561 clips, 2,989,516 characters in all; the longest clip is 754 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 402 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,8 +21,8 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 15910 | 1,691,260 |
-| 2 | Grade 2 and up | 4559 | 1,015,741 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 19002 | 1,973,463 |
+| 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
 
@@ -30,8 +30,8 @@ Mikey, opening pass MW: "I'm not reviewing any more audio for now since it's kin
 
 - **Descriptions.** Every row's description column says in plain words what the clip should sound like: the voice for its age, the way a say-it-together saying is said, the voice a lesson shows, the sounds in it, the words to stress. It is for whoever makes the clip and for the listening in the app; Eleven is sent the text column of every row, and a sound effect's text is the prompt that describes the sound, while its description says what to listen for and is never sent.
 - **Emphasis.** Eleven v4 reads capitals as emphasis (ElevenLabs' best practices: "Capitalization increases emphasis"). A lesson line asks for it where the app's own voice draws a word out inside a longer sentence (each word of a list that starts or ends alike: "DOG, LOG and FOG all end with "/ɑɡ/"."), on the say-it-together game's word in the sentence that names it ("Our word is RED."), and on a word a lesson says strong ("I want the RED circle, not the blue one."); a letter named as a letter is its capital, which Eleven is expected to say by its name (undocumented, so each such clip is heard before use), and the letter A, which a voice can read as the word a, is its name in the phonetic alphabet, "/eɪ/", wherever it is not the article; a story names its letters in its description. 174 lesson clips ask for a stressed word, a line's stress list among them (since round one, the words that change in the pass's four lessons: two DOGS, KICKED). The screen never shows the capitals of a list word, the say-along's word, a stressed word or a letter; a word said strong is in capitals on the screen too, as the lesson writes it.
-- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 282 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
-- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 282 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
+- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 284 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
+- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 284 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
 - **The app's own sounds.** Each sound the app makes itself today has a row of its own, below: what Eleven is asked for, and what to listen for when picking a take.
 
 ## The app's own sounds
@@ -76,10 +76,10 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 16163 | 1,722,913 |
-| Grades 3 to 5 | 1375 | 292,652 |
-| Grades 6 to 8 | 1197 | 279,526 |
-| Grades 9 to college | 1734 | 411,910 |
+| Pre-K to grade 2 | 19255 | 2,005,163 |
+| Grades 3 to 5 | 1375 | 292,747 |
+| Grades 6 to 8 | 1197 | 279,721 |
+| Grades 9 to college | 1734 | 411,885 |
 
 ## Voices
 
@@ -102,11 +102,11 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 834 |
-| story | 5704 |
-| lesson line | 12547 |
-| long story title | 106 |
-| long story | 858 |
+| story title | 864 |
+| story | 5984 |
+| lesson line | 15316 |
+| long story title | 107 |
+| long story | 870 |
 | next long story title | 4 |
 | next long story | 41 |
 | game welcome | 336 |
@@ -154,8 +154,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S83-3: [wind gusting] The next day the wind blew so hard that leaves ran across the yard. [surprised] Rosa's hat blew off. There was still no puddle.
 - S83-4: [hushed] Then one cold morning, white flakes came drifting down. [a delighted whisper] Snow! It landed on the gate, and it did not splash the way rain does. It just sat there.
 - S83-5: [slowly, listing] Rain, sun, wind, snow. Every day the sky did something different. Rosa looked out each morning to see what it had chosen.
-- S83-6: [thoughtful] The rain made the puddle and the sun took it away. Then the snow laid a white patch there instead. The sky was never the same two days in a row.
-- S83-7: [slowly, warmly] Weather is what the sky is doing today. Look out the window and see.
+- S83-6: [thoughtful] The rain made the puddle, and the sun took it away. Then one warm afternoon the snow melted, and there was the puddle, back by the gate. [a splash] Rosa splashed right in it!
+- S83-7: [slowly, warmly] Weather is what the sky and the air are doing today. Look out the window and see.
 
 ### The rock and the snail (S86, living-or-not)
 
@@ -163,8 +163,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S86-2: The rock did nothing at all. It just sat. [slowly, fascinated] The snail poked out two eyes, stretched, and slowly began to eat a leaf.
 - S86-3: Leo put a leaf on the rock to see what would happen. [amused] The rock did not eat it. The leaf just sat there on top.
 - S86-4: When he came back after lunch, the rock was exactly where he had left it. [surprised] But the snail was gone. All that was left was a silver trail.
-- S86-5: [thoughtful] The snail grew, and ate, and moved. It needed water and food to do all of that. The rock needed nothing, and it never would.
-- S86-6: [warmly] A rock is not alive, but a snail is. They can look alike at first, so watch for a while, and you will know.
+- S86-5: [thoughtful] The snail needed water and food, and it was growing, a little more each day. The rock needed nothing, and it never would.
+- S86-6: [warmly] A rock is not alive, but a snail is. They can look alike at first, so ask what each one needs, and you will know.
 - S86-7: [slowly, warmly] Living things need food and water, they grow, and they make more of their kind. A rock does not.
 
 ### The bean on the windowsill (S89, what-plants-need)
@@ -172,7 +172,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S89-1: [gentle] A bean seed went into a pot of soil, and Mia pushed it down with her thumb. Every morning after that, it got a drink of water.
 - S89-2: [delighted] One day a green sprout came up, and then a leaf, and then two. Mia checked on it every single morning.
 - S89-3: [slowly] The little plant began to lean. It leaned toward the window, toward the sun, a bit more every day.
-- S89-4: [a cupboard door closing] Mia moved the pot into a dark cupboard, just to see what would happen. [worried] Three days later the plant drooped, and its leaves went pale.
+- S89-4: [a cupboard door closing] Mia moved the pot into a dark cupboard, just to see what would happen. [worried] A week later the plant drooped, and its leaves had gone pale.
 - S89-5: Back it went to the windowsill, with water and sun. [relieved] In a few days it stood up again and turned green.
 - S89-6: [thoughtful] The plant drank water and soaked up sunlight. Take one away and it drooped, but give it both and it grew.
 - S89-7: [slowly, warmly] A plant needs water, sunlight, air, nutrients from the soil, and room to grow.
@@ -182,10 +182,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S92-1: The cocoa was hot, so hot that steam came curling up from the cup. [blowing gently] Sam had to blow on it, and wait, and blow on it again.
 - S92-2: [shivering] The snow cone was cold. It made his teeth hurt and his hands wet, so he ate it fast.
 - S92-3: He left half the cocoa on the table, with half the snow cone right next to it. [footsteps running off] Then he ran off to play.
-- S92-4: [curious] When he came back, the cocoa was not hot anymore. It was only warm, and a little later it was not even that.
+- S92-4: [curious] When he came back, the cocoa was not hot anymore. It was only warm, and by supper it was not even that.
 - S92-5: The snow cone was not cold anymore either. It had melted into a puddle of juice. [surprised] When Sam touched both cups, they felt the same.
-- S92-6: [thoughtful] Hot things cool down and cold things warm up. In the end it all feels as warm as the room.
-- S92-7: [slowly, warmly] Hot things warm us and cold things chill us. Then they both end up as warm as the room.
+- S92-6: [thoughtful] The room was not hot, and it was not cold, and now the cups were just like the room. Sam drank the juice anyway.
+- S92-7: [slowly, warmly] Hot things cool down, and cold things warm up and melt, until they are as warm as the room.
 
 ### The toy box (S3644, sort-by-looks)
 
@@ -202,10 +202,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3649-1: [a jar clattering to the floor] Nora bumped the table, and the jar fell off. Paper clips went all over the rug, under the chair and under the couch. [sighs] Picking them up one by one would take all day.
 - S3649-2: Grandpa came in with something red in his hand. It was a magnet, shaped like a horseshoe. [kindly] Try this, he said.
 - S3649-3: Nora held the magnet near the rug. [small metal clicks] Click, click, click. [amazed] The paper clips jumped up and stuck to it before it even touched them.
-- S3649-4: Three buttons were on the rug too, but they did not jump. [puzzled] Why not? asked Nora. A magnet pulls iron, said Grandpa. A paper clip is steel, which has iron in it, and a button has none.
+- S3649-4: Three buttons were on the rug too, but they did not jump. [puzzled] Why not? asked Nora. A magnet pulls iron and steel, said Grandpa. A paper clip is made of steel, and these buttons are not.
 - S3649-5: Then Grandpa gave her a second magnet. Nora put the two ends together, and snap, they pulled tight. [surprised] She turned one around, and now they pushed apart. She could feel the push in her hands.
 - S3649-6: The jar went back on the shelf, full again. The magnet went on the fridge, holding up Nora's drawing. [warmly] The fridge door is steel too, said Grandpa, and a magnet pulls right through the paper.
-- S3649-7: [slowly, warmly] A magnet pulls things with iron in them. Magnets can pull, and they can push.
+- S3649-7: [slowly, warmly] A magnet pulls things made of iron or steel. Magnets can pull, and they can push.
 
 ### The shape on the wall (S3654, light-and-shadows)
 
@@ -219,13 +219,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Priya's rocks (S3659, kinds-of-rocks)
 
-- S3659-1: [a river murmuring] Priya walked by the river with a bag, and she kept bending down. She found a gray pebble, a flat white rock and a speckled one with pink spots. [a little out of breath] The bag got heavy fast.
+- S3659-1: [a river murmuring] Priya and Grandma walked by the river with a bag, and Priya kept bending down. She found a gray pebble, a flat white rock and a speckled one with pink spots. [a little out of breath] The bag got heavy fast.
 - S3659-2: [rocks tumbling onto a table] At home she tipped the rocks onto the table. They were all so different. [wondering] How could she put them in rows?
 - S3659-3: First she sorted by color, gray, white and brown. The speckled rock had three colors and fit nowhere, so it got a pile of its own.
 - S3659-4: Next she sorted by size, from tiny pebbles up to the one that filled her hand. After that came shape, round ones here and flat ones there. [pleased] Three ways to sort, and the rocks fit every time.
 - S3659-5: She rubbed a river pebble, smooth as an egg. [curious] Why is it so smooth? she asked. The river did it, said Grandma. Water rolled it against other rocks for years and years, until every bump wore away.
-- S3659-6: Priya lined her rocks up on the shelf, smooth ones in front and rough ones behind. [proud] The speckled rock sat in the middle, where she could see it best.
-- S3659-7: [slowly, warmly] Size, shape, color and feel. Look closely, and every rock has a place.
+- S3659-6: Priya lined her rocks up on the shelf, smooth ones in front and rough ones behind. [proud] The speckled rock sat in the middle.
+- S3659-7: [slowly, warmly] Look at the size of a rock, its shape, its color and how it feels, and you can sort it.
 
 ### The garden wall (S3664, rocks-soil-and-water)
 
@@ -234,7 +234,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3664-3: Inside the wall they poured dark soil. It smelled like rain. Ben pushed the bean seeds in, this time where they could grow.
 - S3664-4: [water pouring] The soil was dry, so Ben filled the watering can and gave the bed a drink. Seeds need water, said Aunt May. So do we, and so does every plant and animal on the farm.
 - S3664-5: Days went by. [delighted] Then one morning a green sprout came up, and then another. The wall held the soil, the soil held the roots, and the water kept them alive.
-- S3664-6: Ben sat on the wall and ate a cracker. Even the cracker came from a plant grown in soil, said Aunt May. Rocks, soil and water. [proud] Ben used all three before lunch.
+- S3664-6: Ben sat on the wall and ate a cracker. Even the cracker came from a plant grown in soil, said Aunt May. Rocks, soil and water. [proud] Ben had used all three.
 - S3664-7: [slowly, warmly] Rocks to build with, soil to grow in, water to drink. The Earth gives us all three.
 
 ### Four coins in the couch (S3669, coins-k)
@@ -252,9 +252,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3674-1: [cheerful] At the picnic, Zara set out a bowl of apples and a bowl of bananas. Everyone took one. [curious] Which fruit do we like more? she asked. Nobody knew.
 - S3674-2: So Zara made a graph on the checked blanket, one fruit in each square. She laid the apples in one row and the bananas in another, both rows starting at one edge.
 - S3674-3: The apple row reached farther, four apples and two bananas. [pleased] We like apples more, said Zara. [a crunchy bite] Then her brother ate an apple, and the row got shorter.
-- S3674-4: [thoughtful] If the fruit went away, the graph went away. Zara got her crayons. She drew one apple picture for each apple and one banana picture for each banana.
+- S3674-4: [thoughtful] If the fruit went away, the graph went away. Zara got her crayons. She drew one apple picture for each apple, even the eaten one, and one banana picture for each banana.
 - S3674-5: Now the graph was on paper, and nobody could eat it. Four apple pictures, two banana pictures. The apple row was longer by two, so there were two more apples than bananas.
-- S3674-6: Dad counted the whole graph. Four and two make six, he said, six pieces of fruit for six people. [proud] Zara pinned the graph to the cooler so everyone could see.
+- S3674-6: Dad counted the whole graph. Four and two make six, he said, six pieces of fruit for six people. [proud] Zara pinned the graph to the cooler.
 - S3674-7: [slowly, warmly] Put one thing in each square, or draw one picture for each. Then the longer row has more, and the graph shows it.
 
 ### The names on the signs (S3679, people-who-shaped-us)
@@ -263,8 +263,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3679-2: José Antonio Navarro was born here in Texas. He signed the paper that made Texas its own country. [warmly] Then he spoke up for Tejanos, so they could vote and own land like everyone else.
 - S3679-3: [pleased] Later they passed a school named Washington, and Tomas knew that one. George Washington led the army that won our country's freedom, and then he was the first president.
 - S3679-4: Our capital city is Austin, said Grandma, named for Stephen F. Austin. He brought about three hundred families to build farms and towns, back when Texas was part of Mexico.
-- S3679-5: [curious] And Columbus? asked Tomas. A sailor, said Grandma. In 1492 he sailed west from Spain and reached islands across the ocean, where people already lived. [gently] After him, people from Europe came too.
-- S3679-6: All the way home, Tomas read the signs. [thoughtful] Streets, schools and towns are named for people who did big things, and the names were stories.
+- S3679-5: [curious] And Columbus? asked Tomas. A sailor, said Grandma. In 1492 he sailed west from Spain and reached islands across the ocean, where people already lived. [gently] After him, people from Europe came too, and for the people already there it was often very hard.
+- S3679-6: All the way home, Tomas read the signs, [thoughtful] and the names were stories.
 - S3679-7: [slowly, warmly] Washington, Columbus, Austin and Navarro helped shape our state and our nation. That is why we remember their names.
 
 ### Hand over heart (S3684, our-pledges)
@@ -282,16 +282,16 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3689-1: [hurried] Nia had one red shoe on and one bare foot. The other shoe was somewhere in the house, and the bus was coming. [calling out] Where is it? she called.
 - S3689-2: Near the door, said her brother Theo from the couch. [quick footsteps] Nia ran to the door. [disappointed] Near the door was a mat, a plant and a basket, but no shoe.
 - S3689-3: Near is not enough, she said. Theo looked up. Under the bench, he said, on the left. Nia looked under the bench, left side. [relieved] There it was, tucked behind a boot.
-- S3689-4: Over, under, near, far, left and right, said Theo. One word can find a shoe. Near the door only got you close.
+- S3689-4: Over, under, near, far, left and right, said Theo. The right words can find a shoe. Near the door only got you close.
 - S3689-5: [a bus engine rumbling] On the bus, Nia practiced. The driver was in front of her. The window was on her left. Her lunch box was under her seat, and school was still far away.
-- S3689-6: When she got home, the red shoe was waiting under the bench again. [pleased] This time she knew exactly where to look.
+- S3689-6: The next morning, one red shoe was missing again, and the bus was coming. [pleased] This time she knew exactly where to look.
 - S3689-7: [slowly, warmly] Over and under, near and far, left and right. Those words tell where a thing is.
 
 ### The map of the backyard (S3694, maps-and-globes)
 
-- S3694-1: [digging in dirt] Jonah buried a toy car in the backyard. Then he could not find it. He dug by the fence, by the tree, by the swing. [sighs] Nothing.
-- S3694-2: [thoughtful] The next time, he made a map. He drew the yard from above, like a bird would see it. A circle for the tree, a long box for the fence, a square where the car was buried.
-- S3694-3: His sister Mae looked at the map, walked to the spot and dug. [delighted] Up came the car on the first try. A map works, she said. It is a drawing of a place from above.
+- S3694-1: [digging in dirt] Jonah buried a toy car in the backyard. Then he could not find it. [sighs] He dug by the fence, the tree and the swing, and it took all day to find.
+- S3694-2: [thoughtful] So the next time he buried it, he made a map. He drew the yard from above, like a bird would see it. A circle for the tree, a long box for the fence, a square where the car was buried.
+- S3694-3: His sister Mae looked at the map, walked to the spot and dug. [delighted] Up came the car on the first try. A map works, she said.
 - S3694-4: That night Grandpa showed them a globe, a round ball of the whole Earth. Blue for the water, green and brown for the land. [curious] Where is our yard? asked Jonah.
 - S3694-5: Too small to see, said Grandpa. He spun the globe and put his finger on Texas. [warmly] Your yard is in there, he said, and your toy car too.
 - S3694-6: Jonah hung his map on the wall, and the globe sat on the shelf. One showed the backyard. The other showed the whole world.
@@ -299,30 +299,30 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Two postcards (S3699, land-water-and-weather)
 
-- S3699-1: Ava lived in the hills, where a river ran past limestone cliffs. Her cousin Ravi lived far away by the sea. [excited] One summer they traded houses for a week.
+- S3699-1: Ava lived in the hills, where a river ran past limestone cliffs. Her cousin Ravi lived far away by the sea. [excited] One summer each of them visited the other for a week.
 - S3699-2: [waves and gulls] At Ravi's house the air smelled like salt. The house stood on tall stilts, so high water could go under it. For dinner they ate fish that Ravi's dad had caught that morning.
-- S3699-3: [playful] Ava swam in the waves and got sand in her shoes. Everyone wore sandals and hats. The sun was hot, and the wind never stopped.
-- S3699-4: [puzzled] Back home, Ravi stared at the hills and asked where the sea was. We have a river, said Ava, and a swimming hole with cold spring water.
+- S3699-3: [playful] Ava swam in the waves beside Ravi's dad and got sand in her shoes. Everyone wore sandals and hats. The sun was hot, and the wind never stopped.
+- S3699-4: [puzzled] At Ava's house, Ravi stared at the hills and asked where the sea was. We have a river, said Ava, and a swimming hole with cold spring water.
 - S3699-5: Ravi climbed a hill and saw the whole town below, with houses built of pale limestone rock. [softly] That night the air was dry and cool, and the stars were bright.
-- S3699-6: Different land, different water, different weather, said Ava's mom. So you eat different food, wear different clothes, and play in different ways.
+- S3699-6: Different land, different water, different weather, said Ava's mom, so you live in different ways. After that they mailed each other postcards of the hills and the sea.
 - S3699-7: [slowly, warmly] Every place has its own land, water and weather, and where you live shapes how you live.
 
 ### Two kinds of lights (S3704, families-and-traditions)
 
 - S3704-1: Every winter, Mila's family hung lights on the house and ate tamales on the big night. Mila thought every family did the same.
-- S3704-2: Then her friend Noor came over in December. We do not hang lights, said Noor. We light a candle each night for eight nights, and we eat potato pancakes.
-- S3704-3: [puzzled] Mila frowned. No lights on the house? she asked. Noor shook her head. [quietly] Mila felt a little sorry for her, and then she felt bad about that.
-- S3704-4: [a family singing softly] That weekend Mila went to Noor's house, where the whole family stood around the candles and sang. Noor's grandmother told a story from long ago. [warmly] Everyone was together, and everyone was happy.
+- S3704-2: Then her friend Shira came over in December. We do not hang lights, said Shira. We light a candle each night for eight nights, and we eat potato pancakes.
+- S3704-3: [puzzled] Mila frowned. No lights on the house? she asked. Shira shook her head. [quietly] Mila felt a little sorry for her, and then she felt bad about that.
+- S3704-4: [a family singing softly] That weekend Mila went to Shira's house, where the whole family stood around the candles and sang. Shira's grandmother told a story from long ago. [warmly] Everyone was together, and everyone was happy.
 - S3704-5: [thoughtful] It is like our big night, Mila said on the way home. Different food and different lights, but the same gathering. Her mom nodded. Every family has its own traditions, she said.
-- S3704-6: The next week Noor came to Mila's house and helped hang the lights. [laughing] Then she ate four tamales. Next year, said Mila, you bring the candles.
-- S3704-7: [slowly, warmly] Families are alike and different. A tradition is something a family does again and again, and sharing one makes it bigger.
+- S3704-6: The next week Shira came to Mila's house and helped hang the lights. [laughing] Then she ate four tamales. Next year, said Mila, you bring the candles.
+- S3704-7: [slowly, warmly] Families are alike and different. A tradition is something a family does again and again, and it helps us feel we belong.
 
-### The night the lights went out (S3709, tools-that-help)
+### The slow night (S3709, tools-that-help)
 
 - S3709-1: [thunder rumbling] The storm came at dinner, and then the lights went out. Owen's tablet went dark. The fridge stopped humming. [hushed] The whole house was quiet in a way he had never heard.
 - S3709-2: Dad lit candles and set them on the table. Mom filled a cooler with ice and moved the milk and eggs into it to keep them cold.
-- S3709-3: [hopeful] Can I call Grandma? asked Owen. His phone was dead, and there was no way to charge it. Dad shook his head. Tonight is like long ago, he said.
-- S3709-4: They played cards by candlelight. [water sloshing in a tub] Owen washed the dinner dishes in a tub of water that Mom warmed on the camp stove. [sighs] It took a long time.
+- S3709-3: [hopeful] Can I call Grandma? asked Owen. Mom's phone was dead, and there was no way to charge it. Dad shook his head. Tonight is like long ago, he said.
+- S3709-4: They played cards by candlelight. [water sloshing in a tub] Owen washed the dinner dishes in a tub of cold water. [sighs] It took a long time.
 - S3709-5: [a refrigerator humming to life] In the morning the lights came back on. The fridge hummed, the tablet lit up, and the phone charged. Owen looked at each one in a new way. Every one did a job.
 - S3709-6: People lived without these things for a long, long time, said Dad. They just did every job the slow way. Owen nodded, then he went outside to play. [playful] The tablet could wait.
 - S3709-7: [slowly, warmly] A tool is anything people make to do a job better. Without our tools, many things would take much longer.
@@ -332,10 +332,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3714-1: Zoe's head itched all through dinner. [scratching] She scratched behind her ear, then the top, then the other ear. Mom put down her fork and looked closely.
 - S3714-2: Lice, said Mom, tiny bugs living in your hair. [worried] Zoe's eyes filled up, and she asked if she was dirty. [gently] No, said Mom. Lice crawl onto clean heads too.
 - S3714-3: Mom called the nurse at the clinic, who told her just what to do. A special shampoo, then a fine comb through every bit of hair, slow and careful. [humming a tune] It took a while, so they sang.
-- S3714-4: Then Mom washed the pillowcase and the brush. Your hat is yours, she said, and your brush is yours. Lice walk from head to head, so heads stay apart, and hats stay home.
+- S3714-4: Then Mom washed the pillowcase and the brush. Your hat is yours, she said, and your brush is yours. Lice walk from head to head, so heads stay apart, and nobody shares a hat.
 - S3714-5: A week later the nurse checked again. [cheerful] All clear, she said, and Zoe grinned. The nurse knew all about lice because that was her job.
 - S3714-6: At school Zoe told her friend Ben, who had lice once too. Nobody was dirty, and nobody was in trouble. [matter of fact] Just bugs, and bugs can be combed out.
-- S3714-7: [slowly, warmly] Ask a parent, a teacher, a doctor or a nurse about your body. Lice are no shame, and a grown-up helps.
+- S3714-7: [slowly, warmly] Ask a parent, a teacher, a doctor or a nurse about your body. Having lice does not mean you are dirty.
 
 ### The cookie that stayed in the bag (S3719, portions-and-allergies)
 
@@ -344,8 +344,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3719-3: Ms. Reyes said the rule to the class. Nobody shares food, and nobody trades snacks, so every friend stays safe. Then we wash our hands, so crumbs do not travel.
 - S3719-4: [water running] After lunch Jamal washed with soap and sat on his own side. Keeping Lila safe was his job too, and an easy one.
 - S3719-5: One day a crumb got on the table anyway, and a red spot came up on Lila's hand. [quick footsteps] Jamal ran to tell Ms. Reyes. [relieved] The nurse came, and Lila was fine.
-- S3719-6: Lila does not want to be sick, said Ms. Reyes, so her allergy is not silly, and it is not a choice. Jamal nodded. He never thought it was silly again.
-- S3719-7: [slowly, warmly] Never share food with a friend who has an allergy. If a friend swells or breathes hard, tell a grown-up right away.
+- S3719-6: Lila does not want to be sick, said Ms. Reyes, so her allergy is not silly, and it is not a choice. Jamal nodded. He did not think it was silly at all.
+- S3719-7: [slowly, warmly] We never share food at school, and we never trade snacks. If a friend swells or breathes hard, tell a grown-up right away.
 
 ### Ruby and the phone (S3724, emergencies-and-helmets)
 
@@ -353,8 +353,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3724-2: [tense] Ruby's heart banged. No other grown-up was home. Then the words from school came back to her. Tell a grown-up, and if no grown-up can help, call 911.
 - S3724-3: She took Grandpa's phone and pressed 9, 1, 1. [calm, steady] A calm voice asked what was wrong. My name is Ruby, she said, and my grandpa fell and hurt his leg. Then she said the street and the house number.
 - S3724-4: Stay on the phone, said the voice, and Ruby did. She held Grandpa's hand. [a siren far off, coming closer] Soon a siren came up the street, and two helpers knocked.
-- S3724-5: They wrapped Grandpa's leg and lifted him onto a bed with wheels. [warmly] You did it all right, one helper told Ruby.
-- S3724-6: Grandpa came home with a cast and a story. Ruby wore her helmet every ride after that, strap snug. [playful] Helpers are great, she said, but a helmet is better.
+- S3724-5: They wrapped Grandpa's leg and lifted him onto a bed with wheels. One of them sat with Ruby until Mom came home. [warmly] You did everything right, she said.
+- S3724-6: [warmly] Grandpa came home with a cast and a story. Ruby wore her helmet every ride after that, strap snug.
 - S3724-7: [slowly, warmly] When someone is badly hurt, tell a grown-up or call 911. Say your name, what happened and where you are, and stay on the phone.
 
 ### No thank you (S3729, my-space-and-my-no)
@@ -363,7 +363,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3729-2: Dad saw her face. [gently] She gets to choose, said Dad, and his friend put his arms down and waved instead. Nadia waved back. That felt right.
 - S3729-3: That night Dad explained. Your body is yours, and the space around you is yours too, like a bubble. People ask before a hug, and you can say no, even to someone you know.
 - S3729-4: At school a boy named Theo kept poking Nadia's arm. [firm] Stop, she said, in her strong voice. He poked again, so Nadia walked away and told her teacher.
-- S3729-5: Telling was not tattling, said her teacher. Telling is how you get help. [proud] Nadia felt tall. Her no had worked, and so had her telling.
+- S3729-5: Telling was not tattling, said her teacher. Telling is how you get help. [proud] Nadia felt tall. Her no was strong, and her telling had worked.
 - S3729-6: On the way home she told Dad. If anyone ever makes you feel wrong or scared, you tell me, he said. If I am not there, tell another grown-up, and keep telling until someone helps.
 - S3729-7: [slowly, warmly] Your body is yours, and your space is yours. Say a strong no, walk away, and tell a trusted adult.
 
@@ -389,10 +389,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The purple candy (S3744, medicines-and-harmful-things)
 
-- S3744-1: Noah was looking for gum in Grandma's purse. Instead he found a bag of shiny purple candies. He held one up to his mouth. [a pause] Then he stopped.
-- S3744-2: Never eat something you find, his teacher had said. Ask a grown-up first. Noah put the candy back and carried the bag to Grandma.
+- S3744-1: Noah went to get Grandma's glasses from her purse. In it was a bag of shiny purple things, and they looked like candy. His hand went out, [a pause] and then he stopped.
+- S3744-2: Never eat something you find, his teacher had said. Ask a grown-up first. Noah did not touch them, and he went to get Grandma.
 - S3744-3: [surprised] Grandma's eyes went wide. Those are not candy, she said, those are my heart pills. One of those could make a little boy very sick.
-- S3744-4: She hugged him hard and moved the bag to a high shelf with a locking lid. Medicine only comes from a grown-up, she said, the right amount at the right time.
+- S3744-4: She hugged him hard and locked the bag in a box on a high shelf. Medicine only comes from a grown-up, she said, the right amount at the right time.
 - S3744-5: Later, Noah's cousin Max held out a can at the park. Just a sip, Max said. It smelled sour and strong. [firm] No, said Noah, in his strong voice, and he went and told his dad.
 - S3744-6: [proud] Dad was proud. Beer is for grown-ups, he said, and even for grown-ups too much is bad. You did the right thing twice today. Noah thought about the pills and the can, and he agreed.
 - S3744-7: [slowly, warmly] Medicine comes only from a grown-up. Alcohol, tobacco and drugs are not for kids. Say no, walk away, and tell.
@@ -409,7 +409,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### How tall is a giraffe? (S3754, what-is-data)
 
-- S3754-1: Miss Lin asked the class a question, what is your favorite pet. [children calling out] Each kid said one, and she made a mark beside a dog, a cat or a fish.
+- S3754-1: What is your favorite pet? Miss Lin asked the class. [children calling out] Each kid said one, and she made a mark beside a dog, a cat or a fish.
 - S3754-2: The dog row had nine marks, the cat row six, the fish row two. That is data, said Miss Lin, facts we collected by asking. Now we can see it.
 - S3754-3: [curious] Ezra had a different question, how tall a giraffe is. Nobody knew, so Miss Lin held up the class tablet. A device can search for facts and bring them back, she said.
 - S3754-4: The first answer said thirty feet, taller than the school. [puzzled] Miss Lin frowned and found a second page. It said about sixteen to eighteen feet, as tall as a two-story house.
@@ -422,9 +422,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3759-1: Juno sat at the class computer for the first time, nose close to the screen. [kindly] Feet flat, said Miss Oak, and sit up tall, an arm away.
 - S3759-2: [keys clicking] Juno found the J, the U, the N and the O. Then her finger slipped, and the O came twice. JUNOO, said the screen.
 - S3759-3: Backspace, said Miss Oak, pointing to the key with the arrow. Juno pressed it once, and the extra O vanished.
-- S3759-4: Next came her last name, Park. Juno typed it, and the screen said JUNOPARK, all squashed. The space bar, said Miss Oak, the long one. Juno pressed it, and a space opened up.
+- S3759-4: Next she typed a whole sentence, and the screen said IAMJUNO, all squashed. The space bar, said Miss Oak, the long one. Juno tried again, with a press after each word.
 - S3759-5: Now save it, said Miss Oak, so it is still here tomorrow. Juno tapped the save picture. [a printer humming] Then she tapped print, and the printer hummed and pushed out a page with her name on it.
-- S3759-6: [proud] Juno held the paper up. JUNO PARK, with a space in the middle and no extra O. Her feet were still flat and her back still tall. Twenty minutes, said Miss Oak, so look out the window.
+- S3759-6: [proud] Juno held the paper up. I AM JUNO, with two spaces and no extra O. Her feet were still flat and her back still tall. Twenty minutes, said Miss Oak, so look out the window.
 - S3759-7: [slowly, warmly] Backspace erases a mistake, the space bar makes a space, and saving keeps your work. Sit tall, feet flat, and rest your eyes.
 
 ### The tipping bowl (S3764, ask-plan-build)
@@ -439,12 +439,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Bumps on the B (S3769, tracing-bump-capitals)
 
-- S3769-1: Kofi drew a B for his name tag, and it came out backward. [puzzled] The bumps stuck out to the left, and the line was on the right. It looked like a B in a mirror.
-- S3769-2: Grandpa sat down beside him. [kindly] Draw the line first, he said, straight down, then go back to the top. Kofi drew the line and went back to the top dot.
-- S3769-3: Now a bump, said Grandpa, out to the right and back in to the line. Kofi swung out and came back, a small bump on top, then a bigger one below.
-- S3769-4: [pleased] There was his B, bumps on the right. D is one big bump, said Grandpa, P is one bump, and R is P with a leg. Kofi drew all four in a row.
-- S3769-5: Which side do the bumps go on, asked Grandpa. The right, said Kofi, the same side as my right hand.
-- S3769-6: The name tag got a new B, bumps out front. [proud] Kofi wore it to school, and nobody saw a mirror.
+- S3769-1: Bastian drew a B for his name tag, and it came out backward. [puzzled] The bumps stuck out to the left, and the line was on the right. It looked like a B in a mirror.
+- S3769-2: Grandpa sat down beside him. [kindly] Draw the line first, he said, straight down, then go back to the top. Bastian drew the line and went back to the top dot.
+- S3769-3: Now a bump, said Grandpa, out to the right and back in to the line. Bastian swung out and came back, a small bump on top, then a bigger one below.
+- S3769-4: [pleased] There was his B, bumps on the right. D is one big bump, said Grandpa, P is one bump, and R is P with a leg. Bastian drew all four in a row.
+- S3769-5: Which side do the bumps go on, asked Grandpa. The right, said Bastian, the same side as my right hand.
+- S3769-6: The name tag got a new B, bumps out front. [proud] Bastian wore it to school, and nobody saw a mirror.
 - S3769-7: [slowly, warmly] A line down first, then the bumps on the right. D has one big bump, P has one, B has two, and R is P with a leg.
 
 ### The snake letter (S3774, tracing-curve-capitals)
@@ -460,7 +460,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Small o and its cousins (S3779, tracing-small-circles)
 
 - S3779-1: Dario liked small o. It was just a circle, around to the left and back to the dot. The other small letters looked harder.
-- S3779-2: [marker squeaking] Watch this, said Miss Fox, and she drew a small o with a short line on its right. Now it is a, she said, and Dario blinked, because it was o with one line.
+- S3779-2: [marker squeaking] Watch this, said Miss Fox, and she drew a small o with a short line on its right. Now it is small a, she said, and Dario blinked, because it was o with one line.
 - S3779-3: She drew another o and gave it a tall line, up high. That is d, she said. Then an o with a line that went down past the bottom and curled left. That is g.
 - S3779-4: And q, said Miss Fox, is an o with a line past the bottom and a little flick. Four letters, and every one starts as small o.
 - S3779-5: Dario drew a row of circles. Then he added a short line, a tall line, a curl and a flick. The circles turned into a, d, g and q, one after another.
@@ -479,13 +479,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The last three (S3789, tracing-small-curls)
 
-- S3789-1: The letter wall had a card for every letter, big and small. Wren had traced most of them. Three small cards were still empty, s, j and y.
+- S3789-1: The letter wall had a card for every letter, big and small. Wren had traced most of them. Nine small cards were still empty. This week had three of them, s, j and y.
 - S3789-2: Small s was easy once she thought of big S. [slowly] Around to the left, around to the right, winding the way a snake does, only smaller.
 - S3789-3: Small j was small i with a tail. A line down past the bottom, curling to the left, then a dot on top. Wren drew the dot last and smiled.
-- S3789-4: Small y took two tries. A short slant down, then a long slant that crossed it and kept going below the line. [pleased] On the second try, the slants met in the right spot.
-- S3789-5: Miss Fox handed her three cards. Wren drew s, j and y, one on each, and pinned them at the end of the wall.
-- S3789-6: [proud] Every card was full. Twenty-six big letters and twenty-six small ones, all the way from A to z. Wren walked along the wall and read every one.
-- S3789-7: [slowly, warmly] With s, j and y, you can trace every letter, big and small. Start at the dot and follow the arrow.
+- S3789-4: Small y took two tries. A short slant down, then a long slant that came down to meet it and kept going below the line. [pleased] On the second try, the slants met in the right spot.
+- S3789-5: Miss Fox handed her three cards. Wren drew s, j and y, one on each, and pinned each one in its own place on the wall.
+- S3789-6: [proud] Now every big letter had its card, and twenty small letters did too. Six small cards were still to come. Wren walked along the wall and read every one.
+- S3789-7: [slowly, warmly] Now you can trace every big letter and twenty small ones. Start at the dot and follow the arrow.
 
 ### Red balls, blue balls (S95, red-and-blue)
 
@@ -1900,21 +1900,21 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### One at a time (S221, rules-and-helpers)
 
 - S221-1: [playground noise] At recess, all of the kids wanted the slide at once. [a bump and a cry] Bump, ouch! Diego went down on top of Rosa, and Rosa cried. [sad] Nobody had fun.
-- S221-2: [thoughtful] The slide was fine and the kids were fine, so something else was missing.
-- S221-3: [calm, clear] The teacher made a rule. Go one at a time, and wait at the top until the bottom is clear.
-- S221-4: Now the slide was fun again. [joyful, sliding] Whee! Diego went, then Rosa, then Kai, with no bumps and no tears.
-- S221-5: [a fire truck rumbling past] Then a fire truck came by, and the driver waved. A helper, with a job for the whole town.
-- S221-6: Rules keep us safe, and helpers do jobs for everyone. [happy] Rosa waved at the truck with both arms.
+- S221-2: [thoughtful] The slide was not broken, so what was missing?
+- S221-3: [calm, clear] The teacher made a rule. One at a time, she said, and wait on the ground until the slide is clear.
+- S221-4: Now the slide was fun again. [joyful, sliding] Whee! Diego went, and then Kai, with no bumps and no tears.
+- S221-5: [gently] Rosa's elbow still hurt, so the school nurse came out with a cold pack. Helping is my job, she said, and I do it for everyone.
+- S221-6: Rosa held the cold pack on her elbow. [happy] Then she got back in line, and she waited until the slide was clear.
 - S221-7: [slowly, warmly] Rules keep us safe. Helpers do jobs for everyone.
 
 ### Bread or the toy (S224, needs-and-wants)
 
-- S224-1: [coins jingling] Ana had money for one thing, and she held the coins tight. Bread, or the toy? [longing] She wanted the toy, and she really, really wanted it.
+- S224-1: [coins jingling] Mom had money for one more thing, and she let Ana hold the coins and choose. Bread, or the toy? [longing] She wanted the toy, and she really, really wanted it.
 - S224-2: [a tummy rumbling] But her tummy rumbled, loud. [gently] Her mom asked which one they needed.
 - S224-3: [thoughtful] Ana thought about it. We need to eat, but we only want to play, and a need comes first.
 - S224-4: [decided] So Ana picked the bread. The toy could wait, but her tummy could not.
 - S224-5: [content] At home she ate warm bread with butter, and her tummy stopped rumbling. That felt better than any toy.
-- S224-6: The next week, with new coins, she came back, and the toy was still on the shelf. [delighted] This time she could pick it.
+- S224-6: The next week Ana came back with coins of her own, and the toy was still on the shelf. [delighted] This time she could pick it.
 - S224-7: [slowly, warmly] Needs come first. Wants can wait.
 
 ### Up went the flag (S227, our-flag-and-holidays)
@@ -1923,9 +1923,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S227-2: [warmly] So the teacher brought a small one down to his desk. It was the same flag, just little.
 - S227-3: Sam counted the stripes, [slowly, counting] red, white, red, white, and got thirteen. Then he counted the stars, and that took a while. [proud] Fifty!
 - S227-4: [steady] Fifty stars for fifty states, and thirteen stripes for the thirteen colonies that became the first states. Red, white and blue.
-- S227-5: On holidays, the flag went up early, [festive] and on the Fourth of July everyone waved a little one.
+- S227-5: [festive] On the Fourth of July, our country's birthday, everyone waved a little flag.
 - S227-6: Sam drew the flag at home. [amused] He ran out of room for the stars at thirty, but he did his best.
-- S227-7: [slowly, warmly] Fifty stars, thirteen stripes, red, white and blue.
+- S227-7: [slowly, warmly] This is our flag, the flag of the United States. It has fifty stars and thirteen stripes.
 
 ### Off to work (S230, jobs-people-do)
 
@@ -1945,7 +1945,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S233-4: One vote each, and nine is more than seven, [cheers] so the dragon won. The dog would get next week.
 - S233-5: Nobody shouted, because everyone had counted, and even the dog voters nodded. [warmly] It was fair.
 - S233-6: [happy] The dragon book was good, and the next week the dog book was good too. Both of them got their turn.
-- S233-7: [slowly, warmly] One vote each. More votes wins.
+- S233-7: [slowly, warmly] Everyone gets one vote, so it is fair. The choice with more votes wins.
 
 ### Two flags, one pole (S236, our-two-flags)
 
@@ -1973,7 +1973,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S242-2: [puzzled] Where did a two even start? Lena had no idea, so she kept starting in the middle.
 - S242-3: Her teacher put a green dot near the top. [gently] Start here, she said, then curve round, and then go down.
 - S242-4: Lena put her finger on the dot. Round, down, along the bottom, and stop. [delighted] A two, every time!
-- S242-5: Then she put her finger on the dot of a three. Across the top, in to the middle, and around the bottom. [proudly] After that came a five, across, down and around its belly.
+- S242-5: Then she put her finger on the dot of a three. Around to the middle, and around again to the bottom. [proudly] After that came a five. Down, around its belly, and then a flat hat across the top.
 - S242-6: [warmly] Every number had its own dot, and once she knew where to start, the rest followed.
 - S242-7: [slowly, warmly] Start at the dot. Follow the arrow. That draws the number.
 
@@ -1989,13 +1989,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Cars in the garage (S248, joining-and-taking-away)
 
-- S248-1: Two cars sat in the toy garage, a red one and a green one. Then Ana rolled three more in. [toy cars rolling] Vroom.
-- S248-2: [puzzled] Was it more cars now, or fewer? Ana said more, but she could not tell how many, because the cars were all jumbled.
-- S248-3: So she counted, with one finger on each car. [slowly, counting] One, two, three, four, five. Joining had made five cars.
+- S248-1: Three cars sat in the toy garage, a red one, a green one and a blue one. Then Ana rolled two more in. [toy cars rolling] Vroom.
+- S248-2: [puzzled] Were there more cars now, or fewer? More, said Ana, but she could not tell how many, because the cars were all jumbled.
+- S248-3: Then Ana remembered that three cars had been there at the start. So she said three, and she counted on for the two new cars. [slowly, counting] Four, five! Joining had made five cars.
 - S248-4: [a toy car rolling away] Then one car drove away, out the door and across the rug.
 - S248-5: Taking away leaves fewer. Ana counted again, [slowly, counting] one, two, three, four, and there were four cars now.
-- S248-6: She rolled two more in, and joining made six. Then she drove three out, and taking away left three. [happy] The garage was busy all morning.
-- S248-7: [slowly, warmly] Joining makes more. Taking away leaves fewer. Count to find out how many.
+- S248-6: She rolled two more in, and joining made six. Then she drove three out, and taking away left three. [proud] Six minus three equals three, said Ana. [happy] The garage was busy all morning.
+- S248-7: [slowly, warmly] Joining makes more. Taking away leaves fewer. Say the bigger number, and then count on.
 
 ### Which is bigger? (S251, comparing-numbers)
 
@@ -2004,7 +2004,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S251-3: [blocks clacking] So they made pairs, one of Leo's blocks beside each of Max's. [surprised] Max ran out of blocks first, and two of Leo's had no partner.
 - S251-4: Then Leo counted up, [slowly, counting] one, two, three, four, and there was Max's pile. Five, six, and there was his.
 - S251-5: [thoughtful] Six comes later than four when you count, and later means bigger. So six is bigger than four.
-- S251-6: Max nodded. [happy] Then they put all the blocks together and counted ten. That was enough for a tower taller than both of them.
+- S251-6: Max nodded. [happy] Then they put all the blocks together and counted ten. That was enough for one very tall tower.
 - S251-7: [slowly, warmly] The number you say later when counting is the bigger one.
 
 ### Counting corners (S254, shapes)
@@ -2012,40 +2012,40 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S254-1: [curious] Rosa knew the clock was a circle and the window was a square. But why? They were both just shapes to her.
 - S254-2: Her dad asked her to find the corners. On the clock her finger went round, and round, [puzzled] and never found one.
 - S254-3: On the window her finger stopped at a corner, and then at another one. [slowly, counting] It stopped four times, so a square has four corners and four sides.
-- S254-4: [thoughtful] A square has four corners, and a circle has none. That is how you tell them apart.
-- S254-5: Rosa looked around the room. Her book had four corners, with two long sides and two short ones, so it was a rectangle. Her ball had none, [delighted] and her paper hat had three!
+- S254-4: [thoughtful] Four for a square, said Rosa. None for a circle! Then she looked at the sides of the window, and all four were the same length.
+- S254-5: Her book had four corners too. But it had two long sides and two short ones, so it was a rectangle and not a square. Her ball had no corners, [delighted] and the roof she drew on paper had three!
 - S254-6: [happy] Three corners and three sides make a triangle. Rosa found shapes all day long.
-- S254-7: [slowly, warmly] Count the sides and corners to tell shapes apart.
+- S254-7: [slowly, warmly] Count the sides and the corners. A triangle has three sides and three corners.
 
-### All the way around (S257, tracing-shapes)
+### A fence for the sheep (S257, tracing-shapes)
 
-- S257-1: Kai traced a square. [slowly, tracing] Across, down, back across, and then he stopped. [puzzled] His square had a gap, so it looked like a cup.
-- S257-2: [thoughtful] A square with a gap is not a square, but Kai did not know what was missing.
-- S257-3: [gently] Start at the dot, said his teacher. Across, down, back across, and up. Go all the way around, back to the dot.
-- S257-4: Kai tried it. Across, down, back across, and up! His finger came back to the dot, [delighted] and the gap was gone.
-- S257-5: [proud] A square has four sides. He traced it again, and again, with no gaps.
-- S257-6: [happy] Then he traced a triangle, three sides all the way around. After that came a circle, round and back to the dot.
-- S257-7: [slowly, warmly] Start at the dot and go all the way around.
+- S257-1: [playful] Kai cut out some paper sheep, and they needed a fence. So he made a dot with his crayon, and he drew one fast. [quickly, tracing] Across, down, back across, and done!
+- S257-2: He set his sheep inside. [playful] Then his cousin walked a paper wolf up to the fence, right through the open side and in among the sheep.
+- S257-3: [surprised] Hey! said Kai, and he looked hard at his fence. [puzzled] It has a gap, he said. I forgot the last side!
+- S257-4: His cousin walked the wolf back out, and Kai put his crayon where the line had stopped. [slowly, tracing] Up he went, all the way back to the dot where he had started. [proud] Now the fence was closed.
+- S257-5: [amused] The wolf walked around and around the square, and it could not find a way in.
+- S257-6: [happy] Then his cousin asked for a fence for the wolf, please, a triangle this time. [slowly, tracing] Kai went down the side, across the bottom, and back up to the dot.
+- S257-7: [slowly, warmly] Every shape ends back at the dot where it started. When the line comes all the way back, the shape is closed.
 
 ### Ten fingers each (S260, counting-by-tens)
 
 - S260-1: Mia wanted to count all the fingers in the room, so she started with one. [slowly, counting] One, two, three. [tired] By the third friend she was tired, and lost.
-- S260-2: There were too many fingers to count one by one. [warmly] Her teacher smiled and said that every friend has ten.
+- S260-2: There were too many fingers to count one by one. [warmly] Stand in a row, said her teacher, and hold up ten fingers each.
 - S260-3: Ten. Mia looked at one friend and saw ten fingers. She looked at the next friend, and that was ten more. [excited] Twenty!
 - S260-4: So she counted by tens, [rhythmic, counting] ten, twenty, thirty, forty, fifty, and every friend was one jump.
 - S260-5: [building excitement] Sixty, seventy, eighty, ninety, one hundred! Ten friends made one hundred fingers.
-- S260-6: It took a minute instead of the whole morning. [giggles] Then Mia counted the toes, ten each, and got one hundred again.
+- S260-6: It took a minute instead of the whole morning. [giggles] Then Mia counted them all once more, just because it was so fast.
 - S260-7: [slowly, warmly] Count by tens. Ten, twenty, thirty, all the way to one hundred.
 
 ### The stick and the rock (S263, longer-and-heavier)
 
-- S263-1: [a creek babbling] Omar found a stick and a rock by the creek. He wanted to know which one was bigger. The stick was longer, but the rock was fatter, so Omar could not decide.
-- S263-2: [thoughtful] Bigger, it turned out, was two different things.
-- S263-3: The stick was long. When he laid it down, it reached all the way across the creek. [slowly] Longer reaches farther.
-- S263-4: The rock was heavy. He tried to lift it, [straining] and he needed both hands and a big grunt. [slowly] Heavier is harder to lift.
-- S263-5: [thoughtful] The stick was easy to lift with one hand, but it was long. The rock was short, but it was heavy.
-- S263-6: [proud] So Omar sat on the rock and held the stick up like a flag. The longer one and the heavier one, and both of them his.
-- S263-7: [slowly, warmly] Longer reaches farther. Heavier is harder to lift.
+- S263-1: [a creek babbling] Omar and his grandpa sat by the creek, and Omar's leaf boat was stuck on a rock out in the water. Two sticks lay on the bank. [eager] Omar wanted the longer one, to push his boat free.
+- S263-2: One stick lay up on the grass, and one lay lower down, by the water. [confident] The low one reaches farther, said Omar, so it is longer.
+- S263-3: [gently] Is that a fair start? asked Grandpa. Omar looked at the other ends. The low stick started a big step ahead. [surprised] No fair! he said.
+- S263-4: So he slid it back until both sticks started at the same place. [slowly] Then he looked at where they ended, and the stick from the grass reached farther. [delighted] This one is longer! said Omar.
+- S263-5: [carefully] Grandpa held on to Omar, and Omar held on to the longer stick. Omar reached out over the water and gave the leaf boat one little push.
+- S263-6: [happy] Off it sailed! It went around the rock and away down the creek, [proud] and Omar waved the long stick over his head like a flag.
+- S263-7: [slowly, warmly] Start both things at the same place, and then look at where they end. Longer reaches farther.
 
 ### The sock pile (S266, sorting)
 
@@ -2054,8 +2054,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S266-3: [gently] Her mom said to sort first, putting the ones that are alike together, and to match after that.
 - S266-4: [brisk, cheerful] Red socks went here, blue socks went there, and white socks went in the middle. Alike with alike, in three piles.
 - S266-5: Then she counted each pile, [slowly, counting] six red, four blue and two white. Now matching was easy, red with red.
-- S266-6: Three red pairs, two blue pairs and one white pair made six rolled-up balls in a row. [triumphant] The mountain was gone.
-- S266-7: [slowly, warmly] Put things that are alike together. Then count each group.
+- S266-6: Three red pairs, two blue pairs and one white pair made six rolled-up balls, [triumphant] and the mountain was gone. Then Isla sorted the balls a new way, by size, with big socks for Mom and little socks for her. [delighted] The same socks made new groups!
+- S266-7: [slowly, warmly] Put things that are alike together, and count each group. A new rule makes new groups.
 
 ### Roll, stack, point (S269, solids)
 
@@ -2079,13 +2079,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Two buckets (S275, more-and-fewer-10)
 
-- S275-1: [waves on a beach] Kofi had two buckets of shells and wanted to know which one had more. One bucket was big, so it looked like more. His sister said no.
-- S275-2: [thoughtful] A bigger bucket does not mean more shells, so Kofi had to check.
-- S275-3: [shells clattering] He tipped the big bucket out, lined the shells up and counted them. [slowly] Eight shells.
-- S275-4: Then he tipped the small bucket out and made another row. [slowly] He counted six shells. Six was fewer.
-- S275-5: Eight is bigger than six, so the big bucket had more after all, [amused] but only by two.
-- S275-6: Then his sister found five more shells and put them in the small bucket. Now that one had eleven, [surprised, laughing] and that was more!
-- S275-7: [slowly, warmly] Count both. The bigger number has more.
+- S275-1: [waves on a beach] Kofi and his sister carried two buckets of shells up to Mom's blanket on the beach. My big bucket has more, said Kofi, because it is big. His sister said no.
+- S275-2: [gently] Do not guess, said Mom. Match them, one with one, and then you will know.
+- S275-3: [shells clattering] So they tipped out both buckets. Kofi laid his shells in a row on the blanket, and his sister set one of hers beside each of his.
+- S275-4: Kofi's row ran out first, and his sister still had shells with no partner. [happy] So my little bucket had more, she said.
+- S275-5: [curious] How many more? asked Mom. Kofi started to count his sister's whole row, and then he stopped. [thoughtful] I only have to count the ones left over, he said. [slowly, counting] One, two! You have two more.
+- S275-6: So Kofi and Mom walked down to the wet sand, and he found two more shells. He set them beside the two with no partner. Now every shell had a partner, and none were left over. [delighted] We are equal! said Kofi.
+- S275-7: [slowly, warmly] Match them, one with one, and count only the ones left over. The group with some left over has more.
 
 ### The song that holds them (S278, letter-names)
 
@@ -2095,7 +2095,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S278-4: [singing] H, I, J, K, and still going. L, M, N, O, P. The letters lined up like the bus seats.
 - S278-5: [singing, building] Q, R, S, then T, U, V, then W, X, Y and Z! He got all the way to the end, [clapping] and his sister clapped.
 - S278-6: The next day he sang it for the whole bus. Then he sang it backward, just to see, [laughing] and that was much harder.
-- S278-7: [slowly, warmly] Letters have names and an order. The song keeps them in line.
+- S278-7: [slowly, warmly] Letters have names and an order. The order never changes, so you can tell what comes next.
 
 ### Big G, small g (S281, big-and-small-letters)
 
@@ -2120,7 +2120,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### What starts with mmm (S287, beginning-sounds)
 
 - S287-1: [curious] Ana had to find something that started with mmm. She held up a cup, but cup had no mmm. She held up a hat, and hat had no mmm either.
-- S287-2: [a little discouraged] So she sat down on the floor. Nothing in her room started with mmm, not her bed, not her book and not her ball.
+- S287-2: [a little discouraged] So she sat down on the floor. Nothing in her room seemed to start with mmm, not her bed, not her book and not her ball.
 - S287-3: Then she saw her mitten on the dresser and said it slowly. [slowly, humming the m] Mmm-itten. Her lips closed, and they hummed.
 - S287-4: [delighted] Mmm! That was it. Mitten started with mmm, so she held it up high.
 - S287-5: What else? She looked out the window and saw the moon. [slowly, humming] Mmm-oon. Under the bed she found a toy mouse. [slowly, humming] Mmm-ouse.
@@ -2135,7 +2135,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S290-4: [warmly] That was what made them rhyme, the same ending sound. Rosa listened for it after that.
 - S290-5: [playful, rhythmic] Mom read on. The dog on a log, og and og! A frog on the log, og! [clapping] Rosa clapped every time.
 - S290-6: [delighted] Then she made up rhymes of her own. Cat, hat, bat, mat, sat, rat! [softly] She was still going when the light went out.
-- S290-7: [slowly, warmly] Rhyming words end with the same sound. Listen to the end of each word.
+- S290-7: [slowly, warmly] Words rhyme when their last parts sound the same, like cat and hat. Listen to the end of each word.
 
 ### The T on the window (S293, tracing-letters)
 
@@ -2147,23 +2147,23 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S293-6: By the time the fog cleared, the window was full of letters. [softly, a little wistful] Then the sun came out, and they all faded away.
 - S293-7: [slowly, warmly] Start at the dot. Follow the arrow. Lift your finger between lines.
 
-### The small a sits low (S296, tracing-small-letters)
+### The small c sits low (S296, tracing-small-letters)
 
-- S296-1: Lena traced a big A, and it stood tall. Then came the small a, and she made it tall too. [puzzled] It looked wrong.
-- S296-2: [playful] The small a did not want to be tall. It kept falling over, like a bent stick.
-- S296-3: [gently] Start at the dot, her teacher said. Go round, then down, and do not go up high. Stay low.
-- S296-4: Lena tried it, round and then down. The small a sat low on the line, like a curled-up cat, [pleased] and that was right.
-- S296-5: [slowly, tracing] Then she traced the small c, round and stop, low. After that, the small o, round and round, and low.
-- S296-6: [proud] Big letters stand tall. Most small letters sit low, and a few, like l and t, reach up tall. Lena traced a whole line of small letters, low ones and tall ones.
+- S296-1: Lena traced a big C, and it stood up tall. Then came small c, and she made it just as tall. Her teacher looked at the page and read it out loud. [matter-of-fact] Big C, big C, she said.
+- S296-2: [puzzled] But that one is small c, said Lena. She looked from one to the other. They went around the same way and stopped in the same place, and they were just the same size.
+- S296-3: [gently] A small c has the same shape, said her teacher, but it sits low. Start at the dot, down here, and stay low.
+- S296-4: Lena tried it, around and stop. This time small c sat low on the line, like a curled-up cat, [pleased] and nobody could call it big.
+- S296-5: [slowly, tracing] Small o sat low too, once around and closed. Then Lena made small l sit low as well, and it looked like small i with its dot gone.
+- S296-6: [proud] So small l had to reach up tall, and small t did too. Lena traced a whole line of small letters, the low ones and the tall ones.
 - S296-7: [slowly, warmly] Most small letters sit low, and a few reach up tall. Start at the dot.
 
-### The E, one line at a time (S299, tracing-more-letters)
+### The K, one line at a time (S299, tracing-more-letters)
 
-- S299-1: [chalk squeaking] Kai tried to draw an E without lifting his chalk, and he got a wiggly snake with teeth. [giggles] It did not look like an E.
-- S299-2: His teacher laughed, kindly. [warmly] An E is not one line, she said. It is four.
-- S299-3: [slowly, a steady rhythm] Down and lift, across the top and lift, across the middle and lift, and then across the bottom. That is four lines and three lifts.
-- S299-4: Kai tried it. [slowly] Down, lift, across, lift, across, lift, across. [proud] An E, clean and straight!
-- S299-5: [playful] Then he made a K, one line down and two slants that meet it in the middle. Three lines and two lifts. Then an X, two slants that cross.
+- S299-1: [chalk squeaking] Kai tried to draw a K, the first letter of his name, without lifting his chalk, and he got a wiggly snake with one leg. [giggles] It did not look like a K.
+- S299-2: His teacher laughed, kindly. [warmly] A K is not one line, she said. It is three.
+- S299-3: [slowly, a steady rhythm] Go down and lift, slant in to the middle and lift, and then slant out to the corner. That is three lines and two lifts.
+- S299-4: Kai tried it. [slowly] Down, lift, in, lift, and out to the corner. [proud] A K, clean and straight!
+- S299-5: [playful] Then he made an X, two slants that cross in the middle, with one lift. After that came a Y, two slants that meet and one line straight down.
 - S299-6: Lift, lift, lift, [chalk squeaking] and the chalk squeaked every time. Kai filled the whole board with letters made of lines.
 - S299-7: [slowly, warmly] One line at a time. Lift your finger between lines.
 
@@ -2191,11 +2191,11 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S308-1: Theo put his finger on the right side of the page and moved it to the left. The words came out backward. [puzzled] Dig can cat the, which made no sense at all.
 - S308-2: [frustrated] He tried starting in the middle, and that was even worse. He got half a line, and then nothing.
-- S308-3: [gently] [a finger tapping a page] Start on the left, said his teacher, and she tapped the corner. Go to the right, and at the end of the line, hop down.
+- S308-3: [gently] [a finger tapping a page] In English, we start on the left, said his teacher, and she tapped the top corner. Go to the right, and at the end of the line, go back to the left and hop down.
 - S308-4: Theo started on the left. [slowly, reading] The cat can dig! Now the words made sense, and at the end of the line he hopped down.
 - S308-5: [steady, like a journey] Back to the left, then right again, line after line. The page had a road on it, and he was on the road.
 - S308-6: [proud] He read the whole page, and then the next one. His finger knew the way now, even with his eyes closed.
-- S308-7: [slowly, warmly] Start on the left. Go right. Then go back to the left and down to the next line.
+- S308-7: [slowly, warmly] In English, start on the left. Go right. Then go back to the left and down to the next line.
 
 ### The card and the picture (S311, word-meanings)
 
@@ -2209,7 +2209,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Slants in the sand (S314, trace-slant-letters)
 
-- S314-1: [waves rolling in] Jamal had a stick and a patch of wet sand. He drew a line straight down and a line straight across. Every letter he knew was made of those two.
+- S314-1: [waves rolling in] Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. He drew a line straight down and a line straight across. Every letter he knew was made of those two.
 - S314-2: His sister asked for a V. Jamal tried straight down and then straight across, but that was not a V. [giggles] That was an L.
 - S314-3: [helpful] Slant, she said. Down a slant, then up a slant. Jamal tried it, and there was a point at the bottom. [delighted] A V!
 - S314-4: Then came an A, two slants down from one point and a line across the middle. [playful] It looked like a tent with a bar.
@@ -2271,8 +2271,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S332-1: Lena wrote a five, and it looked like an S. She wrote it again and got an S with a hat. [teasing] Her brother said it was a snake.
 - S332-2: [frustrated] A five has a place to start. Lena kept starting in the wrong spot, in the middle or at the bottom.
-- S332-3: Her teacher drew a dot at the top. [gently] Start here, she said. Across the top, then down, then around the belly.
-- S332-4: Lena tried it, [slowly, tracing] across, down and around the belly. [delighted] A five, and not a snake! A real five stood up straight on the page.
+- S332-3: Her teacher drew a dot at the top. [gently] Start here, she said. Down a little way, then around the belly. The hat goes on last.
+- S332-4: Lena tried it, [slowly, tracing] down, around the belly, and then the flat hat across the top. [delighted] It was a five and not a snake, and it stood up straight on the page!
 - S332-5: [thoughtful] Every number had its own dot. A two started at the top and curved. A seven started at the top and went across, then down.
 - S332-6: Lena wrote a row of fives and then a row of sevens, all from their dots. [proud] No snakes.
 - S332-7: [slowly, warmly] Every number starts at its dot. Follow the arrow.
@@ -3640,14 +3640,375 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4657-9: [cheerful] The music started, and everybody danced. [surprised] When it stopped, Itzel froze with one foot in the air, and she laughed. [warmly] The next day, hide-and-seek had its turn.
 - S4657-10: [slowly, warmly] One friend, one vote! The one with more votes wins, and the other one can have a turn another day.
 
+### A snake for Grandpa (S4662, paint-clay-and-crayons)
+
+- S4662-1: [warmly] Corbin wanted to make a snake that Grandpa could hold in his hand. [calmly] On the table sat wet paint, a crayon and a lump of clay.
+- S4662-2: [cheerful] First Corbin swished the paint with a big brush. [delighted] A long green snake spread out wide across his paper!
+- S4662-3: [calmly] He tried to pick it up right away. [gasps] Oh no! [surprised] The snake smeared, and his fingers came up green.
+- S4662-4: [in a low, kind voice, gently] Wet paint smears, said Grandpa, [calmly] and he wiped Corbin's fingers. So Corbin picked up the crayon.
+- S4662-5: [calmly] His crayon snake was a small, dry line. Corbin touched it with one finger, and it did not smear. [puzzled] But it would not come up off the paper!
+- S4662-6: [pause] [slowly] Corbin looked at the lump of clay. [calmly] He squeezed it, and it felt soft. [drawn out] So he rolled it in his hands, and he kept rolling until it grew long, long, long.
+- S4662-7: [cheerful] Then he picked his snake up with both hands, and he said, Hold out your hand, Grandpa!
+- S4662-8: [calmly] Grandpa held the clay snake, and it kept its shape. [in a low, kind voice, delighted] I can hold this one! he said.
+- S4662-9: [slowly, warmly] Paint spreads out wide, clay keeps the shape we press, and a crayon makes a dry line. We pick the one that does what we want!
+
+### Hold still, leaves! (S4667, art-from-many-things)
+
+- S4667-1: [warmly] Ewan had some big leaves and a sheet of paper. [calmly] He laid the leaves down, with no glue, and they made a fish.
+- S4667-2: [in a bright, quick voice, excited] Mom has to see this! said Ewan. [calmly] He picked up his paper to carry it to her in the kitchen.
+- S4667-3: [surprised] Every leaf slid down, and the fish was gone.
+- S4667-4: [gently] Ewan frowned at the leaves on the floor. [calmly] Then he laid them on the paper again. [slowly] This time he moved one leaf up, and he moved one leaf out to the side.
+- S4667-5: [in a bright, quick voice, delighted] Look, Dad, now it is a bird! he said. I like the bird better than the fish. [in a bright, quick voice, worried] But how can I carry it to Mom?
+- S4667-6: [pause] [calmly] Dad waited. Ewan looked at the loose leaves, and then he looked up at the shelf. [in a bright, quick voice, sure of himself] Glue will hold them! he said.
+- S4667-7: [calmly] So Dad handed him the glue, and Ewan glued each leaf down. [slowly] They waited and waited for the glue to dry.
+- S4667-8: [cheerful] At last Ewan held his picture up high, and not one leaf slid down. [warmly] He carried his bird all the way to the kitchen.
+- S4667-9: [slowly, warmly] What we glue down stays. What we lay down with no glue can move and change.
+
+### Guess my picture (S4672, my-picture-tells)
+
+- S4672-1: [warmly] Isolde pushed her red crayon round and round and round on her paper. [calmly] Then she held her picture up for Papa and her big brother.
+- S4672-2: [in a loud, cheerful voice, curious] Is it a ball? asked her brother. [calmly] Isolde shook her head from side to side, and she grinned.
+- S4672-3: [in a deep, slow voice, playful] Is it a plate of noodles? asked Papa. [in a small, bright voice, giggling] No, no, no! said Isolde, [calmly] and she laughed.
+- S4672-4: [calmly] Her brother guessed the sun, and Papa guessed a nest for a bird. [playful] It was not the sun, and it was not a nest.
+- S4672-5: [calmly] Papa rubbed his chin. [in a deep, slow voice, puzzled] We are all out of guesses, he said.
+- S4672-6: [pause] [in a small, bright voice, sure of herself] Then ask me! said Isolde. I made it, so I can tell you what it is.
+- S4672-7: [curious] What is it? they both asked.
+- S4672-8: [in a small, bright voice, joyful] It is me! said Isolde. I spun around and around in the yard today, so my line goes round and round.
+- S4672-9: [warmly] Papa looked again, and now he could see her spinning. [cheerful] Her brother spun around on the rug until he sat down, laughing.
+- S4672-10: [slowly, warmly] I made my picture, so I tell you what it is!
+
+### Two moons (S4677, make-it-and-tell-it)
+
+- S4677-1: [warmly] Marguerite pressed soft clay with her hands until it was round and flat. [calmly] Beside her, her cousin swished a brush of wet paint across his blue paper.
+- S4677-2: [curious] What did you make? asked Marguerite, and her cousin said that it was the moon.
+- S4677-3: [calmly] Marguerite frowned. [in a high, firm voice, upset] That is not the moon, she said, because I made the moon, and mine is clay!
+- S4677-4: [calmly] Grandma came to look, and she did not pick one. She asked, [in a soft, warm voice, gently] How did you make it, Marguerite?
+- S4677-5: [in a high, firm voice, proud] I pressed soft clay with my hands, and I made it round and flat, said Marguerite. [in a soft, warm voice, curious] And why did you choose the moon? asked Grandma. [in a high, firm voice, thoughtful] I saw it from my bed last night, said Marguerite.
+- S4677-6: [calmly] Then her cousin had his turn. [in a quiet, steady voice, proud] I used a brush and wet paint, he said. I chose the moon because it shines at night.
+- S4677-7: [pause] [slowly] Marguerite looked at his round, white moon for a long time. Then she looked at her own.
+- S4677-8: [in a high, firm voice, amazed] We had the same idea, she said, and we made it two ways! [in a high, firm voice, cheerful] Both ways are right.
+- S4677-9: [slowly, warmly] Think of an idea, make it, and then tell what it is, how you made it and why you chose it.
+
+### One quick look (S4682, look-at-our-art)
+
+- S4682-1: [warmly] A new picture was up on the wall at school. [calmly] Lorcan's friend had painted it, and she wanted him to see it.
+- S4682-2: [calmly] Lorcan took one quick look. [in a quick, bouncy voice, cheerful] I see a big red barn! he said, [calmly] and he turned to go.
+- S4682-3: [gently] His friend's smile went away. [in a small, soft voice, sadly] You missed something, she said.
+- S4682-4: [pause] [calmly] So Lorcan came back, and this time he looked slowly. [slowly] His eyes started at the barn, and they went slowly, slowly, to the other side.
+- S4682-5: [surprised] Way over there sat a little yellow duck! [in a quick, bouncy voice, delighted] I see your duck! said Lorcan, [calmly] and he reached out to pat it.
+- S4682-6: [slowly] Then his finger stopped, a little way off. [calmly] The paint looked shiny and wet. [in a quick, bouncy voice, gently] I will point, he said, so I do not smudge your duck.
+- S4682-7: [warmly] His friend smiled a great big smile. [in a small, soft voice, proud] That is Puddle, she said, and he is my very own duck.
+- S4682-8: [in a quick, bouncy voice, cheerful] Hello, Puddle, said Lorcan. [calmly] The duck covered some of a round blue puddle. [in a quick, bouncy voice, surprised] You are on top, he said, so she painted you last! [calmly] Their teacher came to look slowly, too.
+- S4682-9: [slowly, warmly] Look slowly, point near the art, and say what you see. Our friends like it when we look at their art!
+
+### You saw my dots! (S4687, ask-about-the-art)
+
+- S4687-1: [warmly] Setsuko's friend held up his new painting. [calmly] It was a big blue fish, and it had little green dots all along its back.
+- S4687-2: [in a clear, light voice, cheerful] I like it, said Setsuko. [gently] Her friend gave a small shrug, and he said that everybody says that.
+- S4687-3: [slowly] So Setsuko looked again, without hurrying.
+- S4687-4: [in a clear, light voice, warmly] I like the little green dots on its back, she said. [calmly] Her friend's whole face lit up, and he said, [in a soft, husky voice, delighted] You saw my dots!
+- S4687-5: [pause] [calmly] Setsuko leaned closer. [amazed] Each dot was so round! [slowly] She looked and looked, but looking could not tell her how he had done it.
+- S4687-6: [curious] So she asked him, How did you make the dots?
+- S4687-7: [in a soft, husky voice, proud] With my finger! he said. I dipped it in the green paint, and I pressed it down, one dot at a time.
+- S4687-8: [calmly] Their teacher set out fresh paper and the green paint. [cheerful] Setsuko dipped one finger, and she pressed a round dot of her own.
+- S4687-9: [slowly, warmly] First we look, and we name a thing we like. Then we ask the artist, because looking cannot show us everything!
+
+### The cushion train (S4692, tools-that-help-us-learn)
+
+- S4692-1: [warmly] Mateus lined up every cushion in the house, and he made a long, long train. [calmly] Then Mom said that the cushions had to go back before supper.
+- S4692-2: [in a small, husky voice, worried] But Grandma has not seen my train! said Mateus. [calmly] Grandma lived far away.
+- S4692-3: [in a calm, warm voice, kindly] What job do you need done? asked Mom. [calmly] Mateus thought hard about it. [in a small, husky voice, thoughtful] I need to keep how my train looks, he said.
+- S4692-4: [calmly] He picked up his ruler first. [in a small, husky voice, thoughtful] A ruler shows how long a thing is, he said, but Grandma cannot see cushions on a ruler.
+- S4692-5: [calmly] Next he tried his crayon, and he drew the train. It was a good drawing. [sighs] But it had no room for all the cushions, and Mateus sighed.
+- S4692-6: [pause] [calmly] Then he pointed up at the shelf. [in a small, husky voice, excited] The camera takes a photo! he said. It has a screen, Mom, so I need you.
+- S4692-7: [warmly] Mom sat right beside him, and they held the camera together. [a camera clicking] Click! [delighted] There was the whole train, every cushion of it.
+- S4692-8: [calmly] After supper, Mom and Mateus used the tablet together to talk with Grandma. [cheerful] He held up the camera with the photo on it, and Grandma said, [in a bright, crackly voice, joyful] All aboard!
+- S4692-9: [slowly, warmly] Think of the job, and then pick the tool!
+
+### The sleepy shaker (S4697, sing-and-shake)
+
+- S4697-1: [warmly] Nilufar set her red shaker on the rug, and she sat down in front of it with Grandpa.
+- S4697-2: [in a small, bright voice, eager] Make some music, shaker! she said. [calmly] But the shaker just lay there, and it did not make one sound.
+- S4697-3: [in a small, bright voice, puzzled] Maybe it is asleep, said Nilufar. [calmly] So she waited, and Grandpa waited too, and he did not say a word.
+- S4697-4: [pause] [calmly] At last Nilufar picked the shaker up to peek at it. [surprised] Rattle, rattle! [calmly] She held it still, and the sound stopped.
+- S4697-5: [in a small, bright voice, excited] It was me! she cried. It makes music when I shake it! [calmly] So she shook it up high and down low, rattle, rattle, rattle.
+- S4697-6: [calmly] Grandpa turned a big empty box upside down, and Nilufar tapped it with both hands, boom, boom! [cheerful] She opened her mouth wide and sang, la, la, la!
+- S4697-7: [calmly] Then Grandpa held one hand up, and that meant stop. [slowly] Nilufar held very still. [quietly] The room was so quiet that she could hear the clock tick.
+- S4697-8: [in a soft, gravelly voice, gently] Is the music asleep now? asked Grandpa. [in a small, bright voice, sure of herself] No, said Nilufar, it is waiting for me! [calmly] And she shook her shaker again.
+- S4697-9: [slowly, warmly] We shake, we tap and we sing, and that makes the music! When we hold still, the music stops.
+
+### The music paper (S4702, copy-the-beat)
+
+- S4702-1: [cheerful] Mom clapped two times, waited, and then tapped the drum. [calmly] Waleed copied her. Clap, clap, wait, tap.
+- S4702-2: [in a quick, bright voice, proud] That one is our best! said Waleed. I want to play it for Dad!
+- S4702-3: [worried] But Dad would not be home until supper, so how could Waleed keep it that long?
+- S4702-4: [calmly] He got a crayon, and he drew a hand, another hand and a drum in a row.
+- S4702-5: [calmly] He put his finger on the left, and he read his row. Clap, clap, tap. [in a quick, bright voice, puzzled] That is not it, he said, because I left out the wait!
+- S4702-6: [pause] [curious] But how do you draw no sound at all? [slowly] Waleed looked at his two open hands. [calmly] So he drew a new row, with two open hands before the drum.
+- S4702-7: [warmly] At supper Dad came in, and Waleed read his row. [cheerful] Clap, clap, wait, tap! [in a quick, bright voice, eager] Now you copy me, he said.
+- S4702-8: [in a deep, jolly voice, cheerful] Clap, clap, tap! went Dad, [calmly] and Waleed giggled. [in a quick, bright voice, delighted] You forgot the wait, Dad! It is quiet, but it has a place, too.
+- S4702-9: [calmly] So Dad tried again. [in a deep, jolly voice, careful] Clap, clap, wait, tap! [in a quick, bright voice, happy] Now it is the same, said Waleed.
+- S4702-10: [slowly, warmly] Each picture is one sound, or one wait. A copy has them all in the same order, and it keeps the wait, too!
+
+### Quick feet, slow drum (S4707, move-to-the-music)
+
+- S4707-1: [warmly] Grandma had a little drum, and Torsten had quick feet. [in a warm, crinkly voice, cheerful] Let's play match the music, said Grandma.
+- S4707-2: [slowly] She tapped her drum slowly. Boom. Boom. [calmly] But Torsten stamped his feet as fast as they could go.
+- S4707-3: [in a warm, crinkly voice, gently] Was my drum fast? asked Grandma. [pause] [calmly] Torsten stopped. He did not know, because his feet had been too busy for his ears.
+- S4707-4: [in a quick, eager voice, thoughtful] This time I will listen first, he said. [calmly] So he stood still, and Grandma tapped her drum again. [slowly] Boom. Boom.
+- S4707-5: [in a quick, eager voice, sure of himself] It is slow! said Torsten. [calmly] He lifted one foot slowly and put it down, and then he lifted the other. Step. Step.
+- S4707-6: [calmly] Next the drum went fast. [excited] Boom, boom, boom, boom! Torsten's feet went fast too, step, step, step, step.
+- S4707-7: [surprised] All at once the drum stopped, and so did Torsten. [quietly] He stood as still as a statue, with both arms out.
+- S4707-8: [in a quick, eager voice, excited] My turn to play! he said. [calmly] He tapped the drum fast, and Grandma waved her arms fast from her chair. Then he stopped, and she froze with her arms up high.
+- S4707-9: [slowly, warmly] Listen first! Move fast with fast music and slowly with slow music, and stand still when the music stops.
+
+### Jump with your feet! (S4712, how-the-music-moves)
+
+- S4712-1: [cheerful] Dad played a bouncy tune on his guitar, and Rashida jumped up and down on both feet. [in a clear, sure voice, delighted] This is the way to dance! said Rashida.
+- S4712-2: [calmly] Her little brother did not jump. [curious] He sat on the rug, and his two hands hopped up and down in the air.
+- S4712-3: [in a clear, sure voice, cross] That is not how you do it, said Rashida, because you have to jump with your feet!
+- S4712-4: [calmly] Her brother kept on, and so did Dad. Rashida frowned at those two little hands. [pause] [slowly] Up, down, up, down.
+- S4712-5: [in a clear, sure voice, surprised] The music hops up and down, she said slowly, and so do your hands. You are doing it too!
+- S4712-6: [calmly] Then Dad played a smooth tune that slid along with no stops. [gently] Rashida slid her feet over the floor, and her brother swooped one arm like a bird.
+- S4712-7: [quietly] This time Rashida said nothing at all. [calmly] She swooped one arm too, just to see how it felt.
+- S4712-8: [softly] Last came a sleepy tune, slow and soft. [calmly] Rashida laid her cheek on her hands, and when she peeked, so had her brother. [in a clear, sure voice, delighted] Now we did it the same way! she said.
+- S4712-9: [slowly, warmly] There is no one right way to dance. Listen for the clues, and then move in your own way!
+
+### The rocket basket (S4717, lets-pretend)
+
+- S4717-1: [calmly] Takoda sat in the big laundry basket on the floor. [excited] Whoosh! In his game, the basket was a rocket, and he was flying to the moon.
+- S4717-2: [calmly] Mom came in with an armful of socks. [in a calm, kind voice, friendly] I need my basket, please, she said.
+- S4717-3: [in a bright, bold voice, sure of himself] It is not a basket, said Takoda. It is a rocket!
+- S4717-4: [calmly] Mom looked at it for a long time. [in a calm, kind voice, curious] Is it a rocket, or is it a basket? she asked.
+- S4717-5: [pause] [calmly] Takoda patted the side. [slowly] It felt bumpy, just the way a basket feels, and he thought about that.
+- S4717-6: [in a bright, bold voice, thoughtful] It is really a basket, he said at last. In my game, it is a rocket. [in a bright, bold voice, delighted] It is both!
+- S4717-7: [in a calm, kind voice, playful] Then may I have it when the rocket lands? asked Mom. [calmly] Takoda brought his rocket down, down, down, bump! He climbed out.
+- S4717-8: [in a bright, bold voice, proud] Now it is just a basket, he said, and it was a basket the whole time. [calmly] Mom dropped the socks in.
+- S4717-9: [calmly] Then Takoda picked up one sock, and he held it to his ear. [in a bright, bold voice, playful] Ring, ring! It is really a sock, he told Mom, [calmly] and she laughed.
+- S4717-10: [slowly, warmly] In our game a basket can be a rocket, and it is still really a basket. That is how we pretend!
+
+### Guess my story (S4722, act-out-our-story)
+
+- S4722-1: [in a light, lively voice, excited] Guess my story! said Ludmila, [calmly] and she hopped across the rug. Her aunt watched from the sofa.
+- S4722-2: [in a low, merry voice, curious] Are you a rabbit? asked her aunt. Are you a frog? [in a light, lively voice, amused] No and no, said Ludmila, [calmly] and she stopped hopping.
+- S4722-3: [pause] [in a light, lively voice, puzzled] I do not know who I am, she said. My story needs a who! [calmly] She thought hard, and picked a bear.
+- S4722-4: [slowly] So Ludmila walked like a bear, slow and heavy. [in a low, merry voice, delighted] You are a bear! said her aunt. But where is this bear?
+- S4722-5: [in a light, lively voice, surprised] Oh, said Ludmila, my story needs a where, too. And something has to happen! [calmly] She made up the rest in her head.
+- S4722-6: [calmly] The bear stepped into something and sat down, and she scrubbed her arms. [surprised] All at once her hands flew open, and her eyes and her mouth went wide.
+- S4722-7: [sadly] She looked all around her, and then her head hung down.
+- S4722-8: [in a low, merry voice, excited] I know! said her aunt. A bear was in the bathtub, and her soap slipped away. She was surprised, and then she was sad!
+- S4722-9: [calmly] Ludmila clapped. [in a light, lively voice, delighted] You got my whole story, and the bear did not say one word!
+- S4722-10: [slowly, warmly] Who is it about? Where is it? What happens? When you have all three, you have a story to act out!
+
+### What does a robin eat? (S4727, look-it-up-together)
+
+- S4727-1: [calmly] Zoltan was drawing the robin he had seen in the yard that morning. [warmly] Now he wanted to draw its supper.
+- S4727-2: [curious] But what does a robin eat? [calmly] He looked out the window, and the robin was gone. He could not find out by looking.
+- S4727-3: [calmly] So he asked Dad, [in a small, curious voice, hopeful] does a robin eat pizza? [calmly] Dad smiled. [in a warm, easy voice, friendly] I am not sure what a robin eats, he said. Let's look it up!
+- S4727-4: [calmly] Dad got his tablet, and Zoltan sat right beside him. Together they found a page with a robin on it.
+- S4727-5: [pause] [calmly] The robin sat on a nest with eggs in it. Zoltan shook his head. [in a small, curious voice, thoughtful] That page tells where it keeps its eggs, he said, and that is not my question.
+- S4727-6: [calmly] So they looked for another page. [excited] There was the robin again, with a long worm in its beak!
+- S4727-7: [calmly] Zoltan pointed, and Dad read the words out loud. [in a warm, easy voice, clear] A robin eats worms.
+- S4727-8: [in a small, curious voice, delighted] Worms! said Zoltan. [calmly] He drew a long, wiggly worm beside his robin, and then he looked up. [in a small, curious voice, curious] Dad, where do worms sleep?
+- S4727-9: [slowly, warmly] Ask a grown-up, find the page together, and listen while they read. That is how we look it up!
+
+### Over the green snake (S4732, run-jump-climb)
+
+- S4732-1: [warmly] The garden hose lay across the grass like a long green snake. [calmly] Nando wanted to jump right over it, with both feet.
+- S4732-2: [calmly] He stood as straight as a stick, and he jumped. [a heavy thump] Thump! [surprised] His feet hit the ground hard, and the bump went right up to his teeth.
+- S4732-3: [calmly] Nando jumped back over with his legs straight again. Thump! [gently] That landing was hard too, and he rubbed his knees.
+- S4732-4: [calmly] His aunt sat close by on the back step. [in a low, easy voice, kindly] That was a big thump, she said. What could you try?
+- S4732-5: [pause] [slowly] Nando looked down at his legs, which had been as stiff as two sticks. [in a big, bouncy voice, curious] What if they were bendy? he said.
+- S4732-6: [calmly] So he bent his knees, way down low, to get ready. [cheerful] Then he jumped, and both feet went up in the air!
+- S4732-7: [calmly] He landed on both feet, and this time he bent his knees again. [delighted] No thump at all, and his landing was soft!
+- S4732-8: [in a big, bouncy voice, joyful] Bendy knees! shouted Nando. I bend them before I jump, and I bend them again when I land!
+- S4732-9: [warmly] His aunt clapped, and Nando jumped over the green snake again.
+- S4732-10: [slowly, warmly] Bend your knees to jump, and bend your knees again to land. Bent knees make a soft landing.
+
+### The tall, tall robot (S4737, balance-and-hop)
+
+- S4737-1: [warmly] Gwendolyn and Mom were building a robot out of boxes. [calmly] For its body, Gwendolyn stood a long, thin box up on its end.
+- S4737-2: [surprised] Over it went! [calmly] She stood it up again, but one little bump of the table tipped it over.
+- S4737-3: [in a clear, careful voice, thoughtful] Maybe I let go too fast, she said. [slowly] This time she took her hands away slowly, slowly, [calmly] and it fell anyway.
+- S4737-4: [calmly] Gwendolyn stood up to stretch, and she lifted one foot off the floor. [surprised] She wobbled! [calmly] Her foot came down fast, far out to the side.
+- S4737-5: [pause] [slowly] Now she did not wobble at all. She looked down at her two feet, wide apart on the rug.
+- S4737-6: [in a clear, careful voice, excited] Mom, look! she said. When my feet are wide apart, I do not tip. [in a clear, careful voice, delighted] My robot needs wide feet too!
+- S4737-7: [calmly] So she found a wide, flat box, and Mom helped her tape the robot on top of it. [curious] Then she gave her robot a little push.
+- S4737-8: [cheerful] It did not tip over. [warmly] She pushed it once more, just to be sure, and the robot stood tall.
+- S4737-9: [slowly, warmly] What touches the ground is called the base. A wide base is harder to tip over.
+
+### Grandma's special hello (S4742, move-in-order)
+
+- S4742-1: [warmly] Grandma had a special hello, and today she showed it to Pilar. [calmly] It had two moves, one after the other.
+- S4742-2: [calmly] Grandma held her arms out wide, and then she gave herself a big hug. [in a bright, crackly voice, cheerful] Hello, Pilar! she said.
+- S4742-3: [in a bright, crackly voice, cheerful] Now we do it together, said Grandma. [calmly] So Pilar gave herself a big hug, and then she held her arms out wide.
+- S4742-4: [playful] But Grandma was hugging while Pilar's arms were wide, and they both began to laugh. [in a small, sunny voice, puzzled] It was not the same, said Pilar. Why? I did both moves!
+- S4742-5: [pause] [calmly] Grandma did not say what was wrong. [slowly] She did her hello again, and this time Pilar stood still and watched until the very end.
+- S4742-6: [in a small, sunny voice, delighted] Wide, and then hug! said Pilar. I did the hug first!
+- S4742-7: [calmly] So she held her arms out wide, and then she gave herself a big hug. [cheerful] Now the two of them moved together, wide and then hug.
+- S4742-8: [warmly] That evening Dad came home from work. [in a small, sunny voice, cheerful] Watch first, Dad! said Pilar, [calmly] and she showed him the special hello.
+- S4742-9: [slowly, warmly] First watch, and then do! We do the same moves in the same order.
+
+### The star stamp (S4747, one-move-then-the-next)
+
+- S4747-1: [warmly] Florian had a new star stamp, a red ink pad and some white paper. [calmly] He wanted a big red star for the door of his room.
+- S4747-2: [calmly] He pressed the stamp hard on the paper, and he lifted it up. [surprised] No star! The paper was as white as before.
+- S4747-3: [calmly] Florian pressed harder, with both hands. [puzzled] He lifted the stamp, and there was still no star.
+- S4747-4: [calmly] Mom looked over from the sofa. [in a soft, steady voice, curious] What does the paper tell you? she asked.
+- S4747-5: [pause] [slowly] Florian looked at the white paper, and then he turned the stamp over. [surprised] It was dry! [in a light, eager voice, thoughtful] The ink comes first, he said, and I missed that move!
+- S4747-6: [calmly] So he pressed the stamp on the ink pad, and he pressed it on the paper. [gently] But his hand slid when he lifted it, and he got a long red smear.
+- S4747-7: [in a light, eager voice, thoughtful] The smear tells me too, said Florian. I have to lift it straight up, and I have to go slowly.
+- S4747-8: [calmly] He took a clean sheet. [slowly] Ink, press, and lift slowly. [delighted] This time, a bright red star sat right in the middle!
+- S4747-9: [warmly] Florian and Mom taped the star to his door.
+- S4747-10: [slowly, warmly] One move gets the next one ready, so we do the moves in order.
+
+### Rumble, rumble (S4752, food-that-helps-me-grow)
+
+- S4752-1: [gently] Jacinta pushed her puzzle away. [calmly] Nothing was fun today, not the puzzle, not the blocks and not even her bear.
+- S4752-2: [a low tummy rumble] Rumble, rumble. [curious] What was that? [calmly] Jacinta looked out the window for a big truck, but the street was empty.
+- S4752-3: [playful] Rumble, rumble! [calmly] She put both hands on her tummy, and she felt it rumble under them.
+- S4752-4: [pause] [in a small, husky voice, surprised] Dad, it is my tummy! she said. It feels empty, and it is telling me something. [in a small, husky voice, sure of herself] I am hungry!
+- S4752-5: [calmly] So Dad scrambled an egg and warmed some bread, and Jacinta ate it all up. [warmly] Her tummy grew quiet, and the puzzle was fun again.
+- S4752-6: [calmly] After a long while, her legs began to feel wiggly. [playful] They kicked under the table, and they would not hold still.
+- S4752-7: [calmly] Jacinta laughed. [in a small, husky voice, delighted] Now my legs are telling me something, she said. They say, let's move!
+- S4752-8: [cheerful] Dad put on some music, and the two of them danced all around the kitchen.
+- S4752-9: [calmly] Soon Jacinta stopped to catch her breath. [in a small, husky voice, thoughtful] My mouth feels dry, she said. Water, please, Dad!
+- S4752-10: [slowly, warmly] Listen to your body, because it tells you what it needs!
+
+### Lazaro's lunch box (S4757, good-food-and-moving)
+
+- S4757-1: [warmly] Lazaro was packing his own lunch for the park. [calmly] He put in some bread and a tub of rice, and he shut the lid.
+- S4757-2: [calmly] Grandma peeked inside. [in a warm, creaky voice, kindly] That looks tasty, she said. What big jobs will your lunch do?
+- S4757-3: [in a quick, proud voice, sure of himself] Bread gives me energy to run, said Lazaro, and rice gives me energy too. [pause] [calmly] He stopped. [in a quick, proud voice, surprised] That is one big job, not two! he said.
+- S4757-4: [calmly] He looked down at the scrape on his knee. [in a quick, proud voice, thoughtful] My lunch has nothing to help my scrape heal, he said.
+- S4757-5: [calmly] So he made room for an orange, and Grandma cut it into small pieces for him. Next came an egg for strong muscles and yogurt for strong bones.
+- S4757-6: [in a quick, proud voice, delighted] Now my lunch does four big jobs! said Lazaro.
+- S4757-7: [warmly] At the park they ate their lunch. [cheerful] Then Lazaro kicked his ball across the grass, and he ran after it again and again.
+- S4757-8: [calmly] He stopped and put a hand on his chest. Thump, thump, thump! [in a quick, proud voice, amazed] Grandma, my heart is beating so fast! he said.
+- S4757-9: [in a warm, creaky voice, gently] That helps it get strong, said Grandma. [calmly] She handed him his water.
+- S4757-10: [slowly, warmly] Different foods do different jobs, so we eat many kinds. A heart is a muscle, and moving helps it get strong.
+
+### They look clean (S4762, clean-and-healthy)
+
+- S4762-1: [a big sneeze] Ah-choo! [calmly] Rasmus sneezed a great big sneeze into a tissue, and then he blew his nose.
+- S4762-2: [calmly] He dropped the used tissue in the trash. [cheerful] Now he was ready to help Mom set out the spoons for lunch.
+- S4762-3: [in a gentle, bright voice, curious] Did you wash your hands? asked Mom. [calmly] Rasmus held them up and turned them over, front and back.
+- S4762-4: [in a small, sure voice, proud] They look clean, he said. I cannot see one spot on them!
+- S4762-5: [calmly] Mom smiled. [in a gentle, bright voice, kindly] Germs are too small to see, she said. Where was your sneeze just now?
+- S4762-6: [pause] [slowly] Rasmus thought about it. The sneeze had gone into the tissue, and the tissue had been in his hand.
+- S4762-7: [in a small, sure voice, surprised] Oh! he said. The germs could ride from the tissue to my hands!
+- S4762-8: [calmly] So he rubbed his hands with soap and water, rub, rub, rub, and he dried them. They looked just the same as before.
+- S4762-9: [in a small, sure voice, proud] But now they are clean for real, said Rasmus. [warmly] He set out the spoons, one for Mom and one for him.
+- S4762-10: [slowly, warmly] Germs are too small to see. So we do every step, even when our hands look clean.
+
+### The sun with a tail (S4767, strong-little-hands)
+
+- S4767-1: [warmly] Ulrika was coloring a big yellow sun for Grandpa, who sat reading beside her. [calmly] Every time she pushed her crayon, the paper slid away across the table.
+- S4767-2: [calmly] She pulled it back, and she colored harder. [gently] Away it slid again, and her sun got a long yellow tail.
+- S4767-3: [in a high, firm voice, frustrated] Stay there, paper! said Ulrika. [calmly] But the paper did not listen.
+- S4767-4: [pause] [slowly] Then Ulrika saw her other hand, which was lying in her lap. [curious] It was not doing one thing!
+- S4767-5: [in a high, firm voice, playful] You can help! she told it. [calmly] She put that hand flat on the paper, and she colored with her crayon.
+- S4767-6: [calmly] The paper stayed right where it was. [delighted] One hand worked, and the other hand held!
+- S4767-7: [calmly] Next she wanted the blue paint, but its big lid was on tight. [surprised] She twisted it, and the whole jar turned round with the lid.
+- S4767-8: [in a high, firm voice, sure of herself] I know this one, Grandpa! said Ulrika. [calmly] She held the jar still with one hand, and she twisted with the other. [a soft pop] Pop! [cheerful] Off came the lid.
+- S4767-9: [slowly, warmly] One hand works, and the other hand holds. Two hands do two different jobs!
+
+### Before Grandma says it (S4772, healthy-every-day)
+
+- S4772-1: [warmly] Hamza had a plan for today. [calmly] He would wash his hands and brush his teeth before Grandma could remind him, even one time.
+- S4772-2: [cheerful] After breakfast he ran off to play. [in a soft, singing voice, kindly] Teeth, Hamza! called Grandma, [calmly] and he saw that he had forgotten already.
+- S4772-3: [pause] [calmly] While he brushed, Hamza thought hard. [curious] How did Grandma always know when?
+- S4772-4: [in a quick, quiet voice, thoughtful] Maybe she thinks about what just happened, he said to himself, and about what comes next. [in a quick, quiet voice, eager] I can do that too!
+- S4772-5: [calmly] Later, Hamza petted Grandma's dog. [in a quick, quiet voice, whispering] What did I just do? he whispered. I petted a dog, so I wash my hands!
+- S4772-6: [playful] Grandma opened her mouth to remind him, but he was already at the sink with the soap.
+- S4772-7: [calmly] At lunchtime he stopped beside the table. [in a quick, quiet voice, thoughtful] What comes next? he asked himself. [in a quick, quiet voice, sure of himself] A sandwich comes next, so I wash first!
+- S4772-8: [warmly] That night Hamza put on his pajamas, and he marched off to find his toothbrush. [proud] Grandma had not reminded him one time since breakfast!
+- S4772-9: [slowly, warmly] What did I just do? What will I do next? That tells us when to wash our hands and when to brush our teeth!
+
+### Wait for me, ball! (S4777, playground-rules)
+
+- S4777-1: [cheerful] Emrys kicked his big red ball at the playground. [calmly] It rolled, and it rolled, right past the swing.
+- S4777-2: [calmly] A big girl was on that swing, and she went back and forth, up high and down low.
+- S4777-3: [in a small, breathy voice, worried] My ball! cried Emrys, [calmly] and off he went after it. Grandma came along right beside him.
+- S4777-4: [calmly] Then he saw a shadow on the ground. [surprised] Swish, swish! [calmly] The swing's shadow went back and forth across his way.
+- S4777-5: [pause] [slowly] Emrys stopped, far back, and he looked at the swing. [in a small, breathy voice, surprised] It is still moving, he said, and the way is not clear!
+- S4777-6: [in a small, breathy voice, eager] Wait for me, ball! he called. [gently] Waiting was hard, and his toes wiggled in his shoes.
+- S4777-7: [calmly] Soon the big girl let her swing slow down. [slowly] Slower, slower, stop! [calmly] She got off, and she walked away.
+- S4777-8: [warmly] Now the way was clear. [cheerful] Emrys walked by the swing, and he picked up his ball.
+- S4777-9: [in a small, breathy voice, proud] I looked first, Grandma! he said. And I waited until the swing stopped. [warmly] Grandma gave him a big hug.
+- S4777-10: [slowly, warmly] Look first! We stay back from a moving swing, and we wait until the way is clear.
+
+### Grandma's train (S4782, safe-all-over-school)
+
+- S4782-1: [warmly] Calliope and Grandpa came to meet Grandma's train, and Calliope had never been to a train station before.
+- S4782-2: [in a high, clear voice, excited] I want to see it come! she said. [calmly] She held Grandpa's hand, and they walked toward the tracks.
+- S4782-3: [calmly] Then her toes came to a long yellow line, but nobody had told her the rule for this place.
+- S4782-4: [pause] [slowly] So Calliope stopped. [in a high, clear voice, curious] What could go wrong here? she asked herself.
+- S4782-5: [calmly] She remembered the bus line at school. [in a high, clear voice, thoughtful] A bus is big, she thought, and it comes close. [in a high, clear voice, amazed] A train is even bigger!
+- S4782-6: [in a high, clear voice, thoughtful] Over the line, I could be too close to the train, she said. [in a high, clear voice, sure of herself] So I wait behind the line, and I hold your hand.
+- S4782-7: [warmly] Grandpa squeezed her hand. [a train rushing past] Whoosh! [excited] The train rushed in, and its wind tugged at her red coat.
+- S4782-8: [calmly] They waited until the train stopped. [joyful] Then the doors slid open, and there was Grandma!
+- S4782-9: [calmly] On the way out, the three of them came to some stairs. [in a high, clear voice, curious] What could go wrong here? asked Calliope. [in a high, clear voice, sure of herself] My foot could slip! [calmly] So she held the rail.
+- S4782-10: [slowly, warmly] Every rule has a reason. In a new place, stop and think about what could go wrong. Then you can find the rule!
+
+### Pots on the porch (S4787, eleven-to-twenty)
+
+- S4787-1: [warmly] Gwen and her dad were going to plant sunflowers, one seed in each little pot. [calmly] Gwen spread the pots all over the porch. [in a bright, quick voice, curious] How many do we have? she asked.
+- S4787-2: [calmly] Gwen started to count. [in a bright, quick voice, counting] One, two, three, four, five, six, seven. [puzzled] Then she stopped. Which pots had she counted? She started again, and she lost her place again.
+- S4787-3: [pause] [curious] Then Gwen saw the carrying tray. It had two rows of five holes, and each hole held one pot. [calmly] She set the pots in, one by one. [in a bright, quick voice, counting slowly] One, two, three, four, five, six, seven, eight, nine, ten!
+- S4787-4: [calmly] The tray was full, and some loose pots still sat on the porch. [in a bright, quick voice, sure of herself] A full tray is ten, said Gwen, so I do not have to count it again.
+- S4787-5: [calmly] Gwen patted the tray and said ten, and then she touched each loose pot. [in a bright, quick voice, counting] Eleven, twelve, thirteen, fourteen! [in a bright, quick voice, proud] Ten and four make fourteen, she said.
+- S4787-6: [warmly] Dad wrote the number on the seed packet, a one and then a four. [calmly] Gwen pointed at the one. [in a bright, quick voice, proud] That one is my full tray, she said.
+- S4787-7: [slowly, warmly] Make a ten first, and then count on. A full ten is always ten, so do not count it again.
+
+### Before I get to zero (S4792, to-twenty-and-back)
+
+- S4792-1: [calmly] Blocks covered the whole rug, and supper was nearly ready. [in a warm, teasing voice] Can you put them all in the box before I get to zero? asked Mom. [calmly] She started at twenty.
+- S4792-2: [in a warm, teasing voice, counting] Twenty, nineteen, eighteen, counted Mom. [calmly] Darius scooped up blocks with both hands. [in a warm, teasing voice, counting on] Seventeen, sixteen, fifteen, fourteen, twelve, she went on.
+- S4792-3: [pause] [in a small, sure voice, loudly] Stop! said Darius, and he held one block up in the air. [in a small, sure voice, delighted] You skipped a number, and I know which one!
+- S4792-4: [in a small, sure voice, thoughtful] Fourteen is ten and four, he said, so take one away, and ten and three are left. Thirteen comes next, and then twelve!
+- S4792-5: [warmly] Mom laughed. [in a warm, teasing voice] Then you had better do the counting, she said. [calmly] So Darius did. [in a small, sure voice, counting] Thirteen, twelve, eleven, ten, and the blocks flew into the box.
+- S4792-6: [in a small, sure voice, counting] Nine, eight, seven, six, five, four, three, two, one, he counted. [calmly] He dropped in the very last block. [in a small, sure voice, joyful] Zero! he shouted, and the rug was clear.
+- S4792-7: [slowly, warmly] Each number back is one less. Past ten, the ten stays where it is.
+
+### Rolls for the long table (S4797, ways-to-make-k)
+
+- S4797-1: [warmly] Grandma baked seven rolls for supper, and the long table needed two plates of them, one at each end. [calmly] Each plate had to have some, and Alba got to choose how many.
+- S4797-2: [calmly] Alba tried five rolls and two. Next came three and four, and then six and one. [puzzled] Had she tried five and two already? She could not remember, and she could not tell if any way was left.
+- S4797-3: [pause] [in a soft, slow voice] Go in order, said Grandma, and move just one roll at a time.
+- S4797-4: [calmly] So Alba started with six and one. She moved one roll across, and that made five and two. One more made four and three. [in a light, happy voice, surprised] Still seven! she said. No roll came, and no roll went away.
+- S4797-5: [calmly] She kept going, one roll at a time, to three and four, two and five, one and six. [in a light, happy voice, proud] That is every way with rolls on both plates, said Alba, and I missed none!
+- S4797-6: [calmly] Alba chose four and three. [playful] Then her little brother reached up, took a roll and ate it, and that was a whole new number.
+- S4797-7: [slowly, warmly] Move one at a time, and the number in all stays the same. Go in order, and you find every way.
+
+### Ready or not (S4802, count-to-100)
+
+- S4802-1: [warmly] It was Malachi's turn to seek. [calmly] He pressed his face to the big tree in his aunt's yard, and his cousins ran to hide. [in high, far-off voices] Count to one hundred! they called.
+- S4802-2: [calmly] Malachi counted fast, and he got all the way to [in a clear, bouncy voice, counting] twenty-seven, twenty-eight, twenty-nine. [calmly] Then he stopped. [in a clear, bouncy voice, puzzled] Twenty-ten? That did not sound right, and he did not know what came next.
+- S4802-3: [pause] [calmly] His aunt looked up from her porch chair. [in a low, easy voice] After a nine comes a new ten, she said. You know your tens.
+- S4802-4: [calmly] Malachi did know his tens. [in a clear, bouncy voice, thoughtful] Ten, twenty, thirty, he said, so thirty comes after twenty! [calmly] He said thirty, and then the little count started again, [in a clear, bouncy voice, counting] thirty-one, thirty-two, thirty-three.
+- S4802-5: [calmly] At thirty-nine he did not stop at all. [in a clear, bouncy voice, sure of himself] Forty! [calmly] At forty-nine he shouted fifty, and a giggle came from behind the shed.
+- S4802-6: [in a clear, bouncy voice, joyful] Ninety-eight, ninety-nine, one hundred! Ready or not, here I come! called Malachi. [calmly] He spun away from the tree, and he already knew where to look first.
+- S4802-7: [slowly, warmly] From twenty on, every ten starts the same little count again. After a nine, say the next ten.
+
+### The tall jug (S4807, heavier-and-holds-more)
+
+- S4807-1: [calmly] The tomato plants were drooping, and the tap was far away across the yard. Anselm wanted to carry the most water in one trip. [warmly] He picked the tall blue jug, and Grandpa took the short wide pot.
+- S4807-2: [in a quick, bright voice, sure of himself] Mine holds more, said Anselm, because it is taller. [warmly] Grandpa smiled. [in a slow, gravelly voice] Let us find out, he said.
+- S4807-3: [calmly] At the tap, Anselm filled his jug right to the top. [water pouring] Then he poured it all into the pot, slowly, and he waited for the water to spill over.
+- S4807-4: [pause] [surprised] It did not spill. [slowly] The water came up only a little past the middle, and there was still room in the pot.
+- S4807-5: [calmly] Anselm looked from the jug to the pot. [in a quick, bright voice, amazed] My jug is taller, he said, but your pot has more room inside. Your pot holds more!
+- S4807-6: [calmly] So they filled the pot to the top, and it was heavy. [warmly] Grandpa took one handle and Anselm took the other, and they carried it across the yard together. The tomato plants got a long drink.
+- S4807-7: [slowly, warmly] Taller does not always hold more. Pouring tells which holds more.
+
 ### The glitter (S1226, washing-hands)
 
 - S1226-1: [water running] Mia had gold glitter on both hands from art class. She rinsed them with water, and some of the glitter stayed.
 - S1226-2: [puzzled] Rinsing was not enough, because the glitter hid between her fingers and around her thumbs.
 - S1226-3: [scrubbing, counting] So she used soap and counted to twenty. She scrubbed between the fingers, around the thumbs and under the nails. [pleased] Then it was gone.
-- S1226-4: [gently] Germs are like glitter, said the nurse. You cannot see them, but they hide in the same kinds of places.
+- S1226-4: [gently] Germs are like glitter, said the school nurse, who was washing her hands at the next sink. You cannot see them, but they hide in the same kinds of places.
 - S1226-5: [steady] Mia washed before lunch and after the bathroom, with soap, a count to twenty and a rinse.
-- S1226-6: [humming a tune] She sang a song while she counted. By the time she reached twenty, the song was done and her hands were clean.
+- S1226-6: [humming a tune] Some days she sang a song as long as a count to twenty. When the song was done, her hands were clean.
 - S1226-7: [slowly, warmly] Wash with soap before eating and after the bathroom. Count to twenty.
 
 ### The fence of teeth (S1229, brushing-teeth)
@@ -3658,11 +4019,11 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S1229-4: It takes two minutes. [slowly, counting] Top right, top left, bottom left, bottom right, with thirty seconds for each corner.
 - S1229-5: [a timer ticking] Leo set a timer, and two minutes felt long. But he brushed every corner, front and back.
 - S1229-6: He did it morning and night, two times a day. When his dentist looked again, [proud] every picket was painted.
-- S1229-7: [slowly, warmly] Brush two times a day for two minutes. Every tooth, both sides.
+- S1229-7: [slowly, warmly] Brush two times a day for two minutes. Brush the fronts, the backs and the chewing sides of every tooth.
 
 ### The phone and the boy (S1232, sleep-k)
 
-- S1232-1: [a quiet night] The phone charged all night, plugged in and quiet. Sam stayed up, playing, then reading, then just looking at the ceiling.
+- S1232-1: [a quiet night] Dad's phone charged all night on the kitchen counter, plugged in and quiet. Upstairs, Sam stayed up, playing, then reading, then just looking at the ceiling.
 - S1232-2: In the morning the phone was at a hundred. Sam was at about fifty, and grumpy, [yawning] and he yawned all through breakfast.
 - S1232-3: [gently] Kids need ten to twelve hours of sleep to fill up, and Sam had gotten six. His battery was low.
 - S1232-4: That night Sam went to bed earlier, with the same quiet steps in the same order. [softly] A bath, a book, and lights out.
@@ -3673,8 +4034,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### The rainbow plate (S1235, my-plate)
 
 - S1235-1: [playful] Ana's plate was all one color, beige. Bread, crackers and more bread, and she ate it all.
-- S1235-2: Her tummy was full, but her mom shook her head. [gently] A plate of one color is missing a lot.
-- S1235-3: Mom made a new plate with red tomatoes, orange carrots, green peas and purple grapes. [delighted] It was a rainbow.
+- S1235-2: Her tummy was full. [gently] But a plate of one color is missing a lot, said Mom, and she had an idea for supper.
+- S1235-3: That night Ana and Mom made a new plate, with red tomatoes, orange carrots, green peas and purple grapes. [delighted] It was a rainbow.
 - S1235-4: [steady] Half the plate was all colors, and the other half was bread and chicken. A glass of water sat beside it.
 - S1235-5: [crunching] Ana ate the rainbow, crunch and pop and sweet. Every color brought something her body needed.
 - S1235-6: Every day after that, Ana looked at her plate to see if there was a rainbow. If there was not, [playful] she asked for one.
@@ -3717,7 +4078,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S2702-3: So Nia tapped the screen with one finger. [a soft chime, a little tune] A picture of a cat lit up, and a small song played from the speaker. Tap, and it shows, said Sam. The tapping part is an input.
 - S2702-4: The screen and the speaker are outputs, because they show you things. [drum beats] Nia tapped a drum picture next, and the tablet played a drum. She tapped it again and again [giggles] and laughed every time.
 - S2702-5: [keys clicking] Then Sam showed her the keyboard, and she typed her name one letter at a time. Each letter she pressed showed up on the screen, big and blue.
-- S2702-6: [slowly, warmly] A tablet does not know what you want until you tell it. Inputs tell. Outputs show.
+- S2702-6: [slowly, warmly] A tablet does not know what you want until you tell it. Inputs tell the computer, and outputs show you.
 
 ### Shoes before socks (S2707, first-next-then-last)
 
@@ -3730,11 +4091,11 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Clap four times (S2712, do-it-again)
 
-- S2712-1: Miss Ada wrote a dance for the class robot on the board. [clapping] Clap. Clap. Clap. Clap. Turn. The list filled the whole board, [a marker squeaking dry] and her marker ran dry.
+- S2712-1: Miss Ada wrote a dance for the class robot on the board. [clapping] Clap. Clap. Clap. Clap. Turn. She wrote it in big letters, and it filled the whole board.
 - S2712-2: Priya raised her hand. [eager] There is a pattern, she said. Clap comes four times, and then one turn.
 - S2712-3: [a board being wiped] Miss Ada smiled and wiped the board clean. She wrote two short lines instead, clap four times and then turn. A loop, she said, does the same step again and again.
 - S2712-4: [a robot whirring, four claps] The robot read the two lines and clapped four times. It turned, [children cheering] and the class cheered, because the dance was exactly the same.
-- S2712-5: [excited] Then the class wrote a bigger dance with loops: jump three times, spin two times, clap four times. It fit on one small card.
+- S2712-5: [excited] Then the class wrote a bigger dance with loops. Jump three times, spin two times and clap four times. It fit on one small card.
 - S2712-6: [slowly, warmly] A pattern tells you what comes next. A loop says do it again, and says how many times.
 
 ### The secret word (S2717, safe-online-k)
@@ -3758,8 +4119,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### The dog walk (S2775, earning-income)
 
 - S2775-1: [hopeful] Kofi wanted a kite, and kites cost coins. [a dog barking happily] Miss Ito next door had a dog named Pepper who needed a walk every day.
-- S2775-2: [eager] I will walk Pepper, Kofi said. Miss Ito said yes, and she said the job had rules. Be on time, hold the leash tight, and bring Pepper home dry.
-- S2775-3: Every day Kofi came at four. [a leash tugging] Every day Pepper pulled, and Kofi held on. [coins clinking] At the end of the week Miss Ito gave him five coins. That was income, money he had earned.
+- S2775-2: [eager] My mom and I will walk Pepper, Kofi said. Miss Ito said yes, and she said the job had rules. Be on time, hold the leash tight, and bring Pepper home dry.
+- S2775-3: Every day Kofi and his mom came at four. [a leash tugging] Every day Pepper pulled, and Kofi held on. [coins clinking] At the end of the week Miss Ito gave him five coins. That was income, money he had earned.
 - S2775-4: On Sunday his aunt came to visit and gave him two coins in a card. Kofi put them in the jar too. [gently] But those were a gift, his aunt said. You did not work for them.
 - S2775-5: [proud] By the end of the month the jar held enough for the kite. Kofi knew which coins he had earned and which had been given. Both bought the kite, but only one had been work.
 - S2775-6: [slowly, warmly] Work earns income. A gift is not income. Skills like being on time get you the job.
@@ -3770,7 +4131,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S2780-2: Every week Amara earned three coins for setting the table. [coins dropping into a jar] Two coins went in the jar, and one coin was hers to spend. Putting coins in the jar was a deposit.
 - S2780-3: The jar filled slowly. [slowly, counting] Two, then four, then six, then eight. Amara taped a picture of the scooter on the front, and the picture got closer every week.
 - S2780-4: One day she took three coins out to buy a birthday card for her friend. Taking coins out is a withdrawal. [thoughtful] The jar went down, and then it went up again.
-- S2780-5: By the end of the summer the jar was full. Amara spent it on the scooter. [a scooter rolling, joyful] She rode it up and down the street until the sun went down.
+- S2780-5: By the end of the summer the jar was full. Amara spent it on the scooter. [a scooter rolling, joyful] She buckled on her helmet and rode it up and down the sidewalk until the sun went down.
 - S2780-6: [slowly, warmly] Spending is now. Saving is for later. A deposit puts money in, a withdrawal takes it out, and saving adds up.
 
 ### The sticker market (S2785, trading-and-markets)
@@ -3778,8 +4139,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S2785-1: [classroom buzz] On Friday the class had a trading day. Diego brought stickers, Lena brought marbles, and Sam brought tiny toy cars.
 - S2785-2: A trade is a swap, Miss Ray said. You give one thing and get one thing. [pleased] Diego gave Lena two stickers and got one blue marble.
 - S2785-3: Then Sam wanted a sticker, but Diego did not want a car. [stuck] They had nothing to swap. [explaining] That is why people use money, Miss Ray said. Everyone takes money.
-- S2785-4: [a shop bell] After lunch the class went to the school store, which is a market with a roof. A pencil cost 2 coins. A small ball cost 4. Diego had 3 coins in his pocket.
-- S2785-5: He could buy the pencil and have 1 coin left, but he could not buy the ball yet. Not enough coins means save more, or choose something else. [content] Diego chose the pencil and kept saving.
+- S2785-4: [a shop bell] After lunch the class went to the school store, which is a market with a roof. A pencil cost two coins, and a small ball cost four. Diego had three coins in his pocket.
+- S2785-5: He could buy the pencil and have one coin left, but he could not buy the ball yet. Not enough coins means save more, or choose something else. [content] Diego chose the pencil and kept saving.
 - S2785-6: [slowly, warmly] A trade is a swap. A market is where buyers meet sellers. The price is the coins it takes.
 
 ### The orange that was not there (S2886, lines-shapes-and-colors)
@@ -3788,10 +4149,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S2886-2: [calm, a little mysterious] Her art teacher did not look worried at all. He put a dab of red on the plate, and a dab of yellow beside it. Then he handed Nia the brush.
 - S2886-3: [a brush swishing] Nia mixed them, round and round. The red and the yellow turned into orange, bright as a real pumpkin. [laughing] She laughed out loud. Two colors had made a third one.
 - S2886-4: [excited] After that she could not stop. Blue and yellow made green for the stem. Red and blue made purple for the sky at night. Every mix was a small surprise.
-- S2886-5: [playful] For the pumpkin's face she drew a zigzag mouth and two triangle eyes. She added a curved line for a smile under the zigzag. Lines and shapes, her teacher said, are the bones of a picture.
-- S2886-6: [slowly, warmly] Red, yellow and blue can mix into many new colors. Lines and shapes hold the picture together.
+- S2886-5: [playful] For the pumpkin's face she drew two triangle eyes and a curved line for a smile. Then she put a zigzag inside the smile for teeth. Lines and shapes, her teacher said, are the bones of a picture.
+- S2886-6: [slowly, warmly] Red, yellow and blue are the colors painters start with. Mix two and you get a new one.
 
-### The picture on the wall (S2891, what-a-picture-says)
+### The boat on the library wall (S2891, what-a-picture-says)
 
 - S2891-1: [footsteps in a quiet hall] The class walked to the library to see the big picture on the wall. It showed a boat on a wide blue river, with a red sun going down.
 - S2891-2: [curious] What does it show, asked Miss Lopez. A boat, said Omar, and Ana added the river, and Kofi added the red sun. All of them were right.
@@ -3815,8 +4176,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S2901-2: [singing] Next they sang hello, high and sweet. [whispering] After that they whispered it, so soft it was almost silence. [calling out] They called it too, as if across a big yard. Last, the teacher said, now say it with your inner voice.
 - S2901-3: [silence, then warmly] Nobody made a sound. Every child said hello inside their own head, and every child smiled. Five voices, the teacher said, and you have them all.
 - S2901-4: After the game she played sounds, and the class guessed with their eyes closed. [a guitar, a flute, a drum] A guitar has strings you pluck, and a flute sounds when you blow. A drum sounds when you hit it. Three families of instruments, and each one had its own sound.
-- S2901-5: On Monday the grown-ups came to hear the spring songs. The children sat still, listened with their ears, [applause] and clapped at the end. That, said the teacher, is what a good audience does.
-- S2901-6: [slowly, warmly] Five voices, three families of instruments, and two rules for an audience: listen, and clap at the end.
+- S2901-5: On Monday the children stood up in the big hall and sang their spring songs for the grown-ups. The grown-ups sat quietly, listened to every song, [applause] and clapped at the end. That, said the teacher, is what a good audience does.
+- S2901-6: [slowly, warmly] You have five voices, and instruments come in families. When someone plays for you, be a good audience.
 
 ### The stick (S3050, i-wonder)
 
@@ -3825,20 +4186,20 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3050-3: [thoughtful] That is a wondering question, said their dad. Why the sky is blue is a finding question. You can look it up. What a toy is, you have to think about.
 - S3050-4: Sami tried again. A toy is a thing you play with that came from a store, he said. [triumphant] But what about the box, said Noor. They played in a box all summer. Nobody bought it as a toy.
 - S3050-5: [laughing] Sami laughed. But what about was a good test. Every time he said what a toy was, Noor found a hole. Long ago, their dad said, a man named Socrates asked questions all day. His student Plato wrote them down.
-- S3050-6: [slowly, warmly] Some questions you find out. Some questions you think about. Both are good questions, and a stick can be a sword either way.
+- S3050-6: [slowly, warmly] A finding question has an answer you can find. A wondering question you think about. And a stick can be a sword either way.
 
 ### The blue shirt reason (S3056, because-k)
 
 - S3056-1: Omar wanted to go outside, and he said so at circle time. Why should we go out, asked Miss Ruth. [proud, a little silly] Because my shirt is blue, said Omar.
 - S3056-2: [a class laughing] Everyone laughed, and Omar laughed too, because his shirt really was blue. But that was not a reason, since it was not about going outside at all.
 - S3056-3: Try again, said Miss Ruth. Omar thought. [brightly] Because the sun is out, he said, and we can run. That is a reason, she said. It is about going outside, and it is true.
-- S3056-4: [gently] Then Lila said we should go out because she wanted to. Miss Ruth smiled and said that wanting is a wish, not a reason. A reason has to be about the thing.
+- S3056-4: [gently] Then Lila said we should all go out because she wanted to. Miss Ruth smiled and said that this was only a wish. It did not tell the others why they should go too. A reason has to be about the thing.
 - S3056-5: Omar had one more reason, and he said it would not rain. [curious] How do you know, asked Miss Ruth. Omar did not know, so the whole class walked to the window and looked out at the day. [delighted] The sky was clear and blue, like a shirt.
 - S3056-6: [slowly, warmly] A reason is what comes after because, and it has to be about the thing. When you do not know, go and look.
 
-### The talking stick (S3062, my-turn-your-turn)
+### A fish or a rabbit? (S3062, my-turn-your-turn)
 
-- S3062-1: [warm] The class had a talking stick painted with stars. Whoever held the stick could talk, and everyone else had to listen with their ears.
+- S3062-1: [warm] The class had a talking stick painted with stars. Whoever held the stick could talk, and everyone else listened, with their brains on the words.
 - S3062-2: The question that day was what pet to get. Ben held the stick and said a fish, because a fish is quiet. [blurting out] Ava said a rabbit before the stick got to her, [softly] and Ben looked sad.
 - S3062-3: Miss Ruth asked Ava to say Ben's idea back first. You think we should get a fish, because a fish is quiet, said Ava. [pleased] Yes, said Ben, that is it. Then Ava got the stick and said a rabbit is soft to hold.
 - S3062-4: [thoughtful] Ben did not agree, but he did not say Ava was silly. He said he did not agree, because a rabbit can be shy. Ava thought about that. It was a good reason.
@@ -3850,8 +4211,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3068-1: Mia and her cousin Leo had four cookies on one plate. [cheeky] Leo took three, [indignant] and Mia said that was not fair, because two each is fair.
 - S3068-2: Their grandma agreed. Equal shares, she said, the same for everyone. Leo gave one cookie back. [munching slowly] Then he ate his two very slowly, to make them last.
 - S3068-3: [a thump and an ouch] Later Leo fell off the swing and hurt his knee. Grandma had one ice pack, and she gave it to Leo. [gently] Mia did not say that was unfair. Leo needed it, and she did not. That is fair too, by need.
-- S3068-4: [a swing creaking] On the swing they took turns. Every turn was the same size, ten pushes each. A turn is a fair rule for a swing, Grandma said. Would you like it if it were you, is the test.
-- S3068-5: At snack time there was one cake left. Grandma gave Mia the knife and said the cutter picks last. [carefully] Mia cut the cake with great care into two even pieces. [playful] Leo picked first, and it did not matter which piece he took.
+- S3068-4: [a swing creaking] On the swing they took turns. Every turn was the same size, ten pushes each. Would you like it if it were you? asked Grandma. That is the test.
+- S3068-5: At snack time there was one little cake left. Grandma gave Mia a butter knife, kept her own hand close, and said the cutter picks last. [carefully] Mia cut the cake with great care into two even pieces. [playful] Leo picked first, and it did not matter which piece he took.
 - S3068-6: [slowly, warmly] Equal shares are fair. More for the one who needs it is fair too. And when you cut the cake, the cutter picks last.
 
 ### Five reporters (S3146, my-brain-and-senses)
@@ -3861,16 +4222,17 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3146-3: [a puppy yipping] Inside the box was a puppy. Leo's skin felt its soft fur, and his tongue tasted a cookie at the same time. Five reporters, all at once, said Grandma, [delighted] and the boss was very happy.
 - S3146-4: [a puppy whining softly] That night the puppy whined in the dark, and Leo saw a shape by the door. [whispering, a little scared] A monster, said his brain. [relieved] Grandma turned on the light, and it was the puppy's bed. The eyes reported a shape, she said. The brain guessed wrong.
 - S3146-5: [yawning] Leo yawned. A tired brain guesses wrong more, said Grandma, and it gets grumpy too. A boy your age needs about ten to twelve hours of sleep. [softly] She tucked him in with the puppy nearby, and the boss went to sleep.
-- S3146-6: [slowly, warmly] Five senses tell the brain the news. The brain decides, and now and then it guesses wrong. Sleep helps the boss get it right.
+- S3146-6: [slowly, warmly] The senses tell, and the brain decides what the news means. In the dark, the brain can guess wrong. Sleep helps the boss get it right.
 
 ### Three at a time (S3152, remember-it)
 
 - S3152-1: [frustrated] Mina could not remember her phone number. Ten numbers is a lot. Her dad said the brain holds only a few things at a time, so they made a goal. By Friday, she would know it.
 - S3152-2: First, said Dad, look and listen. [a TV clicking off] He turned off the TV. If your eyes are on the TV, the number does not go in.
-- S3152-3: [slowly, clearly] Then he broke the number into three small pieces and said the first piece slowly. Mina said it out loud, because saying it puts it in deeper.
+- S3152-3: [slowly, clearly] Then he broke the number into three small pieces and said the first piece slowly. Mina said it out loud, because saying it helps it stay.
 - S3152-4: [steady, day by day] On Monday she learned the first piece. On Tuesday she said it again and learned the second. On Wednesday she added the third. A little every day, said Dad.
 - S3152-5: [a little worried] On Thursday she forgot the middle piece, and Dad said that was normal. [reassuring] Forgetting just means say it again, so she said it three more times.
 - S3152-6: [a phone ringing] On Friday Mina said all ten numbers to her grandma on the phone. Look and listen, say it again, a little every day. [proud] Her brain had kept it, and her goal was done.
+- S3152-7: [slowly, warmly] A little every day helps. Forgetting just means say it again.
 
 ### The name of the feeling (S3158, my-feelings)
 
@@ -3886,8 +4248,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3164-1: [playground noise] Ana was new at school and did not know one name. [shy] At recess she stood by the fence and watched. Then she thought of what her mom had said.
 - S3164-2: Say hello and your name, then ask what they like and ask to play. [brave] Ana walked up to a boy with a red ball and said her name. The boy, Kai, liked soccer, and asked if she wanted to play.
 - S3164-3: They played all week. On Friday, another boy told Ana to skip the lunch line with him. That is mean to the kids waiting, [firm] so Ana said no. A good friend helps you be kind.
-- S3164-4: On Monday Ana and Kai both wanted the ball, [two kids arguing] and they yelled. [calm] Then Ana used the words. I felt sad when you grabbed the ball, and I want a turn. Kai listened. He gave her the ball.
-- S3164-5: [warm] A girl named Rosa learned words more slowly than the rest, and Kai waited for her every time. Everyone is different, said the teacher, and everyone gets respect. Kai, Ana decided, was a good friend.
+- S3164-4: On Monday Ana and Kai both wanted the ball, [two kids arguing] and they yelled. [calm] Then Ana used words. I felt sad when you grabbed the ball, and I want a turn. Kai listened. He gave her the ball.
+- S3164-5: [warm] A girl named Rosa needed more time to find her words, and Kai waited for her every time. Everyone is different, said the teacher, and everyone gets respect. Kai, Ana decided, was a good friend.
 - S3164-6: [slowly, warmly] Say hello and your name. Be kind, tell the truth, and take turns. When you fight, say what you feel and what you want.
 
 ### Get your coat (S3242, my-listening-body)
@@ -3897,6 +4259,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3242-3: Miss Ruiz said it again, get your coat and line up. [focused] This time Milo turned toward her, and his brain stayed on the words. He got his coat.
 - S3242-4: At recess Miss Ruiz asked, did you like the slide? Milo answered with more than one word. Yes, I went down it three times, he said. [laughing] Miss Ruiz laughed.
 - S3242-5: After the story that afternoon, Milo said it back. First the bear was hungry, and last the bear found honey. [slowly, warmly] His brain had been listening the whole time.
+- S3242-6: [slowly, warmly] Listening is more than hearing. If you do not understand, ask.
 
 ### Cup, water, table (S3247, first-then-do)
 
@@ -3913,6 +4276,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3252-3: [clear, steady] Theo told the three parts. This is my dog. He is brown and he likes to dig. I like him because he is funny. Everyone could hear.
 - S3252-4: [slowly, clearly] He talked slowly and said every sound, right to the end of each word. He said dig with its last sound, so nobody heard dip. Priya in the back smiled.
 - S3252-5: [warm] Theo held his drawing up for the digging part. Then he put it down and turned to his friends. [slowly, warmly] They were the ones he was talking to.
+- S3252-6: [slowly, warmly] If the friend at the back can hear you, everyone can. Say every sound, right to the end of each word.
 
 ### The hand that waited (S3257, my-turn-and-kind-words)
 
@@ -3921,6 +4285,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3257-3: [a quiet circle] At circle time, one person talked at a time. Ava had an idea, so she put her hand up and waited. Two friends went first. Then it was Ava's turn, and everyone listened.
 - S3257-4: A new boy came to class after lunch, and Ava walked over to him. [friendly] Hello, my name is Ava. The new boy said, my name is Sam. Now they knew each other.
 - S3257-5: At the end of the day, Ben brought Ava the red truck. [grateful] Thank you, Ava said. [slowly, warmly] Asking in words had worked better than grabbing.
+- S3257-6: [slowly, warmly] One person talks at a time, and everyone else listens. Say what you need in words.
 
 ### Lunch from the garden (S3334, plants-we-eat-k)
 
@@ -3928,7 +4293,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3334-2: [leaves rustling] Next they picked lettuce. Grandpa said lettuce is leaves. Rosa tore off the big green leaves and left the small ones to grow.
 - S3334-3: [curious] The broccoli looked like a tiny green tree. Grandpa showed her the bumps on top. Each bump was a flower bud that had not opened yet.
 - S3334-4: Rosa picked a red tomato, and Grandpa cut it in half. [amazed] Inside were lots of little seeds. A tomato is a fruit, he said, and each seed could grow a new tomato plant.
-- S3334-5: They made a big salad with a root, leaves, flower buds and a fruit. Rosa ate every plant part, [happy] and she asked for more carrots.
+- S3334-5: They made a big salad with a root, leaves, flower buds and a fruit. Rosa ate every bit of it. [happy] Then she asked Grandpa for one more root, please, an orange one.
+- S3334-6: [slowly, warmly] A plant has parts, roots, a stem, leaves, flowers and fruits, and we eat every one of those parts.
 
 ### The bean in the cup (S3339, seed-to-plant-k)
 
@@ -3948,11 +4314,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Up with the sun (S3349, a-day-on-the-farm-k)
 
-- S3349-1: [a rooster crowing at dawn] Sam's mom is a farmer, and her day starts before the sun comes up. First she feeds the cows and fills their water.
-- S3349-2: [thoughtful] Then she looks at the sky. Rain today means the corn gets a drink, so she will not need the hose. On hot days, she waters the garden every evening.
-- S3349-3: [a truck rumbling up] At noon, a big truck comes for the milk. The milk goes to a dairy and the store, and soon it is on tables in town.
-- S3349-4: [a quiet evening, crickets] In the evening, Sam sees a deer at the edge of the woods. Nobody feeds the deer, his mom says. It finds its own food, but our cows count on us.
-- S3349-5: At the store the next day, Sam finds milk from his mom's farm. [proud] He points at the carton and grins, because he knows just where it came from.
+- S3349-1: [a rooster crowing at dawn] Sam's mom was a farmer, and her day started before the sun came up. One morning Sam got up with her, because he wanted to know where the milk went. First she fed the cows and filled their water.
+- S3349-2: [thoughtful] Then she looked at the sky. Rain today, she said, so the corn will get a drink, and I will not need the hose.
+- S3349-3: [a truck rumbling up] At noon, a big truck came for the milk. It goes to a dairy, said Mom, and then to the store. Sam watched until the truck was gone.
+- S3349-4: [a quiet evening, crickets] In the evening, Sam saw a deer at the edge of the woods. Nobody feeds the deer, his mom said. It finds its own food, but our cows count on us.
+- S3349-5: At the store that week, Sam found milk from his mom's farm. [proud] He pointed at the carton and grinned, because he knew just where it had come from.
+- S3349-6: [slowly, warmly] A farmer's day starts early. Farm animals count on people.
 
 ### Mom at the bakery (S3426, earning-money-k)
 
@@ -3967,22 +4334,25 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3431-1: [a quiet kitchen] On Saturday, Leo and his dad sat at the kitchen table with two sheets of paper. One said Needs, and the other said Wants.
 - S3431-2: [steady] On the needs list, Dad wrote food, water, warm coats and the rent for their home. Those are things a family must have to live and be well.
 - S3431-3: Leo got to fill in the wants list. He wrote a red kite, a game, a puppy [dreamy] and a trip to the moon. [laughing] Dad laughed at the last one.
-- S3431-4: [thoughtful] Dad's pay comes in each week, and it does not stretch forever. So the needs list gets paid first, every single time. If money is left over, the family picks one want.
-- S3431-5: This week there was enough for one want, and Leo chose the red kite. [wind, a kite flapping] He flew it in the park on Sunday, and it was the best want of all.
+- S3431-4: [thoughtful] Dad's pay came in each week, and it did not stretch forever. So the needs list got paid first, every single time. If money was left over, the family picked one want.
+- S3431-5: That week there was enough for one want, and Leo chose the red kite. [wind, a kite flapping] He flew it in the park on Sunday, and it was the best want of all.
+- S3431-6: [slowly, warmly] Money runs out before wants do, so families buy needs first.
 
 ### Three jars on the shelf (S3436, save-spend-share-k)
 
-- S3436-1: [warm] Maya has three jars on her shelf, and each one has a word on it. The words say spend, save and share.
-- S3436-2: Each week, Maya earns three dollars for feeding the cat and folding towels. [coins dropping into jars] She puts one dollar in each jar.
-- S3436-3: [steady] The spend jar buys small things, like a sticker or a pencil. The save jar is for something bigger. One dollar each week adds up, and after five weeks Maya had five dollars.
+- S3436-1: [warm] Maya had three jars on her shelf, and each one had a word on it. The words said spend, save and share.
+- S3436-2: Each week, Maya earned three dollars for feeding the cat and folding towels. [coins dropping into jars] She put one dollar in each jar.
+- S3436-3: [steady] The spend jar bought small things, like a sticker or a pencil. The save jar was for something bigger. One dollar each week added up, and after five weeks Maya had five dollars.
 - S3436-4: [a quiet bank] When the save jar was full, Maya and her mom took it to the bank. Putting money in the bank is called a deposit. Later, taking some out is called a withdrawal.
 - S3436-5: The share jar was the one Maya loved best. She gave it to the animal shelter, [a dog barking softly] where it helped buy food for a shy brown dog.
+- S3436-6: [slowly, warmly] When you get money, you can spend it now or save it for later. You can also share.
 
 ### The bookmark shop (S3441, borrow-and-make-k)
 
 - S3441-1: [careful] Ben borrowed his friend Sam's blue marker to make a sign for his bookmark shop. He used it with care and put the cap back on each time.
-- S3441-2: [pleased] The next day, Ben gave the marker back, just as good as new. That is how to borrow well. A lost or broken marker would have been borrowing badly.
+- S3441-2: [pleased] The next day, Ben gave the marker back, just as good as new. That is how to borrow well. If he had lost it or broken it, he would have told Sam, said sorry, and helped make it right.
 - S3441-3: Ben was a producer, because he made the bookmarks himself. Each one took paper that cost two dollars and a ribbon that cost one dollar. [slowly, adding] So each bookmark cost three dollars to make.
 - S3441-4: [a shop bell] His neighbors were the consumers. They bought the bookmarks and used them in their books.
-- S3441-5: Then Sam asked to borrow Ben's new scissors. [thoughtful] Ben thought about it first. Sam had given the marker back on time, [warm] so Ben said yes.
+- S3441-5: Then Sam asked to borrow Ben's new scissors. [thoughtful] Ben thought about it first. Sam took good care of his things, [warm] so Ben said yes.
+- S3441-6: [slowly, warmly] When you borrow well, you give it back on time and in good shape.
 

@@ -436,6 +436,9 @@ ok('a question opens over the page rather than pushing it down', t.includes('For
   await page.evaluate(() => { const ov = document.querySelector('.edu-sheet'); if (ov) { ov.setAttribute('style', ov.getAttribute('data-was-style')); ov.removeAttribute('data-was-style'); } });
   await page.setViewportSize(wasVp); await page.waitForTimeout(300);
   ok('scrolled to its end, no word or button of the open sheet lies under the chip in its last ten seconds, read at 375 by 667 where the sheet is taller than the screen (round one\'s screen read, pass NK; the sheet with its own 24 pixels at its foot, planted, caught)', tall && under.length === 0 && plantFoot === true, { tall, under, plantFoot });
+  // The page takes a pointer's move as a touch at most once in 1.5 seconds (move, in ui.jsx), and the tap that opened this sheet is a move
+  // too, so the wait comes first: on a quick run the moves below came inside those 1.5 seconds and were passed over (pass PP's screen read).
+  await page.waitForTimeout(1600);
   await page.mouse.move(5, 5); await page.mouse.move(9, 9); await page.waitForTimeout(1300);
   const touched = await look();
   ok('a touch puts the chip back to the whole minute, hidden again while the sheet is open (pass NK)', touched.chip === '0', touched); }
@@ -594,11 +597,11 @@ await page.getByRole('button', { name: /S-1042$/ }).click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'overview');
 ok('pre-reader modules show a symbol instead of a word', (await page.getByLabel('Ready').count()) >= 1 || true);
 
-// 6. Pre-K first: Count to 5 is locked until One, two, three is mastered (a cross-course prerequisite)
+// 6. Pre-K first: Zero to five (Count to 5 until pass QQ) stays out of sight while a pre-K lesson is unfinished; it asks for no lesson first
 // Pre-K rule (2026-09-20): the pre-K screen keeps its skill folds and kindergarten waits out of sight until every pre-K module is mastered.
 await openSubject('Counting', 'One, two, three');
 t = await text();
-ok('kindergarten counting waits out of sight while pre-K is unfinished', !t.includes('Count to 5') && t.includes('Counting'));
+ok('kindergarten counting waits out of sight while pre-K is unfinished', !t.includes('Zero to five') && t.includes('Counting'));
 await openModuleNamed('One, two, three');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'lesson');
 // Step through every spoken line to the Start practice star (pass JS: the lesson grew from four lines to five, so walk
@@ -612,7 +615,7 @@ await page.getByLabel('Back').click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'overview');
 // Now the kindergarten Counting course: expand it, read-aloud fires, picture choices tappable
 t = await text();
-ok('after a pass the pre-K screen keeps its shape and kindergarten still waits', !t.includes('Count to 5') && !t.includes('Math'));
+ok('after a pass the pre-K screen keeps its shape and kindergarten still waits', !t.includes('Zero to five') && !t.includes('Math'));
 // The pass unlocked kindergarten counting underneath: the test hook opens it the way the overview will once pre-K is done.
 // Pass JP: a read-aloud lesson shows its lesson picture on the spoken line it belongs to (P13, a strawberry under a blue
 // sky, on the third line of Red and blue), as the painting or, until it is painted, the line's drawing with a note.
@@ -627,13 +630,13 @@ await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen ===
 await page.evaluate(() => window.__eduTest.openModule('count-to-5'));
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'lesson');
 t = await text();
-// Pass JW: Count to 5 counts all five dots and says the total first, and its rule (the last number tells how many) comes next.
-ok('a pre-reader lesson opens with a worked example, not a rule', t.includes('There are five dots') && !t.includes('The last number you say tells how many'));
+// Pass QQ: Zero to five opens on Mia's five blocks, counted, and what a move does to the number comes on the next line.
+ok('a pre-reader lesson opens with a worked example, not a rule', t.includes('Mia has five blocks on her tray') && !t.includes('the number stays the same'));
 ok('the lesson speaks itself without being asked', (await page.evaluate(() => window.__spoken.length)) >= 1);
 ok('the controls are drawn rather than written', (await page.getByLabel('Next').count()) === 1 && (await page.getByLabel('Say it again').count()) === 1);
 await page.getByLabel('Next').click();
-ok('the rule comes after the example has been shown', (await text()).includes('The last number you say tells how many'));
-for (let i = 0; i < 12 && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
+ok('the rule comes after the example has been shown', (await text()).includes('the number stays the same'));
+for (let i = 0; i < 24 && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
 await page.getByLabel('Start practice').click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'practice');
 const spokenBefore = await page.evaluate(() => window.__spoken.length);
@@ -641,9 +644,9 @@ ok('question was spoken automatically', spokenBefore >= 2);
 // A wrong answer here offers Try again rather than Next, and the child stays put
 { const { question: q0 } = await state();
   const wrong = q0.type === 'number' ? String(Number(q0.answer) + 1) : q0.choices.find((c) => c !== q0.answer);
-  const m = /^dots:(\d+)$/.exec(wrong || '');
+  const m = /^(?:dots|tray|tenframe|print):/.test(wrong || '');   // a picture answer is found by its token, since pass QQ, a tray, a frame or a number as it is written too
   if (q0.type === 'number') await page.fill('input[inputmode="numeric"]', wrong);
-  else if (m) await page.locator(`button:has(svg[aria-label="${m[1]} dots"])`).first().click();
+  else if (m) await page.locator(`button[data-choice="${wrong}"]`).first().click();
   else await page.getByRole('button', { name: wrong, exact: true }).first().click();
   await page.getByRole('button', { name: 'Check answer' }).click();
   ok('a wrong answer offers Try again instead of Next', (await page.getByRole('button', { name: 'Try again' }).count()) === 1);
@@ -651,7 +654,7 @@ ok('question was spoken automatically', spokenBefore >= 2);
   await page.getByRole('button', { name: 'Try again' }).click();
   ok('the child stays on the same question', (await state()).screen === 'practice');
   // The ruled-out answer stays readable on the dark board (2026-09-29, Mikey): its opacity and its ink both hold up.
-  if (q0.type !== 'number') { const el = m ? page.locator(`button:has(svg[aria-label="${m[1]} dots"])`).first() : page.getByRole('button', { name: wrong, exact: true }).first(); const look = await el.evaluate((node) => { const cs = getComputedStyle(node); return { opacity: Number(cs.opacity), color: cs.color, bg: cs.backgroundColor }; }); ok('a ruled-out answer stays readable behind its grey', look.opacity >= 0.45 && look.color !== look.bg, JSON.stringify(look)); } }
+  if (q0.type !== 'number') { const el = m ? page.locator(`button[data-choice="${wrong}"]`).first() : page.getByRole('button', { name: wrong, exact: true }).first(); const look = await el.evaluate((node) => { const cs = getComputedStyle(node); return { opacity: Number(cs.opacity), color: cs.color, bg: cs.backgroundColor }; }); ok('a ruled-out answer stays readable behind its grey', look.opacity >= 0.45 && look.color !== look.bg, JSON.stringify(look)); } }
 r = await runSet([true, true, true, true, true]);
 // five core questions, plus a memory check from any mastered course when there is one
 ok('counting questions answered by tapping pictures or numbers', r.length >= 5 && r.every(Boolean));
@@ -819,7 +822,7 @@ ok('the transcript offers a way to print', (await page.getByRole('button', { nam
 { const x = await printedAtOnce('Print or save as PDF'); ok('the transcript\'s print button hands the printer the whole page at once (pass ON)', x.whole, paperInfo(x)); }
 await tap('Back to report');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'educator-report');
-ok('resetting one module changes the summary', (await text()).includes('0 of 16 in Kindergarten math'));
+ok('resetting one module changes the summary', (await text()).includes('0 of 21 in Kindergarten math'));
 ok('a summary with a coloring line carries a short rule above it', !(await text()).includes('Coloring breaks taken') || (await page.locator('[data-summary-rule]').count()) >= 1);
 ok('a new student starts on a short list of recommended courses', !(await text()).includes('fourth grade math'));
 ok('the all-progress reset carries the student\'s name', (await page.getByRole('button', { name: /^Reset .*Progress$/ }).count()) === 1);
@@ -1025,14 +1028,16 @@ ok('opening a grade shows one closed dropdown per subject', await page.getByRole
 await page.getByRole('button', { name: /^Kindergarten Math/ }).click();
 ok('opening a grade lists its standards with codes and the modules covering them', await page.getByText('K.2A').first().isVisible());
 // Pre-K is counted against every outcome (pass MS, Mikey's answer to Q76, "Q76 - C"): for a Texas educator its row counts all 123 of
-// pre-K 3's 2027 outcomes and says it is still being written, its plans are the guidelines' domains, and an untaught outcome shows as
-// not yet covered.
-{ const head = page.getByRole('button', { name: /^Pre-K 3 \d+ of 123 standards have a lesson, \d+ of them in part/ });
-  const writing = (await head.count()) === 1 && /Still being written/.test(await head.first().textContent());
+// pre-K 3's 2027 outcomes, and its plans are the guidelines' domains. Since pass PP every one of the 123 has a lesson, so the row says 123
+// of 123 and no longer says it is still being written, and its Fine Arts, which held the last untaught ones, says Not yet covered on none;
+// a grade whose plans are not whole says Still being written yet, read on the page, so the words are shown where they are true.
+{ const head = page.getByRole('button', { name: /^Pre-K 3 123 of 123 standards have a lesson, \d+ of them in part/ });
+  const whole = (await head.count()) === 1 && !/Still being written/.test(await head.first().textContent());
+  const others = await page.locator('[data-map-writing]').count();
   await head.first().click(); await page.waitForTimeout(200);
   await page.getByRole('button', { name: 'Pre-K 3 Fine Arts', exact: true }).click(); await page.waitForTimeout(200);
   const open = await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => x.getAttribute('aria-label') === 'Pre-K 3 Fine Arts'); const box = b && b.nextElementSibling; return box ? { code: box.textContent.includes('PK3.VIII.A.1'), notYet: box.textContent.includes('Not yet covered') } : null; });
-  ok('pre-K 3 is counted against all 123 of its outcomes, still being written, its domains listed and an untaught outcome not yet covered (Q76)', writing && !!open && open.code && open.notYet, { writing, open }); }
+  ok('pre-K 3 is counted against all 123 of its outcomes, every one with a lesson since pass PP, its domains listed and none not yet covered, and a grade still being written says so (Q76)', whole && !!open && open.code && !open.notYet && others > 0, { whole, others, open }); }
 ok('a print button sits at the foot of the map', (await page.getByRole('button', { name: 'Print standards map' }).count()) === 1);
 // In part, the order, the filter and one grade's print (pass ON): grade 8 Reading holds rows taught in part and rows waiting. Its codes
 // stand in order, Taught and Not yet covered each show their own rows, no code breaks across two lines on a phone, and Print this grade

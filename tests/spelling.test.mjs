@@ -2,6 +2,8 @@
 // house style rules hold everywhere. This scans the prose inside src/logic.mjs and
 // src/ui.jsx: string literals that contain a space (identifiers and keys have none).
 import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 
 let pass = 0, fail = 0;
 const ok = (name, cond, detail = '') => { if (cond) { pass++; console.log('PASS -', name); } else { fail++; console.log('FAIL -', name, detail); } };
@@ -21,14 +23,23 @@ const BRITISH = [
   [/\bstorey\b/gi, 'story', /storey/i], [/\bjewellery\b/gi, 'jewelry', /jewellery/i], [/\brubbish\b/gi, 'trash', /rubbish/i], [/\bfootpath\b/gi, 'sidewalk', /footpath/i],
 ];
 
-// Prose strings: single-quoted, double-quoted, or template literals, that contain a space.
+// Prose strings: single-quoted, double-quoted, or template literals, that contain a space, or one plain word past three letters.
+// Since pass QQ they are read by the TypeScript compiler (the global install, as tools/rules-block.mjs finds it), not by a pattern: a
+// template holding another template (`There ${n === 1 ? 'is one dot' : `are ${n}`}.`) was cut at its inner mark by the old pattern, so
+// the piece of code between read as prose with a space before its mark, and every string after it was read from the wrong end. Each part
+// of a template is now read with ${} standing where its value goes, and a string inside that value is read by itself.
+const ts = createRequire(import.meta.url)(execSync('npm root -g').toString().trim() + '/typescript');
 function proseStrings(source) {
-  const out = [];
-  const re = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g;
-  let m;
-  while ((m = re.exec(source))) { const t = m[1] ?? m[2] ?? m[3]; if (t && (t.includes(' ') || (/^[A-Za-z]+$/.test(t) && t.length > 3))) out.push(t); }
-  return out;
+  const out = []; const keep = (t) => { if (t && (t.includes(' ') || (/^[A-Za-z]+$/.test(t) && t.length > 3))) out.push(t); };
+  const walk = (node) => {
+    if (ts.isTemplateExpression(node)) keep(node.head.text + node.templateSpans.map((s) => '${}' + s.literal.text).join(''));
+    else if (ts.isStringLiteralLike(node)) keep(node.text);
+    ts.forEachChild(node, walk);
+  };
+  walk(ts.createSourceFile('read.jsx', source, ts.ScriptTarget.Latest, false, ts.ScriptKind.JSX)); return out;
 }
+ok('a template inside a template is read whole: its slip is caught, and its own marks are not taken for one (pass QQ, both planted)',
+  proseStrings("const a = `There ${n === 1 ? 'is one dot' : `are ${n} dots`} here.`;").every((t) => !/ [,.;:!?]/.test(t)) && proseStrings("const a = `There ${n === 1 ? 'is one dot' : `are ${n} dots`} here .`;").some((t) => / \./.test(t)));
 
 // Since pass NE a run of single letters may set its letters two spaces apart (Start or end of the name's close, P  D  N  X, since three
 // spaces wrapped it onto two rows in the dark theme's paper at 375 pixels): a run's gaps are layout, not prose, so the run is set aside
@@ -41,10 +52,10 @@ const QUOTED_AS_PRINTED = /provide for the common defence, promote the general W
 const LETTER_RUN = /\bkind: 'letters', text: '[A-Za-z.?!](?: +[A-Za-z.?!])+'/g;
 for (const file of ['src/logic.mjs', 'src/ui.jsx']) {
   const src = readFileSync(file, 'utf8');
-  // Comments are for developers and may quote anything; strip them so only prose is checked.
+  // Comments are for developers and may quote anything; the compiler reads past them, so only prose is checked.
   // Identifiers are code, not prose: strip id fields, module id lists and requires lists before scanning.
-  const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/\b(id|courseId|moduleId|toModuleId): '[^']*'/g, '').replace(/\b(requires|moduleIds|courseIds|generators): \[[^\]]*\]/g, '').replace(/\bSAY_ALONG_(?:LESSONS|WAITS) = \[[^\]]*\]/g, '').replace(LETTER_RUN, '').replace(QUOTED_AS_PRINTED, 'the words as printed');   // the standards' two phrases (pass ON), the say-along's module id lists (pass MT), and a run of letters (pass NE)
-  const strings = proseStrings(code);
+  const code = src.replace(/\b(id|courseId|moduleId|toModuleId): '[^']*'/g, '$1: 0').replace(/\b(requires|moduleIds|courseIds|generators): \[[^\]]*\]/g, '$1: []').replace(/\bSAY_ALONG_(LESSONS|WAITS) = \[[^\]]*\]/g, 'SAY_ALONG_$1 = []').replace(LETTER_RUN, 'kind: 0').replace(QUOTED_AS_PRINTED, 'the words as printed');   // the standards' two phrases (pass ON), the say-along's module id lists (pass MT), and a run of letters (pass NE); each leaves whole code behind it, since the compiler reads it (pass QQ)
+  const strings = proseStrings(code).filter((t) => !/@media|@keyframes/.test(t));   // a style sheet is code (pass QQ: the old pattern never read it whole)
   for (const [pattern, american, detect] of BRITISH) {
     const hits = strings.filter((t) => detect.test(t.replace(/\$\{[^}]*\}/g, 'X'))).slice(0, 3);
     ok(`${file}: no British spelling where American is ${american}`, hits.length === 0, hits.map((h) => JSON.stringify(h.slice(0, 60))).join(' | '));
@@ -52,13 +63,13 @@ for (const file of ['src/logic.mjs', 'src/ui.jsx']) {
   ok(`${file}: no em dashes in prose`, !strings.some((t) => t.includes('\u2014')), strings.filter((t) => t.includes('\u2014')).slice(0, 2).join(' | '));
   ok(`${file}: no double spaces in prose`, !strings.some((t) => /\S  \S/.test(t)), strings.filter((t) => /\S  \S/.test(t)).slice(0, 2).join(' | '));
   const plain = (t) => t.replace(/\$\{[^}]*\}/g, 'X');
-  const isProse = (t) => !/@media|@keyframes|\{ *[a-z-]+ *:/.test(t) && !/\+ \?|= \?|\? =|÷ \?|× \?|as \?/.test(t) && t.trim() !== '?';
+  const isProse = (t) => !/@media|@keyframes|\{ *[a-z-]+ *:/.test(t) && !/\+ \?|= \?|\? =|÷ \?|× \?|as \?/.test(t) && t.trim() !== '?' && !/^M-?[\d.]/.test(t);   // nor a drawing's path (M-6.4 1 Q-6 -5), numbers alone (pass QQ)
   const spaced = (t) => isProse(t) && (/ [,.;:!?]/.test(plain(t)));
   ok(`${file}: no space before punctuation`, !strings.some((t) => spaced(t) && !/\.\.\./.test(t)), strings.filter((t) => spaced(t) && !/\.\.\./.test(t)).slice(0, 2).map((t) => JSON.stringify(t.slice(0, 60))).join(' | '));
 }
 ok('the two phrases quoted as Texas prints them are set aside whole, and the same slips in other words are not (pass ON, planted)',
   /defence/.test('the common defence of the town'.replace(QUOTED_AS_PRINTED, 'the words as printed')) && / !/.test('Look at the Alamo !'.replace(QUOTED_AS_PRINTED, 'the words as printed')) && !/defence| !/.test('"provide for the common defence, promote the general Welfare" and "Remember the Alamo !"'.replace(QUOTED_AS_PRINTED, 'the words as printed')));
-{ const sample = "{ say: 'Four  letters.', show: { kind: 'letters', text: 'P  D  N  X' } }"; const left = proseStrings(sample.replace(LETTER_RUN, ''));
+{ const sample = "{ say: 'Four  letters.', show: { kind: 'letters', text: 'P  D  N  X' } }"; const left = proseStrings(sample.replace(LETTER_RUN, 'kind: 0'));
   ok('a run of single letters spaced two apart is layout, set aside, while a double space in the sentence beside it is still caught (pass NE; the sentence planted beside P  D  N  X)', left.length === 1 && /\S  \S/.test(left[0]) && !left.some((t) => t.includes('P  D'))); }
 // Since pass NE (pass ND's delivery found What's new's line on the dark theme's ruled-out answer saying grey, while this test read only
 // src/logic.mjs and src/ui.jsx): the stories' prose and docs/WHATS-NEW.md, which educators read in the What's new pop-up and on its More
@@ -67,7 +78,7 @@ ok('the two phrases quoted as Texas prints them are set aside whole, and the sam
 // in What's new), caught.
 const proseSlips = (strings) => { const hits = []; for (const [, american, detect] of BRITISH) for (const t of strings) if (detect.test(t.replace(/\$\{[^}]*\}/g, 'X'))) hits.push(american + ': ' + t.slice(0, 50));
   for (const t of strings) { if (t.includes('\u2014')) hits.push('em dash: ' + t.slice(0, 50)); if (/\S  \S/.test(t)) hits.push('double space: ' + t.slice(0, 50)); } return hits; };
-const storyStrings = (src) => proseStrings(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/STORIES\[(['"])[^'"]*\1\]/g, '').replace(/(['"])[a-z0-9-]+\1\s*:/g, ''));
+const storyStrings = (src) => proseStrings(src.replace(/STORIES\[(['"])[^'"]*\1\]/g, 'STORIES.x').replace(/(['"])[a-z0-9-]+\1\s*:/g, 'x:'));
 { const src = readFileSync('src/stories.mjs', 'utf8'); const slips = proseSlips(storyStrings(src)); const planted = src.replace("title: 'Chloe and the catalog of", "title: 'Chloe and the catalogue of");
   ok('src/stories.mjs: no British spelling where the house writes American, no em dash and no double space in prose (pass NE; the college story\'s old catalogue, planted, caught)', slips.length === 0 && planted !== src && proseSlips(storyStrings(planted)).length > slips.length, slips.slice(0, 3).join(' | ')); }
 { const news = readFileSync('docs/WHATS-NEW.md', 'utf8').split('\n'); const slips = proseSlips(news); const planted = news.map((l) => l.replace('stays visible behind its gray,', 'stays visible behind its grey,'));

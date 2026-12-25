@@ -21,7 +21,7 @@ const START_WAITS = ['letter-names 4']; const startWaited = [];   // Big letters
 // until its course's review names it or shows what the line says. The list may only shrink. Since round two's lesson read it holds
 // the lone icon too, and the lines that open with an instruction word (Two steps' and Three steps' cups, spoons and chair on "Listen
 // to both steps", Colours' coat on "Look at your clothes.").
-const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'sort-by-looks:ball', 'sort-by-looks:sock', 'kinds-of-rocks:flatrock', 'rocks-soil-and-water:drop', 'people-who-shaped-us:quarter', 'people-who-shaped-us:globe', 'land-water-and-weather:sun', 'land-water-and-weather:ocean', 'tools-that-help:fridge', 'tools-that-help:tablet', 'tools-that-help:ball', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball', 'longer-and-heavier:teacup'];
+const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'sort-by-looks:ball', 'sort-by-looks:sock', 'kinds-of-rocks:flatrock', 'rocks-soil-and-water:drop', 'people-who-shaped-us:quarter', 'people-who-shaped-us:globe', 'land-water-and-weather:sun', 'land-water-and-weather:ocean', 'tools-that-help:fridge', 'tools-that-help:tablet', 'tools-that-help:ball', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball'];
 const pairPictureWaited = new Set();
 // Sign-in animals older lessons show and never name (EARMARKS A159, pass NX; they wait on A185): until pass NX the check of a picture's name read icons and
 // art alone, so each of these passed. Each waits by module and name, as A49's drawn things do above, until its course's review names it,
@@ -121,7 +121,9 @@ const PICTURE_NAMES = {
   // Pass OM (engineer E3): a story picture (Adding to and Taking away), named by its things and their place (om3Nouns: the ducks and the
   // pond, the birds and the branch), duck or ducks, bird or birds. What the line says of how many are there, come, go or are left, and that
   // the picture shows it, the rules test's truth judge reads (om3tLesson).
-  sum: { every: true, unnamed: (h, said) => L.om3Nouns(h).filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Since pass QQ (engineer KC5) Joining and taking away's too, to ten: the birds and the fence, the ducks and the pond, the cars and the
+  // rug, or the dots (qq5Nouns); a picture neither reader knows names nothing and is caught by the rules test.
+  sum: { every: true, unnamed: (h, said) => [...L.om3Nouns(h), ...L.qq5Nouns(h)].filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // Pass OM (engineer E4): real things shaped like the solids (Balls, blocks, cans and cones), named by every one it shows, each by its own
   // word (om4Heard: ball, never by a beach ball's ball, beach ball, block, present, drum, can, party hat, play cone). What the line says of
   // each one's shape, what it does and what it has, the rules test's truth judge reads (om4tLesson).
@@ -160,19 +162,65 @@ const PICTURE_NAMES = {
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).
+  // A child's artwork (pass PP, engineer PA2: My picture tells and Make it, then tell about it): a line names every picture it shows, by the
+  // word or two that tell it (pp2Heard: up and down, the round one, a boat and torn paper); that what the line says of it is so, the rules
+  // test's truth judge reads (pp2tLesson).
+  made: { every: true, unnamed: (h, said) => L.pp2Tokens(h).filter((t) => !L.pp2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp2Name(t)) },
   civic: { every: true, unnamed: (h, said) => L.op4Tokens(h).filter((t) => !L.op4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.op4Name(t)) },
+  // Music (pass PP, engineer PB1: Sing and shake and Copy the beat): a line names every picture it shows, a thing to play by its name or by what
+  // we do with it, the teacher's sign by the teacher or the hand, and a row by its three sounds and its wait in order (pp4Heard); that what the line says
+  // of it is so, the rules test's truth judge reads (pp4tLesson).
+  music: { every: true, unnamed: (h, said) => L.pp4Tokens(h).filter((t) => !L.pp4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp4Name(t)) },
+  // Music, and people and things moving to it (pass PP, engineer PB2: Move to the music and How the music moves): a line names every picture
+  // it shows, by its words (pp5Heard: the drum and how it plays, Petra, her feet and how fast, or what a music does); that what the line says
+  // of it is so, the rules test's truth judge reads (pp5tLesson).
+  dance: { every: true, unnamed: (h, said) => L.pp5Tokens(h).filter((t) => !L.pp5Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp5Name(t)) },
+  // A move, a balance, a part of a body, a thing that tips, footprints or a chalk path (pass PP, engineer PC1), named by the lesson's own words for it (pp7Heard, beside its lessons).
+  active: { every: true, unnamed: (h, said) => L.pp7Tokens(h).filter((t) => !L.pp7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp7Name(t)) },
+  // Moves in order (pass PP, engineer PC2: Do what I do and One move, then the next): a line names every picture it shows, a person by name and each
+  // move by where the hands go, a job's move and what happened by their own words, a row in order by its three moves and a mixed row by the two
+  // that are the wrong way round (pp8Heard); that what the line says of it is so, the rules test's truth judge reads (pp8tLesson).
+  doit: { every: true, unnamed: (h, said) => L.pp8Tokens(h).filter((t) => !L.pp8Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp8Name(t)) },
+  // A food, a body feeling something, moving or resting, a heart or a lunch (pass PP, engineer PC3: Food that helps me grow and Good food and moving
+  // every day): a line names every picture it shows by its words (pp9Heard); that what the line says of it is so, the rules test reads (pp9tLesson).
+  fuel: { every: true, unnamed: (h, said) => L.pp9Tokens(h).filter((t) => !L.pp9Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp9Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
   // the thing beside it; that the picture shows what the line says of it, the rules test's truth judge reads (op2tLesson).
   shop: { every: true, unnamed: (h, said) => L.op2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op2Heard(t)})\\b`, 'i').test(said)) },
+  // Things in a game, workers, parts of a story, parts acted out and pages (pass PP, engineer PB3: Let's pretend, Act out our own story and Look
+  // it up together): a line names every one its picture shows, each by its own word (pp6Heard, pp6Nouns); that the picture shows what the line
+  // says of it, the rules test's truth judge reads (pp6tLesson).
+  stage: { every: true, unnamed: (h, said) => L.pp6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp6Heard(t)})\\b`, 'i').test(said)) },
   // Things to build with, tools and things built (pass OO, engineer EB3: What can we build with? and Tools to build with): a line names every
   // one its picture shows, each by its own word (oo8Heard, oo8Nouns); that the picture shows what the line says of it, the rules test's
   // truth judge reads (oo8tLesson).
   craft: { every: true, unnamed: (h, said) => L.oo8Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo8Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo8Said(`craft:${t}`)) },
+  // Art materials, what each one made, tools with their lines, and pictures made of many things (pass PP, engineer PA1: Paint, clay and crayons
+  // and Art from many things): a line names every one its picture shows, each by its own word (pp1Heard, pp1Nouns); that the picture shows what
+  // the line says of it, the rules test's truth judge reads (pp1tLesson).
+  making: { every: true, unnamed: (h, said) => L.pp1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp1Heard(t)})\\b`, 'i').test(said)).map((t) => L.pp1Said(`making:${t}`)) },
+  // Hands and what they do, the steps that keep us clean and the moments of a day (pass PP, engineer PC4: Clean and healthy, Strong little hands and
+  // Healthy every day): a line names every one its picture shows, each by its own word (pp10Heard, pp10Nouns); that the picture shows what the
+  // line says of it, the rules test's truth judge reads (pp10tLesson).
+  handy: { every: true, unnamed: (h, said) => L.pp10Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp10Heard(t)})\\b`, 'i').test(said)).map((t) => L.pp10Said(`handy:${t}`)) },
+  // A slide, a swing, a place in a school and what a child does there (pass PP, engineer PC5: Playground rules and Safe all over school), held the
+  // same way (pp11Heard, pp11Nouns); that the picture shows what the line says of it, the rules test's truth judge reads (pp11tLesson).
+  safely: { every: true, unnamed: (h, said) => L.pp11Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp11Heard(t)})\\b`, 'i').test(said)).map((t) => L.pp11Said(`safely:${t}`)) },
+  // Two ribbons or two towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting): a line names the ribbon or the
+  // tower, a box where one stands, and every kind of shape (qq8Nouns); that the picture shows what the line says of it, the rules test's truth
+  // judge reads (qq8tLines).
+  lay: { every: true, unnamed: (h, said) => L.qq8Nouns(h).filter((t) => !new RegExp(`\\b${t}(?:s|es)?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  sorted: { every: true, unnamed: (h, said) => L.qq8Nouns(h).filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // Places at school, land and water with their models, landmarks, and a classroom as a photo and as a map (pass OO, engineer EC3): a line
   // names every one its picture shows by its own word (op3Heard, op3Nouns), a map with a star or a ring naming what they mark; that the
   // picture shows what the line says of it, the rules test's truth judge reads (op3tLesson).
   place: { every: true, unnamed: (h, said) => L.op3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op3Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // A friend's art, a hand or a friend by it, and the tools that help us learn (pass PP, engineer PA3): a line names every thing its picture shows by
+  // its own word (pp3Heard, pp3Nouns), a picture by the two things in it or by its line, circle or stripes; that the picture shows what the line
+  // says of it, the rules test's truth judge reads (pp3tLesson).
+  friendart: { every: true, unnamed: (h, said) => L.pp3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp3Heard(t)})\\b`, 'i').test(said)) },
+  learntool: { every: true, unnamed: (h, said) => L.pp3Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.pp3Heard(t)})\\b`, 'i').test(said)) },
   // Problems, things to try, bridges, changes and steps (pass OO, engineer EB4: Find a way to fix it and Plan it, build it, test it): a line
   // names every thing its picture is about by its own word (oo9Heard, oo9Nouns); that the picture shows what the line says of it, the rules
   // test's truth judge reads (oo9tLesson).
@@ -181,12 +229,15 @@ const PICTURE_NAMES = {
   // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.
   folk: { every: true, unnamed: (h, said) => L.op1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op1Heard(t)})\\b`, 'i').test(said)).map((t) => L.op1Said(`folk:${t}`)) },
 };
+// A group past ten (teens, pass QQ) is a count, so it stands on this list; the rules test's qq4tLesson holds each line to the numbers it shows.
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.
 const PICTURES_NOT_NAMED = Object.fromEntries([
   ['writing to read, never a thing a word names: letters and a trace are read for what the line says by their own checks below, at the top of a line only; a printed word is read for a name by no check here, since a reading lesson must not speak it', ['letters', 'print', 'trace']],
   ['a row of shapes or colors in a pattern: the size trap and the counted row in the loop below read it, for size and count, never for a name', ['pattern']],
-  ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'measure', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
+  ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'teens', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'measure', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
+  // Pass QQ (engineer KC6): the lists of ways to make a number and dots beside a cloth, and the hundred chart; the rules test's qq6t block reads each line against them.
+  ['a list of the ways to make a number, or the rows of a hundred chart: the rules test (the qq6t block) reads each line that shows one, its numbers against the drawing', ['split', 'hundred']],
 ].flatMap(([why, kinds]) => kinds.map((k) => [k, why])));
 // A line that opens with an instruction word: the checks below the skip in the loop, and the judge's kinds not marked every, leave it out.
 const INSTRUCTION = /^(read|find|look|listen|touch|say|tap|sound|count|start|try|watch|now|what)\b/i;
@@ -245,8 +296,9 @@ for (const mod of L.MODULES) {
     }
     // A row (pass MA) holds two or three things drawn at one scale: ui.jsx draws only the first three, so a fourth would vanish
     // without a word, and only a sign-in animal, a shape or an icon has the size the row scales by; since pass NK a shape item too (Any
-    // size, any turn's and Rectangles' shapes), which the row draws at its own size, big or little (itemScale).
-    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && ['pic', 'shape', 'icon', 'item'].includes(h.kind)))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
+    // size, any turn's and Rectangles' shapes), which the row draws at its own size, big or little (itemScale); since pass PP one scribble of a child's (made:round.b), drawn as wide as
+    // the icons beside it (My picture tells sets it by the thing it looks like and the thing she says it is).
+    if (show.kind === 'row' && !(Array.isArray(show.items) && show.items.length >= 2 && show.items.length <= 3 && show.items.every((h) => h && (['pic', 'shape', 'icon', 'item', 'solid'].includes(h.kind) || (h.kind === 'real' && h.show.length === 1) || (h.kind === 'made' && /^[a-z]+\.[brgp]$/.test(h.show)))))) mismatches.push(`${mod.id}: "${line.say}" shows a row the screen cannot draw whole`);
     // A counted row (pass MA): one to five shapes with no missing piece, and beside dots in a pair, the dots' own cell of 34. This
     // and the row check run before the instruction skip too, since the size trap's second line ("Count each group...") shows
     // counted rows (the code check's second read, pass MG: six little circles there passed every test).
@@ -273,8 +325,10 @@ for (const mod of L.MODULES) {
       const spelled = words.every((w) => w.length > 1 && /^[a-z]+$/.test(w)) && words.join('').length >= 3 && new Set(words.map((w) => w.length)).size === 1 && words.length >= 2 && !words.some((w) => said.includes(w));
       // a word shown must be said; a single letter shown must be said as a letter; split syllables must appear joined
       // Since pass NK an end mark shown is said by its name (End marks' "a question mark" over ?), and no mark is read as a pattern.
-      const MARK_SAID = { '.': 'period', '?': 'question mark', '!': 'exclamation point' };
-      const fine = words.every((w) => said.includes(w.toLowerCase()) || (MARK_SAID[w] ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
+      // Since pass QQ (engineer KC5) a sign in a number sentence is said by its name (4 + 3 = 7, "four plus three equals seven"), and a number
+      // up to ten as its word; + and = had no name here, and a + alone was read as a pattern, which threw.
+      const MARK_SAID = { '.': 'period', '?': 'question mark', '!': 'exclamation point', '+': 'plus', '\u2212': 'minus', '=': 'equals', ...Object.fromEntries(OE4_WORD.map((w, i) => [String(i), w])) };
+      const fine = words.every((w) => said.includes(w.toLowerCase()) || (Object.hasOwn(MARK_SAID, w) ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
       if (!fine) mismatches.push(`${mod.id}: "${line.say}" shows "${show.text}"`);
       // A highlight lights the same part of every word (the at in cat and hat), or, since pass MC, one letter among single letters
       // when the line names it (This is the letter H, over A and H), so the voice and the gold letter point at the same shape.
@@ -315,7 +369,7 @@ const oe2NamesPicture = (q) => { const v = q.visual && q.visual.kind === 'glance
     else if (v.kind === 'icon') fine = text.includes(String(v.name).split('~')[0]);
     else if (v.kind === 'dots') fine = text.includes(NUMBER_BY_VALUE[v.count]) || text.includes(String(v.count)) || /how many|count/.test(text);
     else if (v.kind === 'tens') fine = text.includes(String(v.count * 10)) || /how many|count|tens/.test(text);
-    else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more/.test(text) || text.includes(String(v.filled));
+    else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more|how many dots/.test(text) || text.includes(String(v.filled));
     else if (v.kind === 'pair') fine = [v.a, v.b].every((h) => (h.kind ? text.includes(h.colour || '') || text.includes(h.shape || h.name || '') || (h.kind === 'dots' && (text.includes(NUMBER_BY_VALUE[h.count]) || /more|fewer|how many|count/.test(text))) : text.includes(h.shape)));
     else if (v.kind === 'item') fine = text.includes(v.shape) || text.includes(v.colour);
     else if (v.kind === 'face') fine = text.includes(v.feeling);   // pass MD
@@ -400,7 +454,10 @@ ok('every spoken lesson line reads like a person talking', fragments.length === 
 // things the question names passes.
 const oe2CoverPlants = !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'dots', count: 3, at: [[0, 0], [1, 0], [2, 0]], box: [3, 2] } } })
   && oe2NamesPicture({ story: null, prompt: 'Did you see the stars?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } })
-  && !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } });
+  && !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'spots', thing: 'star', at: [[0, 0]], box: [3, 2] } } })
+  // A covered ten frame's dots are counted, as Six to ten asks (pass QQ), and one no word names fails.
+  && oe2NamesPicture({ story: null, prompt: 'How many dots did you see?', visual: { kind: 'glance', show: { kind: 'tenframe', filled: 7 } } })
+  && !oe2NamesPicture({ story: null, prompt: 'Which one?', visual: { kind: 'glance', show: { kind: 'tenframe', filled: 7 } } });
 ok('every young-learner question names or points at its picture, a quick look\'s covered group read by what it holds (since pass OE; a covered group no word names, planted, caught)', qbad.length === 0 && oe2CoverPlants, '\n  ' + qbad.slice(0, 12).join('\n  '));
 ok('every lesson picture matches the words spoken over it', mismatches.length === 0, '\n  ' + mismatches.slice(0, 12).join('\n  '));
 // A row inside a pair (pass MW, from looking at One cat, two cats in the real page, where "Here is one cup, and here are two cups."
@@ -616,21 +673,23 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // hears, said count past). Read here: each read-aloud lesson's questions over 60 seeds, their explanations and More Info reasons,
 // for the counting phrases count past and count on, which the lesson's script must say whenever its questions do.
 { const PHRASES = ['count past', 'count on'];
+  // The phrase as whole words, so Count only the dots below is not count on (pass QQ, test fixer U1).
+  const says = (t, p) => new RegExp(`\\b${p}\\b`).test(t);
   // The start-with lines that wait for their grade's pass (START_WAITS, EARMARKS A27) all still wait. The label counts the list itself,
   // never a number written by hand: it said "the two" while the list held one, since pass MM gave Big letters' apple a line of its own.
   { const stale = START_WAITS.filter((x) => !startWaited.includes(x)); const one = START_WAITS.length === 1;
     ok('the ' + (one ? 'one start-with line that waits for its grade' : START_WAITS.length + ' start-with lines that wait for their grades') + ' (EARMARKS A27) ' + (one ? 'still waits, and comes' : 'still wait, and come') + ' off the list once fixed', stale.length === 0, `fixed ${stale.join('; ')}`); }
-  // Kindergarten's four wait for its sweep (EARMARKS A25); the list may only shrink, and a lesson fixed comes off it.
-  const WAITING = ['comparing-numbers: count past', 'sorting: count past', 'more-and-fewer-10: count past', 'picture-graphs-k: count on'];
+  // Kindergarten's four waited for its sweep (EARMARKS A25) until pass QQ rebuilt them; the list stays empty.
+  const WAITING = [];
   const missing = [];
   for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) {
     let script = ''; try { script = L.readAloudScript(m).map((l) => (typeof l === 'string' ? l : l.say || l.text || '')).join(' ').toLowerCase(); } catch (e) { continue; }
     const heard = new Set();
-    for (const g of new Set(m.generators || [])) for (let sd = 1; sd <= 60; sd++) { let q; try { q = L.generateQuestion(g, sd); } catch (e) { continue; } if (!q) continue; const words = [q.explain || '', ...Object.values(q.whyNot || {}).map((e) => (L.whyNotSentence ? L.whyNotSentence(e) : ''))].join(' ').toLowerCase(); for (const p of PHRASES) if (words.includes(p)) heard.add(p); }
-    for (const p of heard) if (!script.includes(p)) missing.push(`${m.id}: ${p}`);
+    for (const g of new Set(m.generators || [])) for (let sd = 1; sd <= 60; sd++) { let q; try { q = L.generateQuestion(g, sd); } catch (e) { continue; } if (!q) continue; const words = [q.explain || '', ...Object.values(q.whyNot || {}).map((e) => (L.whyNotSentence ? L.whyNotSentence(e) : ''))].join(' ').toLowerCase(); for (const p of PHRASES) if (says(words, p)) heard.add(p); }
+    for (const p of heard) if (!says(script, p)) missing.push(`${m.id}: ${p}`);
   }
   const fresh = missing.filter((x) => !WAITING.includes(x)); const stale = WAITING.filter((x) => !missing.includes(x));
-  ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script, but for the four kindergarten lessons that wait (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }
+  ok('a counting phrase a pre-reader hears after an answer (count past, count on) is said in that lesson\'s spoken script (EARMARKS A25)', fresh.length === 0 && stale.length === 0, `new ${fresh.join('; ')} fixed ${stale.join('; ')}`); }
 // Nothing in the app component's body reads a state declared lower down (pass MI, the late fixes: a ref set in the body above
 // moduleId's useState line crashed every story screen, and only where its && reached moduleId, so the smoke test, which draws the
 // first screen, never saw it; question-screens found it). Read here: the body's own lines (two spaces in), a state's first value,
@@ -1371,6 +1430,15 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const oldAct = act && { lesson: { ...act.mod.lesson, script: act.mod.lesson.script.map((l, k) => (k === 7 ? { ...l, say: 'At story time, you read a book together. At bedtime, you sleep in your bed.' } : l)) } };
   const near = !!oldFit && !!oldAct && lessonFlowFlags(oldFit).some((f) => /monotone/.test(f)) && lessonFlowFlags(oldAct).some((f) => /open with "at"/.test(f));
   ok(`the young lessons read for flow: no lesson over its count as pass MS found it, none under it either (a fallen count is written down), and none in a lesson built since (${all.length} lessons; near misses caught)`, all.length >= 70 && over.length === 0 && stale.length === 0 && staleCaught && near, [...over, ...stale].join(' | ')); }
+// Kindergarten's numbers read for flow too (pass QQ, test fixer U1): the thirteen number lessons of Counting, rebuilt and heard line by line,
+// hold no choppy or even run, no three sentences in a row that open with one word, inside a line or across two, as the pre-K lessons built
+// since pass MS do. One line is a chant said slowly on purpose, two words at a time (Fourteen, forty. Fifteen, fifty.), and it is told by
+// its own words, so any other flag in its lesson still fails. Planted: One more, one less's second line as it first stood.
+{ const { lessonFlowFlags } = await import('../tools/lesson-flow.mjs'); const NUMBERS = ['count-to-5', 'count-to-10', 'tracing-numbers', 'one-more-one-less', 'comparing-numbers', 'more-and-fewer-10', 'eleven-to-twenty', 'to-twenty-and-back', 'joining-and-taking-away', 'making-ten', 'ways-to-make-k', 'counting-by-tens', 'count-to-100'];
+  const plain = (m) => ({ ...m, lesson: { ...m.lesson, script: m.lesson.script.map((l) => ({ ...l, say: l.say.replace(/Fourteen, forty\. Fifteen, fifty\. .*Nineteen, ninety\./, 'Fourteen, forty, and all the others up to nineteen, ninety.') })) } });
+  const chants = NUMBERS.filter((id) => plain(L.getModule(id)).lesson.script.some((l, i) => l.say !== L.getModule(id).lesson.script[i].say)); const flat = NUMBERS.map((id) => [id, lessonFlowFlags(plain(L.getModule(id)))]).filter(([, f]) => f.length);
+  const old = L.getModule('one-more-one-less'); const plant = lessonFlowFlags({ ...old, lesson: { ...old.lesson, script: old.lesson.script.map((l, i) => (i === 1 ? { ...l, say: 'Add one more dot. Now there are five. One more than four is five.' } : l)) } });
+  ok(`kindergarten's ${NUMBERS.length} number lessons read for flow, line by line and across lines, but for one chant (pass QQ; an old line planted, caught)`, flat.length === 0 && chants.join() === 'eleven-to-twenty' && plant.some((f) => /line 2: choppy/.test(f)), flat.map(([id, f]) => `${id}: ${f.join('; ')}`).join(' | ')); }
 // A moment with more than one wrong voice offers each in turn (pass MS, round two's code check: with its branch never taken, no check
 // failed): across its seeds, p4-fit-voice offers each moment's every wrong voice the lesson's words give it. Since pass NY (EARMARKS
 // A181: the big outside voice was the wrong choice in five of six rows) the three loud moments, the far-away friend, the call of over
@@ -1382,6 +1450,12 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const soft = ['A whisper', 'An inside voice', 'A kind, soft voice'];
   ok('each loud moment meets all three softer voices, and each quiet moment the big outside voice alone, a loud moment dealt about half the time (pass MS, round two; pass NY)', offered.size === 8 && LOUD.every((s) => offered.has(s) && offered.get(s).size === 3 && soft.every((v) => offered.get(s).has(v)))
     && [...offered].filter(([s]) => !LOUD.includes(s)).every(([, v]) => v.size === 1 && v.has('A big outside voice')) && loud >= 240 && loud <= 360, JSON.stringify({ loud, offered: [...offered].map(([s, v]) => [s, [...v]]) })); }
+// Kindergarten Counting's shapes, measuring, sorting, graphs and coins (pass QQ, test fixer U2), their paragraphs too: none holds a choppy
+// or an even run or three sentences in a row that open with one word. Planted: Sorting's fourth line as it first stood.
+{ const { lessonFlowFlags } = await import('../tools/lesson-flow.mjs'); const IDS = ['shapes', 'tracing-shapes', 'solids', 'longer-and-heavier', 'heavier-and-holds-more', 'sorting', 'picture-graphs-k', 'coins-k'];
+  const flat = IDS.map((id) => [id, lessonFlowFlags(L.getModule(id))]).filter(([, f]) => f.length); const old = L.getModule('sorting');
+  const plant = lessonFlowFlags({ ...old, lesson: { ...old.lesson, script: old.lesson.script.map((l, i) => (i === 3 ? { ...l, say: 'They are the same circles and squares, but a new rule makes new groups. So say your rule. How are these shapes sorted? By color this time.' } : l)) } });
+  ok(`kindergarten's ${IDS.length} lessons on shapes, measuring, sorting, graphs and coins read for flow, line by line and across lines (pass QQ; an old line planted, caught)`, flat.length === 0 && plant.some((f) => /line 4: choppy/.test(f)), flat.map(([id, f]) => `${id}: ${f.join('; ')}`).join(' | ')); }
 // Every look a picture names is drawn (pass MW, round two's code read: with 'crayon~broken' taken out of ICON_LOOKS and 'cat~asleep'
 // out of StudentPicture's faces, the crayon drew whole and the cat drew nothing, and every check passed). An icon's look (name~look)
 // must be a key of ICON_LOOKS and a drawn animal's a key of StudentPicture's faces, both read from ui.jsx, for every lesson line's
@@ -1726,8 +1800,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // test's PREK_DERIVE replaced its derivation; a module id is global for the same reason (pass GL). Every generator key in src/logic.mjs
 // and every derivation key in tests/logic.test.mjs's PREK_DERIVE is read from the source, and a key written twice fails; the near miss
 // is the source with Say it to fit's yes or no written again. Since round one's code check an id written with a factory call
-// ('pm-same-animals': themedSame(...)) is read too, every id the source builds from a name (pl-hear-, pl-lines-, k5-, k10-, wr-) keeps
-// to that name's pattern and no written id takes one, and the near misses add a second themedSame id, a written k5- id and a
+// ('pm-same-animals': themedSame(...)) is read too, every id the source builds from a name (pl-hear-, pl-lines-, wr-, and until pass QQ k5- and k10-) keeps
+// to that name's pattern and no written id takes one, and the near misses add a second themedSame id, a written wr- id and a
 // derivation written twice.
 { const src = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8'); const rules = readFileSync(new URL('./logic.test.mjs', import.meta.url), 'utf8');
   const twice = (keys) => { const seen = new Map(); for (const k of keys) seen.set(k, (seen.get(k) || 0) + 1); return [...seen].filter(([, n]) => n > 1).map(([k]) => k); };
@@ -1737,7 +1811,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // and since pass NL the small letters banks, built by one factory for each lesson (smallLetterBanks: p4-sml- for Small letters, p4-kpuy- for
   // Almost the same, p4-eirt- for More small letters), each factory's tag written once, since a second call with one tag would replace the
   // first's banks with no error, as a key written twice would.
-  const BUILT = /^(?:pl-(?:hear|lines)-|k(?:5|10)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)/;
+  const BUILT = /^(?:pl-(?:hear|lines)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)/;
   const factoryTags = (t) => [...t.matchAll(/\b(?:shapeBanks|smallLetterBanks)\([A-Z][A-Z0-9_]*, '([a-z0-9-]+)'\)/g)].map((m) => m[1]);
   const deriveBlock = rules.slice(rules.indexOf('const PREK_DERIVE = {'), rules.indexOf('\n};', rules.indexOf('const PREK_DERIVE = {')));
   // Since pass NF (round one's code read) a derivation key is read wherever it stands on a line, as a generator key is: PREK_DERIVE writes
@@ -1746,7 +1820,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const gens = genKeys(src); const genTwice = twice([...gens, ...factoryTags(src)]); const deriveTwice = twice(deriveKeys);
   const built = Object.keys(L.GENERATORS).filter((k) => !gens.includes(k)); const builtOk = built.every((k) => BUILT.test(k)) && !gens.some((k) => BUILT.test(k));
   const plant = twice(genKeys(src + "\n  'p4-fit-yesno': (rng) => null,\n")).includes('p4-fit-yesno') && twice(genKeys(src + "\n  'pm-same-animals': themedSame(MATCH_THEMES.animals),\n")).includes('pm-same-animals')
-    && genKeys("\n  'k5-more': (rng) => null,\n").some((k) => BUILT.test(k)) && twice([...deriveKeys, 'p4-they-yesno']).includes('p4-they-yesno')
+    && genKeys("\n  'wr-more': (rng) => null,\n").some((k) => BUILT.test(k)) && twice([...deriveKeys, 'p4-they-yesno']).includes('p4-they-yesno')
     && twice(genKeys(src + "\n  'p4-fit-yesno': rng => null,\n")).includes('p4-fit-yesno') && twice(genKeys(src + "\n  'zz-one': (rng) => null, 'p4-fit-yesno': (rng) => null,\n")).includes('p4-fit-yesno')
     && twice(deriveKeysOf(deriveBlock.replace("'p4-hiw-yesno': (q) => nfSaysIt(q),", "'p4-hiw-yesno': (q) => nfSaysIt(q), 'p4-hiw-pic': (q) => null,"))).includes('p4-hiw-pic')
     && factoryTags(src).length === 5 && twice(factoryTags(src + "\n  ...smallLetterBanks(KPUY4, 'p4-sml'),\n")).includes('p4-sml');
@@ -2386,7 +2460,10 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // draw one small picture beside a paragraph, and their paintings were chosen to stand for it.
 const PAINTED_OTHERWISE = { 'now-next-later waking up': 'sitting up in his bed and stretching', 'match-the-shapes the rectangle': 'a wooden door', 'match-the-shapes the circle': 'a round clock', 'which-is-heavier the bag of books': 'one cloth bag full of books',
   'what-the-earth-gives-us the wet sand': 'a castle of damp sand', 'what-people-need meal': 'one plate of rice, beans and orange squash', 'what-people-need clothes': 'one small purple coat on a hook', 'what-people-need house': 'sitting at a kitchen table',
-  'find-it-on-a-map the map': 'a simple drawing of a room from above', 'our-class-votes the bear book': 'one with a brown bear on its cover', 'our-class-votes the truck book': 'one with a red truck on its cover' };
+  'find-it-on-a-map the map': 'a simple drawing of a room from above', 'our-class-votes the bear book': 'one with a brown bear on its cover', 'our-class-votes the truck book': 'one with a red truck on its cover',
+  // Pass PP: a painting tells its people by their looks, so a line that names what Petra, Dad, Winslow, Orla, Briony, Ezekiel or Linnea does is held by the doing.
+  'move-to-the-music Petra standing still': 'standing still on a living room rug', 'how-the-music-moves Winslow keeping still': 'standing still on a classroom rug', 'how-the-music-moves Orla keeping still': 'sitting still in a purple wheelchair',
+  'move-in-order Briony putting her arms up high': 'with both arms straight up high', 'ask-about-the-art maker': 'holding a paintbrush and standing at an easel', 'ask-about-the-art looker': 'standing beside him and looking at the painting' };
 // Reading a picture graph's painting shows the graph before its pictures go on. (Things we buy, help we pay for's showed a barber chair and no
 // haircut until round two's fixes; a barber ready to give a haircut stands beside the chair now.)
 const PAINTING_WAITS = ['reading-a-picture-graph the dog', 'reading-a-picture-graph the pig'];

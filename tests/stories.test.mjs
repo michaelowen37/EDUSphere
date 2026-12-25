@@ -411,8 +411,9 @@ for (const [, cs, id] of LONG_ENTRIES) {
   ok('the flow rules read "his teacher, Mr. Beto, sat down" as one sentence, and "I saw Mr. Beto. He waved." as two', sentencesOf('But his teacher, Mr. Beto, sat down beside him on the rug.').length === 1 && sentencesOf('I saw Mr. Beto. He waved.').length === 2 && sentencesOf('Ms. Reyes said the rule. Dr. King spoke.').length === 2); }
 
 // No two stories share a title (pass MJ, the story check: pre-K 3's Two buckets shared kindergarten's, so the Story Log and the book
-// listed two stories one name). Seven shared titles remain (EARMARKS A24); the number may only fall, and a renamed story comes off.
-{ const SHARED_LIMIT = 7;
+// listed two stories one name). Four shared titles remain (EARMARKS A24; seven until pass PP renamed kindergarten's three, The slow night,
+// The boat on the library wall and A fish or a rabbit?); the number may only fall, and a renamed story comes off.
+{ const SHARED_LIMIT = 4;
   const seen = new Map();
   const add = (title, id) => { const t = String(title).toLowerCase(); if (!seen.has(t)) seen.set(t, []); seen.get(t).push(id); };
   for (const [id, s] of Object.entries(STORIES)) add(s.title, id);
@@ -459,8 +460,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'yellow-and-green': 'the lesson\'s banana and grass and "easy to see ... because the colors are different", said as "like" and "tell apart"',
   };
   // tell-and-show (kindergarten technology) joined in round two, when a sentence of two words stopped counting as an echo.
-  const MORAL_WAITING = ['tell-and-show', 'teen-numbers', 'subtracting-to-20', 'writing-numbers', 'quick-looks', 'counting-to-120', 'number-sentences-and-stories', 'solid-shapes-1', 'measuring-length', 'tallies-and-graphs', 'kinds-of-weather', 'hot-and-cold', 'kinds-of-rocks', 'our-flag-and-holidays', 'families-and-traditions', 'signs-around-town', 'then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'my-listening-body', 'first-then-do', 'my-clear-voice', 'my-turn-and-kind-words', 'my-brain-and-senses', 'remember-it', 'i-wonder', 'plants-we-eat-k', 'seed-to-plant-k', 'farm-animals-k', 'a-day-on-the-farm-k', 'earning-money-k', 'wants-and-needs-k', 'save-spend-share-k', 'borrow-and-make-k', 'lines-shapes-and-colors', 'voices-and-instruments', 'hard-or-soft', 'magnets', 'habitats', 'shapes', 'more-and-fewer-10', 'letter-names', 'rhymes'];
-  const REVIEWED = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk']);
+  const MORAL_WAITING = ['teen-numbers', 'subtracting-to-20', 'writing-numbers', 'quick-looks', 'counting-to-120', 'number-sentences-and-stories', 'solid-shapes-1', 'measuring-length', 'tallies-and-graphs', 'signs-around-town', 'then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'first-then-do', 'seed-to-plant-k', 'farm-animals-k', 'earning-money-k', 'hard-or-soft', 'magnets', 'habitats'];
+  const REVIEWED = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk', 'counting-k']);
   const missed = []; let read = 0;
   for (const c of L.COURSES) { if (!c.readAloud) continue;
     for (const m0 of c.modules) { const m = L.MODULES.find((x) => x.id === m0.id); const s = STORIES[m.id]; if (!s) continue; read += 1;
@@ -620,11 +621,14 @@ for (const [, cs, id] of LONG_ENTRIES) {
     CS652: 'a river seen far below through a train window, the girl inside the train',
     P145: 'sitting on a bench well away from the swing, at no height (pass MV)',
   };
-  const WAITING_K2 = ['S222', 'S263', 'S275', 'S314', 'S338', 'S380', 'S401', 'S407', 'S434', 'S1593', 'S1644', 'S1681', 'S1718', 'S2784', 'S2891', 'S3245', 'S3659', 'S3699', 'S3701', 'S3702', 'S3765', 'S3774', 'D78', 'D99', 'D114', 'D168', 'D176', 'D212', 'D235', 'P69',
+  const WAITING_K2 = ['S338', 'S380', 'S401', 'S407', 'S434', 'S1644', 'S1681', 'S1718', 'S2891', 'S3765', 'D78', 'D99', 'D114', 'D168', 'D176', 'D212', 'D235', 'P69',
     // Since round three's alignment read, the rows whose background holds the street, the creek or the beach. Since pass NZ without
     // S1256, the girl at the parade, whose mom stands behind her on the sidewalk in its prompt (EARMARKS A189), and since round one's
     // picture read without S239, whose dad watches from the foot of the ladder, and S1699, singing to her doll at home, 55 in all.
-    'S374', 'S375', 'S408', 'S1520', 'S1522', 'S1534', 'S1576', 'S1602', 'S1680', 'S1686', 'S1687', 'S1719', 'CS391', 'CS392', 'CS394', 'CS395', 'CS396', 'CS563', 'CS564',
+    'S374', 'S375', 'S408', 'S1602', 'S1680', 'S1686', 'S1687', 'S1719', 'CS392', 'CS395', 'CS563', 'CS564',
+    // Since pass PP without the eighteen rows that story fixer KFS gave a grown-up or took away from the water (S222, S263, S275, S314,
+    // S1520, S1522, S1576, S1593, S2784, S3245, S3659, S3699, S3701, S3702, S3774, CS391, CS394 and CS396; the story read KRS, its G7).
+    // Since pass QQ without S1534, whose mom kneels beside him (writer WQ's Two buckets, told anew).
     // Since pass MV, the rows with a swing (round one's story and picture check).
     'S3071', 'S3694', 'D129', 'D182', 'D205', 'D224'];
   const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
@@ -640,7 +644,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
   // Its near misses: S3910 as round one found it, and as it is now, with his mom on the bench.
   const nearMiss = (t) => RISK.test(t) && CHILD.test(t) && !ADULT.test(t);
   const proven = nearMiss('A small girl cheering on the grass, well to one side of the slide, while a small boy zooms down a tall playground slide, cheerful and neat.') && !nearMiss('A small girl cheering on the grass while a small boy zooms down a tall playground slide, a woman watching from a park bench nearby.')
-    && hits.includes('S1520') && !hits.includes('P124');   // the creek only in its background, and the police officer a grown-up
+    && hits.includes('S1602') && !hits.includes('P124');   // the town street only in its background (S1520, the creek, until pass PP gave it a grandpa, and S1534, the beach, until pass QQ gave it a mom), and the police officer a grown-up
   ok(`a young child near a height, water or a road has a grown-up nearby in every early-years picture row, or its reason is read (${rows} rows read; ${Object.keys(HEIGHT_READ).length} pre-K reasons; ${WAITING_K2.length} of kindergarten to grade 2 waiting)`, rows >= 1400 && proven && unread.length === 0 && stale.length === 0, `unread: ${unread.join(', ')}; listed but no longer hit: ${stale.join(', ')}`); }
 
 // A baby or a toddler has a grown-up near in every early-years picture (pass MS, round three's alignment read, the lesson brief's

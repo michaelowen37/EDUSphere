@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 24, 2026 (kindergarten counting made new, and twenty-five new pre-K lessons on art, music, moving and staying healthy)
+
+- Kindergarten's Counting is new from beginning to end. It has twenty-one lessons now instead of sixteen. Children used to stop at ten, and now they count to twenty and back, and all the way to one hundred. They also find every way to make a number, and they use a balance to put three things in order. When a child taps a wrong answer, the voice says why that one does not fit, and then the child tries again. A child who passed a lesson before still has it.
+- Twenty-five new pre-K lessons are here, eleven for three-year-olds and fourteen for four-year-olds. With them, every skill in the newest recommended Texas pre-K guidelines has a lesson. Children make things with paint and clay, copy a beat, pretend that a box is a boat, keep their balance, and learn when to wash their hands. No food is called bad, and no lesson asks whether a child can do a move, because bodies move in more than one way.
+- We read all of kindergarten again, and we corrected the lines that were not quite true or not quite safe. The fire lesson now says to get out first and call from outside, for example. We also checked twenty-seven older lessons in science, math, reading, technology and psychology, and we corrected what was wrong. The lesson on magnets, for one, no longer lets you think that a magnet pulls every metal.
+- Two flags and a promise now has the words of both pledges, the United States one and the Texas one. A child whose family says them can say them with a grown-up, and the lesson still says that some families choose not to. Every new lesson comes with its own short story, Counting has its first long one, and thirty new Wonder questions ask things like whether you can spill pretend tea.
+
 ## December 24, 2026 (twenty-nine new pre-K lessons in science and social studies)
 
 - Twenty-nine new pre-K lessons are here, thirteen for three-year-olds and sixteen for four-year-olds. The first ones are about finding out. Your child learns what a magnifying glass, a balance scale and a measuring cup can tell us, meets a girl who asks what a snail eats, and finds out what happens to ice in a warm room. Four-year-olds learn to guess first and then try, and they learn that a wrong guess is fine, because now we know.

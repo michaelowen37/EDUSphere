@@ -398,7 +398,9 @@ function TraceShape({ letter, def }) {
 // is cleared the moment the finger lifts and onBackward is told, so the screen can say TRACE_BACK_WORDS, "Start at the green dot and
 // follow the arrow." (traceDirections decides). In pre-K nothing is cleared: the dots guide the order and fail nothing. live keeps the newest paths between renders, so
 // a lift that comes before React has drawn the last move still reads every point the finger made.
-function TracePad({ letter, paths, onChange, disabled = false, tone = null, checkDirection = false, onBackward = null }) {
+// On a short phone a pad under a picture of what to trace is a little smaller (tight), so Check answer stands above the fold: Tracing
+// numbers' and the capitals' ended at 673 in the light theme and 693 in the dark, of 667 (pass QQ, test fixer U1).
+function TracePad({ letter, paths, onChange, disabled = false, tone = null, checkDirection = false, onBackward = null, tight = false }) {
   const ref = useRef(null);
   const drawing = useRef(false);
   const live = useRef(paths); live.current = drawing.current ? live.current : paths;
@@ -420,7 +422,7 @@ function TracePad({ letter, paths, onChange, disabled = false, tone = null, chec
   return (
     <svg ref={ref} viewBox="0 0 100 100" role="img" aria-label={def && def.dots ? `Connect the dots to make a ${letter}` : def && def.line ? 'Draw along the line' : `Trace ${letter}`}
       onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerLeave={end} onPointerCancel={end}
-      style={{ width: '100%', maxWidth: 320, aspectRatio: '1 / 1', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16, touchAction: 'none', cursor: 'crosshair' }}>
+      style={{ width: '100%', maxWidth: tight ? 276 : 320, aspectRatio: '1 / 1', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16, touchAction: 'none', cursor: 'crosshair' }}>
       {def && def.dots && def.strokes[0].map((p, i) => (i === def.strokes[0].length - 1 && p.join() === def.strokes[0][0].join() ? null : (
         <g key={`dot-${i}`}><circle cx={p[0]} cy={p[1]} r="5" fill={C.gold} /><text x={p[0]} y={p[1] - 7} fontSize="7" textAnchor="middle" fill={C.ink} fontFamily={FONT}>{i + 1}</text></g>
       )))}
@@ -438,7 +440,7 @@ function TracePad({ letter, paths, onChange, disabled = false, tone = null, chec
         <g key={`start-${i}`} data-trace-start={i}>
           {/* the starting dot and the direction of the first move */}
           <circle cx={st[0][0]} cy={st[0][1]} r="4.5" fill={C.green} />
-          {(() => { const { tip, ux, uy } = arrowOnStroke(st, cornersOf(def, i)); const l = [tip[0] - ux * 5 - uy * 3.5, tip[1] - uy * 5 + ux * 3.5]; const r = [tip[0] - ux * 5 + uy * 3.5, tip[1] - uy * 5 - ux * 3.5]; return <polygon points={`${tip.join(',')} ${l.join(',')} ${r.join(',')}`} fill={C.green} />; })()}
+          {(() => { const { tip, ux, uy } = arrowOnStroke(st, cornersOf(def, i)); const l = [tip[0] - ux * 7 - uy * 2.8, tip[1] - uy * 7 + ux * 2.8]; const r = [tip[0] - ux * 7 + uy * 2.8, tip[1] - uy * 7 - ux * 2.8]; return <polygon points={`${tip.join(',')} ${l.join(',')} ${r.join(',')}`} fill={C.green} />; })()}
         </g>
       ))}
     </svg>
@@ -468,7 +470,9 @@ function TraceDemo({ letter, animKey = 0, pace = 'slow', nudge = 0 }) {
   const a = strokes[0][0]; const { tip, ux, uy } = arrowOnStroke(strokes[0], cornersOf(def, 0));
   // A small filled arrowhead inside the ink's width (pass KB): it shows on the gray guide ahead of the pen and disappears under
   // the ink as it passes. A wider chevron left two bumps on each side of the ink once it was covered (Mikey's screenshot).
-  const wing = (side) => [tip[0] - ux * 4 + side * uy * 2.4, tip[1] - uy * 4 - side * ux * 2.4];
+  // Since pass QQ's screen read it is longer than it is wide (6 by 4, where it was 4 by 4.8): with three sides about alike it had no point a
+  // child could tell from its other corners, and on the slanted side of the triangle and the star it read as pointing sideways.
+  const wing = (side) => [tip[0] - ux * 6 + side * uy * 2, tip[1] - uy * 6 - side * ux * 2];
   return (
     <svg key={animKey} viewBox="0 0 100 100" role="img" aria-label={def.dots ? `Connect the dots to make a ${letter}` : def.line ? 'A line drawing itself' : `${letter} drawing itself`}
       style={{ width: '100%', maxWidth: shortPhone() ? 196 : 230, aspectRatio: '1 / 1', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16 }}>
@@ -550,12 +554,32 @@ function Item({ spec, size = 80, tile = false }) {
 // A picture graph (pass KL, kindergarten Picture graphs): each row is one kind of thing, drawn as one small picture per
 // thing from the same left edge, with faint empty cells out to the longest row, so a child sees at a glance which row
 // reaches farther and can count the pictures in each.
-function PictoGraph({ rows }) {
-  const max = Math.max(1, ...rows.map((r) => r.count));
+// Since pass QQ (engineer KC3: Match and count, where a row holds up to eight things) a graph that says fit draws its rows across the width
+// it has, each thing in a cell of one shared width, 46 pixels at most, so eight fit a small phone, and leaves the places past a row's end
+// empty with no dashed cell, since finding what has no partner is the child's task. One that says match as well, the lesson's lines and the
+// explanations, joins each thing to the one across from it with a short line, so a thing with no partner is the one with no line. Every
+// other picture graph draws as before. A screen reader hears how many each row holds, as it does for a group of dots.
+// Since pass QQ (test fixer U2) a graph its question marks short, over answers two lines long, draws a little smaller on a short phone (k, SHORT_PICTURES):
+// Picture graphs' What does this graph tell us? put Check answer 9 pixels under a 375 by 667 phone's fold.
+// Since pass QQ (the screen read) every cell also shrinks to the width there is, its picture with it: a row of six ran out of its card on both
+// sides of a 320 pixel wide phone.
+function PictoGraph({ rows, fit = false, match = false, k = 1 }) {
+  const max = Math.max(1, ...rows.map((r) => r.count)); const s = Math.min(1, k);
+  if (fit) {
+    const columns = { display: 'grid', gridTemplateColumns: `repeat(${max}, minmax(0, 46px))`, gap: 4, justifyContent: 'center' };
+    return (
+      <div role="img" aria-label={rows.map((r) => `a row of ${r.count}`).join(', then ')} data-matched-rows={rows.map((r) => r.count).join(' ')} style={{ display: 'grid', gap: match ? 2 : 14, padding: '6px 0' }}>
+        {rows.map((r, i) => <React.Fragment key={i}>
+          {match && i > 0 && <div style={columns}>{Array.from({ length: max }, (_, c) => <div key={c} style={{ height: 14, width: 3, borderRadius: 2, margin: '0 auto', background: c < Math.min(rows[i - 1].count, r.count) ? B.green : 'transparent' }} />)}</div>}
+          <div style={columns}>{Array.from({ length: max }, (_, c) => <div key={c} style={{ aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 9, border: c < r.count ? `2px solid ${C.line}` : '2px solid transparent', background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', padding: 2 }}>{c < r.count ? <span className="edu-fit"><IconPic name={r.icon} size={38} /></span> : null}</div>)}</div>
+        </React.Fragment>)}
+      </div>
+    );
+  }
   return (
-    <div style={{ display: 'grid', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, max-content)', gap: 8, justifyContent: 'center', padding: '6px 0' }}>
       {rows.map((r, i) => <div key={i} style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
-        {Array.from({ length: max }, (_, k) => <div key={k} style={{ width: 46, height: 46, borderRadius: 9, border: `2px ${k < r.count ? 'solid' : 'dashed'} ${C.line}`, background: k < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: k < r.count ? 1 : 0.45 }}>{k < r.count ? <IconPic name={r.icon} size={38} /> : null}</div>)}
+        {Array.from({ length: max }, (_, c) => <div key={c} style={{ width: Math.round(46 * s) + 4, padding: Math.round(4 * s), minWidth: 0, aspectRatio: '1 / 1', boxSizing: 'border-box', borderRadius: 9, border: `2px ${c < r.count ? 'solid' : 'dashed'} ${C.line}`, background: c < r.count ? C.paperBoard || 'transparent' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: c < r.count ? 1 : 0.45 }}>{c < r.count ? <span className="edu-fit"><IconPic name={r.icon} size={Math.round(38 * s)} /></span> : null}</div>)}
       </div>)}
     </div>
   );
@@ -712,17 +736,21 @@ function ArrayPic({ rows, cols, size = 18, paper = false }) {
 // array does: the dark theme's green read 1.60 to 1 there; B.green reads 5.82. An answer tile keeps the live palette's green.
 function TensGroup({ count, size = 22, animate = false, animKey = 0, paper = false }) {
   const fill = C.mode === 'dark' && paper ? B.green : C.green;
-  const gap = 6; const frameW = size * 5 + gap * 4; const frameH = size * 2 + gap;
+  // Since pass QQ's screen read each ten sits in a thin rounded box, with room between the boxes: from four tens on the dots draw about nine
+  // pixels wide, and with 14 units between tens and 6 inside one a child saw a field of dots where the question counts the tens.
+  const gap = 6; const pad = 7; const apart = 10; const frameW = size * 5 + gap * 4 + pad * 2; const frameH = size * 2 + gap + pad * 2;
+  const edge = paper || C.mode !== 'dark' ? PAPER_GRAY : '#9CC7B0';
   const cols = Math.min(count, 5); const rows = Math.ceil(count / 5);
-  const w = cols * (frameW + 14) - 14; const h = rows * (frameH + 14) - 14;
+  const w = cols * (frameW + apart) - apart; const h = rows * (frameH + apart) - apart;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={Math.min(w, 300)} role="img" aria-label={`${count} tens`} style={{ display: 'block', maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
+    <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} width={Math.min(w, 316)} role="img" aria-label={`${count} tens`} style={{ display: 'block', margin: paper ? '0 auto' : 0, maxWidth: '100%', height: 'auto', overflow: 'visible' }}>
       {Array.from({ length: count }).map((_, g) => {
-        const ox = (g % 5) * (frameW + 14); const oy = Math.floor(g / 5) * (frameH + 14);
+        const ox = (g % 5) * (frameW + apart); const oy = Math.floor(g / 5) * (frameH + apart);
         return (
-          <g key={`${animKey}-${g}`} className={animate ? 'edu-drift' : undefined} style={animate ? { animationDelay: `${g * 0.5}s`, transformBox: 'fill-box', transformOrigin: 'center' } : undefined}>
+          <g key={`${animKey}-${g}`} data-ten="" className={animate ? 'edu-drift' : undefined} style={animate ? { animationDelay: `${g * 0.5}s`, transformBox: 'fill-box', transformOrigin: 'center' } : undefined}>
+            <rect x={ox} y={oy} width={frameW} height={frameH} rx="12" fill="none" stroke={edge} strokeWidth="3" />
             {Array.from({ length: 10 }).map((__, i) => (
-              <rect key={i} x={ox + (i % 5) * (size + gap)} y={oy + Math.floor(i / 5) * (size + gap)} width={size} height={size} rx={size / 2} fill={fill} />
+              <rect key={i} x={ox + pad + (i % 5) * (size + gap)} y={oy + pad + Math.floor(i / 5) * (size + gap)} width={size} height={size} rx={size / 2} fill={fill} />
             ))}
           </g>
         );
@@ -790,15 +818,17 @@ function SolidPic({ name, size = 90, color = C.green, tile = false }) {   // col
 // mint counters on the light green paper. On the dark theme's paper each cell, white there as in the light theme, wears a deeper gray
 // edge (PAPER_GRAY, 3.15 to 1 on the paper), since the light palette's line (#DCE3D6) reads 1.02 to 1 there and the empty cells are
 // what a child counts; it is a little wider there (2.5 of the cell's 30), so it still shows whole when a pair draws the frame at about
-// two thirds of its size. The light theme is unchanged.
+// two thirds of its size.
+// Since pass QQ the light theme's cells wear the deeper gray too, on the paper and on an answer tile (tenframe:7): its paper and its tiles are
+// white as a cell is, so the old line read about 1.3 to 1, and Making ten asks a child to count the empty cells. The frame's own box is a
+// little wider than its cells, so no edge is cut off at its sides.
 function TenFrame({ filled, size = 30 }) {
   const gap = 5; const w = 5 * size + 4 * gap; const h = 2 * size + gap;
-  const dk = C.mode === 'dark'; const edge = dk ? PAPER_GRAY : B.line;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={Math.min(w, 260)} role="img" aria-label={`ten frame with ${filled} filled`} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+    <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} width={Math.min(w + 4, 260)} role="img" aria-label={`ten frame with ${filled} filled`} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {Array.from({ length: 10 }).map((_, i) => (
         <g key={i}>
-          <rect x={(i % 5) * (size + gap)} y={Math.floor(i / 5) * (size + gap)} width={size} height={size} rx="6" fill={B.surface} stroke={edge} strokeWidth={dk ? 2.5 : 2} />
+          <rect x={(i % 5) * (size + gap)} y={Math.floor(i / 5) * (size + gap)} width={size} height={size} rx="6" fill={B.surface} stroke={PAPER_GRAY} strokeWidth={2.5} />
           {i < filled && <circle cx={(i % 5) * (size + gap) + size / 2} cy={Math.floor(i / 5) * (size + gap) + size / 2} r={size * 0.34} fill={B.green} />}
         </g>
       ))}
@@ -987,7 +1017,8 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
     sock: <g><path d="M34 22 H60 V50 Q60 58 68 62 L78 68 Q86 74 80 84 Q72 92 60 86 L40 74 Q32 68 34 58 Z" fill="#4A86C5" stroke={dk ? '#8FB8E3' : '#2F5F91'} strokeWidth="3" strokeLinejoin="round" /><rect x="32" y="12" width="30" height="12" rx="3" fill="#DDEBF7" stroke="#2F5F91" strokeWidth="2.5" /><path d="M64 84 Q74 88 78 80" fill="none" stroke="#DDEBF7" strokeWidth="3" strokeLinecap="round" opacity="0.8" /></g>,
     // The spoon's handle (pass NB, round one's picture check) wears the bowl's grey edge in full: a faint edge read 2.30 to 1 at best on a
     // light tile and 1.76 on the dark paper, and the spoon looked close to a magnifying glass; the edge reads 3.45 or better everywhere.
-    spoon: <g><ellipse cx="50" cy="28" rx="15" ry="20" fill="#D8DEE2" stroke={dk ? '#A9B3AE' : '#6F7A76'} strokeWidth="3" /><ellipse cx="46" cy="22" rx="5" ry="8" fill="#fff" opacity="0.5" /><path d="M50 48 L50 88" stroke={dk ? '#A9B3AE' : '#6F7A76'} strokeWidth="11" strokeLinecap="round" /><path d="M50 48 L50 88" stroke="#B8BFBA" strokeWidth="7" strokeLinecap="round" /></g>,
+    // Since pass QQ the edge is a deeper gray and a little wider, since eight spoons in a matched row are 25 pixels wide, where the old one read at 89 percent of it.
+    spoon: <g><ellipse cx="50" cy="28" rx="15" ry="20" fill="#D8DEE2" stroke={dk ? '#A9B3AE' : '#56605C'} strokeWidth="4" /><ellipse cx="46" cy="22" rx="5" ry="8" fill="#fff" opacity="0.5" /><path d="M50 48 L50 88" stroke={dk ? '#A9B3AE' : '#56605C'} strokeWidth="12.5" strokeLinecap="round" /><path d="M50 48 L50 88" stroke="#B8BFBA" strokeWidth="7" strokeLinecap="round" /></g>,
     // The log's body on a dark tile (pass NB, round one's picture check): its brown read 2.38 to 1 there and its outline 1.13 to 1.43, on
     // three quarters of its edge; a lighter brown reads 4.42.
     log: <g><rect x="12" y="36" width="72" height="28" rx="6" fill={dk ? '#BC8650' : '#8B5A2B'} stroke={dk ? '#E2B97A' : '#5E3C1A'} strokeWidth="3" /><path d="M20 44 Q32 40 44 44 M22 56 Q38 60 54 56 M58 42 Q66 46 74 42 M60 58 Q68 62 76 58" fill="none" stroke="#5E3C1A" strokeWidth="2.5" strokeLinecap="round" /><ellipse cx="84" cy="50" rx="9" ry="14" fill="#E2B97A" stroke={dk ? '#E2B97A' : '#5E3C1A'} strokeWidth="3" /><ellipse cx="84" cy="50" rx="4" ry="7" fill="none" stroke="#B07838" strokeWidth="2" /></g>,
@@ -1499,11 +1530,12 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
     globe: <g><rect x="40" y="86" width="20" height="4" rx="2" fill={dk ? '#A9B3AE' : '#6B716A'} /><path d="M50 86 L50 76" stroke={dk ? '#A9B3AE' : '#6B716A'} strokeWidth="4" /><path d="M72 20 Q92 44 74 70" fill="none" stroke={dk ? '#A9B3AE' : '#6B716A'} strokeWidth="4" strokeLinecap="round" /><circle cx="50" cy="46" r="30" fill="#8EC5EA" stroke="#2F66A8" strokeWidth="2.5" /><path d="M34 26 Q46 20 52 30 Q50 40 40 44 Q32 40 34 26 Z" fill="#6FAF7E" /><path d="M44 48 Q54 46 58 56 Q56 68 48 70 Q40 62 44 48 Z" fill="#6FAF7E" /><path d="M62 30 Q74 30 76 42 Q70 48 62 42 Z" fill="#B07838" /></g>,
     // The four coins (pass KL) drawn to one scale, so side by side they keep their true order of size: a dime (17.9 mm) is the
     // smallest, then a penny (19.1), a nickel (21.2) and a quarter (24.3). A dime and a quarter carry ridges (a reeded edge); a
-    // penny and a nickel are smooth. No faces or lettering, which the painting P43 supplies.
-    penny: <g><circle cx="50" cy="50" r="26" fill="#C8793F" stroke="#8E4F22" strokeWidth="3" /><circle cx="50" cy="50" r="19" fill="none" stroke="#A8602E" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#B86A34" stroke="#8E4F22" strokeWidth="2" /><ellipse cx="38" cy="34" rx="6" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-30 38 34)" /></g>,
-    nickel: <g><circle cx="50" cy="50" r="29" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="22" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="37" cy="33" rx="6" ry="3.5" fill="#fff" opacity="0.5" transform="rotate(-30 37 33)" /></g>,
-    dime: <g><circle cx="50" cy="50" r="24" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="24" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.4" /><circle cx="50" cy="50" r="17" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="6.5" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="40" cy="37" rx="5" ry="3" fill="#fff" opacity="0.5" transform="rotate(-30 40 37)" /></g>,
-    quarter: <g><circle cx="50" cy="50" r="34" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="34" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.6" /><circle cx="50" cy="50" r="26" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="9" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="34" cy="30" rx="7" ry="4" fill="#fff" opacity="0.5" transform="rotate(-30 34 30)" /></g>,
+    // penny and a nickel are smooth. No faces or lettering, which the painting P43 supplies. Since pass QQ's screen read all four
+    // draw a third larger, so the quarter fills its box: on a tile a dime was 33 pixels wide and a nickel 39, and their size is what tells them apart.
+    penny: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="26" fill="#C8793F" stroke="#8E4F22" strokeWidth="3" /><circle cx="50" cy="50" r="19" fill="none" stroke="#A8602E" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#B86A34" stroke="#8E4F22" strokeWidth="2" /><ellipse cx="38" cy="34" rx="6" ry="3.5" fill="#fff" opacity="0.35" transform="rotate(-30 38 34)" /></g>,
+    nickel: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="29" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="22" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="8" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="37" cy="33" rx="6" ry="3.5" fill="#fff" opacity="0.5" transform="rotate(-30 37 33)" /></g>,
+    dime: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="24" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="24" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.4" /><circle cx="50" cy="50" r="17" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="6.5" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="40" cy="37" rx="5" ry="3" fill="#fff" opacity="0.5" transform="rotate(-30 40 37)" /></g>,
+    quarter: <g transform="translate(-16 -16) scale(1.32)"><circle cx="50" cy="50" r="34" fill="#D8DEE2" stroke="#6F7A76" strokeWidth="3" /><circle cx="50" cy="50" r="34" fill="none" stroke="#6F7A76" strokeWidth="3" strokeDasharray="2 2.6" /><circle cx="50" cy="50" r="26" fill="none" stroke="#A9B2B0" strokeWidth="2" /><circle cx="50" cy="50" r="9" fill="#C2CACB" stroke="#6F7A76" strokeWidth="2" /><ellipse cx="34" cy="30" rx="7" ry="4" fill="#fff" opacity="0.5" transform="rotate(-30 34 30)" /></g>,
     wall: <g>{[[12, 36, 20], [36, 36, 28], [68, 36, 20], [12, 54, 28], [44, 54, 20], [68, 54, 20], [12, 72, 20], [36, 72, 28], [68, 72, 20]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height="15" rx="6" fill={i % 2 ? '#A5AAA0' : '#B9BFB9'} stroke="#6B716A" strokeWidth="2.5" />)}</g>,
     // The gravel's mound wears its stones' gray edge in the light theme (pass ND, EARMARKS A89): its pale fill read 1.4 to 1.8 to 1 on the
     // light tiles, and the edge reads 4.06 or better.
@@ -2300,12 +2332,16 @@ function shapeBody(name, color, variant = null, tile = false, edgeW = 4, screenP
 // item at 21 pixels, where the usual 4 units are under a pixel, so a small yellow square's edge blurred into its yellow and only 0.932
 // of its edge read 3 to 1 on the dark theme's paper. From 38 pixels up the edge keeps its 4 units, so a lesson draws as before; a small
 // shape on an answer tile (28 to 35 pixels) gains up to two fifths of a pixel of edge, in both themes.
-function ShapePic({ name, size = 90, color = C.green, variant = null, tile = false }) {
+// dot (pass QQ's fix round, fixer FQ3) draws the start dot a trace of the shape has, for a question that asks which way the finger goes: on
+// the first point of the shape's path, which is where TRACE_LETTERS starts it (the rules test holds the two together), gold with a dark rim.
+const SHAPE_DOT = { fill: '#F4C430', stroke: '#2E2A24' };
+function shapeStart(name, look) { const m = /^M([\d.]+) ([\d.]+)/.exec((SHAPE_PATHS[name] || {})[look] || ''); return m ? [Number(m[1]), Number(m[2])] : null; }
+function ShapePic({ name, size = 90, color = C.green, variant = null, tile = false, dot = false }) {
   const raw = String(name).split('#')[0]; const [base, tilde] = raw.split('~'); const look = variant || tilde || 'plain';
   // Its label says a look as the lessons say it (round one's code read, pass NK: "tilted oval" and "leaning rhombus", where the lessons say
   // tipped over and leaning over), SHAPE_LOOK_PHRASE's words after the shape, and any other look as before.
-  const phrase = SHAPE_LOOK_PHRASE[base + '~' + look];
-  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={look === 'plain' ? base : phrase ? `${base}, ${phrase}` : `${look} ${base}`} style={{ display: 'block', margin: '0 auto' }}>{shapeBody(name, color, variant, tile, Math.max(4, 150 / size))}</svg>;
+  const phrase = SHAPE_LOOK_PHRASE[base + '~' + look]; const start = dot ? shapeStart(base, look) : null;
+  return <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${look === 'plain' ? base : phrase ? `${base}, ${phrase}` : `${look} ${base}`}${start ? ', with a dot where the trace starts' : ''}`} style={{ display: 'block', margin: '0 auto', ...(start ? { overflow: 'visible' } : null) }}>{shapeBody(name, color, variant, tile, Math.max(4, 150 / size))}{start ? <circle data-start-dot="" cx={start[0]} cy={start[1]} r="7" {...SHAPE_DOT} strokeWidth="2" /> : null}</svg>;
 }
 // Fair shares (pass KY, TEKS 1.6G and 1.6H): a circle, a square or a rectangle cut into pieces, with some pieces shaded.
 // `cut` names the cut (none, half, half-across, half-slant, fourths, fourths-strips, fourths-x, unequal-two, unequal-four)
@@ -2510,7 +2546,7 @@ function PrintWords({ text, size = 28, paper = true }) {
 function LookGroup({ token, k = 1, tile = false }) {
   const v = lookVisual(token);
   return v.kind === 'dots'
-    ? <DotGroup count={v.count} size={Math.round(28 * k)} frame={v.frame} gap={Math.round(v.gap * k)} tile={tile} paper={!tile} />
+    ? <DotGroup count={v.count} size={Math.round(28 * k)} frame={v.frame} gap={Math.round(v.gap * k)} tile={tile} paper={!tile} at={v.at || null} box={v.box || null} />
     : <CountRow items={v.items} colour={v.colour} cell={Math.round(v.size * k)} frame={v.frame} gap={Math.round((v.gap || 8) * k)} tile={tile} />;
 }
 // A heard choice's face (pass MX): a speaker and the words Tap to hear, the same on every choice of the question, so the button
@@ -2683,6 +2719,46 @@ function PartsGroup({ a, b, size = 34, frame = 5, gap = 8, apart = false, tile =
         <radialGradient id="edu-part-yellow" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#FFF6CC" /><stop offset="45%" stopColor="#F0C93A" /><stop offset="100%" stopColor="#B8901E" /></radialGradient>
       </defs>
       {spots.map(([x, y], i) => <circle key={i} cx={lead + x + size / 2} cy={y + size / 2} r={size / 2 - 2} fill={i < a ? 'url(#edu-part-green)' : 'url(#edu-part-yellow)'} {...edge(i >= a)} />)}
+    </svg>
+  );
+}
+
+// The ways to make a number (pass QQ, engineer KC6: Every way to make a number), drawn from qq6Split in logic.mjs. In plain terms: rows of
+// small green and yellow dots, one row for each way, with an empty dashed box where a way is missing; or some green dots beside a purple
+// cloth that is always one size, so it never tells how many dots are under it. The dots are PartsGroup's green and yellow.
+function QQ6Split({ visual, k = 1 }) {
+  const f = qq6Split(visual); if (!f) return null;
+  const step = f.cloth ? 40 : 24; const r = f.cloth ? 15 : 9; const w = f.cloth ? 330 : f.n * step + 4; const h = f.cloth ? 92 : f.rows.length * 27;
+  const dot = (x, y, yellow, key) => <circle key={key} cx={x} cy={y} r={r} fill={yellow ? 'url(#edu-split-yellow)' : 'url(#edu-split-green)'} stroke={yellow ? '#9C7A14' : '#1F3B31'} strokeWidth="2" />;
+  const said = f.cloth ? `${f.shows} green ${f.shows === 1 ? 'dot' : 'dots'} beside a cloth` : `Ways to make ${f.n}: ${f.rows.map((q) => (q.gone ? 'an empty row' : `${q.a} green and ${q.b} yellow`)).join(', ')}`;
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={Math.round(w * k)} height={Math.round(h * k)} role="img" aria-label={said} data-split={f.cloth ? `cloth-${f.shows}` : f.rows.map((q) => (q.gone ? 'gone' : `${q.a}-${q.b}`)).join('.')} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }}>
+      <defs>
+        <radialGradient id="edu-split-green" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#9CC7B0" /><stop offset="45%" stopColor={B.green} /><stop offset="100%" stopColor="#1F3B31" /></radialGradient>
+        <radialGradient id="edu-split-yellow" cx="35%" cy="32%" r="70%"><stop offset="0%" stopColor="#FFF6CC" /><stop offset="45%" stopColor="#F0C93A" /><stop offset="100%" stopColor="#B8901E" /></radialGradient>
+      </defs>
+      {f.rows.map((q, i) => (q.gone
+        ? <rect key={q.a} data-split-gone="" x="2" y={i * 27 + 2.5} width={w - 4} height="22" rx="8" fill="#FFFFFF" stroke={OH1_INK} strokeWidth="2.4" strokeDasharray="6 4" />
+        : <g key={q.a}>{Array.from({ length: f.n }, (_, j) => dot(j * step + step / 2 + 2, i * 27 + 13.5, j >= q.a, j))}</g>))}
+      {Array.from({ length: f.shows }, (_, i) => dot((i % 4) * step + 20, f.shows <= 4 ? 46 : 26 + Math.floor(i / 4) * step, false, i))}
+      {f.cloth && <g stroke={OH1_INK} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"><path d="M176 18 Q214 4 250 12 Q290 2 324 18 L326 80 Q308 90 290 81 Q270 92 250 82 Q230 92 210 81 Q192 90 174 80 Z" fill="#8E6BB0" /><path d="M206 30 Q200 50 208 66 M250 26 Q246 48 251 68 M292 30 Q300 50 291 66" fill="none" stroke="#F3EAF8" strokeWidth="3" /></g>}
+    </svg>
+  );
+}
+
+// A hundred chart (pass QQ, engineer KC6: Count to one hundred), drawn from qq6Chart in logic.mjs. In plain terms: rows of ten numbers in
+// squares, only the rows asked for, so each number stays big on a phone. A lit number has a gold square and a thick dark edge, and a hidden
+// one is an empty square with the same thick edge. Rows that are not next to each other on the chart stand a little apart.
+function QQ6Hundred({ visual, k = 1 }) {
+  const f = qq6Chart(visual); if (!f) return null;
+  const cell = 32; const tall = f.length > 5 ? 25 : 32; let y = 3; const tops = f.map((r, i) => { if (i) y += tall + (r.row === f[i - 1].row + 1 ? 0 : 12); return y; });
+  const w = cell * 10 + 6; const h = y + tall + 3; const strong = (c) => c.lit || c.empty;
+  // The strong squares are drawn last, so a plain square beside one never covers its thick edge.
+  const cells = f.flatMap((r, i) => r.cells.map((c, j) => ({ ...c, x: 3 + j * cell, y: tops[i] }))).sort((p, q) => Number(strong(p)) - Number(strong(q)));
+  const rows = f.map((r) => `${r.cells[0].n} to ${r.cells[9].n}`).join(', ');
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={Math.round(w * k)} height={Math.round(h * k)} role="img" aria-label={`A hundred chart, ${rows}${cells.some((c) => c.empty) ? ', with one empty space' : ''}`} data-hundred={f.map((r) => r.row).join('.')} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }}>
+      {cells.map((c) => <g key={c.n} {...(c.empty ? { 'data-hundred-empty': '' } : {})}><rect x={c.x} y={c.y} width={cell} height={tall} fill={c.lit ? '#F6D77A' : '#FFFFFF'} stroke={strong(c) ? OH1_INK : PAPER_GRAY} strokeWidth={strong(c) ? 3 : 1.4} />{!c.empty && <text x={c.x + cell / 2} y={c.y + tall / 2 + 5.6} textAnchor="middle" fontFamily={FONT} fontSize={c.n === 100 ? 15 : 16} fontWeight="700" fill={OH1_INK}>{c.n}</text>}</g>)}
     </svg>
   );
 }
@@ -3037,16 +3113,23 @@ const oj1Frame = (tokens) => { const items = tokens.map((t) => { const m = /^(?:
   const cells = items.map((x) => ({ l: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, false), r: Math.max(x.p.rb, x.p.rt) + oj1Side(x.name, x.p, x.spill) }));
   const under = items.some((x) => x.p.color) ? OJ1_FOOT + 1.6 : 3;
   return { w, h: up + under, by: up, cells }; };
-function OJ1Hold({ show = null, pour = null, sizeBy = null, size = 110, tile = false, paper = false }) {
+// Two pours shown side by side (pass QQ, test fixer U2) draw at one scale: each is handed the other's pour (beside), and its frame keeps
+// room for both, since each pour framed alone drew the same jar large beside a bowl and half that size beside a tub, on a question that
+// asks which of the three holds the most.
+function OJ1Hold({ show = null, pour = null, beside = null, sizeBy = null, size = 110, tile = false, paper = false }) {
   const dk = C.mode === 'dark'; const e = tile && dk && !paper ? OJ1_RIM : OJ1_INK;
   if (Array.isArray(pour)) { const [a, b] = pour; if (!OJ1_POTS[a] || !OJ1_POTS[b]) return null; const after = oj1Pour(a, b); if (!after) return null;
     const pa = OJ1_POTS[a]; const pb = OJ1_POTS[b];
-    const F = oj1Frame([a, `${b}-${after}`]); const gap = 14; const W = F.w * 2 + gap; const ax = F.w / 2; const bx = F.w + gap + F.w / 2;
+    const other = Array.isArray(beside) && oj1Pour(beside[0], beside[1]) ? beside : null; const F = oj1Frame([a, `${b}-${after}`, ...(other ? [other[0], `${other[1]}-${oj1Pour(other[0], other[1])}`] : [])]); const gap = other ? 24 : 14;
+    // Alone, a pour's two containers stand in two cells of one width; beside another pour each takes its own width, and both pours the wider's.
+    const wide = (i) => F.cells[i].l + F.cells[i].r + gap + F.cells[i + 1].l + F.cells[i + 1].r;
+    const W = other ? Math.max(wide(0), wide(2)) : F.w * 2 + gap; const from = other ? (W - wide(0)) / 2 : 0;
+    const ax = other ? from + F.cells[0].l : F.w / 2; const bx = other ? from + F.cells[0].l + F.cells[0].r + gap + F.cells[1].l : F.w + gap + F.w / 2;
     // The arrow: from just over the first one's rim, up and over, down to just beside the second one's rim (beside a bucket's handle).
     // A bucket poured first: the arrow starts beside its handle, never inside it (round two's screen read), as it ends beside one.
     const S = oj1Look(a, pa) === 'bucket' ? [ax + pa.rt + 2.5, F.by - pa.h - 1.5] : [ax + pa.rt * 0.35, F.by - pa.h - oj1RimRy(pa) - 2.5]; const handle = oj1Look(b, pb) === 'bucket';
     const E = [bx - (handle ? pb.rt + 2.5 : pb.rt * 0.35), F.by - pb.h - (handle ? 1.5 : oj1RimRy(pb) + 3 + (after === 'spill' ? 4 : 0))];
-    const Q = [(S[0] + E[0]) / 2, Math.min(S[1], E[1]) - 16]; const peak = 0.25 * S[1] + 0.5 * Q[1] + 0.25 * E[1]; const y0 = Math.min(0, peak - 4);
+    const Q = [(S[0] + E[0]) / 2, Math.min(S[1], E[1]) - 16]; const peak = 0.25 * S[1] + 0.5 * Q[1] + 0.25 * E[1]; const y0 = Math.min(other ? -12 : 0, peak - 4);
     const tx = E[0] - Q[0]; const ty = E[1] - Q[1]; const tl = Math.hypot(tx, ty) || 1; const ux = tx / tl; const uy = ty / tl;
     const head = (ang) => `M${E[0]} ${E[1]} l${(-ux * Math.cos(ang) + uy * Math.sin(ang)) * 6.5} ${(-uy * Math.cos(ang) - ux * Math.sin(ang)) * 6.5}`;
     return (
@@ -3314,6 +3397,40 @@ function OM3Sum({ show = '', size = 240, tile = false, paper = false }) {
       {place}{inPlace}{s.move ? arrow : null}{movers}
     </svg>
   );
+}
+// A story picture to ten (pass QQ, engineer KC5: Joining and taking away, kindergarten), drawn by the app from its token (qq5Parse in
+// logic.mjs), so what the eye counts and what a question counts are the same numbers. It is pre-K 4's story picture grown to ten (OM3Sum,
+// above): on the left the place, two rows of five squares, a fence of two rails for birds, a pond for ducks and a rug for toy cars, filled
+// from its first square; on the right, past an arrow, up to five that come (the arrow points to the place) or go (it points away). A group
+// with nothing moving draws its place alone, at the same scale. Dots have no place and no arrow: they stand in rows of five, and the ones
+// taken away are crossed out where they stand, each a pale dot with a dark X over it, so a crossed dot is told by the X and never by its
+// color alone. It is only ever drawn on paper, above a question or on a lesson line, so its lines are dark ink in both themes; it says what
+// it shows to a screen reader (qq5Said). The toy car is Needs and wants' own (oo5uiThing), and the birds and ducks are the icons.
+const QQ5_CELL = 30; const QQ5_STEP = 34; const QQ5_PAD = 6; const QQ5_ARROW = 40;
+const QQ5_RUG = '#F3DDB3'; const QQ5_RUG_EDGE = '#8A5A2B';
+function QQ5Sum({ show = '', size = 330 }) {
+  const s = qq5Parse(show); if (!s) return null;
+  const rowW = 5 * QQ5_STEP - (QQ5_STEP - QQ5_CELL); const placeW = rowW + 2 * QQ5_PAD; const placeH = QQ5_STEP + QQ5_CELL + 2 * QQ5_PAD;
+  const fullW = placeW + QQ5_ARROW + QQ5_STEP + QQ5_CELL + 4;
+  const svg = (w, h, kids) => <svg viewBox={`0 0 ${w} ${h}`} width={Math.round((size * w) / fullW)} height={Math.round((size * h) / fullW)} role="img" aria-label={qq5Said(show)} data-sum={show} data-sum-there={s.there} data-sum-movers={s.k} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>{kids}</svg>;
+  // Dots in rows of five, the last ones crossed out.
+  if (s.t === 'dot') { const rows = Math.ceil(s.first / 5); const w = rowW + 4; const h = rows * QQ5_STEP;
+    return svg(w, h, Array.from({ length: s.first }, (_, i) => { const x = 2 + (i % 5) * QQ5_STEP + QQ5_CELL / 2; const y = 2 + Math.floor(i / 5) * QQ5_STEP + QQ5_CELL / 2; const gone = i >= s.there;
+      return <g key={i} data-sum-dot={gone ? 'crossed' : 'left'}><circle cx={x} cy={y} r="12.5" fill={gone ? '#E9E4D6' : B.green} stroke={gone ? OM1_INK : '#1F3B31'} strokeWidth="2" />{gone ? <path d={`M${x - 12} ${y - 12} L${x + 12} ${y + 12} M${x + 12} ${y - 12} L${x - 12} ${y + 12}`} stroke={OM1_INK} strokeWidth="3.6" strokeLinecap="round" /> : null}</g>; })); }
+  // Birds, ducks or cars: the ones in the place, two rows of five, and the ones that come or go, in two columns.
+  const moverRows = Math.ceil(s.k / 2); const h = Math.max(placeH + 2, moverRows * QQ5_STEP); const placeY = Math.round((h - placeH) / 2); const w = s.move ? fullW : placeW + 2;
+  const one = (x, y, key) => <g key={key} transform={`translate(${x} ${y})`}>{s.t === 'car' ? <g transform={`scale(${QQ5_CELL / 100})`}>{oo5uiThing('car', 'toycar', 50, 54, 4.5)}</g> : <IconPic name={s.t} size={QQ5_CELL} grow={OM3_GROW_UI[s.t] || null} />}</g>;
+  const rail = (row) => <rect key={`rail${row}`} x="1" y={placeY + QQ5_PAD + row * QQ5_STEP + QQ5_CELL - 3} width={placeW} height="6" rx="2" fill={OM3_BRANCH} stroke={OM3_BRANCH_EDGE} strokeWidth="1.6" />;
+  const place = s.t === 'bird' ? <g data-sum-place="fence">{[1, placeW - 6].map((x) => <rect key={x} x={x} y={placeY + 12} width="7" height={placeH - 12} rx="2" fill={OM3_BRANCH} stroke={OM3_BRANCH_EDGE} strokeWidth="1.6" />)}{rail(0)}{rail(1)}</g>
+    : s.t === 'duck' ? <rect data-sum-place="pond" x="1" y={placeY} width={placeW} height={placeH} rx="18" fill={OM3_POND} stroke={OM3_POND_EDGE} strokeWidth="2.4" />
+      : <rect data-sum-place="rug" x="1" y={placeY} width={placeW} height={placeH} rx="5" fill={QQ5_RUG} stroke={QQ5_RUG_EDGE} strokeWidth="2.4" />;
+  const inPlace = Array.from({ length: s.there }, (_, i) => one(1 + QQ5_PAD + (i % 5) * QQ5_STEP, placeY + QQ5_PAD + Math.floor(i / 5) * QQ5_STEP, `p${i}`));
+  const mx = placeW + QQ5_ARROW + 2; const my = Math.round((h - (moverRows * QQ5_STEP - (QQ5_STEP - QQ5_CELL))) / 2);
+  const movers = Array.from({ length: s.k }, (_, i) => one(mx + (i % 2) * QQ5_STEP, my + Math.floor(i / 2) * QQ5_STEP, `m${i}`));
+  // The arrow: to the place when more come, away from it when some go away.
+  const ax0 = placeW + 8; const ax1 = placeW + QQ5_ARROW - 6; const ay = h / 2; const tip = s.move === 'in' ? ax0 : ax1; const back = s.move === 'in' ? 1 : -1;
+  const arrow = <g data-sum-arrow={s.move || 'none'}><path d={`M${tip + back * 4} ${ay} L${s.move === 'in' ? ax1 : ax0} ${ay}`} stroke={OM1_INK} strokeWidth="3.4" strokeLinecap="round" /><path d={`M${tip + back * 11} ${ay - 7} L${tip} ${ay} L${tip + back * 11} ${ay + 7}`} fill="none" stroke={OM1_INK} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></g>;
+  return svg(w, h, <g>{place}{inPlace}{s.move ? arrow : null}{movers}</g>);
 }
 // The real things of Balls, blocks, cans and cones (pass OM, engineer E4), drawn by the app, each in a 100 by 100 box at one size, so no
 // thing is bigger because it is the answer, its outline in e (dark ink, or a light rim on a dark answer tile, as the day's things are): a big
@@ -4584,6 +4701,524 @@ function OP4Civic({ show = '', size = 110, tile = false, paper = false }) {
     </svg>
   );
 }
+// A child's artwork (pass PP, engineer PA2: My picture tells and Make it, then tell about it), drawn by the app from pp2Scene in logic.mjs. In
+// plain terms: Ginevra's crayon lines, dots and scribbles, three made-up creatures, and Khalid's sun, boat, house and flower, each made in four
+// ways a child can tell apart by looking: wide brush lines and a drip for paint, torn edges with a white rim for torn paper, scribbly lines back
+// and forth for a crayon, and thumb marks for clay. All of it stands on the same white drawing paper in both themes, since a child draws on
+// paper, and the paper's outer edge is dark ink, or the light rim on a dark tile. The colors are four that read on white, and none of them
+// ever tells an answer: a question's own tiles share one crayon, or each wear their own color for no reason of the lesson's.
+const PP2UI = { paper: '#FFFDF6', b: '#2B63B8', r: '#B8342A', g: '#2C7A3F', p: '#6B3FA0', work: '#4E9E6B', workDark: '#1F5C38', wood: '#C48A4E', silver: '#C9D1D8', glue: '#F0913A',
+  yellow: ['#F2C230', '#CF9414', '#855800'], blue: ['#4E8FD8', '#2A62A8', '#1F4F8F'], red: ['#DD6154', '#A83226', '#8E241A'], purple: ['#A078C8', '#6B3FA0', '#532E80'] };   // each art color light, deep and dark: its fill, its marks and its lines
+const pp2uiPath = (pts, close) => `M${pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')}${close ? ' Z' : ''}`;
+const pp2uiRing = (cx, cy, r) => Array.from({ length: 24 }, (_, i) => [cx + r * Math.cos((i * Math.PI) / 12), cy + r * Math.sin((i * Math.PI) / 12)]);
+// The parts of each idea as corner points, so torn paper can walk its edge; the parts marked 1 wear the deeper color, so a door shows on its
+// wall. drip is where the wet paint runs down, thumbs where a thumb pressed the clay. A thin part (a ray, a mast, a stem) also has the wider
+// corners a torn piece of it takes, its third entry, since a torn edge and its white rim left a thin part only a sliver of its color (test
+// fixer T1's look: the paper sun's rays read as squiggles).
+const PP2UI_ART = {
+  sun: { parts: [...Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; const at = (r, b) => [50 + r * Math.cos(a + b), 48 + r * Math.sin(a + b)]; return [[at(27, -0.2), at(44, -0.06), at(44, 0.06), at(27, 0.2)], 1, [at(28, -0.32), at(46, -0.11), at(46, 0.11), at(28, 0.32)]]; }), [pp2uiRing(50, 48, 23), 0]], drip: [60, 66, 90], thumbs: [[42, 42], [58, 44], [50, 58]] },
+  boat: { parts: [[[[47, 14], [52, 14], [52, 62], [47, 62]], 1, [[42, 12], [52, 12], [52, 62], [42, 62]]], [[[56, 18], [86, 54], [56, 54]], 0], [[[12, 60], [88, 60], [74, 84], [26, 84]], 0]], drip: [58, 80, 96], thumbs: [[32, 71], [50, 73], [68, 71], [65, 43]] },
+  house: { parts: [[[[24, 46], [76, 46], [76, 90], [24, 90]], 0], [[[14, 48], [50, 12], [86, 48]], 1], [[[43, 62], [58, 62], [58, 90], [43, 90]], 1]], drip: [68, 47, 74], thumbs: [[33, 58], [67, 58], [33, 78], [67, 78], [50, 34]] },
+  flower: { parts: [[[[48, 52], [53, 52], [53, 94], [48, 94]], 1, [[45, 50], [55, 50], [55, 94], [45, 94]]], [[[52, 80], [66, 66], [74, 74], [56, 88]], 1, [[53, 80], [70, 60], [84, 72], [58, 92]]], ...Array.from({ length: 6 }, (_, i) => [pp2uiRing(50 + 18 * Math.sin((i * Math.PI) / 3), 34 - 18 * Math.cos((i * Math.PI) / 3), 11), 0]), [pp2uiRing(50, 34, 9), 1]], drip: [36, 50, 72], thumbs: [[50, 16], [66, 26], [66, 44], [34, 44], [34, 26]] },
+};
+// A torn edge: a shape's edge walked in small steps, every other one pulled in or pushed out, each a little differently.
+const pp2uiTorn = (pts) => { const out = []; pts.forEach(([x, y], i) => { const [u, v] = pts[(i + 1) % pts.length]; const len = Math.hypot(u - x, v - y) || 1; const n = Math.max(1, Math.round(len / 4.5)); for (let j = 0; j < n; j += 1) { const t = j / n; const k = out.length; const off = (k % 2 ? 1 : -1) * (1 + 0.8 * Math.abs(Math.sin(k * 2.3))); out.push([x + (u - x) * t + ((v - y) / len) * off, y + (v - y) * t - ((u - x) / len) * off]); } }); return out; };
+// One idea made one way.
+const pp2uiArt = (p, i, sw, clip) => { const A = PP2UI_ART[p.of]; const [light, deep, dark] = PP2UI[p.hue]; const fill = (n) => (n ? deep : light); const line = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+  if (p.way === 'paper') return <g key={i} data-pp2-art={`${p.of}.paper`}>{A.parts.map(([pts, n, wide], j) => { const d = pp2uiPath(pp2uiTorn(wide || pts), true); return <g key={j}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={3.4 + sw} strokeLinejoin="round" /><path d={d} fill={fill(n)} stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round" /></g>; })}</g>;
+  if (p.way === 'clay') return <g key={i} data-pp2-art={`${p.of}.clay`}>{A.parts.map(([pts, n], j) => { const d = pp2uiPath(pts, true); return <g key={j}><path d={d} fill={dark} stroke={OH1_INK} strokeWidth={6 + sw} strokeLinejoin="round" transform="translate(1.6 2.4)" /><path d={d} fill={fill(n)} stroke={OH1_INK} strokeWidth={5 + sw} strokeLinejoin="round" /><path d={d} fill={fill(n)} stroke={fill(n)} strokeWidth="5" strokeLinejoin="round" /></g>; })}
+    {A.thumbs.map(([x, y], j) => <g key={`t${j}`} data-pp2="thumb"><ellipse cx={x} cy={y} rx="6" ry="4.6" fill={p.of === 'house' && j === 4 ? light : deep} stroke={dark} strokeWidth={Math.max(1, sw * 0.8)} /><path d={`M${x - 3.4} ${y + 0.4} Q${x} ${y - 2.6} ${x + 3.4} ${y + 0.4}`} {...line} stroke={dark} strokeWidth={Math.max(0.9, sw * 0.7)} /></g>)}</g>;
+  if (p.way === 'crayon') return <g key={i} data-pp2-art={`${p.of}.crayon`}><g clipPath={`url(#${clip})`}><path d={pp2uiPath(Array.from({ length: 46 }, (_, j) => (j % 2 ? [j * 4.4 - 58, 102] : [j * 4.4 - 2, -2])))} {...line} stroke={deep} strokeWidth="1.8" /></g>{A.parts.map(([pts], j) => <path key={j} d={pp2uiPath(pts, true)} {...line} stroke={dark} strokeWidth={Math.max(1.8, sw)} />)}</g>;
+  return <g key={i} data-pp2-art={`${p.of}.paint`}>{A.parts.map(([pts, n], j) => <path key={j} d={pp2uiPath(pts, true)} fill={fill(n)} stroke={dark} strokeWidth={Math.max(1.8, sw)} strokeLinejoin="round" />)}
+    <g clipPath={`url(#${clip})`}>{[8, 22, 36, 50, 64, 78, 92].map((y) => <path key={y} d={`M-2 ${y + 3} Q30 ${y - 4} 60 ${y + 1} T102 ${y - 2}`} {...line} stroke="#FFFFFF" strokeWidth="4.6" opacity="0.5" />)}</g><path d={`M${A.drip[0]} ${A.drip[1]} L${A.drip[0]} ${A.drip[2]}`} {...line} stroke={dark} strokeWidth={4.6 + sw} /><path d={`M${A.drip[0]} ${A.drip[1]} L${A.drip[0]} ${A.drip[2]}`} {...line} stroke={light} strokeWidth="4.4" /></g>; };
+// How it is made: a brush leaving a wide line, a torn piece beside the glue, a crayon at the end of its thin line, and a hand on soft clay.
+const pp2uiDo = (way, i, sw) => { const st = { stroke: OH1_INK, strokeWidth: Math.max(1.8, sw), strokeLinejoin: 'round', strokeLinecap: 'round' }; const W = PP2UI.work; const D = PP2UI.workDark;
+  if (way === 'paint') return <g key={i} data-pp2-do="paint">{[60, 74, 88].map((y, j) => <g key={y}><path d={`M10 ${y} Q30 ${y - 5} ${64 - 8 * j} ${y}`} fill="none" stroke={D} strokeWidth="13" strokeLinecap="round" /><path d={`M10 ${y} Q30 ${y - 5} ${64 - 8 * j} ${y}`} fill="none" stroke={W} strokeWidth="10" strokeLinecap="round" /><path d={`M12 ${y - 1} Q30 ${y - 6} ${60 - 8 * j} ${y - 1}`} fill="none" stroke="#FFFFFF" strokeWidth="2.6" opacity="0.6" strokeLinecap="round" /></g>)}
+    <path d="M64 48 L86 10 L94 15 L74 54 Z" fill={PP2UI.wood} {...st} /><path d="M62 46 L76 54 L72 60 L58 52 Z" fill={PP2UI.silver} {...st} /><path d="M58 52 L72 60 Q66 72 52 70 Q50 58 58 52 Z" fill={W} {...st} /></g>;
+  if (way === 'paper') return <g key={i} data-pp2-do="paper">{[[[10, 40], [56, 32], [62, 78], [16, 86]]].map((pts) => { const d = pp2uiPath(pp2uiTorn(pts), true); return <g key="a"><path d={d} fill="none" stroke={OH1_INK} strokeWidth={3.6 + sw} strokeLinejoin="round" /><path d={d} fill={W} stroke="#FFFFFF" strokeWidth="3.2" strokeLinejoin="round" /></g>; })}<path d="M24 58 Q32 48 38 58 T52 56" fill="none" stroke={OH1_INK} strokeWidth="7" strokeLinecap="round" /><path d="M24 58 Q32 48 38 58 T52 56" fill="none" stroke="#FFFFFF" strokeWidth="4.4" strokeLinecap="round" />
+    <path d="M70 34 L92 34 L92 88 L70 88 Z" fill="#FFFFFF" {...st} /><path d="M76 34 L79 14 L83 14 L86 34 Z" fill={PP2UI.glue} {...st} /><path d="M70 50 L92 50 L92 70 L70 70 Z" fill={PP2UI.glue} {...st} /></g>;
+  if (way === 'crayon') return <g key={i} data-pp2-do="crayon"><path d="M8 78 L18 54 L22 86 L32 56 L36 88 L46 58 L50 88 L58 64" fill="none" stroke={D} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" /><path d="M58 64 L62 52 L70 58 Z" fill={W} {...st} /><path d="M62 52 L84 14 L93 19 L70 58 Z" fill={W} {...st} /><path d="M67.5 43 L76 48 M79 23 L88 28" fill="none" {...st} /></g>;
+  return <g key={i} data-pp2-do="clay"><path d="M10 88 Q6 62 26 58 Q40 46 58 56 Q88 54 90 88 Z" fill={W} {...st} />{[[24, 74], [76, 74]].map(([x, y]) => <g key={x}><ellipse cx={x} cy={y} rx="7" ry="5.2" fill={D} opacity="0.55" /><ellipse cx={x} cy={y} rx="7" ry="5.2" fill="none" stroke={D} strokeWidth="1.6" /></g>)}
+    <path d="M38 8 L70 8 L74 40 Q74 50 66 50 L56 50 L54 66 Q50 72 45 66 L43 46 Q34 40 38 8 Z" fill={OE3_HAND_YELLOW} {...st} /><path d="M60 36 L60 49 M67 36 L67 49" fill="none" {...st} /></g>; };
+// Something Ginevra made up, drawn the way a child draws it: a plain cat with two wings, a fish in boots, a house on two legs.
+const pp2uiMadeUp = (of, i, sw) => { const st = { stroke: OH1_INK, strokeWidth: Math.max(2, sw), strokeLinejoin: 'round', strokeLinecap: 'round' }; const eye = (x, y) => <circle key={`${x}.${y}`} cx={x} cy={y} r="2.2" fill={OH1_INK} />;
+  if (of === 'wingcat') return <g key={i} data-pp2-madeup="wingcat">{[-1, 1].map((s) => <path key={s} d={`M${50 + 12 * s} 58 Q${50 + 28 * s} 28 ${50 + 45 * s} 34 Q${50 + 42 * s} 46 ${50 + 38 * s} 50 Q${50 + 38 * s} 58 ${50 + 30 * s} 60 Q${50 + 26 * s} 68 ${50 + 12 * s} 70 Z`} fill="#9CC4EE" {...st} />)}
+    <path d="M62 86 Q86 92 84 72" fill="none" stroke={OH1_INK} strokeWidth={6 + sw} strokeLinecap="round" /><path d="M62 86 Q86 92 84 72" fill="none" stroke="#F0A24A" strokeWidth="5" strokeLinecap="round" /><path d="M34 90 Q30 56 50 56 Q70 56 66 90 Z" fill="#F0A24A" {...st} /><path d="M33 34 L31 12 L45 22 Q50 20 55 22 L69 12 L67 34 Q70 54 50 55 Q30 54 33 34 Z" fill="#F0A24A" {...st} />{eye(43, 35)}{eye(57, 35)}<path d="M47.5 42 L52.5 42 L50 45 Z" fill={OH1_INK} /><path d="M50 45 Q46 50 42 47 M50 45 Q54 50 58 47 M38 42 L26 39 M38 45 L26 47 M62 42 L74 39 M62 45 L74 47" fill="none" {...st} strokeWidth="1.8" /></g>;
+  if (of === 'bootfish') return <g key={i} data-pp2-madeup="bootfish"><path d="M70 38 L94 20 L92 58 Z" fill="#E9785F" {...st} /><path d="M6 40 Q26 12 56 18 Q74 24 78 40 Q70 58 50 61 Q24 62 6 40 Z" fill="#F29A7E" {...st} />{eye(24, 34)}<path d="M12 45 Q18 50 24 47 M42 26 Q50 38 42 52 M56 26 Q64 38 56 52" fill="none" {...st} />
+    {[26, 52].map((x) => <g key={x}><path d={`M${x + 5} 60 L${x + 5} 70`} fill="none" {...st} strokeWidth="4" /><path d={`M${x - 3} 68 L${x + 13} 68 L${x + 13} 92 L${x - 14} 92 Q${x - 14} 81 ${x - 3} 80 Z`} fill="#3E7FC4" {...st} /></g>)}</g>;
+  return <g key={i} data-pp2-madeup="leghouse">{[36, 60].map((x) => <g key={x}><path d={`M${x} 64 L${x} 88`} fill="none" stroke={OH1_INK} strokeWidth={5 + sw} strokeLinecap="round" /><path d={`M${x} 64 L${x} 88`} fill="none" stroke="#F4C430" strokeWidth="4" strokeLinecap="round" /><path d={`M${x - 4} 87 L${x + 14} 87 L${x + 14} 94 L${x - 4} 94 Z`} fill="#8C5AB8" {...st} /></g>)}
+    <path d="M22 36 L76 36 L76 68 L22 68 Z" fill="#F6D98A" {...st} /><path d="M12 38 L49 8 L86 38 Z" fill="#D9574A" {...st} /><path d="M42 68 L42 48 L56 48 L56 68 Z" fill="#8C5A32" {...st} /><path d="M27 44 L36 44 L36 54 L27 54 Z M62 44 L71 44 L71 54 L62 54 Z" fill="#BFE0F5" {...st} /></g>; };
+// Every piece pp2Scene lists, in its order: a crayon line, a run of dots, a made-up creature, a way to make it, or one idea made one way.
+const pp2uiPiece = (p, i, sw, clip) => (p.what === 'line' ? <path key={i} data-pp2="line" d={pp2uiPath(p.d)} fill="none" stroke={PP2UI[p.hue]} strokeWidth="4.4" strokeLinejoin="round" strokeLinecap="round" /> : p.what === 'dots' ? <g key={i} data-pp2="dots">{p.at.map(([x, y]) => <circle key={`${x}.${y}`} cx={x} cy={y} r={p.r} fill={PP2UI[p.hue]} />)}</g>
+  : p.what === 'madeup' ? pp2uiMadeUp(p.of, i, sw) : p.what === 'do' ? pp2uiDo(p.way, i, sw) : p.what === 'art' ? pp2uiArt(p, i, sw, clip) : null);
+// One picture (made:jump.b on a tile, made:boat.clay above a question), or up to four side by side with a line between, at size pixels wide.
+function PP2Made({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `made${useId().replace(/:/g, '')}`;
+  const sc = pp2Of(`made:${show}`) ? pp2Scene(show) : null; if (!sc) return null;
+  const sw = Math.max(1.1, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size)); const art = (c) => c.pieces.find((p) => p.what === 'art');
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`made:${show}`)} data-made={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs>{sc.cells.map((c, i) => (art(c) ? <clipPath key={i} id={`${clip}a${i}`}><path d={PP2UI_ART[art(c).of].parts.map(([pts]) => pp2uiPath(pts, true)).join(' ')} /></clipPath> : null))}{frameClip(`${clip}f`, sc.w, sc.h, fw)}</defs>
+      <g clipPath={`url(#${clip}f)`}><rect width={sc.w} height={sc.h} fill={PP2UI.paper} />{sc.cells.map((c, i) => <g key={i} data-pp2-cell={c.token} transform={`translate(${c.x + 4} 4) scale(0.92)`}>{c.pieces.map((p, j) => pp2uiPiece(p, j, sw, `${clip}a${i}`))}</g>)}</g>
+      {sc.cells.slice(1).map((c) => <path key={c.x} d={`M${c.x} 0 L${c.x} ${sc.h}`} stroke={OH1_INK} strokeWidth={fw} />)}
+      <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="4" fill="none" stroke={e} strokeWidth={fw} />
+    </svg>
+  );
+}
+// Music to play and beats to copy (pass PP, engineer PB1: Sing and shake and Copy the beat), drawn by the app from pp4Scene in logic.mjs,
+// which lists every piece. In plain terms: a shaker, a drum, a bell and a singing face, each in two looks; Stavros with one of them, playing
+// it (his hands move, and short curved lines show the sound) or holding still (his hands rest, and there are no lines); his teacher playing
+// her drum, or with one open hand held up; a clap, a tap on a drum, a shake and a wait (two open hands), close up; and rows of four of those, one row alone, or the
+// teacher's row over Graciela's with the teacher's face and hers at the left, an empty box standing for a sound still to come, the next one
+// with a thick edge. Nothing is told by color alone: playing and still differ by the hands and the lines, a row's pictures by their shapes.
+// Everyone is the plain yellow of the other lessons' drawings, so no child's own skin is the one drawn. The pictures stand on a light ground
+// in both themes, their outlines dark ink, and only the frame turns light on a dark answer tile.
+const PP4UI = { plain: '#FBF7EC', wall: '#F6EBD8', floor: '#CFA878', red: '#E0523F', gold: '#F3BE4B', teal: '#3FA79B', blue: '#4F8FD6', orange: '#E8863C', cream: '#FFF6E0', white: '#FFFFFF', wood: '#B98148', brass: '#F0C044', brassDark: '#B98A1E', mouth: '#8E3B3B', note: '#6B5B95', blank: '#FFFFFF', now: '#FFE9A8',
+  hair: { stavros: '#5A3A22', teacher: '#9AA3A8', graciela: '#2B2422', teacherb: '#8F979C' }, shirt: { stavros: '#F2B233', teacher: '#C08A52' } };
+const pp4uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
+const pp4uiLine = (d, sw, more = {}) => <path d={d} fill="none" {...pp4uiSt(sw)} {...more} />;
+// Short curved lines beside a thing that is making its sound, on both sides of x, y, r away; beside a shaker or a bell held up at the frame's
+// side one line stands on each side, since a second one was cut by the frame (pass PP, the screen read).
+const pp4uiMarks = (x, y, r, sw, beside = false) => <g data-pp4="marks">{[-1, 1].map((s) => <g key={s}>{pp4uiLine(`M${x + s * r} ${y - 7} Q${x + s * (r + 5)} ${y} ${x + s * r} ${y + 7}`, sw * 1.5)}{beside ? null : pp4uiLine(`M${x + s * (r + 7)} ${y - 11} Q${x + s * (r + 14)} ${y} ${x + s * (r + 7)} ${y + 11}`, sw * 1.5)}</g>)}</g>;
+const pp4uiNote = (x, y) => <g key={`${x}.${y}`} data-pp4="note"><path d={`M${x - 5} ${y + 7} L${x - 5} ${y - 8} L${x + 7} ${y - 11} L${x + 7} ${y + 4}`} fill="none" stroke={PP4UI.note} strokeWidth="2.8" strokeLinejoin="round" /><ellipse cx={x - 7.8} cy={y + 7} rx="4" ry="3.1" fill={PP4UI.note} /><ellipse cx={x + 4.2} cy={y + 4} rx="4" ry="3.1" fill={PP4UI.note} /></g>;
+// A face, its middle at 0, 0 and its round part 20 from it: Stavros's dark brown hair in a swoop over one ear, his teacher's gray hair
+// pinned up with a red comb, both as their painting has them (P302), Graciela's two
+// ropes of black hair and her teacher's gray beard, with a mouth that is shut, smiling or open wide to sing.
+const pp4uiFace = (who, mouth, st, sw) => { const H = PP4UI.hair[who]; const swoop = who === 'stavros';
+  return <g data-pp4-face={who} data-pp4-mouth={mouth}>
+    {who === 'teacher' ? <circle cx="13" cy="-18" r="7.6" fill={H} {...st} /> : null}{who === 'graciela' ? [-1, 1].map((s) => <path key={s} d={`M${s * 17} -6 Q${s * 27} 2 ${s * 23} 14 Q${s * 28} 24 ${s * 22} 34 L${s * 15} 33 Q${s * 13} 22 ${s * 16} 14 Z`} fill={H} {...st} />) : null}
+    {[-1, 1].map((s) => <circle key={s} cx={s * 20} cy="2" r="4" fill={OE3_HAND_YELLOW} {...st} />)}<circle cx="0" cy="0" r="20" fill={OE3_HAND_YELLOW} {...st} />
+    {swoop ? <path d="M20 -1 Q23 -23.4 2 -23.4 Q-25 -23 -24.4 3 Q-24 10 -17.6 9 Q-19.4 -1 -10 -5 Q4 -8.6 10 -15 Q17 -10 20 -1 Z" fill={H} {...st} /> : null}
+    {who === 'teacher' ? <path d="M-20 0 Q-22 -23 0 -23 Q22 -23 20 0 Q12 -12 -4 -14 Q-14 -10 -20 0 Z" fill={H} {...st} /> : null}{who === 'teacher' ? <path data-pp4="comb" d="M2 -21.4 Q11 -20 17.4 -12.4" fill="none" stroke={PP4UI.red} strokeWidth="4" strokeLinecap="round" /> : null}{who === 'graciela' ? <path d="M-20 0 Q-22 -23 0 -23 Q22 -23 20 0 Q14 -11 0 -15 Q-14 -11 -20 0 Z" fill={H} {...st} /> : null}
+    {who === 'teacherb' ? <path d="M-19 4 Q-19 21 0 21 Q19 21 19 4 Q13 9 7 6.6 Q0 4.6 -7 6.6 Q-13 9 -19 4 Z" fill={H} {...st} /> : null}
+    <circle cx="-7" cy="-2" r="2.3" fill={OH1_INK} /><circle cx="7" cy="-2" r="2.3" fill={OH1_INK} />
+    {mouth === 'sing' ? <ellipse data-pp4="open" cx="0" cy="10" rx="6" ry="6.6" fill={PP4UI.mouth} {...st} /> : mouth === 'shut' ? pp4uiLine('M-5 10 L5 10', sw * 1.3) : <path d="M-6 9 Q0 15 6 9" fill={who === 'teacherb' ? PP4UI.cream : 'none'} {...pp4uiSt(sw * 1.3)} />}</g>; };
+// A shaker, a drum or a bell around 0, 0, about 80 tall, in its first look or its second.
+const PP4UI_MAKER = {
+  shaker: (look, st, F) => (look === 'b' ? <g transform="rotate(-34)"><rect x="-15" y="-37" width="30" height="74" rx="11" fill={F.teal} {...st} /><path d="M-15 -20 L15 -20 L15 -10 L-15 -10 Z M-15 10 L15 10 L15 20 L-15 20 Z" fill={F.gold} {...st} /><path d="M-15 3 L-7 -4 L0 3 L7 -4 L15 3" fill="none" stroke={F.white} strokeWidth="3" strokeLinejoin="round" /></g>
+    : <g transform="rotate(26) translate(0 -2)"><rect x="-5" y="4" width="10" height="38" rx="4.5" fill={F.wood} {...st} /><ellipse cx="0" cy="-14" rx="21" ry="25" fill={F.red} {...st} /><path d="M-20.4 -20 Q0 -10 20.4 -20 L20.8 -11 Q0 -1 -20.8 -11 Z" fill={F.gold} {...st} /></g>),
+  drum: (look, st, F) => (look === 'b' ? <g><path d="M-23 -31 L-15 35 Q0 43 15 35 L23 -31 Z" fill={F.orange} {...st} /><path d="M-22 -22 Q0 -12 22 -22 L21 -13 Q0 -3 -21 -13 Z" fill={F.gold} {...st} /><path d="M-19 0 L-9 22 L0 2 L9 22 L19 0" fill="none" stroke={F.white} strokeWidth="3" strokeLinejoin="round" /><ellipse cx="0" cy="-31" rx="23" ry="8" fill={F.cream} {...st} /></g>
+    : <g><path d="M-37 -13 L-35 22 Q0 40 35 22 L37 -13 Z" fill={F.blue} {...st} /><path d="M-35 3 L-22 26 L-9 8 L4 30 L17 7 L30 24 L36 2" fill="none" stroke={F.white} strokeWidth="3.4" strokeLinejoin="round" /><ellipse cx="0" cy="-13" rx="37" ry="12.5" fill={F.cream} {...st} /></g>),
+  bell: (look, st, F) => { const B = look === 'b'; return <g><circle cx="0" cy="31" r="7" fill={F.brassDark} {...st} />{B ? <circle cx="0" cy="-29" r="11" fill={F.plain} {...st} strokeWidth={st.strokeWidth * 2.6} /> : <rect x="-5.5" y="-46" width="11" height="29" rx="5" fill={F.wood} {...st} />}<path d="M-9 -18 Q-20 -14 -23 9 Q-25 21 -33 27 L33 27 Q25 21 23 9 Q20 -14 9 -18 Z" fill={B ? F.blue : F.brass} {...st} /><path d="M-26 17 Q0 24 26 17" fill="none" stroke={B ? F.white : F.brassDark} strokeWidth="3" /></g>; },
+};
+const pp4uiMaker = (of, look, x, y, s, sw, turn = 0) => <g data-pp4-maker={`${of}.${look}`} transform={`translate(${x} ${y}) scale(${s}) rotate(${turn})`}>{PP4UI_MAKER[of](look, pp4uiSt(sw / s), PP4UI)}</g>;
+// An arm along one line with a round hand at its end, and an open hand held up flat, its four fingers and its thumb showing.
+const pp4uiArm = (key, d, hand, shirt, sw) => <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={8 + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={shirt} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" /><circle cx={hand[0]} cy={hand[1]} r="5.4" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw)} /></g>;
+const pp4uiPalm = (x, y, sw) => <g data-pp4="palm" transform={`translate(${x} ${y})`}>{[-6.6, -2.2, 2.2, 6.6].map((a, i) => <rect key={a} x={a - 2.2} y={i === 0 || i === 3 ? -20 : -23} width="4.4" height="17" rx="2.2" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw * 0.8)} />)}<path d="M-9 0 Q-15 -7 -12.4 -10 Q-9.6 -11.4 -7 -5 Z" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw * 0.8)} /><rect x="-9" y="-9" width="18" height="16" rx="6" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw)} /></g>;
+// Stavros or his teacher down to the waist, with what they hold: playing it, holding it still, or (the teacher) with one hand up.
+const pp4uiPerson = (key, p, sw) => { const F = PP4UI; const S = F.shirt[p.who]; const st = pp4uiSt(sw); const arm = (k, d, h) => pp4uiArm(k, d, h, S, sw); const LEFT = arm('l', 'M31 63 L25 84', [24, 88]); const RIGHT = arm('r', 'M69 63 L75 84', [76, 88]); let held;
+  if (p.of === 'voice') held = <>{LEFT}{RIGHT}{p.play ? [pp4uiNote(15, 30), pp4uiNote(87, 22), pp4uiNote(88, 52)] : null}</>;
+  else if (p.of === 'shaker') held = p.play ? <>{LEFT}{pp4uiMaker('shaker', 'a', 89, 29, 0.5, sw)}{arm('r', 'M69 63 L87 59 L84 45', [83, 42])}{pp4uiMarks(91, 22, 13, sw * 0.8, true)}</> : <>{pp4uiMaker('shaker', 'a', 51, 84, 0.5, sw, 62)}{arm('l', 'M31 63 L27 78 L36 86', [38, 87])}{arm('r', 'M69 63 L74 78 L66 86', [64, 87])}</>;
+  else if (p.of === 'bell') held = p.play ? <>{LEFT}{pp4uiMaker('bell', 'a', 90, 56, 0.44, sw, -10)}{arm('r', 'M69 63 L78 50 L84 42', [88, 40])}{pp4uiMarks(91, 60, 17, sw * 0.8, true)}</> : <>{pp4uiMaker('bell', 'a', 50, 82, 0.44, sw)}{arm('l', 'M31 63 L27 78 L37 84', [39, 84])}{arm('r', 'M69 63 L72 72 L56 67', [53, 67])}</>;
+  else held = <>{pp4uiMaker('drum', 'a', 50, 86, 0.62, sw)}{p.play ? <>{arm('l', 'M31 63 L26 72 L35 76', [38, 77])}{arm('r', 'M69 63 L78 62 L68 57', [66, 56])}{pp4uiMarks(50, 82, 27, sw * 0.8)}</> : <>{arm('l', 'M31 63 L26 72 L35 76', [38, 77])}{p.up ? arm('r', 'M69 63 L82 60 L83 42', [83, 39]) : arm('r', 'M69 63 L74 72 L65 76', [62, 77])}{p.up ? pp4uiPalm(83, 34, sw) : null}</>}</>;
+  return <g key={key} data-pp4="person" data-pp4-who={p.who} data-pp4-of={p.of} data-pp4-play={p.play ? 'yes' : 'no'} transform={p.play && /^(?:shaker|bell)$/.test(p.of) ? 'translate(-10 8) scale(0.92)' : undefined}><path d="M27 100 L27 66 Q28 54 41 51 L59 51 Q72 54 73 66 L73 100 Z" fill={S} {...st} /><rect x="45" y="44" width="10" height="9" fill={OE3_HAND_YELLOW} {...st} /><g transform="translate(50 29)">{pp4uiFace(p.who, p.of === 'voice' ? (p.play ? 'sing' : 'shut') : 'smile', st, sw)}</g>{held}</g>; };
+// What a rhythm is made of, close up around 0, 0: two hands meeting, one hand coming down on a drum, and a hand shaking a shaker, each with short
+// lines for its sound; and the wait, two open hands held apart, palms out and thumbs in, with no lines, since a wait is quiet.
+const pp4uiHand = (x, y, turn, sw) => <g transform={`translate(${x} ${y}) rotate(${turn})`}><rect x="-8" y="-17" width="16" height="33" rx="7.6" fill={OE3_HAND_YELLOW} {...pp4uiSt(sw)} /></g>;
+const pp4uiSleeve = (d, sw) => <><path d={d} fill="none" stroke={OH1_INK} strokeWidth={13 + 2 * sw} strokeLinecap="round" /><path d={d} fill="none" stroke={OE3_SLEEVE} strokeWidth="13" strokeLinecap="round" /></>;
+const PP4UI_DO = {
+  clap: (sw) => <g>{pp4uiSleeve('M-35 37 L-21 21', sw)}{pp4uiSleeve('M35 37 L21 21', sw)}{pp4uiHand(-10, 5, 24, sw)}{pp4uiHand(10, 5, -24, sw)}{pp4uiLine('M0 -22 L0 -37 M-15 -19 L-23 -31 M15 -19 L23 -31', sw * 1.7)}</g>,
+  tap: (sw) => <g>{pp4uiMaker('drum', 'a', 0, 17, 0.86, sw)}{pp4uiSleeve('M33 -35 L23 -23', sw)}{pp4uiHand(9, -8, 52, sw)}{pp4uiLine('M-13 -8 L-17 -22 M-25 -5 L-35 -16', sw * 1.7)}</g>,
+  shake: (sw) => <g>{pp4uiMaker('shaker', 'a', 1, -4, 0.9, sw)}{pp4uiSleeve('M-37 37 L-29 32', sw)}{pp4uiHand(-15, 24, 68, sw)}{pp4uiLine('M-19 -28 Q-25 -18 -20 -8 M-28 -33 Q-37 -18 -29 -4 M34 -22 Q38 -12 32 -2 M27 -38 Q42 -36 43 -20', sw * 1.5)}</g>,
+  wait: (sw) => <g data-pp4="wait">{pp4uiSleeve('M-38 38 L-27 22', sw)}{pp4uiSleeve('M38 38 L27 22', sw)}{[-1, 1].map((s) => <g key={s} transform={`translate(${s * 25} 8) scale(${s * 1.3} 1.3)`}>{pp4uiPalm(0, 0, sw / 1.3)}</g>)}</g>,
+};
+// Every piece pp4Scene lists, in its order.
+const pp4uiPiece = (p, i, sw) => { if (p.what === 'person') return pp4uiPerson(i, p, sw); const [x, y] = p.at;
+  if (p.what === 'maker') return p.of === 'voice' ? <g key={i} data-pp4-maker={`voice.${p.look}`} transform={`translate(${x} ${y + (p.look === 'b' ? -6 : 3)}) scale(1.5)`}>{pp4uiFace(p.look === 'b' ? 'teacher' : 'stavros', 'sing', pp4uiSt(sw / 1.5), sw / 1.5)}</g> : <g key={i}>{pp4uiMaker(p.of, p.look, x, y, 1, sw)}</g>;
+  if (p.what === 'do') return <g key={i} data-pp4-do={p.of} transform={`translate(${x} ${y})`}>{PP4UI_DO[p.of](sw)}</g>;
+  if (p.what === 'who') return <g key={i} transform={`translate(${x} ${y}) scale(1.3)`}>{pp4uiFace(p.who, 'smile', pp4uiSt(sw / 1.3), sw / 1.3)}</g>;
+  if (p.what === 'blank') return <rect key={i} data-pp4-blank={p.now ? 'now' : 'later'} x={x - 36} y={y - 36} width="72" height="72" rx="10" fill={p.now ? PP4UI.now : PP4UI.blank} stroke={OH1_INK} strokeWidth={sw * (p.now ? 2 : 1)} strokeDasharray={p.now ? undefined : `${sw * 4} ${sw * 3}`} />;
+  return null; };
+// One picture (music:drum on a tile, music:play.drum on a line), two or three side by side with a line between, or rows one under another,
+// each row in its own frame, at size pixels wide.
+function PP4Music({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `music${useId().replace(/:/g, '')}`;
+  const sc = pp4Of(`music:${show}`) ? pp4Scene(show) : null; if (!sc) return null; const F = PP4UI;
+  const sw = Math.max(1.1, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size)); const frames = sc.rows ? sc.cells : [{ x: 0, y: 0, w: sc.w, h: sc.h }];
+  const bars = (c) => { const from = c.two ? 90 : 0; return `${Array.from({ length: (c.w - from) / 100 }, (_, i) => from + 100 * i).filter((x) => x > 0).map((x) => `M${x} 0 L${x} ${c.h}`).join(' ')}` + (c.two ? ` M0 ${c.h / 2} L${c.w} ${c.h / 2}` : ''); };
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`music:${show}`)} data-music={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs>{frames.map((c, i) => <clipPath key={i} id={`${clip}f${i}`}><rect x={c.x + fw / 2} y={c.y + fw / 2} width={c.w - fw} height={c.h - fw} rx="4" /></clipPath>)}{sc.cells.map((c, i) => <clipPath key={i} id={`${clip}c${i}`}><rect x="0" y="0" width={c.w} height={c.h} /></clipPath>)}</defs>
+      {sc.cells.map((c, i) => <g key={i} clipPath={`url(#${clip}f${sc.rows ? i : 0})`}><g data-pp4-cell={c.token} transform={`translate(${c.x} ${c.y})`}><g clipPath={`url(#${clip}c${i})`}><rect width={c.w} height={c.h} fill={c.back === 'room' ? F.wall : F.plain} />
+        {c.back === 'room' ? <><rect y="88" width={c.w} height="12" fill={F.floor} /><path d={`M0 88 L${c.w} 88`} stroke={OH1_INK} strokeWidth={sw * 0.7} /></> : null}{c.pieces.map((p, j) => pp4uiPiece(p, j, sw))}{c.row ? <path d={bars(c)} stroke={OH1_INK} strokeWidth={sw} /> : null}</g></g></g>)}
+      {sc.rows ? null : sc.cells.slice(1).map((c, i) => <path key={i} d={`M${c.x} 0 L${c.x} ${sc.h}`} stroke={OH1_INK} strokeWidth={fw} />)}
+      {frames.map((c, i) => <rect key={i} x={c.x + fw / 2} y={c.y + fw / 2} width={c.w - fw} height={c.h - fw} rx="4" fill="none" stroke={e} strokeWidth={fw} />)}
+    </svg>
+  );
+}
+// Music, and people moving to it (pass PP, engineer PB2: Move to the music, pre-K 3, and How the music moves, pre-K 4), drawn by the app from
+// pp5Scene in logic.mjs, which lists every piece. In plain terms: a drum, a guitar or a piano over a line of notes, six close together, two
+// far apart or none; pre-K 4's four musics, each as the line it makes; Petra and her dad, and Winslow with a sky-blue scarf and Orla in her
+// purple wheelchair, each the plain yellow person the other lessons draw, told apart by hair and clothes; and eight things that move like a
+// music. How somebody moves is told by the shape of the body and by dark marks beside it (quick little lines, one long curvy line, hops),
+// never by a color. The outer edges are dark ink, or the light rim on a dark tile.
+const PP5UI = { wall: '#F6EBD8', floor: '#CFA878', plain: '#FBF7EC', mark: '#43346F', note: '#43346F', drum: '#D9534F', skin: '#FFF6DF', gold: '#F3C75B', wood: '#C98A4B', woodDark: '#7E5429', hole: '#4A2F1C', key: '#FFFFFF', scarf: '#6FB9E8', scarfDark: '#2F6E9E', moon: '#F7D354', chair: '#9B7BD0', tire: '#3B3B3B', hub: '#C9CED3', bird: '#4F8FD6', birdLite: '#CFE2F6', ball: '#E8863C', ballLite: '#F9C892', frog: '#4FA35A', frogLite: '#A9D98F', boot: '#D9534F', sole: '#4A3B34', feather: '#8DB9EA', shell: '#C9824A', snail: '#E9C98E', white: '#FFFFFF' };
+// The hair, the bands and the ribbon are each child's own in the painting (P304 and P305).
+const PP5UI_WHO = {
+  petra: { hair: '#E8A25E', shirt: '#D3428F', pants: '#8A8F98', long: false, band: '#9BDDBE' }, dad: { hair: '#9A4F2E', shirt: '#5DAE7B', pants: '#4B5FA5', long: true },
+  winslow: { hair: '#2F2622', shirt: '#F0A02C', pants: '#4F7FB8', long: true, band: '#D9534F' }, orla: { hair: '#B98A58', shirt: '#8E4F9E', pants: '#5B6B7A', long: false },
+};
+const pp5uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
+// A line with a dark edge: an arm, a leg or a scarf.
+const pp5uiBand = (key, d, w, fill, sw) => <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={w + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={fill} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /></g>;
+// Where the two arms go for each way of moving: shoulder, elbow, hand. A person's shoulders are at -11, -44 and 11, -44, the feet at 0, 0.
+const PP5UI_ARMS = {
+  down: [[[-15, -33], [-14, -24]], [[15, -33], [14, -24]]], high: [[[-20, -52], [-17, -70]], [[20, -52], [23, -68]]], wide: [[[-20, -42], [-29, -50]], [[20, -42], [29, -50]]], clap: [[[-15, -34], [-3, -38]], [[15, -34], [3, -38]]],
+  open: [[[-17, -35], [-10, -40]], [[17, -35], [10, -40]]], pop: [[[-18, -38], [-17, -55]], [[18, -38], [17, -55]]], swing: [[[-17, -37], [-11, -53]], [[17, -35], [20, -25]]], rest: [[[-12, -36], [6, -47]], [[17, -37], [10, -48]]],
+};
+// Where the legs go: hip, knee, foot. A person in a wheelchair sits, and the chair is drawn round her.
+const PP5UI_LEGS = { stand: [[[-5.5, -15], [-5.5, -5]], [[5.5, -15], [5.5, -5]]], run: [[[-5.5, -15], [-5.5, -5]], [[14, -21], [15, -9]]], stride: [[[-9, -16], [-13, -5]], [[9, -16], [13, -5]]], hop: [[[-10, -17], [-6, -7]], [[10, -17], [6, -7]]], march: [[[-5.5, -15], [-5.5, -5]], [[13, -27], [13, -14]]] };
+const PP5UI_CAP = 'M-14 -62 Q-15 -76.4 0 -76.4 Q15 -76.4 14 -62 Q9 -70 0 -70 Q-9 -70 -14 -62 Z';
+const pp5uiMover = (key, p, sw0) => { const F = PP5UI; const W = PP5UI_WHO[p.who]; const sw = sw0 / p.s; const st = pp5uiSt(sw); const sits = p.legs === 'chair'; const beard = p.who === 'dad'; const my = beard ? -58.4 : -56;
+  const arm = (i) => { const [e, h] = PP5UI_ARMS[p.arms][i]; const x = i ? 11 : -11; const mid = [(x + e[0]) / 2, (-44 + e[1]) / 2]; return <g key={i}>{pp5uiBand('a', `M${x} -44 L${e[0]} ${e[1]} L${h[0]} ${h[1]}`, 6, W.long ? W.shirt : OE3_HAND_YELLOW, sw)}{W.long ? null : <path d={`M${x} -44 L${mid[0]} ${mid[1]}`} stroke={W.shirt} strokeWidth="7" strokeLinecap="round" />}<circle cx={h[0]} cy={h[1]} r="4" fill={OE3_HAND_YELLOW} {...st} /></g>; };
+  const shoe = (x, y, k) => <path key={k} d={`M${x - 5} ${y + 3} Q${x - 5} ${y - 2.4} ${x} ${y - 2.4} Q${x + 5} ${y - 2.4} ${x + 5} ${y + 3} Z`} fill={F.sole} {...st} />;
+  return <g key={key} data-pp5="mover" data-pp5-who={p.who} data-pp5-arms={p.arms} data-pp5-legs={p.legs} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${p.s})`}>
+    {sits ? <g data-pp5="chair"><rect x="-15" y="-40" width="30" height="26" rx="4" fill={F.chair} {...st} />{[-20, 20].map((x) => <g key={x}><ellipse cx={x} cy="-17" rx="5.4" ry="17" fill={F.tire} {...st} /><ellipse cx={x} cy="-17" rx="2.4" ry="11.5" fill={F.hub} /></g>)}<rect x="-12" y="-4" width="24" height="4" rx="1.6" fill={F.chair} {...st} />{[-5.5, 5.5].map((x) => <g key={x}>{pp5uiBand('l', `M${x} -14 L${x} -8`, 8, W.pants, sw)}{shoe(x, -7, 's')}</g>)}</g> : <g>{PP5UI_LEGS[p.legs].map(([k, f], i) => <g key={i}>{pp5uiBand('l', `M${i ? 5.5 : -5.5} -26 L${k[0]} ${k[1]} L${f[0]} ${f[1]}`, 8, W.pants, sw)}{shoe(f[0], f[1] + 2, 's')}</g>)}</g>}
+    <g transform={sits ? 'translate(0 8)' : undefined}>
+      {p.who === 'petra' ? <path d="M-15 -62 Q-15 -76 0 -76 Q15 -76 15 -62 L16.6 -44 Q12 -40 8 -44 L-8 -44 Q-12 -40 -16.6 -44 Z" fill={W.hair} {...st} /> : null}{beard ? <path d="M-10 -56 Q-22 -54 -20 -42 Q-13 -43 -8 -50 Z" fill={W.hair} {...st} /> : null}
+      <rect x="-4" y="-52" width="8" height="8" fill={OE3_HAND_YELLOW} {...st} /><path d="M-11.5 -24 L-12.5 -42 Q-12 -47 -6 -47.6 L6 -47.6 Q12 -47 12.5 -42 L11.5 -24 Z" fill={W.shirt} {...st} />{beard ? <path d="M-11.6 -39 L11.6 -39 M-11.4 -33 L11.4 -33 M-11 -27.4 L11 -27.4" stroke={F.white} strokeWidth="2.4" /> : null}{sits ? <path d="M-13 -22 Q-13 -27 -7 -27 L7 -27 Q13 -27 13 -22 Q13 -18 7 -18 L-7 -18 Q-13 -18 -13 -22 Z" fill={W.pants} {...st} /> : null}
+      <g transform={p.arms === 'rest' ? 'rotate(9 0 -48)' : undefined}>{[-1, 1].map((s) => <circle key={s} cx={s * 14} cy="-60" r="3" fill={OE3_HAND_YELLOW} {...st} />)}<circle cx="0" cy="-61" r="14" fill={OE3_HAND_YELLOW} {...st} />
+        {beard ? <path d="M-13.8 -59 Q-14.4 -46.6 0 -46.6 Q14.4 -46.6 13.8 -59 Q9 -52.6 0 -53 Q-9 -52.6 -13.8 -59 Z" fill={W.hair} {...st} /> : null}
+        <path d={p.who === 'winslow' ? 'M-14 -62 Q-18 -72 -15 -82 Q-10 -90 0 -89 Q10 -90 15 -82 Q18 -72 14 -62 Q9 -69 0 -69 Q-9 -69 -14 -62 Z' : p.who === 'petra' ? 'M-14 -62 Q-16.6 -80 0 -80 Q16.6 -80 14 -62 Q9 -70 0 -70 Q-9 -70 -14 -62 Z' : PP5UI_CAP} fill={W.hair} {...st} />
+        {p.eyes === 'shut' ? <path d="M-7 -61.6 Q-4.6 -59.4 -2.2 -61.6 M2.2 -61.6 Q4.6 -59.4 7 -61.6" fill="none" {...pp5uiSt(1.5)} /> : <><circle cx="-4.6" cy="-61.5" r="1.7" fill={OH1_INK} /><circle cx="4.6" cy="-61.5" r="1.7" fill={OH1_INK} /></>}<path d={`M-4.6 ${my} Q0 ${my + 4} 4.6 ${my}`} fill="none" {...pp5uiSt(1.6)} />
+        {W.band ? <path data-pp5="band" d={p.who === 'petra' ? 'M-14 -65.6 Q-8 -72.6 0 -72.6 Q8 -72.6 14 -65.6' : 'M-14.6 -65 Q-9 -72.4 0 -72.4 Q9 -72.4 14.6 -65'} fill="none" stroke={OH1_INK} strokeWidth={4.2 + 2 * sw} strokeLinecap="round" /> : null}{W.band ? <path d={p.who === 'petra' ? 'M-14 -65.6 Q-8 -72.6 0 -72.6 Q8 -72.6 14 -65.6' : 'M-14.6 -65 Q-9 -72.4 0 -72.4 Q9 -72.4 14.6 -65'} fill="none" stroke={W.band} strokeWidth="4.2" strokeLinecap="round" /> : null}
+        {p.who === 'orla' ? <g><path d="M13 -56 Q23 -54 21 -44 Q20 -37 13.6 -35 Q10 -44 13 -56 Z" fill={W.hair} {...st} /><path d="M14 -55.6 L8.6 -59.4 L9 -51.8 Z M14 -55.6 L19.4 -59.4 L19 -51.8 Z" fill={F.white} {...st} /></g> : null}</g>
+      {[0, 1].map(arm)}</g></g>; };
+// The eight things, each about 80 wide around 0, 0.
+const PP5UI_THING = {
+  scarf: (F, st, sw) => <g>{pp5uiBand('b', 'M-34 8 Q-20 -18 -2 0 T32 -8', 13, F.scarf, sw)}<path d="M-27 -1 L-19 7 M-3 -6 L-7 7 M20 -1 L25 10" stroke={F.scarfDark} strokeWidth="2.6" strokeLinecap="round" /><path d="M-40 6 L-45 12 M-38 11 L-42 17 M38 -10 L44 -14 M37 -5 L43 -7" stroke={OH1_INK} strokeWidth="1.8" strokeLinecap="round" /></g>,
+  bird: (F, st) => <g><path d="M-4 0 Q-22 -26 -43 -18 Q-30 -10 -24 4 Q-14 10 -2 8 Z" fill={F.bird} {...st} /><path d="M6 0 Q20 -30 42 -26 Q32 -14 28 2 Q18 10 8 8 Z" fill={F.bird} {...st} /><path d="M-22 14 L-36 22 L-20 24 Z" fill={F.bird} {...st} /><ellipse cx="0" cy="12" rx="22" ry="10" fill={F.birdLite} {...st} /><circle cx="22" cy="7" r="8" fill={F.birdLite} {...st} /><path d="M29 5 L39 8 L29 11 Z" fill={F.gold} {...st} /><circle cx="24" cy="5.4" r="1.7" fill={OH1_INK} /></g>,
+  ball: (F, st) => <g><path d="M-40 30 Q-32 -14 -18 30" fill="none" stroke={F.mark} strokeWidth="2.6" strokeDasharray="4 5" strokeLinecap="round" /><ellipse cx="10" cy="33" rx="15" ry="3.6" fill={F.floor} /><circle cx="10" cy="-8" r="22" fill={F.ball} {...st} /><path d="M-11 -14 Q10 -2 31 -14 M-9 6 Q10 -4 29 6" fill="none" stroke={F.ballLite} strokeWidth="4" /><circle cx="10" cy="-8" r="22" fill="none" {...st} /></g>,
+  frog: (F, st, sw) => <g><ellipse cx="0" cy="36" rx="18" ry="3.4" fill={F.floor} />{[-1, 1].map((s) => <g key={s}>{pp5uiBand('l', `M${s * 14} 4 L${s * 27} 10 L${s * 22} 26`, 5.4, F.frog, sw)}{pp5uiBand('a', `M${s * 14} -6 L${s * 27} -16`, 4.6, F.frog, sw)}</g>)}<ellipse cx="0" cy="-2" rx="19" ry="15" fill={F.frog} {...st} /><ellipse cx="0" cy="4" rx="11" ry="8" fill={F.frogLite} />{[-9, 9].map((x) => <g key={x}><circle cx={x} cy="-19" r="7" fill={F.frog} {...st} /><circle cx={x} cy="-19" r="4.4" fill={F.white} /><circle cx={x} cy="-19" r="2.2" fill={OH1_INK} /></g>)}<path d="M-8 -6 Q0 0 8 -6" fill="none" {...pp5uiSt(1.6)} /></g>,
+  boots: (F, st) => <g>{[[-20, 8, 0], [18, -8, -14]].map(([x, y, r]) => <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}><path d="M-13 -26 L7 -26 L7 6 Q20 6 20 19 L20 22 L-13 22 Z" fill={F.boot} {...st} /><rect x="-14" y="20" width="35" height="6" rx="2" fill={F.sole} {...st} /><path d="M-13 -19 L7 -19" stroke={F.white} strokeWidth="3" /></g>)}</g>,
+  sticks: (F, st, sw) => <g><path d="M-32 12 L-32 28 Q0 42 32 28 L32 12 Z" fill={F.drum} {...st} /><ellipse cx="0" cy="12" rx="32" ry="10" fill={F.skin} {...st} />{pp5uiBand('l', 'M-34 -18 L-10 9', 4, F.wood, sw)}<circle cx="-10" cy="9" r="4" fill={F.wood} {...st} />{pp5uiBand('r', 'M38 -36 L14 -12', 4, F.wood, sw)}<circle cx="14" cy="-12" r="4" fill={F.wood} {...st} /></g>,
+  feather: (F, st) => <g transform="rotate(38)"><path d="M0 -38 Q18 -18 9 14 L0 22 L-9 14 Q-18 -18 0 -38 Z" fill={F.feather} {...st} /><path d="M0 -30 L0 38" stroke={OH1_INK} strokeWidth="2.2" strokeLinecap="round" /><path d="M0 -14 L9 -20 M0 -2 L10 -8 M0 10 L8 4 M0 -14 L-9 -20 M0 -2 L-10 -8 M0 10 L-8 4" stroke={F.scarfDark} strokeWidth="1.8" strokeLinecap="round" /></g>,
+  snail: (F, st) => <g><path d="M-38 28 Q-30 14 -10 18 L18 18 Q22 0 30 -2 Q40 0 36 16 Q34 28 24 28 Z" fill={F.snail} {...st} /><path d="M28 -2 L25 -13 M35 0 L38 -11" {...st} fill="none" /><circle cx="25" cy="-14" r="2.4" fill={OH1_INK} /><circle cx="38" cy="-12" r="2.4" fill={OH1_INK} /><circle cx="-6" cy="3" r="21" fill={F.shell} {...st} /><path d="M-6 3 Q2 -4 6 4 Q4 16 -8 14 Q-20 8 -14 -6 Q-2 -16 10 -8" fill="none" {...pp5uiSt(2.2)} /></g>,
+};
+// The three instruments, each about 60 wide and 44 high around 0, 0.
+const PP5UI_TOOL = {
+  drum: (F, st, sw) => <g><path d="M-26 -8 L-26 14 Q0 28 26 14 L26 -8 Z" fill={F.drum} {...st} /><path d="M-26 -2 L-13 20 L0 1 L13 20 L26 -2" fill="none" stroke={F.gold} strokeWidth="2.6" strokeLinejoin="round" /><ellipse cx="0" cy="-8" rx="26" ry="8.4" fill={F.skin} {...st} />{pp5uiBand('l', 'M-30 -26 L-10 -9', 3, F.wood, sw)}{pp5uiBand('r', 'M30 -26 L10 -9', 3, F.wood, sw)}</g>,
+  guitar: (F, st) => <g transform="rotate(-24)"><rect x="8" y="-3.4" width="34" height="6.8" fill={F.woodDark} {...st} /><rect x="40" y="-5.4" width="9" height="10.8" rx="2" fill={F.wood} {...st} /><path d="M-32 0 Q-34 -18 -18 -18 Q-9 -18 -5 -12 Q0 -14 6 -12 Q14 -9 14 0 Q14 9 6 12 Q0 14 -5 12 Q-9 18 -18 18 Q-34 18 -32 0 Z" fill={F.wood} {...st} /><circle cx="-4" cy="0" r="6" fill={F.hole} /><path d="M-24 -2 L42 -2 M-24 2 L42 2" stroke={F.white} strokeWidth="1" /><rect x="-26" y="-6" width="4" height="12" fill={F.woodDark} /></g>,
+  piano: (F, st) => <g><path d="M-32 -22 L32 -22 L32 18 L-32 18 Z" fill={F.wood} {...st} /><rect x="-28" y="-17" width="56" height="8" rx="1.5" fill={F.woodDark} /><rect x="-32" y="-2" width="64" height="20" fill={F.key} {...st} />{[-24, -16, -8, 0, 8, 16, 24].map((x) => <path key={x} d={`M${x} -2 L${x} 18`} stroke={OH1_INK} strokeWidth="1.1" />)}{[-24, -16, 0, 8, 16].map((x) => <rect key={x} x={x - 2.4} y="-2" width="4.8" height="11" fill={OH1_INK} />)}</g>,
+};
+// Every piece pp5Scene lists, in its order.
+const pp5uiPiece = (p, i, sw) => { const F = PP5UI; const st = pp5uiSt(sw); const [x, y] = p.at || [0, 0]; const line = (w) => ({ fill: 'none', stroke: F.mark, strokeWidth: w, strokeLinecap: 'round', strokeLinejoin: 'round' });
+  if (p.what === 'mover') return pp5uiMover(i, p, sw);
+  if (p.what === 'thing') return <g key={i} data-pp5-thing={p.of} transform={`translate(${x} ${y})`}>{PP5UI_THING[p.of](F, st, sw)}</g>;
+  if (Object.prototype.hasOwnProperty.call(PP5UI_TOOL, p.what)) return <g key={i} data-pp5-tool={p.what} transform={`translate(${x} ${y})`}>{PP5UI_TOOL[p.what](F, st, sw)}</g>;
+  if (p.what === 'note') return <g key={i} data-pp5="note" transform={`translate(${x} ${y}) rotate(${p.lean || 0}) scale(${p.s})`}><ellipse cx="-2" cy="4.6" rx="5" ry="3.9" fill={F.note} transform="rotate(-18 -2 4.6)" /><path d="M2.4 3.6 L2.4 -13 Q3.4 -7.6 8 -5.6" fill="none" stroke={F.note} strokeWidth="2.4" strokeLinecap="round" /></g>;
+  if (p.what === 'rail') return <path key={i} d={`M8 ${p.y} L92 ${p.y}`} {...line(Math.max(1.6, sw))} />;
+  if (p.what === 'flow') return <path key={i} data-pp5="flow" d={p.d} {...line(p.w)} />;
+  if (p.what === 'long') return <path key={i} data-pp5="long" d={p.d} {...line(3)} />;
+  if (p.what === 'arc') return <path key={i} data-pp5="arc" d={`M${x - p.w / 2} ${y} Q${x} ${y - 2 * p.h} ${x + p.w / 2} ${y}`} {...line(3)} />;
+  if (p.what === 'quick') return <path key={i} data-pp5="quick" d={`M${x} ${y - 7} L${x + 7 * p.dir} ${y - 11} M${x} ${y} L${x + 10 * p.dir} ${y} M${x} ${y + 7} L${x + 7 * p.dir} ${y + 11}`} {...line(3)} />;
+  if (p.what === 'swing') return <path key={i} data-pp5="swing" d={`M${x - 5 * p.dir} ${y - 9} L${x + 5 * p.dir} ${y} L${x - 5 * p.dir} ${y + 9}`} {...line(3.2)} />;
+  if (p.what === 'sway') return <path key={i} data-pp5="sway" d={`M${x} ${y - 16} Q${x + 10 * p.dir} ${y} ${x} ${y + 16}`} {...line(2.6)} />;
+  if (p.what === 'moon') return <path key={i} data-pp5="moon" transform={`translate(${x} ${y})`} d="M2 -15 A15 15 0 1 0 14 6 A12.5 12.5 0 0 1 2 -15 Z" fill={F.moon} {...st} />;
+  if (p.what === 'scarf') return <g key={i} data-pp5="scarf">{pp5uiBand('s', p.d, 6, F.scarf, sw)}</g>;
+  return null; };
+// One picture (dance:fast.drum on a tile), or two to four side by side with a line between, at size pixels wide.
+function PP5Dance({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `dance${useId().replace(/:/g, '')}`;
+  const sc = pp5Of(`dance:${show}`) ? pp5Scene(show) : null; if (!sc) return null; const F = PP5UI;
+  const sw = Math.max(1.1, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size));
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`dance:${show}`)} data-dance={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs>{sc.cells.map((c, i) => <clipPath key={i} id={`${clip}b${i}`}><rect x="0" y="0" width={c.w} height={sc.h} /></clipPath>)}{frameClip(`${clip}f`, sc.w, sc.h, fw)}</defs>
+      <g clipPath={`url(#${clip}f)`}>{sc.cells.map((c, i) => <g key={i} data-pp5-cell={c.token} transform={`translate(${c.x} 0)`}><g clipPath={`url(#${clip}b${i})`}><rect width={c.w} height={sc.h} fill={c.back === 'room' ? F.wall : F.plain} />{c.back === 'room' ? <><rect y="82" width={c.w} height="18" fill={F.floor} /><path d={`M0 82 L${c.w} 82`} stroke={OH1_INK} strokeWidth={sw * 0.7} /></> : null}{c.pieces.map((p, j) => pp5uiPiece(p, j, sw))}</g></g>)}</g>
+      {sc.cells.slice(1).map((c) => <path key={c.x} d={`M${c.x} 0 L${c.x} ${sc.h}`} stroke={OH1_INK} strokeWidth={fw} />)}
+      <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="4" fill="none" stroke={e} strokeWidth={fw} />
+    </svg>
+  );
+}
+// Moving our bodies (pass PP, engineer PC1: Run, jump, climb and pedal and Keep your balance), drawn by the app from pp7Scene in logic.mjs,
+// which lists every piece and where every joint of a body is. In plain terms: Wanjiru, Harlan in his wheelchair, Viggo and Ottilie with her leg
+// brace, each a round head, a shirt, two arms and two legs drawn through the joints the list gives, so a bent knee or a foot off the ground
+// is just where the list says; a tree, a ball, a ladder with a grown-up beside it, a trike and a helmet; knees, hands, eyes and feet close
+// up; blocks, stools, towers, a trike and a bike with a wide or a small base; footprints on a mat; and a chalk path of one box and two, the
+// next part with a thick gold edge. Nothing is told by color alone. Everyone is the plain yellow of the other lessons' drawings, so no
+// child's own skin is the one drawn. The pictures stand on a light ground in both themes, their outlines dark ink, and only the frame turns
+// light on a dark answer tile.
+const PP7UI = { plain: '#FBF7EC', sky: '#EAF3F7', grass: '#A9CF8E', wall: '#F6EBD8', floor: '#CFA878', mat: '#F1DDB0', chalk: '#E3DFD6', white: '#FFFFFF', gold: '#F3BE4B', now: '#FFE9A8', wood: '#B98148', leaf: '#5FA35A', red: '#E0523F', blue: '#4F8FD6', gray: '#9AA3A8', dark: '#5B6166', shoe: '#8E5BB5', green: '#3F7D58', shadow: '#7F9F6C', print: '#7A5A3C',
+  hair: { wanjiru: '#2B2422', harlan: '#A4502B', viggo: '#EBD28A', ottilie: '#7A4A2A', grown: '#8F979C' }, shirt: { wanjiru: '#E6EA3C', harlan: '#3FA79B', viggo: '#E0523F', ottilie: '#F5CC3D', grown: '#3F7D58' }, legs: { wanjiru: '#5F7FB8', harlan: '#6E6A8C', viggo: '#8A7B62', ottilie: '#C7657B', grown: '#6E6A8C' } };
+const pp7uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
+const pp7uiLine = (d, sw, more = {}) => <path d={d} fill="none" {...pp7uiSt(sw)} {...more} />;
+// A limb or a tube through its points: dark ink first, then its color a little thinner on top, so it has an outline all round.
+const pp7uiTube = (pts, w, color, sw, key) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={w + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /></g>; };
+const pp7uiMid = ([a, b], [c, d], t) => [a + (c - a) * t, b + (d - b) * t];
+// A head around 0, 0, its face to the right (or straight ahead with front), its round part 9 from the middle: Wanjiru's two fluffy fans of
+// hair, Harlan's hair brushed back, Viggo's soft wings over his ears, Ottilie's one long fishtail and the grown-up's gray hair in a low knot.
+const pp7uiHead = (p, st, sw) => { const F = PP7UI; const H = F.hair[p.who]; const front = p.face === 0; const look = p.eyes === 'spot' ? [2.2, -1.6] : p.eyes === 'around' ? [-2.4, 0] : [0, 0]; const eyes = front ? [-3.4, 3.4] : [2.4, 6.2]; const cap = front ? 'M-9.4 0 Q-10.6 -10.8 0 -10.8 Q10.6 -10.8 9.4 0 Q5 -5.4 0 -5.6 Q-5 -5.4 -9.4 0 Z' : 'M-9 5 Q-12.4 -10.8 0.6 -10.8 Q9.6 -10.4 8.8 -3.6 Q4 -7 -1 -4.6 Q-3 -2 -4 4 Q-6 7 -9 5 Z';
+  return <g data-pp7="head">
+    {p.who === 'wanjiru' ? <><circle cx="-9" cy="-4" r="6.6" fill={H} {...st} />{front ? <circle cx="9" cy="-4" r="6.6" fill={H} {...st} /> : <circle cx="-3" cy="-9.4" r="5.4" fill={H} {...st} />}</> : null}
+    {p.who === 'grown' ? <circle cx="-9.4" cy="6" r="4.4" fill={H} {...st} /> : null}
+    {p.who === 'ottilie' ? <path d={front ? 'M7 4 L12 9 L8.6 13 L12.4 17 L8.8 21 L12 26 L7 29 L4.6 22 Z' : 'M-6 3 L-11.6 8 L-8 12 L-12.4 16 L-8.6 20 L-12 26 L-6.4 28 L-4 18 Z'} fill={H} {...st} /> : null}
+    <circle cx="0" cy="0" r="9" fill={OE3_HAND_YELLOW} {...st} /><path d={cap} fill={H} {...st} />
+    {p.who === 'viggo' ? (front ? [-1, 1] : [-1]).map((s) => <path key={s} d={front ? `M${s * 8} -5 Q${s * 13} 0 ${s * 11.4} 6 Q${s * 7.6} 5 ${s * 7.4} -1 Z` : 'M-3 -5 Q-1 1 -4 6.6 Q-9 7 -9.6 0 Z'} fill={H} {...st} />) : null}
+    {p.who === 'harlan' && !front ? <path d="M-2.6 -1 Q0.4 -0.6 -0.4 3 Q-2.6 4.4 -3.6 2 Z" fill={OE3_HAND_YELLOW} {...st} /> : null}
+    {eyes.map((x) => <circle key={x} cx={x + look[0]} cy={-0.6 + look[1]} r="1.35" fill={OH1_INK} />)}
+    {p.mouth === 'o' ? <circle cx="4.4" cy="4.6" r="1.7" fill={PP7UI.red} {...st} /> : pp7uiLine(front ? 'M-2.8 3.8 Q0 6.4 2.8 3.8' : 'M2 4 Q4.6 6.2 6.8 3.6', sw)}
+    {p.helmet ? <g data-pp7="helmet"><path d={'M-10.6 -2 Q-11 -13.4 0.6 -13.4 Q11.4 -13 10.6 -2.6 Z'} fill={F.blue} {...st} /><path d="M-5 -11.4 L-3.4 -3 M1 -13 L1.4 -3 M6 -11 L5.6 -3" stroke={F.white} strokeWidth="1.6" fill="none" />{pp7uiLine('M-4 -2 L1 8.4', sw)}</g> : null}</g>; };
+// A child or the grown-up, through the joints: the far arm and leg first, then the shirt, then the near ones, and the head on top.
+const pp7uiKid = (key, p, sw) => { const F = PP7UI; const st = pp7uiSt(sw); const G = p.what === 'grown'; const S = F.shirt[p.who]; const L = F.legs[p.who]; const front = p.face === 0; const [hx, hy] = p.hip; const [sx, sy] = p.sh; const wide = front ? 7 : 0;
+  const leg = ([knee, foot], i) => { const from = [hx + (front ? (i ? 3.6 : -3.6) : 0), hy]; const toe = front ? 0 : 2.2; const shorts = p.who === 'ottilie'; return <g key={`l${i}`} data-pp7="leg">
+    {shorts ? <>{pp7uiTube([from, knee, foot], 5, OE3_HAND_YELLOW, sw)}{pp7uiTube([from, pp7uiMid(from, knee, 0.75)], 7, L, sw)}</> : pp7uiTube([from, knee, foot], G ? 7 : 6, L, sw)}
+    {shorts && i === 0 ? <g data-pp7="brace">{pp7uiTube([pp7uiMid(knee, foot, 0.2), pp7uiMid(knee, foot, 0.8)], 7, F.white, sw)}{[0.3, 0.7].map((t) => { const [x, y] = pp7uiMid(knee, foot, t); return <path key={t} d={`M${x - 3.4} ${y} L${x + 3.4} ${y}`} stroke={F.dark} strokeWidth="1.8" />; })}</g> : null}
+    <ellipse cx={foot[0] + toe} cy={foot[1] + 0.4} rx="5" ry="2.9" fill={F.shoe} {...st} /></g>; };
+  const arm = ([elbow, hand], i) => { const from = [sx + (front ? (i ? 6 : -6) : 0), sy + 3]; return <g key={`a${i}`} data-pp7="arm">{pp7uiTube([from, elbow, hand], 4.4, OE3_HAND_YELLOW, sw)}{pp7uiTube(G || p.who === 'harlan' ? [from, elbow, pp7uiMid(elbow, hand, 0.6)] : [from, pp7uiMid(from, elbow, 0.75)], 5.6, S, sw)}<circle cx={hand[0]} cy={hand[1]} r="3.1" fill={OE3_HAND_YELLOW} {...st} /></g>; };
+  return <g key={key} data-pp7={p.what} data-pp7-who={p.who} data-pp7-eyes={p.eyes}>
+    {p.chair ? <>{pp7uiTube([[hx - 9, hy - 16], [hx - 7, hy + 4], [hx + 12, hy + 4], [hx + 16, hy + 18], [hx + 21, hy + 18]], 2.6, F.gray, sw)}<circle cx={hx + 15} cy={hy + 22} r="4" fill={F.gray} {...st} /></> : null}
+    {arm(p.arms[0], 0)}{leg(p.legs[0], 0)}{leg(p.legs[1], 1)}
+    {front ? <path d={`M${sx - wide} ${sy} Q${sx} ${sy - 4} ${sx + wide} ${sy} L${hx + wide - 0.6} ${hy + 3} L${hx - wide + 0.6} ${hy + 3} Z`} fill={S} {...st} /> : pp7uiTube([[sx, sy + 3], [hx, hy - 1]], G ? 13 : 11.5, S, sw)}
+    {p.chair ? <g data-pp7="chair"><circle cx={hx + 1} cy={hy + 12} r="12" fill="none" stroke={OH1_INK} strokeWidth={3 + 2 * sw} /><circle cx={hx + 1} cy={hy + 12} r="12" fill="none" stroke={F.gray} strokeWidth="3" /><path d={`M${hx - 11} ${hy + 12} L${hx + 13} ${hy + 12} M${hx + 1} ${hy} L${hx + 1} ${hy + 24}`} stroke={OH1_INK} strokeWidth={sw} /><circle cx={hx + 1} cy={hy + 12} r="2.6" fill={F.gray} {...st} /></g> : null}
+    {arm(p.arms[1], 1)}<g transform={`translate(${p.head[0]} ${p.head[1]})${p.face === -1 ? ' scale(-1 1)' : ''}`}>{pp7uiHead(p, st, sw)}</g></g>; };
+// A wheel; the trike from the side; and the parts of a body close up, each doing its job: bent knees, two hands on a rung, two eyes that
+// look ahead, and two feet on pedals.
+const pp7uiWheel = (x, y, r, sw) => <g><circle cx={x} cy={y} r={r} fill={PP7UI.white} stroke={OH1_INK} strokeWidth={3 + 2 * sw} /><circle cx={x} cy={y} r={r} fill="none" stroke={PP7UI.dark} strokeWidth="3" /></g>;
+const pp7uiTrike = (key, dx, sw) => <g key={key} data-pp7="trike">{pp7uiTube([[34 + dx, 80], [42 + dx, 67], [61 + dx, 60]], 3.4, PP7UI.red, sw)}{pp7uiWheel(34 + dx, 79, 7, sw)}{pp7uiWheel(66 + dx, 76, 10, sw)}{pp7uiTube([[66 + dx, 76], [59 + dx, 52]], 3.4, PP7UI.red, sw)}{pp7uiTube([[53 + dx, 51], [61 + dx, 50]], 2.6, PP7UI.dark, sw)}{pp7uiTube([[38 + dx, 66], [49 + dx, 66]], 4, PP7UI.dark, sw)}{pp7uiTube([[64 + dx, 83], [68 + dx, 71]], 1.8, PP7UI.gray, sw)}</g>;
+const PP7UI_PART = {
+  knees: (sw) => <g>{[[16, 0], [0, 6]].map(([dx, dy]) => <g key={dx} transform={`translate(${dx} ${dy})`}>{pp7uiTube([[12, 28], [58, 40], [36, 78]], 15, OE3_HAND_YELLOW, sw)}{pp7uiTube([[12, 28], [40, 35.4]], 19, PP7UI.legs.wanjiru, sw)}<path d="M28 74 L44 78 Q56 80 56 87 L26 87 Z" fill={PP7UI.shoe} {...pp7uiSt(sw)} />{pp7uiLine('M70 30 Q78 40 71 50', sw * 1.6)}</g>)}</g>,
+  hands: (sw) => <g>{pp7uiTube([[2, 36], [98, 36]], 9, PP7UI.wood, sw)}{[30, 70].map((x) => <g key={x}>{pp7uiTube([[x, 98], [x, 58]], 13, OE3_HAND_YELLOW, sw)}{pp7uiTube([[x, 104], [x, 84]], 18, PP7UI.shirt.wanjiru, sw)}<rect x={x - 13} y="38" width="26" height="22" rx="8" fill={OE3_HAND_YELLOW} {...pp7uiSt(sw)} />{[-9.6, -3.2, 3.2, 9.6].map((a) => <rect key={a} x={x + a - 3.2} y="27" width="6.4" height="21" rx="3.2" fill={OE3_HAND_YELLOW} {...pp7uiSt(sw)} />)}</g>)}</g>,
+  eyes: (sw) => <g><rect x="0" y="0" width="100" height="100" fill={OE3_HAND_YELLOW} /><path d="M0 0 L100 0 L100 14 Q74 4 50 10 Q24 4 0 18 Z" fill={PP7UI.hair.wanjiru} {...pp7uiSt(sw)} />{[27, 73].map((x) => <g key={x}>{pp7uiLine(`M${x - 15} 33 Q${x} 23 ${x + 15} 33`, sw * 2.4)}<ellipse cx={x} cy="55" rx="18" ry="14" fill={PP7UI.white} {...pp7uiSt(sw)} /><circle cx={x + 7} cy="55" r="8.6" fill="#6B4226" {...pp7uiSt(sw)} /><circle cx={x + 8} cy="55" r="4" fill={OH1_INK} /><circle cx={x + 10} cy="52" r="1.8" fill={PP7UI.white} /></g>)}{pp7uiLine('M46 80 Q50 84 54 80', sw * 1.4)}</g>,
+  feet: (sw) => <g><circle cx="50" cy="56" r="15" fill={PP7UI.gray} {...pp7uiSt(sw)} />{pp7uiTube([[26, 74], [50, 56], [74, 38]], 4.4, PP7UI.dark, sw)}<circle cx="50" cy="56" r="4" fill={PP7UI.white} {...pp7uiSt(sw)} />{[[24, 74], [74, 38]].map(([x, y]) => <g key={x}>{pp7uiTube([[x - 9, y - 40], [x - 6, y - 14]], 11, PP7UI.legs.wanjiru, sw)}<rect x={x - 14} y={y} width="30" height="6.4" rx="2" fill={PP7UI.dark} {...pp7uiSt(sw)} /><path d={`M${x - 14} ${y - 1} L${x - 14} ${y - 15} L${x + 1} ${y - 15} Q${x + 6} ${y - 9} ${x + 14} ${y - 8} Q${x + 19} ${y - 6} ${x + 18} ${y - 1} Z`} fill={PP7UI.shoe} {...pp7uiSt(sw)} /></g>)}</g>,
+};
+// The things that tip or do not, each twice at one height, its base wide or small: a block lying down or standing, a stool, a tower, and a
+// trike and a bike seen from the front, two wheels beside each other or two in a line.
+const pp7uiRect = (x, y, w, h, fill, sw, key) => <rect key={key} x={x} y={y} width={w} height={h} rx="2" fill={fill} {...pp7uiSt(sw)} />;
+const PP7UI_THING = {
+  block: (wide, sw) => (wide ? pp7uiRect(20, 58, 60, 28, PP7UI.red, sw) : pp7uiRect(36, 26, 28, 60, PP7UI.red, sw)),
+  stool: (wide, sw) => <g>{(wide ? [[40, 17], [60, 83]] : [[46, 44], [54, 56]]).map(([a, b]) => <g key={a}>{pp7uiTube([[a, 40], [b, 84]], 4.6, PP7UI.wood, sw)}</g>)}{pp7uiRect(30, 32, 40, 9, PP7UI.blue, sw)}</g>,
+  tower: (wide, sw) => <g>{[0, 1, 2, 3].flatMap((r) => (wide ? [0, 1, 2] : [1]).map((c) => pp7uiRect(26 + 16 * c, 70 - 16 * r, 16, 16, (r + c) % 2 ? PP7UI.gold : PP7UI.blue, sw, `${r}.${c}`)))}</g>,
+  cycle: (wide, sw) => { const wheel = (x, y, ry, key) => <ellipse key={key} cx={x} cy={y} rx="4.4" ry={ry} fill={PP7UI.dark} {...pp7uiSt(sw)} />; return <g>{wide ? <>{pp7uiTube([[24, 73], [76, 73]], 3.6, PP7UI.red, sw)}{wheel(22, 73, 13, 'l')}{wheel(78, 73, 13, 'r')}</> : wheel(56, 63, 17, 'b')}{wheel(50, 67, 19, 'f')}{pp7uiTube([[50, 66], [50, 32]], 4, PP7UI.red, sw)}{pp7uiTube([[32, 34], [40, 30], [60, 30], [68, 34]], 3.2, PP7UI.dark, sw)}{pp7uiTube([[45, 22], [55, 22]], 5, PP7UI.dark, sw)}</g>; },
+};
+// One shoe's print from above, its toe up (or to the right on the path, turn 90).
+const pp7uiPrint = (key, x, y, s, turn) => <g key={key} data-pp7="print" transform={`translate(${x} ${y}) rotate(${turn}) scale(${s})`}><path d="M-9 -8 Q-9 -25 1 -25 Q11 -25 9.4 -8 Q8.6 2 7 7 L-7 7 Q-8 0 -9 -8 Z" fill={PP7UI.print} /><path d="M-7 11 L7 11 Q8 25 0 25 Q-8 25 -7 11 Z" fill={PP7UI.print} /></g>;
+// Every piece pp7Scene lists, in its order.
+const pp7uiPiece = (p, i, sw) => { const F = PP7UI; const st = pp7uiSt(sw); if (p.what === 'kid' || p.what === 'grown') return pp7uiKid(i, p, sw); if (p.what === 'thing') return <g key={i} data-pp7-thing={`${p.of}.${p.base}`}>{PP7UI_THING[p.of](p.base === 'wide', sw)}</g>;
+  if (p.what === 'sight') { const [[a, b], [c, d]] = [p.from, p.to]; const n = Math.hypot(c - a, d - b) || 1; const [u, v] = [(c - a) / n, (d - b) / n]; return <g key={i} data-pp7="sight">{pp7uiLine(`M${a} ${b} L${c} ${d}`, sw * 1.3, { strokeDasharray: `${sw * 3} ${sw * 2.6}` })}{pp7uiLine(`M${c - 6 * u + 4 * v} ${d - 6 * v - 4 * u} L${c} ${d} L${c - 6 * u - 4 * v} ${d - 6 * v + 4 * u}`, sw * 1.3)}</g>; }
+  const [x, y] = p.at;
+  if (p.what === 'part') return <g key={i} data-pp7-part={p.of}>{PP7UI_PART[p.of](sw)}</g>;
+  if (p.what === 'print') return pp7uiPrint(i, x, y, 1.1, 0);
+  if (p.what === 'box') return <g key={i} data-pp7-box={p.now ? 'now' : p.done ? 'done' : 'later'}><rect x={x - 20} y={y - 19} width="40" height="38" rx="3" fill={p.now ? F.now : F.white} stroke={OH1_INK} strokeWidth={sw * (p.now ? 2.6 : 1)} />{p.done ? pp7uiPrint('p', x, y, 0.56, 90) : null}</g>;
+  if (p.what === 'tree') return <g key={i} data-pp7="tree">{pp7uiRect(x - 4, 44, 8, y - 43, F.wood, sw)}<circle cx={x} cy="33" r="14.5" fill={F.leaf} {...st} /></g>;
+  if (p.what === 'ball') return <g key={i} data-pp7="ball"><circle cx={x} cy={y} r="8" fill={F.red} {...st} /><path d={`M${x - 7.4} ${y - 2} Q${x} ${y + 4} ${x + 7.4} ${y - 2}`} fill="none" stroke={F.white} strokeWidth="2.2" />{p.rolls ? pp7uiLine(`M${x + 12} ${y - 5} L${x + 20} ${y - 5} M${x + 13} ${y + 2} L${x + 24} ${y + 2} M${x - 9} ${y - 11} L${x - 13} ${y - 18} M${x - 2} ${y - 12} L${x - 2} ${y - 20}`, sw * 1.4) : null}</g>;
+  if (p.what === 'ladder') return <g key={i} data-pp7="ladder">{pp7uiTube([[x + 13, y - 2], [x + 28, 22]], 3.4, F.wood, sw)}{[76, 64, 52, 40, 28].map((ry) => { const a = x + (88 - ry) * 0.25; return <g key={ry}>{pp7uiTube([[a, ry], [a + 12.6, ry]], 2.8, F.gold, sw)}</g>; })}{pp7uiTube([[x, y - 2], [x + 16, 22]], 3.4, F.wood, sw)}</g>;
+  if (p.what === 'trike') return pp7uiTrike(i, x, sw);
+  if (p.what === 'star') return <path key={i} data-pp7="star" d={Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? 4.4 : 10; const t = -Math.PI / 2 + (k * Math.PI) / 5; return `${k ? 'L' : 'M'}${(x + r * Math.cos(t)).toFixed(1)} ${(y + r * Math.sin(t)).toFixed(1)}`; }).join(' ') + ' Z'} fill={F.gold} {...st} />;
+  if (p.what === 'quick') return <g key={i} data-pp7="quick">{pp7uiLine(`M${x - 5} ${y - 10} L${x + 3} ${y - 10} M${x - 8} ${y} L${x + 1} ${y} M${x - 5} ${y + 10} L${x + 3} ${y + 10}`, sw * 1.4)}</g>;
+  if (p.what === 'line') return <rect key={i} data-pp7="line" x={x - 4.5} y={y + 1} width="9" height="5" fill={F.white} {...st} />; if (p.what === 'chalk') return <rect key={i} data-pp7="chalk" x="3" y={y + 1} width="94" height="4.6" fill={F.white} {...st} />;
+  if (p.what === 'shadow') return <ellipse key={i} data-pp7="shadow" cx={x} cy={y + 3} rx="17" ry="3.4" fill={F.shadow} />;
+  if (p.what === 'upward') return <g key={i} data-pp7="upward">{pp7uiLine([-22, 22].map((a) => `M${x + a} ${y} L${x + a} ${y - 13} M${x + a - 4} ${y - 9} L${x + a} ${y - 13} L${x + a + 4} ${y - 9}`).join(' '), sw * 1.4)}</g>;
+  if (p.what === 'clap') return <g key={i} data-pp7="clap">{pp7uiLine(`M${x} ${y - 7} L${x} ${y - 14} M${x - 6} ${y - 5} L${x - 10} ${y - 10} M${x + 6} ${y - 5} L${x + 10} ${y - 10}`, sw * 1.4)}</g>;
+  if (p.what === 'bump') return <g key={i} data-pp7="bump">{pp7uiLine(`M${x - 10} ${y - 2} L${x - 17} ${y - 7} M${x + 13} ${y - 2} L${x + 20} ${y - 7} M${x - 10} ${y + 4} L${x - 19} ${y + 4} M${x + 13} ${y + 4} L${x + 22} ${y + 4}`, sw * 1.6)}</g>;
+  return null; };
+// One picture (active:jump.up on a tile), two or three side by side with a line between, or the chalk path, at size pixels wide.
+function PP7Active({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `active${useId().replace(/:/g, '')}`;
+  const sc = pp7Of(`active:${show}`) ? pp7Scene(show) : null; if (!sc) return null; const F = PP7UI;
+  const sw = Math.max(1.1, (1.4 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size)); const ground = { grass: [F.sky, F.grass], room: [F.wall, F.floor], mat: [F.mat], chalk: [F.chalk], plain: [F.plain] };
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`active:${show}`)} data-active={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs><clipPath id={`${clip}f`}><rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="4" /></clipPath>{sc.cells.map((c, i) => <clipPath key={i} id={`${clip}c${i}`}><rect x="0" y="0" width={c.w} height={c.h} /></clipPath>)}</defs>
+      <g clipPath={`url(#${clip}f)`}>{sc.cells.map((c, i) => { const [back, floor] = ground[c.back]; return <g key={i} data-pp7-cell={c.token} transform={`translate(${c.x} 0)`}><g clipPath={`url(#${clip}c${i})`}><rect width={c.w} height={c.h} fill={back} />
+        {floor ? <><rect y="87" width={c.w} height="13" fill={floor} /><path d={`M0 87 L${c.w} 87`} stroke={OH1_INK} strokeWidth={sw * 0.7} /></> : null}{c.pieces.map((p, j) => pp7uiPiece(p, j, sw))}</g></g>; })}</g>
+      {sc.cells.slice(1).map((c, i) => <path key={i} d={`M${c.x} 0 L${c.x} ${sc.h}`} stroke={OH1_INK} strokeWidth={fw} />)}
+      <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="4" fill="none" stroke={e} strokeWidth={fw} />
+    </svg>
+  );
+}
+// Moves in order (pass PP, engineer PC2: Do what I do and One move, then the next), drawn by the app from pp8Scene in logic.mjs, which lists
+// every piece and where every joint goes. In plain terms: Briony and her mom in five moves, one alone, two in a row with an arrow from the
+// first to the next, Mom's two over Briony's two, and an empty box for each move Briony has still to do, the next one with a thick edge; and Horatio throwing a ball to his dad, putting on a
+// coat and watering a plant, one move, a row of three with arrows, or what happened when they were all done or one was missed. Briony is
+// smaller than Mom and has two low bunches of hair, and Mom has a round topknot, so nobody is told by color alone; a coat, a plant and a
+// ball tell their stories by where things are. Everyone is the plain yellow of the other lessons' drawings, so no child's own skin is the
+// one drawn. The pictures stand on a light ground in both themes, their outlines dark ink, and only the frame turns light on a dark tile.
+const PP8UI = { plain: '#FBF7EC', wall: '#F6EBD8', floor: '#CFA878', rug: '#D9C3E3', sky: '#DCEEF9', grass: '#A9D18E', cold: '#C7DDEF', snow: '#FFFFFF', coat: '#4F8FD6', cuff: '#F3BE4B', lining: '#F6D9A8', hollow: '#3A2E28', ball: '#E0523F', water: '#4F9BE0', cup: '#FFFFFF', pot: '#C9704A', soil: '#6B4A35', leaf: '#5FA85A', dry: '#B7AE62', flower: '#E56FA0', steel: '#AEB8C0', shoe: '#6B4A35', now: '#FFE9A8', arrow: '#FFFFFF',
+  hair: { briony: '#B9793A', mom: '#2B2422', horatio: '#C99F5C', dad: '#4A3223' }, shirt: { briony: '#E8705A', mom: '#B49AD9', horatio: '#F08A3C', dad: '#3F5C94' }, legs: { briony: '#4F7CAC', mom: '#6A7A88', horatio: '#5C7A5A', dad: '#8A7760' } };
+const pp8uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
+// An arm or a leg through its joints, one thick line of cloth inside a line of ink, and the hand or the shoe at its end.
+const pp8uiLimb = (key, pts, wide, fill, sw) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={wide + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={fill} strokeWidth={wide} strokeLinecap="round" strokeLinejoin="round" /></g>; };
+const pp8uiHand = (key, [x, y], sw) => <circle key={key} data-pp8="hand" cx={x} cy={y} r="4.8" fill={OE3_HAND_YELLOW} {...pp8uiSt(sw)} />;
+const pp8uiArm = (key, pts, fill, sw) => <g key={key}>{pp8uiLimb('l', pts, 7, fill, sw)}{pp8uiHand('h', pts[2], sw)}</g>;
+// A head, its middle at 0, 0 and its round part 12 from it, looking at us (turn 0) or to one side (turn 1 for the right, -1 for the left).
+// Dad's hair is swept back and his beard stays along his jaw, so his whole face shows and never reads as a mask.
+const pp8uiHead = (who, turn, sw) => { const H = PP8UI.hair[who]; const st = pp8uiSt(sw); const eyes = turn ? [turn * 3, turn * 8.4] : [-4.4, 4.4]; const cap = who === 'dad' && turn ? `M${turn * 9.4} -7.6 Q${turn * 7} -14.8 ${-turn * 2} -14.4 Q${-turn * 14.6} -13 ${-turn * 12.4} 3.4 Q${-turn * 9} 5 ${-turn * 6.4} 1 Q${-turn * 5} -6.4 ${turn * 9.4} -7.6 Z` : 'M-12 1 Q-14 -14 0 -14.4 Q14 -14 12 1 Q8 -7 0 -8 Q-8 -7 -12 1 Z';
+  return <g data-pp8-head={who}>
+    {who === 'mom' ? <circle cx="0" cy="-17" r="5.4" fill={H} {...st} /> : null}{who === 'briony' ? (turn ? [-turn * 11] : [-13.4, 13.4]).map((x) => <ellipse key={x} cx={x} cy="9" rx="4.6" ry="6" fill={H} {...st} />) : null}
+    <circle cx="0" cy="0" r="12" fill={OE3_HAND_YELLOW} {...st} /><path d={cap} fill={H} {...st} />
+    {who === 'horatio' ? <path d="M-12.6 3 Q-16 -2 -12.6 -6 Q-14 -12 -8 -13 Q-5 -17 0 -14.6 Q6 -17 9 -12.6 Q14.4 -11 12.8 -5.6 Q15.6 -2 12.6 3 Q10 -1 9 -5 Q4 -8 0 -6.4 Q-5 -8 -9 -5 Q-10 -1 -12.6 3 Z" fill={H} {...st} /> : null}
+    {who === 'dad' ? <path d={turn ? `M${-turn * 7} 1 Q${-turn * 8} 12.8 ${turn} 13 Q${turn * 11} 12.4 ${turn * 11} 7.4 Q${turn * 7} 9.8 ${turn * 3} 8 Q${-turn * 2} 6.4 ${-turn * 4} 1 Z` : 'M-11.6 2 Q-12 12.6 0 13 Q12 12.6 11.6 2 Q7 9.6 0 9.4 Q-7 9.6 -11.6 2 Z'} fill={H} {...st} /> : null}
+    {eyes.map((x) => <circle key={x} cx={x} cy="-0.6" r="1.5" fill={OH1_INK} />)}<path d={turn ? `M${turn * 2.4} 5 Q${turn * 6} 8.4 ${turn * 9} 4.6` : 'M-4 4.6 Q0 8.6 4 4.6'} fill="none" {...st} stroke={OH1_INK} /></g>; };
+// Shoes, longer toward where a person seen from the side is going.
+const pp8uiShoe = (key, [x, y], turn, sw) => <ellipse key={key} data-pp8="shoe" cx={x + 2.4 * turn} cy={y} rx={turn ? 6.4 : 5} ry="3.6" fill={PP8UI.shoe} {...pp8uiSt(sw)} />;
+// One person from the joints of PP8_POSES: far arm and legs, then the body, the head and the arms in front of it.
+const pp8uiBody = (key, p, sw) => { const P = PP8_POSES[p.pose]; const F = PP8UI; const S = F.shirt[p.who]; const turn = P.side ? (p.pose === 'toes' ? -1 : 1) : 0; const s = p.s || 1; const w = sw / s; const far = P.side && p.who === 'horatio' && P.arms[0][2][0] < 36;
+  return <g key={key} data-pp8="body" data-pp8-who={p.who} data-pp8-pose={p.pose} transform={`translate(${p.x + 50 - 50 * s} ${p.y + 92 - 92 * s}) scale(${s})`}>
+    {far ? pp8uiArm('a0', P.arms[0], S, w) : null}{P.legs.map((l, i) => <g key={i}>{pp8uiLimb('l', l, 8.4, F.legs[p.who], w)}{pp8uiShoe('s', l[1], turn, w)}</g>)}
+    {P.side ? pp8uiLimb('t', [P.chest, P.hips], 17, S, w) : <path d="M38 45 Q50 40 62 45 L60 71 L40 71 Z" fill={S} {...pp8uiSt(w)} />}
+    <g transform={`translate(${P.head[0]} ${P.head[1]})${p.pose === 'toes' ? ' rotate(-38)' : ''}`}>{pp8uiHead(p.who, turn, w)}</g>{(far ? P.arms.slice(1) : P.arms).map((a, i) => pp8uiArm(`a${i + 1}`, a, S, w))}</g>; };
+// Dad at the far side of the throw, his hands out, with the ball in them or without it.
+const pp8uiDad = (key, sw) => { const F = PP8UI; return <g key={key} data-pp8="dad">{[[[111, 62], [109, 90]], [[117, 62], [120, 90]]].map((l, i) => <g key={i}>{pp8uiLimb('l', l, 8.4, F.legs.dad, sw)}{pp8uiShoe('s', l[1], -1, sw)}</g>)}{pp8uiLimb('t', [[114, 42], [114, 60]], 18, F.shirt.dad, sw)}<g transform="translate(114 23)">{pp8uiHead('dad', -1, sw)}</g>{pp8uiArm('a', [[112, 44], [107, 54], [100, 50]], F.shirt.dad, sw)}{pp8uiArm('b', [[112, 42], [105, 43], [99, 38]], F.shirt.dad, sw)}</g>; };
+// Horatio and his coat, facing us. The hood is up on his head or hangs down at the bottom of a coat put on upside down; his arms are in the
+// sleeves, his hands showing, or the sleeves hang flat with dark, empty ends; the front is shut with a zipper or open with his shirt showing,
+// and in the wind an open front blows out to both sides. Before the arms go in, the coat hangs down his back from its hood.
+const pp8uiCoat = (key, p, sw) => { const F = PP8UI; const st = pp8uiSt(sw); const C1 = F.coat; const down = p.hood === 'bottom'; const cape = !p.arms && !p.shut; const sides = [-1, 1]; const X = (s, x) => 50 + s * x;
+  const empty = sides.map((s) => <g key={s} data-pp8="empty"><path d={`M${X(s, 11)} 46 Q${X(s, 21)} 48 ${X(s, 25)} 70 L${X(s, 17)} 73 Q${X(s, 15)} 58 ${X(s, 11)} 56 Z`} fill={C1} {...st} /><ellipse cx={X(s, 21)} cy="72" rx="4.6" ry="2.6" fill={F.hollow} {...st} transform={`rotate(${-s * 18} ${X(s, 21)} 72)`} /></g>);
+  const own = sides.map((s) => pp8uiArm(`o${s}`, [[X(s, 9), 49], [X(s, 13), 60], [X(s, 11), 71]], F.shirt.horatio, sw));
+  const inn = sides.map((s) => <g key={s} data-pp8="sleeve">{pp8uiLimb('l', [[X(s, 11), 49], [X(s, 20), 58], [X(s, 23), 68]], 8.4, C1, sw)}<path d={`M${X(s, 18.6)} 68.6 L${X(s, 27.2)} 66.6`} stroke={F.cuff} strokeWidth="4" strokeLinecap="round" />{pp8uiHand('h', [X(s, 24), 74], sw)}</g>);
+  const open = sides.map((s) => <path key={s} d={p.wind ? `M${X(s, 6)} 45 L${X(s, 12)} 45 Q${X(s, 22)} 58 ${X(s, 41)} 60 Q${X(s, 34)} 68 ${X(s, 36)} 78 Q${X(s, 18)} 78 ${X(s, 8)} 66 Z` : `M${X(s, 5)} 45 L${X(s, 12)} 45 L${X(s, 17)} 77 L${X(s, 8)} 77 Z`} fill={C1} {...st} />);
+  return <g key={key} data-pp8="coat" data-pp8-hood={p.hood} data-pp8-arms={p.arms ? 'in' : 'out'} data-pp8-shut={p.shut ? 'yes' : 'no'}>
+    {PP8_POSES.up.legs.map((l, i) => <g key={i}>{pp8uiLimb('l', l, 8.4, F.legs.horatio, sw)}{pp8uiShoe('s', l[1], 0, sw)}</g>)}
+    {cape ? <path d="M36 44 L64 44 L72 78 L28 78 Z" fill={C1} {...st} /> : null}{cape ? empty : null}{down ? <path d="M37 74 Q36 91 50 92 Q64 91 63 74 Z" fill={C1} {...st} /> : <path d="M33 34 Q30 9 50 9 Q70 9 67 34 L62 47 L38 47 Z" fill={C1} {...st} />}{down ? <path d="M42 76 Q42 86 50 86.6 Q58 86 58 76 Z" fill={F.lining} {...st} /> : null}
+    <path d="M38 45 Q50 40 62 45 L60 71 L40 71 Z" fill={F.shirt.horatio} {...st} /><g transform="translate(50 30)">{pp8uiHead('horatio', 0, sw)}</g>
+    {down ? null : <path d="M37 38 Q33 14 50 14 Q67 14 63 38" fill="none" stroke={OH1_INK} strokeWidth={5 + 2 * sw} strokeLinecap="round" />}{down ? null : <path d="M37 38 Q33 14 50 14 Q67 14 63 38" fill="none" stroke={F.lining} strokeWidth="5" strokeLinecap="round" />}
+    {p.shut ? <g><path d="M37 45 Q50 41 63 45 L67 78 L33 78 Z" fill={C1} {...st} /><path data-pp8="zipper" d="M50 44 L50 77" fill="none" stroke={F.plain} strokeWidth="3" strokeDasharray="2.2 1.6" /><rect x="47.6" y="45" width="4.8" height="6.4" rx="1.6" fill={F.cuff} {...st} /></g> : null}{!p.shut && p.arms ? open : null}
+    {cape ? own : p.arms ? inn : empty}
+    {p.wind ? <path d="M3 30 Q12 25 20 30 M5 42 Q12 38 18 42 M80 28 Q88 23 97 28 M83 40 Q90 36 96 40" fill="none" {...pp8uiSt(sw * 1.5)} /> : null}
+    {p.mark ? <path data-pp8="mark" d={{ top: 'M24 6 L24 24 M18 18 L24 25 L30 18 M76 6 L76 24 M70 18 L76 25 L82 18', arms: 'M13 44 L13 66 M7 60 L13 67 L19 60 M87 44 L87 66 M81 60 L87 67 L93 60', zip: 'M58 72 L58 55 M53.4 60 L58 54 L62.6 60' }[p.mark]} fill="none" {...pp8uiSt(sw * 1.9)} /> : null}</g>; };
+// The plant in its pot, its floor at y: leaves that hang down before it gets a drink, and up, with a flower, after.
+const pp8uiPlant = (key, { at: [x, y], perky }, sw) => { const F = PP8UI; const st = pp8uiSt(sw); return <g key={key} data-pp8="plant" data-pp8-perky={perky ? 'yes' : 'no'} transform={`translate(${x} ${y})`}>
+  {perky ? <g><path d="M0 -17 L0 -40" fill="none" {...pp8uiSt(sw * 2)} /><path d="M0 -24 Q-13 -26 -12 -38 Q-1 -37 0 -24 Z M0 -28 Q12 -30 11 -41 Q1 -40 0 -28 Z" fill={F.leaf} {...st} />{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={5 * Math.cos((a * Math.PI) / 180)} cy={-45 + 5 * Math.sin((a * Math.PI) / 180)} r="3.6" fill={F.flower} {...st} />)}<circle cx="0" cy="-45" r="3" fill={F.cuff} {...st} /></g>
+    : <g><path d="M0 -17 Q-1 -34 -7 -33 M0 -17 Q1 -36 7 -34" fill="none" {...pp8uiSt(sw * 2)} /><path d="M-7 -33 Q-14 -31 -12 -18 Q-6 -22 -7 -33 Z M7 -34 Q13 -32 11.6 -19 Q6 -22 7 -34 Z" fill={F.dry} {...st} /></g>}
+  <path d="M-11 -18 L11 -18 L8 0 L-8 0 Z" fill={F.pot} {...st} /><path d="M-11 -18 Q0 -14 11 -18" fill={F.soil} {...st} /></g>; };
+// A clear cup, standing or tipped to pour, its water showing through its side.
+const pp8uiCup = (key, { at: [x, y], tip, water }, sw) => { const F = PP8UI; const st = pp8uiSt(sw); return <g key={key} data-pp8="cup" data-pp8-water={water ? 'yes' : 'no'} transform={`translate(${x} ${y})${tip ? ' rotate(68)' : ''}`}><path d="M-8 -10 L8 -10 L6 10 L-6 10 Z" fill={F.cup} {...st} />{water ? <path d={tip ? 'M-8 -10 L-2.4 -10 L-1 9.4 L-6 9.4 Z' : 'M-7.4 -6 L7.4 -6 L6 9.4 L-6 9.4 Z'} fill={F.water} stroke={OH1_INK} strokeWidth={sw * 0.7} /> : null}</g>; };
+const pp8uiDrop = (key, x, y, sw) => <path key={key} data-pp8="drop" d={`M${x} ${y - 5} Q${x + 5} ${y + 2} ${x} ${y + 4} Q${x - 5} ${y + 2} ${x} ${y - 5} Z`} fill={PP8UI.water} {...pp8uiSt(sw)} />;
+const pp8uiFlow = (key, [x, y], [u, v], sw) => { const d = `M${x} ${y} Q${u} ${y + 1} ${u} ${v}`; return <g key={key} data-pp8="flow"><path d={d} fill="none" stroke={OH1_INK} strokeWidth={4.4 + 2 * sw} strokeLinecap="round" /><path d={d} fill="none" stroke={PP8UI.water} strokeWidth="4.4" strokeLinecap="round" /></g>; };
+// Every piece pp8Scene lists, in its order.
+const pp8uiPiece = (p, i, sw) => { const F = PP8UI; const st = pp8uiSt(sw); if (p.what === 'body') return pp8uiBody(i, p, sw); if (p.what === 'coat') return pp8uiCoat(i, p, sw); if (p.what === 'dad') return pp8uiDad(i, sw); if (p.what === 'plant') return pp8uiPlant(i, p, sw); if (p.what === 'cup') return pp8uiCup(i, p, sw);
+  if (p.what === 'cell') return <g key={i} transform={`translate(${p.x} 0)`}>{p.pieces.map((q, j) => pp8uiPiece(q, j, sw))}</g>;
+  if (p.what === 'mark') return <path key={i} data-pp8="mark" d={p.d} fill="none" {...pp8uiSt(sw * 1.7)} />; if (p.what === 'path') return <path key={i} data-pp8="path" d={p.d} fill="none" {...pp8uiSt(sw * 1.5)} strokeDasharray={`0.1 ${sw * 3.6}`} />;
+  if (p.what === 'stream') return pp8uiFlow(i, p.from, p.to, sw); const [x, y] = p.at;
+  if (p.what === 'ball') return <g key={i} data-pp8="ball" transform={`translate(${x} ${y})`}>{p.fly ? <path d="M-13 1 L-21 5 M-12 6 L-18 11 M-13 -4 L-19 -2" fill="none" {...pp8uiSt(sw * 1.4)} /> : null}<circle cx="0" cy="0" r="8" fill={F.ball} {...st} /><path d="M-7 -3.4 Q0 1.6 7 -3.4" fill="none" stroke={F.plain} strokeWidth="2.2" /></g>;
+  if (p.what === 'tap') return <g key={i} data-pp8="tap"><path d={`M${x + 18} -4 L${x + 18} ${y - 8} L${x} ${y - 8} L${x} ${y}`} fill="none" stroke={OH1_INK} strokeWidth={8 + 2 * sw} strokeLinejoin="round" /><path d={`M${x + 18} -4 L${x + 18} ${y - 8} L${x} ${y - 8} L${x} ${y}`} fill="none" stroke={F.steel} strokeWidth="8" strokeLinejoin="round" />{pp8uiFlow('f', [x, y + 3], [x - 3, y + 14], sw)}</g>;
+  if (p.what === 'puddle') return <ellipse key={i} data-pp8="puddle" cx={x} cy={y} rx={p.r} ry="3.8" fill={F.water} {...st} />; if (p.what === 'drop') return pp8uiDrop(i, x, y, sw);
+  if (p.what === 'arrow') return <g key={i} data-pp8="arrow"><circle cx={x} cy={y} r="8.6" fill={F.arrow} {...st} /><path d={`M${x - 5} ${y} L${x + 5} ${y} M${x + 1} ${y - 4} L${x + 5.4} ${y} L${x + 1} ${y + 4}`} fill="none" {...pp8uiSt(sw * 1.7)} /></g>;
+  if (p.what === 'blank') return <rect key={i} data-pp8="blank" data-pp8-now={p.now ? 'yes' : 'no'} x={x - 34} y={y - 38} width="68" height="76" rx="10" fill={p.now ? F.now : F.plain} {...st} strokeWidth={sw * (p.now ? 2 : 1)} strokeDasharray={p.now ? undefined : `${sw * 4} ${sw * 3}`} />;
+  return null; };
+// The ground a picture stands on: a rug indoors, a floor, the grass, or snow falling.
+const pp8uiBack = (c, y, sw) => { const F = PP8UI; const [up, low] = { rug: [F.plain, F.rug], room: [F.wall, F.floor], yard: [F.sky, F.grass], snow: [F.cold, F.snow] }[c.back];
+  return <g key={y}><rect x="0" y={y} width={c.w} height="100" fill={up} /><rect x="0" y={y + 86} width={c.w} height="14" fill={low} /><path d={`M0 ${y + 86} L${c.w} ${y + 86}`} stroke={OH1_INK} strokeWidth={sw * 0.7} />{c.back === 'snow' ? [[10, 14], [24, 52], [84, 12], [92, 54], [8, 72], [78, 74]].map(([a, b]) => <circle key={a} cx={a} cy={y + b} r="2.6" fill={F.snow} stroke={OH1_INK} strokeWidth={sw * 0.6} />) : null}</g>; };
+// One picture (doit:briony.up on a tile, doit:two.up-toes.toes-up on a line), two or three side by side with a line between, or rows one under
+// another, each row in its own frame, at size pixels wide.
+function PP8Doit({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `doit${useId().replace(/:/g, '')}`;
+  const sc = pp8Of(`doit:${show}`) ? pp8Scene(show) : null; if (!sc) return null;
+  const sw = Math.max(1.1, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size)); const frames = sc.rows ? sc.cells : [{ x: 0, y: 0, w: sc.w, h: sc.h }];
+  const bars = (c) => (c.w % 100 ? '' : `${Array.from({ length: c.w / 100 - 1 }, (_, i) => `M${100 * (i + 1)} 0 L${100 * (i + 1)} ${c.h}`).join(' ')}` + (c.two ? ` M0 103 L${c.w} 103` : ''));
+  // The lines between a row's pictures go under its arrows, which sit on them.
+  const late = (p) => p.what === 'arrow'; const draw = (c, on) => c.pieces.map((p, j) => (late(p) === on ? pp8uiPiece(p, j, sw) : null));
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`doit:${show}`)} data-doit={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs>{frames.map((c, i) => <clipPath key={i} id={`${clip}f${i}`}><rect x={c.x + fw / 2} y={c.y + fw / 2} width={c.w - fw} height={c.h - fw} rx="4" /></clipPath>)}{sc.cells.map((c, i) => <clipPath key={i} id={`${clip}c${i}`}><rect x="0" y="0" width={c.w} height={c.h} /></clipPath>)}</defs>
+      {sc.cells.map((c, i) => <g key={i} clipPath={`url(#${clip}f${sc.rows ? i : 0})`}><g data-pp8-cell={c.token} transform={`translate(${c.x} ${c.y})`}><g clipPath={`url(#${clip}c${i})`}><rect width={c.w} height={c.h} fill={PP8UI.plain} />
+        {(c.two ? [0, 106] : [0]).map((y) => pp8uiBack(c, y, sw))}{draw(c, false)}{bars(c) ? <path d={bars(c)} stroke={OH1_INK} strokeWidth={sw} /> : null}{draw(c, true)}</g></g></g>)}
+      {sc.rows ? null : sc.cells.slice(1).map((c, i) => <path key={i} d={`M${c.x} 0 L${c.x} ${sc.h}`} stroke={OH1_INK} strokeWidth={fw} />)}
+      {frames.map((c, i) => <rect key={i} x={c.x + fw / 2} y={c.y + fw / 2} width={c.w - fw} height={c.h - fw} rx="4" fill="none" stroke={e} strokeWidth={fw} />)}
+    </svg>
+  );
+}
+// Food, moving and a body (pass PP, engineer PC3: Food that helps me grow, pre-K 3, and Good food and moving every day, pre-K 4), drawn by the
+// app from pp9Scene in logic.mjs, which lists every piece. In plain terms: eleven foods and drinks, each told by its shape as well as its
+// color (rice shows its grains, milk stands beside its carton, water is a tall clear glass); a ball, a bed, a strong arm, a bone and a
+// scraped knee; a lunch tray; a heart over its beats, one spike a beat; and Dhruv, Colette and a friend in an orange wheelchair, each the
+// plain yellow person the other lessons draw, told apart by hair and clothes. How a body feels is told by one sign of its own: jagged lines
+// by a tummy, an empty cup and a hot window, wavy lines by the legs, or a yawn under a night window. The outer edges are dark ink, or the
+// light rim on a dark tile.
+const PP9UI = { wall: '#F6EBD8', floor: '#CFA878', plain: '#FBF7EC', mark: '#43346F', white: '#FFFFFF', banana: '#F7D23E', bananaTip: '#6B4A22', orange: '#F08A24', pith: '#FFE9C7', leaf: '#4E9A4A', green: '#4C9A4B', greenDark: '#2F6F35', stalk: '#A9D08A', bean: '#7DBB4F', beanLite: '#CBE6A8', crust: '#B87333', crumb: '#F6DDAE', bowl: '#5F9BD1', bowlTwo: '#E58F6B', grain: '#A79A7E', mash: '#9A5A3A', mashDark: '#6A3823', plate: '#DCE8F2', egg: '#F6E3C8', scramble: '#FAD648', carton: '#4F8FD6', cup: '#A98BD6', glass: '#EAF6FC', water: '#8CCBEF', silver: '#B9C2CB', ballOne: '#D9534F', ballTwo: '#F3C75B', ballThree: '#4F8FD6', wood: '#C98A4B', blanket: '#6DB3A8', blanketLite: '#BFE3DC', scrape: '#D9534F', scrapeLite: '#F6A8A0', bone: '#FFFDF4', heart: '#E0506A', tray: '#C9DBE8', trayIn: '#E8F1F7', day: '#A9DBF5', night: '#2F3F73', sun: '#F9C62E', moon: '#F7D354', sweat: '#5FB0E5', chair: '#E88B4C', tire: '#3B3B3B', hub: '#C9CED3', sole: '#4A3B34', red: '#D9413F' };
+const PP9UI_WHO = { dhruv: { hair: '#231D1B', shirt: '#E6EA3C', pants: '#4F7FB8' }, colette: { hair: '#8A4B2A', shirt: '#FFFFFF', pants: '#FFFFFF' }, pal: { hair: '#2C2420', shirt: '#3FA796', pants: '#5B6B7A' } };
+const pp9uiSt = (sw) => ({ stroke: OH1_INK, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' });
+// A line with a dark edge: an arm, a leg, a bean pod or a spoon.
+const pp9uiBand = (key, d, w, fill, sw) => <g key={key}><path d={d} fill="none" stroke={OH1_INK} strokeWidth={w + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={fill} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" /></g>;
+const pp9uiBall = (F, st) => <g><circle r="26" fill={F.ballTwo} {...st} /><path d="M-25.4 -5 Q0 -20 25.4 -5 L22.6 -13 Q0 -40 -22.6 -13 Z" fill={F.ballOne} /><path d="M-25.4 5 Q0 -10 25.4 5 L22.6 13 Q0 40 -22.6 13 Z" fill={F.ballThree} /><circle r="26" fill="none" {...st} /></g>;
+// The eleven foods and drinks, each about 74 wide around 0, 0.
+const PP9UI_FOOD = {
+  banana: (F, st) => <g><path d="M-30 -22 Q-26 20 12 25 Q30 25 35 10 Q20 12 5 4 Q-14 -6 -21 -25 Z" fill={F.banana} {...st} /><path d="M-26 -18 Q-19 12 14 18" fill="none" stroke={F.bananaTip} strokeWidth="1.6" strokeLinecap="round" /><path d="M-30 -22 L-31 -32 L-23 -33 L-21 -25 Z" fill={F.bananaTip} {...st} /><path d="M35 10 L38 13 L33 16 Z" fill={F.bananaTip} {...st} /></g>,
+  orange: (F, st) => <g><circle cx="-11" cy="-5" r="23" fill={F.orange} {...st} /><path d="M-11 -28 Q-4 -40 9 -36 Q4 -25 -11 -28 Z" fill={F.leaf} {...st} /><circle cx="17" cy="13" r="19" fill={F.orange} {...st} /><circle cx="17" cy="13" r="15.4" fill={F.pith} /><circle cx="17" cy="13" r="13.4" fill={F.orange} /><path d="M17 -1 L17 27 M4.9 6 L29.1 20 M4.9 20 L29.1 6" stroke={F.pith} strokeWidth="2.4" /></g>,
+  broccoli: (F, st) => <g><path d="M-8 32 L-9 14 L-22 2 L22 2 L9 14 L8 32 Q0 36 -8 32 Z" fill={F.stalk} {...st} />{[[-21, -4, 13], [21, -4, 13], [-9, -19, 14], [10, -19, 14]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill={F.green} {...st} />)}<ellipse cx="0" cy="-8" rx="22" ry="11" fill={F.green} /><path d="M-24 -6 h.1 M-15 -20 h.1 M-9 -8 h.1 M0 -22 h.1 M4 -9 h.1 M12 -21 h.1 M15 -8 h.1 M24 -5 h.1" stroke={F.greenDark} strokeWidth="4.4" strokeLinecap="round" /></g>,
+  // Long, thin and smooth, a soft tip at each end and one light line along each: light dots inside read as peas in a pod (fixer T3).
+  greenbeans: (F, st, sw) => <g transform="translate(-2.8 0) scale(0.92)">{[['a', 'M-35 -13 Q0 -29 35 -11'], ['b', 'M-36 3 Q2 10 36 4'], ['c', 'M-33 20 Q-2 31 34 17']].map(([k, d]) => pp9uiBand(k, d, 6.4, F.bean, sw))}<path d="M-26 -18 Q0 -25 24 -16 M-26 4.6 Q2 8 26 5.4 M-22 22 Q0 27 22 21" fill="none" stroke={F.beanLite} strokeWidth="1.8" strokeLinecap="round" /><path d="M38 -9.6 L44 -5 M39 3.4 L45 1 M37 15.6 L43 11" stroke={F.greenDark} strokeWidth="3" strokeLinecap="round" /></g>,
+  bread: (F, st) => <g><path d="M-25 29 L-25 -3 Q-35 -8 -32 -19 Q-27 -31 0 -31 Q27 -31 32 -19 Q35 -8 25 -3 L25 29 Q25 32 21 32 L-21 32 Q-25 32 -25 29 Z" fill={F.crust} {...st} /><path d="M-20 27 L-20 -6 Q-29 -10 -26 -18 Q-22 -26 0 -26 Q22 -26 26 -18 Q29 -10 20 -6 L20 27 Z" fill={F.crumb} /><path d="M-10 -14 h.1 M6 -17 h.1 M13 -6 h.1 M-4 -3 h.1 M-12 8 h.1 M5 9 h.1 M12 19 h.1 M-6 20 h.1" stroke={F.crust} strokeWidth="2.6" strokeLinecap="round" /></g>,
+  rice: (F, st) => <g><path d="M-31 2 Q-27 -26 0 -27 Q27 -26 31 2 Z" fill={F.white} {...st} /><path d="M-20 -8 l5 -3 M-12 -17 l5 2 M-3 -8 l6 -1 M0 -20 l5 2 M8 -11 l5 3 M16 -17 l3 4 M18 -5 l5 -2 M-11 -3 l5 1 M-24 -1 l4 -2 M7 -2 l5 0" stroke={F.grain} strokeWidth="2.4" strokeLinecap="round" /><path d="M-35 2 L35 2 Q33 28 13 32 L-13 32 Q-33 28 -35 2 Z" fill={F.bowl} {...st} /></g>,
+  egg: (F, st) => <g><ellipse cx="-3" cy="16" rx="36" ry="15" fill={F.plate} {...st} /><path d="M-29 14 Q-33 4 -23 2 Q-22 -7 -12 -4 Q-4 -10 2 -2 Q12 -1 9 8 Q14 16 4 18 Q-4 23 -11 18 Q-24 22 -29 14 Z" fill={F.scramble} {...st} /><path d="M-22 9 q4 -4 8 0 M-9 5 q4 -4 8 0 M-10 13 q4 -4 8 0" fill="none" stroke={F.crust} strokeWidth="1.8" strokeLinecap="round" /><path d="M24 -30 Q34 -22 34 -9 Q34 3 24 3 Q14 3 14 -9 Q14 -22 24 -30 Z" fill={F.egg} {...st} /></g>,
+  beans: (F, st) => <g><path d="M-31 2 Q-28 -19 -8 -19 Q0 -27 10 -19 Q28 -18 31 2 Z" fill={F.mash} {...st} />{[[-15, -7, -20], [1, -13, 15], [15, -6, -10], [-1, -2, 5]].map(([x, y, r]) => <path key={x} transform={`translate(${x} ${y}) rotate(${r})`} d="M-6.4 1 Q-6 -5 0 -4.4 Q6 -5 6.4 1 Q5 5 2.4 2.4 Q0 0.6 -2.4 2.4 Q-5 5 -6.4 1 Z" fill={F.mashDark} stroke={F.crumb} strokeWidth="1" />)}<path d="M-35 2 L35 2 Q33 28 13 32 L-13 32 Q-33 28 -35 2 Z" fill={F.bowlTwo} {...st} /></g>,
+  milk: (F, st) => <g><path d="M-34 -14 L-28 -28 L-8 -28 L-2 -14 Z" fill={F.carton} {...st} /><rect x="-28" y="-35" width="20" height="7" fill={F.white} {...st} /><rect x="-34" y="-14" width="32" height="46" fill={F.white} {...st} /><path d="M-34 10 Q-26 4 -18 10 T-2 10 L-2 32 L-34 32 Z" fill={F.carton} /><rect x="-34" y="-14" width="32" height="46" fill="none" {...st} /><path d="M6 -14 L36 -14 L32 32 L10 32 Z" fill={F.glass} {...st} /><path d="M7.4 -4 L34.6 -4 L31.6 31 L10.4 31 Z" fill={F.white} /><path d="M7 -4 L35 -4" stroke={F.grain} strokeWidth="2" /><path d="M6 -14 L36 -14 L32 32 L10 32 Z" fill="none" {...st} /></g>,
+  yogurt: (F, st, sw) => <g>{pp9uiBand('s', 'M8 -8 L32 -33', 4, F.silver, sw)}<path d="M-24 0 Q-27 -13 -11 -14 Q-14 -24 3 -28 Q2 -19 10 -15 Q26 -14 24 0 Z" fill={F.white} {...st} /><path d="M-15 -6 Q-2 -1 10 -8 M-7 -15 Q0 -12 5 -17" fill="none" stroke={F.grain} strokeWidth="2" strokeLinecap="round" /><path d="M-28 0 L28 0 L21 32 L-21 32 Z" fill={F.cup} {...st} /><path d="M-25 9 L25 9" stroke={F.white} strokeWidth="3" /></g>,
+  water: (F, st) => <g><path d="M-19 -34 L19 -34 L14 34 L-14 34 Z" fill={F.glass} {...st} /><path d="M-17.6 -17 L17.6 -17 L13.4 32.6 L-13.4 32.6 Z" fill={F.water} /><ellipse cx="0" cy="-17" rx="17.4" ry="3.6" fill={F.glass} stroke={F.carton} strokeWidth="1.6" /><path d="M-10 -7 L-7.6 20" stroke={F.white} strokeWidth="3.4" strokeLinecap="round" /><path d="M-19 -34 L19 -34 L14 34 L-14 34 Z" fill="none" {...st} /></g>,
+};
+// A ball, a strong arm, a bone and a scraped knee, each about 70 wide around 0, 0. The arm and the bone are one shape made of several, so their
+// dark edges are drawn first and their color over them.
+const PP9UI_THING = {
+  ball: (F, st) => pp9uiBall(F, st),
+  muscle: (F, st, sw) => { const parts = (edge) => { const w = edge ? 2 * sw : 0; const ink = edge ? OH1_INK : OE3_HAND_YELLOW; return <g fill={ink} stroke={ink} strokeLinecap="round" strokeLinejoin="round"><path d="M-30 20 L14 20" fill="none" strokeWidth={17 + w} /><path d="M16 20 L19 -14" fill="none" strokeWidth={14 + w} /><ellipse cx="-7" cy="9" rx="16" ry="14" strokeWidth={w} /><circle cx="17" cy="-21" r="10.5" strokeWidth={w} /></g>; };
+    return <g>{parts(true)}{parts(false)}<path d="M-19 5 Q-8 -5 4 5" fill="none" {...pp9uiSt(1.8)} /><path d="M10 -20 L16 -20 M10 -15.6 L16 -15.6" {...pp9uiSt(1.6)} /><path d="M-38 9 L-25 9 L-25 31 L-38 31 Z" fill={F.red} {...st} /><path d="M-7 -13 L-7 -23 M-19 -10 L-24 -19 M-1 -30 L-6 -34" stroke={F.mark} strokeWidth="2.8" strokeLinecap="round" /></g>; },
+  bone: (F, st, sw) => { const parts = (edge) => { const w = edge ? 2 * sw : 0; const ink = edge ? OH1_INK : F.bone; return <g fill={ink} stroke={ink} strokeWidth={w}><rect x="-24" y="-6.5" width="48" height="13" />{[[-26, -8], [-26, 8], [26, -8], [26, 8]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="9.5" />)}</g>; };
+    return <g transform="rotate(-32)">{parts(true)}{parts(false)}<path d="M-14 -2 L12 -2" stroke={F.grain} strokeWidth="2" strokeLinecap="round" /></g>; },
+  knee: (F, st, sw) => <g>{pp9uiBand('l', 'M-28 -14 L9 -14 L9 24', 17, OE3_HAND_YELLOW, sw)}<path d="M-38 -26 L-20 -25 L-20 -3 L-38 -2 Z" fill={F.white} {...st} /><path d="M-32 -25.6 L-32 -2.4 M-26 -25.2 L-26 -2.8" stroke={F.red} strokeWidth="3" /><path d="M-2 33 Q-2 23 9 23 Q26 24 27 33 Z" fill={F.sole} {...st} /><ellipse cx="11" cy="-13" rx="7" ry="6" fill={F.scrapeLite} /><path d="M7 -15.6 L13 -16.6 M7.6 -12.4 L15 -13 M8.6 -9.4 L13.6 -9.6" stroke={F.scrape} strokeWidth="2" strokeLinecap="round" /><path d="M23 -26 L29 -32 M26 -17 L34 -19 M15 -30 L17 -37" stroke={F.mark} strokeWidth="2.6" strokeLinecap="round" /></g>,
+};
+// Where the two arms go for each pose: elbow, then hand. The shoulders are at -11, -44 and 11, -44, the feet at 0, 0.
+const PP9UI_ARMS = { up: [[[-19, -56], [-16, -76]], [[19, -56], [16, -76]]], tummy: [[[-18, -36], [-5, -31]], [[18, -36], [5, -31]]], cup: [[[-15, -33], [-14, -24]], [[19, -37], [21, -49]]], stretch: [[[-20, -54], [-18, -74]], [[20, -42], [28, -52]]], lap: [[[-15, -34], [-8, -26]], [[15, -34], [8, -26]]], book: [[[-17, -36], [-11, -32]], [[17, -36], [11, -32]]] };
+// Where the legs go: knee, then foot, from the hips, or from the front of a seat.
+const PP9UI_LEGS = { stand: [[[-5.5, -15], [-5.5, -5]], [[5.5, -15], [5.5, -5]]], step: [[[-10, -17], [-13, -5]], [[6, -15], [7, -5]]], lift: [[[-5.5, -15], [-5.5, -5]], [[15, -25], [15, -11]]], hang: [[[-5.5, -12], [-5.5, -8]], [[5.5, -12], [5.5, -8]]], swing: [[[-8, -12], [-13, -7]], [[8, -12], [13, -9]]] };
+// Each person's hair over the head, whose middle is at 0, -61: Dhruv's waves, Colette's, long down her back behind her body (pp9uiLong) from one big yellow bow (pp9uiBow), as her painting has it, the friend's flat part.
+const PP9UI_CAP = { dhruv: 'M-14.6 -56 Q-19 -61 -16.4 -67 Q-18 -74 -11 -76 Q-8 -81 -1 -78.4 Q6 -82 10.4 -76.4 Q18 -74.6 16.4 -67 Q19 -61 14.6 -56 Q13 -62 11.4 -66 Q5 -70 0 -66.6 Q-6 -70 -11.4 -66 Q-13 -62 -14.6 -56 Z', colette: 'M-14.4 -58 Q-16 -76.6 0 -76.6 Q16 -76.6 14.4 -58 Q11 -66 0 -70 Q-11 -66 -14.4 -58 Z', pal: 'M-14.2 -60 Q-15.4 -76.6 0 -76.6 Q15.4 -76.6 14.2 -60 Q11 -66 0 -69 Q-11 -66 -14.2 -60 Z' };
+const pp9uiLong = (who, W, st) => (who === 'colette' ? <path d="M-13 -70 Q-20 -58 -18.4 -38 Q-12 -34.6 -6 -38 L6 -38 Q12 -34.6 18.4 -38 Q20 -58 13 -70 Z" fill={W.hair} {...st} /> : null);
+const pp9uiBow = (who, F, st) => (who === 'colette' ? <g><path d="M0 -76 L-9 -81.4 L-9 -70.6 Z M0 -76 L9 -81.4 L9 -70.6 Z" fill={F.banana} {...st} /><circle cx="0" cy="-76" r="2.6" fill={F.banana} {...st} /></g> : null);
+const pp9uiHair = (who, F, W, st) => (who === 'pal' ? <g>{[-1, 1].map((s) => <g key={s}>{[[13.6, -51, 4], [14.6, -44.6, 3.8], [14.4, -38.6, 3.4]].map(([x, y, r]) => <circle key={y} cx={s * x} cy={y} r={r} fill={W.hair} {...st} />)}<circle cx={s * 14} cy="-34" r="2.2" fill={F.ballTwo} {...st} /></g>)}</g> : null);
+// A face: the eyes and the mouth of a pose.
+const pp9uiFace = (eyes, mouth) => <g>{eyes === 'shut' ? <path d="M-7 -61.6 Q-4.6 -59.2 -2.2 -61.6 M2.2 -61.6 Q4.6 -59.2 7 -61.6" fill="none" {...pp9uiSt(1.6)} /> : eyes === 'down' ? <g><circle cx="-4.6" cy="-59.6" r="1.7" fill={OH1_INK} /><circle cx="4.6" cy="-59.6" r="1.7" fill={OH1_INK} /><path d="M-7.4 -61.6 L-1.8 -61.6 M1.8 -61.6 L7.4 -61.6" fill="none" {...pp9uiSt(1.3)} /></g> : <g><circle cx="-4.6" cy="-61.5" r="1.7" fill={OH1_INK} /><circle cx="4.6" cy="-61.5" r="1.7" fill={OH1_INK} /></g>}
+  {mouth === 'yawn' ? <ellipse cx="0" cy="-53.4" rx="3.8" ry="4.8" fill={PP9UI.scrape} {...pp9uiSt(1.4)} /> : <path d={mouth === 'smile' ? 'M-4.6 -56 Q0 -52 4.6 -56' : mouth === 'dry' ? 'M-5.4 -54 q1.8 -3 3.6 0 t3.6 0 t3.6 0' : 'M-4 -54.4 Q0 -56 4 -54.4'} fill="none" {...pp9uiSt(1.6)} />}</g>;
+const pp9uiPerson = (key, p, sw0) => { const F = PP9UI; const W = PP9UI_WHO[p.who]; const sw = sw0 / p.s; const st = pp9uiSt(sw); const sits = Boolean(p.seat); const dress = p.who === 'colette'; const hip = sits ? -16 : -26;
+  const shoe = (x, y) => <path d={`M${x - 5} ${y + 3} Q${x - 5} ${y - 2.4} ${x} ${y - 2.4} Q${x + 5} ${y - 2.4} ${x + 5} ${y + 3} Z`} fill={F.sole} {...st} />;
+  const arm = (i) => { const [e, h] = PP9UI_ARMS[p.arms][i]; const x = i ? 11 : -11; const mid = [(x + e[0]) / 2, (-44 + e[1]) / 2]; return <g key={i}>{pp9uiBand('a', `M${x} -44 L${e[0]} ${e[1]} L${h[0]} ${h[1]}`, 6, OE3_HAND_YELLOW, sw)}{pp9uiBand('s', `M${x} -44 L${mid[0]} ${mid[1]}`, 6.4, dress ? F.red : W.shirt, sw * 0.8)}<circle cx={h[0]} cy={h[1]} r="4" fill={OE3_HAND_YELLOW} {...st} /></g>; };
+  return <g key={key} data-pp9="person" data-pp9-who={p.who} data-pp9-arms={p.arms} data-pp9-seat={p.seat || ''} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${p.s})`}>
+    {p.seat === 'wheels' ? <g data-pp9="chair"><rect x="-15" y="-40" width="30" height="26" rx="4" fill={F.chair} {...st} />{[-20, 20].map((x) => <g key={x}><ellipse cx={x} cy="-17" rx="5.4" ry="17" fill={F.tire} {...st} /><ellipse cx={x} cy="-17" rx="2.4" ry="11.5" fill={F.hub} /></g>)}<rect x="-12" y="-4" width="24" height="4" rx="1.6" fill={F.chair} {...st} /></g> : null}
+    {p.seat === 'stool' ? <g data-pp9="stool"><path d="M-12 -14 L-15 0 M12 -14 L15 0" fill="none" stroke={OH1_INK} strokeWidth={3.4 + 2 * sw} strokeLinecap="round" /><path d="M-12 -14 L-15 0 M12 -14 L15 0" fill="none" stroke={F.wood} strokeWidth="3.4" strokeLinecap="round" /><rect x="-17" y="-18" width="34" height="5.4" rx="2" fill={F.wood} {...st} /></g> : null}
+    {PP9UI_LEGS[p.legs].map(([k, f], i) => <g key={i}>{pp9uiBand('l', `M${i ? 5.5 : -5.5} ${hip} L${k[0]} ${k[1]} L${f[0]} ${f[1]}`, 8, dress ? OE3_HAND_YELLOW : W.pants, sw)}{shoe(f[0], f[1] + 2)}</g>)}
+    <g transform={sits ? 'translate(0 8)' : undefined}>
+      {pp9uiLong(p.who, W, st)}<rect x="-4" y="-52" width="8" height="8" fill={OE3_HAND_YELLOW} {...st} /><path d="M-11.5 -24 L-12.5 -42 Q-12 -47 -6 -47.6 L6 -47.6 Q12 -47 12.5 -42 L11.5 -24 Z" fill={W.shirt} {...st} />
+      {p.who === 'dhruv' ? <path d="M-6 -47.6 L0 -41 L6 -47.6 M0 -41 L0 -35" fill="none" {...pp9uiSt(1.4)} /> : null}{dress ? <path d="M-11.8 -40 L11.8 -40 M-11.4 -34 L11.4 -34 M-11.2 -28 L11.2 -28" stroke={F.red} strokeWidth="2.8" /> : null}
+      {dress ? <g><path d="M-11.5 -26 L11.5 -26 L17 -14 L-17 -14 Z" fill={W.shirt} {...st} /><path d="M-13.4 -21 L13.4 -21 M-15.4 -16.8 L15.4 -16.8" stroke={F.red} strokeWidth="2.6" /></g> : sits ? <path d="M-13 -22 Q-13 -27 -7 -27 L7 -27 Q13 -27 13 -22 Q13 -18 7 -18 L-7 -18 Q-13 -18 -13 -22 Z" fill={W.pants} {...st} /> : null}
+      {pp9uiHair(p.who, F, W, st)}{[-1, 1].map((s) => <circle key={s} cx={s * 14} cy="-60" r="3" fill={OE3_HAND_YELLOW} {...st} />)}<circle cx="0" cy="-61" r="14" fill={OE3_HAND_YELLOW} {...st} /><path d={PP9UI_CAP[p.who]} fill={W.hair} {...st} />{pp9uiBow(p.who, F, st)}{pp9uiFace(p.eyes, p.mouth)}
+      {p.arms === 'book' ? <g data-pp9="book"><path d="M0 -42 Q-8 -46 -16 -42 L-16 -26 Q-8 -30 0 -26 Q8 -30 16 -26 L16 -42 Q8 -46 0 -42 Z" fill={F.ballThree} {...st} /><path d="M0 -42 L0 -26" {...st} /></g> : null}
+      {[0, 1].map(arm)}{p.arms === 'cup' ? <g data-pp9="cup" transform="translate(23 -55) rotate(125)"><path d="M-5 -7 L5 -7 L4 7 L-4 7 Z" fill={F.glass} {...st} /><ellipse cx="0" cy="-7" rx="5" ry="1.8" fill={F.white} {...st} /></g> : null}</g></g>; };
+// A bed seen from its side, empty or with somebody asleep on the pillow under the blanket.
+const pp9uiBed = (key, p, sw) => { const F = PP9UI; const st = pp9uiSt(sw); return <g key={key} data-pp9="bed" data-pp9-who={p.who || ''} transform={`translate(${p.at[0]} ${p.at[1]})`}>
+  <rect x="-42" y="-24" width="7" height="46" rx="2" fill={F.wood} {...st} /><rect x="35" y="-6" width="7" height="28" rx="2" fill={F.wood} {...st} /><rect x="-36" y="4" width="72" height="12" fill={F.white} {...st} /><rect x="-34" y="-6" width="25" height="11" rx="5" fill={F.white} {...st} />
+  {p.who ? <g transform="translate(-19 -9) rotate(-72) scale(.78) translate(0 61)">{pp9uiLong(p.who, PP9UI_WHO[p.who], pp9uiSt(sw / 0.78))}{pp9uiHair(p.who, F, PP9UI_WHO[p.who], pp9uiSt(sw / 0.78))}<circle cx="0" cy="-61" r="14" fill={OE3_HAND_YELLOW} {...pp9uiSt(sw / 0.78)} /><path d={PP9UI_CAP[p.who]} fill={PP9UI_WHO[p.who].hair} {...pp9uiSt(sw / 0.78)} />{pp9uiBow(p.who, F, pp9uiSt(sw / 0.78))}{pp9uiFace('shut', 'smile')}</g> : null}
+  <path d={p.who ? 'M-9 16 L-9 0 Q-7 -13 6 -12 Q20 -14 35 -2 L35 16 Z' : 'M-7 16 L-7 0 Q-6 -4 0 -4 L35 -4 L35 16 Z'} fill={F.blanket} {...st} /><path d={p.who ? 'M-9 5 L-9 0 Q-7 -13 1 -12.4 L3 5 Z' : 'M-7 5 L-7 0 Q-6 -4 0 -4 L4 -4 L4 5 Z'} fill={F.blanketLite} {...st} /></g>; };
+// Every piece pp9Scene lists, in its order.
+const pp9uiPiece = (p, i, sw) => { const F = PP9UI; const st = pp9uiSt(sw); const [x, y] = p.at || [0, 0]; const line = (w) => ({ fill: 'none', stroke: F.mark, strokeWidth: w, strokeLinecap: 'round', strokeLinejoin: 'round' });
+  if (p.what === 'food') return <g key={i} data-pp9-food={p.of} transform={`translate(${x} ${y}) scale(${p.s})`}>{PP9UI_FOOD[p.of](F, pp9uiSt(sw / p.s), sw / p.s)}</g>;
+  if (p.what === 'thing') return <g key={i} data-pp9-thing={p.of} transform={`translate(${x} ${y})`}>{PP9UI_THING[p.of](F, st, sw)}</g>;
+  if (p.what === 'person') return pp9uiPerson(i, p, sw);
+  if (p.what === 'bed') return pp9uiBed(i, p, sw);
+  if (p.what === 'tray') return <g key={i} data-pp9="tray" transform={`translate(${x} ${y})`}><rect x="-46" y="-45" width="92" height="90" rx="11" fill={F.tray} {...st} /><rect x="-41" y="-40" width="82" height="80" rx="7" fill={F.trayIn} /></g>;
+  if (p.what === 'heart') return <path key={i} data-pp9="heart" transform={`translate(${x} ${y})`} d="M0 24 Q-30 4 -25 -12 Q-20 -25 -8 -21 Q-2 -19 0 -12 Q2 -19 8 -21 Q20 -25 25 -12 Q30 4 0 24 Z" fill={F.heart} {...st} />;
+  if (p.what === 'beats') return <path key={i} data-pp9="beats" d={`M5 82 ${p.xs.map((b) => `L${b - 5} 82 L${b - 1.6} 69 L${b + 2} 92 L${b + 5} 82`).join(' ')} L95 82`} {...line(2.8)} />;
+  if (p.what === 'toss') return <g key={i} data-pp9="toss" transform={`translate(${x} ${y}) scale(.3)`}>{pp9uiBall(F, pp9uiSt(sw / 0.3))}</g>;
+  if (p.what === 'rumble') return <path key={i} data-pp9="rumble" d={`M${x} ${y - 8} l${5 * p.dir} 5 l${-5 * p.dir} 5 l${5 * p.dir} 5 M${x + 8 * p.dir} ${y - 6} l${4 * p.dir} 4 l${-4 * p.dir} 4 l${4 * p.dir} 4`} {...line(2.8)} />;
+  if (p.what === 'swoop') return <path key={i} data-pp9="swoop" d={`M${x} ${y - 13} Q${x + 8 * p.dir} ${y} ${x} ${y + 13} M${x + 6 * p.dir} ${y - 8} Q${x + 11 * p.dir} ${y} ${x + 6 * p.dir} ${y + 8}`} {...line(2.8)} />;
+  if (p.what === 'wiggle') return <path key={i} data-pp9="wiggle" d={`M${x - 4} ${y - 9} q5 3 0 6 t0 6 t0 6 M${x + 4} ${y - 9} q5 3 0 6 t0 6 t0 6`} {...line(2.6)} />;
+  if (p.what === 'drop') return <path key={i} data-pp9="drop" transform={`translate(${x} ${y})`} d="M0 -5.6 Q4.4 0 3.8 2.4 Q2.8 5.6 0 5.6 Q-2.8 5.6 -3.8 2.4 Q-4.4 0 0 -5.6 Z" fill={F.sweat} stroke={OH1_INK} strokeWidth={sw * 0.8} />;
+  // A sunny window or a night window on the wall.
+  if (p.what === 'sun' || p.what === 'moon') return <g key={i} data-pp9={p.what} transform={`translate(${x} ${y})`}><rect x="-11.5" y="-11.5" width="23" height="23" rx="2" fill={p.what === 'sun' ? F.day : F.night} {...st} />{p.what === 'sun' ? <g><path d="M0 -9 L0 9 M-9 0 L9 0 M-6.4 -6.4 L6.4 6.4 M-6.4 6.4 L6.4 -6.4" stroke={F.sun} strokeWidth="2.2" strokeLinecap="round" /><circle r="5.4" fill={F.sun} {...pp9uiSt(sw * 0.7)} /></g> : <path d="M1 -8 A8 8 0 1 0 8 3 A6.8 6.8 0 0 1 1 -8 Z" fill={F.moon} />}</g>;
+  return null; };
+// One picture (fuel:banana on a tile), or two to four side by side with a line between, at size pixels wide.
+function PP9Fuel({ show = '', size = 110, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const clip = `fuel${useId().replace(/:/g, '')}`;
+  const sc = pp9Of(`fuel:${show}`) ? pp9Scene(show) : null; if (!sc) return null; const F = PP9UI;
+  const sw = Math.max(1.1, (1.5 * sc.w) / Math.max(1, size)); const fw = Math.max(1.6, (2.2 * sc.w) / Math.max(1, size));
+  return (
+    <svg viewBox={`0 0 ${sc.w} ${sc.h}`} width={size} height={Math.round((size * sc.h) / sc.w)} role="img" aria-label={describeChoice(`fuel:${show}`)} data-fuel={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs>{sc.cells.map((c, i) => <clipPath key={i} id={`${clip}b${i}`}><rect x="0" y="0" width={c.w} height={sc.h} /></clipPath>)}{frameClip(`${clip}f`, sc.w, sc.h, fw)}</defs>
+      <g clipPath={`url(#${clip}f)`}>{sc.cells.map((c, i) => <g key={i} data-pp9-cell={c.token} transform={`translate(${c.x} 0)`}><g clipPath={`url(#${clip}b${i})`}><rect width={c.w} height={sc.h} fill={c.back === 'room' ? F.wall : F.plain} />{c.back === 'room' ? <><rect y="82" width={c.w} height="18" fill={F.floor} /><path d={`M0 82 L${c.w} 82`} stroke={OH1_INK} strokeWidth={sw * 0.7} /></> : null}{c.pieces.map((p, j) => pp9uiPiece(p, j, sw))}</g></g>)}</g>
+      {sc.cells.slice(1).map((c) => <path key={c.x} d={`M${c.x} 0 L${c.x} ${sc.h}`} stroke={OH1_INK} strokeWidth={fw} />)}
+      <rect x={fw / 2} y={fw / 2} width={sc.w - fw} height={sc.h - fw} rx="4" fill="none" stroke={e} strokeWidth={fw} />
+    </svg>
+  );
+}
 // What we build with, and the tools that help (pass OO, engineer EB3: What can we build with? and Tools to build with), drawn by the app from
 // oo8Scene in logic.mjs. In plain terms: five things to build with (a block, a cardboard box, a sheet of paper, a lump of play dough and a
 // folded blanket), two things a child builds from each, six tools (child scissors with round tips, tape, glue, a crayon, a ruler and a
@@ -4670,6 +5305,409 @@ function OO8Craft({ show = '', size = 96, tile = false, paper = false }) {
   return (
     <svg viewBox={`-3 -3 ${sc.w + 6} ${sc.h + 6}`} width={size} height={Math.round((size * (sc.h + 6)) / (sc.w + 6))} role="img" aria-label={describeChoice(`craft:${show}`)} data-craft={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       {sc.pieces.map((p, i) => <g key={i} data-craft-thing={p.what} transform={`translate(${p.x} 0)`}>{oo8uiDraw(p.what, e)}</g>)}
+    </svg>
+  );
+}
+// Art materials (pass PP, engineer PA1: Paint, clay and crayons and Art from many things), drawn by the app from pp1Scene in logic.mjs. In
+// plain terms: paint, clay and a crayon and what each one makes; a hand shape pressed in clay; a sun with no smear and one smeared; torn paper,
+// a leaf, a scarf, cardboard and a block; a thing that stayed on a picture held up and one that slid down; four cardboard shapes laid as a
+// house and as a boat; three tools with their lines; and pictures made of many things. The three colors of PP1UI_PAINTS are for the pictures
+// that wear a b or a c: a question's tiles and the picture above them always wear the same one, so a color never tells. No picture shows
+// glue on a thing that stayed, so the child has to know what glue does. The hands are yellow with a blue sleeve, no child's skin. A thing's
+// own edge is dark ink, or the light rim on a dark tile; whatever lies on a sheet of paper keeps the dark ink in both themes.
+const PP1UI_PAINTS = [{ c: '#4F8FD6', lite: '#8DB9EA', deep: '#2B5C99' }, { c: '#D9574A', lite: '#F08A7C', deep: '#96342A' }, { c: '#A974C4', lite: '#C9A2DB', deep: '#6F4189' }];
+const PP1UI = { sheet: '#FBFAF4', sheetEdge: '#DAD9CF', bowl: '#C9D1D8', leaf: '#5DAE55', leafDeep: '#2F6E39', card: '#CB9660', cardIn: '#E3B783', cardDeep: '#7C5128', scarf: '#F0913A', scarfDeep: '#A85A14', scarfLite: '#F9BE85', wood: '#E0B070', woodTop: '#F2D3A2', woodSide: '#B07A45', sun: '#F4C430', sunDeep: '#A8780C', torn: '#7CC06A', tornSky: '#8DB9EA', tornCat: '#F0913A', water: '#4F8FD6', waterDeep: '#2B5C99', waterLite: '#8DB9EA', glue: '#FFFFFF', silver: '#C9D1D8', fish: '#EE8FB0', fishDeep: '#9C3F63', graphite: '#4A3B34' };
+// A torn shape: the outline between its corners, made uneven step by step, the same way every time.
+const pp1uiRag = (pts, step = 7, bump = 2.4) => { const out = []; pts.forEach(([x, y], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; const d = Math.hypot(x2 - x, y2 - y); const n = Math.max(2, Math.round(d / step)); for (let j = 0; j < n; j += 1) { const t = j / n; const o = j === 0 ? 0 : (j % 2 ? 1 : -1) * bump * (1 + ((i * 3 + j * 5) % 3) / 3); out.push(`${(x + (x2 - x) * t - ((y2 - y) / d) * o).toFixed(1)} ${(y + (y2 - y) * t + ((x2 - x) / d) * o).toFixed(1)}`); } }); return `M${out.join(' L')} Z`; };
+// A piece of torn paper: its rough white edge a little bigger than its color, so the edge shows as torn paper does.
+const pp1uiTorn = (pts, fill, k, key) => { const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length; const cy = pts.reduce((a, p) => a + p[1], 0) / pts.length; const inner = pts.map(([x, y]) => [cx + (x - cx) * 0.84, cy + (y - cy) * 0.84]);
+  return <g key={key} data-pp1="torn" strokeLinejoin="round"><path d={pp1uiRag(pts)} fill={PP1UI.sheet} stroke={k} strokeWidth="2.2" /><path d={pp1uiRag(inner)} fill={fill} /></g>; };
+// The sheet of paper a mark is on.
+const pp1uiSheet = (e, w = 100) => <rect x="6" y="8" width={w - 12} height="84" rx="2" fill={PP1UI.sheet} stroke={e} strokeWidth="2.8" />;
+// A leaf with a stem and lines, its stem down, in a 100 by 100 box.
+const pp1uiLeaf = (k, sw = 3) => <g strokeLinecap="round" strokeLinejoin="round"><path d="M50 98 L50 78" stroke={k} strokeWidth="8" /><path d="M50 97 L50 78" stroke={PP1UI.leafDeep} strokeWidth="4" /><path d="M50 82 C14 70 14 34 50 4 C86 34 86 70 50 82 Z" fill={PP1UI.leaf} stroke={k} strokeWidth={sw} /><path d="M50 80 L50 18 M50 66 L30 54 M50 66 L70 54 M50 48 L32 36 M50 48 L68 36" fill="none" stroke={PP1UI.leafDeep} strokeWidth="3.4" /></g>;
+const pp1uiFish = (k) => <g stroke={k} strokeWidth="3" strokeLinejoin="round"><path d="M66 50 L94 28 L94 74 Z" fill={PP1UI.fish} /><path d="M4 50 Q36 14 74 50 Q36 86 4 50 Z" fill={PP1UI.fish} /><path d="M40 38 Q50 50 40 63" fill="none" stroke={PP1UI.fishDeep} strokeWidth="3.6" /><circle cx="24" cy="46" r="4" fill={OH1_INK} stroke="none" /></g>;
+const pp1uiStar = (k) => <path d="M50 6 L62 36 L95 39 L70 60 L78 92 L50 75 L22 92 L30 60 L5 39 L38 36 Z" fill={PP1UI.sun} stroke={k} strokeWidth="3" strokeLinejoin="round" />;
+// A hand of five fingers, seen from its back, for a shape pressed in clay.
+const pp1uiPalm = (fill, k) => <g><g stroke={k} strokeLinecap="round" fill="none">{[[40, 52, 33, 30, 11], [48, 48, 46, 23, 11], [56, 49, 59, 25, 11], [63, 54, 71, 33, 10], [38, 66, 24, 53, 11]].map(([a, b, c, d, w]) => <path key={`${c}.${d}`} d={`M${a} ${b} L${c} ${d}`} strokeWidth={w} />)}</g><ellipse cx="51" cy="64" rx="17" ry="17" fill={k} /><g stroke={fill} strokeLinecap="round" fill="none">{[[40, 52, 33, 30, 7], [48, 48, 46, 23, 7], [56, 49, 59, 25, 7], [63, 54, 71, 33, 6.4], [38, 66, 24, 53, 7]].map(([a, b, c, d, w]) => <path key={`${c}.${d}`} d={`M${a} ${b} L${c} ${d}`} strokeWidth={w} />)}</g><ellipse cx="51" cy="64" rx="15" ry="15" fill={fill} /></g>;
+// A small yellow hand with a blue sleeve, reaching in from the right, its fingertips at x and y.
+const pp1uiHand = (x, y, k, flip = false) => <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`} stroke={k} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round"><path d="M22 -9 L40 -9 L40 9 L22 9 Z" fill={OE3_SLEEVE} /><path d="M24 -7 L8 -7 Q0 -7 0 -2 Q0 1 4 1 L2 1 Q-1 4 3 6 L24 7 Z" fill={OE3_HAND_YELLOW} /></g>;
+// A crayon at a slant, its tip down on the left, as thick as half says.
+const pp1uiCrayon = (P, e, half) => <g transform="rotate(45 50 50)" stroke={e} strokeWidth="2.8" strokeLinejoin="round"><path d={`M${50 - half * 0.7} 82 L${50 - half * 0.32} 104 L${50 + half * 0.32} 104 L${50 + half * 0.7} 82 Z`} fill={P.c} /><rect x={50 - half} y="-2" width={half * 2} height="84" rx="2" fill={P.c} /><rect x={50 - half} y="16" width={half * 2} height="48" fill={P.lite} /><path d={`M${50 - half} 24 L${50 + half} 24 M${50 - half} 56 L${50 + half} 56`} stroke={P.deep} strokeWidth="2.6" /></g>;
+// A long scarf lying in soft folds, fringe at both ends, from x0 to x1 at y, in its three colors.
+const pp1uiScarf = (x0, x1, y, h, col, k) => { const w = x1 - x0; const wave = (dy) => `M${x0} ${y + dy} Q${x0 + w * 0.17} ${y + dy - 8} ${x0 + w / 3} ${y + dy} T${x0 + (2 * w) / 3} ${y + dy} T${x1} ${y + dy}`; const n = 4;
+  return <g data-pp1="scarf" strokeLinejoin="round" strokeLinecap="round"><path d={Array.from({ length: n }, (_, i) => { const yy = y + 3 + (i * (h - 6)) / (n - 1); return `M${x0} ${yy} L${x0 - 6} ${yy + 1} M${x1} ${yy} L${x1 + 6} ${yy + 1}`; }).join(' ')} stroke={k} strokeWidth="4" fill="none" /><path d={`${wave(0)} L${x1} ${y + h} Q${x1 - w * 0.17} ${y + h - 8} ${x1 - w / 3} ${y + h} T${x1 - (2 * w) / 3} ${y + h} T${x0} ${y + h} Z`} fill={col[0]} stroke={k} strokeWidth="2.6" /><path d={wave(h * 0.33)} fill="none" stroke={col[1]} strokeWidth="2.8" /><path d={wave(h * 0.66)} fill="none" stroke={col[2]} strokeWidth="3.4" /></g>; };
+// A wooden block with its top and its side, its front's lower left corner at x and y and s wide.
+const pp1uiBlock = (x, y, s, k, key, w = 2.6) => { const d = s * 0.3; return <g key={key} data-pp1="block" stroke={k} strokeWidth={w} strokeLinejoin="round"><path d={`M${x} ${y - s} L${x + d} ${y - s - d} L${x + s + d} ${y - s - d} L${x + s} ${y - s} Z`} fill={PP1UI.woodTop} /><path d={`M${x + s} ${y} L${x + s + d} ${y - d} L${x + s + d} ${y - s - d} L${x + s} ${y - s} Z`} fill={PP1UI.woodSide} /><rect x={x} y={y - s} width={s} height={s} fill={PP1UI.wood} /></g>; };
+// The four cardboard shapes, each the same size wherever it lies: a wide piece with slanted ends, a square, a triangle and a circle.
+const pp1uiShapes = (k, boat) => <g stroke={k} strokeWidth="2.6" strokeLinejoin="round" fill={PP1UI.card}>{boat
+  ? <g data-pp1="boat"><path d="M10 68 L90 68 L76 86 L24 86 Z" /><path d="M46 66 L46 14 L18 40 Z" /><rect x="52" y="40" width="26" height="26" /><circle cx="83" cy="22" r="8" /></g>
+  : <g data-pp1="house"><path d="M24 68 L76 68 L90 86 L10 86 Z" /><rect x="37" y="42" width="26" height="26" /><path d="M24 40 L76 40 L50 12 Z" /><circle cx="83" cy="22" r="8" /></g>}</g>;
+// One picture in its own cell, its color n where it has one.
+const pp1uiDraw = (t, n, e) => { const P = PP1UI_PAINTS[n] || PP1UI_PAINTS[0]; const U = PP1UI; const k = OH1_INK; const g = { stroke: e, strokeWidth: 2.8, strokeLinejoin: 'round', strokeLinecap: 'round' }; const round = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+  // The three materials.
+  if (t === 'paint') return <g {...g}><path d="M10 44 L20 86 Q50 96 80 86 L90 44 Z" fill={U.bowl} /><ellipse cx="50" cy="42" rx="42" ry="15" fill={U.bowl} /><ellipse cx="50" cy="44" rx="34" ry="10" fill={P.c} strokeWidth="2" /><path d="M66 52 Q74 50 76 50 L76 66 Q76 72 72 72 Q68 72 68 66 Z" fill={P.c} strokeWidth="1.8" /><path d="M28 42 Q38 37 50 38" {...round} stroke={P.lite} strokeWidth="4" /></g>;
+  if (t === 'clay') return <g {...g}><path d="M10 74 Q6 50 28 44 Q36 24 58 32 Q80 30 82 52 Q98 64 88 82 Q50 94 14 84 Z" fill={P.c} /><path d="M28 56 Q36 42 52 44" {...round} stroke={P.lite} strokeWidth="6" /><path d="M62 74 Q74 74 78 64" {...round} stroke={P.deep} strokeWidth="3" /></g>;
+  if (t === 'crayon' || t === 'bigcrayon') return pp1uiCrayon(P, e, t === 'crayon' ? 12 : 17);
+  // What each of the three made.
+  if (t === 'stripe') return <g>{pp1uiSheet(e)}<path data-pp1="stripe" d="M14 36 Q34 28 56 34 T86 32 L82 40 L87 46 L82 52 L87 58 L82 64 Q60 70 40 63 T14 66 Z" fill={P.c} stroke={P.deep} strokeWidth="2" strokeLinejoin="round" /><path d="M20 44 Q40 38 74 44 M20 54 Q44 48 74 54" {...round} stroke={P.lite} strokeWidth="3" /></g>;
+  if (t === 'drips') return <g>{pp1uiSheet(e)}<path data-pp1="drips" d="M14 18 L86 18 L86 34 L80 34 L80 52 Q76 60 72 52 L72 34 L58 34 L58 74 Q54 83 50 74 L50 34 L36 34 L36 60 Q32 68 28 60 L28 34 L14 34 Z" fill={P.c} stroke={P.deep} strokeWidth="2" strokeLinejoin="round" /></g>;
+  if (t === 'worm') { const d = 'M10 72 Q14 40 32 46 Q46 52 42 72 Q42 88 58 82 Q72 74 68 54 Q68 34 88 38'; return <g><path d={d} {...round} stroke={e} strokeWidth="19" /><path d={d} {...round} stroke={P.c} strokeWidth="13.5" /><path d="M13 66 Q18 44 32 49 M72 56 Q70 40 86 37" {...round} stroke={P.lite} strokeWidth="3.6" /></g>; }
+  if (t === 'smooth' || t === 'hand') return <g><rect x="6" y="10" width="88" height="82" rx="18" fill={P.c} {...g} /><path d="M18 24 Q24 17 36 17" {...round} stroke={P.lite} strokeWidth="5" />{t === 'hand' ? <g data-pp1="hand" transform="translate(0 0)">{pp1uiPalm(P.deep, k)}</g> : null}</g>;
+  if (t === 'line') return <g>{pp1uiSheet(e)}<path data-pp1="line" d="M26 62 Q40 40 52 52 T76 40" {...round} stroke={P.c} strokeWidth="6.5" /><path d="M28 60 Q41 42 52 53 T74 42" {...round} stroke={P.deep} strokeWidth="1.6" strokeDasharray="1.5 5" /></g>;
+  if (t === 'rub' || t === 'plain') return <g>{pp1uiSheet(e)}<g data-pp1={t}><path d="M14 22 L84 16 L87 82 L17 86 Z" fill={P.lite} opacity="0.55" /><path d={Array.from({ length: 10 }, (_, i) => `M${15 + i * 0.3} ${25 + i * 6.4} L${84 + i * 0.2} ${19 + i * 6.7}`).join(' ')} {...round} stroke={P.c} strokeWidth="2.4" opacity="0.8" />{t === 'rub' ? <g {...round} stroke={P.deep}><path d="M50 78 C24 68 26 40 50 22 C74 40 76 68 50 78 Z" strokeWidth="4.4" /><path d="M50 86 L50 30 M50 66 L36 56 M50 66 L64 56 M50 52 L38 43 M50 52 L62 43" strokeWidth="4" /></g> : null}</g></g>;
+  // Clay poked, rolled and pressed flat, and the painted sun.
+  if (t === 'hole') return <g {...g}><path d="M10 74 Q6 50 28 44 Q36 24 58 32 Q80 30 82 52 Q98 64 88 82 Q50 94 14 84 Z" fill={P.c} /><ellipse data-pp1="hole" cx="52" cy="58" rx="13" ry="10" fill={P.deep} stroke={k} /><path d="M24 58 Q28 48 36 46" {...round} stroke={P.lite} strokeWidth="5" /></g>;
+  if (t === 'ball') return <g {...g}><circle data-pp1="ball" cx="50" cy="52" r="38" fill={P.c} /><path d="M26 42 Q32 27 46 24" {...round} stroke={P.lite} strokeWidth="6" /></g>;
+  if (t === 'flat') return <g {...g}><path data-pp1="flat" d="M4 74 Q4 66 50 66 Q96 66 96 74 L96 82 Q96 91 50 91 Q4 91 4 82 Z" fill={P.c} /><path d="M14 74 Q50 68 86 74" {...round} stroke={P.lite} strokeWidth="4" /></g>;
+  if (t === 'sun' || t === 'smear') return <g>{pp1uiSheet(e)}<g data-pp1={t}>{Array.from({ length: 8 }, (_, i) => { const a = (Math.PI * i) / 4; return <path key={i} d={`M${(44 + 22 * Math.cos(a)).toFixed(1)} ${(48 + 22 * Math.sin(a)).toFixed(1)} L${(44 + 31 * Math.cos(a)).toFixed(1)} ${(48 + 31 * Math.sin(a)).toFixed(1)}`} stroke={U.sunDeep} strokeWidth="5" strokeLinecap="round" />; })}<circle cx="44" cy="48" r="16" fill={U.sun} stroke={U.sunDeep} strokeWidth="3" />
+    {t === 'smear' ? <g><path d="M46 34 Q70 30 92 42 L92 72 Q70 60 46 62 Z" fill={U.sun} stroke={U.sunDeep} strokeWidth="2.4" strokeLinejoin="round" /><path d="M48 42 Q70 40 90 50 M48 49 Q70 48 90 58 M48 56 Q70 55 90 66" {...round} stroke={U.sunDeep} strokeWidth="2.6" /></g> : null}</g></g>;
+  // The other materials. The torn paper is three pieces in three colors, since it makes an orange cat, a green hill and a blue cloud.
+  if (t === 'leaf') return pp1uiLeaf(e);
+  if (t === 'fish') return pp1uiFish(e);
+  if (t === 'star') return pp1uiStar(e);
+  if (t === 'torn') return <g>{pp1uiTorn([[8, 14], [52, 8], [58, 46], [14, 54]], U.tornCat, e, 'a')}{pp1uiTorn([[50, 40], [92, 34], [94, 74], [56, 78]], U.torn, e, 'b')}{pp1uiTorn([[10, 60], [46, 62], [44, 92], [12, 90]], U.tornSky, e, 'c')}</g>;
+  if (t === 'scarf') return pp1uiScarf(12, 88, 30, 42, [U.scarf, U.scarfDeep, U.scarfLite], e);
+  if (t === 'card') return <g {...g}><path d="M10 34 L56 28 L62 74 L16 80 Z" fill={U.card} /><path d="M16 80 L62 74 L63 81 L17 87 Z" fill={U.cardIn} strokeWidth="2" /><path d="M52 90 L94 84 L68 46 Z" fill={U.cardIn} /></g>;
+  if (t === 'block') return pp1uiBlock(12, 90, 58, e, 'b', 3);
+  // Glued, and laid down with no glue: the glue bottle with a line of glue going under the leaf, and a hand setting the leaf down.
+  if (t === 'gluing' || t === 'laying') return <g>{pp1uiSheet(e)}{t === 'gluing' ? <path data-pp1="glue" d="M12 60 Q18 51 24 60 T36 60 T48 60 T60 62" {...round} stroke={U.waterDeep} strokeWidth="7" /> : null}{t === 'gluing' ? <path d="M12 60 Q18 51 24 60 T36 60 T48 60 T60 62" {...round} stroke={U.glue} strokeWidth="3.4" /> : null}<g transform="translate(10 14) scale(0.6)">{pp1uiLeaf(k, 4.4)}</g>
+    {t === 'gluing' ? <g transform="translate(61 63) rotate(38)" stroke={k} strokeWidth="2.4" strokeLinejoin="round"><path d="M-3 0 L3 0 L7 -13 L-7 -13 Z" fill={U.scarf} /><path d="M-11 -13 L11 -13 L11 -46 Q11 -50 7 -50 L-7 -50 Q-11 -50 -11 -46 Z" fill={U.glue} /><rect x="-11" y="-38" width="22" height="15" fill={U.water} /></g> : pp1uiHand(54, 46, k)}</g>;
+  // A picture held up by its two sides, with the thing still on it, or slid down under it.
+  { const m = /^(fish|leaf|star)(on|off)$/.exec(t); if (m) { const it = m[1] === 'fish' ? pp1uiFish : m[1] === 'leaf' ? pp1uiLeaf : pp1uiStar; const on = m[2] === 'on';
+    return <g><rect x="22" y="4" width="56" height="58" rx="2" fill={U.sheet} stroke={e} strokeWidth="2.8" /><g transform="translate(22 33) scale(0.62)">{pp1uiHand(8, 0, e, true)}</g><g transform="translate(78 33) scale(0.62)">{pp1uiHand(-8, 0, e)}</g>{on ? <g data-pp1="on" transform="translate(30 13) scale(0.4)">{it(k, 5)}</g> : <g data-pp1="off" transform="translate(34 65) rotate(8) scale(0.32)">{it(e, 6)}</g>}</g>; } }
+  if (t === 'shapehouse' || t === 'shapeboat') return pp1uiShapes(e, t === 'shapeboat');
+  // Three tools, and the line each one makes.
+  if (t === 'pencil') return <g transform="rotate(45 50 50)" stroke={e} strokeWidth="2.6" strokeLinejoin="round"><path d="M43 78 L50 106 L57 78 Z" fill={U.woodTop} /><path d="M47.8 96 L50 106 L52.2 96 Z" fill={P.deep} strokeWidth="1.4" /><rect x="43" y="-2" width="14" height="80" fill={P.c} /><path d="M50 2 L50 74" stroke={P.lite} strokeWidth="3" /></g>;
+  if (t === 'bigbrush') return <g transform="rotate(38 50 50)" stroke={e} strokeWidth="2.8" strokeLinejoin="round"><path d="M44 -4 Q50 -9 56 -4 L55 50 L45 50 Z" fill={U.woodSide} /><rect x="26" y="50" width="48" height="16" fill={U.silver} /><path d="M27 66 L73 66 L75 92 L67 98 L60 93 L52 99 L44 93 L36 98 L25 92 Z" fill={P.c} /><path d="M38 70 L38 88 M50 70 L50 90 M62 70 L62 88" stroke={P.deep} strokeWidth="2.2" /></g>;
+  if (t === 'thin' || t === 'thick') return <g>{pp1uiSheet(e)}<path data-pp1={t} d="M18 58 Q34 36 50 50 T82 42" {...round} stroke={P.deep} strokeWidth={t === 'thin' ? 2.8 : 12} /></g>;
+  if (t === 'wide') return <g>{pp1uiSheet(e)}<path data-pp1="wide" d="M12 34 Q34 24 56 32 T88 30 L88 68 Q66 76 44 67 T12 70 Z" fill={P.c} stroke={P.deep} strokeWidth="2" strokeLinejoin="round" /><path d="M18 44 Q44 36 82 42 M18 57 Q44 50 82 56" {...round} stroke={P.lite} strokeWidth="2.6" /></g>;
+  // Three pictures made of many things, half as wide again as they are tall, each thing known by what shows on it.
+  if (t === 'hillpic') return <g>{pp1uiSheet(e, 150)}<g data-pp1="sun"><path d="M108 18 Q124 12 134 24 Q142 38 130 46 Q114 52 104 40 Q98 26 108 18 Z" fill={U.sun} stroke={U.sunDeep} strokeWidth="2.4" /><path d="M108 26 Q120 18 134 28 M105 34 Q120 26 137 36 M111 42 Q122 34 132 43" {...round} stroke={U.sunDeep} strokeWidth="2.2" /></g>{pp1uiTorn([[10, 88], [10, 66], [44, 48], [92, 60], [140, 78], [140, 88]], U.torn, k, 'hill')}<g transform="translate(26 12) scale(0.5)">{pp1uiLeaf(k, 5)}</g></g>;
+  if (t === 'seapic') return <g>{pp1uiSheet(e, 150)}{pp1uiTorn([[92, 18], [118, 12], [138, 22], [132, 40], [98, 40]], U.tornSky, k, 'cloud')}<g data-pp1="boat" stroke={k} strokeWidth="2.6" strokeLinejoin="round"><path d="M52 50 L52 14 L82 48 Z" fill={U.cardIn} /><path d="M30 52 L104 52 L92 70 L42 70 Z" fill={U.card} /></g>{pp1uiScarf(16, 134, 68, 20, [U.water, U.waterDeep, U.waterLite], k)}</g>;
+  if (t === 'townpic') return <g>{pp1uiSheet(e, 150)}{pp1uiBlock(24, 66, 25, k, 'a', 2.2)}{pp1uiBlock(49, 66, 25, k, 'b', 2.2)}{pp1uiBlock(37, 41, 25, k, 'c', 2.2)}<g transform="translate(92 16) scale(0.5)">{pp1uiLeaf(k, 5)}</g>{pp1uiScarf(16, 134, 71, 17, [U.scarf, U.scarfDeep, U.scarfLite], k)}</g>;
+  // A bird of three leaves, and a cat of torn paper. The bird stands on two stems: one big leaf is its body, tip out for a tail, one leaf is
+  // its wing, and a little leaf is its head, tip out for a beak, with an eye on it.
+  if (t === 'leafbird') { const at = (x, y, turn, k2, sw) => <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${k2}) translate(-50 -43)`}>{pp1uiLeaf(e, sw)}</g>;
+    return <g><path d="M42 78 L40 94 M54 77 L54 94" {...round} stroke={e} strokeWidth="6.4" /><path d="M42 78 L40 93 M54 77 L54 93" {...round} stroke={U.leafDeep} strokeWidth="2.6" />{at(78, 36, 96, 0.44, 6)}{at(42, 60, -74, 0.8, 3.8)}{at(35, 34, -24, 0.56, 5)}<circle data-pp1="eye" cx="75" cy="32" r="4.2" fill={k} /></g>; }
+  if (t === 'torncat') return <g>{pp1uiTorn([[14, 40], [18, 6], [46, 28]], U.tornCat, e, 'l')}{pp1uiTorn([[86, 40], [82, 6], [54, 28]], U.tornCat, e, 'r')}{pp1uiTorn([[12, 34], [50, 24], [88, 34], [90, 70], [66, 92], [34, 92], [10, 70]], U.tornCat, e, 'h')}<g fill={k}><circle cx="36" cy="54" r="4.6" /><circle cx="64" cy="54" r="4.6" /><path d="M45 65 L55 65 L50 72 Z" /></g><path d="M50 72 Q50 80 42 79 M50 72 Q50 80 58 79" {...round} stroke={k} strokeWidth="2.6" /></g>;
+  return null; };
+// One picture (making:clay on a tile, making:row.paint.clay.crayon on a line), at size pixels wide.
+function PP1Making({ show = '', size = 96, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK;
+  const sc = pp1Of(`making:${show}`) ? pp1Scene(show) : null; if (!sc) return null;
+  return (
+    <svg viewBox={`-3 -3 ${sc.w + 6} ${sc.h + 6}`} width={size} height={Math.round((size * (sc.h + 6)) / (sc.w + 6))} role="img" aria-label={describeChoice(`making:${show}`)} data-making={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {sc.pieces.map((p, i) => <g key={i} data-making-thing={p.what} transform={`translate(${p.x} 0)`}>{pp1uiDraw(p.what, p.color, e)}</g>)}
+    </svg>
+  );
+}
+// Hands and health (pass PP, engineer PC4: Clean and healthy, Strong little hands and Healthy every day), drawn by the app from pp10Scene in
+// logic.mjs. In plain terms: a hand that squeezes, pinches, twists or pulls, and what each move leaves in play dough; four jobs with a hand
+// that works, a hand that holds or both, and how each thing ends up; a toothbrush, soap and a tissue; four sneezes; the steps of washing and
+// brushing; hands under a pretend magic glass that shows germs; and the times and moments that tell a child what to do. Each picture
+// stands on its own light card, the same in both themes, so all the tiles of a question share one ground and every edge on it is dark ink. The
+// hands are yellow with a blue sleeve and the faces yellow, no child's skin. The scissors have round tips.
+const PP10UI = { card: '#FBFAF4', glass: '#D9EEF7', lid: '#EE8A2F', lidDeep: '#A85A14', teal: '#37A394', tealDeep: '#1F6B60', cream: '#F7E6C4', sheet: '#FFFFFF', line: '#4A7FC1', dough: '#9B7BD0', doughLite: '#C3AEE6', doughDeep: '#5E4192', wood: '#E0B070', woodDeep: '#8A5A2E', red: '#D9574A', redDeep: '#96342A', blue: '#6FA8DC', water: '#8CC4EC', waterDeep: '#2B6CA3', silver: '#C9D1D8', silverDeep: '#6B7680', mouth: '#8C2F39', germ: '#5DAE55', germ2: '#B05CC0', pink: '#F2A3B8', night: '#2C3E70', sun: '#F4C430', sky: '#BFE3F7', lav: '#B9A5E2' };
+const PP10UI_INK = { stroke: OH1_INK, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' };
+const PP10UI_LINE = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+// A hand, its middle at x and y, turned by rot degrees and s times its size, its sleeve to the right before it is turned: grip closes four
+// fingers over a thing, flat lies on a thing with its thumb out, and pinch brings a thumb and one finger together, gap apart.
+const pp10uiHand = (pose, x, y, rot = 0, s = 0.8, { gap = 0, flip = 1 } = {}) => { const Y = OE3_HAND_YELLOW;
+  return <g data-pp10="hand" transform={`translate(${x} ${y}) rotate(${rot}) scale(${s} ${s * flip})`} {...PP10UI_INK} strokeWidth={2.4 / s}>
+    {pose === 'pinch'
+      ? <g><path d="M32 -10 L46 -10 L46 12 L32 12 Z" fill={OE3_SLEEVE} /><path d="M14 -13 Q36 -17 36 -7 L36 10 Q34 17 16 13 Q22 0 14 -13 Z" fill={Y} /><path d={`M22 -13 Q8 -23 ${-1} ${-9 - gap / 2} Q-4 ${-3 - gap / 2} 1 ${-1 - gap / 2} Q5 ${-1 - gap / 2} 7 ${-6 - gap / 2} Q12 -10 20 -4 Z`} fill={Y} /><path d={`M22 14 Q8 20 -1 ${8 + gap / 2} Q-4 ${3 + gap / 2} 1 ${1 + gap / 2} Q5 ${1 + gap / 2} 8 ${5 + gap / 2} Q13 8 20 4 Z`} fill={Y} /><path d="M26 -6 Q31 -1 27 5" fill="none" /></g>
+      : <g><path d="M26 -11 L36 -11 L36 11 L26 11 Z" fill={OE3_SLEEVE} />{pose === 'flat' ? <path d="M18 -11 Q10 -25 2 -24 Q-4 -21 2 -14 L10 -8 Z" fill={Y} /> : null}<path d="M4 -14 Q28 -17 29 -9 L29 9 Q28 17 4 14 Z" fill={Y} />{[-14, -7, 0, 7].map((v, i) => <rect key={v} x={pose === 'flat' ? [-18, -22, -21, -15][i] : -12} y={v} width={pose === 'flat' ? [28, 32, 31, 25][i] : 22} height="7" rx="3.5" fill={Y} />)}</g>}
+  </g>; };
+// An arrow along a path, its head at x and y, pointing the way of deg.
+const pp10uiArrow = (d, x, y, deg) => <g data-pp10="arrow" stroke={PP10UI.redDeep} strokeWidth="4.4" {...PP10UI_LINE}><path d={d} /><path d="M-8 -6 L0 0 L-8 6" transform={`translate(${x} ${y}) rotate(${deg})`} /></g>;
+// The jar, with its lid on or open, and the lid by itself.
+const pp10uiLid = (x, y, w = 48) => <g {...PP10UI_INK}><rect x={x} y={y} width={w} height="13" rx="3" fill={PP10UI.lid} /><path d={[0.25, 0.5, 0.75].map((f) => `M${x + w * f} ${y + 3} L${x + w * f} ${y + 10}`).join(' ')} stroke={PP10UI.lidDeep} strokeWidth="2" /></g>;
+const pp10uiJar = (lid = true) => <g {...PP10UI_INK}><path d="M30 50 Q22 54 22 62 L22 86 Q22 92 30 92 L70 92 Q78 92 78 86 L78 62 Q78 54 70 50 Z" fill={PP10UI.glass} />{lid ? pp10uiLid(26, 38) : <ellipse cx="50" cy="49" rx="21" ry="6" fill="#FFFFFF" />}<path d="M31 64 L31 82" stroke="#FFFFFF" strokeWidth="4.4" /></g>;
+// The coat: open, with its zipper halfway or all the way up.
+const pp10uiCoat = (up = 0) => <g {...PP10UI_INK}><path d="M35 16 L65 16 L86 34 L78 52 L70 47 L70 90 L30 90 L30 47 L22 52 L14 34 Z" fill={PP10UI.teal} />{up < 1 ? <path d={up ? 'M41 16 L59 16 L50 48 Z' : 'M40 16 L60 16 L56 90 L44 90 Z'} fill={PP10UI.cream} /> : null}{up ? <g><path d={`M50 ${up < 1 ? 50 : 20} L50 90`} stroke={PP10UI.tealDeep} strokeWidth="5" strokeDasharray="3 3.4" strokeLinecap="butt" /><circle cx="50" cy={up < 1 ? 50 : 21} r="3.6" fill={PP10UI.sun} /></g> : null}</g>;
+// Paper with a circle to cut, and child scissors, their round tips at the left.
+const pp10uiSheet = (w = 72) => <g><path d={`M10 14 L${10 + w} 14 L${10 + w} 88 L10 88 Z`} fill={PP10UI.sheet} {...PP10UI_INK} /><circle cx={10 + w / 2} cy="51" r="23" {...PP10UI_LINE} stroke={PP10UI.line} strokeWidth="3" strokeDasharray="6 5" /></g>;
+const pp10uiScissors = (x, y) => <g transform={`translate(${x} ${y})`} {...PP10UI_INK} strokeWidth="2.2"><path d="M4 -2 L-26 -11 Q-32 -11 -31 -6 L2 5 Z" fill={PP10UI.silver} /><path d="M4 2 L-26 11 Q-32 11 -31 6 L2 -5 Z" fill={PP10UI.silver} /><circle cx="0" cy="0" r="2.4" fill={PP10UI.silverDeep} /><g fill="none" stroke={PP10UI.redDeep} strokeWidth="5"><circle cx="13" cy="-8" r="7" /><circle cx="13" cy="8" r="7" /></g></g>;
+// The bowl with batter and a spoon.
+const pp10uiBowl = (spoon = true) => <g {...PP10UI_INK}><path d="M14 56 L86 56 Q84 90 50 92 Q16 90 14 56 Z" fill={PP10UI.blue} /><ellipse cx="50" cy="56" rx="36" ry="9" fill={PP10UI.cream} />{spoon ? <path d="M46 57 L66 20" stroke={OH1_INK} strokeWidth="8.4" /> : null}{spoon ? <path d="M46 57 L66 20" stroke={PP10UI.wood} strokeWidth="4.2" /> : null}</g>;
+// A lump of play dough.
+const pp10uiDough = <g><path d="M12 74 Q8 52 28 46 Q38 28 58 35 Q80 33 82 54 Q96 66 86 82 Q50 92 16 84 Z" fill={PP10UI.dough} {...PP10UI_INK} /><path d="M29 57 Q37 46 50 46" {...PP10UI_LINE} stroke={PP10UI.doughLite} strokeWidth="5" /></g>;
+// A face, eyes shut for a sneeze, in a blue shirt; and drops in the air.
+const pp10uiHead = (x = 44, y = 38) => <g {...PP10UI_INK}><path d={`M${x - 28} 95 Q${x - 26} 66 ${x} 66 Q${x + 26} 66 ${x + 28} 95 Z`} fill={OE3_SLEEVE} /><circle cx={x} cy={y} r="24" fill={OE3_HAND_YELLOW} /><path d={`M${x - 24} ${y - 1} Q${x - 27} ${y - 28} ${x} ${y - 28} Q${x + 27} ${y - 28} ${x + 24} ${y - 1} Q${x + 17} ${y - 15} ${x + 4} ${y - 17} Q${x - 12} ${y - 14} ${x - 24} ${y - 1} Z`} fill="#2B2422" /><path d={`M${x - 15} ${y - 6} Q${x - 10} ${y - 1} ${x - 5} ${y - 6} M${x + 5} ${y - 6} Q${x + 10} ${y - 1} ${x + 15} ${y - 6}`} fill="none" strokeWidth="3" /></g>;
+const pp10uiDrops = (pts, r = 3) => <g fill={PP10UI.water} stroke={PP10UI.waterDeep} strokeWidth="1.8">{pts.map(([x, y]) => <circle key={`${x}.${y}`} cx={x} cy={y} r={r} />)}</g>;
+// A big toothbrush, lying down, its bristles up at the left.
+const pp10uiBrush = (x, y, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`} {...PP10UI_INK}><rect x="4" y="-14" width="26" height="14" rx="2" fill="#FFFFFF" /><path d="M10 -13 L10 -1 M17 -13 L17 -1 M24 -13 L24 -1" stroke={PP10UI.waterDeep} strokeWidth="2" /><path d="M2 0 L34 0 Q44 -4 54 0 L78 0 Q84 0 84 5 Q84 10 78 10 L2 10 Q-2 5 2 0 Z" fill={PP10UI.red} /></g>;
+// Teeth in a big smile, with food on them or clean.
+const pp10uiTeeth = (food) => <g><path d="M8 38 Q50 22 92 38 Q88 84 50 86 Q12 84 8 38 Z" fill={PP10UI.mouth} {...PP10UI_INK} /><g fill="#FFFFFF" stroke={OH1_INK} strokeWidth="1.8">{[0, 1, 2, 3, 4].map((i) => <rect key={`u${i}`} x={17 + i * 13.4} y={[36, 33, 32, 33, 36][i]} width="12.6" height="17" rx="3" />)}{[0, 1, 2, 3].map((i) => <rect key={`l${i}`} x={24 + i * 13.2} y={[62, 65, 65, 62][i]} width="12.4" height="14" rx="3" />)}</g>
+  {food ? <g data-pp10="food" stroke={OH1_INK} strokeWidth="1.4">{[[25, 46, '#4F9A48'], [40, 39, '#B5642A'], [55, 46, '#4F9A48'], [71, 41, '#B5642A'], [34, 70, '#B5642A'], [58, 72, '#4F9A48']].map(([x, y, c]) => <ellipse key={`${x}`} cx={x} cy={y} rx="4.4" ry="3.6" fill={c} />)}</g> : <path data-pp10="clean" d="M84 10 L87 18 L95 21 L87 24 L84 32 L81 24 L73 21 L81 18 Z" fill={PP10UI.sun} {...PP10UI_INK} strokeWidth="1.8" />}</g>;
+// Two hands with the pretend magic glass over them: germs in it, or none.
+const pp10uiGlass = (germs) => <g>{pp10uiHand('flat', 26, 48, 90, 0.9)}{pp10uiHand('flat', 74, 48, 90, 0.9, { flip: -1 })}<path d="M64 68 L80 90" stroke={OH1_INK} strokeWidth="10" strokeLinecap="round" /><path d="M64 68 L80 90" stroke={PP10UI.woodDeep} strokeWidth="5" strokeLinecap="round" /><circle cx="50" cy="48" r="25" fill="#FFF3C4" stroke={OH1_INK} strokeWidth="4" />
+  {germs ? <g data-pp10="germs" stroke={OH1_INK} strokeWidth="1.6">{[[41, 38, PP10UI.germ], [59, 40, PP10UI.germ2], [43, 57, PP10UI.germ2], [60, 58, PP10UI.germ]].map(([x, y, c]) => <g key={`${x}.${y}`}><path d={[0, 60, 120, 180, 240, 300].map((a) => `M${x} ${y} L${(x + 8.6 * Math.cos((a * Math.PI) / 180)).toFixed(1)} ${(y + 8.6 * Math.sin((a * Math.PI) / 180)).toFixed(1)}`).join(' ')} strokeWidth="2.2" /><circle cx={x} cy={y} r="5.6" fill={c} /></g>)}</g> : <path data-pp10="none" d="M38 50 L47 59 L63 38" {...PP10UI_LINE} stroke="#2F6E39" strokeWidth="6" />}</g>;
+// A window with the sun or the moon in it.
+const pp10uiWindow = (night, x = 14, y = 12, s = 72) => <g {...PP10UI_INK}><rect x={x} y={y} width={s} height={s} rx="3" fill={night ? PP10UI.night : PP10UI.sky} />{night
+  ? <g><path d={`M${x + s * 0.62} ${y + s * 0.16} A${s * 0.24} ${s * 0.24} 0 1 0 ${x + s * 0.8} ${y + s * 0.56} A${s * 0.2} ${s * 0.2} 0 0 1 ${x + s * 0.62} ${y + s * 0.16} Z`} fill="#FBF3CF" stroke="none" />{[[0.2, 0.2], [0.18, 0.72], [0.82, 0.8]].map(([a, b]) => <circle key={`${a}.${b}`} cx={x + s * a} cy={y + s * b} r={s * 0.035} fill="#FFFFFF" stroke="none" />)}</g>
+  : <g><path d={[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const c = Math.cos((a * Math.PI) / 180); const n = Math.sin((a * Math.PI) / 180); return `M${(x + s / 2 + s * 0.27 * c).toFixed(1)} ${(y + s / 2 + s * 0.27 * n).toFixed(1)} L${(x + s / 2 + s * 0.37 * c).toFixed(1)} ${(y + s / 2 + s * 0.37 * n).toFixed(1)}`; }).join(' ')} stroke="#A8780C" strokeWidth="4" /><circle cx={x + s / 2} cy={y + s / 2} r={s * 0.2} fill={PP10UI.sun} stroke="#A8780C" strokeWidth="2.4" /></g>}
+  <rect x={x} y={y} width={s} height={s} rx="3" fill="none" strokeWidth="4" stroke={PP10UI.woodDeep} /></g>;
+// A crumpled tissue.
+const pp10uiTissue = (x, y, s = 1) => <path d="M-12 6 Q-16 -4 -7 -8 Q-4 -15 4 -10 Q14 -13 13 -3 Q18 5 8 9 Q0 14 -12 6 Z" transform={`translate(${x} ${y}) scale(${s})`} fill="#FFFFFF" {...PP10UI_INK} />;
+// The two jobs done with a hand on the working part and, in two, a hand that holds. held is false, or true for the second hand.
+const pp10uiWork = (job, held, arrow = false) => { const hold = (x, y) => (held ? <g data-pp10="holds">{pp10uiHand(job === 'paper' ? 'flat' : 'grip', x, y, 180, 0.8)}</g> : null);
+  if (job === 'jar') return <g>{pp10uiJar()}{pp10uiHand('grip', 50, 36, -90, 0.8)}{arrow ? pp10uiArrow('M20 50 Q50 68 78 51', 79, 50, -35) : null}{hold(31, 76)}</g>;
+  if (job === 'coat') return <g>{pp10uiCoat(0.5)}{pp10uiHand('pinch', 53, 50, 0, 0.8)}{arrow ? pp10uiArrow('M40 82 L40 58', 40, 57, -90) : null}</g>;
+  if (job === 'paper') return <g>{pp10uiSheet(56)}{pp10uiScissors(64, 51)}{pp10uiHand('grip', 80, 51, 0, 0.5)}{hold(30, 72)}</g>;
+  return <g>{pp10uiBowl()}{pp10uiHand('grip', 68, 27, -20, 0.75)}{hold(31, 74)}</g>; };
+// One picture inside its card.
+const pp10uiDraw = (t) => { const U = PP10UI; const k = PP10UI_INK; const ln = PP10UI_LINE;
+  // Things a job starts with, and the four moves with what each leaves in play dough.
+  if (t === 'jar') return pp10uiJar(); if (t === 'coat') return pp10uiCoat(0); if (t === 'sheet') return pp10uiSheet(80); if (t === 'dough') return pp10uiDough;
+  if (t === 'squeeze') return <g>{pp10uiDough}{pp10uiHand('grip', 54, 58, 0, 1.15)}</g>;
+  if (t === 'pinch') return <g><g {...k}><path d="M6 32 Q20 32 32 44 L62 42 L62 50 L32 54 Q22 46 6 44 Z" fill={U.wood} /><path d="M6 68 Q20 68 32 56 L62 58 L62 50 L32 46 Q22 54 6 56 Z" fill={U.wood} /><circle cx="33" cy="50" r="7" fill={U.silver} /></g>{pp10uiHand('pinch', 55, 50, 0, 0.92, { gap: 14 })}</g>;
+  if (t === 'twist' || t === 'lid') return pp10uiWork('jar', false, true); if (t === 'pull' || t === 'zip') return pp10uiWork('coat', false, true);
+  if (t === 'dent') return <g>{pp10uiDough}<g data-pp10="dents" stroke={U.doughDeep} strokeWidth="8" {...ln}><path d="M34 54 L36 70 M47 50 L48 70 M60 50 L60 70 M72 54 L71 69" /></g></g>;
+  if (t === 'beak') return <g {...k}><path data-pp10="beak" d="M64 40 L95 50 L64 62 Z" fill={U.dough} /><circle cx="42" cy="52" r="32" fill={U.dough} /><path d="M65 43 L64 60" stroke={U.dough} strokeWidth="6" /><path d="M22 42 Q28 30 40 28" {...ln} stroke={U.doughLite} strokeWidth="5" /></g>;
+  if (t === 'rope') return <g data-pp10="rope" transform="translate(6 6.6) scale(0.88)"><path d="M12 68 Q50 28 88 44" {...ln} stroke={OH1_INK} strokeWidth="29" /><path d="M12 68 Q50 28 88 44" {...ln} stroke={U.dough} strokeWidth="24" /><path d="M8 58 L22 74 M20 48 L34 65 M33 39 L46 57 M47 33 L58 52 M62 30 L70 50 M76 30 L82 53" {...ln} stroke={U.doughDeep} strokeWidth="3.6" /></g>;
+  if (t === 'long') return <g data-pp10="long"><path d="M6 50 Q8 32 24 36 Q34 46 50 47 Q66 46 76 36 Q92 32 94 50 Q92 68 76 64 Q66 54 50 53 Q34 54 24 64 Q8 68 6 50 Z" fill={U.dough} {...k} /><path d="M14 46 Q18 40 24 43" {...ln} stroke={U.doughLite} strokeWidth="4" /></g>;
+  // A hand that works, and a hand that holds.
+  if (t === 'snip') return pp10uiWork('paper', false); if (t === 'stir') return <g>{pp10uiWork('bowl', false)}{pp10uiArrow('M26 40 Q34 26 48 28', 27, 40, 125)}</g>;
+  if (t === 'holdjar') return <g>{pp10uiJar()}{pp10uiHand('grip', 31, 76, 180, 0.8)}</g>; if (t === 'holdcoat') return <g>{pp10uiCoat(0)}{pp10uiHand('pinch', 48, 86, 180, 0.8)}</g>;
+  if (t === 'holdpaper') return <g>{pp10uiSheet(80)}{pp10uiHand('flat', 30, 72, 180, 0.8)}{pp10uiArrow('M70 24 Q84 34 82 50', 82, 50, 95)}</g>; if (t === 'holdbowl') return <g>{pp10uiBowl(false)}{pp10uiHand('grip', 31, 74, 180, 0.8)}</g>;
+  // What each thing did, held or not.
+  if (t === 'spin') return <g data-pp10="spin"><g transform="rotate(12 50 66) translate(0 -8)">{pp10uiJar()}</g>{pp10uiArrow('M12 70 Q14 92 50 94 Q84 92 89 72', 89, 71, -78)}</g>;
+  if (t === 'off') return <g data-pp10="off"><g transform="translate(-14 -4)">{pp10uiJar(false)}</g><g transform="rotate(-62 80 72)">{pp10uiLid(58, 66, 44)}</g></g>;
+  if (t === 'smooth') return <g data-pp10="smooth" {...k}><path d="M8 10 L62 10 L62 62 L8 62 Z M35 16 A20 20 0 1 0 35.1 16 Z" fillRule="evenodd" fill={U.sheet} /><circle cx="66" cy="66" r="26" fill={U.sheet} strokeWidth="3.2" /></g>;
+  if (t === 'bent') return <g data-pp10="bent" {...k}><path d="M16 12 L88 12 L88 50 L16 50 Z" fill={U.sheet} /><path d="M16 50 L88 50 L70 90 L4 82 Z" fill="#DCE3E8" /><path d="M88 26 L74 34 L78 22 L60 38 L62 24 L46 40" {...ln} strokeWidth="3" /></g>;
+  if (t === 'zipped') return pp10uiCoat(1);
+  if (t === 'bunch') return <g data-pp10="bunch" {...k}><path d="M35 16 L65 16 L86 34 L78 52 L70 47 L72 60 Q80 66 70 72 Q62 78 56 70 Q50 80 44 70 Q36 78 30 72 Q20 66 28 60 L30 47 L22 52 L14 34 Z" fill={U.teal} /><path d="M41 16 L59 16 L50 46 Z" fill={U.cream} /><path d="M50 48 L50 66" stroke={U.tealDeep} strokeWidth="5" strokeDasharray="3 3.4" strokeLinecap="butt" /><circle cx="50" cy="48" r="3.6" fill={U.sun} /><path d="M32 58 Q42 52 46 60 M68 58 Q58 52 54 60 M34 66 Q40 62 45 67 M66 66 Q60 62 55 67" fill="none" stroke={U.tealDeep} /></g>;
+  if (t === 'stayed' || t === 'slid') { const off = t === 'slid'; return <g data-pp10={t}><path d="M4 88 L96 88" stroke={OH1_INK} strokeWidth="4" strokeLinecap="round" /><path d={off ? 'M6 85 L44 85' : 'M24 85 L76 85'} stroke={U.redDeep} strokeWidth="6" strokeLinecap="round" /><g transform={off ? 'translate(38 28) rotate(9 34 40) scale(0.62)' : 'translate(19 26) scale(0.62)'}>{pp10uiBowl()}</g>{off ? <path d="M8 58 L34 58 M14 68 L36 68 M8 78 L38 78" {...ln} stroke={U.waterDeep} strokeWidth="3.4" /> : null}</g>; }
+  // One hand on a job, or two; and two hands at rest on a table.
+  { const m = /^(jar|paper|bowl)(alone|held)$/.exec(t); if (m) return pp10uiWork(m[1], m[2] === 'held'); }
+  if (t === 'rest') return <g><rect x="6" y="20" width="88" height="66" rx="8" fill={U.wood} {...k} />{pp10uiHand('flat', 30, 54, 90, 0.9)}{pp10uiHand('flat', 70, 54, 90, 0.9, { flip: -1 })}</g>;
+  // Three things that keep us clean, and four sneezes.
+  if (t === 'brush') return <g transform="rotate(-24 50 50)">{pp10uiBrush(8, 52)}</g>;
+  if (t === 'soap') return <g {...k}><rect x="14" y="52" width="72" height="34" rx="14" fill={U.pink} /><path d="M28 62 Q50 57 72 62" {...ln} stroke="#FFFFFF" strokeWidth="4" />{[[28, 36, 11], [50, 26, 8], [68, 38, 12], [84, 20, 6]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill={U.glass} />)}</g>;
+  if (t === 'tissue') return <g {...k}><path d="M34 56 Q26 30 40 26 Q46 8 58 22 Q74 20 66 38 Q70 48 64 56 Z" fill="#FFFFFF" /><rect x="12" y="52" width="76" height="38" rx="3" fill={U.blue} /><ellipse cx="50" cy="55" rx="22" ry="5" fill={U.night} /><path d="M36 55 Q34 42 42 36 M62 55 Q64 44 58 38" fill="none" stroke={U.silverDeep} strokeWidth="2" /></g>;
+  if (t === 'air') return <g>{pp10uiHead(30, 40)}<ellipse cx="44" cy="51" rx="6" ry="7" fill={U.mouth} {...k} /><path d="M56 44 L68 38 M58 54 L72 54 M56 63 L68 70" {...ln} stroke={U.waterDeep} strokeWidth="3" />{pp10uiDrops([[76, 32], [80, 48], [78, 64], [90, 24], [92, 40], [90, 56], [90, 74], [66, 28], [70, 78]])}</g>;
+  if (t === 'palms') return <g>{pp10uiHead(50, 36)}{pp10uiHand('grip', 38, 56, 125, 0.72)}{pp10uiHand('grip', 62, 56, 55, 0.72)}{pp10uiDrops([[40, 48], [50, 45], [60, 48], [46, 58], [55, 59]], 3.4)}</g>;
+  if (t === 'elbow') return <g>{pp10uiHead(46, 36)}{pp10uiHand('grip', 88, 73, 207, 0.62)}<path d="M18 86 L45 55 L76 66" {...ln} stroke={OH1_INK} strokeWidth="25" /><path d="M18 86 L45 55 L76 66" {...ln} stroke={OE3_SLEEVE} strokeWidth="20" /><path d="M46 64 Q41 58 36 58 M50 63 Q50 56 47 51" fill="none" {...k} strokeWidth="2" />{pp10uiDrops([[38, 48], [49, 45], [58, 51]], 3.4)}</g>;
+  if (t === 'intissue') return <g>{pp10uiHead(50, 36)}<path d="M26 50 Q30 38 40 42 Q50 34 60 42 Q72 38 74 50 Q78 64 66 70 Q50 78 34 70 Q22 64 26 50 Z" fill="#FFFFFF" {...k} /><path d="M38 50 Q44 56 40 64 M60 50 Q56 57 61 64" fill="none" stroke={U.silverDeep} strokeWidth="2" />{pp10uiHand('pinch', 62, 66, 35, 0.6)}</g>;
+  // The steps, and what comes after them.
+  if (t === 'wash') return <g><path d="M12 22 L12 10 L46 10 Q58 10 58 22 L58 28 L44 28 L44 22 Z" fill={U.silver} {...k} /><path d="M46 29 L56 29 L58 92 L42 92 Z" fill={U.water} stroke={U.waterDeep} strokeWidth="1.8" />{pp10uiHand('flat', 38, 60, 172, 0.85)}{pp10uiHand('flat', 64, 62, 8, 0.85)}<g {...k} strokeWidth="1.8" fill="#FFFFFF">{[[30, 46, 6], [43, 42, 5], [58, 44, 7], [72, 46, 5], [36, 78, 5], [66, 80, 6]].map(([x, y, r]) => <circle key={`${x}`} cx={x} cy={y} r={r} />)}</g></g>;
+  if (t === 'brushing') return <g>{pp10uiTeeth(false)}<g transform="translate(24 52) rotate(6)">{pp10uiBrush(0, 0, 0.82)}</g>{pp10uiHand('grip', 80, 62, 6, 0.55)}</g>;
+  if (t === 'trash') return <g><path d="M24 50 L76 50 L70 93 L30 93 Z" fill={U.silver} {...k} /><path d="M38 58 L41 86 M50 58 L50 86 M62 58 L59 86" stroke={U.silverDeep} strokeWidth="3" strokeLinecap="round" /><rect x="18" y="44" width="64" height="8" rx="3" fill={U.silverDeep} {...k} />{pp10uiTissue(50, 36, 1)}{pp10uiHand('pinch', 50, 25, -90, 0.5)}</g>;
+  if (t === 'spit') return <g>{pp10uiHead(32, 32)}<circle cx="42" cy="42" r="5.4" fill={U.mouth} {...k} /><path d="M46 46 Q60 48 61 70" {...ln} stroke={U.waterDeep} strokeWidth="11" /><path d="M46 46 Q60 48 61 70" {...ln} stroke="#FFFFFF" strokeWidth="7" /><path d="M26 68 L94 68 Q92 94 60 95 Q28 94 26 68 Z" fill={U.glass} {...k} /><ellipse cx="60" cy="69" rx="26" ry="5" fill="#FFFFFF" {...k} strokeWidth="2" /></g>;
+  if (t === 'bed') return <g {...k}><path d="M8 26 L18 26 L18 90 L8 90 Z M84 48 L93 48 L93 90 L84 90 Z" fill={U.woodDeep} /><rect x="18" y="60" width="66" height="22" fill={U.cream} /><ellipse cx="33" cy="55" rx="14" ry="8" fill="#FFFFFF" /><path d="M44 52 Q66 44 84 54 L84 80 L44 80 Z" fill={U.line} /><path d="M52 56 L52 78 M66 54 L66 78" stroke="#FFFFFF" strokeWidth="3" /><path d="M66 12 A13 13 0 1 0 78 30 A11 11 0 0 1 66 12 Z" fill={U.sun} strokeWidth="2" /></g>;
+  if (t === 'play') return <g {...k}><circle cx="32" cy="66" r="22" fill={U.red} /><path d="M12 58 Q32 70 53 60" fill="none" stroke="#FFFFFF" strokeWidth="5" /><rect x="56" y="54" width="34" height="34" fill={U.sun} /><rect x="60" y="20" width="34" height="34" fill={U.germ} /></g>;
+  if (t === 'paste') return <g><g transform="translate(2 60) scale(1.12)">{pp10uiBrush(0, 0)}</g><ellipse data-pp10="paste" cx="21" cy="40" rx="7" ry="5" fill={U.water} {...k} /><circle data-pp10="pea" cx="54" cy="34" r="7" fill={U.germ} {...k} /></g>;
+  // Hands under the pretend magic glass, and teeth, before and after.
+  if (t === 'germhands' || t === 'cleanhands') return pp10uiGlass(t === 'germhands'); if (t === 'foodteeth' || t === 'cleanteeth') return pp10uiTeeth(t === 'foodteeth');
+  // Times and moments.
+  if (t === 'morning' || t === 'night') return pp10uiWindow(t === 'night');
+  if (t === 'toilet') return <g {...k}><rect x="28" y="10" width="44" height="32" rx="4" fill="#FFFFFF" /><path d="M36 20 L46 20" stroke={U.silverDeep} strokeWidth="5" /><path d="M20 52 L80 52 Q78 72 62 76 L64 92 L36 92 L38 76 Q22 72 20 52 Z" fill="#FFFFFF" /><ellipse cx="50" cy="52" rx="31" ry="9" fill={U.silver} /><ellipse cx="50" cy="52" rx="20" ry="5" fill={U.water} strokeWidth="2" /></g>;
+  if (t === 'snack') return <g {...k}><ellipse cx="50" cy="68" rx="44" ry="19" fill="#FFFFFF" /><ellipse cx="50" cy="66" rx="31" ry="11" fill={U.glass} strokeWidth="2" /><path d="M16 60 L46 28 L52 62 Z" fill={U.cream} stroke={U.woodDeep} strokeWidth="4" /><path d="M54 62 L58 28 L86 60 Z" fill={U.cream} stroke={U.woodDeep} strokeWidth="4" /><path d="M20 63 L50 65 M57 65 L83 63" stroke={U.germ} strokeWidth="5" /></g>;
+  if (t === 'dog') return <g transform="translate(6 5)"><IconPic name="dog~sit" size={88} /></g>;
+  if (t === 'pajamas') return <g {...k}><path d="M28 12 L42 12 Q50 20 58 12 L72 12 L92 32 L82 42 L72 34 L72 52 L28 52 L28 34 L18 42 L8 32 Z" fill={U.lav} /><path d="M30 57 L70 57 L74 94 L54 94 L50 70 L46 94 L26 94 Z" fill={U.lav} /><path d="M50 20 L50 50" strokeWidth="2" /><g fill={U.sun} strokeWidth="1.4">{[[36, 28], [64, 28], [36, 44], [64, 44], [38, 68], [62, 68], [36, 85], [64, 85]].map(([x, y]) => <circle key={`${x}.${y}`} cx={x} cy={y} r="4" />)}</g></g>;
+  if (t === 'book') return <g {...k}><path d="M6 24 L50 30 L94 24 L94 82 L50 90 L6 82 Z" fill={U.redDeep} /><path d="M10 20 Q32 16 50 28 L50 84 Q32 72 10 76 Z M90 20 Q68 16 50 28 L50 84 Q68 72 90 76 Z" fill="#FFFFFF" /><circle cx="30" cy="40" r="9" fill={U.sun} /><path d="M18 60 Q30 56 42 64 M60 44 Q72 38 82 42 M60 56 Q72 50 82 54 M60 68 Q72 62 82 66" fill="none" stroke={U.silverDeep} strokeWidth="3" /></g>;
+  if (t === 'blocks') return <g {...k}><rect x="12" y="54" width="36" height="36" fill={U.red} /><rect x="52" y="54" width="36" height="36" fill={U.line} /><rect x="32" y="16" width="36" height="36" fill={U.sun} /></g>;
+  return null; };
+// One picture (handy:pinch on a tile, handy:row.trash.wash on a line), at size pixels wide, each on its own light card.
+function PP10Handy({ show = '', size = 96 }) {
+  const sc = pp10Of(`handy:${show}`) ? pp10Scene(show) : null; if (!sc) return null;
+  return (
+    <svg viewBox={`-3 -3 ${sc.w + 6} ${sc.h + 6}`} width={size} height={Math.round((size * (sc.h + 6)) / (sc.w + 6))} role="img" aria-label={describeChoice(`handy:${show}`)} data-handy={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {sc.pieces.map((p) => <g key={`${p.x}`} data-handy-thing={p.what} transform={`translate(${p.x} 0)`}><rect x="0" y="0" width="100" height="100" rx="9" fill={PP10UI.card} stroke={OH1_INK} strokeWidth="2.4" /><g transform="translate(4 4) scale(0.92)">{pp10uiDraw(p.what)}</g></g>)}
+    </svg>
+  );
+}
+// Safe at play and all over school (pass PP, engineer PC5: Playground rules and Safe all over school), drawn by the app from pp11Scene in
+// logic.mjs. In plain terms: a slide and a swing, clear or not, and what Ximena can do about each; what could happen; her dad on a bench, with
+// nothing between them or with a bush or a little house in the way; the hall, the bus line, the lunch room and a fire drill, each with a safe way and a
+// way that needs a reminder; the steps of a fire drill; and four rules for new places. Each picture stands on its own light card, the same in
+// both themes, so all the tiles of a question share one ground and every edge on it is dark ink. Everyone is the plain yellow of the other
+// lessons' drawings, so no child's own skin is the one drawn, and each person keeps one hair and one shirt. Nobody is drawn hurt.
+const PP11UI = { card: '#FBFAF4', white: '#FFFFFF', slide: '#E0705F', wood: '#C48A55', gray: '#A9B3AE', dark: '#5B6166', sand: '#EBCB8B', leaf: '#6FAF63', grass: '#A9CF8E', sky: '#D3EAF6', wall: '#F6EBD8', floor: '#E2C79B', door: '#B07A45', bus: '#F4C430', glass: '#BFE0F2', gold: '#E9A93A', red: '#D9574A', blue: '#4F8FD6', water: '#9CCDEE', table: '#D6A36B', food: '#F0D9A8', mark: '#96342A',
+  hair: { ximena: '#2B2422', yosef: '#6B4226', friend: '#D2913F', pal: '#A4502B', dad: '#2B2422', teacher: '#9AA3A8' }, shirt: { ximena: '#3FA79B', yosef: '#8E5BB5', friend: '#F0913A', pal: '#D77AA5', dad: '#8E5BB5', teacher: '#3F7D58' }, legs: { ximena: '#7C8791', yosef: '#C9A36B', friend: '#3C4F7A', pal: '#6E6A8C', dad: '#5F6B73', teacher: '#5F6B73' } };
+const PP11UI_INK = { stroke: OH1_INK, strokeWidth: 2.2, strokeLinejoin: 'round', strokeLinecap: 'round' };
+const pp11uiMark = (d, w = 2.6, color = PP11UI.mark) => <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+// An arrow from one point to another, for the way somebody goes.
+const pp11uiArrow = (x1, y1, x2, y2) => { const n = Math.hypot(x2 - x1, y2 - y1) || 1; const [u, v] = [(x2 - x1) / n, (y2 - y1) / n]; return pp11uiMark(`M${x1} ${y1} L${x2} ${y2} M${x2 - 7 * u + 5 * v} ${y2 - 7 * v - 5 * u} L${x2} ${y2} L${x2 - 7 * u - 5 * v} ${y2 - 7 * v + 5 * u}`, 3.4); };
+// Short lines around a point where two things touch.
+const pp11uiTouch = (x, y) => pp11uiMark([0, 60, 120, 180, 240, 300].map((a) => { const [c, s] = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)]; return `M${(x + 5 * c).toFixed(1)} ${(y + 5 * s).toFixed(1)} L${(x + 10 * c).toFixed(1)} ${(y + 10 * s).toFixed(1)}`; }).join(' '));
+// How a body can stand, walk, run, sit, lie, tip and kneel, facing right, its feet (or its seat) at 0, 0: the hip, the shoulders, the head, two
+// legs and two arms, each limb by its bend and its end.
+const PP11UI_POSE = {
+  stand: { hip: [0, -16], sh: [0, -30], head: [0, -41], legs: [[[-3, -8], [-4, 0]], [[3, -8], [4, 0]]], arms: [[[-8, -24], [-8, -16]], [[8, -24], [8, -16]]] },
+  cheer: { hip: [0, -16], sh: [0, -30], head: [0, -41], legs: [[[-4, -8], [-6, 0]], [[4, -8], [6, 0]]], arms: [[[-10, -35], [-14, -45]], [[10, -35], [14, -45]]] },
+  walk: { hip: [0, -16], sh: [1, -30], head: [2, -41], legs: [[[-4, -8], [-10, -1]], [[5, -9], [9, 0]]], arms: [[[-6, -24], [-9, -18]], [[7, -23], [12, -20]]] },
+  run: { hip: [0, -17], sh: [5, -30], head: [9, -41], legs: [[[-7, -12], [-16, -13]], [[9, -14], [12, -3]]], arms: [[[-4, -26], [-9, -32]], [[12, -25], [17, -31]]] },
+  carry: { hip: [0, -16], sh: [1, -30], head: [2, -41], legs: [[[-4, -8], [-9, -1]], [[5, -9], [8, 0]]], arms: [[[4, -20], [14, -20]], [[6, -19], [16, -18]]] },
+  eat: { hip: [0, -16], sh: [1, -30], head: [2, -41], legs: [[[-4, -8], [-10, -1]], [[5, -9], [9, 0]]], arms: [[[-6, -24], [-9, -18]], [[11, -26], [12, -35]]] },
+  chest: { hip: [0, -16], sh: [0, -30], head: [2, -40], legs: [[[-3, -8], [-4, 0]], [[3, -8], [4, 0]]], arms: [[[-8, -24], [-8, -16]], [[9, -23], [3, -26]]] },
+  chin: { hip: [0, -16], sh: [0, -30], head: [0, -41], legs: [[[-3, -8], [-4, 0]], [[3, -8], [4, 0]]], arms: [[[-8, -24], [-8, -16]], [[10, -23], [5, -33]]] },
+  sit: { hip: [0, -5], sh: [-1, -19], head: [0, -30], legs: [[[10, -7], [20, -4]], [[9, -4], [19, -1]]], arms: [[[6, -13], [9, -6]], [[-5, -12], [-7, -4]]] },
+  stop: { hip: [0, -5], sh: [-1, -19], head: [0, -30], legs: [[[10, -7], [20, -4]], [[9, -4], [19, -1]]], arms: [[[9, -19], [15, -28]], [[-5, -12], [-7, -4]]] },
+  seat: { hip: [0, -4], sh: [0, -18], head: [1, -29], legs: [[[10, -4], [11, 8]], [[9, -3], [9, 9]]], arms: [[[7, -13], [11, -10]], [[6, -12], [9, -8]]] },
+  swing: { hip: [0, -4], sh: [0, -18], head: [1, -29], legs: [[[10, -5], [13, 6]], [[9, -4], [11, 7]]], arms: [[[-7, -16], [-5, -26]], [[7, -16], [6, -26]]] },
+  tummy: { hip: [-10, -4], sh: [5, -5], head: [16, -8], legs: [[[-18, -4], [-27, -3]], [[-18, -2], [-27, 0]]], arms: [[[13, -2], [23, -2]], [[12, 0], [21, 1]]] },
+  tip: { hip: [0, -16], sh: [0, -30], head: [0, -41], legs: [[[-4, -8], [-7, 0]], [[4, -8], [7, 0]]], arms: [[[-10, -32], [-17, -37]], [[10, -32], [17, -37]]] },
+  kneel: { hip: [-7, -12], sh: [6, -14], head: [16, -19], legs: [[[-5, -1], [-15, -1]], [[-9, -1], [-19, -1]]], arms: [[[9, -7], [10, 0]], [[6, -7], [5, 0]]] },
+};
+// A head and its hair: Ximena's short hair smoothed back with two yellow clips, as her painting has it, Yosef's hair to his chin parted in the middle, two friends' short hair, Dad's
+// hair combed back to his collar, and the teacher's round gray hair under a wide gold band, as their paintings have them (P318 and P319).
+const pp11uiHead = (who, mouth, st) => { const H = PP11UI.hair[who]; const short = 'M-8.8 -0.6 Q-10 -10.8 0 -10.8 Q10 -10.8 8.8 -0.6 Q5 -5.8 -1 -5.4 Q-6 -5 -8.8 -0.6 Z';
+  return <g data-pp11-head={who}>{who === 'teacher' ? <circle cx="0" cy="-3" r="12" fill={H} {...st} /> : who === 'dad' ? <path d="M-8.4 -5 Q-12.4 2 -10.4 8.6 L10.4 8.6 Q12.4 2 8.4 -5 Z" fill={H} {...st} /> : null}<circle cx="0" cy="0" r="8.8" fill={OE3_HAND_YELLOW} {...st} />
+    <path d={who === 'ximena' ? 'M-9.8 6 Q-12 -11 0 -11 Q12 -11 9.8 6 L7.4 6 Q8.6 -4.6 0 -7 Q-8.6 -4.6 -7.4 6 Z' : who === 'yosef' ? 'M-9.8 8 Q-12.4 -11 0 -11 Q12.4 -11 9.8 8 L6.2 8 Q8 -2.4 0 -6.8 Q-8 -2.4 -6.2 8 Z' : who === 'teacher' ? 'M-8.6 -1.4 Q-8 -9 0 -9 Q8 -9 8.6 -1.4 Q0 -7 -8.6 -1.4 Z' : short} fill={H} {...st} />{who === 'teacher' ? <><path d="M-10.4 -5.6 Q0 -13.4 10.4 -5.6" fill="none" stroke={OH1_INK} strokeWidth={3.4 + 2 * st.strokeWidth * 0.7} strokeLinecap="round" /><path data-pp11="band" d="M-10.4 -5.6 Q0 -13.4 10.4 -5.6" fill="none" stroke={PP11UI.gold} strokeWidth="3.4" strokeLinecap="round" /></> : null}{who === 'ximena' ? [-1, 1].map((n) => <circle key={n} cx={n * 7.4} cy="-4.4" r="1.9" fill={PP11UI.gold} {...st} strokeWidth={st.strokeWidth * 0.6} />) : null}
+    <circle cx="-2.4" cy="0.2" r="1.3" fill={OH1_INK} /><circle cx="3.6" cy="0.2" r="1.3" fill={OH1_INK} />{mouth === 'o' ? <circle cx="0.8" cy="5" r="1.9" fill={PP11UI.red} {...st} /> : mouth === 'flat' ? <path d="M-1.8 4.8 L3.4 4.8" fill="none" {...st} /> : <path d="M-2.6 3.8 Q0.6 7 3.8 3.8" fill="none" {...st} />}</g>; };
+// A person at x and y, s times the size, turned by rot degrees, facing right or, with flip, left: the far limbs, the shirt, the near limbs, the head.
+const pp11uiKid = (who, pose, x, y, { s = 0.64, rot = 0, flip = 1, mouth = 'smile' } = {}) => { const P = PP11UI_POSE[pose]; const sw = 1.9 / s; const st = { ...PP11UI_INK, strokeWidth: sw }; const F = PP11UI; const G = who === 'dad' || who === 'teacher';
+  const leg = (i) => <g key={`l${i}`}>{pp7uiTube([P.hip, ...P.legs[i]], 5.6, F.legs[who], sw)}<ellipse cx={P.legs[i][1][0] + 1.6} cy={P.legs[i][1][1]} rx="4.6" ry="2.6" fill={F.dark} {...st} /></g>;
+  const arm = (i) => <g key={`a${i}`}>{pp7uiTube([[P.sh[0], P.sh[1] + 3], ...P.arms[i]], 4.4, F.shirt[who], sw)}<circle cx={P.arms[i][1][0]} cy={P.arms[i][1][1]} r="3" fill={OE3_HAND_YELLOW} {...st} /></g>;
+  return <g key={`${who}${x}.${y}`} data-pp11-who={who} data-pp11-pose={pose} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s * flip} ${s})`}>{arm(0)}{leg(0)}{leg(1)}{pp7uiTube([[P.sh[0], P.sh[1] + 2], P.hip], G ? 13 : 11.5, F.shirt[who], sw)}{arm(1)}<g transform={`translate(${P.head[0]} ${P.head[1]})`}>{pp11uiHead(who, mouth, st)}</g></g>; };
+// The slide: a ladder, a top with a rail, a chute down to a short flat end; and the swing, two ropes and a seat, turned by a few degrees, with
+// a rider or none. The swing hangs from the top of its card or, with frame, from a bar on two posts.
+const pp11uiSlide = () => <g>{pp7uiTube([[8, 90], [14, 38]], 3, PP11UI.gray, 2)}{pp7uiTube([[20, 90], [24, 38]], 3, PP11UI.gray, 2)}{[48, 60, 72, 82].map((y) => <g key={y}>{pp7uiTube([[13 - (y - 38) * 0.1, y], [23 - (y - 38) * 0.07, y]], 1.8, PP11UI.gray, 1.6)}</g>)}{pp7uiTube([[12, 37], [27, 37]], 5, PP11UI.gold, 2)}{pp7uiTube([[27, 37], [59, 79], [74, 81]], 6.4, PP11UI.slide, 2)}{pp7uiTube([[60, 82], [60, 90]], 2.6, PP11UI.gray, 1.8)}</g>;
+const pp11uiSwing = (deg, rider = null, { x = 50, top = 13, long = 56, frame = true, mouth = 'smile' } = {}) => <g>{frame ? <g>{pp7uiTube([[x - 36, 10], [x - 43, 90]], 3.4, PP11UI.wood, 2)}{pp7uiTube([[x + 36, 10], [x + 43, 90]], 3.4, PP11UI.wood, 2)}{pp7uiTube([[x - 40, 11], [x + 40, 11]], 3.8, PP11UI.wood, 2)}</g> : null}
+  <g data-pp11-swing={deg} transform={`rotate(${-deg} ${x} ${top})`}><path d={`M${x - 5} ${top + (frame ? 0 : 9)} L${x - 5} ${top + long} M${x + 6} ${top + (frame ? 0 : 9)} L${x + 6} ${top + long}`} stroke={PP11UI.dark} strokeWidth="2.6" fill="none" /><rect x={x - 10} y={top + long} width="21" height="4.6" rx="1.6" fill={PP11UI.blue} {...PP11UI_INK} />{rider ? pp11uiKid(rider, 'swing', x, top + long + 1, { mouth }) : null}</g></g>;
+// Curved lines on both sides of a swing that moves.
+const pp11uiSway = (x, y) => pp11uiMark(`M${x - 30} ${y - 8} Q${x - 26} ${y + 2} ${x - 20} ${y + 6} M${x - 34} ${y} Q${x - 30} ${y + 8} ${x - 24} ${y + 13} M${x + 30} ${y - 8} Q${x + 26} ${y + 2} ${x + 20} ${y + 6} M${x + 34} ${y} Q${x + 30} ${y + 8} ${x + 24} ${y + 13}`);
+const pp11uiGround = (fill = PP11UI.grass) => <path d="M2 90 L98 90 L98 97 L2 97 Z" fill={fill} {...PP11UI_INK} strokeWidth="1.8" />;
+// Dad on his bench, for the places where he can see Ximena and where he cannot.
+const pp11uiDad = () => <g>{pp7uiTube([[9, 72], [8, 90]], 3, PP11UI.wood, 1.8)}{pp7uiTube([[29, 72], [30, 90]], 3, PP11UI.wood, 1.8)}<rect x="4" y="68" width="30" height="5" rx="1.6" fill={PP11UI.wood} {...PP11UI_INK} />{pp11uiKid('dad', 'seat', 17, 68, { s: 0.84 })}</g>;
+// The hall, its two doors and the way each side goes; the bus from the side, and the line to wait behind; a table; a bell that rings; a door that
+// is open to the outside; and blocks.
+const pp11uiHall = () => <g><path d="M2 4 L98 4 L98 70 L2 70 Z" fill={PP11UI.wall} {...PP11UI_INK} /><path d="M2 70 L98 70 L98 97 L2 97 Z" fill={PP11UI.floor} {...PP11UI_INK} />{[8, 72].map((x) => <g key={x}><rect x={x} y="20" width="20" height="50" fill={PP11UI.door} {...PP11UI_INK} /><rect x={x + 5} y="27" width="10" height="13" fill={PP11UI.glass} {...PP11UI_INK} strokeWidth="1.6" /></g>)}<path d="M2 83 L98 83" stroke={PP11UI.white} strokeWidth="3" strokeDasharray="9 6" /></g>;
+const pp11uiBus = (x) => <g><path d={`M${x} 26 L98 26 L98 80 L${x - 6} 80 L${x - 6} 56 L${x} 52 Z`} fill={PP11UI.bus} {...PP11UI_INK} /><rect x={x + 5} y="33" width="13" height="15" fill={PP11UI.glass} {...PP11UI_INK} />{x < 60 ? <rect x={x + 24} y="33" width="13" height="15" fill={PP11UI.glass} {...PP11UI_INK} /> : null}<path d={`M${x - 6} 63 L98 63`} stroke={OH1_INK} strokeWidth="2.6" /><circle cx={x + 11} cy="81" r="9" fill={PP11UI.dark} {...PP11UI_INK} /><circle cx={x + 11} cy="81" r="3.4" fill={PP11UI.gray} />{x < 60 ? <circle cx={x + 38} cy="81" r="9" fill={PP11UI.dark} {...PP11UI_INK} /> : null}</g>;
+const pp11uiLineMark = (x) => <path data-pp11="line" d={`M${x} 98 L${x + 5} 80 L${x + 11} 80 L${x + 6} 98 Z`} fill={PP11UI.gold} {...PP11UI_INK} strokeWidth="1.8" />;
+const pp11uiBell = (x, y, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`}><circle cx="0" cy="0" r="14" fill={PP11UI.red} {...PP11UI_INK} /><circle cx="0" cy="0" r="4.4" fill={PP11UI.white} {...PP11UI_INK} />{pp11uiMark('M-19 -9 Q-22 0 -19 9 M-25 -12 Q-29 0 -25 12 M19 -9 Q22 0 19 9 M25 -12 Q29 0 25 12')}</g>;
+const pp11uiDoor = () => <g><rect x="66" y="22" width="30" height="68" fill={PP11UI.sky} {...PP11UI_INK} /><path d="M66 74 L96 74 L96 90 L66 90 Z" fill={PP11UI.grass} {...PP11UI_INK} strokeWidth="1.8" /><path d="M66 22 L54 30 L54 96 L66 90 Z" fill={PP11UI.door} {...PP11UI_INK} /></g>;
+const pp11uiBlocks = (x, y, n = 3) => <g>{[[0, 0, 'red'], [12, 0, 'gold'], [6, -12, 'blue']].slice(0, n).map(([a, b, c]) => <rect key={`${a}.${b}`} x={x + a} y={y + b} width="12" height="12" fill={PP11UI[c]} {...PP11UI_INK} strokeWidth="1.8" />)}</g>;
+const pp11uiSandwich = (x, y) => <path d={`M${x} ${y} L${x + 9} ${y - 5} L${x + 10} ${y + 4} Z`} fill={PP11UI.food} {...PP11UI_INK} strokeWidth="1.6" />;
+const pp11uiFloor = () => pp11uiGround(PP11UI.floor);
+// A bank's picture by its token.
+const pp11uiDraw = (t) => { const U = PP11UI; const k = PP11UI_INK; const Kid = pp11uiKid; const out = (body) => <g>{pp11uiGround()}{body}</g>; const inside = (body) => <g>{pp11uiFloor()}{body}</g>;
+  // The slide, and what Ximena does on it.
+  if (t === 'clear') return out(pp11uiSlide()); if (t === 'busy') return out(<>{pp11uiSlide()}{Kid('friend', 'sit', 62, 79)}</>);
+  if (t === 'feet') return out(<>{pp11uiSlide()}{Kid('ximena', 'sit', 21, 36)}{pp11uiArrow(58, 18, 40, 30)}</>);
+  // Waiting shows whom she waits for, the friend at the bottom, so its tile is never sitting down, feet first, again (the second read's S8).
+  if (t === 'waits') return out(<>{pp11uiSlide()}{Kid('friend', 'sit', 62, 79)}{Kid('ximena', 'stop', 21, 36, { mouth: 'flat' })}</>);
+  if (t === 'slides') return out(<>{pp11uiSlide()}{Kid('ximena', 'sit', 42, 55, { rot: 50 })}{pp11uiMark('M40 28 L48 38 M50 24 L58 34 M30 44 L22 34')}</>);
+  if (t === 'tummy') return out(<>{pp11uiSlide()}{Kid('ximena', 'tummy', 36, 47, { rot: 52, mouth: 'flat' })}</>);
+  if (t === 'stands') return out(<>{pp11uiSlide()}{Kid('ximena', 'tip', 42, 54, { mouth: 'flat' })}</>);
+  if (t === 'fall') return out(<>{pp11uiSlide()}{Kid('ximena', 'tip', 42, 55, { rot: 48, mouth: 'o' })}{pp11uiMark('M42 16 Q54 16 60 22 M44 25 Q52 26 56 30')}</>);
+  if (t === 'bump') return out(<>{pp11uiSlide()}{Kid('friend', 'sit', 70, 79, { mouth: 'o' })}{Kid('ximena', 'sit', 46, 62, { rot: 46, mouth: 'o' })}{pp11uiTouch(64, 62)}</>);
+  if (t === 'land') return out(<>{pp11uiSlide()}{Kid('ximena', 'cheer', 86, 90)}</>);
+  if (t === 'away') return out(<><g transform="translate(-30 0)">{pp11uiSlide()}</g>{Kid('ximena', 'walk', 76, 90, { s: 0.78 })}{pp11uiArrow(58, 38, 92, 38)}</>);
+  // The swing, and what Ximena does about it.
+  if (t === 'stopped') return out(pp11uiSwing(0)); if (t === 'moving') return out(<>{pp11uiSwing(24, 'friend')}{pp11uiSway(50, 78)}</>);
+  if (t === 'ridestop') return out(pp11uiSwing(0, 'ximena')); if (t === 'ridemove') return out(<>{pp11uiSwing(24, 'ximena')}{pp11uiSway(50, 78)}</>);
+  if (t === 'back') return out(<>{pp7uiTube([[82, 8], [76, 90]], 4, U.wood, 2)}{pp7uiTube([[80, 10], [98, 10]], 4, U.wood, 2)}{Kid('ximena', 'stand', 18, 90, { s: 0.84 })}{pp11uiArrow(52, 70, 34, 70)}{pp11uiArrow(52, 70, 70, 70)}</>);
+  // Walking by shows what she walks by: the whole swing, its seat hanging still (C11).
+  if (t === 'by') return out(<><g transform="translate(-4 27) scale(0.7)">{pp11uiSwing(0)}</g>{Kid('ximena', 'walk', 78, 90, { s: 0.84 })}{pp11uiArrow(68, 40, 94, 40)}</>);
+  if (t === 'hold') return <g><path d="M20 4 L20 84 M80 4 L80 84" stroke={U.dark} strokeWidth="5" fill="none" /><rect x="10" y="82" width="80" height="10" rx="3" fill={U.blue} {...k} />{pp10uiHand('grip', 20, 42, 42, 0.82)}{pp10uiHand('grip', 80, 42, 138, 0.82, { flip: -1 })}</g>;
+  if (t === 'getoff') return out(<>{pp11uiSwing(0, null, { x: 28, top: 2, long: 62, frame: false })}{Kid('ximena', 'stand', 62, 90, { s: 0.84 })}</>);
+  if (t === 'swingbump') return out(<>{pp11uiSwing(24, 'friend', { x: 24, top: -2, long: 62, frame: false, mouth: 'o' })}{Kid('ximena', 'tip', 78, 90, { rot: 10, mouth: 'o' })}{pp11uiTouch(70, 56)}</>);
+  if (t === 'swingpass') return out(<>{pp11uiSwing(12, 'friend', { x: 24, top: -2, long: 62, frame: false })}{pp11uiMark('M12 74 Q28 82 46 72')}{Kid('ximena', 'stand', 88, 90)}</>);
+  if (t === 'swingfall') return out(<>{pp11uiSwing(-16, null, { x: 34, top: 2, long: 58, frame: false })}{pp11uiMark('M34 72 Q42 72 48 66 M38 80 Q46 79 52 72')}{Kid('ximena', 'kneel', 70, 90, { s: 0.84, mouth: 'o' })}</>);
+  // Where Dad can see her, and where something is in the way.
+  if (t === 'seesand') return out(<>{pp11uiDad()}<ellipse cx="74" cy="88" rx="23" ry="7" fill={U.sand} {...k} />{Kid('ximena', 'sit', 66, 87)}<path d="M85 78 L95 78 L93 88 L87 88 Z" fill={U.red} {...k} strokeWidth="1.8" /></>);
+  if (t === 'seeball') return out(<>{pp11uiDad()}{Kid('ximena', 'stand', 62, 90)}<circle cx="84" cy="78" r="12" fill={U.gold} {...k} /><path d="M73 74 Q84 82 95 74" fill="none" {...k} /></>);
+  if (t === 'hidbush') return out(<>{pp11uiDad()}{Kid('ximena', 'stand', 86, 90)}<path d="M42 90 Q36 78 43 72 Q38 58 49 54 Q52 42 62 47 Q74 48 73 60 Q81 68 75 78 Q79 86 74 90 Z" fill={U.leaf} {...k} /></>);
+  if (t === 'hidhouse') return out(<>{pp11uiDad()}{Kid('ximena', 'stand', 88, 90)}<path d="M43 90 L43 58 L75 58 L75 90 Z" fill={U.food} {...k} /><path d="M38 60 L59 38 L80 60 Z" fill={U.red} {...k} /><rect x="52" y="68" width="13" height="22" fill={U.door} {...k} /></>);
+  // The places of a school, one new place, and Yosef thinking.
+  if (t === 'hall') return <g>{pp11uiHall()}{pp11uiArrow(36, 77, 62, 77)}{pp11uiArrow(62, 90, 36, 90)}</g>; if (t === 'bus') return out(<>{pp11uiBus(44)}{pp11uiLineMark(20)}</>);
+  if (t === 'lunch') return inside(<><rect x="8" y="56" width="84" height="7" rx="2" fill={U.table} {...k} />{pp7uiTube([[18, 64], [18, 90]], 4, U.table, 2)}{pp7uiTube([[82, 64], [82, 90]], 4, U.table, 2)}<path d="M26 48 L74 48 L70 56 L30 56 Z" fill={U.blue} {...k} />{pp11uiSandwich(34, 46)}<path d="M56 48 L56 32 L60 27 L66 27 L70 32 L70 48 Z" fill={U.white} {...k} /></>);
+  if (t === 'drill') return inside(<>{pp11uiBell(28, 34)}{pp11uiDoor()}</>);
+  if (t === 'grass') return <g><path d="M2 4 L98 4 L98 56 L2 56 Z" fill={U.sky} {...k} /><path d="M2 56 Q50 44 98 56 L98 97 L2 97 Z" fill={U.grass} {...k} /><circle cx="80" cy="20" r="9" fill={U.bus} {...k} />{pp11uiMark('M20 72 L22 66 L25 72 M54 84 L56 78 L59 84 M76 70 L78 64 L81 70', 2.2, '#3F7D58')}</g>;
+  if (t === 'stairs') return <g><path d="M4 30 L26 30 L26 46 L48 46 L48 62 L70 62 L70 78 L96 78 L96 96 L4 96 Z" fill={U.floor} {...k} />{[14, 38, 60, 84].map((x, i) => <g key={x}>{pp7uiTube([[x, 30 + 16 * i], [x, 4 + 16 * i]], 2.6, U.wood, 1.8)}</g>)}{pp7uiTube([[6, 1], [92, 58]], 4.4, U.wood, 2)}</g>;
+  if (t === 'think') return inside(<>{Kid('yosef', 'chin', 34, 90, { s: 1.2 })}<path d="M58 34 Q50 14 68 10 Q88 4 94 20 Q98 38 80 40 Q64 44 58 34 Z" fill={U.white} {...k} /><circle cx="56" cy="46" r="3.2" fill={U.white} {...k} strokeWidth="1.8" />{pp11uiMark('M70 20 Q71 13 77 14 Q84 16 80 22 Q77 25 77 28 M77 34 L77 34.4', 3.4)}</>);
+  // Four places, the safe way and the way that needs a reminder.
+  if (t === 'walks') return <g>{pp11uiHall()}{Kid('friend', 'walk', 30, 81, { s: 0.6, flip: -1 })}{Kid('yosef', 'walk', 56, 95, { s: 0.76 })}{pp11uiArrow(76, 90, 94, 90)}</g>;
+  if (t === 'runs') return <g>{pp11uiHall()}{Kid('yosef', 'run', 54, 90, { s: 0.86, mouth: 'o' })}{pp11uiMark('M16 58 L32 58 M12 68 L30 68 M18 78 L32 78')}</g>;
+  if (t === 'behind') return out(<>{pp11uiBus(58)}{pp11uiLineMark(38)}{Kid('teacher', 'stand', 11, 90, { s: 0.86 })}{Kid('yosef', 'stand', 29, 92, { s: 0.6 })}</>);
+  if (t === 'over') return out(<>{pp11uiBus(58)}{pp11uiLineMark(14)}{Kid('yosef', 'stand', 40, 92, { s: 0.66 })}</>);
+  if (t === 'sits') return inside(<>{pp7uiTube([[26, 66], [26, 90]], 4, U.wood, 2)}<rect x="14" y="64" width="26" height="5" rx="1.6" fill={U.wood} {...k} />{Kid('yosef', 'seat', 26, 64, { s: 0.86 })}<rect x="42" y="56" width="54" height="6" rx="2" fill={U.table} {...k} />{pp7uiTube([[88, 62], [88, 90]], 4, U.table, 2)}{pp11uiSandwich(50, 54)}<path d="M72 56 L73 42 L83 42 L84 56 Z" fill={U.white} {...k} /></>);
+  if (t === 'eatwalk') return inside(<>{Kid('yosef', 'eat', 46, 90, { s: 1.1 })}{pp11uiSandwich(55, 50)}{pp11uiArrow(70, 70, 94, 70)}</>);
+  if (t === 'stops') return inside(<>{pp11uiBell(22, 22, 0.62)}{Kid('yosef', 'stand', 36, 90, { s: 1 })}{pp11uiBlocks(62, 78)}</>);
+  if (t === 'toys') return inside(<>{pp11uiBell(22, 22, 0.62)}{Kid('yosef', 'carry', 46, 90, { s: 1 })}{pp11uiBlocks(58, 58)}</>);
+  // What could go wrong in each.
+  if (t === 'hallbump') return <g>{pp11uiHall()}{Kid('yosef', 'run', 34, 92, { s: 0.8, mouth: 'o' })}{Kid('friend', 'tip', 70, 92, { s: 0.8, rot: 10, flip: -1, mouth: 'o' })}{pp11uiTouch(53, 48)}</g>;
+  if (t === 'busnear') return out(<><rect x="24" y="8" width="52" height="66" rx="6" fill={U.bus} {...k} /><rect x="31" y="16" width="38" height="24" rx="2" fill={U.glass} {...k} /><circle cx="33" cy="56" r="5" fill={U.white} {...k} /><circle cx="67" cy="56" r="5" fill={U.white} {...k} /><rect x="26" y="74" width="10" height="16" rx="3" fill={U.dark} {...k} /><rect x="64" y="74" width="10" height="16" rx="3" fill={U.dark} {...k} />{Kid('yosef', 'stand', 50, 93, { s: 0.74, mouth: 'o' })}{pp11uiMark('M14 40 L20 46 M12 54 L19 56 M86 40 L80 46 M88 54 L81 56')}</>);
+  if (t === 'cough') return inside(<>{Kid('yosef', 'chest', 38, 90, { s: 1.24, mouth: 'o' })}{pp11uiMark('M56 40 Q62 36 66 41 M58 49 Q66 47 70 53 M54 58 Q60 60 62 66', 3)}</>);
+  if (t === 'late') return inside(<>{pp11uiDoor()}{Kid('friend', 'walk', 88, 88, { s: 0.5 })}{Kid('pal', 'walk', 75, 90, { s: 0.5 })}{Kid('yosef', 'carry', 20, 90, { s: 0.74, mouth: 'o' })}{pp11uiBlocks(28, 68, 2)}</>);
+  // The rest of the steps of a fire drill.
+  if (t === 'lines') return inside(<>{Kid('friend', 'stand', 80, 90, { s: 0.86 })}{Kid('yosef', 'stand', 50, 90, { s: 0.86 })}{Kid('pal', 'stand', 20, 90, { s: 0.86 })}</>);
+  if (t === 'out') return inside(<>{pp11uiDoor()}{Kid('teacher', 'walk', 82, 89, { s: 0.8 })}{Kid('yosef', 'walk', 36, 90, { s: 0.86 })}{pp11uiArrow(28, 30, 50, 30)}</>);
+  if (t === 'outside') return <g><path d="M2 4 L98 4 L98 60 L2 60 Z" fill={U.sky} {...k} /><path d="M2 60 L98 60 L98 97 L2 97 Z" fill={U.grass} {...k} /><circle cx="14" cy="16" r="7" fill={U.bus} {...k} />{Kid('pal', 'stand', 14, 90, { s: 0.74 })}{Kid('yosef', 'stand', 37, 92, { s: 0.74 })}{Kid('friend', 'stand', 60, 90, { s: 0.74 })}{Kid('teacher', 'stand', 85, 90, { s: 1 })}</g>;
+  // A new place's rule: a hand on a rail, a hand in a grown-up's hand, steps around a wet spot, and Yosef far back from a friend
+  // who throws a ball, the ball drawn between them (C12).
+  if (t === 'rail') return <g>{pp7uiTube([[24, 46], [24, 94]], 5, U.wood, 2)}{pp7uiTube([[80, 72], [80, 94]], 5, U.wood, 2)}{pp7uiTube([[4, 34], [96, 78]], 9, U.wood, 2.2)}{pp10uiHand('grip', 52, 56, -64, 1)}</g>;
+  if (t === 'hand') return <g>{pp7uiTube([[90, 6], [66, 38]], 20, U.shirt.teacher, 2.2)}{pp7uiTube([[12, 94], [32, 68]], 14, U.shirt.yosef, 2.2)}{pp7uiTube([[32, 68], [46, 52]], 11, OE3_HAND_YELLOW, 2.2)}{pp7uiTube([[66, 38], [52, 50]], 17, OE3_HAND_YELLOW, 2.2)}{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${42 + 5.4 * i} ${46 + 5.4 * i}) rotate(-45)`}><rect x="-9" y="-3.6" width="18" height="7.4" rx="3.6" fill={OE3_HAND_YELLOW} {...k} /></g>)}</g>;
+  if (t === 'around') return <g><path d="M28 62 Q26 48 42 50 Q54 42 64 52 Q78 54 72 66 Q74 78 58 76 Q46 84 38 74 Q26 74 28 62 Z" fill={U.water} {...k} /><path d="M42 58 Q50 54 56 58" fill="none" stroke={U.white} strokeWidth="3" strokeLinecap="round" />{[[11, 82, 8], [14, 52, 18], [32, 27, 58], [58, 20, 92], [80, 32, 138], [89, 58, 172], [88, 84, 184]].map(([x, y, r], i) => pp7uiPrint(i, x, y, 0.4, r))}</g>;
+  if (t === 'gymback') return inside(<>{Kid('yosef', 'stand', 13, 90, { s: 0.84 })}<path d="M26 90 L32 90 L32 97 L26 97 Z" fill={U.red} {...k} strokeWidth="1.8" />{Kid('friend', 'cheer', 83, 90, { s: 0.84, flip: -1 })}<circle cx="60" cy="42" r="6.5" fill={U.gold} {...k} />{pp11uiMark('M68 36 L75 32 M69 42 L75 41')}{pp11uiArrow(50, 72, 28, 72)}{pp11uiArrow(50, 72, 72, 72)}</>);
+  return null; };
+// One picture (safely:busy on a tile, safely:row.busy.waits on a line), at size pixels wide, each on its own light card.
+function PP11Safely({ show = '', size = 96 }) {
+  const sc = pp11Of(`safely:${show}`) ? pp11Scene(show) : null; const clip = `safely${useId().replace(/:/g, '')}`; if (!sc) return null;
+  return (
+    <svg viewBox={`-3 -3 ${sc.w + 6} ${sc.h + 6}`} width={size} height={Math.round((size * (sc.h + 6)) / (sc.w + 6))} role="img" aria-label={describeChoice(`safely:${show}`)} data-safely={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs><clipPath id={clip}><rect x="1" y="1" width="98" height="98" rx="8" /></clipPath></defs>
+      {sc.pieces.map((p) => <g key={`${p.x}`} data-safely-thing={p.what} transform={`translate(${p.x} 0)`}><rect x="0" y="0" width="100" height="100" rx="9" fill={PP11UI.card} stroke={OH1_INK} strokeWidth="2.4" /><g clipPath={`url(#${clip})`}><g transform="translate(4 4) scale(0.92)">{pp11uiDraw(p.what)}</g></g></g>)}
+    </svg>
+  );
+}
+// Numbers past ten (pass QQ, engineer KC4: Eleven to twenty, and To twenty and back), drawn by the app from qq4Scene in logic.mjs, which works
+// out where everything sits. In plain terms: a full ten frame with its loose ones beside it, the same dots in rows or spread out, a group over
+// its written number, a few groups one above the other, the numbers one to twenty in two rows, and fourteen over forty. This part only draws:
+// boxes, then dots, then the rings, lines and numbers, in the paper's colors on a picture and in the theme's on an answer tile. Every box has
+// an edge that reads on what is behind it, since an empty box is part of what a child counts.
+function QQ4Teens({ show = '', size = 320, tile = false }) {
+  const sc = qq4Scene(show); const dk = C.mode === 'dark'; const pal = tile ? C : B; const edge = tile && dk ? '#9CC7B0' : PAPER_GRAY;
+  // A picture of one frame alone (ten, or fewer) keeps to the frame's own width, so it stands in the middle of its paper; on a tile it keeps the
+  // whole width, so its frame lines up with the frames on the tiles above and below it.
+  const alone = !tile && /^frame\.(?:10|[1-9])$/.test(show); const w = alone ? 170 : sc.w;
+  return (
+    <svg viewBox={`-2 -2 ${w + 4} ${sc.h + 4}`} width={alone ? Math.round((size * w) / sc.w) : size} role="img" aria-label={qq4Label(show)} data-teens={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {sc.rings.map((g, i) => <rect key={`g${i}`} x={g.x} y={g.y} width={g.w} height={g.h} rx="8" fill="#FBE7B0" stroke="#8A6414" strokeWidth="2.5" />)}
+      {sc.cells.map((c, i) => <rect key={`c${i}`} x={c.x} y={c.y} width={c.s} height={c.s} rx="6" fill={tile && dk ? 'none' : B.surface} stroke={edge} strokeWidth="2.4" />)}
+      {sc.dots.map((d, i) => <circle key={`d${i}`} cx={d.x} cy={d.y} r={d.r} fill={pal.green} data-teens-dot="" />)}
+      {sc.lines.map((l, i) => <line key={`l${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={edge} strokeWidth="3" strokeLinecap="round" />)}
+      {sc.texts.map((t, i) => <text key={`t${i}`} x={t.x} y={t.y} textAnchor="middle" fontFamily={FONT} fontWeight="700" fontSize={t.size} fill={pal.ink}>{t.text}</text>)}
+    </svg>
+  );
+}
+// Two ribbons or two towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting), drawn by the app from
+// qq8LayRead and qq8SortScene in logic.mjs, so what a child sees and what a question asks are the same numbers. Each picture stands on its own
+// light card in both themes, so every tile of a question shares one ground. The blue ribbon lies above the orange one, plain beside dotted, so
+// nobody needs the colors to tell them apart (the card's own edge is 2.4 wide, since at 1.6 it read faint in More Info's paper box), and both are drawn against one dark line, the line a fair start starts at; the ribbon that starts
+// late leaves a gap there. A tower is a stack of blocks on a dark floor line, its blocks edged so they can be counted, and a box under one is
+// brown with crossed boards. Every picture of ribbons is as many units wide, and every picture of towers as many units tall, whatever is in it.
+const QQ8UI = { card: '#FBF6E9', ink: '#2E2A24', blue: '#4A7FC1', orange: '#F0913A', box: '#B07A45', tray: '#EFE3C8' };
+function QQ8Lay({ show = '', size = 260 }) {
+  const p = qq8LayRead(show); if (!p) return null; const U = 12; const sides = ['blue', 'orange']; const long = QQ8_UNITS * U; const line = { stroke: QQ8UI.ink, strokeWidth: 1.8, strokeLinejoin: 'round' };
+  const W = p.up ? p.lens.length * 46 + 14 : long + 16; const H = p.up ? long + 4 : p.lens.length * 30 + 8; const floor = H - 8;
+  const dots = (x, y, w, h) => Array.from({ length: Math.max(1, Math.floor(w / 9)) }, (_, k) => <circle key={k} cx={x + 5 + k * 9} cy={y + h / 2} r="2" fill="#FFFFFF" stroke="none" />);
+  return (
+    <svg viewBox={`-2 -2 ${W + 4} ${H + 4}`} width={size} height={Math.round((size * (H + 4)) / (W + 4))} role="img" aria-label={describeChoice(`lay:${show}`)} data-lay={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <rect x="0" y="0" width={W} height={H} rx="8" fill={QQ8UI.card} stroke={QQ8UI.ink} strokeWidth="2.4" />
+      {p.up ? <path d={`M6 ${floor} L${W - 6} ${floor}`} stroke={QQ8UI.ink} strokeWidth="2.6" strokeLinecap="round" /> : <path d={`M8 5 L8 ${H - 5}`} stroke={QQ8UI.ink} strokeWidth="2.6" strokeLinecap="round" />}
+      {p.lens.map((n, i) => { const off = p.offs[i];
+        if (!p.up) { const x = 8 + off * U; const y = 8 + i * 30; return <g key={i} data-lay-thing={sides[i]}><rect x={x} y={y} width={n * U} height="20" rx="1.5" fill={QQ8UI[sides[i]]} {...line} />{i ? dots(x, y, n * U, 20) : null}</g>; }
+        const x = 15 + i * 46; const top = floor - off * U; return <g key={i} data-lay-thing={sides[i]}>
+          {off ? <g data-lay-box={off}><rect x={x - 3} y={top} width="36" height={off * U} fill={QQ8UI.box} {...line} /><path d={`M${x - 3} ${top} L${x + 33} ${floor} M${x + 33} ${top} L${x - 3} ${floor}`} stroke={QQ8UI.ink} strokeWidth="1.4" /></g> : null}
+          {Array.from({ length: n }, (_, k) => <g key={k}><rect x={x} y={top - (k + 1) * U} width="30" height={U} rx="1" fill={QQ8UI[sides[i]]} {...line} />{i ? dots(x + 1.5, top - (k + 1) * U, 28, U) : null}</g>)}</g>; })}
+    </svg>
+  );
+}
+// Shapes in their trays, or in one tray where nothing is sorted yet; or a picture graph of them (graph., pass QQ's fix round), a square for each
+// shape, in rows from one dark line. Every shape is the app's own (shapeBody), with its usual edge.
+function QQ8Sort({ show = '', size = 260 }) {
+  const s = qq8SortScene(show); if (!s) return null;
+  return (
+    <svg viewBox={`-2 -2 ${s.w + 4} ${s.h + 4}`} width={size} height={Math.round((size * (s.h + 4)) / (s.w + 4))} role="img" aria-label={describeChoice(`sorted:${show}`)} data-sorted={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {s.trays.map((t, i) => <rect key={i} data-sorted-tray={i} x={t.x} y="0" width={t.w} height={s.h} rx="7" fill={QQ8UI.card} stroke={QQ8UI.ink} strokeWidth="1.8" />)}
+      {(s.boxes || []).map((b, i) => <rect key={`b${i}`} data-graph-square="" x={b.x} y={b.y} width={b.s} height={b.s} fill="#FFFFFF" stroke={QQ8UI.ink} strokeWidth="1" />)}
+      {s.line ? <path data-graph-line="" d={`M${s.line.x} ${s.line.y1} L${s.line.x} ${s.line.y2}`} stroke={QQ8UI.ink} strokeWidth="2.6" strokeLinecap="round" /> : null}
+      {s.pieces.map((p, i) => <svg key={i} x={p.x} y={p.y} width={p.s} height={p.s} viewBox="0 0 100 100">{shapeBody(p.shape, SWATCH[p.colour], null, false, 1.6, true)}</svg>)}
     </svg>
   );
 }
@@ -4897,17 +5935,237 @@ function OP2Shop({ show = '', size = 96, tile = false, paper = false }) {
     </svg>
   );
 }
+// Friends' art, and tools that help us learn (pass PP, engineer PA3: Look at our friends' art, Ask about the art and Tools that help us learn),
+// drawn by the app from pp3Scene in logic.mjs. In plain terms: every piece of art is painted on the same cream paper, in the light theme and in
+// the dark, so no picture stands on another ground than the ones beside it and nothing is told by its color alone (the two blue pictures
+// differ by how long their lines are, the two purple ones by their points and their waves). A finger that points near a picture stops well short
+// of the paper, with a clear space between, and a hand that touches lies open on it with a smudge under it. The artist wears an apron and
+// holds a brush; the friend who came to see holds nothing. The tools and the four things people did not make stand alone, each one's edge in e
+// (dark ink, or the light rim on a dark answer tile), and no letter or number stands on any of them.
+const PP3UI = { paper: '#FFF9EA', leaf: '#5DAE55', leafDark: '#3F8A45', trunk: '#A9713F', blue: '#3F7FD0', green: '#3E9B52', orange: '#CF6A14', purple: '#8A55BE', red: '#D9574A', yellow: '#F4C430', pink: '#EE8FB0', white: '#FFFFFF', wall: '#F4DDB3', sky: '#CFE6F5', steel: '#8FA3B0', glass: '#F1F6F2', wood: '#C48A52', rule: '#EBCB8B', dark: '#454B52', screen: '#BFE0F4', cloud: '#E6EEF5', cat: '#E8994A', wax: '#8A62C9' };
+// One thing a child might draw, or that people did not make, in its own 100 by 100 box.
+const pp3uiThing = (t, e) => { const U = PP3UI; const g = { stroke: e, strokeWidth: 3.4, strokeLinejoin: 'round', strokeLinecap: 'round' };
+  switch (t) {
+    case 'sun': return <g {...g}><path d="M50 6 L50 18 M50 82 L50 94 M6 50 L18 50 M82 50 L94 50 M19 19 L28 28 M72 72 L81 81 M81 19 L72 28 M28 72 L19 81" fill="none" strokeWidth="5" /><circle cx="50" cy="50" r="24" fill={U.yellow} /></g>;
+    case 'boat': return <g {...g}><path d="M48 66 L48 10" strokeWidth="5" /><path d="M54 14 L54 58 L88 58 Z" fill={U.white} /><path d="M42 24 L42 58 L16 58 Z" fill={U.red} /><path d="M8 66 L92 66 L78 88 L22 88 Z" fill={U.blue} /></g>;
+    case 'fish': return <g {...g}><path d="M70 50 L94 28 L94 72 Z" fill={U.orange} /><path d="M6 50 Q24 20 52 24 Q74 28 78 50 Q74 72 52 76 Q24 80 6 50 Z" fill={U.orange} /><path d="M48 28 Q60 50 48 72" fill="none" /><circle cx="26" cy="44" r="4.4" fill={OH1_INK} stroke="none" /></g>;
+    case 'cat': return <g {...g}><path d="M18 46 L16 10 L38 24 L62 24 L84 10 L82 46 Q88 84 50 90 Q12 84 18 46 Z" fill={U.cat} /><g stroke={OH1_INK}><path d="M44 60 L56 60 L50 67 Z" fill={U.pink} strokeWidth="2.6" /><path d="M50 67 Q46 76 38 72 M50 67 Q54 76 62 72 M21 58 L33 61 M23 72 L34 68 M79 58 L67 61 M77 72 L66 68" fill="none" strokeWidth="2.6" /></g><circle cx="36" cy="46" r="4.6" fill={OH1_INK} stroke="none" /><circle cx="64" cy="46" r="4.6" fill={OH1_INK} stroke="none" /></g>;
+    case 'tree': return <g {...g}><path d="M42 58 L42 94 L58 94 L58 58 Z" fill={U.trunk} /><path d="M50 6 Q74 4 78 24 Q96 34 86 52 Q76 68 50 64 Q24 68 14 52 Q4 34 22 24 Q26 4 50 6 Z" fill={U.leaf} /></g>;
+    case 'house': return <g {...g}><rect x="18" y="46" width="64" height="46" fill={U.wall} /><path d="M8 48 L50 10 L92 48 Z" fill={U.red} /><rect x="42" y="64" width="16" height="28" fill={U.trunk} /><rect x="24" y="56" width="12" height="12" fill={U.sky} strokeWidth="2.6" /><rect x="64" y="56" width="12" height="12" fill={U.sky} strokeWidth="2.6" /></g>;
+    case 'flower': return <g {...g}><path d="M50 50 L50 96" strokeWidth="9" /><path d="M50 50 L50 96" stroke={U.leafDark} strokeWidth="4" /><path d="M50 84 Q34 82 28 68 Q46 66 50 84 Z M50 84 Q66 82 72 68 Q54 66 50 84 Z" fill={U.leaf} strokeWidth="2.8" />{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx="50" cy="17" r="12.5" fill={U.pink} transform={`rotate(${a} 50 34)`} />)}<circle cx="50" cy="34" r="10" fill={U.yellow} /></g>;
+    case 'kite': return <g {...g}><path d="M52 4 L82 36 L52 70 L22 36 Z" fill={U.purple} /><path d="M52 4 L52 70 M22 36 L82 36" fill="none" strokeWidth="2.6" /><path d="M52 70 Q66 78 52 84 Q38 90 48 97" fill="none" /></g>;
+    case 'leaf': return <g {...g}><path d="M22 86 L34 72" strokeWidth="6" /><path d="M30 74 Q16 34 46 18 Q70 8 88 10 Q92 34 80 56 Q62 84 30 74 Z" fill={U.leaf} /><path d="M32 72 L78 22 M46 57 L42 38 M58 44 L56 26 M48 55 L68 56 M62 40 L80 40" fill="none" stroke={OH1_INK} strokeWidth="2.6" /></g>;
+    case 'cloud': return <g {...g}><path d="M24 76 Q4 76 6 58 Q8 44 24 46 Q26 24 48 24 Q66 24 70 40 Q94 38 94 58 Q94 76 76 76 Z" fill={U.cloud} /></g>;
+    default: return null; } };
+// The eight pictures of Ask about the art, drawn inside a paper 92 by 76 whose corner is at 4 and 12.
+const pp3uiArt = (t) => { const U = PP3UI; const ln = (d, c, w) => <path key={d} d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+  if (t === 'longline') return ln('M13 62 Q30 40 50 52 T88 38', U.blue, 7);
+  if (t === 'shortlines') return <g>{['M18 32 L30 26', 'M48 28 L60 34', 'M74 26 L84 34', 'M16 56 L28 60', 'M44 54 L56 48', 'M72 58 L84 52', 'M28 78 L40 74', 'M60 74 L70 80'].map((d) => ln(d, U.blue, 7))}</g>;
+  if (t === 'bigcircle') return <circle cx="50" cy="50" r="28" fill={U.green} stroke={OH1_INK} strokeWidth="2.4" />;
+  if (t === 'littlecircles') return <g fill={U.green} stroke={OH1_INK} strokeWidth="2">{[[22, 30], [50, 26], [78, 32], [34, 52], [64, 52], [20, 74], [50, 76], [80, 72]].map(([x, y]) => <circle key={`${x}.${y}`} cx={x} cy={y} r="7" />)}</g>;
+  if (t === 'widestripes') return <g fill={U.orange} stroke={OH1_INK} strokeWidth="2">{[18, 50].map((y) => <rect key={y} x="10" y={y} width="80" height="23" rx="3" />)}</g>;
+  if (t === 'thinstripes') return <g>{[22, 33, 44, 55, 66, 77].map((y) => ln(`M13 ${y} L87 ${y}`, U.orange, 4))}</g>;
+  if (t === 'zigzag') return ln('M12 66 L26 30 L40 66 L54 30 L68 66 L80 32 L88 54', U.purple, 6.5);
+  return ln('M12 50 Q21 24 31 50 T50 50 T69 50 T88 50', U.purple, 6.5); };
+// One sheet of art: its paper and what is on it, one thing alone, two things side by side, one of the eight, or two things painted one over
+// the other (over-cat-house), the second drawn first, high on one side, and the first over its lower corner, whole.
+const pp3uiSheet = (t, e) => { const both = t.split('-'); return <g><rect x="4" y="12" width="92" height="76" rx="2" fill={PP3UI.paper} stroke={e} strokeWidth="2.6" />
+  {both[0] === 'over' ? [both[2], both[1]].map((x, i) => <g key={x} data-pp3-layer={i ? 'last' : 'first'} transform={`translate(${i ? '28 32' : '10 15'}) scale(0.56)`}>{pp3uiThing(x, OH1_INK)}</g>) : both.length === 2 ? both.map((x, i) => <g key={x} transform={`translate(${i ? 53 : 8} 30) scale(0.4)`}>{pp3uiThing(x, OH1_INK)}</g>) : op2Own(PP3_ART, t) ? pp3uiArt(t) : <g transform="translate(18 18) scale(0.64)">{pp3uiThing(t, OH1_INK)}</g>}</g>; };
+// A hand by a picture. The picture is drawn smaller, up and to the left. Pointing: one finger out, its tip well off the paper. Touching: an open hand
+// flat on the paper, four fingers up, and the paint smudged beside it. The green sleeve ends round inside its own picture, so none is cut by an edge.
+const pp3uiHand = (act, of, e) => { const Y = OE3_HAND_YELLOW; const g = { stroke: e, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' };
+  if (act === 'point') return <g><g transform="translate(-3 -7) scale(0.68)">{pp3uiSheet(of, e)}</g><g {...g}><path d="M91 90 L84 80" stroke={e} strokeWidth="21" /><path d="M91 90 L84 80" stroke={PP3UI.green} strokeWidth="16" /><path d="M86 82 L72 66" stroke={e} strokeWidth="11.6" /><path d="M86 82 L72 66" stroke={Y} strokeWidth="6.4" /><circle cx="86" cy="80" r="10.5" fill={Y} /><path d="M78 87 Q82 90 85 86 M84 91 Q88 92 90 88" fill="none" stroke={OH1_INK} strokeWidth="2" /></g></g>;
+  const fingers = ['M57 50 L42 40', 'M59 45 L49 30', 'M65 44 L60 28', 'M70 47 L70 32', 'M53 60 L40 57'];
+  return <g><g transform="translate(-3 -7) scale(0.68)">{pp3uiSheet(of, e)}</g><path d="M12 41 Q22 34 38 44 Q28 51 14 47 Z" fill={PP3UI.blue} opacity="0.6" /><g {...g}><path d="M91 90 L68 62" stroke={e} strokeWidth="21" /><path d="M91 90 L68 62" stroke={PP3UI.green} strokeWidth="16" />{fingers.map((d) => <path key={d} d={d} fill="none" strokeWidth="10.4" />)}<circle cx="63" cy="57" r="13" fill={Y} />{fingers.map((d) => <path key={d} d={d} fill="none" stroke={Y} strokeWidth="5.4" />)}</g></g>; };
+// A friend by an easel. The two friends of one picture have hair and clothes of their own, and which hair the artist has changes from picture
+// to picture, and so does the color of the artist's clothes, so only the brush and the apron, or the empty hands, tell who is who.
+const PP3UI_LOOKS = { longline: ['curly', 'long'], bigcircle: ['long', 'short'], widestripes: ['short', 'bun'], zigzag: ['bun', 'curly'] };
+const pp3uiFriend = (who, of, e) => { const U = OP2UI; const maker = who === 'maker'; const hair = (op2Own(PP3UI_LOOKS, of) || ['short', 'long'])[maker ? 0 : 1]; const teal = maker !== (of === 'bigcircle' || of === 'zigzag');
+  return <g><path d="M60 58 L52 98 M88 58 L96 98 M74 58 L74 92" stroke={e} strokeWidth="7" strokeLinecap="round" /><path d="M60 58 L52 98 M88 58 L96 98 M74 58 L74 92" stroke={U.wood} strokeWidth="2.6" strokeLinecap="round" /><g transform="translate(47 8) scale(0.54)">{pp3uiSheet(of, e)}</g>
+    {op2uiPerson(e, { x: 27, y: 38, k: 0.6, body: teal ? U.teal : U.orange, hair, hairFill: hair === 'long' ? U.hairC : U.hairA, front: maker ? <path d="M36 54 L36 66 L64 66 L64 54 M32 66 L68 66 L72 98 L28 98 Z" fill={U.red} /> : null })}
+    {maker ? <g><path d="M46 78 L60 50" stroke={e} strokeWidth="6.4" strokeLinecap="round" /><path d="M46 78 L58 54" stroke={U.wood} strokeWidth="2.4" strokeLinecap="round" /><path d="M57 55 L60 44 L64 52 Z" fill={op2Own({ longline: '#3F7FD0', bigcircle: '#3E9B52', widestripes: '#CF6A14' }, of) || '#8A55BE'} stroke={e} strokeWidth="2" strokeLinejoin="round" />{op2uiHand(48, 74, e, 5.4)}</g> : <g>{op2uiHand(10, 92, e, 5)}{op2uiHand(44, 92, e, 5)}</g>}</g>; };
+// The seven tools, each alone. The tablet, the camera's back and the computer each show a lit screen with a plain picture on it.
+const pp3uiLit = (x, y, w, h) => <g stroke={OH1_INK} strokeWidth="1.6" strokeLinejoin="round"><rect x={x} y={y} width={w} height={h} rx="2" fill={PP3UI.screen} strokeWidth="2" /><path d={`M${x + 2} ${y + h - 2} L${x + w * 0.36} ${y + h * 0.5} L${x + w * 0.56} ${y + h * 0.76} L${x + w * 0.74} ${y + h * 0.56} L${x + w - 2} ${y + h - 2} Z`} fill={PP3UI.leaf} /><circle cx={x + w * 0.76} cy={y + h * 0.26} r={h * 0.12} fill={PP3UI.yellow} /></g>;
+const pp3uiTool = (t, e) => { const U = PP3UI; const g = { stroke: e, strokeWidth: 3, strokeLinejoin: 'round', strokeLinecap: 'round' };
+  if (t === 'ruler') return <g {...g} transform="rotate(-30 50 50)"><rect x="0" y="36" width="100" height="28" rx="2" fill={U.rule} />{Array.from({ length: 10 }, (_, j) => <path key={j} d={`M${9 + 9 * j} 37 L${9 + 9 * j} ${j % 5 === 4 ? 53 : 46}`} stroke={OH1_INK} strokeWidth="2" />)}</g>;
+  if (t === 'glass') return <g {...g}><path d="M64 64 L92 92" strokeWidth="17" /><path d="M64 64 L92 92" stroke={U.wood} strokeWidth="11" /><circle cx="42" cy="42" r="35" fill={U.steel} /><circle cx="42" cy="42" r="28" fill={U.glass} stroke={OH1_INK} strokeWidth="2.4" /><path d="M26 38 Q29 26 40 23" fill="none" stroke="#FFFFFF" strokeWidth="5" /></g>;
+  if (t === 'crayon') return <g {...g} transform="rotate(45 50 50)"><path d="M40 20 L46 2 L54 2 L60 20 Z" fill={U.wax} /><rect x="36" y="20" width="28" height="76" rx="3" fill={U.wax} /><path d="M36 34 L64 34 M36 82 L64 82" stroke={OH1_INK} strokeWidth="2.4" /><rect x="37.5" y="42" width="25" height="32" fill="#CDB6EC" stroke="none" /></g>;
+  if (t === 'book') return <g {...g}><path d="M4 26 L4 84 Q28 74 50 86 Q72 74 96 84 L96 26 Z" fill={U.blue} /><g stroke={OH1_INK} strokeWidth="2.6"><path d="M9 20 Q30 12 50 24 L50 80 Q30 68 9 76 Z" fill={U.paper} /><path d="M91 20 Q70 12 50 24 L50 80 Q70 68 91 76 Z" fill={U.paper} /></g><g stroke={OH1_INK} strokeWidth="2"><circle cx="29" cy="36" r="8" fill={U.yellow} /><path d="M16 64 Q24 48 31 60 Q38 52 44 68" fill={U.leaf} /><path d="M58 34 Q70 28 84 31 M58 45 Q70 39 84 42 M58 56 Q70 50 84 53" fill="none" /></g></g>;
+  if (t === 'tablet') return <g {...g}><rect x="16" y="4" width="68" height="92" rx="8" fill={U.dark} />{pp3uiLit(24, 13, 52, 70)}<circle cx="50" cy="89.5" r="2.6" fill={U.white} stroke="none" /></g>;
+  if (t === 'camera') return <g {...g}><path d="M30 30 L36 18 L56 18 L62 30 Z" fill={U.steel} /><rect x="74" y="20" width="14" height="10" rx="2" fill={U.red} /><rect x="6" y="30" width="88" height="58" rx="8" fill={U.steel} />{pp3uiLit(14, 38, 54, 42)}<circle cx="81" cy="50" r="6.4" fill={U.white} stroke={OH1_INK} strokeWidth="2.4" /><circle cx="81" cy="70" r="4.4" fill={U.white} stroke={OH1_INK} strokeWidth="2.4" /></g>;
+  return <g {...g}><path d="M40 64 L36 80 L64 80 L60 64 Z" fill={U.steel} /><rect x="8" y="8" width="84" height="58" rx="5" fill={U.dark} />{pp3uiLit(15, 15, 70, 44)}<path d="M14 80 L86 80 L94 96 L6 96 Z" fill={U.steel} /><path d="M20 85.5 L80 85.5 M17 90.5 L83 90.5" stroke={OH1_INK} strokeWidth="2.2" strokeDasharray="5 5" strokeLinecap="butt" /></g>; };
+// A child and a grown-up at a tablet, close together, both looking at it.
+const pp3uiTogether = (e) => <g>{op2uiPerson(e, { x: 68, y: 4, k: 0.78, body: OP2UI.plum, hair: 'short', hairFill: OP2UI.grayDark })}{op2uiPerson(e, { x: 28, y: 32, k: 0.62, body: OP2UI.greenLite, hair: 'short', hairFill: OP2UI.hairC })}<rect x="25" y="64" width="54" height="33" rx="5" fill={PP3UI.dark} stroke={e} strokeWidth="2.6" />{pp3uiLit(31, 69, 42, 23)}{op2uiHand(26, 84, e, 5.4)}{op2uiHand(76, 84, e, 5.8)}</g>;
+// One picture in its own 100 by 100 cell, of either kind.
+const pp3uiArtCell = (cell, e) => { const [act, ...rest] = cell.split('-'); const of = rest.join('-'); return act === 'point' || act === 'touch' ? pp3uiHand(act, of, e) : act === 'maker' || act === 'looker' ? pp3uiFriend(act, of, e) : pp3uiSheet(cell, e); };
+const pp3uiToolCell = (cell, e) => (cell === 'with-tablet' ? pp3uiTogether(e) : op2Own(PP3_TOOLS, cell) ? pp3uiTool(cell, e) : pp3uiThing(cell, e));
+// One picture (friendart:sun-boat on a tile, friendart:row.sun-boat.cat-tree on a line, learntool:ruler), at size pixels wide.
+function PP3Look({ kind = 'friendart', show = '', size = 96, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const art = kind === 'friendart';
+  const sc = pp3Scene(art ? pp3ReadArt(show) : pp3ReadTool(show)); if (!sc) return null;
+  return (
+    <svg viewBox={`-3 -3 ${sc.w + 6} ${sc.h + 6}`} width={size} height={Math.round((size * (sc.h + 6)) / (sc.w + 6))} role="img" aria-label={describeChoice(`${kind}:${show}`)} data-pp3={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {sc.pieces.map((p, i) => <g key={i} data-pp3-thing={p.what} transform={`translate(${p.x} 0)`}>{art ? pp3uiArtCell(p.what, e) : pp3uiToolCell(p.what, e)}</g>)}
+    </svg>
+  );
+}
+// Pretending, a story of our own and looking it up together (pass PP, engineer PB3: Let's pretend, Act out our own story and Look it up
+// together), drawn by the app from pp6Scene in logic.mjs. In plain terms: every picture is one square cell, 100 by 100, and in it one light
+// card with round corners, the same card for all of them, so no picture's ground or width tells a child which one is right. A row is two to
+// four cards. On a card stand a thing (the app's own icon wherever there is one), a child playing, a worker, a part of a story, a child acting
+// with only the body, a grown-up and a child with a book or a tablet, or an open book whose two pages show an animal and one thing about it.
+// The card stays light in both themes, so everything on it keeps its dark ink, and only the card's own edge takes the light rim on a dark
+// tile. A person's face and hands are the feeling faces' yellow, so no child's own skin is the one drawn. No letter, number or sign stands
+// anywhere: a question is a bubble with three dots, and a page's words are gray lines.
+const PP6UI = { card: '#F7FAFC', red: '#D9574A', blue: '#4F8FD6', blueLite: '#BBD9F2', yellow: '#F4C430', green: '#5DAE55', greenDark: '#3F8A45', teal: '#3E9A8B', plum: '#A974C4', berry: '#D94A7E', orange: '#F0913A', wood: '#B07A45', woodLite: '#D6A873', cream: '#FFF6E0', white: '#FFFFFF', gray: '#C9D1D8', grayDark: '#6F7A84',
+  dark: '#3A3F45', sky: '#CFE6F5', water: '#6CB4E0', sand: '#F0D9A0', night: '#3F5185', snow: '#FFFFFF', tube: '#C9A26B', hairA: '#5A3A22', hairB: '#2E2218', hairC: '#B9793A', hairFair: '#EBD28A', hairOld: '#F1F0EC', mouth: '#8E2F2A' };
+const pp6uiSt = { stroke: OH1_INK, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' };
+const pp6uiLine = { fill: 'none', stroke: OH1_INK, strokeWidth: 2.4, strokeLinejoin: 'round', strokeLinecap: 'round' };
+// One of the app's own icons, set with its corner at x, y and drawn at k of its size, turned by r degrees about its middle.
+const pp6uiIcon = (name, x, y, k, r = 0) => <g key={`${name}${x}.${y}`} transform={`translate(${x} ${y}) scale(${k}) rotate(${r} 50 50)`}><IconPic name={name} size={100} /></g>;
+// An arm from a sleeve to a hand, and a hand alone.
+const pp6uiArm = (d, fill, hx, hy) => op2uiArm(d, fill, OH1_INK, hx, hy);
+// What a face shows: the eyebrows, the eyes and the mouth.
+const pp6uiFace = (face) => { const eyes = face === 'shut' ? <path d="M39 30 Q43 33 46 30 M54 30 Q57 33 61 30" {...pp6uiLine} /> : <g stroke="none" fill={OH1_INK}>{[43, 57].map((x) => <circle key={x} cx={x} cy="29" r={face === 'wow' ? 3.2 : 2.4} />)}</g>;
+  const brows = { sad: 'M38 25 L46 21 M62 25 L54 21', mad: 'M38 20 L47 25 M62 20 L53 25', wow: 'M38 20 Q43 16 47 20 M53 20 Q57 16 62 20' }[face];
+  const mouth = face === 'big' ? <path d="M41 34 Q50 47 59 34 Z" fill={PP6UI.mouth} {...pp6uiSt} strokeWidth="2" /> : face === 'wow' ? <ellipse cx="50" cy="39" rx="4.4" ry="5.4" fill={PP6UI.mouth} {...pp6uiSt} strokeWidth="2" /> : <path d={{ sad: 'M43 41 Q50 34 57 41', mad: 'M43 40 Q50 36 57 40', cold: 'M42 38 L45.5 36 L49 38.5 L52.5 36 L56 38.5 L59 36.5', shut: 'M46 38 Q50 40 54 38' }[face] || 'M43 36 Q50 42 57 36'} {...pp6uiLine} />;
+  return <g>{eyes}{brows ? <path d={brows} {...pp6uiLine} strokeWidth="2.8" /> : null}{mouth}</g>; };
+// A person from the front, down to the middle, in a cell of 100: the clothes' color, the hair, the face, how far the head tips to one side, and
+// whatever is drawn over the body (inside, so the arms move and shrink with the person).
+const pp6uiWho = ({ x = 50, y = 0, k = 1, body = PP6UI.teal, hair = 'short', hairFill = PP6UI.hairA, face = 'smile', tip = 0, over = null } = {}) => <g transform={`translate(${x - 50 * k} ${y}) scale(${k})`} {...pp6uiSt}>
+  <path d="M18 98 Q16 56 38 52 L62 52 Q84 56 82 98 Z" fill={body} /><rect x="43" y="43" width="14" height="13" fill={OE3_HAND_YELLOW} />
+  <g transform={`rotate(${tip} 50 48)`}>
+    {hair === 'long' ? <path d="M30 28 Q28 4 50 4 Q72 4 70 28 L72 52 Q50 60 28 52 Z" fill={hairFill} /> : hair === 'knots' ? <g>{[37, 63].map((a) => <circle key={a} cx={a} cy="7.5" r="6.4" fill={hairFill} />)}</g> : null}
+    <circle cx="50" cy="28" r="19" fill={OE3_HAND_YELLOW} />
+    {hair === 'grandpa' ? <g>{[-1, 1].map((n) => <path key={n} d={`M${50 + n * 17} 17 Q${50 + n * 25} 20 ${50 + n * 22} 31 Q${50 + n * 17} 33 ${50 + n * 17} 17 Z`} fill={hairFill} />)}</g> : <path d="M31 26 Q29 7 50 7 Q71 7 69 26 Q61 15 50 16 Q39 15 31 26 Z" fill={hairFill} />}
+    {hair === 'parted' ? <path d="M57 9 Q57 1 64 1 Q61 5 64 11 Z" fill={hairFill} strokeWidth="2" /> : null}
+    {hair === 'grandpa' ? <path d="M33 33 Q34 49 50 50 Q66 49 67 33 Q60 38 50 34 Q40 38 33 33 Z" fill={hairFill} /> : null}
+    {hair === 'toque' ? <g><path d="M34 16 Q22 10 30 1 Q38 -5 44 0 Q50 -6 58 0 Q66 -5 71 2 Q78 11 66 16 Z" fill={PP6UI.white} /><rect x="33" y="12" width="34" height="9" fill={PP6UI.white} /></g> : null}
+    {hair === 'sunhat' ? <g><ellipse cx="50" cy="16" rx="33" ry="7" fill={PP6UI.sand} /><path d="M35 14 Q35 -3 50 -3 Q65 -3 65 14 Q50 19 35 14 Z" fill={PP6UI.sand} /></g> : null}
+    {hair === 'helmet' ? <g><path d="M30 18 Q30 -1 50 -1 Q70 -1 70 18 Z" fill={PP6UI.red} /><path d="M24 17 L76 17 L79 23 L21 23 Z" fill={PP6UI.red} /><path d="M46 3 L54 3 L55 13 L50 16 L45 13 Z" fill={PP6UI.yellow} strokeWidth="1.8" /></g> : null}
+    {pp6uiFace(face)}
+  </g>{over}</g>;
+// The child of the pretend games and of the acting, one child in one set of clothes in each lesson, so only what the child does tells one
+// picture from another, and each the hair and the clothes of that lesson's painting (P306 to P308; pass PP's screen read): Zofia's two tiny
+// knots, a yellow jumper and light sleeves, Vivek's white shirt, Birgit's fair hair and pink sweater beside Grandpa's white beard.
+const pp6uiPlay = (over, o = {}) => <g transform="translate(9 9) scale(0.82)">{pp6uiWho({ body: PP6UI.yellow, hair: 'knots', hairFill: PP6UI.hairC, over, ...o })}</g>;
+const pp6uiAct = (over, o = {}) => <g transform="translate(9 9) scale(0.82)">{pp6uiWho({ body: PP6UI.white, hair: 'parted', hairFill: PP6UI.hairB, over, ...o })}</g>;
+const pp6uiTwoArms = (fill, l, r) => <g>{pp6uiArm(l[0], fill, l[1], l[2])}{pp6uiArm(r[0], fill, r[1], r[2])}</g>;
+// A big bowl, a spoon in it and two arms mixing, the baker's and Zofia's alike, since she does what the baker does.
+const pp6uiMix = (sleeve) => <g><path d="M56 78 L70 48" stroke={OH1_INK} strokeWidth="8" /><path d="M56 78 L70 48" stroke={PP6UI.wood} strokeWidth="4" /><path d="M22 72 L78 72 Q76 99 50 99 Q24 99 22 72 Z" fill={PP6UI.blueLite} {...pp6uiSt} />{pp6uiArm('M80 78 Q92 64 76 56', sleeve, 68, 54)}{pp6uiArm('M20 74 Q10 84 18 84', sleeve, 24, 82)}</g>;
+// A little watering can, tipped, with nothing coming out: she pretends to water.
+const pp6uiCan = () => <g {...pp6uiSt}><g transform="rotate(-24 34 50)"><path d="M26 40 L46 40 L46 60 L26 60 Z" fill={PP6UI.red} /><path d="M26 54 L10 42 L7 47 L26 60 Z" fill={PP6UI.red} /><path d="M46 43 Q56 44 55 52 Q54 58 46 57" fill="none" /></g></g>;
+const pp6uiPot = (x, y) => <g transform={`translate(${x} ${y})`} {...pp6uiSt}><path d="M0 0 L0 -12" strokeWidth="3.4" stroke={PP6UI.greenDark} /><path d="M0 -6 Q-10 -8 -10 -16 Q-1 -15 0 -6 Z M0 -8 Q10 -10 10 -18 Q1 -17 0 -8 Z" fill={PP6UI.green} strokeWidth="2" /><path d="M-11 0 L11 0 L8 14 L-8 14 Z" fill={PP6UI.orange} /></g>;
+// A place a story can be in, filling the card to its inner edge.
+const pp6uiPlace = (t) => { const U = PP6UI; const box = (f) => <rect x="7" y="7" width="86" height="86" rx="5" fill={f} {...pp6uiSt} strokeWidth="2.2" />;
+  if (t === 'beach') return <g>{box(U.sky)}<path d="M8 46 L92 46 L92 70 L8 70 Z" fill={U.water} /><path d="M12 54 Q18 49 24 54 T36 54 M52 60 Q58 55 64 60 T76 60" fill="none" stroke={U.white} strokeWidth="3" strokeLinecap="round" /><path d="M8 72 Q36 60 92 68 L92 88 Q92 92 88 92 L12 92 Q8 92 8 88 Z" fill={U.sand} {...pp6uiSt} strokeWidth="2" /><circle cx="24" cy="23" r="9" fill={U.yellow} {...pp6uiSt} strokeWidth="2" /><path d="M66 84 L66 36" {...pp6uiLine} strokeWidth="3" /><path d="M42 42 Q46 20 66 20 Q86 20 90 42 Q78 36 66 42 Q54 36 42 42 Z" fill={U.red} {...pp6uiSt} strokeWidth="2.2" /></g>;
+  if (t === 'forest') return <g>{box(U.sky)}<path d="M8 74 Q50 66 92 74 L92 88 Q92 92 88 92 L12 92 Q8 92 8 88 Z" fill={U.green} {...pp6uiSt} strokeWidth="2" />{[[24, 80, 1], [76, 80, 1], [50, 88, 1.16]].map(([x, y, k]) => <g key={x} transform={`translate(${x} ${y}) scale(${k})`} {...pp6uiSt} strokeWidth="2.2"><rect x="-3.5" y="-16" width="7" height="16" fill={U.wood} /><path d="M0 -60 L16 -30 L10 -30 L19 -14 L-19 -14 L-10 -30 L-16 -30 Z" fill={U.greenDark} /></g>)}</g>;
+  if (t === 'snowhill') return <g>{box(U.blueLite)}<path d="M8 82 Q24 76 38 50 Q52 24 66 48 Q78 72 92 78 L92 88 Q92 92 88 92 L12 92 Q8 92 8 88 Z" fill={U.snow} {...pp6uiSt} strokeWidth="2.4" /><path d="M46 60 Q54 56 62 62 M28 82 Q40 76 52 82" fill="none" stroke={U.grayDark} strokeWidth="2" strokeLinecap="round" />{[[18, 20], [34, 30], [22, 46], [78, 22], [84, 44], [54, 16]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.4" fill={U.white} stroke="#356AA8" strokeWidth="1.4" />)}</g>;
+  return <g>{box(U.night)}{[[20, 20], [42, 32], [66, 16], [84, 40], [26, 46]].map(([x, y]) => <path key={x} d={`M${x} ${y - 4} L${x} ${y + 4} M${x - 4} ${y} L${x + 4} ${y}`} stroke={U.white} strokeWidth="2" strokeLinecap="round" />)}<path d="M8 70 Q50 50 92 70 L92 88 Q92 92 88 92 L12 92 Q8 92 8 88 Z" fill={U.gray} {...pp6uiSt} strokeWidth="2.2" />{[[32, 76, 9, 3.6], [62, 70, 7, 2.8], [72, 84, 10, 3.8]].map(([x, y, a, b]) => <ellipse key={x} cx={x} cy={y} rx={a} ry={b} fill={U.grayDark} {...pp6uiSt} strokeWidth="1.6" />)}</g>; };
+// Something that happens in a story: a hat in the wind, rain, a cake off its plate, a ball rolling down a slope. No one stands in it.
+const pp6uiHappens = (t) => { const U = PP6UI;
+  if (t === 'hataway') return <g>{pp6uiIcon('hat', 42, 8, 0.5, 24)}<path d="M10 40 L44 40 Q56 40 54 31 Q51 25 45 30 M10 56 L62 56 Q74 57 72 66 Q68 73 62 67 M10 72 L42 72 Q52 73 50 81 Q46 87 41 82" fill="none" stroke="#3F78B4" strokeWidth="4" strokeLinecap="round" /></g>;
+  if (t === 'raining') return <g>{pp6uiIcon('rain', 8, 0, 0.84)}<ellipse cx="50" cy="84" rx="32" ry="6.5" fill={U.water} {...pp6uiSt} strokeWidth="2.2" /></g>;
+  if (t === 'cakefall') return <g>{pp6uiIcon('cake', 22, 16, 0.56, 118)}<path d="M20 90 L80 90" {...pp6uiLine} strokeWidth="3" /><path d="M24 12 L24 26 M40 8 L40 18 M58 8 L58 16 M74 12 L74 24" {...pp6uiLine} stroke={U.grayDark} strokeWidth="3" />{[[28, 82], [74, 84], [82, 78]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" fill={U.yellow} {...pp6uiSt} strokeWidth="1.6" />)}</g>;
+  return <g><path d="M8 52 Q46 60 92 86 L92 92 L8 92 Z" fill={U.green} {...pp6uiSt} strokeWidth="2.2" />{pp6uiIcon('ball', 44, 22, 0.52)}<path d="M12 28 L34 34 M10 40 L30 45 M22 18 L40 24" {...pp6uiLine} stroke={U.grayDark} strokeWidth="3" /></g>; };
+// The grown-up with gray hair and a beard, and the child beside him, with room for a book or a tablet in front of them.
+const pp6uiPair = (child, grown, front) => <g>{pp6uiWho({ x: 34, y: 9, k: 0.7, body: PP6UI.plum, hair: 'grandpa', hairFill: PP6UI.hairOld, ...grown })}{pp6uiWho({ x: 69, y: 25, k: 0.56, body: PP6UI.berry, hair: 'long', hairFill: PP6UI.hairFair, ...child })}{front}</g>;
+// An open book, wide, with a place for a picture on each page (its left page starts at x, y, and k is its size).
+const pp6uiBook = (x, y, k, inside) => <g transform={`translate(${x} ${y}) scale(${k})`} {...pp6uiSt}><path d="M2 8 Q26 0 50 9 Q74 0 98 8 L98 66 Q74 58 50 67 Q26 58 2 66 Z" fill={PP6UI.white} /><path d="M50 9 L50 67" strokeWidth="2.2" />{inside}</g>;
+const pp6uiPicture = () => <g {...pp6uiSt} strokeWidth="2.4"><rect x="10" y="14" width="30" height="24" fill={PP6UI.sky} /><path d="M10 38 Q20 24 28 32 Q34 26 40 34 L40 38 Z" fill={PP6UI.green} /><path d="M10 47 L40 46 M10 54 L34 53 M60 20 L90 18 M60 29 L90 27 M60 38 L90 36 M60 47 L82 46" fill="none" stroke={PP6UI.grayDark} strokeWidth="3" /></g>;
+// A tablet lying in front of them: its picture, or for a page that is not right a jumble of marks.
+const pp6uiTablet = (x, y, k, wrong) => <g transform={`translate(${x} ${y}) scale(${k})`} {...pp6uiSt}><rect x="0" y="0" width="70" height="48" rx="6" fill={PP6UI.dark} /><rect x="6" y="6" width="58" height="36" rx="2" fill={wrong ? '#F6D9D5' : PP6UI.sky} strokeWidth="1.6" />{wrong ? <path d="M12 34 L20 12 L26 36 L34 10 L40 34 L48 14 L56 34 M12 14 L30 32 M58 12 L38 24" fill="none" stroke="#A83E33" strokeWidth="3.4" /> : <g strokeWidth="1.8"><path d="M7 41 Q22 20 36 32 Q48 20 63 41 Z" fill={PP6UI.green} /><circle cx="52" cy="15" r="5" fill={PP6UI.yellow} /></g>}</g>;
+const pp6uiDots = (x, y) => <g {...pp6uiSt} strokeWidth="2.2"><path d={`M${x} ${y} Q${x} ${y - 12} ${x + 15} ${y - 12} Q${x + 30} ${y - 12} ${x + 30} ${y} Q${x + 30} ${y + 10} ${x + 15} ${y + 10} L${x + 8} ${y + 17} L${x + 8} ${y + 9} Q${x} ${y + 7} ${x} ${y} Z`} fill={PP6UI.white} />{[7, 15, 23].map((d) => <circle key={d} cx={x + d} cy={y - 1} r="2.2" fill={OH1_INK} stroke="none" />)}</g>;
+// One page's animal and what the page says about it: a fish, a den in a river bank, a worm, a nest, a flower, a hive.
+const pp6uiBee = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k})`} {...pp6uiSt}><ellipse cx="44" cy="30" rx="13" ry="17" fill={PP6UI.blueLite} transform="rotate(-18 44 30)" /><ellipse cx="62" cy="30" rx="12" ry="16" fill={PP6UI.blueLite} transform="rotate(22 62 30)" /><ellipse cx="52" cy="58" rx="30" ry="20" fill={PP6UI.yellow} /><path d="M46 38.5 Q40 58 46 77.5 M60 39 Q55 58 60 77 M72 44 Q69 58 72 72" fill="none" strokeWidth="6" /><circle cx="30" cy="54" r="3" fill={OH1_INK} stroke="none" /><path d="M26 44 Q18 36 14 40 M32 41 Q28 30 22 30" fill="none" /></g>;
+const pp6uiHive = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k})`} {...pp6uiSt}><path d="M50 8 Q74 14 80 44 Q86 74 76 90 L24 90 Q14 74 20 44 Q26 14 50 8 Z" fill="#E8B44C" /><path d="M28 28 Q50 36 72 28 M20 48 Q50 58 80 48 M18 68 Q50 78 82 68" fill="none" strokeWidth="3" /><ellipse cx="50" cy="80" rx="10" ry="9" fill={PP6UI.dark} /></g>;
+const pp6uiDen = (x, y, k) => <g transform={`translate(${x} ${y}) scale(${k})`} {...pp6uiSt}><path d="M4 40 Q50 6 96 34 L96 78 L4 78 Z" fill="#A9773F" /><path d="M4 40 Q50 6 96 34 Q50 20 4 40 Z" fill={PP6UI.green} /><path d="M28 78 Q28 46 50 46 Q72 46 72 78 Z" fill={PP6UI.dark} /><path d="M4 78 L96 78 L96 94 L4 94 Z" fill={PP6UI.water} /></g>;
+const PP6UI_PAGE = { ottereat: [() => pp6uiIcon('otter', 4, 14, 0.42), () => pp6uiIcon('fish', 53, 14, 0.42)], otterplace: [() => pp6uiIcon('otter', 4, 14, 0.42), () => pp6uiDen(54, 15, 0.4)], robineat: [() => pp6uiIcon('robin', 4, 14, 0.42), () => pp6uiIcon('worm', 53, 12, 0.42)],
+  robinplace: [() => pp6uiIcon('robin', 4, 14, 0.42), () => pp6uiIcon('nest', 53, 10, 0.42)], beeeat: [() => pp6uiBee(4, 14, 0.42), () => pp6uiIcon('flower', 53, 12, 0.44)], beeplace: [() => pp6uiBee(4, 14, 0.42), () => pp6uiHive(54, 14, 0.42)] };
+// The whole of one card, by its name.
+const pp6uiDraw = (t) => { const U = PP6UI; const B1 = U.cream; const O1 = U.white; const T1 = U.berry;
+  // The things: what we really have, and what it is in the game.
+  if (['box', 'boat', 'banana', 'phone', 'plate', 'spoon'].includes(t)) return pp6uiIcon(t, 10, 10, 0.8);
+  if (t === 'wheel') return <g {...pp6uiSt}><circle cx="50" cy="50" r="33" fill="none" stroke={OH1_INK} strokeWidth="13" /><circle cx="50" cy="50" r="33" fill="none" stroke={U.grayDark} strokeWidth="7.5" /><path d="M22 46 L78 46 L78 54 L56 56 L54 79 L46 79 L44 56 L22 54 Z" fill={U.gray} /><circle cx="50" cy="51" r="8" fill={U.red} /></g>;
+  if (t === 'mic') return <g transform="rotate(28 50 50)" {...pp6uiSt}><path d="M42 42 L58 42 L55 90 L45 90 Z" fill={U.dark} /><circle cx="50" cy="26" r="18" fill={U.gray} /><path d="M35 18 Q50 26 65 18 M33 29 Q50 37 67 29 M43 9.5 Q38 26 43 42 M57 9.5 Q62 26 57 42" fill="none" strokeWidth="1.8" /><rect x="39" y="41" width="22" height="7" rx="2" fill={U.red} /></g>;
+  // A child playing with each. The driver's plate is the plate game's, turned, with two marks that show it going round.
+  if (t === 'playbox') return <g>{pp6uiPlay(pp6uiTwoArms(B1, ['M28 62 Q14 54 12 42', 10, 36], ['M72 62 Q86 54 88 42', 90, 36]), { face: 'big' })}{pp6uiIcon('box', 13, 28, 0.74)}</g>;
+  if (t === 'playbanana') return pp6uiPlay(<g>{pp6uiIcon('banana', -3, 5, 0.52, 52)}{pp6uiArm('M24 76 Q0 72 8 50', B1, 12, 42)}</g>);
+  if (t === 'playspoon') return pp6uiPlay(<g>{pp6uiIcon('spoon', 26, 40, 0.5)}{pp6uiArm('M78 78 Q74 92 60 80', B1, 53, 76)}</g>, { face: 'big' });
+  if (t === 'playplate' || t === 'actdriver') return pp6uiPlay(<g>{pp6uiIcon('plate', 24, 48, 0.52)}{t === 'actdriver' ? <g>{pp6uiTwoArms(B1, ['M22 66 Q14 62 24 58', 30, 58], ['M80 72 Q90 88 78 90', 71, 90])}<path d="M8 74 Q8 92 24 96 M8 74 L2 80 M8 74 L14 80 M92 72 Q93 58 84 50 M92 72 L98 66 M92 72 L86 65" {...pp6uiLine} strokeWidth="3" /></g> : pp6uiTwoArms(B1, ['M22 72 Q12 82 22 78', 27, 75], ['M78 72 Q88 82 78 78', 73, 75])}</g>);
+  if (t === 'actbaker') return pp6uiPlay(pp6uiMix(B1));
+  if (t === 'actgardener') return <g><g transform="translate(35 17) scale(0.74)">{pp6uiWho({ body: U.yellow, hair: 'knots', hairFill: U.hairC })}</g><g transform="translate(3 -2) scale(0.9)">{pp6uiArm('M50 82 Q64 74 58 54', B1, 54, 47)}{pp6uiCan()}</g>{pp6uiPot(18, 78)}</g>;
+  if (t === 'actfire') return pp6uiPlay(<g><path d="M66 82 L8 30" stroke={OH1_INK} strokeWidth="16" strokeLinecap="butt" /><path d="M64.5 80.6 L9.5 31.4" stroke={U.tube} strokeWidth="10.5" strokeLinecap="butt" /><ellipse cx="8" cy="30" rx="4" ry="8" transform="rotate(42 8 30)" fill={U.dark} {...pp6uiSt} />{pp6uiArm('M80 80 Q78 94 66 84', B1, 60, 76)}{pp6uiArm('M22 78 Q18 68 28 60', B1, 32, 54)}</g>, { x: 58 });
+  // The four workers.
+  if (t === 'baker') return pp6uiPlay(pp6uiMix(U.cream), { y: 3, body: U.cream, hair: 'toque', hairFill: U.hairA });
+  if (t === 'driver') return <g transform="translate(9 3) scale(0.82)">{op2uiPerson(OH1_INK, { body: U.blue, hair: 'cap', hairFill: '#2F6EB5' })}<circle cx="50" cy="83" r="24" fill="none" stroke={OH1_INK} strokeWidth="10.4" /><circle cx="50" cy="83" r="24" fill="none" stroke={U.grayDark} strokeWidth="5.4" /><path d="M30 79 L70 79 L70 85 L54 87 L53 103 L47 103 L46 87 L30 85 Z" fill={U.gray} {...pp6uiSt} strokeWidth="2" /><circle cx="50" cy="83" r="5" fill={U.red} {...pp6uiSt} strokeWidth="2" />{pp6uiArm('M22 72 Q14 78 22 74', U.blue, 27, 74)}{pp6uiArm('M78 72 Q86 78 78 74', U.blue, 73, 74)}</g>;
+  if (t === 'gardener') return pp6uiPlay(<g>{pp6uiPot(50, 84)}{pp6uiArm('M22 72 Q16 90 32 90', U.green, 38, 90)}{pp6uiArm('M78 72 Q84 90 68 90', U.green, 62, 90)}</g>, { y: 2, body: U.green, hair: 'sunhat', hairFill: U.hairB });
+  if (t === 'firefighter') return pp6uiPlay(<g><path d="M22 70 L78 70" stroke={U.yellow} strokeWidth="7" strokeLinecap="butt" /><path d="M24 40 Q8 24 -2 34 M22 36 Q10 10 -4 14" fill="none" stroke="#3F78B4" strokeWidth="4" /><path d="M87 96 Q69 97 60 84 L28 44" fill="none" stroke={OH1_INK} strokeWidth="11" /><path d="M87 96 Q69 97 60 84 L28 44" fill="none" stroke={U.red} strokeWidth="6" />{pp6uiArm('M80 80 Q80 94 68 88', U.wood, 60, 82)}{pp6uiArm('M22 80 Q18 72 32 66', U.wood, 42, 62)}</g>, { x: 57, y: 2, body: U.wood, hair: 'helmet', hairFill: U.hairA });
+  // Who, where and what happens.
+  if (PP6_WHO.includes(t)) return pp6uiIcon(t, 9, 9, 0.82);
+  if (PP6_WHERE.includes(t)) return pp6uiPlace(t);
+  if (PP6_HAPPENS.includes(t)) return pp6uiHappens(t);
+  // Acting with only the body, and the four feelings.
+  if (t === 'dig') return pp6uiAct(<g><path d="M-4 98 Q4 83 26 87 Q50 81 74 87 Q96 83 104 98 Z" fill={U.sand} {...pp6uiSt} /><path d="M36 82 Q40 68 50 68 Q60 68 64 82 Z" fill={U.sand} {...pp6uiSt} />{pp6uiTwoArms(O1, ['M20 72 Q6 84 26 86', 34, 82], ['M80 72 Q94 84 74 86', 66, 82])}{[[4, 66, 3.4], [12, 54, 2.8], [-2, 52, 2.6], [96, 66, 3.4], [88, 54, 2.8], [102, 52, 2.6]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill={U.sand} {...pp6uiSt} strokeWidth="1.6" />)}</g>, { y: 8, tip: 12 });
+  if (t === 'shiver') return pp6uiAct(<g>{pp6uiTwoArms(O1, ['M22 72 Q26 90 58 74', 66, 70], ['M78 72 Q74 92 42 80', 33, 76])}<path d="M6 40 L10 46 L5 52 L10 58 L5 64 M94 40 L90 46 L95 52 L90 58 L95 64" {...pp6uiLine} stroke="#3F78B4" strokeWidth="3.4" /></g>, { face: 'cold' });
+  if (t === 'cover') return pp6uiAct(pp6uiTwoArms(O1, ['M22 72 Q-2 40 30 10', 40, 6], ['M78 72 Q102 40 70 10', 60, 6]), { y: 3 });
+  if (t === 'sleepy') return pp6uiAct(pp6uiTwoArms(O1, ['M22 76 Q40 92 60 62', 67, 52], ['M80 76 Q92 74 82 60', 76, 53]), { face: 'shut', tip: 18 });
+  if (t === 'happy') return pp6uiAct(pp6uiTwoArms(O1, ['M24 68 Q6 50 12 24', 11, 15], ['M76 68 Q94 50 88 24', 89, 15]), { face: 'big' });
+  if (t === 'sad') return pp6uiAct(pp6uiTwoArms(O1, ['M22 70 Q12 84 16 92', 17, 95], ['M78 70 Q88 84 84 92', 83, 95]), { y: 6, face: 'sad', tip: 16 });
+  if (t === 'mad') return pp6uiAct(pp6uiTwoArms(O1, ['M20 72 Q22 88 62 80', 71, 77], ['M80 72 Q78 90 38 88', 29, 86]), { face: 'mad' });
+  if (t === 'surprised') return pp6uiAct(pp6uiTwoArms(O1, ['M22 74 Q6 66 16 50', 18, 42], ['M78 74 Q94 66 84 50', 82, 42]), { face: 'wow' });
+  // Finding out: a look, a touch, and a grown-up beside the child.
+  if (t === 'look') return <g>{pp6uiWho({ x: 36, y: 12, k: 0.72, body: T1, hair: 'long', hairFill: U.hairFair })}<path d="M50 34 L74 58" {...pp6uiLine} strokeDasharray="1 6" strokeWidth="3" />{pp6uiIcon('ball', 58, 52, 0.38)}</g>;
+  if (t === 'touch') return <g>{pp6uiWho({ x: 34, y: 10, k: 0.72, body: T1, hair: 'long', hairFill: U.hairFair })}<path d="M36 74 Q36 66 44 66 L88 66 Q94 66 94 72 L94 86 Q94 92 88 92 L44 92 Q36 92 36 84 Z" fill={U.plum} {...pp6uiSt} /><path d="M37 80 L93 80 M52 66 L52 92 M66 66 L66 92 M80 66 L80 92" stroke={U.cream} strokeWidth="2.6" /><g transform="translate(8 9) scale(0.74)">{pp6uiArm('M42 70 Q56 60 66 70', T1, 73, 74)}</g></g>;
+  if (t === 'ask') return <g>{pp6uiPair({ face: 'big', over: pp6uiArm('M78 70 Q96 56 92 30', T1, 92, 22) }, {}, null)}{pp6uiDots(64, 15)}</g>;
+  // Three pages to choose from, a fish, an otter and a nest, and her hand at the top edge of the otter's.
+  if (t === 'find') return pp6uiPair({}, {}, <g>{[8, 38, 68].map((x, i) => <g key={x} {...pp6uiSt} strokeWidth="2.2"><rect x={x} y="68" width="25" height="24" rx="2" fill={U.white} />{pp6uiIcon(['fish', 'otter', 'nest'][i], x + 2.5, 71, 0.2)}</g>)}<g transform="translate(20 20) scale(0.6)">{pp6uiArm('M88 66 Q84 78 68 78', T1, 60, 80)}</g></g>);
+  if (t === 'read') return pp6uiPair({}, { face: 'big' }, <g>{pp6uiBook(16, 58, 0.52, pp6uiPicture())}<path d="M50 36 Q53 40 50 44 M55 33 Q60 40 55 47" {...pp6uiLine} strokeWidth="2.6" /></g>);
+  if (t === 'tablet') return pp6uiPair({}, {}, pp6uiTablet(24, 60, 0.7, false));
+  if (t === 'tell') return pp6uiPair({ face: 'wow', over: pp6uiArm('M22 68 Q10 58 6 46', T1, 2, 40) }, {}, pp6uiTablet(28, 63, 0.62, true));
+  if (t === 'alone') return <g>{pp6uiWho({ x: 50, y: 25, k: 0.56, body: T1, hair: 'long', hairFill: U.hairFair })}{pp6uiTablet(26, 60, 0.7, false)}</g>;
+  if (PP6UI_PAGE[t]) return pp6uiBook(5, 17, 0.9, <g>{PP6UI_PAGE[t][0]()}{PP6UI_PAGE[t][1]()}</g>);
+  return null; };
+// One picture (stage:box on a tile, stage:row.box.boat on a line), at size pixels wide.
+function PP6Stage({ show = '', size = 96, tile = false, paper = false }) {
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK;
+  const sc = pp6Of(`stage:${show}`) ? pp6Scene(show) : null; if (!sc) return null;
+  return (
+    <svg viewBox={`-1 -1 ${sc.w + 2} ${sc.h + 2}`} width={size} height={Math.round((size * (sc.h + 2)) / (sc.w + 2))} role="img" aria-label={describeChoice(`stage:${show}`)} data-stage={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {sc.pieces.map((p, i) => <g key={i} data-stage-thing={p.what} transform={`translate(${p.x} 0)`}><rect x="1.5" y="1.5" width="97" height="97" rx="9" fill={PP6UI.card} stroke={e} strokeWidth="2.8" />{pp6uiDraw(p.what)}</g>)}
+    </svg>
+  );
+}
 // A group of things in their places (pass OE, engineer E2): a quick look at balls, stars, hearts or kites set on a slant, in a row or here and
 // there, like a placed group of dots (at, in a box of cells, DotGroup above), each thing the app's own drawing of it (IconPic) at one size, so
-// no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does.
+// no thing of a group looks bigger than another. It says how many to a screen reader, as a group of dots does. Every place and size is a
+// share of the group's own width, so on a narrow phone the whole group shrinks together, as dots do: at 320 pixels wide the last of five
+// blocks on a tray sat on the tray's rim (pass QQ, test fixer U1).
 function OE2_SpotGroup({ thing, at = [], box = null, size = 40 }) {
   const gap = Math.round(size * 0.2); const cell = size + gap;
   const [bc, br] = Array.isArray(box) ? box : [Math.max(1, ...at.map((p) => p[0] + 1)), Math.max(1, ...at.map((p) => p[1] + 1))];
   const bw = bc * size + (bc - 1) * gap; const bh = br * size + (br - 1) * gap;
   const n = at.length; const word = `${thing}${n === 1 ? '' : 's'}`;   // balls, stars, hearts and kites; the first draft's fish, whose plural takes no s, is gone
   return (
-    <div role="img" aria-label={`${n} ${word}`} data-placed-things={n} style={{ position: 'relative', width: bw, height: bh, maxWidth: '100%', margin: '0 auto' }}>
-      {at.map(([x, y], i) => <span key={i} aria-hidden="true" style={{ position: 'absolute', left: x * cell, top: y * cell, width: size, height: size, display: 'block' }}><IconPic name={thing} size={size} /></span>)}
+    <div role="img" aria-label={`${n} ${word}`} data-placed-things={n} style={{ position: 'relative', width: bw, aspectRatio: `${bw} / ${bh}`, maxWidth: '100%', margin: '0 auto' }}>
+      {at.map(([x, y], i) => <span key={i} aria-hidden="true" style={{ position: 'absolute', left: `${(x * cell * 100) / bw}%`, top: `${(y * cell * 100) / bh}%`, width: `${(size * 100) / bw}%`, height: `${(size * 100) / bh}%`, display: 'block' }}><IconPic name={thing} size="100%" /></span>)}
+    </div>
+  );
+}
+
+// A tray of dots or blocks (pass QQ, engineer KC1: kindergarten's Zero to five and Six to ten). In plain terms: the same placed groups as
+// above, inside the rim of a tray, so a group reads as one set however it is scattered, and an empty tray shows zero, where a picture of
+// no dots would show nothing at all. The empty tray is as big as a full one (the same box of cells), so its size never tells how many.
+// The rim is wood brown on paper and on a light answer tile, and a pale wood on the dark theme's tile, where brown would sink. A tray
+// with things in it says how many to a screen reader, as its group does; the empty one says it is an empty tray.
+function QQ1_Tray({ at = [], box = [3, 3], thing = null, size = 34, tile = false, paper = false, animKey = 0 }) {
+  const cell = thing ? size + Math.round(size * 0.2) : size + 8; const w = box[0] * cell - (cell - size); const h = box[1] * cell - (cell - size);
+  return (
+    <div data-tray={at.length} role={at.length ? undefined : 'img'} aria-label={at.length ? undefined : 'an empty tray'}
+      style={{ width: 'fit-content', maxWidth: '100%', boxSizing: 'border-box', margin: '0 auto', padding: tile ? 4 : 7, border: `${tile ? 2.5 : 3}px solid ${tile && C.mode === 'dark' ? '#E8DCC0' : '#7A5A3A'}`, borderRadius: 14 }}>
+      {!at.length ? <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true" style={{ display: 'block', maxWidth: '100%', height: 'auto' }} />
+        : thing ? <OE2_SpotGroup thing={thing} at={at} box={box} size={size} />
+          : <DotGroup count={at.length} at={at} box={box} size={size} tile={tile} paper={paper} animKey={animKey} />}
     </div>
   );
 }
@@ -5188,7 +6446,7 @@ function Picture(props) {
   const drawing = noted ? <NotedDrawing animKey={props.animKey}><PictureInner {...rest} /></NotedDrawing> : <PictureInner {...rest} />;
   // A picture of one thing, one short row or two such things side by side sits on a paper sized to it (pass MH); a diagram, a
   // counted row with cells of a set size and a stacked pair keep the full width their layout is measured against.
-  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather', 'tool', 'seen', 'tryit', 'life', 'needs', 'earth', 'care', 'folk', 'civic', 'craft', 'fix', 'shop', 'place', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // real since pass OM (engineer E4; after sum), day since pass OM (engineer E1; beside weigh, so the older runs the rules test reads stay whole), sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
+  const snugKind = (v) => !!v && ['pattern', 'icon', 'pic', 'art', 'face', 'faces', 'shape', 'solid', 'weigh', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather', 'tool', 'seen', 'tryit', 'life', 'needs', 'earth', 'care', 'folk', 'civic', 'music', 'dance', 'active', 'doit', 'fuel', 'craft', 'fix', 'shop', 'stage', 'place', 'making', 'made', 'friendart', 'learntool', 'handy', 'safely', 'teens', 'lay', 'sorted', 'dots', 'fill', 'hold', 'swatch', 'copy', 'item', 'spots', 'fingers', 'things', 'sticks', 'where'].includes(v.kind) && !(v.kind === 'pattern' && v.size);   // real since pass OM (engineer E4; after sum), day since pass OM (engineer E1; beside weigh, so the older runs the rules test reads stay whole), sticks since pass OF (engineer E1), where since pass OH (engineer E1), copy since pass OI (engineer E1; before item since its fix round, fix engineer FA, since pass OE's, OF's and OH's rules tests read item, spots, fingers, things, sticks and where in that order at the list's end)
   // shade since pass OM (engineer E5; after real).
   const snug = snugKind(props.visual) || (props.visual.kind === 'pair' && !props.visual.stack && snugKind(props.visual.a) && snugKind(props.visual.b));
   // The snug paper keeps the old paper's 4 pixels above and below (a 375 by 667 phone's Check answer sits 1 pixel above the fold
@@ -5211,6 +6469,9 @@ function bigScale() { if (typeof window === 'undefined') return 1; return window
 // answer end above the fold: on a 375 by 667 phone 14 lesson lines and 21 questions ended under it after the speaker joined the
 // arrows' row (the fold check, tests/e2e/fold-check.mjs). A taller phone, a tablet and a laptop draw as before.
 const SHORT_PICTURES = 0.82;
+// The list of every way to make seven or eight (split:, Every way to make a number) is six or seven rows tall, so there it draws smaller on a
+// short phone too, or Check answer ended at 710 of its 667 pixels (pass QQ, test fixer U1).
+const WAYS_LIST_SHORT = (q) => (q && q.visual && q.visual.kind === 'split' && q.visual.gone !== undefined && q.visual.n >= 7 ? (q.visual.n >= 8 ? 0.74 : SHORT_PICTURES) : null);
 // The picture to match, where a question's answers are pictures of its kind (pass NC, EARMARKS A84): drawn at the answer tile's own base
 // size for that kind, scaled as the tiles are, so the answer that is the same is drawn the same size as it (choiceFace's sizes).
 const MATCH_SIZE = { pic: 72, art: 84, item: 64, icon: 64 };
@@ -5287,18 +6548,41 @@ function shortPhone() {
 // (craft:); (engineer EB4) a problem, a thing to try or a bridge (fix:); (engineer EC1) a person, a picture of two people, or a family's food,
 // music, clothes or day (folk:); (engineer EC2) a store, a thing bought or needed, or a person buying, selling, using or working (shop:);
 // (engineer EC3) a place, a landmark or a map (place:); and (engineer EC4) a flag, Kerensa, a thing to vote on or a friend's votes (civic:).
-const ONE_PICTURE_CHOICE = /^(folk|shop|civic|craft|pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|fix|place|sticks|where):/;
+// Since pass PP (engineer PA1) an art material, what it made, or a thing glued or laid down (making:).
+// Since pass PP (engineer PA2) a child's artwork, a part of it or a way to make it (made:).
+// Since pass PP (engineer PA3) a friend's art, a hand or a friend by it (friendart:), and a tool or a thing people did not make (learntool:).
+// Since pass PP (engineer PB1) a thing that makes music, Stavros playing or still, a clap, a tap, a shake or a row of them (music:) is one too.
+// Since pass PP (engineer PB2) a music, somebody moving to it or a thing that moves like it (dance:).
+// Since pass PP (engineer PB3) a thing in a game, a worker, a part of a story, a part acted out or a page (stage:).
+// Since pass PP (engineer PC1) a child on the move or balancing, a part of a body, a thing that tips or a footprint (active:) is one too.
+// Since pass PP (engineer PC2) a person in a move, a move of a job, what happened or a row of moves (doit:) is one too.
+// Since pass PP (engineer PC3) a food, a body or a lunch (fuel:).
+// Since pass PP (engineer PC4) a hand and what it does, a step that keeps us clean, or a moment of the day (handy:).
+// Since pass PP (engineer PC5) a slide, a swing, a place in a school or what a child does there (safely:).
+// Since pass QQ (engineer KC1) a tray of dots, or an empty one (tray:3-a), and a ten frame (tenframe:7).
+// Since pass QQ (engineer KC8) two ribbons or two towers (lay:) and shapes sorted into trays (sorted:).
+const ONE_PICTURE_CHOICE = /^(tray|tenframe|lay|sorted|friendart|learntool|folk|shop|stage|civic|fuel|doit|active|dance|music|craft|making|handy|safely|teens|pic|art|icon|item|face|swatch|shape|solid|dice|fingers|fill|hold|weigh|scale|day|graph|sum|real|shade|sky|move|weather|tool|seen|tryit|life|needs|earth|care|fix|place|made|sticks|where):/;
 // How the picture tiles of pass OO's lessons stand (one rule since round two's second screen read, its MUST 1, where each bank's own line stood
 // before it): two or three in one row, and four two by two. Four stood one to a row until that read, each a small picture in a bar as wide as the
 // phone, and Things we buy's people and How families celebrate's things put Check answer under a 375 by 667 phone's fold (797 and 708). A
 // question whose bank says sideBySide (src/logic.mjs) stands the same way, whatever its pictures are. null where the rule is another one's.
-const ROW_TILE = /^(?:tool|tryit|craft|shop|care|folk|civic|earth|fix|place):/;
+// Since pass PP (engineer PB1) a music tile stands so too, but a row of three sounds and a wait (music:row.), four times as wide as it is
+// tall, which stands one under another, as wide as a tile allows, so each of its four pictures can be read.
+// Since pass PP (engineer PB2) three musics, or three pictures of a person moving (dance:), stand in one row too.
+// Since pass PP (engineer PC2) a tile of a move or of what happened (doit:) stands so too, but a row of three moves (doit:row.), three times as
+// wide as it is tall, which stands one under another, as wide as a tile allows, so each of its three pictures can be read.
+// Since pass PP (engineer PC3) two or three foods, bodies or lunches (fuel:) stand in one row too.
+const ROW_TILE = /^(?:(?:(?:friendart|learntool|tool|tryit|craft|making|handy|safely|shop|stage|care|folk|civic|dance|active|fuel|earth|fix|place|made):|music:(?!row\.))|doit:(?!row\.))/;
 const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choices.length : 0; if (n < 2 || n > 4 || !(q.sideBySide || q.choices.every((c) => ROW_TILE.test(String(c))))) return null; return `repeat(${n === 4 ? 2 : n}, minmax(0, 1fr))`; };
 // The picture above a yes or no, or above words, in pass OO's lessons on a short phone (the same read's CONSIDER 1): drawn smaller, so after an
 // answer the button under the reason stays above a 375 by 667 phone's fold too, or nearer it. A flag or a vote, the tallest of them, shrinks
 // the most; a map keeps more of its size, since the child finds a star on it. The size is the one a question whose answers are pictures has had there since pass MZ.
-const ROW_PICTURE = /^(?:tool|tryit|seen|life|needs|craft|shop|care|folk|civic|earth|fix|place)$/;
-const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && ROW_PICTURE.test(q.visual.kind) ? (q.visual.kind === 'civic' ? 0.58 : SHORT_PICTURES) : null);
+const ROW_PICTURE = /^(?:lay|sorted|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;   // teens since pass QQ (engineer KC4)   // music since pass PP (engineer PB1)   // active since pass PP (engineer PC1), its chalk path over two pictures too   // doit since pass PP (engineer PC2)
+// Since pass QQ (test fixer U2) a graph over answers two lines long (its question says short; a graph over short
+// answers fits, and its spoons read faint any smaller), the shape whose tracing is asked about (its gold start dot) and a pair above four answers in words (the
+// coin beside a penny) shrink so too: the first two put Check answer under the fold, 9 and 39 pixels, and the third ended a pixel above it.
+const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4);
+const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : SHORT_PICTURES) : null);
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -5323,6 +6607,9 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   const printGroup = React.useContext(PrintFitContext);   // a group of prints fitted together that this picture is inside (pass NF, A102)
   if (!visual) return null;
   const at = (n) => Math.round(n * k);   // a size, scaled for a question's or a lesson's own picture (k is 1 everywhere else)
+  // A group inside a tray's rim, or an empty tray (pass QQ, engineer KC1; QQ1_Tray): dots or things at their places. Five blocks in a row are
+  // drawn a little smaller than a quick look's things, so the tray and its rim fit a 320-pixel phone.
+  if ((visual.kind === 'dots' || visual.kind === 'spots') && visual.tray) return <div style={{ padding: '6px 0' }}><QQ1_Tray at={visual.at || []} box={visual.box || [3, 3]} thing={visual.kind === 'spots' ? visual.thing : null} size={k >= 1.4 ? 52 : visual.kind === 'spots' ? 36 : 34} paper animKey={animKey} /></div>;
   // Dots to count grow a little more than other pictures (60 pixels on a laptop, 40 on a phone), so a row of two or three fills
   // the paper the way a counting picture should (pass MH).
   if (visual.kind === 'dots') return <div style={{ padding: '6px 0' }}><DotGroup count={visual.count} size={visual.size || (k > 1 ? (k >= 1.4 ? 60 : 40) : 34)} frame={visual.frame || 5} snap={!!visual.snap} gap={visual.gap || 8} animate={animate} animKey={animKey} paper at={visual.at || null} box={visual.box || null} /></div>;
@@ -5338,13 +6625,16 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // Full and empty, and Which holds more? (pass OJ, engineer E1): containers and what is in them (OJ1Fill), and at pre-K 4 at one true scale, or a
   // pour (OJ1Hold).
   if (visual.kind === 'fill') return <div style={{ padding: '6px 0' }}><OJ1Fill show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
-  if (visual.kind === 'hold') return <div style={{ padding: '6px 0' }}><OJ1Hold show={visual.show || null} pour={visual.pour || null} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
+  if (visual.kind === 'hold') return <div style={{ padding: '6px 0' }}><OJ1Hold show={visual.show || null} pour={visual.pour || null} beside={visual.beside || null} size={at(typeof visual.size === 'number' ? visual.size : 130)} paper /></div>;
   // Heavy and light, and Which is heavier? (pass OK, engineer E1): things side by side, each at its real size's step (OK1Things), or a
   // balance tipped by the things' weights, or a line's three balances, which wrap two to a row on a phone (OK1Scale).
   // Now, next and later, and Morning and afternoon (pass OM, engineer E1): things of a day or skies side by side, each in its own square (OM1Day).
   if (visual.kind === 'day') return <div style={{ padding: '6px 0' }}><OM1Day show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   // Our class graph and Reading a picture graph (pass OM, engineer E2): a picture graph, its rows from its token (OM2Graph).
   if (visual.kind === 'graph') return <div style={{ padding: '6px 0' }}><OM2Graph show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : 260)} paper /></div>;
+  // Joining and taking away (kindergarten; pass QQ, engineer KC5): the same picture to ten, or dots with some crossed out, from a token that
+  // starts with k. (QQ5Sum). Read before pre-K 4's, which knows only its own tokens.
+  if (visual.kind === 'sum' && qq5Parse(visual.show)) return <div style={{ padding: '6px 0' }}><QQ5Sum show={visual.show} size={at(typeof visual.size === 'number' ? visual.size : 330)} /></div>;
   // Adding to and Taking away (pass OM, engineer E3): a story picture, the place and the ones that come or go, from its token (OM3Sum),
   // drawn wide (330, and 245 on an answer tile, so four tiles and Check answer stay above a 375 by 667 phone's fold), since every picture keeps room for four that come or go and so draws its ducks or birds
   // at about a ninth of its width (engineer E3's look at 390 by 844 found them small at 280 and 200).
@@ -5373,6 +6663,20 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // A flag, a pledge, a quiet time or a vote (pass OO, engineer EC4): one picture at 200, a thing alone at 140, a vote at 250, two side by side at
   // 280 and three at 320 (OP4Civic).
   if (visual.kind === 'civic') { const sc = op4Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OP4Civic show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.w >= 300 ? 320 : sc.w === 200 ? 280 : sc.w === 130 ? 250 : /^bit\./.test(visual.show) || CIVIC_THING.test(`civic:${visual.show}`) ? 140 : 200)} paper /></div>; }
+  // A child's artwork (pass PP, engineer PA2): four side by side at 330, three at 320, two at 260 and one alone at 150 (PP2Made).
+  if (visual.kind === 'made') { const sc = pp2Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP2Made show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w === 100 ? 150 : sc.w === 200 ? 260 : sc.w === 300 ? 320 : 330)} paper /></div>; }
+  // Music (pass PP, engineer PB1): one picture at 170, a thing alone at 140, two side by side at 270 and three at 320, a row of three sounds and
+  // a wait at 300, rows one under another at 270 and the teacher's row over Graciela's at 280 (PP4Music).
+  if (visual.kind === 'music') { const sc = pp4Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP4Music show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.rows ? (sc.cells.length > 1 ? 270 : sc.cells[0].two ? 280 : 300) : sc.w >= 300 ? 320 : sc.w === 200 ? 270 : sc.cells[0].back === 'room' ? 170 : 140)} paper /></div>; }
+  // Music, and somebody moving to it (pass PP, engineer PB2): one picture at 180, two side by side at 290, three or four at 340 (PP5Dance).
+  if (visual.kind === 'dance') { const sc = pp5Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP5Dance show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w === 100 ? 180 : sc.w === 200 ? 290 : 340)} paper /></div>; }
+  // A move or a balance (pass PP, engineer PC1): one picture at 170, two side by side at 270, three at 320 and the chalk path at 230 (PP7Active).
+  if (visual.kind === 'active') { const sc = pp7Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP7Active show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 140 : sc.w >= 300 ? 320 : sc.w === 220 ? 230 : sc.w === 200 ? 270 : 170)} paper /></div>; }
+  // Moves in order (pass PP, engineer PC2): one picture at 150, two moves in a row or two pictures side by side at 270 and three at 320, a row of
+  // three moves at 280, rows one under another at 250 and Mom's two over Briony's two at 230 (PP8Doit).
+  if (visual.kind === 'doit') { const sc = pp8Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP8Doit show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc ? 150 : sc.rows ? (sc.cells.length > 1 ? 250 : 280) : sc.cells[0].two ? 230 : sc.w >= 300 ? 320 : sc.w >= 200 ? 270 : sc.w > 100 ? 190 : 150)} paper /></div>; }
+  // A food, a body or a lunch (pass PP, engineer PC3): one picture at 180, two side by side at 290, three or four at 340 (PP9Fuel).
+  if (visual.kind === 'fuel') { const sc = pp9Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><PP9Fuel show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w === 100 ? 180 : sc.w === 200 ? 290 : 340)} paper /></div>; }
   // The weather (pass ON, engineer E2): a day's weather or a season at 250, as a whole sky is; a sun hat, an umbrella, a kite or a coat alone
   // at 130, as a lone sun or moon is (ON2Weather).
   if (visual.kind === 'weather') return <div style={{ padding: '6px 0' }}><ON2Weather show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : (on2Scene(visual.show || '') && on2Scene(visual.show || '').w === 200 ? 250 : 130))} paper /></div>;
@@ -5395,12 +6699,29 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // A person, a picture of two people, or a family's food, music, clothes or day (pass OO, engineer EC1), as wide as what stands in it.
   if (visual.kind === 'folk') { const sc = op1Scene(visual.show || ''); return <div style={{ padding: '6px 0' }}><OP1Folk show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : !sc || sc.w <= 100 ? 140 : sc.w <= 130 ? 190 : sc.w <= 220 ? 260 : 330)} paper /></div>; }
   // A store, a thing bought or needed, a step of buying, or the people in a service, one or two to four side by side (pass OO, engineer EC2).
+  if (visual.kind === 'stage') { const n = (pp6Read(visual.show || '') || [0]).length; return <div style={{ padding: '6px 0' }}><PP6Stage show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : [130, 230, 300, 330][n - 1])} paper /></div>; }
   if (visual.kind === 'shop') { const n = (op2Read(visual.show || '') || [0]).length; return <div style={{ padding: '6px 0' }}><OP2Shop show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : [130, 230, 300, 330][n - 1])} paper /></div>; }
+  // A friend's art, or a tool that helps us learn (pass PP, engineer PA3), one alone at 150, two side by side at 230, three at 300, four at 330.
+  if (visual.kind === 'friendart' || visual.kind === 'learntool') { const n = ((visual.kind === 'friendart' ? pp3ReadArt : pp3ReadTool)(visual.show || '') || [0]).length; return <div style={{ padding: '6px 0' }}><PP3Look kind={visual.kind} show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : [150, 230, 300, 330][n - 1])} paper /></div>; }
   // Things to build with, tools and things built (pass OO, engineer EB3), one alone at 130, two side by side at 230, three at 300, four at 330.
+  // An art material, what it made or a picture made of many things (pass PP, engineer PA1), as wide as what stands in it.
+  if (visual.kind === 'making') { const w = (pp1Scene(visual.show || '') || { w: 100 }).w; return <div style={{ padding: '6px 0' }}><PP1Making show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : w <= 100 ? 130 : w <= 150 ? 190 : w <= 210 ? 230 : w <= 320 ? 300 : 330)} paper /></div>; }
   if (visual.kind === 'craft') { const n = (oo8Read(visual.show || '') || [0]).length; return <div style={{ padding: '6px 0' }}><OO8Craft show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : [130, 230, 300, 330][n - 1])} paper /></div>; }
+  // A hand and what it does, a step that keeps us clean, or a moment of the day (pass PP, engineer PC4), as wide as what stands in it.
+  if (visual.kind === 'handy') { const w = (pp10Scene(visual.show || '') || { w: 100 }).w; return <div style={{ padding: '6px 0' }}><PP10Handy show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : w <= 100 ? 130 : w <= 210 ? 230 : w <= 320 ? 300 : 330)} /></div>; }
+  if (visual.kind === 'teens') return <div style={{ padding: '6px 0' }}><QQ4Teens show={visual.show || ''} size={at(Math.round(qq4Scene(visual.show || '').w * 0.88))} /></div>;
+  if (visual.kind === 'safely') { const w = (pp11Scene(visual.show || '') || { w: 100 }).w; return <div style={{ padding: '6px 0' }}><PP11Safely show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : w <= 100 ? 130 : w <= 210 ? 230 : w <= 320 ? 300 : 330)} /></div>; }
+  // Two ribbons or towers (pass QQ, engineer KC8): ribbons as wide as a phone's card allows, towers narrower, since they are tall; and shapes
+  // in their trays, about as big as a shape in a row is, however many trays there are.
+  if (visual.kind === 'lay') { const p = qq8LayRead(visual.show || ''); return <div style={{ padding: '6px 0' }}><QQ8Lay show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : p && p.up ? (p.lens.length > 1 ? 118 : 66) : 270)} /></div>; }
+  if (visual.kind === 'sorted') { const s = qq8SortScene(visual.show || ''); return <div style={{ padding: '6px 0' }}><QQ8Sort show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : s ? Math.min(300, Math.round(s.w * 1.75)) : 260)} /></div>; }
   if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} pose={visual.pose || null} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   if (visual.kind === 'weigh') return <div style={{ padding: '6px 0' }}>{Array.isArray(visual.on) || Array.isArray(visual.scales) ? <OK1Scale on={visual.on || null} scales={visual.scales || null} size={at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150))} paper /> : <OK1Things show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 100)} paper />}</div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
+  // The ways to make a number, in rows, or some dots beside a cloth (pass QQ, engineer KC6).
+  if (visual.kind === 'split') return <div style={{ padding: '6px 0' }}><QQ6Split visual={visual} k={k} /></div>;
+  // A hundred chart, only the rows a line or a question needs (pass QQ, engineer KC6).
+  if (visual.kind === 'hundred') return <div style={{ padding: '6px 0' }}><QQ6Hundred visual={visual} k={k} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
   // shown all three ways, each drawn still, since a child counts them.
   if (visual.kind === 'fingers') return <div style={{ padding: '6px 0' }}><OE3Fingers count={visual.count} size={at(typeof visual.size === 'number' ? visual.size : 110)} /></div>;
@@ -5425,7 +6746,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     return <div key={animKey} data-faces="" style={{ padding: '6px 0', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10, justifyItems: 'center', maxWidth: 300, margin: '0 auto' }}>{fs.map((f, i) => <div key={`${animKey}-${f}`} className={animate ? 'edu-drift' : undefined} style={{ animationDelay: `${i * 0.35}s`, width: fs.length % 2 && i === fs.length - 1 ? 'calc((100% - 10px) / 2)' : '100%', maxWidth: 120, gridColumn: fs.length % 2 && i === fs.length - 1 ? '1 / -1' : undefined }}><FeelingFace feeling={f} size={120} /></div>)}</div>; }
   // A shape with no color of its own takes the paper's green, B.green, in both themes (pass MA): the dark theme's mint was 1.7
   // to 1 on the almond paper, and pass CY's rule gives every drawing on paper the light palette.
-  if (visual.kind === 'shape') return <div key={animKey} className={animate ? 'edu-drift' : undefined} style={{ padding: '6px 0' }}><ShapePic name={visual.name} variant={visual.variant || null} color={SWATCH[visual.colour] || B.green} size={at(visual.size === 'big' ? 140 : visual.size === 'small' ? 50 : 110)} /></div>;
+  if (visual.kind === 'shape') return <div key={animKey} className={animate ? 'edu-drift' : undefined} style={{ padding: '6px 0' }}><ShapePic name={visual.name} variant={visual.variant || null} color={SWATCH[visual.colour] || B.green} dot={!!visual.dot} size={at(visual.size === 'big' ? 140 : visual.size === 'small' ? 50 : 110)} /></div>;
   // Here the dots (above), the tens and an array are on the paper (paper), where since pass NE (EARMARKS A92) the dots wear the paper's
   // own green as a rim and the tens and an array draw in it; since pass NF (EARMARKS A98) a clock and a fraction bar (the last line of
   // this function) are told so too, and draw in the paper's palette, B.
@@ -5433,7 +6754,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'array') return <div style={{ padding: '6px 0' }}><ArrayPic rows={visual.rows} cols={visual.cols} paper /></div>;
   if (visual.kind === 'numberline') return <div style={{ padding: '6px 0' }}><NumberLine parts={visual.parts} mark={visual.mark} /></div>;
   if (visual.kind === 'clock') return <div style={{ padding: '6px 0' }}><ClockPic hour={visual.hour} minute={visual.minute} paper /></div>;
-  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} /></div>;
+  if (visual.kind === 'picto') return <div key={animKey}><PictoGraph rows={visual.rows} fit={!!visual.fit} match={!!visual.match} k={visual.short ? k : 1} /></div>;
   // Two things side by side: two shapes, two colors, two groups of dots. Each half is any picture
   // this function can draw, so "red and blue are colors" shows red beside blue, not red alone.
   if (visual.kind === 'pair') {
@@ -5512,7 +6833,12 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // A pair marked full (pass OM, the fix engineer, the screen read's B-S1: Shadow play's two wall scenes of a teddy bear moving, whose
     // line is too long to stack them above a phone's fold) sets its halves side by side across the whole card, each at full size, so
     // each scene draws about 145 pixels on a 375 phone where 85 percent of 46 drew 118; no older lesson's pair is marked full.
-    const shrinkOf = (v) => !(stack || v.step || visual.full);
+    // Two pours (pass QQ, test fixer U2) set their halves full too, each told of the other's pour, so both draw at one scale (OJ1Hold).
+    const pours = !stack && [first, second].every((v) => v && v.kind === 'hold' && Array.isArray(v.pour)); const full = !!visual.full || pours;
+    const poured = (v, other) => (pours ? { ...v, beside: other.pour } : v);
+    // A number a lesson teaches a child to write or read, beside its group (big, pass QQ's screen read), draws large and whole: at 85 percent
+    // of 44 pixels it stood about 27 tall beside a tray four times its height, though "this is how we write one" is what the line teaches.
+    const shrinkOf = (v) => !(stack || v.step || full || v.big);
     // A row in a stacked pair (pass MW: one cup above two cups, One cat, two cats and Words that change) takes the pair's whole width:
     // its pictures take shares of the row's width, so a row that only wrapped its content drew its cups at a third the size of the
     // one cup above, a size the words never mention; at the whole width they draw about as big as the one above them.
@@ -5531,15 +6857,19 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // Its rows and the pair itself drop their 6-pixel bands (round one's screen check, pass MX: 36 pixels a pair, so Next stays on a
     // 375 by 667 phone on One cat, two cats' second line and four more lines sit clear of the fold).
     const tight = (v) => (rowed && v && v.kind === 'row' ? { ...v, tight: true } : v);
+    // Two groups of more than five, one above the other (pass QQ's screen read), each take two rows, and with 22 pixels between the groups and
+    // 10 between a group's own rows six blocks over seven read as one heap of four rows, so the groups stand farther apart.
+    // On a short phone groups given a size of their own keep the old gap: Tap the other group's Check answer has one pixel to spare there.
+    const heaps = stack && !together && [first, second].some((v) => v && !v.at && (v.kind === 'things' ? v.count : counted(v)) > 5);
     // A stacked pair's two rows draw at one scale (round one's code read, pass NK): each row scaled to its own largest picture, so on Any
     // size, any turn's tenth line the big red triangle in the top row drew 88 pixels wide, as big as the plain triangle in the row below. Each
     // row is handed the other's pictures (peers) and scales to the largest of both, so big and little hold across the two rows.
     const peered = (v, other) => (stack && v && v.kind === 'row' && other && other.kind === 'row' ? { ...v, peers: (other.items || []).slice(0, 3) } : v);
     const half = (v, i) => { if (!v.kind) return <Item key={i} spec={`${v.shape}-${v.colour}`} size={96} />;
-      return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : visual.full ? '50%' : '46%', ...(visual.full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
+      return <div key={`${animKey}-${i}`} className={animate ? 'edu-drift' : undefined} style={{ position: 'relative', animationDelay: `${i * 0.5}s`, maxWidth: stack ? '100%' : full ? '50%' : '46%', ...(full ? { flex: '1 1 0' } : null), ...rowWide(v), ...(together ? { width: `${(natural(v) / widest) * 100}%` } : null), ...(v.step ? stepTile(true) : null) }}>{shrinkOf(v) ? <div style={{ transform: 'scale(0.85)' }}><Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} /></div> : <Picture visual={v} note={false} bare big={bigHalf(v)} lesson={lessonHalf(v)} />}{v.step ? <StepBadge n={v.step} pal={B} /> : null}</div>; };
     // A pair whose two halves stand on one floor (align: 'end', pass OD's round one screen read: What the book told us's mothers and
     // babies) sets them at the row's foot, so a baby drawn smaller stands beside its mother rather than floating at her middle.
-    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : 10) : visual.full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(grown(peered(tight(oneBeside(first, second)), second)), 0)}{half(grown(peered(tight(oneBeside(second, first)), first)), 1)}</div>;
+    const drawn = <div data-pair="" style={{ padding: rowed ? 0 : '6px 0', display: 'flex', flexDirection: stack ? 'column' : 'row', justifyContent: 'center', alignItems: !stack && visual.align === 'end' ? 'flex-end' : 'center', gap: stack ? (rowed ? 2 : heaps ? (first && first.size && shortPhone() ? 10 : 28) : 10) : full ? 8 : 28, ...(together ? { width: '100%', maxWidth: widest, margin: '0 auto' } : null), ...(rowed ? { width: '100%', maxWidth: Math.round(110 / 0.31), margin: '0 auto' } : null) }}>{half(poured(grown(peered(tight(oneBeside(first, second)), second)), second), 0)}{half(poured(grown(peered(tight(oneBeside(second, first)), first)), first), 1)}</div>;
     // Writings shown together are fitted together (pass NF, EARMARKS A102): a pair whose pictures are all prints, a stacked pair inside it
     // too, is one group (PrintFitGroup), each print fitted to its own room as before and all of them then drawn at the smallest of those
     // sizes, the size the longest needs, so a line that compares writings draws them at one size. Spaces between words' line 7 drew Brown
@@ -5640,7 +6970,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // ends, and a second row sat about 25 pixels off center). A run on one row is drawn exactly as before, and the gap takes no
     // height of its own (line height 0, set at the middle).
     return (
-      <p style={{ fontSize: visual.grow || lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: 6, margin: '6px 0', textAlign: 'center', color: B.green, textWrap: 'balance' }}>
+      <p style={{ fontSize: visual.big ? Math.round(66 * Math.max(1, k)) : visual.grow || lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: visual.big ? 2 : 6, lineHeight: visual.big ? 1.1 : undefined, margin: '6px 0', textAlign: 'center', color: B.green, textWrap: 'balance' }}>
         {parts.map((ch, i) => (ch[0] === ' '
           ? <span key={`${animKey}-${i}`} style={{ fontSize: `${ch.length * 100}%`, letterSpacing: 6 * ch.length, lineHeight: 0, verticalAlign: 'middle' }}>{' '}</span>
           : <span key={`${animKey}-${i}`} className={animate ? 'edu-grow' : undefined}
@@ -6447,7 +7777,13 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // the tub (tryit:) does too, for the same reason. Since pass OO (engineer EB4) a problem, a bridge, a change or a step (fix:ball.first) does
   // too, and a thing to try alone (fix:tube) keeps the small box. Since pass OO (engineer EC3) a place or a map (place:) does too. Since pass OO (engineer EC4) a flag, Kerensa in a scene or a vote (civic:) does too, drawn
   // at 140, so a flag's stars can be seen; a thing to vote on alone (civic:bear) keeps the small box.
-  const wide = (c) => /^(look|print|row|sum|graph|move|seen):|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^day:(?:morning|afternoon)\d/.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
+  // Since pass PP (engineer PB1) a row of sounds, or Stavros playing or still (music:row.ccwc, music:play.drum), does too.
+  // Since pass PP (engineer PB2) a music or somebody moving (dance:) does too, drawn at 140, so its notes and its lines can be counted.
+  // Since pass PP (engineer PC1) a move or a balance (active:) does too, so its feet and its knees can be seen.
+  // Since pass PP (engineer PC2) a row of moves, a move of a job or what happened (doit:row.coat.123, doit:throw.step) does too.
+  // Since pass PP (engineer PC3) a lunch, a heart or somebody moving, resting or feeling something (fuel:) does too, drawn at 140, so each food on a
+  // tray and each beat can be seen; a food or a thing alone (fuel:rice) keeps the small box.
+  const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance):|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {
     const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -7815,9 +9151,9 @@ function spreadLabels(items, lo, hi, gap = 2) {
 // A drawn arrow (pictures sit on paper in both themes, so its default is the paper palette's green; until pass MR it was the live
 // palette's, a pale mint on the dark theme's light paper board).
 function Arrow({ d, color = B.green }) { return <path d={d} fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" markerEnd="url(#eduArrow)" />; }
-function Diagram({ children, label }) {
+function Diagram({ children, label, view = '0 0 160 100' }) {
   return (
-    <svg viewBox="0 0 160 100" width="100%" role="img" aria-label={label} style={{ display: 'block', maxWidth: 560, margin: '0 auto' }}>
+    <svg viewBox={view} width="100%" role="img" aria-label={label} style={{ display: 'block', maxWidth: 560, margin: '0 auto' }}>
       <defs><marker id="eduArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke" /></marker></defs>
       {children}
     </svg>
@@ -8063,7 +9399,9 @@ function AtomPic() {
 }
 function NumberLinePic({ from = -5, to = 5, mark = null, marks = [] }) {
   const n = to - from; const x = (v) => 14 + ((v - from) / n) * 132; const dots = mark === null ? marks : [mark, ...marks];
-  const every = n > 14 ? 2 : 1; const size = n > 14 ? 4.4 : 5.2;
+  // A short line from zero is a young child's, who reads its numbers to count on and back: they are half again as big, about fifteen dots
+  // tall on a phone (they were ten), and the empty room above and below the line is left off (pass QQ, test fixer U1).
+  const young = from === 0 && n <= 10; const every = n > 14 ? 2 : 1; const size = n > 14 ? 4.4 : young ? 7.8 : 5.2; const low = young ? 73 : 70;
   // Which numbers are written under the line: the dots' own numbers first, then zero and the two ends, then every other number
   // (or every number on a short line) that has room beside those already written (pass MR: a dot at -9 wrote its number between
   // -10 and -8, and the three ran together as "-10-9-8"). A dot's number with no room under the line, beside the other dot's,
@@ -8077,9 +9415,9 @@ function NumberLinePic({ from = -5, to = 5, mark = null, marks = [] }) {
     else if (dots.includes(v)) (room(above, v) ? above : written).push(v);
   }
   return (
-    <Diagram label={`A number line from ${from} to ${to}`}>
+    <Diagram label={`A number line from ${from} to ${to}`} view={young ? '0 34 160 44' : undefined}>
       <line x1="8" y1="50" x2="152" y2="50" stroke="#2E2E2E" strokeWidth="1.4" />
-      {Array.from({ length: n + 1 }, (_, i) => from + i).map((v) => <g key={v}><line x1={x(v)} y1={v === 0 ? 40 : 44} x2={x(v)} y2={v === 0 ? 60 : 56} stroke="#2E2E2E" strokeWidth={v === 0 ? 1.6 : 1} />{written.includes(v) && <text x={x(v)} y="70" {...DIAGRAM_TEXT} fontSize={size}>{v}</text>}{above.includes(v) && <text x={x(v)} y="36" {...DIAGRAM_TEXT} fontSize={size}>{v}</text>}</g>)}
+      {Array.from({ length: n + 1 }, (_, i) => from + i).map((v) => <g key={v}><line x1={x(v)} y1={v === 0 ? 40 : 44} x2={x(v)} y2={v === 0 ? 60 : 56} stroke="#2E2E2E" strokeWidth={v === 0 ? 1.6 : 1} />{written.includes(v) && <text x={x(v)} y={low} {...DIAGRAM_TEXT} fontSize={size}>{v}</text>}{above.includes(v) && <text x={x(v)} y="36" {...DIAGRAM_TEXT} fontSize={size}>{v}</text>}</g>)}
       {dots.map((v, i) => <circle key={i} cx={x(v)} cy="50" r="4" fill={i === 0 ? B.gold : '#3E7CB1'} stroke="#2E2E2E" strokeWidth="1" />)}
     </Diagram>
   );
@@ -18297,9 +19635,22 @@ function EduSphereScreens() {
     // Since pass OO (engineer EA3) a try or a thing in the tub (tryit:) draws by OO3Try at 130 (200 in a More Info box), and a thing alone at 92.
     // Since pass OO (engineer EB3) a thing to build with, a tool or a thing built (craft:) draws by OO8Craft at 96 (80 in a More Info box).
     // Since pass OO (engineer EC1) a person, a picture of two people, or a family's food, music, clothes or day (folk:) draws by OP1Folk at 100, a picture or a day a little wider.
+    // Since pass PP (engineer PB1) music (music:) draws by PP4Music: a row of three sounds and a wait 272 wide, two pictures side by side at 120, three at 96.
     // Since pass OO (engineer EC2) a store, a thing bought or needed, or a person buying or working (shop:) draws by OP2Shop at the same size.
+    // Since pass PP (engineer PA2) a child's artwork, a part of it or a way to make it (made:) draws by PP2Made at 96 (80 in a More Info box).
+    // Since pass PP (engineer PA3) a friend's art (friendart:) or a tool that helps us learn (learntool:) draws by PP3Look at 100 (80 in a More Info box).
+    // Since pass PP (engineer PB3) a thing in a game, a worker, a part of a story, a part acted out or a page (stage:) draws by PP6Stage at that size,
+    // and it, a job for the hands or a healthy step (handy:) and a place or a safe way (safely:) at 120 where two stand side by side, as a move does
+    // (the screen read: a person on a slide or in a hall was small at 96, with room to spare in the tile).
     // Since pass OO (engineer EB4) a problem, a bridge, a change or a step (fix:) draws by OO9Fix at 130 (200 in a More Info box), and a thing to try at 92.
-    const choiceFace = (c, k = 1, paper = false) => (/^folk:[a-z.]+$/.test(c) ? <OP1Folk show={c.slice(5)} size={/^folk:(?:photo\.|supper$|party$|parade$)/.test(c) ? (paper ? 150 : Math.round(116 * k)) : Math.round((paper ? 80 : 100) * k)} tile={!paper} paper={paper} /> : /^shop:[a-z.-]+$/.test(c) ? <OP2Shop show={c.slice(5)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^civic:[a-z0-9.+]+$/.test(c) ? <OP4Civic show={c.slice(6)} size={Math.round((paper ? (CIVIC_THING.test(c) ? 64 : 140) : q && Array.isArray(q.choices) && q.choices.length === 2 ? 116 : 92) * k)} tile={!paper} paper={paper} /> : /^craft:[a-z.]+$/.test(c) ? <OO8Craft show={c.slice(6)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^tryit:[a-z.]+$/.test(c) ? <OO3Try show={c.slice(6)} size={/\.alone$/.test(c) ? (paper ? 64 : Math.round(92 * k)) : paper ? 200 : Math.round(130 * k)} tile={!paper} paper={paper} /> : /^fix:[a-z.]+$/.test(c) ? <OO9Fix show={c.slice(4)} size={/\./.test(c) ? (paper ? 200 : Math.round(130 * k)) : paper ? 64 : Math.round(92 * k)} tile={!paper} paper={paper} /> : /^place:[a-z.]+$/.test(c) ? <OP3Place show={c.slice(6)} size={paper ? 200 : Math.round(130 * k)} tile={!paper} paper={paper} /> : /^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))} size={Math.round((holdPair && !paper ? 112 : 84) * k)} tile={!paper} paper={paper} /> : /^weigh:[a-z]+$/.test(c) ? <OK1Things show={[c.slice(6)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^day:[a-z0-9]+$/.test(c) ? <OM1Day show={[c.slice(4)]} size={paper && /^day:(?:morning|afternoon)\d/.test(c) ? 160 : Math.round((paper ? 80 : 110) * k)} tile={!paper} paper={paper} /> : /^real:[a-z]+$/.test(c) ? <OM4Thing show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^shade:[a-z.]+$/.test(c) ? <OM5Shade show={c.slice(6)} size={paper && /^shade:cast\./.test(c) ? 240 : Math.round((/^shade:cast\./.test(c) ? 150 : /^shade:onwall\./.test(c) ? 96 : 84) * k)} tile={!paper} paper={paper} /> : /^sky:[a-z.-]+$/.test(c) ? <OM6Sky show={c.slice(4)} size={paper && /^sky:(?:day|night)/.test(c) ? 200 : Math.round((/^sky:(?:day|night)/.test(c) ? 120 : 84) * k)} tile={!paper} paper={paper} /> : /^seen:[a-z-]+$/.test(c) ? <OO2Seen show={c.slice(5)} size={paper ? 200 : Math.round((threeScenes ? 130 : 120) * k)} tile={!paper} paper={paper} /> : /^care:[a-z.+]+$/.test(c) ? <OO7Care show={c.slice(5)} size={Math.round((paper ? 110 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 116 : 86) * k)} tile={!paper} paper={paper} /> : /^needs:[a-z.-]+$/.test(c) ? <OO5Needs show={c.slice(6)} size={Math.round((paper ? 110 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 108 : 84) * k * ((oo5Scene(c.slice(6), q && Array.isArray(q.choices) ? q.choices : null) || { w: 100 }).w / 100))} tile={!paper} paper={paper} beside={q && Array.isArray(q.choices) ? q.choices : null} /> : /^earth:[a-z.]+$/.test(c) ? <OO6Earth show={c.slice(6)} size={Math.round((paper ? 110 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 108 : 84) * k * ((oo6Scene(c.slice(6)) || { w: 100 }).w / 100))} tile={!paper} paper={paper} /> : /^weather:[a-z-]+$/.test(c) ? <ON2Weather show={c.slice(8)} size={paper && on2Scene(c.slice(8)) && on2Scene(c.slice(8)).w === 200 ? 200 : Math.round((on2Scene(c.slice(8)) && on2Scene(c.slice(8)).w === 200 ? (threeScenes ? 130 : 120) : 84) * k)} tile={!paper} paper={paper} /> : /^life:[a-z.-]+$/.test(c) ? <OO4Life show={c.slice(5)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^move:[a-z.]+$/.test(c) ? <ON1Move show={c.slice(5)} size={paper ? 200 : Math.round(130 * k)} tile={!paper} paper={paper} /> : /^tool:[a-z.-]+$/.test(c) ? <OO1Tool show={c.slice(5)} size={Math.round(100 * k)} tile={!paper} paper={paper} /> : /^graph:[a-z0-9.]+$/.test(c) ? <OM2Graph show={c.slice(6)} size={paper ? 190 : Math.round(190 * k)} tile={!paper} paper={paper} /> : /^sum:[a-z0-9.]+$/.test(c) ? <OM3Sum show={c.slice(4)} size={paper ? 330 : sumFour ? 286 : Math.round(245 * k)} tile={!paper} paper={paper} /> : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? <OK1Scale scales={[c.slice(6)]} size={Math.round(90 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
+    // Since pass PP (engineer PA1) an art material, what it made, or a thing glued or laid down (making:) draws by PP1Making at 96 (80 in a More Info box).
+    // Since pass PP (engineer PB2) a music, or somebody moving to it (dance:), draws by PP5Dance at 130, or as wide as its tile's inside (140 in a More Info box).
+    // Since pass PP (engineer PC1) a move, a balance, a thing that tips or a footprint (active:) draws by PP7Active, two at 120 and three at 96.
+    // Since pass PP (engineer PC2) a move, a move of a job or what happened (doit:) draws by PP8Doit: a row of three moves 240 wide, three pictures side by side at 96.
+    // Since pass PP (engineer PC3) a food, a body or a lunch (fuel:) draws by PP9Fuel at 100, or 130 where two stand side by side.
+    // Since pass QQ (engineer KC4) a group past ten (teens:) draws by QQ4Teens, as wide as its tile allows, one tile under another.
+    // Since pass QQ (engineer KC8) two ribbons (lay:h.) draw by QQ8Lay at 150 (130 in a More Info box), two towers (lay:v.) at 88, and sorted shapes (sorted:) by QQ8Sort at 190.
+    const choiceFace = (c, k = 1, paper = false) => (/^teens:[a-z0-9.-]+$/.test(c) ? <QQ4Teens show={c.slice(6)} size={Math.round(300 * k)} tile={!paper} /> : /^lay:[hv0-9.]+$/.test(c) ? <QQ8Lay show={c.slice(4)} size={Math.round((/^lay:v/.test(c) ? (paper ? 72 : 88) : paper ? 130 : 150) * k)} /> : /^sorted:[a-z0-9.+]+$/.test(c) ? <QQ8Sort show={c.slice(7)} size={Math.round((paper ? 150 : /^sorted:graph/.test(c) ? 160 : 190) * k)} /> : /^(?:friendart|learntool):[a-z.-]+$/.test(c) ? <PP3Look kind={c.split(':')[0]} show={c.split(':')[1]} size={Math.round((paper ? 80 : 100) * k)} tile={!paper} paper={paper} /> : /^dance:[a-z.+]+$/.test(c) ? <PP5Dance show={c.slice(6)} size={Math.round((paper ? 140 : 130) * k)} tile={!paper} paper={paper} /> : /^folk:[a-z.]+$/.test(c) ? <OP1Folk show={c.slice(5)} size={/^folk:(?:photo\.|supper$|party$|parade$)/.test(c) ? (paper ? 150 : Math.round(116 * k)) : Math.round((paper ? 80 : 100) * k)} tile={!paper} paper={paper} /> : /^shop:[a-z.-]+$/.test(c) ? <OP2Shop show={c.slice(5)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^stage:[a-z.]+$/.test(c) ? <PP6Stage show={c.slice(6)} size={Math.round((paper ? 80 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 120 : 96) * k)} tile={!paper} paper={paper} /> : /^civic:[a-z0-9.+]+$/.test(c) ? <OP4Civic show={c.slice(6)} size={Math.round((paper ? (CIVIC_THING.test(c) ? 64 : 140) : q && Array.isArray(q.choices) && q.choices.length === 2 ? 116 : 92) * k)} tile={!paper} paper={paper} /> : /^making:[a-z.]+$/.test(c) ? <PP1Making show={c.slice(7)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^made:[a-z.]+$/.test(c) ? <PP2Made show={c.slice(5)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^music:[a-z.]+$/.test(c) ? <PP4Music show={c.slice(6)} size={Math.round((/^music:row\./.test(c) ? (paper ? 240 : 272) : paper ? (/^music:(?:play|still)\./.test(c) ? 130 : 64) : q && Array.isArray(q.choices) && q.choices.length === 2 ? 120 : 96) * k)} tile={!paper} paper={paper} /> : /^active:[a-z0-9.]+$/.test(c) ? <PP7Active show={c.slice(7)} size={Math.round((paper ? 130 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 120 : 96) * k)} tile={!paper} paper={paper} /> : /^doit:[a-z0-9.-]+$/.test(c) ? <PP8Doit show={c.slice(5)} size={Math.round((/^doit:row\./.test(c) ? (paper ? 220 : 240) : paper ? (/^doit:(?:throw|coat|plant)\./.test(c) ? 130 : 80) : q && Array.isArray(q.choices) && q.choices.length === 2 ? 120 : 96) * k)} tile={!paper} paper={paper} /> : /^fuel:[a-z.]+$/.test(c) ? <PP9Fuel show={c.slice(5)} size={paper ? (/\./.test(c) ? 140 : 64) : Math.round((q && Array.isArray(q.choices) && q.choices.length === 2 ? 130 : 100) * k)} tile={!paper} paper={paper} /> : /^craft:[a-z.]+$/.test(c) ? <OO8Craft show={c.slice(6)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^handy:[a-z.]+$/.test(c) ? <PP10Handy show={c.slice(6)} size={Math.round((paper ? 80 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 120 : 96) * k)} /> : /^safely:[a-z.]+$/.test(c) ? <PP11Safely show={c.slice(7)} size={Math.round((paper ? 80 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 120 : 96) * k)} /> : /^tryit:[a-z.]+$/.test(c) ? <OO3Try show={c.slice(6)} size={/\.alone$/.test(c) ? (paper ? 64 : Math.round(92 * k)) : paper ? 200 : Math.round(130 * k)} tile={!paper} paper={paper} /> : /^fix:[a-z.]+$/.test(c) ? <OO9Fix show={c.slice(4)} size={/\./.test(c) ? (paper ? 200 : Math.round(130 * k)) : paper ? 64 : Math.round(92 * k)} tile={!paper} paper={paper} /> : /^place:[a-z.]+$/.test(c) ? <OP3Place show={c.slice(6)} size={paper ? 200 : Math.round(130 * k)} tile={!paper} paper={paper} /> : /^look:/.test(c) ? <LookGroup token={c} k={k} tile={!paper} /> : /^sticks:[a-z0-9-]+$/.test(c) ? <OF1_Sticks show={c.slice(7)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^where:[a-z.-]+$/.test(c) ? <WhereScene show={c.slice(6)} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^fill:[a-z]+-[a-z]+$/.test(c) ? <OJ1Fill show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^hold:[a-z]+-[a-z]+$/.test(c) ? <OJ1Hold show={[c.slice(5)]} sizeBy={(q && Array.isArray(q.choices) ? q.choices : []).filter((x) => oj1HoldOf(x))} size={Math.round((holdPair && !paper ? 112 : 84) * k)} tile={!paper} paper={paper} /> : /^weigh:[a-z]+$/.test(c) ? <OK1Things show={[c.slice(6)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^day:[a-z0-9]+$/.test(c) ? <OM1Day show={[c.slice(4)]} size={paper && /^day:(?:morning|afternoon)\d/.test(c) ? 160 : Math.round((paper ? 80 : 110) * k)} tile={!paper} paper={paper} /> : /^real:[a-z]+$/.test(c) ? <OM4Thing show={[c.slice(5)]} size={Math.round(80 * k)} tile={!paper} paper={paper} /> : /^shade:[a-z.]+$/.test(c) ? <OM5Shade show={c.slice(6)} size={paper && /^shade:cast\./.test(c) ? 240 : Math.round((/^shade:cast\./.test(c) ? 150 : /^shade:onwall\./.test(c) ? 96 : 84) * k)} tile={!paper} paper={paper} /> : /^sky:[a-z.-]+$/.test(c) ? <OM6Sky show={c.slice(4)} size={paper && /^sky:(?:day|night)/.test(c) ? 200 : Math.round((/^sky:(?:day|night)/.test(c) ? 120 : 84) * k)} tile={!paper} paper={paper} /> : /^seen:[a-z-]+$/.test(c) ? <OO2Seen show={c.slice(5)} size={paper ? 200 : Math.round((threeScenes ? 130 : 120) * k)} tile={!paper} paper={paper} /> : /^care:[a-z.+]+$/.test(c) ? <OO7Care show={c.slice(5)} size={Math.round((paper ? 110 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 116 : 86) * k)} tile={!paper} paper={paper} /> : /^needs:[a-z.-]+$/.test(c) ? <OO5Needs show={c.slice(6)} size={Math.round((paper ? 110 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 108 : 84) * k * ((oo5Scene(c.slice(6), q && Array.isArray(q.choices) ? q.choices : null) || { w: 100 }).w / 100))} tile={!paper} paper={paper} beside={q && Array.isArray(q.choices) ? q.choices : null} /> : /^earth:[a-z.]+$/.test(c) ? <OO6Earth show={c.slice(6)} size={Math.round((paper ? 110 : q && Array.isArray(q.choices) && q.choices.length === 2 ? 108 : 84) * k * ((oo6Scene(c.slice(6)) || { w: 100 }).w / 100))} tile={!paper} paper={paper} /> : /^weather:[a-z-]+$/.test(c) ? <ON2Weather show={c.slice(8)} size={paper && on2Scene(c.slice(8)) && on2Scene(c.slice(8)).w === 200 ? 200 : Math.round((on2Scene(c.slice(8)) && on2Scene(c.slice(8)).w === 200 ? (threeScenes ? 130 : 120) : 84) * k)} tile={!paper} paper={paper} /> : /^life:[a-z.-]+$/.test(c) ? <OO4Life show={c.slice(5)} size={Math.round((paper ? 80 : 96) * k)} tile={!paper} paper={paper} /> : /^move:[a-z.]+$/.test(c) ? <ON1Move show={c.slice(5)} size={paper ? 200 : Math.round(130 * k)} tile={!paper} paper={paper} /> : /^tool:[a-z.-]+$/.test(c) ? <OO1Tool show={c.slice(5)} size={Math.round(100 * k)} tile={!paper} paper={paper} /> : /^graph:[a-z0-9.]+$/.test(c) ? <OM2Graph show={c.slice(6)} size={paper ? 190 : Math.round(190 * k)} tile={!paper} paper={paper} /> : /^sum:[a-z0-9.]+$/.test(c) ? <OM3Sum show={c.slice(4)} size={paper ? 330 : sumFour ? 286 : Math.round(245 * k)} tile={!paper} paper={paper} /> : /^scale:[a-z]+\.[a-z]+\.(?:left|level|right)$/.test(c) ? <OK1Scale scales={[c.slice(6)]} size={Math.round(90 * k)} tile={!paper} paper={paper} /> : /^row:[a-z.]+$/.test(c) ? <OI1Row items={c.slice(4).split('.')} size={Math.round((c.split('.').length > 4 ? 42 : 52) * (paper ? 1 : k))} tile={!paper} label /> : /^fingers:\d+$/.test(c) ? <OE3Fingers count={Number(c.split(':')[1])} size={Math.round(84 * k)} tile={!paper} /> : /^things:[a-z]+-\d+(?:-(?:big|little))?$/.test(c) ? <OE3Things count={Number(c.split('-')[1])} name={c.slice(7).split('-')[0]} cell={Math.round(34 * (OE3_BLOCK_LOOK[c.split('-')[2]] || 1) * k)} tile={!paper} /> : qq1TrayOf(c) ? <QQ1_Tray at={qq1TrayOf(c).at} box={qq1TrayOf(c).box} size={Math.round((paper ? 34 : 24) * k)} tile={!paper} paper={paper} /> : /^tenframe:\d+$/.test(c) ? <TenFrame filled={Number(c.split(':')[1])} size={Math.round((paper ? 34 : 28) * k)} /> : /^dots:(\d+)$/.test(c) ? <DotGroup count={Number(c.split(':')[1])} size={Math.round(28 * k)} frame={dotFrame || 5} snap={dotFrame > 0} tile={!paper} paper={paper} /> : /^parts:\d+-\d+$/.test(c) ? <PartsGroup a={Number(c.slice(6).split('-')[0])} b={Number(c.slice(6).split('-')[1])} apart={partsDrawnApart} size={Math.round(28 * k)} tile={!paper} paper={paper} /> : /^shape:/.test(c) ? <ShapePic name={c.split(':')[1]} color={paper ? B.green : undefined} size={Math.round((c.endsWith(':big') ? 88 : c.endsWith(':small') ? 34 : c.endsWith(':medium') ? 58 : 64) * k)} /> : /^tens:(\d+)$/.test(c) ? <TensGroup count={Number(c.split(':')[1])} size={Math.round(14 * k)} paper={paper} /> : /^bar:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} size={Math.round(18 * k)} tile={!paper} /> : /^tower:(\d+)$/.test(c) ? <BarPic length={Number(c.split(':')[1])} vertical size={Math.round(14 * k)} tile={!paper} /> : /^solid:/.test(c) ? <SolidPic name={c.slice(6).split('#')[0]} color={paper ? B.green : undefined} size={Math.round(64 * k)} tile={!paper} /> : /^shares:/.test(c) ? <SharesPic shape={c.split(':')[1]} cut={c.split(':')[2]} shaded={Number(c.split(':')[3] || 0)} size={Math.round(72 * k)} /> : /^dice:/.test(c) ? <DicePic pips={Number(c.split(':')[1].split('#')[0])} size={Math.round(64 * k)} /> : /^pic:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><StudentPicture name={c.slice(4).split('#')[0]} size={Math.round(72 * k)} tile={!paper} /></span> : /^art:/.test(c) ? <span style={{ display: 'flex', justifyContent: 'center' }}><ColorThumb picture={c.slice(4).split('#')[0]} size={Math.round(84 * k)} thing /></span> : /^icon:drawing~/.test(c) || (printTiles && /^icon:/.test(c)) ? <IconPic name={c.slice(5)} size={Math.round(84 * k)} grow={printTiles ? PRINT_TILE_GROW[c.slice(5)] || null : null} tile={!paper} /> : /^icon:/.test(c) ? <IconPic name={c.slice(5)} size={Math.round(64 * k)} tile={!paper} grow={q.visual && q.visual.kind === 'copy' ? OI1_ICON_GROW[c.slice(5)] || null : null} /> : /^face:/.test(c) ? <FeelingFace feeling={c.slice(5).split('#')[0]} size={Math.round(84 * k)} /> : /^swatch:/.test(c) ? <Swatch colour={c.slice(7)} size={Math.round(64 * k)} tile={!paper} /> : /^item:/.test(c) ? <Item spec={c.slice(5)} size={Math.round(64 * k)} tile={!paper} /> : /^clock:/.test(c) ? <ClockPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(80 * k)} paper={paper} /> : /^digital:/.test(c) ? <DigitalPic hour={Number(c.split(':')[1])} minute={Number(c.split(':')[2])} size={Math.round(96 * k)} tile={!paper} /> : /^array:/.test(c) ? <ArrayPic rows={Number(c.slice(6).split('x')[0])} cols={Number(c.slice(6).split('x')[1])} size={Math.round(12 * k)} paper={paper} /> : /^print:/.test(c) ? <PrintWords text={c.slice(6)} size={Math.round(22 * k)} paper={paper} /> : sentenceWritings(q.choices) ? <FitText size={Math.round(26 * k)} min={14} style={{ fontWeight: 700 }}>{c}</FitText> : /^[A-Za-z]$/.test(c) && loneLetterAmongPictures(q.choices) ? <span data-tile-letter="" style={{ display: 'block', fontSize: Math.round(LETTER_TILE * k), fontWeight: 700, lineHeight: 1.1 }}>{c}</span> : c);
     // More Info (pass MH): why each wrong choice does not fit, the one picked now first, in words that remember earlier rounds.
     const pickedNow = checked ? (readAloud ? [...wrongPicks, ...(wasCorrect ? [] : [String(given)])] : (wasCorrect ? [] : [String(given)])) : [];
     const insight = q.type === 'choice' ? choiceInsight(q, pickedNow, qHistory) : null;
@@ -18313,6 +19664,10 @@ function EduSphereScreens() {
     // Four of pass OO's tiles, two by two, under a picture of their own (Things we buy's people, round two's second screen read) draw smaller
     // still, so the button after a right answer ends above that fold too.
     const pictureScale = !shortPictures ? 1 : q.visual && q.choices.length === 4 && rowTileColumns(q) ? 0.7 : SHORT_PICTURES;
+    // Three groups of dots under a picture or a number (One more, one less, Which is bigger? and Tracing numbers), five rows of dots or more
+    // in all, draw a little smaller and closer to their tiles' edges there, or Check answer ended at 672 to 709 (pass QQ, test fixer U1).
+    const dotRows = shortPhone() && q.type === 'choice' && !!q.visual && Array.isArray(q.choices) && q.choices.length === 3 && q.choices.every((c) => /^dots:\d+$/.test(String(c))) ? q.choices.reduce((n, c) => n + Math.ceil(Number(String(c).slice(5)) / 5), 0) : 0;
+    const closeDots = dotRows >= 5;
     // Answers that are all shapes keep 2 pixels above and below there, not 6 (round one's screen read, pass NK: three big shapes on Rectangles'
     // same-shape question ended Check answer at 675 on a 375 by 667 phone in the dark theme, and four on Any size, any turn's at 669).
     // Real things too since pass OM (engineer E4): Balls, blocks, cans and cones' shape over three real things ended Check answer at 705.
@@ -18401,7 +19756,7 @@ function EduSphereScreens() {
           {shownQ.prompt !== '' && readAlongOver(<p data-question-text="" style={{ fontSize: 20, fontWeight: 600, margin: shortPhone() ? '0 0 10px' : '0 0 14px', textAlign: 'center', textWrap: 'balance', scrollMarginTop: 12 }}>{wholeHyphens(shownQ.prompt)}</p>, lookFor(askedAt[1], C.surface))}
           {/* The question's own picture draws bigger (pass MH, Mikey), except when its answers are pictures of the same kind (a
               turtle to match among animal answers), so the one that is the same never looks a different size from the answer. */}
-          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? pictureScale : (shortPhone() && ROW_PICTURE_SHORT(q)) || 1} /></div>}
+          {q.visual && !cardHides && <div data-question-picture="" style={{ margin: shortPhone() ? '0 0 10px' : '0 0 14px' }}><Picture visual={copyPieceSize(q) ? { ...shownVisual, size: copyPieceSize(q), overRows: q.choices.every((c) => /^row:/.test(String(c))) } : Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)) && matchSize(q.visual, printTiles) ? { ...shownVisual, size: matchSize(q.visual, printTiles) } : seenVisual} note={record.preview ? undefined : false} big={!copyPieceSize(q) && !(Array.isArray(q.choices) && q.choices.some((c) => String(c).startsWith(`${q.visual.kind}:`)))} shrink={shortPictures ? pictureScale : (shortPhone() && (ROW_PICTURE_SHORT(q) || WAYS_LIST_SHORT(q))) || 1} /></div>}
           {q.type === 'choice' && cardUp ? (
             // The grown-up's card stands in the answers' place until Ready (Q91 (a), pass NG; GrownUpCard above). Since round one's reads
             // (pass NG) Ready brings the question back into view when the page was scrolled past it to reach Ready (at 320 by 568 the card
@@ -18481,12 +19836,12 @@ function EduSphereScreens() {
                 // Since pass OD a button of words keeps room for the scroll cue as a block of words does (data-cue-room, keepCueRoom): the
                 // cue before a pick at 320 by 568 lay on What should we change?'s last word in Make it better (cue-words, the pass's browser
                 // run). Its words end short of the cue only while the cue shows beside them; a picture's button keeps none.
-                const face = heard || cardNumber ? null : choiceFace(c, pictureScale); const wordsRoom = typeof face === 'string';
+                const face = heard || cardNumber ? null : choiceFace(c, closeDots ? 0.9 : pictureScale); const wordsRoom = typeof face === 'string';
                 return (
                   // A word answer says itself for a child who cannot read; a picture answer never does, because naming it would
                   // hand over the answer, nor, since pass MC, a single letter (choiceSpeaks reads only the choice, never which one is right).
-                  <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(c, q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
-                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
+                  <button key={c} type="button" data-choice={c} data-heard-choice={heard ? '' : undefined} data-choice-last={c === q.choices[q.choices.length - 1] ? '' : undefined} data-cue-room={wordsRoom ? '' : undefined} aria-label={heard ? c : cardNumber ? `Button ${cardNumber}` : pictureName} onClick={() => { if (!checked) { if (readAloud) { playTap(); if (choiceSpeaks(q, c)) speak(qq5Aloud(c), q.voices ? { voices: q.voices } : {}); } setGiven(c); } }}
+                    style={{ opacity: ruledOut && !checked ? (C.mode === 'dark' ? 0.72 : 0.5) : 1, fontFamily: FONT, fontSize: choiceFont(q.choices), textAlign: 'center', textWrap: 'balance', padding: scenesUnder ? (!onPhone ? '10px 3px' : scenesRow ? '4px 3px' : '6px 10px') : `${shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${wordsRoom ? 'calc(10px + var(--cue-room, 0px))' : sumFour ? '3px' : '10px'} ${standIn ? 34 : shortPictures ? (itemAnswers ? 2 : 6) : closeDots ? 6 : 12}px ${sumFour ? 3 : 10}px`, ...(standIn ? { position: 'relative' } : null), minWidth: 0, overflowWrap: /^-?[\d.,\/ ]+$/.test(c) ? 'normal' : 'anywhere', whiteSpace: /^-?[\d.,\/ ]+$/.test(c) ? 'nowrap' : 'normal', borderRadius: 10, background: bg, border: `2px solid ${border}`, color: C.ink, cursor: checked ? 'default' : 'pointer', minHeight: 48, ...(holdPair ? { aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center' } : null), ...(threeScenes && c === q.choices[2] ? { gridColumn: '1 / -1', justifySelf: 'center', width: `calc(50% - ${shortPhone() ? 4 : 5}px)` } : null) }}>
                     {heard ? <HeardChoice text={heard} /> : cardNumber ? <span data-card-number={cardNumber} style={{ fontSize: 28, fontWeight: 700 }}>{cardNumber}</span> : face}
                     {standIn && <ReplaceNote pal={C} style={{ right: 8, bottom: 5 }} />}
                   </button>
@@ -18588,7 +19943,7 @@ function EduSphereScreens() {
                   pad and the voice say "Start at the green dot and follow the arrow." (pass MN, Mikey's answer to Q49; the arrow since round
                   one's screen check, since a closed line traced the other way did start at its dot) until the finger starts the next line;
                   the line is always there, its words changing, so a screen reader announces it. */}
-              <TracePad letter={q.answer} paths={tracePaths} disabled={checked} tone={checked ? (wasCorrect ? 'good' : 'bad') : null} checkDirection={!!q.checkDirection}
+              <TracePad letter={q.answer} paths={tracePaths} tight={!!q.visual && shortPhone()} disabled={checked} tone={checked ? (wasCorrect ? 'good' : 'bad') : null} checkDirection={!!q.checkDirection}
                 onBackward={() => { setTraceNote(TRACE_BACK_WORDS); if (readAloud) speak(TRACE_BACK_WORDS); }}
                 onChange={(next) => { if (next.length > tracePaths.length) setTraceNote(''); setTracePaths(next); setGiven(next.length ? JSON.stringify(next) : ''); }} />
               <p role="status" data-trace-note="" style={{ margin: traceNote && !checked ? '8px 0 0' : 0, fontSize: 16, fontWeight: 600, textAlign: 'center', color: C.ink }}>{!checked ? traceNote : ''}</p>

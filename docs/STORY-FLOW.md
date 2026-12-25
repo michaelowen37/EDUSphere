@@ -1,14 +1,14 @@
 # Story flow audit
 
-Generated 2026-12-24. 136 of 944 stories have at least one paragraph that reads robotic (choppy: three or more sentences in a row of six words or fewer; monotone: four or more sentences in a row within three words of one length; then, then: two sentences in a row starting with Then). A story's closing moral, a short refrain by design, is exempt from the choppy rule, and single-word sentences (a sound, a shout, a beat) do not count toward it. Pre-K 3 to grade 2 are held at zero by a rule test. Grades 3 and up were read by hand on 2026-09-28 (pass FQ): the flags that remain there are deliberate short sentences, lists, dialogue or step sequences, kept on purpose, so a flag from grade 3 up is a prompt to read, not an order to rewrite.
+Generated 2026-12-24. 136 of 975 stories have at least one paragraph that reads robotic (choppy: three or more sentences in a row of six words or fewer; monotone: four or more sentences in a row within three words of one length; then, then: two sentences in a row starting with Then). A story's closing moral, a short refrain by design, is exempt from the choppy rule, and single-word sentences (a sound, a shout, a beat) do not count toward it. Pre-K 3 to grade 2 are held at zero by a rule test. Grades 3 and up were read by hand on 2026-09-28 (pass FQ): the flags that remain there are deliberate short sentences, lists, dialogue or step sequences, kept on purpose, so a flag from grade 3 up is a prompt to read, not an order to rewrite.
 
 ## By grade
 
 | Grade | Stories | Flagged | Paragraphs flagged |
 |---|---|---|---|
-| PK3 | 102 | 0 | 0 |
-| PK4 | 125 | 0 | 0 |
-| K | 113 | 0 | 0 |
+| PK3 | 113 | 0 | 0 |
+| PK4 | 139 | 0 | 0 |
+| K | 119 | 0 | 0 |
 | 1 | 39 | 0 | 0 |
 | 2 | 23 | 0 | 0 |
 | 3 | 79 | 27 | 34 |
@@ -200,10 +200,10 @@ Generated 2026-12-24. 136 of 944 stories have at least one paragraph that reads 
 | Grade | Kind | Story | Paragraphs |
 |---|---|---|---|
 | K | story | my-brain-and-senses | 1 and 2 of 6 |
-| K | story | my-clear-voice | 2 and 3 of 5 |
+| K | story | my-clear-voice | 2 and 3 of 6 |
 | K | story | my-space-and-my-no | 1 and 2 of 7 |
 | K | story | my-space-and-my-no | 2 and 3 of 7 |
-| K | story | remember-it | 1 and 2 of 6 |
+| K | story | remember-it | 1 and 2 of 7 |
 | K | story | syllables | 2 and 3 of 7 |
 | 1 | story | counting-to-120 | 5 and 6 of 8 |
 | 1 | story | hours-and-half-hours | 2 and 3 of 8 |
@@ -214,7 +214,7 @@ Generated 2026-12-24. 136 of 944 stories have at least one paragraph that reads 
 
 ## Even stretches and Then after Then across a paragraph break, early years
 
-65 cross a paragraph break: four sentences in a row of four words or more within three words of one length (monotone), or a Then right after a Then. Smooth one by lengthening or shortening one sentence of the four, or by joining two.
+57 cross a paragraph break: four sentences in a row of four words or more within three words of one length (monotone), or a Then right after a Then. Smooth one by lengthening or shortening one sentence of the four, or by joining two.
 
 | Grade | Kind | Story | Rule | Paragraphs |
 |---|---|---|---|---|
@@ -224,28 +224,24 @@ Generated 2026-12-24. 136 of 944 stories have at least one paragraph that reads 
 | K | story | ask-plan-build | monotone | 3 and 4 of 7 |
 | K | story | beat-and-sound | monotone | 2 and 3 of 6 |
 | K | story | beat-and-sound | monotone | 3 and 4 of 6 |
+| K | story | because-k | monotone | 3 and 4 of 6 |
 | K | story | brushing-teeth | monotone | 5 and 6 of 7 |
 | K | story | coins-k | monotone | 3 and 4 of 7 |
 | K | story | comparing-numbers | monotone | 2 and 3 and 4 of 7 |
 | K | story | do-it-again | monotone | 3 and 4 of 6 |
-| K | story | emergencies-and-helmets | monotone | 4 and 5 and 6 of 7 |
+| K | story | earning-income | monotone | 2 and 3 of 6 |
 | K | story | fair-shares | monotone | 3 and 4 of 6 |
-| K | story | fair-shares | monotone | 4 and 5 of 6 |
 | K | story | first-next-then-last | monotone | 2 and 3 of 6 |
 | K | story | first-then-do | monotone | 1 and 2 of 5 |
 | K | story | first-then-do | monotone | 2 and 3 of 5 |
-| K | story | hot-and-cold | monotone | 5 and 6 of 7 |
-| K | story | kinds-of-weather | monotone | 5 and 6 of 7 |
 | K | story | letter-names | monotone | 5 and 6 of 7 |
-| K | story | living-or-not | monotone | 4 and 5 of 7 |
 | K | story | magnets-k | monotone | 5 and 6 of 7 |
 | K | story | making-ten | monotone | 3 and 4 and 5 of 7 |
-| K | story | my-plate | monotone | 1 and 2 of 7 |
 | K | story | near-far-left-right | monotone | 3 and 4 of 7 |
 | K | story | near-far-left-right | monotone | 4 and 5 of 7 |
 | K | story | our-pledges | monotone | 2 and 3 of 7 |
 | K | story | portions-and-allergies | monotone | 3 and 4 of 7 |
-| K | story | rules-and-helpers | monotone | 4 and 5 and 6 of 7 |
+| K | story | remember-it | monotone | 5 and 6 of 7 |
 | K | story | safe-online-k | monotone | 1 and 2 of 6 |
 | K | story | spending-and-saving | monotone | 1 and 2 of 6 |
 | K | story | syllables | then, then | 5 and 6 of 7 |
@@ -254,12 +250,9 @@ Generated 2026-12-24. 136 of 944 stories have at least one paragraph that reads 
 | K | story | tracing-curve-capitals | monotone | 1 and 2 of 7 |
 | K | story | tracing-letters | monotone | 1 and 2 and 3 of 7 |
 | K | story | tracing-letters | monotone | 4 and 5 of 7 |
-| K | story | tracing-small-letters | monotone | 2 and 3 of 7 |
 | K | story | voices-and-instruments | monotone | 1 and 2 of 6 |
-| K | story | voices-and-instruments | monotone | 4 and 5 of 6 |
 | K | story | wants-needs-and-choices | monotone | 2 and 3 of 6 |
 | K | story | what-is-data | monotone | 3 and 4 of 7 |
-| K | story | what-plants-need | monotone | 4 and 5 and 6 of 7 |
 | K | story | which-way-we-read | monotone | 5 and 6 of 7 |
 | 1 | story | animal-needs | monotone | 4 and 5 of 7 |
 | 1 | story | counting-to-120 | monotone | 1 and 2 of 8 |
@@ -275,7 +268,6 @@ Generated 2026-12-24. 136 of 944 stories have at least one paragraph that reads 
 | 1 | story | teen-numbers | monotone | 1 and 2 of 7 |
 | 1 | story | tens-and-ones | monotone | 4 and 5 and 6 of 7 |
 | 1 | story | trace-small-letters-4 | monotone | 1 and 2 of 7 |
-| 1 | story | writing-numbers | monotone | 3 and 4 of 7 |
 | 2 | story | complete-sentences | monotone | 1 and 2 of 7 |
 | 2 | story | hard-or-soft | monotone | 1 and 2 of 7 |
 | 2 | story | producers-and-consumers | monotone | 3 and 4 of 7 |

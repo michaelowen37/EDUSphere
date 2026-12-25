@@ -8452,7 +8452,7 @@ const qtecuiJar = (n, e) => <g><path d="M24 22 Q10 28 10 42 L10 86 Q10 97 22 97 
 // The bank: a stone front with a roof and pillars, a coin on the roof. Its window shows the coins inside, when they are to be counted.
 const qtecuiBank = (e, n = null) => { const U = QTECUI; return <g {...qtecuiSt(e)}><path d="M4 30 L50 4 L96 30 Z" fill={U.stoneDark} />{n === null ? qtecuiCoin(50, 21, 7, OH1_INK, true) : null}<rect x="10" y="30" width="80" height="58" fill={U.stone} /><rect x="4" y="88" width="92" height="9" fill={U.stoneDark} />
   {n === null ? <g><rect x="16" y="36" width="10" height="52" fill={U.cloud} /><rect x="34" y="36" width="10" height="52" fill={U.cloud} /><rect x="56" y="36" width="10" height="52" fill={U.cloud} /><rect x="74" y="36" width="10" height="52" fill={U.cloud} /></g>
-    : <g><rect x="16" y="37" width="68" height="46" rx="3" fill={U.glass} />{qtecuiRows(n, 50, 74.6 - (Math.ceil(n / 5) - 1) * 13.2, 5.8, 5, OH1_INK)}</g>}</g>; };
+    : <g><rect x="16" y="37" width="68" height="46" rx="3" fill={U.glass} />{qtecuiRows(n, 50, 74.6 - (Math.ceil(n / 5) - 1) * 12.4, 5.4, 5, OH1_INK)}</g>}</g>; };
 const qtecuiPay = (e) => <g data-pay="3">{qtecuiCoin(34, 90, 8, e)}{qtecuiCoin(52, 90, 8, e)}{qtecuiCoin(70, 90, 8, e)}</g>;
 const qtecuiSmall = (node) => <g transform="translate(10 -2) scale(0.8)">{node}</g>;
 const qtecuiApron = <g><path d="M38 54 L38 66 L62 66 L62 54" fill="none" stroke={OH1_INK} strokeWidth="2.4" /><path d="M34 64 L66 64 L70 98 L30 98 Z" fill={OP2UI.white} /></g>;
@@ -8500,10 +8500,15 @@ const qtecuiCell = (tok, e) => { const f = qtecRead(tok); const U = OP2UI; const
     default: return null; } };
 // One picture (money:jar.4 on a tile), or two or three side by side on a line (money:tag.kite.6+jar.2), at size pixels wide.
 function QTECMoney({ show = '', size = 100, tile = false, paper = false }) {
-  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const toks = qtecOf(`money:${show}`) ? String(show).split('+') : null; if (!toks) return null; const w = toks.length * 112 - 12;
+  const e = tile && C.mode === 'dark' && !paper ? OH1_RIM : OH1_INK; const toks = qtecOf(`money:${show}`) ? String(show).split('+') : null; if (!toks) return null;
+  // On a card, coins alone are cut to their own rows, with no empty box around them, and two prices with the coins to pay them stand the
+  // prices over the coins, in rows of five with a space between, so every coin is big enough to count on a phone (pass QT's screen read).
+  const alone = !tile && toks.length === 1 && /^coins\./.test(toks[0]); const pay = !tile && toks.length === 3 && /^tag\.[a-z]+\.\d+\+tag\.[a-z]+\.\d+\+coins\.\d+$/.test(show); const own = pay ? Number(toks[2].slice(6)) : 0;
+  const w = (pay ? 2 : toks.length) * 112 - 12; const [top, tall] = alone ? (Number(toks[0].slice(6)) > 5 ? [28, 45] : [38, 26]) : pay ? [-1, 130] : [-5, 106];
   return (
-    <svg viewBox={`-3 -5 ${w + 6} 106`} width={size} height={Math.round((size * 106) / (w + 6))} role="img" aria-label={describeChoice(`money:${show}`)} data-money={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
-      {toks.map((t, i) => <g key={`${t}${i}`} data-money-cell={t} transform={`translate(${i * 112} 0)`}>{qtecuiCell(t, e)}</g>)}
+    <svg viewBox={`-3 ${top} ${w + 6} ${tall}`} width={size} height={Math.round((size * tall) / (w + 6))} role="img" aria-label={describeChoice(`money:${show}`)} data-money={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      {(pay ? toks.slice(0, 2) : toks).map((t, i) => <g key={`${t}${i}`} data-money-cell={t} transform={`translate(${i * 112} 0)`}>{qtecuiCell(t, e)}</g>)}
+      {pay ? <g data-money-cell={toks[2]}><path d="M4 101 L208 101" stroke={e} strokeWidth="1.6" strokeDasharray="4 5" />{Array.from({ length: own }, (_, i) => qtecuiCoin(106 + (i - (own - 1) / 2) * 19.6 + (own > 5 ? (i < 5 ? -4 : 4) : 0), 116, 9.2, e))}</g> : null}
     </svg>
   );
 }
@@ -9751,7 +9756,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // A thing a family buys, a family, a tradition or a tool (pass QT, engineer CB), one to four side by side.
   if (visual.kind === 'hearth') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTCBHearth show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : n >= 3 ? 330 : n === 2 ? 270 : 170)} paper /></div>; }
   // Money, things to trade and the people who work for it (pass QT, engineer EC): two or three boxes stand wider than one, so a child can count.
-  if (visual.kind === 'money') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTECMoney show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : n === 3 ? 330 : n === 2 ? 280 : 180)} paper /></div>; }
+  if (visual.kind === 'money') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTECMoney show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : /^coins[.]/.test(visual.show) ? 230 : /^tag[.].*[+]tag[.].*[+]coins[.]/.test(visual.show) ? 290 : n === 3 ? 330 : n === 2 ? 280 : 180)} paper /></div>; }
   // The juice stand and all that goes with it (pass QT, engineer BU): two or three boxes stand wider than one, so a child can count.
   if (visual.kind === 'stall') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTBUStall show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : n === 3 ? 330 : n === 2 ? 280 : 180)} paper /></div>; }
   if (visual.kind === 'mind') { const n = String(visual.show || '').split('+').length; return <div style={{ padding: '6px 0' }}><QTPSMind show={visual.show || ''} size={at(typeof visual.size === 'number' ? visual.size : n === 3 ? 330 : n === 2 ? 280 : 200)} paper /></div>; }   // Pass QT (engineer PS)

@@ -47350,9 +47350,7 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt: c[0], choices, answer: c[1], explain: CIV_TOOL_WHY[c[1]], visual: null, explainVisual: null, asksFirstOf: [helperAsk(c[0])],
       whyNot: p3WhyNot(choices, c[1], (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: [CIV_HELPER_WHY[c[1]]] }; },
   // ---------------------------------------------------------------------------------------------------------------
-  // Kindergarten social studies banks for earmark E3, part one (pass KM): how a rule is enforced (K.8B), the four
-  // historical figures (K.2) and the two pledges (K.9B). Each entry is [what is asked, the choices, the right one, the reason
-  // said after], with a setup as the fifth item. The banks on where things are and on maps moved in pass QT (qtceWhere and after).
+  // Two of pre-K 4's banks: who does a job, and the good choice. Kindergarten's own social studies banks stand beside their pictures since pass QT.
   // ---------------------------------------------------------------------------------------------------------------
   // The job a question asks is also the job its explanation tells (saysFirstOf and asksFirstOf, the round's one-way key, read both ways
   // here since the helper scene question carries the same job), so a later question that asks it again is drawn again (pass NZ).

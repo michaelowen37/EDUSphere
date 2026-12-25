@@ -6718,19 +6718,21 @@ const qudCell = (f, on, sw) => (f.kind === 'drum' ? qudDrum(on, sw) : f.kind ===
 // How much slower or quicker than logic's guess this device's voice says a line, kept for the visit and learned from each line's own end.
 let qudPace = 1;
 // The strong beat being said now, as its line and its number, for a picture that shows beats (watch), or null. A voice that reports each word
-// as it reaches it lights that word's beat (ev.type word); for one that does not, the beats are timed from the line's start by logic's guess.
+// as it reaches it lights that word's beat (ev.type word); for one that does not, the beats are timed from the line's start by logic's guess,
+// and a line said whole before its last beat's time came lights that beat as it ends, so no row stops one tap short.
 function useBeatNow(watch) {
   const [beat, setBeat] = useState(null);
   useEffect(() => {
     if (!watch) return undefined; let timers = []; let now = null;
     const clear = () => { timers.forEach(clearTimeout); timers = []; };
-    const light = (b, wait) => { const go = () => { setBeat(b); timers.push(setTimeout(() => setBeat((x) => (x === b ? null : x)), 420)); }; if (wait > 0) timers.push(setTimeout(go, wait)); else go(); };
+    const light = (b, wait) => { const go = () => { b.shown = true; setBeat(b); timers.push(setTimeout(() => setBeat((x) => (x === b ? null : x)), 420)); }; if (wait > 0) timers.push(setTimeout(go, wait)); else go(); };
     const on = (ev) => {
       if (ev.type === 'start') { clear(); setBeat(null); const beats = qudBeatsIn(ev.text); now = { id: ev.id, text: ev.text, beats, at: Date.now(), told: false }; for (const b of beats) light(b, qudMsTo(ev.text, b.at) * qudPace); return; }
       if (!now || now.id !== ev.id) return;
       if (ev.type === 'word') { if (!now.told) { now.told = true; clear(); } for (const b of now.beats) if (b.word === ev.at || (b.word < ev.at && b.at > ev.at)) light(b, qudMsTo(now.text.slice(b.word), b.at - b.word) * qudPace); return; }
-      const guess = qudMsTo(now.text, now.text.length); if (now.beats.length && guess > 600) { const k = (Date.now() - now.at) / guess; if (k > 0.4 && k < 2.5) qudPace = k; }
-      if (!now.told) clear(); now = null; timers.push(setTimeout(() => setBeat(null), 300));
+      const words = now.text.replace(/[\s.!?]+$/, ''); const guess = qudMsTo(words, words.length); if (guess > 900) { const k = (Date.now() - now.at) / guess; if (k > 0.4 && k < 2.5) qudPace = (qudPace + k) / 2; }
+      const last = now.beats[now.beats.length - 1]; const late = ev.whole && !now.told && last && !last.shown;
+      if (!now.told) clear(); now = null; if (late) light(last, 0); else timers.push(setTimeout(() => setBeat(null), 300));
     };
     beatBus.listeners.add(on); return () => { beatBus.listeners.delete(on); clear(); };
   }, [watch]);
@@ -10409,6 +10411,11 @@ let speechAlive = [];   // the utterances now speaking, held so the browser cann
 // reached a word in it (at, its place in the text, from a voice that reports words), or the piece has ended. Nobody listens unless such a
 // picture is on the screen, and nothing here changes what the voice says.
 const beatBus = { listeners: new Set(), pieces: 0, emit(ev) { for (const f of [...this.listeners]) f(ev); } };
+function tellBeats(u, text, alive) {
+  const id = ++beatBus.pieces; const { onstart, onend, onerror } = u; const ended = (then, said) => (ev) => { beatBus.emit({ type: 'end', id, whole: said && alive() }); then(ev); };
+  u.onstart = (ev) => { onstart(ev); if (alive()) beatBus.emit({ type: 'start', id, text }); }; u.onend = ended(onend, true); u.onerror = ended(onerror, false);
+  u.onboundary = (ev) => { if (alive() && ev && (!ev.name || ev.name === 'word')) beatBus.emit({ type: 'word', id, at: ev.charIndex }); };
+}
 // Says pieces[from] onward, in order (pass MO): the voice's words go to the device voice together, up to the next sound, so they
 // flow as one line; the sound plays once the voice has finished them, and the words after it follow. alive() says nothing newer
 // has taken over; utter(u, piece) sets a spoken piece's voice, rate and pitch; onPiece(k) is told each piece as its turn comes, for
@@ -10455,7 +10462,7 @@ function sayPieces(pieces, from, hooks) {
   let left = to - from; const ss = window.speechSynthesis; const dones = []; const ended = []; let begun = false;
   onPiece(from, false);
   for (let k = from; k < to; k++) {
-    const u = new SpeechSynthesisUtterance(pieces[k].text); utter(u, pieces[k]); speechAlive.push(u); const beatId = ++beatBus.pieces;
+    const u = new SpeechSynthesisUtterance(pieces[k].text); utter(u, pieces[k]); speechAlive.push(u);
     let counted = false;
     // The next piece is lit only while it is still in this batch (round three's code check: when an earlier end was lost, the last
     // end's k + 1 named a piece past the batch, and speakSequence's onPiece threw). A voice says its queue in order, so a piece's end
@@ -10469,9 +10476,9 @@ function sayPieces(pieces, from, hooks) {
     // then started past it ("Lena had six blocks." never said), and the first piece's end had lit the thrown one, never said.
     // Only a line still being said marks the voice's sign of life (voiceEventAt; round four's code read, pass MS): a cancelled line's
     // pieces report their errors as the next line begins, which had moved the next wait's backstop as if that line were heard.
-    const done = (cascade = true) => { if (counted) return; beatBus.emit({ type: 'end', id: beatId }); if (cascade) for (let j = 0; j < k - from; j++) dones[j](); counted = true; ended[k - from] = true; if (cascade) onBegin(); if (!alive()) return; voiceEventAt = Date.now(); onPieceEnd(k); left -= 1; if (left === 0) { after(); return; } for (let j = 0; j < k - from; j++) if (!ended[j]) return; let n = k + 1; while (n < to && ended[n - from]) n += 1; if (n < to) onPiece(n, false); };
+    const done = (cascade = true) => { if (counted) return; if (cascade) for (let j = 0; j < k - from; j++) dones[j](); counted = true; ended[k - from] = true; if (cascade) onBegin(); if (!alive()) return; voiceEventAt = Date.now(); onPieceEnd(k); left -= 1; if (left === 0) { after(); return; } for (let j = 0; j < k - from; j++) if (!ended[j]) return; let n = k + 1; while (n < to && ended[n - from]) n += 1; if (n < to) onPiece(n, false); };
     dones.push(done);
-    u.onstart = () => { begun = true; onBegin(); if (alive()) { voiceEventAt = Date.now(); onPiece(k, true); beatBus.emit({ type: 'start', id: beatId, text: pieces[k].text }); } }; u.onboundary = (ev) => { if (alive() && ev && (!ev.name || ev.name === 'word')) beatBus.emit({ type: 'word', id: beatId, at: ev.charIndex }); }; u.onend = done; u.onerror = done;
+    u.onstart = () => { begun = true; onBegin(); if (alive()) { voiceEventAt = Date.now(); onPiece(k, true); } }; u.onend = done; u.onerror = done; tellBeats(u, pieces[k].text, alive);
     try { ss.speak(u); } catch (e) { done(false); }
   }
   // A voice that never reports a batch's end (some devices drop the last end, as More Info's watcher knows) would leave the line

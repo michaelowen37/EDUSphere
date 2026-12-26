@@ -1781,6 +1781,32 @@ export function courseNeedsTouch(courseId) {
   return MODULES.some((m) => m.courseId === courseId && m.needsTouch === true);
 }
 
+// The consent note beside a course (pass QT, engineer NQ, Q165; Mikey may still change it). In plain terms: a lesson that teaches
+// private parts, unsafe touch, or telling about abuse, dating or family violence or trafficking carries bodySafety: true. Texas law
+// asks a public school for a parent's written consent before that kind of lesson, so the educator reads this note beside the course
+// before assigning it. Whether a lesson falls under the law is for the school's district to say, which is why the words say "may" and
+// "ask". Educators alone see it: nothing is stored, and no learner screen or student record holds it. The words and the day the law
+// was read are kept here, once, and docs/EARMARKS.md (L74) asks for the law to be read again each year.
+export const BODY_SAFETY_LAW = {
+  code: 'Texas Education Code 28.004(q-6)',
+  letter: 'Texas Education Agency, "Updated Guidance on Parental Opt-in Requirement", tea.texas.gov/taa-letters/updated-guidance-parental-opt-requirement',
+  checked: '2026-12-25',
+  one: "This lesson teaches body safety. Texas public schools may need a parent's written consent first, so ask your district before you assign it.",
+  many: "These lessons teach body safety. Texas public schools may need a parent's written consent first, so ask your district before you assign them.",
+};
+// The note for one course, or null when none of its lessons teaches body safety: the lessons by name, the words, and a line for the
+// Add someone new box, where the first courses are assigned with one tap and no list of courses is shown.
+export function bodySafetyNote(courseId, modules = MODULES) {
+  const titles = modules.filter((m) => m.courseId === courseId && m.bodySafety === true).map((m) => titleCase(m.title));
+  if (!titles.length) return null;
+  const many = titles.length > 1;
+  return {
+    lessons: `${many ? 'Lessons' : 'Lesson'}: ${titles.join('; ')}.`,
+    words: many ? BODY_SAFETY_LAW.many : BODY_SAFETY_LAW.one,
+    onAdd: `${titleCase(getCourse(courseId).title)} is assigned when you add this student.`,
+  };
+}
+
 export function isPreReader(courseId) {
   const c = getCourse(courseId);
   return !!(c && c.readAloud);
@@ -4846,7 +4872,9 @@ export function coursesToUnlock(events) {
   for (const id of enabled) {
     const c = getCourse(id);
     if (!c || !c.modules.every((m) => done.includes(m.id))) continue;
-    const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id)).sort(byGradeOrder);
+    // A course that needs a parent's consent never opens by itself: only an educator, at its consent box, can assign it (pass QT; until
+    // then finishing grade 4's Health opened the human sexuality course for grades 6 to 8).
+    const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent).sort(byGradeOrder);
     if (later.length && !out.includes(later[0].id)) out.push(later[0].id);
   }
   return out;
@@ -26112,6 +26140,7 @@ function HEALTHK_MODULES() { return [
   },
   {
     id: 'my-space-and-my-no',
+    bodySafety: true, // the educator sees a note on parents' consent before assigning it (bodySafetyNote)
     order: 10,
     title: 'My space and my no',
     tagline: 'The space around your body, a strong no, and how to tell who is a trusted adult',
@@ -28524,6 +28553,7 @@ function BIZ6_MODULES() { return [
 function SEXHEALTH9_MODULES() { return [
   {
     id: 'healthy-relationships-9',
+    bodySafety: true, // the educator sees a note on parents' consent before assigning it (bodySafetyNote)
     order: 1,
     title: 'Healthy relationships and boundaries',
     tagline: 'What healthy relationships share, boundaries and consent, and saying no assertively',
@@ -28541,6 +28571,7 @@ function SEXHEALTH9_MODULES() { return [
   },
   {
     id: 'safety-and-abuse-9',
+    bodySafety: true, // the educator sees a note on parents' consent before assigning it (bodySafetyNote)
     order: 2,
     title: 'Safety, abuse and trafficking',
     tagline: 'Preventing abuse, how sex trafficking works, and how alcohol and drugs affect boundaries',
@@ -28634,6 +28665,7 @@ function SEXHEALTH6_MODULES() { return [
   },
   {
     id: 'healthy-relationships-6',
+    bodySafety: true, // the educator sees a note on parents' consent before assigning it (bodySafetyNote)
     order: 3,
     title: 'Healthy relationships',
     tagline: 'Friendship, crushes and dating, what makes a relationship healthy, and the warning signs of one that is not',
@@ -28651,6 +28683,7 @@ function SEXHEALTH6_MODULES() { return [
   },
   {
     id: 'safety-and-choices-6',
+    bodySafety: true, // the educator sees a note on parents' consent before assigning it (bodySafetyNote)
     order: 4,
     title: 'Safety, boundaries and choices',
     tagline: 'Recognizing abuse and exploitation, reporting it, the laws that protect you, and why waiting is the healthiest choice',
@@ -28711,6 +28744,7 @@ function HEALTH9_MODULES() { return [
   },
   {
     id: 'first-aid-and-safety-9',
+    bodySafety: true, // the educator sees a note on parents' consent before assigning it (bodySafetyNote)
     order: 3,
     title: 'Emergencies, CPR and staying safe',
     tagline: 'Hands-only CPR and an AED, choking rescue, and safety in person and online',

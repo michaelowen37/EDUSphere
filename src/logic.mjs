@@ -4836,7 +4836,9 @@ export function coursesToUnlock(events) {
   for (const id of enabled) {
     const c = getCourse(id);
     if (!c || !c.modules.every((m) => done.includes(m.id))) continue;
-    const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id)).sort(byGradeOrder);
+    // A course that needs a parent's consent never opens by itself: only an educator, at its consent box, can assign it (pass QT; until
+    // then finishing grade 4's Health opened the human sexuality course for grades 6 to 8).
+    const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent).sort(byGradeOrder);
     if (later.length && !out.includes(later[0].id)) out.push(later[0].id);
   }
   return out;

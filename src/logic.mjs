@@ -20708,7 +20708,7 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'Which one goes in the middle? The pencil. It is longer than the crayon, and it is shorter than the straw.', show: { kind: 'measure', show: 's.pencil13.crayon7.straw18' } },
         { say: 'Now they go in order from shortest to longest. Start at the top. The crayon, the pencil, the straw. Each one is longer than the one above it.', show: { kind: 'measure', show: 's.crayon7.pencil13.straw18' } },
         { say: 'We can go from longest to shortest too. The straw, the pencil, the crayon. The ends change places, and the pencil stays in the middle.', show: { kind: 'measure', show: 's.straw18.pencil13.crayon7' } },
-        { say: 'This shelf is in one room, and this table is in another room. We cannot put them side by side. How can Shirin find out which is longer? She can hold a string along each one.', show: { kind: 'measure', show: 'w.shelf-n.table-n' } },
+        { say: 'This shelf is in one room, and this table is in another room. We cannot put them side by side. How can Shirin find out which is longer? She can hold the same string along each one.', show: { kind: 'measure', show: 'w.shelf-n.table-n' } },
         { say: 'First Shirin holds a string along the shelf. The shelf goes past the end of the string, so the shelf is longer than the string.', show: { kind: 'measure', show: 'w.shelf-l' } },
         { say: 'Then she carries the same string to the table. The table stops before the end of the string, so the table is shorter than the string.', show: { kind: 'measure', show: 'w.table-s' } },
         { say: 'Which is longer, the shelf or the table? The shelf is longer than the string. The string is longer than the table. So the shelf is longer than the table, and they never had to meet!', show: { kind: 'measure', show: 'w.shelf-l.table-s' } },
@@ -59431,14 +59431,15 @@ const QVE4_FIXES = {
 // Which fixes may stand beside which: a row with gaps or a late start needs one more unit once it is mended, so Add more is never offered beside it.
 const QVE4_FIX_BESIDE = { gaps: ['overlap', 'late', 'mixed'], overlap: ['gaps', 'late', 'short', 'mixed'], late: ['gaps', 'overlap', 'mixed'], short: ['gaps', 'overlap', 'late', 'mixed'], mixed: ['gaps', 'overlap', 'late', 'short'] };
 Object.assign(GENERATORS, {
-  // How many cubes long? In half of them the row runs past the end, so counting everything gives a wrong tile that is on the screen.
-  'qve4-count': (rng) => { const u = pick(rng, ['c', 'c', 'p']); const it = qve4Fit(rng, [u]); const w = QVE4_UNITS[u].long; const n = it.long / w; const us = QVE4_UNITS[u].many; const room = Math.min(2, Math.floor((20 - it.long) / w), 9 - n); const extra = rng() < 0.55 && room > 0 ? randInt(rng, 1, room) : 0;
+  // How many cubes long? In more than half of them the row runs past the end, so counting everything gives a wrong tile that is on the screen.
+  'qve4-count': (rng) => { const u = pick(rng, ['c', 'c', 'p']); const it = qve4Fit(rng, [u]); const w = QVE4_UNITS[u].long; const n = it.long / w; const us = QVE4_UNITS[u].many; const room = Math.min(2, Math.floor((20 - it.long) / w), 9 - n); const extra = rng() < 0.7 && room > 0 ? randInt(rng, 1, room) : 0;
     const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((x) => x > 1 && x !== n + extra)); const wrong = extra ? [n + extra, near[0]] : near.slice(0, 2);
     return qve4Ask(rng, { prompt: `How many ${us} long is the ${it.name}?`, answer: String(n), show: `u.${it.name}${it.long}.${u}${n + extra}`, about: [`qve4 ${it.name}`],
       wrong: Object.fromEntries(wrong.map((x) => qve4Num(x, extra && x === n + extra ? `counts past the end. Count only the ${us} along the ${it.name}.` : `is too ${x < n ? 'few' : 'many'}. Touch each one along the ${it.name} once, and count again.`))),
       explain: `${extra ? `Count only the ${us} that fit along the ${it.name}` : `Count the ${us} from end to end`}. ${qve4Cap(n)} fit, so the ${it.name} is ${qve4Many(n, u)} long.` }); },
-  // Which picture measures it the right way? One right row beside two that went wrong in two different ways.
-  'qve4-right-way': (rng) => { const u = pick(rng, ['c', 'p']); const it = qve4Fit(rng, [u], 4); const n = it.long / QVE4_UNITS[u].long; const us = QVE4_UNITS[u].many; const tile = (f) => `measure:u.${it.name}${it.long}.${qve4Flawed(u, n, f)}`; const two = shuffle(rng, Object.keys(QVE4_WRONG_ROW)).slice(0, 2);
+  // Which picture measures it the right way? One right row beside two that went wrong in two different ways, an overlap most often, so the row with
+  // the most units is not the one to tap.
+  'qve4-right-way': (rng) => { const u = pick(rng, ['c', 'p']); const it = qve4Fit(rng, [u], 4); const n = it.long / QVE4_UNITS[u].long; const us = QVE4_UNITS[u].many; const tile = (f) => `measure:u.${it.name}${it.long}.${qve4Flawed(u, n, f)}`; const others = shuffle(rng, ['gaps', 'late', 'short']); const two = rng() < 0.7 ? ['overlap', others[0]] : others.slice(0, 2);
     return qve4Ask(rng, { prompt: `Which picture measures the ${it.name} the right way?`, answer: tile(null), about: [`qve4 ${it.name}`], wrong: Object.fromEntries(two.map((f) => [tile(f), qve4This(QVE4_WRONG_ROW[f].tile(it.name, us))])),
       explain: `The ${us} start at one end of the ${it.name}, touch each other, and reach the other end.` }); },
   // Is the count too small, too big or just right? Each a third of the time.
@@ -59528,10 +59529,11 @@ const QVE4_PLACE = ['the shortest', 'in the middle', 'the longest'];
 const qve4ThreeAsk = (at) => (at === 1 ? 'Which one goes in the middle?' : `Which one is ${QVE4_PLACE[at]}?`);
 const qve4Rooms = (rng) => shuffle(rng, QVE4_BIG).slice(0, 2);
 const qve4Show3 = (list) => `s.${list.map((x) => `${x.name}${x.long}`).join('.')}`;
-// What to do when two things cannot meet, or when the string could not tell: a wrong plan's reason, by the plan.
+// What to do when two things cannot meet, or when the string could not tell: a wrong plan's reason, by the plan. near is the wrong plan that uses a
+// string too, most often on the screen, so the word string never gives the answer.
 const QVE4_PLANS = {
-  far: { answer: 'Hold a string along each one', say: 'The string can go from room to room, and it stays just as long.', wrong: { 'Put them on a balance': 'would tell which is heavier, not which is longer.', 'Count how many there are': 'would tell how many, not how long.', 'See which one is softer': 'would tell how they feel, not how long they are.', 'Guess, and do not check': 'might be wrong, and then nobody would know.' } },
-  both: { answer: 'Get a longer string', say: 'A longer string can reach the end of one of them, so it can tell more.', wrong: { 'Get a shorter string': 'would stop too soon again, for both of them.', 'Say they are the same length': 'might be wrong. We only know they are longer than the string.', 'Put them on a balance': 'would tell which is heavier, not which is longer.', 'Hold the same string there again': 'would show the same thing as before.' } },
+  far: { answer: 'Hold the same string along each one', say: 'The string can go from room to room, and it stays just as long.', near: 'Use a different string for each one', wrong: { 'Use a different string for each one': 'would not tell. Two strings might be two lengths.', 'Put them on a balance': 'would tell which is heavier, not which is longer.', 'Count how many there are': 'would tell how many, not how long.', 'See which one is softer': 'would tell how they feel, not how long they are.', 'Guess, and do not check': 'might be wrong, and then nobody would know.' } },
+  both: { answer: 'Get a longer string', say: 'A longer string can reach the end of one of them, so it can tell more.', near: 'Get a shorter string', wrong: { 'Get a shorter string': 'would stop too soon again, for both of them.', 'Say they are the same length': 'might be wrong. We only know they are longer than the string.', 'Put them on a balance': 'would tell which is heavier, not which is longer.', 'Hold the same string there again': 'would show the same thing as before.' } },
 };
 Object.assign(GENERATORS, {
   // The longest, the shortest, or the one in the middle, by name.
@@ -59556,7 +59558,7 @@ Object.assign(GENERATORS, {
     return qve4Ask(rng, { story: (rng() < 0.5 ? [one, two] : [two, one]).join(' '), prompt: qve4ThreeAsk(at), answer: name(order[at]), about: [`qve4 rooms ${[a, b].sort().join(' ')}`], wrong: Object.fromEntries(order.map((t, i) => [t, i]).filter(([, i]) => i !== at).map(([t, i]) => [name(t), { name: name(t), why: why(i) }])),
       explain: `From shortest to longest, it goes the ${order.join(', the ')}. So the ${order[at]} ${at === 1 ? 'goes in the middle' : `is ${QVE4_PLACE[at]}`}.` }); },
   // What should she do? When two things are in two rooms, and when the string was too short to tell.
-  'qve4-what-to-do': (rng) => { const [a, b] = qve4Rooms(rng); const k = pick(rng, Object.keys(QVE4_PLANS)); const P = QVE4_PLANS[k]; const no = shuffle(rng, Object.keys(P.wrong)).slice(0, 2);
+  'qve4-what-to-do': (rng) => { const [a, b] = qve4Rooms(rng); const k = pick(rng, Object.keys(QVE4_PLANS)); const P = QVE4_PLANS[k]; const rest = shuffle(rng, Object.keys(P.wrong).filter((c) => c !== P.near)); const no = rng() < 0.7 ? [P.near, rest[0]] : rest.slice(0, 2);
     return qve4Ask(rng, { story: k === 'far' ? `The ${a} is in one room, and the ${b} is in another room. Shirin wants to know which is longer.` : `The ${a} and the ${b} both go past the end of the string. Shirin wants to know which is longer.`, prompt: 'What should she do?', answer: P.answer, show: `w.${a}-${k === 'far' ? 'n' : 'l'}.${b}-${k === 'far' ? 'n' : 'l'}`, about: [`qve4 rooms ${[a, b].sort().join(' ')}`], wrong: Object.fromEntries(no.map((c) => [c, { name: 'That', why: P.wrong[c] }])), explain: P.say }); },
 });
 

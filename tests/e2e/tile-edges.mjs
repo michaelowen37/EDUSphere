@@ -233,6 +233,7 @@ const levelFaults = (lv) => levelRead.flatMap((r) => { const m = /^(fill|hold):(
 const errors = []; const read = {}; let plantTurned = null; let nearMelted = null; let plantWide = null; let barLow = null; let barHigh = null; let plantTiles = null; let plantGrey = null; let plantRuled = null;
 // A square drawn in the page, white on a clear ground with a strip of its top edge (from its left corner, this many pixels long, deeper than
 // R) painted the dark theme's resting tile's own color, as a PNG: the bar's two cases (round one's code check).
+const OLD_RULED_GREY = '#868686';   // 3.07 to 1 on the ruled-out tile, 2.97 on the old one
 const SQUARE_MELT = { low: 70, high: 34 };
 const square = (page, melt, tile) => page.evaluate(([m, t]) => { const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240; const cx = cv.getContext('2d'); cx.fillStyle = '#FFFFFF'; cx.fillRect(20, 20, 200, 200); cx.fillStyle = t; cx.fillRect(20, 20, m, 14); return cv.toDataURL('image/png').split(',')[1]; }, [melt, tile]);
 for (const theme of ['light', 'dark']) {
@@ -261,14 +262,16 @@ for (const theme of ['light', 'dark']) {
       if (plantTurned === null && theme === 'dark' && x.key === 'icon:jar') { const p = await shoot(page, x.token, { all: TILES.dark[0] }); const r = p ? await readEdge(page, p, TILES.dark) : null; plantTurned = !!r && Math.min(...r.shares) < BAR;
         // The tiles' plant: the jar, which reads on the page's tiles, read against the grey the page was made to show, caught.
         const g = plantTiles && b64 ? await readEdge(page, b64, plantTiles) : null; plantGrey = !!g && Math.min(...g.shares) < BAR; }
-      // The ruled-out tile's plant, once, in the dark theme (round two's code read): the belt, which reads on the page's four tiles, read
-      // against the old ruled-out tile, #2C4238, in the place of the page's, caught.
-      if (plantRuled === null && theme === 'dark' && x.key === 'icon:belt' && b64) { const o = await readEdge(page, b64, [...TILES.dark.slice(0, 3), '#2C4238']); plantRuled = !!o && Math.min(...o.shares) < BAR; }
       // The near miss, once: the key's outline turned the dark tile's own color, its gold fill just inside, read as reading.
       if (nearMelted === null && theme === 'dark' && x.key === 'icon:key') { const p = await shoot(page, x.token, { strokes: TILES.dark[0] }); const r = p ? await readEdge(page, p, TILES.dark) : null; nearMelted = !!r && Math.min(...r.shares) >= BAR;
         // The second plant, R's other side: the key's outline turned the tile's color at seven units wide, wider than R reaches past, caught.
         const w = await shoot(page, x.token, { strokes: TILES.dark[0], width: 7 }); const rw = w ? await readEdge(page, w, TILES.dark) : null; plantWide = !!rw && Math.min(...rw.shares) < BAR; } }
   }
+  // The ruled-out tile's plant, once, in the dark theme (round two's code read): a plain grey square, 3.07 to 1 on the page's ruled-out tile and
+  // 2.97 on the old one, #2C4238, so it reads on the page's four tiles and is caught with the old one in the fourth's place. Until pass QU the
+  // drawing was the seat belt, which left every tile in pass QS, so the plant was never read and the check failed with nothing wrong.
+  if (theme === 'dark') { const grey = await page.evaluate((c) => { const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240; const cx = cv.getContext('2d'); cx.fillStyle = c; cx.fillRect(20, 20, 200, 200); return cv.toDataURL('image/png').split(',')[1]; }, OLD_RULED_GREY);
+    const now = await readEdge(page, grey, TILES.dark); const old = await readEdge(page, grey, [...TILES.dark.slice(0, 3), '#2C4238']); plantRuled = Math.min(...now.shares) >= BAR && Math.min(...old.shares) < BAR; }
   // The bar's two cases, once, in the dark theme: a square about 92 percent of whose edge reads (0.917), caught, and one about 96 percent (0.962), passed.
   if (theme === 'dark') { const lo = await readEdge(page, await square(page, SQUARE_MELT.low, TILES.dark[0]), TILES.dark); const hi = await readEdge(page, await square(page, SQUARE_MELT.high, TILES.dark[0]), TILES.dark);
     const l = Math.min(...lo.shares); const h = Math.min(...hi.shares); barLow = l >= 0.9 && l < BAR ? l : -l; barHigh = h >= BAR && h < 0.99 ? h : -h; }
@@ -314,7 +317,7 @@ ok(`every drawing a bank puts on an answer tile reads at its edge, 3 to 1 or bet
 const levelBad = levelFaults(L.oj1DrawnLevel); const levelPlant = levelFaults((k, p, lv) => (k === 'fill' && lv === 'half' ? 1 : L.oj1DrawnLevel(k, p, lv))).length > 0;
 ok(`every container on an answer tile is drawn to the level the one table in logic.mjs gives (oj1DrawnLevel, read from each drawing's data-level), ${levelRead.length} tiles in both themes (since pass OJ's second fix round; pre-K 3's not full yet planted as drawn full, caught)`, levelRead.length >= 100 && levelBad.length === 0 && levelPlant, { levelBad: levelBad.slice(0, 6), n: levelRead.length, levelPlant });
 const tileSet = (t) => Array.isArray(TILES[t]) && TILES[t].length === 4 && TILES[t].every((h) => /^#[0-9A-F]{6}$/.test(h)) && new Set(TILES[t]).size === 4;
-ok(`each theme's resting, right, wrong and ruled-out tiles are read from the page, not typed into the test (light ${(TILES.light || []).join(', ')}; dark ${(TILES.dark || []).join(', ')}; every tile turned grey in the page, read as that grey, and the jar caught on it; since round two's code read the belt read against the old ruled-out tile, #2C4238, planted, caught)`, tileSet('light') && tileSet('dark') && Array.isArray(plantTiles) && plantGrey === true && plantRuled === true, { TILES, plantTiles, plantGrey, plantRuled });
+ok(`each theme's resting, right, wrong and ruled-out tiles are read from the page, not typed into the test (light ${(TILES.light || []).join(', ')}; dark ${(TILES.dark || []).join(', ')}; every tile turned grey in the page, read as that grey, and the jar caught on it; since round two's code read a grey square that reads on the page's four tiles read against the old ruled-out tile, #2C4238, planted, caught)`, tileSet('light') && tileSet('dark') && Array.isArray(plantTiles) && plantGrey === true && plantRuled === true, { TILES, plantTiles, plantGrey, plantRuled });
 // The print question's ink: in each size and theme, over seeds 1 to 2,000, how often the answer is the one extreme its question's kind gives
 // (and the other way round), by its height, its painted area, the box its ink fills and, since pass NX, its width, each seed scored with the
 // ink read on its own screen; then the same with each plant's ink in the tree's or the dog's place.

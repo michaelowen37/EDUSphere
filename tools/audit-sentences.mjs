@@ -10,28 +10,28 @@ export function canonicalSentences() {
   const att = (m, d, marks) => L.makeAttemptEvent({ moduleId: m, seed: 1 }, marks.map((c) => ({ correct: !!c, ms: 3000 })), null, iso(d), iso(d));
   const pass = (m, d) => att(m, d, [1, 1, 1, 1, 1]); const miss = (m, d) => att(m, d, [0, 0, 0, 1, 1]);
   const marks = (xs) => xs.map((c) => ({ correct: !!c }));
-  const pre = L.prerequisitesOf('teen-numbers').slice(-1)[0];
+  const pre = L.prerequisitesOf('adding-to-20').slice(-1)[0];
   // A lesson starred on days 1 and 2, reviewed three weeks later.
-  const ev = [pass('teen-numbers', 1), pass('teen-numbers', 2)];
+  const ev = [pass('adding-to-20', 1), pass('adding-to-20', 2)];
   const review = L.buildLightReview(ev, 7, L.lightReviewDue(ev, iso(24)));
   const done = (xs, d) => L.makeLightReviewEvent(review, marks(xs), iso(d), iso(d));
-  const stuck = [...ev, done([1, 0, 0, 0, 0], 24), miss('teen-numbers', 25), miss('teen-numbers', 26), L.makeLoopBackEvent('teen-numbers', pre, iso(26)), pass(pre, 27), pass(pre, 27), miss('teen-numbers', 28), miss('teen-numbers', 29)];
-  const moved = [...stuck, L.makeMovedForwardEvent('teen-numbers', iso(30))];
+  const stuck = [...ev, done([1, 0, 0, 0, 0], 24), miss('adding-to-20', 25), miss('adding-to-20', 26), L.makeLoopBackEvent('adding-to-20', pre, iso(26)), pass(pre, 27), pass(pre, 27), miss('adding-to-20', 28), miss('adding-to-20', 29)];
+  const moved = [...stuck, L.makeMovedForwardEvent('adding-to-20', iso(30))];
   const first = (evs) => L.lightReviewSentences(evs, 'S-77')[0];
   // A lesson never mastered: two misses, a loop back, two more misses; then Move Forward and the fresh tries.
-  const nv = [pass(pre, 1), pass(pre, 2), miss('teen-numbers', 3), miss('teen-numbers', 4), L.makeLoopBackEvent('teen-numbers', pre, iso(4).replace('T15', 'T16')), pass(pre, 5), miss('teen-numbers', 6), miss('teen-numbers', 7)];
-  const nmv = [...nv, L.makeMovedForwardEvent('teen-numbers', iso(8))];
-  const fr = L.buildLightReview(nmv, 3, L.lightReviewQueue(nmv, iso(30)).find((x) => x.moduleId === 'teen-numbers'));
+  const nv = [pass(pre, 1), pass(pre, 2), miss('adding-to-20', 3), miss('adding-to-20', 4), L.makeLoopBackEvent('adding-to-20', pre, iso(4).replace('T15', 'T16')), pass(pre, 5), miss('adding-to-20', 6), miss('adding-to-20', 7)];
+  const nmv = [...nv, L.makeMovedForwardEvent('adding-to-20', iso(8))];
+  const fr = L.buildLightReview(nmv, 3, L.lightReviewQueue(nmv, iso(30)).find((x) => x.moduleId === 'adding-to-20'));
   const fresh = (xs) => L.lightReviewSentences([...nmv, L.makeLightReviewEvent(fr, marks(xs), iso(30), iso(30))], 'S-77')[0];
   return [
-    ['A lesson stuck after its review, in the Action Item popup', L.stuckSentence(stuck, 'teen-numbers', 'S-77')],
-    ['The same in a summary, without the action line', L.stuckSentence(stuck, 'teen-numbers', 'S-77', { action: false })],
+    ['A lesson stuck after its review, in the Action Item popup', L.stuckSentence(stuck, 'adding-to-20', 'S-77')],
+    ['The same in a summary, without the action line', L.stuckSentence(stuck, 'adding-to-20', 'S-77', { action: false })],
     ['A review passed clearly (four or five right)', first([...ev, done([1, 1, 1, 1, 1], 24)])],
     ['A review nearly passed (three right)', first([...ev, done([1, 1, 1, 0, 0], 24)])],
     ['A review missed (two or fewer)', first([...ev, done([1, 1, 0, 0, 0], 33)])],
     ['After Move Forward on a lesson stuck after its review', first(moved)],
-    ['A lesson never mastered and stuck, in the Action Item popup', L.neverStuckSentence(nv, 'teen-numbers', 'S-77')],
-    ['The same in a summary, without the action line', L.neverStuckSentence(nv, 'teen-numbers', 'S-77', { action: false })],
+    ['A lesson never mastered and stuck, in the Action Item popup', L.neverStuckSentence(nv, 'adding-to-20', 'S-77')],
+    ['The same in a summary, without the action line', L.neverStuckSentence(nv, 'adding-to-20', 'S-77', { action: false })],
     ['After Move Forward before mastery', L.neverMovedSentence(nmv, nmv[nmv.length - 1], 'S-77')],
     ['A fresh try passed clearly', fresh([1, 1, 1, 1, 1])],
     ['A fresh try nearly passed', fresh([1, 1, 1, 0, 0])],

@@ -1720,7 +1720,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
     // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
+    // Since pass QV (engineer R3) grade 1's three lessons by ear.
+    'sounds-in-a-row', 'change-one-sound', 'same-end-same-start'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
   const oneForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goalOne) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].one);
   const twoForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goal) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].ipa);

@@ -72,6 +72,7 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'atlas',   // since pass QT (engineer CE): Over, under, near and far's to Land, water and weather's places, maps, globes and houses
   'money',   // since pass QT (engineer EC): Needs, wants and choices' to Trading and markets' coins, jars, banks, stores and workers
   'tale',   // since pass QU (engineer A): Stories and True Books' animals, places and tales, each in its own frame
+  'verse',   // since pass QU (engineer D): a poem's strong beats in dots, a drum, or a scene words can paint
   'mind',   // since pass QT (engineer PS): My brain and my senses to Fair shares' senses, dark shapes, faces, plans, friends, reasons and shares
   'studio',   // since pass QT (engineer SA): kindergarten Speech's and Art's children, steps, lines, pictures, beats and instruments
   'world',   // since pass QR (engineer S4): Test a push's to Get ready for the weather's pushes, roofs, animals, places, clues and weather

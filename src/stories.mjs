@@ -16521,6 +16521,8 @@ export const COLOR_PAGES = {
   'who-and-does': ['D524', 'A frog hopping over a log and a duck swimming in a pond beside it, a bear on the grass reading a big book, cattails and clouds behind them, drawn as an outline to color'],
   'little-words-big-jobs': ['D525', 'A cat sitting on a big box, a puppy peeking out of a second box, and a rabbit hiding under a small table, a kite and a striped ball on the rug, drawn as an outline to color'],
   'check-my-sentence': ['D529', 'A girl at a desk by a window looking closely at her paper through a big round magnifying glass, a cup of pencils and an eraser beside her, a cat asleep on the windowsill, drawn as an outline to color'],
+  'rhyme-and-beat': ['D526', 'A mouse running up the front of a tall grandfather clock, a second mouse on the rug beside it tapping a small striped drum, a cat asleep in an armchair and a window with a crescent moon behind them, drawn as an outline to color'],
+  'picture-in-your-mind': ['D527', 'A child lying in the grass with closed eyes and a smile, and above in a big cloud a tall thin house beside a tree, a cat tiptoeing past its door and a round hill with a flag on top, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

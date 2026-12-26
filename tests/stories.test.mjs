@@ -620,6 +620,9 @@ for (const [, cs, id] of LONG_ENTRIES) {
     S1462: 'climbing onto a swing seat a friend holds still, at no height',
     CS652: 'a river seen far below through a train window, the girl inside the train',
     P145: 'sitting on a bench well away from the swing, at no height (pass MV)',
+    D459: 'the boy on the grass between two trees, the branch a bird\'s, above him (pass QR)',
+    P359: 'on a rug indoors, the stream a painting in his book (pass QR)',
+    P364: 'on a rug indoors, the branch in the trunk of the elephant in his book (pass QR)',
   };
   const WAITING_K2 = ['S338', 'S380', 'S401', 'S407', 'S434', 'S1644', 'S1681', 'S1718', 'S2891', 'S3765', 'D78', 'D99', 'D114', 'D168', 'D176', 'D212', 'D235', 'P69',
     // Since round three's alignment read, the rows whose background holds the street, the creek or the beach. Since pass NZ without
@@ -645,7 +648,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
   const nearMiss = (t) => RISK.test(t) && CHILD.test(t) && !ADULT.test(t);
   const proven = nearMiss('A small girl cheering on the grass, well to one side of the slide, while a small boy zooms down a tall playground slide, cheerful and neat.') && !nearMiss('A small girl cheering on the grass while a small boy zooms down a tall playground slide, a woman watching from a park bench nearby.')
     && hits.includes('S1602') && !hits.includes('P124');   // the town street only in its background (S1520, the creek, until pass PP gave it a grandpa, and S1534, the beach, until pass QQ gave it a mom), and the police officer a grown-up
-  ok(`a young child near a height, water or a road has a grown-up nearby in every early-years picture row, or its reason is read (${rows} rows read; ${Object.keys(HEIGHT_READ).length} pre-K reasons; ${WAITING_K2.length} of kindergarten to grade 2 waiting)`, rows >= 1400 && proven && unread.length === 0 && stale.length === 0, `unread: ${unread.join(', ')}; listed but no longer hit: ${stale.join(', ')}`); }
+  ok(`a young child near a height, water or a road has a grown-up nearby in every early-years picture row, or its reason is read (${rows} rows read; ${Object.keys(HEIGHT_READ).length} reasons; ${WAITING_K2.length} of kindergarten to grade 2 waiting)`, rows >= 1400 && proven && unread.length === 0 && stale.length === 0, `unread: ${unread.join(', ')}; listed but no longer hit: ${stale.join(', ')}`); }
 
 // A baby or a toddler has a grown-up near in every early-years picture (pass MS, round three's alignment read, the lesson brief's
 // item 14 made a test: the pass found it twice, round one in S3987 and D264 and round two in S3988 to S3990, after round one's own fix

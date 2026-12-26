@@ -16,12 +16,12 @@ const fragments = []; const mismatches = [];
 // Lines whose start-with words wait for their grade's pass (EARMARKS A27): pre-K 4's Big letters says apple starts with A over
 // the letter A alone, and kindergarten's Letter names says Jam starts with J over JAM with nothing lit. The list may only shrink,
 // and a line fixed comes off it.
-const START_WAITS = ['letter-names 4']; const startWaited = [];   // Big letters' apple has a line of its own since pass MM
+const START_WAITS = []; const startWaited = [];   // kindergarten's jam is shown with its J lit since pass QR (engineer L1), so none waits; Big letters' apple has a line of its own since pass MM
 // Drawn things inside a pair or a row that older lessons' lines never name (pass MQ; EARMARKS A49): each waits by module and name
 // until its course's review names it or shows what the line says. The list may only shrink. Since round two's lesson read it holds
 // the lone icon too, and the lines that open with an instruction word (Two steps' and Three steps' cups, spoons and chair on "Listen
 // to both steps", Colours' coat on "Look at your clothes.").
-const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'sort-by-looks:ball', 'sort-by-looks:sock', 'kinds-of-rocks:flatrock', 'rocks-soil-and-water:drop', 'people-who-shaped-us:quarter', 'people-who-shaped-us:globe', 'land-water-and-weather:sun', 'land-water-and-weather:ocean', 'tools-that-help:fridge', 'tools-that-help:tablet', 'tools-that-help:ball', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball'];
+const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'people-who-shaped-us:quarter', 'people-who-shaped-us:globe', 'land-water-and-weather:sun', 'land-water-and-weather:ocean', 'tools-that-help:fridge', 'tools-that-help:tablet', 'tools-that-help:ball', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball'];
 const pairPictureWaited = new Set();
 // Sign-in animals older lessons show and never name (EARMARKS A159, pass NX; they wait on A185): until pass NX the check of a picture's name read icons and
 // art alone, so each of these passed. Each waits by module and name, as A49's drawn things do above, until its course's review names it,
@@ -135,6 +135,9 @@ const PICTURE_NAMES = {
   // Pass OM (engineer E6): the sun, the moon, a cloud (with rain for a rain cloud) and the stars, and a day or night sky (Look up at the
   // sky and Sun, moon, clouds and stars): a line names every thing its picture shows, each by its own word (om6Heard, om6Nouns).
   sky: { every: true, unnamed: (h, said) => L.om6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.om6Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // Kindergarten's light, sky and weather (pass QR, engineer S1): the thing in the light, the time of day, the Earth and its house, the chart or
+  // the thing the wind moves, every one shown named by its own word (qrs1Nouns; Light and shadows, Day and night, and Kinds of weather).
+  skylab: { every: true, unnamed: (h, said) => L.qrs1Nouns(h).filter((t) => !new RegExp(`\\b(?:${t})\\b`, 'i').test(said)) },
   // Pass ON (engineer E1): a ball, a blue ball, a box, a wagon and a toy car, and the hand, the foot or the wall with them (Push and pull and
   // Start, stop and turn): a line names every thing its picture shows, each by its own word (on1Heard, on1Nouns).
   move: { every: true, unnamed: (h, said) => L.on1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.on1Heard(t)})\\b`, 'i').test(said)).map((t) => `the ${t}`) },
@@ -152,6 +155,9 @@ const PICTURE_NAMES = {
   // Pets, plants, needs and shelters (pass OO, engineer EA5: Care for a living thing and What living things need): a line names every animal,
   // plant, need, shelter and toy its picture shows, each by its own word (oo5Heard, oo5Nouns); what the line says of a bowl, the soil or a
   // missing need, and that the picture shows it, the rules test's truth judge reads (oo5tLesson).
+  // Kindergarten's science (pass QR, engineer S2: Living or not living, What a plant needs, Hot and cold): a line names every thing it shows, a
+  // plant by what it looks like, and every need of a chart but the one left out. A stove, a cup or a cloud counts as much as an animal.
+  nature: { every: true, unnamed: (h, said) => (L.qrs2Shown(h.show || '') ? L.qrs2Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.qrs2Heard(t)})\\b`, 'i').test(said)).map((t) => L.qrs2Said(`nature:${t}`)) : [`a nature picture the screen cannot draw (${h.show})`]) },
   needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
   // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1): a line names every one its picture shows.
   earth: { every: true, unnamed: (h, said) => L.oo6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo6Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo6Name(t)) },
@@ -159,6 +165,12 @@ const PICTURE_NAMES = {
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line
+  // names every picture it shows, by the word or two that tell it (qrs4Heard).
+  world: { every: true, unnamed: (h, said) => L.qrs4Tokens(h).filter((t) => !L.qrs4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qrs4Name(t)) },
+  // Plant parts, plant diaries and animal parts (pass QR, engineer S5: Find the parts of a plant to A plant's life, page by page): a line names
+  // every picture it shows, by the words that tell it (qrs5Heard).
+  bio: { every: true, unnamed: (h, said) => L.qrs5Tokens(h).filter((t) => !L.qrs5Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qrs5Name(t)) },
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).
@@ -329,11 +341,15 @@ for (const mod of L.MODULES) {
       // up to ten as its word; + and = had no name here, and a + alone was read as a pattern, which threw.
       const MARK_SAID = { '.': 'period', '?': 'question mark', '!': 'exclamation point', '+': 'plus', '\u2212': 'minus', '=': 'equals', ...Object.fromEntries(OE4_WORD.map((w, i) => [String(i), w])) };
       const fine = words.every((w) => said.includes(w.toLowerCase()) || (Object.hasOwn(MARK_SAID, w) ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
-      if (!fine) mismatches.push(`${mod.id}: "${line.say}" shows "${show.text}"`);
+      // Since pass QR a turn that asks the child to read a word sound by sound (Your turn. Say the three sounds) never says it, and the next
+      // line does (Did you say mop?), so its letters are held to the next line's words: a turn
+      // whose next line asks after another word still fails.
+      const turnRead = /^Your turn\. Say (?:the|all) \w+ sounds\b/.test(line.say) && words.length > 1 && words.every((w) => /^[a-z]$/.test(w)) && new RegExp(`^Did you say ${words.join('')}\\?`).test(((mod.lesson.script[mod.lesson.script.indexOf(line) + 1]) || {}).say || '');
+      if (!fine && !turnRead) mismatches.push(`${mod.id}: "${line.say}" shows "${show.text}"`);
       // A highlight lights the same part of every word (the at in cat and hat), or, since pass MC, one letter among single letters
       // when the line names it (This is the letter H, over A and H), so the voice and the gold letter point at the same shape.
       const oneLetter = words.every((w) => w.length === 1) && words.filter((w) => w === show.highlight).length === 1 && new RegExp(`\\bletter ${show.highlight}\\b`).test(line.say);
-      if (show.highlight && show.highlight !== 'first' && !oneLetter && !words.every((w) => w.toLowerCase().includes(show.highlight.toLowerCase()))) mismatches.push(`${mod.id}: highlight "${show.highlight}" is not in every word of "${show.text}"`);
+      if (show.highlight && !['first', 'last'].includes(show.highlight) && !oneLetter && !words.every((w) => w.toLowerCase().includes(show.highlight.toLowerCase()))) mismatches.push(`${mod.id}: highlight "${show.highlight}" is not in every word of "${show.text}"`);
     }
     if (show.kind === 'trace') {
       const t = show.text; const def = L.TRACE_LETTERS[t];
@@ -388,7 +404,7 @@ for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules)
 // Lesson pictures in read-aloud courses (pass JP): a pre-reader meets the lesson one spoken line at a time, so every
 // painting belongs to one line (its step) and shares a word with it, the way a story picture shares a word with its paragraph.
 const stem = (w) => w.replace(/'s$/, '').replace(/s$/, '');
-const wordsOf = (t) => new Set((String(t).toLowerCase().match(/[a-z']{4,}/g) || []).map(stem));
+const wordsOf = (t) => new Set((String(t).toLowerCase().match(/[a-z']{4,}|\b(?:fox|box)\b/g) || []).map(stem));   // fox and box since pass QR: the two things A little word at the end paints and says
 const artBad = [];
 for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) for (const pic of (m.lesson && m.lesson.pictures) || []) {
   const line = L.readAloudScript(m)[pic.step];
@@ -404,8 +420,9 @@ const namesBad = new Set();
 // Since pass MO (the proof of round one's checks: Two ideas with its triangle line removed passed, since the lesson's paragraphs
 // still named the triangle) a read-aloud lesson with a spoken script is read by what the child hears, the script alone, since its
 // paragraphs never reach a pre-reader (CLAUDE.md, spoken lessons). HEARD_WAITS lists the lessons whose script waits for their
-// grade's review (EARMARKS A44); the list may only shrink, and a lesson fixed comes off it.
-const HEARD_WAITS = ['big-and-small-letters']; const heardWaited = new Set();
+// grade's review (EARMARKS A44); the list may only shrink, and a lesson fixed comes off it. Kindergarten's Big and small letters, the
+// last on it, says every letter it asks since pass QR (engineer L1), so it is empty.
+const HEARD_WAITS = []; const heardWaited = new Set();
 for (const id of reviewedIds) { const m = L.getModule(id); if (!m) continue;
   const course = L.COURSES.find((c) => c.modules.some((x) => x.id === id)); const heard = !!(course && course.readAloud && (m.lesson.script || []).length);
   const oldRaw = [...m.lesson.paragraphs, m.lesson.keyIdea, (m.lesson.example || {}).caption || '', ...L.readAloudScript(m).map((s) => s.say)].join(' ');
@@ -1511,6 +1528,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // sends as its sound with its goal and never as the word (a run whose oh is left as the word, planted, caught).
   // Since round one: Sounds in a word's game (two lines after its line 4) and Sound by sound's Kite. and Coat. before their runs.
   const NC_RUNS = ['sounds-in-a-word-0-2', 'sounds-in-a-word-0-3', 'sounds-in-a-word-3-0', 'sounds-in-a-word-6-1', 'sounds-in-a-word-7-0', 'sounds-in-a-word-7-1', 'sounds-in-a-word-8-1', 'sounds-in-a-word-9-1', 'sounds-in-a-word-10-2', 'sounds-in-a-word-12-0', 'sounds-in-a-word-13-1', 'sound-by-sound-0-2', 'sound-by-sound-1-1', 'sound-by-sound-1-2', 'sound-by-sound-2-0', 'sound-by-sound-3-1', 'sound-by-sound-4-1', 'sound-by-sound-5-2', 'sound-by-sound-6-1', 'sound-by-sound-8-0', 'sound-by-sound-9-3', 'sound-by-sound-9-5', 'sound-by-sound-11-0', 'sound-by-sound-12-2'];
+  // Pass QR's runs (the first tests; engineer L9's Wait for the last sound), a word said sound by sound to its last one, each read here in the
+  // ledger: every consonant and every long vowel goes as its own sound with its goal, and none as a letter or a word.
+  const QR_RUNS = ['0-1', '1-1', '2-1', '2-2', '3-1', '3-2', '4-1', '4-3', '5-1', '6-1', '6-5', '7-1', '8-2', '9-0', '9-1', '11-0', '11-2', '12-0', '12-2', '13-0', '14-2', '15-1'].map((k) => `wait-for-the-last-sound-${k}`);
   const vowelWordLeft = (text) => /(?:^|[\s,])(?:oh|eye|ooh)(?=[,.!?\s])/i.test(strip(text));
   const wordSmall = (text, word) => !text.includes(word.toUpperCase()); const plantSmall = wordSmall('[warm and gentle, drawing out key words] Our word is red.', 'red');
   let missed = 0; const runKeys = []; const runVowels = []; let games = 0; const small = []; const stressBad = []; let stressed = 0; const sentencesOf = (t) => String(t || '').split(L.SENTENCE_BREAK).filter(Boolean);
@@ -1649,7 +1669,12 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // Since pass NE Start or end of the name and Write it by its sounds too, by the same reason (Claude's design), and since pass NF Hear
   // it in a word, which says C's name starts with sss beside C's own cuh. Since pass NI Q, V and Y, by the same reason: V's vvv is held
   // as fff is, and its lesson sets van beside fan.
-  const ONE = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y'];
+  const ONE = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y',
+    // Since pass QR kindergarten's three consonant sounds lessons, by the same reason (S and F, V and Z).
+    'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
+    // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
+    // test's list has them.
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
   const oneForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goalOne) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].one);
   const twoForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goal) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].ipa);
@@ -1684,15 +1709,17 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // The floors are the counts the code has (pass ND, round one's code read: 52, 17 and 4 stood against 69, 38 and 10; since pass NI,
   // with Q, V and Y's lines, 78 parts, 49 of one breath and 36 of two, and with its story, I spy on the rug, 15 story rows; round one's
   // code read found the floor at 14, under the count, and the story named by its first draft's title).
-  const BREATH_FLOORS = { parts: 78, once: 49, twice: 36, storyRows: 15 };
+  // Since pass QR, which rebuilt kindergarten's letter sounds and sounding out lessons and made twelve of them one-breath lessons, the counts are 120
+  // parts, 101 of one breath, 30 of two and 25 story rows; two breaths fell from 36 because the hisses they counted are one breath now.
+  const BREATH_FLOORS = { parts: 120, once: 101, twice: 30, storyRows: 25 };
   const storyOnceRows = rows.filter((r) => STORY_ALL.includes(r.kind) && ONE.includes(r.source) && L.speechPieces(strip(r.text), { trial: true, once: true }).some((x) => x.sound && HISS.includes(x.sound))).map((r) => r.key);
   const storyPlants = [storyBreathOff({ ...byKey.get('S4087-1'), description: byKey.get('S4087-1').description.split(', once').join(', twice') }).length > 0,
     storyBreathOff({ ...byKey.get('S4079-5'), description: byKey.get('S4079-5').description.replace(' Shh, the sh of ship, held;', '') }).length > 0];
   ok(`the audio ledger asks for one breath wherever the app plays one and two where it plays two (pass NC, round two's code read): ${breathParts} line parts with a hiss, ${breathOnce} hisses of one breath and ${breathTwice} of two, each counted in its own form with its goal before it; no line of one breath directed as two; every early story row's hisses named as the app plays them (${storyOnceRows.length} rows of the ${ONE.length} one-breath lessons) and every sound of a run of a word's sounds named; two breaths in a lesson of one, one breath in a lesson of two, a run's hiss as two breaths, "Fff." directed as two breaths, a lone sss of two breaths directed as one (the third read), a story's once as twice and S4079-5's shh dropped, planted, each caught`,
     breathBad.length === 0 && breathParts >= BREATH_FLOORS.parts && breathOnce >= BREATH_FLOORS.once && breathTwice >= BREATH_FLOORS.twice && breathPlants.every(Boolean) && storyBreathBad.length === 0 && storyOnceRows.length >= BREATH_FLOORS.storyRows && storyPlants.every(Boolean) && JSON.stringify(L.ONE_BREATH_LESSONS) === JSON.stringify(ONE),
     { breathBad: breathBad.slice(0, 8), breathParts, breathOnce, breathTwice, breathPlants, storyBreathBad: storyBreathBad.slice(0, 8), storyOnceRows, storyPlants });
-  ok(`the audio ledger carries what Eleven needs: a description on all ${rows.length} rows, a row for each of the app's ${Object.keys(L.SPEECH_SOUNDS).length + Object.keys(L.TRIAL_SOUNDS).length + cheer.length} own sounds, no lesson clip sending a speech sound as letters (${lessonRows.length} read), the nine runs of sounds sent with their vowels as sounds and pass NC's ${NC_RUNS.length} runs of a word's sounds with their long vowels sent as sounds too, the say-along's word in capitals in all ${games} games, ${stressed} lines' stressed words in capitals, every manner described, and the generator sending a sound effect to the sound-effects endpoint and a sound alone (pass MW; every near miss caught)`,
-    noDesc.length === 0 && noDescPlant.length === 2 && soundBad.length === 0 && soundPlants.every(Boolean) && leftAsLetters.length === 0 && plantLetters.length === 1 && missed === 0 && JSON.stringify(runKeys) === JSON.stringify([...RUNS, ...NC_RUNS]) && runVowels.length === 0 && NC_RUNS.every((k) => byKey.get(k) && !vowelWordLeft(byKey.get(k).text)) && vowelWordLeft(byKey.get('sounds-in-a-word-3-0').text.replace('"/oʊ/"', 'oh')) && plantVowel && games >= 77 && small.length === 0 && plantSmall && stressed >= 15 && stressBad.length === 0 && plantStress && heldBad.length === 0 && heldPlants && notesBad.length === 0 && plantNotes && storyOff.length === 0 && plantStory && quickHeld && genBad.length === 0 && oldCaught && mannersBad.length === 0 && plantManners,
+  ok(`the audio ledger carries what Eleven needs: a description on all ${rows.length} rows, a row for each of the app's ${Object.keys(L.SPEECH_SOUNDS).length + Object.keys(L.TRIAL_SOUNDS).length + cheer.length} own sounds, no lesson clip sending a speech sound as letters (${lessonRows.length} read), the nine runs of sounds sent with their vowels as sounds and pass NC's ${NC_RUNS.length} runs of a word's sounds and pass QR's ${QR_RUNS.length} with their long vowels sent as sounds too, the say-along's word in capitals in all ${games} games, ${stressed} lines' stressed words in capitals, every manner described, and the generator sending a sound effect to the sound-effects endpoint and a sound alone (pass MW; every near miss caught)`,
+    noDesc.length === 0 && noDescPlant.length === 2 && soundBad.length === 0 && soundPlants.every(Boolean) && leftAsLetters.length === 0 && plantLetters.length === 1 && missed === 0 && JSON.stringify(runKeys) === JSON.stringify([...RUNS, ...NC_RUNS, ...QR_RUNS]) && runVowels.length === 0 && [...NC_RUNS, ...QR_RUNS].every((k) => byKey.get(k) && !vowelWordLeft(byKey.get(k).text)) && vowelWordLeft(byKey.get('sounds-in-a-word-3-0').text.replace('"/oʊ/"', 'oh')) && plantVowel && games >= 77 && small.length === 0 && plantSmall && stressed >= 15 && stressBad.length === 0 && plantStress && heldBad.length === 0 && heldPlants && notesBad.length === 0 && plantNotes && storyOff.length === 0 && plantStory && quickHeld && genBad.length === 0 && oldCaught && mannersBad.length === 0 && plantManners,
     `no description ${noDesc.slice(0, 5).join(', ')}; plant ${noDescPlant.length}; sounds ${soundBad.join(' | ')}; sound plants ${soundPlants.map(Boolean)}; as letters ${leftAsLetters.slice(0, 5).join(', ')}; plant ${plantLetters.length}; missed ${missed}; runs ${runKeys.join(', ')}; vowels left ${runVowels.join(', ')}; plant ${plantVowel}; games ${games}; small ${small.join(', ')}; stressed ${stressed} ${stressBad.join(', ')} plant ${plantStress}; held ${heldBad.join(', ')} plants ${heldPlants}; notes ${notesBad.slice(0, 5).join(', ')} plant ${plantNotes}; story notes ${storyOff.slice(0, 5).join(', ')} plant ${plantStory} quick ${quickHeld}; generator ${genBad.slice(0, 5).join(', ')}; old caught ${oldCaught}; manners ${mannersBad.join(', ')} plant ${plantManners}`); }
 // Every speech sound the ledger sends has its goal right before it (pass MX, Mikey: "Since Eleven doesn't document a sound said alone
 // like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are
@@ -1811,8 +1838,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // and since pass NL the small letters banks, built by one factory for each lesson (smallLetterBanks: p4-sml- for Small letters, p4-kpuy- for
   // Almost the same, p4-eirt- for More small letters), each factory's tag written once, since a second call with one tag would replace the
   // first's banks with no error, as a key written twice would.
-  const BUILT = /^(?:pl-(?:hear|lines)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)/;
-  const factoryTags = (t) => [...t.matchAll(/\b(?:shapeBanks|smallLetterBanks)\([A-Z][A-Z0-9_]*, '([a-z0-9-]+)'\)/g)].map((m) => m[1]);
+  const BUILT = /^(?:pl-(?:hear|lines)-|wr-|p4-turn-|p3-rect-|p4-sml-|p4-kpuy-|p4-eirt-)|^(?:bs|bm)-(?:tap|riddle|big|same|same-word|word-start)$/;   // since pass QR kindergarten's Big and small letters and Small letters that look alike (qr1CaseBanks)
+  const factoryTags = (t) => [...t.matchAll(/\b(?:shapeBanks|smallLetterBanks|qr1CaseBanks)\([A-Z][A-Z0-9_]*, '([a-z0-9-]+)'\)/g)].map((m) => m[1]);
   const deriveBlock = rules.slice(rules.indexOf('const PREK_DERIVE = {'), rules.indexOf('\n};', rules.indexOf('const PREK_DERIVE = {')));
   // Since pass NF (round one's code read) a derivation key is read wherever it stands on a line, as a generator key is: PREK_DERIVE writes
   // five keys to a line, and the reader that read only a key at a line's start read 251 of 280, eight of pass NF's ten never.
@@ -1823,7 +1850,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     && genKeys("\n  'wr-more': (rng) => null,\n").some((k) => BUILT.test(k)) && twice([...deriveKeys, 'p4-they-yesno']).includes('p4-they-yesno')
     && twice(genKeys(src + "\n  'p4-fit-yesno': rng => null,\n")).includes('p4-fit-yesno') && twice(genKeys(src + "\n  'zz-one': (rng) => null, 'p4-fit-yesno': (rng) => null,\n")).includes('p4-fit-yesno')
     && twice(deriveKeysOf(deriveBlock.replace("'p4-hiw-yesno': (q) => nfSaysIt(q),", "'p4-hiw-yesno': (q) => nfSaysIt(q), 'p4-hiw-pic': (q) => null,"))).includes('p4-hiw-pic')
-    && factoryTags(src).length === 5 && twice(factoryTags(src + "\n  ...smallLetterBanks(KPUY4, 'p4-sml'),\n")).includes('p4-sml');
+    && factoryTags(src).length === 7 && twice(factoryTags(src + "\n  ...smallLetterBanks(KPUY4, 'p4-sml'),\n")).includes('p4-sml');
   ok(`every generator id in src/logic.mjs and every derivation in the rules test is defined once (${gens.length} written generators, factory calls among them, and ${built.length} built from a name's pattern; ${deriveKeys.length} derivations, every key read wherever it stands on a line since pass NF; eight near misses caught, the eighth a factory's tag written twice, since pass NL)`, gens.length > 1700 && deriveKeys.length >= 280 && genTwice.length === 0 && deriveTwice.length === 0 && builtOk && built.length > 0 && plant, `generators twice ${genTwice.join(', ')}; derivations twice ${deriveTwice.join(', ')}; built off pattern ${built.filter((k) => !BUILT.test(k)).slice(0, 5).join(', ')}; plant ${plant}`); }
 // A run of beats said (rab, bit) is a sentence of its own after its word said alone (story flow item 12, pass MY: inside a sentence
 // its first beat is heard as a word or a pause, "but" or "um", and a word beside it as one more beat), in every lesson line, every
@@ -1836,7 +1863,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const heard = []; for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) for (const line of ((m.lesson && m.lesson.script) || [])) heard.push([m.id, line.say]);
   for (const [id, st] of Object.entries(STORIES)) { const m = L.getModule(id); const c = m && L.COURSES.find((x) => x.id === m.courseId); if (c && c.readAloud) for (const p of st.words || []) heard.push([id + ' story', p]); }
   for (const w of (L.WONDER || []).filter((x) => x.stage === 'early')) heard.push([w.id, [w.prompt, ...(w.simple || []).map((s) => s.says)].join(' ')]);
-  for (const g of ['p4-beats-count', 'p4-beats-find', 'p4-beats-blend', 'p4-beats-more', 'p4-beats-same', 'p4-beats-yesno', 'p4-blend-heard', 'p4-blend-yesno', 'p4-blend-beats', 'p4-blend-pair']) for (let s = 1; s <= 400; s++) { const q = L.generateQuestion(g, s); heard.push([g + ' ' + s, [q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).map((e) => e.why)].filter(Boolean).join(' ')]); }
+  for (const g of ['p4-beats-count', 'p4-beats-find', 'p4-beats-blend', 'p4-beats-more', 'p4-beats-same', 'p4-beats-yesno', 'p4-blend-heard', 'p4-blend-yesno', 'p4-blend-beats', 'p4-blend-pair', 'ry-how-many-claps', 'ry-pick-beats', 'ry-more-claps', 'ry-same-claps', 'ry-which-beat', 'ry-right-claps', 'rz-take', 'rz-left', 'rz-trade', 'rz-new-beat', 'rz-mixed', 'rz-yesno']) for (let s = 1; s <= 400; s++) { const q = L.generateQuestion(g, s); heard.push([g + ' ' + s, [q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).map((e) => e.why)].filter(Boolean).join(' ')]); }
   const off = heard.flatMap(([id, t]) => inside(t).map((s) => id + ': ' + s));
   const rows = LEDGER_CSV.split('\n').slice(1).map((r) => { const cells = [...r.matchAll(/"((?:[^"]|"")*)"/g)].map((m) => m[1].replace(/""/g, '"')); return { key: cells[0], text: cells[7] || '', description: cells[8] || '' }; });
   const runRows = rows.filter((r) => RUNS.includes(r.text.replace(/\[[^\]]*\]\s*/g, '').trim().replace(/[.!?]$/, '').toLowerCase()));

@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 25, 2026 (kindergarten letters and kindergarten science made new)
+
+- Kindergarten's Letters is new from beginning to end. It has thirty-five lessons now instead of nineteen, and it goes all the way from the names of the letters to spelling a word. Children hear every word in a sentence, take a beat off a word and find that ox is hiding in fox. Then they sound out words like frog and nest, change one letter to make a new word, and read thirty-two small words they will meet on almost every page. When a child taps a wrong answer, the voice says why that one does not fit.
+- Science for kindergarten is new too, with eighteen lessons instead of ten. Children test a push and see where a ball stops, build some shade and mend it when the sun moves, and work out who changed a place by its clues. They follow a plant's life in a diary, page by page. There is also a calm lesson on getting ready for storms, and it gives one safe thing to do in each kind of weather.
+- A child who passed one of the older lessons before still has it, and nothing was taken away. The new lessons simply stand beside the old ones, so a child may find a few new things to open. If you teach a small group, the new lessons on words by sight and on the parts of a book are good ones to do together with a real book.
+- Every new letters lesson has its own short story and a coloring page, and so do most of the new science ones. Three of the science lessons, the ones about plant parts, animal parts and a plant's life, are still waiting for their stories, and those are coming soon. Twenty-one new Wonder questions ask things like whether a parrot knows what hello means, and whose stream it is when a beaver lives there.
+
 ## December 24, 2026 (kindergarten counting made new, and twenty-five new pre-K lessons on art, music, moving and staying healthy)
 
 - Kindergarten's Counting is new from beginning to end. It has twenty-one lessons now instead of sixteen. Children used to stop at ten, and now they count to twenty and back, and all the way to one hundred. They also find every way to make a number, and they use a balance to put three things in order. When a child taps a wrong answer, the voice says why that one does not fit, and then the child tries again. A child who passed a lesson before still has it.

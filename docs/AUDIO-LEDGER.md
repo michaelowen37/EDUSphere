@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-25 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29485 clips, 3,490,989 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 423 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-26 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29504 clips, 3,491,917 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 423 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 24926 | 2,474,936 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 24945 | 2,475,864 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 25179 | 2,506,636 |
+| Pre-K to grade 2 | 25198 | 2,507,564 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 885 |
 | story | 6131 |
-| lesson line | 21070 |
+| lesson line | 21089 |
 | long story title | 107 |
 | long story | 870 |
 | next long story title | 4 |
@@ -2418,9 +2418,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S335-1: [curious] There were three letters on the box, M, A and P, and Kai knew them all. [slowly, letter names] Em, ay, pee. He said the names, but that was not a word.
 - S335-2: [gently] Letter names do not make words, said Dad. Sounds do. He tapped the M and asked what sound it makes.
 - S335-3: [slowly, each sound] Mmm. After that came the A, the sound at the start of apple, and then the P, puh. Kai said them one at a time, mmm, then the apple sound, then puh.
-- S335-4: Now push them together, said Dad. Kai slid his finger under the letters. [faster and faster] Mmm-a-puh, mmm-a-puh, map!
+- S335-4: Now push them together, said Dad. Kai slid his finger under the letters. [faster and faster] Mmm, the apple sound, puh. Map!
 - S335-5: [a box opening, paper rustling] He opened the box, and inside was a map, a big folded one. The word had told him what was inside.
-- S335-6: [excited] Kai looked for more boxes. C-U-P was cuh-uh-puh, cup, and there was a cup inside. He read every box in the garage.
+- S335-6: [excited] Kai looked for more boxes. Cuh, the umbrella sound, puh. That was cup, and there was a cup inside. He read every box in the garage.
 - S335-7: [slowly, warmly] Say each sound. Push them together. Read the word.
 
 ### Shell, chair, thumb (S338, sh-ch-th)
@@ -2547,7 +2547,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S374-1: [a busy street] Mia bought a hat and got a haircut on the same street. Both cost money and both came from a shop. Only one of them went home in a bag.
 - S374-2: [puzzled] The haircut was not a thing she could hold, so what had she paid for?
-- S374-3: The hat was a good, a thing you can hold, put on, take off and keep. [a bag rustling] Goods go in bags.
+- S374-3: The hat was a good, a thing you can buy, put on, take off and keep. [a bag rustling] Goods go in bags.
 - S374-4: The haircut was a service, work someone did for her. [scissors snipping] Snip, snip. She could not put it in a bag, but she had it.
 - S374-5: [warm] Both were paid for with money, and money comes from work. Mom worked at the bakery, and that paid for the hat and the haircut.
 - S374-6: [pleased] Mia looked down the street. The toy shop sold goods and the car wash sold a service. She could tell them apart now.
@@ -4258,7 +4258,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S1250-3: [gently] Listen under the notes, said the teacher. There is a pulse down there, even, like the clock.
 - S1250-4: Mia listened, and there it was. [steady tapping] Tap, tap, tap, steady, under it all. The beat.
 - S1250-5: [delighted] She found it and tapped it. The notes danced on top while the beat stayed steady underneath.
-- S1250-6: Every song had a clock inside it. [a radio playing, tapping along] Mia tapped the beat to the radio all the way home.
+- S1250-6: The song had a clock inside it. [a radio playing, tapping along] Mia tapped the beat to the radio all the way home.
 - S1250-7: [slowly, warmly] The beat is the even pulse under a song, like a clock.
 
 ### Bird high, cow low (S1253, high-and-low)

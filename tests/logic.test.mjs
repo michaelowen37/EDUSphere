@@ -11585,7 +11585,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'j1-tap-result') { const want = /two squares/.test(q.prompt) || /three squares/.test(q.prompt) ? 'rectangle' : /four squares/.test(q.prompt) ? 'square' : /three triangles/.test(q.prompt) ? 'trapezoid' : 'hexagon'; if (shapeOf(q.answer) !== want) problems.push('tap result wrong'); }
     // Since round six (pass MO) the question asks which pieces made the shape in the lesson, since other pieces can make it another way
     // (six triangles, three triangles and two right trapezoids each make a rectangle), and the old "can make" wording is a problem.
-    if (genId === 'j1-more-ways') { const mw = /made an? (\w+) in the lesson\?$/.exec(q.prompt || ''); if (!mw) problems.push('more ways asks what can make a shape, and other pieces can make it another way'); else { const t = mw[1]; if (!makes(q.answer, t) || q.choices.filter((c) => c !== q.answer).some((c) => makes(c, t))) problems.push('more ways wrong'); } }
+    if (genId === 'j1-more-ways') { const t = /another way to make an? (\w+)\?$/.exec(q.prompt || ''); const fig = (c) => /^joined:(square|triangle|rect|rhombus|trapezoid|hexagon)-/.exec(c); const made = (c) => { const m = fig(c); return m && (m[1] === 'rect' ? 'rectangle' : m[1]); }; if (!t || !q.choices.every(fig)) problems.push('more ways does not draw every choice'); else if (made(q.answer) !== t[1] || made(`joined:${q.visual.figure}`) !== t[1] || q.answer === `joined:${q.visual.figure}` || q.choices.some((c) => c !== q.answer && (made(c) === t[1] || (t[1] === 'rectangle' && made(c) === 'square')))) problems.push('more ways wrong'); }
     if (genId === 'j1-can') { const m2 = /^Can (.+) make a (\w+)\?$/.exec(q.prompt); const label = m2[1].replace(/^\w/, (c) => c.toUpperCase()); const want = makes(label, m2[2]) ? 'Yes' : 'No'; if (q.answer !== want) problems.push('can make wrong'); }
     // Listen and Point (pass LS): sounds and pictures re-derived from the words.
     const lsSounds = { cat: 'meow', duck: 'quack', bee: 'buzz', frog: 'ribbit', owl: 'hoot', bear: 'growl', dog: 'woof', bird: 'tweet' };
@@ -12277,7 +12277,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if ((genId === 'g1-sub' || genId === 'g1-sub-story') && Number(q.answer) !== g1[0] - g1[1]) problems.push('grade 1 subtract wrong');
     if (genId === 'g1-sub-undo') { const [a, b] = g1; if (Number(q.answer) !== a) problems.push('sub undo wrong'); }
     if (genId === 'g1-sub-pic' && dotCount(q.answer) !== g1[0] - g1[1]) problems.push('sub picture wrong');
-    if (genId === 'g1-compare-diff' && Number(q.answer) !== g1[0] - g1[1]) problems.push('difference wrong');
+    if (genId === 'g1-compare-diff' && (Number(q.answer) !== g1[0] - g1[1] || q.visual.a.count !== g1[0] || q.visual.b.count !== g1[1])) problems.push('difference wrong');
     if (genId === 'g1-tens-ones' && Number(q.answer) !== g1[0] * 10 + g1[1]) problems.push('tens and ones wrong');
     if (genId === 'g1-how-many-tens' && Number(q.answer) !== Math.floor(g1[0] / 10)) problems.push('how many tens wrong');
     if (genId === 'g1-how-many-ones' && Number(q.answer) !== g1[0] % 10) problems.push('how many ones wrong');
@@ -12302,15 +12302,19 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     const NUMW = ['one', 'two', 'three', 'four', 'five', 'six'];
     const DIG = (w) => (['sh', 'ch', 'th'].find((d) => w.startsWith(d)) || ['sh', 'ch', 'th'].find((d) => w.endsWith(d)));
     if (genId === 'r1-word-picture' && PICW[q.answer] !== shown) problems.push('word picture wrong');
-    if (genId === 'r1-word-colour' && q.answer !== `swatch:${shown}`) problems.push('word colour wrong');
-    if (genId === 'r1-word-number' && dotCount(q.answer) !== NUMW.indexOf(shown) + 1) problems.push('word number wrong');
+    const picWord = (v) => PICW[`${v.kind}:${v.name}`];
+    if (genId === 'r1-word-match' && q.answer !== (picWord(q.visual.a) === q.visual.b.text ? 'Yes' : 'No')) problems.push('word match wrong');
+    if (genId === 'r1-blend-word') { const SAY = { buh: 'b', cuh: 'c', duh: 'd', fff: 'f', guh: 'g', huh: 'h', lll: 'l', mmm: 'm', nnn: 'n', puh: 'p', sss: 's', tuh: 't' }; const b = q.story.match(/^(\w+), the (\w)\w+ sound, (\w+)\.$/); if (!b || q.answer !== SAY[b[1].toLowerCase()] + b[2] + SAY[b[3]]) problems.push('blend word wrong'); }
+    if (genId === 'r1-middle-sound') { const v = q.prompt.match(/the (\w)\w+ sound/)[1]; if (q.answer[1] !== v || q.choices.some((c) => c !== q.answer && c[1] === v)) problems.push('middle sound wrong'); }
     if (genId === 'r1-which-word' && q.answer !== PICW[`${q.visual.kind}:${q.visual.name}`]) problems.push('which word wrong');
-    if (genId === 'r1-word-shape' && q.answer !== `shape:${shown}`) problems.push('word shape wrong');
     if (genId === 'r1-starts-with' && !shown.startsWith(q.answer)) problems.push('starts-with wrong');
     if (genId === 'r1-ends-with' && !shown.endsWith(q.answer)) problems.push('ends-with wrong');
-    if (genId === 'r1-which-pair' && DIG(q.answer) !== shown) problems.push('which pair wrong');
-    if (genId === 'r1-same-pair' && DIG(q.answer) !== DIG(shown)) problems.push('same pair wrong');
-    if (genId === 'r1-odd-pair') { const ds = q.choices.map(DIG); const odd = q.choices.find((c) => ds.filter((d) => d === DIG(c)).length === 1); if (q.answer !== odd) problems.push('odd pair wrong'); }
+    // The two sounds of th are kept apart (pass QV): S names a word's sound, thumb's or that's for th.
+    const S = (w) => (DIG(w) === 'th' ? (['this', 'that', 'then', 'them', 'the'].includes(w) ? 'that' : 'thumb') : DIG(w));
+    if (genId === 'r1-which-pair') { const an = q.prompt.match(/sound as (\w+)\?/)[1]; if (S(q.answer) !== S(an) || q.choices.some((c) => c !== q.answer && DIG(c) === DIG(an))) problems.push('which pair wrong'); }
+    if (genId === 'r1-same-pair' && (S(q.answer) !== S(shown) || q.choices.some((c) => c !== q.answer && DIG(c) === DIG(shown)))) problems.push('same pair wrong');
+    if (genId === 'r1-odd-pair') { const an = q.prompt.match(/sound as (\w+)\./)[1]; if (DIG(q.answer) === DIG(an) || q.choices.some((c) => c !== q.answer && S(c) !== S(an))) problems.push('odd pair wrong'); }
+    if (['r1-which-pair', 'r1-same-pair', 'r1-odd-pair'].includes(genId)) { const an = q.explain.match(/the (soft |buzzy )?sound at the start of (\w+)\./); const said = q.explain.split(' with the ')[0].toLowerCase().match(/[a-z]+/g).filter((x) => x !== 'both' && DIG(x)); if (!an || said.some((w) => S(w) !== S(an[2]))) problems.push('a word given a sound it does not have'); }
     if (genId === 'r1-add-e' && q.answer !== shown + 'e' && q.answer.slice(0, -1) !== shown) problems.push('add e wrong');
     if (genId === 'r1-has-silent-e' && q.answer !== (shown.endsWith('e') ? 'Yes' : 'No')) problems.push('silent e yes/no wrong');
     if (genId === 'r1-long-or-short' && q.answer !== (shown.endsWith('e') ? 'Yes' : 'No')) problems.push('long or short wrong');
@@ -12320,7 +12324,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'r1-sentence-which' && q.answer !== `The ${q.visual.shape} is ${q.visual.colour}.`) problems.push('sentence which wrong');
     if (genId === 'r1-sentence-colour' && q.answer !== shown.match(/is (\w+)\./)[1]) problems.push('sentence colour wrong');
     if (genId === 'r1-sentence-count' && Number(q.answer) !== NUMW.indexOf(shown.match(/see (\w+) /)[1]) + 1) problems.push('sentence count wrong');
-    if (genId === 'r1-sentence-yes-no') { const m2 = q.explainVisual.text.match(/is (\w+)\./); if (q.answer !== (m2[1] === q.visual.colour ? 'Yes' : 'No')) problems.push('sentence yes/no wrong'); }
+    if (genId === 'r1-sentence-yes-no') { const m2 = q.visual.b.text.match(/^The (\w+) is (\w+)\.$/); if (q.answer !== (m2[1] === q.visual.a.shape && m2[2] === q.visual.a.colour ? 'Yes' : 'No')) problems.push('sentence yes/no wrong'); }
     if (genId === 'r1-who' && q.answer !== q.story.match(/^(\w+) has/)[1]) problems.push('who wrong');
     if (genId === 'r1-end-mark' && q.answer !== shown.slice(-1)) problems.push('end mark wrong');
     if (genId === 'r1-order-events') { const m2 = q.story.match(/^First (.+?)\. Then (.+?)\. Last (.+?)\.$/); const want = /first\?$/.test(q.prompt) ? m2[1] : m2[3]; if (q.answer.toLowerCase() !== want.toLowerCase()) problems.push('order of events wrong'); }
@@ -22032,8 +22036,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const loneVowels = (sentence) => { const toks = [...String(sentence).matchAll(/[A-Za-z]+/g)].map((m) => ({ w: m[0], at: m.index, end: m.index + m[0].length })); const s = String(sentence);
       return toks.filter((k, i) => { if (!/^[aeiou]$/i.test(k.w)) return false; const before = s.slice(0, k.at).replace(/\s+$/, ''); const after = s.slice(k.end).replace(/^\s+/, '');
         const setOff = (before === '' || /[,-]$/.test(before)) && (after === '' || /^[,.!?-]/.test(after)); return setOff && (sounded((toks[i - 1] || {}).w) || sounded((toks[i + 1] || {}).w)); }).length; };
-    const WAITING_A42 = new Set(['reading-1/read-the-word: Cuh, a, nnn.', 'reading-1/read-the-word: Duh, o, guh.', 'reading-1/read-the-word: Huh, a, tuh.', 'reading-1/read-the-word: Rrr, e, duh.', 'reading-1/read-the-word: Sss, i, ks.',
-      'reading-1/sh-ch-th: Shh, i, puh.', 'reading-1/sh-ch-th: Fff, i, shh.', 'reading-1/sh-ch-th: Mmm, u, and the chair sound.', 'reading-1/silent-e: Cuh, a, puh.', 'story read-the-word: Mmm-a-puh, mmm-a-puh, map!']);
+    const WAITING_A42 = new Set();   // grade 1's ten runs waited here until pass QV, which says each vowel by its word
     const found = new Set(); let read = 0;
     const look = (where, text) => { for (const sentence of String(text || '').split(L.SENTENCE_BREAK)) { if (!sentence.trim()) continue; read += 1; if (loneVowels(sentence.trim())) found.add(`${where}: ${sentence.trim()}`); } };
     for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) { let lines = []; try { lines = L.readAloudScript(m); } catch (e) { /* no script */ } for (const line of lines) look(`${c.id}/${m.id}`, typeof line === 'string' ? line : line.say || line.text || ''); }
@@ -22041,7 +22044,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const unlisted = [...found].filter((k) => !WAITING_A42.has(k)); const stale = [...WAITING_A42].filter((k) => !found.has(k));
     const near = ['C says cuh, a says the sound at the start of apple, and t says tuh.', 'Bus ends with sss, a hiss like a snake, so bus ends with S.', 'The letters a, e, i, o and u are the vowels.', 'Cuh, ay, puh.', 'E. Li. Jah.'].every((x) => x.split(L.SENTENCE_BREAK).every((y) => loneVowels(y) === 0))
       && ['Cuh, a, puh.', 'Mmm-a-puh, map!', 'Sss, i, ks.', 'Mmm, u, and the chair sound.', 'Buh, e, duh.'].every((x) => loneVowels(x) === 1);
-    ok(`no sounded-out run hands the voice a vowel letter alone, ten grade 1 runs waiting by name (EARMARKS A42; ${read} sentences read)`, read > 20000 && near && unlisted.length === 0 && stale.length === 0, `new: ${unlisted.join(' | ')}; listed but clean: ${stale.join(' | ')}; near misses ${near}`); }
+    ok(`no sounded-out run hands the voice a vowel letter alone, and none waits by name since pass QV mended grade 1's ten (EARMARKS A42; ${read} sentences read)`, read > 20000 && near && unlisted.length === 0 && stale.length === 0, `new: ${unlisted.join(' | ')}; listed but clean: ${stale.join(' | ')}; near misses ${near}`); }
   // The voice check page runs the app's own speech code (round one's code check, pass MO): its script, run in node:vm, holds every
   // function it calls, says each lesson row as the app does and plays the app's own sounds, so code that moves out of the page's
   // slices fails here rather than building a page that plays nothing.
@@ -43047,6 +43050,34 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   // A new student who starts in kindergarten is given its courses by one tap on Add, so that box must have a note to show.
   const first = (grade) => L.recommendedCourseIds([L.makeCoursesEnabledEvent([], 't')], 'early', grade).filter((id) => L.bodySafetyNote(id));
   ok('Q165: a student added at kindergarten is given a course that carries the note, and one added at pre-K 4 is not', first('K').join() === 'health-k' && first('PK4').length === 0 && L.bodySafetyNote('health-k').onAdd === 'Taking Care of Me is assigned when you add this student.', first('K').join());
+})(); }
+
+// Pass QV (fixer MF): grade 1's plain mistakes, mended before its rebuild, held out. Each row is a false or unsafe line the lessons said, with
+// the old words beside it; no lesson or question of the module may match it, and each old line is planted and caught.
+{ await (async () => {
+  const WRONG = [
+    ['flat-shapes-1', /number of sides and (?:its number of )?vertices/i, 'A shape is named by its number of sides and vertices'],
+    ['the-equal-sign', /which two numbers should you add first/i, 'Which two numbers should you add first?'],
+    ['measuring-length', /This crayon is three cubes/i, 'This crayon is three cubes long.'],
+    ['open-number-lines', /open number line[^.]*\.[^.]*mark for every number between/i, 'An open number line shows only the numbers you need. This one shows forty and fifty, with a mark for every number between them.'],
+    ['tallies-and-graphs', /which pet nobody has/i, 'such as which pet nobody has'],
+    ['read-the-word', /\b[a-z]{3}, [aeiou], [a-z-]+\./i, 'Cuh, a, nnn. Can.'], ['sh-ch-th', /\b[a-z]{3}, [aeiou],? /i, 'Shh, i, puh. Ship.'], ['silent-e', /\bcuh, a, |each one has two sounds/i, 'Each one has two sounds'],
+    ['read-the-sentence', /words in a row that tells? you something/i, 'A sentence is words in a row that tell you something'],
+    ['what-happened', /\bfox\b|is the character\b/i, 'Mia is the character.'], ['trace-small-letters-3', /each one would be only a tall line/i, 'each one would be only a tall line'],
+    ['sun-moon-patterns', /same patterns every time|sun or the moon that you see/i, 'Stars come out at night in the same patterns every time.'],
+    ['water-changes', /turns? into (?:\*\*)?steam|water into steam/i, 'it boils and turns into steam'], ['leaders-near-and-far', /the most votes|biggest (?:place )?of all/i, 'the one with the most votes gets the job'],
+    ['goods-and-services', /you can hold/i, 'A good is a thing you can hold.'], ['signs-around-town', /cross now/i, 'the white walking person means cross now'],
+    ['symbols-of-our-country', /for one state/i, 'One star for one state.'], ['the-steady-beat', /every song has|every place has|cannot tap/i, 'Every song has a steady pulse under it'],
+    ['loud-and-soft', /first keyboard|whisper and a shout/i, 'It was the first keyboard that could play both soft and loud'], ['high-and-low', /big things usually|bigger things usually/i, 'How do big things usually sound?'],
+  ];
+  const said = (m) => [JSON.stringify(m.lesson), ...m.generators.flatMap((g) => Array.from({ length: 60 }, (_, i) => { const q = L.generateQuestion(g, i + 1); return [q.story, q.prompt, q.explain, ...(q.choices || [])].join(' '); }))];
+  const found = WRONG.flatMap(([id, bad]) => said(L.getModule(id)).filter((t) => bad.test(t)).slice(0, 1).map((t) => `${id}: ${t.match(bad)[0]}`));
+  ok(`no grade 1 lesson says again what pass QV mended (${WRONG.length} modules, each old line planted and caught)`, found.length === 0 && WRONG.every(([, bad, old]) => bad.test(old)), found.join(' | '));
+  // A question that asks a child to read print must show it: the word or the sentence is in the picture, the story or the choices.
+  const hidden = (q) => /\bread the (?:word|sentence)\b/i.test(q.prompt || '') && !/"kind":"(?:print|letters)"/.test(JSON.stringify(q.visual || null)) && !q.story && (q.choices || []).every((c) => /:|^(?:Yes|No)$/.test(c));
+  const unseen = Object.keys(L.GENERATORS).filter((g) => Array.from({ length: 12 }, (_, i) => L.generateQuestion(g, i + 1)).some(hidden));
+  const old = { prompt: 'Read the sentence. Is it true about the picture?', story: null, choices: ['Yes', 'No'], visual: { kind: 'item', shape: 'circle', colour: 'red' }, explainVisual: { kind: 'letters', text: 'The circle is red.' } };
+  ok('a question that says read the word or the sentence shows it before the answer (the old yes or no bank planted, caught)', unseen.length === 0 && hidden(old) && !hidden({ ...old, visual: { kind: 'print', text: 'The circle is red.' } }), unseen.join(', '));
 })(); }
 
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;

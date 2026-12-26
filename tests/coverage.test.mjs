@@ -790,8 +790,9 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const shortSide = (fw, young) => { const plans = CURRICULUM.filter((p) => /^PK/.test(p.grade) === young && p.standards.some((r) => r.framework === fw)); const c = L.addCounts(plans.map((p) => L.planForMap(p, fw).count)); return { n: plans.length, said: plans.filter((p) => L.planIsShort(p, fw)).length, waits: c.total - c.taught, short: c.short, words: L.taughtCountWords(c) }; };
   // A whole list is told by its not being said short and by its "of" words, never by how many of its standards still wait (pass OO, the fix
   // round: the clause asked for more than 20 waiting and then more than 10, and Head Start's pre-K list fell from 25 to 19 in one wave).
-  // The few that do wait are read by name: kindergarten's three rows entered whole in pass QQ (EARMARKS E19, E25 and E26), and two older ones.
-  const CCSS_WAITS = ['11 HS-PS3-3', '4 3.5.2', 'K K.G.A.1', 'K K.G.B.6', 'K K.OA.A.5']; const waiting = CURRICULUM.filter((p) => !/^PK/.test(p.grade)).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort();
+  // The few that do wait are read by name: kindergarten's three rows entered whole in pass QQ (EARMARKS E19, E25 and E26), and two older ones; pass QV listed grade 1's two missing
+  // rows and took a lesson off a third it never taught (word problems of three numbers).
+  const CCSS_WAITS = ['1 1.NBT.C.4', '1 1.NBT.C.6', '1 1.OA.A.2', '11 HS-PS3-3', '4 3.5.2', 'K K.G.A.1', 'K K.G.B.6', 'K K.OA.A.5']; const waiting = CURRICULUM.filter((p) => !/^PK/.test(p.grade)).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort();
   const ccss = shortSide('CCSS', false); const others = [shortSide('TEKS', false), shortSide('TEKS', true), shortSide('CCSS', true)];
   ok('a map that lists only the standards its lessons teach says how many have a lesson, never "of" a whole, and every list that is whole keeps its "of"', ccss.n > 20 && ccss.said === ccss.n && ccss.waits === waiting.length && JSON.stringify(waiting) === JSON.stringify(CCSS_WAITS) && ccss.short && /^\d+ standards have a lesson/.test(ccss.words) && others.every((x) => x.n > 0 && x.said === 0 && !x.short && /^\d+ of \d+ standards have a lesson/.test(x.words))
     && L.taughtCountWords({ total: 7, taught: 7, part: 0, short: true }) === '7 standards have a lesson' && L.taughtCountWords({ total: 1, taught: 1, part: 0, short: true }) === '1 standard has a lesson' && (ui.match(/SHORT_LIST_WORDS/g) || []).length === 1, JSON.stringify({ ccss, others, waiting }));
@@ -846,7 +847,6 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 {
   const T = await import('../tools/teks-plans.mjs');
   const DONE_HERE = {
-    'writes each letter with a finger': ['1.6C drawing-shapes'],
     'writes the piece, in the app or on paper': ['4.12C opinion-paragraph', '4.12A narrative-paragraph', '8.11C evidence-paragraph', '8.11C full-essay', '5.12B informational-piece', '5.12C opinion-essay-5', '6.11C argument-with-evidence', '6.11B compare-and-contrast', '6.11A narrative-with-dialogue', 'E2.10C sourced-argument', 'E2.10B reflective-essay', 'E4.10B personal-essay', 'E4.10C letter-to-an-editor', '7.11B summary-and-response', '7.11B explanatory-essay', '7.11C argument-with-a-counterclaim', 'E1.10A narrative-with-a-turn', 'E3.10C synthesis-essay', 'E3.10C op-ed', 'E3.10E literary-argument'],
     'works it out and answers': ['1.3C the-equal-sign', '1.7B measuring-length', '3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
     'makes it on the screen, loop by loop': ['126.1(c)(2) do-it-again'],

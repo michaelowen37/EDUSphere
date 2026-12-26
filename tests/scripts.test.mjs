@@ -1569,7 +1569,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const leftAsLetters = asLetters(lessonRows); const plantLetters = asLetters([{ ...byKey.get('first-sounds-5-0'), text: '[warm and gentle, drawing out key words] Sun and sock both start with sss.' }]);
   // A blended run's vowel: no vowel letter set off by commas is left in the words a run sends (round one's code check).
   const vowelLeft = (text) => /(^|,\s)[aeiou](?=[,.!?])/i.test(strip(text));
-  const RUNS = ['read-the-word-3-2', 'read-the-word-5-2', 'read-the-word-6-2', 'read-the-word-7-2', 'read-the-word-7-5', 'sh-ch-th-1-2', 'sh-ch-th-2-2', 'sh-ch-th-4-2', 'silent-e-1-2'];
+  const RUNS = [];   // grade 1's nine runs with a bare vowel letter until pass QV, which says each vowel by its word (the apple sound), as kindergarten does
   // Pass NC's runs of a word's sounds (Sss, oh, puh; tuh and eye), a long vowel said as a word of its own after a sound, which the ledger
   // sends as its sound with its goal and never as the word (a run whose oh is left as the word, planted, caught).
   // Since round one: Sounds in a word's game (two lines after its line 4) and Sound by sound's Kite. and Coat. before their runs.
@@ -1739,7 +1739,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const swapped = (key, from, to) => ({ ...byKey.get(key), text: byKey.get(key).text.split(from).join(to) });
   const breathPlants = [breathOff(swapped('sounds-in-a-word-3-1', oneForm('s'), twoForm('s')), breathAt['sounds-in-a-word-3-1'] || []).length > 0,
     breathOff(swapped('first-sounds-5-0', twoForm('s'), oneForm('s')), breathAt['first-sounds-5-0'] || []).length > 0,
-    breathOff(swapped('read-the-word-7-5', oneForm('s'), twoForm('s')), breathAt['read-the-word-7-5'] || []).length > 0,
+    breathOff(swapped('sound-by-sound-3-1', oneForm('s'), twoForm('s')), breathAt['sound-by-sound-3-1'] || []).length > 0,
     breathOff(swapped('very-first-sound-1-3', L.SOUND_RECORDINGS.f.howOne, L.SOUND_RECORDINGS.f.how), breathAt['very-first-sound-1-3'] || []).length > 0,
     breathOff(swapped('first-sounds-1-1', L.SOUND_RECORDINGS.s.how, L.SOUND_RECORDINGS.s.howOne), breathAt['first-sounds-1-1'] || []).length > 0];
   const STORY_ALL = ['story', 'story title', 'long story', 'long story title', 'next long story', 'next long story title'];
@@ -1757,7 +1757,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // code read found the floor at 14, under the count, and the story named by its first draft's title).
   // Since pass QR, which rebuilt kindergarten's letter sounds and sounding out lessons and made twelve of them one-breath lessons, the counts are 120
   // parts, 101 of one breath, 30 of two and 25 story rows; two breaths fell from 36 because the hisses they counted are one breath now.
-  const BREATH_FLOORS = { parts: 120, once: 101, twice: 30, storyRows: 25 };
+  // once fell from 101 in pass QV: grade 1's two hisses inside bare-vowel runs are sounds alone now, two breaths as the app plays them.
+  const BREATH_FLOORS = { parts: 120, once: 99, twice: 30, storyRows: 25 };
   const storyOnceRows = rows.filter((r) => STORY_ALL.includes(r.kind) && ONE.includes(r.source) && L.speechPieces(strip(r.text), { trial: true, once: true }).some((x) => x.sound && HISS.includes(x.sound))).map((r) => r.key);
   const storyPlants = [storyBreathOff({ ...byKey.get('S4087-1'), description: byKey.get('S4087-1').description.split(', once').join(', twice') }).length > 0,
     storyBreathOff({ ...byKey.get('S4079-5'), description: byKey.get('S4079-5').description.replace(' Shh, the sh of ship, held;', '') }).length > 0];

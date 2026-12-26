@@ -20958,64 +20958,147 @@ function GRADE1_READING_MODULES() { return [
     id: 'read-the-word',
     order: 1,
     title: 'Read the word',
-    tagline: 'Say the sounds, push them together',
+    tagline: 'A vowel that is shut in',
     requires: ['word-meanings'],
     lesson: {
-      // Full standard (pass KU): the old lesson had no script, so a voice read b + o + x = box and B. O. X. aloud as letter
-      // names; the script now says each sound by its anchor word and pushes them together, shows every word it reads, and
-      // checks a word against its picture, which the questions ask. The question words are closed-syllable words (box, can,
-      // cat, fox, sun, dog, hat, bed, cup, bus, fan, log, map); boat, car, tree, cone, ball and fish left this bank, since
-      // vowel teams, r-controlled syllables, the silent e and digraphs are other lessons.
-      prose: true,
-      paragraphs: ['You can read a short word by saying each letter sound in order and then pushing the sounds together. In box, b says buh, o says the sound at the start of octopus, and x makes the sound at the end of six. Say them slowly, then faster and faster, until they run together into one word. Box.', 'Reading sounds is not saying letter names. The names b, o, x do not make a word, but the sounds do. The same way, cuh, the sound at the start of apple, and nnn make can, and duh, the sound at the start of octopus, and guh make dog.', 'A picture can check your reading. If the word says can and the picture shows a can, you read it right, and if the picture shows a hat, the word must say hat. Many words name a thing, a color, a number or a shape, and reading the word tells you which one.'],
-      keyIdea: 'Say each sound in order, then push the sounds together to hear the word.',
-      example: { kind: 'letters', text: 'box', caption: 'Buh, the octopus sound, and the sound at the end of six. Pushed together, box.' },
+      // Rebuilt in pass QV (engineer r1). Kindergarten's Sounding out words reads a short word letter by letter; this lesson says why the vowel is
+      // short: a letter after it shuts it in (hop, got), nothing after it leaves it open (go, me), and two letters alike at the end say one sound
+      // (hill, kiss). Its color, number and shape words left the banks, since pushing their letters together does not say one, blue or circle.
+      paragraphs: ['Look at the vowel in a short word, and then look at what stands after it. In hop, the letter p stands after the o and shuts it in, like a door. A vowel that is shut in says its short sound. In go, nothing stands after the o, so it says its own name.', 'Sometimes two letters that are alike shut the door together, as in hill, kiss, puff and buzz. You see two letters, and you say one sound.', 'Read the whole word before you choose its picture. Change the vowel, and bed turns into bad or bud. Then read a line the same way, one word at a time, all the way to its end.'],
+      keyIdea: 'When a letter shuts a vowel in, the vowel says its short sound. Two letters alike at the end say one sound.',
+      pictures: [{ serial: 'P468', alt: 'A white hen standing on top of a round green hill at sunrise while a pink pig looks up from the bottom', step: 15 }],
+      example: { kind: 'letters', text: 'go got', caption: 'In go, nothing shuts the o in. In got, the letter t does, so the o says its short sound.' },
       script: [
-        { say: 'You can read a short word by saying each letter sound in order and then pushing the sounds together. In box, b says buh, o says the sound at the start of octopus, and x makes the sound at the end of six.', show: { kind: 'letters', text: 'box' } },
-        { say: 'Say the sounds slowly, then faster and faster, until they run together into one word. Box. A box is something you keep things in.', show: { kind: 'letters', text: 'box' } },
-        { say: 'Reading sounds is not saying letter names. The names b, o, x do not make a word, but the sounds do.', show: { kind: 'letters', text: 'b o x' } },
-        { say: 'Read this word the same way. C says cuh, a says the sound at the start of apple, and n says nnn. Cuh, the apple sound, nnn. Can.', show: { kind: 'letters', text: 'can' } },
-        { say: 'A picture can check your reading. If the word says can and the picture shows a can, you read it right.', show: { kind: 'solid', name: 'cylinder' } },
-        { say: 'Read this one. D says duh, o says the sound at the start of octopus, and g says guh. Duh, the octopus sound, guh. Dog.', show: { kind: 'letters', text: 'dog' } },
-        { say: 'Read this one. H says huh, a says the sound at the start of apple, and t says tuh. Huh, the apple sound, tuh. Hat, and the picture shows a hat.', show: { kind: 'icon', name: 'hat' } },
-        { say: 'A word can name a color or a number too. Read this word. Rrr, the elephant sound, duh. Red. And this one. Sss, the igloo sound, and the sound at the end of box. Six.', show: { kind: 'letters', text: 'red six' } },
-        { say: 'Say each sound in order, then push the sounds together to hear the word. The picture tells you if you got it.', show: { kind: 'letters', text: 'cat' } },
+        { say: 'You can read short words already. Now let\'s find out why they work. In hop, the vowel stands between two other letters.', show: { kind: 'letters', text: 'h o p' } },
+        { say: 'Look right after the vowel. The letter p is there, and it shuts the vowel in, like a door.', show: { kind: 'letters', text: 'hop', highlight: 'p' } },
+        { say: 'A vowel that is shut in says its short sound. Huh, the octopus sound, puh. Hop!', show: { kind: 'letters', text: 'hop', highlight: 'o' } },
+        { say: 'Now look at go. Nothing stands after the vowel, so the door is open. It says its own name. Go.', show: { kind: 'letters', text: 'go' } },
+        { say: 'Put the letter t after it, and the door shuts. Now the word says got.', show: { kind: 'print', text: 'go   got' } },
+        { say: 'Is the vowel in this word shut in? Look after it. No, nothing is there, so it says its name. This word is me.', show: { kind: 'letters', text: 'me' } },
+        { say: 'Add the letter n, and it is shut in. Mmm, the elephant sound, nnn. Men!', show: { kind: 'print', text: 'me   men' } },
+        { say: 'Sometimes two letters that are alike shut the door together, and they say just one sound. Huh, the igloo sound, lll. Hill!', show: { kind: 'pair', a: { kind: 'icon', name: 'hill~plain' }, b: { kind: 'print', text: 'hill' } } },
+        { say: 'Bell, doll and well end that way too. You see the letter l two times, and you say lll once.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bell' }, { kind: 'icon', name: 'doll' }, { kind: 'icon', name: 'well' }] }, b: { kind: 'print', text: 'bell   doll   well' } } },
+        { say: 'Kiss, puff and buzz do the same thing with other letters. Two letters, one sound.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'kiss' }, b: { kind: 'print', text: 'kiss   puff   buzz' } } },
+        { say: 'The vowel makes the word. Bed has the elephant sound, bad has the apple sound, and bud has the umbrella sound.', show: { kind: 'print', text: 'bed   bad   bud' } },
+        { say: 'Which word has the igloo sound? Read all three. The first one says hot, and the next one says hat. The last one says hit, and that is the one.', show: { kind: 'print', text: 'hot   hat   hit' } },
+        { say: 'Here are a jet, a hut and a cab, and then a lid, a box and a fox. In every one of those words, the vowel is shut in.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'jet' }, { kind: 'icon', name: 'hut' }, { kind: 'icon', name: 'cab' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'lid' }, { kind: 'icon', name: 'box' }, { kind: 'pic', name: 'fox' }] } } },
+        { say: 'Read this word, and find its picture. Juh, the umbrella sound, guh. Is it the bug, the jug or the jet? It is the jug.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'jug' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'jug' }, { kind: 'icon', name: 'jet' }] } } },
+        { say: 'This is a cab. Which word goes with it? The first one has the umbrella sound, so it says cub. The other one says cab.', show: { kind: 'pair', a: { kind: 'icon', name: 'cab' }, b: { kind: 'print', text: 'cub   cab' } } },
+        { say: 'Now read a line. A hen on a hill. Read to the very end before you choose. A hen can stand on a rug, too, and so can a pig, a dog or a cat!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a hen on a hill' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'hen~on-hill' }, { kind: 'icon', name: 'hen~on-rug' }] } } },
+        { say: 'Your turn. Read this line, and see it in your mind.', show: { kind: 'print', text: 'a fox on a log' } },
+        { say: 'Did you see a fox on a log? Now hunt for short words in a book with a grown-up. Look right after each vowel, and see what shuts it in.', show: { kind: 'icon', name: 'fox~on-log' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2B.i (decoding words in isolation and in context by applying common letter sound correspondences) and 1.2B.iii in part (decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables; this lesson teaches closed syllables, and leaves out the other kinds of syllable), and Common Core RF.1.3.b (decode regularly spelled one-syllable words) and RF.1.2.b (orally produce single-syllable words by blending sounds).'],
-    generators: ['r1-word-picture', 'r1-word-match', 'r1-blend-word', 'r1-which-word', 'r1-middle-sound'],
+    sources: ['Aligned with Texas TEKS 1.2B.i (decoding words in isolation and in context by applying common letter sound correspondences) and 1.2B.iii in part (decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables; this lesson teaches closed syllables, and leaves out the other kinds of syllable, showing an open one, as in go, only beside a closed one), and Common Core RF.1.3.b (decode regularly spelled one-syllable words).'],
+    generators: ['qvr1-shut-read', 'qvr1-shut-word', 'qvr1-shut-in', 'qvr1-shut-sound', 'qvr1-shut-line'],
+  },
+  {
+    id: 'blends-both-ends',
+    order: 2,
+    title: 'Blends at both ends',
+    tagline: 'Every letter keeps its sound',
+    lesson: {
+      // New in pass QV (engineer r1; g1b.md's lesson 5). The step up from kindergarten's Four sounds in a word: five sounds, a pair of letters at the
+      // start and another at the end (stamp, plant), and a letter taken out of a word on purpose (plan, pan).
+      paragraphs: ['Letters that stand side by side and each keep a sound are called a **blend**. Stamp has one at the start and one at the end, so it has five letters and five sounds.', 'Go straight from one sound to the next, and do not skip any. Raft with no fff says rat. Vest with no sss says vet.', 'You can take a letter out on purpose, too. Plan with no lll says pan, and spot with no sss says pot. Read what is left from its start to its end.'],
+      keyIdea: 'In a blend, every letter keeps its own sound. A word can have a blend at the start, at the end, or at both ends.',
+      pictures: [{ serial: 'P466', alt: 'A girl with a long brown braid and tan skin in a red and white striped shirt sitting on a big round tree stump in a park and pressing a stamp onto the corner of a plain envelope', step: 0 }],
+      example: { kind: 'letters', text: 'stamp', caption: 'Stamp has five letters and five sounds, with a blend at each end.' },
+      script: [
+        { say: 'This is a stamp, the little picture that sends a letter on its way. Its word has a pair of letters at the start and another pair at the end!', show: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'print', text: 'stamp' } } },
+        { say: 'Say every sound. Sss, tuh, the apple sound, mmm, puh. Five letters, and five sounds. Stamp!', show: { kind: 'letters', text: 's t a m p' } },
+        { say: 'Letters that stand side by side and each keep a sound are called a blend. Stamp has a blend at each end.', show: { kind: 'letters', text: 's t   m p' } },
+        { say: 'Here is a stump, all that is left of a big tree. Stamp and stump have the very same blends. Only the vowel is different.', show: { kind: 'pair', a: { kind: 'icon', name: 'stump' }, b: { kind: 'print', text: 'stamp   stump' } } },
+        { say: 'Plant has a blend at each end, too. Puh, lll, the apple sound, nnn, tuh. Plant!', show: { kind: 'pair', a: { kind: 'icon', name: 'plant' }, b: { kind: 'letters', text: 'p l a n t' } } },
+        { say: 'A blimp is a big, soft airship. Buh, lll, the igloo sound, mmm, puh. Blimp!', show: { kind: 'pair', a: { kind: 'icon', name: 'blimp' }, b: { kind: 'letters', text: 'b l i m p' } } },
+        { say: 'Some words have a blend only at the start. Plug, crib and dress do, and so do grass, drum and sled.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'plug' }, { kind: 'icon', name: 'crib' }, { kind: 'icon', name: 'dress' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'grass' }, { kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'sled' }] } } },
+        { say: 'Some words have a blend only at the end. Mask, vest, gift and raft do.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'mask' }, { kind: 'icon', name: 'vest' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'gift' }, { kind: 'icon', name: 'raft' }] } } },
+        { say: 'Skip a sound, and you read the wrong word. Raft with no fff says rat, and vest with no sss says vet.', show: { kind: 'print', text: 'raft   rat' } },
+        { say: 'This is a gift, and two letters are missing. Which two finish it? Gift ends with fff, tuh, so they are the letters f and t.', show: { kind: 'pair', a: { kind: 'icon', name: 'gift' }, b: { kind: 'print', text: 'gi__' } } },
+        { say: 'Which word goes with this picture? The first one ends with sss, tuh, so it says mast. The other one ends with sss, cuh, and it says mask.', show: { kind: 'pair', a: { kind: 'icon', name: 'mask' }, b: { kind: 'print', text: 'mast   mask' } } },
+        { say: 'Now lose a letter on purpose. This word says plan. Take away the letter l, and read what is left. Puh, the apple sound, nnn. Pan!', show: { kind: 'pair', a: { kind: 'print', text: 'plan' }, b: { kind: 'icon', name: 'pan' } } },
+        { say: 'Spot with no sss says pot. Hunt with no nnn says hut. Stun with no tuh says sun, and swell with no sss says well.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'pot' }, { kind: 'icon', name: 'hut' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'well' }] } } },
+        { say: 'Take a letter out of a longer word, and you might find a lamp, a tub, a log, a bat or a bus.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'tub' }, { kind: 'icon', name: 'log' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'bus' }] } } },
+        { say: 'Which line tells about this picture? Read every word. The top line says a crab on a stump. The bottom line says a frog on a stump, and that is the one.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'frog~on-stump' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a crab on a stump' }, b: { kind: 'print', text: 'a frog on a stump' } } } },
+        { say: 'Your turn. Say all four sounds, and then say them fast to make a word.', show: { kind: 'letters', text: 'p l u g' } },
+        { say: 'Did you say plug? Puh, lll, the umbrella sound, guh. Plug! With a grown-up, take turns saying a word with a blend, like grass or vest. The other one says every sound in it.', show: { kind: 'pair', a: { kind: 'icon', name: 'plug' }, b: { kind: 'letters', text: 'p l u g' } } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.ii in part (decoding words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches initial and final blends, and leaves out digraphs and trigraphs) and Common Core RF.1.3.b (decode regularly spelled one-syllable words) and RF.1.2.b in part (orally produce single-syllable words by blending sounds (phonemes), including consonant blends; this lesson shows how to say the sounds of a word with a blend and run them together, and leaves out the child saying the word aloud, which the app cannot hear).'],
+    generators: ['qvr1-blend-read', 'qvr1-blend-word', 'qvr1-blend-gap', 'qvr1-blend-away', 'qvr1-blend-line'],
   },
   {
     id: 'sh-ch-th',
-    order: 2,
+    order: 3,
     title: 'Sh, ch and th',
     tagline: 'Two letters, one sound',
     lesson: {
-      // Full standard (pass KU): a spoken script that says each pair's sound by its anchor word (shell, chair, thumb, and
-      // that for the buzzy th), shows the pair lit inside its words at the start and at the end, and teaches the word
-      // digraph; the questions ask the pair by its anchor word, so the voice never reads a bare sh, ch or th.
-      prose: true,
-      paragraphs: ['Sometimes two letters work as a team and make one sound. A team like that is called a **digraph**. S and h together say the sound at the start of shell, shh, like asking for quiet. C and h together say the sound at the start of chair. T and h together say the sound at the start of thumb.', 'When you see the two letters together, say the one sound, not two. In ship, do not say sss then huh. Say shh, then the igloo sound, then puh. Ship. The team can come at the start of a word, as in ship and chip, or at the end, as in fish and much.', 'The th team has two sounds. It is soft in thin, thumb and bath, with air between your teeth, and buzzy in this, that and the, with your voice turned on. Both are spelled t and h, so the word tells you which one.'],
+      // Mended and grown in pass QV (engineer r1): every vowel in a run by its anchor word (A42), the two sounds of t and h told apart by a hand on
+      // the throat, and every picture its banks deal named on a line. The questions ask a team by its anchor word, so no voice reads a bare sh.
+      paragraphs: ['Sometimes two letters work as a team and make one sound. A team like that is called a **digraph**. S and h together say the sound at the start of shell, shh, like asking for quiet. C and h together say the sound at the start of chair. T and h together say the sound at the start of thumb.', 'When you see the two letters together, say the one sound, not two. In ship, do not say sss and then huh. Say shh. The team can start a word, as in ship and chip, or end it, as in fish and much.', 'T and h together have two sounds. One is soft, as in thin, thumb and bath, with only air. One is buzzy, as in this, that and them, with a hum in your throat. Both are spelled the same way, so try both, and keep the one that makes a word you know.'],
       keyIdea: 'Sh, ch and th are two letters that say one sound. Say the one sound, not two.',
+      pictures: [{ serial: 'P469', alt: 'A boy with short curly red hair and light freckled skin in a yellow shirt sitting on a beach bench beside his grandpa, a man with white hair and light skin in a blue vest, the boy holding a big pink shell to his ear, a ship far out on the water', step: 9 }],
       example: { kind: 'letters', text: 'ship chip thin', caption: 'Shell, chair, thumb. Each pair says one sound.' },
       script: [
-        { say: 'Sometimes two letters work as a team and make one sound. A team like that is called a digraph. Sh, ch and th are the three you meet most.', show: { kind: 'letters', text: 'sh ch th' } },
-        { say: 'Look at the two letters at the start of ship. S and h together say the sound at the start of shell, shh, like asking for quiet. Shh, the igloo sound, puh. Ship.', show: { kind: 'letters', text: 'ship', highlight: 'sh' } },
-        { say: 'Look at the end of fish. The same team is at the end. Fff, the igloo sound, shh. Fish.', show: { kind: 'letters', text: 'fish', highlight: 'sh' } },
-        { say: 'Look at the start of chip. C and h together say the sound at the start of chair. Not cuh, not huh, but one sound. Chip.', show: { kind: 'letters', text: 'chip', highlight: 'ch' } },
-        { say: 'Look at the end of much. The chair sound comes last. Mmm, the umbrella sound, and the chair sound. Much.', show: { kind: 'letters', text: 'much', highlight: 'ch' } },
-        { say: 'Look at the start of thin. T and h together say the sound at the start of thumb. It is a soft sound, with air between your teeth. Thin.', show: { kind: 'letters', text: 'thin', highlight: 'th' } },
-        { say: 'Look at the start of that. The same two letters, but here they buzz, with your voice turned on, the sound at the start of that and this. Both are spelled t and h.', show: { kind: 'letters', text: 'that', highlight: 'th' } },
-        { say: 'When you see the two letters together, say the one sound, not two. In ship, do not say sss then huh. Say shh.', show: { kind: 'letters', text: 'ship', highlight: 'sh' } },
-        { say: 'Sh, ch and th are two letters that say one sound. Shell, chair, thumb.', show: { kind: 'letters', text: 'shell chair thumb' } },
+        { say: 'Sometimes two letters work as a team and make one sound. A team like that is called a digraph. Sh, ch and th are three you will meet a lot.', show: { kind: 'letters', text: 'sh ch th' } },
+        { say: 'S and h together say the sound at the start of shell, shh, like asking for quiet. Shh, the igloo sound, puh. Ship!', show: { kind: 'pair', a: { kind: 'icon', name: 'ship' }, b: { kind: 'letters', text: 'ship', highlight: 'sh' } } },
+        { say: 'The same team can end a word. Fff, the igloo sound, shh. Fish!', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fish' }, b: { kind: 'letters', text: 'fish', highlight: 'sh' } } },
+        { say: 'C and h together say the sound at the start of chair. It is not cuh, and it is not huh. It is one new sound. Chip!', show: { kind: 'pair', a: { kind: 'icon', name: 'chip' }, b: { kind: 'letters', text: 'chip', highlight: 'ch' } } },
+        { say: 'That team can end a word, too. Mmm, the umbrella sound, and the chair sound. Much!', show: { kind: 'letters', text: 'much', highlight: 'ch' } },
+        { say: 'T and h together say the sound at the start of thumb. Put your tongue between your teeth, and blow. It is soft, with only air. Thin!', show: { kind: 'letters', text: 'thin', highlight: 'th' } },
+        { say: 'Those same two letters can buzz. Put a hand on your throat, and say that, this and them. Your throat hums!', show: { kind: 'letters', text: 'that this them', highlight: 'th' } },
+        { say: 'Is this word soft or buzzy? Bath. There is no hum at the end, so it is soft, like thumb.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'bath' }, b: { kind: 'letters', text: 'bath', highlight: 'th' } } },
+        { say: 'Say a team as one sound, never two. Say ship with sss and then huh, and nobody will know what you mean!', show: { kind: 'letters', text: 'ship', highlight: 'sh' } },
+        { say: 'Shell, shop and shed start with the shell sound. Brush and dish end with it.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'shell' }, { kind: 'icon', name: 'shop' }, { kind: 'icon', name: 'shed' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'brush' }, { kind: 'icon', name: 'dish' }] } } },
+        { say: 'Chin and chest start with the chair sound, and bench ends with it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'chin' }, { kind: 'icon', name: 'chest' }, { kind: 'icon', name: 'bench' }] } },
+        { say: 'Moth, path and cloth end with the soft thumb sound.', show: { kind: 'row', items: [{ kind: 'icon', name: 'moth' }, { kind: 'icon', name: 'path' }, { kind: 'icon', name: 'cloth' }] } },
+        { say: 'This is a dish, and its team is missing. Which team finishes the word? Dish ends with shh, so it is the letters s and h.', show: { kind: 'pair', a: { kind: 'icon', name: 'dish' }, b: { kind: 'print', text: 'di__' } } },
+        { say: 'Which word goes with this picture? The first one says shin, and the next one says thin. The last one starts with the chair sound, and it says chin.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'chin' }, b: { kind: 'print', text: 'shin   thin   chin' } } },
+        { say: 'Which word has the chair sound? Read all three. Hop has no team at all. Shop has the shell sound. Chop is the one.', show: { kind: 'print', text: 'hop   shop   chop' } },
+        { say: 'Your turn. Find the team first, and then read the word.', show: { kind: 'print', text: 'moth' } },
+        { say: 'Did you read moth? Sh, ch and th are two letters that say one sound. Now open a book with a grown-up, and hunt for all three.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'moth' }, b: { kind: 'letters', text: 'moth', highlight: 'th' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2B.ii in part (decoding words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches the digraphs sh, ch and th, and leaves out blends and trigraphs) and Common Core RF.1.3.a (know the spelling-sound correspondences for common consonant digraphs).'],
-    generators: ['r1-starts-with', 'r1-ends-with', 'r1-which-pair', 'r1-same-pair', 'r1-odd-pair'],
+    sources: ['Aligned with Texas TEKS 1.2B.ii in part (decoding words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches the digraphs sh, ch and th, and leaves out the other digraphs, blends and trigraphs) and Common Core RF.1.3.a in part (know the spelling-sound correspondences for common consonant digraphs; this lesson teaches sh, ch and th, and leaves out ck, ng and wh).'],
+    generators: ['qvr1-team-read', 'qvr1-team-sound', 'qvr1-team-buzz', 'qvr1-team-gap', 'qvr1-team-word'],
+  },
+  {
+    id: 'ck-ng-wh',
+    order: 4,
+    title: 'Ck, ng and wh',
+    tagline: 'Teams with a favorite place',
+    lesson: {
+      // New in pass QV (engineer r1; g1b.md's lesson 7): three more digraphs, and where each one stands. The voice never sets w's sound against wh's,
+      // since most Americans say them alike, and ng's sound is called sing's last sound, the way the vowels are called by their anchor words.
+      paragraphs: ['Here are three more teams, two letters each with one sound. C and k together say cuh, as in duck. N and g together make the sound at the end of sing. W and h together say wuh, as in when, and some people blow a little air first.', 'Each team has a favorite place. C and k together, and n and g together, wait for the end of a word. W and h together go first.', 'Put the letter g after win, and the word says wing. The letter n stops saying nnn and joins the team.'],
+      keyIdea: 'Look for ck and ng at the end of a word, and wh at the start. Each team says one sound.',
+      pictures: [{ serial: 'P467', alt: 'A brown duck with a gold ring around one foot sitting on a red brick beside a small wooden clock with a plain empty dial, on a shed step', step: 1 }],
+      example: { kind: 'letters', text: 'duck ring when', caption: 'Duck and ring end with their teams. When starts with its team.' },
+      script: [
+        { say: 'Here come three more teams. Each one is two letters with one sound, and each one has a favorite place in a word.', show: { kind: 'letters', text: 'ck ng wh' } },
+        { say: 'C and k together say cuh, just once. Duh, the umbrella sound, cuh. Duck!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'duck' }, b: { kind: 'letters', text: 'duck', highlight: 'ck' } } },
+        { say: 'You find that team at the end, right after a short vowel. Sock, rock and lock have it, and so do clock, truck and block.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'rock' }, { kind: 'icon', name: 'lock' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'clock' }, { kind: 'icon', name: 'truck' }, { kind: 'icon', name: 'block' }] } } },
+        { say: 'Now say sing, and hold on to its last sound. That sound comes out of your nose. Pinch your nose, and it stops!', show: { kind: 'letters', text: 'sing', highlight: 'ng' } },
+        { say: 'N and g together make that sound. Ring, king and wing end with sing\'s last sound, and so do swing and string.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'ring' }, { kind: 'icon', name: 'king' }, { kind: 'icon', name: 'wing' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'swing' }, { kind: 'icon', name: 'string' }] } } },
+        { say: 'Put the letter g after win, and the word says wing. The letter n stops saying nnn, and joins the team.', show: { kind: 'print', text: 'win   wing' } },
+        { say: 'Those two teams never start our words. They wait for the end.', show: { kind: 'letters', text: 'duck ring', highlight: 'last' } },
+        { say: 'W and h together go first. Whale and wheel start with that team. Say wuh, or blow a little air first. People say it both ways.', show: { kind: 'row', items: [{ kind: 'pic', name: 'whale' }, { kind: 'icon', name: 'wheel' }] } },
+        { say: 'You can read these three now. When. Which. Whip.', show: { kind: 'letters', text: 'when which whip', highlight: 'wh' } },
+        { say: 'A whisk mixes eggs. Wuh, the igloo sound, sss, cuh. Whisk!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'whisk' }, b: { kind: 'letters', text: 'whisk', highlight: 'wh' } } },
+        { say: 'Which word has room for the letters n and g? The first gap is at the start, so that one will not work. The other gap is at the end, and now it says king.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: 'ng' }, b: { kind: 'print', text: '__en   ki__' } } },
+        { say: 'This is a clock, and its team is missing. Which team finishes the word? Clock ends with cuh, so it is the letters c and k.', show: { kind: 'pair', a: { kind: 'icon', name: 'clock' }, b: { kind: 'print', text: 'clo__' } } },
+        { say: 'Which word goes with this picture? The first one ends with mmm, so it says swim. The other one says swing.', show: { kind: 'pair', a: { kind: 'icon', name: 'swing' }, b: { kind: 'print', text: 'swim   swing' } } },
+        { say: 'Now read a whole line. A duck on a truck. Read to the very end, because a duck can stand on a brick, too.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a duck on a truck' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'duck~on-truck' }, { kind: 'icon', name: 'duck~on-brick' }] } } },
+        { say: 'Your turn. Read this line, and see it in your mind.', show: { kind: 'print', text: 'a sock on a rock' } },
+        { say: 'Did you see a sock on a rock? Make up a silly line with a grown-up, like a king on a swing. Then draw it.', show: { kind: 'icon', name: 'sock~on-rock' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.ii in part (decoding words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches the digraphs ck, ng and wh, and leaves out the other digraphs, blends and trigraphs) and Common Core RF.1.3.a in part (know the spelling-sound correspondences for common consonant digraphs; this lesson teaches ck, ng and wh, and leaves out sh, ch and th).'],
+    generators: ['qvr1-place-read', 'qvr1-place-room', 'qvr1-place-gap', 'qvr1-place-word', 'qvr1-place-line'],
   },
   {
     id: 'silent-e',
-    order: 3,
+    order: 5,
     title: 'The silent e',
     tagline: 'It makes the vowel say its name',
     lesson: {
@@ -21043,7 +21126,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-the-sentence',
-    order: 4,
+    order: 6,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -21072,7 +21155,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'what-happened',
-    order: 5,
+    order: 7,
     title: 'What happened?',
     tagline: 'Who, where, and what happened first',
     lesson: {
@@ -21101,7 +21184,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'tracing-more-small-letters',
-    order: 6,
+    order: 8,
     title: 'More small letters to trace',
     tagline: 'Tall sticks, bumps and zigzags',
     needsTouch: true,
@@ -21129,7 +21212,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 7,
+    order: 9,
     title: 'Trace i, t and k',
     tagline: 'Three more small letters',
     requires: ['tracing-more-small-letters'],
@@ -21154,7 +21237,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 8,
+    order: 10,
     title: 'Trace c, v and x',
     tagline: 'Curves and slants',
     requires: ['trace-small-letters-3'],
@@ -21178,7 +21261,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 9,
+    order: 11,
     title: 'Trace n, u and r',
     tagline: 'Little arches',
     requires: ['trace-small-letters-4'],
@@ -35814,40 +35897,9 @@ Object.assign(GENERATORS, {
 });
 
 // Grade 1 reading. Word lists carry the facts the checker needs.
-// Full standard (pass KU): the decoding words are closed-syllable words with pictures the app draws (boat, car, tree, cone,
-// ball and fish left, since vowel teams, r-controlled syllables, the silent e and digraphs are other lessons); every pair
-// is asked by its anchor word (shell, chair, thumb), never as a bare sh, ch or th a voice would read as letter names;
+// Read the word's and Sh, ch and th's banks left in pass QV for engineer r1's block (G1_WORDS, below). Full standard (pass KU):
 // explanations say the answer and the reason; the order of events and the end mark of a sentence have kinds of their own.
-const PIC_WORDS = [
-  { word: 'box', visual: { kind: 'solid', name: 'cube' }, key: 'solid:cube' }, { word: 'can', visual: { kind: 'solid', name: 'cylinder' }, key: 'solid:cylinder' },
-  { word: 'cat', visual: { kind: 'pic', name: 'cat' }, key: 'pic:cat' }, { word: 'fox', visual: { kind: 'pic', name: 'fox' }, key: 'pic:fox' },
-  { word: 'sun', visual: { kind: 'icon', name: 'sun' }, key: 'icon:sun' }, { word: 'dog', visual: { kind: 'icon', name: 'dog' }, key: 'icon:dog' },
-  { word: 'hat', visual: { kind: 'icon', name: 'hat' }, key: 'icon:hat' }, { word: 'bed', visual: { kind: 'icon', name: 'bed' }, key: 'icon:bed' },
-  { word: 'cup', visual: { kind: 'icon', name: 'cup' }, key: 'icon:cup' }, { word: 'bus', visual: { kind: 'icon', name: 'bus' }, key: 'icon:bus' },
-  { word: 'fan', visual: { kind: 'icon', name: 'fan' }, key: 'icon:fan' }, { word: 'log', visual: { kind: 'icon', name: 'log' }, key: 'icon:log' },
-  { word: 'map', visual: { kind: 'icon', name: 'map' }, key: 'icon:map' },
-];
 const COLOUR_WORDS = ['red', 'blue', 'yellow', 'green'];
-const DIGRAPH_WORDS = [
-  ['ship', 'sh', 'start'], ['shop', 'sh', 'start'], ['fish', 'sh', 'end'], ['wish', 'sh', 'end'], ['shell', 'sh', 'start'],
-  ['chip', 'ch', 'start'], ['chat', 'ch', 'start'], ['much', 'ch', 'end'], ['rich', 'ch', 'end'], ['chin', 'ch', 'start'],
-  ['thin', 'th', 'start'], ['thick', 'th', 'start'], ['bath', 'th', 'end'], ['moth', 'th', 'end'], ['path', 'th', 'end'],
-  ['this', 'th', 'start'], ['that', 'th', 'start'], ['then', 'th', 'start'], ['them', 'th', 'start'],
-];
-// Each pair by its anchor word, the way the lesson says it, so a question never leaves a voice to read sh, ch or th (pass KU).
-const DIGRAPH_ANCHOR = { sh: 'shell', ch: 'chair', th: 'thumb' };
-const DIGRAPH_LETTERS = { sh: 's and h', ch: 'c and h', th: 't and h' };
-const BUZZY_TH = new Set(['this', 'that', 'then', 'them']);
-// The four sounds the three pairs spell (pass QV, reader G1B's M2): th is two sounds, the soft one of thumb and the buzzy one of that, so a
-// question about a sound deals words of that sound alone, and no word of the other th is ever a choice. soundOf names a word's sound.
-const DIGRAPH_SOUNDS = [['sh', 'shell', ''], ['ch', 'chair', ''], ['th', 'thumb', 'soft '], ['th', 'that', 'buzzy ']];
-const soundOf = (x) => DIGRAPH_SOUNDS[x[1] === 'sh' ? 0 : x[1] === 'ch' ? 1 : BUZZY_TH.has(x[0]) ? 3 : 2];
-const sameSound = (snd) => DIGRAPH_WORDS.filter((x) => soundOf(x) === snd && x[0] !== snd[1]);
-const soundWhy = (words, snd) => { const at = (w) => (DIGRAPH_WORDS.find((x) => x[0] === w)[2] === 'end' ? 'ends' : 'starts'); const [a, b] = words; const each = b && at(a) === at(b) ? `${capWord(a)} and ${b} both ${at(a).slice(0, -1)}` : b ? `${capWord(a)} ${at(a)} and ${b} ${at(b)}` : `${capWord(a)} ${at(a)}`;
-  return `${each} with the ${snd[2]}sound at the start of ${snd[1]}.`; };
-const digraphWhy = (w, pair, where) => pair === 'th'
-  ? `${capWord(w)} ${where} with t and h together. Here they sound ${BUZZY_TH.has(w) ? 'buzzy, with your voice on, as in that' : 'soft, with air between your teeth, as in thumb'}.`
-  : `${capWord(w)} ${where} with ${DIGRAPH_LETTERS[pair]} together, the sound at the start of ${DIGRAPH_ANCHOR[pair]}.`;
 const SILENT_E = [['cap', 'cape'], ['kit', 'kite'], ['hop', 'hope'], ['tap', 'tape'], ['pin', 'pine'], ['not', 'note'], ['cub', 'cube'], ['rob', 'robe'], ['mad', 'made'], ['rid', 'ride']];
 const SHORT_VOWEL_ANCHOR = { a: 'apple', e: 'elephant', i: 'igloo', o: 'octopus', u: 'umbrella' };
 // A consonant's sound as a voice can say it, for the words of PIC_WORDS (pass QV); x, two sounds in one, is left out.
@@ -35856,65 +35908,6 @@ const STORY_NAMES = ['Sam', 'Ben', 'Mia', 'Zoe', 'Max', 'Ava'];
 const STORY_ANIMALS = ['dog', 'cat', 'hen', 'pig', 'duck'];   // a duck in the fox's place since pass QV: nobody owns or feeds a wild fox
 const STORY_PLACES = ['the box', 'the bed', 'the hill', 'the shop', 'the bus'];
 Object.assign(GENERATORS, {
-  'r1-word-picture': (rng) => {
-    const it = pick(rng, PIC_WORDS); const others = shuffle(rng, PIC_WORDS.filter((x) => x.word !== it.word)).slice(0, 2);
-    return { type: 'choice', story: null, prompt: 'Read the word. Tap its picture.', choices: shuffle(rng, [it, ...others].map((x) => x.key)), answer: it.key,
-      explain: `The word says ${it.word}. Push the sounds together and you hear ${it.word}, and this is the ${it.word}.`, visual: { kind: 'letters', text: it.word }, explainVisual: null };
-  },
-  // Three banks in place of the color, number and shape words (pass QV, reader G1B's M4): pushing the sounds of blue, one or circle together
-  // does not say the word, so a child was asked words no lesson teaches. These read only PIC_WORDS, whose letters all say sounds taught.
-  'r1-word-match': (rng) => {
-    const it = pick(rng, PIC_WORDS); const yes = rng() < 0.5; const said = yes ? it.word : pick(rng, PIC_WORDS.filter((x) => x.word !== it.word)).word;
-    return { type: 'choice', story: null, prompt: 'Read the word. Does it match the picture?', choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? `The word says ${said}, and the picture shows ${said === 'sun' ? 'the' : aOrAn(said)} ${said}, so they match.` : `The word says ${said}. The picture shows ${it.word === 'sun' ? 'the' : aOrAn(it.word)} ${it.word}, so they do not match.`, visual: { kind: 'pair', stack: true, a: it.visual, b: { kind: 'print', text: said } }, explainVisual: null };
-  },
-  // The sounds are said and the child finds the printed word; the wrong words share its first sound or its middle one where the list has one.
-  'r1-blend-word': (rng) => {
-    const it = pick(rng, PIC_WORDS.filter((x) => R1_SAID[x.word[0]] && R1_SAID[x.word[2]])).word; const near = (x) => (x[0] === it[0] ? 1 : 0) + (x[1] === it[1] ? 1 : 0) + (x[2] === it[2] ? 1 : 0);
-    const others = shuffle(rng, PIC_WORDS.map((x) => x.word).filter((x) => x !== it)).sort((x, y) => near(y) - near(x)).slice(0, 2);
-    const run = `${capFirst(R1_SAID[it[0]])}, the ${SHORT_VOWEL_ANCHOR[it[1]]} sound, ${R1_SAID[it[2]]}.`;
-    return { type: 'choice', story: run, prompt: 'Push the sounds together. Which word is it?', choices: shuffle(rng, [it, ...others]), answer: it,
-      explain: `${run} Pushed together, they say ${it}.`, visual: null, explainVisual: null };
-  },
-  'r1-middle-sound': (rng) => {
-    const v = pick(rng, ['a', 'o']); const right = pick(rng, PIC_WORDS.filter((x) => x.word[1] === v)).word; const others = shuffle(rng, PIC_WORDS.filter((x) => x.word[1] !== v)).slice(0, 2).map((x) => x.word);
-    return { type: 'choice', story: null, prompt: `Read the words. Which one has the ${SHORT_VOWEL_ANCHOR[v]} sound in the middle?`, choices: shuffle(rng, [right, ...others]), answer: right,
-      explain: `Read ${right} slowly. The sound in the middle is the sound at the start of ${SHORT_VOWEL_ANCHOR[v]}.`, visual: null, explainVisual: null };
-  },
-  'r1-which-word': (rng) => {
-    const it = pick(rng, PIC_WORDS); const others = shuffle(rng, PIC_WORDS.filter((x) => x.word !== it.word)).slice(0, 2);
-    return { type: 'choice', story: null, prompt: 'Which word goes with the picture?', choices: shuffle(rng, [it.word, ...others.map((x) => x.word)]), answer: it.word,
-      explain: `The picture shows ${it.word === 'sun' ? 'the' : aOrAn(it.word)} ${it.word}, so the word ${it.word} goes with it.`, visual: it.visual, explainVisual: null };
-  },
-  'r1-starts-with': (rng) => {
-    const [w, pair] = pick(rng, DIGRAPH_WORDS.filter((x) => x[2] === 'start'));
-    return { type: 'choice', story: null, prompt: 'Which two letters does this word start with?', choices: shuffle(rng, ['sh', 'ch', 'th']), answer: pair,
-      explain: digraphWhy(w, pair, 'starts'), visual: { kind: 'letters', text: w }, explainVisual: null };
-  },
-  'r1-ends-with': (rng) => {
-    const [w, pair] = pick(rng, DIGRAPH_WORDS.filter((x) => x[2] === 'end'));
-    return { type: 'choice', story: null, prompt: 'Which two letters does this word end with?', choices: shuffle(rng, ['sh', 'ch', 'th']), answer: pair,
-      explain: digraphWhy(w, pair, 'ends'), visual: { kind: 'letters', text: w }, explainVisual: null };
-  },
-  'r1-which-pair': (rng) => {
-    const snd = pick(rng, DIGRAPH_SOUNDS); const right = pick(rng, sameSound(snd))[0];
-    const others = shuffle(rng, DIGRAPH_WORDS.filter((x) => x[1] !== snd[0])).slice(0, 2).map((x) => x[0]);
-    return { type: 'choice', story: null, prompt: `Which word has the same two-letter sound as ${snd[1]}?`, choices: shuffle(rng, [right, ...others]), answer: right,
-      explain: soundWhy([right], snd), visual: { kind: 'letters', text: snd[0] }, explainVisual: null };
-  },
-  'r1-same-pair': (rng) => {
-    const x0 = pick(rng, DIGRAPH_WORDS); const w = x0[0]; const snd = soundOf(x0);
-    const twin = pick(rng, DIGRAPH_WORDS.filter((x) => soundOf(x) === snd && x[0] !== w))[0];
-    const other = pick(rng, DIGRAPH_WORDS.filter((x) => x[1] !== x0[1]))[0];
-    return { type: 'choice', story: `${capWord(w)}.`, prompt: `Which word has the same two-letter sound as the word ${w}?`, choices: shuffle(rng, [twin, other]), answer: twin,
-      explain: soundWhy([w, twin], snd), visual: { kind: 'letters', text: w }, explainVisual: null };
-  },
-  'r1-odd-pair': (rng) => {
-    const snd = pick(rng, DIGRAPH_SOUNDS); const [a, b] = shuffle(rng, sameSound(snd)).slice(0, 2).map((x) => x[0]);
-    const odd = pick(rng, DIGRAPH_WORDS.filter((x) => x[1] !== snd[0]))[0];
-    return { type: 'choice', story: null, prompt: `Two of these words have the same two-letter sound as ${snd[1]}. Which one does not?`, choices: shuffle(rng, [a, b, odd]), answer: odd,
-      explain: `${soundWhy([a, b], snd)} The word ${odd} does not.`, visual: null, explainVisual: null };
-  },
   'r1-add-e': (rng) => {
     const [short, long] = pick(rng, SILENT_E); const v = short[1];
     const others = shuffle(rng, SILENT_E.filter((x) => x[1] !== long)).slice(0, 2).map((x) => x[1]);
@@ -63172,6 +63165,172 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---------- Pass QV, engineer r1 (qvr1): grade 1's words by their patterns, and the banks of Read the word, Blends at both ends, Sh, ch and th and
+// Ck, ng and wh ----------
+// The shared table (g1b.md's plan: every grade 1 reading bank after these can read it). In plain terms: a word is cut into the letters or teams that
+// each say one sound (sh in ship, ll in hill), so its sounds, what sets it apart from another word, and the reason a wrong tap is wrong are all
+// worked out from its spelling, and nothing is typed by hand twice. No vowel team, silent e or r after a vowel is here yet: a lesson that
+// teaches one adds its rows and its letters. G1_WORDS holds each word that has a picture, by its pattern.
+export const G1_WORDS = {
+  shut: ['hill', 'bell', 'doll', 'well', 'kiss', 'jug', 'jet', 'hut', 'cab', 'lid', 'fox', 'box'],
+  blend: ['stamp', 'stump', 'plant', 'blimp', 'mask', 'vest', 'gift', 'raft', 'plug', 'crib', 'dress', 'grass'],
+  sh: ['ship', 'shell', 'shop', 'shed', 'fish', 'brush', 'dish'], ch: ['chin', 'chest', 'chip', 'bench'], th: ['bath', 'moth', 'path', 'cloth'],
+  ck: ['duck', 'sock', 'rock', 'lock', 'clock', 'truck', 'block', 'brick'], ng: ['ring', 'king', 'wing', 'swing', 'string'], wh: ['whisk'] };
+// The words whose t and h buzz, with the voice on (that), and not with air alone (thumb). A word with both would need its own row.
+export const G1_BUZZY = new Set(['this', 'that', 'them', 'then', 'than', 'thus', 'the']);
+const G1_TEAMS = { sh: 'shh', ch: 'the chair sound', th: 'the thumb sound', ck: 'cuh', ng: "sing's last sound", wh: 'wuh', ll: 'lll', ss: 'sss', ff: 'fff', zz: 'zzz' };
+const G1_LETTERS = { ...CONSONANT_SOUND, k: 'cuh', v: 'vvv', x: 'cuh-sss', y: 'yuh', z: 'zzz' };
+// A word's letters and teams in order: ship is sh, i, p.
+export const g1Parts = (w) => String(w).match(/sh|ch|th|ck|ng|wh|ll|ss|ff|zz|[a-z]/g) || [];
+export const g1Sound = (part, w = '') => (part === 'th' && G1_BUZZY.has(w) ? 'the buzzy sound in that' : G1_TEAMS[part] || (VOWEL_ANCHOR[part] ? `the ${VOWEL_ANCHOR[part]} sound` : G1_LETTERS[part]));
+export const g1Sounds = (w) => g1Parts(w).map((p) => g1Sound(p, w));
+export const g1Run = (w) => g1Sounds(w).join(', ');
+const g1Vowel = (w) => g1Parts(w).find((p) => VOWEL_ANCHOR[p]);
+// What sets the tapped word apart from the right one, the first way that is true: its first sound, its last, its vowel, or a sound one has and the other
+// has not. mine is said of the tapped word; want is the sound the right one has there, or null where the tapped word has one too many.
+export function g1Apart(o, w) {
+  const [a, b] = [g1Sounds(o), g1Sounds(w)];
+  if (a[0] !== b[0]) return { verb: 'starts with', mine: a[0], want: b[0] };
+  if (a[a.length - 1] !== b[b.length - 1]) return { verb: 'ends with', mine: a[a.length - 1], want: b[b.length - 1] };
+  if (g1Vowel(o) !== g1Vowel(w)) return { verb: 'has', mine: g1Sound(g1Vowel(o)), want: g1Sound(g1Vowel(w)) };
+  const lost = b.find((x) => !a.includes(x)); if (lost) return { verb: 'has no', mine: lost, want: lost };
+  return { verb: 'has', mine: a.find((x) => !b.includes(x)), want: null };
+}
+const QVR1_ANIMALS = new Set(['cat', 'fox', 'frog', 'whale']);   // the ones drawn as sign-in animals; every other word is an icon
+const qvr1Pic = (w) => ({ kind: QVR1_ANIMALS.has(w) ? 'pic' : 'icon', name: w === 'hill' ? 'hill~plain' : w });
+const qvr1Tok = (w) => { const v = qvr1Pic(w); return `${v.kind}:${v.name}`; };
+const qvr1Print = (w) => `print:${w}`;
+const qvr1Card = (w) => ({ kind: 'pair', a: qvr1Pic(w), b: { kind: 'print', text: w } });
+const qvr1Whys = (wrong, tok, why) => Object.fromEntries(wrong.map((o) => [tok(o), why(o)]));
+// A wrong picture beside a word shown, and a wrong printed word beside a picture: what the tapped one says, against the sound we want.
+const qvr1PicWhy = (o, w, shown = 'this word') => { const d = g1Apart(o, w); return { name: `The ${o}`, why: d.verb === 'has no' ? `has no ${d.mine}, and ${shown} does.` : d.want === null ? `has ${d.mine} in it, and ${shown} does not.` : `${d.verb} ${d.mine}, and ${shown} ${d.verb} ${d.want}.` }; };
+const qvr1WordWhy = (o, w) => { const d = g1Apart(o, w); return { name: 'That word', why: `says ${o}. ${d.verb === 'has no' ? `It has no ${d.mine}, and the picture's word does.` : d.want === null ? `It has ${d.mine}, and the picture's word does not.` : `It ${d.verb} ${d.mine}, and we want ${d.want}.`}` }; };
+// Read the word shown, silent, and tap its picture among three. A picture says its name when it is tapped, so nobody has to guess what is drawn.
+// near gives each word the pictures that share a letter or two with it, so one letter alone is never enough.
+function qvr1Read(rng, near) {
+  // Seven times in ten one wrong picture starts the way the word does, wherever one can, so the first letter alone does not carry a child.
+  const w = pick(rng, Object.keys(near)); const like = near[w].filter((x) => g1Sounds(x)[0] === g1Sounds(w)[0]); const one = like.length && rng() < 0.7 ? pick(rng, like) : pick(rng, near[w]); const wrong = [one, pick(rng, near[w].filter((x) => x !== one))];
+  return { type: 'choice', story: null, prompt: 'Read the word. Tap its picture.', choices: shuffle(rng, [w, ...wrong]).map(qvr1Tok), answer: qvr1Tok(w), sideBySide: true, aboutWords: [w],
+    explain: `${capFirst(g1Run(w))}. This word says ${w}.`, visual: { kind: 'print', text: w }, explainVisual: qvr1Card(w), whyNot: qvr1Whys(wrong, qvr1Tok, (o) => qvr1PicWhy(o, w)), alsoRight: [] };
+}
+// A picture, and the printed word that goes with it among three quiet tiles.
+function qvr1Which(rng, near) {
+  const w = pick(rng, Object.keys(near)); const wrong = shuffle(rng, near[w]).slice(0, 2);
+  return { type: 'choice', story: null, prompt: 'Which word goes with the picture?', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+    explain: `${capFirst(g1Run(w))}. That word says ${w}.`, visual: qvr1Pic(w), explainVisual: qvr1Card(w), whyNot: qvr1Whys(wrong, qvr1Print, (o) => qvr1WordWhy(o, w)), alsoRight: [] };
+}
+// A picture and its word with two letters missing. rows: the word, the letters missing (from its start or its end), and the letters offered against them.
+const qvr1Two = (part) => (G1_TEAMS[part] ? G1_TEAMS[part] : part.split('').map((c) => g1Sound(c)).join(', '));
+const qvr1And = (part) => part.split('').join(' and ');
+function qvr1Gap(rng, rows, what) {
+  const [w, gone, others] = pick(rng, rows); const start = w.startsWith(gone); const wrong = shuffle(rng, others).slice(0, 2);
+  return { type: 'choice', story: null, prompt: `Which ${what} the picture's word?`, choices: shuffle(rng, [gone, ...wrong]).map(qvr1Print), answer: qvr1Print(gone), aboutWords: [w],
+    explain: `${capFirst(w)} ${start ? 'starts' : 'ends'} with ${qvr1Two(gone)}, so the letters are ${qvr1And(gone)}.`, visual: { kind: 'pair', a: qvr1Pic(w), b: { kind: 'print', text: start ? `__${w.slice(2)}` : `${w.slice(0, -2)}__` } }, explainVisual: qvr1Card(w),
+    whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: `The letters ${qvr1And(o)}`, why: `say ${qvr1Two(o)}, and this word ${start ? 'starts' : 'ends'} with ${qvr1Two(gone)}.` })), alsoRight: [] };
+}
+// The rows of one team, each team as often as another, so no team is right more often because more words have it.
+const qvr1Even = (rng, rows) => { const team = pick(rng, [...new Set(rows.map((r) => r[1]))]); return rows.filter((r) => r[1] === team); };
+// A line to read, "a hen on a hill", and its picture. The two wrong pictures each share one of the line's two things, so both words have to be read.
+const qvr1Line = (x, y) => `a ${x} on a ${y}`;
+const qvr1Scene = (x, y) => `icon:${x}~on-${y}`;
+const qvr1Lines = (rng, xs, ys) => { const x = pick(rng, xs); const y = pick(rng, ys); return { x, y, x2: pick(rng, xs.filter((o) => o !== x)), y2: pick(rng, ys.filter((o) => o !== y)) }; };
+function qvr1LineRead(rng, xs, ys) {
+  const { x, y, x2, y2 } = qvr1Lines(rng, xs, ys);
+  return { type: 'choice', story: null, prompt: 'Read the line. Tap its picture.', choices: shuffle(rng, [[x, y], [x2, y], [x, y2]]).map(([a, b]) => qvr1Scene(a, b)), answer: qvr1Scene(x, y), sideBySide: true, aboutWords: [x, y],
+    explain: `This line says ${qvr1Line(x, y)}.`, visual: { kind: 'print', text: qvr1Line(x, y) }, explainVisual: { kind: 'pair', stack: true, a: { kind: 'icon', name: `${x}~on-${y}` }, b: { kind: 'print', text: qvr1Line(x, y) } },
+    whyNot: { [qvr1Scene(x2, y)]: { name: 'That picture', why: `shows a ${x2}. Read the second word in the line again.` }, [qvr1Scene(x, y2)]: { name: 'That picture', why: `shows a ${y2} at the bottom. Read the last word in the line again.` } }, alsoRight: [] };
+}
+const QVR1_LINES = { 'qvr1-shut-line': [['hen', 'pig', 'dog', 'doll', 'cat', 'fox'], ['hill', 'rug', 'bed', 'box', 'log']], 'qvr1-blend-line': [['frog', 'crab'], ['stump', 'raft', 'sled', 'crib', 'drum']], 'qvr1-place-line': [['duck', 'sock', 'ring', 'king', 'lock'], ['rock', 'block', 'truck', 'brick']] };
+// Read the word: each picture word, and pictures near it; the same words, and printed words near them.
+const QVR1_SHUT = { hill: ['bell', 'hut', 'lid', 'doll'], bell: ['well', 'box', 'jet', 'doll'], doll: ['bell', 'fox', 'hill', 'box'], well: ['bell', 'jet', 'hill'], kiss: ['lid', 'hill', 'cab'], jug: ['bug', 'jet', 'hut'], jet: ['jug', 'bell', 'hut'], hut: ['jet', 'hill', 'jug'], cab: ['kiss', 'lid', 'box'], lid: ['kiss', 'hill', 'log'], fox: ['box', 'log', 'doll'], box: ['fox', 'bell', 'doll', 'bug'] };
+const QVR1_SHUT_NEAR = { hill: ['hull', 'hiss', 'pill'], bell: ['bill', 'bet', 'sell'], doll: ['dull', 'dot', 'dill'], well: ['will', 'wet', 'tell'], kiss: ['kit', 'miss', 'kill'], jug: ['jog', 'jut', 'mug'], jet: ['jot', 'get', 'jut'], hut: ['hot', 'hug', 'hit'], cab: ['cub', 'cap', 'cob'], lid: ['led', 'lip', 'did'], fox: ['fix', 'fog', 'fax'], box: ['bog', 'ox', 'bob'] };
+// Words that differ only in the vowel, for a question that asks for a vowel's sound. Every one is a plain word.
+const QVR1_VOWELS = [['bed', 'bad', 'bud', 'bid'], ['pin', 'pan', 'pen', 'pun'], ['hit', 'hat', 'hot', 'hut'], ['bag', 'big', 'beg', 'bug', 'bog'], ['pot', 'pit', 'pat', 'pet'], ['tan', 'ten', 'tin'], ['mess', 'miss', 'moss', 'mass'], ['doll', 'dull', 'dill'], ['fan', 'fun', 'fin'], ['rug', 'rag', 'rig'], ['cut', 'cat', 'cot']];
+// A vowel left open, and the same start shut in: each word is asked, half open and half shut.
+const QVR1_OPEN = [['go', 'got'], ['me', 'met'], ['he', 'hen'], ['we', 'wet'], ['no', 'not'], ['hi', 'him'], ['be', 'bed'], ['so', 'sob']];
+// Blends at both ends: the picture words, near pictures and near words, the two letters lost, and the words that lose one letter to make a picture's word.
+const QVR1_BLEND = { stamp: ['stump', 'plant', 'lamp'], stump: ['stamp', 'plug', 'drum'], plant: ['plug', 'stamp', 'lamp'], blimp: ['crib', 'stamp', 'lamp'], mask: ['raft', 'plant', 'lamp'], vest: ['gift', 'dress', 'raft'], gift: ['raft', 'grass', 'vest'], raft: ['gift', 'mask', 'plant'], plug: ['plant', 'drum', 'stump'], crib: ['crab', 'blimp', 'gift'], dress: ['drum', 'grass', 'vest'], grass: ['dress', 'raft', 'gift'] };
+const QVR1_BLEND_NEAR = { stamp: ['stump', 'stand', 'stomp'], stump: ['stamp', 'stunt', 'stomp'], plant: ['plan', 'slant', 'pant'], blimp: ['limp', 'blip', 'blend'], mask: ['mast', 'mass', 'task'], vest: ['vet', 'vent', 'nest'], gift: ['lift', 'gust', 'golf'], raft: ['rat', 'rift', 'rust'], plug: ['plus', 'slug', 'plum'], crib: ['crab', 'rib', 'crisp'], dress: ['press', 'drop', 'drums'], grass: ['gas', 'glass', 'grasp'] };
+const QVR1_BLEND_GAPS = [['stamp', 'st', ['sl', 'cr', 'pl']], ['stamp', 'mp', ['nd', 'sk', 'ft']], ['stump', 'st', ['pl', 'dr', 'cl']], ['stump', 'mp', ['st', 'lt', 'ft']], ['plant', 'pl', ['st', 'gr', 'sk']], ['plant', 'nt', ['mp', 'sk', 'ft']], ['blimp', 'bl', ['st', 'cr', 'fl']], ['blimp', 'mp', ['st', 'nd', 'lt']], ['mask', 'sk', ['mp', 'nt', 'ft']], ['vest', 'st', ['mp', 'nd', 'lk']], ['gift', 'ft', ['mp', 'sk', 'nd']], ['raft', 'ft', ['mp', 'sk', 'nd']], ['plug', 'pl', ['st', 'dr', 'cr']], ['crib', 'cr', ['st', 'pl', 'dr']], ['dress', 'dr', ['pl', 'st', 'cl']], ['grass', 'gr', ['st', 'pl', 'bl']]];
+const QVR1_AWAY = [['spot', 's', ['pan', 'bat', 'log']], ['clamp', 'c', ['log', 'stamp', 'pan']], ['stub', 's', ['bat', 'bus', 'hut']], ['swell', 's', ['vest', 'log', 'sun']], ['clog', 'c', ['lamp', 'pot', 'plug']], ['plan', 'l', ['pot', 'bat', 'sun']], ['stun', 't', ['bus', 'pan', 'hut']], ['brat', 'r', ['bus', 'hut', 'pan']], ['plot', 'l', ['pan', 'hut', 'log']], ['bust', 't', ['bat', 'sun', 'grass']], ['hunt', 'n', ['sun', 'tub', 'bat']]];
+const qvr1Less = (w, c) => { const i = w.indexOf(c); return w.slice(0, i) + w.slice(i + 1); };
+// Sh, ch and th. Each picture word with pictures and printed words near it; the teams asked for by ear, soft and buzzy kept apart.
+const QVR1_TEAM = { ship: ['shop', 'chip', 'shed'], shell: ['shed', 'chest', 'shop'], shop: ['ship', 'chip', 'shed'], shed: ['shell', 'ship', 'bench'], fish: ['dish', 'bath', 'chin'], brush: ['dish', 'fish', 'bath'], dish: ['fish', 'brush', 'chin'], chin: ['chip', 'fish', 'chest'], chest: ['shell', 'bench', 'chin'], chip: ['ship', 'chin', 'chest'], bench: ['chest', 'shed', 'chin'], bath: ['path', 'moth', 'dish'], moth: ['cloth', 'bath', 'path'], path: ['bath', 'moth', 'dish'], cloth: ['moth', 'path', 'shop'] };
+const QVR1_TEAM_NEAR = { ship: ['chip', 'sip', 'shop'], shell: ['sell', 'shelf', 'shed'], shop: ['chop', 'hop', 'ship'], shed: ['shell', 'shad', 'red'], fish: ['fist', 'wish', 'fin'], brush: ['rush', 'brash', 'crush'], dish: ['dim', 'wish', 'dash'], chin: ['thin', 'shin', 'chip'], chest: ['best', 'chess', 'chat'], chip: ['ship', 'chop', 'hip'], bench: ['bent', 'bunch', 'bend'], bath: ['bat', 'bash', 'math'], moth: ['mash', 'mob', 'math'], path: ['pat', 'math', 'pan'], cloth: ['clot', 'moth', 'clop'] };
+const QVR1_TEAM_GAPS = [...G1_WORDS.sh.map((w) => [w, 'sh']), ...G1_WORDS.ch.map((w) => [w, 'ch']), ...G1_WORDS.th.map((w) => [w, 'th'])].map(([w, t]) => [w, t, ['sh', 'ch', 'th'].filter((x) => x !== t)]);
+// The team asked for by its anchor word, the words that have it, and words with only one of its letters, so a child who looks for one letter is not enough.
+const QVR1_ASK = [{ team: 'sh', ask: 'the shell sound', words: ['shut', 'wish', 'rush', 'shin', 'cash', 'dash'], bare: ['sun', 'hut', 'gas', 'hat'] }, { team: 'ch', ask: 'the chair sound', words: ['chop', 'much', 'rich', 'chat', 'chess', 'chum'], bare: ['cut', 'hop', 'cap', 'ham'] },
+  { team: 'th', ask: 'the thumb sound', words: ['thin', 'bath', 'math', 'thud', 'moth', 'path'], bare: ['tin', 'bat', 'hat', 'pat'] }, { team: 'th', ask: 'the buzzy sound at the start of that', words: ['this', 'them', 'then', 'than'], bare: ['ten', 'hen', 'tan', 'him'] }];
+const QVR1_HUM = [...['thin', 'bath', 'moth', 'thud', 'math', 'path'].map((w) => [w, 'Soft, like thumb']), ...['this', 'them', 'then', 'than', 'thus'].map((w) => [w, 'Buzzy, like that'])];
+// Ck, ng and wh. The gap a team fits: at a word's end for ck and ng, at its start for wh; every full word is a plain one.
+const QVR1_PLACE = { duck: ['truck', 'rock', 'sock'], sock: ['rock', 'lock', 'swing'], rock: ['sock', 'ring', 'lock'], lock: ['clock', 'sock', 'ring'], clock: ['lock', 'block', 'brick'], truck: ['duck', 'brick', 'clock'], block: ['brick', 'clock', 'rock'], brick: ['block', 'ring', 'truck'], ring: ['king', 'rock', 'wing'], king: ['ring', 'wing', 'brick'], wing: ['king', 'whisk', 'swing'], swing: ['wing', 'string', 'sock'], string: ['swing', 'ring', 'sock'], whisk: ['wing', 'brick', 'sock'] };
+const QVR1_PLACE_NEAR = { duck: ['dug', 'dock', 'tuck'], sock: ['sob', 'sack', 'song'], rock: ['rod', 'rack', 'lock'], lock: ['log', 'lick', 'rock'], clock: ['clog', 'click', 'lock'], truck: ['trick', 'tuck', 'trust'], block: ['blob', 'black', 'lock'], brick: ['brim', 'brag', 'trick'], ring: ['rim', 'rig', 'rung'], king: ['kick', 'kin', 'kiss'], wing: ['win', 'wig', 'wick'], swing: ['swim', 'wing', 'swung'], string: ['strip', 'sting', 'strong'], whisk: ['whip', 'wick', 'whiff'] };
+const QVR1_ENDS = { ck: ['so__', 'ki__', 'pa__', 'ne__', 'si__'], ng: ['si__', 'ki__', 'so__', 'lu__', 'ri__'], wh: ['__en', '__ip', '__ich', '__isk'] };
+const QVR1_PLACE_GAPS = [...G1_WORDS.ck.map((w) => [w, 'ck', ['ng', 'sh', 'th']]), ...G1_WORDS.ng.map((w) => [w, 'ng', ['ck', 'sh', 'th']]), ...['whisk', 'whale', 'wheel'].map((w) => [w, 'wh', ['sh', 'ch', 'th']])];   // the whale and the wheel are named by their pictures; their vowels are another lesson's, so nobody is asked to read them
+Object.assign(GENERATORS, {
+  'qvr1-shut-read': (rng) => qvr1Read(rng, QVR1_SHUT),
+  'qvr1-shut-word': (rng) => qvr1Which(rng, QVR1_SHUT_NEAR),
+  // Is the vowel shut in? The word is shown and never said, half of them open.
+  'qvr1-shut-in': (rng) => {
+    const pair = pick(rng, QVR1_OPEN); const yes = rng() < 0.5; const w = pair[yes ? 1 : 0]; const v = pair[0].slice(-1);
+    return { type: 'choice', story: null, prompt: 'Is the vowel in this word shut in?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [pair[0]],
+      explain: yes ? `Yes. The letter ${w.slice(-1)} shuts it in, so the vowel says ${g1Sound(v)}. This word says ${w}.` : `No. Nothing stands after the vowel, so it says its own name. This word says ${w}.`, visual: { kind: 'print', text: w }, explainVisual: { kind: 'print', text: pair.join('   ') },
+      whyNot: yes ? { No: { name: 'No', why: `would mean the vowel comes last, but the letter ${w.slice(-1)} stands after the vowel.` } } : { Yes: { name: 'Yes', why: 'would mean a letter stands after the vowel, but the vowel is the last letter here.' } }, alsoRight: [] };
+  },
+  // Which word has the sound: three words that differ only in the vowel, so the vowel must be read.
+  'qvr1-shut-sound': (rng) => {
+    const row = pick(rng, QVR1_VOWELS); const [w, ...wrong] = shuffle(rng, row).slice(0, 3); const s = g1Sound(g1Vowel(w));
+    return { type: 'choice', story: null, prompt: `Which word has ${s}?`, printed: 'Which word has the sound you hear?', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+      explain: `${capFirst(g1Run(w))}. That word says ${w}.`, visual: null, explainVisual: { kind: 'print', text: w }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: 'That word', why: `says ${o}, and its vowel says ${g1Sound(g1Vowel(o))}.` })), alsoRight: [] };
+  },
+  'qvr1-shut-line': (rng) => qvr1LineRead(rng, ...QVR1_LINES['qvr1-shut-line']),
+  'qvr1-blend-read': (rng) => qvr1Read(rng, QVR1_BLEND),
+  'qvr1-blend-word': (rng) => qvr1Which(rng, QVR1_BLEND_NEAR),
+  'qvr1-blend-gap': (rng) => qvr1Gap(rng, QVR1_BLEND_GAPS, 'two letters finish'),
+  // A letter taken out of a word shown: read what is left, and tap its picture.
+  'qvr1-blend-away': (rng) => {
+    const [whole, c, near] = pick(rng, QVR1_AWAY); const w = qvr1Less(whole, c); const wrong = shuffle(rng, near).slice(0, 2);
+    return { type: 'choice', story: null, prompt: `Take away the letter ${c}. Read what is left, and tap its picture.`, choices: shuffle(rng, [w, ...wrong]).map(qvr1Tok), answer: qvr1Tok(w), sideBySide: true, aboutWords: [w],
+      explain: `${capFirst(whole)} with no ${g1Sound(c)} says ${w}. ${capFirst(g1Run(w))}.`, visual: { kind: 'print', text: whole }, explainVisual: { kind: 'pair', a: { kind: 'print', text: `${whole}   ${w}` }, b: qvr1Pic(w) }, whyNot: qvr1Whys(wrong, qvr1Tok, (o) => qvr1PicWhy(o, w, 'what is left')), alsoRight: [] };
+  },
+  // A picture, and three lines to read; each wrong line has one word that does not match.
+  'qvr1-blend-line': (rng) => {
+    const { x, y, x2, y2 } = qvr1Lines(rng, ...QVR1_LINES['qvr1-blend-line']); const tok = (a, b) => `print:${qvr1Line(a, b)}`;
+    return { type: 'choice', story: null, prompt: 'Which line tells about the picture?', choices: shuffle(rng, [tok(x, y), tok(x2, y), tok(x, y2)]), answer: tok(x, y), aboutWords: [x, y],
+      explain: `That line says ${qvr1Line(x, y)}, and that is what the picture shows.`, visual: { kind: 'icon', name: `${x}~on-${y}` }, explainVisual: { kind: 'print', text: qvr1Line(x, y) },
+      whyNot: { [tok(x2, y)]: { name: 'That line', why: `says ${x2}. Look at who is on top in the picture.` }, [tok(x, y2)]: { name: 'That line', why: `says ${y2}. Look at what is at the bottom of the picture.` } }, alsoRight: [] };
+  },
+  'qvr1-team-read': (rng) => qvr1Read(rng, QVR1_TEAM),
+  // Which word has the team's sound, asked by its anchor word. One wrong word has only one of the team's letters, and the other has another team,
+  // never the other sound of t and h, so no wrong word is ever half right.
+  'qvr1-team-sound': (rng) => {
+    const row = pick(rng, QVR1_ASK); const w = pick(rng, row.words); const other = pick(rng, QVR1_ASK.filter((r) => r.team !== row.team)); const wrong = [pick(rng, row.bare), pick(rng, other.words)];
+    const why = (o) => { const p = g1Parts(o).find((x) => x.length === 2 && 'sh ch th'.includes(x)); return { name: 'That word', why: p ? `says ${o}. Its team says ${g1Sound(p, o)}.` : `says ${o}. It has no team. Every letter says its own sound.` }; };
+    return { type: 'choice', story: null, prompt: `Which word has ${row.ask}?`, printed: 'Which word has the sound you hear?', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+      explain: `That word says ${w}, and its team is the letters ${qvr1And(row.team)}.`, visual: null, explainVisual: { kind: 'letters', text: w, highlight: row.team }, whyNot: qvr1Whys(wrong, qvr1Print, why), alsoRight: [] };
+  },
+  // Soft or buzzy: a word shown, and the two sounds of t and h, each said by its own example.
+  'qvr1-team-buzz': (rng) => {
+    const soft = rng() < 0.5; const [w, a] = pick(rng, QVR1_HUM.filter((r) => r[1].startsWith('Soft') === soft)); const b = soft ? 'Buzzy, like that' : 'Soft, like thumb';
+    return { type: 'choice', story: null, prompt: 'Read the word. Is its team soft or buzzy?', choices: shuffle(rng, [a, b]), answer: a, aboutWords: [w],
+      explain: soft ? `This word says ${w}. Its team is only air, soft like the start of thumb.` : `This word says ${w}. Your throat hums when you say its team, as it does for that.`, visual: { kind: 'letters', text: w, highlight: 'th' }, explainVisual: null,
+      whyNot: { [b]: soft ? { name: 'Buzzy', why: `would make your throat hum. Put a hand there and say ${w}. It is only air.` } : { name: 'Soft', why: `would be only air. Put a hand on your throat, and say ${w}. It hums.` } }, alsoRight: [] };
+  },
+  'qvr1-team-gap': (rng) => qvr1Gap(rng, qvr1Even(rng, QVR1_TEAM_GAPS), 'team finishes'),
+  'qvr1-team-word': (rng) => qvr1Which(rng, QVR1_TEAM_NEAR),
+  'qvr1-place-read': (rng) => qvr1Read(rng, QVR1_PLACE),
+  // A team, and three words with a gap: only one gap is where that team can stand.
+  'qvr1-place-room': (rng) => {
+    const team = pick(rng, ['ck', 'ng', 'wh']); const first = team === 'wh'; const right = pick(rng, QVR1_ENDS[team]); const wrong = shuffle(rng, first ? ['ki__', 'so__', 'lu__', 'pa__', 'ri__'] : QVR1_ENDS.wh).slice(0, 2); const w = right.replace('__', team);
+    return { type: 'choice', story: null, prompt: 'Which word has room for this team?', choices: shuffle(rng, [right, ...wrong]).map(qvr1Print), answer: qvr1Print(right), aboutWords: [`${team}-${w}`],
+      explain: `The letters ${qvr1And(team)} go ${first ? 'at the start' : 'at the end'}, and the word says ${w}.`, visual: { kind: 'print', text: team }, explainVisual: { kind: 'letters', text: w, highlight: team },
+      whyNot: qvr1Whys(wrong, qvr1Print, () => ({ name: 'That word', why: first ? 'has its gap at the end, and this team never ends a word.' : 'has its gap at the start, and this team never starts a word.' })), alsoRight: [] };
+  },
+  'qvr1-place-gap': (rng) => qvr1Gap(rng, qvr1Even(rng, QVR1_PLACE_GAPS), 'team finishes'),
+  'qvr1-place-word': (rng) => qvr1Which(rng, QVR1_PLACE_NEAR),
+  'qvr1-place-line': (rng) => qvr1LineRead(rng, ...QVR1_LINES['qvr1-place-line']),
+});
+
 // Four sounds in a word (pass QR). Each picture word with two printed words near it: the word with a letter lost, wherever that makes a plain
 // word, and one with four letters too, so neither the longest word nor the shortest is always right.
 const QR5_FOUR = { frog: ['fog', 'flag'], clip: ['lip', 'clap'], drop: ['dot', 'drip'], flag: ['bag', 'flat'], drum: ['dug', 'drop'], crab: ['cab', 'crib'], sled: ['led', 'slid'], twig: ['wig', 'twin'],
@@ -68005,6 +68164,8 @@ const QST1_LISTS = {
   set: { cloth: 'the tablecloth', plate: 'the plate', cup: 'the cup', spoon: 'the spoon' },
   thing: { brush: 'the toothbrush' },
 };
+// Each line's picture by its words, for a screen reader and for the name a tapped picture says.
+for (const [xs, ys] of Object.values(QVR1_LINES)) for (const x of xs) for (const y of ys) LOOK_NAMES[`${x}~on-${y}`] = `${x} on a ${y}`;
 // The four jobs, each a list of steps that stand in one order only, since each step needs the one before it.
 export const QST1_JOBS = { sandwich: ['bread', 'jam', 'shut', 'bite'], card: ['draw', 'tuck', 'seal', 'mail'], snowman: ['base', 'belly', 'head', 'cap'], picture: ['open', 'dip', 'paint', 'hang'] };
 // The pieces of a pattern, three shapes in three colors or a robot's three moves; and the moves a loop can repeat.
@@ -87002,6 +87163,7 @@ export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'soun
   'beginning-sounds', 'ending-sounds',   // pass QR (L3): each asks about one sound, so one sound sounds like one
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
   'sounding-out', 'four-sound-words', 'change-a-letter',
+  'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh',   // pass QV (engineer r1): grade 1's, a word's sounds said in a run
   'words-by-sight', 'spell-a-word',   // pass QR (engineer L8): their lines say zzz, vvv and sss
   'little-word-at-the-end', 'wait-for-the-last-sound'];   // pass QR (engineer L9): a word's sounds said in a run
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }

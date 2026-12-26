@@ -16540,6 +16540,8 @@ export const COLOR_PAGES = {
   'order-by-length': ['D512', 'Two children holding a long string along the edge of a rug, a longer bench beside it, three scarves of different lengths hanging in a row on a wall, a cat batting at the end of the string, a bookshelf and a window behind them'],
   'count-the-groups': ['D506', 'A clothesline between two trees with four pairs of socks hanging from it, a laundry basket on the grass and a puppy sitting beside it, drawn as an outline to color'],
   'ten-more-ten-less': ['D507', 'A tall apartment building with six rows of windows, a tree on each side, a cat in one window and a bus at the curb, drawn as an outline to color'],
+  'blends-both-ends': ['D508', 'A frog in a striped vest sitting on a raft on a pond, a crab on a tree stump at the edge, tall grass around it, a wrapped gift with a big bow beside the stump, and a round blimp floating in the sky'],
+  'ck-ng-wh': ['D509', 'A king with a tall crown on a swing under a tree, a duck riding on the roof of a toy truck beside him, a sock hanging on a branch, a big rock and a stack of four bricks'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

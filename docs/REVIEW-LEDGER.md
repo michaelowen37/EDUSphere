@@ -2,7 +2,7 @@
 
 Generated 2026-12-25 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 286 of 1858 items; first pass only (accuracy, punctuation, audio tags): 0 (895 modules with their lessons, stories and question banks, 107 long stories, 4 next long stories, 160 games and 559 Wonder questions). Colons today: 2182 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 286 of 1885 items; first pass only (accuracy, punctuation, audio tags): 0 (916 modules with their lessons, stories and question banks, 107 long stories, 4 next long stories, 162 games and 559 Wonder questions). Colons today: 2183 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -356,6 +356,27 @@ Reviewed to the full standard so far: 286 of 1858 items; first pass only (accura
 |  | K | Letters | The little word at the end (`little-word-at-the-end`) | 0 | Look in the box (S4877) | 0 | qr9-end-blend, qr9-end-make, qr9-end-little, qr9-end-front, qr9-end-riddle, qr9-end-yesno |
 |  | K | Letters | Wait for the last sound (`wait-for-the-last-sound`) | 0 | Go! (S4882) | 0 | qr9-snd-blend, qr9-snd-grow, qr9-snd-last, qr9-snd-still, qr9-snd-four, qr9-snd-yesno |
 |  | K | Letters | Words with a job (`words-with-a-job`) | 0 | The mixed-up treasure hunt (S4887) | 0 | qr9-job-which, qr9-job-belong, qr9-job-where, qr9-job-move, qr9-job-when, qr9-job-finish |
+|  | K | Stories and True Books | Who Is It Mostly About? (`who-and-where-k`) | 0 | none |  | qua-who-most, qua-who-like, qua-where-set, qua-where-now, qua-where-change |
+|  | K | Stories and True Books | Something Goes Wrong (`trouble-and-fix-k`) | 1 | none |  | qua-fix-trouble, qua-fix-how, qua-fix-part, qua-fix-order, qua-fix-retell |
+|  | K | Stories and True Books | Which Part Tells You? (`find-the-proof`) | 0 | none |  | qua-proof-part, qua-proof-why, qua-proof-so, qua-proof-said, qua-proof-yesno |
+|  | K | Stories and True Books | A book of true things (`a-true-book`) | 0 | none |  | qub-about, qub-belongs, qub-big, qub-title-pic, qub-label, qub-page-job |
+|  | K | Stories and True Books | Why did they write it? (`why-they-wrote-it`) | 0 | none |  | qub-why, qub-why-which, qub-why-want, qub-why-reason, qub-why-asks, qub-why-who |
+|  | K | Stories and True Books | Words, pictures and sounds (`put-it-together`) | 0 | none |  | qub-told, qub-both, qub-tablet, qub-two-books, qub-which-book |
+|  | K | Stories and True Books | Poems you can tap to (`rhyme-and-beat`) | 0 | none |  | qud-rhyme-pair, qud-count-beats, qud-strong-word, qud-next-line, qud-keeps-beat, qud-poem-or-told |
+|  | K | Stories and True Books | A picture in your mind (`picture-in-your-mind`) | 0 | none |  | qud-see-which, qud-see-change, qud-see-words, qud-see-helps, qud-see-lost, qud-see-fits |
+|  | K | Stories and True Books | What the Story Teaches (`what-the-story-teaches`) | 0 | none |  | qua2-teach-what, qua2-teach-about, qua2-teach-part, qua2-teach-who, qua2-teach-yesno |
+|  | K | Stories and True Books | Stories Told for a Long Time (`tales-long-told`) | 0 | none |  | qua2-old-kind, qua2-old-magic, qua2-old-pretend, qua2-old-picture, qua2-old-rhyme |
+|  | K | Stories and True Books | Who Is Talking? (`who-says-it`) | 0 | none |  | qua2-say-who, qua2-say-main, qua2-say-teller, qua2-say-which, qua2-say-play |
+|  | K | Stories and True Books | Ask, Guess, and Find Out (`before-during-after-k`) | 0 | none |  | qua3-ask-why, qua3-ask-cover, qua3-ask-when, qua3-ask-guess, qua3-ask-keep |
+|  | K | Stories and True Books | Alike and Not Alike (`same-story-or-not`) | 0 | none |  | qua3-alike-both, qua3-alike-only, qua3-alike-who, qua3-alike-me, qua3-alike-town |
+|  | K | Say It, Draw It, Write It | Who, and what they do (`who-and-does`) | 0 | none |  | quc-who-missing, quc-who-finish, quc-who-picture, quc-who-build, quc-who-more, quc-who-beat |
+|  | K | Say It, Draw It, Write It | Little words, big jobs (`little-words-big-jobs`) | 0 | none |  | quc-little-where, quc-little-place, quc-little-whose, quc-little-short, quc-little-an, quc-little-both |
+|  | K | Say It, Draw It, Write It | Check my sentence (`check-my-sentence`) | 0 | none |  | quc-check-what, quc-check-done, quc-check-big, quc-check-name, quc-check-word, quc-check-fix |
+|  | K | Say It, Draw It, Write It | I Liked It, Because (`what-i-liked`) | 0 | none |  | qua3-like-thinks, qua3-like-reason, qua3-like-word, qua3-like-draw, qua3-like-yesno |
+|  | K | Say It, Draw It, Write It | Plan My Story (`plan-my-story`) | 0 | none |  | que-plan-idea, que-plan-gap, que-plan-order, que-plan-out, que-plan-tell, que-plan-felt |
+|  | K | Say It, Draw It, Write It | Say a Little More (`add-a-little-more`) | 0 | none |  | que-more-tells, que-more-asks, que-more-match, que-more-new, que-more-left, que-more-share |
+|  | K | Say It, Draw It, Write It | Teach someone how (`teach-the-steps`) | 0 | none |  | quf-step, quf-mixup, quf-kind, quf-should, quf-trade, quf-write |
+|  | K | Say It, Draw It, Write It | Find out, then show it (`find-out-and-show`) | 0 | none |  | quf-ask, quf-plan, quf-where, quf-note, quf-drawing, quf-way |
 | yes (KC, full standard: a spoken script of its own (it read its paragraphs, each over the same picture); a computer learns what you want through its inputs, a microphone among them (it said a computer cannot hear you on its own, while most tablets have a microphone and a camera); colons gone from its Another way lines; TEKS 126.1(c)(8)(B), since the knowledge and skills are subsection (c), not (b)) | K | Tell, show, step and repeat | Tell and show (`tell-and-show`) | 0 | The quiet tablet (S2702) | 0 | tk-part-kind, tk-part-which, tk-part-touch, tk-part-check, tk-part-ware |
 | yes (KC, full standard: a spoken script; the sandwich steps shown without colons; explanations in whole sentences with reasons; TEKS 126.1(c)(1)(A) and (c)(1)(C) quoted in full) | K | Tell, show, step and repeat | First, next, then, last (`first-next-then-last`) | 0 | Shoes before socks (S2707) | 0 | tk-step-after, tk-step-row, tk-step-make, tk-step-gap, tk-step-swap |
 | yes (KC, full standard: a spoken script with its red and blue shown; explanations in whole sentences; TEKS 126.1(c)(1)(B) and 126.1(c)(2), which has no lettered parts (it cited (b)(2)(A))) | K | Tell, show, step and repeat | Do it again (`do-it-again`) | 0 | Clap four times (S2712) | 0 | tk-loop-next, tk-loop-part, tk-loop-same, tk-loop-stop, tk-loop-path |
@@ -917,6 +938,8 @@ Reviewed to the full standard so far: 286 of 1858 items; first pass only (accura
 | no | K | Taking care of me | none yet (program item L1 in docs/EARMARKS.md) | |
 | yes (QQ, new: The judge's helpers, Counting's first long story (L1, at Mikey's answer to Q115), at the first celebration. Mike, Chloe and Frederick help Georgette judge the children's harvest table at the town fair: a scattered table counted by making a ten first and counting on to fourteen, gold stars matched one with one until two carrots have no partner and zero stars are left in the bag, a fair start for the longest cucumber, a tall pumpkin and a small watermelon on a balance, and two stars Chloe cuts from the empty bag so the match comes out equal; written in pass QQ and still to be read through the story, flow, picture and accuracy checks.) | K | Counting | The judge's helpers (CS661) | 0 |
 | no | K | Letters | none yet (program item L1 in docs/EARMARKS.md) | |
+| no | K | Stories and True Books | none yet (program item L1 in docs/EARMARKS.md) | |
+| no | K | Say It, Draw It, Write It | none yet (program item L1 in docs/EARMARKS.md) | |
 |  | K | Tell, show, step and repeat | Mike and the robot that listened (CS373) | 0 |
 |  | K | I can listen, I can say | The circle that learned to listen (CS511) | 0 |
 |  | K | Me and my mind | The rainy day club (CS487) | 0 |
@@ -1044,6 +1067,8 @@ Reviewed to the full standard so far: 286 of 1858 items; first pass only (accura
 | no | K | Taking care of me | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Counting | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Letters | none yet (program item L9 in docs/EARMARKS.md) | |
+| no | K | Stories and True Books | none yet (program item L9 in docs/EARMARKS.md) | |
+| no | K | Say It, Draw It, Write It | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Tell, show, step and repeat | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | I can listen, I can say | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Me and my mind | none yet (program item L9 in docs/EARMARKS.md) | |
@@ -1173,6 +1198,7 @@ Reviewed to the full standard so far: 286 of 1858 items; first pass only (accura
 |  | Which Sense (`sense-psychology-k`) | sense | psychology-k |
 |  | Whose Turn Next (`turn-speech-k`) | turn | speech-k |
 |  | Spot It (`spot-arts-k`) | spot | arts-k |
+|  | Little Word Pairs (`pairs-writing-k`) | pairs | writing-k |
 | yes (ML, new: Look Closely (Find the Match until its second read, since that was a pre-K 3 lesson's title) takes the place of the Puzzle (jigsaw-4), four squares of a house, a tree and a sun that taught nothing First Steps teaches. A young Pairs board dealt from the pictures First Steps' own lines draw (twelve animals, two shapes, four solids), every board holding a couple the lessons call almost alike, a fox and a cat or a whale and a fish (PAIR_PICS and pairPicsBoard in logic, held by the rules test; the click-through plays one board).) | Look Closely (`pairs-first-steps`) | pairs | first-steps-pk |
 |  | Boat (`dots-boat`) | dots | writing-2 |
 |  | More Pairs (`pairs-more`) | pairs | science-2 |
@@ -1182,6 +1208,7 @@ Reviewed to the full standard so far: 286 of 1858 items; first pass only (accura
 |  | Big Maze (`maze-big`) | maze | music-1 |
 |  | Star (`dots-star`) | dots |  |
 |  | Frog Jumps: Sums (`jump-sums`) | jump | music-1 |
+|  | Story Place Puzzle (`jigsaw-stories-k`) | jigsaw | stories-k |
 |  | Big Puzzle (`jigsaw-9`) | jigsaw | reading-1 |
 |  | Many Pairs (`pairs-many`) | pairs | numbers-1 |
 |  | Step on the even numbers (`path-even`) | path | math-4 |

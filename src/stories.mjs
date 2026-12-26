@@ -15788,7 +15788,7 @@ export const COURSE_GOALS = {
   'first-sounds-pk': 'Hearing the sounds inside words and meeting the first letters',
   'counting-k': 'Counting with confidence, seeing how numbers grow and shrink, and showing what was counted in a graph',
   'letters-k': 'Turning letters into sounds and sounds into the first read words',
-  'stories-k': 'Hearing who a story is mostly about, what goes wrong in it, what fixes it, and which part shows you',
+  'stories-k': 'Hearing who a story is mostly about, what goes wrong and what fixes it, what a true page tells you, and how a poem keeps its beat',
   'writing-k': 'Saying a whole thought, drawing it, and putting the first words and sentences on a page',
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',

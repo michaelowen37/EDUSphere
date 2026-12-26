@@ -1495,8 +1495,10 @@ export const CURRICULUM = [
     ],
   },
   {
-    grade: 'K', subject: 'Reading', status: 'planned',
-    source: 'Texas Essential Knowledge and Skills, Kindergarten English Language Arts and Reading (TEKS §110.2); Common Core Kindergarten Reading: Foundational Skills and Informational Text, and Language',
+    grade: 'K', subject: 'Reading', status: 'ready',
+    // Ready since pass QU's join: every row has its lesson, most in part, and docs/EARMARKS.md names what each leaves to a grown-up (E109 the Common
+    // Core codes no row lists yet).
+    source: 'Texas Essential Knowledge and Skills, Kindergarten English Language Arts and Reading (TEKS §110.2); Common Core Kindergarten Reading: Literature, Informational Text and Foundational Skills, Writing, and Language',
     standards: [
       { framework: 'TEKS', code: 'K.2A.i', text: 'Identifying and producing rhyming words.', moduleIds: ['rhymes'] },
       { framework: 'TEKS', code: 'K.2A.ii', text: 'Recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound.', moduleIds: ['beginning-sounds'] },

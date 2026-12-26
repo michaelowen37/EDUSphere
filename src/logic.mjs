@@ -6474,128 +6474,6 @@ function STORIESK_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5D in part (create mental images to deepen understanding with adult assistance; this lesson teaches making a picture in the mind out of an author\'s words and finding the drawing that fits it, and leaves out telling or drawing the child\'s own, which its turn asks and nothing checks), K.5I (monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down with adult assistance) and K.9D in part (discuss with adult assistance how the author uses words that help the reader visualize; this lesson teaches which words help you see a thing and what one changed word does, and leaves out the discussing, which its turn gives to a child and a grown-up), and with Common Core RL.K.4 in part (ask and answer questions about unknown words in a text; this lesson teaches that a new word is the time to ask, and leaves out answering what a word means) and L.K.5.D in part (distinguish shades of meaning among verbs describing the same general action (e.g., walk, march, strut, prance) by acting out the meanings; this lesson teaches telling crept, stomped, raced and leaped apart by their pictures, and leaves out acting them out).'],
     generators: ['qud-see-which', 'qud-see-change', 'qud-see-words', 'qud-see-helps', 'qud-see-lost', 'qud-see-fits'],
   },
-]; }
-
-// Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
-function WRITINGK_MODULES() { return [
-  // Who, and what they do (pass QU, engineer C). A sentence has two halves, somebody and what somebody does. The one new thing: a who that is six words
-  // long is still only half of a sentence, and The dog digs is a whole one. The s that means more than one is on the who, never on what they do.
-  {
-    id: 'who-and-does',
-    order: 2,
-    title: 'Who, and what they do',
-    tagline: 'The two parts every sentence needs',
-    requires: [],
-    lesson: {
-      paragraphs: [
-        'Every sentence has two parts. One part says who, or what, it is about. The other part says what they do.',
-        'The number of words does not matter. The two little green frogs is a lot of words, but nobody has done anything yet. The dog digs is short, and it is a whole sentence.',
-      ],
-      keyIdea: 'A sentence needs a who, and what they do.',
-      example: { kind: 'jot', show: 'one.dog+act.dig', caption: 'The dog digs.' },
-      pictures: [{ serial: 'P437', alt: 'A brown dog digging a hole in a vegetable garden, soil flying up behind him, while a girl with two short black puffs and dark brown skin in a green shirt laughs beside him, a flowerpot in her hands', step: 1 }],
-      script: [
-        { say: 'A sentence has two parts, a part that says who and a part that says what they do. The frog hops! The frog is who, and hops is what it does.', show: { kind: 'jot', show: 'one.frog+act.hop' } },
-        { say: 'Tap who, then tap what they do. The dog, then digs, and you have made a whole sentence! The brown dog digs.', show: { kind: 'jot', show: 'one.dog+act.dig' } },
-        { say: 'Here are three cards for what somebody does, hops, sleeps and swims. Which one would you do in a pond?', show: { kind: 'jot', show: 'act.hop+act.sleep+act.swim' } },
-        { say: 'Here are three more, sings, reads and paints, and there is a card for digs too.', show: { kind: 'jot', show: 'act.sing+act.read+act.paint' } },
-        { say: 'Listen for who does it. Next to the bear, the duck sings. Who sings? The duck does, because the bear is only close by, so tap the duck and then tap sings.', show: { kind: 'jot', show: 'one.bear+do.duck.sing' } },
-        { say: 'Now listen to this, the two little green frogs. What is missing? You heard a lot of words, but nobody said what the frogs do, so what they do is missing.', show: { kind: 'jot', show: 'pair.frog' } },
-        { say: 'Here is another one, swims in the pond. Somebody swims, but who? Nobody said, so this time who is missing.', show: { kind: 'jot', show: 'act.swim' } },
-        { say: 'Listen to this one, the dog digs. You know who it is, and you know what it does, so nothing is missing at all. And it is only three words long!', show: { kind: 'jot', show: 'do.dog.dig' } },
-        { say: 'Here is a start, the bear. Which one finishes the sentence? In the morning only tells when, and the cat only tells who else, but reads a funny book tells what the bear does.', show: { kind: 'jot', show: 'do.bear.read' } },
-        { say: 'Here is an end, sleeps all night. Which one can start the sentence? Very fast tells how, on a rug tells where, and the cat tells who, so the cat can start it.', show: { kind: 'jot', show: 'do.cat.sleep' } },
-        { say: 'The who can be anybody, or any thing at all. The baby sleeps, my sister sings, and the bus stops.', show: { kind: 'jot', show: 'act.sleep+act.sing+one.bus' } },
-        { say: 'Listen to the end of the who. The frogs hop. Which picture goes with the sentence? The s on frogs means more than one, so it is the picture with two frogs.', show: { kind: 'jot', show: 'do.frog.hop+two.frog.hop' } },
-        { say: 'Here is a tricky one. The cat sleeps. You hear an s on sleeps, but it is still just one cat, because only an s on the who means more than one. Now the cats sleep.', show: { kind: 'jot', show: 'do.cat.sleep+two.cat.sleep' } },
-        { say: 'Some words end with that sound and still mean just one, like nose, bus, dress, house, rose, mouse and goose. Which word means just one? Bus, or keys? Bus!', show: { kind: 'jot', show: 'one.bus' } },
-        { say: 'Toes, keys, socks, eyes, bees, trees, cats and cups all have an s that means more than one. Which word means more than one? Socks does, because one is a sock and two are socks.', show: { kind: 'jot', show: 'one.sock+pair.sock' } },
-        { say: 'Say box, and then say boxes. Which word gets a whole new beat? Box does, and so do bus, dish, dress, rose, glass, brush, fox, peach and nose.', show: { kind: 'jot', show: 'one.box+pair.box' } },
-        { say: 'Now clap cup, and then clap cups. Which word gets no new beat? Cup gets none, and neither do key, hat, sock, bed, book, tree, dog and spoon.', show: { kind: 'jot', show: 'one.cup+pair.cup' } },
-        { say: 'Your turn, with a grown-up. You say who, like the baby, or the big red bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i in part (complete sentences; this lesson teaches them with sentences heard and with pictures, and leaves out editing the child\'s own draft), K.10D.ii in part (verbs; this lesson teaches them as what somebody does, and leaves out editing the child\'s own draft) and K.10D.iii in part (singular and plural nouns; this lesson teaches them by ear, and leaves out editing the child\'s own draft), and Common Core L.K.1.B in part (use frequently occurring nouns and verbs; this lesson has the child choose them, and leaves out hearing the child use them), L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/; this lesson has the child pick them by ear, and leaves out hearing the child say them) and L.K.1.F in part (produce and expand complete sentences in shared language activities; this lesson has the child finish and build sentences by tapping, and leaves out hearing the child make one).'],
-    generators: ['quc-who-missing', 'quc-who-finish', 'quc-who-picture', 'quc-who-build', 'quc-who-more', 'quc-who-beat'],
-  },
-  // Little words, big jobs (pass QU, engineer C). The one new thing: change one little word and the whole picture changes. Where a thing is (on, in,
-  // by, under), which way it goes (to, from), whose it is (mine, yours, ours, his, hers, theirs), a or an, and words that tell what a thing is like.
-  {
-    id: 'little-words-big-jobs',
-    order: 3,
-    title: 'Little words, big jobs',
-    tagline: 'One little word can change the whole picture',
-    requires: ['words-with-a-job'],
-    requiresWhy: { 'words-with-a-job': 'It uses the words for where things are, which Words with a job teaches.' },
-    lesson: {
-      paragraphs: [
-        'On, in, by, to and from are tiny words, but each one makes a different picture. The frog is on the log is not the same as the frog is in the log.',
-        'Little words also tell whose a thing is. When Tilda says mine, she means her own. When she says yours, she means the person who is listening.',
-      ],
-      keyIdea: 'Change one little word, and the picture changes too.',
-      example: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log', caption: 'The frog is on the log. The frog is in the log.' },
-      pictures: [{ serial: 'P438', alt: 'A green frog sitting on top of a hollow log beside a pond, and a second green frog peeking out from inside the open end of the same log', step: 0 }],
-      script: [
-        { say: 'The frog is on the log. Which picture goes with the sentence? It is the first one, but change one little word, and the frog is in the log instead!', show: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log' } },
-        { say: 'The dog is under the table in one picture. By is a different word, so in the other picture the dog is by the table, right next to it.', show: { kind: 'jot', show: 'at.dog.under.table+at.dog.by.table' } },
-        { say: 'Where is the cat? It is not in the box, and it is not by the box, so it must be on the box.', show: { kind: 'jot', show: 'at.cat.on.box' } },
-        { say: 'Which way does the frog jump? Follow the dots, and you will see that they end at the log, so the frog jumps to the log.', show: { kind: 'jot', show: 'at.frog.to.log' } },
-        { say: 'Now the dots start at the log. The frog jumps from the log, because from means it is going away.', show: { kind: 'jot', show: 'at.frog.from.log' } },
-        { say: 'Little words can tell whose it is, too. Meet Tilda, with long red hair, and Emmet, who wears glasses, and listen to them talk.', show: { kind: 'jot', show: 'kid.tilda+kid.emmet' } },
-        { say: 'Tilda says to Emmet, This kite is mine. Whose kite is it? Tilda is the one talking, so mine means the kite belongs to Tilda.', show: { kind: 'jot', show: 'mid.kite' } },
-        { say: 'Now Tilda says to Emmet, This hat is yours. Yours is for the one who is listening, so now the hat belongs to Emmet.', show: { kind: 'jot', show: 'mid.hat' } },
-        { say: 'What if Emmet says, This drum is ours? Then it belongs to both of them, Emmet and Tilda together. But if Emmet says mine, the drum belongs to Emmet and nobody else.', show: { kind: 'jot', show: 'mid.drum' } },
-        { say: 'You can talk about them, too. A boat that belongs to Emmet is his, one that belongs to Tilda is hers, and one they share is theirs.', show: { kind: 'jot', show: 'kid.emmet+kid.tilda+kid.both' } },
-        { say: 'Give the ball to Emmet. Which is the short way to say it? Give it to him! For Tilda, you would say give it to her, and for both of them, give it to them.', show: { kind: 'jot', show: 'mid.ball' } },
-        { say: 'If Emmet has a hat, it is his hat. If Tilda has one, it is her hat, and a book they share is their book.', show: { kind: 'jot', show: 'mid.book' } },
-        { say: 'Which word goes after a? Most words do, like a ball, a hat, a dog, a kite, a cup and a sock.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
-        { say: 'Which word goes after an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
-        { say: 'Some words tell what a thing is like. This ball is big and striped, and this other ball is tiny and spotted.', show: { kind: 'jot', show: 'is.ball.big.striped+is.ball.tiny.spotted' } },
-        { say: 'Look for a tiny wet hat. Which picture shows it? One hat is wet but big, and one is tiny but striped, so listen for both words and look for both.', show: { kind: 'jot', show: 'is.hat.big.wet+is.hat.tiny.striped+is.hat.tiny.wet' } },
-        { say: 'Your turn. Get a box and a toy, like this duck. Put it in the box, on the box and by the box, and tell a grown-up where it is each time. Then ask, whose toy is it?', show: { kind: 'jot', show: 'at.duck.in.box+at.duck.on.box+at.duck.by.box' } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches a, an and words for size and look, and leaves out the word the and editing the child\'s own draft), K.10D.v in part (prepositions; this lesson teaches on, in, under, by, to and from, and leaves out the others and editing the child\'s own draft) and K.10D.vi in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches the objective and possessive ones, and leaves out the subjective ones, which She, he and they teaches, and editing the child\'s own draft), Texas TEKS Social Studies (Adopted 2026) K.7C in part (describe individual ownership using the words mine and yours; this lesson teaches what each word means by who is talking, and leaves out hearing the child use them), and Common Core L.K.1.E in part (use the most frequently occurring prepositions; this lesson teaches to, from, in, on and by, and leaves out out, off, for, of and with, and hearing the child use them).'],
-    generators: ['quc-little-where', 'quc-little-place', 'quc-little-whose', 'quc-little-short', 'quc-little-an', 'quc-little-both'],
-  },
-  // Check my sentence (pass QU, engineer C). The one new thing: a writer reads the sentence again, and checks four things, one at a time: a big letter
-  // first, a big letter on every name, a period, and a letter for every sound. Only words the reading lessons taught are printed.
-  {
-    id: 'check-my-sentence',
-    order: 4,
-    title: 'Check my sentence',
-    tagline: 'Four things to look for before you are done',
-    requires: ['words-by-sight', 'spell-a-word'],
-    requiresWhy: { 'words-by-sight': 'You read each sentence yourself, with the little words from Words we know by sight.', 'spell-a-word': 'You find the sound with no letter, as in Spell a word.' },
-    lesson: {
-      paragraphs: [
-        'Writers read their sentences again. They look for a big letter at the start, a big letter on every name, a period at the end, and a letter for every sound.',
-        'It is easier to check one thing at a time. Finding a mistake is not a bad thing. It is the job.',
-      ],
-      keyIdea: 'Read it again, and check four things, one at a time.',
-      example: { kind: 'print', text: 'The cat is wet.', caption: 'A big letter first, and a period at the end.' },
-      pictures: [{ serial: 'P439', alt: 'A boy with straight black hair and light brown skin in a red striped sweater at a kitchen table, touching the start of a line on his paper with a pencil, his grandfather with gray hair and glasses leaning in beside him with a smile', step: 13 }],
-      script: [
-        { say: 'This says, The cat is wet. Is it done? A writer reads the sentence again, and checks four things, one at a time.', show: { kind: 'print', text: 'The cat is wet.' } },
-        { say: 'First, check the start. In the top line, the first letter is small, so the writer makes it big, The cat is wet.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'the cat is wet.' }, b: { kind: 'print', text: 'The cat is wet.' } } },
-        { say: 'Next, check the names. Which word needs a big letter? The hat is from Deb, and Deb is a name, so it needs a big letter even at the end. When a name starts small, the writer fixes it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The hat is from deb.' }, b: { kind: 'print', text: 'The hat is from Deb.' } } },
-        { say: 'Gil, Deb, Viv, Sam, Ben, Meg, Max and Kim are all names. Every one of them starts with a big letter.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Gil Deb Viv Sam' }, b: { kind: 'print', text: 'Ben Meg Max Kim' } } },
-        { say: 'Which one is a name? A pen and a map are things, but Gil is what we call one boy, so Gil is a name.', show: { kind: 'print', text: 'pen map gil' } },
-        { say: 'When I means me, it is always big. Gil and I have a map. In the top line the I is small, so the writer has to fix it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Gil and i have a map.' }, b: { kind: 'print', text: 'Gil and I have a map.' } } },
-        { say: 'Too many big letters is not right either. The cat is wet. Cat is not a name here, so its big letter does not belong.', show: { kind: 'print', text: 'The Cat is wet.' } },
-        { say: 'Then check the end. My dog can dig. There is no period in the top line, and a period is the dot that tells us to stop.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'My dog can dig' }, b: { kind: 'print', text: 'My dog can dig.' } } },
-        { say: 'Last, check the sounds. My hat is red. Say red slowly, rrr, the elephant sound, duh, and look at the top line, because a word is missing a letter!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'My hat is rd.' }, b: { kind: 'print', text: 'My hat is red.' } } },
-        { say: 'This should say, My dog is big. Which word is missing a letter? Read one word at a time, and stop at the last one, which has no letter for its middle sound.', show: { kind: 'print', text: 'My dog is bg.' } },
-        { say: 'Which word fixes it? Say bag, bug and big, and listen to the middle of each one, because we want the one with the igloo sound.', show: { kind: 'print', text: 'bag bug big' } },
-        { say: 'What is not right yet? The pen is from Viv. The start is big, the name is big, and every sound has its letter, but there is no period!', show: { kind: 'print', text: 'The pen is from Viv' } },
-        { say: 'Which one is all done? We can go to bed. The top line starts small, and the bottom line has its big letter, its period and all its sounds.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'we can go to bed.' }, b: { kind: 'print', text: 'We can go to bed.' } } },
-        { say: 'Everybody has to fix things, so keep your pencil ready. People who write books fix their sentences again and again, and finding a mistake just means you looked!', show: { kind: 'icon', name: 'pencil' } },
-        { say: 'Your turn, with a grown-up. Draw something you can do, and write about it, like I can run. Then check the start, the names, the end and the sounds, one at a time.', show: { kind: 'print', text: 'I can run.' } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.vii in part (capitalization of the first letter in a sentence and name; this lesson checks a sentence already written, and leaves out editing the child\'s own draft), K.10D.viii in part (punctuation marks at the end of declarative sentences; this lesson teaches looking for the period, and leaves out editing the child\'s own draft) and K.10D.ix in part (correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; this lesson teaches finding and fixing a three-letter word with a letter missing, and leaves out the high-frequency words and editing the child\'s own draft), and Common Core L.K.2.A in part (capitalize the first word in a sentence and the pronoun I; this lesson has the child find what to fix, and leaves out the writing), L.K.2.B in part (recognize and name end punctuation; this lesson teaches the period, and leaves out the other end marks), L.K.2.C in part (write a letter or letters for most consonant and short-vowel sounds; this lesson has the child pick the word with the right vowel, and leaves out the writing) and L.K.2.D in part (spell simple words phonetically, drawing on knowledge of sound-letter relationships; this lesson has the child choose the spelling, and leaves out the writing).'],
-    generators: ['quc-check-what', 'quc-check-done', 'quc-check-big', 'quc-check-name', 'quc-check-word', 'quc-check-fix'],
-  },
   // What the Story Teaches, Stories Told for a Long Time, and Who Is Talking? (pass QU, engineer A2). Their little stories, old tales and plays come
   // from QUA2_LESSONS, QUA2_OLD and QUA2_LINES, and their pictures are the kind tale's.
   {
@@ -6776,6 +6654,128 @@ function WRITINGK_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.5E in part (make connections to personal experiences, ideas in other texts, and society with adult assistance; this lesson has the child choose the match between two stories, between a story and a child\'s day, and between a story and the work people do in a town, and leaves out a connection in the child\'s own words) and K.6A in part (describe personal connections to a variety of sources; this lesson has the child choose a child\'s day that is like a story, and leaves out describing their own and sources that are not stories), and Common Core RL.K.9 in part (with prompting and support, compare and contrast the adventures and experiences of characters in familiar stories; this lesson has the child choose what is alike and what is not, and leaves out telling it).'],
     generators: ['qua3-alike-both', 'qua3-alike-only', 'qua3-alike-who', 'qua3-alike-me', 'qua3-alike-town'],
+  },
+]; }
+
+// Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
+function WRITINGK_MODULES() { return [
+  // Who, and what they do (pass QU, engineer C). A sentence has two halves, somebody and what somebody does. The one new thing: a who that is six words
+  // long is still only half of a sentence, and The dog digs is a whole one. The s that means more than one is on the who, never on what they do.
+  {
+    id: 'who-and-does',
+    order: 2,
+    title: 'Who, and what they do',
+    tagline: 'The two parts every sentence needs',
+    requires: [],
+    lesson: {
+      paragraphs: [
+        'Every sentence has two parts. One part says who, or what, it is about. The other part says what they do.',
+        'The number of words does not matter. The two little green frogs is a lot of words, but nobody has done anything yet. The dog digs is short, and it is a whole sentence.',
+      ],
+      keyIdea: 'A sentence needs a who, and what they do.',
+      example: { kind: 'jot', show: 'one.dog+act.dig', caption: 'The dog digs.' },
+      pictures: [{ serial: 'P437', alt: 'A brown dog digging a hole in a vegetable garden, soil flying up behind him, while a girl with two short black puffs and dark brown skin in a green shirt laughs beside him, a flowerpot in her hands', step: 1 }],
+      script: [
+        { say: 'A sentence has two parts, a part that says who and a part that says what they do. The frog hops! The frog is who, and hops is what it does.', show: { kind: 'jot', show: 'one.frog+act.hop' } },
+        { say: 'Tap who, then tap what they do. The dog, then digs, and you have made a whole sentence! The brown dog digs.', show: { kind: 'jot', show: 'one.dog+act.dig' } },
+        { say: 'Here are three cards for what somebody does, hops, sleeps and swims. Which one would you do in a pond?', show: { kind: 'jot', show: 'act.hop+act.sleep+act.swim' } },
+        { say: 'Here are three more, sings, reads and paints, and there is a card for digs too.', show: { kind: 'jot', show: 'act.sing+act.read+act.paint' } },
+        { say: 'Listen for who does it. Next to the bear, the duck sings. Who sings? The duck does, because the bear is only close by, so tap the duck and then tap sings.', show: { kind: 'jot', show: 'one.bear+do.duck.sing' } },
+        { say: 'Now listen to this, the two little green frogs. What is missing? You heard a lot of words, but nobody said what the frogs do, so what they do is missing.', show: { kind: 'jot', show: 'pair.frog' } },
+        { say: 'Here is another one, swims in the pond. Somebody swims, but who? Nobody said, so this time who is missing.', show: { kind: 'jot', show: 'act.swim' } },
+        { say: 'Listen to this one, the dog digs. You know who it is, and you know what it does, so nothing is missing at all. And it is only three words long!', show: { kind: 'jot', show: 'do.dog.dig' } },
+        { say: 'Here is a start, the bear. Which one finishes the sentence? In the morning only tells when, and the cat only tells who else, but reads a funny book tells what the bear does.', show: { kind: 'jot', show: 'do.bear.read' } },
+        { say: 'Here is an end, sleeps all night. Which one can start the sentence? Very fast tells how, on a rug tells where, and the cat tells who, so the cat can start it.', show: { kind: 'jot', show: 'do.cat.sleep' } },
+        { say: 'The who can be anybody, or any thing at all. The baby sleeps, my sister sings, and the bus stops.', show: { kind: 'jot', show: 'act.sleep+act.sing+one.bus' } },
+        { say: 'Listen to the end of the who. The frogs hop. Which picture goes with the sentence? The s on frogs means more than one, so it is the picture with two frogs.', show: { kind: 'jot', show: 'do.frog.hop+two.frog.hop' } },
+        { say: 'Here is a tricky one. The cat sleeps. You hear an s on sleeps, but it is still just one cat, because only an s on the who means more than one. Now the cats sleep.', show: { kind: 'jot', show: 'do.cat.sleep+two.cat.sleep' } },
+        { say: 'Some words end with that sound and still mean just one, like nose, bus, dress, house, rose, mouse and goose. Which word means just one? Bus, or keys? Bus!', show: { kind: 'jot', show: 'one.bus' } },
+        { say: 'Toes, keys, socks, eyes, bees, trees, cats and cups all have an s that means more than one. Which word means more than one? Socks does, because one is a sock and two are socks.', show: { kind: 'jot', show: 'one.sock+pair.sock' } },
+        { say: 'Say box, and then say boxes. Which word gets a whole new beat? Box does, and so do bus, dish, dress, rose, glass, brush, fox, peach and nose.', show: { kind: 'jot', show: 'one.box+pair.box' } },
+        { say: 'Now clap cup, and then clap cups. Which word gets no new beat? Cup gets none, and neither do key, hat, sock, bed, book, tree, dog and spoon.', show: { kind: 'jot', show: 'one.cup+pair.cup' } },
+        { say: 'Your turn, with a grown-up. You say who, like the baby, or the big red bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i in part (complete sentences; this lesson teaches them with sentences heard and with pictures, and leaves out editing the child\'s own draft), K.10D.ii in part (verbs; this lesson teaches them as what somebody does, and leaves out editing the child\'s own draft) and K.10D.iii in part (singular and plural nouns; this lesson teaches them by ear, and leaves out editing the child\'s own draft), and Common Core L.K.1.B in part (use frequently occurring nouns and verbs; this lesson has the child choose them, and leaves out hearing the child use them), L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/; this lesson has the child pick them by ear, and leaves out hearing the child say them) and L.K.1.F in part (produce and expand complete sentences in shared language activities; this lesson has the child finish and build sentences by tapping, and leaves out hearing the child make one).'],
+    generators: ['quc-who-missing', 'quc-who-finish', 'quc-who-picture', 'quc-who-build', 'quc-who-more', 'quc-who-beat'],
+  },
+  // Little words, big jobs (pass QU, engineer C). The one new thing: change one little word and the whole picture changes. Where a thing is (on, in,
+  // by, under), which way it goes (to, from), whose it is (mine, yours, ours, his, hers, theirs), a or an, and words that tell what a thing is like.
+  {
+    id: 'little-words-big-jobs',
+    order: 3,
+    title: 'Little words, big jobs',
+    tagline: 'One little word can change the whole picture',
+    requires: ['words-with-a-job'],
+    requiresWhy: { 'words-with-a-job': 'It uses the words for where things are, which Words with a job teaches.' },
+    lesson: {
+      paragraphs: [
+        'On, in, by, to and from are tiny words, but each one makes a different picture. The frog is on the log is not the same as the frog is in the log.',
+        'Little words also tell whose a thing is. When Tilda says mine, she means her own. When she says yours, she means the person who is listening.',
+      ],
+      keyIdea: 'Change one little word, and the picture changes too.',
+      example: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log', caption: 'The frog is on the log. The frog is in the log.' },
+      pictures: [{ serial: 'P438', alt: 'A green frog sitting on top of a hollow log beside a pond, and a second green frog peeking out from inside the open end of the same log', step: 0 }],
+      script: [
+        { say: 'The frog is on the log. Which picture goes with the sentence? It is the first one, but change one little word, and the frog is in the log instead!', show: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log' } },
+        { say: 'The dog is under the table in one picture. By is a different word, so in the other picture the dog is by the table, right next to it.', show: { kind: 'jot', show: 'at.dog.under.table+at.dog.by.table' } },
+        { say: 'Where is the cat? It is not in the box, and it is not by the box, so it must be on the box.', show: { kind: 'jot', show: 'at.cat.on.box' } },
+        { say: 'Which way does the frog jump? Follow the dots, and you will see that they end at the log, so the frog jumps to the log.', show: { kind: 'jot', show: 'at.frog.to.log' } },
+        { say: 'Now the dots start at the log. The frog jumps from the log, because from means it is going away.', show: { kind: 'jot', show: 'at.frog.from.log' } },
+        { say: 'Little words can tell whose it is, too. Meet Tilda, with long red hair, and Emmet, who wears glasses, and listen to them talk.', show: { kind: 'jot', show: 'kid.tilda+kid.emmet' } },
+        { say: 'Tilda says to Emmet, This kite is mine. Whose kite is it? Tilda is the one talking, so mine means the kite belongs to Tilda.', show: { kind: 'jot', show: 'mid.kite' } },
+        { say: 'Now Tilda says to Emmet, This hat is yours. Yours is for the one who is listening, so now the hat belongs to Emmet.', show: { kind: 'jot', show: 'mid.hat' } },
+        { say: 'What if Emmet says, This drum is ours? Then it belongs to both of them, Emmet and Tilda together. But if Emmet says mine, the drum belongs to Emmet and nobody else.', show: { kind: 'jot', show: 'mid.drum' } },
+        { say: 'You can talk about them, too. A boat that belongs to Emmet is his, one that belongs to Tilda is hers, and one they share is theirs.', show: { kind: 'jot', show: 'kid.emmet+kid.tilda+kid.both' } },
+        { say: 'Give the ball to Emmet. Which is the short way to say it? Give it to him! For Tilda, you would say give it to her, and for both of them, give it to them.', show: { kind: 'jot', show: 'mid.ball' } },
+        { say: 'If Emmet has a hat, it is his hat. If Tilda has one, it is her hat, and a book they share is their book.', show: { kind: 'jot', show: 'mid.book' } },
+        { say: 'Which word goes after a? Most words do, like a ball, a hat, a dog, a kite, a cup and a sock.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
+        { say: 'Which word goes after an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
+        { say: 'Some words tell what a thing is like. This ball is big and striped, and this other ball is tiny and spotted.', show: { kind: 'jot', show: 'is.ball.big.striped+is.ball.tiny.spotted' } },
+        { say: 'Look for a tiny wet hat. Which picture shows it? One hat is wet but big, and one is tiny but striped, so listen for both words and look for both.', show: { kind: 'jot', show: 'is.hat.big.wet+is.hat.tiny.striped+is.hat.tiny.wet' } },
+        { say: 'Your turn. Get a box and a toy, like this duck. Put it in the box, on the box and by the box, and tell a grown-up where it is each time. Then ask, whose toy is it?', show: { kind: 'jot', show: 'at.duck.in.box+at.duck.on.box+at.duck.by.box' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches a, an and words for size and look, and leaves out the word the and editing the child\'s own draft), K.10D.v in part (prepositions; this lesson teaches on, in, under, by, to and from, and leaves out the others and editing the child\'s own draft) and K.10D.vi in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches the objective and possessive ones, and leaves out the subjective ones, which She, he and they teaches, and editing the child\'s own draft), Texas TEKS Social Studies (Adopted 2026) K.7C in part (describe individual ownership using the words mine and yours; this lesson teaches what each word means by who is talking, and leaves out hearing the child use them), and Common Core L.K.1.E in part (use the most frequently occurring prepositions; this lesson teaches to, from, in, on and by, and leaves out out, off, for, of and with, and hearing the child use them).'],
+    generators: ['quc-little-where', 'quc-little-place', 'quc-little-whose', 'quc-little-short', 'quc-little-an', 'quc-little-both'],
+  },
+  // Check my sentence (pass QU, engineer C). The one new thing: a writer reads the sentence again, and checks four things, one at a time: a big letter
+  // first, a big letter on every name, a period, and a letter for every sound. Only words the reading lessons taught are printed.
+  {
+    id: 'check-my-sentence',
+    order: 4,
+    title: 'Check my sentence',
+    tagline: 'Four things to look for before you are done',
+    requires: ['words-by-sight', 'spell-a-word'],
+    requiresWhy: { 'words-by-sight': 'You read each sentence yourself, with the little words from Words we know by sight.', 'spell-a-word': 'You find the sound with no letter, as in Spell a word.' },
+    lesson: {
+      paragraphs: [
+        'Writers read their sentences again. They look for a big letter at the start, a big letter on every name, a period at the end, and a letter for every sound.',
+        'It is easier to check one thing at a time. Finding a mistake is not a bad thing. It is the job.',
+      ],
+      keyIdea: 'Read it again, and check four things, one at a time.',
+      example: { kind: 'print', text: 'The cat is wet.', caption: 'A big letter first, and a period at the end.' },
+      pictures: [{ serial: 'P439', alt: 'A boy with straight black hair and light brown skin in a red striped sweater at a kitchen table, touching the start of a line on his paper with a pencil, his grandfather with gray hair and glasses leaning in beside him with a smile', step: 13 }],
+      script: [
+        { say: 'This says, The cat is wet. Is it done? A writer reads the sentence again, and checks four things, one at a time.', show: { kind: 'print', text: 'The cat is wet.' } },
+        { say: 'First, check the start. In the top line, the first letter is small, so the writer makes it big, The cat is wet.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'the cat is wet.' }, b: { kind: 'print', text: 'The cat is wet.' } } },
+        { say: 'Next, check the names. Which word needs a big letter? The hat is from Deb, and Deb is a name, so it needs a big letter even at the end. When a name starts small, the writer fixes it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The hat is from deb.' }, b: { kind: 'print', text: 'The hat is from Deb.' } } },
+        { say: 'Gil, Deb, Viv, Sam, Ben, Meg, Max and Kim are all names. Every one of them starts with a big letter.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Gil Deb Viv Sam' }, b: { kind: 'print', text: 'Ben Meg Max Kim' } } },
+        { say: 'Which one is a name? A pen and a map are things, but Gil is what we call one boy, so Gil is a name.', show: { kind: 'print', text: 'pen map gil' } },
+        { say: 'When I means me, it is always big. Gil and I have a map. In the top line the I is small, so the writer has to fix it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Gil and i have a map.' }, b: { kind: 'print', text: 'Gil and I have a map.' } } },
+        { say: 'Too many big letters is not right either. The cat is wet. Cat is not a name here, so its big letter does not belong.', show: { kind: 'print', text: 'The Cat is wet.' } },
+        { say: 'Then check the end. My dog can dig. There is no period in the top line, and a period is the dot that tells us to stop.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'My dog can dig' }, b: { kind: 'print', text: 'My dog can dig.' } } },
+        { say: 'Last, check the sounds. My hat is red. Say red slowly, rrr, the elephant sound, duh, and look at the top line, because a word is missing a letter!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'My hat is rd.' }, b: { kind: 'print', text: 'My hat is red.' } } },
+        { say: 'This should say, My dog is big. Which word is missing a letter? Read one word at a time, and stop at the last one, which has no letter for its middle sound.', show: { kind: 'print', text: 'My dog is bg.' } },
+        { say: 'Which word fixes it? Say bag, bug and big, and listen to the middle of each one, because we want the one with the igloo sound.', show: { kind: 'print', text: 'bag bug big' } },
+        { say: 'What is not right yet? The pen is from Viv. The start is big, the name is big, and every sound has its letter, but there is no period!', show: { kind: 'print', text: 'The pen is from Viv' } },
+        { say: 'Which one is all done? We can go to bed. The top line starts small, and the bottom line has its big letter, its period and all its sounds.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'we can go to bed.' }, b: { kind: 'print', text: 'We can go to bed.' } } },
+        { say: 'Everybody has to fix things, so keep your pencil ready. People who write books fix their sentences again and again, and finding a mistake just means you looked!', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'Your turn, with a grown-up. Draw something you can do, and write about it, like I can run. Then check the start, the names, the end and the sounds, one at a time.', show: { kind: 'print', text: 'I can run.' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.vii in part (capitalization of the first letter in a sentence and name; this lesson checks a sentence already written, and leaves out editing the child\'s own draft), K.10D.viii in part (punctuation marks at the end of declarative sentences; this lesson teaches looking for the period, and leaves out editing the child\'s own draft) and K.10D.ix in part (correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; this lesson teaches finding and fixing a three-letter word with a letter missing, and leaves out the high-frequency words and editing the child\'s own draft), and Common Core L.K.2.A in part (capitalize the first word in a sentence and the pronoun I; this lesson has the child find what to fix, and leaves out the writing), L.K.2.B in part (recognize and name end punctuation; this lesson teaches the period, and leaves out the other end marks), L.K.2.C in part (write a letter or letters for most consonant and short-vowel sounds; this lesson has the child pick the word with the right vowel, and leaves out the writing) and L.K.2.D in part (spell simple words phonetically, drawing on knowledge of sound-letter relationships; this lesson has the child choose the spelling, and leaves out the writing).'],
+    generators: ['quc-check-what', 'quc-check-done', 'quc-check-big', 'quc-check-name', 'quc-check-word', 'quc-check-fix'],
   },
   // What a child thinks of a story (pass QU, engineer A3), on the table of tales.
   {
@@ -67853,7 +67853,9 @@ function quaFix(rng) { const k = pick(rng, QUA_WHO); const [x] = quaOther(rng, k
 const QUA_PART_WORD = { trouble: 'The trouble', try: 'A try', fix: 'The fix' }; const QUA_PART_WHY = { trouble: 'is the thing that went wrong first.', try: 'is something that did not work.', fix: 'comes at the end, when it all works.' };
 function quaWhich(rng) { const k = pick(rng, QUA_WHO); const part = pick(rng, QUA_PARTS); const f = { trouble: 'bad', try: 'tried', fix: 'fixed' }[part];
   return quaAsk(rng, { k, story: quaBegun(k), prompt: 'Which part does this show?', show: `${k}.${part}`, answer: QUA_PART_WORD[part], explain: `${quaLine(k, f)} ${{ trouble: 'That went wrong, so it is the trouble.', try: 'It did not work, so it was a try.', fix: 'It worked, so it is the fix.' }[part]}`, wrong: QUA_PARTS.filter((p) => p !== part).map((p) => [QUA_PART_WORD[p], QUA_PART_WORD[p], QUA_PART_WHY[p]]) }); }
-function quaOrder(rng) { const k = pick(rng, QUA_WHO); return { ...stepsQuestion(rng, { story: quaWhole(k), prompt: 'Tap the trouble, then the try, and then the fix.', steps: QUA_PARTS.map((p) => quaScene(k, p)), others: [quaScene(quaOther(rng, k)[0], pick(rng, QUA_PARTS))],
+// The three pictures of one tale in the order its parts happen, with a fourth picture from another tale (pass QU, joined: a tapping
+// question always deals more pictures than steps), begun at its trouble so Check answer stays on a short phone's screen.
+function quaOrder(rng) { const k = pick(rng, QUA_WHO); return { ...stepsQuestion(rng, { story: quaBegun(k), prompt: 'Tap the trouble, then the try, and then the fix.', steps: QUA_PARTS.map((p) => quaScene(k, p)), others: [quaScene(quaOther(rng, k)[0], pick(rng, QUA_PARTS))],
   explain: `The trouble shows ${QUA_TALES[k].seen[0]}. The try shows ${QUA_TALES[k].seen[1]}. The fix shows ${QUA_TALES[k].seen[2]}. One picture is from another story.` }), aboutWords: [`tale ${k}`] }; }
 // Which short telling keeps the story the same? One keeps the trouble and the fix. The wrong ones are dealt three ways, so neither the
 // trouble nor the fix said twice among the choices tells the answer.
@@ -67972,7 +67974,8 @@ export const QUA2_OLD = {
   muffet: { kind: 'rhyme', name: 'Little Miss Muffet', told: ['Little Miss Muffet sat on a tuffet, eating her curds and whey.'], rhymes: ['Muffet', 'tuffet'], prose: 'A girl sat down to eat her lunch, and a spider came to see her.' },
   bright: { kind: 'rhyme', name: 'Star Light, Star Bright', told: ['Star light, star bright, first star I see tonight.'], rhymes: ['Bright', 'tonight'], prose: 'I looked out my window, and I made a wish on a star.' },
 };
-const QUA2_OLDS = Object.keys(QUA2_OLD); export const QUA2_DRAWN = QUA2_OLDS.filter((k) => QUA2_OLD[k].clue);
+const QUA2_OLDS = Object.keys(QUA2_OLD);
+export const QUA2_DRAWN = QUA2_OLDS.filter((k) => QUA2_OLD[k].clue);
 const QUA2_NOT = { fable: 'is for a story that ends with a lesson, and you hear no lesson here.', fairy: 'has magic in it, and nothing here is magic.', folk: 'is a tale people told out loud, and this is a short poem.', rhyme: 'is a short poem, and the ends of its lines rhyme. Listen for that.' };
 // Which kind is it? The old tales, and beside them little new fables and new fairy tales, since anyone can write one; a folktale and a nursery
 // rhyme are only ever the old ones. A folktale stands as a wrong answer beside a rhyme alone, for fairy tales and fables were told out loud, too.

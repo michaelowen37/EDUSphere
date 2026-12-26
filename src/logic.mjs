@@ -20456,7 +20456,7 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'Which one is a rhombus? Both shapes lean. The first one has two long sides and two short sides, so it is not a rhombus. The second one has four sides the same length, so it is.', show: { kind: 'geo', show: 's.para.plain+s.rhombus.leaning' } },
         { say: 'Now think of two shape clubs. To get in the rectangle club, a shape needs four sides and four square corners.', show: { kind: 'geo', show: 'club.rectangle' } },
         { say: 'To get in the rhombus club, a shape needs four sides that are all the same length.', show: { kind: 'geo', show: 'club.rhombus' } },
-        { say: 'Here comes a square. Which club can it get in? It has four square corners, so the rectangle club says yes. All four sides are the same length, so the rhombus club says yes. It gets in both clubs!', show: { kind: 'geo', show: 'club.rectangle+s.square.plain+club.rhombus' } },
+        { say: 'Here comes a square. Which club can this shape get in? It has four square corners, so the rectangle club says yes. All four sides are the same length, so the rhombus club says yes. It gets in both clubs!', show: { kind: 'geo', show: 'club.rectangle+s.square.plain+club.rhombus' } },
         { say: 'So a square is a special rectangle, and it is a special rhombus too. Stand it on one corner, and it is still in both clubs.', show: { kind: 'geo', show: 's.square.plain+s.square.turned' } },
         { say: 'This long rectangle gets in just the rectangle club. This rhombus gets in just the rhombus club. The last shape is crooked, so it gets in neither club.', show: { kind: 'geo', show: 's.rect.plain+s.rhombus.wide+s.quad.crooked' } },
         { say: 'What makes a shape a shape? Look at its sides and its corners. This tall, thin triangle is closed, with three straight sides and three vertices, so it is still a triangle.', show: { kind: 'geo', show: 's.tri.thin' } },
@@ -59033,11 +59033,11 @@ export const QVE3_SHAPES = {
   square: { plain: [[14, 14], [86, 14], [86, 86], [14, 86]], turned: [[50, 8], [92, 50], [50, 92], [8, 50]], tipped: [[34, 10], [90, 34], [66, 90], [10, 66]], small: [[28, 28], [72, 28], [72, 72], [28, 72]] },
   rect: { plain: [[6, 26], [94, 26], [94, 74], [6, 74]], tall: [[27, 6], [73, 6], [73, 94], [27, 94]], thin: [[4, 38], [96, 38], [96, 62], [4, 62]], tipped: [[24, 8], [94, 64], [76, 86.5], [6, 30.5]] },
   rhombus: { plain: [[50, 6], [80, 50], [50, 94], [20, 50]], leaning: [[36, 26], [95, 26], [64, 76.4], [5, 76.4]], wide: [[50, 22], [94, 50], [50, 78], [6, 50]] },
-  para: { plain: [[28, 32], [96, 32], [72, 68], [4, 68]], back: [[4, 32], [72, 32], [96, 68], [28, 68]], tall: [[32, 4], [68, 28], [68, 96], [32, 72]] },
+  para: { plain: [[24, 36], [98, 36], [76, 65], [2, 65]], back: [[2, 36], [76, 36], [98, 65], [24, 65]], tall: [[35, 2], [64, 24], [64, 98], [35, 76]] },
   trap: { plain: [[32, 24], [68, 24], [92, 78], [8, 78]] },
   quad: { crooked: [[12, 34], [66, 10], [92, 72], [24, 90]], dart: [[50, 8], [92, 90], [50, 62], [8, 90]] },
   pent: { plain: [[50, 8], [92, 40], [76, 88], [24, 88], [8, 40]], house: [[50, 8], [90, 44], [90, 90], [10, 90], [10, 44]], crooked: [[20, 14], [76, 20], [92, 58], [52, 90], [10, 64]], cut: [[14, 14], [58, 14], [86, 42], [86, 86], [14, 86]] },
-  hex: { plain: [[29, 13.6], [71, 13.6], [92, 50], [71, 86.4], [29, 86.4], [8, 50]], turned: [[50, 8], [86.4, 29], [86.4, 71], [50, 92], [13.6, 71], [13.6, 29]], long: [[22, 28], [78, 28], [96, 50], [78, 72], [22, 72], [4, 50]], crooked: [[16, 28], [54, 8], [86, 26], [92, 68], [46, 92], [12, 66]], ell: [[14, 10], [46, 10], [46, 56], [88, 56], [88, 90], [14, 90]] },
+  hex: { plain: [[29, 13.6], [71, 13.6], [92, 50], [71, 86.4], [29, 86.4], [8, 50]], turned: [[50, 8], [86.4, 29], [86.4, 71], [50, 92], [13.6, 71], [13.6, 29]], long: [[22, 28], [78, 28], [96, 50], [78, 72], [22, 72], [4, 50]], crooked: [[8, 46], [38, 10], [92, 18], [80, 58], [58, 94], [24, 82]], ell: [[14, 10], [46, 10], [46, 56], [88, 56], [88, 90], [14, 90]] },
   sept: { plain: [[50, 8], [84, 22], [94, 56], [70, 88], [30, 88], [6, 56], [16, 22]] },
 };
 const qve3Own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -59137,7 +59137,6 @@ const qve3Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o
 const qve3Look = (rng, s) => pick(rng, Object.keys(QVE3_SHAPES[s])); const qve3Any = (rng, list) => { const s = pick(rng, list); return [s, qve3Look(rng, s)]; };
 // What a shape has, in the lesson's words, worked out from its points (qve3Facts).
 const qve3Has = ([s, l]) => { const f = qve3Facts(s, l); return f.n !== 4 ? `has ${QVE3_NUM[f.n]} sides` : f.same && f.square ? 'has four square corners and four sides the same length' : f.same ? 'has four sides the same length, and it leans' : f.pairs ? `has two long sides and two short sides${f.square ? '' : ', and it leans'}` : 'has four sides, and they are not all the same length'; };
-const qve3NameOf = ([s, l]) => { const f = qve3Facts(s, l); return f.n === 3 ? 'triangle' : f.n === 6 ? 'hexagon' : f.n === 4 && f.same && f.square ? 'square' : f.n === 4 && f.same ? 'rhombus' : f.n === 4 && f.square ? 'rectangle' : null; };
 const QVE3_BY_SIDES = { 3: ['tri'], 4: ['square', 'rect', 'rhombus', 'para', 'trap', 'quad'], 5: ['pent'], 6: ['hex'] };
 const qve3Hue = (rng) => pick(rng, Object.keys(QVE3_COLORS));
 // The clubs: what each shape shown may get in, worked out from its corners and its sides.
@@ -59178,7 +59177,7 @@ Object.assign(GENERATORS, {
     const why = { 0: both ? 'leaves out a club. Look at how long its four sides are.' : f.n !== 4 ? 'asks for four sides. Count these.' : 'asks for four square corners. Look at these corners.',
       1: both ? 'leaves out a club. Look at its corners.' : f.n !== 4 ? 'asks for four sides. Count these.' : 'asks for four sides the same length. Look at these sides.',
       2: k === 0 ? 'would need all four sides the same length. Two of these are longer.' : k === 1 ? 'would need square corners, and these corners lean.' : f.n !== 4 ? 'would need four sides. Count these.' : 'would need square corners and sides the same length.', 3: 'cannot be. A club says yes. Look again at its corners and its sides.' };
-    return qve3Ask(rng, { story: 'This shape wants to get in a club.', prompt: 'Which club can it get in?', show: `s.${x[0]}.${x[1]}.${qve3Hue(rng)}`, answer, key: `qve3 club ${x[0]}`, wrong: QVE3_CLUBS.map((c, i) => [c, c, why[i]]).filter(([c]) => c !== answer),
+    return qve3Ask(rng, { prompt: 'Which club can this shape get in?', show: `s.${x[0]}.${x[1]}.${qve3Hue(rng)}`, answer, key: `qve3 club ${x[0]}`, wrong: QVE3_CLUBS.map((c, i) => [c, c, why[i]]).filter(([c]) => c !== answer),
       explain: both ? 'Both clubs. It has four square corners, and its four sides are all the same length.' : k === 0 ? 'Just the rectangle club. It has four square corners, but two sides are longer.' : k === 1 ? 'Just the rhombus club. Its four sides are the same length, but its corners are not square corners.' : `Neither club. It ${f.n !== 4 ? `has ${QVE3_NUM[f.n]} sides, not four` : 'has four sides, but no square corners, and its sides are not all the same length'}.` });
   },
   // Two of one kind in two looks, and one that is close but not the same kind (QVE3_ODD).

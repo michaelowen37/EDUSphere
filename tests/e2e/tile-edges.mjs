@@ -67,6 +67,7 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'skylab',   // since pass QR (engineer S1): a thing and its light, a wall, a time of day, a weather chart or picture, or a thing the wind moves, on an answer tile
   'lay', 'sorted',   // since pass QQ (engineer KC8): two ribbons, two towers, or shapes sorted into trays, on an answer tile
   'serve',   // since pass QT (engineer CA): Rules at home, at school and in town's to We vote's rules, helpers, workers, votes and ages
+  'howto',   // since pass QU (engineer F): a step of a job, a kind of page, a part of the plan for finding out, a way to show an answer, a book or a place to look
   'page',   // since pass QU (engineer B): a true book's page with a ring around a part of it, a tablet page's words, picture or sound, or a kind of book
   'hearth',   // since pass QT (engineer CB): Needs first's, Families alike and different's and Technology's things, families, traditions and tools
   'atlas',   // since pass QT (engineer CE): Over, under, near and far's to Land, water and weather's places, maps, globes and houses

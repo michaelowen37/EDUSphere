@@ -1757,7 +1757,7 @@ export const COURSES = [
   {
     id: 'writing-k',
     linear: false,
-    keywords: ['writing', 'sentences', 'grammar', 'drawing', 'spelling', 'telling'],
+    keywords: ['writing', 'sentences', 'grammar', 'drawing', 'spelling', 'telling', 'steps', 'finding out'],
     grade: 'K',
     subject: 'Reading',
     title: 'Say It, Draw It, Write It',
@@ -6888,6 +6888,90 @@ function WRITINGK_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10C in part (revise drafts by adding details in pictures or words; this lesson has the child choose the detail to add, and leaves out the child adding it to a draft of their own, which the last line hands to a grown-up), K.10E in part (share writing; this lesson teaches how to share and how to answer a friend who shares, and leaves out sharing with a real listener) and K.6E in part (interact with sources in meaningful ways such as illustrating or writing; this lesson has the child choose the drawing that shows what the words say, and leaves out the child illustrating or writing), and Common Core W.K.5 in part (with guidance and support from adults, respond to questions and suggestions from peers and add details to strengthen writing as needed; this lesson teaches how a detail answers a question, and leaves out real peers and their suggestions) and SL.K.5 in part (add drawings or other visual displays to descriptions as desired to provide additional detail; this lesson teaches which drawing adds which detail, and leaves out the child drawing it).'],
     generators: ['que-more-tells', 'que-more-asks', 'que-more-match', 'que-more-new', 'que-more-left', 'que-more-share'],
+  },
+  // ---- True pages of the child's own (pass QU, engineer F): two lessons on telling somebody how, and on finding out and showing it.
+  // Teach someone how. The new idea is an author's test: trade two sentences. If the page stops working, the order matters, so it needs steps;
+  // if it still works, tell the true things in any order. First, next, then, last (tech-k) puts pictures of steps in a row; here the child
+  // hears a page, tells how it is put together, and picks the page a friend's question asks for. No stove, no blade, nothing small.
+  {
+    id: 'teach-the-steps',
+    order: 6,   // its place in pass QU's plan of the course
+    title: 'Teach someone how',
+    tagline: 'Steps in order, or all about it',
+    requires: ['a-true-book'],
+    requiresWhy: 'Teach someone how builds on A book of true things, since a child who knows what a true page is can choose how to put one together.',
+    lesson: {
+      paragraphs: [
+        'You know how to do lots of things, and you can teach them to somebody. Give the steps in order, because each step gets things ready for the next one.',
+        'Some pages do not need an order at all. A page all about sand can tell you that sand is tiny bits of rock, or that sand pours, and either one can come first.',
+        'Not sure which page to write? Trade two of your sentences. If the page stops working, the order matters, and you are writing steps.',
+      ],
+      keyIdea: 'Give steps in order when the order matters. Tell all about a thing, in any order, when it does not.',
+      example: { kind: 'howto', show: 'page.steps+page.about', caption: 'One page gives steps in order. The other tells all about a thing.' },
+      pictures: [{ serial: 'P458', alt: 'A girl with curly black hair and dark brown skin in a green raincoat rubbing soap suds into the fur of a big yellow dog standing in a round tub on the grass', step: 2 }],
+      script: [
+        { say: 'You can be the author of a true page. One kind of page gives steps, so a friend can do something. Another kind tells all about a thing.', show: { kind: 'howto', show: 'page.steps+page.about' } },
+        { say: 'Listen to this one. It is called How to Wash a Dog. Wet the dog all over, and rub in the soap. Rinse off the soap, and then dry the dog with a towel.', show: { kind: 'howto', show: 'dog.1+dog.2+dog.3+dog.4' } },
+        { say: 'Which picture shows step two? Hold up one finger for each step you hear, and stop at two. Rub in the soap!', show: { kind: 'howto', show: 'dog.2' } },
+        { say: 'Here is How to Build a Sandcastle. Fill the bucket with wet sand, and turn the bucket over. What is the next step? Lift the bucket off, because the castle is hiding under it! The flag goes on top at the end.', show: { kind: 'howto', show: 'sand.1+sand.2+sand.3+sand.4' } },
+        { say: 'Uh-oh! The next author made a mix-up, so listen closely to the order. First, turn the bucket over. Then, fill the bucket with wet sand. What happens? The sand cannot get into the bucket!', show: { kind: 'howto', show: 'sand.2' } },
+        { say: 'Each step gets things ready for the next one. To make an ice pop, pour in the juice, put in the stick, and freeze the juice. Then you pull out the ice pop. Freeze it too soon, and the stick cannot get into the hard ice, no matter how you push.', show: { kind: 'howto', show: 'ice.1+ice.2+ice.3+ice.4' } },
+        { say: 'When the steps are in order, it works just fine. That is how you wrap a gift, too. The gift goes in the box, the lid goes on, the paper goes around, and the ribbon comes last.', show: { kind: 'howto', show: 'paper.1+paper.2+paper.3+paper.4' } },
+        { say: 'Now listen to a page called All About Dogs. A dog can bark. A dog needs food, water and air. A dog can have puppies.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'Trade two of those sentences about dogs, and start with the puppies this time. Does it still work? Yes! Both are true, so you can hear them in any order.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'So here is a test for authors. Trade two sentences, and see what happens. If the page stops working, you need steps. If it still works, you can tell all about it in any order.', show: { kind: 'howto', show: 'page.steps+page.about' } },
+        { say: 'Even with steps, the things you get ready can trade places. Get the soap, and get a bucket. You need them both, and either one can come first.', show: { kind: 'pair', a: { kind: 'icon', name: 'soap' }, b: { kind: 'icon', name: 'bucket' } } },
+        { say: 'A friend asks, how do I make a leaf print? Which page should you write? Write steps! Put a leaf on the table, lay paper over it, rub with a crayon, and hang up your print.', show: { kind: 'howto', show: 'leaf.1+leaf.2+leaf.3+leaf.4' } },
+        { say: 'Another friend asks, what are leaves like? This time, tell all about them. A leaf is flat and thin, and it catches the light.', show: { kind: 'howto', show: 'leaf.1' } },
+        { say: 'Your page is called How to Make a Bird Bath. What could you write on it? Turn a pot upside down, set a dish on top, and pour in some water. Then sit still and wait for a bird! A bird has feathers is true, but it does not tell what to do.', show: { kind: 'howto', show: 'bird.1+bird.2+bird.3+bird.4' } },
+        { say: 'One more page. A dog asked for a taller hat, and now every dog in town wants one. What did the author write? That is a story, because somebody made it up.', show: { kind: 'howto', show: 'page.story' } },
+        { say: 'Your turn, with a grown-up. Teach your grown-up to put on a coat, one step at a time. They do only what you say! If the coat ends up on their head, fix your steps and try again.', show: { kind: 'icon', name: 'coat' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.8D.iii (the steps in a sequence with adult assistance), K.9B in part (discuss with adult assistance how the use of text structure contributes to the author\'s purpose; this lesson teaches which structure fits what an author wants to do, and leaves out the discussing, which its turn gives to a child and a grown-up) and K.11B in part (dictate or compose informational texts; this lesson has the child choose the kind of page and a sentence that belongs on it, and leaves out the child telling or writing a page of their own), and with Common Core W.K.2 in part (use a combination of drawing, dictating, and writing to compose informative/explanatory texts in which they name what they are writing about and supply some information about the topic; this lesson teaches the page\'s name and what belongs under it, and leaves out the child\'s own drawing, dictating and writing) and RI.K.3 in part (with prompting and support, describe the connection between two individuals, events, ideas, or pieces of information in a text; this lesson connects one step to the next, and leaves out the connection between two people).'],
+    generators: ['quf-step', 'quf-mixup', 'quf-kind', 'quf-should', 'quf-trade', 'quf-write'],
+  },
+  // Find out, then show it. The new idea: finding out is a plan of four parts, and each part needs the one before it: a question that has an
+  // answer to find, two places to look, a note that answers just that question, and the way that shows this answer best. Pre-K 4's
+  // Look it up together finds a page and stops at a wrong one; What data is (tech-k) asks, counts and measures. Every place and every search is beside a grown-up.
+  {
+    id: 'find-out-and-show',
+    order: 8,
+    title: 'Find out, then show it',
+    tagline: 'Ask, look, note, show',
+    requires: ['teach-the-steps', 'what-is-data'],
+    requiresWhy: 'Find out, then show it builds on Teach someone how and Data is information, since a child who can choose how a page is put together, and who knows that an answer can be looked for, is ready to do both.',
+    lesson: {
+      paragraphs: [
+        'Finding out has a plan with four parts. Ask a question, look for the answer, make a note, and show what you found.',
+        'Look in more than one place. A book can tell you that a crab walks sideways, and at the beach you can see one do it.',
+        'Then show your answer in the way that fits it. Draw a shape, make a noise, act out a move, or give the steps for a job.',
+      ],
+      keyIdea: 'Ask, look, note, show. Look in more than one place, and show your answer in the way that fits it.',
+      example: { kind: 'howto', show: 'plan.ask+plan.look+plan.note+plan.show', caption: 'The plan has four parts. Ask, look, make a note, and show.' },
+      pictures: [{ serial: 'P460', alt: 'A boy with straight black hair and light tan skin in a red vest kneeling on a wooden dock beside his grandma, both looking down at a brown duck on the water, a closed book beside them', step: 0 }],
+      script: [
+        { say: 'There is so much to find out, and you can do it with a plan. The plan has four parts, and they are ask, look, make a note, and show.', show: { kind: 'howto', show: 'plan.ask+plan.look+plan.note+plan.show' } },
+        { say: 'Say you want to learn about owls. What comes first in the plan? Ask a question, because you need to know what you are looking for.', show: { kind: 'howto', show: 'plan.ask' } },
+        { say: 'Which question should you pick? What does an owl hear with? That one is good, because it is about owls, and there is an answer you can find.', show: { kind: 'bio', show: 'one.owl' } },
+        { say: 'Is an owl the best animal of all? You could talk about that all day, and no book can give you the answer. How does a duck move? You can find that one out, but it is not about owls.', show: { kind: 'bio', show: 'one.owl+one.duck' } },
+        { say: 'Listen for the asking word. How asks about the way something happens. Where asks for a place, and what asks for a thing. Where is a rabbit safe? That one asks for a place, the rabbit\'s home.', show: { kind: 'bio', show: 'one.rabbit' } },
+        { say: 'Now you have your very own question about ducks. What comes next in the plan? Look for the answer, and a grown-up can help you do it. Where could you look? Try a book about ducks, or go to a pond with a grown-up and watch one.', show: { kind: 'howto', show: 'book.duck+spot.pond' } },
+        { say: 'You looked in a book about crabs. Where else could you look? At the beach! One answer is good, and two answers that match are even better.', show: { kind: 'howto', show: 'book.crab+spot.beach' } },
+        { say: 'Think about where your animal lives. You could look for an owl in a forest, a rabbit in a field, and a cow, a hen, a sheep or a horse on a farm.', show: { kind: 'howto', show: 'spot.forest+spot.field+spot.farm' } },
+        { say: 'No pond near you? With a grown-up, you can search on a tablet, or ask somebody who knows a lot about ducks.', show: { kind: 'desk', show: 'find.search' } },
+        { say: 'You found something! Make a note, so you do not forget it. A note can be one word, or a tiny drawing.', show: { kind: 'howto', show: 'plan.note' } },
+        { say: 'You asked, how does a frog grab things? One note says, a frog jumps far with its long back legs. Another note says, a frog catches a bug with its sticky tongue. Which note answers your question? The one about the tongue!', show: { kind: 'bio', show: 'ring.frog.tongue' } },
+        { say: 'The note about the frog\'s legs is true, too, so you can keep it. It just answers a different question.', show: { kind: 'bio', show: 'ring.frog.legs' } },
+        { say: 'Now show what you found. A crab holds its food with two claws, so that goes in your drawing. Which drawing shows what you found? The one with a ring around its claw, and not the one with a ring around its legs!', show: { kind: 'bio', show: 'ring.crab.claw+ring.crab.legs' } },
+        { say: 'You can show an answer in lots of ways. Make a drawing, make a sound, act it out, or write the steps.', show: { kind: 'howto', show: 'way.draw+way.sound+way.act+way.steps' } },
+        { say: 'You found out the noise a duck makes. Which way shows it best? Quack, quack, because a sound is best for a noise! A drawing is quiet, so nobody would hear a thing.', show: { kind: 'howto', show: 'way.sound' } },
+        { say: 'A drawing is best when you found out how something looks. If it moves, act it out with your hands or with all of you. And if you found out how to do a job, give the steps in order.', show: { kind: 'howto', show: 'way.draw+way.act+way.steps' } },
+        { say: 'Your turn, with a grown-up. Pick an animal, and ask one question about it. Look in two places together. Then show somebody what you found!', show: { kind: 'howto', show: 'plan.ask+plan.look+plan.show' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.12A in part (generate questions for formal and informal inquiry with adult assistance; this lesson teaches which question has an answer to find and which asking word fits, and leaves out the child making up a question, which its turn gives to a child and a grown-up), K.12B in part (develop and follow a research plan with adult assistance; this lesson teaches a plan of four parts and what comes next in it, and leaves out the child following a plan through), K.12C in part (gather information from a variety of sources with adult assistance; this lesson has the child pick a book and a place to look in and the note that answers, and leaves out the child gathering it from a real book or a real place), K.12D in part (demonstrate understanding of information gathered with adult assistance; this lesson has the child choose the note and the drawing that show an answer, and leaves out the child\'s own drawing or telling) and K.12E in part (use an appropriate mode of delivery, whether written, oral, or multimodal, to present results; this lesson teaches which way fits which answer, and leaves out the presenting), and with Common Core W.K.7 in part (participate in shared research and writing projects; this lesson teaches the parts of a project, and leaves out doing one with others), W.K.8 in part (with guidance and support from adults, recall information from experiences or gather information from provided sources to answer a question; this lesson has the child pick the note that answers a question, and leaves out recalling what the child has seen or done) and L.K.1.D in part (understand and use question words (interrogatives); this lesson teaches how, what and where, and leaves out who, when and why, and the child using them aloud).'],
+    generators: ['quf-ask', 'quf-plan', 'quf-where', 'quf-note', 'quf-drawing', 'quf-way'],
   },
 ]; }
 
@@ -61738,6 +61822,157 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---- Steps, true pages and finding out (pass QU, engineer F: Teach someone how, and Find out, then show it). In plain terms: six things a child
+// can make or do, each in four steps, where each step gets things ready for the next one. Each entry holds the page's title, what a friend
+// asks to get it (ask), its steps as they are said, two mix-ups (swap: which step trades with the one after it, and what happens then),
+// two things to get ready in any order (get), three true things about the same subject (about, each with the kindergarten lesson that
+// teaches it and that lesson's words, which the rules test finds there), and two made-up lines (tale) with what a friend asks to get them.
+// So one subject comes as steps, as facts and as a story, and only the way it is put together tells which. No stove, no blade, no small thing.
+export const QUF_HOW = {
+  dog: { title: 'How to Wash a Dog', all: 'All About Dogs', like: 'what are dogs like', ask: 'how do I wash a dog', steps: ['Wet the dog all over.', 'Rub in the soap.', 'Rinse off the soap.', 'Dry the dog with a towel.'], swap: { 2: 'The soap stays on the dog', 3: 'The dog is wet all over again' }, get: ['Get the soap.', 'Get a towel.'],
+    about: [['A dog needs food, water and air.', 'living-or-not', 'The dog needs food, water and air'], ['A dog can have puppies.', 'living-or-not', 'dogs can have puppies'], ['A dog can bark.', 'my-brain-and-senses', 'when the dog barks']], tale: ['A dog asked for a taller hat.', 'Now every dog in town wants one.'], more: ['A dog drove a train to the farm.', 'She stopped at every tree.'], pretend: 'a dog in a tall hat' },
+  sand: { title: 'How to Build a Sandcastle', all: 'All About Sand', like: 'what is sand like', ask: 'how do I build a sandcastle', steps: ['Fill the bucket with wet sand.', 'Turn the bucket over.', 'Lift the bucket off.', 'Put a flag on top.'], swap: { 1: 'The sand cannot get into the bucket', 3: 'The flag comes off with the bucket' }, get: ['Get a bucket.', 'Get a flag.'],
+    about: [['Sand is mostly tiny bits of rock.', 'rocks-soil-and-water', 'Sand is mostly tiny bits of rock'], ['Sand pours right through your fingers.', 'rocks-soil-and-water', 'it pours right through your fingers'], ['People make glass out of sand.', 'rocks-soil-and-water', 'People melt sand until it is runny like honey']], tale: ['A crab moved into a sandcastle.', 'She hung up her coat by the door.'], more: ['A bucket ran away from the beach.', 'It wanted to see the snow.'], pretend: 'a crab with a coat' },
+  ice: { title: 'How to Make an Ice Pop', all: 'All About Ice', like: 'what is ice like', ask: 'how do I make an ice pop', steps: ['Pour in the juice.', 'Put in the stick.', 'Freeze the juice.', 'Pull out the ice pop.'], swap: { 2: 'The stick cannot get into the hard ice', 3: 'The juice is still runny, and it spills' }, get: ['Get the juice.', 'Get a stick.'],
+    about: [['Ice is cold.', 'hot-and-cold', 'An ice cube is cold'], ['Warm ice melts into water.', 'hot-and-cold', 'Warm ice melts into water'], ['Very cold water freezes into ice.', 'hot-and-cold', 'very cold water freezes into ice']], tale: ['An ice cube went to the beach to get a tan.', 'He was gone by lunch.'], more: ['An ice pop told a joke.', 'The juice laughed so hard that it spilled.'], pretend: 'an ice cube at the beach' },
+  paper: { title: 'How to Wrap a Gift', all: 'All About Paper', like: 'what is paper like', ask: 'how do I wrap a gift', steps: ['Put the gift in the box.', 'Put the lid on the box.', 'Fold paper around the box.', 'Tie a ribbon on top.'], swap: { 1: 'The gift cannot get into the box', 3: 'The paper hides the ribbon' }, get: ['Get some paper.', 'Get a ribbon.'],
+    about: [['Tissue paper lets some light through.', 'light-and-shadows', 'The tissue paper, because it lets only some light through'], ['A printer puts pictures on paper.', 'tell-and-show', 'a printer puts pictures on paper'], ['A magnet can pull right through paper.', 'magnets-k', 'A magnet can pull right through a sheet of paper']], tale: ['A gift walked home by itself.', 'Out jumped a cow with a ribbon on her head.'], more: ['A box of paper learned to dance.', 'The ribbon did a spin.'], pretend: 'a gift that can walk' },
+  leaf: { title: 'How to Make a Leaf Print', all: 'All About Leaves', like: 'what are leaves like', ask: 'how do I make a leaf print', steps: ['Put a leaf on the table.', 'Lay paper over the leaf.', 'Rub the paper with a crayon.', 'Hang up your leaf print.'], swap: { 2: 'No leaf shows on the paper', 3: 'You hang up an empty paper' }, get: ['Get some paper.', 'Get a crayon.'],
+    about: [['A leaf is flat and thin.', 'find-the-plant-parts', 'A leaf is flat and thin'], ['A leaf catches the light.', 'find-the-plant-parts', 'it catches the light'], ['Leaves come in many shapes.', 'find-the-plant-parts', 'Leaves come in many shapes']], tale: ['One leaf sang to the snow all winter.', 'The snow asked for one more song.'], more: ['A leaf rode a bus to the moon.', 'It came home in a silver hat.'], pretend: 'a leaf that sings' },
+  bird: { title: 'How to Make a Bird Bath', all: 'All About Birds', like: 'what are birds like', ask: 'how do I make a bird bath', steps: ['Turn a pot upside down.', 'Set a wide dish on top.', 'Pour in some water.', 'Sit still and wait for a bird.'], swap: { 1: 'The dish slides off the pot', 2: 'The water runs down the pot' }, get: ['Get a pot.', 'Get a dish.'],
+    about: [['A bird has feathers.', 'i-wonder', 'A bird is an animal with feathers'], ['A bird can build a nest.', 'who-changed-this-place', 'A bird built this nest'], ['A bird eats worms.', 'a-place-to-live', 'the bird eats a worm']], tale: ['A bird bought a tiny umbrella.', 'It rained for a week, and she never got wet.'], more: ['A bird opened a soup shop.', 'Every bird in town came for lunch.'], pretend: 'a bird with an umbrella' },
+};
+const QUF_T = Object.keys(QUF_HOW); const QUF_NTH = ['one', 'two', 'three', 'four'];
+// The three pages an author can choose, the four steps of finding out, the four ways to show an answer, and where each animal can be met.
+export const QUF_PAGE = { steps: 'a page of steps, with a number by each one', about: 'a page all about one thing', story: 'a page of a story' };
+export const QUF_PLAN = { ask: 'a child asking a question', look: 'a child looking in a book', note: 'a hand writing a note', show: 'a child showing a drawing' };
+export const QUF_WAY = { draw: 'a drawing on paper', sound: 'a mouth making a sound', act: 'a child acting it out', steps: 'a page of steps, with a number by each one' };
+export const QUF_SPOT = { duck: 'pond', frog: 'pond', crab: 'beach', owl: 'forest', rabbit: 'field', cow: 'farm', hen: 'farm', sheep: 'farm', horse: 'farm' };
+// Where each animal would not be the first thing to look for: a duck may be on a farm, so a farm is never a wrong place for one.
+const QUF_AWAY = { duck: ['forest', 'field'], frog: ['beach', 'farm'], crab: ['farm', 'forest', 'field'], owl: ['beach', 'pond'], rabbit: ['beach', 'pond'], cow: ['beach', 'forest', 'pond'], hen: ['beach', 'forest', 'pond'], sheep: ['beach', 'forest', 'pond'], horse: ['beach', 'forest', 'pond'] };
+const QUF_STEP_SAID = { dog: ['a dog getting wet', 'a dog with soap on it', 'the soap rinsing off a dog', 'a dog with a towel'], sand: ['a bucket full of sand', 'a bucket turned over', 'a bucket lifted off a sandcastle', 'a sandcastle with a flag'], ice: ['juice pouring into a cup', 'a stick going into the juice', 'the cup in the freezer', 'an ice pop out of its cup'],
+  paper: ['a gift going into a box', 'a box with its lid on', 'a box with paper around it', 'a box with a ribbon on top'], leaf: ['a leaf on a table', 'paper over the leaf', 'a crayon rubbing the paper', 'a leaf print on the wall'], bird: ['a pot upside down', 'a dish on top of the pot', 'water pouring into the dish', 'a bird at the bird bath'] };
+// Every picture of kind howto, read here (qufRead) and drawn by QUFHow in src/ui.jsx: dog.2 is step two of washing a dog, page.steps one of the
+// three pages, plan.ask one step of the plan, way.draw one way to show an answer, book.duck a book with a duck on its cover, and
+// spot.pond a place to look. A line may set up to four side by side. What each one says aloud, and the word a line needs to say, are here too.
+export const qufRead = (tok) => { const [a, b, c] = String(tok).split('.'); if (c !== undefined || !b) return null;
+  if (qubHas(QUF_HOW, a)) return /^[1-4]$/.test(b) ? { kind: 'step', t: a, n: Number(b), said: QUF_STEP_SAID[a][b - 1] } : null;
+  const sets = { page: QUF_PAGE, plan: QUF_PLAN, way: QUF_WAY }; if (qubHas(sets, a)) return qubHas(sets[a], b) ? { kind: a, t: b, said: sets[a][b] } : null;
+  return a === 'book' && qubHas(QUF_SPOT, b) ? { kind: 'book', t: b, said: `a book about ${b === 'sheep' ? b : `${b}s`}` } : a === 'spot' && Object.values(QUF_SPOT).includes(b) ? { kind: 'spot', t: b, said: `a ${b}` } : null; };
+export const qufOf = (c) => { const m = /^howto:([a-z]+\.[a-z1-4]+(?:\+[a-z]+\.[a-z1-4]+){0,3})$/.exec(String(c)); return m && m[1].split('+').every(qufRead) ? m[1] : null; };
+export const qufSaid = (c) => { const tok = qufOf(c); if (!tok) return null; const xs = tok.split('+').map((t) => qufRead(t).said); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qufTokens = (v) => { const s = v && typeof v.show === 'string' ? qufOf(`howto:${v.show}`) : null; return s ? s.split('+') : []; };
+const QUF_HEARD = { dog: ['wet', 'soap', 'rins', 'towel'], sand: ['fill', 'over', 'lift', 'flag'], ice: ['juice', 'stick', 'freez', 'pull'], paper: ['in the box', 'lid', 'paper', 'ribbon'], leaf: ['leaf', 'paper', 'crayon', 'print'], bird: ['pot', 'dish', 'water', 'bird'], page: { steps: 'steps', about: 'all about', story: 'story' }, plan: { ask: 'ask', look: 'look', note: 'note', show: 'show' }, way: { draw: 'draw', sound: 'sound', act: 'act', steps: 'steps' } };
+export const qufHeard = (tok) => { const f = qufRead(tok); return !f ? null : f.kind === 'step' ? QUF_HEARD[f.t][f.n - 1] : f.kind === 'book' ? `book about ${f.t}` : f.kind === 'spot' ? f.t : QUF_HEARD[f.kind][f.t]; };
+
+const qufPic = (t) => `howto:${t}`; const qufLow = (s) => s.charAt(0).toLowerCase() + s.slice(1); const qufKey = (t) => `about ${{ sand: 'sand', ice: 'ice', paper: 'paper', leaf: 'leaf' }[t] || t}`;
+// The animals of the true book's table that a page can be all about, each with three facts or more, and what a page about one is called.
+const QUF_BEASTS = QUB_TOPICS; const qufMany = (w) => qufAll(w).toLowerCase(); const qufAll = (w) => QUB_WHO[w][2]; const qufA = (w) => qufLow(QUB_WHO[w][0]).replace('mother ', '');
+const qufFacts = (w) => QUB_FACTS.filter((f) => f.who === w).map((f) => qubFact(f));
+const qufPageWhy = { steps: 'would need things to do, one after another.', about: 'would need true things, and nothing for you to do.', story: 'would need somebody made up, and things that happen.' };
+const QUF_PAGE_NAME = { steps: 'A page of steps', about: 'A page all about it', story: 'A story' };
+const qufPages = (answer, why) => Object.keys(QUF_PAGE).filter((k) => k !== answer).map((k) => [qufPic(`page.${k}`), QUF_PAGE_NAME[k], why[k]]);
+Object.assign(GENERATORS, {
+  // The steps heard, and the picture of one of them by its number; or the steps so far, and the picture of the next one.
+  'quf-step': (rng) => {
+    const t = pick(rng, QUF_T); const h = QUF_HOW[t]; const pic = (n) => qufPic(`${t}.${n}`); const clash = (a, b) => t === 'dog' && a + b === 4 && a !== b;   // wetting and rinsing look much alike, so they never stand together
+    if (rng() < 0.55) { const n = randInt(rng, 1, 4); const off = qubSome(rng, [1, 2, 3, 4].filter((k) => k !== n && !clash(k, n)), 2);
+      const two = clash(...off) ? [off[0], [1, 2, 3, 4].find((k) => k !== n && !off.includes(k))] : off;
+      return qubAsk(rng, { story: `${h.title}. ${h.steps.join(' ')}`, listen: 'Listen to the steps.', prompt: `Which picture shows step ${QUF_NTH[n - 1]}?`, answer: pic(n), wrong: two.map((k) => [pic(k), 'That one', `shows step ${QUF_NTH[k - 1]}. Count one finger for each step.`]), key: qufKey(t), explain: `Step ${QUF_NTH[n - 1]} is this one. ${h.steps[n - 1]}` }); }
+    const n = randInt(rng, 2, 4); const done = pick(rng, [1, 2, 3].filter((k) => k < n && !clash(k, n))) ; const rest = [1, 2, 3, 4].filter((k) => k !== n && k !== done && !clash(k, n) && !clash(k, done)); const other = pick(rng, rest.some((k) => k > n) ? rest.filter((k) => k > n) : rest);
+    return qubAsk(rng, { story: `${h.title}. ${h.steps.slice(0, n - 1).join(' ')}`, listen: 'Listen to the steps so far.', prompt: 'What is the next step?', answer: pic(n), wrong: [done, other].map((k) => [pic(k), 'That one', k < n ? 'is a step you heard already, so it is done.' : 'comes later. Something else has to happen first.']), key: qufKey(t), explain: `Now things are ready for it. ${h.steps[n - 1]}` });
+  },
+  // Two steps said, in their order or traded: what happens. The same choices come both ways, so only the order can tell.
+  'quf-mixup': (rng) => {
+    const t = pick(rng, QUF_T); const h = QUF_HOW[t]; const at = pick(rng, Object.keys(h.swap)); const other = Object.keys(h.swap).find((k) => k !== at); const good = rng() < 0.36; const [a, b] = [h.steps[at - 1], h.steps[at]].map((s) => qufLow(s).replace(/\.$/, '')); const fine = 'It works just fine';
+    return qubAsk(rng, { story: `${h.title}. First, ${good ? a : b}. Then, ${good ? b : a}.`, listen: 'Listen to two of the steps.', prompt: 'What happens?', heard: true, answer: good ? fine : h.swap[at],
+      wrong: [...(good ? [[h.swap[at], 'That one', 'happens when these two steps trade places. Here they are in order.']] : [[fine, 'That one', 'would need the other order. One of these steps has to wait.']]), [h.swap[other], 'That one', 'is what happens when two other steps are mixed up.']], key: qufKey(t),
+      explain: good ? 'The first step gets things ready for the second one.' : `${h.swap[at]}, because the steps are mixed up.` });
+  },
+  // A page heard, and how its author put it together: steps, true things in any order, or a made-up story, all three on the same subjects.
+  // Each kind has nearly as many pages as the others, and each can be two sentences long, so neither the count of a kind nor its length tells.
+  'quf-kind': (rng) => {
+    const k = pick(rng, Object.keys(QUF_PAGE)); const t = pick(rng, QUF_T); const h = QUF_HOW[t]; const said = k === 'steps' ? h.steps.slice(...pick(rng, [[0, 2], [1, 3], [0, 3]])) : k === 'story' ? pick(rng, [h.tale, h.more]) : h.about.map(([s]) => s).slice(0, pick(rng, [2, 3]));
+    return qubAsk(rng, { story: `Listen. ${said.join(' ')}`, listen: 'Listen to the page.', prompt: 'What did the author write?', answer: qufPic(`page.${k}`), wrong: qufPages(k, qufPageWhy), key: qufKey(t), explain: k === 'steps' ? 'Every sentence tells you to do something, and the order matters. These are steps.' : k === 'about' ? 'Every sentence tells a true thing. This page is all about one subject.' : 'Somebody made this up, so it is a story.' });
+  },
+  // What a friend asks for, and the page that would give it: what an author wants to do picks how the page is put together.
+  'quf-should': (rng) => {
+    const k = pick(rng, Object.keys(QUF_PAGE)); const t = pick(rng, QUF_T); const h = QUF_HOW[t]; const who = pick(rng, ['friend', 'cousin']); const ask = k === 'steps' ? `A ${who} asks, ${h.ask}?` : k === 'story' ? `A ${who} says, make up something funny about ${h.pretend}.` : `A ${who} asks, ${h.like}?`;
+    const no = { steps: `teaches how to do something. Your ${who} asked for something else.`, about: `tells true things. Your ${who} asked for something else.`, story: `is made up. Your ${who} wants to know something true.` };
+    return qubAsk(rng, { story: ask, prompt: 'Which page should you write?', answer: qufPic(`page.${k}`), wrong: qufPages(k, no), key: qufKey(t), explain: k === 'steps' ? `Your ${who} wants to do it, so give the steps in order.` : k === 'about' ? `Your ${who} wants to know about it, so tell true things in any order.` : `Your ${who} wants something made up, and that is a story.` });
+  },
+  // The author's test: trade two sentences and see if the page still works. True things can trade, and so can two things to get ready.
+  'quf-trade': (rng) => {
+    const yes = rng() < 0.5; const t = pick(rng, QUF_T); const h = QUF_HOW[t]; const get = yes && rng() < 0.45; const at = Number(pick(rng, Object.keys(h.swap))); const [a, b] = !yes ? [h.steps[at - 1], h.steps[at]] : shuffle(rng, get ? h.get : qubSome(rng, h.about.map(([s]) => s), 2));
+    return qubAsk(rng, { story: `Listen. ${a} ${b} Now trade them. ${b} ${a}`, listen: 'Listen to two sentences, and then hear them trade places.', prompt: 'Does it still work?', yes, why: yes ? `would mean the order matters. This still works, with either one ${get ? 'ready ' : ''}first.` : 'would mean either one can go first. To work, one step has to wait.', key: qufKey(t),
+      explain: yes ? (get ? 'Yes. You need both of them, and you can get either one first.' : 'Yes. Both are true, and you can hear them in any order.') : `No. ${h.swap[at]}, so the order matters.` });
+  },
+  // You are the author: what belongs on your page, one step, one true thing or one made-up line, all on the same subject;
+  // on half the animals' pages, a true thing about another animal stands in for the step, so a true thing is not always right.
+  'quf-write': (rng) => {
+    const how = rng() < 0.5; const beast = !how && rng() < 0.4; const t = pick(rng, beast ? QUF_BEASTS : QUF_T); const h = QUF_HOW[t]; const hh = h || QUF_HOW[pick(rng, QUF_T)]; const step = pick(rng, hh.steps); const fact = h ? pick(rng, h.about)[0] : pick(rng, qufFacts(t)); const tale = pick(rng, [hh.tale, hh.more])[0]; const title = how ? h.title : h ? h.all : `All About ${qufAll(t)}`; const far = beast && rng() < 0.5 && pick(rng, QUF_BEASTS.filter((x) => x !== t));
+    return qubAsk(rng, { story: `You are the author. Your page is called ${title}.`, prompt: 'What could you write on it?', heard: true, answer: how ? step : fact, wrong: [[tale, 'That one', 'is made up, and this page tells true things.'], how ? [fact, 'That one', 'is true, but a page of steps tells what to do.'] : far ? [pick(rng, qufFacts(far)), 'That one', `is true, but it goes on a page about ${qufMany(far)}.`] : [step, 'That one', 'tells somebody what to do, and this page tells true things.']], key: h ? qufKey(t) : `about ${t}`,
+      explain: how ? 'That is one of the steps, so it helps your friend do it.' : `That is a true thing, so it belongs on a page called ${title}.` });
+  },
+});
+
+// Find out, then show it. In plain terms: a question for each kind of thing the true book's table tells (how an animal grabs, moves and
+// hears, where it is safe and what it eats), so a fact from that table is the note that answers it. drawn names the part a fact is about,
+// for the drawing that shows it. Every fact is a kindergarten lesson's own (QUB_FACTS).
+const QUF_ASKS = { grab: (a) => `How does ${a} grab things?`, move: (a) => `How does ${a} move?`, hear: (a) => `What does ${a} hear with?`, home: (a) => `Where is ${a} safe?`, eat: (a) => `What does ${a} eat?` };
+const QUF_WANTS = { grab: (a) => `the way ${a} holds things`, move: (a) => `the way ${a} gets around`, hear: (a) => `${a}'s ears`, home: (a) => `${a}'s home`, eat: (a) => `${a}'s food` };
+const QUF_FOUND = QUB_FACTS.filter((f) => QUF_ASKS[f.idea]); const qufAsks = (f) => QUF_ASKS[f.idea](qufA(f.who)); const QUF_SEEK = [...new Set(QUF_FOUND.map((f) => f.who))].filter((w) => !['fish', 'monkey', 'bird'].includes(w));
+const QUF_TWO = QUF_SEEK.filter((w) => QUF_FOUND.filter((f) => f.who === w).length > 1);
+const QUF_DRAWN = { 'rabbit.move': 'legs', 'rabbit.hear': 'ear', 'owl.grab': 'feet', 'owl.move': 'wing', 'duck.move': 'feet', 'frog.grab': 'tongue', 'frog.hear': 'ear', 'frog.move': 'legs', 'crab.grab': 'claw', 'crab.move': 'legs', 'elephant.grab': 'trunk', 'elephant.hear': 'ear' };
+const QUF_RINGED = Object.entries(QUF_DRAWN).map(([k, p]) => [k.split('.')[0], p]);
+const QUF_PLAN_NAME = { ask: 'Asking', look: 'Looking', note: 'The note', show: 'Showing it' }; const QUF_PLAN_NEED = { look: 'You need a question first.', note: 'You need to find an answer first.', show: 'You need your note first.' };
+const QUF_STATE = [(w) => `You picked ${w} to learn about.`, (w) => `You picked a question about ${w}.`, (w) => `You looked in a book about ${w}, and there was your answer!`, (w) => `You found your answer about ${w}, and you wrote it on a note.`];
+// What was found out, and the way that shows it best: a shape or a color is seen, a noise is heard, a move is acted out, and a job is told in steps.
+export const QUF_WAYS = [
+  ...['what an owl\'s wing looks like', 'the shape of an elephant\'s ear', 'what a duck\'s feet look like', 'the shape of a crab\'s claw', 'what a leaf looks like', 'what a castle looks like'].map((f) => [f, 'draw']), ...['the noise a duck makes', 'the noise a cow makes', 'the noise a sheep makes', 'the noise an owl makes', 'the noise a frog makes', 'the noise a drum makes', 'the noise a bell makes'].map((f) => [f, 'sound']),
+  ...['how a crab walks sideways', 'how a frog jumps', 'how a rabbit hops', 'how an owl moves its wings', 'how a robot walks', 'how a kangaroo jumps', 'how a snake moves'].map((f) => [f, 'act']), ...['how to make a bird bath', 'how to wash a dog', 'how to make a leaf print', 'how to wrap a gift', 'how to make an ice pop'].map((f) => [f, 'steps'])];
+const QUF_WAY_WHY = { draw: ['A drawing', 'stays still and quiet. It shows how something looks.'], sound: ['A sound', 'is something to hear. You found out something else.'], act: ['Acting it out', 'shows how something moves. You found out something else.'], steps: ['A page of steps', 'teaches a job, one step at a time. You found out something else.'] };
+const QUF_LIKE = [(a) => `Is ${a} the best animal of all?`, (a) => `Would you like to be ${a}?`, (a) => `Do you like ${a} or a dinosaur?`];
+Object.assign(GENERATORS, {
+  // A question to look into: one that is about your subject and has an answer to find; or the one whose question word asks for what you want.
+  'quf-ask': (rng) => {
+    if (rng() < 0.5) { const f = pick(rng, QUF_FOUND.filter((x) => QUF_SEEK.includes(x.who))); const w = f.who; const far = pick(rng, QUF_FOUND.filter((x) => x.who !== w && QUF_SEEK.includes(x.who)));
+      return qubAsk(rng, { story: `You want to learn about ${qufMany(w)}.`, prompt: 'Which question should you pick?', heard: true, answer: qufAsks(f), wrong: [[pick(rng, QUF_LIKE)(qufA(w)), 'That one', 'asks if somebody likes it. A book cannot know that about you.'], [qufAsks(far), 'That one', `asks about ${qufA(far.who)}, and that is another animal.`]], key: `about ${w}`, explain: `It asks about ${qufMany(w)}, and you can find the answer.` }); }
+    const w = pick(rng, QUF_TWO); const mine = QUF_FOUND.filter((x) => x.who === w); const f = pick(rng, mine); const [near, more] = qubSome(rng, mine.filter((x) => x !== f), 2); const third = more || pick(rng, QUF_FOUND.filter((x) => x.idea === f.idea && x.who !== w && QUF_SEEK.includes(x.who)));
+    return qubAsk(rng, { story: `You want to know about ${QUF_WANTS[f.idea](qufA(w))}.`, prompt: 'Which question should you pick?', heard: true, answer: qufAsks(f), wrong: [near, third].map((x) => [qufAsks(x), 'That one', x.who === w ? `asks about ${QUF_WANTS[x.idea](qufA(w))}.` : `asks about ${qufA(x.who)}, and that is another animal.`]), key: `about ${w}`, explain: 'That question asks for just what you want to know.' });
+  },
+  // The plan: what is done so far, and the picture of what comes next.
+  'quf-plan': (rng) => {
+    const w = pick(rng, QUF_SEEK); const ks = Object.keys(QUF_PLAN); const n = randInt(rng, 0, 3); const off = qubSome(rng, ks.filter((k) => k !== ks[n]), 2);
+    return qubAsk(rng, { story: QUF_STATE[n](qufMany(w)), prompt: 'What comes next in the plan?', answer: qufPic(`plan.${ks[n]}`), wrong: off.map((k) => [qufPic(`plan.${k}`), QUF_PLAN_NAME[k], ks.indexOf(k) < n ? 'is done already. Go on to a new part of the plan.' : `comes later. ${QUF_PLAN_NEED[k]}`]), key: `about ${w}`,
+      explain: ['Pick your question first, so you know what to look for.', 'You have a question, so now you look for its answer.', 'You found it! Make a note, so you do not forget.', 'The answer is on your note, so show it to somebody.'][n] });
+  },
+  // Only two farm animals are asked about, so a farm is not nearly always the right place.
+  // Where to look: a book or a place, and then a second one of the other kind, since one answer is good and two are better.
+  'quf-where': (rng) => {
+    const w = pick(rng, Object.keys(QUF_SPOT).filter((k) => !['hen', 'horse'].includes(k))); const [book, spot] = [`book.${w}`, `spot.${QUF_SPOT[w]}`]; const others = qubSome(rng, Object.keys(QUF_SPOT).filter((k) => k !== w), 2); const spots = qubSome(rng, QUF_AWAY[w], 2); const want = rng() < 0.5 ? book : spot; const done = want === book ? spot : book;
+    const far = (isBook, i) => (isBook ? [qufPic(`book.${others[i]}`), 'That book', `is about ${qufMany(others[i])}, and you want to learn about ${qufMany(w)}.`] : [qufPic(`spot.${spots[i]}`), `The ${spots[i]}`, `is not the best place to find ${qufA(w)}.`]);
+    if (rng() < 0.5) return qubAsk(rng, { story: `You want to find out about ${qufMany(w)}.`, prompt: 'Where could you look?', answer: qufPic(want), wrong: [far(want === book, 0), far(rng() < 0.5, 1)], key: `about ${w}`, explain: want === book ? `This book is about ${qufMany(w)}. A grown-up can read it with you.` : `You could see ${qufA(w)} there. Go with a grown-up, and do not get too close.` });
+    return qubAsk(rng, { story: want === spot ? `You looked in a book about ${qufMany(w)}.` : `You went to the ${QUF_SPOT[w]} with a grown-up, and you watched ${qufA(w)}.`, prompt: 'Where else could you look?', answer: qufPic(want), wrong: [[qufPic(done), done === book ? 'That book' : `The ${QUF_SPOT[w]}`, 'is where you looked already. Try a new place.'], far(want === book, 0)], key: `about ${w}`, explain: 'Now you have looked in two places, and you can put them together.' });
+  },
+  // Three notes, and the one that answers the question asked.
+  'quf-note': (rng) => {
+    const f = pick(rng, QUF_FOUND.filter((x) => QUB_FACTS.filter((g) => g.who === x.who).length > 1)); const near = pick(rng, QUB_FACTS.filter((g) => g.who === f.who && g !== f)); const far = pick(rng, QUF_FOUND.filter((g) => g.idea === f.idea && g.who !== f.who)); const a = qufA(f.who);
+    return qubAsk(rng, { story: `You asked, ${qufLow(qufAsks(f))} You found three notes.`, prompt: 'Which note answers your question?', heard: true, answer: qubFact(f), wrong: [[qubFact(near), 'That note', `is about ${a}, but it does not tell what you asked.`], [qubFact(far), 'That note', `is about ${qufA(far.who)}, and you asked about ${a}.`]], key: `about ${f.who}`, explain: 'That note tells just what you asked.' });
+  },
+  // What was found, and the drawing that shows it: the right animal with a ring around the right part. A wrong drawing is
+  // most often one that is right for another fact, so no drawing is right each time it is seen.
+  'quf-drawing': (rng) => {
+    const key = pick(rng, Object.keys(QUF_DRAWN)); const [w, idea] = key.split('.'); const f = QUF_FOUND.find((x) => x.who === w && x.idea === idea); const part = QUF_DRAWN[key]; const pic = (a, p) => `bio:ring.${a}.${p}`; const drawn = QUF_RINGED.filter(([a]) => a === w).map(([, p]) => p).filter((p) => p !== part); const near = pick(rng, drawn.length && rng() < 0.75 ? drawn : QUB_RINGS[w].filter((p) => p !== part)); const same = Object.keys(QUB_RINGS).filter((a) => a !== w && QUB_RINGS[a].includes(part)); const [far, ring] = same.length ? [pick(rng, same), part] : pick(rng, QUF_RINGED.filter(([a]) => a !== w));
+    return qubAsk(rng, { story: `${pick(rng, ['You found this out.', 'Here is your note.'])} ${qubFact(f)}`, prompt: 'Which drawing shows what you found?', answer: pic(w, part), wrong: [[pic(w, near), 'That one', `has a ring around the ${near}, and your answer is about another part.`], [pic(far, ring), 'That one', `shows ${qufA(far)}, and you found out about ${qufA(w)}.`]], key: `about ${w}`, explain: `The ring is around the part you found out about. ${qubFact(f)}` });
+  },
+  // The way to show it: look, hear, move or do.
+  'quf-way': (rng) => {
+    const [found, k] = pick(rng, QUF_WAYS); const off = qubSome(rng, Object.keys(QUF_WAY).filter((x) => x !== k), 2); const w = Object.keys(QUF_SPOT).find((x) => found.includes(` ${x}`)) || found;
+    return qubAsk(rng, { story: `You found out ${found}.`, prompt: 'Which way shows it best?', answer: qufPic(`way.${k}`), wrong: off.map((x) => [qufPic(`way.${x}`), ...QUF_WAY_WHY[x]]), key: `about ${w}`, explain: { draw: 'Make a drawing, and everybody can see how it looks.', sound: 'Make the sound, and everybody can hear it.', act: 'Act it out, and everybody can see how it moves.', steps: 'Write the steps in order, and everybody can do it.' }[k] });
+  },
+});
+
 const capWord = (w) => w[0].toUpperCase() + w.slice(1);
 // Rhymes (rebuilt in pass QR, engineer L4). In plain terms: every bank had printed its words, and the two that rhymed always shared their
 // last two letters, so matching letters answered all of them. Now each word is a picture named aloud and none is printed while the voice can
@@ -69609,6 +69844,8 @@ export function describeChoice(choice, q = null) {
   const verseSaid = qudSaid(raw); if (verseSaid) return verseSaid;
   // A child's own drawings, plain and with a part added (pass QU, engineer E), said by queSaid.
   const draftSaid = queSaid(raw); if (draftSaid) return draftSaid;
+  // A step of a job, a kind of page, a part of the plan for finding out, or a place to look (pass QU, engineer F), said by qufSaid.
+  const howSaid = qufSaid(raw); if (howSaid) return howSaid;
   // The studio pictures (pass QT, engineer SA): a child listening, a step, a line, a picture's two sides or an instrument, said by its name.
   const studioSaid = qtsaSaid(raw); if (studioSaid) return studioSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.

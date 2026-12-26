@@ -175,6 +175,8 @@ const PICTURE_NAMES = {
   // What a family buys, families and what they do, and tools of now and long ago (pass QT, engineer CB): a line names every picture it shows,
   // by the word that tells it (qtcbHeard).
   page: { every: true, unnamed: (h, said) => L.qubTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qubHeard(t)})`, 'i').test(said)).map((t) => `${t} (${L.qubHeard(t)})`) },   // a true book's page, its ring, or a kind of book (pass QU)
+  // A step of a job, a kind of page, a part of the plan, a way to show an answer or a place to look (pass QU, engineer F), by the word that tells it (qufHeard).
+  howto: { every: true, unnamed: (h, said) => L.qufTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qufHeard(t)})`, 'i').test(said)).map((t) => `${t} (${L.qufHeard(t)})`) },
   hearth: { every: true, unnamed: (h, said) => L.qtcbTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qtcbHeard(t)})`, 'i').test(said)).map((t) => L.qtcbName(t)) },
   // Places, maps, the globe, houses and communities (pass QT, engineer CE: Over, under, near and far to Land, water and weather): a line
   // names every picture it shows, by the word or two that tell it (qtceHeard).

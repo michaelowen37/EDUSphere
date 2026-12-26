@@ -3243,5 +3243,21 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   ok(`docs/RULES-AUDIT-HISTORY.md keeps pass QR's two blocks: the ${rowsOf(hist, BLOCKS[0]).length} rows corrected under Q85, which the Q85 row names, and INDEPENDENT-CHECKS' lines on the grown-up's card and on the early questions, each as pass QQ left it, found once and in file order, changed and carrying its note once; the pass's ${NEW_ROWS.length} new rows, each once; Q163 as it was asked, answered in one line in section 11; and part two's Running check.sh line as pass QQ left it, in docs/CLAUDE-HISTORY.md and no longer in part two (${PLANTS.length} plants caught)`,
     live.length === 0 && plants.every((x) => x === ''), JSON.stringify({ live: live.slice(0, 6), plants: plants.filter(Boolean) }));
 })(); }
+
+// Pass QU's one line corrected under Q85 (the stories line, once 31 of kindergarten's lessons had no story yet): its old words stand in the
+// history by their digest, the live line is changed and carries its note once, the Q85 row names it, and the passes' new rows stand once each.
+{ const { createHash } = await import('node:crypto'); const at = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+  const hist = at('docs/RULES-AUDIT-HISTORY.md'); const audit = at('docs/RULES-AUDIT.md'); const NAME = 'RULES-AUDIT row as pass QR left it, before pass QU corrected it under Q85, word for word'; const NOTE = "Corrected in place in pass QU, under Mikey's answer to Q85, its pass QR words in docs/RULES-AUDIT-HISTORY.md's pass QU block for Q85.";
+  const NAMED = "Corrected in pass QU, under Mikey's answer to Q85, saying so,"; const START = "- **Stories and Let's Read:** ";
+  const NEW = ["| **A course that needs a parent's consent never opens by itself (pass QT", "| **Kindergarten's courses, whole since pass QU", '| **A true thing is never called wrong because it fits', '| **What passes QS, QT and QU learned'];
+  const judge = (a, h) => { const from = h.indexOf(`<!-- ${NAME}: begin -->\n`); const to = h.indexOf(`\n<!-- ${NAME}: end -->`); const kept = from < 0 || to < from ? '' : h.slice(from + `<!-- ${NAME}: begin -->\n`.length, to);
+    const live = a.split('\n').filter((l) => l.startsWith(START)); const faults = [];
+    if (createHash('sha256').update(kept, 'utf8').digest('hex').slice(0, 8) !== '5ca23849') faults.push('digest'); if (live.length !== 1 || live[0] === kept) faults.push('unchanged');
+    if (a.split(NOTE).length !== 2 || !(live[0] || '').includes(NOTE)) faults.push('note'); if (!a.includes(NAMED)) faults.push('named');
+    for (const r of NEW) if (a.split('\n').filter((l) => l.startsWith(r)).length !== 1) faults.push(`row ${r.slice(4, 30)}`); return faults.join(); };
+  const old = hist.slice(hist.indexOf(`<!-- ${NAME}: begin -->\n`) + `<!-- ${NAME}: begin -->\n`.length, hist.indexOf(`\n<!-- ${NAME}: end -->`));
+  const plants = [judge(audit, hist.replace(old, () => 'x' + old)) === 'digest', judge(audit.split('\n').map((l) => (l.startsWith(START) ? old : l)).join('\n'), hist) === 'unchanged,note', judge(audit.replace(NAMED, ''), hist) === 'named',
+    NEW.every((r) => judge(audit.split('\n').filter((l) => !l.startsWith(r)).join('\n'), hist) === `row ${r.slice(4, 30)}`)];
+  ok("docs/RULES-AUDIT-HISTORY.md keeps the stories line pass QU corrected as pass QR left it, the live line changed and carrying its note once, the Q85 row naming it, and the new rows of passes QS, QT and QU each once (a digest broken, the old line put back, the name taken out and each row taken out, planted, caught)", judge(audit, hist) === '' && plants.every(Boolean), JSON.stringify([judge(audit, hist), plants])); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

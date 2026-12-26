@@ -76376,7 +76376,7 @@ Object.assign(GENERATORS, {
         const { labels, bare } = QUB_PAGE[t];
         const at = randInt(rng, 0, 1);
         const [right, other] = [labels[at], labels[1 - at]];
-        return qubAsk(rng, { story: 'Find the ring. Follow its line.', prompt: 'Which part does the label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
+        return qubAsk(rng, { story: 'Find the ring. Follow its line.', prompt: 'Which part does that label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
             explain: `The line goes from the label to the ${right}.` });
     },
     'qub-page-job': (rng) => {
@@ -123292,7 +123292,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-25 07:34 PM CST';
+const BUILD_STAMP = '2026-12-25 07:43 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

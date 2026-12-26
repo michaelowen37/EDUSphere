@@ -6174,7 +6174,7 @@ function STORIESK_MODULES() { return [
       paragraphs: ['Anyone in a story is a character. A story can have lots of characters, and it is mostly about one of them. That one is the main character. The first name you hear may belong to somebody else, so listen for the one who wants something and does the most.', 'What a character does tells you what that character is like. Someone who gives a big piece away is kind. Someone who looks both ways is careful. Someone who tries again and again never gives up.', 'The setting is where a story happens and when it happens. A barn by day and the same barn at night are two settings. When the story goes to a new place, or the time is new, the setting changed.'],
       keyIdea: 'The main character is the one a story is mostly about. The setting is where it happens and when it happens.',
       example: { kind: 'tale', show: 'place.barn.day+place.barn.night', caption: 'It is the same barn. The time is new, so it is a new setting.', another: ['Think of a story you know. Who does the most in it? That is the main character.', 'Look at the sky in a picture. The sun or the moon tells you when the story happens.', 'Two stories can have the same setting and different main characters.'] },
-      pictures: [{ serial: 'P430', step: 14, alt: 'A girl of about five with two short black braids and dark brown skin in a green sweater, sitting on a rug beside her aunt, pointing at one page of an open picture book, her aunt a woman with short black curls and dark brown skin in a cream sweater' }],
+      pictures: [{ serial: 'P423', step: 14, alt: 'A girl of about five with two short black braids and dark brown skin in a green sweater, sitting on a rug beside her aunt, pointing at one page of an open picture book, her aunt a woman with short black curls and dark brown skin in a cream sweater' }],
       script: [
         { say: 'Listen to a story. Hen walked by. Pig was building a wall, and the wall fell down. Pig built it again, and again, and again.', show: { kind: 'tale', show: 'who.hen+who.pig' } },
         { say: 'Who is it mostly about? Pig! The one it is mostly about is the main character. Hen came first, but only for a moment.', show: { kind: 'tale', show: 'who.pig' } },
@@ -6210,7 +6210,7 @@ function STORIESK_MODULES() { return [
       paragraphs: ['Most stories have a trouble, which is something that goes wrong. Somebody wants to fix it. The first try may not work, and that is all right, because the tries make a story fun to hear.', 'The fix comes near the end. It can be something nobody thought of at first. Duck could not fix her guitar, so she played a drum, and the party had its song.', 'When you tell a story again, use your own words and make it as short as you like. Keep the trouble, and keep the fix. If one of them is new, it is a new story.'],
       keyIdea: 'A story has a trouble in the middle, and near the end something fixes it. Tell it again your own way, and keep the trouble and the fix the same.',
       example: { kind: 'tale', show: 'pig.trouble+pig.try+pig.fix', caption: 'The wind blew the wall down. Sticks did not work. Bricks did.', another: ['Think of a time you spilled something. What went wrong, and what fixed it? That is a story.', 'A try that does not work is still a big part of a story. It makes us want to know what comes next.', 'Say it in one breath: something went wrong, so somebody did something, and then it was fixed.'] },
-      pictures: [{ serial: 'P431', step: 12, alt: 'A boy of about five with short curly red hair and fair skin with freckles in a yellow shirt, looking at his tall tower of wooden blocks as it falls over, his mouth open in surprise, his dad kneeling beside him, a man with short red hair and fair skin in a gray shirt' }],
+      pictures: [{ serial: 'P424', step: 12, alt: 'A boy of about five with short curly red hair and fair skin with freckles in a yellow shirt, looking at his tall tower of wooden blocks as it falls over, his mouth open in surprise, his dad kneeling beside him, a man with short red hair and fair skin in a gray shirt' }],
       script: [
         { say: 'Pig was building a wall, and the wind blew the wall down. Something went wrong! What is the trouble? The trouble is the wall that fell down.', show: { kind: 'tale', show: 'pig.trouble' } },
         { say: 'Pig made it out of sticks, and it fell down again. That was a try. A try is an idea that did not work yet.', show: { kind: 'tale', show: 'pig.try' } },
@@ -6232,7 +6232,7 @@ function STORIESK_MODULES() { return [
   },
   {
     id: 'find-the-proof',
-    order: 3,
+    order: 4,
     title: 'Which Part Tells You?',
     tagline: 'Work it out, and point to the part that shows it',
     requires: ['who-and-where-k'],
@@ -6244,7 +6244,7 @@ function STORIESK_MODULES() { return [
       paragraphs: ['A story does not say everything. It tells you Duck hid behind the door, and you work out that Duck is shy. Nobody said it. You did the thinking.', 'When you work something out, point to the part that shows it. That part is your proof. The other parts can be true and still not show it.', 'Because tells why. Pig used bricks, because the wind blew the wall down. So tells what came of it. The wind blew the wall down, so Pig used bricks. It is the same proof, said two ways.'],
       keyIdea: 'When you work something out, point to the part of the story that shows it. That part is your proof.',
       example: { kind: 'tale', show: 'duck.trouble+duck.fix', caption: 'Why did Duck play a drum? Because a string broke on her guitar.', another: ['Ask, how do you know? Then go back to the story and find the part.', 'Try it both ways. The bridge was broken, so Goat rode in a boat. Goat rode in a boat, because the bridge was broken.', 'If no part shows it, it is only a guess. Guesses are fun, and proof is better.'] },
-      pictures: [{ serial: 'P432', step: 13, alt: 'A girl of about five with straight black hair in a short bob and light tan skin in a red vest, sitting on a sofa with her grandpa, one finger on a page of the open book in his lap, looking up at him, a man with thin gray hair and light tan skin in a blue shirt' }],
+      pictures: [{ serial: 'P426', step: 13, alt: 'A girl of about five with straight black hair in a short bob and light tan skin in a red vest, sitting on a sofa with her grandpa, one finger on a page of the open book in his lap, looking up at him, a man with thin gray hair and light tan skin in a blue shirt' }],
       script: [
         { say: 'Listen. Duck hid behind the door when her friends looked at her. The story never said that Duck is shy. We worked it out!', show: { kind: 'tale', show: 'who.duck' } },
         { say: 'How do we know? We go back to the part that shows it. Duck hid behind the door. That part is the proof.', show: { kind: 'tale', show: 'who.duck' } },
@@ -6285,7 +6285,7 @@ function STORIESK_MODULES() { return [
       ],
       keyIdea: 'A true page is mostly about one thing. Its title, its drawing and its labels help tell it.',
       example: { kind: 'page', show: 'duck', caption: 'A page about ducks, with its title, its drawing and two labels.' },
-      pictures: [{ serial: 'P434', alt: 'A girl with a long black braid and warm brown skin in a sunny yellow overall dress lying on her tummy on a green rug, looking closely at a big open book with a painting of a duck on it', step: 0 }],
+      pictures: [{ serial: 'P433', alt: 'A girl with a long black braid and warm brown skin in a sunny yellow overall dress lying on her tummy on a green rug, looking closely at a big open book with a painting of a duck on it', step: 0 }],
       script: [
         { say: 'Some books tell a story that somebody made up. A true book is different, because it tells about real things. This page is all about ducks!', show: { kind: 'page', show: 'duck' } },
         { say: 'Up at the top is the title, the name of the page. It tells you what the page is about before you hear one word more. This title says, Ducks.', show: { kind: 'page', show: 'duck.title' } },
@@ -6327,7 +6327,7 @@ function STORIESK_MODULES() { return [
       ],
       keyIdea: 'An author can want to tell you a story, teach you something true, or get you to do something. When they ask, listen for the reason.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'pencil' }, b: { kind: 'icon', name: 'tree' }, caption: 'Come and plant a tree with us! The author asks you to do something.' },
-      pictures: [{ serial: 'P435', alt: 'A boy with short curly red hair and fair skin with freckles in a blue sweater holding up a big hand-drawn poster of a tree with a squirrel in it, in front of a brick school wall', step: 0 }],
+      pictures: [{ serial: 'P434', alt: 'A boy with short curly red hair and fair skin with freckles in a blue sweater holding up a big hand-drawn poster of a tree with a squirrel in it, in front of a brick school wall', step: 0 }],
       script: [
         { say: 'Somebody wrote every book, every sign and every note you have ever seen, with a pencil, a pen or a computer. That person is the author. Today we ask, why did they write it?', show: { kind: 'icon', name: 'pencil' } },
         { say: 'Listen. Zuzu the duck lost her hat in the pond. A fish wore it for a week, and then he gave it back. That never really happened!', show: { kind: 'bio', show: 'one.duck' } },
@@ -6368,7 +6368,7 @@ function STORIESK_MODULES() { return [
       ],
       keyIdea: 'Words, pictures and sounds each tell you something. Put them together, and you know more.',
       example: { kind: 'page', show: 'kind.paper+kind.tablet', caption: 'A paper book stays still. A tablet book can move and make sounds.' },
-      pictures: [{ serial: 'P436', alt: 'A boy with a wide smile, brown skin and short black twists in an orange shirt and a girl with straight light brown hair in a purple shirt sitting side by side on a couch, a paper book open on his lap and a tablet showing a frog on hers', step: 0 }],
+      pictures: [{ serial: 'P435', alt: 'A boy with a wide smile, brown skin and short black twists in an orange shirt and a girl with straight light brown hair in a purple shirt sitting side by side on a couch, a paper book open on his lap and a tablet showing a frog on hers', step: 0 }],
       script: [
         { say: 'Some books are made of paper. Some books are on a tablet, and those can talk, move and make sounds. Let\'s see what each kind can do.', show: { kind: 'page', show: 'kind.paper+kind.tablet' } },
         { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the play mark, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
@@ -6411,7 +6411,7 @@ function STORIESK_MODULES() { return [
       ],
       keyIdea: 'In a poem, words at the ends of the lines can rhyme, and the strong beats keep coming back. Tap them, and count your taps.',
       example: { kind: 'verse', show: 'row.hick1+row.hick2', caption: 'Hickory, dickory, dock, the mouse ran up the clock. One dot for each strong beat, three and three.' },
-      pictures: [{ serial: 'P442', alt: 'A girl with curly dark brown hair in two puffs and deep brown skin in a turquoise shirt sitting cross-legged on a rug, laughing, both hands tapping her knees, and her grandma with short silver hair and deep brown skin beside her, tapping her knees too', step: 15 }],
+      pictures: [{ serial: 'P431', alt: 'A girl with curly dark brown hair in two puffs and deep brown skin in a turquoise shirt sitting cross-legged on a rug, laughing, both hands tapping her knees, and her grandma with short silver hair and deep brown skin beside her, tapping her knees too', step: 15 }],
       script: [
         { say: 'Here is an old rhyme. Hickory, dickory, dock, the mouse ran up the clock. Tap your knees! The drum lights up when a part is strong, so watch it while you hear the old rhyme again. Hickory, dickory, dock, the mouse ran up the clock.', show: { kind: 'verse', show: 'drum' } },
         { say: 'Which two words rhyme? Dock and clock! Each of them sits on the last dot of its line, and the end is where a poem likes to put its rhymes.', show: { kind: 'verse', show: 'row.hick1+row.hick2' } },
@@ -6451,7 +6451,7 @@ function STORIESK_MODULES() { return [
       ],
       keyIdea: 'An author\'s words paint a picture in your mind. When the picture goes missing, stop and get it back.',
       example: { kind: 'verse', show: 'house.low.red.pond', caption: 'A low house with a red door beside a pond. The words said it, and your mind painted it.' },
-      pictures: [{ serial: 'P443', alt: 'A boy with straight black hair and light tan skin in a mustard yellow sweater lying on his back on a big blue pillow, his eyes closed and a small smile on his face, and his dad with short black hair and light tan skin in a gray shirt sitting beside him, reading to him from an open book', step: 15 }],
+      pictures: [{ serial: 'P427', alt: 'A boy with straight black hair and light tan skin in a mustard yellow sweater lying on his back on a big blue pillow, his eyes closed and a small smile on his face, and his dad with short black hair and light tan skin in a gray shirt sitting beside him, reading to him from an open book', step: 15 }],
       script: [
         { say: 'Close your eyes and listen. Once there was a low house with a red door beside a pond. Did you see it? Nobody showed you, so your mind drew it! Now open your eyes and look.', show: { kind: 'verse', show: 'house.low.red.pond' } },
         { say: 'The author\'s words painted it. Low told you how high to make the house, red told you about the door, and pond put some water next to it.', show: { kind: 'verse', show: 'house.low.red.pond' } },
@@ -6493,7 +6493,7 @@ function WRITINGK_MODULES() { return [
       ],
       keyIdea: 'A sentence needs a who, and what they do.',
       example: { kind: 'jot', show: 'one.dog+act.dig', caption: 'The dog digs.' },
-      pictures: [{ serial: 'P438', alt: 'A brown dog digging a hole in a vegetable garden, soil flying up behind him, while a girl with two short black puffs and dark brown skin in a green shirt laughs beside him, a flowerpot in her hands', step: 1 }],
+      pictures: [{ serial: 'P437', alt: 'A brown dog digging a hole in a vegetable garden, soil flying up behind him, while a girl with two short black puffs and dark brown skin in a green shirt laughs beside him, a flowerpot in her hands', step: 1 }],
       script: [
         { say: 'A sentence has two parts, a part that says who and a part that says what they do. The frog hops! The frog is who, and hops is what it does.', show: { kind: 'jot', show: 'one.frog+act.hop' } },
         { say: 'Tap who, then tap what they do. The dog, then digs, and you have made a whole sentence! The brown dog digs.', show: { kind: 'jot', show: 'one.dog+act.dig' } },
@@ -6534,7 +6534,7 @@ function WRITINGK_MODULES() { return [
       ],
       keyIdea: 'Change one little word, and the picture changes too.',
       example: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log', caption: 'The frog is on the log. The frog is in the log.' },
-      pictures: [{ serial: 'P439', alt: 'A green frog sitting on top of a hollow log beside a pond, and a second green frog peeking out from inside the open end of the same log', step: 0 }],
+      pictures: [{ serial: 'P438', alt: 'A green frog sitting on top of a hollow log beside a pond, and a second green frog peeking out from inside the open end of the same log', step: 0 }],
       script: [
         { say: 'The frog is on the log. Which picture goes with the sentence? It is the first one, but change one little word, and the frog is in the log instead!', show: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log' } },
         { say: 'The dog is under the table in one picture. By is a different word, so in the other picture the dog is by the table, right next to it.', show: { kind: 'jot', show: 'at.dog.under.table+at.dog.by.table' } },
@@ -6574,7 +6574,7 @@ function WRITINGK_MODULES() { return [
       ],
       keyIdea: 'Read it again, and check four things, one at a time.',
       example: { kind: 'print', text: 'The cat is wet.', caption: 'A big letter first, and a period at the end.' },
-      pictures: [{ serial: 'P440', alt: 'A boy with straight black hair and light brown skin in a red striped sweater at a kitchen table, touching the start of a line on his paper with a pencil, his grandfather with gray hair and glasses leaning in beside him with a smile', step: 13 }],
+      pictures: [{ serial: 'P439', alt: 'A boy with straight black hair and light brown skin in a red striped sweater at a kitchen table, touching the start of a line on his paper with a pencil, his grandfather with gray hair and glasses leaning in beside him with a smile', step: 13 }],
       script: [
         { say: 'This says, The cat is wet. Is it done? A writer reads the sentence again, and checks four things, one at a time.', show: { kind: 'print', text: 'The cat is wet.' } },
         { say: 'First, check the start. In the top line, the first letter is small, so the writer makes it big, The cat is wet.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'the cat is wet.' }, b: { kind: 'print', text: 'The cat is wet.' } } },
@@ -6600,7 +6600,7 @@ function WRITINGK_MODULES() { return [
   // from QUA2_LESSONS, QUA2_OLD and QUA2_LINES, and their pictures are the kind tale's.
   {
     id: 'what-the-story-teaches',
-    order: 4,
+    order: 7,
     title: 'What the Story Teaches',
     tagline: 'A story can teach you something to use tomorrow',
     requires: ['find-the-proof'],
@@ -6612,7 +6612,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['What happens in a story can teach you something. Slow Tortoise kept going, and she won the race. Nobody in the story has to say, keep trying. You can work it out from what she did.', 'A word or two can tell what a story is about, like sharing or being brave. The lesson says more, because it tells you what to do. Share what you have. You can be scared and still try.', 'A lesson is for using. When a friend wants to give up, think of Tortoise. When you broke something, think of the boy who cried wolf, and tell the truth.'],
       keyIdea: 'What happens in a story can teach you something to do. Find the part that teaches it, and then use it tomorrow.',
       example: { kind: 'tale', show: 'old.race', caption: 'Slow Tortoise kept going. The lesson is, keep trying.', another: ['Ask, what did somebody do in this story that I could do, too?', 'Two people can hear one story and use it in different ways. That is a good thing to talk about.', 'If you can say it as something to do, it is a lesson. If it is only a word, like sharing, it is what the story is about.'] },
-      pictures: [{ serial: 'P446', step: 13, alt: 'A girl of about five with a long brown braid and tan skin in an orange shirt, giving one half of her big sandwich to her cousin, a boy of about five with short black hair and tan skin in a blue shirt, both of them sitting on a park bench' }],
+      pictures: [{ serial: 'P429', step: 13, alt: 'A girl of about five with a long brown braid and tan skin in an orange shirt, giving one half of her big sandwich to her cousin, a boy of about five with short black hair and tan skin in a blue shirt, both of them sitting on a park bench' }],
       script: [
         { say: 'Here is an old, old story. Fast Hare took a nap. Slow Tortoise went on, step by step by step, and Tortoise got there first!', show: { kind: 'tale', show: 'old.race' } },
         { say: 'What does this story teach? Keep trying. Nobody in it says those words, and you can work it out from what Tortoise did.', show: { kind: 'tale', show: 'old.race' } },
@@ -6635,7 +6635,7 @@ function WRITINGK_MODULES() { return [
   },
   {
     id: 'tales-long-told',
-    order: 5,
+    order: 8,
     title: 'Stories Told for a Long Time',
     tagline: 'Fables, fairy tales, folktales and nursery rhymes',
     requires: ['what-the-story-teaches'],
@@ -6647,7 +6647,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['Some stories are older than your grandma, and older than her grandma, too. People told them out loud, over and over, until somebody wrote them down.', 'You can hear which kind it is. A fable has a lesson at the end, and most have animals in them. A fairy tale has magic. In a folktale, the same thing often comes back again and again, which makes it easy to remember and tell. A nursery rhyme is a short poem that children know.', 'A tale can be two kinds at once. The Little Red Hen is a folktale, and it teaches a lesson, too, like a fable.'],
       keyIdea: 'A fable has a lesson. A fairy tale has magic. People told a folktale out loud long ago. A nursery rhyme is a short poem that rhymes.',
       example: { kind: 'tale', show: 'old.race+old.coach+old.clock', caption: 'The tortoise race is a fable, the pumpkin coach is from a fairy tale, and the mouse on the clock is from a nursery rhyme.', another: ['Old stories change a little each time someone tells them, so your grandma\'s may not be the same as mine. Both are fine.', 'Listen for magic. A pumpkin that turns into a coach means you are in a fairy tale.', 'Try telling The Little Red Hen. You will know what comes next, because everyone says, Not I!'] },
-      pictures: [{ serial: 'P447', step: 16, alt: 'A boy of about five with curly black hair and brown skin in a red sweater, sitting on the floor by his grandma\'s chair and laughing, his grandma telling him a story with both hands up, a woman with short white hair and brown skin in a purple dress' }],
+      pictures: [{ serial: 'P430', step: 16, alt: 'A boy of about five with curly black hair and brown skin in a red sweater, sitting on the floor by his grandma\'s chair and laughing, his grandma telling him a story with both hands up, a woman with short white hair and brown skin in a purple dress' }],
       script: [
         { say: 'Some stories are very, very old. Grandmas told them to children, and those children grew up and told them, too.', show: { kind: 'icon', name: 'grandma' } },
         { say: 'Fast Hare took a nap, and slow Tortoise won the race. It teaches us to keep trying. Which kind is this? A fable, because it has a lesson at the end.', show: { kind: 'tale', show: 'old.race' } },
@@ -6673,7 +6673,7 @@ function WRITINGK_MODULES() { return [
   },
   {
     id: 'who-says-it',
-    order: 6,
+    order: 10,
     title: 'Who Is Talking?',
     tagline: 'Plays, and who tells a story',
     requires: ['who-and-where-k'],
@@ -6685,7 +6685,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['In a play, actors pretend to be the characters, and the characters do the talking. Nobody tells you what happened. You watch, and you listen for who is speaking.', 'A story has a teller. When Bear tells it, he says I and my. I lost my hat. When a storyteller outside the story tells it, she says his name. Bear lost his hat.', 'The author is the person who writes the words, and the illustrator makes the pictures. The author gets to pick who will tell the story, and it can even be a bear.'],
       keyIdea: 'In a play, the characters talk. In a story, somebody tells it. A character says I, and a storyteller outside the story says a name, and he or she.',
       example: { kind: 'tale', show: 'who.bear+teller', caption: 'Bear says, I lost my hat. A storyteller says, Bear lost his hat.', another: ['Listen for the little word I. It tells you who is talking.', 'Try it both ways. Say, I ate a pear. Then say it with your own name, and you sound like a storyteller.', 'In a play, a new voice means a new character is talking.'] },
-      pictures: [{ serial: 'P448', step: 13, alt: 'A girl of about five with long red hair and fair skin with freckles in a green dress, holding up a sock puppet and making it talk to a sock puppet on her dad\'s hand, her dad a man with a short red beard and fair skin in a brown sweater, both of them behind a table' }],
+      pictures: [{ serial: 'P432', step: 13, alt: 'A girl of about five with long red hair and fair skin with freckles in a green dress, holding up a sock puppet and making it talk to a sock puppet on her dad\'s hand, her dad a man with a short red beard and fair skin in a brown sweater, both of them behind a table' }],
       script: [
         { say: 'Here is a play. Pig comes out. Where is my hat? Hen comes out. It is on your head!', show: { kind: 'tale', show: 'stage.pig.hen' }, voices: [['Where is my hat?', 'high'], ['It is on your head!', 'low']] },
         { say: 'Two actors are on a stage. In a play, the actors do the talking. Who said, It is on your head? Hen did!', show: { kind: 'tale', show: 'stage.pig.hen' } },
@@ -6721,7 +6721,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['There are two big reasons to open a book. One is to enjoy a story. The other is to find something out. If you know your reason, you know which book to pick and what to listen for.', 'Good listeners ask questions the whole way. Before, they look at the cover and the title and ask what the book could be about. In the middle, they ask what will happen now. After, they ask if they were right, and what they still want to know.', 'A guess is not a test. The page may say your guess was right. It may say something else, and then you change your guess. And sometimes the page has not told you yet, so you read on.'],
       keyIdea: 'Know why you picked the book, ask before, during and after, and check your guess against the page.',
       example: { kind: 'tale', show: 'book.frog.snow', caption: 'Why is Frog in the snow? The cover makes you ask, and the book will tell.', another: ['Cover the title with your hand. What would you call this book? Now look at its real name.', 'A question can start with who, what, where, when, why or how. Pick one and ask it about the page.', 'If your guess was not right, say what the page told you. That is how readers get better at guessing.'] },
-      pictures: [{ serial: 'P450', step: 13, alt: 'A boy of about five with wavy light brown hair and light skin in a teal sweater, sitting at a low table with his grandma, holding a closed picture book up in both hands and looking at its cover with wide eyes, his grandma a woman with short white hair and light skin in a purple blouse, one hand on her chin as if she is thinking' }],
+      pictures: [{ serial: 'P425', step: 13, alt: 'A boy of about five with wavy light brown hair and light skin in a teal sweater, sitting at a low table with his grandma, holding a closed picture book up in both hands and looking at its cover with wide eyes, his grandma a woman with short white hair and light skin in a purple blouse, one hand on her chin as if she is thinking' }],
       script: [
         { say: 'Why do we open a book? Sometimes we want to enjoy a story, just for fun. And sometimes we want to find something out.', show: { kind: 'icon', name: 'book' } },
         { say: 'Duck wants to know how a drum is made. Why will Duck open a book? To find something out. Cow wants to giggle at a goat in rain boots. Why will she open one? To enjoy a story!', show: { kind: 'tale', show: 'who.duck+who.cow' } },
@@ -6756,7 +6756,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['Put two stories side by side. Some things match, and some do not. They can happen in the same place, have the same kind of trouble, or be about someone who is brave in both.', 'A thing can be in both stories, in only one of them, or in no story at all. Check each story by itself, one at a time, before you say.', 'A story can be like your own day even when the things are not the same. Turtle dropped a pie, and you dropped your ice cream. It can also be like what people do in a real town. The ants moved an apple together, and movers carry a couch together.'],
       keyIdea: 'Hold two stories side by side and say what is the same in both and what is only in one. Then look for your own day in them.',
       example: { kind: 'tale', show: 'ant.fix+pig.fix', caption: 'The ants fixed it together. Pig fixed it with bricks. What is the same? Nobody gave up!', another: ['Draw two circles that cross. What is in both stories goes in the middle.', 'Ask, has that ever happened to me? Then say what was the same and what was not.', 'Two stories by two people, far apart, can be alike. That is fun to find.'] },
-      pictures: [{ serial: 'P451', step: 13, alt: 'A girl of about six with long straight black hair and tan skin in an orange dress, sitting on a blanket on the grass between two open picture books, one hand on each, her uncle kneeling across from her, a man with short black hair, a short beard and tan skin in a blue shirt, pointing at one of the books' }],
+      pictures: [{ serial: 'P428', step: 13, alt: 'A girl of about six with long straight black hair and tan skin in an orange dress, sitting on a blanket on the grass between two open picture books, one hand on each, her uncle kneeling across from her, a man with short black hair, a short beard and tan skin in a blue shirt, pointing at one of the books' }],
       script: [
         { say: 'Here are two stories. Story one. Goat was at the pond, and the bridge was broken. Story two. Turtle was at the pond, and the pie fell in the mud.', show: { kind: 'tale', show: 'goat.trouble+turtle.trouble' } },
         { say: 'What is the same in both? Goat was at the pond, and Turtle was there too, so the answer is, they were at the pond. What is in both stories? This pond by day, with its two lily pads.', show: { kind: 'tale', show: 'place.pond.day' } },
@@ -6792,7 +6792,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['When a story is over, you can answer it. Say what you think. I liked the drum. That is not the same as telling what is in the book, like, it has a duck in it.', 'Then say why, and take your reason from the story. I liked the drum, because they all danced to it. A friend may like the comb. You can like two different parts, and both be right.', 'You can answer with a drawing, or with words a grown-up writes down for you. Use a new word from the book, too. A wall that stays up is sturdy. A pie that sat in water is soggy.'],
       keyIdea: 'Say what you liked, and say because. Take your reason from the story, and try out a new word.',
       example: { kind: 'tale', show: 'duck.fix', caption: 'I liked the drum, because they all danced to it.', another: ['You can say what you did not like, too. Say why, just the same.', 'Draw the part you liked best. Then tell a grown-up about it, and ask them to write your words under it.', 'Use a new word three times today. Then it belongs to you.'] },
-      pictures: [{ serial: 'P452', step: 13, alt: 'A girl of about five with curly dark brown hair in two puffs and medium brown skin in a red and white striped shirt, sitting at a small table and holding up her crayon drawing of a big yellow boat, her teacher beside her with a pencil and a sheet of paper, a woman with straight gray hair to her chin and light skin in a green cardigan' }],
+      pictures: [{ serial: 'P442', step: 13, alt: 'A girl of about five with curly dark brown hair in two puffs and medium brown skin in a red and white striped shirt, sitting at a small table and holding up her crayon drawing of a big yellow boat, her teacher beside her with a pencil and a sheet of paper, a woman with straight gray hair to her chin and light skin in a green cardigan' }],
       script: [
         { say: 'When a story is over, you can say what you think of it. I liked the drum! That tells what someone thinks. But if you say, it happens at the barn at night, that only tells about the book.', show: { kind: 'tale', show: 'duck.fix' } },
         { say: 'Which one tells what someone thinks? The best part is the drum, or, Duck played a drum? The best part is the drum! The other one tells what happened.', show: { kind: 'tale', show: 'duck.fix' } },
@@ -6828,7 +6828,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['You have lots of stories in you. A true story about you tells something that really happened, and it happened to you. It can be a little thing, like a wiggly tooth or a big puddle.', 'Before you tell it, make a plan. Draw three boxes. The beginning goes in the first box, the middle goes in the next one, and the end goes in the last one. The drawings can be quick, since they only help you remember.', 'Then point to each box and say its words. When you get to the end, say how you felt. I had a gap when I smiled tells what happened, and I felt so proud tells how you felt.'],
       keyIdea: 'Pick something that happened to you. Draw the beginning, the middle and the end in three boxes, and then tell it and say how you felt.',
       example: { kind: 'draft', show: 'teddy.1+teddy.2+teddy.3', caption: 'My teddy bear was gone. I looked under the bed. My teddy bear was in the tub! I was so glad.', another: ['No idea yet? Think of a time you were surprised, or a time you laughed.', 'Did you tell it in the wrong order? That is easy to fix. Point to the first box and start again.', 'One small thing makes a better story than a whole day.'] },
-      pictures: [{ serial: 'P454', step: 16, alt: 'A girl of about five with a high curly black ponytail and brown skin in an orange shirt, kneeling at a low table and drawing in the first of three big boxes on a long sheet of paper, her mom kneeling beside her, a woman with short curly black hair and brown skin in a blue shirt' }],
+      pictures: [{ serial: 'P436', step: 16, alt: 'A girl of about five with a high curly black ponytail and brown skin in an orange shirt, kneeling at a low table and drawing in the first of three big boxes on a long sheet of paper, her mom kneeling beside her, a woman with short curly black hair and brown skin in a blue shirt' }],
       script: [
         { say: 'Fenna wants to tell a true story about herself. What could it be about? Her tooth was wiggly, and that really happened to her, so it is a good idea.', show: { kind: 'draft', show: 'tooth.1' } },
         { say: 'Fenna has another idea. I rode a dragon to the moon! Which idea is made up? This one is, because it could not really happen, so it does not fit a true story.', show: { kind: 'icon', name: 'moon' } },
@@ -6866,7 +6866,7 @@ function WRITINGK_MODULES() { return [
       paragraphs: ['A story is not finished when you tell it the first time. Tell it to a friend, and see what your friend asks, because the question shows you what is missing.', 'Where wants a place, when wants a time, and who wants a person. Add a word, or a part of a drawing, that answers the question your friend asked, and your story tells more. Saying the same thing again makes it longer, and it does not tell anything new.', 'When a friend shares a story, listen to all of it. Then say what you liked in it, or ask a question about it.'],
       keyIdea: 'Listen to what a friend asks about your story. Then add a word or a part of a drawing that answers.',
       example: { kind: 'draft', show: 'snail+snail.bed', caption: 'I saw a snail. Where was it? I saw a snail on my bed!', another: ['Try the question words, one at a time. Where? When? Who?', 'You do not have to answer them all. One good part can be enough.', 'If you cannot remember, you can say so. That is a true answer, too.'] },
-      pictures: [{ serial: 'P455', step: 12, alt: 'A boy of about five with straight light brown hair to his ears and fair skin in a green striped shirt, holding up his crayon drawing of a puppy beside a pond, a girl of about five with two long black braids and tan skin in a yellow dress sitting across from him on a rug and leaning in to look, their teacher sitting beside them, a man with short gray hair and dark brown skin in a white shirt' }],
+      pictures: [{ serial: 'P440', step: 12, alt: 'A boy of about five with straight light brown hair to his ears and fair skin in a green striped shirt, holding up his crayon drawing of a puppy beside a pond, a girl of about five with two long black braids and tan skin in a yellow dress sitting across from him on a rug and leaning in to look, their teacher sitting beside them, a man with short gray hair and dark brown skin in a white shirt' }],
       script: [
         { say: 'Tobin tells his friend Fenna a story. I saw a puppy. That is all he says, and his drawing shows a puppy and nothing else.', show: { kind: 'draft', show: 'puppy' } },
         { say: 'Fenna listens, and then she asks, Where was it? She wants to see the puppy in her mind, and her question tells Tobin what to add.', show: { kind: 'draft', show: 'puppy' } },
@@ -6908,7 +6908,7 @@ function WRITINGK_MODULES() { return [
       ],
       keyIdea: 'Give steps in order when the order matters. Tell all about a thing, in any order, when it does not.',
       example: { kind: 'howto', show: 'page.steps+page.about', caption: 'One page gives steps in order. The other tells all about a thing.' },
-      pictures: [{ serial: 'P458', alt: 'A girl with curly black hair and dark brown skin in a green raincoat rubbing soap suds into the fur of a big yellow dog standing in a round tub on the grass', step: 2 }],
+      pictures: [{ serial: 'P441', alt: 'A girl with curly black hair and dark brown skin in a green raincoat rubbing soap suds into the fur of a big yellow dog standing in a round tub on the grass', step: 2 }],
       script: [
         { say: 'You can be the author of a true page. One kind of page gives steps, so a friend can do something. Another kind tells all about a thing.', show: { kind: 'howto', show: 'page.steps+page.about' } },
         { say: 'Listen to this one. It is called How to Wash a Dog. Wet the dog all over, and rub in the soap. Rinse off the soap, and then dry the dog with a towel.', show: { kind: 'howto', show: 'dog.1+dog.2+dog.3+dog.4' } },
@@ -6949,7 +6949,7 @@ function WRITINGK_MODULES() { return [
       ],
       keyIdea: 'Ask, look, note, show. Look in more than one place, and show your answer in the way that fits it.',
       example: { kind: 'howto', show: 'plan.ask+plan.look+plan.note+plan.show', caption: 'The plan has four parts. Ask, look, make a note, and show.' },
-      pictures: [{ serial: 'P460', alt: 'A boy with straight black hair and light tan skin in a red vest kneeling on a wooden dock beside his grandma, both looking down at a brown duck on the water, a closed book beside them', step: 0 }],
+      pictures: [{ serial: 'P443', alt: 'A boy with straight black hair and light tan skin in a red vest kneeling on a wooden dock beside his grandma, both looking down at a brown duck on the water, a closed book beside them', step: 0 }],
       script: [
         { say: 'There is so much to find out, and you can do it with a plan. The plan has four parts, and they are ask, look, make a note, and show.', show: { kind: 'howto', show: 'plan.ask+plan.look+plan.note+plan.show' } },
         { say: 'Say you want to learn about owls. What comes first in the plan? Ask a question, because you need to know what you are looking for.', show: { kind: 'howto', show: 'plan.ask' } },
@@ -67853,7 +67853,8 @@ function quaFix(rng) { const k = pick(rng, QUA_WHO); const [x] = quaOther(rng, k
 const QUA_PART_WORD = { trouble: 'The trouble', try: 'A try', fix: 'The fix' }; const QUA_PART_WHY = { trouble: 'is the thing that went wrong first.', try: 'is something that did not work.', fix: 'comes at the end, when it all works.' };
 function quaWhich(rng) { const k = pick(rng, QUA_WHO); const part = pick(rng, QUA_PARTS); const f = { trouble: 'bad', try: 'tried', fix: 'fixed' }[part];
   return quaAsk(rng, { k, story: quaBegun(k), prompt: 'Which part does this show?', show: `${k}.${part}`, answer: QUA_PART_WORD[part], explain: `${quaLine(k, f)} ${{ trouble: 'That went wrong, so it is the trouble.', try: 'It did not work, so it was a try.', fix: 'It worked, so it is the fix.' }[part]}`, wrong: QUA_PARTS.filter((p) => p !== part).map((p) => [QUA_PART_WORD[p], QUA_PART_WORD[p], QUA_PART_WHY[p]]) }); }
-function quaOrder(rng) { const k = pick(rng, QUA_WHO); return { ...stepsQuestion(rng, { story: quaWhole(k), prompt: 'Tap the trouble, then the try, and then the fix.', steps: QUA_PARTS.map((p) => quaScene(k, p)), others: [], explain: `First ${quaPart(k, 'bad')}. Next ${quaPart(k, 'tried')}. Last ${quaPart(k, 'fixed')}.` }), aboutWords: [`tale ${k}`] }; }
+function quaOrder(rng) { const k = pick(rng, QUA_WHO); return { ...stepsQuestion(rng, { story: quaWhole(k), prompt: 'Tap the trouble, then the try, and then the fix.', steps: QUA_PARTS.map((p) => quaScene(k, p)), others: [quaScene(quaOther(rng, k)[0], pick(rng, QUA_PARTS))],
+  explain: `The trouble shows ${QUA_TALES[k].seen[0]}. The try shows ${QUA_TALES[k].seen[1]}. The fix shows ${QUA_TALES[k].seen[2]}. One picture is from another story.` }), aboutWords: [`tale ${k}`] }; }
 // Which short telling keeps the story the same? One keeps the trouble and the fix. The wrong ones are dealt three ways, so neither the
 // trouble nor the fix said twice among the choices tells the answer.
 function quaRetell(rng) { const k = pick(rng, QUA_WHO); const [x] = quaOther(rng, k, 1, (y) => y !== 'octopus'); const tell = (a, b) => `${quaCap(quaSay(QUA_TALES[a].bad, k))}, so ${quaSay(QUA_TALES[b].did, k)}`;

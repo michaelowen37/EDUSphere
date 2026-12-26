@@ -18811,6 +18811,24 @@ function getCourse(courseId) { return COURSES.find((c) => c.id === courseId) || 
 function courseNeedsTouch(courseId) {
     return MODULES.some((m) => m.courseId === courseId && m.needsTouch === true);
 }
+const BODY_SAFETY_LAW = {
+    code: 'Texas Education Code 28.004(q-6)',
+    letter: 'Texas Education Agency, "Updated Guidance on Parental Opt-in Requirement", tea.texas.gov/taa-letters/updated-guidance-parental-opt-requirement',
+    checked: '2026-12-25',
+    one: "This lesson teaches body safety. Texas public schools may need a parent's written consent first, so ask your district before you assign it.",
+    many: "These lessons teach body safety. Texas public schools may need a parent's written consent first, so ask your district before you assign them.",
+};
+function bodySafetyNote(courseId, modules = MODULES) {
+    const titles = modules.filter((m) => m.courseId === courseId && m.bodySafety === true).map((m) => titleCase(m.title));
+    if (!titles.length)
+        return null;
+    const many = titles.length > 1;
+    return {
+        lessons: `${many ? 'Lessons' : 'Lesson'}: ${titles.join('; ')}.`,
+        words: many ? BODY_SAFETY_LAW.many : BODY_SAFETY_LAW.one,
+        onAdd: `${titleCase(getCourse(courseId).title)} is assigned when you add this student.`,
+    };
+}
 function isPreReader(courseId) {
     const c = getCourse(courseId);
     return !!(c && c.readAloud);
@@ -19035,17 +19053,17 @@ const GAMES = [
     { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K' },
     { id: 'turn-speech-k', kind: 'turn', title: 'Whose Turn Next', turn: 'friends', young: true, minGrade: 'K' },
     { id: 'spot-arts-k', kind: 'spot', title: 'Spot It', spot: 'scenes', young: true, minGrade: 'K' },
-    { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },
     { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true },
     { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
     { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
     { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color' },
+    { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },
     { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },
     { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
     { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
+    { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },
     { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
     { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1' },
-    { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },
     { id: 'jigsaw-9', kind: 'jigsaw', title: 'Big Puzzle', side: 3, minGrade: '1' },
     { id: 'pairs-many', kind: 'pairs', title: 'Many Pairs', pairs: 6, minGrade: '1' },
     { id: 'path-even', kind: 'path', title: 'Step on the even numbers', rule: 'even-odd', minGrade: '3' },
@@ -21569,7 +21587,7 @@ function coursesToUnlock(events) {
         const c = getCourse(id);
         if (!c || !c.modules.every((m) => done.includes(m.id)))
             continue;
-        const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id)).sort(byGradeOrder);
+        const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent).sort(byGradeOrder);
         if (later.length && !out.includes(later[0].id))
             out.push(later[0].id);
     }
@@ -22870,21 +22888,21 @@ function STORIESK_MODULES() {
                     { say: 'In the middle is a drawing. The author could tell you that a duck is round, with a flat bill, but a drawing shows you how it looks right away.', show: { kind: 'page', show: 'duck.drawing' } },
                     { say: 'And this is a label. A label names one part, and it has a line. Put your finger on this one, and follow its line down to the duck\'s feet.', show: { kind: 'page', show: 'duck.feet' } },
                     { say: 'Now the ring is around the other label. Which part does that label name? Follow its line, and it goes to the bill! You read a word, and you did it with a line.', show: { kind: 'page', show: 'duck.bill' } },
-                    { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw+monkey.hand' } },
+                    { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw' } },
                     { say: 'A page about tomato plants can have labels for the fruit and the roots. This sunflower has one for its flower and one for a leaf.', show: { kind: 'page', show: 'tomato+sunflower' } },
-                    { say: 'Say the author wants to tell you the name of one part of an elephant. Which part of the page does that? The label!', show: { kind: 'page', show: 'elephant.label' } },
+                    { say: 'Say the author wants to tell you the name of one part of an elephant. Which part of the page does that job? The label!', show: { kind: 'page', show: 'elephant.label' } },
                     { say: 'Listen to this page. An elephant picks up a branch with its trunk. A crab holds its food with two claws, and a frog catches a bug with its sticky tongue.', show: { kind: 'bio', show: 'ring.elephant.trunk+ring.crab.claw+ring.frog.tongue' } },
                     { say: 'What is this page mostly about? It is not elephants, because the elephant is in only one sentence. All three sentences tell how animals grab, so that is what it is about.', show: { kind: 'bio', show: 'one.elephant' } },
                     { say: 'Here is another page. A rabbit hops on its strong back legs. It has long ears that stand up, and it eats grass. This one is mostly about rabbits, since every sentence tells about a rabbit.', show: { kind: 'bio', show: 'one.rabbit' } },
-                    { say: 'Some pages are about one animal, like owls, ducks, frogs, crabs, bears, hens or sheep. Others tell how animals move, how animals hear, or what animals eat.', show: { kind: 'page', show: 'owl+frog+crab' } },
+                    { say: 'Some pages are about one animal, like owls, ducks, frogs, crabs, bears, hens or sheep. Others tell how animals move, how animals hear, or what animals eat.', show: { kind: 'page', show: 'owl+frog' } },
                     { say: 'You could find a page about where animals are safe, how farm animals help us, or what plant parts do. That last one could start with a root, because a root drinks up water.', show: { kind: 'page', show: 'title.plant' } },
-                    { say: 'A page has one big idea and some small parts. Animals move in many ways. A fish swims with its tail, and a crab walks sideways on its legs. Which one tells about the whole page? Animals move in many ways! Which one is just a small part? The one about the fish, and so is the one about the crab.', show: { kind: 'bio', show: 'ring.fish.tail+ring.crab.legs' } },
+                    { say: 'A page has one big idea and some small parts. Animals move in many ways. A fish swims with its tail, and a crab walks sideways on its legs. Which one tells about the whole page? Animals move in many ways! Which one is just a small part? The fish is, and so is the crab, because each of those tells only one thing.', show: { kind: 'bio', show: 'ring.fish.tail+ring.crab.legs' } },
                     { say: 'This title says, How Animals Hear. A frog hears with a flat circle behind its eye, and a frog jumps far, too. Which one belongs on this page? The one about hearing, because the title asks for that.', show: { kind: 'page', show: 'title.hear' } },
                     { say: 'The next title says, An Owl\'s Feet. Which picture goes on this page? The one with a ring around the owl\'s feet, and not the one with a ring around its wing.', show: { kind: 'bio', show: 'ring.owl.feet+ring.owl.wing' } },
                     { say: 'Your turn, with a grown-up. Find a book about something real, and read a title together. Guess what the page will tell you. Then listen, and see if you were right!', show: { kind: 'page', show: 'rabbit.title' } },
                 ],
             },
-            sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5G (evaluate details to determine what is most important with adult assistance), K.8D.i (the central idea and supporting evidence with adult assistance), K.8D.ii (titles and simple graphics to gain information) and K.9C in part (discuss with adult assistance the author\'s use of print and graphic features to achieve specific purposes; this lesson teaches what a title, a drawing and a label are each for, and leaves out the discussing, which its turn gives to a child and a grown-up), and with Common Core RI.K.1 in part (with prompting and support, ask and answer questions about key details in a text; this lesson teaches answering them, and leaves out the child asking), RI.K.2 in part (with prompting and support, identify the main topic and retell key details of a text; this lesson teaches finding the main topic, and leaves out the retelling) and RI.K.7 in part (with prompting and support, describe the relationship between illustrations and the text in which they appear; this lesson teaches which part a drawing\'s label names and which drawing fits a title, and leaves out the child describing it).'],
+            sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5G (evaluate details to determine what is most important with adult assistance), K.8D.i (the central idea and supporting evidence with adult assistance), K.8D.ii (titles and simple graphics to gain information) and K.9C in part (discuss with adult assistance the author\'s use of print and graphic features to achieve specific purposes; this lesson teaches what a title, a drawing and a label are each for, and leaves out the discussing, which its turn gives to a child and a grown-up), and with Common Core RI.K.1 in part (with prompting and support, ask and answer questions about key details in a text; this lesson teaches answering them, and leaves out the child asking), RI.K.2 in part (with prompting and support, identify the main topic and retell key details of a text; this lesson teaches finding the main topic, and leaves out the retelling) and RI.K.7 in part (with prompting and support, describe the relationship between illustrations and the text in which they appear (e.g., what person, place, thing, or idea in the text an illustration depicts); this lesson teaches which part a drawing\'s label names and which drawing fits a title, and leaves out the child describing it).'],
             generators: ['qub-about', 'qub-belongs', 'qub-big', 'qub-title-pic', 'qub-label', 'qub-page-job'],
         },
         {
@@ -22915,8 +22933,8 @@ function STORIESK_MODULES() {
                     { say: 'Here is a sign with a job for you. Come and plant a tree with us! We meet on Saturday morning. A squirrel can make a home in it one day. What does the author want you to do? Plant a tree!', show: { kind: 'icon', name: 'tree' } },
                     { say: 'An author who asks you to plant a tree should tell you why. That is the reason. Which one is the author\'s reason? A squirrel can make a home in it one day!', show: { kind: 'icon', name: 'tree' } },
                     { say: 'We meet on Saturday is not the reason. It only tells when to come and plant the tree. A reason tells why.', show: { kind: 'icon', name: 'tree' } },
-                    { say: 'Some authors do not ask you to do a thing, and they want you to think something. Rain is the best weather, and you can splash in every puddle! What does the author want you to think? That rain is the best. You can still shut your umbrella and say, I like the sun!', show: { kind: 'icon', name: 'umbrella' } },
-                    { say: 'Now a tricky one. Please come back, little hat! called Zuzu the duck. But the wind blew it over the pond.', show: { kind: 'bio', show: 'one.duck' } },
+                    { say: 'Some authors want you to think something. Rain is the best weather, and you can splash in every puddle! What does the author want you to think? That rain is the best. You can still shut your umbrella and say, I like the sun!', show: { kind: 'icon', name: 'umbrella' } },
+                    { say: 'Now a tricky one. Zuzu the duck called, Please come back, little hat! But the wind blew it over the pond.', show: { kind: 'bio', show: 'one.duck' } },
                     { say: 'Does the author ask you to do something? No! Zuzu the duck is asking, and she asks her hat. It is a story, even with a please in it.', show: { kind: 'bio', show: 'one.duck' } },
                     { say: 'Who would write this? Please put a bench by the slide. Think about who wants it. It could be a grandpa who wants to sit down!', show: { kind: 'icon', name: 'grandpa' } },
                     { say: 'Your turn, with a grown-up. Find a sign or a note on your street or at home, and ask why somebody picked up a pencil to write it. If it asks you to do something, look for the reason.', show: { kind: 'icon', name: 'pencil' } },
@@ -22943,7 +22961,7 @@ function STORIESK_MODULES() {
                 pictures: [{ serial: 'P435', alt: 'A boy with a wide smile, brown skin and short black twists in an orange shirt and a girl with straight light brown hair in a purple shirt sitting side by side on a couch, a paper book open on his lap and a tablet showing a frog on hers', step: 0 }],
                 script: [
                     { say: 'Some books are made of paper. Some books are on a tablet, and those can talk, move and make sounds. Let\'s see what each kind can do.', show: { kind: 'page', show: 'kind.paper+kind.tablet' } },
-                    { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the play mark, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
+                    { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the little speaker, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
                     { say: 'Look at the picture. The words say, This dog is five years old. The sound goes, Woof, woof! Each part tells you something different.', show: { kind: 'icon', name: 'dog~drenched' } },
                     { say: 'Which part told you that the dog is wet? The picture! The words did not say it. And which part told you that the dog is barking? The sound.', show: { kind: 'icon', name: 'dog~drenched' } },
                     { say: 'Which part told you that the dog is five? The words, because nobody can see how old a dog is.', show: { kind: 'icon', name: 'dog~drenched' } },
@@ -22960,7 +22978,7 @@ function STORIESK_MODULES() {
                     { say: 'Your turn, with a grown-up. Open a book, and look at one picture before you hear the words. Say what the picture told you. Then listen, and say what the words told you, too.', show: { kind: 'icon', name: 'book~cover' } },
                 ],
             },
-            sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5H (synthesize information to create new understanding with adult assistance) and K.8F (recognize characteristics of multimodal and digital texts), and with Common Core RI.K.3 in part (with prompting and support, describe the connection between two individuals, events, ideas, or pieces of information in a text; this lesson connects two pieces of information, and leaves out the connection between two people or two events) and RI.K.9 (with prompting and support, identify basic similarities in and differences between two texts on the same topic).'],
+            sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5H (synthesize information to create new understanding with adult assistance) and K.8F (recognize characteristics of multimodal and digital texts), and with Common Core RI.K.3 in part (with prompting and support, describe the connection between two individuals, events, ideas, or pieces of information in a text; this lesson connects two pieces of information, and leaves out the connection between two people or two events) and RI.K.9 (with prompting and support, identify basic similarities in and differences between two texts on the same topic (e.g., in illustrations, descriptions, or procedures)).'],
             generators: ['qub-told', 'qub-both', 'qub-tablet', 'qub-two-books', 'qub-which-book'],
         },
         {
@@ -22986,11 +23004,11 @@ function STORIESK_MODULES() {
                     { say: 'A strong beat is a part that your voice says a little louder. The mouse ran up the clock. Which word gets a strong beat? Mouse does, and so do up and clock. Little words like the and a hurry by, and you do not tap on them.', show: { kind: 'verse', show: 'row.hick2' } },
                     { say: 'How many strong beats are in this line? A duck in the rain. Two dots light up, one for duck and one for rain.', show: { kind: 'verse', show: 'row.duck1' } },
                     { say: 'This line comes from an old rhyme about two children and a bucket. Jack and Jill went up the hill. Tap it, and you get four strong beats, one more than the mouse had when he ran up the clock!', show: { kind: 'verse', show: 'row.jack1' } },
-                    { say: 'Here comes a surprise. One, two, buckle my shoe. That line has only five words, and Jack and Jill\'s line had seven. Jack and Jill went up the hill. The dots show four taps for both!', show: { kind: 'verse', show: 'row.one1+row.jack1' } },
+                    { say: 'Here comes a surprise. One, two, buckle my shoe. That line has only five words, and this next one has seven. Jack and Jill went up the hill. The dots show four taps for both!', show: { kind: 'verse', show: 'row.one1+row.jack1' } },
                     { say: 'So we do not count the words. We count the strong beats, and in a poem they come back again and again, like the taps on a drum.', show: { kind: 'verse', show: 'drum' } },
                     { say: 'A poem starts, a duck in the rain. Which line comes next? Is watching a train. That line has two strong beats, the same as the first one, and train rhymes with rain. It fits both ways, and the dots line up.', show: { kind: 'verse', show: 'row.duck1+row.duck2' } },
                     { say: 'What if the duck is watching a bus? A duck in the rain is watching a bus. The dots still line up, but bus and rain do not rhyme.', show: { kind: 'verse', show: 'row.duck1+row.duckmiss' } },
-                    { say: 'Now somebody squeezes in more words. A duck in the rain is watching the people and puppies and boxes and bikes on a train. Does the second line keep the beat? No! It rhymes, but look at all those dots, six of them under only two!', show: { kind: 'verse', show: 'row.duck1+row.ducklong' } },
+                    { say: 'Now somebody squeezes in more words. A duck in the rain is watching the people and puppies and boxes and bikes on a train. Does the second line keep the beat? No! It rhymes, but look, there are six dots under only two!', show: { kind: 'verse', show: 'row.duck1+row.ducklong' } },
                     { say: 'Try another one, all about snow. The snow on the hill is quiet and still. Does the second line keep the beat? Yes! You can see two dots in the first row, and two more dots right under them.', show: { kind: 'verse', show: 'row.snow1+row.snow2' } },
                     { say: 'You can say the same thing two ways. A crab with a plate is hungry and late. The crab missed lunch, so he brought his own dish. Which one sounds like a poem? The first one, because it rhymes and you can tap the drum to it.', show: { kind: 'verse', show: 'drum' } },
                     { say: 'Which one sounds like somebody just telling you? The one about lunch and a dish. Nothing in it rhymes, and the drum has no even beat to play. Some poems do not rhyme at all, but every poem in this lesson does.', show: { kind: 'verse', show: 'drum' } },
@@ -23018,7 +23036,7 @@ function STORIESK_MODULES() {
                 script: [
                     { say: 'Close your eyes and listen. Once there was a low house with a red door beside a pond. Did you see it? Nobody showed you, so your mind drew it! Now open your eyes and look.', show: { kind: 'verse', show: 'house.low.red.pond' } },
                     { say: 'The author\'s words painted it. Low told you how high to make the house, red told you about the door, and pond put some water next to it.', show: { kind: 'verse', show: 'house.low.red.pond' } },
-                    { say: 'Here is a new one. Once there was a tall house with a red door beside a tree. Which picture fits the words? Both doors are red, and both houses have a tree, so it is the word tall that tells you. It is the second one, because you can see how high that roof goes!', show: { kind: 'verse', show: 'house.low.red.tree+house.tall.red.tree' } },
+                    { say: 'Here is a new one. Once there was a tall house with a red door beside a tree. Which picture fits the words? Both houses have a red door and a tree, so it is the word tall that tells you. It is the second one, the house with the high roof!', show: { kind: 'verse', show: 'house.low.red.tree+house.tall.red.tree' } },
                     { say: 'Now you see the picture first. Which words fit this picture? You could say, a creature with one eye, spots and two horns. You looked, and you found the words for it.', show: { kind: 'verse', show: 'beast.one.spots.horns' } },
                     { say: 'One word can do a lot. A steep hill with a tree on top. Now the author changes one word, and it is a round hill with a tree on top. The tree stayed, and the hill is not the same at all!', show: { kind: 'verse', show: 'hill.steep.tree.sun+hill.round.tree.sun' } },
                     { say: 'The way somebody moves can paint a picture too. The cat crept across the rug. It is low, slow and quiet, and tiptoed would paint nearly the same thing.', show: { kind: 'verse', show: 'cat.creep' } },
@@ -23030,7 +23048,7 @@ function STORIESK_MODULES() {
                     { say: 'Maybe a word is new to you. The king was famished, and you have never heard of famished. Hearing it again gives you the same strange word, so put the book down and ask what the word means. Somebody will say, very, very hungry!', show: { kind: 'icon', name: 'book' } },
                     { say: 'The words may tell you that a duck has a funny hat, and never tell you how it looks. Then look at the picture on the page. The one who drew it had to decide.', show: { kind: 'icon', name: 'hat' } },
                     { say: 'And some things are never said at all. She left her ice in the sun, and she came back sad. Think about what you know. Ice melts in the sun, so now you can see the puddle.', show: { kind: 'icon', name: 'sun' } },
-                    { say: 'Here is one more way to tell that your picture has gone wrong. It was a dark night, with the moon up high. The children played in the hot sunshine. Does the next part fit your picture? No, so stop, go back, and listen for what you missed.', show: { kind: 'icon', name: 'moon' } },
+                    { say: 'Sometimes your picture goes wrong, and here is how you can tell. It was a dark night, with the moon up high. The children played in the hot sunshine. Does the next part fit your picture? No, so stop, go back, and listen for what you missed.', show: { kind: 'icon', name: 'moon' } },
                     { say: 'Your turn, with a grown-up. Shut your eyes while your grown-up reads one page of a book to you. Say what you see. Then open your eyes, and look at the picture together.', show: { kind: 'icon', name: 'book' } },
                 ],
             },
@@ -23057,7 +23075,7 @@ function STORIESK_MODULES() {
                     { say: 'Pig gave a pear to Hen. What is this story about? Sharing. That word tells what it is about, and the lesson tells you what to do. Share what you have.', show: { kind: 'tale', show: 'who.pig+who.hen' } },
                     { say: 'A boy minds the sheep. He calls, Wolf! There is no wolf, and he does it again, just for fun. Then a wolf does come, and nobody believes him.', show: { kind: 'tale', show: 'old.wolf' } },
                     { say: 'The wolf went away, and the sheep all got home safe. What does this story teach? It is about telling the truth, and the lesson is this. Tell the truth.', show: { kind: 'tale', show: 'old.wolf' } },
-                    { say: 'Ant fell in the pond, and Dove dropped a leaf for her to ride on. Later, Ant helped Dove, too. It is about helping, and it teaches this. Help each other.', show: { kind: 'tale', show: 'old.dove' } },
+                    { say: 'Ant fell in the water, and Dove dropped a leaf for her to ride on. Later, Ant helped Dove, too. It is about helping, and it teaches this. Help each other.', show: { kind: 'tale', show: 'old.dove' } },
                     { say: 'Cow was scared of the big stage, and she went up anyway. It is about being brave. You can be scared and still try.', show: { kind: 'tale', show: 'who.cow' } },
                     { say: 'Bear sat down until the pie was done. It is about waiting, because good things take time. Duck bumped into a friend, and she said, I am sorry, and that story is about being sorry. Say you are sorry.', show: { kind: 'tale', show: 'who.bear+who.duck' } },
                     { say: 'Zebra stopped and turned to see both ways. It is about being careful, and it teaches this. Look before you go.', show: { kind: 'tale', show: 'who.zebra' } },
@@ -23087,8 +23105,8 @@ function STORIESK_MODULES() {
                     { say: 'Most fables have animals in them. Crow could not reach her drink, so she dropped in pebbles until the water came up. Dove helped Ant, and Ant helped Dove.', show: { kind: 'tale', show: 'old.crow+old.dove' } },
                     { say: 'Cinderella wanted to go to the dance, and a pumpkin turned into a coach. Which kind is this? A fairy tale, because it has magic in it.', show: { kind: 'tale', show: 'old.coach' } },
                     { say: 'Which part is the magic? The pumpkin turned into a coach. Going to a dance is not magic, because anyone can do that.', show: { kind: 'tale', show: 'old.coach' } },
-                    { say: 'Here are two more fairy tales. Jack planted a bean, and in one night it grew up to the clouds. And a frog turned into a prince!', show: { kind: 'tale', show: 'old.beans+old.prince' } },
-                    { say: 'Who will help me make the bread? asked the Little Red Hen. Not I, said Duck, and not I, said Cat, and not I, said Dog. So she baked it by herself.', show: { kind: 'tale', show: 'old.redhen' } },
+                    { say: 'Here are two more fairy tales. Jack got some beans, and in one night a beanstalk grew up to the clouds. And a frog turned into a prince!', show: { kind: 'tale', show: 'old.beans+old.prince' } },
+                    { say: 'The Little Red Hen asked, Who will help me make the bread? Not I, said Duck, and not I, said Cat, and not I, said Dog. So she baked it by herself.', show: { kind: 'tale', show: 'old.redhen' } },
                     { say: 'Here is the Little Red Hen again. Which kind is this? A folktale. Long ago, people told it out loud. The same thing comes back again and again, and that makes it easy to tell.', show: { kind: 'tale', show: 'old.redhen' } },
                     { say: 'Here are two more folktales. One by one, they all pulled on a big turnip. And one by one, the animals got in a lost mitten.', show: { kind: 'tale', show: 'old.turnip+old.mitten' } },
                     { say: 'A tale can be two kinds at once. The Little Red Hen is a folktale, and it teaches a lesson, too, like a fable.', show: { kind: 'tale', show: 'old.redhen' } },
@@ -23193,7 +23211,7 @@ function STORIESK_MODULES() {
                     { say: 'Now think of your own day. Turtle\'s pie fell in the mud, and a child says, I dropped my ice cream in the sand! Is that a day like Turtle\'s? Yes, since what happened is a lot alike, and only the food is not the same.', show: { kind: 'tale', show: 'turtle.trouble' } },
                     { say: 'The apple was too heavy for one ant. A child says, The box was too heavy, so we carried it together. Another says, I lost my mitten. Which child had a day like Ant\'s? The one with the box!', show: { kind: 'tale', show: 'ant.trouble' } },
                     { say: 'A story can be like a real town, too. The ants moved the apple together, and nobody had to do it all alone. Who does something like that in a town? Movers carry a big couch together.', show: { kind: 'tale', show: 'ant.fix' } },
-                    { say: 'Workers fill a hole in the road. Which story picture is like that? This one! Robin filled the hole in her nest with mud.', show: { kind: 'tale', show: 'robin.fix' } },
+                    { say: 'Workers fill a hole in the road. Which story picture is like this? This one! Robin filled the hole in her nest with mud.', show: { kind: 'tale', show: 'robin.fix' } },
                     { say: 'Now you try, with your grown-up. Think of two stories you know, or two books. Say one thing that is in both, and one thing that is only in one. Then say what is like your own day.', show: { kind: 'icon', name: 'book' } },
                 ],
             },
@@ -23236,10 +23254,10 @@ function WRITINGK_MODULES() {
                     { say: 'Toes, keys, socks, eyes, bees, trees, cats and cups all have an s that means more than one. Which word means more than one? Socks does, because one is a sock and two are socks.', show: { kind: 'jot', show: 'one.sock+pair.sock' } },
                     { say: 'Say box, and then say boxes. Which word gets a whole new beat? Box does, and so do bus, dish, dress, rose, glass, brush, fox, peach and nose.', show: { kind: 'jot', show: 'one.box+pair.box' } },
                     { say: 'Now clap cup, and then clap cups. Which word gets no new beat? Cup gets none, and neither do key, hat, sock, bed, book, tree, dog and spoon.', show: { kind: 'jot', show: 'one.cup+pair.cup' } },
-                    { say: 'Your turn, with a grown-up. You say who, like the baby, or the big red bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
+                    { say: 'Your turn, with a grown-up. You say who, like the baby, or the big yellow bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
                 ],
             },
-            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i in part (complete sentences; this lesson teaches them with sentences heard and with pictures, and leaves out editing the child\'s own draft), K.10D.ii in part (verbs; this lesson teaches them as what somebody does, and leaves out editing the child\'s own draft) and K.10D.iii in part (singular and plural nouns; this lesson teaches them by ear, and leaves out editing the child\'s own draft), and Common Core L.K.1.B in part (use frequently occurring nouns and verbs; this lesson has the child choose them, and leaves out hearing the child use them), L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/; this lesson has the child pick them by ear, and leaves out hearing the child say them) and L.K.1.F in part (produce and expand complete sentences in shared language activities; this lesson has the child finish and build sentences by tapping, and leaves out hearing the child make one).'],
+            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i in part (complete sentences; this lesson teaches them with sentences heard and with pictures, and leaves out editing the child\'s own draft), K.10D.ii in part (verbs; this lesson teaches them as what somebody does, and leaves out editing the child\'s own draft) and K.10D.iii in part (singular and plural nouns; this lesson teaches them by ear, and leaves out editing the child\'s own draft), and Common Core L.K.1.B in part (use frequently occurring nouns and verbs; this lesson has the child choose them, and leaves out hearing the child use them), L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/ (e.g., dog, dogs; wish, wishes); this lesson has the child pick them by ear, and leaves out hearing the child say them) and L.K.1.F in part (produce and expand complete sentences in shared language activities; this lesson has the child finish and build sentences by tapping, and leaves out hearing the child make one).'],
             generators: ['quc-who-missing', 'quc-who-finish', 'quc-who-picture', 'quc-who-build', 'quc-who-more', 'quc-who-beat'],
         },
         {
@@ -23270,14 +23288,14 @@ function WRITINGK_MODULES() {
                     { say: 'You can talk about them, too. A boat that belongs to Emmet is his, one that belongs to Tilda is hers, and one they share is theirs.', show: { kind: 'jot', show: 'kid.emmet+kid.tilda+kid.both' } },
                     { say: 'Give the ball to Emmet. Which is the short way to say it? Give it to him! For Tilda, you would say give it to her, and for both of them, give it to them.', show: { kind: 'jot', show: 'mid.ball' } },
                     { say: 'If Emmet has a hat, it is his hat. If Tilda has one, it is her hat, and a book they share is their book.', show: { kind: 'jot', show: 'mid.book' } },
-                    { say: 'Which word goes after a? Most words do, like a ball, a hat, a dog, a kite, a cup and a sock.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
-                    { say: 'Which word goes after an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
+                    { say: 'Which word goes after the word a? Most words do, like a ball, a hat, a dog, a kite, a cup and a sock.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
+                    { say: 'Which word goes after the word an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
                     { say: 'Some words tell what a thing is like. This ball is big and striped, and this other ball is tiny and spotted.', show: { kind: 'jot', show: 'is.ball.big.striped+is.ball.tiny.spotted' } },
                     { say: 'Look for a tiny wet hat. Which picture shows it? One hat is wet but big, and one is tiny but striped, so listen for both words and look for both.', show: { kind: 'jot', show: 'is.hat.big.wet+is.hat.tiny.striped+is.hat.tiny.wet' } },
                     { say: 'Your turn. Get a box and a toy, like this duck. Put it in the box, on the box and by the box, and tell a grown-up where it is each time. Then ask, whose toy is it?', show: { kind: 'jot', show: 'at.duck.in.box+at.duck.on.box+at.duck.by.box' } },
                 ],
             },
-            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches a, an and words for size and look, and leaves out the word the and editing the child\'s own draft), K.10D.v in part (prepositions; this lesson teaches on, in, under, by, to and from, and leaves out the others and editing the child\'s own draft) and K.10D.vi in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches the objective and possessive ones, and leaves out the subjective ones, which She, he and they teaches, and editing the child\'s own draft), Texas TEKS Social Studies (Adopted 2026) K.7C in part (describe individual ownership using the words mine and yours; this lesson teaches what each word means by who is talking, and leaves out hearing the child use them), and Common Core L.K.1.E in part (use the most frequently occurring prepositions; this lesson teaches to, from, in, on and by, and leaves out out, off, for, of and with, and hearing the child use them).'],
+            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches a, an and words for size and look, and leaves out the word the and editing the child\'s own draft), K.10D.v in part (prepositions; this lesson teaches on, in, under, by, to and from, and leaves out the others and editing the child\'s own draft) and K.10D.vi in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches the objective and possessive ones, and leaves out the subjective ones, which She, he and they teaches, and editing the child\'s own draft), Texas TEKS Social Studies (Adopted 2026) K.7C in part (describe individual ownership using the words mine and yours; this lesson teaches what each word means by who is talking, and leaves out hearing the child use them), and Common Core L.K.1.E in part (use the most frequently occurring prepositions (e.g., to, from, in, out, on, off, for, of, by, with); this lesson teaches to, from, in, on and by, and leaves out out, off, for, of and with, and hearing the child use them).'],
             generators: ['quc-little-where', 'quc-little-place', 'quc-little-whose', 'quc-little-short', 'quc-little-an', 'quc-little-both'],
         },
         {
@@ -23313,7 +23331,7 @@ function WRITINGK_MODULES() {
                     { say: 'Your turn, with a grown-up. Draw something you can do, and write about it, like I can run. Then check the start, the names, the end and the sounds, one at a time.', show: { kind: 'print', text: 'I can run.' } },
                 ],
             },
-            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.vii in part (capitalization of the first letter in a sentence and name; this lesson checks a sentence already written, and leaves out editing the child\'s own draft), K.10D.viii in part (punctuation marks at the end of declarative sentences; this lesson teaches looking for the period, and leaves out editing the child\'s own draft) and K.10D.ix in part (correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; this lesson teaches finding and fixing a three-letter word with a letter missing, and leaves out the high-frequency words and editing the child\'s own draft), and Common Core L.K.2.A in part (capitalize the first word in a sentence and the pronoun I; this lesson has the child find what to fix, and leaves out the writing), L.K.2.B in part (recognize and name end punctuation; this lesson teaches the period, and leaves out the other end marks), L.K.2.C in part (write a letter or letters for most consonant and short-vowel sounds; this lesson has the child pick the word with the right vowel, and leaves out the writing) and L.K.2.D in part (spell simple words phonetically, drawing on knowledge of sound-letter relationships; this lesson has the child choose the spelling, and leaves out the writing).'],
+            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.vii in part (capitalization of the first letter in a sentence and name; this lesson checks a sentence already written, and leaves out editing the child\'s own draft), K.10D.viii in part (punctuation marks at the end of declarative sentences; this lesson teaches looking for the period, and leaves out editing the child\'s own draft) and K.10D.ix in part (correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words; this lesson teaches finding and fixing a three-letter word with a letter missing, and leaves out the high-frequency words and editing the child\'s own draft), and Common Core L.K.2.A in part (capitalize the first word in a sentence and the pronoun I; this lesson has the child find what to fix, and leaves out the writing), L.K.2.B in part (recognize and name end punctuation; this lesson teaches the period, and leaves out the other end marks), L.K.2.C in part (write a letter or letters for most consonant and short-vowel sounds (phonemes); this lesson has the child pick the word with the right vowel, and leaves out the writing) and L.K.2.D in part (spell simple words phonetically, drawing on knowledge of sound-letter relationships; this lesson has the child choose the spelling, and leaves out the writing).'],
             generators: ['quc-check-what', 'quc-check-done', 'quc-check-big', 'quc-check-name', 'quc-check-word', 'quc-check-fix'],
         },
         {
@@ -23345,7 +23363,7 @@ function WRITINGK_MODULES() {
                     { say: 'Now you try, with your grown-up. Get a crayon, and draw the part of a story you liked. Then say, I liked it, because, and tell why. Ask your grown-up to write your words under your drawing.', show: { kind: 'icon', name: 'crayon' } },
                 ],
             },
-            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.6B in part (provide an oral, pictorial, or written response to a text; this lesson has the child choose a response, a reason and a drawing, and leaves out the child\'s own) and K.6F in part (respond using newly acquired vocabulary as appropriate; this lesson teaches six words from the tales and has the child choose the one that fits, and leaves out using one in an answer of their own), and Common Core W.K.1 in part (use a combination of drawing, dictating, and writing to compose opinion pieces in which they tell a reader the topic or the name of the book they are writing about and state an opinion or preference about the topic or book; this lesson teaches the opinion and its reason, and leaves out the piece itself, which the last line hands to a grown-up) and L.K.6 in part (use words and phrases acquired through conversations, reading and being read to, and responding to texts; this lesson has the child choose the word, and leaves out saying it).'],
+            sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.6B in part (provide an oral, pictorial, or written response to a text; this lesson has the child choose a response, a reason and a drawing, and leaves out the child\'s own) and K.6F in part (respond using newly acquired vocabulary as appropriate; this lesson teaches six words from the tales and has the child choose the one that fits, and leaves out using one in an answer of their own), and Common Core W.K.1 in part (use a combination of drawing, dictating, and writing to compose opinion pieces in which they tell a reader the topic or the name of the book they are writing about and state an opinion or preference about the topic or book (e.g., My favorite book is...); this lesson teaches the opinion and its reason, and leaves out the piece itself, which the last line hands to a grown-up) and L.K.6 in part (use words and phrases acquired through conversations, reading and being read to, and responding to texts; this lesson has the child choose the word, and leaves out saying it).'],
             generators: ['qua3-like-thinks', 'qua3-like-reason', 'qua3-like-word', 'qua3-like-draw', 'qua3-like-yesno'],
         },
         {
@@ -23369,7 +23387,7 @@ function WRITINGK_MODULES() {
                     { say: 'The middle is next. The tooth came out at lunch! One box is still empty, and that one is for the end.', show: { kind: 'draft', show: 'tooth.1+tooth.2+gap' } },
                     { say: 'Which drawing goes in the empty box? The gap in her smile, because that is how her story ended.', show: { kind: 'draft', show: 'tooth.3' } },
                     { say: 'The plan is done, so now she can tell it. She points to each box, one at a time, and says the words that go with it. My tooth was wiggly. The tooth came out at lunch. I had a gap when I smiled.', show: { kind: 'draft', show: 'tooth.1+tooth.2+tooth.3' } },
-                    { say: 'Now there is a gold ring around one of the boxes, to show you where to look. Look for the box with the ring. Which words go with that box? The tooth came out at lunch, because that is the middle box, and the gap in her smile has no ring.', show: { kind: 'draft', show: 'tooth.1+tooth.2.ring+tooth.3' } },
+                    { say: 'Now one of the boxes has a gold ring. Look for the box with the ring. Which words go with that box? The tooth came out at lunch, because that is the middle box, and the gap in her smile has no ring.', show: { kind: 'draft', show: 'tooth.1+tooth.2.ring+tooth.3' } },
                     { say: 'Which words tell what happened? I had a gap when I smiled. That is a fine end, and still it does not tell how Fenna felt about it.', show: { kind: 'draft', show: 'tooth.3' } },
                     { say: 'So she adds a feeling. I had a gap when I smiled, and I felt so proud! Which words tell how you felt? I felt so proud. Happy, glad, brave and surprised are feeling words, too.', show: { kind: 'draft', show: 'tooth.3' } },
                     { say: 'Uh oh, Tobin tells his story all mixed up, with the end first. At the end, my puppy came back with a stick. At the beginning, my puppy ran out the gate. In the middle, I called and called.', show: { kind: 'draft', show: 'gate.3+gate.1+gate.2' } },
@@ -23409,7 +23427,7 @@ function WRITINGK_MODULES() {
                     { say: 'Listen. My grandpa and I saw a goat by the pond. Which question does it not answer yet? It tells who, and it tells where. When was it? Nobody said!', show: { kind: 'draft', show: 'goat.pond' } },
                     { say: 'Now it is time to share, nice and slow, so that a friend can hear every word. Fenna holds up her drawing and says, My grandpa and I saw a crab. Tobin looks at her and listens.', show: { kind: 'draft', show: 'crab.grandpa' } },
                     { say: 'What could you say, to show you listened? Say, I like the part about the crab. Or ask a question. What did the crab do next? You can ask about her grandpa, too.', show: { kind: 'draft', show: 'crab.grandpa' } },
-                    { say: 'But Tobin says, I like the part about the chick. There was no chick in her story, so it does not sound like he listened. Can we have a snack after this? has nothing to do with her story, either.', show: { kind: 'draft', show: 'chick' } },
+                    { say: 'But Tobin says, I like the part about the chick. There was no chick in her story! Or he says, Can we have a snack after this? That has nothing to do with her story, either.', show: { kind: 'draft', show: 'chick' } },
                     { say: 'Now you try, with your grown-up. Show a drawing you made, and ask for one question about it. Then pick up a crayon, and add a part that answers.', show: { kind: 'icon', name: 'crayon' } },
                 ],
             },
@@ -23438,7 +23456,7 @@ function WRITINGK_MODULES() {
                     { say: 'Which picture shows step two? Hold up one finger for each step you hear, and stop at two. Rub in the soap!', show: { kind: 'howto', show: 'dog.2' } },
                     { say: 'Here is How to Build a Sandcastle. Fill the bucket with wet sand, and turn the bucket over. What is the next step? Lift the bucket off, because the castle is hiding under it! The flag goes on top at the end.', show: { kind: 'howto', show: 'sand.1+sand.2+sand.3+sand.4' } },
                     { say: 'Uh-oh! The next author made a mix-up, so listen closely to the order. First, turn the bucket over. Then, fill the bucket with wet sand. What happens? The sand cannot get into the bucket!', show: { kind: 'howto', show: 'sand.2' } },
-                    { say: 'Each step gets things ready for the next one. To make an ice pop, pour in the juice, put in the stick, and freeze the juice. Then you pull out the ice pop. Freeze it too soon, and the stick cannot get into the hard ice, no matter how you push.', show: { kind: 'howto', show: 'ice.1+ice.2+ice.3+ice.4' } },
+                    { say: 'Each step gets things ready for the next one. To make an ice pop, pour in the juice, put in the stick, and freeze the juice. Then you pull out the ice pop. Freeze it too soon, and the stick cannot get into the hard ice.', show: { kind: 'howto', show: 'ice.1+ice.2+ice.3+ice.4' } },
                     { say: 'When the steps are in order, it works just fine. That is how you wrap a gift, too. The gift goes in the box, the lid goes on, the paper goes around, and the ribbon comes last.', show: { kind: 'howto', show: 'paper.1+paper.2+paper.3+paper.4' } },
                     { say: 'Now listen to a page called All About Dogs. A dog can bark. A dog needs food, water and air. A dog can have puppies.', show: { kind: 'icon', name: 'dog' } },
                     { say: 'Trade two of those sentences about dogs, and start with the puppies this time. Does it still work? Yes! Both are true, so you can hear them in any order.', show: { kind: 'icon', name: 'dog' } },
@@ -23446,8 +23464,8 @@ function WRITINGK_MODULES() {
                     { say: 'Even with steps, the things you get ready can trade places. Get the soap, and get a bucket. You need them both, and either one can come first.', show: { kind: 'pair', a: { kind: 'icon', name: 'soap' }, b: { kind: 'icon', name: 'bucket' } } },
                     { say: 'A friend asks, how do I make a leaf print? Which page should you write? Write steps! Put a leaf on the table, lay paper over it, rub with a crayon, and hang up your print.', show: { kind: 'howto', show: 'leaf.1+leaf.2+leaf.3+leaf.4' } },
                     { say: 'Another friend asks, what are leaves like? This time, tell all about them. A leaf is flat and thin, and it catches the light.', show: { kind: 'howto', show: 'leaf.1' } },
-                    { say: 'Your page is called How to Make a Bird Bath. What could you write on it? Turn a pot upside down, set a dish on top, and pour in some water. Then sit still and wait for a bird! A bird has feathers is true, but it does not tell what to do.', show: { kind: 'howto', show: 'bird.1+bird.2+bird.3+bird.4' } },
-                    { say: 'One more page. A dog asked for a taller hat, and now every dog in town wants one. What did the author write? That is a story, because somebody made it up.', show: { kind: 'howto', show: 'page.story' } },
+                    { say: 'Your page is called How to Make a Bird Bath. What could you write on it? Turn a pot upside down, set a dish on top, and pour in some water. Then sit still and wait for a bird! A bird has feathers. That is true, but it does not tell what to do.', show: { kind: 'howto', show: 'bird.1+bird.2+bird.3+bird.4' } },
+                    { say: 'One more page. A little dragon could not sleep, so the moon sang him a song. What did the author write? That is a story, because somebody made it up.', show: { kind: 'howto', show: 'page.story' } },
                     { say: 'Your turn, with a grown-up. Teach your grown-up to put on a coat, one step at a time. They do only what you say! If the coat ends up on their head, fix your steps and try again.', show: { kind: 'icon', name: 'coat' } },
                 ],
             },
@@ -23476,7 +23494,7 @@ function WRITINGK_MODULES() {
                     { say: 'Which question should you pick? What does an owl hear with? That one is good, because it is about owls, and there is an answer you can find.', show: { kind: 'bio', show: 'one.owl' } },
                     { say: 'Is an owl the best animal of all? You could talk about that all day, and no book can give you the answer. How does a duck move? You can find that one out, but it is not about owls.', show: { kind: 'bio', show: 'one.owl+one.duck' } },
                     { say: 'Listen for the asking word. How asks about the way something happens. Where asks for a place, and what asks for a thing. Where is a rabbit safe? That one asks for a place, the rabbit\'s home.', show: { kind: 'bio', show: 'one.rabbit' } },
-                    { say: 'Now you have your very own question about ducks. What comes next in the plan? Look for the answer, and a grown-up can help you do it. Where could you look? Try a book about ducks, or go to a pond with a grown-up and watch one.', show: { kind: 'howto', show: 'book.duck+spot.pond' } },
+                    { say: 'Now you have your very own question about ducks. What comes next in the plan? Look for the answer, and a grown-up can help you. Where could you look? Try a book about ducks, or go to a pond with a grown-up and watch one.', show: { kind: 'howto', show: 'book.duck+spot.pond' } },
                     { say: 'You looked in a book about crabs. Where else could you look? At the beach! One answer is good, and two answers that match are even better.', show: { kind: 'howto', show: 'book.crab+spot.beach' } },
                     { say: 'Think about where your animal lives. You could look for an owl in a forest, a rabbit in a field, and a cow, a hen, a sheep or a horse on a farm.', show: { kind: 'howto', show: 'spot.forest+spot.field+spot.farm' } },
                     { say: 'No pond near you? With a grown-up, you can search on a tablet, or ask somebody who knows a lot about ducks.', show: { kind: 'desk', show: 'find.search' } },
@@ -23490,7 +23508,7 @@ function WRITINGK_MODULES() {
                     { say: 'Your turn, with a grown-up. Pick an animal, and ask one question about it. Look in two places together. Then show somebody what you found!', show: { kind: 'howto', show: 'plan.ask+plan.look+plan.show' } },
                 ],
             },
-            sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.12A in part (generate questions for formal and informal inquiry with adult assistance; this lesson teaches which question has an answer to find and which asking word fits, and leaves out the child making up a question, which its turn gives to a child and a grown-up), K.12B in part (develop and follow a research plan with adult assistance; this lesson teaches a plan of four parts and what comes next in it, and leaves out the child following a plan through), K.12C in part (gather information from a variety of sources with adult assistance; this lesson has the child pick a book and a place to look in and the note that answers, and leaves out the child gathering it from a real book or a real place), K.12D in part (demonstrate understanding of information gathered with adult assistance; this lesson has the child choose the note and the drawing that show an answer, and leaves out the child\'s own drawing or telling) and K.12E in part (use an appropriate mode of delivery, whether written, oral, or multimodal, to present results; this lesson teaches which way fits which answer, and leaves out the presenting), and with Common Core W.K.7 in part (participate in shared research and writing projects; this lesson teaches the parts of a project, and leaves out doing one with others), W.K.8 in part (with guidance and support from adults, recall information from experiences or gather information from provided sources to answer a question; this lesson has the child pick the note that answers a question, and leaves out recalling what the child has seen or done) and L.K.1.D in part (understand and use question words (interrogatives); this lesson teaches how, what and where, and leaves out who, when and why, and the child using them aloud).'],
+            sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.12A in part (generate questions for formal and informal inquiry with adult assistance; this lesson teaches which question has an answer to find and which asking word fits, and leaves out the child making up a question, which its turn gives to a child and a grown-up), K.12B in part (develop and follow a research plan with adult assistance; this lesson teaches a plan of four parts and what comes next in it, and leaves out the child following a plan through), K.12C in part (gather information from a variety of sources with adult assistance; this lesson has the child pick a book and a place to look in and the note that answers, and leaves out the child gathering it from a real book or a real place), K.12D in part (demonstrate understanding of information gathered with adult assistance; this lesson has the child choose the note and the drawing that show an answer, and leaves out the child\'s own drawing or telling) and K.12E in part (use an appropriate mode of delivery, whether written, oral, or multimodal, to present results; this lesson teaches which way fits which answer, and leaves out the presenting), and with Common Core W.K.7 in part (participate in shared research and writing projects (e.g., explore a number of books by a favorite author and express opinions about them); this lesson teaches the parts of a project, and leaves out doing one with others), W.K.8 in part (with guidance and support from adults, recall information from experiences or gather information from provided sources to answer a question; this lesson has the child pick the note that answers a question, and leaves out recalling what the child has seen or done) and L.K.1.D in part (understand and use question words (interrogatives) (e.g., who, what, where, when, why, how); this lesson teaches how, what and where, and leaves out who, when and why, and the child using them aloud).'],
             generators: ['quf-ask', 'quf-plan', 'quf-where', 'quf-note', 'quf-drawing', 'quf-way'],
         },
     ];
@@ -38894,6 +38912,7 @@ function HEALTHK_MODULES() {
         },
         {
             id: 'my-space-and-my-no',
+            bodySafety: true,
             order: 10,
             title: 'My space and my no',
             tagline: 'The space around your body, a strong no, and how to tell who is a trusted adult',
@@ -41364,6 +41383,7 @@ function SEXHEALTH9_MODULES() {
     return [
         {
             id: 'healthy-relationships-9',
+            bodySafety: true,
             order: 1,
             title: 'Healthy relationships and boundaries',
             tagline: 'What healthy relationships share, boundaries and consent, and saying no assertively',
@@ -41381,6 +41401,7 @@ function SEXHEALTH9_MODULES() {
         },
         {
             id: 'safety-and-abuse-9',
+            bodySafety: true,
             order: 2,
             title: 'Safety, abuse and trafficking',
             tagline: 'Preventing abuse, how sex trafficking works, and how alcohol and drugs affect boundaries',
@@ -41470,6 +41491,7 @@ function SEXHEALTH6_MODULES() {
         },
         {
             id: 'healthy-relationships-6',
+            bodySafety: true,
             order: 3,
             title: 'Healthy relationships',
             tagline: 'Friendship, crushes and dating, what makes a relationship healthy, and the warning signs of one that is not',
@@ -41487,6 +41509,7 @@ function SEXHEALTH6_MODULES() {
         },
         {
             id: 'safety-and-choices-6',
+            bodySafety: true,
             order: 4,
             title: 'Safety, boundaries and choices',
             tagline: 'Recognizing abuse and exploitation, reporting it, the laws that protect you, and why waiting is the healthiest choice',
@@ -41542,6 +41565,7 @@ function HEALTH9_MODULES() {
         },
         {
             id: 'first-aid-and-safety-9',
+            bodySafety: true,
             order: 3,
             title: 'Emergencies, CPR and staying safe',
             tagline: 'Hands-only CPR and an AED, choking rescue, and safety in person and online',
@@ -76188,11 +76212,11 @@ const QUB_FACTS = [
     { who: 'duck', idea: 'move', does: 'swims with its wide, flat feet', from: 'what-is-that-part-for', proof: 'a duck swims with its wide, flat feet' },
     { who: 'duck', idea: null, does: 'picks up food with its bill', from: 'what-is-that-part-for', proof: 'the duck picks up food with it' },
     { who: 'duck', idea: null, does: 'finds what it needs at a pond', from: 'a-place-to-live', proof: 'This is a pond. Which one finds what it needs here? The duck does' },
-    { who: 'frog', idea: 'grab', does: 'catches a bug with its sticky tongue', from: 'what-is-that-part-for', proof: 'The tongue is long and sticky. It flips out fast to catch a bug' },
+    { who: 'frog', idea: 'grab', also: 'eat', does: 'catches a bug with its sticky tongue', from: 'what-is-that-part-for', proof: 'The tongue is long and sticky. It flips out fast to catch a bug' },
     { who: 'frog', idea: 'hear', does: 'hears with a flat circle behind its eye', from: 'what-is-that-part-for', proof: 'It is this flat circle behind its eye' },
     { who: 'frog', idea: 'move', does: 'jumps far with its long back legs', from: 'what-is-that-part-for', proof: 'a frog jumps far with its long back legs' },
     { who: 'frog', idea: null, does: 'has to keep its skin wet', from: 'a-place-to-live', proof: 'the frog, which has to keep its skin wet' },
-    { who: 'crab', idea: 'grab', does: 'holds its food with two claws', from: 'what-is-that-part-for', proof: 'The crab has two claws, and they open and shut to hold its food' },
+    { who: 'crab', idea: 'grab', also: 'eat', does: 'holds its food with two claws', from: 'what-is-that-part-for', proof: 'The crab has two claws, and they open and shut to hold its food' },
     { who: 'crab', idea: 'move', does: 'walks sideways on its legs', from: 'what-is-that-part-for', proof: 'A crab walks sideways on its legs' },
     { who: 'crab', idea: null, does: 'has eyes up on stalks', from: 'what-is-that-part-for', proof: 'The crab\'s eyes are up on stalks' },
     { who: 'elephant', idea: 'grab', does: 'picks up a branch with its trunk', from: 'what-is-that-part-for', proof: 'use to pick up a branch? Its trunk!' },
@@ -76206,17 +76230,17 @@ const QUB_FACTS = [
     { who: 'bear', idea: null, does: 'needs lots of space', from: 'living-or-not', proof: 'A bear walks a long way to find its food, so it needs lots of space' },
     { who: 'bird', idea: 'eat', does: 'eats worms', from: 'a-place-to-live', proof: 'the bird eats a worm' },
     { who: 'cow', idea: 'give', does: 'makes milk', from: 'farm-animals-k', proof: 'A mother cow makes milk' },
-    { who: 'hen', idea: 'give', does: 'lays eggs in a soft nest', from: 'farm-animals-k', proof: 'A hen lays her eggs in a soft nest' },
+    { who: 'hen', idea: 'give', also: 'home', does: 'lays eggs in a soft nest', from: 'farm-animals-k', proof: 'A hen lays her eggs in a soft nest' },
     { who: 'hen', idea: null, does: 'gets food from the farmer', from: 'a-day-on-the-farm-k', proof: 'so the farmer feeds the hen' },
     { who: 'hen', idea: null, does: 'needs a shut door at night, to keep the fox out', from: 'farm-animals-k', proof: 'It comes near the hens at night, so the farmer shuts the door' },
     { who: 'sheep', idea: 'give', does: 'grows thick wool', from: 'farm-animals-k', proof: 'A sheep grows thick wool' },
     { who: 'sheep', idea: null, does: 'gets a kind of haircut once a year', from: 'farm-animals-k', proof: 'So once a year the farmer shears the wool off. It is like a haircut' },
     { who: 'sheep', idea: null, does: 'comes home with the farm dog', from: 'farm-animals-k', proof: 'Which animal brings the sheep home? The farm dog!' },
-    { who: 'horse', idea: 'give', does: 'pulls a wagon', from: 'farm-animals-k', proof: 'Which animal pulls the wagon? The horse does' },
+    { who: 'horse', idea: 'give', also: 'move', does: 'pulls a wagon', from: 'farm-animals-k', proof: 'Which animal pulls the wagon? The horse does' },
     { who: 'root', idea: 'plant', does: 'drinks up water', from: 'what-plants-need', proof: 'the roots of the plant drink it up' },
     { who: 'leaf', idea: 'plant', does: 'catches the light', from: 'find-the-plant-parts', proof: 'A leaf is flat and thin, and it catches the light' },
     { who: 'fruit', idea: 'plant', does: 'holds the seeds', from: 'find-the-plant-parts', proof: 'What makes it a fruit? The seeds are inside' },
-    { who: 'flower', idea: 'plant', does: 'gives food to the bees', from: 'find-the-plant-parts', proof: 'bees come to it for food' },
+    { who: 'flower', idea: 'plant', also: 'eat', does: 'gives food to the bees', from: 'find-the-plant-parts', proof: 'bees come to it for food' },
 ];
 const QUB_IDEAS = {
     grab: { title: 'How Animals Grab', about: 'How animals grab', tells: 'how an animal grabs', big: ['Animals have many ways to grab.', 'Not every animal grabs with a hand.'] },
@@ -76237,6 +76261,7 @@ const QUB_PAGE = {
 };
 const QUB_SAY = { words: 'the words on a page', picture: 'the picture on a page', sound: 'the sound of a page' };
 const QUB_KIND = { paper: 'a paper book', tablet: 'a tablet book', sound: 'a sound story' };
+const qubLow = (s) => s.toLowerCase();
 const qubHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const qubRead = (tok) => {
     const p = String(tok).split('.');
@@ -76258,19 +76283,20 @@ const qubName = (tok) => {
         return QUB_KIND[f.t];
     if (f.kind === 'title')
         return `a page with the title ${QUB_IDEAS[f.t].title}`;
-    const page = `a true page about ${QUB_PAGE[f.t].title.toLowerCase()}`;
+    const page = `a true page about ${qubLow(QUB_PAGE[f.t].title)}`;
     return !f.ring ? page : `${page}, with a ring around ${f.ring === 'title' || f.ring === 'drawing' ? `its ${f.ring}` : 'one label'}`;
 };
 const qubSaid = (c) => { const tok = qubOfPage(c); if (!tok)
     return null; const xs = tok.split('+').map(qubName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 const qubTokens = (v) => { const s = v && typeof v.show === 'string' ? qubOfPage(`page:${v.show}`) : null; return s ? s.split('+') : []; };
-const qubHeard = (tok) => { const f = qubRead(tok); return !f ? null : f.kind === 'page' ? (f.ring || QUB_PAGE[f.t].title.toLowerCase().split(' ')[0].replace(/s$/, '')) : f.kind === 'title' ? QUB_IDEAS[f.t].title : f.kind === 'say' ? f.t : f.t === 'sound' ? 'sound story' : f.t; };
+const qubHeard = (tok) => { const f = qubRead(tok); return !f ? null : f.kind === 'page' ? (f.ring || qubLow(QUB_PAGE[f.t].title).split(' ')[0].replace(/s$/, '')) : f.kind === 'title' ? QUB_IDEAS[f.t].title : f.kind === 'say' ? f.t : f.t === 'sound' ? 'sound story' : f.t; };
 const qubCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const qubSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
 const qubAsk = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
     choices: o.yes !== undefined ? yesNo(rng) : o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], explain: o.explain, visual: o.show || null, explainVisual: null,
     whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 const qubPage = (show) => ({ kind: 'page', show });
+const QUB_ONE_PAGE = 'These three sentences are all on one page.';
 const QUB_LISTEN = 'Listen to the page.';
 const QUB_RINGS = { elephant: ['trunk', 'ear', 'legs'], owl: ['wing', 'feet', 'eye'], rabbit: ['ear', 'legs', 'eye'], crab: ['claw', 'legs', 'eye'], monkey: ['hand', 'ear', 'eye'], frog: ['tongue', 'legs', 'ear'], duck: ['feet', 'wing', 'bill'], fish: ['tail', 'eye'] };
 const qub2 = (who) => QUB_WHO[who][0].split(' ').map(qubCap).join(' ');
@@ -76302,7 +76328,7 @@ Object.assign(GENERATORS, {
             const idea = other(Object.keys(QUB_IDEAS));
             facts = qubSome(rng, qubOf(idea), 3);
             const near = other(facts);
-            const far = other(Object.keys(QUB_IDEAS).filter((i) => i !== idea));
+            const far = other(Object.keys(QUB_IDEAS).filter((i) => i !== idea && !facts.some((f) => f.also === i)));
             answer = QUB_IDEAS[idea].about;
             key = idea;
             said = facts.map((f) => qubFact(f)).join(' ');
@@ -76313,11 +76339,11 @@ Object.assign(GENERATORS, {
     'qub-belongs': (rng) => {
         const idea = pick(rng, Object.keys(QUB_IDEAS));
         const f = pick(rng, qubOf(idea));
-        const same = QUB_FACTS.filter((g) => g.who === f.who && g.idea && g.idea !== idea);
-        const away = QUB_FACTS.filter((g) => g.idea && g.idea !== idea && g.who !== f.who);
+        const same = QUB_FACTS.filter((g) => g.who === f.who && g.idea && g.idea !== idea && g.also !== idea);
+        const away = QUB_FACTS.filter((g) => g.idea && g.idea !== idea && g.also !== idea && g.who !== f.who);
         const two = [same.length ? pick(rng, same) : pick(rng, away)];
         two.push(pick(rng, away.filter((g) => g !== two[0] && g.who !== two[0].who && g.idea !== two[0].idea)));
-        return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
+        return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, listen: 'Listen to the title.', prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
             explain: `That one tells ${QUB_IDEAS[idea].tells}, just as the title says.` });
     },
     'qub-big': (rng) => {
@@ -76325,15 +76351,11 @@ Object.assign(GENERATORS, {
         if (rng() < 0.4) {
             const f = pick(rng, qubOf(idea));
             const two = shuffle(rng, QUB_IDEAS[idea].big);
-            const said = shuffle(rng, [...two, qubFact(f)]);
-            return qubAsk(rng, { story: `Listen to this page. ${said.join(' ')}`, listen: QUB_LISTEN, prompt: 'Which one is just a small part?', heard: true, answer: qubFact(f), wrong: two.map((b) => [b, 'That one', 'tells about the whole page. Listen for one that tells just one thing.']), key: `small ${idea}`, explain: `It tells about the ${QUB_WHO[f.who][1]}, and the other two tell about the whole page.` });
+            return qubAsk(rng, { story: QUB_ONE_PAGE, prompt: 'Which one is just a small part?', heard: true, answer: qubFact(f), wrong: two.map((b) => [b, 'That one', 'tells about the whole page. Listen for one that tells just one thing.']), key: `small ${idea}`, explain: `It tells about the ${QUB_WHO[f.who][1]}, and the other two tell about the whole page.` });
         }
         const big = pick(rng, QUB_IDEAS[idea].big);
         const [a, b] = qubSome(rng, qubOf(idea), 2);
-        const at = randInt(rng, 0, 2);
-        const all = [qubFact(a), qubFact(b)];
-        all.splice(at, 0, big);
-        return qubAsk(rng, { story: `Listen to this page. ${all.join(' ')}`, listen: QUB_LISTEN, prompt: 'Which one tells about the whole page?', heard: true, answer: big, wrong: [a, b].map((f) => [qubFact(f), 'That one', `is a small part. It tells about the ${QUB_WHO[f.who][1]} and nothing else.`]), key: `big ${idea}`,
+        return qubAsk(rng, { story: QUB_ONE_PAGE, prompt: 'Which one tells about the whole page?', heard: true, answer: big, wrong: [a, b].map((f) => [qubFact(f), 'That one', `tells about the ${QUB_WHO[f.who][1]} and nothing else. Listen for the big idea.`]), key: `big ${idea}`,
             explain: `${big} The other two are small parts that help tell it.` });
     },
     'qub-title-pic': (rng) => {
@@ -76352,19 +76374,19 @@ Object.assign(GENERATORS, {
         const { labels, bare } = QUB_PAGE[t];
         const at = randInt(rng, 0, 1);
         const [right, other] = [labels[at], labels[1 - at]];
-        return qubAsk(rng, { story: 'Look for the label with a ring around it. Follow its line.', prompt: 'Which part does that label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
+        return qubAsk(rng, { story: 'Find the ring. Follow its line.', prompt: 'Which part does that label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
             explain: `The line goes from the label to the ${right}.` });
     },
     'qub-page-job': (rng) => {
         const t = pick(rng, Object.keys(QUB_PAGE));
         const part = pick(rng, Object.keys(QUB_JOBS));
         const pic = (p) => `page:${t}.${p}`;
-        const say = pick(rng, QUB_JOBS[part].asks(QUB_PAGE[t].title.toLowerCase()));
-        return qubAsk(rng, { story: say, prompt: 'Which part of the page does that?', answer: pic(part), wrong: Object.keys(QUB_JOBS).filter((p) => p !== part).map((p) => [pic(p), `The ${p}`, QUB_JOBS[p].not]), key: `job ${part} ${t}`, explain: `The ${part}! It ${QUB_JOBS[part].does}` });
+        const say = pick(rng, QUB_JOBS[part].asks(qubLow(QUB_PAGE[t].title)));
+        return qubAsk(rng, { story: say, prompt: 'Which part of the page does that job?', answer: pic(part), wrong: Object.keys(QUB_JOBS).filter((p) => p !== part).map((p) => [pic(p), `The ${p}`, QUB_JOBS[p].not]), key: `job ${part} ${t}`, explain: `The ${part}! It ${QUB_JOBS[part].does}` });
     },
 });
 const QUB_WHYS = {
-    duck: { story: 'Zuzu the duck lost her hat in the pond. A fish wore it for a week, and then he gave it back.', one: 'Zuzu the duck lost her hat in the pond.', asks: 'Please come back, little hat! called Zuzu the duck. But the wind blew it over the pond.', by: 'Zuzu', ask: 'Please walk around the nest.', reason: 'A mother duck is sitting on her eggs.', plain: 'The nest is by the pond.', tells: 'where the nest is', want: 'Walk around the nest', not: { 'Sit on the eggs': 'is what the mother duck does.', 'Swim in the pond': 'is not what the author asks. The pond only tells where the nest is.' } },
+    duck: { story: 'Zuzu the duck lost her hat in the pond. A fish wore it for a week, and then he gave it back.', one: 'Zuzu the duck lost her hat in the pond.', asks: 'Zuzu the duck called, Please come back, little hat! But the wind blew it over the pond.', by: 'Zuzu', ask: 'Please walk around the nest.', reason: 'A mother duck is sitting on her eggs.', plain: 'The nest is by the pond.', tells: 'where the nest is', want: 'Walk around the nest', not: { 'Sit on the eggs': 'is what the mother duck does.', 'Swim in the pond': 'is not what the author asks. The pond only tells where the nest is.' } },
     frog: { story: 'Pogo the frog wanted to sing like a bird. He sang all night, and one bird sang back.', one: 'Pogo the frog wanted to sing like a bird.', asks: 'Please teach me your song, said Pogo the frog. So the bird sang it again, very slowly.', by: 'Pogo', ask: 'Please put your trash in the can.', reason: 'Trash in the pond can hurt the frogs.', plain: 'The can is by the gate.', tells: 'where the can is', want: 'Put your trash in the can', not: { 'Catch the frogs': 'is not what the author asks. The author wants the frogs to be safe.', 'Open the gate': 'is not what the author asks. The gate only tells where the can is.' } },
     owl: { story: 'Thistle the owl was afraid of the dark. One night she looked up, and the moon was smiling at her.', one: 'Thistle the owl was afraid of the dark.', asks: 'Please leave a light on, said Thistle the owl. So the moon stayed up all night.', by: 'Thistle', ask: 'Please whisper on the night walk.', reason: 'A loud voice scares the owls away.', plain: 'The walk starts by the big tree.', tells: 'where the walk starts', want: 'Whisper on the walk', not: { 'Climb the big tree': 'is not what the author asks. The tree only tells where the walk starts.', 'Scare the owls away': 'is what a loud voice does.' } },
     rabbit: { story: 'Bramble the rabbit dug a burrow just for one. Then it rained, and nine friends squeezed in.', one: 'Bramble the rabbit dug a burrow just for one.', asks: 'Please scoot over, said nine wet friends to Bramble the rabbit. And everybody fit.', by: 'nine friends', ask: 'Please keep your dog on a leash.', reason: 'A loose dog can scare the rabbits.', plain: 'The park has a long path.', tells: 'about the path', want: 'Keep your dog on a leash', not: { 'Pet the rabbits': 'is not what the author asks. The rabbits are the reason, not the job.', 'Run down the path': 'is not what the author asks. The path only tells about the park.' } },
@@ -76427,7 +76449,7 @@ Object.assign(GENERATORS, {
         const think = rng() < 0.25;
         const p = pick(rng, think ? QUB_THINKS : QUB_ALL_ASKS);
         const first = think ? `${p.think}!` : p.ask;
-        return qubAsk(rng, { story: `Listen. ${think ? qubThinkSaid(rng, p) : qubAskSaid(rng, p)}`, listen: QUB_WHY_LISTEN, prompt: 'Which one is the author\'s reason?', heard: true, answer: p.reason, wrong: [[first, 'That one', think ? 'is what the author thinks. Listen for the line that tells why.' : 'is what the author asks. Listen for the line that tells why.'], [p.plain, 'That one', `tells ${p.tells}. It does not tell why.`]], key: `reason ${first}`,
+        return qubAsk(rng, { story: 'One author wrote these three sentences.', prompt: 'Which one is the author\'s reason?', heard: true, answer: p.reason, wrong: [[first, 'That one', think ? 'is what the author thinks. Listen for the line that tells why.' : 'is what the author asks. Listen for the line that tells why.'], [p.plain, 'That one', `tells ${p.tells}. It does not tell why.`]], key: `reason ${first}`,
             explain: `That one tells why. ${p.reason}` });
     },
     'qub-why-asks': (rng) => {
@@ -76504,7 +76526,7 @@ Object.assign(GENERATORS, {
         const flip = rng() < 0.5;
         const pair = (x, first) => (first ? [same, x] : [x, same]).map((f, i) => qubFact(f, i > 0)).join(' ');
         const where = (f) => (f === same ? 'is in both books.' : f === a ? 'is in the first book, and not in the second.' : 'is in the second book, and not in the first.');
-        return qubAsk(rng, { story: `The first book says, ${pair(a, flip)} The second book says, ${pair(b, !flip)}`, listen: 'Listen to the two books.', prompt: ask === 'both' ? 'What do both books tell you?' : `What does only the ${ask} book tell you?`, heard: true, show: qubPage('kind.paper+kind.paper'), answer: qubFact(right), wrong: [same, a, b].filter((f) => f !== right).map((f) => [qubFact(f), 'That one', where(f)]), key: `books ${who}`,
+        return qubAsk(rng, { story: `The first book says, ${pair(a, flip)} The second book says, ${pair(b, !flip)}`, listen: 'Listen to the two books.', prompt: ask === 'both' ? 'What do both books tell you?' : `What does only the ${ask} book tell you?`, heard: true, show: qubPage('kind.paper+kind.paper'), answer: qubFact(right), wrong: [pick(rng, [same, a, b].filter((f) => f !== right))].map((f) => [qubFact(f), 'That one', where(f)]), key: `books ${who}`,
             explain: ask === 'both' ? `Both books tell you. ${qubFact(right)}` : `Only the ${ask} book tells you. ${qubFact(right)}` });
     },
     'qub-which-book': (rng) => {
@@ -76532,7 +76554,7 @@ const QUD_POEMS = {
     shell: { a: 'A ^dog with a ^drum and a ^cat with a ^bell', b: 'are ^singing a ^song to a ^crab in a ^shell', miss: 'are ^singing a ^song to a ^crab in a ^hole', long: 'are ^singing a ^song to a ^crab and his ^mother and ^father and ^sister who ^live in a ^shell', told: 'A dog and a cat made some noise, and a crab had to listen to all of it.', ends: ['bell', 'shell'], mids: ['drum', 'song'] },
     ant: { a: 'The ^ant and the ^bug and the ^bird in the ^tree', b: 'are ^waiting and ^waiting and ^waiting for ^me', miss: 'are ^waiting and ^waiting and ^waiting for ^lunch', long: 'are ^waiting for ^crumbs from the ^cookies and ^muffins and ^cake that were ^baked and then ^given to ^me', told: 'Some bugs and a bird sat up high, and they hoped I would come out.', ends: ['tree', 'me'], mids: ['bird', 'waiting'] },
     coat: { a: 'My ^socks and my ^shoes and my ^hat and my ^coat', b: 'are ^packed in a ^box for a ^trip with a ^goat', miss: 'are ^packed in a ^box for a ^trip with a ^bear', long: 'are ^packed in a ^box with my ^book and my ^blanket and ^ready to ^go on a ^trip with a ^goat', told: 'I put my clothes in a bag, because we are going to a farm.', ends: ['coat', 'goat'], mids: ['shoes', 'box'] },
-    floor: { a: '^Rain on the ^window and ^rain on the ^door', b: '^rain in my ^boots and a ^frog on the ^floor', miss: '^rain in my ^boots and a ^frog on the ^rug', long: '^rain in my ^boots and my ^hat and my ^pockets, and ^mud on the ^rug and a ^frog on the ^floor', told: 'It was wet outside today, and a frog came into the house.', ends: ['door', 'floor'], mids: ['window', 'boots'] },
+    floor: { join: ',', a: '^Rain on the ^window and ^rain on the ^door', b: '^rain in my ^boots and a ^frog on the ^floor', miss: '^rain in my ^boots and a ^frog on the ^rug', long: '^rain in my ^boots and my ^hat and my ^pockets, and ^mud on the ^rug and a ^frog on the ^floor', told: 'It was wet outside today, and a frog came into the house.', ends: ['door', 'floor'], mids: ['window', 'boots'] },
     cake: { a: 'The ^king had a ^cake that was ^tall as a ^tree', b: 'and ^cut me a ^slice that was ^bigger than ^me', miss: 'and ^cut me a ^slice that was ^big as a ^bed', long: 'and ^cut me a ^slice with a ^candle and ^frosting and ^berries on ^top that was ^bigger than ^me', told: 'The king had a big birthday, and he shared his dessert with everybody.', ends: ['tree', 'me'], mids: ['cake', 'slice'] },
 };
 const QUD_LINES = { ...Object.fromEntries(Object.entries(QUD_POEMS).flatMap(([k, p]) => [[`${k}1`, p.a], [`${k}2`, p.b], [`${k}miss`, p.miss], [`${k}long`, p.long]])),
@@ -76618,14 +76640,14 @@ Object.assign(GENERATORS, {
         const [e1, e2] = p.ends;
         const pair = (x, y) => { const [a, b] = rng() < 0.5 ? [x, y] : [y, x]; return `${qudUp(a)} and ${b}`; };
         const no = 'are both in the poem, but they do not sound the same at the end.';
-        return qudAsk(rng, { story: `Listen. ${qudBoth(p)}`, listen: QUD_LISTEN, prompt: 'Which two words rhyme?', heard: true, show: qudShow('drum'), answer: pair(e1, e2), wrong: [pair(p.mids[0], e2), pair(e1, p.mids[1])].map((c) => [c, c, no]), key: `poem ${k}`, explain: `${qudUp(e1)} and ${e2} rhyme, and each one ends a line.`, after: qudShow(`row.${k}1+row.${k}2`) });
+        return qudAsk(rng, { story: `Listen. ${qudBoth(p)}`, listen: QUD_LISTEN, prompt: 'Which two words rhyme?', heard: true, show: qudShow('drum'), answer: pair(e1, e2), wrong: [pair(p.mids[0], e2), pair(e1, p.mids[1])].map((c) => [c, /are$/.test(c) ? 'Those words' : c, no]), key: `poem ${k}`, explain: `${qudUp(e1)} and ${e2} rhyme, and each one ends a line.`, after: qudShow(`row.${k}1+row.${k}2`) });
     },
     'qud-count-beats': (rng) => {
         const n = randInt(rng, 2, 4);
         const id = pick(rng, QUD_TAPS[n - 2]);
         return qudAsk(rng, { story: `Tap along. ${qudLine(id)}`, listen: 'Tap along with the drum.', prompt: 'How many strong beats are in this line?', show: qudShow('drum'), fixed: [2, 3, 4].map((x) => qudPic(`beats.${x}`)), answer: qudPic(`beats.${n}`),
             wrong: [2, 3, 4].filter((x) => x !== n).map((x) => [qudPic(`beats.${x}`), `${qudUp(QUD_NUMBER[x])} dots`, x > n ? 'are too many. Tap only on the parts your voice says louder.' : 'are not enough. Say the line slowly, and tap every loud part.']), key: `poem ${qudPoemOf(id)}`,
-            explain: `${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}, so there are ${QUD_NUMBER[n]}.`, after: qudShow(`row.${id}`) });
+            explain: `Tap it again. ${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}, so there are ${QUD_NUMBER[n]}.`, after: qudShow(`row.${id}`) });
     },
     'qud-strong-word': (rng) => {
         const id = pick(rng, QUD_TAPS.flat().filter((x) => qudWeak(x).some((w) => QUD_LITTLE.includes(w))));
@@ -76635,7 +76657,7 @@ Object.assign(GENERATORS, {
         const all = [...qudStrong(id), ...qudWeak(id)];
         const other = pick(rng, QUD_KEYS.flatMap((k) => [...QUD_POEMS[k].ends, ...QUD_POEMS[k].mids]).filter((w) => plain(w) && !all.includes(w)));
         return qudAsk(rng, { story: `Tap along. ${qudLine(id)}`, listen: 'Tap along with the drum.', prompt: 'Which word gets a strong beat?', heard: true, show: qudShow('drum'), answer, wrong: [[weak, qudUp(weak), 'is a little word here, and it hurries by between the taps.'], [other, qudUp(other), 'is not in this line. Listen to the line one more time.']], key: `poem ${qudPoemOf(id)}`,
-            explain: `${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}.`, after: qudShow(`row.${id}`) });
+            explain: `Tap it again. ${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}.`, after: qudShow(`row.${id}`) });
     },
     'qud-next-line': (rng) => {
         const k = pick(rng, QUD_KEYS);
@@ -76669,16 +76691,15 @@ const qudFour = (rng, s) => { const vals = [0, 1, 2].map((i) => pick(rng, qudVal
 const qudWhy = (s, got, want) => { const i = got.findIndex((v, x) => v !== want[x]); const P = QUD_SCENES[s].parts[i]; return `${P[got[i]][1]}. Listen again for ${P.hear}.`; };
 const QUD_OPEN = ['Once there was', 'Far away there was', 'One day we saw', 'In my story there is'];
 const QUD_WHO = ['dog', 'hen', 'goat', 'bear', 'pig', 'duck'];
-const QUD_WHO_IS = ['muddy', 'tiny', 'shaggy', 'spotted', 'skinny'];
 const QUD_DID = [['sat', 'on'], ['slept', 'on'], ['danced', 'on'], ['stood', 'on']];
 const QUD_ON = ['rug', 'bench', 'wagon', 'pillow', 'box'];
-const QUD_ON_IS = ['striped', 'rusty', 'crooked', 'purple', 'broken'];
+const QUD_IS = ['muddy', 'tiny', 'spotted', 'striped', 'dusty', 'purple'];
 const QUD_WAYS = { hear: 'Hear that part again', ask: 'Ask what the word means', look: 'Look at the picture on the page', think: 'Think about what you know' };
 const QUD_ASK_NOT = ['ask', 'is for a brand new one, and this story had none.'];
 const QUD_AGAIN = ['hear', 'gives you the very same strange sound one more time.'];
 const QUD_NEVER = ['hear', 'does not help, because the words never say it.'];
 const QUD_LOST = [
-    ['A bus roars by, and you miss what the bear found.', 'hear', ['think', 'cannot tell you what you missed.']], ['You are looking out the window, and you miss what the pig said.', 'hear', ['think', 'cannot tell you what you missed.']], ['Your brother sneezes just when the owl tells her secret.', 'hear', QUD_ASK_NOT], ['You almost fall asleep, and now a goat is in the story. How did he get there?', 'hear', QUD_ASK_NOT], ['The phone rings, and you miss how the hen got out of the barn.', 'hear', ['think', 'cannot tell you what you missed.']],
+    ['A bus roars by, and you miss what the bear found.', 'hear', ['think', 'cannot tell you what you missed.']], ['You are looking out the window, and you miss what the pig said.', 'hear', ['look', 'cannot tell you what somebody said.']], ['Your brother sneezes just when the owl tells her secret.', 'hear', ['look', 'cannot tell you a secret that somebody said.']], ['You almost fall asleep, and now a goat is in the story. How did he get there?', 'hear', ['look', 'shows the goat, and not how he got there.']], ['The phone rings, and you miss how the hen got out of the barn.', 'hear', ['think', 'cannot tell you what you missed.']],
     ['The king was famished. You have never heard of famished.', 'ask', QUD_AGAIN], ['The path was perilous. You have never heard of perilous.', 'ask', QUD_AGAIN], ['The frog began to bellow. You have never heard of bellow.', 'ask', QUD_AGAIN], ['The bear felt drowsy. You have never heard of drowsy.', 'ask', QUD_AGAIN], ['The goat was stubborn. You have never heard of stubborn.', 'ask', QUD_AGAIN],
     ['The duck wears a funny hat. The words never say how it looks.', 'look', QUD_NEVER], ['The girl flies a kite. The words never say what color it is.', 'look', QUD_NEVER], ['They find a strange machine. The words never say what shape it is.', 'look', QUD_ASK_NOT], ['The pig builds a house. The words never say how big it is.', 'look', QUD_NEVER], ['A new animal comes to the farm. The words never say which one.', 'look', QUD_ASK_NOT],
     ['She left her ice in the sun, and she came back sad. The words never say why.', 'think', QUD_NEVER], ['He saw a bee on the flower, and he pulled his hand back fast. The words never say why.', 'think', QUD_NEVER], ['Grandpa looked at the dark clouds, and he went back for his umbrella. The words never say why.', 'think', QUD_ASK_NOT], ['The snow was deep, so she put on her thick boots. The words never say why.', 'think', QUD_ASK_NOT], ['The baby was asleep, so everybody whispered. The words never say why.', 'think', QUD_NEVER],
@@ -76725,10 +76746,9 @@ Object.assign(GENERATORS, {
     },
     'qud-see-helps': (rng) => {
         const who = pick(rng, QUD_WHO);
-        const a = pick(rng, QUD_WHO_IS);
+        const [a, b] = qudSome(rng, QUD_IS, 2);
         const [did, on] = pick(rng, QUD_DID);
         const thing = pick(rng, QUD_ON);
-        const b = pick(rng, QUD_ON_IS);
         const first = rng() < 0.5;
         const [answer, other, noun, else_] = first ? [a, b, who, thing] : [b, a, thing, who];
         return qudAsk(rng, { story: `Listen. The ${a} ${who} ${did} ${on} the ${b} ${thing}.`, listen: 'Listen, and make a picture in your mind.', prompt: `Which word helps you see the ${noun}?`, heard: true, answer, wrong: [[other, qudUp(other), `helps you see the ${else_}. Think about how the ${noun} looks.`], [did, qudUp(did), `tells what the ${who} did. It does not tell how the ${noun} looks.`]], key: `helps ${answer}`, explain: `The ${noun} is ${answer}, so ${answer} helps you see it.` });
@@ -76766,7 +76786,7 @@ const QUF_PAGE = { steps: 'a page of steps, with a number by each one', about: '
 const QUF_PLAN = { ask: 'a child asking a question', look: 'a child looking in a book', note: 'a hand writing a note', show: 'a child showing a drawing' };
 const QUF_WAY = { draw: 'a drawing on paper', sound: 'a mouth making a sound', act: 'a child acting it out', steps: 'a page of steps, with a number by each one' };
 const QUF_SPOT = { duck: 'pond', frog: 'pond', crab: 'beach', owl: 'forest', rabbit: 'field', cow: 'farm', hen: 'farm', sheep: 'farm', horse: 'farm' };
-const QUF_AWAY = { duck: ['forest', 'field'], frog: ['beach', 'farm'], crab: ['farm', 'forest', 'field'], owl: ['beach', 'pond'], rabbit: ['beach', 'pond'], cow: ['beach', 'forest', 'pond'], hen: ['beach', 'forest', 'pond'], sheep: ['beach', 'forest', 'pond'], horse: ['beach', 'forest', 'pond'] };
+const QUF_AWAY = { duck: ['forest', 'field'], frog: ['beach', 'farm'], crab: ['farm', 'forest', 'field'], owl: ['beach', 'pond'], rabbit: ['beach', 'pond'], cow: ['beach', 'forest', 'pond'], sheep: ['beach', 'forest', 'pond'] };
 const QUF_STEP_SAID = { dog: ['a dog getting wet', 'a dog with soap on it', 'the soap rinsing off a dog', 'a dog with a towel'], sand: ['a bucket full of sand', 'a bucket turned over', 'a bucket lifted off a sandcastle', 'a sandcastle with a flag'], ice: ['juice pouring into a cup', 'a stick going into the juice', 'the cup in the freezer', 'an ice pop out of its cup'],
     paper: ['a gift going into a box', 'a box with its lid on', 'a box with paper around it', 'a box with a ribbon on top'], leaf: ['a leaf on a table', 'paper over the leaf', 'a crayon rubbing the paper', 'a leaf print on the wall'], bird: ['a pot upside down', 'a dish on top of the pot', 'water pouring into the dish', 'a bird at the bird bath'] };
 const qufRead = (tok) => {
@@ -76864,7 +76884,7 @@ Object.assign(GENERATORS, {
         const tale = pick(rng, [hh.tale, hh.more])[0];
         const title = how ? h.title : h ? h.all : `All About ${qufAll(t)}`;
         const far = beast && rng() < 0.5 && pick(rng, QUF_BEASTS.filter((x) => x !== t));
-        return qubAsk(rng, { story: `You are the author. Your page is called ${title}.`, prompt: 'What could you write on it?', heard: true, answer: how ? step : fact, wrong: [[tale, 'That one', 'is made up, and this page tells true things.'], how ? [fact, 'That one', 'is true, but a page of steps tells what to do.'] : far ? [pick(rng, qufFacts(far)), 'That one', `is true, but it goes on a page about ${qufMany(far)}.`] : [step, 'That one', 'tells somebody what to do, and this page tells true things.']], key: h ? qufKey(t) : `about ${t}`,
+        return qubAsk(rng, { story: `You are the author. Your page is called ${title}.`, prompt: 'What could you write on it?', heard: true, answer: how ? step : fact, wrong: [[tale, 'That one', how ? 'is made up, and this page tells somebody what to do.' : 'is made up, and this page tells true things.'], how ? [fact, 'That one', 'is true, but a page of steps tells what to do.'] : far ? [pick(rng, qufFacts(far)), 'That one', `is true, but it goes on a page about ${qufMany(far)}.`] : [step, 'That one', 'tells somebody what to do, and this page tells true things.']], key: h ? qufKey(t) : `about ${t}`,
             explain: how ? 'That is one of the steps, so it helps your friend do it.' : `That is a true thing, so it belongs on a page called ${title}.` });
     },
 });
@@ -82686,7 +82706,7 @@ const QUA_TRAITS = {
 };
 const QUA_NEAR = [['brave', 'never'], ['careful', 'curious'], ['careful', 'shy'], ['brave', 'curious']];
 const quaNear = (a, b) => QUA_NEAR.some((p) => p.includes(a) && p.includes(b));
-const QUA_ALIKE = [['cow', 'calf'], ['duck', 'duckling'], ['chick', 'duckling'], ['cow', 'chick'], ['cow', 'cat'], ['chick', 'cat'], ['elephant', 'octopus'], ['elephant', 'bear'], ['octopus', 'bear'], ['octopus', 'bat'], ['ant', 'zebra'], ['pig', 'crab'], ['frog', 'snail'], ['hen', 'snail'], ['robin', 'turtle'], ['robin', 'caterpillar'], ['zebra', 'cat'], ['zebra', 'goat'], ['frog', 'caterpillar'], ['frog', 'turtle'], ['elephant', 'puppy'], ['duck', 'duckling'], ['chick', 'duckling']];
+const QUA_ALIKE = [['cow', 'calf'], ['duck', 'duckling'], ['chick', 'duckling'], ['cow', 'chick'], ['cow', 'cat'], ['chick', 'cat'], ['elephant', 'octopus'], ['elephant', 'bear'], ['octopus', 'bear'], ['octopus', 'bat'], ['ant', 'zebra'], ['pig', 'crab'], ['frog', 'snail'], ['hen', 'snail'], ['robin', 'turtle'], ['robin', 'caterpillar'], ['zebra', 'cat'], ['zebra', 'goat'], ['frog', 'caterpillar'], ['frog', 'turtle'], ['elephant', 'puppy']];
 const quaCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const quaName = (k) => quaCap(k);
 const quaSay = (s, k) => { const she = QUA_TALES[k].she; return s.replace(/\{h\}/g, quaName(k)).replace(/\{s\}/g, she ? 'she' : 'he').replace(/\{p\}/g, she ? 'her' : 'his').replace(/\{o\}/g, she ? 'her' : 'him').replace(/\{self\}/g, she ? 'herself' : 'himself'); };
@@ -82804,9 +82824,8 @@ function quaRetell(rng) {
     const k = pick(rng, QUA_WHO);
     const [x] = quaOther(rng, k, 1, (y) => y !== 'octopus');
     const tell = (a, b) => `${quaCap(quaSay(QUA_TALES[a].bad, k))}, so ${quaSay(QUA_TALES[b].did, k)}`;
-    const rows = [[tell(k, x), 'keeps the trouble, but it has a new fix.'], [tell(x, k), 'keeps the fix, but it has a new trouble.'], [tell(x, x), 'has a new trouble and a new fix.']];
-    const out = randInt(rng, 0, 2);
-    return quaAsk(rng, { k, story: quaBegun(k), prompt: 'Which tells the same story?', answer: tell(k, k), explain: 'It is shorter, and it keeps the same trouble and the same fix.', wrong: rows.filter((_, i) => i !== out).map(([c, why]) => [c, 'That telling', why]) });
+    const wrong = rng() < 0.5 ? [tell(k, x), 'keeps the trouble, but it has a new fix.'] : [tell(x, k), 'keeps the fix, but it has a new trouble.'];
+    return quaAsk(rng, { k, story: quaBegun(k), prompt: 'Which tells the same story?', answer: tell(k, k), explain: 'It is shorter, and it keeps the same trouble and the same fix.', wrong: [[wrong[0], 'That telling', wrong[1]]] });
 }
 const quaIs = (k) => `${quaName(k)} ${QUA_TRAITS[QUA_TALES[k].trait].is}`;
 function quaProof(rng) {
@@ -82820,18 +82839,19 @@ function quaProof(rng) {
     const rest = [long, pick(rng, [[quaCap(quaPart(k, 'want')), upTo], [t.by, `is about ${quaName(t.pal)}, not ${h}.`], ...(long === trouble ? [] : [trouble])])];
     return quaAsk(rng, { k, story: null, prompt: `Which part shows that ${quaIs(k)}?`, answer: quaCap(quaPart(k, 'shows')), explain: `The story never says it. That part shows it, since ${QUA_TRAITS[t.trait].means}.`, wrong: rest.map(([c, why]) => [c, 'That part', why]) });
 }
+const quaShort = (k) => `Listen. ${quaCap(QUA_TALES[k].bad.replace('{p}', `${quaName(k)}'s`).replace('{s}', quaName(k)))}. ${QUA_TALES[k].by}. Then ${quaPart(k, 'did')}.`;
 function quaWhy(rng) {
     const k = pick(rng, QUA_WHO);
     const t = QUA_TALES[k];
     const [x] = quaOther(rng, k, 1, (y) => y !== 'octopus');
     const because = (s) => `Because ${s}`;
-    return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${t.by}. Then ${quaPart(k, 'fixed')}.`, prompt: `Why did ${quaName(k)} ${quaPart(k, 'why')}?`, answer: because(quaPart(k, 'bad')), explain: `The story shows it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[because(t.by), quaName(t.pal), `is in the story, but ${quaName(t.pal)} is not why.`], [because(quaSay(QUA_TALES[x].bad, k)), 'That part', 'is not in this story.']] });
+    return quaAsk(rng, { k, story: quaShort(k), prompt: `Why did ${quaName(k)} ${quaPart(k, 'why')}?`, answer: because(quaPart(k, 'bad')), explain: `The story shows it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[because(t.by), quaName(t.pal), `is in the story, but ${quaName(t.pal)} is not why.`], [because(quaSay(QUA_TALES[x].bad, k)), 'That part', 'is not in this story.']] });
 }
 function quaSo(rng) {
     const k = pick(rng, QUA_WHO);
     const t = QUA_TALES[k];
     const [x] = quaOther(rng, k);
-    return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${t.by}. Then ${quaPart(k, 'fixed')}.`, prompt: 'What happened because of the trouble?', answer: `So ${quaPart(k, 'did')}`, explain: `So tells what came of it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[`So ${t.by}`, quaName(t.pal), 'is in the story, but that did not come from the trouble.'], [`So ${quaSay(QUA_TALES[x].did, k)}`, 'That part', 'is not in this story.']] });
+    return quaAsk(rng, { k, story: quaShort(k), prompt: 'What happened because of the trouble?', answer: `So ${quaPart(k, 'did')}`, explain: `The word so tells what came of it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[`So ${t.by}`, quaName(t.pal), 'is in the story, but that did not come from the trouble.'], [`So ${quaSay(QUA_TALES[x].did, k)}`, 'That part', 'is not in this story.']] });
 }
 function quaWorked(rng) {
     const k = pick(rng, QUA_WHO);
@@ -82842,7 +82862,7 @@ function quaWorked(rng) {
     const line = event ? quaLine(k, 'bad') : like ? `${quaIs(k)}.` : `${h} was happy at the end.`;
     const A = 'The story said it';
     const B = 'We worked it out';
-    return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${said && !event && like ? line : quaLine(k, 'shows')} ${quaLine(k, 'bad')} Then ${quaPart(k, 'fixed')}.${said && !event && !like ? ` ${line}` : ''}`, prompt: `${line} Did the story say it, or did we work it out?`, answer: said ? A : B, explain: said ? 'You heard those words in the story, so the story said it.' : 'The story never says those words. Its parts show it, so we worked it out.', wrong: [said ? [B, 'Working it out', 'is for what the story does not say, and you heard this in it.'] : [A, 'The story', 'never says those words. Listen for the part that shows it.']] });
+    return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${event || like ? `${said && !event ? line : quaLine(k, 'shows')} ${quaLine(k, 'bad')}` : `${quaLine(k, 'bad')} Then ${quaPart(k, 'fixed')}.${said ? ` ${line}` : ''}`}`, prompt: `Did the story say that ${event ? quaPart(k, 'bad') : line.replace(/\.$/, '')}, or did we work it out?`, answer: said ? A : B, explain: said ? 'You heard those words in the story, so the story said it.' : 'The story never says those words. Its parts show it, so we worked it out.', wrong: [said ? [B, 'Working it out', 'is for what the story does not say, and you heard this in it.'] : [A, 'The story', 'never says those words. Listen for the part that shows it.']] });
 }
 function quaShows(rng) {
     const k = pick(rng, QUA_WHO);
@@ -82877,7 +82897,7 @@ const QUA2_NEAR = [['share', 'help'], ['share', 'sorry'], ['truth', 'sorry'], ['
 const qua2Near = (a, b) => QUA2_NEAR.some((p) => p.includes(a) && p.includes(b));
 const QUA2_FABLES = {
     race: { teach: 'keep', set: 'Hare ran fast, and he stopped to take a nap', did: 'Slow Tortoise went on, step by step by step', end: 'Tortoise got there first', not: ['wait', 'careful'] },
-    dove: { teach: 'help', set: 'Ant fell in the pond, and Dove dropped a leaf for her to ride on', did: 'Later, Ant got Dove out of a net', end: 'They were both safe', not: ['brave', 'careful'] },
+    dove: { teach: 'help', set: 'Ant fell in the water, and Dove dropped a leaf for her to ride on', did: 'Later, Ant kept Dove from getting caught', end: 'They were both safe', not: ['brave', 'careful'] },
     wolf: { teach: 'truth', set: 'A boy called, Wolf, when no wolf was there, just for fun', did: 'When a wolf did come, nobody believed him', end: 'The sheep ran, and they all got home safe', not: ['help', 'brave', 'careful', 'sorry'] },
 };
 const qua2Fill = (s, h, x, t = '') => quaCap(quaSay(s.replace(/\{x\}/g, quaName(x)).replace(/\{t\}/g, t), h));
@@ -82913,13 +82933,13 @@ function qua2Part(rng) {
     const [k] = qua2Off(rng, s, 1);
     const h = pick(rng, QUA_WHO.filter((w) => !s.set.includes(quaName(w))));
     const [x] = quaOther(rng, h);
-    return quaAsk(rng, { k: s.teach, story: null, prompt: `Which part teaches us ${T.us}?`, answer: s.did, explain: `${s.did}. You can do that, too, so that part teaches it.`, wrong: [[s.set, 'That part', 'only tells how a story starts. Listen for what somebody does about it.'], [qua2Fill(QUA2_LESSONS[k].did, h, x), 'That part', `teaches us ${QUA2_LESSONS[k].us}.`]] });
+    return quaAsk(rng, { k: s.teach, story: null, prompt: `Which part teaches us ${T.us}?`, answer: s.did, explain: `${s.did}. You can do that, too, so that part teaches it.`, wrong: [[s.set, 'That part', 'only tells how a story starts. Listen for what somebody does about it.'], [k === 'keep' && rng() < 0.5 ? QUA2_FABLES.race.did : qua2Fill(QUA2_LESSONS[k].did, h, x), 'That part', `teaches us ${QUA2_LESSONS[k].us}.`]] });
 }
 function qua2Use(rng) {
     const s = qua2Tale(rng);
     const T = QUA2_LESSONS[s.teach];
     const who = pick(rng, T.who);
-    return quaAsk(rng, { k: s.teach, story: qua2Told(s), prompt: 'Who could use this story today?', answer: who, explain: `The story teaches us ${T.us}, and that can help ${quaLow(who)}.`, wrong: qua2Off(rng, s, 2).map((k) => [pick(rng, QUA2_LESSONS[k].who), 'That child', `needs a story that teaches us ${QUA2_LESSONS[k].us}.`]) });
+    return quaAsk(rng, { k: s.teach, story: `Listen. ${s.set}. ${s.did}.`, prompt: 'Who could use this story today?', answer: who, explain: `The story teaches us ${T.us}, and that can help ${quaLow(who)}.`, wrong: qua2Off(rng, s, 2).map((k) => [pick(rng, QUA2_LESSONS[k].who), 'That child', `needs a story that teaches us ${QUA2_LESSONS[k].us}.`]) });
 }
 const quaLow = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 function qua2Fits(rng) {
@@ -82933,17 +82953,17 @@ function qua2Fits(rng) {
 const QUA2_KINDS = { fable: 'A fable', fairy: 'A fairy tale', folk: 'A folktale', rhyme: 'A nursery rhyme' };
 const QUA2_OLD = {
     race: { kind: 'fable', name: 'The Tortoise and the Hare', told: ['Fast Hare took a nap, and slow Tortoise won the race. It teaches us to keep trying.', 'Hare laughed at slow Tortoise, and Tortoise won. The lesson is, do not laugh at others.'], sees: 'a tortoise in front of a sleeping hare', clue: 'Somebody fast took a nap, and somebody slow won' },
-    dove: { kind: 'fable', name: 'The Ant and the Dove', told: ['Dove helped little Ant, and later Ant helped Dove. It teaches us to help each other.', 'Ant fell in the pond, and Dove dropped a leaf to her. The lesson is, be kind.'], sees: 'an ant on a leaf and a dove', clue: 'Somebody little fell in the pond, and a friend dropped something down to ride on' },
+    dove: { kind: 'fable', name: 'The Ant and the Dove', told: ['Dove helped little Ant, and later Ant helped Dove. It teaches us to help each other.', 'Ant fell in the water, and Dove dropped a leaf to her. The lesson is, be kind.'], sees: 'an ant on a leaf and a dove', clue: 'Somebody little fell in the water, and a friend dropped something down to ride on' },
     crow: { kind: 'fable', name: 'The Crow and the Pitcher', told: ['Crow dropped in pebbles until the water came up. It teaches us to keep trying.', 'Crow could not reach her drink, so she used pebbles. The lesson is, stop and think.'], sees: 'a crow and pebbles in a pitcher', clue: 'Somebody was thirsty, and pebbles made the water come up' },
     wolf: { kind: 'fable', name: 'The Boy Who Cried Wolf', told: ['A boy called, Wolf, for fun, and soon nobody believed him. It teaches us to tell the truth.', 'A boy who minds the sheep fools everyone. The lesson is, tell the truth.'], sees: 'two sheep and a wolf behind a hill' },
     coach: { kind: 'fairy', name: 'Cinderella', told: ['Cinderella wanted to go to the dance, and a pumpkin turned into a coach.', 'A fairy waved her wand, and Cinderella had a new dress and shoes made of glass.'], sees: 'a coach made from a pumpkin', clue: 'A girl had no way to get to the dance, and then something from the garden gave her a ride' },
-    beans: { kind: 'fairy', name: 'Jack and the Beanstalk', told: ['Jack planted a bean, and in one night it grew up to the clouds.', 'Jack gave his cow away, and he got beans that were magic.'], sees: 'a beanstalk up to the clouds', clue: 'A boy planted something little, and by morning it was very, very tall' },
+    beans: { kind: 'fairy', name: 'Jack and the Beanstalk', told: ['Jack got some beans, and in one night a beanstalk grew up to the clouds.', 'Jack gave his cow away, and he got beans that were magic.'], sees: 'a beanstalk up to the clouds', clue: 'A boy gave his cow away for something little, and by morning it was very, very tall' },
     prince: { kind: 'fairy', name: 'The Frog Prince', told: ['A frog got a gold ball out of the well, and then the frog turned into a prince.', 'A frog could talk, and one day he turned into a prince.'], sees: 'a frog with a crown', clue: 'Somebody green got a gold ball back, and he was a king\'s son all along' },
-    elves: { kind: 'fairy', name: 'The Elves and the Shoemaker', told: ['A shoemaker went to bed, and tiny elves came and made the shoes for him.', 'Every night, magic elves as small as your hand made a pair of shoes.'] },
-    redhen: { kind: 'folk', foil: 'fairy', name: 'The Little Red Hen', told: ['Who will help me? asked the Little Red Hen. Not I, said Duck. Not I, said Cat. Not I, said Dog.', 'Long ago, people told this one out loud. Not I, not I, not I, they all said to the Little Red Hen.'], sees: 'a red hen and a loaf of bread', clue: 'Nobody would help her bake, so she did it all by herself' },
+    elves: { kind: 'fairy', name: 'The Elves and the Shoemaker', told: ['A shoemaker went to bed, and tiny elves came and made the shoes for him.', 'Every night, two little magic elves came and made a pair of shoes.'] },
+    redhen: { kind: 'folk', foil: 'fairy', name: 'The Little Red Hen', told: ['The Little Red Hen asked, Who will help me? Not I, said Duck. Not I, said Cat. Not I, said Dog.', 'Long ago, people told this one out loud. Not I, not I, not I, they all said to the Little Red Hen.'], sees: 'a red hen and a loaf of bread', clue: 'Nobody would help her bake, so she did it all by herself' },
     turnip: { kind: 'folk', foil: 'fairy', name: 'The Great Big Turnip', told: ['Grandpa pulled. Grandma pulled, too. The dog pulled, too. The cat pulled, too. Out came the turnip!', 'Long ago, people told this one out loud. They pulled, and pulled, and pulled on a great big turnip.'], sees: 'animals pulling a big turnip', clue: 'They all pulled, and pulled, and pulled, and out of the ground it came' },
     mitten: { kind: 'folk', foil: 'fable', name: 'The Mitten', told: ['A mouse got in the mitten. A frog got in, too. A rabbit got in, too. A bear got in, too!', 'Long ago, people told this one out loud. One, and one more, and one more got in a lost mitten.'], sees: 'animals inside a mitten', clue: 'It was cold, and one animal after another got in to be warm' },
-    soup: { kind: 'folk', foil: 'fairy', name: 'Stone Soup', told: ['One friend put in a carrot. One friend put in a bean. One friend put in an onion. They all had soup!', 'Long ago, people told this one out loud. One by one by one, they each put something in the soup.'] },
+    soup: { kind: 'folk', foil: 'fairy', name: 'Stone Soup', told: ['One friend put in a carrot. One friend put in a potato. One friend put in an onion. They all had soup!', 'Long ago, people told this one out loud. One by one by one, they each put something in the soup.'] },
     clock: { kind: 'rhyme', name: 'Hickory Dickory Dock', told: ['Hickory, dickory, dock. The mouse ran up the clock.'], rhymes: ['Dock', 'clock'], prose: 'A mouse saw a big clock, and he ran all the way up.', sees: 'a mouse on a tall clock', clue: 'Somebody little ran up, and then it struck one' },
     wall: { kind: 'rhyme', name: 'Humpty Dumpty', told: ['Humpty Dumpty sat on a wall. Humpty Dumpty had a great fall.'], rhymes: ['Wall', 'fall'], prose: 'An egg sat on a wall, and then it fell off and broke.', sees: 'an egg with a face on a wall', clue: 'Somebody round sat up high, and then he had a great fall' },
     moon: { kind: 'rhyme', name: 'Hey Diddle Diddle', told: ['Hey, diddle, diddle, the cat and the fiddle. The cow jumped over the moon.'], rhymes: ['Diddle', 'fiddle'], prose: 'A cat had a fiddle, and a cow jumped over a fence.', sees: 'a cow over the moon', clue: 'A farm animal jumped higher than anyone ever did' },
@@ -83157,7 +83177,7 @@ function qua3When(rng) {
     const one = rng() < 0.5;
     const says = { before: one ? `I see ${h} on the cover. What could this book be about?` : `The title is, ${QUA3_MORE[k].title}. What could it be about?`, while: one ? `Oh no, ${qua3Low(k)}! What will ${h} do now?` : `${quaCap(quaPart(k, 'tried')).split(', and ')[0]}. Will that work?`, after: one ? `So ${quaPart(k, 'did')}. Was my guess right?` : `It all came out fine. What did ${h} learn?` }[at];
     const why = { before: 'is for the cover and the title, when the book is still closed.', while: 'is for the middle, when we do not know yet what comes next.', after: 'is for the end, when we know how it all came out.' };
-    return quaAsk(rng, { k, story: `Listen. ${says}`, prompt: 'When do we ask that?', answer: QUA3_WHEN[at], explain: { before: 'The book is still closed, and we make a guess from the cover or the title. That is before we read.', while: 'We are in the middle of the book, and we do not know what comes next. That is while we read.', after: 'We know how it all came out. That is after we read.' }[at], wrong: Object.keys(QUA3_WHEN).filter((x) => x !== at).map((x) => [QUA3_WHEN[x], QUA3_WHEN[x], why[x]]) });
+    return quaAsk(rng, { k, story: `Listen. ${says}`, prompt: 'When do we ask this?', answer: QUA3_WHEN[at], explain: { before: 'The book is still closed, and we make a guess from the cover or the title. That is before we read.', while: 'We are in the middle of the book, and we do not know what comes next. That is while we read.', after: 'We know how it all came out. That is after we read.' }[at], wrong: Object.keys(QUA3_WHEN).filter((x) => x !== at).map((x) => [QUA3_WHEN[x], QUA3_WHEN[x], why[x]]) });
 }
 function qua3Guess(rng) {
     const k = pick(rng, QUA_WHO);
@@ -83253,7 +83273,7 @@ const QUA3_ME = QUA_WHO.filter((k) => QUA3_MORE[k].me);
 function qua3Me(rng) {
     const k = pick(rng, QUA3_ME);
     const xs = qua3Other(rng, k, 2, (x) => !!QUA3_MORE[x].me && !(QUA3_KIND[k] && QUA3_KIND[x] && qua3Clash(QUA3_KIND[k], QUA3_KIND[x])));
-    return quaAsk(rng, { k, story: `Listen to ${quaName(k)}'s day. ${qua3Bad(k)}${rng() < 0.5 ? '' : `, so ${quaPart(k, 'did')}`}.`, prompt: 'Which child had a day like that?', answer: QUA3_MORE[k].me, explain: `${qua3Bad(k)}. The things are not the same, but what happened is a lot alike.`, wrong: xs.map((x) => [QUA3_MORE[x].me, 'That child', `had a day more like ${quaName(x)}'s, and this story is about ${quaName(k)}.`]) });
+    return quaAsk(rng, { k, story: `Listen to ${quaName(k)}'s day. ${qua3Bad(k)}${rng() < 0.5 ? '' : `, so ${quaPart(k, 'did')}`}.`, prompt: 'Which child had a day like this one?', answer: QUA3_MORE[k].me, explain: `${qua3Bad(k)}. The things are not the same, but what happened is a lot alike.`, wrong: xs.map((x) => [QUA3_MORE[x].me, 'That child', `had a day more like ${quaName(x)}'s, and this story is about ${quaName(k)}.`]) });
 }
 const QUA3_TOWN = QUA_WHO.filter((k) => QUA3_MORE[k].town);
 const QUA3_WORK = [['snail', 'goat'], ['zebra', 'robin'], ['zebra', 'cat'], ['pig', 'robin'], ['ant', 'turtle'], ['cat', 'snail'], ['zebra', 'snail'], ['bee', 'turtle'], ['zebra', 'goat'], ['duck', 'turtle']];
@@ -83265,7 +83285,7 @@ function qua3Town(rng) {
             xs.push(x);
     const M = QUA3_MORE;
     return rng() < 0.5 ? quaAsk(rng, { k, story: `Listen. ${qua3Bad(k)}. Then ${quaPart(k, 'fixed')}.`, prompt: 'Who does something like that in a town?', answer: M[k].town, explain: `${quaCap(quaPart(k, 'did'))}, and people in a town do something like it.`, wrong: xs.map((x) => [M[x].town, 'That one', `is more like what ${quaName(x)} did in another story.`]) })
-        : quaAsk(rng, { k, story: `Listen. ${M[k].town}`, prompt: 'Which story picture is like that?', answer: quaScene(k, 'fix'), explain: `${quaCap(quaPart(k, 'did'))}, and people in a town do something like it.`, wrong: xs.map((x) => [quaScene(x, 'fix'), 'That picture', `is more like this. ${M[x].town}`]) });
+        : quaAsk(rng, { k, story: `Listen. ${M[k].town}`, prompt: 'Which story picture is like this?', answer: quaScene(k, 'fix'), explain: `${quaCap(quaPart(k, 'did'))}, and people in a town do something like it.`, wrong: xs.map((x) => [quaScene(x, 'fix'), 'That picture', `is more like this. ${M[x].town}`]) });
 }
 const QUA3_THINK = [(L) => `I liked ${L}.`, () => 'I did not like it.', (L) => `${quaCap(L)} made me smile.`, () => 'What a fun book!', (L) => `The best part is ${L}.`, () => 'It was too short for me.'];
 const QUA3_FACT = [(k) => [`I saw ${quaName(k)} and a friend on the cover.`, 'tells what is on the cover. It does not tell what anyone thinks of it.'], (k) => [`It happens ${qua3In(qua3At(k))} ${QUA_TIMES[QUA_TALES[k].when][1]}.`, 'tells where and when. It does not tell what anyone thinks of it.'], (k) => [quaLine(k, 'fixed'), 'tells what happened. It does not tell what anyone thinks of it.'], (k) => [`It is about ${quaName(k)}.`, 'tells who it is about. It does not tell what anyone thinks of it.'], () => ['It has ten pages.', 'tells how long it is. It does not tell what anyone thinks of it.'], () => ['My grown-up read it to me today.', 'tells who was reading. It does not tell what anyone thinks of it.']];
@@ -83418,7 +83438,7 @@ Object.assign(GENERATORS, {
     'que-plan-order': (rng) => {
         const k = pick(rng, QUE_WHICH);
         const S = QUE_PLANS[k].say;
-        const mixed = pick(rng, [[3, 1, 2], [3, 2, 1], [2, 1, 3], [2, 3, 1], [1, 3, 2]]);
+        const mixed = pick(rng, [[3, 1, 2], [2, 1, 3], [2, 3, 1], [1, 3, 2]]);
         const word = { 1: 'At the beginning', 2: 'In the middle', 3: 'At the end' };
         return { ...stepsQuestion(rng, { story: `Listen. ${mixed.map((n) => `${word[n]}, ${queLow(S[n - 1])}`).join(' ')}`, prompt: 'Tap the beginning, then the middle, and then the end.', steps: [1, 2, 3].map((n) => queT(`${k}.${n}`)), others: [queT(`${queOther(rng, QUE_WHICH, [k])[0]}.${randInt(rng, 1, 3)}`)], explain: `Now it is in order, and one drawing is from another story. ${S.join(' ')}` }), aboutWords: [`plan ${k}`] };
     },
@@ -83943,7 +83963,7 @@ const QUC_HALF = {
 };
 const QUC_PARTS = ['Who', 'What they do', 'Nothing'];
 const QUC_LISTEN = 'Listen to the words.';
-const QUC_FIN = [['the bear', 'reads', 'reads a very funny book'], ['my sister', 'rides', 'rides a shiny red bike'], ['the baby', 'sleeps', 'sleeps all night'], ['the dog', 'digs', 'digs a big hole'], ['Grandpa', 'sings', 'sings a silly song'], ['the duck', 'swims', 'swims in the pond'], ['the frog', 'hops', 'hops over the big log'], ['the cat', 'climbs', 'climbs up the tall tree'], ['my teacher', 'paints', 'paints a picture'], ['the bird', 'flies', 'flies back to its nest']];
+const QUC_FIN = [['the bear', 'reads', 'reads a very funny book'], ['my sister', 'rides', 'rides a shiny red bike'], ['the baby', 'sleeps', 'sleeps all night'], ['the dog', 'digs', 'digs a big hole'], ['Grandpa', 'sings', 'sings a silly song'], ['the duck', 'swims', 'swims in the pond'], ['the frog', 'hops', 'hops over the big log'], ['the cat', 'climbs', 'climbs up the tall tree'], ['my teacher', 'paints', 'paints a picture'], ['the bird', 'flies', 'flies over the tall trees']];
 const QUC_EXTRA = { when: [['in the morning', 'before the sun comes up'], ['after lunch', 'after a big lunch']], where: [['on a rug', 'on the soft blue rug'], ['by the door', 'by the big front door']], how: [['very fast', 'as fast as can be'], ['softly', 'very, very softly']] };
 const QUC_ELSE = [['and the cat', 'and the little black cat'], ['and a goat', 'and a goat with a bell'], ['and the pig', 'and the pig in the mud']];
 const QUC_BOTH = ['the big fluffy cat with the long tail', 'the baby', 'my funny little sister', 'Grandpa', 'the brown horse in the barn', 'a dog', 'the boy with the red hat', 'our old gray dog'];
@@ -84066,7 +84086,7 @@ Object.assign(GENERATORS, {
         const an = rng() < 0.5;
         const [yes, no] = an ? [QUC_AN, QUC_A] : [QUC_A, QUC_AN];
         const answer = pick(rng, yes);
-        return qucAsk(rng, { prompt: `Which word goes after ${an ? 'an' : 'a'}?`, heard: true, answer, wrong: qucSome(rng, no, 2).map((w) => [w, `The word ${w}`, an ? `goes after a. We say ${qucA(w)}.` : `goes after an. We say ${qucA(w)}.`]), key: `quc an ${answer}`, explain: `We say ${qucA(answer)}.` });
+        return qucAsk(rng, { prompt: `Which word goes after the word ${an ? 'an' : 'a'}?`, heard: true, answer, wrong: qucSome(rng, no, 2).map((w) => [w, `The word ${w}`, an ? `goes after a. We say ${qucA(w)}.` : `goes after an. We say ${qucA(w)}.`]), key: `quc an ${answer}`, explain: `We say ${qucA(answer)}.` });
     },
     'quc-little-both': (rng) => {
         const t = pick(rng, QUC_IS);
@@ -84086,7 +84106,7 @@ const QUC_LINES = [
     { text: 'The hat is from Deb.', word: 'hat', near: ['hit', 'hot'], name: 'Deb' }, { text: 'The pen is from Viv.', word: 'pen', near: ['pan', 'pin'], name: 'Viv' }, { text: 'My dog is Max.', word: 'dog', near: ['dig', 'dug'], name: 'Max' }, { text: 'The bug is on Ben.', word: 'bug', near: ['big', 'bag'], name: 'Ben' },
     { text: 'We can go to Kim.', word: 'can', near: [], name: 'Kim' }, { text: 'I can get Meg a cup.', word: 'cup', near: ['cap', 'cub'], name: 'Meg' }, { text: 'He and Gil are wet.', word: 'wet', near: [], name: 'Gil' }, { text: 'The map is from Sam.', word: 'map', near: ['mop', 'nap'], name: 'Sam' },
 ];
-const QUC_NAMES = ['Gil', 'Deb', 'Viv', 'Sam', 'Ben', 'Meg', 'Max', 'Kim'];
+const QUC_NAMES = ['Gil', 'Deb', 'Viv', 'Sam', 'Ben', 'Meg', 'Max', 'Kim', 'Tom', 'Ned', 'Pam', 'Dan'];
 const QUC_NOTNAMES = ['van', 'pen', 'map', 'hat', 'cup', 'dog', 'cat', 'bed', 'pig', 'bug', 'log', 'net'];
 const qucGap = (w) => w.replace(/[aeiou]/, '');
 const QUC_SLIPS = {
@@ -84098,6 +84118,7 @@ const QUC_LOOK = { start: 'Look at the very first letter.', name: 'Look at the n
 const qucShould = (l) => ({ story: `This should say, ${l.text}`, listen: 'Listen, and look at this sentence.', unvoiced: 'For the grown-up: read the sentence below aloud the way it should sound.' });
 const qucPrint = (text) => ({ kind: 'print', text });
 const qucWords = (s) => s.replace('.', '').split(' ');
+const qucThat = (w) => (/^(?:is|has)$/i.test(w) ? 'That word' : `The word ${w}`);
 Object.assign(GENERATORS, {
     'quc-check-what': (rng) => {
         const l = pick(rng, QUC_LINES);
@@ -84126,7 +84147,7 @@ Object.assign(GENERATORS, {
         const one = s === 'name' ? first : l.name || rest[rest.length - 1];
         const wrong = [one, pick(rng, rest.filter((w) => w !== one))];
         return qucAsk(rng, { ...qucShould(l), prompt: 'Which word needs a big letter?', show: qucPrint(line), answer: `print:${answer}`, key: `quc big ${l.text}`, explain: s === 'name' ? `${l.name} is a name, so it starts with a big letter.` : 'It is the first word, so it starts with a big letter.',
-            wrong: wrong.map((w) => [`print:${w}`, `The word ${w}`, /^[A-Z]/.test(w) ? 'has a big letter already.' : 'is not first, and it is not a name.']) });
+            wrong: wrong.map((w) => [`print:${w}`, qucThat(w), /^[A-Z]/.test(w) ? 'has a big letter already.' : 'is not first, and it is not a name.']) });
     },
     'quc-check-name': (rng) => {
         const n = pick(rng, QUC_NAMES).toLowerCase();
@@ -84141,7 +84162,7 @@ Object.assign(GENERATORS, {
         const gap = qucGap(l.word);
         const rest = qucWords(l.text).filter((w) => w !== l.word && w.length > 1);
         const wrong = shuffle(rng, rest).sort((a, b) => (a.length === 2 ? 0 : 1) - (b.length === 2 ? 0 : 1)).slice(0, 2);
-        return qucAsk(rng, { ...qucShould(l), prompt: 'Which word is missing a letter?', show: qucPrint(line), answer: `print:${gap}`, key: `quc word ${l.text}`, explain: `It should be ${l.word}. It needs a letter for its middle sound.`, wrong: wrong.map((w) => [`print:${w}`, `The word ${w}`, 'has all its letters. Read the next one.']) });
+        return qucAsk(rng, { ...qucShould(l), prompt: 'Which word is missing a letter?', show: qucPrint(line), answer: `print:${gap}`, key: `quc word ${l.text}`, explain: `It should be ${l.word}. It needs a letter for its middle sound.`, wrong: wrong.map((w) => [`print:${w}`, qucThat(w), 'has all its letters. Read the next one.']) });
     },
     'quc-check-fix': (rng) => {
         const l = pick(rng, QUC_LINES.filter((x) => x.near.length));
@@ -123268,7 +123289,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-25 06:54 PM CST';
+const BUILD_STAMP = '2026-12-25 11:11 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -134013,12 +134034,13 @@ const qst2Board5 = (lit, sw) => {
     const spots = {};
     const keys = QST2UI_ROWS.flatMap((row, r) => { let x = 4 + [0, 3.4, 5, 0, 24][r]; return row.map((k) => { const w = k === 'space' ? 46 : k === 'back' ? 100 - 4 - x : k === 'enter' ? 100 - 4 - x : k === 'shift' ? 12.6 : pitch; const at = { k, x: x + w / 2, y: rowY(r), w: w - 1, h: 13 }; x += w; spots[k] = at; return at; }); });
     const L = spots[lit];
-    const big = lit === 'space' ? 1.12 : 1.5;
+    const big = lit === 'space' ? 1.12 : L.w > 9 ? 1.22 : 1.36;
     const lx = Math.max(L.w * big / 2 + 3, Math.min(97 - L.w * big / 2, L.x));
+    const underHand = (a) => a.k.length === 1 && lit !== 'space' && a.y > L.y + 8 && a.y < L.y + 48 && Math.abs(a.x - lx) < 10;
     return react_1.default.createElement("g", null,
         react_1.default.createElement("rect", { width: "100", height: "100", fill: QST2UI.wall }),
         react_1.default.createElement("rect", { x: "1.6", y: "9", width: "96.8", height: "80", rx: "5", fill: QST2UI.case, ...qst2St(sw) }),
-        keys.filter((a) => a.k !== lit).map((a) => react_1.default.createElement("g", { key: a.k, transform: `translate(${a.x} ${a.y})` }, qst2KeyFace(a.k, a.w, a.h, sw * 0.6, false))),
+        keys.filter((a) => a.k !== lit).map((a) => react_1.default.createElement("g", { key: a.k, transform: `translate(${a.x} ${a.y})` }, qst2KeyFace(underHand(a) ? ' ' : a.k, a.w, a.h, sw * 0.6, false))),
         react_1.default.createElement("g", { transform: `translate(${lx} ${L.y})` }, qst2KeyFace(lit, L.w * big, L.h * big, sw * 1.2, true)),
         qst2Hand(lx + (lit === 'space' ? 14 : 0), L.y + (lit === 'space' ? 15 : 22), lit === 'space' ? 0.62 : 0.62, 0, sw));
 };
@@ -136357,8 +136379,8 @@ const quaLock = (sw, x, y, k = 1) => react_1.default.createElement("g", { transf
     react_1.default.createElement("path", { d: "M15 23 V30", stroke: OH1_INK, strokeWidth: "4", strokeLinecap: "round" }));
 const quaShell = (sw, open) => react_1.default.createElement("g", null,
     open ? react_1.default.createElement("path", { d: "M18 58 Q16 26 50 20 Q84 26 82 58 Q50 70 18 58 Z", fill: "#E7A9A0", ...quaSt(sw) }) : null,
-    react_1.default.createElement("path", { d: open ? 'M18 66 Q50 54 82 66 Q76 88 50 90 Q24 88 18 66 Z' : 'M14 62 Q18 34 50 32 Q82 34 86 62 Q80 88 50 90 Q20 88 14 62 Z', fill: "#D98C82", ...quaSt(sw) }),
-    open ? react_1.default.createElement("circle", { cx: "50", cy: "62", r: "7", fill: "#FFFFFF", ...quaSt(sw) }) : react_1.default.createElement("path", { d: "M14 62 H86 M50 33 V60 M32 37 L38 60 M68 37 L62 60 M50 64 V89 M34 64 L38 86 M66 64 L62 86", fill: "none", ...quaSt(sw) }));
+    react_1.default.createElement("path", { d: open ? 'M18 66 Q50 54 82 66 Q76 88 50 90 Q24 88 18 66 Z' : 'M40 88 L38 80 Q12 66 10 46 Q14 36 22 36 Q26 24 37 25 Q50 14 63 25 Q74 24 78 36 Q86 36 90 46 Q88 66 62 80 L60 88 Z', fill: "#D98C82", ...quaSt(sw) }),
+    open ? react_1.default.createElement("circle", { cx: "50", cy: "62", r: "7", fill: "#FFFFFF", ...quaSt(sw) }) : react_1.default.createElement("path", { d: "M50 78 V21 M45 78 L37 26 M55 78 L63 26 M41 78 L22 37 M59 78 L78 37 M38 80 H62", fill: "none", ...quaSt(sw) }));
 const quaFence = (sw, gap) => react_1.default.createElement("g", null,
     [2, 21, 40, 59, 78].map((x) => react_1.default.createElement("path", { key: x, d: `M${x} ${gap && x > 30 && x < 70 ? 72 : 92} V26 L${x + 8.5} 14 L${x + 17} 26 V${gap && x > 30 && x < 70 ? 72 : 92} Z`, fill: QUAUI.wood, ...quaSt(sw) })),
     react_1.default.createElement("path", { d: "M0 38 H100", stroke: OH1_INK, strokeWidth: 6 + 2 * sw }),
@@ -136368,19 +136390,23 @@ const quaBigLeaf = (sw, bite) => react_1.default.createElement("g", null,
     react_1.default.createElement("path", { d: "M4 50 Q28 8 74 12 Q98 16 97 28 Q90 76 48 80 Q18 80 4 50 Z", fill: "#5FA850", ...quaSt(sw) }),
     react_1.default.createElement("path", { d: "M4 50 Q46 46 92 24 M30 47 L34 26 M52 41 L56 20 M34 47 L44 70 M58 39 L72 60", fill: "none", stroke: "#2F6A35", strokeWidth: "2.6", strokeLinecap: "round" }),
     bite ? react_1.default.createElement("g", null,
-        react_1.default.createElement("circle", { cx: "58", cy: "44", r: "22", fill: QUAUI.dusk, ...quaSt(sw) }),
-        react_1.default.createElement("circle", { cx: "58", cy: "44", r: "13", fill: "#FBEFC2", ...quaSt(sw * 0.8) })) : null);
+        react_1.default.createElement("path", { d: "M37 42 Q33 28 47 27 Q54 17 65 24 Q80 22 80 38 Q88 50 76 57 Q68 68 56 62 Q40 63 37 42 Z", fill: QUAUI.dusk, ...quaSt(sw) }),
+        react_1.default.createElement("path", { d: "M62 29 A14 14 0 1 0 71 52 A12 12 0 0 1 62 29 Z", fill: "#FBEFC2", ...quaSt(sw * 0.6) }),
+        react_1.default.createElement("circle", { cx: "72", cy: "35", r: "1.9", fill: "#FBEFC2" })) : null);
 const quaSnowCow = (sw, on, k = 1) => { const head = react_1.default.createElement("g", null,
     react_1.default.createElement("circle", { cx: "0", cy: "0", r: k * 15, fill: "#FFFFFF", ...quaSt(sw) }),
     react_1.default.createElement("path", { d: `M${-13 * k} ${-9 * k} L${-22 * k} ${-14 * k} L${-16 * k} ${-2 * k} Z M${13 * k} ${-9 * k} L${22 * k} ${-14 * k} L${16 * k} ${-2 * k} Z`, fill: "#FFFFFF", ...quaSt(sw) }),
     react_1.default.createElement("ellipse", { cx: "0", cy: 6 * k, rx: 9 * k, ry: 6 * k, fill: "#F0B6B0", ...quaSt(sw * 0.8) }),
     react_1.default.createElement("circle", { cx: -5 * k, cy: -4 * k, r: "2.2", fill: OH1_INK }),
-    react_1.default.createElement("circle", { cx: 5 * k, cy: -4 * k, r: "2.2", fill: OH1_INK })); return react_1.default.createElement("g", null,
+    react_1.default.createElement("circle", { cx: 5 * k, cy: -4 * k, r: "2.2", fill: OH1_INK })); const cow = react_1.default.createElement("g", null,
     react_1.default.createElement("path", { d: "M34 92 V74 M74 92 V74", stroke: OH1_INK, strokeWidth: 12 + 2 * sw }),
     react_1.default.createElement("path", { d: "M34 90 V74 M74 90 V74", stroke: "#FFFFFF", strokeWidth: "12" }),
     react_1.default.createElement("ellipse", { cx: "54", cy: "64", rx: "31", ry: "20", fill: "#FFFFFF", ...quaSt(sw) }),
-    react_1.default.createElement("path", { d: "M46 52 Q56 48 62 56 Q58 66 48 62 Z M70 66 Q78 62 80 70 Q74 76 70 72 Z", fill: "#4F5A60" }),
-    on ? react_1.default.createElement("g", { transform: "translate(24 42)" }, head) : react_1.default.createElement("g", { transform: "translate(28 72) rotate(-40)" }, head)); };
+    react_1.default.createElement("path", { d: "M46 52 Q56 48 62 56 Q58 66 48 62 Z M70 66 Q78 62 80 70 Q74 76 70 72 Z", fill: "#4F5A60" })); return on ? react_1.default.createElement("g", null,
+    cow,
+    react_1.default.createElement("g", { transform: "translate(24 42)" }, head)) : react_1.default.createElement("g", null,
+    react_1.default.createElement("g", { transform: "translate(30 10) scale(0.8)" }, cow),
+    react_1.default.createElement("g", { transform: "translate(24 68) rotate(-62)" }, head)); };
 const quaPot = (sw, x, y, hot, k = 1) => react_1.default.createElement("g", { transform: `translate(${x} ${y}) scale(${k})` },
     react_1.default.createElement("path", { d: "M2 14 H-8 M58 14 H68", stroke: OH1_INK, strokeWidth: "7", strokeLinecap: "round" }),
     react_1.default.createElement("path", { d: "M2 6 H58 V34 Q58 46 46 46 H14 Q2 46 2 34 Z", fill: "#C9483A", ...quaSt(sw / k) }),
@@ -136408,10 +136434,9 @@ const QUA_ART = {
         [[44, 72, -8], [66, 74, 16], [55, 54, 34], [80, 60, -30], [80, 80, 4]].map(([x, y, r]) => react_1.default.createElement("rect", { key: x + y, x: x - 9, y: y - 7, width: "19", height: "14", rx: "1.6", transform: `rotate(${r} ${x} ${y})`, fill: "#E3B66C", ...quaSt(sw) })),
         quaPet('pig', -4, 46, 0.5)),
     'pig.try': (sw) => react_1.default.createElement("g", null,
-        [40, 50, 60, 70, 80].map((x, i) => react_1.default.createElement("path", { key: x, d: `M${x} 92 L${x + (i % 2 ? 6 : 2)} 40`, stroke: OH1_INK, strokeWidth: 5 + 2 * sw, strokeLinecap: "round" })),
-        [40, 50, 60, 70, 80].map((x, i) => react_1.default.createElement("path", { key: x, d: `M${x} 92 L${x + (i % 2 ? 6 : 2)} 40`, stroke: "#A06A34", strokeWidth: "5", strokeLinecap: "round" })),
-        react_1.default.createElement("path", { d: "M36 56 L90 50 M36 76 L92 74", stroke: OH1_INK, strokeWidth: 5 + 2 * sw, strokeLinecap: "round" }),
-        react_1.default.createElement("path", { d: "M36 56 L90 50 M36 76 L92 74", stroke: "#C48A4C", strokeWidth: "5", strokeLinecap: "round" }),
+        ['M36 88 L94 84', 'M60 88 L68 44', 'M42 72 L92 66', 'M42 92 L86 56', 'M52 60 L92 92'].map((d) => react_1.default.createElement("g", { key: d, strokeLinecap: "round" },
+            react_1.default.createElement("path", { d: d, stroke: OH1_INK, strokeWidth: 5 + 2 * sw }),
+            react_1.default.createElement("path", { d: d, stroke: /^M(?:36|42 72)/.test(d) ? '#C48A4C' : '#A06A34', strokeWidth: "5" }))),
         quaPet('pig', -6, 46, 0.5)),
     'pig.fix': (sw) => react_1.default.createElement("g", null,
         [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => { const x = 40 + c * 17 - (r % 2 ? 8 : 0); const a = Math.max(38, x); const b = Math.min(97, x + 17); return b > a ? react_1.default.createElement("rect", { key: `${r}${c}`, x: a, y: 40 + r * 13, width: b - a, height: "13", fill: "#C2583C", ...quaSt(sw) }) : null; })),
@@ -136557,7 +136582,9 @@ const QUA_ART = {
         react_1.default.createElement("path", { d: "M30 94 Q32 66 52 62 Q76 62 80 94 Z", fill: "#8E979C", ...quaSt(sw) }),
         quaPet('caterpillar', 32, 28, 0.44),
         react_1.default.createElement("path", { d: "M4 6 H96 Q88 30 50 28 Q12 28 4 6 Z", fill: "#5FA850", ...quaSt(sw) })),
-    'caterpillar.fix': (sw) => quaBigLeaf(sw, true),
+    'caterpillar.fix': (sw) => react_1.default.createElement("g", null,
+        quaBigLeaf(sw, true),
+        quaPet('caterpillar', 4, 62, 0.4)),
     'bear.trouble': (sw) => react_1.default.createElement("g", null,
         [[20, 78, 17], [52, 82, 15], [82, 78, 15], [36, 60, 13], [66, 60, 15]].map(([x, y, r]) => react_1.default.createElement("path", { key: x, d: `M${x - r} ${y + r * 0.6} Q${x - r} ${y - r * 0.6} ${x - r * 0.2} ${y - r * 0.8} Q${x + r} ${y - r * 0.6} ${x + r} ${y + r * 0.6} Z`, fill: "#9AA3A8", ...quaSt(sw) })),
         quaPet('bear', 26, 0, 0.44)),
@@ -136615,7 +136642,7 @@ const QUA_ART = {
         react_1.default.createElement("rect", { x: "32", y: "54", width: "18", height: "18", fill: "#FFE27A", ...quaSt(sw) }),
         react_1.default.createElement("path", { d: "M41 54 V72 M32 63 H50", stroke: OH1_INK, strokeWidth: sw }),
         react_1.default.createElement("rect", { x: "58", y: "58", width: "13", height: "28", fill: "#5E3D1C", ...quaSt(sw) })),
-    'calf.trouble': (sw) => quaSnowCow(sw, false, 1.5),
+    'calf.trouble': (sw) => quaSnowCow(sw, false, 1.15),
     'calf.try': (sw) => react_1.default.createElement("g", null,
         react_1.default.createElement("circle", { cx: "50", cy: "50", r: "33", fill: "#FFFFFF", ...quaSt(sw) }),
         react_1.default.createElement("path", { d: "M18 42 Q50 62 82 42 L83 54 Q50 74 17 54 Z", fill: "#8B5A2B", ...quaSt(sw) }),
@@ -137049,7 +137076,7 @@ function useBeatNow(watch) {
             }
             const words = now.text.replace(/[\s.!?]+$/, '');
             const guess = qudMsTo(words, words.length);
-            if (guess > 900) {
+            if (ev.whole && guess > 900) {
                 const k = (Date.now() - now.at) / guess;
                 if (k > 0.4 && k < 2.5)
                     qudPace = (qudPace + k) / 2;
@@ -137278,8 +137305,10 @@ const QUE_ART = {
         react_1.default.createElement("rect", { y: "44", width: "100", height: "56", fill: "#D8B98A" }),
         react_1.default.createElement("path", { d: "M0 44 H100", ...queSt(sw) }),
         react_1.default.createElement("path", { d: "M26 74 Q28 58 50 62 Q72 54 88 66 Q102 80 82 90 Q58 98 38 90 Q22 88 26 74 Z", fill: "#FFFFFF", ...queSt(sw) }),
-        react_1.default.createElement("g", { transform: "translate(34 54) rotate(82)" },
-            react_1.default.createElement("path", { d: "M-16 -22 H16 L11 24 H-11 Z", fill: "#DCECF3", ...queSt(sw) }))),
+        react_1.default.createElement("g", { transform: "translate(36 56) rotate(82)" },
+            react_1.default.createElement("path", { d: "M-16 -22 H16 L11 24 H-11 Z", fill: "#DCECF3", ...queSt(sw) }),
+            react_1.default.createElement("path", { d: "M2 -22 H16 L13 0 Z", fill: "#FFFFFF", ...queSt(sw * 0.7) }),
+            react_1.default.createElement("ellipse", { cx: "0", cy: "-22", rx: "16", ry: "5", fill: "#BFD9E5", ...queSt(sw) }))),
     'milk.3': (sw) => react_1.default.createElement("g", null,
         react_1.default.createElement("rect", { y: "70", width: "100", height: "30", fill: "#D8B98A" }),
         react_1.default.createElement("path", { d: "M0 70 H100", ...queSt(sw) }),
@@ -137312,7 +137341,8 @@ const QUE_ART = {
     'gate.3': (sw) => react_1.default.createElement("g", null,
         queGrass(sw),
         queI('puppy', 4, 4, 0.88),
-        queLine('M46 54 L92 46 M80 48 L88 38', QUEUI.wood, 4.4, sw)),
+        queLine('M22 55 L92 45 M78 47 L87 36', '#6E4526', 5, sw),
+        react_1.default.createElement("path", { d: "M87 36 Q86 26 95 25 Q97 33 87 36 Z", fill: "#5FA850", ...queSt(sw * 0.8) })),
 };
 function queHay(sw) { return react_1.default.createElement("g", null,
     react_1.default.createElement("path", { d: "M4 92 Q10 66 30 70 Q50 64 70 70 Q90 66 96 92 Z", fill: QUEUI.hay, ...queSt(sw) }),
@@ -146517,8 +146547,9 @@ const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choi
     return null; return `repeat(${n === 4 ? 2 : n}, minmax(0, 1fr))`; };
 const ROW_PICTURE = /^(?:serve|hearth|page|jot|howto|atlas|money|stall|mind|tale|verse|studio|world|nature|bio|guard|clean|well|coder|desk|farm|lay|sorted|skylab|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;
 const LONG_ICON = (q) => q.visual.kind === 'icon' && q.choices.length >= 3 && q.choices.every((c) => String(c).length > 32);
-const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4) || LONG_ICON(q);
-const UNDER_WORDS = { guard: 0.58, desk: 0.62, mind: 0.7, tale: 0.52 };
+const HEARD_ICON = (q) => q.visual.kind === 'icon' && !!q.heardChoices && /^The words say/.test(String(q.story));
+const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4) || LONG_ICON(q) || HEARD_ICON(q);
+const UNDER_WORDS = { guard: 0.58, desk: 0.62, mind: 0.7, tale: 0.52, page: 0.56 };
 const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : LONG_ICON(q) ? 0.5 : q.choices.length >= 3 && UNDER_WORDS[q.visual.kind] ? (/^kb/.test(String(q.visual.show)) ? 0.66 : UNDER_WORDS[q.visual.kind]) : q.visual.kind === 'world' && /^uses\.[a-z]+\.[a-z]+$/.test(String(q.visual.show)) ? 0.74 : SHORT_PICTURES) : null);
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
@@ -147202,8 +147233,12 @@ let voiceEventAt = 0;
 function setSpeechNudge(n) { SPEECH_NUDGE = n; }
 let speechTicket = 0;
 let speechAlive = [];
-const beatBus = { listeners: new Set(), pieces: 0, emit(ev) { for (const f of [...this.listeners])
-        f(ev); } };
+const beatBus = { listeners: new Set(), pieces: 0, emit(ev) { for (const f of [...this.listeners]) {
+        try {
+            f(ev);
+        }
+        catch (e) { }
+    } } };
 function tellBeats(u, text, alive) {
     const id = ++beatBus.pieces;
     const { onstart, onend, onerror } = u;
@@ -158265,6 +158300,16 @@ function ColoringPad({ picture, name, secondsLeft, total, saved, onArt, onClose 
 }
 const PAGE_OPENED = typeof performance !== 'undefined' ? performance.now() : Date.now();
 const inBeat = (seconds) => ({ animationDelay: `-${((((typeof performance !== 'undefined' ? performance.now() : Date.now()) - PAGE_OPENED) / 1000) % seconds).toFixed(2)}s` });
+function BodySafetyNote({ courseId, adding = false }) {
+    const note = bodySafetyNote(courseId);
+    if (!note)
+        return null;
+    return react_1.default.createElement("p", { role: "note", "data-body-safety": courseId, style: { margin: adding ? '0 0 12px' : '4px 0 0', fontSize: 13, lineHeight: 1.45, color: C.clayInk, fontWeight: 600 } },
+        adding ? `${note.onAdd} ` : '',
+        note.lessons,
+        " ",
+        note.words);
+}
 function narrowCourseRows() { return typeof window !== 'undefined' && (window.innerWidth < 600 || (window.innerHeight < 500 && window.innerWidth <= 1000)); }
 function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }) {
     const boxId = (0, react_1.useId)();
@@ -158288,7 +158333,8 @@ function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }
                         touchButton),
                     react_1.default.createElement("p", { "data-course-grade": "", style: { margin: '2px 0 0', fontSize: 14, color: C.muted } }, gradeText),
                     react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', marginTop: 2 } }, link),
-                    touchNote),
+                    touchNote,
+                    react_1.default.createElement(BodySafetyNote, { courseId: course.id })),
                 react_1.default.createElement("span", { "aria-hidden": "true", style: { width: 24, flexShrink: 0 } })),
             react_1.default.createElement("div", { "aria-hidden": "true", style: { height: 1, background: C.line, opacity: 0.55, marginTop: 8 } })));
     }
@@ -158298,7 +158344,8 @@ function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }
             react_1.default.createElement("div", { style: { flex: 1, minWidth: 0 } },
                 react_1.default.createElement("label", { htmlFor: boxId, style: { cursor: 'pointer' } }, courseLabel(course)),
                 touchButton,
-                touchNote),
+                touchNote,
+                react_1.default.createElement(BodySafetyNote, { courseId: course.id })),
             link),
         react_1.default.createElement("div", { "aria-hidden": "true", style: { height: 1, background: C.line, opacity: 0.55, marginTop: 8, marginLeft: 30 } })));
 }
@@ -163171,6 +163218,7 @@ function EduSphereScreens() {
                                     const on = newStartGrade === g;
                                     return react_1.default.createElement("button", { key: g, type: "button", "aria-pressed": on, onClick: () => setNewStartGrade(on ? '' : g), style: { fontFamily: FONT, fontSize: 14, fontWeight: 600, padding: '8px 12px', borderRadius: 10, cursor: 'pointer', background: on ? C.greenSoft : C.surface, border: `2px solid ${on ? C.green : C.line}`, color: C.ink } }, gradeLabel(g));
                                 }))))),
+                        recommendedCourseIds([makeCoursesEnabledEvent([], new Date().toISOString())], newLevel, newStartGrade || null).map((id) => react_1.default.createElement(BodySafetyNote, { key: id, courseId: id, adding: true })),
                         levelFor(newLevel) && levelFor(newLevel).picture && (react_1.default.createElement(react_1.default.Fragment, null,
                             react_1.default.createElement("p", { style: { margin: '0 0 6px', fontSize: 14, color: C.muted } }, "Choose a sign-in picture."),
                             react_1.default.createElement("div", { style: { display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10, justifyContent: 'center' } }, PICTURES.map((pic) => (react_1.default.createElement("button", { key: pic, type: "button", onClick: () => setNewPicture(pic), "aria-label": pic, "aria-pressed": newPicture === pic, style: { padding: 3, borderRadius: 12, cursor: 'pointer', background: C.surface, border: `2px solid ${newPicture === pic ? C.green : C.line}` } },

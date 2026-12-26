@@ -1198,17 +1198,17 @@ Reviewed to the full standard so far: 286 of 1885 items; first pass only (accura
 |  | Which Sense (`sense-psychology-k`) | sense | psychology-k |
 |  | Whose Turn Next (`turn-speech-k`) | turn | speech-k |
 |  | Spot It (`spot-arts-k`) | spot | arts-k |
-|  | Little Word Pairs (`pairs-writing-k`) | pairs | writing-k |
 | yes (ML, new: Look Closely (Find the Match until its second read, since that was a pre-K 3 lesson's title) takes the place of the Puzzle (jigsaw-4), four squares of a house, a tree and a sun that taught nothing First Steps teaches. A young Pairs board dealt from the pictures First Steps' own lines draw (twelve animals, two shapes, four solids), every board holding a couple the lessons call almost alike, a fox and a cat or a whale and a fish (PAIR_PICS and pairPicsBoard in logic, held by the rules test; the click-through plays one board).) | Look Closely (`pairs-first-steps`) | pairs | first-steps-pk |
 |  | Boat (`dots-boat`) | dots | writing-2 |
 |  | More Pairs (`pairs-more`) | pairs | science-2 |
 | yes (MJ, the refined standard read again through the accuracy, lesson, story and flow, and Wonder, game and picture checks and a second read: red and blue boxes with a light wash, its tile red and blue, shapes 48 across or 13 percent of a narrow board, a right drop says its color, a wrong drop wobbles with a still clay ring. Earlier: MB: Red and Blue moved to Very First Steps, whose Red and Blue lesson says its rule word for word; its spoken instructions name the colors.) | Red and Blue (`sort-color`) | sort | very-first-steps-pk3 |
+|  | Little Word Pairs (`pairs-writing-k`) | pairs | writing-k |
 | yes (MK, the refined standard read again through the lesson and accuracy, story and flow, and Wonder, game and picture checks and a second read: a wrong step shows a clay edge, with motion off too, and a small wobble that keeps the chip inside its cell, for 700 ms; a tap two cells away does nothing; a cut corner steps through the right cell between; its tile shows no seconds; the shapes wear a thin dark outline. Earlier: MB, new: Step on the Circles for Listen and Point, circles against squares in the same four colors, the rule Circle and Square says; tap or drag for the youngest, no clock on the board; played at five sizes.) | Step on the Circles (`path-circles`) | path | listen-and-point-pk3 |
 |  | House (`dots-house`) | dots | numbers-1 |
 |  | Big Maze (`maze-big`) | maze | music-1 |
+|  | Story Place Puzzle (`jigsaw-stories-k`) | jigsaw | stories-k |
 |  | Star (`dots-star`) | dots |  |
 |  | Frog Jumps: Sums (`jump-sums`) | jump | music-1 |
-|  | Story Place Puzzle (`jigsaw-stories-k`) | jigsaw | stories-k |
 |  | Big Puzzle (`jigsaw-9`) | jigsaw | reading-1 |
 |  | Many Pairs (`pairs-many`) | pairs | numbers-1 |
 |  | Step on the even numbers (`path-even`) | path | math-4 |

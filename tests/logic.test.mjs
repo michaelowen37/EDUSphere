@@ -11250,7 +11250,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
       if (q.traceKind === 'dots') { if (!q.prompt.includes(q.answer)) problems.push('dots prompt names a different picture'); }
       else if (q.traceKind === 'line') { if (!q.answer.startsWith('line-')) problems.push('line trace names a non-line'); }
       else if (q.traceKind === 'shape') { if (!q.prompt.includes(q.answer.slice(6))) problems.push('shape trace names a different shape'); }
-      else if (q.traceKind === 'number') { if (q.answer !== q.prompt.match(/number (\d)/)[1]) problems.push('number trace prompt names a different number'); }
+      else if (q.traceKind === 'number') { if (q.answer !== q.prompt.match(/number (\d+)/)[1]) problems.push('number trace prompt names a different number'); }
       else if (q.answer !== q.prompt.match(/letter ([A-Za-z])/)[1]) problems.push('trace prompt names a different letter');
       // an ideal tracing of the letter must pass, and a tracing of a different letter must fail
       const ideal = L.TRACE_LETTERS[q.answer].strokes.map((st) => st.flatMap((p, i) => (i === 0 ? [p] : Array.from({ length: 6 }, (_, k) => [st[i - 1][0] + ((p[0] - st[i - 1][0]) * (k + 1)) / 6, st[i - 1][1] + ((p[1] - st[i - 1][1]) * (k + 1)) / 6]))));
@@ -11474,6 +11474,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // A slide, a swing, a place in a school and what a child does there (pass PP, engineer PC5), by pp11Of.
     // A group past ten, a group over its number, a few groups, the numbers to twenty, or a teen over its tens (pass QQ, engineer KC4): the look is
     // one qq4Scene lays out, and one group draws as many dots as it says.
+    else if (q.visual && q.visual.kind === 'bundle') { const sc = L.qve1Scene(q.visual.show); const n = L.qve1Count(q.visual.show); const drawn = sc.dots.length + sc.bundles.length * 10 + sc.loose.length + sc.squares.length; if (!drawn || (n !== null && drawn !== n)) problems.push('tens and ones the screen cannot draw'); }   // pass QV
     else if (q.visual && q.visual.kind === 'teens') { const sc = typeof q.visual.show === 'string' ? L.qq4Scene(q.visual.show) : null; const n = sc ? L.qq4Count(q.visual.show) : null; if (!sc || !(sc.dots.length || sc.texts.length) || (n !== null && sc.dots.length !== n)) problems.push('a group past ten the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'safely') { if (!(typeof q.visual.show === 'string' && L.pp11Of(`safely:${q.visual.show}`))) problems.push('a safety picture the screen cannot draw'); }
     // The ways to make a number, and the rows of a hundred chart (pass QQ, engineer KC6), by qq6Split and qq6Chart.
@@ -12107,14 +12108,6 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'ns1-how-many-more') { const [a, b] = q.story.match(/\d+/g).map(Number); if (Number(q.answer) !== a - b) problems.push('how many more wrong'); }
     // Grade 1 number sense (pass LA), re-derived from the picture or the words.
     const NUMW1 = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
-    if (genId === 'ql1-dice' && Number(q.answer) !== q.visual.pips) problems.push('dice count wrong');
-    if (genId === 'ql1-tenframe' && Number(q.answer) !== q.visual.filled) problems.push('ten frame count wrong');
-    if (genId === 'ql1-empty' && Number(q.answer) !== 10 - q.visual.filled) problems.push('empty spaces wrong');
-    if (genId === 'ql1-domino' && Number(q.answer) !== q.visual.a + q.visual.b) problems.push('domino total wrong');
-    if (genId === 'ql1-two-dice' && Number(q.answer) !== q.visual.a.pips + q.visual.b.pips) problems.push('two dice total wrong');
-    if (genId === 'ql1-tap-dice') { const w = q.prompt.match(/shows (\w+)\./)[1]; if (q.answer !== `dice:${NUMW1[w]}`) problems.push('tapped the wrong dice'); }
-    if (genId === 'ql1-fact') { const want = /two rows of how many/.test(q.prompt) ? 'Three' : /fill a whole ten frame/.test(q.prompt) ? 'Ten' : 'Five'; if (q.answer !== want) problems.push('quick look fact wrong'); }
-    if (genId === 'ql1-faster' && q.answer !== 'See the pattern') problems.push('quick way wrong');
     const numsIn = (t) => (String(t).match(/\d+/g) || []).map(Number);
     if (genId === 'ct1-next' && Number(q.answer) !== numsIn(q.prompt)[0] + 1) problems.push('count on wrong');
     if (genId === 'ct1-before' && Number(q.answer) !== numsIn(q.prompt)[0] - 1) problems.push('count back wrong');
@@ -12265,11 +12258,6 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'p3-more' && dotCount(q.answer) !== Math.max(...q.choices.map(dotCount))) problems.push('pre-K more wrong');
     // Grade 1, re-derived from the numbers in the words
     const g1 = text.match(/\d+/g) ? text.match(/\d+/g).map(Number) : [];
-    if (genId === 'g1-ten-and' && Number(q.answer) !== 10 + g1[0]) problems.push('ten-and wrong');
-    if (genId === 'g1-teen-split' && Number(q.answer) !== g1[0] - 10) problems.push('teen split wrong');
-    if (genId === 'g1-teen-pic' && Number(q.answer) !== 10 + (q.visual.b || q.visual).count) problems.push('teen picture wrong');
-    if (genId === 'g1-which-teen' && dotCount(q.answer) !== g1[0] - 10) problems.push('which teen wrong');
-    if (genId === 'g1-teen-after' && Number(q.answer) !== g1[0] + 1) problems.push('teen after wrong');
     if ((genId === 'g1-add' || genId === 'g1-add-story') && Number(q.answer) !== g1[0] + g1[1]) problems.push('grade 1 add wrong');
     if (genId === 'g1-make-ten-add') { const m2 = q.prompt.match(/(\d+) \+ (\d+)\?/); if (Number(q.answer) !== Number(m2[1]) + Number(m2[2])) problems.push('make ten add wrong'); }
     if (genId === 'g1-add-pic' && dotCount(q.answer) !== g1[0] + g1[1]) problems.push('add picture wrong');
@@ -12278,18 +12266,10 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'g1-sub-undo') { const [a, b] = g1; if (Number(q.answer) !== a) problems.push('sub undo wrong'); }
     if (genId === 'g1-sub-pic' && dotCount(q.answer) !== g1[0] - g1[1]) problems.push('sub picture wrong');
     if (genId === 'g1-compare-diff' && (Number(q.answer) !== g1[0] - g1[1] || q.visual.a.count !== g1[0] || q.visual.b.count !== g1[1])) problems.push('difference wrong');
-    if (genId === 'g1-tens-ones' && Number(q.answer) !== g1[0] * 10 + g1[1]) problems.push('tens and ones wrong');
-    if (genId === 'g1-how-many-tens' && Number(q.answer) !== Math.floor(g1[0] / 10)) problems.push('how many tens wrong');
-    if (genId === 'g1-how-many-ones' && Number(q.answer) !== g1[0] % 10) problems.push('how many ones wrong');
-    if (genId === 'g1-build-number') { const [t, o] = q.answer.match(/\d+/g).map(Number); const target = Number(q.prompt.match(/\d+/)[0]); if (t * 10 + o !== target) problems.push('build number wrong'); }
-    if (genId === 'g1-ten-more' && Number(q.answer) !== g1[0] + 10) problems.push('ten more wrong');
     // Pass KT: the kinds added at the full standard, each re-derived from the numbers in the words.
     if (genId === 'g1-add-start' && Number(q.answer) + g1[0] !== g1[1]) problems.push('missing start wrong');
     if (genId === 'g1-sub-missing' && g1[0] - Number(q.answer) !== g1[1]) problems.push('missing take-away wrong');
     if (genId === 'g1-sub-start' && Number(q.answer) - g1[0] !== g1[1]) problems.push('missing start of take-away wrong');
-    if (genId === 'g1-ten-less' && Number(q.answer) !== g1[0] - 10) problems.push('ten less wrong');
-    if (genId === 'g1-tens-plus' && Number(q.answer) !== g1[0] + g1[1]) problems.push('tens plus wrong');
-    if (genId === 'g1-other-way') { const [t, o] = q.answer.match(/\d+/g).map(Number); const target = Number(q.prompt.match(/\d+/)[0]); if (t * 10 + o !== target || o < 10) problems.push('other way wrong'); }
     if (genId === 'g1-more-less-same') { const [a, b] = g1; if (q.answer !== (a > b ? 'Greater than' : a < b ? 'Less than' : 'Equal to')) problems.push('greater, less or equal wrong'); }
     if (genId === 'g1-which-sign') { const [a, b] = g1; if (q.answer !== (a > b ? '>' : a < b ? '<' : '=')) problems.push('comparison sign wrong'); }
     if (genId === 'g1-bigger' && Number(q.answer) !== Math.max(...q.choices.map(Number))) problems.push('grade 1 bigger wrong');
@@ -23134,85 +23114,85 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   const iso = (d) => new Date(Date.UTC(2026, 9, d, 15, 0, 0)).toISOString();
   const pass = (moduleId, day) => L.makeAttemptEvent({ moduleId, seed: 1 }, [1, 1, 1, 1, 1].map(() => ({ correct: true, ms: 3000 })), null, iso(day), iso(day));
   const star = (moduleId, d1, d2) => [pass(moduleId, d1), pass(moduleId, d2)];
-  const events = [...star('teen-numbers', 1, 2), ...star('adding-to-20', 3, 4)];
-  const st = L.lightReviewState(events, 'teen-numbers');
+  const events = [...star('adding-to-20', 1, 2), ...star('subtracting-to-20', 3, 4)];
+  const st = L.lightReviewState(events, 'adding-to-20');
   ok('a star starts the schedule, first review three weeks later', st.stage === 'first' && st.dueAt === new Date(new Date(iso(2)).getTime() + 21 * 86400000).toISOString());
-  ok('an unstarred lesson has no review', L.lightReviewState(events, 'subtracting-to-20').stage === 'none');
+  ok('an unstarred lesson has no review', L.lightReviewState(events, 'comparing-to-100').stage === 'none');
   ok('nothing is due before three weeks', L.lightReviewDue(events, iso(20)) === null);
-  ok('after three weeks the review is due, the oldest star first', L.lightReviewDue(events, iso(24)).moduleId === 'teen-numbers');
+  ok('after three weeks the review is due, the oldest star first', L.lightReviewDue(events, iso(24)).moduleId === 'adding-to-20');
   const due = L.lightReviewDue(events, iso(24));
   const review = L.buildLightReview(events, 7, due);
-  ok('a light review is five questions from the lesson\'s own bank, no repeats', review.core.length === 5 && review.core.every((q) => L.getModule('teen-numbers').generators.includes(q.genId)) && new Set(review.core.map((q) => L.questionKey(q))).size === 5 && review.lightReview.stage === 'first');
+  ok('a light review is five questions from the lesson\'s own bank, no repeats', review.core.length === 5 && review.core.every((q) => L.getModule('adding-to-20').generators.includes(q.genId)) && new Set(review.core.map((q) => L.questionKey(q))).size === 5 && review.lightReview.stage === 'first');
   const clear = L.makeLightReviewEvent(review, [1, 1, 1, 1, 0].map((c) => ({ correct: !!c })), iso(24), iso(24));
-  ok('four of five is a clear pass and ends the schedule', clear.outcome === 'clear' && L.lightReviewState([...events, clear], 'teen-numbers').stage === 'done' && L.lightReviewDue([...events, clear], iso(60)) === null || L.lightReviewDue([...events, clear], iso(60)).moduleId !== 'teen-numbers');
+  ok('four of five is a clear pass and ends the schedule', clear.outcome === 'clear' && L.lightReviewState([...events, clear], 'adding-to-20').stage === 'done' && L.lightReviewDue([...events, clear], iso(60)) === null || L.lightReviewDue([...events, clear], iso(60)).moduleId !== 'adding-to-20');
   const bare = L.makeLightReviewEvent(review, [1, 1, 1, 0, 0].map((c) => ({ correct: !!c })), iso(24), iso(24));
-  const afterBare = L.lightReviewState([...events, bare], 'teen-numbers');
+  const afterBare = L.lightReviewState([...events, bare], 'adding-to-20');
   ok('three of five is a bare pass: a retry in a week that opens with the missed kinds', bare.outcome === 'bare' && afterBare.stage === 'retry' && afterBare.dueAt === new Date(new Date(iso(24)).getTime() + 7 * 86400000).toISOString() && afterBare.missedKinds.length === 2);
-  const retry = L.buildLightReview([...events, bare], 9, { moduleId: 'teen-numbers', stage: 'retry', missedKinds: afterBare.missedKinds });
-  ok('the longest-overdue lesson is reviewed first (the other star fell due before the retry)', L.lightReviewDue([...events, bare], iso(32)).moduleId === 'adding-to-20');
+  const retry = L.buildLightReview([...events, bare], 9, { moduleId: 'adding-to-20', stage: 'retry', missedKinds: afterBare.missedKinds });
+  ok('the longest-overdue lesson is reviewed first (the other star fell due before the retry)', L.lightReviewDue([...events, bare], iso(32)).moduleId === 'subtracting-to-20');
   ok('the retry asks the missed kinds first', retry.lightReview.stage === 'retry' && retry.core[0].genId === afterBare.missedKinds[0] && retry.core[1].genId === afterBare.missedKinds[1]);
   const fail = L.makeLightReviewEvent(review, [1, 0, 0, 0, 0].map((c) => ({ correct: !!c })), iso(24), iso(24));
   const afterFail = [...events, fail];
-  ok('two or fewer is a fail: the lesson is reopened and nothing is due until it is passed again', fail.outcome === 'fail' && L.lightReviewState(afterFail, 'teen-numbers').stage === 'reopened' && L.reviewingIds(afterFail).includes('teen-numbers') && (L.lightReviewDue(afterFail, iso(90)) || {}).moduleId !== 'teen-numbers');
-  ok('a fail never rewrites the star', L.deriveProgress(afterFail).perModule['teen-numbers'].mastered === true);
-  ok('a fail probes the mastered prerequisites of the reopened lesson, the ones the summary names', JSON.stringify(L.probeIds([...afterFail, ...star('making-ten', 5, 6)])) === JSON.stringify(L.prerequisitesOf('teen-numbers').filter((id) => ['making-ten'].includes(id))) && L.prerequisitesOf('teen-numbers').length >= 1);
+  ok('two or fewer is a fail: the lesson is reopened and nothing is due until it is passed again', fail.outcome === 'fail' && L.lightReviewState(afterFail, 'adding-to-20').stage === 'reopened' && L.reviewingIds(afterFail).includes('adding-to-20') && (L.lightReviewDue(afterFail, iso(90)) || {}).moduleId !== 'adding-to-20');
+  ok('a fail never rewrites the star', L.deriveProgress(afterFail).perModule['adding-to-20'].mastered === true);
+  ok('a fail probes the mastered prerequisites of the reopened lesson, the ones the summary names', JSON.stringify(L.probeIds([...afterFail, ...star('making-ten', 5, 6)])) === JSON.stringify(L.prerequisitesOf('adding-to-20').filter((id) => ['making-ten'].includes(id))) && L.prerequisitesOf('adding-to-20').length >= 1);
   ok('every lesson maps to its prerequisites, in its course or across courses', L.MODULES.every((m) => Array.isArray(L.prerequisitesOf(m.id)) && L.prerequisitesOf(m.id).every((id) => L.getModule(id))));
-  const passedAgain = [...afterFail, ...star('teen-numbers', 30, 31)];
-  ok('passing a reopened lesson again restarts the schedule from the new star', L.lightReviewState(passedAgain, 'teen-numbers').stage === 'first' && L.reviewingIds(passedAgain).length === 0);
+  const passedAgain = [...afterFail, ...star('adding-to-20', 30, 31)];
+  ok('passing a reopened lesson again restarts the schedule from the new star', L.lightReviewState(passedAgain, 'adding-to-20').stage === 'first' && L.reviewingIds(passedAgain).length === 0);
   // Stuck after a failed review (no switch; Mikey, pass LF): the ladder is two misses, a loop back, two more misses.
   const miss = (moduleId, day) => L.makeAttemptEvent({ moduleId, seed: 1 }, [0, 0, 0, 1, 1].map((c) => ({ correct: !!c, ms: 3000 })), null, iso(day), iso(day));
-  const twoMisses = [...afterFail, miss('teen-numbers', 25), miss('teen-numbers', 26)];
-  ok('two misses alone are not stuck; the app loops back first', L.lightReviewStuck(twoMisses, 'teen-numbers') === null && L.stuckAfterReviewIds(twoMisses).length === 0);
-  const looped = [...twoMisses, L.makeLoopBackEvent('teen-numbers', L.prerequisitesOf('teen-numbers').slice(-1)[0], iso(26)), ...star(L.prerequisitesOf('teen-numbers').slice(-1)[0], 27, 27), miss('teen-numbers', 28)];
-  ok('one miss after the loop back is still not stuck', L.lightReviewStuck(looped, 'teen-numbers') === null);
-  const stuck = [...looped, miss('teen-numbers', 29)];
-  const stuckInfo = L.lightReviewStuck(stuck, 'teen-numbers');
-  ok('two misses, a loop back and two more misses is stuck, with the rounds and the lesson looped to', stuckInfo && stuckInfo.rounds === 4 && stuckInfo.loopedTo === L.prerequisitesOf('teen-numbers').slice(-1)[0] && L.stuckAfterReviewIds(stuck).includes('teen-numbers'));
-  ok('a pass on the reopened lesson clears stuck', L.lightReviewStuck([...stuck, pass('teen-numbers', 30)], 'teen-numbers') === null);
+  const twoMisses = [...afterFail, miss('adding-to-20', 25), miss('adding-to-20', 26)];
+  ok('two misses alone are not stuck; the app loops back first', L.lightReviewStuck(twoMisses, 'adding-to-20') === null && L.stuckAfterReviewIds(twoMisses).length === 0);
+  const looped = [...twoMisses, L.makeLoopBackEvent('adding-to-20', L.prerequisitesOf('adding-to-20').slice(-1)[0], iso(26)), ...star(L.prerequisitesOf('adding-to-20').slice(-1)[0], 27, 27), miss('adding-to-20', 28)];
+  ok('one miss after the loop back is still not stuck', L.lightReviewStuck(looped, 'adding-to-20') === null);
+  const stuck = [...looped, miss('adding-to-20', 29)];
+  const stuckInfo = L.lightReviewStuck(stuck, 'adding-to-20');
+  ok('two misses, a loop back and two more misses is stuck, with the rounds and the lesson looped to', stuckInfo && stuckInfo.rounds === 4 && stuckInfo.loopedTo === L.prerequisitesOf('adding-to-20').slice(-1)[0] && L.stuckAfterReviewIds(stuck).includes('adding-to-20'));
+  ok('a pass on the reopened lesson clears stuck', L.lightReviewStuck([...stuck, pass('adding-to-20', 30)], 'adding-to-20') === null);
   const sStuck = L.lightReviewSentences(stuck, 'S-77');
-  ok('the stuck sentence, in Mikey\'s wording, says the score, the rounds, the loop back and that the lesson keeps its star', sStuck.length === 1 && /cannot seem to get past \*Teen Numbers\*/.test(sStuck[0]) && /scored one out of five on their practice review/.test(sStuck[0]) && /four rounds at it without a pass and one of those rounds was after looping back to \*Making Ten\*/.test(sStuck[0]) && /keep its star/.test(sStuck[0]) && !/clicking below/.test(sStuck[0]));
-  ok('the popup version adds the line that points at the Move forward button, the summary version leaves it out', /You can still move S-77 forward by clicking below\./.test(L.stuckSentence(stuck, 'teen-numbers', 'S-77')) && !/clicking below/.test(L.stuckSentence(stuck, 'teen-numbers', 'S-77', { action: false })) && L.lightReviewSentences(stuck, 'S-77', 3, { action: true })[0] === L.stuckSentence(stuck, 'teen-numbers', 'S-77'));
-  const moved = [...stuck, L.makeMovedForwardEvent('teen-numbers', iso(30))];
-  const stMoved = L.lightReviewState(moved, 'teen-numbers');
-  ok('moving forward closes the review: not reviewing, nothing due, the star untouched', stMoved.stage === 'moved' && L.reviewingIds(moved).length === 0 && L.stuckAfterReviewIds(moved).length === 0 && (L.lightReviewDue(moved, iso(120)) || {}).moduleId !== 'teen-numbers' && L.deriveProgress(moved).perModule['teen-numbers'].mastered === true);
-  ok('the lesson stays in the memory checks after moving forward', L.deriveProgress(moved).masteredIds.includes('teen-numbers'));
+  ok('the stuck sentence, in Mikey\'s wording, says the score, the rounds, the loop back and that the lesson keeps its star', sStuck.length === 1 && /cannot seem to get past \*Adding to 20\*/.test(sStuck[0]) && /scored one out of five on their practice review/.test(sStuck[0]) && /four rounds at it without a pass and one of those rounds was after looping back to \*Making Ten\*/.test(sStuck[0]) && /keep its star/.test(sStuck[0]) && !/clicking below/.test(sStuck[0]));
+  ok('the popup version adds the line that points at the Move forward button, the summary version leaves it out', /You can still move S-77 forward by clicking below\./.test(L.stuckSentence(stuck, 'adding-to-20', 'S-77')) && !/clicking below/.test(L.stuckSentence(stuck, 'adding-to-20', 'S-77', { action: false })) && L.lightReviewSentences(stuck, 'S-77', 3, { action: true })[0] === L.stuckSentence(stuck, 'adding-to-20', 'S-77'));
+  const moved = [...stuck, L.makeMovedForwardEvent('adding-to-20', iso(30))];
+  const stMoved = L.lightReviewState(moved, 'adding-to-20');
+  ok('moving forward closes the review: not reviewing, nothing due, the star untouched', stMoved.stage === 'moved' && L.reviewingIds(moved).length === 0 && L.stuckAfterReviewIds(moved).length === 0 && (L.lightReviewDue(moved, iso(120)) || {}).moduleId !== 'adding-to-20' && L.deriveProgress(moved).perModule['adding-to-20'].mastered === true);
+  ok('the lesson stays in the memory checks after moving forward', L.deriveProgress(moved).masteredIds.includes('adding-to-20'));
   const sMoved = L.lightReviewSentences(moved, 'S-77');
-  ok('the moved sentence names the day, the loop back, and that the lesson keeps flowing through memory checks', sMoved.length === 1 && /You moved S-77 forward on \*Teen Numbers\* on October 30/.test(sMoved[0]) && /loop back to \*/.test(sMoved[0]) && /continue to flow through infrequent memory checks/.test(sMoved[0]));
+  ok('the moved sentence names the day, the loop back, and that the lesson keeps flowing through memory checks', sMoved.length === 1 && /You moved S-77 forward on \*Adding to 20\* on October 30/.test(sMoved[0]) && /loop back to \*/.test(sMoved[0]) && /continue to flow through infrequent memory checks/.test(sMoved[0]));
   { const h = L.lightReviewHistory(moved, 'S-77');
     ok('the history lists each review and each Move Forward with its date, newest first', h.length === 2 && h[0].kind === 'moved' && h[1].kind === 'fail' && h.every((x) => !!x.at) && String(h[0].at) > String(h[1].at) && /^You moved S-77 forward/.test(h[0].text));
     const hs = L.lightReviewHistory(stuck, 'S-77');
     ok('a lesson stuck right now is in the history too, without the action line', hs.length === 2 && hs[0].kind === 'stuck' && !/clicking below/.test(hs[0].text));
     const note = L.weeklyNote('S-77', moved, iso(31));
-    ok('the weekly note carries the week\'s practice reviews and Move Forward', /Practice reviews:/.test(note) && /You moved S-77 forward on \*\*Teen Numbers\*\*/.test(note));
+    ok('the weekly note carries the week\'s practice reviews and Move Forward', /Practice reviews:/.test(note) && /You moved S-77 forward on \*\*Adding to 20\*\*/.test(note));
     const later = L.weeklyNote('S-77', moved, iso(32));
     ok('the weekly note carries only that week\'s practice reviews (the Move Forward of day 30, not the review of day 24)', /You moved S-77 forward/.test(later) && !/took a short practice review of/.test(later));
     ok('Who Needs Help lists a lesson stuck after its practice review', JSON.stringify(L.classView([{ id: 's-77', label: 'S-77', events: stuck }], iso(30))).includes('since a practice review reopened it')); }
   // A lesson never mastered (Mikey, pass LQ): the ladder, Move Forward without a star, the gate, the fresh try, the record.
-  { const pre = L.prerequisitesOf('teen-numbers').slice(-1)[0];
-    const nv = [...star(pre, 1, 2), miss('teen-numbers', 3), miss('teen-numbers', 4), L.makeLoopBackEvent('teen-numbers', pre, iso(4).replace('T15', 'T16')), pass(pre, 5), miss('teen-numbers', 6)];
-    ok('a never-mastered lesson is not stuck before the ladder has run', L.neverMasteredStuck(nv, 'teen-numbers') === null);
-    const nv2 = [...nv, miss('teen-numbers', 7)]; const ns = L.neverMasteredStuck(nv2, 'teen-numbers');
-    ok('two misses, a loop back and two more misses on a lesson never mastered is stuck', !!ns && ns.rounds === 4 && ns.loopedTo === pre && L.neverMasteredStuckIds(nv2).includes('teen-numbers'));
-    const sn = L.neverStuckSentence(nv2, 'teen-numbers', 'S-77');
-    ok('its sentence offers Move Forward and says the lesson stays on the list', /^S-77 cannot seem to master \*Teen Numbers\*\. They have had four rounds at it without a pass and one of those rounds was after looping back to/.test(sn) && /clicking below/.test(sn) && L.actionStuckItems(nv2, 'S-77').some((x) => x.moduleId === 'teen-numbers'));
-    const nmv = [...nv2, L.makeMovedForwardEvent('teen-numbers', iso(8))]; const pr = L.deriveProgress(nmv).perModule['teen-numbers'];
-    ok('Move Forward on a lesson never mastered gives no star, and it is not stuck any more', pr.mastered === false && pr.movedPast === true && L.neverMasteredStuck(nmv, 'teen-numbers') === null && L.movedPastIds(nmv).includes('teen-numbers'));
-    const stOf = (evs) => (L.moduleStatuses(L.deriveProgress(evs), ['teen-numbers', 'adding-to-20']).find((x) => x.id === 'adding-to-20') || {}).status;
-    ok('Move Forward opens the next lesson (Adding to 20 comes after Teen Numbers)', stOf(nv2) === 'locked' && stOf(nmv) === 'available');
-    ok('a lesson moved past comes back as a fresh-try review three weeks later', L.lightReviewQueue(nmv, iso(30)).some((x) => x.moduleId === 'teen-numbers' && x.stage === 'fresh') && !L.lightReviewQueue(nmv, iso(28)).some((x) => x.moduleId === 'teen-numbers'));
-    const fr = L.buildLightReview(nmv, 3, L.lightReviewQueue(nmv, iso(30)).find((x) => x.moduleId === 'teen-numbers'));
+  { const pre = L.prerequisitesOf('adding-to-20').slice(-1)[0];
+    const nv = [...star(pre, 1, 2), miss('adding-to-20', 3), miss('adding-to-20', 4), L.makeLoopBackEvent('adding-to-20', pre, iso(4).replace('T15', 'T16')), pass(pre, 5), miss('adding-to-20', 6)];
+    ok('a never-mastered lesson is not stuck before the ladder has run', L.neverMasteredStuck(nv, 'adding-to-20') === null);
+    const nv2 = [...nv, miss('adding-to-20', 7)]; const ns = L.neverMasteredStuck(nv2, 'adding-to-20');
+    ok('two misses, a loop back and two more misses on a lesson never mastered is stuck', !!ns && ns.rounds === 4 && ns.loopedTo === pre && L.neverMasteredStuckIds(nv2).includes('adding-to-20'));
+    const sn = L.neverStuckSentence(nv2, 'adding-to-20', 'S-77');
+    ok('its sentence offers Move Forward and says the lesson stays on the list', /^S-77 cannot seem to master \*Adding to 20\*\. They have had four rounds at it without a pass and one of those rounds was after looping back to/.test(sn) && /clicking below/.test(sn) && L.actionStuckItems(nv2, 'S-77').some((x) => x.moduleId === 'adding-to-20'));
+    const nmv = [...nv2, L.makeMovedForwardEvent('adding-to-20', iso(8))]; const pr = L.deriveProgress(nmv).perModule['adding-to-20'];
+    ok('Move Forward on a lesson never mastered gives no star, and it is not stuck any more', pr.mastered === false && pr.movedPast === true && L.neverMasteredStuck(nmv, 'adding-to-20') === null && L.movedPastIds(nmv).includes('adding-to-20'));
+    const stOf = (evs) => (L.moduleStatuses(L.deriveProgress(evs), ['adding-to-20', 'subtracting-to-20']).find((x) => x.id === 'subtracting-to-20') || {}).status;
+    ok('Move Forward opens the next lesson (Subtracting to 20 comes after Adding to 20)', stOf(nv2) === 'locked' && stOf(nmv) === 'available');
+    ok('a lesson moved past comes back as a fresh-try review three weeks later', L.lightReviewQueue(nmv, iso(30)).some((x) => x.moduleId === 'adding-to-20' && x.stage === 'fresh') && !L.lightReviewQueue(nmv, iso(28)).some((x) => x.moduleId === 'adding-to-20'));
+    const fr = L.buildLightReview(nmv, 3, L.lightReviewQueue(nmv, iso(30)).find((x) => x.moduleId === 'adding-to-20'));
     const fclear = [...nmv, L.makeLightReviewEvent(fr, [1, 1, 1, 1, 1].map((c) => ({ correct: !!c })), iso(30), iso(30))];
-    ok('a clear fresh try earns the star', L.deriveProgress(fclear).perModule['teen-numbers'].mastered === true);
+    ok('a clear fresh try earns the star', L.deriveProgress(fclear).perModule['adding-to-20'].mastered === true);
     const ffail = [...nmv, L.makeLightReviewEvent(fr, [1, 0, 0, 0, 0].map((c) => ({ correct: !!c })), iso(30), iso(30))];
-    ok('a missed fresh try leaves the lesson open and comes back again in three weeks', L.deriveProgress(ffail).perModule['teen-numbers'].mastered === false && L.lightReviewState(ffail, 'teen-numbers').stage === 'fresh' && String(L.lightReviewState(ffail, 'teen-numbers').dueAt) > iso(50));
+    ok('a missed fresh try leaves the lesson open and comes back again in three weeks', L.deriveProgress(ffail).perModule['adding-to-20'].mastered === false && L.lightReviewState(ffail, 'adding-to-20').stage === 'fresh' && String(L.lightReviewState(ffail, 'adding-to-20').dueAt) > iso(50));
     const hn = L.lightReviewHistory(ffail, 'S-77');
     ok('the history logs the move past and the fresh try, with dates', hn.some((x) => x.kind === 'moved' && /before it was mastered/.test(x.text) && !!x.at) && hn.some((x) => x.kind === 'fail' && /fresh-try practice review/.test(x.text)));
     const cvj = JSON.stringify(L.classView([{ id: 's-77', label: 'S-77', events: nmv }], iso(9)));
-    ok('Who Needs Help notes the move past and no longer calls the lesson stuck', /was moved past/.test(cvj) && !/is stuck on \*\*Teen Numbers\*\*/.test(cvj)); }
-  ok('a new star after moving forward restarts the schedule like any star', L.lightReviewState([...moved, ...star('teen-numbers', 40, 41)], 'teen-numbers').stage === 'first');
+    ok('Who Needs Help notes the move past and no longer calls the lesson stuck', /was moved past/.test(cvj) && !/is stuck on \*\*Adding to 20\*\*/.test(cvj)); }
+  ok('a new star after moving forward restarts the schedule like any star', L.lightReviewState([...moved, ...star('adding-to-20', 40, 41)], 'adding-to-20').stage === 'first');
   // Two a day at most, oldest first, offered together at the start of the day and taken back to back (Mikey, passes LI to
   // LM): three lessons starred on one day give two reviews on the day they fall due and the third the next day.
-  { const ids = ['teen-numbers', 'adding-to-20', 'subtracting-to-20']; const many = ids.flatMap((id) => star(id, 1, 2));
+  { const ids = ['adding-to-20', 'subtracting-to-20', 'comparing-to-100']; const many = ids.flatMap((id) => star(id, 1, 2));
     const at = (d, h) => iso(d).replace('T15', 'T' + String(h).padStart(2, '0'));
     const q = L.lightReviewQueue(many, at(24, 10)); const day0 = L.lightReviewDay(many, at(24, 10));
     ok('three due: the start-of-day card offers two from the start, oldest first', q.length === 3 && day0.next.length === 2 && day0.next[0].moduleId === q[0].moduleId && day0.next[1].moduleId === q[1].moduleId && day0.done.length === 0);
@@ -23224,20 +23204,20 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const done2 = [...done1, L.makeLightReviewEvent(r2, [1, 1, 1, 1, 1].map((c) => ({ correct: !!c })), at(24, 11), at(24, 11))];
     ok('never a third review in a day', L.lightReviewDue(done2, at(24, 20)) === null && L.lightReviewDay(done2, at(24, 20)).next.length === 0);
     ok('the third comes the next day', (L.lightReviewDue(done2, at(25, 9)) || {}).moduleId === q[2].moduleId);
-    const one = star('teen-numbers', 1, 2);
+    const one = star('adding-to-20', 1, 2);
     ok('one due: the card offers just that one', L.lightReviewDay(one, at(24, 10)).next.length === 1);
     ok('a review is offered from the start of its day, not from the hour its three weeks run out', !!L.lightReviewDue(one, at(23, 6)) && L.lightReviewDue(one, at(22, 20)) === null);
     ok('a lesson outside the allowed list does not hold up the queue', (L.lightReviewDue(many, at(24, 10), [q[2].moduleId]) || {}).moduleId === q[2].moduleId); }
   // The memory check favors the probed lessons after a failed review (pass LH): with probe set, most rounds' first check comes from it.
-  { const mastered = ['count-to-10', 'making-ten', 'teen-numbers', 'one-more-one-less']; let hits = 0; for (let s = 1; s <= 40; s++) { const a = L.buildAttempt('adding-to-20', s, mastered, { probe: ['making-ten'] }); if (a.review && a.review.moduleId === 'making-ten') hits++; }
+  { const mastered = ['count-to-10', 'making-ten', 'eleven-to-twenty', 'one-more-one-less']; let hits = 0; for (let s = 1; s <= 40; s++) { const a = L.buildAttempt('adding-to-20', s, mastered, { probe: ['making-ten'] }); if (a.review && a.review.moduleId === 'making-ten') hits++; }
     ok('memory checks favor the lessons a failed quick look back probes', hits >= 20); }
   const sClear = L.lightReviewSentences([...events, L.makeLightReviewEvent(review, [1, 1, 1, 1, 1].map((c) => ({ correct: !!c })), iso(23), iso(23))], 'S-77');
-  ok('the clear-pass sentence, in Mikey\'s style, names the gap, the score and that no further review is planned', sClear[0] === 'S-77 took a short five-question practice review of *Teen Numbers* three weeks after mastering it, without any warning, and scored five out of five. That lesson is holding, so no further review is planned.');
+  ok('the clear-pass sentence, in Mikey\'s style, names the gap, the score and that no further review is planned', sClear[0] === 'S-77 took a short five-question practice review of *Adding to 20* three weeks after mastering it, without any warning, and scored five out of five. That lesson is holding, so no further review is planned.');
   const sBare = L.lightReviewSentences([...events, bare], 'S-77');
-  ok('the bare-pass sentence names the two kinds of questions missed', /^S-77 took a short practice review of \*Teen Numbers\* and scored three out of five\. They are keeping the idea but it is not yet firm, so another short review comes in a week\. We will start that review with the two kinds of questions S-77 missed, ".+" and ".+"\.$/.test(sBare[0]));
+  ok('the bare-pass sentence names the two kinds of questions missed', /^S-77 took a short practice review of \*Adding to 20\* and scored three out of five\. They are keeping the idea but it is not yet firm, so another short review comes in a week\. We will start that review with the two kinds of questions S-77 missed, ".+" and ".+"\.$/.test(sBare[0]));
   const sFail = L.lightReviewSentences([...events, L.makeLightReviewEvent(review, [1, 1, 0, 0, 0].map((c) => ({ correct: !!c })), iso(33), iso(33))], 'S-77');
-  ok('the fail sentence reads in Mikey\'s words', /^S-77 took a short practice review of \*Teen Numbers\* four weeks after mastering it and scored two out of five\. This prompted us to reopen and reassign the lesson as well as restructure the memory checks in a way that probes S-77's understanding of the prerequisites\. Depending on how this goes, there's a chance of additional lessons reopening\.$/.test(sFail[0]));
-  ok('a light review counts toward confidence like a memory check', L.computeConfidence('teen-numbers', [...events, clear]).reviewsAsked === 5);
+  ok('the fail sentence reads in Mikey\'s words', /^S-77 took a short practice review of \*Adding to 20\* four weeks after mastering it and scored two out of five\. This prompted us to reopen and reassign the lesson as well as restructure the memory checks in a way that probes S-77's understanding of the prerequisites\. Depending on how this goes, there's a chance of additional lessons reopening\.$/.test(sFail[0]));
+  ok('a light review counts toward confidence like a memory check', L.computeConfidence('adding-to-20', [...events, clear]).reviewsAsked === 5);
 })(); }
 
 // Groups are compared by counting or matching, never as "the bigger group" (pass MA, from the independent checks: More and Fewer
@@ -24619,6 +24599,80 @@ const moreRightProblems = (L) => { const r = {};
   const right = (split) => cases.every(([t, want]) => JSON.stringify(runs(split, t)) === JSON.stringify(want) && split(t).join('') === t);
   const plants = [!right((t) => String(t).split(/(\b[Ll]l+\b|\bI\b)/)), !right(L.ellRuns)];
   ok("on the grown-up's card the letter I is found where a no-break space holds it to the word before it, and the word I never (pass NH, round one's screen read; two near misses caught: any lone I, and runs of l's alone)", right(L.cardRuns) && plants.every(Boolean), { right: right(L.cardRuns), plants }); })(); }
+
+// ---------------------------------------------------------------------
+// Pass QV (engineer E1): grade 1's Quick looks, Tens and ones, Open a ten, and Past one hundred. In plain terms: every picture is counted from
+// what is drawn (its dots, its bundles as ten sticks each, its loose sticks, its little squares), every answer is worked out again from the
+// question's own words, every reason after a wrong tap is held to the number it speaks of, the lines are held to their pictures, and children
+// who know only part of the idea are measured. A wrong question, line, picture and record are planted for each check.
+// ---------------------------------------------------------------------
+{ await (async () => {
+  const MODS = { 'quick-looks': 1, 'tens-and-ones': 2, 'break-a-ten': 3, 'writing-numbers': 4 }; const SMALL = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+  const TENS = { thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, twenty: 20 };
+  const heard = (w) => { const p = w.replace(/^one hundred ?/, ''); const base = p === w ? 0 : 100; if (!p) return 100; const [a, b] = p.split('-'); return base + (a in TENS ? TENS[a] + (b ? SMALL.indexOf(b) : 0) : SMALL.indexOf(a)); };
+  const drawn = (show) => { const s = L.qve1Scene(show); return s.dots.length + s.bundles.length * 10 + s.loose.length + s.squares.length; };
+  const num = (c) => (/^bundle:/.test(c) ? drawn(c.slice(7)) : /^\d+$/.test(c.replace('print:', '')) ? Number(c.replace('print:', '')) : NaN); const ints = (t) => (String(t).match(/\d+/g) || []).map(Number);
+  // The answer to each kind of question, from its words and its drawing alone.
+  const JUDGE = {
+    'qve1-two-frames': (q) => drawn(q.visual.show.show), 'qve1-domino': (q) => q.visual.show.a + q.visual.show.b, 'qve1-which-shows': (q) => ints(q.prompt)[0],
+    'qve1-saw': (q) => { const m = /full (row of five|frame) and (\w+) more/.exec(q.story); return (m[1] === 'frame' ? 10 : 5) + SMALL.indexOf(m[2]); },
+    'qve1-which-more': (q) => { const s = L.qve1Scene(q.visual.show.show); const cut = s.h / 2; const up = s.dots.filter((d) => d.y < cut).length; const low = s.dots.length - up; return up === low ? 'They have the same' : up > low ? 'The top group' : 'The bottom group'; },
+    'qve1-how-many-sticks': (q) => drawn(q.visual.show), 'qve1-hear': (q) => heard(/is ([a-z -]+)\?/.exec(q.prompt)[1]), 'qve1-which-sticks': (q) => ints(q.prompt)[0],
+    'qve1-digit-counts': (q) => { const [n, d] = ints(q.prompt); if (d !== undefined) { const t = Math.floor(n / 10) === d; return `${d} ${t ? 'ten' : 'loose one'}${d === 1 ? '' : 's'}`; } return `The ${/tens\?/.test(q.prompt) ? Math.floor(n / 10) : n % 10}`; },
+    'qve1-ten-plus': (q) => ints(q.prompt).reduce((a, b) => a + b, 0), 'qve1-open-tens': (q) => Math.floor(ints(q.story)[0] / 10) - 1, 'qve1-open-ones': (q) => ints(q.story)[0] - 10 * (Math.floor(ints(q.story)[0] / 10) - 1),
+    'qve1-still': (q) => (drawn(q.visual.show) === ints(q.prompt)[0] ? 'Yes' : 'No'), 'qve1-another-way': (q) => ints(q.prompt)[0], 'qve1-tens-and-many': (q) => { const [t, o] = ints(q.prompt); return t * 10 + o; },
+    'qve1-hear-hundred': (q) => heard(/is ([a-z -]+)\?/.exec(q.prompt)[1]), 'qve1-hundred-parts': (q) => { const m = /1 hundred, (no|\d) tens? and (no|\d+) ones?/.exec(q.prompt); return 100 + (Number(m[1]) || 0) * 10 + (Number(m[2]) || 0); },
+    'qve1-hundred-picture': (q) => drawn(q.visual.show), 'qve1-hundred-plus': (q) => ints(q.prompt).reduce((a, b) => a + b, 0), 'qve1-trace-number': (q) => Number(/number (\d+)\./.exec(q.prompt)[1]) };
+  // One question read whole: one right choice, a reason of its own for each wrong one, and the number a reason names is the number tapped.
+  const faults = (g, q) => { const out = []; const want = JUDGE[g](q); const is = (c) => (typeof want === 'string' ? c === want : num(c) === want);
+    if (q.type === 'trace') return is(q.answer) ? [] : ['trace'];
+    if (!is(q.answer) || q.choices.filter(is).length !== 1) out.push(`answer ${q.answer}, not ${want}`);
+    for (const c of q.choices) if (c !== q.answer) { const w = (q.whyNot || {})[c]; if (!w || !w.why) { out.push(`no reason for ${c}`); continue; }
+      if (w.why.split(/\s+/).length > 18) out.push(`long: ${w.why}`); if (typeof want === 'number' && ints(w.why).includes(want) && g !== 'qve1-tens-and-many' && g !== 'qve1-digit-counts') out.push(`tells it: ${w.why}`);
+      const told = /(\d+) tens? and (\d+|no) ones?/.exec(w.why); const n = num(c); if (told && !/^(?:no|1) hundred/.test(w.why) && !/1 hundred/.test(w.why) && Number(told[1]) * 10 + (Number(told[2]) || 0) !== n) out.push(`false: ${c} ${w.why}`);
+      const that = /and that is (\d+)\.$/.exec(w.why); if (that && Number(that[1]) !== n) out.push(`false: ${c} ${w.why}`); }
+    if (q.visual && q.visual.kind === 'bundle' && /^Here are \d+ sticks/.test(q.story || '') && drawn(q.visual.show) !== ints(q.story)[0]) out.push('the picture is another number'); return out; };
+  const banks = Object.keys(MODS).flatMap((id) => L.getModule(id).generators); const all = Object.fromEntries(banks.map((g) => [g, Array.from({ length: 400 }, (_, i) => L.generateQuestion(g, i * 37 + 1))]));
+  const bad = banks.flatMap((g) => all[g].flatMap((q) => faults(g, q).map((f) => `${g}: ${f}`))); const keys = Object.fromEntries(banks.map((g) => [g, new Set(all[g].map((q) => L.questionKey(q))).size]));
+  ok(`pass QV: grade 1's first four lessons ask twenty kinds of question, each answer and each reason right when worked out again from the words and the drawing (${banks.length * 400} read)`, banks.length === 20 && banks.every((g) => JUDGE[g]) && !bad.length, [...new Set(bad)].slice(0, 4).join(' | '));
+  { const q = all['qve1-how-many-sticks'][0]; const w = q.choices.find((c) => c !== q.answer); const o = all['qve1-another-way'][0]; const s = all['qve1-still'].find((x) => x.answer === 'Yes');
+    const plants = [['qve1-how-many-sticks', { ...q, answer: w }], ['qve1-how-many-sticks', { ...q, whyNot: {} }], ['qve1-how-many-sticks', { ...q, whyNot: { ...q.whyNot, [w]: { name: w, why: 'is 0 tens and 1 ones.' } } }], ['qve1-another-way', { ...o, choices: [...o.choices, `bundle:sticks.${Math.floor(ints(o.prompt)[0] / 10)}.${ints(o.prompt)[0] % 10}`] }], ['qve1-still', { ...s, answer: 'No' }]];
+    ok('pass QV: a wrong answer, a missing reason, a false reason, a number\'s own plain picture as a wrong choice and a wrong yes are each caught', plants.every(([g, x]) => faults(g, x).length)); }
+  ok('pass QV: every kind but the tracing has eighteen different questions or more, but the thirteen looks told in words', banks.every((g) => g === 'qve1-trace-number' || keys[g] >= (g === 'qve1-saw' ? 13 : 18)), JSON.stringify(keys));
+  // What a child who knows only part gets: the one who takes the middle, smallest or biggest number, or the picture most like the others.
+  const share = (g, f) => all[g].filter((q) => f(q) === q.answer).length / all[g].length; const at = (k) => (q) => [...q.choices].sort((a, b) => num(a) - num(b))[k < 0 ? q.choices.length + k : k];
+  const numbers = banks.filter((g) => all[g][0].type === 'choice' && all[g][0].choices.every((c) => !Number.isNaN(num(c)))); const byPlace = numbers.flatMap((g) => [0, 1, -2, -1].map((k) => [share(g, at(k)), `${g} ${k}`])).sort((a, b) => b[0] - a[0]);
+  const yes = all['qve1-still'].filter((q) => q.answer === 'Yes').length / 400;
+  const shortest = share('qve1-digit-counts', (q) => q.choices[0]); const digits = (q) => { const [n] = ints(q.prompt); return q.choices.find((c) => num(c) === (n % 10) * 10 + Math.floor(n / 10)); };
+  ok(`pass QV: no number is right by its size alone more than seven times in ten (the most, ${byPlace[0][1]}, ${(byPlace[0][0] * 100).toFixed(0)} percent), Yes is right about half the time (${(yes * 100).toFixed(0)} percent), and a child who turns the digits around is never right`, byPlace[0][0] <= 0.7 && yes > 0.42 && yes < 0.58 && shortest < 0.45 && share('qve1-which-sticks', digits) === 0, JSON.stringify(byPlace.slice(0, 3)));
+  // The drawings: nothing over anything else and nothing off the paper, and each look counted against its name.
+  const looks = new Set(); const seen = (v) => { if (!v) return; if (v.kind === 'bundle') looks.add(v.show); if (v.kind === 'pair') { seen(v.a); seen(v.b); } if (v.kind === 'glance') seen(v.show); };
+  for (const g of banks) for (const q of all[g]) { seen(q.visual); seen(q.explainVisual); for (const c of q.choices) if (/^bundle:/.test(c)) looks.add(c.slice(7)); } const scripts = Object.fromEntries(Object.keys(MODS).map((id) => [id, L.getModule(id).lesson.script])); for (const s of Object.values(scripts)) for (const l of s) seen(l.show);
+  for (const x of ['frames.g8o2.d2o3', 'frames.g7g3x', 'frames.g4o4.b2']) looks.add(x);   // the colors, places and crosses the adding lessons will use
+  const boxes = (s) => [...s.dots.map((d) => [d.x - d.r, d.y - d.r, d.x + d.r, d.y + d.r]), ...s.bundles.map((b) => [b.x, b.y, b.x + 42, b.y + 44]), ...s.loose.map((b) => [b.x, b.y, b.x + 6.6, b.y + 44]), ...s.squares.map((b) => [b.x, b.y, b.x + b.s, b.y + b.s])];
+  const drawBad = (show, s = L.qve1Scene(show)) => { const b = boxes(s); const n = L.qve1Count(show); const cross = b.some((p, i) => b.some((r, j) => j > i && p[0] < r[2] - 0.05 && r[0] < p[2] - 0.05 && p[1] < r[3] - 0.05 && r[1] < p[3] - 0.05)); return cross || b.some((p) => p[0] < 0 || p[1] < 0 || p[2] > s.w || p[3] > s.h) || (n !== null && b.length + s.bundles.length * 9 !== n); };
+  const offs = [...looks].filter((x) => drawBad(x)); const s0 = L.qve1Scene('sticks.3.4'); const planted = [{ ...s0, loose: s0.loose.slice(1) }, { ...s0, loose: [...s0.loose, s0.loose[0]] }, { ...s0, w: 200 }];
+  ok(`pass QV: ${looks.size} pictures of dots, sticks and squares each show the number they stand for, nothing over anything else, nothing off the paper (a stick short, two sticks in one place and a narrow paper planted)`, looks.size > 300 && !offs.length && planted.every((p) => drawBad('sticks.3.4', p)), offs.slice(0, 5).join(', '));
+  // The lines: 10 to 18, each with a picture, a turn with a grown-up last, every number a picture shows said in its line, and every sum true.
+  const quiet = new Set(['quick-looks 1', 'quick-looks 5', 'tens-and-ones 14', 'break-a-ten 1', 'break-a-ten 2', 'break-a-ten 3', 'break-a-ten 4', 'break-a-ten 6', 'writing-numbers 15']);   // a look first, the band coming off, and the turns at the end
+  const says = (t) => new Set([...ints(t), ...[...String(t).toLowerCase().replace(/one hundred(?: ([a-z]+))?/g, (m, w) => ` ${100 + Math.max(0, SMALL.indexOf(w || 'no'))} `).matchAll(/\b[a-z]+\b|\d+/g)].map((m) => (/\d/.test(m[0]) ? Number(m[0]) : SMALL.indexOf(m[0]))).filter((x) => x > 0)]);
+  const lineBad = (l) => { const v = l.show; if (!v) return ['no picture']; const shown = []; const walk = (x) => { if (x.kind === 'pair') { walk(x.a); walk(x.b); } else if (x.kind === 'bundle' && !/^versus/.test(x.show)) shown.push(drawn(x.show)); else if (x.kind === 'domino') shown.push(x.a + x.b); else if (x.kind === 'letters' || x.kind === 'trace') shown.push(Number(x.text)); }; walk(v); const told = says(l.say.replace(/sixty-two/gi, '62'));
+    const sum = [...l.say.matchAll(/\b([A-Z]?[a-z]+) and (\w+)(?: more)? make(?:s)? (\d+)/g)].filter((m) => SMALL.includes(m[1].toLowerCase()) && SMALL.includes(m[2]) && SMALL.indexOf(m[1].toLowerCase()) + SMALL.indexOf(m[2]) !== Number(m[3])).map((m) => m[0]);
+    const parts = [...l.say.matchAll(/(?<!hundred, )\b(\d+) tens? and (?:only )?(\d+) (?:loose )?ones/g)].map((m) => Number(m[1]) * 10 + Number(m[2])).filter((n) => !shown.includes(n)); return [...shown.filter((n) => !told.has(n)).map((n) => `shows ${n}`), ...sum, ...parts.map((n) => `parts of ${n}`)]; };
+  const linesBad = Object.entries(scripts).flatMap(([id, s]) => [...(s.length >= 10 && s.length <= 18 && /^Now you try with a grown-up\./.test(s[s.length - 1].say) ? [] : [`${id}: its shape`]), ...s.flatMap((l, i) => (quiet.has(`${id} ${i + 1}`) ? (l.show ? [] : [`${id} ${i + 1}`]) : lineBad(l).map((x) => `${id} ${i + 1}: ${x}`)))]);
+  const B = (show) => ({ kind: 'bundle', show }); ok('pass QV: every line shows what it says, and every sum it says is true (a line over another number, a false sum and false tens planted)', !linesBad.length && [{ say: 'How many? 34.', show: B('sticks.4.3') }, { say: 'Ten and four make 15.', show: B('frames.g10.g5') }, { say: '34 is 2 tens and 4 ones.', show: B('sticks.3.4') }].every((l) => lineBad(l).length), linesBad.slice(0, 5).join(' | '));
+  // A number written by its digits: each digit's own strokes, in order, left to right with room between.
+  const digitsBad = (n, def) => { let i = 0; let edge = -Infinity; for (const d of n) { const own = L.TRACE_LETTERS[d].strokes; const mine = def.strokes.slice(i, i + own.length); i += own.length; const dx = mine[0][0][0] - own[0][0][0]; if (!own.every((st, k) => st.every((p, j) => Math.abs(p[0] + dx - mine[k][j][0]) < 0.11 && p[1] === mine[k][j][1]))) return true; const xs = mine.flat().map((p) => p[0]); if (Math.min(...xs) < edge + 20) return true; edge = Math.max(...xs); } return i !== def.strokes.length || edge > def.wide - 8; };
+  const traced = ['48', '107', '112', '120']; const T = L.TRACE_LETTERS; ok('pass QV: 48, 107, 112 and 120 are traced digit by digit from the left, each as Tracing numbers draws it, and each on a line of its lesson (107 with its digits turned around planted)', traced.every((n) => !digitsBad(n, T[n]) && scripts['writing-numbers'].some((l) => l.show.kind === 'trace' && l.show.text === n)) && digitsBad('701', T['107']) && all['qve1-trace-number'].every((q) => traced.includes(q.answer)));
+  // Rounds: a triple dose of each lesson asks nothing twice but a trace.
+  const twice = []; for (const id of Object.keys(MODS)) for (let s = 1; s <= 60; s++) for (const dose of [1, 3]) { const core = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core.filter((q) => q.type !== 'trace').map((q) => L.questionKey(q)); if (new Set(core).size !== core.length) twice.push(`${id} ${s} ${dose}`); }
+  ok('pass QV: a round of any of the four, single or triple, asks no question twice', !twice.length, twice.slice(0, 5).join(', '));
+  // Teen numbers is retired: a record with its rounds reads as kindergarten's Eleven to twenty, the log itself untouched, and its star opens what stood on it.
+  const day = (d) => `2026-10-0${d}T15:00:00.000Z`; const rounds = [1, 2].map((d) => L.makeAttemptEvent({ moduleId: 'teen-numbers', seed: 1 }, Array.from({ length: 5 }, () => ({ correct: true, ms: 3000, genId: 'g1-ten-and' })), null, day(d), day(d))); const kept = JSON.stringify(rounds); const read = L.deriveProgress(rounds);
+  ok('pass QV: a star earned in Teen numbers still counts, as Eleven to twenty\'s, and opens Quick looks; a move forward and a placement there read the same way', L.getModule('teen-numbers') === null && read.perModule['eleven-to-twenty'].mastered && read.masteredIds.includes('eleven-to-twenty') && L.moduleStatuses(read).find((x) => x.id === 'quick-looks').status === 'available' && JSON.stringify(rounds) === kept
+    && L.deriveProgress([L.makeMovedForwardEvent('teen-numbers', day(3))]).perModule['eleven-to-twenty'].movedPast === true && L.deriveProgress([{ type: 'placed', at: day(3), moduleIds: ['teen-numbers', 'count-to-10'] }]).perModule['eleven-to-twenty'].passed && L.lightReviewState(rounds, 'eleven-to-twenty').stage === 'first');
+  const cites = Object.fromEntries(Object.keys(MODS).map((id) => [id, L.getModule(id).sources.join(' ')])); ok('pass QV: the four lessons stand in order, and each cites its standards from the 2012 math TEKS', Object.entries(MODS).every(([id, o]) => L.getModule(id).order === o && /19 TAC §111\.3, Adopted 2012/.test(cites[id])) && /1\.2A/.test(cites['quick-looks']) && ['1.2B in part', '1.2C in part', '1.3A', '1.NBT.B.2.a', '1.NBT.B.2.b', '1.NBT.B.2.c'].every((c) => cites['tens-and-ones'].includes(c)) && /1\.2B in part/.test(cites['break-a-ten']) && ['1.2C', '1.NBT.A.1 in part'].every((c) => cites['writing-numbers'].includes(c)));
+})(); }
 
 // CLAUDE.md's tracing line, held to TRACE_LETTERS (pass NG, Mikey: "You can fix the CLAUDE.md tracing line text about where the line
 // starts to make it accurate."; it said every letter starts at the top, and small e starts at its middle). Each letter's first stroke
@@ -26128,9 +26182,9 @@ const moreRightProblems = (L) => { const r = {};
     'View progress: a lesson moved past that no assigned lesson needs': (F) => movedSay(F, movedPast('counting-k', 'coins-k'), 'coins-k') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`,
     'View progress: a lesson moved past that opened the lesson that needs it': (F) => { const ev = movedPast('numbers-1', 'the-equal-sign');
       return gateOf(ev).get('number-sentences-and-stories') === 'available' && movedSay(F, ev, 'the-equal-sign') === `Sam was moved past this lesson before mastering it, so the lesson that needs it is open${STAYS} from ${day(ago(5), 21)}.`; },
-    'View progress: a lesson moved past whose lessons that need it wait on another lesson too': (F) => { const ev = movedPast('numbers-1', 'teen-numbers'); const g = gateOf(ev);
-      return g.get('adding-to-20') === 'available' && g.get('writing-numbers') === 'locked' && g.get('quick-looks') === 'locked'
-        && movedSay(F, ev, 'teen-numbers') === `Sam was moved past this lesson before mastering it, which counts for the lessons that need it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
+    'View progress: a lesson moved past whose lessons that need it wait on another lesson too': (F) => { const ev = movedPast('numbers-1', 'tens-and-ones'); const g = gateOf(ev);   // Teen numbers until pass QV retired it
+      return g.get('break-a-ten') === 'available' && g.get('counting-to-120') === 'locked'
+        && movedSay(F, ev, 'tens-and-ones') === `Sam was moved past this lesson before mastering it, which counts for the lessons that need it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson moved past whose one lesson that needs it waits on another lesson too': (F) => { const ev = movedPast('counting-k', 'picture-graphs-k');   // the coins come after the graphs since pass QQ, and need Six to ten too
       return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'picture-graphs-k') === `Sam was moved past this lesson before mastering it, which counts for the lesson that needs it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson passed once before the move, which opened the lesson that needs it': (F) => { const ev = movedPast('numbers-1', 'the-equal-sign', 5, [rnd('the-equal-sign', ago(20), full('the-equal-sign'))]);
@@ -39529,8 +39583,8 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const SAYS = { 1: /^One starts at the top and goes straight down\b/, 3: /^Three starts at the top\b.*\bcurves? around to the middle\b.*\baround again to the bottom\b/, 4: /^Four goes down a little way, then across\b.*\bstraight down\b/, 5: /^Five goes down a little way, then around its round belly\b.*\bflat hat\b.*\bacross the top\b/, 8: /^Eight starts at the top\b.*\blike a snake\b.*\bback up to its start\b/ };
   const badPath = Object.keys(PATH).filter((d) => !PATH[d](L.TRACE_LETTERS[d].strokes)); const oldPass = Object.keys(PATH).filter((d) => PATH[d](OLD[d]));
   const traced = Array.from({ length: 200 }, (_, i) => L.generateQuestion('kn-trace-number', i + 1));
-  const badWords = Object.keys(SAYS).filter((d) => ['tracing-numbers', 'writing-numbers'].some((id) => !L.getModule(id).lesson.script.some((l) => l.show && l.show.kind === 'trace' && l.show.text === d && SAYS[d].test(l.say))) || !traced.some((q) => q.answer === d) || traced.some((q) => q.answer === d && !SAYS[d].test(q.explain.replace(/^That is \d\. /, ''))));
-  ok(`1, 3, 4, 5 and 8 are drawn the way handwriting programs teach, and Tracing numbers, Writing numbers and the words after a trace say so (EARMARKS A32, pass QQ; ${oldPass.length} of the five old paths pass)`, !badPath.length && !oldPass.length && !badWords.length, JSON.stringify({ badPath, oldPass, badWords }));
+  const badWords = Object.keys(SAYS).filter((d) => ['tracing-numbers'].some((id) => !L.getModule(id).lesson.script.some((l) => l.show && l.show.kind === 'trace' && l.show.text === d && SAYS[d].test(l.say))) || !traced.some((q) => q.answer === d) || traced.some((q) => q.answer === d && !SAYS[d].test(q.explain.replace(/^That is \d\. /, ''))));
+  ok(`1, 3, 4, 5 and 8 are drawn the way handwriting programs teach, and Tracing numbers and the words after a trace say so (EARMARKS A32, pass QQ; ${oldPass.length} of the five old paths pass)`, !badPath.length && !oldPass.length && !badWords.length, JSON.stringify({ badPath, oldPass, badWords }));
 
   // The two lessons' stories draw them the same way (round one's M2, fixer FQ2): a three never goes across, since it starts with a curve, and
   // a five goes down, then around its belly, and its flat top comes last. Their words, their voice lines, their picture words and the

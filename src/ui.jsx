@@ -19185,6 +19185,15 @@ const inBeat = (seconds) => ({ animationDelay: `-${((((typeof performance !== 'u
 // link that opens the module list; the touch-screen warning when the course needs one. On a phone the link sits centered
 // on its own line under the title and the warning drops a line below it; on a wider screen the link keeps to the right,
 // centered vertically. A faint rule that starts past the checkbox keeps the rows from blending together.
+// The consent note (pass QT, engineer NQ, Q165). In plain terms: beside a course with a lesson on body safety, an educator reads which
+// lesson it is and that a Texas public school may need a parent's written consent first. It always shows, with no i to tap, so nobody
+// assigns the course without having seen it. `adding` is the Add someone new box, which names the course as well. The words and which
+// lessons they cover are logic's (bodySafetyNote); this only draws them.
+function BodySafetyNote({ courseId, adding = false }) {
+  const note = bodySafetyNote(courseId);
+  if (!note) return null;
+  return <p role="note" data-body-safety={courseId} style={{ margin: adding ? '0 0 12px' : '4px 0 0', fontSize: 13, lineHeight: 1.45, color: C.clayInk, fontWeight: 600 }}>{adding ? `${note.onAdd} ` : ''}{note.lessons} {note.words}</p>;
+}
 // -----------------------------------------------------------------------------------------------------------------
 // CourseChoiceRow (2026-09-30, pass GZ, Mikey). In plain terms: one course in the report's checklists. On a laptop or a
 // tablet the row is one line, the checkbox and the course name on the left and the Preview link (and Save, when offered)
@@ -19219,6 +19228,7 @@ function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }
             <p data-course-grade="" style={{ margin: '2px 0 0', fontSize: 14, color: C.muted }}>{gradeText}</p>
             <div style={{ display: 'flex', justifyContent: 'center', marginTop: 2 }}>{link}</div>
             {touchNote}
+            <BodySafetyNote courseId={course.id} />
           </div>
           <span aria-hidden="true" style={{ width: 24, flexShrink: 0 }} />
         </div>
@@ -19234,6 +19244,7 @@ function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }
         <div style={{ flex: 1, minWidth: 0 }}>
           <label htmlFor={boxId} style={{ cursor: 'pointer' }}>{courseLabel(course)}</label>{touchButton}
           {touchNote}
+          <BodySafetyNote courseId={course.id} />
         </div>
         {link}
       </div>
@@ -24693,6 +24704,8 @@ function EduSphereScreens() {
               </div>
             )}
           </div>
+          {/* Tapping Add assigns the starting grade's courses at once, so the consent note for any of them stands here first (pass QT). */}
+          {recommendedCourseIds([makeCoursesEnabledEvent([], new Date().toISOString())], newLevel, newStartGrade || null).map((id) => <BodySafetyNote key={id} courseId={id} adding />)}
           {/* Only the early years are asked for a picture, since only they need one. */}
           {levelFor(newLevel) && levelFor(newLevel).picture && (
             <>

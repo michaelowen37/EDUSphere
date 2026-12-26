@@ -42478,6 +42478,39 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   ok('SQ2: the board to balance is drawn at its pieces\' own scale', boards.every((q) => q.visual.size === 136) && /qtsaBits\(f\.s, 50, 50, alone \? 1\.28 : 1, e\)/.test(ui));
 })(); }
 
+// The consent note beside a course (pass QT, engineer NQ, Q165): an educator sees it beside each course that holds a lesson on body safety,
+// before assigning it, and beside no other. The marked lessons are named here; any lesson whose words teach private parts, abuse,
+// trafficking or a harmful relationship is marked or named below with its reason, so a new one cannot slip in without its note; the words
+// and their day are logic's alone, and the screens draw them only where an educator assigns. Each check is proven on its fault.
+{ await (async () => {
+  const MARKED = { 'health-k': ['my-space-and-my-no'], 'sexual-health-6': ['healthy-relationships-6', 'safety-and-choices-6'], 'sexual-health-9': ['healthy-relationships-9', 'safety-and-abuse-9'], 'health-9': ['first-aid-and-safety-9'] };
+  const wrong = (mods) => L.COURSES.filter((c) => { const note = L.bodySafetyNote(c.id, mods); const want = MARKED[c.id] || [];
+    if (!want.length) return note !== null;
+    const names = want.map((id) => L.titleCase(L.getModule(id).title)); const line = `${names.length > 1 ? 'Lessons' : 'Lesson'}: ${names.join('; ')}.`;
+    return !note || note.lessons !== line || note.words !== (want.length > 1 ? L.BODY_SAFETY_LAW.many : L.BODY_SAFETY_LAW.one); }).map((c) => c.id);
+  const remark = (id, on) => L.MODULES.map((m) => (m.id === id ? { ...m, bodySafety: on } : m));
+  ok('Q165: each course with a lesson on body safety shows the consent note and names the lesson, and no other course does; a mark taken off and a mark put on another course are both caught',
+    wrong(L.MODULES).length === 0 && wrong(remark('my-space-and-my-no', undefined)).join() === 'health-k' && wrong(remark('count-to-10', true)).join() === L.getModule('count-to-10').courseId && wrong(remark('safety-and-abuse-9', undefined)).join() === 'sexual-health-9', wrong(L.MODULES).join(', '));
+  // Lessons whose words come near and teach none of it.
+  const NEAR = { 'mind-and-mood-9': 'names abuse once, as a hard experience that raises later health risks' };
+  const TEACHES = /private parts|\babuse\b|traffick|sexual assault|(?:unhealthy|harmful) relationship|relationship that is missing|dating violence|family violence/i;
+  const unmarked = (mods) => mods.filter((m) => m.bodySafety !== true && !NEAR[m.id] && TEACHES.test(JSON.stringify([m.lesson.paragraphs, m.lesson.keyIdea, m.lesson.script]))).map((m) => m.id);
+  const marked = Object.values(MARKED).flat();
+  ok('Q165: every lesson whose words teach private parts, abuse, trafficking or a harmful relationship is marked, and each marked lesson is caught by its own words when its mark is taken off',
+    unmarked(L.MODULES).length === 0 && marked.every((id) => unmarked(remark(id, undefined)).join() === id) && Object.keys(NEAR).every((id) => TEACHES.test(JSON.stringify(L.getModule(id).lesson.paragraphs))), unmarked(L.MODULES).join(', '));
+  ok('Q165: the note says may, asks for the district and carries the law and the day it was read', [L.BODY_SAFETY_LAW.one, L.BODY_SAFETY_LAW.many].every((w) => /teach(?:es)? body safety\. Texas public schools may need a parent's written consent first, so ask your district before you assign (?:it|them)\.$/.test(w)) && L.BODY_SAFETY_LAW.code.includes('28.004(q-6)') && /^20\d\d-\d\d-\d\d$/.test(L.BODY_SAFETY_LAW.checked));
+  // Drawn in three places, all an educator's: a course's row on a phone, the same row on a wider screen, and the Add someone new box.
+  const src = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const places = (t) => { const row = t.slice(t.indexOf('function CourseChoiceRow('), t.indexOf('\n// ClearableInput (')); const box = t.slice(t.indexOf('{adding && ('), t.indexOf('}}>Add</Btn>', t.indexOf('{adding && (')));
+    const n = (x) => x.split('<BodySafetyNote ').length - 1; return `${n(row)} ${n(box)} ${n(t)} ${t.split('bodySafetyNote(').length - 1} ${/teaches? body safety\b/.test(t)}`; };
+  const PLANT = '<BodySafetyNote courseId={course.id} />';
+  ok('Q165: the note is drawn in a course\'s row, phone and wide, and in the Add someone new box, nowhere else, its words never written in the screen; a row without it and a fourth place are caught',
+    places(src) === '2 1 3 1 false' && places(src.replace(PLANT, '')) !== '2 1 3 1 false' && places(`${src}\n${PLANT}`) !== '2 1 3 1 false', places(src));
+  // A new student who starts in kindergarten is given its courses by one tap on Add, so that box must have a note to show.
+  const first = (grade) => L.recommendedCourseIds([L.makeCoursesEnabledEvent([], 't')], 'early', grade).filter((id) => L.bodySafetyNote(id));
+  ok('Q165: a student added at kindergarten is given a course that carries the note, and one added at pre-K 4 is not', first('K').join() === 'health-k' && first('PK4').length === 0 && L.bodySafetyNote('health-k').onAdd === 'Taking Care of Me is assigned when you add this student.', first('K').join());
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

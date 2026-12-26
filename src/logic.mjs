@@ -59559,7 +59559,7 @@ Object.assign(GENERATORS, {
       explain: `From shortest to longest, it goes the ${order.join(', the ')}. So the ${order[at]} ${at === 1 ? 'goes in the middle' : `is ${QVE4_PLACE[at]}`}.` }); },
   // What should she do? When two things are in two rooms, and when the string was too short to tell.
   'qve4-what-to-do': (rng) => { const [a, b] = qve4Rooms(rng); const k = pick(rng, Object.keys(QVE4_PLANS)); const P = QVE4_PLANS[k]; const rest = shuffle(rng, Object.keys(P.wrong).filter((c) => c !== P.near)); const no = rng() < 0.7 ? [P.near, rest[0]] : rest.slice(0, 2);
-    return qve4Ask(rng, { story: k === 'far' ? `The ${a} and the ${b} are in two rooms. Shirin wants to know which is longer.` : `Shirin sees the ${a} and the ${b} both go past the end of the string.`, prompt: 'What should she do?', answer: P.answer, show: `w.${a}-${k === 'far' ? 'n' : 'l'}.${b}-${k === 'far' ? 'n' : 'l'}`, about: [`qve4 rooms ${[a, b].sort().join(' ')}`], wrong: Object.fromEntries(no.map((c) => [c, { name: 'That', why: P.wrong[c] }])), explain: P.say }); },
+    return qve4Ask(rng, { story: k === 'far' ? `The ${a} and the ${b} are in two rooms. Shirin wants to know which is longer.` : `Shirin wants to know which is longer. The ${a} and the ${b} both go past the end of the string.`, prompt: 'What should she do?', answer: P.answer, show: `w.${a}-${k === 'far' ? 'n' : 'l'}.${b}-${k === 'far' ? 'n' : 'l'}`, about: [`qve4 rooms ${[a, b].sort().join(' ')}`], wrong: Object.fromEntries(no.map((c) => [c, { name: 'That', why: P.wrong[c] }])), explain: P.say }); },
 });
 
 // Time to the hour and half hour (pass KZ, TEKS 1.7E). A choice 'clock:3:30' or 'digital:3:30' is a clock the screen draws.

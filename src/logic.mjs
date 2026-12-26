@@ -20359,7 +20359,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Jumps go past one hundred too. Here are eleven bundles, and each bundle has ten sticks. Eighty, ninety, one hundred, one hundred ten! There are one hundred ten sticks.', show: { kind: 'bunch', show: 'stick.11' } },
         { say: 'How should we count these shoes? By twos! Each pair has two shoes. By fives would count more shoes than a pair has.', show: { kind: 'bunch', show: 'shoe.5' } },
         { say: 'How should we count these fingers? By fives! By twos would leave some fingers out.', show: { kind: 'bunch', show: 'hand.3' } },
-        { say: 'Four hands have twenty fingers. Then comes one more hand. How many fingers are there now? One more hand is one more jump, so twenty-five.', show: { kind: 'bunch', show: 'hand.5' } },
+        { say: 'Four hands have twenty fingers. Then comes one more hand. How many fingers are there now? One more hand is one more jump, so there are twenty-five fingers.', show: { kind: 'bunch', show: 'hand.5' } },
         { say: 'Magnolia counts crayons by tens. Ten, twenty, thirty, forty. How many boxes are there? She jumped four times, so there are four boxes.', show: { kind: 'bunch', show: 'box.4' } },
         { say: 'Magnolia counts these arms by tens. Is that right? No! Each starfish has five arms, so she needs to count by fives.', show: { kind: 'bunch', show: 'star.4' } },
         { say: 'Magnolia counts these sticks by tens. Is that right? Yes! Each bundle has ten sticks.', show: { kind: 'bunch', show: 'stick.5' } },
@@ -60426,14 +60426,14 @@ Object.assign(GENERATORS, {
   // The next number, past one hundred: after two numbers heard, or after one.
   'qve5-on': (rng) => {
     const n = qve5Often(rng, [99, 100, 109, 110, 119], 95, 119); const a = n + 1; const run = rng() < 0.5; const past = 'goes back, and he is counting up.'; const before = `comes before ${n}, not after it.`;
-    const q = qve5Pick(rng, a, [[n - 1, run ? 'is a number he just said.' : before], [a - 10, run ? past : before], [a + 1, 'skips a number.'], [a + 10, 'skips ten numbers.'], ...(n % 10 === 0 || n % 10 === 9 ? [[200, 'is much too far. Just one more jump came.']] : [])], 3);
+    const q = qve5Pick(rng, a, [[n - 1, run ? 'is a number he just said.' : before], [n, run ? 'is a number he just said.' : 'is where the question starts.'], [a - 10, run ? past : before], [a + 1, 'skips a number.'], [a + 2, 'skips two numbers.'], [a + 10, 'skips ten numbers.'], ...(n % 10 === 0 || n % 10 === 9 ? [[200, 'is much too far. Just one more jump came.']] : [])], 3);
     return { type: 'choice', story: run ? `Esteban counts his jumps, ${n - 1}, ${n}.` : 'Esteban counts his jumps.', prompt: run ? 'What comes next?' : `What comes after ${n}?`, ...q,
       explain: `${qve5Why(n)}After ${n} comes ${a}.`, visual: null, explainVisual: qve5On([n, a]), aboutWords: [`ct ${a}`] };
   },
   // The number right before: counting back from two numbers heard, or from one.
   'qve5-back': (rng) => {
     const n = qve5Often(rng, [30, 50, 80, 100, 101, 110, 111, 119], 21, 119); const a = n - 1; const run = rng() < 0.5;
-    const q = qve5Pick(rng, a, [[n + 1, run ? 'is a number he just said.' : `comes after ${n}, not before it.`], ...(n % 10 === 0 ? [[n - 10, 'is a whole ten less, and going back is one less.']] : []), [a - 1, 'skips a number.'], [a - 10, 'skips ten numbers.'], [a + 10, run ? 'goes up, and he is counting back.' : `comes after ${n}, not before it.`]], 3, 130);
+    const q = qve5Pick(rng, a, [[n + 1, run ? 'is a number he just said.' : `comes after ${n}, not before it.`], ...(n % 10 === 0 ? [[n - 10, 'is a whole ten less, and going back is one less.']] : []), [n, run ? 'is a number he just said.' : 'is where the question starts.'], [a - 1, 'skips a number.'], [a - 2, 'skips two numbers.'], [a - 10, 'skips ten numbers.'], [a + 10, run ? 'goes up, and he is counting back.' : `comes after ${n}, not before it.`]], 3, 130);
     return { type: 'choice', story: run ? `Esteban counts back, ${n + 1}, ${n}.` : 'Esteban counts back.', prompt: run ? 'What comes next, going back?' : `What comes right before ${n}?`, ...q,
       explain: `${qve5WhyBack(n)}Right before ${n} comes ${a}.`, visual: null, explainVisual: qve5On([a, n]), aboutWords: [`ct ${a}`] };
   },
@@ -60449,7 +60449,7 @@ Object.assign(GENERATORS, {
   // row that ends the count wrong.
   'qve5-mark': (rng) => {
     const row = pick(rng, [9, 10, 11, 11, 12, 12]); const far = randInt(rng, 2, 4); const up = rng() < 0.5; const i = randInt(rng, 1, 10 - far); const lo = (row - 1) * 10 + i; const [p, h] = up ? [lo, lo + far] : [lo + far, lo];
-    const q = qve5Pick(rng, h, [[p, 'is on the chart already.'], [h + 1, !up ? 'stops one square too soon.' : h % 10 === 0 ? 'starts the next row.' : 'is one square past the question mark.'], [h - 1, up ? 'stops one square too soon.' : h % 10 === 1 ? 'ends the row above.' : 'is one square past the question mark.'], [h - 10, 'is right above this row.'], ...(h + 10 <= 120 ? [[h + 10, 'is right below this row.']] : [])], 3);
+    const q = qve5Pick(rng, h, [[p, 'is on the chart already.'], [h + 1, !up ? 'stops one square too soon.' : h % 10 === 0 ? 'starts the next row.' : 'is one square past the question mark.'], [h - 1, up ? 'stops one square too soon.' : h % 10 === 1 ? 'ends the row above.' : 'is one square past the question mark.'], ...[h + 2, h - 2].filter((x) => Math.ceil(x / 10) === row).map((x) => [x, (x > h) === up ? 'is two squares past the question mark.' : 'stops two squares too soon.']), [h - 10, 'is right above this row.'], ...(h + 10 <= 120 ? [[h + 10, 'is right below this row.']] : [])], 3);
     const steps = Array.from({ length: far }, (_, j) => p + (up ? j + 1 : -j - 1));
     return { type: 'choice', story: null, prompt: 'Which number goes where the question mark is?', ...q,
       explain: `Start at ${p} and count ${up ? 'on' : 'back'}, ${steps.join(', ')}. The question mark is ${h}.`, visual: { kind: 'hundred', rows: [row], only: [p], hide: h }, explainVisual: qve5On([p, h]), aboutWords: [`ct ${h}`] };
@@ -60482,7 +60482,7 @@ const qve5Jumps = (each, n) => Array.from({ length: n }, (_, i) => (i + 1) * eac
 // One of the six things, twos, fives and tens each a third of the time, and one of its group in words.
 const qve5Thing = (rng) => { const id = pick(rng, Object.keys(QVE5_BUNCHES)); const t = QVE5_BUNCHES[id]; return { id, ...t, holds: `Each ${t.one} ${t.has} ${t.each} ${t.unit}.`, groups: t.each === 2 ? `pairs of ${t.unit}` : t.many }; };
 // The wrong totals of some equal groups: the groups counted in place of the things, one group too many or too few, and the wrong jump.
-const qve5Totals = (t, n) => { const a = n * t.each; const wrong = t.each === 2 ? [5] : t.each === 5 ? [10, 2] : [5]; return [[n, `is how many ${t.many} there are, not ${t.unit}.`], [a + t.each, `counts one ${t.one} too many.`], [a - t.each, `leaves out one ${t.one}.`], ...wrong.map((j) => [n * j, `counts ${qve5By(j)}, and that jump does not fit this group.`])]; };
+const qve5Totals = (t, n) => { const a = n * t.each; const wrong = t.each === 2 ? [5] : t.each === 5 ? [10, 2] : [5]; return [[n, `is how many ${t.many} there are, not ${t.unit}.`], [a + t.each, `counts one ${t.one} too many.`], [a - t.each, `leaves out one ${t.one}.`], [a + 2 * t.each, `counts two ${t.many} too many.`], [a + 1, 'is one more than the last jump.'], ...wrong.map((j) => [n * j, `counts ${qve5By(j)}, and that jump does not fit this group.`])]; };
 Object.assign(GENERATORS, {
   // How many things in all, from the picture.
   'qve5-total': (rng) => {
@@ -60506,14 +60506,14 @@ Object.assign(GENERATORS, {
   // One more group is one more jump: counting on from a total by two, five or ten.
   'qve5-more': (rng) => {
     const t = qve5Thing(rng); const n = randInt(rng, 3, 11); const was = n * t.each; const a = was + t.each;
-    const q = qve5Pick(rng, a, [[was, 'is how many there were before.'], [was + 1, `adds just one, and one ${t.one} ${t.has} more than that.`], [a + t.each, `adds two ${t.many}, and just one came.`], [n + 1, `is how many ${t.many} there are now.`], [a + 1, `is one too many. ${t.holds}`]], 3);
+    const q = qve5Pick(rng, a, [[was, 'is how many there were before.'], [was + 1, `adds just one, and one ${t.one} ${t.has} more than that.`], [a + t.each, `adds two ${t.many}, and just one came.`], [n + 1, `is how many ${t.many} there are now.`], [a + 2 * t.each, `adds three ${t.many}, and just one came.`], [a + 1, `is one too many. ${t.holds}`]], 3);
     return { type: 'choice', story: `${n} ${t.groups} ${t.has === 'holds' ? 'hold' : t.each === 2 ? 'are' : 'have'} ${was} ${t.unit}. Then comes one more ${t.one}.`, prompt: `How many ${t.unit} are there now?`, ...q,
       explain: `One more ${t.one} is one more jump of ${t.each}. After ${was} comes ${a}.`, visual: null, explainVisual: { kind: 'bunch', show: `${t.id}.${n + 1}` }, aboutWords: [`cg ${t.each} ${n + 1}`] };
   },
   // The jumps told, the groups asked: the number of jumps is the number of groups.
   'qve5-jumps': (rng) => {
-    const t = qve5Thing(rng); const n = randInt(rng, 3, 7); const last = n * t.each;
-    const q = qve5Pick(rng, n, [[last, `is how many ${t.unit} there are, not ${t.many}.`], [n + 1, 'counts one jump too many.'], [n - 1, 'leaves out one jump.'], [n + 2, 'counts two jumps too many.'], [n - 2, 'leaves out two jumps.']], 3);
+    const t = qve5Thing(rng); const n = randInt(rng, 4, 8); const last = n * t.each;
+    const q = qve5Pick(rng, n, [[last, `is how many ${t.unit} there are, not ${t.many}.`], [n + 1, 'counts one jump too many.'], [n - 1, 'leaves out one jump.'], [n + 2, 'counts two jumps too many.'], [n - 2, 'leaves out two jumps.'], [n - 3, 'leaves out three jumps.']], 3);
     return { type: 'choice', story: `Magnolia counts ${t.unit} ${qve5By(t.each)}, ${qve5Jumps(t.each, n)}.`, prompt: `How many ${t.groups} are there?`, ...q,
       explain: `She jumped ${n} times, once for each ${t.one}. So there are ${n} ${t.groups}.`, visual: null, explainVisual: { kind: 'bunch', show: `${t.id}.${n}` }, aboutWords: [`cg ${t.each} ${n}`] };
   },
@@ -60528,7 +60528,7 @@ Object.assign(GENERATORS, {
 
 // Ten more, ten less. The wrong numbers beside a number ten away: one away in place of ten, the wrong way, two tens, and the ones changed.
 const qve5Tens = (n, up) => { const a = n + (up ? 10 : -10); const more = up ? 'more' : 'less'; const less = up ? 'less' : 'more';
-  return [[n + (up ? 1 : -1), `is just one ${more} than ${n}.`], [n + (up ? -10 : 10), `is ten ${less} than ${n}, not ten ${more}.`], [n + (up ? 20 : -20), `is two tens ${more} than ${n}.`], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']]; };
+  return [[n + (up ? 1 : -1), `is just one ${more} than ${n}.`], [n + (up ? -10 : 10), `is ten ${less} than ${n}, not ten ${more}.`], [n + (up ? 20 : -20), `is two tens ${more} than ${n}.`], [n + (up ? 30 : -30), `is three tens ${more} than ${n}.`], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']]; };
 const qve5TenKey = (n, a) => [`tm ${Math.min(n, a)}`];
 Object.assign(GENERATORS, {
   // Ten more or ten less than a number, often near one hundred, where the tens go up past nine.
@@ -60540,30 +60540,30 @@ Object.assign(GENERATORS, {
   // Straight down or straight up the chart, with only the number's own row in sight.
   'qve5-under': (rng) => {
     const up = rng() < 0.5; const n = up ? randInt(rng, 11, 110) : randInt(rng, 21, 120); const a = n + (up ? 10 : -10); const [where, not] = up ? ['under', 'above'] : ['above', 'under']; const end = n % 10;
-    const pool = [[n + 1, `is right beside ${n}, not ${where} it.`], [n - 1, `is right beside ${n}, not ${where} it.`], [n + (up ? -10 : 10), `is right ${not} ${n}, not ${where} it.`], [a + 1, `is ${where} ${n + 1}, not ${where} ${n}.`], [a - 1, `is ${where} ${n - 1}, not ${where} ${n}.`]].filter(([c]) => c <= 120 && (end !== 0 || (c !== n + 1 && c !== a + 1)) && (end !== 1 || (c !== n - 1 && c !== a - 1)));
+    const pool = [[n + 1, `is right beside ${n}, not ${where} it.`], [n - 1, `is right beside ${n}, not ${where} it.`], [n + (up ? -10 : 10), `is right ${not} ${n}, not ${where} it.`], [a + 1, `is ${where} ${n + 1}, not ${where} ${n}.`], [a - 1, `is ${where} ${n - 1}, not ${where} ${n}.`], [n + (up ? 20 : -20), `is two rows ${where} ${n}.`], [n + (up ? 30 : -30), `is three rows ${where} ${n}.`]].filter(([c]) => c <= 120 && (end !== 0 || (c !== n + 1 && c !== a + 1)) && (end !== 1 || (c !== n - 1 && c !== a - 1)));
     return { type: 'choice', story: null, prompt: `Which number is right ${where} ${n} on the chart?`, ...qve5Pick(rng, a, pool, 3, 120),
       explain: `Going ${up ? 'down' : 'up'} one row is ten ${up ? 'more' : 'less'}. Right ${where} ${n} is ${a}.`, visual: { kind: 'hundred', rows: [Math.ceil(n / 10)], marks: [n] }, explainVisual: qve5On([n, a].sort((x, y) => x - y)), aboutWords: qve5TenKey(n, a) };
   },
   // The question turned around: the number that this one is ten more, or ten less, than.
   'qve5-from': (rng) => {
     const more = rng() < 0.5; const n = more ? randInt(rng, 21, 119) : randInt(rng, 11, 109); const a = n + (more ? -10 : 10); const w = more ? 'more' : 'less'; const o = more ? 'less' : 'more';
-    const q = qve5Pick(rng, a, [[n + (more ? 10 : -10), `is ten ${w} than ${n}, so it goes the wrong way.`], [n + (more ? -1 : 1), `is just one ${o} than ${n}.`], [n + (more ? -20 : 20), `is two tens ${o} than ${n}.`], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']], 3, 130);
+    const q = qve5Pick(rng, a, [[n + (more ? 10 : -10), `is ten ${w} than ${n}, so it goes the wrong way.`], [n + (more ? -1 : 1), `is just one ${o} than ${n}.`], [n + (more ? -20 : 20), `is two tens ${o} than ${n}.`], [n + (more ? -30 : 30), `is three tens ${o} than ${n}.`], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']], 3, 130);
     return { type: 'choice', story: null, prompt: `${n} is ten ${w} than which number?`, ...q,
       explain: `Ten ${w} than ${a} is ${n}. The ones stay the same.`, visual: null, explainVisual: qve5On([n, a].sort((x, y) => x - y)), aboutWords: qve5TenKey(n, a) };
   },
   // A two-digit number and some tens, under one hundred.
   'qve5-add': (rng) => {
     const t = randInt(rng, 2, 6); const n = randInt(rng, 1, 9 - t) * 10 + randInt(rng, 1, 9); const a = n + t * 10;
-    const q = qve5Pick(rng, a, [[n + t, `adds ${t} ones, not ${t} tens.`], [a - 10, 'leaves out one ten.'], [a + 10, 'adds one ten too many.'], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']], 3);
+    const q = qve5Pick(rng, a, [[n + t, `adds ${t} ones, not ${t} tens.`], [a - 10, 'leaves out one ten.'], [a + 10, 'adds one ten too many.'], [a + 20, 'adds two tens too many.'], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']], 3);
     return { type: 'choice', story: null, prompt: `What is ${n} + ${t * 10}?`, ...q,
       explain: `${t * 10} is ${t} tens. ${Math.floor(n / 10)} ${n < 20 ? 'ten' : 'tens'} and ${t} tens are ${Math.floor(a / 10)} tens, and the ones stay ${n % 10}. That is ${a}.`, visual: { kind: 'pair', a: { kind: 'tens', count: Math.floor(n / 10) }, b: { kind: 'dots', count: n % 10 } }, explainVisual: { kind: 'pair', a: { kind: 'tens', count: Math.floor(a / 10) }, b: { kind: 'dots', count: a % 10 } }, aboutWords: [`add ${n} ${t}`] };
   },
   // Tens taken from tens. The start is drawn, and the tens left are the child's to find.
   'qve5-take': (rng) => {
-    const x = randInt(rng, 3, 9); const y = randInt(rng, 1, x - 1); const a = (x - y) * 10;
-    const q = qve5Pick(rng, a, [[x * 10 - y, `takes away only ${y}.`], [a + 10, y === 1 ? 'is the number we started with.' : 'takes away too few tens.'], [a - 10, 'takes away too many tens.'], [(x + y) * 10, 'adds the tens, and the minus sign says take away.'], [x - y, 'counts the tens that are left, not what is in them.']], 3);
+    const x = randInt(rng, 4, 9); const y = randInt(rng, 1, x - 2); const a = (x - y) * 10;
+    const q = qve5Pick(rng, a, [[x * 10 - y, `takes away only ${y}.`], [a + 10, y === 1 ? 'is the number we started with.' : 'takes away too few tens.'], [a - 10, 'takes away too many tens.'], [a - 20, 'takes away too many tens.'], [(x + y) * 10, 'adds the tens, and the minus sign says take away.'], [x - y, 'counts the tens that are left, not what is in them.']], 3);
     return { type: 'choice', story: null, prompt: `What is ${x * 10} − ${y * 10}?`, ...q,
-      explain: `${x} tens take away ${y} ${y === 1 ? 'ten' : 'tens'} is ${x - y} ${x - y === 1 ? 'ten' : 'tens'}. That is ${a}.`, visual: { kind: 'tens', count: x }, explainVisual: { kind: 'tens', count: x - y }, aboutWords: [`take ${x} ${y}`] };
+      explain: `${x} tens take away ${y} ${y === 1 ? 'ten' : 'tens'} is ${x - y} tens. That is ${a}.`, visual: { kind: 'tens', count: x }, explainVisual: { kind: 'tens', count: x - y }, aboutWords: [`take ${x} ${y}`] };
   },
   // Is her ten more or ten less right? Half are, and she says more in half of the right ones and half of the wrong ones.
   'qve5-tens-right': (rng) => {

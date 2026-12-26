@@ -256,6 +256,7 @@ Generated 2026-12-26. 136 of 996 stories have at least one paragraph that reads 
 | K | story | what-is-data | monotone | 3 and 4 of 7 |
 | K | story | which-way-we-read | monotone | 5 and 6 of 7 |
 | 1 | story | animal-needs | monotone | 4 and 5 of 7 |
+| 1 | story | break-a-ten | monotone | 1 and 2 of 7 |
 | 1 | story | counting-to-120 | monotone | 1 and 2 of 8 |
 | 1 | story | joining-shapes | monotone | 3 and 4 of 7 |
 | 1 | story | loud-and-soft | monotone | 2 and 3 and 4 and 5 of 7 |
@@ -266,7 +267,6 @@ Generated 2026-12-26. 136 of 996 stories have at least one paragraph that reads 
 | 1 | story | solid-shapes-1 | monotone | 4 and 5 of 7 |
 | 1 | story | sun-moon-patterns | monotone | 2 and 3 of 7 |
 | 1 | story | symbols-of-our-country | monotone | 2 and 3 and 4 of 7 |
-| 1 | story | teen-numbers | monotone | 1 and 2 of 7 |
 | 1 | story | tens-and-ones | monotone | 4 and 5 and 6 of 7 |
 | 1 | story | trace-small-letters-4 | monotone | 1 and 2 of 7 |
 | 2 | story | complete-sentences | monotone | 1 and 2 of 7 |

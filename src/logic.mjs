@@ -20110,10 +20110,10 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'A domino has two sides, and you know both patterns. Four corners and a middle make five. Four corners make four. How many dots are on the domino? Five and four make 9.', show: { kind: 'domino', a: 5, b: 4 } },
         { say: 'Six is two rows of three, so it is one more than five. How many dots are on this domino? Five and five make ten, and one more makes 11.', show: { kind: 'domino', a: 6, b: 5 } },
         { say: 'Which picture shows 14? Find one full frame and four more. The top one has them. The bottom one has a full frame and five more, so it shows 15.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g10.g4' }, b: { kind: 'bundle', show: 'frames.g10.g5' } } },
-        { say: 'Here are two groups. Which group has more dots? Both have a full frame, so look only at the rest. Seven is more than five, so the top group has more.', show: { kind: 'bundle', show: 'versus.10-7.5-10' } },
+        { say: 'Here are two groups. Which group has more dots? Both have a full frame, so look only at the rest. Seven is more than five, so the top group has more than the bottom group.', show: { kind: 'bundle', show: 'versus.10-7.5-10' } },
         { say: 'Now you try with a grown-up. Hold up all ten of your fingers. Your grown-up holds up some more, just for a blink. How many fingers did you both show?', show: { kind: 'fingers', count: 10 } },
       ],
-      pictures: [{ serial: 'P450', alt: 'A girl with long black braids and deep brown skin in a yellow overall dress, peeking over a wide cardboard box lid held up by her uncle, eyes bright with surprise, round green counters hiding behind the lid', step: 0 }],
+      pictures: [{ serial: 'P444', alt: 'A girl with long black braids and deep brown skin in a yellow overall dress, peeking over a wide cardboard box lid held up by her uncle, eyes bright with surprise, round green counters hiding behind the lid', step: 0 }],
     },
     sources: ['Aligned with Texas TEKS 1.2A (recognize instantly the quantity of structured arrangements), 19 TAC §111.3, Adopted 2012. Common Core has no grade 1 expectation for this.'],
     generators: ['qve1-two-frames', 'qve1-domino', 'qve1-which-shows', 'qve1-saw', 'qve1-which-more'],
@@ -20147,7 +20147,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'It works the other way around too. What is 5 plus 60? The 6 tens still go first, and the 5 ones go next. That makes 65.', show: { kind: 'bundle', show: 'sticks.6.5' } },
         { say: 'Now you try with a grown-up. Make bundles of ten out of straws or crayons, and leave a few loose. What number did you make? What does each digit count?', show: { kind: 'bundle', show: 'sticks.2.3' } },
       ],
-      pictures: [{ serial: 'P451', alt: 'A boy with wavy red hair and freckled light skin in a green striped sweater, sitting on a rug beside a big messy pile of plain wooden craft sticks, stretching a red rubber band between his fingers', step: 0 }],
+      pictures: [{ serial: 'P445', alt: 'A boy with wavy red hair and freckled light skin in a green striped sweater, sitting on a rug beside a big messy pile of plain wooden craft sticks, stretching a red rubber band between his fingers', step: 0 }],
     },
     sources: ['Aligned with Texas TEKS 1.2B in part (use concrete and pictorial models to compose and decompose numbers up to 120 in more than one way as so many hundreds, so many tens, and so many ones; this lesson teaches tens and ones to 99, and leaves out hundreds and making a number in more than one way), 1.2C in part (use objects, pictures, and expanded and standard forms to represent numbers up to 120; this lesson teaches pictures, standard form and a ten number plus ones to 99, and leaves out the numbers from 100 to 120) and 1.3A (use concrete and pictorial models to determine the sum of a multiple of 10 and a one-digit number in problems up to 99), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.B.2 (understand that the two digits of a two-digit number represent amounts of tens and ones), with 1.NBT.B.2.a (10 can be thought of as a bundle of ten ones, called a "ten"), 1.NBT.B.2.b (the numbers from 11 to 19 are composed of a ten and one, two, three, four, five, six, seven, eight, or nine ones) and 1.NBT.B.2.c (the numbers 10, 20, 30, 40, 50, 60, 70, 80, 90 refer to one, two, three, four, five, six, seven, eight, or nine tens (and 0 ones)).'],
     generators: ['qve1-how-many-sticks', 'qve1-hear', 'qve1-digit-counts', 'qve1-ten-plus', 'qve1-which-sticks'],
@@ -20179,7 +20179,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'You can even open two bundles. Then 34 is 1 ten and 24 ones. It looks like a big pile, but it is still 34.', show: { kind: 'bundle', show: 'sticks.1.24' } },
         { say: 'Now you try with a grown-up. Make 2 bundles of ten straws, and put 3 loose ones beside them. Open one bundle, and count every straw. Is it still 23?', show: { kind: 'bundle', show: 'sticks.2.3' } },
       ],
-      pictures: [{ serial: 'P452', alt: 'A girl with short curly brown hair and warm tan skin in a purple hooded sweater, pulling a red rubber band off a bundle of plain wooden craft sticks as the sticks spill across a round wooden table', step: 1 }],
+      pictures: [{ serial: 'P446', alt: 'A girl with short curly brown hair and warm tan skin in a purple hooded sweater, pulling a red rubber band off a bundle of plain wooden craft sticks as the sticks spill across a round wooden table', step: 1 }],
     },
     sources: ['Aligned with Texas TEKS 1.2B in part (use concrete and pictorial models to compose and decompose numbers up to 120 in more than one way as so many hundreds, so many tens, and so many ones; this lesson teaches making a number to 99 in more than one way as tens and ones, and leaves out hundreds), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.B.2.a (10 can be thought of as a bundle of ten ones, called a "ten").'],
     generators: ['qve1-open-tens', 'qve1-open-ones', 'qve1-still', 'qve1-another-way', 'qve1-tens-and-many'],
@@ -20214,72 +20214,125 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'For 120, write the 1 for the hundred, a 2 for two tens, and then the 0, because there are no loose ones.', show: { kind: 'trace', text: '120' } },
         { say: 'Now you try with a grown-up. Think of a number from one hundred to one hundred twenty, and say it. Can your grown-up write it? Then trade places.', show: { kind: 'bundle', show: 'blocks.1.1.3' } },
       ],
-      pictures: [{ serial: 'P453', alt: 'A boy with short black curls and dark brown skin in an orange shirt, learning to write with a big blue crayon on a wide sheet of paper turned away from us, his grandmother with silver hair leaning in and smiling', step: 10 }],
+      pictures: [{ serial: 'P447', alt: 'A boy with short black curls and dark brown skin in an orange shirt, learning to write with a big blue crayon on a wide sheet of paper turned away from us, his grandmother with silver hair leaning in and smiling', step: 10 }],
     },
     sources: ['Aligned with Texas TEKS 1.2B in part (use concrete and pictorial models to compose and decompose numbers up to 120 in more than one way as so many hundreds, so many tens, and so many ones; this lesson teaches the numbers from 100 to 120 as so many hundreds, tens and ones, and leaves out making them in more than one way) and 1.2C (use objects, pictures, and expanded and standard forms to represent numbers up to 120), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.A.1 in part (count to 120, starting at any number less than 120; in this range, read and write numerals and represent a number of objects with a written numeral; this lesson teaches reading, writing and representing the numbers from 100 to 120, and leaves out the counting, which Counting to 120 teaches).'],
     generators: ['qve1-hear-hundred', 'qve1-hundred-parts', 'qve1-hundred-picture', 'qve1-hundred-plus', 'qve1-trace-number'],
   },
   {
-    id: 'adding-to-20',
+    // Counting on and back past one hundred (rebuilt in pass QV, engineer E5; TEKS 1.5A). Until then this lesson also skip counted, which Count the
+    // groups teaches now, and asked for greater and less numbers (1.2D), which Open number lines teaches. The new idea is one rule both ways: after
+    // a nine the ones go back to zero and a new ten comes, and counting back from a zero the ones go back to nine. The chart is kindergarten's
+    // hundred, run on to 120 (qq6Chart).
+    id: 'counting-to-120',
     order: 5,
-    title: 'Adding to 20',
-    tagline: 'Count on, or make ten',
-    requires: ['making-ten'],   // it came through Teen numbers until pass QV retired that lesson
+    title: 'Counting on to 120',
+    tagline: 'Past one hundred, and back again',
+    requires: ['tens-and-ones', 'count-to-100'],
+    requiresWhy: 'Counting on to 120 builds on Count to one hundred, since every new ten past one hundred comes after a nine, the same way it does before one hundred.',
     lesson: {
-      // Full standard (pass KT): counting on from the bigger number with the reason (fewer counts, and the two groups add the
-      // same in either order), making ten with the two steps said, a missing number in the middle or at the start, and a
-      // joining story, which its question kinds ask. TEKS 1.3B, 1.3D and 1.5F and Common Core 1.OA.A.1, 1.OA.B.3, 1.OA.C.5,
-      // 1.OA.C.6 and 1.OA.D.8 quoted from the published texts.
       prose: true,
-      paragraphs: ['**Adding** means putting two groups together to find how many in all. To add, start with the bigger number and **count on**, one count for each one in the smaller group. For eight and three, say eight, then nine, ten, eleven. Eight and three make eleven. Starting with the bigger number means fewer counts, so there are fewer places to slip, and three and eight make eleven too, the same two groups in the other order.', 'When the sum goes past ten, **make ten** first. For eight and five, two of the five fill the ten, and three are left over. Ten and three more is thirteen, so eight plus five is thirteen. Ten is an easy number to add to, because a teen number is a ten and some more.', 'A number can be missing in the middle. Eight plus what makes fifteen? Count on from eight until you reach fifteen and count the steps. Nine, ten, eleven, twelve, thirteen, fourteen, fifteen. Seven steps, so the missing number is seven. When the missing number comes first, turn the sum around. What plus four makes nine is the same as four plus what makes nine, so count on from four to nine. In a story, add when groups join. Seven cars are in the lot and five more drive in. Count on five from seven, and there are twelve cars now.'],
-      keyIdea: 'Start with the bigger number and count on. When the sum is past ten, make ten first, then add what is left.',
-      example: { kind: 'tenframe', filled: 8, caption: 'Eight and five. Two fill the ten frame, three are left, so eight and five make thirteen.' },
+      paragraphs: ['You can count past one hundred. After one hundred the little count starts again, one hundred one, one hundred two, one hundred three. When the ones reach nine, the next number starts a new ten, so after 109 comes 110. After 119 comes 120.', 'You can count back too, and each number is one less. Right before 104 comes 103. When a number ends in zero, the number right before it ends in nine, so right before 110 comes 109.', 'Counting works from any number. You never have to go back to one. Start at 98 and say ninety-nine, one hundred, one hundred one.'],
+      keyIdea: 'After a nine comes a new ten, past one hundred too. Counting back, right before a zero comes a nine.',
+      example: { kind: 'hundred', rows: [11], marks: [109, 110], caption: 'One hundred nine, one hundred ten. After a nine, a new ten comes.' },
+      pictures: [{ serial: 'P448', alt: 'A boy with curly dark brown hair and brown skin in a green T-shirt and gray shorts, jumping over a red jump rope on a sunny school playground, his teacher clapping beside him', step: 0 }],
       script: [
-        { say: 'Adding means putting two groups together to find how many in all. Here are eight dots, and three more are coming.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'To add, start with the bigger number and count on. Say eight, then count the three more. Nine, ten, eleven. Eight and three make eleven.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'Why start with the bigger number? Fewer counts, so fewer places to slip. Three and eight make eleven too, the same two groups in the other order.', show: { kind: 'pair', a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 8 } } },
-        { say: 'Making ten is a faster way when the sum goes past ten. Here, eight spaces of the ten frame are full, and we want to add five more.', show: { kind: 'tenframe', filled: 8 } },
-        { say: 'Two of the five fill the frame, and that makes ten. Three are still left over. Ten and three more is thirteen, so eight plus five is thirteen.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'A number can be missing in the middle. Eight plus what makes fifteen? Count on from eight until you reach fifteen. Nine, ten, eleven, twelve, thirteen, fourteen, fifteen. That took seven counts, so the missing number is seven.', show: { kind: 'dots', count: 8 } },
-        { say: 'The missing number can come first too. What plus four makes nine? Turn it around and count on from four. Five, six, seven, eight, nine. Five counts, so the missing number is five.', show: { kind: 'dots', count: 4 } },
-        { say: 'In a story, add when groups join. Seven cars are in the lot and five more drive in. Start at seven and count on five. Eight, nine, ten, eleven, twelve. There are twelve cars now.', show: { kind: 'dots', count: 7 } },
+        { say: 'Esteban jumps rope and counts every jump. Today he gets past one hundred! Which numbers come after one hundred?', show: { kind: 'hundred', rows: [10], marks: [100] } },
+        { say: 'This number chart keeps going. After one hundred come two more rows, all the way to one hundred twenty.', show: { kind: 'hundred', rows: [10, 11, 12], marks: [100, 120] } },
+        { say: 'After one hundred, the little count starts again. One hundred one, one hundred two, one hundred three, and on we go!', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 102, 103] } },
+        { say: 'What comes after one hundred nine? It ends in nine, so a new ten comes. One hundred ten!', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
+        { say: 'You know this rule already. After nine comes ten, after ninety-nine comes one hundred, and after one hundred nine comes one hundred ten.', show: { kind: 'hundred', rows: [1, 10, 11], marks: [9, 10, 99, 100, 109, 110] } },
+        { say: 'Esteban counts his jumps, one hundred seventeen, one hundred eighteen, one hundred nineteen. What comes next? One hundred twenty!', show: { kind: 'hundred', rows: [12], marks: [117, 118, 119, 120] } },
+        { say: 'Now count back. Each number is one less. One hundred four, one hundred three, one hundred two. What comes next, going back? One hundred one.', show: { kind: 'hundred', rows: [11], marks: [101, 102, 103, 104] } },
+        { say: 'What comes right before one hundred ten? It ends in zero, so the number before it ends in nine. One hundred nine!', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
+        { say: 'Count back past one hundred. One hundred two, one hundred one, one hundred, ninety-nine, ninety-eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 99, 100, 101, 102] } },
+        { say: 'Esteban counts one hundred seven, one hundred eight, one hundred ten. Which number did he skip? He skipped one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [107, 108, 110] } },
+        { say: 'This row lost its numbers, all but one hundred thirteen. Which number goes where the question mark is? Count on. One hundred fourteen, one hundred fifteen, one hundred sixteen!', show: { kind: 'hundred', rows: [12], only: [113], hide: 116 } },
+        { say: 'Sometimes you count back to find it. One hundred eight, one hundred seven, one hundred six, one hundred five. The question mark is one hundred five.', show: { kind: 'hundred', rows: [11], only: [108], hide: 105 } },
+        { say: 'Esteban says one hundred, then one hundred ten. Is that right? No! After one hundred comes one hundred one. One hundred ten comes later.', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 110] } },
+        { say: 'Esteban counts back, one hundred twenty, then one hundred nineteen. Is that right? Yes! One hundred nineteen comes right before one hundred twenty.', show: { kind: 'hundred', rows: [12], marks: [119, 120] } },
+        { say: 'So listen for the nine going up, and for the zero going back. That is where the ten changes. One hundred nine, one hundred ten. One hundred ten, one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
+        { say: 'Now you try, with your grown-up. Start at ninety-five and count out loud to one hundred twenty. Then count back as far as you like!', show: { kind: 'hundred', rows: [10, 11, 12], marks: [95, 120] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3D (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10) and 1.5F in part (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation; this lesson teaches equations with three terms, and leaves out equations with four terms), and Common Core 1.OA.A.1 (word problems of adding to and putting together with unknowns in all positions), 1.OA.B.3 (if 8 + 3 = 11 is known, then 3 + 8 = 11 is also known), 1.OA.C.5 (relate counting to addition), 1.OA.C.6 (counting on and making ten) and 1.OA.D.8 (the unknown whole number in an addition equation).'],
-    generators: ['g1-add', 'g1-add-story', 'g1-make-ten-add', 'g1-add-pic', 'g1-add-missing', 'g1-add-start'],
+    sources: ['Aligned with Texas TEKS 1.5A in part (recite numbers forward and backward from any given number between 1 and 120; this lesson teaches which number comes next and which comes right before, counting forward and backward from any number, and leaves out hearing the child recite, which its turn with a grown-up asks for), and Common Core 1.NBT.A.1 in part (count to 120, starting at any number less than 120. In this range, read and write numerals and represent a number of objects with a written numeral; this lesson teaches the count and the numerals that go with it, and leaves out writing the numerals and showing a number of objects, which Writing numbers teaches, and hearing the child count).'],
+    generators: ['qve5-on', 'qve5-back', 'qve5-skip', 'qve5-mark', 'qve5-right'],
   },
   {
-    id: 'subtracting-to-20',
+    // Counting equal groups in jumps (new in pass QV, engineer E5; TEKS 1.5B). Kindergarten counts by tens; here a child picks the jump from the
+    // group, twos, fives or tens, jumps once for each group, and one more group is one more jump. The groups are drawn as real things (QVE5Bunch).
+    id: 'count-the-groups',
     order: 6,
-    title: 'Subtracting to 20',
-    tagline: 'Count back, or go to ten',
+    title: 'Count the groups',
+    tagline: 'Jump by twos, fives and tens',
+    requires: ['counting-to-120'],
+    requiresWhy: 'Count the groups builds on Counting on to 120, since counting by fives and tens goes past one hundred, and the child needs those numbers to know how many.',
     lesson: {
-      // Full standard (pass KT): counting back with the reason, taking away across ten in two steps (decomposing a number
-      // leading to a 10, TEKS 1.3D), subtracting as the undoing of adding and as a missing-addend question (Common Core
-      // 1.OA.B.4), a missing number in the middle or at the start, comparing two groups by matching, and a take-away story,
-      // which its question kinds ask.
       prose: true,
-      paragraphs: ['**Subtracting** means taking some away and finding how many are left. To subtract, **count back**, one step for each one taken away. For twelve take away three, start at twelve and say eleven, ten, nine. Three steps back, so nine are left. When you take away across ten, go to ten first. For thirteen take away four, take three away to land on ten, then take one more. Ten take away one is nine.', 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine, and if you know one you know the other. That gives you another way to subtract. For ten take away eight, ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', 'A number can be missing in the middle. Twelve take away what leaves five? Count back from twelve to five and count the steps. Seven steps, so seven were taken away. When the missing number comes first, use adding. What take away four leaves eight? Eight and four make twelve, so it was twelve. Subtracting also **compares** two groups. Match nine dots with six dots in pairs, and three dots have no partner, so nine is three more than six. In a story, subtract when some go away. Fifteen birds sit on a wire and six fly away. Count back six from fifteen, and nine birds are left.'],
-      keyIdea: 'Count back one step for each one taken away, or go to ten first. Subtracting undoes adding, so nine and four make thirteen and thirteen take away four is nine.',
-      example: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 6 }, caption: 'Nine dots and six dots. Three have no partner, so nine is three more than six.' },
+      paragraphs: ['When things come in groups of the same size, you do not have to count one by one. Jump once for each group. Socks come in pairs, so count them by twos. Two, four, six. Three pairs are six socks.', 'A hand has five fingers and a starfish has five arms, so count those by fives. A box of ten crayons or a bundle of ten sticks is counted by tens. Eleven boxes of ten hold 110 crayons.', 'The number of jumps is the number of groups. The last number you say is how many things there are. One more group is one more jump, so 20 fingers and one more hand is 25 fingers.'],
+      keyIdea: 'Jump once for each group. The last number you say tells how many things there are.',
+      example: { kind: 'bunch', show: 'hand.4', caption: 'Four hands. Five, ten, fifteen, twenty. Four hands have twenty fingers.' },
+      pictures: [{ serial: 'P449', alt: 'A girl with black hair in two round puffs and deep brown skin in yellow overalls, sitting on a living room rug and matching socks into pairs beside a laundry basket, her grandpa folding a towel on the couch', step: 0 }],
       script: [
-        { say: 'Subtracting means taking some away and finding how many are left. Here are twelve dots, a full ten and two more. Three of them are going away.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 2 } } },
-        { say: 'To subtract, count back, one step for each dot taken away. Start at twelve. Eleven, ten, nine. Three steps back, and nine are left. Twelve take away three is nine.', show: { kind: 'dots', count: 9 } },
-        { say: 'When you take away across ten, go to ten first. Thirteen take away four. Take three away to land on ten, then take one more away. Ten take away one is nine.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine. If you know one, you know the other.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'That gives you another way to subtract. Ten take away eight? Ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', show: { kind: 'tenframe', filled: 8 } },
-        { say: 'A number can be missing in the middle. Twelve take away what leaves five? Count back from twelve to five. Eleven, ten, nine, eight, seven, six, five. Seven steps, so seven were taken away.', show: { kind: 'dots', count: 5 } },
-        { say: 'When the missing number comes first, use adding. What take away four leaves eight? Eight and four make twelve, so it was twelve.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'Subtracting also compares two groups. Here are nine dots and six dots. Match them in pairs, and three dots have no partner, so nine is three more than six.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 6 } } },
-        { say: 'In a story, subtract when some go away. Fifteen birds sit on a wire, and six fly away. Count back six from fifteen. Fourteen, thirteen, twelve, eleven, ten, nine. Nine birds are left.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 5 } } },
+        { say: 'Magnolia matches the clean socks. Two socks make a pair, and each pair is one group of two.', show: { kind: 'bunch', show: 'sock.3' } },
+        { say: 'How many socks are there in all? Jump once for each pair. Two, four, six. Six socks!', show: { kind: 'bunch', show: 'sock.3' } },
+        { say: 'Three is how many pairs. Six is how many socks. The last number you say tells how many things there are.', show: { kind: 'bunch', show: 'sock.3' } },
+        { say: 'Each hand has five fingers, so count these fingers by fives. Five, ten, fifteen, twenty. Four hands have twenty fingers.', show: { kind: 'bunch', show: 'hand.4' } },
+        { say: 'Each starfish has five arms. Five, ten, fifteen, twenty, twenty-five, thirty. Do you hear it? Five, then zero, again and again.', show: { kind: 'bunch', show: 'star.6' } },
+        { say: 'Each box holds ten crayons, so count the crayons by tens. Ten, twenty, thirty. Three boxes hold thirty crayons. How many crayons is that? Thirty!', show: { kind: 'bunch', show: 'box.3' } },
+        { say: 'Jumps go past one hundred too. Here are eleven bundles, and each bundle has ten sticks. Eighty, ninety, one hundred, one hundred ten! There are one hundred ten sticks.', show: { kind: 'bunch', show: 'stick.11' } },
+        { say: 'How should we count these shoes? By twos! Each pair has two shoes. By fives would count more shoes than a pair has.', show: { kind: 'bunch', show: 'shoe.5' } },
+        { say: 'How should we count these fingers? By fives! By twos would leave some fingers out.', show: { kind: 'bunch', show: 'hand.3' } },
+        { say: 'Four hands have twenty fingers. Then comes one more hand. How many fingers are there now? One more hand is one more jump, so there are twenty-five fingers.', show: { kind: 'bunch', show: 'hand.5' } },
+        { say: 'Magnolia counts crayons by tens. Ten, twenty, thirty, forty. How many boxes are there? She jumped four times, so there are four boxes.', show: { kind: 'bunch', show: 'box.4' } },
+        { say: 'Magnolia counts these arms by tens. Is that right? No! Each starfish has five arms, so she needs to count by fives.', show: { kind: 'bunch', show: 'star.4' } },
+        { say: 'Magnolia counts these sticks by tens. Is that right? Yes! Each bundle has ten sticks.', show: { kind: 'bunch', show: 'stick.5' } },
+        { say: 'Jumping works when every group has the same number of things. Every pair here has two socks. Look at one group, pick your jump, and jump once for each group.', show: { kind: 'bunch', show: 'sock.7' } },
+        { say: 'Now you try, with your grown-up. Put the shoes at home in pairs, and count them by twos. How many shoes are there?', show: { kind: 'bunch', show: 'shoe.4' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3D (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10) and 1.5F in part (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation; this lesson teaches equations with three terms, and leaves out equations with four terms), and Common Core 1.OA.A.1 (word problems of taking from and comparing with unknowns in all positions), 1.OA.B.4 (understand subtraction as an unknown-addend problem), 1.OA.C.5 (relate counting to addition and subtraction), 1.OA.C.6 (decomposing a number leading to a ten, and the relationship between addition and subtraction) and 1.OA.D.8 (the unknown whole number in a subtraction equation).'],
-    generators: ['g1-sub', 'g1-sub-story', 'g1-sub-undo', 'g1-sub-pic', 'g1-compare-diff', 'g1-sub-missing', 'g1-sub-start'],
+    sources: ['Aligned with Texas TEKS 1.5B (skip count by twos, fives, and tens to determine the total number of objects up to 120 in a set), and Common Core 1.OA.C.5 in part (relate counting to addition and subtraction (e.g., by counting on 2 to add 2); this lesson teaches that one more group of two, five or ten is one more jump, and leaves out counting on and back by ones to add and subtract, which Adding to 20 and Subtracting to 20 teach).'],
+    generators: ['qve5-total', 'qve5-told', 'qve5-how', 'qve5-more', 'qve5-jumps', 'qve5-by'],
+  },
+  {
+    // Ten more, ten less, and adding or taking away tens (new in pass QV, engineer E5; TEKS 1.5C). The new idea: tens change the tens and leave the
+    // ones alone, so nothing is counted one by one. Shown with bundles of ten sticks beside loose ones, Tens and ones' own drawing (one scale, so a
+    // ten is always bigger than a one), and straight up and down the chart.
+    id: 'ten-more-ten-less',
+    order: 7,
+    title: 'Ten more, ten less',
+    tagline: 'Change the tens, keep the ones',
+    requires: ['counting-to-120', 'tens-and-ones'],
+    requiresWhy: 'Ten more, ten less builds on Tens and ones, since a child must see the tens and the ones in a number to change one and keep the other.',
+    lesson: {
+      prose: true,
+      paragraphs: ['Thirty-four is three tens and four ones. Add one more ten, and it is four tens and four ones, so ten more than 34 is 44. The tens change, and the ones stay the same.', 'On a number chart, ten more is the number right under, and ten less is the number right above. Right under 45 is 55, and right above 45 is 35. It works past one hundred too, so ten more than 98 is 108.', 'You can add or take away more than one ten. 34 + 20 adds two tens, so it is 54. 80 − 30 takes three tens from eight tens, and five tens are left, so it is 50.'],
+      keyIdea: 'Ten more or ten less changes the tens. The ones stay the same.',
+      example: { kind: 'hundred', rows: [4, 5, 6], marks: [34, 44, 54], caption: 'Thirty-four, forty-four, fifty-four. The tens change, and the four ones stay.' },
+      pictures: [{ serial: 'P450', alt: 'A girl with short straight red hair and light skin with freckles in a blue striped shirt, at a kitchen table with three rubber-banded bundles of plain craft sticks in a row and four loose craft sticks, setting down one more bundle', step: 1 }],
+      script: [
+        { say: 'Isadora has thirty-four craft sticks. That is three bundles of ten, and four loose ones.', show: { kind: 'bundle', show: 'sticks.3.4' } },
+        { say: 'She gets one more bundle of ten. Now she has four tens, and still four ones. Ten more than thirty-four is forty-four.', show: { kind: 'bundle', show: 'sticks.4.4' } },
+        { say: 'Look at thirty-four and forty-four. The tens changed, and the ones stayed the same. Both end in four.', show: { kind: 'pair', a: { kind: 'letters', text: '34' }, b: { kind: 'letters', text: '44' } } },
+        { say: 'What is ten less than fifty-six? Take one ten away and keep the six ones. That is forty-six.', show: { kind: 'bundle', show: 'sticks.4.6' } },
+        { say: 'Which number is right under forty-five on the chart? Fifty-five! Going down one row is ten more.', show: { kind: 'hundred', rows: [5, 6], marks: [45, 55] } },
+        { say: 'Which number is right above forty-five on the chart? Thirty-five! Going up one row is ten less.', show: { kind: 'hundred', rows: [4, 5], marks: [35, 45] } },
+        { say: 'It works past one hundred too. What is ten more than ninety-eight? One hundred eight, and it still ends in eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 108] } },
+        { say: 'Turn it around. Fifty-three is ten more than which number? Go up one row, and it is forty-three.', show: { kind: 'hundred', rows: [5, 6], marks: [43, 53] } },
+        { say: 'What is thirty-four plus twenty? Twenty is two tens, so go down two rows. Thirty-four, forty-four, fifty-four!', show: { kind: 'hundred', rows: [4, 5, 6], marks: [34, 44, 54] } },
+        { say: 'You never have to count all twenty. Three tens and two tens are five tens, and the four ones stay. Fifty-four!', show: { kind: 'bundle', show: 'sticks.5.4' } },
+        { say: 'What is eighty minus thirty? Take three tens away, and go up three rows. Eighty, seventy, sixty, fifty. Five tens are left.', show: { kind: 'hundred', rows: [5, 6, 7, 8], marks: [50, 60, 70, 80] } },
+        { say: 'Isadora says ten more than sixty-seven is sixty-eight. Is that right? No! Sixty-eight is just one more. Ten more is seventy-seven.', show: { kind: 'hundred', rows: [7, 8], marks: [67, 68, 77] } },
+        { say: 'Isadora says ten less than ninety-one is eighty-one. Is that right? Yes! One ten went away, and the one stayed.', show: { kind: 'hundred', rows: [9, 10], marks: [81, 91] } },
+        { say: 'Now you try, with your grown-up. Say any number from eleven to ninety. Then say ten more and ten less, with no counting by ones.', show: { kind: 'hundred', rows: [2, 9], marks: [11, 90] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.5C (use relationships to determine the number that is 10 more and 10 less than a given number up to 120), and Common Core 1.NBT.C.5 in part (given a two-digit number, mentally find 10 more or 10 less than the number, without having to count; explain the reasoning used; this lesson leaves out the child explaining it aloud), 1.NBT.C.4 in part (add within 100, including adding a two-digit number and a one-digit number, and adding a two-digit number and a multiple of 10; this lesson teaches a two-digit number and a multiple of 10, and leaves out adding a one-digit number and making a new ten) and 1.NBT.C.6 in part (subtract multiples of 10 in the range 10-90 from multiples of 10 in the range 10-90 (positive or zero differences); this lesson leaves out a difference of zero and a written method with its reasons).'],
+    generators: ['qve5-ten', 'qve5-under', 'qve5-from', 'qve5-add', 'qve5-take', 'qve5-tens-right'],
   },
   {
     id: 'comparing-to-100',
-    order: 7,
+    order: 8,
     title: 'Bigger and smaller to 100',
     tagline: 'Compare two numbers, and the signs',
     lesson: {
@@ -20307,120 +20360,8 @@ function GRADE1_MATH_MODULES() { return [
     sources: ['Aligned with Texas TEKS 1.2E in part (use place value to compare whole numbers up to 120 using comparative language; this lesson teaches comparing numbers up to 99, and leaves out 100 to 120), 1.2F in part (order whole numbers up to 120 using place value and open number lines; this lesson teaches putting numbers up to 99 in order by place value, and leaves out open number lines and 100 to 120), 1.2G (represent the comparison of two numbers to 100 using the symbols >, <, or =) and Common Core 1.NBT.B.3 (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <).'],
     generators: ['g1-bigger', 'g1-smaller', 'g1-between', 'ord-numbers-100', 'g1-more-less-same', 'g1-which-sign'],
   },
-  // Grade 1 number sense (pass LA, earmark E7 part three (a)): quick looks at dice, ten frames and dominoes (1.2A), counting
-  // forward and backward from any number to 120 with skip counting by twos, fives and tens and a number greater or less than
-  // a given one (1.5A, 1.5B, 1.2D, Common Core 1.NBT.A.1), and open number lines (1.2F). Each at the full standard from the start.
   {
-    // Counting on and back past one hundred (rebuilt in pass QV, engineer E5; TEKS 1.5A). Until then this lesson also skip counted, which Count the
-    // groups teaches now, and asked for greater and less numbers (1.2D), which Open number lines teaches. The new idea is one rule both ways: after
-    // a nine the ones go back to zero and a new ten comes, and counting back from a zero the ones go back to nine. The chart is kindergarten's
-    // hundred, run on to 120 (qq6Chart).
-    id: 'counting-to-120',
-    order: 8,
-    title: 'Counting on to 120',
-    tagline: 'Past one hundred, and back again',
-    requires: ['tens-and-ones', 'count-to-100'],
-    requiresWhy: 'Counting on to 120 builds on Count to one hundred, since every new ten past one hundred comes after a nine, the same way it does before one hundred.',
-    lesson: {
-      prose: true,
-      paragraphs: ['You can count past one hundred. After one hundred the little count starts again, one hundred one, one hundred two, one hundred three. When the ones reach nine, the next number starts a new ten, so after 109 comes 110. After 119 comes 120.', 'You can count back too, and each number is one less. Right before 104 comes 103. When a number ends in zero, the number right before it ends in nine, so right before 110 comes 109.', 'Counting works from any number. You never have to go back to one. Start at 98 and say ninety-nine, one hundred, one hundred one.'],
-      keyIdea: 'After a nine comes a new ten, past one hundred too. Counting back, right before a zero comes a nine.',
-      example: { kind: 'hundred', rows: [11], marks: [109, 110], caption: 'One hundred nine, one hundred ten. After a nine, a new ten comes.' },
-      pictures: [{ serial: 'P462', alt: 'A boy with curly dark brown hair and brown skin in a green T-shirt and gray shorts, jumping over a red jump rope on a sunny school playground, his teacher clapping beside him', step: 0 }],
-      script: [
-        { say: 'Esteban jumps rope and counts every jump. Today he gets past one hundred! Which numbers come after one hundred?', show: { kind: 'hundred', rows: [10], marks: [100] } },
-        { say: 'This number chart keeps going. After one hundred come two more rows, all the way to one hundred twenty.', show: { kind: 'hundred', rows: [10, 11, 12], marks: [100, 120] } },
-        { say: 'After one hundred, the little count starts again. One hundred one, one hundred two, one hundred three, and on we go!', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 102, 103] } },
-        { say: 'What comes after one hundred nine? It ends in nine, so a new ten comes. One hundred ten!', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
-        { say: 'You know this rule already. After nine comes ten, after ninety-nine comes one hundred, and after one hundred nine comes one hundred ten.', show: { kind: 'hundred', rows: [1, 10, 11], marks: [9, 10, 99, 100, 109, 110] } },
-        { say: 'Esteban counts his jumps, one hundred seventeen, one hundred eighteen, one hundred nineteen. What comes next? One hundred twenty!', show: { kind: 'hundred', rows: [12], marks: [117, 118, 119, 120] } },
-        { say: 'Now count back. Each number is one less. One hundred four, one hundred three, one hundred two. What comes next, going back? One hundred one.', show: { kind: 'hundred', rows: [11], marks: [101, 102, 103, 104] } },
-        { say: 'What comes right before one hundred ten? It ends in zero, so the number before it ends in nine. One hundred nine!', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
-        { say: 'Count back past one hundred. One hundred two, one hundred one, one hundred, ninety-nine, ninety-eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 99, 100, 101, 102] } },
-        { say: 'Esteban counts one hundred seven, one hundred eight, one hundred ten. Which number did he skip? He skipped one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [107, 108, 110] } },
-        { say: 'This row lost its numbers, all but one hundred thirteen. Which number goes where the question mark is? Count on. One hundred fourteen, one hundred fifteen, one hundred sixteen!', show: { kind: 'hundred', rows: [12], only: [113], hide: 116 } },
-        { say: 'Sometimes you count back to find it. One hundred eight, one hundred seven, one hundred six, one hundred five. The question mark is one hundred five.', show: { kind: 'hundred', rows: [11], only: [108], hide: 105 } },
-        { say: 'Esteban says one hundred, then one hundred ten. Is that right? No! After one hundred comes one hundred one. One hundred ten comes later.', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 110] } },
-        { say: 'Esteban counts back, one hundred twenty, then one hundred nineteen. Is that right? Yes! One hundred nineteen comes right before one hundred twenty.', show: { kind: 'hundred', rows: [12], marks: [119, 120] } },
-        { say: 'So listen for the nine going up, and for the zero going back. That is where the ten changes. One hundred nine, one hundred ten. One hundred ten, one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
-        { say: 'Now you try, with your grown-up. Start at ninety-five and count out loud to one hundred twenty. Then count back as far as you like!', show: { kind: 'hundred', rows: [10, 11, 12], marks: [95, 120] } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS 1.5A in part (recite numbers forward and backward from any given number between 1 and 120; this lesson teaches which number comes next and which comes right before, counting forward and backward from any number, and leaves out hearing the child recite, which its turn with a grown-up asks for), and Common Core 1.NBT.A.1 in part (count to 120, starting at any number less than 120. In this range, read and write numerals and represent a number of objects with a written numeral; this lesson teaches the count and the numerals that go with it, and leaves out writing the numerals and showing a number of objects, which Writing numbers teaches, and hearing the child count).'],
-    generators: ['qve5-on', 'qve5-back', 'qve5-skip', 'qve5-mark', 'qve5-right'],
-  },
-  {
-    // Counting equal groups in jumps (new in pass QV, engineer E5; TEKS 1.5B). Kindergarten counts by tens; here a child picks the jump from the
-    // group, twos, fives or tens, jumps once for each group, and one more group is one more jump. The groups are drawn as real things (QVE5Bunch).
-    id: 'count-the-groups',
-    order: 8.1,
-    title: 'Count the groups',
-    tagline: 'Jump by twos, fives and tens',
-    requires: ['counting-to-120'],
-    requiresWhy: 'Count the groups builds on Counting on to 120, since counting by fives and tens goes past one hundred, and the child needs those numbers to know how many.',
-    lesson: {
-      prose: true,
-      paragraphs: ['When things come in groups of the same size, you do not have to count one by one. Jump once for each group. Socks come in pairs, so count them by twos. Two, four, six. Three pairs are six socks.', 'A hand has five fingers and a starfish has five arms, so count those by fives. A box of ten crayons or a bundle of ten sticks is counted by tens. Eleven boxes of ten hold 110 crayons.', 'The number of jumps is the number of groups. The last number you say is how many things there are. One more group is one more jump, so 20 fingers and one more hand is 25 fingers.'],
-      keyIdea: 'Jump once for each group. The last number you say tells how many things there are.',
-      example: { kind: 'bunch', show: 'hand.4', caption: 'Four hands. Five, ten, fifteen, twenty. Four hands have twenty fingers.' },
-      pictures: [{ serial: 'P463', alt: 'A girl with black hair in two round puffs and deep brown skin in yellow overalls, sitting on a living room rug and matching socks into pairs beside a laundry basket, her grandpa folding a towel on the couch', step: 0 }],
-      script: [
-        { say: 'Magnolia matches the clean socks. Two socks make a pair, and each pair is one group of two.', show: { kind: 'bunch', show: 'sock.3' } },
-        { say: 'How many socks are there in all? Jump once for each pair. Two, four, six. Six socks!', show: { kind: 'bunch', show: 'sock.3' } },
-        { say: 'Three is how many pairs. Six is how many socks. The last number you say tells how many things there are.', show: { kind: 'bunch', show: 'sock.3' } },
-        { say: 'Each hand has five fingers, so count these fingers by fives. Five, ten, fifteen, twenty. Four hands have twenty fingers.', show: { kind: 'bunch', show: 'hand.4' } },
-        { say: 'Each starfish has five arms. Five, ten, fifteen, twenty, twenty-five, thirty. Do you hear it? Five, then zero, again and again.', show: { kind: 'bunch', show: 'star.6' } },
-        { say: 'Each box holds ten crayons, so count the crayons by tens. Ten, twenty, thirty. Three boxes hold thirty crayons. How many crayons is that? Thirty!', show: { kind: 'bunch', show: 'box.3' } },
-        { say: 'Jumps go past one hundred too. Here are eleven bundles, and each bundle has ten sticks. Eighty, ninety, one hundred, one hundred ten! There are one hundred ten sticks.', show: { kind: 'bunch', show: 'stick.11' } },
-        { say: 'How should we count these shoes? By twos! Each pair has two shoes. By fives would count more shoes than a pair has.', show: { kind: 'bunch', show: 'shoe.5' } },
-        { say: 'How should we count these fingers? By fives! By twos would leave some fingers out.', show: { kind: 'bunch', show: 'hand.3' } },
-        { say: 'Four hands have twenty fingers. Then comes one more hand. How many fingers are there now? One more hand is one more jump, so there are twenty-five fingers.', show: { kind: 'bunch', show: 'hand.5' } },
-        { say: 'Magnolia counts crayons by tens. Ten, twenty, thirty, forty. How many boxes are there? She jumped four times, so there are four boxes.', show: { kind: 'bunch', show: 'box.4' } },
-        { say: 'Magnolia counts these arms by tens. Is that right? No! Each starfish has five arms, so she needs to count by fives.', show: { kind: 'bunch', show: 'star.4' } },
-        { say: 'Magnolia counts these sticks by tens. Is that right? Yes! Each bundle has ten sticks.', show: { kind: 'bunch', show: 'stick.5' } },
-        { say: 'Jumping works when every group has the same number of things. Every pair here has two socks. Look at one group, pick your jump, and jump once for each group.', show: { kind: 'bunch', show: 'sock.7' } },
-        { say: 'Now you try, with your grown-up. Put the shoes at home in pairs, and count them by twos. How many shoes are there?', show: { kind: 'bunch', show: 'shoe.4' } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS 1.5B (skip count by twos, fives, and tens to determine the total number of objects up to 120 in a set), and Common Core 1.OA.C.5 in part (relate counting to addition and subtraction (e.g., by counting on 2 to add 2); this lesson teaches that one more group of two, five or ten is one more jump, and leaves out counting on and back by ones to add and subtract, which Adding to 20 and Subtracting to 20 teach).'],
-    generators: ['qve5-total', 'qve5-told', 'qve5-how', 'qve5-more', 'qve5-jumps', 'qve5-by'],
-  },
-  {
-    // Ten more, ten less, and adding or taking away tens (new in pass QV, engineer E5; TEKS 1.5C). The new idea: tens change the tens and leave the
-    // ones alone, so nothing is counted one by one. Shown with groups of ten beside loose ones, and straight up and down the chart.
-    id: 'ten-more-ten-less',
-    order: 8.2,
-    title: 'Ten more, ten less',
-    tagline: 'Change the tens, keep the ones',
-    requires: ['counting-to-120', 'tens-and-ones'],
-    requiresWhy: 'Ten more, ten less builds on Tens and ones, since a child must see the tens and the ones in a number to change one and keep the other.',
-    lesson: {
-      prose: true,
-      paragraphs: ['Thirty-four is three tens and four ones. Add one more ten, and it is four tens and four ones, so ten more than 34 is 44. The tens change, and the ones stay the same.', 'On a number chart, ten more is the number right under, and ten less is the number right above. Right under 45 is 55, and right above 45 is 35. It works past one hundred too, so ten more than 98 is 108.', 'You can add or take away more than one ten. 34 + 20 adds two tens, so it is 54. 80 − 30 takes three tens from eight tens, and five tens are left, so it is 50.'],
-      keyIdea: 'Ten more or ten less changes the tens. The ones stay the same.',
-      example: { kind: 'hundred', rows: [4, 5, 6], marks: [34, 44, 54], caption: 'Thirty-four, forty-four, fifty-four. The tens change, and the four ones stay.' },
-      pictures: [{ serial: 'P464', alt: 'A girl with short straight red hair and light skin with freckles in a blue striped shirt, at a kitchen table with four closed crayon boxes in a row and four loose crayons, setting down one more closed box', step: 0 }],
-      script: [
-        { say: 'Isadora has thirty-four crayons. That is three groups of ten, and four more ones.', show: { kind: 'pair', a: { kind: 'tens', count: 3 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'She gets one more ten. Now she has four tens, and still four ones. Ten more than thirty-four is forty-four.', show: { kind: 'pair', a: { kind: 'tens', count: 4 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'Look at thirty-four and forty-four. The tens changed, and the ones stayed the same. Both end in four.', show: { kind: 'pair', a: { kind: 'letters', text: '34' }, b: { kind: 'letters', text: '44' } } },
-        { say: 'What is ten less than fifty-six? Take one ten away and keep the six ones. That is forty-six.', show: { kind: 'pair', a: { kind: 'tens', count: 4 }, b: { kind: 'dots', count: 6 } } },
-        { say: 'Which number is right under forty-five on the chart? Fifty-five! Going down one row is ten more.', show: { kind: 'hundred', rows: [5, 6], marks: [45, 55] } },
-        { say: 'Which number is right above forty-five on the chart? Thirty-five! Going up one row is ten less.', show: { kind: 'hundred', rows: [4, 5], marks: [35, 45] } },
-        { say: 'It works past one hundred too. What is ten more than ninety-eight? One hundred eight, and it still ends in eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 108] } },
-        { say: 'Turn it around. Fifty-three is ten more than which number? Go up one row, and it is forty-three.', show: { kind: 'hundred', rows: [5, 6], marks: [43, 53] } },
-        { say: 'What is thirty-four plus twenty? Twenty is two tens, so go down two rows. Thirty-four, forty-four, fifty-four!', show: { kind: 'hundred', rows: [4, 5, 6], marks: [34, 44, 54] } },
-        { say: 'You never have to count all twenty. Three tens and two tens are five tens, and the four ones stay. Fifty-four!', show: { kind: 'pair', a: { kind: 'tens', count: 5 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'What is eighty minus thirty? Take three tens away, and go up three rows. Eighty, seventy, sixty, fifty. Five tens are left.', show: { kind: 'hundred', rows: [5, 6, 7, 8], marks: [50, 60, 70, 80] } },
-        { say: 'Isadora says ten more than sixty-seven is sixty-eight. Is that right? No! Sixty-eight is just one more. Ten more is seventy-seven.', show: { kind: 'hundred', rows: [7, 8], marks: [67, 68, 77] } },
-        { say: 'Isadora says ten less than ninety-one is eighty-one. Is that right? Yes! One ten went away, and the one stayed.', show: { kind: 'hundred', rows: [9, 10], marks: [81, 91] } },
-        { say: 'Now you try, with your grown-up. Say any number from eleven to ninety. Then say ten more and ten less, with no counting by ones.', show: { kind: 'hundred', rows: [2, 9], marks: [11, 90] } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS 1.5C (use relationships to determine the number that is 10 more and 10 less than a given number up to 120), and Common Core 1.NBT.C.5 in part (given a two-digit number, mentally find 10 more or 10 less than the number, without having to count; explain the reasoning used; this lesson leaves out the child explaining it aloud), 1.NBT.C.4 in part (add within 100, including adding a two-digit number and a one-digit number, and adding a two-digit number and a multiple of 10; this lesson teaches a two-digit number and a multiple of 10, and leaves out adding a one-digit number and making a new ten) and 1.NBT.C.6 in part (subtract multiples of 10 in the range 10-90 from multiples of 10 in the range 10-90 (positive or zero differences); this lesson leaves out a difference of zero and a written method with its reasons).'],
-    generators: ['qve5-ten', 'qve5-under', 'qve5-from', 'qve5-add', 'qve5-take', 'qve5-tens-right'],
-  },
-  {
+    // Open number lines (pass LA, TEKS 1.2F).
     id: 'open-number-lines',
     order: 9,
     title: 'Open number lines',
@@ -20449,13 +20390,71 @@ function GRADE1_MATH_MODULES() { return [
     sources: ['Aligned with Texas TEKS 1.2F in part (order whole numbers up to 120 using place value and open number lines; this lesson teaches putting three numbers up to 100 in order, and two numbers up to 120, on a number line, and leaves out putting three numbers past 100 in order) and 1.2D (generate a number that is greater than or less than a given whole number up to 120), and Common Core 1.NBT.B.3 (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <), which Bigger and smaller to 100 teaches with the symbols.'],
     generators: ['ol1-dot', 'ol1-between', 'ol1-order', 'ol1-which-dot', 'ol1-right', 'ol1-farther-right', 'ol1-count-on', 'ol1-greater-of-two'],
   },
+  {
+    id: 'adding-to-20',
+    order: 10,
+    title: 'Adding to 20',
+    tagline: 'Count on, or make ten',
+    requires: ['making-ten'],   // it came through Teen numbers until pass QV retired that lesson
+    lesson: {
+      // Full standard (pass KT): counting on from the bigger number with the reason (fewer counts, and the two groups add the
+      // same in either order), making ten with the two steps said, a missing number in the middle or at the start, and a
+      // joining story, which its question kinds ask. TEKS 1.3B, 1.3D and 1.5F and Common Core 1.OA.A.1, 1.OA.B.3, 1.OA.C.5,
+      // 1.OA.C.6 and 1.OA.D.8 quoted from the published texts.
+      prose: true,
+      paragraphs: ['**Adding** means putting two groups together to find how many in all. To add, start with the bigger number and **count on**, one count for each one in the smaller group. For eight and three, say eight, then nine, ten, eleven. Eight and three make eleven. Starting with the bigger number means fewer counts, so there are fewer places to slip, and three and eight make eleven too, the same two groups in the other order.', 'When the sum goes past ten, **make ten** first. For eight and five, two of the five fill the ten, and three are left over. Ten and three more is thirteen, so eight plus five is thirteen. Ten is an easy number to add to, because a teen number is a ten and some more.', 'A number can be missing in the middle. Eight plus what makes fifteen? Count on from eight until you reach fifteen and count the steps. Nine, ten, eleven, twelve, thirteen, fourteen, fifteen. Seven steps, so the missing number is seven. When the missing number comes first, turn the sum around. What plus four makes nine is the same as four plus what makes nine, so count on from four to nine. In a story, add when groups join. Seven cars are in the lot and five more drive in. Count on five from seven, and there are twelve cars now.'],
+      keyIdea: 'Start with the bigger number and count on. When the sum is past ten, make ten first, then add what is left.',
+      example: { kind: 'tenframe', filled: 8, caption: 'Eight and five. Two fill the ten frame, three are left, so eight and five make thirteen.' },
+      script: [
+        { say: 'Adding means putting two groups together to find how many in all. Here are eight dots, and three more are coming.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 3 } } },
+        { say: 'To add, start with the bigger number and count on. Say eight, then count the three more. Nine, ten, eleven. Eight and three make eleven.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 3 } } },
+        { say: 'Why start with the bigger number? Fewer counts, so fewer places to slip. Three and eight make eleven too, the same two groups in the other order.', show: { kind: 'pair', a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 8 } } },
+        { say: 'Making ten is a faster way when the sum goes past ten. Here, eight spaces of the ten frame are full, and we want to add five more.', show: { kind: 'tenframe', filled: 8 } },
+        { say: 'Two of the five fill the frame, and that makes ten. Three are still left over. Ten and three more is thirteen, so eight plus five is thirteen.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 3 } } },
+        { say: 'A number can be missing in the middle. Eight plus what makes fifteen? Count on from eight until you reach fifteen. Nine, ten, eleven, twelve, thirteen, fourteen, fifteen. That took seven counts, so the missing number is seven.', show: { kind: 'dots', count: 8 } },
+        { say: 'The missing number can come first too. What plus four makes nine? Turn it around and count on from four. Five, six, seven, eight, nine. Five counts, so the missing number is five.', show: { kind: 'dots', count: 4 } },
+        { say: 'In a story, add when groups join. Seven cars are in the lot and five more drive in. Start at seven and count on five. Eight, nine, ten, eleven, twelve. There are twelve cars now.', show: { kind: 'dots', count: 7 } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3D (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10) and 1.5F in part (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation; this lesson teaches equations with three terms, and leaves out equations with four terms), and Common Core 1.OA.A.1 (word problems of adding to and putting together with unknowns in all positions), 1.OA.B.3 (if 8 + 3 = 11 is known, then 3 + 8 = 11 is also known), 1.OA.C.5 (relate counting to addition), 1.OA.C.6 (counting on and making ten) and 1.OA.D.8 (the unknown whole number in an addition equation).'],
+    generators: ['g1-add', 'g1-add-story', 'g1-make-ten-add', 'g1-add-pic', 'g1-add-missing', 'g1-add-start'],
+  },
+  {
+    id: 'subtracting-to-20',
+    order: 11,
+    title: 'Subtracting to 20',
+    tagline: 'Count back, or go to ten',
+    lesson: {
+      // Full standard (pass KT): counting back with the reason, taking away across ten in two steps (decomposing a number
+      // leading to a 10, TEKS 1.3D), subtracting as the undoing of adding and as a missing-addend question (Common Core
+      // 1.OA.B.4), a missing number in the middle or at the start, comparing two groups by matching, and a take-away story,
+      // which its question kinds ask.
+      prose: true,
+      paragraphs: ['**Subtracting** means taking some away and finding how many are left. To subtract, **count back**, one step for each one taken away. For twelve take away three, start at twelve and say eleven, ten, nine. Three steps back, so nine are left. When you take away across ten, go to ten first. For thirteen take away four, take three away to land on ten, then take one more. Ten take away one is nine.', 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine, and if you know one you know the other. That gives you another way to subtract. For ten take away eight, ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', 'A number can be missing in the middle. Twelve take away what leaves five? Count back from twelve to five and count the steps. Seven steps, so seven were taken away. When the missing number comes first, use adding. What take away four leaves eight? Eight and four make twelve, so it was twelve. Subtracting also **compares** two groups. Match nine dots with six dots in pairs, and three dots have no partner, so nine is three more than six. In a story, subtract when some go away. Fifteen birds sit on a wire and six fly away. Count back six from fifteen, and nine birds are left.'],
+      keyIdea: 'Count back one step for each one taken away, or go to ten first. Subtracting undoes adding, so nine and four make thirteen and thirteen take away four is nine.',
+      example: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 6 }, caption: 'Nine dots and six dots. Three have no partner, so nine is three more than six.' },
+      script: [
+        { say: 'Subtracting means taking some away and finding how many are left. Here are twelve dots, a full ten and two more. Three of them are going away.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 2 } } },
+        { say: 'To subtract, count back, one step for each dot taken away. Start at twelve. Eleven, ten, nine. Three steps back, and nine are left. Twelve take away three is nine.', show: { kind: 'dots', count: 9 } },
+        { say: 'When you take away across ten, go to ten first. Thirteen take away four. Take three away to land on ten, then take one more away. Ten take away one is nine.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 3 } } },
+        { say: 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine. If you know one, you know the other.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 4 } } },
+        { say: 'That gives you another way to subtract. Ten take away eight? Ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', show: { kind: 'tenframe', filled: 8 } },
+        { say: 'A number can be missing in the middle. Twelve take away what leaves five? Count back from twelve to five. Eleven, ten, nine, eight, seven, six, five. Seven steps, so seven were taken away.', show: { kind: 'dots', count: 5 } },
+        { say: 'When the missing number comes first, use adding. What take away four leaves eight? Eight and four make twelve, so it was twelve.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 4 } } },
+        { say: 'Subtracting also compares two groups. Here are nine dots and six dots. Match them in pairs, and three dots have no partner, so nine is three more than six.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 6 } } },
+        { say: 'In a story, subtract when some go away. Fifteen birds sit on a wire, and six fly away. Count back six from fifteen. Fourteen, thirteen, twelve, eleven, ten, nine. Nine birds are left.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 5 } } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3D (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10) and 1.5F in part (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation; this lesson teaches equations with three terms, and leaves out equations with four terms), and Common Core 1.OA.A.1 (word problems of taking from and comparing with unknowns in all positions), 1.OA.B.4 (understand subtraction as an unknown-addend problem), 1.OA.C.5 (relate counting to addition and subtraction), 1.OA.C.6 (decomposing a number leading to a ten, and the relationship between addition and subtraction) and 1.OA.D.8 (the unknown whole number in a subtraction equation).'],
+    generators: ['g1-sub', 'g1-sub-story', 'g1-sub-undo', 'g1-sub-pic', 'g1-compare-diff', 'g1-sub-missing', 'g1-sub-start'],
+  },
   // Grade 1 equations and word problems (pass LB, earmark E7 part three (b)): the equal sign as the same as, with unknowns in
   // any of four terms, turn-around facts, three addends and ten made from two or three numbers (1.5E, 1.5F, 1.5G, 1.3C; Common
   // Core 1.OA.D.7, 1.OA.D.8, 1.OA.B.3, 1.OA.A.2), and stories to number sentences and back, with the strategy explained
   // (1.3E, 1.3F, 1.5D; 1.OA.A.1, 1.OA.C.6). Each at the full standard from the start.
   {
     id: 'the-equal-sign',
-    order: 10,
+    order: 12,
     title: 'The equal sign',
     tagline: 'The same on both sides',
     requires: ['adding-to-20', 'subtracting-to-20'],
@@ -20486,7 +20485,7 @@ function GRADE1_MATH_MODULES() { return [
   },
   {
     id: 'number-sentences-and-stories',
-    order: 11,
+    order: 13,
     title: 'Number sentences and stories',
     tagline: 'From a story to a sentence and back',
     requires: ['the-equal-sign'],
@@ -20579,7 +20578,7 @@ function GRADE1_SHAPES_MODULES() { return [
       paragraphs: ['Every shape has a rule. A triangle\'s rule is three straight sides, all closed up. **Closed** means the line comes all the way back to where it started. Keep the rule, and the rest is up to you.', 'To draw a shape, start at the dot, keep your finger on the screen, and go all the way around until you are back at the dot. A circle curves the whole way with no corners. A triangle has three corners, a square and a rectangle have four square corners, a rhombus has four, and a hexagon has six, counting the one at the dot.', 'If a drawing goes wrong, look for four things. Is there a gap? Is a side curved? Are there too few sides, or too many? A side that bends has turned into two sides.', 'Paint a square red, make it bigger or turn it around, and it is still a square. Cut off one corner and it has five sides, so it is a new shape.'],
       keyIdea: 'A shape keeps its rule: it is closed, and it has the right number of straight sides. Its color, its size and the way it turns are up to you.',
       example: { kind: 'trace', text: 'shape-hexagon', caption: 'Across the top, down and out, down and in, back across, and up to the dot. Six corners, and that is a hexagon.' },
-      pictures: [{ serial: 'P454', alt: 'A girl with straight brown hair in a high ponytail and light tan skin in a purple overall dress, sitting at a kitchen table and pulling a yellow crayon across a big sheet of white paper, her uncle in a gray sweater leaning in to watch', step: 16 }],
+      pictures: [{ serial: 'P451', alt: 'A girl with straight brown hair in a high ponytail and light tan skin in a purple overall dress, sitting at a kitchen table and pulling a yellow crayon across a big sheet of white paper, her uncle in a gray sweater leaning in to watch', step: 16 }],
       script: [
         { say: 'Every shape has a rule. A triangle\'s rule is three straight sides, all closed up. Keep the rule, and the rest is up to you! Each of these is a triangle.', show: { kind: 'geo', show: 's.tri.plain.g+s.tri.thin.b+s.tri.wide.y' } },
         { say: 'Closed means the line comes all the way back to where it started. The first shape is closed. The second one has a gap, so it is not a triangle yet.', show: { kind: 'geo', show: 'l.tri.plain.ok+l.tri.plain.gap' } },
@@ -20682,7 +20681,7 @@ function GRADE1_SHAPES_MODULES() { return [
       paragraphs: ['A **whole** is all of something, with nothing cut away. Cut it in parts that are the same size and you have made **fair shares**, also called equal parts. Two equal parts are called **halves**, and each one is one half of the whole.', 'Two parts are not always halves. If one part is big and one is small, they are not halves. To check, fold it. If the edges match, the two parts are the same size.', 'Four equal parts are called **fourths**. A fourth has another name, a **quarter**. Fourths can be squares, strips or triangles, if all four are the same size. Four parts of different sizes are not fourths, and three equal parts are neither halves nor fourths.', 'Halves can be made with a cut down the middle, across the middle or, on a square, from corner to corner.'],
       keyIdea: 'Halves are two parts the same size. Fourths, or quarters, are four parts the same size. If the parts do not match, they are neither.',
       example: { kind: 'geo', show: 'part.sandwich.half.1+part.sandwich.cross.1', caption: 'One half of a sandwich, and one fourth of a sandwich.' },
-      pictures: [{ serial: 'P455', alt: 'A boy with short curly black hair and dark brown skin in a yellow shirt, standing at a table and folding a blue cloth napkin so its two edges meet, his grandmother beside him with one finger on the fold', step: 4 }],
+      pictures: [{ serial: 'P452', alt: 'A boy with short curly black hair and dark brown skin in a yellow shirt, standing at a table and folding a blue cloth napkin so its two edges meet, his grandmother beside him with one finger on the fold', step: 4 }],
       script: [
         { say: 'Here is one whole sandwich. A whole is all of it, with nothing cut away.', show: { kind: 'geo', show: 'part.sandwich.none.0' } },
         { say: 'Cut the sandwich in two parts that are the same size. We call them equal parts, or fair shares, because nobody gets more.', show: { kind: 'geo', show: 'apart.sandwich.half' } },
@@ -20708,7 +20707,7 @@ function GRADE1_SHAPES_MODULES() { return [
   },
   {
     id: 'more-shares-smaller',
-    order: 5.5,
+    order: 6,
     title: 'More shares, smaller shares',
     tagline: 'When more friends share, each part is smaller',
     requires: ['halves-and-fourths'],
@@ -20720,7 +20719,7 @@ function GRADE1_SHAPES_MODULES() { return [
       paragraphs: ['When two friends share a pizza in equal parts, each friend gets one half. When four friends share a pizza just like it, each friend gets one fourth, and that is a smaller part. More parts means smaller parts, because the whole is the same size and has to go around more times.', 'Four is more than two, but one fourth is less than one half. The word fourth tells how many parts there are, not how big a part is. A fourth and a quarter are the same size, because they are two names for one thing.', 'All the parts together make the whole. Two halves make the whole, and so do four fourths. Two fourths together are as big as one half.', 'Half of a big pancake is more than half of a small one. Two halves are the same amount only when the two wholes are the same size.'],
       keyIdea: 'More parts means smaller parts. One fourth is smaller than one half of the same whole, and two halves or four fourths make the whole again.',
       example: { kind: 'geo', show: 'part.pizza.half.1+part.pizza.cross.1', caption: 'One half of a pizza, and one fourth of a pizza the same size. The fourth is smaller.' },
-      pictures: [{ serial: 'P456', alt: 'A girl with short straight black hair and tan skin in an orange T-shirt, sitting on a porch step and holding up a small folded square of green paper with a surprised smile, her dad beside her with an open sheet of green paper on his knees', step: 15 }],
+      pictures: [{ serial: 'P453', alt: 'A girl with short straight black hair and tan skin in an orange T-shirt, sitting on a porch step and holding up a small folded square of green paper with a surprised smile, her dad beside her with an open sheet of green paper on his knees', step: 15 }],
       script: [
         { say: 'Two friends share a pizza in equal parts, so they cut it in halves, and each friend gets one half.', show: { kind: 'geo', show: 'kids.2+part.pizza.half.0' } },
         { say: 'Now four friends share a pizza just like it. They cut it in fourths, and each friend gets one fourth.', show: { kind: 'geo', show: 'kids.4+part.pizza.cross.0' } },
@@ -20750,7 +20749,7 @@ function GRADE1_SHAPES_MODULES() { return [
   // graphs and bar graphs with the questions a graph answers.
   {
     id: 'measuring-length',
-    order: 6,
+    order: 7,
     title: 'Measuring length',
     tagline: 'Same-size units, end to end',
     requires: ['longer-and-heavier'],
@@ -20762,7 +20761,7 @@ function GRADE1_SHAPES_MODULES() { return [
       paragraphs: ['To measure how long a pencil is, choose a small thing to be your **unit**, such as a cube. Lay cubes along the pencil from one end to the other, and count them. If six cubes fit, the pencil is six cubes long. A length needs a number and a unit, because six alone does not say six of what.', 'The cubes have to fill the pencil from end to end. The first cube starts right at the end of the pencil, each cube touches the next, and no cube sits on top of another. All the units are the same kind. If the last cubes go past the end of the pencil, they are not counted.', 'A gap, a late start or a row that stops too soon leaves part of the pencil out, so the count is too small. Cubes that overlap measure a part two times, so the count is too big. Look at the row, find what went wrong, and fix it before you count.'],
       keyIdea: 'A length is how many same-size units fit from one end to the other, with no gaps and no overlaps. Say the number and the unit.',
       example: { kind: 'measure', show: 'u.pencil12.c6', caption: 'Six cubes reach from one end of the pencil to the other, so the pencil is six cubes long.' },
-      pictures: [{ serial: 'P458', alt: 'A boy with short curly brown hair and warm brown skin in a yellow sweater, kneeling on a rug and laying green blocks end to end along a long wooden paintbrush', step: 2 }],
+      pictures: [{ serial: 'P454', alt: 'A boy with short curly brown hair and warm brown skin in a yellow sweater, kneeling on a rug and laying green blocks end to end along a long wooden paintbrush', step: 2 }],
       script: [
         { say: 'How long is this pencil? Let us measure it. We choose one small thing, like a cube, and we see how many cubes reach from one end of the pencil to the other. The small thing is called a unit.', show: { kind: 'measure', show: 'u.pencil12.c1' } },
         { say: 'Where does the first cube go? Right at the start of the pencil, so the cube and the pencil begin together.', show: { kind: 'measure', show: 'u.pencil12.c1' } },
@@ -20786,7 +20785,7 @@ function GRADE1_SHAPES_MODULES() { return [
     // Two units for one thing (pass QV, engineer E4, new; TEKS 1.7C, which Measuring length had held in two lines and no true idea of why). In plain
     // terms: the thing stays the same and the unit changes, so the number changes, and a child learns to say which way before measuring.
     id: 'two-units',
-    order: 7,
+    order: 8,
     title: 'Cubes and clips',
     tagline: 'One ribbon, two numbers',
     requires: ['measuring-length'],
@@ -20794,7 +20793,7 @@ function GRADE1_SHAPES_MODULES() { return [
       paragraphs: ['Measure one ribbon with cubes and it is six cubes long. Measure the same ribbon with paper clips and it is four paper clips long. The ribbon did not change. The unit did.', 'A cube is shorter than a paper clip, so more cubes fit along the ribbon. An eraser is longer than both, so even fewer erasers fit. The shorter the unit, the more of them fit. The longer the unit, the fewer fit.', 'That is why a number needs its unit. When two people measure one thing with two different units, both can be right. When they use the same unit, their counts should match, and if they do not, somebody measures again.'],
       keyIdea: 'The shorter the unit, the more of them fit. The thing you measure stays just as long.',
       example: { kind: 'measure', show: 'u.ribbon12.c6.p4', caption: 'The same ribbon is six cubes long and four paper clips long. A cube is shorter, so more cubes fit.' },
-      pictures: [{ serial: 'P459', alt: 'A girl with long black hair in one braid and brown skin in an orange t-shirt, laying her small open hand flat on a wooden table beside the big open hand of her grandfather, a man with short white hair and brown skin in a blue checked shirt', step: 12 }],
+      pictures: [{ serial: 'P455', alt: 'A girl with long black hair in one braid and brown skin in an orange t-shirt, laying her small open hand flat on a wooden table beside the big open hand of her grandfather, a man with short white hair and brown skin in a blue checked shirt', step: 12 }],
       script: [
         { say: 'Let us measure this ribbon two times, with two different units. First we use cubes. The ribbon is six cubes long.', show: { kind: 'measure', show: 'u.ribbon12.c6' } },
         { say: 'Now we use paper clips. Count the paper clips. One, two, three, four. The same ribbon is four paper clips long.', show: { kind: 'measure', show: 'u.ribbon12.p4' } },
@@ -20818,7 +20817,7 @@ function GRADE1_SHAPES_MODULES() { return [
     // A ruler (pass QV, engineer E4, new; TEKS 1.7A and 1.7D). In plain terms: Measuring length had told a child what a ruler is over a picture of
     // cubes, and every length in it came out exact. Here the ruler is drawn, with its zero line, and a ribbon can end between two numbers.
     id: 'reading-a-ruler',
-    order: 8,
+    order: 9,
     title: 'Read a ruler',
     tagline: 'Start at the zero line',
     requires: ['measuring-length'],
@@ -20826,7 +20825,7 @@ function GRADE1_SHAPES_MODULES() { return [
       paragraphs: ['A ruler is a tool for measuring length. It is a row of units that are already laid end to end, with no gaps. Each space from one line to the next is one **inch**, and every inch is the same size. The number at a line tells how many inches there are from the start to that line.', 'The start is the **zero line**, not the edge of the wood. Put one end of the thing at the zero line and read the number at its other end. If it starts at another line, its end does not tell the length, so slide it back, or count the spaces under it.', 'Many things end between two numbers. Choose the closer number and say about. A ribbon that ends a little past the 5 is about 5 inches long. A ruler can tell how long, how wide or how tall a thing is, but not how heavy it is or what time it is.'],
       keyIdea: 'A ruler is inches laid end to end. Start at the zero line, and read the number closest to the other end.',
       example: { kind: 'measure', show: 'r.pencil20.0', caption: 'The pencil starts at the zero line and ends at the 5, so it is 5 inches long.' },
-      pictures: [{ serial: 'P460', alt: 'A girl with straight brown hair to her shoulders and light tan skin in a purple shirt, sitting at a table and holding a long wooden ruler flat beside a big blue feather', step: 3 }],
+      pictures: [{ serial: 'P456', alt: 'A girl with straight brown hair to her shoulders and light tan skin in a purple shirt, sitting at a table and holding a long wooden ruler flat beside a big blue feather', step: 3 }],
       script: [
         { say: 'This is a ruler, a tool that measures length. It is like a row of units that are already laid end to end. The spaces between its lines are all the same size, and each space is one inch.', show: { kind: 'measure', show: 'r.none0.0' } },
         { say: 'Here are four tiles on the ruler, and each tile is one inch long. They start at the zero line, and they end at the four. So the number on a ruler tells how many inches there are from the start.', show: { kind: 'measure', show: 'r.none0.0.t4' } },
@@ -20850,7 +20849,7 @@ function GRADE1_SHAPES_MODULES() { return [
     // terms: a string held along one thing and carried to another says which is longer, and sometimes it cannot say, which is worth knowing too.
     // A thing longer than the string runs out of its picture, so a child sees just what the string tells and no more (qve4Scene).
     id: 'order-by-length',
-    order: 9,
+    order: 10,
     title: 'Longest to shortest',
     tagline: 'Three in order, and a string that travels',
     requires: ['measuring-length'],
@@ -20858,7 +20857,7 @@ function GRADE1_SHAPES_MODULES() { return [
       paragraphs: ['Start three things at the same line, and you can put them in order. The shortest stops first, the longest reaches farthest, and one goes in the middle. It is longer than one of them and shorter than the other.', 'What if a shelf is in one room and a table is in another? A string can carry a length from room to room. Hold it along the shelf, and then hold the same string along the table. If the shelf is longer than the string, and the string is longer than the table, then the shelf is longer than the table.', 'Sometimes the string cannot tell. If the shelf and the table are both longer than the string, we do not know yet which one is longer. Get a longer string and try again.'],
       keyIdea: 'A string can compare two things that never meet. If the first is longer than the string, and the string is longer than the second, then the first is longer.',
       example: { kind: 'measure', show: 'w.shelf-l.table-s', caption: 'The shelf goes past the end of the string and the table stops before it, so the shelf is longer than the table.' },
-      pictures: [{ serial: 'P461', alt: 'A girl with short wavy black hair and light brown skin in a green dress, and her mother, a woman with a black bun and light brown skin in a gray sweater, holding a red string straight along the top of a low wooden bookshelf, one at each end of the string', step: 5 }],
+      pictures: [{ serial: 'P457', alt: 'A girl with short wavy black hair and light brown skin in a green dress, and her mother, a woman with a black bun and light brown skin in a gray sweater, holding a red string straight along the top of a low wooden bookshelf, one at each end of the string', step: 5 }],
       script: [
         { say: 'Here are a pencil, a crayon and a straw. They all start at the same line. Which one is the longest? The straw reaches farthest, so it is the longest. The crayon stops first, so it is the shortest.', show: { kind: 'measure', show: 's.pencil13.crayon7.straw18' } },
         { say: 'Which one goes in the middle? The pencil. It is longer than the crayon, and it is shorter than the straw.', show: { kind: 'measure', show: 's.pencil13.crayon7.straw18' } },
@@ -20880,7 +20879,7 @@ function GRADE1_SHAPES_MODULES() { return [
   },
   {
     id: 'hours-and-half-hours',
-    order: 10,
+    order: 11,
     title: 'Hours and half hours',
     tagline: 'Reading a clock',
     requires: ['eleven-to-twenty'],
@@ -20914,7 +20913,7 @@ function GRADE1_SHAPES_MODULES() { return [
   },
   {
     id: 'tallies-and-graphs',
-    order: 11,
+    order: 12,
     title: 'Tally marks and graphs',
     tagline: 'Collecting data and showing it',
     requires: ['picture-graphs-k'],
@@ -20957,7 +20956,7 @@ function GRADE1_READING_MODULES() { return [
   // Heard, before any print (pass QV, engineer R3): count every sound of a word, change one, and hear what a row of words shares.
   {
     id: 'sounds-in-a-row',
-    order: 0.1,
+    order: 1,
     title: 'Count every sound',
     tagline: 'A word can hold five sounds',
     requires: ['wait-for-the-last-sound'],
@@ -20969,7 +20968,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['Every word is made of sounds. Stamp has five. Sss, tuh, the apple sound, mmm, puh. Give each sound one dot, and no sound gets lost.', 'Two sounds can stand side by side, like sss and tuh at the start of stamp, and mmm and puh at the end. Say the word slowly, and listen for both.', 'The order of the sounds matters, too. Sss, tuh, the octopus sound, puh is stop. Sss, puh, the octopus sound, tuh is spot.'],
       keyIdea: 'Say a word slowly, and give every sound a dot. Two sounds side by side are still two sounds, and their order makes the word.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'dots', count: 5, frame: 5 }, caption: 'Stamp. Sss, tuh, the apple sound, mmm, puh. Five sounds, five dots.' },
-      pictures: [{ serial: 'P470', alt: 'A girl of about six with a long red braid and light freckled skin in a blue overall, stepping along a row of five round flat stones set in a green lawn, a small gray dog trotting beside her', step: 1 }],
+      pictures: [{ serial: 'P458', alt: 'A girl of about six with a long red braid and light freckled skin in a blue overall, stepping along a row of five round flat stones set in a green lawn, a small gray dog trotting beside her', step: 1 }],
       script: [
         { say: 'This is a stamp. Say it slowly, and give every sound a dot. Sss, tuh, the apple sound, mmm, puh. Five sounds, five dots!', show: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'dots', count: 5, frame: 5 } } },
         { say: 'Stamp starts with two sounds side by side, sss and tuh. It ends with two side by side, mmm and puh.', show: { kind: 'icon', name: 'stamp' } },
@@ -20995,7 +20994,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'change-one-sound',
-    order: 0.2,
+    order: 2,
     title: 'Change one sound',
     tagline: 'Put one in, take one out, or trade',
     requires: ['sounds-in-a-row'],
@@ -21007,7 +21006,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['A word can change one sound at a time. Put lll into cap, right after cuh, and you have clap. Take nnn out of snail, and sail is left.', 'You can trade a sound, too. Stamp has the apple sound. Trade it for the umbrella sound, and stamp turns into stump.', 'Two changes can come one after the other. Back turns into black, and then black turns into block. Wait for the last change before you say the word.'],
       keyIdea: 'Put a sound in, take a sound out, or trade one for another, and one word turns into a new word.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'icon', name: 'stump' }, caption: 'Stamp. Stump. The apple sound went out, and the umbrella sound came in.' },
-      pictures: [{ serial: 'P471', alt: 'A boy of about six with short black twists and dark brown skin in an orange sweater, kneeling on a rug and trading one blue block for a yellow one in the middle of a low row of wooden blocks, a big brown teddy bear propped beside him', step: 8 }],
+      pictures: [{ serial: 'P459', alt: 'A boy of about six with short black twists and dark brown skin in an orange sweater, kneeling on a rug and trading one blue block for a yellow one in the middle of a low row of wooden blocks, a big brown teddy bear propped beside him', step: 8 }],
       script: [
         { say: 'Words are made of sounds, and one new sound makes a new word. Cap has three sounds. Put in lll, right after cuh. Which word do you have now? Clap! Clap has four sounds.', show: { kind: 'pair', a: { kind: 'dots', count: 3, frame: 5 }, b: { kind: 'dots', count: 4, frame: 5 } } },
         { say: 'You can take a sound out, too. Snail. Take out the sound nnn. Which word is left? Sail!', show: { kind: 'pic', name: 'snail' } },
@@ -21033,7 +21032,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'same-end-same-start',
-    order: 0.3,
+    order: 3,
     title: 'Same end, same start',
     tagline: 'Two ways to make a row of words',
     requires: ['rhymes', 'beginning-sounds'],
@@ -21045,7 +21044,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['Words can line up in a row when they share something. Cake, lake and snake share their end, so they rhyme. Ball, bug and boat share their start, buh.', 'To add a word, find out what the row shares. A word that starts like kite does not belong in a row that rhymes with kite.', 'A whole line can start every word the same way. Six silly seals sang. Every word starts with sss.'],
       keyIdea: 'A row of words can share its end, and then the words rhyme. Or it can share its start, the very same first sound. Listen to every word to find out which.',
       example: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'lake' }, { kind: 'icon', name: 'snake' }], caption: 'Cake. Lake. Snake. They share their end, so they rhyme.' },
-      pictures: [{ serial: 'P472', alt: 'Three children of about six in a line on a grassy hill, each holding the hand of the next, a girl with a black bob and tan skin in a yellow coat, a boy with curly blond hair and fair skin in a green coat, and a girl with two dark puffs and brown skin in a purple coat, a big kite in the sky above them', step: 1 }],
+      pictures: [{ serial: 'P460', alt: 'Three children of about six in a line on a grassy hill, each holding the hand of the next, a girl with a black bob and tan skin in a yellow coat, a boy with curly blond hair and fair skin in a green coat, and a girl with two dark puffs and brown skin in a purple coat, a big kite in the sky above them', step: 1 }],
       script: [
         { say: 'Words can line up in a row when they share something. Cake. Lake. Snake. They share their end, so they rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'lake' }, { kind: 'icon', name: 'snake' }] } },
         { say: 'Here is another row. Ball. Bug. Boat. Do they rhyme? No. They share their start. They all start with buh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'boat' }] } },
@@ -21071,7 +21070,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-the-word',
-    order: 1,
+    order: 4,
     title: 'Read the word',
     tagline: 'A vowel that is shut in',
     requires: ['word-meanings'],
@@ -21081,7 +21080,7 @@ function GRADE1_READING_MODULES() { return [
       // (hill, kiss). Its color, number and shape words left the banks, since pushing their letters together does not say one, blue or circle.
       paragraphs: ['Look at the vowel in a short word, and then look at what stands after it. In hop, the letter p stands after the o and shuts it in, like a door. A vowel that is shut in says its short sound. In go, nothing stands after the o, so it says its own name.', 'Sometimes two letters that are alike shut the door together, as in hill, kiss, puff and buzz. You see two letters, and you say one sound.', 'Read the whole word before you choose its picture. Change the vowel, and bed turns into bad or bud. Then read a line the same way, one word at a time, all the way to its end.'],
       keyIdea: 'When a letter shuts a vowel in, the vowel says its short sound. Two letters alike at the end say one sound.',
-      pictures: [{ serial: 'P468', alt: 'A white hen standing on top of a round green hill at sunrise while a pink pig looks up from the bottom', step: 15 }],
+      pictures: [{ serial: 'P461', alt: 'A white hen standing on top of a round green hill at sunrise while a pink pig looks up from the bottom', step: 15 }],
       example: { kind: 'letters', text: 'go got', caption: 'In go, nothing shuts the o in. In got, the letter t does, so the o says its short sound.' },
       script: [
         { say: 'You can read short words already. Now let\'s find out why they work. In hop, the vowel stands between two other letters.', show: { kind: 'letters', text: 'h o p' } },
@@ -21109,7 +21108,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'blends-both-ends',
-    order: 2,
+    order: 5,
     title: 'Blends at both ends',
     tagline: 'Every letter keeps its sound',
     lesson: {
@@ -21117,7 +21116,7 @@ function GRADE1_READING_MODULES() { return [
       // start and another at the end (stamp, plant), and a letter taken out of a word on purpose (plan, pan).
       paragraphs: ['Letters that stand side by side and each keep a sound are called a **blend**. Stamp has one at the start and one at the end, so it has five letters and five sounds.', 'Go straight from one sound to the next, and do not skip any. Raft with no fff says rat. Vest with no sss says vet.', 'You can take a letter out on purpose, too. Plan with no lll says pan, and spot with no sss says pot. Read what is left from its start to its end.'],
       keyIdea: 'In a blend, every letter keeps its own sound. A word can have a blend at the start, at the end, or at both ends.',
-      pictures: [{ serial: 'P466', alt: 'A girl with a long brown braid and tan skin in a red and white striped shirt sitting on a big round tree stump in a park and pressing a stamp onto the corner of a plain envelope', step: 0 }],
+      pictures: [{ serial: 'P462', alt: 'A girl with a long brown braid and tan skin in a red and white striped shirt sitting on a big round tree stump in a park and pressing a stamp onto the corner of a plain envelope', step: 0 }],
       example: { kind: 'letters', text: 'stamp', caption: 'Stamp has five letters and five sounds, with a blend at each end.' },
       script: [
         { say: 'This is a stamp, the little picture that sends a letter on its way. Its word has a pair of letters at the start and another pair at the end!', show: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'print', text: 'stamp' } } },
@@ -21144,7 +21143,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'sh-ch-th',
-    order: 3,
+    order: 6,
     title: 'Sh, ch and th',
     tagline: 'Two letters, one sound',
     lesson: {
@@ -21152,7 +21151,7 @@ function GRADE1_READING_MODULES() { return [
       // the throat, and every picture its banks deal named on a line. The questions ask a team by its anchor word, so no voice reads a bare sh.
       paragraphs: ['Sometimes two letters work as a team and make one sound. A team like that is called a **digraph**. S and h together say the sound at the start of shell, shh, like asking for quiet. C and h together say the sound at the start of chair. T and h together say the sound at the start of thumb.', 'When you see the two letters together, say the one sound, not two. In ship, do not say sss and then huh. Say shh. The team can start a word, as in ship and chip, or end it, as in fish and much.', 'T and h together have two sounds. One is soft, as in thin, thumb and bath, with only air. One is buzzy, as in this, that and them, with a hum in your throat. Both are spelled the same way, so try both, and keep the one that makes a word you know.'],
       keyIdea: 'Sh, ch and th are two letters that say one sound. Say the one sound, not two.',
-      pictures: [{ serial: 'P469', alt: 'A boy with short curly red hair and light freckled skin in a yellow shirt sitting on a beach bench beside his grandpa, a man with white hair and light skin in a blue vest, the boy holding a big pink shell to his ear, a ship far out on the water', step: 9 }],
+      pictures: [{ serial: 'P463', alt: 'A boy with short curly red hair and light freckled skin in a yellow shirt sitting on a beach bench beside his grandpa, a man with white hair and light skin in a blue vest, the boy holding a big pink shell to his ear, a ship far out on the water', step: 9 }],
       example: { kind: 'letters', text: 'ship chip thin', caption: 'Shell, chair, thumb. Each pair says one sound.' },
       script: [
         { say: 'Sometimes two letters work as a team and make one sound. A team like that is called a digraph. Sh, ch and th are three you will meet a lot.', show: { kind: 'letters', text: 'sh ch th' } },
@@ -21179,7 +21178,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'ck-ng-wh',
-    order: 4,
+    order: 7,
     title: 'Ck, ng and wh',
     tagline: 'Teams with a favorite place',
     lesson: {
@@ -21187,7 +21186,7 @@ function GRADE1_READING_MODULES() { return [
       // since most Americans say them alike, and ng's sound is called sing's last sound, the way the vowels are called by their anchor words.
       paragraphs: ['Here are three more teams, two letters each with one sound. C and k together say cuh, as in duck. N and g together make the sound at the end of sing. W and h together say wuh, as in when, and some people blow a little air first.', 'Each team has a favorite place. C and k together, and n and g together, wait for the end of a word. W and h together go first.', 'Put the letter g after win, and the word says wing. The letter n stops saying nnn and joins the team.'],
       keyIdea: 'Look for ck and ng at the end of a word, and wh at the start. Each team says one sound.',
-      pictures: [{ serial: 'P467', alt: 'A brown duck with a gold ring around one foot sitting on a red brick beside a small wooden clock with a plain empty dial, on a shed step', step: 1 }],
+      pictures: [{ serial: 'P464', alt: 'A brown duck with a gold ring around one foot sitting on a red brick beside a small wooden clock with a plain empty dial, on a shed step', step: 1 }],
       example: { kind: 'letters', text: 'duck ring when', caption: 'Duck and ring end with their teams. When starts with its team.' },
       script: [
         { say: 'Here come three more teams. Each one is two letters with one sound, and each one has a favorite place in a word.', show: { kind: 'letters', text: 'ck ng wh' } },
@@ -21213,7 +21212,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'silent-e',
-    order: 5,
+    order: 8,
     title: 'The silent e',
     tagline: 'It makes the vowel say its name',
     lesson: {
@@ -21241,7 +21240,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-the-sentence',
-    order: 6,
+    order: 9,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -21270,7 +21269,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'what-happened',
-    order: 7,
+    order: 10,
     title: 'What happened?',
     tagline: 'Who, where, and what happened first',
     lesson: {
@@ -21299,7 +21298,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'tracing-more-small-letters',
-    order: 8,
+    order: 11,
     title: 'More small letters to trace',
     tagline: 'Tall sticks, bumps and zigzags',
     needsTouch: true,
@@ -21327,7 +21326,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 9,
+    order: 12,
     title: 'Trace i, t and k',
     tagline: 'Three more small letters',
     requires: ['tracing-more-small-letters'],
@@ -21352,7 +21351,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 10,
+    order: 13,
     title: 'Trace c, v and x',
     tagline: 'Curves and slants',
     requires: ['trace-small-letters-3'],
@@ -21376,7 +21375,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 11,
+    order: 14,
     title: 'Trace n, u and r',
     tagline: 'Little arches',
     requires: ['trace-small-letters-4'],
@@ -61075,14 +61074,14 @@ Object.assign(GENERATORS, {
     const t = randInt(rng, 2, 6); const n = randInt(rng, 1, 9 - t) * 10 + randInt(rng, 1, 9); const a = n + t * 10;
     const q = qve5Pick(rng, a, [[n + t, `adds ${t} ones, not ${t} tens.`], [a - 10, 'leaves out one ten.'], [a + 10, 'adds one ten too many.'], [a + 20, 'adds two tens too many.'], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']], 3);
     return { type: 'choice', story: null, prompt: `What is ${n} + ${t * 10}?`, ...q,
-      explain: `${t * 10} is ${t} tens. ${Math.floor(n / 10)} ${n < 20 ? 'ten' : 'tens'} and ${t} tens are ${Math.floor(a / 10)} tens, and the ones stay ${n % 10}. That is ${a}.`, visual: { kind: 'pair', a: { kind: 'tens', count: Math.floor(n / 10) }, b: { kind: 'dots', count: n % 10 } }, explainVisual: { kind: 'pair', a: { kind: 'tens', count: Math.floor(a / 10) }, b: { kind: 'dots', count: a % 10 } }, aboutWords: [`add ${n} ${t}`] };
+      explain: `${t * 10} is ${t} tens. ${Math.floor(n / 10)} ${n < 20 ? 'ten' : 'tens'} and ${t} tens are ${Math.floor(a / 10)} tens, and the ones stay ${n % 10}. That is ${a}.`, visual: { kind: 'bundle', show: `sticks.${Math.floor(n / 10)}.${n % 10}` }, explainVisual: { kind: 'bundle', show: `sticks.${Math.floor(a / 10)}.${a % 10}` }, aboutWords: [`add ${n} ${t}`] };
   },
   // Tens taken from tens. The start is drawn, and the tens left are the child's to find.
   'qve5-take': (rng) => {
     const left = randInt(rng, 2, 7); const y = randInt(rng, 1, 9 - left); const x = left + y; const a = left * 10;   // the tens left are dealt evenly, so no one answer comes most often
     const q = qve5Pick(rng, a, [[x * 10 - y, `takes away only ${y}.`], [a + 10, y === 1 ? 'is the number we started with.' : 'takes away too few tens.'], [a - 10, 'takes away too many tens.'], [a - 20, 'takes away too many tens.'], [(x + y) * 10, 'adds the tens, and the minus sign says take away.'], [x - y, 'counts the tens that are left, not what is in them.']], 3);
     return { type: 'choice', story: null, prompt: `What is ${x * 10} − ${y * 10}?`, ...q,
-      explain: `${x} tens take away ${y} ${y === 1 ? 'ten' : 'tens'} is ${x - y} tens. That is ${a}.`, visual: { kind: 'tens', count: x }, explainVisual: { kind: 'tens', count: x - y }, aboutWords: [`take ${x} ${y}`] };
+      explain: `${x} tens take away ${y} ${y === 1 ? 'ten' : 'tens'} is ${x - y} tens. That is ${a}.`, visual: { kind: 'bundle', show: `sticks.${x}.0` }, explainVisual: { kind: 'bundle', show: `sticks.${x - y}.0` }, aboutWords: [`take ${x} ${y}`] };
   },
   // Is her ten more or ten less right? Half are, and she says more in half of the right ones and half of the wrong ones.
   'qve5-tens-right': (rng) => {

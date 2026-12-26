@@ -16523,6 +16523,9 @@ export const COLOR_PAGES = {
   'check-my-sentence': ['D529', 'A girl at a desk by a window looking closely at her paper through a big round magnifying glass, a cup of pencils and an eraser beside her, a cat asleep on the windowsill, drawn as an outline to color'],
   'rhyme-and-beat': ['D526', 'A mouse running up the front of a tall grandfather clock, a second mouse on the rug beside it tapping a small striped drum, a cat asleep in an armchair and a window with a crescent moon behind them, drawn as an outline to color'],
   'picture-in-your-mind': ['D527', 'A child lying in the grass with closed eyes and a smile, and above in a big cloud a tall thin house beside a tree, a cat tiptoeing past its door and a round hill with a flag on top, drawn as an outline to color'],
+  'what-the-story-teaches': ['D530', 'A tortoise walking past a hare who is asleep under a big tree, a finish ribbon between two posts at the end of the path, a snail on a rock watching, a fence and five daisies beside the path, drawn as an outline to color'],
+  'tales-long-told': ['D531', 'A round pumpkin coach with two big wheels and curly vines, two mice sitting on the front seat, a castle on a hill behind it, a crescent moon and six stars in the sky, a path with a row of bushes, drawn as an outline to color'],
+  'who-says-it': ['D538', 'A small stage with striped curtains tied back on both sides, a pig in a big hat and a hen facing each other in the middle of it, a painted tree and a painted sun behind them, a frog and a duck seen from the back, watching from a bench, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

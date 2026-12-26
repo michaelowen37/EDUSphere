@@ -15789,6 +15789,7 @@ export const COURSE_GOALS = {
   'counting-k': 'Counting with confidence, seeing how numbers grow and shrink, and showing what was counted in a graph',
   'letters-k': 'Turning letters into sounds and sounds into the first read words',
   'stories-k': 'Hearing who a story is mostly about, what goes wrong and what fixes it, what a true page tells you, and how a poem keeps its beat',
+  'writing-1': 'Choosing the words a sentence is made of, and putting them together to tell something true',
   'writing-k': 'Saying a whole thought, drawing it, and putting the first words and sentences on a page',
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
@@ -16534,6 +16535,9 @@ export const COLOR_PAGES = {
   'teach-the-steps': ['D493', 'A big shaggy dog in a round tub full of bubbles in a back yard, a bucket, a towel on a chair and a fence with flowers behind, drawn as an outline to color'],
   'what-i-liked': ['D494', 'A duck sitting at an easel under a tree, painting a picture of a big drum, a pot of brushes beside her, a bear on a log looking at the painting with a smile, four flowers in the grass and two birds on a branch'],
   'find-out-and-show': ['D495', 'A pond with a duck and three ducklings on it, a frog on a lily pad, tall cattails, and a picnic blanket on the grass with an open sketch pad and two crayons, drawn as an outline to color'],
+  'naming-words': ['D524', 'A goose family by a pond, one big goose and two little ones, a mouse in a hat on a rock, three flowers and a wooden bridge behind, drawn as an outline to color'],
+  'doing-words': ['D525', 'A bear painting a picket fence with a wide brush, a bucket beside him, a duck flying a kite over a hill, and a frog on a rock, drawn as an outline to color'],
+  'telling-more-words': ['D526', 'A shelf with three hats, a tiny striped one, a big striped one and a big spotted one, a sleepy cat under the shelf on a round rug, and an umbrella in a stand, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

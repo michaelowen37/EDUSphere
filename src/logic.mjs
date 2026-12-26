@@ -1765,6 +1765,19 @@ export const COURSES = [
     readAloud: true,
     modules: WRITINGK_MODULES(),
   },
+  // Grade 1's writing (pass QV): the words a sentence is made of, then sentences, stories and letters of the child's own. Spoken, with the lines a
+  // child reads printed. An open course: each lesson opens after the ones it names in requires, by its idea.
+  {
+    id: 'writing-1',
+    linear: false,
+    keywords: ['writing', 'sentences', 'grammar', 'nouns', 'verbs', 'adjectives'],
+    grade: '1',
+    subject: 'Reading',
+    title: 'Writing Sentences and Stories',
+    audience: 'Grade 1',
+    readAloud: true,
+    modules: GRADE1_WRITING_MODULES(),
+  },
 ];
 
 // Every module from every course, in one flat list, each stamped with its courseId.
@@ -2265,6 +2278,7 @@ export const GAMES = [
   { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
   { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
   { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color' },
+  { id: 'pairs-writing-1', kind: 'pairs', title: 'One or More', pairs: 3, pics: 'one-or-more', young: true, minGrade: '1' },   // Writing Sentences and Stories (pass QV): one foot and two feet are not a pair
   { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
@@ -3138,6 +3152,7 @@ export const DEMO_ROUNDS = {
   'spot-arts-k': 500,
   'pairs-first-steps': 500,
   'pairs-writing-k': 500,
+  'pairs-writing-1': 500,
   'dots-boat': 500,
   'pairs-more': 500,
   'sort-color': 500,
@@ -3582,6 +3597,12 @@ export const PAIR_PICS = {
   'first-steps': {
     pics: ['pic:whale', 'pic:fish', 'pic:turtle', 'pic:frog', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'pic:bee', 'shape:triangle', 'shape:circle', 'solid:cube', 'solid:sphere', 'solid:cone', 'solid:cylinder'],
     almost: [['pic:fox', 'pic:cat'], ['pic:whale', 'pic:fish']],
+  },
+  // One or More (pass QV, engineer W1), the game of Writing Sentences and Stories: the pictures of Naming words. Two pictures of every board show the
+  // same thing, one of it and more than one, so a child has to look at how many.
+  'one-or-more': {
+    pics: ['jot:many.one.foot', 'jot:many.two.foot', 'jot:many.one.child', 'jot:many.two.child', 'jot:many.one.hat', 'jot:many.two.hat', 'jot:many.two.tooth', 'jot:many.two.goose', 'jot:many.three.mouse', 'jot:many.two.man', 'jot:many.two.woman'],
+    almost: [['jot:many.one.foot', 'jot:many.two.foot'], ['jot:many.one.child', 'jot:many.two.child'], ['jot:many.one.hat', 'jot:many.two.hat']],
   },
   // Little Word Pairs (pass QU, engineer C), the game of Say It, Draw It, Write It: the pictures of Little words, big jobs. Two pictures of every board
   // differ only by one little word (on and in, to and from, under and by, on and by), so a child has to look at where the animal is.
@@ -6682,6 +6703,131 @@ function STORIESK_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.5E in part (make connections to personal experiences, ideas in other texts, and society with adult assistance; this lesson has the child choose the match between two stories, between a story and a child\'s day, and between a story and the work people do in a town, and leaves out a connection in the child\'s own words) and K.6A in part (describe personal connections to a variety of sources; this lesson has the child choose a child\'s day that is like a story, and leaves out describing their own and sources that are not stories), and Common Core RL.K.9 in part (with prompting and support, compare and contrast the adventures and experiences of characters in familiar stories; this lesson has the child choose what is alike and what is not, and leaves out telling it).'],
     generators: ['qua3-alike-both', 'qua3-alike-only', 'qua3-alike-who', 'qua3-alike-me', 'qua3-alike-town'],
+  },
+]; }
+
+// Grade 1's writing course (pass QV): the lessons of writing-1, each in its engineer's own block.
+function GRADE1_WRITING_MODULES() { return [
+  // Naming words (pass QV, engineer W1). Kindergarten heard one frog and two frogs, and gave a name its big letter. The one new thing: a noun can be any
+  // robin or one child named Robin, more than one can change the whole middle of a word (foot, feet), and one tiny mark tells whose.
+  {
+    id: 'naming-words',
+    order: 1,
+    title: 'Naming words',
+    tagline: 'Words that name a person, a place or a thing',
+    requires: ['read-the-sentence'],
+    requiresWhy: { 'read-the-sentence': 'You read a line and look at how it is written, as Read the sentence does.' },
+    lesson: {
+      paragraphs: [
+        'Look around you. A person, a place and a thing all have words that name them, and those words are called nouns.',
+        'A robin is any bird with an orange chest, but Robin can be just one child. The capital tells you which one the writer means.',
+      ],
+      keyIdea: 'A noun names a person, a place or a thing.',
+      example: { kind: 'print', text: 'The cat\'s bed is wet.', caption: 'The bed belongs to the cat, so cat gets an apostrophe and an s.' },
+      pictures: [{ serial: 'P494', alt: 'A girl of about six with two short brown braids and tan skin in a purple sweater, kneeling by a flower bed and holding out one red rose to a boy with curly black hair and dark brown skin in a yellow shirt', step: 8 }],
+      script: [
+        { say: 'Here is a teacher in a school, and here is a desk. Teacher names a person, school names a place, and desk names a thing. Every word that names something is called a noun.', show: { kind: 'row', items: [{ kind: 'icon', name: 'teacher' }, { kind: 'icon', name: 'school' }, { kind: 'icon', name: 'desk' }] } },
+        { say: 'Which word names a person? Say farmer, farm and tractor, and listen for somebody. A farm is a place, a tractor is a thing, and the farmer is the person.', show: { kind: 'row', items: [{ kind: 'icon', name: 'farm' }, { kind: 'icon', name: 'tractor' }] } },
+        { say: 'Which word names a place? Now say baker, bakery and bread, because one of them is somewhere you can go. A baker works there and sells bread there, so the bakery is the place.', show: { kind: 'icon', name: 'bread' } },
+        { say: 'Which word names a thing? Say swimmer, pool and towel. You can touch a towel and hang it up to dry, so that one is the thing.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pool' }, { kind: 'icon', name: 'towel' }] } },
+        { say: 'Here are lots more nouns for you. There is a pilot, an airport and a plane, a librarian, a library and a book, and a camper, a forest and a tent.', show: { kind: 'row', items: [{ kind: 'icon', name: 'library' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'tent' }] } },
+        { say: 'Listen to this sentence. The tired farmer sat on the ground beside the tractor. Which word is the noun? Tired tells how somebody felt, and sat tells what somebody did, but farmer names a person.', show: { kind: 'icon', name: 'tractor' } },
+        { say: 'A robin is any bird with an orange chest. But a child can be named Robin, too! It is the same word, and only the child\'s own name gets a capital.', show: { kind: 'icon', name: 'robin' } },
+        { say: 'Robin can see a robin. Which line is written right? The top line gives the bird a capital, and the bird is not named Robin, so the bottom line is right.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Robin can see a Robin.' }, b: { kind: 'print', text: 'Robin can see a robin.' } } },
+        { say: 'Rose, Daisy, Poppy and Penny can all be names, and then they start big. A rose, a daisy and a poppy are flowers, and a penny is a coin, so those start small.', show: { kind: 'row', items: [{ kind: 'icon', name: 'flower' }, { kind: 'icon', name: 'penny' }] } },
+        { say: 'Here is one hat, and now here are two hats. Most nouns just add an s when there is more than one. Say cups, socks, kites, drums and balls.', show: { kind: 'jot', show: 'many.one.hat+many.two.hat' } },
+        { say: 'Some nouns do not do that at all. Look at one foot, and then look at two. Which word is for more than one? We say feet, and not, foots, because the middle of the word changes.', show: { kind: 'jot', show: 'many.one.foot+many.two.foot' } },
+        { say: 'Change a word once, and then stop. We say two feet, and not, two feets, and we say two hats, and not, two hatses.', show: { kind: 'jot', show: 'many.two.foot+many.two.hat' } },
+        { say: 'Tooth turns into teeth, and goose turns into geese. They change just like foot does, right in the middle.', show: { kind: 'jot', show: 'many.two.tooth+many.two.goose' } },
+        { say: 'One mouse runs in, and soon there are three mice. A man changes to men, and a woman changes to women, too.', show: { kind: 'jot', show: 'many.three.mouse+many.two.man+many.two.woman' } },
+        { say: 'Now here is one child, and here are two children. We say two children, and not, two childs, because this word gets a whole new ending.', show: { kind: 'jot', show: 'many.one.child+many.two.child' } },
+        { say: 'The bed belongs to the cat, so it is the cat\'s bed. Can you find the tiny mark up high, right before the s? It is called an apostrophe, and it tells us whose.', show: { kind: 'print', text: 'The cat\'s bed' } },
+        { say: 'Cats and cat\'s sound just the same. Which word goes in the line? If something belongs to the cat, the word needs its apostrophe, but if there are only lots of cats, it does not.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'I see two cats.' }, b: { kind: 'print', text: 'The cat\'s bed is wet.' } } },
+        { say: 'Your turn, with a grown-up. Walk around and name one person, one place and three things. Then pick something that is yours, and write your name, an apostrophe and an s on a little sign for it.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.iii in part (singular, plural, common, and proper nouns; this lesson teaches all four by choosing the word or the line that is right, and leaves out editing the child\'s own draft), and Common Core L.1.1.B in part (use common, proper, and possessive nouns; this lesson has the child choose them, and leaves out the child using them in a sentence of their own) and L.1.2.A in part (capitalize dates and names of people; this lesson teaches the names of people, and leaves out dates and the writing).'],
+    generators: ['qvw1-name-kind', 'qvw1-name-find', 'qvw1-name-own', 'qvw1-name-more', 'qvw1-name-whose'],
+  },
+  // Doing words (pass QV, engineer W1). Kindergarten found what somebody does. The one new thing: the verb itself tells who (one waits, two wait)
+  // and when (dug, is digging, will dig), with no other word to help, and one word can be a noun in one sentence and a verb in the next.
+  {
+    id: 'doing-words',
+    order: 2,
+    title: 'Doing words',
+    tagline: 'Verbs tell what happens, who does it, and when',
+    requires: ['naming-words'],
+    requiresWhy: { 'naming-words': 'It asks you to tell a verb from a noun, which Naming words teaches.' },
+    lesson: {
+      paragraphs: [
+        'A verb tells what somebody does. It can tell when, too. The bear painted is over, the bear is painting is happening now, and the bear will paint has not happened yet.',
+        'A verb also listens to who is doing it. One bus waits, but two buses wait.',
+      ],
+      keyIdea: 'A verb changes to fit who does it, and when.',
+      example: { kind: 'jot', show: 'when.duck.paint.now', caption: 'The duck is painting the fence.' },
+      pictures: [{ serial: 'P495', alt: 'A boy of about six with short red hair and freckled fair skin in green overalls painting a wooden fence blue beside his grandfather, a tall man with a gray beard, half of the boards still plain wood', step: 0 }],
+      script: [
+        { say: 'The duck is painting a fence. What is the duck doing? Painting! A word that tells what somebody does, or what happens, is called a verb.', show: { kind: 'jot', show: 'when.duck.paint.now' } },
+        { say: 'Listen to this sentence. The hungry duck ate the whole apple, all by itself. Which word is the verb? Duck is a noun, and hungry tells what it was like, but ate tells what happened.', show: { kind: 'jot', show: 'when.duck.eat.done' } },
+        { say: 'The same word can have two different jobs. We paint the door. What is paint in this sentence? It tells what we do, so here paint is a verb.', show: { kind: 'jot', show: 'act.paint' } },
+        { say: 'Now listen to the word paint one more time. The paint is wet. This time paint names something you could touch, so here it is a noun.', show: { kind: 'jot', show: 'act.paint' } },
+        { say: 'A verb changes to fit who is doing it. One bus waits, but two buses wait. When it is just one, the verb gets an s.', show: { kind: 'jot', show: 'one.bus+pair.bus' } },
+        { say: 'Here is the end of a sentence, waits by the gate. Which one fits at the start? Waits goes with just one, like the bus, the cow, the goose, the child, my sister or Grandma.', show: { kind: 'icon', name: 'gate' } },
+        { say: 'Take off that s, and now the end is, wait by the gate. It goes with more than one, like the dogs, my sisters, the children, the geese, the mice, or Ben and Sam.', show: { kind: 'jot', show: 'pair.dog' } },
+        { say: 'Do not let the noun trick you. Bus ends with an s, and it is still just one. Mice has no s at the end, and it is more than one!', show: { kind: 'jot', show: 'one.bus+many.three.mouse' } },
+        { say: 'Verbs tell when, too. The bear painted the fence. Which picture shows when it happens? Painted means it is over, so look for the last picture, with paint on every board of the fence.', show: { kind: 'jot', show: 'when.bear.paint.next+when.bear.paint.now+when.bear.paint.done' } },
+        { say: 'The bear will eat the apple. When you hear will, it has not happened yet, so the apple is still whole.', show: { kind: 'jot', show: 'when.bear.eat.next' } },
+        { say: 'Listen to this one. We baked the bread. When does it happen? Nobody said a day, but baked tells you it is over, so yesterday can fit.', show: { kind: 'icon', name: 'bread' } },
+        { say: 'We are baking the bread means right now, this very minute. We will bake the bread means later, so tomorrow can fit.', show: { kind: 'icon', name: 'bread' } },
+        { say: 'Every day I walk to school, and yesterday I did it, too. Which word tells about yesterday? Walked does. Climbed, jumped, washed, played, helped and waited all get the same ending.', show: { kind: 'icon', name: 'school' } },
+        { say: 'Some verbs change inside. We say, yesterday I ate an apple, and not, yesterday I eated an apple.', show: { kind: 'jot', show: 'when.duck.eat.done' } },
+        { say: 'You can hear it happen. Come turns into came, give turns into gave, make turns into made, and take turns into took. Fall turns into fell!', show: { kind: 'icon', name: 'clock' } },
+        { say: 'Swim turns into swam, and dig turns into dug. Sit turns into sat, hide turns into hid, and find turns into found.', show: { kind: 'jot', show: 'act.swim+act.dig' } },
+        { say: 'Yesterday I flew my kite. I drew a picture of it, and then I wrote my name. Every day we say fly, draw and write.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'Your turn, with a grown-up. Tell about something you did yesterday, and then about something you will do tomorrow. Ask your grown-up to do the same, and catch the verb each time!', show: { kind: 'icon', name: 'calendar' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.i in part (complete sentences with subject-verb agreement; this lesson teaches the agreement of a subject and its verb, and leaves out checking that a sentence is complete and editing the child\'s own draft) and 1.11D.ii in part (past and present verb tense; this lesson teaches both by choosing the picture, the day or the word that fits, and leaves out editing the child\'s own draft), and Common Core L.1.1.C in part (use singular and plural nouns with matching verbs in basic sentences (e.g., He hops; We hop); this lesson has the child choose who fits the verb, and leaves out he, we and the child making the sentence) and L.1.1.E in part (use verbs to convey a sense of past, present, and future (e.g., Yesterday I walked home; Today I walk home; Tomorrow I will walk home); this lesson teaches hearing and choosing them, and leaves out the child using them).'],
+    generators: ['qvw1-do-who', 'qvw1-do-when', 'qvw1-do-day', 'qvw1-do-past', 'qvw1-do-find', 'qvw1-do-two'],
+  },
+  // Words that tell more (pass QV, engineer W1). Kindergarten matched two words to a picture, and said a before ball and an before egg. The one new
+  // thing: a word that fits every hat picks out none of them; a and an look only at the very next word; and the means the one we already know.
+  {
+    id: 'telling-more-words',
+    order: 3,
+    title: 'Words that tell more',
+    tagline: 'Pick the one word that picks out the one you mean',
+    requires: ['naming-words'],
+    requiresWhy: { 'naming-words': 'Each of these words tells about a noun, which Naming words teaches.' },
+    lesson: {
+      paragraphs: [
+        'An adjective tells what a person, a place or a thing is like. A good one helps somebody find just what you mean.',
+        'If every hat on the shelf is big, then big does not help at all. Look for the word that fits only one.',
+      ],
+      keyIdea: 'An adjective tells more about a noun, and the best one picks out just the one you mean.',
+      example: { kind: 'jot', show: 'is.hat.big.striped+is.hat.big.spotted+is.hat.tiny.striped', caption: 'Only the last hat is tiny. Two hats are big, and two are striped, and one is spotted.' },
+      pictures: [{ serial: 'P496', alt: 'A girl of about six with straight black hair in a ponytail and light tan skin in an orange jacket pointing at one tiny striped hat on a low shelf of three hats, her aunt with short gray hair and glasses reaching for it', step: 4 }],
+      script: [
+        { say: 'This is a hat. What is it like? It is tiny, and it is wet. A word that tells what a person, a place or a thing is like is called an adjective.', show: { kind: 'jot', show: 'is.hat.tiny.wet' } },
+        { say: 'Listen to this sentence. The sleepy cat sat down on my favorite blanket. Which word is the adjective? Cat is a noun, and sat is a verb, but sleepy tells what the cat is like.', show: { kind: 'jot', show: 'one.cat' } },
+        { say: 'An adjective can come last, too. The room stayed quiet. My drum sounds loud. The baby looks happy, the boots got muddy, and the soup tastes salty.', show: { kind: 'icon', name: 'drum' } },
+        { say: 'Here are more adjectives for you. The horse is tall and old. The dog is hungry, the sock is soft, and the girl is brave. The soup is hot, the hat is new, the duck is funny, and the box is empty.', show: { kind: 'jot', show: 'one.dog+one.duck+is.hat.big.wet' } },
+        { say: 'Now look at these three hats. Which word picks out only the last hat? Try the word tiny. It fits the last hat and no other one, so tiny is enough.', show: { kind: 'jot', show: 'is.hat.big.striped+is.hat.big.spotted+is.hat.tiny.striped' } },
+        { say: 'What about the word striped? It fits the last hat, but it fits the first hat just as well, so your friend might bring you the wrong one.', show: { kind: 'jot', show: 'is.hat.big.striped+is.hat.big.spotted+is.hat.tiny.striped' } },
+        { say: 'All three of these kites are big. That makes big no help at all. Say wet for the first kite, spotted for the middle one, and striped for the last one.', show: { kind: 'jot', show: 'is.kite.big.wet+is.kite.big.spotted+is.kite.big.striped' } },
+        { say: 'We say an egg, but look what happens when you put another word in front. Now it is a big egg! The little word changed, and the egg stayed the same.', show: { kind: 'icon', name: 'egg' } },
+        { say: 'A and an listen only to the very next word. Which one goes after the word an? Old hat does, because old starts with an open sound.', show: { kind: 'icon', name: 'hat' } },
+        { say: 'These go after an, too. Say orange cup, open door, empty box, itchy sock, ugly bug, icy pond and angry bee.', show: { kind: 'icon', name: 'bee' } },
+        { say: 'Which one goes after the word a? Big egg does, and so do red apple, tiny ant, wet umbrella, funny octopus, gray elephant, yellow envelope and fresh orange.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
+        { say: 'The word a can mean any one at all. I saw a duck by the pond, and then a duck sang. Which duck sang? Nobody told us, so maybe a new one did.', show: { kind: 'jot', show: 'do.duck.sing' } },
+        { say: 'Now listen for the word the. I saw a duck by the pond, and then the duck sang. It has to be the same one, because the means the one we already know.', show: { kind: 'jot', show: 'do.duck.sing' } },
+        { say: 'An adjective sticks close to its own noun. The wet dog has a hat, so the dog needs a towel. The dog has a wet hat, so this time only the hat does.', show: { kind: 'jot', show: 'one.dog+is.hat.big.wet' } },
+        { say: 'Which line tells what the dog is like? The dog has a big hat tells about the hat. The wet dog has a hat is the one that tells about the dog.', show: { kind: 'jot', show: 'one.dog+is.hat.big.wet' } },
+        { say: 'Your turn, with a grown-up. Pick a toy in the room, and keep it a secret. Say one adjective at a time, and see how few it takes before your grown-up finds it.', show: { kind: 'icon', name: 'ball' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.iv in part (adjectives, including articles; this lesson teaches choosing an adjective, and the articles a, an and the, and leaves out editing the child\'s own draft), and Common Core L.1.1.F in part (use frequently occurring adjectives; this lesson has the child choose them, and leaves out the child using them in a sentence of their own) and L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the articles, and leaves out demonstratives, such as this and that, and the child using them).'],
+    generators: ['qvw1-tell-which', 'qvw1-tell-find', 'qvw1-tell-an', 'qvw1-tell-same', 'qvw1-tell-about'],
   },
 ]; }
 
@@ -68635,12 +68781,14 @@ export const qucRead = (tok) => { const p = String(tok).split('.'); const [k, a,
   if (k === 'at' && n === 4) return qucIn(QUC_WHO, a) && qucIn(QUC_WHERE, c) && QUC_WHERE[c].includes(b) ? { kind: 'at', who: a, rel: b, t: c } : null;
   if (k === 'kid' && n === 2) return ['tilda', 'emmet', 'both'].includes(a) ? { kind: 'kid', who: a } : null;
   if (k === 'mid' && n === 2) return qucIn(QUC_SHARE, a) ? { kind: 'mid', t: a } : null;
+  if (k === 'many' || k === 'when') return qvw1Token(p);   // grade 1's writing lessons (pass QV)
   return k === 'is' && n === 4 && qucIn(QUC_IS, a) && qucIn(QUC_SIZES, b) && qucIn(QUC_LOOKS, c) ? { kind: 'is', t: a, size: b, look: c } : null; };
 export const qucOf = (c) => { const m = /^jot:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qucRead) ? m[1] : null; };
 export const qucTokens = (v) => { const s = v && typeof v.show === 'string' ? qucOf(`jot:${v.show}`) : null; return s ? s.split('+') : []; };
 const QUC_MANY = { box: 'boxes', bus: 'buses' }; const qucMany = (w) => QUC_MANY[w] || `${w}s`;
 const QUC_ING = { hop: 'hopping', sleep: 'sleeping', dig: 'digging', swim: 'swimming', sing: 'singing', read: 'reading', paint: 'painting' };
 const qucTokSaid = (tok) => { const f = qucRead(tok); if (!f) return null;
+  if (f.kind === 'many' || f.kind === 'when') return qvw1Said(f);
   if (f.kind === 'do') return f.n === 2 ? `two ${qucMany(f.who)} ${QUC_ING[f.act]}` : `one ${f.who} ${QUC_ING[f.act]}`;
   if (f.kind === 'still') return f.n === 2 ? `two ${qucMany(f.who)}` : `one ${f.who}`;
   if (f.kind === 'act') return `the card for ${QUC_ACTS[f.act]}`;
@@ -68649,7 +68797,7 @@ const qucTokSaid = (tok) => { const f = qucRead(tok); if (!f) return null;
   return f.kind === 'mid' ? `Tilda and Emmet with a ${f.t} between them` : `a ${f.size} ${f.look} ${f.t}`; };
 export const qucSaid = (c) => { const s = qucOf(c); if (!s) return null; const xs = s.split('+').map(qucTokSaid); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line has to say when it shows a picture.
-export const qucHeard = (tok) => { const f = qucRead(tok); return !f ? [] : f.kind === 'do' ? [f.who, f.act] : f.kind === 'still' ? [f.who] : f.kind === 'act' ? [f.act] : f.kind === 'at' ? [f.who, f.rel, f.t] : f.kind === 'kid' ? (f.who === 'both' ? ['Tilda', 'Emmet'] : [f.who]) : f.kind === 'mid' ? [f.t] : [f.t, f.size, f.look]; };
+export const qucHeard = (tok) => { const f = qucRead(tok); return !f ? [] : f.kind === 'many' || f.kind === 'when' ? qvw1Heard(f) : f.kind === 'do' ? [f.who, f.act] : f.kind === 'still' ? [f.who] : f.kind === 'act' ? [f.act] : f.kind === 'at' ? [f.who, f.rel, f.t] : f.kind === 'kid' ? (f.who === 'both' ? ['Tilda', 'Emmet'] : [f.who]) : f.kind === 'mid' ? [f.t] : [f.t, f.size, f.look]; };
 
 // One question, dealt (pass QU, engineer C): a prompt, its answer, a reason for every wrong tap, and the one thing it asks about (key), so a round
 // asks each once. heard is for choices the voice says; listen is what is printed in place of a story that is only heard.
@@ -68823,6 +68971,170 @@ Object.assign(GENERATORS, {
   'quc-check-fix': (rng) => {
     const l = pick(rng, QUC_LINES.filter((x) => x.near.length)); 
     return qucAsk(rng, { ...qucShould(l), prompt: 'Which word fixes it?', show: qucPrint(qucSlip(l, 'word')), answer: `print:${l.word}`, key: `quc fix ${l.word}`, explain: `It should be ${l.word}. Now every sound has a letter.`, wrong: l.near.map((w) => [`print:${w}`, `The word ${w}`, 'sounds close. Say the sentence again, and listen to every sound.']) });
+  },
+});
+
+// ---- Grade 1's first writing lessons (pass QV, engineer W1): Naming words, Doing words, and Words that tell more. In plain terms: the first part
+// names two new kinds of picture for the jot kind above, drawn by QVW1 in src/ui.jsx: many.three.mouse is three mice, and when.duck.paint.now is an animal
+// before, during or after a job (next, now, done), so a child can see when a verb happens. After it come each lesson's words, typed once, and its banks. Every
+// answer and every reason for a wrong tap is worked out from those words.
+export const QVW1_COUNT = { one: 1, two: 2, three: 3 };
+// A word for one, the word for more than one, the word that only adds an s, the word that changes twice, and how the right one changes.
+export const QVW1_MORE = {
+  foot: ['feet', 'foots', 'feets', 'changes in the middle'], tooth: ['teeth', 'tooths', 'teeths', 'changes in the middle'], goose: ['geese', 'gooses', 'geeses', 'changes in the middle'], mouse: ['mice', 'mouses', 'mices', 'changes in the middle'],
+  man: ['men', 'mans', 'mens', 'changes in the middle'], woman: ['women', 'womans', 'womens', 'changes in the middle'], child: ['children', 'childs', 'childrens', 'gets a whole new ending'],
+};
+// Words that do just add an s, so the one with no s is not always right: the word for two, and the word that adds it twice.
+export const QVW1_PLAIN = { hat: ['hats', 'hatses'], cup: ['cups', 'cupses'], sock: ['socks', 'sockses'], kite: ['kites', 'kiteses'], drum: ['drums', 'drumses'], ball: ['balls', 'ballses'] };
+const qvw1Many = (w) => (QVW1_MORE[w] || QVW1_PLAIN[w])[0];
+export const QVW1_JOBS = { paint: ['paint', 'painted', 'painting', 'the fence'], eat: ['eat', 'ate', 'eating', 'the apple'], build: ['build', 'built', 'building', 'the tower'], fill: ['fill', 'filled', 'filling', 'the bucket'] };
+export const QVW1_WHEN = { next: (w, j) => `The ${w} will ${j[0]} ${j[3]}.`, now: (w, j) => `The ${w} is ${j[2]} ${j[3]}.`, done: (w, j) => `The ${w} ${j[1]} ${j[3]}.` };
+const qvw1Has = (o, x) => Object.prototype.hasOwnProperty.call(o, x);
+function qvw1Token(p) { const [k, a, b, c] = p;
+  if (k === 'many' && p.length === 3) return qvw1Has(QVW1_COUNT, a) && (qvw1Has(QVW1_MORE, b) || qvw1Has(QVW1_PLAIN, b)) ? { kind: 'many', n: QVW1_COUNT[a], t: b } : null;
+  return k === 'when' && p.length === 4 && QUC_WHO.includes(a) && qvw1Has(QVW1_JOBS, b) && qvw1Has(QVW1_WHEN, c) ? { kind: 'when', who: a, job: b, when: c } : null; }
+const qvw1Said = (f) => { if (f.kind === 'many') return f.n === 1 ? `one ${f.t}` : `${f.n === 2 ? 'two' : 'three'} ${qvw1Many(f.t)}`; const j = QVW1_JOBS[f.job];
+  return { next: `the ${f.who} about to ${j[0]} ${j[3]}`, now: `the ${f.who} ${j[2]} ${j[3]}`, done: `the ${f.who} when ${j[3]} is all done` }[f.when]; };
+const qvw1Heard = (f) => (f.kind === 'many' ? [f.n === 1 ? f.t : qvw1Many(f.t)] : [f.who, QVW1_JOBS[f.job][3].slice(4)]);
+
+// Naming words. Three nouns that belong together: a person, a place and a thing.
+export const QVW1_TRIOS = [['farmer', 'farm', 'tractor'], ['teacher', 'school', 'desk'], ['baker', 'bakery', 'bread'], ['pilot', 'airport', 'plane'], ['swimmer', 'pool', 'towel'], ['librarian', 'library', 'book'], ['camper', 'forest', 'tent']];
+const QVW1_KINDS = [['a person', 'names somebody'], ['a place', 'names somewhere you can go'], ['a thing', 'names something you can touch']];
+const qvw1KindOf = (w) => [0, 1, 2].find((i) => QVW1_TRIOS.some((t) => t[i] === w));
+// A sentence with just one noun in it, the noun, what somebody did in it, and a word that tells more.
+export const QVW1_NOUNS = [['The tired farmer sat down', 'farmer', 'sat', 'tired'], ['A happy teacher sang', 'teacher', 'sang', 'happy'], ['We ran to the big pool', 'pool', 'ran', 'big'], ['They ate the warm bread', 'bread', 'ate', 'warm'], ['The brave pilot waved', 'pilot', 'waved', 'brave'], ['She found a tiny book', 'book', 'found', 'tiny'], ['The old tractor stopped', 'tractor', 'stopped', 'old'], ['We hid in the dark forest', 'forest', 'hid', 'dark'],
+  ['The new school opened', 'school', 'opened', 'new'], ['He fell on the soft towel', 'towel', 'fell', 'soft'], ['The wet camper laughed', 'camper', 'laughed', 'wet'], ['They went to a small farm', 'farm', 'went', 'small'], ['The quiet librarian smiled', 'librarian', 'smiled', 'quiet'], ['I sat at the long desk', 'desk', 'sat', 'long'], ['The loud plane landed', 'plane', 'landed', 'loud'], ['We slept in the red tent', 'tent', 'slept', 'red'], ['The busy bakery closed', 'bakery', 'closed', 'busy'], ['She jumped over a tall book', 'book', 'jumped', 'tall']];
+// A word that names any one of something, and is also one child's own name.
+export const QVW1_NAMES = [['Rose', 'flower', ['Rose has a rose.', 'The rose is for Rose.', 'Can Rose get a rose?']], ['Daisy', 'flower', ['Daisy has a daisy.', 'The daisy is for Daisy.', 'Did Daisy cut a daisy?']], ['Robin', 'bird', ['Robin can see a robin.', 'The robin ran to Robin.', 'Did Robin see a robin?']], ['Penny', 'coin', ['Penny has a penny.', 'The penny is from Penny.', 'Did Penny get a penny?']], ['Poppy', 'flower', ['Poppy got a poppy.', 'The poppy is for Poppy.', 'Can Poppy see a poppy?']]];
+export const qvw1Line = (text, name, slip) => { const low = name.toLowerCase(); if (slip === 'none') return text.replace(name, low); if (slip === 'both') return text.replace(new RegExp(`\\b${low}\\b`), name); return text.replace(new RegExp(`\\b${name}\\b|\\b${low}\\b`, 'g'), (w) => (w === name ? low : name)); };
+// Lines whose missing word sounds the same both ways: more than one cat, or something that belongs to the cat.
+export const QVW1_OWNERS = ['cat', 'dog', 'pig', 'hen', 'duck', 'frog', 'bug', 'kid'];
+export const QVW1_GAPS = { more: ['The ___ ran.', 'I see two ___.', 'Ten ___ sat in the sun.', 'We can pet the ___.'], own: ['The ___ bed is wet.', 'I see the ___ hat.', 'The ___ cup fell.', 'This is the ___ map.'] };
+Object.assign(GENERATORS, {
+  // Three nouns that go together: which one names a person, a place or a thing?
+  'qvw1-name-kind': (rng) => {
+    const t = pick(rng, QVW1_TRIOS); const i = randInt(rng, 0, 2);
+    return qucAsk(rng, { prompt: `Which word names ${QVW1_KINDS[i][0]}?`, heard: true, answer: t[i], key: `qvw1 kind ${t[i]}`, explain: `The word ${t[i]} ${QVW1_KINDS[i][1]}, so it is ${QVW1_KINDS[i][0]}.`, wrong: [0, 1, 2].filter((x) => x !== i).map((x) => [t[x], `The word ${t[x]}`, `${QVW1_KINDS[x][1]}, not ${QVW1_KINDS[i][0]}.`]) });
+  },
+  // A sentence heard, and three words of it: which one is the noun?
+  'qvw1-name-find': (rng) => {
+    const [s, noun, did, more] = pick(rng, QVW1_NOUNS); const k = qvw1KindOf(noun);
+    return qucAsk(rng, { story: `Listen. ${s}.`, listen: 'Listen to the sentence.', prompt: 'Which word is the noun?', heard: true, answer: noun, key: `qvw1 find ${noun}`, explain: `The word ${noun} ${QVW1_KINDS[k][1]}, so it is a noun.`,
+      wrong: [[did, `The word ${did}`, 'tells what somebody or something did. It does not name anything.'], [more, `The word ${more}`, 'tells what something is like. It does not name anything.']] });
+  },
+  // The same word as a name and as a thing: only the name gets a capital.
+  'qvw1-name-own': (rng) => {
+    const [name, what, lines] = pick(rng, QVW1_NAMES); const text = pick(rng, lines); const why = { none: 'starts the child\'s name with a small letter.', both: `gives the ${what} a capital too. Only the name gets one.`, swap: `gives the ${what} the capital and leaves the name small.` };
+    return qucAsk(rng, { story: `Listen. ${text}`, listen: 'Listen, then read each line.', unvoiced: 'For the grown-up: read the line that is right aloud, and do not point to it.', prompt: 'Which line is written right?', answer: `print:${text}`, key: `qvw1 own ${text}`, explain: `${name} is a child's own name, so it gets a capital. The ${what} does not.`,
+      wrong: qucSome(rng, ['none', 'both', 'swap'], 2).map((s) => [`print:${qvw1Line(text, name, s)}`, 'That line', why[s]]) });
+  },
+  // One of something, then two or three: which word is for more than one?
+  'qvw1-name-more': (rng) => {
+    const plain = rng() < 0.34; const w = pick(rng, Object.keys(plain ? QVW1_PLAIN : QVW1_MORE)); const right = qvw1Many(w); const [, adds, twice, how] = plain ? [] : QVW1_MORE[w]; const n = pick(rng, ['two', 'three']); const story = pick(rng, [`First there was just one ${w}. Now there are ${n}.`, `Here is one ${w}, and now count ${n}.`]); const again = plain ? QVW1_PLAIN[w][1] : twice;
+    return qucAsk(rng, { story, listen: 'Listen, and look at the picture.', prompt: 'Which word is for more than one?', heard: true, show: { ...qucJot(`many.${n}.${w}`), size: 130 }, answer: right, key: `qvw1 more ${w}`, explain: `One ${w}, ${n} ${right}. The word ${plain ? 'just adds an s' : how}.`,
+      wrong: [plain ? [w, `The word ${w}`, 'is for just one. How many do you see?'] : [adds, `The word ${adds}`, `only adds an s, but this word ${how}.`], [again, plain ? 'That word' : `The word ${again}`, 'changes two times. Once is enough.']] });
+  },
+  // A word that sounds the same three ways, or nearly: more than one, or something that belongs to one?
+  'qvw1-name-whose': (rng) => {
+    const w = pick(rng, QVW1_OWNERS); const own = rng() < 0.5; const line = pick(rng, QVW1_GAPS[own ? 'own' : 'more']); const [s, a] = [`${w}s`, `${w}'s`]; const last = `print:${w}`;
+    return qucAsk(rng, { story: `Listen. ${line.replace('___', own ? a : s)}`, listen: 'Listen to the whole line.', unvoiced: `For the grown-up: read this aloud with the missing word in it, ${s}. The sound is the same with or without the little mark.`, prompt: 'Which word goes in the line?', show: { kind: 'print', text: line }, answer: `print:${own ? a : s}`, key: `qvw1 whose ${own} ${w}`,
+      explain: own ? `Something belongs to the ${w}, so the word gets an apostrophe and an s.` : `There is more than one ${w}, and nothing belongs to anybody, so it is just an s.`,
+      wrong: [own ? [`print:${s}`, 'That word', `has no apostrophe, so it means more than one ${w}.`] : [`print:${a}`, 'That word', `has an apostrophe, so something would belong to the ${w}.`], [last, 'That word', 'has no s at the end. Listen to the line again.']] });
+  },
+});
+
+// Doing words. Who can start a sentence whose verb has an s (just one), and whose verb has none (more than one), and the ends that go with both.
+export const QVW1_ONE = ['The bus', 'My sister', 'The cow', 'The goose', 'The child', 'Grandma'];
+export const QVW1_LOTS = ['The dogs', 'My sisters', 'The children', 'The geese', 'The mice', 'Ben and Sam'];
+export const QVW1_ENDS = [['waits', 'wait', 'by the gate'], ['stops', 'stop', 'at the corner'], ['goes', 'go', 'up the hill'], ['turns', 'turn', 'around'], ['comes', 'come', 'back'], ['moves', 'move', 'very fast'], ['gets', 'get', 'wet in the rain'], ['leaves', 'leave', 'after lunch']];
+const qvw1HasMany = (w) => QVW1_LOTS.includes(w);
+// What we do, what we did and what we are doing.
+export const QVW1_DAYS = [['climb', 'climbed', 'climbing', 'the hill'], ['bake', 'baked', 'baking', 'the bread'], ['ride', 'rode', 'riding', 'the bus'], ['plant', 'planted', 'planting', 'the seeds'], ['fly', 'flew', 'flying', 'the kite'], ['draw', 'drew', 'drawing', 'a map'], ['feed', 'fed', 'feeding', 'the hens'], ['sing', 'sang', 'singing', 'a song'], ['wash', 'washed', 'washing', 'the car'], ['make', 'made', 'making', 'a mask']];
+const QVW1_TIMES = ['Yesterday', 'Right now', 'Tomorrow'];
+// A verb, what it turns into for yesterday, what a child might say instead (none when the ending ed is right), and the rest of the sentence.
+export const QVW1_PAST = [['eat', 'ate', 'eated', 'an apple'], ['come', 'came', 'comed', 'home'], ['give', 'gave', 'gived', 'the cat a hug'], ['fall', 'fell', 'falled', 'in the leaves'], ['make', 'made', 'maked', 'a hat'], ['take', 'took', 'taked', 'a nap'], ['swim', 'swam', 'swimmed', 'in the pool'], ['fly', 'flew', 'flied', 'my kite'], ['draw', 'drew', 'drawed', 'a cow'], ['write', 'wrote', 'writed', 'my name'], ['hide', 'hid', 'hided', 'in my tent'], ['dig', 'dug', 'digged', 'in the sand'], ['sit', 'sat', 'sitted', 'by you'], ['find', 'found', 'finded', 'a rock'],
+  ['walk', 'walked', null, 'to school'], ['jump', 'jumped', null, 'in the puddles'], ['climb', 'climbed', null, 'the hill'], ['wash', 'washed', null, 'my hands'], ['play', 'played', null, 'with my cat'], ['help', 'helped', null, 'my sister'], ['wait', 'waited', null, 'for the bus']];
+// A sentence with one verb in it, the verb, who or what did it, and a word that tells more.
+export const QVW1_VERBS = [['The hungry pilot ate', 'ate', 'pilot', 'hungry'], ['A tall farmer walked by', 'walked', 'farmer', 'tall'], ['The cold swimmer swam', 'swam', 'swimmer', 'cold'], ['The old tent fell', 'fell', 'tent', 'old'], ['A tiny puppy dug', 'dug', 'puppy', 'tiny'], ['The shy kitten hid', 'hid', 'kitten', 'shy'], ['Then the tired baker sat', 'sat', 'baker', 'tired'], ['The happy girl jumped', 'jumped', 'girl', 'happy'], ['A strong camper climbed', 'climbed', 'camper', 'strong'],
+  ['The sad boy waited', 'waited', 'boy', 'sad'], ['The kind teacher helped', 'helped', 'teacher', 'kind'], ['A small bird flew', 'flew', 'bird', 'small'], ['The quick artist drew', 'drew', 'artist', 'quick'], ['Soon a loud goose came', 'came', 'goose', 'loud'], ['The little twins played', 'played', 'twins', 'little']];
+// A word with two jobs, in sentences where somebody does it and in sentences where it names something.
+export const QVW1_TWO = [['paint', ['We paint the door', 'The girls paint a sign'], ['The paint is wet', 'We need more paint']], ['water', ['I water the beans', 'The boys water the grass'], ['The water is cold', 'We drink some water']], ['brush', ['I brush my hair', 'The twins brush the dog'], ['The brush is on the sink', 'We lost my brush']], ['plant', ['We plant the seeds', 'The farmers plant corn'], ['The plant is tall', 'I see a green plant']], ['park', ['We park the car', 'The drivers park here'], ['The park is open', 'I love that park']], ['drink', ['We drink the milk', 'The horses drink here'], ['My drink is cold', 'She has a warm drink']], ['ride', ['I ride my bike', 'The twins ride the bus'], ['The ride was fun', 'We had a long ride']], ['rock', ['I rock the baby', 'The boats rock and tip'], ['The rock is heavy', 'He sat on a rock']]];
+const QVW1_JOB = ['A noun', 'A verb'];
+Object.assign(GENERATORS, {
+  // The end of a sentence: who fits in front of it, just one or more than one?
+  'qvw1-do-who': (rng) => {
+    const lots = rng() < 0.5; const [s, p, rest] = pick(rng, QVW1_ENDS); const v = lots ? p : s; const answer = pick(rng, lots ? QVW1_LOTS : QVW1_ONE);
+    return qucAsk(rng, { story: `Here is the end. ${qucCap(v)} ${rest}.`, listen: 'Listen to the end.', prompt: 'Which one fits at the start?', heard: true, answer, key: `qvw1 who ${s} ${lots}`, explain: `${answer} ${v} ${rest}. ${lots ? 'That is more than one, so the verb has no s.' : 'That is just one, so the verb gets an s.'}`,
+      wrong: qucSome(rng, lots ? QVW1_ONE : QVW1_LOTS, 2).map((w) => [w, w, qvw1HasMany(w) ? `${/ and /.test(w) ? 'are' : 'means'} more than one, and ${v} goes with just one.` : `is just one, and ${v} goes with more than one.`]) });
+  },
+  // A sentence heard, and the same animal before the job, in the middle of it, and after it.
+  'qvw1-do-when': (rng) => {
+    const w = pick(rng, QUC_WHO); const job = pick(rng, Object.keys(QVW1_JOBS)); const t = pick(rng, Object.keys(QVW1_WHEN)); const said = QVW1_WHEN[t](w, QVW1_JOBS[job]); const why = { next: 'shows it before anything has started.', now: 'shows it happening right now.', done: 'shows it all done.' };
+    return qucAsk(rng, { story: `Listen. ${said}`, listen: 'Listen to the sentence.', prompt: 'Which picture shows when it happens?', answer: `jot:when.${w}.${job}.${t}`, key: `qvw1 when ${job} ${t}`, explain: `${said} ${{ next: 'It has not started yet.', now: 'It is happening right now.', done: 'It is over.' }[t]}`,
+      wrong: Object.keys(QVW1_WHEN).filter((x) => x !== t).map((x) => [`jot:when.${w}.${job}.${x}`, 'That picture', `${why[x]} Listen to the verb again.`]) });
+  },
+  // No word for the day is said: the verb alone tells when.
+  'qvw1-do-day': (rng) => {
+    const [now, past, ing, what] = pick(rng, QVW1_DAYS); const i = randInt(rng, 0, 2); const who = pick(rng, ['We', 'They', 'My sisters']); const said = [`${who} ${past} ${what}.`, `${who} are ${ing} ${what}.`, `${who} will ${now} ${what}.`][i];
+    const why = [['Yesterday', 'is over. Listen again. Does the verb say it is over?'], ['Right now', 'means this very minute. Listen again. Is anybody in the middle of it?'], ['Tomorrow', 'has not come yet. Did you hear the word will?']];
+    return qucAsk(rng, { story: `Listen. ${said}`, listen: 'Listen to the verb.', prompt: 'When does it happen?', heard: true, fixed: QVW1_TIMES, answer: QVW1_TIMES[i], key: `qvw1 day ${now} ${i}`, explain: `${said} ${[`The verb says it is over.`, `The word ${ing} says it is not over yet.`, 'The word will means later.'][i]}`, wrong: [0, 1, 2].filter((x) => x !== i).map((x) => [QVW1_TIMES[x], ...why[x]]) });
+  },
+  // What I do every day, and the same thing yesterday.
+  'qvw1-do-past': (rng) => {
+    const [v, past, not, rest] = pick(rng, rng() < 0.67 ? QVW1_PAST.filter((x) => x[2]) : QVW1_PAST.filter((x) => !x[2])); const third = not ? [not, `The word ${not}`, 'adds the ending, but this verb changes inside.'] : [`will ${v}`, `The words will ${v}`, 'are for later. Yesterday is over.'];
+    return qucAsk(rng, { story: `Every day I ${v} ${rest}. Yesterday I did it, too.`, listen: 'Listen for what I do every day.', prompt: 'Which word tells about yesterday?', heard: true, answer: past, key: `qvw1 past ${v}`, explain: `Every day I ${v} ${rest}. Yesterday I ${past} ${rest}.`, wrong: [third, [v, `The word ${v}`, 'is for every day. Yesterday is over.']] });
+  },
+  // A sentence heard, and three words of it: which one is the verb?
+  'qvw1-do-find': (rng) => {
+    const [s, verb, noun, more] = pick(rng, QVW1_VERBS);
+    return qucAsk(rng, { story: `Listen. ${s}.`, listen: 'Listen to the sentence.', prompt: 'Which word is the verb?', heard: true, answer: verb, key: `qvw1 find ${verb}`, explain: `The word ${verb} tells what happened, so it is the verb.`, wrong: [[noun, `The word ${noun}`, 'is a noun. It names, and does not tell what happened.'], [more, `The word ${more}`, `tells what the ${noun} ${noun === 'twins' ? 'were' : 'was'} like, not what happened.`]] });
+  },
+  // The same word as a noun and as a verb: the sentence tells which.
+  'qvw1-do-two': (rng) => {
+    const [w, does, names] = pick(rng, QVW1_TWO); const verb = rng() < 0.5; const s = pick(rng, verb ? does : names);
+    return qucAsk(rng, { story: `Listen. ${s}.`, listen: 'Listen to the sentence.', prompt: `What is ${w} in this sentence?`, heard: true, fixed: QVW1_JOB, answer: QVW1_JOB[verb ? 1 : 0], key: `qvw1 two ${w}`, explain: verb ? `Here ${w} tells what somebody or something does, so it is a verb.` : `Here ${w} is something you can point to, so it is a noun.`,
+      wrong: [verb ? ['A noun', 'A noun', 'names something. Here this word tells what somebody or something does.'] : ['A verb', 'A verb', 'tells what somebody does. Here this word names something.']] });
+  },
+});
+
+// Words that tell more. A sentence with one adjective in it, the adjective, the noun, and what happened.
+export const QVW1_TELLS = [['The sleepy cat sat', 'sleepy', 'cat', 'sat'], ['We saw a tall horse', 'tall', 'horse', 'saw'], ['The hungry dog barked', 'hungry', 'dog', 'barked'], ['I found a soft sock', 'soft', 'sock', 'found'], ['The brave girl jumped', 'brave', 'girl', 'jumped'], ['They ate the hot soup', 'hot', 'soup', 'ate'], ['The old bus stopped', 'old', 'bus', 'stopped'], ['She drew a funny duck', 'funny', 'duck', 'drew'], ['The boots got muddy', 'muddy', 'boots', 'got'], ['My drum sounds loud', 'loud', 'drum', 'sounds'], ['The baby looks happy', 'happy', 'baby', 'looks'], ['The room stayed quiet', 'quiet', 'room', 'stayed'], ['He lost a new hat', 'new', 'hat', 'lost'], ['The empty box fell', 'empty', 'box', 'fell'], ['The soup tastes salty', 'salty', 'soup', 'tastes']];
+// Two words together: the ones that go after an, and the ones that go after a, though an open sound comes second.
+export const QVW1_AN = ['old hat', 'orange cup', 'open door', 'empty box', 'itchy sock', 'ugly bug', 'icy pond', 'angry bee'];
+export const QVW1_A = ['big egg', 'red apple', 'tiny ant', 'wet umbrella', 'funny octopus', 'gray elephant', 'yellow envelope', 'fresh orange'];
+// Something seen once, and what it, or another one, does next.
+export const QVW1_AGAIN = [['duck', 'sang'], ['dog', 'barked'], ['cat', 'hid'], ['frog', 'hopped'], ['bus', 'stopped'], ['bird', 'flew off'], ['horse', 'ran'], ['bee', 'buzzed'], ['truck', 'beeped'], ['boat', 'tipped']];
+const QVW1_SAME = ['The same one', 'Maybe a new one'];
+// Who has what, and an adjective for each of them.
+export const QVW1_PAIRS = [['dog', 'wet', 'hat', 'big'], ['cat', 'sleepy', 'bed', 'soft'], ['duck', 'loud', 'cup', 'tiny'], ['girl', 'tall', 'drum', 'new'], ['baby', 'happy', 'sock', 'spotted'], ['king', 'kind', 'box', 'empty'], ['bear', 'hungry', 'kite', 'striped'], ['boy', 'brave', 'truck', 'dirty'], ['goat', 'muddy', 'bell', 'shiny'], ['pig', 'funny', 'hat', 'old']];
+const qvw1Row = ['first', 'middle', 'last'];
+Object.assign(GENERATORS, {
+  // Three of one thing: which one word picks out just the one we mean? One word fits it and another one too, and one does not fit it at all.
+  'qvw1-tell-which': (rng) => {
+    const t = pick(rng, QUC_IS); const z = pick(rng, QUC_SIZES); const other = QUC_SIZES.find((x) => x !== z); const [l, m] = qucSome(rng, QUC_LOOKS, 2); const bySize = rng() < 0.5;
+    const me = [z, l]; const rest = bySize ? [[other, l], [other, m]] : [[z, m], [other, m]]; const three = shuffle(rng, [me, ...rest]); const at = three.indexOf(me); const answer = bySize ? z : l; const shared = bySize ? l : z; const off = bySize ? pick(rng, [other, m]) : pick(rng, [m, other]);
+    return qucAsk(rng, { prompt: `Which word picks out only the ${qvw1Row[at]} ${t}?`, heard: true, show: qucJot(three.map(([a, b]) => `is.${t}.${a}.${b}`).join('+')), answer, key: `qvw1 which ${t} ${answer}`, explain: `Only the ${qvw1Row[at]} ${t} is ${answer}, so that word is enough.`, wrong: [[shared, `The word ${shared}`, `fits the ${qvw1Row[at]} one, but it fits another one, too.`], [off, `The word ${off}`, `does not fit the ${qvw1Row[at]} ${t} at all.`]] });
+  },
+  // A sentence heard, and three words of it: which one is the adjective?
+  'qvw1-tell-find': (rng) => {
+    const [s, adj, noun, did] = pick(rng, QVW1_TELLS);
+    return qucAsk(rng, { story: `Listen. ${s}.`, listen: 'Listen to the sentence.', prompt: 'Which word is the adjective?', heard: true, answer: adj, key: `qvw1 tell ${adj}`, explain: `The word ${adj} tells what the ${noun} is like, so it is the adjective.`.replace('boots is', 'boots are'), wrong: [[noun, `The word ${noun}`, 'is a noun. It names, and does not tell what something is like.'], [did, `The word ${did}`, 'is a verb. It does not tell what something is like.']] });
+  },
+  // A or an looks only at the very next word, never at the noun after it.
+  'qvw1-tell-an': (rng) => {
+    const an = rng() < 0.5; const [yes, no] = an ? [QVW1_AN, QVW1_A] : [QVW1_A, QVW1_AN]; const answer = pick(rng, yes);
+    return qucAsk(rng, { prompt: `Which one goes after the word ${an ? 'an' : 'a'}?`, heard: true, answer, key: `qvw1 an ${answer}`, explain: `We say ${qucA(answer)}, because the next word is ${answer.split(' ')[0]}.`, wrong: qucSome(rng, no, 2).map((w) => [w, qucCap(w), `starts with the word ${w.split(' ')[0]}, so we say ${qucA(w)}.`]) });
+  },
+  // The means the one we already know, and a means any one.
+  'qvw1-tell-same': (rng) => {
+    const [n, did] = pick(rng, QVW1_AGAIN); const same = rng() < 0.5; const story = pick(rng, [`I saw a ${n} by the pond. Then ${same ? 'the' : 'a'} ${n} ${did}.`, `There was a ${n} here. After lunch, ${same ? 'the' : 'a'} ${n} ${did}.`]);
+    return qucAsk(rng, { story, listen: 'Listen for the little words.', prompt: `Which ${n} ${did}?`, heard: true, fixed: QVW1_SAME, answer: QVW1_SAME[same ? 0 : 1], key: `qvw1 same ${n}`, explain: same ? `You heard the ${n}, so it is the one we already know.` : `You heard a ${n}, and that can be any ${n} at all.`,
+      wrong: [same ? ['Maybe a new one', 'A new one', 'would need the word a before it. Listen to the second part.'] : ['The same one', 'The same one', 'would need the word the before it. Listen to the second part.']] });
+  },
+  // Three lines about the same two things: which one tells what this one is like?
+  'qvw1-tell-about': (rng) => {
+    const [a, x, b, y] = pick(rng, QVW1_PAIRS); const first = rng() < 0.5; const lineA = `The ${x} ${a} has a ${b}`; const lineB = `The ${a} has ${qucA(`${y} ${b}`)}`; const plain = `The ${a} has a ${b} now`; const [n, answer, other, adj, about] = first ? [a, lineA, lineB, y, b] : [b, lineB, lineA, x, a];
+    return qucAsk(rng, { prompt: `Which line tells what the ${n} is like?`, heard: true, answer, key: `qvw1 about ${n} ${first ? x : y}`, explain: `${answer}. The word ${first ? x : y} is about the ${n}.`, wrong: [[other, 'That line', `has the word ${adj}, and that is about the ${about}.`], [plain, 'That line', 'has no adjective in it, only the word now.']] });
   },
 });
 
@@ -87621,6 +87933,7 @@ export const COURSE_GAMES = {
   'counting-k': ['maze-small'],
   'letters-k': ['pairs-shapes'],
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
+  'writing-1': ['pairs-writing-1'],   // pass QV: one foot and two feet are not a pair
   'writing-k': ['pairs-writing-k'],   // pass QU: one little word makes two pictures different
 };
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up

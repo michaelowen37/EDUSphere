@@ -18811,6 +18811,24 @@ function getCourse(courseId) { return COURSES.find((c) => c.id === courseId) || 
 function courseNeedsTouch(courseId) {
     return MODULES.some((m) => m.courseId === courseId && m.needsTouch === true);
 }
+const BODY_SAFETY_LAW = {
+    code: 'Texas Education Code 28.004(q-6)',
+    letter: 'Texas Education Agency, "Updated Guidance on Parental Opt-in Requirement", tea.texas.gov/taa-letters/updated-guidance-parental-opt-requirement',
+    checked: '2026-12-25',
+    one: "This lesson teaches body safety. Texas public schools may need a parent's written consent first, so ask your district before you assign it.",
+    many: "These lessons teach body safety. Texas public schools may need a parent's written consent first, so ask your district before you assign them.",
+};
+function bodySafetyNote(courseId, modules = MODULES) {
+    const titles = modules.filter((m) => m.courseId === courseId && m.bodySafety === true).map((m) => titleCase(m.title));
+    if (!titles.length)
+        return null;
+    const many = titles.length > 1;
+    return {
+        lessons: `${many ? 'Lessons' : 'Lesson'}: ${titles.join('; ')}.`,
+        words: many ? BODY_SAFETY_LAW.many : BODY_SAFETY_LAW.one,
+        onAdd: `${titleCase(getCourse(courseId).title)} is assigned when you add this student.`,
+    };
+}
 function isPreReader(courseId) {
     const c = getCourse(courseId);
     return !!(c && c.readAloud);
@@ -21569,7 +21587,7 @@ function coursesToUnlock(events) {
         const c = getCourse(id);
         if (!c || !c.modules.every((m) => done.includes(m.id)))
             continue;
-        const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id)).sort(byGradeOrder);
+        const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent).sort(byGradeOrder);
         if (later.length && !out.includes(later[0].id))
             out.push(later[0].id);
     }
@@ -22870,13 +22888,13 @@ function STORIESK_MODULES() {
                     { say: 'In the middle is a drawing. The author could tell you that a duck is round, with a flat bill, but a drawing shows you how it looks right away.', show: { kind: 'page', show: 'duck.drawing' } },
                     { say: 'And this is a label. A label names one part, and it has a line. Put your finger on this one, and follow its line down to the duck\'s feet.', show: { kind: 'page', show: 'duck.feet' } },
                     { say: 'Now the ring is around the other label. Which part does that label name? Follow its line, and it goes to the bill! You read a word, and you did it with a line.', show: { kind: 'page', show: 'duck.bill' } },
-                    { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw+monkey.hand' } },
+                    { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw' } },
                     { say: 'A page about tomato plants can have labels for the fruit and the roots. This sunflower has one for its flower and one for a leaf.', show: { kind: 'page', show: 'tomato+sunflower' } },
                     { say: 'Say the author wants to tell you the name of one part of an elephant. Which part of the page does that? The label!', show: { kind: 'page', show: 'elephant.label' } },
                     { say: 'Listen to this page. An elephant picks up a branch with its trunk. A crab holds its food with two claws, and a frog catches a bug with its sticky tongue.', show: { kind: 'bio', show: 'ring.elephant.trunk+ring.crab.claw+ring.frog.tongue' } },
                     { say: 'What is this page mostly about? It is not elephants, because the elephant is in only one sentence. All three sentences tell how animals grab, so that is what it is about.', show: { kind: 'bio', show: 'one.elephant' } },
                     { say: 'Here is another page. A rabbit hops on its strong back legs. It has long ears that stand up, and it eats grass. This one is mostly about rabbits, since every sentence tells about a rabbit.', show: { kind: 'bio', show: 'one.rabbit' } },
-                    { say: 'Some pages are about one animal, like owls, ducks, frogs, crabs, bears, hens or sheep. Others tell how animals move, how animals hear, or what animals eat.', show: { kind: 'page', show: 'owl+frog+crab' } },
+                    { say: 'Some pages are about one animal, like owls, ducks, frogs, crabs, bears, hens or sheep. Others tell how animals move, how animals hear, or what animals eat.', show: { kind: 'page', show: 'owl+frog' } },
                     { say: 'You could find a page about where animals are safe, how farm animals help us, or what plant parts do. That last one could start with a root, because a root drinks up water.', show: { kind: 'page', show: 'title.plant' } },
                     { say: 'A page has one big idea and some small parts. Animals move in many ways. A fish swims with its tail, and a crab walks sideways on its legs. Which one tells about the whole page? Animals move in many ways! Which one is just a small part? The one about the fish, and so is the one about the crab.', show: { kind: 'bio', show: 'ring.fish.tail+ring.crab.legs' } },
                     { say: 'This title says, How Animals Hear. A frog hears with a flat circle behind its eye, and a frog jumps far, too. Which one belongs on this page? The one about hearing, because the title asks for that.', show: { kind: 'page', show: 'title.hear' } },
@@ -22943,7 +22961,7 @@ function STORIESK_MODULES() {
                 pictures: [{ serial: 'P435', alt: 'A boy with a wide smile, brown skin and short black twists in an orange shirt and a girl with straight light brown hair in a purple shirt sitting side by side on a couch, a paper book open on his lap and a tablet showing a frog on hers', step: 0 }],
                 script: [
                     { say: 'Some books are made of paper. Some books are on a tablet, and those can talk, move and make sounds. Let\'s see what each kind can do.', show: { kind: 'page', show: 'kind.paper+kind.tablet' } },
-                    { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the play mark, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
+                    { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the little speaker, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
                     { say: 'Look at the picture. The words say, This dog is five years old. The sound goes, Woof, woof! Each part tells you something different.', show: { kind: 'icon', name: 'dog~drenched' } },
                     { say: 'Which part told you that the dog is wet? The picture! The words did not say it. And which part told you that the dog is barking? The sound.', show: { kind: 'icon', name: 'dog~drenched' } },
                     { say: 'Which part told you that the dog is five? The words, because nobody can see how old a dog is.', show: { kind: 'icon', name: 'dog~drenched' } },
@@ -23236,7 +23254,7 @@ function WRITINGK_MODULES() {
                     { say: 'Toes, keys, socks, eyes, bees, trees, cats and cups all have an s that means more than one. Which word means more than one? Socks does, because one is a sock and two are socks.', show: { kind: 'jot', show: 'one.sock+pair.sock' } },
                     { say: 'Say box, and then say boxes. Which word gets a whole new beat? Box does, and so do bus, dish, dress, rose, glass, brush, fox, peach and nose.', show: { kind: 'jot', show: 'one.box+pair.box' } },
                     { say: 'Now clap cup, and then clap cups. Which word gets no new beat? Cup gets none, and neither do key, hat, sock, bed, book, tree, dog and spoon.', show: { kind: 'jot', show: 'one.cup+pair.cup' } },
-                    { say: 'Your turn, with a grown-up. You say who, like the baby, or the big red bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
+                    { say: 'Your turn, with a grown-up. You say who, like the baby, or the big yellow bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
                 ],
             },
             sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i in part (complete sentences; this lesson teaches them with sentences heard and with pictures, and leaves out editing the child\'s own draft), K.10D.ii in part (verbs; this lesson teaches them as what somebody does, and leaves out editing the child\'s own draft) and K.10D.iii in part (singular and plural nouns; this lesson teaches them by ear, and leaves out editing the child\'s own draft), and Common Core L.K.1.B in part (use frequently occurring nouns and verbs; this lesson has the child choose them, and leaves out hearing the child use them), L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/; this lesson has the child pick them by ear, and leaves out hearing the child say them) and L.K.1.F in part (produce and expand complete sentences in shared language activities; this lesson has the child finish and build sentences by tapping, and leaves out hearing the child make one).'],
@@ -23447,7 +23465,7 @@ function WRITINGK_MODULES() {
                     { say: 'A friend asks, how do I make a leaf print? Which page should you write? Write steps! Put a leaf on the table, lay paper over it, rub with a crayon, and hang up your print.', show: { kind: 'howto', show: 'leaf.1+leaf.2+leaf.3+leaf.4' } },
                     { say: 'Another friend asks, what are leaves like? This time, tell all about them. A leaf is flat and thin, and it catches the light.', show: { kind: 'howto', show: 'leaf.1' } },
                     { say: 'Your page is called How to Make a Bird Bath. What could you write on it? Turn a pot upside down, set a dish on top, and pour in some water. Then sit still and wait for a bird! A bird has feathers is true, but it does not tell what to do.', show: { kind: 'howto', show: 'bird.1+bird.2+bird.3+bird.4' } },
-                    { say: 'One more page. A dog asked for a taller hat, and now every dog in town wants one. What did the author write? That is a story, because somebody made it up.', show: { kind: 'howto', show: 'page.story' } },
+                    { say: 'One more page. A little dragon could not sleep, so the moon sang him a song. What did the author write? That is a story, because somebody made it up.', show: { kind: 'howto', show: 'page.story' } },
                     { say: 'Your turn, with a grown-up. Teach your grown-up to put on a coat, one step at a time. They do only what you say! If the coat ends up on their head, fix your steps and try again.', show: { kind: 'icon', name: 'coat' } },
                 ],
             },
@@ -38894,6 +38912,7 @@ function HEALTHK_MODULES() {
         },
         {
             id: 'my-space-and-my-no',
+            bodySafety: true,
             order: 10,
             title: 'My space and my no',
             tagline: 'The space around your body, a strong no, and how to tell who is a trusted adult',
@@ -41364,6 +41383,7 @@ function SEXHEALTH9_MODULES() {
     return [
         {
             id: 'healthy-relationships-9',
+            bodySafety: true,
             order: 1,
             title: 'Healthy relationships and boundaries',
             tagline: 'What healthy relationships share, boundaries and consent, and saying no assertively',
@@ -41381,6 +41401,7 @@ function SEXHEALTH9_MODULES() {
         },
         {
             id: 'safety-and-abuse-9',
+            bodySafety: true,
             order: 2,
             title: 'Safety, abuse and trafficking',
             tagline: 'Preventing abuse, how sex trafficking works, and how alcohol and drugs affect boundaries',
@@ -41470,6 +41491,7 @@ function SEXHEALTH6_MODULES() {
         },
         {
             id: 'healthy-relationships-6',
+            bodySafety: true,
             order: 3,
             title: 'Healthy relationships',
             tagline: 'Friendship, crushes and dating, what makes a relationship healthy, and the warning signs of one that is not',
@@ -41487,6 +41509,7 @@ function SEXHEALTH6_MODULES() {
         },
         {
             id: 'safety-and-choices-6',
+            bodySafety: true,
             order: 4,
             title: 'Safety, boundaries and choices',
             tagline: 'Recognizing abuse and exploitation, reporting it, the laws that protect you, and why waiting is the healthiest choice',
@@ -41542,6 +41565,7 @@ function HEALTH9_MODULES() {
         },
         {
             id: 'first-aid-and-safety-9',
+            bodySafety: true,
             order: 3,
             title: 'Emergencies, CPR and staying safe',
             tagline: 'Hands-only CPR and an AED, choking rescue, and safety in person and online',
@@ -76317,7 +76341,7 @@ Object.assign(GENERATORS, {
         const away = QUB_FACTS.filter((g) => g.idea && g.idea !== idea && g.who !== f.who);
         const two = [same.length ? pick(rng, same) : pick(rng, away)];
         two.push(pick(rng, away.filter((g) => g !== two[0] && g.who !== two[0].who && g.idea !== two[0].idea)));
-        return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
+        return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, listen: 'Listen to the title.', prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
             explain: `That one tells ${QUB_IDEAS[idea].tells}, just as the title says.` });
     },
     'qub-big': (rng) => {
@@ -76352,7 +76376,7 @@ Object.assign(GENERATORS, {
         const { labels, bare } = QUB_PAGE[t];
         const at = randInt(rng, 0, 1);
         const [right, other] = [labels[at], labels[1 - at]];
-        return qubAsk(rng, { story: 'Look for the label with a ring around it. Follow its line.', prompt: 'Which part does that label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
+        return qubAsk(rng, { story: 'Find the ring. Follow its line.', prompt: 'Which part does the label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
             explain: `The line goes from the label to the ${right}.` });
     },
     'qub-page-job': (rng) => {
@@ -123268,7 +123292,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-25 06:54 PM CST';
+const BUILD_STAMP = '2026-12-25 07:34 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -136357,8 +136381,8 @@ const quaLock = (sw, x, y, k = 1) => react_1.default.createElement("g", { transf
     react_1.default.createElement("path", { d: "M15 23 V30", stroke: OH1_INK, strokeWidth: "4", strokeLinecap: "round" }));
 const quaShell = (sw, open) => react_1.default.createElement("g", null,
     open ? react_1.default.createElement("path", { d: "M18 58 Q16 26 50 20 Q84 26 82 58 Q50 70 18 58 Z", fill: "#E7A9A0", ...quaSt(sw) }) : null,
-    react_1.default.createElement("path", { d: open ? 'M18 66 Q50 54 82 66 Q76 88 50 90 Q24 88 18 66 Z' : 'M14 62 Q18 34 50 32 Q82 34 86 62 Q80 88 50 90 Q20 88 14 62 Z', fill: "#D98C82", ...quaSt(sw) }),
-    open ? react_1.default.createElement("circle", { cx: "50", cy: "62", r: "7", fill: "#FFFFFF", ...quaSt(sw) }) : react_1.default.createElement("path", { d: "M14 62 H86 M50 33 V60 M32 37 L38 60 M68 37 L62 60 M50 64 V89 M34 64 L38 86 M66 64 L62 86", fill: "none", ...quaSt(sw) }));
+    react_1.default.createElement("path", { d: open ? 'M18 66 Q50 54 82 66 Q76 88 50 90 Q24 88 18 66 Z' : 'M40 88 L38 80 Q12 66 10 46 Q14 36 22 36 Q26 24 37 25 Q50 14 63 25 Q74 24 78 36 Q86 36 90 46 Q88 66 62 80 L60 88 Z', fill: "#D98C82", ...quaSt(sw) }),
+    open ? react_1.default.createElement("circle", { cx: "50", cy: "62", r: "7", fill: "#FFFFFF", ...quaSt(sw) }) : react_1.default.createElement("path", { d: "M50 78 V21 M45 78 L37 26 M55 78 L63 26 M41 78 L22 37 M59 78 L78 37 M38 80 H62", fill: "none", ...quaSt(sw) }));
 const quaFence = (sw, gap) => react_1.default.createElement("g", null,
     [2, 21, 40, 59, 78].map((x) => react_1.default.createElement("path", { key: x, d: `M${x} ${gap && x > 30 && x < 70 ? 72 : 92} V26 L${x + 8.5} 14 L${x + 17} 26 V${gap && x > 30 && x < 70 ? 72 : 92} Z`, fill: QUAUI.wood, ...quaSt(sw) })),
     react_1.default.createElement("path", { d: "M0 38 H100", stroke: OH1_INK, strokeWidth: 6 + 2 * sw }),
@@ -136368,19 +136392,23 @@ const quaBigLeaf = (sw, bite) => react_1.default.createElement("g", null,
     react_1.default.createElement("path", { d: "M4 50 Q28 8 74 12 Q98 16 97 28 Q90 76 48 80 Q18 80 4 50 Z", fill: "#5FA850", ...quaSt(sw) }),
     react_1.default.createElement("path", { d: "M4 50 Q46 46 92 24 M30 47 L34 26 M52 41 L56 20 M34 47 L44 70 M58 39 L72 60", fill: "none", stroke: "#2F6A35", strokeWidth: "2.6", strokeLinecap: "round" }),
     bite ? react_1.default.createElement("g", null,
-        react_1.default.createElement("circle", { cx: "58", cy: "44", r: "22", fill: QUAUI.dusk, ...quaSt(sw) }),
-        react_1.default.createElement("circle", { cx: "58", cy: "44", r: "13", fill: "#FBEFC2", ...quaSt(sw * 0.8) })) : null);
+        react_1.default.createElement("path", { d: "M37 42 Q33 28 47 27 Q54 17 65 24 Q80 22 80 38 Q88 50 76 57 Q68 68 56 62 Q40 63 37 42 Z", fill: QUAUI.dusk, ...quaSt(sw) }),
+        react_1.default.createElement("path", { d: "M62 29 A14 14 0 1 0 71 52 A12 12 0 0 1 62 29 Z", fill: "#FBEFC2", ...quaSt(sw * 0.6) }),
+        react_1.default.createElement("circle", { cx: "72", cy: "35", r: "1.9", fill: "#FBEFC2" })) : null);
 const quaSnowCow = (sw, on, k = 1) => { const head = react_1.default.createElement("g", null,
     react_1.default.createElement("circle", { cx: "0", cy: "0", r: k * 15, fill: "#FFFFFF", ...quaSt(sw) }),
     react_1.default.createElement("path", { d: `M${-13 * k} ${-9 * k} L${-22 * k} ${-14 * k} L${-16 * k} ${-2 * k} Z M${13 * k} ${-9 * k} L${22 * k} ${-14 * k} L${16 * k} ${-2 * k} Z`, fill: "#FFFFFF", ...quaSt(sw) }),
     react_1.default.createElement("ellipse", { cx: "0", cy: 6 * k, rx: 9 * k, ry: 6 * k, fill: "#F0B6B0", ...quaSt(sw * 0.8) }),
     react_1.default.createElement("circle", { cx: -5 * k, cy: -4 * k, r: "2.2", fill: OH1_INK }),
-    react_1.default.createElement("circle", { cx: 5 * k, cy: -4 * k, r: "2.2", fill: OH1_INK })); return react_1.default.createElement("g", null,
+    react_1.default.createElement("circle", { cx: 5 * k, cy: -4 * k, r: "2.2", fill: OH1_INK })); const cow = react_1.default.createElement("g", null,
     react_1.default.createElement("path", { d: "M34 92 V74 M74 92 V74", stroke: OH1_INK, strokeWidth: 12 + 2 * sw }),
     react_1.default.createElement("path", { d: "M34 90 V74 M74 90 V74", stroke: "#FFFFFF", strokeWidth: "12" }),
     react_1.default.createElement("ellipse", { cx: "54", cy: "64", rx: "31", ry: "20", fill: "#FFFFFF", ...quaSt(sw) }),
-    react_1.default.createElement("path", { d: "M46 52 Q56 48 62 56 Q58 66 48 62 Z M70 66 Q78 62 80 70 Q74 76 70 72 Z", fill: "#4F5A60" }),
-    on ? react_1.default.createElement("g", { transform: "translate(24 42)" }, head) : react_1.default.createElement("g", { transform: "translate(28 72) rotate(-40)" }, head)); };
+    react_1.default.createElement("path", { d: "M46 52 Q56 48 62 56 Q58 66 48 62 Z M70 66 Q78 62 80 70 Q74 76 70 72 Z", fill: "#4F5A60" })); return on ? react_1.default.createElement("g", null,
+    cow,
+    react_1.default.createElement("g", { transform: "translate(24 42)" }, head)) : react_1.default.createElement("g", null,
+    react_1.default.createElement("g", { transform: "translate(30 10) scale(0.8)" }, cow),
+    react_1.default.createElement("g", { transform: "translate(24 68) rotate(-62)" }, head)); };
 const quaPot = (sw, x, y, hot, k = 1) => react_1.default.createElement("g", { transform: `translate(${x} ${y}) scale(${k})` },
     react_1.default.createElement("path", { d: "M2 14 H-8 M58 14 H68", stroke: OH1_INK, strokeWidth: "7", strokeLinecap: "round" }),
     react_1.default.createElement("path", { d: "M2 6 H58 V34 Q58 46 46 46 H14 Q2 46 2 34 Z", fill: "#C9483A", ...quaSt(sw / k) }),
@@ -136408,10 +136436,9 @@ const QUA_ART = {
         [[44, 72, -8], [66, 74, 16], [55, 54, 34], [80, 60, -30], [80, 80, 4]].map(([x, y, r]) => react_1.default.createElement("rect", { key: x + y, x: x - 9, y: y - 7, width: "19", height: "14", rx: "1.6", transform: `rotate(${r} ${x} ${y})`, fill: "#E3B66C", ...quaSt(sw) })),
         quaPet('pig', -4, 46, 0.5)),
     'pig.try': (sw) => react_1.default.createElement("g", null,
-        [40, 50, 60, 70, 80].map((x, i) => react_1.default.createElement("path", { key: x, d: `M${x} 92 L${x + (i % 2 ? 6 : 2)} 40`, stroke: OH1_INK, strokeWidth: 5 + 2 * sw, strokeLinecap: "round" })),
-        [40, 50, 60, 70, 80].map((x, i) => react_1.default.createElement("path", { key: x, d: `M${x} 92 L${x + (i % 2 ? 6 : 2)} 40`, stroke: "#A06A34", strokeWidth: "5", strokeLinecap: "round" })),
-        react_1.default.createElement("path", { d: "M36 56 L90 50 M36 76 L92 74", stroke: OH1_INK, strokeWidth: 5 + 2 * sw, strokeLinecap: "round" }),
-        react_1.default.createElement("path", { d: "M36 56 L90 50 M36 76 L92 74", stroke: "#C48A4C", strokeWidth: "5", strokeLinecap: "round" }),
+        ['M36 88 L94 84', 'M60 88 L68 44', 'M42 72 L92 66', 'M42 92 L86 56', 'M52 60 L92 92'].map((d) => react_1.default.createElement("g", { key: d, strokeLinecap: "round" },
+            react_1.default.createElement("path", { d: d, stroke: OH1_INK, strokeWidth: 5 + 2 * sw }),
+            react_1.default.createElement("path", { d: d, stroke: /^M(?:36|42 72)/.test(d) ? '#C48A4C' : '#A06A34', strokeWidth: "5" }))),
         quaPet('pig', -6, 46, 0.5)),
     'pig.fix': (sw) => react_1.default.createElement("g", null,
         [0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => { const x = 40 + c * 17 - (r % 2 ? 8 : 0); const a = Math.max(38, x); const b = Math.min(97, x + 17); return b > a ? react_1.default.createElement("rect", { key: `${r}${c}`, x: a, y: 40 + r * 13, width: b - a, height: "13", fill: "#C2583C", ...quaSt(sw) }) : null; })),
@@ -136557,7 +136584,9 @@ const QUA_ART = {
         react_1.default.createElement("path", { d: "M30 94 Q32 66 52 62 Q76 62 80 94 Z", fill: "#8E979C", ...quaSt(sw) }),
         quaPet('caterpillar', 32, 28, 0.44),
         react_1.default.createElement("path", { d: "M4 6 H96 Q88 30 50 28 Q12 28 4 6 Z", fill: "#5FA850", ...quaSt(sw) })),
-    'caterpillar.fix': (sw) => quaBigLeaf(sw, true),
+    'caterpillar.fix': (sw) => react_1.default.createElement("g", null,
+        quaBigLeaf(sw, true),
+        quaPet('caterpillar', 4, 62, 0.4)),
     'bear.trouble': (sw) => react_1.default.createElement("g", null,
         [[20, 78, 17], [52, 82, 15], [82, 78, 15], [36, 60, 13], [66, 60, 15]].map(([x, y, r]) => react_1.default.createElement("path", { key: x, d: `M${x - r} ${y + r * 0.6} Q${x - r} ${y - r * 0.6} ${x - r * 0.2} ${y - r * 0.8} Q${x + r} ${y - r * 0.6} ${x + r} ${y + r * 0.6} Z`, fill: "#9AA3A8", ...quaSt(sw) })),
         quaPet('bear', 26, 0, 0.44)),
@@ -136615,7 +136644,7 @@ const QUA_ART = {
         react_1.default.createElement("rect", { x: "32", y: "54", width: "18", height: "18", fill: "#FFE27A", ...quaSt(sw) }),
         react_1.default.createElement("path", { d: "M41 54 V72 M32 63 H50", stroke: OH1_INK, strokeWidth: sw }),
         react_1.default.createElement("rect", { x: "58", y: "58", width: "13", height: "28", fill: "#5E3D1C", ...quaSt(sw) })),
-    'calf.trouble': (sw) => quaSnowCow(sw, false, 1.5),
+    'calf.trouble': (sw) => quaSnowCow(sw, false, 1.15),
     'calf.try': (sw) => react_1.default.createElement("g", null,
         react_1.default.createElement("circle", { cx: "50", cy: "50", r: "33", fill: "#FFFFFF", ...quaSt(sw) }),
         react_1.default.createElement("path", { d: "M18 42 Q50 62 82 42 L83 54 Q50 74 17 54 Z", fill: "#8B5A2B", ...quaSt(sw) }),
@@ -137278,8 +137307,10 @@ const QUE_ART = {
         react_1.default.createElement("rect", { y: "44", width: "100", height: "56", fill: "#D8B98A" }),
         react_1.default.createElement("path", { d: "M0 44 H100", ...queSt(sw) }),
         react_1.default.createElement("path", { d: "M26 74 Q28 58 50 62 Q72 54 88 66 Q102 80 82 90 Q58 98 38 90 Q22 88 26 74 Z", fill: "#FFFFFF", ...queSt(sw) }),
-        react_1.default.createElement("g", { transform: "translate(34 54) rotate(82)" },
-            react_1.default.createElement("path", { d: "M-16 -22 H16 L11 24 H-11 Z", fill: "#DCECF3", ...queSt(sw) }))),
+        react_1.default.createElement("g", { transform: "translate(36 56) rotate(82)" },
+            react_1.default.createElement("path", { d: "M-16 -22 H16 L11 24 H-11 Z", fill: "#DCECF3", ...queSt(sw) }),
+            react_1.default.createElement("path", { d: "M2 -22 H16 L13 0 Z", fill: "#FFFFFF", ...queSt(sw * 0.7) }),
+            react_1.default.createElement("ellipse", { cx: "0", cy: "-22", rx: "16", ry: "5", fill: "#BFD9E5", ...queSt(sw) }))),
     'milk.3': (sw) => react_1.default.createElement("g", null,
         react_1.default.createElement("rect", { y: "70", width: "100", height: "30", fill: "#D8B98A" }),
         react_1.default.createElement("path", { d: "M0 70 H100", ...queSt(sw) }),
@@ -137312,7 +137343,8 @@ const QUE_ART = {
     'gate.3': (sw) => react_1.default.createElement("g", null,
         queGrass(sw),
         queI('puppy', 4, 4, 0.88),
-        queLine('M46 54 L92 46 M80 48 L88 38', QUEUI.wood, 4.4, sw)),
+        queLine('M22 55 L92 45 M78 47 L87 36', '#6E4526', 5, sw),
+        react_1.default.createElement("path", { d: "M87 36 Q86 26 95 25 Q97 33 87 36 Z", fill: "#5FA850", ...queSt(sw * 0.8) })),
 };
 function queHay(sw) { return react_1.default.createElement("g", null,
     react_1.default.createElement("path", { d: "M4 92 Q10 66 30 70 Q50 64 70 70 Q90 66 96 92 Z", fill: QUEUI.hay, ...queSt(sw) }),
@@ -146517,8 +146549,9 @@ const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choi
     return null; return `repeat(${n === 4 ? 2 : n}, minmax(0, 1fr))`; };
 const ROW_PICTURE = /^(?:serve|hearth|page|jot|howto|atlas|money|stall|mind|tale|verse|studio|world|nature|bio|guard|clean|well|coder|desk|farm|lay|sorted|skylab|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;
 const LONG_ICON = (q) => q.visual.kind === 'icon' && q.choices.length >= 3 && q.choices.every((c) => String(c).length > 32);
-const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4) || LONG_ICON(q);
-const UNDER_WORDS = { guard: 0.58, desk: 0.62, mind: 0.7, tale: 0.52 };
+const HEARD_ICON = (q) => q.visual.kind === 'icon' && !!q.heardChoices && /^The words say/.test(String(q.story));
+const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.visual.kind === 'shape' && !!q.visual.dot) || (q.visual.kind === 'pair' && !q.visual.stack && q.choices.length === 4) || LONG_ICON(q) || HEARD_ICON(q);
+const UNDER_WORDS = { guard: 0.58, desk: 0.62, mind: 0.7, tale: 0.52, page: 0.56 };
 const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : LONG_ICON(q) ? 0.5 : q.choices.length >= 3 && UNDER_WORDS[q.visual.kind] ? (/^kb/.test(String(q.visual.show)) ? 0.66 : UNDER_WORDS[q.visual.kind]) : q.visual.kind === 'world' && /^uses\.[a-z]+\.[a-z]+$/.test(String(q.visual.show)) ? 0.74 : SHORT_PICTURES) : null);
 const LETTER_TILE = 56;
 const loneLetterAmongPictures = (choices) => Array.isArray(choices) && choices.every((c) => ONE_PICTURE_CHOICE.test(String(c)) || /^[A-Za-z]$/.test(String(c))) && choices.some((c) => ONE_PICTURE_CHOICE.test(String(c))) && choices.some((c) => /^[A-Za-z]$/.test(String(c)));
@@ -158265,6 +158298,16 @@ function ColoringPad({ picture, name, secondsLeft, total, saved, onArt, onClose 
 }
 const PAGE_OPENED = typeof performance !== 'undefined' ? performance.now() : Date.now();
 const inBeat = (seconds) => ({ animationDelay: `-${((((typeof performance !== 'undefined' ? performance.now() : Date.now()) - PAGE_OPENED) / 1000) % seconds).toFixed(2)}s` });
+function BodySafetyNote({ courseId, adding = false }) {
+    const note = bodySafetyNote(courseId);
+    if (!note)
+        return null;
+    return react_1.default.createElement("p", { role: "note", "data-body-safety": courseId, style: { margin: adding ? '0 0 12px' : '4px 0 0', fontSize: 13, lineHeight: 1.45, color: C.clayInk, fontWeight: 600 } },
+        adding ? `${note.onAdd} ` : '',
+        note.lessons,
+        " ",
+        note.words);
+}
 function narrowCourseRows() { return typeof window !== 'undefined' && (window.innerWidth < 600 || (window.innerHeight < 500 && window.innerWidth <= 1000)); }
 function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }) {
     const boxId = (0, react_1.useId)();
@@ -158288,7 +158331,8 @@ function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }
                         touchButton),
                     react_1.default.createElement("p", { "data-course-grade": "", style: { margin: '2px 0 0', fontSize: 14, color: C.muted } }, gradeText),
                     react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', marginTop: 2 } }, link),
-                    touchNote),
+                    touchNote,
+                    react_1.default.createElement(BodySafetyNote, { courseId: course.id })),
                 react_1.default.createElement("span", { "aria-hidden": "true", style: { width: 24, flexShrink: 0 } })),
             react_1.default.createElement("div", { "aria-hidden": "true", style: { height: 1, background: C.line, opacity: 0.55, marginTop: 8 } })));
     }
@@ -158298,7 +158342,8 @@ function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }
             react_1.default.createElement("div", { style: { flex: 1, minWidth: 0 } },
                 react_1.default.createElement("label", { htmlFor: boxId, style: { cursor: 'pointer' } }, courseLabel(course)),
                 touchButton,
-                touchNote),
+                touchNote,
+                react_1.default.createElement(BodySafetyNote, { courseId: course.id })),
             link),
         react_1.default.createElement("div", { "aria-hidden": "true", style: { height: 1, background: C.line, opacity: 0.55, marginTop: 8, marginLeft: 30 } })));
 }
@@ -163171,6 +163216,7 @@ function EduSphereScreens() {
                                     const on = newStartGrade === g;
                                     return react_1.default.createElement("button", { key: g, type: "button", "aria-pressed": on, onClick: () => setNewStartGrade(on ? '' : g), style: { fontFamily: FONT, fontSize: 14, fontWeight: 600, padding: '8px 12px', borderRadius: 10, cursor: 'pointer', background: on ? C.greenSoft : C.surface, border: `2px solid ${on ? C.green : C.line}`, color: C.ink } }, gradeLabel(g));
                                 }))))),
+                        recommendedCourseIds([makeCoursesEnabledEvent([], new Date().toISOString())], newLevel, newStartGrade || null).map((id) => react_1.default.createElement(BodySafetyNote, { key: id, courseId: id, adding: true })),
                         levelFor(newLevel) && levelFor(newLevel).picture && (react_1.default.createElement(react_1.default.Fragment, null,
                             react_1.default.createElement("p", { style: { margin: '0 0 6px', fontSize: 14, color: C.muted } }, "Choose a sign-in picture."),
                             react_1.default.createElement("div", { style: { display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10, justifyContent: 'center' } }, PICTURES.map((pic) => (react_1.default.createElement("button", { key: pic, type: "button", onClick: () => setNewPicture(pic), "aria-label": pic, "aria-pressed": newPicture === pic, style: { padding: 3, borderRadius: 12, cursor: 'pointer', background: C.surface, border: `2px solid ${newPicture === pic ? C.green : C.line}` } },

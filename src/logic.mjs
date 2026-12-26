@@ -6320,13 +6320,13 @@ function STORIESK_MODULES() { return [
         { say: 'In the middle is a drawing. The author could tell you that a duck is round, with a flat bill, but a drawing shows you how it looks right away.', show: { kind: 'page', show: 'duck.drawing' } },
         { say: 'And this is a label. A label names one part, and it has a line. Put your finger on this one, and follow its line down to the duck\'s feet.', show: { kind: 'page', show: 'duck.feet' } },
         { say: 'Now the ring is around the other label. Which part does that label name? Follow its line, and it goes to the bill! You read a word, and you did it with a line.', show: { kind: 'page', show: 'duck.bill' } },
-        { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw+monkey.hand' } },
+        { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw' } },
         { say: 'A page about tomato plants can have labels for the fruit and the roots. This sunflower has one for its flower and one for a leaf.', show: { kind: 'page', show: 'tomato+sunflower' } },
         { say: 'Say the author wants to tell you the name of one part of an elephant. Which part of the page does that? The label!', show: { kind: 'page', show: 'elephant.label' } },
         { say: 'Listen to this page. An elephant picks up a branch with its trunk. A crab holds its food with two claws, and a frog catches a bug with its sticky tongue.', show: { kind: 'bio', show: 'ring.elephant.trunk+ring.crab.claw+ring.frog.tongue' } },
         { say: 'What is this page mostly about? It is not elephants, because the elephant is in only one sentence. All three sentences tell how animals grab, so that is what it is about.', show: { kind: 'bio', show: 'one.elephant' } },
         { say: 'Here is another page. A rabbit hops on its strong back legs. It has long ears that stand up, and it eats grass. This one is mostly about rabbits, since every sentence tells about a rabbit.', show: { kind: 'bio', show: 'one.rabbit' } },
-        { say: 'Some pages are about one animal, like owls, ducks, frogs, crabs, bears, hens or sheep. Others tell how animals move, how animals hear, or what animals eat.', show: { kind: 'page', show: 'owl+frog+crab' } },
+        { say: 'Some pages are about one animal, like owls, ducks, frogs, crabs, bears, hens or sheep. Others tell how animals move, how animals hear, or what animals eat.', show: { kind: 'page', show: 'owl+frog' } },
         { say: 'You could find a page about where animals are safe, how farm animals help us, or what plant parts do. That last one could start with a root, because a root drinks up water.', show: { kind: 'page', show: 'title.plant' } },
         { say: 'A page has one big idea and some small parts. Animals move in many ways. A fish swims with its tail, and a crab walks sideways on its legs. Which one tells about the whole page? Animals move in many ways! Which one is just a small part? The one about the fish, and so is the one about the crab.', show: { kind: 'bio', show: 'ring.fish.tail+ring.crab.legs' } },
         { say: 'This title says, How Animals Hear. A frog hears with a flat circle behind its eye, and a frog jumps far, too. Which one belongs on this page? The one about hearing, because the title asks for that.', show: { kind: 'page', show: 'title.hear' } },
@@ -6399,7 +6399,7 @@ function STORIESK_MODULES() { return [
       pictures: [{ serial: 'P435', alt: 'A boy with a wide smile, brown skin and short black twists in an orange shirt and a girl with straight light brown hair in a purple shirt sitting side by side on a couch, a paper book open on his lap and a tablet showing a frog on hers', step: 0 }],
       script: [
         { say: 'Some books are made of paper. Some books are on a tablet, and those can talk, move and make sounds. Let\'s see what each kind can do.', show: { kind: 'page', show: 'kind.paper+kind.tablet' } },
-        { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the play mark, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
+        { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the little speaker, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
         { say: 'Look at the picture. The words say, This dog is five years old. The sound goes, Woof, woof! Each part tells you something different.', show: { kind: 'icon', name: 'dog~drenched' } },
         { say: 'Which part told you that the dog is wet? The picture! The words did not say it. And which part told you that the dog is barking? The sound.', show: { kind: 'icon', name: 'dog~drenched' } },
         { say: 'Which part told you that the dog is five? The words, because nobody can see how old a dog is.', show: { kind: 'icon', name: 'dog~drenched' } },
@@ -6721,7 +6721,7 @@ function WRITINGK_MODULES() { return [
         { say: 'Toes, keys, socks, eyes, bees, trees, cats and cups all have an s that means more than one. Which word means more than one? Socks does, because one is a sock and two are socks.', show: { kind: 'jot', show: 'one.sock+pair.sock' } },
         { say: 'Say box, and then say boxes. Which word gets a whole new beat? Box does, and so do bus, dish, dress, rose, glass, brush, fox, peach and nose.', show: { kind: 'jot', show: 'one.box+pair.box' } },
         { say: 'Now clap cup, and then clap cups. Which word gets no new beat? Cup gets none, and neither do key, hat, sock, bed, book, tree, dog and spoon.', show: { kind: 'jot', show: 'one.cup+pair.cup' } },
-        { say: 'Your turn, with a grown-up. You say who, like the baby, or the big red bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
+        { say: 'Your turn, with a grown-up. You say who, like the baby, or the big yellow bus, and your grown-up says what it does. Then trade, and you have made two sentences together!', show: { kind: 'jot', show: 'one.bus' } },
       ],
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.i in part (complete sentences; this lesson teaches them with sentences heard and with pictures, and leaves out editing the child\'s own draft), K.10D.ii in part (verbs; this lesson teaches them as what somebody does, and leaves out editing the child\'s own draft) and K.10D.iii in part (singular and plural nouns; this lesson teaches them by ear, and leaves out editing the child\'s own draft), and Common Core L.K.1.B in part (use frequently occurring nouns and verbs; this lesson has the child choose them, and leaves out hearing the child use them), L.K.1.C in part (form regular plural nouns orally by adding /s/ or /es/; this lesson has the child pick them by ear, and leaves out hearing the child say them) and L.K.1.F in part (produce and expand complete sentences in shared language activities; this lesson has the child finish and build sentences by tapping, and leaves out hearing the child make one).'],
@@ -6952,7 +6952,7 @@ function WRITINGK_MODULES() { return [
         { say: 'A friend asks, how do I make a leaf print? Which page should you write? Write steps! Put a leaf on the table, lay paper over it, rub with a crayon, and hang up your print.', show: { kind: 'howto', show: 'leaf.1+leaf.2+leaf.3+leaf.4' } },
         { say: 'Another friend asks, what are leaves like? This time, tell all about them. A leaf is flat and thin, and it catches the light.', show: { kind: 'howto', show: 'leaf.1' } },
         { say: 'Your page is called How to Make a Bird Bath. What could you write on it? Turn a pot upside down, set a dish on top, and pour in some water. Then sit still and wait for a bird! A bird has feathers is true, but it does not tell what to do.', show: { kind: 'howto', show: 'bird.1+bird.2+bird.3+bird.4' } },
-        { say: 'One more page. A dog asked for a taller hat, and now every dog in town wants one. What did the author write? That is a story, because somebody made it up.', show: { kind: 'howto', show: 'page.story' } },
+        { say: 'One more page. A little dragon could not sleep, so the moon sang him a song. What did the author write? That is a story, because somebody made it up.', show: { kind: 'howto', show: 'page.story' } },
         { say: 'Your turn, with a grown-up. Teach your grown-up to put on a coat, one step at a time. They do only what you say! If the coat ends up on their head, fix your steps and try again.', show: { kind: 'icon', name: 'coat' } },
       ],
     },
@@ -61478,7 +61478,7 @@ Object.assign(GENERATORS, {
   'qub-belongs': (rng) => {
     const idea = pick(rng, Object.keys(QUB_IDEAS)); const f = pick(rng, qubOf(idea)); const same = QUB_FACTS.filter((g) => g.who === f.who && g.idea && g.idea !== idea); const away = QUB_FACTS.filter((g) => g.idea && g.idea !== idea && g.who !== f.who);
     const two = [same.length ? pick(rng, same) : pick(rng, away)]; two.push(pick(rng, away.filter((g) => g !== two[0] && g.who !== two[0].who && g.idea !== two[0].idea)));
-    return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
+    return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, listen: 'Listen to the title.', prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
       explain: `That one tells ${QUB_IDEAS[idea].tells}, just as the title says.` });
   },
   // A page heard with its big idea in it, first, in the middle or last: which sentence tells about all of it.
@@ -61501,7 +61501,7 @@ Object.assign(GENERATORS, {
   // A true page with a ring around one label: follow its line, and say what it names. No reading is needed, and none is given away.
   'qub-label': (rng) => {
     const t = pick(rng, Object.keys(QUB_PAGE)); const { labels, bare } = QUB_PAGE[t]; const at = randInt(rng, 0, 1); const [right, other] = [labels[at], labels[1 - at]];
-    return qubAsk(rng, { story: 'Look for the label with a ring around it. Follow its line.', prompt: 'Which part does that label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
+    return qubAsk(rng, { story: 'Find the ring. Follow its line.', prompt: 'Which part does the label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
       explain: `The line goes from the label to the ${right}.` });
   },
   // What the author wants, and the part of the page that does that job.

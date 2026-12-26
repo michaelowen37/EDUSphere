@@ -496,7 +496,8 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const lessons = new Map();
   for (const p of CURRICULUM) { const fs = fileOf(p); if (!fs) continue; for (const r of p.standards) for (const id of r.moduleIds) { const k = `${p.grade} ${p.subject} ${id}`; if (!lessons.has(k)) lessons.set(k, { fs, id, rows: new Set() }); if (r.framework === 'TEKS') lessons.get(k).rows.add(r.code); } }
   const off = []; const misquoted = []; let quotes = 0;
-  for (const [k, { fs, id, rows }] of lessons) { const src = (L.MODULES.find((m) => m.id === id).sources || []).join(' '); const d = judge(src, fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`);
+  // A reading lesson's social studies codes, K.7C among them, are read against the social studies plan below, never as reading's own (pass QU).
+  for (const [k, { fs, id, rows }] of lessons) { const src = (L.MODULES.find((m) => m.id === id).sources || []).join(' ').replace(/(?<=Texas TEKS English Language Arts and Reading \(Adopted 2017\) [\s\S]*)Texas TEKS Social Studies \(Adopted 2026\)[\s\S]*?(?=, and Common Core|$)/, ''); const d = judge(src, fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`);
     for (const c of rows) { if (!new RegExp(`(?<![\\w.])${esc(c)}( in part)? \\(`).test(src)) continue; quotes += 1; const q = quotesOff(src, fs[0], [c]);
       if (q.length) misquoted.push(`${k}: ${q[0]}`); } }
   ok(`every lesson in a plan whose TEKS text is saved cites exactly its TEKS rows' codes of its own grade, and no code the TEKS lack (pass ON's fix round; ${lessons.size} lessons)`, off.length === 0 && lessons.size >= 230, off.slice(0, 6).join(' | '));

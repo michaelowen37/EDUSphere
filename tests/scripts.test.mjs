@@ -269,6 +269,9 @@ const PICTURE_NAMES = {
   // tower, a box where one stands, and every kind of shape (qq8Nouns); that the picture shows what the line says of it, the rules test's truth
   // judge reads (qq8tLines).
   lay: { every: true, unnamed: (h, said) => L.qq8Nouns(h).filter((t) => !new RegExp(`\\b${t}(?:s|es)?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
+  // A thing over units, on a ruler, in order, or in two rooms with a string (pass QV, engineer E4): a line names every thing, every unit and the string
+  // (qve4Nouns); that the picture shows what the line says of it, the rules test's truth judge reads (qve4t).
+  measure: { every: true, unnamed: (h, said) => L.qve4Nouns(h.show).filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   sorted: { every: true, unnamed: (h, said) => L.qq8Nouns(h).filter((t) => !new RegExp(`\\b${t}s?\\b`, 'i').test(said)).map((t) => `the ${t}`) },
   // Places at school, land and water with their models, landmarks, and a classroom as a photo and as a map (pass OO, engineer EC3): a line
   // names every one its picture shows by its own word (op3Heard, op3Nouns), a map with a star or a ring naming what they mark; that the
@@ -293,7 +296,7 @@ const PICTURE_NAMES = {
 const PICTURES_NOT_NAMED = Object.fromEntries([
   ['writing to read, never a thing a word names: letters and a trace are read for what the line says by their own checks below, at the top of a line only; a printed word is read for a name by no check here, since a reading lesson must not speak it', ['letters', 'print', 'trace']],
   ['a row of shapes or colors in a pattern: the size trap and the counted row in the loop below read it, for size and count, never for a name', ['pattern']],
-  ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'teens', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'measure', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
+  ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'teens', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
   // Pass QQ (engineer KC6): the lists of ways to make a number and dots beside a cloth, and the hundred chart; the rules test's qq6t block reads each line against them.
   ['a list of the ways to make a number, or the rows of a hundred chart: the rules test (the qq6t block) reads each line that shows one, its numbers against the drawing', ['split', 'hundred']],
 ].flatMap(([why, kinds]) => kinds.map((k) => [k, why])));

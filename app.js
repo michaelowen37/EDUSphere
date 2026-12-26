@@ -123292,7 +123292,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-25 07:43 PM CST';
+const BUILD_STAMP = '2026-12-25 08:51 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -134037,12 +134037,13 @@ const qst2Board5 = (lit, sw) => {
     const spots = {};
     const keys = QST2UI_ROWS.flatMap((row, r) => { let x = 4 + [0, 3.4, 5, 0, 24][r]; return row.map((k) => { const w = k === 'space' ? 46 : k === 'back' ? 100 - 4 - x : k === 'enter' ? 100 - 4 - x : k === 'shift' ? 12.6 : pitch; const at = { k, x: x + w / 2, y: rowY(r), w: w - 1, h: 13 }; x += w; spots[k] = at; return at; }); });
     const L = spots[lit];
-    const big = lit === 'space' ? 1.12 : 1.5;
+    const big = lit === 'space' ? 1.12 : L.w > 9 ? 1.22 : 1.36;
     const lx = Math.max(L.w * big / 2 + 3, Math.min(97 - L.w * big / 2, L.x));
+    const underHand = (a) => a.k.length === 1 && lit !== 'space' && a.y > L.y + 8 && a.y < L.y + 48 && Math.abs(a.x - lx) < 10;
     return react_1.default.createElement("g", null,
         react_1.default.createElement("rect", { width: "100", height: "100", fill: QST2UI.wall }),
         react_1.default.createElement("rect", { x: "1.6", y: "9", width: "96.8", height: "80", rx: "5", fill: QST2UI.case, ...qst2St(sw) }),
-        keys.filter((a) => a.k !== lit).map((a) => react_1.default.createElement("g", { key: a.k, transform: `translate(${a.x} ${a.y})` }, qst2KeyFace(a.k, a.w, a.h, sw * 0.6, false))),
+        keys.filter((a) => a.k !== lit).map((a) => react_1.default.createElement("g", { key: a.k, transform: `translate(${a.x} ${a.y})` }, qst2KeyFace(underHand(a) ? ' ' : a.k, a.w, a.h, sw * 0.6, false))),
         react_1.default.createElement("g", { transform: `translate(${lx} ${L.y})` }, qst2KeyFace(lit, L.w * big, L.h * big, sw * 1.2, true)),
         qst2Hand(lx + (lit === 'space' ? 14 : 0), L.y + (lit === 'space' ? 15 : 22), lit === 'space' ? 0.62 : 0.62, 0, sw));
 };

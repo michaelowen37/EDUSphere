@@ -20703,6 +20703,121 @@ function GRADE1_SHAPES_MODULES() { return [
 // letter name where a sound is meant), shows the word it reads, and teaches everything its questions ask; the words the
 // decoding questions use are regularly spelled closed-syllable words with pictures the app can draw.
 function GRADE1_READING_MODULES() { return [
+  // Heard, before any print (pass QV, engineer R3): count every sound of a word, change one, and hear what a row of words shares.
+  {
+    id: 'sounds-in-a-row',
+    order: 0.1,
+    title: 'Count every sound',
+    tagline: 'A word can hold five sounds',
+    requires: ['wait-for-the-last-sound'],
+    requiresWhy: 'Count every sound builds on Wait for the last sound, which puts three and four sounds together. Now a child takes a word apart, up to five sounds, and hears the two that stand side by side.',
+    lesson: {
+      // TEKS 1.2A.v and 1.2A.vii, by ear. In plain terms: kindergarten puts two, three and four sounds together. The step up is taking a word apart, sound by sound,
+      // up to five of them, where two consonants side by side hide each other (the sss of desk, the mmm of stump), and finding that the same sounds in another order
+      // are another word (stop, spot, tops, pots). A short vowel is said by the word it starts (the apple sound), as kindergarten says it, and nothing is printed.
+      paragraphs: ['Every word is made of sounds. Stamp has five. Sss, tuh, the apple sound, mmm, puh. Give each sound one dot, and no sound gets lost.', 'Two sounds can stand side by side, like sss and tuh at the start of stamp, and mmm and puh at the end. Say the word slowly, and listen for both.', 'The order of the sounds matters, too. Sss, tuh, the octopus sound, puh is stop. Sss, puh, the octopus sound, tuh is spot.'],
+      keyIdea: 'Say a word slowly, and give every sound a dot. Two sounds side by side are still two sounds, and their order makes the word.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'dots', count: 5, frame: 5 }, caption: 'Stamp. Sss, tuh, the apple sound, mmm, puh. Five sounds, five dots.' },
+      pictures: [{ serial: 'P470', alt: 'A girl of about six with a long red braid and light freckled skin in a blue overall, stepping along a row of five round flat stones set in a green lawn, a small gray dog trotting beside her', step: 1 }],
+      script: [
+        { say: 'This is a stamp. Say it slowly, and give every sound a dot. Sss, tuh, the apple sound, mmm, puh. Five sounds, five dots!', show: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'dots', count: 5, frame: 5 } } },
+        { say: 'Stamp starts with two sounds side by side, sss and tuh. It ends with two side by side, mmm and puh.', show: { kind: 'icon', name: 'stamp' } },
+        { say: 'Sounds that stand side by side like to hide. Desk. Duh, the elephant sound, sss, cuh. Four sounds, so four dots. Did you hear sss hiding there?', show: { kind: 'pair', a: { kind: 'icon', name: 'desk' }, b: { kind: 'dots', count: 4, frame: 5 } } },
+        { say: 'How many sounds are in duck? Duh, the umbrella sound, cuh. Three! No two sounds hide side by side in duck.', show: { kind: 'pair', a: { kind: 'icon', name: 'duck' }, b: { kind: 'dots', count: 3, frame: 5 } } },
+        { say: 'Listen. Plant. Puh, lll, the apple sound, nnn, tuh. Which sound comes right after puh in plant? Lll!', show: { kind: 'icon', name: 'plant' } },
+        { say: 'Stump. Which sound comes right before puh in stump? Mmm. It hides well, because your lips are shut for mmm, and they are still shut when you start puh.', show: { kind: 'icon', name: 'stump' } },
+        { say: 'Now the sounds come first. Sss, tuh, the umbrella sound, mmm, puh. Which picture do the sounds make, the lamp, the stamp or the stump? The stump!', show: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'stamp' }, { kind: 'icon', name: 'stump' }] } },
+        { say: 'Lamp starts with lll, so it is not lamp. Stump has the umbrella sound in it, and stamp has the apple sound there. One sound makes a new word.', show: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'stump' }] } },
+        { say: 'Oh no, a sound got lost! Milk. Mmm, the igloo sound, cuh. Which sound got lost? Lll! It was hiding right before cuh.', show: { kind: 'icon', name: 'milk' } },
+        { say: 'Which one has the same number of sounds as plant, the hen, the belt or the stamp? Hen has three, and belt has four. Stamp has five, just like plant.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'plant' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'hen' }, { kind: 'icon', name: 'belt~waist' }, { kind: 'icon', name: 'stamp' }] } } },
+        { say: 'Order matters, too. Listen to these sounds, in order. Sss, tuh, the octopus sound, puh. Stop! Now two of them trade places. Sss, puh, the octopus sound, tuh. Spot! Four dots each time.', show: { kind: 'dots', count: 4, frame: 5 } },
+        { say: 'Stop, spot, tops and pots all have the same four sounds. Only the order is different.', show: { kind: 'dots', count: 4, frame: 5 } },
+        { say: 'Cat, tack and act have the same three sounds. Cuh, the apple sound, tuh. Which word do they make? Cat! Turn them around, and they make tack.', show: { kind: 'pic', name: 'cat' } },
+        { say: 'Nest, nets and sent go together the same way. So listen for every sound, and listen for its place.', show: { kind: 'icon', name: 'nest' } },
+        { say: 'Your turn. Say blimp slowly, and touch one dot for each sound.', show: { kind: 'dots', count: 5, frame: 5 }, voices: [['Say blimp slowly, and touch one dot for each sound.', 'tell', 'turn']] },
+        { say: 'Did you say buh, lll, the igloo sound, mmm, puh? A blimp floats in the sky, and its name has five sounds.', show: { kind: 'icon', name: 'blimp' } },
+        { say: 'Now you try, with your grown-up. Your grown-up says a word, like frog or lamp. You say its sounds one at a time, and hold up one finger for each.', show: { kind: 'row', items: [{ kind: 'pic', name: 'frog' }, { kind: 'icon', name: 'lamp' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2A.vii in part (segmenting spoken one-syllable words of three to five phonemes into individual phonemes, including words with initial and/or final consonant blends; this lesson has the child count a word\'s sounds, find one by its place and hear which one is missing, and leaves out hearing the child say the sounds alone), 1.2A.v (blending spoken phonemes to form one-syllable words, including initial and/or final consonant blends) and Common Core RF.1.2.B, RF.1.2.C and RF.1.2.D in part (orally produce single-syllable words by blending sounds (phonemes), including consonant blends; isolate and pronounce initial, medial vowel, and final sounds (phonemes) in spoken single-syllable words; and segment spoken single-syllable words into their complete sequence of individual sounds (phonemes); this lesson has each one answered by choosing, and leaves out hearing the child say the word or its sounds).'],
+    generators: ['qvr3-count', 'qvr3-place', 'qvr3-blend', 'qvr3-lost', 'qvr3-order', 'qvr3-same'],
+  },
+  {
+    id: 'change-one-sound',
+    order: 0.2,
+    title: 'Change one sound',
+    tagline: 'Put one in, take one out, or trade',
+    requires: ['sounds-in-a-row'],
+    requiresWhy: 'Change one sound builds on Count every sound, since you have to hear every sound in a word before you can put one in, take one out or trade it.',
+    lesson: {
+      // TEKS 1.2A.iv and 1.2A.vi, by ear. In plain terms: kindergarten changes a printed letter of a short word. The step up is all in the ear, and anywhere in the
+      // word: a sound goes in between two others, or comes out from between them, or is traded, and then two changes come one after the other, where a child who
+      // stops too soon says the word in the middle. The child also names the change, going from the two words back to what happened.
+      paragraphs: ['A word can change one sound at a time. Put lll into cap, right after cuh, and you have clap. Take nnn out of snail, and sail is left.', 'You can trade a sound, too. Stamp has the apple sound. Trade it for the umbrella sound, and stamp turns into stump.', 'Two changes can come one after the other. Back turns into black, and then black turns into block. Wait for the last change before you say the word.'],
+      keyIdea: 'Put a sound in, take a sound out, or trade one for another, and one word turns into a new word.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'icon', name: 'stump' }, caption: 'Stamp. Stump. The apple sound went out, and the umbrella sound came in.' },
+      pictures: [{ serial: 'P471', alt: 'A boy of about six with short black twists and dark brown skin in an orange sweater, kneeling on a rug and trading one blue block for a yellow one in the middle of a low row of wooden blocks, a big brown teddy bear propped beside him', step: 1 }],
+      script: [
+        { say: 'Words are made of sounds, and one new sound makes a new word. Cap has three sounds. Put in lll, right after cuh. Which word do you have now? Clap! Clap has four sounds.', show: { kind: 'pair', a: { kind: 'dots', count: 3, frame: 5 }, b: { kind: 'dots', count: 4, frame: 5 } } },
+        { say: 'You can take a sound out, too. Snail. Take out the sound nnn. Which word is left? Sail!', show: { kind: 'pic', name: 'snail' } },
+        { say: 'It matters which sound you take. Take sss out of snail, and nail is left. Take nnn out, and sail is left.', show: { kind: 'pair', a: { kind: 'pic', name: 'snail' }, b: { kind: 'icon', name: 'nail' } } },
+        { say: 'The sound can hide near the end of a word. Lamp. Take out the sound mmm, and lap is left.', show: { kind: 'icon', name: 'lamp' } },
+        { say: 'It matters what you put in. Gas. Put in lll, right after guh, and you have glass. Put in rrr there, and you have grass.', show: { kind: 'icon', name: 'glass' } },
+        { say: 'You can trade sounds. One goes out, and another takes its place. Stamp. Trade the apple sound for the umbrella sound. Stump!', show: { kind: 'row', items: [{ kind: 'icon', name: 'stamp' }, { kind: 'icon', name: 'stump' }] } },
+        { say: 'Sand. Trade sss for huh. Which picture is the new word, the lamp, the hand or the nest? The hand!', show: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'hand' }, { kind: 'icon', name: 'nest' }] } },
+        { say: 'Listen. Flag turns into flap. Which new sound came in? Puh! Guh went out, and puh came in. Every other sound stayed.', show: { kind: 'icon', name: 'flag' } },
+        { say: 'Black turns into block. The apple sound went out, and the octopus sound came in, right in the middle of the word.', show: { kind: 'icon', name: 'block' } },
+        { say: 'Now listen to two words. Low. Slow. What happened when low turned into slow? Slow has more sounds, so a sound was put in.', show: { kind: 'pair', a: { kind: 'dots', count: 3, frame: 5 }, b: { kind: 'dots', count: 4, frame: 5 } } },
+        { say: 'Grow. Go. What happened when grow turned into go? Go has fewer sounds, so a sound was taken out.', show: { kind: 'pair', a: { kind: 'dots', count: 4, frame: 5 }, b: { kind: 'dots', count: 3, frame: 5 } } },
+        { say: 'Clip. Clap. What happened when clip turned into clap? Each one has four sounds, so a sound was traded.', show: { kind: 'icon', name: 'clip' } },
+        { say: 'Now change a word two times. Start with back. Put in lll, right after buh. Black! Then trade the apple sound for the octopus sound. Which word do you have at the end? Block!', show: { kind: 'icon', name: 'block' } },
+        { say: 'Don\'t stop too soon. Start with top. Put in sss, at the start. Stop! Then trade the octopus sound for the elephant sound. Step!', show: { kind: 'dots', count: 4, frame: 5 } },
+        { say: 'Your turn. Here is a word with four sounds. Slip. Take out lll, and say the word that is left.', show: { kind: 'dots', count: 4, frame: 5 }, voices: [['Take out lll, and say the word that is left.', 'tell', 'turn']] },
+        { say: 'Did you say sip? Sip has three sounds, so now there are three dots.', show: { kind: 'dots', count: 3, frame: 5 } },
+        { say: 'Now you try, with your grown-up. Say cat, and change one sound to make a new word. Then your grown-up changes one sound in your word. Keep going!', show: { kind: 'pic', name: 'cat' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2A.iv (recognizing the change in spoken word when a specified phoneme is added, changed, or removed) and 1.2A.vi (manipulating phonemes within base words), and Common Core RF.1.2.B in part (orally produce single-syllable words by blending sounds (phonemes), including consonant blends; this lesson has the child choose the new word its sounds make, and leaves out hearing the child say it).'],
+    generators: ['qvr3-out', 'qvr3-in', 'qvr3-trade', 'qvr3-new', 'qvr3-what', 'qvr3-two'],
+  },
+  {
+    id: 'same-end-same-start',
+    order: 0.3,
+    title: 'Same end, same start',
+    tagline: 'Two ways to make a row of words',
+    requires: ['rhymes', 'beginning-sounds'],
+    requiresWhy: 'Same end, same start builds on Rhymes and on Beginning sounds, since a row of words can share its end or its start, and here a child has to hear which.',
+    lesson: {
+      // TEKS 1.2A.i and 1.2A.ii, by ear. In plain terms: kindergarten asks whether two words rhyme, and which words start alike, one at a time and by name. The step
+      // up is that nobody says which it is: a row of words is held together by its end or by its start, a wrong word always goes with one of them the other way, and
+      // so the whole row has to be heard. A child then grows a row, where some new sounds make no word at all, and hears a whole line start every word alike.
+      paragraphs: ['Words can line up in a row when they share something. Cake, lake and snake share their end, so they rhyme. Ball, bug and boat share their start, buh.', 'To add a word, find out what the row shares. A word that starts like kite does not belong in a row that rhymes with kite.', 'A whole line can start every word the same way. Six silly seals sang. Every word starts with sss.'],
+      keyIdea: 'A row of words can share its end, and then the words rhyme. Or it can share its start, the very same first sound. Listen to every word to find out which.',
+      example: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'lake' }, { kind: 'icon', name: 'snake' }], caption: 'Cake. Lake. Snake. They share their end, so they rhyme.' },
+      pictures: [{ serial: 'P472', alt: 'Three children of about six in a line on a grassy hill, each holding the hand of the next, a girl with a black bob and tan skin in a yellow coat, a boy with curly blond hair and fair skin in a green coat, and a girl with two dark puffs and brown skin in a purple coat, a big kite in the sky above them', step: 1 }],
+      script: [
+        { say: 'Words can line up in a row when they share something. Cake. Lake. Snake. They share their end, so they rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'lake' }, { kind: 'icon', name: 'snake' }] } },
+        { say: 'Here is another row. Ball. Bug. Boat. Do they rhyme? No. They share their start. They all start with buh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'boat' }] } },
+        { say: 'So a row can go two ways. Same end, like cake, lake and snake. Or same start, like ball, bug and boat. Listen to the whole row to find out which.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'lake' }, { kind: 'icon', name: 'snake' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'boat' }] } } },
+        { say: 'Listen to this row. Sock. Clock. Block. Which word comes next in the row, bird, rock or sun? Sun starts like sock, but it does not rhyme with sock. Rock rhymes, so rock comes next!', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'clock' }, { kind: 'icon', name: 'block' }] } },
+        { say: 'Listen to this row. Key. Cup. Kite. Light rhymes with kite. Does light come next? No! These words all start with cuh. Cat comes next, because cat starts with cuh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'key' }, { kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'kite' }] } },
+        { say: 'One word can break a row. Pig. Pan. Wig. Twig. Which word breaks the row? Pan. It starts like pig, but it does not rhyme with the others.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pig' }, { kind: 'icon', name: 'pan' }, { kind: 'icon', name: 'wig' }, { kind: 'icon', name: 'twig' }] } },
+        { say: 'Bed. Red. Bus. Ball. Which word breaks this row? Red rhymes with bed, but red starts with rrr. Bed, bus and ball start with buh, so red breaks the row.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bed' }, { kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'ball' }] } },
+        { say: 'Listen to three words. Moon. Map. Milk. What do these three words do? They start the same way, with mmm. King, ring and wing rhyme. Six, moon and hill do neither.', show: { kind: 'row', items: [{ kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'map' }, { kind: 'icon', name: 'milk' }] } },
+        { say: 'A whole line can start every word with the same sound. Six silly seals sang. Four words, four dots, and every word starts with sss.', show: { kind: 'dots', count: 4, frame: 5 } },
+        { say: 'Six silly ducks sang. Does this line start every word with the same sound? No. A duck starts with duh, so ducks breaks the line.', show: { kind: 'icon', name: 'duck' } },
+        { say: 'Listen to the sound, and never mind the letter. Kind cats carry kites. We write cat with a c and kite with a k, and both start with cuh.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'kite' }] } },
+        { say: 'You can finish a line. Happy hens hide a... Which word keeps the start going, hat, sock or ring? Hat, because hat starts with huh, like happy, hens and hide.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'ring' }] } },
+        { say: 'Here is how to grow a rhyming row. Bug. Rug. Hug. Keep the end, and put a new sound at the start. Mmm makes mug. Sss makes sug.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'rug' }] } },
+        { say: 'Which sound makes a real word? Mmm does, because you can drink from a mug. Sug is not a word at all.', show: { kind: 'icon', name: 'mug' } },
+        { say: 'Your turn. Van. Fan. Pan. Say one more word that rhymes with them.', show: { kind: 'row', items: [{ kind: 'icon', name: 'van' }, { kind: 'icon', name: 'fan' }, { kind: 'icon', name: 'pan' }] }, voices: [['Say one more word that rhymes with them.', 'tell', 'turn']] },
+        { say: 'Did you say can, man or ran? They all rhyme with van.', show: { kind: 'icon', name: 'van' } },
+        { say: 'Now you try, with your grown-up. Make a row of four rhyming words, and take turns. Start with bee! Then make a row where every word starts with buh, just like bee.', show: { kind: 'pic', name: 'bee' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2A.i in part (producing a series of rhyming words; this lesson has the child find what a row shares, choose the word that comes next and choose the first sound that makes one more, and leaves out hearing the child say a row of their own) and 1.2A.ii (recognizing spoken alliteration or groups of words that begin with the same spoken onset or initial sound).'],
+    generators: ['qvr3-next', 'qvr3-break', 'qvr3-share', 'qvr3-line', 'qvr3-grow', 'qvr3-finish'],
+  },
   {
     id: 'read-the-word',
     order: 1,
@@ -61355,6 +61470,253 @@ Object.assign(GENERATORS, {
   },
 });
 
+// Count every sound, Change one sound and Same end, same start (new in pass QV, engineer R3: grade 1's TEKS 1.2A, by ear). In plain terms: each
+// word's sounds, one after another, as a voice says them. A capital letter stands for a short vowel, said by the word it starts (the apple sound),
+// as kindergarten's Vowel sounds says it, and a long vowel is written as it is heard and never asked about by itself. Every question of the first
+// two lessons, and every reason after a wrong tap, is worked out from these tables, and none of the three lessons prints a word it asks about
+// while the voice can speak. No word pair here rests on tr or dr, which many voices say as chr and jr, or on pin beside pen, which much of
+// Texas says alike.
+const QVR3_VOWEL = { A: 'apple', E: 'elephant', I: 'igloo', O: 'octopus', U: 'umbrella' };
+const qvr3Table = (text) => Object.fromEntries(text.trim().split(/\s*\|\s*/).map((x) => { const [w, ...ss] = x.split(' '); return [w, ss.map((s) => (QVR3_VOWEL[s] ? `the ${QVR3_VOWEL[s]} sound` : s))]; }));
+const QVR3_COUNT = qvr3Table(`duck duh U cuh | sock sss O cuh | web wuh E buh | bus buh U sss | fan fff A nnn | log lll O guh | mop mmm O puh | bug buh U guh | net nnn E tuh | van vvv A nnn | cup cuh U puh | hen huh E nnn | map mmm A puh | pig puh I guh |
+  lamp lll A mmm puh | nest nnn E sss tuh | milk mmm I lll cuh | belt buh E lll tuh | desk duh E sss cuh | hand huh A nnn duh | tent tuh E nnn tuh | flag fff lll A guh | clip cuh lll I puh | sled sss lll E duh | glass guh lll A sss | block buh lll O cuh |
+  snap sss nnn A puh | gift guh I fff tuh | pond puh O nnn duh | jump juh U mmm puh | swim sss wuh I mmm | plum puh lll U mmm | mask mmm A sss cuh | skip sss cuh I puh | frog fff rrr O guh |
+  plant puh lll A nnn tuh | stamp sss tuh A mmm puh | stump sss tuh U mmm puh | blimp buh lll I mmm puh | twist tuh wuh I sss tuh | crisp cuh rrr I sss puh | crust cuh rrr U sss tuh | print puh rrr I nnn tuh | stand sss tuh A nnn duh | blend buh lll E nnn duh |
+  clamp cuh lll A mmm puh | scrub sss cuh rrr U buh | strap sss tuh rrr A puh | split sss puh lll I tuh | swept sss wuh E puh tuh | grand guh rrr A nnn duh | frost fff rrr O sss tuh`);
+// The words that have a picture, by how many sounds they have; the frog and the pig's look are drawn already, and the belt is the one round a waist.
+const QVR3_SEEN = { 3: ['duck', 'sock', 'web', 'bus', 'fan', 'log', 'mop', 'bug', 'net', 'van', 'cup', 'hen', 'map', 'pig'], 4: ['lamp', 'nest', 'milk', 'belt', 'desk', 'hand', 'tent', 'flag', 'clip', 'sled', 'glass', 'block', 'frog'], 5: ['plant', 'stamp', 'stump', 'blimp'] };
+const qvr3Pic = (w) => (['cat', 'frog', 'snail', 'bee', 'bear'].includes(w) ? { kind: 'pic', name: w } : { kind: 'icon', name: w === 'belt' ? 'belt~waist' : w });
+const qvr3Tok = (w) => { const p = qvr3Pic(w); return `${p.kind}:${p.name}`; };
+// Words made of the very same sounds in another order: each heard as its sounds, with two of its mates as the wrong choices.
+const QVR3_ORDER = [
+  'stop sss tuh O puh | spot sss puh O tuh | tops tuh O puh sss | pots puh O tuh sss', 'past puh A sss tuh | pats puh A tuh sss | taps tuh A puh sss | spat sss puh A tuh', 'cast cuh A sss tuh | cats cuh A tuh sss | stack sss tuh A cuh | tacks tuh A cuh sss',
+  'step sss tuh E puh | pets puh E tuh sss | pest puh E sss tuh', 'spin sss puh I nnn | snip sss nnn I puh | nips nnn I puh sss', 'nest nnn E sss tuh | nets nnn E tuh sss | sent sss E nnn tuh', 'stick sss tuh I cuh | ticks tuh I cuh sss | kits cuh I tuh sss',
+  'fist fff I sss tuh | fits fff I tuh sss | sift sss I fff tuh', 'stuck sss tuh U cuh | cuts cuh U tuh sss | tucks tuh U cuh sss', 'cat cuh A tuh | tack tuh A cuh | act A cuh tuh',
+].map(qvr3Table);
+// The first place two words' sounds part, read from the start: at is where, me is the tapped word's sound there, and you is the right one's.
+const qvr3Part = (a, b) => { const at = b.findIndex((s, i) => a[i] !== s); const i = at < 0 ? b.length : at; return { i, before: b[i - 1], me: a[i], you: b[i] }; };
+// Why a word is not the one asked for, by the first sound that differs. said is how the right word is named without naming it (you heard, the new word has).
+const qvr3Why = (a, b, said = 'you heard') => { const d = qvr3Part(a, b); if (d.i === 0) return `starts with ${d.me}, and ${said === 'you heard' ? `the first sound you heard is ${d.you}` : `the new word starts with ${d.you}`}.`; if (!d.me) return `stops after ${d.before}, and ${said} one more sound.`; if (!d.you) return `goes on after ${d.before}, and ${said} nothing more.`; return `has ${d.me} after ${d.before}, and ${said} ${d.you} there.`; };
+// Two sounds side by side with no vowel between them, the place a sound hides.
+const qvr3Vowel = (s) => /^the /.test(s) || /^(?:ay|ee|oh|eye|ooh|ow|aw|er)$/.test(s);
+const qvr3Pair = (ss) => { const i = ss.findIndex((s, k) => k > 0 && !qvr3Vowel(s) && !qvr3Vowel(ss[k - 1])); return i < 0 ? null : [ss[i - 1], ss[i]]; };
+const qvr3Clear = (list) => list.every((a, i) => list.slice(i + 1).every((b) => a !== b && !qr9Near(a, b)));
+Object.assign(GENERATORS, {
+  // How many sounds a heard word has, three, four or five, each answer as often as the others.
+  'qvr3-count': (rng) => {
+    const n = pick(rng, [3, 4, 5]); const w = pick(rng, Object.keys(QVR3_COUNT).filter((x) => QVR3_COUNT[x].length === n)); const ss = QVR3_COUNT[w]; const two = qvr3Pair(ss); const choices = shuffle(rng, [3, 4, 5].map((k) => `dots:${k}`));
+    return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `How many sounds are in ${w}?`, printed: 'How many sounds are in the word you hear?', choices, answer: `dots:${n}`, dotFrame: 5, aboutWords: [w],
+      explain: `${qr9Run(ss)} That is ${NUMBER_NAMES[n]} sounds.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, `dots:${n}`, (c) => { const k = p3DotCount(c); return { name: p3DotsName(k), why: k > n ? 'are too many. Say the word slowly, and touch one dot for each sound.' : `are not enough. ${capFirst(two[0])} and ${two[1]} stand side by side, and each one is a sound.` }; }), alsoRight: [] };
+  },
+  // The sound right after another one, or right before it, inside a word of four or five sounds (heardChoices): the wrong ones are the word's own.
+  'qvr3-place': (rng) => {
+    const w = pick(rng, Object.keys(QVR3_COUNT).filter((x) => QVR3_COUNT[x].length > 3 && new Set(QVR3_COUNT[x]).size === QVR3_COUNT[x].length)); const ss = QVR3_COUNT[w]; const n = ss.length;
+    const all = ss.flatMap((s, i) => [[i, 1], [i, -1]]).filter(([i, by]) => ss[i + by] && !(i === 0 && n === 4 && by < 0)).map(([i, by]) => { const right = ss[i + by]; const wrong = ss.filter((s) => s !== right && s !== ss[i]); const pairs = wrong.flatMap((a, k) => wrong.slice(k + 1).map((b) => [a, b])).filter((p) => qvr3Clear([right, ...p])); return { i, by, right, pairs }; }).filter((x) => x.pairs.length);
+    const inside = all.filter((x) => !qvr3Vowel(x.right)); const { i, by, right, pairs } = pick(rng, inside.length && rng() < 0.75 ? inside : all); const two = pick(rng, pairs); const side = by > 0 ? 'after' : 'before';
+    const where = (s) => { const k = ss.indexOf(s); if (Math.abs(k - i) === 1) return `is next to ${ss[i]}, but on the other side.`; if (k === 0) return `is the very first sound in ${w}.`; if (k === n - 1) return `is the very last sound in ${w}.`; return ss[k - 1] !== right ? `comes after ${ss[k - 1]}, and it is not next to ${ss[i]}.` : `comes before ${ss[k + 1]}, and it is not next to ${ss[i]}.`; };
+    return { type: 'choice', story: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: `Which sound comes right ${side} ${ss[i]} in ${w}?`, printed: `Tap to hear each sound. Which one comes right ${side} the sound you hear?`, choices: shuffle(rng, [right, ...two]), answer: right, heardChoices: true, aboutWords: [w],
+      explain: `${qr9Run(ss)} ${capFirst(right)} comes right ${side} ${ss[i]}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(two.map((s) => [s, { name: capFirst(s), why: where(s) }])), alsoRight: [] };
+  },
+  // Four or five sounds heard, and the picture they make among three named pictures, the two closest to it by their sounds.
+  'qvr3-blend': (rng) => {
+    const drawn = [...QVR3_SEEN[4], ...QVR3_SEEN[5]]; const w = rng() < 0.45 ? pick(rng, QVR3_SEEN[5]) : pick(rng, QVR3_SEEN[4]); const ss = QVR3_COUNT[w];
+    const near = shuffle(rng, drawn.filter((y) => y !== w)).map((y) => [y, QVR3_COUNT[y].filter((s) => ss.includes(s)).length]).sort((a, b) => b[1] - a[1]).slice(0, 5).map((x) => x[0]); const two = [near[0], pick(rng, near.slice(1))]; const three = shuffle(rng, [w, ...two]);
+    return { type: 'choice', story: `Here are three pictures. ${qr9Names(three)} Now listen to the sounds. ${qr9Run(ss)}`, keyStory: `Listen to the sounds. ${qr9Run(ss)}`, printedStory: 'Listen to the words and the sounds.', prompt: 'Which picture do the sounds make?', choices: three.map(qvr3Tok), answer: qvr3Tok(w), aboutWords: [w],
+      explain: `${qr9Run(ss)} The sounds make ${w}.`, visual: null, explainVisual: qvr3Pic(w), whyNot: Object.fromEntries(two.map((y) => [qvr3Tok(y), { name: `The ${y}`, why: qvr3Why(QVR3_COUNT[y], ss) }])), alsoRight: [] };
+  },
+  // A word, and its sounds said with one missing: which sound got lost (heardChoices). The wrong ones are one that was said and one the word never had.
+  'qvr3-lost': (rng) => {
+    const w = pick(rng, Object.keys(QVR3_COUNT).filter((x) => QVR3_COUNT[x].length > 3 && new Set(QVR3_COUNT[x]).size === QVR3_COUNT[x].length)); const ss = QVR3_COUNT[w]; const lose = pick(rng, ss.map((s, i) => i).filter((i) => !qvr3Vowel(ss[i]) || rng() < 0.4)); const gone = ss[lose]; const left = ss.filter((s, i) => i !== lose);
+    const said = pick(rng, left.filter((s) => qvr3Clear([s, gone]) && qvr3Vowel(s) === qvr3Vowel(gone)).concat(left.filter((s) => qvr3Clear([s, gone])))); const never = pick(rng, ['mmm', 'lll', 'sss', 'puh', 'duh', 'fff', 'rrr', 'nnn', 'tuh', 'cuh', 'buh', 'guh', 'the apple sound', 'the igloo sound', 'the octopus sound'].filter((s) => !ss.includes(s) && qvr3Vowel(s) === qvr3Vowel(gone) && qvr3Clear([s, gone, said])));
+    const at = left.indexOf(said);
+    return { type: 'choice', story: `Listen. ${capFirst(w)}. Now listen to its sounds, with one missing. ${qr9Run(left)}`, printedStory: 'Listen to the word, and then to its sounds, with one missing.', prompt: 'Which sound got lost?', printed: 'Tap to hear each sound. Which sound got lost?', choices: shuffle(rng, [gone, said, never]), answer: gone, heardChoices: true, aboutWords: [w],
+      explain: `${qr9Run(ss)} ${capFirst(gone)} got lost.`, visual: null, explainVisual: null, whyNot: { [said]: { name: capFirst(said), why: at === 0 ? 'did not get lost. You heard it first.' : `did not get lost. You heard it right after ${left[at - 1]}.` }, [never]: { name: capFirst(never), why: `is not in ${w} at all, so ${w} could never lose it.` } }, alsoRight: [] };
+  },
+  // The same sounds in another order are another word: four sounds heard, and three words made of those very sounds (heardChoices).
+  'qvr3-order': (rng) => {
+    const set = pick(rng, QVR3_ORDER.flatMap((t) => Object.keys(t).map((w) => [t, w]))); const [t, w] = set; const two = shuffle(rng, Object.keys(t).filter((y) => y !== w)).slice(0, 2);
+    return { type: 'choice', story: `Listen to these sounds, in order. ${qr9Run(t[w])}`, printedStory: 'Listen to the sounds, in order.', prompt: 'Which word do they make?', printed: 'Tap to hear each word. Which word do the sounds make?', choices: shuffle(rng, [w, ...two]), answer: w, heardChoices: true, aboutWords: Object.keys(t),
+      explain: `${qr9Run(t[w])} In that order, the sounds make ${w}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(two.map((y) => [y, { name: capFirst(y), why: qvr3Why(t[y], t[w]) }])), alsoRight: [] };
+  },
+  // A named picture, and which of three others has as many sounds: one of three sounds, one of four and one of five.
+  'qvr3-same': (rng) => {
+    const n = pick(rng, [3, 4, 5]); const w = pick(rng, QVR3_SEEN[n]); const three = shuffle(rng, [3, 4, 5].map((k) => pick(rng, QVR3_SEEN[k].filter((y) => y !== w)))); const mate = three.find((y) => QVR3_COUNT[y].length === n);
+    return { type: 'choice', story: `Listen. ${capFirst(w)}. Now listen to these three. ${qr9Names(three)}`, keyStory: `Listen. ${capFirst(w)}.`, printedStory: 'Listen to the words.', prompt: `Which one has the same number of sounds as ${w}?`, printed: 'Which one has the same number of sounds as the first word?', choices: three.map(qvr3Tok), answer: qvr3Tok(mate), aboutWords: [w],
+      explain: `${capFirst(w)} has ${NUMBER_NAMES[n]} sounds, and so does ${mate}. ${qr9Run(QVR3_COUNT[mate])}`, visual: { ...qvr3Pic(w), size: 72 }, explainVisual: null,
+      whyNot: Object.fromEntries(three.filter((y) => y !== mate).map((y) => { const k = QVR3_COUNT[y].length; return [qvr3Tok(y), { name: `The ${y}`, why: `has ${NUMBER_NAMES[k]} sounds, and ${w} has ${k < n ? 'more' : 'fewer'}.` }]; })), alsoRight: [] };
+  },
+});
+
+// Change one sound: the words it works with, sound by sound. Which word turns into which is worked out below from the sounds themselves, so no
+// pair can be listed wrong: a word with one sound more is a sound put in, and two words that differ in one place are a trade.
+const QVR3_CHANGE = qvr3Table(`cap cuh A puh | clap cuh lll A puh | camp cuh A mmm puh | lap lll A puh | lamp lll A mmm puh | flap fff lll A puh | flip fff lll I puh | flop fff lll O puh | clip cuh lll I puh | lip lll I puh | slip sss lll I puh | sip sss I puh | skip sss cuh I puh | snip sss nnn I puh | snap sss nnn A puh | nap nnn A puh | sap sss A puh |
+  sick sss I cuh | stick sss tuh I cuh | tick tuh I cuh | lick lll I cuh | slick sss lll I cuh | sack sss A cuh | stack sss tuh A cuh | snack sss nnn A cuh | tack tuh A cuh | back buh A cuh | black buh lll A cuh | block buh lll O cuh | stuck sss tuh U cuh | tuck tuh U cuh |
+  fat fff A tuh | flat fff lll A tuh | fast fff A sss tuh | flag fff lll A guh | cat cuh A tuh | cast cuh A sss tuh | pat puh A tuh | past puh A sss tuh | pass puh A sss | last lll A sss tuh | stamp sss tuh A mmm puh | stump sss tuh U mmm puh | damp duh A mmm puh | lump lll U mmm puh | bump buh U mmm puh | jump juh U mmm puh | pump puh U mmm puh |
+  had huh A duh | hand huh A nnn duh | sad sss A duh | sand sss A nnn duh | bad buh A duh | band buh A nnn duh | land lll A nnn duh | desk duh E sss cuh | deck duh E cuh | dusk duh U sss cuh | duck duh U cuh | disk duh I sss cuh |
+  bet buh E tuh | belt buh E lll tuh | bell buh E lll | best buh E sss tuh | melt mmm E lll tuh | met mmm E tuh | felt fff E lll tuh | nest nnn E sss tuh | net nnn E tuh | rest rrr E sss tuh | west wuh E sss tuh | wet wuh E tuh | vest vvv E sss tuh | vet vvv E tuh | test tuh E sss tuh |
+  milk mmm I lll cuh | mill mmm I lll | silk sss I lll cuh | sill sss I lll | mask mmm A sss cuh | mass mmm A sss | ask A sss cuh | task tuh A sss cuh | fist fff I sss tuh | list lll I sss tuh | mist mmm I sss tuh | built buh I lll tuh | bill buh I lll | bit buh I tuh |
+  sled sss lll E duh | slid sss lll I duh | led lll E duh | lid lll I duh | said sss E duh | bed buh E duh | bled buh lll E duh | bread buh rrr E duh | red rrr E duh | step sss tuh E puh | stop sss tuh O puh | top tuh O puh | spot sss puh O tuh | pot puh O tuh | plan puh lll A nnn | pan puh A nnn | plant puh lll A nnn tuh | pant puh A nnn tuh | swim sss wuh I mmm | swam sss wuh A mmm |
+  snail sss nnn ay lll | nail nnn ay lll | sail sss ay lll | brain buh rrr ay nnn | rain rrr ay nnn | snow sss nnn oh | no nnn oh | so sss oh | slow sss lll oh | low lll oh | play puh lll ay | pay puh ay | lay lll ay | stay sss tuh ay | say sss ay | grow guh rrr oh | row rrr oh | go guh oh | glow guh lll oh | blow buh lll oh | bow buh oh |
+  smell sss mmm E lll | sell sss E lll | spell sss puh E lll | spill sss puh I lll | swell sss wuh E lll | well wuh E lll | seal sss ee lll | steal sss tuh ee lll | steam sss tuh ee mmm | seem sss ee mmm | team tuh ee mmm | sweet sss wuh ee tuh | seat sss ee tuh | sleep sss lll ee puh | leap lll ee puh |
+  glass guh lll A sss | gas guh A sss | grass guh rrr A sss | class cuh lll A sss | cloud cuh lll ow duh | loud lll ow duh | brake buh rrr ay cuh | bake buh ay cuh | rake rrr ay cuh | flake fff lll ay cuh | fake fff ay cuh | lake lll ay cuh | plate puh lll ay tuh | late lll ay tuh | plane puh lll ay nnn | lane lll ay nnn`);
+const QVR3_BY_SOUNDS = new Map(Object.entries(QVR3_CHANGE).map(([w, ss]) => [ss.join(' '), w]));
+// Every sound put in: the shorter word, the longer one, the new sound and its place. Read the other way, it is a sound taken out.
+const QVR3_PUT = Object.entries(QVR3_CHANGE).flatMap(([w, ss]) => ss.flatMap((s, i) => { const base = QVR3_BY_SOUNDS.get(ss.filter((x, k) => k !== i).join(' ')); return base && !qvr3Vowel(s) && !QVR3_CHANGE[base].includes(s) ? [{ base, w, s, i }] : []; }));
+// Every trade between two words of four sounds or more: one sound goes, and another takes its place, never two sounds a child takes for one.
+const QVR3_TRADE = Object.entries(QVR3_CHANGE).flatMap(([a, x]) => Object.entries(QVR3_CHANGE).flatMap(([b, y]) => { if (a === b || x.length < 4 || x.length !== y.length) return []; const off = x.map((s, i) => i).filter((i) => x[i] !== y[i]); const i = off[0]; return off.length === 1 && ![x[i], y[i]].some((s) => /^(?:ay|ee|oh|ow)$/.test(s)) && !qr9Near(x[i], y[i]) && !x.includes(y[i]) && !y.includes(x[i]) ? [{ a, b, i, from: x[i], to: y[i] }] : []; }));
+const QVR3_CHANGE_SEEN = ['lamp', 'clip', 'block', 'flag', 'stamp', 'stump', 'hand', 'desk', 'belt', 'nest', 'milk', 'list', 'sled', 'glass'];
+// The words closest to a word by their sounds: those of its length one sound away, or, where there is none, those that share the most sounds with it.
+const qvr3Kin = (w) => { const x = QVR3_CHANGE[w]; const rest = Object.keys(QVR3_CHANGE).filter((y) => y !== w); const one = rest.filter((y) => { const z = QVR3_CHANGE[y]; return z.length === x.length && z.filter((s, i) => s !== x[i]).length === 1; }); const shared = (y) => QVR3_CHANGE[y].filter((s) => x.includes(s)).length - Math.abs(QVR3_CHANGE[y].length - x.length); return one.length ? one : rest.sort((a, b) => shared(b) - shared(a)).slice(0, 3); };
+// Every pair of changes: a sound put in, and then a trade at another place of the new word.
+const QVR3_CHAIN = QVR3_PUT.flatMap((p) => QVR3_TRADE.filter((t) => t.a === p.w && t.i !== p.i && t.b !== p.base).map((t) => ({ p, t })));
+const qvr3Where = (ss, i) => (i === 0 ? 'at the start' : i === ss.length - 1 ? 'at the end' : `right after ${ss[i - 1]}`);
+const QVR3_WHAT = { put: 'A sound was put in', out: 'A sound was taken out', trade: 'A sound was traded' };
+Object.assign(GENERATORS, {
+  // One sound taken out of a heard word, and the word that is left (heardChoices): beside it, the word with another sound taken out, and the old word.
+  'qvr3-out': (rng) => {
+    const p = pick(rng, QVR3_PUT); const mates = QVR3_PUT.filter((x) => x.w === p.w && x.base !== p.base); const other = mates.length ? pick(rng, mates) : null; const lone = other ? null : pick(rng, qvr3Kin(p.base).filter((y) => y !== p.w));
+    const wrong = { [p.w]: { name: capFirst(p.w), why: `still has ${p.s} in it, and we took ${p.s} out.` }, ...(other ? { [other.base]: { name: capFirst(other.base), why: `is what is left when you take out ${other.s}, and not ${p.s}.` } } : { [lone]: { name: capFirst(lone), why: qvr3Why(QVR3_CHANGE[lone], QVR3_CHANGE[p.base], 'the new word has') } }) };
+    return { type: 'choice', story: `Listen. ${capFirst(p.w)}. Take out the sound ${p.s}.`, printedStory: 'Listen to the word, and to the sound we take out.', prompt: 'Which word is left?', printed: 'Tap to hear each word. Which word is left?', choices: shuffle(rng, [p.base, ...Object.keys(wrong)]), answer: p.base, heardChoices: true, aboutWords: [p.w],
+      explain: `${qr9Run(QVR3_CHANGE[p.w])} Take out ${p.s}, and ${p.base} is left.`, visual: null, explainVisual: null, whyNot: wrong, alsoRight: [] };
+  },
+  // One sound put into a heard word, at a place the voice names, and the new word (heardChoices).
+  'qvr3-in': (rng) => {
+    const p = pick(rng, QVR3_PUT); const ss = QVR3_CHANGE[p.w]; const mates = QVR3_PUT.filter((x) => x.base === p.base && x.w !== p.w); const other = mates.length ? pick(rng, mates) : null; const lone = other ? null : pick(rng, qvr3Kin(p.w).filter((y) => y !== p.base));
+    const wrong = { [p.base]: { name: capFirst(p.base), why: `is the word we started with, before we put ${p.s} in.` }, ...(other ? { [other.w]: { name: capFirst(other.w), why: other.s === p.s ? `has ${p.s} in another place.` : `has ${other.s} put in, and we put in ${p.s}.` } } : { [lone]: { name: capFirst(lone), why: qvr3Why(QVR3_CHANGE[lone], ss, 'the new word has') } }) };
+    return { type: 'choice', story: `Listen. ${capFirst(p.base)}. Put in ${p.s}, ${qvr3Where(ss, p.i)}.`, printedStory: 'Listen to the word, and to the sound we put in.', prompt: 'Which word do you have now?', printed: 'Tap to hear each word. Which word do you have now?', choices: shuffle(rng, [p.w, ...Object.keys(wrong)]), answer: p.w, heardChoices: true, aboutWords: [p.w],
+      explain: `${qr9Run(ss)} Put ${p.s} into ${p.base}, and you have ${p.w}.`, visual: null, explainVisual: null, whyNot: wrong, alsoRight: [] };
+  },
+  // One sound traded for another, and the new word's picture among three named pictures.
+  'qvr3-trade': (rng) => {
+    const w = pick(rng, QVR3_CHANGE_SEEN); const t = pick(rng, QVR3_TRADE.filter((x) => x.b === w)); const ss = QVR3_CHANGE[w]; const near = shuffle(rng, QVR3_CHANGE_SEEN.filter((y) => y !== w)).map((y) => [y, (y === t.a ? 9 : 0) + QVR3_CHANGE[y].filter((s) => ss.includes(s)).length]).sort((a, b) => b[1] - a[1]).slice(0, 4).map((x) => x[0]);
+    const two = near.includes(t.a) ? [t.a, pick(rng, near.filter((y) => y !== t.a))] : shuffle(rng, near).slice(0, 2); const three = shuffle(rng, [w, ...two]);
+    return { type: 'choice', story: `Here are three pictures. ${qr9Names(three)} Now listen. ${capFirst(t.a)}. Trade ${t.from} for ${t.to}.`, keyStory: `Listen. ${capFirst(t.a)}. Trade ${t.from} for ${t.to}.`, printedStory: 'Listen to the words, and to the sounds we trade.', prompt: 'Which picture is the new word?', choices: three.map(qvr3Tok), answer: qvr3Tok(w), aboutWords: [w],
+      explain: `${qr9Run(ss)} Trade ${t.from} for ${t.to}, and ${t.a} turns into ${w}.`, visual: null, explainVisual: qvr3Pic(w), whyNot: Object.fromEntries(two.map((y) => [qvr3Tok(y), { name: `The ${y}`, why: y === t.a ? `is the old word, from before the trade. It still has ${t.from}.` : qvr3Why(QVR3_CHANGE[y], ss, 'the new word has') }])), alsoRight: [] };
+  },
+  // Two heard words, and the new sound that came in between them (heardChoices): the wrong ones are the sound that went away and one that stayed.
+  'qvr3-new': (rng) => {
+    const t = pick(rng, QVR3_TRADE.filter((x) => QVR3_CHANGE[x.a].some((s, i) => i !== x.i && qvr3Clear([s, x.from, x.to])))); const stay = pick(rng, QVR3_CHANGE[t.a].filter((s, i) => i !== t.i && qvr3Clear([s, t.from, t.to])));
+    return { type: 'choice', story: `Listen. ${capFirst(t.a)} turns into ${t.b}.`, printedStory: 'Listen. One word turns into another.', prompt: 'Which new sound came in?', printed: 'Tap to hear each sound. Which new sound came in?', choices: shuffle(rng, [t.to, t.from, stay]), answer: t.to, heardChoices: true, aboutWords: [t.a, t.b],
+      explain: `${capFirst(t.from)} went out of ${t.a}, and ${t.to} came in. Now it is ${t.b}.`, visual: null, explainVisual: null, whyNot: { [t.from]: { name: capFirst(t.from), why: `is the sound that went away. It was in ${t.a}, and it is not in ${t.b}.` }, [stay]: { name: capFirst(stay), why: `is in both words, so it stayed where it was.` } }, alsoRight: [] };
+  },
+  // Two heard words, and what happened between them: a sound put in, taken out or traded, each as often as the others.
+  'qvr3-what': (rng) => {
+    const how = pick(rng, ['put', 'out', 'trade']); const p = pick(rng, how === 'trade' ? QVR3_TRADE : QVR3_PUT); const [a, b] = how === 'put' ? [p.base, p.w] : how === 'out' ? [p.w, p.base] : [p.a, p.b]; const [m, n] = [a, b].map((w) => QVR3_CHANGE[w].length); const has = n > m ? 'has more' : n < m ? 'has fewer' : 'has just as many';
+    const why = { put: `would give ${b} more sounds than ${a}, but it ${has}.`, out: `would give ${b} fewer sounds than ${a}, but it ${has}.`, trade: `would leave ${b} as many sounds as ${a}, but it ${has}.` };
+    return { type: 'choice', story: `Listen. ${capFirst(a)}. ${capFirst(b)}.`, printedStory: 'Listen to the two words.', prompt: `What happened when ${a} turned into ${b}?`, printed: 'What happened when the first word turned into the second one?', choices: shuffle(rng, Object.values(QVR3_WHAT)), answer: QVR3_WHAT[how], aboutWords: [a, b],
+      explain: how === 'put' ? `${capFirst(p.s)} went into ${a}, and it turned into ${b}.` : how === 'out' ? `${capFirst(p.s)} came out of ${a}, and ${b} is left.` : `${capFirst(p.from)} went out of ${a}, and ${p.to} took its place.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(Object.keys(QVR3_WHAT).filter((k) => k !== how).map((k) => [QVR3_WHAT[k], { name: { put: 'Putting a sound in', out: 'Taking a sound out', trade: 'Trading a sound' }[k], why: why[k] }])), alsoRight: [] };
+  },
+  // Two changes, one after the other: a sound put in, and then a trade (heardChoices). The wrong ones stop after the first change, or make only one of the two.
+  'qvr3-two': (rng) => {
+    const { p, t } = pick(rng, QVR3_CHAIN); const ss = QVR3_CHANGE[p.w]; const skipped = QVR3_BY_SOUNDS.get(QVR3_CHANGE[p.base].map((s) => (s === t.from ? t.to : s)).join(' '));
+    const third = skipped && skipped !== t.b ? [skipped, `has only the trade in it. We put in ${p.s} first.`] : [p.base, 'is the word we started with, before any change.'];
+    return { type: 'choice', story: `Start with ${p.base}. Put in ${p.s}, ${qvr3Where(ss, p.i)}. Then trade ${t.from} for ${t.to}.`, printedStory: 'Listen. We change the word two times.', prompt: 'Which word do you have at the end?', printed: 'Tap to hear each word. Which word do you have at the end?', choices: shuffle(rng, [t.b, p.w, third[0]]), answer: t.b, heardChoices: true, aboutWords: [p.w, t.b],
+      explain: `${capFirst(p.base)} turns into ${p.w}, and then ${p.w} turns into ${t.b}.`, visual: null, explainVisual: null, whyNot: { [p.w]: { name: capFirst(p.w), why: 'is right after the first change, but one more change comes next.' }, [third[0]]: { name: capFirst(third[0]), why: third[1] } }, alsoRight: [] };
+  },
+});
+
+// Same end, same start: the rows of rhymes, each word with the sound it starts with, spelled more ways than one on purpose, and the rows that start
+// alike. Every word is a real one a child of six knows; made holds the first sounds that make no word with that ending, and what comes out.
+const QVR3_RHYMES = [
+  { end: 'cake', words: 'cake cuh|lake lll|rake rrr|make mmm|bake buh|shake shh|snake sss|break buh', made: 'guh gake|nnn nake|puh pake' }, { end: 'bug', words: 'bug buh|rug rrr|hug huh|mug mmm|tug tuh|dug duh|jug juh|plug puh', made: 'sss sug|wuh wug' },
+  { end: 'bell', words: 'bell buh|well wuh|shell shh|tell tuh|sell sss|fell fff|yell yuh|smell sss', made: 'rrr rell|lll lell|vvv vell' }, { end: 'king', words: 'king cuh|ring rrr|wing wuh|sing sss|swing sss|bring buh', made: 'fff fing|nnn ning|vvv ving' },
+  { end: 'sock', words: 'sock sss|rock rrr|lock lll|clock cuh|block buh|knock nnn|dock duh', made: '' }, { end: 'mop', words: 'mop mmm|hop huh|top tuh|pop puh|shop shh|stop sss|chop chuh', made: 'rrr rop|nnn nop|vvv vop' },
+  { end: 'sun', words: 'sun sss|run rrr|fun fff|bun buh|one wuh|done duh', made: 'lll lun|vvv vun|zzz zun' }, { end: 'pig', words: 'pig puh|wig wuh|big buh|dig duh|twig tuh', made: 'lll lig|mmm mig' },
+  { end: 'bed', words: 'bed buh|red rrr|sled sss|head huh|bread buh|said sss|fed fff', made: 'vvv ved|cuh ked' }, { end: 'van', words: 'van vvv|fan fff|pan puh|can cuh|man mmm|ran rrr|plan puh', made: 'guh gan|zzz zan' },
+  { end: 'kite', words: 'kite cuh|light lll|night nnn|right rrr|white wuh|bite buh|sight sss', made: 'puh pite|vvv vite|juh jite' }, { end: 'jar', words: 'jar juh|car cuh|star sss|far fff', made: '' },
+  { end: 'jump', words: 'jump juh|bump buh|pump puh|lump lll|dump duh|stump sss', made: 'nnn nump|vvv vump|fff fump' }, { end: 'day', words: 'day duh|play puh|say sss|may mmm|way wuh|hay huh|stay sss', made: 'zzz zay|vvv vay' },
+  { end: 'seat', words: 'seat sss|feet fff|meat mmm|heat huh|beat buh|neat nnn|sweet sss', made: 'guh geet|zzz zeet' }, { end: 'cold', words: 'cold cuh|gold guh|hold huh|told tuh|fold fff|sold sss', made: 'nnn nold|vvv vold|lll lold' },
+].map((f) => ({ ...f, words: f.words.split('|').map((x) => x.split(' ')), made: f.made ? f.made.split('|').map((x) => x.split(' ')) : [] }));
+const QVR3_STARTS = Object.fromEntries(`buh ball bus boat bat bear bird|cuh key kite cup car cat cold|sss sun six seal sand city soap|mmm moon map milk mouse mud|puh pig pen pie pot park|duh dog desk door duck dish|fff fish fan four food phone|tuh tent toe ten tooth tub|guh gift goat game girl gum|rrr rug rain road ring rope|nnn nest nose knee nine knife|lll lamp leaf log lion leg|huh hat house hill hose horse|juh jar giraffe jam jet gym`.split('|').map((x) => { const [k, ...ws] = x.split(' '); return [k, ws]; }));
+// Words of those rows that rhyme with one another outside the families above, so a row said to share nothing never holds two of them.
+const QVR3_PAIRED = ['door four', 'dog log', 'bat cat hat', 'house mouse', 'dish fish', 'goat boat', 'ten pen', 'hose nose', 'knee key city', 'soap rope'].map((x) => x.split(' '));
+// The first sound of each picture a line can end with.
+const QVR3_FIRST = Object.fromEntries('tree tuh|house huh|fan fff|hat huh|spoon sss|fish fff|moon mmm|lamp lll|duck duh|boat buh|cake cuh|kite cuh|book buh|ring rrr|sock sss|key cuh|bird buh|sun sss|hill huh|tent tuh|wig wuh|star sss|net nnn|bed buh|hose huh|cup cuh'.split('|').map((x) => x.split(' ')));
+// One word of each kind for a row: rhyming words of one family, no two of them starting alike.
+const qvr3Row = (rng, f, n) => { const out = []; for (const x of shuffle(rng, f.words)) if (out.length < n && out.every((y) => y[1] !== x[1])) out.push(x); return out; };
+const qvr3EndOf = (w) => { const f = QVR3_RHYMES.find((x) => x.words.some((y) => y[0] === w)); const g = QVR3_PAIRED.find((x) => x.includes(w)); return f ? f.end : g ? g[0] : null; };
+const qvr3StartOf = (w) => { const f = QVR3_RHYMES.find((x) => x.words.some((y) => y[0] === w)); return f ? f.words.find((y) => y[0] === w)[1] : Object.keys(QVR3_STARTS).find((k) => QVR3_STARTS[k].includes(w)) || null; };
+// A line whose words all start alike, its first sound, and lines with one word that starts another way: [the line, that word, its first sound].
+const QVR3_LINES = [
+  ['Six silly seals sang.', 'sss', ['Six silly ducks sang.', 'ducks', 'duh'], ['Six happy seals sang.', 'happy', 'huh'], ['Four silly seals sang.', 'four', 'fff']],
+  ['Big bears bake bread.', 'buh', ['Big bears make bread.', 'make', 'mmm'], ['Big dogs bake bread.', 'dogs', 'duh'], ['Hungry bears bake bread.', 'hungry', 'huh']],
+  ['Kind cats carry kites.', 'cuh', ['Kind dogs carry kites.', 'dogs', 'duh'], ['Kind cats fly kites.', 'fly', 'fff'], ['Kind cats carry boxes.', 'boxes', 'buh']],
+  ['Five fish found food.', 'fff', ['Five cats found food.', 'cats', 'cuh'], ['Five fish like food.', 'like', 'lll'], ['Two fish found food.', 'two', 'tuh']],
+  ['Mice make messy muffins.', 'mmm', ['Mice bake messy muffins.', 'bake', 'buh'], ['Mice make sticky muffins.', 'sticky', 'sss'], ['Foxes make messy muffins.', 'foxes', 'fff']],
+  ['Tiny turtles tap toes.', 'tuh', ['Tiny turtles rub toes.', 'rub', 'rrr'], ['Tiny monkeys tap toes.', 'monkeys', 'mmm'], ['Slow turtles tap toes.', 'slow', 'sss']],
+  ['Pink pigs pick peas.', 'puh', ['Pink pigs like peas.', 'like', 'lll'], ['Pink hens pick peas.', 'hens', 'huh'], ['Muddy pigs pick peas.', 'muddy', 'mmm']],
+  ['Little lions love lemons.', 'lll', ['Little lions want lemons.', 'want', 'wuh'], ['Little foxes love lemons.', 'foxes', 'fff'], ['Big lions love lemons.', 'big', 'buh']],
+  ['Rabbits race round rocks.', 'rrr', ['Rabbits hop round rocks.', 'hop', 'huh'], ['Rabbits race past rocks.', 'past', 'puh'], ['Turtles race round rocks.', 'turtles', 'tuh']],
+  ['Nine nice newts nap.', 'nnn', ['Nine nice cats nap.', 'cats', 'cuh'], ['Nine nice newts sing.', 'sing', 'sss'], ['Two nice newts nap.', 'two', 'tuh']],
+  ['Goats get green grapes.', 'guh', ['Goats want green grapes.', 'want', 'wuh'], ['Goats get red grapes.', 'red', 'rrr'], ['Bears get green grapes.', 'bears', 'buh']],
+  ['Dusty dogs dig deep.', 'duh', ['Muddy dogs dig deep.', 'muddy', 'mmm'], ['Dusty dogs swim deep.', 'swim', 'sss'], ['Dusty rabbits dig deep.', 'rabbits', 'rrr']],
+  ['Happy hens hide hats.', 'huh', ['Happy hens find hats.', 'find', 'fff'], ['Happy cows hide hats.', 'cows', 'cuh'], ['Happy hens hide books.', 'books', 'buh']],
+  ['We will wash windows.', 'wuh', ['We will fix windows.', 'fix', 'fff'], ['We can wash windows.', 'can', 'cuh'], ['We will wash dishes.', 'dishes', 'duh']],
+  ['Jolly giants juggle jars.', 'juh', ['Jolly giants carry jars.', 'carry', 'cuh'], ['Jolly bears juggle jars.', 'bears', 'buh'], ['Jolly giants juggle hats.', 'hats', 'huh']],
+];
+// A line with its last word left off, its first sound, the words that keep the start going, and words that do not; a word that rhymes with one of the line's stands first where there is one.
+const QVR3_ENDINGS = [
+  ['Busy bees buzz by a...', 'buh', ['boat', 'bed'], ['tree', 'house', 'fan']], ['Cool cats carry a...', 'cuh', ['cake', 'key', 'cup'], ['hat', 'spoon', 'fish']], ['Silly seals sing to the...', 'sss', ['sun', 'snail'], ['fish', 'moon', 'lamp']],
+  ['Funny fish follow a...', 'fff', ['frog', 'fan'], ['duck', 'boat', 'moon']], ['My mom makes a...', 'mmm', ['map', 'mug'], ['cake', 'hat', 'kite']], ['Tiny turtles take a...', 'tuh', ['tent'], ['cake', 'book', 'ring']],
+  ['Dizzy ducks dance by the...', 'duh', ['door', 'desk'], ['sock', 'lamp', 'house']], ['Happy hens hide a...', 'huh', ['hat', 'hose'], ['ring', 'sock', 'key']], ['Little lambs like the...', 'lll', ['lake', 'leaf'], ['cake', 'bird', 'sock']],
+  ['Red rabbits run to the...', 'rrr', ['rug', 'ring'], ['sun', 'hill', 'tent']], ['Pretty pigs paint a...', 'puh', ['pan', 'pencil'], ['wig', 'star', 'fish']], ['Goofy goats get a...', 'guh', ['gift', 'globe'], ['boat', 'net', 'star']],
+  ['Nice newts need a...', 'nnn', ['net', 'nest'], ['bed', 'hose', 'cup']], ['Wet worms want a...', 'wuh', ['wig', 'web'], ['net', 'sock', 'cake']],
+];
+Object.assign(GENERATORS, {
+  // Three heard words in a row, and the word that comes next (heardChoices): the child works out what the row shares, its end or its start. The wrong
+  // ones go with the last word the other way, or go with nothing.
+  'qvr3-next': (rng) => {
+    const rhyme = rng() < 0.5; let row; let right; let near; let far;
+    if (rhyme) { const f = pick(rng, QVR3_RHYMES); const last = pick(rng, f.words.filter((x) => QVR3_STARTS[x[1]])); const rest = qvr3Row(rng, { words: f.words.filter((x) => x[1] !== last[1]) }, 3); row = [rest[0], rest[1], last]; right = rest[2][0]; near = pick(rng, QVR3_STARTS[last[1]].filter((w) => !f.words.some((x) => x[0] === w))); }
+    else { const s = pick(rng, Object.keys(QVR3_STARTS).filter((k) => QVR3_RHYMES.some((f) => f.words.some((x) => x[1] === k)))); const f = pick(rng, QVR3_RHYMES.filter((x) => x.words.some((y) => y[1] === s))); const last = pick(rng, f.words.filter((y) => y[1] === s)); const two = shuffle(rng, QVR3_STARTS[s].filter((w) => w !== last[0] && qvr3EndOf(w) !== f.end)).slice(0, 3); row = [[two[0], s], [two[1], s], last]; right = two[2]; near = pick(rng, f.words.filter((y) => y[1] !== s && !qr9Near(y[1], s)))[0]; }
+    const starts = row.map((x) => x[1]); const end = qvr3EndOf(row[2][0]); far = pick(rng, Object.values(QVR3_STARTS).flat().filter((w) => w !== near && w !== right && !starts.includes(qvr3StartOf(w)) && !starts.some((k) => qr9Near(k, qvr3StartOf(w))) && qvr3EndOf(w) !== end && qvr3StartOf(w) !== qvr3StartOf(near)));
+    const said = row.map((x) => x[0]); const last = said[2]; const why = { [near]: rhyme ? `starts like ${last}, but these words rhyme, and ${near} does not rhyme with them.` : `rhymes with ${last}, but the words in this row all start with ${row[2][1]}.`, [far]: rhyme ? `does not end like ${said[0]}, ${said[1]} and ${last}.` : `starts with ${qvr3StartOf(far)}, and the words in this row all start with ${row[2][1]}.` };
+    return { type: 'choice', story: `Listen to this row. ${qr9Names(said)}`, printedStory: 'Listen to the words in this row.', prompt: 'Which word comes next in the row?', printed: 'Tap to hear each word. Which word comes next in the row?', choices: shuffle(rng, [right, near, far]), answer: right, heardChoices: true, aboutWords: [rhyme ? `ends like ${end}` : `starts with ${row[2][1]}`],
+      explain: rhyme ? `${qr9Names([...said, right])} They all rhyme.` : `${qr9Names([...said, right])} They all start with ${row[2][1]}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries([near, far].map((w) => [w, { name: capFirst(w), why: why[w] }])), alsoRight: [] };
+  },
+  // Four heard words, and the one that breaks the row (heardChoices): it goes with one of the others the other way, so only the whole row tells.
+  'qvr3-break': (rng) => {
+    const rhyme = rng() < 0.5; let row; let odd; let pal;
+    if (rhyme) { const f = pick(rng, QVR3_RHYMES); pal = pick(rng, f.words.filter((x) => QVR3_STARTS[x[1]])); row = [pal, ...qvr3Row(rng, { words: f.words.filter((x) => x[1] !== pal[1]) }, 2)]; odd = pick(rng, QVR3_STARTS[pal[1]].filter((w) => qvr3EndOf(w) !== f.end)); }
+    else { const f = pick(rng, QVR3_RHYMES); pal = pick(rng, f.words.filter((x) => QVR3_STARTS[x[1]])); const s = pal[1]; row = [pal, ...shuffle(rng, QVR3_STARTS[s].filter((w) => w !== pal[0] && qvr3EndOf(w) !== f.end)).slice(0, 2).map((w) => [w, s])]; odd = pick(rng, f.words.filter((x) => x[1] !== s && !qr9Near(x[1], s)))[0]; }
+    const four = shuffle(rng, [...row.map((x) => x[0]), odd]); const s = row[0][1];
+    return { type: 'choice', story: `Listen to this row. ${qr9Names(four)}`, printedStory: 'Listen to the four words in this row.', prompt: 'Which word breaks the row?', printed: 'Tap to hear each word. Which word breaks the row?', choices: four, answer: odd, heardChoices: true, aboutWords: [rhyme ? `ends like ${qvr3EndOf(row[0][0])}` : `starts with ${s}`],
+      explain: rhyme ? `${capFirst(row[0][0])}, ${row[1][0]} and ${row[2][0]} rhyme. ${capFirst(odd)} starts like ${pal[0]}, but it does not rhyme with them.` : `${capFirst(row[0][0])}, ${row[1][0]} and ${row[2][0]} all start with ${s}. ${capFirst(odd)} rhymes with ${pal[0]}, but it starts with ${qvr3StartOf(odd)}.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(row.map(([w]) => [w, { name: capFirst(w), why: rhyme ? 'rhymes with two of the others, so it belongs in the row.' : `starts with ${s}, and so do two of the others.` }])), alsoRight: [] };
+  },
+  // Three heard words, and what they share: their end, their start or nothing, each as often as the others.
+  'qvr3-share': (rng) => {
+    const how = pick(rng, ['end', 'start', 'none']); let ws;
+    if (how === 'end') ws = qvr3Row(rng, pick(rng, QVR3_RHYMES), 3).map((x) => x[0]); else if (how === 'start') { const l = shuffle(rng, QVR3_STARTS[pick(rng, Object.keys(QVR3_STARTS))]); ws = l.filter((w, i) => !qvr3EndOf(w) || l.findIndex((y) => qvr3EndOf(y) === qvr3EndOf(w)) === i).slice(0, 3); } else { const ks = []; for (const k of shuffle(rng, Object.keys(QVR3_STARTS))) if (ks.length < 3 && ks.every((x) => !qr9Near(x, k))) ks.push(k); ws = ks.map((k) => pick(rng, QVR3_STARTS[k].filter((w) => !qvr3EndOf(w)))); }
+    const [a, b, c] = ws; const st = ws.map(qvr3StartOf); const WAYS = { end: 'They rhyme', start: 'They start the same way', none: 'They do neither' };
+    const why = { end: `would need ${a}, ${b} and ${c} to sound the same at the end, and they do not.`, start: `would need one first sound, but ${a} starts with ${st[0]}, and ${b} starts with ${st[1]}.`, none: how === 'end' ? `would mean every end is different. Say ${a} and ${b} again, and listen to their ends.` : `would mean every start is different. Say ${a} and ${b} again, and listen to their starts.` };
+    return { type: 'choice', story: `Listen. ${qr9Names(ws)}`, printedStory: 'Listen to the three words.', prompt: 'What do these three words do?', choices: shuffle(rng, Object.values(WAYS)), answer: WAYS[how], aboutWords: [how === 'end' ? `ends like ${qvr3EndOf(a)}` : how === 'start' ? `starts with ${st[0]}` : a],
+      explain: how === 'end' ? `${capFirst(a)}, ${b} and ${c} sound the same at the end, so they rhyme.` : how === 'start' ? `${capFirst(a)}, ${b} and ${c} all start with ${st[0]}.` : `${capFirst(a)}, ${b} and ${c} start with three different sounds, and no two of them rhyme.`, visual: null, explainVisual: null,
+      whyNot: Object.fromEntries(Object.keys(WAYS).filter((k) => k !== how).map((k) => [WAYS[k], { name: { end: 'A rhyme', start: 'The same start', none: 'Neither one' }[k], why: why[k] }])), alsoRight: [] };
+  },
+  // Three heard lines, and the one whose every word starts with the same sound (heardChoices): each wrong line has one word that starts another way.
+  'qvr3-line': (rng) => {
+    const [line, s, ...bad] = pick(rng, QVR3_LINES); const two = shuffle(rng, bad).slice(0, 2);
+    return { type: 'choice', story: null, prompt: 'Which line starts every word with the same sound?', printed: 'Tap to hear each line. Which line starts every word with the same sound?', choices: shuffle(rng, [line, ...two.map((x) => x[0])]), answer: line, heardChoices: true, aboutWords: [`starts with ${s}`],
+      explain: `${line} Every word starts with ${s}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(two.map(([l, w, k]) => [l, { name: 'That line', why: `has the word ${w} in it, and ${w} starts with ${k}.` }])), alsoRight: [] };
+  },
+  // Three rhyming words heard, and the first sound that makes one more real word for the row (heardChoices): the other two make no word at all.
+  'qvr3-grow': (rng) => {
+    const f = pick(rng, QVR3_RHYMES.filter((x) => x.made.length > 1)); const ok = f.words.filter((x) => !['shh', 'thh', 'chuh', 'yuh'].includes(x[1]) && x[0].length < 5 && f.words.filter((y) => y[1] === x[1]).length === 1 && !['one', 'done'].includes(x[0])); const pairs = ok.flatMap((x) => f.made.flatMap((a, i) => f.made.slice(i + 1).map((b) => [x, a, b]))).filter(([x, a, b]) => qvr3Clear([x[1], a[0], b[0]])); const [x, a, b] = pick(rng, pairs); const row = qvr3Row(rng, { words: f.words.filter((y) => y !== x && y[1] !== x[1]) }, 3).map((y) => y[0]);
+    return { type: 'choice', story: `Listen to this row. ${qr9Names(row)} Put a new sound at the start, and make one more word that rhymes.`, printedStory: 'Listen to the words in this row. Put a new sound at the start, and make one more word that rhymes.', prompt: 'Which sound makes a real word?', printed: 'Tap to hear each sound. Which sound makes a real word?', choices: shuffle(rng, [x[1], a[0], b[0]]), answer: x[1], heardChoices: true, aboutWords: [`ends like ${f.end}`],
+      explain: `${capFirst(x[1])} makes ${x[0]}, and ${x[0]} rhymes with ${row[0]}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries([a, b].map(([s, w]) => [s, { name: capFirst(s), why: `makes ${w}. It rhymes, but ${w} is not a word.` }])), alsoRight: [] };
+  },
+  // A line whose words all start alike, its last word left off, and the picture that keeps the start going; a wrong one rhymes with a word of the line where there is one.
+  'qvr3-finish': (rng) => {
+    const [line, s, rights, wrongs] = pick(rng, QVR3_ENDINGS); const right = pick(rng, rights); const two = shuffle(rng, wrongs).slice(0, 2); const three = shuffle(rng, [right, ...two]); const lead = line.toLowerCase().split(' ');
+    return { type: 'choice', story: `Listen. ${line} Here are three words. ${qr9Names(three)}`, keyStory: `Listen. ${line}`, printedStory: 'Listen to the line, and to three words.', prompt: 'Which word keeps the start going?', choices: three.map(qvr3Tok), answer: qvr3Tok(right), aboutWords: [`starts with ${s}`],
+      explain: `${line.replace(/\.\.\.$/, '')} ${right}. ${capFirst(right)} starts with ${s}, like ${lead[0]}, ${lead[1]} and ${lead[2]}.`, visual: null, explainVisual: qvr3Pic(right), whyNot: Object.fromEntries(two.map((w) => [qvr3Tok(w), { name: `The ${w}`, why: `starts with ${QVR3_FIRST[w]}, and ${lead[1]} and ${lead[2]} start with ${s}.` }])), alsoRight: [] };
+  },
+});
+// END qvr3
+
 // ---- True books (pass QU, engineer B: A book of true things, Why did they write it? and Words, pictures and sounds). In plain terms: this is
 // the one table of facts the three lessons ask from, and the drawn page of a true book. Each fact says who it is about (who), what it does
 // (does, so "A rabbit" or "It" can start the sentence), which big idea it helps tell (idea, or null), another it could fairly go under too, so it is never
@@ -86192,6 +86554,7 @@ export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'soun
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
   'sounding-out', 'four-sound-words', 'change-a-letter',
   'words-by-sight', 'spell-a-word',   // pass QR (engineer L8): their lines say zzz, vvv and sss
+  'sounds-in-a-row', 'change-one-sound', 'same-end-same-start',   // pass QV (engineer R3): grade 1's words taken apart and put together by ear
   'little-word-at-the-end', 'wait-for-the-last-sound'];   // pass QR (engineer L9): a word's sounds said in a run
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }
 export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {

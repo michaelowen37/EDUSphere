@@ -16534,6 +16534,7 @@ export const COLOR_PAGES = {
   'teach-the-steps': ['D493', 'A big shaggy dog in a round tub full of bubbles in a back yard, a bucket, a towel on a chair and a fence with flowers behind, drawn as an outline to color'],
   'what-i-liked': ['D494', 'A duck sitting at an easel under a tree, painting a picture of a big drum, a pot of brushes beside her, a bear on a log looking at the painting with a smile, four flowers in the grass and two birds on a branch'],
   'find-out-and-show': ['D495', 'A pond with a duck and three ducklings on it, a frog on a lily pad, tall cattails, and a picnic blanket on the grass with an open sketch pad and two crayons, drawn as an outline to color'],
+  'more-shares-smaller': ['D502', 'Four children at a park table sharing one big round pizza cut in four equal parts, each child with an empty plate, a pitcher and four cups beside it, a dog under the table, two trees and a kite in the sky, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -290,6 +290,8 @@ const PICTURE_NAMES = {
   // People, pictures of two people, and a family's food, music, clothes and days (pass OO, engineer EC1: People I know, Things my family
   // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.
   folk: { every: true, unnamed: (h, said) => L.op1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op1Heard(t)})\\b`, 'i').test(said)).map((t) => L.op1Said(`folk:${t}`)) },
+  // Equal groups of real things (pass QV, engineer E5: Count the groups): a line names the things counted.
+  bunch: { every: true, unnamed: (h, said) => { const t = L.QVE5_BUNCHES[String(h.show).split('.')[0]]; return t && new RegExp(`\\b(?:${t.unit}|${t.many})\\b`, 'i').test(said) ? [] : [`the ${t ? t.unit : h.show}`]; } },
 };
 // A group past ten (teens, pass QQ) is a count, so it stands on this list; the rules test's qq4tLesson holds each line to the numbers it shows.
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since

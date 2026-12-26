@@ -20311,34 +20311,114 @@ function GRADE1_MATH_MODULES() { return [
   // forward and backward from any number to 120 with skip counting by twos, fives and tens and a number greater or less than
   // a given one (1.5A, 1.5B, 1.2D, Common Core 1.NBT.A.1), and open number lines (1.2F). Each at the full standard from the start.
   {
+    // Counting on and back past one hundred (rebuilt in pass QV, engineer E5; TEKS 1.5A). Until then this lesson also skip counted, which Count the
+    // groups teaches now, and asked for greater and less numbers (1.2D), which Open number lines teaches. The new idea is one rule both ways: after
+    // a nine the ones go back to zero and a new ten comes, and counting back from a zero the ones go back to nine. The chart is kindergarten's
+    // hundred, run on to 120 (qq6Chart).
     id: 'counting-to-120',
     order: 8,
     title: 'Counting on to 120',
-    tagline: 'Forward, backward, and in jumps',
-    requires: ['tens-and-ones'],
+    tagline: 'Past one hundred, and back again',
+    requires: ['tens-and-ones', 'count-to-100'],
+    requiresWhy: 'Counting on to 120 builds on Count to one hundred, since every new ten past one hundred comes after a nine, the same way it does before one hundred.',
     lesson: {
-      // Full standard from the start (pass LA, TEKS 1.5A, 1.5B, 1.2D; Common Core 1.NBT.A.1): counting on from any number and
-      // back from any number, the new ten after a nine, the hundred after ninety-nine and one hundred twenty after one hundred
-      // nineteen, skip counting by twos, fives and tens to find a total, and a number greater or less than a given number as one
-      // that comes after or before it when you count.
       prose: true,
-      paragraphs: ['You can start counting from any number, not just from one. Start at fifty-seven and count on. Fifty-seven, fifty-eight, fifty-nine, sixty. When you reach a number that ends in nine, the next number starts a new ten. Twenty-nine, then thirty. Ninety-nine, then one hundred. One hundred nineteen, then one hundred twenty. You can count backward too. Start at forty-three and count back. Forty-three, forty-two, forty-one, forty, and the number before forty is thirty-nine.', '**Skip counting** is counting in jumps. Socks come in pairs, so count them by twos. Two, four, six, eight, ten. Five pairs are ten socks. Count by fives when things come in fives, such as fingers on hands. Five, ten, fifteen, twenty, twenty-five. Five hands are twenty-five fingers. Count by tens when things come in tens. Ten, twenty, thirty, forty. Four tens are forty. Skip counting goes all the way up. By tens, ninety, one hundred, one hundred ten, one hundred twenty. To find how many things there are, count the groups in jumps, and the last number you say is the total.', 'A number **greater** than a number comes later when you count. Any number after fifty-two is greater than fifty-two, such as fifty-three or sixty. A number **less** than fifty-two comes before it when you count, such as fifty-one or forty.'],
-      keyIdea: 'Count on or back from any number. Skip count by twos, fives or tens to find a total, and the last number you say is the total. A greater number comes later when you count.',
-      example: { kind: 'sets', groups: 5, each: 2, caption: 'Five pairs of socks. Count by twos, two, four, six, eight, ten. Ten socks.' },
+      paragraphs: ['You can count past one hundred. After one hundred the little count starts again, one hundred one, one hundred two, one hundred three. When the ones reach nine, the next number starts a new ten, so after 109 comes 110. After 119 comes 120.', 'You can count back too, and each number is one less. Right before 104 comes 103. When a number ends in zero, the number right before it ends in nine, so right before 110 comes 109.', 'Counting works from any number. You never have to go back to one. Start at 98 and say ninety-nine, one hundred, one hundred one.'],
+      keyIdea: 'After a nine comes a new ten, past one hundred too. Counting back, right before a zero comes a nine.',
+      example: { kind: 'hundred', rows: [11], marks: [109, 110], caption: 'One hundred nine, one hundred ten. After a nine, a new ten comes.' },
+      pictures: [{ serial: 'P462', alt: 'A boy with curly dark brown hair and brown skin in a green T-shirt and gray shorts, jumping over a red jump rope on a sunny school playground, his teacher clapping beside him', step: 0 }],
       script: [
-        { say: 'You can start counting from any number, not just from one. Start at fifty-seven and count on. Fifty-seven, fifty-eight, fifty-nine, sixty. The number after fifty-nine is sixty, a new ten.', show: { kind: 'openline', from: 50, to: 60, labels: [50, 60], dots: [{ at: 57, name: '57' }, { at: 58, name: '58' }, { at: 59, name: '59' }, { at: 60, name: '60' }] } },
-        { say: 'When you reach a number that ends in nine, the next number starts a new ten. Twenty-nine, then thirty. Ninety-nine, then one hundred. One hundred nineteen, then one hundred twenty.', show: { kind: 'openline', from: 90, to: 120, labels: [90, 100, 110, 120], dots: [{ at: 99, name: '99' }, { at: 100, name: '100' }, { at: 119, name: '119' }, { at: 120, name: '120' }] } },
-        { say: 'You can count backward too. Start at forty-three and count back. Forty-three, forty-two, forty-one, forty. The number before forty is thirty-nine.', show: { kind: 'openline', from: 30, to: 50, labels: [30, 40, 50], dots: [{ at: 43, name: '43' }, { at: 40, name: '40' }, { at: 39, name: '39' }] } },
-        { say: 'Skip counting is counting in jumps. Socks come in pairs, so count them by twos. Two, four, six, eight, ten. Five pairs are ten socks.', show: { kind: 'sets', groups: 5, each: 2 } },
-        { say: 'Count by fives when things come in fives, such as fingers on hands. Five, ten, fifteen, twenty, twenty-five. Five hands are twenty-five fingers.', show: { kind: 'sets', groups: 5, each: 5 } },
-        { say: 'Count by tens when things come in tens. Ten, twenty, thirty, forty. Four tens are forty.', show: { kind: 'sets', groups: 4, each: 10 } },
-        { say: 'Skip counting goes all the way up. By tens, ninety, one hundred, one hundred ten, one hundred twenty. By fives, one hundred five, one hundred ten, one hundred fifteen, one hundred twenty.', show: { kind: 'openline', from: 90, to: 120, labels: [90, 100, 110, 120], dots: [] } },
-        { say: 'To find how many things there are, you do not have to count by ones. Count the groups in jumps, and the last number you say is the total. Two, four, six, eight. Eight socks.', show: { kind: 'sets', groups: 4, each: 2 } },
-        { say: 'A number greater than a number comes later when you count. Any number after fifty-two is greater than fifty-two, such as fifty-three or sixty. A number less than fifty-two comes before it when you count, such as fifty-one or forty.', show: { kind: 'openline', from: 30, to: 70, labels: [30, 40, 50, 60, 70], dots: [{ at: 40, name: '40' }, { at: 52, name: '52' }, { at: 60, name: '60' }] } },
+        { say: 'Esteban jumps rope and counts every jump. Today he gets past one hundred! Which numbers come after one hundred?', show: { kind: 'hundred', rows: [10], marks: [100] } },
+        { say: 'This number chart keeps going. After one hundred come two more rows, all the way to one hundred twenty.', show: { kind: 'hundred', rows: [10, 11, 12], marks: [100, 120] } },
+        { say: 'After one hundred, the little count starts again. One hundred one, one hundred two, one hundred three, and on we go!', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 102, 103] } },
+        { say: 'What comes after one hundred nine? It ends in nine, so a new ten comes. One hundred ten!', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
+        { say: 'You know this rule already. After nine comes ten, after ninety-nine comes one hundred, and after one hundred nine comes one hundred ten.', show: { kind: 'hundred', rows: [1, 10, 11], marks: [9, 10, 99, 100, 109, 110] } },
+        { say: 'Esteban counts his jumps, one hundred seventeen, one hundred eighteen, one hundred nineteen. What comes next? One hundred twenty!', show: { kind: 'hundred', rows: [12], marks: [117, 118, 119, 120] } },
+        { say: 'Now count back. Each number is one less. One hundred four, one hundred three, one hundred two. What comes next, going back? One hundred one.', show: { kind: 'hundred', rows: [11], marks: [101, 102, 103, 104] } },
+        { say: 'What comes right before one hundred ten? It ends in zero, so the number before it ends in nine. One hundred nine!', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
+        { say: 'Count back past one hundred. One hundred two, one hundred one, one hundred, ninety-nine, ninety-eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 99, 100, 101, 102] } },
+        { say: 'Esteban counts one hundred seven, one hundred eight, one hundred ten. Which number did he skip? He skipped one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [107, 108, 110] } },
+        { say: 'This row lost its numbers, all but one hundred thirteen. Which number goes where the question mark is? Count on. One hundred fourteen, one hundred fifteen, one hundred sixteen!', show: { kind: 'hundred', rows: [12], only: [113], hide: 116 } },
+        { say: 'Sometimes you count back to find it. One hundred eight, one hundred seven, one hundred six, one hundred five. The question mark is one hundred five.', show: { kind: 'hundred', rows: [11], only: [108], hide: 105 } },
+        { say: 'Esteban says one hundred, then one hundred ten. Is that right? No! After one hundred comes one hundred one. One hundred ten comes later.', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 110] } },
+        { say: 'Esteban counts back, one hundred twenty, then one hundred nineteen. Is that right? Yes! One hundred nineteen comes right before one hundred twenty.', show: { kind: 'hundred', rows: [12], marks: [119, 120] } },
+        { say: 'So listen for the nine going up, and for the zero going back. That is where the ten changes. One hundred nine, one hundred ten. One hundred ten, one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
+        { say: 'Now you try, with your grown-up. Start at ninety-five and count out loud to one hundred twenty. Then count back as far as you like!', show: { kind: 'hundred', rows: [10, 11, 12], marks: [95, 120] } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.5A in part (recite numbers forward and backward from any given number between 1 and 120; this lesson teaches which number comes next and which comes before, counting forward and backward from any number to 120, and leaves out saying the numbers aloud), 1.5B (skip count by twos, fives, and tens to determine the total number of objects up to 120 in a set) and 1.2D (generate a number that is greater than or less than a given whole number up to 120), and Common Core 1.NBT.A.1 (count to 120, starting at any number less than 120; in this range, read and write numerals and represent a number of objects with a written numeral).'],
-    generators: ['ct1-next', 'ct1-before', 'ct1-fill-forward', 'ct1-fill-backward', 'ct1-skip', 'ct1-total', 'ct1-greater', 'ct1-less', 'ct1-which-count'],
+    sources: ['Aligned with Texas TEKS 1.5A in part (recite numbers forward and backward from any given number between 1 and 120; this lesson teaches which number comes next and which comes right before, counting forward and backward from any number, and leaves out hearing the child recite, which its turn with a grown-up asks for), and Common Core 1.NBT.A.1 in part (count to 120, starting at any number less than 120. In this range, read and write numerals and represent a number of objects with a written numeral; this lesson teaches the count and the numerals that go with it, and leaves out writing the numerals and showing a number of objects, which Writing numbers teaches, and hearing the child count).'],
+    generators: ['qve5-on', 'qve5-back', 'qve5-skip', 'qve5-mark', 'qve5-right'],
+  },
+  {
+    // Counting equal groups in jumps (new in pass QV, engineer E5; TEKS 1.5B). Kindergarten counts by tens; here a child picks the jump from the
+    // group, twos, fives or tens, jumps once for each group, and one more group is one more jump. The groups are drawn as real things (QVE5Bunch).
+    id: 'count-the-groups',
+    order: 8.1,
+    title: 'Count the groups',
+    tagline: 'Jump by twos, fives and tens',
+    requires: ['counting-to-120'],
+    requiresWhy: 'Count the groups builds on Counting on to 120, since counting by fives and tens goes past one hundred, and the child needs those numbers to know how many.',
+    lesson: {
+      prose: true,
+      paragraphs: ['When things come in groups of the same size, you do not have to count one by one. Jump once for each group. Socks come in pairs, so count them by twos. Two, four, six. Three pairs are six socks.', 'A hand has five fingers and a starfish has five arms, so count those by fives. A box of ten crayons or a bundle of ten sticks is counted by tens. Eleven boxes of ten hold 110 crayons.', 'The number of jumps is the number of groups. The last number you say is how many things there are. One more group is one more jump, so 20 fingers and one more hand is 25 fingers.'],
+      keyIdea: 'Jump once for each group. The last number you say tells how many things there are.',
+      example: { kind: 'bunch', show: 'hand.4', caption: 'Four hands. Five, ten, fifteen, twenty. Four hands have twenty fingers.' },
+      pictures: [{ serial: 'P463', alt: 'A girl with black hair in two round puffs and deep brown skin in yellow overalls, sitting on a living room rug and matching socks into pairs beside a laundry basket, her grandpa folding a towel on the couch', step: 0 }],
+      script: [
+        { say: 'Magnolia matches the clean socks. Two socks make a pair, and each pair is one group of two.', show: { kind: 'bunch', show: 'sock.3' } },
+        { say: 'How many socks are there in all? Jump once for each pair. Two, four, six. Six socks!', show: { kind: 'bunch', show: 'sock.3' } },
+        { say: 'Three is how many pairs. Six is how many socks. The last number you say tells how many things there are.', show: { kind: 'bunch', show: 'sock.3' } },
+        { say: 'Each hand has five fingers, so count these fingers by fives. Five, ten, fifteen, twenty. Four hands have twenty fingers.', show: { kind: 'bunch', show: 'hand.4' } },
+        { say: 'Each starfish has five arms. Five, ten, fifteen, twenty, twenty-five, thirty. Do you hear it? Five, then zero, again and again.', show: { kind: 'bunch', show: 'star.6' } },
+        { say: 'Each box holds ten crayons, so count the crayons by tens. Ten, twenty, thirty. Three boxes hold thirty crayons. How many crayons is that? Thirty!', show: { kind: 'bunch', show: 'box.3' } },
+        { say: 'Jumps go past one hundred too. Here are eleven bundles, and each bundle has ten sticks. Eighty, ninety, one hundred, one hundred ten! There are one hundred ten sticks.', show: { kind: 'bunch', show: 'stick.11' } },
+        { say: 'How should we count these shoes? By twos! Each pair has two shoes. By fives would count more shoes than a pair has.', show: { kind: 'bunch', show: 'shoe.5' } },
+        { say: 'How should we count these fingers? By fives! By twos would leave some fingers out.', show: { kind: 'bunch', show: 'hand.3' } },
+        { say: 'Four hands have twenty fingers. Then comes one more hand. How many fingers are there now? One more hand is one more jump, so there are twenty-five fingers.', show: { kind: 'bunch', show: 'hand.5' } },
+        { say: 'Magnolia counts crayons by tens. Ten, twenty, thirty, forty. How many boxes are there? She jumped four times, so there are four boxes.', show: { kind: 'bunch', show: 'box.4' } },
+        { say: 'Magnolia counts these arms by tens. Is that right? No! Each starfish has five arms, so she needs to count by fives.', show: { kind: 'bunch', show: 'star.4' } },
+        { say: 'Magnolia counts these sticks by tens. Is that right? Yes! Each bundle has ten sticks.', show: { kind: 'bunch', show: 'stick.5' } },
+        { say: 'Jumping works when every group has the same number of things. Every pair here has two socks. Look at one group, pick your jump, and jump once for each group.', show: { kind: 'bunch', show: 'sock.7' } },
+        { say: 'Now you try, with your grown-up. Put the shoes at home in pairs, and count them by twos. How many shoes are there?', show: { kind: 'bunch', show: 'shoe.4' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.5B (skip count by twos, fives, and tens to determine the total number of objects up to 120 in a set), and Common Core 1.OA.C.5 in part (relate counting to addition and subtraction (e.g., by counting on 2 to add 2); this lesson teaches that one more group of two, five or ten is one more jump, and leaves out counting on and back by ones to add and subtract, which Adding to 20 and Subtracting to 20 teach).'],
+    generators: ['qve5-total', 'qve5-told', 'qve5-how', 'qve5-more', 'qve5-jumps', 'qve5-by'],
+  },
+  {
+    // Ten more, ten less, and adding or taking away tens (new in pass QV, engineer E5; TEKS 1.5C). The new idea: tens change the tens and leave the
+    // ones alone, so nothing is counted one by one. Shown with groups of ten beside loose ones, and straight up and down the chart.
+    id: 'ten-more-ten-less',
+    order: 8.2,
+    title: 'Ten more, ten less',
+    tagline: 'Change the tens, keep the ones',
+    requires: ['counting-to-120', 'tens-and-ones'],
+    requiresWhy: 'Ten more, ten less builds on Tens and ones, since a child must see the tens and the ones in a number to change one and keep the other.',
+    lesson: {
+      prose: true,
+      paragraphs: ['Thirty-four is three tens and four ones. Add one more ten, and it is four tens and four ones, so ten more than 34 is 44. The tens change, and the ones stay the same.', 'On a number chart, ten more is the number right under, and ten less is the number right above. Right under 45 is 55, and right above 45 is 35. It works past one hundred too, so ten more than 98 is 108.', 'You can add or take away more than one ten. 34 + 20 adds two tens, so it is 54. 80 − 30 takes three tens from eight tens, and five tens are left, so it is 50.'],
+      keyIdea: 'Ten more or ten less changes the tens. The ones stay the same.',
+      example: { kind: 'hundred', rows: [4, 5, 6], marks: [34, 44, 54], caption: 'Thirty-four, forty-four, fifty-four. The tens change, and the four ones stay.' },
+      pictures: [{ serial: 'P464', alt: 'A girl with short straight red hair and light skin with freckles in a blue striped shirt, at a kitchen table with four closed crayon boxes in a row and four loose crayons, setting down one more closed box', step: 0 }],
+      script: [
+        { say: 'Isadora has thirty-four crayons. That is three groups of ten, and four more ones.', show: { kind: 'pair', a: { kind: 'tens', count: 3 }, b: { kind: 'dots', count: 4 } } },
+        { say: 'She gets one more ten. Now she has four tens, and still four ones. Ten more than thirty-four is forty-four.', show: { kind: 'pair', a: { kind: 'tens', count: 4 }, b: { kind: 'dots', count: 4 } } },
+        { say: 'Look at thirty-four and forty-four. The tens changed, and the ones stayed the same. Both end in four.', show: { kind: 'pair', a: { kind: 'letters', text: '34' }, b: { kind: 'letters', text: '44' } } },
+        { say: 'What is ten less than fifty-six? Take one ten away and keep the six ones. That is forty-six.', show: { kind: 'pair', a: { kind: 'tens', count: 4 }, b: { kind: 'dots', count: 6 } } },
+        { say: 'Which number is right under forty-five on the chart? Fifty-five! Going down one row is ten more.', show: { kind: 'hundred', rows: [5, 6], marks: [45, 55] } },
+        { say: 'Which number is right above forty-five on the chart? Thirty-five! Going up one row is ten less.', show: { kind: 'hundred', rows: [4, 5], marks: [35, 45] } },
+        { say: 'It works past one hundred too. What is ten more than ninety-eight? One hundred eight, and it still ends in eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 108] } },
+        { say: 'Turn it around. Fifty-three is ten more than which number? Go up one row, and it is forty-three.', show: { kind: 'hundred', rows: [5, 6], marks: [43, 53] } },
+        { say: 'What is thirty-four plus twenty? Twenty is two tens, so go down two rows. Thirty-four, forty-four, fifty-four!', show: { kind: 'hundred', rows: [4, 5, 6], marks: [34, 44, 54] } },
+        { say: 'You never have to count all twenty. Three tens and two tens are five tens, and the four ones stay. Fifty-four!', show: { kind: 'pair', a: { kind: 'tens', count: 5 }, b: { kind: 'dots', count: 4 } } },
+        { say: 'What is eighty minus thirty? Take three tens away, and go up three rows. Eighty, seventy, sixty, fifty. Five tens are left.', show: { kind: 'hundred', rows: [5, 6, 7, 8], marks: [50, 60, 70, 80] } },
+        { say: 'Isadora says ten more than sixty-seven is sixty-eight. Is that right? No! Sixty-eight is just one more. Ten more is seventy-seven.', show: { kind: 'hundred', rows: [7, 8], marks: [67, 68, 77] } },
+        { say: 'Isadora says ten less than ninety-one is eighty-one. Is that right? Yes! One ten went away, and the one stayed.', show: { kind: 'hundred', rows: [9, 10], marks: [81, 91] } },
+        { say: 'Now you try, with your grown-up. Say any number from eleven to ninety. Then say ten more and ten less, with no counting by ones.', show: { kind: 'hundred', rows: [2, 9], marks: [11, 90] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.5C (use relationships to determine the number that is 10 more and 10 less than a given number up to 120), and Common Core 1.NBT.C.5 in part (given a two-digit number, mentally find 10 more or 10 less than the number, without having to count; explain the reasoning used; this lesson leaves out the child explaining it aloud), 1.NBT.C.4 in part (add within 100, including adding a two-digit number and a one-digit number, and adding a two-digit number and a multiple of 10; this lesson teaches a two-digit number and a multiple of 10, and leaves out adding a one-digit number and making a new ten) and 1.NBT.C.6 in part (subtract multiples of 10 in the range 10-90 from multiples of 10 in the range 10-90 (positive or zero differences); this lesson leaves out a difference of zero and a written method with its reasons).'],
+    generators: ['qve5-ten', 'qve5-under', 'qve5-from', 'qve5-add', 'qve5-take', 'qve5-tens-right'],
   },
   {
     id: 'open-number-lines',
@@ -59873,50 +59953,6 @@ Object.assign(GENERATORS, {
   // The choices are shuffled since pass MM: each list ran in order with its answer in the middle, every time.
 });
 
-// Counting on to 120 (pass LA, TEKS 1.5A, 1.5B, 1.2D). `letters` visuals write the count; `sets` draws equal groups.
-const BY_WORD = { 2: 'twos', 5: 'fives', 10: 'tens' };
-const newTen = (n) => (n % 10 === 9 ? ` ${n} ends in nine, so the next number starts a new ten.` : '');
-Object.assign(GENERATORS, {
-  'ct1-next': (rng) => {
-    const n = randInt(rng, 1, 119);
-    return { type: 'choice', story: null, prompt: `Count on from ${n}. What comes next?`, choices: near1(rng, n + 1, 1, 120, 3), answer: String(n + 1), explain: `After ${n} comes ${n + 1}.${newTen(n)}`, visual: { kind: 'letters', text: `${n}` }, explainVisual: null };
-  },
-  'ct1-before': (rng) => {
-    const n = randInt(rng, 2, 120);
-    return { type: 'choice', story: null, prompt: `Count back from ${n}. What comes just before ${n}?`, choices: near1(rng, n - 1, 1, 120, 3), answer: String(n - 1), explain: `Just before ${n} comes ${n - 1}.` + (n % 10 === 0 ? ` ${n} starts a ten, so the number before it ends in nine.` : ''), visual: { kind: 'letters', text: `${n}` }, explainVisual: null };
-  },
-  'ct1-fill-forward': (rng) => {
-    const n = randInt(rng, 1, 117);
-    return { type: 'choice', story: null, prompt: `Count forward. ${n}, ${n + 1}, ${n + 2}, what comes next?`, choices: near1(rng, n + 3, 1, 120, 3), answer: String(n + 3), explain: `Counting forward adds one each time. After ${n + 2} comes ${n + 3}.${newTen(n + 2)}`, visual: { kind: 'letters', text: `${n} ${n + 1} ${n + 2}` }, explainVisual: null };
-  },
-  'ct1-fill-backward': (rng) => {
-    const n = randInt(rng, 4, 120);
-    return { type: 'choice', story: null, prompt: `Count backward. ${n}, ${n - 1}, ${n - 2}, what comes next?`, choices: near1(rng, n - 3, 1, 120, 3), answer: String(n - 3), explain: `Counting backward takes one away each time. Before ${n - 2} comes ${n - 3}.`, visual: { kind: 'letters', text: `${n} ${n - 1} ${n - 2}` }, explainVisual: null };
-  },
-  'ct1-skip': (rng) => {
-    const by = pick(rng, [2, 5, 10]); const s = by * randInt(rng, 1, Math.floor((120 - 3 * by) / by));
-    return { type: 'choice', story: null, prompt: `Count by ${BY_WORD[by]}. ${s}, ${s + by}, ${s + 2 * by}, what comes next?`, choices: shuffle(rng, [String(s + 3 * by), String(s + 2 * by + 1), String(s + 4 * by)]), answer: String(s + 3 * by), explain: `Counting by ${BY_WORD[by]} adds ${by} each time. ${s + 2 * by} and ${by} is ${s + 3 * by}.`, visual: { kind: 'letters', text: `${s} ${s + by} ${s + 2 * by}` }, explainVisual: null };
-  },
-  'ct1-total': (rng) => {
-    const each = pick(rng, [2, 5, 10]); const groups = randInt(rng, 2, each === 2 ? 12 : each === 5 ? 12 : 12); const total = groups * each;
-    const seq = Array.from({ length: groups }, (_, i) => (i + 1) * each).join(', ');
-    return { type: 'choice', story: `Each group has ${countWords(each)} dots.`, prompt: `Count by ${BY_WORD[each]}. How many dots are there in all?`, choices: shuffle(rng, [String(total), String(total + each), String(total - each)]), answer: String(total), explain: `Count by ${BY_WORD[each]}, ${seq}. ${capFirst(countWords(groups))} groups of ${each} make ${total}, and the last number you say is the total.`, visual: { kind: 'sets', groups, each }, explainVisual: null };
-  },
-  'ct1-greater': (rng) => {
-    const n = randInt(rng, 10, 110); const up = n + randInt(rng, 1, 9); const down = n - randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `Which number is greater than ${n}?`, choices: shuffle(rng, [String(up), String(down), String(n)]), answer: String(up), explain: `${up} comes after ${n} when you count, so it is greater. ${down} comes before ${n}, and ${n} is the same, not greater.`, visual: null, explainVisual: null };
-  },
-  'ct1-less': (rng) => {
-    const n = randInt(rng, 10, 110); const up = n + randInt(rng, 1, 9); const down = n - randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `Which number is less than ${n}?`, choices: shuffle(rng, [String(up), String(down), String(n)]), answer: String(down), explain: `${down} comes before ${n} when you count, so it is less. ${up} comes after ${n}, and ${n} is the same, not less.`, visual: null, explainVisual: null };
-  },
-  'ct1-which-count': (rng) => {
-    const by = pick(rng, [2, 5, 10]); const start = by * randInt(rng, 1, 6); const row = (b, st) => [0, 1, 2, 3].map((i) => st + i * b).join(', ');
-    const others = [2, 5, 10].filter((b) => b !== by).map((b) => row(b, b * randInt(rng, 1, 6)));
-    return { type: 'choice', story: null, prompt: `Which count goes by ${BY_WORD[by]}?`, choices: shuffle(rng, [row(by, start), ...others]), answer: row(by, start), explain: `Counting by ${BY_WORD[by]} adds ${by} each time, so each number is ${by} more than the one before it.`, visual: null, explainVisual: null };
-  },
-});
-
 // Open number lines (pass LA, TEKS 1.2F). A line from a ten to the next ten has a mark for every number.
 const tensBelow = (n) => Math.floor(n / 10) * 10;
 const orderWhy = (a, b, c) => { const [x, y, z] = [a, b, c].sort((p, q) => p - q); return `Look at the tens first, then the ones. ${x} is the least, then ${y}, and ${z} is the greatest. From left to right on the number line, ${x}, ${y}, ${z}.`; };
@@ -60728,10 +60764,12 @@ Object.assign(GENERATORS, {
 // numbers in marks lit with a thick edge, and the number in hide left as an empty space.
 export function qq6Chart(v) {
   const whole = (x) => Number.isInteger(x) && x >= 1; const rows = v && v.rows; const marks = (v && v.marks) || [];
-  if (!Array.isArray(rows) || !rows.length || !rows.every((r, i) => whole(r) && r <= 10 && (i === 0 || r > rows[i - 1]))) return null;
+  if (!Array.isArray(rows) || !rows.length || !rows.every((r, i) => whole(r) && r <= 12 && (i === 0 || r > rows[i - 1]))) return null;
   const on = (n) => whole(n) && rows.includes(Math.ceil(n / 10));
   if (!Array.isArray(marks) || !marks.every(on) || (v.hide !== undefined && (!on(v.hide) || marks.includes(v.hide)))) return null;
-  return rows.map((r) => ({ row: r, cells: Array.from({ length: 10 }, (_, i) => { const n = (r - 1) * 10 + i + 1; return { n, lit: marks.includes(n), empty: n === v.hide }; }) }));
+  // Since pass QV (engineer E5) the chart runs on to 120, rows 11 and 12, and only names the few numbers left on a chart that lost the rest.
+  if (v.only !== undefined && (!Array.isArray(v.only) || !v.only.length || v.hide === undefined || marks.length || !v.only.every((n) => on(n) && n !== v.hide))) return null;
+  return rows.map((r) => ({ row: r, cells: Array.from({ length: 10 }, (_, i) => { const n = (r - 1) * 10 + i + 1; return { n, lit: marks.includes(n), empty: n === v.hide, blank: !!v.only && !v.only.includes(n) && n !== v.hide }; }) }));
 }
 const qq6Choices = (rng, answer, wrong) => shuffle(rng, [answer, ...wrong.map(([c]) => c)].map(String));
 // A pair of right answers ten apart for Is that right?, half the time two new tens. The first is said in half of the questions and the other
@@ -60781,6 +60819,169 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: `Thea says ${n}, then ${said}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
       explain: yes ? `After ${qq6Word(n)} comes ${qq6Word(t)}, so Thea is right.` : `After ${qq6Word(n)} comes ${qq6Word(t)}, not ${qq6Word(said)}.`, visual: null, explainVisual: { kind: 'hundred', rows: [...new Set([n, t].map((x) => Math.ceil(x / 10)))], marks: [n, t] },
       whyNot: yes ? { No: { name: 'No', why: `would mean ${qq6Word(said)} does not come next after ${qq6Word(n)}, and it does.` } } : { Yes: { name: 'Yes', why: `would mean ${qq6Word(said)} comes next after ${qq6Word(n)}, and it does not.` } }, alsoRight: [], aboutWords: [`kh ${t}`] };
+  },
+});
+
+// Counting on to 120, Count the groups, and Ten more, ten less (pass QV, engineer E5; TEKS 1.5A, 1.5B and 1.5C). In plain terms: these banks
+// deal the questions of the three lessons. Every answer is worked out by adding or counting, and every wrong number is a slip a child could
+// make, with the reason it is wrong beside it.
+// Four helpers. The choices, the answer among its wrong numbers; the reasons, each number printed as a numeral; a number from a list half the
+// time and from a range the other half, so the hard spots (a new ten, past one hundred) come often; and the rows of the chart that hold some numbers.
+const qve5Pick = (rng, answer, pool, k, most = 200) => { const wrong = qq6Near(rng, answer, pool, k, most); return { choices: qq6Choices(rng, answer, wrong), answer: String(answer), whyNot: Object.fromEntries(wrong.map(([c, why]) => [String(c), { name: String(c), why }])), alsoRight: [] }; };
+const qve5Often = (rng, list, lo, hi) => (rng() < 0.5 ? pick(rng, list) : randInt(rng, lo, hi));
+const qve5Rows = (ns) => [...new Set(ns.map((n) => Math.ceil(n / 10)))].sort((a, b) => a - b);
+const qve5On = (marks) => ({ kind: 'hundred', rows: qve5Rows(marks), marks });
+const qve5Why = (n) => (n % 10 === 9 ? `${n} ends in nine, so a new ten comes. ` : '');
+const qve5WhyBack = (n) => (n % 10 === 0 ? `${n} ends in zero, so the number right before it ends in nine. ` : '');
+Object.assign(GENERATORS, {
+  // The next number, past one hundred: after two numbers heard, or after one.
+  'qve5-on': (rng) => {
+    const n = qve5Often(rng, [99, 100, 109, 110, 119], 95, 119); const a = n + 1; const run = rng() < 0.5; const past = 'goes back, and he is counting up.'; const before = `comes before ${n}, not after it.`;
+    const q = qve5Pick(rng, a, [[n - 1, run ? 'is a number he just said.' : before], [n, run ? 'is a number he just said.' : 'is where the question starts.'], [a - 10, run ? past : before], [a + 1, 'skips a number.'], [a + 2, 'skips two numbers.'], [a + 10, 'skips ten numbers.'], ...(n % 10 === 0 || n % 10 === 9 ? [[200, 'is much too far. Just one more jump came.']] : [])], 3);
+    return { type: 'choice', story: run ? `Esteban counts his jumps, ${n - 1}, ${n}.` : 'Esteban counts his jumps.', prompt: run ? 'What comes next?' : `What comes after ${n}?`, ...q,
+      explain: `${qve5Why(n)}After ${n} comes ${a}.`, visual: null, explainVisual: qve5On([n, a]), aboutWords: [`ct ${a}`] };
+  },
+  // The number right before: counting back from two numbers heard, or from one.
+  'qve5-back': (rng) => {
+    const n = qve5Often(rng, [30, 50, 80, 100, 101, 110, 111, 119], 21, 119); const a = n - 1; const run = rng() < 0.5;
+    const q = qve5Pick(rng, a, [[n + 1, run ? 'is a number he just said.' : `comes after ${n}, not before it.`], ...(n % 10 === 0 ? [[n - 10, 'is a whole ten less, and going back is one less.']] : []), [n, run ? 'is a number he just said.' : 'is where the question starts.'], [a - 1, 'skips a number.'], [a - 2, 'skips two numbers.'], [a - 10, 'skips ten numbers.'], [a + 10, run ? 'goes up, and he is counting back.' : `comes after ${n}, not before it.`]], 3, 130);
+    return { type: 'choice', story: run ? `Esteban counts back, ${n + 1}, ${n}.` : 'Esteban counts back.', prompt: run ? 'What comes next, going back?' : `What comes right before ${n}?`, ...q,
+      explain: `${qve5WhyBack(n)}Right before ${n} comes ${a}.`, visual: null, explainVisual: qve5On([a, n]), aboutWords: [`ct ${a}`] };
+  },
+  // The number left out of a count, up or back, often a new ten. One wrong number at least is one he never said.
+  'qve5-skip': (rng) => {
+    const x = qve5Often(rng, [100, 101, 109, 110, 111], 96, 118); const up = rng() < 0.5; const said = rng() < 0.5 ? [x - 2, x - 1, x + 1] : [x - 1, x + 1, x + 2]; const heard = 'is a number he said.'; const low = 'is less than every number he said.'; const high = 'is more than every number he said.';
+    let q = null; while (!q || q.choices.every((c) => c === q.answer || said.includes(Number(c)))) q = qve5Pick(rng, x, [...said.map((c) => [c, heard]), [said[0] - 1, low], [x - 10, low], [said[2] + 1, high], [x + 10, high]], 3);
+    const run = [...said, x].sort((p, r) => (up ? p - r : r - p));
+    return { type: 'choice', story: `Esteban counts ${up ? '' : 'back, '}${(up ? said : [...said].reverse()).join(', ')}.`, prompt: 'Which number did he skip?', ...q,
+      explain: `The whole count is ${run.join(', ')}. He skipped ${x}.`, visual: null, explainVisual: qve5On(said), aboutWords: [`ct ${x}`] };
+  },
+  // A row of the chart with one number left on it and a question mark two to four squares away, on either side. Two numbers of one row, never a
+  // row that ends the count wrong.
+  'qve5-mark': (rng) => {
+    const row = pick(rng, [9, 10, 11, 11, 12, 12]); const far = randInt(rng, 2, 4); const up = rng() < 0.5; const i = randInt(rng, 1, 10 - far); const lo = (row - 1) * 10 + i; const [p, h] = up ? [lo, lo + far] : [lo + far, lo];
+    const q = qve5Pick(rng, h, [[p, 'is on the chart already.'], [h + 1, !up ? 'stops one square too soon.' : h % 10 === 0 ? 'starts the next row.' : 'is one square past the question mark.'], [h - 1, up ? 'stops one square too soon.' : h % 10 === 1 ? 'ends the row above.' : 'is one square past the question mark.'], ...[h + 2, h - 2].filter((x) => Math.ceil(x / 10) === row).map((x) => [x, (x > h) === up ? 'is two squares past the question mark.' : 'stops two squares too soon.']), [h - 10, 'is right above this row.'], ...(h + 10 <= 120 ? [[h + 10, 'is right below this row.']] : [])], 3);
+    const steps = Array.from({ length: far }, (_, j) => p + (up ? j + 1 : -j - 1));
+    return { type: 'choice', story: null, prompt: 'Which number goes where the question mark is?', ...q,
+      explain: `Start at ${p} and count ${up ? 'on' : 'back'}, ${steps.join(', ')}. The question mark is ${h}.`, visual: { kind: 'hundred', rows: [row], only: [p], hide: h }, explainVisual: qve5On([p, h]), aboutWords: [`ct ${h}`] };
+  },
+  // Is the next number right, up or back? Half are. Two right answers are dealt together, and each is said as often when it is wrong as when it
+  // is right, so neither the number heard first nor the number heard last tells yes from no.
+  'qve5-right': (rng) => {
+    const up = rng() < 0.5; const t = randInt(rng, 91, 109); const two = rng() < 0.5 ? (up ? pick(rng, [[100, 110], [101, 110], [110, 120], [101, 111]]) : pick(rng, [[99, 109], [109, 119], [100, 109], [99, 110]])) : [t, t + 10];
+    const [right, other] = shuffle(rng, two); const n = up ? right - 1 : right + 1; const yes = rng() < 0.5; const said = yes ? right : other; const how = up ? `come next after ${n}` : `come right before ${n}`; const does = how.replace('come', 'comes');
+    return { type: 'choice', story: `Esteban ${up ? 'says' : 'counts back,'} ${n}, then ${said}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: `${up ? `After ${n}` : `Right before ${n}`} comes ${right}${yes ? ', so Esteban is right' : `, not ${said}`}.`, visual: null, explainVisual: qve5On([n, right].sort((a, b) => a - b)),
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${said} does not ${how}, and it does.` } } : { Yes: { name: 'Yes', why: `would mean ${said} ${does}, and it does not.` } }, alsoRight: [], aboutWords: [`ct ${right}`] };
+  },
+});
+
+// Count the groups. The things that come in groups: how many are in each group, the group's name for one and for more, and the things counted.
+export const QVE5_BUNCHES = {
+  sock: { each: 2, one: 'pair', many: 'pairs', unit: 'socks', has: 'has' }, shoe: { each: 2, one: 'pair', many: 'pairs', unit: 'shoes', has: 'has' },
+  hand: { each: 5, one: 'hand', many: 'hands', unit: 'fingers', has: 'has' }, star: { each: 5, one: 'starfish', many: 'starfish', unit: 'arms', has: 'has' },
+  box: { each: 10, one: 'box', many: 'boxes', unit: 'crayons', has: 'holds' }, stick: { each: 10, one: 'bundle', many: 'bundles', unit: 'sticks', has: 'has' },
+};
+// What the drawing kind bunch shows ('hand.4' is four hands), laid out in rows of five, or of four for things in tens; null when it cannot be drawn.
+export function qve5Bunch(show) {
+  const m = /^([a-z]+)\.(\d+)$/.exec(String(show || '')); if (!m || !Object.prototype.hasOwnProperty.call(QVE5_BUNCHES, m[1])) return null; const n = Number(m[2]); const t = QVE5_BUNCHES[m[1]];
+  if (n < 1 || n > 12) return null; const across = Math.min(n, t.each === 10 ? 4 : 5);
+  return { thing: m[1], n, each: t.each, total: n * t.each, across, down: Math.ceil(n / across), said: `${n} ${n === 1 ? t.one : t.many}${t.each === 2 ? ` of ${t.unit}` : t.each === 10 ? ` of ten ${t.unit}` : ''}` };
+}
+const QVE5_BY = { 2: 'By twos', 5: 'By fives', 10: 'By tens' }; const qve5By = (each) => QVE5_BY[each].toLowerCase();
+const qve5Jumps = (each, n) => Array.from({ length: n }, (_, i) => (i + 1) * each).join(', ');
+// One of the six things, twos, fives and tens each a third of the time, and one of its group in words.
+const qve5Thing = (rng) => { const id = pick(rng, Object.keys(QVE5_BUNCHES)); const t = QVE5_BUNCHES[id]; return { id, ...t, holds: `Each ${t.one} ${t.has} ${t.each} ${t.unit}.`, groups: t.each === 2 ? `pairs of ${t.unit}` : t.many }; };
+// The wrong totals of some equal groups: the groups counted in place of the things, one group too many or too few, and the wrong jump.
+const qve5Totals = (t, n) => { const a = n * t.each; const wrong = t.each === 2 ? [5] : t.each === 5 ? [10, 2] : [5]; return [[n, `is how many ${t.many} there are, not ${t.unit}.`], [a + t.each, `counts one ${t.one} too many.`], [a - t.each, `leaves out one ${t.one}.`], [a + 2 * t.each, `counts two ${t.many} too many.`], [a + 1, 'is one more than the last jump.'], ...wrong.map((j) => [n * j, `counts ${qve5By(j)}, and that jump does not fit this group.`])]; };
+Object.assign(GENERATORS, {
+  // How many things in all, from the picture.
+  'qve5-total': (rng) => {
+    const t = qve5Thing(rng); const n = randInt(rng, 3, t.each === 5 ? 10 : 12); const a = n * t.each;
+    return { type: 'choice', story: t.holds, prompt: `How many ${t.unit} are there in all?`, ...qve5Pick(rng, a, qve5Totals(t, n), 3),
+      explain: `Jump once for each ${t.one}, ${qve5Jumps(t.each, n)}. There are ${a} ${t.unit}.`, visual: { kind: 'bunch', show: `${t.id}.${n}` }, explainVisual: null, aboutWords: [`cg ${t.each} ${n}`] };
+  },
+  // The same with no picture: the child jumps in their head, or on their fingers.
+  'qve5-told': (rng) => {
+    const t = qve5Thing(rng); const n = randInt(rng, 3, t.each === 2 ? 8 : 12); const a = n * t.each;
+    return { type: 'choice', story: `${t.id === 'hand' ? `${n} hands are up` : `Magnolia sees ${n} ${t.groups}`}. ${t.holds}`, prompt: `How many ${t.unit} is that?`, ...qve5Pick(rng, a, qve5Totals(t, n), 3),
+      explain: `Count ${qve5By(t.each)}, one jump for each ${t.one}, ${qve5Jumps(t.each, n)}. That is ${a} ${t.unit}.`, visual: null, explainVisual: { kind: 'bunch', show: `${t.id}.${n}` }, aboutWords: [`cg ${t.each} ${n}`] };
+  },
+  // Which jump fits the group.
+  'qve5-how': (rng) => {
+    const t = qve5Thing(rng); const n = randInt(rng, 3, 8);
+    return { type: 'choice', story: null, prompt: `How should we count these ${t.unit}?`, choices: shuffle(rng, Object.values(QVE5_BY)), answer: QVE5_BY[t.each],
+      explain: `${t.holds} So count ${qve5By(t.each)}, one jump for each ${t.one}.`, visual: { kind: 'bunch', show: `${t.id}.${n}` }, explainVisual: null,
+      whyNot: Object.fromEntries([2, 5, 10].filter((j) => j !== t.each).map((j) => [QVE5_BY[j], { name: QVE5_BY[j], why: j < t.each ? `would leave out some ${t.unit} in each ${t.one}.` : `would count more ${t.unit} than each ${t.one} ${t.has}.` }])), alsoRight: [], aboutWords: [`how ${t.id}`] };
+  },
+  // One more group is one more jump: counting on from a total by two, five or ten.
+  'qve5-more': (rng) => {
+    const t = qve5Thing(rng); const n = randInt(rng, 3, 11); const was = n * t.each; const a = was + t.each;
+    const q = qve5Pick(rng, a, [[was, 'is how many there were before.'], [was + 1, `adds just one, and one ${t.one} ${t.has} more than that.`], [a + t.each, `adds two ${t.many}, and just one came.`], [n + 1, `is how many ${t.many} there are now.`], [a + 2 * t.each, `adds three ${t.many}, and just one came.`], [a + 1, `is one too many. ${t.holds}`]], 3);
+    return { type: 'choice', story: `${n} ${t.groups} ${t.has === 'holds' ? 'hold' : t.each === 2 ? 'are' : 'have'} ${was} ${t.unit}. Then comes one more ${t.one}.`, prompt: `How many ${t.unit} are there now?`, ...q,
+      explain: `One more ${t.one} is one more jump of ${t.each}. After ${was} comes ${a}.`, visual: null, explainVisual: { kind: 'bunch', show: `${t.id}.${n + 1}` }, aboutWords: [`cg ${t.each} ${n + 1}`] };
+  },
+  // The jumps told, the groups asked: the number of jumps is the number of groups.
+  'qve5-jumps': (rng) => {
+    const t = qve5Thing(rng); const n = randInt(rng, 4, 8); const last = n * t.each;
+    const q = qve5Pick(rng, n, [[last, `is how many ${t.unit} there are, not ${t.many}.`], [n + 1, 'counts one jump too many.'], [n - 1, 'leaves out one jump.'], [n + 2, 'counts two jumps too many.'], [n - 2, 'leaves out two jumps.'], [n - 3, 'leaves out three jumps.']], 3);
+    return { type: 'choice', story: `Magnolia counts ${t.unit} ${qve5By(t.each)}, ${qve5Jumps(t.each, n)}.`, prompt: `How many ${t.groups} are there?`, ...q,
+      explain: `She jumped ${n} times, once for each ${t.one}. So there are ${n} ${t.groups}.`, visual: null, explainVisual: { kind: 'bunch', show: `${t.id}.${n}` }, aboutWords: [`cg ${t.each} ${n}`] };
+  },
+  // Does her jump fit the group? Half do, whichever jump is heard and whichever thing is shown.
+  'qve5-by': (rng) => {
+    const t = qve5Thing(rng); const n = randInt(rng, 3, 8); const yes = rng() < 0.5; const j = yes ? t.each : pick(rng, [2, 5, 10].filter((x) => x !== t.each));
+    return { type: 'choice', story: `Magnolia counts these ${t.unit} ${qve5By(j)}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: `${t.holds} ${yes ? `So counting ${qve5By(j)} is right.` : `So she needs to count ${qve5By(t.each)}, not ${qve5By(j)}.`}`, visual: { kind: 'bunch', show: `${t.id}.${n}` }, explainVisual: null,
+      whyNot: yes ? { No: { name: 'No', why: `would mean each ${t.one} does not ${t.has === 'holds' ? 'hold' : 'have'} ${t.each} ${t.unit}, and it does.` } } : { Yes: { name: 'Yes', why: `would mean each ${t.one} ${t.has} ${j} ${t.unit}, and it does not.` } }, alsoRight: [], aboutWords: [`how ${t.id}`] };
+  },
+});
+
+// Ten more, ten less. The wrong numbers beside a number ten away: one away in place of ten, the wrong way, two tens, and the ones changed.
+const qve5Tens = (n, up) => { const a = n + (up ? 10 : -10); const more = up ? 'more' : 'less'; const less = up ? 'less' : 'more';
+  return [[n + (up ? 1 : -1), `is just one ${more} than ${n}.`], [n + (up ? -10 : 10), `is ten ${less} than ${n}, not ten ${more}.`], [n + (up ? 20 : -20), `is two tens ${more} than ${n}.`], [n + (up ? 30 : -30), `is three tens ${more} than ${n}.`], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']]; };
+const qve5TenKey = (n, a) => [`tm ${Math.min(n, a)}`];
+Object.assign(GENERATORS, {
+  // Ten more or ten less than a number, often near one hundred, where the tens go up past nine.
+  'qve5-ten': (rng) => {
+    const up = rng() < 0.5; const n = rng() < 0.4 ? (up ? randInt(rng, 90, 110) : randInt(rng, 100, 120)) : (up ? randInt(rng, 11, 89) : randInt(rng, 22, 99)); const a = n + (up ? 10 : -10); const way = up ? 'more' : 'less';
+    return { type: 'choice', story: null, prompt: `What is ten ${way} than ${n}?`, ...qve5Pick(rng, a, qve5Tens(n, up), 3, 130),
+      explain: `One ten ${up ? 'comes' : 'goes away'}, and the ones stay the same. Ten ${way} than ${n} is ${a}.`, visual: null, explainVisual: qve5On([n, a].sort((x, y) => x - y)), aboutWords: qve5TenKey(n, a) };
+  },
+  // Straight down or straight up the chart, with only the number's own row in sight.
+  'qve5-under': (rng) => {
+    const up = rng() < 0.5; const n = up ? randInt(rng, 11, 110) : randInt(rng, 21, 120); const a = n + (up ? 10 : -10); const [where, not] = up ? ['under', 'above'] : ['above', 'under']; const end = n % 10;
+    const pool = [[n + 1, `is right beside ${n}, not ${where} it.`], [n - 1, `is right beside ${n}, not ${where} it.`], [n + (up ? -10 : 10), `is right ${not} ${n}, not ${where} it.`], [a + 1, `is ${where} ${n + 1}, not ${where} ${n}.`], [a - 1, `is ${where} ${n - 1}, not ${where} ${n}.`], [n + (up ? 20 : -20), `is two rows ${where} ${n}.`], [n + (up ? 30 : -30), `is three rows ${where} ${n}.`]].filter(([c]) => c <= 120 && (end !== 0 || (c !== n + 1 && c !== a + 1)) && (end !== 1 || (c !== n - 1 && c !== a - 1)));
+    return { type: 'choice', story: null, prompt: `Which number is right ${where} ${n} on the chart?`, ...qve5Pick(rng, a, pool, 3, 120),
+      explain: `Going ${up ? 'down' : 'up'} one row is ten ${up ? 'more' : 'less'}. Right ${where} ${n} is ${a}.`, visual: { kind: 'hundred', rows: [Math.ceil(n / 10)], marks: [n] }, explainVisual: qve5On([n, a].sort((x, y) => x - y)), aboutWords: qve5TenKey(n, a) };
+  },
+  // The question turned around: the number that this one is ten more, or ten less, than.
+  'qve5-from': (rng) => {
+    const more = rng() < 0.5; const n = more ? randInt(rng, 21, 119) : randInt(rng, 11, 109); const a = n + (more ? -10 : 10); const w = more ? 'more' : 'less'; const o = more ? 'less' : 'more';
+    const q = qve5Pick(rng, a, [[n + (more ? 10 : -10), `is ten ${w} than ${n}, so it goes the wrong way.`], [n + (more ? -1 : 1), `is just one ${o} than ${n}.`], [n + (more ? -20 : 20), `is two tens ${o} than ${n}.`], [n + (more ? -30 : 30), `is three tens ${o} than ${n}.`], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']], 3, 130);
+    return { type: 'choice', story: null, prompt: `${n} is ten ${w} than which number?`, ...q,
+      explain: `Ten ${w} than ${a} is ${n}. The ones stay the same.`, visual: null, explainVisual: qve5On([n, a].sort((x, y) => x - y)), aboutWords: qve5TenKey(n, a) };
+  },
+  // A two-digit number and some tens, under one hundred.
+  'qve5-add': (rng) => {
+    const t = randInt(rng, 2, 6); const n = randInt(rng, 1, 9 - t) * 10 + randInt(rng, 1, 9); const a = n + t * 10;
+    const q = qve5Pick(rng, a, [[n + t, `adds ${t} ones, not ${t} tens.`], [a - 10, 'leaves out one ten.'], [a + 10, 'adds one ten too many.'], [a + 20, 'adds two tens too many.'], [a + 1, 'changes the ones, and the ones stay the same.'], [a - 1, 'changes the ones, and the ones stay the same.']], 3);
+    return { type: 'choice', story: null, prompt: `What is ${n} + ${t * 10}?`, ...q,
+      explain: `${t * 10} is ${t} tens. ${Math.floor(n / 10)} ${n < 20 ? 'ten' : 'tens'} and ${t} tens are ${Math.floor(a / 10)} tens, and the ones stay ${n % 10}. That is ${a}.`, visual: { kind: 'pair', a: { kind: 'tens', count: Math.floor(n / 10) }, b: { kind: 'dots', count: n % 10 } }, explainVisual: { kind: 'pair', a: { kind: 'tens', count: Math.floor(a / 10) }, b: { kind: 'dots', count: a % 10 } }, aboutWords: [`add ${n} ${t}`] };
+  },
+  // Tens taken from tens. The start is drawn, and the tens left are the child's to find.
+  'qve5-take': (rng) => {
+    const left = randInt(rng, 2, 7); const y = randInt(rng, 1, 9 - left); const x = left + y; const a = left * 10;   // the tens left are dealt evenly, so no one answer comes most often
+    const q = qve5Pick(rng, a, [[x * 10 - y, `takes away only ${y}.`], [a + 10, y === 1 ? 'is the number we started with.' : 'takes away too few tens.'], [a - 10, 'takes away too many tens.'], [a - 20, 'takes away too many tens.'], [(x + y) * 10, 'adds the tens, and the minus sign says take away.'], [x - y, 'counts the tens that are left, not what is in them.']], 3);
+    return { type: 'choice', story: null, prompt: `What is ${x * 10} − ${y * 10}?`, ...q,
+      explain: `${x} tens take away ${y} ${y === 1 ? 'ten' : 'tens'} is ${x - y} tens. That is ${a}.`, visual: { kind: 'tens', count: x }, explainVisual: { kind: 'tens', count: x - y }, aboutWords: [`take ${x} ${y}`] };
+  },
+  // Is her ten more or ten less right? Half are, and she says more in half of the right ones and half of the wrong ones.
+  'qve5-tens-right': (rng) => {
+    const up = rng() < 0.5; const n = randInt(rng, 31, 99); const a = n + (up ? 10 : -10); const yes = rng() < 0.5; const way = up ? 'more' : 'less'; const said = yes ? a : pick(rng, [n + (up ? 1 : -1), n + (up ? -10 : 10), n + (up ? 20 : -20)]);
+    return { type: 'choice', story: `Isadora says ten ${way} than ${n} is ${said}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+      explain: `Ten ${way} than ${n} is ${a}${yes ? ', so Isadora is right' : `, not ${said}`}.`, visual: null, explainVisual: qve5On([n, a].sort((p, r) => p - r)),
+      whyNot: yes ? { No: { name: 'No', why: `would mean ${said} is not ten ${way} than ${n}, and it is.` } } : { Yes: { name: 'Yes', why: `would mean ${said} is ten ${way} than ${n}, and it is not.` } }, alsoRight: [], aboutWords: qve5TenKey(n, a) };
   },
 });
 

@@ -3332,7 +3332,8 @@ function QQ6Split({ visual, k = 1 }) {
 
 // A hundred chart (pass QQ, engineer KC6: Count to one hundred), drawn from qq6Chart in logic.mjs. In plain terms: rows of ten numbers in
 // squares, only the rows asked for, so each number stays big on a phone. A lit number has a gold square and a thick dark edge, and a hidden
-// one is an empty square with the same thick edge. Rows that are not next to each other on the chart stand a little apart.
+// one is an empty square with the same thick edge. Since pass QV (engineer E5) the rows run on to 120, and a chart that lost its numbers (only)
+// keeps one or two of them, its other squares empty and a question mark in the hidden one. Rows that are not next to each other on the chart stand a little apart.
 function QQ6Hundred({ visual, k = 1 }) {
   const f = qq6Chart(visual); if (!f) return null;
   const cell = 32; const tall = f.length > 5 ? 25 : 32; let y = 3; const tops = f.map((r, i) => { if (i) y += tall + (r.row === f[i - 1].row + 1 ? 0 : 12); return y; });
@@ -3341,8 +3342,34 @@ function QQ6Hundred({ visual, k = 1 }) {
   const cells = f.flatMap((r, i) => r.cells.map((c, j) => ({ ...c, x: 3 + j * cell, y: tops[i] }))).sort((p, q) => Number(strong(p)) - Number(strong(q)));
   const rows = f.map((r) => `${r.cells[0].n} to ${r.cells[9].n}`).join(', ');
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={Math.round(w * k)} height={Math.round(h * k)} role="img" aria-label={`A hundred chart, ${rows}${cells.some((c) => c.empty) ? ', with one empty space' : ''}`} data-hundred={f.map((r) => r.row).join('.')} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }}>
-      {cells.map((c) => <g key={c.n} {...(c.empty ? { 'data-hundred-empty': '' } : {})}><rect x={c.x} y={c.y} width={cell} height={tall} fill={c.lit ? '#F6D77A' : '#FFFFFF'} stroke={strong(c) ? OH1_INK : PAPER_GRAY} strokeWidth={strong(c) ? 3 : 1.4} />{!c.empty && <text x={c.x + cell / 2} y={c.y + tall / 2 + 5.6} textAnchor="middle" fontFamily={FONT} fontSize={c.n === 100 ? 15 : 16} fontWeight="700" fill={OH1_INK}>{c.n}</text>}</g>)}
+    <svg viewBox={`0 0 ${w} ${h}`} width={Math.round(w * k)} height={Math.round(h * k)} role="img" aria-label={`A ${f[f.length - 1].row > 10 ? 'number' : 'hundred'} chart, ${rows}${visual.only ? `, with only ${visual.only.join(' and ')} left on it and one question mark` : cells.some((c) => c.empty) ? ', with one empty space' : ''}`} data-hundred={f.map((r) => r.row).join('.')} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }}>
+      {cells.map((c) => <g key={c.n} {...(c.empty ? { 'data-hundred-empty': '' } : {})}><rect x={c.x} y={c.y} width={cell} height={tall} fill={c.lit ? '#F6D77A' : '#FFFFFF'} stroke={strong(c) ? OH1_INK : PAPER_GRAY} strokeWidth={strong(c) ? 3 : 1.4} />{(!c.empty || visual.only) && !c.blank && <text x={c.x + cell / 2} y={c.y + tall / 2 + 5.6} textAnchor="middle" fontFamily={FONT} fontSize={c.empty ? 20 : c.n >= 100 ? 15 : 16} fontWeight="700" fill={OH1_INK}>{c.empty ? '?' : c.n}</text>}</g>)}
+    </svg>
+  );
+}
+
+// Equal groups of real things (pass QV, engineer E5: Count the groups), laid out by qve5Bunch in logic.mjs. In plain terms: pairs of socks or
+// shoes, hands of five fingers, starfish of five arms, boxes of ten crayons and bundles of ten sticks, each group in its own thin box so a child
+// sees one group for each jump, and every single thing drawn so it can still be counted one by one. The hand is the yellow one the app counts on.
+const QVE5_CRAYONS = ['#D8433A', '#E98A2C', '#F2C93B', '#5FA84E', '#2F8F8A', '#3F74C9', '#7A57B8', '#C85A9B', '#8A5A36', '#5B6670'];
+const QVE5_CELL = { sock: [58, 46], shoe: [58, 46], hand: [58, 68], star: [60, 60], box: [74, 54], stick: [74, 54] };
+function QVE5Group({ thing }) {
+  const ink = OH1_INK; const line = { stroke: ink, strokeWidth: 1.8, strokeLinejoin: 'round', strokeLinecap: 'round' };
+  if (thing === 'sock') return <g>{[7, 31].map((x) => <g key={x} transform={`translate(${x} 5)`}><path d="M3 2 H14 V20 L20 25 Q24 30 19 34 H10 Q4 33 3 25 Z" fill="#8CC4E8" {...line} /><path d="M3 8 H14" {...line} fill="none" /><path d="M3 2 H14 V8 H3 Z" fill="#FFFFFF" {...line} /></g>)}</g>;
+  if (thing === 'shoe') return <g>{[4, 24].map((y) => <g key={y} transform={`translate(13 ${y})`}><path d="M2 2 H11 Q13 7 19 8 Q30 9 31 15 H2 Z" fill="#E98A2C" {...line} /><path d="M1 14 H32 V18 H1 Z" fill="#FFFFFF" {...line} /></g>)}</g>;
+  if (thing === 'hand') return <svg x="5" y="4" width="48" height="60" viewBox={`2 4 ${OE3_HAND_W + 4} ${OE3_HAND_H + 6}`}><OE3Hand up={5} /></svg>;
+  // Five arms, each a thick round-ended line from the middle, drawn dark first and then in color, so the star has one outline.
+  if (thing === 'star') { const ends = Array.from({ length: 5 }, (_, i) => { const a = ((i * 72 - 90) * Math.PI) / 180; return `M30 32 L${(30 + 20 * Math.cos(a)).toFixed(1)} ${(32 + 20 * Math.sin(a)).toFixed(1)}`; }).join(' '); return <g><path d={ends} stroke={ink} strokeWidth="14" strokeLinecap="round" /><path d={ends} stroke="#F0874A" strokeWidth="10" strokeLinecap="round" /><circle cx="30" cy="32" r="2.4" fill={ink} /></g>; }
+  // A box of ten crayons, all ten tips showing over its edge, and a bundle of ten sticks with a red band round it.
+  if (thing === 'box') return <g>{QVE5_CRAYONS.map((c, i) => <path key={c} d={`M${7.5 + i * 6} 28 V13 L${10.5 + i * 6} 6 L${13.5 + i * 6} 13 V28 Z`} fill={c} stroke={ink} strokeWidth="1.2" strokeLinejoin="round" />)}<rect x="5" y="24" width="64" height="24" rx="3" fill="#F6D77A" {...line} /></g>;
+  return <g>{QVE5_CRAYONS.map((c, i) => <rect key={c} x={7 + i * 6} y="5" width="6" height="44" rx="2.4" fill="#E9BF78" stroke={ink} strokeWidth="1.2" />)}<rect x="4" y="22" width="66" height="9" rx="2" fill="#D8433A" {...line} /></g>;
+}
+function QVE5Bunch({ visual, k = 1 }) {
+  const f = qve5Bunch(visual.show); if (!f) return null; const [cw, ch] = QVE5_CELL[f.thing]; const gap = 6;
+  const w = f.across * (cw + gap) - gap + 4; const h = f.down * (ch + gap) - gap + 4; const wide = Math.min(320, Math.round(w * (f.n <= 4 ? 1.25 : 1) * k));
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={wide} height={Math.round((wide * h) / w)} role="img" aria-label={f.said} data-bunch={visual.show} style={{ display: 'block', maxWidth: '100%', height: 'auto', margin: '0 auto' }}>
+      {Array.from({ length: f.n }, (_, i) => <g key={i} transform={`translate(${2 + (i % f.across) * (cw + gap)} ${2 + Math.floor(i / f.across) * (ch + gap)})`}><rect width={cw} height={ch} rx="9" fill="#FFFFFF" stroke={PAPER_GRAY} strokeWidth="1.8" /><QVE5Group thing={f.thing} /></g>)}
     </svg>
   );
 }
@@ -10578,6 +10605,8 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // The ways to make a number, in rows, or some dots beside a cloth (pass QQ, engineer KC6).
   if (visual.kind === 'split') return <div style={{ padding: '6px 0' }}><QQ6Split visual={visual} k={k} /></div>;
   // A hundred chart, only the rows a line or a question needs (pass QQ, engineer KC6).
+  // Equal groups of real things to count in jumps (pass QV, engineer E5).
+  if (visual.kind === 'bunch') return <div style={{ padding: '6px 0' }}><QVE5Bunch visual={visual} k={k} /></div>;
   if (visual.kind === 'hundred') return <div style={{ padding: '6px 0' }}><QQ6Hundred visual={visual} k={k} /></div>;
   // Show how many and Show it to ten (pass OE, engineer E3): fingers held up, a group of blocks (big or little by its look), and one number
   // shown all three ways, each drawn still, since a child counts them.

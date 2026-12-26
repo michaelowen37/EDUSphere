@@ -121,6 +121,7 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
 const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray',
+  'bunch',   // since pass QV (engineer E5): Count the groups' pairs, hands, starfish, boxes and bundles
   'hundred'];   // since pass QQ (engineer KC6): Count to one hundred's rows of a hundred chart
 // Left out, each by name (above): writing and the holders.
 const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row'];

@@ -646,12 +646,12 @@ for (const theme of ['light', 'dark']) {
   // Since pass NF (EARMARKS A103 (c)) every lesson line whose last two words are over 18 letters and spaces (LONG_PAIRS), at six phone
   // widths 800 tall (22-pixel words) and at 320 by 568 and 375 by 667 (20), each line opened at the top: its last row never one word alone
   // but where LONE_KEPT names it, with its reason, and alone there at every size read (a kept line that ends with company fails, so the
-  // name is dropped when it does), no word past its line's inner edges, and on Counting to 120's fifth line at 320 by 800 the box that
+  // name is dropped when it does), no word past its line's inner edges, and on Count the groups' tenth line (Counting on to 120's fifth until pass QV rebuilt it) at 320 by 800 the box that
   // holds its pair set back to running words, planted, caught.
   for (const [w, h] of PAIR_SIZES) { await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(150);
     for (const x0 of ONLY.length ? [] : LONG_PAIRS) {
       await page.evaluate((x) => { window.scrollTo(0, 0); window.__eduTest.openModule(x); }, x0.id); await screenIs('lesson');
-      const x = await page.evaluate(([k, pl]) => window.__cw.longPair(k, pl), [x0.i, w === 320 && h === 800 && x0.id === 'counting-to-120']);
+      const x = await page.evaluate(([k, pl]) => window.__cw.longPair(k, pl), [x0.i, w === 320 && h === 800 && x0.id === 'count-the-groups']);
       pairReads.push({ theme, w, h, key: `${x0.id} ${x0.i + 1}`, ...x });
     } }
   // Since pass NF (EARMARKS A99) with the voice on, at 320 by 568: a few stories whose voice leaves the cue showing when it ends (VOICE_END),

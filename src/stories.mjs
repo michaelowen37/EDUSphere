@@ -16538,6 +16538,8 @@ export const COLOR_PAGES = {
   'two-units': ['D504', 'A girl kneeling on a rug, laying building blocks end to end along a long ribbon, a boy across from her laying paper clips along the same ribbon, a toy box, a sleeping cat and a window with a tree behind them'],
   'reading-a-ruler': ['D505', 'A child at a desk measuring a big leaf with a ruler, a jar of pencils, a potted plant, a pinecone and three more leaves of different sizes on the desk, shelves behind'],
   'order-by-length': ['D512', 'Two children holding a long string along the edge of a rug, a longer bench beside it, three scarves of different lengths hanging in a row on a wall, a cat batting at the end of the string, a bookshelf and a window behind them'],
+  'count-the-groups': ['D506', 'A clothesline between two trees with four pairs of socks hanging from it, a laundry basket on the grass and a puppy sitting beside it, drawn as an outline to color'],
+  'ten-more-ten-less': ['D507', 'A tall apartment building with six rows of windows, a tree on each side, a cat in one window and a bus at the curb, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -15789,6 +15789,7 @@ export const COURSE_GOALS = {
   'counting-k': 'Counting with confidence, seeing how numbers grow and shrink, and showing what was counted in a graph',
   'letters-k': 'Turning letters into sounds and sounds into the first read words',
   'stories-k': 'Hearing who a story is mostly about, what goes wrong in it, what fixes it, and which part shows you',
+  'writing-k': 'Saying a whole thought, drawing it, and putting the first words and sentences on a page',
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
   'health-k': 'Building the small daily habits that keep a body well, and knowing who to ask and what to do when something goes wrong',
@@ -16526,6 +16527,9 @@ export const COLOR_PAGES = {
   'what-the-story-teaches': ['D530', 'A tortoise walking past a hare who is asleep under a big tree, a finish ribbon between two posts at the end of the path, a snail on a rock watching, a fence and five daisies beside the path, drawn as an outline to color'],
   'tales-long-told': ['D531', 'A round pumpkin coach with two big wheels and curly vines, two mice sitting on the front seat, a castle on a hill behind it, a crescent moon and six stars in the sky, a path with a row of bushes, drawn as an outline to color'],
   'who-says-it': ['D538', 'A small stage with striped curtains tied back on both sides, a pig in a big hat and a hen facing each other in the middle of it, a painted tree and a painted sun behind them, a frog and a duck seen from the back, watching from a bench, drawn as an outline to color'],
+  'before-during-after-k': ['D532', 'A frog in a scarf standing on top of a snowy hill, holding a big closed book in his arms, three pine trees with snow on them behind, a sled lying beside him, five big snowflakes in the sky'],
+  'same-story-or-not': ['D533', 'A tall fence down the middle with a goat and a boat by a pond on the left and a turtle and a round pie on a table by the same pond on the right, cattails at both sides, two clouds and one sun above'],
+  'what-i-liked': ['D538', 'A duck sitting at an easel under a tree, painting a picture of a big drum, a pot of brushes beside her, a bear on a log looking at the painting with a smile, four flowers in the grass and two birds on a branch'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

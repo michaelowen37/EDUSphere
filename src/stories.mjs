@@ -16530,6 +16530,8 @@ export const COLOR_PAGES = {
   'before-during-after-k': ['D532', 'A frog in a scarf standing on top of a snowy hill, holding a big closed book in his arms, three pine trees with snow on them behind, a sled lying beside him, five big snowflakes in the sky'],
   'same-story-or-not': ['D533', 'A tall fence down the middle with a goat and a boat by a pond on the left and a turtle and a round pie on a table by the same pond on the right, cattails at both sides, two clouds and one sun above'],
   'what-i-liked': ['D538', 'A duck sitting at an easel under a tree, painting a picture of a big drum, a pot of brushes beside her, a bear on a log looking at the painting with a smile, four flowers in the grass and two birds on a branch'],
+  'plan-my-story': ['D534', 'A girl kneeling at a low table, drawing a tooth in the first of three big boxes on a long sheet of paper, the other two boxes empty, a jar of crayons, a striped cup, a cat asleep under the table and a round window with a tree outside'],
+  'add-a-little-more': ['D535', 'A boy on a rug holding up his big drawing of a puppy under a tree, a girl across from him leaning in to look, a box of crayons between them, a shelf with four books, a potted plant and a striped cushion behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

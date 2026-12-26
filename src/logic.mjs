@@ -20715,6 +20715,7 @@ function GRADE1_READING_MODULES() { return [
       // (hill, kiss). Its color, number and shape words left the banks, since pushing their letters together does not say one, blue or circle.
       paragraphs: ['Look at the vowel in a short word, and then look at what stands after it. In hop, the letter p stands after the o and shuts it in, like a door. A vowel that is shut in says its short sound. In go, nothing stands after the o, so it says its own name.', 'Sometimes two letters that are alike shut the door together, as in hill, kiss, puff and buzz. You see two letters, and you say one sound.', 'Read the whole word before you choose its picture. Change the vowel, and bed turns into bad or bud. Then read a line the same way, one word at a time, all the way to its end.'],
       keyIdea: 'When a letter shuts a vowel in, the vowel says its short sound. Two letters alike at the end say one sound.',
+      pictures: [{ serial: 'P468', alt: 'A white hen standing on top of a round green hill at sunrise while a pink pig looks up from the bottom', step: 15 }],
       example: { kind: 'letters', text: 'go got', caption: 'In go, nothing shuts the o in. In got, the letter t does, so the o says its short sound.' },
       script: [
         { say: 'You can read short words already. Now let\'s find out why they work. In hop, the vowel stands between two other letters.', show: { kind: 'letters', text: 'h o p' } },
@@ -20750,7 +20751,8 @@ function GRADE1_READING_MODULES() { return [
       // start and another at the end (stamp, plant), and a letter taken out of a word on purpose (plan, pan).
       paragraphs: ['Letters that stand side by side and each keep a sound are called a **blend**. Stamp has one at the start and one at the end, so it has five letters and five sounds.', 'Go straight from one sound to the next, and do not skip any. Raft with no fff says rat. Vest with no sss says vet.', 'You can take a letter out on purpose, too. Plan with no lll says pan, and spot with no sss says pot. Read what is left from its start to its end.'],
       keyIdea: 'In a blend, every letter keeps its own sound. A word can have a blend at the start, at the end, or at both ends.',
-      example: { kind: 'letters', text: 's t a m p', caption: 'Stamp has five letters and five sounds, with a blend at each end.' },
+      pictures: [{ serial: 'P466', alt: 'A girl with a long brown braid and tan skin in a red and white striped shirt sitting on a big round tree stump in a park and pressing a stamp onto the corner of a plain envelope', step: 0 }],
+      example: { kind: 'letters', text: 'stamp', caption: 'Stamp has five letters and five sounds, with a blend at each end.' },
       script: [
         { say: 'This is a stamp, the little picture that sends a letter on its way. Its word has a pair of letters at the start and another pair at the end!', show: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'print', text: 'stamp' } } },
         { say: 'Say every sound. Sss, tuh, the apple sound, mmm, puh. Five letters, and five sounds. Stamp!', show: { kind: 'letters', text: 's t a m p' } },
@@ -20767,7 +20769,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'Spot with no sss says pot. Hunt with no nnn says hut. Stun with no tuh says sun, and swell with no sss says well.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'pot' }, { kind: 'icon', name: 'hut' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'well' }] } } },
         { say: 'Take a letter out of a longer word, and you might find a lamp, a tub, a log, a bat or a bus.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'lamp' }, { kind: 'icon', name: 'tub' }, { kind: 'icon', name: 'log' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'bus' }] } } },
         { say: 'Which line tells about this picture? Read every word. The top line says a crab on a stump. The bottom line says a frog on a stump, and that is the one.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'frog~on-stump' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a crab on a stump' }, b: { kind: 'print', text: 'a frog on a stump' } } } },
-        { say: 'Your turn. Read this word, and do not skip a sound.', show: { kind: 'letters', text: 'p l u g' } },
+        { say: 'Your turn. Say all four sounds, and then say them fast to make a word.', show: { kind: 'letters', text: 'p l u g' } },
         { say: 'Did you say plug? Puh, lll, the umbrella sound, guh. Plug! With a grown-up, take turns saying a word with a blend, like grass or vest. The other one says every sound in it.', show: { kind: 'pair', a: { kind: 'icon', name: 'plug' }, b: { kind: 'letters', text: 'p l u g' } } },
       ],
     },
@@ -20784,9 +20786,10 @@ function GRADE1_READING_MODULES() { return [
       // the throat, and every picture its banks deal named on a line. The questions ask a team by its anchor word, so no voice reads a bare sh.
       paragraphs: ['Sometimes two letters work as a team and make one sound. A team like that is called a **digraph**. S and h together say the sound at the start of shell, shh, like asking for quiet. C and h together say the sound at the start of chair. T and h together say the sound at the start of thumb.', 'When you see the two letters together, say the one sound, not two. In ship, do not say sss and then huh. Say shh. The team can start a word, as in ship and chip, or end it, as in fish and much.', 'T and h together have two sounds. One is soft, as in thin, thumb and bath, with only air. One is buzzy, as in this, that and them, with a hum in your throat. Both are spelled the same way, so try both, and keep the one that makes a word you know.'],
       keyIdea: 'Sh, ch and th are two letters that say one sound. Say the one sound, not two.',
+      pictures: [{ serial: 'P469', alt: 'A boy with short curly red hair and light freckled skin in a yellow shirt sitting on a beach bench beside his grandpa, a man with white hair and light skin in a blue vest, the boy holding a big pink shell to his ear, a ship far out on the water', step: 9 }],
       example: { kind: 'letters', text: 'ship chip thin', caption: 'Shell, chair, thumb. Each pair says one sound.' },
       script: [
-        { say: 'Sometimes two letters work as a team and make one sound. A team like that is called a digraph. Here are three you will meet a lot.', show: { kind: 'letters', text: 'sh ch th' } },
+        { say: 'Sometimes two letters work as a team and make one sound. A team like that is called a digraph. Sh, ch and th are three you will meet a lot.', show: { kind: 'letters', text: 'sh ch th' } },
         { say: 'S and h together say the sound at the start of shell, shh, like asking for quiet. Shh, the igloo sound, puh. Ship!', show: { kind: 'pair', a: { kind: 'icon', name: 'ship' }, b: { kind: 'letters', text: 'ship', highlight: 'sh' } } },
         { say: 'The same team can end a word. Fff, the igloo sound, shh. Fish!', show: { kind: 'pair', stack: true, a: { kind: 'pic', name: 'fish' }, b: { kind: 'letters', text: 'fish', highlight: 'sh' } } },
         { say: 'C and h together say the sound at the start of chair. It is not cuh, and it is not huh. It is one new sound. Chip!', show: { kind: 'pair', a: { kind: 'icon', name: 'chip' }, b: { kind: 'letters', text: 'chip', highlight: 'ch' } } },
@@ -20802,7 +20805,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'Which word goes with this picture? The first one says shin, and the next one says thin. The last one starts with the chair sound, and it says chin.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'chin' }, b: { kind: 'print', text: 'shin   thin   chin' } } },
         { say: 'Which word has the chair sound? Read all three. Hop has no team at all. Shop has the shell sound. Chop is the one.', show: { kind: 'print', text: 'hop   shop   chop' } },
         { say: 'Your turn. Find the team first, and then read the word.', show: { kind: 'print', text: 'moth' } },
-        { say: 'Did you read moth? Now open a book with a grown-up, and hunt for teams. Say each one as one sound.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'moth' }, b: { kind: 'letters', text: 'moth', highlight: 'th' } } },
+        { say: 'Did you read moth? Sh, ch and th are two letters that say one sound. Now open a book with a grown-up, and hunt for all three.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'moth' }, b: { kind: 'letters', text: 'moth', highlight: 'th' } } },
       ],
     },
     sources: ['Aligned with Texas TEKS 1.2B.ii in part (decoding words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches the digraphs sh, ch and th, and leaves out the other digraphs, blends and trigraphs) and Common Core RF.1.3.a in part (know the spelling-sound correspondences for common consonant digraphs; this lesson teaches sh, ch and th, and leaves out ck, ng and wh).'],
@@ -20818,6 +20821,7 @@ function GRADE1_READING_MODULES() { return [
       // since most Americans say them alike, and ng's sound is called sing's last sound, the way the vowels are called by their anchor words.
       paragraphs: ['Here are three more teams, two letters each with one sound. C and k together say cuh, as in duck. N and g together make the sound at the end of sing. W and h together say wuh, as in when, and some people blow a little air first.', 'Each team has a favorite place. C and k together, and n and g together, wait for the end of a word. W and h together go first.', 'Put the letter g after win, and the word says wing. The letter n stops saying nnn and joins the team.'],
       keyIdea: 'Look for ck and ng at the end of a word, and wh at the start. Each team says one sound.',
+      pictures: [{ serial: 'P467', alt: 'A brown duck with a gold ring around one foot sitting on a red brick beside a small wooden clock with a plain empty dial, on a shed step', step: 1 }],
       example: { kind: 'letters', text: 'duck ring when', caption: 'Duck and ring end with their teams. When starts with its team.' },
       script: [
         { say: 'Here come three more teams. Each one is two letters with one sound, and each one has a favorite place in a word.', show: { kind: 'letters', text: 'ck ng wh' } },
@@ -62603,7 +62607,8 @@ const qvr1WordWhy = (o, w) => { const d = g1Apart(o, w); return { name: 'That wo
 // Read the word shown, silent, and tap its picture among three. A picture says its name when it is tapped, so nobody has to guess what is drawn.
 // near gives each word the pictures that share a letter or two with it, so one letter alone is never enough.
 function qvr1Read(rng, near) {
-  const w = pick(rng, Object.keys(near)); const wrong = shuffle(rng, near[w]).slice(0, 2);
+  // Seven times in ten one wrong picture starts the way the word does, wherever one can, so the first letter alone does not carry a child.
+  const w = pick(rng, Object.keys(near)); const like = near[w].filter((x) => g1Sounds(x)[0] === g1Sounds(w)[0]); const one = like.length && rng() < 0.7 ? pick(rng, like) : pick(rng, near[w]); const wrong = [one, pick(rng, near[w].filter((x) => x !== one))];
   return { type: 'choice', story: null, prompt: 'Read the word. Tap its picture.', choices: shuffle(rng, [w, ...wrong]).map(qvr1Tok), answer: qvr1Tok(w), sideBySide: true, aboutWords: [w],
     explain: `${capFirst(g1Run(w))}. This word says ${w}.`, visual: { kind: 'print', text: w }, explainVisual: qvr1Card(w), whyNot: qvr1Whys(wrong, qvr1Tok, (o) => qvr1PicWhy(o, w)), alsoRight: [] };
 }

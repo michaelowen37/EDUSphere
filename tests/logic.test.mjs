@@ -40506,7 +40506,7 @@ for (const cfg of qr4tLessons) { await (async () => {
   ok(`${mod.title} holds its rules (pass QR, engineer L4): ${BANKS.length} banks, ${all.length} questions whose answer and every reason are worked out from this test's own tables and none of whose words is printed; the best habit over a guess ${BANKS.map((g) => `${g} ${pc(H[g])}`).join(', ')}; ${told} of 300 rounds ask a word or a family twice; ${script.length} lines read; each part with its plant caught`, Object.values(bad).every((x) => x.length === 0) && Object.values(plants).every(Boolean), JSON.stringify({ bad, plants }));
 })(); }
 // The most a child who reads one sound of a word, and no more, may get right on r1's word banks, a little over the reading.
-const QVR1T_BOUND = 0.8;
+const QVR1T_BOUND = 0.765;
 // Grade 1's reading by the patterns of words (pass QV, engineer r1): Read the word, Blends at both ends, Sh, ch and th, and Ck, ng and wh. What is
 // held: every question answered by this test's own reading of the word, from its own list of what each letter and team says (QVR1T_SOUND); every wrong
 // choice with a reason true of the sounds it names and 18 words at most; no word to read said in the question; every picture dealt named in its own

@@ -1533,7 +1533,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   for (const c of L.COURSES) for (const m of c.modules) for (const [i, line] of ((m.lesson && m.lesson.script) || []).entries()) walk(line.show, m.id + ' line ' + i);
   const prekBanks = new Set(L.COURSES.filter((c) => c.grade === 'PK3' || c.grade === 'PK4').flatMap((c) => c.modules.flatMap((m) => m.generators || [])));
   for (const b of prekBanks) for (let s = 1; s <= 60; s++) { let q; try { q = L.generateQuestion(b, s); } catch (e) { continue; } walk([q.visual, q.explainVisual, q.choices], b); }
-  const undrawn = (list) => list.filter(([kind, name]) => !(kind === 'icon' ? iconLooks : faceLooks).has(name)).map(([kind, name, where]) => kind + ':' + name + ' (' + where + ')');
+  // One thing on another (pass QV, r1: hen~on-hill) is drawn by QVR1Scene from its two names, so its holder must stand on QVR1_TOPS' list.
+  const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~on-([a-z]+)$/.exec(name); return !!m && holders.has(m[1]); };
+  const undrawn = (list) => list.filter(([kind, name]) => !(kind === 'icon' ? iconLooks : faceLooks).has(name) && !(kind === 'icon' && onOne(name))).map(([kind, name, where]) => kind + ':' + name + ' (' + where + ')');
   const missing = [...new Set(undrawn(named))]; const plant = undrawn([['icon', 'crayon~melted', 'plant']]).length === 1;
   ok('every look a lesson line or a pre-K question names is drawn: an icon\'s in ICON_LOOKS, a drawn animal\'s in StudentPicture\'s faces (pass MW, round two\'s code read; ' + named.length + ' named, ' + iconLooks.size + ' icon looks and ' + faceLooks.size + ' animal looks drawn; near miss caught)', named.length >= 10 && iconLooks.size >= 4 && faceLooks.size >= 1 && missing.length === 0 && plant, missing.slice(0, 5).join(', ')); }
 // The audio ledger carries what Eleven needs (pass MW, Mikey: "I'm not reviewing any more audio for now since it's kind of
@@ -1720,7 +1722,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
     // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
   const oneForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goalOne) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].one);
   const twoForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goal) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].ipa);
@@ -1739,7 +1741,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const swapped = (key, from, to) => ({ ...byKey.get(key), text: byKey.get(key).text.split(from).join(to) });
   const breathPlants = [breathOff(swapped('sounds-in-a-word-3-1', oneForm('s'), twoForm('s')), breathAt['sounds-in-a-word-3-1'] || []).length > 0,
     breathOff(swapped('first-sounds-5-0', twoForm('s'), oneForm('s')), breathAt['first-sounds-5-0'] || []).length > 0,
-    breathOff(swapped('read-the-word-7-5', oneForm('s'), twoForm('s')), breathAt['read-the-word-7-5'] || []).length > 0,
+    breathOff(swapped('ck-ng-wh-9-1', oneForm('s'), twoForm('s')), breathAt['ck-ng-wh-9-1'] || []).length > 0,
     breathOff(swapped('very-first-sound-1-3', L.SOUND_RECORDINGS.f.howOne, L.SOUND_RECORDINGS.f.how), breathAt['very-first-sound-1-3'] || []).length > 0,
     breathOff(swapped('first-sounds-1-1', L.SOUND_RECORDINGS.s.how, L.SOUND_RECORDINGS.s.howOne), breathAt['first-sounds-1-1'] || []).length > 0];
   const STORY_ALL = ['story', 'story title', 'long story', 'long story title', 'next long story', 'next long story title'];
@@ -1757,7 +1759,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // code read found the floor at 14, under the count, and the story named by its first draft's title).
   // Since pass QR, which rebuilt kindergarten's letter sounds and sounding out lessons and made twelve of them one-breath lessons, the counts are 120
   // parts, 101 of one breath, 30 of two and 25 story rows; two breaths fell from 36 because the hisses they counted are one breath now.
-  const BREATH_FLOORS = { parts: 120, once: 101, twice: 30, storyRows: 25 };
+  const BREATH_FLOORS = { parts: 120, once: 110, twice: 29, storyRows: 25 };   // pass QV (r1): grade 1's Read the word and Sh, ch and th say each hiss once now, so eleven left the twos for the ones
   const storyOnceRows = rows.filter((r) => STORY_ALL.includes(r.kind) && ONE.includes(r.source) && L.speechPieces(strip(r.text), { trial: true, once: true }).some((x) => x.sound && HISS.includes(x.sound))).map((r) => r.key);
   const storyPlants = [storyBreathOff({ ...byKey.get('S4087-1'), description: byKey.get('S4087-1').description.split(', once').join(', twice') }).length > 0,
     storyBreathOff({ ...byKey.get('S4079-5'), description: byKey.get('S4079-5').description.replace(' Shh, the sh of ship, held;', '') }).length > 0];

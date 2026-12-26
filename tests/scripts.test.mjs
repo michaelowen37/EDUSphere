@@ -173,6 +173,7 @@ const PICTURE_NAMES = {
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
   // What a family buys, families and what they do, and tools of now and long ago (pass QT, engineer CB): a line names every picture it shows,
   // by the word that tells it (qtcbHeard).
+  page: { every: true, unnamed: (h, said) => L.qubTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qubHeard(t)})`, 'i').test(said)).map((t) => `${t} (${L.qubHeard(t)})`) },   // a true book's page, its ring, or a kind of book (pass QU)
   hearth: { every: true, unnamed: (h, said) => L.qtcbTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qtcbHeard(t)})`, 'i').test(said)).map((t) => L.qtcbName(t)) },
   // Places, maps, the globe, houses and communities (pass QT, engineer CE: Over, under, near and far to Land, water and weather): a line
   // names every picture it shows, by the word or two that tell it (qtceHeard).

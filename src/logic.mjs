@@ -6244,6 +6244,132 @@ function STORIESK_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.5F in part (make inferences and use evidence to support understanding with adult assistance; this lesson has the child tell what was said from what was worked out and choose the part that shows it, and leaves out the child making an inference in words of their own) and K.6C in part (use text evidence to support an appropriate response; this lesson has the child choose the evidence, and leaves out a response of the child\'s own), Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(B) in part (identify what happened and why in a story or event, using the words "because" and "so" to describe simple cause-and-effect relationships; this lesson teaches it with stories, by choosing, and leaves out events of long ago and the child saying the words), and Common Core RL.K.1 in part (with prompting and support, ask and answer questions about key details in a text; this lesson has the child answer, and leaves out asking).'],
     generators: ['qua-proof-part', 'qua-proof-why', 'qua-proof-so', 'qua-proof-said', 'qua-proof-yesno'],
   },
+  // ---- True books (pass QU, engineer B): three lessons on books that tell true things, books that want something, and books that talk and move.
+  // Pre-K 4's Learn it from a book links, sorts and compares what one book told, and The parts of a book names the outside of a book.
+  // A book of true things. The new idea: a true page is mostly about one thing, its big idea, and its small parts, its title, its drawing and its
+  // labels each have a job in telling it. The child cannot read, so a label is read by following its line. Every fact comes from
+  // kindergarten's science and farm lessons (QUB_FACTS, each with its lesson and that lesson's words), and every reason is worked out from it.
+  {
+    id: 'a-true-book',
+    order: 11,   // its place in pass QU's plan of the course
+    title: 'A book of true things',
+    tagline: 'The big idea, and the parts that help',
+    requires: ['parts-of-a-book'],
+    requiresWhy: 'A book of true things builds on The parts of a book, since a child who can find a title on the cover is ready to ask what a title is for.',
+    lesson: {
+      paragraphs: [
+        'Some books tell about things that are real, like ducks and trees. A page in one of these true books is mostly about one thing, and that is its big idea.',
+        'The parts of the page help. The title names what the page is about, the drawing shows how it looks, and a label names one part, with a line that goes to it.',
+        'Listen to all of the page before you say what it is about. If only one sentence tells about elephants, then the page is about something bigger.',
+      ],
+      keyIdea: 'A true page is mostly about one thing. Its title, its drawing and its labels help tell it.',
+      example: { kind: 'page', show: 'duck', caption: 'A page about ducks, with its title, its drawing and two labels.' },
+      pictures: [{ serial: 'P434', alt: 'A girl with a long black braid and warm brown skin in a sunny yellow overall dress lying on her tummy on a green rug, looking closely at a big open book with a painting of a duck on it', step: 0 }],
+      script: [
+        { say: 'Some books tell a story that somebody made up. A true book is different, because it tells about real things. This page is all about ducks!', show: { kind: 'page', show: 'duck' } },
+        { say: 'Up at the top is the title, the name of the page. It tells you what the page is about before you hear one word more. This title says, Ducks.', show: { kind: 'page', show: 'duck.title' } },
+        { say: 'In the middle is a drawing. The author could tell you that a duck is round, with a flat bill, but a drawing shows you how it looks right away.', show: { kind: 'page', show: 'duck.drawing' } },
+        { say: 'And this is a label. A label names one part, and it has a line. Put your finger on this one, and follow its line down to the duck\'s feet.', show: { kind: 'page', show: 'duck.feet' } },
+        { say: 'Now the ring is around the other label. Which part does that label name? Follow its line, and it goes to the bill! You read a word, and you did it with a line.', show: { kind: 'page', show: 'duck.bill' } },
+        { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw+monkey.hand' } },
+        { say: 'A page about tomato plants can have labels for the fruit and the roots. This sunflower has one for its flower and one for a leaf.', show: { kind: 'page', show: 'tomato+sunflower' } },
+        { say: 'Say the author wants to tell you the name of one part of an elephant. Which part of the page does that? The label!', show: { kind: 'page', show: 'elephant.label' } },
+        { say: 'Listen to this page. An elephant picks up a branch with its trunk. A crab holds its food with two claws, and a frog catches a bug with its sticky tongue.', show: { kind: 'bio', show: 'ring.elephant.trunk+ring.crab.claw+ring.frog.tongue' } },
+        { say: 'What is this page mostly about? It is not elephants, because the elephant is in only one sentence. All three sentences tell how animals grab, so that is what it is about.', show: { kind: 'bio', show: 'one.elephant' } },
+        { say: 'Here is another page. A rabbit hops on its strong back legs. It has long ears that stand up, and it eats grass. This one is mostly about rabbits, since every sentence tells about a rabbit.', show: { kind: 'bio', show: 'one.rabbit' } },
+        { say: 'Some pages are about one animal, like owls, ducks, frogs, crabs, bears, hens or sheep. Others tell how animals move, how animals hear, or what animals eat.', show: { kind: 'page', show: 'owl+frog+crab' } },
+        { say: 'You could find a page about where animals are safe, how farm animals help us, or what plant parts do. That last one could start with a root, because a root drinks up water.', show: { kind: 'page', show: 'title.plant' } },
+        { say: 'A page has one big idea and some small parts. Animals move in many ways. A fish swims with its tail, and a crab walks sideways on its legs. Which one tells about the whole page? Animals move in many ways! Which one is just a small part? The one about the fish, and so is the one about the crab.', show: { kind: 'bio', show: 'ring.fish.tail+ring.crab.legs' } },
+        { say: 'This title says, How Animals Hear. A frog hears with a flat circle behind its eye, and a frog jumps far, too. Which one belongs on this page? The one about hearing, because the title asks for that.', show: { kind: 'page', show: 'title.hear' } },
+        { say: 'The next title says, An Owl\'s Feet. Which picture goes on this page? The one with a ring around the owl\'s feet, and not the one with a ring around its wing.', show: { kind: 'bio', show: 'ring.owl.feet+ring.owl.wing' } },
+        { say: 'Your turn, with a grown-up. Find a book about something real, and read a title together. Guess what the page will tell you. Then listen, and see if you were right!', show: { kind: 'page', show: 'rabbit.title' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5G (evaluate details to determine what is most important with adult assistance), K.8D.i (the central idea and supporting evidence with adult assistance), K.8D.ii (titles and simple graphics to gain information) and K.9C in part (discuss with adult assistance the author\'s use of print and graphic features to achieve specific purposes; this lesson teaches what a title, a drawing and a label are each for, and leaves out the discussing, which its turn gives to a child and a grown-up), and with Common Core RI.K.1 in part (with prompting and support, ask and answer questions about key details in a text; this lesson teaches answering them, and leaves out the child asking), RI.K.2 in part (with prompting and support, identify the main topic and retell key details of a text; this lesson teaches finding the main topic, and leaves out the retelling) and RI.K.7 in part (with prompting and support, describe the relationship between illustrations and the text in which they appear; this lesson teaches which part a drawing\'s label names and which drawing fits a title, and leaves out the child describing it).'],
+    generators: ['qub-about', 'qub-belongs', 'qub-big', 'qub-title-pic', 'qub-label', 'qub-page-job'],
+  },
+  // Why did they write it? The new idea: every piece of writing wants something, to tell a story, to teach something true, or to get you to do or
+  // think something, and an author who wants something from you gives a reason. A please inside a story is a trap: the duck is asking her hat, and
+  // the author is not asking you. No food, toy, money or vote is ever asked for, and nothing here is for sale.
+  {
+    id: 'why-they-wrote-it',
+    order: 12,
+    title: 'Why did they write it?',
+    tagline: 'To tell, to teach or to ask',
+    requires: ['a-true-book'],
+    requiresWhy: 'Why did they write it? builds on A book of true things, since a child who knows a true page when she hears one can tell it from a story or from somebody asking.',
+    lesson: {
+      paragraphs: [
+        'An author always has a reason to write. One wants to tell you a story, one wants to teach you something true, and one wants to get you to do something.',
+        'Listen for clues. A story has somebody in it, and things happen to them. A true page teaches you how things are. Words like please and come ask you to do something.',
+        'When an author wants you to do or think something, look for the reason. Plant a tree, because a squirrel can live in it one day. You get to decide if the reason is a good one.',
+      ],
+      keyIdea: 'An author can want to tell you a story, teach you something true, or get you to do something. When they ask, listen for the reason.',
+      example: { kind: 'pair', a: { kind: 'icon', name: 'pencil' }, b: { kind: 'icon', name: 'tree' }, caption: 'Come and plant a tree with us! The author asks you to do something.' },
+      pictures: [{ serial: 'P435', alt: 'A boy with short curly red hair and fair skin with freckles in a blue sweater holding up a big hand-drawn poster of a tree with a squirrel in it, in front of a brick school wall', step: 0 }],
+      script: [
+        { say: 'Somebody wrote every book, every sign and every note you have ever seen, with a pencil, a pen or a computer. That person is the author. Today we ask, why did they write it?', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'Listen. Zuzu the duck lost her hat in the pond. A fish wore it for a week, and then he gave it back. That never really happened!', show: { kind: 'bio', show: 'one.duck' } },
+        { say: 'What does the author want to do? Tell you a story! Somebody made up Zuzu the duck, and one thing happens after another.', show: { kind: 'bio', show: 'one.duck' } },
+        { say: 'Here is another one about ducks. A duck swims with its wide, flat feet, and it picks up food with its bill. This author wants to teach you something true.', show: { kind: 'page', show: 'duck' } },
+        { say: 'And here is a sign, stuck in the grass. Please walk around the nest. A mother duck is sitting on her eggs. This author wants to get you to do something, and the sign says please.', show: { kind: 'icon', name: 'nest' } },
+        { say: 'So a book or a note gets written for one of three big reasons. An author can tell you a story, teach you something true, or get you to do something.', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'Here are three more. Pogo the frog wanted to sing like a bird. A frog jumps far. Please put your trash in the can. Which one tells you a story? Pogo\'s!', show: { kind: 'bio', show: 'one.frog' } },
+        { say: 'Which one teaches you something true? The one about how a frog jumps, because real frogs do that. Which one asks you to do something? The one that says please.', show: { kind: 'bio', show: 'one.frog' } },
+        { say: 'Here is a sign with a job for you. Come and plant a tree with us! We meet on Saturday morning. A squirrel can make a home in it one day. What does the author want you to do? Plant a tree!', show: { kind: 'icon', name: 'tree' } },
+        { say: 'An author who asks you to plant a tree should tell you why. That is the reason. Which one is the author\'s reason? A squirrel can make a home in it one day!', show: { kind: 'icon', name: 'tree' } },
+        { say: 'We meet on Saturday is not the reason. It only tells when to come and plant the tree. A reason tells why.', show: { kind: 'icon', name: 'tree' } },
+        { say: 'Some authors do not ask you to do a thing, and they want you to think something. Rain is the best weather, and you can splash in every puddle! What does the author want you to think? That rain is the best. You can still shut your umbrella and say, I like the sun!', show: { kind: 'icon', name: 'umbrella' } },
+        { say: 'Now a tricky one. Please come back, little hat! called Zuzu the duck. But the wind blew it over the pond.', show: { kind: 'bio', show: 'one.duck' } },
+        { say: 'Does the author ask you to do something? No! Zuzu the duck is asking, and she asks her hat. It is a story, even with a please in it.', show: { kind: 'bio', show: 'one.duck' } },
+        { say: 'Who would write this? Please put a bench by the slide. Think about who wants it. It could be a grandpa who wants to sit down!', show: { kind: 'icon', name: 'grandpa' } },
+        { say: 'Your turn, with a grown-up. Find a sign or a note on your street or at home, and ask why somebody picked up a pencil to write it. If it asks you to do something, look for the reason.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.8E (recognize characteristics of persuasive text with adult assistance and state what the author is trying to persuade the reader to think or do) and K.9A in part (discuss with adult assistance the author\'s purpose for writing text; this lesson teaches three purposes and has the child tell which one a piece has, and leaves out the discussing, which its turn gives to a child and a grown-up), and with Common Core RI.K.8 (with prompting and support, identify the reasons an author gives to support points in a text).'],
+    generators: ['qub-why', 'qub-why-which', 'qub-why-want', 'qub-why-reason', 'qub-why-asks', 'qub-why-who'],
+  },
+  // Words, pictures and sounds. The new idea: each part of a page can tell you something the others do not, so putting two parts together tells you
+  // more than one part told you. A tablet book has sounds and pictures that move beside its words, and two books on one thing can be put together too.
+  // The same words always come with two different pictures or sounds in the bank, so no part answers alone.
+  {
+    id: 'put-it-together',
+    order: 13,
+    title: 'Words, pictures and sounds',
+    tagline: 'Put the parts together',
+    requires: ['a-true-book'],
+    requiresWhy: 'Words, pictures and sounds builds on A book of true things, since a child who knows what each part of a page is for can put the parts together.',
+    lesson: {
+      paragraphs: [
+        'The words on a page tell you some things, and the picture tells you others. A tablet book can have sounds too, and pictures that move.',
+        'Put the parts together, and you know more than any one part told you. The words say a kitten wants to go outside, and the picture shows the door shut. Now you know the kitten has to wait.',
+        'You can put two books together, too. If both of them say that an owl has ears hidden under its feathers, you have heard it twice. If only one of them says it, that book taught you something new.',
+      ],
+      keyIdea: 'Words, pictures and sounds each tell you something. Put them together, and you know more.',
+      example: { kind: 'page', show: 'kind.paper+kind.tablet', caption: 'A paper book stays still. A tablet book can move and make sounds.' },
+      pictures: [{ serial: 'P436', alt: 'A boy with a wide smile, brown skin and short black twists in an orange shirt and a girl with straight light brown hair in a purple shirt sitting side by side on a couch, a paper book open on his lap and a tablet showing a frog on hers', step: 0 }],
+      script: [
+        { say: 'Some books are made of paper. Some books are on a tablet, and those can talk, move and make sounds. Let\'s see what each kind can do.', show: { kind: 'page', show: 'kind.paper+kind.tablet' } },
+        { say: 'A tablet book has three ways to tell you things. It has words, it has a picture, and when you tap the play mark, it has a sound.', show: { kind: 'page', show: 'say.words+say.picture+say.sound' } },
+        { say: 'Look at the picture. The words say, This dog is five years old. The sound goes, Woof, woof! Each part tells you something different.', show: { kind: 'icon', name: 'dog~drenched' } },
+        { say: 'Which part told you that the dog is wet? The picture! The words did not say it. And which part told you that the dog is barking? The sound.', show: { kind: 'icon', name: 'dog~drenched' } },
+        { say: 'Which part told you that the dog is five? The words, because nobody can see how old a dog is.', show: { kind: 'icon', name: 'dog~drenched' } },
+        { say: 'Now put two parts together. The words say, A kitten wants to go outside. The picture shows a door that is open a little. What do you know now? The kitten can get out!', show: { kind: 'icon', name: 'door~gap' } },
+        { say: 'Here are the same words with a new picture, and this door is shut. A kitten wants to go outside. So the kitten has to wait, and you worked that out all by yourself.', show: { kind: 'icon', name: 'door~shut' } },
+        { say: 'You can put words and a sound together, too. Somebody is hiding under the bed. Meow, meow! It is a cat, and you did not even have to look.', show: { kind: 'icon', name: 'bed' } },
+        { say: 'What can only the tablet book do? It can make a duck move, it can let you hear the duck, and it can read its words out loud.', show: { kind: 'page', show: 'kind.tablet' } },
+        { say: 'What can both books do? A paper book and a tablet book can both show you a picture, tell you a story, teach you true things, and have a title.', show: { kind: 'page', show: 'kind.paper+kind.tablet' } },
+        { say: 'A sound story has no pictures at all. You listen, and you make the pictures in your head. Which one lets you hear all about a frog, with nothing to look at? The sound story!', show: { kind: 'page', show: 'kind.sound' } },
+        { say: 'Which one lets you look at a frog with no screen? The paper book, and you never have to charge it. Which one lets you tap a frog to make it move? The tablet book.', show: { kind: 'page', show: 'kind.paper+kind.tablet' } },
+        { say: 'Two books can tell about the same animal. The first book says, An owl has ears hidden under its feathers. It holds on to a branch with its feet.', show: { kind: 'bio', show: 'one.owl' } },
+        { say: 'The second book says, An owl has ears hidden under its feathers. It pushes the air down with its wings. What do both books tell you? They both tell you that an owl\'s ears are hidden, so you heard it twice.', show: { kind: 'bio', show: 'one.owl' } },
+        { say: 'What does only the first book tell you? How the owl holds on. What does only the second book tell you? How it pushes the air down with its wings.', show: { kind: 'bio', show: 'one.owl' } },
+        { say: 'Your turn, with a grown-up. Open a book, and look at one picture before you hear the words. Say what the picture told you. Then listen, and say what the words told you, too.', show: { kind: 'icon', name: 'book~cover' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.2, Adopted 2017) K.5H (synthesize information to create new understanding with adult assistance) and K.8F (recognize characteristics of multimodal and digital texts), and with Common Core RI.K.3 in part (with prompting and support, describe the connection between two individuals, events, ideas, or pieces of information in a text; this lesson connects two pieces of information, and leaves out the connection between two people or two events) and RI.K.9 (with prompting and support, identify basic similarities in and differences between two texts on the same topic).'],
+    generators: ['qub-told', 'qub-both', 'qub-tablet', 'qub-two-books', 'qub-which-book'],
+  },
 ]; }
 
 // Kindergarten content. Lessons are two short spoken sentences with a picture.
@@ -60592,6 +60718,308 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---- True books (pass QU, engineer B: A book of true things, Why did they write it? and Words, pictures and sounds). In plain terms: this is
+// the one table of facts the three lessons ask from, and the drawn page of a true book. Each fact says who it is about (who), what it does
+// (does, so "A rabbit" or "It" can start the sentence), which big idea it helps tell (idea, or null), the kindergarten lesson that teaches
+// it (from), and that lesson's own words (proof), which the rules test finds in that lesson's script. No fact here is new to the app.
+// writing-k and grade 1 read the same table (QUB_FACTS, qubFact) and the same page (kind page).
+export const QUB_WHO = {
+  rabbit: ['A rabbit', 'rabbit', 'Rabbits'], owl: ['An owl', 'owl', 'Owls'], duck: ['A duck', 'duck', 'Ducks'], frog: ['A frog', 'frog', 'Frogs'], crab: ['A crab', 'crab', 'Crabs'], elephant: ['An elephant', 'elephant', 'Elephants'],
+  monkey: ['A monkey', 'monkey', 'Monkeys'], fish: ['A fish', 'fish', 'Fish'], squirrel: ['A squirrel', 'squirrel', 'Squirrels'], bear: ['A bear', 'bear', 'Bears'], bird: ['A bird', 'bird', 'Birds'], cow: ['A mother cow', 'cow', 'Cows'], hen: ['A hen', 'hen', 'Hens'],
+  sheep: ['A sheep', 'sheep', 'Sheep'], horse: ['A horse', 'horse', 'Horses'], root: ['A root', 'root', 'Roots'], leaf: ['A leaf', 'leaf', 'Leaves'], fruit: ['A fruit', 'fruit', 'Fruits'], flower: ['A flower', 'flower', 'Flowers'],
+};
+export const QUB_FACTS = [
+  { who: 'rabbit', idea: 'move', does: 'hops on its strong back legs', from: 'what-is-that-part-for', proof: 'A rabbit hops on its strong back legs' },
+  { who: 'rabbit', idea: 'hear', does: 'has long ears that stand up', from: 'what-is-that-part-for', proof: 'The rabbit has long ears that stand up' },
+  { who: 'rabbit', idea: 'home', does: 'has a burrow under the ground', from: 'a-place-to-live', proof: 'a rabbit has a burrow under the ground' },
+  { who: 'rabbit', idea: 'eat', does: 'eats grass', from: 'a-place-to-live', proof: 'the rabbit eats grass' },
+  { who: 'owl', idea: 'grab', does: 'holds on to a branch with its feet', from: 'what-is-that-part-for', proof: 'An owl grabs with its feet. It can hold on to a branch' },
+  { who: 'owl', idea: 'move', does: 'pushes the air down with its wings', from: 'what-is-that-part-for', proof: 'The owl pushes the air down with its wing' },
+  { who: 'owl', idea: 'hear', does: 'has ears hidden under its feathers', from: 'what-is-that-part-for', proof: 'They are hidden under its feathers' },
+  { who: 'duck', idea: 'move', does: 'swims with its wide, flat feet', from: 'what-is-that-part-for', proof: 'a duck swims with its wide, flat feet' },
+  { who: 'duck', idea: null, does: 'picks up food with its bill', from: 'what-is-that-part-for', proof: 'the duck picks up food with it' },
+  { who: 'duck', idea: null, does: 'finds what it needs at a pond', from: 'a-place-to-live', proof: 'This is a pond. Which one finds what it needs here? The duck does' },
+  { who: 'frog', idea: 'grab', does: 'catches a bug with its sticky tongue', from: 'what-is-that-part-for', proof: 'The tongue is long and sticky. It flips out fast to catch a bug' },
+  { who: 'frog', idea: 'hear', does: 'hears with a flat circle behind its eye', from: 'what-is-that-part-for', proof: 'It is this flat circle behind its eye' },
+  { who: 'frog', idea: 'move', does: 'jumps far with its long back legs', from: 'what-is-that-part-for', proof: 'a frog jumps far with its long back legs' },
+  { who: 'frog', idea: null, does: 'has to keep its skin wet', from: 'a-place-to-live', proof: 'the frog, which has to keep its skin wet' },
+  { who: 'crab', idea: 'grab', does: 'holds its food with two claws', from: 'what-is-that-part-for', proof: 'The crab has two claws, and they open and shut to hold its food' },
+  { who: 'crab', idea: 'move', does: 'walks sideways on its legs', from: 'what-is-that-part-for', proof: 'A crab walks sideways on its legs' },
+  { who: 'crab', idea: null, does: 'has eyes up on stalks', from: 'what-is-that-part-for', proof: 'The crab\'s eyes are up on stalks' },
+  { who: 'elephant', idea: 'grab', does: 'picks up a branch with its trunk', from: 'what-is-that-part-for', proof: 'use to pick up a branch? Its trunk!' },
+  { who: 'elephant', idea: 'hear', does: 'has a big, flat ear on each side', from: 'what-is-that-part-for', proof: 'the elephant has a big, flat ear on each side' },
+  { who: 'monkey', idea: 'grab', does: 'grabs things with its hands', from: 'what-is-that-part-for', proof: 'its hand is for grabbing' },
+  { who: 'fish', idea: 'move', does: 'swims with its tail', from: 'what-is-that-part-for', proof: 'a fish swims with its tail' },
+  { who: 'squirrel', idea: 'home', does: 'has a hole in a tree', from: 'a-place-to-live', proof: 'A squirrel has a hole in a tree' },
+  { who: 'squirrel', idea: 'eat', does: 'eats nuts', from: 'a-place-to-live', proof: 'This squirrel eats nuts' },
+  { who: 'bear', idea: 'home', does: 'sleeps in a den', from: 'a-place-to-live', proof: 'A bear sleeps in a den' },
+  { who: 'bear', idea: 'eat', does: 'eats berries', from: 'a-place-to-live', proof: 'berries for food' },
+  { who: 'bear', idea: null, does: 'needs lots of space', from: 'living-or-not', proof: 'A bear walks a long way to find its food, so it needs lots of space' },
+  { who: 'bird', idea: 'eat', does: 'eats worms', from: 'a-place-to-live', proof: 'the bird eats a worm' },
+  { who: 'cow', idea: 'give', does: 'makes milk', from: 'farm-animals-k', proof: 'A mother cow makes milk' },
+  { who: 'hen', idea: 'give', does: 'lays eggs in a soft nest', from: 'farm-animals-k', proof: 'A hen lays her eggs in a soft nest' },
+  { who: 'hen', idea: null, does: 'gets food from the farmer', from: 'a-day-on-the-farm-k', proof: 'so the farmer feeds the hen' },
+  { who: 'hen', idea: null, does: 'needs a shut door at night, to keep the fox out', from: 'farm-animals-k', proof: 'It comes near the hens at night, so the farmer shuts the door' },
+  { who: 'sheep', idea: 'give', does: 'grows thick wool', from: 'farm-animals-k', proof: 'A sheep grows thick wool' },
+  { who: 'sheep', idea: null, does: 'gets a kind of haircut once a year', from: 'farm-animals-k', proof: 'So once a year the farmer shears the wool off. It is like a haircut' },
+  { who: 'sheep', idea: null, does: 'comes home with the farm dog', from: 'farm-animals-k', proof: 'Which animal brings the sheep home? The farm dog!' },
+  { who: 'horse', idea: 'give', does: 'pulls a wagon', from: 'farm-animals-k', proof: 'Which animal pulls the wagon? The horse does' },
+  { who: 'root', idea: 'plant', does: 'drinks up water', from: 'what-plants-need', proof: 'the roots of the plant drink it up' },
+  { who: 'leaf', idea: 'plant', does: 'catches the light', from: 'find-the-plant-parts', proof: 'A leaf is flat and thin, and it catches the light' },
+  { who: 'fruit', idea: 'plant', does: 'holds the seeds', from: 'find-the-plant-parts', proof: 'What makes it a fruit? The seeds are inside' },
+  { who: 'flower', idea: 'plant', does: 'gives food to the bees', from: 'find-the-plant-parts', proof: 'bees come to it for food' },
+];
+// The seven big ideas those facts can help tell: a page's name, what the page is about, what one of its facts tells, and the big idea said
+// as a sentence, two ways.
+export const QUB_IDEAS = {
+  grab: { title: 'How Animals Grab', about: 'How animals grab', tells: 'how an animal grabs', big: ['Animals have many ways to grab.', 'Not every animal grabs with a hand.'] },
+  move: { title: 'How Animals Move', about: 'How animals move', tells: 'how an animal moves', big: ['Animals move in many ways.', 'Not every animal moves the way we do.'] },
+  hear: { title: 'How Animals Hear', about: 'How animals hear', tells: 'how an animal hears', big: ['Ears can look very different.', 'Animals hear with all kinds of ears.'] },
+  home: { title: 'Where Animals Are Safe', about: 'Where animals are safe', tells: 'where an animal is safe', big: ['Every animal needs a safe place.', 'A home keeps an animal safe.'] },
+  eat: { title: 'What Animals Eat', about: 'What animals eat', tells: 'what an animal eats', big: ['Animals eat different foods.', 'Every animal needs food.'] },
+  give: { title: 'How Farm Animals Help Us', about: 'How farm animals help us', tells: 'how a farm animal helps us', big: ['Farm animals help people.', 'Farm animals do a lot for us.'] },
+  plant: { title: 'What Plant Parts Do', about: 'What plant parts do', tells: 'what a plant part does', big: ['Every part of a plant has a job.', 'The parts of a plant all help it.'] },
+};
+export const qubFact = (f, it = false) => `${it ? 'It' : QUB_WHO[f.who][0]} ${f.does}.`;
+const QUB_TOPICS = Object.keys(QUB_WHO).filter((w) => QUB_FACTS.filter((f) => f.who === w).length > 2);   // things with facts enough for a page of their own
+const qubOf = (idea) => QUB_FACTS.filter((f) => f.idea === idea);
+// The ten true pages drawn (kind page): each page's title, its two labels, and one more part that has no label, all parts the science
+// lessons teach. A label prints its word, and its line goes to that part of the drawing.
+export const QUB_PAGE = {
+  duck: { title: 'Ducks', labels: ['bill', 'feet'], bare: 'wing' }, elephant: { title: 'Elephants', labels: ['trunk', 'ear'], bare: 'legs' }, owl: { title: 'Owls', labels: ['wing', 'feet'], bare: 'eyes' }, rabbit: { title: 'Rabbits', labels: ['ear', 'legs'], bare: 'eye' },
+  crab: { title: 'Crabs', labels: ['claw', 'legs'], bare: 'eyes' }, fish: { title: 'Fish', labels: ['eye', 'tail'], bare: 'fin' }, monkey: { title: 'Monkeys', labels: ['hand', 'ear'], bare: 'eyes' }, frog: { title: 'Frogs', labels: ['tongue', 'legs'], bare: 'eye' },
+  tomato: { title: 'Tomato Plants', labels: ['fruit', 'roots'], bare: 'leaf' }, sunflower: { title: 'Sunflowers', labels: ['flower', 'leaf'], bare: 'roots' },
+};
+// Every picture of kind page, read here (qubRead) and drawn by QUBPage in src/ui.jsx: duck is a whole page, duck.title, duck.drawing and
+// duck.label the same page with a ring around that part of it, duck.feet with a ring around the label that says feet, title.grab a page with
+// its title and no drawing yet, say.words, say.picture and say.sound the three ways a tablet book tells things, and kind.paper, kind.tablet
+// and kind.sound a paper book, a tablet book and a sound story.
+const QUB_SAY = { words: 'the words on a page', picture: 'the picture on a page', sound: 'the sound of a page' };
+const QUB_KIND = { paper: 'a paper book', tablet: 'a tablet book', sound: 'a sound story' };
+const qubHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+export const qubRead = (tok) => { const p = String(tok).split('.'); const [a, b] = p; if (p.length > 2) return null;
+  if (qubHas(QUB_PAGE, a)) return !b && p.length < 2 ? { kind: 'page', t: a, ring: null } : ['title', 'drawing', 'label'].includes(b) || QUB_PAGE[a].labels.includes(b) ? { kind: 'page', t: a, ring: b } : null;
+  return a === 'title' && qubHas(QUB_IDEAS, b) ? { kind: 'title', t: b } : a === 'say' && qubHas(QUB_SAY, b) ? { kind: 'say', t: b } : a === 'kind' && qubHas(QUB_KIND, b) ? { kind: 'kind', t: b } : null; };
+export const qubOfPage = (c) => { const m = /^page:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qubRead) ? m[1] : null; };
+const qubName = (tok) => { const f = qubRead(tok); if (!f) return null; if (f.kind === 'say') return QUB_SAY[f.t]; if (f.kind === 'kind') return QUB_KIND[f.t]; if (f.kind === 'title') return `a page with the title ${QUB_IDEAS[f.t].title}`;
+  const page = `a true page about ${QUB_PAGE[f.t].title.toLowerCase()}`; return !f.ring ? page : `${page}, with a ring around ${f.ring === 'title' || f.ring === 'drawing' ? `its ${f.ring}` : 'one label'}`; };
+export const qubSaid = (c) => { const tok = qubOfPage(c); if (!tok) return null; const xs = tok.split('+').map(qubName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qubTokens = (v) => { const s = v && typeof v.show === 'string' ? qubOfPage(`page:${v.show}`) : null; return s ? s.split('+') : []; };
+// The word a lesson line has to say when it shows a picture.
+export const qubHeard = (tok) => { const f = qubRead(tok); return !f ? null : f.kind === 'page' ? (f.ring || QUB_PAGE[f.t].title.toLowerCase().split(' ')[0].replace(/s$/, '')) : f.kind === 'title' ? QUB_IDEAS[f.t].title : f.kind === 'say' ? f.t : f.t === 'sound' ? 'sound story' : f.t; };
+
+// What the banks share: one question from its parts. Its wrong choices each come with the name and the reason a child hears after tapping it.
+// heard: the choices are sentences the voice says (heardChoices), so none is printed while it can speak, and what the child listens to
+// is not printed either (listen: the few words the screen shows in its place).
+const qubCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qubSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qubAsk = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
+  choices: o.yes !== undefined ? yesNo(rng) : o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key], explain: o.explain, visual: o.show || null, explainVisual: null,
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const qubPage = (show) => ({ kind: 'page', show }); const QUB_LISTEN = 'Listen to the page.';
+
+// A book of true things. The rings of the title bank: each animal's parts, and how a title names each one.
+const QUB_RINGS = { elephant: ['trunk', 'ear', 'legs'], owl: ['wing', 'feet', 'eye'], rabbit: ['ear', 'legs', 'eye'], crab: ['claw', 'legs', 'eye'], monkey: ['hand', 'ear', 'eye'], frog: ['tongue', 'legs', 'ear'], duck: ['feet', 'wing', 'bill'], fish: ['tail', 'eye'] };
+const qub2 = (who) => QUB_WHO[who][0].split(' ').map(qubCap).join(' ');   // A Duck, as a title writes it
+const QUB_MANY = { ear: 'Ears', wing: 'Wings', eye: 'Eyes', claw: 'Claws', hand: 'Hands' };
+// What an author can want a page to do, and the part of the page that does it.
+const QUB_JOBS = {
+  title: { asks: (t) => [`The author wants to tell you, in just a word or two, what the page about ${t} is about.`, `The author wants you to find the page about ${t} fast.`], does: 'names the whole page, up at the top.', not: 'names the whole page. It does not show a thing or point to a part.' },
+  drawing: { asks: (t) => [`The author wants to show you what ${t} look like.`, `The author wants you to see the shape and the colors of ${t}.`], does: 'shows how the thing looks.', not: 'shows how a thing looks. It has no words in it.' },
+  label: { asks: (t) => [`The author wants to tell you the name of one part of ${t}.`, `The author wants to point to one small part of ${t} and say its name.`], does: 'names one part, and its line goes to that part.', not: 'names just one part, with a line that goes to it.' },
+};
+Object.assign(GENERATORS, {
+  // Three facts heard, and what they share: one animal told three ways, or three animals that all do one thing.
+  'qub-about': (rng) => {
+    const other = (xs) => pick(rng, xs); let facts; let answer; let wrong; let said; let key;
+    if (rng() < 0.5) { const who = other(QUB_TOPICS); facts = qubSome(rng, QUB_FACTS.filter((f) => f.who === who), 3); const near = other(facts.filter((f) => f.idea)); const far = other(QUB_TOPICS.filter((w) => w !== who)); answer = QUB_WHO[who][2]; key = who;
+      said = facts.map((f, i) => qubFact(f, i > 0)).join(' '); wrong = [[QUB_IDEAS[near.idea].about, 'That one', 'is in only one of the three sentences. Listen for what all three share.'], [QUB_WHO[far][2], QUB_WHO[far][2], 'are not on this page at all.']]; }
+    else { const idea = other(Object.keys(QUB_IDEAS)); facts = qubSome(rng, qubOf(idea), 3); const near = other(facts); const far = other(Object.keys(QUB_IDEAS).filter((i) => i !== idea)); answer = QUB_IDEAS[idea].about; key = idea;
+      said = facts.map((f) => qubFact(f)).join(' '); wrong = [[QUB_WHO[near.who][2], QUB_WHO[near.who][2], 'are in only one of the three sentences. Listen for what all three share.'], [QUB_IDEAS[far].about, 'That one', 'is not on this page at all.']]; }
+    return qubAsk(rng, { story: `Listen to this page. ${said}`, listen: QUB_LISTEN, prompt: 'What is this page mostly about?', heard: true, answer, wrong, key: `about ${key}`, explain: `All three sentences tell about it. ${answer}.` });
+  },
+  // A page's title, and the one fact of three that belongs under it. One of the others is about the same animal.
+  'qub-belongs': (rng) => {
+    const idea = pick(rng, Object.keys(QUB_IDEAS)); const f = pick(rng, qubOf(idea)); const same = QUB_FACTS.filter((g) => g.who === f.who && g.idea && g.idea !== idea); const away = QUB_FACTS.filter((g) => g.idea && g.idea !== idea && g.who !== f.who);
+    const two = [same.length ? pick(rng, same) : pick(rng, away)]; two.push(pick(rng, away.filter((g) => g !== two[0] && g.who !== two[0].who && g.idea !== two[0].idea)));
+    return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
+      explain: `That one tells ${QUB_IDEAS[idea].tells}, just as the title says.` });
+  },
+  // A page heard with its big idea in it, first, in the middle or last: which sentence tells about all of it.
+  'qub-big': (rng) => {
+    const idea = pick(rng, Object.keys(QUB_IDEAS));
+    // The other way about: the big idea said twice, and one small part between them or beside them.
+    if (rng() < 0.4) { const f = pick(rng, qubOf(idea)); const two = shuffle(rng, QUB_IDEAS[idea].big); const said = shuffle(rng, [...two, qubFact(f)]);
+      return qubAsk(rng, { story: `Listen to this page. ${said.join(' ')}`, listen: QUB_LISTEN, prompt: 'Which one is just a small part?', heard: true, answer: qubFact(f), wrong: two.map((b) => [b, 'That one', 'tells about the whole page. Listen for one that tells just one thing.']), key: `small ${idea}`, explain: `It tells about the ${QUB_WHO[f.who][1]}, and the other two tell about the whole page.` }); }
+    const big = pick(rng, QUB_IDEAS[idea].big); const [a, b] = qubSome(rng, qubOf(idea), 2); const at = randInt(rng, 0, 2); const all = [qubFact(a), qubFact(b)]; all.splice(at, 0, big);
+    return qubAsk(rng, { story: `Listen to this page. ${all.join(' ')}`, listen: QUB_LISTEN, prompt: 'Which one tells about the whole page?', heard: true, answer: big, wrong: [a, b].map((f) => [qubFact(f), 'That one', `is a small part. It tells about the ${QUB_WHO[f.who][1]} and nothing else.`]), key: `big ${idea}`,
+      explain: `${big} The other two are small parts that help tell it.` });
+  },
+  // A title, and the drawing that goes under it: the right animal with a ring around the right part.
+  'qub-title-pic': (rng) => {
+    const who = pick(rng, Object.keys(QUB_RINGS)); const part = pick(rng, QUB_RINGS[who]); const near = pick(rng, QUB_RINGS[who].filter((p) => p !== part)); const far = pick(rng, Object.keys(QUB_RINGS).filter((w) => w !== who && QUB_RINGS[w].includes(part)).length ? Object.keys(QUB_RINGS).filter((w) => w !== who && QUB_RINGS[w].includes(part)) : Object.keys(QUB_RINGS).filter((w) => w !== who));
+    const farPart = QUB_RINGS[far].includes(part) ? part : pick(rng, QUB_RINGS[far]); const pic = (w, p) => `bio:ring.${w}.${p}`; const title = `${qub2(who)}'s ${QUB_MANY[part] || qubCap(part)}`;
+    return qubAsk(rng, { story: `The title says, ${title}.`, prompt: 'Which picture goes on this page?', answer: pic(who, part), wrong: [[pic(who, near), 'That one', `has the right animal, but its ring is around the ${near}.`], [pic(far, farPart), 'That one', `shows ${QUB_WHO[far][0].toLowerCase()}, and the title names another animal.`]], key: `ring ${who} ${part}`,
+      explain: `This picture has a ring around what the title names. ${title}.` });
+  },
+  // A true page with a ring around one label: follow its line, and say what it names. No reading is needed, and none is given away.
+  'qub-label': (rng) => {
+    const t = pick(rng, Object.keys(QUB_PAGE)); const { labels, bare } = QUB_PAGE[t]; const at = randInt(rng, 0, 1); const [right, other] = [labels[at], labels[1 - at]];
+    return qubAsk(rng, { story: 'Look for the label with a ring around it. Follow its line.', prompt: 'Which part does that label name?', heard: true, show: qubPage(`${t}.${right}`), answer: `The ${right}`, wrong: [[`The ${other}`, `The ${other}`, `${/s$|feet/.test(other) ? 'have' : 'has'} a label too, with no ring. Look for the ring first.`], [`The ${bare}`, `The ${bare}`, `${/s$/.test(bare) ? 'have' : 'has'} no line going to ${/s$/.test(bare) ? 'them' : 'it'} on this page.`]], key: `label ${t} ${right}`,
+      explain: `The line goes from the label to the ${right}.` });
+  },
+  // What the author wants, and the part of the page that does that job.
+  'qub-page-job': (rng) => {
+    const t = pick(rng, Object.keys(QUB_PAGE)); const part = pick(rng, Object.keys(QUB_JOBS)); const pic = (p) => `page:${t}.${p}`; const say = pick(rng, QUB_JOBS[part].asks(QUB_PAGE[t].title.toLowerCase()));
+    return qubAsk(rng, { story: say, prompt: 'Which part of the page does that?', answer: pic(part), wrong: Object.keys(QUB_JOBS).filter((p) => p !== part).map((p) => [pic(p), `The ${p}`, QUB_JOBS[p].not]), key: `job ${part} ${t}`, explain: `The ${part}! It ${QUB_JOBS[part].does}` });
+  },
+});
+
+// Why did they write it? In plain terms: eight things, each written about three ways, so what a piece is about never tells why it was
+// written. story: a made-up story, its first line alone (one), and a story in which somebody in it asks for something (asks, with who does
+// the asking), since a please inside a story is not the author asking you. The true pieces come from the table of facts. do: what the author
+// asks, why (reason) and one more line that is no reason (plain, with what it does tell), what you would do (want), and two things a child could
+// mix it up with (not, each with its why).
+export const QUB_WHYS = {
+  duck: { story: 'Zuzu the duck lost her hat in the pond. A fish wore it for a week, and then he gave it back.', one: 'Zuzu the duck lost her hat in the pond.', asks: 'Please come back, little hat! called Zuzu the duck. But the wind blew it over the pond.', by: 'Zuzu', ask: 'Please walk around the nest.', reason: 'A mother duck is sitting on her eggs.', plain: 'The nest is by the pond.', tells: 'where the nest is', want: 'Walk around the nest', not: { 'Sit on the eggs': 'is what the mother duck does.', 'Swim in the pond': 'is not what the author asks. The pond only tells where the nest is.' } },
+  frog: { story: 'Pogo the frog wanted to sing like a bird. He sang all night, and one bird sang back.', one: 'Pogo the frog wanted to sing like a bird.', asks: 'Please teach me your song, said Pogo the frog. So the bird sang it again, very slowly.', by: 'Pogo', ask: 'Please put your trash in the can.', reason: 'Trash in the pond can hurt the frogs.', plain: 'The can is by the gate.', tells: 'where the can is', want: 'Put your trash in the can', not: { 'Catch the frogs': 'is not what the author asks. The author wants the frogs to be safe.', 'Open the gate': 'is not what the author asks. The gate only tells where the can is.' } },
+  owl: { story: 'Thistle the owl was afraid of the dark. One night she looked up, and the moon was smiling at her.', one: 'Thistle the owl was afraid of the dark.', asks: 'Please leave a light on, said Thistle the owl. So the moon stayed up all night.', by: 'Thistle', ask: 'Please whisper on the night walk.', reason: 'A loud voice scares the owls away.', plain: 'The walk starts by the big tree.', tells: 'where the walk starts', want: 'Whisper on the walk', not: { 'Climb the big tree': 'is not what the author asks. The tree only tells where the walk starts.', 'Scare the owls away': 'is what a loud voice does.' } },
+  rabbit: { story: 'Bramble the rabbit dug a burrow just for one. Then it rained, and nine friends squeezed in.', one: 'Bramble the rabbit dug a burrow just for one.', asks: 'Please scoot over, said nine wet friends to Bramble the rabbit. And everybody fit.', by: 'nine friends', ask: 'Please keep your dog on a leash.', reason: 'A loose dog can scare the rabbits.', plain: 'The park has a long path.', tells: 'about the path', want: 'Keep your dog on a leash', not: { 'Pet the rabbits': 'is not what the author asks. The rabbits are the reason, not the job.', 'Run down the path': 'is not what the author asks. The path only tells about the park.' } },
+  hen: { story: 'Dumpling the hen laid a square egg. Nobody knew what to do, so they had a party.', one: 'Dumpling the hen laid a square egg.', asks: 'Please do not roll away, said Dumpling the hen to her square egg. It did not roll at all.', by: 'Dumpling', ask: 'Please shut the henhouse door at night.', reason: 'A fox comes near the hens in the dark.', plain: 'The door is painted red.', tells: 'the color of the door', want: 'Shut the door at night', not: { 'Paint the door': 'is not what the author asks. The door is painted already.', 'Look for the fox': 'is not what the author asks. The fox is the reason, not the job.' } },
+  bear: { story: 'Hodge the bear packed a picnic for the moon. The moon was late, so he saved it a sandwich.', one: 'Hodge the bear packed a picnic for the moon.', asks: 'Please come down for lunch, Hodge the bear said to the moon. The moon only smiled.', by: 'Hodge', ask: 'Please stay far away from a bear.', reason: 'A bear is wild, and it can hurt you.', plain: 'Some bears have black fur.', tells: 'the color of some bears', want: 'Stay far from a bear', not: { 'Feed the bear': 'would bring you close, and the author wants you far away.', 'Pet its black fur': 'would bring you close, and the author wants you far away.' } },
+  sheep: { story: 'Pickwick the sheep knit himself a sweater. It was so long that the cow wore the other half.', one: 'Pickwick the sheep knit himself a sweater.', asks: 'Please hold this yarn, said Pickwick the sheep. So the cow held it, and got all tangled up.', by: 'Pickwick', ask: 'Please close the gate behind you.', reason: 'The sheep could walk out into the road.', plain: 'The gate is next to the barn.', tells: 'where the gate is', want: 'Close the gate', not: { 'Walk in the road': 'is what the sheep could do.', 'Sit on the gate': 'is not what the author asks. The author asks something else about the gate.' } },
+  squirrel: { story: 'Tansy the squirrel hid a nut in her shoe. She hopped to school, and it tickled all day.', one: 'Tansy the squirrel hid a nut in her shoe.', asks: 'Please do not look in my shoe, said Tansy the squirrel. So everybody looked.', by: 'Tansy', ask: 'Come and plant a tree with us!', reason: 'A squirrel can make a home in it one day.', plain: 'We meet on Saturday morning.', tells: 'when to come', want: 'Plant a tree', not: { 'Climb a tree': 'is not what the author asks. The author asks for something new in the ground.', 'Sleep late on Saturday': 'would make you miss it. Saturday is when the work starts.' } },
+};
+// Six more pieces that only ask, with who would write each one and what that person
+// would ask for (wish). The wrong writers in a question are the right writers of other pieces, so no writer is only ever right.
+export const QUB_ASKS = [
+  { ask: 'Please put a bench by the slide.', reason: 'Some people need to sit and rest.', plain: 'The slide is yellow.', tells: 'the color of the slide', want: 'Put a bench by the slide', not: { 'Paint the slide': 'is not what the author asks. The slide is yellow already.', 'Go down the slide': 'is not what the author asks. The slide only tells where.' }, who: 'A grandpa who wants to sit down', wish: 'a place to sit' },
+  { ask: 'Please bring your library books back.', reason: 'Other children are waiting to read them.', plain: 'The library has a blue door.', tells: 'the color of the door', want: 'Bring the books back', not: { 'Keep the books': 'is the other way around. Then nobody else could read them.', 'Knock on the blue door': 'is not what the author asks. The door only tells about the library.' }, who: 'A person who works at the library', wish: 'books back' },
+  { ask: 'Please be quiet in the hall.', reason: 'The babies next door are asleep.', plain: 'The hall is long.', tells: 'about the hall', want: 'Be quiet in the hall', not: { 'Wake the babies up': 'is the other way around. The babies are asleep.', 'Run down the long hall': 'is not what the author asks. Running makes noise.' }, who: 'A teacher in the baby room', wish: 'quiet' },
+  { ask: 'Please drive slowly on our street.', reason: 'Children play here.', plain: 'Our street has ten houses.', tells: 'how many houses there are', want: 'Drive slowly', not: { 'Count the houses': 'is not what the author asks. The houses only tell about the street.', 'Play in the street': 'is never safe, and the author asks the drivers.' }, who: 'A mom who lives on the street', wish: 'slow cars' },
+  { ask: 'Please turn off the water while you brush.', reason: 'That saves a lot of water.', plain: 'The sink is white.', tells: 'the color of the sink', want: 'Turn off the water while you brush', not: { 'Stop brushing your teeth': 'is not what the author asks. You still brush.', 'Clean the white sink': 'is not what the author asks. The sink is only a place.' }, who: 'Someone who wants to save water', wish: 'less water to run' },
+  { ask: 'Please come and hear our song on Friday.', reason: 'We have practiced it for weeks.', plain: 'The room is upstairs.', tells: 'where the room is', want: 'Come and hear the song', not: { 'Practice for weeks': 'is what the singers did.', 'Go upstairs to sleep': 'is not what the author asks. Upstairs only tells where the room is.' }, who: 'A child who sings with her class', wish: 'people to come and listen' },
+];
+// Five pieces that want you to think something: what the author thinks, a reason, one more line, and something else a person could think.
+export const QUB_THINKS = [
+  { think: 'Rain is the best weather', reason: 'You can splash in every puddle.', plain: 'It rained on Tuesday.', tells: 'the day it rained', other: 'Rain ruins every day' },
+  { think: 'Our park needs one more swing', reason: 'Six children wait for one swing.', plain: 'The park has a green gate.', tells: 'the color of the gate', other: 'Nobody likes to swing' },
+  { think: 'Winter is the most fun', reason: 'You can build a snowman as tall as you are.', plain: 'Winter comes every year.', tells: 'how often winter comes', other: 'Summer is much more fun' },
+  { think: 'A dog is the best friend', reason: 'It is happy every time you come home.', plain: 'Our dog has a red dish.', tells: 'about a dish', other: 'A dog is a lot of trouble' },
+  { think: 'Our class should have a garden', reason: 'We could grow our own peas.', plain: 'Our room has two windows.', tells: 'about the windows', other: 'Gardens are too much work' },
+];
+export const QUB_WANTS = ['Tell you a story', 'Teach you something true', 'Get you to do something'];
+const QUB_ALL_ASKS = [...Object.values(QUB_WHYS), ...QUB_ASKS];
+const qubAskSaid = (rng, p) => pick(rng, [[p.ask, p.reason, p.plain], [p.ask, p.plain, p.reason], [p.plain, p.ask, p.reason], [p.reason, p.ask, p.plain]]).join(' ');
+const qubThinkSaid = (rng, p) => pick(rng, [[`${p.think}!`, p.reason, p.plain], [p.plain, `${p.think}!`, p.reason], [`${p.think}!`, p.plain, p.reason]]).join(' ');
+const qubTwo = (rng, who) => qubSome(rng, QUB_FACTS.filter((f) => f.who === who), 2).map((f, i) => qubFact(f, i > 0)).join(' ');
+const QUB_WHY_LISTEN = 'Listen to what the author wrote.';
+Object.assign(GENERATORS, {
+  // One piece heard, and what its author wants: the same three choices every time, so only the piece can tell.
+  'qub-why': (rng) => {
+    const t = pick(rng, Object.keys(QUB_WHYS)); const p = QUB_WHYS[t]; const k = randInt(rng, 0, 2); const answer = QUB_WANTS[k]; const said = k === 0 ? p.story : k === 1 ? qubTwo(rng, t) : qubAskSaid(rng, p);
+    const no = [`would need somebody made up and things that happen to them.`, 'would need true things about the world, and nobody asking.', 'would need words that ask you, like please or come.'];
+    return qubAsk(rng, { story: `Listen. ${said}`, listen: QUB_WHY_LISTEN, prompt: 'What does the author want to do?', heard: true, answer, wrong: QUB_WANTS.map((w, i) => [w, 'That one', no[i]]).filter(([w]) => w !== answer), key: `why ${t}`,
+      explain: k === 0 ? 'These things are made up, and one happens after another. It is a story.' : k === 1 ? 'Every part is a true thing you can learn.' : `The author asks you to do it. ${p.ask}` });
+  },
+  // Three pieces about one thing, and the one with the purpose asked for.
+  'qub-why-which': (rng) => {
+    const t = pick(rng, Object.keys(QUB_WHYS)); const p = QUB_WHYS[t]; const fact = qubFact(pick(rng, QUB_FACTS.filter((f) => f.who === t))); const three = [p.one, fact, p.ask]; const k = randInt(rng, 0, 2);
+    const does = ['tells a story. Somebody made it up.', 'teaches you something true.', 'asks you to do something.'];
+    return qubAsk(rng, { story: `Three authors wrote about ${t === 'sheep' ? 'sheep' : t === 'squirrel' ? 'squirrels and trees' : t === 'frog' ? 'frogs and their pond' : t === 'hen' ? 'hens' : `${t}s`}.`, prompt: ['Which one tells you a story?', 'Which one teaches you something true?', 'Which one asks you to do something?'][k], heard: true, answer: three[k], wrong: three.map((s, i) => [s, 'That one', does[i]]).filter(([s]) => s !== three[k]), key: `which ${t}`,
+      explain: `That one ${does[k]}` });
+  },
+  // A piece that asks, or one that wants you to think something: what its author wants.
+  'qub-why-want': (rng) => {
+    if (rng() < 0.3) { const p = pick(rng, QUB_THINKS); return qubAsk(rng, { story: `Listen. ${qubThinkSaid(rng, p)}`, listen: QUB_WHY_LISTEN, prompt: 'What does the author want you to think?', heard: true, answer: p.think, wrong: [[p.other, 'That one', 'is the other way around from what the author says.'], [pick(rng, QUB_THINKS.filter((x) => x !== p)).think, 'That one', 'is what another author could think. This one never says it.']], key: `think ${p.think}`, explain: `The author says it, and then gives a reason. ${p.reason}` }); }
+    const p = pick(rng, QUB_ALL_ASKS);
+    return qubAsk(rng, { story: `Listen. ${qubAskSaid(rng, p)}`, listen: QUB_WHY_LISTEN, prompt: 'What does the author want you to do?', heard: true, answer: p.want, wrong: [[pick(rng, QUB_ALL_ASKS.filter((x) => x !== p)).want, 'That one', 'is what another author could ask. This one never says it.'], pick(rng, Object.entries(p.not).map(([c, why]) => [c, 'That one', why]))], key: `want ${p.want}`, explain: `The author asks you. ${p.ask}` });
+  },
+  // Three lines of one piece: the asking, the reason, and a line that is neither.
+  'qub-why-reason': (rng) => {
+    const think = rng() < 0.25; const p = pick(rng, think ? QUB_THINKS : QUB_ALL_ASKS); const first = think ? `${p.think}!` : p.ask;
+    return qubAsk(rng, { story: `Listen. ${think ? qubThinkSaid(rng, p) : qubAskSaid(rng, p)}`, listen: QUB_WHY_LISTEN, prompt: 'Which one is the author\'s reason?', heard: true, answer: p.reason, wrong: [[first, 'That one', think ? 'is what the author thinks. Listen for the line that tells why.' : 'is what the author asks. Listen for the line that tells why.'], [p.plain, 'That one', `tells ${p.tells}. It does not tell why.`]], key: `reason ${first}`,
+      explain: `That one tells why. ${p.reason}` });
+  },
+  // Does the author want you to do something? A please inside a story is somebody in the story asking, and not the author.
+  'qub-why-asks': (rng) => {
+    const yes = rng() < 0.5; const t = pick(rng, Object.keys(QUB_WHYS)); const p = yes ? pick(rng, QUB_ALL_ASKS) : QUB_WHYS[t]; const tale = !yes && rng() < 0.7; const said = yes ? qubAskSaid(rng, p) : tale ? p.asks : qubTwo(rng, t);
+    return qubAsk(rng, { story: `Listen. ${said}`, listen: QUB_WHY_LISTEN, prompt: 'Does the author ask you to do something?', yes, why: yes ? 'does not fit, since one line tells you what to do. Listen for please or come.' : tale ? `would mean you. Here ${p.by === 'nine friends' ? 'the friends ask' : `${p.by} asks`} somebody else in a story.` : 'would need a line that tells you to do something. This only tells true things.', key: `asks ${yes ? p.want : t}`,
+      explain: yes ? `Yes. ${p.ask}` : tale ? `No, that is a story. ${p.by === 'nine friends' ? 'The friends are asking Bramble' : `${p.by} is the one asking`}, and not the author.` : 'No, the author only teaches you something true.' });
+  },
+  // Who would write it: the person who wants that thing.
+  'qub-why-who': (rng) => {
+    const [p, ...others] = qubSome(rng, QUB_ASKS, 3); return qubAsk(rng, { story: `Listen. ${qubAskSaid(rng, p)}`, listen: QUB_WHY_LISTEN, prompt: 'Who would write this?', heard: true, answer: p.who, wrong: others.map((x) => [x.who, 'That one', `would ask for ${x.wish}. These words ask for something else.`]), key: `who ${p.want}`,
+      explain: `That one wants it to happen. ${p.ask}` });
+  },
+});
+
+// Words, pictures and sounds. Ten pages of a tablet book: the words tell a thing no picture can show (a name, an age, a day), the picture shows
+// how it looks, and the sound says what is heard. Each entry holds the picture, what the words say, what the sound says, and the one thing each part alone
+// tells.
+export const QUB_THREE = [
+  { show: { kind: 'icon', name: 'dog~drenched' }, words: 'This dog is five years old.', sound: 'Woof, woof!', tells: { words: 'the dog is five', picture: 'the dog is wet', sound: 'the dog is barking' } },
+  { show: { kind: 'bio', show: 'one.duck' }, words: 'This duck woke up on a Sunday.', sound: 'Quack, quack!', tells: { words: 'it is Sunday', picture: 'the duck has a green head', sound: 'the duck is calling' } },
+  { show: { kind: 'bio', show: 'one.owl' }, words: 'This owl is named Thistle.', sound: 'Hoo, hoo!', tells: { words: 'the owl has a name', picture: 'the owl is on a branch', sound: 'the owl is calling' } },
+  { show: { kind: 'icon', name: 'bird~perch' }, words: 'This bird is two years old.', sound: 'Tweet, tweet!', tells: { words: 'the bird is two', picture: 'the bird is on a fence', sound: 'the bird is singing' } },
+  { show: { kind: 'icon', name: 'door~gap' }, words: 'It is Grandma\'s house.', sound: 'Knock, knock!', tells: { words: 'whose house it is', picture: 'the door is open a little', sound: 'somebody is knocking' } },
+  { show: { kind: 'bio', show: 'one.monkey' }, words: 'This monkey wants to go to bed.', sound: 'Ooh, ooh, ah, ah!', tells: { words: 'the monkey wants to sleep', picture: 'the monkey has a long tail', sound: 'the monkey is loud' } },
+  { show: { kind: 'icon', name: 'raft~river' }, words: 'Two sisters made this raft.', sound: 'Splash, splash!', tells: { words: 'who made the raft', picture: 'the raft is made of logs', sound: 'the water is splashing' } },
+  { show: { kind: 'icon', name: 'cookie~bite' }, words: 'This is a ginger cookie.', sound: 'Crunch, crunch!', tells: { words: 'the cookie is ginger', picture: 'the cookie has a big bite out of it', sound: 'somebody is crunching' } },
+];
+// Two clues, one thing they tell together. words: what the page says. two: what the picture shows or the sound says, and what you know once
+// you put the two together. The same words come with two pictures or two sounds, so neither the words nor the picture alone can answer. off: something the
+// words themselves rule out, and why.
+export const QUB_BOTH = [
+  { words: 'A kitten wants to go outside.', two: [{ show: 'door~gap', know: 'The kitten can get out' }, { show: 'door~shut', know: 'The kitten has to wait' }], off: ['The puppy can get out', 'The words tell about a kitten.'] },
+  { words: 'It has not rained on the garden for days.', two: [{ show: 'flower~droop', know: 'The flower needs a drink' }, { show: 'flower~tall', know: 'The flower is doing fine without rain' }], off: ['The rain hurt the flower', 'The words tell about days with no rain.'] },
+  { words: 'The dog just came home from the pond.', two: [{ show: 'dog~drenched', know: 'The dog went into the water' }, { show: 'dog', know: 'The dog stayed out of the water' }], off: ['The dog was home all day', 'The words tell where the dog was.'] },
+  { words: 'You want to carry the pumpkin home by yourself.', two: [{ show: 'pumpkin~little', know: 'You can do it' }, { show: 'pumpkin~giant', know: 'You will need lots of help' }], off: ['You want to leave it here', 'The words tell what you want to do.'] },
+  { words: 'A mouse takes tiny bites, and a dog takes big ones.', two: [{ show: 'cookie~nibble', know: 'A mouse was here' }, { show: 'cookie~bite', know: 'A dog was here' }], off: ['Nobody was here', 'The words tell about bites, and this cookie has some.'] },
+  { words: 'Grandma wants to knit a hat right now.', two: [{ show: 'yarn', know: 'Grandma can start knitting' }, { show: 'yarn~tangle', know: 'Grandma has to undo the knots first' }], off: ['Grandma wants to take a nap', 'The words tell what Grandma wants.'] },
+  { words: 'Papa likes his frame to hang straight.', two: [{ show: 'frame~tilt', know: 'Papa will fix the frame' }, { show: 'frame~level', know: 'Papa will leave the frame alone' }], off: ['Papa likes it crooked', 'The words tell how Papa likes it.'] },
+  { words: 'Somebody is hiding under the bed.', two: [{ sound: 'Meow, meow!', know: 'A cat is under the bed' }, { sound: 'Ribbit, ribbit!', know: 'A frog is under the bed' }], off: ['A cat is on top of the bed', 'The words tell where to look.'] },
+  { words: 'Somebody is waiting at the door.', two: [{ sound: 'Woof, woof!', know: 'A dog is at the door' }, { sound: 'Quack, quack!', know: 'A duck is at the door' }], off: ['A dog is out in the car', 'The words tell where to look.'] },
+  { words: 'It is dark outside the window.', two: [{ sound: 'Drip, drip, drip!', know: 'It is a rainy night' }, { sound: 'Hoo, hoo, hoo!', know: 'An owl is awake tonight' }], off: ['It is a rainy morning', 'The words tell how dark it is.'] },
+];
+// What only a tablet book can do, and what both books can do, each said of an animal.
+const QUB_CAN = { only: [(t) => `Let you hear the ${t}`, (t) => `Make the ${t} move`, (t) => `Read out loud about the ${t}`], both: [(t) => `Show you a picture of the ${t}`, (t) => `Tell you a story about the ${t}`, (t) => `Teach you true things about the ${t}`, (t) => `Have a title about the ${t}`] };
+// Three kinds of book, and what each one alone can do, said two ways.
+const QUB_LETS = { tablet: [(t) => `see the ${t} move and hear it too`, (t) => `tap the ${t} to make it move`], sound: [(t) => `hear all about the ${t}, with nothing to look at`, (t) => `listen to the ${t} with no picture at all`], paper: [(t) => `look at the ${t} with no screen`, (t) => `turn a real page to find the ${t}`] };
+const QUB_KIND_WHY = { paper: 'is made of paper. It has words and pictures, and they stay still and quiet.', tablet: 'has a screen, with pictures that move and sounds to play.', sound: 'has sound only. There is nothing on it to see.' };
+const QUB_CALLS = ['duck', 'frog', 'owl', 'bear', 'cow', 'hen', 'sheep', 'horse', 'elephant', 'monkey'];   // animals a child could hear in a book
+Object.assign(GENERATORS, {
+  // A page's words, picture and sound, and the part that told you one thing.
+  'qub-told': (rng) => {
+    const p = pick(rng, QUB_THREE); const part = pick(rng, Object.keys(QUB_SAY)); const pic = (k) => `page:say.${k}`; const why = { words: 'do not tell you that. They tell you something else.', picture: 'does not show that. Look at it one more time.', sound: 'does not tell you that. Think about what you heard.' };
+    return qubAsk(rng, { story: `Look at the picture. The words say, ${p.words} The sound goes, ${p.sound}`, listen: 'Look at the picture, and listen.', prompt: `Which part told you that ${p.tells[part]}?`.replace('that whose', 'whose').replace('that who made', 'who made'), show: p.show, answer: pic(part), wrong: Object.keys(QUB_SAY).filter((k) => k !== part).map((k) => [pic(k), `The ${k}`, why[k]]), key: `told ${p.words}`,
+      explain: `The ${part} told you, and the other two did not.` });
+  },
+  // Two clues put together: the words with a picture, or the words with a sound.
+  'qub-both': (rng) => {
+    const p = pick(rng, QUB_BOTH); const i = randInt(rng, 0, 1); const [me, twin] = [p.two[i], p.two[1 - i]]; const heard = !!me.sound;
+    return qubAsk(rng, { story: `The words say, ${p.words} ${heard ? `The sound goes, ${me.sound}` : 'Now look at the picture.'}`, listen: heard ? 'Listen to the words and the sound.' : 'Listen to the words, and look at the picture.', prompt: 'What do you know now?', heard: true, show: heard ? null : { kind: 'icon', name: me.show }, answer: me.know,
+      wrong: [[twin.know, 'That one', heard ? 'could fit the words, but it does not fit the sound.' : 'could fit the words, but it does not fit the picture.'], [p.off[0], 'That one', `does not fit the words. ${p.off[1]}`]], key: `both ${p.words}`, explain: `Put the two together. ${me.know}.` });
+  },
+  // What a tablet book can do that a plain paper book cannot, or what both can do.
+  'qub-tablet': (rng) => {
+    const [a, b, c] = qubSome(rng, QUB_CALLS, 3); const only = rng() < 0.5; const [r, ...ws] = only ? [pick(rng, QUB_CAN.only), ...qubSome(rng, QUB_CAN.both, 2)] : [pick(rng, QUB_CAN.both), ...qubSome(rng, QUB_CAN.only, 2)]; const say = (f, t) => f(t);
+    return qubAsk(rng, { story: 'Here are a plain paper book and a tablet book.', prompt: only ? 'What can only the tablet book do?' : 'What can both books do?', heard: true, show: qubPage('kind.paper+kind.tablet'), answer: say(r, a), wrong: [[ws[0], b], [ws[1], c]].map(([f, t]) => [say(f, t), 'That one', only ? 'works on paper too, so it is not just for the tablet.' : 'needs a sound or a screen, and plain paper has none.']), key: `tablet ${only ? 'only' : 'both'} ${QUB_CAN[only ? 'only' : 'both'].indexOf(r)}`,
+      explain: only ? 'Plain paper stays still and quiet, so only the tablet book can do that.' : 'Words and pictures work on paper and on a screen.' });
+  },
+  // Two books on one animal, two facts each, one of them the same: what is in both, or in only one of the two.
+  'qub-two-books': (rng) => {
+    const who = pick(rng, QUB_TOPICS); const [same, a, b] = qubSome(rng, QUB_FACTS.filter((f) => f.who === who), 3); const ask = pick(rng, ['both', 'first', 'second']); const right = { both: same, first: a, second: b }[ask]; const flip = rng() < 0.5;
+    const pair = (x, first) => (first ? [same, x] : [x, same]).map((f, i) => qubFact(f, i > 0)).join(' '); const where = (f) => (f === same ? 'is in both books.' : f === a ? 'is in the first book, and not in the second.' : 'is in the second book, and not in the first.');
+    return qubAsk(rng, { story: `The first book says, ${pair(a, flip)} The second book says, ${pair(b, !flip)}`, listen: 'Listen to the two books.', prompt: ask === 'both' ? 'What do both books tell you?' : `What does only the ${ask} book tell you?`, heard: true, show: qubPage('kind.paper+kind.paper'), answer: qubFact(right), wrong: [same, a, b].filter((f) => f !== right).map((f) => [qubFact(f), 'That one', where(f)]), key: `books ${who}`,
+      explain: ask === 'both' ? `Both books tell you. ${qubFact(right)}` : `Only the ${ask} book tells you. ${qubFact(right)}` });
+  },
+  // Three kinds of book, and the one that lets you do what is asked.
+  'qub-which-book': (rng) => {
+    const t = pick(rng, QUB_CALLS); const k = pick(rng, Object.keys(QUB_KIND)); const pic = (x) => `page:kind.${x}`;
+    return qubAsk(rng, { story: `Here are a paper book, a tablet book and a sound story, all about the ${t}.`, prompt: `Which one lets you ${pick(rng, QUB_LETS[k])(t)}?`, answer: pic(k), wrong: Object.keys(QUB_KIND).filter((x) => x !== k).map((x) => [pic(x), `The ${QUB_KIND[x].slice(2)}`, QUB_KIND_WHY[x]]), key: `lets ${k} ${t}`, explain: `The ${QUB_KIND[k].slice(2)} ${QUB_KIND_WHY[k]}` });
+  },
+});
+
 const capWord = (w) => w[0].toUpperCase() + w.slice(1);
 // Rhymes (rebuilt in pass QR, engineer L4). In plain terms: every bank had printed its words, and the two that rhymed always shared their
 // last two letters, so matching letters answered all of them. Now each word is a picture named aloud and none is printed while the voice can
@@ -67834,6 +68262,8 @@ export function describeChoice(choice, q = null) {
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.
   const mindSaid = qtpsSaid(raw); if (mindSaid) return mindSaid;
+  // A true page, one of its parts with a ring, a page's words, picture or sound, or a kind of book (pass QU, engineer B), said by qubSaid.
+  const trueSaid = qubSaid(raw); if (trueSaid) return trueSaid;
   // The studio pictures (pass QT, engineer SA): a child listening, a step, a line, a picture's two sides or an instrument, said by its name.
   const studioSaid = qtsaSaid(raw); if (studioSaid) return studioSaid;
   // The world pictures (pass QR, engineer S4): a push, a roof, an animal, a place, a clue or the weather, said by its name.

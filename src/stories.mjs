@@ -16515,6 +16515,9 @@ export const COLOR_PAGES = {
   'who-and-where-k': ['D520', 'A pig stacking bricks into a low wall in front of a big barn, a hen walking past her on the path, the sun over the barn roof, a fence and four sunflowers beside the barn'],
   'trouble-and-fix-k': ['D521', 'A big pie upside down in a puddle of mud at the edge of a pond, a turtle beside it holding a tray with a whole watermelon on it, a bee over his head, reeds and three lily pads in the pond, flags on a string between two trees'],
   'find-the-proof': ['D528', 'A zebra and a duck sitting side by side under a big tree, a wide storybook open across their knees, the duck pointing one wing at a page with a picture of a small house, an ant on a leaf looking on, two hills and three flowers behind'],
+  'a-true-book': ['D522', 'A big open book on a table with a drawing of an owl on one page and a sunflower on the other, a pair of round glasses and a cup of pencils beside it, drawn as an outline to color'],
+  'why-they-wrote-it': ['D523', 'A girl and a grandpa planting a little tree in a park, a squirrel watching from a stump beside them, a watering can on the grass, drawn as an outline to color'],
+  'put-it-together': ['D528', 'Two children on a rug, one turning the pages of a big picture book about a frog and one holding a tablet with a frog on it, a real frog in a tank on the shelf behind them, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -20672,40 +20672,135 @@ function GRADE1_SHAPES_MODULES() { return [
     id: 'measuring-length',
     order: 6,
     title: 'Measuring length',
-    tagline: 'Units laid end to end',
+    tagline: 'Same-size units, end to end',
     requires: ['longer-and-heavier'],
     lesson: {
-      // Full standard from the start (pass KZ, TEKS 1.7A to 1.7D): a length is the number of same-size units laid end to end
-      // with no gaps or overlaps (1.7B), said with a number and a unit (1.7D), a ruler as the tool with its units already lined
-      // up (1.7A), the same object measured in cubes and in paper clips with the reason the counts differ (1.7C), three
-      // objects ordered by length and two compared through a third (Common Core 1.MD.A.1), and the non-examples, gaps and
-      // overlaps. Paintings P83 and P84 show the real ruler and real paper clips on their lines.
-      prose: true,
-      paragraphs: ['How long is a pencil? To find out, you measure it. Measuring length means counting how many **units** fit along the thing from one end to the other. A unit is one small thing you use for counting, and every unit has to be the same size. Lay cubes along the pencil, the first cube right at one end, each cube touching the next with no gaps and no overlaps, until you reach the other end. Then count the cubes. If four cubes fit, the pencil is four cubes long. A length is always said with a number and a unit, so four cubes, not just four, because four by itself does not say four of what.', 'A ruler is a tool for measuring length. Its units are already lined up along its edge with no gaps, so you do not have to lay anything down. You put one end of the thing at the start of the ruler and read the number at the other end. The same pencil can be measured with different units. Measure it with cubes and you might count four, and measure it with paper clips and you might count six. The pencil did not change. The clips are shorter, so more fit along it, and the cubes are longer, so fewer fit. A smaller unit always gives a bigger count.', 'Units that are not laid properly give the wrong count. Gaps between the units leave parts of the pencil unmeasured, and units that overlap count the same part twice. With lengths you can put things in order, shortest to longest, when they all start at the same place. You can even compare two things without putting them side by side. If the ribbon is longer than the pencil, and the pencil is longer than the crayon, then the ribbon is longer than the crayon too.'],
-      keyIdea: 'A length is the number of same-size units laid end to end with no gaps or overlaps, said with a number and a unit. A smaller unit gives a bigger count.',
-      example: { kind: 'measure', object: 'pencil', units: 4, unit: 'cube', second: 'clip', caption: 'The same pencil is four cubes long and six paper clips long. The clips are shorter, so more fit.' },
-      pictures: [{ serial: 'P83', alt: 'A wooden ruler beside a pencil, its marks lined up with no gaps', step: 4 }, { serial: 'P84', alt: 'Paper clips laid end to end along a crayon with no gaps', step: 5 }],
+      // Rebuilt in pass QV (engineer E4, grade 1's read; it had held four lessons in twelve lines, now this one, Cubes and clips, Read a ruler
+      // and Longest to shortest). In plain terms: this one keeps one idea, that a length is a count of same-size units that fill the thing from end to end,
+      // and it asks a child to find what went wrong in a row of units and to mend it. A cube is 2 centimeters and a paper clip 3, the way
+      // real ones are (qve4Scene), so a child who measures at home finds what the lesson said.
+      paragraphs: ['To measure how long a pencil is, choose a small thing to be your **unit**, such as a cube. Lay cubes along the pencil from one end to the other, and count them. If six cubes fit, the pencil is six cubes long. A length needs a number and a unit, because six alone does not say six of what.', 'The cubes have to fill the pencil from end to end. The first cube starts right at the end of the pencil, each cube touches the next, and no cube sits on top of another. All the units are the same kind. If the last cubes go past the end of the pencil, they are not counted.', 'A gap, a late start or a row that stops too soon leaves part of the pencil out, so the count is too small. Cubes that overlap measure a part two times, so the count is too big. Look at the row, find what went wrong, and fix it before you count.'],
+      keyIdea: 'A length is how many same-size units fit from one end to the other, with no gaps and no overlaps. Say the number and the unit.',
+      example: { kind: 'measure', show: 'u.pencil12.c6', caption: 'Six cubes reach from one end of the pencil to the other, so the pencil is six cubes long.' },
+      pictures: [{ serial: 'P458', alt: 'A boy with short curly brown hair and warm brown skin in a yellow sweater, kneeling on a rug and laying green blocks end to end along a long wooden paintbrush', step: 2 }],
       script: [
-        { say: 'How long is this pencil? To find out, you measure it. Measuring length means counting how many units fit along the pencil from one end to the other, and every unit has to be the same size.', show: { kind: 'measure', object: 'pencil', units: 4, unit: 'cube' } },
-        { say: 'Lay cubes along the pencil. The first cube goes right at one end. Each cube touches the next, with no gaps and no overlaps, until you reach the other end.', show: { kind: 'measure', object: 'pencil', units: 4, unit: 'cube' } },
-        { say: 'Now count the cubes. One, two, three, four. Four cubes fit, so the pencil is four cubes long.', show: { kind: 'measure', object: 'pencil', units: 4, unit: 'cube' } },
-        { say: 'A length is always said with a number and a unit. Four cubes, not just four, because four by itself does not say four of what. This short ribbon is three cubes long.', show: { kind: 'measure', object: 'ribbon', units: 3, unit: 'cube' } },
-        { say: 'A ruler is a tool for measuring length. Its units are already lined up along its edge with no gaps, so you put one end of the thing at the start of the ruler and read the number at the other end. This straw ends at the five.', show: { kind: 'measure', object: 'straw', units: 5, unit: 'ruler' } },
-        { say: 'You can measure with paper clips too. Lay them end to end along the crayon, just the same, and count. One, two, three, four, five. The crayon is five paper clips long.', show: { kind: 'measure', object: 'crayon', units: 5, unit: 'clip' } },
-        { say: 'Here is the same pencil measured two ways. With cubes it is four cubes long. With paper clips it is six clips long. The pencil did not change.', show: { kind: 'measure', object: 'pencil', units: 4, unit: 'cube', second: 'clip' } },
-        { say: 'The counts are different because the units are different. The paper clips are shorter, so more fit along the pencil. The cubes are longer, so fewer fit. A smaller unit always gives a bigger count.', show: { kind: 'measure', object: 'pencil', units: 4, unit: 'cube', second: 'clip' } },
-        { say: 'Look at these cubes. There are gaps between them, so parts of the ribbon are not measured. That count is wrong. The units must touch.', show: { kind: 'measure', object: 'ribbon', units: 4, unit: 'cube', flaw: 'gaps' } },
-        { say: 'Look at these cubes. They overlap, one on top of the next, so the same part of the ribbon gets counted twice. That count is wrong too.', show: { kind: 'measure', object: 'ribbon', units: 5, unit: 'cube', flaw: 'overlap' } },
-        { say: 'With lengths you can put things in order. Start all three at the same place. The shortest stops first, and the longest reaches farthest.', show: { kind: 'bars', lengths: [3, 7, 5] } },
-        { say: 'You can compare two things without putting them side by side. If the ribbon is longer than the pencil, and the pencil is longer than the crayon, then the ribbon is longer than the crayon too.', show: { kind: 'bars', lengths: [8, 5, 3] } },
+        { say: 'How long is this pencil? Let us measure it. We choose one small thing, like a cube, and we see how many cubes reach from one end of the pencil to the other. The small thing is called a unit.', show: { kind: 'measure', show: 'u.pencil12.c1' } },
+        { say: 'Where does the first cube go? Right at the start of the pencil, so the cube and the pencil begin together.', show: { kind: 'measure', show: 'u.pencil12.c1' } },
+        { say: 'The next cube touches the first one, and we keep going until we reach the other end. How many cubes long is the pencil? One, two, three, four, five, six. The pencil is six cubes long.', show: { kind: 'measure', show: 'u.pencil12.c6' } },
+        { say: 'This row goes past the end of the crayon. Count only the cubes that fit along the crayon. One, two, three, four. The crayon is four cubes long, and we do not count the last two.', show: { kind: 'measure', show: 'u.crayon8.c6' } },
+        { say: 'Paper clips can be the unit too. Rafael says this ribbon is just five. Five what? Five shoes? Five cubes? So he says the number and the unit. The ribbon is five paper clips long.', show: { kind: 'measure', show: 'u.ribbon15.p5' } },
+        { say: 'Now look for what went wrong. There are gaps between these cubes, so parts of the straw are not measured. Is the count too small or too big? Too small, because more cubes would fit.', show: { kind: 'measure', show: 'u.straw14.c5g' } },
+        { say: 'How can Rafael fix it? These cubes have gaps, so he can push them together until they touch. Look, now there is room for two more cubes, and the straw is seven cubes long.', show: { kind: 'measure', show: 'u.straw14.c5g.c7' } },
+        { say: 'These cubes overlap. Each one sits on top of the next, so parts of the ribbon are measured two times. This count is too big. Spread the cubes so none overlap.', show: { kind: 'measure', show: 'u.ribbon12.c8o' } },
+        { say: 'This first cube starts too far along, so the front of the spoon is not measured. The count is too small. Slide the cubes back to the start of the spoon.', show: { kind: 'measure', show: 'u.spoon14.c5s' } },
+        { say: 'This row stops too soon, so the end of the paintbrush is not measured. That count is too small too. Add more cubes, until they reach the end.', show: { kind: 'measure', show: 'u.paintbrush16.c5' } },
+        { say: 'This row has cubes and paper clips mixed together. Is the pencil four cubes long? No. Is it four paper clips long? No. Use just one kind of unit, and then the count makes sense.', show: { kind: 'measure', show: 'u.pencil10.m4' } },
+        { say: 'Which picture measures the crayon the right way? The bottom one. Its cubes start at one end of the crayon, touch each other, and reach the other end. So that count is just right.', show: { kind: 'pair', stack: true, a: { kind: 'measure', show: 'u.crayon8.c3g', size: 230 }, b: { kind: 'measure', show: 'u.crayon8.c4', size: 230 } } },
+        { say: 'Your turn. With a grown-up, find some blocks that are all the same size, like these cubes. Lay them end to end along a book, and count them. Then say how long the book is, with the number and the unit.', show: { kind: 'measure', show: 'u.none0.c8' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.7A in part (use measuring tools to measure the length of objects to reinforce the continuous nature of linear measurement; this lesson teaches how a ruler is used, and leaves out measuring with one), 1.7B (illustrate that the length of an object is the number of same-size units of length that, when laid end-to-end with no gaps or overlaps, reach from one end of the object to the other), 1.7C (measure the same object/distance with units of two different lengths and describe how and why the measurements differ) and 1.7D in part (describe a length to the nearest whole unit using a number and a unit; this lesson teaches lengths that come out to a whole number of units, and leaves out a length that ends between two units), and Common Core 1.MD.A.1 (order three objects by length; compare the lengths of two objects indirectly by using a third object) and 1.MD.A.2 (express the length of an object as a whole number of length units, by laying multiple copies of a shorter object (the length unit) end to end; understand that the length measurement of an object is the number of same-size length units that span it with no gaps or overlaps).'],
-    generators: ['ml1-how-long', 'ml1-number-and-unit', 'ml1-which-count', 'ml1-why-differ', 'ml1-good-measure', 'ml1-longest', 'ml1-middle', 'ml1-indirect', 'ml1-tools'],
+    sources: ['Aligned with Texas TEKS (19 TAC 111.3, Adopted 2012) 1.7B in part (illustrate that the length of an object is the number of same-size units of length that, when laid end-to-end with no gaps or overlaps, reach from one end of the object to the other; this lesson teaches it on pictures, and leaves out the child measuring by hand, laying the units down, which its turn with a grown-up asks for) and Common Core 1.MD.A.2 in part (express the length of an object as a whole number of length units, by laying multiple copies of a shorter object (the length unit) end to end; understand that the length measurement of an object is the number of same-size length units that span it with no gaps or overlaps; this lesson teaches it on pictures, and leaves out the child measuring by hand).'],
+    generators: ['qve4-count', 'qve4-right-way', 'qve4-too', 'qve4-say-it', 'qve4-fix'],
+  },
+  {
+    // Two units for one thing (pass QV, engineer E4, new; TEKS 1.7C, which Measuring length had held in two lines and no true idea of why). In plain
+    // terms: the thing stays the same and the unit changes, so the number changes, and a child learns to say which way before measuring.
+    id: 'two-units',
+    order: 7,
+    title: 'Cubes and clips',
+    tagline: 'One ribbon, two numbers',
+    requires: ['measuring-length'],
+    lesson: {
+      paragraphs: ['Measure one ribbon with cubes and it is six cubes long. Measure the same ribbon with paper clips and it is four paper clips long. The ribbon did not change. The unit did.', 'A cube is shorter than a paper clip, so more cubes fit along the ribbon. An eraser is longer than both, so even fewer erasers fit. The shorter the unit, the more of them fit. The longer the unit, the fewer fit.', 'That is why a number needs its unit. When two people measure one thing with two different units, both can be right. When they use the same unit, their counts should match, and if they do not, somebody measures again.'],
+      keyIdea: 'The shorter the unit, the more of them fit. The thing you measure stays just as long.',
+      example: { kind: 'measure', show: 'u.ribbon12.c6.p4', caption: 'The same ribbon is six cubes long and four paper clips long. A cube is shorter, so more cubes fit.' },
+      pictures: [{ serial: 'P459', alt: 'A girl with long black hair in one braid and brown skin in an orange t-shirt, laying her small open hand flat on a wooden table beside the big open hand of her grandfather, a man with short white hair and brown skin in a blue checked shirt', step: 12 }],
+      script: [
+        { say: 'Let us measure this ribbon two times, with two different units. First we use cubes. The ribbon is six cubes long.', show: { kind: 'measure', show: 'u.ribbon12.c6' } },
+        { say: 'Now we use paper clips. Count the paper clips. One, two, three, four. The same ribbon is four paper clips long.', show: { kind: 'measure', show: 'u.ribbon12.p4' } },
+        { say: 'Six cubes and four paper clips! Did the ribbon get longer or shorter? No, the ribbon did not change. We changed the unit.', show: { kind: 'measure', show: 'u.ribbon12.c6.p4' } },
+        { say: 'Put one cube and one paper clip side by side. The cube is shorter, and the paper clip is longer.', show: { kind: 'measure', show: 'u.none0.c1.p1' } },
+        { say: 'Look at this straw. Why is the count of cubes greater? A cube is shorter, so more fit. Why is the count of paper clips smaller? A paper clip is longer, so fewer fit.', show: { kind: 'measure', show: 'u.straw18.c9.p6' } },
+        { say: 'Here is a third unit, an eraser. It is longer than a cube, and it is longer than a paper clip too.', show: { kind: 'measure', show: 'u.none0.c1.p1.e1' } },
+        { say: 'So even fewer erasers fit. The pencil is six cubes long, four paper clips long and three erasers long. The shorter the unit, the more of them fit.', show: { kind: 'measure', show: 'u.pencil12.c6.p4.e3' } },
+        { say: 'You can tell before you measure. Sunita will measure this paintbrush with cubes, and then with erasers. Which count will be greater? The cubes, because a cube is shorter than an eraser. Which count will be smaller? The erasers.', show: { kind: 'measure', show: 'u.paintbrush16.c1.e1' } },
+        { say: 'This spoon is eight cubes long. How many erasers long is it? Could it be twelve? No, an eraser is longer, so it takes fewer than eight. Two cubes fit along one eraser, so the spoon is four erasers long.', show: { kind: 'measure', show: 'u.spoon16.c8.e1' } },
+        { say: 'Sunita says the ribbon is nine long. Thabo says it is six long. Sunita used cubes, and Thabo used paper clips. Can they both be right? Yes, because they used two different units.', show: { kind: 'measure', show: 'u.ribbon18.c9.p6' } },
+        { say: 'This time Sunita and Thabo both used cubes. Sunita says six, and Thabo says four. Can they both be right? No. With the same unit, their counts should match. Look, one row of cubes along the ribbon has gaps.', show: { kind: 'measure', show: 'u.ribbon12.c6.c4g' } },
+        { say: 'Somebody measured this crayon and left marks. Which unit was used? One paper clip is just as long as the space between two marks, so it was the paper clip. The cube is too short, and the eraser is too long.', show: { kind: 'measure', show: 'u.crayon9.c1.p1.e1.p3k' } },
+        { say: 'Your turn. A hand can be a unit, just like a cube or an eraser. Measure a table with your hands, and ask a grown-up to measure it with their hands. Who counts more hands, and why?', show: { kind: 'measure', show: 'u.none0.c1.e1' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC 111.3, Adopted 2012) 1.7C in part (measure the same object/distance with units of two different lengths and describe how and why the measurements differ; this lesson teaches how and why they differ, and leaves out the child measuring by hand and saying why aloud, which its turn with a grown-up asks for).'],
+    generators: ['qve4-greater', 'qve4-why', 'qve4-other-unit', 'qve4-both-right', 'qve4-marks'],
+  },
+  {
+    // A ruler (pass QV, engineer E4, new; TEKS 1.7A and 1.7D). In plain terms: Measuring length had told a child what a ruler is over a picture of
+    // cubes, and every length in it came out exact. Here the ruler is drawn, with its zero line, and a ribbon can end between two numbers.
+    id: 'reading-a-ruler',
+    order: 8,
+    title: 'Read a ruler',
+    tagline: 'Start at the zero line',
+    requires: ['measuring-length'],
+    lesson: {
+      paragraphs: ['A ruler is a tool for measuring length. It is a row of units that are already laid end to end, with no gaps. Each space from one line to the next is one **inch**, and every inch is the same size. The number at a line tells how many inches there are from the start to that line.', 'The start is the **zero line**, not the edge of the wood. Put one end of the thing at the zero line and read the number at its other end. If it starts at another line, its end does not tell the length, so slide it back, or count the spaces under it.', 'Many things end between two numbers. Choose the closer number and say about. A ribbon that ends a little past the 5 is about 5 inches long. A ruler can tell how long, how wide or how tall a thing is, but not how heavy it is or what time it is.'],
+      keyIdea: 'A ruler is inches laid end to end. Start at the zero line, and read the number closest to the other end.',
+      example: { kind: 'measure', show: 'r.pencil20.0', caption: 'The pencil starts at the zero line and ends at the 5, so it is 5 inches long.' },
+      pictures: [{ serial: 'P460', alt: 'A girl with straight brown hair to her shoulders and light tan skin in a purple shirt, sitting at a table and holding a long wooden ruler flat beside a big blue feather', step: 3 }],
+      script: [
+        { say: 'This is a ruler, a tool that measures length. It is like a row of units that are already laid end to end. The spaces between its lines are all the same size, and each space is one inch.', show: { kind: 'measure', show: 'r.none0.0' } },
+        { say: 'Here are four tiles on the ruler, and each tile is one inch long. They start at the zero line, and they end at the four. So the number on a ruler tells how many inches there are from the start.', show: { kind: 'measure', show: 'r.none0.0.t4' } },
+        { say: 'Find the zero line. It is the first line, a little way in from the edge of the ruler. That is where the first inch starts, so that is where the pencil starts too.', show: { kind: 'measure', show: 'r.pencil20.0' } },
+        { say: 'How many inches long is the pencil? It starts at the zero line, and it ends at the five. The pencil is five inches long. Say the number and the unit.', show: { kind: 'measure', show: 'r.pencil20.0' } },
+        { say: 'In which picture does the crayon start in the right place? In the bottom one, at the zero line. In the top one, the crayon starts at the edge of the ruler, and that is too soon.', show: { kind: 'pair', stack: true, a: { kind: 'measure', show: 'r.crayon12.m2', size: 240 }, b: { kind: 'measure', show: 'r.crayon12.0', size: 240 } } },
+        { say: 'This ribbon ends a little past the five. It is between the five and the six, but it is closer to the five. About how many inches long is the ribbon? About five inches.', show: { kind: 'measure', show: 'r.ribbon21.0' } },
+        { say: 'This straw ends a little before the seven. It is closer to the seven than to the six, so the straw is about seven inches long. When we say about, we mean the closest inch.', show: { kind: 'measure', show: 'r.straw27.0' } },
+        { say: 'Look out! This crayon ends at the four, but it is not four inches long. It starts at the one, not at the zero line. So count the spaces under the crayon. One, two, three. It is three inches long.', show: { kind: 'measure', show: 'r.crayon12.4' } },
+        { say: 'Slide the crayon back to the zero line, and now the ruler tells the truth. The crayon ends at the three. It is three inches long.', show: { kind: 'measure', show: 'r.crayon12.0' } },
+        { say: 'Josefina says this spoon is seven inches long. Is she right? No. The spoon does end at the seven, but it starts at the two. Count the spaces, and there are five.', show: { kind: 'measure', show: 'r.spoon20.8' } },
+        { say: 'A ruler can answer how long, how wide, how tall and how far. Which question can a ruler answer? How long is my book? Yes. How heavy is my book? No, a balance tells that. What time is it? No, a clock tells that. How warm is it? No, a thermometer tells that.', show: { kind: 'measure', show: 'r.none0.0' } },
+        { say: 'Your turn. Find a ruler with a grown-up, and look for its zero line. Measure a spoon and a crayon. Say about how many inches long each one is.', show: { kind: 'pair', stack: true, a: { kind: 'measure', show: 'r.spoon25.0', size: 240 }, b: { kind: 'measure', show: 'r.crayon13.0', size: 240 } } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC 111.3, Adopted 2012) 1.7A in part (use measuring tools to measure the length of objects to reinforce the continuous nature of linear measurement; this lesson teaches reading a ruler from its zero line, with a length that can end anywhere along it, and leaves out the child holding a ruler, which its turn with a grown-up asks for) and 1.7D (describe a length to the nearest whole unit using a number and a unit).'],
+    generators: ['qve4-read', 'qve4-about', 'qve4-start', 'qve4-spaces', 'qve4-is-right', 'qve4-can-tell'],
+  },
+  {
+    // Three things in order, and two compared through a third (pass QV, engineer E4, new; Common Core 1.MD.A.1, which Texas does not ask). In plain
+    // terms: a string held along one thing and carried to another says which is longer, and sometimes it cannot say, which is worth knowing too.
+    // A thing longer than the string runs out of its picture, so a child sees just what the string tells and no more (qve4Scene).
+    id: 'order-by-length',
+    order: 9,
+    title: 'Longest to shortest',
+    tagline: 'Three in order, and a string that travels',
+    requires: ['measuring-length'],
+    lesson: {
+      paragraphs: ['Start three things at the same line, and you can put them in order. The shortest stops first, the longest reaches farthest, and one goes in the middle. It is longer than one of them and shorter than the other.', 'What if a shelf is in one room and a table is in another? A string can carry a length from room to room. Hold it along the shelf, and then hold the same string along the table. If the shelf is longer than the string, and the string is longer than the table, then the shelf is longer than the table.', 'Sometimes the string cannot tell. If the shelf and the table are both longer than the string, we do not know yet which one is longer. Get a longer string and try again.'],
+      keyIdea: 'A string can compare two things that never meet. If the first is longer than the string, and the string is longer than the second, then the first is longer.',
+      example: { kind: 'measure', show: 'w.shelf-l.table-s', caption: 'The shelf goes past the end of the string and the table stops before it, so the shelf is longer than the table.' },
+      pictures: [{ serial: 'P461', alt: 'A girl with short wavy black hair and light brown skin in a green dress, and her mother, a woman with a black bun and light brown skin in a gray sweater, holding a red string straight along the top of a low wooden bookshelf, one at each end of the string', step: 5 }],
+      script: [
+        { say: 'Here are a pencil, a crayon and a straw. They all start at the same line. Which one is the longest? The straw reaches farthest, so it is the longest. The crayon stops first, so it is the shortest.', show: { kind: 'measure', show: 's.pencil13.crayon7.straw18' } },
+        { say: 'Which one goes in the middle? The pencil. It is longer than the crayon, and it is shorter than the straw.', show: { kind: 'measure', show: 's.pencil13.crayon7.straw18' } },
+        { say: 'Now they go in order from shortest to longest. Start at the top. The crayon, the pencil, the straw. Each one is longer than the one above it.', show: { kind: 'measure', show: 's.crayon7.pencil13.straw18' } },
+        { say: 'We can go from longest to shortest too. The ribbon, the paintbrush, the spoon. This time each one is shorter than the one above it, and the paintbrush goes in the middle.', show: { kind: 'measure', show: 's.ribbon18.paintbrush15.spoon12' } },
+        { say: 'This shelf is in one room, and this table is in another room. We cannot put them side by side. How can Shirin find out which is longer? She can use the same string for both.', show: { kind: 'measure', show: 'w.shelf-n.table-n' } },
+        { say: 'First Shirin holds a string along the shelf. The shelf goes past the end of the string, so the shelf is longer than the string.', show: { kind: 'measure', show: 'w.shelf-l' } },
+        { say: 'Then she carries the same string to the table. The table stops before the end of the string, so the table is shorter than the string.', show: { kind: 'measure', show: 'w.table-s' } },
+        { say: 'Which is longer, the shelf or the table? The shelf is longer than the string. The string is longer than the table. So the shelf is longer than the table, and they never had to meet!', show: { kind: 'measure', show: 'w.shelf-l.table-s' } },
+        { say: 'This bench is just as long as the string. The rug is longer than the string. So the rug is longer than the bench, and the bench is shorter.', show: { kind: 'measure', show: 'w.bench-e.rug-l' } },
+        { say: 'Look out! The bed goes past the end of the string, and the couch goes past it too. Which is longer, the bed or the couch? We cannot tell yet.', show: { kind: 'measure', show: 'w.bed-l.couch-l' } },
+        { say: 'What should Shirin do now? She can get a longer string and try the bed again. Now the bed is shorter than the string.', show: { kind: 'measure', show: 'w.bed-s' } },
+        { say: 'You can do it with words alone. The rug is longer than the string. The string is longer than the bench. Which one is the longest? The rug. Which one is the shortest? The bench. The string goes in the middle.', show: { kind: 'measure', show: 'w.rug-l.bench-s' } },
+        { say: 'Your turn. With a grown-up, hold a string along your bed. Carry the string to another room, and hold it along a table. Which one is longer, and how do you know?', show: { kind: 'measure', show: 'w.bed-l.table-s' } },
+      ],
+    },
+    sources: ['Aligned with Common Core 1.MD.A.1 in part (order three objects by length; compare the lengths of two objects indirectly by using a third object; this lesson teaches both on pictures and in words, and leaves out the child doing it by hand, which its turn with a grown-up asks for). Texas asks for no such standard in grade 1, so no TEKS is named here.'],
+    generators: ['qve4-three', 'qve4-in-order', 'qve4-string', 'qve4-words', 'qve4-what-to-do'],
   },
   {
     id: 'hours-and-half-hours',
-    order: 7,
+    order: 10,
     title: 'Hours and half hours',
     tagline: 'Reading a clock',
     requires: ['eleven-to-twenty'],
@@ -20739,7 +20834,7 @@ function GRADE1_SHAPES_MODULES() { return [
   },
   {
     id: 'tallies-and-graphs',
-    order: 8,
+    order: 11,
     title: 'Tally marks and graphs',
     tagline: 'Collecting data and showing it',
     requires: ['picture-graphs-k'],
@@ -59438,56 +59533,218 @@ Object.assign(GENERATORS, {
 // same-size units, time to the hour and half hour on both kinds of clock, and data in tally marks, picture graphs and bar
 // graphs. Every count is re-derived by the rules test from the picture or the words.
 // -----------------------------------------------------------------------------------------------------------------
-const ML_OBJECTS = ['pencil', 'crayon', 'ribbon', 'straw'];
-const ML_UNIT_NAMES = { cube: ['cube', 'cubes'], clip: ['paper clip', 'paper clips'] };
+// -----------------------------------------------------------------------------------------------------------------
+// Measuring length, Cubes and clips, Read a ruler, and Longest to shortest (grade 1; pass QV, engineer E4). In plain terms: one picture kind (measure;
+// a tile is measure:u.pencil12.c6) with four scenes, and the banks that ask about them. Every answer and every reason is worked out from
+// the lengths a picture is made of, never written per question; the screen only draws what qve4Scene hands it.
+//
+//   u.pencil12.c6    a thing 12 centimeters long, and one to four rows of units under it: c a cube (2), p a paper clip (3), e an eraser (4), m cubes
+//                    and clips in turn, and how many. A letter after the count is what went wrong (g gaps, o overlaps, s starts late) or
+//                    k, the marks a row of that unit left. none0 is no thing, only the units side by side.
+//   r.pencil21.0     a thing on a ruler, its length and its start in quarter inches from the zero line (m2 is two quarters before it, the edge
+//                    of the ruler); .t4 lays four one-inch tiles there.
+//   s.pencil13.crayon7.straw18   three things from one line, in centimeters.
+//   w.shelf-l.table-s            one or two rooms, each with one thing and the same string: l longer than the string (it runs out of the picture, so
+//                                nobody can see how much longer), s shorter, e just as long, n no string yet.
+// The units are about their real sizes, a two-centimeter cube and a small paper clip of about three, so a child who measures at home finds
+// more cubes than clips too.
+// -----------------------------------------------------------------------------------------------------------------
+export const QVE4_UNITS = { c: { long: 2, one: 'cube', many: 'cubes' }, p: { long: 3, one: 'paper clip', many: 'paper clips' }, e: { long: 4, one: 'eraser', many: 'erasers' } };
+// Each small thing and how long a real one can be, in centimeters.
+export const QVE4_THINGS = { pencil: [10, 18], crayon: [5, 9], ribbon: [6, 18], straw: [12, 18], paintbrush: [12, 18], spoon: [12, 18] };
+export const QVE4_BIG = ['shelf', 'table', 'bench', 'rug', 'bed', 'couch'];
+const QVE4_FLAW = { g: 'gaps', o: 'overlap', s: 'late', k: 'marks' };
+// One row of units read against the thing it lies along: how many, what went wrong, and where each unit starts. A plain row that reaches just to
+// the end is right; one that runs past it or stops before it is read as that from the lengths, so a picture's flaw is never only a label.
+const qve4Row = (token, len) => { const m = /^([cpem])([1-9]|1[0-2])([gosk])?$/.exec(token); if (!m) return null; const n = Number(m[2]); const flaw = m[3] ? QVE4_FLAW[m[3]] : null;
+  const kinds = Array.from({ length: n }, (_, i) => (m[1] === 'm' ? (i % 2 ? 'p' : 'c') : m[1])); const total = kinds.reduce((t, k) => t + QVE4_UNITS[k].long, 0); const w = QVE4_UNITS[kinds[0]].long;
+  const step = flaw === 'gaps' ? (n > 1 && total < len ? (len - w) / (n - 1) : 0) : flaw === 'overlap' ? (n > 1 && total > len ? (len - w) / (n - 1) : 0) : null; if (step === 0 || (flaw === 'late' && total >= len) || (flaw === 'marks' && total !== len)) return null;
+  let x = flaw === 'late' ? len - total : 0; const units = kinds.map((k, i) => { const at = step === null ? x : i * step; x += QVE4_UNITS[k].long; return { unit: k, at, long: QVE4_UNITS[k].long }; });
+  return { unit: m[1], n, units, flaw: flaw || (m[1] === 'm' ? 'mixed' : !len || total === len ? null : total > len ? 'past' : 'short') }; };
+// A picture's token, read into its parts, or null where the screen could not draw it.
+export function qve4Read(token) { const [kind, ...parts] = String(token).split('.'); const thing = (t) => { const m = /^([a-z]+?)(\d+)$/.exec(t || ''); return m && (m[1] === 'none' ? m[2] === '0' : QVE4_THINGS[m[1]] && Number(m[2]) > 0) ? { name: m[1] === 'none' ? null : m[1], long: Number(m[2]) } : null; };
+  if (kind === 'u') { const it = thing(parts[0]); if (!it || it.long > 18 || parts.length < 2 || parts.length > 5) return null; const rows = parts.slice(1).map((r) => qve4Row(r, it.long)); return rows.every((r) => r && r.units.every((u) => u.at + u.long <= 20)) ? { kind, it, rows } : null; }
+  if (kind === 'r') { const it = thing(parts[0]); const s = /^(m)?(\d+)$/.exec(parts[1] || ''); const t = parts[2] ? /^t([1-8])$/.exec(parts[2]) : null; if (!it || !s || parts.length > 3 || (parts[2] && !t)) return null; const start = Number(s[2]) * (s[1] ? -1 : 1); return start >= -2 && start + it.long <= 32 ? { kind, it, start, end: start + it.long, tiles: t ? Number(t[1]) : 0 } : null; }
+  if (kind === 's') { const list = parts.map(thing); return list.length === 3 && list.every((x) => x && x.name && x.long <= 18) && new Set(list.map((x) => x.name)).size === 3 ? { kind, list } : null; }
+  if (kind === 'w') { const rooms = parts.map((p) => { const m = /^([a-z]+)-([lsen])$/.exec(p); return m && QVE4_BIG.includes(m[1]) ? { name: m[1], rel: m[2] } : null; }); return rooms.length >= 1 && rooms.length <= 2 && rooms.every(Boolean) ? { kind, rooms } : null; }
+  return null; }
+// Where everything stands, in the picture's own units. Every picture of one kind is one width, so a thing's length on the screen is its length.
+export const QVE4_PX = { cm: 14, quarter: 8 };
+export function qve4Scene(token) { const p = qve4Read(token); if (!p) return null; const c = QVE4_PX.cm; const q = QVE4_PX.quarter; const left = 9;
+  if (p.kind === 'u') { const top = p.it.name ? 34 : 8; return { ...p, w: 20 * c + 18, h: top + p.rows.length * 27 + 3, things: p.it.name ? [{ name: p.it.name, x: left, y: 7, long: p.it.long * c }] : [], units: p.rows.flatMap((r, i) => r.units.map((u, k) => ({ unit: u.unit, row: i, marks: r.flaw === 'marks', x: left + u.at * c, y: top + i * 27 + (r.flaw === 'overlap' && k % 2 ? 3 : 0), long: u.long * c }))) }; }
+  if (p.kind === 'r') { const zero = left + 2 * q; const it = p.it.name ? [{ name: p.it.name, x: zero + p.start * q, y: 8, long: p.it.long * q }] : []; return { ...p, w: 36 * q + 18, h: 72, zero, things: it, tiles: Array.from({ length: p.tiles }, (_, i) => ({ x: zero + i * 4 * q, y: 5, long: 4 * q })), ruler: { x: left, y: 32, long: 36 * q, high: 32 }, lines: Array.from({ length: 9 }, (_, n) => ({ n, x: zero + n * 4 * q })) }; }
+  if (p.kind === 's') return { ...p, w: 20 * c + 18, h: 88, things: p.list.map((x, i) => ({ name: x.name, x: left, y: 8 + i * 26, long: x.long * c })) };
+  const string = 150; const end = { l: 300, s: 104, e: string, n: 300 }; return { ...p, w: 240, h: p.rooms.length * 66 - 4, string, rooms: p.rooms.map((r, i) => ({ ...r, y: i * 66, x: 22, long: end[r.rel], string: r.rel === 'n' ? null : string })) }; }
+// A tile's token (measure:s.crayon7.pencil13.straw18), or null.
+export const qve4Of = (c) => { const m = /^measure:([a-z0-9.-]+)$/.exec(String(c)); return m && qve4Read(m[1]) ? { kind: 'measure', show: m[1] } : null; };
+const qve4Many = (n, u) => `${countWords(n)} ${n === 1 ? QVE4_UNITS[u].one : QVE4_UNITS[u].many}`;
+// Said for a screen reader as a child sees it, the count of a row, its gaps or its overlaps, but not which picture is the right one.
+export const qve4Said = (c) => { const v = qve4Of(c); if (!v) return null; const p = qve4Read(v.show);
+  if (p.kind === 'u') { const row = (r) => (r.flaw === 'marks' ? `marks with ${countWords(r.n)} spaces` : r.unit === 'm' ? 'a row of cubes and paper clips' : `${qve4Many(r.n, r.unit)}${{ gaps: ' with gaps between them', overlap: ' that overlap', late: ' starting farther along', past: ' going past its end', short: ' stopping before its end' }[r.flaw] || ''}`); return `${p.it.name ? `the ${p.it.name} with ` : ''}${p.rows.map(row).join(' and ')}`; }
+  if (p.kind === 'r') return `${p.it.name ? `the ${p.it.name} on a ruler, starting ${p.start < 0 ? 'at the edge of the ruler' : p.start ? `at the ${countWords(p.start / 4)}` : 'at the zero line'}` : 'a ruler'}${p.tiles ? ` with ${countWords(p.tiles)} tiles` : ''}`;
+  if (p.kind === 's') return `from the top, ${p.list.map((x) => `the ${x.name}`).join(', ')}`;
+  return p.rooms.map((r) => `the ${r.name}${{ l: ' going past the end of a string', s: ' stopping before the end of a string', e: ' just as long as a string', n: ' in its room' }[r.rel]}`).join(' and '); };
+// What a lesson line must name of a picture (the scripts test's rule): the things in it, each unit, the ruler, the string.
+export const qve4Nouns = (show) => { const p = qve4Read(show); if (!p) return []; const named = p.kind === 's' ? p.list.map((x) => x.name) : p.kind === 'w' ? [...p.rooms.map((r) => r.name), ...(p.rooms.some((r) => r.rel !== 'n') ? ['string'] : [])] : p.it.name ? [p.it.name] : [];
+  return [...named, ...(p.kind === 'u' ? [...new Set(p.rows.flatMap((r) => (r.flaw === 'marks' ? ['mark'] : r.units.map((u) => QVE4_UNITS[u.unit].one))))] : []), ...(p.tiles ? ['tile'] : [])]; };
+
+// The parts the banks share. A thing and a length it can be, a whole number of the units asked for; two wrong counts, each with why it is wrong; and
+// a question put together in one way.
+const qve4Fit = (rng, need, few = 3) => { const all = Object.entries(QVE4_THINGS).flatMap(([name, [lo, hi]]) => Array.from({ length: hi - lo + 1 }, (_, i) => ({ name, long: lo + i })).filter((x) => need.every((u) => x.long % QVE4_UNITS[u].long === 0 && x.long / QVE4_UNITS[u].long >= few))); const name = pick(rng, [...new Set(all.map((x) => x.name))]); return pick(rng, all.filter((x) => x.name === name)); };
+const qve4Ask = (rng, { story = null, prompt, answer, wrong, show = null, explain, about }) => { const choices = shuffle(rng, [answer, ...Object.keys(wrong)]);
+  return { type: 'choice', story, prompt, choices, answer, explain, whyNot: wrong, alsoRight: [], aboutWords: about, visual: show ? { kind: 'measure', show } : null, explainVisual: null }; };
+const qve4This = (why) => ({ name: 'This picture', why });
+const qve4Num = (n, why) => [String(n), { name: capFirst(countWords(n)), why }];
+const qve4Cap = (n) => capFirst(countWords(n));
+
+// Measuring length: what each thing that goes wrong in a row does, as a tile, to the count, and how to mend it.
+const QVE4_WRONG_ROW = {
+  gaps: { tile: (t, us) => `has gaps between the ${us}, so parts of the ${t} are not measured.` },
+  overlap: { tile: (t, us) => `has ${us} that overlap, so parts of the ${t} are measured two times.` },
+  late: { tile: (t) => `starts too far along, so the front of the ${t} is not measured.` },
+  short: { tile: (t) => `stops too soon, so the end of the ${t} is not measured.` },
+};
+// A row of a flaw, for a thing that n units really fit: about a third of them missing or too many, so each gap and each overlap is wide enough to see.
+const qve4Flawed = (u, n, flaw) => { const d = Math.max(1, Math.round(n / 3)); return flaw === 'gaps' ? `${u}${n - d}g` : flaw === 'overlap' ? `${u}${n + d}o` : flaw === 'late' ? `${u}${n - 1}s` : flaw === 'short' ? `${u}${n - d}` : `${u}${n}`; };
+const QVE4_FIXES = {
+  gaps: { say: () => 'Push them together', no: 'will not help. There is no space between them now.', tell: (us) => `There are gaps, so push the ${us} together. Then there is room for more.` },
+  overlap: { say: () => 'Spread them so none overlap', no: 'will not help. None of them overlap now.', tell: (us) => `The ${us} overlap, so spread them until none sit on top of the next.` },
+  late: { say: (t) => `Slide them to the start of the ${t}`, no: 'will not help. The first one is at the start already.', tell: (us, t) => `The first one starts too far along, so slide the ${us} to the start of the ${t}.` },
+  short: { say: () => 'Add more until they reach the end', no: 'will not help. This row is not too short.', tell: (us, t) => `The ${us} stop too soon, so add more until they reach the end of the ${t}.` },
+  mixed: { say: () => 'Use just one kind of unit', no: 'will not help. This row has only one kind of unit.', tell: () => 'Cubes and paper clips are mixed, so use just one kind of unit for the whole row.' },
+};
+// Which fixes may stand beside which: a row with gaps or a late start needs one more unit once it is mended, so Add more is never offered beside it.
+const QVE4_FIX_BESIDE = { gaps: ['overlap', 'late', 'mixed'], overlap: ['gaps', 'late', 'short', 'mixed'], late: ['gaps', 'overlap', 'mixed'], short: ['gaps', 'overlap', 'late', 'mixed'], mixed: ['gaps', 'overlap', 'late', 'short'] };
 Object.assign(GENERATORS, {
-  'ml1-how-long': (rng) => {
-    const object = pick(rng, ML_OBJECTS); const unit = pick(rng, ['cube', 'clip']); const n = randInt(rng, 2, 8); const names = ML_UNIT_NAMES[unit];
-    return { type: 'choice', story: null, prompt: `How many ${names[1]} long is the ${object}?`, choices: shuffle(rng, distinctCounts(rng, 4, 9, n).map(String)), answer: String(n),
-      explain: `Count the ${names[1]} laid end to end along the ${object}, ${countUp(n)}. The ${object} is ${countWords(n)} ${names[1]} long.`, visual: { kind: 'measure', object, units: n, unit }, explainVisual: null };
-  },
-  'ml1-number-and-unit': (rng) => {
-    const object = pick(rng, ML_OBJECTS); const unit = pick(rng, ['cube', 'clip']); const n = randInt(rng, 2, 8); const names = ML_UNIT_NAMES[unit];
-    return { type: 'choice', story: `${capFirst(countWords(n))} ${names[1]} laid end to end reach from one end of the ${object} to the other.`, prompt: `How do you say the length of the ${object} with a number and a unit?`, choices: shuffle(rng, [`${n} ${names[1]}`, `${n}`, `${capFirst(names[1])}`]), answer: `${n} ${names[1]}`,
-      explain: `A length is said with a number and a unit. The ${object} is ${n} ${names[1]} long. The number alone does not say ${n} of what, and the unit alone does not say how many.`, visual: { kind: 'measure', object, units: n, unit }, explainVisual: null };
-  },
-  // The same object in cubes and in paper clips (TEKS 1.7C): the clips are shorter, so more of them fit.
-  'ml1-which-count': (rng) => {
-    const object = pick(rng, ML_OBJECTS); const n = pick(rng, [2, 4, 6]); const askBigger = rng() < 0.5;
-    return { type: 'choice', story: `The same ${object} is measured with cubes and then with paper clips. A paper clip is shorter than a cube.`, prompt: askBigger ? 'Which count is bigger?' : 'Which count is smaller?', choices: ['The cubes', 'The paper clips'], answer: askBigger ? 'The paper clips' : 'The cubes',
-      explain: `The ${object} is ${countWords(n)} cubes long and ${countWords(n * 3 / 2)} paper clips long. The clips are shorter, so more fit along it, and the cubes are longer, so fewer fit. A smaller unit always gives a bigger count.`, visual: { kind: 'measure', object, units: n, unit: 'cube', second: 'clip' }, explainVisual: null };
-  },
-  'ml1-why-differ': (rng) => {
-    const object = pick(rng, ML_OBJECTS); const n = pick(rng, [2, 4, 6]);
-    return { type: 'choice', story: `The ${object} measures ${countWords(n)} cubes, but ${countWords(n * 3 / 2)} paper clips.`, prompt: 'Why are the two counts different?', choices: shuffle(rng, ['The clips are shorter, so more fit', `The ${object} got longer`, 'Paper clips are lighter']), answer: 'The clips are shorter, so more fit',
-      explain: `The ${object} did not change. The clips are shorter, so more fit along it, and a smaller unit always gives a bigger count.`, visual: { kind: 'measure', object, units: n, unit: 'cube', second: 'clip' }, explainVisual: null };
-  },
-  'ml1-good-measure': (rng) => {
-    const object = pick(rng, ML_OBJECTS); const flaw = pick(rng, [null, null, 'gaps', 'overlap']); const n = randInt(rng, 3, 6);
-    return { type: 'choice', story: null, prompt: `Are these cubes laid end to end with no gaps and no overlaps along the ${object}?`, choices: ['Yes', 'No'], answer: flaw ? 'No' : 'Yes',
-      explain: flaw === 'gaps' ? 'No. There are gaps between the cubes, so parts of the ' + object + ' are not measured, and the count is wrong.' : flaw === 'overlap' ? 'No. The cubes overlap, so the same part of the ' + object + ' is counted twice, and the count is wrong.' : `Yes. Each cube touches the next, with no gaps and no overlaps, so the count is right. The ${object} is ${countWords(n)} cubes long.`, visual: { kind: 'measure', object, units: n, unit: 'cube', flaw }, explainVisual: null };
-  },
-  'ml1-longest': (rng) => {
-    const lengths = distinctCounts(rng, 3, 9, randInt(rng, 2, 9)); const longest = rng() < 0.5; const want = longest ? Math.max(...lengths) : Math.min(...lengths);
-    return { type: 'choice', story: 'Three ribbons start at the same place.', prompt: longest ? 'Tap the longest ribbon.' : 'Tap the shortest ribbon.', choices: lengths.map((n) => `bar:${n}`), answer: `bar:${want}`,
-      explain: longest ? 'All three start at the same place, so the one that reaches farthest is the longest.' : 'All three start at the same place, so the one that stops first is the shortest.', visual: null, explainVisual: null };
-  },
-  'ml1-middle': (rng) => {
-    const lengths = distinctCounts(rng, 3, 9, randInt(rng, 2, 9)); const sorted = [...lengths].sort((a, b) => a - b);
-    return { type: 'choice', story: 'Three ribbons start at the same place. Put them in order from shortest to longest.', prompt: 'Which ribbon comes in the middle?', choices: lengths.map((n) => `bar:${n}`), answer: `bar:${sorted[1]}`,
-      explain: 'In order from shortest to longest, the middle one is longer than the shortest and shorter than the longest.', visual: null, explainVisual: null };
-  },
-  'ml1-indirect': (rng) => {
-    const [a, b, c] = shuffle(rng, ML_OBJECTS).slice(0, 3); const askLonger = rng() < 0.5;
-    return { type: 'choice', story: `The ${a} is longer than the ${b}. The ${b} is longer than the ${c}.`, prompt: askLonger ? `Which is longer, the ${a} or the ${c}?` : `Which is shorter, the ${a} or the ${c}?`, choices: shuffle(rng, [`The ${a}`, `The ${c}`]), answer: askLonger ? `The ${a}` : `The ${c}`,
-      explain: `The ${a} is longer than the ${b}, and the ${b} is longer than the ${c}, so the ${a} is longer than the ${c} and the ${c} is shorter. You can compare them through the ${b} without putting them side by side.`, visual: { kind: 'bars', lengths: [8, 5, 3] }, explainVisual: null };
-  },
-  'ml1-tools': (rng) => pick(rng, [
-    { type: 'choice', story: null, prompt: 'Which tool measures how long something is?', choices: shuffle(rng, ['A ruler', 'A clock', 'A bar graph']), answer: 'A ruler', explain: 'A ruler measures length. Its units are already lined up along its edge with no gaps, so you read the number at the end of the thing.', visual: null, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'To measure a crayon with cubes, where does the first cube go?', choices: shuffle(rng, ['Right at one end of the crayon', 'In the middle of the crayon', 'Anywhere near the crayon']), answer: 'Right at one end of the crayon', explain: 'The first cube goes right at one end, and the cubes go end to end until they reach the other end, so the whole crayon gets measured.', visual: null, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'What must be true about every unit you measure with?', choices: shuffle(rng, ['Every unit is the same size', 'Every unit is a different size', 'Every unit is red']), answer: 'Every unit is the same size', explain: 'Every unit has to be the same size. If the units were different sizes, the count would not say how long the thing is.', visual: null, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'What does a ruler have along its edge?', choices: shuffle(rng, ['Units lined up with no gaps', 'Tally marks', 'Pictures of pets']), answer: 'Units lined up with no gaps', explain: 'A ruler has its units already lined up along its edge with no gaps, so you do not have to lay anything down.', visual: null, explainVisual: null },
-  ]),
+  // How many cubes long? In more than half of them the row runs past the end, so counting everything gives a wrong tile that is on the screen.
+  'qve4-count': (rng) => { const u = pick(rng, ['c', 'c', 'p']); const it = qve4Fit(rng, [u]); const w = QVE4_UNITS[u].long; const n = it.long / w; const us = QVE4_UNITS[u].many; const room = Math.min(2, Math.floor((20 - it.long) / w), 9 - n); const extra = rng() < 0.7 && room > 0 ? randInt(rng, 1, room) : 0;
+    const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((x) => x > 1 && x !== n + extra)); const wrong = extra ? [n + extra, near[0]] : near.slice(0, 2);
+    return qve4Ask(rng, { prompt: `How many ${us} long is the ${it.name}?`, answer: String(n), show: `u.${it.name}${it.long}.${u}${n + extra}`, about: [`qve4 ${it.name}`],
+      wrong: Object.fromEntries(wrong.map((x) => qve4Num(x, extra && x === n + extra ? `counts past the end. Count only the ${us} along the ${it.name}.` : `is too ${x < n ? 'few' : 'many'}. Touch each one along the ${it.name} once, and count again.`))),
+      explain: `${extra ? `Count only the ${us} that fit along the ${it.name}` : `Count the ${us} from end to end`}. ${qve4Cap(n)} fit, so the ${it.name} is ${qve4Many(n, u)} long.` }); },
+  // Which picture measures it the right way? One right row beside two that went wrong in two different ways, an overlap most often, so the row with
+  // the most units is not the one to tap.
+  'qve4-right-way': (rng) => { const u = pick(rng, ['c', 'p']); const it = qve4Fit(rng, [u], 4); const n = it.long / QVE4_UNITS[u].long; const us = QVE4_UNITS[u].many; const tile = (f) => `measure:u.${it.name}${it.long}.${qve4Flawed(u, n, f)}`; const others = shuffle(rng, ['gaps', 'late', 'short']); const two = rng() < 0.7 ? ['overlap', others[0]] : others.slice(0, 2);
+    return qve4Ask(rng, { prompt: `Which picture measures the ${it.name} the right way?`, answer: tile(null), about: [`qve4 ${it.name}`], wrong: Object.fromEntries(two.map((f) => [tile(f), qve4This(QVE4_WRONG_ROW[f].tile(it.name, us))])),
+      explain: `The ${us} start at one end of the ${it.name}, touch each other, and reach the other end.` }); },
+  // Is the count too small, too big or just right? Each a third of the time.
+  'qve4-too': (rng) => { const want = pick(rng, ['Too small', 'Too big', 'Just right']); const u = pick(rng, ['c', 'p']); const it = qve4Fit(rng, [u], 4); const w = QVE4_UNITS[u].long; const n = it.long / w; const us = QVE4_UNITS[u].many; const past = (n + 1) * w <= 20;
+    const flaw = want === 'Just right' ? null : want === 'Too small' ? pick(rng, ['gaps', 'late', 'short']) : past ? pick(rng, ['overlap', 'past']) : 'overlap'; const row = flaw === 'past' ? `${u}${n + 1}` : qve4Flawed(u, n, flaw); const k = Number(/\d+/.exec(row)[0]);
+    const right = { gaps: `would need ${us} that touch. Look between them.`, late: `would need one right at the start of the ${it.name}.`, short: `would need ${us} all the way to the end of the ${it.name}.`, overlap: `would need ${us} side by side. Some sit on top of others.`, past: `would leave out the one past the end of the ${it.name}.` };
+    const why = { 'Too small': want === 'Too big' ? `would mean a part of the ${it.name} was left out. No part was.` : `would mean a part of the ${it.name} was left out. Look from end to end.`, 'Too big': want === 'Too small' ? `would mean a part of the ${it.name} was measured two times. No part was.` : `would mean the ${us} overlap, or go past the end. Look again.`, 'Just right': right[flaw] };
+    const tell = { gaps: `There are gaps, so parts of the ${it.name} are not measured. The count is too small.`, late: `The front of the ${it.name} is not measured, so the count is too small.`, short: `The end of the ${it.name} is not measured, so the count is too small.`, overlap: `The ${us} overlap, so parts are measured two times. The count is too big.`, past: `One goes past the end of the ${it.name}, and Rafael counted it too. The count is too big.` };
+    return qve4Ask(rng, { story: `Rafael counts ${qve4Many(k, u)}.`, prompt: 'Is that count too small, too big or just right?', answer: want, show: `u.${it.name}${it.long}.${row}`, about: [`qve4 ${it.name}`], wrong: Object.fromEntries(['Too small', 'Too big', 'Just right'].filter((x) => x !== want).map((x) => [x, { name: x, why: why[x] }])),
+      explain: flaw ? tell[flaw] : `The ${us} touch, and they go from end to end. The count is just right.` }); },
+  // The number and the unit: the right one beside the number alone, the other unit, or a count one off, two of the three.
+  'qve4-say-it': (rng) => { const u = pick(rng, ['c', 'p']); const o = u === 'c' ? 'p' : 'c'; const it = qve4Fit(rng, [u]); const n = it.long / QVE4_UNITS[u].long; const off = n + (rng() < 0.5 && n > 3 ? -1 : 1); const say = (k, x) => `${k} ${QVE4_UNITS[x].many} long`;
+    const wrongs = shuffle(rng, [[`Just ${n}`, { name: `Just ${countWords(n)}`, why: `does not say ${countWords(n)} of what. A length needs its unit too.` }], [say(n, o), { name: say(n, o), why: `has the wrong unit. Look at what lies along the ${it.name}.` }], [say(off, u), { name: say(off, u), why: `is one too ${off < n ? 'few' : 'many'}. Count them again, from end to end.` }]]).slice(0, 2);
+    return qve4Ask(rng, { prompt: `How does Rafael say how long the ${it.name} is?`, answer: say(n, u), show: `u.${it.name}${it.long}.${u}${n}`, about: [`qve4 ${it.name}`], wrong: Object.fromEntries(wrongs), explain: `The number is ${countWords(n)}, and the unit is ${QVE4_UNITS[u].many}. The ${it.name} is ${qve4Many(n, u)} long.` }); },
+  // What went wrong, and how to mend it.
+  'qve4-fix': (rng) => { const flaw = pick(rng, Object.keys(QVE4_FIXES)); const u = pick(rng, ['c', 'p']); const it = flaw === 'mixed' ? pick(rng, [{ name: 'pencil', long: 10 }, { name: 'ribbon', long: 10 }, { name: 'pencil', long: 15 }, { name: 'straw', long: 15 }, { name: 'ribbon', long: 15 }, { name: 'spoon', long: 15 }, { name: 'paintbrush', long: 15 }]) : qve4Fit(rng, [u], 4);
+    const n = it.long / QVE4_UNITS[u].long; const row = flaw === 'mixed' ? `m${it.long / 2.5}` : qve4Flawed(u, n, flaw); const two = shuffle(rng, QVE4_FIX_BESIDE[flaw]).slice(0, 2); const say = (k) => QVE4_FIXES[k].say(it.name);
+    return qve4Ask(rng, { story: `Rafael measures the ${it.name}, but something went wrong.`, prompt: 'How can he fix it?', answer: say(flaw), show: `u.${it.name}${it.long}.${row}`, about: [`qve4 ${it.name}`], wrong: Object.fromEntries(two.map((k) => [say(k), { name: 'That', why: QVE4_FIXES[k].no }])), explain: QVE4_FIXES[flaw].tell(QVE4_UNITS[u].many, it.name) }); },
+});
+
+// Cubes and clips: one thing and two units. A pair is the shorter unit first, and a length holds a whole number of each.
+const QVE4_PAIRS = [['c', 'p'], ['c', 'e'], ['p', 'e']];
+const qve4Pair = (rng) => { const [a, b] = pick(rng, QVE4_PAIRS); const it = qve4Fit(rng, [a, b], 2); return { a, b, it, A: QVE4_UNITS[a], B: QVE4_UNITS[b], na: it.long / QVE4_UNITS[a].long, nb: it.long / QVE4_UNITS[b].long }; };
+Object.assign(GENERATORS, {
+  // Before anything is measured: which count will be greater, or smaller?
+  'qve4-greater': (rng) => { const { a, b, it, A, B } = qve4Pair(rng); const more = rng() < 0.5; const flip = rng() < 0.5; const [f, s] = flip ? [B, A] : [A, B]; const right = more ? A : B; const other = more ? B : A; const name = (x) => `The ${x.many}`;
+    return qve4Ask(rng, { story: `Sunita will measure the ${it.name} with ${f.many}, and then with ${s.many}.`, prompt: `Which count will be ${more ? 'greater' : 'smaller'}?`, answer: name(right), show: `u.${it.name}${it.long}.${flip ? `${b}1.${a}1` : `${a}1.${b}1`}`, about: [`qve4 ${it.name}`],
+      wrong: { [name(other)]: { name: name(other), why: `are ${more ? 'longer, so fewer' : 'shorter, so more'} of them fit. Look for the other kind.` }, 'They will be the same': { name: 'The same', why: `would need two units of one size. These two are not.` } },
+      explain: `One ${right.one} is ${more ? 'shorter' : 'longer'} than one ${other.one}, so ${more ? 'more' : 'fewer'} ${right.many} fit along the ${it.name}.` }); },
+  // Why is the count greater, or smaller? The unit's size is the reason, and the thing never changed.
+  'qve4-why': (rng) => { const { a, b, it, A, B, na, nb } = qve4Pair(rng); const more = rng() < 0.5; const u = more ? A : B; const o = more ? B : A; const an = (x) => `${/^[aeiou]/.test(x.one) ? 'An' : 'A'} ${x.one}`; const size = more ? 'shorter' : 'longer'; const back = more ? 'longer' : 'shorter'; const fit = more ? 'more' : 'fewer';
+    const last = pick(rng, [[`The ${it.name} got ${more ? 'longer' : 'shorter'}`, { name: `The ${it.name}`, why: 'did not change. It is the same one both times.' }], [`${an(u)} is ${more ? 'heavier' : 'lighter'}, so ${fit} fit`, { name: 'How heavy it is', why: 'does not matter here. Look at how long each one is.' }]]);
+    return qve4Ask(rng, { story: `The ${it.name} is ${qve4Many(na, a)} long, and it is ${qve4Many(nb, b)} long.`, prompt: `Why is the count of ${u.many} ${more ? 'greater' : 'smaller'}?`, answer: `${an(u)} is ${size}, so ${fit} fit`, show: `u.${it.name}${it.long}.${a}${na}.${b}${nb}`, about: [`qve4 ${it.name}`],
+      wrong: { [`${an(u)} is ${back}, so ${fit} fit`]: { name: 'That one', why: `does not match the picture. Look at one ${u.one} beside one ${o.one}.` }, [last[0]]: last[1] }, explain: `One ${u.one} is ${size} than one ${o.one}, so ${fit} of them fit along the same ${it.name}.` }); },
+  // The count in one unit, then the count in the other: smaller or greater, never the same. One of the new unit lies there to step along.
+  'qve4-other-unit': (rng) => { const { a, b, it, na, nb } = qve4Pair(rng); const toLong = rng() < 0.5; const [u, n, v, m] = toLong ? [a, na, b, nb] : [b, nb, a, na]; const U = QVE4_UNITS[u]; const V = QVE4_UNITS[v]; const back = toLong ? n + (n - m) : Math.max(1, n - (m - n)); const wrongs = [n, back];
+    return qve4Ask(rng, { story: `The ${it.name} is ${qve4Many(n, u)} long.`, prompt: `How many ${V.many} long is it?`, answer: String(m), show: `u.${it.name}${it.long}.${u}${n}.${v}1`, about: [`qve4 ${it.name}`],
+      wrong: Object.fromEntries(wrongs.map((x) => qve4Num(x, x === n ? `is the count of ${U.many}. One ${V.one} is not that size.` : `is ${toLong ? 'more' : 'fewer'} than the ${U.many}, and ${V.many} are ${toLong ? 'longer, so fewer' : 'shorter, so more'} fit.`))),
+      explain: `One ${V.one} is ${toLong ? 'longer' : 'shorter'} than one ${U.one}, so ${toLong ? 'fewer' : 'more'} fit. The ${it.name} is ${qve4Many(m, v)} long.` }); },
+  // Two children, two numbers: can both be right? Yes with two units that fit the rule; No with one unit, or where the longer unit counted more.
+  'qve4-both-right': (rng) => { const { a, b, it, na, nb } = qve4Pair(rng); const yes = rng() < 0.5; const same = !yes && rng() < 0.5; const u = same ? pick(rng, [a, b]) : null; const n1 = same ? it.long / QVE4_UNITS[u].long : na; const n2 = same ? n1 + (rng() < 0.5 && n1 > 2 ? -1 : 1) : nb; const swap = rng() < 0.5; const [first, second] = yes || same ? [a, b] : [b, a]; const A = QVE4_UNITS[first]; const B = QVE4_UNITS[second];
+    const told = same ? [[n1, u], [n2, u]] : [[n1, first], [n2, second]]; const [s, t] = swap ? [told[1], told[0]] : told; const answer = yes ? 'Yes' : 'No';
+    return qve4Ask(rng, { story: `Sunita says the ${it.name} is ${countWords(s[0])} long. Thabo says it is ${countWords(t[0])} long. ${same ? `They both used ${QVE4_UNITS[u].many}.` : `Sunita used ${QVE4_UNITS[s[1]].many}, and Thabo used ${QVE4_UNITS[t[1]].many}.`}`, prompt: 'Can they both be right?', answer, show: `u.${it.name}${it.long}.${same ? `${u}1` : `${s[1]}1.${t[1]}1`}`, about: [`qve4 ${it.name}`],
+      wrong: yes ? { No: { name: 'No', why: `would be so with just one unit. ${capFirst(QVE4_UNITS[a].many)} are shorter than ${QVE4_UNITS[b].many}.` } } : { Yes: same ? { name: 'Yes', why: `would need two units. They both used ${QVE4_UNITS[u].many}.` } : { name: 'Yes', why: `would need more ${B.many}. One ${B.one} is shorter than one ${A.one}.` } },
+      explain: yes ? `Yes. They used two different units, and the shorter unit has the greater count.` : same ? `No. They used the same unit, so their counts should match. They should measure again.` : `No. The longer unit should have the smaller count, and here it has the greater one.` }); },
+  // Marks left by a unit nobody sees: which unit fits one space?
+  'qve4-marks': (rng) => { const u = pick(rng, ['c', 'p', 'e']); const it = qve4Fit(rng, [u], 2); const n = it.long / QVE4_UNITS[u].long; const U = QVE4_UNITS[u]; const name = (x) => `The ${x.one}`;
+    return qve4Ask(rng, { story: `Somebody measured the ${it.name} and left marks.`, prompt: 'Which unit was used?', answer: name(U), show: `u.${it.name}${it.long}.c1.p1.e1.${u}${n}k`, about: [`qve4 ${it.name}`],
+      wrong: Object.fromEntries(Object.values(QVE4_UNITS).filter((x) => x !== U).map((x) => [name(x), { name: name(x), why: `is too ${x.long < U.long ? 'short' : 'long'} for the space between two marks.` }])), explain: `One ${U.one} is just as long as the space between two marks.` }); },
+});
+
+// Read a ruler: things in whole inches or a quarter inch to one side, so a child can always see which number is closer (never the middle).
+const qve4Inches = (name) => { const [lo, hi] = QVE4_THINGS[name]; const a = Math.max(2, Math.ceil(lo / 2.54)); const b = Math.min(7, Math.floor(hi / 2.54)); return Array.from({ length: b - a + 1 }, (_, i) => a + i); };
+const qve4OnRuler = (rng, most = 7) => { const name = pick(rng, Object.keys(QVE4_THINGS)); const fit = qve4Inches(name).filter((x) => x <= most); return { name, n: pick(rng, fit) }; };
+// What a ruler can tell and what it cannot, each question it cannot answer with the reason.
+export const QVE4_CAN = ['How long is my book?', 'How wide is my desk?', 'How tall is my plant?', 'How far did the toy car roll?', 'How long is my foot?', 'How tall is the block tower?', 'How wide is the box?', 'How tall is the cup?', 'How long is the worm?', 'How wide is my hand?', 'How far can the frog jump?', 'How long is my sock?', 'How tall is the teddy bear?', 'How wide is the picture?'];
+export const QVE4_CANNOT = { 'How heavy is my book?': 'asks about weight. A balance tells that.', 'How heavy is the rock?': 'asks about weight, and lines and numbers cannot feel weight.', 'What time is it?': 'asks about time. A clock tells that.', 'How long is it until lunch?': 'asks about time, and a clock tells that.', 'How warm is it outside?': 'asks about hot and cold. A thermometer tells that.', 'What color is my shirt?': 'asks about color, and a color has no numbers.', 'How much water does my cup hold?': 'asks how much fits inside. Pour the water to find out.' };
+Object.assign(GENERATORS, {
+  // Read it: from the zero line to a number.
+  'qve4-read': (rng) => { const { name, n } = qve4OnRuler(rng); const near = shuffle(rng, [n - 1, n + 1].filter((x) => x !== 8)); const wrong = near.length < 2 || rng() < 0.6 ? [8, near[0]] : near;
+    return qve4Ask(rng, { prompt: `How many inches long is the ${name}?`, answer: String(n), show: `r.${name}${n * 4}.0`, about: [`qve4 ${name}`], wrong: Object.fromEntries(wrong.map((x) => qve4Num(x, x === 8 ? `is where the ruler's numbers stop. Find where the ${name} stops.` : `is one line away. Look right under the end of the ${name}.`))),
+      explain: `The ${name} starts at the zero line and ends at the ${countWords(n)}, so it is ${countWords(n)} inches long.` }); },
+  // Between two numbers: the closer one.
+  'qve4-about': (rng) => { const { name, n } = qve4OnRuler(rng, 7); const past = rng() < 0.5; const other = past ? n + 1 : n - 1; const far = past ? n - 1 : n + 1; const far2 = past ? n + 2 : n - 2; const third = far2 >= 1 && far2 <= 8 && rng() < 0.5 ? far2 : far; const say = (x) => `About ${x} ${x === 1 ? 'inch' : 'inches'}`;
+    return qve4Ask(rng, { prompt: `About how many inches long is the ${name}?`, answer: say(n), show: `r.${name}${n * 4 + (past ? 1 : -1)}.0`, about: [`qve4 ${name}`], wrong: { [say(other)]: { name: say(other), why: `is close, and the end of the ${name} is even closer to another line.` }, [say(third)]: { name: say(third), why: `is too far off. The end of the ${name} is not beside that line.` } },
+      explain: `The ${name} ends between two numbers, and it is closer to the ${countWords(n)}. So it is about ${countWords(n)} inches long.` }); },
+  // Where to start: the zero line, not the edge of the ruler and not a later number.
+  'qve4-start': (rng) => { const { name, n } = qve4OnRuler(rng, 6); const at = (s) => `measure:r.${name}${n * 4}.${s}`; const why = { m2: 'starts at the edge of the ruler, and that is too soon.', 4: 'starts at the one, and the first inch is left out.', 8: 'starts at the two, and the first two inches are left out.' };
+    return qve4Ask(rng, { prompt: `In which picture does the ${name} start in the right place?`, answer: at('0'), about: [`qve4 ${name}`], wrong: Object.fromEntries(shuffle(rng, Object.keys(why)).slice(0, 2).map((s) => [at(s), qve4This(why[s])])), explain: `The ${name} starts at the zero line, where the first inch starts.` }); },
+  // A thing that starts at another number: count the spaces.
+  'qve4-spaces': (rng) => { const s = pick(rng, [1, 1, 2]); const { name, n } = qve4OnRuler(rng, 8 - s); const end = n + s; const near = shuffle(rng, [n - 1, n + 1].filter((x) => x > 0 && x !== end));
+    return qve4Ask(rng, { story: `The ${name} starts at the ${countWords(s)} and ends at the ${countWords(end)}.`, prompt: `How many inches long is the ${name}?`, answer: String(n), show: `r.${name}${n * 4}.${s * 4}`, about: [`qve4 ${name}`], wrong: Object.fromEntries([qve4Num(end, `is where it ends, and it did not start at the zero line.`), qve4Num(near[0], `is too ${near[0] < n ? 'few' : 'many'}. Count each space under the ${name} once.`)]),
+      explain: `Count the spaces under the ${name}. There are ${countWords(n)}, so it is ${countWords(n)} inches long.` }); },
+  // Is she right? Half the time; when she is not, half of those start at another line and end at the number she says.
+  'qve4-is-right': (rng) => { const yes = rng() < 0.5; const late = !yes && rng() < 0.5; const s = late ? pick(rng, [1, 2]) : 0; const { name, n } = qve4OnRuler(rng, 7 - s); const says = yes ? n : late ? n + s : n + (rng() < 0.5 && n > 2 ? -1 : 1);
+    return qve4Ask(rng, { story: `Josefina says the ${name} is ${countWords(says)} inches long.`, prompt: 'Is she right?', answer: yes ? 'Yes' : 'No', show: `r.${name}${n * 4}.${s * 4}`, about: [`qve4 ${name}`],
+      wrong: yes ? { No: { name: 'No', why: `does not fit. The ${name} starts at the zero line. Read the number at its end.` } } : { Yes: { name: 'Yes', why: late ? `does not fit. Look at where the ${name} starts.` : `does not fit. Look at the number under the end of the ${name}.` } },
+      explain: yes ? `Yes. The ${name} starts at the zero line and ends at the ${countWords(n)}.` : late ? `No. The ${name} starts at the ${countWords(s)}, so count the spaces. It is ${countWords(n)} inches long.` : `No. The ${name} ends at the ${countWords(n)}, so it is ${countWords(n)} inches long.` }); },
+  // Which question can a ruler answer?
+  'qve4-can-tell': (rng) => { const answer = pick(rng, QVE4_CAN); const no = shuffle(rng, Object.keys(QVE4_CANNOT)); const a = no[0]; const b = no.find((x) => QVE4_CANNOT[x].slice(0, 14) !== QVE4_CANNOT[a].slice(0, 14)); const does = /wide/.test(answer) ? 'how wide a thing is' : /tall/.test(answer) ? 'how tall a thing is' : /far/.test(answer) ? 'how far a thing went' : 'how long a thing is';
+    return qve4Ask(rng, { prompt: 'Which question can a ruler answer?', answer, show: 'r.none0.0', about: [`qve4 ask ${answer}`], wrong: Object.fromEntries([a, b].map((x) => [x, { name: 'That question', why: QVE4_CANNOT[x] }])), explain: `A ruler measures length, so it can tell ${does}.` }); },
+});
+
+// Longest to shortest: three things from one line, and two rooms with one string.
+const qve4Three = (rng) => { for (;;) { const list = shuffle(rng, Object.keys(QVE4_THINGS)).slice(0, 3).map((name) => ({ name, long: randInt(rng, ...QVE4_THINGS[name]) })); const s = list.map((x) => x.long).sort((a, b) => a - b); if (s[1] - s[0] >= 2 && s[2] - s[1] >= 2) return { list, sorted: [...list].sort((a, b) => a.long - b.long) }; } };
+const QVE4_PLACE = ['the shortest', 'in the middle', 'the longest'];
+const qve4ThreeAsk = (at) => (at === 1 ? 'Which one goes in the middle?' : `Which one is ${QVE4_PLACE[at]}?`);
+const qve4Rooms = (rng) => shuffle(rng, QVE4_BIG).slice(0, 2);
+const qve4Show3 = (list) => `s.${list.map((x) => `${x.name}${x.long}`).join('.')}`;
+// What to do when two things cannot meet, or when the string could not tell: a wrong plan's reason, by the plan. near is the wrong plan that uses a
+// string too, most often on the screen, so the word string never gives the answer.
+const QVE4_PLANS = {
+  far: { answer: 'Use the same string for both', say: 'The string can go from room to room, and it stays just as long.', near: 'Use two different strings', wrong: { 'Use two different strings': 'would not tell. Two strings might be two lengths.', 'Put them on a balance': 'would tell which is heavier, not which is longer.', 'Count how many there are': 'would tell how many, not how long.', 'See which one is softer': 'would tell how they feel, not how long they are.', 'Guess, and do not check': 'might be wrong, and then nobody would know.' } },
+  both: { answer: 'Get a longer string', say: 'A longer string can reach the end of one of them, so it can tell more.', near: 'Get a shorter string', wrong: { 'Get a shorter string': 'would stop too soon again, for both of them.', 'Say they are the same length': 'might be wrong. We only know they are longer than the string.', 'Put them on a balance': 'would tell which is heavier, not which is longer.', 'Try the same string again': 'would show the same thing as before.' } },
+};
+Object.assign(GENERATORS, {
+  // The longest, the shortest, or the one in the middle, by name.
+  'qve4-three': (rng) => { const { list, sorted } = qve4Three(rng); const at = randInt(rng, 0, 2); const name = (x) => `The ${x.name}`;
+    const why = (i) => (at === 1 ? (i ? 'reaches the farthest, so it goes at one end.' : 'stops first, so it goes at one end.') : at === 2 ? (i ? 'reaches past one of them, but another one reaches farther.' : 'stops first, before the other two.') : i === 1 ? 'reaches past one of them, so another one is shorter.' : 'reaches farthest of all three.');
+    return qve4Ask(rng, { story: 'All three start at the same line.', prompt: qve4ThreeAsk(at), answer: name(sorted[at]), show: qve4Show3(list), about: [`qve4 three ${sorted.map((x) => x.name).join(' ')}`], wrong: Object.fromEntries(sorted.map((x, i) => [x, i]).filter(([, i]) => i !== at).map(([x, i]) => [name(x), { name: name(x), why: why(i) }])),
+      explain: at === 1 ? `The ${sorted[1].name} is longer than the ${sorted[0].name} and shorter than the ${sorted[2].name}, so it goes in the middle.` : at === 2 ? `The ${sorted[2].name} reaches farthest, so it is the longest.` : `The ${sorted[0].name} stops first, so it is the shortest.` }); },
+  // Which picture is in order, read from the top?
+  'qve4-in-order': (rng) => { const { sorted } = qve4Three(rng); const up = rng() < 0.5; const right = up ? sorted : [...sorted].reverse(); const [a, b, c] = right; const tile = (l) => `measure:${qve4Show3(l)}`; const mixed = pick(rng, [[b, a, c], [a, c, b]]); const word = up ? 'longer' : 'shorter';
+    return qve4Ask(rng, { prompt: `Which picture goes in order from ${up ? 'shortest to longest' : 'longest to shortest'}?`, answer: tile(right), about: [`qve4 three ${sorted.map((x) => x.name).join(' ')}`], wrong: { [tile([c, b, a])]: qve4This('goes the other way. Start at the top, and look down.'), [tile(mixed)]: qve4This(`is not in order. One thing is not ${word} than the one above it.`) },
+      explain: `Start at the top. Each one is ${word} than the one above it.` }); },
+  // Two rooms and one string: which is longer, which is shorter, or can the string not tell? A third each, and the string never tells by itself.
+  'qve4-string': (rng) => { const [a, b] = qve4Rooms(rng); const kind = randInt(rng, 0, 2); const less = rng() < 0.5; const rel = kind === 0 ? ['l', 's'] : kind === 1 ? pick(rng, [['l', 'e'], ['e', 's']]) : ['l', 'l']; const flip = rng() < 0.5; const [x, y] = flip ? [b, a] : [a, b]; const rels = { [a]: rel[0], [b]: rel[1] }; const none = 'We cannot tell yet'; const name = (t) => `The ${t}`; const answer = kind === 2 ? none : name(less ? b : a); const word = less ? 'shorter' : 'longer';
+    const is = { l: 'goes past the end of the string', e: 'is just as long as the string', s: 'stops before the end of the string' };
+    const why = (t) => (kind === 2 ? `${is.l}, and so does the other one.` : `${is[rels[t]]}. Now look in the other room.`);
+    return qve4Ask(rng, { story: 'It is the same string in both rooms.', prompt: `Which is ${word}, the ${x} or the ${y}?`, answer, show: `w.${x}-${rels[x]}.${y}-${rels[y]}`, about: [`qve4 rooms ${[a, b].sort().join(' ')}`],
+      wrong: Object.fromEntries([name(a), name(b), none].filter((c) => c !== answer).map((c) => [c, c === none ? { name: 'We cannot tell', why: 'is not so here. Look for the end of the string in each room.' } : { name: c, why: why(c.slice(4)) }])),
+      explain: kind === 2 ? `Both go past the end of the string, so the string cannot tell us which one is ${word}.` : `The ${a} ${is[rel[0]]}, and the ${b} ${is[rel[1]]}. So the ${less ? b : a} is ${word}.` }); },
+  // The same thinking in words alone: two sentences, three things.
+  'qve4-words': (rng) => { const [a, b] = qve4Rooms(rng); const at = randInt(rng, 0, 2); const order = [b, 'string', a]; const one = rng() < 0.5 ? `The ${a} is longer than the string.` : `The string is shorter than the ${a}.`; const two = rng() < 0.5 ? `The string is longer than the ${b}.` : `The ${b} is shorter than the string.`; const name = (t) => `The ${t}`;
+    const why = (i) => (at === 1 ? (i ? 'is longer than both of the others, so it goes at one end.' : 'is shorter than both of the others, so it goes at one end.') : i === 1 ? 'is longer than one thing and shorter than another.' : `is ${i ? 'longer' : 'shorter'} than both of the others.`);
+    return qve4Ask(rng, { story: (rng() < 0.5 ? [one, two] : [two, one]).join(' '), prompt: qve4ThreeAsk(at), answer: name(order[at]), about: [`qve4 rooms ${[a, b].sort().join(' ')}`], wrong: Object.fromEntries(order.map((t, i) => [t, i]).filter(([, i]) => i !== at).map(([t, i]) => [name(t), { name: name(t), why: why(i) }])),
+      explain: `From shortest to longest, it goes the ${order.join(', the ')}. So the ${order[at]} ${at === 1 ? 'goes in the middle' : `is ${QVE4_PLACE[at]}`}.` }); },
+  // What should she do? When two things are in two rooms, and when the string was too short to tell.
+  'qve4-what-to-do': (rng) => { const [a, b] = qve4Rooms(rng); const k = pick(rng, Object.keys(QVE4_PLANS)); const P = QVE4_PLANS[k]; const rest = shuffle(rng, Object.keys(P.wrong).filter((c) => c !== P.near)); const no = rng() < 0.7 ? [P.near, rest[0]] : rest.slice(0, 2);
+    return qve4Ask(rng, { story: k === 'far' ? `The ${a} and the ${b} are in two rooms. Shirin wants to know which is longer.` : `Shirin wants to know which is longer. The ${a} and the ${b} both go past the end of the string.`, prompt: 'What should she do?', answer: P.answer, show: `w.${a}-${k === 'far' ? 'n' : 'l'}.${b}-${k === 'far' ? 'n' : 'l'}`, about: [`qve4 rooms ${[a, b].sort().join(' ')}`], wrong: Object.fromEntries(no.map((c) => [c, { name: 'That', why: P.wrong[c] }])), explain: P.say }); },
 });
 
 // Time to the hour and half hour (pass KZ, TEKS 1.7E). A choice 'clock:3:30' or 'digital:3:30' is a clock the screen draws.
@@ -70305,6 +70562,8 @@ export function describeChoice(choice, q = null) {
   const inFrame = /^tenframe:(\d+)$/.exec(raw); if (inFrame) return `the ten frame with ${inFrame[1]} dots`;
   // Ribbons and towers, and shapes sorted into trays (pass QQ, engineer KC8: Longer and taller, and Sorting), said as a child sees them (qq8Said).
   const laidSaid = qq8Said(raw); if (laidSaid) return laidSaid;
+  // Lengths in units, on a ruler, in order or by a string (pass QV, engineer E4: grade 1's measuring), said as a child sees them (qve4Said).
+  const gaugeSaid = qve4Said(raw); if (gaugeSaid) return gaugeSaid;
   // Kindergarten's light, sky and weather (pass QR): a skylab picture is said as its lesson says it, the ball, dim and gray, or the windsock, full.
   const labSaid = qrs1Said(raw); if (labSaid) return labSaid;
   // The stand's pictures (pass QT, engineer BU): a thing and its price, a jar, a day, a spot on the street or a worker, said by its name.

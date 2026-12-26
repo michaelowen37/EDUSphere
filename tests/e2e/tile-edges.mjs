@@ -66,6 +66,7 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'folk',   // since pass OO (engineer EC1): a person, a picture of two people, or a family's food, music, clothes or day, on an answer tile
   'tray', 'tenframe',   // since pass QQ (engineer KC1): a tray of dots, or an empty one, and a ten frame, on an answer tile
   'skylab',   // since pass QR (engineer S1): a thing and its light, a wall, a time of day, a weather chart or picture, or a thing the wind moves, on an answer tile
+  'measure',   // since pass QV (engineer E4): a thing over units, on a ruler or in order, on an answer tile
   'lay', 'sorted',   // since pass QQ (engineer KC8): two ribbons, two towers, or shapes sorted into trays, on an answer tile
   'serve',   // since pass QT (engineer CA): Rules at home, at school and in town's to We vote's rules, helpers, workers, votes and ages
   'howto',   // since pass QU (engineer F): a step of a job, a kind of page, a part of the plan for finding out, a way to show an answer, a book or a place to look

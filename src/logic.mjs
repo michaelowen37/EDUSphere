@@ -2261,17 +2261,17 @@ export const GAMES = [
   { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K' },   // psychology K to 2 (pass GP): each thing belongs to one sense
   { id: 'turn-speech-k', kind: 'turn', title: 'Whose Turn Next', turn: 'friends', young: true, minGrade: 'K' },   // speech K to 2 (pass GT): the circle is the rule
   { id: 'spot-arts-k', kind: 'spot', title: 'Spot It', spot: 'scenes', young: true, minGrade: 'K' },   // art and music K to 2 (pass GE): find the line, shape or color a voice asks for   // economics K to 2 (pass FV): count out the exact price   // computer science K to 2 (pass FS): the child programs the robot
-  { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
   { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true },   // First Steps (pass ML): matching is the rule, dealt from its own lessons' pictures
   { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
   { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
   { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color' },
+  { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
+  { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
   { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1' },
-  { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'jigsaw-9', kind: 'jigsaw', title: 'Big Puzzle', side: 3, minGrade: '1' },
   { id: 'pairs-many', kind: 'pairs', title: 'Many Pairs', pairs: 6, minGrade: '1' },
   // Three kinds that work on any topic (2026-09-23, Mikey: visual, hands-on games over decks): Catch (a basket under
@@ -6322,7 +6322,7 @@ function STORIESK_MODULES() { return [
         { say: 'Now the ring is around the other label. Which part does that label name? Follow its line, and it goes to the bill! You read a word, and you did it with a line.', show: { kind: 'page', show: 'duck.bill' } },
         { say: 'Labels can name lots of things. One can name a wing, a claw, a hand, a trunk, a tongue, an ear, an eye, the legs or a tail.', show: { kind: 'page', show: 'elephant.trunk+crab.claw+monkey.hand' } },
         { say: 'A page about tomato plants can have labels for the fruit and the roots. This sunflower has one for its flower and one for a leaf.', show: { kind: 'page', show: 'tomato+sunflower' } },
-        { say: 'Say the author wants to tell you the name of one part of an elephant. Which part of the page does that? The label!', show: { kind: 'page', show: 'elephant.label' } },
+        { say: 'Say the author wants to tell you the name of one part of an elephant. Which part of the page does that job? The label!', show: { kind: 'page', show: 'elephant.label' } },
         { say: 'Listen to this page. An elephant picks up a branch with its trunk. A crab holds its food with two claws, and a frog catches a bug with its sticky tongue.', show: { kind: 'bio', show: 'ring.elephant.trunk+ring.crab.claw+ring.frog.tongue' } },
         { say: 'What is this page mostly about? It is not elephants, because the elephant is in only one sentence. All three sentences tell how animals grab, so that is what it is about.', show: { kind: 'bio', show: 'one.elephant' } },
         { say: 'Here is another page. A rabbit hops on its strong back legs. It has long ears that stand up, and it eats grass. This one is mostly about rabbits, since every sentence tells about a rabbit.', show: { kind: 'bio', show: 'one.rabbit' } },
@@ -6676,7 +6676,7 @@ function STORIESK_MODULES() { return [
         { say: 'Now think of your own day. Turtle\'s pie fell in the mud, and a child says, I dropped my ice cream in the sand! Is that a day like Turtle\'s? Yes, since what happened is a lot alike, and only the food is not the same.', show: { kind: 'tale', show: 'turtle.trouble' } },
         { say: 'The apple was too heavy for one ant. A child says, The box was too heavy, so we carried it together. Another says, I lost my mitten. Which child had a day like Ant\'s? The one with the box!', show: { kind: 'tale', show: 'ant.trouble' } },
         { say: 'A story can be like a real town, too. The ants moved the apple together, and nobody had to do it all alone. Who does something like that in a town? Movers carry a big couch together.', show: { kind: 'tale', show: 'ant.fix' } },
-        { say: 'Workers fill a hole in the road. Which story picture is like that? This one! Robin filled the hole in her nest with mud.', show: { kind: 'tale', show: 'robin.fix' } },
+        { say: 'Workers fill a hole in the road. Which story picture is like this? This one! Robin filled the hole in her nest with mud.', show: { kind: 'tale', show: 'robin.fix' } },
         { say: 'Now you try, with your grown-up. Think of two stories you know, or two books. Say one thing that is in both, and one thing that is only in one. Then say what is like your own day.', show: { kind: 'icon', name: 'book' } },
       ],
     },
@@ -6757,8 +6757,8 @@ function WRITINGK_MODULES() { return [
         { say: 'You can talk about them, too. A boat that belongs to Emmet is his, one that belongs to Tilda is hers, and one they share is theirs.', show: { kind: 'jot', show: 'kid.emmet+kid.tilda+kid.both' } },
         { say: 'Give the ball to Emmet. Which is the short way to say it? Give it to him! For Tilda, you would say give it to her, and for both of them, give it to them.', show: { kind: 'jot', show: 'mid.ball' } },
         { say: 'If Emmet has a hat, it is his hat. If Tilda has one, it is her hat, and a book they share is their book.', show: { kind: 'jot', show: 'mid.book' } },
-        { say: 'Which word goes after a? Most words do, like a ball, a hat, a dog, a kite, a cup and a sock.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
-        { say: 'Which word goes after an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
+        { say: 'Which word goes after the word a? Most words do, like a ball, a hat, a dog, a kite, a cup and a sock.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'cup' }] } },
+        { say: 'Which word goes after the word an? One that starts with an open sound, like an egg, an apple, an ant, an octopus, an umbrella or an elephant. We say an egg, and not, a egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'umbrella' }] } },
         { say: 'Some words tell what a thing is like. This ball is big and striped, and this other ball is tiny and spotted.', show: { kind: 'jot', show: 'is.ball.big.striped+is.ball.tiny.spotted' } },
         { say: 'Look for a tiny wet hat. Which picture shows it? One hat is wet but big, and one is tiny but striped, so listen for both words and look for both.', show: { kind: 'jot', show: 'is.hat.big.wet+is.hat.tiny.striped+is.hat.tiny.wet' } },
         { say: 'Your turn. Get a box and a toy, like this duck. Put it in the box, on the box and by the box, and tell a grown-up where it is each time. Then ask, whose toy is it?', show: { kind: 'jot', show: 'at.duck.in.box+at.duck.on.box+at.duck.by.box' } },
@@ -61434,17 +61434,18 @@ export const QUB_PAGE = {
 // and kind.sound a paper book, a tablet book and a sound story.
 const QUB_SAY = { words: 'the words on a page', picture: 'the picture on a page', sound: 'the sound of a page' };
 const QUB_KIND = { paper: 'a paper book', tablet: 'a tablet book', sound: 'a sound story' };
+const qubLow = (s) => s.toLowerCase();   // a page's thing inside a sentence: Tomato Plants is tomato plants
 const qubHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 export const qubRead = (tok) => { const p = String(tok).split('.'); const [a, b] = p; if (p.length > 2) return null;
   if (qubHas(QUB_PAGE, a)) return !b && p.length < 2 ? { kind: 'page', t: a, ring: null } : ['title', 'drawing', 'label'].includes(b) || QUB_PAGE[a].labels.includes(b) ? { kind: 'page', t: a, ring: b } : null;
   return a === 'title' && qubHas(QUB_IDEAS, b) ? { kind: 'title', t: b } : a === 'say' && qubHas(QUB_SAY, b) ? { kind: 'say', t: b } : a === 'kind' && qubHas(QUB_KIND, b) ? { kind: 'kind', t: b } : null; };
 export const qubOfPage = (c) => { const m = /^page:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qubRead) ? m[1] : null; };
 const qubName = (tok) => { const f = qubRead(tok); if (!f) return null; if (f.kind === 'say') return QUB_SAY[f.t]; if (f.kind === 'kind') return QUB_KIND[f.t]; if (f.kind === 'title') return `a page with the title ${QUB_IDEAS[f.t].title}`;
-  const page = `a true page about ${QUB_PAGE[f.t].title.toLowerCase()}`; return !f.ring ? page : `${page}, with a ring around ${f.ring === 'title' || f.ring === 'drawing' ? `its ${f.ring}` : 'one label'}`; };
+  const page = `a true page about ${qubLow(QUB_PAGE[f.t].title)}`; return !f.ring ? page : `${page}, with a ring around ${f.ring === 'title' || f.ring === 'drawing' ? `its ${f.ring}` : 'one label'}`; };
 export const qubSaid = (c) => { const tok = qubOfPage(c); if (!tok) return null; const xs = tok.split('+').map(qubName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 export const qubTokens = (v) => { const s = v && typeof v.show === 'string' ? qubOfPage(`page:${v.show}`) : null; return s ? s.split('+') : []; };
 // The word a lesson line has to say when it shows a picture.
-export const qubHeard = (tok) => { const f = qubRead(tok); return !f ? null : f.kind === 'page' ? (f.ring || QUB_PAGE[f.t].title.toLowerCase().split(' ')[0].replace(/s$/, '')) : f.kind === 'title' ? QUB_IDEAS[f.t].title : f.kind === 'say' ? f.t : f.t === 'sound' ? 'sound story' : f.t; };
+export const qubHeard = (tok) => { const f = qubRead(tok); return !f ? null : f.kind === 'page' ? (f.ring || qubLow(QUB_PAGE[f.t].title).split(' ')[0].replace(/s$/, '')) : f.kind === 'title' ? QUB_IDEAS[f.t].title : f.kind === 'say' ? f.t : f.t === 'sound' ? 'sound story' : f.t; };
 
 // What the banks share: one question from its parts. Its wrong choices each come with the name and the reason a child hears after tapping it.
 // heard: the choices are sentences the voice says (heardChoices), so none is printed while it can speak, and what the child listens to
@@ -61507,8 +61508,8 @@ Object.assign(GENERATORS, {
   },
   // What the author wants, and the part of the page that does that job.
   'qub-page-job': (rng) => {
-    const t = pick(rng, Object.keys(QUB_PAGE)); const part = pick(rng, Object.keys(QUB_JOBS)); const pic = (p) => `page:${t}.${p}`; const say = pick(rng, QUB_JOBS[part].asks(QUB_PAGE[t].title.toLowerCase()));
-    return qubAsk(rng, { story: say, prompt: 'Which part of the page does that?', answer: pic(part), wrong: Object.keys(QUB_JOBS).filter((p) => p !== part).map((p) => [pic(p), `The ${p}`, QUB_JOBS[p].not]), key: `job ${part} ${t}`, explain: `The ${part}! It ${QUB_JOBS[part].does}` });
+    const t = pick(rng, Object.keys(QUB_PAGE)); const part = pick(rng, Object.keys(QUB_JOBS)); const pic = (p) => `page:${t}.${p}`; const say = pick(rng, QUB_JOBS[part].asks(qubLow(QUB_PAGE[t].title)));
+    return qubAsk(rng, { story: say, prompt: 'Which part of the page does that job?', answer: pic(part), wrong: Object.keys(QUB_JOBS).filter((p) => p !== part).map((p) => [pic(p), `The ${p}`, QUB_JOBS[p].not]), key: `job ${part} ${t}`, explain: `The ${part}! It ${QUB_JOBS[part].does}` });
   },
 });
 
@@ -61760,14 +61761,14 @@ Object.assign(GENERATORS, {
     const n = randInt(rng, 2, 4); const id = pick(rng, QUD_TAPS[n - 2]);
     return qudAsk(rng, { story: `Tap along. ${qudLine(id)}`, listen: 'Tap along with the drum.', prompt: 'How many strong beats are in this line?', show: qudShow('drum'), fixed: [2, 3, 4].map((x) => qudPic(`beats.${x}`)), answer: qudPic(`beats.${n}`),
       wrong: [2, 3, 4].filter((x) => x !== n).map((x) => [qudPic(`beats.${x}`), `${qudUp(QUD_NUMBER[x])} dots`, x > n ? 'are too many. Tap only on the parts your voice says louder.' : 'are not enough. Say the line slowly, and tap every loud part.']), key: `poem ${qudPoemOf(id)}`,
-      explain: `${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}, so there are ${QUD_NUMBER[n]}.`, after: qudShow(`row.${id}`) });
+      explain: `Tap it again. ${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}, so there are ${QUD_NUMBER[n]}.`, after: qudShow(`row.${id}`) });
   },
   // One line, and a word in it that gets a strong beat. The wrong ones are a little word from the line, and a strong word this line does not have.
   'qud-strong-word': (rng) => {
     const id = pick(rng, QUD_TAPS.flat().filter((x) => qudWeak(x).some((w) => QUD_LITTLE.includes(w)))); const plain = (w) => !['how', 'what', 'are', 'you', 'me'].includes(w); const answer = pick(rng, qudStrong(id).filter(plain)); const weak = pick(rng, qudWeak(id).filter((w) => QUD_LITTLE.includes(w))); const all = [...qudStrong(id), ...qudWeak(id)];
     const other = pick(rng, QUD_KEYS.flatMap((k) => [...QUD_POEMS[k].ends, ...QUD_POEMS[k].mids]).filter((w) => plain(w) && !all.includes(w)));
     return qudAsk(rng, { story: `Tap along. ${qudLine(id)}`, listen: 'Tap along with the drum.', prompt: 'Which word gets a strong beat?', heard: true, show: qudShow('drum'), answer, wrong: [[weak, qudUp(weak), 'is a little word here, and it hurries by between the taps.'], [other, qudUp(other), 'is not in this line. Listen to the line one more time.']], key: `poem ${qudPoemOf(id)}`,
-      explain: `${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}.`, after: qudShow(`row.${id}`) });
+      explain: `Tap it again. ${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}.`, after: qudShow(`row.${id}`) });
   },
   // A poem's first line, and the line that comes next: it has to rhyme and keep the beat. A long poem offers two lines, so there is less to hold.
   'qud-next-line': (rng) => {
@@ -67908,7 +67909,7 @@ function quaProof(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; c
 function quaWhy(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const [x] = quaOther(rng, k, 1, (y) => y !== 'octopus'); const because = (s) => `Because ${s}`;
   return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${t.by}. Then ${quaPart(k, 'fixed')}.`, prompt: `Why did ${quaName(k)} ${quaPart(k, 'why')}?`, answer: because(quaPart(k, 'bad')), explain: `The story shows it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[because(t.by), quaName(t.pal), `is in the story, but ${quaName(t.pal)} is not why.`], [because(quaSay(QUA_TALES[x].bad, k)), 'That part', 'is not in this story.']] }); }
 function quaSo(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const [x] = quaOther(rng, k);
-  return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${t.by}. Then ${quaPart(k, 'fixed')}.`, prompt: 'What happened because of the trouble?', answer: `So ${quaPart(k, 'did')}`, explain: `So tells what came of it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[`So ${t.by}`, quaName(t.pal), 'is in the story, but that did not come from the trouble.'], [`So ${quaSay(QUA_TALES[x].did, k)}`, 'That part', 'is not in this story.']] }); }
+  return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${t.by}. Then ${quaPart(k, 'fixed')}.`, prompt: 'What happened because of the trouble?', answer: `So ${quaPart(k, 'did')}`, explain: `The word so tells what came of it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[`So ${t.by}`, quaName(t.pal), 'is in the story, but that did not come from the trouble.'], [`So ${quaSay(QUA_TALES[x].did, k)}`, 'That part', 'is not in this story.']] }); }
 // Did the story say it, or did we work it out? What the main character is like, or how she or he felt at the end, said in the story one time and only
 // shown in it the next, so the sentence asked about never tells the answer; now and then a thing that happened, which the story always says.
 function quaWorked(rng) { const k = pick(rng, QUA_WHO); const h = quaName(k); const said = rng() < 0.5; const event = said && rng() < 0.1; const like = rng() < 0.6; const line = event ? quaLine(k, 'bad') : like ? `${quaIs(k)}.` : `${h} was happy at the end.`; const A = 'The story said it'; const B = 'We worked it out';
@@ -68139,7 +68140,7 @@ const QUA3_WHEN = { before: 'Before we read', while: 'While we read', after: 'Af
 function qua3When(rng) { const k = pick(rng, QUA_WHO); const h = quaName(k); const at = pick(rng, ['before', 'while', 'after']); const one = rng() < 0.5;
   const says = { before: one ? `I see ${h} on the cover. What could this book be about?` : `The title is, ${QUA3_MORE[k].title}. What could it be about?`, while: one ? `Oh no, ${qua3Low(k)}! What will ${h} do now?` : `${quaCap(quaPart(k, 'tried')).split(', and ')[0]}. Will that work?`, after: one ? `So ${quaPart(k, 'did')}. Was my guess right?` : `It all came out fine. What did ${h} learn?` }[at];
   const why = { before: 'is for the cover and the title, when the book is still closed.', while: 'is for the middle, when we do not know yet what comes next.', after: 'is for the end, when we know how it all came out.' };
-  return quaAsk(rng, { k, story: `Listen. ${says}`, prompt: 'When do we ask that?', answer: QUA3_WHEN[at], explain: { before: 'The book is still closed, and we make a guess from the cover or the title. That is before we read.', while: 'We are in the middle of the book, and we do not know what comes next. That is while we read.', after: 'We know how it all came out. That is after we read.' }[at], wrong: Object.keys(QUA3_WHEN).filter((x) => x !== at).map((x) => [QUA3_WHEN[x], QUA3_WHEN[x], why[x]]) }); }
+  return quaAsk(rng, { k, story: `Listen. ${says}`, prompt: 'When do we ask this?', answer: QUA3_WHEN[at], explain: { before: 'The book is still closed, and we make a guess from the cover or the title. That is before we read.', while: 'We are in the middle of the book, and we do not know what comes next. That is while we read.', after: 'We know how it all came out. That is after we read.' }[at], wrong: Object.keys(QUA3_WHEN).filter((x) => x !== at).map((x) => [QUA3_WHEN[x], QUA3_WHEN[x], why[x]]) }); }
 // What could be in it? The title is the clue, and three pictures are the guesses.
 function qua3Guess(rng) { const k = pick(rng, QUA_WHO); const part = pick(rng, QUA3_MORE[k].on); const xs = qua3Other(rng, k, 2); const T = (x) => QUA3_MORE[x].title;
   return quaAsk(rng, { k, story: `Listen. This book is called, ${T(k)}.`, prompt: 'Which picture could be in it?', answer: quaScene(k, part), explain: `The title is a clue. ${T(k)} goes with ${QUA_TALES[k].seen[QUA_PARTS.indexOf(part)]}.`, wrong: xs.map((x) => { const p = pick(rng, QUA3_MORE[x].on); return [quaScene(x, p), 'That picture', `goes with another book. That one is called, ${T(x)}.`]; }) }); }
@@ -68181,12 +68182,12 @@ function qua3Who(rng) { const want = pick(rng, ['both', 'only', 'none']); const 
 // Something like that happened to a child, too. The things are never the same, and what happened is.
 const QUA3_ME = QUA_WHO.filter((k) => QUA3_MORE[k].me);
 function qua3Me(rng) { const k = pick(rng, QUA3_ME); const xs = qua3Other(rng, k, 2, (x) => !!QUA3_MORE[x].me && !(QUA3_KIND[k] && QUA3_KIND[x] && qua3Clash(QUA3_KIND[k], QUA3_KIND[x])));
-  return quaAsk(rng, { k, story: `Listen to ${quaName(k)}'s day. ${qua3Bad(k)}${rng() < 0.5 ? '' : `, so ${quaPart(k, 'did')}`}.`, prompt: 'Which child had a day like that?', answer: QUA3_MORE[k].me, explain: `${qua3Bad(k)}. The things are not the same, but what happened is a lot alike.`, wrong: xs.map((x) => [QUA3_MORE[x].me, 'That child', `had a day more like ${quaName(x)}'s, and this story is about ${quaName(k)}.`]) }); }
+  return quaAsk(rng, { k, story: `Listen to ${quaName(k)}'s day. ${qua3Bad(k)}${rng() < 0.5 ? '' : `, so ${quaPart(k, 'did')}`}.`, prompt: 'Which child had a day like this one?', answer: QUA3_MORE[k].me, explain: `${qua3Bad(k)}. The things are not the same, but what happened is a lot alike.`, wrong: xs.map((x) => [QUA3_MORE[x].me, 'That child', `had a day more like ${quaName(x)}'s, and this story is about ${quaName(k)}.`]) }); }
 // People in a real town do things like that, too: from the tale to the town, or from the town to the tale's picture.
 const QUA3_TOWN = QUA_WHO.filter((k) => QUA3_MORE[k].town); const QUA3_WORK = [['snail', 'goat'], ['zebra', 'robin'], ['zebra', 'cat'], ['pig', 'robin'], ['ant', 'turtle'], ['cat', 'snail'], ['zebra', 'snail'], ['bee', 'turtle'], ['zebra', 'goat'], ['duck', 'turtle']];
 function qua3Town(rng) { const k = pick(rng, QUA3_TOWN); const xs = []; for (const x of shuffle(rng, QUA3_TOWN)) if (xs.length < 2 && x !== k && ![k, ...xs].some((y) => QUA3_WORK.some((p) => p.includes(x) && p.includes(y)))) xs.push(x); const M = QUA3_MORE;
   return rng() < 0.5 ? quaAsk(rng, { k, story: `Listen. ${qua3Bad(k)}. Then ${quaPart(k, 'fixed')}.`, prompt: 'Who does something like that in a town?', answer: M[k].town, explain: `${quaCap(quaPart(k, 'did'))}, and people in a town do something like it.`, wrong: xs.map((x) => [M[x].town, 'That one', `is more like what ${quaName(x)} did in another story.`]) })
-    : quaAsk(rng, { k, story: `Listen. ${M[k].town}`, prompt: 'Which story picture is like that?', answer: quaScene(k, 'fix'), explain: `${quaCap(quaPart(k, 'did'))}, and people in a town do something like it.`, wrong: xs.map((x) => [quaScene(x, 'fix'), 'That picture', `is more like this. ${M[x].town}`]) }); }
+    : quaAsk(rng, { k, story: `Listen. ${M[k].town}`, prompt: 'Which story picture is like this?', answer: quaScene(k, 'fix'), explain: `${quaCap(quaPart(k, 'did'))}, and people in a town do something like it.`, wrong: xs.map((x) => [quaScene(x, 'fix'), 'That picture', `is more like this. ${M[x].town}`]) }); }
 
 // I Liked It, Because. Which one tells what someone thinks? The others tell what is in the book, and are true. An opinion may leave out the word I, and a
 // fact may have it, so that word tells nothing.
@@ -68732,7 +68733,7 @@ Object.assign(GENERATORS, {
   // A or an: three words heard, and which of them goes after a, or after an.
   'quc-little-an': (rng) => {
     const an = rng() < 0.5; const [yes, no] = an ? [QUC_AN, QUC_A] : [QUC_A, QUC_AN]; const answer = pick(rng, yes);
-    return qucAsk(rng, { prompt: `Which word goes after ${an ? 'an' : 'a'}?`, heard: true, answer, wrong: qucSome(rng, no, 2).map((w) => [w, `The word ${w}`, an ? `goes after a. We say ${qucA(w)}.` : `goes after an. We say ${qucA(w)}.`]), key: `quc an ${answer}`, explain: `We say ${qucA(answer)}.` });
+    return qucAsk(rng, { prompt: `Which word goes after the word ${an ? 'an' : 'a'}?`, heard: true, answer, wrong: qucSome(rng, no, 2).map((w) => [w, `The word ${w}`, an ? `goes after a. We say ${qucA(w)}.` : `goes after an. We say ${qucA(w)}.`]), key: `quc an ${answer}`, explain: `We say ${qucA(answer)}.` });
   },
   // A thing two words tell about, and three pictures of it: every wrong one has at least one of the words wrong, and any of the three can be the one.
   'quc-little-both': (rng) => {
